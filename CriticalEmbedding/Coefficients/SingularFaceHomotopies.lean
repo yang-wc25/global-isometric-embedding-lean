@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.OriginalIncidenceAvoidance
+import CriticalEmbedding.Coefficients.RelativeManifoldAvoidance
 import CriticalEmbedding.Coefficients.NativeSingularBoundaryFillings
 import CriticalEmbedding.Coefficients.SingularChartAvoidance
 
@@ -13,24 +13,24 @@ open Function Set Convexity
 open scoped Classical Topology BigOperators
 
 variable {d : ℕ}
-private abbrev D (d : ℕ) := Dom (d+1)
-private abbrev Prism (d : ℕ) := unitInterval×D d
+private abbrev «D» (d : ℕ) := Dom (d+1)
+private abbrev Prism (d : ℕ) := unitInterval×«D» d
 
 def prismShell (d : ℕ) : Set (Prism d) := {p | p.1=0 ∨ ∃ j,p.2.weights j=0}
 
-private def minWt (x : D d) : ℝ := Finset.univ.inf' Finset.univ_nonempty (fun j => x.weights j)
+private def minWt (x : «D» d) : ℝ := Finset.univ.inf' Finset.univ_nonempty (fun j => x.weights j)
 
 private theorem minWt_cont : Continuous (minWt (d := d)) :=
   Continuous.finset_inf'_apply Finset.univ_nonempty (fun i _ => StdSimplex.continuous_weights_apply ℝ i)
 
-private theorem minWt_at (x : D d) : ∃ j,minWt x=x.weights j := by
+private theorem minWt_at (x : «D» d) : ∃ j,minWt x=x.weights j := by
   obtain ⟨j,_,h⟩ := Finset.exists_mem_eq_inf' (s := Finset.univ) Finset.univ_nonempty (fun j => x.weights j)
   exact ⟨j,h⟩
 
-private theorem minWt_le (x : D d) (j : Fin (d+1)) : minWt x≤x.weights j :=
+private theorem minWt_le (x : «D» d) (j : Fin (d+1)) : minWt x≤x.weights j :=
   Finset.inf'_le _ (Finset.mem_univ j)
 
-private theorem minWt_nn (x : D d) : 0≤minWt x := by
+private theorem minWt_nn (x : «D» d) : 0≤minWt x := by
   obtain ⟨i,hi⟩ := minWt_at x
   rw [hi]
   exact x.weights_nonneg i
@@ -57,7 +57,7 @@ private def timeEnd (p : Prism d) : unitInterval := ⟨(2*den p-2+(p.1:ℝ))/den
 private def weightsEnd (p : Prism d) (i : Fin (d+1)) : ℝ :=
   (p.2.weights i+(den p-1)/(d+1:ℝ))/den p
 
-private def pointEnd (p : Prism d) : D d :=
+private def pointEnd (p : Prism d) : «D» d :=
   simplexOf (weightsEnd p) (fun i => by
     have A : 1-(d+1:ℝ)*minWt p.2≤den p := le_max_right _ _
     have h : 0<(d+1:ℝ) := by positivity
@@ -72,14 +72,14 @@ private def pointEnd (p : Prism d) : D d :=
 
 private theorem timeEnd_cont : Continuous (timeEnd (d := d)) :=
   ((((continuous_const.mul den_cont).sub continuous_const).add (continuous_subtype_val.comp continuous_fst)).div
-    den_cont (fun p => (den_pos p).ne')).subtype_mk _
+    den_cont (fun p => (den_pos p).ne')).subtype_mk (fun p : Prism d => (timeEnd p).property)
 
 private theorem pointEnd_cont : Continuous (pointEnd (d := d)) := by
   apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (d+1))).isInducing.continuous_iff.mpr
   apply continuous_pi
   intro i
-  simpa only [Function.comp_apply,pointEnd,simplexOf_apply,weightsEnd] using
-    ((((StdSimplex.continuous_weights_apply ℝ i).comp (continuous_snd (X := unitInterval))).add
+  simp only [Function.comp_apply,pointEnd,simplexOf_apply,weightsEnd]
+  exact ((((StdSimplex.continuous_weights_apply ℝ i).comp continuous_snd).add
       ((den_cont.sub continuous_const).div_const (d+1:ℝ))).div den_cont (fun p => (den_pos p).ne'))
 
 private theorem ends_in_shell (p : Prism d) : (timeEnd p,pointEnd p)∈prismShell d := by
@@ -96,7 +96,7 @@ private theorem ends_in_shell (p : Prism d) : (timeEnd p,pointEnd p)∈prismShel
     refine ⟨i,?_⟩
     rw [pointEnd,simplexOf_apply,weightsEnd,den,max_eq_right (le_of_not_ge first),hi]
     have h : (d+1:ℝ)≠0 := by positivity
-    have hzero : p.2.weights i+(1-(d+1:ℝ)*p.2.weights i-1)/(d+1:ℝ)=0 := by field_simp [h]; ring
+    have hzero : p.2.weights i+(1-(d+1:ℝ)*p.2.weights i-1)/(d+1:ℝ)=0 := by field_simp [h] <;> ring
     rw [hzero,zero_div]
 
 private theorem den_eq_one (p : Prism d) (hp : p∈prismShell d) : den p=1 := by
@@ -113,7 +113,7 @@ private theorem den_eq_one (p : Prism d) (hp : p∈prismShell d) : den p=1 := by
 /-- An explicit retraction of the whole prism onto its base and sides;
 it fixes a boundary point even when several simplex weights vanish. -/
 def prismRetraction (d : ℕ) : C(Prism d,prismShell d) :=
-  ⟨fun p => ⟨(timeEnd p,pointEnd p),ends_in_shell p⟩,(timeEnd_cont.prodMk pointEnd_cont).subtype_mk _⟩
+  ⟨fun p => ⟨(timeEnd p,pointEnd p),ends_in_shell p⟩,(timeEnd_cont.prodMk pointEnd_cont).subtype_mk ends_in_shell⟩
 
 theorem prismRetraction_fixed (p : prismShell d) : prismRetraction d p.val=p := by
   have h := den_eq_one p.val p.property
@@ -149,16 +149,18 @@ theorem extend_simplex_face_tracks (n : ℕ) (f : C(Dom (n+1),Y))
     obtain h | ⟨i,hi⟩ := v.property
     · exact ⟨none,h⟩
     · exact ⟨some i,hi⟩
-  let omit (i : Fin (n+1)) (x : U (some i)) := omitZero i x.val.val.2 x.property
-  have co (i : Fin (n+1)) : Continuous (omit i) := by
+  let dropFace (i : Fin (n+1)) (x : U (some i)) := omitZero i x.val.val.2 x.property
+  have co (i : Fin (n+1)) : Continuous (dropFace i) := by
     apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin n)).isInducing.continuous_iff.mpr
     apply continuous_pi
     intro j
-    simpa only [Function.comp_apply,omit,omitZero_apply] using (StdSimplex.continuous_weights_apply ℝ (i.succAbove j)).comp
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))
+    let incl : U (some i) → Dom (n+1) := fun z => z.val.val.2
+    have ci : Continuous incl := continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)
+    simp only [Function.comp_apply,dropFace,omitZero_apply]
+    exact (StdSimplex.continuous_weights_apply ℝ (i.succAbove j)).comp ci
   let val : (i : Option (Fin (n+1))) → C(U i,Y)
     | none => ⟨fun z => f z.val.val.2,f.continuous.comp (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))⟩
-    | some i => ⟨fun z => move i (z.val.val.1,omit i z),(move i).continuous.comp
+    | some i => ⟨fun z => move i (z.val.val.1,dropFace i z),(move i).continuous.comp
         ((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).prodMk (co i))⟩
   have same (v : E) (i j) (hi : v∈U i) (hj : v∈U j) : val i ⟨v,hi⟩=val j ⟨v,hj⟩ := by
     cases i with
@@ -219,7 +221,7 @@ theorem extend_to_avoiding_simplex {b : ℕ} {S : Set Y} (remove : SimplexRemova
     change G (1,x)∉S
     rw [←h,face]
     exact good i v
-  obtain ⟨last,⟨changeEnd⟩,done⟩ := remove n hn endG clean
+  obtain ⟨last,⟨changeEnd⟩,lastClean⟩ := remove n hn endG clean
   let swap₀ : C(Dom (n+1)×unitInterval,unitInterval×Dom (n+1)) := ⟨Prod.swap,continuous_swap⟩
   let swap₁ : C(unitInterval×Dom (n+1),Dom (n+1)×unitInterval) := ⟨Prod.swap,continuous_swap⟩
   let left := G.comp swap₀
@@ -238,7 +240,7 @@ theorem extend_to_avoiding_simplex {b : ℕ} {S : Set Y} (remove : SimplexRemova
       exact (changeEnd.eq_fst _ (show faceMap i x∈boundarySet n from ⟨i,faceMap_zero _ _⟩)).trans (face 1 i x)
   · have same : H (1,x)=last x := (stitch_one left right meet x).trans (changeEnd.apply_one x)
     rw [same]
-    exact done x
+    exact lastClean x
 
 open FlagStarRows.Equatorial SingularSubdivision
 
@@ -251,15 +253,17 @@ theorem simplexRemoval_of_chart_cover {b : ℕ} {S : Set Y} (closed : IsClosed S
   let K := range (coordinates (d := n))
   let B := e '' boundarySet n
   have clB : IsClosed B := e.isClosedMap _ (boundarySet_closed n)
-  let F := f.comp e.symm.toContinuousMap
+  let F := f.comp (_root_.toContinuousMap e.symm)
   have fixed (x : K) (hx : x∈B) : F x∉S := by
     obtain ⟨v,hv,rfl⟩ := hx
-    simpa only [F,ContinuousMap.comp_apply,Homeomorph.toContinuousMap_apply,Homeomorph.symm_apply_apply] using clean v hv
+    change f (e.symm (e v))∉S
+    rw [e.symm_apply_apply]
+    exact clean v hv
   obtain ⟨g,⟨h⟩,_,avoid⟩ := relative_manifold_avoidance K (isCompact_range coordinates_embedding.continuous)
     (bundledSimplexCoordinatesCover n b hn) S closed cover B clB F fixed univ isOpen_univ (fun _ => mem_univ _)
   let back : C(unitInterval×Dom (n+1),Y) := ⟨fun p => h (p.1,e p.2),h.continuous.comp
     (continuous_fst.prodMk (e.continuous.comp continuous_snd))⟩
-  refine ⟨g.comp e.toContinuousMap,⟨{toContinuousMap := back,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩,
+  refine ⟨g.comp (_root_.toContinuousMap e),⟨{toContinuousMap := back,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩,
     fun x => avoid (e x)⟩
   · intro x
     exact (h.apply_zero (e x)).trans (congrArg f (e.symm_apply_apply x))
