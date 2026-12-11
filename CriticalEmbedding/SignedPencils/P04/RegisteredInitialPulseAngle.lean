@@ -22,7 +22,8 @@ local notation "IM" => 𝓘(ℝ,Eu n)
 def registeredInitialPulseAngle (data : Recipe M m k) (cols : InitialColumns M N m k)
     (F : M → Eu N) (a : M) (θ : Real.Angle) : ℝ :=
   let per : Function.Periodic (fun t => pulseK data cols (start F) (a,t)) (2*Real.pi) :=
-    PulseWindowAcceleration.acceleration_periodic _ _ _
+    PulseWindowAcceleration.acceleration_periodic (cols.spare a)
+      (fun i => data.weight i a) (fun i => cols.weak i a)
   data.pulseAmplitude a*‖per.lift θ‖
 
 theorem registeredInitialPulseAngle_carried (data : Recipe M m k) (cols : InitialColumns M N m k)
