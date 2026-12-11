@@ -79,8 +79,8 @@ theorem samplingGridCountRate_spectral {I : Type*} [Fintype I]
 
 /-- The count estimate concerns the original closed active bodies.
 Adding the sublevel loss only enlarges its valid numerical budget. -/
-theorem samplingGridCountRate_pays {I D : Type*} [Fintype I]
-    (n tags : ℕ) (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (S : Finset D)
+theorem samplingGridCountRate_pays {I «D» : Type*} [Fintype I]
+    (n tags : ℕ) (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (S : Finset «D»)
     {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 ≤ δ) (hτ : 0 ≤ τ)
     (count : (S.card : ℝ) ≤ tags * (2 * ((C : ℝ) * h ^ (-(2 : ℝ) * τ)) + 5) ^ n) :
     (samplingGridCountRate n tags C dv c).Pays h δ τ 0 (S.card : ℝ) := by
@@ -90,9 +90,9 @@ theorem samplingGridCountRate_pays {I D : Type*} [Fintype I]
 /-- The actual mesh d h^beta and cutoff radius d h^(-beta) give
 the exponent beta+beta. This original count, before its conservative
 budget enlargement, pays the calibrated tariff used by the assembly. -/
-theorem samplingGridCountRate_original_count {I D : Type*} [Fintype I]
+theorem samplingGridCountRate_original_count {I «D» : Type*} [Fintype I]
     {n r : ℕ} (P : PhysicalFeedbackParameters n r) (tags : ℕ)
-    (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (S : Finset D)
+    (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (S : Finset «D»)
     {h δ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 ≤ δ)
     (count : (S.card : ℝ) ≤ tags * (2 * ((C : ℝ) * h ^ (-(P.β + P.β))) + 5) ^ n) :
     (samplingGridCountRate n tags C dv c).Pays h δ (P.β + P.η) 0 (S.card : ℝ) := by
@@ -103,14 +103,14 @@ theorem samplingGridCountRate_original_count {I D : Type*} [Fintype I]
   have power := Real.rpow_le_rpow_of_exponent_ge hh small exponent
   have larger : 2 * ((C : ℝ) * h ^ (-(P.β + P.β))) + 5 ≤
       2 * ((C : ℝ) * h ^ (-(2 : ℝ) * (P.β + P.η))) + 5 := by
-    exact add_le_add_right (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left power C.property) (by norm_num)) 5
+    exact add_le_add (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left power C.property) (by norm_num)) le_rfl
   exact count.trans (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (by positivity) larger n) (Nat.cast_nonneg tags))
 
 section NativeParameters
 
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype ι]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
@@ -121,23 +121,23 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
 inventory. The selector pays it before any spatial lattice is built. -/
 theorem nativeGridFeedbackParameters_primary_fee (r m : ℕ) (R : Fin 3 → MixedInverseRates)
     (K : NativeGridSeedCosts) (count : ℝ≥0) :
-    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+    let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
     (K.primaryCount.loss : ℝ) * (P.β + P.η) ≤ 1 / 160 := by
   intro P
-  let inventory := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+  let inventory := nativeGridParameterLoss (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
   have paid := physicalSamplingParameters_total_fee n r (feedbackLossTotal Finset.univ inventory)
     (feedbackLossTotal_nonneg Finset.univ inventory)
-  have part := nativeGridParameterLoss_primary (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+  have part := nativeGridParameterLoss_primary (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
   exact (mul_le_mul_of_nonneg_right part (add_nonneg P.beta_pos.le P.eta_pos.le)).trans paid
 
 /-- Set delta = nu = beta in the actual selector. The local square-root
 mass loss is then smaller than the already paid full count loss. -/
 theorem nativeGridFeedbackParameters_spatial_reserve (r m : ℕ) (R : Fin 3 → MixedInverseRates)
     (K : NativeGridSeedCosts) (count : ℝ≥0) (spatial : 2 * (n : ℝ) ≤ K.primaryCount.loss) :
-    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+    let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
     spatialPrimaryLoss n P.β P.β ≤ 1 / 40 := by
   intro P
-  have fee := nativeGridFeedbackParameters_primary_fee (κ := κ) (ι := ι) (q := q) (M := M)
+  have fee := nativeGridFeedbackParameters_primary_fee (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r m R K count
   have counted := mul_le_mul_of_nonneg_right spatial (add_nonneg P.beta_pos.le P.eta_pos.le)
   have exactLoss : spatialPrimaryLoss n P.β P.β ≤ 2 * (n : ℝ) * (P.β + P.η) := by
@@ -152,44 +152,44 @@ theorem nativeGridFeedbackParameters_sampling_window {I : Type*} [Fintype I]
     (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) (count : ℝ≥0)
     (dv : I → ℕ) (c : I → Pos) (spatial : 2 * (n : ℝ) ≤ K.primaryCount.loss)
     (spectral : ∀ i, spectralCalibration n (dv i) (c i) ≤ K.primaryCount.loss) :
-    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+    let P := nativeGridFeedbackParameters (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m R K count
     P.β < P.η ∧ spatialPrimaryLoss n P.β P.β ≤ 1 / 40 ∧
       P.β + P.β ≤ 2 * (P.β + P.η) ∧
       P.detLoss < physicalFeedbackMargin r - P.β - P.β ∧
       ∀ i, 12 * (n : ℝ) * (P.β + P.β + P.β) <
         min (P.η - P.β) ((c i : ℝ) * P.η - 2 * (dv i : ℝ) * P.β) := by
   intro P
-  refine ⟨nativeGridFeedbackParameters_separated (κ := κ) (ι := ι) (q := q) (M := M)
+  refine ⟨nativeGridFeedbackParameters_separated (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r m R K count,
-    nativeGridFeedbackParameters_spatial_reserve (κ := κ) (ι := ι) (q := q) (M := M)
+    nativeGridFeedbackParameters_spatial_reserve (κ := κ) («ι» := «ι») (q := q) (M := M)
       j β basis r m R K count spatial,
     by linarith only [P.eta_pos], P.sampling_ratio_gap, ?_⟩
   intro i
-  exact nativeGridFeedbackParameters_spectral_gap (κ := κ) (ι := ι) (q := q) (M := M)
+  exact nativeGridFeedbackParameters_spectral_gap (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r m R K count (c i) (dv i) (spectral i)
 
 end NativeParameters
 
 section PhysicalAtlas
 
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
 
 @[simp] theorem NativeGridSeedCosts.physicalAtlasPrices_primaryCount
-    (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ) :
+    (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A) (r m : ℕ) :
     (K.physicalAtlasPrices A windows.window windows.closed windows.inside r m).primaryCount = K.primaryCount := rfl
 
 /-- The actual Gaussian tariff is formed using the calibrated count,
 before the atlas prices and before the single native selector. -/
 def NativeGridSeedCosts.withSpatialSampling {I : Type*} [Fintype I]
-    (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m tags : ℕ) (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (atom shape freq : ℝ≥0) : NativeGridSeedCosts :=
   K.withSpatialGaussian A windows r m (samplingGridCountRate n tags C dv c) atom shape freq
 
 @[simp] theorem NativeGridSeedCosts.withSpatialSampling_primaryCount {I : Type*} [Fintype I]
-    (K : NativeGridSeedCosts) (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (K : NativeGridSeedCosts) (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A)
     (r m tags : ℕ) (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (atom shape freq : ℝ≥0) :
     (K.withSpatialSampling A windows r m tags C dv c atom shape freq).primaryCount =
       samplingGridCountRate n tags C dv c := rfl
@@ -198,20 +198,20 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
   (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
 
 theorem pricedGridParameters_spatial_reserve
-    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ)
+    (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A) (r m : ℕ)
     (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (spatial : 2 * (n : ℝ) ≤ raw.primaryCount.loss) :
     let P := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates raw
     spatialPrimaryLoss n P.β P.β ≤ 1 / 40 := by
-  exact nativeGridFeedbackParameters_spatial_reserve (κ := κ) (ι := ι) (q := q) (M := M)
+  exact nativeGridFeedbackParameters_spatial_reserve (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r m (fun i ↦ (rates i).buffered)
     (raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m)
-    (nativeGridCountRate ι n) spatial
+    (nativeGridCountRate «ι» n) spatial
 
 /-- This is the P used by the spatial Gaussian assembly, not another
 existential witness satisfying only its spatial inequality. -/
 theorem pricedGridParameters_spatial_sampling {I : Type*} [Fintype I]
-    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m tags : ℕ)
+    (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A) (r m tags : ℕ)
     (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (atom shape freq : ℝ≥0) :
     let cost := raw.withSpatialSampling A windows r m tags C dv c atom shape freq
@@ -222,17 +222,17 @@ theorem pricedGridParameters_spatial_sampling {I : Type*} [Fintype I]
       ∀ i, 12 * (n : ℝ) * (P.β + P.β + P.β) <
         min (P.η - P.β) ((c i : ℝ) * P.η - 2 * (dv i : ℝ) * P.β) := by
   intro cost P
-  apply nativeGridFeedbackParameters_sampling_window (κ := κ) (ι := ι) (q := q) (M := M)
+  apply nativeGridFeedbackParameters_sampling_window (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r m (fun i ↦ (rates i).buffered)
     (cost.physicalAtlasPrices A windows.window windows.closed windows.inside r m)
-    (nativeGridCountRate ι n) dv c
+    (nativeGridCountRate «ι» n) dv c
   · exact samplingGridCountRate_spatial n tags C dv c
   · exact samplingGridCountRate_spectral n tags C dv c
 
 /-- The same amplitude cap pays the already purchased unit inverses,
 the grid spacing and the finite original ordinary/angular bad events. -/
 theorem exists_priced_spatial_sampling_cap {I : Type*} [Fintype I]
-    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m tags : ℕ)
+    (A : BufferedScalarAtlas «ι» n M) (windows : MixedPriceGeometry A) (r m tags : ℕ)
     (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
     (C : ℝ≥0) (dv : I → ℕ) (c : I → Pos) (atom shape freq : ℝ≥0)
     (fraction : Pos) (ordinary angular dependence : I → ℝ≥0) :
