@@ -5,6 +5,10 @@ sphere-product. The constant-polynomial slice inherits the actual
 implicit mark and the same residual target of the large system. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Set Function Filter Module Manifold
@@ -33,12 +37,16 @@ theorem RegularProjectionGerm.fixed_parameter {S : (P×W)×Z → Y} {p : P} {w :
   let ins : P →L[ℝ] P×W := ContinuousLinearMap.inl ℝ P W
   have inc : HasFDerivAt i ins p := hasFDerivAt_prodMk_left (𝕜 := ℝ) p w
   let atMark (t : P×W) : Y := S (t,z)
-  have d₀ : DifferentiableAt ℝ atMark (p,w) :=
-    (sm.differentiableAt (by simp)).comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) (p,w) z).differentiableAt
+  let freeze (t : P×W) := (t,z)
+  have ds : DifferentiableAt ℝ S (freeze (p,w)) := sm.differentiableAt (by simp)
+  have df : DifferentiableAt ℝ freeze (p,w) :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) (p,w) z).differentiableAt
+  have d₀ : DifferentiableAt ℝ atMark (i p) := ds.comp (p,w) df
   have small : fderiv ℝ (fun v : P => S ((v,w),z)) p = (fderiv ℝ atMark (p,w)).comp ins :=
     (d₀.hasFDerivAt.comp p inc).fderiv
+  have dG : DifferentiableAt ℝ G.residual (i p) := G.residual_smooth.differentiableAt (by simp)
   have dg : fderiv ℝ (G.residual ∘ i) p = (fderiv ℝ G.residual (p,w)).comp ins :=
-    ((G.residual_smooth.differentiableAt (by simp)).hasFDerivAt.comp p inc).fderiv
+    (dG.hasFDerivAt.comp p inc).fderiv
   have eq : fderiv ℝ (G.residual ∘ i) p=G.normal_read.comp (fderiv ℝ (fun v : P => S ((v,w),z)) p) := by
     rw [dg,G.normal_derivative,small] <;> rfl
   refine ⟨eq,?_,?_,?_⟩
@@ -109,7 +117,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x, v, s.val) : Host))
 local notation "Row" => frameOptionalRow (I := I₀) (M := M) (n := n) D raw z sf ds b x
 local notation "Read" => originalNominatedRead (n := n) (M := M) (f := f) (lo := lo) (hi := hi) D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset (n := n) (M := M) (f := f) (lo := lo) (hi := hi) x s c b
@@ -142,9 +150,11 @@ private theorem original_mark_read_smooth (fr : Fr) (U : Set Host)
     ContDiffOn ℝ ∞ (fun k : Mark => Read fr k.1 k.2 a.val+Offset fr k.1 k.2 u) (foot ⁻¹' U) := by
   intro foot
   have hF : ContDiff ℝ ∞ foot := contDiff_const.prodMk (contDiff_fst.prodMk contDiff_const)
-  exact (originalNominatedRead_smooth D raw z sf ds x s b _ _ _ fr _ contDiff_fst.contDiffOn contDiff_snd.contDiffOn
+  exact (originalNominatedRead_smooth (f := f) D raw z sf ds x s b (foot ⁻¹' U)
+    (Prod.fst : Mark → Ang) (Prod.snd : Mark → Nrm x) fr (fun _ => a.val) contDiff_fst.contDiffOn contDiff_snd.contDiffOn
     contDiffOn_const (fun i => (sr i).comp hF.contDiffOn (mapsTo_preimage _ _))).add
-      (originalNominatedOffset_smooth x s c b _ _ _ _ fr contDiff_fst.contDiffOn contDiff_snd.contDiffOn
+      (originalNominatedOffset_smooth (f := f) x s c b (foot ⁻¹' U)
+        (Prod.fst : Mark → Ang) (Prod.snd : Mark → Nrm x) (fun _ => u) fr contDiff_fst.contDiffOn contDiff_snd.contDiffOn
         contDiffOn_const (fun i => (hs i).comp hF.contDiffOn (mapsTo_preimage _ _)))
 
 theorem spherePolynomialEquation_smooth (hR : ∀ i,0<R i) (fr : Fr) (U : Set Host)
@@ -190,7 +200,15 @@ theorem physical_mark_injective (hR : ∀ i,0<R i)
     intro dv hd
     let ray (t : ℝ) : Mark := v+t•dv
     have path : HasDerivAt ray dv 0 := by
-      simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const dv).const_add v
+      change HasDerivAt (fun t : ℝ => (v.1 + t • dv.1, v.2 + t • dv.2)) (dv.1, dv.2) 0
+      apply HasDerivAt.prodMk
+      · apply hasDerivAt_pi.mpr
+        intro j
+        change HasDerivAt (fun t : ℝ => v.1 j + t • dv.1 j) (dv.1 j) 0
+        simpa only [id_eq, one_smul] using
+          ((hasDerivAt_id (0 : ℝ)).smul_const (dv.1 j)).const_add (v.1 j)
+      · simpa only [id_eq, one_smul] using
+          ((hasDerivAt_id (0 : ℝ)).smul_const dv.2).const_add v.2
     have at0 : HasFDerivAt F B (ray 0) := by simpa only [ray,zero_smul,add_zero] using dF
     have along : HasDerivAt (fun t : ℝ => F (ray t)) (B dv) 0 := at0.comp_hasDerivAt 0 path
     have direct := original_frame_mixed_ray (f := f) D raw z sf ds x s c b fr U hU hs sr
@@ -241,7 +259,16 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
       Surjective (fderiv ℝ (fun v : Tg => G.residual (v,u)) 0) ∧
       fderiv ℝ (fun v : Tg => G.residual (v,u)) 0 =
         G.normal_read.comp (fderiv ℝ (fun v : Tg => Eqn fr ((v,u),k)) 0) := by
-  obtain ⟨U,hU,mem,_,fr,hs,ker,sr,_,span,_,_,_⟩ := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  have localFrame := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  let U : Set Host := localFrame.choose
+  have hU : IsOpen U := localFrame.choose_spec.1
+  have mem : yAt k.1 ∈ U := localFrame.choose_spec.2.1
+  have atU := localFrame.choose_spec.2.2.2
+  let fr : Fr := atU.choose
+  have hs : ∀ j,ContDiffOn ℝ ∞ (fr j) U := atU.choose_spec.1
+  have ker := atU.choose_spec.2.1
+  have sr : ∀ i,ContDiffOn ℝ ∞ (Row fr i) U := atU.choose_spec.2.2.1
+  have span := atU.choose_spec.2.2.2.2.1
   let S : Par×Model → FC := Eqn fr
   let B (p : Par×Model) : Host := yAt p.2.1
   have smB : Continuous B := continuous_const.prodMk ((continuous_fst.comp continuous_snd).prodMk continuous_const)
@@ -255,7 +282,7 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
       fr U hU hs ker sr k u mem root simple
   let row (i : OldLine n) : Module.Dual ℝ FC := (Row fr i (yAt k.1)).toLinearMap
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
-    simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
+    simp only [Finset.card_univ,OldLine,Fintype.card_sum,Fintype.card_fin]
     omega
   have fixed : Surjective (fderiv ℝ (fun v : Tg => S ((v,u),k)) 0) :=
     energyProduct_read_onto R hR a row (chartLeft basis pivot k.2) (chartLeft_ne basis pivot k.2)
@@ -264,11 +291,17 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
         (span _ count) v (fun i => h i.val)) rank
   have full : Surjective (fderiv ℝ (fun q : Par => S (q,k)) (0,u)) := by
     let F (q : Par) : FC := S (q,k)
-    have df : DifferentiableAt ℝ F (0,u) := (baseSm.differentiableAt (by simp)).comp _
-      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0,u) k).differentiableAt
+    let insertMark (q : Par) := (q,k)
+    let insertPoly (v : Tg) := (v,u)
+    have ds : DifferentiableAt ℝ S (insertMark (0,u)) := baseSm.differentiableAt (by simp)
+    have d₁ : DifferentiableAt ℝ insertMark (0,u) :=
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) ((0,u) : Par) k).differentiableAt
+    have df : DifferentiableAt ℝ F (insertPoly 0) := ds.comp ((0,u) : Par) d₁
+    have di : HasFDerivAt insertPoly (ContinuousLinearMap.inl ℝ Tg Pol) 0 :=
+      hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u
     have h : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 =
         (fderiv ℝ F (0,u)).comp (ContinuousLinearMap.inl ℝ Tg Pol) :=
-      (df.hasFDerivAt.comp 0 (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u)).fderiv
+      (df.hasFDerivAt.comp (0 : Tg) di).fderiv
     intro y
     obtain ⟨t,ht⟩ := fixed y
     have atT : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 t = fderiv ℝ F (0,u) (t,0) :=
@@ -280,7 +313,9 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
   have zero : S ((0,u),k)=0 := (seen _ mem).mpr (by simpa only [energyHemisphere_zero R hR] using root)
   obtain ⟨G⟩ := regularProjectionGerm S (0,u) k zero baseSm full mixed
   obtain ⟨O,hO,ctr,markO,resO,all⟩ := G.uniform_if (valid.mono fun q hq => smooth.contDiffAt (op.mem_nhds hq))
-  obtain ⟨norm,small,_,_⟩ := G.fixed_parameter baseSm fixed
+  have restricted := G.fixed_parameter baseSm fixed
+  have norm := restricted.1
+  have small := restricted.2.1
   have lifted : Tendsto (fun q => (q,G.mark q)) (𝓝 (0,u)) (𝓝 ((0,u),k)) := by
     have h : ContinuousAt (fun q : Par => (q,G.mark q)) (0,u) := continuousAt_id.prodMk G.mark_smooth.continuousAt
     simpa only [G.mark_at] using h.tendsto
@@ -313,9 +348,10 @@ theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric �
       Surjective (fderiv ℝ (fun v : Tg => G.residual (v,u)) 0) ∧
       fderiv ℝ (fun v : Tg => G.residual (v,u)) 0 =
         G.normal_read.comp (fderiv ℝ (fun v : Tg => Eqn fr ((v,u),k)) 0) := by
-  obtain ⟨fr,G,O,_,verified⟩ := physical_sphere_polynomial_normal_with_frame (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pivot
+  have result := physical_sphere_polynomial_normal_with_frame (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a basis pivot
     metric hn κ frames hR hf hsol rank u k root simple
-  exact ⟨fr,G,O,verified⟩
+  exact ⟨result.choose,result.choose_spec.choose,result.choose_spec.choose_spec.choose,
+    result.choose_spec.choose_spec.choose_spec.2⟩
 
 #print axioms RegularProjectionGerm.fixed_parameter
 #print axioms spherePolynomialEquation
