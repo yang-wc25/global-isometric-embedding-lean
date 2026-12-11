@@ -541,9 +541,9 @@ private theorem nativeLeft_complex {N : Type*} [NormedAddCommGroup N] [NormedSpa
     (∑ a,(actualLeftCoordinates C frame q hq l a:ℂ)*
       ((f (frame a:S):ℂ)+(g (frame a:S):ℂ)*Complex.I)) =
       (f (q l):ℂ)+(g (q l):ℂ)*Complex.I := by
-  let λ₀ := actualLeftCoordinates C frame q hq
+  let «λ₀» := actualLeftCoordinates C frame q hq
   have m (k : StrongDual ℝ S) :
-      ∑ a,(λ₀ l a:ℂ)*(k (frame a:S):ℂ)=(k (q l):ℂ) := by
+      ∑ a,(«λ₀» l a:ℂ)*(k (frame a:S):ℂ)=(k (q l):ℂ) := by
     exact_mod_cast actualLeftCoordinates_read C frame q hq k l
   simp only [mul_add,← mul_assoc,Finset.sum_add_distrib,← Finset.sum_mul]
   rw [m,m]

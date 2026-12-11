@@ -15,7 +15,7 @@ namespace CriticalEmbedding.SignedPencils.P04
 
 open Set Manifold GlobalEmbedding.Paper
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.FiniteInstallationFamily
-open scoped Classical InnerProductSpace
+open scoped Classical InnerProductSpace ContDiff
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {M : Type*} {n k : ℕ} [TopologicalSpace M] [CompactSpace M]
@@ -38,7 +38,9 @@ theorem registered_pulse_norm_bounds (k : ℕ) :
     ⟨(carries.inner_eq x _ _ (valid.spare_mem x) (valid.weak_mem i x h)).trans (valid.spare_weak i x h),
       (carries.inner_eq x _ _ (valid.weak_mem i x h) (valid.weak_mem i x h)).trans (valid.weak_inner i x h)⟩
   obtain ⟨floor,cap,_⟩ := reserve (Eu N) p (fun i => data.weight i x) v hp (fun i => valid.weight_abs i x) hv θ
-  exact ⟨by simpa only [zero_smul,sub_zero] using floor 0 le_rfl,cap⟩
+  have hf : c ≤ ‖PulseWindowAcceleration.acceleration p (fun i => data.weight i x) v θ‖ := by
+    simpa only [zero_smul,sub_zero] using floor 0 le_rfl
+  exact ⟨hf,cap⟩
 
 /-- Select the pulse interval from the fixed amplitude and weak count,
 before the D election. Every later solved recipe with this amplitude

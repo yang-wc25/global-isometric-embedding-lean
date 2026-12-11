@@ -13,7 +13,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P04
 
 open Matrix Set Module Manifold GlobalEmbedding.Paper GlobalEmbedding.Upgrade
-open CriticalEmbedding.Endpoint CriticalEmbedding.Reference CriticalEmbedding.Incidence CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Endpoint CriticalEmbedding.Reference CriticalEmbedding.Incidence CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Installation.TerminalMetricBudget
 open CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket CriticalEmbedding.Installation.SlowDebit
@@ -89,11 +89,11 @@ theorem registered_carried_weak_vector (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fi
     calc
       _ = inner ℝ (basis x ei) (basis x ((basis x).symm v)) := by rw [LinearIsometryEquiv.apply_symm_apply]
       _ = inner ℝ ei ((basis x).symm v) := (basis x).inner_map_map _ _
-      _ = _ := EuclideanSpace.basisFun_inner ((basis x).symm v) i
+      _ = _ := by simp [ei, EuclideanSpace.basisFun_apply, EuclideanSpace.inner_single_left, v]
   have readMaster (l : MasterEntry four) (j : Fin 2) :
       inner ℝ (f.frame y e) (registeredPacketMode w y (.inr l,j)) = 0 := by
     rw [ax,master,real_inner_smul_right]
-    simp only [Q,axis,terminalWeak_named,mul_zero]
+    simp only [Q,axis,x,terminalWeak_named,mul_zero]
   have spare : f.kind a=.spare ∧ f.modelWeight w.C a y=0 :=
     recipeTerminalFrame_spare names data χ w.C inv w.point axes accel i y
   have gain : f.gain w.C a y = 1 := by simp [OldFrame.gain,spare.1]
@@ -104,7 +104,7 @@ theorem registered_carried_weak_vector (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fi
     materialSquareRow ((terminalCovectorBasis b).equivFun ξ) h + f.gain w.C a y *
     (∑ t : Label four × Fin 2, inner ℝ (f.frame y e) (registeredPacketMode w y t) *
       materialSquareRow ((terminalCovectorBasis b).equivFun (fderiv ℝ (w.main.phase t.1) x)) h) = _
-  have ne : f.kind a ≠ .ordinary := by rw [spare.1]; decide
+  have ne : f.kind a ≠ .ordinary := by rw [spare.1]; intro hc; cases hc
   simp only [if_neg ne,spare.2,gain,one_mul,mul_zero,zero_mul,zero_add]
   rw [Fintype.sum_prod_type,Fintype.sum_sum_type]
   simp only [readWeak,readMaster,phase,zero_mul,Finset.sum_const_zero,add_zero] <;> rfl
