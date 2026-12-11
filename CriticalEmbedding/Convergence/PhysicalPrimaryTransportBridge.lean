@@ -5704,7 +5704,8 @@ theorem PhysicalSourceRowGeometry.material_row_norm_le (j : S ≃ₗ[ℝ] Symmet
   change ‖normalizedNormalShapeRow μ G col x‖ ≤ _
   rw [read]
   exact (transportPairBound (col x) (μ⁻¹ • ShapeResponse.rawHessian G x)).trans
-    (mul_le_mul column price (norm_nonneg _) (mul_nonneg hF hE))
+    (mul_le_mul column price (norm_nonneg (μ⁻¹ • ShapeResponse.rawHessian G x))
+      (mul_nonneg hF hE))
 
 /-- A bound for the divided raw Hessian buys the synthesis jet without
 a separate zeroth material-row price. All the input fields are retained. -/
@@ -6108,7 +6109,8 @@ theorem PhysicalSourceRowGeometry.material_row_norm_of_full_normal (j : S ≃ₗ
   change ‖μ⁻¹ • pair v (nativeSecondFormArray G x)‖ ≤ _
   rw [← (pair v).map_smul μ⁻¹ (nativeSecondFormArray G x)]
   exact (transportPairBound v (μ⁻¹ • nativeSecondFormArray G x)).trans
-    (mul_le_mul column price (norm_nonneg _) (mul_nonneg hF hE))
+    (mul_le_mul column price (norm_nonneg (μ⁻¹ • nativeSecondFormArray G x))
+      (mul_nonneg hF hE))
 
 /-- Purchase the actual normal part of a material coefficient and both
 Taylor readings from a funded full-curvature room and the same geometry.
