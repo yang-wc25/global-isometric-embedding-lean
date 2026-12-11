@@ -305,7 +305,7 @@ theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
 
 /-- On the same normalized map the feedback Hessian of order k is a position
 derivative of order k+2. The original second and third rows handle k=0,1. -/
-private theorem native_feedback_hessian_of_position {n : ℕ} {M : Type u} [TopologicalSpace M]
+theorem native_feedback_hessian_of_position {n : ℕ} {M : Type u} [TopologicalSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
     (A : BufferedScalarAtlas ι n M) (c : ι → E n) (e : {r : ℝ // 0 < r})
     (F : M → E (criticalDim n)) (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
