@@ -27,29 +27,32 @@ open Installation.TerminalShapeBudget Installation.FiniteInstallationFamily Inst
 open Convergence Convergence.Smoothing
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 240000
+
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] Coefficients.FlagStarRows.rewrittenPlaneFintype
+  Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private def earlierSlot {m : ℕ} (i : Fin (m+1)) (h : i≠Fin.last m) : Fin m :=
+  ⟨i.val,by
+    have ne : i.val≠m := fun eq => h (Fin.ext eq)
+    exact Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) ne⟩
+
+private theorem earlierSlot_cast {m : ℕ} (i : Fin (m+1)) (h : i≠Fin.last m) :
+    (earlierSlot i h).castSucc = i := Fin.ext rfl
 
 section Named
 
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 
 /-- The actual target may be the pulse, unlike the true payer names. -/
 def retainedTerminalTarget (s : RetainedSite n («D».beforePulse+1)) : Fin («D».beforePulse+1) :=
   upperSiteLabel s
-
-private def earlierSlot {m : ℕ} (i : Fin (m+1)) (h : i≠Fin.last m) : Fin m :=
-  ⟨i.val,by
-    have ne : i.val≠m := fun eq => h (Fin.ext eq)
-    have bounded := i.isLt
-    omega⟩
-
-private theorem earlierSlot_cast {m : ℕ} (i : Fin (m+1)) (h : i≠Fin.last m) :
-    (earlierSlot i h).castSucc = i := Fin.ext rfl
 
 /-- Select the physical paying position by its material name. The single
 excluded name is exactly the pulse chosen by this very inventory. -/
@@ -194,10 +197,12 @@ section Material
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 
 /-- The measuring layout is fixed throughout the signed coupling interval. -/
-abbrev nativeMeasuring := CoupledQuint.measuring pos «D».name (retainedTerminalTarget «D») (paidSiteColor (n:=n))
+abbrev nativeMeasuring :=
+  CoupledQuint.measuring (q := «D».beforePulse+1) (Site := RetainedSite n («D».beforePulse+1))
+    pos «D».name (retainedTerminalTarget «D») (paidSiteColor (n := n) (q := «D».beforePulse+1))
 
 /-- The baseline and the solved array in this theorem also occur in the
 paid material window. The four differentials on the right are evaluated
@@ -230,7 +235,7 @@ theorem actualFive_firsts (choices : MasterChoices n) (shift : Edge (oldIncidenc
     let β := read (b (CoupledQuint.publicCoefficient ((layout choices a).quint j)))
     let paid := receiverFiveNames «D» s p copy
     (∀ t, read (fun y => Φ y (paid t).castSucc) = fundedFiveCovector B H receiving β ε t) ∧
-    (Funding.measuring ε paid).Firsts (fun i => read (fun y => Φ y i.castSucc)) receiving receiving β 0 B H := by
+    (Funding.measuring ε paid).Firsts (fun i : Fin «D».beforePulse => read (fun y => Φ y i.castSucc)) receiving receiving β 0 B H := by
   intro a j b read receiving B H β paid
   let A := nativeMeasuring «D»
   let base := CoupledQuint.baseFields pos «D».name (layout choices) shift G ρ oldExtra θ extra
@@ -300,7 +305,7 @@ section Pairs
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 
 private theorem nativeSmooth (f : M → ℝ) (reg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ f)
     (e : OpenPartialHomeomorph M (Eu n)) (chart : e ∈ IsManifold.maximalAtlas IM ∞ M)
@@ -342,7 +347,7 @@ theorem actualThree_firsts (choices : MasterChoices n) (good : DirectedMasterFun
     let names := pairThreeNames «D» a j
     (∀ t : Fin 3, read (fun y => Φ y (names t).castSucc) = ![E,u-c • E,v-d • E] t) ∧
       (Funding.ordinary (left.val:ℝ) (right.val:ℝ) c d names).Firsts
-        (fun i => read (fun y => Φ y i.castSucc)) u v ((left.val:ℝ) • u + (right.val:ℝ) • v) E 0 0 := by
+        (fun i : Fin «D».beforePulse => read (fun y => Φ y i.castSucc)) u v ((left.val:ℝ) • u + (right.val:ℝ) • v) E 0 0 := by
   intro b read u v E c d names
   let A := nativeMeasuring «D»
   let base := CoupledQuint.baseFields pos «D».name (layout choices) shift G ρ oldExtra θ extra
@@ -395,7 +400,7 @@ section Elected
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 
 private theorem selector_disjoint {J : Type*} [Fintype J] (K : J → Set M) (f : J → M → ℝ)
     (inc : ∀ t : Finset J, (⋂ j ∈ t, tsupport (f j))=∅ ↔ (⋂ j ∈ t, K j)=∅)
@@ -444,7 +449,7 @@ theorem elected_funded_firsts {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nm
         let read (f : M → ℝ) := fderiv ℝ (f ∘ (e.symm : Eu n → M)) x
         let v := read (fun y => Φ y (retainedTerminalTarget «D» s))
         (Funding.measuring ε (receiverFiveNames «D» s p copy)).Firsts
-          (fun i => read (fun y => Φ y i.castSucc)) v v
+          (fun i : Fin «D».beforePulse => read (fun y => Φ y i.castSucc)) v v
           (read (bp (CoupledQuint.publicCoefficient ((layout choices bank).quint j)))) 0
           (read (bp (CoupledQuint.privateCoefficient j 0))) (read (bp (CoupledQuint.privateCoefficient j 1)))) ∧
       ∀ bank j (h k : OldHarmonic) (e : OpenPartialHomeomorph M (Eu n)), e∈IsManifold.maximalAtlas IM ∞ M →
@@ -454,7 +459,7 @@ theorem elected_funded_firsts {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nm
         let u := read (bp (publicFirst ((layout choices bank).left j)))
         let v := read (bp (publicFirst ((layout choices bank).right j)))
         (Funding.ordinary (h.val:ℝ) (k.val:ℝ) (choices.val.1 bank j) (choices.val.2 bank j)
-          (pairThreeNames «D» bank j)).Firsts (fun i => read (fun y => Φ y i.castSucc)) u v
+          (pairThreeNames «D» bank j)).Firsts (fun i : Fin «D».beforePulse => read (fun y => Φ y i.castSucc)) u v
           ((h.val:ℝ) • u + (k.val:ℝ) • v) (read (bp (DirectedMasterFunding.donor j))) 0 0 := by
   intro raw G base
   have hrs (j : «D».Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j) :=
@@ -492,7 +497,7 @@ section Fourier
 
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 
 /-- Place the same original material scalars under the elected integer
 rows. Replacing the slow coordinates is essential for identifying a
@@ -507,12 +512,12 @@ def registeredTerminalFourier {W : Eu n → Type*} {Nmin : Fin 2 → ℕ}
 
 private theorem extendRead {P J : Type*} [Fintype P] [Fintype J]
     (e : J ↪ P) (v : J → ℤ) (w : P → ℝ) :
-    dotProduct (fun i => (extendRegister e v i : ℝ)) w = ∑ j, (v j:ℝ)*w (e j) := by
+    dotProduct (fun i => ((extendRegister e v i : ℤ) : ℝ)) w = ∑ j, (v j:ℝ)*w (e j) := by
   classical
   unfold dotProduct
   let S := Finset.univ.image e
   calc
-    _ = ∑ i∈S, (extendRegister e v i : ℝ)*w i := by
+    _ = ∑ i∈S, ((extendRegister e v i : ℤ) : ℝ)*w i := by
       symm
       apply Finset.sum_subset (Finset.subset_univ _)
       intro i _ out
@@ -545,7 +550,7 @@ theorem registeredTerminalFourier_public {W : Eu n → Type*} {Nmin : Fin 2 → 
     (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) W)
     (z : NativeInteger n pos Nmin) (raw : «D».Inputs → M → ℝ) (inv : Eu n → M)
     (a : Fin 2) (p : Fin (count n) × Fin 3) :
-    let F := registeredTerminalFourier «D» T z raw inv
+    let F : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) W := registeredTerminalFourier «D» T z raw inv
     let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
     F.read (F.masterRow (⟨a,p.1⟩,p.2)) =
       CoupledQuint.bankPotential G a (CoupledQuint.publicCoefficient p) ∘ inv := by
@@ -561,7 +566,7 @@ theorem registeredTerminalFourier_public {W : Eu n → Type*} {Nmin : Fin 2 → 
   have entry (i : Fin 2) :
       F.read (extendRegister reg (fun j => z.elementary a (.inr (p.1,i),j))) x =
         publicScalar (fundedTorusAxis n) z raw a p.1 i (inv x) := by
-    change dotProduct (fun k => (extendRegister reg (fun j => z.elementary a (.inr (p.1,i),j)) k : ℝ)) slow = _
+    change dotProduct (fun k => ((extendRegister reg (fun j => z.elementary a (.inr (p.1,i),j)) k : ℤ) : ℝ)) slow = _
     rw [extendRead,publicScalar_eq]
     simp only [coordinate]
   change F.read (F.masterRow (⟨a,p.1⟩,p.2)) x = CoupledQuint.bankPotential G a (CoupledQuint.publicCoefficient p) (inv x)
@@ -612,7 +617,11 @@ theorem fundedPair_angularFirst (p : MainPacket Reg Lab n d N)
       TerminalFourierData.harmonicOrder h • p.row i + TerminalFourierData.harmonicOrder k • p.row j,
       TerminalFourierData.harmonicOrder h • p.row i - TerminalFourierData.harmonicOrder k • p.row j,
       TerminalFourierData.harmonicOrder h • p.row i + TerminalFourierData.harmonicOrder k • p.row j] ch) = _
-    fin_cases ch <;> simp [a,b,rightChannelSign,MainPacket.phase,Pi.smul_apply,zsmul_eq_mul,sub_eq_add_neg]
+    have scaled (r : ℤ) (l : Lab) :
+        p.slow y ((r : Reg → ℤ) * p.row l) = (r : ℝ) * p.slow y (p.row l) := by
+      simpa only [zsmul_eq_mul] using
+        (show p.slow y (r • p.row l) = r • p.slow y (p.row l) by rw [map_zsmul])
+    fin_cases ch <;> simp [a,b,rightChannelSign,MainPacket.phase,Pi.smul_apply,zsmul_eq_mul,sub_eq_add_neg,scaled]
   change fderiv ℝ (p.eventPhase _) x = _
   rw [φ]
   exact ((hi.hasFDerivAt.const_smul a).add (hj.hasFDerivAt.const_smul b)).fderiv
@@ -625,7 +634,7 @@ open Incidence.ActualCopies
 
 variable {n N : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Src" => Eu n
@@ -639,7 +648,8 @@ abbrev nativeSiteMenu (base : SlowDebit.FourPartData O (OldLabel n) Ax (PublicMo
     (V : Ax → Fin (colors n) → ℝ) :=
   SiteCodeMenu.fromCode base (retainedTerminalTarget «D») (fun s => cut s ∘ inv) (fundedReceiver «D».name) C V
 
-variable {four : SlowDebit.FourPartData O (OldLabel n) Ax (PublicMode n) Site Src}
+variable {four : SlowDebit.FourPartData O (OldLabel n) (Fin («D».beforePulse+1))
+  (PublicMode n) (RetainedSite n («D».beforePulse+1)) (EuclideanSpace ℝ (Fin n))}
 
 def invoicePrimary (a : MasterEntry four) : Primary (count n) :=
   primaryEquiv (count n) (a.2.2.1.val.2,a.2.2.2)
@@ -778,11 +788,11 @@ theorem receiverPlan_firsts_of_elected {Nmin : Fin 2 → ℕ}
       let bp := CoupledQuint.bankPotential G bank
       let v := read (fun y => Φ y (retainedTerminalTarget «D» s))
       (Funding.measuring ε (receiverFiveNames «D» s prim copy)).Firsts
-        (fun i => read (fun y => Φ y i.castSucc)) v v
+        (fun i : Fin «D».beforePulse => read (fun y => Φ y i.castSucc)) v v
         (read (bp (CoupledQuint.publicCoefficient ((layout choices bank).quint j)))) 0
         (read (bp (CoupledQuint.privateCoefficient j 0))) (read (bp (CoupledQuint.privateCoefficient j 1)))) →
     ∀ o copy, plan.partition o copy x * p.amplitude size (.inr o) x ≠ 0 →
-      (plan.scheme o copy).Firsts (fun i => read (fun y => Φ y i.castSucc))
+      (plan.scheme o copy).Firsts (fun i : Fin «D».beforePulse => read (fun y => Φ y i.castSucc))
         (p.firstLeft first (.inr o) x) (p.firstRight first (.inr o) x) (p.angularFirst (.inr o) x)
         (plan.shiftFirst o copy x) (plan.baseFirst o copy x) (plan.stepFirst o copy x) := by
   intro F data G p plan size read first paid o copy charged
@@ -814,22 +824,18 @@ open Incidence.ActualCopies
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "BankGroup" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 theorem receiverFiveNames_copyOf (s : Site) (p : Primary (count n)) (b : Fin 2) (t : Fin 5) :
     copyOf («D».name (receiverFiveNames «D» s p b t).castSucc) =
       some ((fundedReceiver «D».name (retainedTerminalTarget «D» s),.inl (p,paidSiteColor s)),b) := by
-  change copyOf («D».name (bankPayer «D» _ _).castSucc) = _
-  rw [bankPayer_cast,«D».name.apply_symm_apply]
-  rfl
+  simp only [receiverFiveNames, bankPayer_cast, Equiv.apply_symm_apply] <;> rfl
 
 theorem pairThreeNames_copyOf (a : Fin 2) (j : PairIndex (count n)) (b : Fin 2) (t : Fin 3) :
-    copyOf («D».name (pairThreeNames «D» a (j,b) t).castSucc) = some ((a,.inr j),b) := by
-  change copyOf («D».name (bankPayer «D» _ _).castSucc) = _
-  rw [bankPayer_cast,«D».name.apply_symm_apply]
-  rfl
+    copyOf («D».name (pairThreeNames «D» a (j,b) t).castSucc) = some (((a,.inr j) : BankGroup),b) := by
+  simp only [pairThreeNames, bankPayer_cast, Equiv.apply_symm_apply] <;> rfl
 
 /-- One genuine copy partition works simultaneously for every member
 of both kinds of payment. Each payer's actual strength gives the full
@@ -876,7 +882,7 @@ open Incidence.ActualCopies
 variable {n N : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
-variable («D» : NativeInventory IM M n pos)
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Ax" => Fin («D».beforePulse+1)
 local notation "Src" => Eu n
