@@ -140,7 +140,8 @@ theorem freePacketColumn_smooth (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
 
 variable (c : M)
 local notation "chart" => extChartAt IM c
-local notation "H" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+local notation "H" => nativeIntegerHeldChart (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε
 local notation "Rows" => (Fin («D».beforePulse+1) → ℝ)
 local notation "Val" => ((Y →L[ℝ] Paid)×(Y →L[ℝ] Amb))
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -178,7 +179,8 @@ theorem freeMaterialPacket_smooth (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞
     exact (Real.contDiffAt_sqrt ne).comp_contDiffWithinAt y
       ((pulseWeightSquare_smooth 4).comp_contDiffOn pArgs y hy)
   apply ContDiffOn.prodMk
-  · exact (nativeIntegerHeldChart_smooth b c «D» raw z m ρ θ d ds δ C code ε hf hd hs).comp
+  · exact (nativeIntegerHeldChart_smooth (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε hf hd hs).comp
       (contDiff_fst.contDiffOn.prodMk (((contDiff_fst.comp contDiff_snd).contDiffOn).prodMk root))
       (fun y hy => ⟨hy.1,mem_univ _⟩)
   · apply ContDiffOn.sum
