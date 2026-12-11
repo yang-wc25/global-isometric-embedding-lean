@@ -127,7 +127,8 @@ theorem put_read_atom (i : ι) (k : ℕ) (σ : Simplex (Sheets T i) k) :
       apply (coordinates T i).injective
       change coordinates T i (sectionMap T i (base T i (a u)))=coordinates T i (deck T i (a u))
       rw [section_coordinates,components,over_chart,flip_chart]
-      apply Prod.ext rfl
+      refine Prod.ext ?_ ?_
+      · rfl
       apply Subtype.ext
       change 1= -(sign T i (a u)).val
       rw [same,neg]
@@ -170,8 +171,9 @@ theorem product_vertex (i : ι) (c : ℕ) (pos : 0<c) (a : Module.Basis (Fin c) 
   have eq := LocalSignedNormalProduct.product_vertex_read (deck T i) (base T i) (sign T i)
     (over_chart T i) (flip_chart T i) Y c pos d h σ
   change normalRead Y pos a ((LocalRelativeHomology.integral c).map _ (classOf _ c (atVertex _ σ)))=_
-  rw [eq,map_zsmul]
+  refine (congrArg (normalRead Y pos a) eq).trans ?_
+  rw [map_zsmul]
   simp only [h,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
-  exact primitive_sheet T i _
+  exact primitive_sheet T i (TopCat.toSSetObjEquiv (Sheets T i) _ σ (.single 0))
 
 end CriticalEmbedding.Coefficients.SignedNormalCharts
