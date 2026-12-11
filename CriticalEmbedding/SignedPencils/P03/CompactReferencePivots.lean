@@ -31,7 +31,7 @@ private theorem center_pivot_product_ball (C : Q × M → Z →L[ℝ] Y)
     supportedKernelRightBlock.comp (supportedRankKernelChartOperator B ha)
   have hbase : (L B).IsInvertible :=
     ⟨ContinuousLinearEquiv.refl ℝ B.kerᗮ,(supportedRankKernelChartOperator_right B ha).symm⟩
-  have he : (fun z => L (C z)) ⁻¹' {D | D.IsInvertible} ∈ 𝓝 (q₀,a) :=
+  have he : (fun z => L (C z)) ⁻¹' {A | A.IsInvertible} ∈ 𝓝 (q₀,a) :=
     (L.continuous.continuousAt.comp hC).preimage_mem_nhds
       (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hbase)
   obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp he
