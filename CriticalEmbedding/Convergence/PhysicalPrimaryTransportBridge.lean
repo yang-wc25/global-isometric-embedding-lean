@@ -1774,8 +1774,8 @@ theorem terminal_divided_native_second_form (Fout F inc : X → Y) (c : X) (s : 
     rw [Submodule.starProjection_orthogonal_val]
   rw [native_hessian_apply F c s y v w (reg.contDiffAt (openedΩ.mem_nhds (points hy))), split]
   dsimp only [z]
-  simp only [map_add,map_smul,map_sub,smul_sub,smul_smul,cancel,inv_mul_cancel₀ nz,one_smul]
-  abel
+  simp only [map_add,map_smul,map_sub,smul_add,smul_sub,smul_smul,cancel,inv_mul_cancel₀ nz,one_smul]
+  all_goals abel
 
 private theorem terminal_native_budget_congr {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {J : ℕ} {O : Set X} (op : IsOpen O) {f g : X → V} {B : ℝ} (eqn : EqOn g f O)
@@ -2506,6 +2506,18 @@ private theorem transport_eval_sub {U V W : Type*}
     (a b : U) (v : V) : L b v = L a v - L (a-b) v := by
   rw [map_sub, ContinuousLinearMap.sub_apply, sub_sub_cancel]
 
+private theorem transport_recenter_point {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (Q : ℕ) (d : Pos) (O : Set X) (x z t : X) (F g : X → W) (B : ℝ)
+    (sF : ContDiffOn ℝ ∞ F O) (hB : 0 ≤ B)
+    (same : F = fun y => g (-z+y)) (spot : -z+x=t)
+    (paid : ∀ k ≤ Q, (d:ℝ)^k * ‖iteratedFDeriv ℝ k g t‖ ≤ B) :
+    ForcingJet Q d O {x} F B := by
+  apply primaryTaylor_point Q d O x F B sF hB
+  intro k hk
+  rw [same, iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := g) k (-z) x, spot]
+  exact paid k hk
+
+set_option diagnostics true in
 private theorem transport_anchor_taylor («G» f : X → Y) (cov : X) (μ : ℝ) (hμ : 0 < μ)
     (b d : Pos) (Q : ℕ) (z V : X) {O : Set X} (op : IsOpen O)
     (sG : ContDiffOn ℝ ∞ «G» O) (constant : ∀ y ∈ O, primaryLowered «G» f y = cov)
@@ -2520,15 +2532,10 @@ private theorem transport_anchor_taylor («G» f : X → Y) (cov : X) (μ : ℝ)
     ContDiffOn ℝ ∞ err O →
     ForcingJet Q d O {x} (fun y => (fderiv ℝ «G» x).adjoint (err y)) ((2^(Q+1)*C*W)*R) := by
   intro x seg err C R inside sf cost hess se
-  let A := fderiv ℝ «G»
   have w0 := cost.1
   have ratio0 : 0 ≤ (d:ℝ)/(b:ℝ) := div_nonneg d.property.le b.property.le
   have r0 : 0 ≤ R := mul_nonneg (pow_nonneg ratio0 _) (pow_nonneg ((norm_nonneg V).trans (le_max_right 1 _)) _)
   have c0 : 0 ≤ C := mul_nonneg (mul_nonneg hμ.le hP) (b.property.le.trans (le_max_left _ _))
-  let E₀ := fun v => f (z+v)-frechetTaylor f Q z v
-  have tr : err = fun y => E₀ (-z+y) := by
-    funext y
-    simp only [err,E₀,show -z+y=y-z by abel,show z+(y-z)=y by abel]
   have spot : -z+x=(d:ℝ) • V := by dsimp only [x]; abel
   have relax (B : ℝ) (hb : 0 ≤ B) (k : ℕ) (hk : k ≤ Q) :
       B*((d:ℝ)/b)^(Q+1)*‖V‖^(Q-k+1)/((Q-k).factorial:ℝ) ≤ B*R := by
@@ -2539,14 +2546,19 @@ private theorem transport_anchor_taylor («G» f : X → Y) (cov : X) (μ : ℝ)
       ((pow_le_pow_left₀ (norm_nonneg _) (le_max_right 1 _) _).trans
         (pow_le_pow_right₀ (le_max_left 1 ‖V‖) (by omega))) (mul_nonneg hb (pow_nonneg ratio0 _))
   have frozen0 : 0 ≤ (2:ℝ)^(Q+1)*C*W := mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) c0) w0
-  exact primaryTaylor_point Q d O x (fun y => (A x).adjoint (err y))
-    ((2^(Q+1)*C*W)*R) ((A x).adjoint.contDiff.comp_contDiffOn se) (mul_nonneg frozen0 r0) (by
-      intro k hk
-      have tr₂ : (fun y => (A x).adjoint (err y)) = fun y => (fun v => (A x).adjoint (E₀ v)) (-z+y) :=
-        congrArg (fun g y => (A x).adjoint (g y)) tr
-      rw [tr₂,iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := fun v : X => (A x).adjoint (E₀ v)) k (-z) x,spot]
-      exact (primary_constant_lowered_taylor_read «G» f cov μ hμ P hP b d Q op sG sf constant z V W
-        inside hess cost k hk).trans (relax _ frozen0 k hk))
+  let L : Y →L[ℝ] X := (fderiv ℝ «G» x).adjoint
+  let F : X → X := fun y => L (err y)
+  let g : X → X := fun v => L (f (z+v)-frechetTaylor f Q z v)
+  let B : ℝ := (2:ℝ)^(Q+1)*C*W
+  have same : F = fun y => g (-z+y) := by
+    funext y
+    dsimp only [F,err,g]
+    rw [show -z+y=y-z by abel,show z+(y-z)=y by abel]
+  have raw : ∀ k ≤ Q, (d:ℝ)^k*‖iteratedFDeriv ℝ k g ((d:ℝ) • V)‖ ≤
+      B*((d:ℝ)/b)^(Q+1)*‖V‖^(Q-k+1)/((Q-k).factorial:ℝ) :=
+    primary_constant_lowered_taylor_read «G» f cov μ hμ P hP b d Q op sG sf constant z V W inside hess cost
+  exact transport_recenter_point Q d O x z ((d:ℝ) • V) F g (B*R) (L.contDiff.comp_contDiffOn se)
+    (mul_nonneg frozen0 r0) same spot (fun k hk => (raw k hk).trans (relax B frozen0 k hk))
 
 set_option maxHeartbeats 1400000 in
 private theorem movingTaylorOfConstant («G» f : X → Y) (cov : X) (μ : ℝ) (hμ : 0 < μ)
@@ -3115,12 +3127,13 @@ theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw
     simp only [add_zero,inner_zero_right] at read
     change inner ℝ (fderiv ℝ (fun _ : X => a) x u) w + inner ℝ (fderiv ℝ (fun _ : X => a) x w) u-
       2*inner ℝ (primaryChristoffel «G» x u w) a = (-2)*inner ℝ (Riesz x a) (ShapeResponse.rawHessian «G» x u w)
-    simp only [fderiv_const,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,←read]
+    have dc : fderiv ℝ (fun _ : X => a) x = 0 := (hasFDerivAt_const (𝕜:=ℝ) a x).fderiv
+    simp only [dc,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,←read]
     rw [real_inner_comm (Riesz x a)]
     ring
   change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm «G» (fun _ => a) x) = _
   rw [same,map_smul,smul_smul]
-  norm_num
+  norm_num <;> rfl
 
 theorem PhysicalSourceRowGeometry.tangent_and_constant_stress_jets
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (cG G₀ H : ℝ) (hc : 0<cG) (hg : 0≤G₀) (hH : 0≤H) :
@@ -3590,7 +3603,7 @@ theorem fixedGaussian_sourceProjection_of_joint_lowered_taylor (S T : FixedGauss
   rw [show incrementsCoordinateMetricVariation «G» Δ x u w = _ from
     increments_metric_variation_lowered_pairings «G» Δ x u w (sG.of_le (by simp)) dΔ]
   simp only [Pi.smul_apply,ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
-  rw [real_inner_comm w (fderiv ℝ l x u),real_inner_comm u (fderiv ℝ l x w)]
+  rw [real_inner_comm (fderiv ℝ l x u) w,real_inner_comm (fderiv ℝ l x w) u]
   unfold l ShapeResponse.rawHessian
   linarith only [congrArg (fun a : ℝ => μ⁻¹*a) read]
 
@@ -4212,6 +4225,7 @@ private theorem transport_joint_in_chart (T : FixedGaussianSite n M) (F : M → 
   subst G'
   exact fixedGaussian_joint_cutoff_projection T F sf s r hr j frame str α O op target θ C hθ hC hf hs
 
+set_option Elab.async false in
 /-- Both the ordinary material estimate and its placed comparison are read
 on the transported chart of the same site. The true forward material supplies
 its chart and its entire reconstructed position in these coordinates. -/
@@ -4278,15 +4292,34 @@ theorem exists_transported_pivot_joint_projection {«ι» P₀ : Type*} [Fintype
   let idStrength := fun _ : E n => ContinuousLinearMap.id ℝ (E k)
   have trueShape : PhysicalShapeRowSource site.slope α «G» «D».frame idStrength «D».domain :=
     ⟨shape.positive,shape.regular,shape.floor⟩
-  obtain ⟨C,amp,cut,tail,hC,ha,hcut,ht,source⟩ := exists_ordinary_pivot_outer_metric_jets
+  have pricePack := exists_ordinary_pivot_outer_metric_jets
     (F:=site.G) (e:=site.chart i) (μ:=site.slope) (κ:=κ) (κ₀:=κ₀) «D» order J N α hm K Ω ck ko H ξ fs sH sξ sc symm pd χ compact smooth one trueShape geo.immersion
-  refine ⟨C,amp,cut,tail,hC,ha,hcut,ht,?_⟩
+  let C := pricePack.choose
+  have amps := pricePack.choose_spec
+  let amp := amps.choose
+  have cuts := amps.choose_spec
+  let cut := cuts.choose
+  have tails := cuts.choose_spec
+  let tail := tails.choose
+  have estimates := tails.choose_spec
+  have source := estimates.2.2.2.2
+  refine ⟨C,amp,cut,tail,estimates.1,estimates.2.1,estimates.2.2.1,estimates.2.2.2.1,?_⟩
   intro p hp z hz b₀ l sample basis dim ordinary pair Z rows L B T M₀ W H' ξ' P probe cols unit card reserve vs
-  obtain ⟨U,opU,zu,uO,localPrice⟩ := source p hp z hz b₀ l sample basis dim ordinary probe cols unit card reserve
-  refine ⟨U,opU,zu,uO,?_⟩
+  have neighborhoods := source p hp z hz b₀ l sample basis dim ordinary probe cols unit card reserve
+  let U := neighborhoods.choose
+  have localData := neighborhoods.choose_spec
+  have opU : IsOpen U := localData.1
+  have uO : U ⊆ O := localData.2.2.1
+  have localPrice := localData.2.2.2
+  refine ⟨U,opU,localData.2.1,uO,?_⟩
   intro A aU compactA
-  obtain ⟨C₀,P₁,h₀,h₁,table⟩ := localPrice A aU compactA
-  refine ⟨C₀,P₁,h₀,h₁,?_⟩
+  have compactData := localPrice A aU compactA
+  let C₀ := compactData.choose
+  have bounds := compactData.choose_spec
+  let P₁ := bounds.choose
+  have control := bounds.choose_spec
+  have table := control.2.2
+  refine ⟨C₀,P₁,control.1,control.2.1,?_⟩
   intro x v d b b1 db fast segment same ρ hr η forward node cov θ V y₀ cost u w t price
   have original : ForcingJet J v U {x} (fun y => θ y*(site.slope⁻¹*incrementsCoordinateMetricVariation «G» V y u w)+
       2*cutoffStress template.stress θ cov y t) price :=
@@ -4872,8 +4905,8 @@ theorem primaryTransport_normalized_jets (field : Bool → Fin 3 → ℝ → X �
     rw [show total = ∑ i, field im i t a b by funext y; simp only [total,Finset.sum_apply]]
     exact iteratedFDeriv_sum_apply (fun i _ ↦ ((regular i).contDiffAt atX).of_le (by simp))
   rw [totalJets]
-  have divided := mul_le_mul_of_nonneg_left localTaylor (inv_nonneg.mpr (pow_nonneg t.property.le _))
-  rw [← mul_assoc,inv_mul_cancel₀ (pow_ne_zero _ t.property.ne'),one_mul] at divided
+  have divided := mul_le_mul_of_nonneg_left localTaylor (inv_nonneg.mpr (pow_nonneg t.property.le (S+1)))
+  rw [← mul_assoc,inv_mul_cancel₀ (pow_ne_zero (S+1) t.property.ne'),one_mul] at divided
   apply (mul_le_mul_of_nonneg_left divided quo.le).trans_eq
   dsimp only [C,amount]
   rw [← Finset.sum_div,← Finset.sum_mul]
@@ -6601,7 +6634,7 @@ theorem exists_funded_markedReceiverRow_lowered_taylor_jets
     exact mul_le_of_le_one_left k0 small
   have paid : ForcingJet (Q+1) b O seg f W := by
     apply row.increase
-    change (2:ℝ)^(Q+1)*B*amount + |μ|*K ≤ (2:ℝ)^(Q+1)*B*amount + K
+    change (2:ℝ)^(Q+1)*B*amount + |μ| * K ≤ (2:ℝ)^(Q+1)*B*amount + K
     exact add_le_add le_rfl adjCost
   let r := fun y ↦ freeGramRightInverse (fderiv ℝ «G» y) t
   let eval : (X →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y t
