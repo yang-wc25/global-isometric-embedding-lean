@@ -71,23 +71,25 @@ theorem registered_material_chart_first (c : M) (L : Eu n ≃L[ℝ] E)
   rw [bmap]
   have value := (materialChartBasis_first b (e.map_target hx) g hg k).symm
   dsimp only [foot,registeredMaterialChartMap,Function.comp_apply]
-  simpa only [e.right_inv hx] using value
+  have hrw : (extChartAt I c) (e.symm (L x)) = L x := e.right_inv hx
+  rw [hrw] at value
+  exact value
 
 /-- The equalities consumed by each bank and receiver of the funded
 held table. All three tests use the very same native raw array, chart,
 point, terminal radius and pulse scalar. -/
-theorem registered_elected_chart_primaries (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+theorem registered_elected_chart_primaries («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
     (hr : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)) {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
     {Fib : Eu n → Type*} (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) Fib)
     (c : M) (L : Eu n ≃L[ℝ] E) (b : Basis (Fin n) ℝ E) (x : Eu n)
     (hx : L x ∈ (extChartAt I c).target) (s : ℝ) {lo hi : ℝ} (pulse : Icc lo hi)
     (a : Fin 2) (l : Fin (count n)) (h : Fin 2) :
     let foot := registeredMaterialChartMap (I:=I) c L
-    let F := registeredElectedFourier D raw z source foot
+    let F := registeredElectedFourier «D» raw z source foot
     let φ := F.read (F.masterRow ((a,l),h.castSucc))
     let primal := b.map L.symm.toLinearEquiv
     let physical := materialChartBasis b ((extChartAt I c).map_target hx)
-    let mark := registeredPhysicalPaidMark D raw (foot x) s pulse
+    let mark := registeredPhysicalPaidMark «D» raw (foot x) s pulse
     DifferentiableAt ℝ φ x ∧
       ((φ x/s : ℝ) : Real.Angle) = publicAngle (fundedTorusAxis n) z.elementary a l h mark.2.1 ∧
       ∀ k, fderiv ℝ φ x (primal k) = mvfderiv I (publicScalar (fundedTorusAxis n) z raw a l h) mark.1 (physical k) := by
@@ -95,8 +97,8 @@ theorem registered_elected_chart_primaries (D : NativeInventory I M n pos) (raw 
   let g := publicScalar (fundedTorusAxis n) z raw a l h
   have hg : ContMDiff I 𝓘(ℝ,ℝ) ∞ g := linearMaterialPotential_smooth _ _ (fun _ => hr _)
   obtain ⟨smooth,first⟩ := registered_material_chart_first c L b x hx g hg
-  have eqn : φ = g ∘ foot := registered_elected_primary_scalar D raw z source foot a l h
-  exact ⟨eqn.symm ▸ smooth,registered_elected_primary_angle D raw z source foot a l h x s pulse,
+  have eqn : φ = g ∘ foot := registered_elected_primary_scalar «D» raw z source foot a l h
+  exact ⟨eqn.symm ▸ smooth,registered_elected_primary_angle «D» raw z source foot a l h x s pulse,
     fun k => by rw [eqn]; exact first k⟩
 
 end CriticalEmbedding.SignedPencils.P04

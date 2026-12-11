@@ -42,31 +42,31 @@ private local instance (h : ℕ) (hpos : 0<h) : Fintype (RetainedFlag (RetainedP
 
 /-- The material point, the native D raw torus values divided by the
 terminal radius, and the actual pulse strength give a paid mark. -/
-def registeredPhysicalPaidMark (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+def registeredPhysicalPaidMark («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
     (x : M) (s : ℝ) {lo hi : ℝ} (pulse : Icc lo hi) : PaidMark n M lo hi :=
   (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x,pulse)
 
 /-- The reference torus angle at the constructed mark is the physical
 angle of the native scalar on every bank and either primary slot. -/
-theorem registered_physical_mark_angle (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+theorem registered_physical_mark_angle («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
     {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin) (x : M) (s : ℝ) {lo hi : ℝ} (pulse : Icc lo hi)
     (a : Fin 2) (l : Fin (count n)) (h : Fin 2) :
     ((publicScalar (fundedTorusAxis n) z raw a l h x/s : ℝ) : Real.Angle) =
-      publicAngle (fundedTorusAxis n) z.elementary a l h (registeredPhysicalPaidMark D raw x s pulse).2.1 :=
+      publicAngle (fundedTorusAxis n) z.elementary a l h (registeredPhysicalPaidMark «D» raw x s pulse).2.1 :=
   (publicAngle_physical (fundedTorusAxis n) z raw a l h s x).symm
 
 /-- At every one of the original vertical positions, the old scalar
 coefficient of the carried frame is the D multiplier. The free D
 coupling and the terminal scale have separate types and roles here. -/
 theorem registered_physical_mark_pulse {X : Type*} {m k q p rest : ℕ}
-    (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+    («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin rest)) (data : Recipe X m k) (χ : Fin m → X → ℝ)
     (inv : Eu n → X) (material : X → M) (point : Eu n → Eu n) (axes : Eu n → Eu q →ₗᵢ[ℝ] Eu p)
     (accel : X → Eu p) (C ε s : ℝ) (y : Eu n) {lo hi : ℝ}
     (pulseRange : data.pulseAmplitude (inv (point y))*‖accel (inv (point y))‖ ∈ Icc lo hi) :
     let f := recipeTerminalFrame names data χ inv point axes accel
     let x := inv (point y)
-    let mark := registeredPhysicalPaidMark D raw (material x) s
+    let mark := registeredPhysicalPaidMark «D» raw (material x) s
       ⟨data.pulseAmplitude x*‖accel x‖,pulseRange⟩
     mark.1 = material x ∧ ∀ i : Fin (m+1), let g := registeredFundedPosition names i
       (if f.kind g = .ordinary then (1:ℝ) else f.gain C g y * f.modelWeight C g y) =
@@ -77,10 +77,12 @@ theorem registered_physical_mark_pulse {X : Type*} {m k q p rest : ℕ}
   refine Fin.lastCases ?_ (fun a => ?_) i
   · have h := recipeTerminalFrame_pulse names data χ C inv point axes accel y
     dsimp only at h
-    change (if f.kind (recipePulseIndex names)=.ordinary then (1:ℝ) else
-      f.gain C (recipePulseIndex names) y * f.modelWeight C (recipePulseIndex names) y) = _
+    dsimp only
+    have hg : registeredFundedPosition names (Fin.last m) = recipePulseIndex names := by
+      simp [registeredFundedPosition, recipePulseIndex]
+    rw [hg]
     rw [h.1,h.2.2]
-    simp [OldFrame.gain,h.1,paidPulse,pulseDiagonal,mark,registeredPhysicalPaidMark,x]
+    simp [f,OldFrame.gain,h.1,paidPulse,pulseDiagonal,mark,registeredPhysicalPaidMark,x]
   · have ne : a.castSucc ≠ Fin.last m := fun eq => by
       have hv := congrArg Fin.val eq
       change a.val=m at hv
