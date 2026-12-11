@@ -22,22 +22,22 @@ open Set Filter Manifold Bundle Matrix MvPolynomial
 open scoped ContDiff Topology BigOperators Classical ComplexOrder MatrixOrder ComplexConjugate
 namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper
+open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper CriticalEmbedding.Convergence
 
 variable {n k : ℕ} {S M : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ)
+variable («D» : NormalMeanChart S k F e σ)
 local notation "X₀" => E n
 local notation "I₀" => Fin n
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 
 /-- The existing graph construction applies to the original row on its
 actual open domain. No global smooth extension of that row is assumed. -/
-theorem exists_native_kernel_graph (z₀ : X₀) (hz₀ : z₀∈D.domain) :
-    ∃ c : KernelAtlasChart D.row (D.row z₀).ker z₀,c.domain⊆D.domain := by
-  obtain ⟨U,op,here,sub,A,reg,chart⟩ := exists_local_kernel_chart D.row D.openDomain D.rowSmooth hz₀ (D.onto z₀ hz₀)
+theorem exists_native_kernel_graph (z₀ : X₀) (hz₀ : z₀∈«D».domain) :
+    ∃ c : KernelAtlasChart «D».row («D».row z₀).ker z₀,c.domain⊆«D».domain := by
+  obtain ⟨U,op,here,sub,A,reg,chart⟩ := exists_local_kernel_chart «D».row «D».openDomain «D».rowSmooth hz₀ («D».onto z₀ hz₀)
   choose eqv forward backward using chart
   refine ⟨{
     domain := U
@@ -45,29 +45,29 @@ theorem exists_native_kernel_graph (z₀ : X₀) (hz₀ : z₀∈D.domain) :
     center_mem := here
     inclusion := A
     smooth_inclusion := reg
-    coordinates := (D.row z₀).ker.orthogonalProjectionOnto
+    coordinates := («D».row z₀).ker.orthogonalProjectionOnto
     fiberEquiv := eqv
     inclusion_eq := fun z hz v => (forward z hz v).symm
     coordinates_eq := fun z hz v => (backward z hz v).symm },sub⟩
 
 section Graph
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
-variable {z₀ : X₀} (c : KernelAtlasChart D.row (D.row z₀).ker z₀)
-  (basis : Module.Basis κ ℝ (D.row z₀).ker)
+variable {z₀ : E n} (c : KernelAtlasChart «D».row («D».row z₀).ker z₀)
+  (basis : Module.Basis κ ℝ («D».row z₀).ker)
 
 /-- The basis at a new center is the image of the one early basis. -/
-def nativeGraphFrame (z : X₀) (hz : z∈c.domain) : Module.Basis κ ℝ (D.row z).ker :=
+def nativeGraphFrame (z : X₀) (hz : z∈c.domain) : Module.Basis κ ℝ («D».row z).ker :=
   basis.map (c.fiberEquiv z hz).toLinearEquiv
 
 /-- The central value is varied with the material center, while the
 observation variable uses the original oblique kernel projection. -/
 def nativeGraphRows (z x : X₀) (a : κ) : S :=
-  D.kernelPart x (c.inclusion z (basis a))
+  «D».kernelPart x (c.inclusion z (basis a))
 
 theorem nativeGraphRows_same (z : X₀) (hz : z∈c.domain) :
-    nativeGraphRows D c basis z=materialKernelRows D z (nativeGraphFrame D c basis z hz) := by
+    nativeGraphRows «D» c basis z=materialKernelRows «D» z (nativeGraphFrame «D» c basis z hz) := by
   funext x a
-  change D.kernelPart x (c.inclusion z (basis a))=D.kernelPart x ((basis.map (c.fiberEquiv z hz).toLinearEquiv) a:S)
+  change «D».kernelPart x (c.inclusion z (basis a))=«D».kernelPart x ((basis.map (c.fiberEquiv z hz).toLinearEquiv) a:S)
   rw [c.inclusion_eq z hz]
   rfl
 
@@ -77,8 +77,8 @@ def nativeGraphLeft (q : Fin 2 → S) (i : Fin 2) (a : κ) : ℝ :=
   basis.coord a (c.coordinates (q i))
 
 theorem nativeGraphLeft_same (z : X₀) (hz : z∈c.domain) (q : Fin 2 → S)
-    (hq : ∀ i,q i∈(D.row z).ker) :
-    nativeGraphLeft D c basis q=actualLeftCoordinates (D.row z) (nativeGraphFrame D c basis z hz) q hq := by
+    (hq : ∀ i,q i∈(«D».row z).ker) :
+    nativeGraphLeft «D» c basis q=actualLeftCoordinates («D».row z) (nativeGraphFrame «D» c basis z hz) q hq := by
   funext i a
   change basis.repr (c.coordinates (q i)) a=
     basis.repr ((c.fiberEquiv z hz).symm ⟨q i,hq i⟩) a
@@ -87,10 +87,10 @@ theorem nativeGraphLeft_same (z : X₀) (hz : z∈c.domain) (q : Fin 2 → S)
 /-- Keep the full operator of the actual material projection smooth. -/
 theorem nativeKernelProjector_smooth :
     ContDiffOn ℝ ∞ (fun x => ContinuousLinearMap.id ℝ S-
-      (metricRowRightInverse (D.metric x) (D.row x)).comp (D.row x)) D.domain := by
-  have inv := (contMDiffOn_metricRowRightInverse D.metric D.row D.metricSmooth.contMDiffOn
-    D.rowSmooth.contMDiffOn D.positive D.onto).contDiffOn
-  exact contDiffOn_const.sub (inv.clm_comp D.rowSmooth)
+      (metricRowRightInverse («D».metric x) («D».row x)).comp («D».row x)) «D».domain := by
+  have inv := (contMDiffOn_metricRowRightInverse «D».metric «D».row «D».metricSmooth.contMDiffOn
+    «D».rowSmooth.contMDiffOn «D».positive «D».onto).contDiffOn
+  exact contDiffOn_const.sub (inv.clm_comp «D».rowSmooth)
 
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
@@ -98,17 +98,17 @@ variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 observation projector. The two variables need not move at the same speed. -/
 theorem nativeGraphRows_joint (Ω : Set Z) (center : Z → X₀)
     (hc : ContDiffOn ℝ ∞ center Ω) (inside : MapsTo center Ω c.domain) (a : κ) :
-    ContDiffOn ℝ ∞ (fun p : Z × X₀ => nativeGraphRows D c basis (center p.1) p.2 a)
-      (Ω ×ˢ D.domain) := by
+    ContDiffOn ℝ ∞ (fun p : Z × X₀ => nativeGraphRows «D» c basis (center p.1) p.2 a)
+      (Ω ×ˢ «D».domain) := by
   have chart : ContDiffOn ℝ ∞ (fun z => c.inclusion (center z) (basis a)) Ω :=
     (c.smooth_inclusion.comp hc inside).clm_apply contDiffOn_const
-  have left := (nativeKernelProjector_smooth D).comp contDiffOn_snd (fun p hp => hp.2)
-  have right := chart.comp contDiffOn_fst (fun p hp => hp.1)
+  have left := (nativeKernelProjector_smooth «D»).comp contDiffOn_snd (fun (p : Z × X₀) (hp : p ∈ Ω ×ˢ «D».domain) => hp.2)
+  have right := chart.comp contDiffOn_fst (fun (p : Z × X₀) (hp : p ∈ Ω ×ˢ «D».domain) => hp.1)
   exact left.clm_apply right
 
 theorem nativeGraphLeft_smooth (Ω : Set Z) (q : Z → Fin 2 → S)
     (hq : ∀ i,ContDiffOn ℝ ∞ (fun p => q p i) Ω) (i : Fin 2) (a : κ) :
-    ContDiffOn ℝ ∞ (fun p => nativeGraphLeft D c basis (q p) i a) Ω :=
+    ContDiffOn ℝ ∞ (fun p => nativeGraphLeft «D» c basis (q p) i a) Ω :=
   ((basis.coord a).toContinuousLinearMap.comp c.coordinates).contDiff.comp_contDiffOn (hq i)
 
 /-- The carrier entries use the original covector coordinates. The
@@ -117,35 +117,35 @@ theorem nativeGraphSymbol_joint (Ω : Set Z) (center : Z → X₀) (ξ : Z → S
     (hc : ContDiffOn ℝ ∞ center Ω) (inside : MapsTo center Ω c.domain)
     (hξ : ContDiffOn ℝ ∞ ξ Ω) (a : κ) (i : I₀) :
     ContDiffOn ℝ ∞ (fun p : Z × X₀ =>
-      physicalKernelSymbol D.stress (nativeGraphRows D c basis (center p.1)) (ξ p.1) p.2 a i)
-      (Ω ×ˢ D.domain) := by
-  have rows := nativeGraphRows_joint D c basis Ω center hc inside a
-  have key := hξ.comp contDiffOn_fst (fun p hp => hp.1)
+      physicalKernelSymbol «D».stress (nativeGraphRows «D» c basis (center p.1)) (ξ p.1) p.2 a i)
+      (Ω ×ˢ «D».domain) := by
+  have rows := nativeGraphRows_joint «D» c basis Ω center hc inside a
+  have key := hξ.comp contDiffOn_fst (fun (p : Z × X₀) (hp : p ∈ Ω ×ˢ «D».domain) => hp.1)
   have terms (l : I₀) : ContDiffOn ℝ ∞ (fun p : Z × X₀ =>
-      ((ξ p.1) (e₀ l):ℂ)*physicalKernelSymbol D.stress
-        (nativeGraphRows D c basis (center p.1)) (InnerProductSpace.toDual ℝ X₀ (e₀ l)) p.2 a i)
-      (Ω ×ˢ D.domain) :=
+      ((ξ p.1) (e₀ l):ℂ)*physicalKernelSymbol «D».stress
+        (nativeGraphRows «D» c basis (center p.1)) (InnerProductSpace.toDual ℝ X₀ (e₀ l)) p.2 a i)
+      (Ω ×ˢ «D».domain) :=
     (Complex.ofRealCLM.contDiff.comp_contDiffOn (key.clm_apply contDiffOn_const)).mul
       (Complex.ofRealCLM.contDiff.comp_contDiffOn
-        ((mixedStressCovector D.stress (InnerProductSpace.toDual ℝ X₀ (e₀ l))
+        ((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ X₀ (e₀ l))
           (InnerProductSpace.toDual ℝ X₀ (e₀ i))).contDiff.comp_contDiffOn rows))
   apply (ContDiffOn.sum fun l _ => terms l).congr
   intro p _
-  exact physicalKernelSymbol_coordinates D.stress _ _ _ a i
+  exact physicalKernelSymbol_coordinates «D».stress _ _ _ a i
 
 /-- The genuine connection matrix uses the same graph family and the
 actual Levi-Civita form of G at the observation point. -/
 theorem nativeGraphConnection_joint (Ω : Set Z) (center : Z → X₀) (hc : ContDiffOn ℝ ∞ center Ω)
     (inside : MapsTo center Ω c.domain) (G : X₀ → E (criticalDim n))
-    (hG : ContDiffOn ℝ ∞ G D.domain) (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ G x))
+    (hG : ContDiffOn ℝ ∞ G «D».domain) (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ G x))
     (a : κ) (i : I₀) :
     ContDiffOn ℝ ∞ (fun p : Z × X₀ =>
-      physicalConnectionMatrix D.stress G (nativeGraphRows D c basis (center p.1)) p.2 a i)
-      (Ω ×ˢ D.domain) := by
-  have form := (homogeneousStress_smooth D.stress G (fun _ => e₀ i) D.openDomain hG imm contDiffOn_const).comp
-    contDiffOn_snd (fun p hp => hp.2)
+      physicalConnectionMatrix «D».stress G (nativeGraphRows «D» c basis (center p.1)) p.2 a i)
+      (Ω ×ˢ «D».domain) := by
+  have form := (homogeneousStress_smooth «D».stress G (fun _ => e₀ i) «D».openDomain hG imm contDiffOn_const).comp
+    contDiffOn_snd (fun (p : Z × X₀) (hp : p ∈ Ω ×ˢ «D».domain) => hp.2)
   exact Complex.ofRealCLM.contDiff.comp_contDiffOn (form.clm_apply
-    (nativeGraphRows_joint D c basis Ω center hc inside a))
+    (nativeGraphRows_joint «D» c basis Ω center hc inside a))
 
 end Graph
 
@@ -170,22 +170,22 @@ private theorem complex_left_onto {ν : Type*} [Fintype ν] [DecidableEq ν]
 /-- The actual ordinary sample forces rank n-2 over C. Positivity is
 used on the projected pair, so no independently full left matrix is
 passed to this theorem. -/
-theorem ordinary_physical_symbol_rank (z : X₀) (hz : z∈D.domain) (ξ : StrongDual ℝ X₀)
+theorem ordinary_physical_symbol_rank (z : X₀) (hz : z∈«D».domain) (ξ : StrongDual ℝ X₀)
     (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : Matrix I₀ I₀ ℂ)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H)
-    (basis : Module.Basis κ ℝ (D.row z).ker) (dim : Module.finrank ℝ (D.row z).ker=n)
-    (ordinary : Module.finrank ℝ (mixedStressPencil D.stress (D.row z) ξ).ker=2) :
-    Module.finrank ℂ (Complex.I • physicalKernelSymbol D.stress (materialKernelRows D z basis) ξ z).mulVecLin.range+2=n := by
-  let rows := materialKernelRows D z basis
-  let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) basis l (fun i => (sample.2.1 i).1) i a:ℂ)
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H)
+    (basis : Module.Basis κ ℝ («D».row z).ker) (dim : Module.finrank ℝ («D».row z).ker=n)
+    (ordinary : Module.finrank ℝ (mixedStressPencil «D».stress («D».row z) ξ).ker=2) :
+    Module.finrank ℂ (Complex.I • physicalKernelSymbol «D».stress (materialKernelRows «D» z basis) ξ z).mulVecLin.range+2=n := by
+  let rows := materialKernelRows «D» z basis
+  let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) basis l (fun i => (sample.2.1 i).1) i a:ℂ)
   let B := nativeRightColumn b
-  let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i)) z
-  let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
-  have ⟨base,sm,within⟩ := materialKernelRows_spec D z hz basis
+  let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i)) z
+  let pair := nativePhysicalPair «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
+  have ⟨base,sm,within⟩ := materialKernelRows_spec «D» z hz basis
   have table : (L*symbolColumns dir B).transpose=pair.1 :=
-    (native_physical_symbol_tables D.stress (D.metric z) (D.positive z hz) D.row z (D.onto z hz)
-      ((D.rowSmooth.contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)) basis rows base
-      (fun a => ((sm a).contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp))
+    (native_physical_symbol_tables «D».stress («D».metric z) («D».positive z hz) «D».row z («D».onto z hz)
+      ((«D».rowSmooth.contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp)) basis rows base
+      (fun a => ((sm a).contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp))
       within ξ b l sample.1 (fun i => (sample.2.1 i).1)).1
   have hs : H.transpose=H := sample.2.2.1
   have hp : (phaseImaginaryWeight H).PosDef := sample.2.2.2.2.1
@@ -197,31 +197,32 @@ theorem ordinary_physical_symbol_rank (z : X₀) (hz : z∈D.domain) (ξ : Stron
   rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_pi,Fintype.card_fin] at rank
   have card : Fintype.card κ=n := (Module.finrank_eq_card_basis basis).symm.trans dim
   rw [Module.finrank_pi,card] at rank
-  rw [marked_ordinary_cokernel D z hz ξ b l H sample basis dim ordinary]
+  rw [marked_ordinary_cokernel «D» z hz ξ b l H sample basis dim ordinary]
+  change Module.finrank ℂ L.mulVecLin.ker + 2 = n
   omega
 
 end ActualRank
 
 section MaterialPivot
 variable {κ Z : Type*} [Fintype κ] [DecidableEq κ] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-variable {z₀ : X₀} (c : KernelAtlasChart D.row (D.row z₀).ker z₀)
-  (basis : Module.Basis κ ℝ (D.row z₀).ker)
+variable {z₀ : E n} (c : KernelAtlasChart «D».row («D».row z₀).ker z₀)
+  (basis : Module.Basis κ ℝ («D».row z₀).ker)
 
 /-- On an actual ordinary material family the rank hypothesis of the
 pivot lemma is a consequence. The frame, probes and column selector are
 chosen before every finite transport order and every physical width. -/
-theorem exists_ordinary_material_pivot (sub : c.domain⊆D.domain)
+theorem exists_ordinary_material_pivot (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
     (Ω : Set Z) (op : IsOpen Ω) (center : Z → X₀) (ξ : Z → StrongDual ℝ X₀)
     (hc : ContDiffOn ℝ ∞ center Ω) (inside : MapsTo center Ω c.domain)
     (hξ : ContDiffOn ℝ ∞ ξ Ω) (b : Z → Fin 2 → StrongDual ℝ X₀)
     (l : Z → Fin 2 → S) (H : Z → Matrix I₀ I₀ ℂ)
-    (sample : ∀ p∈Ω,NativePhysicalSampleAt D.stress (D.metric (center p)) e₀.toBasis
-      (D.row (center p)) (fderiv ℝ D.row (center p)) (ξ p) (b p) (l p) (H p))
-    (ordinary : ∀ p∈Ω,Module.finrank ℝ (mixedStressPencil D.stress (D.row (center p)) (ξ p)).ker=2)
+    (sample : ∀ p∈Ω,NativePhysicalSampleAt «D».stress («D».metric (center p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      («D».row (center p)) (fderiv ℝ «D».row (center p)) (ξ p) (b p) (l p) (H p))
+    (ordinary : ∀ p∈Ω,Module.finrank ℝ (mixedStressPencil «D».stress («D».row (center p)) (ξ p)).ker=2)
     (p₀ : Z) (hp₀ : p₀∈Ω) :
-    let M₀ := fun p => Complex.I • physicalKernelSymbol D.stress
-      (nativeGraphRows D c basis (center p)) (ξ p) (center p)
+    let M₀ := fun p => Complex.I • physicalKernelSymbol «D».stress
+      (nativeGraphRows «D» c basis (center p)) (ξ p) (center p)
     Module.finrank ℂ (M₀ p₀).mulVecLin.range+2=n ∧
       ∃ (probe : Matrix (Fin (Module.finrank ℂ (M₀ p₀).mulVecLin.range)) κ ℂ)
         (cols : Matrix I₀ (Fin (Module.finrank ℂ (M₀ p₀).mulVecLin.range)) ℂ) (U : Set Z),
@@ -232,17 +233,17 @@ theorem exists_ordinary_material_pivot (sub : c.domain⊆D.domain)
   have rank (p : Z) (hp : p∈Ω) : Module.finrank ℂ (M₀ p).mulVecLin.range+2=n := by
     have hz := inside hp
     have inD := sub hz
-    have actual := ordinary_physical_symbol_rank D (center p) inD (ξ p) (b p) (l p) (H p)
-      (sample p hp) (nativeGraphFrame D c basis (center p) hz)
-      (normalChart_cokernel_dimension D (center p) inD balance) (ordinary p hp)
-    change Module.finrank ℂ (Complex.I • physicalKernelSymbol D.stress
-      (nativeGraphRows D c basis (center p)) (ξ p) (center p)).mulVecLin.range+2=n
-    rw [nativeGraphRows_same D c basis (center p) hz]
+    have actual := ordinary_physical_symbol_rank «D» (center p) inD (ξ p) (b p) (l p) (H p)
+      (sample p hp) (nativeGraphFrame «D» c basis (center p) hz)
+      (normalChart_cokernel_dimension «D» (center p) inD balance) (ordinary p hp)
+    change Module.finrank ℂ (Complex.I • physicalKernelSymbol «D».stress
+      (nativeGraphRows «D» c basis (center p)) (ξ p) (center p)).mulVecLin.range+2=n
+    rw [nativeGraphRows_same «D» c basis (center p) hz]
     exact actual
   refine ⟨rank p₀ hp₀,?_⟩
-  apply exists_material_pivot_window Ω op M₀ _ p₀ hp₀
+  refine exists_material_pivot_window Ω op M₀ ?_ p₀ hp₀ ?_
   · intro a i
-    exact contDiffOn_const.mul ((nativeGraphSymbol_joint D c basis Ω center ξ hc inside hξ a i).comp
+    exact contDiffOn_const.mul ((nativeGraphSymbol_joint «D» c basis Ω center ξ hc inside hξ a i).comp
       (contDiffOn_id.prodMk hc) (fun p hp => ⟨hp,sub (inside hp)⟩))
   · intro p hp
     have a := rank p hp
@@ -342,7 +343,10 @@ theorem spatialEntries_material_smoothOn (Ω : Set Z) (O : Set X₀) (opΩ : IsO
   have jets := (spatial_slice_jet_smoothOn _ (Ω ×ˢ O) (opΩ.prod opO) (smooth a i) 1).comp
     (contDiffOn_id.prodMk hc) (fun z hz => ⟨hz,inside hz⟩)
   let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 1 => X₀) ℂ (fun _ => e₀ l)
-  simpa only [spatialEntries,iteratedFDeriv_one_apply] using ev.contDiff.comp_contDiffOn jets
+  have read := ev.contDiff.comp_contDiffOn jets
+  change ContDiffOn ℝ ∞ (fun z => iteratedFDeriv ℝ 1 (fun y => f z y a i) (center z)
+    (fun _ => EuclideanSpace.basisFun I₀ ℝ l)) Ω at read
+  simpa only [spatialEntries,iteratedFDeriv_one_apply] using read
 
 /-- The complete normalized operator needs only the original joint
 open material-observation domain. It retains all higher Taylor rows
@@ -362,8 +366,9 @@ theorem nativeMaterialOperator_smoothOn (Ω : Set Z) (O : Set X₀) (opΩ : IsOp
     (sd i a j).comp (contDiffOn_id.prodMk hc) (fun z hz => ⟨hz,inside hz⟩)
   have hT (i a j) := spatialEntries_material_smoothOn Ω O opΩ opO car sc center hc inside i a j
   have hD (i a j) : ContDiffOn ℝ ∞
-      (fun z => drift (spatialEntries (car z) (center z)) (V z) (H z) i a j) Ω :=
-    (hT i a j).add (ContDiffOn.sum fun t _ => (hH t i).mul (hV t a j))
+      (fun z => drift (spatialEntries (car z) (center z)) (V z) (H z) i a j) Ω := by
+    simp only [drift, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+    exact (hT i a j).add (ContDiffOn.sum fun t _ => (hH t i).mul (hV t a j))
   have multiplied (a i) : ContDiffOn ℝ ∞ (fun p : Z × X₀ => (Complex.I • car p.1 p.2) a i) (Ω ×ˢ O) :=
     contDiffOn_const.mul (sc a i)
   apply materialStressOperator_smooth m H _ V _ _ _ q hH hD hV _ _ _ q le_rfl f hf
