@@ -45,6 +45,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -244,7 +246,7 @@ theorem native_basic_window_registered_rotation
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
     (hb : 1≤b₁) (hV : finrank ℝ V=n-1) (hl : l≤n/20) :
     ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε∈Ioc 0 a,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ T : Atlas, (∀ (i : T.ids) y (hy : y∈T.K i) primal,
         nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i y hy primal) ∧
       nativeFiniteRegisteredRotation (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy)
