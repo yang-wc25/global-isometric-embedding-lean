@@ -851,11 +851,11 @@ def spatialPrimaryCosts_of_placed_atoms (m depth r S : ℕ)
     rw [(decomp a).1]
     exact purchased.homogeneous b z hz (e a) k hk u v
   · intro b z hz
-    rw [e.sum_comp (purchased.value b z)]
-    exact purchased.movement b z hz
+    exact (congrArg (fun f : ℝ ↦ |Real.sqrt L.amplitude|^(1:ℕ)*f)
+      (e.sum_comp (purchased.value b z))).le.trans (purchased.movement b z hz)
   · intro b z hz k hk
-    rw [e.sum_comp (purchased.error b z k)]
-    exact purchased.comparison b z hz k hk
+    exact (congrArg (fun f : ℝ ↦ |Real.sqrt L.amplitude|^(1:ℕ)*f)
+      (e.sum_comp (purchased.error b z k))).le.trans (purchased.comparison b z hz k hk)
 
 end PlacedAtoms
 
