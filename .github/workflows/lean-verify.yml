@@ -129,15 +129,23 @@ jobs:
           path: .lake/packages
           key: lake-pkgs-v1-${{ hashFiles('lake-manifest.json') }}
 
-      - name: Fetch Mathlib cache & build imported globalEmbedding subset if miss
+      - name: Fetch Mathlib cache & restore globalEmbedding build if miss
         if: steps.cache-pkgs.outputs.cache-hit != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         working-directory: /content/repo
         run: |
           lake exe cache get
-          GE_MODS=$(grep -rh --include='*.lean' '^import ' CriticalEmbedding CriticalEmbedding.lean | awk '{print $2}' | grep -vE '^(CriticalEmbedding|Mathlib|Lean|Std|Lake)(\.|$)' | sort -u | tr '\n' ' ')
-          echo "Building imported external modules: $(echo $GE_MODS | wc -w)"
-          if [ -n "$GE_MODS" ]; then
-            lake build $GE_MODS
+          sudo apt-get -qq update && sudo apt-get -qq install -y zstd
+          if python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ge_build_unified.tar.zst --out /tmp/ge_build_unified.tar.zst; then
+            tar -I 'zstd -d -T0' -xf /tmp/ge_build_unified.tar.zst -C /content/repo
+            rm -f /tmp/ge_build_unified.tar.zst
+            echo "Restored globalEmbedding .oleans: $(find .lake/packages/globalEmbedding/.lake/build -name '*.olean' | wc -l)"
+          else
+            GE_MODS=$(grep -rh --include='*.lean' '^import ' CriticalEmbedding CriticalEmbedding.lean | awk '{print $2}' | grep -vE '^(CriticalEmbedding|Mathlib|Lean|Std|Lake)(\.|$)' | sort -u | tr '\n' ' ')
+            if [ -n "$GE_MODS" ]; then
+              lake build $GE_MODS
+            fi
           fi
 
       - name: Restore CriticalEmbedding .lake/build cache (Actions Cache -> Release fallback)
@@ -176,4 +184,4 @@ jobs:
 
       - name: Unmount /content/repo cleanly
         if: always()
-        run: sudo umount /content/repo || true
+        run: sudo umount -l /content/repo || true
