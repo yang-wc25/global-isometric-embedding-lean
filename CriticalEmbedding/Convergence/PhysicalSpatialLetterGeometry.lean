@@ -1,3 +1,4 @@
+import CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge
 import CriticalEmbedding.Convergence.PhysicalSelectedLetterWindows
 import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
 
@@ -592,5 +593,109 @@ theorem spatialGrowingCollared_grid_source (U₂ U₃ : Fields) (stage : Fin 3)
     freq (fun a ↦ directions (index₁ a).1 (index₁ a).2) two j β u tariff kernel cDet detPos
 
 end GrowingLattice
+section MaskedProjection
+
+open CriticalEmbedding.Phase1
+variable {«ι» M : Type*} [Fintype «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Pos" => {v : ℝ // 0 < v}
+variable {L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+
+/-- Metric variation of the real packet after multiplication by a spatial
+amplitude. The two derivatives of the amplitude are kept in this sum. -/
+def FixedGaussianMaterial.maskedVariation (packet : FixedGaussianMaterial L)
+    (θ : X → ℝ) (u v x : X) : ℝ :=
+  let S := packet.spatialSite
+  let base := L.reference ∘ (S.chart.symm : X → M)
+  θ x * incrementsCoordinateMetricVariation base S.localReal x u v +
+    (fderiv ℝ θ x v * inner ℝ (fderiv ℝ base x u) (S.localReal x) +
+      fderiv ℝ θ x u * inner ℝ (S.localReal x) (fderiv ℝ base x v))
+
+theorem FixedGaussianMaterial.masked_variation_eq (packet : FixedGaussianMaterial L)
+    (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) (x u v : X) (hx : x ∈ packet.chart.target) :
+    incrementsCoordinateMetricVariation (L.reference ∘ (packet.chart.symm : X → M))
+      (packet.masked θ hθ).spatialSite.localReal x u v =
+      packet.maskedVariation θ u v x := by
+  let S := packet.spatialSite
+  let base := L.reference ∘ (S.chart.symm : X → M)
+  let maskedField := fun y ↦ θ y • S.localReal y
+  have place : (packet.masked θ hθ).spatialSite.localReal = maskedField :=
+    funext fun y ↦ (packet.masked_positions θ hθ y).1
+  have g : DifferentiableAt ℝ base x :=
+    (((L.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x hx).contDiffAt
+      (S.chart.open_target.mem_nhds hx)).differentiableAt (by simp)
+  have a := hθ.differentiable (by simp) x
+  have b := S.local_smooth.1.differentiable (by simp) x
+  have h := (increments_inducedMetric_hasDerivAt base S.localReal x u v g b).deriv
+  have hm := (increments_inducedMetric_hasDerivAt base maskedField x u v g (a.smul b)).deriv
+  change incrementsCoordinateMetricVariation base S.localReal x u v = _ at h
+  change incrementsCoordinateMetricVariation base maskedField x u v = _ at hm
+  have dx := (a.hasFDerivAt.smul b.hasFDerivAt).fderiv
+  change fderiv ℝ maskedField x = _ at dx
+  rw [place]
+  change incrementsCoordinateMetricVariation base maskedField x u v =
+    θ x * incrementsCoordinateMetricVariation base S.localReal x u v +
+      (fderiv ℝ θ x v * inner ℝ (fderiv ℝ base x u) (S.localReal x) +
+        fderiv ℝ θ x u * inner ℝ (S.localReal x) (fderiv ℝ base x v))
+  rw [hm,h,dx]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply,inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right]
+  ring
+
+theorem FixedGaussianMaterial.masked_sourceProjection (packet : FixedGaussianMaterial L)
+    (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) (x u v : X) (hx : x ∈ packet.chart.target) :
+    (packet.masked θ hθ).spatialSite.sourceProjection L.reference L.σ u v x =
+      L.σ⁻¹ * packet.maskedVariation θ u v x := by
+  exact (primaryGaussianProjection_metric (packet.masked θ hθ).spatialSite L.reference
+    L.smooth L.σ x u v hx).trans (congrArg (fun c : ℝ ↦ L.σ⁻¹ * c)
+      (packet.masked_variation_eq θ hθ x u v hx))
+
+/-- Local jets of the combined metric variation on the masked support
+give one global row per atom, for both counting versions of the primary
+cost estimate. No derivatives on an enlarged support are required. -/
+theorem exists_masked_primary_rows {N : ℕ} (packet : Fin N → FixedGaussianMaterial L)
+    (θ : Fin N → X → ℝ) (hθ : ∀ a, ContDiff ℝ ∞ (θ a))
+    (m steps : ℕ) (buffer : Pos) (E₀ : ℝ≥0) :
+    let B := fun a ↦ (packet a).masked (θ a) (hθ a)
+    let scale : Pos := ⟨L.δ, Real.rpow_pos_of_pos L.positive _⟩
+    let gain := fun a ↦ ((B a).width:ℝ)^2 * (((B a).width:ℝ)/buffer)^steps
+    (∀ a, ∀ z ∈ (B a).body, ∀ v w : X, ∃ O : Set X, ∃ fee : ℝ,
+      IsOpen O ∧ z ∈ O ∧ O ⊆ (packet a).chart.target ∧
+      ForcingJet m scale O {z} ((packet a).maskedVariation (θ a) v w) fee ∧
+      fee ≤ |L.σ| * gain a * ((E₀:ℝ)*‖v‖*‖w‖)) →
+    ∃ row : Fin N → X → X → X → ℝ,
+      (∀ a, ∀ z ∈ (B a).body, ∀ v w, (B a).spatialSite.sourceProjection L.reference L.σ v w
+        =ᶠ[𝓝 z] gain a • row a v w) ∧
+      (∀ a, ∀ z ∈ (B a).body, ∀ v w, ContDiffAt ℝ m (row a v w) z) ∧
+      ∀ a, ∀ z ∈ (B a).body, ∀ k ≤ m, ∀ v w,
+        L.δ^k * ‖iteratedFDeriv ℝ k (row a v w) z‖ ≤ (E₀:ℝ)*‖v‖*‖w‖ := by
+  intro B scale gain paid
+  let row (a : Fin N) (v w : X) := (gain a)⁻¹ • (B a).spatialSite.sourceProjection L.reference L.σ v w
+  have nz : L.σ ≠ 0 := mul_ne_zero L.scale.property.ne' L.slope_ne
+  have rows (a : Fin N) (v w : X) := normalized_primary_projection_of_local_variations
+    (B a).spatialSite L.reference L.smooth L.σ nz v w steps buffer scale m (B a).body
+    ((E₀:ℝ)*‖v‖*‖w‖) (mul_nonneg (mul_nonneg E₀.property (norm_nonneg _)) (norm_nonneg _)) (by
+      intro z hz
+      obtain ⟨O,c,op,mem,inside,jets,price⟩ := paid a z hz v w
+      refine ⟨O,(B a).spatialSite.localReal,c,op,mem,inside,(fun _ _ ↦ rfl),?_,price⟩
+      apply ForcingJet.congr op (singleton_subset_iff.mpr mem) jets
+      intro y hy
+      exact (packet a).masked_variation_eq (θ a) (hθ a) y v w (inside hy))
+  choose Ω opened seen _chart identity jets using rows
+  refine ⟨row,?_,?_,?_⟩
+  · intro a z hz v w
+    exact Filter.Eventually.of_forall fun y ↦ congrFun (identity a v w) y
+  · intro a z hz v w
+    exact ((jets a v w).smooth.contDiffAt ((opened a v w).mem_nhds (seen a v w hz))).of_le (by simp)
+  · intro a z hz k hk v w
+    exact (jets a v w).budget.2.2 k hk z hz
+
+#print axioms FixedGaussianMaterial.masked_sourceProjection
+#print axioms exists_masked_primary_rows
+end MaskedProjection
+
 end CriticalEmbedding.Convergence
 end
