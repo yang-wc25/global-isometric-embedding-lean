@@ -579,7 +579,7 @@ theorem exists_nativeReceiver_taylor_price (basis : Basis τ ℝ S) (j : S ≃�
         (∑ u : Terms vs,(d:ℂ)^ambientTermGrade vs u*frozenRead q D (P u a) z Y d)‖≤
       C*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
   intro D P
-  let family (v : Terms vs × A₀) := P v.1 v.2
+  let family (v : (Terms vs) × A₀) := P v.1 v.2
   have smooth (v) : SmoothCoefficientsOn O (family v) :=
     physicalReceiverRow_smooth basis j μ α G frame strength H ξ vs O op phys imm hf hs normal v.1 v.2
   obtain ⟨C,hC,paid⟩ := exists_frozenRead_error q D family O K op compact inside smooth
