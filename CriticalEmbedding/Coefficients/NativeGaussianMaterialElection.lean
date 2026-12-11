@@ -54,7 +54,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe D.atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -69,7 +69,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -87,7 +87,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -100,9 +100,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit D raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit D raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable D raw z m ρ sf θ d ds ε δ C code
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable D raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -111,9 +111,9 @@ local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotati
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
 local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b D raw z m
   ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
-local notation "Units" B => movingUnitStressMarks D raw z m ρ sf θ d ds ε δ C code
+local notation "Units" B:arg => movingUnitStressMarks D raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
-local notation "Gaussian" B imm q sign y => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
+local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
 
 /-- The original installed table may be read at any incoming pulse, without changing the
@@ -127,7 +127,7 @@ def OriginalGaussianReads {B : M×ℝ → Arr}
     T.RowSeparation H ∧ T.install H=H ∧
       ∀ A x (v w : TangentSpace IM x),T.meanValue H A x v w=H.family A x v w
 
-local notation "Reads" spray q => OriginalGaussianReads (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+local notation "Reads" spray:arg q:arg => OriginalGaussianReads (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
   (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (χ := χ)
   (weight := weight) (weak := weak) (fields := fields) spray q
 
@@ -185,8 +185,8 @@ variable {B : M×ℝ → Arr} {spray : NativePhysicalSprayAt D raw z m ρ sf θ 
 theorem OriginalGaussianReads.terminal_history (reads : Reads spray p)
     (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-    {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M Model)
-    (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set Model)
+    {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M Model)
+    (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : «ι» → Set Model)
     (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target) :
     FixedRotationGraphProgram (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (K := K)
       (g := g) (g₀ := g₀) (h₇ := h₇) (s := s) (dist := dist) (cb := cb) (db := db)
@@ -287,7 +287,6 @@ theorem RegularSchurGraphMaterialData.gaussian_material (hn : 16320≤n)
     {f : M → Amb} {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {U : M → Set M} {Nmin : Fin 2 → ℕ}
     (material : RegularSchurGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim) :
     GaussianGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim := by
-  intro hd
   obtain ⟨seed,w,weak,fields,r,hr,pos,D,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,choose⟩ := material
   refine ⟨seed,w,weak,fields,r,hr,pos,D,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,?_⟩
   intro region hreg
