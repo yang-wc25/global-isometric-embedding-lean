@@ -1,6 +1,6 @@
-import CriticalEmbedding.Coefficients.RealizedCarrierAtlas
+import CriticalEmbedding.Coefficients.NormalSlicePatches
 import CriticalEmbedding.Coefficients.NormalCostalkEvaluation
-import CriticalEmbedding.Coefficients.RetainedParameterCostalk
+import CriticalEmbedding.Coefficients.ResidualSliceCostalk
 
 /-! The costalk evaluated on a realized closed normal disk agrees with
 the residual reading at each zero of the disk. The inverse parameter
@@ -8,6 +8,8 @@ germ is the actual coordinate map throughout the rectangle. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.RealizedRoomReadings
 
