@@ -230,7 +230,8 @@ theorem elected_model_observation_germ_with_frame (j : Fibre ≃ₗ[ℝ] Symmetr
     rw [eq]
     exact (rot.2.1 (mark y)).2
   have op : IsOpen (point ⁻¹' chart.target) :=
-    (isOpen_extChartAt_target (I:=IM) c).preimage (continuous_const.add (continuous_const.smul continuous_id))
+    (isOpen_extChartAt_target (I:=IM) c).preimage
+      (show ContDiff ℝ ∞ point from contDiff_const.add (contDiff_id.const_smul (s:ℝ))).continuous
   exact ⟨(eqShape y hy).symm ▸ chartNamedShape_onto j (chart.map_target hy) (V y) onto,
     (compare y hy).1,(op.mem_nhds hy).mono (fun v hv => (compare v hv).2),
     (op.mem_nhds hy).mono (fun v hv => (compare v hv).1)⟩
