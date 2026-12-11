@@ -4,6 +4,8 @@ import CriticalEmbedding.SignedPencils.P04.RegisteredMarkedResidualJet
 /-! # Physical restriction of an elected native residual -/
 
 noncomputable section
+
+set_option quotPrecheck false
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -47,38 +49,38 @@ private local instance (x : M) : NormedSpace ℝ (Vold x) :=
 private local instance (x : M) : FiniteDimensional ℝ (Vold x) :=
   Module.Finite.equiv (stressFiberEquiv I M x).symm
 
-local instance : CompactSpace Real.Angle := by
+private local instance : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
-local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+private local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
   Fintype.ofFinite _
 
 
-variable (D : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
-    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ}
+    (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
 
 
 variable (b : Basis (Fin n) ℝ E) (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 local notation "Marks" => HeldChartMark E (n/20)
 local notation "Native" => StressCoordinateModel n
 local notation "RawStress" => PencilStressCoordinates n
 local notation "Slots" => EuclideanSpace ℝ (Fin (2*n-1))
-local notation "HeldRows" => EuclideanSpace ℝ (Fin (D.beforePulse+1))
+local notation "HeldRows" => EuclideanSpace ℝ (Fin («D».beforePulse+1))
 
 variable (lo hi ε : ℝ)
-local notation "Atlas" => NativeCompactMarkAtlas D.atlas n lo hi
+local notation "Atlas" => NativeCompactMarkAtlas «D».atlas n lo hi
 
 
 local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
 local notation "Cov" => StrongDual ℝ (Eu n)
 local notation "Erase" => (31*n+9)/10
-local notation "Rows" T:arg i:arg => nativeAtlasHeld D raw z b m ρ θ d ds δ C code lo hi ε T i
+local notation:max "Rows" T:arg i:arg => nativeAtlasHeld «D» raw z b m ρ θ d ds δ C code lo hi ε T i
 local notation "Paid" => PaidMark n M lo hi
 
 variable (sf : OldLine n → M → ℝ) (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j))
@@ -119,11 +121,11 @@ election on independent torus marks is already complete. Its full model
 residual restricts to exactly this registered stack. -/
 theorem native_exact_registered_groups_at (T : Atlas) (i : T.ids) (a : Marks) (ha : a∈T.K i)
     (A : Data) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (G : OldLine n → Y)
-    (term : nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i a ha A.primal)
+    (term : nativeFiniteTerminalInputsAt «D» raw z m ρ sf θ d ds b δ C code ε T i a ha A.primal)
     (hheld : A.held=Rows T i a) (honto : Function.Surjective (Rows T i a)) :
     let db := terminalCovectorBasis A.primal
-    let β := nativeChartTerminalLabel D raw z b (T.center i:M) db a.1
-    let mask := nativeChartTerminalMask D (T.center i:M) sf ds a.1
+    let β := nativeChartTerminalLabel «D» raw z b (T.center i:M) db a.1
+    let mask := nativeChartTerminalMask «D» (T.center i:M) sf ds a.1
     let B := Rows T i a
     (∀ h : Fin ((n+1).choose 2), registeredPrimitiveResidual A h=∑ j, originalMaskedSquareEntry db β mask j h • G j) →
     measuredSignedPatchConclusion (measuredHeldForms db B)
@@ -138,9 +140,10 @@ theorem native_exact_registered_groups_at (T : Atlas) (i : T.ids) (a : Marks) (h
     rwa [hheld,hR]
   have hall := registered_groups_of_measured_patch A j β mask Jcost (n/20) Erase (n/20)
     (hheld.symm ▸ honto) hp
-  have hb := hheld.trans (nativeAtlasHeld_on_core D raw z b m ρ θ d ds δ C code lo hi ε T i a ha)
+  have hb := hheld.trans (nativeAtlasHeld_on_core «D» raw z b m ρ θ d ds δ C code lo hi ε T i a ha)
+  dsimp only [β,mask,db] at hall ⊢
   rw [hβ,hmask] at hall ⊢
-  exact native_registered_signed_groups_at D raw z m ρ sf θ d ds b δ C code ε (T.decode i a) (T.center i)
+  exact native_registered_signed_groups_at «D» raw z m ρ sf θ d ds b δ C code ε (T.decode i a) (T.center i)
     (T.K_point i a ha).1 A j hb inputs indices hall
 
 end Actual
