@@ -480,8 +480,9 @@ theorem totalGraded_boundary (n : ℕ) (z : diagonal τ nodes (n+1)) :
   rw [map_add,map_zsmul]
 
 theorem totalGraded_zero_cycle (z : diagonal τ nodes 0) : gradedD P (E 0 z)=0 := by
-  simpa only [totalGraded,Finset.Nat.antidiagonal_zero,Finset.sum_singleton] using
-    term_zero_cycle τ «G» nodes square free entry edge off (z.val 0 0)
+  change gradedD P (∑ p∈Finset.antidiagonal (0 : ℕ),ev p.1 p.2 (z.val p.1 p.2)) = 0
+  rw [Finset.Nat.antidiagonal_zero,Finset.sum_singleton]
+  exact term_zero_cycle τ «G» nodes square free entry edge off (z.val 0 0)
 
 theorem totalGraded_supported (n j : ℕ) (z : diagonal τ nodes n) (hj : j≠c+n) : E n z j=0 := by
   change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2)) j=0
