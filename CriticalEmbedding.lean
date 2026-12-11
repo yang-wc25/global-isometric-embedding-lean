@@ -2704,7 +2704,7 @@ theorem registered_center_tube_cap {stage : ℕ} (par : PhysicalFeedbackParamete
     _ ≤ Real.sqrt (a^e)*(2/a^par.β) := mul_le_mul_of_nonneg_right
       (Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge ha one lower)) (by positivity)
     _ = 2*a^(e/2-par.β) := by
-      rw [Real.sqrt_eq_rpow,←Real.rpow_mul ha.le,Real.rpow_sub ha]
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul ha.le,show e*(1/2:ℝ)=e/2 by ring,Real.rpow_sub ha]
       ring
     _ ≤ 33*a^(e/2-e/640)/128 := by
       rw [split]
@@ -5738,6 +5738,107 @@ theorem OriginalSpatialSiteRoom.energy_of_native_array (order : ℕ)
     exact name
 
 end PlacedTransport
+
+section TransportProfile
+open Endpoint.GaussianPrimary CriticalEmbedding.Phase1 Correction.IntegerCarriers GlobalEmbedding.Upgrade
+open scoped Classical
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 2200000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Keep both coefficient arrays, including all nonconstant receiver terms. -/
+abbrev NativeTransportParameters (n slots : ℕ) :=
+  (ℝ × ℝ) × (StrongDual ℝ (CriticalEmbedding.E n) ×
+    (ChartForm (CriticalEmbedding.E n) × (ChartForm (CriticalEmbedding.E n) ×
+      ((Fin slots → CriticalEmbedding.E (criticalDim n)) ×
+       (Fin slots → CriticalEmbedding.E (criticalDim n))))))
+
+private def readNativeTransport {slots : ℕ} (p : NativeTransportParameters n slots) :
+    PolynomialMark (Fin slots) n (criticalDim n) :=
+  ⟨p.1.1,p.1.2,p.2.1,p.2.2.1,p.2.2.2.1,p.2.2.2.2.1,p.2.2.2.2.2⟩
+
+def nativeTransportParameters {slots : ℕ} (m : PolynomialMark (Fin slots) n (criticalDim n)) :
+    NativeTransportParameters n slots :=
+  ⟨(m.width,m.weight),m.frequency,m.damping,m.chirp,m.realCoeff,m.imagCoeff⟩
+
+/-- The compact profile price uses the fixed monomials, a damping floor
+and a uniform bound. Its input contains no reached center or angular rule. -/
+def nativeTransportPriceMenu {slots : ℕ} (coordinate : Fin n → X →L[ℝ] ℝ)
+    (grade : Fin slots → ℕ) (powers : Fin slots → Fin n → ℕ)
+    (χ : X → ℝ) (smooth : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    (rate cap : ℝ) (positive : 0 < rate) :
+    GrowingPrimaryMenu (Fin slots) (NativeTransportParameters n slots) n where
+  mark := readNativeTransport
+  smoothMark := by
+    refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;> dsimp only [readNativeTransport] <;>
+      first | fun_prop | intro l; fun_prop
+  cutoff := χ
+  smoothCutoff := smooth
+  compactCutoff := compact
+  coordinate := coordinate
+  grade := grade
+  powers := powers
+  parameters := Metric.closedBall 0 cap ∩ ⋂ y : X,
+    {p | rate*‖y‖^2 ≤ (readNativeTransport p).damping y y}
+  compactParameters := by
+    apply (isCompact_closedBall _ _).inter_right
+    apply isClosed_iInter
+    intro y
+    apply isClosed_le continuous_const
+    change Continuous (fun p : NativeTransportParameters n slots ↦ p.2.2.1 y y)
+    fun_prop
+  dampingFloor := rate
+  positive := positive
+  coercive := fun p hp y ↦ Set.mem_iInter.mp hp.2 y
+
+/-- Read the compact price at a selected physical mark. The phase,
+positions and derivatives on the cutoff boundary all belong to the
+selected source itself. No spatial multiplication of a field is used. -/
+theorem _root_.CriticalEmbedding.Endpoint.GaussianSourcePlan.selected_transport_profile
+    {L Θ : Type*} [Fintype L] {site : MixedPhysicalSite Key L n M} {idx : L}
+    {C W : Set X} {ρ : ℝ → ℝ} {G : CenteredGaussianMenu Θ n}
+    (plan : GaussianSourcePlan G site idx C W ρ) (d : {s : ℝ // 0 < s})
+    (hd : (d:ℝ) ∈ Ioc 0 plan.cap) (x : X) (hx : x ∈ plan.tube.centerWindow)
+    (θ : Θ) (small : ρ d ∈ Icc (0:ℝ) 1) (rate cap : ℝ) (positive : 0 < rate)
+    (size : ‖nativeTransportParameters (G.mark θ ((d:ℝ),x))‖ ≤ cap)
+    (floor : ∀ y, rate*‖y‖^2 ≤ (G.mark θ ((d:ℝ),x)).damping y y) (N : ℕ) :
+    let src := plan.selected d hd x hx θ
+    let fee := nativeTransportPriceMenu G.coordinate G.grade G.multi G.cutoff G.regularCutoff G.compactCutoff
+      rate cap positive
+    ∃ raw : SampledGaussianMaterial src.chart src.body
+        (src.onManifold src.nativeReal) (src.onManifold src.nativeImag)
+        (src.extension.phase ∘ (src.chart.symm : X → M)) ((d:ℝ)^2) N,
+      raw.frequency = src.frequency ∧ ‖raw.frequency‖ ≤ cap ∧ raw.profile = fee.positionPrice (N+1) := by
+  intro src fee
+  let p := nativeTransportParameters (G.mark θ ((d:ℝ),x))
+  have inside : p ∈ fee.parameters := by
+    refine ⟨Metric.mem_closedBall.mpr ?_,Set.mem_iInter.mpr (fun y ↦ ?_)⟩
+    · rw [dist_zero_right]
+      exact size
+    · exact floor y
+  let Z := GaussianPrimary.offset src.center src.width '' src.body
+  have jets := fee.paid (N+1) small inside Z
+  have re : src.realShape = (G.mark θ ((d:ℝ),x)).chartAmplitude G.cutoff G.coordinate G.grade G.multi
+      true false (ρ d) := G.cut_amplitude θ ((d:ℝ),x) false _
+  have im : src.imagShape = (G.mark θ ((d:ℝ),x)).chartAmplitude G.cutoff G.coordinate G.grade G.multi
+      true true (ρ d) := G.cut_amplitude θ ((d:ℝ),x) true _
+  have bound : ‖src.frequency‖ ≤ cap := by
+    have data : ‖p‖ ≤ cap := size
+    rw [Prod.norm_def] at data
+    have right := (max_le_iff.mp data).2
+    rw [Prod.norm_def] at right
+    exact (max_le_iff.mp right).1
+  refine ⟨⟨x,src.frequency,d,rfl,src.realShape,src.imagShape,src.extension.buffer,univ,
+    src.extension.openBuffer,isOpen_univ,src.extension.bodyIn,src.extension.domainIn,(fun _ _ ↦ mem_univ _),
+    src.extension.agrees,(fun z hz ↦ (src.real_spec.2.2 z (src.extension.domainIn hz)).eq_of_nhds),
+    (fun z hz ↦ (src.imag_spec.2.2 z (src.extension.domainIn hz)).eq_of_nhds),fee.positionPrice (N+1),?_,?_⟩,
+    rfl,bound,rfl⟩
+  · rw [re]
+    exact jets.2 true false
+  · rw [im]
+    exact jets.2 true true
+
+end TransportProfile
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
