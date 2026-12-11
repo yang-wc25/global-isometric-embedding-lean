@@ -3,6 +3,7 @@ import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
 import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.SignedPencils.P04.RegisteredStressCoordinates
 
 noncomputable section
 
@@ -1973,6 +1974,47 @@ theorem ReachedGaussianPartition.registered_coarse_grid_det [DecidableEq L]
   exact le_of_not_gt fun bad ↦ (not_lt_of_ge finalBound) (mul_lt_mul_of_pos_left bad (pow_pos rp n))
 
 #print axioms ReachedGaussianPartition.registered_coarse_grid_det
+
+open Module GlobalEmbedding.Upgrade CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch01
+  CriticalEmbedding.NewBatch06 in
+/-- Split the actual receiving row into the held coordinates and the
+remaining normal coordinates. Both maps are computed from that same
+row. The choice is local to this observation, whereas the cotangent
+basis is fixed before the grid is generated. -/
+theorem registered_cell_pencil_rows (hn : fixedDimensionThreshold ≤ n)
+    (b : Module.Basis (Fin n) ℝ X) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (C : S →L[ℝ] CriticalEmbedding.E h) (onto : Function.Surjective C)
+    (coordinates : C.ker ≃ₗᵢ[ℝ] X) :
+    ∃ (held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+      (residual : PencilStressCoordinates n →ₗ[ℝ] CriticalEmbedding.E (n-1)),
+      ∃ rows : InstalledPencilRows j C (terminalCovectorBasis b) held residual,
+        rows.source = registeredStressCoordinates b j ∧ rows.heldTensorEntries := by
+  classical
+  let src := registeredStressCoordinates b j
+  have count := C.toLinearMap.finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr onto,finrank_top] at count
+  have hk : finrank ℝ (LinearMap.ker C.toLinearMap) = n :=
+    coordinates.toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
+  have hs := src.finrank_eq
+  simp only [PencilStressCoordinates,Module.finrank_fin_fun,stressCoordinateCount] at hs
+  have targetRank : finrank ℝ (CriticalEmbedding.E h) =
+      finrank ℝ ((Fin (verticalSlotCount n) → ℝ) × CriticalEmbedding.E (n-1)) := by
+    rw [Module.finrank_prod,Module.finrank_fin_fun]
+    have rem : finrank ℝ (CriticalEmbedding.E (n-1)) = n-1 := finrank_euclideanSpace_fin
+    have total := (fixedDimensionNumerics hn).exactTarget
+    have rank := (fixedDimensionNumerics hn).sourceDimension
+    omega
+  let out : CriticalEmbedding.E h ≃ₗ[ℝ]
+      ((Fin (verticalSlotCount n) → ℝ) × CriticalEmbedding.E (n-1)) :=
+    LinearEquiv.ofFinrankEq targetRank
+  let stack := out.toLinearMap.comp (C.toLinearMap.comp src.symm.toLinearMap)
+  let held := (LinearMap.fst ℝ (Fin (verticalSlotCount n) → ℝ) (CriticalEmbedding.E (n-1))).comp stack
+  let residual := (LinearMap.snd ℝ (Fin (verticalSlotCount n) → ℝ) (CriticalEmbedding.E (n-1))).comp stack
+  obtain ⟨rows,original,_,entries⟩ := exists_registered_installed_pencil_rows b j C held residual out
+    (fun _ ↦ rfl)
+  exact ⟨held,residual,rows,original,entries⟩
+
+#print axioms registered_cell_pencil_rows
 
 /-- The two purchases use the same first room. Its buffered layout puts
 the grid center inside the chart, so the comparison is with the measured
