@@ -116,11 +116,16 @@ the augmentation of an actual zero-length flagged chain. -/
 theorem subdivided_augmentation_surjective (q : ChainGroup τ k) :
     ∃ N : ℕ,∀ m≥N,∃ h,forget τ Γ k h=SignedSingular.refine τ m k q := by
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
-  choose R center using charts
-  let U (x : X) : Set X := «π» ⁻¹' interior (room good (R x))
+  let R : X → Rect := fun x => (charts x).choose
+  have center (x : X) : (R x).atPoint = «π» x := (charts x).choose_spec
+  let U (x : X) : Set X := «π» ⁻¹' interior (room (Z := Z) good (R x))
   have op (x : X) : IsOpen (U x) := isOpen_interior.preimage «π».hom.continuous
-  have cover (x : X) : ∃ y,x∈U y :=
-    ⟨x,center x ▸ mem_interior_iff_mem_nhds.mpr (ResidualHomologyPatch.patch_nhds (R x).coordinates (R x).hs (R x).hr)⟩
+  have cover (x : X) : ∃ y,x∈U y := by
+    refine ⟨x,?_⟩
+    change «π» x ∈ interior (room (Z := Z) good (R x))
+    rw [← center x]
+    exact mem_interior_iff_mem_nhds.mpr
+      (ResidualHomologyPatch.patch_nhds (R x).coordinates (R x).hs (R x).hr)
   obtain ⟨N,smallN⟩ := small_at_common_depth X U op cover z
   refine ⟨N,?_⟩
   intro m hm
