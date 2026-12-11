@@ -89,7 +89,7 @@ def step (k : ℕ) (s : Step A B k) : Step A B (k+1) := by
     let x := projection τ (k+1) (atom σ)
     let cycle : Cycle P (c+k+1) := ⟨z x,by
       change (K).d (c+k+1) (c+k+1-1) (z x)=0
-      simpa only [Nat.add_sub_cancel] using closed x⟩
+      exact closed x⟩
     exact fill_of_vanishing P (c+k+1) (off k) cycle
   let t := liftFilling (τ := τ) (square := square) (free := free)
     ((K).d (c+k+2) (c+k+1)).hom z fill
@@ -120,7 +120,8 @@ def of_classes (square : τ ≫ τ=𝟙 X) (free : ∀ x : X,τ x≠x)
   at_zero x := by
     have h := (stages A B square free reads off 0).corrected x
     change _=A.value 0 x-B.value 0 x-0 at h
-    simpa only [sub_zero] using h
+    rw [sub_zero] at h
+    exact h
   at_succ k x := (stages A B square free reads off (k+1)).corrected x
 
 theorem comparison_deck (L : Comparison A B) (k : ℕ) (σ : Simplex X k) :
