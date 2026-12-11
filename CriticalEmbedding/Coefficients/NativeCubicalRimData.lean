@@ -49,7 +49,7 @@ theorem assembled_edge {n : ℕ} (i : Fin (n+1)) (p : Sq) (w : Cubical n) (e : O
 
 theorem assembled_corner {n : ℕ} (i : Fin (n+1)) (p : Sq) (w : Cubical n) (l : EndOf p.1) (r : EndOf p.2) :
     TwoEnds (assemble i (p,w)) :=
-  ⟨i.castSucc,i.succ,Fin.ne_of_lt (Fin.castSucc_lt_succ i),(split_left i _).symm ▸ l,(split_right i _).symm ▸ r⟩
+  ⟨i.castSucc,i.succ,Fin.ne_of_lt Fin.castSucc_lt_succ,(split_left i _).symm ▸ l,(split_right i _).symm ▸ r⟩
 
 theorem assembled_rim_edge {n : ℕ} (i : Fin (n+1)) (p : Sq) (w : Cubical n) (e : OnEdge p)
     (wrim : w∈Cube.boundary (Fin n)) : TwoEnds (assemble i (p,w)) := by
@@ -114,7 +114,7 @@ theorem foldedRim_ok {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : RimRidg
     RimRidges (foldRim i f) b := fun p hp => h _ (terminal_ridges i p.val hp)
 
 def facePoint {n : ℕ} (j : Fin (n+1)) (t : Ivl) (ht : EndOf t) : C(Cubical n,CubeRim (n+1)) :=
-  ⟨fun u => ⟨faceVector j t u,⟨j,(Fin.insertNth_apply_same _ _ _).symm ▸ ht⟩⟩,
+  ⟨fun u => ⟨faceVector j t u,⟨j,by simpa only [faceVector,Fin.insertNth_apply_same,EndOf] using ht⟩⟩,
     ((continuous_faceVector j).comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
 
 def rimLoop {n : ℕ} (f : RimMap (n+1) X) (h : RimRidges f b) (j : Fin (n+1)) (t : Ivl) (ht : EndOf t) :
@@ -122,7 +122,8 @@ def rimLoop {n : ℕ} (f : RimMap (n+1) X) (h : RimRidges f b) (j : Fin (n+1)) (
   ⟨f.comp (facePoint j t ht),by
     rintro u ⟨i,hi⟩
     exact h _ ⟨j,j.succAbove i,Fin.ne_succAbove _ _,
-      (Fin.insertNth_apply_same _ _ _).symm ▸ ht,(Fin.insertNth_apply_succAbove _ _ _ _).symm ▸ hi⟩⟩
+      (by simpa only [facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_same,EndOf] using ht),
+      (by simpa only [facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_succAbove,EndOf] using hi)⟩⟩
 
 def rimClass {n : ℕ} (f : RimMap (n+1) X) (h : RimRidges f b) (j : Fin (n+1)) (t : Ivl) (ht : EndOf t) :
     HomotopyGroup (Fin n) X b := ⟦rimLoop f h j t ht⟧
@@ -275,8 +276,8 @@ theorem rim_fold_passive {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : Rim
     refine Eq.trans ?_ ((rimLoop f h idx v hv).property u rim).symm
     obtain ⟨l,hl⟩ := rim
     exact h _ (passive_stays_on_ridge i (face u).val t j (idx.succAbove l) (Fin.ne_succAbove _ _)
-      (by simpa only [face,facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_same] using hv)
-      (by simpa only [face,facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_succAbove] using hl))
+      (by simpa only [face,idx,facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_same,EndOf] using hv)
+      (by simpa only [face,idx,facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_succAbove,EndOf] using hl))
 
 theorem quiet_fold_terminal {n : ℕ} (i : Fin (n+1)) (f : RimMap (n+2) X) (h : RimRidges f b)
     (p : CubeRim (n+2)) (atEnd : EndOf (p.val i.succ)) : foldRim i f p=b :=
@@ -289,7 +290,7 @@ theorem rim_constant_face {n : ℕ} [Nonempty (Fin n)] (f : RimMap (n+1) X) (h :
   apply congrArg (fun q : GenLoop (Fin n) X b => (⟦q⟧ : HomotopyGroup (Fin n) X b))
   apply GenLoop.ext
   intro w
-  exact off (facePoint j v hv w) (Fin.insertNth_apply_same _ _ _)
+  exact off (facePoint j v hv w) (by simp only [facePoint,ContinuousMap.coe_mk,faceVector,Fin.insertNth_apply_same])
 
 #print axioms rimTrack_zero
 #print axioms foldedRim_ok
