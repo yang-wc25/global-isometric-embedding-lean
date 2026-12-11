@@ -932,7 +932,7 @@ theorem compact_original_reference_sampling
     (L : B → ∀ d,Set (NativeMarkSource 96 d)) (supports : ∀ z d,IsCompact (L z d)) :
     ∃ J : Finset (ReferenceOutputRoom f B ((extChartAt IM center).symm ∘ point) names),
       (∀ z∈B,∃ i∈J,z∈i.core) ∧ ∃ R>0,∀ r,0<r → r≤R → ∀ i∈J,
-        r≤i.margin ∧ i.sampled j metric e packet angular σ sg μ L r := by
+        r ≤ i.margin ∧ i.sampled j metric e packet angular σ sg μ L r := by
   classical
   obtain ⟨J,cover⟩ := finite_actual_reference_rooms hf hi center point smooth B compact inside names
   refine ⟨J,cover,?_⟩
@@ -2379,7 +2379,7 @@ theorem native_registered_hessian_change_price {W V:Type*}
     (eqn:∀ξ,q ξ=L*p ξ) (u:V) :
     let quat:=fun (f:V→ℝ)=>(fderiv ℝ (fderiv ℝ f) u).toLinearMap₁₂.toQuadraticMap
     homogeneousCoefficientNorm ((quat q).comp chart.toLinearMap)=
-      |L|*homogeneousCoefficientNorm ((quat p).comp chart.toLinearMap) := by
+      |L| * homogeneousCoefficientNorm ((quat p).comp chart.toLinearMap) := by
   intro quat
   have first : fderiv ℝ q=fun ξ=>L • fderiv ℝ p ξ := by
     funext ξ
