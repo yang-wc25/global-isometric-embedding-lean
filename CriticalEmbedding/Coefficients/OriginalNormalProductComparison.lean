@@ -55,22 +55,33 @@ local notation "WBase" => TopCat.of (Base (F := K) (a := a) t)
 
 def clampTube (B : TopCat.{0}) (r : ℝ) (hr : 0<r) :
     NormalTube Y B ⟶ tube B (X := TopCat.of (Disk Y r)) {v | (v:Y)≠0} :=
-  family B (deletedNormal Y) {v : Disk Y r | (v:Y)≠0} (ContinuousMap.id _)
-    ⟨fun p => ⟨clamp r p.2,clamp_disk hr p.2⟩,((clamp_continuous hr).comp continuous_snd).subtype_mk _⟩
+  family (X := TopCat.of Y) (D := B) (Y := TopCat.of (Disk Y r)) B
+    (deletedNormal Y) {v : Disk Y r | (v:Y)≠0} (ContinuousMap.id _)
+    ⟨fun p => ⟨clamp r p.2,clamp_disk hr p.2⟩,((clamp_continuous hr).comp continuous_snd).subtype_mk (fun p : B × Y => clamp_disk hr p.2)⟩
     (fun _ _ h => clamp_ne_zero hr h)
 
 def intoRectangle (hr : 0<r) (box : Box H s r) : NormalTube Y TBase ⟶ originalPair H U s r :=
   clampTube TBase r hr ≫ (patchEquiv H U good s r box).inv
 
+private theorem clamp_cancel {A B C P : TopPair.{0}} (f : A ⟶ B) (e : C ≅ B) (g : B ⟶ P) :
+    (f ≫ e.inv) ≫ (e.hom ≫ g) = f ≫ g := by
+  rw [Category.assoc, Iso.inv_hom_id_assoc]
+
 theorem read_after_clamp (hr : 0<r) (box : Box H s r) :
     intoRectangle H U good hr box ≫ read H U good s r=
       NormalProductPatches.projection TBase (deletedNormal Y) ≫ diskRetraction Y r hr ≫ diskInclusion Y r := by
   rw [← NormalPatchChainComparison.diskRead_original H U good box]
-  unfold intoRectangle NormalPatchChainComparison.diskRead
-  simp only [Category.assoc,Iso.inv_hom_id_assoc]
-  apply MorphismProperty.Arrow.Hom.ext <;> rfl
+  rw [← Category.assoc]
+  have projected : intoRectangle H U good hr box ≫ NormalPatchChainComparison.diskRead H U good box =
+      NormalProductPatches.projection TBase (deletedNormal Y) ≫ diskRetraction Y r hr := by
+    refine (clamp_cancel (clampTube TBase r hr) (patchEquiv H U good s r box)
+      (NormalProductPatches.projection TBase (X := TopCat.of (Disk Y r)) {v | (v:Y) ≠ 0})).trans ?_
+    apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro x <;> rfl
+  rw [projected]
+  exact Category.assoc (NormalProductPatches.projection TBase (deletedNormal Y))
+    (diskRetraction Y r hr) (diskInclusion Y r)
 
-variable (τ : X ⟶ X) (p : X ⟶ TBase) (χ : C(X,Sheet))
+variable (τ : X ⟶ X) (p : X ⟶ TopCat.of (Base (F := F) (a := a) s)) (χ : C(X,Sheet))
   (overBase : ∀ x,p (τ x)=p x) (opp : ∀ x,χ (τ x)=flip (χ x))
   (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c)
   (h : Group (normalPair Y) c)
@@ -87,8 +98,14 @@ theorem read_vertex (hr : 0<r) (box : Box H s r) (σ : Simplex X 0) :
   let read := NormalProductPatches.projection TBase (deletedNormal Y)
   have hom : (integral c).map (intoRectangle H U good hr box ≫ ResidualHomologyPatch.read H U good s r)=
       (integral c).map read := by
-    rw [read_after_clamp H U good hr box,(integral c).map_comp,
-      normal_homotopy_eq (normal_roundtrip r hr) IntObject c,(integral c).map_id,Category.comp_id]
+    have rt : (integral c).map (diskRetraction Y r hr ≫ diskInclusion Y r) =
+        𝟙 ((integral c).obj (normalPair Y)) :=
+      ((integral c).map_comp (diskRetraction Y r hr) (diskInclusion Y r)).trans
+        (diskInclusionIso Y r hr IntObject c).inv_hom_id
+    rw [read_after_clamp H U good hr box]
+    exact ((integral c).map_comp read (diskRetraction Y r hr ≫ diskInclusion Y r)).trans
+      ((congrArg (fun m : Group (normalPair Y) c ⟶ Group (normalPair Y) c =>
+        (integral c).map read ≫ m) rt).trans (Category.comp_id _))
   change (integral c).map _ (classOf _ c (atVertex (move _ S) σ))=_
   rw [move_vertex]
   change ((integral c).map (intoRectangle H U good hr box) ≫ (integral c).map (ResidualHomologyPatch.read H U good s r)) z=_
@@ -100,49 +117,34 @@ In particular the result applies to every lifted simplex in that patch,
 with its genuine coordinates in the two base charts. The output is one
 chain homotopy before any base cycle is passed to homology. -/
 theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
-    (shrink : Set V) (near : shrink∈𝓝 a) (dim' : Module.finrank ℝ Z=c)
+    (shrink : Set V) (hnear : shrink∈𝓝 a) (dim' : Module.finrank ℝ Z=c)
     (square : τ ≫ τ=𝟙 X) (free : ∀ x : X,τ x≠x) :
     ∃ s r : ℝ,∃ hs : 0<s,∃ hr : 0<r,∃ box : Box H s r,∃ sub : patch H s r⊆patch J t u,
       patch H s r⊆shrink ∧
       ∀ (p : X ⟶ TopCat.of (Base (F := F) (a := a) s)) (q : X ⟶ WBase)
         (overP : ∀ x,p (τ x)=p x) (overQ : ∀ x,q (τ x)=q x),
-        let D := normalEquiv H J (same_actual H J U good other)
-        let h' := (integral c).map (normalLinear D) h
+        let «D» := normalEquiv H J (same_actual H J U good other)
+        let h' := (integral c).map (normalLinear «D») h
         Nonempty (Comparison (move (overlapMap H J U sub)
           (original H U good τ p χ overP opp c pos dim h hr box))
           (original J U other τ q χ overQ opp c pos dim' h' hu box')) := by
   obtain ⟨s,r,hs,hr,box,sub,small,related⟩ :=
-    NormalPatchChainComparison.cofinal_carrier H J U good other ht hu box' shrink near
+    ResidualPatchOrientation.cofinal_overlap H J U good other ht hu box' shrink hnear
   refine ⟨s,r,hs,hr,box,sub,small,?_⟩
-  intro p q overP overQ D h'
+  intro p q overP overQ «D» h'
   let left := original H U good τ p χ overP opp c pos dim h hr box
   let right := original J U other τ q χ overQ opp c pos dim' h' hu box'
   let j := overlapMap H J U sub
-  let put := NormalPatchChainComparison.placeDisk J U other ht hu box'
-  have place : put ≫ read J U other t u=diskRetraction Z u hu ≫ diskInclusion Z u := by
-    unfold NormalPatchChainComparison.placeDisk
-    rw [Category.assoc,← NormalPatchChainComparison.diskRead_original J U other box']
-    have one : testDisk J U other ht box' ≫ NormalPatchChainComparison.diskRead J U other box'=𝟙 _ := by
-      unfold testDisk NormalPatchChainComparison.diskRead
-      simp only [Category.assoc,Iso.inv_hom_id_assoc,insert_project]
-    rw [← Category.assoc (testDisk J U other ht box'),one,Category.id_comp]
-  have after : (integral c).map (put ≫ read J U other t u)=𝟙 _ := by
-    rw [place,normal_homotopy_eq (normal_roundtrip u hu) IntObject c,(integral c).map_id]
-  let f := read H U good s r ≫ normalLinear D ≫ put
-  have hom : (integral c).map f=(integral c).map j := by
-    apply (cancel_epi (relativeHomologyIso _ c).hom).mp
-    rw [← relativeHomology_natural,← relativeHomology_natural]
-    exact congrArg (fun m => m ≫ (relativeHomologyIso _ c).hom) (related.some.homologyMap_eq c)
+
   refine ⟨on_rectangle J U other c pos dim' t u ht hu box' square free (move j left) right ?_⟩
   intro σ
-  rw [fullIso_hom,move_vertex]
-  change ((integral c).map j ≫ (integral c).map (read J U other t u)) (classOf _ c (atVertex left σ))=_
-  rw [← hom,← (integral c).map_comp]
-  change (integral c).map ((read H U good s r ≫ normalLinear D ≫ put) ≫ read J U other t u) _=_
-  simp only [Category.assoc,(integral c).map_comp] at after ⊢
-  rw [after,Category.comp_id]
-  change (integral c).map (normalLinear D) ((integral c).map (read H U good s r) (classOf _ c (atVertex left σ)))=_
-  rw [read_vertex H U good τ p χ overP opp c pos dim h hr box,map_smul]
+  rw [move_vertex]
+  have equal := congrArg (fun m : Group (originalPair H U s r) c ⟶ Group (normalPair Z) c =>
+    m (classOf _ c (atVertex left σ))) (related c)
+  change (fullIso J U other t u ht hu box' c).hom ((integral c).map j (classOf _ c (atVertex left σ))) =
+    (integral c).map (normalLinear «D») ((fullIso H U good s r hs hr box c).hom
+      (classOf _ c (atVertex left σ))) at equal
+  rw [equal,fullIso_hom,fullIso_hom,read_vertex H U good τ p χ overP opp c pos dim h hr box,map_zsmul]
   exact (read_vertex J U other τ q χ overQ opp c pos dim' h' hu box' σ).symm
 
 #print axioms read_vertex
