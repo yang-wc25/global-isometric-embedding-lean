@@ -1,0 +1,108 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48877325708",
+  "timestamp_utc": "2026-12-11T21:19:45Z",
+  "commit_sha": "10a1512e20a352622e3d7a6d417e1bca61d46397",
+  "worker_session": "gh-actions-48877325708",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.nodes",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.Atom",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.Raw",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.Good",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.dropped",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.Group",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.project",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.project_surjective",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.gen_good",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.drop_good",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.facet_good",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.horizontal_preserves",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.vertical_preserves",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.horizontal",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.vertical",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.horizontal_project",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.vertical_project",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.horizontal_squared",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.vertical_squared",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.commute",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.diagonal",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.boundary",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.boundary_squared",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.total",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.total_d",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget_preserves",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget_project",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget_horizontal",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget_vertical",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.augmentAt",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.augmentation",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.nativeAugmentation",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.RoomAt",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localGood",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.attach_preserves",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localInsert",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localInsert_project",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localInsert_vertical",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localPush_preserves",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localPush",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localPush_project",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localPush_vertical",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localInclude",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget_localInsert",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localRelativeIso",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.relativeInsert",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localPairMap",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.localInclude_natural",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.forget_relativeInsert",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.relativeInsert_vertical"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/RelativeCarrierResolution.lean": {
+      "bytes": 18713,
+      "git_blob_sha": "39626372f94dbd085dbe92ac082e17e39414c3fd"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 54.79,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.RelativeCarrierResolution",
+      "exit_code": 1,
+      "duration_sec": 52.98,
+      "output_bytes": 1234842
+    }
+  ]
+}
