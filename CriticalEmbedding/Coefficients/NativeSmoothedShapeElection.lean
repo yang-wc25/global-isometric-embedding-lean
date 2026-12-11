@@ -38535,6 +38535,110 @@ theorem exists_ordinary_cut_complement_drift_price
       mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg (norm_nonneg _) _)
     _ ≤ _ := by rw [Finset.mul_sum,Finset.sum_mul]; exact Finset.sum_le_sum (fun i _ ↦ bound i)
 
+/-- Place any given four profiles on the same source. Keeping them as inputs
+lets the physical residual and the seminorm bounds refer to identical functions. -/
+private theorem MaterialHaarRoom.place_given_double_profiles
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Target) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {κ : Type*} [DecidableEq κ] {A₀ B₀ C₀ : QuarticWeight n M}
+    {pa : WeightCarrierTable A₀} {pb : WeightCarrierTable B₀} {pc : WeightCarrierTable C₀}
+    (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+    (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+    (ia : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (A₀.imagField i))
+    (ib : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (B₀.imagField i))
+    (ic : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (C₀.imagField i))
+    (sa : ∀ i, ContDiffOn ℝ ∞ (pa.phase i) (P.window ∩ chart.target))
+    (sb : ∀ i, ContDiffOn ℝ ∞ (pb.phase i) (P.window ∩ chart.target))
+    (sc : ∀ i, ContDiffOn ℝ ∞ (pc.phase i) (P.window ∩ chart.target))
+    (source : Model → ℝ) (ss : ContDiff ℝ ∞ source) (cs : HasCompactSupport source)
+    (sub : tsupport source ⊆ P.window ∩ chart.target)
+    (l : κ) (grade : Fin 3) (d : ℝ) (hd : 0 < d) (φ : κ → Model → ℝ) (wave : κ → ℝ)
+    (regφ : ContDiffOn ℝ ∞ (φ l) (P.window ∩ chart.target))
+    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+    {Z : Set Model} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ} :
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let label := Finsupp.single l (2 : ℤ)
+    let rows := quarticFoldedSourceRows N₁.stress ka kb kc chart chart label grade source
+    let carrier := materialIntegerPhase label φ wave
+    let G := F₁ ∘ (chart.symm : Model → M)
+    let str := fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    ∃ (χ : Model → ℝ) (U V : M → Target),
+      ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ContMDiff IM 𝓘(ℝ,Target) ∞ U ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ V ∧
+      tsupport U ⊆ chart.symm '' tsupport χ ∧ tsupport V ⊆ chart.symm '' tsupport χ ∧
+      ∀ z ∈ Ω, ∀ u w : Model,
+        let v := N₁.stress.symm (symmetricSquareProduct Model u w)
+        let k := metricKernelProjection (N₁.metric z) (N₁.row z) v
+        let cov := ordinaryReturnCovectors c d β carrier A B a b
+        let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I := IM) σ₁ F₁ f) z
+        ((strain U : ℝ) : ℂ) + Complex.I*((strain V : ℝ) : ℂ) =
+          carrier z * (((rows.1 z v - rows.1 z k : ℝ) : ℂ) +
+            Complex.I*((rows.2 z v - rows.2 z k : ℝ) : ℂ)) +
+          2 * ((homogeneousStress N₁.stress G (fun y ↦ χ y • (cov y).1) z k : ℂ) +
+            Complex.I * (homogeneousStress N₁.stress G (fun y ↦ χ y • (cov y).2) z k : ℂ)) := by
+  classical
+  intro Ω field addr ξ β sym label rows carrier G str metric geo
+  have op : IsOpen Ω := P.openWindow.inter chart.open_target
+  obtain ⟨χ,Eχ,regularχ,compactχ,insideχ,_,openχ,includeχ,oneχ⟩ :=
+    CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff cs op sub
+  have hnear (z : Model) (hz : z ∈ tsupport source) : χ =ᶠ[𝓝 z] fun _ ↦ 1 :=
+    oneχ.eventuallyEq_of_mem (openχ.mem_nhds (includeχ hz))
+  have outside : ∀ z ∈ Ω, z ∉ tsupport χ → rows.1 z = 0 ∧ rows.2 z = 0 := by
+    intro z _ off
+    have inactive : z ∉ tsupport source := fun hit ↦ off (subset_tsupport χ
+      (show χ z ≠ 0 by rw [(hnear z hit).eq_of_nhds]; exact one_ne_zero))
+    simp [rows,quarticFoldedSourceRows,image_eq_zero_of_notMem_tsupport inactive]
+  let H := fun w z ↦ quarticIntegerBinary ka kb kc chart z w grade
+  let re := fun z ↦ integerFeedbackStressRead N₁.stress ((H label z).1+(H (-label) z).1)
+  let im := fun z ↦ integerFeedbackStressRead N₁.stress ((H (-label) z).2-(H label z).2)
+  have binary := fun w ↦ pure_quartic_binary_regular ka kb kc chart he op inter_subset_right
+    ia ib ic sa sb sc w grade
+  have sr : ContDiffOn ℝ ∞ re Ω := (integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
+    ((binary label).fst.add (binary (-label)).fst)
+  have si : ContDiffOn ℝ ∞ im Ω := (integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
+    ((binary (-label)).snd.sub (binary label).snd)
+  let path := (chart : M → Model) ∘ (chart.symm : Model → M)
+  have same (z : Model) (hz : z ∈ Ω) : rows.1 z = source z • re z ∧ rows.2 z = source z • im z := by
+    have eq : path =ᶠ[𝓝 z] id := (chart.open_target.mem_nhds hz.2).mono fun y hy ↦ chart.right_inv hy
+    have df : fderiv ℝ path z = ContinuousLinearMap.id ℝ Model := eq.fderiv_eq.trans fderiv_id
+    change source z • integerFeedbackStressRead _ (((H label (path z)).1 + (H (-label) (path z)).1).bilinearComp
+      (fderiv ℝ path z) (fderiv ℝ path z)) = _ ∧
+      source z • integerFeedbackStressRead _ (((H (-label) (path z)).2 - (H label (path z)).2).bilinearComp
+      (fderiv ℝ path z) (fderiv ℝ path z)) = _
+    rw [df,eq.eq_of_nhds]; exact ⟨rfl,rfl⟩
+  have smoothR : ContDiffOn ℝ ∞ rows.1 Ω := (ss.contDiffOn.smul sr).congr (fun z hz ↦ (same z hz).1)
+  have smoothI : ContDiffOn ℝ ∞ rows.2 Ω := (ss.contDiffOn.smul si).congr (fun z hz ↦ (same z hz).2)
+  have angle : carrier = fun z ↦ Complex.exp (Complex.I*((2 * φ l z / wave l : ℝ) : ℂ)) := by
+    funext z
+    have value := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp label φ wave) z
+    simpa [carrier,materialIntegerPhase,label,Finsupp.prod] using value
+  have frequency : ContDiffOn ℝ ∞ carrier Ω := by
+    rw [angle]
+    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
+      ((contDiffOn_const.mul regφ).div_const _))).cexp
+  have positive := N₁.positive c (P.inDomain hc)
+  obtain ⟨U,V,su,sv,ku,kv,read⟩ := ordinaryReturnCovectors_placed F₁ sF chart he
+    N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
+    op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
+  refine ⟨χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_⟩
+  intro z hz u w v k cov strain
+  have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
+    (geo.smooth.contDiffAt (op.mem_nhds hz))
+  simpa only [k,metric z hz,row] using read z hz u w
+
 /-- A selected ordinary doubled word supplies its own two kernel profiles,
 its two complementary profiles, and two actual global displacements.
 The outer cutoff is chosen from the true folded support and equals one
@@ -38603,56 +38707,13 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
             Complex.I * (homogeneousStress N₁.stress G (fun y ↦ χ y • (cov y).2) z k : ℂ)) := by
   classical
   intro Ω field addr ξ β sym label rows carrier G str rank metric geo
-  have op : IsOpen Ω := P.openWindow.inter chart.open_target
   obtain ⟨A,B,a,b,solve⟩ := P.pure_quartic_complete_rows j c hc t pos sel lower upper paid he
     ka kb kc ia ib ic sa sb sc source ss cs sub l 2 (by decide) grade d hd rank
-  obtain ⟨χ,Eχ,regularχ,compactχ,insideχ,_,openχ,includeχ,oneχ⟩ :=
-    CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff cs op sub
-  have hnear (z : Model) (hz : z ∈ tsupport source) : χ =ᶠ[𝓝 z] fun _ ↦ 1 :=
-    oneχ.eventuallyEq_of_mem (openχ.mem_nhds (includeχ hz))
-  have outside : ∀ z ∈ Ω, z ∉ tsupport χ → rows.1 z = 0 ∧ rows.2 z = 0 := by
-    intro z _ off
-    have inactive : z ∉ tsupport source := fun hit ↦ off (subset_tsupport χ
-      (show χ z ≠ 0 by rw [(hnear z hit).eq_of_nhds]; exact one_ne_zero))
-    simp [rows,quarticFoldedSourceRows,image_eq_zero_of_notMem_tsupport inactive]
-  let H := fun w z ↦ quarticIntegerBinary ka kb kc chart z w grade
-  let re := fun z ↦ integerFeedbackStressRead N₁.stress ((H label z).1+(H (-label) z).1)
-  let im := fun z ↦ integerFeedbackStressRead N₁.stress ((H (-label) z).2-(H label z).2)
-  have binary := fun w ↦ pure_quartic_binary_regular ka kb kc chart he op inter_subset_right
-    ia ib ic sa sb sc w grade
-  have sr : ContDiffOn ℝ ∞ re Ω := (integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
-    ((binary label).fst.add (binary (-label)).fst)
-  have si : ContDiffOn ℝ ∞ im Ω := (integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
-    ((binary (-label)).snd.sub (binary label).snd)
-  let path := (chart : M → Model) ∘ (chart.symm : Model → M)
-  have same (z : Model) (hz : z ∈ Ω) : rows.1 z = source z • re z ∧ rows.2 z = source z • im z := by
-    have eq : path =ᶠ[𝓝 z] id := (chart.open_target.mem_nhds hz.2).mono fun y hy ↦ chart.right_inv hy
-    have df : fderiv ℝ path z = ContinuousLinearMap.id ℝ Model := eq.fderiv_eq.trans fderiv_id
-    change source z • integerFeedbackStressRead _ (((H label (path z)).1 + (H (-label) (path z)).1).bilinearComp
-      (fderiv ℝ path z) (fderiv ℝ path z)) = _ ∧
-      source z • integerFeedbackStressRead _ (((H (-label) (path z)).2 - (H label (path z)).2).bilinearComp
-      (fderiv ℝ path z) (fderiv ℝ path z)) = _
-    rw [df,eq.eq_of_nhds]; exact ⟨rfl,rfl⟩
-  have smoothR : ContDiffOn ℝ ∞ rows.1 Ω := (ss.contDiffOn.smul sr).congr (fun z hz ↦ (same z hz).1)
-  have smoothI : ContDiffOn ℝ ∞ rows.2 Ω := (ss.contDiffOn.smul si).congr (fun z hz ↦ (same z hz).2)
-  have angle : carrier = fun z ↦ Complex.exp (Complex.I*((2 * φ l z / wave l : ℝ) : ℂ)) := by
-    funext z
-    have value := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp label φ wave) z
-    simpa [carrier,materialIntegerPhase,label,Finsupp.prod] using value
-  have frequency : ContDiffOn ℝ ∞ carrier Ω := by
-    rw [angle]
-    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
-      ((contDiffOn_const.mul regφ).div_const _))).cexp
-  have positive := N₁.positive c (P.inDomain hc)
-  obtain ⟨U,V,su,sv,ku,kv,read⟩ := ordinaryReturnCovectors_placed F₁ sF chart he
-    N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
-    op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
-  refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_,?_⟩
-  · simpa only [Int.cast_ofNat] using solve
-  · intro z hz u w v k cov strain
-    have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
-      (geo.smooth.contDiffAt (op.mem_nhds hz))
-    simpa only [k,metric z hz,row] using read z hz u w
+  obtain ⟨χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,read⟩ :=
+    P.place_given_double_profiles j c hc t he sF nonzero ka kb kc ia ib ic sa sb sc
+      source ss cs sub l grade d hd φ wave regφ A B a b metric geo
+  exact ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,
+    by simpa only [Int.cast_ofNat] using solve, read⟩
 
 open MeasureTheory MvPolynomial
 open scoped ENNReal
@@ -39361,6 +39422,200 @@ theorem exists_ordinary_reprojected_kernel_drift_price
   rw [eqn]
   exact pay
 
+/-- Select the two physical columns with their seminorm estimates before
+placing the return. The finite input indices and constants precede the
+choice of the sheet, center, radius, test directions and source mask. -/
+theorem exists_priced_placed_quartic_double_residual
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+    ∀ {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {ε : ℝ} (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Target) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {κ : Type*} [DecidableEq κ] {A₀ B₀ C₀ : QuarticWeight n M}
+    {pa : WeightCarrierTable A₀} {pb : WeightCarrierTable B₀} {pc : WeightCarrierTable C₀}
+    (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+    (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+    (ia : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (A₀.imagField i))
+    (ib : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (B₀.imagField i))
+    (ic : ∀ i, ContMDiff IM 𝓘(ℝ,Target) ∞ (C₀.imagField i))
+    (sa : ∀ i, ContDiffOn ℝ ∞ (pa.phase i) (P.window ∩ chart.target))
+    (sb : ∀ i, ContDiffOn ℝ ∞ (pb.phase i) (P.window ∩ chart.target))
+    (sc : ∀ i, ContDiffOn ℝ ∞ (pc.phase i) (P.window ∩ chart.target))
+    (source : Model → ℝ) (ss : ContDiff ℝ ∞ source) (cs : HasCompactSupport source)
+    (sub : tsupport source ⊆ P.window ∩ chart.target)
+    (l : κ) (grade : Fin 3) (d : ℝ) (hd : 0 < d) (φ : κ → Model → ℝ) (wave : κ → ℝ)
+    (regφ : ContDiffOn ℝ ∞ (φ l) (P.window ∩ chart.target))
+    {Z : Set Model} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ},
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let label := Finsupp.single l (2 : ℤ)
+    let rows := quarticFoldedSourceRows N₁.stress ka kb kc chart chart label grade source
+    let carrier := materialIntegerPhase label φ wave
+    let G := F₁ ∘ (chart.symm : Model → M)
+    let str := fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)
+    let physical := field.angular.physical addr (field.inside c hc t)
+    let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr)
+    let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+    let gap := 2*(|spectralMinus (gramCross W) (gramDet W)|*ε)
+    Module.finrank ℝ sym.ker = 2 →
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    ∃ (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
+      (χ : Model → ℝ) (U V : M → Target),
+      (∃ input : Fin 2 → SchwartzMap Model ℂ,
+        (∀ i y, let x := c+d • y
+          let v := metricKernelProjection (N₁.metric x) (N₁.row x) (field.angular.left addr i)
+          input i y = ((rows.1 x v : ℂ)+Complex.I*(rows.2 x v : ℂ))/2) ∧
+        ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+          fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
+            ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ Model ℂ)) (input i)) ∧
+      (∃ (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ Model)
+          (r s : SchwartzMap Model (StrongDual ℝ (N₁.row c).ker)),
+        (∀ v : StrongDual ℝ (N₁.row c).ker, (∀ i, v (tests i) = 0) ↔ sym (T v) = v) ∧
+        (∀ y (q : (N₁.row c).ker), let x := c+d • y
+          let v := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+          r y q = (rows.1 x v)/2 ∧ s y q = (rows.2 x v)/2) ∧
+        let H := P.ordinaryKernelAction j c t 2 A B
+        let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+        let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T (s-SchwartzMap.postcompCLM im H) ∧
+        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T (r-SchwartzMap.postcompCLM re H)) ∧
+      ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ContMDiff IM 𝓘(ℝ,Target) ∞ U ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ V ∧
+      tsupport U ⊆ chart.symm '' tsupport χ ∧ tsupport V ⊆ chart.symm '' tsupport χ ∧
+      ∀ (y u w center : Model), let x := c+d • y
+        x ∈ Ω → wave l = d^2 → (φ l =ᶠ[𝓝 x] fun z ↦ ξ (z-center)) →
+        let v := N₁.stress.symm (symmetricSquareProduct Model u w)
+        let proj := fun z ↦ metricKernelProjection (N₁.metric z) (N₁.row z)
+        let k := proj x v
+        let q : (N₁.row c).ker := ⟨proj c k,metricKernelProjection_mem (N₁.metric c)
+          (N₁.positive c (P.inDomain hc)) (N₁.row c) (N₁.onto c (P.inDomain hc)) k⟩
+        let R₀ := metricRowRightInverse (N₁.metric c) (N₁.row c)
+        let drift := (proj x-proj c) (R₀ ((N₁.row x-N₁.row c) k))
+        let row := fun v : Vg ↦ (rows.1 x v : ℂ)+Complex.I*(rows.2 x v : ℂ)
+        let cov := ordinaryReturnCovectors c d β carrier A B a b
+        let hom := fun v : Vg ↦ (homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).1) x v : ℂ) +
+          Complex.I*(homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).2) x v : ℂ)
+        let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ f) x
+        (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row v =
+          2*carrier x*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ +
+            carrier x*row drift - 2*hom drift := by
+  classical
+  obtain ⟨ids,fee,nonneg,buy⟩ := exists_physical_double_rows_rectangle
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
+  refine ⟨ids,fee,nonneg,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P j std c hc t ε pos sel paid he sF nonzero κ _ A₀ B₀ C₀ pa pb pc
+    ka kb kc ia ib ic sa sb sc source ss cs sub l grade d hd φ wave regφ Z ℓ Δ cG G₀ R₀ R_B F₀ E₀ ord
+    Ω field addr ξ β sym label rows carrier G str physical tests pair W gap rank metric geo
+  obtain ⟨input,reading,_,_⟩ := P.pure_quartic_schwartz_source j c hc t he ka kb kc ia ib ic sa sb sc
+    source ss cs sub l 2 grade d hd
+  obtain ⟨A,B,left,prices⟩ := buy P j c hc t pos sel paid input
+  obtain ⟨r,s,actual⟩ := P.quartic_full_kernel_source c he ka kb kc ia ib ic sa sb sc
+    source ss cs sub l 2 grade d hd
+  let K := (N₁.row c).ker
+  let H := P.ordinaryKernelAction j c t 2 A B
+  let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+  let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+  let er := r-SchwartzMap.postcompCLM re H
+  let ei := s-SchwartzMap.postcompCLM im H
+  have readings (i : Fin 2) (y : Model) :
+      H y (tests i) = (r y (tests i) : ℂ)+Complex.I*(s y (tests i) : ℂ) := by
+    have col := ordinaryColumnsOnKernel_read N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr) (fun k ↦ (physical.2.1 k).1)
+    have h := (left i y).trans (reading i y)
+    have data := actual y (tests i)
+    simp only [H, MaterialHaarRoom.ordinaryKernelAction, SchwartzMap.add_apply, ContinuousLinearMap.add_apply,
+      ordinaryFullRow_read, ContinuousLinearMap.comp_apply, (show ∀ v : ℂ, Complex.conjCLE v = conj v from fun _ ↦ rfl),
+      fun k ↦ (col k i).1, fun k ↦ (col k i).2]
+    rw [h,data.1,data.2]
+    push_cast
+    ring
+  obtain ⟨T,sectionT,right⟩ := P.pure_draw_complementary_section j c hc t rank
+  have eR (y : Model) (i : Fin 2) : er y (tests i) = 0 := by
+    change r y (tests i) - (H y (tests i)).re = 0
+    simp [readings]
+  have eI (y : Model) (i : Fin 2) : ei y (tests i) = 0 := by
+    change s y (tests i) - (H y (tests i)).im = 0
+    simp [readings]
+  obtain ⟨a,b,back,ha,hb⟩ := right 2 (by norm_num) er ei eR eI
+  have solve (y : Model) (test : (N₁.row c).ker) :
+      let z := c+d • y
+      let v := metricKernelProjection (N₁.metric z) (N₁.row z) test.val
+      H y test + Complex.I*2*((sym (a y) test : ℂ)+Complex.I*(sym (b y) test : ℂ)) =
+        ((rows.1 z v : ℂ)+Complex.I*(rows.2 z v : ℂ))/2 := by
+    intro z v
+    have br := DFunLike.congr_fun (back y).1 test
+    have bi := DFunLike.congr_fun (back y).2 test
+    change (-2:ℝ)*(sym (b y) test) = r y test - (H y test).re at br
+    change (2:ℝ)*(sym (a y) test) = s y test - (H y test).im at bi
+    have rr : r y test = rows.1 z v/2 := (actual y test).1
+    have ii : s y test = rows.2 z v/2 := (actual y test).2
+    apply Complex.ext <;> simp [Complex.div_re,Complex.div_im] <;> linarith only [br,bi,rr,ii]
+  obtain ⟨χ,U,V,hχ,cχ,kχ,buffer,sU,sV,kU,kV,read⟩ :=
+    P.place_given_double_profiles j c hc t he sF nonzero ka kb kc ia ib ic sa sb sc
+      source ss cs sub l grade d hd φ wave regφ A B a b metric geo
+  refine ⟨A,B,a,b,χ,U,V,⟨input,reading,prices⟩,⟨T,r,s,sectionT,actual,ha,hb⟩,
+    hχ,cχ,kχ,buffer,sU,sV,kU,kV,?_⟩
+  intro y u w center x hx wavelength affine v proj k q R₀ drift row cov hom strain
+  have px : N₁.metric x = N₁.metric c := metric x hx
+  have delta : proj x q.val-k = drift := by
+    change metricKernelProjection (N₁.metric x) (N₁.row x)
+      (metricKernelProjection (N₁.metric c) (N₁.row c)
+        (metricKernelProjection (N₁.metric x) (N₁.row x) v)) -
+      metricKernelProjection (N₁.metric x) (N₁.row x) v =
+      (metricKernelProjection (N₁.metric x) (N₁.row x)-metricKernelProjection (N₁.metric c) (N₁.row c))
+        (metricRowRightInverse (N₁.metric c) (N₁.row c)
+          ((N₁.row x-N₁.row c) (metricKernelProjection (N₁.metric x) (N₁.row x) v)))
+    rw [px]
+    exact ordinary_reprojected_kernel_drift (N₁.metric c) (N₁.positive c (P.inDomain hc))
+      (N₁.row x) (N₁.row c) (N₁.onto x (P.inDomain hx.1)) (N₁.onto c (P.inDomain hc)) v
+  have hr : row (proj x q.val) - row k = row drift := by
+    rw [←delta]; simp only [row,map_sub,Complex.ofReal_sub]; ring
+  have hh : hom (proj x q.val) - hom k = hom drift := by
+    rw [←delta]; simp only [hom,map_sub,Complex.ofReal_sub]; ring
+  have mask : (χ x : ℂ)*row (proj x q.val) = row (proj x q.val) := by
+    by_cases src : x ∈ tsupport source
+    · rw [(buffer x src).eq_of_nhds]; simp
+    · have zero : source x = 0 := image_eq_zero_of_notMem_tsupport src
+      simp [row,rows,quarticFoldedSourceRows,zero]
+  have kern := P.ordinary_double_kernel_strain_error std j c y hc t q d hd A B a b χ
+    l φ wave center wavelength affine (hχ.differentiable (by simp) x)
+  change hom (proj x q.val)-carrier x*(χ x : ℂ)*(P.ordinaryKernelAction j c t 2 A B y q+
+      Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))) =
+    carrier x * P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ at kern
+  have solved : P.ordinaryKernelAction j c t 2 A B y q + Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) =
+      row (proj x q.val)/2 := solve y q
+  rw [solved] at kern
+  have masked : carrier x*(χ x : ℂ)*(row (proj x q.val)/2) = carrier x*row (proj x q.val)/2 := by
+    calc
+      _ = carrier x*((χ x : ℂ)*row (proj x q.val))/2 := by ring
+      _ = _ := by rw [mask]
+  rw [masked] at kern
+  have actual : (strain U : ℂ) + Complex.I*(strain V : ℂ) = carrier x*(row v-row k)+2*hom k := by
+    have h := read x hx u w
+    change (strain U : ℂ) + Complex.I*(strain V : ℂ) =
+      carrier x*((((rows.1 x v-rows.1 x k : ℝ) : ℂ))+Complex.I*((rows.2 x v-rows.2 x k : ℝ) : ℂ))+2*hom k at h
+    rw [h]
+    dsimp only [row]; push_cast; ring
+  rw [actual]
+  linear_combination (norm := ring_nf) 2*kern + carrier x*hr - 2*hh
+
+#print axioms exists_priced_placed_quartic_double_residual
+
 /-- The same two placed displacements realize the entire folded physical strain on every material test.
 The remaining projection term retains both original differences and its measured cutoff. -/
 theorem MaterialHaarRoom.exists_placed_quartic_double_residual
@@ -39428,53 +39683,11 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_residual
           2*carrier x*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ +
             carrier x*row drift - 2*hom drift := by
   intro Ω field addr ξ β sym label rows carrier G str rank metric geo
-  obtain ⟨A,B,a,b,χ,U,V,hχ,cχ,kχ,buffer,sU,sV,kU,kV,solve,read⟩ :=
-    P.exists_placed_quartic_double_return j c hc t pos sel lower upper paid he sF nonzero
-      ka kb kc ia ib ic sa sb sc source ss cs sub l grade d hd φ wave regφ rank metric geo
-  refine ⟨A,B,a,b,χ,U,V,hχ,cχ,kχ,buffer,sU,sV,kU,kV,?_⟩
-  intro y u w center x hx wavelength affine v proj k q R₀ drift row cov hom strain
-  have px : N₁.metric x = N₁.metric c := metric x hx
-  have delta : proj x q.val-k = drift := by
-    change metricKernelProjection (N₁.metric x) (N₁.row x)
-      (metricKernelProjection (N₁.metric c) (N₁.row c)
-        (metricKernelProjection (N₁.metric x) (N₁.row x) v)) -
-      metricKernelProjection (N₁.metric x) (N₁.row x) v =
-      (metricKernelProjection (N₁.metric x) (N₁.row x)-metricKernelProjection (N₁.metric c) (N₁.row c))
-        (metricRowRightInverse (N₁.metric c) (N₁.row c)
-          ((N₁.row x-N₁.row c) (metricKernelProjection (N₁.metric x) (N₁.row x) v)))
-    rw [px]
-    exact ordinary_reprojected_kernel_drift (N₁.metric c) (N₁.positive c (P.inDomain hc))
-      (N₁.row x) (N₁.row c) (N₁.onto x (P.inDomain hx.1)) (N₁.onto c (P.inDomain hc)) v
-  have hr : row (proj x q.val) - row k = row drift := by
-    rw [←delta]; simp only [row,map_sub,Complex.ofReal_sub]; ring
-  have hh : hom (proj x q.val) - hom k = hom drift := by
-    rw [←delta]; simp only [hom,map_sub,Complex.ofReal_sub]; ring
-  have mask : (χ x : ℂ)*row (proj x q.val) = row (proj x q.val) := by
-    by_cases src : x ∈ tsupport source
-    · rw [(buffer x src).eq_of_nhds]; simp
-    · have zero : source x = 0 := image_eq_zero_of_notMem_tsupport src
-      simp [row,rows,quarticFoldedSourceRows,zero]
-  have kern := P.ordinary_double_kernel_strain_error std j c y hc t q d hd A B a b χ
-    l φ wave center wavelength affine (hχ.differentiable (by simp) x)
-  change hom (proj x q.val)-carrier x*(χ x : ℂ)*(P.ordinaryKernelAction j c t 2 A B y q+
-      Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))) =
-    carrier x * P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ at kern
-  have solved : P.ordinaryKernelAction j c t 2 A B y q + Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) =
-      row (proj x q.val)/2 := solve y q
-  rw [solved] at kern
-  have masked : carrier x*(χ x : ℂ)*(row (proj x q.val)/2) = carrier x*row (proj x q.val)/2 := by
-    calc
-      _ = carrier x*((χ x : ℂ)*row (proj x q.val))/2 := by ring
-      _ = _ := by rw [mask]
-  rw [masked] at kern
-  have actual : (strain U : ℂ) + Complex.I*(strain V : ℂ) = carrier x*(row v-row k)+2*hom k := by
-    have h := read x hx u w
-    change (strain U : ℂ) + Complex.I*(strain V : ℂ) =
-      carrier x*((((rows.1 x v-rows.1 x k : ℝ) : ℂ))+Complex.I*((rows.2 x v-rows.2 x k : ℝ) : ℂ))+2*hom k at h
-    rw [h]
-    dsimp only [row]; push_cast; ring
-  rw [actual]
-  linear_combination (norm := ring_nf) 2*kern + carrier x*hr - 2*hh
+  obtain ⟨_,_,_,chooseRows⟩ := exists_priced_placed_quartic_double_residual
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
+  obtain ⟨A,B,a,b,χ,U,V,_,_,price⟩ := chooseRows P j std c hc t pos sel paid he sF nonzero
+    ka kb kc ia ib ic sa sb sc source ss cs sub l grade d hd φ wave regφ rank metric geo
+  exact ⟨A,B,a,b,χ,U,V,price⟩
 
 end PhysicalPureSymbolExpansion
 
