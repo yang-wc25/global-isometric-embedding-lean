@@ -228,10 +228,10 @@ theorem exists_original_native_angular_ground {P : Type*} [NormedAddCommGroup P]
     exact ⟨(D.rowSmooth.contDiffAt nh).comp y contDiffAt_fst,
       ((D.rowSmooth.fderiv_of_isOpen D.openDomain (m := ∞) (by simp)).contDiffAt nh).comp y contDiffAt_fst,
       smoothξ.contDiffAt (op.mem_nhds hy.1),corank y hy.1⟩
-  obtain ⟨r,l,Q,V,openV,ov,ar,al,ah,geom,slope,_,sr,sl,sq⟩ :=
+  obtain ⟨r,l,Q,haarDomain,openV,ov,ar,al,ah,geom,slope,_,sr,sl,sq⟩ :=
     smooth_joint_native_haar_of_physical_crossing D.stress (D.metric p₀) (D.positive p₀ base) basis
       D.row (fderiv ℝ D.row) p₀ (D.onto p₀ base) dim μ ξ Ψ curve t₀ curveReg inverseReg source b L H trace
-  let guard := V ∩ inside
+  let guard := haarDomain ∩ inside
   have opened : IsOpen guard := openV.inter openI
   have og : o ∈ guard := ⟨ov,oi⟩
   let raw := fun y : Mark ↦ nativePhysicalRatio D.stress (D.metric p₀) basis (D.row y.1) (fderiv ℝ D.row y.1)
