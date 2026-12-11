@@ -442,18 +442,18 @@ def originalSmoothedPolarOperator (a : M) (centers : «ι»→Model) (start : Lo
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
   (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model)
 
-local notation "originalModel₀" e i a center =>
+local notation "originalModel₀" e:arg i:arg a:arg center:arg =>
   originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (terminalWidth:=e) tensor i a center
-local notation "originalFast₀" e basis₀ c a center y =>
+local notation "originalFast₀" e:arg basis₀:arg c:arg a:arg center:arg y:arg =>
   originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (terminalWidth:=e) tensor basis₀ c a center y
-local notation "smoothed₀" e a centers start small stage state =>
+local notation "smoothed₀" e:arg a:arg centers:arg start:arg small:arg stage:arg state:arg =>
   originalSmoothedPolarOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
     (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
     tensor blocks a centers start small stage state
-local notation "shapeAt₀" e a centers start small stage state radius =>
+local notation "shapeAt₀" e:arg a:arg centers:arg start:arg small:arg stage:arg state:arg radius:arg =>
   OriginalSmoothedShapeAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
     (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
@@ -580,13 +580,13 @@ open scoped Matrix.Norms.Elementwise ENNReal
 local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
-local notation "unitShell" b₀ c k =>
+local notation "unitShell" b₀:arg c:arg k:arg =>
   nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
-local notation "nominalShape" b₀ c =>
+local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
     (fun h x => (fields.2.1 h x).2) c tensor
-local notation "nominalJet" b₀ c =>
+local notation "nominalJet" b₀:arg c:arg =>
   nominalPacketDerivative b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
     (fun h x => (fields.2.1 h x).2) c tensor
 
@@ -675,10 +675,10 @@ theorem FiniteGaussianChartRooms.original_signed_sampling_radius
     exact ⟨frame x,(data i).2.2.2.2 sg hs w hw (frame x)⟩
 
 
-local notation "angleMark" e x => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x => (pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x
-local notation "terminalMark" c e x => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
-local notation "actualAngularKernel" e x =>
+local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x
+local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
+local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (smoothedRawDecode (n:=n) q)
     (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) e x,pulseSpeedₚ x)
 
@@ -913,9 +913,9 @@ theorem original_reference_cell_on_terminal_jet_near
   rw [←pair]
   exact «near»
 
-local notation "materialBody" chart i => originalCutoffBody atlas chart i
-local notation "roomShell" basis₀ chart i => unitShell basis₀ (chart i) (materialBody chart i)
-local notation "outputRoom" basis₀ chart i =>
+local notation "materialBody" chart:arg i:arg => originalCutoffBody atlas chart i
+local notation "roomShell" basis₀:arg chart:arg i:arg => unitShell basis₀ (chart i) (materialBody chart i)
+local notation "outputRoom" basis₀:arg chart:arg i:arg =>
   ReferenceOutputRoom f (roomShell basis₀ chart i) (fun w : ObsHost => (extChartAt IM (chart i)).symm w.1.1) names
 
 /-- The cell book fixes the original Haar laws and compact sampling supports
@@ -1000,9 +1000,9 @@ variable {basis₀ : Basis (Fin n) ℝ Model} {chart : «ι»→M}
   (book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) tensor basis₀ chart metric coords laws bodies r)
 
-local notation "shapeₗ" i => (fun w : ObsHost => nominalShape basis₀ (chart i) w.1)
-local notation "jetₗ" i => (fun w : ObsHost => nominalJet basis₀ (chart i) w.1)
-local notation "signₗ" s => (if s then (1:ℝ) else -1)
+local notation "shapeₗ" i:arg => (fun w : ObsHost => nominalShape basis₀ (chart i) w.1)
+local notation "jetₗ" i:arg => (fun w : ObsHost => nominalJet basis₀ (chart i) w.1)
+local notation "signₗ" s:arg => (if s then (1:ℝ) else -1)
 
 /-- A finite template index together with the actual late material mark and
 actual orthogonal action. The latter two determine the stem fed to the cell. -/
@@ -1017,14 +1017,14 @@ structure OriginalTerminalTemplates.Address (i:«ι») (side:Bool) where
     (book.template i side room).window center
 
 variable {i:«ι»} {side:Bool}
-local notation "tmpl" a => book.template i side (OriginalTerminalTemplates.Address.room a)
-local notation "sourceₗ" a => (tmpl a).source (OriginalTerminalTemplates.Address.center a).val
-local notation "cellₗ" a => (tmpl a).cell (OriginalTerminalTemplates.Address.center a)
-local notation "sheetₗ" a =>
+local notation "tmpl" a:arg => book.template i side (OriginalTerminalTemplates.Address.room a)
+local notation "sourceₗ" a:arg => (tmpl a).source (OriginalTerminalTemplates.Address.center a).val
+local notation "cellₗ" a:arg => (tmpl a).cell (OriginalTerminalTemplates.Address.center a)
+local notation "sheetₗ" a:arg =>
   (⟨(OriginalTerminalTemplates.Address.center a).val.val.1,
      (OriginalTerminalTemplates.Address.room a).val.subset (OriginalTerminalTemplates.Address.center a).val.property.1⟩ :
     roomShell basis₀ chart i)
-local notation "stemₗ" a => (OriginalTerminalTemplates.Address.mark a,OriginalTerminalTemplates.Address.action a)
+local notation "stemₗ" a:arg => (OriginalTerminalTemplates.Address.mark a,OriginalTerminalTemplates.Address.action a)
 
 theorem OriginalTerminalTemplates.address_at (i:«ι») (side:Bool) (w:ObsHost)
     (inside:w∈roomShell basis₀ chart i)
@@ -1273,8 +1273,8 @@ variable {book} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
 abbrev OriginalTerminalTemplates.Anchors.Label (i:«ι») (side:Bool) :=
   Σ R:book.rooms i side,Fin (anchors.family i side R).count
 
-local notation "anchorFam" l₁ => anchors.family _ _ (Sigma.fst l₁)
-local notation "anchorHost" l₁ => (l₁.1.val.core ×ˢ orthogonalOutputActions ObsOut)
+local notation "anchorFam" l₁:arg => anchors.family _ _ (Sigma.fst l₁)
+local notation "anchorHost" l₁:arg => (l₁.1.val.core ×ˢ orthogonalOutputActions ObsOut)
 
 def OriginalTerminalTemplates.Anchors.matched (l:anchors.Label i side) (z:anchorHost l)
     (member:z∈(anchorFam l).window l.2) : book.Address i side :=
@@ -1980,7 +1980,7 @@ theorem OriginalTrueKernelNodes.on_original_cone (basis₀ : Basis (Fin n) ℝ M
   exact ⟨room,member,margin,stable,measured_signed_node_on_original_cone tensor hx g metric coords
     rowOp rowJet tested nonzero sg r named⟩
 
-local notation "trueNodes" b₀ metric₀ coordinates chart₀ sourceLaw supp₀ r₀ i₀ x₀ hx₀ row₀ jet₀ =>
+local notation "trueNodes" b₀:arg metric₀:arg coordinates:arg chart₀:arg sourceLaw:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg row₀:arg jet₀:arg =>
   OriginalTrueKernelNodes (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
     (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray) tensor b₀ metric₀ coordinates chart₀
     sourceLaw supp₀ r₀ i₀ x₀ hx₀ row₀ jet₀
@@ -2555,9 +2555,9 @@ theorem OriginalRefinedShapeStates.funded_signed_iteration
 
 section TerminalRun
 
-local notation "runOrd" t => (fun k : Fin bCount => prefixRatio t k.castSucc)
-local notation "runPulse" t => prefixRatio t (Fin.last bCount)
-local notation "runDebit" t => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
+local notation "runOrd" t:arg => (fun k : Fin bCount => prefixRatio t k.castSucc)
+local notation "runPulse" t:arg => prefixRatio t (Fin.last bCount)
+local notation "runDebit" t:arg => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
 
 variable (schedule : Fin (bCount+1)→ℝ)
   (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((runDebit schedule).family A) A price η u)
@@ -8179,7 +8179,7 @@ def OriginalNormalMeanRooms (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre
             (fun z₀ => nominalJet basis₀ (chart i) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w
               (N.row y) (fderiv ℝ N.row y) v ∧ NormalMeanNodeReadings N coords hx y v sg r
 
-local notation "meanRooms" b₀ metric₀ coords₀ chart₀ law₀ supp₀ r₀ i₀ x₀ hx₀ chartN y₀ =>
+local notation "meanRooms" b₀:arg metric₀:arg coords₀:arg chart₀:arg law₀:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg chartN:arg y₀:arg =>
   OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
     (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray) tensor b₀ metric₀ coords₀ chart₀
     law₀ supp₀ r₀ i₀ x₀ hx₀ chartN y₀
@@ -10215,7 +10215,7 @@ variable (N : NormalMeanChart S₀ qFrame F chartₚ σN)
   (covered : ∀ z∈N.domain,part (chartₚ.symm z)≠0→z∈K)
 local notation "bothₚ" => (fun x : M => gridMaskₚ x * part x)
 local notation "areaₚ" => ((N.domain∩gridBodyₚ)∩K)
-local notation "paidChartₚ" w hw => materialCollarDifferenceChart N K compact inner bothₚ
+local notation "paidChartₚ" w:arg hw:arg => materialCollarDifferenceChart N K compact inner bothₚ
   ((physicalGridMask_smooth site.atlas site.center site.scale offset gridWidth idx cell).mul regular)
   (nativeChart_mem_maximalAtlas (site.atlas.smoothChart idx) _ _)
   (fun z hz nz => covered z hz (fun null => nz (by simp only [null,mul_zero]))) w hw
@@ -10867,7 +10867,7 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare Model)
   (basis₀ : Basis (Fin n) ℝ Model) (met : Vg ≃L[ℝ] StrongDual ℝ Vg) (eb : Basis (Fin n) ℝ Model)
   (chart : «ι»→M) (i : «ι»)
-local notation "pencilShellAt" idx =>
+local notation "pencilShellAt" idx:arg =>
   nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
 local notation "pencilShell" => pencilShellAt i
@@ -13324,12 +13324,12 @@ variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r)
 
-local notation "pShape" h₀ => nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "pJet" h₀ => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "value₁" h₀ => (fun p : HeldChartMark Model (n/20) × Vg => pShape h₀ p.1)
-local notation "jet₁" h₀ => (fun p : HeldChartMark Model (n/20) × Vg => pJet h₀ p.1)
+local notation "value₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pShape h₀ p.1)
+local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pJet h₀ p.1)
 
 def OriginalTerminalTemplates.Address.nominalJetPair {side:Bool} (a:book.Address i side) :=
   (outputOrbitShape (a.room.val.shape (value₁ i)) (a.mark,a.action),
@@ -14359,12 +14359,12 @@ variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
 variable (stamp:HeldChartMark Model (n/20)) (kernel:Set (Old x))
   (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u)
 
-local notation "sheetOf" a₁ => OriginalTerminalTemplates.Address.haarSheet (registry:=book) (addr:=a₁)
-local notation "arityOf" a₁ => OriginalTerminalTemplates.Address.haarArity (registry:=book) (addr:=a₁)
-local notation "markOf" a₁ => OriginalTerminalTemplates.Address.haarMark (registry:=book) (addr:=a₁) (N:=N)
-local notation "μOf" a₁ => compactMaterialHaar (bodies i (sheetOf a₁) (arityOf a₁))
+local notation "sheetOf" a₁:arg => OriginalTerminalTemplates.Address.haarSheet (registry:=book) (addr:=a₁)
+local notation "arityOf" a₁:arg => OriginalTerminalTemplates.Address.haarArity (registry:=book) (addr:=a₁)
+local notation "markOf" a₁:arg => OriginalTerminalTemplates.Address.haarMark (registry:=book) (addr:=a₁) (N:=N)
+local notation "μOf" a₁:arg => compactMaterialHaar (bodies i (sheetOf a₁) (arityOf a₁))
   (laws i (sheetOf a₁) (arityOf a₁))
-local notation "unitAt" v₁ => stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm v₁)
+local notation "unitAt" v₁:arg => stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm v₁)
   ((originalChartTensorEquiv j₀ hx).symm v₁)=1
 
 /-- A receipt for each purchased column. Its law and angular map are those
@@ -15823,13 +15823,13 @@ variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (stamp:HeldChartMark Model (n/20)) (kernel:Set (Old x))
   (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u)
 
-local notation "unitOn" v₁ => stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm v₁)
+local notation "unitOn" v₁:arg => stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm v₁)
   ((originalChartTensorEquiv j₀ hx).symm v₁)=1
-local notation "validLabel" l₁ v₁ => anchors.Hit l₁ N y x hx stamp kernel frames v₁
+local notation "validLabel" l₁:arg v₁:arg => anchors.Hit l₁ N y x hx stamp kernel frames v₁
 local notation "earlyLabel" => anchors.Label i true
-local notation "fixedMark" l₁ => (anchors.frozen l₁).haarMark (registry:=book) (N:=N)
-local notation "fixedSheet" l₁ => (anchors.frozen l₁).haarSheet (registry:=book)
-local notation "fixedArity" l₁ => (anchors.frozen l₁).haarArity (registry:=book)
+local notation "fixedMark" l₁:arg => (anchors.frozen l₁).haarMark (registry:=book) (N:=N)
+local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registry:=book)
+local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
 
 structure OriginalTerminalTemplates.Anchors.HaarMenu (P:MaterialHaarRoom (laws i) (bodies i) N y)
     (angularScale : ℝ := r) where
@@ -27179,9 +27179,9 @@ section QuarticStageWindows
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09
 open scoped NNReal
 
-local notation "runOrd" t => (fun k : Fin bCount => prefixRatio t k.castSucc)
-local notation "runPulse" t => prefixRatio t (Fin.last bCount)
-local notation "runDebit" t => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
+local notation "runOrd" t:arg => (fun k : Fin bCount => prefixRatio t k.castSucc)
+local notation "runPulse" t:arg => prefixRatio t (Fin.last bCount)
+local notation "runDebit" t:arg => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
 
 variable (schedule : Fin (bCount+1)→ℝ)
   (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((runDebit schedule).family A) A price η u)
