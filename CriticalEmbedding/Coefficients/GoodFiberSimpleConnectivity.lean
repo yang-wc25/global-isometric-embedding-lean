@@ -6,6 +6,8 @@ paths. The two named paths are placed on two sides of one triangle;
 the third side is constant at their common endpoint. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.ColorCarrier
 open Set Function
 open scoped Classical Topology BigOperators
@@ -54,11 +56,11 @@ private theorem segment_fill {X : Type*} [TopologicalSpace X] (fill : FillsFaces
     fin_cases i <;> fin_cases j <;> first | rfl | simp [hi,hj] at total
   obtain ⟨g,atG⟩ := paste_closed (fun i : Fin 2 => zeroSide i) zeroSide_closed zeroSide_cover
     (fun i => ContinuousMap.const _ (value i)) equal
-  obtain ⟨F,extends⟩ := fill Finset.univ g
+  obtain ⟨F,traceEq⟩ := fill Finset.univ g
   let p := F.comp (⟨segmentWeights,segmentWeights_cont⟩ : C(unitInterval,Face 2))
   have endpt (t : unitInterval) (j : Fin 2) (hj : weight (segmentWeights t).val j=0) : p t=value j := by
     let z : Edge 2 := ⟨segmentWeights t,j,Finset.mem_univ _,hj⟩
-    exact (extends z).trans (atG z j (Subtype.ext hj))
+    exact (traceEq z).trans (atG z j (Subtype.ext hj))
   exact ⟨⟨p,endpt 0 1 rfl,endpt 1 0 (by simp [weight,segmentWeights,fullWeights,revI])⟩⟩
 
 private def triangleWeights (q : unitInterval×unitInterval) : Face 3 :=
@@ -115,13 +117,13 @@ private theorem triangle_homotopy {X : Type*} [TopologicalSpace X] (fill : Fills
     · rfl
   obtain ⟨g,atG⟩ := paste_closed (fun i : Fin 3 => zeroSide i) zeroSide_closed zeroSide_cover
     (fun i => (value i).restrict (zeroSide i)) pair
-  obtain ⟨F,extends⟩ := fill Finset.univ g
+  obtain ⟨F,traceEq⟩ := fill Finset.univ g
   let H := F.comp (⟨triangleWeights,triangleWeights_cont⟩ : C(unitInterval×unitInterval,Face 3))
   have boundaryAt (t u : unitInterval) (i : Fin 3) (hi : weight (triangleWeights (t,u)).val i=0) :
       let z : Edge 3 := ⟨triangleWeights (t,u),i,Finset.mem_univ _,hi⟩
       H (t,u)=value i z := by
     intro z
-    exact (extends z).trans (atG z i (Subtype.ext hi))
+    exact (traceEq z).trans (atG z i (Subtype.ext hi))
   refine ⟨{toContinuousMap := H,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩
   · intro u
     have h := boundaryAt 0 u 2 (by simp [triangleWeights,fullWeights,weight])
@@ -175,6 +177,9 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
@@ -191,63 +196,34 @@ local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
-  (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
+  (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
   {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos)
-  (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
-
-local notation "Ang" => (Fin (n/20) → ℝ)
-local notation "Host" => HeldChartMark E₀ (n/20)
-local notation "Y₀" => StressCoordinateModel n
-local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
-local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-
-local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
-local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
-local notation "Mark" => (Ang × Nrm x)
-local notation "FullMark" => (Mark × Pol)
-
-local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
-
-
 variable (R : OldLine n → ℝ)
-local notation "SphereFamily" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
 
 local notation "Small" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "Large" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 
 /-- Every two paths between the same endpoints in either of the two
 original good fibers are homotopic relative to their endpoints. -/
@@ -256,12 +232,12 @@ theorem original_good_fibers_simplyConnected
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     SimplyConnectedSpace Small ∧ SimplyConnectedSpace Large := by
   obtain ⟨small,large,_,_⟩ := original_good_fiber_disk_extensions (n := n) (M := M) (pos := pos)
-    (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C
+    (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C
     ε x s c b R metric hn inj κ frames hR hf hsol
   have dim : 2≤n-n/20 := by omega
   have smallTwo : DiskExtensions 2 Small := fun j hj => small j (hj.trans dim)
