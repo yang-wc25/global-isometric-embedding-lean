@@ -102,6 +102,114 @@ theorem _root_.CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders
 
 #print axioms CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders
 
+section RefinedGrid
+
+open Correction.IntegerCarriers
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+/-- The radial purchase can reduce the positive-stage caps after the
+position estimates have been bought. It preserves the zero-stage cap.
+Use its smaller budget for the actual run, pulling the correction rows
+from the earlier budget without changing the state or the installation. -/
+theorem _root_.CriticalEmbedding.Endpoint.recorded_spatial_weights_on_radial_caps
+    {idx : Type*} [Fintype idx] {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
+    {g : Reference.Draft.Metric n M} {Fstar : M → Y} (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    {c : idx → X} {s : {v : ℝ // 0 < v}} (hs : (s:ℝ) ≤ 1)
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {guard : ℝ} (hg : 0 < guard)
+    (h₇ : 7 ≤ n) {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)} {cb db reserve : ℝ}
+    {K fee : ℕ → Fin 4 → ℝ≥0}
+    (evaluator : WaveformPricedEvaluator ag blocks g g (criticalHeightReadout n h₇) (cb/2) (db/2) reserve K fee)
+    (within : guard ≤ reserve)
+    (prices : QuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice
+      (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)))
+    {initial old caps : ℕ → ℝ} (initialPos : ∀ r, 0 < initial r) (positive : ∀ r, 0 < caps r)
+    (oldZero : old 0 = initial 0) (same : caps 0 = initial 0) (tail : ∀ r, r ≠ 0 → caps r ≤ old r)
+    (installed : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=initial)
+      (hα:=initialPos) (guard:=guard) (hg:=hg) height cb db Fstar s μ)
+    (geometry : MixedPriceGeometry ag) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+    {L α rowPrice : ℝ} :
+    let h := installedQuarticAmplitude ag blocks initial guard hg
+    let spec := installedQuarticAmplitude_spec ag blocks initial initialPos guard hg
+    let depth := nativeGridFeedbackDepth n
+    let orders := allQuarticOrders blocks depth
+    let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
+    let entry := finiteExitCap ag blocks caps guard hg
+    EndpointCorrectionOrderReader ag blocks orders c s hs g Fstar μ L α h old guard hg →
+    EndpointReferenceTable ag blocks c s Fstar caps guard hg →
+    InstalledReferenceRows ag blocks.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) →
+    FeedbackReferenceTables ag c s Fstar h (blocks.block 0).ε (orders 0) →
+    (∀ r (p : PhysicalIterationState (n:=n) (M:=M)),
+      PhysicalIterationStandard ag c s hs blocks.block g Fstar ((s:ℝ)*μ) r p →
+      p.amplitude ≤ h → p.amplitude ≤ entry r → ‖p.low ag c s‖ ≤ guard →
+      (blocks.block r).ε = blockExponent r/2048 →
+      (quarticBlockVelocityPrice (K r) : ℝ) ≤ (blocks.block r).velocityPrice →
+      (quarticBlockComparisonPrice (grade r) (K r) (fee r) : ℝ) ≤ (blocks.block r).comparisonPrice →
+      PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r
+        (quarticFeedbackOrder (grade r) (depth r)) p →
+      QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p →
+      IncomingReferenceRows ag blocks.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+      FirstBlockFeedbackHessianAt ag blocks orders c s Fstar r p →
+      let windows : FeedbackMaterialWindows ag Key := ⟨geometry,0,0⟩
+      let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+      ∃ (phase : Key → M → ℝ) (wave : Key → ℝ),
+        Nonempty (FeedbackComponentWeights (site.withMaterialPhases phase wave) (grade r) (K r) (fee r))) →
+    RecordedWeightResult ag c s hs blocks.block g Fstar K fee (fun r ↦ (sampling r).β)
+      entry guard μ h spec.1 spec.2.1 := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro h spec depth orders grade entry reader reference rows first make
+  have below (r : ℕ) : caps r ≤ old r := by
+    by_cases zero : r = 0
+    · subst r
+      exact (same.trans oldZero.symm).le
+    exact tail r zero
+  obtain ⟨_,_,margin,_,entrances⟩ := installed
+  obtain ⟨_,_,entered,_⟩ := entrances c
+  have start : BlockEntrance (PhysicalIterationStandard ag c s hs blocks.block g Fstar ((s:ℝ)*μ))
+      PhysicalIterationState.amplitude (PhysicalIterationState.low ag c s) 0 entry guard 0
+      (PhysicalIterationState.first h spec.1 spec.2.1) := by
+    refine ⟨entered.1,entered.2.1,entered.2.2.1,?_,entered.2.2.2.2⟩
+    change h ≤ finiteExitCap ag blocks caps guard hg 0
+    rw [finiteExitCap_congr_at ag blocks caps initial guard hg 0 same]
+    exact entered.2.2.2.1
+  let β := fun r ↦ (sampling r).β
+  refine evaluator guard hg within caps β positive (fun r ↦ (sampling r).beta_pos.le)
+    (fun r ↦ (sampling r).fine_width) Fstar smooth c s hs μ hμ hμ₁ h spec.1 spec.2.1 start margin ?_
+  intro r p reached std small low
+  have amplitude : p.amplitude ≤ h := reached_weight_amplitude_le_initial (A:=ag) (B:=blocks)
+    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=guard) (hρ:=hg)
+    (h:=h) (hp:=spec.1) (hsmall:=spec.2.1) (analytic:=caps) (β:=β)
+    (record:=ExecutedQuarticWeights ag c s hs blocks.block g Fstar ((s:ℝ)*μ) K fee β) (r:=r) (p:=p) reached
+  have prior := small.trans (finiteExitCap_mono ag blocks caps old guard hg below r)
+  have source := reader r p std amplitude prior low.le
+  have ordinal : orders r = quarticFeedbackOrder (grade r) (depth r) :=
+    congrArg (fun k ↦ quarticFeedbackOrder k (depth r)) (prices (r+1)).1
+  have pass := quarticFeedbackPassRows_of_source (B:=blocks) (depth:=depth) hs source
+  rw [ordinal] at source
+  obtain ⟨_,exp,comp,vel⟩ := prices r
+  have velocity : (quarticBlockVelocityPrice (K r) : ℝ) ≤ (blocks.block r).velocityPrice :=
+    (congrArg (fun v : ℝ≥0 ↦ (v:ℝ)) vel.symm).le
+  have comparison : (quarticBlockComparisonPrice (grade r) (K r) (fee r) : ℝ) ≤ (blocks.block r).comparisonPrice :=
+    (congrArg (fun v : ℝ≥0 ↦ (v:ℝ)) comp.symm).le
+  obtain ⟨phase,wave,⟨parts⟩⟩ := make r p std amplitude small low.le exp velocity comparison source pass
+    (reference.at_amplitude (r:=r) (p:=p) rows amplitude small)
+    (firstBlockFeedbackHessianAt_of_table (B:=blocks) (orders:=orders) first r p amplitude)
+  let windows : FeedbackMaterialWindows ag Key := ⟨geometry,0,0⟩
+  let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+  let material := site.withMaterialPhases phase wave
+  let actual : FeedbackMaterialWindows ag Key := ⟨geometry,material.phase,material.wavelength⟩
+  have ready : Nonempty (FeedbackComponentWeights
+      (reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p actual)
+      (blocks.block (r+1)).grade (K r) (fee r)) := by
+    rw [(prices (r+1)).1]
+    exact ⟨parts⟩
+  obtain ⟨selected⟩ := ready
+  exact ⟨selected.weights,reached_priced_quartic_weights_of_components ag blocks c s hs g Fstar smooth
+    μ hμ hμ₁ r (sampling r) p (K r) (fee r) actual selected⟩
+
+#print axioms CriticalEmbedding.Endpoint.recorded_spatial_weights_on_radial_caps
+
+end RefinedGrid
+
 /-- The component continuation of a grid installed with the width and caps
 computed from its own atlas, material collar and three inverse prices.
 The sampling and fourth-source bounds hold for the same amplitude. The
