@@ -445,8 +445,8 @@ end Metric
 section Material
 
 variable {k : ℕ} {S M κ Θ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  [TopologicalSpace M] [ChartedSpace X₀ M] [IsManifold 𝓘(ℝ,X₀) ∞ M] [Fintype κ] [TopologicalSpace Θ]
-variable {F : M → Y₀} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype κ] [TopologicalSpace Θ]
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 variable (D₀ : NormalMeanChart S k F e σ)
 
 /-- Uniform annular purchase on the original finite-dimensional material
