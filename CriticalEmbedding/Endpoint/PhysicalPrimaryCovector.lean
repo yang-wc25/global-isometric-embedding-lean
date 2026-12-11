@@ -17,7 +17,7 @@ namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 variable {n : ℕ}
 private abbrev Domain (n : ℕ) := EuclideanSpace ℝ (Fin n)
-private abbrev PolynomialColumn (n : ℕ) := Fin n → MvPolynomial (Fin n) ℂ
+abbrev PolynomialColumn (n : ℕ) := Fin n → MvPolynomial (Fin n) ℂ
 
 /-- Physical offset measured in units of the width d. -/
 def primaryOffset (z : Domain n) (d : ℝ) (x : Domain n) := d⁻¹ • (x-z)
