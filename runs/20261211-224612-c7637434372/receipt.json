@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48891541656",
+  "timestamp_utc": "2026-12-11T22:56:30Z",
+  "commit_sha": "2800d9a1431fb489dad84a7e134f0d5ffff66cd1",
+  "worker_session": "gh-actions-48891541656",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSpatialParameterElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.ForcingSeedRate.withAdditionalLoss",
+    "CriticalEmbedding.Convergence.ForcingSeedRate.value_mono_loss",
+    "CriticalEmbedding.Convergence.ForcingSeedRate.Pays.enlarge_loss",
+    "CriticalEmbedding.Convergence.samplingGridCountRate",
+    "CriticalEmbedding.Convergence.samplingGridCountRate_spatial",
+    "CriticalEmbedding.Convergence.samplingGridCountRate_spectral",
+    "CriticalEmbedding.Convergence.samplingGridCountRate_pays",
+    "CriticalEmbedding.Convergence.samplingGridCountRate_original_count",
+    "CriticalEmbedding.Convergence.nativeGridFeedbackParameters_primary_fee",
+    "CriticalEmbedding.Convergence.nativeGridFeedbackParameters_spatial_reserve",
+    "CriticalEmbedding.Convergence.nativeGridFeedbackParameters_sampling_window",
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.withSpatialSampling",
+    "CriticalEmbedding.Convergence.pricedGridParameters_spatial_reserve",
+    "CriticalEmbedding.Convergence.pricedGridParameters_spatial_sampling",
+    "CriticalEmbedding.Convergence.exists_priced_spatial_sampling_cap",
+    "CriticalEmbedding.Convergence.exists_late_sampling_orders",
+    "CriticalEmbedding.Convergence.exists_paper_sampling_orders",
+    "CriticalEmbedding.Convergence.exists_spatial_cutoff_cap",
+    "CriticalEmbedding.Convergence.spatialPrimaryCosts_of_counted_atoms"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSpatialParameterElection.lean": {
+      "bytes": 32333,
+      "git_blob_sha": "1e763d334904b4077e930273508b4deaa8e0e2ec"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 618.77,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSpatialParameterElection",
+      "exit_code": 0,
+      "duration_sec": 610.1,
+      "output_bytes": 2138529
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.22,
+      "output_bytes": 27638
+    }
+  ]
+}
