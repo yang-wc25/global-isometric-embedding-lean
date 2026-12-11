@@ -119,8 +119,9 @@ theorem switchChart_records (k : Mod) (valid : record₁ k∈chartMarkTarget A b
 
 theorem switchChart_records_near (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') :
     ∀ᶠ u in 𝓝 k,record₂ (switch u)=record₁ u := by
-  have hnear := (chartMark_continuous A b j).continuousAt.preimage_mem_nhds
-    ((originalProjectorChart A b' d').open_target.mem_nhds valid)
+  have hnear : ∀ᶠ u in 𝓝 k, record₁ u ∈ chartMarkTarget A b' d' :=
+    (chartMark_continuous A b j).continuousAt.preimage_mem_nhds
+      ((originalProjectorChart A b' d').open_target.mem_nhds valid)
   exact hnear.mono fun u hu => switchChart_records A b j b' d' u hu
 
 theorem switchChart_smoothAt (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') :
@@ -130,10 +131,15 @@ theorem switchChart_smoothAt (k : Mod) (valid : record₁ k∈chartMarkTarget A 
     intro i
     have hc : ContDiff ℝ ∞ (fun p : ProjectorModel n h => p.1 i) :=
       (contDiff_apply ℝ (fun _ : Fin (n/20) => ℝ) i).comp contDiff_fst
-    exact (angleWindow_transition_smoothAt (d'.cut i) (k.1 i) (valid.1 i)).comp k hc.contDiffAt
+    have composed := (angleWindow_transition_smoothAt (d'.cut i) (k.1 i) (valid.1 i)).comp
+      (f := fun p : ProjectorModel n h => p.1 i) k hc.contDiffAt
+    exact composed
   · have sm : ContDiff ℝ ∞ (fun p : ProjectorModel n h => (liftedMarkRecord A b j p).2.1) :=
       contDiff_fst.comp (contDiff_snd.comp (liftedMarkRecord_smooth A b j))
-    exact (projectorInverseSlots_smoothAt b' d'.pivot d'.probe _ valid.2).comp k sm.contDiffAt
+    have composed := (projectorInverseSlots_smoothAt b' d'.pivot d'.probe
+      (liftedMarkRecord A b j k).2.1 valid.2).comp
+      (f := fun p : ProjectorModel n h => (liftedMarkRecord A b j p).2.1) k sm.contDiffAt
+    exact composed
 
 theorem switchChart_angle (k : Mod) (valid : record₁ k∈chartMarkTarget A b' d') (v : Mod) :
     (fderiv ℝ switch k v).1=v.1 := by
