@@ -1392,6 +1392,86 @@ local notation "history" => (fun (box : Finset (Fin n → ℤ)) ↦ SpatialQuart
 local notation "family" => (fun (box : Finset (Fin n → ℤ)) (hist : history box) ↦
   hist.family j β u site phases₁ waves₁ r m inverse raw₁ box Uᴾ coverᴾ)
 
+/-- Form the supplier used at a reached site from the actual collared
+samples and word observations. The first component, all velocity windows
+and the three purchased stages use the same finite primary. -/
+theorem exists_collared_common_grid_sources
+    (one : ∀ i, 1 ≤ det i) (charged : ∀ i, 2*(det i:ℝ) ≤ ((raw₁).det i:ℝ))
+    (hν : 0 ≤ ν) (hδ : 0 ≤ δ) (x : C → ℝ) (radii : ∀ c, (radius c:ℝ) = Real.sqrt (site.amplitude^(x c)))
+    (bands : ∀ c, x c = blockExponent r ∨ x c = blockExponent r+2*(P₁).β)
+    (members : ∀ c l, param c ((R c).node l) ∈ A.parameters)
+    (intensities : ∀ c l, intensity c ((R c).node l) ≤ (atom:ℝ)^2)
+    (directions : ∀ c l, ‖(A.mark (param c ((R c).node l))).frequency‖ ≤ freq)
+    (phaseFees : ∀ t : Fin 3, (freq:ℝ)*tr₀ t ≤ (inverse t).phase ∧ (freq:ℝ)*(tr₀ t)^2 ≤ (kernels t).hessian ∧
+      (freq:ℝ)*(tr₀ t)^(ord t+1) ≤ (inverse t).phaseJet ∧ 4*((inverse t).phase:ℝ)+1 ≤ (kernels t).angles)
+    (width₀ exponent₀ : ℝ)
+    (centers : ∀ b₀ : Pos,
+      (b₀:ℝ) = physicalGridSpacing site.amplitude width₀ exponent₀ (P₁).detLoss fraction →
+      (b₀:ℝ) ≤ 1 →
+      (∀ y, y = blockExponent r ∨ y = blockExponent r+2*(P₁).β → Real.sqrt (site.amplitude^y) ≤ b₀) →
+      2*materialGridRadius n b₀ ≤ site.atlas.radius → 2*materialGridRadius n b₀ ≤ P.radius →
+      (∀ t : Fin 3, (b₀:ℝ) ≤ Δ t) →
+      ∃ o₀ : «ι» → X, ∀ box₀ : Finset (Fin n → ℤ),
+        (∀ a z, z ∈ tsupport (site.atlas.part a) →
+          gridCardinalStencil (nativeChart (site.chart a) (o₀ a) b₀ z) ⊆ box₀) →
+        Nonempty (wordSources o₀ b₀ box₀)) :
+    ∃ (ph : Key → M → ℝ) (wv : Key → ℝ),
+    let material := site.withMaterialPhases ph wv
+    ∃ (main : PrimaryFeedbackComponents material m K₀.toNNReal E₀.toNNReal)
+      (cov : MixedPrimaryCover material main.selected),
+      cov.countRate ≤ (raw₁).primaryCount.coefficient ∧
+      (cov.loss:ℝ) ≤ ((raw₁).primaryCount.loss:ℝ)*((P₁).β+(P₁).η) ∧
+      main.selected.weight.mean = 0 ∧
+      (∀ (i : Fin 3) (y : ℝ), (y = blockExponent r ∨ y = blockExponent r+2*(P₁).β) →
+        ∀ a z, z ∈ material.obs a →
+        let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+        material.observedVelocityWindow main.selected a (ord i) v ((book).2 0) ((P₁).β+(P₁).η) 0 z) ∧
+      ∀ b₀ : Pos, (b₀:ℝ) = physicalGridSpacing site.amplitude width₀ exponent₀ (P₁).detLoss fraction →
+        (b₀:ℝ) ≤ 1 →
+        (∀ y, y = blockExponent r ∨ y = blockExponent r+2*(P₁).β → Real.sqrt (site.amplitude^y) ≤ b₀) →
+        2*materialGridRadius n b₀ ≤ site.atlas.radius →
+        (∀ (i : Fin 3) (v : ℝ), 0 < v → v ≤ 1 → site.amplitude^(P₁).detLoss ≤ ((raw₁).det i:ℝ)*v →
+          (b₀:ℝ) ≤ v ∧ 2*materialGridRadius n b₀ ≤ P.radius) →
+        ∃ o₀ : «ι» → X, ∀ box₀ : Finset (Fin n → ℤ),
+          ∀ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+            gridCardinalStencil (nativeChart (site.chart a) (o₀ a) b₀ z) ⊆ box₀,
+          (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) material o₀ b₀ box₀ j β u (inverse i) (kernels i)
+            (ord i) (site.amplitude^(P₁).detLoss) ((raw₁).det i) stencil) →
+          Nonempty (CommonGridFourthSourceStages (q := q) j β u inverse kernels raw₁ site ph wv r m
+            o₀ b₀ box₀ main.selected cov) := by
+  let sampled := (paid₁).components cells₁ law₁ id rawField₁ chosenWave₁
+  let paid : PrimaryFeedbackComponents Lᴾ m K₀.toNNReal E₀.toNNReal :=
+    { sampled with
+      movement := fun a z hz ↦ (sampled.movement a z hz).trans (mul_le_mul_of_nonneg_right
+        (Real.le_coe_toNNReal _) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
+          (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)))
+      comparison := fun a z hz k hk ↦ (sampled.comparison a z hz k hk).trans
+        (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (Real.rpow_nonneg site.positive.le _)) }
+  refine ⟨phases₁,waves₁,paid,coverᴾ,le_rfl,le_rfl,rfl,?_,?_⟩
+  · intro t y hy a z hz
+    exact spatialGrowingCollared_window (q := q) R A site ν δ source center radius param target window intensity other oldWave
+      j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo P
+      hν hδ (ord t) (quarticFeedbackSourceOrder_le m d₁ t) x radii bands y hy members intensities directions _
+      (returnedVelocityAtlasBudget_covers Lᴾ m d₁ t) a z hz
+  intro b₀ spacing narrow fits atlas localize
+  have sizes (i : Fin 3) : Δ i ≤ 1 ∧ site.amplitude^(P₁).detLoss ≤ ((raw₁).det i:ℝ)*Δ i ∧
+      (b₀:ℝ) ≤ Δ i ∧ 2*materialGridRadius n b₀ ≤ P.radius := by
+    have he : 0 ≤ (P₁).detLoss := add_nonneg (P₁).eta_pos.le (mul_nonneg (by positivity) (P₁).beta_pos.le)
+    have hd := materialCenterReserve_spec site.positive site.small he (show 1 ≤ (det i:ℝ) by exact_mod_cast one i)
+    have frozen : site.amplitude^(P₁).detLoss ≤ ((raw₁).det i:ℝ)*Δ i :=
+      hd.2.2.1.le.trans (mul_le_mul_of_nonneg_right (charged i) hd.1.le)
+    exact ⟨hd.2.1,frozen,localize i _ hd.1 hd.2.1 frozen⟩
+  obtain ⟨o₀,observe⟩ := centers b₀ spacing narrow fits atlas (sizes 0).2.2.2 (fun i ↦ (sizes i).2.2.1)
+  refine ⟨o₀,?_⟩
+  intro box₀ stencil purchase
+  obtain ⟨inputs⟩ := observe box₀ stencil
+  exact ⟨CollaredSpatialWordSources.commonGrid (q := q) (T := T) R A site ν δ source center radius param target window
+    intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin
+    mesh latticeIndex unique halo P kernels det o₀ b₀ box₀ atlas (sizes 0).2.2.2 x radii bands directions one phaseFees fits
+    (fun i ↦ ⟨(sizes i).1,(sizes i).2.1,(sizes i).2.2.1⟩) stencil (purchase 1) inputs⟩
+
+#print axioms exists_collared_common_grid_sources
+
 /-- Build the collared history. All center events are on the actual
 selected label; the common mesh provides every geometric collar, and
 the unnormalized Gaussian law supplies the observed weight one used
