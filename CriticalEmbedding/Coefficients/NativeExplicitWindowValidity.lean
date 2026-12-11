@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeWindowPriceBook
+import CriticalEmbedding.Endpoint.NativeInstalledRowErrors
 
 /-! Terminal validity on the elected chart. Coefficient, projection
 and mask prices are fixed before the graph response, its source
@@ -126,7 +127,7 @@ theorem explicit_ratio_installed_window
         let main := carriedMainPacket T four L id
         let charges := plan.slowCharge (main.amplitude (receivingScale four (fun i x => terminalNamedAxis (L x) i) size))
         (∀ i : plan.Entry, JetBudget (J+1) rp U K (charges i) (fund i)) →
-        (∀ i : plan.Entry,∀ x∈K,|charges i x|≤initial i.1) →
+        (∀ i : plan.Entry,∀ x∈K,|charges i x| ≤ initial i.1) →
           ∀ start : Window (Register n) (Label four) (Fin D.beforePulse) (Fin 2) n N N,
             (∀ i : plan.Entry,(start.scale:ℝ)/(rp:ℝ)≤(1+fund i)⁻¹) →
             (start.scale:ℝ)≤rp → (start.scale:ℝ)≤1 → slope*(start.scale:ℝ)≤1 →
