@@ -12,6 +12,10 @@ in both slots of the complete ambient-coordinate sum.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Endpoint
 
@@ -29,9 +33,8 @@ open scoped Classical Topology ContDiff BigOperators InnerProductSpace AtlasPara
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "IM" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- The four signed quadratures of an ordered pair, on their original
 channel numbering. The last two channels retain the order of the
@@ -79,7 +82,7 @@ private theorem actual_weak_invoice_atoms
   have fix (z : W x) : (Q x).toContinuousLinearMap.adjoint (Q x z)=z :=
     congrArg (fun A : W x →L[ℝ] W x => A z) (Q x).adjoint_comp_self
   constructor <;> change _ • Q x ((Q x).toContinuousLinearMap.adjoint (_ • Q x _))=_ <;>
-    simp only [map_smul,fix,weakInvoiceAtom,Bool.false_eq_true,if_false,if_true]
+    simp only [map_smul,fix,weakInvoiceAtom,Bool.false_eq_true,if_false,if_true] <;> rfl
 
 theorem residual_pair_signed_gram
     (T : TerminalFourierData Reg Res Mode (Eu n) W) (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
@@ -100,7 +103,7 @@ theorem residual_pair_signed_gram
     (inner ℝ (p.atomCos (.inl i,h) x) (p.atomSin (.inl j,k) x))
     (inner ℝ (p.atomSin (.inl i,h) x) (p.atomCos (.inl j,k) x)) ch=_
   rw [ci,si,cj,sj]
-  simp only [weakInvoiceAtom_inner T data Q ref]
+  congr 1 <;> exact weakInvoiceAtom_inner T data Q ref i j h k _ _ x
 
 def masterInvoiceScalar (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
     (i : MasterEntry data) (h : Fin 2) (x : Eu n) : ℝ :=
@@ -122,8 +125,9 @@ theorem master_pair_signed_gram (T : TerminalFourierData Reg Res Mode (Eu n) W)
       (fun j x => terminalNamedAxis (L x) (receive j)) a).2 x t
     refine ⟨read.2.2.1,?_⟩
     by_cases zero : t=0
-    · simpa only [masterInvoiceScalar,if_pos zero,terminalNamedAxis_norm,one_pow,mul_one,smul_smul,U] using read.2.2.2
-    · simpa only [masterInvoiceScalar,if_neg zero,zero_smul] using read.2.2.2
+    · simpa only [p,carriedMainPacket,masterInvoiceScalar,if_pos zero,terminalNamedAxis_norm,one_pow,
+        mul_one,smul_smul,U] using read.2.2.2
+    · simpa only [p,carriedMainPacket,masterInvoiceScalar,if_neg zero,zero_smul] using read.2.2.2
   obtain ⟨ci,si⟩ := cols i h
   obtain ⟨cj,sj⟩ := cols j k
   change signedInvoiceGram (inner ℝ (p.atomCos (.inr i,h) x) (p.atomCos (.inr j,k) x))
@@ -132,7 +136,8 @@ theorem master_pair_signed_gram (T : TerminalFourierData Reg Res Mode (Eu n) W)
     (inner ℝ (p.atomSin (.inr i,h) x) (p.atomCos (.inr j,k) x)) ch=_
   by_cases same : receive i.1=receive j.1 <;>
     simp only [ci,si,cj,sj,inner_zero_left,inner_zero_right,real_inner_smul_left,real_inner_smul_right,U,
-      terminalNamedAxis_inner,same,if_true,if_false,mul_one,mul_zero]
+      terminalNamedAxis_inner,same,if_true,if_false,mul_one,mul_zero] <;>
+      rw [mul_comm (masterInvoiceScalar data j k x) (masterInvoiceScalar data i h x)]
 
 /-- All ambient receiver coordinates contract to the single strength
 of the same carried physical axis. This identity is valid for the
@@ -229,10 +234,11 @@ theorem amplitude_smooth_from_material
       · simp only [if_neg live]
         exact contDiffOn_const
   | inl q =>
+    change ContDiffOn ℝ ∞ (fun x => if p.eventRow (.inl q) = 0 then 0 else p.quadCoeff q x) Ω
     by_cases row : p.eventRow (.inl q)=0
-    · simpa only [MainPacket.amplitude,if_pos row] using
-        (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Eu n => (0:ℝ)) Ω)
-    · simp only [MainPacket.amplitude,if_neg row]
+    · simp only [if_pos row]
+      exact contDiffOn_const
+    · simp only [if_neg row]
       rcases q with ⟨⟨⟨r,h⟩,⟨s,k⟩⟩,ch⟩
       cases r with
       | inl i =>
@@ -272,9 +278,9 @@ section Native
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Ax" => Fin (D.beforePulse+1)
+  («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
 
 /-- The same physical bound does not depend on the late donor strength:
 on the true support of every ordinary master the material switch has
@@ -282,10 +288,10 @@ already reached the value one. The pulse always reads its true scalar. -/
 theorem cutoff_times_paid_strength (d σ : Site → M → ℝ)
     (marked : ∀ s, tsupport (d s)⊆interior {x | σ s x=1}) (C : ℝ) (pulse : M → ℝ)
     (s : Site) (x : M) :
-    d s x*paidHistoryStrength D σ C pulse (retainedTerminalTarget D s) x =
-      d s x*(if retainedTerminalTarget D s=Fin.last D.beforePulse then pulse x else 1) := by
+    d s x*paidHistoryStrength «D» σ C pulse (retainedTerminalTarget «D» s) x =
+      d s x*(if retainedTerminalTarget «D» s=Fin.last «D».beforePulse then pulse x else 1) := by
   classical
-  generalize here : retainedTerminalTarget D s=i
+  generalize here : retainedTerminalTarget «D» s=i
   revert here
   refine Fin.lastCases ?_ (fun j => ?_) i
   · intro _
@@ -294,12 +300,14 @@ theorem cutoff_times_paid_strength (d σ : Site → M → ℝ)
     simp only [paidHistoryStrength,Fin.lastCases_castSucc,Fin.castSucc_ne_last,if_false,mul_one]
     by_cases active : d s x=0
     · rw [active,zero_mul]
-    · have on : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
+    · have «on» := interior_subset (marked s (subset_tsupport _ active))
+      change σ s x = 1 at «on»
       have own : physicalDonorWeight σ upperSiteLabel C j.castSucc x=1 := by
         rw [← ord]
-        exact physicalDonorWeight_on_mark σ upperSiteLabel C s x on
+        exact physicalDonorWeight_on_mark σ upperSiteLabel C s x «on»
       rw [own,mul_one]
 
+omit [T2Space M] [IsManifold (IM n) ∞ M] [BoundarylessManifold (IM n) M] [CompactSpace M] in
 private theorem chart_read_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (Ω : Set (Eu n)) (inside : Ω⊆e.target) (h : M → Y) (smooth : ContMDiff (IM n) 𝓘(ℝ,Y) ∞ h) :
@@ -308,7 +316,7 @@ private theorem chart_read_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpac
 
 /-- Take all weak atoms in the horizontal reference ambient. No
 derivatives of a trivialization of its normal bundle occur. -/
-theorem native_weak_invoice_atoms_smooth {Ord : Type*} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+theorem native_weak_invoice_atoms_smooth {Ord : Type*} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
     (seed : UnitReferenceSeed (E:=Eu n) f) (smooth : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (inj : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x)) (a : NormalCoefficientParameters n)
     {Pulse : Type*} (pulse : Eu n → Pulse) (e : OpenPartialHomeomorph M (Eu n))
@@ -316,7 +324,7 @@ theorem native_weak_invoice_atoms_smooth {Ord : Type*} (raw : D.Inputs → M →
     (data : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
     (masks : ∀ i, ContDiffOn ℝ ∞ (data.residualMask i) Ω) :
     let inv := (e.symm : Eu n → M)
-    let T := paidNativeFourier D raw z seed inv pulse a
+    let T := paidNativeFourier «D» raw z seed inv pulse a
     let incl := fun x : Eu n => (normalSpace (I:=IM n) f (inv x)).subtypeₗᵢ
     ∀ (i : ↥data.residual) h tag, ContDiffOn ℝ ∞ (weakInvoiceAtom T data incl i h tag) Ω := by
   intro inv T incl i h tag
@@ -326,7 +334,8 @@ theorem native_weak_invoice_atoms_smooth {Ord : Type*} (raw : D.Inputs → M →
   have applied (v : FourEnergy) :
       ContDiffOn ℝ ∞ (fun x : Eu n => seed.deformed a i.val (inv x) v) Ω :=
     chart_read_smooth e he Ω inside _ (base.clm_apply (contMDiff_const (c:=v)))
-  cases tag
+  cases tag <;> simp only [weakInvoiceAtom, T, paidNativeFourier, pairCos, pairSin,
+    Bool.false_eq_true, if_false, if_true, map_smul]
   · change ContDiffOn ℝ ∞ (fun x => data.residualMask i x •
         (-(TerminalFourierData.harmonicOrder h:ℝ)⁻¹ • ((Real.sqrt 2*(TerminalFourierData.harmonicOrder h:ℝ)) •
           seed.deformed a i.val (inv x) (EuclideanSpace.single (![1,3] h) 1)))) Ω
@@ -376,7 +385,8 @@ theorem incoming_pulse_invoice_smooth (data : Recipe M m k) (cols : InitialColum
     have h := (smoothChart.inner ℝ smoothChart).sqrt (fun y hy => by
       rw [real_inner_self_eq_norm_sq]
       exact pow_ne_zero _ (norm_ne_zero_iff.mpr (nz y hy)))
-    simpa only [real_inner_self_eq_norm_sq,Real.sqrt_sq (norm_nonneg _)] using h
+    simp only [real_inner_self_eq_norm_sq,Real.sqrt_sq (norm_nonneg _)] at h
+    exact h
   · intro x
     have b := incomingPulse_bounds data cols F st valid carry x ((rp:ℝ)⁻¹*data.pulsePhase x)
     exact ⟨b.1,b.2.1⟩
@@ -388,9 +398,9 @@ section Occurrences
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
-local notation "Ax" => Fin (D.beforePulse+1)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+  («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
+local notation "Ax" => Fin («D».beforePulse+1)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 variable {Ord : Type*}
 
@@ -398,13 +408,13 @@ variable {Ord : Type*}
 a fixed old pair the partition is constant. A primary pair uses the
 two copies of its unordered group and a receiver uses its funded group. -/
 theorem native_invoice_partitions_smooth (z : NativeInteger n pos Nmin) (choices : MasterChoices n)
-    (raw : D.Inputs → M → ℝ) (R : Group → Set M)
+    (raw : «D».Inputs → M → ℝ) (R : Group → Set M)
     (ψ : (g : Group) → SmoothPartitionOfUnity (Fin 2) (IM n) M (R g)) (ε : ℝ)
     (data : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (Ω : Set (Eu n)) (inside : Ω⊆e.target) :
     let inv := (e.symm : Eu n → M)
-    let plan := nativeInvoicePlan (N:=N) D z choices raw inv ε (fun g c x => ψ g c x) data
+    let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε (fun g c x => ψ g c x) data
     ∀ evt c, ContDiffOn ℝ ∞ (plan.partition evt c) Ω := by
   intro inv plan evt c
   have copy (g : Group) : ContDiffOn ℝ ∞ (fun x : Eu n => ψ g c (inv x)) Ω :=
@@ -414,7 +424,7 @@ theorem native_invoice_partitions_smooth (z : NativeInteger n pos Nmin) (choices
     rcases o with ⟨⟨a,j⟩,s⟩
     cases a with
     | inl i => exact contDiffOn_const
-    | inr i => exact copy (invoiceCopyGroup D i)
+    | inr i => exact copy (invoiceCopyGroup «D» i)
   | inl o =>
     rcases o with ⟨⟨⟨a,h⟩,⟨b,k⟩⟩,ch⟩
     cases a with
@@ -427,13 +437,13 @@ theorem native_invoice_partitions_smooth (z : NativeInteger n pos Nmin) (choices
       | inl v => exact contDiffOn_const
       | inr v =>
         let bank := u.2.2.1.val.1
-        let i := invoicePrimary D u
-        let j := invoicePrimary D v
+        let i := invoicePrimary «D» u
+        let j := invoicePrimary «D» v
         change ContDiffOn ℝ ∞ (fun x => primaryPairPartition bank i j c
           (fun b s t => ψ (b,.inr s) t (inv x))) Ω
-        by_cases lt : i<j
+        by_cases lt : i < j
         · simpa only [primaryPairPartition,dif_pos lt] using copy (bank,.inr ⟨(i,j),lt⟩)
-        by_cases gt : j<i
+        by_cases gt : j < i
         · simpa only [primaryPairPartition,dif_neg lt,dif_pos gt] using copy (bank,.inr ⟨(j,i),gt⟩)
         simp only [primaryPairPartition,dif_neg lt,dif_neg gt]
         exact contDiffOn_const
@@ -441,7 +451,7 @@ theorem native_invoice_partitions_smooth (z : NativeInteger n pos Nmin) (choices
 /-- All paid amplitudes of the actual normal spray on the actual site
 menu are regular. Even the receiver using a common old axis retains its
 own mask, so at that site the ordinary strength cancels exactly. -/
-theorem paid_native_invoice_regular (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+theorem paid_native_invoice_regular (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
     (choices : MasterChoices n) (seed : UnitReferenceSeed (E:=Eu n) f)
     (smooth : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (inj : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x)) (a : NormalCoefficientParameters n)
@@ -458,40 +468,42 @@ theorem paid_native_invoice_regular (raw : D.Inputs → M → ℝ) (z : NativeIn
     (Ω : Set (Eu n)) (inside : Ω⊆e.target)
     (hr : ContDiffOn ℝ ∞ (radial ∘ (e.symm : Eu n → M)) Ω) :
     let inv := (e.symm : Eu n → M)
-    let H := nativeSiteMenu D (withNativeResidualMasks D base sf ds inv) d inv C V
-    let T := paidNativeFourier D raw z seed inv pulse a
-    let plan := nativeInvoicePlan (N:=N) D z choices raw inv ε (fun g c x => ψ g c x) H
-    ∀ L : ∀ x : Eu n, WithLp 2 (Eu (D.beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N,
+    let H := nativeSiteMenu «D» (withNativeResidualMasks «D» base sf ds inv) d inv C V
+    let T := paidNativeFourier «D» raw z seed inv pulse a
+    let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε (fun g c x => ψ g c x) H
+    ∀ L : ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N,
       let p := carriedMainPacket T H L id
       let size := receivingScale H (fun i x => terminalNamedAxis (L x) i)
-        (fun i => paidHistoryStrength D σ strength radial i ∘ inv)
+        (fun i => paidHistoryStrength «D» σ strength radial i ∘ inv)
       ∀ i : plan.Entry, ContDiffOn ℝ ∞ (plan.slowCharge (p.amplitude size) i) Ω := by
   intro inv H T plan L p size
   let incl := fun x : Eu n => (normalSpace (I:=IM n) f (inv x)).subtypeₗᵢ
   have mask (i : OldLabel n) : ContDiffOn ℝ ∞ (H.residualMask i) Ω :=
-    chart_read_smooth e he Ω inside _ (installedOptionalMask_smooth D sf ds hsf hds i)
+    chart_read_smooth e he Ω inside _ (installedOptionalMask_smooth «D» sf ds hsf hds i)
   have cut (i : MasterEntry H) : ContDiffOn ℝ ∞ (H.cutoff i.2.1) Ω :=
     chart_read_smooth e he Ω inside _ (hd i.2.1.val)
   have sizes (i : MasterEntry H) : ContDiffOn ℝ ∞
-      (fun x => H.cutoff i.2.1 x*((paidHistoryStrength D σ strength radial i.1) ∘ inv) x) Ω := by
+      (fun x => H.cutoff i.2.1 x*((paidHistoryStrength «D» σ strength radial i.1) ∘ inv) x) Ω := by
     let s := i.2.1.val
-    have owner : retainedTerminalTarget D s=i.1 :=
-      (retained_site_of_fromCode D (withNativeResidualMasks D base sf ds inv) (fun s => d s ∘ inv)
+    have owner : retainedTerminalTarget «D» s=i.1 :=
+      (retained_site_of_fromCode «D» (withNativeResidualMasks «D» base sf ds inv) (fun s => d s ∘ inv)
         C V i.1 s).mp i.2.1.property
-    have read (x : Eu n) : H.cutoff i.2.1 x*((paidHistoryStrength D σ strength radial i.1) ∘ inv) x=
-        H.cutoff i.2.1 x*(if retainedTerminalTarget D s=Fin.last D.beforePulse then radial (inv x) else 1) := by
-      change d s (inv x)*paidHistoryStrength D σ strength radial i.1 (inv x)=_
+    have read (x : Eu n) : H.cutoff i.2.1 x*((paidHistoryStrength «D» σ strength radial i.1) ∘ inv) x=
+        H.cutoff i.2.1 x*(if retainedTerminalTarget «D» s=Fin.last «D».beforePulse then radial (inv x) else 1) := by
+      change d s (inv x)*paidHistoryStrength «D» σ strength radial i.1 (inv x) =
+        d s (inv x)*(if retainedTerminalTarget «D» s=Fin.last «D».beforePulse then radial (inv x) else 1)
       rw [← owner]
-      exact cutoff_times_paid_strength D d σ marked strength radial s (inv x)
+      exact cutoff_times_paid_strength «D» d σ marked strength radial s (inv x)
     simp_rw [read]
-    by_cases last : retainedTerminalTarget D s=Fin.last D.beforePulse
-    · simpa only [if_pos last] using (cut i).mul hr
+    by_cases last : retainedTerminalTarget «D» s=Fin.last «D».beforePulse
+    · simp only [if_pos last]
+      exact (cut i).mul hr
     · simp only [if_neg last,mul_one]
       exact cut i
   have amps := amplitude_smooth_from_material T H L id incl
-    (fun i => paidHistoryStrength D σ strength radial i ∘ inv) Ω
-    (native_weak_invoice_atoms_smooth D raw z seed smooth inj a pulse e he Ω inside H mask) cut sizes
-  have pieces := native_invoice_partitions_smooth (N:=N) D z choices raw R ψ ε H e he Ω inside
+    (fun i => paidHistoryStrength «D» σ strength radial i ∘ inv) Ω
+    (native_weak_invoice_atoms_smooth «D» raw z seed smooth inj a pulse e he Ω inside H mask) cut sizes
+  have pieces := native_invoice_partitions_smooth (N:=N) «D» z choices raw R ψ ε H e he Ω inside
   intro i
   exact ((pieces i.1 i.2.1).mul (amps i.1)).mul contDiffOn_const
 
@@ -553,24 +565,24 @@ theorem invoice_periodic_material_price (A : X × ℝ → Y) (φ : X → ℝ) (�
     compact opened inside φ phase
   obtain ⟨a,ha,ba⟩ := GlobalEmbedding.Initialization.exists_compact_smooth_derivative_bounds
     compact opened inside (id : X → X) contDiffOn_id
-  let D := 1+∑ i∈Finset.range (J+1), (p i+a i)
+  let «D» := 1+∑ i∈Finset.range (J+1), (p i+a i)
   have nn : 0≤∑ i∈Finset.range (J+1), (p i+a i) := Finset.sum_nonneg fun i _ => add_nonneg (hp i) (ha i)
-  have one : 1≤D := by dsimp [D]; linarith
-  have subs (i : ℕ) (hi : i≤J) : p i≤D ∧ a i≤D := by
+  have one : 1≤«D» := by dsimp [«D»]; linarith
+  have subs (i : ℕ) (hi : i≤J) : p i≤«D» ∧ a i≤«D» := by
     have slot := Finset.single_le_sum (s:=Finset.range (J+1)) (f:=fun i => p i+a i)
       (fun k _ => add_nonneg (hp k) (ha k)) (Finset.mem_range.mpr (by omega : i<J+1))
-    dsimp [D]
+    dsimp [«D»]
     constructor <;> linarith [hp i,ha i]
-  refine ⟨(J.factorial:ℝ)*B*D^J,by positivity,?_⟩
+  refine ⟨(J.factorial:ℝ)*B*«D»^J,by positivity,?_⟩
   intro rp small j hj x hx
-  let d := D/(rp:ℝ)
+  let d := «D»/(rp:ℝ)
   have d1 : 1≤d := (le_div_iff₀ rp.property).mpr (by simpa using small.trans one)
-  have Dd : D≤d := (le_div_iff₀ rp.property).mpr
+  have Dd : «D»≤d := (le_div_iff₀ rp.property).mpr
     (by simpa using mul_le_mul_of_nonneg_left small (zero_le_one.trans one))
   let raw (y : X) := (y,(rp:ℝ)⁻¹*φ y)
   have rawφ := phase.contDiffAt (opened.mem_nhds (inside hx))
   have ang : ContDiffAt ℝ ∞ (fun y => (rp:ℝ)⁻¹*φ y) x := contDiffAt_const.mul rawφ
-  have rows (i : ℕ) (hi : 1≤i) (hij : i≤j) : ‖iteratedFDeriv ℝ i raw x‖≤d^i := by
+  have rows (i : ℕ) (hi : 1 ≤ i) (hij : i≤j) : ‖iteratedFDeriv ℝ i raw x‖≤d^i := by
     have bound := subs i (hij.trans hj)
     have hpow : d≤d^i := le_self_pow₀ d1 (by omega)
     have dFirst : ‖iteratedFDeriv ℝ i (id : X → X) x‖≤d^i :=
@@ -580,7 +592,7 @@ theorem invoice_periodic_material_price (A : X × ℝ → Y) (φ : X → ℝ) (�
       rw [iteratedFDeriv_const_smul_apply' (rawφ.of_le (by simp)),norm_smul,
         Real.norm_of_nonneg (inv_nonneg.mpr rp.property.le)]
       calc
-        _ ≤ (rp:ℝ)⁻¹*D := mul_le_mul_of_nonneg_left ((bp i x hx).trans bound.1) (inv_nonneg.mpr rp.property.le)
+        _ ≤ (rp:ℝ)⁻¹*«D» := mul_le_mul_of_nonneg_left ((bp i x hx).trans bound.1) (inv_nonneg.mpr rp.property.le)
         _ = d := by simp [d,div_eq_mul_inv,mul_comm]
         _ ≤ _ := hpow
     change ‖iteratedFDeriv ℝ i (fun y => (id y,(rp:ℝ)⁻¹*φ y)) x‖≤d^i
@@ -598,9 +610,10 @@ theorem invoice_periodic_material_price (A : X × ℝ → Y) (φ : X → ℝ) (�
   have fac : (j.factorial:ℝ)≤J.factorial := by exact_mod_cast Nat.factorial_le hj
   calc
     _ ≤ (rp:ℝ)^j*((j.factorial:ℝ)*B*d^j) := mul_le_mul_of_nonneg_left h (pow_nonneg rp.property.le _)
-    _ = (j.factorial:ℝ)*B*D^j := by
+    _ = (j.factorial:ℝ)*B*«D»^j := by
       dsimp [d]
-      field_simp [rp.property.ne']
+      rw [← mul_assoc, mul_comm ((rp:ℝ)^j), mul_assoc, ← mul_pow]
+      rw [show (rp:ℝ) * («D»/(rp:ℝ)) = «D» by field_simp [rp.property.ne']]
     _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right fac hB.le) (pow_le_pow_right₀ one hj)
       (pow_nonneg (zero_le_one.trans one) _) (by positivity)
 
@@ -623,11 +636,13 @@ private theorem signed_pair_same_reader (T : TerminalFourierData Reg Res Mode (E
   | inl a =>
     cases b with
     | inl b => rw [residual_pair_signed_gram T H L id ref,residual_pair_signed_gram T H R id ref]
-    | inr b => exact (mixed_pair_invoices_zero T H L id a b h k ch x).1.trans
+    | inr b =>
+      exact (mixed_pair_invoices_zero T H L id a b h k ch x).1.trans
         (mixed_pair_invoices_zero T H R id a b h k ch x).1.symm
   | inr a =>
     cases b with
-    | inl b => exact (mixed_pair_invoices_zero T H L id b a k h ch x).2.trans
+    | inl b =>
+      exact (mixed_pair_invoices_zero T H L id b a k h ch x).2.trans
         (mixed_pair_invoices_zero T H R id b a k h ch x).2.symm
     | inr b => rw [master_pair_signed_gram,master_pair_signed_gram]
 
@@ -659,14 +674,19 @@ theorem paid_invoice_two_readings {Donor Copy : Type*} [Fintype Donor] [Fintype 
     cases o with
     | inl o =>
       have row : (carriedMainPacket T H L id).eventRow (.inl o)=(carriedMainPacket T H base id).eventRow (.inl o) := rfl
-      simp only [amp,MainPacket.amplitude,row,signed_pair_same_reader T H L base ref o x,sub_self,zero_mul,add_zero]
+      simp only [amp,MainPacket.amplitude,row,signed_pair_same_reader T H L base ref o x,sub_self,zero_mul,add_zero] <;> rfl
     | inr o =>
       rcases o with ⟨⟨a,h⟩,side⟩
       cases a with
       | inl i =>
         simp [amp,MainPacket.amplitude,MainPacket.receiverCoeff,MainPacket.receiverPart,receivingScale]
       | inr i =>
-        simp only [amp,MainPacket.amplitude,receiver_signed_scalar]
+        have val (F : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (u : Fin (m+1) → Eu n → ℝ) :
+            (carriedMainPacket T H F id).receiverCoeff
+              (receivingScale H (fun a x => terminalNamedAxis (F x) a) u) ((.inr i,h),side) x =
+            (if h=0 ∧ side=false then -2*H.masterAmplitude*H.code i.1 i.2.2.1*H.cutoff i.2.1 x*u i.1 x else 0) :=
+          receiver_signed_scalar T H F id u i h side x
+        simp only [amp,MainPacket.amplitude,val]
         split_ifs
         · linear_combination (-2*H.masterAmplitude*H.code i.1 i.2.2.1)*(onSite i x)
         · ring
@@ -716,17 +736,19 @@ theorem initial_invoice_radial_profile (data : Recipe M m k) (cols : InitialColu
     (modelAcceleration_actual _ _ _ _).symm
   have acc : ContDiffOn ℝ ∞ (fun z => modelAcceleration (prepared z)) O := by
     unfold modelAcceleration
-    refine p.add (ContDiffOn.sum (fun i _ => ?_))
-    have q := (PulseWindows.profile_smooth i).comp contDiff_snd
+    refine p.add (ContDiffOn.sum (s := Finset.univ) (fun i _ => ?_))
+    have q : ContDiff ℝ ∞ (fun z : Eu n × ℝ => PulseWindows.profile i z.2) :=
+      (PulseWindows.profile_smooth i).comp contDiff_snd
     exact ((((w i).mul contDiffOn_const).mul (q.contDiffOn.pow 2)).smul p).add (q.contDiffOn.smul (v i))
   constructor
-  · change ContDiffOn ℝ ∞ (fun z => ‖pulseK data cols (start F) (inv z.1,z.2)‖) O
+  · dsimp only [K]
     simp_rw [exactK]
     have radial := (acc.inner ℝ acc).sqrt (fun z _ => by
       rw [real_inner_self_eq_norm_sq,← exactK]
       exact pow_ne_zero _ ((materialPulseInterval k).1.trans
         (incomingPulse_bounds data cols F (start F) valid (start_carries F) _ _).1).ne')
-    simpa only [real_inner_self_eq_norm_sq,Real.sqrt_sq (norm_nonneg _)] using radial
+    simp only [real_inner_self_eq_norm_sq,Real.sqrt_sq (norm_nonneg _)] at radial
+    exact radial
   · intro x t
     simp only [K,exactK,modelAcceleration,prepared]
     simp only [PulseWindows.profile_periodic _ t]
@@ -767,7 +789,7 @@ theorem native_affine_invoice_price (data : Recipe M m k) (cols : InitialColumns
   have fixed : h'=fun x => field (x,(rp:ℝ)⁻¹*(data.pulsePhase ∘ inv) x) := by
     funext x
     dsimp only [h',inv',field,pulse]
-    rw [pulseK_carried_norm data cols F valid st carry]
+    rw [pulseK_carried_norm data cols F valid st carry] <;> rfl
   rw [fixed]
   have prices := h rp small
   refine ⟨prices,mat.comp (contDiffOn_id.prodMk (contDiffOn_const.mul φ)) (fun _ h => ⟨h,mem_univ _⟩),?_⟩
@@ -781,9 +803,9 @@ section RealPayment
 variable {n N k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
-local notation "Ax" => Fin (D.beforePulse+1)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+  («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
+local notation "Ax" => Fin («D».beforePulse+1)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- Buy the actual paid entries of one elected table *before* donor
@@ -792,7 +814,7 @@ history. The zero and unit evaluations in the proof are material
 readings of a single signed amplitude. The conclusion is about the
 original per-copy charge with its original funding coefficient. -/
 theorem native_paid_occurrence_prices {Ord Pulse : Type*}
-    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
+    (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
     (seed : UnitReferenceSeed (E:=Eu n) f) (smooth : ContMDiff (IM n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (inj : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,ReferenceAmbient n) f x)) (a : NormalCoefficientParameters n)
     (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds σ : Site → M → ℝ)
@@ -801,64 +823,64 @@ theorem native_paid_occurrence_prices {Ord Pulse : Type*}
     (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (V : Ax → Fin (colors n) → ℝ)
     (R : Group → Set M) (ψ : (g : Group) → SmoothPartitionOfUnity (Fin 2) (IM n) M (R g))
     (ε : ℝ) (weight : Fin k → M → ℝ)
-    (cols : InitialColumns M N D.beforePulse k) (F : M → Eu N)
+    (cols : InitialColumns M N «D».beforePulse k) (F : M → Eu N)
     (spare : ContMDiff (IM n) 𝓘(ℝ,Eu N) ∞ cols.spare)
     (weights : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (weight i))
     (weak : ∀ i, ContMDiff (IM n) 𝓘(ℝ,Eu N) ∞ (fun x => weight i x • cols.weak i x))
     (base : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (K Ω : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen Ω) (inside : K⊆Ω) (chart : Ω⊆e.target) (J : ℕ) :
-    let recipe (C : ℝ) := innerPulseRecipe D raw z m ρ θ ds σ ε C weight
+    let recipe (C : ℝ) := innerPulseRecipe «D» raw z m ρ θ ds σ ε C weight
     cols.Valid (n:=n) (recipe 1) F → ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe 1).pulsePhase →
     let inv := (e.symm : Eu n → M)
-    let H := nativeSiteMenu D (withNativeResidualMasks D base sf ds inv) d inv C V
-    let plan := nativeInvoicePlan (N:=N) D z m raw inv ε (fun g c x => ψ g c x) H
+    let H := nativeSiteMenu «D» (withNativeResidualMasks «D» base sf ds inv) d inv C V
+    let plan := nativeInvoicePlan (N:=N) «D» z m raw inv ε (fun g c x => ψ g c x) H
     ∃ price : plan.Entry → ℝ, (∀ j, 0<price j) ∧
       ∀ (strength : ℝ) (pulse : Eu n → Pulse) (st : State M N), Carries (n:=n) F st →
       ∀ rp : Installation.TerminalMetricBudget.Scale, (rp:ℝ)≤1 →
-      ∀ L : ∀ x : Eu n, WithLp 2 (Eu (D.beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N,
+      ∀ L : ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N,
         let radial (x : M) := ‖pulseK (recipe strength) cols st (x,(rp:ℝ)⁻¹*(recipe strength).pulsePhase x)‖
-        let T := paidNativeFourier D raw z seed inv pulse a
+        let T := paidNativeFourier «D» raw z seed inv pulse a
         let p := carriedMainPacket T H L id
         let size := receivingScale H (fun i x => terminalNamedAxis (L x) i)
-          (fun i => paidHistoryStrength D σ strength radial i ∘ inv)
+          (fun i => paidHistoryStrength «D» σ strength radial i ∘ inv)
         let charge := plan.slowCharge (p.amplitude size)
         ∀ j : plan.Entry, ContDiffOn ℝ (J+1 : ℕ) (charge j) Ω ∧
           (∀ x∈K, |charge j x|≤price j) ∧
           ∀ r≤J+1, ∀ x∈K, (rp:ℝ)^r*‖iteratedFDeriv ℝ r (charge j) x‖≤price j := by
   classical
   intro recipe valid phase inv H plan
-  let Place := ∀ x : Eu n, WithLp 2 (Eu (D.beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N
+  let Place := ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N
   by_cases inhabited : Nonempty Place
   · let baseL : Place := Classical.choice inhabited
     let constantPulse := fun _ : Eu n => ()
-    let T := paidNativeFourier D raw z seed inv constantPulse a
-    let seedSize (c : ℝ) := fun i : Ax => paidHistoryStrength D σ 1 (fun _ => c) i ∘ inv
+    let T := paidNativeFourier «D» raw z seed inv constantPulse a
+    let seedSize (c : ℝ) := fun i : Ax => paidHistoryStrength «D» σ 1 (fun _ => c) i ∘ inv
     let amp (L : Place) (size : Ax → Eu n → ℝ) :=
       (carriedMainPacket T H L id).amplitude (receivingScale H (fun i x => terminalNamedAxis (L x) i) size)
     let fixed (c : ℝ) := plan.slowCharge (amp baseL (seedSize c))
     have reg (c : ℝ) : ∀ j : plan.Entry, ContDiffOn ℝ ∞ (fixed c j) Ω :=
-      paid_native_invoice_regular D raw z m seed smooth inj a sf d ds σ hsf hds hd marked C V R ψ ε
+      paid_native_invoice_regular «D» raw z m seed smooth inj a sf d ds σ hsf hds hd marked C V R ψ ε
         1 constantPulse (fun _ => c) base e he Ω chart contDiffOn_const baseL
     have each (j : plan.Entry) := native_affine_invoice_price (recipe 1) cols F valid spare weights weak phase
       e he Ω K opened compact inside chart (fixed 0 j) (fixed 1 j) (reg 0 j) (reg 1 j) (J+1)
     choose price hprice bound using each
     refine ⟨price,hprice,?_⟩
     intro strength pulse st carry rp small L radial actualT p size charge j
-    let strengthAt := fun i => paidHistoryStrength D σ strength radial i ∘ inv
+    let strengthAt := fun i => paidHistoryStrength «D» σ strength radial i ∘ inv
     have site (i : MasterEntry H) (x : Eu n) :
         H.cutoff i.2.1 x*strengthAt i.1 x=H.cutoff i.2.1 x*seedSize 0 i.1 x+
           (H.cutoff i.2.1 x*seedSize 1 i.1 x-H.cutoff i.2.1 x*seedSize 0 i.1 x)*radial (inv x) := by
       let s := i.2.1.val
-      have owner : retainedTerminalTarget D s=i.1 :=
-        (retained_site_of_fromCode D (withNativeResidualMasks D base sf ds inv) (fun s => d s ∘ inv)
+      have owner : retainedTerminalTarget «D» s=i.1 :=
+        (retained_site_of_fromCode «D» (withNativeResidualMasks «D» base sf ds inv) (fun s => d s ∘ inv)
           C V i.1 s).mp i.2.1.property
-      change d s (inv x)*paidHistoryStrength D σ strength radial i.1 (inv x)=
-        d s (inv x)*paidHistoryStrength D σ 1 (fun _ => 0) i.1 (inv x)+
-        (d s (inv x)*paidHistoryStrength D σ 1 (fun _ => 1) i.1 (inv x)-
-          d s (inv x)*paidHistoryStrength D σ 1 (fun _ => 0) i.1 (inv x))*radial (inv x)
+      change d s (inv x)*paidHistoryStrength «D» σ strength radial i.1 (inv x)=
+        d s (inv x)*paidHistoryStrength «D» σ 1 (fun _ => 0) i.1 (inv x)+
+        (d s (inv x)*paidHistoryStrength «D» σ 1 (fun _ => 1) i.1 (inv x)-
+          d s (inv x)*paidHistoryStrength «D» σ 1 (fun _ => 0) i.1 (inv x))*radial (inv x)
       rw [← owner]
-      simp only [cutoff_times_paid_strength D d σ marked]
+      simp only [cutoff_times_paid_strength «D» d σ marked]
       split_ifs <;> ring
     let incl := fun x : Eu n => (normalSpace (I:=IM n) f (inv x)).subtypeₗᵢ
     have equality : charge j=fun x => fixed 0 j x+(fixed 1 j x-fixed 0 j x)*
@@ -877,30 +899,30 @@ theorem native_paid_occurrence_prices {Ord Pulse : Type*}
 late four-part debit used for the metric. The earlier ratios, scalar
 weights and pulse energy are allowed to change. The equality is on the
 original dependent payer entries, before taking derivatives. -/
-theorem native_invoice_late_debit (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+theorem native_invoice_late_debit (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
     (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : Site → M → ℝ)
-    (ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-    (ord : Fin D.beforePulse → ℝ) (rp rt : ℝ) (weight : Fin D.beforePulse → M → ℝ)
+    (ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (ord : Fin «D».beforePulse → ℝ) (rp rt : ℝ) (weight : Fin «D».beforePulse → M → ℝ)
     (pulseAmp pulseEnergy : M → ℝ) (inv : Eu n → M) (ψ : Group → Fin 2 → M → ℝ)
     (seed : UnitReferenceSeed (E:=Eu n) f) (a : NormalCoefficientParameters n) {Pulse : Type*} (pulse : Eu n → Pulse)
-    (L : ∀ x : Eu n, WithLp 2 (Eu (D.beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N)
+    (L : ∀ x : Eu n, WithLp 2 (Eu («D».beforePulse+1) × normalSpace (I:=IM n) f (inv x)) →ₗᵢ[ℝ] Eu N)
     (strength : Ax → Eu n → ℝ) :
-    let V := restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code)
-    let early := chartTerminalDebit (nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code
+    let V := restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code)
+    let early := chartTerminalDebit (nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code
       (fun _ => 1) 1 1 (fun _ _ => 1) (fun _ => 1) (fun _ => 1)) inv
-    let H₀ := nativeSiteMenu D (withNativeResidualMasks D early sf ds inv) d inv C V
-    let H := chartTerminalDebit (nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code
+    let H₀ := nativeSiteMenu «D» (withNativeResidualMasks «D» early sf ds inv) d inv C V
+    let H := chartTerminalDebit (nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code
       ord rp rt weight pulseAmp pulseEnergy) inv
-    let T := paidNativeFourier D raw z seed inv pulse a
-    let plan₀ := nativeInvoicePlan (N:=N) D z m raw inv ε ψ H₀
-    let plan := nativeInvoicePlan (N:=N) D z m raw inv ε ψ H
+    let T := paidNativeFourier «D» raw z seed inv pulse a
+    let plan₀ := nativeInvoicePlan (N:=N) «D» z m raw inv ε ψ H₀
+    let plan := nativeInvoicePlan (N:=N) «D» z m raw inv ε ψ H
     let amp₀ := (carriedMainPacket T H₀ L id).amplitude
       (receivingScale H₀ (fun i x => terminalNamedAxis (L x) i) strength)
     let amp := (carriedMainPacket T H L id).amplitude
       (receivingScale H (fun i x => terminalNamedAxis (L x) i) strength)
-    ∀ j : plan.Entry, plan.slowCharge amp j=plan₀.slowCharge amp₀ j := by
+    ∀ j : plan.Entry, plan.slowCharge amp j=plan₀.slowCharge amp₀ (by with_unfolding_all exact j) := by
   intros
-  rfl
+  with_unfolding_all rfl
 
 end RealPayment
 
