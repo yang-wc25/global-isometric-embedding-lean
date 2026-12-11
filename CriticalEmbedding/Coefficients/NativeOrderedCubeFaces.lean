@@ -20,15 +20,18 @@ variable {X M N : Type*} [TopologicalSpace X] {b : X}
 def transported (e : M ≃ N) (p : GenLoop M X b) : GenLoop N X b :=
   ⟨⟨fun u => p (u ∘ e),p.val.continuous.comp (continuous_pi fun i => continuous_apply (e i))⟩,by
     rintro u ⟨j,hj⟩
-    apply p.boundary
+    apply p.property
     exact ⟨e.symm j,by simpa only [Function.comp_apply,e.apply_symm_apply] using hj⟩⟩
 
 private theorem transport_homotopy (e : M ≃ N) {p q : GenLoop M X b} (h : GenLoop.Homotopic p q) :
     GenLoop.Homotopic (transported e p) (transported e q) := by
   obtain ⟨H⟩ := h
-  refine ⟨{toContinuousMap := ⟨fun z => H (z.1,z.2 ∘ e),H.continuous.comp (continuous_fst.prodMk
-    (continuous_pi fun i => (continuous_apply (e i)).comp continuous_snd))⟩,
-    map_zero_left := fun u => H.apply_zero _,map_one_left := fun u => H.apply_one _,prop' := ?_}⟩
+  refine ⟨{
+    toContinuousMap := ⟨fun z => H (z.1,z.2 ∘ e),H.continuous.comp (continuous_fst.prodMk
+      (continuous_pi fun i => (continuous_apply (e i)).comp' continuous_snd))⟩
+    map_zero_left := fun u => H.apply_zero _
+    map_one_left := fun u => H.apply_one _
+    prop' := ?_ }⟩
   rintro t u ⟨i,hi⟩
   exact H.eq_fst t ⟨e.symm i,by simpa only [Function.comp_apply,e.apply_symm_apply] using hi⟩
 
@@ -63,9 +66,15 @@ theorem transport_mul [Nonempty M] [Nonempty N] (e : M ≃ N) (p q : HomotopyGro
     induction q using Quotient.inductionOn with
     | _ g =>
       let i : M := Classical.arbitrary M
-      change transportClass e ((⟦f⟧ : HomotopyGroup M X b)*⟦g⟧)=⟦transported e f⟧*⟦transported e g⟧
-      rw [HomotopyGroup.mul_spec (i := i),HomotopyGroup.mul_spec (i := e i)]
-      exact congrArg (fun a : GenLoop N X b => (⟦a⟧ : HomotopyGroup N X b)) (transport_trans e i g f)
+      let src (a : GenLoop M X b) : HomotopyGroup M X b := ⟦a⟧
+      let dst (a : GenLoop N X b) : HomotopyGroup N X b := ⟦a⟧
+      change transportClass e (src f * src g) = dst (transported e f) * dst (transported e g)
+      have hs : src f * src g = src (GenLoop.transAt i g f) :=
+        HomotopyGroup.mul_spec (i := i) (p := f) (q := g)
+      have hd : dst (transported e f) * dst (transported e g) =
+          dst (GenLoop.transAt (e i) (transported e g) (transported e f)) :=
+        HomotopyGroup.mul_spec (i := e i) (p := transported e f) (q := transported e g)
+      exact ((congrArg (transportClass e) hs).trans (congrArg dst (transport_trans e i g f))).trans hd.symm
 
 theorem transport_one [Nonempty M] [Nonempty N] (e : M ≃ N) :
     transportClass (b := b) e 1=1 := by
@@ -310,7 +319,7 @@ theorem passive_faceClass {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X))
     change f (assemble i (square 0 (separate i (inc u)).1,(separate i (inc u)).2))=f (inc u)
     rw [square_zero,Prod.mk.eta,assemble_separate]
   · intro t u rim
-    have before := (faceLoop f h idx v hv).boundary u rim
+    have before := (faceLoop f h idx v hv).property u rim
     refine Eq.trans ?_ before.symm
     obtain ⟨l,hl⟩ := rim
     exact passive_track_fixed i f h t (inc u) j (idx.succAbove l) (Fin.ne_succAbove _ _)
@@ -351,9 +360,12 @@ theorem transport_edge {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : O
 theorem folded_edge_class {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X)) (h : OrderedRidges f b) (s : Side) :
     transportClass (slot i) (edgeClass (folded (squareCell i f)) (folded_ok _ (squareCell_ok i f h)) s)=
       faceClass (foldAxes i f) (foldAxes_ridges i f h) (axis i s) (sideValue s) (side_end s) := by
-  have eq := transport_edge i (foldAxes i f) (foldAxes_ridges i f h) s
-  rw [squareCell_foldAxes] at eq
-  exact eq
+  have edgeEq {A B : Cell (Fin n) X} (ha : Foldable A b) (hb : Foldable B b) (e : A=B) :
+      edgeClass A ha s = edgeClass B hb s := by subst B; rfl
+  exact (congrArg (transportClass (slot i))
+    (edgeEq (folded_ok _ (squareCell_ok i f h))
+      (squareCell_ok i (foldAxes i f) (foldAxes_ridges i f h)) (squareCell_foldAxes i f).symm)).trans
+    (transport_edge i (foldAxes i f) (foldAxes_ridges i f h) s)
 
 /-- One fold replaces exactly the two neighboring pairs in the common
 group indexed by the order-preserving deletion of a coordinate. -/
