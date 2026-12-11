@@ -8,6 +8,8 @@ an additive equivalence. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
 open Set Function Filter CategoryTheory
 open FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSlicePatches
@@ -42,11 +44,11 @@ def outward : Germ U G p₀ q where
   domain := A
   near := here
   continuousOn := by
-    apply continuousOn_iff_continuous_restrict.mpr
+    apply continuousOn_iff_continuous_domRestrict.mpr
     let v : A → W := fun x => ⟨e x.val,kept x.property⟩
     have co : Continuous v := (e.continuousOn.comp_continuous continuous_subtype_val
       (fun x => src x.property)).subtype_mk _
-    have same : (A).restrict back=v := funext fun x =>
+    have same : (A).domRestrict back=v := funext fun x =>
       Subtype.ext (out_val H e W i kept q x.val x.property)
     exact same.symm ▸ co
   center := Subtype.ext ((out_val H e W i kept q p₀ hq.2).trans (e.right_inv hq.1))
