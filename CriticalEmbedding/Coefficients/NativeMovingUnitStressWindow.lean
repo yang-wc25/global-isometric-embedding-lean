@@ -59,7 +59,6 @@ variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
@@ -68,7 +67,7 @@ local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -77,7 +76,7 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
@@ -89,8 +88,8 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow D raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
@@ -104,7 +103,7 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -178,24 +177,24 @@ private theorem smaller_ball_for_open_shell {T Y : Type*} [MetricSpace T] [Topol
   have good := hb (Metric.closedBall_subset_ball (lt_of_le_of_lt (min_le_right r (a/2)) (half_lt_self ha)) hp)
   exact good ⟨y,⟨⟨hy,old⟩,outside⟩,rfl⟩
 
-section Patch
+section MaterialPatchProofs
 variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "BaseOp" P => (P.compression P.center)
+local notation "Velocities" P:arg => (Label → Nrm (μ (P).center.2).1.1)
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "BaseOp" P:arg => ((P).compression (P).center)
 local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance compactMovingFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "Kmark" s:arg => sprayMark ord (μ (s).1)
 local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
@@ -211,7 +210,7 @@ local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
 
 local notation "Admitted" q:arg => {x : ChartSpace // (q,x)∈P.rawSource}
 local notation "Physical" q:arg => OriginalStressMarks D raw z m ρ sf θ d ds ε δ C code (f := f) (lo := lo) (hi := hi) radius B q
-local notation "MarkOf" y:arg => (y.val.1.proj,y.val.2)
+local notation "MarkOf" y:arg => ((y).val.1.proj,(y).val.2)
 local notation "NativeAt" x:arg => sprayMark ord (μ x)
 local notation "Coords" q:arg a:arg ha:arg imm:arg => CubicKernelCoordinates (AtCompression q a ha imm).ker
 
@@ -276,8 +275,8 @@ theorem MaterialKernelPatch.compact_moving_unit_window (q : Parameter) (a : Char
     ⟨id,continuousAt_id,rfl,Filter.Eventually.of_forall fun _ => rfl⟩
   have sm := P.original_mark_section a (P.within_support (materialRawDecode q,a) ha)
   have sectionAt : LocalMarkSectionAt (fun t : Parameter×ChartSpace => Place t) center := si.prod sm
-  have near := sectionAt.image_mem_nhds (Metric.ball_mem_nhds center (half_pos hr))
-  obtain ⟨O,sub,openO,present⟩ := mem_nhds_iff.mp near
+  have «near» := sectionAt.image_mem_nhds (Metric.ball_mem_nhds center (half_pos hr))
+  obtain ⟨O,sub,openO,present⟩ := mem_nhds_iff.mp «near»
   refine ⟨O,π '' {w | E w=1},openO,present,compact.image co,?_,?_⟩
   · rintro y ⟨w,h,rfl⟩
     exact h
@@ -290,7 +289,7 @@ theorem MaterialKernelPatch.compact_moving_unit_window (q : Parameter) (a : Char
     change π w∈K
     exact eq.symm ▸ hy
 
-end Patch
+end MaterialPatchProofs
 
 local notation "MovingAt" r:arg field:arg => MovingOriginalStressMarks D raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) r field
