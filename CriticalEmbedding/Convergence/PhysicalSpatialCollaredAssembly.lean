@@ -2103,6 +2103,35 @@ end GrowingLattice
 
 section StrainResidual
 
+/-- A moving stress test can be priced on one fixed basis. Only its real
+coordinates and the values at the fixed tests are differentiated. -/
+theorem ForcingJet.moving_complex_test
+    {V I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [Fintype I]
+    (basis : Module.Basis I ℝ V) (row : X → V →ₗ[ℝ] ℂ) (test : X → V)
+    {J : ℕ} {width : Pos} {Ω Z : Set X} (op : IsOpen Ω) (inside : Z ⊆ Ω)
+    {C : ℝ} {fee : I → ℝ} (moving : ForcingJet J width Ω Z test C)
+    (fixed : ∀ i, ForcingJet J width Ω Z (fun y ↦ row y (basis i)) (fee i)) :
+    let read := fun i ↦ Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+    ForcingJet J width Ω Z (fun y ↦ row y (test y))
+      (∑ i, (2:ℝ)^J * (‖read i‖ * C) * fee i) := by
+  classical
+  intro read
+  let component := fun i y ↦ read i (test y) * row y (basis i)
+  have paid (i : I) : ForcingJet J width Ω Z (component i)
+      ((2:ℝ)^J * (‖read i‖ * C) * fee i) :=
+    ForcingJet.bilinear op inside (ContinuousLinearMap.mul ℝ ℂ)
+      (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.linear op inside (read i) moving) (fixed i)
+  have total := ForcingJet.sum op inside Finset.univ component
+    (fun i ↦ (2:ℝ)^J * (‖read i‖ * C) * fee i) (fun i _ ↦ paid i)
+  apply ForcingJet.congr op inside total
+  intro y _
+  have h := congrArg (row y) (basis.sum_repr (test y))
+  rw [map_sum] at h
+  simp only [map_smul, Complex.real_smul] at h
+  exact h.symm
+
+#print axioms ForcingJet.moving_complex_test
+
 /-- A nonzero carrier can be demodulated after solving the physical
 equation. Its real error is exactly the real strain defect. -/
 private theorem demodulated_strain_identity (σ w r s : ℝ) (c p : ℂ)
