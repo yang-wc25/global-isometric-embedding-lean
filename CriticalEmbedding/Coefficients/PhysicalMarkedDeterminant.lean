@@ -152,10 +152,16 @@ theorem physical_determinant_change {l c : ℕ} (p : Par) (k k' : Mod) (m₀ : M
        (∀ v,d₀ (fderiv ℝ (fun u => S₁ (p,u)) k v)=fderiv ℝ (fun u => S₂ (p,u)) k' (t v)) ∧
        ∀ f₀ : markOrientation A₀ K (Fin l) (Fin c) m₀,
        relativeTransport t.toLinearEquiv d₀.toLinearEquiv
-           (relativeTransport (tangentAtRecord A₀ b₁ j k m₀ eq₁).symm (equationAtRecord A₀ K b₁ j k m₀ eq₁ a) f₀)=
-         relativeTransport (tangentAtRecord A₀ b₂ d₂.pivot k' m₀ eq₂).symm
+           (relativeTransport (ι := Fin l) (κ := Fin c)
+            (U := tangentFiber A₀ m₀) (V := equationFiber A₀ K m₀)
+            (X := Mod) (Y := Frm)
+            (tangentAtRecord A₀ b₁ j k m₀ eq₁).symm (equationAtRecord A₀ K b₁ j k m₀ eq₁ a) f₀)=
+         relativeTransport (ι := Fin l) (κ := Fin c)
+            (U := tangentFiber A₀ m₀) (V := equationFiber A₀ K m₀)
+            (X := Mod) (Y := Frm)
+            (tangentAtRecord A₀ b₂ d₂.pivot k' m₀ eq₂).symm
            (equationAtRecord A₀ K b₂ d₂.pivot k' m₀ eq₂ a') f₀ := by
-  subst m₀
+  cases eq₁
   have target : mark₁ k∈chartMarkTarget A₀ b₂ d₂ := by rw [← eq₂]; exact (originalProjectorChart A₀ b₂ d₂).map_source in₂
   let e := originalProjectorChart A₀ b₂ d₂
   have rev : sw k=k' := (congrArg e.symm eq₂).symm.trans (e.left_inv in₂)
@@ -179,8 +185,12 @@ theorem physical_determinant_change {l c : ℕ} (p : Par) (k k' : Mod) (m₀ : M
     exact congrArg tz'.symm (tz.apply_symm_apply u)
   have measured : ed.trans D₀.toLinearEquiv=ed' := DFunLike.ext _ _ equations
   intro f₀
-  change relativeTransport t.toLinearEquiv D₀.toLinearEquiv (relativeTransport tz.symm ed f₀)=
-    relativeTransport tz'.symm ed' f₀
+  change relativeTransport t.toLinearEquiv D₀.toLinearEquiv (relativeTransport (ι := Fin l) (κ := Fin c)
+      (U := tangentFiber A₀ (mark₁ k)) (V := equationFiber A₀ K (mark₁ k))
+      (X := Mod) (Y := Frm) tz.symm ed f₀)=
+    relativeTransport (ι := Fin l) (κ := Fin c)
+      (U := tangentFiber A₀ (mark₁ k)) (V := equationFiber A₀ K (mark₁ k))
+      (X := Mod) (Y := Frm) tz'.symm ed' f₀
   rw [relative_transport_composition,tangents,measured]
 
 #print axioms physical_determinant_change
