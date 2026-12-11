@@ -30,7 +30,7 @@ variable {P Y Z : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimens
   (hH : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0)
   (hJ : ∀ p∈J.chart.source,p∈G ↔ (J.chart p).2≠0)
 
-def Common := {v : P // (v∈H.chart.source ∧ (H.chart v).2=0) ∧ (v∈J.chart.source ∧ (J.chart v).2=0)}
+abbrev Common := {v : P // (v∈H.chart.source ∧ (H.chart v).2=0) ∧ (v∈J.chart.source ∧ (J.chart v).2=0)}
 
 def first (p : Common H J) : Locus H := ⟨p.val,p.property.1⟩
 def second (p : Common H J) : Locus J := ⟨p.val,p.property.2⟩
@@ -91,8 +91,9 @@ topology. No orientation is selected in either chart. -/
 theorem locally_constant (p : Common H J) (k : ℕ) :
     ∀ᶠ q in 𝓝 p,change H J G hH hJ q k=change H J G hH hJ p k := by
   obtain ⟨N,op,atN,h⟩ := in_patches H J G hH hJ p k
-  have inside : {q : Common H J | q.val∈N}∈𝓝 p := (op.preimage continuous_subtype_val).mem_nhds atN
-  exact inside.mono fun q hq => h q hq
+  have op' : IsOpen {q : Common H J | q.val ∈ N} := op.preimage continuous_subtype_val
+  have inside : ∀ᶠ q : Common H J in 𝓝 p, q.val ∈ N := op'.mem_nhds (x := p) atN
+  exact inside.mono h
 
 def orientationChange (c : ℕ) (pos : 0<c) (dy : Module.finrank ℝ Y=c) (dz : Module.finrank ℝ Z=c)
     (p : Common H J) :
@@ -104,7 +105,8 @@ theorem orientation_locally_constant (c : ℕ) (pos : 0<c) (dy : Module.finrank 
     (p : Common H J) :
     ∀ᶠ q in 𝓝 p,orientationChange H J G hH hJ c pos dy dz q=orientationChange H J G hH hJ c pos dy dz p := by
   filter_upwards [locally_constant H J G hH hJ p c] with q eq
-  simp only [orientationChange,eq]
+  unfold orientationChange
+  rw [eq]
 
 /-- The transition satisfies the usual cocycle law on every actual
 triple overlap. All three points in the overlap are the same original
@@ -121,7 +123,7 @@ theorem cocycle {Y' : Type} [NormedAddCommGroup Y'] [NormedSpace ℝ Y'] [Finite
   apply AddEquiv.ext
   intro z
   change w (v.symm (v (u.symm z)))=w (u.symm z)
-  rw [v.symm_apply_apply]
+  exact congrArg (fun a => w a) (v.symm_apply_apply (u.symm z))
 
 #print axioms in_patches
 #print axioms locally_constant
