@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.RealizedEnergySliceProduct
 import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
 import CriticalEmbedding.Coefficients.NativeEnergyDiscriminant
-import CriticalEmbedding.Coefficients.NativeGoodPairSequence
 
 /-! Paired neighborhoods in the actual retained parameter and generator
 spaces. Every given small and large neighborhood contains a matched
@@ -141,8 +140,6 @@ local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
 local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
 local notation "Par" => (Tg × Pol)
 local notation "largeG" => good centerEnergy
-local notation "Eqs" basis pivot fr => spherePolynomialEquation (f := f) D raw z sf ds x s c b R centerEnergy basis pivot fr
-local notation "atRow" => originalReadAt (n := n) (M := M) (lo := lo) (hi := hi) x b s
 
 open NormalSlicePatches
 namespace EnergySliceProductCharts
@@ -152,11 +149,6 @@ variable (H : EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := c
 local notation "eS" => energyProductHemisphere R hR centerEnergy
 local notation "eL" => hemi centerEnergy
 local notation "inclP" => deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
-local notation "Fpair" => nativeGoodPairArrow (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
-local notation "SNative" => TopPair.of (smallGoodIntoRetained (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
-  (smallGoodIntoRetained_embedding (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
-local notation "LNative" => SupportedSingular.actualPair (X := TopCat.of (Sphere×Pol))
-  (large_good_retained (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
 local notation "f₀" => inclusionGerm (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R q
 local notation "coordS" => H.small
 local notation "coordL" => H.big
