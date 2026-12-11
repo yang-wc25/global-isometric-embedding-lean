@@ -38,6 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -134,14 +136,14 @@ theorem ae_native_exact_columns
   classical
   intro db β mask G
   let c : M := T.center i
-  let slow := nativeOpenSlowPoint (I := I) (n := n) c
+  let slow := nativeOpenSlowPoint (I := I) (n := n) (n := n) c
   let coord := fun a : Marks => (frame (slow a).1).symm.toContinuousLinearEquiv
   let F := fun y j => ((A j y).codRestrict (normalSpace (I := I) f y.1) (hnA y j)).toLinearMap
   have same (a : Marks) (ha : a∈K) : slow a=nativeFiniteSlowPoint D T i a :=
     nativeOpenSlowPoint_on_core D T i a (hKT ha)
   have hKU : K⊆T.U i := hKT.trans (T.K_subset_U i)
   have sm : ContinuousOn slow K :=
-    (nativeOpenSlowPoint_smooth c).continuousOn.mono (hKU.trans (H.contained i))
+    (nativeOpenSlowPoint_smooth (I := I) (n := n) c).continuousOn.mono (hKU.trans (H.contained i))
   have fee (a : Marks) (ha : a∈K) : Erase+n/20≤(Finset.univ.filter fun j => mask a j≠0).card+1 := by
     obtain ⟨_,_,_,_,_,_,_,_,h,_⟩ := term a (hKT ha)
     exact h
