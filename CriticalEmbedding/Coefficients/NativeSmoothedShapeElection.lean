@@ -430,7 +430,7 @@ open Module CriticalEmbedding.SignedPencils.P04
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
   [FiniteDimensional ℝ Fibre] (tensor : Fibre≃ₗ[ℝ] SymmetricSquare Model)
 
-local notation "signedShell" basis₀ chart i =>
+local notation "signedShell" basis₀:arg chart:arg i:arg =>
   nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) tensor g (originalCutoffBody atlas chart i)
 
@@ -443,7 +443,7 @@ variable (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weigh
   place.smooth hh place.immersive place.door rooms names)
 variable (fund cap τ : ℝ)
 
-local notation "measuredRow" a₀ c₀ w₀ small₀ j₀ p₀ =>
+local notation "measuredRow" a₀:arg c₀:arg w₀:arg small₀:arg j₀:arg p₀:arg =>
   originalSmoothedPolarOperator (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (width:=width) (pulseWidth:=pulseWidth) (seeds:=seeds) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -1224,7 +1224,7 @@ open MeasureTheory MeasureTheory.Measure Endpoint
 open scoped ENNReal NNReal
 
 variable {s : ℕ} (dim : Fin s→ℕ)
-local notation "Z" j => NativeMarkSource 96 (dim j)
+local notation "Z" j:arg => NativeMarkSource 96 (dim j)
 local notation "ProductSource" => ((j : Fin s) → Z j)
 variable (law : ∀ j,Measure (Z j)) (body : ∀ j,Set (Z j))
 
@@ -1484,9 +1484,9 @@ variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [
   {μ : H→∀ k,Measure (NativeMarkSource 96 k)} {body : H→∀ k,Set (NativeMarkSource 96 k)}
   (P : MaterialHaarRoom μ body N y) (j : Fin P.count)
 local notation "ang" => P.original j
-local notation "phasePoint" z t => (z,(ang).offset z+P.samplingRadius • ((P.key j t).val))
+local notation "phasePoint" z:arg t:arg => (z,(ang).offset z+P.samplingRadius • ((P.key j t).val))
 local notation "std" => EuclideanSpace.equiv (Fin n) ℝ
-local notation "Hess" z t => (ang).angular.hessian (phasePoint z t)
+local notation "Hess" z:arg t:arg => (ang).angular.hessian (phasePoint z t)
 
 /-- Keep the angular node and the radial displacement fixed while transporting
 a sheet to another material point. The spatial price is the first derivative
@@ -1787,7 +1787,7 @@ variable (gate : Model→ℝ) (gateReg : ContDiff ℝ ∞ gate) (gateSupport : t
   (gateOne : ∀ z∈V,gate z=1)
   (cut : Model→ℝ) (cutReg : ContDiff ℝ ∞ cut) (cutCompact : HasCompactSupport cut)
   (cutOne : ∀ x : Model,‖x‖<1→cut x=1)
-local notation "T" j => P.groundPacket j gate gateReg gateSupport cut cutReg cutCompact cutOne
+local notation "T" j:arg => P.groundPacket j gate gateReg gateSupport cut cutReg cutCompact cutOne
 local notation "plans" => (∀ j : sources,GaussianSourcePlan (T j) site i (closure V)
   (Metric.closedBall (0:Model) 1) Real.sqrt)
 
@@ -1810,7 +1810,7 @@ def MaterialHaarRoom.spatialFamily (order : ℕ) (plan : plans) : SpatialGaussia
     centers:=fun _=>closure V, offsets:=fun _=>Metric.closedBall 0 1
     radius:=fun _=>Real.sqrt,plan:=plan,shrink:=fun _=>positive_sqrt_shrinks,order:=order }
 
-local notation "G₀" order plan => P.spatialFamily (site:=site) (i:=i) haar compact V op sub part reg cc buffer signed
+local notation "G₀" order:arg plan:arg => P.spatialFamily (site:=site) (i:=i) haar compact V op sub part reg cc buffer signed
   gate gateReg gateSupport gateOne cut cutReg cutCompact cutOne order plan
 
 theorem MaterialHaarRoom.spatialEnergy (order : ℕ) (plan : plans) (j : sources) :
@@ -2312,7 +2312,7 @@ variable {Sg : Type} [NormedAddCommGroup Sg] [InnerProductSpace ℝ Sg] [FiniteD
   (jt : Sg≃ₗ[ℝ] SymmetricSquare Model)
   (base : Basis (Fin n) ℝ Model) (metric : Sg≃L[ℝ] StrongDual ℝ Sg) (xy : Basis (Fin n) ℝ Model)
   (chart : «ι»→M)
-local notation "unitS" i => nominalUnitChartCore base «D» raw z m ρ sf θ d ds ε δ C code weight
+local notation "unitS" i:arg => nominalUnitChartCore base «D» raw z m ρ sf θ d ds ε δ C code weight
   (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) jt g (originalCutoffBody atlas chart i)
 variable (law : (i : «ι») → (unitS i) → ∀ k,Measure (NativeMarkSource 96 k))
   (support : (i : «ι») → (unitS i) → ∀ k,Set (NativeMarkSource 96 k))
@@ -2344,7 +2344,7 @@ theorem original_normal_mean_core_member
   exact same ▸ foot
 
 variable (fund cap τ : ℝ)
-local notation "obsState" r a centers start small stage state x hx y =>
+local notation "obsState" r:arg a:arg centers:arg start:arg small:arg stage:arg state:arg x:arg hx:arg y:arg =>
   OriginalNormalMeanState (hh:=hh) (seed:=seed) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -4177,9 +4177,9 @@ variable {L : Type*} [Fintype L] {h : ℕ}
   {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
   (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
 
-local notation "chartOf" x => site.chart (owner x)
-local notation "activeOf" x => (R x).active
-local notation "coreOf" x => (R x).center
+local notation "chartOf" x:arg => site.chart (owner x)
+local notation "activeOf" x:arg => (R x).active
+local notation "coreOf" x:arg => (R x).center
 
 /-- The finite set of original material points and the one physical
 partition used in every later Gaussian table. The Euclidean weights are
@@ -5906,7 +5906,7 @@ variable {L : Type*} [Fintype L] {h : ℕ}
   (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
   (E₀ : ReachedGaussianPartition R)
 
-local notation "coreOf" x => (R x).center
+local notation "coreOf" x:arg => (R x).center
 
 /-- The scale is bought for all original occupied collars before the
 mesh is specified. On every subsequently selected finite list of
@@ -31164,13 +31164,13 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
 local notation "preparedᶠ" i:arg y:arg start:arg => electionAlignment start τ cap
   y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
 local notation "fundedᶠ" i:arg y:arg start:arg => workAt i (preparedᶠ i y start) (fun _=>fund) (fun _=>pulseWidth)
-local notation "roomBaseᶠ" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
-local notation "frameᶠ" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "frameᶠ" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width historyRatesₚ pulseWidth αp doors a (chartPullₚ i) (w).point
 local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
-local notation "stampᶠ" c e x => ((extChartAt IM c) x,centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x,
+local notation "stampᶠ" c:arg e:arg x:arg => ((extChartAt IM c) x,centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x,
   nominalPulseRepresentative ((pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x))
-local notation "kernelᶠ" e x => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (electionRawDecode (n:=n) q)
+local notation "kernelᶠ" e:arg x:arg => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (electionRawDecode (n:=n) q)
   (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) e x,pulseSpeedₚ x)
 
 
@@ -33331,7 +33331,7 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   (anchors:book.Anchors δ₁ δpos δsmall)
   (seeds:OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
     place.smooth hh place.immersive place.door rooms names) (fund cap τ:ℝ)
-local notation "roomBaseᶠ" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
 
 include hh rawSmooth in
@@ -33877,10 +33877,10 @@ open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 local notation "RegisteredOutput" => CriticalEmbedding.E qFrame
 local notation "RegisteredJet" => ((HeldChartMark Model (n/20)×Vg)×(RegisteredOutput→L[ℝ]RegisteredOutput))×
   ((Vg→L[ℝ]RegisteredOutput)×(Model→L[ℝ]Vg→L[ℝ]RegisteredOutput))
-local notation "registeredValues" i₀ => (fun p:HeldChartMark Model (n/20)×Vg=>
+local notation "registeredValues" i₀:arg => (fun p:HeldChartMark Model (n/20)×Vg=>
   nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B spray q (fun h x=>(fields.2.1 h x).2) (chart i₀) j₀ p.1)
-local notation "registeredDerivatives" i₀ => (fun p:HeldChartMark Model (n/20)×Vg=>
+local notation "registeredDerivatives" i₀:arg => (fun p:HeldChartMark Model (n/20)×Vg=>
   nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B spray q (fun h x=>(fields.2.1 h x).2) (chart i₀) j₀ p.1)
 
@@ -40507,11 +40507,11 @@ section OriginalMomentWordPrices
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 Metric MeasureTheory
 
-local notation "momentCore" idx =>
+local notation "momentCore" idx:arg =>
   nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun a x=>(fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
-local notation "ordinaryLaw" idx => (fun (_:momentCore idx) k=>(volume:Measure (NativeMarkSource 96 k)))
-local notation "ordinaryBody" idx => (fun (_:momentCore idx) k=>nativeSamplingUnitBall k)
+local notation "ordinaryLaw" idx:arg => (fun (_:momentCore idx) k=>(volume:Measure (NativeMarkSource 96 k)))
+local notation "ordinaryBody" idx:arg => (fun (_:momentCore idx) k=>nativeSamplingUnitBall k)
 
 variable {cbk:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb (fun i=>ordinaryLaw i) (fun i=>ordinaryBody i) r}
@@ -42318,9 +42318,9 @@ section DensityStageWindows
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09
 open scoped NNReal
 
-local notation "runOrd" t => (fun k : Fin bCount => prefixRatio t k.castSucc)
-local notation "runPulse" t => prefixRatio t (Fin.last bCount)
-local notation "runDebit" t => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
+local notation "runOrd" t:arg => (fun k : Fin bCount => prefixRatio t k.castSucc)
+local notation "runPulse" t:arg => prefixRatio t (Fin.last bCount)
+local notation "runDebit" t:arg => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
 
 variable (charge : ℝ) (schedule : Fin (bCount+1)→ℝ)
   (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((runDebit schedule).family A) A price η u)
@@ -43620,7 +43620,7 @@ theorem exists_fixed_moment_pair_entry {L₀:Type*} [Fintype L₀] (base:Buffere
 
 section CanonicalRadialMomentPrices
 
-local notation "originalMomentMarks" i =>
+local notation "originalMomentMarks" i:arg =>
   nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)
 
