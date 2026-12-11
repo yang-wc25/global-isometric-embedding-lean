@@ -55,7 +55,7 @@ private theorem onModuleAtoms {Y : TopCat.{0}} {M : Type*} [AddCommGroup M] [Mod
     apply Finsupp.lhom_ext
     intro σ a
     have ha : Finsupp.single σ a=a • atom σ := by simp [atom,Finsupp.smul_single]
-    rw [ha,map_smul,map_smul,h]
+    rw [ha,map_zsmul,map_zsmul,h]
   exact DFunLike.congr_fun e c
 
 private theorem equalModuleLabels {B : Type*} [AddCommGroup B] [Module ℤ B] (f g : Raw τ nodes r k →ₗ[ℤ] B)
@@ -64,7 +64,7 @@ private theorem equalModuleLabels {B : Type*} [AddCommGroup B] [Module ℤ B] (f
   apply Finsupp.lhom_ext
   intro s a
   have ha : Finsupp.single s a=a • gen τ nodes s := by simp [gen,Finsupp.smul_single]
-  rw [ha,map_smul,map_smul,← attach_lift τ nodes s,h]
+  rw [ha,map_zsmul,map_zsmul,← attach_lift τ nodes s,h]
 
 theorem raw_attach (A : NestedNormalFlags.Array τ «G» nodes r k m) (v : Flag I r)
     (z : SingularChain (SheetAt τ nodes v) k) :
@@ -73,6 +73,7 @@ theorem raw_attach (A : NestedNormalFlags.Array τ «G» nodes r k m) (v : Flag 
   intro σ
   rw [LinearMap.comp_apply,attach_atom]
   simp only [raw,gen,Finsupp.linearCombination_single,one_smul,lift_label]
+  rfl
 
 theorem raw_flip (A : NestedNormalFlags.Array τ «G» nodes r k m) (z : Raw τ nodes r k) :
     raw τ «G» nodes A (NestedCarrierResolution.flip τ nodes r k z)= -raw τ «G» nodes A z := by
@@ -83,6 +84,7 @@ theorem raw_flip (A : NestedNormalFlags.Array τ «G» nodes r k m) (z : Raw τ 
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last r))))).f m
       ((A v) (projection (sideDeck τ nodes v) k (push (sideDeck τ nodes v) k q)))= -_
     rw [deck_changes_sign,map_neg,map_neg]
+    rfl
   exact DFunLike.congr_fun eq z
 
 /-- The evaluation is defined on the integral signed quotient itself. -/
@@ -176,7 +178,7 @@ theorem evaluate_faces (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : S
     apply equalModuleLabels
     intro v z
     simp only [LinearMap.comp_apply,attach_horizontal,sideSum,LinearMap.sum_apply,
-      LinearMap.smul_apply,map_sum,map_smul,raw_attach]
+      LinearMap.smul_apply,map_sum,map_zsmul,raw_attach]
     simp only [atFlag, LinearMap.comp_apply, coboundary, ModuleCat.hom_sum,
       ModuleCat.hom_zsmul, LinearMap.sum_apply, LinearMap.smul_apply]
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last (r+1)))))).f m
@@ -187,7 +189,7 @@ theorem evaluate_faces (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : S
     rw [map_sum]
     apply Finset.sum_congr rfl
     intro i _
-    rw [map_smul,← relative_comp_apply,regionInto_comp]
+    rw [map_zsmul,← relative_comp_apply,regionInto_comp]
     rfl
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact DFunLike.congr_fun eq z
@@ -437,7 +439,10 @@ theorem term_boundary (r k : ℕ) (q : Signed τ nodes r k) :
       refine (congrArg (fun A : NestedNormalFlags.Array τ «G» nodes (r+1) (k+1) ((c+(r+1))+k) =>
         graded τ «G» nodes A q) ((F (r+1)).succ_eq k)).trans ?_
       rw [graded_add,graded_scale,
-        lower_succ,graded_faces,graded_source,parity_pow]
+        lower_succ,graded_faces,graded_source]
+      exact congrArg (fun t : ℤ =>
+        graded τ «G» nodes ((F r).term (k+1)) (horizontalD τ nodes r (k+1) q) +
+        t • graded τ «G» nodes ((F (r+1)).term k) (verticalD τ nodes (r+1) k q)) (parity_pow (r+1))
 
 /-- A diagonal is finite even when the original rectangle family and
 covering space have arbitrarily many components. -/
@@ -448,7 +453,7 @@ def totalGraded (n : ℕ) : diagonal τ nodes n →ₗ[ℤ] Graded P where
     simp only [map_add,Finset.sum_add_distrib]
   map_smul' a z := by
     change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 (a • z.val p.1 p.2))= _
-    simp only [map_smul,Finset.smul_sum,RingHom.id_apply]
+    simp only [map_zsmul,Finset.smul_sum,RingHom.id_apply]
 
 local notation "E" => totalGraded τ «G» nodes square free entry edge off
 
@@ -469,7 +474,7 @@ theorem totalGraded_boundary (n : ℕ) (z : diagonal τ nodes (n+1)) :
     ((-1:ℤ)^p.1) • ev p.1 p.2 (verticalD τ nodes p.1 p.2 (z.val p.1 (p.2+1)))=
     ev p.1 p.2 (horizontalD τ nodes p.1 p.2 (z.val (p.1+1) p.2)+
       ((-1:ℤ)^p.1) • verticalD τ nodes p.1 p.2 (z.val p.1 (p.2+1)))
-  rw [map_add,map_smul]
+  rw [map_add,map_zsmul]
 
 theorem totalGraded_zero_cycle (z : diagonal τ nodes 0) : gradedD P (E 0 z)=0 := by
   simpa only [totalGraded,Finset.Nat.antidiagonal_zero,Finset.sum_singleton] using
@@ -562,7 +567,8 @@ theorem component_vertex (i : I) (n : ℕ)
       (relativeMap (regionInto τ «G» (nodes i))).f (c+n) ((entry i).value n q) := by
   have eq := congrArg (fun u : Graded P => u (c+n))
     (totalGraded_vertex τ «G» nodes square free entry edge off i n q)
-  simpa only [put,LinearMap.single_apply,Pi.single_eq_same] using eq
+  simp only [put,LinearMap.single_apply,Pi.single_eq_same] at eq
+  exact eq
 
 /-- Restricting the total evaluation to a single actual carrier gives
 the originally chosen product operator followed by that carrier's
