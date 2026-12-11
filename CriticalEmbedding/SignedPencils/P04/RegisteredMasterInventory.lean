@@ -98,6 +98,9 @@ theorem registered_funded_master_entry_sum [Fintype Site] (base : FourPartData O
   have sites : four.siteSum ii.val x = siteAmplitude target cut i x := by
     change (∑ s ∈ Finset.univ.filter (fun s => target s=i), cut s x) = _
     simp only [Finset.sum_filter,siteAmplitude]
+    refine Finset.sum_congr rfl ?_
+    intro site _
+    by_cases hits : target site = i <;> simp [hits]
   rw [sites]
   apply congrArg (fun g : ℝ => δ * siteAmplitude target cut i x * g)
   change (∑ t : Fin 2 × Fin k, (if t.1=receiver i then C.mulVec (code i) t.2 else 0) *
