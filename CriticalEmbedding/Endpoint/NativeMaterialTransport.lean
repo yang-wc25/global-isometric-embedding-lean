@@ -123,12 +123,11 @@ theorem actual_whitened_transport_factor_with_section (S : ℕ) (H : MatC) (hs :
 end SameSection
 
 section NativeSection
-variable {n k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+open CriticalEmbedding.Phase1
+variable {k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} («D» : NormalMeanChart S k F e σ)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
-local notation "I₀" => Fin n
-local notation "X₀" => E n
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 
 /-- The exact original native stress uses the section chosen before the
@@ -220,8 +219,10 @@ theorem exists_fixed_image_pivot (M : Matrix κ ν ℂ) :
     simp only [LinearMap.toMatrix'_mulVec,LinearMap.comp_apply]
     change basis.equivFun (M.mulVecLin.range.subtype.leftInverse
       (M *ᵥ symbolSection M (basis.equivFun.symm v)))=v
-    rw [symbolSection_spec,LinearMap.leftInverse_apply_of_inj M.mulVecLin.range.ker_subtype,
-      basis.equivFun.apply_symm_apply]
+    rw [symbolSection_spec]
+    change basis.equivFun (M.mulVecLin.range.subtype.leftInverse
+      (M.mulVecLin.range.subtype (basis.equivFun.symm v))) = v
+    rw [LinearMap.leftInverse_apply_of_inj M.mulVecLin.range.ker_subtype, basis.equivFun.apply_symm_apply]
   ext i j
   have entry := congrFun (values (Pi.single j 1)) i
   simpa [Matrix.mulVec_single_one,Matrix.col_apply,Matrix.one_apply,Pi.single_apply,eq_comm] using entry
@@ -346,6 +347,7 @@ theorem whitenedHessian_material_entries (H : Z → MatC) (Ω : Set Z)
     ∀ i j,ContDiffOn ℝ ∞ (fun z => whitenedHessian (H z) i j) Ω := by
   have back := (nativeRoot_material_entries H Ω smooth symm positive).2
   intro i j
+  simp only [whitenedHessian, Matrix.mul_apply, Matrix.transpose_apply]
   exact ContDiffOn.sum fun a _ => (ContDiffOn.sum fun b _ =>
     (Complex.ofRealCLM.contDiff.comp_contDiffOn (back b i)).mul (smooth b a)).mul
       (Complex.ofRealCLM.contDiff.comp_contDiffOn (back a j))
@@ -395,7 +397,10 @@ theorem spatialEntries_material_smooth (Ω : Set Z) (q : Z → X₀ → Matrix �
   have jets := (spatial_slice_jet_smooth _ (smooth a i) 1).comp_contDiffOn (contDiffOn_id.prodMk hc)
   let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 1 => X₀) ℂ
     (fun _ => EuclideanSpace.basisFun I₀ ℝ l)
-  simpa only [spatialEntries,iteratedFDeriv_one_apply] using ev.contDiff.comp_contDiffOn jets
+  have read := ev.contDiff.comp_contDiffOn jets
+  change ContDiffOn ℝ ∞ (fun z => iteratedFDeriv ℝ 1 (fun y => q z y a i) (center z)
+    (fun _ => EuclideanSpace.basisFun I₀ ℝ l)) Ω at read
+  simpa only [spatialEntries,iteratedFDeriv_one_apply] using read
 
 /-- The normalized operator is defined from the literal physical arrays.
 The normalization of each higher Taylor row is its original power of b.
@@ -436,8 +441,9 @@ theorem nativeMaterialOperator_smooth (Ω : Set Z) (m : ℝ) (H : Z → MatC)
     (sd i a j).comp_contDiffOn (contDiffOn_id.prodMk hc)
   have hT (i a j) := spatialEntries_material_smooth Ω car sc center hc i a j
   have hD (i a j) : ContDiffOn ℝ ∞
-      (fun z => drift (spatialEntries (car z) (center z)) (V z) (H z) i a j) Ω :=
-    (hT i a j).add (ContDiffOn.sum fun t _ => (hH t i).mul (hV t a j))
+      (fun z => drift (spatialEntries (car z) (center z)) (V z) (H z) i a j) Ω := by
+    simp only [drift, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+    exact (hT i a j).add (ContDiffOn.sum fun t _ => (hH t i).mul (hV t a j))
   have multiplied (a i) : ContDiff ℝ ∞ (fun p : Z × X₀ => (Complex.I • car p.1 p.2) a i) :=
     contDiff_const.mul (sc a i)
   apply materialStressOperator_smooth m H _ V _ _ _ k hH hD hV _ _ _ k le_rfl f hf
