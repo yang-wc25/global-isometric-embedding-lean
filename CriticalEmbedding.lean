@@ -633,7 +633,7 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.with_com
 end PurchasedGridExit
 
 section RegisteredPrimary
-open CriticalEmbedding.Phase1 Correction.Phase1 IsManifold
+open CriticalEmbedding.Phase1 Correction.Phase1 Correction.IntegerCarriers IsManifold
 open scoped BigOperators Classical
 set_option maxHeartbeats 1800000
 
@@ -666,18 +666,26 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
     {idx : Type*} [Fintype idx] (site : MixedPhysicalSite Key idx n M)
     (W : QuarticWeight n M) (m : ℕ) (K fee : ℝ≥0)
     (zero : W.mean = 0) (wave : ∀ a, W.wavelength a ≠ 0)
-    (mass : idx → X → Fin W.count → ℝ)
-    (total nativePrice jetPrice : ℝ≥0) (loss : ℝ) (reserve : loss ≤ 1/40)
-    (budget : (total:ℝ)*nativePrice ≤ K) (errorBudget : (total:ℝ)*jetPrice ≤ fee)
-    (localMass : ∀ b z, z ∈ site.obs b → ∑ a, mass b z a ≤ (total:ℝ)*site.amplitude^(-loss))
+    (cover : MixedPrimaryCover site (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M))
+    (nativePrice jetPrice : ℝ≥0) (reserve : (cover.loss:ℝ) ≤ 1/40)
+    (budget : (cover.countRate:ℝ)*nativePrice ≤ K) (errorBudget : (cover.countRate:ℝ)*jetPrice ≤ fee)
     (native : ∀ b z, z ∈ site.obs b → ∀ a,
-      NativePacketBound (site.chart b) z (m+2) site.δ (W.realField a) (mass b z a*nativePrice))
-    (jets : ∀ b z, z ∈ site.obs b → ∀ a k, k ≤ m → ∀ u v : X,
-      Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
+      (site.chart b).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a →
+      NativePacketBound (site.chart b) z (m+2) site.δ (W.realField a) nativePrice)
+    (jets : ∀ b z, z ∈ site.obs b → ∀ a,
+      (site.chart b).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a →
+      ∀ k, k ≤ m → ∀ u v : X, Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
         (linearStrain (I:=IM) site.σ site.reference (W.realField a)) y)
-        z k site.δ (mass b z a*((jetPrice:ℝ)*site.amplitude^(2:ℝ))*(‖u‖*‖v‖)))) :
+        z k site.δ ((jetPrice:ℝ)*site.amplitude^(2:ℝ)*(‖u‖*‖v‖)))) :
     ∃ paid : PrimaryFeedbackComponents site m K fee, paid.selected =
       (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M) := by
+  let active := activeIntegerPacketModes site.chart cover.source cover.body
+  let mass (b : idx) (z : X) (a : Fin W.count) : ℝ := if a ∈ active b z then 1 else 0
+  have localMass (b : idx) (z : X) (hz : z ∈ site.obs b) :
+      ∑ a, mass b z a ≤ (cover.countRate:ℝ)*site.amplitude^(-(cover.loss:ℝ)) := by
+    have eq : Finset.univ.filter (fun a ↦ a ∈ active b z) = active b z := by ext; simp
+    simp only [mass,← Finset.sum_filter,eq,Finset.sum_const,nsmul_eq_mul,mul_one]
+    exact cover.count b z hz
   let mode (i : Fin W.count) : QuarticModeField n M := ⟨W.realField i,W.imagField i,W.realSmooth i⟩
   let base : QuarticMeanField n M := ⟨W.mean,W.meanSmooth⟩
   let data : QuarticComponentData n idx W.count :=
@@ -689,11 +697,11 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
       meanError := fun _ _ _ ↦ 0
       packetError := fun b z _ a ↦ mass b z a*((jetPrice:ℝ)*site.amplitude^(2:ℝ)) }
   have charge (b : idx) (z : X) (hz : z ∈ site.obs b) (p : ℝ) (hp : 0 ≤ p) :
-      ∑ a, mass b z a*p ≤ (total:ℝ)*p*site.amplitude^(-loss) := by
-    rw [← Finset.sum_mul,mul_right_comm (total:ℝ) p]
+      ∑ a, mass b z a*p ≤ (cover.countRate:ℝ)*p*site.amplitude^(-(cover.loss:ℝ)) := by
+    rw [← Finset.sum_mul,mul_right_comm (cover.countRate:ℝ) p]
     exact mul_le_mul_of_nonneg_right (localMass b z hz) hp
   have totals (b : idx) (z : X) (hz : z ∈ site.obs b) :=
-    spatialPrimary_two_charges site.positive site.small total.property nativePrice.property jetPrice.property reserve
+    spatialPrimary_two_charges site.positive site.small cover.countRate.property nativePrice.property jetPrice.property reserve
       (charge b z hz _ nativePrice.property)
       (charge b z hz _ (mul_nonneg jetPrice.property (Real.rpow_nonneg site.positive.le (2:ℝ))))
   refine ⟨⟨W.count,data,base,mode,sampledPrimaryLabel,?_,?_,?_,?_⟩,rfl⟩
@@ -708,13 +716,30 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
       simp [base,zero,data,registered_zero_strain site.reference site.smooth site.σ,quarticPacketComponent,chartBilinCoefficient]
     rw [eq]
     simpa only [data,zero_mul] using registered_zero_jet z k site.δ
-  · intro a b z hz
-    refine ⟨native b z hz a,?_⟩
+  · intro a
+    have unit (b : idx) (y : X) : data.carrier b a y ≠ 0 :=
+      norm_ne_zero_iff.mp (by rw [show ‖data.carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num)
+    apply data.modeReady_of_closed_body site.chart site.obs
+      (fun b _ hz ↦ nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz)
+      site.reference site.σ site.δ m a (mode a) _ (cover.closed a) (cover.realBody a) (cover.imagBody a)
+      (fun b y _ _ ↦ ⟨unit b y,fun _ _ ↦ rfl⟩)
+    · intro b z _
+      have nonneg : 0 ≤ mass b z a := by dsimp [mass]; split <;> norm_num
+      exact ⟨mul_nonneg nonneg nativePrice.property,fun _ _ ↦
+        mul_nonneg nonneg (mul_nonneg jetPrice.property (Real.rpow_nonneg site.positive.le _))⟩
+    intro b z hz hit
+    have selected : mass b z a = 1 := by
+      have live : a ∈ active b z := by
+        simp only [active,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and]
+        exact hit
+      exact if_pos live
+    refine ⟨?_,?_⟩
+    · simpa only [data,mode,selected,one_mul] using native b z hz a hit
     intro k hk u v
-    exact primaryModeGerm_of_homogeneous_strain (mode a) site.reference site.smooth (site.chart b) u v z k
+    apply primaryModeGerm_of_homogeneous_strain (mode a) site.reference site.smooth (site.chart b) u v z k
       site.σ site.δ (W.wavelength a) _ (mul_ne_zero site.scale.property.ne' site.slope_ne) (wave a) (data.carrier b a)
-      (fun y ↦ norm_ne_zero_iff.mp (by rw [show ‖data.carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num))
-      (jets b z hz a k hk u v).some
+      (unit b)
+    simpa only [data,mode,selected,one_mul] using (jets b z hz a hit k hk u v).some
   · intro b z hz
     simp only [data,pow_one,zero_add,mul_zero,zero_mul,zero_div,Real.rpow_zero,mul_one]
     exact (totals b z hz).1.trans (mul_le_mul_of_nonneg_right budget (Real.rpow_nonneg site.positive.le _))
