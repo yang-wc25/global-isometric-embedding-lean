@@ -43,10 +43,8 @@ theorem terms_at (r k t : ℕ) (h : c+r+k+1=t) :
 
 private theorem graded_sub {r k j : ℕ} (a b : NestedNormalFlags.Array τ «G» N r k j)
     (z : Signed τ N r k) : graded τ «G» N (a-b) z=graded τ «G» N a z-graded τ «G» N b z := by
-  calc
-    graded τ «G» N (a-b) z = graded τ «G» N (a+(-1:ℤ) • b) z := by rw [neg_one_smul,sub_eq_add_neg]
-    _ = graded τ «G» N a z+(-1:ℤ) • graded τ «G» N b z := by rw [graded_add,graded_scale]
-    _ = graded τ «G» N a z-graded τ «G» N b z := by rw [neg_one_smul,sub_eq_add_neg]
+  apply eq_sub_iff_add_eq.mpr
+  rw [← graded_add,sub_add_cancel]
 
 private theorem graded_diff (r k t : ℕ) (eq : c+r+k=t) (q : Signed τ N r k) :
     graded τ «G» N (diff r k t eq) q=evA r k q-evD r k q := by
@@ -157,6 +155,7 @@ def chainHomotopy : _root_.Homotopy map₁ map₂ where
       rw [component_succ]
       abel
 
+include C in
 theorem maps_homology (n : ℕ) : homologyMap map₁ n=homologyMap map₂ n :=
   (chainHomotopy τ «G» N A «D» C).homologyMap_eq n
 
