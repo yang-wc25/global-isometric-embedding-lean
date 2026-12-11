@@ -77,7 +77,9 @@ theorem extend_smooth {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (op
 
 theorem extend_germ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : Z → V) {z : Z} (hz : z∈T.body) :
     T.extend f =ᶠ[𝓝 z] f :=
-  (T.openBody.mem_nhds hz).mono fun p hp => by simp only [extend,T.plateau hp,one_smul]
+  by
+    filter_upwards [T.openBody.mem_nhds hz] with p hp
+    simp only [extend,T.plateau hp,one_smul]
 
 /-- Only a local positive buffer width is inverted. Width zero is outside
 the active material guard. The global continuation need not be inverted. -/
@@ -234,9 +236,10 @@ theorem nativeTaylorMark_forward (q «D» : ℕ) {K Ω : Set Z} (T : NativeMater
       (U a:ℂ)+Complex.I*(V a:ℂ)=∑ i,(h:ℂ)^grade i*((h*b p:ℝ):ℂ)^shift i*
         frozenRead q «D» (fun x => P i a (p,x)) (z p) y (h*b p) := by
   intro M U V
-  have atP {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] (f : Z → B) : T.extend f p=f p :=
+  have atP {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] (f : Z → B) : T.extend f p=f p :=
     (T.extend_germ f hp).self_of_nhds
-  refine ⟨congrArg (fun t => h*t) (atP b),atP weight,atP ξ,atP _,atP _,?_⟩
+  refine ⟨congrArg (fun t => h*t) (atP b),atP weight,atP ξ,
+    atP (materialHessianPart H Complex.imCLM),atP (materialHessianPart H Complex.reCLM),?_⟩
   let E := NativeFrozenSlot J n «D» q
   let c (u : E) := nativeTaylorCoefficient q «D» P z p u a
   let d := h*b p
@@ -302,7 +305,7 @@ theorem physicalMaterialKey_smooth (T : NativeMaterialBuffer K Ω) (b : Z₀ →
 
 theorem physicalMaterialKey_read (T : NativeMaterialBuffer K Ω) (b : Z₀ → ℝ) (θ : P) (x : X₀)
     (d : ℝ) (hp : (θ,x)∈T.body) : physicalMaterialKey T b (θ,(d,x))=(d/b (θ,x),(θ,x)) := by
-  unfold physicalMaterialKey
+  change (T.ratio b (d,(θ,x)), (θ,x)) = (d / b (θ,x), (θ,x))
   rw [T.ratio_read b hp d]
 
 def angularNativeMark (T : NativeMaterialBuffer K Ω) (b : Z₀ → ℝ)
@@ -405,9 +408,9 @@ theorem exists_continuous_native_placements {Z : Type*} [NormedAddCommGroup Z] [
     (ρ : ℝ → ℝ) (nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ),ρ d≠0)
     (shrink : Tendsto (fun d => d/ρ d) (𝓝[>] (0:ℝ)) (𝓝 0)) :
     ∃ cap>0,∃ V : Set X₀,IsOpen V ∧ K⊆V ∧ ∃ valid : A ×ˢ V⊆Ω,
-      ∀ d : Pos₀,(d:ℝ)≤cap → ∀ z∈V,∀ θ : A,
+      ∀ d : Pos₀,(d:ℝ)≤cap → ∀ (z : X₀) (hz : z ∈ V) (θ : A),
       Nonempty (PositiveForwardMaterial site i j μ G frame strength (H (θ.val,z))
-        (symm _ (valid ⟨θ.property,by assumption⟩)) (pos _ (valid ⟨θ.property,by assumption⟩))
+        (symm _ (valid ⟨θ.property,hz⟩)) (pos _ (valid ⟨θ.property,hz⟩))
         (ξ (θ.val,z)) (vs (θ.val,z)) χ η (ρ d) z d) := by
   obtain ⟨A',V,oa,ov,cover,centers,buffer⟩ := generalized_tube_lemma ca ck opΩ parameters
   let U := (O∩CenteredGaussianMenu.sourceInterior site i)∩V
@@ -448,7 +451,9 @@ theorem inner_germs (x : X₀) (h : ‖ρ • primaryOffset z d x‖<1)
   let O := {y : X₀ | ‖ρ • primaryOffset z d y‖<1}
   have op : IsOpen O := isOpen_lt (by unfold primaryOffset; fun_prop) continuous_const
   have agree (v : X₀ → X₀) : EqOn (fun y => χ (ρ • primaryOffset z d y) • v y) v O :=
-    fun y hy => by rw [one _ hy,one_smul]
+    fun y hy => by
+      change χ (ρ • primaryOffset z d y) • v y = v y
+      rw [one _ hy,one_smul]
   rw [B.realField,B.imagField]
   exact ⟨(reconstructedPosition_eqOn j μ G _ _ frame strength op (agree _)).eventuallyEq_of_mem (op.mem_nhds h),
     (reconstructedPosition_eqOn j μ G _ _ frame strength op (agree _)).eventuallyEq_of_mem (op.mem_nhds h)⟩
@@ -472,6 +477,7 @@ end PositiveForwardMaterial
 end ActualGlobalFamily
 
 section OriginalAngularRealization
+open scoped NNReal ENNReal
 
 variable {P Θ M «ι» : Type*} {S : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -501,7 +507,7 @@ def angularNativeRealization (key : Θ → P) (ckey : Continuous key)
     (density : Par → ℝ) (body : Set Phase)
     (placed : ∀ z∈body,z.2∈plan.tube.centerWindow)
     (law : ∀ z∈body,(plan.materialFromEnergy data pol order vanish).siteLaw z.2=
-      ν.withDensity (fun θ => (w z.2 θ:ℝ≥0∞)))
+      ν.withDensity (fun θ => (w z.2 θ:ENNReal)))
     (scalar : ∀ z∈body,∀ θ,density (key θ,z)=
       (((plan.materialFromEnergy data pol order vanish).siteIntensity t z.2)*data.jacobian z.2)*(w z.2 θ:ℝ)) :
     GaussianSourcePlan.AngularMaterialRealization plan data pol order vanish t ν key
@@ -651,7 +657,7 @@ theorem exists_joint_frozenRead_price (q «D» : ℕ) (P : J → Z × X₀ → P
     rw [norm_prod]
     calc
       _ ≤ ∏ _l : I₀,A^«D» := by
-        apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+        apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
         intro l _
         rw [norm_pow,Complex.norm_real]
         exact (pow_le_pow_left₀ (norm_nonneg _) ((PiLp.norm_apply_le Y l).trans
@@ -760,17 +766,17 @@ theorem exists_placed_forward_mark_price (basis : Basis τ ℝ S) (j : S ≃ₗ[
     let shift := fun u : Terms fs => u.2.val
     let cap := n*(«D»+1)
     let mark := globalNativeTaylorMark q cap T rows z grade b weight ξ H
-    ∃ C≥0,∀ p∈K,∀ h : ℝ,0<h → h≤1 → ∀ hb : 0<b p, b p≤1 → ∀ Y : X₀,
+    ∃ C≥0,∀ (p : Z) (hp : p ∈ K),∀ (h : ℝ) (hh : 0<h), h≤1 → ∀ hb : 0<b p, b p≤1 → ∀ Y : X₀,
       let d := h*b p
-      let w : Pos₀ := ⟨d,mul_pos (by assumption) hb⟩
+      let w : Pos₀ := ⟨d,mul_pos hh hb⟩
       let x := z p+d • Y
       (∀ t∈Icc (0:ℝ) 1,z p+t • (d • Y)∈L) →
       ∀ vs : List Col₀,fs.map (fun f => f p)=normalizeHistory (b p:ℂ) vs →
         (∀ u : Fin vs.length,∀ a,(vs.get u a).totalDegree≤«D») →
         ∀ (site : Site) (i : «ι») (χ η : X₀ → ℝ) (ρ : ℝ),‖ρ • Y‖<1 →
           (∀ y : X₀,‖y‖<1 → χ y=1) →
-          ∀ B : PositiveForwardMaterial site i j μ G frame strength (H p) (symm p (ko (by assumption)))
-            (pos p (ko (by assumption))) (ξ p) vs χ η ρ (z p) w,∀ a : A₀,
+          ∀ B : PositiveForwardMaterial site i j μ G frame strength (H p) (symm p (ko hp))
+            (pos p (ko hp)) (ξ p) vs χ η ρ (z p) w,∀ a : A₀,
           let c := primaryCarrier (H p) (ξ p) (z p) d x
           let model := complexMarkReading (mark (h,p)) (nativeSlotGrade (n:=n) cap q shift)
             (nativeSlotPowers (J:=Terms fs) cap q) Y a
@@ -795,7 +801,10 @@ theorem exists_placed_forward_mark_price (basis : Basis τ ℝ S) (j : S ≃ₗ[
     (symm p (ko hp)) (pos p (ko hp)) «D» (b p) d hb hd (z p) same deg
   dsimp only at physical
   rw [ratio] at physical
-  obtain ⟨r,t⟩ := B.inner_germs x (by simpa only [offset] using interiorRead) one
+  obtain ⟨r,t⟩ := B.inner_germs x (by
+    change ‖ρ • primaryOffset (z p) d x‖ < 1
+    rw [offset]
+    exact interiorRead) one
   let value := (d:ℂ)^2*c*A a (x,Y)
   have re : B.placed.nativeReal x a=value.re := by
     rw [r.self_of_nhds]
@@ -832,17 +841,17 @@ theorem exists_placed_hermitian_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[�
     (symm : ∀ p∈Ω,(H p).transpose=H p) (pos : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef)
     (sb : ContDiffOn ℝ ∞ b Ω) (sw : ContDiffOn ℝ ∞ weight Ω) (sf : ∀ f∈fs,SmoothColumnOn Ω f) (a l : I₀) :
     let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight «D» a l
-    ∃ c>0,∃ C≥0,∀ p∈K,∀ z Y : X₀,∀ h : ℝ,0<h → h≤1 → ∀ hb : 0<b p,b p≤1 →
+    ∃ c>0,∃ C≥0,∀ (p : Z) (hp : p ∈ K),∀ z Y : X₀,∀ (h : ℝ) (hh : 0<h), h≤1 → ∀ hb : 0<b p,b p≤1 →
       let d := h*b p
-      let w : Pos₀ := ⟨d,mul_pos (by assumption) hb⟩
+      let w : Pos₀ := ⟨d,mul_pos hh hb⟩
       let x := z+d • Y
       (∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈L) →
       ∀ vs : List Col₀,fs.map (fun f => f p)=normalizeHistory (b p:ℂ) vs →
         (∀ u : Fin vs.length,∀ t,(vs.get u t).totalDegree≤«D») →
         ∀ (site : Site) (i : «ι») (χ η : X₀ → ℝ) (ρ : ℝ),‖ρ • Y‖<1 →
           (∀ y : X₀,‖y‖<1 → χ y=1) →
-          ∀ B : PositiveForwardMaterial site i j μ G frame strength (H p) (symm p (ko (by assumption)))
-            (pos p (ko (by assumption))) (ξ p) vs χ η ρ z w,
+          ∀ B : PositiveForwardMaterial site i j μ G frame strength (H p) (symm p (ko hp))
+            (pos p (ko hp)) (ξ p) vs χ η ρ z w,
           E (((h,p),x),Y)=weight p*((1/2:ℝ)*(
             inner ℝ (fderiv ℝ B.placed.nativeReal x (e₀ a)) (fderiv ℝ B.placed.nativeReal x (e₀ l))+
             inner ℝ (fderiv ℝ B.placed.nativeImag x (e₀ a)) (fderiv ℝ B.placed.nativeImag x (e₀ l)))) ∧
@@ -862,7 +871,10 @@ theorem exists_placed_hermitian_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[�
   dsimp only at physical
   change E (((h,p),x),primaryOffset z d x)=_ at physical
   rw [offset] at physical
-  have e := B.inner_hermitian x (e₀ a) (e₀ l) (by simpa only [offset] using interiorRead) one
+  have e := B.inner_hermitian x (e₀ a) (e₀ l) (by
+    change ‖ρ • primaryOffset z d x‖ < 1
+    rw [offset]
+    exact interiorRead) one
   refine ⟨physical.trans (congrArg (fun t : ℝ => weight p*t) e.symm),?_⟩
   exact paid p hp z Y h ⟨hh.le,h1⟩ ⟨hb.le,b1⟩ track
 
