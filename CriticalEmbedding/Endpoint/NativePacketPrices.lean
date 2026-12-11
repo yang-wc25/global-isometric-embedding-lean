@@ -188,7 +188,7 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
   have pullSm : ContDiff ℝ ∞ pull := contDiff_const.add (contDiff_id.const_smul (r : ℝ))
   have origin : pull 0=x := by simp [pull]
   have source := smooth.contDiffAt (opened.mem_nhds (inside hx))
-  have shifted {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (g : Eu n → V) (i : ℕ) :
+  have shifted {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (g : Eu n → V) (i : ℕ) :
       ‖iteratedFDeriv ℝ i (g ∘ pull) 0‖=(r:ℝ)^i*‖iteratedFDeriv ℝ i g x‖ := by
     have h := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling g x (inv_ne_zero r.property.ne') i (0:Eu n)
     simp only [inv_inv,smul_zero,add_zero] at h
@@ -203,10 +203,10 @@ theorem exists_native_normal_projection_price (J n p : ℕ) (B a R : ℝ) (ha : 
       exact (price i (A x) (gap x (inside hx))).trans
         (Finset.single_le_sum (fun l _ => (hc l).le) (Finset.mem_range.mpr (by omega : i<J+1))))
     (fun i hi hij => by
-      rw [shifted]
+      refine (shifted A i).le.trans ?_
       exact (paid.2 i (hij.trans hj) x hx).trans
         ((show R≤«D» by dsimp [«D»]; linarith).trans (le_self_pow₀ hD (by omega))))
-  rw [← shifted (proj ∘ A) j]
+  refine (shifted (proj ∘ A) j).symm.le.trans ?_
   have fac : (j.factorial:ℝ)≤J.factorial := by exact_mod_cast Nat.factorial_le hj
   exact composite.trans ((mul_le_mul (mul_le_mul_of_nonneg_right fac hK) (pow_le_pow_right₀ hD hj)
     (pow_nonneg (zero_le_one.trans hD) _) (by positivity)).trans (by dsimp [C]; linarith))
@@ -688,7 +688,10 @@ theorem packet_tangent_covector_two_readings
           (carriedMainPacket T H base id).amplitude (size base zero) o x) * radial x :=
     packet_event_two_readings T H ref base L strength zero one radial onSite o x
   rw [linear L strength,linear base zero,linear base one,amount]
-  rw [add_smul,← sub_smul,smul_smul,mul_comm (radial x)]
+  have affine {V : Type} [AddCommGroup V] [Module ℝ V] (a b t : ℝ) (y : V) :
+      (a + (b-a)*t) • y = a • y + t • (b • y - a • y) := by
+    rw [add_smul, mul_comm (b-a) t, mul_smul, sub_smul]
+  exact affine _ _ _ factor
 
 end TangentMaterial
 
@@ -895,8 +898,7 @@ theorem nativeTangentPrices_valid
       (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o) (R o)) :
     let L := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a^2)⁻¹ (2 ^ (J+1) * (C : ℝ) ^ 2) (J+1)
     let physical := st.F ∘ (e.symm : Eu n → M)
-    let v := withNativeTangentLift {w with old:=nativePosition physical w.center w.scale,oldPrice:=C,
-      tangentPrices:=nativeTangentPrices (n:=n) r R L}
+    let v := withNativeTangentLift {w with old:=nativePosition physical w.center w.scale,oldPrice:=C, tangentPrices:=nativeTangentPrices (n:=n) r R L}
     v.tangentPrices.Valid v.tangent J U v.observations v.center v.scale v.t := by
   intro L physical v
   have obs : w.point '' w.observations⊆U := by rintro x ⟨y,hy,rfl⟩; exact points (observed hy)
@@ -911,13 +913,16 @@ theorem nativeTangentPrices_valid
       ⟨actual.1.of_le (by simp),actual.2.1,fun j hj x hx => actual.2.2 j hj x (obs hx)⟩
   refine ⟨fun _ => ⟨ratio,ratio,ratio⟩,?_,fun _ => lift,?_⟩
   · intro o
+    change JetBudget (J+1) r U (w.point '' w.observations) (fun _ : Eu n => (1 : ℝ)) 1
     refine ⟨contDiffOn_const,zero_le_one,?_⟩
     intro j _ x _
     cases j with
     | zero => simp
     | succ j => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j)]
   · intro o
-    exact packet_price_congr opened obs (fun x _ => tangentHalfSlot_reads v.main v.plan v.receiverSize v.receiverFirst v.lift o x)
+    exact packet_price_congr (f := v.tangent.accel o)
+      (g := tangentHalfSlot (n:=n) (MainPacket.eventSine o) ∘ w.main.paidCovector w.plan w.receiverSize w.receiverFirst o)
+      opened obs (fun x _ => tangentHalfSlot_reads v.main v.plan v.receiverSize v.receiverFirst v.lift o x)
       (packet_linear_price opened obs (tangentHalfSlot (MainPacket.eventSine o)) (cov o))
 
 end TangentPrice
