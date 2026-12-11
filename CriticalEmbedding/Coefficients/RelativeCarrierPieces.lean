@@ -12,6 +12,7 @@ namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory CategoryTheory.Limits Set Function
 open SingularChainComparison
 open SingularSubdivision.Realization SingularSubdivision.SmallChains NestedNormalFlags SignedSingular SupportedSingular
+open TwoOpenExcision (inside)
 open scoped Classical Simplicial BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M) {r k : ℕ}
@@ -19,8 +20,8 @@ local notation "Γ" => nodes room
 local notation "gen₀" => NestedCarrierResolution.gen (𝟙 M) Γ
 local notation "α" => NestedCarrierResolution.attach (𝟙 M) Γ
 local notation "β" => NestedCarrierResolution.labelAtom (𝟙 M) Γ
-local notation "full" v k => RelativeSmallChains.FullGroup (localGood G room v) k
-local notation "pr" v k => RelativeSmallChains.fullProjection (localGood G room v) k
+local notation "full" v:arg k:arg => RelativeSmallChains.FullGroup (localGood G room v) k
+local notation "pr" v:arg k:arg => RelativeSmallChains.fullProjection (localGood G room v) k
 
 private def rawPieceAt (v : Flag I r) (s : Atom room r k) : full v k :=
   if e : s.labels=v then pr v k (atom (liftSimplex _ s.simplex (show
@@ -49,7 +50,7 @@ private theorem good_lift {v : Flag I r} (s : Atom room r k) (eq : s.labels=v) (
 def piece (v : Flag I r) (k : ℕ) : Group G room r k →ₗ[ℤ] full v k :=
   (dropped G room r k).liftQ (rawPiece G room v k) (by
     intro z hz
-    refine map_supported {s : Atom room r k | Good G room s} (rawPiece G room v k).ker LinearMap.id ?_ z hz
+    refine map_supported (setOf (fun s : Atom room r k => Good G room s)) (rawPiece G room v k).ker LinearMap.id ?_ z hz
     intro s hs
     change rawPiece G room v k (gen₀ s)=0
     rw [rawPiece_gen]
@@ -57,13 +58,24 @@ def piece (v : Flag I r) (k : ℕ) : Group G room r k →ₗ[ℤ] full v k :=
     · exact good_lift G room s h hs
     · simp [rawPieceAt,h])
 
+private theorem piece_on_atoms {X : TopCat.{0}} {B : Type*} [AddCommGroup B] [Module ℤ B]
+    (f g : SingularChain X k →ₗ[ℤ] B) (h : ∀ σ,f (atom σ)=g (atom σ)) (c : SingularChain X k) : f c=g c := by
+  have e : f=g := by
+    apply Finsupp.lhom_ext
+    intro σ a
+    have ha : Finsupp.single σ a=a • atom σ := by simp [atom,Finsupp.smul_single]
+    rw [ha,map_smul,map_smul,h]
+  exact DFunLike.congr_fun e c
+
 theorem piece_self (v : Flag I r) (q : full v k) :
     piece G room v k (localInsert G room v k q)=q := by
   obtain ⟨z,rfl⟩ := (inside (RoomAt room v) (localGood G room v) k).mkQ_surjective q
   change ((rawPiece G room v k).comp (α v k)) z=pr v k z
-  apply on_atoms
+  refine piece_on_atoms ((rawPiece G room v k).comp (α v k)) (pr v k) ?_ z
   intro σ
-  rw [LinearMap.comp_apply,NestedCarrierResolution.attach_atom,rawPiece_gen]
+  refine (congrArg (rawPiece G room v k)
+    (NestedCarrierResolution.attach_atom (𝟙 M) Γ v σ)).trans ?_
+  refine (rawPiece_gen G room v (β v σ)).trans ?_
   have hit : (β v σ).labels=v := rfl
   simp only [rawPieceAt,dif_pos hit]
   exact congrArg (fun γ => pr v k (atom γ)) (NestedCarrierResolution.lift_label (𝟙 M) Γ v σ)
@@ -72,10 +84,12 @@ theorem piece_other {v u : Flag I r} (ne : u≠v) (q : full u k) :
     piece G room v k (localInsert G room u k q)=0 := by
   obtain ⟨z,rfl⟩ := (inside (RoomAt room u) (localGood G room u) k).mkQ_surjective q
   change ((rawPiece G room v k).comp (α u k)) z=(0 : SingularChain (RoomAt room u) k →ₗ[ℤ] full v k) z
-  apply on_atoms
+  refine piece_on_atoms ((rawPiece G room v k).comp (α u k)) (0 : SingularChain (RoomAt room u) k →ₗ[ℤ] full v k) ?_ z
   intro σ
-  rw [LinearMap.comp_apply,NestedCarrierResolution.attach_atom,rawPiece_gen]
-  exact dif_neg (show (β u σ).labels≠v from ne)
+  refine (congrArg (rawPiece G room v k)
+    (NestedCarrierResolution.attach_atom (𝟙 M) Γ u σ)).trans ?_
+  refine (rawPiece_gen G room v (β u σ)).trans ?_
+  simp only [rawPieceAt,dif_neg (show (β u σ).labels≠v from ne), LinearMap.zero_apply]
 
 /-- The labels can be read from any raw representative, and only
 finitely many labels of that representative enter the expansion. -/
@@ -92,6 +106,7 @@ theorem finite_pieces (q : Group G room r k) :
     let b := NestedCarrierResolution.liftAtom (𝟙 M) Γ s
     let z₀ := pr s.labels k (atom b)
     have e : localInsert G room s.labels k z₀=project G room r k (gen₀ s) := by
+      dsimp only [z₀, b]
       rw [localInsert_project,NestedCarrierResolution.attach_lift]
     rw [←e]
     simp only [L,LinearMap.sum_apply,LinearMap.comp_apply]
@@ -129,7 +144,8 @@ theorem project_cycle (v : Flag I r) (q : Group G room r k) (cycle : VerticalCyc
   cases k with
   | zero => trivial
   | succ k =>
-    change RelativeSmallChains.fullBoundary _ k _=0
+    change vertical G room r k q = 0 at cycle
+    change RelativeSmallChains.fullBoundary (localGood G room v) k (piece G room v (k+1) q)=0
     rw [←piece_vertical,cycle,map_zero]
 
 theorem fill_column_of_rooms (k : ℕ)
