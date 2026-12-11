@@ -1068,6 +1068,35 @@ structure CollaredSpatialPencil where
     (Real.sqrt (site.amplitude^(fast l))) (Δ i/2) (ord i) (inverse i).immersion (inverse i).position
     (2*((inverse i).shapeJet:ℝ)) (inverse i).rightInverse (inverse i).frame (inverse i).strength
 
+/-- The observed ball contains its own center. Use the right rank on
+this ball to elect the receiving coordinates, then test the *same*
+row against the transported reading of the selected word. -/
+theorem collaredSpatialPencil_of_measured_row
+    (O : Set X) (op : IsOpen O) (inside : ball₀ c ⊆ O) (chart : O ⊆ (site.chart c.val.1).target)
+    (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
+    (slope : ∀ y ∈ ball₀ c, (∑ k : Fin q, ‖iteratedFDeriv ℝ 1 (normalizedNormalShapeRow site.slope map₀
+      (physicalShapeColumns frame strength k)) y‖) ≤ (kernels i).rowSlope)
+    (physical : PhysicalSourceRowGeometry j site.slope map₀ frame strength O (ball₀ c)
+      (Real.sqrt (site.amplitude^(fast l))) (Δ i/2) (ord i) (inverse i).immersion (inverse i).position
+      (2*((inverse i).shapeJet:ℝ)) (inverse i).rightInverse (inverse i).frame (inverse i).strength) :
+    let row := physicalMaterialShapeRow j site.slope map₀ frame strength z₀
+    (Surjective row → ∃ (coordinates : row.ker ≃ₗᵢ[ℝ] F)
+      (held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+      (rest : PencilStressCoordinates n →ₗ[ℝ] T),
+      ∃ rows : InstalledPencilRows j row β held rest,
+        site.amplitude^(P₁).η ≤ (det i:ℝ)*|(materialCenterCoefficientMatrix j β u row coordinates rows
+          (materialSignedReading l (site.amplitude^(blockExponent r)) waves₁ dG)).det|) →
+    Nonempty (Σ held : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ),
+      Σ rest : PencilStressCoordinates n →ₗ[ℝ] T,
+        CollaredSpatialPencil (q := q) (Tag := Tag) R A site ν source center radius param target window oldWave
+          j β u r m inverse cost haloPrice overlapLoss atom freq kernels det held rest o b box i c l) := by
+  intro row measured
+  have centerMem : z₀ ∈ ball₀ c := Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  obtain ⟨coordinates,held,rest,rows,lower⟩ := measured (physical.onto z₀ (inside centerMem))
+  exact ⟨⟨held,rest,⟨O,op,inside,chart,frame,strength,coordinates,rows,slope,lower,physical⟩⟩⟩
+
+#print axioms collaredSpatialPencil_of_measured_row
+
 local notation "pencil" => CollaredSpatialPencil (q := q) (Tag := Tag) R A site ν source center radius param target window oldWave
   j β u r m inverse cost haloPrice overlapLoss atom freq kernels det H₀ Q₀ o b box
 local notation "centers" => (fun (V Z : Fields) (s : Fin 3) ↦
