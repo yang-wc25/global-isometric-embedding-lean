@@ -315,11 +315,11 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
   obtain ⟨sub,physical⟩ := inside
   let x := into (ψ y)
   let right := rightAt W' C' (u+(ψ y:Cov))
-  have on : x∈U := sub
+  have «on» : x∈U := sub
   have rank : finrank ℝ (right.map cot.toLinearMap)=2 := physical.2.2.2.1
   have ord : x∈ordinary :=
     (right.equivMapOfInjective cot.toLinearMap cot.injective).finrank_eq.trans rank
-  exact ⟨⟨⟨on,ord⟩,(hosts x ⟨on,ord⟩).2.2⟩,physical⟩
+  exact ⟨⟨⟨«on»,ord⟩,(hosts x ⟨«on»,ord⟩).2.2⟩,physical⟩
 
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
     (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
