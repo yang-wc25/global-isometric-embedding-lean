@@ -298,6 +298,49 @@ private theorem nonpolar_chart_open (hR : ∀ i,0<R i) :
     (fun q => chartLeft_ne basis idx.pivot q.2.2) hr ha
 
 set_option diagnostics true in
+private theorem nonpolar_chart_smooth
+    (hR : ∀ i,0<R i) (fr : Fr) (U : Set Host)
+    (smooth : ∀ j,ContDiffOn ℝ ∞ (fr j) U)
+    (read : ∀ i,ContDiffOn ℝ ∞ (Row fr i) U) :
+    ContDiffOn ℝ ∞ (Eqn fr) ((fun q : Joint => yAt q.2.1) ⁻¹' U) := by
+  let pin (q : Joint) : Par×Model := ((q.1.1,pol q.1.2),q.2)
+  have insertSmooth := smooth_parameter_insertion (E := Tg) (P := P) («K» := Model) (Q := Pol) pol
+  have hpin : ContDiff ℝ ∞ pin := by
+    exact insertSmooth
+  have sm := spherePolynomialEquation_smooth (f := f) «D» raw z sf ds x s c b R a basis
+    idx.pivot hR fr U smooth read
+  exact sm.comp hpin.contDiffOn (fun _ h => h)
+
+set_option diagnostics true in
+private theorem nonpolar_chart_vertical_onto
+    (hn : 100≤n) (hR : ∀ i,0<R i) (fr : Fr) (p : P) (k : Model)
+    (sp : ∀ t : Finset (OldLine n),t.card=(31*n+9)/10 →
+      Submodule.span ℝ (range fun i : t => (Row fr i.val (yAt k.1)).toLinearMap)=⊤)
+    (np : ∀ i,Rep (0 : Tg) i - (Chart k).val.2.2 i (Rep (0 : Tg) i)≠0) :
+    Surjective (fderiv ℝ (fun v : Tg => Eqn fr ((v,p),k)) 0) := by
+  let cost := (31*n+9)/10
+  let j : OldLine n := Sum.inl ⟨0,by omega⟩
+  have cap : cost≤Fintype.card (OldLine n)-1 := by
+    simp only [cost,OldLine,Fintype.card_sum,Fintype.card_fin]
+    omega
+  let row i := (Row fr i (yAt k.1)).toLinearMap
+  let left := chartLeft basis idx.pivot k.2
+  let r := integerEnergyValue z.oldRows (AngleLift k.1)
+  obtain ⟨κ',hk',floor⟩ := finite_spanning_floors (fun i => Row fr i (yAt k.1)) cost sp
+  have nonpolar (i) : a.val i-physicalAxis left (r i) (a.val i)≠0 := by
+    have h := np i
+    change Rep 0 i-physicalAxis left (r i) (Rep 0 i)≠0 at h
+    have atZero : Rep 0 i=a.val i := congrFun (energyHemisphere_zero R hR a.val) i
+    exact (congrArg (fun u => u-physicalAxis left (r i) u≠0) atZero).mp h
+  have vertical_eq : (fun v : Tg => Eqn fr ((v,p),k)) =
+      (fun v : Tg => columnFirstRead row left r (Rep v)+Offset fr k.1 left (pol p)) := by
+    funext v
+    rfl
+  rw [vertical_eq]
+  exact energyProduct_nonpolar_read_onto R hR a row left (chartLeft_ne basis idx.pivot k.2) r
+      (angular_column_nonzero z.oldRows _) (Offset fr k.1 left (pol p)) j cost cap κ' hk' floor (fun i _ => nonpolar i)
+
+set_option diagnostics true in
 set_option maxHeartbeats 4600000 in
 /-- At every nonpolar marked point, all of the original first equations
 are independent on the sphere variables. The zero set in the genuine
@@ -317,30 +360,19 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
       (∀ q∈H.chart.source,q∈InChart ↔ (H.chart q).2=0) ∧
       (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈InChart) := by
   intro q₀ cod
-  have localFrame := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
-  let U : Set Host := localFrame.choose
-  have openU : IsOpen U := localFrame.choose_spec.1
-  have atU : yAt k.1 ∈ U := localFrame.choose_spec.2.1
-  have permitted := localFrame.choose_spec.2.2.2
-  let fr : Fr := permitted.choose
-  have smooth : ∀ j,ContDiffOn ℝ ∞ (fr j) U := permitted.choose_spec.1
-  have ker := permitted.choose_spec.2.1
-  have read : ∀ i,ContDiffOn ℝ ∞ (Row fr i) U := permitted.choose_spec.2.2.1
-  have spans := permitted.choose_spec.2.2.2.2.1
+  obtain ⟨U,openU,atU,_,fr,smooth,ker,read,_,spans,_⟩ :=
+    frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
   let S := Eqn fr
   let foot (q : Joint) := yAt q.2.1
-  let pin (q : Joint) : Par×Model := ((q.1.1,pol q.1.2),q.2)
-  have insertSmooth := smooth_parameter_insertion (E := Tg) (P := P) («K» := Model) (Q := Pol) pol
-  have hpin : ContDiff ℝ ∞ pin := by
-    exact insertSmooth
   let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
   let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' (Chart).source) ∩ active
   have openO : IsOpen O := ((openU.preimage (continuous_const.prodMk
     ((continuous_fst.comp continuous_snd).prodMk continuous_const))).inter ((Chart).open_source.preimage continuous_snd)).inter
       (nonpolar_chart_open (P := P) (f := f) z x R a basis idx hR)
   have center : q₀∈O := ⟨⟨atU,mem.1⟩,mem.2.1⟩
-  have sm : ContDiffOn ℝ ∞ S O := (spherePolynomialEquation_smooth (f := f) «D» raw z sf ds x s c b R a basis
-    idx.pivot hR fr U smooth read).comp hpin.contDiffOn (fun _ h => h.1.1)
+  have sm : ContDiffOn ℝ ∞ S O :=
+    (nonpolar_chart_smooth (M := M) (n := n) (f := f) «D» raw z sf ds x s c b R a basis pol idx
+      hR fr U smooth read).mono (fun _ h => h.1.1)
   have rootEq (q : Joint) (hq : q∈O) : S q=0 ↔ q∈InChart := by
     have eq := root_frame_iff (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr
       q.2.1 (chartLeft basis idx.pivot q.2.2) (pol q.1.2) (Rep q.1.1) (ker _ hq.1.1).2
@@ -348,22 +380,10 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
       (Rep q.1.1) (pol q.1.2) q.2.1 (chartLeft basis idx.pivot q.2.2) (chartLeft_ne basis idx.pivot q.2.2)
     exact ⟨fun zero => ⟨hq.1.2,hq.2,physical.mpr (eq.mp zero)⟩,fun h => eq.mpr (physical.mp h.2.2)⟩
-  let cost := (31*n+9)/10
-  let j : OldLine n := Sum.inl ⟨0,by omega⟩
-  have cap : cost≤Fintype.card (OldLine n)-1 := by
-    simp only [cost,OldLine,Fintype.card_sum,Fintype.card_fin]
-    omega
-  let row i := (Row fr i (yAt k.1)).toLinearMap
-  let left := chartLeft basis idx.pivot k.2
-  let r := integerEnergyValue z.oldRows (AngleLift k.1)
-  obtain ⟨κ',hk',floor⟩ := finite_spanning_floors (fun i => Row fr i (yAt k.1)) cost (fun t eq => spans t eq.ge)
-  have nonpolar (i) : a.val i-physicalAxis left (r i) (a.val i)≠0 := by
-    have h := mem.2.1 i
-    change Rep 0 i-physicalAxis left (r i) (Rep 0 i)≠0 at h
-    simpa only [energyHemisphere_zero R hR] using h
   have verticalOnto : Surjective (fderiv ℝ (fun v : Tg => S ((v,p),k)) 0) :=
-    energyProduct_nonpolar_read_onto R hR a row left (chartLeft_ne basis idx.pivot k.2) r
-      (angular_column_nonzero z.oldRows _) (Offset fr k.1 left (pol p)) j cost cap κ' hk' floor (fun i _ => nonpolar i)
+    nonpolar_chart_vertical_onto (M := M) (n := n) (f := f)
+      «D» raw z sf ds x s c b R a basis pol idx hn hR fr p k
+      (fun t ht => spans t ht.ge) mem.2.1
   exact ⟨fr,O,incidence_coordinates_of_vertical (E := Tg) (P := P) hn p k S O InChart
     openO center mem sm rootEq verticalOnto⟩
 
