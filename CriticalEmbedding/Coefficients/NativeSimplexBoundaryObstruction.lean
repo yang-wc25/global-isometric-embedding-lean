@@ -25,7 +25,7 @@ def rimFace {k : ℕ} (i : Fin (k+2)) : C(Dom (k+1),Rim (k+2)) :=
   ⟨fun p => ⟨faceMap i p,⟨i,faceMap_zero i p⟩⟩,(faceMap i).continuous.subtype_mk _⟩
 
 theorem rimFace_based {k : ℕ} (f : C(Rim (k+2),X)) (h : BasedRim f b) (i : Fin (k+2)) :
-    ∀ p, (∃ j,p.weights j=0) → (f.comp (rimFace i)) p=b := by
+    ∀ p : Dom (k+1), (∃ j : Fin (k+1),p.weights j=0) → (f.comp (rimFace i)) p=b := by
   rintro p ⟨j,hj⟩
   exact h _ i (i.succAbove j) (Fin.ne_succAbove _ _) (faceMap_zero _ _) ((faceMap_kept i p j).trans hj)
 
@@ -54,6 +54,7 @@ private theorem pull_lower {k : ℕ} (f : C(Rim (k+2),X)) (h : BasedRim f b) (i 
   apply congrArg f
   apply Subtype.ext
   have he := orderedCube_lower k (faceVector i 0 u) i (Fin.insertNth_apply_same _ _ _)
+  change orderedCube (k+1) (faceVector i 0 u) = faceMap i.castSucc (orderedCube k u)
   simpa only [faceVector,Fin.insertNth_apply_succAbove] using he
 
 private theorem pull_last {k : ℕ} (f : C(Rim (k+2),X)) (h : BasedRim f b) :
@@ -67,6 +68,7 @@ private theorem pull_last {k : ℕ} (f : C(Rim (k+2),X)) (h : BasedRim f b) :
   have hcube := orderedCube_last_upper k (faceVector (Fin.last k) 1 u) (Fin.insertNth_apply_same _ _ _)
   have hu (j : Fin k) : faceVector (Fin.last k) 1 u j.castSucc=u j := by
     simpa only [Fin.succAbove_last_apply] using Fin.insertNth_apply_succAbove (α := fun _ => Ivl) (Fin.last k) 1 u j
+  change orderedCube (k+1) (faceVector (Fin.last k) 1 u) = faceMap (Fin.last (k+1)) (orderedCube k u)
   simpa only [hu] using hcube
 
 private theorem pull_early {k : ℕ} [Nonempty (Fin k)] (f : C(Rim (k+2),X)) (h : BasedRim f b)
@@ -83,15 +85,15 @@ theorem rimProduct_eq_sphereProduct {k : ℕ} [Nontrivial (Fin k)] (f : C(Rim (k
   let hg := pull_based f h
   let v := fun i : Fin (k+2) => oriented i.val (sphereFaceClass f h i)
   have component (i : Fin (k+1)) : rimFactor g hg i=v i.castSucc * (if i=Fin.last k then v (Fin.last (k+1)) else 1) := by
-    change signFactor i.val (rimClass _ _ i _ _) (rimClass _ _ i _ _)=_
-    rw [factor_split,pull_lower]
+    change signFactor i.val _ _=_
+    rw [factor_split,pull_lower f h i]
     by_cases last : i=Fin.last k
     · subst i
-      rw [if_pos rfl,pull_last]
+      rw [if_pos rfl,pull_last f h]
       rfl
     · have below : i.val<k := by have eq : i.val≠k := fun h => last (Fin.ext h); have bd := i.isLt; omega
-      rw [if_neg last,pull_early _ _ _ below]
-      simp [oriented,v]
+      rw [if_neg last,pull_early f h i below]
+      simp only [oriented,inv_one,ite_self,mul_one] <;> rfl
   change (∏ j,rimFactor g hg j)=∏ i,v i
   simp_rw [component]
   rw [Finset.prod_mul_distrib,Fin.prod_univ_castSucc v]
@@ -105,6 +107,8 @@ on a boundary fiber every value is prescribed by the same original point. -/
 theorem descend_cube_filling {k : ℕ} (f : C(Rim (k+1),X))
     (fill : ExtendsRim (f.comp (cubeBoundaryToSimplex k))) : FillsSimplexRim f := by
   obtain ⟨F,trace⟩ := fill
+  letI : T2Space (Dom (k+1)) :=
+    (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (k+1))).t2Space
   have quot := Topology.IsQuotientMap.of_surjective_continuous (orderedCube_onto k) (orderedCube k).continuous
   have same (u v : Cubical k) (eq : orderedCube k u=orderedCube k v) : F u=F v := by
     by_cases ur : u∈Cube.boundary (Fin k)
@@ -144,6 +148,7 @@ theorem fillsSimplexRim_iff (n : ℕ) (f : C(Rim (n+4),X)) (h : BasedRim f b) :
     apply descend_cube_filling f
     exact fill_of_rimProduct_one n _ (pull_based f h) ((rimProduct_eq_sphereProduct f h).trans neutral)
 
+#print axioms rimFace_based
 #print axioms rimProduct_eq_sphereProduct
 #print axioms descend_cube_filling
 #print axioms fillsSimplexRim_iff
