@@ -50,15 +50,19 @@ theorem continuous_inCover : Continuous (inCover S i U e μ m eq) := by
 
 def toFull : Dom ≃ₜ Rng where
   toFun z := ⟨inCover S i U e μ m eq z,(e z.val.val.1).property,(eq _) ▸ z.property⟩
-  invFun w := by
+  invFun w :=
     let t : U := ⟨w.val.val.1,w.property.1⟩
     let q := e.symm t
     have read : m q=μ w.val.val.1 := (eq q).trans
       (congrArg (fun v : U => μ v.val) (e.apply_symm_apply t))
-    exact ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,read.symm ▸ w.property.2⟩
+    ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,read.symm ▸ w.property.2⟩
   left_inv z := Subtype.ext (Subtype.ext (Prod.ext (e.symm_apply_apply _) rfl))
-  right_inv w := Subtype.ext (Subtype.ext (Prod.ext
-    (congrArg Subtype.val (e.apply_symm_apply ⟨w.val.val.1,w.property.1⟩)) rfl))
+  right_inv w := by
+    apply Subtype.ext
+    apply Subtype.ext
+    apply Prod.ext
+    · exact congrArg Subtype.val (e.apply_symm_apply ⟨w.val.val.1,w.property.1⟩)
+    · rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact continuous_inCover S i U e μ m eq
@@ -93,11 +97,18 @@ variable {Z W : Type} [TopologicalSpace Z] [TopologicalSpace W] (A₀ : Set Z) (
 actual parameter homeomorphism on a rectangle. -/
 def badCoordinates : {z : U₀ // z.val∉A₀} ≃ₜ {w : (B₀ᶜ : Set W) // w.val∈V₀} where
   toFun z := ⟨⟨(b z.val).val,fun good => z.property ((«matches» z.val).mpr good)⟩,(b z.val).property⟩
-  invFun w := by
+  invFun w :=
     let v : V₀ := ⟨w.val.val,w.property⟩
-    exact ⟨b.symm v,fun h => w.val.property ((b.apply_symm_apply v) ▸ («matches» _).mp h)⟩
+    ⟨b.symm v,fun h => w.val.property (by
+      change v.val ∈ B₀
+      have hv := («matches» (b.symm v)).mp h
+      rw [b.apply_symm_apply] at hv
+      exact hv)⟩
   left_inv z := Subtype.ext (b.symm_apply_apply z.val)
-  right_inv w := Subtype.ext (Subtype.ext (congrArg Subtype.val (b.apply_symm_apply ⟨w.val.val,w.property⟩)))
+  right_inv w := by
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg Subtype.val (b.apply_symm_apply ⟨w.val.val,w.property⟩)
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
@@ -141,7 +152,12 @@ theorem into (w : Rng) : Φ w.val∈markedSet S i V ν := by
   let v : U := ⟨w.val.val.1,w.property.1⟩
   have back : (e (e.symm v)).val=w.val.val.1 := congrArg Subtype.val (e.apply_symm_apply v)
   have val : j w.val.val.1=(l (h (e.symm v))).val := (congrArg j back).symm.trans (overPatch _)
-  exact ⟨val.symm ▸ (l (h (e.symm v))).property,(overMark _) ▸ w.property.2⟩
+  change j w.val.val.1 ∈ V ∧ ν (j w.val.val.1) ∈ S.domain i
+  constructor
+  · rw [val]
+    exact (l (h (e.symm v))).property
+  · rw [← overMark]
+    exact w.property.2
 
 def onRestriction : C(Rng,markedSet S i V ν) :=
   ⟨fun w => ⟨Φ w.val,into S i U e μ V l ν j overMark h overPatch w⟩,
