@@ -53,7 +53,7 @@ theorem same_normal_coordinates (y : Y) (i : κ) : (libraryFrame T B inv z q).re
 theorem adapted_transition : basisSign (libraryFrame T B inv z q) (visible T B inv z q)=1 := by
   let a := libraryFrame T B inv z q
   let b := visible T B inv z q
-  let C : Matrix ι κ ℝ := fun i j => a.repr (b (Sum.inr j)) (Sum.inl i)
+  let C : Matrix ι κ ℝ := Matrix.of fun i j => a.repr (b (Sum.inr j)) (Sum.inl i)
   have eq : a.toMatrix b=Matrix.fromBlocks 1 C 0 1 := by
     ext i j
     rcases i with i|i <;> rcases j with j|j
@@ -80,7 +80,10 @@ theorem read_visible (f : RelativeLattice ι κ Z Y) :
   rw [quotientCoefficientEquiv_apply]
   change f.val (z,libraryFrame T B inv z q)=f.val (z,visible T B inv z q)
   have transition := f.property (z,libraryFrame T B inv z q) (z,visible T B inv z q)
-  simpa only [relativeSign,basisSign_self,adapted_transition,one_mul] using transition.symm
+  have unit : relativeSign (z,libraryFrame T B inv z q) (z,visible T B inv z q) = 1 := by
+    simp only [relativeSign,basisSign_self,adapted_transition,one_mul]
+  rw [unit,one_mul] at transition
+  exact transition.symm
 
 /-- On a parameter family only the marked columns move in the actual
 equation coordinates. The normal columns are constant. -/
