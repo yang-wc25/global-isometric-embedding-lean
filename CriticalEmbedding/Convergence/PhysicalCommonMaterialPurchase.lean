@@ -3231,6 +3231,7 @@ theorem MixedStageInput.purchased_grid_metric_source_price
     rfl
 
 section PurchasedGridMetric
+set_option Elab.async false
 
 variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
   (r m : ℕ) (o : «ι» → X) (b : Pos) (box : Finset (Fin n → ℤ))
@@ -3266,12 +3267,16 @@ theorem CommonGridMaterialData.purchased_row_grid_metric_source_price
     «D».VaryingProjectedSourcePrice
       (fun x ↦ menu.1.metric «D».source (site.center «D».source+(site.scale:ℝ) • x)) Lᵣ
       ((bookᵣ).1 i) ((paramᵣ).β+(paramᵣ).η) i N (fees i) := by
-  obtain ⟨_,_,original,receipt,_,samples,_⟩ := purchased
-  have subset := (samples.trans receipt.samples).le
-  rw [← located] at subset
-  exact MixedStageInput.purchased_grid_metric_source_price j β u Lᵣ menu buffered N ((bookᵣ).1 i)
+  intro word fees
+  rcases purchased with ⟨member,seen,original,receipt,row_eq,samples,metric_eq⟩
+  have inCell : (stage.words a).samples ⊆ physicalGridSourceBody (Lᵣ).atlas (Lᵣ).center (Lᵣ).scale
+      o b (stage.words a).source (stage.cut a).val.2 := by
+    rw [located]
+    exact (samples.trans receipt.samples).le
+  exact MixedStageInput.purchased_grid_metric_source_price (κ := κ) (ι₀ := «ι») (q := q)
+    (Cut := cutsᵣ) j β u Lᵣ menu buffered N ((bookᵣ).1 i)
     (prepaidGridBase r atlasᵣ countᵣ i) ((paramᵣ).β+(paramᵣ).η) (quarticFeedbackBase m depthᵣ i)
-    depthᵣ U V Z i cover stage reserve a _ _ (stage.cut a).val.2 subset
+    depthᵣ U V Z i cover stage reserve a o b (stage.cut a).val.2 inCell
 
 
 
@@ -3723,6 +3728,7 @@ theorem PhysicalIterationStandard.exists_common_material_quartic_with_restored_j
 end ReservedMaterialQuartic
 
 section PrepaidPhysicalRun
+set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 
@@ -4107,6 +4113,19 @@ local notation "analyticCapₜ" => (fun (A : BufferedScalarAtlas «ι» n M) (wi
   commonMaterialGridCap (κ := κ) (q := q) j β u (fun i ↦ (terminalBooksₜ T i).1)
     (fun i ↦ (terminalBooksₜ T i).2) T.bills A win r (topOrderₜ r T))
 
+/-- Unpack all seven price schedules before elaborating the dependent block
+conclusion. The caller still supplies each schedule separately. -/
+private abbrev withTerminalBlockPrices (A : BufferedScalarAtlas «ι» n M)
+    (P : ∀ w : MixedPriceGeometry A, (∀ a, tsupport (A.part a) ⊆ w.window a) →
+      (ℕ → TerminalMaterialBlockPrices) → Prop) : Prop :=
+  ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
+    (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
+    (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
+    (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
+    let plan : ℕ → TerminalMaterialBlockPrices :=
+      fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+    P windows carry plan
+
 private abbrev purchasedBlockShape (A : BufferedScalarAtlas «ι» n M) (B : ℕ → TransferBlock)
     (plan : ℕ → TerminalMaterialBlockPrices) : Prop :=
   ∀ r : ℕ, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
@@ -4126,12 +4145,7 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -4203,6 +4217,7 @@ theorem exists_short_seed_terminal_material_run_of_smooth_prefix (hn : 7 ≤ n)
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,?_,hu,hf,hρ,hρ1,?_⟩
   · rw [read]
     exact margins
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,observations,produce⟩ := exists_reserved_prepaid_grid_packets_and_steps (κ := κ) (q := q)
     j β u A windows demand (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
@@ -4261,12 +4276,7 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -4333,6 +4343,7 @@ theorem exists_short_seed_chart_priced_terminal_material_run_with_metric (hn : 7
   obtain ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_terminal_material_run_of_smooth_prefix (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
@@ -4364,12 +4375,7 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -4436,6 +4442,7 @@ theorem exists_short_seed_chart_priced_terminal_run_with_fourth_source (hn : 7 �
   obtain ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_chart_priced_terminal_material_run_with_metric (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
@@ -4479,12 +4486,7 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -4555,6 +4557,7 @@ theorem exists_short_seed_fixed_height_terminal_run_with_fourth_source (hn : 7 �
     exists_original_installation_guarded_quartic_run_with_metric A hA g auxiliary project (project ∘ seed)
       (smoothHeight.of_le (by simp)) heightInjective heightRank
   refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,observations,produce⟩ := exists_reserved_prepaid_grid_packets_and_steps (κ := κ) (q := q)
     j β u A windows demand (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
@@ -4635,12 +4638,7 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -4716,6 +4714,7 @@ theorem exists_short_seed_terminal_material_run_with_initial_jet_bounds (hn : 7 
     exists_original_installation_guarded_quartic_run_with_metric A hA g auxiliary project (project ∘ seed)
       (heightSmooth.of_le (by simp)) heightInjective heightRank
   refine ⟨refUpper,refFloor,hUpper,hFloor,seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,observations,produce⟩ := exists_reserved_prepaid_grid_packets_and_steps (κ := κ) (q := q)
     j β u A windows demand (fun r i ↦ (inputRatesₜ (plan r) i).buffered)
@@ -5064,12 +5063,7 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -5126,6 +5120,7 @@ theorem exists_short_seed_small_residual_terminal_run_of_material_factory (hn : 
   obtain ⟨_,_,_,_,seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_terminal_material_run_with_initial_jet_bounds (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
@@ -5152,12 +5147,7 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
       (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
     ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
       ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
-      ∀ (windows : MixedPriceGeometry A) (carry : ∀ a, tsupport (A.part a) ⊆ windows.window a)
-        (demand : ℕ → ℕ) (baseRows : ℕ → Fin 3 → MixedInverseRates)
-        (baseKernel : ℕ → Fin 3 → MaterialGridKernelCosts) (row : ℕ → Fin 3 → ℝ≥0)
-        (bills : ℕ → NativeGridSeedCosts) (primaryMove primaryError : ℕ → ℝ),
-        let plan : ℕ → TerminalMaterialBlockPrices :=
-          fun r ↦ ⟨demand r,baseRows r,baseKernel r,row r,bills r,primaryMove r,primaryError r⟩
+      withTerminalBlockPrices A fun windows carry plan ↦
         let params := fun r : ℕ ↦ parametersₜ A windows r (plan r)
         let analytic := fun r : ℕ ↦ analyticCapₜ A windows r (plan r)
         let ha : ∀ r, 0 < analytic r := fun r ↦ (commonMaterialGridCap_spec (κ := κ) (q := q) j β u
@@ -5212,6 +5202,7 @@ theorem exists_short_seed_small_residual_terminal_run_with_fourth_source (hn : 7
   obtain ⟨seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
     exists_short_seed_small_residual_terminal_run_of_material_factory (κ := κ) (q := q) j β u hn A hA g auxiliary
   refine ⟨seed,smoothSeed,embedded,seedRank,short,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  unfold withTerminalBlockPrices
   intro windows carry demand baseRows baseKernel row bills primaryMove primaryError plan params analytic ha
   obtain ⟨B,shape,installed⟩ := run windows carry demand baseRows baseKernel row bills primaryMove primaryError
   refine ⟨B,shape,?_⟩
