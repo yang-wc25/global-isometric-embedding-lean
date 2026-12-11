@@ -8,6 +8,7 @@ filling with both components. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function NestedCarrierResolution NestedNormalFlags
 open SignedNormalChainComparison NormalProductHomology SignedSubspaceChains
@@ -34,17 +35,17 @@ private theorem cyclic_slot {n r k : ℕ} (deg : r+k=n+1) (p : Signed τ N r k) 
     · exact (dS n _).property r j (by omega)
 
 variable (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
-  (entry : ∀ i,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
+  (entry : ∀ i : I,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
   (edge : ∀ (i j : I) (ij : i≤j),Comparison (upperEdge τ G N entry ij) (lowerEdge τ G N entry ij))
-  (off : ∀ i k,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
+  (off : ∀ i : I, ∀ k : ℕ,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
 local notation "E" => NestedFlagTransport.elected τ G N sq fr entry edge off
 local notation "F" => cutValue τ G N E
 local notation "L" => leading τ G N E
-local notation "Pair" n => CyclePair τ G N E n
+local notation:max "Pair" n:arg => CyclePair τ G N E n
 local notation "rem" => CyclePair.remove τ G N E
 local notation "band" => PairBelow τ G N E
-variable (iso : ∀ i k,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
-variable (law : ChainLaw τ G N E)
+variable (iso : ∀ i : I, ∀ k : ℕ,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
+variable (law : ChainLaw τ G N (NestedFlagTransport.elected τ G N sq fr entry edge off))
 
 include iso in
 theorem clear_target_column {n r : ℕ} (x : Pair n) (src : BelowRow r x.source.val)
@@ -74,7 +75,7 @@ theorem clear_target_column {n r : ℕ} (x : Pair n) (src : BelowRow r x.source.
     by_cases eq : j=c+k
     · subst j
       change q-(F (n+1) a).val.val r (c+k)-(dT (n+1) b).val.val r (c+k)=0
-      rw [cutValue_top τ G N E deg a ha,signedSlot_at,normalD_read τ G N b hb,normalSlot_at,map_smul,
+      rw [cutValue_top τ G N E deg a ha,signedSlot_at,normalD_read τ G N b hb,normalSlot_at,map_zsmul,
         double_sign,hw,sub_self]
     · exact (rem law x a b).target.val.property r j (by omega)
   · let y := rem law x 0 0
