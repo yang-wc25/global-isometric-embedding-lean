@@ -1,0 +1,104 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1797011429367",
+  "timestamp_utc": "2026-12-11T17:51:10Z",
+  "commit_sha": "2b29f392101fec3d0932060268dbd4b566615338",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeSelectedMeanCoefficients"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.mean_moment_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_sign_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_inverse_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_positive_weight_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_gram_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_gram_inverse_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_gram_coefficient_isometric_reindex",
+    "CriticalEmbedding.Endpoint.mean_gram_smoothOn",
+    "CriticalEmbedding.Endpoint.mean_gram_inverse_smoothOn",
+    "CriticalEmbedding.Endpoint.nativeMeanOffset",
+    "CriticalEmbedding.Endpoint.nativeMeanResponse",
+    "CriticalEmbedding.Endpoint.nativeMeanResponse_apply",
+    "CriticalEmbedding.Endpoint.nativeMeanOffset_smoothOn",
+    "CriticalEmbedding.Endpoint.nativeMeanResponse_smoothOn",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.namedMeanMenu",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.offset",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.response",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.offset_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.response_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.weight_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.coefficient_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.selected_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedOffset",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedResponse",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedOffset_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedResponse_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedOffset_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedResponse_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected_smooth",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.unitIntensity",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unit",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unit_raw",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unit_density",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.selectedOffsetCoefficients",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.selectedResponseCoefficients",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.selectedCoefficients",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.selectedCoefficients_same_mark",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_unit"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeSelectedMeanCoefficients.lean": {
+      "bytes": 23296,
+      "git_blob_sha": "ace898ca85fdde6012bee2729a3413e29d819bba"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeSelectedMeanCoefficients",
+      "exit_code": 0,
+      "duration_sec": 23.18,
+      "output_bytes": 2386066
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.75,
+      "output_bytes": 58589
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 51.7
+}
