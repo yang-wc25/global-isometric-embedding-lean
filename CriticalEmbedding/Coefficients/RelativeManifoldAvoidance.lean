@@ -89,7 +89,10 @@ theorem supported_chart_avoidance {b : ℕ} (K : Set X) (S : Set Y) (closed : Is
   have inG : MapsTo f pin (e.target \ bad) := by
     intro z hz
     refine ⟨e.map_source (hin z),fun h => clean (incl z) hz ?_⟩
-    simpa only [f,e.left_inv (hin z)] using h.2
+    have src : g (incl z) ∈ e.source := hin z
+    have hit : e.symm (e (g (incl z))) ∈ S := h.2
+    rw [e.left_inv src] at hit
+    exact hit
   obtain ⟨r,hr,allow⟩ := graph_chart_tube e incl (g.comp incl) hin T op (fun x => valid (incl x))
   obtain ⟨H,hnear,cH,_,nearB,start,held,stay,done⟩ := cover.relative_compact_test e.open_target
     (chart_good_open e S closed) L hL (source.mono sub (Subset.rfl) (fun _ h => h))
@@ -236,7 +239,7 @@ theorem relative_manifold_avoidance {b : ℕ} (K : Set X) (compact : IsCompact K
   let χ (j : menu) (x : X) : unitInterval := ⟨w j x,(cLib _ (hw j)).2.1 (mem_range_self _)⟩
   have cχ (j : menu) : Continuous (χ j) := (cLib _ (hw j)).1.continuous.subtype_mk _
   have onCore (j : menu) (x : X) (hx : x∈core j.val) : χ j x=1 :=
-    Subtype.ext (interior_subset (plateau j hx))
+    Subtype.ext (show w j x = 1 from interior_subset (s := {y : X | w j y = 1}) (plateau j hx))
   have subSupp (j : menu) : tsupport (χ j)⊆mid j.val := by
     have eq : Function.support (χ j)=Function.support (w j) := by
       ext x
