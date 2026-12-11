@@ -108,7 +108,9 @@ def badCoordinates : {z : U₀ // z.val∉A₀} ≃ₜ {w : (B₀ᶜ : Set W) //
   right_inv w := by
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg Subtype.val (b.apply_symm_apply ⟨w.val.val,w.property⟩)
+    let v : V₀ := ⟨w.val.val,w.property⟩
+    change (b (b.symm v)).val = v.val
+    rw [b.apply_symm_apply]
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
