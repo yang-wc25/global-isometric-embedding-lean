@@ -5042,6 +5042,75 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_carrier_ground
 
 #print axioms CriticalEmbedding.Endpoint.registered_carrier_ground
 
+/-- The centered material menu inherits the original frequency, damping,
+weight and the two quadratures from its finite receiver table. -/
+theorem _root_.CriticalEmbedding.Endpoint.registered_angular_transport_at_zero
+    {P S τ κ Θ : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] [Fintype κ]
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    («D» : NormalMeanChart S q F e σ) (basis : Module.Basis τ ℝ S)
+    (μ : ℝ) (G : X → Y) (frame : X → CriticalEmbedding.E q →L[ℝ] Y)
+    (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q)
+    (H : P × X → Matrix (Fin n) (Fin n) ℂ) (ξ : P × X → StrongDual ℝ X)
+    (Q : P × X → ℕ → (Fin n → MvPolynomial (Fin n) ℂ) → κ → MvPolynomial (Fin n) ℂ)
+    (R : P × X → Matrix (Fin n) κ ℂ) (L : P × X → Matrix (Fin 2) κ ℂ)
+    (right : P × X → Fin 2 → StrongDual ℝ X) (U : P × X → Matrix (Fin n) (Fin 2) ℂ)
+    (b weight : P × X → ℝ) (order taylor : ℕ) {K Ω : Set (P × X)}
+    (T : NativeMaterialBuffer K Ω) (op : IsOpen Ω) (sb : ContDiffOn ℝ ∞ b Ω)
+    (bp : ∀ p ∈ Ω, 0 < b p) (key : Θ → P) (θ : Θ) (x : X)
+    (hx : x ∈ «D».domain) (hp : (key θ,x) ∈ T.body)
+    (row : «D».row x = physicalMaterialShapeRow «D».stress μ G frame strength x)
+    (same : «D».frame x = (frame x).comp (strength x))
+    (null : ∀ t, right (key θ,x) t ∈ (normedMixedStressPencil «D».stress («D».row x) (ξ (key θ,x))).ker) :
+    let p := (key θ,x)
+    let B := fun v ↦ nativeRightColumn (right v)
+    let fs := materialCoefficients Q R L B 1 U (fun t ↦ (b t:ℂ)) order
+    let J := Fin fs.length × Fin 3
+    let cap := n*(3*order+1)
+    let table := fun (u : J) i ↦ markedReceiverRow basis «D».stress μ G frame strength H ξ (fs.get u.1) (3*order) i u.2
+    let grade := fun u : J ↦ positiveGrade fs u.1
+    let shift := fun u : J ↦ u.2.val
+    ∀ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot J n cap taylor))) (ℝ × (P × X)) n,
+      A.mark = globalNativeTaylorMark taylor cap T table Prod.snd grade b weight ξ H →
+      A.coordinate = frozenCoordinate →
+      A.grade = nativeSlotGrade (n:=n) cap taylor shift →
+      A.powers = nativeSlotPowers (J:=J) cap taylor →
+      ∀ plateau : ∀ y : X, ‖y‖ < 1 → A.cutoff y = 1,
+      let menu := angularCenteredNativeMenu key T b A op sb bp plateau
+      let m := menu.mark θ (0,x)
+      let read := m.polynomial menu.coordinate menu.grade menu.multi
+      m.frequency = ξ p ∧ m.damping = materialHessianPart H Complex.imCLM p ∧ m.weight = weight p ∧
+      ∀ y : X, ∀ a : Fin (criticalDim n),
+        (read m.realCoeff y a:ℂ) + Complex.I*(read m.imagCoeff y a:ℂ) =
+          ((-«D».groundVector x m.frequency (right p 1)) a:ℂ) +
+            Complex.I*(«D».groundVector x m.frequency (right p 0) a:ℂ) := by
+  intro p B fs J cap table grade shift A mark coords grades powers plateau menu m read
+  let raw := globalNativeTaylorMark taylor cap T table Prod.snd grade b weight ξ H (0,p)
+  have eq : m = raw := by
+    change angularNativeMark T b A (key θ,(0,x)) = _
+    unfold angularNativeMark
+    rw [physicalMaterialKey_read T b (key θ) x 0 hp,zero_div,mark]
+    simp only [raw,p,globalNativeTaylorMark,zero_mul]
+  have lift {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P × X → V) :
+      T.extend f p = f p := (T.extend_germ f hp).self_of_nhds
+  have frequency : m.frequency = ξ p := by rw [eq]; exact lift ξ
+  have damp : m.damping = materialHessianPart H Complex.imCLM p := by
+    rw [eq]
+    exact lift (materialHessianPart H Complex.imCLM)
+  have mass : m.weight = weight p := by rw [eq]; exact lift weight
+  refine ⟨frequency,damp,mass,?_⟩
+  intro y a
+  have leading := native_material_carrier_at_zero basis «D».stress μ G frame strength H ξ Q R L B U
+    b weight order taylor T Prod.snd p hp y a
+  have original := Endpoint.registered_carrier_ground «D» basis μ G frame strength x hx row same
+    (ξ p) (right p) null a
+  change (m.polynomial A.coordinate A.grade A.powers m.realCoeff y a:ℂ) +
+    Complex.I*(m.polynomial A.coordinate A.grade A.powers m.imagCoeff y a:ℂ) = _
+  rw [frequency,eq,coords,grades,powers]
+  exact leading.trans original
+
+#print axioms CriticalEmbedding.Endpoint.registered_angular_transport_at_zero
+
 variable {«ι» P I S : Type*} [Fintype «ι»] [Fintype I]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
