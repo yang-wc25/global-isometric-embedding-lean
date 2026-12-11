@@ -195,7 +195,8 @@ theorem forget_splitSigned (A : NestedNormalFlags.Array τ G N a k m) (q : Signe
       (RelativeCarrierResolution.relativeInsert G R (tailFlag a 0 v) m
         (A (front a 0 v) (projection (sideDeck τ N v) k z)))=_
     rw [RelativeCarrierResolution.forget_relativeInsert]
-    rfl
+    exact congrArg (fun x ↦ ((fullIso G).hom.f m).hom x)
+      (NestedThomEvaluation.raw_attach τ G N A v z).symm
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact DFunLike.congr_fun eq z
 
