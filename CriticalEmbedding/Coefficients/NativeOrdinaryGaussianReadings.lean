@@ -318,12 +318,12 @@ opening, in the original tangent and normal bases at the fixed material
 mark. The basis may be chosen independently on every other fiber. -/
 theorem smooth_ordinary_gaussian_tables {A Y T : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup T] [NormedSpace ℝ T]
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (X : ι → A →L[ℝ] Y →L[ℝ] ℝ) (V : ι → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ)
+    {«ι» : Type*} [Fintype «ι»] [DecidableEq «ι»]
+    (X : «ι» → A →L[ℝ] Y →L[ℝ] ℝ) (V : «ι» → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ)
     {at₀ : T} (u : T → A) (v : T → Fin 2 → A) (l : T → Fin 2 → Y) (smoothU : ContDiffAt ℝ ∞ u at₀)
     (smoothV : ∀ i,ContDiffAt ℝ ∞ (fun t => v t i) at₀) (smoothL : ∀ i,ContDiffAt ℝ ∞ (fun t => l t i) at₀) :
-    (∀ ν,ContDiffAt ℝ ∞ (fun t => (fun i j => X i (v t ν) (l t j) : Matrix ι (Fin 2) ℝ)) at₀) ∧
-      ∀ ν,ContDiffAt ℝ ∞ (fun t => (fun i j => V i (u t) (v t ν) (l t j) : Matrix ι (Fin 2) ℝ)) at₀ := by
+    (∀ ν,ContDiffAt ℝ ∞ (fun t => (fun i j => X i (v t ν) (l t j) : Matrix «ι» (Fin 2) ℝ)) at₀) ∧
+      ∀ ν,ContDiffAt ℝ ∞ (fun t => (fun i j => V i (u t) (v t ν) (l t j) : Matrix «ι» (Fin 2) ℝ)) at₀ := by
   constructor
   · intro ν
     exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun j =>
