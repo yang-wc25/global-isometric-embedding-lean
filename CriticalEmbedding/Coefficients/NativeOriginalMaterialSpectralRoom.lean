@@ -102,7 +102,7 @@ section Patch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -114,11 +114,11 @@ local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 
 local notation "ChartParam" => (Parameter × ChartSpace)
-local notation "MarkCmp" c:arg hc:arg im:arg => AtCompression c.1 c.2 hc im
-local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b c.1 c.2 hc im
+local notation "MarkCmp" c:arg hc:arg im:arg => AtCompression (c).1 (c).2 hc im
+local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b (c).1 (c).2 hc im
 local notation "MarkCot" c:arg hc:arg =>
-  P.cotangentReindex (MarkAt c.1 c.2) (P.within_support (materialRawDecode c.1,c.2) hc)
-local notation "MarkForms" c:arg => Forms b P (MarkAt c.1 c.2)
+  P.cotangentReindex (MarkAt (c).1 (c).2) (P.within_support (materialRawDecode (c).1,(c).2) hc)
+local notation "MarkForms" c:arg => Forms b P (MarkAt (c).1 (c).2)
 local notation "MarkRiesz" c:arg h:arg im:arg => originalOpeningRiesz (MarkForms c) (MarkCmp c h im)
 local notation "LeftSpace" c:arg h:arg im:arg => CubicKernelCoordinates (Module.Dual ℝ (MarkCmp c h im).ker)
 
@@ -442,11 +442,11 @@ open CriticalEmbedding.ThirdBatch06
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 attribute [local instance] formAddGroup
 
-local notation "sitePoint" P p a => (a,((P).rawRead (p,a)).2)
-local notation "siteForms" P p a => materialCubicHeld ((P).cubicOperator b (sitePoint P p a))
-local notation "siteCmp" P p a ha imm => (P).cubicCompression b p (sitePoint P p a)
+local notation "sitePoint" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation "siteForms" P:arg p:arg a:arg => materialCubicHeld ((P).cubicOperator b (sitePoint P p a))
+local notation "siteCmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (sitePoint P p a)
   ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "markedSpace" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "markedSpace" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
 
 /-- Read the closed spectral bracket at the elected physical stress. The program is
@@ -505,8 +505,8 @@ end UnitMarkTime
 section CoordinateChanges
 
 local notation "SF₁" => SymmetricSquare Model
-local notation "TrS" c => trivializationAt SF₁ (fun x : M => Old x) c
-local notation "TrV" c => trivializationAt Model (TangentSpace IM) c
+local notation "TrS" c:arg => trivializationAt SF₁ (fun x : M => Old x) c
+local notation "TrV" c:arg => trivializationAt Model (TangentSpace IM) c
 local notation "Anchored" c:arg x:arg => x∈(extChartAt IM c).source
 
 private theorem spectral_stress_base {c x : M} (hx : Anchored c x) : x∈(TrS c).baseSet := by
@@ -559,14 +559,14 @@ end CoordinateChanges
 section BufferedCore
 
 open CriticalEmbedding.ThirdBatch06
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a)
+local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a)
   ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 attribute [local instance] formAddGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
@@ -877,17 +877,17 @@ attribute [local instance] formAddGroup
 
 variable (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
-local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -926,13 +926,13 @@ variable {b «D» raw z m ρ sf θ d ds ε δ C code g}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {q p : Parameter} {order : ℕ}
   {r κ price bound sign : ℝ}
 
-local notation "OldAtlas" sg => FiniteGaussianReaderRooms b «D» raw z m ρ sf θ d ds ε δ C code g
+local notation "OldAtlas" sg:arg => FiniteGaussianReaderRooms b «D» raw z m ρ sf θ d ds ε δ C code g
   ord radius B imm q p sg order r κ price bound
-local notation "OldRoom" sg O low high cap => PaidGaussianReaderRoom b «D» raw z m ρ sf θ d ds ε δ C code g
+local notation "OldRoom" sg:arg O:arg low:arg high:arg cap:arg => PaidGaussianReaderRoom b «D» raw z m ρ sf θ d ds ε δ C code g
   ord radius B imm q sg order O low high cap
-local notation "ChartRoom" sg O low high cap geom => PaidGaussianChartRoom b «D» raw z m ρ sf θ d ds ε δ C code g
+local notation "ChartRoom" sg:arg O:arg low:arg high:arg cap:arg geom:arg => PaidGaussianChartRoom b «D» raw z m ρ sf θ d ds ε δ C code g
   tensor center core₀ inChart ord radius B imm q sg order O low high cap geom
-local notation "ChartMenus" sg geom => FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g
+local notation "ChartMenus" sg:arg geom:arg => FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g
   tensor center core₀ inChart ord radius B imm q p sg order r κ price bound geom
 
 theorem PaidGaussianReaderRoom.with_chart_geometry
@@ -1008,7 +1008,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -1019,16 +1019,16 @@ local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotati
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
 local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
   ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
-local notation "Units" B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
-local notation "Reads" spray q => OriginalGaussianReads («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+local notation "Reads" spray:arg q:arg => OriginalGaussianReads («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
   (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (χ := χ)
   (weight := weight) (weak := weak) (fields := fields) spray q
 
 
-local notation "Stable" B imm q sign y => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Stable" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
-local notation "Signed" B imm q sign y => SignedGaussianDirection (b := b) (imm := imm) (radius := radius₁)
+local notation "Signed" B:arg imm:arg q:arg sign:arg y:arg => SignedGaussianDirection (b := b) (imm := imm) (radius := radius₁)
   (B := B) (q := q) (sign := sign) (ord := orderₚ) y
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -1104,7 +1104,7 @@ attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype formAddGro
 
 variable (seed : UnitReferenceSeed (E := Model) f)
 local notation "Rest" => Fin ((2*n-1)-n)
-local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "angles₀" s:arg x:arg => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (strength : ℝ) (weight : Fin 4 → M → ℝ)
   (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
@@ -1140,7 +1140,7 @@ variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 local notation "MovingMark" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f:=f) (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) materialRad baseField
-local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "fullAt" j:arg b:arg c:arg pt:arg s:arg y:arg hy:arg P:arg A:arg L:arg => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1148,7 +1148,7 @@ local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«
       (names:=names) (S:=S) (basis:=basis)
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c pt s y hy P A L
-local notation "paidAt" j b c pt s y hy e k => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "paidAt" j:arg b:arg c:arg pt:arg s:arg y:arg hy:arg e:arg k:arg => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1166,13 +1166,13 @@ local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ t
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols pulseState₀ (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
-local notation "fullFrame" inv point => recipeTerminalFrame names data₁ fraction inv point
+local notation "fullFrame" inv:arg point:arg => recipeTerminalFrame names data₁ fraction inv point
   (fun y => carried (inv (point y))) pulseVector
 
 local notation "time₁" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse₁ x))
 local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray (materialRawDecode parameter) time₁
-local notation "chartFourier" π => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
+local notation "chartFourier" π:arg => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
   ord₄ materialRad baseField spray (materialRawDecode parameter) time₁ π
 local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   Radii ord pulseRatio terminalRatio strength
@@ -1191,7 +1191,7 @@ def reachedMaterialModel (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M)
   terminalTensorStressRead j
     (F.model strength point y+readTensor (F.reader strength y) (packetAcceleration packet center s y))
 
-local notation "ActualJet" j c center s y => (fderiv ℝ (reachedMaterialModel («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "ActualJet" j:arg c:arg center:arg s:arg y:arg => (fderiv ℝ (reachedMaterialModel («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
     (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
     (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1310,8 +1310,8 @@ variable {μ : ChartSpace → UnitMark}
   {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄ materialRad baseField μ}
   {old : Par} {a₀ : ChartSpace} {ha₀ : (old,a₀)∈P.rawSource}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
-local notation "atMark" p a => (a,(P.rawRead (p,a)).2)
-local notation "atCmp" p a h => P.cubicCompression b p (atMark p a)
+local notation "atMark" p:arg a:arg => (a,(P.rawRead (p,a)).2)
+local notation "atCmp" p:arg a:arg h:arg => P.cubicCompression b p (atMark p a)
   (P.within_support (materialRawDecode p,a) h) imm
 local notation "cmp₀" => atCmp old a₀ ha₀
 local notation "forms₀" => materialCubicHeld (P.cubicOperator b (atMark old a₀))
@@ -1892,10 +1892,10 @@ theorem nominalPacket_frozen_output_jets (order : ℕ)
       _ ≤ cap*((p*factor*‖u‖)*‖Q‖) := measure (Pval u Q) vPQ
       _ = cost*‖u‖*‖Q‖ := by dsimp only [cost,factor]; ring
 
-local notation "pulseMark" x t => weightPulseMark (fun i => weight i (x)) (fun i => bounded i (x)) (t)
-local notation "time₀" t => (fun x : M => freePacketTime weight bounded (x,t))
+local notation "pulseMark" x:arg t:arg => weightPulseMark (fun i => weight i (x)) (fun i => bounded i (x)) (t)
+local notation "time₀" t:arg => (fun x : M => freePacketTime weight bounded (x,t))
 local notation "decode₀" => materialRawDecode (n:=n) parameter
-local notation "cols₀" t x => (fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "cols₀" t:arg x:arg => (fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray decode₀ (time₀ t) l x)
 local notation "held₀" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
 local notation "res₀" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε δ C code ord₄ materialRad baseField spray decode₀
@@ -1989,7 +1989,7 @@ variable {μ : ChartSpace → UnitMark}
   {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄ materialRad baseField μ}
   {old : Par} {a₀ : ChartSpace} {ha₀ : (old,a₀)∈P.rawSource}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
-local notation "site₀" p u => (u,(P.rawRead (p,u)).2)
+local notation "site₀" p:arg u:arg => (u,(P.rawRead (p,u)).2)
 local notation "cmp₀" => P.cubicCompression b old (site₀ old a₀)
   (P.within_support (materialRawDecode old,a₀) ha₀) imm
 variable {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
@@ -1997,7 +1997,7 @@ variable {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
   {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (site₀ old a₀))) cmp₀ onto₀ stress₀ sign
     plane (Submodule.span ℝ (range (P.cubicBeta (site₀ old a₀)))) (originalMaterialPivot pivot)
     (P.cubicBeta (site₀ old a₀)) (P.cubicMask (site₀ old a₀)) n}
-local notation "w₀" a ξ => ((parameter,a),ξ)
+local notation "w₀" a:arg ξ:arg => ((parameter,a),ξ)
 local notation "width₄" => (materialPulseInterval 4).2.1
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
@@ -2199,7 +2199,7 @@ section NominalUnitShell
 
 local notation "TS₀" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x)
 local notation "Tr₀" => trivializationAt (SymmetricSquare Model) (fun x : M => Old x) c
-local notation "Unit₀" g => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+local notation "Unit₀" g:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
   (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) g materialRad baseField
 
 /-- The chart coordinate of the actual tensor in the stress total space.
@@ -2270,7 +2270,7 @@ def nominalUnitChartCore
       (fun i => (a i:Real.Angle))=y.val.2.2.1 ∧ pulseMark y.val.2.1.proj t=y.val.2.2.2 ∧
       ((chart₀ y.val.2.1.proj,a,t),nominalStressCoordinate b c j y.val.2.1)=z₁}
 
-local notation "chartShell" g core => nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "chartShell" g:arg core:arg => nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
 /-- The charted shell is the continuous image of the closed incidence
@@ -6566,16 +6566,16 @@ variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
     (spr₁:NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄
       (fun _ _=>1) B₁) (q₁:Parameter)
 
-local notation "WindowDebit₁" o p r h => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
+local notation "WindowDebit₁" o:arg p:arg r:arg h:arg => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
   σ weight weak fields (fun _ _=>1) o p r h
-local notation "WindowTable₁" t => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+local notation "WindowTable₁" t:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
   (fun _ _=>1) B₁ spr₁ (materialRawDecode q₁) t
-local notation "pSource₁" a => ((atlas₁.chart a).symm:Model→M)
-local notation "chartTable₁" a t => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
-local notation "chartDebit₁" a o p r h => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
-local notation "originDebit₁" a => chartDebit₁ a (fun _=>1) 1 1 1
-local notation "originTable₁" a => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
-local notation "currentWindow₁" a => Window (Register n)
+local notation "pSource₁" a:arg => ((atlas₁.chart a).symm:Model→M)
+local notation "chartTable₁" a:arg t:arg => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
+local notation "chartDebit₁" a:arg o:arg p:arg r:arg h:arg => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
+local notation "originDebit₁" a:arg => chartDebit₁ a (fun _=>1) 1 1 1
+local notation "originTable₁" a:arg => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
+local notation "currentWindow₁" a:arg => Window (Register n)
   (InstalledPacket.Label (originDebit₁ a)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "currentSplit₁" => (∀ x:M,WithLp 2 (E («D».beforePulse+1)×Nrm x) →ₗᵢ[ℝ] E (criticalDim n))
 
@@ -9278,14 +9278,14 @@ end MeasuredMaterialNodes
 section ElectedNamedTranspose
 
 open CriticalEmbedding.ThirdBatch06
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a)
+local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a)
   ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 attribute [local instance] formAddGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
