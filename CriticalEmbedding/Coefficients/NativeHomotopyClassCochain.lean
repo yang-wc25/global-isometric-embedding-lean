@@ -26,7 +26,7 @@ def endpointMap {k : ℕ} (U : Assignment Y (k+1)) (f : C(Dom (k+1),Y)) : C(Dom 
   ⟨fun p => U f (1,p),(U f).continuous.comp (continuous_const.prodMk continuous_id)⟩
 
 def Normalizes {k : ℕ} (U : Assignment Y (k+1)) (b : Y) :=
-  ∀ (f : C(Dom (k+1),Y)) p,(∃ i,p.weights i=0) → endpointMap U f p=b
+  ∀ (f : C(Dom (k+1),Y)) (p : Dom (k+1)),(∃ i : Fin (k+1),p.weights i=0) → endpointMap U f p=b
 
 def normalizedClass {k : ℕ} (U : Assignment Y (k+1)) (h : Normalizes U b) (f : C(Dom (k+1),Y)) :
     HomotopyGroup (Fin k) Y b := cellClass (endpointMap U f) (h f)
@@ -94,8 +94,7 @@ theorem cochain_homotopic_cycle (n : ℕ) (P : AdjacentTracks ({b} : Set Y) (n+2
     classCochain (n+2) P.upper based (push (TopCat.ofHom f) (n+2) c)=
       classCochain (n+2) P.upper based (push (TopCat.ofHom g) (n+2) c) := by
   obtain ⟨H⟩ := hom
-  let T : TopCat.Homotopy (TopCat.ofHom f) (TopCat.ofHom g) :=
-    { toContinuousMap := H.toContinuousMap,map_zero_left := H.apply_zero,map_one_left := H.apply_one }
+  let T : TopCat.Homotopy (TopCat.ofHom f) (TopCat.ofHom g) := H
   let W := integralHomotopy T
   have square := W.comm (n+2)
   rw [_root_.Homotopy.dNext_succ_chainComplex,_root_.Homotopy.prevD_chainComplex,complex_d,complex_d] at square
@@ -114,9 +113,7 @@ def sphereChain (k : ℕ) : SingularChain (TopCat.of (Rim (k+2))) k :=
 theorem post_native (f : X ⟶ Y) {k : ℕ} (g : C(Dom (k+1),X)) :
     post f (native g)=native (f.hom.comp g) := by
   apply (TopCat.toSSetObjEquiv Y _).injective
-  apply ContinuousMap.ext
-  intro z
-  rw [post_map,native_read,native_read]; rfl
+  simp only [SignedSingular.post_map,SingularCone.native_read]
 
 theorem rimChain_push (k : ℕ) :
     let D := TopCat.of (Dom (k+2))
@@ -126,7 +123,7 @@ theorem rimChain_push (k : ℕ) :
   rw [sphereChain,map_sum,differential_atom]
   apply Finset.sum_congr rfl
   intro i _
-  rw [map_smul,push_atom,post_native]
+  rw [map_smul,push_atom,OrderedFaces.post_native]
   apply congrArg (fun a : Simplex D k => ((-1:ℤ)^i.val) • atom a)
   apply (TopCat.toSSetObjEquiv D _).injective
   apply ContinuousMap.ext
@@ -157,7 +154,7 @@ theorem sphereObstruction_formula (n : ℕ) (P : AdjacentTracks ({b} : Set Y) (n
     (f : C(Rim (n+4),Y)) :
     sphereObstruction n P based f=
       ∑ i : Fin (n+4),((-1:ℤ)^i.val) • Additive.ofMul (normalizedClass P.upper based (f.comp (rimFace i))) := by
-  simp only [sphereObstruction,sphereChain,map_sum,map_smul,push_atom,post_native,classCochain_atom]
+  simp only [sphereObstruction,sphereChain,map_sum,map_smul,push_atom,OrderedFaces.post_native,classCochain_atom]
   rfl
 
 #print axioms classCochain_boundary
