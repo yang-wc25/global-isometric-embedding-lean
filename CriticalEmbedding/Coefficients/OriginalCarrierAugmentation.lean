@@ -158,7 +158,8 @@ theorem filling_of_acyclic (n : ℕ) (q : diagonal τ nodes n) (closed : (total 
   apply Subtype.ext
   funext s k
   have e := congrFun (congrFun eq (s+1)) k
-  change differential τ nodes w (s+1) k=single τ nodes 0 (n+1) b (s+1) k-q.val s k at e
+  change differential τ nodes w (s+1) k=
+    (show Signed τ nodes s k from single τ nodes 0 (n+1) b (s+1) k) - q.val s k at e
   rw [differential_tail,single_off _ _ _ (Or.inl (by omega)),zero_sub,neg_inj] at e
   exact e
 
