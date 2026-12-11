@@ -501,6 +501,39 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_spatial_mass
 
 #print axioms CriticalEmbedding.Endpoint.charged_grid_spatial_mass
 
+/-- With the elected mesh the separated factor is precisely the
+spatial mass used in the primary moment law with exponent β. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_grid_measured_positions
+    {ι : Type*} [Fintype ι] {h : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite Key ι n M} {owner : M → ι}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (order p : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (i : ↥E₀.labels) (d : ℝ) (hd : 0 < d) (step : {s : ℝ // 0 < s})
+    (spacing : (step:ℝ) = d * site.amplitude^par.β)
+    (l : Fin (Fintype.card (E₀.chargedGridIndex R i step))) :
+    let a := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let c := physicalLatticeSite (step:ℝ) a.2.val
+    E₀.chargedGridPrimary R order p C par band i d step l =
+      (E₀.chargedBandPrimary R order p C par band i a.1 d 1 c).reweight
+        (fun _ ↦ site.amplitude^((n:ℝ)*par.β)) := by
+  intro a c
+  have ratio : (step:ℝ) / d = site.amplitude^par.β :=
+    (div_eq_iff hd.ne').mpr (spacing.trans (mul_comm _ _))
+  have mass : ((step:ℝ) / d)^n = site.amplitude^((n:ℝ)*par.β) := by
+    rw [ratio,← Real.rpow_mul_natCast site.positive.le,mul_comm par.β]
+  have eq := Endpoint.charged_grid_spatial_mass R E₀ order p C par band i d hd step l
+  dsimp only at eq
+  rw [mass] at eq
+  exact eq
+
+#print axioms CriticalEmbedding.Endpoint.charged_grid_measured_positions
+
 /-- Transport the same cover, including both charged constants, across an
 identification of full labelled weights. -/
 private theorem transport_primary_cover
