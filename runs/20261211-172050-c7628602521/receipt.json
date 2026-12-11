@@ -1,0 +1,98 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1797009650937",
+  "timestamp_utc": "2026-12-11T17:21:39Z",
+  "commit_sha": "9b597d1fd9e3f2b55aeef8db1a6774cf924fbb01",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativePrimaryMaterialFamily"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_nativeMaterialBuffer",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.body_in",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.extend",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.extend_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.extend_germ",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.ratio",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.ratio_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeMaterialBuffer.ratio_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.frozen_material_polynomial_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.NativeFrozenSlot",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeSlotGrade",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeSlotPowers",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeTaylorCoefficient",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeTaylorCoefficient_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialHessianPart",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialHessianPart_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.globalNativeTaylorMark",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.globalNativeTaylorMark_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_globalNativeTaylorMenu",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeTaylorMark_forward",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalMaterialKey",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalMaterialKey_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalMaterialKey_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.angularNativeMark",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.angularNativeMark_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.angularCenteredNativeMenu",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.centered_native_mark",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.positiveForwardProfiles",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.PositiveForwardMaterial",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_continuous_native_placements",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.PositiveForwardMaterial.inner_germs",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.PositiveForwardMaterial.inner_hermitian",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.angularNativeRealization",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_native_transport_material_family",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_joint_frozenRead_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.complexMarkReading",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_mark_reading_remainder",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_placed_forward_mark_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_placed_hermitian_taylor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_original_angle_receiver_remainder"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativePrimaryMaterialFamily.lean": {
+      "bytes": 58948,
+      "git_blob_sha": "c09451cd03f03e5e6bc7f35fe5aa6b7672530274"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativePrimaryMaterialFamily",
+      "exit_code": 1,
+      "duration_sec": 29.4,
+      "output_bytes": 2002161
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 60.17
+}
