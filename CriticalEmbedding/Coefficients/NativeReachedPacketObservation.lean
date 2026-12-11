@@ -169,7 +169,7 @@ theorem elected_model_observation_germ_with_frame (j : Fibre ≃ₗ[ℝ] Symmetr
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
     (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
     (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε ord₄ materialRad baseField imm parameter)
-    (c : M) (center : Model) (s : Scale) (y : Model)
+    (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -246,7 +246,7 @@ theorem elected_model_observation_germ (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
     (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b metric weight rad)
     (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε ord₄ materialRad baseField imm parameter)
-    (c : M) (center : Model) (s : Scale) (y : Model)
+    (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -284,7 +284,7 @@ local notation "join₀" j:arg b:arg c:arg =>
 /-- Exact angular read and error estimate on the kernel of the physical
 terminal model at one material observation. -/
 def ElectedKernelJetReadAt (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) (price : ℝ) : Prop :=
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -336,7 +336,7 @@ theorem elected_model_kernel_jet_price_of_frame (j : Fibre ≃ₗ[ℝ] Symmetric
     (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
     (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) :
-    ∃ price>0,∀ (center : Model) (s : Scale) (y : Model)
+    ∃ price>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -446,7 +446,7 @@ theorem elected_model_kernel_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
     (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
     (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) :
-    ∃ price>0,∀ (center : Model) (s : Scale) (y : Model)
+    ∃ price>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -495,7 +495,7 @@ theorem elected_model_kernel_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
 /-- Exact frozen read and the full derivative estimate for every stress at the
 actual marked physical recipe. -/
 def ElectedFullJetReadAt (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) (price valuePrice framePrice : ℝ) : Prop :=
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -559,7 +559,7 @@ theorem elected_full_jet_at_purchased_frame (j : Fibre ≃ₗ[ℝ] SymmetricSqua
       let x := (extChartAt IM c).symm z
       (Nrm x).subtypeL.comp (basis x).toContinuousLinearEquiv.toContinuousLinearMap
     let L := (compact_observationReframe_first (m:=«D».beforePulse) B Z compactZ regular).choose
-    0<L ∧ ∀ (center : Model) (s : Scale) (y : Model)
+    0<L ∧ ∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
       (extChartAt IM c).symm (center+(s:ℝ) • y)∈K → center+(s:ℝ) • y∈Z →
       ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -665,7 +665,7 @@ theorem elected_full_jet_on_frame (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
     let valuePurchase := normalizedObservation_value_price b «D» raw z m ρ sf θ d ds ε δ C code
       (data₁).weight (graphValid).weight_abs materialRad baseField spray parameter c j
       wSmooth hf hd hflag hsite hsolved K compact sub
-    ∃ L>0,∀ (center : Model) (s : Scale) (y : Model)
+    ∃ L>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
       (extChartAt IM c).symm (center+(s:ℝ) • y)∈K → center+(s:ℝ) • y∈Z →
       ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -694,7 +694,7 @@ theorem elected_full_jet_on_frame (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
 /-- The full vector jet, with the same central paid-plus-normal observation
 on every stress and every spatial direction. -/
 def ElectedFullOperatorAt (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) (price valuePrice framePrice : ℝ) : Prop :=
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -720,7 +720,7 @@ def ElectedFullOperatorAt (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
 carrier. All output covectors and all stress inputs take part in this
 estimate, independently of the normal basis selected later. -/
 theorem ElectedFullJetReadAt.complete_operator (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y∈(extChartAt IM c).target)
     (P A L : ℝ) (hP : 0≤P) (hA : 0≤A) (hL : 0≤L)
     (all : ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -774,7 +774,7 @@ theorem ElectedFullJetReadAt.complete_operator (j : Fibre ≃ₗ[ℝ] SymmetricS
 /-- The original late row, with the early Gaussian covector norm already
 absorbed into its price. -/
 def ElectedPricedJetReadAt (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) (e : Fin q → ℝ) (cap : ℝ) : Prop :=
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
@@ -807,7 +807,7 @@ def ElectedPricedJetReadAt (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
 /-- Choose the ratio before the frame price is known. Once the very
 same frame is fixed, only the last absolute scale is reduced. -/
 theorem original_packet_widths (M P A η : ℝ) (hM : 0≤M) (hP : 0≤P) (hA : 0≤A) (hη : 0<η) :
-    ∃ ratio>0,∀ L : ℝ,0≤L → ∃ last>0,∀ (e rp : Scale),
+    ∃ ratio>0,∀ L : ℝ,0≤L → ∃ last>0,∀ (e rp : Installation.FiniteInstallationFamily.Scale),
       (e:ℝ)/(rp:ℝ)<ratio → (e:ℝ)<last →
       M*(P*((e:ℝ)+(e:ℝ)/(rp:ℝ))+(e:ℝ)*L*A)<η := by
   have early : 0<1+M*P := by positivity
@@ -828,7 +828,7 @@ signs. After the actual seed is fixed, the finite chart costs determine
 the single absolute terminal width. -/
 theorem finite_original_packet_widths {«ι» : Type*} [Fintype «ι»]
     (M η : ℝ) (P A : «ι»→ℝ) (hM : 0≤M) (hη : 0<η) (hP : ∀ i,0≤P i) (hA : ∀ i,0≤A i) :
-    ∃ ratio>0,∀ L : «ι»→ℝ,(∀ i,0≤L i) → ∃ last>0,∀ (e rp : Scale),
+    ∃ ratio>0,∀ L : «ι»→ℝ,(∀ i,0≤L i) → ∃ last>0,∀ (e rp : Installation.FiniteInstallationFamily.Scale),
       (e:ℝ)/(rp:ℝ)<ratio → (e:ℝ)<last → ∀ i,
       M*(P i*((e:ℝ)+(e:ℝ)/(rp:ℝ))+(e:ℝ)*L i*A i)<η := by
   classical
@@ -859,7 +859,7 @@ finite set of polar refinements or their frame prices is known. -/
 theorem finite_original_packet_widths_on_menu {«ι» B : Type*} [Fintype «ι»]
     (M η : ℝ) (P A : «ι»→ℝ) (hM : 0≤M) (hη : 0<η) (hP : ∀ i,0≤P i) (hA : ∀ i,0≤A i) :
     ∃ ratio>0,∀ (rooms : Finset B) (chart : B→«ι») (L : B→ℝ),
-      (∀ a∈rooms,0≤L a) → ∃ last>0,∀ (e rp : Scale),
+      (∀ a∈rooms,0≤L a) → ∃ last>0,∀ (e rp : Installation.FiniteInstallationFamily.Scale),
       (e:ℝ)/(rp:ℝ)<ratio → (e:ℝ)<last → ∀ a∈rooms,
         M*(P (chart a)*((e:ℝ)+(e:ℝ)/(rp:ℝ))+(e:ℝ)*L a*A (chart a))<η := by
   classical
@@ -887,7 +887,7 @@ theorem finite_original_packet_widths_on_menu {«ι» B : Type*} [Fintype «ι»
 /-- Insert a bound on the actual central covector after measuring it on both
 the paid and original ambient outputs. -/
 theorem ElectedFullJetReadAt.priced (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (b : Basis (Fin n) ℝ Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target)
     (P A L M : ℝ) (hP : 0≤P) (hA : 0≤A) (hL : 0≤L)
     (readAll : ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -956,7 +956,7 @@ the chosen rotation parameter. Both the pulse and the angle come from the
 same reached mark. -/
 theorem MaterialKernelPatch.RawSignedProgram.priced_reached_rows
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
-    (c : M) (center : Model) (s : Scale) (y : Model)
+    (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y∈(extChartAt IM c).target) (price valPrice framePrice cap : ℝ)
     (hprice : 0≤price) (hval : 0≤valPrice) (hframe : 0≤framePrice)
     (readAll : ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -1036,7 +1036,7 @@ theorem FiniteGaussianReaderRooms.reached_pair
     (r κ jets total : ℝ) (hr : 0≤r)
     (menu : FiniteGaussianReaderRooms b «D» raw z m ρ sf θ d ds ε δ C code g ord₄ materialRad baseField
       imm old parameter sign order r κ jets total)
-    (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)
+    (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
     (hy : center+(s:ℝ) • y∈(extChartAt IM c).target) (price valPrice framePrice : ℝ)
     (hprice : 0≤price) (hval : 0≤valPrice) (hframe : 0≤framePrice)
     (full : fullAt j b c center s y hy price valPrice framePrice)
@@ -1136,7 +1136,7 @@ theorem original_cutoff_ratio (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (b :
       materialRad baseField spray parameter (c i) j smooth hf hd hflag hsite hsol (originalCutoffBody atlas c i)
       (originalCutoffBody_compact atlas c i (valid i)) (originalCutoffBody_source atlas c i (valid i))
     ∃ ratio>0,∀ (rooms : Finset M) (chart : M→«ι») (L : M→ℝ), (∀ a∈rooms,0≤L a) →
-      ∃ last>0,∀ (s rp : Scale), (s:ℝ)/(rp:ℝ)<ratio → (s:ℝ)<last → ∀ a∈rooms,
+      ∃ last>0,∀ (s rp : Installation.FiniteInstallationFamily.Scale), (s:ℝ)/(rp:ℝ)<ratio → (s:ℝ)<last → ∀ a∈rooms,
         M₀*((rates (chart a)).1*((s:ℝ)+(s:ℝ)/(rp:ℝ))+(s:ℝ)*L a*(rates (chart a)).2)<η := by
   intro rates
   have positive (i : «ι») : 0<(rates i).1 ∧ 0<(rates i).2 :=
@@ -1185,7 +1185,7 @@ theorem elected_polar_model_kernel_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSqu
     (wSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data₁).weight i))
     (pSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data₁).pulsePhase)
     (c : M) (K : Set M) (compact : IsCompact K) (sub : K⊆(extChartAt IM c).source) (room : M) :
-    ∃ price>0,∀ (center : Model) (s : Scale) (y : Model)
+    ∃ price>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
       let x := (extChartAt IM c).symm (center+(s:ℝ) • y)
       x∈K → x∈referencePolarPatch f (rooms.frame room) →
@@ -1241,7 +1241,7 @@ theorem elected_polar_model_full_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSquar
     let valuePurchase := normalizedObservation_value_price b «D» raw z m ρ sf θ d ds ε δ C code
       (data₁).weight (actualGraphColumns_valid data₁ f u materialHeight₀ h₀ hu smoothHeight₀ hi door weak mem₄ bound₄ unit₄).weight_abs materialRad baseField spray parameter c j
       wSmooth hf hd hflag hsite hsolved K compact sub
-    ∃ L>0,∀ (center : Model) (s : Scale) (y : Model)
+    ∃ L>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
       (extChartAt IM c).symm (center+(s:ℝ) • y)∈K → center+(s:ℝ) • y∈Z →
         ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -1287,7 +1287,7 @@ theorem elected_polar_model_prepaid_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSq
     let rates := fundedObservationPrices b «D» raw z m ρ sf θ d ds ε δ C code weight
       (fun i x => (fields.2.1 i x).2) materialRad baseField spray parameter c j
       smoothWeight hf hd hflag hsite hsolved K compact sub
-    ∃ L>0,∀ (center : Model) (s : Scale) (y : Model)
+    ∃ L>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model)
       (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target),
       (extChartAt IM c).symm (center+(s:ℝ) • y)∈K → center+(s:ℝ) • y∈Z →
         ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -1382,7 +1382,7 @@ theorem funded_polar_cutoff_full_jet_at_seed_price (j : Fibre ≃ₗ[ℝ] Symmet
       (originalCutoffBody_compact atlas c i valid) (originalCutoffBody_source atlas c i valid)
     let Z := Metric.closedBall (atlas.chart i a) (rooms.radius a/8)
     let L := seeds.framePrice href imm c charts a
-    0<L ∧ ∀ (center : Model) (s : Scale) (y : Model) (hy : center+(s:ℝ) • y∈e.target),
+    0<L ∧ ∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y∈e.target),
       center+(s:ℝ) • y∈Z →
       ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
@@ -1448,7 +1448,7 @@ theorem funded_polar_cutoff_full_jet_price (j : Fibre ≃ₗ[ℝ] SymmetricSquar
       materialRad baseField spray parameter (c i) j smoothWeight hf hd hflag hsite hsolved material
       (originalCutoffBody_compact atlas c i valid) (originalCutoffBody_source atlas c i valid)
     let Z := Metric.closedBall (atlas.chart i a) (rooms.radius a/8)
-    ∃ L>0,∀ (center : Model) (s : Scale) (y : Model) (hy : center+(s:ℝ) • y∈e.target),
+    ∃ L>0,∀ (center : Model) (s : Installation.FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y∈e.target),
       center+(s:ℝ) • y∈Z →
       ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
@@ -1487,7 +1487,7 @@ theorem OriginalPolarSeeds.original_terminal_width (j : Fibre ≃ₗ[ℝ] Symmet
       (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii)
       (baseField:=baseField) (spray:=spray) (parameter:=parameter) atlas c j b bound₄
       smoothWeight hf hd hflag hsite hsol valid M₀ η hM hη
-    0<early.choose ∧ ∃ last>0,∀ (s rp : Scale),(s:ℝ)/(rp:ℝ)<early.choose → (s:ℝ)<last →
+    0<early.choose ∧ ∃ last>0,∀ (s rp : Installation.FiniteInstallationFamily.Scale),(s:ℝ)/(rp:ℝ)<early.choose → (s:ℝ)<last →
       ∀ a∈rooms.centers, M₀*((rates (rooms.chart a)).1*((s:ℝ)+(s:ℝ)/(rp:ℝ))+
         (s:ℝ)*seeds.framePrice href imm c charts a*(rates (rooms.chart a)).2)<η := by
   intro valid rates early
@@ -1514,7 +1514,7 @@ theorem funded_polar_material_full_jet (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
     (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
     (c : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (c i))
     (x : M) :
-    ∃ a∈rooms.centers,∀ (center : «ι»→Model) (s : Scale),∃ y : Model,
+    ∃ a∈rooms.centers,∀ (center : «ι»→Model) (s : Installation.FiniteInstallationFamily.Scale),∃ y : Model,
       let i := rooms.chart a
       let e := extChartAt IM (c i)
       let valid : tsupport (atlas.cutoff i)⊆e.target := by
@@ -1584,7 +1584,7 @@ theorem funded_polar_material_operator_price (j : Fibre ≃ₗ[ℝ] SymmetricSqu
     (smoothWeight : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
     (c : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (c i))
     (x : M) :
-    ∃ a∈rooms.centers,∀ (center : «ι»→Model) (s : Scale),∃ y : Model,
+    ∃ a∈rooms.centers,∀ (center : «ι»→Model) (s : Installation.FiniteInstallationFamily.Scale),∃ y : Model,
       let i := rooms.chart a
       let e := extChartAt IM (c i)
       let valid : tsupport (atlas.cutoff i)⊆e.target := by
@@ -1644,7 +1644,7 @@ width. Its additional factor is determined by the original funded counts. -/
 theorem full_packet_common_width {I B₀ : Type*} [Fintype I] (M₀ η : ℝ) (P A : I→ℝ)
     (hM : 0≤M₀) (hη : 0<η) (hP : ∀ i,0≤P i) (hA : ∀ i,0≤A i) :
     ∃ ratio>0,∀ (rooms : Finset B₀) (index : B₀→I) (L : B₀→ℝ), (∀ x∈rooms,0≤L x) →
-      ∃ last>0,∀ s rp : Scale,(s:ℝ)/(rp:ℝ)<ratio → (s:ℝ)<last → ∀ x∈rooms,
+      ∃ last>0,∀ s rp : Installation.FiniteInstallationFamily.Scale,(s:ℝ)/(rp:ℝ)<ratio → (s:ℝ)<last → ∀ x∈rooms,
         let fee := P (index x)*((s:ℝ)+(s:ℝ)/(rp:ℝ))+(s:ℝ)*L x*A (index x)
         M₀*fee<η ∧ completePacketOutputBound «D».beforePulse ((2*n-1)-n)*fee<η := by
   let carrier := completePacketOutputBound «D».beforePulse ((2*n-1)-n)
