@@ -283,11 +283,13 @@ theorem whole_invoice_inner_fraction {Nmin : Fin 2 → ℕ} (z : NativeInteger n
         · change (∑ c : Fin 2, if c=0 then (1:ℝ) else 0)=1
           simp [Fin.sum_univ_two]
         · intro c _
-          change ∀ q : Fin (residualScheme «D» z i.val j.val (leftHarmonic h) (rightHarmonic k ch)).count, _
+          change ∀ q : Fin (residualScheme «D» z i.val j.val (leftHarmonic h) (rightHarmonic k ch)).count,
+            donorFraction σ upperSiteLabel
+              ((residualScheme «D» z i.val j.val (leftHarmonic h) (rightHarmonic k ch)).name q).castSucc (inv x) = 1
           by_cases same : i.val=j.val
-          · simp only [residualScheme,dif_pos same]
+          · rw [residualScheme,dif_pos same]
             exact fun q => Fin.elim0 q
-          · simp only [residualScheme,dif_neg same]
+          · rw [residualScheme,dif_neg same]
             exact old_pair_full_inner_strength «D» sf ds σ nested ⟨(i.val,j.val),same⟩ (inv x) masks.1 masks.2
     | inr a =>
       cases s with
@@ -423,7 +425,9 @@ theorem native_payment_validity {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos 
   let strengthAt (i : Ax) := paidHistoryStrength «D» σ strength pulseStrength i ∘ inv
   have invoice := whole_invoice_inner_fraction «D» z choices raw sf d ds σ outer (fun s => (layer s).2)
     ψ sub C V F base inv L strengthAt ε
-  have pointCont : Continuous v.point := continuous_const.add (continuous_const.smul continuous_id)
+  have pointCont : Continuous v.point := by
+    change Continuous (fun y : Eu n => v.center + (v.scale : ℝ) • y)
+    exact continuous_const.add (continuous_id.const_smul (v.scale : ℝ))
   have fractionAt (i : Ax) (y : Eu n) (hy : y∈v.domain) :
       ContinuousAt (fun t => donorFraction σ upperSiteLabel i (inv (v.point t))) y := by
     have localInv : ContinuousAt inv (v.point y) :=
@@ -674,7 +678,7 @@ theorem innerPulseRecipe_readings {k : ℕ} (raw : «D».Inputs → M → ℝ) (
     let data := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
     let row (x : M) (i : Ax) := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
     let Φ := solvedScalarFamily (nativeMeasuring «D») ds row ε
-    (∀ (i : Fin «D».beforePulse) x, donorFraction σ upperSiteLabel i.castSucc x∈Icc 0 1) ∧
+    (∀ (i : Fin «D».beforePulse) x, donorFraction σ upperSiteLabel i.castSucc x∈Icc (0:ℝ) 1) ∧
     (∀ i, data.amplitude i=physicalDonorWeight σ upperSiteLabel strength i.castSucc) ∧
     (∀ i x, data.phase i x=Φ x i.castSucc) ∧ (∀ x, data.pulsePhase x=Φ x (Fin.last «D».beforePulse)) ∧
     data.pulseAmplitude=(fun _ => 1) ∧ data.weight=weight := by
@@ -748,6 +752,7 @@ theorem innerMultiplier_nativeGamma (raw : «D».Inputs → M → ℝ) (z : Nati
         innerMultiplier_siteAmplitude «D» d σ marked strength j.castSucc x
   change A i • (W i • _ + (δ*amplitude i) • _) = (pulseDiagonal (Fin.last «D».beforePulse) mark.2.2.val i) • _ + (δ*amplitude i) • _
   rw [smul_add,smul_smul,smul_smul,diag,mul_left_comm (A i) δ,amp]
+  rfl
 
 /-- The recursive TB07 recipe reads every ordinary amplitude from the
 same inner selector, while the pulse is read in the true final ordinary
@@ -780,6 +785,7 @@ theorem innerPulse_realized_readings {d₀ k : ℕ} (raw : «D».Inputs → M �
       exact one_mul _
     · simp only [terminalHistoryStrength,paidHistoryStrength,Fin.lastCases_castSucc,
         innerPulseRecipe,strengthRecipe,physicalDonorWeight,physicalLeftMultiplier,data]
+      rfl
   · exact realizedPulse_measurements data cols F r μ rp up valid doors
 
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
@@ -849,7 +855,8 @@ theorem innerPulse_installedAcceleration_gamma {N k : ℕ} {f : M → ReferenceA
     (fun x => PulseCompanion.energy (2*Real.pi) (fun t => pulseK data cols (start F) (x,t)))
     hf c center s y v w hy (pulse x) place axis
   have hp : p=(pulse x).val := one_mul _
-  simpa only [diag,hp] using h
+  simp only [diag,hp]
+  exact h
 
 end Installation
 
