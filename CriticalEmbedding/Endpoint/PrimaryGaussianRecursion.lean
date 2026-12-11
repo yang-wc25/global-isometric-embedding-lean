@@ -375,7 +375,7 @@ theorem firstStress_conjugate (m : ℝ) (hm : 0<m) (spatial direction : «ι» �
   apply Finset.sum_congr rfl
   intro i _
   have hscalar := congrArg (fun z : ℂ => (C z : Pol «ι»)) (scalar (conj (U i a)))
-  simp only [map_mul,map_neg] at hscalar
+  simp only [map_mul,map_neg,t] at hscalar ⊢
   unfold polynomialCreation
   linear_combination (X i*r)*hscalar
 
@@ -597,11 +597,11 @@ private theorem advance_transport (P : ℕ → Col «ι» ν → Col «ι» κ) 
       rw [read pair.1 pair.2,solve]
       exact neg_add_cancel _
 
+set_option maxHeartbeats 1000000 in
 /-- Full finite recursion for the actual Taylor operators. The
 imaginary Hessian is expressed in a real whitened chart. All spectral
 denominators are bought up to one finite degree before running the
 recursion. None of its equations is an input. -/
-set_option maxHeartbeats 1000000 in
 theorem actual_stress_transport_coefficients [DecidableEq «ι»] (S : ℕ) (m : ℝ) (hm : 0<m)
     (H : Matrix «ι» «ι» ℂ) (z : EuclideanSpace ℝ «ι»)
     (carrier connection : EuclideanSpace ℝ «ι» → Matrix κ ν ℂ)
@@ -1129,14 +1129,14 @@ theorem normalizedParts_eq_raw (P : ℕ → Col «ι» ν → Col «ι» κ)
   have measured : -polyApply (constMatrix L)
       (b • normalizedOperator b P 1 (b^(vs.length-1) • image)+
         coefficientRow (normalizedOperator b P) 2 (normalizeHistory b vs))=b^vs.length • g := by
-    simp only [normalizedOperator,Nat.sub_self,pow_zero,one_smul,scale,smul_smul,one,diag₂,
+    simp only [normalizedOperator,Nat.sub_self,pow_zero,one_smul,scale,smul_smul,one_mul,one,diag₂,
       ← smul_add,polyApply_scale,smul_neg,g]
   refine ⟨imageEq,?_⟩
   dsimp only [paid,normalizedParts]
   rw [imageEq,measured,normalizeHistory_length]
   simp only [Pi.smul_apply,transportPair_scale,rankOne_scale,smul_smul,one]
   change _=b^vs.length • (image+(rankOne B pair.1+rankOne (fun i => conj (B i)) pair.2))
-  simp only [smul_add]
+  simp only [smul_add,pair]
 
 /-- Normalized recurrence is defined at b=0 by the same formula; only
 the equality with an unnormalized physical family uses b>0 downstream. -/
@@ -1162,8 +1162,9 @@ theorem normalizedCoefficients_eq_raw (P : ℕ → Col «ι» ν → Col «ι» 
   | succ j ih =>
     let vs := transportCoefficients P M L B m U j R
     have pos : 0<vs.length := by simp [vs]
-    simp only [normalizedCoefficients,transportCoefficients,normalizeHistory,ih,
-      (normalizedParts_eq_raw P scale R M L B m U b vs pos).2]
+    simp only [normalizedCoefficients,transportCoefficients,normalizeHistory,ih]
+    exact congrArg (fun head : Col «ι» ν => head :: normalizeHistory b vs)
+      (normalizedParts_eq_raw P scale R M L B m U b vs pos).2
 
 
 section MaterialOperations
@@ -1417,12 +1418,22 @@ private theorem firstStress_observer (m : ℝ) (H : Matrix «ι» «ι» ℂ) (z
       (∑ i,t*(∑ j,A i j*dv i j)) = ∑ i,∑ j,A i j*(t*dv i j) := by
     simp only [Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-  simp only [firstStress,drift,polyApply,constMatrix,envelopeRow,linearPhaseRow,
-    Pi.add_apply,Pi.smul_apply,Matrix.add_apply,Matrix.sum_apply,Matrix.smul_apply,
-    Matrix.mulVec,dotProduct,Finset.sum_apply,map_add,map_mul,map_sum,eval_C,eval_X,
-    oneTaylor_eval,zeroTaylor_eval,smul_eq_mul,cI,ContinuousLinearMap.smul_apply]
+  have driftEntry (i : «ι») (j : ν) :
+      drift T (fun l => dir l z) H i a j = T i a j + ∑ l, H l i * A l j := by
+    change T i a j + (∑ l, H l i • dir l z) a j = _
+    exact congrArg (fun q : ℂ => T i a j + q)
+      (Matrix.sum_apply a j Finset.univ (fun l => H l i • dir l z))
+  have readZero (i : «ι») (j : ν) : eval y (matrixTaylor m (dir i) z 0 a j) = A i j :=
+    zeroTaylor_eval m (dir i) z x a j
+  have readOne (j : ν) : eval y (matrixTaylor m (fun p => Complex.I • car p) z 1 a j) =
+      ∑ i,(t⁻¹*y i)*(Complex.I*T i a j) := by
+    simpa only [t,y,T,cI,ContinuousLinearMap.smul_apply,smul_eq_mul] using
+      oneTaylor_eval m (fun p => Complex.I • car p) z x a j
+  simp only [firstStress,polyApply,constMatrix,envelopeRow,linearPhaseRow,
+    Pi.add_apply,Pi.smul_apply,Matrix.mulVec,dotProduct,Finset.sum_apply,map_add,map_mul,map_sum,eval_C,eval_X,
+    driftEntry,readZero,readOne,smul_eq_mul]
   change (∑ i,(Complex.I*t⁻¹*y i)*(∑ j,(T i a j+(∑ l,H l i*A l j))*v j))+
-    (∑ i,t*(∑ j,A i j*dv i j)) = _+
+    (∑ i,t*(∑ j,A i j*dv i j)) = (∑ j,(∑ i,(t⁻¹*y i)*(Complex.I*T i a j))*v j)+
     (∑ i,∑ j,A i j*(t*dv i j + (Complex.I*t⁻¹)*(∑ l,H i l*y l)*v j))
   simp only [add_mul,mul_add,Finset.sum_add_distrib]
   rw [carrierTerm,chirpTerm,derivativeTerm]
@@ -2078,7 +2089,7 @@ theorem spatial_diagonal_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
     obtain ⟨tReg,tC,tBound⟩ := (atJet_iff ..).1 tp
     have transformed : SpatialObserverJet J x (curry ∘ T) C := by
       apply (atJet_iff ..).2
-      refine ⟨curry.toContinuousLinearEquiv.contDiff.comp tReg,tC,?_⟩
+      refine ⟨(LinearIsometryEquiv.contDiff curry).comp tReg,tC,?_⟩
       intro k hk
       exact (curry.norm_iteratedFDeriv_comp_left T x k).le.trans (tBound k hk)
     have curried := atJet_operator transformed vp
@@ -2117,7 +2128,7 @@ theorem affine_source_tensor_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace
   apply (atJet_iff ..).2
   refine ⟨smooth.const_smul _,mul_nonneg hC (pow_nonneg (zero_le_one.trans hθ) _),?_⟩
   intro k hk
-  have sc := iteratedFDeriv_const_smul_apply' (smooth.contDiffAt.of_le (show (k:ℕ∞ω)≤∞ by simp)) (a:=(b:ℝ)^beta)
+  have sc := iteratedFDeriv_const_smul_apply' ((smooth.contDiffAt (x:=x)).of_le (show (k:ℕ∞ω)≤∞ by simp)) (a:=(b:ℝ)^beta)
   change ‖iteratedFDeriv ℝ k (fun y => (b:ℝ)^beta • F (z+L y)) x‖ ≤ _
   rw [sc,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg b.property.le _),
     material_affine_slice_jet F regular z L x k]
@@ -2303,8 +2314,9 @@ theorem matrixTail_spatial_jet (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : 
       have p := (atJet_realScale ((1-t)^k) diag').increase (mul_le_of_le_one_left nonneg weight)
       apply ForcingJet.congr isOpen_univ (subset_univ _) p
       intro y _
-      change (b:ℝ)^beta • ((1-t)^k • _) = (1-t)^k • ((b:ℝ)^beta • _)
-      rw [smul_comm]
+      exact smul_comm ((b:ℝ)^beta) ((1-t)^k)
+        ((iteratedFDeriv ℝ (k+1) g (z+(t*(d:ℝ)*l) • y))
+          (fun _ : Fin (k+1) => l • y))
     have mean := segment_average_spatial_jet J x F sf C₁ nonneg at_t
     have fac : (1:ℝ)≤k.factorial := by exact_mod_cast Nat.factorial_pos k
     have one : |(k.factorial:ℝ)⁻¹|≤1 := by
