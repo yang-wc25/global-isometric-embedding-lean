@@ -1,0 +1,94 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1797016862164",
+  "timestamp_utc": "2026-12-11T19:21:55Z",
+  "commit_sha": "79393e83699697e47b96ea8a2f16bf6c49676cfe",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeOrderedCubeFaces"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transported",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transportClass",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transport_mul",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transport_one",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transport_mul_with",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transport_one_with",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.faceVector",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.continuous_faceVector",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.OrderedRidges",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.faceLoop",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.faceClass",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.slot",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.face_exchange",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.assemble",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.continuous_assemble",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.assemble_other_order",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.separate",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.continuous_separate",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.assemble_separate",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.separate_assemble",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.squareCell",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.squareCell_ok",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.foldAxes",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.squareCell_foldAxes",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.passiveIndex",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.axis_cases",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.moveAxes",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.continuous_moveAxes",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.passive_unchanged",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.foldAxes_ridges",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.passive_faceClass",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.axis",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.sideValue",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.numbered_edge",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.transport_edge",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.folded_edge_class",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.OrderedFaces.ordered_fold_classes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeOrderedCubeFaces.lean": {
+      "bytes": 21109,
+      "git_blob_sha": "e7e1b2e205aca2fb098a2bf5a95b4edf82b919e5"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeOrderedCubeFaces",
+      "exit_code": 1,
+      "duration_sec": 37.83,
+      "output_bytes": 1271140
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 69.08
+}
