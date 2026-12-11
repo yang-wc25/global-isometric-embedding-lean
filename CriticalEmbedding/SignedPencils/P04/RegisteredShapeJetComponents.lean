@@ -77,13 +77,11 @@ theorem registeredReferenceShape_spatial_jet_components
   · change fderiv ℝ actual y = R.comp (fderiv ℝ ordinary y + fderiv ℝ old y + fderiv ℝ packet y)
     rw [heq,(R.hasFDerivAt.comp y hdiff).fderiv]
 
-private local instance (priority := 2500) {E A₁ A₂ B : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
-    [NormedAddCommGroup A₂] [NormedSpace ℝ A₂]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] :
-    NormedAddCommGroup (E →L[ℝ] ((A₁ →L[ℝ] A₂) × B)) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := E) (F := (A₁ →L[ℝ] A₂) × B)
+private local instance (priority := 2500) tensorReaderNorm {n q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (NativeHeldTensorJet n q →L[ℝ] ((A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))) :=
+  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
+    (E := NativeHeldTensorJet n q) (F := (A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))
 
 private theorem read_three_tensor_dist {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -120,7 +118,8 @@ theorem registeredReferenceShape_jet_discrepancy
   have he := registeredReferenceShape_spatial_jet_components j T w f rows slots b P first y hO hF hP
   change physicalShapeJetAt actual y = R (o+d+g) at he
   rw [he]
-  exact read_three_tensor_dist R o d g O B G
+  exact read_three_tensor_dist (X := NativeHeldTensorJet n q)
+    (Y := (S →L[ℝ] F) × (Eu n →L[ℝ] S →L[ℝ] F)) R o d g O B G
 
 end CriticalEmbedding.SignedPencils.P04
 
