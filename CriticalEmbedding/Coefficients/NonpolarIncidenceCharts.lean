@@ -58,6 +58,34 @@ private theorem nonpolar_kernel_dimension {X : Type*} [NormedAddCommGroup X]
     Module.finrank_prod, projector_model_dimension] at dim
   omega
 
+private theorem incidence_coordinates_of_vertical
+    {E P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    {n : ℕ} (hn : 100≤n) (p : P) (k : ProjectorModel n (n-1))
+    (S : (E×P)×ProjectorModel n (n-1) → (Fin (2*n-1) → ℝ))
+    (O I : Set ((E×P)×ProjectorModel n (n-1))) (op : IsOpen O)
+    (center : ((0,p),k)∈O) (inc : ((0,p),k)∈I) (sm : ContDiffOn ℝ ∞ S O)
+    (rootEq : ∀ q∈O,S q=0 ↔ q∈I)
+    (vertical : Surjective (fderiv ℝ (fun v : E => S ((v,p),k)) 0)) :
+    let q₀ : (E×P)×ProjectorModel n (n-1) := ((0,p),k)
+    ∃ H : ResidualCoordinates S q₀ O,
+      IsOpen O ∧ Surjective (fderiv ℝ (fun v : E => S ((v,p),k)) 0) ∧
+      Module.finrank ℝ (fderiv ℝ S q₀).toLinearMap.ker+(n+1-n/20)=Module.finrank ℝ (E×P) ∧
+      (∀ q∈H.chart.source,q∈I ↔ (H.chart q).2=0) ∧
+      (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈I) := by
+  intro q₀
+  have onto : Surjective (fderiv ℝ S q₀) :=
+    onto_product_of_first S p k ((sm.contDiffAt (op.mem_nhds center)).differentiableAt (by simp)) vertical
+  obtain ⟨H⟩ := residualCoordinates S q₀ O op center sm ((rootEq _ center).mpr inc) onto
+  have inChart : ∀ q∈H.chart.source,q∈I ↔ (H.chart q).2=0 := by
+    intro q hq
+    rw [H.normal_coordinate]
+    exact (rootEq q (H.source_le hq)).symm
+  refine ⟨H,op,vertical,nonpolar_kernel_dimension (X := E×P) hn (fderiv ℝ S q₀) onto,inChart,?_⟩
+  intro t ht
+  apply (inChart _ (H.chart.map_target ht)).mpr
+  rw [H.chart.right_inv ht]
+
 private theorem nonpolar_projection_cover {X L Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup L] [NormedSpace ℝ L]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -269,6 +297,8 @@ private theorem nonpolar_chart_open (hR : ∀ i,0<R i) :
   exact isOpen_nonpolar_chart z.oldRows l angle (fun q : Joint => Rep q.1.1) hl
     (fun q => chartLeft_ne basis idx.pivot q.2.2) hr ha
 
+set_option diagnostics true in
+set_option maxHeartbeats 4600000 in
 /-- At every nonpolar marked point, all of the original first equations
 are independent on the sphere variables. The zero set in the genuine
 marked incidence is precisely the tangent-coordinate slice. -/
@@ -321,7 +351,7 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
   let cost := (31*n+9)/10
   let j : OldLine n := Sum.inl ⟨0,by omega⟩
   have cap : cost≤Fintype.card (OldLine n)-1 := by
-    simp only [cost,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
+    simp only [cost,OldLine,Fintype.card_sum,Fintype.card_fin]
     omega
   let row i := (Row fr i (yAt k.1)).toLinearMap
   let left := chartLeft basis idx.pivot k.2
@@ -334,17 +364,8 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
   have verticalOnto : Surjective (fderiv ℝ (fun v : Tg => S ((v,p),k)) 0) :=
     energyProduct_nonpolar_read_onto R hR a row left (chartLeft_ne basis idx.pivot k.2) r
       (angular_column_nonzero z.oldRows _) (Offset fr k.1 left (pol p)) j cost cap κ' hk' floor (fun i _ => nonpolar i)
-  have onto : Surjective (fderiv ℝ S q₀) :=
-    onto_product_of_first S p k ((sm.contDiffAt (openO.mem_nhds center)).differentiableAt (by simp)) verticalOnto
-  obtain ⟨H⟩ := residualCoordinates S q₀ O openO center sm ((rootEq _ center).mpr mem) onto
-  have inChart (q : Joint) (hq : q∈H.chart.source) : q∈InChart ↔ (H.chart q).2=0 := by
-    rw [H.normal_coordinate]
-    exact (rootEq q (H.source_le hq)).symm
-  refine ⟨fr,O,H,openO,verticalOnto,?_,inChart,?_⟩
-  · exact nonpolar_kernel_dimension (X := Tg×P) hn (fderiv ℝ S q₀) onto
-  · intro t ht
-    apply (inChart _ (H.chart.map_target ht)).mpr
-    rw [H.chart.right_inv ht]
+  exact ⟨fr,O,incidence_coordinates_of_vertical (E := Tg) (P := P) hn p k S O InChart
+    openO center mem sm rootEq verticalOnto⟩
 
 /-- In coordinates of the actual incidence each exceptional image costs
 at least n+6-c dimensions, for both the small and enlarged polynomial
