@@ -35,6 +35,15 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+private theorem energy_fixed_second_derivative {P Q Y : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (F : P × Q → Y) (x : P) (u : Q) (hF : DifferentiableAt ℝ F (x,u)) :
+    fderiv ℝ (fun t : P => F (t,u)) x =
+      (fderiv ℝ F (x,u)).comp (ContinuousLinearMap.inl ℝ P Q) := by
+  exact (HasFDerivAt.comp (𝕜 := ℝ) (f := fun t : P => (t,u)) (g := F) x
+    hF.hasFDerivAt (hasFDerivAt_prodMk_left (𝕜 := ℝ) x u)).fderiv
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -236,19 +245,17 @@ theorem energy_normal_derivatives (v : Par) (w : Tg) :
   intro regular all
   refine ⟨all v,?_⟩
   let inc : Tg →L[ℝ] Par := ContinuousLinearMap.inl ℝ Tg Pol
-  have incl : HasFDerivAt (fun t : Tg => ((t,u) : Par)) inc 0 :=
-    hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u
   have dsect : DifferentiableAt ℝ (fun p : Par => Eqn fr (p,k)) (0,u) :=
     differentiableAt_fixed_mark (F := Eqn fr) (p := ((0,u) : Par)) (q := k)
       («G».section_smooth.differentiableAt (by simp))
   have hs₁ : fderiv ℝ (fun t : Tg => Eqn fr ((t,u),k)) 0 =
-      (fderiv ℝ (fun p : Par => Eqn fr (p,k)) (0,u)).comp inc := by
-    have hcomp := dsect.hasFDerivAt.comp (0 : Tg) incl
-    exact hcomp.fderiv
+      (fderiv ℝ (fun p : Par => Eqn fr (p,k)) (0,u)).comp inc :=
+    energy_fixed_second_derivative (P := Tg) (Q := Pol)
+      (fun p : Par => Eqn fr (p,k)) 0 u dsect
   have hs₂ : fderiv ℝ (fun t : Tg => «G».residual (t,u)) 0 =
-      (fderiv ℝ «G».residual (0,u)).comp inc := by
-    have hcomp := («G».residual_smooth.differentiableAt (by simp)).hasFDerivAt.comp (0 : Tg) incl
-    exact hcomp.fderiv
+      (fderiv ℝ «G».residual (0,u)).comp inc :=
+    energy_fixed_second_derivative (P := Tg) (Q := Pol) «G».residual 0 u
+      («G».residual_smooth.differentiableAt (by simp))
   rw [hs₁,hs₂]
   exact all (w,0)
 
