@@ -88,8 +88,15 @@ local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) 
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+
+/-- The full energy test in the matched rooms. The polynomial component
+is already in the actual row space, so its parameter map is the identity. -/
+abbrev rectangleAmbientGood : Set (Sphere × Pol) :=
+  {p | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (p.1.val i)).range) ∧
+    ∀ angle : Torus (n/20),Surjective (compression p.1.val p.2 angle)}
+
+local notation "ambientGood" => rectangleAmbientGood (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
 local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
@@ -121,7 +128,18 @@ open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCa
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
-local notation "smallG" => prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
+
+/-- Use the same test, at the literal zero polynomial. -/
+abbrev rectangleZeroGood : Set Sphere :=
+  {a | (a,(0:Pol)) ∈ ambientGood}
+
+/-- The actual ambient map of the retained zero slice, before passing
+to either the discriminant or the relative chain complex. -/
+abbrev rectangleZeroInclusion : TopCat.of (smallBadᶜ) ⟶ TopCat.of remaining :=
+  TopCat.ofHom ⟨fun a => ⟨(a.val,0),a.property⟩,
+    (continuous_subtype_val.prodMk continuous_const).subtype_mk _⟩
+
+local notation "smallG" => rectangleZeroGood (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
@@ -133,7 +151,7 @@ variable (q : (
       (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ rowSpace)
     let visible := ({v : sphereSpace | (Subtype.val v,(0 : rowSpace))∈excluded} : Set sphereSpace)ᶜ
     (((Subtype.val : visible → sphereSpace) ⁻¹'
-      prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
+      rectangleZeroGood (f := f) (lo := lo) (hi := hi) (code := code)
         D raw z m ρ sf θ d ds δ C ε x s c R)ᶜ : Set visible)))
 local notation "centerEnergy" => q.val.val
 local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
@@ -148,12 +166,12 @@ variable (H : EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := c
   D raw z m ρ sf θ d ds δ C ε x s c b R q)
 local notation "eS" => energyProductHemisphere R hR centerEnergy
 local notation "eL" => hemi centerEnergy
-local notation "inclP" => deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "inclP" => rectangleZeroInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "f₀" => inclusionGerm (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R q
 local notation "coordS" => H.small
 local notation "coordL" => H.big
 
-variable (NS : Neighborhood q.val) (NL : Neighborhood (deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code)
+variable (NS : Neighborhood q.val) (NL : Neighborhood (rectangleZeroInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R q.val))
 local notation "BoxS" j:max N:max => Subtype.val (neighborhood H.small (carrier H.small H.big f₀ j N))
 local notation "BoxL" j:max => Subtype.val (neighborhood H.big j)
