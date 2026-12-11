@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.SignedNormalTotals
+import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NestedFlagTransport
 
 /-! A monotone map of carrier labels and an actual equivariant map of
 sheet spaces induce a map of the signed double complexes. Forgetting
@@ -6,6 +7,7 @@ all labels gives precisely the signed map of the original spaces. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedResolutionMaps
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Set Function
@@ -45,7 +47,10 @@ theorem raw_horizontal (r k : ℕ) :
   apply on_generators
   intro s
   simp only [LinearMap.comp_apply,horizontal_gen,raw_atom,map_sum,map_smul]
-  rfl
+  apply Finset.sum_congr rfl
+  intro i _
+  apply congrArg (fun a : Atom υ K r k => ((-1:ℤ)^i.val) • gen υ K a)
+  exact Atom.ext rfl rfl
 
 theorem raw_vertical (r k : ℕ) :
     (raw r k).comp (vertical τ N r k)=(vertical υ K r k).comp (raw r (k+1)) := by
@@ -58,7 +63,7 @@ theorem raw_vertical (r k : ℕ) :
   exact Atom.ext rfl (post_face f s.simplex j)
 
 include eq in
-theorem raw_flip (r k : ℕ) : (raw r k).comp (flip τ N r k)=(flip υ K r k).comp (raw r k) := by
+theorem raw_flip (r k : ℕ) : (raw r k).comp (NestedCarrierResolution.flip τ N r k)=(NestedCarrierResolution.flip υ K r k).comp (raw r k) := by
   apply on_generators
   intro s
   simp only [LinearMap.comp_apply,flip_gen,raw_atom]
