@@ -1,3 +1,4 @@
+import CriticalEmbedding.Convergence.PhysicalPacketTransitions
 import CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds
 import CriticalEmbedding.Installation.NativeNaturality
 import GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
@@ -409,6 +410,7 @@ theorem NormalMeanChart.normal_strain_kills_row_kernel («D» : NormalMeanChart 
     rw [meanFrame_range_of_codimension «D» hz imm dim]
     exact normal.self_of_nhds
   obtain ⟨b, repr⟩ := inFrame
+  change («D».frame z) b = Wc z at repr
   have smoothF : ContDiffOn ℝ ∞ Fc e.target :=
     (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
   have smoothW : ContDiffOn ℝ ∞ Wc e.target :=
@@ -447,7 +449,7 @@ theorem NormalMeanChart.normal_strain_kills_row_kernel («D» : NormalMeanChart 
     ring
   have point := DFunLike.congr_fun factor Q
   change integerFeedbackStressRead «D».stress (chartTensorField e T.val z) Q = -2 * inner ℝ b («D».row z Q) at point
-  simpa only [show «D».row z Q = 0 from inKernel, inner_zero_right, mul_zero] using point
+  simpa only [T, packedFieldStrain, show «D».row z Q = 0 from inKernel, inner_zero_right, mul_zero] using point
 
 /-- A finite graded sum of the original placed fields is normal to the same global
 comparison map. The pointwise statement uses only their owner-frame germs and supports. -/
@@ -1013,7 +1015,7 @@ theorem MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response
     exact ForcingJet.linear «D».openDomain inside (integerFeedbackStressRead «D».stress) tensor
   let ev : (Cov →L[ℝ] Cov) →L[ℝ] Cov →L[ℝ] Cov :=
     ContinuousLinearMap.id ℝ (Cov →L[ℝ] Cov)
-  have ev_le : ‖ev‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+  have ev_le := ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := Cov →L[ℝ] Cov)
   have responseJet : ForcingJet N v «D».domain Z
       (fun z ↦ «D».zeroMeanResponse A z («D».readGlobalMeanTensor T z))
       ((2:ℝ)^N * C_U * (‖integerFeedbackStressRead «D».stress‖ * C_T)) :=
@@ -1346,13 +1348,9 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
   let c (j : κ) : StrongDual ℝ (StrongDual ℝ S) := (b.coord j).toContinuousLinearMap
   let L (j : κ) := ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S) (c j)
   let q (j : κ) := ‖c j‖ * (p j + ‖b j‖)
-  have hL (j : κ) : ‖L j‖ ≤ ‖c j‖ := by
-    calc
-      _ ≤ ‖ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S)‖ * ‖c j‖ :=
-        (ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S)).le_opNorm (c j)
-      _ ≤ 1 * ‖c j‖ :=
-        mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_smulRightL_le (norm_nonneg _)
-      _ = _ := one_mul _
+  have hL (j : κ) := ContinuousLinearMap.opNorm_le_bound (σ₁₂ := RingHom.id ℝ)
+    (E := StrongDual ℝ S) (F := StrongDual ℝ S →L[ℝ] StrongDual ℝ S)
+    (L j) (c j).opNorm_nonneg (fun u ↦ ((c j).norm_smulRight_apply u).le)
   refine ⟨C₀, ∑ j, q j, hC₀,
     Finset.sum_nonneg (fun j _ ↦ mul_nonneg (norm_nonneg (c j)) (add_nonneg (hp j) (norm_nonneg (b j)))), ?_⟩
   intro v hv
@@ -2361,6 +2359,18 @@ theorem NormalMeanChart.exists_growing_primary_of_sliced_marked_cell
       rw [lawEq, markEq]
     exact ⟨P₀,j,rfl,HEq.rfl,lawEq,markEq,fullColumn⟩
 
+private theorem mtj_smulRight_smooth {Z V : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {W : Set Z} {r : Z → StrongDual ℝ V} {c : Z → V}
+    (hr : ContDiffOn ℝ ∞ r W) (hc : ContDiffOn ℝ ∞ c W) :
+    ContDiffOn ℝ ∞ (fun x ↦ (r x).smulRight (c x)) W := by
+  let L := ContinuousLinearMap.smulRightL ℝ V V
+  have h := (L.contDiff.comp_contDiffOn hr).clm_apply hc
+  apply h.congr
+  intro x _
+  apply ContinuousLinearMap.ext
+  intro u
+  rfl
+
 /-- Price the original complete degree-zero mean fields from their same named columns.
 The compact collar and all original geometry are fixed before later targets and widths. -/
 theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns
@@ -2404,14 +2414,7 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns
       (fun a _ ↦ (smoothOffset a).smul (smoothColumn a))
   have rankOneSmooth (a : I) :
       ContDiffOn ℝ ∞ (fun x ↦ (response a x).smulRight (column a x)) W := by
-    let L := ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S)
-    have h : ContDiffOn ℝ ∞ (fun x ↦ L (response a x) (column a x)) W :=
-      (L.contDiff.comp_contDiffOn (smoothResponse a)).clm_apply (smoothColumn a)
-    apply h.congr
-    intro x _
-    apply ContinuousLinearMap.ext
-    intro H
-    rfl
+    exact mtj_smulRight_smooth (V := StrongDual ℝ S) (smoothResponse a) (smoothColumn a)
   have sresp : ContDiffOn ℝ ∞ resp W :=
     (ContDiffOn.sum (s := Finset.univ)
       (f := fun a x ↦ (response a x).smulRight (column a x)) (fun a _ ↦ rankOneSmooth a)).sub
@@ -3261,7 +3264,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
   obtain ⟨Cₜ, hCₜ, lowPrice⟩ :=
     exists_physicalMixedSite_demand_norm_bound (κ := ℕ ⊕ ℕ) atlas
   let cap := ‖integerFeedbackStressRead stress‖ * Cₜ
-  have capNonneg : 0 ≤ cap := mul_nonneg (norm_nonneg _) hCₜ
+  have capNonneg : 0 ≤ cap := mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) hCₜ
   let scalar := reserve * (1 + cap)
   have scalarPos : 0 < scalar := mul_pos reservePos (add_pos_of_pos_of_nonneg zero_lt_one capNonneg)
   refine ⟨scalar, scalarPos, ?_⟩
@@ -3272,7 +3275,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
   let unit : ℝ≥0 := ⟨|scalar| * C₀ + (2 : ℝ)^N * Cᵤ * (‖integerFeedbackStressRead stress‖ * Eₙ),
     add_nonneg (mul_nonneg (abs_nonneg _) hC₀)
       (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) N) hCᵤ)
-        (mul_nonneg (norm_nonneg _) hEₙ))⟩
+        (mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) hEₙ))⟩
   refine ⟨unit, ?_⟩
   intro win c s hs B hgrade exponent g Fstar hF μ hμ hμ₁ fine hfine smallFine
     p phase wavelength standard buffer site v i «D» sameStress A G pol bslow fitSlow raw
@@ -3307,7 +3310,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
     apply positive cap scalar capNonneg le_rfl z a plateau («D».readGlobalMeanTensor site.demand z.1)
     rw [«D».readGlobalMeanTensor_eq_fixedStressRead site.demand, Function.comp_apply, sameStress]
     exact ((integerFeedbackStressRead stress).le_opNorm _).trans
-      (mul_le_mul_of_nonneg_left (low i z.1 hz) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_left (low i z.1 hz) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)))
   · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
     have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
     have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
@@ -3400,7 +3403,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
   obtain ⟨Cₜ, hCₜ, lowPrice⟩ :=
     exists_physicalMixedSite_demand_norm_bound (κ := ℕ ⊕ ℕ) atlas
   let cap := ‖integerFeedbackStressRead stress‖ * Cₜ
-  have capNonneg : 0 ≤ cap := mul_nonneg (norm_nonneg _) hCₜ
+  have capNonneg : 0 ≤ cap := mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) hCₜ
   let R : ℝ := 1 + ∑ t : T, reserve t
   have sumNonneg : 0 ≤ ∑ t : T, reserve t :=
     Finset.sum_nonneg (fun t _ ↦ (hReserve t).le)
@@ -3424,7 +3427,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
   have feeNonneg (t : T) : 0 ≤ fee t :=
     add_nonneg (mul_nonneg (abs_nonneg _) (hC₀ t))
       (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) N) (hCᵤ t))
-        (mul_nonneg (norm_nonneg _) hEₙ))
+        (mul_nonneg (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)) hEₙ))
   let unit : ℝ≥0 := ⟨∑ t : T, fee t, Finset.sum_nonneg (fun t _ ↦ feeNonneg t)⟩
   have paidFee (t : T) : fee t ≤ (unit : ℝ) :=
     Finset.single_le_sum (f := fee) (fun u _ ↦ feeNonneg u) (Finset.mem_univ t)
@@ -3464,7 +3467,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
       («D».readGlobalMeanTensor site.demand z.1)
     rw [«D».readGlobalMeanTensor_eq_fixedStressRead site.demand, Function.comp_apply, sameStress]
     exact ((integerFeedbackStressRead stress).le_opNorm _).trans
-      (mul_le_mul_of_nonneg_left (low i z.1 hz) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_left (low i z.1 hz) (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead stress)))
   · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
     have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
     have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
@@ -3830,6 +3833,24 @@ private theorem placedNormalMean_value_le_occupied
     have zero : U.field x = 0 := (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
     simp only [zero, norm_zero, normalMeanOccupiedPrice, if_neg hit, le_rfl]
 
+private theorem material_observed_sum_cap (N : ℕ) (x C : ℝ) (f : Fin N → ℝ)
+    (hx : x ≤ C) (hC : 0 ≤ C) (hN : 1 ≤ N) (each : ∀ i, f i ≤ C) :
+    max x (∑ i, f i) ≤ (N : ℝ) * C := by
+  have one : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  refine max_le (hx.trans ?_) ?_
+  · simpa only [one_mul] using mul_le_mul_of_nonneg_right one hC
+  · calc
+      _ ≤ ∑ _i : Fin N, C := Finset.sum_le_sum fun i _ ↦ each i
+      _ = _ := by simp [nsmul_eq_mul]
+
+private theorem material_mean_loss (a ell τ : ℝ) (ha : 0 < a) (small : a ≤ 1)
+    (paid : ell * τ ≤ 1/160) :
+    a * a ^ (-ell * τ) ≤ a ^ (1 - 1/40 : ℝ) := by
+  calc
+    a * a ^ (-ell * τ) = a ^ (1 + -ell * τ) := by
+      rw [Real.rpow_add ha, Real.rpow_one]
+    _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge ha small (by linarith only [paid])
+
 open scoped NNReal in
 private theorem broad_movement_of_position_and_jets
     {n q cnt : ℕ} {κ «ι» M S BIdx F : Type*}
@@ -3915,27 +3936,19 @@ private theorem broad_movement_of_position_and_jets
       rw [norm_iteratedFDeriv_fderiv]
       exact (finiteNormalMean_observed_jet L means a z hz j.val L.δ v hd.le wide fee
         (fun i ↦ each i j.val hj)).trans feeBound
-    have count1 : (1 : ℝ) ≤ ((grade+3 : ℕ) : ℝ) := by
-      exact_mod_cast (by omega : 1 ≤ grade+3)
     change max ‖f z‖ (∑ j : Fin (grade+3),
       L.δ^j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) ≤ value a z
     rw [value_eq a z]
-    apply max_le
-    · exact actual.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right count1 order0)
-    · calc
-        _ ≤ ∑ _j : Fin (grade+3), perOrder := Finset.sum_le_sum fun j _ ↦ observed j
-        _ = ((grade+3 : ℕ) : ℝ) * perOrder := by simp [nsmul_eq_mul]
+    exact material_observed_sum_cap (grade+3) ‖f z‖ perOrder
+      (fun j ↦ L.δ^j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖)
+      actual order0 (by omega) observed
   · intro prepaid a z _
     have cap : (C : ℝ) ≤ (raw.meanMovement 0 : ℝ) := by exact_mod_cast prepaid
-    have lossPaid : ((raw.mean 0).loss : ℝ) * (params.β + params.η) ≤ 1/160 :=
-      pricedGridParameters_mean0_loss (κ := κ) (q := q) (j := stress) (β := βbasis)
-        (basis := basis) (r := r) (m := m) (rates := rates) site.atlas win raw
-    have hbase : site.amplitude * height ≤ site.amplitude ^ (1 - 1 / 40 : ℝ) := by
-      calc
-        site.amplitude * height =
-            site.amplitude ^ (1 + -((raw.mean 0).loss : ℝ) * (params.β + params.η)) := by
-          rw [Real.rpow_add site.positive, Real.rpow_one]
-        _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [lossPaid])
+    have lossPaid := pricedGridParameters_mean0_loss (κ := κ) (q := q) (j := stress) (β := βbasis)
+      (basis := basis) (r := r) (m := m) (rates := rates) site.atlas win raw
+    have hbase : site.amplitude * height ≤ site.amplitude ^ (1 - 1 / 40 : ℝ) :=
+      material_mean_loss site.amplitude ((raw.mean 0).loss : ℝ) (params.β + params.η)
+        site.positive site.small lossPaid
     change (Real.sqrt site.amplitude)^2 * (((C : ℝ) * height) * L.δ ^ (-3 / 2 : ℝ)) ≤ _
     rw [Real.sq_sqrt site.positive.le]
     calc
@@ -6559,6 +6572,9 @@ end PrescribedPlacedGrid
 section ActualPlacedGrid
 
 open IsManifold
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+attribute [local instance] mtjRelationsClosed mtjSquareNorm
 
 variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _))
   (α : Fin 2 → Pos) (Czero R₀ F₀ E₀ sourceUnit sourceLoss : Fin 2 → ℝ≥0) (components : Fin 2 → ℕ)
@@ -6766,7 +6782,7 @@ private theorem prepaid_pulled_room_rowPart
         simpa only [Real.rpow_zero] using
           (Real.rpow_le_rpow_of_exponent_ge site.positive (entry.trans early.choose_spec.2.1) lossNonpos)
       have fitsBook : (sourceUnit 0 : ℝ) ≤ sourceTariff := by
-        simpa only [mul_one] using mul_le_mul_of_nonneg_left factor (sourceUnit 0).property
+        exact le_mul_of_one_le_right (sourceUnit 0).property factor
       exact ⟨(sourceUnit 0 : ℝ), fitsBook, early.choose_spec.2.2 site.amplitude
         (purchasedParameters).β site.positive entry (purchasedParameters).beta_pos.le v (fit.trans small)⟩
   have maximal (i : «ι») : (L).chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M :=
@@ -6812,7 +6828,8 @@ private theorem prepaid_pulled_room_rowPart
   have cell : y ∈ cellSet a := by
     by_contra outside
     exact live ((physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hy) outside).eq_of_nhds)
-  exact ⟨(overlap a y hy).1, (overlap a y hy).2, rows a y cell⟩
+  refine ⟨(overlap a y hy).1, (overlap a y hy).2, ?_⟩
+  exact rows a y cell
 
 include enough in
 /-- On each occupied cell use its elected room's original material table and forcing quote.
@@ -7100,7 +7117,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     simpa only [Real.rpow_zero] using
       (Real.rpow_le_rpow_of_exponent_ge site.positive site.small lossNonpos)
   have fitsBook : (sourceUnit 0 : ℝ) ≤ sourceTariff := by
-    simpa only [mul_one] using mul_le_mul_of_nonneg_left factor (sourceUnit 0).property
+    exact le_mul_of_one_le_right (sourceUnit 0).property factor
   have hδ : 0 < (L).δ := Real.rpow_pos_of_pos site.positive _
   have fine : (L).δ ≤ site.amplitude^(blockExponent r) := by
     change site.amplitude^site.exponent ≤ _
@@ -7208,6 +7225,9 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     have point := congrArg (fun f : ChartForm X ↦ f u t) (collapse i hy.2)
     change residual i y u t = quarticPacketComponent ((L).chart i) u t (L).demand.val y -
       quarticPacketComponent ((L).chart i) u t T.val y at point
+    change continuum y - quarticPacketComponent ((L).chart i) u t (L).demand.val y +
+        residual i y u t =
+      continuum y - quarticPacketComponent ((L).chart i) u t T.val y
     rw [point]
     ring
   change Nonempty (QuarticComponentJet (fun y ↦ continuum y -
@@ -7689,7 +7709,7 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     unfold packetTransportPrice
     positivity
   let fee : Fin (p+1) → ℝ≥0 := fun k ↦ ⟨forcingTransitionPrice A (J+1) *
-    (‖normalMeanStressReader j‖ * (roomFee k:ℝ)), mul_nonneg hp (mul_nonneg (norm_nonneg _) (roomFee k).property)⟩
+    (‖normalMeanStressReader j‖ * (roomFee k:ℝ)), mul_nonneg hp (mul_nonneg (ContinuousLinearMap.opNorm_nonneg (normalMeanStressReader j)) (roomFee k).property)⟩
   apply MaterialGridMeanData.exists_prepaid_placed_grade_rowPart_of_room_prices
     (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
     (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
@@ -7770,6 +7790,7 @@ theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
         (iteratedFDerivWithin ℝ j cutMean ob.target) ob.target := by
   classical
   intro P₀ menu mother ν weight H R cov kernel physicalMean cutMean
+  letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp G.compactAngle
   let B := P₀.family d z₀.1
   have active : z₀.1 ∈ P₀.tube.centerWindow :=
     (pol a).active z₀.1 z₀ (G.labels z₀ a).1 (G.labels z₀ a).2
@@ -7861,6 +7882,7 @@ private theorem centerIntegral_eqOn_of_source_sign
         ∂L.nativeMeasure)) O := by
   classical
   intro L τ intensity family ν read positive
+  letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp G.compactAngle
   have injective : Function.Injective read := by
     intro p q same
     apply L.transport.injective
@@ -7900,7 +7922,7 @@ private theorem centerIntegral_eqOn_of_source_sign
       change normalMeanStressReader «D».stress (L.transport (L.transport.symm
         (L.scalar (d : ℝ) x offset θ •
           «D».readGlobalMeanTensor T (L.observation (d : ℝ) x offset)))) = _
-      rw [L.transport.apply_symm_apply, observed, map_smul]
+      rw [L.transport.apply_symm_apply, observed, map_smul] <;> rfl
     calc
       _ = (B.reweight (fun _ : ↥Kθ ↦ intensity x θ)).chartMean (site.chart i) θ z := rfl
       _ = intensity x θ • B.chartMean (site.chart i) θ z :=
@@ -8040,8 +8062,9 @@ private theorem cutSlot_zero_off {J : Type*} [Fintype J] (m : PolynomialMark J n
     (ρ : ℝ) (y u v : X) (off : ρ • y ∉ tsupport χ) :
     m.cutSlot χ coord grade multi ρ y u v = 0 := by
   let amp := m.chartAmplitude χ coord grade multi true
+  have scaleCont : Continuous (fun w : X ↦ ρ • w) := continuous_const.smul continuous_id
   have outside : ∀ᶠ w in 𝓝 y, ρ • w ∉ tsupport χ :=
-    (continuous_const.smul continuous_id).continuousAt.preimage_mem_nhds
+    (scaleCont.continuousAt (x := y)).preimage_mem_nhds
       ((isClosed_tsupport χ).isOpen_compl.mem_nhds off)
   have vanish (im : Bool) : amp im ρ =ᶠ[𝓝 y] fun _ ↦ 0 := by
     filter_upwards [outside] with w hw
@@ -8116,7 +8139,7 @@ theorem SpatialGaussianFamily.Coefficients.physicalAmplitude_cutSlot
       apply «D».ofNativeSlots.continuous.comp
       exact continuous_pi fun j ↦ ((smooth _ _).continuous.comp continuous_subtype_val)
     let law := L.siteLaw x
-    have law_eq : law = G.law₀.withDensity (fun θ ↦ (G.weights a x θ : ℝ≥0∞)) := G.mother_law pol a z₀
+    have law_eq : law = G.law₀.withDensity (fun θ ↦ (G.weights a x θ : ENNReal)) := G.mother_law pol a z₀
     letI : IsFiniteMeasure law := by
       rw [law_eq]
       exact compactMaterialHaar_weight_finite G.law₀ _ (G.weightsContinuous a x)
@@ -8343,17 +8366,19 @@ private theorem placed_mean_component_jet
       mean x p q = _
     rw [center hxO,reading.eq_strain smooth chart slope «D».openDomain x hx p q,hcut,one_mul,
       ← «D».readGlobalMeanTensor_slot T x p q]
-    change _ - -_ - _ = (_ + _) - _
-    ring
+    let v₀ := «D».stress.symm (symmetricSquareProduct X p q)
+    change («D».readGlobalMeanTensor T x) v₀ - -(w x v₀) - phys x v₀ =
+      ((«D».readGlobalMeanTensor T x) v₀ + w x v₀) - phys x v₀
+    rw [sub_neg_eq_add]
   have flip : raw = fun x ↦ -residual x := funext fun _ ↦ (neg_sub _ _).symm
   rw [flip] at germ
   have smoothError : ContDiffAt ℝ ∞ error z :=
-    (read.contDiff.comp_contDiffAt regResidual.neg).congr_of_eventuallyEq germ
+    (read.contDiff.comp_contDiffAt z regResidual.neg).congr_of_eventuallyEq germ
   have transported : ‖iteratedFDeriv ℝ j error z‖ ≤ ‖read‖*fee := by
     rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds,read.iteratedFDeriv_comp_left regResidual.neg (by simp)]
     apply (read.norm_compContinuousMultilinearMap_le _).trans
     rw [iteratedFDeriv_neg_apply,norm_neg]
-    exact mul_le_mul_of_nonneg_left bound (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_left bound (ContinuousLinearMap.opNorm_nonneg read)
   exact quadrature_bilinear_jet (O := Set.univ) (f := error) isOpen_univ (mem_univ z)
     (smoothError.of_le (by simp)).contDiffWithinAt hδ
     (mul_le_mul_of_nonneg_left transported (pow_nonneg hδ j)) u v
@@ -8402,7 +8427,7 @@ theorem SpatialGaussianFamily.exists_placed_history_center_mean_jet_of_cutoff_si
   refine ⟨r,hr,cap,s,hs,?_⟩
   intro m N
   obtain ⟨C,hC,paid⟩ := buy m N
-  refine ⟨‖read‖*C,mul_nonneg (norm_nonneg _) hC,?_⟩
+  refine ⟨‖read‖*C,mul_nonneg (ContinuousLinearMap.opNorm_nonneg read) hC,?_⟩
   intro d hd radii positive
   let phys := fun x : X ↦ ∑ a : I, (G.transport a)
     (∫ y, ((L a).atNativeCenter x).physicalAmplitude (packet d) y d ∂(L a).nativeMeasure)
@@ -8528,7 +8553,8 @@ private theorem exists_collar_cutoff_sign (centers K : Set X) (compact : IsCompa
     (interior K) compact₀ (G.menu a).compactCutoff isOpen_interior fit)
   have small : ∀ᶠ b in 𝓝[>] (0:ℝ), ∀ a : I, b < (tube a).cap :=
     eventually_all.2 fun a ↦ (eventually_lt_nhds (tube a).positive).filter_mono nhdsWithin_le_nhds
-  obtain ⟨b,hb,travel⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+  have above : ∀ᶠ b in 𝓝[>] (0:ℝ), 0 < b := self_mem_nhdsWithin
+  obtain ⟨b,hb,travel⟩ := (above.and small).exists
   refine ⟨O,isOpen_interior,chartO,observe,b,hb,?_⟩
   intro d hd radii t strength mark
   intro a z hz
@@ -8699,15 +8725,15 @@ theorem SpatialGaussianFamily.exists_power_placed_history_center_mean_jet
     G.exists_power_history_continuum_jet_remainder pol T scalar degree positive small radius coeff centers compact obsDomain
   obtain ⟨O,openO,chartO,observe,b,hb,sign⟩ := exists_collar_cutoff_sign G pol centers K compact buffer inside
   have nonzero : ∀ᶠ d in 𝓝[>] (0:ℝ), d^exponent ≠ 0 := by
-    filter_upwards [self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)] with d hd
-    exact (Real.rpow_pos_of_pos hd exponent).ne'
+    have above : ∀ᶠ d in 𝓝[>] (0:ℝ), 0 < d := self_mem_nhdsWithin
+    exact above.mono fun d hd ↦ (Real.rpow_pos_of_pos hd exponent).ne'
   obtain ⟨η,hη,flight⟩ := exists_gaussian_radius_width (ρ := fun d : ℝ ↦ d^exponent) b hb
     (gaussian_power_effective_radius small) nonzero
   refine ⟨V,support,min r η,lt_min hr hη,fun a ↦ (min_le_left ..).trans (cap a),?_⟩
   intro m
   obtain ⟨C,hC,paid⟩ := buy m
   let read := normalMeanStressReader «D».stress
-  refine ⟨‖read‖*C,mul_nonneg (norm_nonneg _) hC,?_⟩
+  refine ⟨‖read‖*C,mul_nonneg (ContinuousLinearMap.opNorm_nonneg read) hC,?_⟩
   intro d hd strength mark
   have hd₀ : d ∈ Ioc (0:ℝ) r := ⟨hd.1,hd.2.trans (min_le_left ..)⟩
   have reaches (a : I) : G.radius a d ≠ 0 ∧ |d/G.radius a d| ≤ b := by
@@ -8731,6 +8757,147 @@ theorem SpatialGaussianFamily.exists_power_placed_history_center_mean_jet
     (reading d) openO center (obsDomain hz) (observe hz) plateau j hδ u v regular (bound j hj)
 
 end MovingCutHermitian
+
+
+section PlacedResidualJets
+
+variable {n : ℕ}
+local notation "X" => CriticalEmbedding.E n
+
+private theorem placed_offset_jet (g : X → ℝ) (Ω : Set X)
+    (op : IsOpen Ω) (reg : ContDiffOn ℝ ∞ g Ω) (c Y : X) (d : ℝ)
+    (hd : 0 < d) (hit : c + d • Y ∈ Ω) (q : ℕ) :
+    ‖iteratedFDeriv ℝ q (fun y ↦ g (c + d • y)) Y‖ =
+      d^q * ‖iteratedFDeriv ℝ q g (c + d • Y)‖ := by
+  let x := c + d • Y
+  obtain ⟨χ,B,hχ,_,supp,_,openB,body,one⟩ :=
+    Smoothing.exists_buffer_cutoff (inner := ({x} : Set X)) isCompact_singleton op
+      (Set.singleton_subset_iff.mpr hit)
+  let f := fun p ↦ χ p * g p
+  have sm : ContDiff ℝ ∞ f := by
+    rw [contDiff_iff_contDiffAt]
+    intro p
+    by_cases hp : p ∈ Ω
+    · exact hχ.contDiffAt.mul (reg.contDiffAt (op.mem_nhds hp))
+    have off : p ∉ tsupport χ := fun h ↦ hp (supp h)
+    have zero : f =ᶠ[𝓝 p] fun _ ↦ (0 : ℝ) := by
+      filter_upwards [(isClosed_tsupport χ).isOpen_compl.mem_nhds off] with t ht
+      exact (congrArg (fun a ↦ a * g t) (image_eq_zero_of_notMem_tsupport ht)).trans (zero_mul _)
+    exact (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq zero
+  have same : g =ᶠ[𝓝 (c + d • Y)] f := by
+    filter_upwards [openB.mem_nhds (body (Set.mem_singleton x))] with t ht
+    simp only [f, one ht, one_mul]
+  have aff : ContinuousAt (fun y : X ↦ c + d • y) Y := by fun_prop
+  have pulled : (fun y ↦ g (c + d • y)) =ᶠ[𝓝 Y] (fun y ↦ f (c + d • y)) :=
+    same.comp_tendsto aff
+  rw [(pulled.iteratedFDeriv ℝ q).eq_of_nhds, (same.iteratedFDeriv ℝ q).eq_of_nhds]
+  let shift := fun y : X ↦ f (c + y)
+  have hfq : ContDiff ℝ q f := sm.of_le (by simp)
+  have hs : ContDiff ℝ q shift := hfq.comp ((contDiff_const (c := c)).add contDiff_id)
+  have scaled := congrFun (iteratedFDeriv_comp_const_smul (i := q) (f := shift) d hs) Y
+  change ‖iteratedFDeriv ℝ q (fun y ↦ shift (d • y)) Y‖ = _
+  rw [scaled, norm_smul, norm_pow, Real.norm_of_nonneg hd.le]
+  exact congrArg (fun A ↦ d^q * ‖A‖) (iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=f) q c (d • Y))
+
+/-- A fixed-slot error measured at the Gaussian offset is charged in the
+observing chart with the actual wavelength d². Both tangent slots move with
+the chart transition. The residual identity need only hold near the sample. -/
+theorem observed_offset_form_jet (Ω U : Set X) (op : IsOpen Ω) (ou : IsOpen U)
+    (R : X → X) (smooth : ContDiffOn ℝ ∞ R U) (maps : MapsTo R U Ω)
+    («G» : X → ChartForm X) (reg : ContDiffOn ℝ ∞ «G» Ω) (res : X → X → X → ℂ)
+    (z c Y : X) (hz : z ∈ U) (k : ℕ) (δ d T C : ℝ) (hδ : 0 < δ) (small : δ ≤ 1)
+    (hd : 0 < d) (hT : 0 ≤ T) (hC : 0 ≤ C) (center : R z = c + d • Y)
+    (same : ∀ᶠ x in 𝓝 (R z), ∀ u t, «G» x u t = (res x u t).re)
+    (transition : ∀ p, 1 ≤ p → p ≤ k+1 → ‖iteratedFDeriv ℝ p R z‖ ≤ T^p)
+    (offset : ∀ q ≤ k, ∀ u t : X, d^q *
+      ‖iteratedFDeriv ℝ q (fun y ↦ (res (c + d • y) u t).re) Y‖ ≤ C * ‖u‖ * ‖t‖)
+    (a b : X) :
+    Nonempty (QuarticComponentJet
+      (fun y ↦ (res (R y) (fderiv ℝ R y a) (fderiv ℝ R y b)).re) z k δ
+      ((packetTransportPrice T k * (max 1 ((δ / d^2)^k) * C)) * (‖a‖*‖b‖))) := by
+  let price := max 1 ((δ / d^2)^k) * C
+  have hc : 0 ≤ price := mul_nonneg (le_trans zero_le_one (le_max_left _ _)) hC
+  have source (q : ℕ) (hq : q ≤ k) (u t : X) :
+      δ^q * ‖iteratedFDeriv ℝ q (fun x ↦ «G» x u t) (R z)‖ ≤ price * ‖u‖ * ‖t‖ := by
+    have slots : ContDiffOn ℝ ∞ (fun x ↦ «G» x u t) Ω :=
+      (reg.clm_apply contDiffOn_const).clm_apply contDiffOn_const
+    have germ : (fun x ↦ «G» x u t) =ᶠ[𝓝 (R z)] (fun x ↦ (res x u t).re) :=
+      same.mono fun _ h ↦ h u t
+    have aff : Tendsto (fun y : X ↦ c + d • y) (𝓝 Y) (𝓝 (R z)) := by
+      rw [center]
+      exact (show ContinuousAt (fun y : X ↦ c + d • y) Y by fun_prop)
+    have eq : (fun y ↦ «G» (c + d • y) u t) =ᶠ[𝓝 Y] (fun y ↦ (res (c + d • y) u t).re) :=
+      germ.comp_tendsto aff
+    have h := offset q hq u t
+    rw [← (eq.iteratedFDeriv ℝ q).eq_of_nhds,
+      placed_offset_jet _ Ω op slots c Y d hd (center ▸ maps hz), ← mul_assoc,
+      ← mul_pow, ← sq, ← center] at h
+    have paid := packetTransport_width_conversion (pow_pos hd 2) hδ.le
+      (mul_nonneg (mul_nonneg hC (norm_nonneg u)) (norm_nonneg t)) hq h
+    simpa only [price, mul_assoc] using paid
+  have bound := packetTransport_chart_jet op ou R smooth maps «G» reg z hz k δ T price
+    hδ small hT hc transition source a b
+  have der := smooth.fderiv_of_isOpen ou (m := ∞) (by simp)
+  let f := fun y ↦ «G» (R y) (fderiv ℝ R y a) (fderiv ℝ R y b)
+  have hf : ContDiffOn ℝ ∞ f U :=
+    ((reg.comp smooth maps).clm_apply (der.clm_apply contDiffOn_const)).clm_apply
+      (der.clm_apply contDiffOn_const)
+  have eq : (fun y ↦ (res (R y) (fderiv ℝ R y a) (fderiv ℝ R y b)).re) =ᶠ[𝓝 z] f := by
+    filter_upwards [(smooth.continuousOn.continuousAt (ou.mem_nhds hz)).eventually same] with y hy
+    exact (hy _ _).symm
+  refine ⟨⟨U,ou,hz,?_,?_⟩⟩
+  · have hk : ContDiffAt ℝ k f z := (hf.contDiffAt (ou.mem_nhds hz)).of_le (by simp)
+    exact (hk.congr_of_eventuallyEq eq).contDiffWithinAt
+  · rw [iteratedFDerivWithin_of_isOpen k ou hz, (eq.iteratedFDeriv ℝ k).eq_of_nhds]
+    exact bound
+
+/-- Convert the measured stress rows and the true real strain to a bilinear
+chart error before transporting both derivative slots. The input price is
+on the undivided residual in normalized offset coordinates. -/
+theorem observed_placed_residual_jet {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (F : M → E (criticalDim n)) (hF : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,E (criticalDim n)) ∞ F)
+    (V : QuarticModeField n M) (σ : ℝ) (Ω U : Set X) (op : IsOpen Ω) (ou : IsOpen U)
+    (inside : Ω ⊆ e.target) (R : X → X) (smooth : ContDiffOn ℝ ∞ R U) (maps : MapsTo R U Ω)
+    (carrier : X → ℂ) (p r : X → StrongDual ℝ S) (res : X → X → X → ℂ)
+    (wave : ContDiffOn ℝ ∞ carrier Ω) (sr : ContDiffOn ℝ ∞ p Ω) (si : ContDiffOn ℝ ∞ r Ω)
+    (z c Y : X) (hz : z ∈ U) (k : ℕ) (δ d T C : ℝ) (hδ : 0 < δ) (small : δ ≤ 1)
+    (hd : 0 < d) (hT : 0 ≤ T) (hC : 0 ≤ C) (center : R z = c + d • Y)
+    (actual : ∀ᶠ x in 𝓝 (R z), ∀ u t : X,
+      let v := j.symm (symmetricSquareProduct X u t)
+      (quarticPacketComponent e u t (linearStrain (I := 𝓘(ℝ,X)) σ F V.realField) x : ℂ) +
+        Complex.I * (quarticPacketComponent e u t (linearStrain (I := 𝓘(ℝ,X)) σ F V.imagField) x : ℂ) -
+        carrier x * ((p x v : ℂ) + Complex.I * (r x v : ℂ)) = res x u t)
+    (transition : ∀ l, 1 ≤ l → l ≤ k+1 → ‖iteratedFDeriv ℝ l R z‖ ≤ T^l)
+    (offset : ∀ q ≤ k, ∀ u t : X, d^q *
+      ‖iteratedFDeriv ℝ q (fun y ↦ (res (c + d • y) u t).re) Y‖ ≤ C * ‖u‖ * ‖t‖)
+    (a b : X) :
+    Nonempty (QuarticComponentJet
+      (fun y ↦ (res (R y) (fderiv ℝ R y a) (fderiv ℝ R y b)).re) z k δ
+      ((packetTransportPrice T k * (max 1 ((δ / d^2)^k) * C)) * (‖a‖*‖b‖))) := by
+  let read := normalMeanStressReader j
+  let strain := chartTensorField e (linearStrain (I := 𝓘(ℝ,X)) σ F V.realField)
+  let err := fun x ↦ strain x - ((carrier x).re • read (p x) - (carrier x).im • read (r x))
+  have hs : ContDiffOn ℝ ∞ strain Ω :=
+    (chart_strain_contDiffOn F hF σ ⟨V.realField,V.realSmooth⟩ e he).mono inside
+  have reg : ContDiffOn ℝ ∞ err Ω :=
+    hs.sub (((Complex.reCLM.contDiff.comp_contDiffOn wave).smul
+      (read.contDiff.comp_contDiffOn sr)).sub ((Complex.imCLM.contDiff.comp_contDiffOn wave).smul
+      (read.contDiff.comp_contDiffOn si)))
+  refine observed_offset_form_jet Ω U op ou R smooth maps err reg res z c Y hz k δ d T C hδ small
+    hd hT hC center ?_ transition offset a b
+  filter_upwards [actual] with x hx
+  intro u t
+  let v := j.symm (symmetricSquareProduct X u t)
+  change quarticPacketComponent e u t (linearStrain (I := 𝓘(ℝ,X)) σ F V.realField) x -
+    ((carrier x).re * p x v - (carrier x).im * r x v) = _
+  simpa only [v, Complex.sub_re, Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, zero_mul, one_mul, mul_zero,
+    sub_zero, zero_add, add_zero] using congrArg Complex.re (hx u t)
+
+end PlacedResidualJets
 
 end CriticalEmbedding.Endpoint
 
