@@ -1353,6 +1353,60 @@ theorem primary_projection_of_position_remainder (S T : FixedGaussianSite n M)
     simp only [ContinuousLinearMap.sub_apply,inner_sub_left,inner_sub_right]
     ring
 
+/-- Multiplication by the room amplitude contributes both differentiated
+amplitude terms to the metric variation.  Price the actual tangential
+pairings separately, at the scale of the registered packet. -/
+theorem primary_projection_of_spatial_mask (S T : FixedGaussianSite n M)
+    (chart : T.chart = S.chart) (F : M → Y) (smoothF : ContMDiff IM IY ∞ F)
+    (σ : ℝ) (u v : X) (m : ℕ) (δ : Pos) (Ω Z : Set X) (op : IsOpen Ω)
+    (seen : Z ⊆ Ω) (inside : Ω ⊆ S.chart.target)
+    (θ : X → ℝ) (placed : S.localReal = fun x ↦ θ x • T.localReal x) (A B C L : ℝ)
+    (amplitude : ForcingJet m δ Ω Z θ A)
+    (slope : ForcingJet m δ Ω Z (fderiv ℝ θ) B)
+    (source : ForcingJet m δ Ω Z (T.sourceProjection F σ u v) C) :
+    let G := F ∘ (S.chart.symm : X → M)
+    (∀ w : X, ForcingJet m δ Ω Z
+      (fun x ↦ σ⁻¹ * inner ℝ (fderiv ℝ G x w) (T.localReal x)) (L*‖w‖)) →
+    ForcingJet m δ Ω Z (S.sourceProjection F σ u v)
+      ((2:ℝ)^m*A*C + (2:ℝ)^(m+1)*B*L*‖u‖*‖v‖) := by
+  intro G tangent
+  have evaluate (w : X) : ForcingJet m δ Ω Z (fun x ↦ fderiv ℝ θ x w) (B*‖w‖) := by
+    let ev : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ w
+    have bound : ‖ev‖ ≤ ‖w‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun f ↦ (f.le_opNorm w).trans_eq (mul_comm _ _))
+    exact (ForcingJet.linear op seen ev slope).increase
+      ((mul_le_mul_of_nonneg_right bound slope.budget.2.1).trans_eq (mul_comm _ _))
+  have mixed := ForcingJet.add op seen (ForcingJet.product op seen (evaluate v) (tangent u))
+    (ForcingJet.product op seen (evaluate u) (tangent v))
+  have allTerms := ForcingJet.add op seen (ForcingJet.product op seen amplitude source) mixed
+  apply ForcingJet.congr op seen (allTerms.increase (show _ ≤
+    (2:ℝ)^m*A*C + (2:ℝ)^(m+1)*B*L*‖u‖*‖v‖ by rw [pow_succ (2:ℝ) m]; exact le_of_eq (by ring)))
+  intro x hx
+  have hG : DifferentiableAt ℝ G x :=
+    (((smoothF.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x
+      (inside hx)).contDiffAt (S.chart.open_target.mem_nhds (inside hx))).differentiableAt (by simp)
+  have reading (D₀ : FixedGaussianSite n M) (same : D₀.chart = S.chart) :
+      D₀.sourceProjection F σ u v x = σ⁻¹*(inner ℝ (fderiv ℝ G x u) (fderiv ℝ D₀.localReal x v)+
+        inner ℝ (fderiv ℝ D₀.localReal x u) (fderiv ℝ G x v)) := by
+    have h := primaryGaussianProjection_metric D₀ F smoothF σ x u v (by simpa only [same] using inside hx)
+    rw [same] at h
+    have deriv := (increments_inducedMetric_hasDerivAt G D₀.localReal x u v hG
+      (D₀.local_smooth.1.differentiable (by simp) x)).deriv
+    change incrementsCoordinateMetricVariation G D₀.localReal x u v = _ at deriv
+    exact h.trans (congrArg (fun a : ℝ ↦ σ⁻¹*a) deriv)
+  have dθ := (amplitude.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  have dT := T.local_smooth.1.differentiable (by simp) x
+  change S.sourceProjection F σ u v x = θ x * T.sourceProjection F σ u v x +
+    (fderiv ℝ θ x v * (σ⁻¹ * inner ℝ (fderiv ℝ G x u) (T.localReal x)) +
+     fderiv ℝ θ x u * (σ⁻¹ * inner ℝ (fderiv ℝ G x v) (T.localReal x)))
+  rw [reading S rfl, reading T chart, placed, (dθ.hasFDerivAt.smul dT.hasFDerivAt).fderiv]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, inner_add_left, inner_add_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (T.localReal x) (fderiv ℝ G x v)]
+  ring
+
+#print axioms CriticalEmbedding.Convergence.primary_projection_of_spatial_mask
+
 open PrimaryGaussianTransport in
 /-- Project the actual frozen material on the source chart of its elected forward
 node. The Taylor error loses one wavelength. The annular correction is already a
