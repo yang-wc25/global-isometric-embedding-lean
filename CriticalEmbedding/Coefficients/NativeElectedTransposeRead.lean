@@ -1,6 +1,9 @@
 import CriticalEmbedding.Coefficients.NativeRotatedResidualDerivative
 import CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
 import CriticalEmbedding.Coefficients.NativeElectedFrameRank
+import CriticalEmbedding.Coefficients.NativeOriginalFourDirectionSelection
+import CriticalEmbedding.Coefficients.NativeTransportedTranspose
+import CriticalEmbedding.Coefficients.NativeNormalCoefficientVariation
 
 /-! Reading the material and angular derivatives with the normal
 coefficients recovered from this complete elected packet. -/
@@ -46,11 +49,11 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
@@ -68,7 +71,7 @@ local notation "hi₄" => materialPulseUpper 4
 local notation "width" => (materialPulseInterval 4).2.1
 local notation "axis" => fundedTorusAxis n
 local notation "Φ" => masterSlowMap axis raw
-local notation "Hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
+local notation "Hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
 
 /-- Chart speeds and intrinsic material speeds agree in the complete
 original register. -/
@@ -98,25 +101,25 @@ theorem masterSpeed_in_chart (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     _ = _ := DFunLike.congr_fun natural (T.symm v)
 
 variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B)
   (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
   (q : Fin (Module.finrank ℝ Raw) → ℝ)
-  (rot : OriginalFourRotation b D raw z m ρ sf θ d ds δ C code ε width.le radius B imm q)
+  (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B imm q)
 
 local notation "A" => materialRawDecode (n := n) q
-local notation "Col" => electedSliceColumn D raw z m ρ sf θ d ds ε δ C code width.le radius B spray A
+local notation "Col" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A
 
 /-- For the elected coupling and all physical phases, the canonical
 transpose recovery is the unique full physical coefficient vector. Its
 weak action on the held kernel is the original polar equation. -/
 theorem physical_transpose_solution (weight : Fin 4 → M → ℝ) (rad : ℝ)
-    (geom : ElectedPulseGeometry D raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (p : M → Icc lo₄ hi₄) (x : M) (a : Angles) {h r : ℕ}
-    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x)
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x)
     (ξ η : TangentSpace IM x →L[ℝ] ℝ) :
     let t := fun y => physicalPulseCoordinate width (p y)
     let G := Hold (x,a,p x)
-    let R := originalFourierResidual D raw z sf ds x (fun l => (Col t l x).toLinearMap) a
+    let R := originalFourierResidual «D» raw z sf ds x (fun l => (Col t l x).toLinearMap) a
     let F := completePacketOperator names basis G R
     let L := originalPolarRow x ξ η
     let e := NativeNormalCoefficients.coefficients F.toContinuousLinearMap L.toContinuousLinearMap
@@ -126,7 +129,7 @@ theorem physical_transpose_solution (weight : Fin 4 → M → ℝ) (rad : ℝ)
       ∀ e' : Fin h → ℝ,(∀ T,∑ j,e' j*F T j=L T) → e'=e) := by
   intro t G R F L e
   have held : ExactHeldMap n G := ((geom.choose_spec.2.2.1 (x,a,p x)).1).1
-  have eq := electedSlice_compression D raw z m ρ sf θ d ds ε δ C code width radius B spray A p x a
+  have eq := electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code width radius B spray A p x a
   have ontoR : Surjective (R.domRestrict G.ker) := by
     rw [eq]
     exact (rot.2.1 (x,a,p x)).2
@@ -156,7 +159,7 @@ def physicalWeakReader (x : M) {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ 
 
 theorem physicalWeakReader_on_normal (x : M) {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (v : Nrm x) :
-    physicalWeakReader x names basis e (v:Amb) = weakNormalCovector names basis e v := by
+    physicalWeakReader (f := f) x names basis e (v:Amb) = weakNormalCovector names basis e v := by
   change weakNormalCovector names basis e ((Nrm x).orthogonalProjectionOnto v)=_
   rw [(Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self v]
 
@@ -181,7 +184,7 @@ private theorem read_estimate {X Z W : Type*} [NormedAddCommGroup X] [NormedSpac
 
 section Trace
 
-variable {N : ℕ} (data : Recipe M D.beforePulse 4) (cols : InitialColumns M N D.beforePulse 4)
+variable {N : ℕ} (data : Recipe M «D».beforePulse 4) (cols : InitialColumns M N «D».beforePulse 4)
   (initial : M → CriticalEmbedding.E N) (st : State M N) (valid : cols.Valid (n := n) data initial)
   (carry : Carries (n := n) initial st) (rp : Scale) (c : M)
 
@@ -190,8 +193,8 @@ local notation "time" => (fun x : M => physicalPulseCoordinate width (pulse x))
 local notation "chart" => extChartAt IM c
 local notation "p₀" => (fun u : Model => (pulse (chart.symm u)).val)
 local notation "φ" => (Φ ∘ chart.symm)
-local notation "H" => nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
-local notation "R" => rotatedChartResidual D raw z m ρ sf θ d ds ε δ C code width.le radius B spray A time b c
+local notation "H" => nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+local notation "R" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A time b c
 
 /-- The two slow errors in the complete elected frame, tested by the
 same physical normal coefficient e. The price is set before the terminal
@@ -200,10 +203,10 @@ theorem physical_transpose_slow_price
     (hw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i)) (hp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (nativeWindowSolution D raw z m ρ θ ds ε))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (nativeWindowSolution «D» raw z m ρ θ ds ε))
     (K : Set M) (hK : IsCompact K) (subK : K⊆chart.source) :
     ∃ B₁ B₂ : ℝ,0<B₁ ∧ 0<B₂ ∧ ∀ x∈K,∀ s : ℝ,0<s →
-      ∀ (r h : ℕ) (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+      ∀ (r h : ℕ) (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
         (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ)
         (Q : StressCoordinateModel n) (v : Model),
       let u := chart x
@@ -216,10 +219,10 @@ theorem physical_transpose_slow_price
       let fastR := fderiv ℝ R (u,a,0) (0,fderiv ℝ φ u v,0)
       |s*(J (dG Q)+T (dR Q))-(J (fastG Q)+T (fastR Q))| ≤
         s*(‖J‖*B₁+‖T‖*B₂)*‖v‖*‖Q‖ := by
-  obtain ⟨B₁,p₁,est₁⟩ := incoming_held_slow_bound D raw z m ρ θ d ds ε δ C code b c
+  obtain ⟨B₁,p₁,est₁⟩ := incoming_held_slow_bound «D» raw z m ρ θ d ds ε δ C code b c
     data cols initial st valid carry rp hw hp hf hd hs K hK subK
-  have ht := normalizedIncoming_smooth D data cols initial st valid carry rp hw hp
-  obtain ⟨B₂,p₂,est₂⟩ := rotatedResidual_slow_bound D raw z m ρ sf θ d ds ε δ C code width.le radius B spray
+  have ht := normalizedIncoming_smooth «D» data cols initial st valid carry rp hw hp
+  obtain ⟨B₂,p₂,est₂⟩ := rotatedResidual_slow_bound «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray
     A time b c hf hflag hsite ht K hK subK
   refine ⟨B₁,B₂,p₁,p₂,?_⟩
   intro x hx s hs' r h names basis e Q v u a J T dG dR fastG fastR
@@ -233,8 +236,8 @@ theorem physical_transpose_fast_value
     (hw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i)) (hp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (nativeWindowSolution D raw z m ρ θ ds ε))
-    (x : M) (hx : x∈chart.source) (s : ℝ) {r h : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (nativeWindowSolution «D» raw z m ρ θ ds ε))
+    (x : M) (hx : x∈chart.source) (s : ℝ) {r h : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (Q : StressCoordinateModel n) (v : Model) :
     let u := chart x
     let a := centeredMaterialAngle Φ s x
@@ -245,20 +248,20 @@ theorem physical_transpose_fast_value
     let cg := fderiv ℝ H (u,a,p₀ u) (0,ω,0)
     let cr := fderiv ℝ R (u,a,0) (0,ω,0)
     physicalPaidReader names e (cg Q)+physicalWeakReader x names basis e (cr Q) =
-      paidNormalCovector names e (fastHeldRows D raw z d δ C code x stress angle ω) +
-      ∑ l,installedOptionalMask D sf ds l x * originalSquare (I := IM) x (terminalCovector D raw z x l) stress *
-        terminalCovector D raw z x l tangent *
+      paidNormalCovector names e (fastHeldRows «D» raw z d δ C code x stress angle ω) +
+      ∑ l,installedOptionalMask «D» sf ds l x * originalSquare (I := IM) x (terminalCovector «D» raw z x l) stress *
+        terminalCovector «D» raw z x l tangent *
         weakNormalCovector names basis e (fastFourierColumn z (fun j => Col time j x) angle l) := by
   intro u a angle ω tangent stress cg cr
-  have ht := normalizedIncoming_smooth D data cols initial st valid carry rp hw hp
+  have ht := normalizedIncoming_smooth «D» data cols initial st valid carry rp hw hp
   have lift : (fun j => (a j:Real.Angle))=angle := funext fun j => Real.Angle.coe_toReal _
-  have rate : ω=mvfderiv IM Φ x tangent := masterSpeed_in_chart D raw hf c x hx v
+  have rate : ω=mvfderiv IM Φ x tangent := masterSpeed_in_chart «D» raw hf c x hx v
   have pmark : p₀ u=(pulse x).val := congrArg (fun y => (pulse y).val) (chart.left_inv hx)
-  have paid (i : Fin (D.beforePulse+1)) : (cg Q) i=fastHeldRows D raw z d δ C code x stress angle ω i := by
+  have paid (i : Fin («D».beforePulse+1)) : (cg Q) i=fastHeldRows «D» raw z d δ C code x stress angle ω i := by
     change (fderiv ℝ H (u,a,p₀ u) (0,ω,0)) Q i=_
     rw [pmark,←lift]
-    exact held_chart_angular_read D raw z m ρ θ d ds ε δ C code b c hf hd hs width.le x hx (pulse x) a ω Q i
-  have weak := rotatedResidual_angular_read D raw z m ρ sf θ d ds ε δ C code width.le radius B spray
+    exact held_chart_angular_read «D» raw z m ρ θ d ds ε δ C code b c hf hd hs (le_of_lt (And.left (And.right (materialPulseInterval 4)))) x hx (pulse x) a ω Q i
+  have weak := rotatedResidual_angular_read «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray
     A time b c hf hflag hsite ht x hx a tangent Q
   simp only [←rate,lift] at weak
   change paidNormalCovector names e (fun i => cg Q i)+physicalWeakReader x names basis e (cr Q)=_
