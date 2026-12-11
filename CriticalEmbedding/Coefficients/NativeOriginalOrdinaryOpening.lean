@@ -7,6 +7,9 @@ original affine projective plane. The two right vectors and the
 three prescribed left stresses are the ones at the elected high node. -/
 
 noncomputable section
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -30,13 +33,13 @@ local notation "operator" => originalDirectionOperator W C
 in the Euclidean coordinates of the *dual* stress kernel. -/
 def originalOpeningRiesz : C.ker ≃ₗ[ℝ] Target :=
   (Module.evalEquiv ℝ C.ker).trans
-    ((encode.arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
+    (((encode).arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
       (LinearMap.toContinuousLinearMap.trans
         (InnerProductSpace.toDual ℝ Target).symm.toContinuousLinearEquiv.toLinearEquiv))
 
 theorem originalOpeningRiesz_pair (l : C.ker) (v : Target) :
-    ⟪originalOpeningRiesz W C l,v⟫_ℝ=encode.symm v l := by
-  let dual := ((encode.arrowCongr (LinearEquiv.refl ℝ ℝ)) ((Module.evalEquiv ℝ C.ker) l)).toContinuousLinearMap
+    ⟪originalOpeningRiesz W C l,v⟫_ℝ=(encode).symm v l := by
+  let dual := (((encode).arrowCongr (LinearEquiv.refl ℝ ℝ)) ((Module.evalEquiv ℝ C.ker) l)).toContinuousLinearMap
   calc
     _ = dual v := InnerProductSpace.toDual_symm_apply
     _ = _ := rfl
@@ -67,12 +70,12 @@ private theorem opening_dual_nullity (square : finrank ℝ C.ker=finrank ℝ X) 
 /-- Open the true directional pencil with a prescribed pair of right
 vectors and prescribed central path of left stresses. All the nearby
 operators use the original compression. -/
-theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : Submodule ℝ X)
+theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) («D» : Submodule ℝ X)
     (u : X) (τ : C.ker) (sign : ℝ) (positive : 0<sign*kernelForm W C τ u u)
-    (onto : Surjective (intrinsicTerminalSchur W D C u))
+    (onto : Surjective (intrinsicTerminalSchur W «D» C u))
     (r₀ : Fin 2 → rightAt W C u) (indR : LinearIndependent ℝ r₀)
     (a c₀ c₁ : leftAt W C u) (indL : LinearIndependent ℝ ![a,c₀]) :
-    ∃ (ψ : ℝ×ℝ → D) (r : ℝ×ℝ → Fin 2 → X) (l : ℝ×ℝ → Fin 2 → Target),
+    ∃ (ψ : ℝ×ℝ → «D») (r : ℝ×ℝ → Fin 2 → X) (l : ℝ×ℝ → Fin 2 → Target),
       let direction (y : ℝ×ℝ) := u+(ψ y : X)
       (∀ t,ψ (0,t)=0 ∧ r (0,t)=fun i => (r₀ i : X)) ∧
       (∀ t,l (0,t)=![originalOpeningRiesz W C a.val,
@@ -82,10 +85,10 @@ theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : 
         0<sign*kernelForm W C τ (direction y) (direction y) ∧
         (∀ i,r y i∈rightAt W C (direction y)) ∧
         (∀ i,(originalOpeningRiesz W C).symm (l y i)∈leftAt W C (direction y)) ∧
-        Surjective (intrinsicTerminalSchur W D C (direction y)) ∧
+        Surjective (intrinsicTerminalSchur W «D» C (direction y)) ∧
         (y.1≠0 → finrank ℝ (rightAt W C (direction y))=2) := by
   let B₀ := operator u
-  let move := operator.comp D.subtypeL
+  let move := (operator).comp «D».subtypeL
   let r' (i : Fin 2) : B₀.ker := ⟨(r₀ i:X),by
     change (r₀ i:X)∈(operator u).ker
     simpa only [originalDirectionOperator_ker] using (r₀ i).property⟩
@@ -97,18 +100,18 @@ theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : 
     have eq : φ ∘ ![a,c₀]=![φ a,φ c₀] := funext fun i => by fin_cases i <;> rfl
     exact eq ▸ independent
   obtain ⟨ψ,r,l,startR,startL,opened⟩ := exists_opened_physical_crossing_frames B₀ move
-    ((original_schur_normal_onto_iff W C square D u).mpr onto) (opening_dual_nullity W C square u)
+    ((original_schur_normal_onto_iff W C square «D» u).mpr onto) (opening_dual_nullity W C square u)
     r' ri (φ a) (φ c₀) (φ c₁) li
   let direction (y : ℝ×ℝ) := u+(ψ y:X)
   have identity (y : ℝ×ℝ) : B₀+move (ψ y)=operator (direction y) :=
-    (operator.map_add u (ψ y:X)).symm
+    ((operator).map_add u (ψ y:X)).symm
   have read (v : X) : sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ=sign*kernelForm W C τ v v :=
     congrArg (fun x : ℝ => sign*x) (read_opening_pair W C τ v v)
   have center : direction (0,0)=u := by simp [direction,(startR 0).1]
   have sm := opened.self_of_nhds.1
-  have cont : ContinuousAt direction (0,0) := continuousAt_const.add (D.subtypeL.continuousAt.comp sm.continuousAt)
+  have cont : ContinuousAt direction (0,0) := continuousAt_const.add («D».subtypeL.continuousAt.comp sm.continuousAt)
   have cs : Continuous (fun v : X => sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ) :=
-    continuous_const.mul (continuous_const.inner (operator.continuous.clm_apply continuous_id))
+    continuous_const.mul (continuous_const.inner ((operator).continuous.clm_apply continuous_id))
   have nearby : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),0<sign*⟪originalOpeningRiesz W C τ,operator (direction y) (direction y)⟫_ℝ := by
     have h₀ : 0<sign*⟪originalOpeningRiesz W C τ,operator (direction (0,0)) (direction (0,0))⟫_ℝ := by
       rwa [center,read]
@@ -121,7 +124,7 @@ theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : 
   · filter_upwards [opened,nearby] with y hy hsign
     obtain ⟨smooth,rs,ls,norm,kr,kl,two⟩ := hy
     rw [identity] at norm kr kl two
-    refine ⟨smooth,rs,ls,(read _ ▸ hsign),?_,?_,(original_schur_normal_onto_iff W C square D _).mp norm,?_⟩
+    refine ⟨smooth,rs,ls,(read _ ▸ hsign),?_,?_,(original_schur_normal_onto_iff W C square «D» _).mp norm,?_⟩
     · intro i
       rw [←originalDirectionOperator_ker W C]
       exact kr i
@@ -175,25 +178,24 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -202,25 +204,25 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
@@ -229,14 +231,14 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -246,25 +248,25 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+section MaterialPatchProofs
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "BaseOp" P => (P.compression P.center)
-local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))
+local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
+local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
 
 private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
@@ -273,15 +275,14 @@ local notation "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
+local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 
 local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
 
-local notation "Moving" => MovingOriginalStressMarks D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation "AtMark" t:arg => sprayMark ord (μ t)
 
 
@@ -297,19 +298,19 @@ variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
 
 local notation "C₀" => AtCompression q a ha imm
 local notation "Z" => Zraw C₀
-local notation "mark₀" w:arg => MarkAt (w).1.1 (w).1.2
-local notation "k₀" w:arg => sprayMark ord (μ (w).1.2)
+local notation "mark₀" w:arg => MarkAt (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w))
+local notation "k₀" w:arg => sprayMark ord (μ (Prod.snd (Prod.fst w)))
 local notation "W_at" w:arg => Forms b P (mark₀ w)
-local notation "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
+local notation "C_at" w:arg h:arg => AtCompression (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) h imm
 variable {b P}
 
 
 local notation "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
 local notation "Tang" => (plane⊓pivot.read.ker)
-local notation "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (w).1.1 (w).1.2 hx imm
-local notation "Native" w:arg hx:arg => P.nativeStressAtMark b (w).1.1 (w).1.2 hx imm
+local notation "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) hx imm
+local notation "Native" w:arg hx:arg => P.nativeStressAtMark b (Prod.fst (Prod.fst w)) (Prod.snd (Prod.fst w)) hx imm
 local notation "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
-local notation "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (w).1.1,(w).1.2) hx)
+local notation "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (Prod.fst (Prod.fst w)),(Prod.snd (Prod.fst w))) hx)
 
 theorem MaterialKernelPatch.RawSignedProgram.rightPair_independent
     (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (j : G) :
@@ -439,7 +440,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
 every mark in one open neighborhood of the elected high group. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
     (L : P.RawSignedProgram b q a ha imm F)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) :
     ∃ O : Set Z,IsOpen O ∧ ((q,a),cubicKernelCoordinatesEquiv _ τ)∈O ∧ O⊆L.region ∧
@@ -451,7 +452,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
   exact ⟨hx,fun j => L.ordinary_opening_of_schur w (sub hw) hx j (normals j).1⟩
 
 end Program
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_pencil_opening
 #print axioms MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
