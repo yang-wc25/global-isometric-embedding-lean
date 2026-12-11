@@ -144,7 +144,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -339,7 +339,7 @@ theorem MaterialKernelPatch.signedNeighborhoodAt_of_fiber
     P.signed_material_neighborhood b room q a ha imm hf hflag hsite onto (native.symm σ)
       sign plane (originalMaterialPivot j) family⟩
 
-end Patch
+end MaterialPatchProofs
 
 /-- At every original material mark one of the elected charts carries
 these neighborhoods for all nonzero physical stresses. The base
