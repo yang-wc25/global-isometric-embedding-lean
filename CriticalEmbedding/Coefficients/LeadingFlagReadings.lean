@@ -9,6 +9,7 @@ labels. Reading any original target flag commutes with this operator. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory CategoryTheory.Limits NestedNormalFlags NestedCarrierResolution
 open SingularSubdivision.Realization SignedSingular NestedThomEvaluation
@@ -31,8 +32,8 @@ private theorem castProjection {s : ℕ} (h : r=s) (v : Flag I r) (z : SingularC
 private theorem zeroTail (v : Flag I r) :
     tailFlag 0 r (flagCast (Nat.zero_add r).symm v)=v := by
   apply OrderHom.ext
-  intro j
-  apply congrArg v
+  funext j
+  apply congrArg (fun i : Fin (r+1) => v i)
   exact Fin.ext (Nat.zero_add j.val)
 
 private theorem sameInsertion {u v : Flag I r} (eq : u=v) {k : ℕ}
@@ -43,9 +44,9 @@ private theorem sameInsertion {u v : Flag I r} (eq : u=v) {k : ℕ}
   rw [eq_of_heq same]
 
 variable (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
-  (entry : ∀ i,Operator (SignedSubspaceChains.deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
+  (entry : ∀ i : I,Operator (SignedSubspaceChains.deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
   (edge : ∀ (i j : I) (ij : i≤j),Comparison (upperEdge τ G N entry ij) (lowerEdge τ G N entry ij))
-  (off : ∀ i k,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
+  (off : ∀ i : I, ∀ k : ℕ,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
 local notation "A" => NestedFlagTransport.elected τ G N sq fr entry edge off
 local notation "L" => leading τ G N A
 
@@ -53,7 +54,7 @@ theorem leading_flag (v : Flag I r) (z : ChainGroup (sideDeck τ N v) k) :
     L r k (signedAttach τ N v k z)=RelativeCarrierResolution.relativeInsert G R v (c+k) ((entry (v 0)).value k z) := by
   obtain ⟨b,rfl⟩ := projection_surjective _ _ z
   let e : r=0+r := (Nat.zero_add r).symm
-  change splitSigned τ G N (b := r) (A.value 0 k (c+k) rfl)
+  change splitSigned τ G N (b := r) ((A).value 0 k (c+k) rfl)
       (castSource τ N e k (project τ N r k (attach τ N v k b)))=_
   rw [castProjection,splitSigned_flag]
   apply sameInsertion τ G N (zeroTail v)
@@ -82,10 +83,10 @@ def signedRoomCycle (v : Flag I r) (k : ℕ) (q : Signed τ N r k) (cl : SignedC
   ⟨signedRead τ N v k q,by
     cases k with
     | zero =>
-      change (SignedChainComplex.complex _).d 0 0 _=0
-      rw [(SignedChainComplex.complex _).shape 0 0 (by decide)] <;> rfl
+      change (SignedChainComplex.complex (sideDeck τ N v)).d 0 0 _=0
+      rw [(SignedChainComplex.complex (sideDeck τ N v)).shape 0 0 (by decide)] <;> rfl
     | succ k =>
-      change (SignedChainComplex.complex _).d (k+1) k _=0
+      change (SignedChainComplex.complex (sideDeck τ N v)).d (k+1) k _=0
       rw [SignedChainComplex.complex_d]
       change SignedSingular.boundary _ k _=0
       rw [←signedRead_vertical,show verticalD τ N r k q=0 from cl,map_zero]⟩
