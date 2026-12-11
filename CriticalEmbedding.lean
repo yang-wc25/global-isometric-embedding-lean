@@ -2692,6 +2692,103 @@ def OriginalTerminalTemplates.halfRadius
   margin := fun i side room ↦ (half_le_self positive.le).trans (book.margin i side room)
   template := fun i side room ↦ (book.template i side room).smaller (r/2) (half_pos positive) (half_le_self positive.le)
 
+section HalfRadiusPurchase
+
+open Function CriticalEmbedding.Phase1
+set_option quotPrecheck false
+open scoped Classical MeasureTheory
+variable {seed : UnitReferenceSeed (E := X) f}
+
+/-- Keep the larger pivot domain as data of the very same measured quote.
+The recovery tolerance is purchased at the inner radius, before the anchored
+Gaussian estimates and independently of the installed amplitude. -/
+def OriginalTerminalTemplates.HalfRadiusQuotes
+    (outer : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r)
+    (hr : 0 < r) (tol : ℝ) : Prop :=
+  let book := outer.halfRadius hr
+  (∀ i side room,(outer.template i side room).QuadraticWindows) ∧
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart (r/2) tol ∧
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart tol ∧
+  ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r/2,∃ A:book.Anchors δ₁ hδ small,
+    tol ≤ δ₁/8 ∧ A.PrepaidGaussianBounds 3 ∧
+    (∀ J:ℕ,∃ p>0,∀ a∈Icc 0 (r/2),book.AngularHaarJets δ₁ 3 a J p) ∧
+    ∃ physical>0,∃ γ>0,∃ scalar>0,A.FixedMomentQuoteFamily tol physical γ scalar
+
+theorem FiniteGaussianChartRooms.exists_half_radius_quotes
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,(ReferenceAmbient n)) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,(ReferenceAmbient n)) f x)) (old:(Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ))
+    (regular:OriginalRegularSignedGroupRotation basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M×ℝ) ↦ (1:ℝ)) B imm parameter)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ inv raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M×ℝ) ↦ (1:ℝ)) B imm old parameter sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry inv raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin (inv.beforePulse+1)→ℝ) ∞ (terminalSolvedScalars inv raw z m ρ θ ds ε))
+    (positive : ∀ w:S, w ≠ 0 → 0 < met w w) :
+    ∃ R : ℝ, ∃ hR : 0 < R,
+    ∃ outer : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) R,
+    ∃ tolerance > 0, tolerance ≤ R/2 ∧ outer.HalfRadiusQuotes hR tolerance := by
+  classical
+  let laws := fun i : L ↦ ordinaryLaw i
+  let bodies := fun i : L ↦ ordinaryBody i
+  have haar : ∀ i l k, (laws i l k).IsAddHaarMeasure := fun _ _ _ ↦ inferInstance
+  have compact : ∀ i l k, IsCompact (bodies i l k) := fun _ _ k ↦ nativeSamplingUnitBall_compact k
+  have mass : ∀ i l k, 0 < laws i l k (bodies i l k) := fun _ _ k ↦ nativeSamplingUnitBall_pos k volume
+  obtain ⟨R,hR,chooseBook⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
+    (tensor:=j₀) (names:=names) (spray:=spray) (q:=parameter) (seed:=seed) (fields:=fields)
+    basis₀ href imm old regular order rawRadius κ jets total geometry rawPos hk chart charts
+    menus geom smooth hf hd hsf hds solved met positive eb laws haar bodies compact
+  obtain ⟨outer,weakOuter,quadratics⟩ := chooseBook R hR le_rfl
+  let book := outer.halfRadius hR
+  let r := R/2
+  have hr : 0 < r := half_pos hR
+  have weak : ∀ i side room, (book.template i side room).WeakFloor (nativeWeakOutputRead names) :=
+    fun i side room ↦ (outer.template i side room).weakFloor_smaller (nativeWeakOutputRead names)
+      (weakOuter i side room) r hr (half_le_self hR.le)
+  let cut (i : L) : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+    simpa only [←charts i] using atlas.supportCutoff i
+  obtain ⟨recovery,recPos,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
+    (b:=basis₀) («D»:=inv) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=parameter)
+    (bounded:=fun h x => (fields.2.1 h x).2) (j:=j₀) g imm old href regular order rawRadius κ
+    jets total geometry rawPos hk chart (originalCutoffBody atlas chart)
+    (fun i => originalCutoffBody_compact atlas chart i (cut i))
+    (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
+    names met positive eb r hr
+  obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
+    book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
+      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
+  obtain ⟨M₀,hM₀,_,_,_,floorValue,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
+    small hr hλ (show 0<r^2 by positivity) gaussian
+  obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
+  let tolerance := min (min r recovery) (δ₁/8)
+  have early : tolerance ≤ min r recovery := min_le_left _ _
+  have ht : 0 < tolerance := lt_min (lt_min hr recPos) (div_pos hδ (by norm_num))
+  obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
+    charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
+    (min_le_right _ _) first coord
+  refine ⟨R,hR,outer,tolerance,ht,early.trans (min_le_left _ _),quadratics,?_,?_,
+    δ₁,hδ,small,A,min_le_right _ _,paid,uniform,physical,hphys,γ,hγ,scalar,hs,quotes⟩
+  · intro i w hwin late frame F «near» v null unit
+    exact (keep i).2 w hwin late frame F («near».trans (early.trans (min_le_right _ _))) v null unit
+  · intro i w hwin late frame F «near»
+    exact (keep i).1 w hwin late frame F («near».trans (early.trans (min_le_right _ _)))
+
+#print axioms FiniteGaussianChartRooms.exists_half_radius_quotes
+end HalfRadiusPurchase
+
 variable (rp : 0 < r) {δhalf : δ₁ ≤ r/2} (bank : (cbk.halfRadius rp).Anchors δ₁ δpos δhalf)
 
 
