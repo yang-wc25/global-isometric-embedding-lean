@@ -232,9 +232,9 @@ theorem attach_preserves (v : Flag I r) (z : SingularChain (RoomAt room v) k)
       range (TopCat.toSSetObjEquiv (RoomAt room v) _ s)⊆localGood G room v}
     (dropped G room r k) (NestedCarrierResolution.attach (𝟙 M) Γ v k) ?_ z hz
   intro σ hσ
-  change NestedCarrierResolution.attach (𝟙 M) Γ v k (atom σ) ∈ dropped G room r k
-  rw [NestedCarrierResolution.attach_atom]
-  apply gen_good
+  refine Eq.mpr (congrArg (fun x : Raw room r k => x ∈ dropped G room r k)
+    (NestedCarrierResolution.attach_atom (𝟙 M) Γ v σ)) ?_
+  refine gen_good G room (NestedCarrierResolution.labelAtom (𝟙 M) Γ v σ) ?_
   rintro _ ⟨u,rfl⟩
   change TopCat.toSSetObjEquiv M _ (SignedSingular.post (SupportedSingular.embed (room (v 0))) σ) u ∈ G
   rw [SignedSingular.post_map]
