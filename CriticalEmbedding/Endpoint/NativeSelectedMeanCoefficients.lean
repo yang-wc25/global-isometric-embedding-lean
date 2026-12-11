@@ -19,6 +19,8 @@ identical on the observation domain and is fixed before any future target.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 open Set Filter MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology Classical
 
@@ -28,23 +30,23 @@ open CriticalEmbedding.Phase1 Correction.Phase1 Convergence Convergence.Smoothin
 
 section CoordinateTransport
 
-variable {ι κ U V : Type*} [Fintype ι] [Fintype κ]
+variable {«ι» κ U V : Type*} [Fintype «ι»] [Fintype κ]
   [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- Reindexing keeps the whole menu, including repeated numerical columns. -/
-theorem mean_moment_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ] V)
-    (r : κ ≃ ι) (x : U) :
+theorem mean_moment_isometric_reindex (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V)
+    (r : κ ≃ «ι») (x : U) :
     matrixExponentialMoment (fun j ↦ e (v (r j))) (e x) =
       e (matrixExponentialMoment v x) := by
   calc
     _ = ∑ j : κ, Real.exp (inner ℝ (v (r j)) x) • e (v (r j)) := by
       simp only [matrixExponentialMoment,e.inner_map_map]
-    _ = ∑ i : ι, Real.exp (inner ℝ (v i) x) • e (v i) := r.sum_comp _
+    _ = ∑ i : «ι», Real.exp (inner ℝ (v i) x) • e (v i) := r.sum_comp _
     _ = _ := by simp only [matrixExponentialMoment,map_sum,map_smul]
 
-theorem mean_sign_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ] V)
-    (r : κ ≃ ι) (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) :
+theorem mean_sign_isometric_reindex (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V)
+    (r : κ ≃ «ι») (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) :
     ∀ y : V, y ≠ 0 → ∃ j, 0 < inner ℝ (e (v (r j))) y := by
   intro y hy
   have nonzero : e.symm y ≠ 0 := by
@@ -53,13 +55,13 @@ theorem mean_sign_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ] V)
     simpa only [e.apply_symm_apply,map_zero] using congrArg e h
   obtain ⟨i,hi⟩ := signed (e.symm y) nonzero
   refine ⟨r.symm i,?_⟩
-  have same := e.inner_map_map (v i) (e.symm y)
-  simpa only [r.apply_symm_apply,e.apply_symm_apply] using same.symm ▸ hi
+  rw [r.apply_symm_apply, ← e.apply_symm_apply y, e.inner_map_map]
+  exact hi
 
 /-- Uniqueness of the genuine moment equation identifies the actual
 chosen inverse in the two coordinate systems. -/
-theorem mean_inverse_isometric_reindex [Nonempty ι] [Nonempty κ]
-    (v : ι → U) (e : U ≃ₗᵢ[ℝ] V) (r : κ ≃ ι)
+theorem mean_inverse_isometric_reindex [Nonempty «ι»] [Nonempty κ]
+    (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V) (r : κ ≃ «ι»)
     (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) :
     matrixExponentialMomentInverse (fun j ↦ e (v (r j))) 0 =
       e (matrixExponentialMomentInverse v 0) := by
@@ -68,24 +70,24 @@ theorem mean_inverse_isometric_reindex [Nonempty ι] [Nonempty κ]
   rw [matrixExponentialMomentInverse_moment _ newSign,
     mean_moment_isometric_reindex,matrixExponentialMomentInverse_moment _ signed,map_zero]
 
-theorem mean_positive_weight_isometric_reindex [Nonempty ι] [Nonempty κ]
-    (v : ι → U) (e : U ≃ₗᵢ[ℝ] V) (r : κ ≃ ι)
+theorem mean_positive_weight_isometric_reindex [Nonempty «ι»] [Nonempty κ]
+    (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V) (r : κ ≃ «ι»)
     (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) (j : κ) :
     Real.exp (inner ℝ (e (v (r j)))
       (matrixExponentialMomentInverse (fun i ↦ e (v (r i))) 0)) =
     Real.exp (inner ℝ (v (r j)) (matrixExponentialMomentInverse v 0)) := by
   rw [mean_inverse_isometric_reindex v e r signed,e.inner_map_map]
 
-theorem mean_gram_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ] V)
-    (r : κ ≃ ι) (x : U) :
+theorem mean_gram_isometric_reindex (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V)
+    (r : κ ≃ «ι») (x : U) :
     matrixExponentialHessian (fun j ↦ e (v (r j))) 0 (e x) =
       e (matrixExponentialHessian v 0 x) := by
   simp only [matrixExponentialHessian,inner_zero_right,Real.exp_zero,one_smul,
     ContinuousLinearMap.sum_apply,InnerProductSpace.rankOne_apply,e.inner_map_map,map_sum,map_smul]
   exact r.sum_comp _
 
-theorem mean_gram_inverse_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ] V)
-    (r : κ ≃ ι) (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) (x : U) :
+theorem mean_gram_inverse_isometric_reindex (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V)
+    (r : κ ≃ «ι») (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u) (x : U) :
     (matrixExponentialHessian (fun j ↦ e (v (r j))) 0).inverse (e x) =
       e ((matrixExponentialHessian v 0).inverse x) := by
   have oldInv := matrixExponentialHessian_isInvertible v signed (0:U)
@@ -98,8 +100,8 @@ theorem mean_gram_inverse_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ]
   apply inj
   rw [newInv.self_apply_inverse,mean_gram_isometric_reindex,oldInv.self_apply_inverse]
 
-theorem mean_gram_coefficient_isometric_reindex (v : ι → U) (e : U ≃ₗᵢ[ℝ] V)
-    (r : κ ≃ ι) (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u)
+theorem mean_gram_coefficient_isometric_reindex (v : «ι» → U) (e : U ≃ₗᵢ[ℝ] V)
+    (r : κ ≃ «ι») (signed : ∀ u : U, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u)
     (x : U) (j : κ) :
     inner ℝ (e (v (r j)))
       ((matrixExponentialHessian (fun i ↦ e (v (r i))) 0).inverse (e x)) =
@@ -110,15 +112,15 @@ end CoordinateTransport
 
 section PrimitiveRegularity
 
-variable {Z V C ι : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+variable {Z V C «ι» : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   [FiniteDimensional ℝ Z] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V] [NormedAddCommGroup C] [NormedSpace ℝ C] [Fintype ι]
+  [FiniteDimensional ℝ V] [NormedAddCommGroup C] [NormedSpace ℝ C] [Fintype «ι»]
 
 /-- The Gram operator is built from the original finite columns. -/
-theorem mean_gram_smoothOn (O : Set Z) (v : Z → ι → V)
+theorem mean_gram_smoothOn (O : Set Z) (v : Z → «ι» → V)
     (sv : ∀ i, ContDiffOn ℝ ∞ (fun z ↦ v z i) O) :
     ContDiffOn ℝ ∞ (fun z ↦ matrixExponentialHessian (v z) 0) O := by
-  have row (i : ι) : ContDiffOn ℝ ∞
+  have row (i : «ι») : ContDiffOn ℝ ∞
       (fun z ↦ InnerProductSpace.rankOne ℝ (v z i) (v z i)) O := by
     have dual := (innerSL ℝ).contDiff.comp_contDiffOn (sv i)
     have h := ((ContinuousLinearMap.smulRightL ℝ V V).contDiff.comp_contDiffOn dual).clm_apply (sv i)
@@ -128,11 +130,13 @@ theorem mean_gram_smoothOn (O : Set Z) (v : Z → ι → V)
     intro u
     rfl
   have same (z : Z) : matrixExponentialHessian (v z) 0 =
-      ∑ i : ι, InnerProductSpace.rankOne ℝ (v z i) (v z i) := by
+      ∑ i : «ι», InnerProductSpace.rankOne ℝ (v z i) (v z i) := by
     simp only [matrixExponentialHessian,inner_zero_right,Real.exp_zero,one_smul]
-  exact (ContDiffOn.sum fun i _ ↦ row i).congr fun z _ ↦ same z
+  exact (ContDiffOn.sum (s := Finset.univ)
+    (f := fun i z ↦ InnerProductSpace.rankOne ℝ (v z i) (v z i)) (fun i _ ↦ row i)).congr
+    fun z _ ↦ same z
 
-theorem mean_gram_inverse_smoothOn (O : Set Z) (op : IsOpen O) (v : Z → ι → V)
+theorem mean_gram_inverse_smoothOn (O : Set Z) (op : IsOpen O) (v : Z → «ι» → V)
     (sv : ∀ i, ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
     (signed : ∀ z ∈ O, ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v z i) u) :
     ContDiffOn ℝ ∞ (fun z ↦ (matrixExponentialHessian (v z) 0).inverse) O := by
@@ -141,32 +145,32 @@ theorem mean_gram_inverse_smoothOn (O : Set Z) (op : IsOpen O) (v : Z → ι →
   have inv := (matrixExponentialHessian_isInvertible (v z) (signed z hz) 0).contDiffAt_map_inverse
   exact (inv.comp z reg).contDiffWithinAt
 
-def nativeMeanOffset (v : Z → ι → V) (guard : Z → ℝ) (j : ι) (z : Z) : ℝ :=
+def nativeMeanOffset (v : Z → «ι» → V) (guard : Z → ℝ) (j : «ι») (z : Z) : ℝ :=
   (guard z)^2 * Real.exp (inner ℝ (v z j) (matrixExponentialMomentInverse (v z) 0))
 
-def nativeMeanResponse (v : Z → ι → V) (mask : Z → ℝ) (read : Z → C →L[ℝ] V)
-    (j : ι) (z : Z) : C →L[ℝ] ℝ :=
+def nativeMeanResponse (v : Z → «ι» → V) (mask : Z → ℝ) (read : Z → C →L[ℝ] V)
+    (j : «ι») (z : Z) : C →L[ℝ] ℝ :=
   (mask z)^2 • (innerSL ℝ (v z j)).comp
     ((matrixExponentialHessian (v z) 0).inverse.comp (read z))
 
-theorem nativeMeanResponse_apply (v : Z → ι → V) (mask : Z → ℝ) (read : Z → C →L[ℝ] V)
-    (j : ι) (z : Z) (u : C) :
+theorem nativeMeanResponse_apply (v : Z → «ι» → V) (mask : Z → ℝ) (read : Z → C →L[ℝ] V)
+    (j : «ι») (z : Z) (u : C) :
     nativeMeanResponse v mask read j z u = (mask z)^2 *
       inner ℝ (v z j) ((matrixExponentialHessian (v z) 0).inverse (read z u)) := rfl
 
-theorem nativeMeanOffset_smoothOn [Nonempty ι] (O : Set Z) (op : IsOpen O)
-    (v : Z → ι → V) (guard : Z → ℝ) (sv : ∀ i, ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
+theorem nativeMeanOffset_smoothOn [Nonempty «ι»] (O : Set Z) (op : IsOpen O)
+    (v : Z → «ι» → V) (guard : Z → ℝ) (sv : ∀ i, ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
     (sg : ContDiffOn ℝ ∞ guard O)
-    (signed : ∀ z ∈ O, ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v z i) u) (j : ι) :
+    (signed : ∀ z ∈ O, ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v z i) u) (j : «ι») :
     ContDiffOn ℝ ∞ (nativeMeanOffset v guard j) O := by
   have root := matrixExponentialMomentInverse_contDiffOn O op v (fun _ ↦ (0:V)) sv contDiffOn_const signed
   exact (sg.pow 2).mul (((sv j).inner ℝ root).exp)
 
 theorem nativeMeanResponse_smoothOn (O : Set Z) (op : IsOpen O)
-    (v : Z → ι → V) (mask : Z → ℝ) (read : Z → C →L[ℝ] V)
+    (v : Z → «ι» → V) (mask : Z → ℝ) (read : Z → C →L[ℝ] V)
     (sv : ∀ i, ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
     (sm : ContDiffOn ℝ ∞ mask O) (sr : ContDiffOn ℝ ∞ read O)
-    (signed : ∀ z ∈ O, ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v z i) u) (j : ι) :
+    (signed : ∀ z ∈ O, ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v z i) u) (j : «ι») :
     ContDiffOn ℝ ∞ (nativeMeanResponse v mask read j) O := by
   have inv := mean_gram_inverse_smoothOn O op v sv signed
   have dual := (innerSL ℝ).contDiff.comp_contDiffOn (sv j)
@@ -187,14 +191,14 @@ local notation "Y" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) I n M
 
-variable {Kθ : Set P} {site : Site} {i : I} {σ : ℝ} {F : M → Y}
-  {D : NormalMeanChart S k F (site.chart i) σ}
-  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) I n M} {i : I} {σ : ℝ} {F : M → (E (criticalDim n))}
+  {«D» : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
   {L : Type*} [Fintype L]
 
 namespace SpatialGaussianFamily
 
-def namedMeanMenu (G : SpatialGaussianFamily A L) (a : L) (z : D.domain) :=
+def namedMeanMenu (G : SpatialGaussianFamily A L) (a : L) (z : «D».domain) :=
   (A z).menu (G.labels z a).1
 
 /-- A fixed coordinate presentation of one actual named patch. Only
@@ -207,7 +211,7 @@ structure SelectedLabelGeometry (G : SpatialGaussianFamily A L) (a : L) where
   label : Fin count
   domain : Set X
   openDomain : IsOpen domain
-  contains : D.domain ⊆ domain
+  contains : «D».domain ⊆ domain
   columns : X → Fin count → E dim
   read : X → Cov →L[ℝ] E dim
   mask : X → ℝ
@@ -217,19 +221,19 @@ structure SelectedLabelGeometry (G : SpatialGaussianFamily A L) (a : L) where
   smoothMask : ContDiffOn ℝ ∞ mask domain
   smoothGuard : ContDiffOn ℝ ∞ guard domain
   signed : ∀ z ∈ domain, ∀ u : E dim, u ≠ 0 → ∃ j, 0 < inner ℝ (columns z j) u
-  enumeration : ∀ z : D.domain, Fin count ≃ Fin (G.namedMeanMenu a z).count
-  coordinates : ∀ z : D.domain, E (G.namedMeanMenu a z).dim ≃L[ℝ] E dim
-  named : ∀ z : D.domain, enumeration z label = (G.labels z a).2
-  sameColumns : ∀ z : D.domain, ∀ j,
+  enumeration : ∀ z : «D».domain, Fin count ≃ Fin (G.namedMeanMenu a z).count
+  coordinates : ∀ z : «D».domain, E (G.namedMeanMenu a z).dim ≃L[ℝ] E dim
+  named : ∀ z : «D».domain, enumeration z label = (G.labels z a).2
+  sameColumns : ∀ z : «D».domain, ∀ j,
     columns z.1 j = coordinates z ((G.namedMeanMenu a z).vector (enumeration z j))
-  sameRead : ∀ z : D.domain, ∀ H : Cov,
-    read z.1 H = coordinates z ((G.namedMeanMenu a z).coordinates (D.projectMean z.1 z.2 H))
-  sameMask : ∀ z : D.domain, mask z.1 = (A z).mask (G.labels z a).1
-  sameGuard : ∀ z : D.domain, guard z.1 = (A z).guard (G.labels z a).1
+  sameRead : ∀ z : «D».domain, ∀ H : Cov,
+    read z.1 H = coordinates z ((G.namedMeanMenu a z).coordinates («D».projectMean z.1 z.2 H))
+  sameMask : ∀ z : «D».domain, mask z.1 = (A z).mask (G.labels z a).1
+  sameGuard : ∀ z : «D».domain, guard z.1 = (A z).guard (G.labels z a).1
   cutoff : X → ℝ
   smoothCutoff : ContDiff ℝ ∞ cutoff
   supportCutoff : tsupport cutoff ⊆ domain
-  plateau : ∀ z ∈ D.domain, cutoff z = 1
+  plateau : ∀ z ∈ «D».domain, cutoff z = 1
 
 namespace SelectedLabelGeometry
 
@@ -248,12 +252,12 @@ theorem response_smooth : ContDiffOn ℝ ∞ B.response B.domain :=
   nativeMeanResponse_smoothOn B.domain B.openDomain B.columns B.mask B.read B.smoothColumns
     B.smoothMask B.smoothRead B.signed B.label
 
-theorem weight_same (z : D.domain) :
+theorem weight_same (z : «D».domain) :
     Real.exp (inner ℝ (B.columns z.1 B.label) (matrixExponentialMomentInverse (B.columns z.1) 0)) =
       (G.namedMeanMenu a z).positiveWeight (G.labels z a).2 := by
   let Q := G.namedMeanMenu a z
   let frame := Q.coordinates.trans (B.coordinates z)
-  have eq : (fun j ↦ frame (D.projectMean z.1 z.2 (Q.column (B.enumeration z j)))) =
+  have eq : (fun j ↦ frame («D».projectMean z.1 z.2 (Q.column (B.enumeration z j)))) =
       B.columns z.1 := funext fun j ↦ (B.sameColumns z j).symm
   have signed : Q.Signed := (A z).signed (G.labels z a).1
   have h := Q.intensity_eq_in_coordinates signed (B.enumeration z) frame 1 0 0 B.label
@@ -262,16 +266,16 @@ theorem weight_same (z : D.domain) :
   simpa only [PhysicalMeanMenu.intensity,one_mul,zero_pow (by decide : (2:ℕ)≠0),
     zero_mul,add_zero] using h.symm
 
-theorem coefficient_same (z : D.domain) (H : Cov) :
+theorem coefficient_same (z : «D».domain) (H : Cov) :
     inner ℝ (B.columns z.1 B.label)
       ((matrixExponentialHessian (B.columns z.1) 0).inverse (B.read z.1 H)) =
     (G.namedMeanMenu a z).gramCoefficient
-      ((G.namedMeanMenu a z).coordinates (D.projectMean z.1 z.2 H)) (G.labels z a).2 := by
+      ((G.namedMeanMenu a z).coordinates («D».projectMean z.1 z.2 H)) (G.labels z a).2 := by
   let Q := G.namedMeanMenu a z
   let frame := Q.coordinates.trans (B.coordinates z)
-  have eq : (fun j ↦ frame (D.projectMean z.1 z.2 (Q.column (B.enumeration z j)))) =
+  have eq : (fun j ↦ frame («D».projectMean z.1 z.2 (Q.column (B.enumeration z j)))) =
       B.columns z.1 := funext fun j ↦ (B.sameColumns z j).symm
-  have read : frame (D.projectMean z.1 z.2 H) = B.read z.1 H := (B.sameRead z H).symm
+  have read : frame («D».projectMean z.1 z.2 H) = B.read z.1 H := (B.sameRead z H).symm
   have signed : Q.Signed := (A z).signed (G.labels z a).1
   have h := Q.intensity_eq_in_coordinates signed (B.enumeration z) frame 0 1 H B.label
   dsimp only at h
@@ -281,7 +285,7 @@ theorem coefficient_same (z : D.domain) (H : Cov) :
 
 /-- The literal original selected coefficient is affine in the future
 target and the broad positive intensity. No solved scalar is an input. -/
-theorem selected_same (z : D.domain) (q : ℕ) (C : ℝ) (H : Cov) :
+theorem selected_same (z : «D».domain) (q : ℕ) (C : ℝ) (H : Cov) :
     (A z).selected q C H (G.labels z a).1 (G.labels z a).2 =
       (if q=0 then C else 0)*B.offset z.1 + B.response z.1 H := by
   have hw := B.weight_same z
@@ -290,7 +294,7 @@ theorem selected_same (z : D.domain) (q : ℕ) (C : ℝ) (H : Cov) :
       (G.namedMeanMenu a z).positiveWeight (G.labels z a).2 +
       ((A z).mask (G.labels z a).1)^2 *
         (G.namedMeanMenu a z).gramCoefficient
-          ((G.namedMeanMenu a z).coordinates (D.projectMean z.1 z.2 H)) (G.labels z a).2 = _
+          ((G.namedMeanMenu a z).coordinates («D».projectMean z.1 z.2 H)) (G.labels z a).2 = _
   rw [show B.offset z.1 = (B.guard z.1)^2 *
       Real.exp (inner ℝ (B.columns z.1 B.label) (matrixExponentialMomentInverse (B.columns z.1) 0)) from rfl,
     show B.response z.1 H = (B.mask z.1)^2 *
@@ -311,12 +315,12 @@ theorem extendedResponse_smooth : ContDiff ℝ ∞ B.extendedResponse :=
   ground_cut_extension B.domain B.openDomain B.response B.response_smooth B.cutoff
     B.smoothCutoff B.supportCutoff
 
-theorem extendedOffset_same (z : D.domain) :
+theorem extendedOffset_same (z : «D».domain) :
     B.extendedOffset z.1 = (A z).selected 0 1 (0:Cov) (G.labels z a).1 (G.labels z a).2 := by
   rw [B.selected_same]
   simp only [extendedOffset,B.plateau z.1 z.2,if_pos rfl,one_mul,map_zero,add_zero]
 
-theorem extendedResponse_same (z : D.domain) (H : Cov) :
+theorem extendedResponse_same (z : «D».domain) (H : Cov) :
     B.extendedResponse z.1 H = (A z).selected 1 0 H (G.labels z a).1 (G.labels z a).2 := by
   rw [B.selected_same]
   simp only [extendedResponse,B.plateau z.1 z.2,one_smul,
@@ -329,7 +333,7 @@ theorem extendedSelected_smooth (q : ℕ) (C : ℝ) (H : X → Cov) (sH : ContDi
     ContDiff ℝ ∞ (B.extendedSelected q C H) :=
   (contDiff_const.mul B.extendedOffset_smooth).add (B.extendedResponse_smooth.clm_apply sH)
 
-theorem extendedSelected_same (q : ℕ) (C : ℝ) (H : X → Cov) (z : D.domain) :
+theorem extendedSelected_same (q : ℕ) (C : ℝ) (H : X → Cov) (z : «D».domain) :
     B.extendedSelected q C H z.1 =
       (A z).selected q C (H z.1) (G.labels z a).1 (G.labels z a).2 := by
   rw [B.selected_same]
@@ -354,9 +358,9 @@ local notation "Y" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) I n M
 local notation "Par" => P × (ℝ × X)
-variable {Kθ : Set P} {site : Site} {i : I} {σ : ℝ} {F : M → Y}
-  {D : NormalMeanChart S k F (site.chart i) σ}
-  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) I n M} {i : I} {σ : ℝ} {F : M → (E (criticalDim n))}
+  {«D» : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
   {L : Type*} [Fintype L]
 
 namespace SpatialGaussianFamily
@@ -371,7 +375,7 @@ variable {G : SpatialGaussianFamily A L} {a : L}
 the actual mark and its original source placement literally untouched. -/
 def of_unit (E₁ : G.Coefficients a unitIntensity) (t : MeanIntensityField A)
     (f : X → ℝ) (sf : ContDiff ℝ ∞ f)
-    (same : ∀ z : D.domain, f z.1 = t z (G.labels z a).1 (G.labels z a).2) :
+    (same : ∀ z : «D».domain, f z.1 = t z (G.labels z a).1 (G.labels z a).2) :
     G.Coefficients a t where
   buffer := E₁.buffer
   openBuffer := E₁.openBuffer
@@ -394,12 +398,12 @@ def of_unit (E₁ : G.Coefficients a unitIntensity) (t : MeanIntensityField A)
 
 theorem of_unit_raw (E₁ : G.Coefficients a unitIntensity) (t : MeanIntensityField A)
     (f : X → ℝ) (sf : ContDiff ℝ ∞ f)
-    (same : ∀ z : D.domain, f z.1 = t z (G.labels z a).1 (G.labels z a).2) :
+    (same : ∀ z : «D».domain, f z.1 = t z (G.labels z a).1 (G.labels z a).2) :
     (E₁.of_unit t f sf same).raw = E₁.raw := rfl
 
 theorem of_unit_density (E₁ : G.Coefficients a unitIntensity) (t : MeanIntensityField A)
     (f : X → ℝ) (sf : ContDiff ℝ ∞ f)
-    (same : ∀ z : D.domain, f z.1 = t z (G.labels z a).1 (G.labels z a).2) (p : Par) :
+    (same : ∀ z : «D».domain, f z.1 = t z (G.labels z a).1 (G.labels z a).2) (p : Par) :
     (E₁.of_unit t f sf same).density p = f p.2.2 * E₁.density p := rfl
 
 end Coefficients
@@ -450,8 +454,8 @@ theorem exists_zeroMean_geometry_prices_of_unit
     {κ : Type*} [Fintype κ] (b : Module.Basis κ ℝ Cov) (N : ℕ) :
     ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
       ∀ v : {r : ℝ // 0<r}, (v:ℝ) ≤ 1 →
-        ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧
-        ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ := by
+        ForcingJet N v «D».domain «D».domain («D».zeroMeanOffset A) C₀ ∧
+        ForcingJet N v «D».domain «D».domain («D».zeroMeanResponse A) Cᵤ := by
   exact G.exists_zeroMean_geometry_prices_of_finite_tests pol b
     (G.selectedOffsetCoefficients unit geometry)
     (fun j ↦ G.selectedResponseCoefficients unit geometry (b j)) N
