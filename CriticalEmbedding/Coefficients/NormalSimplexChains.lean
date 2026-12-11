@@ -129,7 +129,7 @@ def lift (c k : ℕ) (t : ModelChain Y c k) (B : TopCat.{0}) :
 theorem lift_atom (c k : ℕ) (t : ModelChain Y c k) (B : TopCat.{0}) (σ : Simplex B k) :
     lift Y c k t B (atom σ)=(relativeMap (tubeArrow Y (simplexArrow σ))).f (c+k) t := by
   simp [lift,atom]
-  exact one_smul ℤ _
+  exact ((relative (NormalTube Y B)).X (c+k)).isModule.toMulAction.one_smul _
 
 theorem lift_natural (c k : ℕ) (t : ModelChain Y c k) {B D : TopCat.{0}} (f : B ⟶ D)
     (z : SingularChain B k) : lift Y c k t D (push f k z)=
@@ -221,7 +221,10 @@ theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
     simp only [map_add,map_zsmul,p,project_first]
     norm_num
     change (1 : ℤ) • (representative h).val + (-1 : ℤ) • (representative h).val = 0
-    rw [← add_smul,add_neg_cancel,zero_smul]
+    let A := (relative (LocalRelativeHomology.normalPair Y)).X c
+    refine (A.isModule.add_smul (1 : ℤ) (-1 : ℤ) (representative h).val).symm.trans ?_
+    rw [add_neg_cancel]
+    exact A.isModule.zero_smul _
   have killed : send p c z=0 := Subtype.ext proj
   have inj : Injective ((LocalRelativeHomology.integral c).map p) :=
     (ModuleCat.mono_iff_injective (standardProjectionIso Y 1 c).hom).mp inferInstance
