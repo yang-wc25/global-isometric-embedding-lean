@@ -5,6 +5,8 @@ import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped ContDiff Topology NNReal
@@ -294,6 +296,33 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_ordinary_address
 
 #print axioms CriticalEmbedding.Endpoint.charged_grid_ordinary_address
 
+/-- The charged letter has its original affine phase on the whole material
+body, including points away from the lattice center. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_phase_on_material_body
+    {«ι» : Type*} [Fintype «ι»] {site : MixedPhysicalSite Key «ι» n M} {k : ℕ}
+    (src : Fin k → FixedGaussianMaterial site) (other : Key → M → ℝ) (slot : Fin k)
+    {o : «ι»} (owner : o = (src slot).source)
+    {x : X} (live : x ∈ (src slot).body) :
+    (chargedPhaseRegister src other (.inl slot.val) ∘ ((site.chart o).symm : X → M)) =ᶠ[𝓝 x]
+      fun z ↦ (src slot).frequency (z - (src slot).center) := by
+  subst o
+  let mat := src slot
+  have hx : x ∈ mat.chart.target := mat.target live
+  have inside : mat.chart (mat.chart.symm x) ∈ mat.body := by
+    rw [mat.chart.right_inv hx]
+    exact live
+  have germ := (mat.extension.observed_germ mat.chart hx (mat.chart.map_target hx) inside).symm
+  change mat.extension.phase ∘ (mat.chart.symm : X → M) =ᶠ[𝓝 x]
+    fun z ↦ mat.frequency (mat.chart (mat.chart.symm z) - mat.center) at germ
+  simp only [chargedPhaseRegister, dif_pos slot.isLt]
+  change mat.extension.phase ∘ (mat.chart.symm : X → M) =ᶠ[𝓝 x]
+    fun z ↦ mat.frequency (z - mat.center)
+  refine germ.trans ?_
+  filter_upwards [mat.chart.open_target.mem_nhds hx] with z hz
+  rw [mat.chart.right_inv hz]
+
+#print axioms CriticalEmbedding.Endpoint.charged_phase_on_material_body
+
 /-- The positive doubled letter of the selected first weight is sent through the
 ordinary inverse on its own room. The projected inhomogeneous source and both
 remainder operators use the same four Schwartz fields at the sampled wavelength. -/
@@ -404,23 +433,13 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
     rw [(receipt.2 slot).2.1]
     exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp key.2.property
   let mat := src slot
-  have hc : c ∈ mat.chart.target := mat.target live
-  have inside : mat.chart (mat.chart.symm c) ∈ mat.body := by
-    rw [mat.chart.right_inv hc]
-    exact live
-  have angular := (mat.extension.observed_germ mat.chart hc (mat.chart.map_target hc) inside).symm
-  change mat.extension.phase ∘ (mat.chart.symm : X → M) =ᶠ[𝓝 c]
-      fun z ↦ ξ (mat.chart (mat.chart.symm z)-mat.center) at angular
-  have affine : (fun z ↦ ξ (mat.chart (mat.chart.symm z)-mat.center)) =ᶠ[𝓝 c]
-      fun z : X ↦ ξ z - ξ mat.center := by
-    filter_upwards [mat.chart.open_target.mem_nhds hc] with z hz
-    rw [mat.chart.right_inv hz,map_sub]
   have source : «D».source = mat.source := actual.trans (receipt.1 slot).2.1.symm
-  have grad : fderiv ℝ (L.phase «D».source (.inl slot.val)) c = ξ := by
-    rw [source]
-    change fderiv ℝ (chargedPhaseRegister src other (.inl slot.val) ∘ (mat.chart.symm : X → M)) c = ξ
-    simp only [chargedPhaseRegister,dif_pos slot.isLt]
-    exact (angular.trans affine).fderiv_eq.trans ((ξ.hasFDerivAt.sub_const (ξ mat.center)).fderiv)
+  have affine : L.phase «D».source (.inl slot.val) =ᶠ[𝓝 c]
+      fun z : X ↦ ξ z - ξ mat.center := by
+    refine (Endpoint.charged_phase_on_material_body src other slot source live).trans ?_
+    exact Filter.Eventually.of_forall (fun z ↦ map_sub ξ z mat.center)
+  have grad : fderiv ℝ (L.phase «D».source (.inl slot.val)) c = ξ :=
+    affine.fderiv_eq.trans ((ξ.hasFDerivAt.sub_const (ξ mat.center)).fderiv)
   refine ⟨grad,by simp [L,MixedPhysicalSite.withMaterialPhases,chargedWaveRegister,slot.isLt],?_⟩
   have sameRows : W.forcing = quarticFoldedSourceRows N.stress lifts lifts lifts e e
       (Finsupp.single (.inl slot.val : Key) 2) 0 mask := by
@@ -455,6 +474,150 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
     simpa only [mul_add] using add_le_add plus minus
 
 #print axioms CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
+
+/-- Place the doubled ordinary letter in its owner chart. On the material
+body the phase used in the global register is the affine phase at the
+selected node. The forcing below is the one in the folded word itself. -/
+theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+    {site : MixedPhysicalSite Key ι n M} {owner : M → ι} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {met : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=q) site (owner x) tensor met (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (order p : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (step : {s : ℝ // 0 < s})
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (other : Key → M → ℝ) (later : Key → ℝ) («D» : MixedIntegerWord Key ι S F n q)
+    (mask : X → ℝ) (reg : ContDiff ℝ ∞ mask) (compact : HasCompactSupport mask) :
+    let d := Real.sqrt (site.amplitude^x)
+    let prim := fun i ↦ E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight Key n M := ⟨originalSiteLatticeWeight atoms prim (fun _ ↦ d^2),sampledPrimaryLabel⟩
+    let layout := Σ p : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))),
+      Fin 1 × Fin (atoms p.1 p.2).count
+    ∀ (src : Fin U.weight.count → FixedGaussianMaterial site),
+      let L := site.withMaterialPhases (chargedPhaseRegister src other) (chargedWaveRegister U.weight.count d later)
+      ∀ (cover : MixedPrimaryCover L U),
+        E₀.ChargedBufferedLayout R cover src (E₀.chargedGridPhaseData R order step d atoms)
+          (E₀.chargedGridRoom R order step atoms) →
+    ∀ (slot : Fin U.weight.count), «D».label = Finsupp.single (.inl slot.val : Key) (2:ℤ) →
+      «D».source = cover.source slot →
+    let node := (Fintype.equivFin layout).symm slot
+    let i := node.1.1
+    let key := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm node.1.2
+    let j := key.1
+    let c := physicalLatticeSite (step : ℝ) key.2.val
+    let N := (R i.val).normal
+    let P := (R i.val).packet
+    let t := P.key j ((atoms i node.1.2).point node.2.2)
+    let e := site.chart (owner i.val)
+    let W := «D».withFoldedSource tensor L U U U 0 mask
+    let Gref := site.reference ∘ (e.symm : X → M)
+    let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q)
+    let Ω := P.window ∩ e.target
+    let carrier := materialIntegerPhase (Finsupp.single (.inl slot.val : Key) 2)
+      (L.phase (owner i.val)) (L.wavelength (owner i.val))
+    let angle := (P.original j).angular.right (c,(P.original j).offset c+P.samplingRadius • t.val)
+    let member : c ∈ P.window := (Endpoint.charged_grid_ordinary_address R E₀ order step d atoms slot).2.1
+    P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis →
+    ∀ {ε floor cap : ℝ}, 0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j c t) ε →
+    0 < floor → 0 ≤ cap → P.PolynomialGaussianBounds P.samplingRadius floor cap →
+    tsupport mask ⊆ P.window ∩ e.target →
+    finrank ℝ (mixedStressPencil N.stress (N.row c) ((P.original j).frequency
+       (c,(P.original j).offset c+P.samplingRadius • t.val))).ker = 2 →
+    ∀ {Z : Set X} {ℓ Δ cG G₀ R₀ R_B F₀ E₁ : ℝ} {ord : ℕ},
+      PhysicalSourceRowGeometry N.stress site.σ Gref N.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₁ →
+      ∃ (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+        (χ : X → ℝ) (U₁ V₁ : M → Y),
+        ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+        (∀ z ∈ tsupport mask, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+        ContMDiff IM 𝓘(ℝ,Y) ∞ U₁ ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ V₁ ∧
+        tsupport U₁ ⊆ e.symm '' tsupport χ ∧ tsupport V₁ ⊆ e.symm '' tsupport χ ∧
+        ∀ (y u w : X), let x₀ := c+d • y
+          x₀ ∈ Ω → x₀ ∈ (src slot).body →
+          let v := N.stress.symm (symmetricSquareProduct X u w)
+          let proj := fun z ↦ metricKernelProjection (N.metric z) (N.row z)
+          let k := proj x₀ v
+          let test : (N.row c).ker := ⟨proj c k,metricKernelProjection_mem (N.metric c)
+            (N.positive c (P.inDomain member)) (N.row c) (N.onto c (P.inDomain member)) k⟩
+          let right := metricRowRightInverse (N.metric c) (N.row c)
+          let drift := (proj x₀-proj c) (right ((N.row x₀-N.row c) k))
+          let row := fun v : S ↦ (W.forcing.1 x₀ v : ℂ)+Complex.I*(W.forcing.2 x₀ v : ℂ)
+          let cov := ordinaryReturnCovectors c d angle carrier A B a b
+          let hom := fun v : S ↦ (homogeneousStress N.stress Gref (fun z ↦ χ z • (cov z).1) x₀ v : ℂ) +
+            Complex.I*(homogeneousStress N.stress Gref (fun z ↦ χ z • (cov z).2) x₀ v : ℂ)
+          let strain := fun f ↦ quarticPacketComponent e u w (linearStrain (I:=IM) site.σ site.reference f) x₀
+          (strain U₁ : ℂ)+Complex.I*(strain V₁ : ℂ)-carrier x₀*row v =
+            2*carrier x₀*P.ordinaryDoubleKernelRemainder j c y t test d A B a b χ +
+              carrier x₀*row drift - 2*hom drift := by
+  classical
+  intro d prim U layout src L cover receipt slot label actual node i key j c N P t e W
+    Gref str Ω carrier angle member basis ε floor cap εpos separated lower upper paid supported dim
+    Z ℓ Δ cG G₀ R₀ R_B F₀ E₁ ord geo
+  let lifts := U.carriers (L.phase (owner i.val)) (L.wavelength (owner i.val))
+  let tab := WeightCarrierTable.integer U.weight U.label (L.phase (owner i.val)) (L.wavelength (owner i.val))
+  have atlas : e ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val)) (site.center _) site.scale
+  have regular (a : Fin U.weight.count) : ContDiffOn ℝ ∞ (tab.phase a) (P.window ∩ e.target) := by
+    let angle := L.phase (owner i.val) (.inl a.val)
+    let wave := L.wavelength (owner i.val) (.inl a.val)
+    have smooth : ContDiffOn ℝ ∞ angle (P.window ∩ e.target) := by
+      intro z hz
+      change ContDiffWithinAt ℝ ∞ (chargedPhaseRegister src other (.inl a.val) ∘ (e.symm : X → M)) _ z
+      simp only [chargedPhaseRegister,dif_pos a.isLt]
+      exact ((((src a).extension.smooth _).comp z (contMDiffAt_symm_of_mem_maximalAtlas atlas hz.2)).contDiffAt).contDiffWithinAt
+    have one : tab.phase a = fun z ↦ Complex.exp (Complex.I*((angle z/wave:ℝ):ℂ)) := by
+      funext z
+      change materialIntegerPhase (Finsupp.single (.inl a.val : Key) 1) _ _ z = _
+      simp [materialIntegerPhase,angle,wave]
+    rw [one]
+    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn (smooth.div_const wave))).cexp
+  have imag (l : Fin U.weight.count) : ContMDiff IM 𝓘(ℝ,Y) ∞ (U.weight.imagField l) := by
+    let k := (Fintype.equivFin layout).symm l
+    exact ((atoms k.1.1 k.1.2).positions (prim k.1.1 k.1.2)).imagSmooth k.2.2
+  have hd : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)
+  have address := Endpoint.charged_grid_ordinary_address R E₀ order step d atoms slot
+  have ownerEq : «D».source = owner i.val :=
+    actual.trans (((receipt.1 slot).1).trans (congrArg Prod.fst address.1))
+  have sameFreq : (src slot).frequency = (P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • t.val) :=
+    ((receipt.1 slot).2.2.2.1).trans (congrArg (fun p ↦ p.2.2) address.1)
+  have stressEq : N.stress = tensor := (R i.val).tensor_eq
+  have metEq : N.metric = fun _ ↦ met := (R i.val).metric_eq
+  have sameRows : W.forcing = quarticFoldedSourceRows N.stress lifts lifts lifts e e
+      (Finsupp.single (.inl slot.val : Key) 2) 0 mask := by
+    dsimp only [W,MixedIntegerWord.withFoldedSource]
+    rw [ownerEq,label,stressEq] <;> rfl
+  have angleReg : ContDiffOn ℝ ∞ (L.phase (owner i.val) (.inl slot.val)) Ω := by
+    intro z hz
+    change ContDiffWithinAt ℝ ∞ (chargedPhaseRegister src other (.inl slot.val) ∘ (e.symm : X → M)) _ z
+    simp only [chargedPhaseRegister,dif_pos slot.isLt]
+    exact ((((src slot).extension.smooth _).comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas hz.2)).contDiffAt).contDiffWithinAt
+  have nz : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have metric : ∀ z ∈ Ω, N.metric z = N.metric c := by
+    intro z _
+    rw [metEq]
+  obtain ⟨A,B,a,b,χ,U₁,V₁,hχ,cχ,kχ,buffer,sU,sV,kU,kV,solve⟩ :=
+    P.exists_placed_quartic_double_residual j basis c member t εpos separated lower upper paid
+      atlas site.smooth nz lifts lifts lifts imag imag imag regular regular regular
+      mask reg compact supported (.inl slot.val : Key) 0 d hd
+      (L.phase (owner i.val)) (L.wavelength (owner i.val)) angleReg dim metric geo
+  refine ⟨A,B,a,b,χ,U₁,V₁,hχ,cχ,kχ,buffer,sU,sV,kU,kV,?_⟩
+  intro y u w x₀ hx live
+  have ownerSlot : owner i.val = (src slot).source :=
+    ownerEq.symm.trans (actual.trans (receipt.1 slot).2.1.symm)
+  have germ := Endpoint.charged_phase_on_material_body src other slot ownerSlot live
+  rw [sameFreq] at germ
+  have wave : L.wavelength (owner i.val) (.inl slot.val) = d^2 := by
+    simp [L,MixedPhysicalSite.withMaterialPhases,chargedWaveRegister,slot.isLt]
+  simp only [sameRows]
+  exact solve y u w (src slot).center hx wave germ
+
+#print axioms CriticalEmbedding.Endpoint.sampled_primary_double_placed_residual
 
 /-- At a common material point the transported projected test belongs to the
 owner's stressed kernel. Its difference from the owner projection is the raw
@@ -1506,7 +1669,7 @@ open scoped Classical MeasureTheory BigOperators
 variable {L : Type*} [Fintype L] {h : ℕ}
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
-  {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ}
+  {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ}
   (Rᵣ : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
     (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
     (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
@@ -1879,33 +2042,33 @@ open scoped AtlasParameterInstances
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
-variable {pos : 0<n} {inv : NativeInventory IM M n pos} {Nmin : Fin 2 → ℕ}
+variable {pos : 0<n} {inv : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos} {Nmin : Fin 2 → ℕ}
   {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
   {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
   {d ds : RetainedSite n (inv.beforePulse+1) → M → ℝ} {ε δ : ℝ}
   {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((inv.beforePulse+1)*colors n) → ℝ}
   {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
   {fields : ReferencePulseFields (f:=f) weight weak}
-  {g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
+  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
   {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f:=f)
     (materialPulseInterval 4).2.1.le (fun (_:OldLine n) (_:M×ℝ) ↦ (1:ℝ)) B}
   {parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
   {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))}
-  {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {basis₀ : Basis (Fin n) ℝ X}
-  {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ X} {chart : L → M} {r δ₁ : ℝ}
+  {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+  {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart : L → M} {r δ₁ : ℝ}
   {δpos : 0 < δ₁} {δsmall : δ₁ ≤ r}
 
-local notation "momentCore" idx =>
+local notation:max "momentCore" idx:arg =>
   nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)
     B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
-local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
-local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
-local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
+local notation:max "ordinaryLaw" idx:arg => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
+local notation:max "ordinaryBody" idx:arg => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
+local notation:max "packetAt" idx:arg => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
 
 variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
-  (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
+  (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ (fun (_ : (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)     B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i))) k ↦ (volume : Measure (NativeMarkSource 96 k)))) (fun i ↦ (fun (_ : (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)     B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i))) k ↦ nativeSamplingUnitBall k)) r}
 /-- Restrict the perturbation radius of the elected sheets. Their centers,
 addresses, laws, angular coordinates and original room windows are shared. -/
 def OriginalTerminalTemplates.halfRadius
