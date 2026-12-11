@@ -40,6 +40,22 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 6000
 set_option backward.isDefEq.respectTransparency false
 
+private theorem generatedFrameRead {R I J : Type} [TopologicalSpace R] [Fintype I] [Fintype J]
+    {U W : R → Type} [∀ x, AddCommGroup (U x)] [∀ x, Module ℝ (U x)]
+    [∀ x, FiniteDimensional ℝ (U x)] [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)]
+    [∀ x, FiniteDimensional ℝ (W x)]
+    {S S' P Q : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    {Z Y : Type} [AddCommGroup Z] [Module ℝ Z] [AddCommGroup Y] [Module ℝ Y]
+    (F : GeneratedOrientationFrames.Family I S P U)
+    (G : GeneratedOrientationFrames.Family (I ⊕ J) S' Q W)
+    (i x : R) (t : Z ≃ₗ[ℝ] U x) (e : W x ≃ₗ[ℝ] Y)
+    (z : Basis I ℝ Z) (y : Basis (I ⊕ J) ℝ Y) (m : ℤ) :
+    (relativeTransport (ι := I) (κ := J) t.symm e
+      (((determinantAtlas F G).read i x).symm m)).val (z,y) =
+        (basisSign (F.basis i x) (z.map t) * basisSign ((G.basis i x).map e) y) * m := by
+  exact transportedFrameRead (F.basis i x) (G.basis i x) t e z y m
+
 variable {n h w c : ℕ} {E V X : Type} [TopologicalSpace X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -112,7 +128,8 @@ theorem read_locally_constant (cm : ContinuousAt mark p) (ck : ContinuousAt k p)
         (basisSign (fromT u) (toT u)*basisSign (fromY u) (toY u))*num := by
     unfold chartSignedRead
     rw [read_visible]
-    exact transportedFrameRead (fromT u) (fe.basis index (mark u)) (t u) (e u) z (toY u) num
+    unfold markOrientationAtlas
+    exact generatedFrameRead (I := ι) (J := κ) ft fe index (mark u) (t u) (e u) z (toY u) num
   filter_upwards [tchange,ychange] with u ht hy
   intro m
   rw [matrix_read,matrix_read,ht,hy]
