@@ -20,7 +20,7 @@ open scoped BigOperators Classical ContDiff
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n : ℕ} {I J : Type*} [Fintype I] [Fintype J]
-local notation "Idx" => Fin ((n+1).choose 2)
+local notation "Idx" => Fin (Nat.choose (n+1) 2)
 local notation "Cov" => StrongDual ℝ (Eu n)
 
 /-- Contraction of a scaled covector square with the actual ordered
