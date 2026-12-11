@@ -828,7 +828,8 @@ def graphRegisteredResidual (data : Recipe M m k) (P u : M → Eu d) (b : M → 
         exact terminalWeak_named L z _
       apply (Submodule.mem_orthogonal _ _).mpr
       intro v hv
-      exact (real_inner_comm v (Q z)).trans (vanishes hv)
+      have hz : inner ℝ (Q z) v = 0 := vanishes hv
+      exact (real_inner_comm _ _).trans hz
   exact (Q.toLinearMap.codRestrict S mem).isometryOfInner (fun v z => Q.inner_map_map v z)
 
 theorem graphRegisteredResidual_apply (data : Recipe M m k)
