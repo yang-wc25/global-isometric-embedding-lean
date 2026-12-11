@@ -71,6 +71,7 @@ theorem tail_early (a b : ℕ) (v : Flag I (a+b+1)) (i : Fin (a+1)) :
     have := i.isLt
     omega
   rw [if_neg no]
+  change a + j.val + 1 = a + 1 + j.val
   omega
 
 /-- A face strictly to the right leaves the front intact and removes
@@ -138,16 +139,6 @@ theorem split_faces (a b : ℕ) (f : Fin (a+b+2) → B) :
   rw [Fintype.sum_sum_type] at eq
   apply eq.symm.trans
   congr 1
-  · apply Finset.sum_congr rfl
-    intro i _
-    apply congrArg f
-    apply Fin.ext
-    rfl
-  · apply Finset.sum_congr rfl
-    intro j _
-    apply congrArg f
-    apply Fin.ext
-    rfl
 
 def cutSign (a b : ℕ) : ℤ := (-1)^(a*b)
 
