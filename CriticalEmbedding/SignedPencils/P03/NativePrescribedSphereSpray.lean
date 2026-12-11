@@ -15,6 +15,9 @@ therefore supplies its own smooth reference family on the original slow manifold
 
 noncomputable section
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -35,9 +38,8 @@ open scoped BigOperators Classical ContDiff Topology TensorProduct InnerProductS
 
 open CriticalEmbedding.Stress SignedPencilScratch
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (h : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n h)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 open Function
 
@@ -48,17 +50,16 @@ section PositiveExtension
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
     [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 
-local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
-local notation "ISlow" => Iₘ.prod 𝓘(ℝ,ℝ)
+local notation "ISlow" => 𝓘(ℝ,CriticalEmbedding.E n).prod 𝓘(ℝ,ℝ)
 
 /-- Extend the prescribed positive radius functions without changing
 their germs anywhere on the compact slow set. A common smooth cutoff
 is chosen where all the original functions are defined and positive. -/
-theorem native_extend_positive_slow_radii {ι : Type*} [Fintype ι]
+theorem native_extend_positive_slow_radii {«ι» : Type*} [Fintype «ι»]
     (K O : Set (M × ℝ)) (hK : IsCompact K) (hO : IsOpen O) (hKO : K⊆O)
-    (R : ι → M × ℝ → ℝ) (hs : ∀ i,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R i) O)
+    (R : «ι» → M × ℝ → ℝ) (hs : ∀ i,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R i) O)
     (hp : ∀ y∈K, ∀ i,0<R i y) :
-    ∃ R' : ι → M × ℝ → ℝ, (∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R' i)) ∧
+    ∃ R' : «ι» → M × ℝ → ℝ, (∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R' i)) ∧
       (∀ i y, 0<R' i y) ∧ (∀ᶠ y in 𝓝ˢ K, ∀ i,R' i y=R i y) := by
   classical
   let G := {y : M × ℝ | y∈O ∧ ∀ i,0<R i y}
@@ -78,7 +79,7 @@ theorem native_extend_positive_slow_radii {ι : Type*} [Fintype ι]
       by_contra h
       exact hx (hbzero x h)
     exact (closure_mono ho).trans (hcl.trans interior_subset)
-  let R' (i : ι) (y : M × ℝ) := 1+b y*(R i y-1)
+  let R' (i : «ι») (y : M × ℝ) := 1+b y*(R i y-1)
   refine ⟨R',?_,?_,?_⟩
   · intro i y
     by_cases hy : y∈O
@@ -104,11 +105,11 @@ theorem native_extend_positive_slow_radii {ι : Type*} [Fintype ι]
 
 /-- Radius data smooth on a neighborhood of the paid material-pulse slab
 can be used by a sphere spray with slow variable in the full real line. -/
-theorem native_extend_slab_radii {ι : Type*} [Fintype ι] (lo hi : ℝ)
+theorem native_extend_slab_radii {«ι» : Type*} [Fintype «ι»] (lo hi : ℝ)
     (O : Set (M × ℝ)) (hO : IsOpen O) (sub : Set.univ ×ˢ Icc lo hi ⊆ O)
-    (R : ι → M × ℝ → ℝ) (hR : ∀ i,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R i) O)
+    (R : «ι» → M × ℝ → ℝ) (hR : ∀ i,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R i) O)
     (hp : ∀ x s, s∈Icc lo hi → ∀ i,0<R i (x,s)) :
-    ∃ R' : ι → M × ℝ → ℝ, (∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R' i)) ∧
+    ∃ R' : «ι» → M × ℝ → ℝ, (∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R' i)) ∧
       (∀ i y,0<R' i y) ∧ (∀ x s, s∈Icc lo hi → ∀ᶠ y in 𝓝 (x,s), ∀ i,R' i y=R i y) := by
   let K := (Set.univ : Set M) ×ˢ Icc lo hi
   obtain ⟨R',hs,hp',eq⟩ := native_extend_positive_slow_radii K O (isCompact_univ.prod isCompact_Icc)
@@ -155,18 +156,18 @@ theorem native_coefficientSpherePath_dilation (d R : ℝ) (hd : 0<d)
 variable {E H M Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
-local notation "Col" => FourEnergy →L[ℝ] EuclideanSpace ℝ (Fin N)
 
-theorem native_reference_tangent_dilation (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
-    (R χ : Y → ℝ) (A : Y → Col) (q : Col) (y : Y) (hp : 0<R y) :
-    referenceNormalSphereTangent (I := I) f π R χ (fun p => R p • A p) (R y • q) y =
-      R y • referenceNormalSphereTangent (I := I) f π (fun _ => 1) χ A q y := by
-  let B := (referenceNormalFourColumns (I := I) f (π y) q).toLinearMap
+theorem native_reference_tangent_dilation (f : M → EuclideanSpace ℝ (Fin N)) («π» : Y → M)
+    (R χ : Y → ℝ) (A : Y → (FourEnergy →L[ℝ] EuclideanSpace ℝ (Fin N))) (q : (FourEnergy →L[ℝ] EuclideanSpace ℝ (Fin N))) (y : Y) (hp : 0<R y) :
+    referenceNormalSphereTangent (I := I) f «π» R χ (fun p => R p • A p) (R y • q) y =
+      R y • referenceNormalSphereTangent (I := I) f «π» (fun _ => 1) χ A q y := by
+  let B := (referenceNormalFourColumns (I := I) f («π» y) q).toLinearMap
   let A₀ := (A y).toLinearMap
-  have hq : (referenceNormalFourColumns (I := I) f (π y) (R y • q)).toLinearMap=R y • B := by
+  have hq : (referenceNormalFourColumns (I := I) f («π» y) (R y • q)).toLinearMap=R y • B := by
     rw [map_smul]
     exact ContinuousLinearMap.toLinearMap_smul _ _
   unfold referenceNormalSphereTangent supportedCoefficientTangent
+  dsimp only
   rw [hq,ContinuousLinearMap.toLinearMap_smul,native_radial_dilation]
   change χ y • (R y • B - ((R y)^2 * coefficientRadial _ A₀ B / (R y)^2) • (R y • A₀)) =
     R y • (χ y • (B-(coefficientRadial _ A₀ B / (1:ℝ)^2) • A₀))
@@ -175,18 +176,18 @@ theorem native_reference_tangent_dilation (f : M → EuclideanSpace ℝ (Fin N))
 
 /-- A single-mark identity. If the radius varies between marks,
 the unit-sphere raw argument on the right varies with that mark. -/
-theorem native_reference_sphere_dilation (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
-    (R χ : Y → ℝ) (A : Y → Col) (q : Col) (t : ℝ) (y : Y) (hp : 0<R y) :
-    referenceNormalSphereSpray (I := I) f π R χ (fun p => R p • A p) q t y =
-      R y • referenceNormalSphereSpray (I := I) f π (fun _ => 1) χ A ((R y)⁻¹ • q) t y := by
+theorem native_reference_sphere_dilation (f : M → EuclideanSpace ℝ (Fin N)) («π» : Y → M)
+    (R χ : Y → ℝ) (A : Y → (FourEnergy →L[ℝ] EuclideanSpace ℝ (Fin N))) (q : (FourEnergy →L[ℝ] EuclideanSpace ℝ (Fin N))) (t : ℝ) (y : Y) (hp : 0<R y) :
+    referenceNormalSphereSpray (I := I) f «π» R χ (fun p => R p • A p) q t y =
+      R y • referenceNormalSphereSpray (I := I) f «π» (fun _ => 1) χ A ((R y)⁻¹ • q) t y := by
   let b := (R y)⁻¹ • q
   have hq : R y • b=q := by simp only [b,smul_smul,mul_inv_cancel₀ hp.ne',one_smul]
-  have tangent := native_reference_tangent_dilation (I := I) f π R χ A b y hp
+  have tangent := native_reference_tangent_dilation (I := I) f «π» R χ A b y hp
   rw [hq] at tangent
   unfold referenceNormalSphereSpray
   rw [tangent,ContinuousLinearMap.toLinearMap_smul]
   simpa only [mul_one,b] using native_coefficientSpherePath_dilation (R y) 1 hp (A y).toLinearMap
-    (referenceNormalSphereTangent (I := I) f π (fun _ => 1) χ A b y) t
+    (referenceNormalSphereTangent (I := I) f «π» (fun _ => 1) χ A b y) t
 
 end Dilation
 
@@ -204,11 +205,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
     [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
     [CompactSpace M] {pos : 0<n} {f : M → ReferenceAmbient n}
 
-local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Marks" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "Par" => NormalCoefficientParameters n
-local notation "Nrm" x:arg => normalSpace (I := Iₘ) f x
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore Iₘ M)
+local notation "Nrm" x:arg => normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M)
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
 private local instance (x : M) : NormedAddCommGroup (Old x) :=
@@ -216,38 +216,37 @@ private local instance (x : M) : NormedAddCommGroup (Old x) :=
 private local instance (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
-local instance : CompactSpace Real.Angle := by
+private local instance : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
-    {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
     (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-    (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
-    (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
-    (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
-local notation "Atlas" => NativeCompactMarkAtlas D.atlas n lo hi
+local notation "Atlas" => NativeCompactMarkAtlas «D».atlas n lo hi
 local notation "Slab" => (M×Icc lo hi)
 local notation "Paid" => PaidMark n M lo hi
-local notation "Held" => NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
-local notation "Rows" T:arg i:arg => nativeAtlasHeld D raw z b m ρ θ d ds δ C code lo hi ε T i
-local notation "Sols" => terminalSolvedScalars D raw z m ρ θ ds ε
+local notation "Held" => NativeStress.nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+local notation:max "Rows" T:arg i:arg => nativeAtlasHeld «D» raw z b m ρ θ d ds δ C code lo hi ε T i
+local notation "Sols" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 
 local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Lift" => (Fin (n/20) → ℝ)
 local notation "Frame" => (Fin (2*n-1) → ℝ)
-local notation "Holds" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "Holds" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
 
-local notation "Rad" => nativeRadiusCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code
-local notation "ISlow" => Iₘ.prod 𝓘(ℝ,ℝ)
-local notation "Col" => FourEnergy →L[ℝ] ReferenceAmbient n
+local notation "Rad" => nativeRadiusCompression seed «D» raw z m ρ sf θ d ds lo hi ε δ C code
+local notation "ISlow" => 𝓘(ℝ,CriticalEmbedding.E n).prod 𝓘(ℝ,ℝ)
 local notation "Slow" => M × ℝ
 
 /-- On the full real slow line use the same previously selected normal
 array, evaluated at the actual material point, with the actual label radius. -/
-def nativePrescribedAmbient (R : OldLine n → Slow → ℝ) (a : Par) (j : OldLine n) (y : Slow) : Col :=
+def nativePrescribedAmbient (R : OldLine n → Slow → ℝ) (a : Par) (j : OldLine n) (y : Slow) : (FourEnergy →L[ℝ] ReferenceAmbient n) :=
   R j y • seed.deformed a j y.1
 
 local notation "AmbField" => nativePrescribedAmbient seed
@@ -267,20 +266,20 @@ theorem nativePrescribedAmbient_energy (R : OldLine n → Slow → ℝ) (a : Par
   nativeRadiusColumn_energy seed (fun i => R i y) y.1 a j
 
 theorem nativePrescribedAmbient_smooth
-    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
-    (hiRef : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
     (R : OldLine n → Slow → ℝ) (hR : ∀ j,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R j)) (a : Par) (j : OldLine n) :
-    ContMDiff ISlow 𝓘(ℝ,Col) ∞ (AmbField R a j) :=
+    ContMDiff ISlow 𝓘(ℝ,(FourEnergy →L[ℝ] ReferenceAmbient n)) ∞ (AmbField R a j) :=
   native_radius_ambient_field seed hf hiRef R hR a j
 
 theorem nativePrescribedAmbient_zero_cutoff (R χ : OldLine n → Slow → ℝ) (a q : Par) (y : Slow)
     (j : OldLine n) (hR : 0<R j y) (hχ : χ j y=0) :
-    referenceNormalSprayGlobalFamily (I := Iₘ) f Prod.fst R χ (AmbField R a) q y j=AmbField R a j y := by
+    referenceNormalSprayGlobalFamily (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst R χ (AmbField R a) q y j=AmbField R a j y := by
   apply ContinuousLinearMap.ext
   intro u
-  change (referenceNormalSphereSpray (I := Iₘ) f Prod.fst (R j) (χ j) (AmbField R a j)
+  change (referenceNormalSphereSpray (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst (R j) (χ j) (AmbField R a j)
     (q j) 1 y).toContinuousLinearMap u=_
-  rw [referenceNormalSphereSpray_at_zero_cutoff (I := Iₘ) f Prod.fst (R j) (χ j) (AmbField R a j)
+  rw [referenceNormalSphereSpray_at_zero_cutoff (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst (R j) (χ j) (AmbField R a j)
     (q j) 1 y hR hχ]
   exact congrFun (LinearMap.coe_toContinuousLinearMap' _) u
 
@@ -288,12 +287,12 @@ theorem nativePrescribedAmbient_zero_cutoff (R χ : OldLine n → Slow → ℝ) 
 unit-radius coordinates at a specified mark, using that mark's radii. -/
 theorem nativePrescribedAmbient_spray_dilation (R χ : OldLine n → Slow → ℝ) (a q : Par) (y : Slow)
     (j : OldLine n) (hR : 0<R j y) (u : FourEnergy) :
-    referenceNormalSprayGlobalFamily (I := Iₘ) f Prod.fst R χ (AmbField R a) q y j u =
-      R j y • referenceNormalSphereSpray (I := Iₘ) f Prod.fst (fun _ => 1) (χ j)
+    referenceNormalSprayGlobalFamily (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst R χ (AmbField R a) q y j u =
+      R j y • referenceNormalSphereSpray (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst (fun _ => 1) (χ j)
         (fun v : Slow => seed.deformed a j v.1) ((R j y)⁻¹ • q j) 1 y u := by
-  have h := native_reference_sphere_dilation (I := Iₘ) f Prod.fst (R j) (χ j)
+  have h := native_reference_sphere_dilation (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst (R j) (χ j)
     (fun v : Slow => seed.deformed a j v.1) (q j) 1 y hR
-  change (referenceNormalSphereSpray (I := Iₘ) f Prod.fst (R j) (χ j) (AmbField R a j) (q j) 1 y).toContinuousLinearMap u=_
+  change (referenceNormalSphereSpray (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst (R j) (χ j) (AmbField R a j) (q j) 1 y).toContinuousLinearMap u=_
   rw [LinearMap.coe_toContinuousLinearMap']
   exact congrArg (fun L : FourEnergy →ₗ[ℝ] ReferenceAmbient n => L u) h
 
@@ -307,19 +306,19 @@ independent of the original array which selected that seed. -/
 def nativePrescribedSphereOnCore (R χ : OldLine n → Slow → ℝ)
     (T : Atlas) (i : T.ids) (K : Set Marks) (a : Par) : Prop :=
   let A := AmbField R a
-  let F := referenceNormalSprayGlobalFamily (I := Iₘ) f Prod.fst R χ A
-  let slow := nativeOpenSlowPoint (I := Iₘ) (n := n) (T.center i:M)
+  let F := referenceNormalSprayGlobalFamily (I := 𝓘(ℝ,CriticalEmbedding.E n)) f Prod.fst R χ A
+  let slow := nativeOpenSlowPoint (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (T.center i:M)
   let hA := nativePrescribedAmbient_normal seed R a
   (∀ v∈K, let p := T.decode i v
     let B := Held p
     let coeff := fun j => ((A j (slow v)).codRestrict (Nrm (slow v).1) (hA (slow v) j)).toLinearMap
-    Surjective ((NativeStress.originalFourierResidual D raw z sf ds p.1 coeff p.2.1).domRestrict B.ker)) ∧
+    Surjective ((NativeStress.originalFourierResidual «D» raw z sf ds p.1 coeff p.2.1).domRestrict B.ker)) ∧
   (∀ v∈K, ∀ j, 3≤finrank ℝ (((A j (slow v)).codRestrict (Nrm (slow v).1) (hA (slow v) j)).toLinearMap.range)) ∧
   ∃ hΩ : ∀ q y j u,F q y j u∈Nrm y.1,
     let B := fun q y j => ((F q y j).codRestrict (Nrm y.1) (hΩ q y j)).toLinearMap
     ContMDiff (𝓘(ℝ,Par).prod ISlow) 𝓘(ℝ,Par) ∞ (fun p : Par × Slow => F p.1 p.2) ∧
     (∀ y j,F 0 y j=A j y) ∧ (∀ q y j, CriticalEmbedding.Stress.Phase1.energySq (B q) y j=R j y^2) ∧
-    ∃ δ>0, ∀ q∈Metric.ball (0 : Par) δ, ∀ v∈K,
+    ∃ δ > (0 : ℝ), ∀ q∈Metric.ball (0 : Par) δ, ∀ v∈K,
       (∀ j, CriticalEmbedding.Stress.Phase1.rankAtLeastThree (B q) (slow v) j) ∧
       let G : Par → OldLine n → Fin 2 → Nrm (slow v).1 := fun b' j k =>
         B b' (slow v) j (nativeFiniteAccelerationRows z v j k)
@@ -331,28 +330,28 @@ on every representative of the compact core. -/
 theorem native_prescribed_sphere_on_buffer
     (R χ : OldLine n → Slow → ℝ) (hR : ∀ i y, 0<R i y)
     (hRs : ∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R i)) (hχs : ∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (χ i))
-    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
-    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
     (T : Atlas) (i : T.ids) (U : Set Slab) (a : Par)
-    (plateau : ∀ v∈nativeBufferedMarkCore T i U, ∀ j,χ j (nativeFiniteSlowPoint D T i v)=1)
+    (plateau : ∀ v∈nativeBufferedMarkCore T i U, ∀ j,χ j (nativeFiniteSlowPoint «D» T i v)=1)
     (good : ∀ y∈closure U,
       (∀ angles : Angles, Surjective (Rad (SlabR R y) a (y.1,angles,y.2))) ∧
       ∀ j, ‖fourEnergyColumns (nativeRadiusColumn seed (SlabR R y) y.1 a j)‖=SlabR R y j ∧
         3≤finrank ℝ (nativeRadiusColumn seed (SlabR R y) y.1 a j).range) :
-    nativePrescribedSphereOnCore seed D raw z m ρ sf θ d ds lo hi ε δ C code R χ T i
+    nativePrescribedSphereOnCore seed «D» raw z m ρ sf θ d ds lo hi ε δ C code R χ T i
       (nativeBufferedMarkCore T i U) a := by
   let K := nativeBufferedMarkCore T i U
   letI : CompactSpace K := isCompact_iff_compactSpace.mp (nativeBufferedMarkCore_compact T i U)
-  let s := nativeOpenSlowPoint (I := Iₘ) (n := n) (T.center i : M)
+  let s := nativeOpenSlowPoint (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (T.center i : M)
   let p (v : K) := T.decode i v.val
   let slow (v : K) := s v.val
   let r (v : K) := nativeFiniteAccelerationRows z v.val
-  have foot (v : K) : slow v=nativeFiniteSlowPoint D T i v.val :=
-    nativeOpenSlowPoint_on_core D T i v.val v.property.1
+  have foot (v : K) : slow v=nativeFiniteSlowPoint «D» T i v.val :=
+    nativeOpenSlowPoint_on_core «D» T i v.val v.property.1
   have hslow : Continuous slow := by
-    have eq : slow = fun v : K => nativeFiniteSlowPoint D T i v.val := funext foot
+    have eq : slow = fun v : K => nativeFiniteSlowPoint «D» T i v.val := funext foot
     rw [eq]
-    exact ((nativeFiniteSlowPoint_continuousOn D T i).mono inter_subset_left).restrict
+    exact ((nativeFiniteSlowPoint_continuousOn «D» T i).mono inter_subset_left).restrict
   have hc (j k) : Continuous (fun v : K => r v j k) :=
     ((nativeFiniteAccelerationRows_smooth z j k).continuous.comp continuous_subtype_val)
   have hvalid (v : K) := good (nativeSlabPoint T i v.val) v.property.2
@@ -366,7 +365,7 @@ theorem native_prescribed_sphere_on_buffer
     rw [eq]
     exact ((hvalid v).2 j).2
   obtain ⟨hΩ,hs,hzero,henergy,rad,hrad,works⟩ :=
-    referenceNormalSprayGlobalFamily_exists_admissible_ball (I := Iₘ) (IY := ISlow) f Prod.fst R χ
+    referenceNormalSprayGlobalFamily_exists_admissible_ball (I := 𝓘(ℝ,CriticalEmbedding.E n)) (IY := ISlow) f Prod.fst R χ
       (AmbField R a) hf hiRef contMDiff_fst hR hRs hχs (nativePrescribedAmbient_smooth seed hf hiRef R hRs a)
       (nativePrescribedAmbient_normal seed R a) (nativePrescribedAmbient_energy seed R a)
       slow r hslow hc (fun v j => nativeFiniteAccelerationRows_independent z v.val j)
@@ -381,7 +380,7 @@ theorem native_prescribed_sphere_on_buffer
       funext j
       rw [nativePrescribedAmbient_restrict]
       exact congrArg (fun w => nativeRadiusColumn seed w (T.decode i v).1 a j) eq
-    change Surjective ((NativeStress.originalFourierResidual D raw z sf ds (T.decode i v).1 _
+    change Surjective ((NativeStress.originalFourierResidual «D» raw z sf ds (T.decode i v).1 _
       (T.decode i v).2.1).domRestrict (Held (T.decode i v)).ker)
     rw [cols]
     exact (hvalid u).1 (p u).2.1
@@ -395,22 +394,22 @@ their own base array; every chart over a given buffer uses the same one. -/
 theorem native_sphere_families_from_prescribed_buffers
     (R χ : OldLine n → Slow → ℝ) (hR : ∀ i y, 0<R i y)
     (hRs : ∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R i)) (hχs : ∀ i,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (χ i))
-    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
-    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
-    (bound : ℝ) (hb : nativePrescribedBufferAt seed D raw z m ρ sf θ d ds lo hi ε δ C code (SlabR R) bound)
+    (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (bound : ℝ) (hb : nativePrescribedBufferAt seed «D» raw z m ρ sf θ d ds lo hi ε δ C code (SlabR R) bound)
     (plateau : ∀ x s, s∈Icc lo hi → ∀ j,χ j (x,s)=1) :
     ∃ (t : Finset Slab) (U : t → Set Slab) (a : t → Par), (univ : Set Slab)⊆⋃ j,U j ∧
       (∀ j,IsOpen (U j) ∧ IsCompact (closure (U j)) ∧ ‖a j‖<bound) ∧
       ∀ (T : Atlas) (i : T.ids), (⋃ j,nativeBufferedMarkCore T i (U j))=T.K i ∧
         ∀ j, IsCompact (nativeBufferedMarkCore T i (U j)) ∧
-          nativePrescribedSphereOnCore seed D raw z m ρ sf θ d ds lo hi ε δ C code R χ T i
+          nativePrescribedSphereOnCore seed «D» raw z m ρ sf θ d ds lo hi ε δ C code R χ T i
             (nativeBufferedMarkCore T i (U j)) (a j) := by
   obtain ⟨t,U,a,cov,good⟩ := hb
   refine ⟨t,U,a,cov,fun j => ⟨(good j).1,(good j).2.1,(good j).2.2.1⟩,?_⟩
   intro T i
   refine ⟨(nativeBufferedMarkCore_cover T i U (fun j => (good j).1) cov).2.2,?_⟩
   intro j
-  exact ⟨nativeBufferedMarkCore_compact T i (U j),native_prescribed_sphere_on_buffer seed D raw z m
+  exact ⟨nativeBufferedMarkCore_compact T i (U j),native_prescribed_sphere_on_buffer seed «D» raw z m
     ρ sf θ d ds lo hi ε δ C code R χ hR hRs hχs hf hiRef T i (U j) (a j)
     (fun v _ k => plateau (T.decode i v).1 (T.decode i v).2.2.val (T.decode i v).2.2.property k)
     (good j).2.2.2⟩
@@ -420,12 +419,12 @@ sphere families even when the radii were supplied only on a smooth
 neighborhood of the paid slab. Near every paid point the extended
 positive radii agree with the supplied germs. -/
 theorem native_basic_window_sphere_families
-    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
-    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
-    (hr : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hds : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (ds i)) (hd : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (d i))
-    (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
-    ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ e>0, ∀ ε∈Ioc 0 e,
+    (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
+    (hr : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)) (hsf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hds : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (ds i)) (hd : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (d i))
+    (paid : NativeBasicRankWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
+    ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ e > (0 : ℝ), ∀ ε∈Ioc 0 e,
       ∀ (O : Set Slow) (R : OldLine n → Slow → ℝ), IsOpen O → Set.univ ×ˢ Icc lo hi ⊆ O →
         (∀ j,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R j) O) → (∀ x s, s∈Icc lo hi → ∀ j, 0<R j (x,s)) →
         ∃ R' : OldLine n → Slow → ℝ, (∀ j,ContMDiff ISlow 𝓘(ℝ,ℝ) ∞ (R' j)) ∧
@@ -434,9 +433,9 @@ theorem native_basic_window_sphere_families
             (univ : Set Slab)⊆⋃ j,U j ∧ (∀ j,IsOpen (U j) ∧ IsCompact (closure (U j)) ∧ ‖a j‖<bound) ∧
             ∀ (T : Atlas) (i : T.ids), (⋃ j,nativeBufferedMarkCore T i (U j))=T.K i ∧
               ∀ j,IsCompact (nativeBufferedMarkCore T i (U j)) ∧
-                nativePrescribedSphereOnCore seed D raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1)
+                nativePrescribedSphereOnCore seed «D» raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1)
                   T i (nativeBufferedMarkCore T i (U j)) (a j) := by
-  obtain ⟨seed,e,he,buf⟩ := native_basic_window_prescribed_buffers D raw z m ρ sf θ d ds b g lo hi
+  obtain ⟨seed,e,he,buf⟩ := native_basic_window_prescribed_buffers «D» raw z m ρ sf θ d ds b g lo hi
     δ C code hf hiRef hn hr hsf hds hd paid
   refine ⟨seed,e,he,?_⟩
   intro ε hε O R hO sub smooth positive
@@ -447,22 +446,22 @@ theorem native_basic_window_sphere_families
     continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   have continuous (j) : Continuous (fun y : Slab => SlabR R' y j) := (hRs j).continuous.comp liftC
   have core := buf ε hε (SlabR R') continuous (fun y j => hRp j _) bound hbound
-  exact native_sphere_families_from_prescribed_buffers seed D raw z m ρ sf θ d ds lo hi ε δ C code
+  exact native_sphere_families_from_prescribed_buffers seed «D» raw z m ρ sf θ d ds lo hi ε δ C code
     R' (fun _ _ => 1) hRp hRs (fun _ => contMDiff_const) hf hiRef bound core (fun _ _ _ _ => rfl)
 
 /-- Extend the prescribed radius germs and elect sphere sprays at the coupling of the
 smooth material fiber. Every elected parameter lies in that fiber's original normal
 ball, so its terminal fields hold on the same buffer used by the mark atlas. -/
 theorem native_sphere_families_of_prescribed_radii_smooth_at
-    (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
-    (hiRef : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
-    (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i)) (ord : lo≤hi)
+    (hf : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (hn : 100≤n)
+    (hraw : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)) (ord : lo≤hi)
     (r κ : ℝ) (hr : 0<r)
-    (solve : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
-      (terminalSolvedScalars D raw z m ρ θ ds ε))
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (solve : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+      (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
     (fields : ∀ a∈Metric.closedBall (0 : Par) r,
-      TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε)
+      TerminalFieldsAt «D» raw z m ρ sf θ d ds lo hi δ C code seed a ε)
     (O : Set Slow) (R : OldLine n → Slow → ℝ) (hO : IsOpen O) (sub : Set.univ ×ˢ Icc lo hi ⊆ O)
     (smooth : ∀ j,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R j) O)
     (positive : ∀ x s, s∈Icc lo hi → ∀ j,0<R j (x,s)) :
@@ -472,10 +471,10 @@ theorem native_sphere_families_of_prescribed_radii_smooth_at
         (univ : Set Slab)⊆⋃ j,U j ∧
         (∀ j, IsOpen (U j) ∧ IsCompact (closure (U j)) ∧ ‖a j‖<bound ∧
           a j∈Metric.closedBall (0 : Par) r ∧
-          TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed (a j) ε) ∧
+          TerminalFieldsAt «D» raw z m ρ sf θ d ds lo hi δ C code seed (a j) ε) ∧
         ∀ (T : Atlas) (i : T.ids), (⋃ j,nativeBufferedMarkCore T i (U j))=T.K i ∧
           ∀ j, IsCompact (nativeBufferedMarkCore T i (U j)) ∧
-            nativePrescribedSphereOnCore seed D raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1)
+            nativePrescribedSphereOnCore seed «D» raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1)
               T i (nativeBufferedMarkCore T i (U j)) (a j) := by
   obtain ⟨R',hRs,hRp,germs⟩ := native_extend_slab_radii lo hi O hO sub R smooth positive
   refine ⟨R',hRs,hRp,germs,?_⟩
@@ -483,10 +482,10 @@ theorem native_sphere_families_of_prescribed_radii_smooth_at
   have liftC : Continuous (fun y : Slab => (y.1,(y.2 : ℝ))) :=
     continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   have hc (j) : Continuous (fun y : Slab => SlabR R' y j) := (hRs j).continuous.comp liftC
-  have core := native_prescribed_buffers_of_smooth_at seed D raw z m ρ sf θ d ds b g lo hi ε δ C code
+  have core := native_prescribed_buffers_of_smooth_at seed «D» raw z m ρ sf θ d ds b g lo hi ε δ C code
     (SlabR R') hf hiRef hn hraw ord r κ hr solve frames fields hc (fun y j => hRp j _) bound hb
   obtain ⟨t,U,a,cover,buffers,charts⟩ := native_sphere_families_from_prescribed_buffers
-    seed D raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1) hRp hRs (fun _ => contMDiff_const)
+    seed «D» raw z m ρ sf θ d ds lo hi ε δ C code R' (fun _ _ => 1) hRp hRs (fun _ => contMDiff_const)
     hf hiRef (min r bound) core (fun _ _ _ _ => rfl)
   refine ⟨t,U,a,cover,?_,charts⟩
   intro j
