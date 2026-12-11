@@ -83,7 +83,7 @@ theorem rotatedColumnAlong_smooth (q : Raw) (time : M → Pulse)
       (rotatedColumnAlong «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q time l) := by
   have all := spray.choose_spec.1.comp
     ((contMDiff_const (c := q)).prodMk (contMDiff_id.prodMk ht))
-  have one := (contMDiff_pi_module_iff.mp all) (ℓ.symm l)
+  have one := (contMDiff_pi_module_iff.mp all) ((ℓ).symm l)
   convert one using 1 <;> funext x <;> ext w <;> rfl
 
 theorem normalizedIncoming_smooth {N k : ℕ} (data : Recipe M «D».beforePulse k)
