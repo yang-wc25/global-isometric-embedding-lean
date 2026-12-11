@@ -9,6 +9,7 @@ the whole sheet domain. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.CostalkVertexOperators
 
 open CategoryTheory CategoryTheory.Limits Function Filter Set
@@ -30,11 +31,16 @@ theorem integer_at {k : ℕ} (σ : Simplex X k) (u : SingularSubdivision.Domain 
     (h.continuous.comp (continuous_id.prodMk continuous_const)))
   have eq := ((IsLocallyConstant.iff_continuous z).mpr cont).apply_eq_of_preconnectedSpace 0 1
   change χ (TopCat.toSSetObjEquiv X _ σ (h (0,u)))=χ (TopCat.toSSetObjEquiv X _ σ (h (1,u))) at eq
-  simpa only [integerAt,h.map_zero_left,h.map_one_left] using eq
+  let evalAt (w : SingularSubdivision.Domain k) := χ (TopCat.toSSetObjEquiv X _ σ w)
+  have h0 : h (0,u) = (Convexity.StdSimplex.single (0 : Fin (k+1)) : SingularSubdivision.Domain k) :=
+    h.map_zero_left u
+  have h1 : h (1,u) = u := h.map_one_left u
+  exact (congrArg evalAt h0).symm.trans (eq.trans (congrArg evalAt h1))
 
 theorem integer_face {k : ℕ} (σ : Simplex X (k+1)) (i : Fin (k+2)) :
     integerAt χ ((TopCat.toSSet.obj X).δ i σ)=integerAt χ σ := by
-  change χ (TopCat.toSSetObjEquiv X _ ((TopCat.toSSet.obj X).δ i σ) _)=_
+  let v : SingularSubdivision.Domain k := .single (0 : Fin (k+1))
+  change χ (TopCat.toSSetObjEquiv X _ ((TopCat.toSSet.obj X).δ i σ) v)=_
   rw [singular_coface]
   exact (integer_at χ σ _).symm
 
@@ -49,7 +55,8 @@ theorem ordinary_neg (a : SingularChain X 0) : ordinary χ (push τ 0 a)= -ordin
   change ordinary χ (push τ 0 (atom σ))= -ordinary χ (atom σ)
   rw [push_atom,ordinary_atom,ordinary_atom]
   unfold integerAt
-  rw [post_map,anti]
+  rw [post_map]
+  exact anti (TopCat.toSSetObjEquiv X _ σ (.single (0 : Fin 1)))
 
 def signed : ChainGroup τ 0 →ₗ[ℤ] ℤ :=
   (SignedCoinvariant.relation (push τ 0)).liftQ (ordinary χ) (by
@@ -67,9 +74,10 @@ theorem signed_boundary (y : ChainGroup τ 1) : signed τ χ anti (boundary τ 0
     refine on_atoms ((ordinary χ).comp (differential X 0)) 0 ?_ a
     intro σ
     change ordinary χ (differential X 0 (atom σ))=0
-    simp only [differential_atom,map_sum,map_smul,ordinary_atom,integer_face,Fin.sum_univ_two,
+    simp only [differential_atom,map_sum,map_zsmul,ordinary_atom,integer_face,Fin.sum_univ_two,
       Fin.val_zero,Fin.val_one,pow_zero,pow_one,one_smul,neg_one_smul,add_neg_cancel]
   obtain ⟨a,rfl⟩ := projection_surjective τ 1 y
+  rw [boundary_project]
   exact DFunLike.congr_fun vanish a
 
 variable {P : TopPair.{0}} {c : ℕ} (z : Group P c)
@@ -77,7 +85,10 @@ variable {P : TopPair.{0}} {c : ℕ} (z : Group P c)
 private def atZero : ChainGroup τ 0 →ₗ[ℤ] (relative P).X c where
   toFun a := signed τ χ anti a • (representative z).val
   map_add' a b := by rw [map_add,add_smul]
-  map_smul' a b := by rw [map_smul,smul_assoc]
+  map_smul' a b := by
+    change signed τ χ anti (a • b) • (representative z).val =
+      a • (signed τ χ anti b • (representative z).val)
+    rw [map_smul, smul_assoc]
 
 def operator : Operator τ c P where
   value
@@ -85,7 +96,8 @@ def operator : Operator τ c P where
     | _+1 => 0
   zero_cycle a := by
     change (relative P).d c (c-1) (signed τ χ anti a • (representative z).val)=0
-    rw [map_smul,(representative z).property,smul_zero]
+    have hz : (relative P).d c (c-1) (representative z).val = 0 := (representative z).property
+    rw [map_zsmul,hz,smul_zero]
   boundary k y := by
     cases k with
     | zero =>
@@ -119,11 +131,11 @@ theorem fromValues_read (e : Group P c ≃+ ℤ) (v : X → Group P c) (co : Con
 
 /-- Reading a locally constant family of true classes in any fixed
 integer coordinate is continuous. -/
-theorem continuous_number (v : X → Group P c) (near : ∀ x,∀ᶠ y in 𝓝 x,v y=v x)
+theorem continuous_number (v : X → Group P c) («near» : ∀ x,∀ᶠ y in 𝓝 x,v y=v x)
     (e : Group P c ≃+ ℤ) : Continuous fun x => e (v x) := by
   rw [continuous_iff_continuousAt]
   intro x
-  exact continuousAt_const.congr_of_eventuallyEq ((near x).mono fun y eq => congrArg e eq).symm
+  exact continuousAt_const.congr_of_eventuallyEq ((«near» x).mono fun y eq => congrArg e eq)
 
 #print axioms fromValues_read
 end CriticalEmbedding.Coefficients.CostalkVertexOperators
