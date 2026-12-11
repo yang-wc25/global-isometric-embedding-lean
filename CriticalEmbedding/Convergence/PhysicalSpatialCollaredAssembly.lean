@@ -299,11 +299,11 @@ open CriticalEmbedding.Phase1 PrimaryGaussianTransport SignedPencils.P04 NewBatc
   Installation.PolarGap GlobalEmbedding.NormalPolar
 
 variable {M Z S τ «ι» I Labels Ord Res Ax Mode Site Reg Donor Copy : Type*}
-  [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M] [CompactSpace M]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
   [Fintype «ι»] [Fintype I] [Fintype Labels] [Fintype Reg] [Fintype Donor] [Fintype Copy]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
-  {Wf : X → Type*} [∀ x, NormedAddCommGroup (Wf x)] [∀ x, InnerProductSpace ℝ (Wf x)] [∀ x, CompleteSpace (Wf x)]
+  {Wf : (E n) → Type*} [∀ x, NormedAddCommGroup (Wf x)] [∀ x, InnerProductSpace ℝ (Wf x)] [∀ x, CompleteSpace (Wf x)]
 
 /-- The two Taylor projection estimates on the attained state, with the
 original material window, transported frame and chart of the selected label. -/
@@ -876,7 +876,7 @@ section GrowingLattice
 variable {«ι» S F M : Type*} {q : ℕ} [Fintype «ι»] [DecidableEq «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [CompactSpace M]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,(E n)) ∞ M] [T2Space M] [CompactSpace M]
 local notation "Site" => MixedPhysicalSite Key «ι» n M
 local notation "Fields" => MixedPhysicalWeight Key n M
 variable {C Tag Θ V₁ I₁ Param : Type*} {N : ℕ} [Fintype C] [Fintype Tag] [Fintype I₁]
@@ -887,14 +887,14 @@ variable (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
 local notation "index₁" => spatialPrimaryIndex C N
 local notation "K₁" => Fintype.card (C × Fin N)
 
-variable (A : GrowingPrimaryMenu I₁ Param n) (site : Site) (ν δ : ℝ)
+variable (A : GrowingPrimaryMenu I₁ Param n) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (ν δ : ℝ)
 local notation "ρ₁" => (⟨site.amplitude^ν, Real.rpow_pos_of_pos site.positive _⟩ : Pos)
 local notation "space₁" => (fun _ : C ↦ site.amplitude^((n:ℝ)*δ))
-local notation "χ₁" => (fun y : X ↦ A.cutoff (site.amplitude^ν • y))
-variable (source : C → «ι») (center : C → X) (radius : C → Pos) (param : C → Θ → Param)
+local notation "χ₁" => (fun y : X ↦ A.cutoff ((site.amplitude^ν : ℝ) • y))
+variable (source : C → «ι») (center : C → (E n)) (radius : C → Pos) (param : C → Θ → Param)
 local notation "body₁" => (fun c : C ↦ primaryCutoffBody χ₁ (center c) (radius c))
-variable (target : ∀ c, body₁ c ⊆ (site.chart (source c)).target)
-  (window : ∀ c, (site.chart (source c)).symm '' body₁ c ⊆ site.window (source c))
+variable (target : ∀ c, primaryCutoffBody (fun y : E n ↦ A.cutoff ((site.amplitude ^ ν : ℝ) • y)) (center c) (radius c) ⊆ (site.chart (source c)).target)
+  (window : ∀ c, (site.chart (source c)).symm '' primaryCutoffBody (fun y : E n ↦ A.cutoff ((site.amplitude ^ ν : ℝ) • y)) (center c) (radius c) ⊆ site.window (source c))
 local notation "D₁" => (fun (c : C) (θ : Θ) ↦ A.material site (source c) (param c θ) (center c) (radius c) ρ₁ (target c) (window c))
 variable (intensity : C → Θ → ℝ) (other : Key → M → ℝ) (oldWave : Key → ℝ)
 local notation "G₁" => (fun c : C ↦ (FixedGaussianMaterial.family (D₁ c)).reweight (intensity c))
@@ -907,7 +907,7 @@ local notation "node₁" => (fun i : Fin K₁ ↦ (R (index₁ i).1).node (index
 local notation "letters₁" => spatialPrimaryRegister (fun i : Fin K₁ ↦ (D₁ (index₁ i).1 (node₁ i)).extension.phase) other
 local notation "waves₁" => spatialPrimaryRegister chosenWave₁ oldWave
 local notation "L₁" => site.withMaterialPhases letters₁ waves₁
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (u : Module.Basis (Fin n) ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n))) (u : Module.Basis (Fin n) ℝ F)
   (r m : ℕ) (inverse : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
   (haloPrice overlapLoss atom freq : ℝ≥0)
 local notation "d₁" => nativeGridFeedbackDepth n r
@@ -917,12 +917,33 @@ local notation "raw₁" => cost.withSpatialGaussian site.atlas win₁ r m count�
 local notation "rates₁" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (inverse i))
 local notation "P₁" => pricedGridParameters (κ := Key) (q := q) j β u site.atlas win₁ r m rates₁ raw₁
 local notation "τ₁" => (⟨(P₁).β+(P₁).η,add_nonneg (P₁).beta_pos.le (P₁).eta_pos.le⟩ : ℝ≥0)
-variable {K₀ E₀ : ℝ} (primary : SampledPrimaryCosts cells₁ law₁ id rawField₁ chosenWave₁ L₁ m d₁ K₀ E₀)
+variable {K₀ E₀ : ℝ} (primary :
+    let idx := spatialPrimaryIndex C N
+    let w := (⟨site.amplitude^ν, Real.rpow_pos_of_pos site.positive _⟩ : Pos)
+    let make := fun (a : C) (θ : Θ) ↦ A.material site (source a) (param a θ) (center a) (radius a)
+      w (target a) (window a)
+    let atomField := fun a ↦ (FixedGaussianMaterial.family (make a)).reweight (intensity a)
+    let widths := fun i : Fin (Fintype.card (C × Fin N)) ↦ ((radius (idx i).1 : ℝ)^2)
+    let phases := spatialPrimaryRegister (fun i : Fin (Fintype.card (C × Fin N)) ↦
+      (make (idx i).1 ((R (idx i).1).node (idx i).2)).extension.phase) other
+    SampledPrimaryCosts (fixedLabelCells (Fintype.card (C × Fin N)))
+      (spatialPrimaryLaw R (fun _ : C ↦ site.amplitude^((n:ℝ)*δ))) id
+      (spatialPrimaryRaw R atomField) widths
+      (site.withMaterialPhases phases (spatialPrimaryRegister widths oldWave)) m (nativeGridFeedbackDepth n r) K₀ E₀)
 variable (tag : C → Tag) (owner : Tag → «ι») (owners : ∀ c, source c = owner (tag c))
-  (gridOrigin : Tag → X) (mesh : Tag → Pos) (latticeIndex : C → Fin n → ℤ)
+  (gridOrigin : Tag → (E n)) (mesh : Tag → Pos) (latticeIndex : C → Fin n → ℤ)
   (unique : Injective fun c ↦ (tag c,latticeIndex c))
-  (halo : ∀ c, ∀ y ∈ body₁ c, ∀ i, |(y-nativeGridCenter (gridOrigin (tag c)) (mesh (tag c)) (latticeIndex c)) i| ≤
-    (mesh (tag c):ℝ)*((haloPrice:ℝ)*site.amplitude^(-(overlapLoss:ℝ)*(τ₁:ℝ))))
+  (halo : ∀ (a : C) (y : E n), y ∈ primaryCutoffBody
+      (fun y : E n ↦ A.cutoff ((site.amplitude ^ ν : ℝ) • y)) (center a) (radius a) → ∀ i : Fin n,
+    let windows : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let cnt := primaryGridCountRate n (Fintype.card (Tag × Fin N)) haloPrice overlapLoss
+    let seedCost := cost.withSpatialGaussian site.atlas windows r m cnt atom
+      (A.positionPrice (quarticFeedbackOrder m (nativeGridFeedbackDepth n r)+1)) freq
+    let kernelRates := fun k : Fin 3 ↦ MaterialGridKernelCosts.rates u (inverse k)
+    let pars := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) j β u site.atlas windows r m kernelRates seedCost
+    |(y-nativeGridCenter (gridOrigin (tag a)) (mesh (tag a)) (latticeIndex a)) i| ≤
+      (mesh (tag a):ℝ)*((haloPrice:ℝ)*site.amplitude^(-(overlapLoss:ℝ)*(pars.β+pars.η))))
+
 
 local notation "cover₁" => spatialGrowingPrimaryCover (q := q) R A site ν δ source center radius param target window
   intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo
@@ -950,8 +971,8 @@ local notation "phaseFrac" => (⟨min (spectral:ℝ) ((P.radius:ℝ)/2),lt_min (
 local notation "fraction" => materialGridFraction n ⟨site.atlas.radius,site.atlas.radius_pos⟩ phaseFrac dPrice
 local notation "cap" => pricedGridAmplitudeCap (κ := Key) (q := q) j β u site.atlas win₁ r m rates₁ raw₁ fraction
 local notation "Δ" => (fun i : Fin 3 ↦ materialCenterReserve site.amplitude (P₁).detLoss (det i))
-variable {blocks : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
-  {Fstar : M → Y} {σ : ℝ} {p : PhysicalIterationState (n := n) (M := M)}
+variable {blocks : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
+  {Fstar : M → (E (criticalDim n))} {σ : ℝ} {p : PhysicalIterationState (n := n) (M := M)}
 
 section Mesh
 /-- The one chosen mesh pays all three spectral gaps and both
@@ -1034,7 +1055,7 @@ variable (H₀ : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n
   (Q₀ : PencilStressCoordinates n →ₗ[ℝ] T)
 local notation "Row" => Key →₀ ℤ
 local notation "fast" => (fun l : Row ↦ materialFastestExponent l waves₁ site.amplitude (blockExponent r) (P₁).β)
-variable (o : «ι» → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (o : «ι» → (E n)) (b : Pos) (box : Finset (Fin n → ℤ))
 local notation "Cuts" => (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
 local notation "ball₀" => (fun c : Cuts ↦ closedBall (nativeGridCenter (o c.val.1) b c.val.2) (materialGridRadius n b))
 local notation "body" => (fun c : Cuts ↦ physicalGridSourceBody site.atlas site.center site.scale o b c.val.1 c.val.2)
@@ -1042,7 +1063,7 @@ local notation "pal" => (fun c : Cuts ↦ fourierCellPrimaryPalette Lᴾ Uᴾ co
   (nativeGridPaletteWindow Lᴾ o b c.val.1 c.val.2))
 local notation "selected" => (fun (V Z : Fields) (i : Fin 3) (c : Cuts) ↦ selectedReturnWordSet (pal c) (i.val+2)
   (body c) ((Lᴾ).forcing Uᴾ V Z i c.val.1))
-variable (i : Fin 3) (c : Cuts) (l : Row)
+variable (i : Fin 3) (c : (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))) (l : Row)
 local notation "z₀" => nativeGridCenter (o c.val.1) b c.val.2
 local notation "map₀" => (site.G ∘ ((site.chart c.val.1).symm : X → M))
 local notation "dG" => spatialGaussianReceiverReading site D₁ R c.val.1 z₀
