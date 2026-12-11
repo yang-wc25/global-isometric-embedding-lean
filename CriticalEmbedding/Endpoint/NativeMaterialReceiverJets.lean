@@ -384,6 +384,7 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] («D» : ℕ)
     filter_upwards [continuous_fst.continuousAt.eventually (one p hp)] with q h
     simp only [localized,h,one_smul]
   let Yc (i : I₀) := Complex.ofRealCLM.comp ((PiLp.proj 2 (fun _ : I₀ => ℝ) i).comp py)
+  have yc (a : I₀) (t : D₀) : Yc a t = (t.2 a : ℂ) := rfl
   let h (a b : I₀) := localized (fun p => H p a b)
   let u := localized ξ
   let d : D₀ → ℂ := fun t => Complex.ofReal (localized (V := ℝ) width t)
@@ -406,7 +407,7 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] («D» : ℕ)
     exact (((((Function.HasTemperateGrowth.const Complex.I).mul (face.add (hd.mul phase))).mul (sf a)).add
       ((hd.pow 2).mul (dv _))).add (hd.mul (dv _)))
   let A := fun q : D₀ => localized weight q*((1/2:ℝ)*∑ a,
-    (vel a i q).re*(vel a l q).re+(vel a i q).im*(vel a l q).im)
+    ((vel a i q).re*(vel a l q).re+(vel a i q).im*(vel a l q).im))
   have ag : Function.HasTemperateGrowth A := (growth weight swt).mul ((Function.HasTemperateGrowth.const _).mul
     (Function.HasTemperateGrowth.sum (fun a _ =>
       ((Complex.reCLM.hasTemperateGrowth.comp (hv a i)).mul (Complex.reCLM.hasTemperateGrowth.comp (hv a l))).add
@@ -417,8 +418,7 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] («D» : ℕ)
       ((growth _ (sH a b)).mul (Yc a).hasTemperateGrowth).mul (Yc b).hasTemperateGrowth)
   have quad {p : P} (hp : p∈K) (Y : X₀) : Q =ᶠ[𝓝 (p,Y)] fun q => 2*primaryDamping (H q.1) q.2 := by
     filter_upwards [continuous_fst.continuousAt.eventually (one p hp)] with t h1
-    simp only [Q,h,localized,h1,one_smul,primaryDamping,primaryHessian_apply]
-    dsimp only [Yc,py,ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply]
+    simp only [Q,h,localized,h1,one_smul,primaryDamping,primaryHessian_apply,yc]
     ring
   refine ⟨A,Q,ag,qg,fun p hp Y => (quad hp Y).self_of_nhds,?_⟩
   intro p hp Y
@@ -429,10 +429,11 @@ theorem exists_receiver_energy_model [FiniteDimensional ℝ P] («D» : ℕ)
     filter_upwards [all,germ ratio hp Y,germ width hp Y] with q h a' b'
     simp only [f,F,mixedAmplitude,r,d,h,a',b']
   have eqV (a l) : vel a l =ᶠ[𝓝 (p,Y)] fun t => mixedSlowVelocity lift H ξ width (F a) t l := by
-    filter_upwards [eqF a,(eqF a).fderiv,germ width hp Y,germ ξ hp Y,
+    have df : fderiv ℝ (f a) =ᶠ[𝓝 (p,Y)] fderiv ℝ (F a) := (eqF a).fderiv
+    filter_upwards [eqF a,df,germ width hp Y,germ ξ hp Y,
       Filter.eventually_all.mpr (fun v => germ (fun p => H p l v) hp Y)] with t e de dw face mat
     simp only [vel,mixedSlowVelocity,linearPhaseRow,map_sum,map_mul,eval_X,eval_C,u,h,d,
-      e,de,dw,face,mat,Yc,ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply,py]
+      e,de,dw,face,mat,yc]
   filter_upwards [quad hp Y,germ weight hp Y,Filter.eventually_all.mpr (fun a => eqV a i),
     Filter.eventually_all.mpr (fun a => eqV a l)] with t q w vi vl
   simp only [E,mixedSlowEnergy,A,q,w,vi,vl]
