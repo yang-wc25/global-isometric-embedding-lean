@@ -15,12 +15,15 @@ import CriticalEmbedding.SignedPencils.P04.RegisteredLocalWeakFrame
 paid-plus-ambient packet throughout the same material chart. -/
 
 noncomputable section
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open NativeStress Bundle Manifold Set Function Module Filter Topology GlobalEmbedding.Paper
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open SignedPencils.P04 Endpoint
-open scoped Classical BigOperators TensorProduct InnerProductSpace
+open scoped Classical ContDiff BigOperators TensorProduct InnerProductSpace
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -53,7 +56,7 @@ open GlobalEmbedding.Upgrade Installation Installation.FiniteInstallationFamily
 open NewBatch01 NativeStress
 
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Y" => StressCoordinateModel n
 
 /-- The model tensor represented by an unordered primitive array uses
@@ -753,11 +756,11 @@ end ScaledReader
 
 section ReferenceSampling
 open MeasureTheory Measure CriticalEmbedding.NewBatch06
-open scoped ContDiff Topology NNReal ENNReal Matrix.Norms.Elementwise
+open scoped ContDiff Topology NNReal Matrix.Norms.Elementwise
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
 variable {N m h : ℕ} (f : M → CriticalEmbedding.E N)
-local notation "RefNormal" x => normalSpace (I:=IM) f x
+local notation "RefNormal" x:arg => normalSpace (I:=IM) f x
 local notation "Yout" => CriticalEmbedding.E h
 local notation "RawOut" => (CriticalEmbedding.E (m+1) × CriticalEmbedding.E N)
 
@@ -932,7 +935,7 @@ theorem compact_original_reference_sampling
     (L : B → ∀ d,Set (NativeMarkSource 96 d)) (supports : ∀ z d,IsCompact (L z d)) :
     ∃ J : Finset (ReferenceOutputRoom f B ((extChartAt IM center).symm ∘ point) names),
       (∀ z∈B,∃ i∈J,z∈i.core) ∧ ∃ R>0,∀ r,0<r → r≤R → ∀ i∈J,
-        r≤i.margin ∧ i.sampled j metric e packet angular σ sg μ L r := by
+        r ≤ i.margin ∧ i.sampled j metric e packet angular σ sg μ L r := by
   classical
   obtain ⟨J,cover⟩ := finite_actual_reference_rooms hf hi center point smooth B compact inside names
   refine ⟨J,cover,?_⟩
@@ -1150,12 +1153,12 @@ theorem ReferenceOutputRoom.serves.spectral_haar {i : ReferenceOutputRoom f B ma
             NativePhysicalSampleAt j metric e C «D» (angle t) (c.right (take t)) (c.left (take t)) (c.hessian (take t)) ∧
             (phaseImaginaryWeight (c.hessian (take t))).PosDef ∧ (phaseRowGram (pair t).1 (pair t).2).PosDef) ∧
           ∀ K : Set (NativeMarkSource 96 c.d),MeasurableSet K → K⊆support →
-            ∀ (w : NativeMarkSource 96 c.d → ℝ≥0∞) (Dens : ℝ≥0),(w≤ᵐ[law.restrict K] fun _ => (Dens:ℝ≥0∞)) →
+            ∀ (w : NativeMarkSource 96 c.d → ENNReal) (Dens : ℝ≥0),(w≤ᵐ[law.restrict K] fun _ => (Dens:ENNReal)) →
             let ν := (law.restrict K).withDensity w
-            AEMeasurable rate ν ∧ ν.map rate≤((Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)) • volume ∧
+            AEMeasurable rate ν ∧ ν.map rate≤((Dens:ENNReal)*ENNReal.ofReal (c.constant/a)) • volume ∧
             (∀ᵐ t ∂ν,Irrational (rate t) ∧ OpenedScalarCorrection e (angle t) (c.hessian (take t)) (pair t).1 (pair t).2) ∧
             ∀ δ : ℝ,0≤δ → δ≤1 → ν {t | ∃ k : ℕ,0<k ∧ ∃ b : ℤ,|(k:ℝ)*rate t-(b:ℝ)|<δ/(k:ℝ)^2}≤
-              (Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)*ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
+              (Dens:ENNReal)*ENNReal.ofReal (c.constant/a)*ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
   intro marks
   obtain ⟨T,orth,x,l,s,c,_,_,positive,scale,_,opened,smooth,serve⟩ := good
   obtain ⟨works,floor⟩ := serve p hp q hq sign hsign
@@ -1211,12 +1214,12 @@ theorem ReferenceOutputRoom.serves.exists_signed_irrational_node {i : ReferenceO
   have meas : MeasurableSet support := (compact center c.d).measurableSet
   have pos : law support≠0 := (positiveL center c.d).ne'
   letI : (ae (law.restrict support)).NeBot := ae_neBot.mpr (mt Measure.restrict_eq_zero.mp pos)
-  let oneLaw := (law.restrict support).withDensity (fun _ => (1:ℝ≥0∞))
+  let oneLaw := (law.restrict support).withDensity (fun _ => (1:ENNReal))
   have same : oneLaw=law.restrict support := by simp [oneLaw,withDensity_const]
-  have allowed : (fun _ : NativeMarkSource 96 c.d => (1:ℝ≥0∞)) ≤ᵐ[law.restrict support]
-      fun _ => ((1:ℝ≥0):ℝ≥0∞) := Filter.Eventually.of_forall (fun _ => by simp)
+  have allowed : (fun _ : NativeMarkSource 96 c.d => (1:ENNReal)) ≤ᵐ[law.restrict support]
+      fun _ => ((1:ℝ≥0):ENNReal) := Filter.Eventually.of_forall (fun _ => by simp)
   have corrected := (source support meas Subset.rfl (fun _ => 1) 1 allowed).2.2.1
-  rw [show (law.restrict support).withDensity (fun _ => (1:ℝ≥0∞))=law.restrict support from same] at corrected
+  rw [show (law.restrict support).withDensity (fun _ => (1:ENNReal))=law.restrict support from same] at corrected
   obtain ⟨t,ht,hc⟩ := ((ae_restrict_mem meas).and corrected).exists
   obtain ⟨signed,rank,_,original,imag,gram⟩ := rows t ht
   let raw₀ := ((z,T),(C,«D»))
@@ -1502,17 +1505,17 @@ theorem haar_box (k : T.centers) (z : i.core ×ˢ orthogonalOutputActions Yout)
           (phaseImaginaryWeight (c.hessian (take t))).PosDef ∧
           (phaseRowGram (pair t).1 (pair t).2).PosDef) ∧
         ∀ K : Set (NativeMarkSource 96 c.d), MeasurableSet K → K ⊆ support →
-          ∀ (w : NativeMarkSource 96 c.d → ℝ≥0∞) (Dens : ℝ≥0),
-            (w ≤ᵐ[law.restrict K] fun _ => (Dens:ℝ≥0∞)) →
+          ∀ (w : NativeMarkSource 96 c.d → ENNReal) (Dens : ℝ≥0),
+            (w ≤ᵐ[law.restrict K] fun _ => (Dens:ENNReal)) →
             let ν := (law.restrict K).withDensity w
             AEMeasurable rate ν ∧ ν.map rate ≤
-              ((Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)) • volume ∧
+              ((Dens:ENNReal)*ENNReal.ofReal (c.constant/a)) • volume ∧
             (∀ᵐ t ∂ν, Irrational (rate t) ∧
               OpenedScalarCorrection e (angle t) (c.hessian (take t)) (pair t).1 (pair t).2) ∧
             ∀ δ : ℝ, 0 ≤ δ → δ ≤ 1 →
               ν {t | ∃ v : ℕ, 0 < v ∧ ∃ b : ℤ,
                 |(v:ℝ)*rate t-(b:ℝ)| < δ/(v:ℝ)^2} ≤
-                (Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)*
+                (Dens:ENNReal)*ENNReal.ofReal (c.constant/a)*
                   ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
   intro c s raw₀ here law support
   obtain ⟨_,_,scale,_,_,_,test⟩ := T.paid k
@@ -1766,17 +1769,17 @@ theorem frozen_haar_box (l : Fin R.count)
           (phaseImaginaryWeight (c.hessian (take t))).PosDef ∧
           (phaseRowGram (pair t).1 (pair t).2).PosDef) ∧
         ∀ K : Set (NativeMarkSource 96 c.d),MeasurableSet K → K⊆support →
-          ∀ (w : NativeMarkSource 96 c.d→ℝ≥0∞) (Dens : ℝ≥0),
-            (w≤ᵐ[law.restrict K] fun _ => (Dens:ℝ≥0∞)) →
+          ∀ (w : NativeMarkSource 96 c.d→ENNReal) (Dens : ℝ≥0),
+            (w≤ᵐ[law.restrict K] fun _ => (Dens:ENNReal)) →
             let ν := (law.restrict K).withDensity w
             AEMeasurable rate ν ∧ ν.map rate≤
-              ((Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)) • volume ∧
+              ((Dens:ENNReal)*ENNReal.ofReal (c.constant/a)) • volume ∧
             (∀ᵐ t ∂ν,Irrational (rate t) ∧
               OpenedScalarCorrection e (angle t) (c.hessian (take t)) (pair t).1 (pair t).2) ∧
             ∀ δ : ℝ,0≤δ → δ≤1 →
               ν {t | ∃ v : ℕ,0<v ∧ ∃ b : ℤ,
                 |(v:ℝ)*rate t-(b:ℝ)|<δ/(v:ℝ)^2} ≤
-                (Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)*
+                (Dens:ENNReal)*ENNReal.ofReal (c.constant/a)*
                   ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
   have close : dist (R.stem l) z.val≤ρ :=
     (R.stem_near l z hz).le.trans (by linarith [T.positive])
@@ -1817,7 +1820,7 @@ open Set Filter Module Topology MeasureTheory Measure Manifold Bundle
 open GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
-open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder ENNReal
+open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder NNReal
 
 section TwoRadialDeterminant
 
@@ -2379,7 +2382,7 @@ theorem native_registered_hessian_change_price {W V:Type*}
     (eqn:∀ξ,q ξ=L*p ξ) (u:V) :
     let quat:=fun (f:V→ℝ)=>(fderiv ℝ (fderiv ℝ f) u).toLinearMap₁₂.toQuadraticMap
     homogeneousCoefficientNorm ((quat q).comp chart.toLinearMap)=
-      |L|*homogeneousCoefficientNorm ((quat p).comp chart.toLinearMap) := by
+      |L| * homogeneousCoefficientNorm ((quat p).comp chart.toLinearMap) := by
   intro quat
   have first : fderiv ℝ q=fun ξ=>L • fderiv ℝ p ξ := by
     funext ξ
