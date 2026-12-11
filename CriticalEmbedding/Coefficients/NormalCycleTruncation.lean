@@ -12,6 +12,8 @@ into this same complex.
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 2300] Submodule.module
 
 namespace CriticalEmbedding.Coefficients.NormalCycleTruncation
 
@@ -96,7 +98,7 @@ def liftCycle : (k : ℕ) → Cycle P (c+k) → (LocalCut P c k).g.hom.ker
       change (complex P c).d (j+1) j z.val=0
       rw [complex_d]
       apply inclusion_injective P c j
-      rw [boundary_read,map_zero]
+      erw [boundary_read P c j z.val,map_zero]
       exact z.property⟩
 
 theorem liftCycle_val (k : ℕ) (z : Cycle P (c+k)) :
@@ -106,14 +108,16 @@ theorem cutArrow_isIso (k : ℕ) : IsIso (ShortComplex.homologyMap (cutArrow P c
   apply isIso_of_representatives_and_fillings
   · intro z
     refine ⟨liftCycle P c k z,0,?_⟩
-    change (relative P).d (c+k+1) (c+k) 0=z.val-inclusion P c k (liftCycle P c k z).val
+    change (relative P).d (c+k+1) (c+k) 0=
+      (fun u v : (relative P).X (c+k) => u-v) z.val (inclusion P c k (liftCycle P c k z).val)
+    dsimp only
     rw [map_zero,liftCycle_val,sub_self]
   · rintro z ⟨w,hw⟩
     refine ⟨w,?_⟩
     change (complex P c).d (k+1) k w=z.val
     rw [complex_d]
     apply inclusion_injective P c k
-    rw [boundary_read]
+    erw [boundary_read P c k w]
     exact hw
 
 def homologyIso (k : ℕ) : (complex P c).homology k ≅ Group P (c+k) :=
@@ -167,7 +171,9 @@ private def homComponent {A D : Operator τ c P} (H : Comparison A D) (i j : ℕ
   if e : i+1=j then by subst j; exact ModuleCat.ofHom (H.hom i) else 0
 
 private theorem homComponent_next {A D : Operator τ c P} (H : Comparison A D) (k : ℕ) :
-    homComponent H k (k+1)=ModuleCat.ofHom (H.hom k) := by simp [homComponent]
+    homComponent H k (k+1)=ModuleCat.ofHom (H.hom k) := by
+  unfold homComponent
+  rw [dif_pos rfl] <;> rfl
 
 /-- This is a homotopy of chain maps with one fixed target complex,
 suitable for mapping-cone gluing. -/
@@ -186,8 +192,9 @@ def chainHomotopy {A D : Operator τ c P} (H : Comparison A D) : _root_.Homotopy
       intro q
       apply inclusion_injective P c 0
       change A.value 0 q=inclusion P c 0 (boundary P c 0 (H.hom 0 q)+(value D 0 q))
-      rw [map_add,boundary_read,value_read,H.at_zero]
-      abel
+      rw [map_add,boundary_read,value_read]
+      exact ((congrArg (fun z : (relative P).X c => z + D.value 0 q) (H.at_zero q)).trans
+        (sub_add_cancel _ _)).symm
     | succ j =>
       rw [_root_.Homotopy.dNext_succ_chainComplex,_root_.Homotopy.prevD_chainComplex,
         homComponent_next,homComponent_next,SignedChainComplex.complex_d,complex_d]
@@ -195,9 +202,8 @@ def chainHomotopy {A D : Operator τ c P} (H : Comparison A D) : _root_.Homotopy
       apply LinearMap.ext
       intro q
       change A.value (j+1) q=H.hom j (SignedSingular.boundary τ j q)+
-        boundary P c (j+1) (H.hom (j+1) q)+D.value (j+1) q
-      rw [show boundary P c (j+1) (H.hom (j+1) q)=
-        (relative P).d (c+j+2) (c+j+1) (H.hom (j+1) q) from rfl,H.at_succ]
+        (relative P).d (c+j+2) (c+j+1) (H.hom (j+1) q)+D.value (j+1) q
+      rw [H.at_succ]
       abel
 
 variable {Q R : TopPair.{0}}
@@ -219,7 +225,7 @@ def pairMap (f : P ⟶ Q) : complex P c ⟶ complex Q c :=
     apply inclusion_injective Q c k
     change inclusion Q c k (boundary Q c k (pairComponent f (k+1) z))=
       inclusion Q c k (pairComponent f k (boundary P c k z))
-    rw [boundary_read,pairComponent_read,boundary_read]
+    erw [boundary_read Q c k, pairComponent_read (c := c) f k, boundary_read P c k z]
     exact relative_boundary f (c+k) z)
 
 theorem move_chainMap (f : P ⟶ Q) (A : Operator τ c P) :
@@ -231,7 +237,7 @@ theorem move_chainMap (f : P ⟶ Q) (A : Operator τ c P) :
   intro z
   apply inclusion_injective Q c k
   change inclusion Q c k (value _ k z)=inclusion Q c k (pairComponent f k (value A k z))
-  rw [value_read,pairComponent_read,value_read]
+  erw [value_read (OriginalNormalProductComparison.move f A) k z, pairComponent_read (c := c) f k, value_read A k z]
   rfl
 
 theorem pairMap_homology (f : P ⟶ Q) (k : ℕ) :
@@ -266,7 +272,7 @@ theorem pairMap_id (P : TopPair.{0}) (c : ℕ) : pairMap (c := c) (𝟙 P)=𝟙 
   intro x
   apply inclusion_injective P c k
   change inclusion P c k (pairComponent _ k x)=inclusion P c k x
-  rw [pairComponent_read,relativeMap_id]
+  erw [pairComponent_read (c := c) (𝟙 P) k x,relativeMap_id]
   rfl
 
 theorem pairMap_comp (f : P ⟶ Q) (g : Q ⟶ R) : pairMap (c := c) (f ≫ g)=pairMap f ≫ pairMap g := by
@@ -277,7 +283,7 @@ theorem pairMap_comp (f : P ⟶ Q) (g : Q ⟶ R) : pairMap (c := c) (f ≫ g)=pa
   intro x
   apply inclusion_injective R c k
   change inclusion R c k (pairComponent (f ≫ g) k x)=inclusion R c k (pairComponent g k (pairComponent f k x))
-  rw [pairComponent_read,pairComponent_read,pairComponent_read,relative_comp_apply]
+  erw [pairComponent_read (c := c) (f ≫ g) k x, pairComponent_read (c := c) g k, pairComponent_read (c := c) f k x,relative_comp_apply]
 
 theorem chainMap_isIso (A : Operator τ c P) (k : ℕ) (h : IsIso (induced A k)) :
     IsIso (homologyMap (chainMap A) k) := by
