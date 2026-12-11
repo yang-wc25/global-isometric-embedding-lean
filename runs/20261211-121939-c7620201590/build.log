@@ -1,0 +1,76 @@
+$ lake build CriticalEmbedding.SignedPencils.P04.RegisteredHeldWaveJet
+[exit=0 duration=9.55s]
+⚠ [2199/2199] Built CriticalEmbedding.SignedPencils.P04.RegisteredHeldWaveJet (6.5s)
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean:30:32: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean:28:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock_apply`:
+  [NormedAddCommGroup X]
+  [NormedSpace ℝ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup X] [NormedSpace ℝ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean:30:32: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [registeredHeldWaveBlock, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/SignedPencils/P04/RegisteredHeldWaveJet.lean:115:0: 'CriticalEmbedding.SignedPencils.P04.registered_held_wave_scale_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2199 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.28s]
+@CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock : {X : Type u_1} →
+  {J : Type u_2} → [Fintype J] → (X → ℝ) → (J → X → ℝ) → X → (Option J → ℝ) →L[ℝ] ℝ
+'CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock_apply : ∀ {X : Type u_1} {J : Type u_2}
+  [inst : NormedAddCommGroup X] [NormedSpace ℝ X] [inst : Fintype J] (old : X → ℝ) (amp : J → X → ℝ) (x : X)
+  (v : Option J → ℝ),
+  (CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock old amp x) v = old x * v none + ∑ j, amp j x * v (some j)
+'CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P04.registeredHeldWaveDirections : {X : Type u_1} →
+  {J : Type u_2} → (J → X → ℝ) → X → ℝ → Option J → ℝ
+'CriticalEmbedding.SignedPencils.P04.registeredHeldWaveDirections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P04.registeredHeldWaveAngularJet : {X : Type u_1} →
+  {J : Type u_2} →
+    [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → (J → X → ℝ) → X → ℝ → X →L[ℝ] Option J → ℝ
+'CriticalEmbedding.SignedPencils.P04.registeredHeldWaveAngularJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P04.registered_held_wave_scale_error : ∀ {X : Type u_1} {J : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : Fintype J] (old : X → ℝ) (amp φ : J → X → ℝ)
+  (c : X) (s : ℝ),
+  0 < s →
+    ∀ (y : X),
+      DifferentiableAt ℝ old (c + s • y) →
+        (∀ (j : J), DifferentiableAt ℝ (amp j) (c + s • y)) →
+          (∀ (j : J), DifferentiableAt ℝ (φ j) (c + s • y)) →
+            have p := fun t => c + s • t;
+            have x := p y;
+            have M := CriticalEmbedding.SignedPencils.P04.registeredHeldWaveBlock old amp;
+            have r := fun t => CriticalEmbedding.SignedPencils.P04.registeredHeldWaveDirections φ (p t) s;
+            have jet := CriticalEmbedding.SignedPencils.P04.registeredHeldWaveAngularJet φ x s;
+            have row := fun t => old (p t) + ∑ j, amp j (p t) * -Real.cos (φ j (p t) / s);
+            DifferentiableAt ℝ row y ∧
+              fderiv ℝ row y - M x ∘SL jet = s • (fderiv ℝ M x).flip (r y) ∧
+                ‖fderiv ℝ row y - M x ∘SL jet‖ ≤ s * ‖fderiv ℝ M x‖
+'CriticalEmbedding.SignedPencils.P04.registered_held_wave_scale_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
