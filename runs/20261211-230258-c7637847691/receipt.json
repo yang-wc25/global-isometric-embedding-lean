@@ -1,0 +1,83 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48893628772",
+  "timestamp_utc": "2026-12-11T23:35:02Z",
+  "commit_sha": "0f4819d11e53ef93ac3ef0e6dbc88d7e87453e2c",
+  "worker_session": "gh-actions-48893628772",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSpatialLetterGeometry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.SampledGaussianMaterial.withPhaseGerms",
+    "CriticalEmbedding.Convergence.GrowingPrimaryMenu.window_of_cover_germs",
+    "CriticalEmbedding.Convergence.spatialMaterialSlot",
+    "CriticalEmbedding.Convergence.spatialMaterialSlot_phase_germ",
+    "CriticalEmbedding.Convergence.spatialCollaredGaussianCosts",
+    "CriticalEmbedding.Convergence.spatialCollaredGaussianCover",
+    "CriticalEmbedding.Convergence.spatialCollaredGaussian_field",
+    "CriticalEmbedding.Convergence.spatialGaussian_grid_nodes",
+    "CriticalEmbedding.Convergence.spatialGaussian_grid_germs_and_wavelength",
+    "CriticalEmbedding.Convergence.spatialGaussianReceiverReading",
+    "CriticalEmbedding.Convergence.spatialGaussianReceiverReading_node",
+    "CriticalEmbedding.Convergence.spatialGaussian_grid_phase_tables",
+    "CriticalEmbedding.Convergence.spatialGaussian_grid_center_source",
+    "CriticalEmbedding.Convergence.spatialGrowingCollared_slots",
+    "CriticalEmbedding.Convergence.spatialGrowingCollared_window",
+    "CriticalEmbedding.Convergence.spatialGrowingCollared_grid_source",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.maskedVariation",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.masked_variation_eq",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.masked_sourceProjection",
+    "CriticalEmbedding.Convergence.exists_masked_primary_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSpatialLetterGeometry.lean": {
+      "bytes": 56136,
+      "git_blob_sha": "ed1ae016c4d0de236207756a8ed53d1060a153ca"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1923.8,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSpatialLetterGeometry",
+      "exit_code": 0,
+      "duration_sec": 1917.32,
+      "output_bytes": 2480182
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.54,
+      "output_bytes": 62144
+    }
+  ]
+}
