@@ -20,8 +20,11 @@ namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 open CriticalEmbedding.Endpoint CriticalEmbedding.Phase1 CriticalEmbedding.Convergence CriticalEmbedding.Installation
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
+open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Convergence.Smoothing
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 1600000
+set_option backward.isDefEq.respectTransparency false
 
 variable {n : ℕ}
 private abbrev Xn (n : ℕ) := EuclideanSpace ℝ (Fin n)
@@ -347,8 +350,8 @@ theorem exists_modulated_stress_native_price (n J : ℕ) :
       let B := primaryNormalized m z d x
       let l := (Real.sqrt (2*m))⁻¹
       let U := C₀*(max 1 |l|)^J*(observerGrowth m J B)^(S+1)
-      let D := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))
-      let M := (max 1 (Real.sqrt (2*m)))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*D))
+      let «D» := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))
+      let M := (max 1 (Real.sqrt (2*m)))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*«D»))
       let R := carrierJetRadius (carrierLinearIncrement H ξ z d v x) (carrierQuadraticIncrement H d v)
       (∀ t ∈ Icc (0:ℝ) 1,z+(t*(d:ℝ)*l) • B∈O) →
       (∀ s≤S,SegmentRawRows m (fun y => Complex.I • car y) z B d b J (s+1) s C₀) →
@@ -363,7 +366,7 @@ theorem exists_modulated_stress_native_price (n J : ℕ) :
         (2:ℝ)^J*(C*R^J*Real.exp (-primaryDamping H (primaryOffset z d x)))*M := by
   obtain ⟨C,hC,raw⟩ := exists_primaryCarrier_native_price n J
   refine ⟨C,hC,?_⟩
-  intro S m H ξ z x v d b w hm symmetry small vn O op car conn dir sc sg sd C₀ F hC₀ hF vs len cancel B l U D M R track ca di ga amp a
+  intro S m H ξ z x v d b w hm symmetry small vn O op car conn dir sc sg sd C₀ F hC₀ hF vs len cancel B l U «D» M R track ca di ga amp a
   let A := (Real.sqrt (2*m)/(d:ℝ)) • ContinuousLinearMap.id ℝ (Xn n)
   let q₀ := -(A z)
   have coord (y : Xn n) : q₀+A y=primaryNormalized m z d y := by
@@ -382,8 +385,8 @@ theorem exists_modulated_stress_native_price (n J : ℕ) :
   let g := fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ)
     (fun f => observedStress m d H z (primaryNormalized m z d y) car conn dir f a) vs
   have growth : 0≤observerGrowth m J B := by unfold observerGrowth; positivity
-  have hD : 0≤D := by dsimp only [D,U]; positivity
-  have tailpos : 0≤((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*D) :=
+  have hD : 0≤«D» := by dsimp only [«D»,U]; positivity
+  have tailpos : 0≤((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*«D») :=
     mul_nonneg (mul_nonneg w.property (pow_nonneg (div_nonneg d.property.le b.property.le) _))
       (mul_nonneg (mul_nonneg d.property.le (by positivity)) hD)
   have hM : 0≤M := mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left ..)) _) tailpos
@@ -446,7 +449,7 @@ theorem carrierJetRadius_of_native_width (H : Matrix (Fin n) (Fin n) ℂ) (ξ : 
   calc
     _ ≤ 1+‖ξ‖+b*y+b := by
       change 1+(v/d^2)*‖ξ‖+(v/d)*b*y+(v/d)^2*b≤_
-      exact add_le_add (add_le_add (add_le_add_left (mul_le_of_le_one_left (norm_nonneg _) r2) 1)
+      exact add_le_add (add_le_add (add_le_add le_rfl (mul_le_of_le_one_left (norm_nonneg ξ) r2))
         (mul_le_mul_of_nonneg_right (mul_le_of_le_one_left b0 r1) y0)) (mul_le_of_le_one_left b0 r3)
     _ ≤ A*(1+y) := by
       change 1+‖ξ‖+2*b≤A at budget
@@ -608,9 +611,9 @@ theorem exists_finite_covector_cutoff_tail {P S : Type*} [TopologicalSpace P]
   have cs : Continuous (fun y : Xn n => ρ • primaryOffset z d y) :=
     ((continuous_id.sub continuous_const).const_smul (d:ℝ)⁻¹).const_smul ρ
   by_cases inner : ‖ρ • Y‖<1
-  · have near : ∀ᶠ y in 𝓝 x,‖ρ • primaryOffset z d y‖<1 := cs.norm.continuousAt.eventually_lt continuousAt_const inner
+  · have «near» : ∀ᶠ y in 𝓝 x,‖ρ • primaryOffset z d y‖<1 := cs.norm.continuousAt.eventually_lt continuousAt_const inner
     have off : cutoffStress j θ original =ᶠ[𝓝 x] fun _ => 0 := by
-      filter_upwards [near] with y hy
+      filter_upwards [«near»] with y hy
       apply cutoffStress_constant_germ j θ original
       exact (cs.norm.continuousAt.eventually_lt continuousAt_const hy).mono (fun u hu => plateau _ hu)
     change (v:ℝ)^k*‖iteratedFDeriv ℝ k (cutoffStress j θ original) x‖≤_
