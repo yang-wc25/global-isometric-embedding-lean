@@ -264,9 +264,11 @@ theorem nativeTaylorMark_forward (q «D» : ℕ) {K Ω : Set Z} (T : NativeMater
       Complex.I*((scale u:ℂ)*(h:ℂ)^grade u.1.1*((c u).im:ℂ)) =
       (scale u:ℂ)*(h:ℂ)^grade u.1.1*c u := by
     have e : ((c u).re:ℂ)+Complex.I*((c u).im:ℂ)=c u := by apply Complex.ext <;> simp
-    linear_combination (norm:=ring_nf) ((scale u:ℂ)*(h:ℂ)^grade u.1.1)*e
-  simp only [channelRead,Complex.reCLM_apply,Complex.imCLM_apply] at *
-  simp_rw [comb]
+    calc
+      _ = (scale u:ℂ)*(h:ℂ)^grade u.1.1*(((c u).re:ℂ)+Complex.I*((c u).im:ℂ)) := by ring
+      _ = _ := congrArg (fun z : ℂ => (scale u:ℂ)*(h:ℂ)^grade u.1.1*z) e
+  refine Eq.trans (b := ∑ u : E,(scale u:ℂ)*(h:ℂ)^grade u.1.1*c u)
+    (Finset.sum_congr rfl (fun u _ => comb u)) ?_
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro i _
@@ -538,8 +540,7 @@ def angularNativeRealization (key : Θ → P) (ckey : Continuous key)
         fun θ => value (key θ) := by
       funext θ
       change (if z.2∈plan.tube.centerWindow then _ else _)=_
-      rw [if_pos (placed z hz)]
-      rfl
+      rw [if_pos (placed z hz)] <;> rfl
     rw [eq]
     exact (smooth.continuous.comp ckey).aestronglyMeasurable
 
