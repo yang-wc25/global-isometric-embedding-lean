@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P03.NativeRegisteredChartRows
+import CriticalEmbedding.SignedPencils.P03.NativePhysicalFrameWindow
 import CriticalEmbedding.Stress.ReferenceNormalSprayNormalCoordinates
 
 /-! # Smooth measured Fourier velocities on native mark neighborhoods
@@ -46,21 +47,6 @@ local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
 local notation "Marks" => HeldChartMark E (n/20)
 local notation "IMark" => 𝓘(ℝ,Marks)
 local notation "ISlow" => I.prod 𝓘(ℝ,ℝ)
-
-def nativeOpenSlowPoint (c : M) (a : Marks) : M × ℝ :=
-  ((extChartAt I c).symm a.1,a.2.2)
-
-def nativeOpenMarkDomain (c : M) : Set Marks :=
-  (Prod.fst : Marks → E) ⁻¹' (extChartAt I c).target
-
-theorem nativeOpenMarkDomain_open (c : M) : IsOpen (nativeOpenMarkDomain (I := I) (n := n) c) :=
-  (isOpen_extChartAt_target (I := I) c).preimage continuous_fst
-
-theorem nativeOpenSlowPoint_smooth (c : M) :
-    ContMDiffOn IMark ISlow ∞ (nativeOpenSlowPoint (I := I) (n := n) c) (nativeOpenMarkDomain c) := by
-  have hx : ContMDiffOn IMark I ∞ (fun a : Marks => (extChartAt I c).symm a.1) (nativeOpenMarkDomain c) :=
-    (contMDiffOn_extChartAt_symm c).comp contDiff_fst.contMDiff.contMDiffOn (fun _ ha => ha)
-  exact hx.prodMk (contDiff_snd.comp contDiff_snd).contMDiff.contMDiffOn
 
 theorem nativeOpenSlowPoint_on_core (D : NativeInventory I M n pos) {lo hi : ℝ}
     (T : NativeCompactMarkAtlas D.atlas n lo hi) (i : T.ids) (y : Marks) (hy : y∈T.K i) :

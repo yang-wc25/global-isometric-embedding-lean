@@ -1,4 +1,4 @@
-import CriticalEmbedding.SignedPencils.P03.NativePhysicalFrameWindow
+import CriticalEmbedding.SignedPencils.P03.NativeFiniteNormalReadings
 
 /-! # A common finite atlas for the native held kernel and normal velocities -/
 
