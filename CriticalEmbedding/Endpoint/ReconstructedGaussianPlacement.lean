@@ -25,7 +25,15 @@ open CriticalEmbedding.Installation CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint.GaussianPrimary
 open CriticalEmbedding.NewBatch06
 
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance placementChartNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance placementChartSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 variable {n k : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
     [FiniteDimensional ℝ S]
@@ -84,11 +92,11 @@ private theorem reconstruct_jet_lin (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : 
     reconstructedPosition j μ G F frame strength x =
       a • reconstructedPosition j μ G A frame strength x +
       b • reconstructedPosition j μ G B frame strength x := by
-  let D := fderiv ℝ G x
+  let «D» := fderiv ℝ G x
   let H := fderiv ℝ (fderiv ℝ G) x
   let lc (C : X → X) (u v : X) :=
     inner ℝ (fderiv ℝ C x u) v + inner ℝ (fderiv ℝ C x v) u -
-      2 * inner ℝ ((D.adjoint.comp D).inverse (D.adjoint (H u v))) (C x)
+      2 * inner ℝ ((«D».adjoint.comp «D»).inverse («D».adjoint (H u v))) (C x)
   have forms : packetLeviCivitaForm G F x =
       a • packetLeviCivitaForm G A x + b • packetLeviCivitaForm G B x := by
     apply ContinuousLinearMap.ext
@@ -453,9 +461,9 @@ private theorem rgp_amplitudes_regular {p : ℕ} (ξ : StrongDual ℝ X) (A B : 
 /-- Construct the material before choosing a sampling rule. Both local fields
 are exactly the positions reconstructed after cutting the original covectors.
 The geometry is required to be regular only on its original open domain. -/
-theorem exists_reconstructed_fixedGaussianMaterial {M ι : Type*} [TopologicalSpace M]
-    [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype ι]
-    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (s₀ : ι)
+theorem exists_reconstructed_fixedGaussianMaterial {M «ι» : Type*} [TopologicalSpace M]
+    [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype «ι»]
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s₀ : «ι»)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ α : ℝ) (hμ : μ ≠ 0)
     (G : X → Y) (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
     (Ω : Set X) (op : IsOpen Ω) (source : PhysicalShapeRowSource μ α G frame strength Ω)
@@ -473,12 +481,12 @@ theorem exists_reconstructed_fixedGaussianMaterial {M ι : Type*} [TopologicalSp
     let ac := fun y => χ (ρ • y) • A y
     let bc := fun y => χ (ρ • y) • B y
     let v := primaryReconstructedAmplitudes j μ G frame strength ξ ac bc z (d:ℝ)
-    ∃ D : FixedGaussianMaterial site, D.source = s₀ ∧ D.center = z ∧ D.width = d ∧
-      D.frequency = ξ ∧ D.cutoff = (fun y => η (ρ • y)) ∧
-      D.cosine = (fun y => (v y).1) ∧ D.sine = (fun y => (v y).2) ∧
-      D.nativeReal = reconstructedPosition j μ G
+    ∃ «D» : FixedGaussianMaterial site, «D».source = s₀ ∧ «D».center = z ∧ «D».width = d ∧
+      «D».frequency = ξ ∧ «D».cutoff = (fun y => η (ρ • y)) ∧
+      «D».cosine = (fun y => (v y).1) ∧ «D».sine = (fun y => (v y).2) ∧
+      «D».nativeReal = reconstructedPosition j μ G
         (fun x => (d:ℝ)^2 • realPosition ξ ac bc z d x) frame strength ∧
-      D.nativeImag = reconstructedPosition j μ G
+      «D».nativeImag = reconstructedPosition j μ G
         (fun x => (d:ℝ)^2 • imagPosition ξ ac bc z d x) frame strength := by
   intro ac bc v
   let χρ := fun y : X => χ (ρ • y)
@@ -547,12 +555,12 @@ theorem exists_reconstructed_fixedGaussianMaterial {M ι : Type*} [TopologicalSp
     rw [pi',fi]
     exact ireg.1
   obtain ⟨sa,sb⟩ := rgp_amplitudes_regular ξ a b z d.property.ne' hr hi
-  let D : FixedGaussianMaterial site := {
+  let «D» : FixedGaussianMaterial site := {
     source := s₀, center := z, width := d, frequency := ξ
     cutoff := ηρ, regular := hηρ, compact := hηc.comp_smul hρ
     cosine := a, sine := b, cosine_regular := sa, sine_regular := sb
     target := fit, window := window }
-  refine ⟨D,rfl,rfl,rfl,rfl,rfl,rfl,rfl,?_,?_⟩
+  refine ⟨«D»,rfl,rfl,rfl,rfl,rfl,rfl,rfl,?_,?_⟩
   · change realPosition ξ (fun y => ηρ y • a y) (fun y => ηρ y • b y) z d = _
     calc
       _ = (fun x => outer x • realPosition ξ a b z d x) :=
@@ -568,9 +576,9 @@ theorem exists_reconstructed_fixedGaussianMaterial {M ι : Type*} [TopologicalSp
 spatial sampling family. Its complete list, physical center and width, and
 the same reconstruction data are retained. No placed-field identity is an
 input of this theorem. -/
-theorem exists_finitePrimary_reconstructed_material {M ι : Type*} [TopologicalSpace M]
-    [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype ι]
-    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (s₀ : ι)
+theorem exists_finitePrimary_reconstructed_material {M «ι» : Type*} [TopologicalSpace M]
+    [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M] [T2Space M] [Fintype «ι»]
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (s₀ : «ι»)
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ α : ℝ) (hμ : μ ≠ 0)
     (G : X → Y) (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
     (Ω : Set X) (op : IsOpen Ω) (source : PhysicalShapeRowSource μ α G frame strength Ω)
@@ -594,17 +602,17 @@ theorem exists_finitePrimary_reconstructed_material {M ι : Type*} [TopologicalS
     let ac := fun y => χ (ρ • y) • AB.1 y
     let bc := fun y => χ (ρ • y) • AB.2 y
     let v := primaryReconstructedAmplitudes j μ G frame strength ξ ac bc z d
-    ∃ D : FixedGaussianMaterial site, D.source = s₀ ∧ D.center = z ∧ D.width = d ∧
-      D.frequency = ξ ∧ D.cutoff = (fun y => η (ρ • y)) ∧
-      D.cosine = (fun y => (v y).1) ∧ D.sine = (fun y => (v y).2) ∧
-      D.nativeReal = reconstructedPosition j μ G
+    ∃ «D» : FixedGaussianMaterial site, «D».source = s₀ ∧ «D».center = z ∧ «D».width = d ∧
+      «D».frequency = ξ ∧ «D».cutoff = (fun y => η (ρ • y)) ∧
+      «D».cosine = (fun y => (v y).1) ∧ «D».sine = (fun y => (v y).2) ∧
+      «D».nativeReal = reconstructedPosition j μ G
         (fun x => χ (ρ • primaryOffset z d x) • primaryRealPart covector x) frame strength ∧
-      D.nativeImag = reconstructedPosition j μ G
+      «D».nativeImag = reconstructedPosition j μ G
         (fun x => χ (ρ • primaryOffset z d x) • primaryImagPart covector x) frame strength := by
   intro W covector AB ac bc v
   have regular := finitePrimaryCovectorAmplitudes_contDiff H hsym hpos
     (fun _ => 1) contDiff_const ρ (d:ℝ) vs
-  obtain ⟨D,ds,dc,dw,df,dcut,dre,dim,placedR,placedI⟩ :=
+  obtain ⟨«D»,ds,dc,dw,df,dcut,dre,dim,placedR,placedI⟩ :=
     exists_reconstructed_fixedGaussianMaterial site s₀ j μ α hμ G frame strength
       Ω op source imm hframe hstrength normal ξ AB.1 AB.2 regular.1 regular.2
       χ η hχ hη hηc plateau ρ hρ z d guard fit window
@@ -634,7 +642,7 @@ theorem exists_finitePrimary_reconstructed_material {M ι : Type*} [TopologicalS
         exact smul_comm _ _ _
       _ = _ := (congrArg (fun t : X => χ (ρ • offset z d x) • t)
         (congrFun uncutI x)).symm
-  refine ⟨D,ds,dc,dw,df,dcut,dre,dim,?_,?_⟩
+  refine ⟨«D»,ds,dc,dw,df,dcut,dre,dim,?_,?_⟩
   · exact placedR.trans (congrArg
       (fun C : X → X => reconstructedPosition j μ G C frame strength) sameR)
   · exact placedI.trans (congrArg
@@ -764,7 +772,7 @@ theorem primaryReconstructedAmplitudes_zero (j : S ≃ₗ[ℝ] SymmetricSquare X
   have one (t : X) : reconstructedPosition j μ G (fun u => l u • t) frame strength z =
       T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X t)) := by
     rw [reconstructedPosition_cutoff j μ G l (fun _ => t) frame strength
-      hl.differentiableAt differentiableAt_const,lz,zero_smul,zero_add,
+      hl.differentiableAt (differentiableAt_const t),lz,zero_smul,zero_add,
       ← normalSynthesisMap_cutoff,cutoffStress_eq_mixed,hl.fderiv]
   have negmix (t : X) : mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (-t)) =
       -mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X t) := by
@@ -926,40 +934,40 @@ give the ground energy of the original normal frame. -/
 theorem normalMeanChart_finitePrimary_kernel_zero {M : Type*} [TopologicalSpace M]
     [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
     {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-    (D : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ D.domain)
+    («D» : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ «D».domain)
     (regular : ContDiffAt ℝ ∞ (F ∘ (e.symm : X → M)) z)
     (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H)
     (hp : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X)
     (b : Fin 2 → StrongDual ℝ X)
-    (hb : ∀ i, b i ∈ (normedMixedStressPencil D.stress (D.row z) ξ).ker)
+    (hb : ∀ i, b i ∈ (normedMixedStressPencil «D».stress («D».row z) ξ).ker)
     («prefix» : List (Fin n → MvPolynomial (Fin n) ℂ)) (χ : X → ℝ) (ρ : ℝ) (y u v : X) :
     let G := F ∘ (e.symm : X → M)
     let str := fun _ : X => ContinuousLinearMap.id ℝ (E k)
     let fs := «prefix» ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
     let AB := finitePrimaryCovectorAmplitudes H hs hp χ ρ 0 fs
-    let V := primaryReconstructedAmplitudes D.stress σ G D.frame str ξ AB.1 AB.2 z 0
+    let V := primaryReconstructedAmplitudes «D».stress σ G «D».frame str ξ AB.1 AB.2 z 0
     GaussianPrimary.kernel ξ (fun q => (V q).1) (fun q => (V q).2) 0 y u v =
       (1/2 : ℝ) * (χ (ρ • y))^2 * Real.exp (-(primaryHessian H y y).im) *
-        D.groundEnergy z ξ (b 0) (b 1) * ξ u * ξ v := by
+        «D».groundEnergy z ξ (b 0) (b 1) * ξ u * ξ v := by
   intro G str fs AB V
-  have row : D.row z = physicalMaterialShapeRow D.stress σ G D.frame str z := by
-    refine PhysicalRowReading.eq_material (B := D.row) ?_ regular
+  have row : «D».row z = physicalMaterialShapeRow «D».stress σ G «D».frame str z := by
+    refine PhysicalRowReading.eq_material (B := «D».row) ?_ regular
     intro a b'
-    simpa only [str, ContinuousLinearMap.comp_id] using D.shape z hz a b'
+    simpa only [str, ContinuousLinearMap.comp_id] using «D».shape z hz a b'
   let R := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
-  have lift (i : Fin 2) : normalSynthesisMap D.stress σ G D.frame str z
-      (mixedStressCovector D.stress ξ (b i)) = D.groundVector z ξ (b i) := by
-    have nz : normedMixedStressPencil D.stress (D.row z) ξ (b i) = 0 := hb i
-    rw [normedMixedStressPencil_eq_mixedStressPencil D.stress (D.row z) ξ] at nz
-    have co := native_ground_row_metric D.stress (D.row z) (D.onto z hz)
-      R (D.metric z) (fun q hq => real_inner_self_pos.mpr hq) (D.positive z hz) ξ (b i) nz
-    change D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
-      (metricRowCoefficient R (physicalMaterialShapeRow D.stress σ G D.frame str z)
-        (mixedStressCovector D.stress ξ (b i)))) =
-      D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
-        (metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress ξ (b i))))
+  have lift (i : Fin 2) : normalSynthesisMap «D».stress σ G «D».frame str z
+      (mixedStressCovector «D».stress ξ (b i)) = «D».groundVector z ξ (b i) := by
+    have nz : normedMixedStressPencil «D».stress («D».row z) ξ (b i) = 0 := hb i
+    rw [normedMixedStressPencil_eq_mixedStressPencil «D».stress («D».row z) ξ] at nz
+    have co := native_ground_row_metric «D».stress («D».row z) («D».onto z hz)
+      R («D».metric z) (fun q hq => real_inner_self_pos.mpr hq) («D».positive z hz) ξ (b i) nz
+    change «D».frame z ((InnerProductSpace.toDual ℝ (E k)).symm
+      (metricRowCoefficient R (physicalMaterialShapeRow «D».stress σ G «D».frame str z)
+        (mixedStressCovector «D».stress ξ (b i)))) =
+      «D».frame z ((InnerProductSpace.toDual ℝ (E k)).symm
+        (metricRowCoefficient («D».metric z) («D».row z) (mixedStressCovector «D».stress ξ (b i))))
     rw [← row, co]
   rw [NormalMeanChart.groundEnergy, ← lift 0, ← lift 1]
-  exact finitePrimaryReconstructed_kernel_zero D.stress σ G D.frame str H hs hp ξ b «prefix» χ ρ z y u v
+  exact finitePrimaryReconstructed_kernel_zero «D».stress σ G «D».frame str H hs hp ξ b «prefix» χ ρ z y u v
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
