@@ -1,0 +1,60 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48855330484",
+  "timestamp_utc": "2026-12-11T19:20:37Z",
+  "commit_sha": "c7f73d8523a3b2c8dabaffeac03503097e71327c",
+  "worker_session": "gh-actions-48855330484",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.DeletionHomologyComparison"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.integral_deletion_isIso",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.DeckTracks",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.signed_deletion_isIso_of_tracks"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/DeletionHomologyComparison.lean": {
+      "bytes": 11380,
+      "git_blob_sha": "a88c08ba4655c48f30d679f555f9baea66d15557"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 54.41,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.DeletionHomologyComparison",
+      "exit_code": 1,
+      "duration_sec": 52.28,
+      "output_bytes": 1253135
+    }
+  ]
+}
