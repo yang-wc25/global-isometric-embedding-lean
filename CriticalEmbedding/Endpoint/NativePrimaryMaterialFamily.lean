@@ -254,9 +254,13 @@ theorem nativeTaylorMark_forward (q «D» : ℕ) {K Ω : Set Z} (T : NativeMater
     apply Finset.sum_congr rfl
     intro u _
     have off : ¬ (false = true) := by decide
-    cases im <;>
-      simp only [off,M,globalNativeTaylorMark,nativeSlotGrade,nativeSlotPowers,Equiv.symm_apply_apply,atP,
-        map_smul,smul_eq_mul,ite_false,ite_true,channelRead,scale,frozenCoordinate,«π»,c,d,mul_assoc] <;> rfl
+    have selectReal : (if false then M.imagCoeff else M.realCoeff) = M.realCoeff := if_neg off
+    cases im
+    · rw [selectReal]
+      simp only [M,globalNativeTaylorMark,nativeSlotGrade,nativeSlotPowers,Equiv.symm_apply_apply,atP,
+        map_smul,smul_eq_mul,channelRead,scale,frozenCoordinate,«π»,c,d,mul_assoc] <;> rfl
+    · simp only [M,globalNativeTaylorMark,nativeSlotGrade,nativeSlotPowers,Equiv.symm_apply_apply,atP,
+        map_smul,smul_eq_mul,ite_true,channelRead,scale,frozenCoordinate,«π»,c,d,mul_assoc] <;> rfl
   change ((«π» U:ℝ):ℂ)+Complex.I*((«π» V:ℝ):ℂ)=_
   rw [show «π» U=_ from channel false,show «π» V=_ from channel true]
   push_cast
