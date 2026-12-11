@@ -86,6 +86,14 @@ theorem overlap_orientation (q : DiscriminantOrientationTransitions.Common H J)
     (eq.trans (congrArg (IncidenceOrientation.transport D.toLinearEquiv)
       (recentered_orientation H G hH first H₀ readH c pos dim x).symm))
 
+private theorem same_preimage {A₀ A₁ A₂ : Type*} [Add A₀] [Add A₁] [Add A₂]
+    (one : A₀ ≃+ A₁) (two : A₀ ≃+ A₂) (changeValue : A₁ → A₂) (v : A₁) (w : A₂)
+    (overlap : two (one.symm v) = changeValue (one (one.symm v)))
+    (natural : changeValue v = w) : one.symm v = two.symm w := by
+  apply two.injective
+  exact overlap.trans ((congrArg changeValue (one.apply_symm_apply v)).trans
+    (natural.trans (two.apply_symm_apply w).symm))
+
 section Mark
 
 variable {Z Y Z' Y' : Type}
@@ -102,6 +110,7 @@ variable {Z Y Z' Y' : Type}
   (mGood : ∀ p∈M.chart.source,p∈G ↔ (M.chart p).2≠0)
   (nGood : ∀ p∈N.chart.source,p∈G ↔ (N.chart p).2≠0)
 
+set_option maxHeartbeats 650000 in
 include comm in
 /-- Comparison of two costalk elements, both constructed from a
 marked coefficient. Neither chart needs to be centered at the point
@@ -121,14 +130,11 @@ theorem marked_costalk_same (q : DiscriminantOrientationTransitions.Common M N)
   let one := orientation M G mGood c pos dim (DiscriminantOrientationTransitions.first M N q)
   let two := orientation N G nGood c pos dim' (DiscriminantOrientationTransitions.second M N q)
   let v := determinant T B inv z r f
-  apply two.injective
-  change two (one.symm v)=two (two.symm _)
-  rw [two.apply_symm_apply]
   have derivatives := parameter_residual_change T B inv T' B' inv' t d comm R R' q.val A A' aComm r1 r2
   have h := overlap_orientation M N G mGood nGood q D derivatives c pos dim dim' (one.symm v)
-  change two (one.symm v)=IncidenceOrientation.transport D.toLinearEquiv (one (one.symm v)) at h
-  rw [one.apply_symm_apply] at h
-  exact h.trans (determinant_natural T B inv T' B' inv' t d comm z z' r r' f)
+  exact same_preimage one two (fun x => IncidenceOrientation.transport D.toLinearEquiv x) v
+    (determinant T' B' inv' z' r' (relativeTransport t.toLinearEquiv d.toLinearEquiv f))
+    h (determinant_natural T B inv T' B' inv' t d comm z z' r r' f)
 
 end Mark
 
