@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.LeadingColumnComparison
 import CriticalEmbedding.Coefficients.TriangularColumnBounds
 import CriticalEmbedding.Coefficients.OriginalCarrierAugmentation
 
@@ -19,9 +20,9 @@ open scoped Classical BigOperators
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
 local notation "R" => rooms τ N
 local notation "S" => diagonal τ N
-local notation "T" => RelativeCarrierResolution.cutAt G R c
+local notation "T" => columnAt G R c
 local notation "dS" => totalD τ N
-local notation "dT" => RelativeCarrierResolution.cutBoundary G R c
+local notation "dT" => columnBoundary G R c
 variable (A : NestedFlagHomotopies.System τ G N c)
 local notation "F" => cutValue τ G N A
 
