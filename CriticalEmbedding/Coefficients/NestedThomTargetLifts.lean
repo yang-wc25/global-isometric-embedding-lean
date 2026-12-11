@@ -43,7 +43,7 @@ theorem tail_last (v : Flag I (a+b)) : tailFlag a b v (Fin.last b)=v (Fin.last (
 
 theorem front_all (v : Flag I (a+0)) : front a 0 v=v := by
   apply OrderHom.ext
-  intro i
+  funext i
   rfl
 
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) (N : I →o Carrier τ M)
@@ -175,7 +175,7 @@ theorem forgetGrid_put_zero (j : ℕ) (z : TG 0 j) :
   funext k
   by_cases eq : k=j
   · subst k
-    simp [forgetGrid,put,NestedThomEvaluation.put]
+    simp [forgetGrid,put,NestedThomEvaluation.put] <;> rfl
   · simp [forgetGrid,put,NestedThomEvaluation.put,eq]
 
 theorem forgetGrid_put_succ (i j : ℕ) (z : TG (i+1) j) :
@@ -194,7 +194,7 @@ theorem forget_splitSigned (A : NestedNormalFlags.Array τ G N a k m) (q : Signe
     change RelativeCarrierResolution.forget G R m
       (RelativeCarrierResolution.relativeInsert G R (tailFlag a 0 v) m
         (A (front a 0 v) (projection (sideDeck τ N v) k z)))=_
-    rw [front_all,RelativeCarrierResolution.forget_relativeInsert]
+    rw [RelativeCarrierResolution.forget_relativeInsert]
     rfl
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact DFunLike.congr_fun eq z
@@ -252,7 +252,7 @@ theorem liftAt_below (r k : ℕ) (q : Signed τ N r k) (i j : ℕ) (low : j<c) :
   intro p _
   rw [splitGraded_degree_ne τ G N (a := p.val) (b := r-p.val) (k := k) (m := c+p.val+k) _ _ i j (by omega),smul_zero]
 
-theorem liftAt_above (r k : ℕ) (q : Signed τ N r k) (i j : ℕ) (high : r<i) :
+theorem liftAt_above (r k : ℕ) (q : Signed τ N r k) (i j : ℕ) (high : r < i) :
     liftAt τ G N A r k q i j=0 := by
   simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,Finset.sum_apply,Pi.smul_apply]
   apply Finset.sum_eq_zero
@@ -287,25 +287,35 @@ theorem leading_vertex_cycle (t r : ℕ) (D : NestedFlagHomotopies.System τ G N
       B (front 0 r v) (projection (sideDeck τ N v) 0 z)) D.vertex_zero
     change (relative (region τ G (N (front 0 r v (Fin.last 0))))).d (t+1) t
       (V (front 0 r v) (projection (sideDeck τ N v) 0 z))=0 at closed
-    rw [closed,map_zero]
+    exact (congrArg (RelativeCarrierResolution.relativeInsert G R (tailFlag 0 r v) t) closed).trans (map_zero _)
   let q₀ := castSource τ N (show r=0+r by omega) 0 q
   obtain ⟨z,hz⟩ := SignedCoinvariant.project_surjective (NestedCarrierResolution.flip τ N (0+r) 0) q₀
   change RelativeCarrierResolution.vertical G R r t (splitSigned τ G N V q₀)=0
   rw [←hz,splitSigned_project]
   exact DFunLike.congr_fun eq z
 
+private theorem forget_last_piece (r k b : ℕ) (hb : b=0) (eq : r=r+b) (q : Signed τ N r k) :
+    forgetGrid τ G N (splitGraded τ G N (b := b) (A.value r k (c+r+k) rfl)
+      (castSource τ N eq k q)) = SignedNormalTotals.terms τ G N A r k q := by
+  subst b
+  exact forget_splitGraded_zero τ G N (A.value r k (c+r+k) rfl) q
+
+private theorem integer_zero {U : Type*} [AddCommGroup U] (j : ℤ) : j • (0 : U) = 0 :=
+  smul_zero _
+
 theorem forget_liftAt (r k : ℕ) (q : Signed τ N r k) :
     forgetGrid τ G N (liftAt τ G N A r k q)=
       SignedNormalTotals.terms τ G N A r k q := by
   simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,map_sum,map_zsmul]
   rw [Finset.sum_eq_single (Fin.last r)]
-  · simpa only [Fin.val_last,Nat.sub_self,Nat.mul_zero,pow_zero,one_smul,castSource_refl] using
-      forget_splitGraded_zero τ G N (A.value r k (c+r+k) rfl) q
+  · simp only [Fin.val_last,Nat.sub_self,Nat.mul_zero,pow_zero,one_smul]
+    exact forget_last_piece τ G N A r k (r-r) (Nat.sub_self r) (by omega) q
   · intro p _ ne
     have lt : p.val<r := by
       have neq : p.val≠r := fun e => ne (Fin.ext e)
       omega
-    rw [forget_splitGraded_pos τ G N (b := r-p.val) (by omega), smul_zero]
+    rw [forget_splitGraded_pos τ G N (b := r-p.val) (by omega)]
+    exact integer_zero _
   · simp
 
 def liftTotal (n : ℕ) : diagonal τ N n →ₗ[ℤ] Grid τ G N :=
