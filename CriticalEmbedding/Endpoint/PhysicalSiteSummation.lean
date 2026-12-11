@@ -40,50 +40,50 @@ structure PhysicalSiteSampling (Θ V : Type*) [MeasurableSpace Θ] [NormedAddCom
   rule : ∀ i, PositiveMomentRule (samplingProbability (law i)) (moments i) N
 
 namespace PhysicalSiteSampling
-variable {S : Finset Ix} (D : PhysicalSiteSampling Θ V S N)
+variable {S : Finset Ix} («D» : PhysicalSiteSampling Θ V S N)
 
 def center (r : Pos) (i : ↥S) : X := physicalLatticeSite (r:ℝ) i.val
 
 def amplitude (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) (a : Fin N) : ℝ :=
   let z := center r i
-  χ z*physicalPacketRoot n r d (t z) ((D.law i).real univ*(D.rule i).weight a)
+  χ z*physicalPacketRoot n r d (t z) ((«D».law i).real univ*(«D».rule i).weight a)
 
 /-- Both cutoffs appear when the same linear wave is squared. -/
 theorem diagonal_amplitude (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) :
-    (∑ a,(D.amplitude r d χ t i a)^2)=
-      (χ (center r i))^2*((r:ℝ)/(d:ℝ))^n*(D.law i).real univ*(t (center r i):ℝ) := by
+    (∑ a,(«D».amplitude r d χ t i a)^2)=
+      (χ (center r i))^2*((r:ℝ)/(d:ℝ))^n*(«D».law i).real univ*(t (center r i):ℝ) := by
   have eq (a : Fin N) :
-      (D.amplitude r d χ t i a)^2 =
-        (χ (center r i)^2*((r:ℝ)/(d:ℝ))^n*(D.law i).real univ*(t (center r i):ℝ))*
-          (D.rule i).weight a := by
+      («D».amplitude r d χ t i a)^2 =
+        (χ (center r i)^2*((r:ℝ)/(d:ℝ))^n*(«D».law i).real univ*(t (center r i):ℝ))*
+          («D».rule i).weight a := by
     rw [amplitude,mul_pow,physicalPacketRoot_sq n r d (t _).property
-      (mul_nonneg ENNReal.toReal_nonneg ((D.rule i).positive a).le)]
+      (mul_nonneg ENNReal.toReal_nonneg ((«D».rule i).positive a).le)]
     ring
   simp_rw [eq]
-  rw [← Finset.mul_sum,(D.rule i).total,mul_one]
+  rw [← Finset.mul_sum,(«D».rule i).total,mul_one]
 
 /-- The diagonal of the very same squared amplitudes integrates the
 original moment, including at a site of zero total angular mass. -/
 theorem diagonal_original_moment (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) :
-    (∑ a,(D.amplitude r d χ t i a)^2 • D.moments i ((D.rule i).node a)) =
+    (∑ a,(«D».amplitude r d χ t i a)^2 • «D».moments i ((«D».rule i).node a)) =
       (χ (center r i)^2*((r:ℝ)/(d:ℝ))^n*(t (center r i):ℝ)) •
-        (∫ θ,D.moments i θ ∂(D.law i)) := by
-  letI := D.finite i
-  rw [←original_positive_rule_exact (D.law i) (D.rule i) (D.moments i) (D.rule i).moment,
+        (∫ θ,«D».moments i θ ∂(«D».law i)) := by
+  letI := «D».finite i
+  rw [←original_positive_rule_exact («D».law i) («D».rule i) («D».moments i) («D».rule i).moment,
     Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro a _
   rw [smul_smul]
-  apply congrArg (fun e : ℝ => e • D.moments i ((D.rule i).node a))
+  apply congrArg (fun e : ℝ => e • «D».moments i ((«D».rule i).node a))
   rw [amplitude,mul_pow,physicalPacketRoot_sq n r d (t _).property
-    (mul_nonneg ENNReal.toReal_nonneg ((D.rule i).positive a).le)]
+    (mul_nonneg ENNReal.toReal_nonneg ((«D».rule i).positive a).le)]
   ring
 
 theorem abs_amplitude (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) (a : Fin N) :
-    |D.amplitude r d χ t i a| =
+    |«D».amplitude r d χ t i a| =
       Real.sqrt (((r:ℝ)/(d:ℝ))^n)*
-        (|χ (center r i)|*Real.sqrt ((D.law i).real univ)*Real.sqrt (t (center r i):ℝ))*
-        Real.sqrt ((D.rule i).weight a) := by
+        (|χ (center r i)|*Real.sqrt ((«D».law i).real univ)*Real.sqrt (t (center r i):ℝ))*
+        Real.sqrt ((«D».rule i).weight a) := by
   rw [amplitude,abs_mul,abs_of_nonneg (show 0≤physicalPacketRoot n r d _ _ from
     mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)),physicalPacketRoot,
     Real.sqrt_mul (pow_nonneg (div_nonneg r.property.le d.property.le) _),
@@ -93,12 +93,12 @@ theorem abs_amplitude (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S
 /-- Width-independent budget for the cutoff, original angular mass and
 intensity evaluated at a physical center. -/
 def centerPrice (r : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S) : ℝ :=
-  |χ (center r i)|*Real.sqrt ((D.law i).real univ)*Real.sqrt (t (center r i):ℝ)
+  |χ (center r i)|*Real.sqrt ((«D».law i).real univ)*Real.sqrt (t (center r i):ℝ)
 
 theorem centerPrice_le (r : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (i : ↥S)
-    (A M T : ℝ) (cut : |χ (center r i)|≤A) (mass : (D.law i).real univ≤M)
+    (A M T : ℝ) (cut : |χ (center r i)|≤A) (mass : («D».law i).real univ≤M)
     (intensity : (t (center r i):ℝ)≤T) :
-    D.centerPrice r χ t i≤A*Real.sqrt M*Real.sqrt T := by
+    «D».centerPrice r χ t i≤A*Real.sqrt M*Real.sqrt T := by
   unfold centerPrice
   exact mul_le_mul (mul_le_mul cut (Real.sqrt_le_sqrt mass) (Real.sqrt_nonneg _)
     ((abs_nonneg _).trans cut)) (Real.sqrt_le_sqrt intensity) (Real.sqrt_nonneg _)
@@ -127,45 +127,45 @@ variable {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
 /-- The retained sites and the good angular representatives of those
 sites are the only labels in this sum. -/
 def field (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (f : ↥S → Fin N → X → B) (x : X) : B :=
-  ∑ i : ↥S,∑ a,D.amplitude r d χ t i a • f i a x
+  ∑ i : ↥S,∑ a,«D».amplitude r d χ t i a • f i a x
 
 theorem field_jet (J : ℕ) (v r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0)
     (f : ↥S → Fin N → X → B) (O : Set X) (op : IsOpen O) (x : X) (hx : x∈O)
     (p : ↥S → Fin N → ℝ) (paid : ∀ i a,ForcingJet J v O {x} (f i a) (p i a)) :
-    ForcingJet J v O {x} (D.field r d χ t f) (∑ i : ↥S,∑ a,|D.amplitude r d χ t i a|*p i a) := by
+    ForcingJet J v O {x} («D».field r d χ t f) (∑ i : ↥S,∑ a,|«D».amplitude r d χ t i a|*p i a) := by
   have sub : ({x}:Set X)⊆O := singleton_subset_iff.mpr hx
   exact ForcingJet.sum op sub Finset.univ _ _ (fun i _ =>
     ForcingJet.sum op sub Finset.univ _ _ (fun a _ =>
-      ForcingJet.scale op sub (D.amplitude r d χ t i a) (paid i a)))
+      ForcingJet.scale op sub («D».amplitude r d χ t i a) (paid i a)))
 
 /-- Eliminate both finite sums. The angular factor is the square root
 of the early number of angular strata. The number of spatial sites
 does not enter. -/
 theorem gaussian_sum_price (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (x : X)
-    (c A B M : ℝ) (hA : 0≤A) (hB : 0≤B) (cut : ∀ i,D.centerPrice r χ t i≤A)
+    (c A B M : ℝ) (hA : 0≤A) (hB : 0≤B) (cut : ∀ i,«D».centerPrice r χ t i≤A)
     (mass : ((r:ℝ)/(d:ℝ))^n*
       (∑ i ∈ S,Real.exp (-c*‖siteOffset d x (physicalLatticeSite (r:ℝ) i)‖^2))≤M)
     (p : ↥S → Fin N → ℝ)
     (cap : ∀ i a,p i a≤B*Real.exp (-c*‖siteOffset d x (center r i)‖^2)) :
-    (∑ i : ↥S,∑ a,|D.amplitude r d χ t i a|*p i a)≤
+    (∑ i : ↥S,∑ a,|«D».amplitude r d χ t i a|*p i a)≤
       (A*Real.sqrt N*B*M)*((d:ℝ)/(r:ℝ))^((n:ℝ)/2) := by
   let mesh := ((r:ℝ)/(d:ℝ))^n
   let loss := ((d:ℝ)/(r:ℝ))^((n:ℝ)/2)
   let g := fun i : Ix => Real.exp (-c*‖siteOffset d x (physicalLatticeSite (r:ℝ) i)‖^2)
   have hl : 0≤loss := Real.rpow_nonneg (div_nonneg d.property.le r.property.le) _
-  have atCenter (i : ↥S) : (∑ a,|D.amplitude r d χ t i a|*p i a) ≤
+  have atCenter (i : ↥S) : (∑ a,|«D».amplitude r d χ t i a|*p i a) ≤
       (Real.sqrt mesh*A*Real.sqrt N*B)*g i.val := by
-    have nn : 0≤D.centerPrice r χ t i := by dsimp [centerPrice]; positivity
+    have nn : 0≤«D».centerPrice r χ t i := by dsimp [centerPrice]; positivity
     calc
-      _ = (Real.sqrt mesh*D.centerPrice r χ t i)*(∑ a,Real.sqrt ((D.rule i).weight a)*p i a) := by
+      _ = (Real.sqrt mesh*«D».centerPrice r χ t i)*(∑ a,Real.sqrt ((«D».rule i).weight a)*p i a) := by
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro a _
-        rw [D.abs_amplitude]
+        rw [«D».abs_amplitude]
         dsimp only [centerPrice,mesh]
         ring
       _ ≤ (Real.sqrt mesh*A)*(Real.sqrt N*(B*g i.val)) := by
-        have angular := (D.rule i).sqrt_weight_budget (C:=B*g i.val)
+        have angular := («D».rule i).sqrt_weight_budget (C:=B*g i.val)
           (mul_nonneg hB (Real.exp_pos _).le) (cap i)
         exact (mul_le_mul_of_nonneg_left angular (mul_nonneg (Real.sqrt_nonneg _) nn)).trans
           (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (cut i) (Real.sqrt_nonneg _))
@@ -175,8 +175,9 @@ theorem gaussian_sum_price (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (x :
     _ ≤ ∑ i : ↥S,(Real.sqrt mesh*A*Real.sqrt N*B)*g i.val :=
       Finset.sum_le_sum fun i _ => atCenter i
     _ = (A*Real.sqrt N*B)*loss*(mesh*∑ i ∈ S,g i) := by
-      rw [← Finset.mul_sum,Finset.sum_coe_sort,←root_spatial_mass n r d]
-      dsimp only [mesh,loss]
+      rw [← Finset.mul_sum, Finset.sum_coe_sort S g]
+      dsimp only [mesh, loss]
+      rw [← root_spatial_mass n r d]
       ring
     _ ≤ _ := by
       have le := mul_le_mul_of_nonneg_left mass (mul_nonneg (mul_nonneg
@@ -189,16 +190,16 @@ theorem gaussian_sum_price (r d : Pos) (χ : X → ℝ) (t : X → ℝ≥0) (x :
 the radii, active centers, angular data, or the number of angular nodes. -/
 theorem exists_field_lattice_price (K : Set X) (compact : IsCompact K) (c : ℝ) (hc : 0<c) :
     ∃ M > (0:ℝ),∀ (r d v : Pos),(r:ℝ)≤d → (d:ℝ)≤1 → ∀ (S : Finset Ix),
-      (∀ i∈S,physicalLatticeSite (r:ℝ) i∈K) → ∀ (N : ℕ) (D : PhysicalSiteSampling Θ V S N),
-      ∀ (χ : X → ℝ) (t : X → ℝ≥0) (A B₀ : ℝ),0≤A → 0≤B₀ → (∀ i,D.centerPrice r χ t i≤A) →
+      (∀ i∈S,physicalLatticeSite (r:ℝ) i∈K) → ∀ (N : ℕ) («D» : PhysicalSiteSampling Θ V S N),
+      ∀ (χ : X → ℝ) (t : X → ℝ≥0) (A B₀ : ℝ),0≤A → 0≤B₀ → (∀ i,«D».centerPrice r χ t i≤A) →
       ∀ (J : ℕ) (f : ↥S → Fin N → X → B) (O : Set X),IsOpen O → ∀ x∈O,
       (∀ i a,ForcingJet J v O {x} (f i a) (B₀*Real.exp (-c*‖siteOffset d x (center r i)‖^2))) →
-      ForcingJet J v O {x} (D.field r d χ t f) ((A*Real.sqrt N*B₀*M)*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
+      ForcingJet J v O {x} («D».field r d χ t f) ((A*Real.sqrt N*B₀*M)*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
   obtain ⟨M,hM,gauss⟩ := exists_compact_physical_gaussian_mass K compact c hc
   refine ⟨M,hM,?_⟩
-  intro r d v rd d1 S hits N D χ t A B₀ hA hB cut J f O op x hx inputs
-  exact (D.field_jet J v r d χ t f O op x hx _ inputs).increase
-    (D.gaussian_sum_price r d χ t x c A B₀ M hA hB cut (gauss r d rd d1 x S hits) _ (fun _ _ => le_rfl))
+  intro r d v rd d1 S hits N «D» χ t A B₀ hA hB cut J f O op x hx inputs
+  exact («D».field_jet J v r d χ t f O op x hx _ inputs).increase
+    («D».gaussian_sum_price r d χ t x c A B₀ M hA hB cut (gauss r d rd d1 x S hits) _ (fun _ _ => le_rfl))
 
 end PhysicalSiteSampling
 end Weights
@@ -218,27 +219,27 @@ theorem exists_lattice_primary_carrier_price {P : Type*} [TopologicalSpace P]
     (W : Set X) (hw : IsCompact W) (J : ℕ) :
     ∃ C > (0:ℝ),∀ (r d v : Pos),(r:ℝ)≤d → (d:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 →
       ∀ S : Finset Ix,(∀ i∈S,physicalLatticeSite (r:ℝ) i∈W) →
-      ∀ (N : ℕ) (D : PhysicalSiteSampling Θ V S N) (key : ↥S → Θ → P),
-      (∀ i a,key i ((D.rule i).node a)∈K) → ∀ (χ : X → ℝ) (t : X → ℝ≥0) (A : ℝ),
-      0≤A → (∀ i,D.centerPrice r χ t i≤A) → ∀ x : X,
-      let f := fun i a => let p := key i ((D.rule i).node a)
+      ∀ (N : ℕ) («D» : PhysicalSiteSampling Θ V S N) (key : ↥S → Θ → P),
+      (∀ i a,key i ((«D».rule i).node a)∈K) → ∀ (χ : X → ℝ) (t : X → ℝ≥0) (A : ℝ),
+      0≤A → (∀ i,«D».centerPrice r χ t i≤A) → ∀ x : X,
+      let f := fun i a => let p := key i ((«D».rule i).node a)
         primaryCarrier (H p) (ξ p) (center r i) d
-      ForcingJet J v univ {x} (D.field r d χ t f)
+      ForcingJet J v univ {x} («D».field r d χ t f)
         ((A*Real.sqrt N*C)*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
   obtain ⟨c,hc,B,hB,native⟩ := exists_compact_primaryCarrier_moments K hk H ξ hH hξ symm pos J 0
   obtain ⟨M,hM,all⟩ := exists_field_lattice_price (Θ:=Θ) (V:=V) (B:=ℂ) W hw c hc
   refine ⟨B*M,mul_pos hB hM,?_⟩
-  intro r d v rd d1 vd S hit N D key labels χ t A hA cut x f
+  intro r d v rd d1 vd S hit N «D» key labels χ t A hA cut x f
   have each (i : ↥S) (a : Fin N) : ForcingJet J v univ {x} (f i a)
       (B*Real.exp (-c*‖siteOffset d x (center r i)‖^2)) := by
     have smooth : ContDiffOn ℝ ∞ (f i a) univ :=
-      (primaryCarrier_smooth (H (key i ((D.rule i).node a))) (ξ (key i ((D.rule i).node a))) (center r i) d).contDiffOn
+      (primaryCarrier_smooth (H (key i ((«D».rule i).node a))) (ξ (key i ((«D».rule i).node a))) (center r i) d).contDiffOn
     refine ⟨smooth,smooth.of_le (by simp),mul_nonneg hB.le (Real.exp_pos _).le,?_⟩
     intro k hk y hy
     obtain rfl := Set.mem_singleton_iff.mp hy
     simpa only [pow_zero,one_mul,siteOffset,primaryOffset,f] using
       native _ (labels i a) (center r i) x d v d.property d1 v.property vd k hk
-  have h := all r d v rd d1 S hit N D χ t A B hA hB.le cut J f univ isOpen_univ x (mem_univ _) each
+  have h := all r d v rd d1 S hit N «D» χ t A B hA hB.le cut J f univ isOpen_univ x (mem_univ _) each
   convert h using 1 <;> ring
 
 /-- Freeze the center before differentiating the scaled envelope. The
@@ -328,12 +329,12 @@ theorem exists_lattice_growing_position_price (A : GrowingPrimaryMenu I P n)
     (plateau : ∀ y,‖y‖<1 → A.cutoff y=1) (W : Set X) (hw : IsCompact W) (J L : ℕ) :
     ∃ C > (0:ℝ),∀ (r d v : Pos),(r:ℝ)≤d → (d:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 →
       ∀ S : Finset Ix,(∀ i∈S,physicalLatticeSite (r:ℝ) i∈W) →
-      ∀ (N : ℕ) (D : PhysicalSiteSampling Θ V S N) (key : ↥S → Θ → P),
-      (∀ i a,key i ((D.rule i).node a)∈A.parameters) →
-      ∀ (χ : X → ℝ) (t : X → ℝ≥0) (T : ℝ),0≤T → (∀ i,D.centerPrice r χ t i≤T) →
+      ∀ (N : ℕ) («D» : PhysicalSiteSampling Θ V S N) (key : ↥S → Θ → P),
+      (∀ i a,key i ((«D».rule i).node a)∈A.parameters) →
+      ∀ (χ : X → ℝ) (t : X → ℝ≥0) (T : ℝ),0≤T → (∀ i,«D».centerPrice r χ t i≤T) →
       ∀ ρ∈Icc (0:ℝ) 1,∀ cut diff imag : Bool,∀ x : X,
-      let f := fun i a => growingSiteReading A (key i ((D.rule i).node a)) cut diff imag ρ (center r i) d
-      ForcingJet J v univ {x} (D.field r d χ t f)
+      let f := fun i a => growingSiteReading A (key i ((«D».rule i).node a)) cut diff imag ρ (center r i) d
+      ForcingJet J v univ {x} («D».field r d χ t f)
         ((T*Real.sqrt N*C)*((d:ℝ)^2*(if diff then ρ^L else 1))*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
   obtain ⟨F,hF⟩ := exists_primary_frequency_price (fun p => (A.mark p).frequency) A.parameters A.compactParameters A.smoothMark.frequency.continuous.continuousOn
   obtain ⟨B,hB,profiles⟩ := growingPrimary_position_moments A.mark A.smoothMark A.cutoff A.compactCutoff
@@ -348,7 +349,7 @@ theorem exists_lattice_growing_position_price (A : GrowingPrimaryMenu I P n)
   have maxPos : 0<max 1 (F:ℝ) := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
   have hU : 0<U := by dsimp only [U]; positivity
   refine ⟨U*M,mul_pos hU hM,?_⟩
-  intro r d v rd d1 fast S hit N D key params χ t T hT cutCap ρ hρ cut diff im x f
+  intro r d v rd d1 fast S hit N «D» key params χ t T hT cutCap ρ hρ cut diff im x f
   let gain := if diff then ρ^L else 1
   have hg : 0≤gain := by
     dsimp only [gain]
@@ -358,7 +359,7 @@ theorem exists_lattice_growing_position_price (A : GrowingPrimaryMenu I P n)
   have slow : (v:ℝ)≤d := fast.trans (by nlinarith [mul_nonneg d.property.le (sub_nonneg.mpr d1)])
   have each (i : ↥S) (a : Fin N) : ForcingJet J v univ {x} (f i a)
       (((d:ℝ)^2*gain*U)*Real.exp (-c*‖siteOffset d x (center r i)‖^2)) := by
-    let p := key i ((D.rule i).node a)
+    let p := key i ((«D».rule i).node a)
     let z := center r i
     let y := siteOffset d x z
     let g := Real.exp (-c*‖y‖^2)
@@ -399,7 +400,7 @@ theorem exists_lattice_growing_position_price (A : GrowingPrimaryMenu I P n)
     calc
       _ ≤ (d:ℝ)^2*(2*(2:ℝ)^J*(max 1 (F:ℝ))^J*(gain*(B+B')*g)) := by gcongr
       _ = _ := by ring
-  have paid := all r d v rd d1 S hit N D χ t T ((d:ℝ)^2*gain*U) hT
+  have paid := all r d v rd d1 S hit N «D» χ t T ((d:ℝ)^2*gain*U) hT
     (mul_nonneg (mul_nonneg (sq_nonneg _) hg) hU.le) cutCap J f univ isOpen_univ x (mem_univ _) each
   convert paid using 1 <;> dsimp only [gain] <;> ring
 
@@ -497,9 +498,9 @@ theorem exists_physical_stress_gaussian_price (J s : ℕ) (m A c C C₀ F₀ : �
   let l := max 1 |t⁻¹|
   let g := (2:ℝ)^J*l*a
   let p := 3*s+1
-  let D := J+(s+1)+p
+  let «D» := J+(s+1)+p
   let B := (2:ℝ)^J*C*A^J*a^J*(s+1)*((n:ℝ)+2)*(n:ℝ)*(2:ℝ)^J*C₀*l^J*g^(s+1)*F₀*a^p
-  let Γ := (D.factorial:ℝ)*Real.exp (1+1/(2*c))
+  let Γ := («D».factorial:ℝ)*Real.exp (1+1/(2*c))
   have ha : 0≤a := zero_le_one.trans (le_max_left _ _)
   have hl : 0≤l := zero_le_one.trans (le_max_left _ _)
   have A0 : 0≤A := zero_le_one.trans hA
@@ -527,7 +528,7 @@ theorem exists_physical_stress_gaussian_price (J s : ℕ) (m A c C C₀ F₀ : �
   have radius := carrierJetRadius_of_native_width H ξ z d v d.property v.property.le d1 fast x A freq
   have ex : Real.exp (-primaryDamping H y)≤Real.exp (-c*‖y‖^2) :=
     Real.exp_le_exp.mpr (by linarith [damp y])
-  have absorb := GaussianPrimary.absorb_gaussian_power D hc ‖y‖ (norm_nonneg _)
+  have absorb := GaussianPrimary.absorb_gaussian_power «D» hc ‖y‖ (norm_nonneg _)
   let R := carrierJetRadius (carrierLinearIncrement H ξ z d v x) (carrierQuadraticIncrement H d v)
   have hr : 0≤R := by dsimp only [R,carrierJetRadius]; positivity
   calc
@@ -547,9 +548,9 @@ theorem exists_physical_stress_gaussian_price (J s : ℕ) (m A c C C₀ F₀ : �
       have g0 : 0≤g := by dsimp only [g]; positivity
       gcongr <;> first | exact radius | exact ex | exact obs | exact normal |
         exact damp y | linarith only [damp y] | positivity
-    _ = (gain*B)*(u^D*Real.exp (-c*‖y‖^2)) := by
-      have splitP : u^D=u^J*u^(s+1)*u^p := by
-        dsimp only [D]
+    _ = (gain*B)*(u^«D»*Real.exp (-c*‖y‖^2)) := by
+      have splitP : u^«D»=u^J*u^(s+1)*u^p := by
+        dsimp only [«D»]
         rw [pow_add u (J+(s+1)) p,pow_add u J (s+1)]
       rw [splitP]
       dsimp only [gain,B]
@@ -580,10 +581,10 @@ theorem exists_lattice_physical_stress_price (W : Set X) (hw : IsCompact W)
     (J s : ℕ) (m F₀ : ℝ) (hm : 0<m) (hF₀ : 0≤F₀) :
     ∃ C > (0:ℝ),∀ (r d v b : Pos),(r:ℝ)≤d → (d:ℝ)≤b → (b:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 →
       ∀ S : Finset Ix,(∀ i∈S,physicalLatticeSite (r:ℝ) i∈W) →
-      ∀ (N : ℕ) (D : PhysicalSiteSampling Θ V S N) (key : ↥S → Θ → P),
-      let p := fun i a => key i ((D.rule i).node a)
+      ∀ (N : ℕ) («D» : PhysicalSiteSampling Θ V S N) (key : ↥S → Θ → P),
+      let p := fun i a => key i ((«D».rule i).node a)
       (∀ i a,p i a∈K) → ∀ (χ : X → ℝ) (t : X → ℝ≥0) (L : ℝ),0≤L →
-      (∀ i,D.centerPrice r χ t i≤L) → ∀ x∈O,
+      (∀ i,«D».centerPrice r χ t i≤L) → ∀ x∈O,
       let z := center r (S:=S)
       let Y := fun i => primaryNormalized m (z i) d x
       (∀ i τ,τ∈Icc (0:ℝ) 1 → z i+(τ*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • Y i∈K₀) →
@@ -593,9 +594,9 @@ theorem exists_lattice_physical_stress_price (W : Set X) (hw : IsCompact W)
       ∀ e : κ,
       let cv := fun i a => finitePrimaryCovector m (H (p i a)) (ξ (p i a)) (z i) d (vs i a)
       let fee := (L*Real.sqrt N*C)*((d:ℝ)^2*((d:ℝ)/(b:ℝ))^s*(d:ℝ))*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)
-      ForcingJet J v O {x} (D.field r d χ t (fun i a y => complexCovectorStress j G (cv i a) y (rows y e))) fee ∧
-      ForcingJet J v O {x} (D.field r d χ t (fun i a y => homogeneousStress j G (primaryRealPart (cv i a)) y (rows y e))) fee ∧
-      ForcingJet J v O {x} (D.field r d χ t (fun i a y => homogeneousStress j G (primaryImagPart (cv i a)) y (rows y e))) fee := by
+      ForcingJet J v O {x} («D».field r d χ t (fun i a y => complexCovectorStress j G (cv i a) y (rows y e))) fee ∧
+      ForcingJet J v O {x} («D».field r d χ t (fun i a y => homogeneousStress j G (primaryRealPart (cv i a)) y (rows y e))) fee ∧
+      ForcingJet J v O {x} («D».field r d χ t (fun i a y => homogeneousStress j G (primaryImagPart (cv i a)) y (rows y e))) fee := by
   obtain ⟨A,hA,c,hc,material⟩ := exists_primary_carrier_material_prices K hk H ξ hH hξ symm pos
   obtain ⟨C₀,hC₀,segment⟩ := exists_uniform_physical_symbol_segments j G rows O K₀ op compact inside g imm rr
     J s A (zero_le_one.trans hA)
@@ -603,7 +604,7 @@ theorem exists_lattice_physical_stress_price (W : Set X) (hw : IsCompact W)
   obtain ⟨U,hU,absorb⟩ := exists_physical_stress_gaussian_price (n:=n) J s m A c C C₀ F₀ hA hc hC.le hC₀ hF₀
   obtain ⟨M,hM,gauss⟩ := exists_compact_physical_gaussian_mass W hw (c/2) (half_pos hc)
   refine ⟨U*M,mul_pos hU hM,?_⟩
-  intro r d v b rd db b1 fast S hit N D key p label χ t L hL centerCap x hx z Y tracks vs len cancel column e cv fee
+  intro r d v b rd db b1 fast S hit N «D» key p label χ t L hL centerCap x hx z Y tracks vs len cancel column e cv fee
   let gain := (d:ℝ)^2*((d:ℝ)/(b:ℝ))^s*(d:ℝ)
   have hd : 0<(d:ℝ) := d.property
   have hb : 0<(b:ℝ) := b.property
@@ -625,10 +626,10 @@ theorem exists_lattice_physical_stress_price (W : Set X) (hw : IsCompact W)
     exact body.increase (absorb (H π) (ξ π) info.1 info.2 (z i) x d v b (db.trans b1) fast)
   have serve {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
       (f : ↥S → Fin N → X → E') (each : ∀ i a,ForcingJet J v O {x} (f i a) (B i)) :
-      ForcingJet J v O {x} (D.field r d χ t f) fee := by
-    have exactPrice := D.field_jet J v r d χ t f O op x hx (fun i _ => B i) each
+      ForcingJet J v O {x} («D».field r d χ t f) fee := by
+    have exactPrice := «D».field_jet J v r d χ t f O op x hx (fun i _ => B i) each
     apply exactPrice.increase
-    have bound := D.gaussian_sum_price r d χ t x (c/2) L (gain*U) M hL
+    have bound := «D».gaussian_sum_price r d χ t x (c/2) L (gain*U) M hL
       (mul_nonneg hgain hU.le) centerCap (gauss r d rd (db.trans b1) x S hit) (fun i _ => B i)
       (fun _ _ => le_rfl)
     apply bound.trans_eq
