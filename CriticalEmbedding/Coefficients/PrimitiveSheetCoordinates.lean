@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
+import CriticalEmbedding.Coefficients.OrientationTotalPullback
 import CriticalEmbedding.Coefficients.SplitRoomHomology
 import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
 
@@ -9,6 +9,8 @@ continuously without a connectedness assumption on the base. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
 open Set Filter Function CategoryTheory IntegralOrientationCover
 open scoped Classical Topology
@@ -18,7 +20,7 @@ def plus : Sheet := ⟨1,Or.inl rfl⟩
 private def switch (v x : Sheet) : Sheet := if v=plus then x else flip x
 
 private theorem switch_twice (v x : Sheet) : switch v (switch v x)=x := by
-  by_cases h : v=plus <;> simp only [switch,h,if_true,if_false,flip_flip]
+  by_cases h : v=plus <;> simp only [switch,h,ite_true,ite_false,IntegralOrientationCover.flip_flip]
 
 private theorem switch_plus (v : Sheet) : switch v plus=v := by
   by_cases h : v=plus
@@ -30,7 +32,7 @@ private theorem switch_plus (v : Sheet) : switch v plus=v := by
     · exact hv.symm
 
 private theorem switch_flip (v x : Sheet) : switch v (flip x)=flip (switch v x) := by
-  by_cases h : v=plus <;> simp only [switch,h,if_true,if_false]
+  by_cases h : v=plus <;> simp only [switch,h,ite_true,ite_false]
 
 variable {X B : Type} [TopologicalSpace X] [TopologicalSpace B]
   (τ : X → X) (e : X ≃ₜ B × Sheet)
@@ -55,17 +57,28 @@ def calibrated : X ≃ₜ B × Sheet := e.trans (adjust (refSign e χ))
 
 include de odd in
 theorem calibrated_read (x : X) : calibrated e χ x=((e x).1,χ x) := by
-  apply Prod.ext rfl
+  apply Prod.ext
+  · rfl
   let b := (e x).1
   let y := e.symm (b,plus)
   have atY : e y=(b,plus) := e.apply_symm_apply _
   change switch (χ y) (e x).2=χ x
   rcases (e x).2.property with pos|neg
   · have hs : (e x).2=plus := Subtype.ext pos
-    have xy : x=y := e.injective ((Prod.ext rfl hs).trans atY.symm)
+    have xy : x=y := by
+      apply e.injective
+      rw [atY]
+      apply Prod.ext
+      · rfl
+      · exact hs
     rw [hs,switch_plus,xy]
   · have hs : (e x).2=flip plus := Subtype.ext neg
-    have xy : x=τ y := e.injective (by rw [de,atY]; exact Prod.ext rfl hs)
+    have xy : x=τ y := by
+      apply e.injective
+      rw [de,atY]
+      apply Prod.ext
+      · rfl
+      · exact hs
     rw [hs,switch_flip,switch_plus,←odd,←xy]
 
 section OriginalCover
@@ -98,8 +111,7 @@ local notation "pre" => SplitRoomHomology.restrictedCover (Homeomorph.symm w₀)
 def markedCoordinates : within ≃ₜ V × Sheet := (all₀).trans ((pre).trans localE)
 
 theorem markedCoordinates_base (w : within) : ((markedCoordinates T μ i V whole w).1).val=foot w.val := by
-  exact congrArg (fun z : V × Sheet => z.1.val)
-    ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ w)))
+  rfl
 
 local notation "τ₀" => (fun w : within => (⟨Atlas.pullbackNeg T μ (Subtype.val w),Subtype.property w⟩ : within))
 local notation "mc" => markedCoordinates T μ i V whole
@@ -110,13 +122,13 @@ theorem markedCoordinates_flip (w : within) : mc (τ₀ w)=((mc w).1,flip (mc w)
     exact (markedCoordinates_base T μ i V whole (τ₀ w)).trans
       (markedCoordinates_base T μ i V whole w).symm
   · have read (u : within) : (mc u).2=((ch) ((w₀).symm u.val)).2 :=
-      congrArg Prod.snd ((ch).preimageHomeomorph_apply (contain T μ i V whole) (pre (all₀ u)))
+      rfl
     have deckPoint : (w₀).symm (τ₀ w).val=(S).deck ((w₀).symm w.val) := rfl
     calc
       (mc (τ₀ w)).2 = ((ch) ((w₀).symm (τ₀ w).val)).2 := read _
       _ = ((ch) ((S).deck ((w₀).symm w.val))).2 := congrArg (fun y : (S).Total => ((ch) y).2) deckPoint
       _ = flip ((ch) ((w₀).symm w.val)).2 := (S).chart_deck i _
-      _ = flip (mc w).2 := congrArg flip (read w).symm
+      _ = flip (mc w).2 := congrArg IntegralOrientationCover.flip (read w).symm
 
 end OriginalCover
 #print axioms calibrated_read
