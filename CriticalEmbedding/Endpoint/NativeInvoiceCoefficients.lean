@@ -12,6 +12,10 @@ in both slots of the complete ambient-coordinate sum.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Endpoint
 
@@ -29,9 +33,8 @@ open scoped Classical Topology ContDiff BigOperators InnerProductSpace AtlasPara
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "IM" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- The four signed quadratures of an ordered pair, on their original
 channel numbering. The last two channels retain the order of the
@@ -272,7 +275,7 @@ section Native
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
+  (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
 local notation "Site" => RetainedSite n (D.beforePulse+1)
 local notation "Ax" => Fin (D.beforePulse+1)
 
@@ -294,10 +297,10 @@ theorem cutoff_times_paid_strength (d σ : Site → M → ℝ)
     simp only [paidHistoryStrength,Fin.lastCases_castSucc,Fin.castSucc_ne_last,if_false,mul_one]
     by_cases active : d s x=0
     · rw [active,zero_mul]
-    · have on : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
+    · have «on» : σ s x=1 := interior_subset (marked s (subset_tsupport _ active))
       have own : physicalDonorWeight σ upperSiteLabel C j.castSucc x=1 := by
         rw [← ord]
-        exact physicalDonorWeight_on_mark σ upperSiteLabel C s x on
+        exact physicalDonorWeight_on_mark σ upperSiteLabel C s x «on»
       rw [own,mul_one]
 
 private theorem chart_read_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -388,7 +391,7 @@ section Occurrences
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
+  (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
 local notation "Ax" => Fin (D.beforePulse+1)
 local notation "Site" => RetainedSite n (D.beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
@@ -431,9 +434,9 @@ theorem native_invoice_partitions_smooth (z : NativeInteger n pos Nmin) (choices
         let j := invoicePrimary D v
         change ContDiffOn ℝ ∞ (fun x => primaryPairPartition bank i j c
           (fun b s t => ψ (b,.inr s) t (inv x))) Ω
-        by_cases lt : i<j
+        by_cases lt : i < j
         · simpa only [primaryPairPartition,dif_pos lt] using copy (bank,.inr ⟨(i,j),lt⟩)
-        by_cases gt : j<i
+        by_cases gt : j < i
         · simpa only [primaryPairPartition,dif_neg lt,dif_pos gt] using copy (bank,.inr ⟨(j,i),gt⟩)
         simp only [primaryPairPartition,dif_neg lt,dif_neg gt]
         exact contDiffOn_const
@@ -570,7 +573,7 @@ theorem invoice_periodic_material_price (A : X × ℝ → Y) (φ : X → ℝ) (�
   let raw (y : X) := (y,(rp:ℝ)⁻¹*φ y)
   have rawφ := phase.contDiffAt (opened.mem_nhds (inside hx))
   have ang : ContDiffAt ℝ ∞ (fun y => (rp:ℝ)⁻¹*φ y) x := contDiffAt_const.mul rawφ
-  have rows (i : ℕ) (hi : 1≤i) (hij : i≤j) : ‖iteratedFDeriv ℝ i raw x‖≤d^i := by
+  have rows (i : ℕ) (hi : 1 ≤ i) (hij : i≤j) : ‖iteratedFDeriv ℝ i raw x‖≤d^i := by
     have bound := subs i (hij.trans hj)
     have hpow : d≤d^i := le_self_pow₀ d1 (by omega)
     have dFirst : ‖iteratedFDeriv ℝ i (id : X → X) x‖≤d^i :=
@@ -781,7 +784,7 @@ section RealPayment
 variable {n N k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
+  (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ} {f : M → ReferenceAmbient n}
 local notation "Ax" => Fin (D.beforePulse+1)
 local notation "Site" => RetainedSite n (D.beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
