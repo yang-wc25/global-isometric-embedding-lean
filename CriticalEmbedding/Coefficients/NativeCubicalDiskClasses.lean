@@ -375,7 +375,7 @@ private theorem singleton_removal {F : Type*} [TopologicalSpace F] (q : F) {k : 
     rw [prepend_on_zero,face]
     simp [sides]
   · intro v
-    exact side (prependWeight 1 v) 0 (by simp)
+    exact side (prependWeight 1 v) 0 (by rw [prepend_succ, show ((1 : unitInterval) : ℝ) = 1 from rfl, sub_self, zero_mul])
   · intro t v hv
     obtain ⟨j,hj⟩ := hv
     exact (side (prependWeight t v) j (by rw [prepend_succ,hj,mul_zero])).trans
