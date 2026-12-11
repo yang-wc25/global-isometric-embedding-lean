@@ -12,6 +12,10 @@ every point where the terminal estimates are observed.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Endpoint
 
@@ -118,7 +122,7 @@ theorem inChart_final_differential (st : State M N) (loc : State (Eu n) N)
     (reg : ContDiffOn ℝ ∞ loc.F U) (x : Eu n) (hx : x∈U) :
     ContDiffAt ℝ ∞ (st.F ∘ (e.symm : Eu n → M)) x ∧
     fderiv ℝ (st.F ∘ (e.symm : Eu n → M)) x=fderiv ℝ loc.F x ∧
-    normalSpace (I:=IM n) st.F (e.symm x)=firstJetNormal (fderiv ℝ loc.F x) := by
+    normalSpace (I:=IM n) st.F (e.symm x) = Installation.PolarGap.firstJetNormal (fderiv ℝ loc.F x) := by
   have localRead := read.map_eq.eventuallyEq_of_mem (opened.mem_nhds hx)
   have coord : ContDiffAt ℝ ∞ (st.F ∘ (e.symm : Eu n → M)) x :=
     (reg.contDiffAt (opened.mem_nhds hx)).congr_of_eventuallyEq localRead
@@ -247,9 +251,9 @@ theorem realizedTerminalWindow_geometry (data : Recipe M m k)
   · intro j y
     exact terminalNamedAxis_norm (L (w.point y)) (pay j).castSucc
   · intro j y
-    change realizedTerminalSplit data P u b δ hu hb hi door weak hw weight unit r μ rp up doors _
+    change realizedTerminalSplit data P u b δ hu hb hi door weak hw weight unit r μ rp up doors (inv (w.point y))
       (WithLp.toLp 2 ((EuclideanSpace.basisFun (Fin (m+1)) ℝ) (pay j).castSucc,0))=_
-    rw [realizedTerminalSplit_apply,map_zero,zero_add,graphVerticalReader_basis] <;> rfl
+    rw [realizedTerminalSplit_apply,map_zero,add_zero,graphVerticalReader_basis] <;> rfl
 
 end Family
 
@@ -331,9 +335,12 @@ theorem actual_lift_material_price (physical : Eu n → Eu N) (U : Set (Eu n)) (
   have reserve (x : Eu n) (hx : x∈U) (v : Eu n) : a^2*‖v‖^2≤‖fderiv ℝ physical x v‖^2 := by
     rw [← mul_pow]
     exact pow_le_pow_left₀ (mul_nonneg ha.le (norm_nonneg _)) ((lower x hx).2 v) _
-  exact GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets (fderiv ℝ physical) U opened
-    (smooth.fderiv_of_isOpen opened (by simp)) J prev (a^2) bill prev.property (sq_pos_of_pos ha)
-    hb reserve jets
+  obtain ⟨regular,bounds⟩ := GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets
+    (fderiv ℝ physical) U opened (smooth.fderiv_of_isOpen opened (by simp))
+    J prev (a^2) bill prev.property (sq_pos_of_pos ha) hb reserve jets.2
+  have positive : 0 ≤ price := mul_nonneg (mul_nonneg (by positivity) hb)
+    (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (by positivity) (by positivity) J)
+  exact ⟨regular,positive,bounds⟩
 
 end Prices
 
@@ -349,13 +356,12 @@ open scoped AtlasParameterInstances
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace (Eu n) M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M] [CompactSpace M]
-  {pos : 0<n} (D : NativeInventory (IM n) M n pos) {Nmin : Fin 2 → ℕ}
+  {pos : 0<n} (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Nmin : Fin 2 → ℕ}
 local notation "Site" => RetainedSite n (D.beforePulse+1)
 local notation "Ax" => Fin (D.beforePulse+1)
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- The same native inventory satisfies the two integer inputs of the
 H2 preterminal theorem and determines its critical ambient dimension.
