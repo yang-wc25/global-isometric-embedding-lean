@@ -24,7 +24,7 @@ variable {X B : TopCat.{0}} (τ : X ⟶ X) («π» : X ⟶ B) (same : ∀ x,«π
   {I : Type} [Preorder I] (room : I → Set B) (mono : Monotone room)
 
 def nodes : I →o Carrier τ B where
-  toFun i := ⟨(«π» ⁻¹' room i,room i),invariant_preimage τ «π» same _⟩
+  toFun i := ⟨(«π» ⁻¹' room i,room i),SignedExcision.invariant_preimage τ «π» same (room i)⟩
   monotone' _ _ ij := ⟨preimage_mono (mono ij),mono ij⟩
 
 variable {M : TopCat.{0}} (Γ : I →o Carrier τ M) (foot : ∀ i,(Γ i).val.1=«π» ⁻¹' room i)
@@ -147,7 +147,9 @@ theorem ready_at_common_depth [T2Space B] (z : Raw τ Γ r k) :
           exact dif_pos yes
         · change range (TopCat.toSSetObjEquiv X _ t.simplex)⊆(Γ _).val.1
           rw [foot]
-          exact (footprint_sub «π» t.simplex _).mp ((congrArg (footprint «π») ht).symm ▸ inside)
+          apply (footprint_sub «π» t.simplex (room (low yes.choose))).mp
+          rw [ht]
+          exact inside
       change attach τ Γ s.labels k (read V a k (AffineChains.generator v))∈T
       rw [read_generator,attach_atom]
       exact Finsupp.single_mem_supported ℤ 1 go
@@ -179,6 +181,7 @@ theorem cover_after_subdivision (q : ChainGroup τ k) :
     refine map_supported (Set.ofPred fun γ : Simplex X k => ∃ x,range (TopCat.toSSetObjEquiv X _ γ)⊆U x)
       diff.ker LinearMap.id ?_ w (sm m hm)
     intro γ hit
+    change ∃ x, range (TopCat.toSSetObjEquiv X _ γ) ⊆ U x at hit
     have inside : Contains τ Γ (R hit.choose) γ := by
       change range (TopCat.toSSetObjEquiv X _ γ)⊆(Γ _).val.1
       rw [foot]
