@@ -7,6 +7,7 @@ take values directly in the same relative subset pair as that map. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function
 open IntegralHomologyComparison RelativeExcision SignedNormalChainComparison NormalProductHomology
@@ -32,7 +33,8 @@ private theorem arrow_isIso : IsIso (ShortComplex.homologyMap (arrow A k)) := by
 include iso in
 theorem original_representative (q : Cycle P (c+k)) :
     ∃ p : (SourceCut τ k).g.hom.ker,∃ w : (relative P).X (c+k+1),
-      (relative P).d (c+k+1) (c+k) w=q.val-A.value k p.val := by
+      (relative P).d (c+k+1) (c+k) w=
+        (show (relative P).X (c+k) from q.val) - A.value k p.val := by
   let f := arrow A k
   letI := arrow_isIso A k iso
   have onto := (ModuleCat.epi_iff_surjective (ShortComplex.homologyMap f)).mp inferInstance
@@ -53,16 +55,17 @@ theorem original_filling (p : (SourceCut τ k).g.hom.ker) (w : (relative P).X (c
     rw [represented_move,map_zero]
     exact (represented_eq_zero _ (movedCycle f p)).mpr ⟨w,hw⟩
   obtain ⟨a,ha⟩ := (represented_eq_zero _ p).mp h
-  exact ⟨a,by change (SignedChainComplex.complex τ).d (k+1) k a=p.val at ha
-               rwa [SignedChainComplex.complex_d] at ha⟩
+  change (SignedChainComplex.complex τ).d (k+1) k a=p.val at ha
+  rw [SignedChainComplex.complex_d] at ha
+  exact ⟨a,ha⟩
 
 end NormalProductHomology
 
 namespace RelativeCarrierResolution
 open NestedNormalFlags
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M) {r : ℕ}
-local notation "P" v => TopPair.ofSubset (localGood G room v)
-local notation "E" v => localRelativeIso G room v
+local notation:max "P" v:arg => TopPair.ofSubset (localGood G room v)
+local notation:max "E" v:arg => localRelativeIso G room v
 
 def relativePiece (v : Flag I r) (k : ℕ) :
     Group G room r k →ₗ[ℤ] (relative (P v)).X k :=
