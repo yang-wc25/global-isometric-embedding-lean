@@ -352,13 +352,12 @@ private theorem invoice_deformed_read (seed : UnitReferenceSeed (E:=Eu n) f)
     (he : e∈IsManifold.maximalAtlas (IM n) ∞ M) (Ω : Set (Eu n)) (inside : Ω⊆e.target)
     (j : OldLabel n) (v : FourEnergy) :
     ContDiffOn ℝ ∞ (fun x => seed.deformed a j (e.symm x) v) Ω := by
-  have slice : ContMDiff (IM n) ((𝓘(ℝ,NormalCoefficientParameters n)).prod (IM n)) ∞
-      (fun x : M => (a,x)) := (contMDiff_const (c := a)).prodMk contMDiff_id
-  have base : ContMDiff (IM n) 𝓘(ℝ,FourEnergy →L[ℝ] ReferenceAmbient n) ∞
-      (fun x : M => seed.deformed a j x) :=
-    (seed.deformed_smooth smooth inj j).comp slice
-  exact chart_read_smooth e he Ω inside (fun x => seed.deformed a j x v)
-    (base.clm_apply (contMDiff_const (c:=v)))
+  have hv := Stress.referenceNormalSphereSpray_pullback
+    (I := IM n) (IY := IM n) f (id : M → M)
+    (fun _ : M => (1 : ℝ)) (fun _ : M => (1 : ℝ)) seed.columns smooth inj
+    contMDiff_id (fun _ => zero_lt_one) contMDiff_const contMDiff_const seed.smooth
+    (fun _ : M => a j) contMDiff_const (fun _ : M => (1 : ℝ)) contMDiff_const v
+  exact chart_read_smooth e he Ω inside (fun x => seed.deformed a j x v) hv
 
 /-- Take all weak atoms in the horizontal reference ambient. No
 derivatives of a trivialization of its normal bundle occur. -/
