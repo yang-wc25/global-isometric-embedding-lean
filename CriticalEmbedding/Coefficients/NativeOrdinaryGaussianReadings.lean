@@ -217,7 +217,7 @@ private theorem MaterialKernelPatch.openingSpeeds
   let rate := fun i => mvfderiv IM (masterSlowMap axis raw) v.1.1 (basis i)
   let curve (i : Fin n) (t : ℝ) :=
     let ang := torusLine v.2 (rate i) t
-    completePacketOperator names normal (Hold (v.1.1,ang,k.2.2)).toLinearMap
+    packetStratumRows names normal (Hold (v.1.1,ang,k.2.2)).toLinearMap
       (originalFourierResidual D raw z sf ds v.1.1 (fun l => (col l).toLinearMap) ang)
   have each (i : Fin n) :=
     packetDerivativeReads (curve i)
