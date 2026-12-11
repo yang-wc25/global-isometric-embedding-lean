@@ -16,6 +16,11 @@ namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
 
 set_option quotPrecheck false
+
+private local instance commonMaterialFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 set_option backward.isDefEq.respectTransparency false
 
 variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
