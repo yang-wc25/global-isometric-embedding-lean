@@ -479,8 +479,9 @@ theorem native_terminal_coefficient_prices
   let prim := fun y => w.main.mask i (w.point y) • harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
     (w.main.accel i (w.point y)).1 (w.main.accel i (w.point y)).2 (nativePhase (w.main.phase i) w.center w.scale y)
   let B := H i*pr.mask i*pr.accel i
+  have point_eq (y : Eu n) : w.point y = w.center + (w.scale:ℝ) • y := rfl
   have actual : JetBudget (J+1) nativeScale w.domain w.observations prim B := by
-    simpa only [prim,B,phases,I,zero_add,ContinuousLinearMap.id_apply,mul_one,Window.point,materialPoint,
+    simpa only [prim,B,phases,I,zero_add,ContinuousLinearMap.id_apply,mul_one,point_eq,
       TerminalFourierData.harmonicOrder] using buy
   let a := EuclideanSpace.basisFun (Fin d) ℝ k
   let read := innerSL ℝ a
@@ -518,7 +519,7 @@ theorem native_terminal_position_regular (w : Window Reg Lab Donor Copy n d N) (
     (oldRow_priced_width _ _ (prices.widths i).1 upper) (oldRow_priced_width _ _ (prices.widths i).2.1 upper)
     (oldRow_priced_width _ _ (prices.widths i).2.2 upper) w.domain w.observations (w.main.mask i) (w.main.transport i)
     (w.main.accel i) domain seen points obs (prices.masks i) (prices.transports i) (prices.accelerations i) 0
-  simpa only [zero_add,Window.point,materialPoint,TerminalFourierData.harmonicOrder] using height.1
+  simpa only [zero_add,TerminalFourierData.harmonicOrder] using height.1
 
 /-- Unfold the signed sum of the actual donors. Each paid occurrence
 uses its own angular row and original copy amount. Differentiability
@@ -874,9 +875,13 @@ theorem native_installed_window_valid
   have cut (i : MasterEntry four) : ContDiffOn ℝ ∞ (four.cutoff i.2.1) U := pull _ (hd i.2.1.val)
   have res (i : ↥four.residual) : ContDiffOn ℝ ∞ (four.residualMask i) U :=
     pull _ (installedOptionalMask_smooth D sf ds hsf hds i.val)
+  have reservePos (j : ℕ) : 0 < (ordinaryReserves B a j).2 := by
+    induction j with
+    | zero => exact ha
+    | succ j ih => exact half_pos ih
   obtain ⟨proj,positiveProj,mask,packets⟩ := realized_window_packet_prices (Donor:=Fin D.beforePulse) (Copy:=Fin 2)
     J (ordinaryReserves B a (D.beforePulse+1)).1 (ordinaryReserves B a (D.beforePulse+1)).2 C
-    (reserve_positive B a ha (D.beforePulse+1)) df.1 data P u b δ hu hb hi hP door weak hn hw unit
+    (reservePos (D.beforePulse+1)) df.1 data P u b δ hu hb hi hP door weak hn hw unit
     e he K U compact opened seen chart T four res cut id id
   refine ⟨coef,coefPos,proj,positiveProj,mask,?_⟩
   intro slots cov start terminal fit small μsmall domain obs points inK a' inversePrice mprice base w extra covBill
