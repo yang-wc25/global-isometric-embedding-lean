@@ -204,9 +204,9 @@ theorem registered_groups_of_measured_patch (A : Data) (j : S ≃ₗ[ℝ] Symmet
   have hR : Function.Surjective (A.residual.domRestrict A.held.ker) := by
     intro t
     obtain ⟨v,hv⟩ := hD t
-    obtain ⟨z,rfl⟩ := (measuredHeldEquiv basis A.held).surjective v
-    refine ⟨z,?_⟩
-    simpa only [measuredHeldResidual_apply] using hv
+    obtain ⟨z,rfl⟩ := (measuredHeldEquiv (terminalCovectorBasis A.primal) A.held).surjective v
+    rw [measuredHeldResidual_apply] at hv
+    exact ⟨z,hv⟩
   let hC := a.surjective_iff.mpr ⟨hB,hR⟩
   refine ⟨a,hsource,htarget,hrows,hC,?_⟩
   intro τ sign hinertia
