@@ -37,8 +37,7 @@ namespace Germ
 variable (f : Germ G H x y)
 
 theorem tendsto : Tendsto f.f (𝓝 x) (𝓝 y) := by
-  rw [← f.center]
-  exact (f.continuousOn.continuousAt f.near).tendsto
+  simpa only [f.center] using (f.continuousOn.continuousAt f.near).tendsto
 
 def pre (N : Neighborhood y) : Neighborhood x :=
   ⟨f.domain ∩ f.f ⁻¹' N.val,inter_mem f.near (f.tendsto N.property)⟩
@@ -77,7 +76,9 @@ theorem inTarget_on (k : ℕ) (v : costalk G x k) (N : Neighborhood y) (A : Neig
     ((integral k).congr_map eq)
   rw [(integral k).map_comp] at h
   change (integral k).map (f.prePair N) (inclusionMap G a k (v.val A))=_ at h
-  rwa [v.property A (f.pre N) a] at h
+  have carried := congrArg (fun w : localGroup G (f.pre N).val k =>
+    (integral k).map (f.prePair N) w) (v.property A (f.pre N) a)
+  exact carried.symm.trans h
 
 def push (k : ℕ) : costalk G x k →+ costalk H y k where
   toFun v := ⟨f.inTarget k v,by
