@@ -83,7 +83,7 @@ theorem terms_boundary (r k : ℕ) (q : Signed τ N r k) :
     cases k with
     | zero =>
       change gradedD P (put P c (evaluate τ «G» N (A.value 0 0 c rfl) q))=0+0
-      rw [add_zero]
+      refine Eq.trans ?_ (zero_add (0 : Graded P)).symm
       apply gradedD_put_cycle
       rw [evaluate_target,A.vertex_zero,evaluate_zero]
     | succ k =>
@@ -147,7 +147,7 @@ def systemMap : total τ N ⟶ NormalCycleTruncation.complex P c :=
     change NormalCycleTruncation.inclusion P c n
       (NormalCycleTruncation.boundary P c n (value τ «G» N A (n+1) z))=
       NormalCycleTruncation.inclusion P c n (value τ «G» N A n (totalD τ N n z))
-    rw [NormalCycleTruncation.boundary_read,value_read,value_read]
+    rw [NormalCycleTruncation.boundary_read,value_read]
     exact congrArg (fun v : Graded P => v (c+n)) (total_boundary τ «G» N A n z))
 
 variable (square : ∀ x,τ (τ x)=x) (free : ∀ x,τ x≠x)
