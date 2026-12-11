@@ -207,6 +207,10 @@ theorem first_closed (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) c
     (firstCycle Y c h).property
   exact sq.trans ((congrArg (f.f (c-1)) hz).trans (map_zero _))
 
+private theorem opposite_coefficients {A : Type*} [AddCommGroup A] (x : A) :
+    (1 : ℤ) • x + (-1 : ℤ) • x = 0 := by
+  rw [one_zsmul,neg_one_zsmul,add_neg_cancel]
+
 /-- The two endpoint inclusions have the same projected chain. -/
 theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) c) :
     ∃ t : ModelChain Y c 1,(relative (NormalTube Y (Standard 1))).d (c+1) c t=
@@ -221,10 +225,7 @@ theorem first_filling (c : ℕ) (h : Group (LocalRelativeHomology.normalPair Y) 
     simp only [map_add,map_zsmul,p,project_first]
     norm_num
     change (1 : ℤ) • (representative h).val + (-1 : ℤ) • (representative h).val = 0
-    let A := (relative (LocalRelativeHomology.normalPair Y)).X c
-    refine (A.isModule.add_smul (1 : ℤ) (-1 : ℤ) (representative h).val).symm.trans ?_
-    rw [add_neg_cancel]
-    exact A.isModule.zero_smul _
+    exact opposite_coefficients (representative h).val
   have killed : send p c z=0 := Subtype.ext proj
   have inj : Injective ((LocalRelativeHomology.integral c).map p) :=
     (ModuleCat.mono_iff_injective (standardProjectionIso Y 1 c).hom).mp inferInstance
