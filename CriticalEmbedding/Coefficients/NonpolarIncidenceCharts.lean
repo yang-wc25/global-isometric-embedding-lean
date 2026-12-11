@@ -300,7 +300,9 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
   let S := Eqn fr
   let foot (q : Joint) := yAt q.2.1
   let pin (q : Joint) : Par×Model := ((q.1.1,pol q.1.2),q.2)
-  have hpin : ContDiff ℝ ∞ pin := smooth_parameter_insertion (E := Tg) («K» := Model) pol
+  have insertSmooth := smooth_parameter_insertion (E := Tg) (P := P) («K» := Model) (Q := Pol) pol
+  have hpin : ContDiff ℝ ∞ pin := by
+    exact insertSmooth
   let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
   let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' (Chart).source) ∩ active
   have openO : IsOpen O := ((openU.preimage (continuous_const.prodMk
@@ -344,7 +346,6 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
     apply (inChart _ (H.chart.map_target ht)).mpr
     rw [H.chart.right_inv ht]
 
-set_option diagnostics true in
 /-- In coordinates of the actual incidence each exceptional image costs
 at least n+6-c dimensions, for both the small and enlarged polynomial
 slices. The comparison is against the dimension of the incidence itself. -/
