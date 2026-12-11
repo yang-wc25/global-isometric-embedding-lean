@@ -677,8 +677,8 @@ theorem original_polar_frozen_packet
       smoothWeight rawSmooth hd hflag hsite solve.2.1
     have differentiated : DifferentiableAt ℝ free point :=
       (regular.contDiffAt (openΩ.mem_nhds atΩ)).differentiableAt (by simp)
-    have insideDerivative := (hasFDerivAt_const (𝕜:=ℝ) angle u₀).prodMk
-      ((hasFDerivAt_id (𝕜:=ℝ) angle).prodMk (hasFDerivAt_const (𝕜:=ℝ) angle pulse))
+    have insideDerivative := (hasFDerivAt_const (𝕜:=ℝ) u₀ angle).prodMk
+      ((hasFDerivAt_id (𝕜:=ℝ) angle).prodMk (hasFDerivAt_const (𝕜:=ℝ) pulse angle))
     have restriction : HasFDerivAt (fun β : Fin (n/20)→ℝ => free (u₀,β,pulse))
         ((fderiv ℝ free point).comp insert) angle := by
       convert differentiated.hasFDerivAt.comp angle insideDerivative using 1 <;>
