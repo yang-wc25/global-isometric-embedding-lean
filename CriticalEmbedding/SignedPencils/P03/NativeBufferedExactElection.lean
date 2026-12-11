@@ -54,6 +54,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
     [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
     [CompactSpace M] {pos : 0<n} {f : M → ReferenceAmbient n}
 
+set_option quotPrecheck false
+
 local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Marks" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "Par" => NormalCoefficientParameters n
@@ -362,7 +364,7 @@ private theorem native_buffered_exact_atlas_window
     (sites : InstalledRewrittenSites (I := Iₘ) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (T : Atlas) (_ : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
         ∀ (i : T.ids) (y : Marks) (hy : y∈T.K i) (primal : Basis (Fin n) ℝ (Eu n)),
           nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i y hy primal := by
@@ -395,7 +397,7 @@ theorem native_fixed_seed_buffered_exact_election
     (sites : InstalledRewrittenSites (I := Iₘ) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) (ord : lo≤hi) :
     ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (T : Atlas) (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
       (∀ (i : T.ids) (y : Marks) (hy : y∈T.K i) (primal : Basis (Fin n) ℝ (Eu n)),
         nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i y hy primal) ∧
@@ -456,7 +458,7 @@ theorem native_basic_window_buffered_exact_election
     (sites : InstalledRewrittenSites (I := Iₘ) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (paid : NativeBasicRankWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b g (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (T : Atlas) (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
       ∀ (O : Set Slow) (R₀ : OldLine n → Slow → ℝ), IsOpen O → Set.univ ×ˢ Icc lo hi ⊆ O →
         (∀ j,ContMDiffOn ISlow 𝓘(ℝ,ℝ) ∞ (R₀ j) O) → (∀ x s, s∈Icc lo hi → ∀ j,0<R₀ j (x,s)) →
