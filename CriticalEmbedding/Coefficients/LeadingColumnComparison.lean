@@ -8,6 +8,7 @@ before any representatives are chosen. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NestedNormalFlags NestedCarrierResolution SignedSingular SignedSubspaceChains NestedThomEvaluation
@@ -16,16 +17,16 @@ open scoped Classical BigOperators
 
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M)
   {c : ℕ} (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
-  (entry : ∀ i,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
+  (entry : ∀ i : I,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
   (edge : ∀ (i j : I) (ij : i≤j),Comparison (upperEdge τ G N entry ij) (lowerEdge τ G N entry ij))
-  (off : ∀ i k,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
+  (off : ∀ i : I, ∀ k : ℕ,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
 local notation "R" => rooms τ N
 local notation "A" => NestedFlagTransport.elected τ G N sq fr entry edge off
 local notation "L" => leading τ G N A
 local notation "tv" => RelativeCarrierResolution.vertical G R
 local notation "insert" => RelativeCarrierResolution.relativeInsert G R
 local notation "readAt" => RelativeCarrierResolution.relativePiece G R
-variable (r k : ℕ) (localIso : ∀ i,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
+variable (r k : ℕ) (localIso : ∀ i : I,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
 
 private theorem sum_of_cycles {k : ℕ} (J : Finset (Flag I r))
     (p : ∀ v : Flag I r,(SourceCut (sideDeck τ N v) k).g.hom.ker) :
@@ -53,7 +54,8 @@ theorem leading_representatives (q : RelativeCarrierResolution.Group G R r (c+k)
   refine ⟨∑ v∈J,signedAttach τ N v k (p v).val,sum_of_cycles τ N r J p,∑ v∈J,insert v (c+k+1) (w v),?_⟩
   calc
     tv r (c+k) (∑ v∈J,insert v (c+k+1) (w v)) =
-        ∑ v∈J,insert v (c+k) ((z v).val-(entry (v 0)).value k (p v).val) := by
+        ∑ v∈J,insert v (c+k) ((show (relative (region τ G (N (v 0)))).X (c+k) from (z v).val) -
+          (entry (v 0)).value k (p v).val) := by
           simp only [map_sum,RelativeCarrierResolution.relativeInsert_vertical,fill]
     _ = (∑ v∈J,insert v (c+k) (readAt v (c+k) q))-
         ∑ v∈J,L r k (signedAttach τ N v k (p v).val) := by
@@ -72,6 +74,7 @@ theorem leading_fillings (p : Signed τ N r k) (closed : SignedColumnCycle τ N 
     (z v) (readAt v (c+k+1) w) (fills v)
   obtain ⟨J,sum⟩ := signed_finite_pieces τ N p
   refine ⟨∑ v∈J,signedAttach τ N v (k+1) (a v),?_⟩
-  simpa only [map_sum,signedAttach_boundary,ha] using (show (∑ v∈J,signedAttach τ N v k (z v).val)=p from sum)
+  simp only [map_sum,signedAttach_boundary,ha]
+  exact sum
 
 end CriticalEmbedding.Coefficients.NestedThomTargetLifts
