@@ -88,6 +88,28 @@ private theorem nonpolar_projection_cover {X L Y : Type*}
   · intro d hd
     exact Nat.le_of_add_le_add_right (hd.trans hdim.ge)
 
+private theorem carry_incidence_cover {X Y F : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (S : F → X → Y) (q₀ : X) (I B : Set X) (vertical : F → Prop) (fee cod dim : ℕ)
+    (charts : ∃ (fr : F) (O : Set X) (H : ResidualCoordinates (S fr) q₀ O),
+      IsOpen O ∧ vertical fr ∧
+      Module.finrank ℝ (fderiv ℝ (S fr) q₀).toLinearMap.ker+cod=dim ∧
+      (∀ q∈H.chart.source,q∈I ↔ (H.chart q).2=0) ∧
+      (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈I))
+    (cover : smoothImagesIn (I ∩ B) I (fun d => d+fee+cod≤dim)) :
+    ∃ (fr : F) (O : Set X) (H : ResidualCoordinates (S fr) q₀ O),
+      let L := (fderiv ℝ (S fr) q₀).toLinearMap.ker
+      let V : Set L := {t | (t,0)∈H.chart.target}
+      IsOpen V ∧ 0∈V ∧ Module.finrank ℝ L+cod=dim ∧
+      (∀ q∈H.chart.source,q∈I ↔ (H.chart q).2=0) ∧
+      smoothImagesIn {t : L | t∈V ∧ H.chart.symm (t,0)∈B} V
+        (fun d => d+fee≤Module.finrank ℝ L) := by
+  obtain ⟨fr,O,H,_,_,dimEq,eq,inc⟩ := charts
+  obtain ⟨op,zero,images⟩ := nonpolar_projection_cover H.chart H.to_smooth
+    ⟨q₀,H.center,H.at_center⟩ I B eq inc fee cod dim dimEq cover
+  exact ⟨fr,O,H,op,zero,dimEq,eq,images⟩
+
 /-- Nonpolar four-column heights give arbitrary first readings with all
 radii fixed. The specified polynomial offset stays fixed as well. -/
 theorem energyProduct_nonpolar_read_onto {n w : ℕ} {V : Type*}
@@ -278,7 +300,7 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
   let S := Eqn fr
   let foot (q : Joint) := yAt q.2.1
   let pin (q : Joint) : Par×Model := ((q.1.1,pol q.1.2),q.2)
-  have hpin : ContDiff ℝ ∞ pin := smooth_parameter_insertion (E := Tg) (K := Model) pol
+  have hpin : ContDiff ℝ ∞ pin := smooth_parameter_insertion (E := Tg) («K» := Model) pol
   let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
   let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' (Chart).source) ∩ active
   have openO : IsOpen O := ((openU.preimage (continuous_const.prodMk
@@ -322,6 +344,7 @@ theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric 𝓘(
     apply (inChart _ (H.chart.map_target ht)).mpr
     rw [H.chart.right_inv ht]
 
+set_option diagnostics true in
 /-- In coordinates of the actual incidence each exceptional image costs
 at least n+6-c dimensions, for both the small and enlarged polynomial
 slices. The comparison is against the dimension of the incidence itself. -/
@@ -346,13 +369,13 @@ theorem nonpolar_exceptional_chart_cover (metric : ContMDiffRiemannianMetric �
   have charts := nonpolar_incidence_coordinates (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε
     x s c b R a basis pol idx metric hn hR κ frames hf hsol p k mem
-  obtain ⟨fr,O,H,_,_,dim,eq,inc⟩ := charts
   have cover := (exceptional_in_real_coordinates (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε
     x s c b R a basis pol idx metric hn hR κ frames hf hsol).2
-  obtain ⟨op,zero,images⟩ := nonpolar_projection_cover H.chart H.to_smooth
-    ⟨q₀,H.center,H.at_center⟩ InChart exceptional eq inc (n+6-cod) cod (Module.finrank ℝ (Tg×P)) dim cover
-  exact ⟨fr,O,H,op,zero,dim,eq,images⟩
+  exact carry_incidence_cover (X := Joint) (Y := FC) (F := Fr)
+    Eqn q₀ InChart exceptional
+    (fun fr => Surjective (fderiv ℝ (fun v : Tg => Eqn fr ((v,p),k)) 0))
+    (n+6-cod) cod (Module.finrank ℝ (Tg×P)) charts cover
 
 #print axioms energyProduct_nonpolar_read_onto
 #print axioms nonpolar_incidence_coordinates
