@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
 import CriticalEmbedding.Coefficients.CostalkVertexOperators
+import CriticalEmbedding.Coefficients.NormalSlicePatches
 
 /-! The pointwise costalk-calibrated operator on a complete split
 normal rectangle has the same induced map as its geometrically
@@ -7,11 +8,13 @@ oriented integral normal product. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.CalibratedRectangleHomology
 
 open Set Filter Function CategoryTheory CategoryTheory.Limits HomologicalComplex
 open FlagStarRows.ClosedIncidence NormalHomologyCostalk NormalSlicePatches
-  ResidualHomologyPatch IntegralOrientationCover OriginalNormalProductComparison
+  ResidualHomologyPatch ResidualPatchOrientation IntegralOrientationCover OriginalNormalProductComparison
   SignedNormalChainComparison SingularSubdivision.Realization SignedSingular NormalChains
   LocalRelativeHomology SingularChainComparison NormalProductHomology NormalCycleTruncation
 
@@ -73,7 +76,7 @@ def compare (A : Operator τ c P)
       exact read_vertex H G good τ π χ fix anti c pos dim ((ν).symm 1) i.hr i.box σ
     change num (v w)=ν ((fullIso H G good i.s i.r i.hs i.hr i.box c).hom
       ((integral c).map R.inv ((integral c).map R.hom z)))
-    rw [cancel,normal,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one] <;> rfl
+    rw [cancel,normal,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one,Int.cast_id] <;> rfl
   · intro k
     exact IsZero.of_iso (NormalHomologyDegrees.original_off Y c pos dim _ (by omega))
       ((integral (c+k+1)).mapIso R.symm ≪≫ fullIso H G good i.s i.r i.hs i.hr i.box (c+k+1))
