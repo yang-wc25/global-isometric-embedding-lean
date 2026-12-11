@@ -298,6 +298,74 @@ theorem realGround_shape (j : Fin 2) {p : Mark} (hp : p ∈ G.guard) :
         ((mem_mixedStressPencil_ker_iff _ _ _ _).mp ((G.physical p hp).1 j))),
     «D».groundVector_normal (G.inDomain _ hp) _ _⟩
 
+/-- Read the Hessian pairing of the selected normal vector with its
+original right covector. Both slots are in the native chart. -/
+theorem realGround_hessian_pairing (j : Fin 2) {p : Mark} (hp : p ∈ G.guard)
+    (u v : X) :
+    let Fc := F ∘ (e.symm : X → M)
+    σ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ Fc) p.1 u v) (G.realGround j p) =
+      (1/2 : ℝ) * (ξ p u * G.right p j v + ξ p v * G.right p j u) := by
+  intro Fc
+  let q := «D».stress.symm (symmetricSquareProduct X u v)
+  let B := fderiv ℝ (fderiv ℝ Fc) p.1 u v
+  let II := (LinearMap.range (fderiv ℝ Fc p.1).toLinearMap)ᗮ.starProjection B
+  let c := metricRowCoefficient («D».metric p.1) («D».row p.1)
+    (mixedStressCovector «D».stress (ξ p) (G.right p j))
+  have recovered : c.comp («D».row p.1) =
+      mixedStressCovector «D».stress (ξ p) (G.right p j) := (G.realGround_shape j hp).1
+  have swap : inner ℝ B (G.realGround j p) = inner ℝ II (G.realGround j p) := by
+    have h := Submodule.starProjection_inner_eq_zero B (G.realGround j p) (G.realGround_shape j hp).2
+    rwa [inner_sub_left, sub_eq_zero] at h
+  have shape : «D».row p.1 q = σ⁻¹ • («D».frame p.1).adjoint II :=
+    «D».shape p.1 (G.inDomain p hp) u v
+  have pair : inner ℝ II (G.realGround j p) = c ((«D».frame p.1).adjoint II) := by
+    calc
+      _ = inner ℝ ((«D».frame p.1).adjoint II) ((InnerProductSpace.toDual ℝ (E k)).symm c) :=
+        ((«D».frame p.1).adjoint_inner_left _ II).symm
+      _ = _ := (real_inner_comm _ _).trans InnerProductSpace.toDual_symm_apply
+  calc
+    _ = c («D».row p.1 q) := by rw [swap, pair, shape, map_smul, smul_eq_mul]
+    _ = mixedStressCovector «D».stress (ξ p) (G.right p j) q :=
+      DFunLike.congr_fun recovered q
+    _ = _ := by
+      dsimp only [q]
+      rw [mixedStressCovector_apply, «D».stress.apply_symm_apply, contractionKernelCovectorEval_apply,
+        contractionKernelQuotientMap_product]
+      simp only [map_smul, map_add, smul_eq_mul] <;> ring
+
+/-- The first spatial Taylor coefficient of the moving ground vector
+cancels the Hessian pairing of the frozen one. The angular parameter
+and the right-column index stay fixed. -/
+theorem realGround_first_transport (j : Fin 2) {p : Mark} (hp : p ∈ G.guard)
+    (reg : DifferentiableAt ℝ (fderiv ℝ (F ∘ (e.symm : X → M))) p.1) (u v : X) :
+    let Fc := F ∘ (e.symm : X → M)
+    let N := fun y : X ↦ G.realGround j (y,p.2)
+    σ⁻¹ * inner ℝ (fderiv ℝ Fc p.1 v) (fderiv ℝ N p.1 u) =
+      -((1/2 : ℝ) * (ξ p u * G.right p j v + ξ p v * G.right p j u)) := by
+  intro Fc N
+  let move := fun y : X ↦ (y,p.2)
+  have smooth : ContDiff ℝ ∞ move := contDiff_id.prodMk contDiff_const
+  have mem : move p.1 ∈ G.guard := hp
+  have dn : DifferentiableAt ℝ N p.1 :=
+    (((G.realGround_smooth j).contDiffAt (G.isOpen_guard.mem_nhds mem)).comp p.1
+      smooth.contDiffAt).differentiableAt (by simp)
+  have hn : ∀ᶠ y in 𝓝 p.1, N y ∈ (LinearMap.range (fderiv ℝ Fc y).toLinearMap)ᗮ := by
+    have tube : move ⁻¹' G.guard ∈ 𝓝 p.1 :=
+      smooth.continuous.continuousAt.preimage_mem_nhds (G.isOpen_guard.mem_nhds mem)
+    filter_upwards [tube] with y hy
+    exact (G.realGround_shape j (p := move y) hy).2
+  have da : DifferentiableAt ℝ (fun y ↦ fderiv ℝ Fc y v) p.1 :=
+    reg.clm_apply (differentiableAt_const v)
+  have zero := Installation.NormalStrain.normal_pairing_fderiv_zero Fc N p.1 v hn
+  have sum : inner ℝ (fderiv ℝ Fc p.1 v) (fderiv ℝ N p.1 u) +
+      inner ℝ (fderiv ℝ (fderiv ℝ Fc) p.1 u v) (G.realGround j p) = 0 := by
+    have h : fderiv ℝ (fun y ↦ inner ℝ (fderiv ℝ Fc y v) (N y)) p.1 u = 0 := by
+      rw [zero, ContinuousLinearMap.zero_apply]
+    rw [fderiv_inner_apply ℝ da dn, fderiv_clm_apply reg (differentiableAt_const v)] at h
+    simpa [N, add_comm] using h
+  rw [eq_neg_iff_add_eq_zero.mpr sum, mul_neg]
+  exact congrArg Neg.neg (G.realGround_hessian_pairing j hp u v)
+
 /-- Coordinate realization of an entire smooth graph of complex
 Hessians. The two arguments of the original form use one material
 basis, with the chosen real or imaginary part applied at the end. -/
