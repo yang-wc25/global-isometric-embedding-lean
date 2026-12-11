@@ -40211,6 +40211,95 @@ theorem MaterialHaarRoom.ordinaryDoubleKernelRemainder_fixed_jet
 
 #print axioms MaterialHaarRoom.ordinaryDoubleKernelRemainder_fixed_jet
 
+/-- Convert material scale estimates into the three derivative orders
+that actually enter the scalar oscillator. -/
+theorem OrdinaryOffsetCoefficientPriceOn.of_jets
+    (c : Model) (d : ℝ) (b : {s : ℝ // 0 < s}) (J : ℕ) (K : ℝ)
+    (A : Model → ℂ) (dir : Fin n → Model → ℂ) (Γ : Model → ℂ)
+    {Ω V Z : Set Model} (maps : MapsTo (fun y ↦ c+d • y) Z V)
+    {ca cd cg : ℝ}
+    (a : ForcingJet (J+2) b Ω V A ca)
+    (row : ∀ i, ForcingJet (J+2) b Ω V (dir i) cd)
+    (zero : ForcingJet (J+2) b Ω V Γ cg)
+    (ha : ca ≤ K*(b:ℝ)) (hr : cd ≤ K*(b:ℝ)) (hg : cg ≤ K/(b:ℝ)) :
+    OrdinaryOffsetCoefficientPriceOn c d Z (b:ℝ) J K A dir Γ := by
+  have bp := b.property
+  refine ⟨?_,?_,?_⟩
+  · intro k hk y hy
+    apply (le_div_iff₀ bp).2
+    apply le_of_mul_le_mul_right _ bp
+    have paid := (a.budget.2.2 (k+2) (by omega) _ (maps hy)).trans ha
+    rw [pow_add] at paid
+    rw [pow_two] at paid
+    convert paid using 1 <;> ring
+  · intro i k hk y hy
+    apply le_of_mul_le_mul_right _ bp
+    have paid := ((row i).budget.2.2 (k+1) (by omega) _ (maps hy)).trans hr
+    rw [pow_succ] at paid
+    exact (mul_right_comm _ _ _).trans_le paid
+  · intro k hk y hy
+    exact (zero.budget.2.2 k (by omega) _ (maps hy)).trans hg
+
+#print axioms OrdinaryOffsetCoefficientPriceOn.of_jets
+
+/-- Read all offset symbols from the actual moving projection and the two
+constant tangent strains. The loss from the second difference is one
+inverse material width in K, before the factor d / b is applied. -/
+theorem MaterialHaarRoom.ordinaryOffsetSymbols_price
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count) (c : Model)
+    (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker) (sign d : ℝ)
+    (b : {s : ℝ // 0 < s}) (J : ℕ) {Ω V Z : Set Model} (op : IsOpen Ω)
+    (inside : V ⊆ Ω) (maps : MapsTo (fun y ↦ c+d • y) Z V) {C H : ℝ}
+    (project : ForcingJet (J+2) b Ω V (fun z ↦ metricKernelProjection (N₁.metric z) (N₁.row z)) C)
+    (constant : ∀ v : Model, ForcingJet (J+2) b Ω V
+      (homogeneousStress N₁.stress (F₁ ∘ (chart.symm : Model → M)) (fun _ ↦ v)) (H*‖v‖)) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let velocity := fun i ↦ (InnerProductSpace.toDual ℝ Model).symm (β i)
+    let re := Complex.ofRealCLM
+    let im := (Complex.I*(sign:ℂ)) • Complex.ofRealCLM
+    let read := fun ζ : StrongDual ℝ Model ↦
+      re.comp (mixedStressCovector N₁.stress ζ (β 0)) + im.comp (mixedStressCovector N₁.stress ζ (β 1))
+    let cp := ‖q.val‖*C
+    let ca := ‖read ξ‖*cp
+    let cd := ∑ i : Fin n, ‖read (EuclideanSpace.proj i)‖*cp
+    let cg := ‖re‖*((2:ℝ)^(J+2)*(H*‖velocity 0‖)*cp) + ‖im‖*((2:ℝ)^(J+2)*(H*‖velocity 1‖)*cp)
+    let K := max (max (ca/(b:ℝ)) (cd/(b:ℝ))) (cg*(b:ℝ))
+    let sy := P.ordinaryOffsetSymbols j c t q sign
+    0 ≤ K ∧ ContDiffOn ℝ ∞ sy.1 Ω ∧ (∀ i, ContDiffOn ℝ ∞ (sy.2.1 i) Ω) ∧ ContDiffOn ℝ ∞ sy.2.2 Ω ∧
+      OrdinaryOffsetCoefficientPriceOn c d Z b J K sy.1 sy.2.1 sy.2.2 := by
+  intro field pt ξ β velocity re im read cp ca cd cg K sy
+  let moving := fun x ↦ metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+  let ev : (Vg →L[ℝ] Vg) →L[ℝ] Vg := ContinuousLinearMap.apply ℝ Vg q.val
+  have normEv : ‖ev‖ ≤ ‖q.val‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun f ↦ (f.le_opNorm q.val).trans_eq (mul_comm _ _))
+  have mq : ForcingJet (J+2) b Ω V moving cp :=
+    (ForcingJet.linear op inside ev project).increase (mul_le_mul_of_nonneg_right normEv project.budget.2.1)
+  have nonneg : 0 ≤ cp := mq.budget.2.1
+  have first : ForcingJet (J+2) b Ω V sy.1 ca := ForcingJet.linear op inside (read ξ) mq
+  have dirs (i : Fin n) : ForcingJet (J+2) b Ω V (sy.2.1 i) cd := by
+    apply (ForcingJet.linear op inside (read (EuclideanSpace.proj i)) mq).increase
+    exact Finset.single_le_sum (f := fun a : Fin n ↦ ‖read (EuclideanSpace.proj a)‖*cp)
+      (fun a _ ↦ mul_nonneg (norm_nonneg _) nonneg) (Finset.mem_univ i)
+  have tangent := fun i : Fin 2 ↦ ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (StrongDual ℝ Vg))
+    ContinuousLinearMap.norm_id_le (constant (velocity i)) mq
+  have connection : ForcingJet (J+2) b Ω V sy.2.2 cg :=
+    ForcingJet.add op inside (ForcingJet.linear op inside re (tangent 0))
+      (ForcingJet.linear op inside im (tangent 1))
+  have ha : ca/(b:ℝ) ≤ K := (le_max_left _ _).trans (le_max_left _ _)
+  have hr : cd/(b:ℝ) ≤ K := (le_max_right _ _).trans (le_max_left _ _)
+  have hg : cg*(b:ℝ) ≤ K := le_max_right _ _
+  exact ⟨(div_nonneg first.budget.2.1 b.property.le).trans ha,first.smooth,fun i ↦ (dirs i).smooth,
+    connection.smooth, OrdinaryOffsetCoefficientPriceOn.of_jets c d b J K _ _ _ maps first dirs connection
+      ((div_le_iff₀ b.property).mp ha) ((div_le_iff₀ b.property).mp hr) ((le_div_iff₀ b.property).mpr hg)⟩
+
+#print axioms MaterialHaarRoom.ordinaryOffsetSymbols_price
+
 end DoubleKernelEstimates
 
 
