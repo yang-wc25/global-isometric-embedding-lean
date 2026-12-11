@@ -54,14 +54,18 @@ private theorem finite_angle_patches_over_one_center
     have h : x = x₀ := hx
     subst x
     obtain ⟨j,hj,hit⟩ : ∃ j ∈ f, v ∈ W j := by
-      simpa only [Set.mem_iUnion] using hf (Set.mem_univ v)
+      obtain ⟨i,hi⟩ := mem_iUnion.mp (hf (Set.mem_univ v))
+      obtain ⟨hif,hvi⟩ := mem_iUnion.mp hi
+      exact ⟨i,hif,hvi⟩
     exact Set.mem_iUnion.mpr ⟨j,Set.mem_iUnion.mpr ⟨hj,hit⟩⟩
   obtain ⟨U,V',hU,_,hx,hV,hUV⟩ := generalized_tube_lemma isCompact_singleton
     (isCompact_univ : IsCompact (Set.univ : Set V)) oN fiber
   refine ⟨f,U,hU,hx (Set.mem_singleton _),?_⟩
   intro x hxu v
   have h : (x,v) ∈ N := hUV ⟨hxu,hV (Set.mem_univ v)⟩
-  simpa only [N,Set.mem_iUnion] using h
+  obtain ⟨i,hi⟩ := mem_iUnion.mp h
+  obtain ⟨hif,hvi⟩ := mem_iUnion.mp hi
+  exact ⟨i,hif,hvi⟩
 
 private theorem native_grouped_mark_atlas_of_local
     {n : ℕ} {E H M : Type*}
@@ -92,7 +96,9 @@ private theorem native_grouped_mark_atlas_of_local
   obtain ⟨base,cover⟩ := isCompact_univ.elim_finite_subcover groups oGroups
     (show (univ : Set M) ⊆ ⋃ x, groups x from fun x _ => mem_iUnion.mpr ⟨x,centerIn x⟩)
   have baseHit (x : M) : ∃ x₀ ∈ base, x ∈ groups x₀ := by
-    simpa only [mem_iUnion] using cover (mem_univ x)
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (cover (mem_univ x))
+    obtain ⟨hib,hxi⟩ := mem_iUnion.mp hi
+    exact ⟨i,hib,hxi⟩
   let ids : Finset (NativeClosedAngleMark n M lo hi) := base.biUnion fun x => (tags x).image (fun v => (x,v))
   have add {x : M} {v : V} (hx : x ∈ base) (hv : v ∈ tags x) : (x,v) ∈ ids :=
     Finset.mem_biUnion.mpr ⟨x,hx,Finset.mem_image.mpr ⟨v,hv,rfl⟩⟩
@@ -124,34 +130,34 @@ private theorem native_grouped_mark_atlas_of_local
   exact ⟨⟨(x₀,j),add hx₀ hj⟩,rfl,h⟩
 
 private theorem native_grouped_reader_buffers
-    {ι : Type*} [Fintype ι] {n : ℕ} {M : Type*}
+    {«ι» : Type*} [Fintype «ι»] {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M] [CompactSpace M] [IsManifold (IM n) ∞ M]
-    (e : ι → OpenPartialHomeomorph M (Eu n)) (he : ∀ i, e i ∈ maximalAtlas (IM n) ∞ M)
-    (patch : ι → Set M) (hop : ∀ i, IsOpen (patch i))
+    (e : «ι» → OpenPartialHomeomorph M (Eu n)) (he : ∀ i, e i ∈ maximalAtlas (IM n) ∞ M)
+    (patch : «ι» → Set M) (hop : ∀ i, IsOpen (patch i))
     (cover : ∀ x : M, ∃ i, x ∈ (e i).source ∩ patch i) :
-    ∃ atlas : BufferedScalarAtlas ι n M, atlas.chart = e ∧
+    ∃ atlas : BufferedScalarAtlas «ι» n M, atlas.chart = e ∧
       (∀ i y, |atlas.cutoff i y| ≤ 1) ∧
-      ∀ i : ι, atlas.observationBody i ⊆ patch i := by
+      ∀ i : «ι», atlas.observationBody i ⊆ patch i := by
   classical
-  let small (i : ι) := (e i).restr (patch i)
-  have src (i : ι) : (small i).source = (e i).source ∩ patch i := (e i).restr_source' _ (hop i)
-  have cov : (univ : Set M) ⊆ ⋃ i : ι, (small i).source := by
+  let small (i : «ι») := (e i).restr (patch i)
+  have src (i : «ι») : (small i).source = (e i).source ∩ patch i := (e i).restr_source' _ (hop i)
+  have cov : (univ : Set M) ⊆ ⋃ i : «ι», (small i).source := by
     intro x _
     obtain ⟨i,hi⟩ := cover x
     exact mem_iUnion.mpr ⟨i,(src i).symm ▸ hi⟩
   obtain ⟨part,cut,r,hpart,hr,hcut⟩ := exists_finite_chart_buffers small
     (fun i => (small i).source) (fun i => (small i).open_source) cov (fun _ => Subset.rfl)
-  have back (i : ι) {v : Eu n} (hv : v ∈ (small i).target) : (e i).symm v ∈ (e i).source ∩ patch i := by
+  have back (i : «ι») {v : Eu n} (hv : v ∈ (small i).target) : (e i).symm v ∈ (e i).source ∩ patch i := by
     have h := (small i).map_target hv
     rw [src i] at h
     exact h
-  have inTarget (i : ι) : tsupport (cut i) ⊆ (e i).target := by
+  have inTarget (i : «ι») : tsupport (cut i) ⊆ (e i).target := by
     intro v hv
     have inner := (hcut i).2.2.1 hv
     have mapped := (e i).map_source (back i inner).1
     have same : e i ((e i).symm v) = v := (small i).right_inv inner
     simpa only [same] using mapped
-  let atlas : BufferedScalarAtlas ι n M :=
+  let atlas : BufferedScalarAtlas «ι» n M :=
     { chart := e
       smoothChart := he
       part := part
@@ -219,7 +225,7 @@ private theorem native_window_grouped_held_normal_atlas
     (hw : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code)
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hV : finrank ℝ V=N-finrank ℝ E) :
-    ∃ η>0, ∀ ε∈Ioc 0 η,
+    ∃ η : ℝ, 0 < η ∧ ∀ ε∈Ioc 0 η,
     ∃ (base : Finset M) (center : M → «D».atlas.centers) (groups : M → Set M)
       (T : Atlas) (A : NativeHeldNormalAtlas (V:=V) «D» raw z b m ρ θ d ds δ C code lo hi ε f T),
       (∀ x₀, IsOpen (groups x₀) ∧ x₀ ∈ groups x₀) ∧ (∀ x, ∃ x₀ ∈ base, x ∈ groups x₀) ∧
@@ -450,7 +456,12 @@ private theorem native_original_packet_onto_of_selected_core
   have physical := (native_exact_columns_original_surjective_iff D₀ raw₀ z m ρ₀ sf₀ θ₀ d₀ ds₀
     b₀ lo hi ε δ C code₀ hr₀ T i a ha primal (colAt s₀) (frame s₀.1).symm.toLinearEquiv).mp measured
   obtain ⟨_,_,_,hNative,_,_,_,_,_,_⟩ := term
-  exact NativeStress.completePacketOperator_onto names (frame p.1) _ _ hNative.1.2.1 (hs ▸ physical)
+  have onto : Function.Surjective ((NativeStress.originalFourierResidual D₀ raw₀ z sf₀ ds₀
+      p.1 (colAt s) p.2.1).domRestrict
+      (NativeStress.nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p).ker) := by
+    rw [hs] at physical
+    exact physical
+  exact NativeStress.completePacketOperator_onto names (frame p.1) _ _ hNative.1.2.1 onto
 
 #print axioms native_original_packet_onto_of_selected_core
 
@@ -552,20 +563,22 @@ private theorem grouped_packet_coordinate_field_read
   have atX : extChartAt (IM n) c p.1 = a.1 := (extChartAt (IM n) c).right_inv ha.2
   have back : (extChartAt (IM n) c).symm a.1 = p.1 := rfl
   have rad : (p.2.2:ℝ)=a.2.2 := by
-    change (projIcc lo hi _ a.2.2 : ℝ)=a.2.2
+    change (projIcc lo hi (hpulse.1.trans hpulse.2) a.2.2 : ℝ)=a.2.2
     rw [projIcc_of_mem hpulse]
   have markEq : ((p.1,(fun j => (a.2.1 j : Real.Angle)),p.2.2) : PaidMark n M₀ lo hi)=p := rfl
   have paidAt (j : Fin (D₀.beforePulse+1)) :
       Γ a Q j = nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p qold j := by
     have hj := nativeIntegerHeldChart_original b₀ c D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε
       hr₀ hsol p.1 hx a.2.1 p.2.2 Q j
-    simpa only [atX,rad,markEq] using hj
+    simp only [atX,rad,markEq] at hj
+    exact hj
   have optAt (l : OldLine n) : β l a Q = originalMaskedOptional D₀ raw₀ z sf₀ ds₀ p.1 l qold := by
     have sq := heldChartSquare_original b₀ c _ (installedOptionalScalar_smooth D₀ raw₀ z hr₀ l) p.1 hx Q
     change installedOptionalMask D₀ sf₀ ds₀ l ((extChartAt (IM n) c).symm a.1) * _ =
       installedOptionalMask D₀ sf₀ ds₀ l p.1 * _
     exact congrArg₂ (· * ·) (congrArg (installedOptionalMask D₀ sf₀ ds₀ l) back)
-      (by simpa only [atX] using sq)
+      (by rw [atX] at sq
+          exact sq)
   let s₀ := nativeOpenSlowPoint (I:=IM n) (n:=n) c a
   let cp (w : M₀ × ℝ) (l : OldLine n) :=
     ((referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A
@@ -676,10 +689,17 @@ theorem grouped_full_packet_core_open
     grouped_packet_coordinate_field_read (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
       D₀ raw₀ b₀ ρ₀ sf₀ θ₀ d₀ ds₀ code₀ hr₀ J f₀ T i R χ A hΩ frame hsol q names a ha hpulse σ k
   refine ⟨nominal,?_,?_,each⟩
-  · exact grouped_packet_coordinate_field_smooth
+  · have sm := grouped_packet_coordinate_field_smooth
       («D»:=D₀) (raw:=raw₀) (z:=z) (b:=b₀) (m:=m) (ρ:=ρ₀) (θ:=θ₀)
       (d:=d₀) (ds:=ds₀) (δ:=δ) (C:=C) (code:=code₀) (lo:=lo) (hi:=hi) (ε:=ε) (f:=f₀) (sf:=sf₀)
       J T H₀ i R χ A hΩ frame hframe hf hinj hR hRs hχ hA hr₀ hd hsf hds hsol q names
+    refine sm.congr ?_
+    intro a _
+    dsimp only [nominal]
+    apply congrArg (fun u : Fin h → StressCoordinateModel n →L[ℝ] ℝ =>
+      (stackEuclidean u).comp J.toLinearMap.toContinuousLinearMap)
+    funext k
+    rcases ek : names k with o | (u | v) <;> simp only [row,ek] <;> rfl
   · intro a ha v
     have fullOnto : Function.Surjective (op a) := native_original_packet_onto_of_selected_core
       (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
@@ -803,7 +823,7 @@ theorem grouped_reader_geometry_unit_cutoff (A : FiniteJetAtlas (IM n) M) {lo hi
   choose op at₀ frameAt Aop hA hAt using fun x₀ : M => exists_registered_local_weak_frame P hP hiP x₀
   let e := fun i : T.ids => (chartAt (Eu n) (T.center i:M)).restr (win i.val.1)
   have he (i : T.ids) : e i ∈ maximalAtlas (IM n) ∞ M :=
-    (contDiffGroupoid ∞ (IM n)).restr_mem_maximalAtlas (chart_mem_maximalAtlas (I:=IM n) (T.center i:M)) (op i.val.1)
+    restr_mem_maximalAtlas (contDiffGroupoid ∞ (IM n)) (chart_mem_maximalAtlas (I:=IM n) (T.center i:M)) (op i.val.1)
   have inSource (i : T.ids) (a : NativeClosedAngleMark n M lo hi) (ha : a∈T.core i) : a.1 ∈ (e i).source := by
     have hraw := T.source i a ha
     have coord := T.contained i a ha
@@ -1041,12 +1061,14 @@ theorem grouped_graph_seeds (data : Recipe M m k) (P u : M → Eu d)
     cases i with
     | none =>
       cases j with
-      | none => simpa using valid.spare_inner x
-      | some j => simpa [initialRegisteredAxis,real_inner_comm (cols.spare x) (cols.measured j x)] using valid.measured_spare j x
+      | none => simpa [initialRegisteredAxis,cols] using valid.spare_inner x
+      | some j =>
+        rw [real_inner_comm]
+        simpa [initialRegisteredAxis,cols] using valid.measured_spare j x
     | some i =>
       cases j with
-      | none => simpa using valid.measured_spare i x
-      | some j => simpa using valid.measured_inner i j x
+      | none => simpa [initialRegisteredAxis,cols] using valid.measured_spare i x
+      | some j => simpa [initialRegisteredAxis,cols] using valid.measured_inner i j x
   have mem (x h) : initialRegisteredAxis cols h x ∈ normalSpace (I:=IM n) F x := by
     cases h with
     | none => exact valid.spare_mem x
@@ -1185,10 +1207,10 @@ end GroupedFrames
 
 section PhysicalMarkLift
 
-private theorem native_real_phase_anchor {Z ι : Type*} [TopologicalSpace Z]
-    (θ : ι → ℝ) (φ : Z → ι → ℝ) (x₀ : Z) (cts : ∀ j, ContinuousAt (fun x => φ x j) x₀)
+private theorem native_real_phase_anchor {Z «ι» : Type*} [TopologicalSpace Z]
+    (θ : «ι» → ℝ) (φ : Z → «ι» → ℝ) (x₀ : Z) (cts : ∀ j, ContinuousAt (fun x => φ x j) x₀)
     (realized : ∀ j, (θ j : Real.Angle) = (φ x₀ j : Real.Angle)) :
-    let t := fun (x : Z) (j : ι) => θ j + (φ x j - φ x₀ j)
+    let t := fun (x : Z) (j : «ι») => θ j + (φ x j - φ x₀ j)
     t x₀=θ ∧ ContinuousAt t x₀ ∧ ∀ x j, (t x j : Real.Angle) = (φ x j : Real.Angle) := by
   intro t
   refine ⟨funext (fun j => by simp [t]),?_,?_⟩
@@ -1235,12 +1257,12 @@ theorem native_physical_mark_local_lift
     exact hc.prodMk (tc.prodMk (continuous_subtype_val.continuousAt.comp x₀ hp))
   · change (extChartAt I center (point x₀), θ x₀, (pulse x₀ : ℝ)) =
       (extChartAt I center seed.1, (fun i => (seed.2.1 i : ℝ)), (seed.2.2 : ℝ))
-    rw [show θ x₀ = _ from θ₀, hpt, hp₀]
+    rw [show θ x₀ = _ from θ₀, ← hpt, ← hp₀]
   · have inside : ∀ᶠ x in 𝓝 x₀, point x ∈ (extChartAt I center).source :=
       hm ((isOpen_extChartAt_source (I := I) center).mem_nhds inChart)
     filter_upwards [inside] with x hx
     change ((extChartAt I center).symm ((extChartAt I center) (point x)),
-        (fun i => (θ x i : Real.Angle)), projIcc lo hi _ (pulse x : ℝ)) =
+        (fun i => (θ x i : Real.Angle)), projIcc lo hi (seed.2.2.property.1.trans seed.2.2.property.2) (pulse x : ℝ)) =
       (point x, physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) term
         (point x), pulse x)
     rw [(extChartAt I center).left_inv hx, projIcc_val]
