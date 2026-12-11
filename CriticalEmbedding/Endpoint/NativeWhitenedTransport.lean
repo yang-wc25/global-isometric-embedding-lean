@@ -482,7 +482,7 @@ private theorem native_real_symbol (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (ξ 
       mixedStressCovector j ξ b q := by
   have eq := congrArg (fun β : Cov => ξ (contractionKernelCovectorOperator j.toLinearMap β q))
     (primaryDerivative_coordinates b)
-  simpa only [mixedStressCovector_apply,map_sum,map_smul,Finset.sum_apply,ContinuousLinearMap.smul_apply,
+  simpa only [mixedStressCovector_apply,map_sum,map_smul,_root_.sum_apply,ContinuousLinearMap.smul_apply,
     smul_eq_mul,mul_comm] using eq.symm
 
 theorem native_complex_symbol (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (ξ : Cov) (b : Fin 2 → Cov) (q : S) :
