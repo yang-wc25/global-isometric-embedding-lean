@@ -1,4 +1,4 @@
-import CriticalEmbedding.SignedPencils.P04.RegisteredNativeJetWindow
+import CriticalEmbedding.Endpoint.OrdinaryPhaseAnchor
 
 /-! # The three actual summands of the registered reference jet
 
@@ -10,6 +10,7 @@ remaining reference-to-leading tolerance in the native sampling theorem.
 noncomputable section
 namespace CriticalEmbedding.SignedPencils.P04
 open Set Filter Topology Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Endpoint CriticalEmbedding.Installation CriticalEmbedding.Installation.TerminalShapeBudget
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Installation.DonorGramJets
@@ -84,12 +85,17 @@ theorem registeredReferenceShape_jet_discrepancy
   let g := physicalShapeJetAt packet y
   have he := registeredReferenceShape_spatial_jet_components j T w f rows slots b P first y hO hF hP
   change physicalShapeJetAt actual y = R (o+d+g) at he
-  rw [he,dist_eq_norm,← map_sub]
+  rw [he]
+  have hd : dist (R (o+d+g)) (R (O+B+G)) = ‖R (o+d+g) - R (O+B+G)‖ :=
+    dist_eq_norm _ _
+  refine hd.trans_le ?_
+  rw [← map_sub]
   have rearrange : (o+d+g)-(O+B+G) = (o-O)+(d-B)+(g-G) := by abel
   rw [rearrange]
   refine (R.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg R))
-  simp only [dist_eq_norm]
-  exact (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+  have hdist (x y : NativeHeldTensorJet n q) : ‖x - y‖ ≤ dist x y := (dist_eq_norm x y).symm.le
+  exact (norm_add_le _ _).trans (add_le_add
+    ((norm_add_le _ _).trans (add_le_add (hdist o O) (hdist d B))) (hdist g G))
 
 end CriticalEmbedding.SignedPencils.P04
 
