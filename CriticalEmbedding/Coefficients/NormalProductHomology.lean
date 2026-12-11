@@ -486,7 +486,10 @@ private def pairPresentation {A B : Degree} (P : ModelPresentation A) (Q : Model
     have hr := congrArg (fun f : B ⟶ G => f.app D z.2) right
     change H.app D (z.1,0)=K.app D (z.1,0) at hl
     change H.app D (0,z.2)=K.app D (0,z.2) at hr
-    have split : z=(z.1,0)+(0,z.2) := by ext <;> simp
+    have split : z=(z.1,0)+(0,z.2) := by
+      apply Prod.ext
+      · exact (add_zero z.1).symm
+      · exact (zero_add z.2).symm
     change H.app D z = K.app D z
     rw [split,map_add,map_add,hl,hr]
 
@@ -784,7 +787,8 @@ private theorem ordinary_global_representative (D : TopCat.{0}) (k : ℕ) (y : C
       cases j with
       | zero =>
         change (relative (NormalTube Y D)).d (c+1) c y.val+ordinaryProduct Y c pos a D 0 0=0
-        simpa only [map_zero,add_zero] using hy
+        rw [map_zero,add_zero]
+        exact hy
       | succ l =>
         apply Prod.ext
         · change (relative (NormalTube Y D)).d (c+(l+1)+1) (c+(l+1)) y.val+ordinaryProduct Y c pos a D (l+1) 0=0
@@ -808,14 +812,15 @@ private theorem ordinary_global_filling (D : TopCat.{0}) (k : ℕ) (q : Singular
   have hz : (positiveBoundary Y c pos a k).app D z=0 := by
     cases k with
     | zero =>
-      change (relative (NormalTube Y D)).d (c+1) c w+ordinaryProduct Y c pos a D 0 (-q)=0
+      change (relative (NormalTube Y D)).d (c+0+1) (c+0) w+ordinaryProduct Y c pos a D 0 (-q)=0
       rw [hw,map_neg,add_neg_cancel]
     | succ j =>
       apply Prod.ext
       · change (relative (NormalTube Y D)).d (c+(j+1)+1) (c+(j+1)) w+ordinaryProduct Y c pos a D (j+1) (-q)=0
         rw [hw,map_neg,add_neg_cancel]
       · change -((complex D).d (j+1) j (-q))=0
-        rw [map_neg,hq,neg_zero,neg_zero]
+        rw [map_neg,neg_neg]
+        exact hq
   obtain ⟨H,hH⟩ := upper_lifts Y c pos a k
   let x := H.app D z
   have h : -((complex D).d (k+1) k x.2)= -q := congrArg Prod.snd (hH D z hz)
