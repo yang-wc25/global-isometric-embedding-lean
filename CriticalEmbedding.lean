@@ -2056,6 +2056,245 @@ private theorem registered_grid_det_smul
     rfl
   rw [scale,Matrix.det_smul,Fintype.card_fin,smul_eq_mul,abs_mul,abs_of_pos (pow_pos ht n)]
 
+/-- The atlas and the covector cap alone fix both determinant fees.
+The owner, partition, scale and state may be chosen afterwards. -/
+theorem purchased_grid_det_before_partition [DecidableEq L]
+    (atlas:BufferedScalarAtlas L n M) (windows:MixedPriceGeometry atlas)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ X) (cap:ℝ) :
+    ∃ chartFee:ℝ, 1≤chartFee ∧ ∃ rowFee:ℝ, 1≤rowFee ∧
+    ∀ {site : MixedPhysicalSite Key L n M}, site.atlas = atlas → site.window = windows.window →
+    ∀ {h : ℕ} {owner : M → L} {H : L → Type*} {r : ℝ} {metric : S ≃L[ℝ] StrongDual ℝ S}
+      (Rᵣ : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+        (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
+      (Eᵣ : ReachedGaussianPartition Rᵣ),
+    ∀ {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (ph:(ℕ⊕ℕ)→M→ℝ) (wv:(ℕ⊕ℕ)→ℝ)
+      (cover:MixedPrimaryCover (site.withMaterialPhases ph wv) U) (src:Fin U.weight.count→FixedGaussianMaterial site)
+      (geometry:Fin U.weight.count→L×X×StrongDual ℝ X) (room:Fin U.weight.count→↥Eᵣ.labels),
+      Eᵣ.ChargedBufferedLayout Rᵣ cover src geometry room →
+    ∀ (w:{s:ℝ//0<s}), Eᵣ.PhysicalBumps Rᵣ w → (∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val) →
+    ∀ (δ A:ℝ), 1≤A → ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀o:L,tsupport (site.atlas.part o)⊆site.window o) →
+    ∀ (origins:L→X) (b:{s:ℝ//0<s}) (o:L) (idx:Fin n→ℤ),
+      let diameter:=(2*(n+1:ℝ))*(b:ℝ)
+      (site.scale:ℝ)*diameter≤δ → A*diameter≤4*(w:ℝ) →
+    ∀ (a:Fin U.weight.count), (∃z∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+      (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+      2*materialGridRadius n b≤site.atlas.radius →
+      let i:=room a
+      let own:=site.chart (owner i.val)
+      let obs:=site.chart o
+      let back:X→X:=(own:M→X) ∘ (obs.symm:X→M)
+      let N:=(Rᵣ i.val).normal
+      let y:=(src a).center
+      let z:=nativeGridCenter (origins o) b idx
+      let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:X→M)) (N.frame ∘ back)
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+      y∈Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) →
+    ∀ (cut t R₀ K:ℝ) (J:ℕ), cover.body a⊆Metric.closedBall y cut → 0<t →
+      PurchasedNormalRowBounds N metric J (Rᵣ i.val).packet.window t R₀ K →
+      let motion:=K*(R₀*(A*diameter+cut))
+      motion≤1 → ∀ (oldBasis:(N.row y).ker ≃ₗᵢ[ℝ] X) (gridBasis:row.ker ≃ₗᵢ[ℝ] X)
+        (ξ η:StrongDual ℝ X), ‖ξ‖≤cap → ‖η‖≤cap → ∀ Δ:ℝ,
+      rowFee*(chartFee*(2*Δ)+motion+‖ξ-η‖) ≤
+        |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis ξ).det| →
+      2*Δ ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis (η.comp (fderiv ℝ back z))).det| := by
+  let cores (i:L) := atlas.observationBody i ∪ windows.window i
+  have compact (i:L) : IsCompact (cores i) :=
+    (atlas.compact_observationBody i).union (windows.closed i).isCompact
+  have inside (i:L) : cores i ⊆ (atlas.chart i).source :=
+    union_subset (atlas.observationBody_subset_source i) (windows.inside i)
+  obtain ⟨A₀,_,jets⟩ := compact_material_native_transition_price atlas.chart atlas.smoothChart
+    cores compact inside 1
+  obtain ⟨U₀,hU,V₀,hV,transfer⟩:=purchased_grid_det_from_owner_reference (M:=M) tensor dual basis A₀ cap
+  refine ⟨U₀,hU,V₀,hV,?_⟩
+  intro site hatlas hw h owner H r metric R E₀
+  subst atlas
+  obtain ⟨win,closed,sourceWin⟩ := windows
+  change site.window = win at hw
+  subst win
+  intro U ph wv cover src geometry room layout w bumps wide δ A hA compare carried origins b o idx diameter
+    collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J body ht prices motion small
+    oldBasis gridBasis ξ η cap₁ cap₂ Δ gap
+  have resident:z∈Metric.closedBall z (materialGridRadius n b):=Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  obtain ⟨source,srcBody,_⟩:=E₀.charged_buffered_closed_ball_letter R ph wv cover src geometry room layout
+    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident
+  obtain ⟨sourceEq,bodyEq,_⟩:=layout.2 a
+  have inChart:obs.symm z∈own.source:=by simpa only [FixedGaussianMaterial.chart,sourceEq,own,i] using source
+  have finish:back z∈Metric.closedBall (R i.val).center (E₀.width i.val):=by
+    simpa only [bodyEq,FixedGaussianMaterial.chart,sourceEq,back,own,i,Function.comp_apply] using srcBody
+  let interior:=(R i.val).packet.window
+  have roomIn:Metric.closedBall (R i.val).center (E₀.width i.val)⊆interior:=fun q hq ↦
+    (R i.val).subset (((E₀.buffer i.val).2 hq).1)
+  have domain:interior⊆N.domain:=(R i.val).packet.inDomain
+  have distance:=E₀.charged_buffered_closed_ball_lattice_distance R ph wv cover src geometry room layout
+    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident cut body
+  have bounded:‖back z-y‖≤A*diameter+cut:=by
+    simpa only [FixedGaussianMaterial.chart,sourceEq,back,own,i,y,dist_eq_norm,Function.comp_apply] using distance
+  have visit:obs.symm z∈site.window (owner i.val):=by
+    have temp:= (interior_subset ((R i.val).source (subset_closure (((E₀.buffer i.val).2 finish).1)))).2
+    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+  have visible:z∈site.obs o:=physicalGrid_closedBall_observed site origins b o idx occupied seen resident
+  have target:z∈obs.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ visible
+  have nativeCut : site.center o+(site.scale:ℝ) • z ∈ tsupport (site.atlas.cutoff o) := by
+    change z ∈ tsupport (site.atlas.nativeCutoffs site.center site.scale o) at visible
+    rwa [nativeOuterCutoff_tsupport] at visible
+  have observed : obs.symm z ∈ site.atlas.observationBody o := ⟨_,nativeCut,rfl⟩
+  have commonO : obs.symm z ∈ cores o := Or.inl observed
+  have commonI : obs.symm z ∈ cores (owner i.val) := Or.inr visit
+  have forward : ‖fderiv ℝ back z‖ ≤ A₀ := by
+    simpa only [norm_iteratedFDeriv_one,pow_one] using
+      jets (owner i.val) o (site.center (owner i.val)) (site.center o) site.scale site.smallScale
+        1 le_rfl le_rfl z target ⟨commonI,commonO⟩
+  have reverse := jets o (owner i.val) (site.center o) (site.center (owner i.val)) site.scale
+    site.smallScale 1 le_rfl le_rfl (back z) (own.map_source inChart)
+    (show own.symm (back z) ∈ cores o ∩ cores (owner i.val) by
+      change own.symm (own (obs.symm z)) ∈ _
+      rw [own.left_inv inChart]
+      exact ⟨commonO,commonI⟩)
+  have inverse : ‖fderiv ℝ ((obs:M→X) ∘ (own.symm:X→M)) (back z)‖ ≤ A₀ := by
+    simpa only [norm_iteratedFDeriv_one,pow_one] using reverse
+  have maximal (l:L) : site.chart l ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart l) (site.center l) site.scale
+  have smooth:ContMDiff IM 𝓘(ℝ,Y) ∞ site.G:=
+    (show ContDiff ℝ ∞ (fun u:Y=>(site.scale:ℝ)⁻¹ • u) from contDiff_id.const_smul _).contMDiff.comp site.smooth
+  let Nd:=E₀.collarEquation R i
+  have lower:0≤R₀:=(prices.unweighted_first ht roomIn).1
+  have kNN:0≤K:=(norm_nonneg _).trans (prices.section_at (roomIn finish)).2
+  have move:K*(R₀*‖back z-y‖)≤motion:=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bounded lower) kNN
+  have read:=transfer site.G smooth obs own (maximal o)
+    (maximal (owner i.val)) h site.slope Nd (R i.val).tensor_eq metric
+    J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn (roomIn.trans domain)
+    y start z target inChart finish forward inverse (move.trans small) oldBasis gridBasis ξ η cap₁ cap₂ Δ
+  apply read
+  exact (mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) le_rfl) (zero_le_one.trans hV)).trans gap
+
+#print axioms purchased_grid_det_before_partition
+
+#print axioms purchased_grid_det_before_partition
+
+/-- Prepay the uniform coarse determinant gain while the partition and the
+material amplitude are still free. -/
+theorem registered_coarse_grid_det_before_partition [DecidableEq L]
+    (atlas : BufferedScalarAtlas L n M) (windows : MixedPriceGeometry atlas)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ X)
+    (cap : ℝ) (hcap : 0 ≤ cap) :
+    ∃ gain : ℝ, 1 ≤ gain ∧
+    ∀ {site : MixedPhysicalSite Key L n M}, site.atlas = atlas → site.window = windows.window →
+    ∀ {h : ℕ} {owner : M → L} {H : L → Type*} {r : ℝ} {metric : S ≃L[ℝ] StrongDual ℝ S}
+      (Rᵣ : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+        (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
+      (Eᵣ : ReachedGaussianPartition Rᵣ),
+    ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage),
+    ∀ {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (ph:(ℕ⊕ℕ)→M→ℝ) (wv:(ℕ⊕ℕ)→ℝ)
+      (cover:MixedPrimaryCover (site.withMaterialPhases ph wv) U) (src:Fin U.weight.count→FixedGaussianMaterial site)
+      (geometry:Fin U.weight.count→L×X×StrongDual ℝ X) (room:Fin U.weight.count→↥Eᵣ.labels),
+      Eᵣ.ChargedBufferedLayout Rᵣ cover src geometry room →
+    ∀ (w:{s:ℝ//0<s}), Eᵣ.PhysicalBumps Rᵣ w → (∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val) →
+    ∀ (δ A:ℝ), 1≤A → ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀o:L,tsupport (site.atlas.part o)⊆site.window o) →
+    ∀ (origins:L→X) (b:{s:ℝ//0<s}) (o:L) (idx:Fin n→ℤ),
+      let diameter:=(2*(n+1:ℝ))*(b:ℝ)
+      (site.scale:ℝ)*diameter≤δ → A*diameter≤4*(w:ℝ) →
+    ∀ (a:Fin U.weight.count), (∃z∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+      (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+      2*materialGridRadius n b≤site.atlas.radius →
+      let i:=room a
+      let own:=site.chart (owner i.val)
+      let obs:=site.chart o
+      let back:X→X:=(own:M→X) ∘ (obs.symm:X→M)
+      let N:=(Rᵣ i.val).normal
+      let y:=(src a).center
+      let z:=nativeGridCenter (origins o) b idx
+      let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:X→M)) (N.frame ∘ back)
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+      y∈Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) →
+    ∀ (cut t R₀ K:ℝ) (J:ℕ), cover.body a⊆Metric.closedBall y cut → 0<t →
+      PurchasedNormalRowBounds N metric J (Rᵣ i.val).packet.window t R₀ K →
+      let motion:=K*(R₀*(A*diameter+cut))
+      motion ≤ site.amplitude^par.detLoss → ∀ (oldBasis:(N.row y).ker ≃ₗᵢ[ℝ] X) (gridBasis:row.ker ≃ₗᵢ[ℝ] X)
+        {Letter : Type*} [DecidableEq Letter] (word : Letter →₀ ℤ) (waves : Letter → ℝ)
+        (frozen nearby : Letter → StrongDual ℝ X),
+      let coarse := site.amplitude^(blockExponent stage)
+      let fine := site.amplitude^(blockExponent stage+2*par.β)
+      (∑ k ∈ word.support, |(word k:ℝ)|) ≤ 4 →
+      (∀ k ∈ word.support, fine ≤ waves k) →
+      (∀ k ∈ word.support, ‖frozen k‖ ≤ cap) →
+      (∀ k ∈ word.support, ‖nearby k‖ ≤ cap) →
+      (∀ k ∈ word.support, dist (frozen k) (nearby k) ≤ site.amplitude^par.detLoss/4) →
+      gain*site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
+        (materialSignedReading word coarse waves frozen)).det| →
+      site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+        ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z))).det| := by
+  obtain ⟨chartFee,hc,rowFee,hr,transfer⟩ :=
+    purchased_grid_det_before_partition atlas windows tensor dual basis (4*cap)
+  have hr₀ := zero_le_one.trans hr
+  refine ⟨rowFee*(chartFee+2),hr.trans (le_mul_of_one_le_right hr₀ (by linarith only [hc])),?_⟩
+  intro site hatlas hw h owner H r metric Rᵣ Eᵣ
+  intro stage par U ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx diameter collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J
+    body ht prices motion move oldBasis gridBasis Letter dec word waves frozen nearby coarse fine mass
+    fastest cap₁ cap₂ variation old
+  let reserve := site.amplitude^par.detLoss
+  let ratio := site.amplitude^(2*par.β)
+  have cp : 0 < coarse := Real.rpow_pos_of_pos site.positive _
+  have fp : 0 < fine := Real.rpow_pos_of_pos site.positive _
+  have rp : 0 < ratio := Real.rpow_pos_of_pos site.positive _
+  have pos : 0 < reserve := Real.rpow_pos_of_pos site.positive _
+  have small : reserve ≤ 1 :=
+    Real.rpow_le_one site.positive.le site.small
+      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
+  have scale : fine/coarse = ratio := by
+    dsimp only [fine,coarse,ratio]
+    rw [Real.rpow_add site.positive]
+    field_simp [(Real.rpow_pos_of_pos site.positive (blockExponent stage)).ne']
+  have power : reserve = ratio^n*site.amplitude^par.η := by
+    dsimp only [reserve,ratio,PhysicalFeedbackParameters.detLoss]
+    rw [← Real.rpow_mul_natCast site.positive.le,← Real.rpow_add site.positive]
+    congr 1 <;> ring
+  let ξ := materialSignedReading word fine waves frozen
+  let η := materialSignedReading word fine waves nearby
+  have drift : ‖ξ-η‖ ≤ reserve := by
+    rw [← dist_eq_norm]
+    exact (materialSignedReading_dist word fine fp waves frozen nearby (ε:=reserve/4) (div_nonneg pos.le (by norm_num))
+      variation fastest mass).trans_eq (by change 4*(reserve/4) = reserve; ring)
+  have source : rowFee*(chartFee*(2*(reserve/2))+motion+‖ξ-η‖) ≤
+      |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis ξ).det| := by
+    have changeUnit : ξ = ratio • materialSignedReading word coarse waves frozen := by
+      rw [← scale]
+      exact materialSignedReading_change_units word cp.ne' fine waves frozen
+    calc
+      _ ≤ rowFee*(chartFee*(2*(reserve/2))+reserve+reserve) :=
+        mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) drift) hr₀
+      _ = ratio^n * (rowFee*(chartFee+2)*site.amplitude^par.η) := by rw [power]; ring
+      _ ≤ ratio^n * |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
+          (materialSignedReading word coarse waves frozen)).det| :=
+        mul_le_mul_of_nonneg_left old (pow_nonneg rp.le _)
+      _ = _ := by rw [changeUnit,registered_grid_det_smul _ _ _ _ _ _ rp]
+  have result := transfer (site:=site) hatlas hw Rᵣ Eᵣ ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx collar mesh a hit occupied seen start cut t R₀ K J body ht prices (move.trans small)
+    oldBasis gridBasis ξ η
+    (materialSignedReading_norm word fine fp waves frozen hcap cap₁ fastest mass)
+    (materialSignedReading_norm word fine fp waves nearby hcap cap₂ fastest mass) (reserve/2) source
+  have pull : η.comp (fderiv ℝ back z) =
+      ratio • ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z)) := by
+    dsimp only [η]
+    rw [materialSignedReading_change_units word cp.ne' fine waves nearby,scale]
+    all_goals rfl
+  have finalBound : reserve ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+      (η.comp (fderiv ℝ back z))).det| := by
+    exact (show reserve = 2*(reserve/2) by ring).le.trans result
+  rw [power,pull,registered_grid_det_smul _ _ _ _ _ _ rp] at finalBound
+  exact le_of_not_gt fun bad ↦ (not_lt_of_ge finalBound) (mul_lt_mul_of_pos_left bad (pow_pos rp n))
+
+#print axioms registered_coarse_grid_det_before_partition
+
 /-- Choose the gain before the cells and draws. Compare both signed sums
 at the fine wavelength, even when this particular word has no fine letter.
 The exact determinant factor then cancels on the receiving chart. -/
@@ -2104,65 +2343,9 @@ theorem ReachedGaussianPartition.registered_coarse_grid_det [DecidableEq L]
         (materialSignedReading word coarse waves frozen)).det| →
       site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
         ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z))).det| := by
-  obtain ⟨chartFee,hc,rowFee,hr,transfer⟩ :=
-    Eᵣ.charged_grid_det_from_first_center Rᵣ dual basis (4*cap)
-  have hr₀ := zero_le_one.trans hr
-  refine ⟨rowFee*(chartFee+2),hr.trans (le_mul_of_one_le_right hr₀ (by linarith only [hc])),?_⟩
-  intro stage par U ph wv cover src geometry room layout w bumps wide δ A hA compare carried
-    origins b o idx diameter collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J
-    body ht prices motion move oldBasis gridBasis Letter dec word waves frozen nearby coarse fine mass
-    fastest cap₁ cap₂ variation old
-  let reserve := site.amplitude^par.detLoss
-  let ratio := site.amplitude^(2*par.β)
-  have cp : 0 < coarse := Real.rpow_pos_of_pos site.positive _
-  have fp : 0 < fine := Real.rpow_pos_of_pos site.positive _
-  have rp : 0 < ratio := Real.rpow_pos_of_pos site.positive _
-  have pos : 0 < reserve := Real.rpow_pos_of_pos site.positive _
-  have small : reserve ≤ 1 :=
-    Real.rpow_le_one site.positive.le site.small
-      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
-  have scale : fine/coarse = ratio := by
-    dsimp only [fine,coarse,ratio]
-    rw [Real.rpow_add site.positive]
-    field_simp [(Real.rpow_pos_of_pos site.positive (blockExponent stage)).ne']
-  have power : reserve = ratio^n*site.amplitude^par.η := by
-    dsimp only [reserve,ratio,PhysicalFeedbackParameters.detLoss]
-    rw [← Real.rpow_mul_natCast site.positive.le,← Real.rpow_add site.positive]
-    congr 1 <;> ring
-  let ξ := materialSignedReading word fine waves frozen
-  let η := materialSignedReading word fine waves nearby
-  have drift : ‖ξ-η‖ ≤ reserve := by
-    rw [← dist_eq_norm]
-    exact (materialSignedReading_dist word fine fp waves frozen nearby (ε:=reserve/4) (div_nonneg pos.le (by norm_num))
-      variation fastest mass).trans_eq (by change 4*(reserve/4) = reserve; ring)
-  have source : rowFee*(chartFee*(2*(reserve/2))+motion+‖ξ-η‖) ≤
-      |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis ξ).det| := by
-    have changeUnit : ξ = ratio • materialSignedReading word coarse waves frozen := by
-      rw [← scale]
-      exact materialSignedReading_change_units word cp.ne' fine waves frozen
-    calc
-      _ ≤ rowFee*(chartFee*(2*(reserve/2))+reserve+reserve) :=
-        mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) drift) hr₀
-      _ = ratio^n * (rowFee*(chartFee+2)*site.amplitude^par.η) := by rw [power]; ring
-      _ ≤ ratio^n * |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
-          (materialSignedReading word coarse waves frozen)).det| :=
-        mul_le_mul_of_nonneg_left old (pow_nonneg rp.le _)
-      _ = _ := by rw [changeUnit,registered_grid_det_smul _ _ _ _ _ _ rp]
-  have result := transfer ph wv cover src geometry room layout w bumps wide δ A hA compare carried
-    origins b o idx collar mesh a hit occupied seen start cut t R₀ K J body ht prices (move.trans small)
-    oldBasis gridBasis ξ η
-    (materialSignedReading_norm word fine fp waves frozen hcap cap₁ fastest mass)
-    (materialSignedReading_norm word fine fp waves nearby hcap cap₂ fastest mass) (reserve/2) source
-  have pull : η.comp (fderiv ℝ back z) =
-      ratio • ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z)) := by
-    dsimp only [η]
-    rw [materialSignedReading_change_units word cp.ne' fine waves nearby,scale]
-    all_goals rfl
-  have finalBound : reserve ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
-      (η.comp (fderiv ℝ back z))).det| := by
-    exact (show reserve = 2*(reserve/2) by ring).le.trans result
-  rw [power,pull,registered_grid_det_smul _ _ _ _ _ _ rp] at finalBound
-  exact le_of_not_gt fun bad ↦ (not_lt_of_ge finalBound) (mul_lt_mul_of_pos_left bad (pow_pos rp n))
+  obtain ⟨gain,hg,paid⟩ := registered_coarse_grid_det_before_partition site.atlas
+    ⟨site.window,site.closed,site.inside⟩ tensor dual basis cap hcap
+  exact ⟨gain,hg,paid (site:=site) rfl rfl Rᵣ Eᵣ⟩
 
 #print axioms ReachedGaussianPartition.registered_coarse_grid_det
 
@@ -2238,6 +2421,112 @@ theorem registered_cell_pencil_from_donor (hn : fixedDimensionThreshold ≤ n)
 
 #print axioms registered_cell_pencil_from_donor
 
+/-- The drift and determinant rates are chosen together on the original
+atlas. They work for every subsequent installation using those windows. -/
+theorem registered_measured_grid_det_before_partition [DecidableEq L]
+    (atlas : BufferedScalarAtlas L n M) (windows : MixedPriceGeometry atlas)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ X)
+    (cap : ℝ) (hcap : 0 ≤ cap) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∃ gain : ℝ, 1 ≤ gain ∧
+    ∀ {site : MixedPhysicalSite Key L n M}, site.atlas = atlas → site.window = windows.window →
+    ∀ {h : ℕ} {owner : M → L} {H : L → Type*} {r : ℝ} {metric : S ≃L[ℝ] StrongDual ℝ S}
+      (Rᵣ : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+        (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
+      (Eᵣ : ReachedGaussianPartition Rᵣ),
+    ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage),
+    ∀ {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (ph:(ℕ⊕ℕ)→M→ℝ) (wv:(ℕ⊕ℕ)→ℝ)
+      (cover:MixedPrimaryCover (site.withMaterialPhases ph wv) U) (src:Fin U.weight.count→FixedGaussianMaterial site)
+      (geometry:Fin U.weight.count→L×X×StrongDual ℝ X) (room:Fin U.weight.count→↥Eᵣ.labels),
+      Eᵣ.ChargedBufferedLayout Rᵣ cover src geometry room →
+    ∀ (w:{s:ℝ//0<s}), Eᵣ.PhysicalBumps Rᵣ w → (∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val) →
+    ∀ (δ A:ℝ), 1≤A → ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀o:L,tsupport (site.atlas.part o)⊆site.window o) →
+    ∀ (origins:L→X) (b:{s:ℝ//0<s}) (o:L) (idx:Fin n→ℤ),
+      let diameter:=(2*(n+1:ℝ))*(b:ℝ)
+      (site.scale:ℝ)*diameter≤δ → A*diameter≤4*(w:ℝ) →
+    ∀ (a:Fin U.weight.count), (∃z∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+      (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+      2*materialGridRadius n b≤site.atlas.radius →
+      let i:=room a
+      let own:=site.chart (owner i.val)
+      let obs:=site.chart o
+      let back:X→X:=(own:M→X) ∘ (obs.symm:X→M)
+      let N:=(Rᵣ i.val).normal
+      let y:=(src a).center
+      let z:=nativeGridCenter (origins o) b idx
+      let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:X→M)) (N.frame ∘ back)
+        (fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+      y∈Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) →
+    ∀ (cut t R₀ K:ℝ) (J:ℕ), cover.body a⊆Metric.closedBall y cut → 0<t →
+      PurchasedNormalRowBounds N metric J (Rᵣ i.val).packet.window t R₀ K →
+      let motion:=K*(R₀*(A*diameter+cut))
+      motion ≤ site.amplitude^par.detLoss → ∀ (oldBasis:(N.row y).ker ≃ₗᵢ[ℝ] X) (gridBasis:row.ker ≃ₗᵢ[ℝ] X)
+        {Letter : Type*} [DecidableEq Letter] (word : Letter →₀ ℤ) (waves : Letter → ℝ)
+        (frozen actual : Letter → StrongDual ℝ X),
+      let coarse := site.amplitude^(blockExponent stage)
+      let fine := site.amplitude^(blockExponent stage+2*par.β)
+      (∑ k ∈ word.support, |(word k:ℝ)|) ≤ 4 →
+      (∀ k ∈ word.support, fine ≤ waves k) →
+      (∀ k ∈ word.support, ‖frozen k‖ ≤ cap) →
+      (∀ k ∈ word.support, ‖actual k - (frozen k).comp (fderiv ℝ back z)‖ ≤
+        (site.amplitude^par.detLoss/4)/B) →
+      gain*site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis
+        (materialSignedReading word coarse waves frozen)).det| →
+      ∀ {T : Type*} [AddCommGroup T] [Module ℝ T]
+        {H₀ : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)}
+        {Q₀ : PencilStressCoordinates n →ₗ[ℝ] T}
+        (rows : InstalledPencilRows tensor row dual H₀ Q₀) (fee : ℝ), 1 ≤ fee →
+      site.amplitude^par.η ≤ fee * |(materialCenterCoefficientMatrix tensor dual basis row gridBasis rows
+        (materialSignedReading word coarse waves actual)).det| := by
+  obtain ⟨B,one,read⟩ := registered_observed_word_at_owner atlas windows
+  obtain ⟨gain,hgain,send⟩ := registered_coarse_grid_det_before_partition atlas windows tensor dual basis
+    (cap+1) (add_nonneg hcap zero_le_one)
+  refine ⟨B,one,gain,hgain,?_⟩
+  intro site hatlas hw h owner H r metric Rᵣ Eᵣ
+  subst atlas
+  obtain ⟨win,closed,sourceWin⟩ := windows
+  change site.window = win at hw
+  subst win
+  intro stage par U ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx diameter collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J
+    body ht prices motion move oldBasis gridBasis Letter dec word waves frozen actual coarse fine mass
+    fastest bounded error old T instAdd instModule H₀ Q₀ rows fee hfee
+  have resident : z ∈ Metric.closedBall z (materialGridRadius n b) :=
+    Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  obtain ⟨source,srcBody,_⟩ := Eᵣ.charged_buffered_closed_ball_letter Rᵣ ph wv cover src geometry room layout
+    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident
+  obtain ⟨sourceEq,bodyEq,_⟩ := layout.2 a
+  have inChart : obs.symm z ∈ own.source := by
+    simpa only [FixedGaussianMaterial.chart,sourceEq,own,i] using source
+  have finish : back z ∈ Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) := by
+    simpa only [bodyEq,FixedGaussianMaterial.chart,sourceEq,back,own,i,Function.comp_apply] using srcBody
+  have visit : obs.symm z ∈ site.window (owner i.val) := by
+    have temp := (interior_subset ((Rᵣ i.val).source (subset_closure (((Eᵣ.buffer i.val).2 finish).1)))).2
+    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+  have visible : z ∈ site.obs o :=
+    physicalGrid_closedBall_observed site origins b o idx occupied seen resident
+  have small : site.amplitude^par.detLoss ≤ 1 :=
+    Real.rpow_le_one site.positive.le site.small
+      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
+  obtain ⟨nearby,budget,drift,same⟩ :=
+    read site.center site.scale site.smallScale o (owner i.val) z visible visit word waves frozen actual
+      (site.amplitude^par.detLoss/4) cap (by linarith only [small]) bounded error
+  have paid := send (site:=site) rfl rfl Rᵣ Eᵣ par ph wv cover src geometry room layout w bumps wide δ A hA compare carried
+    origins b o idx collar mesh a hit occupied seen start cut t R₀ K J body ht prices move
+    oldBasis gridBasis word waves frozen nearby mass fastest
+    (fun k hk ↦ (bounded k hk).trans (le_add_of_nonneg_right zero_le_one)) budget drift old
+  have measured : site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+      ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z))).det| := paid
+  have tested : (materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z) =
+      materialSignedReading word coarse waves actual := same coarse
+  rw [tested,materialGridCenterMatrix_eq_measured tensor dual basis row gridBasis rows] at measured
+  exact measured.trans (le_mul_of_one_le_left (abs_nonneg _) hfee)
+
+#print axioms registered_measured_grid_det_before_partition
+
 /-- The two purchases use the same first room. Its buffered layout puts
 the grid center inside the chart, so the comparison is with the measured
 receiver matrix itself, for any installed coordinates and stress rows. -/
@@ -2290,45 +2579,9 @@ theorem ReachedGaussianPartition.registered_measured_grid_det [DecidableEq L]
         (rows : InstalledPencilRows tensor row dual H₀ Q₀) (fee : ℝ), 1 ≤ fee →
       site.amplitude^par.η ≤ fee * |(materialCenterCoefficientMatrix tensor dual basis row gridBasis rows
         (materialSignedReading word coarse waves actual)).det| := by
-  obtain ⟨B,one,read⟩ := registered_observed_word_at_owner site.atlas
-    ⟨site.window,site.closed,site.inside⟩
-  obtain ⟨gain,hgain,transfer⟩ := Eᵣ.registered_coarse_grid_det Rᵣ dual basis (cap+1)
-    (add_nonneg hcap zero_le_one)
-  refine ⟨B,one,gain,hgain,?_⟩
-  intro stage par U ph wv cover src geometry room layout w bumps wide δ A hA compare carried
-    origins b o idx diameter collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J
-    body ht prices motion move oldBasis gridBasis Letter dec word waves frozen actual coarse fine mass
-    fastest bounded error old T instAdd instModule H₀ Q₀ rows fee hfee
-  have resident : z ∈ Metric.closedBall z (materialGridRadius n b) :=
-    Metric.mem_closedBall_self (materialGridRadius_pos n b).le
-  obtain ⟨source,srcBody,_⟩ := Eᵣ.charged_buffered_closed_ball_letter Rᵣ ph wv cover src geometry room layout
-    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident
-  obtain ⟨sourceEq,bodyEq,_⟩ := layout.2 a
-  have inChart : obs.symm z ∈ own.source := by
-    simpa only [FixedGaussianMaterial.chart,sourceEq,own,i] using source
-  have finish : back z ∈ Metric.closedBall (Rᵣ i.val).center (Eᵣ.width i.val) := by
-    simpa only [bodyEq,FixedGaussianMaterial.chart,sourceEq,back,own,i,Function.comp_apply] using srcBody
-  have visit : obs.symm z ∈ site.window (owner i.val) := by
-    have temp := (interior_subset ((Rᵣ i.val).source (subset_closure (((Eᵣ.buffer i.val).2 finish).1)))).2
-    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
-  have visible : z ∈ site.obs o :=
-    physicalGrid_closedBall_observed site origins b o idx occupied seen resident
-  have small : site.amplitude^par.detLoss ≤ 1 :=
-    Real.rpow_le_one site.positive.le site.small
-      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
-  obtain ⟨nearby,budget,drift,same⟩ :=
-    read site.center site.scale site.smallScale o (owner i.val) z visible visit word waves frozen actual
-      (site.amplitude^par.detLoss/4) cap (by linarith only [small]) bounded error
-  have paid := transfer par ph wv cover src geometry room layout w bumps wide δ A hA compare carried
-    origins b o idx collar mesh a hit occupied seen start cut t R₀ K J body ht prices move
-    oldBasis gridBasis word waves frozen nearby mass fastest
-    (fun k hk ↦ (bounded k hk).trans (le_add_of_nonneg_right zero_le_one)) budget drift old
-  have measured : site.amplitude^par.η ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
-      ((materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z))).det| := paid
-  have tested : (materialSignedReading word coarse waves nearby).comp (fderiv ℝ back z) =
-      materialSignedReading word coarse waves actual := same coarse
-  rw [tested,materialGridCenterMatrix_eq_measured tensor dual basis row gridBasis rows] at measured
-  exact measured.trans (le_mul_of_one_le_left (abs_nonneg _) hfee)
+  obtain ⟨B,one,gain,hg,paid⟩ := registered_measured_grid_det_before_partition site.atlas
+    ⟨site.window,site.closed,site.inside⟩ tensor dual basis cap hcap
+  exact ⟨B,one,gain,hg,paid (site:=site) rfl rfl Rᵣ Eᵣ⟩
 
 #print axioms ReachedGaussianPartition.registered_measured_grid_det
 
@@ -2669,13 +2922,37 @@ variable {pos : 0<n} {inv : NativeInventory IM M n pos} {Nmin : Fin 2 → ℕ}
   {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ X} {chart : L → M} {r δ₁ : ℝ}
   {δpos : 0 < δ₁} {δsmall : δ₁ ≤ r}
 
-local notation "momentCore" idx =>
+local notation "momentCore" idx:arg =>
   nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)
     B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
-local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
-local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
-local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
-  weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
+local notation "ordinaryLaw" idx:arg => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
+local notation "ordinaryBody" idx:arg => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
+local notation "packetAt" idx:arg => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
+  weight (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
+
+/-- The first derivative table is already defined on the chart target.
+Read its shape component on the original compact core of unit stresses. -/
+theorem original_material_packet_continuous
+    (charts : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hds : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin (inv.beforePulse+1)→ℝ) ∞
+      (terminalSolvedScalars inv raw z m ρ θ ds ε)) :
+    ∀ i : L, ContinuousOn (packetAt i) (momentCore i) := by
+  intro i
+  have inside := originalCutoffBody_source atlas chart i
+    (by simpa only [←charts i] using atlas.supportCutoff i)
+  have hit := nominalUnitChartCore_in_target basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart i) j₀ g inside
+  have dif := nominalPacket_smooth basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2)
+    (chart i) j₀ fields.1 hf hd hsf hds solved
+  exact dif.1.continuousOn.comp continuous_fst.continuousOn
+    (fun w hw ↦ ⟨hit w hw, Set.mem_univ _⟩)
+
+#print axioms original_material_packet_continuous
 
 variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
   (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
@@ -3655,7 +3932,7 @@ theorem OriginalTerminalTemplates.HalfRadiusQuotes.installed
   obtain ⟨Λ,hΛ,entry,hEntry,entryOne,bufferAt,fieldAt⟩:=quote.initial_entries (rooms:=rooms)
     (chosen.block 0).grade L α early guard 32 αpos hEarly.le hg.le tolPos (by norm_num)
   have density:=physicalSharedDensityEntry_spec par 32 atlas.radius sheetFees J (by norm_num) atlas.radius_pos
-  obtain ⟨mc,mcPos,mcRoom,mcDensity,metric,respond⟩:=purchase entry pdeEntry entryPos (lt_min density.1 ceilingPos)
+  obtain ⟨mc,mcPos,mcRoom,mcDensity,metric,respond⟩:=purchase entry pdeEntry hEntry (lt_min density.1 ceilingPos)
   refine ⟨Λ,hΛ,entry,hEntry,entryOne,bufferAt,fieldAt,mc,mcPos,mcRoom,mcDensity,metric,?_⟩
   intro request req initial hp G h₀
   obtain ⟨⟨firstPos,requested,geometryPaid,sourcePaid,budgets⟩,minimum,hmin,historyAt⟩:=respond request req
@@ -3786,7 +4063,7 @@ theorem PreferredMeasuredGaussianProgram.installed_half_radius_budgets
       MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
       OriginalSignedComplexCharts basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
       ∃ R : ℝ, ∃ hR : 0<R,
-      ∃ outerBook : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=live)
+      ∃ outerBook : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
         (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k=> (volume:Measure (NativeMarkSource 96 k)))
           (fun _ _ k=>nativeSamplingUnitBall k) R,
       ∃ tol>0, tol≤R/2 ∧ outerBook.HalfRadiusInstallation
