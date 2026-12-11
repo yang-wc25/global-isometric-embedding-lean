@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.OriginalRectangleThom
 import CriticalEmbedding.Coefficients.NormalThomCoverCone
+import CriticalEmbedding.Coefficients.NormalHomologyCostalk
 
 /-! A normal rectangle with its actual two lifted sheets. Identifying
 the sheets and the tangential coordinate identifies the homology map
@@ -7,6 +8,8 @@ with the normal product on a contractible product chart. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.SplitRoomHomology
 
@@ -38,13 +41,14 @@ def zeroBase : {p : (neighborhood H i).val // p.val∉G} ≃ₜ Base (F := F) (a
     exact nz (congrArg (fun v : Base (F := F) (a := a) i.s × NormalDisk.Disk Y i.r => v.2.val)
       (e.apply_symm_apply (t,z)))
   refine ⟨⟨fun p => (e p.val).1,fun t => ⟨s t,loss t⟩,?_,?_⟩,
-    continuous_fst.comp (e.continuous.comp continuous_subtype_val),cs.subtype_mk _⟩
+    continuous_fst.comp (e.continuous.comp continuous_subtype_val),cs.subtype_mk loss⟩
   · intro p
     apply Subtype.ext
     apply e.injective
     change e (e.symm ((e p.val).1,z))=e p.val
     rw [e.apply_symm_apply]
-    apply Prod.ext rfl
+    apply Prod.ext
+    · rfl
     apply Subtype.ext
     have normalZero : (H.chart p.val.val).2=0 := by
       by_contra nz
@@ -57,17 +61,21 @@ end CoordinateBases
 
 section Restriction
 variable {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace B]
-  (e : X ≃ₜ Y) (p : X → B) (q : Y → B) (over : ∀ x,q (e x)=p x) (V : Set B)
+  (e : X ≃ₜ Y) (p : X → B) (q : Y → B) («over» : ∀ x,q (e x)=p x) (V : Set B)
 
 def restrictedCover : {x : X // p x∈V} ≃ₜ {y : Y // q y∈V} where
-  toFun x := ⟨e x.val,(over x.val).symm ▸ x.property⟩
+  toFun x := ⟨e x.val,(«over» x.val).symm ▸ x.property⟩
   invFun y := ⟨e.symm y.val,by
-    rw [← over (e.symm y.val),e.apply_symm_apply]
+    rw [← «over» (e.symm y.val),e.apply_symm_apply]
     exact y.property⟩
   left_inv x := Subtype.ext (e.symm_apply_apply x.val)
   right_inv y := Subtype.ext (e.apply_symm_apply y.val)
-  continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact e.continuous.comp continuous_subtype_val
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact e.symm.continuous.comp continuous_subtype_val
 
 end Restriction
 
@@ -76,6 +84,11 @@ variable {X Y : TopCat.{0}} {τ : X ⟶ X} {υ : Y ⟶ Y} (e : X ≃ₜ Y)
   (eq : ∀ x,e (τ x)=υ (e x))
 local notation "f" => TopCat.ofHom (⟨e,e.continuous⟩ : C(X,Y))
 local notation "g" => TopCat.ofHom (⟨e.symm,e.symm.continuous⟩ : C(Y,X))
+
+private theorem signed_id {T : TopCat.{0}} (σ : T ⟶ T) (j : T ⟶ T)
+    (hj : σ ≫ j = j ≫ σ) (same : j=𝟙 T) : SignedChainComplex.mapComplex σ σ j hj = 𝟙 _ := by
+  subst j
+  exact SignedChainComplex.mapComplex_id σ hj
 
 def signedHomeo : SignedChainComplex.complex τ ≅ SignedChainComplex.complex υ := by
   have hf : τ ≫ f=f ≫ υ := TopCat.ext eq
@@ -87,9 +100,11 @@ def signedHomeo : SignedChainComplex.complex τ ≅ SignedChainComplex.complex �
   have gf : g ≫ f=𝟙 Y := TopCat.ext e.apply_symm_apply
   refine ⟨SignedChainComplex.mapComplex τ υ f hf,SignedChainComplex.mapComplex υ τ g hg,?_,?_⟩
   · have comp : τ ≫ (f ≫ g)=(f ≫ g) ≫ τ := by rw [fg]; simp
-    rw [← SignedChainComplex.mapComplex_comp τ υ τ f g hf hg comp,fg,SignedChainComplex.mapComplex_id]
+    exact (SignedChainComplex.mapComplex_comp τ υ τ f g hf hg comp).symm.trans
+      (signed_id τ _ comp fg)
   · have comp : υ ≫ (g ≫ f)=(g ≫ f) ≫ υ := by rw [gf]; simp
-    rw [← SignedChainComplex.mapComplex_comp υ τ υ g f hg hf comp,gf,SignedChainComplex.mapComplex_id]
+    exact (SignedChainComplex.mapComplex_comp υ τ υ g f hg hf comp).symm.trans
+      (signed_id υ _ comp gf)
 
 theorem pull_isIso {c : ℕ} {P : TopPair.{0}} (A : Operator υ c P) (k : ℕ) (iso : IsIso (induced A k)) :
     IsIso (induced (pull f (TopCat.ext eq) A) k) := by
@@ -153,7 +168,7 @@ theorem split_rectangle_isIso (e : X ≃ₜ B₀ × Sheet) (reads : ∀ x,e x=(p
       _ = (p x,flip (χ x)) := Prod.ext (same x) (opposite x)
       _ = (κbase (κ (φ x)),κsign (κ (φ x))) :=
         Prod.ext ((deckBase _).trans (baseRead x)).symm
-          ((deckSign _).trans (congrArg flip (sheetRead x))).symm
+          ((deckSign _).trans (congrArg IntegralOrientationCover.flip (sheetRead x))).symm
       _ = E (κ (φ x)) := (val _).symm
   let dim : Module.finrank ℝ Y=c := by simpa using Module.finrank_eq_card_basis b
   let unit : (integral c).obj (normalPair Y) := (SignedNormalCharts.normalRead Y pos b).symm 1
@@ -168,7 +183,7 @@ theorem split_rectangle_isIso (e : X ≃ₜ B₀ × Sheet) (reads : ∀ x,e x=(p
   have sq : τ ≫ τ=𝟙 X := TopCat.ext fun x => e.injective (calc
     e (τ (τ x)) = (p (τ (τ x)),χ (τ (τ x))) := reads _
     _ = (p x,χ x) := Prod.ext ((same (τ x)).trans (same x))
-      ((opposite (τ x)).trans ((congrArg flip (opposite x)).trans (flip_flip _)))
+      ((opposite (τ x)).trans ((congrArg IntegralOrientationCover.flip (opposite x)).trans (flip_flip _)))
     _ = e x := (reads x).symm)
   have free (x : X) : τ x≠x := fun h => flip_ne (χ x) ((opposite x).symm.trans (congrArg χ h))
   let cmp : Comparison A L := by
