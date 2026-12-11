@@ -107,7 +107,10 @@ theorem registeredReferenceShape_column_jet_error (j : S ≃ₗ[ℝ] SymmetricSq
     apply (pi_norm_le_iff_of_nonneg (mul_nonneg hε (norm_nonneg u))).mpr
     intro h
     exact ((«D» h-G h).le_opNorm u).trans (mul_le_mul_of_nonneg_right (firstOrder h) (norm_nonneg u))
-  rw [dist_eq_norm]
+  let actual := physicalShapeJetAt (fun z => T.comp (registeredReferenceShape j w f rows slots b P first z)) y
+  let approx := (L a,L.comp (ContinuousLinearMap.pi G))
+  have hd : dist actual approx = ‖actual - approx‖ := dist_eq_norm actual approx
+  refine hd.trans_le ?_
   change max ‖T.comp (registeredReferenceShape j w f rows slots b P first y)-L a‖
     ‖fderiv ℝ (fun z => T.comp (registeredReferenceShape j w f rows slots b P first z)) y -
       L.comp (ContinuousLinearMap.pi G)‖ ≤ ‖L‖*ε
