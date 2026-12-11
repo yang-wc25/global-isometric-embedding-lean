@@ -2931,6 +2931,60 @@ theorem ReachedGaussianPartition.center_grid_packet [DecidableEq L]
     addr unique src (fun _ ↦ ownerEq _ _ _) (fun _ ↦ centerEq _ _ _) (fun _ ↦ widthEq _ _ _)
     (fun _ ↦ cut _ _ _) mag (fun a ↦ (fields a).2.2.1) (fun a ↦ (fields a).2.2.2) ph wv
 
+/-- A menu with the same physical plan can be sampled on the old
+admission cap. The global family, the placed positions and the address
+in the original angular law use the very same center. -/
+theorem ReachedGaussianPartition.center_grid_sources
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    (order : ℕ) (step : {s : ℝ // 0 < s})
+    (B : ∀ i : ↥Eᵣ.labels, SpatialGaussianFamily (site:=site) (i:=owner i.val)
+      (Eᵣ.cover Rᵣ i) (Fin (Rᵣ i.val).packet.count))
+    (cap : ∀ i a, ((B i).plan a).tube.cap = ((Eᵣ.gaussian Rᵣ order i).plan a).tube.cap)
+    (centers : ∀ i a, (B i).centers a = closure (Eᵣ.equation Rᵣ i).domain)
+    (cut : ∀ i a, ((B i).menu a).cutoff = (Rᵣ i.val).ground.cut)
+    (admitted : ∀ i a, Eᵣ.admitsBand Rᵣ order par x site.amplitude i a) :
+    let d : {s : ℝ // 0 < s} := ⟨Real.sqrt (site.amplitude^x),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let Q := fun i ↦ powerGaussianFamily (B i) (2*par.β/x) (physical_band_radius par band).1
+      (physical_band_radius par band).2.1
+    let ctr := fun (i : ↥Eᵣ.labels) (b : Eᵣ.chargedGridIndex Rᵣ i step) ↦
+      physicalLatticeSite (step:ℝ) b.2.val
+    ∃ src : ∀ i : ↥Eᵣ.labels, Eᵣ.chargedGridIndex Rᵣ i step →
+        (Rᵣ i.val).packet.commonBody → FixedGaussianMaterial site,
+      (∀ i b θ, (src i b θ).source = owner i.val) ∧
+      (∀ i b θ, (src i b θ).center = ctr i b) ∧
+      (∀ i b θ, (src i b θ).width = d) ∧
+      (∀ i b θ, ∃ χ : X → ℝ, tsupport χ ⊆ Metric.closedBall 0 2 ∧
+        (src i b θ).cutoff = fun y : X ↦ χ (site.amplitude^par.β • y)) ∧
+      (∀ i (b : Eᵣ.chargedGridIndex Rᵣ i step), ((Q i).plan b.1).family d (ctr i b) = FixedGaussianMaterial.family (src i b)) ∧
+      (∀ i b θ, (src i b θ).frequency = (((B i).menu b.1).mark θ ((d:ℝ),ctr i b)).frequency) := by
+  intro d Q ctr
+  have good (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count) :
+      (d:ℝ) ∈ Ioc (0:ℝ) ((Q i).plan a).cap := by
+    refine ⟨d.2,?_⟩
+    change (d:ℝ) ≤ powerPlanCap ((B i).plan a).tube.cap (2*par.β/x)
+    rw [cap]
+    exact ((Eᵣ.admitsBand_iff Rᵣ order par band site.positive i a).mp (admitted i a)).2
+  have placed (i : ↥Eᵣ.labels) (b : Eᵣ.chargedGridIndex Rᵣ i step) :
+      ctr i b ∈ ((Q i).plan b.1).tube.centerWindow := by
+    apply ((Q i).plan b.1).tube.centers
+    change ctr i b ∈ (B i).centers b.1
+    rw [centers]
+    apply subset_closure
+    apply ((Eᵣ.buffer i.val).2.trans inter_subset_left)
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp b.2.property
+  let src := fun (i : ↥Eᵣ.labels) (b : Eᵣ.chargedGridIndex Rᵣ i step) ↦
+    ((Q i).plan b.1).selected (d:ℝ) (good i b.1) (ctr i b) (placed i b)
+  refine ⟨src,fun _ _ _ ↦ rfl,fun _ _ _ ↦ rfl,fun _ _ _ ↦ rfl,?_,?_,fun _ _ _ ↦ rfl⟩
+  · intro i b θ
+    refine ⟨(Rᵣ i.val).ground.cut,(Rᵣ i.val).ground.cutSupport,?_⟩
+    change (fun y : X ↦ ((B i).menu b.1).cutoff ((Q i).radius b.1 d • y)) = _
+    have rad : (Q i).radius b.1 d = site.amplitude^par.β :=
+      ((physical_band_radius par band).2.2 _ site.positive).1
+    rw [rad,cut]
+  · exact fun i b ↦ ((Q i).plan b.1).family_at (d:ℝ) (good i b.1) (ctr i b) (placed i b)
+
 end CenterTube
 
 /-- The two positive Gaussian moment tables serve every occupied solving cell.
