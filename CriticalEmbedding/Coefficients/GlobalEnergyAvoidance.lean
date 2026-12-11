@@ -29,8 +29,12 @@ private theorem imagesWithExtraVariables {X E Y : Type*} [NormedAddCommGroup X] 
   · rintro _ ⟨e,rfl⟩
     obtain ⟨pay,o,sm,_⟩ := charts e.val e.property
     refine ⟨size _ pay,(o.prod isOpen_univ).preimage (coord e).continuous,?_,subset_univ _⟩
-    exact smooth.comp_contDiffOn ((sm.comp (contDiff_fst.comp (coord e).contDiff).contDiffOn (fun _ h => h.1)).prodMk
-      (contDiff_snd.comp (coord e).contDiff).contDiffOn)
+    have fstSmooth : ContDiff ℝ ∞ (fun v : Fin (k e) → ℝ => (coord e v).1) :=
+      contDiff_fst.comp (coord e).contDiff
+    have sndSmooth : ContDiff ℝ ∞ (fun v : Fin (k e) → ℝ => (coord e v).2) :=
+      contDiff_snd.comp (coord e).contDiff
+    have lands : MapsTo (fun v => (coord e v).1) (W e) e.val.2.1 := fun _ hv => hv.1
+    exact smooth.comp_contDiffOn ((sm.comp fstSmooth.contDiffOn lands).prodMk sndSmooth.contDiffOn)
   · rintro _ ⟨⟨x,t⟩,⟨hx,_⟩,rfl⟩
     obtain ⟨e,he,u,hu,eq⟩ := mem_iUnion₂.mp (hits hx)
     let i : A := ⟨e,he⟩
@@ -50,7 +54,11 @@ def liveRadialParameters : Set ((I → V)×P) := {q | ∀ i,q.1 i≠0}
 theorem isOpen_liveRadialParameters : IsOpen (liveRadialParameters (I := I) (V := V) (P := P)) := by
   change IsOpen {q : (I → V)×P | ∀ i,q.1 i≠0}
   simp only [setOf_forall]
-  exact isOpen_iInter_of_finite fun i => isOpen_ne_fun ((continuous_apply i).comp continuous_fst) continuous_const
+  apply isOpen_iInter_of_finite
+  intro i
+  have eval : Continuous (fun u : I → V => u i) := continuous_apply i
+  have coord : Continuous (fun q : (I → V) × P => q.1 i) := eval.comp continuous_fst
+  exact isOpen_ne_fun coord (continuous_const : Continuous (fun _ : (I → V) × P => (0 : V)))
 
 variable (R : I → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := V) R
@@ -64,7 +72,8 @@ def radialProjection (q : Live) : Sphere×P :=
 
 theorem radialProjection_continuous : Continuous (radialProjection (V := V) (P := P) R hR) := by
   refine Continuous.prodMk (Continuous.subtype_mk (continuous_pi fun i => ?_) _) (continuous_snd.comp continuous_subtype_val)
-  have c : Continuous (fun q : Live => q.val.1 i) := (continuous_apply i).comp (continuous_fst.comp continuous_subtype_val)
+  have eval : Continuous (fun u : I → V => u i) := continuous_apply i
+  have c : Continuous (fun q : Live => q.val.1 i) := eval.comp (continuous_fst.comp continuous_subtype_val)
   have factor : Continuous (fun q : Live => R i/‖q.val.1 i‖) :=
     continuous_const.div c.norm (fun q => norm_ne_zero_iff.mpr (q.property i))
   exact factor.smul c
@@ -234,8 +243,9 @@ theorem isClosed_of_energy_chart_closed (S : Set (Sphere×P))
   have coord : pull (a,p)∈{v : EnergyTangentProduct a.val×P | (e v.1,v.2)∈S}ᶜ := by
     change (e (e.symm a),p)∉S
     rwa [e.right_inv inT]
-  have near := cont ((closed a).isOpen_compl.mem_nhds coord)
-  have dom : ∀ᶠ q : Sphere×P in 𝓝 (a,p),q.1∈e.target := continuous_fst.continuousAt (e.open_target.mem_nhds inT)
+  have near : ∀ᶠ q : Sphere×P in 𝓝 (a,p), (e (pull q).1, (pull q).2) ∉ S :=
+    cont ((closed a).isOpen_compl.mem_nhds coord)
+  have dom : ∀ᶠ q : Sphere×P in 𝓝 (a,p),q.1∈e.target := fstAt (e.open_target.mem_nhds inT)
   filter_upwards [near,dom] with q hq hd
   change (e (e.symm q.1),q.2)∉S at hq
   rwa [e.right_inv hd] at hq
