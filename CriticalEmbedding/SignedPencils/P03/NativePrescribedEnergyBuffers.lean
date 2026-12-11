@@ -214,9 +214,9 @@ theorem native_radius_isOpen_lifted (hw : ∀ i, Continuous (fun y : Slab => w y
     change (Nrm c).orthogonalProjectionOnto _ = u
     rw [hQ]
     exact (Nrm c).orthogonalProjectionOnto_mem_subspace_eq_self u)
-  have near := hF (isOpen_surjective_finite_target.mem_nhds onto)
+  have surjectiveNearby := hF (isOpen_surjective_finite_target.mem_nhds onto)
   have chart := cx.continuousAt.preimage_mem_nhds ((isOpen_extChartAt_source (I := Iₘ) c).mem_nhds hx)
-  filter_upwards [near,cloc.preimage_mem_nhds (hU.mem_nhds htU),chart] with q hq hqu hxq
+  filter_upwards [surjectiveNearby,cloc.preimage_mem_nhds (hU.mem_nhds htU),chart] with q hq hqu hxq
   have eq := native_radius_projected_frame_onto_iff seed D raw z m ρ sf θ d ds b lo hi ε δ C code (w q.1)
     c c (xx q) hxq fr a q.2 q.1.2 hr hs (ker _ hqu).2
   have dim (y : M) : finrank ℝ (Nrm y)=n-1 :=
