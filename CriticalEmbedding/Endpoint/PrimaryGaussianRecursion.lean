@@ -15,7 +15,8 @@ coefficient preserves every equation that has already been imposed.
 noncomputable section
 
 open MvPolynomial Set Filter
-open scoped BigOperators Matrix ComplexConjugate Classical
+open scoped BigOperators Matrix ComplexConjugate Classical ComplexOrder ContDiff
+set_option quotPrecheck false
 namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
@@ -85,7 +86,7 @@ theorem rowDegree_add {α : Type*} {d : ℕ} {f g : Col ι α} (hf : RowDegree d
 theorem rowDegree_neg {α : Type*} {d : ℕ} {f : Col ι α} (h : RowDegree d f) :
     RowDegree d (-f) := by
   intro i
-  exact (mem_restrictTotalDegree _).1 ((restrictTotalDegree ι ℂ d).neg_mem ((mem_restrictTotalDegree _).2 (h i)))
+  exact (mem_restrictTotalDegree _ d _).1 ((restrictTotalDegree ι ℂ d).neg_mem ((mem_restrictTotalDegree _ d _).2 (h i)))
 
 theorem polyApply_degree (M : Matrix κ ν (Pol ι)) {k d : ℕ} (matrix : ∀ a i,(M a i).totalDegree ≤ k)
     {f : Col ι ν} (h : RowDegree d f) : RowDegree (k+d) (polyApply M f) := by
@@ -130,8 +131,8 @@ theorem complementary_polynomial (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ �
   have hy : y ∈ M.mulVecLin.range := by
     rw [completeRows,LinearMap.mem_ker]
     funext t
-    have h := congrArg (fun b : Col ι (Fin 2) => (b t).coeff e) left
-    simpa only [constMatrix_coeff,Pi.zero_apply,coeff_zero] using h
+    exact (constMatrix_coeff L f e t).symm.trans
+      (congrArg (fun b : Col ι (Fin 2) => (b t).coeff e) left)
   exact congrFun (sectionEq y hy) a
 
 /-- The coefficient of the chirp phase gradient in one Cartesian
@@ -153,7 +154,7 @@ private theorem derivative_degree (i : ι) (p : Pol ι) : (pderiv i p).totalDegr
     exact nz (by rw [zero,zero_mul])
   have h := le_totalDegree (mem_support_iff.mpr raw)
   rw [Finsupp.sum_fintype _ _ (fun _ => rfl)] at h ⊢
-  have shift : (∑ j,(e + Finsupp.single i 1) j) = (∑ j,e j)+1 := by
+  have shift : (∑ j : ι,(e + Finsupp.single i 1 : ι →₀ ℕ) j) = (∑ j,e j)+1 := by
     simp [Finset.sum_add_distrib,Finsupp.single_apply]
   omega
 
@@ -1575,7 +1576,7 @@ theorem observedTail_native_bound (m : ℝ) (d b : {r:ℝ // 0<r}) (small : (d:�
         _ ≤ _ := hG
     · simpa only [g,if_neg h,max_eq_right (Nat.one_le_iff_ne_zero.mpr h)] using hG
   have triangle : ‖A (s+1)+D s+g‖ ≤ ‖A (s+1)‖+‖D s‖+‖g‖ :=
-    (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+    (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
   rw [shift]
   calc
     _ ≤ (b:ℝ)^(s+j)*(‖A (s+1)‖+‖D s‖+‖g‖) := mul_le_mul_of_nonneg_left triangle (pow_nonneg b.property.le _)
@@ -1958,7 +1959,7 @@ of the corresponding carrier, directional, or connection matrix.
 -/
 section SpatialRemainderJets
 open CriticalEmbedding.Convergence CriticalEmbedding.Endpoint CriticalEmbedding.Phase1 GlobalEmbedding.Paper MeasureTheory GlobalEmbedding.Offline
-open scoped ContDiff Topology NNReal ENNReal
+open scoped ContDiff Topology NNReal
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n : ℕ}
 local notation "X₀" => E n
@@ -2004,7 +2005,7 @@ private theorem atJet_identity (J : ℕ) (x : X₀) :
 
 private theorem atJet_realScale {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {J : ℕ} {x : X₀} {f : X₀ → V} {C : ℝ} (a : ℝ) (h : SpatialObserverJet J x f C) :
-    SpatialObserverJet J x (fun y => a • f y) (|a|*C) := ForcingJet.scale isOpen_univ (subset_univ _) a h
+    SpatialObserverJet J x (fun y => a • f y) (|a| * C) := ForcingJet.scale isOpen_univ (subset_univ _) a h
 
 private theorem atJet_linear {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] {J : ℕ} {x : X₀} {f : X₀ → V} {C : ℝ}
@@ -2065,7 +2066,7 @@ theorem affine_source_tensor_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace
   let θ := max 1 |l|
   have hθ : 1≤θ := le_max_left .. 
   have hL : ‖L‖≤(b:ℝ)*θ := calc
-    _ ≤ |t*(d:ℝ)*l|*1 := by
+    _ ≤ |t*(d:ℝ)*l| * 1 := by
       rw [norm_smul,Real.norm_eq_abs]
       exact mul_le_mul_of_nonneg_left ContinuousLinearMap.norm_id_le (abs_nonneg _)
     _ ≤ _ := by
@@ -2248,7 +2249,7 @@ theorem matrixTail_spatial_jet (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : 
       have tp := affine_source_tensor_jet J (k+1) beta g sq z x d b small l t ht C hc (raw t ht)
       have vp := atJet_realScale l (atJet_identity J x)
       have diag := spatial_diagonal_jet J x (fun y => l • y) vp (k+1) _ tp
-      have cap : (2:ℝ)^J*(|l|*(1+‖x‖))≤D := by
+      have cap : (2:ℝ)^J*(|l| * (1+‖x‖))≤D := by
         dsimp only [D]
         rw [mul_assoc]
         gcongr
