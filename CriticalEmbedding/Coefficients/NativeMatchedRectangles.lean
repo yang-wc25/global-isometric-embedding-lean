@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.RealizedEnergySliceProduct
 import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
-import CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover
+import CriticalEmbedding.Coefficients.NativeEnergyDiscriminant
+import CriticalEmbedding.Coefficients.NativeGoodPairSequence
 
 /-! Paired neighborhoods in the actual retained parameter and generator
 spaces. Every given small and large neighborhood contains a matched
@@ -71,7 +72,7 @@ local notation "Sols" => solvedScalarFamily layout ds base ε
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
 local notation "Mark" => (Ang × Nrm x)
 
 
@@ -125,24 +126,31 @@ local notation "smallG" => prescribedSmallGood (f := f) (lo := lo) (hi := hi) (c
   D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
-variable (q : (((Subtype.val : smallBadᶜ → EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := I₀) f x)) R) ⁻¹'
-  prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
-    D raw z m ρ sf θ d ds δ C ε x s c R)ᶜ : Set smallBadᶜ))
-local notation "a" => q.val.val
-local notation "Tg" => EnergyTangentProduct (Subtype.val a)
-local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val a) v) 0 α)} : Set Tg)
+variable (q : (
+    let fiberSpace := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x
+    let rowSpace := J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] fiberSpace
+    let sphereSpace := EnergySphereProduct (V := EnergyColumnSpace fiberSpace) R
+    let excluded := exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ rowSpace)
+    let visible := ({v : sphereSpace | (Subtype.val v,(0 : rowSpace))∈excluded} : Set sphereSpace)ᶜ
+    (((Subtype.val : visible → sphereSpace) ⁻¹'
+      prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
+        D raw z m ρ sf θ d ds δ C ε x s c R)ᶜ : Set visible)))
+local notation "centerEnergy" => q.val.val
+local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
+local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
 local notation "Par" => (Tg × Pol)
-local notation "largeG" => good a
-local notation "Eqs" basis pivot fr => spherePolynomialEquation (f := f) D raw z sf ds x s c b R a basis pivot fr
-local notation "atRow" => originalReadAt x b lo hi s
+local notation "largeG" => good centerEnergy
+local notation "Eqs" basis pivot fr => spherePolynomialEquation (f := f) D raw z sf ds x s c b R centerEnergy basis pivot fr
+local notation "atRow" => originalReadAt (n := n) (M := M) (lo := lo) (hi := hi) x b s
 
 open NormalSlicePatches
 namespace EnergySliceProductCharts
 
 variable (H : EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R q)
-local notation "eS" => energyProductHemisphere R hR a
-local notation "eL" => hemi a
+local notation "eS" => energyProductHemisphere R hR centerEnergy
+local notation "eL" => hemi centerEnergy
 local notation "inclP" => deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "Fpair" => nativeGoodPairArrow (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "SNative" => TopPair.of (smallGoodIntoRetained (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R)
@@ -208,7 +216,7 @@ private theorem realized_near {P X : Type} [TopologicalSpace P] [TopologicalSpac
 
 theorem cofinal_rooms :
     U∈𝓝 q.val ∧ U⊆NS.val ∧ V∈𝓝 (inclP q.val) ∧ V⊆NL.val := by
-  have centerS : (eS) (0 : Tg)=q.val.val := energyChart_center R hR a
+  have centerS : (eS) (0 : Tg)=q.val.val := energyChart_center R hR centerEnergy
   have centerL : (eL) ((0 : Tg),(0 : Pol))=(inclP q.val).val := Prod.ext centerS rfl
   exact ⟨realized_near eS (smallBadᶜ) (BoxS j₀ N₀) (w := q.val) (mem_univ _)
       centerS (neighborhood H.small src).property,
