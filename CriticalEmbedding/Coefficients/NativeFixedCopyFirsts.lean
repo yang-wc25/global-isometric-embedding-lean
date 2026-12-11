@@ -79,6 +79,7 @@ theorem fixed_elected_payment_firsts {Nmin : Fin 2 → ℕ} (z : NativeInteger n
   have ok₂ : ε∈Ioc 0 bnd := ⟨interval.1,interval.2.trans (min_le_right _ _)⟩
   obtain ⟨five,three⟩ := rows ε ok₁
   obtain ⟨smooth,solve,_⟩ := equations ε ok₂
+  delta WholePaymentFirsts
   intro G V N Ord W nw iw cw T debit L strength e chart inv data F old pairs recvs physical initial price width v y _ target
   let x := v.point y
   have hs (j : D.Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j) :=
@@ -126,8 +127,8 @@ theorem fixed_elected_payment_firsts {Nmin : Fin 2 → ℕ} (z : NativeInteger n
         apply registeredMasterPair_firsts D T z choices raw base' cut C V L strength Φ inv x θ zero paidPair
         · intro a q
           exact first_in_material_chart e chart target _ (linearMaterialPotential_smooth _ _ (fun j => hg (.inr (a,j))))
-        · intro a j l r on
-          exact three a j l r e chart x target on
+        · intro a j l r activeAt
+          exact three a j l r e chart x target activeAt
 
 /-- Choose the graph and the physical firsts on the same coupling.
 The copy weights are the actual protected partition occurring in the
