@@ -110,7 +110,7 @@ def ElectedPaymentWindow {Nmin : Fin 2 → ℕ} (seed : UnitReferenceSeed (E:=Sr
         (∀ mark : PaidMark n M lo hi,
           NativeExactHeldAt D raw z m ρ θ d ds b metric δ C code ε mark ∧
           NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
-          PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)) ∧
+          RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)) ∧
         (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
           TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
         PaidAngularFrames D seed r raw z m ρ sf θ d ds b lo hi δ C code ε
