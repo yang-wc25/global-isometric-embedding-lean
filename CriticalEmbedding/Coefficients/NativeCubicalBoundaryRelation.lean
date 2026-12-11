@@ -27,10 +27,10 @@ theorem factor_pair {G : Type*} [CommGroup G] (j : ℕ) (a b c d : G) :
       signFactor j a b*signFactor (j+1) c d := by
   by_cases even : j%2=0
   · have odd : (j+1)%2≠0 := by omega
-    simp only [signFactor,even,odd,if_true,if_false,div_one,mul_one,div_eq_mul_inv,mul_inv_rev]
+    simp only [signFactor,even,odd,if_true,if_false,div_one,mul_one,div_eq_mul_inv,mul_inv_rev,inv_one,one_mul]
     ac_rfl
   · have flip : (j+1)%2=0 := by omega
-    simp only [signFactor,even,flip,if_true,if_false,div_one,mul_one,div_eq_mul_inv,mul_inv_rev]
+    simp only [signFactor,even,flip,if_true,if_false,div_one,mul_one,div_eq_mul_inv,mul_inv_rev,inv_one,one_mul]
     ac_rfl
 
 theorem factors_same {G : Type*} [CommGroup G] (j : ℕ) (lo hi : G) (same : lo=hi) :
@@ -58,9 +58,13 @@ theorem fold_preserves_product {n : ℕ} [Nontrivial (Fin (n+1))] (i : Fin (n+1)
   change ∏ j,factor g regular j=∏ j,factor f h j
   rw [split_prod i (factor g regular),split_prod i (factor f h)]
   congr 1
-  · unfold factor
-    rw [left,right,lo,hi]
-    exact factor_pair i.val _ _ _ _
+  · exact (congrArg₂ (· * ·)
+      (congrArg₂ (signFactor i.val) left right)
+      (congrArg₂ (signFactor (i.val+1)) lo hi)).trans
+        (factor_pair i.val (faceClass f h i.castSucc 0 (Or.inl rfl))
+          (faceClass f h i.castSucc 1 (Or.inr rfl))
+          (faceClass f h i.succ 0 (Or.inl rfl))
+          (faceClass f h i.succ 1 (Or.inr rfl)))
   · exact Finset.prod_congr rfl (fun a _ => congrArg₂ (signFactor (passiveIndex i a).val)
       (others a 0 (Or.inl rfl)) (others a 1 (Or.inr rfl)))
 
@@ -85,7 +89,7 @@ private theorem retreat_quiet {n : ℕ} (i : Fin (n+1)) (f : C(Cubical (n+2),X))
   intro u a behind atEnd
   rcases axis_cases i a with eq|eq|⟨j,eq⟩
   · subst a
-    change i.val+1≤i.val at behind
+    change i.val + 1 ≤ i.val at behind
     omega
   · subst a
     exact folded_last_axis i f h u atEnd
@@ -132,7 +136,7 @@ private theorem first_faces_equal {n : ℕ} (f : C(Cubical (n+2),X)) (h : Ordere
   intro t u rim
   refine Eq.trans ?_ ((faceLoop f h 0 0 (Or.inl rfl)).property u rim).symm
   obtain ⟨j,ej⟩ := rim
-  apply tail (run (t,u)) j.succ (by omega)
+  apply tail (run (t,u)) j.succ (Nat.succ_pos j.val)
   simpa only [run,faceVector,Fin.insertNth_zero',Fin.cons_succ,EndOf] using ej
 
 /-- In every degree at least two, the unsigned cubical boundary maps to
@@ -149,7 +153,7 @@ theorem signed_cube_boundary (n : ℕ) (f : C(Cubical (n+3),X)) (h : OrderedRidg
   · exact factors_same _ _ _ (first_faces_equal g hg tail)
   · apply factors_same
     have one (v : Ivl) (hv : EndOf v) : faceClass g hg j.succ v hv=1 :=
-      constant_face_class g hg j.succ v hv (fun u eq => tail u j.succ (by omega) (eq.symm ▸ hv))
+      constant_face_class g hg j.succ v hv (fun u eq => tail u j.succ (Nat.succ_pos j.val) (eq.symm ▸ hv))
     exact (one 0 (Or.inl rfl)).trans (one 1 (Or.inr rfl)).symm
 
 def SimplexRidges {m : ℕ} (f : C(Dom m,X)) (b : X) : Prop :=
@@ -195,6 +199,8 @@ private theorem lower_class {k : ℕ} (f : C(Dom (k+2),X)) (h : SimplexRidges f 
   apply GenLoop.ext
   intro u
   have hc := orderedCube_lower k (faceVector i 0 u) i (Fin.insertNth_apply_same _ _ _)
+  change f (orderedCube (k+1) (faceVector i 0 u)) =
+    f (faceMap i.castSucc (orderedCube k u))
   simpa only [faceVector,Fin.insertNth_apply_succAbove] using congrArg f hc
 
 private theorem upper_last_class {k : ℕ} (f : C(Dom (k+2),X)) (h : SimplexRidges f b) :
@@ -206,6 +212,8 @@ private theorem upper_last_class {k : ℕ} (f : C(Dom (k+2),X)) (h : SimplexRidg
   have hc := orderedCube_last_upper k (faceVector (Fin.last k) 1 u) (Fin.insertNth_apply_same _ _ _)
   have tail (j : Fin k) : faceVector (Fin.last k) 1 u j.castSucc=u j := by
     simpa only [Fin.succAbove_last_apply] using Fin.insertNth_apply_succAbove (α := fun _ => Ivl) (Fin.last k) 1 u j
+  change f (orderedCube (k+1) (faceVector (Fin.last k) 1 u)) =
+    f (faceMap (Fin.last (k+1)) (orderedCube k u))
   simpa only [tail] using congrArg f hc
 
 private theorem upper_early_class {k : ℕ} [Nonempty (Fin k)] (f : C(Dom (k+2),X)) (h : SimplexRidges f b)
