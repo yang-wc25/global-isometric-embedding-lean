@@ -7,6 +7,8 @@ ambient output gives a surjection between fixed spaces at every
 original mark. On a physical weak reader the added part vanishes. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -23,6 +25,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open Installation.FiniteInstallationFamily
 open scoped AtlasParameterInstances
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -38,8 +41,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
-local notation "IM" => 𝓘(ℝ,Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
@@ -47,15 +49,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ Model (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
-local notation "Nrm" => normalSpace (I := IM) f
+local notation "Nrm" => normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f
 
 open scoped Manifold
 
@@ -67,43 +69,43 @@ local notation "ℓ" => sprayLabel n
 local notation "lo₄" => materialPulseLower 4
 local notation "hi₄" => materialPulseUpper 4
 local notation "width" => (materialPulseInterval 4).2.1
-local notation "ProbeSpace" => (Probe D.atlas → ℝ)
-local notation "Rows" => (Fin (D.beforePulse+1) → ℝ)
+local notation "ProbeSpace" => (Probe «D».atlas → ℝ)
+local notation "Rows" => (Fin («D».beforePulse+1) → ℝ)
 local notation "Marks" => PaidMark n M lo₄ hi₄
 local notation "Slow" => M×Icc lo₄ hi₄
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "sol" => nativeWindowSolution D raw z m ρ θ ds ε
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "sol" => nativeWindowSolution «D» raw z m ρ θ ds ε
 
 def heldInProbes (k : Marks) : ProbeSpace →L[ℝ] Rows :=
-  (Hold k).comp (ProbeRetraction.original D k.1)
+  (Hold k).comp (ProbeRetraction.original «D» k.1)
 
 include b in
-theorem heldInProbes_continuous (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hs : ContMDiff IM 𝓘(ℝ,Rows) ∞ sol) :
-    Continuous (heldInProbes D raw z m ρ θ d ds ε δ C code) := by
-  let e := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (D.beforePulse+1) => ℝ)).toContinuousLinearMap
-  let h (c : M) := nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
-  let chart (c : M) (y : HeldChartMark Model (n/20)) := e.comp ((h c y).comp (displayed b D c y.1))
-  apply ProbeRetraction.continuous_of_chart (I := IM) _ chart
+theorem heldInProbes_continuous (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (d j))
+    (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Rows) ∞ sol) :
+    Continuous (heldInProbes «D» raw z m ρ θ d ds ε δ C code) := by
+  let e := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin («D».beforePulse+1) => ℝ)).toContinuousLinearMap
+  let h (c : M) := nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+  let chart (c : M) (y : HeldChartMark Model (n/20)) := e.comp ((h c y).comp (displayed b «D» c y.1))
+  apply ProbeRetraction.continuous_of_chart (I := 𝓘(ℝ,CriticalEmbedding.E n)) _ chart
   · intro c a p
-    let v : HeldChartMark Model (n/20) := (extChartAt IM c c,a,p.val)
-    have inside := (extChartAt IM c).map_source (mem_extChartAt_source (I := IM) c)
-    have om : IsOpen ((extChartAt IM c).target ×ˢ (univ : Set ((Fin (n/20) → ℝ)×ℝ))) :=
-      (isOpen_extChartAt_target (I := IM) c).prod isOpen_univ
-    have hm := (nativeIntegerHeldChart_smooth b c D raw z m ρ θ d ds δ C code ε hf hd hs).contDiffAt
-      (om.mem_nhds (show v∈(extChartAt IM c).target ×ˢ univ from ⟨inside,mem_univ _⟩))
-    have read := (displayed_smoothAt b D c _ inside).comp v contDiffAt_fst
+    let v : HeldChartMark Model (n/20) := (extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c c,a,p.val)
+    have inside := (extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).map_source (mem_extChartAt_source (I := 𝓘(ℝ,CriticalEmbedding.E n)) c)
+    have om : IsOpen ((extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).target ×ˢ (univ : Set ((Fin (n/20) → ℝ)×ℝ))) :=
+      (isOpen_extChartAt_target (I := 𝓘(ℝ,CriticalEmbedding.E n)) c).prod isOpen_univ
+    have hm := (nativeIntegerHeldChart_smooth b c «D» raw z m ρ θ d ds δ C code ε hf hd hs).contDiffAt
+      (om.mem_nhds (show v∈(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).target ×ˢ univ from ⟨inside,mem_univ _⟩))
+    have read := (displayed_smoothAt b «D» c _ inside).comp v contDiffAt_fst
     exact (show ContinuousAt (fun _ : HeldChartMark Model (n/20) => e) v from continuousAt_const).clm_comp (hm.continuousAt.clm_comp read.continuousAt)
   · intro c x hx a p
     ext v i
-    change nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
-      (extChartAt IM c x,a,p.val) (displayed b D c (extChartAt IM c x) v) i=_
-    rw [nativeIntegerHeldChart_original b c D raw z m ρ θ d ds δ C code ε hf hs x hx a p,
-      displayed_original b D c x hx v]
+    change nativeIntegerHeldChart b c «D» raw z m ρ θ d ds δ C code ε
+      (extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c x,a,p.val) (displayed b «D» c (extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c x) v) i=_
+    rw [nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε hf hs x hx a p,
+      displayed_original b «D» c x hx v]
 
 variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
   (q : Fin (Module.finrank ℝ Raw) → ℝ)
 
 local notation "decode" => materialRawDecode (n := n) q
@@ -115,9 +117,9 @@ def rotatedReferenceField (p : Slow) (i : OldLine n) : EnergyColumnSpace Amb :=
   columnCoordinates (mat p (ℓ.symm i))
 
 local notation "field" => rotatedReferenceField (f := f) radius B q
-local notation "weak" => slowResidual D raw z sf ds (f := f) field
-local notation "HP" => heldInProbes D raw z m ρ θ d ds ε δ C code
-local notation "WP" => shadow D f weak
+local notation "weak" => slowResidual «D» raw z sf ds (f := f) field
+local notation "HP" => heldInProbes «D» raw z m ρ θ d ds ε δ C code
+local notation "WP" => shadow «D» f weak
 
 include spray in
 theorem rotatedReferenceField_continuous : Continuous field := by
@@ -148,18 +150,18 @@ def augmentedReferenceMap (k : Marks) : Aug :=
   let extra := ContinuousLinearMap.snd ℝ ProbeSpace Amb
   ((HP k).comp base).prod (((WP k).comp base)+((ContinuousLinearMap.id ℝ Amb-P).comp extra))
 
-local notation "AugRead" => augmentedReferenceMap D raw z m ρ sf θ d ds ε δ C code (f := f) radius B q
+local notation "AugRead" => augmentedReferenceMap «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B q
 
 include b spray in
-theorem augmentedReferenceMap_continuous (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (hs : ContMDiff IM 𝓘(ℝ,Rows) ∞ sol) : Continuous AugRead := by
-  have hp := heldInProbes_continuous b D raw z m ρ θ d ds ε δ C code hf hd hs
-  have comp := rotatedReferenceField_continuous D raw z m ρ sf θ d ds ε δ C code radius B spray q
-  have hw := slowResidual_shadow_continuous b D raw z sf ds field comp href imm hf hflag hsite
-  have hn := (smooth_immersion_normal_projection (I := IM) f href imm).continuous.comp (continuous_fst (β := Angles×Icc lo₄ hi₄))
+theorem augmentedReferenceMap_continuous (href : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Amb) f x))
+    (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (ds j))
+    (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Rows) ∞ sol) : Continuous AugRead := by
+  have hp := heldInProbes_continuous b «D» raw z m ρ θ d ds ε δ C code hf hd hs
+  have comp := rotatedReferenceField_continuous «D» raw z m ρ sf θ d ds ε δ C code radius B spray q
+  have hw := slowResidual_shadow_continuous b «D» raw z sf ds field comp href imm hf hflag hsite
+  have hn := (smooth_immersion_normal_projection (I := 𝓘(ℝ,CriticalEmbedding.E n)) f href imm).continuous.comp (continuous_fst (β := Angles×Icc lo₄ hi₄))
   have left := hp.clm_comp (continuous_const (y := ContinuousLinearMap.fst ℝ ProbeSpace Amb))
   have right := (hw.clm_comp (continuous_const (y := ContinuousLinearMap.fst ℝ ProbeSpace Amb))).add
     (((continuous_const (y := ContinuousLinearMap.id ℝ Amb)).sub hn).clm_comp
@@ -167,10 +169,10 @@ theorem augmentedReferenceMap_continuous (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ 
   exact (ContinuousLinearMap.prodₗᵢ (𝕜 := ℝ) (E := ProbeSpace×Amb) (F := Rows) (G := Amb) ℝ).continuous.comp
     (left.prodMk right)
 
-variable (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-  (rot : OriginalFourRotation b D raw z m ρ sf θ d ds δ C code ε width.le radius B imm q)
+variable (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Amb) f x))
+  (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε width.le radius B imm q)
   (weight : Fin 4 → M → ℝ) (rad : ℝ)
-  (geom : ElectedPulseGeometry D raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+  (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
 
 include rot geom in
 theorem augmentedReferenceMap_onto (k : Marks) : Surjective (AugRead k) := by
@@ -187,11 +189,11 @@ theorem augmentedReferenceMap_onto (k : Marks) : Surjective (AugRead k) := by
     change weak k (Q₀+w.val)=_
     rw [map_add,hw]
     abel
-  refine ⟨(originalProbes D.atlas k.1 Q,y),?_⟩
+  refine ⟨(originalProbes «D».atlas k.1 Q,y),?_⟩
   apply Prod.ext
-  · change Hold k (ProbeRetraction.original D k.1 (originalProbes D.atlas k.1 Q))=a
+  · change Hold k (ProbeRetraction.original «D» k.1 (originalProbes «D».atlas k.1 Q))=a
     rw [original_left,paid]
-  · change WP k (originalProbes D.atlas k.1 Q)+(y-N.starProjection y)=y
+  · change WP k (originalProbes «D».atlas k.1 Q)+(y-N.starProjection y)=y
     rw [shadow_probes,res]
     change N.starProjection y+(y-N.starProjection y)=y
     abel
@@ -200,13 +202,13 @@ include spray rot geom in
 /-- One constant for the entire original material manifold, torus and
 closed pulse interval. It bounds all paid and all weak covectors through
 their actual combined value on the original stress probes. -/
-theorem augmentedReference_price (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (hs : ContMDiff IM 𝓘(ℝ,Rows) ∞ sol) :
+theorem augmentedReference_price (href : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Amb) ∞ f)
+    (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (ds j))
+    (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Rows) ∞ sol) :
     ∃ C₀ : ℝ,0<C₀ ∧ ∀ k : Marks,∀ (T : Rows×Amb →L[ℝ] ℝ),‖T‖ ≤ C₀*‖T.comp (AugRead k)‖ := by
   let op (p : Unit×Marks) := AugRead p.2
-  have cont : Continuous op := (augmentedReferenceMap_continuous b D raw z m ρ sf θ d ds ε δ C code
+  have cont : Continuous op := (augmentedReferenceMap_continuous b «D» raw z m ρ sf θ d ds ε δ C code
     radius B spray q href imm hf hd hflag hsite hs).comp continuous_snd
   have epi (k : Marks) : Surjective (op ((),k)) := augmentedReferenceMap_onto (geom := geom) (rot := rot) k
   obtain ⟨L,pos,hL⟩ := Stress.exists_uniform_preimage_bound_of_compact_marks op () (fun _ => cont.continuousAt) epi
@@ -222,10 +224,10 @@ theorem augmentedReference_price (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
 
 private theorem physicalFreeColumns (p : M → Icc lo₄ hi₄) (x : M) (i : OldLine n) :
     (Nrm x).orthogonalProjectionOnto.comp (energyColumnOperator (field (x,p x) i)) =
-      electedSliceColumn D raw z m ρ sf θ d ds ε δ C code width.le radius B spray decode
+      electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray decode
         (fun y => physicalPulseCoordinate width (p y)) i x := by
   let t := (x,physicalPulseCoordinate width (p x))
-  let A := electedSliceColumn D raw z m ρ sf θ d ds ε δ C code width.le radius B spray decode
+  let A := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray decode
     (fun y => physicalPulseCoordinate width (p y)) i x
   have time : spraySlow width.le t=(x,p x) := Prod.ext rfl (sprayPulse_physicalPulseCoordinate width _)
   apply ContinuousLinearMap.ext
@@ -237,18 +239,18 @@ private theorem physicalFreeColumns (p : M → Icc lo₄ hi₄) (x : M) (i : Old
     rfl
   rw [same,(Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self]
 
-local notation "slice" p => electedSliceColumn D raw z m ρ sf θ d ds ε δ C code width.le radius B spray decode
+local notation "slice" p => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray decode
   (fun y => physicalPulseCoordinate width (p y))
 
 /-- The raw-and-spray residual used in the compact price is exactly
 the residual on every original stress at a later, varying physical
 pulse. No derivative of the pulse occurs in this identification. -/
 theorem referenceResidual_on_pulse (p : M → Icc lo₄ hi₄) (x : M) (angle : Angles) :
-    weak (x,angle,p x)=(originalFourierResidual D raw z sf ds x (fun i => (slice p i x).toLinearMap)
+    weak (x,angle,p x)=(originalFourierResidual «D» raw z sf ds x (fun i => (slice p i x).toLinearMap)
       angle).toContinuousLinearMap := by
   let A := slice p
-  have same := physicalFreeColumns D raw z m ρ sf θ d ds ε δ C code radius B spray q p x
-  change (originalFourierResidual D raw z sf ds x
+  have same := physicalFreeColumns «D» raw z m ρ sf θ d ds ε δ C code radius B spray q p x
+  change (originalFourierResidual «D» raw z sf ds x
     (fun i => ((Nrm x).orthogonalProjectionOnto.comp (energyColumnOperator (field (x,p x) i))).toLinearMap)
     angle).toContinuousLinearMap=_
   simp only [same]
@@ -258,18 +260,18 @@ include rot geom in
 every later pulse map, every mark and every pointwise orthonormal frame.
 The norm on the right only uses the actual finite probes of the
 original polar row on the reference manifold. -/
-theorem physical_reference_reader_price (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (hs : ContMDiff IM 𝓘(ℝ,Rows) ∞ sol) :
+theorem physical_reference_reader_price (href : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Amb) ∞ f)
+    (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (ds j))
+    (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Rows) ∞ sol) :
     ∃ L₀ : ℝ,0<L₀ ∧ ∀ (p : M → Icc lo₄ hi₄) (x : M) (a : Angles)
-      (r h : ℕ) (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+      (r h : ℕ) (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
       (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (L : Old x →L[ℝ] ℝ),
       let k : Marks := (x,a,p x)
-      let R := originalFourierResidual D raw z sf ds x (fun i => (slice p i x).toLinearMap) a
+      let R := originalFourierResidual «D» raw z sf ds x (fun i => (slice p i x).toLinearMap) a
       (∀ Q,∑ j,e j*completePacketOperator names basis (Hold k).toLinearMap R Q j=L Q) →
         max ‖physicalPaidReader names e‖ ‖physicalWeakReader x names basis e‖ ≤
-          L₀*‖L.comp (ProbeRetraction.original D x)‖ := by
+          L₀*‖L.comp (ProbeRetraction.original «D» x)‖ := by
   obtain ⟨L₀,pos,estimate⟩ := augmentedReference_price (b := b) (spray := spray) (geom := geom) (rot := rot)
     href hf hd hflag hsite hs
   refine ⟨L₀,pos,?_⟩
@@ -277,10 +279,10 @@ theorem physical_reference_reader_price (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f
   let J := (paidNormalCovector names e).toContinuousLinearMap
   let T := physicalWeakReader x names basis e
   let pair : Rows×Amb →L[ℝ] ℝ := J.comp (ContinuousLinearMap.fst ℝ _ _)+T.comp (ContinuousLinearMap.snd ℝ _ _)
-  let pullL := L.comp (ProbeRetraction.original D x)
-  have same := referenceResidual_on_pulse D raw z m ρ sf θ d ds ε δ C code radius B spray q p x a
+  let pullL := L.comp (ProbeRetraction.original «D» x)
+  have same := referenceResidual_on_pulse «D» raw z m ρ sf θ d ds ε δ C code radius B spray q p x a
   have evaluation (v : ProbeSpace×Amb) : pair (AugRead k v)=pullL v.1 := by
-    let Q := ProbeRetraction.original D x v.1
+    let Q := ProbeRetraction.original «D» x v.1
     change J (Hold k Q) + T ((weak k Q : Amb) + (v.2-(Nrm x).starProjection v.2))=L Q
     have zero : T (v.2-(Nrm x).starProjection v.2)=0 := by
       change weakNormalCovector names basis e ((Nrm x).orthogonalProjectionOnto (v.2-(Nrm x).starProjection v.2))=0
@@ -304,7 +306,7 @@ theorem physical_reference_reader_price (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f
     apply T.opNorm_le_bound (norm_nonneg _)
     intro v
     simpa [pair,Prod.norm_def] using pair.le_opNorm ((0:Rows),v)
-  let toPi := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (D.beforePulse+1) => ℝ)).toContinuousLinearMap
+  let toPi := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin («D».beforePulse+1) => ℝ)).toContinuousLinearMap
   have coord : ‖toPi‖≤1 := by
     apply toPi.opNorm_le_bound zero_le_one
     intro y
