@@ -187,7 +187,9 @@ theorem rotatedResidual_slow_bound (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (r
     ((masterSlowMap_smooth axis raw hf).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
   have diff := (phase.contDiffAt ((isOpen_extChartAt_target (I := IM) c).mem_nhds ((extChartAt IM c).map_source (subK hx)))).differentiableAt (by simp)
   have est := scaledMaterialTrace_bound Res φ (fun _ => 0) u a s pos' sm diff (differentiableAt_const 0) v
-  simp only [fderiv_const,norm_zero,max_eq_left zero_le_one,mul_one] at est
+  have zeroPulse : HasFDerivAt (fun _ : Model => (0 : ℝ)) (0 : Model →L[ℝ] ℝ) u :=
+    hasFDerivAt_const (𝕜 := ℝ) _ _
+  rw [zeroPulse.fderiv, norm_zero, max_eq_left zero_le_one, mul_one] at est
   exact est.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
     ((hL ⟨_,mem,rfl⟩).trans (le_max_right _ _)) pos'.le) (norm_nonneg v))
 
