@@ -91,9 +91,11 @@ theorem refined_ready [T2Space M] {r k : ℕ} (z : Raw room r k) :
           right
           have yes : ∃ b : badM,range (TopCat.toSSetObjEquiv M _ γ)⊆interior (room (R b)) := ⟨b₀,hi⟩
           have within := yes.choose_spec.trans interior_subset
-          have trace : range (TopCat.toSSetObjEquiv M _ γ)⊆F j :=
-            reparam_range M s.simplex v
-          have p := mem_range_self (f := TopCat.toSSetObjEquiv M _ γ) (.single (0 : Fin (k+1)))
+          have trace : range (TopCat.toSSetObjEquiv M _ γ)⊆F j := by
+            rintro _ ⟨u,rfl⟩
+            exact ⟨affineMap v u,by dsimp [γ]; rw [reparam_map] <;> rfl⟩
+          have p : TopCat.toSSetObjEquiv M _ γ (.single 0) ∈ range (TopCat.toSSetObjEquiv M _ γ) :=
+            ⟨.single 0,rfl⟩
           refine ⟨R yes.choose,?_,below _ j ⟨_,within p,trace p⟩,?_⟩
           · change choiceFor G room R atomV.simplex=_
             rw [eq,choiceFor,dif_pos yes]
