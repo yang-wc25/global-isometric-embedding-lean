@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48875772440",
+  "timestamp_utc": "2026-12-11T21:11:00Z",
+  "commit_sha": "9af858cfe4628352042e32132a136cd4015e9bc4",
+  "worker_session": "gh-actions-48875772440",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.value",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.include_value",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.StableRead",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.locally_in_room",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.stable_from_boxes",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.physicalGerm",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.image_value",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.source_locally",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.vertexPoint",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.Calibrated",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.edge_reads",
+    "CriticalEmbedding.Coefficients.CostalkFlagProducts.edge"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/CostalkFlagProducts.lean": {
+      "bytes": 8158,
+      "git_blob_sha": "8c8612292ad7e36c67a7390b9997ffde6441f53e"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 61.46,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.CostalkFlagProducts",
+      "exit_code": 0,
+      "duration_sec": 55.25,
+      "output_bytes": 1316228
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.98,
+      "output_bytes": 14435
+    }
+  ]
+}
