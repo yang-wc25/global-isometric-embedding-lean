@@ -194,7 +194,10 @@ def energyNormalCoefficient (m₀ : Marks) (eq : chartMark (SparseIntegerCharact
   let D₀ := equationAtRecord (SparseIntegerCharacters.oldRows z) K basis pivot k m₀ eq W
   let z₀ := (Module.finBasis ℝ Model).reindex (finCongr (projector_model_dimension n (n-1)))
   let r₀ := (Module.finBasis ℝ «G».read.toLinearMap.ker).reindex (finCongr dim)
-  (relativeTransport t.symm D₀).trans (determinant «G».read B₀ valid z₀ r₀)
+  (relativeTransport («ι» := ι) («κ» := κ)
+      (U := tangentFiber (SparseIntegerCharacters.oldRows z) m₀)
+      (V := equationFiber (SparseIntegerCharacters.oldRows z) K m₀)
+      (X := Model) (Y := Fin (2*n-1) → ℝ) t.symm D₀).trans (determinant «G».read B₀ valid z₀ r₀)
 
 theorem energyNormalCoefficient_read (m₀ : Marks) (eq : chartMark (SparseIntegerCharacters.oldRows z) basis pivot k=m₀)
     (W : Basis width ℝ (K m₀.val.1)) (dim : dim₀)
@@ -207,7 +210,10 @@ theorem energyNormalCoefficient_read (m₀ : Marks) (eq : chartMark (SparseInteg
       «D» raw z m ρ sf θ d ds δ C ε x s c b R a basis pivot fr u k «G» m₀ eq W dim v).val r₀=
       v.val (z₀.map t,(visible «G».read B₀ valid z₀ r₀).map D₀.symm) := by
   intro z₀ r₀ t D₀
-  exact read_visible «G».read B₀ valid z₀ r₀ (relativeTransport t.symm D₀ v)
+  exact read_visible «G».read B₀ valid z₀ r₀ (relativeTransport («ι» := ι) («κ» := κ)
+      (U := tangentFiber (SparseIntegerCharacters.oldRows z) m₀)
+      (V := equationFiber (SparseIntegerCharacters.oldRows z) K m₀)
+      (X := Model) (Y := Fin (2*n-1) → ℝ) t.symm D₀ v)
 
 /-- The two true parameter sources have the same marked quotient at
 the central sphere and polynomial. The fixed polynomial leaves the
@@ -225,7 +231,9 @@ theorem energy_normal_derivatives (v : Par) (w : Tg) :
   have all := residual_on_quotient (Eqn fr) «G».mark «G».read «G».residual (0,u)
     (by rw [mv]; exact «G».section_smooth.differentiableAt (by simp))
     («G».mark_smooth.differentiableAt (by simp)) («G».residual_smooth.differentiableAt (by simp)) «G».equation_on_graph regular
-  rw [mv] at all
+  revert regular all
+  rw [mv]
+  intro regular all
   refine ⟨all v,?_⟩
   let inc : Tg →L[ℝ] Par := ContinuousLinearMap.inl ℝ Tg Pol
   have incl : HasFDerivAt (fun t : Tg => ((t,u) : Par)) inc 0 :=
