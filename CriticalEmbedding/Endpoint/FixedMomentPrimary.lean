@@ -40,6 +40,77 @@ private local instance fmpFinMetric (N : ℕ) : MetricSpace (Fin N) :=
   (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
     (by ext s; simp [isOpen_discrete])
 
+
+/-- A centre weight is constant in the observation variable. Here α is
+the amplitude at the chosen centre, before multiplication by the density
+and the spatial Jacobian. The original two positions stay in the same chart. -/
+def centerWeightedPrimary (G : GlobalSamplingPrimary Θ n M) (α density jac strength : ℝ) :
+    GlobalSamplingPrimary Θ n M :=
+  G.reweight (fun _ ↦ jac*density*max 0 (α^2*strength))
+
+theorem centerWeightedPrimary_nonneg_part (α s : ℝ) :
+    max 0 (α^2*s) = α^2*max 0 s := by
+  rcases le_total 0 s with hs | hs
+  · rw [max_eq_right (mul_nonneg (sq_nonneg α) hs),max_eq_right hs]
+  · rw [max_eq_left (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg α) hs),max_eq_left hs,mul_zero]
+
+/-- The same factor works for both angular fields, including a zero
+density or vanishing centre amplitude. It never divides by the mask. -/
+theorem centerWeightedPrimary_fields (G : GlobalSamplingPrimary Θ n M)
+    (α density jac strength weight : ℝ) (ha : 0 ≤ α) (hj : 0 ≤ jac) (hw : 0 ≤ weight) (θ : Θ) :
+    let U := centerWeightedPrimary G α density jac strength
+    let t := weight*(density*max 0 strength)
+    Real.sqrt weight • U.realPosition θ =
+      Real.sqrt jac • (Real.sqrt t • (α • G.realPosition θ)) ∧
+    Real.sqrt weight • U.imagPosition θ =
+      Real.sqrt jac • (Real.sqrt t • (α • G.imagPosition θ)) := by
+  intro U t
+  have scalars : Real.sqrt weight * Real.sqrt (jac*density*max 0 (α^2*strength)) =
+      Real.sqrt jac * (Real.sqrt t * α) := by
+    rw [centerWeightedPrimary_nonneg_part,← Real.sqrt_mul hw]
+    have eq : weight*(jac*density*(α^2*max 0 strength)) = jac*(α^2*t) := by
+      unfold t
+      ring
+    rw [eq,Real.sqrt_mul hj,Real.sqrt_mul (sq_nonneg α),Real.sqrt_sq ha,mul_comm α]
+  have scaled (v : M → Y) :
+      Real.sqrt weight • (Real.sqrt (jac*density*max 0 (α^2*strength)) • v) =
+        Real.sqrt jac • (Real.sqrt t • (α • v)) := by
+    rw [smul_smul,scalars,mul_smul,mul_smul]
+  exact ⟨scaled _,scaled _⟩
+
+/-- Chart observations read the centre factor exactly once as a square.
+The observation point z need not equal the centre. -/
+theorem centerWeightedPrimary_chartMean (G : GlobalSamplingPrimary Θ n M)
+    (α density jac strength : ℝ) (hd : 0 ≤ density) (hj : 0 ≤ jac)
+    (e : OpenPartialHomeomorph M X) (θ : Θ) (z u v : X) :
+    (centerWeightedPrimary G α density jac strength).chartMean e θ z u v =
+      jac*density*(α^2*max 0 strength)*G.chartMean e θ z u v := by
+  have price : 0 ≤ jac*density*max 0 (α^2*strength) :=
+    mul_nonneg (mul_nonneg hj hd) (le_max_left _ _)
+  let T : GlobalSamplingPrimary (Fin 1) n M :=
+    { realPosition := fun _ ↦ G.realPosition θ
+      imagPosition := fun _ ↦ G.imagPosition θ
+      realSmooth := fun _ ↦ G.realSmooth θ
+      imagSmooth := fun _ ↦ G.imagSmooth θ }
+  have read : (centerWeightedPrimary G α density jac strength).chartMean e θ z =
+      (jac*density*max 0 (α^2*strength)) • G.chartMean e θ z :=
+    T.chartMean_reweight (fun _ ↦ jac*density*max 0 (α^2*strength)) (fun _ ↦ price) e 0 z
+  rw [read,centerWeightedPrimary_nonneg_part]
+  rfl
+
+/-- All grades are evaluated at the same moving centre. This identity
+permits the complete centre mask to enter the finite mean recursion
+before any derivatives of the coefficient functions are taken. -/
+theorem centerWeightedPrimary_history (G : GlobalSamplingPrimary Θ n M)
+    (α density jac d : ℝ) (hd : 0 ≤ density) (hj : 0 ≤ jac) (a : Fin N → ℝ)
+    (positive : 0 ≤ ∑ j, d^j.val*a j)
+    (e : OpenPartialHomeomorph M X) (θ : Θ) (z u v : X) :
+    (centerWeightedPrimary G α density jac (∑ j, d^j.val*a j)).chartMean e θ z u v =
+      ∑ j, d^j.val*(jac*density*(α^2*a j)*G.chartMean e θ z u v) := by
+  rw [centerWeightedPrimary_chartMean G _ _ _ _ hd hj,max_eq_right positive,
+    Finset.mul_sum,Finset.mul_sum,Finset.sum_mul]
+  exact Finset.sum_congr rfl fun j _ ↦ by ring
+
 /-- Singleton index sets allow the existing physical packet constructor
 to use arbitrary positive corrected masses, including coincident marks. -/
 def fixedLabelCells (N : ℕ) : MeanSamplingCells (Fin N) 1 where

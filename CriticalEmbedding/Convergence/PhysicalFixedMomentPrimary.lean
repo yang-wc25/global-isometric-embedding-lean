@@ -145,6 +145,143 @@ theorem imag_spec :
     ∀ x ∈ «D».chart.target, «D».onManifold «D».nativeImag ∘ («D».chart.symm : X → M) =ᶠ[𝓝 x] «D».nativeImag :=
   «D».onManifold_spec «D».nativeImag «D».native_regular.2 «D».native_support.2
 
+/-- The physical mask is sampled at the inverse of the Gaussian offset.
+The support inclusion also covers tangency of the two closed supports. -/
+private theorem maskedCutoff_support (θ : X → ℝ) :
+    tsupport ((fun y : X ↦ θ («D».center + («D».width : ℝ) • y)) * «D».cutoff) ⊆
+      tsupport «D».cutoff ∩ (fun y : X ↦ «D».center + («D».width : ℝ) • y) ⁻¹' tsupport θ := by
+  have cont : Continuous (fun y : X ↦ «D».center + («D».width : ℝ) • y) :=
+    continuous_const.add (continuous_id.const_smul («D».width : ℝ))
+  refine closure_minimal ?_ ((isClosed_tsupport _).inter ((isClosed_tsupport θ).preimage cont))
+  intro y hy
+  change θ («D».center + («D».width : ℝ) • y) * «D».cutoff y ≠ 0 at hy
+  constructor
+  · apply subset_tsupport
+    change «D».cutoff y ≠ 0
+    intro h
+    exact hy (by rw [h,mul_zero])
+  · change «D».center + («D».width : ℝ) • y ∈ tsupport θ
+    apply subset_tsupport
+    change θ («D».center + («D».width : ℝ) • y) ≠ 0
+    intro h
+    exact hy (by rw [h,zero_mul])
+
+private theorem maskedCutoff_body (θ : X → ℝ) :
+    primaryCutoffBody ((fun y : X ↦ θ («D».center + («D».width : ℝ) • y)) * «D».cutoff)
+        «D».center «D».width ⊆ «D».body ∩ tsupport θ := by
+  intro z hz
+  have h := maskedCutoff_support «D» θ
+    ((primaryCutoffBody_offset _ «D».center «D».width z).mp hz)
+  refine ⟨(primaryCutoffBody_offset _ «D».center «D».width z).mpr h.1,?_⟩
+  have back : «D».center + («D».width : ℝ) • GaussianPrimary.offset «D».center «D».width z = z := by
+    rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ «D».width.property.ne',one_smul]
+    abel
+  have hh := h.2
+  change «D».center + («D».width : ℝ) • GaussianPrimary.offset «D».center «D».width z ∈ tsupport θ at hh
+  rwa [back] at hh
+
+/-- Multiply both profiles by one chart amplitude. The raw sine and cosine,
+spatial site, width and physical frequency stay fixed. -/
+def masked (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) : FixedGaussianMaterial site where
+  source := «D».source
+  center := «D».center
+  width := «D».width
+  frequency := «D».frequency
+  cutoff := (fun y : X ↦ θ («D».center + («D».width : ℝ) • y)) * «D».cutoff
+  regular := by
+    have hc : ContDiff ℝ ∞ (fun y : X ↦ «D».center + («D».width : ℝ) • y) :=
+      contDiff_const.add (contDiff_id.const_smul _)
+    exact (hθ.comp hc).mul «D».regular
+  compact := (show IsCompact (tsupport «D».cutoff) from «D».compact).of_isClosed_subset
+    (isClosed_tsupport _) ((maskedCutoff_support «D» θ).trans inter_subset_left)
+  cosine := «D».cosine
+  sine := «D».sine
+  cosine_regular := «D».cosine_regular
+  sine_regular := «D».sine_regular
+  target := ((maskedCutoff_body «D» θ).trans inter_subset_left).trans «D».target
+  window := (Set.image_mono ((maskedCutoff_body «D» θ).trans inter_subset_left)).trans «D».window
+
+theorem masked_body_subset (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) :
+    («D».masked θ hθ).body ⊆ «D».body ∩ tsupport θ :=
+  maskedCutoff_body «D» θ
+
+theorem masked_shapes (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) :
+    let u := fun y : X ↦ θ («D».center + («D».width : ℝ) • y)
+    («D».masked θ hθ).realShape = u • «D».realShape ∧
+      («D».masked θ hθ).imagShape = u • «D».imagShape := by
+  intro u
+  constructor
+  · change (u * «D».cutoff) • «D».cosine = u • («D».cutoff • «D».cosine)
+    funext y
+    simp only [Pi.smul_apply,Pi.mul_apply,mul_smul]
+  · change (u * «D».cutoff) • «D».sine = u • («D».cutoff • «D».sine)
+    funext y
+    simp only [Pi.smul_apply,Pi.mul_apply,mul_smul]
+
+private theorem maskedGaussianPositions (ξ : StrongDual ℝ X) (f g : X → Y)
+    (c : X) (d : {s : ℝ // 0<s}) (mask : X → ℝ) (z : X) :
+    let m := fun y : X => mask (c+(d:ℝ) • y)
+    GaussianPrimary.realPosition ξ (m • f) (m • g) c d z =
+      mask z • GaussianPrimary.realPosition ξ f g c d z ∧
+    GaussianPrimary.imagPosition ξ (m • f) (m • g) c d z =
+      mask z • GaussianPrimary.imagPosition ξ f g c d z := by
+  intro m
+  have same : c+(d:ℝ) • GaussianPrimary.offset c d z=z := by
+    rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
+    abel
+  have amp (a : X → Y) : GaussianPrimary.positionAmplitude (m • a) c d z =
+      mask z • GaussianPrimary.positionAmplitude a c d z := by
+    have evalMask (y : X) : (m • a) y = mask (c+(d:ℝ) • y) • a y := rfl
+    simp only [GaussianPrimary.positionAmplitude,evalMask,same,smul_smul]
+    congr 1
+    ring
+  let phase := Complex.exp (((GaussianPrimary.phase ξ c z/(d:ℝ)^2:ℝ):ℂ)*Complex.I)
+  have carry (j : Fin (criticalDim n)) :
+      phase*((GaussianPrimary.positionAmplitude (m • f) c d z j:ℂ)+
+        Complex.I*(GaussianPrimary.positionAmplitude (m • g) c d z j:ℂ)) =
+      (mask z:ℂ)*(phase*((GaussianPrimary.positionAmplitude f c d z j:ℂ)+
+        Complex.I*(GaussianPrimary.positionAmplitude g c d z j:ℂ))) := by
+    rw [amp f,amp g]
+    change phase*(((mask z*(GaussianPrimary.positionAmplitude f c d z) j:ℝ):ℂ)+
+      Complex.I*((mask z*(GaussianPrimary.positionAmplitude g c d z) j:ℝ):ℂ))=_
+    push_cast
+    ring
+  constructor
+  · ext j
+    change (phase*_).re=mask z*(phase*_).re
+    simpa only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+      using congrArg Complex.re (carry j)
+  · ext j
+    change (phase*_).im=mask z*(phase*_).im
+    simpa only [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero]
+      using congrArg Complex.im (carry j)
+
+theorem masked_positions (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) (z : X) :
+    («D».masked θ hθ).nativeReal z = θ z • «D».nativeReal z ∧
+      («D».masked θ hθ).nativeImag z = θ z • «D».nativeImag z := by
+  unfold nativeReal nativeImag
+  rw [(«D».masked_shapes θ hθ).1,(«D».masked_shapes θ hθ).2]
+  exact maskedGaussianPositions «D».frequency «D».realShape «D».imagShape «D».center «D».width θ z
+
+/-- Both actual manifold positions transform by the prescribed mask, even
+off the source of the chart. -/
+theorem masked_onManifold (θ : X → ℝ) (hθ : ContDiff ℝ ∞ θ) (α : M → ℝ)
+    (agree : ∀ y ∈ «D».chart.source, θ («D».chart y) = α y) :
+    let B := «D».masked θ hθ
+    B.onManifold B.nativeReal = α • «D».onManifold «D».nativeReal ∧
+      B.onManifold B.nativeImag = α • «D».onManifold «D».nativeImag := by
+  intro B
+  have transfer (u v : X → Y) (h : ∀ z, u z = θ z • v z) :
+      B.onManifold u = α • «D».onManifold v := by
+    change «D».onManifold u = _
+    funext y
+    change «D».onManifold u y = α y • «D».onManifold v y
+    by_cases hy : y ∈ «D».chart.source
+    · simp only [onManifold,Pi.smul_apply,Set.indicator_of_mem hy,Function.comp_apply,h,agree y hy]
+    · simp only [onManifold,Pi.smul_apply,Set.indicator_of_notMem hy,smul_zero]
+  exact ⟨transfer _ _ (fun z ↦ («D».masked_positions θ hθ z).1),
+    transfer _ _ (fun z ↦ («D».masked_positions θ hθ z).2)⟩
+
 /-- The fields tested under the material law. Their construction does
 not involve spectral nodes or their corrected weights. -/
 def family («D» : Θ → FixedGaussianMaterial site) : GlobalSamplingPrimary Θ n M where
