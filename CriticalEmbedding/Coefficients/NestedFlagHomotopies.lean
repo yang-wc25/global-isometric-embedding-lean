@@ -7,6 +7,8 @@ The resulting relative cycle is filled in the last actual rectangle. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option maxHeartbeats 900000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedFlagHomotopies
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Set
@@ -14,13 +16,13 @@ open NestedNormalFlags HigherNormalChainFillings NormalChains SignedNormalChainC
   SignedSubspaceChains SignedSingular SingularChainComparison
 open scoped BigOperators Classical
 
-variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M)
+variable {X M : TopCat.{0}} (τ : X ⟶ X) («G» : Set M)
   {I : Type*} [Preorder I] (N : I →o Carrier τ M) (c : ℕ)
 
-local notation "Arr" r k j => NestedNormalFlags.Array τ G N r k j
-local notation "dₜ" j A => targetBoundary τ G N j A
-local notation "dₛ" j A => sourceBoundary τ G N j A
-local notation "δ" A => coboundary τ G N A
+local notation:max "Arr" r:arg k:arg j:arg => NestedNormalFlags.Array τ «G» N r k j
+local notation:max "dₜ" j:arg A:arg => targetBoundary τ «G» N j A
+local notation:max "dₛ" j:arg A:arg => sourceBoundary τ «G» N j A
+local notation:max "δ" A:arg => coboundary τ «G» N A
 
 private theorem target_sub {r k j : ℕ} (t : ℕ) (a b : Arr r k j) :
     dₜ t (a-b)=dₜ t a-dₜ t b := by
@@ -40,7 +42,7 @@ private theorem delta_sub {r k j : ℕ} (a b : Arr r k j) :
     _=δ a-δ b := by rw [neg_one_smul,sub_eq_add_neg]
 
 private theorem delta_square {r k j : ℕ} (a : Arr r k j) : δ (δ a)=0 :=
-  funext (coboundary_squared τ G N a)
+  funext (coboundary_squared τ «G» N a)
 
 private def transport {r k j t : ℕ} (eq : j=t) (A : Arr r k j) : Arr r k t := eq ▸ A
 
@@ -57,19 +59,19 @@ structure System where
     dₜ t (value (r+1) (k+1) (t+1) (by omega))=
       δ (value r (k+1) t (by omega))+parity (r+1) • dₛ (k+1) (value (r+1) k t h)
 
-variable {c} (A D : System τ G N c)
+variable {c} (A «D» : System τ «G» N c)
 
-def difference (r k t : ℕ) (h : c+r+k=t) : Arr r k t := A.value r k t h-D.value r k t h
-local notation "diff" => difference τ G N A D
+def difference (r k t : ℕ) (h : c+r+k=t) : Arr r k t := A.value r k t h-«D».value r k t h
+local notation "diff" => difference τ «G» N A «D»
 
 private theorem difference_zero (r t : ℕ) (h : c+r=t) :
     dₜ t (diff (r+1) 0 (t+1) (by omega))=δ (diff r 0 t (by omega)) := by
-  simp only [difference,target_sub,A.next_zero r t h,D.next_zero r t h,delta_sub]
+  simp only [difference,target_sub,A.next_zero r t h,«D».next_zero r t h,delta_sub]
 
 private theorem difference_succ (r k t : ℕ) (h : c+(r+1)+k=t) :
     dₜ t (diff (r+1) (k+1) (t+1) (by omega))=
       δ (diff r (k+1) t (by omega))+parity (r+1) • dₛ (k+1) (diff (r+1) k t h) := by
-  simp only [difference,target_sub,A.next_succ r k t h,D.next_succ r k t h,
+  simp only [difference,target_sub,A.next_succ r k t h,«D».next_succ r k t h,
     delta_sub,source_sub,smul_sub]
   abel
 
@@ -83,14 +85,14 @@ structure Layer (r : ℕ) where
   at_succ : ∀ k t (h : c+r+k+1=t),dₜ t (hom (k+1) (t+1) (by omega))=
     obstruction (k+1) t (by omega)-parity r • dₛ (k+1) (hom k t h)
 
-variable {r : ℕ} (H : Layer τ G N A D r)
+variable {r : ℕ} (H : Layer τ «G» N A «D» r)
 
 /-- In the largest target carrier all facets have already been
 restricted at their first vertex and included at their last vertex. -/
 def discrepancy (k t : ℕ) (eq : c+(r+1)+k=t) : Arr (r+1) k t :=
   diff (r+1) k t eq-δ (H.hom k t (by omega))
 
-local notation "gap" => discrepancy τ G N A D H
+local notation "gap" => discrepancy τ «G» N A «D» H
 
 theorem discrepancy_faces (k t : ℕ) (eq : c+(r+1)+k=t) :
     δ (gap k t eq)=δ (diff (r+1) k t eq) := by
@@ -98,48 +100,49 @@ theorem discrepancy_faces (k t : ℕ) (eq : c+(r+1)+k=t) :
 
 theorem discrepancy_zero (t : ℕ) (eq : c+r=t) :
     dₜ t (gap 0 (t+1) (by omega))=0 := by
-  rw [discrepancy,target_sub,difference_zero τ G N A D r t eq,
+  rw [discrepancy,target_sub,difference_zero τ «G» N A «D» r t eq,
     target_coboundary,H.at_zero t eq,H.faces,sub_self]
 
 theorem discrepancy_succ (k t : ℕ) (eq : c+(r+1)+k=t) :
     dₜ t (gap (k+1) (t+1) (by omega))=parity (r+1) • dₛ (k+1) (gap k t eq) := by
-  simp only [discrepancy,target_sub,difference_succ τ G N A D r k t eq,target_coboundary,
+  simp only [discrepancy,target_sub,difference_succ τ «G» N A «D» r k t eq,target_coboundary,
     H.at_succ k t (by omega),delta_sub,coboundary_scale,H.faces,source_sub,source_coboundary,parity,neg_smul,smul_sub]
   abel
 
 local notation "d₀" => c+(r+1)
 private def closedAt (v : Flag I (r+1)) :
     ClosedFamily (deck τ (N (v 0)).val.1 (N (v 0)).property)
-      (region τ G (N (v (Fin.last (r+1))))) d₀ (parity (r+1)) where
+      (region τ «G» (N (v (Fin.last (r+1))))) d₀ (parity (r+1)) where
   value k := (gap k (d₀+k) rfl v).hom
   at_zero x := by
-    have eq := congrArg (fun z : Arr (r+1) 0 (c+r) => z v x) (discrepancy_zero τ G N A D H (c+r) rfl)
-    simpa only [Nat.add_sub_cancel] using eq
+    have eq := congrArg (fun z : Arr (r+1) 0 (c+r) => z v x) (discrepancy_zero τ «G» N A «D» H (c+r) rfl)
+    exact eq
   at_succ k x := by
     have eq := congrArg (fun z : Arr (r+1) (k+1) (d₀+k) => z v x)
-      (discrepancy_succ τ G N A D H k (d₀+k) rfl)
+      (discrepancy_succ τ «G» N A «D» H k (d₀+k) rfl)
     change _=parity (r+1) • gap k (d₀+k) rfl v ((source τ (N (v 0))).d (k+1) k x) at eq
-    simpa only [source,SignedChainComplex.complex_d] using eq
+    simp only [source,SignedChainComplex.complex_d] at eq
+    exact eq
 
 variable (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
-  (off : ∀ i j,c<j → IsZero (Group (region τ G (N i)) j))
+  (off : ∀ i j,c<j → IsZero (Group (region τ «G» (N i)) j))
 
-private def filling (v : Flag I (r+1)) : Filling (closedAt τ G N A D H v) := by
+private def filling (v : Flag I (r+1)) : Filling (closedAt τ «G» N A «D» H v) := by
   let j := N (v 0)
   have round : deck τ j.val.1 j.property ≫ deck τ j.val.1 j.property=𝟙 _ :=
     TopCat.ext fun z => Subtype.ext (sq z.val)
   have free (z : j.val.1) : deck τ j.val.1 j.property z≠z :=
     fun eq => fr z.val (congrArg Subtype.val eq)
-  exact HigherNormalChainFillings.fill _ round free (fun k => off _ _ (by omega))
+  exact HigherNormalChainFillings.fill _ round free (fun k => off (v (Fin.last (r+1))) (c+(r+1)+k) (by omega))
 
-local notation "fill" => filling τ G N A D H sq fr off
+local notation "fill" => filling τ «G» N A «D» H sq fr off
 
 /-- The next layer fills exactly the computed discrepancy, without
 altering either endpoint or the comparison on any proper face. -/
-def advance : Layer τ G N A D (r+1) where
+def advance : Layer τ «G» N A «D» (r+1) where
   obstruction := gap
-  hom k t eq := transport τ G N eq (fun v => ModuleCat.ofHom ((fill v).term k))
-  faces := discrepancy_faces τ G N A D H
+  hom k t eq := transport τ «G» N eq (fun v => ModuleCat.ofHom ((fill v).term k))
+  faces := discrepancy_faces τ «G» N A «D» H
   at_zero := by
     intro t eq
     subst t
@@ -155,26 +158,27 @@ def advance : Layer τ G N A D (r+1) where
     intro x
     have h := (fill v).at_succ k x
     change _=gap (k+1) _ _ v x-parity (r+1) • (fill v).term k ((source τ (N (v 0))).d (k+1) k x)
-    simpa only [source,SignedChainComplex.complex_d] using h
+    simp only [source,SignedChainComplex.complex_d]
+    exact h
 
 section Start
 
-variable (L R : ∀ i,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
+variable (L R : ∀ i,Operator (deck τ (N i).val.1 (N i).property) c (region τ «G» (N i)))
   (left : ∀ k (v : Flag I 0),A.value 0 k (c+k) rfl v=ModuleCat.ofHom ((L (v 0)).value k))
-  (right : ∀ k (v : Flag I 0),D.value 0 k (c+k) rfl v=ModuleCat.ofHom ((R (v 0)).value k))
+  (right : ∀ k (v : Flag I 0),«D».value 0 k (c+k) rfl v=ModuleCat.ofHom ((R (v 0)).value k))
   (vertex : ∀ i,Comparison (L i) (R i))
 
 /-- At flag dimension zero use the specified geometric comparison of
 the actual two local operators. This includes its full simplex prism. -/
-def first : Layer τ G N A D 0 where
+def first : Layer τ «G» N A «D» 0 where
   obstruction := diff 0
-  hom k t eq := transport τ G N eq (fun v => ModuleCat.ofHom ((vertex (v 0)).hom k))
+  hom k t eq := transport τ «G» N eq (fun v => ModuleCat.ofHom ((vertex (v 0)).hom k))
   faces _ _ _ := rfl
   at_zero := by
     intro t eq
     subst t
     funext v
-    change _=A.value 0 0 c rfl v-D.value 0 0 c rfl v
+    change _=A.value 0 0 c rfl v-«D».value 0 0 c rfl v
     rw [left,right]
     apply ModuleCat.hom_ext
     exact LinearMap.ext (vertex (v 0)).at_zero
@@ -182,26 +186,33 @@ def first : Layer τ G N A D 0 where
     intro k t eq
     subst t
     funext v
-    change _=(A.value 0 (k+1) (c+k+1) rfl v-D.value 0 (k+1) (c+k+1) rfl v)-
+    change _=(A.value 0 (k+1) (c+k+1) rfl v-«D».value 0 (k+1) (c+k+1) rfl v)-
       parity 0 • ((source τ (N (v 0))).d (k+1) k ≫ ModuleCat.ofHom ((vertex (v 0)).hom k))
     rw [left,right,show parity 0=(1:ℤ) from rfl,one_smul]
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro x
-    simpa only [source,SignedChainComplex.complex_d] using (vertex (v 0)).at_succ k x
+    change _ = _ - (vertex (v 0)).hom k ((source τ (N (v 0))).d (k+1) k x)
+    simp only [source,SignedChainComplex.complex_d]
+    exact (vertex (v 0)).at_succ k x
 
-def homotopies : (r : ℕ) → Layer τ G N A D r
-  | 0 => first τ G N A D L R left right vertex
-  | r+1 => advance τ G N A D (homotopies r) sq fr off
+def homotopies : (r : ℕ) → Layer τ «G» N A «D» r
+  | 0 => first τ «G» N A «D» L R left right vertex
+  | r+1 => advance τ «G» N A «D» (homotopies r) sq fr off
 
 /-- The discrepancy at every successor uses the comparison at the
 preceding dimension, including its first and last transported faces. -/
 theorem face_formula (r k t : ℕ) (eq : c+(r+1)+k=t) :
-    (homotopies τ G N A D sq fr off L R left right vertex (r+1)).obstruction k t eq=
-      diff (r+1) k t eq-δ ((homotopies τ G N A D sq fr off L R left right vertex r).hom k t (by omega)) := rfl
+    (homotopies τ «G» N A «D» sq fr off L R left right vertex (r+1)).obstruction k t eq=
+      diff (r+1) k t eq-δ ((homotopies τ «G» N A «D» sq fr off L R left right vertex r).hom k t (by omega)) := rfl
 
 end Start
 
+#print axioms discrepancy_faces
+#print axioms discrepancy_zero
+#print axioms discrepancy_succ
+#print axioms advance
+#print axioms first
 #print axioms homotopies
 #print axioms face_formula
 end CriticalEmbedding.Coefficients.NestedFlagHomotopies
