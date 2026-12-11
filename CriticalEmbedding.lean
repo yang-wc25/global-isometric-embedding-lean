@@ -748,6 +748,100 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
     exact (totals b z hz).2.trans (mul_le_mul_of_nonneg_right errorBudget (Real.rpow_nonneg site.positive.le _))
 
 #print axioms CriticalEmbedding.Endpoint.exists_registered_primary_components
+open Filter
+
+/-- Read a variable number of registered atoms without changing their
+enumeration. The determinant reserve pays the overlap exponent. The
+reconstruction depth buys two powers of the current amplitude before
+the summation over active real modes. -/
+theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
+    {idx : Type*} [Fintype idx] {r : ℕ} (par : PhysicalFeedbackParameters n r)
+    (site : MixedPhysicalSite Key idx n M) (ph : Key → M → ℝ) (wv : Key → ℝ)
+    (W : QuarticWeight n M) (m steps : ℕ) (K fee : ℝ≥0)
+    (zero : W.mean = 0) (src : Fin W.count → FixedGaussianMaterial site)
+    (cover : MixedPrimaryCover (site.withMaterialPhases ph wv)
+      (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M))
+    (loss : cover.loss = ((n:ℝ≥0)*2)*⟨par.β,par.beta_pos.le⟩)
+    (owners : ∀ a, (src a).source = cover.source a) (bodies : ∀ a, cover.body a ⊆ (src a).body)
+    (coeff : Fin W.count → ℝ) (hcoeff : ∀ a, 0 ≤ coeff a)
+    (real : ∀ a, W.realField a = coeff a • (src a).onManifold (src a).nativeReal)
+    (wave : ∀ a, W.wavelength a = ((src a).width:ℝ)^2)
+    (width : ∀ a, ((src a).width:ℝ) ≤ 1) (band : ∀ a, site.δ ≤ W.wavelength a)
+    (raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+      ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+      ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (W.wavelength a) (m+2))
+    (buffer : {v : ℝ // 0 < v}) (depth : nativeGridFeedbackDepth n r+1 ≤ steps)
+    (gap : ∀ a, ((src a).width:ℝ)/buffer ≤ site.amplitude^(physicalFeedbackMargin r))
+    (row : Fin W.count → X → X → X → ℝ) (price : Fin W.count → ℝ≥0)
+    (identity : ∀ a, ∀ x ∈ (src a).body, ∀ u v, (src a).spatialSite.sourceProjection site.reference site.σ u v
+      =ᶠ[𝓝 x] ((W.wavelength a)*(((src a).width:ℝ)/buffer)^steps) • row a u v)
+    (regular : ∀ a, ∀ x ∈ (src a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (bounds : ∀ a, ∀ x ∈ (src a).body, ∀ k ≤ m, ∀ u v,
+      site.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (price a:ℝ)*‖u‖*‖v‖)
+    (nativePrice jetPrice : ℝ≥0)
+    (nativeCap : ∀ a, coeff a*(packetTransitionPrice (site.transition (m+2)) (m+2)*
+      spatialPrimaryNativePrice (m+2) ‖(raw a).frequency‖ (raw a).profile) ≤ nativePrice)
+    (jetCap : ∀ a, coeff a*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*price a) ≤ jetPrice)
+    (budget : (cover.countRate:ℝ)*nativePrice ≤ K) (errorBudget : (cover.countRate:ℝ)*jetPrice ≤ fee) :
+    ∃ paid : PrimaryFeedbackComponents (site.withMaterialPhases ph wv) m K fee,
+      paid.selected = (⟨W,sampledPrimaryLabel⟩ : MixedPhysicalWeight Key n M) := by
+  have reserve : (cover.loss:ℝ) ≤ 1/40 := by
+    rw [loss]
+    change (n:ℝ)*2*par.β ≤ 1/40
+    have paid := par.determinant_loss
+    unfold physicalFeedbackMargin at paid
+    linarith only [paid,par.eta_pos,blockExponent_le r]
+  have positive (a : Fin W.count) : W.wavelength a ≠ 0 := by
+    rw [wave a]
+    exact pow_ne_zero 2 (src a).width.2.ne'
+  have located (a : Fin W.count) (b : idx) (z : X)
+      (hit : (site.chart b).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a) :
+      (site.chart b).symm z ∈ (src a).chart.symm '' (src a).body := by
+    change _ ∈ (site.chart (src a).source).symm '' (src a).body
+    rw [owners a]
+    exact image_mono (bodies a) hit
+  refine Endpoint.exists_registered_primary_components (site.withMaterialPhases ph wv) W m K fee
+    zero positive cover nativePrice jetPrice reserve budget errorBudget ?_ ?_
+  · intro b z hz a hit
+    have small : ((raw a).spatial:ℝ) ≤ 1 := by
+      have sq : ((raw a).spatial:ℝ)^2 = ((src a).width:ℝ)^2 := (raw a).width.symm.trans (wave a)
+      exact ((sq_eq_sq₀ (raw a).spatial.2.le (src a).width.2.le).1 sq).le.trans (width a)
+    have observed := (spatialPrimary_observed_native site (src a) (raw a) small (band a) b z hz).1
+    rw [if_pos (located a b z hit)] at observed
+    have he := nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
+    have ht := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
+    have bought := nativePacketBound_nonnegative_smul (src a).real_spec.1 he ht (hcoeff a) observed
+    rw [real a]
+    exact ⟨bought.1.trans (nativeCap a),fun k hk ↦ (bought.2 k hk).trans (nativeCap a)⟩
+  · intro b z hz a hit k hk u v
+    have gain : 2 ≤ physicalFeedbackMargin r*(steps:ℝ) := by
+      have high := mul_le_mul_of_nonneg_left
+        (show ((nativeGridFeedbackDepth n r+1:ℕ):ℝ) ≤ steps by exact_mod_cast depth)
+        (physicalFeedbackMargin_pos r).le
+      linarith only [(nativeGridFeedbackDepth_spec n r).1,high]
+    have ratio := (spatialPrimary_depth_ratio site.positive site.small (sq_nonneg ((src a).width:ℝ))
+      (pow_le_one₀ (src a).width.2.le (width a)) (src a).width.2.le buffer.2 (gap a) steps gain).2
+    obtain ⟨p⟩ := spatialPrimary_projection_row (src a) m steps buffer (price a) (row a)
+      (by simpa only [wave a] using identity a) (regular a) (bounds a) ratio b z hz k hk u v
+    rw [if_pos (located a b z hit)] at p
+    let f := fun y ↦ quarticPacketComponent (site.chart b) u v
+      (linearStrain (I:=IM) site.σ site.reference ((src a).onManifold (src a).nativeReal)) y
+    change Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
+      (linearStrain (I:=IM) site.σ site.reference (W.realField a)) y) z k site.δ
+      ((jetPrice:ℝ)*site.amplitude^(2:ℝ)*(‖u‖*‖v‖)))
+    have actual : (fun y ↦ quarticPacketComponent (site.chart b) u v
+        (linearStrain (I:=IM) site.σ site.reference (W.realField a)) y) = coeff a • f := by
+      rw [real a]
+      exact funext fun y ↦ primary_strain_smul site.reference _ (src a).real_spec.1 site.σ (coeff a) _ _ _ y
+    rw [actual]
+    obtain ⟨jet⟩ := primary_jet_nonnegative_smul (hcoeff a) p
+    refine ⟨⟨jet.window,jet.isOpen,jet.mem,jet.reg,jet.bound.trans ?_⟩⟩
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (jetCap a) (Real.rpow_nonneg site.positive.le (2:ℝ)))
+      (mul_nonneg (norm_nonneg u) (norm_nonneg v))
+
+#print axioms CriticalEmbedding.Endpoint.registered_primary_of_source_rows
+
 end RegisteredPrimary
 
 section SampledPureReturn
