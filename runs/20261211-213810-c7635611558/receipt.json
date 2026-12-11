@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48880283996",
+  "timestamp_utc": "2026-12-11T21:39:27Z",
+  "commit_sha": "13957b67505ad40445ee5145b3f7ad7bfd1afb36",
+  "worker_session": "gh-actions-48880283996",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.atomMap",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.rawMap",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.raw_atom",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.raw_horizontal",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.raw_vertical",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.raw_flip",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.signedMap",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.signed_horizontal",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.signed_vertical",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.diagonalMap",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.totalMap",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.forgetRaw_map",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.forget_map",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.augmentation_square",
+    "CriticalEmbedding.Coefficients.NestedResolutionMaps.raw_attach"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedResolutionMaps.lean": {
+      "bytes": 6457,
+      "git_blob_sha": "77494afb1897e5aeba2ab0346b6a7603cfb3a9a4"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 77.14,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedResolutionMaps",
+      "exit_code": 1,
+      "duration_sec": 74.9,
+      "output_bytes": 1329396
+    }
+  ]
+}
