@@ -188,9 +188,11 @@ theorem originalPacket_rank_at (a : Par) (mark : PaidMark n M lo hi)
   have held : ExactHeldMap n (Gop mark) := hG.1
   have hr : Surjective ((Rop a mark.1 mark.2.1).domRestrict (Gop mark).ker) := hc
   have rank := completePacketOperator_rank names frame (Gop mark) (Rop a mark.1 mark.2.1) held.1 hr
-  have hdim := rank.2
-  rw [held.2.1] at hdim
-  exact ⟨completePacketOperator_onto names frame _ _ held.1 hr,by omega,
+  have hdim : Module.finrank ℝ full.ker + ((2*n-1)-n) = 2*n-1 := rank.2.trans held.2.1
+  have sizes : n + ((2*n-1)-n) = 2*n-1 := by
+    have hn : 0 < n := pos
+    omega
+  exact ⟨completePacketOperator_onto names frame _ _ held.1 hr,Nat.add_right_cancel (hdim.trans sizes.symm),
     completePacketOperator_rightInverse names frame _ _ held.1 hr⟩
 
 /-- Produce the compact slow buffers for the complete physical operator.
@@ -228,7 +230,7 @@ theorem finite_compact_packet_rank_windows
     (onto y hy ζ) names frame
 
 local notation "Angles" => Fin (n/20) → ℝ
-local notation "liftAngles" v => (fun j : Fin (n/20) => ((v j : ℝ) : Real.Angle))
+local notation:max "liftAngles" v:arg => (fun j : Fin (n/20) => ((v j : ℝ) : Real.Angle))
 local notation "StressCoord" => StressCoordinateModel n
 
 variable (a : NormalCoefficientParameters n) (c x : M) (hx : x ∈ (extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).source) (pulse : Icc lo hi)
@@ -238,7 +240,7 @@ variable (a : NormalCoefficientParameters n) (c x : M) (hx : x ∈ (extChartAt �
 private def paidProjection (i : Fin («D».beforePulse+1)) : CriticalEmbedding.E («D».beforePulse+1) →L[ℝ] ℝ :=
   innerSL ℝ ((EuclideanSpace.basisFun (Fin («D».beforePulse+1)) ℝ) i)
 
-local notation "atLift" v => (extChartAt IM c x,v,pulse.val)
+local notation:max "atLift" v:arg => (extChartAt IM c x,v,pulse.val)
 local notation "chartG" => nativeIntegerHeldChart (I := IM) b c «D» raw z m ρ θ d ds δ C code ε
 local notation "eOld" => originalStressFrame (I := IM) b c x hx
 
@@ -269,10 +271,10 @@ theorem fixedAnglePacketChart_read
     hf hs x hx v pulse Q i
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (⟨⟩ | i)
-  · simpa only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
+  · simpa only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
       ContinuousLinearMap.comp_apply,innerSL_apply_apply,EuclideanSpace.basisFun_inner,
       completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply] using paid i.castSucc
-  · simpa only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
+  · simpa only [full,mark,fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,paidProjection,
       ContinuousLinearMap.comp_apply,innerSL_apply_apply,EuclideanSpace.basisFun_inner,
       completePacketOperator,LinearMap.pi_apply,LinearMap.comp_apply,LinearMap.proj_apply] using paid (Fin.last «D».beforePulse)
   · simp only [fixedAnglePacketChart,stackEuclidean_apply,names.apply_symm_apply,ContinuousLinearMap.sum_apply,
@@ -297,9 +299,9 @@ theorem fixedAnglePacketChart_smooth
   intro j
   obtain ⟨i,rfl⟩ := names.symm.surjective j
   rcases i with i | (⟨⟩ | i)
-  · simpa only [names.apply_symm_apply] using
+  · simpa only [names.apply_symm_apply,Function.comp_apply,atMark] using
       (contDiffOn_const (c := paidProjection «D» i.castSucc)).clm_comp held
-  · simpa only [names.apply_symm_apply] using
+  · simpa only [names.apply_symm_apply,Function.comp_apply,atMark] using
       (contDiffOn_const (c := paidProjection «D» (Fin.last «D».beforePulse))).clm_comp held
   · simp only [names.apply_symm_apply]
     apply ContDiffOn.sum (s := Finset.univ)
@@ -378,7 +380,7 @@ theorem ElectedPulseGeometry.local_compression_windows (weight : Fin 4 → M →
     let interval := Icc (materialPulseLower 4) (materialPulseUpper 4)
     ∃ (t : Finset (M×interval)) (U : t → Set (M×interval)) (a : t → Par),
       (univ : Set (M×interval)) ⊆ ⋃ i,U i ∧
-      ∀ i, IsOpen (U i) ∧ IsCompact (closure (U i)) ∧ a i∈Metric.ball 0 rad ∧
+      ∀ i, IsOpen (U i) ∧ IsCompact (closure (U i)) ∧ a i∈Metric.ball (0 : Par) rad ∧
         ∀ y∈closure (U i), ∀ ζ : Ang, let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (y.1,ζ,y.2)
           NativeExactHeldAt «D» raw z m ρ θ d ds b g δ C code ε mark ∧
           Surjective (originalSlowCompression seed «D» raw z m ρ sf θ d ds (materialPulseLower 4) (materialPulseUpper 4)
@@ -388,9 +390,9 @@ theorem ElectedPulseGeometry.local_compression_windows (weight : Fin 4 → M →
   let coords := (Module.finBasis ℝ Par).equivFun.symm.toContinuousLinearEquiv
   let P := coords ⁻¹' Metric.ball (0 : Par) rad
   have hP : 0<volume P := (Metric.isOpen_ball.preimage coords.continuous).measure_pos volume
-    ⟨0,by change coords 0∈Metric.ball 0 rad; rw [map_zero]; exact Metric.mem_ball_self hr⟩
+    ⟨0,by change coords 0∈Metric.ball (0 : Par) rad; rw [map_zero]; exact Metric.mem_ball_self hr⟩
   let fixed : M → interval := fun _ => ⟨materialPulseLower 4,le_rfl,(materialPulseInterval 4).2.1.le⟩
-  have rank (a : Par) (ha : a∈Metric.closedBall 0 rad) (i : OldLine n) (x : M) :
+  have rank (a : Par) (ha : a∈Metric.closedBall (0 : Par) rad) (i : OldLine n) (x : M) :
       3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range := by
     have receipt := (fields a ha).1 1 le_rfl fixed (fun _ => 0) 0 0 (fun _ => 1) (fun _ => 0)
     exact (receipt.2.2.2.2.1 i x).1
