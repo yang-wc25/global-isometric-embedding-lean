@@ -1221,7 +1221,7 @@ theorem ObservedFixedQuarticEndpoint.embedded_starts
 section AngularProductLaw
 
 open MeasureTheory MeasureTheory.Measure Endpoint
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {s : ℕ} (dim : Fin s→ℕ)
 local notation "Z" j:arg => NativeMarkSource 96 (dim j)
@@ -1243,7 +1243,7 @@ theorem materialSheetKey_continuous (j : Fin s) : Continuous (materialSheetKey d
 
 /-- The mass of the unused factors is the only multiplier in the pushforward
 of the original compact product measure. -/
-def materialOtherMass (j : Fin s) : ℝ≥0∞ :=
+def materialOtherMass (j : Fin s) : ENNReal :=
   ∏ k∈Finset.univ.erase j,law k (body k)
 
 theorem materialProduct_marginal
@@ -1282,14 +1282,14 @@ def materialProductWeight (j : Fin s) : ℝ≥0 := ((materialOtherMass dim law b
 
 def materialProductLaw (j : Fin s) : Measure (materialProductBody dim body) :=
   (compactMaterialHaar (materialProductBody dim body) (Measure.pi law)).withDensity
-    (fun _ => (materialProductWeight dim law body j : ℝ≥0∞))
+    (fun _ => (materialProductWeight dim law body j : ENNReal))
 
 theorem materialProductLaw_project [∀ j,(law j).IsAddHaarMeasure]
     (compact : ∀ j,IsCompact (body j)) (mass : ∀ j,0<law j (body j)) (j : Fin s) :
     (materialProductLaw dim law body j).map (materialSheetKey dim body j)=compactMaterialHaar (body j) (law j) := by
   let c := materialOtherMass dim law body j
   have hc := materialOtherMass_regular dim law body compact mass j
-  have coeff : (materialProductWeight dim law body j : ℝ≥0∞)=c⁻¹ :=
+  have coeff : (materialProductWeight dim law body j : ENNReal)=c⁻¹ :=
     ENNReal.coe_toNNReal (ENNReal.inv_ne_top.mpr hc.1)
   unfold materialProductLaw
   rw [withDensity_const,Measure.map_smul _ (materialSheetKey_continuous dim body j).measurable.aemeasurable,
@@ -1300,7 +1300,7 @@ end AngularProductLaw
 section CommonMaterialMenu
 
 open MeasureTheory Endpoint
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   {F : M→CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
@@ -1342,7 +1342,7 @@ private theorem MaterialHaarRoom.density_strict (j:Fin P.count) : 0<(P.density j
     intro z
     have erased : P.commonLaw j=0 := by
       change (compactMaterialHaar P.commonBody P.commonHaar).withDensity
-        (fun _=>(P.density j:ℝ≥0∞))=0
+        (fun _=>(P.density j:ENNReal))=0
       simp [z]
     have eq:=congrArg (fun ν:Measure ↥(bodies j)=>ν univ)
       (P.law_projection haar compact j)
@@ -1700,7 +1700,7 @@ end GaussianHaarPacket
 section LocalHaarSources
 
 open Endpoint GaussianPrimary MeasureTheory Metric
-open scoped NNReal ENNReal
+open scoped NNReal
 
 variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   {F : M→CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
@@ -1743,7 +1743,7 @@ end LocalHaarSources
 section SpatialFamilyOnRoom
 
 open Endpoint GaussianPrimary MeasureTheory Metric
-open scoped NNReal ENNReal
+open scoped NNReal
 
 variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   {I : Type*} [Fintype I] (site : MixedPhysicalSite (ℕ⊕ℕ) I n M) (i : I)
@@ -1932,7 +1932,7 @@ end SpatialFamilyOnRoom
 section SelectedSourceBall
 
 open Endpoint GaussianPrimary MeasureTheory Metric
-open scoped NNReal ENNReal
+open scoped NNReal
 variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   {I : Type*} [Fintype I] (site : MixedPhysicalSite (ℕ⊕ℕ) I n M) (i : I)
   {F : M→CriticalEmbedding.E (criticalDim n)} {σ : ℝ} {N : NormalMeanChart S h F (site.chart i) σ}
@@ -2188,7 +2188,7 @@ end SelectedSourceBall
 section ActualMixedSource
 
 open Endpoint GaussianPrimary MeasureTheory Metric
-open scoped ENNReal NNReal
+open scoped NNReal
 
 /-- One reached material chart and one fixed ball for all later table
 orders. The original center and the drawn angular radius are recorded
@@ -2954,7 +2954,7 @@ theorem positionMassRead_masked_slot (A : GrowingPrimaryMenu J P n)
 section Integrated
 
 open MeasureTheory Metric
-open scoped ENNReal NNReal
+open scoped NNReal
 variable {Ω : Type*} [NormedAddCommGroup Ω] [NormedSpace ℝ Ω] [FiniteDimensional ℝ Ω]
   [MeasurableSpace Ω] [BorelSpace Ω] {Kθ : Set Ω}
 
@@ -3113,7 +3113,7 @@ section GaussianCorrectionMoments
 
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 open GaussianPrimary MeasureTheory
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {Θ L I : Type*} [Fintype L] [Fintype I]
   [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] [FiniteDimensional ℝ Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -3237,7 +3237,7 @@ end GaussianCorrectionMoments
 section PlacedFiniteMaterialTables
 
 open Endpoint GaussianPrimary MeasureTheory Metric
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {L : Type*} [Fintype L] {h : ℕ}
   {S₀ : Type} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
@@ -4167,7 +4167,7 @@ end PlacedFiniteMaterialTables
 section GlobalReachedGaussianTables
 
 open Endpoint GaussianPrimary MeasureTheory Metric CriticalEmbedding.Convergence Convergence.Smoothing
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {L : Type*} [Fintype L] {h : ℕ}
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -5564,7 +5564,7 @@ end OriginalAngularTaylor
 section OriginalIntegratedTaylor
 
 open Endpoint GaussianPrimary CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing MeasureTheory
-open scoped NNReal ENNReal
+open scoped NNReal
 
 variable {Ω J : Type*} [NormedAddCommGroup Ω] [NormedSpace ℝ Ω] [FiniteDimensional ℝ Ω]
     [MeasurableSpace Ω] [BorelSpace Ω] {Kθ : Set Ω} [Fintype J]
@@ -5895,7 +5895,7 @@ end JointMaterialPrimary
 section ElectedAngularObservations
 
 open Endpoint GaussianPrimary MeasureTheory Metric IsManifold
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {L : Type*} [Fintype L] {h : ℕ}
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -5994,7 +5994,7 @@ end ElectedAngularObservations
 section PositiveMaterialWidth
 
 open Endpoint GaussianPrimary MeasureTheory Metric CriticalEmbedding.Convergence
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {Ω L I : Type*} [NormedAddCommGroup Ω] [NormedSpace ℝ Ω] [FiniteDimensional ℝ Ω]
   [MeasurableSpace Ω] [BorelSpace Ω] [Fintype I] [Fintype L] {Kθ : Set Ω}
@@ -6180,7 +6180,7 @@ end PositiveMaterialWidth
 section TranslatedGaussianRemainder
 
 open Endpoint GaussianPrimary MeasureTheory Metric CriticalEmbedding.Convergence
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {Ω : Type*} [NormedAddCommGroup Ω] [NormedSpace ℝ Ω]
   [FiniteDimensional ℝ Ω] [MeasurableSpace Ω] [BorelSpace Ω] {Kθ : Set Ω}
@@ -6580,7 +6580,7 @@ end GrowingCutoffSlots
 section FullOffsetRemainder
 
 open Endpoint GaussianPrimary CriticalEmbedding.Convergence MeasureTheory Metric
-open scoped NNReal ENNReal
+open scoped NNReal
 
 private theorem escaping_power_gaussian (ν:ℝ) (pos:0<ν) (k:ℕ) {λ₀:ℝ} (hλ:0<λ₀)
     {d:ℝ} (hd:d∈Ioc (0:ℝ) 1) (y:Model) (outer:1≤‖d^ν • y‖) :
@@ -6898,7 +6898,7 @@ end FullOffsetRemainder
 section PhysicalBandGaussianPlans
 
 open Endpoint GaussianPrimary MeasureTheory Metric CriticalEmbedding.Convergence
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {Ω L I : Type*} [NormedAddCommGroup Ω] [NormedSpace ℝ Ω] [FiniteDimensional ℝ Ω]
   [MeasurableSpace Ω] [BorelSpace Ω] [Fintype I] [Fintype L] {Kθ : Set Ω}
@@ -7116,7 +7116,7 @@ end PhysicalBandGaussianPlans
 section ReachedBandPositions
 
 open Endpoint GaussianPrimary MeasureTheory Metric IsManifold CriticalEmbedding.Convergence
-open scoped ENNReal NNReal
+open scoped NNReal
 
 variable {L : Type*} [Fintype L] {h : ℕ}
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -27090,18 +27090,18 @@ of any single sampled point is allowed. -/
 theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) [∀i,MeasurableSpace (X i)]
     (μ:∀i,Measure (X i)) [∀i,IsFiniteMeasure (μ i)] (U:∀i,Set (X i))
     (meas:∀i,MeasurableSet (U i)) (reserve:ℝ≥0) (rp:0<reserve)
-    (floor:∀i,(reserve:ℝ≥0∞)≤μ i (U i)) (A:Set ((i:I)→X i)) (ha:MeasurableSet A) :
+    (floor:∀i,(reserve:ENNReal)≤μ i (U i)) (A:Set ((i:I)→X i)) (ha:MeasurableSet A) :
     let law:=fun i=>samplingProbability ((μ i).comap ((↑):U i→X i))
     let read:((i:I)→↥(U i))→((i:I)→X i):=fun x i=>(x i).val
     (Measure.pi law).real (read ⁻¹' A) ≤ (Measure.pi μ).real A/(reserve:ℝ)^Fintype.card I := by
   classical
   intro law read
-  have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
+  have hr:(0:ENNReal)<reserve:=by exact_mod_cast rp
   have hp (i:I):0<μ i (U i):=hr.trans_le (floor i)
   have eqn:=raw_stratum_product_measure X μ U meas hp
   have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
-  have price:(reserve:ℝ≥0∞)^Fintype.card I*(Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
-    have counted:(reserve:ℝ≥0∞)^Fintype.card I ≤∏i,μ i (U i) := by
+  have price:(reserve:ENNReal)^Fintype.card I*(Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
+    have counted:(reserve:ENNReal)^Fintype.card I ≤∏i,μ i (U i) := by
       simpa only [Finset.prod_const,Finset.card_univ] using
         (Finset.prod_le_prod' (s:=Finset.univ) (fun i _=>floor i))
     calc
@@ -27137,10 +27137,10 @@ theorem joint_sampled_section_bound {Key:Type*} [Fintype Key]
     congr 1
     ext x
     simp only [event,Set.mem_preimage,e.symm_apply_apply]
-  have priceBound:(Measure.pi law) bad≤(price:ℝ≥0∞):=by
+  have priceBound:(Measure.pi law) bad≤(price:ENNReal):=by
     rw [pair,Measure.prod_apply_symm eventMeas]
     calc
-      _ ≤ ∫⁻ _y, (price:ℝ≥0∞) ∂outer := lintegral_mono (fun y=>by
+      _ ≤ ∫⁻ _y, (price:ENNReal) ∂outer := lintegral_mono (fun y=>by
         have cost:=ENNReal.ofReal_le_ofReal (bound y)
         rwa [ofReal_measureReal,ENNReal.ofReal_coe_nnreal] at cost)
       _ = _ := by simp [outer]
@@ -27151,7 +27151,7 @@ bound. The remaining nodes retain their actual independent stratum laws. -/
 theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [∀i,MeasurableSpace (X i)]
     (μ:∀i,Measure (X i)) [∀i,IsFiniteMeasure (μ i)] (U:∀i,Set (X i))
     (meas:∀i,MeasurableSet (U i)) (reserve:ℝ≥0) (rp:0<reserve)
-    (floor:∀i,(reserve:ℝ≥0∞)≤μ i (U i)) (S:Finset Key) [DecidablePred (·∈S)]
+    (floor:∀i,(reserve:ENNReal)≤μ i (U i)) (S:Finset Key) [DecidablePred (·∈S)]
     (B:Set ((i:Key)→X i)) (badMeas:MeasurableSet B) (price:ℝ≥0)
     (sections:let e:=MeasurableEquiv.piEquivPiSubtypeProd X (·∈S)
       ∀y:(i:{j:Key//j∉S})→↥(U i.val), (Measure.pi (fun i:↥S=>μ i.val)).real
@@ -27166,7 +27166,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
       Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:Key):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
-  have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
+  have hr:(0:ENNReal)<reserve:=by exact_mod_cast rp
   letI (i:Key):IsProbabilityMeasure (law i):=samplingProbability_univ (fiber i)
     ((total i).trans_ne ((hr.trans_le (floor i)).ne'))
   let e:=MeasurableEquiv.piEquivPiSubtypeProd X (·∈S)
@@ -27530,7 +27530,7 @@ theorem registered_mixed_angular_radial_bound {X Y I V S:Type*} [MeasurableSpace
     (two:2≤Fintype.card I) (u:X→StrongDual ℝ V) (v:Y→StrongDual ℝ V)
     (shift:StrongDual ℝ V) (c₁ c₂:ℝ) {h η ρ a r κ gain:ℝ} (hp:0<h)
     (scale:0<ρ) (positive:0<a) (small:a≤r) (floor:0<κ) (nonneg:0≤gain)
-    (first:ρ≤|c₁|) (second:ρ≤|c₂|) (angularPrice:ℝ≥0∞) :
+    (first:ρ≤|c₁|) (second:ρ≤|c₂|) (angularPrice:ENNReal) :
     let n:=Fintype.card I
     let p:=fun ξ=>(nativeRegisteredPencilMatrix j β rows ξ).det
     let weak:Set (X×Y):={z | |(fderiv ℝ (fderiv ℝ p) (u z.1) (v z.2)) (v z.2)| < 2*κ*h^(η/2)}
@@ -27600,8 +27600,8 @@ theorem native_radial_pair_read {k l:ℕ}
       let y:=nativeRadialSourceSplit l z.2.val
       ((x.1,y.1),(x.2,y.2))) input ((oldX.prod oldY).prod (radial.prod radial)) := by
   intro oldX oldY radial input
-  letI hx : IsFiniteMeasure oldX:=⟨by change μ.restrict K univ<∞;rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
-  letI hy : IsFiniteMeasure oldY:=⟨by change ν.restrict L₁ univ<∞;rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
+  letI hx : IsFiniteMeasure oldX:=⟨by change μ.restrict K univ<(⊤ : ENNReal);rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
+  letI hy : IsFiniteMeasure oldY:=⟨by change ν.restrict L₁ univ<(⊤ : ENNReal);rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
   letI hr : IsProbabilityMeasure radial:=⟨by change volume.restrict nativeRadialInterval univ=1
                                             rw [Measure.restrict_apply_univ,nativeRadialInterval_mass]⟩
   letI:=nativeRadialLaw_haar μ
@@ -27792,7 +27792,7 @@ def radialMomentSheet {k:ℕ} (arity:Fin k→ℕ) (j:Fin k) :
     radialMomentBody arity→nativeRadialBody (nativeSamplingUnitBall (arity j)) :=
   materialSheetKey (fun l=>arity l+1) (fun l=>nativeRadialBody (nativeSamplingUnitBall (arity l))) j
 
-noncomputable def radialOtherSheetMass {k:ℕ} (arity:Fin k→ℕ) (j:Fin k):ℝ≥0∞:=
+noncomputable def radialOtherSheetMass {k:ℕ} (arity:Fin k→ℕ) (j:Fin k):ENNReal:=
   ∏l∈Finset.univ.erase j,nativeRadialLaw (volume:Measure (NativeMarkSource 96 (arity l)))
     (nativeRadialBody (nativeSamplingUnitBall (arity l)))
 
@@ -28379,7 +28379,7 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
     [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
     (Θ:Key→Type*) [∀a,MeasurableSpace (Θ a)] (μ:∀a,Measure (Θ a)) [∀a,IsFiniteMeasure (μ a)]
     (U:∀a,Set (Θ a)) (openU:∀a,MeasurableSet (U a)) (reserve:ℝ≥0) (rp:0<reserve)
-    (floor:∀a,(reserve:ℝ≥0∞)≤μ a (U a))
+    (floor:∀a,(reserve:ENNReal)≤μ a (U a))
     (tensor:S₀≃ₗ[ℝ]SymmetricSquare V) (basis:I→StrongDual ℝ V) (rows:I→S₀)
     (m:Key→₀ℤ) (c:Key→ℝ) (freq:∀a,Θ a→StrongDual ℝ V) (meas:∀a,Measurable (freq a))
     (a b:Key) (ha:a∈m.support) (hb:b∈m.support) (ne:a≠b) (tol:ℝ) (cost:ℝ≥0)
@@ -28458,7 +28458,7 @@ private theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [
 private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [DecidableEq Key]
     (Θ:Key→Type*) [∀a,MeasurableSpace (Θ a)] (μ:∀a,Measure (Θ a)) [∀a,IsFiniteMeasure (μ a)]
     (U:∀a,Set (Θ a)) (opened:∀a,MeasurableSet (U a)) (reserve:ℝ≥0) (rp:0<reserve)
-    (floor:∀a,(reserve:ℝ≥0∞)≤μ a (U a)) (a:Key) (B:Set (Θ a)) (meas:MeasurableSet B)
+    (floor:∀a,(reserve:ENNReal)≤μ a (U a)) (a:Key) (B:Set (Θ a)) (meas:MeasurableSet B)
     (cost:ℝ≥0) (unrestricted:(μ a).real B≤cost):
     let law:=fun i=>samplingProbability ((μ i).comap ((↑):U i→Θ i))
     (Measure.pi law).real {x|(x a).val∈B}≤(cost:ℝ)/reserve := by
@@ -28492,7 +28492,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
     [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
     (Θ:Key→Type*) [∀a,MeasurableSpace (Θ a)] (μ:∀a,Measure (Θ a)) [∀a,IsFiniteMeasure (μ a)]
     (U:∀a,Set (Θ a)) (opened:∀a,MeasurableSet (U a)) (reserve:ℝ≥0) (rp:0<reserve)
-    (floor:∀a,(reserve:ℝ≥0∞)≤μ a (U a))
+    (floor:∀a,(reserve:ENNReal)≤μ a (U a))
     (tensor:S₀≃ₗ[ℝ]SymmetricSquare V) (basis:QuarticStratumTest Key→I→StrongDual ℝ V)
     (rows:QuarticStratumTest Key→I→S₀) (ratio:∀a,Θ a→ℝ)
     (freq:∀e:QuarticStratumTest Key,∀a,Θ a→StrongDual ℝ V)
@@ -28562,7 +28562,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
         letI:=finite i
         apply samplingProbability_univ
         rw [Measure.comap_subtype_coe_apply (opened i) _ univ]
-        simpa using ((show (0:ℝ≥0∞)<reserve by exact_mod_cast rp).trans_le (floor i)).ne'
+        simpa using ((show (0:ENNReal)<reserve by exact_mod_cast rp).trans_le (floor i)).ne'
       exact (measureReal_mono subset).trans (charged.trans
         (le_add_of_nonneg_left (div_nonneg single.property reserve.property)))
 
@@ -28625,7 +28625,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
   letI (a:Key):IsProbabilityMeasure (law a):=prob a
   letI (a:Key):IsFiniteMeasure (μ a):=(compactMaterialHaar_spec _ _
     (isCompact_univ_pi (fun j=>nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity a.2.1 j))))).1
-  have floor (a:Key):(reserve:ℝ≥0∞)≤μ a (U a):=by
+  have floor (a:Key):(reserve:ENNReal)≤μ a (U a):=by
     simpa only [ENNReal.ofReal_coe_nnreal] using (openU a).2.2
   let tests:=registeredClusterTests zone
   let bad:=fun e:QuarticStratumTest Key=> (fun x:(j:Fin 4)→↥(U (e.2 j))=>fun j=>(x j).val) ⁻¹'
@@ -35813,7 +35813,7 @@ private theorem physical_cut_seminorm_price
       have price:=mode a
       have h:physicalOccupationHeight a≤(«D»:ℝ)+1 := by
         dsimp [physicalOccupationHeight];exact_mod_cast (show 1+∑i,a i≤«D»+1 by have:= (mem a).mp ha;omega)
-      exact mul_le_mul (by simpa using lp.norm_apply_le_norm (by norm_num : (2:ℝ≥0∞)≠0) (B.repr (S p)) a)
+      exact mul_le_mul (by simpa using lp.norm_apply_le_norm (by norm_num : (2:ENNReal)≠0) (B.repr (S p)) a)
         (price.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (zero_le_one.trans (physicalOccupationHeight_one a)) h q) hr))
         (apply_nonneg _ _) (norm_nonneg _)
     _≤((«D»:ℝ)+1)^n*(‖S p‖*(R*((«D»:ℝ)+1)^q)) := by
@@ -35832,7 +35832,7 @@ private theorem physical_source_weighted_l1
   intro a
   have h:0<physicalOccupationHeight a:=zero_lt_one.trans_le (physicalOccupationHeight_one a)
   have coeff:‖B.repr (g.toLp 2 volume) a‖≤‖g.toLp 2 volume‖ := by
-    simpa using lp.norm_apply_le_norm (by norm_num : (2:ℝ≥0∞)≠0) (B.repr (g.toLp 2 volume)) a
+    simpa using lp.norm_apply_le_norm (by norm_num : (2:ENNReal)≠0) (B.repr (g.toLp 2 volume)) a
   have same:‖B.repr (g.toLp 2 volume) a‖=physicalOccupationHeight a^(Q+2*n)*‖B.repr (f.toLp 2 volume) a‖ := by
     rw [read,norm_mul,norm_pow];simp [physicalOccupationHeight]
   rw [same,pow_add] at coeff
@@ -38667,7 +38667,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     simpa only [k,metric z hz,row] using read z hz u w
 
 open MeasureTheory MvPolynomial
-open scoped ENNReal
+
 private def physicalOffsetOscillator :
     SchwartzMap Model ℂ →L[ℂ] SchwartzMap Model ℂ :=
   ContinuousLinearMap.id ℂ _ + ∑ i : Fin n,
@@ -38732,7 +38732,7 @@ theorem exists_physical_offset_occupation_price (Q : ℕ) :
       ‖B.repr (f.toLp 2 volume) α‖*physicalOccupationHeight α^Q ≤ ‖T f‖*weights α := by
     have height := zero_lt_one.trans_le (physicalOccupationHeight_one α)
     have coeff : ‖B.repr (T f) α‖ ≤ ‖T f‖ := by
-      simpa using lp.norm_apply_le_norm (by norm_num : (2 : ℝ≥0∞) ≠ 0) (B.repr (T f)) α
+      simpa using lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) (B.repr (T f)) α
     change ‖B.repr (((physicalOffsetOscillator (n:=n)^(Q+2*n)) f).toLp 2 volume) α‖ ≤ ‖T f‖ at coeff
     rw [powers,norm_mul,norm_pow] at coeff
     have base : ‖((1+∑ i,α i : ℕ) : ℂ)‖ = physicalOccupationHeight α := by
@@ -39822,8 +39822,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   let other:Idx:=⟨i₂,s₂,b.room,b.center⟩
   letI:μ.IsAddHaarMeasure:=haar _ _ _
   letI:ν.IsAddHaarMeasure:=haar _ _ _
-  have mf:μ K≠∞:=(show IsCompact K from compact _ _ _).measure_lt_top.ne
-  have nf:ν L₂≠∞:=(show IsCompact L₂ from compact _ _ _).measure_lt_top.ne
+  have mf:μ K≠(⊤ : ENNReal):=(show IsCompact K from compact _ _ _).measure_lt_top.ne
+  have nf:ν L₂≠(⊤ : ENNReal):=(show IsCompact L₂ from compact _ _ _).measure_lt_top.ne
   have pos:0<radius:=mul_pos rp (Real.rpow_pos_of_pos hp _)
   have small:radius≤r:=mul_le_of_le_one_right rp.le (Real.rpow_le_one hp.le one par.beta_pos.le)
   have quad:=qbound i₂ s₂ b.room b.center
@@ -39836,8 +39836,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   have analytic:=mixed_radial_sublevel_power hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
     A B (min_le_left _ _) (min_le_right _ _)
   have finite₁:μ K*(ENNReal.ofReal ((radius^dimension other)⁻¹)*
-      ENNReal.ofReal (C*(h^(par.η/2))^((m:ℝ)⁻¹)))≠∞:=ENNReal.mul_ne_top mf (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
-  have finite₂:μ K*ν L₂*ENNReal.ofReal (radius⁻¹^2*factor*h^(par.η/(4*(n:ℝ))))≠∞:=ENNReal.mul_ne_top (ENNReal.mul_ne_top mf nf) ENNReal.ofReal_ne_top
+      ENNReal.ofReal (C*(h^(par.η/2))^((m:ℝ)⁻¹)))≠(⊤ : ENNReal):=ENNReal.mul_ne_top mf (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
+  have finite₂:μ K*ν L₂*ENNReal.ofReal (radius⁻¹^2*factor*h^(par.η/(4*(n:ℝ))))≠(⊤ : ENNReal):=ENNReal.mul_ne_top (ENNReal.mul_ne_top mf nf) ENNReal.ofReal_ne_top
   have reduced:=ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨finite₁,finite₂⟩) raw
   rw [ENNReal.toReal_add finite₁ finite₂] at reduced
   simp only [ENNReal.toReal_mul,ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg pos.le _)),
