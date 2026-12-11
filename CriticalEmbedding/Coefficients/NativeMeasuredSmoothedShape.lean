@@ -356,7 +356,7 @@ def OriginalRefinedShapeStates
     EndpointReferenceTable atlas blocks centers terminalWidth Fout budget guard positive ∧
     ∀ j (state : State),PhysicalIterationStandard atlas centers terminalWidth small blocks.block g
       Fout ((terminalWidth:ℝ)*αt) j state →
-      state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard positive →
       state.amplitude≤finiteExitCap atlas blocks budget guard positive j →
       ‖state.low atlas centers terminalWidth‖≤guard →
       PhysicalAnalyticState atlas centers terminalWidth blocks.block g Fout αt L α₀ guard j state ∧
@@ -2179,7 +2179,7 @@ def OriginalSignedIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre
         ∃ hx : x∈(extChartAt IM (chart i)).source,∀ stage (state : State),
           PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
             ((terminalWidth:ℝ)*αt) stage state →
-          state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+          state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard positive →
           state.amplitude≤finiteExitCap atlas blocks budget guard positive stage →
           ‖state.low atlas centers terminalWidth‖≤guard →
           PhysicalAnalyticState atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage state ∧
@@ -2208,7 +2208,7 @@ def OriginalRoomSignedIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : F
         ∃ hx : x∈(extChartAt IM (chart i)).source,∀ stage (state : State),
           PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
             ((terminalWidth:ℝ)*αt) stage state →
-          state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+          state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard positive →
           state.amplitude≤finiteExitCap atlas blocks budget guard positive stage →
           ‖state.low atlas centers terminalWidth‖≤guard →
           PhysicalAnalyticState atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage state ∧
@@ -2240,7 +2240,7 @@ def OriginalRoomQuarticIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : 
         ∃ hx : x∈(extChartAt IM (chart i)).source,∀ stage (state : State),
           PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
             ((terminalWidth:ℝ)*αt) stage state →
-          state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+          state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard positive →
           state.amplitude≤finiteExitCap atlas blocks budget guard positive stage →
           ‖state.low atlas centers terminalWidth‖≤guard →
           PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
@@ -2391,7 +2391,7 @@ theorem OriginalRoomQuarticIteration.with_successor_entries
         ∃ hx : x∈(extChartAt IM (chart i)).source,∀ stage (state : State),
           PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
             ((terminalWidth:ℝ)*αt) stage state →
-          state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard positive →
+          state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard positive →
           state.amplitude≤finiteExitCap atlas blocks budget guard positive stage →
           ‖state.low atlas centers terminalWidth‖≤guard →
           state.amplitude≤(if stage=0 then installedQuarticAmplitude atlas blocks requestCaps guard positive else entries stage) ∧
@@ -3972,7 +3972,7 @@ theorem AffineMeasuredShapeChart.normalized_weighted_row
       let fn := fun z => (s:ℝ)⁻¹ • G z-offset
       ContDiffOn ℝ ∞ G Ω → (∀ z∈Ω,Injective (fderiv ℝ fn z)) →
       (∀ z∈B,∀ t:Model,a*‖t‖≤‖fderiv ℝ fn z t‖) → WeightedJetBound I v B (fderiv ℝ fn) P →
-      ∀ H:ℝ,0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn z‖)≤H) →
+      ∀ H:ℝ,0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|μ⁻¹| *‖iteratedFDeriv ℝ (k+2) fn z‖)≤H) →
       ∀ y∈B,B⊆Metric.closedBall y (v:ℝ) → ∀ (actual : Model→ObsOut→L[ℝ] Target)
         (U : ℝ), ‖actual y‖≤U →
       ∀ (N : NormalMeanChart Fibre qFrame F e ((s:ℝ)*μ)),
@@ -4550,7 +4550,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| *P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((tol+‖fast‖+R)*K))*R) := by
@@ -4610,7 +4610,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
       _ ≤ ‖fderiv ℝ field y‖ := mul_le_of_le_one_left (norm_nonneg _) unit
       _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
       _ ≤ ‖fderiv ℝ field y-fast‖+‖fast‖ := norm_add_le _ _
-      _ ≤ tol+‖fast‖ := add_le_add_right hDist _
+      _ ≤ tol+‖fast‖ := add_le_add hDist le_rfl
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   exact purchased inject (fun z hz => (first z (inner hz).1).2) rows H hH
     (fun k hk z hz => curve k hk z (inner hz).1) y hy window actual ((qFrame:ℝ)*2) cap₁
@@ -4700,7 +4700,7 @@ theorem reached_affine_normal_row_at_source_order (d₁ : ℕ) (L α₀ : ℝ) (
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric d₁ K (field y) →
       ∀ M₁:ℝ,‖fderiv ℝ field y‖≤M₁ →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| *P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((M₁+R)*K))*R) := by
@@ -4795,7 +4795,7 @@ theorem reached_affine_normal_row_on_observation (d₁ : ℕ) (L α₀ : ℝ) (h
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric d₁ K (field y) →
       ∀ M₁:ℝ,‖fderiv ℝ field y‖≤M₁ →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| *P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((M₁+R)*K))*R) := by
@@ -4891,7 +4891,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
   intro stage K tol η b eta hb
   let rowPrice := fun (j:ℕ) (p:ℝ) =>
       let V := ∑ i:Fin qFrame,‖materialRowInsertion tensor i‖*
-        (2^(max 1 j)*(((qFrame:ℝ)*2)*p)*(|αt⁻¹|*max L 1))
+        (2^(max 1 j)*(((qFrame:ℝ)*2)*p)*(|αt⁻¹| *max L 1))
       (1+((j:ℝ)+1)*((tol+Kfast+V)*K))*V
   let kernel := fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511
   let M₁ := rowPrice 1 C₁*kernelGainConstant volume kernel J+
@@ -5700,7 +5700,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   obtain ⟨Cf,cf,buyFrame⟩ := exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame 1 α₀ P hα hP
   refine ⟨Kfast,kp,?_⟩
   intro K tol
-  let H := |αt⁻¹|*P
+  let H := |αt⁻¹| *P
   let U₀ := (qFrame:ℝ)*2
   let R := ∑ k:Fin qFrame,‖materialRowInsertion tensor k‖*(2^1*(U₀*Cr)*H)
   let Λ := 1+|(tol+Kfast+R)*K|
@@ -5733,7 +5733,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have slopes : WeightedJetBound 1 one O (fderiv ℝ f₁) P :=
     ⟨hP,fun k hk z hz=>by simpa only [one,one_pow,one_mul] using lowJets k (by omega) z hz⟩
   have curves (k:ℕ) (hk:k≤1) (z:Model) (hz:z∈O) :
-      (one:ℝ)^k*(|αt⁻¹|*‖iteratedFDeriv ℝ (k+2) f₁ z‖)≤H := by
+      (one:ℝ)^k*(|αt⁻¹| *‖iteratedFDeriv ℝ (k+2) f₁ z‖)≤H := by
     have h := mul_le_mul_of_nonneg_left (lowJets (k+1) (by omega) z hz) (abs_nonneg αt⁻¹)
     simpa only [one,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using h
   let baseAt := (base y).comp (strength₁ y)
@@ -6423,7 +6423,7 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| *P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       WeightedJetBound d₁ v S N.row ((1+((d₁:ℝ)+1)*((tol+Kfast+R)*K))*R) := by
@@ -6448,9 +6448,9 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (norm_nonneg _) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add_right (add_le_add_left hfast tol) R) hK
+  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add (le_refl tol) hfast) (le_refl R)) hK
   have acc := mul_le_mul_of_nonneg_right
-    (add_le_add_left (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1)) 1) hR
+    (add_le_add (le_refl (1:ℝ)) (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1))) hR
   refine ⟨actualCost.1.trans acc,?_⟩
   intro k hk z hz
   exact (actualCost.2 k hk z hz).trans acc
@@ -6511,7 +6511,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| *P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
@@ -6549,9 +6549,9 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (norm_nonneg _) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add_right (add_le_add_left hfast tol) R) hK
+  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add (le_refl tol) hfast) (le_refl R)) hK
   have acc := mul_le_mul_of_nonneg_right
-    (add_le_add_left (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1)) 1) hR
+    (add_le_add (le_refl (1:ℝ)) (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1))) hR
   have rowPaid : WeightedJetBound m₁ v S N.row Rrow :=
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
   have drift : ‖fderiv ℝ N.row y-fast‖≤tol := by
@@ -6634,7 +6634,7 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
-      let H := |αt⁻¹|*P
+      let H := |αt⁻¹| *P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
@@ -6675,7 +6675,7 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
       _ ≤ _ := norm_add_le _ _
       _ ≤ _ := add_le_add valueDrift (modelBound.trans (le_max_left _ _))
   have fastCenter : ‖fderiv ℝ N.row y‖≤tol+max Kvalue Kfast :=
-    actualJet.1.trans (add_le_add_left (le_max_right _ _) _)
+    actualJet.1.trans (add_le_add le_rfl (le_max_right _ _))
   have smooth₀ (x:Model) (hx:x∈Metric.closedBall y d₀) : DifferentiableAt ℝ N.row x :=
     (N.rowSmooth.contDiffAt (N.openDomain.mem_nhds (keep hx).1)).differentiableAt (by simp)
   have smooth₁ (x:Model) (hx:x∈Metric.closedBall y d₀) : DifferentiableAt ℝ (fderiv ℝ N.row) x :=
@@ -7451,7 +7451,7 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
       exact (le_max_left _ (_root_.dist (fderiv ℝ N₀.row z) fast)).trans (nearAll z hz).le)
   obtain ⟨N,domain',stress',met',row',frame',fit,agrees⟩ := N₀.forcingPlateau_rank_ball domain
     source smoothSource y t ht (fun z hz=>(body hz).2) (fun z hz=>(atRow z hz).1.1)
-  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add_left capη _
+  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add le_rfl capη
   have atN:y∈N.domain:=fit (Metric.mem_closedBall_self (by positivity))
   have ready:FullMetricRowJetPrice metric (J+513) K (N.row y):=by simpa only [row',val] using early.1
   refine ⟨ht,N,?_,stress'.trans stress,met'.trans met,?_,?_,?_,?_,fun z hz=>⟨(body hz).1,fit hz⟩,
@@ -7479,7 +7479,7 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
       refine ⟨fit hz,?_⟩
       have motion:‖N.row z-N.row y‖≤motionCap:=by simpa only [row',scale₂] using
         move z (show z∈Metric.closedBall y ((2*b)*Real.sqrt (state.amplitude^x)) by simpa only [scale₂] using hz)
-      have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add_left (le_abs_self K) 1)
+      have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add le_rfl (le_abs_self K))
       exact (mul_le_mul fee motion (norm_nonneg _) den.le).trans_lt allowed
     exact ⟨graph,fitGraph,by rw [graphDomain];exact inter_subset_left,projected,included⟩
 
@@ -8943,7 +8943,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
           S⊆V∩e.target ∧ S⊆N.domain ∧ EqOn N.forcing forcing S ∧
           ∀ K:ℝ,FullMetricRowJetPrice metric order K (field y) →
           let R := ∑ k:Fin qFrame,‖materialRowInsertion tensor k‖*
-            (2^m₁*(((qFrame:ℝ)*2)*Cproj)*(|αt⁻¹|*P))
+            (2^m₁*(((qFrame:ℝ)*2)*Cproj)*(|αt⁻¹| *P))
           WeightedJetBound order v S N.row ((1+((order:ℝ)+1)*((tol+‖fast‖+R)*K))*R) := by
   intro m₁ P
   obtain ⟨Cproj,pos,price⟩ := reached_affine_normal_row_price (width:=width) (pulseWidth:=pulseWidth)
@@ -9709,7 +9709,7 @@ theorem materialCollarDifferenceChart_zero_price {S₀ : Type} [NormedAddCommGro
     (covered : ∀ z∈N.domain,mask (eN.symm z)≠0→z∈K)
     (W : ℝ) (paidMask : ForcingJet J v N.domain Z (mask ∘ (eN.symm:Model→M)) W) :
     let uncut := N.materialMeanDifference A table T C 0
-    let fee := |C|*B₀+(2:ℝ)^J*B₁*(‖integerFeedbackStressRead N.stress‖*Bₜ)
+    let fee := |C| *B₀+(2:ℝ)^J*B₁*(‖integerFeedbackStressRead N.stress‖*Bₜ)
     ∃ data : ForcingJet J v N.domain Z uncut fee,
       ForcingJet J v N.domain Z (materialCollarDifferenceChart N K compact inside mask regular maximal
         covered uncut data.smooth).forcing ((2:ℝ)^J*W*fee) := by
@@ -11905,7 +11905,7 @@ theorem MaterialHaarRoom.signed_cover (atCenter : (P.menu y P.atCenter).Signed) 
             (∀ i,A.menu i=menu) ∧ ∀ (b : ℕ) (C : ℝ) (T : StrongDual ℝ Vg) (v : (N.row z).ker),
               A.leading (A.selected b C T) v=T v := by
   letI : Nonempty (Fin P.count) := ⟨⟨0,P.positiveCount⟩⟩
-  have atY : ∀ u : CriticalEmbedding.E n,u≠0 → ∃ j,0<inner ℝ (P.vector y j) u := by
+  have atY : ∀ u : CriticalEmbedding.E n,u≠0 → ∃ j,0< inner ℝ (P.vector y j) u := by
     intro u hu
     obtain ⟨j,hj⟩ := atCenter u hu
     exact ⟨j,(P.vector_eq y P.atCenter j).symm ▸ hj⟩
@@ -12225,11 +12225,11 @@ theorem MaterialHaarRoom.templateRaw_weighted {m:ℕ} (slots:Fin m≃Fin P.count
 before the spatial neighborhood. Continuity of this actual finite family
 only decides the neighborhood on which half of the margin persists. -/
 theorem MaterialHaarRoom.uniform_hull_window (γ M₀:ℝ) (positive:0<γ)
-    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤inner ℝ (P.vector y j) u)
+    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤ inner ℝ (P.vector y j) u)
     (capped:∀ j,‖P.vector y j‖≤M₀) :
     ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆P.window ∧
       ∀ z∈W,(∀ j,‖P.vector z j‖≤M₀+γ/2) ∧
-        (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤inner ℝ (P.vector z j) u) ∧
+        (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤ inner ℝ (P.vector z j) u) ∧
         Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   classical
   letI : Nonempty (Fin P.count) := ⟨⟨0,P.positiveCount⟩⟩
@@ -12243,7 +12243,7 @@ theorem MaterialHaarRoom.uniform_hull_window (γ M₀:ℝ) (positive:0<γ)
     have h : ‖P.vector z-P.vector y‖<γ/2 := by
       simpa only [Metric.mem_ball,dist_zero_right] using hz.2
     exact (norm_le_pi_norm (P.vector z-P.vector y) j).trans h.le
-  have margin (u:CriticalEmbedding.E n) (hu:‖u‖=1) : ∃ j,γ/2≤inner ℝ (P.vector z j) u := by
+  have margin (u:CriticalEmbedding.E n) (hu:‖u‖=1) : ∃ j,γ/2≤ inner ℝ (P.vector z j) u := by
     obtain ⟨j,hj⟩ := floor u hu
     have err := real_inner_le_norm (P.vector y j-P.vector z j) u
     rw [inner_sub_left,hu,mul_one,norm_sub_rev] at err
@@ -12264,14 +12264,14 @@ both mask factors satisfy the zeroth order template price on one open
 neighborhood. The loss of one in the bound is chosen before the state. -/
 theorem MaterialHaarRoom.template_window {m:ℕ} (slots:Fin m≃Fin P.count)
     (γ A B:ℝ) (positive:0<γ)
-    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤inner ℝ (P.vector y j) u)
+    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤ inner ℝ (P.vector y j) u)
     (columns:∀ j,‖(P.menu y P.atCenter).column j‖≤A)
     (reader:‖nativeMeanGraphRead N P.graph P.coordinates y‖≤B) :
     ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆P.window ∧
       ContDiffOn ℝ ∞ (P.templateRaw slots) W ∧
       ∀ z∈W,‖P.templateRaw slots z‖≤max A (max B 1)+1 ∧
         (∀ a:Fin m,∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,
-          γ/2≤inner ℝ ((P.templateRaw slots z a).2.1 ((P.templateRaw slots z a).1 j)) u) ∧
+          γ/2≤ inner ℝ ((P.templateRaw slots z a).2.1 ((P.templateRaw slots z a).1 j)) u) ∧
         Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   have upper (j:Fin P.count) : ‖P.vector y j‖≤B*A := by
     change ‖(nativeMeanGraphRead N P.graph P.coordinates y)
@@ -12456,7 +12456,7 @@ private theorem MaterialHaarRoom.positive_original_column (z : Model) (hz : z∈
     rw [zero,inner_zero_right] at eqn
     exact (N.positive z (P.inDomain hz) v nz).ne' eqn.symm
   obtain ⟨j,hj⟩ := signed u unz
-  change 0<inner ℝ (A.coordinates (N.projectMean z (P.inDomain hz) (A.column j))) u at hj
+  change 0< inner ℝ (A.coordinates (N.projectMean z (P.inDomain hz) (A.column j))) u at hj
   rw [read] at hj
   have trueRead := projected_mean_kernel_read (N:=N) (y:=z) (hy:=P.inDomain hz) (A.column j) q
   have hcol : 0<A.column j v := hj.trans_eq trueRead
@@ -12605,7 +12605,7 @@ theorem MaterialHaarRoom.selectedField_smooth (C : ℝ) (H₀ : Model→StrongDu
   letI : Nonempty (Fin P.count) := ⟨⟨0,P.positiveCount⟩⟩
   have regular (j : Fin P.count) := (P.vector_smooth j).mono sub
   have positive (z : Model) (hz : z∈O) (u : CriticalEmbedding.E n) (hu : u≠0) :
-      ∃ j,0<inner ℝ (P.vector z j) u := by
+      ∃ j,0< inner ℝ (P.vector z j) u := by
     obtain ⟨j,h⟩ := signed z hz u hu
     exact ⟨j,(P.vector_eq z (sub hz) j).symm ▸ h⟩
   have graph := (nativeMeanGraphRead_smooth N P.graph P.coordinates).mono (sub.trans P.inDomain)
@@ -14633,7 +14633,7 @@ theorem OriginalTerminalTemplates.coordinate_haar_floor
       (trace:book.HaarTrace hx stamp kernel frames P),N.stress=j₀ → N.metric y=met →
       (∀ j,_root_.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁) →
       ‖N.frame y‖≤upper → (∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖) →
-      ∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤inner ℝ (P.vector y j) u := by
+      ∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤ inner ℝ (P.vector y j) u := by
   obtain ⟨γ,hγ,cost⟩ := original_cutoff_coordinate_margin_all (atlas:=atlas) basis₀ j₀ g chart charts
     met margin positive
   refine ⟨γ,hγ,?_⟩
@@ -14882,12 +14882,12 @@ private theorem material_moment_strata_eventually
     rw [equal]
     exact h.le
   have margin := (stable (fun i => v (node (first i))) «near»).1
-  have sign (u:V) (hu:u≠0) : ∃ i,0<inner ℝ (v (node i)) u := by
+  have sign (u:V) (hu:u≠0) : ∃ i,0< inner ℝ (v (node i)) u := by
     have hn := norm_pos_iff.mpr hu
     have unit : ‖(‖u‖⁻¹:ℝ) • u‖=1 := by
       simp [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hn),hn.ne']
     obtain ⟨i,hi⟩ := margin _ unit
-    have pos : 0<inner ℝ ((‖u‖⁻¹:ℝ) • u) (v (node (first i))) := hr.trans_le hi
+    have pos : 0< inner ℝ ((‖u‖⁻¹:ℝ) • u) (v (node (first i))) := hr.trans_le hi
     rw [real_inner_smul_left,real_inner_comm] at pos
     exact ⟨first i,(mul_pos_iff_of_pos_left (inv_pos.mpr hn)).mp pos⟩
   refine ⟨positiveMomentRule μ φ (hn.trans_le enough) node sign,rfl,?_⟩
@@ -16964,7 +16964,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     rw [graphDomain]
     refine ⟨fit hz,?_⟩
     have motion:‖N.row z-N.row y‖≤motionCap:=by simpa only [row'] using move z hz
-    have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add_left (le_abs_self K) 1)
+    have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add le_rfl (le_abs_self K))
     exact (mul_le_mul fee motion (norm_nonneg _) den.le).trans_lt allowed
   have rv:N.row y=field y:=by simpa only [row'] using val
   have rd:fderiv ℝ N.row y=fderiv ℝ field y:=by simpa only [row'] using deriv
@@ -16977,7 +16977,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
       (isHaar i) (compact i) (mass i) field (congrFun (met'.trans metAt) y) rv rd nodes source t
       δread ht lim readCap agrees graph fitGraph (by rw [graphDomain];exact inter_subset_left)
       projected included (fun z hz=>by simpa only [row'] using nearAll z hz)
-  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add_left capη _
+  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add le_rfl capη
   have oneCap:1+min 1 η≤2:=by linarith only [min_le_left (1:ℝ) η]
   refine ⟨ht,N,?_,stress'.trans stress,met'.trans metAt,rv,rd,?_,lim,
     fun z hz=>⟨(body hz).1,fit hz⟩,agrees,?_,?_,?_,?_,?_,?_,?_,?_,P,sameWindow,forceP,signed,
@@ -17718,7 +17718,7 @@ def OriginalTerminalTemplates.Anchors.CoordinateMargin (physical γ:ℝ) : Prop 
       ∀ {angularScale:ℝ},anchors.HaarMenu hx stamp kernel frames P angularScale → N.metric y=met →
       (∀ v∈(N.row y).ker,stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm v)
         ((originalChartTensorEquiv j₀ hx).symm v)=1 → ∃ j,physical≤(P.menu y P.atCenter).column j v) →
-      ∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤inner ℝ (P.vector y j) u
+      ∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤ inner ℝ (P.vector y j) u
 
 theorem OriginalTerminalTemplates.Anchors.coordinate_margin
     (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
@@ -18342,7 +18342,7 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
   cost : ∀ z∈domain,‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖≤rawCost
   margin : ∀ z∈domain,∀ a:anchors.TemplateLabels ⟨i,menu.active⟩,∀ u:CriticalEmbedding.E n,‖u‖=1 →
     let raw:=P.templateRaw (menu.slots anchors hx stamp kernel frames) z a
-    ∃ j,γ≤inner ℝ (raw.2.1 (raw.1 j)) u
+    ∃ j,γ≤ inner ℝ (raw.2.1 (raw.1 j)) u
   hull : ∀ z∈domain,Metric.closedBall (0:CriticalEmbedding.E n) γ⊆convexHull ℝ (range (P.vector z))
   accept : ∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁ →
     ‖N.frame z‖<upper → ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost →
@@ -18915,7 +18915,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
   have scalar : (J.factorial:ℝ)*price*(1+((J:ℝ)+1)*H)^J≤col := by
     apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by positivity) hp)
     exact pow_le_pow_left₀ (by positivity)
-      (add_le_add_left (mul_le_mul_of_nonneg_left hH (by positivity)) 1) _
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hH (by positivity))) _
   have priceCol : WeightedJetBound J v Z (fun z=>N.primaryColumn z (P.sheetLaw j) (P.mark j z)) col := by
     refine ⟨actual.1.trans scalar,?_⟩
     intro k hk z hz
@@ -18959,7 +18959,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.physical_margi
     {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost γ:ℝ}
     (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost γ)
     (z:Model) (hz:z∈W.domain) (u:CriticalEmbedding.E n) (unit:‖u‖=1) :
-    ∃ j,γ≤inner ℝ (P.vector z j) u := by
+    ∃ j,γ≤ inner ℝ (P.vector z j) u := by
   let slots:=menu.slots anchors hx stamp kernel frames
   let a:=slots.symm ⟨0,P.positiveCount⟩
   obtain ⟨j,h⟩:=W.margin z hz a u unit
@@ -19062,7 +19062,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.integral_of_ri
   have un:=cpos.trans_le uc
   obtain ⟨j,hj⟩:=W.physical_margin anchors hx stamp kernel frames z hz (‖u‖⁻¹ • u)
     (norm_smul_inv_norm (norm_pos_iff.mp un))
-  have div:γ≤inner ℝ (P.vector z j) u/‖u‖ := by
+  have div:γ≤ inner ℝ (P.vector z j) u/‖u‖ := by
     simpa only [real_inner_smul_right,div_eq_mul_inv,mul_comm] using hj
   have rhs:inner ℝ (P.vector z j) u=N.primaryColumn z (P.sheetLaw j) (P.mark j z) v := by
     rw [P.vector_eq z (W.subset hz) j]
@@ -19337,7 +19337,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)) (upper A B γ:ℝ)
     («near»:_root_.dist (N.row y,fderiv ℝ N.row y) nominal<δ₁)
     (frame:‖N.frame y‖<upper) (hγ:0<γ)
-    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤inner ℝ (P.vector y j) u)
+    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤ inner ℝ (P.vector y j) u)
     (columns:∀ j,‖(P.menu y P.atCenter).column j‖≤A)
     (reader:‖nativeMeanGraphRead N P.graph P.coordinates y‖≤B) :
     Nonempty (menu.TemplateWindow anchors hx stamp kernel frames nominal upper (max A (max B 1)+1) (γ/2)) := by
@@ -19372,7 +19372,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     ((P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [Mraw]; linarith))
     (fun _=>by simpa only [sub_self,norm_zero] using half_pos hγ)
   have margin (z:Model) (hz:z∈W) (u:CriticalEmbedding.E n) (unit:‖u‖=1) :
-      ∃ j,γ/2≤inner ℝ (P.vector z j) u := by
+      ∃ j,γ/2≤ inner ℝ (P.vector z j) u := by
     obtain ⟨j,h⟩:=floor u unit
     have dv:‖P.vector z-P.vector y‖<γ/2:=by simpa only [Metric.mem_ball,dist_zero_right] using hz.2
     have diff:‖P.vector z j-P.vector y j‖≤γ/2:=(norm_le_pi_norm (P.vector z-P.vector y) j).trans dv.le
@@ -19458,7 +19458,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.relative_coordinate_margin
       physical≤column v ∧ ‖column‖≤V*(column v)) :
     let cap:=(max 1 ‖met.toContinuousLinearMap‖)*2*U
     dR*V≤(2*cap)⁻¹ → ∀ u:CriticalEmbedding.E n,‖u‖=1 →
-      ∃ j:Fin P.count,physical/(2*cap)≤inner ℝ (P.vector z j) u := by
+      ∃ j:Fin P.count,physical/(2*cap)≤ inner ℝ (P.vector z j) u := by
   intro cap movement u unit
   have capPos:0<cap:=mul_pos (mul_pos (zero_lt_one.trans_le (le_max_left _ _)) (by norm_num)) hU
   obtain ⟨v,null,energy,a,ha,aCap,all⟩:=menu.center_stress_test anchors hx stamp kernel frames same
@@ -19468,8 +19468,8 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.relative_coordinate_margin
   let R:=nativeMeanGraphRead N P.graph P.coordinates
   have pos:0<T v:=hp.trans_le measured
   have base:T v=a*inner ℝ (R y T) u:=all T
-  have basePos:0<inner ℝ (R y T) u:=pos_of_mul_pos_right (show 0<a*inner ℝ (R y T) u by rw [←base];exact pos) ha.le
-  have cash:T v/cap≤inner ℝ (R y T) u:=(div_le_iff₀ capPos).2 <| by
+  have basePos:0< inner ℝ (R y T) u:=pos_of_mul_pos_right (show 0<a*inner ℝ (R y T) u by rw [←base];exact pos) ha.le
+  have cash:T v/cap≤ inner ℝ (R y T) u:=(div_le_iff₀ capPos).2 <| by
     calc T v=a*inner ℝ (R y T) u:=base
          _≤cap*inner ℝ (R y T) u:=mul_le_mul_of_nonneg_right aCap basePos.le
          _=inner ℝ (R y T) u*cap:=mul_comm _ _
@@ -20870,7 +20870,7 @@ theorem FiniteGaussianChartRooms.original_gaussian_sampling_entrance
     book.original_prepaid_gaussian_bounds hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
   let tolerance:=min initial (δ₁/8)
-  have early:tolerance≤initial:=min_le_left _ _
+  have early:tolerance≤ initial:=min_le_left _ _
   refine ⟨r,hr,tolerance,lt_min hi (div_pos hδ (by norm_num)),early.trans ir,orbit,?_,?_,
     book,δ₁,hδ,small,A,min_le_right _ _,paid⟩
   · intro i w hw x late frame nominal F close
@@ -21007,7 +21007,7 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
     small hr hλ (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
   let tolerance:=min initial (δ₁/8)
-  have early:tolerance≤initial:=min_le_left _ _
+  have early:tolerance≤ initial:=min_le_left _ _
   refine ⟨r,hr,tolerance,lt_min hi (div_pos hδ (by norm_num)),early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
     book,δ₁,hδ,small,A,min_le_right _ _,paid,weak,physical,hphys,γ,hγ,coord,first⟩
   · intro i w hw x late frame nominal F close
@@ -21078,7 +21078,7 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
     small hr hλ (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
   let tolerance:=min initial (δ₁/8)
-  have early:tolerance≤initial:=min_le_left _ _
+  have early:tolerance≤ initial:=min_le_left _ _
   have ht:0<tolerance:=lt_min hi (div_pos hδ (by norm_num))
   obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
     charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
@@ -21551,7 +21551,7 @@ def OriginalQuarticGaussianInstallation
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ maxA≤1 ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ maxA≤1 ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hdebit ε (fun k:Fin bCount=>prefixRatio t k.castSucc) (prefixRatio t (Fin.last bCount)) (totalRatio τ t) held).family A) A fee η u,
             0<A*totalRatio τ t ∧ A*totalRatio τ t≤1 ∧
@@ -21805,7 +21805,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_support_window
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)≤δ₁) :
     ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆P.window ∧
       ∀ z∈W,(∀ j,‖P.vector z j‖≤‖met.symm.toContinuousLinearMap‖*K*M₀+γ/2) ∧
-        (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤inner ℝ (P.vector z j) u) ∧
+        (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤ inner ℝ (P.vector z j) u) ∧
         Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   subst i
   let i := rooms.chart a
@@ -25772,7 +25772,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
   have hη:0<η:=lt_min hOsc ht
   have fit:η+tol≤δ₁/2:=by
     calc
-      η+tol≤tol+tol:=add_le_add_right (min_le_right _ _) _
+      η+tol≤tol+tol:=add_le_add (min_le_right _ _) le_rfl
       _≤δ₁/2:=by linarith only [within,ht]
   have coeffPos:0≤(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀):=
     mul_nonneg (mul_nonneg (norm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
@@ -25932,7 +25932,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
   have hη:0<η:=lt_min hOsc ht
   have fit:η+tol≤δ₁/2:=by
     calc
-      η+tol≤tol+tol:=add_le_add_right (min_le_right _ _) _
+      η+tol≤tol+tol:=add_le_add (min_le_right _ _) le_rfl
       _≤δ₁/2:=by linarith only [within,ht]
   have coeffPos:0≤(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀):=
     mul_nonneg (mul_nonneg (norm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
@@ -26236,7 +26236,7 @@ def OriginalTerminalTemplates.Anchors.QuarticMaterialStages
         ∃ hx:xm∈(extChartAt IM (chart i)).source,∀ stage (state:State),
         PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
           ((terminalWidth:ℝ)*αt) stage state →
-        state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard gpos →
+        state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard gpos →
         state.amplitude≤finiteExitCap atlas blocks budget guard gpos stage →
         ‖state.low atlas centers terminalWidth‖≤guard →
         (stage=0 → state.amplitude≤entry 0) →
@@ -26454,7 +26454,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
         ∃ hx:xm∈(extChartAt IM (chart i)).source,∀ stage (state:State),
         PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
           ((terminalWidth:ℝ)*αt) stage state →
-        state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard gpos →
+        state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard gpos →
         state.amplitude≤finiteExitCap atlas blocks budget guard gpos stage →
         ‖state.low atlas centers terminalWidth‖≤guard →
         let J:=quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
@@ -26604,7 +26604,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angula
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
     smoothFout requestCaps guard gpos starts L α₀ flight)
     (angularAt:ℕ→ℝ→ℝ) (within:∀ j:ℕ,∀ h:ℝ,0<h →
-      h≤installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
+      h≤ installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
     quote.QuarticStagesSelectingWithRowPrices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost)
       (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
@@ -26639,7 +26639,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticSt
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
     smoothFout requestCaps guard gpos starts L α₀ flight)
     (angularAt:ℕ→ℝ→ℝ) (within:∀ j:ℕ,∀ h:ℝ,0<h →
-      h≤installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
+      h≤ installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
     quote.QuarticStagesAtAngularRadiusWithOrders (angularAt:=angularAt) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -26689,7 +26689,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStages
         ∃ hx:xm∈(extChartAt IM (chart i)).source,∀ stage (state:State),
         PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
           ((terminalWidth:ℝ)*αt) stage state →
-        state.amplitude≤installedQuarticAmplitude atlas blocks requestCaps guard gpos →
+        state.amplitude≤ installedQuarticAmplitude atlas blocks requestCaps guard gpos →
         state.amplitude≤finiteExitCap atlas blocks budget guard gpos stage →
         ‖state.low atlas centers terminalWidth‖≤guard →
         let J:=quarticFeedbackBase (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage)
@@ -28161,7 +28161,7 @@ def OriginalTerminalTemplates.Anchors.QuarticMaterialInstallation
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧ τ<early.choose ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ maxA≤1 ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧ maxA≤1 ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hdebit ε (fun k:Fin bCount=>prefixRatio t k.castSucc) (prefixRatio t (Fin.last bCount)) (totalRatio τ t) held).family A) A fee η u,
             0<A*totalRatio τ t ∧ A*totalRatio τ t≤1 ∧
@@ -28460,7 +28460,7 @@ theorem OriginalTerminalTemplates.first_gaussian_material_program
   have hη:0<η:=lt_min hOsc ht
   have fit:η+tol≤δ₁/2:=by
     calc
-      η+tol≤tol+tol:=add_le_add_right (min_le_right _ _) _
+      η+tol≤tol+tol:=add_le_add (min_le_right _ _) le_rfl
       _≤δ₁/2:=by dsimp only [tol]; linarith only [hδ]
   have coeffPos:0≤(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀):=
     mul_nonneg (mul_nonneg (norm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
@@ -28536,7 +28536,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_support_room
       P.count≤∑ l:«ι»,Fintype.card (anchors.Label l true) ∧
       ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆P.window ∧
         ∀ z∈W,(∀ j,‖P.vector z j‖≤‖met.symm.toContinuousLinearMap‖*K*M₀+γ/2) ∧
-          (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤inner ℝ (P.vector z j) u) ∧
+          (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤ inner ℝ (P.vector z j) u) ∧
           Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   intro i center x w₀ V w frame f₀ f₁ actual native paid innerY hy hx σ N yN affine stress metric
     demand force hits «near»
