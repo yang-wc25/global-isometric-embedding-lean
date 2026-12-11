@@ -59,6 +59,28 @@ theorem RegularProjectionGerm.fixed_parameter {S : (P×W)×Z → Y} {p : P} {w :
     exact near G.graph
   · exact inc.continuousAt.tendsto G.section
 
+/-- Varying the additional coordinate cannot lose a direction attained
+by the derivative with that coordinate fixed. -/
+private theorem full_derivative_onto_of_fixed
+    (S : (P×W)×Z → Y) (p : P) (w : W) (z : Z) (sm : ContDiffAt ℝ ∞ S ((p,w),z))
+    (onto : Surjective (fderiv ℝ (fun v : P => S ((v,w),z)) p)) :
+    Surjective (fderiv ℝ (fun q : P×W => S (q,z)) (p,w)) := by
+  let i := fun v : P => (v,w)
+  let ins : P →L[ℝ] P×W := ContinuousLinearMap.inl ℝ P W
+  have inc : HasFDerivAt i ins p := hasFDerivAt_prodMk_left (𝕜 := ℝ) p w
+  let atMark (t : P×W) : Y := S (t,z)
+  let freeze (t : P×W) := (t,z)
+  have ds : DifferentiableAt ℝ S (freeze (p,w)) := sm.differentiableAt (by simp)
+  have df : DifferentiableAt ℝ freeze (p,w) :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) (p,w) z).differentiableAt
+  have d₀ : DifferentiableAt ℝ atMark (i p) := ds.comp (p,w) df
+  have small : fderiv ℝ (fun v : P => S ((v,w),z)) p = (fderiv ℝ atMark (p,w)).comp ins :=
+    (d₀.hasFDerivAt.comp p inc).fderiv
+  intro y
+  obtain ⟨t,ht⟩ := onto y
+  refine ⟨ins t,?_⟩
+  exact (DFunLike.congr_fun small t).symm.trans ht
+
 end NaturalSlice
 namespace Equatorial
 open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -289,26 +311,8 @@ theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemanni
       (integerEnergyValue z.oldRows (AngleLift k.1)) (angular_column_nonzero z.oldRows (AngleLift k.1))
       (Offset fr k.1 (chartLeft basis pivot k.2) u) (fun v h => detect_of_span row Finset.univ
         (span _ count) v (fun i => h i.val)) rank
-  have full : Surjective (fderiv ℝ (fun q : Par => S (q,k)) (0,u)) := by
-    let F (q : Par) : FC := S (q,k)
-    let insertMark (q : Par) := (q,k)
-    let insertPoly (v : Tg) := (v,u)
-    have ds : DifferentiableAt ℝ S (insertMark (0,u)) := baseSm.differentiableAt (by simp)
-    have d₁ : DifferentiableAt ℝ insertMark (0,u) :=
-      (hasFDerivAt_prodMk_left (𝕜 := ℝ) ((0,u) : Par) k).differentiableAt
-    have df : DifferentiableAt ℝ F (insertPoly 0) := by
-      change DifferentiableAt ℝ (S ∘ insertMark) ((0,u) : Par)
-      exact ds.comp ((0,u) : Par) d₁
-    have di : HasFDerivAt insertPoly (ContinuousLinearMap.inl ℝ Tg Pol) 0 :=
-      hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u
-    have h : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 =
-        (fderiv ℝ F (0,u)).comp (ContinuousLinearMap.inl ℝ Tg Pol) :=
-      (df.hasFDerivAt.comp (0 : Tg) di).fderiv
-    intro y
-    obtain ⟨t,ht⟩ := fixed y
-    have atT : fderiv ℝ (fun v : Tg => S ((v,u),k)) 0 t = fderiv ℝ F (0,u) (t,0) :=
-      DFunLike.congr_fun h t
-    exact ⟨(t,0),atT.symm.trans ht⟩
+  have full : Surjective (fderiv ℝ (fun q : Par => S (q,k)) (0,u)) :=
+    full_derivative_onto_of_fixed S (0 : Tg) u k baseSm fixed
   have seen (q : Par×Model) (hq : q∈B ⁻¹' U) :
       S q=0 ↔ Root q.2.1 (chartLeft basis pivot q.2.2) q.1.2 (energyHemisphereFamily R a.val q.1.1) :=
     root_frame_iff (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr _ _ _ _ (ker _ hq).2
