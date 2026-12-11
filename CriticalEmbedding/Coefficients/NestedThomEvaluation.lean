@@ -49,10 +49,27 @@ def atFlag (A : NestedNormalFlags.Array τ «G» nodes r k m) (v : Flag I r) :
 def raw (A : NestedNormalFlags.Array τ «G» nodes r k m) : Raw τ nodes r k →ₗ[ℤ] (relative P).X m :=
   Finsupp.linearCombination ℤ fun s => atFlag τ «G» nodes A s.labels (atom (liftAtom τ nodes s))
 
+private theorem onModuleAtoms {Y : TopCat.{0}} {M : Type*} [AddCommGroup M] [Module ℤ M]
+    (f g : SingularChain Y k →ₗ[ℤ] M) (h : ∀ σ,f (atom σ)=g (atom σ)) (c : SingularChain Y k) : f c=g c := by
+  have e : f=g := by
+    apply Finsupp.lhom_ext
+    intro σ a
+    have ha : Finsupp.single σ a=a • atom σ := by simp [atom,Finsupp.smul_single]
+    rw [ha,map_smul,map_smul,h]
+  exact DFunLike.congr_fun e c
+
+private theorem equalModuleLabels {B : Type*} [AddCommGroup B] [Module ℤ B] (f g : Raw τ nodes r k →ₗ[ℤ] B)
+    (h : ∀ (v : Flag I r) (z : SingularChain (SheetAt τ nodes v) k),
+      f (attach τ nodes v k z)=g (attach τ nodes v k z)) : f=g := by
+  apply Finsupp.lhom_ext
+  intro s a
+  have ha : Finsupp.single s a=a • gen τ nodes s := by simp [gen,Finsupp.smul_single]
+  rw [ha,map_smul,map_smul,← attach_lift τ nodes s,h]
+
 theorem raw_attach (A : NestedNormalFlags.Array τ «G» nodes r k m) (v : Flag I r)
     (z : SingularChain (SheetAt τ nodes v) k) :
     raw τ «G» nodes A (attach τ nodes v k z)=atFlag τ «G» nodes A v z := by
-  refine on_atoms ((raw τ «G» nodes A).comp (attach τ nodes v k)) (atFlag τ «G» nodes A v) ?_ z
+  refine onModuleAtoms ((raw τ «G» nodes A).comp (attach τ nodes v k)) (atFlag τ «G» nodes A v) ?_ z
   intro σ
   rw [LinearMap.comp_apply,attach_atom]
   simp only [raw,gen,Finsupp.linearCombination_single,one_smul,lift_label]
@@ -60,7 +77,7 @@ theorem raw_attach (A : NestedNormalFlags.Array τ «G» nodes r k m) (v : Flag 
 theorem raw_flip (A : NestedNormalFlags.Array τ «G» nodes r k m) (z : Raw τ nodes r k) :
     raw τ «G» nodes A (NestedCarrierResolution.flip τ nodes r k z)= -raw τ «G» nodes A z := by
   have eq : (raw τ «G» nodes A).comp (NestedCarrierResolution.flip τ nodes r k)= -raw τ «G» nodes A := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v q
     simp only [LinearMap.comp_apply,attach_flip,raw_attach,LinearMap.neg_apply]
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last r))))).f m
@@ -86,7 +103,7 @@ theorem evaluate_on_flag (A : NestedNormalFlags.Array τ «G» nodes r k m) (v :
 theorem evaluate_zero (q : Signed τ nodes r k) :
     evaluate τ «G» nodes (0 : NestedNormalFlags.Array τ «G» nodes r k m) q=0 := by
   have eq : raw τ «G» nodes (0 : NestedNormalFlags.Array τ «G» nodes r k m)=0 := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v z
     rw [raw_attach]
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last r))))).f m (0 : (relative (region τ «G» (nodes (v (Fin.last r))))).X m)=0
@@ -97,7 +114,7 @@ theorem evaluate_zero (q : Signed τ nodes r k) :
 theorem evaluate_add (A B : NestedNormalFlags.Array τ «G» nodes r k m) (q : Signed τ nodes r k) :
     evaluate τ «G» nodes (A+B) q=evaluate τ «G» nodes A q+evaluate τ «G» nodes B q := by
   have eq : raw τ «G» nodes (A+B)=raw τ «G» nodes A+raw τ «G» nodes B := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v z
     simp only [LinearMap.add_apply,raw_attach]
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last r))))).f m
@@ -109,20 +126,23 @@ theorem evaluate_add (A B : NestedNormalFlags.Array τ «G» nodes r k m) (q : S
 theorem evaluate_scale (a : ℤ) (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : Signed τ nodes r k) :
     evaluate τ «G» nodes (a • A) q=a • evaluate τ «G» nodes A q := by
   have eq : raw τ «G» nodes (a • A)=a • raw τ «G» nodes A := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v z
-    simp only [LinearMap.smul_apply,raw_attach]
+    rw [raw_attach]
+    change _ = a • raw τ «G» nodes A (attach τ nodes v k z)
+    rw [raw_attach]
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last r))))).f m
       (a • A v (projection (sideDeck τ nodes v) k z))= _
-    exact map_smul _ _ _
+    exact map_zsmul _ _ _
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
-  simp only [evaluate_project,eq,LinearMap.smul_apply]
+  rw [evaluate_project,eq,evaluate_project]
+  rfl
 
 theorem evaluate_target (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : Signed τ nodes r k) :
     (relative P).d m j (evaluate τ «G» nodes A q)=evaluate τ «G» nodes (targetBoundary τ «G» nodes j A) q := by
   have eq : ((relative P).d m j).hom.comp (raw τ «G» nodes A)=
       raw τ «G» nodes (targetBoundary τ «G» nodes j A) := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v z
     simp only [LinearMap.comp_apply,raw_attach]
     exact congrArg (fun f : (relative (region τ «G» (nodes (v (Fin.last r))))).X m ⟶ (relative P).X j =>
@@ -136,7 +156,7 @@ theorem evaluate_source (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : 
       evaluate τ «G» nodes A (verticalD τ nodes r k q) := by
   have eq : raw τ «G» nodes (sourceBoundary τ «G» nodes (k+1) A)=
       (raw τ «G» nodes A).comp (vertical τ nodes r k) := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v z
     simp only [LinearMap.comp_apply,attach_vertical,raw_attach]
     change (relativeMap (regionInto τ «G» (nodes (v (Fin.last r))))).f m
@@ -153,7 +173,7 @@ theorem evaluate_faces (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : S
       evaluate τ «G» nodes A (horizontalD τ nodes r k q) := by
   have eq : raw τ «G» nodes (coboundary τ «G» nodes A)=
       (raw τ «G» nodes A).comp (horizontal τ nodes r k) := by
-    apply equal_on_labels
+    apply equalModuleLabels
     intro v z
     simp only [LinearMap.comp_apply,attach_horizontal,sideSum,LinearMap.sum_apply,
       LinearMap.smul_apply,map_sum,map_smul,raw_attach]
@@ -173,6 +193,9 @@ theorem evaluate_faces (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : S
   exact DFunLike.congr_fun eq z
 
 abbrev Graded (Q : TopPair.{0}) := (j : ℕ) → (relative Q).X j
+
+local instance gradedModule (Q : TopPair.{0}) : Module ℤ (Graded Q) :=
+  Pi.module ℕ (fun i => (relative Q).X i) ℤ
 
 def put (Q : TopPair.{0}) (j : ℕ) : (relative Q).X j →ₗ[ℤ] Graded Q :=
   LinearMap.single ℤ (fun i => (relative Q).X i) j
@@ -200,7 +223,8 @@ theorem gradedD_put_cycle (Q : TopPair.{0}) (j : ℕ) (z : (relative Q).X j)
   | zero => exact gradedD_put_zero Q z
   | succ j =>
     rw [gradedD_put_succ]
-    simpa only [Nat.add_sub_cancel,map_zero] using congrArg (put Q j) cycle
+    change (relative Q).d (j+1) j z = 0 at cycle
+    rw [cycle,map_zero]
 
 /-- A homogeneous term is kept in its actual relative degree. -/
 def graded (A : NestedNormalFlags.Array τ «G» nodes r k m) : Signed τ nodes r k →ₗ[ℤ] Graded P :=
@@ -223,7 +247,7 @@ theorem graded_add (A B : NestedNormalFlags.Array τ «G» nodes r k m) (q : Sig
 theorem graded_scale (a : ℤ) (A : NestedNormalFlags.Array τ «G» nodes r k m) (q : Signed τ nodes r k) :
     graded τ «G» nodes (a • A) q=a • graded τ «G» nodes A q := by
   change put P m (evaluate τ «G» nodes (a • A) q)=_
-  rw [evaluate_scale,map_smul]
+  rw [evaluate_scale,map_zsmul]
   rfl
 
 theorem graded_target_succ (A : NestedNormalFlags.Array τ «G» nodes r k (m+1)) (q : Signed τ nodes r k) :
@@ -276,7 +300,7 @@ def putVertex (k : ℕ) : Signed τ nodes 0 k →ₗ[ℤ] diagonal τ nodes k :=
   (((LinearMap.single ℤ (fun r => (l : ℕ) → Signed τ nodes r l) 0).comp
     (LinearMap.single ℤ (fun l => Signed τ nodes 0 l) k))).codRestrict (diagonal τ nodes k) (by
       intro q r l off
-      change Pi.single 0 (Pi.single k q) r l=0
+      change (Pi.single 0 (Pi.single k q) : (a b : ℕ) → Signed τ nodes a b) r l=0
       by_cases hr : r=0
       · subst r
         rw [Pi.single_eq_same]
@@ -285,12 +309,12 @@ def putVertex (k : ℕ) : Signed τ nodes 0 k →ₗ[ℤ] diagonal τ nodes k :=
       · simp only [Pi.single_eq_of_ne hr,Pi.zero_apply])
 
 theorem putVertex_at (k : ℕ) (q : Signed τ nodes 0 k) : (putVertex τ nodes k q).val 0 k=q := by
-  change Pi.single 0 (Pi.single k q) 0 k=q
+  change (Pi.single 0 (Pi.single k q) : (a b : ℕ) → Signed τ nodes a b) 0 k=q
   rw [Pi.single_eq_same,Pi.single_eq_same]
 
 theorem putVertex_off (k r l : ℕ) (q : Signed τ nodes 0 k) (off : (r,l)≠(0,k)) :
     (putVertex τ nodes k q).val r l=0 := by
-  change Pi.single 0 (Pi.single k q) r l=0
+  change (Pi.single 0 (Pi.single k q) : (a b : ℕ) → Signed τ nodes a b) r l=0
   by_cases hr : r=0
   · subst r
     rw [Pi.single_eq_same]
@@ -358,9 +382,11 @@ local notation "ev" => term τ «G» nodes square free entry edge off
 theorem term_zero_cycle (q : Signed τ nodes 0 0) : gradedD P (ev 0 0 q)=0 := by
   change gradedD P (put P c (evaluate τ «G» nodes ((F 0).term 0) q))=0
   apply gradedD_put_cycle
-  have e := evaluate_target τ «G» nodes (j := c-1) ((F 0).term 0) q
-  rw [(F 0).zero_eq] at e
-  exact e.trans (evaluate_zero τ «G» nodes q)
+  have e := evaluate_target τ «G» nodes (j := (c+0)-1) ((F 0).term 0) q
+  refine e.trans ?_
+  refine (congrArg (fun A : NestedNormalFlags.Array τ «G» nodes 0 0 ((c+0)-1) =>
+    evaluate τ «G» nodes A q) (F 0).zero_eq).trans ?_
+  exact evaluate_zero τ «G» nodes q
 
 def horizontalValue : (r k : ℕ) → Signed τ nodes r k →ₗ[ℤ] Graded P
   | 0,_ => 0
@@ -384,7 +410,12 @@ theorem term_boundary (r k : ℕ) (q : Signed τ nodes r k) :
     | succ k =>
       change gradedD P (graded τ «G» nodes ((F 0).term (k+1)) q)=
         0+((-1:ℤ)^0) • graded τ «G» nodes ((F 0).term k) (verticalD τ nodes 0 k q)
-      rw [zero_add,pow_zero,one_smul,graded_target_succ,(F 0).succ_eq,graded_add]
+      refine Eq.trans ?_ (zero_add _).symm
+      rw [pow_zero,one_smul]
+      refine (graded_target_succ τ «G» nodes (m := (c+0)+k) ((F 0).term (k+1)) q).trans ?_
+      refine (congrArg (fun A : NestedNormalFlags.Array τ «G» nodes 0 (k+1) ((c+0)+k) =>
+        graded τ «G» nodes A q) ((F 0).succ_eq k)).trans ?_
+      rw [graded_add]
       change graded τ «G» nodes (0 : NestedNormalFlags.Array τ «G» nodes 0 (k+1) (c+k)) q+
         graded τ «G» nodes (1 • sourceBoundary τ «G» nodes (k+1) ((F 0).term k)) q= _
       rw [graded_zero,zero_add,graded_scale,one_smul,graded_source]
@@ -393,38 +424,45 @@ theorem term_boundary (r k : ℕ) (q : Signed τ nodes r k) :
     | zero =>
       change gradedD P (graded τ «G» nodes ((F (r+1)).term 0) q)=
         graded τ «G» nodes ((F r).term 0) (horizontalD τ nodes r 0 q)+0
-      rw [add_zero,graded_target_succ]
-      change graded τ «G» nodes (targetBoundary τ «G» nodes ((c+(r+1))-1) ((F (r+1)).term 0)) q= _
-      rw [(F (r+1)).zero_eq,lower_zero,graded_faces]
+      refine Eq.trans ?_ (add_zero _).symm
+      refine (graded_target_succ τ «G» nodes (m := c+r) ((F (r+1)).term 0) q).trans ?_
+      refine (congrArg (fun A : NestedNormalFlags.Array τ «G» nodes (r+1) 0 ((c+(r+1))-1) =>
+        graded τ «G» nodes A q) (F (r+1)).zero_eq).trans ?_
+      rw [lower_zero,graded_faces]
     | succ k =>
       change gradedD P (graded τ «G» nodes ((F (r+1)).term (k+1)) q)=
         graded τ «G» nodes ((F r).term (k+1)) (horizontalD τ nodes r (k+1) q)+
         ((-1:ℤ)^(r+1)) • graded τ «G» nodes ((F (r+1)).term k) (verticalD τ nodes (r+1) k q)
-      rw [graded_target_succ,(F (r+1)).succ_eq,graded_add,graded_scale,
+      refine (graded_target_succ τ «G» nodes (m := (c+(r+1))+k) ((F (r+1)).term (k+1)) q).trans ?_
+      refine (congrArg (fun A : NestedNormalFlags.Array τ «G» nodes (r+1) (k+1) ((c+(r+1))+k) =>
+        graded τ «G» nodes A q) ((F (r+1)).succ_eq k)).trans ?_
+      rw [graded_add,graded_scale,
         lower_succ,graded_faces,graded_source,parity_pow]
 
 /-- A diagonal is finite even when the original rectangle family and
 covering space have arbitrarily many components. -/
 def totalGraded (n : ℕ) : diagonal τ nodes n →ₗ[ℤ] Graded P where
-  toFun z := ∑ p∈Finset.Nat.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2)
+  toFun z := ∑ p∈Finset.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2)
   map_add' z w := by
-    change (∑ p∈Finset.Nat.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2+w.val p.1 p.2))= _
+    change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2+w.val p.1 p.2))= _
     simp only [map_add,Finset.sum_add_distrib]
   map_smul' a z := by
-    change (∑ p∈Finset.Nat.antidiagonal n,ev p.1 p.2 (a • z.val p.1 p.2))= _
-    simp only [map_smul,Finset.smul_sum]
+    change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 (a • z.val p.1 p.2))= _
+    simp only [map_smul,Finset.smul_sum,RingHom.id_apply]
 
 local notation "E" => totalGraded τ «G» nodes square free entry edge off
 
 theorem totalGraded_boundary (n : ℕ) (z : diagonal τ nodes (n+1)) :
     gradedD P (E (n+1) z)=E n (totalD τ nodes n z) := by
-  change gradedD P (∑ p∈Finset.Nat.antidiagonal (n+1),ev p.1 p.2 (z.val p.1 p.2))= _
+  change gradedD P (∑ p∈Finset.antidiagonal (n+1),ev p.1 p.2 (z.val p.1 p.2))= _
   rw [map_sum]
   simp_rw [term_boundary]
-  rw [Finset.sum_add_distrib,Finset.Nat.sum_antidiagonal_succ,Finset.Nat.sum_antidiagonal_succ']
+  rw [Finset.sum_add_distrib,
+    Finset.Nat.sum_antidiagonal_succ (f := fun p : ℕ × ℕ => hval p.1 p.2 (z.val p.1 p.2)),
+    Finset.Nat.sum_antidiagonal_succ' (f := fun p : ℕ × ℕ => vval p.1 p.2 (z.val p.1 p.2))]
   simp only [horizontalValue,verticalValue,LinearMap.zero_apply,zero_add,LinearMap.comp_apply,LinearMap.smul_apply]
   rw [← Finset.sum_add_distrib]
-  change (∑ p∈Finset.Nat.antidiagonal n,_)=∑ p∈Finset.Nat.antidiagonal n,_
+  change (∑ p∈Finset.antidiagonal n,_)=∑ p∈Finset.antidiagonal n,_
   apply Finset.sum_congr rfl
   intro p _
   change ev p.1 p.2 (horizontalD τ nodes p.1 p.2 (z.val (p.1+1) p.2))+
@@ -438,11 +476,11 @@ theorem totalGraded_zero_cycle (z : diagonal τ nodes 0) : gradedD P (E 0 z)=0 :
     term_zero_cycle τ «G» nodes square free entry edge off (z.val 0 0)
 
 theorem totalGraded_supported (n j : ℕ) (z : diagonal τ nodes n) (hj : j≠c+n) : E n z j=0 := by
-  change (∑ p∈Finset.Nat.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2)) j=0
+  change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 (z.val p.1 p.2)) j=0
   rw [Finset.sum_apply]
   apply Finset.sum_eq_zero
   intro p hp
-  have sum : p.1+p.2=n := Finset.Nat.mem_antidiagonal.mp hp
+  have sum : p.1+p.2=n := Finset.mem_antidiagonal.mp hp
   have different : j≠(c+p.1)+p.2 := by omega
   change put P ((c+p.1)+p.2) (evaluate τ «G» nodes ((F p.1).term p.2) (z.val p.1 p.2)) j=0
   simp only [put,LinearMap.single_apply,Pi.single_eq_of_ne different]
@@ -464,6 +502,7 @@ theorem component_zero_cycle (z : diagonal τ nodes 0) : (relative P).d c (c-1) 
   | succ c =>
     exact congrArg (fun u : Graded P => u c) (totalGraded_zero_cycle τ «G» nodes square free entry edge off z)
 
+attribute [local instance 2300] Submodule.module in
 /-- Degree zero lands in the actual normal-degree cycles. Every positive
 degree keeps the actual relative chain in degree c+n. -/
 def value : (n : ℕ) → (total τ nodes).X n ⟶ NormalCycleTruncation.space P c n
@@ -503,13 +542,13 @@ theorem totalGraded_vertex (i : I) (n : ℕ)
       put P (c+n) ((relativeMap (regionInto τ «G» (nodes i))).f (c+n) ((entry i).value n q)) := by
   let q₀ := signedAttach τ nodes (vertexFlag i) n q
   have sum : E n (putVertex τ nodes n q₀)=ev 0 n q₀ := by
-    change (∑ p∈Finset.Nat.antidiagonal n,ev p.1 p.2 ((putVertex τ nodes n q₀).val p.1 p.2))= _
+    change (∑ p∈Finset.antidiagonal n,ev p.1 p.2 ((putVertex τ nodes n q₀).val p.1 p.2))= _
     rw [Finset.sum_eq_single (0,n)]
     · rw [putVertex_at]
     · intro p _ ne
       rw [putVertex_off τ nodes n p.1 p.2 q₀ ne,map_zero]
     · intro absent
-      exact False.elim (absent (Finset.Nat.mem_antidiagonal.mpr (zero_add n)))
+      exact False.elim (absent (Finset.mem_antidiagonal.mpr (zero_add n)))
   rw [sum]
   obtain ⟨z,rfl⟩ := projection_surjective (deck τ (nodes i).val.1 (nodes i).property) n q
   change put P (c+n) (evaluate τ «G» nodes ((F 0).term n)
@@ -559,5 +598,43 @@ end Chosen
 #print axioms homology
 #print axioms chainMap_vertex
 #print axioms homology_vertex
+
+#print axioms regionInto_comp
+#print axioms raw_attach
+#print axioms raw_flip
+#print axioms evaluate_project
+#print axioms evaluate_on_flag
+#print axioms evaluate_zero
+#print axioms evaluate_add
+#print axioms evaluate_scale
+#print axioms evaluate_target
+#print axioms evaluate_source
+#print axioms gradedD_put_succ
+#print axioms gradedD_put_zero
+#print axioms gradedD_put_cycle
+#print axioms graded_cast
+#print axioms graded_zero
+#print axioms graded_add
+#print axioms graded_scale
+#print axioms graded_target_succ
+#print axioms graded_source
+#print axioms graded_faces
+#print axioms parity_pow
+#print axioms signedAttach_project
+#print axioms signedAttach_boundary
+#print axioms putVertex_at
+#print axioms putVertex_off
+#print axioms putVertex_boundary
+#print axioms lower_zero
+#print axioms lower_succ
+#print axioms term_zero_cycle
+#print axioms totalGraded_boundary
+#print axioms totalGraded_zero_cycle
+#print axioms totalGraded_supported
+#print axioms component_boundary
+#print axioms component_zero_cycle
+#print axioms value_read
+#print axioms totalGraded_vertex
+#print axioms component_vertex
 
 end CriticalEmbedding.Coefficients.NestedThomEvaluation
