@@ -670,10 +670,10 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
     (nativePrice jetPrice : ℝ≥0) (reserve : (cover.loss:ℝ) ≤ 1/40)
     (budget : (cover.countRate:ℝ)*nativePrice ≤ K) (errorBudget : (cover.countRate:ℝ)*jetPrice ≤ fee)
     (native : ∀ b z, z ∈ site.obs b → ∀ a,
-      (site.chart b).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a →
+      (site.chart b).symm z ∈ tsupport (W.realField a) ∪ tsupport (W.imagField a) →
       NativePacketBound (site.chart b) z (m+2) site.δ (W.realField a) nativePrice)
     (jets : ∀ b z, z ∈ site.obs b → ∀ a,
-      (site.chart b).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a →
+      (site.chart b).symm z ∈ tsupport (W.realField a) ∪ tsupport (W.imagField a) →
       ∀ k, k ≤ m → ∀ u v : X, Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart b) u v
         (linearStrain (I:=IM) site.σ site.reference (W.realField a)) y)
         z k site.δ ((jetPrice:ℝ)*site.amplitude^(2:ℝ)*(‖u‖*‖v‖)))) :
@@ -721,7 +721,9 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
       norm_ne_zero_iff.mp (by rw [show ‖data.carrier b a y‖ = 1 from materialIntegerPhase_unit _ _ _ _]; norm_num)
     apply data.modeReady_of_closed_body site.chart site.obs
       (fun b _ hz ↦ nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz)
-      site.reference site.σ site.δ m a (mode a) _ (cover.closed a) (cover.realBody a) (cover.imagBody a)
+      site.reference site.σ site.δ m a (mode a)
+      (tsupport (W.realField a) ∪ tsupport (W.imagField a))
+      ((isClosed_tsupport _).union (isClosed_tsupport _)) subset_union_left subset_union_right
       (fun b y _ _ ↦ ⟨unit b y,fun _ _ ↦ rfl⟩)
     · intro b z _
       have nonneg : 0 ≤ mass b z a := by dsimp [mass]; split <;> norm_num
@@ -731,7 +733,7 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_registered_primary_components
     have selected : mass b z a = 1 := by
       have live : a ∈ active b z := by
         simp only [active,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and]
-        exact hit
+        exact hit.elim (cover.realBody a) (cover.imagBody a)
       exact if_pos live
     refine ⟨?_,?_⟩
     · simpa only [data,mode,selected,one_mul] using native b z hz a hit
