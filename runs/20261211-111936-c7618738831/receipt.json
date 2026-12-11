@@ -1,0 +1,60 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796987976640",
+  "timestamp_utc": "2026-12-11T11:20:14Z",
+  "commit_sha": "e8970ed801f79ff1cc7f06a7a680cb9930592031",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.RegisteredSubmersionMargin"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.compact_raw_submersion_margin",
+    "CriticalEmbedding.SignedPencils.P03.registeredResidualCompression_eq_columns",
+    "CriticalEmbedding.SignedPencils.P03.registered_primitive_kernel_graph_submersion"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/RegisteredSubmersionMargin.lean": {
+      "bytes": 15491,
+      "git_blob_sha": "a847ed6e162fa2da151f1ef23a8bd809f8dad2da"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.RegisteredSubmersionMargin",
+      "exit_code": 1,
+      "duration_sec": 16.01,
+      "output_bytes": 2163943
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 64.23
+}
