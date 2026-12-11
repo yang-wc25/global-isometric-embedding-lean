@@ -234,11 +234,16 @@ theorem amplitude_smooth_from_material
       · simp only [if_neg live]
         exact contDiffOn_const
   | inl q =>
-    change ContDiffOn ℝ ∞ (fun x => if p.eventRow (.inl q) = 0 then 0 else p.quadCoeff q x) Ω
     by_cases row : p.eventRow (.inl q)=0
-    · simp only [if_pos row]
+    · have eq0 : p.amplitude size (.inl q) = fun _ => 0 := by
+        funext x
+        simp only [MainPacket.amplitude,if_pos row]
+      rw [eq0]
       exact contDiffOn_const
-    · simp only [if_neg row]
+    · have eqQ : p.amplitude size (.inl q) = fun x => p.quadCoeff q x := by
+        funext x
+        simp only [MainPacket.amplitude,if_neg row]
+      rw [eqQ]
       rcases q with ⟨⟨⟨r,h⟩,⟨s,k⟩⟩,ch⟩
       cases r with
       | inl i =>
@@ -258,10 +263,12 @@ theorem amplitude_smooth_from_material
         | inr j =>
           have master (a : MasterEntry data) (f : Fin 2) :
               ContDiffOn ℝ ∞ (masterInvoiceScalar data a f) Ω := by
+            change ContDiffOn ℝ ∞ (fun x => if f = 0 then
+              data.cutoff a.2.1 x * (-(data.masterAmplitude*data.code a.1 a.2.2.1)) else 0) Ω
             by_cases hz : f=0
-            · simpa only [masterInvoiceScalar,if_pos hz] using
-                (cut a).mul (contDiffOn_const (c:=-(data.masterAmplitude*data.code a.1 a.2.2.1)))
-            · simp only [masterInvoiceScalar,if_neg hz]
+            · simp only [if_pos hz]
+              exact (cut a).mul contDiffOn_const
+            · simp only [if_neg hz]
               exact contDiffOn_const
           have both : ContDiffOn ℝ ∞ (fun x => if receive i.1=receive j.1 then
               masterInvoiceScalar data i h x*masterInvoiceScalar data j k x else 0) Ω := by
@@ -328,22 +335,34 @@ theorem native_weak_invoice_atoms_smooth {Ord : Type*} (raw : «D».Inputs → M
     let incl := fun x : Eu n => (normalSpace (I:=IM n) f (inv x)).subtypeₗᵢ
     ∀ (i : ↥data.residual) h tag, ContDiffOn ℝ ∞ (weakInvoiceAtom T data incl i h tag) Ω := by
   intro inv T incl i h tag
+  have slice : ContMDiff (IM n) ((𝓘(ℝ,NormalCoefficientParameters n)).prod (IM n)) ∞
+      (fun x : M => (a,x)) := (contMDiff_const (c := a)).prodMk contMDiff_id
   have base : ContMDiff (IM n) 𝓘(ℝ,FourEnergy →L[ℝ] ReferenceAmbient n) ∞
       (fun x : M => seed.deformed a i.val x) :=
-    (seed.deformed_smooth smooth inj i.val).comp (contMDiff_const.prodMk contMDiff_id)
+    (seed.deformed_smooth smooth inj i.val).comp slice
   have applied (v : FourEnergy) :
       ContDiffOn ℝ ∞ (fun x : Eu n => seed.deformed a i.val (inv x) v) Ω :=
     chart_read_smooth e he Ω inside _ (base.clm_apply (contMDiff_const (c:=v)))
-  cases tag <;> simp only [weakInvoiceAtom, T, paidNativeFourier, pairCos, pairSin,
-    Bool.false_eq_true, if_false, if_true, map_smul]
-  · change ContDiffOn ℝ ∞ (fun x => data.residualMask i x •
-        (-(TerminalFourierData.harmonicOrder h:ℝ)⁻¹ • ((Real.sqrt 2*(TerminalFourierData.harmonicOrder h:ℝ)) •
-          seed.deformed a i.val (inv x) (EuclideanSpace.single (![1,3] h) 1)))) Ω
-    exact (masks i).smul (((applied _).const_smul _).const_smul _)
-  · change ContDiffOn ℝ ∞ (fun x => data.residualMask i x •
-        ((TerminalFourierData.harmonicOrder h:ℝ)⁻¹ • ((Real.sqrt 2*(TerminalFourierData.harmonicOrder h:ℝ)) •
-          seed.deformed a i.val (inv x) (EuclideanSpace.single (![0,2] h) 1)))) Ω
-    exact (masks i).smul (((applied _).const_smul _).const_smul _)
+  have read (x : Eu n) (v : FourEnergy) :
+      incl x (terminalSpray seed inv pulse a i.val x v) = seed.deformed a i.val (inv x) v :=
+    terminalSpray_same_parameter seed inv pulse a i.val x v
+  let scale := Real.sqrt 2*(TerminalFourierData.harmonicOrder h:ℝ)
+  let freq := (TerminalFourierData.harmonicOrder h:ℝ)⁻¹
+  have column (v : FourEnergy) (c : ℝ) : ContDiffOn ℝ ∞
+      (fun x => data.residualMask i x • (c • incl x (scale • terminalSpray seed inv pulse a i.val x v))) Ω := by
+    simp only [map_smul,read]
+    exact (masks i).smul (((applied v).const_smul scale).const_smul c)
+  have sinCol (x : Eu n) : T.sinAccel i.val x h =
+      scale • terminalSpray seed inv pulse a i.val x (EuclideanSpace.single (![1,3] h) 1) := rfl
+  have cosCol (x : Eu n) : T.cosAccel i.val x h =
+      scale • terminalSpray seed inv pulse a i.val x (EuclideanSpace.single (![0,2] h) 1) := rfl
+  cases tag
+  · apply (column (EuclideanSpace.single (![1,3] h) 1) (-freq)).congr
+    intro x _
+    simp only [weakInvoiceAtom,Bool.false_eq_true,if_false,sinCol,freq]
+  · apply (column (EuclideanSpace.single (![0,2] h) 1) freq).congr
+    intro x _
+    simp only [weakInvoiceAtom,if_true,cosCol,freq]
 
 end Native
 
@@ -674,7 +693,10 @@ theorem paid_invoice_two_readings {Donor Copy : Type*} [Fintype Donor] [Fintype 
     cases o with
     | inl o =>
       have row : (carriedMainPacket T H L id).eventRow (.inl o)=(carriedMainPacket T H base id).eventRow (.inl o) := rfl
-      simp only [amp,MainPacket.amplitude,row,signed_pair_same_reader T H L base ref o x,sub_self,zero_mul,add_zero] <;> rfl
+      simp only [amp,MainPacket.amplitude,row,signed_pair_same_reader T H L base ref o x,sub_self,zero_mul,add_zero]
+      by_cases hz : (carriedMainPacket T H base id).eventRow (.inl o)=0
+      · simp only [if_pos hz]
+      · simp only [if_neg hz]
     | inr o =>
       rcases o with ⟨⟨a,h⟩,side⟩
       cases a with
@@ -920,9 +942,41 @@ theorem native_invoice_late_debit (raw : «D».Inputs → M → ℝ) (z : Native
       (receivingScale H₀ (fun i x => terminalNamedAxis (L x) i) strength)
     let amp := (carriedMainPacket T H L id).amplitude
       (receivingScale H (fun i x => terminalNamedAxis (L x) i) strength)
-    ∀ j : plan.Entry, plan.slowCharge amp j=plan₀.slowCharge amp₀ (by with_unfolding_all exact j) := by
-  intros
-  with_unfolding_all rfl
+    let sameScheme (o : MainPacket.Event (Label H) N) (c : Fin 2) :
+        plan.scheme o c = plan₀.scheme o c := by
+      rcases o with ⟨⟨⟨r,h⟩,⟨s,k⟩⟩,ch⟩ | ⟨⟨r,h⟩,side⟩
+      · cases r <;> cases s <;> rfl
+      · cases r <;> rfl
+    ∀ j : plan.Entry, plan.slowCharge amp j = plan₀.slowCharge amp₀
+      ⟨j.1,j.2.1,Fin.cast (congrArg Funding.count (sameScheme j.1 j.2.1)) j.2.2⟩ := by
+  intro V early H₀ H T plan₀ plan amp₀ amp sameScheme j
+  have weightEq {s t : Funding (Fin «D».beforePulse)} (h : s=t) (l : Fin s.count) :
+      s.weight l = t.weight (Fin.cast (congrArg Funding.count h) l) := by
+    cases h
+    rfl
+  have part (o : MainPacket.Event (Label H) N) (c : Fin 2) : plan.partition o c = plan₀.partition o c := by
+    rcases o with ⟨⟨⟨r,h⟩,⟨s,k⟩⟩,ch⟩ | ⟨⟨r,h⟩,side⟩
+    · cases r <;> cases s <;> rfl
+    · cases r <;> rfl
+  have sameAmp (o : MainPacket.Event (Label H) N) (x : Eu n) : amp o x = amp₀ o x := by
+    cases o with
+    | inl o =>
+      have row : (carriedMainPacket T H L id).eventRow (.inl o) =
+          (carriedMainPacket T H₀ L id).eventRow (.inl o) := by
+        rcases o with ⟨⟨⟨r,h⟩,⟨s,k⟩⟩,ch⟩
+        cases r <;> cases s <;> rfl
+      have quad : (carriedMainPacket T H L id).quadCoeff o x =
+          (carriedMainPacket T H₀ L id).quadCoeff o x := by
+        rcases o with ⟨⟨⟨r,h⟩,⟨s,k⟩⟩,ch⟩
+        cases r <;> cases s <;> rfl
+      by_cases hz : (carriedMainPacket T H₀ L id).eventRow (.inl o) = 0 <;>
+        simp only [amp,amp₀,MainPacket.amplitude,row,quad,hz,ite_true,ite_false]
+    | inr o =>
+      rcases o with ⟨⟨r,h⟩,side⟩
+      cases r <;> rfl
+  funext x
+  exact congrArg₂ (· * ·) (congrArg₂ (· * ·) (congrFun (part j.1 j.2.1) x) (sameAmp j.1 x))
+    (weightEq (sameScheme j.1 j.2.1) j.2.2)
 
 end RealPayment
 
