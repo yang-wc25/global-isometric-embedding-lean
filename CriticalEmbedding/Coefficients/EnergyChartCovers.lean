@@ -12,8 +12,8 @@ set_option maxHeartbeats 5000000
 set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
-open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows
-open scoped ContDiff Topology BigOperators Classical
+open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows Incidence.FundedGraph AngularPolynomial
+open scoped ContDiff Topology BigOperators Classical InnerProductSpace
 
 theorem smoothImagesIn.local_image {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {S T U : Set X} {fee : ℕ → Prop}
@@ -32,7 +32,8 @@ theorem smoothImagesIn.local_image {X Y : Type*} [NormedAddCommGroup X] [NormedS
     exact ⟨e.2.2 z,⟨inT ⟨z,hz.1,rfl⟩,hz.2⟩,rfl⟩
   · rintro y ⟨x,⟨inS,inU⟩,rfl⟩
     obtain ⟨e,he,z,hz,eq⟩ := mem_iUnion₂.mp (hits inS)
-    exact mem_iUnion₂.mpr ⟨pack e,⟨e,he,rfl⟩,z,⟨hz,eq.symm ▸ inU⟩,congrArg f eq⟩
+    have imageIn : e.2.2 z ∈ U := by rw [eq]; exact inU
+    exact mem_iUnion₂.mpr ⟨pack e,⟨e,he,rfl⟩,z,⟨hz,imageIn⟩,congrArg f eq⟩
 
 theorem smoothImagesIn.source_le_target {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {S T : Set X} {fee : ℕ → Prop} (h : smoothImagesIn S T fee) : S⊆T := by
