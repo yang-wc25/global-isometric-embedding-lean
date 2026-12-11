@@ -127,8 +127,8 @@ theorem fixed_elected_payment_firsts {Nmin : Fin 2 → ℕ} (z : NativeInteger n
         apply registeredMasterPair_firsts D T z choices raw base' cut C V L strength Φ inv x θ zero paidPair
         · intro a q
           exact first_in_material_chart e chart target _ (linearMaterialPotential_smooth _ _ (fun j => hg (.inr (a,j))))
-        · intro a j l r on
-          exact three a j l r e chart x target on
+        · intro a j l r activeAt
+          exact three a j l r e chart x target activeAt
 
 /-- Choose the graph and the physical firsts on the same coupling.
 The copy weights are the actual protected partition occurring in the
