@@ -52,31 +52,44 @@ theorem zero_complex_map_isIso (f : X ⟶ Y)
   apply chain_isIso (mapComplex f) 0
   apply isIso_of_representatives_and_fillings (chainArrow (mapComplex f) 0)
   · intro y
-    let a : SingularChain X 0 := augment Y y.val • atom (native (ContinuousMap.const _ o))
-    have same : augment X a=augment Y y.val := by
+    let y₀ : SingularChain Y 0 := y.val
+    let a : SingularChain X 0 := augment Y y₀ • atom (native (ContinuousMap.const _ o))
+    have same : augment X a=augment Y y₀ := by
       dsimp only [a]
-      rw [(augment X).map_smul,augment_atom]
+      rw [map_zsmul,augment_atom]
       simp
-    have reduced : augment Y (y.val-push f 0 a)=0 := by
+    have reduced : augment Y (y₀-push f 0 a)=0 := by
       rw [map_sub,augment_push,same,sub_self]
     obtain ⟨b,hb⟩ := fillY _ reduced
     refine ⟨zeroCycle X a,b,?_⟩
-    change (complex Y).d 1 0 b=y.val-push f 0 a
+    change (complex Y).d 1 0 b=y₀-push f 0 a
     rwa [complex_d]
   · intro x bound
+    let x₀ : SingularChain X 0 := x.val
     obtain ⟨b,hb⟩ := bound
-    have chain : differential Y 0 b=push f 0 x.val := by
-      change (complex Y).d 1 0 b=push f 0 x.val at hb
+    have chain : differential Y 0 b=push f 0 x₀ := by
+      change (complex Y).d 1 0 b=push f 0 x₀ at hb
       rwa [complex_d] at hb
-    have aug : augment Y (push f 0 x.val)=0 := by
-      change push f 0 x.val∈(augment Y).ker
+    have aug : augment Y (push f 0 x₀)=0 := by
+      change push f 0 x₀∈(augment Y).ker
       rw [← augmentation_exact Y large (by decide)]
       exact ⟨b,chain⟩
-    rw [augment_push] at aug
-    obtain ⟨a,ha⟩ := fillX _ aug
+    obtain ⟨a,ha⟩ := fillX x₀ ((augment_push f x₀).symm.trans aug)
     refine ⟨a,?_⟩
-    change (complex X).d 1 0 a=x.val
+    change (complex X).d 1 0 a=x₀
     rwa [complex_d]
+
+private theorem transported_map {C : Type*} [Category C] {S T U V : C}
+    (e : S ≅ U) (q : T ≅ V) (h : S ⟶ T) (g : U ⟶ V)
+    (comm : e.hom ≫ g = h ≫ q.hom) : g = e.inv ≫ h ≫ q.hom := by
+  rw [← comm, Iso.inv_hom_id_assoc]
+
+private theorem transported_iso {C : Type*} [Category C] {S T U V : C}
+    (e : S ≅ U) (q : T ≅ V) (h : S ⟶ T) (g : U ⟶ V)
+    (comm : e.hom ≫ g = h ≫ q.hom) (iso : IsIso h) : IsIso g := by
+  letI := iso
+  rw [transported_map e q h g comm]
+  infer_instance
 
 /-- The preceding computation gives the library homology map itself. -/
 theorem zero_native_map_isIso (f : X ⟶ Y)
@@ -84,14 +97,9 @@ theorem zero_native_map_isIso (f : X ⟶ Y)
     IsIso (SSet.homologyMap (TopCat.toSSet.map f) IntObject 0) := by
   let e := (homologyFunctor IntMod _ 0).mapIso (chainIso X)
   let q := (homologyFunctor IntMod _ 0).mapIso (chainIso Y)
-  letI := zero_complex_map_isIso f small large
-  have identity : SSet.homologyMap (TopCat.toSSet.map f) IntObject 0=
-      e.inv ≫ homologyMap (mapComplex f) 0 ≫ q.hom := by
-    apply (cancel_epi e.hom).mp
-    simpa only [← Category.assoc,Iso.hom_inv_id,Category.id_comp] using
-      (homology_natural f 0).symm
-  rw [identity]
-  infer_instance
+  exact transported_iso e q (homologyMap (mapComplex f) 0)
+    (SSet.homologyMap (TopCat.toSSet.map f) IntObject 0)
+    (homology_natural f 0).symm (zero_complex_map_isIso f small large)
 
 section Connecting
 
@@ -109,10 +117,11 @@ theorem subspace_map_eq :
         (integral (k+1)).map f ≫ (boundaryIso Q IntObject k qHigh qLow).hom := by
   let e := boundaryIso P IntObject k pHigh pLow
   let q := boundaryIso Q IntObject k qHigh qLow
-  apply (cancel_epi e.hom).mp
-  simp only [← Category.assoc,Iso.hom_inv_id,Category.id_comp]
-  exact boundary_natural f IntObject k
+  exact transported_map e q ((integral (k+1)).map f)
+    (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd f)) IntObject k)
+    (boundary_natural f IntObject k)
 
+include pHigh pLow qHigh qLow in
 theorem subspace_map_isIso (compare : IsIso ((integral (k+1)).map f)) :
     IsIso (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd f)) IntObject k) := by
   letI := compare
