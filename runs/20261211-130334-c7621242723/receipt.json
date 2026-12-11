@@ -1,0 +1,89 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796994214710",
+  "timestamp_utc": "2026-12-11T13:05:12Z",
+  "commit_sha": "a9b7df2b3f2929f8710ce47bd403fe86a8f12f04",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.exists_compact_physical_gaussian_mass",
+    "CriticalEmbedding.Endpoint.angularSiteJet",
+    "CriticalEmbedding.Endpoint.angularSiteJet_smooth",
+    "CriticalEmbedding.Endpoint.angularSiteJet_broad_bound",
+    "CriticalEmbedding.Endpoint.angularIntegral_fixed_site_jet",
+    "CriticalEmbedding.Endpoint.angularSiteSample",
+    "CriticalEmbedding.Endpoint.angularSiteContinuum",
+    "CriticalEmbedding.Endpoint.angularSiteSample_jet",
+    "CriticalEmbedding.Endpoint.angularSiteMean",
+    "CriticalEmbedding.Endpoint.angularSiteMean_jet",
+    "CriticalEmbedding.Endpoint.fixedSite_rule_error",
+    "CriticalEmbedding.Endpoint.contractedAngularBody",
+    "CriticalEmbedding.Endpoint.contractedAngularBody_compact",
+    "CriticalEmbedding.Endpoint.exists_joint_angular_spatial_price",
+    "CriticalEmbedding.Endpoint.angularSiteContinuum_original_mass",
+    "CriticalEmbedding.Endpoint.exists_material_angular_spatial_strata",
+    "CriticalEmbedding.Endpoint.angular_spatial_rate_at_mesh",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.native_mark_coefficients_ae",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.native_center_continuum",
+    "CriticalEmbedding.Endpoint.exists_native_kernel_nodes",
+    "CriticalEmbedding.Endpoint.exists_original_hermitian_sampling",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.centerWindow_physicalAmplitude",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.centerHistoryPolynomial",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.centerHistoryPolynomial_at",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_center_history_jet_remainder",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_power_center_history_jet_remainder"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PhysicalAngularSpatialQuadrature.lean": {
+      "bytes": 65385,
+      "git_blob_sha": "a3776053b04328896702ab86df922c74e444fb83"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature",
+      "exit_code": 0,
+      "duration_sec": 72.33,
+      "output_bytes": 1948653
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 7.05,
+      "output_bytes": 37353
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 106.58
+}
