@@ -7528,7 +7528,7 @@ theorem nominalChartEnergy_continuousOn
   have ct : ContinuousOn (nominalChartTensor b c j) X := T.symm.continuousOn.comp ca src
   exact (originalStressEnergy_continuous g).comp_continuousOn ct
 
-private theorem nominalChartEnergy_quadratic
+theorem nominalChartEnergy_quadratic
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) {y : Model}
     (hy : y∈(chart₀).target) (v : Fibre) :
     (v≠0 → 0<nominalChartEnergy b c j g (y,v)) ∧
