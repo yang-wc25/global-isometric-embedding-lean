@@ -1959,6 +1959,42 @@ private theorem registered_nominal_onto_of_live_kernel
   apply Submodule.eq_top_of_finrank_eq
   omega
 
+/-- In coarse units every active integer coefficient has absolute value
+at least one, including a fine letter. In the fastest units the uniform
+lower bound is the ratio of the fine width to the coarse width. -/
+private theorem registered_word_unit_lower {Letter : Type*} [DecidableEq Letter]
+    (word : Letter →₀ ℤ) (fine : Letter → Bool) (coarseUnits : Bool)
+    {h e β₀ : ℝ} (hp : 0 < h) (hs : h ≤ 1) (hb : 0 ≤ β₀)
+    (mass : (∑ k ∈ word.support, |(word k:ℝ)|) ≤ 4) :
+    let fast := if coarseUnits then false else decide (∃ k ∈ word.support, fine k = true)
+    let wave := fun t : Bool ↦ if t then h^(e+2*β₀) else h^e
+    ∀ k ∈ word.support, (if coarseUnits then (1:ℝ) else h^(2*β₀)) ≤
+      |(word k:ℝ)*(wave fast/wave (fine k))| := by
+  classical
+  cases coarseUnits with
+  | false =>
+    intro fast wave k hk
+    exact (quartic_fastest_coefficients (e:=e) word fine hp hs hb mass k hk).1
+  | true =>
+    intro fast wave k hk
+    have lower : 1 ≤ |(word k:ℝ)| := by
+      have nz := Finsupp.mem_support_iff.mp hk
+      rcases lt_or_gt_of_ne nz with neg | pos
+      · rw [abs_of_neg (by exact_mod_cast neg)]
+        exact_mod_cast (show 1 ≤ -(word k) by omega)
+      · rw [abs_of_pos (by exact_mod_cast pos)]
+        exact_mod_cast (show 1 ≤ word k by omega)
+    have ratio : 1 ≤ wave fast / wave (fine k) := by
+      change 1 ≤ h^e / wave (fine k)
+      cases direction : fine k with
+      | false => exact (div_self (Real.rpow_pos_of_pos hp e).ne').symm.le
+      | true =>
+        apply (le_div_iff₀ (Real.rpow_pos_of_pos hp (e+2*β₀))).mpr
+        rw [one_mul]
+        exact Real.rpow_le_rpow_of_exponent_ge hp hs (le_add_of_nonneg_right (by positivity))
+    rw [abs_mul,abs_of_pos (zero_lt_one.trans_le ratio)]
+    exact lower.trans (le_mul_of_one_le_right (abs_nonneg _) ratio)
+
 /-- The original two Haar sheets price the sublevel event of the receiver's
 physical matrix. Its arbitrary isometric kernel coordinates can be chosen
 after the cubature laws and both inverse prices have been fixed. -/
@@ -1967,7 +2003,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ F)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i))
-    (spatial : 2 ≤ n) :
+    (spatial : 2 ≤ n) (coarseUnits : Bool := false) :
     let Idx := Σ i:L,Σ side:Bool,Σ room:cbk.rooms i side,(cbk.template i side room).centers
     let templ := fun u : Idx ↦ cbk.template u.1 u.2.1 u.2.2.1
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
@@ -1991,7 +2027,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
         (shape₁:R₁.packet.arity=fun j=>arity₁ j+1) (shape₂:R₂.packet.arity=fun j=>arity₂ j+1),
       ∀{Letter:Type*} [DecidableEq Letter] (word:Letter→₀ℤ) (fine:Letter→Bool),
         (∑l∈word.support,|(word l:ℝ)|)≤4 → ∀a∈word.support,∀b∈word.support,a≠b →
-        let fast:=decide (∃l∈word.support,fine l=true)
+        let fast:=if coarseUnits then false else decide (∃l∈word.support,fine l=true)
         let wave:=fun t:Bool=>if t then h^(blockExponent stage+2*par.β) else h^(blockExponent stage)
         let coeff:=fun l=>(word l:ℝ)*(wave fast/wave (fine l))
         let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
@@ -2008,15 +2044,16 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
         ∀ frame : (R₁.normal.row z₁).ker ≃ₗᵢ[ℝ] F, ∀ shift : StrongDual ℝ X,
           ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
             {x | |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame
-              (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss} ≤
+              (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^(if coarseUnits then par.η else par.detLoss)} ≤
             ((radialOtherSheetMass arity₁ j).toReal*(radialOtherSheetMass arity₂ k).toReal)*
               (fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
   classical
   intro Idx templ
   obtain ⟨ε₀,openThreshold,order,dimension,po,pd,positive,registeredDual,rows,charged⟩ :=
-    bank.registered_moment_word_cost
+    OriginalTerminalTemplates.registered_room_pair_cost (book:=cbk.halfRadius rp) (anchors:=bank)
       (fun i side room ↦ (cbk.template i side room).quadraticWindows_smaller (windows i side room)
-        (r/2) (half_pos rp) (half_le_self rp.le)) (half_pos rp) spatial
+        (r/2) (half_pos rp) (half_le_self rp.le))
+      (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ nativeSamplingUnitBall_compact _) (half_pos rp) spatial
   have convertCell (u : Idx) :
       ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ (templ u).window u.2.2.2,
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
@@ -2045,13 +2082,53 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
   have nn : 0 ≤ conversion := add_nonneg zero_le_one (Finset.sum_nonneg fun u _ ↦ zero_le_one.trans (one u))
   refine ⟨ε₀,openThreshold,order,dimension,po,pd,positive,?_⟩
   intro inverseBound gain hi hg
-  obtain ⟨fee,hfee,paid⟩ := charged inverseBound (conversion*gain) hi (mul_nonneg nn hg)
+  obtain ⟨fee,hfee,chargedAt⟩ := charged inverseBound (conversion*gain) hi (mul_nonneg nn hg)
   refine ⟨fee,hfee,?_⟩
   intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
     transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine mass a ha b hb distinct
     fast wave coeff raw₁ raw₂ idx angle₁ angle₂ f₁ f₂ frame shift
-  have original := paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
-    arity₁ arity₂ shape₁ shape₂ word fine mass a ha b hb distinct shift
+  -- Charge the actual lower bound for this choice of units. In particular
+  -- there is no factor h^(2*n*β) in the coarse-unit determinant test.
+  let floor₀ : ℝ := if coarseUnits then 1 else h^(2*par.β)
+  have floorPos : 0 < floor₀ := by
+    dsimp only [floor₀]
+    split
+    · exact zero_lt_one
+    · exact Real.rpow_pos_of_pos hp _
+  have magnitude := registered_word_unit_lower (e:=blockExponent stage) word fine coarseUnits hp hs par.beta_pos.le mass
+  have paid := chargedAt stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
+    shift (coeff a) (coeff b) floor₀ floorPos (magnitude a ha) (magnitude b hb)
+  let liveRows := fun l ↦ rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l)
+  let event : Set ((nativeRadialBodies (ordinaryBody i₁) (R₁.packet.sheet j) (R₁.packet.arity j)) ×
+      (nativeRadialBodies (ordinaryBody i₂) (R₂.packet.sheet k) (R₂.packet.arity k))) := {y |
+    let u₁ := nativeRadialSourceSplit _ (A.take y.1).val
+    let u₂ := nativeRadialSourceSplit _ (B₂.take y.2).val
+    |(nativeRegisteredPencilMatrix j₀ (registeredDual idx) liveRows
+      (shift+((1+radius*(u₁.2+1/2))*coeff a) • A.live.directionAt (book:=cbk.halfRadius rp) raw₁ radius u₁.1+
+        ((1+radius*(u₂.2+1/2))*coeff b) • transport (B₂.live.directionAt (book:=cbk.halfRadius rp) raw₂ radius u₂.1))).det| ≤
+      (conversion*gain)*floor₀^n*h^par.η}
+  have proj := material_radial_moment_pair_price R₁.packet.sheet R₂.packet.sheet
+    R₁.packet.arity arity₁ R₂.packet.arity arity₂ shape₁ shape₂ j k event
+  have power : (conversion*gain)*floor₀^n*h^par.η =
+      (conversion*gain)*h^(if coarseUnits then par.η else par.detLoss) := by
+    by_cases hc : coarseUnits = true
+    · simp only [floor₀,if_pos hc,one_pow,mul_one]
+    · simp only [floor₀,if_neg hc,PhysicalFeedbackParameters.detLoss]
+      rw [← Real.rpow_mul_natCast hp.le,mul_assoc (conversion*gain),← Real.rpow_add hp]
+      congr 2 <;> ring
+  let key₁ := R₁.packet.key j ∘ angle₁
+  let key₂ := R₂.packet.key k ∘ angle₂
+  have same : {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
+      |(nativeRegisteredPencilMatrix j₀ (registeredDual idx) liveRows
+        (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det| ≤ (conversion*gain)*h^(if coarseUnits then par.η else par.detLoss)} =
+      Prod.map key₁ key₂ ⁻¹' event := by
+    ext x
+    simp only [event,Set.mem_preimage,Set.mem_setOf_eq,Prod.map_apply,f₁,f₂,smul_smul,
+      mul_comm (coeff a),mul_comm (coeff b),power,key₁,key₂,Function.comp_apply]
+  have original := proj.trans (mul_le_mul_of_nonneg_left paid
+    (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
+  change ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real (Prod.map key₁ key₂ ⁻¹' event) ≤ _ at original
+  rw [← same] at original
   let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
     ⟨(A.live.mark,A.live.action),A.live.inCore,A.live.orthogonal⟩
   have nearRow : ‖R₁.normal.row z₁-(A.live.nominalJetPair (cbk.halfRadius rp)).1‖ ≤ r/2 := by
@@ -2068,10 +2145,10 @@ theorem OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
   apply measureReal_mono
   intro draw bad
   let ξ := shift+coeff a • f₁ draw.1+coeff b • f₂ draw.2
-  change |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| ≤ gain*h^par.detLoss at bad
+  change |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| ≤ gain*h^(if coarseUnits then par.η else par.detLoss) at bad
   calc
     _ ≤ cost idx*|(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| := changeFrame ξ
-    _ ≤ conversion*(gain*h^par.detLoss) := mul_le_mul (each idx) bad (abs_nonneg _) nn
+    _ ≤ conversion*(gain*h^(if coarseUnits then par.η else par.detLoss)) := mul_le_mul (each idx) bad (abs_nonneg _) nn
     _ = _ := (mul_assoc _ _ _).symm
 
 #print axioms OriginalTerminalTemplates.Anchors.registered_material_moment_word_cost
@@ -2157,7 +2234,7 @@ reference point. The deterministic interferer can contain all those leaves. -/
 theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
-    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n) :
+    (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n) (coarseUnits : Bool := false) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
     let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
@@ -2183,7 +2260,7 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
         else fun _ ↦ 0
       ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Letter), (some sg,letters) ∈ registeredClusterTests zone →
         let word := quarticOccurrenceWord sg letters
-        let fast := decide (∃ l∈word.support,fine l=true)
+        let fast := if coarseUnits then false else decide (∃ l∈word.support,fine l=true)
         let wave := fun t : Bool ↦ if t then h₀^(blockExponent stage+2*par.β) else h₀^(blockExponent stage)
         let coeff := fun l ↦ (word l:ℝ)*(wave fast/wave (fine l))
         ∃ a∈word.support, ∃ b∈word.support, a≠b ∧
@@ -2193,12 +2270,12 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
           ∀ shift : StrongDual ℝ X,
             ((radialMomentHaar (arity a)).prod (radialMomentHaar (arity b))).real
               {t | |(materialGridCenterMatrix j₀ dual basis ((R a).normal.row (ref a a)) frame
-                (shift+coeff a • freq a a t.1+coeff b • freq a b t.2)).det| ≤ gain*h₀^par.detLoss} ≤
+                (shift+coeff a • freq a a t.1+coeff b • freq a b t.2)).det| ≤ gain*h₀^(if coarseUnits then par.η else par.detLoss)} ≤
               ((radialOtherSheetMass (arity a) (sheet a)).toReal*(radialOtherSheetMass (arity b) (sheet b)).toReal)*
                 (fee*h₀^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
   classical
   obtain ⟨ε₀,opened,order,dimension,orderPos,dimensionPos,positive,purchase⟩ :=
-    bank.registered_material_moment_word_cost rp dual basis windows smoothShape spatial
+    bank.registered_material_moment_word_cost rp dual basis windows smoothShape spatial coarseUnits
   refine ⟨ε₀,opened,order,dimension,orderPos,dimensionPos,positive,?_⟩
   intro inverseBound gain hbound hg
   obtain ⟨fee,costPos,paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
@@ -2240,14 +2317,17 @@ theorem OriginalTerminalTemplates.Anchors.charged_mixed_test_price
 
 #print axioms OriginalTerminalTemplates.Anchors.charged_mixed_test_price
 
-/-- One choice of the original positive Gaussian moment packets works on both
+/-- With `coarseUnits := true` the determinant is tested in coarse units
+at exponent η, as required for a measured center. The default tests each
+word at its fastest wavelength with exponent detLoss.
+One choice of the original positive Gaussian moment packets works on both
 charged meshes. Its ordinary ratios and all mixed determinants are evaluated
 on the same cubature nodes and original registered sheet laws. -/
 theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [DecidableEq L]
     (dual : Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Basis (Fin n) ℝ X)
     (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows)
     (smoothShape : ∀ i : L, ContinuousOn (packetAt i) (momentCore i)) (spatial : 2 ≤ n)
-    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) :
+    (sheets arityCap : ℕ) (inverseBound gain : ℝ) (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) (coarseUnits : Bool := false) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m dᵥ : ℕ, 0 < m ∧ 0 < dᵥ ∧
     let exponent := min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     0 < exponent ∧ ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
@@ -2296,14 +2376,14 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
           ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
             (some sg,letters) ∈ registeredClusterTests zone →
             let word := quarticOccurrenceWord sg letters
-            let fast := decide (∃ l∈word.support,fine l=true)
+            let fast := if coarseUnits then false else decide (∃ l∈word.support,fine l=true)
             ∃ a∈word.support, ∃ visible : ref a a ∈ (R a.2.1.val).packet.window,
               let frame := (R a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
-              gain*h₀^par.detLoss < |(materialGridCenterMatrix j₀ dual basis ((R a.2.1.val).normal.row (ref a a))
+              gain*h₀^(if coarseUnits then par.η else par.detLoss) < |(materialGridCenterMatrix j₀ dual basis ((R a.2.1.val).normal.row (ref a a))
                 frame (∑ k∈word.support,((word k:ℝ)*(wave fast/wave (fine k))) • rf a k (draw k))).det| := by
   classical
   obtain ⟨ε₀,thinPos,order,dimension,orderPos,dimPos,positive,price⟩ :=
-    bank.charged_mixed_test_price rp dual basis windows smoothShape spatial
+    bank.charged_mixed_test_price rp dual basis windows smoothShape spatial coarseUnits
   obtain ⟨fee,feePos,mixedPrice⟩ := price inverseBound gain boundOne gainNN
   obtain ⟨sheetMass,massOne,upper⟩ := finite_radial_sheet_masses sheets arityCap
   let single : ℝ≥0 := (sheetMass*(bank.ordinaryRatioBudget/(r/2))).toNNReal
@@ -2334,7 +2414,7 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
     else 0
   let fastest := fun e : QuarticStratumTest Node ↦ match e.1 with
     | none => wave false
-    | some sg => wave (decide (∃ k∈(quarticOccurrenceWord sg e.2).support,fine k=true))
+    | some sg => wave (if coarseUnits then false else decide (∃ k∈(quarticOccurrenceWord sg e.2).support,fine k=true))
   have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
     by_cases vis : ref (first e) k ∈ (R k.2.1.val).packet.window
     · simpa only [rf,if_pos vis] using (chartRead (first e) k).continuous.measurable.comp
@@ -2359,7 +2439,7 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
       let coeff := fun k ↦ (word k:ℝ)*(fastest e/wave (fine k))
       ∃ a∈word.support,∃ b∈word.support,a≠b ∧ ∀ shift : StrongDual ℝ X,
         ((mass a).prod (mass b)).real {z | |(nativeRegisteredPencilMatrix j₀ dual (stress e)
-          (shift+coeff a • rf (first e) a z.1+coeff b • rf (first e) b z.2)).det| ≤ gain*h₀^par.detLoss} ≤ two := by
+          (shift+coeff a • rf (first e) a z.1+coeff b • rf (first e) b z.2)).det| ≤ gain*h₀^(if coarseUnits then par.η else par.detLoss)} ≤ two := by
     intro e word coeff
     let a := (original sg letters ok).choose
     have ha := (original sg letters ok).choose_spec
@@ -2381,7 +2461,7 @@ theorem OriginalTerminalTemplates.Anchors.exists_charged_mixed_grid_packets [Dec
   obtain ⟨packets,ordinaryPassed,allPassed,_⟩ := E₀.registered_visible_radial_moment_grids R w bumps widths
     step degree slots sheets reserve count arity shape reservePos strata halo nonnegative inside
     (fun _ ↦ dual) stress ratio (fun e ↦ rf (first e)) (fun a ↦ wave (fine a)) fastest
-    (h₀^par.η) (gain*h₀^par.detLoss) one two measures singles pairs dependency
+    (h₀^par.η) (gain*h₀^(if coarseUnits then par.η else par.detLoss)) one two measures singles pairs dependency
   refine ⟨packets,ordinaryPassed,?_⟩
   intro sg letters tested word fast
   let a := (original sg letters tested).choose
