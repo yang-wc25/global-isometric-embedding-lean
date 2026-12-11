@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796983287468",
+  "timestamp_utc": "2026-12-11T10:03:52Z",
+  "commit_sha": "f7261136b4976dce8bcae0c4242982a416168092",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.FundedWindowFirsts"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.retainedTerminalTarget",
+    "CriticalEmbedding.Endpoint.fundedEarlierSlot",
+    "CriticalEmbedding.Endpoint.fundedEarlierSlot_cast",
+    "CriticalEmbedding.Endpoint.bankPayer",
+    "CriticalEmbedding.Endpoint.pointPayer",
+    "CriticalEmbedding.Endpoint.flagPayer",
+    "CriticalEmbedding.Endpoint.bankPayer_injective",
+    "CriticalEmbedding.Endpoint.receiverQuintGroup",
+    "CriticalEmbedding.Endpoint.receiverFiveNames",
+    "CriticalEmbedding.Endpoint.receiverFiveNames_cast",
+    "CriticalEmbedding.Endpoint.pairThreeNames",
+    "CriticalEmbedding.Endpoint.receiverFiveNames_separate",
+    "CriticalEmbedding.Endpoint.pairThreeNames_separate",
+    "CriticalEmbedding.Endpoint.retained_site_of_fromCode",
+    "CriticalEmbedding.Endpoint.paidPhaseRecipe",
+    "CriticalEmbedding.Endpoint.paidPhaseRecipe_read",
+    "CriticalEmbedding.Endpoint.nativeMeasuring",
+    "CriticalEmbedding.Endpoint.actualFive_firsts",
+    "CriticalEmbedding.Endpoint.nativePaid_scalar_interval",
+    "CriticalEmbedding.Endpoint.actualThree_firsts",
+    "CriticalEmbedding.Endpoint.elected_funded_firsts",
+    "CriticalEmbedding.Endpoint.registeredTerminalFourier",
+    "CriticalEmbedding.Endpoint.registeredTerminalFourier_public",
+    "CriticalEmbedding.Endpoint.receiver_first_harmonic",
+    "CriticalEmbedding.Endpoint.rightChannelSign",
+    "CriticalEmbedding.Endpoint.fundedPair_angularFirst",
+    "CriticalEmbedding.Endpoint.nativeSiteMenu",
+    "CriticalEmbedding.Endpoint.invoicePrimary",
+    "CriticalEmbedding.Endpoint.invoiceCopyGroup",
+    "CriticalEmbedding.Endpoint.invoicePrivate",
+    "CriticalEmbedding.Endpoint.fundedReceiverPlan",
+    "CriticalEmbedding.Endpoint.attachFundedReceivers",
+    "CriticalEmbedding.Endpoint.nonzero_receiver_invoice",
+    "CriticalEmbedding.Endpoint.invoice_public_phase",
+    "CriticalEmbedding.Endpoint.receiverPlan_firsts_of_elected",
+    "CriticalEmbedding.Endpoint.receiverFiveNames_copyOf",
+    "CriticalEmbedding.Endpoint.pairThreeNames_copyOf",
+    "CriticalEmbedding.Endpoint.paidCopies_strength",
+    "CriticalEmbedding.Endpoint.elected_terminal_receiver_payments"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/FundedWindowFirsts.lean": {
+      "bytes": 58341,
+      "git_blob_sha": "6f66deba4839bb50be63bbfcf477c71766911923"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.FundedWindowFirsts",
+      "exit_code": 1,
+      "duration_sec": 130.32,
+      "output_bytes": 2313051
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 154.68
+}
