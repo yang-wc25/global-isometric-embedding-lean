@@ -97,41 +97,41 @@ variable {Z J : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensi
 /-- Joint smoothness of the true spatial Taylor row, at the moving
 geometric center. The derivation differentiates in the receiver variable
 first and retains every center and angular derivative in the outer mark. -/
-theorem frozen_material_polynomial_smooth (D k : ℕ) (Ω : Set Z) (O : Set X₀)
+theorem frozen_material_polynomial_smooth («D» k : ℕ) (Ω : Set Z) (O : Set X₀)
     (opΩ : IsOpen Ω) (op : IsOpen O) (P : Z × X₀ → Pol₀) (reg : SmoothCoefficientsOn (Ω ×ˢ O) P)
     (z : Z → X₀) (sz : ContDiffOn ℝ ∞ z Ω) (fits : MapsTo z Ω O) :
-    SmoothCoefficientsOn Ω (fun p => frozenRow D k (fun x => P (p,x)) (z p)) := by
+    SmoothCoefficientsOn Ω (fun p => frozenRow «D» k (fun x => P (p,x)) (z p)) := by
   apply SmoothCoefficientsOn.sum Finset.univ
   intro b _
   apply (SmoothCoefficientsOn.const _).mul
-  exact entryTaylor_material_smoothOn Ω O opΩ op (fun t => (P t).coeff (boundedMomentExponent D b)) (reg _)
+  exact entryTaylor_material_smoothOn Ω O opΩ op (fun t => (P t).coeff (boundedMomentExponent «D» b)) (reg _)
     z sz fits k
 
 /-- Number the already fixed finite slots. Each numbered slot retains
 the very same raw transport row, physical shift, Taylor order and
 rectangular monomial as before numbering. -/
-abbrev NativeFrozenSlot (J : Type*) (n D q : ℕ) := FrozenSlot J n q (n*D+q)
+abbrev NativeFrozenSlot (J : Type*) (n «D» q : ℕ) := FrozenSlot J n q (n*«D»+q)
 
-def nativeSlotGrade (D q : ℕ) (shift : J → ℕ) (u : Fin (Fintype.card (NativeFrozenSlot J n D q))) : ℕ :=
-  frozenGrade shift ((Fintype.equivFin (NativeFrozenSlot J n D q)).symm u)
+def nativeSlotGrade («D» q : ℕ) (shift : J → ℕ) (u : Fin (Fintype.card (NativeFrozenSlot J n «D» q))) : ℕ :=
+  frozenGrade shift ((Fintype.equivFin (NativeFrozenSlot J n «D» q)).symm u)
 
-def nativeSlotPowers (D q : ℕ) (u : Fin (Fintype.card (NativeFrozenSlot J n D q))) (l : I₀) : ℕ :=
-  frozenPower ((Fintype.equivFin (NativeFrozenSlot J n D q)).symm u) l
+def nativeSlotPowers («D» q : ℕ) (u : Fin (Fintype.card (NativeFrozenSlot J n «D» q))) (l : I₀) : ℕ :=
+  frozenPower ((Fintype.equivFin (NativeFrozenSlot J n «D» q)).symm u) l
 
 /-- This coefficient stores (d/b) to the transport grade. The physical
 width powers for the direction and connection and the receiver Taylor
 power are the grades of the polynomial mark itself. -/
-def nativeTaylorCoefficient (q D : ℕ) (P : J → A₀ → Z × X₀ → Pol₀)
-    (z : Z → X₀) (p : Z) (u : NativeFrozenSlot J n D q) (a : A₀) : ℂ :=
-  frozenCoefficient q D (fun i a x => P i a (p,x)) (z p) u a
+def nativeTaylorCoefficient (q «D» : ℕ) (P : J → A₀ → Z × X₀ → Pol₀)
+    (z : Z → X₀) (p : Z) (u : NativeFrozenSlot J n «D» q) (a : A₀) : ℂ :=
+  frozenCoefficient q «D» (fun i a x => P i a (p,x)) (z p) u a
 
-theorem nativeTaylorCoefficient_smooth (q D : ℕ) (Ω : Set Z) (O : Set X₀)
+theorem nativeTaylorCoefficient_smooth (q «D» : ℕ) (Ω : Set Z) (O : Set X₀)
     (opΩ : IsOpen Ω) (op : IsOpen O) (P : J → A₀ → Z × X₀ → Pol₀)
     (reg : ∀ i a,SmoothCoefficientsOn (Ω ×ˢ O) (P i a))
     (z : Z → X₀) (sz : ContDiffOn ℝ ∞ z Ω) (fits : MapsTo z Ω O)
-    (u : NativeFrozenSlot J n D q) (a : A₀) :
-    ContDiffOn ℝ ∞ (fun p => nativeTaylorCoefficient q D P z p u a) Ω :=
-  frozen_material_polynomial_smooth D u.1.2.val Ω O opΩ op _ (reg _ _) z sz fits _
+    (u : NativeFrozenSlot J n «D» q) (a : A₀) :
+    ContDiffOn ℝ ∞ (fun p => nativeTaylorCoefficient q «D» P z p u a) Ω :=
+  frozen_material_polynomial_smooth «D» u.1.2.val Ω O opΩ op _ (reg _ _) z sz fits _
 
 def materialHessianPart (H : Z → Mat₀) (read : ℂ →L[ℝ] ℝ) (p : Z) : X₀ →L[ℝ] X₀ →L[ℝ] ℝ :=
   markHessianForm (H p) coord read
@@ -145,34 +145,34 @@ theorem materialHessianPart_smooth (H : Z → Mat₀) (read : ℂ →L[ℝ] ℝ)
 /-- One global material mark. The model coordinate is the independent
 ratio h and its physical width is h·b. This allows the compact purchase
 to remain on h∈[0,1] even when b is small. -/
-def globalNativeTaylorMark (q D : ℕ) {K Ω : Set Z} (T : NativeMaterialBuffer K Ω)
+def globalNativeTaylorMark (q «D» : ℕ) {K Ω : Set Z} (T : NativeMaterialBuffer K Ω)
     (P : J → A₀ → Z × X₀ → Pol₀) (z : Z → X₀) (grade : J → ℕ)
     (b weight : Z → ℝ) (ξ : Z → StrongDual ℝ X₀) (H : Z → Mat₀) (p : ℝ × Z) :
-    PolynomialMark (Fin (Fintype.card (NativeFrozenSlot J n D q))) n (criticalDim n) :=
-  let part (im : Bool) (u : Fin (Fintype.card (NativeFrozenSlot J n D q))) :=
-    let v := (Fintype.equivFin (NativeFrozenSlot J n D q)).symm u
+    PolynomialMark (Fin (Fintype.card (NativeFrozenSlot J n «D» q))) n (criticalDim n) :=
+  let part (im : Bool) (u : Fin (Fintype.card (NativeFrozenSlot J n «D» q))) :=
+    let v := (Fintype.equivFin (NativeFrozenSlot J n «D» q)).symm u
     p.1^(grade v.1.1) • T.extend (fun m => (WithLp.toLp 2
-      (fun a : A₀ => channelRead im (nativeTaylorCoefficient q D P z m v a)) : Y₀)) p.2
+      (fun a : A₀ => channelRead im (nativeTaylorCoefficient q «D» P z m v a)) : Y₀)) p.2
   ⟨p.1*T.extend b p.2,T.extend weight p.2,T.extend ξ p.2,
     T.extend (materialHessianPart H Complex.imCLM) p.2,T.extend (materialHessianPart H Complex.reCLM) p.2,
     part false,part true⟩
 
-theorem globalNativeTaylorMark_smooth (q D : ℕ) (K Ω : Set Z) (O : Set X₀)
+theorem globalNativeTaylorMark_smooth (q «D» : ℕ) (K Ω : Set Z) (O : Set X₀)
     (opΩ : IsOpen Ω) (op : IsOpen O) (T : NativeMaterialBuffer K Ω)
     (P : J → A₀ → Z × X₀ → Pol₀) (reg : ∀ i a,SmoothCoefficientsOn (Ω ×ˢ O) (P i a))
     (z : Z → X₀) (sz : ContDiffOn ℝ ∞ z Ω) (fits : MapsTo z Ω O) (grade : J → ℕ)
     (b weight : Z → ℝ) (ξ : Z → StrongDual ℝ X₀) (H : Z → Mat₀)
     (sb : ContDiffOn ℝ ∞ b Ω) (sw : ContDiffOn ℝ ∞ weight Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
     (sH : ∀ i j,ContDiffOn ℝ ∞ (fun p => H p i j) Ω) :
-    PolynomialMarkSmooth (globalNativeTaylorMark q D T P z grade b weight ξ H) := by
+    PolynomialMarkSmooth (globalNativeTaylorMark q «D» T P z grade b weight ξ H) := by
   have lift {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : Z → V) (hf : ContDiffOn ℝ ∞ f Ω) :=
     (T.extend_smooth opΩ f hf).comp (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : ℝ × Z → Z))
-  have part (im : Bool) (u : NativeFrozenSlot J n D q) :
+  have part (im : Bool) (u : NativeFrozenSlot J n «D» q) :
       ContDiffOn ℝ ∞ (fun m => (WithLp.toLp 2
-        (fun a : A₀ => channelRead im (nativeTaylorCoefficient q D P z m u a)) : Y₀)) Ω := by
+        (fun a : A₀ => channelRead im (nativeTaylorCoefficient q «D» P z m u a)) : Y₀)) Ω := by
     apply (EuclideanSpace.equiv A₀ ℝ).symm.contDiff.comp_contDiffOn
     exact contDiffOn_pi.mpr (fun a => (channelRead im).contDiff.comp_contDiffOn
-      (nativeTaylorCoefficient_smooth q D Ω O opΩ op P reg z sz fits u a))
+      (nativeTaylorCoefficient_smooth q «D» Ω O opΩ op P reg z sz fits u a))
   refine ⟨contDiff_fst.mul (lift b sb),lift weight sw,lift ξ sξ,
     lift _ (materialHessianPart_smooth H _ Ω sH),lift _ (materialHessianPart_smooth H _ Ω sH),?_,?_⟩
   · intro u
@@ -182,7 +182,7 @@ theorem globalNativeTaylorMark_smooth (q D : ℕ) (K Ω : Set Z) (O : Set X₀)
 
 /-- A genuine material menu selected before width and angle, with its
 damping floor inherited from the original P04 Hessian on K. -/
-theorem exists_globalNativeTaylorMenu (q D : ℕ) (K Ω : Set Z) (O : Set X₀)
+theorem exists_globalNativeTaylorMenu (q «D» : ℕ) (K Ω : Set Z) (O : Set X₀)
     (ck : IsCompact K) (ko : K⊆Ω) (opΩ : IsOpen Ω) (op : IsOpen O)
     (P : J → A₀ → Z × X₀ → Pol₀) (reg : ∀ i a,SmoothCoefficientsOn (Ω ×ˢ O) (P i a))
     (z : Z → X₀) (sz : ContDiffOn ℝ ∞ z Ω) (fits : MapsTo z Ω O) (grade shift : J → ℕ)
@@ -192,13 +192,13 @@ theorem exists_globalNativeTaylorMenu (q D : ℕ) (K Ω : Set Z) (O : Set X₀)
     (symm : ∀ p∈K,(H p).transpose=H p) (pos : ∀ p∈K,(phaseImaginaryWeight (H p)).PosDef)
     (χ : X₀ → ℝ) (sχ : ContDiff ℝ ∞ χ) (cχ : HasCompactSupport χ) :
     ∃ T : NativeMaterialBuffer K Ω,
-      ∃ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot J n D q))) (ℝ × Z) n,
-        A.mark = globalNativeTaylorMark q D T P z grade b weight ξ H ∧
+      ∃ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot J n «D» q))) (ℝ × Z) n,
+        A.mark = globalNativeTaylorMark q «D» T P z grade b weight ξ H ∧
         A.parameters = Icc (0:ℝ) 1 ×ˢ K ∧ A.cutoff=χ ∧ A.coordinate=frozenCoordinate ∧
-        A.grade=nativeSlotGrade (n:=n) D q shift ∧ A.powers=nativeSlotPowers (J:=J) D q := by
+        A.grade=nativeSlotGrade (n:=n) «D» q shift ∧ A.powers=nativeSlotPowers (J:=J) «D» q := by
   obtain ⟨T⟩ := exists_nativeMaterialBuffer K Ω ck opΩ ko
-  let raw := globalNativeTaylorMark q D T P z grade b weight ξ H
-  have regular := globalNativeTaylorMark_smooth q D K Ω O opΩ op T P reg z sz fits grade b weight ξ H sb sw sξ sH
+  let raw := globalNativeTaylorMark q «D» T P z grade b weight ξ H
+  have regular := globalNativeTaylorMark_smooth q «D» K Ω O opΩ op T P reg z sz fits grade b weight ξ H sb sw sξ sH
   let K₀ := Icc (0:ℝ) 1 ×ˢ K
   have compact : IsCompact K₀ := isCompact_Icc.prod ck
   obtain ⟨c,hc,fee⟩ := exists_spatialGaussian_floor raw regular K₀ compact (by
@@ -206,7 +206,7 @@ theorem exists_globalNativeTaylorMenu (q D : ℕ) (K Ω : Set Z) (O : Set X₀)
     change 0 < (T.extend (materialHessianPart H Complex.imCLM) p.2) y y
     rw [(T.extend_germ _ (T.includes hp.2)).self_of_nhds]
     exact markHessianForm_definite _ coord (symm _ hp.2) (pos _ hp.2) y hy)
-  exact ⟨T,⟨raw,regular,χ,cχ,sχ,frozenCoordinate,nativeSlotGrade (n:=n) D q shift,nativeSlotPowers (J:=J) D q,
+  exact ⟨T,⟨raw,regular,χ,cχ,sχ,frozenCoordinate,nativeSlotGrade (n:=n) «D» q shift,nativeSlotPowers (J:=J) «D» q,
     K₀,compact,c,hc,fee⟩,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 end TaylorMark
@@ -219,28 +219,28 @@ variable {Z J : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensi
 two real coefficient arrays is the same normalized finite Taylor sum.
 Both the Hessian form and the unmodified frequency are available on
 the plateau; the grade-zero evaluation takes no inverse phase rotation. -/
-theorem nativeTaylorMark_forward (q D : ℕ) {K Ω : Set Z} (T : NativeMaterialBuffer K Ω)
+theorem nativeTaylorMark_forward (q «D» : ℕ) {K Ω : Set Z} (T : NativeMaterialBuffer K Ω)
     (P : J → A₀ → Z × X₀ → Pol₀) (z : Z → X₀) (grade shift : J → ℕ)
     (b weight : Z → ℝ) (ξ : Z → StrongDual ℝ X₀) (H : Z → Mat₀)
     (p : Z) (hp : p∈T.body) (h : ℝ) (y : X₀) (a : A₀) :
-    let M := globalNativeTaylorMark q D T P z grade b weight ξ H (h,p)
-    let U := M.polynomial frozenCoordinate (nativeSlotGrade (n:=n) D q shift) (nativeSlotPowers (J:=J) D q) M.realCoeff y
-    let V := M.polynomial frozenCoordinate (nativeSlotGrade (n:=n) D q shift) (nativeSlotPowers (J:=J) D q) M.imagCoeff y
+    let M := globalNativeTaylorMark q «D» T P z grade b weight ξ H (h,p)
+    let U := M.polynomial frozenCoordinate (nativeSlotGrade (n:=n) «D» q shift) (nativeSlotPowers (J:=J) «D» q) M.realCoeff y
+    let V := M.polynomial frozenCoordinate (nativeSlotGrade (n:=n) «D» q shift) (nativeSlotPowers (J:=J) «D» q) M.imagCoeff y
     M.width=h*b p ∧ M.weight=weight p ∧ M.frequency=ξ p ∧
       M.damping=materialHessianPart H Complex.imCLM p ∧ M.chirp=materialHessianPart H Complex.reCLM p ∧
       (U a:ℂ)+Complex.I*(V a:ℂ)=∑ i,(h:ℂ)^grade i*((h*b p:ℝ):ℂ)^shift i*
-        frozenRead q D (fun x => P i a (p,x)) (z p) y (h*b p) := by
+        frozenRead q «D» (fun x => P i a (p,x)) (z p) y (h*b p) := by
   intro M U V
   have atP {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] (f : Z → B) : T.extend f p=f p :=
     (T.extend_germ f hp).self_of_nhds
   refine ⟨congrArg (fun t => h*t) (atP b),atP weight,atP ξ,atP _,atP _,?_⟩
-  let E := NativeFrozenSlot J n D q
-  let c (u : E) := nativeTaylorCoefficient q D P z p u a
+  let E := NativeFrozenSlot J n «D» q
+  let c (u : E) := nativeTaylorCoefficient q «D» P z p u a
   let d := h*b p
   let scale (u : E) := d^frozenGrade shift u*∏ l,(y l)^frozenPower u l
   let π := PiLp.proj 2 (fun _ : A₀ => ℝ) a
   have channel (im : Bool) :
-      π (M.polynomial frozenCoordinate (nativeSlotGrade (n:=n) D q shift) (nativeSlotPowers (J:=J) D q)
+      π (M.polynomial frozenCoordinate (nativeSlotGrade (n:=n) «D» q shift) (nativeSlotPowers (J:=J) «D» q)
         (if im then M.imagCoeff else M.realCoeff) y) =
       ∑ u : E,scale u*h^grade u.1.1*channelRead im (c u) := by
     unfold PolynomialMark.polynomial
@@ -268,7 +268,7 @@ theorem nativeTaylorMark_forward (q D : ℕ) {K Ω : Set Z} (T : NativeMaterialB
   rw [Finset.mul_sum,← Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro k _
-  rw [eval_physical_box (n*D+q) _ ((frozenRow_degree D k.val _ _).trans (by omega)),Finset.mul_sum,Finset.mul_sum]
+  rw [eval_physical_box (n*«D»+q) _ ((frozenRow_degree «D» k.val _ _).trans (by omega)),Finset.mul_sum,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro v _
   dsimp only [scale,frozenGrade,frozenPower,c,nativeTaylorCoefficient,frozenCoefficient,d]
@@ -345,10 +345,10 @@ end CenteredAngle
 
 section ActualGlobalFamily
 
-variable {Θ M ι S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-    [T2Space M] [Fintype ι] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] {k : ℕ}
+variable {Θ M «ι» S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [Fintype «ι»] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] {k : ℕ}
 local notation "N₀" => E k
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 
 /-- Both cutoff profiles belong to the same finite primary. These are
 the forward amplitudes in the outer material, including the derivative
@@ -364,7 +364,7 @@ def positiveForwardProfiles (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ : ℝ) 
 /-- A single actual material with six recoverable parameters and the two
 entire chart positions. Its amplitudes are read forward, without making
 a width-zero assertion by dividing a rotation identity. -/
-structure PositiveForwardMaterial (site : Site) (i : ι) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
+structure PositiveForwardMaterial (site : Site) (i : «ι») (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Mat₀) (symm : H.transpose=H) (hp : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X₀)
     (vs : List Col₀) (χ η : X₀ → ℝ) (ρ : ℝ) (z : X₀) (d : Pos₀) where
@@ -388,7 +388,7 @@ Each angle can have a distinct directed Hessian and transport column. -/
 theorem exists_continuous_native_placements {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [FiniteDimensional ℝ Z] (A : Set Z) (ca : IsCompact A) (K : Set X₀) (ck : IsCompact K)
     (Ω : Set (Z × X₀)) (opΩ : IsOpen Ω) (parameters : A ×ˢ K⊆Ω)
-    (site : Site) (i : ι) (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ α : ℝ) (hμ : μ≠0)
+    (site : Site) (i : «ι») (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ α : ℝ) (hμ : μ≠0)
     (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (O : Set X₀) (op : IsOpen O) (source : PhysicalShapeRowSource μ α G frame strength O)
     (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x)) (hf : ContDiffOn ℝ ∞ frame O)
@@ -427,7 +427,7 @@ theorem exists_continuous_native_placements {Z : Type*} [NormedAddCommGroup Z] [
 
 namespace PositiveForwardMaterial
 
-variable {site : Site} {i : ι} {j : S ≃ₗ[ℝ] SymmetricSquare X₀} {μ : ℝ} {G : X₀ → Y₀}
+variable {site : Site} {i : «ι»} {j : S ≃ₗ[ℝ] SymmetricSquare X₀} {μ : ℝ} {G : X₀ → Y₀}
   {frame : X₀ → N₀ →L[ℝ] Y₀} {strength : X₀ → N₀ →L[ℝ] N₀}
   {H : Mat₀} {symm : H.transpose=H} {hp : (phaseImaginaryWeight H).PosDef} {ξ : StrongDual ℝ X₀}
   {vs : List Col₀} {χ η : X₀ → ℝ} {ρ : ℝ} {z : X₀} {d : Pos₀}
@@ -470,16 +470,16 @@ end ActualGlobalFamily
 
 section OriginalAngularRealization
 
-variable {P Θ M ι : Type*} {S : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+variable {P Θ M «ι» : Type*} {S : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»]
 local notation "Z₀" => P × X₀
 local notation "Par" => P × (ℝ × X₀)
 local notation "Phase" => ℝ × X₀
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
-variable {k s : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → Y₀}
-  {D : NormalMeanChart S k F (site.chart i) σ} {cover : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ}
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
+variable {k s : ℕ} {site : Site} {i : «ι»} {σ : ℝ} {F : M → Y₀}
+  {«D» : NormalMeanChart S k F (site.chart i) σ} {cover : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Θ}
   {K Ω : Set Z₀} {C W : Set X₀} {ρ : ℝ → ℝ}
 
 /-- For the Taylor mother the realization consumes the given change of
@@ -514,7 +514,7 @@ def angularNativeRealization (key : Θ → P) (ckey : Continuous key)
   measurableSlot z hz y := by
     let raw := angularNativeMark T b A
     let g := angularCenteredNativeMenu key T b A opΩ sb bp plateau
-    let R := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+    let R := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
     let value := fun p : P => R (fun a : Fin n × Fin n => (raw (p,z)).cutSlot g.cutoff g.coordinate
       g.grade g.multi 0 y (nativeSlotBasis n a.1) (nativeSlotBasis n a.2))
     have sm := angularNativeMark_smooth T b A opΩ sb bp
@@ -579,22 +579,22 @@ theorem exists_native_transport_material_family (basis : Basis τ ℝ S) (j : S 
     let R := fun p => pivotComplement probe cols (Complex.I • car p (z p))
     let U := fun p => nativeProjectedColumn (H p) (z p) (dir p) (L p) (B p)
     let fs := materialCoefficients Q R L B 1 U (fun p => (b p:ℂ)) order
-    let D := n*(3*order+1)
+    let «D» := n*(3*order+1)
     let P := fun (u : Terms fs) (a : A₀) =>
       markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) (3*order) a u.2
     let grade := fun u : Terms fs => positiveGrade fs u.1
     ∃ T : NativeMaterialBuffer K Ω,
-      ∃ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot (Terms fs) n D q))) (ℝ × Z) n,
-        A.mark=globalNativeTaylorMark q D T P z grade b weight ξ H ∧
+      ∃ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot (Terms fs) n «D» q))) (ℝ × Z) n,
+        A.mark=globalNativeTaylorMark q «D» T P z grade b weight ξ H ∧
         A.parameters=Icc (0:ℝ) 1 ×ˢ K ∧ A.cutoff=χ ∧ A.coordinate=frozenCoordinate ∧
-        A.grade=nativeSlotGrade (n:=n) D q (fun u : Terms fs => u.2.val) ∧ A.powers=nativeSlotPowers (J:=Terms fs) D q ∧
+        A.grade=nativeSlotGrade (n:=n) «D» q (fun u : Terms fs => u.2.val) ∧ A.powers=nativeSlotPowers (J:=Terms fs) «D» q ∧
         ∀ p∈Ω,∀ hs : (H p).transpose=H p,∀ hp : (phaseImaginaryWeight (H p)).PosDef,
           let W := physicalCoframe (H p) hs hp
           let Op := stressOperators 1 (whitenedHessian (H p)) (W (z p))
             (sourceCoordinates W (car p)) (sourceCoordinates W (con p)) (directionCoordinates W (nativeRoot (H p)) (dir p))
           fs.map (fun f => f p) = normalizeHistory (b p:ℂ)
             (transportCoefficients Op (Complex.I • car p (z p)) (L p) (B p) 1 (U p) order (R p)) := by
-  intro Q R U fs D P grade
+  intro Q R U fs «D» P grade
   have sf := native_whitened_material_smooth Ω opΩ O V opV order H z car con dir probe cols L B (fun p => (b p:ℂ))
     sH sz symm pos centered original sc sg sd sL sB (Complex.ofRealCLM.contDiff.comp_contDiffOn sb)
     pivot gram reserve
@@ -605,7 +605,7 @@ theorem exists_native_transport_material_family (basis : Basis τ ℝ S) (j : S 
     intro p hp
     have actual := original p hp _ (centered hp)
     rwa [nativeBackPoint_forward _ (symm p hp) (pos p hp)] at actual
-  obtain ⟨T,A,r,menu,cut,coordEq,g,e⟩ := exists_globalNativeTaylorMenu q D K Ω O ck insideK opΩ opO P sr z sz
+  obtain ⟨T,A,r,menu,cut,coordEq,g,e⟩ := exists_globalNativeTaylorMenu q «D» K Ω O ck insideK opΩ opO P sr z sz
     fits grade (fun u : Terms fs => u.2.val) b weight ξ H sb sw sξ sH (fun p hp => symm p (insideK hp))
     (fun p hp => pos p (insideK hp)) χ regχ cc
   refine ⟨T,A,r,menu,cut,coordEq,g,e,?_⟩
@@ -622,39 +622,39 @@ variable {Z J : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensi
 partial derivatives in the observer direction enter the Taylor
 polynomial. Their supremum is taken jointly in material and observer
 on the early compact product, including when either set is empty. -/
-theorem exists_joint_frozenRead_price (q D : ℕ) (P : J → Z × X₀ → Pol₀)
+theorem exists_joint_frozenRead_price (q «D» : ℕ) (P : J → Z × X₀ → Pol₀)
     (K Ω : Set Z) (L O : Set X₀) (ck : IsCompact K) (cl : IsCompact L)
     (opΩ : IsOpen Ω) (op : IsOpen O) (ko : K⊆Ω) (lo : L⊆O)
     (smooth : ∀ u,SmoothCoefficientsOn (Ω ×ˢ O) (P u))
-    (degree : ∀ u p∈K,∀ x∈L,(P u (p,x)).totalDegree≤D) :
+    (degree : ∀ u p∈K,∀ x∈L,(P u (p,x)).totalDegree≤«D») :
     ∃ A≥0,∀ p∈K,∀ u z Y,∀ d : ℝ,0≤d →
       (∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈L) →
-      ‖eval (fun l => (Y l:ℂ)) (P u (p,z+d • Y))-frozenRead q D (fun x => P u (p,x)) z Y d‖ ≤
-        A*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
-  let read (v : J × (I₀ → Fin (D+1))) (w : Z × X₀) := (P v.1 w).coeff (boundedMomentExponent D v.2)
-  let jet (v : J × (I₀ → Fin (D+1))) (w : Z × X₀) := iteratedFDeriv ℝ (q+1) (fun x => read v (w.1,x)) w.2
+      ‖eval (fun l => (Y l:ℂ)) (P u (p,z+d • Y))-frozenRead q «D» (fun x => P u (p,x)) z Y d‖ ≤
+        A*d^(q+1)*(1+‖Y‖)^(n*«D»+q+1) := by
+  let read (v : J × (I₀ → Fin («D»+1))) (w : Z × X₀) := (P v.1 w).coeff (boundedMomentExponent «D» v.2)
+  let jet (v : J × (I₀ → Fin («D»+1))) (w : Z × X₀) := iteratedFDeriv ℝ (q+1) (fun x => read v (w.1,x)) w.2
   have reg (v) : ContDiffOn ℝ ∞ (jet v) (Ω ×ˢ O) :=
     spatial_slice_jet_smoothOn (read v) _ (opΩ.prod op) (smooth v.1 _) (q+1)
-  obtain ⟨C,nn,paid⟩ := exists_compact_coefficient_jet_price (fun _ : J × (I₀ → Fin (D+1)) => K ×ˢ L)
+  obtain ⟨C,nn,paid⟩ := exists_compact_coefficient_jet_price (fun _ : J × (I₀ → Fin («D»+1)) => K ×ˢ L)
     (fun _ => ck.prod cl) jet
     (fun v p hp => (reg v).contDiffAt ((opΩ.prod op).mem_nhds ⟨ko hp.1,lo hp.2⟩)) 0 0
-  let count := (Fintype.card (I₀ → Fin (D+1)):ℝ)
+  let count := (Fintype.card (I₀ → Fin («D»+1)):ℝ)
   refine ⟨count*(C/(q.factorial:ℝ)),by dsimp [count]; positivity,?_⟩
   intro p hp i z Y d hd track
   have hit : z+d • Y∈L := by simpa only [one_smul] using track 1 ⟨zero_le_one,le_rfl⟩
   let A := 1+‖Y‖
   have big : 1≤A := by dsimp [A]; linarith [norm_nonneg Y]
-  have growth (b : I₀ → Fin (D+1)) : ‖∏ l,(Y l:ℂ)^(b l).val‖≤A^(n*D) := by
+  have growth (b : I₀ → Fin («D»+1)) : ‖∏ l,(Y l:ℂ)^(b l).val‖≤A^(n*«D») := by
     rw [norm_prod]
     calc
-      _ ≤ ∏ _l : I₀,A^D := by
-        apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+      _ ≤ ∏ _l : I₀,A^«D» := by
+        apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
         intro l _
         rw [norm_pow,Complex.norm_real]
         exact (pow_le_pow_left₀ (norm_nonneg _) ((PiLp.norm_apply_le Y l).trans
           (by dsimp [A]; linarith)) _).trans (pow_le_pow_right₀ big (Nat.le_of_lt_succ (b l).isLt))
       _ = _ := by simp [← pow_mul,Nat.mul_comm]
-  have tail (b : I₀ → Fin (D+1)) :
+  have tail (b : I₀ → Fin («D»+1)) :
       ‖read (i,b) (p,z+d • Y)-frechetTaylor (fun x => read (i,b) (p,x)) q z (d • Y)‖≤
         (C/(q.factorial:ℝ))*d^(q+1)*A^(q+1) := by
     have sl : ContDiffOn ℝ ∞ (fun x => read (i,b) (p,x)) O :=
@@ -670,10 +670,10 @@ theorem exists_joint_frozenRead_price (q D : ℕ) (P : J → Z × X₀ → Pol�
       calc
         _ = (C/(q.factorial:ℝ))*d^(q+1)*‖Y‖^(q+1) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left y (by positivity))
-  rw [eval_physical_box D _ (degree i p hp _ hit),frozenRead_eq_taylor,← Finset.sum_sub_distrib]
+  rw [eval_physical_box «D» _ (degree i p hp _ hit),frozenRead_eq_taylor,← Finset.sum_sub_distrib]
   apply (norm_sum_le _ _).trans
   calc
-    _ ≤ ∑ _b : I₀ → Fin (D+1), A^(n*D)*((C/(q.factorial:ℝ))*d^(q+1)*A^(q+1)) := by
+    _ ≤ ∑ _b : I₀ → Fin («D»+1), A^(n*«D»)*((C/(q.factorial:ℝ))*d^(q+1)*A^(q+1)) := by
       apply Finset.sum_le_sum
       intro b _
       rw [mul_comm ((P i (p,z+d • Y)).coeff _),← mul_sub,norm_mul]
@@ -692,29 +692,29 @@ def complexMarkReading {s : ℕ} (M : PolynomialMark (Fin s) n (criticalDim n))
 /-- The original positive-width dephased receiver differs from this
 particular finite mark by the Taylor tail, uniformly in all original
 angles. Neither the position nor the mark is replaced after pricing. -/
-theorem exists_mark_reading_remainder (q D : ℕ) (P : J → A₀ → Z × X₀ → Pol₀)
+theorem exists_mark_reading_remainder (q «D» : ℕ) (P : J → A₀ → Z × X₀ → Pol₀)
     (K Ω : Set Z) (L O : Set X₀) (ck : IsCompact K) (cl : IsCompact L)
     (opΩ : IsOpen Ω) (op : IsOpen O) (ko : K⊆Ω) (lo : L⊆O) (T : NativeMaterialBuffer K Ω)
-    (smooth : ∀ u a,SmoothCoefficientsOn (Ω ×ˢ O) (P u a)) (degree : ∀ u a p∈K,∀ x∈L,(P u a (p,x)).totalDegree≤D)
+    (smooth : ∀ u a,SmoothCoefficientsOn (Ω ×ˢ O) (P u a)) (degree : ∀ u a p∈K,∀ x∈L,(P u a (p,x)).totalDegree≤«D»)
     (z : Z → X₀) (grade shift : J → ℕ) (b weight : Z → ℝ) (ξ : Z → StrongDual ℝ X₀) (H : Z → Mat₀) :
     ∃ A≥0,∀ p∈K,∀ h∈Icc (0:ℝ) 1,∀ Y : X₀,∀ a : A₀,
       let d := h*b p
-      let M := globalNativeTaylorMark q D T P z grade b weight ξ H (h,p)
+      let M := globalNativeTaylorMark q «D» T P z grade b weight ξ H (h,p)
       d∈Icc (0:ℝ) 1 → (∀ t∈Icc (0:ℝ) 1,z p+t • (d • Y)∈L) →
       ‖(∑ u,(h:ℂ)^grade u*(d:ℂ)^shift u*
           eval (fun l => (Y l:ℂ)) (P u a (p,z p+d • Y)))-
-        complexMarkReading M (nativeSlotGrade (n:=n) D q shift) (nativeSlotPowers (J:=J) D q) Y a‖ ≤
-        A*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
-  obtain ⟨C,hC,paid⟩ := exists_joint_frozenRead_price q D (fun v : J × A₀ => P v.1 v.2) K Ω L O
+        complexMarkReading M (nativeSlotGrade (n:=n) «D» q shift) (nativeSlotPowers (J:=J) «D» q) Y a‖ ≤
+        A*d^(q+1)*(1+‖Y‖)^(n*«D»+q+1) := by
+  obtain ⟨C,hC,paid⟩ := exists_joint_frozenRead_price q «D» (fun v : J × A₀ => P v.1 v.2) K Ω L O
     ck cl opΩ op ko lo (fun v => smooth v.1 v.2) (fun v => degree v.1 v.2)
   refine ⟨(Fintype.card J:ℝ)*C,by positivity,?_⟩
   intro p hp h hh Y a d M hd track
-  have f := (nativeTaylorMark_forward q D T P z grade shift b weight ξ H p (T.includes hp) h Y a).2.2.2.2.2
+  have f := (nativeTaylorMark_forward q «D» T P z grade shift b weight ξ H p (T.includes hp) h Y a).2.2.2.2.2
   change ‖(∑ u, _)-complexMarkReading M _ _ Y a‖≤_
   rw [show complexMarkReading M _ _ Y a=_ from f,← Finset.sum_sub_distrib]
   apply (norm_sum_le ..).trans
   calc
-    _ ≤ ∑ _u : J,C*d^(q+1)*(1+‖Y‖)^(n*D+q+1) := by
+    _ ≤ ∑ _u : J,C*d^(q+1)*(1+‖Y‖)^(n*«D»+q+1) := by
       apply Finset.sum_le_sum
       intro u _
       rw [← mul_sub,norm_mul]
@@ -729,11 +729,11 @@ end JointAmplitudeRemainder
 
 section PlacedComparison
 
-variable {Z S τ M ι : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+variable {Z S τ M «ι» : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι] {k : ℕ}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»] {k : ℕ}
 local notation "N₀" => E k
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 local notation "Terms" fs => Fin (List.length fs) × Fin 3
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 
@@ -749,13 +749,13 @@ theorem exists_placed_forward_mark_price (basis : Basis τ ℝ S) (j : S ≃ₗ[
     (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
     (normal : ∀ x∈O,∀ v : N₀,frame x (strength x v)∈(LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (z : Z → X₀) (b weight : Z → ℝ)
-    (fs : List (Z → Col₀)) (q D : ℕ) (sf : ∀ f∈fs,SmoothColumnOn Ω f)
+    (fs : List (Z → Col₀)) (q «D» : ℕ) (sf : ∀ f∈fs,SmoothColumnOn Ω f)
     (sH : ∀ a l,ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
     (symm : ∀ p∈Ω,(H p).transpose=H p) (pos : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef) :
-    let rows := fun (u : Terms fs) a => markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2
+    let rows := fun (u : Terms fs) a => markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) «D» a u.2
     let grade := fun u : Terms fs => positiveGrade fs u.1
     let shift := fun u : Terms fs => u.2.val
-    let cap := n*(D+1)
+    let cap := n*(«D»+1)
     let mark := globalNativeTaylorMark q cap T rows z grade b weight ξ H
     ∃ C≥0,∀ p∈K,∀ h : ℝ,0<h → h≤1 → ∀ hb : 0<b p, b p≤1 → ∀ Y : X₀,
       let d := h*b p
@@ -763,8 +763,8 @@ theorem exists_placed_forward_mark_price (basis : Basis τ ℝ S) (j : S ≃ₗ[
       let x := z p+d • Y
       (∀ t∈Icc (0:ℝ) 1,z p+t • (d • Y)∈L) →
       ∀ vs : List Col₀,fs.map (fun f => f p)=normalizeHistory (b p:ℂ) vs →
-        (∀ u : Fin vs.length,∀ a,(vs.get u a).totalDegree≤D) →
-        ∀ (site : Site) (i : ι) (χ η : X₀ → ℝ) (ρ : ℝ),‖ρ • Y‖<1 →
+        (∀ u : Fin vs.length,∀ a,(vs.get u a).totalDegree≤«D») →
+        ∀ (site : Site) (i : «ι») (χ η : X₀ → ℝ) (ρ : ℝ),‖ρ • Y‖<1 →
           (∀ y : X₀,‖y‖<1 → χ y=1) →
           ∀ B : PositiveForwardMaterial site i j μ G frame strength (H p) (symm p (ko (by assumption)))
             (pos p (ko (by assumption))) (ξ p) vs χ η ρ (z p) w,∀ a : A₀,
@@ -776,7 +776,7 @@ theorem exists_placed_forward_mark_price (basis : Basis τ ℝ S) (j : S ≃ₗ[
             d^2*Real.exp (-primaryDamping (H p) Y)*(C*d^(q+1)*(1+‖Y‖)^(n*cap+q+1)) := by
   intro rows grade shift cap mark
   have regular (u : Terms fs) (a : A₀) : SmoothCoefficientsOn (Ω ×ˢ O) (rows u a) :=
-    markedReceiverRow_regular basis j μ α G frame strength H ξ _ D Ω O op phys imm hf ht normal
+    markedReceiverRow_regular basis j μ α G frame strength H ξ _ «D» Ω O op phys imm hf ht normal
       sH symm pos sξ (sf _ (fs.get_mem u.1)) a u.2
   obtain ⟨C,nn,paid⟩ := exists_mark_reading_remainder q cap rows K Ω L O ck cl opΩ op ko lo T regular
     (fun _ _ _ _ _ _ => rebasePolynomial_degree ..) z grade shift b weight ξ H
@@ -789,7 +789,7 @@ theorem exists_placed_forward_mark_price (basis : Basis τ ℝ S) (j : S ≃ₗ[
   have ratio : d/b p=h := by dsimp [d]; field_simp [hb.ne']
   let A := receiverAmplitude grade shift d h (fun u a y => rows u a (p,y))
   have physical := material_column_physical_read basis j μ G frame strength H ξ fs vs p
-    (symm p (ko hp)) (pos p (ko hp)) D (b p) d hb hd (z p) same deg
+    (symm p (ko hp)) (pos p (ko hp)) «D» (b p) d hb hd (z p) same deg
   dsimp only at physical
   rw [ratio] at physical
   obtain ⟨r,t⟩ := B.inner_germs x (by simpa only [offset] using interiorRead) one
@@ -820,7 +820,7 @@ representative, on the original moving path. -/
 theorem exists_placed_hermitian_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ α : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀)) (b weight : Z → ℝ)
-    (m q D : ℕ) (K Ω : Set Z) (L O : Set X₀) (ck : IsCompact K) (cl : IsCompact L)
+    (m q «D» : ℕ) (K Ω : Set Z) (L O : Set X₀) (ck : IsCompact K) (cl : IsCompact L)
     (opΩ : IsOpen Ω) (op : IsOpen O) (ko : K⊆Ω) (lo : L⊆O)
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
@@ -828,15 +828,15 @@ theorem exists_placed_hermitian_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[�
     (sH : ∀ a l,ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
     (symm : ∀ p∈Ω,(H p).transpose=H p) (pos : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef)
     (sb : ContDiffOn ℝ ∞ b Ω) (sw : ContDiffOn ℝ ∞ weight Ω) (sf : ∀ f∈fs,SmoothColumnOn Ω f) (a l : I₀) :
-    let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight D a l
+    let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight «D» a l
     ∃ c>0,∃ C≥0,∀ p∈K,∀ z Y : X₀,∀ h : ℝ,0<h → h≤1 → ∀ hb : 0<b p,b p≤1 →
       let d := h*b p
       let w : Pos₀ := ⟨d,mul_pos (by assumption) hb⟩
       let x := z+d • Y
       (∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈L) →
       ∀ vs : List Col₀,fs.map (fun f => f p)=normalizeHistory (b p:ℂ) vs →
-        (∀ u : Fin vs.length,∀ t,(vs.get u t).totalDegree≤D) →
-        ∀ (site : Site) (i : ι) (χ η : X₀ → ℝ) (ρ : ℝ),‖ρ • Y‖<1 →
+        (∀ u : Fin vs.length,∀ t,(vs.get u t).totalDegree≤«D») →
+        ∀ (site : Site) (i : «ι») (χ η : X₀ → ℝ) (ρ : ℝ),‖ρ • Y‖<1 →
           (∀ y : X₀,‖y‖<1 → χ y=1) →
           ∀ B : PositiveForwardMaterial site i j μ G frame strength (H p) (symm p (ko (by assumption)))
             (pos p (ko (by assumption))) (ξ p) vs χ η ρ z w,
@@ -848,13 +848,13 @@ theorem exists_placed_hermitian_taylor (basis : Basis τ ℝ S) (j : S ≃ₗ[�
               (h • (((1,0),b p • Y),0))‖≤C*h^(q+1)*Real.exp (-c*‖Y‖^2) := by
   intro E
   obtain ⟨c,hc,C,hC,paid⟩ := exists_marked_receiver_taylor basis j μ α G frame strength H ξ fs b weight
-    m q D Ω O opΩ op K L ck cl ko lo phys imm hf ht normal sH sξ symm pos sb sw sf a l
+    m q «D» Ω O opΩ op K L ck cl ko lo phys imm hf ht normal sH sξ symm pos sb sw sf a l
   refine ⟨c,hc,C,hC,?_⟩
   intro p hp z Y h hh h1 hb b1 d w x track vs same deg site i χ η ρ interiorRead one B
   have hd : 0<d := mul_pos hh hb
   have offset : primaryOffset z d x=Y := by simp [primaryOffset,x,smul_smul,hd.ne']
   have hx : x∈O := lo (by simpa only [x,one_smul] using track 1 ⟨zero_le_one,le_rfl⟩)
-  have physical := same_material_receiver_hermitian basis j μ α G frame strength H ξ fs b weight D Ω O opΩ op
+  have physical := same_material_receiver_hermitian basis j μ α G frame strength H ξ fs b weight «D» Ω O opΩ op
     phys imm hf ht normal sH sξ symm pos sb sf p (ko hp) z x hx h hh hb vs same deg a l
   dsimp only at physical
   change E (((h,p),x),primaryOffset z d x)=_ at physical
@@ -872,7 +872,7 @@ full mass through its actual underlying angular measure. -/
 theorem exists_original_angle_receiver_remainder (basis : Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
     (μ α : ℝ) (G : X₀ → Y₀) (frame : X₀ → N₀ →L[ℝ] Y₀) (strength : X₀ → N₀ →L[ℝ] N₀)
     (H : Z → Mat₀) (ξ : Z → StrongDual ℝ X₀) (fs : List (Z → Col₀)) (b weight : Z → ℝ)
-    (m q D : ℕ) (K Ω : Set Z) (L O : Set X₀) (ck : IsCompact K) (cl : IsCompact L)
+    (m q «D» : ℕ) (K Ω : Set Z) (L O : Set X₀) (ck : IsCompact K) (cl : IsCompact L)
     (opΩ : IsOpen Ω) (op : IsOpen O) (ko : K⊆Ω) (lo : L⊆O)
     (phys : PhysicalShapeRowSource μ α G frame strength O) (imm : ∀ x∈O,Function.Injective (fderiv ℝ G x))
     (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
@@ -881,7 +881,7 @@ theorem exists_original_angle_receiver_remainder (basis : Basis τ ℝ S) (j : S
     (symm : ∀ p∈Ω,(H p).transpose=H p) (pos : ∀ p∈Ω,(phaseImaginaryWeight (H p)).PosDef)
     (sb : ContDiffOn ℝ ∞ b Ω) (sw : ContDiffOn ℝ ∞ weight Ω) (sf : ∀ f∈fs,SmoothColumnOn Ω f)
     (width : ∀ p∈K,b p∈Ioc (0:ℝ) 1) (a l : I₀) :
-    let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight D a l
+    let E := ratioReceiverEnergy basis j μ G frame strength H ξ fs b weight «D» a l
     ∃ r>0,∃ c>0,∃ C≥0,∀ (Θ : Type*) [MeasurableSpace Θ] (law : Measure Θ) [IsFiniteMeasure law]
       (key : Θ → Z), (∀ᵐ θ ∂law,key θ∈K) → ∀ z Y : X₀,∀ d∈Icc (0:ℝ) r,
       (∀ t∈Icc (0:ℝ) 1,z+t • (d • Y)∈L) → ∀ k≤m,
@@ -898,7 +898,7 @@ theorem exists_original_angle_receiver_remainder (basis : Basis τ ℝ S) (j : S
   intro E
   obtain ⟨r,hr,small⟩ := ck.exists_forall_le' (sb.continuousOn.mono ko) (a:=0) (fun p hp => (width p hp).1)
   obtain ⟨c,hc,C,hC,paid⟩ := exists_marked_receiver_taylor basis j μ α G frame strength H ξ fs b weight
-    m q D Ω O opΩ op K L ck cl ko lo phys imm hf ht normal sH sξ symm pos sb sw sf a l
+    m q «D» Ω O opΩ op K L ck cl ko lo phys imm hf ht normal sH sξ symm pos sb sw sf a l
   refine ⟨r,hr,c,hc,C,hC,?_⟩
   intro Θ _ law _ key support z Y d hd track k hk err fee
   have bound : ∀ᵐ θ ∂law,‖err θ‖≤fee := by
