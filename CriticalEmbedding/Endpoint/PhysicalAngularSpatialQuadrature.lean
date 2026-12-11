@@ -20,7 +20,10 @@ variable {n : ℕ}
 local notation "X" => E n
 local notation "Ix" => Fin n → ℤ
 local notation "Pos" => {r : ℝ // 0<r}
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 /-- A smooth envelope equal to one on the complete early center body. -/
 private theorem compactCenter_plateau (K : Set X) (compact : IsCompact K) :
@@ -80,7 +83,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
   let g := fun y : X => A*Real.exp (-(c/2)*‖y‖^2)
   let integral₀ := ∫ y : X, Real.exp (-c*‖y‖^2)
   let error := C*((0+n+1+1:ℕ):ℝ)*(∫ y,g y)
-  have i0 : 0≤integral₀ := integral_nonneg (fun _ => (Real.exp_pos _).le)
+  have i0 : 0≤ integral₀ := integral_nonneg (fun _ => (Real.exp_pos _).le)
   have e0 : 0≤error := mul_nonneg (mul_nonneg hC.le (Nat.cast_nonneg _))
     (integral_nonneg (fun y => mul_nonneg hA (Real.exp_pos _).le))
   refine ⟨1+integral₀+error,by linarith,?_⟩
@@ -107,7 +110,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
     d small d1 1 zero_le_one 0 (by omega) x
   simp only [pow_zero,one_mul,mul_one,norm_iteratedFDeriv_zero] at bound
   change ‖physicalLatticeError sites r d H x‖≤error at bound
-  have total : (∫ y : X,shiftedBanachSource H d x y)≤integral₀ := by
+  have total : (∫ y : X,shiftedBanachSource H d x y)≤ integral₀ := by
     apply integral_mono_of_nonneg _ (integrable_floor_gaussian n hc)
     · exact ae_of_all _ fun _ => mul_nonneg η.nonneg (Real.exp_pos _).le
     · exact ae_of_all _ fun _ => mul_le_of_le_one_left (Real.exp_pos _).le η.le_one
@@ -115,7 +118,7 @@ theorem exists_compact_physical_gaussian_mass (K : Set X) (compact : IsCompact K
   have upper := (le_abs_self (physicalLatticeError sites r d H x)).trans (by simpa only [Real.norm_eq_abs] using bound)
   change ((r:ℝ)/(d:ℝ))^n*(∑ i ∈ sites,H (z i,siteOffset d x (z i)))-
     ((d:ℝ)^n)⁻¹*(∫ q : X,H (q,siteOffset d x q))≤error at upper
-  change ((d:ℝ)^n)⁻¹*(∫ q : X,H (q,siteOffset d x q))≤integral₀ at total
+  change ((d:ℝ)^n)⁻¹*(∫ q : X,H (q,siteOffset d x q))≤ integral₀ at total
   apply (mul_le_mul_of_nonneg_left finite (pow_nonneg (div_nonneg r.property.le d.property.le) _)).trans
   linarith
 
@@ -315,14 +318,14 @@ theorem fixedSite_rule_error {μ : Measure Θ} [IsProbabilityMeasure μ] {P N : 
 private theorem sum_rule_error {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {μ : Measure Θ} {φ : Θ → V} {N : ℕ} (sites : Finset Ix)
     (r d : Pos) (R : ∀ i : ↥sites,PositiveMomentRule μ φ N) (key : Θ → Ang)
-    (χ : X → ℝ) (F : Wide → B) (x : X) (D L c M : ℝ) (hD : 0≤D) (hL : 0≤L)
+    (χ : X → ℝ) (F : Wide → B) (x : X) («D» L c M : ℝ) (hD : 0≤«D») (hL : 0≤L)
     (cut : ∀ i∈sites,|χ (physicalLatticeSite (r:ℝ) i)|≤L)
     (gauss : ((r:ℝ)/(d:ℝ))^n*(∑ i ∈ sites,Real.exp (-c*‖siteOffset d x (physicalLatticeSite (r:ℝ) i)‖^2))≤M)
     (each : ∀ i : ↥sites,let z := physicalLatticeSite (r:ℝ) i.val
       let y := siteOffset d x z
       ‖(∑ l,(R i).weight l • F ((key ((R i).node l),z),y))-angularIntegral μ key F (z,y)‖≤
-        D*Real.exp (-c*‖y‖^2)) :
-    ‖angularSiteSample sites r d R key χ F x-angularSiteMean μ key χ F sites r d x‖≤L*D*M := by
+        «D»*Real.exp (-c*‖y‖^2)) :
+    ‖angularSiteSample sites r d R key χ F x-angularSiteMean μ key χ F sites r d x‖≤L*«D»*M := by
   let z := physicalLatticeSite (r:ℝ)
   let y := fun i : Ix => siteOffset d x (z i)
   let a := fun i : ↥sites => ∑ l,(R i).weight l • F ((key ((R i).node l),z i.val),y i.val)
@@ -333,13 +336,13 @@ private theorem sum_rule_error {V : Type*} [NormedAddCommGroup V] [InnerProductS
   rw [← Finset.sum_coe_sort sites (fun i => χ (z i) • b i),← smul_sub,← Finset.sum_sub_distrib,norm_smul,Real.norm_eq_abs,abs_of_nonneg hw]
   calc
     _ ≤ w*∑ i : ↥sites,‖χ (z i.val) • a i-χ (z i.val) • b i.val‖ := mul_le_mul_of_nonneg_left (norm_sum_le ..) hw
-    _ ≤ w*∑ i : ↥sites,(L*D)*Real.exp (-c*‖y i.val‖^2) := by
+    _ ≤ w*∑ i : ↥sites,(L*«D»)*Real.exp (-c*‖y i.val‖^2) := by
       apply mul_le_mul_of_nonneg_left _ hw
       apply Finset.sum_le_sum
       intro i _
       rw [← smul_sub,norm_smul,Real.norm_eq_abs,mul_assoc]
       exact mul_le_mul (cut _ i.property) (each i) (norm_nonneg _) hL
-    _ = (L*D)*(w*∑ i ∈ sites,Real.exp (-c*‖y i‖^2)) := by
+    _ = (L*«D»)*(w*∑ i ∈ sites,Real.exp (-c*‖y i‖^2)) := by
       rw [← Finset.mul_sum,Finset.sum_coe_sort]
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_left gauss (mul_nonneg hL hD)
@@ -363,7 +366,7 @@ theorem contractedAngularBody_compact (coords : Θ → σ → ℝ) (cc : Continu
     (continuous_const.add (continuous_fst.smul ((angularVector_continuous coords cc).comp continuous_snd)))
 
 private theorem contractedAngularBody_segment (coords : Θ → σ → ℝ) (a : Ang) {cap ρ t : ℝ}
-    (hr : ρ∈Icc 0 cap) (ht : t∈Icc 0 1) (θ : Θ) :
+    (hr : ρ∈Icc 0 cap) (ht : t∈Icc (0:ℝ) 1) (θ : Θ) :
     a+t • (ρ • angularVector coords θ)∈contractedAngularBody coords a cap := by
   refine ⟨(t*ρ,θ),⟨⟨mul_nonneg ht.1 hr.1,(mul_le_of_le_one_left hr.1 ht.2).trans hr.2⟩,mem_univ _⟩,?_⟩
   rw [smul_smul]
@@ -398,7 +401,7 @@ theorem exists_joint_angular_spatial_price (μ : Measure Θ) [IsProbabilityMeasu
     (d:ℝ)^k*‖iteratedFDeriv ℝ k (fun q => angularSiteSample sites r d R key χ F q-
       angularSiteContinuum μ key χ F d q) x‖≤A*M*ρ^(P+1)+E*M*((r:ℝ)/(d:ℝ))^N := by
   let K := tsupport χ
-  obtain ⟨D,hD,gauss⟩ := exists_compact_physical_gaussian_mass K compact c hc
+  obtain ⟨«D»,hD,gauss⟩ := exists_compact_physical_gaussian_mass K compact c hc
   obtain ⟨s₀,obs⟩ := isCompact_univ.exists_bound_of_continuousOn
     (angularVector_continuous coords cc).continuousOn
   let size := max 1 s₀
@@ -411,7 +414,7 @@ theorem exists_joint_angular_spatial_price (μ : Measure Θ) [IsProbabilityMeasu
     (show |χ z|≤u by simpa only [Real.norm_eq_abs] using uc z hz).trans (le_max_right ..)
   obtain ⟨C,hC,spatial⟩ := exists_physicalLattice_mixed_price n N
   obtain ⟨b,hb,window⟩ := exists_center_cutoff_product_price (B:=B) χ compact sc (J+N+n+1)
-  let A := T*(2*size^(P+1)/(P.factorial:ℝ))*D
+  let A := T*(2*size^(P+1)/(P.factorial:ℝ))*«D»
   let I := ∫ y : X,Real.exp (-c*‖y‖^2)
   let E := C*((N+n+1+1:ℕ):ℝ)*b*I
   have hi : 0≤I := integral_nonneg (fun _ => (Real.exp_pos _).le)
@@ -421,7 +424,7 @@ theorem exists_joint_angular_spatial_price (μ : Measure Θ) [IsProbabilityMeasu
   have hit (i : Ix) (h : i∈sites) : z i∈K := (mem_physicalLatticeSites K compact r i).mp h
   have ck : Continuous key := continuous_const.add ((angularVector_continuous coords cc).const_smul ρ)
   have nodes (θ : Θ) : key θ∈contractedAngularBody coords a cap := by
-    simpa only [one_smul,key] using contractedAngularBody_segment coords a hr (show (1:ℝ)∈Icc 0 1 by simp) θ
+    simpa only [one_smul,key] using contractedAngularBody_segment coords a hr (show (1:ℝ)∈Icc (0:ℝ) 1 by simp) θ
   let H₀ := angularIntegral μ key F
   have sh := angularIntegral_smooth μ key ck F sf
   let H := fun p : X × X => χ p.1 • H₀ p
@@ -455,7 +458,7 @@ theorem exists_joint_angular_spatial_price (μ : Measure Θ) [IsProbabilityMeasu
     have bySite (i : ↥sites) := fixedSite_rule_error coords cc (R i) F sf k (z i.val) (siteOffset d x (z i.val))
       a ρ size M c hr.1 hM sizes (fun θ t ht => raw _ (contractedAngularBody_segment coords a hr ht θ)
         _ (hit _ i.property) _ _ ((Nat.add_le_add_left hk (P+1)).trans (le_max_left ..)))
-    have finite := sum_rule_error sites r d R key χ (angularSiteJet F k) x U T c D hu hT
+    have finite := sum_rule_error sites r d R key χ (angularSiteJet F k) x U T c «D» hu hT
       (fun i hi => scut _ (hit i hi)) g bySite
     have scale : (d:ℝ)^k*‖iteratedFDeriv ℝ k sample x-iteratedFDeriv ℝ k mean x‖=
         ‖(d:ℝ)^k • (iteratedFDeriv ℝ k sample x-iteratedFDeriv ℝ k mean x)‖ := by
@@ -576,7 +579,7 @@ theorem angular_spatial_rate_at_mesh (P N : ℕ) (A E rS : ℝ) (d : Pos) {h : �
 end JointPrice
 
 section NativeSource
-variable {ι M Ω Θ σ : Type*} {S : Type} [Fintype ι] [Fintype σ] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {«ι» M Ω Θ σ : Type*} {S : Type} [Fintype «ι»] [Fintype σ] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -585,17 +588,17 @@ local notation "Phase" => ℝ × X
 local notation "Par" => Ang × Phase
 local notation "V" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
-local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 open CriticalEmbedding.Phase1
-variable {k : ℕ} {site : Site} {i : ι} {σ₀ : ℝ} {f : M → V} {D : NormalMeanChart S k f (site.chart i) σ₀}
-  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
-  {G : CenteredGaussianMenu Ω n} {K₀ W₀ : Set X} {radius : ℝ → ℝ}
+variable {k : ℕ} {site : (MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M)} {i : «ι»} {σ₀ : ℝ} {f : M → (E (criticalDim n))} {«D» : NormalMeanChart S k f (site.chart i) σ₀}
+  {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
+  {G : CenteredGaussianMenu Ω n} {K₀ W₀ : Set (E n)} {radius : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K₀ W₀ radius} {data : GaussianSourceMeasure A}
   {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto radius (𝓝[>] (0:ℝ)) (𝓝 0)}
-  {t : MeanIntensityField A} {μ : Measure Θ} {key : Θ → Ang}
-  {m : Par → PolynomialMark (Fin G.size) n (criticalDim n)} {density : Par → ℝ}
-  {O : Set Phase}
+  {t : MeanIntensityField A} {μ : Measure Θ} {key : Θ → (EuclideanSpace ℝ σ)}
+  {m : (EuclideanSpace ℝ σ × (ℝ × E n)) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : (EuclideanSpace ℝ σ × (ℝ × E n)) → ℝ}
+  {O : Set (ℝ × E n)}
 
 namespace GaussianSourcePlan
 
@@ -608,7 +611,7 @@ theorem native_mark_coefficients_ae (sm : PolynomialMarkSmooth m) (sd : ContDiff
     (op : IsOpen O) (U : AngularMaterialRealization plan data polar order vanish t μ key m density O)
     (z : X) (hz : ((0:ℝ),z)∈O) :
     let L := plan.materialFromEnergy data polar order vanish
-    let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+    let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
     let H := gaussianTensorRead T (angularMenu G m sm density sd body compact c hc floor)
     ∀ᵐ θ ∂μ,∀ j y,materialWidthCoefficient j H ((key θ,z),y)=
       ((L.siteIntensity t z*data.jacobian z)*(U.weight z θ:ℝ)) • L.kernelCoefficient j z y (U.angle z θ) := by
@@ -619,13 +622,13 @@ theorem native_mark_coefficients_ae (sm : PolynomialMarkSmooth m) (sd : ContDiff
   let α := (L.siteIntensity t z*data.jacobian z)*(U.weight z θ:ℝ)
   let h := L.resolved z y aθ
   have placed := U.center (0,z) hz
-  have original : h=fun d : ℝ => data.transport.symm (extended (D:=D) (G:=G) y aθ (d,z)) := by
+  have original : h=fun d : ℝ => data.transport.symm (extended («D»:=«D») (G:=G) y aθ (d,z)) := by
     funext d
     exact if_pos placed
   have sh : ContDiff ℝ ∞ h := by
     rw [original]
     exact data.transport.symm.toContinuousLinearMap.contDiff.comp
-      ((extended_smooth (D:=D) (G:=G) y aθ).comp (contDiff_id.prodMk contDiff_const))
+      ((extended_smooth («D»:=«D») (G:=G) y aθ).comp (contDiff_id.prodMk contDiff_const))
   have tube : ∀ᶠ d in 𝓝 (0:ℝ),(d,z)∈O := (continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds (op.mem_nhds hz)
   have germs : (fun d : ℝ => H ((key θ,(d,z)),y))=ᶠ[𝓝 (0:ℝ)] fun d => α • h d := by
     filter_upwards [tube] with d hd
@@ -654,7 +657,7 @@ theorem native_center_continuum (sm : PolynomialMarkSmooth m) (sd : ContDiff ℝ
       ((plan.materialFromEnergy data polar order vanish).kernelCoefficient j z y)
       ((plan.materialFromEnergy data polar order vanish).siteLaw z)) (d : ℝ) :
     let L := plan.materialFromEnergy data polar order vanish
-    let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+    let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
     let H := materialWidthCoefficient j (gaussianTensorRead T (angularMenu G m sm density sd body compact c hc floor))
     angularSiteContinuum μ key χ H d=fun x => (d^n)⁻¹ •
       ∫ z : X,χ z • L.toTaylor.centerAmplitude t j (siteOffset d x z) z := by
@@ -691,7 +694,7 @@ theorem exists_native_kernel_nodes {ι₀ : Type*} (sites : Finset ι₀) (cente
     (reached : ∀ i∈sites,((0:ℝ),center i)∈O) (L : ℕ) (good : ↥sites → Fin L → Set Θ)
     (mass : ∀ i l,μ (good i l)≠0) :
     let material := plan.materialFromEnergy data polar order vanish
-    let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+    let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
     let H := gaussianTensorRead T (GaussianSourcePlan.angularMenu G m sm density sd body compact c hc floor)
     ∃ node : ↥sites → Fin L → Θ,(∀ i l,node i l∈good i l) ∧ ∀ i l,
       let z := center i.val
@@ -742,7 +745,7 @@ theorem exists_original_hermitian_sampling [Nonempty Θ] [IsFiniteMeasure μ] [�
       Cθ*ρ^(P+1)+Cz*((r:ℝ)/(d:ℝ))^N := by
   intro material
   let menu := GaussianSourcePlan.angularMenu G m sm density sd body compactBody c hc floor
-  let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let T := data.transport.symm.toContinuousLinearMap.comp «D».ofNativeSlots
   let F := materialWidthCoefficient j (gaussianTensorRead T menu)
   obtain ⟨Cθ,hθ,Cz,hz,L,hL,stratum,openSet,source⟩ := exists_material_angular_spatial_strata μ coords cc lo hi ordered box
     a cap χ sc compact menu G.plateau covered T j P N J
