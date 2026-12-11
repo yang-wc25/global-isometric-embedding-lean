@@ -112,7 +112,12 @@ jobs:
       - name: Install elan & Lean 4.35.0 if cache miss
         if: steps.cache-elan.outputs.cache-hit != 'true'
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain | tr -d '[:space:]')"
+          TC="$(cat lean-toolchain | tr -d '[:space:]')"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TC"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$TC"
+          lean --version
+          lake --version
 
       - name: Ensure elan on PATH
         run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -124,12 +129,16 @@ jobs:
           path: .lake/packages
           key: lake-pkgs-v1-${{ hashFiles('lake-manifest.json') }}
 
-      - name: Fetch Mathlib cache & build globalEmbedding if packages cache miss
+      - name: Fetch Mathlib cache & build imported globalEmbedding subset if miss
         if: steps.cache-pkgs.outputs.cache-hit != 'true'
         working-directory: /content/repo
         run: |
-          lake exe cache get || true
-          lake build GlobalEmbedding MainTheorem || true
+          lake exe cache get
+          GE_MODS=$(grep -rh --include='*.lean' '^import ' CriticalEmbedding CriticalEmbedding.lean | awk '{print $2}' | grep -vE '^(CriticalEmbedding|Mathlib|Lean|Std|Lake)(\.|$)' | sort -u | tr '\n' ' ')
+          echo "Building imported external modules: $(echo $GE_MODS | wc -w)"
+          if [ -n "$GE_MODS" ]; then
+            lake build $GE_MODS
+          fi
 
       - name: Restore CriticalEmbedding .lake/build cache (Actions Cache -> Release fallback)
         id: cache-ce
