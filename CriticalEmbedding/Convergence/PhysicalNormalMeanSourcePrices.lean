@@ -43,6 +43,11 @@ theorem Smoothing.exists_bufferedScalarAtlas_with_parents {n : ℕ} {M : Type*}
 variable {n k : ℕ} {M «ι» κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
 set_option quotPrecheck false
+
+private local instance meanPricesFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
