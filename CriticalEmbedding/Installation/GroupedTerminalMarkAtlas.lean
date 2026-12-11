@@ -177,6 +177,8 @@ private theorem native_grouped_reader_buffers
     exact (back i ((hcut i).2.2.1 hy)).2
 
 section Election
+
+set_option quotPrecheck false
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance groupedStressRelationsClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
@@ -304,7 +306,7 @@ theorem exists_grouped_registered_window_with_inputs
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
         (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
       (∀ x₀, IsOpen (groups x₀) ∧ x₀∈groups x₀) ∧ (∀ x, ∃ x₀∈base, x∈groups x₀) ∧
@@ -366,7 +368,7 @@ theorem exists_grouped_registered_window
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
         (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
       (∀ x₀, IsOpen (groups x₀) ∧ x₀∈groups x₀) ∧ (∀ x, ∃ x₀∈base, x∈groups x₀) ∧
@@ -884,6 +886,8 @@ theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
 end PhysicalReaders
 
 section RegisteredPhysicalReaders
+
+set_option quotPrecheck false
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
   [CompactSpace M] [T2Space M] [IsManifold (IM n) ∞ M] [BoundarylessManifold (IM n) M] {pos : 0<n}
 local notation "I₀" => IM n
@@ -929,7 +933,7 @@ theorem exists_grouped_registered_window_with_physical_readers
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
     (hf : ContMDiff I₀ 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I₀ 𝓘(ℝ,Eu N) f x)) :
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
         (H : NativeHeldNormalAtlas (V := Eu (N-n)) D raw z b m ρ θ d ds δ C code lo hi ε f T),
       (∀ x₀, IsOpen (groups x₀) ∧ x₀∈groups x₀) ∧ (∀ x, ∃ x₀∈base, x∈groups x₀) ∧
