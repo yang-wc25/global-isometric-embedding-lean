@@ -21,6 +21,7 @@ namespace CriticalEmbedding.Endpoint
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
 open Installation Installation.FiniteInstallationFamily Installation.TerminalMetricBudget
+open Installation.FiniteStageMetricBudget (prefixRatio totalRatio)
 open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
 open Installation.NativeAccelerationJets Installation.NativeCircleJets Installation.FirstJetClass
 open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
@@ -445,7 +446,7 @@ theorem native_four_part_recipe_inputs {f : M → ReferenceAmbient n} (seed : Un
       let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
       let ell (i : Fin «D».beforePulse) := donorFraction σ upperSiteLabel i.castSucc
       recipe.phase=H.ordinaryPhase ∧ recipe.pulsePhase=H.pulsePhase ∧
-      (∀ i x, ell i x∈Icc 0 1) ∧ (∀ i x, recipe.amplitude i x=(1-ell i x+ell i x/strength)⁻¹) ∧
+      (∀ i x, ell i x ∈ Icc (0:ℝ) 1) ∧ (∀ i x, recipe.amplitude i x=(1-ell i x+ell i x/strength)⁻¹) ∧
       (∀ i x, |recipe.amplitude i x|≤strength) ∧ (∀ x, recipe.pulseAmplitude x=1) ∧
       (∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.amplitude i)) ∧
       (∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.weight j)) ∧
@@ -457,7 +458,7 @@ theorem native_four_part_recipe_inputs {f : M → ReferenceAmbient n} (seed : Un
   obtain ⟨weight,v,weightSmooth,bounds,total,normal,unit,weighted⟩ := referencePulse_materials seed
   refine ⟨weight,v,?_⟩
   intro recipe ell
-  have rangeEll (i : Fin «D».beforePulse) (x : M) : ell i x∈Icc 0 1 :=
+  have rangeEll (i : Fin «D».beforePulse) (x : M) : ell i x ∈ Icc (0:ℝ) 1 :=
     donorFraction_range σ (fun s => (reg s).2) upperSiteLabel i.castSucc x
   exact ⟨rfl,rfl,rangeEll,fun _ _ => rfl,
     fun i x => reciprocal_recipe_bound _ strength (rangeEll i x).1 (rangeEll i x).2 hs,fun _ => rfl,
