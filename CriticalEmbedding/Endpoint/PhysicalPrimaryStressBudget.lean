@@ -146,7 +146,9 @@ theorem exists_primary_array_price (n J : ℕ) (κ : Type*) [Fintype κ] :
   let f := T.modulated m H ξ z d vs a
   let price := physicalPrimaryStressPrice J s m H ξ z x d v b C C₀ F
   have measured (k : ℕ) (hk : k≤J) : (v:ℝ)^k*‖iteratedFDeriv ℝ k f x‖≤price := by
-    simpa only [f,PrimaryStressArrays.modulated,price,physicalPrimaryStressPrice,Fintype.card_fin,w] using fee k hk
+    have estimate := fee k hk
+    simp only [Fintype.card_fin] at estimate
+    exact estimate
   have reg : ContDiffOn ℝ ∞ f O :=
     (primaryCarrier_smooth H ξ z d).contDiffOn.mul
       (observedStress_wave_smoothOn m H z d w hm d.property O T.carrier T.connection T.direction
@@ -244,10 +246,7 @@ theorem physicalStress_eq_modulated (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (G 
   have h := finitePrimaryCovector_stress j G rows m d H ξ z (primaryNormalized m z d y) vs hm hd symmetric a
   rw [primaryObserver_normalized m z d hm hd] at h
   rw [h]
-  unfold PrimaryStressArrays.modulated
-  change (d:ℂ)^2*_*_ = _*(((d^2:ℝ):ℂ)*_)
-  rw [Complex.ofReal_pow]
-  ring
+  simp only [PrimaryStressArrays.modulated, physicalStressArrays, Complex.ofReal_pow] <;> ring
 
 /-- Three readings of the same covariant tensor. The two real rows refer
 to the two real position fields, with no division by a complex phase. -/
@@ -438,10 +437,14 @@ theorem compact_whitened_physical_stress (J s : ℕ) (C : ℝ) (price : PrimaryA
   change _=((d:ℝ):ℂ)^2*primaryCarrier H ξ z d y*
     waveValue ((d:ℝ):ℂ) (fun f => observedStress 1 d H' (W z) (primaryNormalized 1 (W z) d (W y))
       T.carrier T.connection T.direction f a) vs at actual
-  rw [actual]
-  change ((d:ℝ):ℂ)^2*primaryCarrier H ξ z d y*_ =
-    primaryCarrier H' ξ' (W z) d (W y)*((((d:ℝ)^2:ℝ):ℂ)*_)
-  rw [primaryCarrier_whitened H symm pos ξ z y d,Complex.ofReal_pow]
+  refine actual.trans ?_
+  let wave := waveValue ((d:ℝ):ℂ) (fun f => observedStress 1 d H' (W z) (primaryNormalized 1 (W z) d (W y))
+    T.carrier T.connection T.direction f a) vs
+  change ((d:ℝ):ℂ)^2 * primaryCarrier H ξ z d y * wave =
+    primaryCarrier H' ξ' (W z) d (W y) * ((((d:ℝ)^2:ℝ):ℂ) * wave)
+  have ph : primaryCarrier H' ξ' (W z) d (W y) = primaryCarrier H ξ z d y :=
+    primaryCarrier_whitened H symm pos ξ z y d
+  rw [ph, Complex.ofReal_pow]
   ring
 
 end PhysicalRows
@@ -468,7 +471,8 @@ theorem rieszTestRows_sum (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ : ℝ) (G
   intro B R
   let P : S →L[ℝ] S := ContinuousLinearMap.id ℝ S-R.comp B
   have identity := congrArg (fun q => P q) (basis.sum_repr t)
-  simpa only [map_sum,map_smul] using identity.symm
+  simp only [map_sum, map_smul] at identity
+  exact identity.symm
 
 theorem rieszTestRows_regular (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ α : ℝ) (G : X₀ → Y₀)
     (frame : X₀ → E k →L[ℝ] Y₀) (strength : X₀ → E k →L[ℝ] E k)
@@ -626,7 +630,7 @@ theorem whitened_primary_metric_native_jet (j : S ≃ₗ[ℝ] SymmetricSquare X�
   · intro y _
     exact rieszTestRows_sum j μ G frame strength basis y t
   · intro y hy
-    simpa only [complexCovectorStress_re,complexCovectorStress_im] using
+    simpa only [primaryMetricVariation,complexCovectorStress_re,complexCovectorStress_im] using
       And.intro (realPart y hy u w).2.deriv (imagPart y hy u w).2.deriv
 
 end RieszMetric
@@ -713,7 +717,8 @@ theorem exists_material_kernel_coordinates (z : X₀) (hz : z∈«D».domain) (b
     rw [map_add,map_sub,idem y hy.1 (P z h),idem y hy.1 (h-P z h),sub_self,add_zero]
   have repr := congrArg ((P y).comp («D».row z).ker.subtypeL) (basis.sum_repr (atKer h))
   have expands : P y (P z h)=∑ a,dual a y t • materialKernelRows «D» z basis y a := by
-    simpa only [map_sum,map_smul,ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using repr.symm
+    simp only [map_sum,map_smul,ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] at repr
+    exact repr.symm
   change Q y t=_
   calc
     Q y t=P y (Q y t) := (materialProj_fix «D» y _ (rieszProj_mem «D» hy.1 t)).symm
@@ -754,7 +759,7 @@ theorem normalChart_physical_shape (y : X₀) (hy : y∈«D».domain)
       (fun _ => ContinuousLinearMap.id ℝ (E k)) y := by
   apply PhysicalRowReading.eq_material _ regular
   intro a b
-  simpa only [ContinuousLinearMap.comp_id] using «D».shape y hy a b
+  simp only [ContinuousLinearMap.comp_id] <;> exact «D».shape y hy a b
 
 /-- Feed ordinary transport's exact central kernel frame to the original
 metric reconstruction. The neighborhood and the coordinate prices precede
@@ -797,7 +802,7 @@ theorem ordinary_kernel_metric_native_price (z : X₀) (hz : z∈«D».domain) (
     have row := normalChart_physical_shape «D» y (inD hy) (source.regular y (inD hy))
     simpa only [row] using expands y hy t
   · intro y hy
-    simpa only [complexCovectorStress_re,complexCovectorStress_im] using
+    simpa only [primaryMetricVariation,complexCovectorStress_re,complexCovectorStress_im] using
       And.intro (realPart y (inD hy) u w).2.deriv (imagPart y (inD hy) u w).2.deriv
 
 /-- Final single-site price. First select the common kernel-coordinate
@@ -833,6 +838,7 @@ theorem material_whitened_stress_metric_price (J s : ℕ) (C : ℝ) (price : Pri
           (reconstructedPosition «D».stress σ G (primaryRealPart c) «D».frame str) u w) fee ∧
         ForcingJet J v O {x} (primaryMetricVariation G
           (reconstructedPosition «D».stress σ G (primaryImagPart c) «D».frame str) u w) fee := by
+  classical
   intro G str rows W H' ξ' T
   obtain ⟨O,op,here,inD,buy⟩ := ordinary_kernel_metric_native_price «D» z hz basis α nonzero J source imm
   refine ⟨O,op,here,inD,?_⟩
