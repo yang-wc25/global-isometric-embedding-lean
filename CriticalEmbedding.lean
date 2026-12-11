@@ -995,6 +995,110 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 150000
 
+/-- Recover the actual Gaussian carrying an angular atom, including its
+partition amplitude. The phase may be extended further, while the profile
+jets are used on the intersection selected by the charged cell. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_grid_registered_samples
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {«ι» : Type*} [Fintype «ι»] {site : MixedPhysicalSite Key «ι» n M} {owner : M → «ι»}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {H : «ι» → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=q) site (owner x) tensor met (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (order p N : ℕ) (C : ℝ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    (step w : {s : ℝ // 0 < s}) (within : Real.sqrt (site.amplitude^x) ≤ (w:ℝ))
+    (bumps : E₀.PhysicalBumps R w)
+    (cut : ∀ i : ↥E₀.labels, (R i.val).ground.cut = physicalGroundCutoff n)
+    (rate value : ℝ) (positive : 0 < rate)
+    (early : ∀ i : ↥E₀.labels, (R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted : ∀ i a, E₀.admitsBand R order par x site.amplitude i a)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+    let room := fun a:Fin U.weight.count=>(enum a).1.1
+    let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let magnitude := fun a:Fin U.weight.count=>Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (jac*((R (room a).val).packet.density (pick a).1:ℝ)*
+        max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    ∀ a : Fin U.weight.count,
+      let K := E₀.chargedGridBody R order par (x:=x) site.positive (room a) (pick a).1 (center a)
+      ∃ «D» : FixedGaussianMaterial site, «D».source = owner (room a).val ∧ «D».center = center a ∧
+        «D».width = d ∧ U.weight.wavelength a = («D».width:ℝ)^2 ∧ K ⊆ «D».body ∧
+        tsupport (U.weight.realField a) ∪ tsupport (U.weight.imagField a) ⊆ «D».chart.symm '' K ∧
+        0 ≤ magnitude a ∧ U.weight.realField a = magnitude a • «D».onManifold «D».nativeReal ∧
+        U.weight.imagField a = magnitude a • «D».onManifold «D».nativeImag ∧
+        ∃ carrier : X → ℝ, ∃ raw : SampledGaussianMaterial «D».chart K
+          («D».onManifold «D».nativeReal) («D».onManifold «D».nativeImag) carrier (U.weight.wavelength a) N,
+          ‖raw.frequency‖ ≤ value ∧ (raw.profile:ℝ) = tariff := by
+  classical
+  intro d prim U layout enum room pick center jac magnitude tariff a K
+  let i := room a
+  let l := (pick a).1
+  let z := center a
+  let j := (enum a).2.2
+  let pickedAtoms := atoms i (enum a).1.2
+  let θ := pickedAtoms.point j
+  have hz : z ∈ (E₀.equation R i).domain := by
+    apply ((E₀.buffer i.val).2.trans inter_subset_left)
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
+  let G := E₀.gaussian R order i
+  let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+  let plan := Q.plan l
+  have good : (d:ℝ) ∈ Ioc (0:ℝ) plan.cap :=
+    ⟨d.2,((E₀.admitsBand_iff R order par band site.positive i l).mp (admitted i l)).2⟩
+  have active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+  let orig := plan.selected (d:ℝ) good z active θ
+  let e := site.chart (owner i.val)
+  let amp := E₀.amplitude R i
+  let mask := materialChartPart e amp
+  have smooth : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+  have onChart (y : M) (hy : y ∈ orig.chart.source) : mask (orig.chart y) = amp y := by
+    change materialChartPart e amp (e y) = amp y
+    exact (materialChartPart_on_target e amp (e.map_source hy)).trans (congrArg amp (e.left_inv hy))
+  let «D» := orig.withRegisteredMask mask smooth
+  have registered := orig.registered_mask_fields mask smooth amp onChart
+  let field := materialAmplitudePrimary (plan.family (d:ℝ) z) amp ((E₀.amplitude_data R).1 i).1
+  have real : field.realPosition θ = «D».onManifold «D».nativeReal := by
+    change amp • (plan.family (d:ℝ) z).realPosition θ = _
+    rw [plan.family_at (d:ℝ) good z active]
+    exact registered.1.symm
+  have imag : field.imagPosition θ = «D».onManifold «D».nativeImag := by
+    change amp • (plan.family (d:ℝ) z).imagPosition θ = _
+    rw [plan.family_at (d:ℝ) good z active]
+    exact registered.2.symm
+  have radius : Q.radius l d = site.amplitude^par.β := ((physical_band_radius par band).2.2 _ site.positive).1
+  have occupied : K = orig.body ∩ (orig.chart.symm : X → M) ⁻¹' tsupport amp := by
+    change _ = primaryCutoffBody (fun y ↦ (G.menu l).cutoff (Q.radius l d • y)) z d ∩
+      (e.symm : X → M) ⁻¹' tsupport amp
+    rw [radius] <;> rfl
+  obtain ⟨buffer,_,_,_,_,_,_,_,data,_,_,_,bound,profile,readR,readI⟩ :=
+    E₀.charged_site_sampled_material_with_buffer R order p N C i l (cut i) rate value positive (early i)
+      par band site.positive site.small (admitted i l) w within bumps site.smallScale z hz jac pickedAtoms j
+  have read₁ : U.weight.realField a = magnitude a • «D».onManifold «D».nativeReal :=
+    readR.trans (congrArg (fun V : M → Y ↦ magnitude a • V) real)
+  have read₂ : U.weight.imagField a = magnitude a • «D».onManifold «D».nativeImag :=
+    readI.trans (congrArg (fun V : M → Y ↦ magnitude a • V) imag)
+  refine ⟨«D»,rfl,rfl,rfl,rfl,?_,?_,mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _),read₁,read₂,?_⟩
+  · rw [occupied]
+    exact inter_subset_left
+  · rw [read₁,read₂,occupied]
+    exact orig.registered_mask_support mask smooth amp onChart (magnitude a)
+  · refine ⟨buffer.extension.phase ∘ (e.symm : X → M),?_⟩
+    rw [← real,← imag]
+    exact ⟨data,bound,profile⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_grid_registered_samples
+
 /-- Decode the physical address of a registered lattice letter, down to the
 original Haar sample. The normal row and its stress metric belong to the
 owner chart recorded in the register. -/
