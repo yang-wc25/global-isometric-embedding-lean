@@ -17,6 +17,9 @@ linear coordinates, and the original named intensity is unchanged.
 -/
 
 noncomputable section
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology Classical NNReal
 
@@ -25,26 +28,26 @@ open CriticalEmbedding.Phase1 Correction.Phase1 Convergence Convergence.Smoothin
 
 section SignedWindow
 
-variable {Z V ι : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+variable {Z V «ι» : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [Fintype ι] [Nonempty ι]
+  [Fintype «ι»] [Nonempty «ι»]
 
 /-- Strict positive spanning of the actual columns persists on one
 open neighborhood. The choice involves no differentiation order. -/
 theorem exists_nativeMean_signed_window (O : Set Z) (op : IsOpen O)
-    (v : Z → ι → V) (smooth : ∀ i,ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
+    (v : Z → «ι» → V) (smooth : ∀ i,ContDiffOn ℝ ∞ (fun z ↦ v z i) O)
     (o : Z) (here : o∈O)
-    (signed : ∀ x : V,x≠0 → ∃ i,0<inner ℝ (v o i) x) :
+    (signed : ∀ x : V,x≠0 → ∃ i,0< inner ℝ (v o i) x) :
     ∃ W : Set Z,IsOpen W ∧ o∈W ∧ W⊆O ∧
-      ∃ r>0,(∀ z∈W,∀ x : V,‖x‖=1 → ∃ i,r≤inner ℝ (v z i) x) ∧
+      ∃ r>0,(∀ z∈W,∀ x : V,‖x‖=1 → ∃ i,r≤ inner ℝ (v z i) x) ∧
         (∀ z∈W,closedBall (0:V) r⊆convexHull ℝ (range (v z))) ∧
-        ∀ z∈W,∀ x : V,x≠0 → ∃ i,0<inner ℝ (v z i) x := by
+        ∀ z∈W,∀ x : V,x≠0 → ∃ i,0< inner ℝ (v z i) x := by
   classical
-  have sign : ∀ x : V,x≠0 → ∃ i,0<inner ℝ x (v o i) := by
+  have sign : ∀ x : V,x≠0 → ∃ i,0< inner ℝ x (v o i) := by
     intro x hx
     simpa only [real_inner_comm] using signed x hx
   obtain ⟨ε,r,hε,hr,stable⟩ := finite_positive_span_stable (v o) sign
-  let W := O ∩ (fun z ↦ v z-v o) ⁻¹' ball (0 : ι → V) ε
+  let W := O ∩ (fun z ↦ v z-v o) ⁻¹' ball (0 : «ι» → V) ε
   have reg : ContDiffOn ℝ ∞ v O := contDiffOn_pi.mpr smooth
   have openW : IsOpen W :=
     (reg.sub contDiffOn_const).continuousOn.isOpen_inter_preimage op isOpen_ball
@@ -53,7 +56,7 @@ theorem exists_nativeMean_signed_window (O : Set Z) (op : IsOpen O)
     have h : ‖v z-v o‖<ε := by simpa only [mem_ball,dist_zero_right] using hz.2
     exact (norm_le_pi_norm (v z-v o) i).trans h.le
   have margin (z : Z) (hz : z∈W) :
-      ∀ x : V,‖x‖=1 → ∃ i,r≤inner ℝ (v z i) x := by
+      ∀ x : V,‖x‖=1 → ∃ i,r≤ inner ℝ (v z i) x := by
     intro x hx
     simpa only [real_inner_comm] using (stable (v z) (inside z hz)).1 x hx
   refine ⟨W,openW,⟨here,by simpa [W] using hε⟩,inter_subset_left,r,hr,margin,
@@ -72,11 +75,11 @@ theorem exists_nativeMean_signed_window (O : Set Z) (op : IsOpen O)
 /-- A compact common center ball lies in the same signed neighborhood.
 Neither its radius nor the graph depends on a later finite jet order. -/
 theorem exists_nativeMean_signed_ball [FiniteDimensional ℝ Z]
-    (O : Set Z) (op : IsOpen O) (v : Z → ι → V)
+    (O : Set Z) (op : IsOpen O) (v : Z → «ι» → V)
     (smooth : ∀ i,ContDiffOn ℝ ∞ (fun z ↦ v z i) O) (o : Z) (here : o∈O)
-    (signed : ∀ x : V,x≠0 → ∃ i,0<inner ℝ (v o i) x) :
+    (signed : ∀ x : V,x≠0 → ∃ i,0< inner ℝ (v o i) x) :
     ∃ ε>0,∃ W : Set Z,IsOpen W ∧ closedBall o ε⊆W ∧ W⊆O ∧
-      ∀ z∈W,∀ x : V,x≠0 → ∃ i,0<inner ℝ (v z i) x := by
+      ∀ z∈W,∀ x : V,x≠0 → ∃ i,0< inner ℝ (v z i) x := by
   obtain ⟨W,opened,center,sub,r,hr,margin,hull,sign⟩ :=
     exists_nativeMean_signed_window O op v smooth o here signed
   obtain ⟨ε,hε,ballIn⟩ := Metric.isOpen_iff.mp opened o center
@@ -94,7 +97,7 @@ variable {n k : ℕ} {M S : Type*}
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 local notation "X" => E n
 local notation "Cov" => StrongDual ℝ S
-variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 
 namespace NormalMeanChart
 
@@ -123,7 +126,7 @@ def restrictDomain (D : NormalMeanChart S k F e σ) (U : Set X) (op : IsOpen U)
   normal := fun z hz ↦ D.normal z (sub hz)
   shape := fun z hz ↦ D.shape z (sub hz)
 
-variable (D : NormalMeanChart S k F e σ) (U : Set X) (op : IsOpen U)
+variable (D : NormalMeanChart S k F e σ) (U : Set (E n)) (op : IsOpen U)
   (sub : U⊆D.domain) (buffer : D.support⊆U)
 
 theorem restrictDomain_projectMean (z : X) (hz : z∈U) (H : Cov) :
@@ -138,7 +141,7 @@ theorem restrictDomain_primaryIntegrand (z : X) (m : MeanAngularMark n) :
 
 end NormalMeanChart
 
-variable {D : NormalMeanChart S k F e σ} {U : Set X} {op : IsOpen U}
+variable {D : NormalMeanChart S k F e σ} {U : Set (E n)} {op : IsOpen U}
   {sub : U⊆D.domain} {buffer : D.support⊆U}
 variable {Θ : Type*} [MeasurableSpace Θ]
 
@@ -194,11 +197,11 @@ local notation "Y" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) I n M
 
-variable {site : Site} {i : I} {σ : ℝ} {F : M → Y} {Kθ : Set P}
+variable {site : (MixedPhysicalSite (ℕ ⊕ ℕ) I n M)} {i : I} {σ : ℝ} {F : M → (E (criticalDim n))} {Kθ : Set P}
   (D : NormalMeanChart S k F (site.chart i) σ)
-  (U : Set X) (opU : IsOpen U) (subU : U⊆D.domain) (supportU : D.support⊆U)
+  (U : Set (E n)) (opU : IsOpen U) (subU : U⊆D.domain) (supportU : D.support⊆U)
 local notation "D₀" => D.restrictDomain U opU subU supportU
-variable {A : (z : D₀.domain) → PhysicalMeanCover D₀ z.1 z.2 Kθ}
+variable {A : (z : (D.restrictDomain U opU subU supportU).domain) → PhysicalMeanCover (D.restrictDomain U opU subU supportU) z.1 z.2 Kθ}
   (G : SpatialGaussianFamily A L)
 
 /-- Construct the actual selected-label regularity data from original
@@ -213,7 +216,7 @@ theorem exists_selectedLabelGeometry_of_native_graph (a : L)
     (column : X → Fin count → Cov)
     (smoothColumn : ∀ j,ContDiffOn ℝ ∞ (fun x ↦ column x j) O)
     (signed : ∀ x∈O,∀ v : E dim,v≠0 → ∃ j,
-      0<inner ℝ (nativeMeanGraphRead D c coordinates x (column x j)) v)
+      0< inner ℝ (nativeMeanGraphRead D c coordinates x (column x j)) v)
     (enumeration : ∀ z : D₀.domain,Fin count≃Fin (G.namedMeanMenu a z).count)
     (named : ∀ z : D₀.domain,enumeration z label=(G.labels z a).2)
     (sameColumn : ∀ z : D₀.domain,∀ j,column z.1 j=(G.namedMeanMenu a z).column (enumeration z j))
@@ -282,7 +285,7 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) I n M
-variable {site : Site} {i : I} {σ : ℝ} {F : M → Y} {Kθ : Set P}
+variable {site : (MixedPhysicalSite (ℕ ⊕ ℕ) I n M)} {i : I} {σ : ℝ} {F : M → (E (criticalDim n))} {Kθ : Set P}
   {D : NormalMeanChart S k F (site.chart i) σ}
   {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
   {G : SpatialGaussianFamily A L} {a : L}
