@@ -93,7 +93,7 @@ private theorem elementary_step {A : Set X} {d n : ℕ} (remove : SimplexRemoval
       (∀ v,H (1,v)∈A) ∧ ((∀ v,f v∈A) → ∀ t v,H (t,v)=f v) := by
     by_cases held : ∀ v,f v∈A
     · refine ⟨constantTrack f,fun _ => rfl,fun t i v => ?_,held,fun _ _ _ => rfl⟩
-      exact (stationary _ (fun v => held _) _ _).symm
+      exact (stationary (f.comp (faceMap i)) (fun w => held (faceMap i w)) (firstTime t) v).symm
     obtain ⟨H,beg,edge,finish⟩ := extend_to_avoiding_simplex remove n (by omega) f
       (fun i => U (f.comp (faceMap i))) (fun i v => start _ _) (agree f)
       (fun i v => not_not.mpr (endU _ _))
@@ -137,7 +137,7 @@ private theorem as_zero_face {n : ℕ} (f : C(Dom (n+1),X)) :
   apply congrArg f
   change (w.map (0 : Fin (n+2)).succAbove).map drop=w
   rw [StdSimplex.map_map]
-  have eq : drop ∘ (0 : Fin (n+2)).succAbove=id := funext fun j => by simp [drop,Fin.zero_succAbove]
+  have eq : (fun j => drop ((0 : Fin (n+2)).succAbove j))=id := funext fun j => by simp [drop,Fin.zero_succAbove]
   rw [eq,StdSimplex.map_id]
 
 theorem AdjacentTracks.lower_start {A : Set X} (P : AdjacentTracks A m) : beginAt P.lower := by
@@ -184,7 +184,7 @@ theorem extend_free {A : Set X} (P : AdjacentTracks A m) :
       ((∀ i v,f (faceMap i v)∈A) → ∀ t v,H (t,v)=f v) := by
     by_cases rim : ∀ i v,f (faceMap i v)∈A
     · refine ⟨constantTrack f,fun _ => rfl,fun t i v => ?_,fun _ _ _ => rfl⟩
-      exact (P.upper_fixed _ (rim i) _ _).symm
+      exact (P.upper_fixed (f.comp (faceMap i)) (rim i) t v).symm
     obtain ⟨H,beg,edge⟩ := extend_simplex_face_tracks (m+1) f (fun i => P.upper (f.comp (faceMap i)))
       (fun i v => P.upper_start _ _) (adjacent_double_faces P f)
     exact ⟨H,beg,edge,fun failed => (rim failed).elim⟩
@@ -237,7 +237,8 @@ theorem lastSimplex_fixed (U : Assignment Y (k+1)) (σ : Simplex Y k)
   apply (TopCat.toSSetObjEquiv Y _).injective
   apply ContinuousMap.ext
   intro v
-  simpa only [lastSimplex,native_read] using fixed v
+  rw [lastSimplex,native_read]
+  exact fixed v
 
 theorem lastChain_inside {A : Set Y} (U : Assignment Y (k+1)) (fixed : fixesIn A U)
     (a : SingularChain Y k) (ha : a∈inside Y A k) : lastChain U a=a := by
@@ -288,7 +289,8 @@ theorem normalized_bounding_chain (A : Set Y) (lower : RelativeDiskContractions 
     rw [lastChain_differential,Tlo]
   refine ⟨e,edge,lastChain T.upper B,a,ha,?_,?_⟩
   · rw [sameBoundary]
-    simpa only [map_add,lastChain_atom,lastChain_inside Q.upper Q.upper_fixed a ha,old] using signed
+    rw [map_add,lastChain_atom,lastChain_inside Q.upper Q.upper_fixed a ha] at signed
+    exact signed.trans (congrArg atom old)
   · let S : Set (Simplex Y (k+2)) := {σ | ∀ (i : Fin (k+3)) (j : Fin (k+2)) v,
         TopCat.toSSetObjEquiv Y _ ((TopCat.toSSet.obj Y).δ j ((TopCat.toSSet.obj Y).δ i σ)) v∈A}
     have each (σ : Simplex Y (k+2)) : lastSimplex T.upper σ∈S := by
