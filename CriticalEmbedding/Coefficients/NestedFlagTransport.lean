@@ -52,7 +52,8 @@ def elected : S where
     change targetBoundary τ «G» N (c+k) ((F 0).term (k+1))=sourceBoundary τ «G» N (k+1) ((F 0).term k)
     have eq := (F 0).succ_eq k
     change _=0+(1:ℤ) • sourceBoundary τ «G» N (k+1) ((F 0).term k) at eq
-    simpa only [zero_add,one_zsmul] using eq
+    simp only [zero_add,one_zsmul] at eq
+    exact eq
   next_zero := by
     intro r t eq
     subst t
@@ -85,6 +86,7 @@ def onCover (i : I) : TopCat.of (N i).val.1 ⟶ TopCat.of (K (labels i)).val.1 :
 
 local notation "φ₀" => onCover τ N υ K labels φ sends
 
+include comm in
 theorem onCover_deck (i : I) :
     deck τ (N i).val.1 (N i).property ≫ φ₀ i=φ₀ i ≫ deck υ (K (labels i)).val.1 (K (labels i)).property :=
   TopCat.ext fun x => Subtype.ext (congrArg (fun h : X ⟶ Y => h x.val) comm)
@@ -133,7 +135,8 @@ private theorem read_face {r k t : ℕ} (A : Brr r k t) (v : Flag I (r+1)) (i : 
   let l := omit_le_last v i
   have left := congrArg (fun g : source τ (N (v 0)) ⟶ source υ (K (labels («omit» v i 0))) => g.f k)
     (source_natural τ N υ K labels φ comm sends e)
-  have right := congrArg (fun g => (relativeMap g).f t)
+  have right := congrArg (fun g : region υ U (K (labels («omit» v i (Fin.last r)))) ⟶
+      region τ «G» (N (v (Fin.last (r+1)))) => (relativeMap g).f t)
     (parameter_natural τ «G» N υ U K labels f good lands l)
   simp only [HomologicalComplex.comp_f,relativeMap_comp] at left right
   let a₁ := (sourceMap τ (N.monotone e)).f k
