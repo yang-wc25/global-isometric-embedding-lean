@@ -564,7 +564,7 @@ private theorem grouped_packet_coordinate_field_read
   have back : (extChartAt (IM n) c).symm a.1 = p.1 := rfl
   have rad : (p.2.2:ℝ)=a.2.2 := by
     change (projIcc lo hi (hpulse.1.trans hpulse.2) a.2.2 : ℝ)=a.2.2
-    rw [projIcc_of_mem hpulse]
+    rw [projIcc_of_mem (hpulse.1.trans hpulse.2) hpulse]
   have markEq : ((p.1,(fun j => (a.2.1 j : Real.Angle)),p.2.2) : PaidMark n M₀ lo hi)=p := rfl
   have paidAt (j : Fin (D₀.beforePulse+1)) :
       Γ a Q j = nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p qold j := by
@@ -1253,8 +1253,8 @@ theorem native_physical_mark_local_lift
     fun x => (extChartAt I center (point x), θ x, (pulse x : ℝ))
   refine ⟨t, ?_, ?_, ?_⟩
   · have hc := ((continuousOn_extChartAt (I := I) center).continuousAt
-      ((isOpen_extChartAt_source (I := I) center).mem_nhds inChart)).comp x₀ hm
-    exact hc.prodMk (tc.prodMk (continuous_subtype_val.continuousAt.comp x₀ hp))
+      ((isOpen_extChartAt_source (I := I) center).mem_nhds inChart)).comp hm
+    exact hc.prodMk (tc.prodMk (continuous_subtype_val.continuousAt.comp hp))
   · change (extChartAt I center (point x₀), θ x₀, (pulse x₀ : ℝ)) =
       (extChartAt I center seed.1, (fun i => (seed.2.1 i : ℝ)), (seed.2.2 : ℝ))
     rw [show θ x₀ = _ from θ₀, ← hpt, ← hp₀]
