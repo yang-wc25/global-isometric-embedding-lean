@@ -1231,6 +1231,103 @@ theorem _root_.CriticalEmbedding.Endpoint.registered_primary_of_source_rows
 
 end RegisteredPrimary
 
+section UpdatedRoomColumns
+open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch09 Correction.IntegerCarriers
+  Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget Installation.TerminalShapeBudget
+open scoped BigOperators
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1600000
+
+private theorem funded_shape_column
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (G : X → Y)
+    (frame : X → CriticalEmbedding.E q →L[ℝ] Y)
+    (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q)
+    (T : X → S →L[ℝ] CriticalEmbedding.E q) (x : X)
+    (read : PhysicalRowReading j μ G frame strength T x)
+    (B : ℝ) (cap : ‖T x‖ ≤ B) (i : Fin q) :
+    ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) x‖ ≤
+      ‖normalMeanStressReader j‖ * B := by
+  let π : CriticalEmbedding.E q →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin q ↦ ℝ) i
+  have same : normalMeanStressReader j (π.comp (T x)) =
+      normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) x := by
+    ext a b
+    change (T x (j.symm (symmetricSquareProduct X a b))) i = _
+    have col := normalizedNormalShapeRow_frame_apply μ G frame strength i x a b
+    rw [read a b,col,ContinuousLinearMap.adjoint_comp]
+    change μ⁻¹ * ((strength x).adjoint ((frame x).adjoint (nativeSecondFormArray G x a b))) i = _
+    rw [div_eq_mul_inv,mul_comm]
+  have projected : ‖π.comp (T x)‖ ≤ B := by
+    apply ContinuousLinearMap.opNorm_le_bound _ ((norm_nonneg (T x)).trans cap)
+    intro s
+    exact (PiLp.norm_apply_le (T x s) i).trans (((T x).le_opNorm s).trans
+      (mul_le_mul_of_nonneg_right cap (norm_nonneg s)))
+  rw [← same]
+  exact ((normalMeanStressReader j).le_opNorm _).trans
+    (mul_le_mul_of_nonneg_left projected (norm_nonneg _))
+
+/-- Use the installed room partition for every reached state. The same
+row bound prices each normal column both in the geometric chart and
+in the divided native comparison used to sample the mean. -/
+theorem _root_.CriticalEmbedding.Endpoint.FundedUpdatedRoomRows.comparison_columns
+    {idx : Type*} [Fintype idx] (ag : BufferedScalarAtlas idx n M)
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (F : M → Y) (e : {v : ℝ // 0 < v}) (μ guard B : ℝ)
+    (paid : Endpoint.FundedUpdatedRoomRows ag j q F e μ guard B) (g : Reference.Draft.Metric n M) :
+    ∃ (rooms : Finset M) (chart : ↥rooms → idx)
+      (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)),
+      (∀ x : M, ∑ l, part l x = 1) ∧
+      (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
+      ∀ (blk : TransferBlock) (c : idx → X) (l : ↥rooms)
+        (p : PhysicalIterationState (n:=n) (M:=M)),
+      ‖p.low ag c e‖ ≤ guard → p.width*p.amplitude^blk.ε ≤ 1 →
+      2*(p.width*p.amplitude^blk.ε) ≤ ag.radius →
+      let i := chart l
+      let ep := ag.nativeCharts c e i
+      let Fbar := physicalSourceComparison ag e blk g F μ p
+      let fbar := nativeReferenceMap ag c e Fbar i
+      ∃ (upd : Endpoint.NormalMeanChart S q Fbar ep ((e:ℝ)*μ))
+        (ef : X → CriticalEmbedding.E q →L[ℝ] Y)
+        (gain : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q),
+        let moved := carrierTransportedFrame (nativeReferenceMap ag c e F i) fbar ef
+        upd.support = ep '' tsupport (part l) ∧ upd.stress = j ∧
+        upd.frame = (fun z ↦ (moved z).comp (gain z)) ∧
+        upd.row = physicalMaterialShapeRow j μ fbar moved gain ∧
+        ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ B ∧ ∀ t : Fin q,
+          ‖normalizedNormalShapeRow ((e:ℝ)*μ) (Fbar ∘ (ep.symm : X → M))
+            (physicalShapeColumns moved gain t) x‖ ≤ ‖normalMeanStressReader j‖*B ∧
+          (ContDiffAt ℝ ∞ fbar x →
+            ‖normalizedNormalShapeRow μ fbar (physicalShapeColumns moved gain t) x‖ ≤
+              ‖normalMeanStressReader j‖*B) := by
+  obtain ⟨rooms,chart,part,total,inside,buy⟩ := paid
+  refine ⟨rooms,chart,part,total,inside,?_⟩
+  intro blk c l p low small fit i ep Fbar fbar
+  obtain ⟨old,ef,gain,supp,stress,_,_,advance⟩ := buy blk.grade c l
+  obtain ⟨upd,_,body,_,same,frame,row,bound⟩ := advance p low (p.width*p.amplitude^blk.ε)
+    (mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)) small fit
+    (originalTransferDemand g (installedPosition F p.position ((e:ℝ)*μ)) ((e:ℝ)*μ) p.amplitude)
+  refine ⟨upd,ef,gain,?_⟩
+  intro moved
+  have hj := same.trans stress
+  refine ⟨body.trans supp,hj,frame,row,?_⟩
+  intro x hx
+  refine ⟨bound x hx,?_⟩
+  intro t
+  constructor
+  · have read : PhysicalRowReading j ((e:ℝ)*μ) (Fbar ∘ (ep.symm : X → M)) moved gain upd.row x := by
+      intro a b
+      have shape := upd.shape x hx a b
+      rw [hj,frame] at shape
+      exact shape
+    exact funded_shape_column _ _ _ _ _ _ _ read B (bound x hx) t
+  · intro smooth
+    have cap : ‖physicalMaterialShapeRow j μ fbar moved gain x‖ ≤ B := by
+      rw [← show upd.row = physicalMaterialShapeRow j μ fbar moved gain from row]
+      exact bound x hx
+    exact funded_shape_column _ _ _ _ _ _ _ (physicalMaterialShapeRow_read j μ fbar moved gain smooth) B cap t
+
+end UpdatedRoomColumns
+
 section SampledPureReturn
 
 open Module MeasureTheory Metric Filter IsManifold GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
@@ -3202,6 +3299,48 @@ theorem ReachedGaussianTarget.transport_damping
   intro z hz θ
   exact (read θ.val θ.property z (row.contains hz)).trans
     (congrArg PolynomialMark.damping (row.marks (0,z) (row.centers z hz) θ))
+
+open CriticalEmbedding.NewBatch06 in
+open scoped Matrix MatrixOrder ComplexOrder in
+/-- A single open set for all angles in the original material body and
+all centers retained by the coefficient. The projection to a sheet is
+taken only after fixing that full product of parameters. -/
+theorem ReachedGaussianTarget.transport_angle_domain
+    (H₁ : ReachedGaussianTarget Rᵣ Eᵣ) (order j : ℕ) (C : ℝ)
+    (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count) :
+    let P := (Rᵣ i.val).packet
+    let row := H₁.coefficient Rᵣ Eᵣ order j C i a
+    let Θ := (v : Fin P.count) → NativeMarkSource 96 (P.arity v)
+    let sh := P.original a
+    let key := fun p : Θ × X ↦ (p.2, sh.offset p.2 + P.samplingRadius • p.1 a)
+    let K := P.commonBody ×ˢ row.compactCenters
+    let V : Set (Θ × X) := Prod.snd ⁻¹' P.window
+    let Ω := V ∩ key ⁻¹' sh.angular.guard
+    let H := fun p ↦ sh.angular.hessian (key p)
+    IsCompact K ∧ K ⊆ Ω ∧ IsOpen Ω ∧
+      (∀ c l : Fin n, ContDiffOn ℝ ∞ (fun p ↦ H p c l) Ω) ∧
+      ContDiffOn ℝ ∞ (fun p ↦ sh.frequency (key p)) Ω ∧
+      (∀ p ∈ Ω, (H p).transpose = H p) ∧
+      ∀ p ∈ Ω, (phaseImaginaryWeight (H p)).PosDef := by
+  intro P row Θ sh key K V Ω H
+  let pr : Θ →L[ℝ] NativeMarkSource 96 (P.arity a) := ContinuousLinearMap.proj a
+  have sk : ContDiffOn ℝ ∞ key V :=
+    contDiffOn_snd.prodMk ((sh.offsetSmooth.comp contDiffOn_snd (fun _ hp ↦ hp)).add
+      ((pr.contDiff.comp contDiff_fst).contDiffOn.const_smul P.samplingRadius))
+  have oV : IsOpen V := P.openWindow.preimage continuous_snd
+  have sub : K ⊆ Ω := by
+    rintro ⟨θ,z⟩ ⟨ht,hz⟩
+    have zw := H₁.coefficient_compact_centers Rᵣ Eᵣ order j C i a hz
+    exact ⟨zw,sh.inside z zw (P.key a ⟨θ,ht⟩)⟩
+  have maps : MapsTo key Ω sh.angular.guard := fun _ hp ↦ hp.2
+  have skl : ContDiffOn ℝ ∞ key Ω := sk.mono inter_subset_left
+  have sH : ContDiffOn ℝ ∞ H Ω := sh.angular.smoothHessian.comp skl maps
+  exact ⟨(Eᵣ.gaussian Rᵣ order i).compactAngle.prod row.compact, sub,
+    sk.continuousOn.isOpen_inter_preimage oV sh.angular.isOpen_guard,
+    fun c l ↦ contDiffOn_pi.mp (contDiffOn_pi.mp sH c) l,
+    sh.angular.face.comp skl maps,
+    fun p hp ↦ (sh.angular.physical _ hp.2).2.2.1,
+    fun p hp ↦ (sh.angular.physical _ hp.2).2.2.2.2.1⟩
 
 end CenterTube
 
