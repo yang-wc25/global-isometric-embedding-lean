@@ -47,7 +47,7 @@ theorem supported_refinement (z : Raw τ Γ r k) :
   let pick : Simplex X k → Option Rect := fun γ => lower (trace «π» γ)
   refine ⟨pick,N,fun γ => congrArg lower (trace_flip «π» τ same γ),?_⟩
   intro m hm
-  let T := Finsupp.supported ℤ ℤ {s : Atom τ Γ r k | Enabled τ Γ pick s}
+  let T := Finsupp.supported ℤ ℤ (setOf fun s : Atom τ Γ r k => Enabled τ Γ pick s)
   have each (s : Atom τ Γ r k) (hs : s∈z.support) :
       onSheets τ Γ (fun Y => refineChain Y m k) r (gen τ Γ s)∈T := by
     let a := liftAtom τ Γ s
@@ -71,8 +71,10 @@ theorem supported_refinement (z : Raw τ Γ r k) :
     change attach τ Γ s.labels k (refineChain V m k (atom a))∈T
     rw [← read_standard V a,refineChain_read]
     exact used
-  exact map_supported (↑z.support : Set (Atom τ Γ r k)) T (onSheets τ Γ (fun Y => refineChain Y m k) r)
+  have support := map_supported (↑z.support : Set (Atom τ Γ r k)) T (onSheets τ Γ (fun Y => refineChain Y m k) r)
     each z (Finsupp.mem_supported_support ℤ z)
+  intro s hs
+  exact (Finsupp.mem_supported ℤ _).mp support hs
 
 include bad charts in
 theorem subdivided_horizontal_cycle (q : Signed τ Γ (r+1) k) (cycle : horizontalD τ Γ r k q=0) :
@@ -132,7 +134,7 @@ theorem subdivided_augmentation_surjective (q : ChainGroup τ k) :
     simp only [startValue,pick,dif_pos hit,dif_pos inside,forgetRaw_gen] <;> rfl
   let diff := (forgetRaw τ Γ k).comp (startRaw τ Γ pick)-LinearMap.id
   have hz : w∈diff.ker :=
-    map_supported {γ : Simplex X k | ∃ x,range (TopCat.toSSetObjEquiv X _ γ)⊆U x}
+    map_supported (setOf fun γ : Simplex X k => ∃ x,range (TopCat.toSSetObjEquiv X _ γ)⊆U x)
       diff.ker LinearMap.id (fun γ hγ => sub_eq_zero.mpr (lifts γ hγ)) w (smallN m hm)
   exact ⟨project τ Γ 0 k (startRaw τ Γ pick w),congrArg (projection τ k) (sub_eq_zero.mp hz)⟩
 #print axioms supported_refinement
