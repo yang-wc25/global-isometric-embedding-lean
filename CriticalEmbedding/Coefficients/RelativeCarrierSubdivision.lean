@@ -35,7 +35,7 @@ variable (T : (Y : TopCat.{0}) → SingularChain Y k →ₗ[ℤ] SingularChain Y
 include localT in
 theorem sheets_preserve (r : ℕ) (z : Raw room r k) (hz : z∈dropped G room r k) :
     applyOnFlags T r z∈dropped G room r l := by
-  refine map_supported {a : Atom room r k | Good G room a} (dropped G room r l) (applyOnFlags T r) ?_ z hz
+  refine map_supported (setOf (fun a : Atom room r k => Good G room a)) (dropped G room r l) (applyOnFlags T r) ?_ z hz
   intro a ha
   let σ := NestedCarrierResolution.liftAtom (𝟙 M) Γ a
   have eq : post (embed _) σ=a.simplex := post_lift _ _ a.fits
@@ -92,14 +92,14 @@ theorem full_refine_boundary (m k : ℕ) (q : RelativeSmallChains.FullGroup G (k
 theorem full_prism_zero (m : ℕ) (q : RelativeSmallChains.FullGroup G 0) :
     RelativeSmallChains.fullBoundary G 0 (prismFull G m 0 q)=q-subdivideFull G m 0 q := by
   obtain ⟨z,rfl⟩ := (inside M G 0).mkQ_surjective q
-  exact (congrArg (RelativeSmallChains.fullProjection G 0) (deformation_zero M m z)).trans (map_sub _ _ _)
+  exact (congrArg (RelativeSmallChains.fullProjection G 0) (SingularSubdivision.SmallChains.deformation_zero M m z)).trans (map_sub _ _ _)
 
 theorem full_prism_succ (m k : ℕ) (q : RelativeSmallChains.FullGroup G (k+1)) :
     RelativeSmallChains.fullBoundary G (k+1) (prismFull G m (k+1) q)+prismFull G m k (RelativeSmallChains.fullBoundary G k q)=
       q-subdivideFull G m (k+1) q := by
   obtain ⟨z,rfl⟩ := (inside M G (k+1)).mkQ_surjective q
   exact (map_add (RelativeSmallChains.fullProjection G (k+1)) _ _).symm.trans
-    ((congrArg (RelativeSmallChains.fullProjection G (k+1)) (deformation_succ M m k z)).trans (map_sub _ _ _))
+    ((congrArg (RelativeSmallChains.fullProjection G (k+1)) (SingularSubdivision.SmallChains.deformation_succ M m k z)).trans (map_sub _ _ _))
 
 theorem subdivision_vertical (N r k : ℕ) (q : Group G room r (k+1)) :
     vertical G room r k (subdivide G room N r (k+1) q)=
@@ -121,7 +121,7 @@ theorem prism_vertical_zero (N r : ℕ) (q : Group G room r 0) :
     apply NestedCarrierResolution.equal_on_labels
     intro v z
     simp only [f,g,LinearMap.comp_apply,NestedCarrierResolution.onSheets_attach,NestedCarrierResolution.attach_vertical,LinearMap.sub_apply,LinearMap.id_apply,
-      deformation_zero,map_sub]
+      SingularSubdivision.SmallChains.deformation_zero,map_sub]
   obtain ⟨z,rfl⟩ := project_surjective G room r _ q
   exact (congrArg (project G room r 0) (DFunLike.congr_fun eq z)).trans (map_sub _ _ _)
 
@@ -135,7 +135,7 @@ theorem prism_vertical_succ (N r k : ℕ) (q : Group G room r (k+1)) :
     apply NestedCarrierResolution.equal_on_labels
     intro v z
     simp only [f,g,LinearMap.add_apply,LinearMap.comp_apply,NestedCarrierResolution.onSheets_attach,NestedCarrierResolution.attach_vertical,LinearMap.sub_apply,
-      LinearMap.id_apply,← map_add,deformation_succ,map_sub]
+      LinearMap.id_apply,← map_add,SingularSubdivision.SmallChains.deformation_succ,map_sub]
   obtain ⟨z,rfl⟩ := project_surjective G room r _ q
   exact ((project G room r (k+1)).map_add _ _).symm.trans
     ((congrArg (project G room r (k+1)) (DFunLike.congr_fun eq z)).trans (map_sub _ _ _))
