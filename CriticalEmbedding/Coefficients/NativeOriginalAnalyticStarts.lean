@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
 import CriticalEmbedding.Coefficients.NativeInstalledAnalyticTail
+import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Reference.C1Realization
 
@@ -10,7 +11,7 @@ embedded graph. -/
 noncomputable section
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
-open scoped Classical BigOperators ContDiff Topology
+open scoped Classical BigOperators ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -41,7 +42,7 @@ theorem original_metric_analytic_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
@@ -56,7 +57,7 @@ theorem original_metric_analytic_starts
               ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
@@ -78,7 +79,10 @@ theorem original_metric_analytic_starts
   obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
   refine ⟨B,priced,cap,pay,metric,?_⟩
   intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have firsts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract (atlas:=atlas) B
+  exact install h₇ (fun x => s • height x) cb db firsts
 
 /-- The installed analytic atlas is selected from the same preferred
 charts used by the original cutoff price menu. The chart identity is
@@ -91,7 +95,7 @@ theorem original_metric_analytic_starts_preferred
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
@@ -107,7 +111,7 @@ theorem original_metric_analytic_starts_preferred
               ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
@@ -129,7 +133,10 @@ theorem original_metric_analytic_starts_preferred
   obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
   refine ⟨B,priced,cap,pay,metric,?_⟩
   intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have firsts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract (atlas:=atlas) B
+  exact install h₇ (fun x => s • height x) cb db firsts
 
 /-- The compact manifold supplies a single C¹ realization of the reserved
 metric and its approximation contract. All block families and initial requests use
@@ -142,7 +149,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
@@ -158,7 +165,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
               ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
                     (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
@@ -193,7 +200,7 @@ theorem original_metric_buffered_reference_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
@@ -258,7 +265,7 @@ theorem original_metric_preferred_buffered_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
@@ -303,7 +310,7 @@ theorem original_metric_preferred_buffered_starts_of_horizontalStart
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
