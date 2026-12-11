@@ -2068,6 +2068,67 @@ theorem ReachedGaussianPartition.registered_measured_grid_det [DecidableEq L]
 
 #print axioms ReachedGaussianPartition.registered_measured_grid_det
 
+/-- Use a single lattice entry for both perturbations.  The Jacobian
+price is charged before the sites are selected.  The normal row price
+allows the inverse flight width from the first derivative estimate. -/
+theorem registered_measured_grid_entry {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (A δ B frequency rowPrice : ℝ) (hA : 1 ≤ A) (hδ : 0 < δ) (hB : 1 ≤ B)
+    (hfreq : 0 ≤ frequency) (hrow : 0 ≤ rowPrice) :
+    let fee := max (4*B*frequency) rowPrice
+    let nn : 0 ≤ fee := hrow.trans (le_max_right _ _)
+    let entry := (exists_charged_lattice_reference_entry_with_span par A δ fee 1 hA hδ nn one_pos).choose
+    ∀ h : ℝ, 0 < h → h ≤ entry →
+      let e := blockExponent stage
+      let w := 33*h^(e/2-e/640)/128
+      let diameter := (2*(n+1:ℝ))*Real.sqrt (h^e)
+      let step := A*diameter
+      let cut := fun x : ℝ ↦ Real.sqrt (n:ℝ)*(Real.sqrt (h^x)*(2/h^par.β))
+      ∀ s : ℝ, 0 ≤ s → s ≤ 1 → ∀ x y : ℝ,
+        (x=e ∨ x=e+2*par.β) → (y=e ∨ y=e+2*par.β) →
+        s*diameter ≤ δ ∧ step ≤ 4*w ∧ s*(step+cut x) ≤ δ ∧ A*(step+cut x)+step ≤ 4*w ∧
+        frequency*((A*(step+cut x)+step+cut y)/w) ≤ (h^par.detLoss/4)/B ∧
+        ∀ K R₀ : ℝ, 0 ≤ K → 0 ≤ R₀ → K*R₀*w ≤ rowPrice →
+          K*(R₀*(step+cut x)) ≤ h^par.detLoss := by
+  intro fee nn entry h hp low e w diameter step cut s hs small x y xb yb
+  have paid := (exists_charged_lattice_reference_entry_with_span par A δ fee 1 hA hδ nn one_pos).choose_spec
+  obtain ⟨_,_,collar,mesh,travel,fit,estimate⟩ := paid.2.2 h hp low s hs small x y xb yb
+  refine ⟨collar,mesh,travel,fit,?_⟩
+  let reach := A*(step+cut x)+step+cut y
+  have positive : 0 < w := by dsimp only [w]; positivity
+  have ann : 0 ≤ A := zero_le_one.trans hA
+  have bpos : 0 < B := zero_lt_one.trans_le hB
+  have sn : 0 ≤ step := mul_nonneg ann (by dsimp only [diameter]; positivity)
+  have cn (t : ℝ) : 0 ≤ cut t := by dsimp only [cut]; positivity
+  have first : step+cut x ≤ reach := by
+    have bound := le_mul_of_one_le_left (add_nonneg sn (cn x)) hA
+    dsimp only [reach]
+    linarith only [bound,sn,cn y]
+  have rn := (add_nonneg sn (cn x)).trans first
+  have ratio := div_nonneg rn positive.le
+  have power : (h^(2*par.β))^n*h^par.η = h^par.detLoss := by
+    rw [← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp]
+    unfold PhysicalFeedbackParameters.detLoss
+    congr 1 <;> ring
+  have both : fee*(reach/w) ≤ h^par.detLoss := by
+    rw [one_mul,power] at estimate
+    exact estimate
+  constructor
+  · change frequency*(reach/w) ≤ (h^par.detLoss/4)/B
+    apply (le_div_iff₀ bpos).mpr
+    apply (le_div_iff₀ (by norm_num : (0:ℝ) < 4)).mpr
+    calc
+      _ = (4*B*frequency)*(reach/w) := by ring
+      _ ≤ fee*(reach/w) := mul_le_mul_of_nonneg_right (le_max_left _ _) ratio
+      _ ≤ _ := both
+  · intro K R₀ hk hr price
+    calc
+      _ ≤ K*(R₀*reach) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left first hr) hk
+      _ = (K*R₀*w)*(reach/w) := by field_simp
+      _ ≤ fee*(reach/w) := mul_le_mul_of_nonneg_right (price.trans (le_max_right _ _)) ratio
+      _ ≤ _ := both
+
+#print axioms registered_measured_grid_entry
+
 /-- A carrier returned by the registered-band purchase gives the two physical
 positions on the grid cutoff. The lower weights enter through their measured
 velocity windows. The scalar inverse fees are fixed before the cell is chosen. -/
