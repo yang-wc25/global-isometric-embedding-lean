@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeRawSchurGroupContinuation
-import CriticalEmbedding.Coefficients.NativeFullGroupNeighborhood
+import CriticalEmbedding.Coefficients.NativeCubicGroupPersistence
 
 /-! The complete weak evaluations and masked cubic columns of a single
 continued group family. The actual reading arrays determine the smaller
