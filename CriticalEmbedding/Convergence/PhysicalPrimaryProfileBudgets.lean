@@ -428,6 +428,61 @@ theorem buffer_ratio_admitted {d b : Pos} (inside : (d:ℝ) ≤ b) : |(d:ℝ)/b|
 end FixedRule
 end PrimaryChirpedMenu
 
+
+/-- Differentiating a mask costs one inverse power of its own width,
+even when observations take place at a much finer scale. -/
+theorem primary_mask_direction_jet {m : ℕ} {w δ : Pos} {O Z : Set X} {θ : X → ℝ}
+    {A : ℝ} (op : IsOpen O) (seen : Z ⊆ O) (within : (δ:ℝ) ≤ w)
+    (mask : ForcingJet (m+1) w O Z θ A) (v : X) :
+    ForcingJet m δ O Z (fun x ↦ fderiv ℝ θ x v) (A/(w:ℝ)*‖v‖) := by
+  have dw : ForcingJet m w O Z (fderiv ℝ θ) (A/(w:ℝ)) := by
+    apply ForcingJet.derivative op mask.smooth (div_nonneg mask.budget.2.1 w.property.le)
+    intro k hk x hx
+    apply (le_div_iff₀ w.property).mpr
+    calc
+      _ = (w:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) θ x‖ := by rw [pow_succ]; ring
+      _ ≤ A := mask.budget.2.2 (k+1) (Nat.succ_le_succ hk) x hx
+  have dδ : ForcingJet m δ O Z (fderiv ℝ θ) (A/(w:ℝ)) := by
+    simpa only [max_eq_left ((div_le_one w.property).2 within),one_pow,one_mul] using
+      dw.change_width (v := δ) (U' := O) (Z' := Z) (le_refl m) Subset.rfl Subset.rfl
+  let ev : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ v
+  have price : ‖ev‖ ≤ ‖v‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun L ↦ (L.le_opNorm v).trans_eq (mul_comm _ _))
+  exact (ForcingJet.linear op seen ev dδ).increase
+    ((mul_le_mul_of_nonneg_right price dδ.budget.2.1).trans_eq (mul_comm _ _))
+
+/-- Price the actual two cross terms of a masked displacement. The
+factor of w must be purchased in the tangential pairings, independently
+of the estimate for the unmasked metric variation. No localization of
+the derivative of the mask to a Gaussian tail is used. -/
+theorem primary_masked_variation_jet {m : ℕ} {w δ : Pos} {O Z : Set X} {θ : X → ℝ}
+    {A g R T : ℝ} (op : IsOpen O) (seen : Z ⊆ O) (within : (δ:ℝ) ≤ w)
+    (mask : ForcingJet (m+1) w O Z θ A)
+    (base field : X → Y) (strain : X → ℝ) (u v : X)
+    (uncut : ForcingJet m δ O Z strain (g*R*‖u‖*‖v‖))
+    (tangent : ∀ a : X, ForcingJet m δ O Z
+      (fun x ↦ inner ℝ (fderiv ℝ base x a) (field x)) (g*(w:ℝ)*T*‖a‖)) :
+    ForcingJet m δ O Z (fun x ↦ θ x * strain x +
+      (fderiv ℝ θ x v * inner ℝ (fderiv ℝ base x u) (field x) +
+       fderiv ℝ θ x u * inner ℝ (field x) (fderiv ℝ base x v)))
+      (g*((2:ℝ)^m*A*(R+2*T))*‖u‖*‖v‖) := by
+  have low : ForcingJet m δ O Z θ A := by
+    simpa only [max_eq_left ((div_le_one w.property).2 within),one_pow,one_mul] using
+      mask.change_width (v := δ) (U' := O) (Z' := Z) (Nat.le_succ m) Subset.rfl Subset.rfl
+  have left := ForcingJet.product op seen (primary_mask_direction_jet op seen within mask v) (tangent u)
+  have right := ForcingJet.product op seen (primary_mask_direction_jet op seen within mask u) (tangent v)
+  have joined := ForcingJet.add op seen (ForcingJet.product op seen low uncut)
+    (ForcingJet.add op seen left right)
+  apply ForcingJet.congr op seen (joined.increase (le_of_eq (show _ =
+    g*((2:ℝ)^m*A*(R+2*T))*‖u‖*‖v‖ by
+      have nz : (w:ℝ) ≠ 0 := w.property.ne'
+      field_simp [nz] <;> ring)))
+  intro x _
+  simp only [Pi.add_apply,smul_eq_mul]
+  rw [real_inner_comm (field x) (fderiv ℝ base x v)]
+
+#print axioms primary_mask_direction_jet
+#print axioms primary_masked_variation_jet
 #print axioms primary_spatialJet_joint
 #print axioms exists_primary_chirped_menu_prices
 #print axioms PrimaryChirpedMenu.sum_buffer_identity
