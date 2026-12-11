@@ -50,7 +50,8 @@ def terminalGraphSeed (P u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
     (fun z => by
       rw [actualGraphNormal_eq u b δ hu hb hi x]
       exact graphSplitReader_mem _ _ z)
-  into.isometryOfInner (fun z t => L.inner_map_map z t)
+  { toLinearMap := into
+    norm_map' := fun z => L.norm_map z }
 
 /-- This reader uses the last state of the very recursion for which the
 adjacent normal projection doors were bought. -/
@@ -436,6 +437,7 @@ theorem terminalPaid_switch_band (plan : CopyPlan Ev Donor Copy n) (pay : Donor 
   obtain ⟨e,name,he⟩ := terminalPaid_copy_at plan pt ptcont amplitude carrier j y hy
   have bound := active e.1 e.2.1 he e.2.2
   change (2:ℝ)/3 < sw (pay (plan.payName e)).castSucc (pt y) at bound
+  change (2:ℝ)/3 < sw (pay j).castSucc (pt y)
   simpa only [name] using bound
 
 private theorem native_mask_support {f : Src → ℝ} {pt : Src → Src} (pc : Continuous pt) :
@@ -521,7 +523,9 @@ theorem carriedTerminalWindow_perpendicular (T : TerminalFourierData Reg Res Mod
     ∀ y ∈ v.domain, ∀ i j, y ∈ tsupport (v.main.mask i ∘ v.point) → y ∈ tsupport (v.b j) →
       ∀ z, inner ℝ (v.main.transport i (v.point y) z) (v.donorColumn j y) = 0 := by
   intro v y hy i j mask paid z
-  have pc : Continuous w.point := continuous_const.add (continuous_const.smul continuous_id)
+  have pc : Continuous w.point := by
+    change Continuous (fun z : Src => w.center + (w.scale : ℝ) • z)
+    fun_prop
   cases i with
   | inl a =>
     exact terminalWeak_named (L (w.point y))
@@ -712,10 +716,10 @@ theorem exists_carriedTerminal_buffers [IsManifold IM ∞ M] [T2Space M] [Compac
     (off : ∀ s x, x∈U s → sw (target s) x=0)
     (S : Ev → Set M) (Sc : ∀ o, IsClosed (S o)) (V : Ev → Copy → Set M)
     (Vo : ∀ o g, IsOpen (V o g)) (SV : ∀ o, S o ⊆ ⋃ g, V o g)
-    (on : ∀ o g x, x ∈ V o g → ∀ h : Fin (plan.scheme o g).count,
+    («on» : ∀ o g x, x ∈ V o g → ∀ h : Fin (plan.scheme o g).count,
       sw (pay ((plan.scheme o g).name h)).castSucc x=1) :
     ∃ (cut : Site → M → ℝ) (part : Ev → Copy → M → ℝ),
-      (∀ s, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (cut s) ∧ (∀ x, cut s x∈Set.Icc 0 1) ∧
+      (∀ s, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (cut s) ∧ (∀ x, cut s x∈Set.Icc (0:ℝ) 1) ∧
         (∀ x∈K s, cut s x=1) ∧ tsupport (cut s) ⊆ U s ∧ (K s=∅ → cut s=0)) ∧
       (∀ f : Finset Site, (⋂ s ∈ f, tsupport (cut s))=∅ ↔ (⋂ s ∈ f, K s)=∅) ∧
       (∀ s x, x ∈ tsupport (cut s) → sw (target s) x=0) ∧
@@ -733,14 +737,14 @@ theorem exists_carriedTerminal_buffers [IsManifold IM ∞ M] [T2Space M] [Compac
   · exact fun o g => ⟨(part o g).contMDiff,hpart o g⟩
   · intro o x hx
     simpa only [finsum_eq_sum_of_fintype] using (part o).sum_eq_one hx
-  · exact fun o g x hx h => on o g x (hpart o g hx) h
+  · exact fun o g x hx h => «on» o g x (hpart o g hx) h
 
 private theorem material_mask_support_at {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : Y → ℝ) (g : X → Y) {x : X} (cont : ContinuousAt g x)
     (supported : x ∈ tsupport (f ∘ g)) : g x ∈ tsupport f := by
   by_contra outside
-  have near : f =ᶠ[𝓝 (g x)] (fun _ => (0:ℝ)) := notMem_tsupport_iff_eventuallyEq.mp outside
-  exact (notMem_tsupport_iff_eventuallyEq.mpr (near.comp_tendsto cont)) supported
+  have vanishing : f =ᶠ[𝓝 (g x)] (fun _ => (0:ℝ)) := notMem_tsupport_iff_eventuallyEq.mp outside
+  exact (notMem_tsupport_iff_eventuallyEq.mpr (vanishing.comp_tendsto cont)) supported
 
 /-- Install the previously elected cutoffs and copy partitions by direct
 chart composition. The inverse chart only needs continuity at the actual
@@ -759,7 +763,7 @@ theorem carriedTerminalWindow_material_perpendicular
     (sw : Fin (m+1) → M → ℝ) (cut : Site → M → ℝ)
     (part : MainPacket.Event (Label base) N → Copy → M → ℝ)
     (off : ∀ s x, x ∈ tsupport (cut s) → sw (target s) x=0)
-    (on : ∀ o g x, x ∈ tsupport (part o g) → ∀ h : Fin (w.plan.scheme o g).count,
+    («on» : ∀ o g x, x ∈ tsupport (part o g) → ∀ h : Fin (w.plan.scheme o g).count,
       sw (pay ((w.plan.scheme o g).name h)).castSucc x=1) :
     let four := {base with cutoff := fun s => cut s ∘ inv}
     let plan := {w.plan with partition := fun o g => part o g ∘ inv}
@@ -778,7 +782,7 @@ theorem carriedTerminalWindow_material_perpendicular
   · intro x hx o g hp h
     have material := material_mask_support_at (part o g) inv (charted x hx) hp
     change (2:ℝ)/3 < sw (pay ((w.plan.scheme o g).name h)).castSucc (inv x)
-    rw [on o g _ material h]
+    rw [«on» o g _ material h]
     norm_num
 
 end MaterialSupports
@@ -828,7 +832,8 @@ def graphRegisteredResidual (data : Recipe M m k) (P u : M → Eu d) (b : M → 
         exact terminalWeak_named L z _
       apply (Submodule.mem_orthogonal _ _).mpr
       intro v hv
-      exact (real_inner_comm v (Q z)).trans (vanishes hv)
+      have hz : inner ℝ (Q z) v = 0 := vanishes hv
+      exact (real_inner_comm _ _).trans hz
   exact (Q.toLinearMap.codRestrict S mem).isometryOfInner (fun v z => Q.inner_map_map v z)
 
 theorem graphRegisteredResidual_apply (data : Recipe M m k)
@@ -907,12 +912,12 @@ theorem pulseK_carried_norm (data : Recipe M m k) (cols : InitialColumns M p m k
 initial pulse data and their angular reading agree. Different radii may
 also be used, provided they read the same initial profile angle. -/
 theorem pulseK_strength_history_eq (base : Recipe M m k) (cols : InitialColumns M p m k)
-    (F : M → Eu p) (chi eta : Fin m → M → ℝ) (C D : ℝ)
+    (F : M → Eu p) (chi eta : Fin m → M → ℝ) (C «D» : ℝ)
     (left right : State M p) (hl : Carries (n:=n) F left) (hr : Carries (n:=n) F right)
-    (vl : cols.Valid (n:=n) (strengthRecipe base chi C) F) (vr : cols.Valid (n:=n) (strengthRecipe base eta D) F)
+    (vl : cols.Valid (n:=n) (strengthRecipe base chi C) F) (vr : cols.Valid (n:=n) (strengthRecipe base eta «D») F)
     (x : M) (a b : ℝ) (angle : a=b) :
     base.pulseAmplitude x * ‖pulseK (strengthRecipe base chi C) cols left (x,a)‖ =
-      base.pulseAmplitude x * ‖pulseK (strengthRecipe base eta D) cols right (x,b)‖ := by
+      base.pulseAmplitude x * ‖pulseK (strengthRecipe base eta «D») cols right (x,b)‖ := by
   rw [pulseK_carried_norm _ cols F vl left hl,pulseK_carried_norm _ cols F vr right hr,angle] <;> rfl
 
 /-- The complete gain-weighted reader on a vector transported by the
@@ -933,7 +938,8 @@ theorem carriedRecipeReader {q : ℕ} {Rst : Type*} (names : Fin q ≃ Fin m ⊕
   apply Finset.sum_congr rfl
   intro i _
   let a := seed x ((EuclideanSpace.basisFun (Fin q) ℝ) i)
-  change inner ℝ (st.G x a.val) (st.G x z.val) • _ = inner ℝ a.val z.val • _
+  let b := f.gain C i y • (EuclideanSpace.basisFun (Fin q) ℝ) i
+  change inner ℝ (st.G x a.val) (st.G x z.val) • b = inner ℝ a.val z.val • b
   rw [hold.inner_eq x a.val z.val a.property z.property]
 
 /-- Projection of the computed terminal tensor on the actual master/old
@@ -994,7 +1000,15 @@ theorem realizedGraphTerminal_projections
     exact read.1 i
   · intro z
     rw [exactA]
-    simpa only [incl,graphRegisteredResidual_apply] using read.2 z
+    refine (read.2 z).trans ?_
+    apply Finset.sum_congr rfl
+    intro j _
+    let φ := T.read (T.residualRow j)
+    let wave := trigWave Finset.univ TerminalFourierData.harmonicOrder (T.cosAccel j x) (T.sinAccel j x)
+      (fun h => (h:ℝ)*(φ x/(s:ℝ)))
+    exact congrArg (fun t : Eu (d+(m+1)) =>
+      (fderiv ℝ φ x v * fderiv ℝ φ x w * four.residualMask j x) * inner ℝ z.val t)
+      (graphRegisteredResidual_apply data P u b δ hu hb hi door weak hw (inv x) wave)
 
 end Registered
 
