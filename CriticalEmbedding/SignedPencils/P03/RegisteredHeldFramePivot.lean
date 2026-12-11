@@ -53,6 +53,7 @@ theorem registeredHeldFrame_range_inj (L : S →L[ℝ] Z) (B : S →L[ℝ] F) (J
   · intro w hw
     obtain ⟨v,hv⟩ := hG.2 (L w)
     refine ⟨v,hA ?_⟩
+    change (L.prod B) (registeredHeldFrame L B J v) = (L.prod B) w
     rw [hc v]
     exact Prod.ext hv (show (0 : F)=B w from hw.symm)
   · intro v w hvw
@@ -84,7 +85,8 @@ theorem exists_registered_held_frame_pivot (B : S →L[ℝ] F) (J : Z →L[ℝ] 
         rw [map_sub]; exact sub_eq_zero.mpr (congrArg Prod.snd hxy)
       obtain ⟨v,hv⟩ := hJ.ge hb
       have hv₀ : v=0 := by
-        rw [← hL v,hv,map_sub]; exact sub_eq_zero.mpr (congrArg Prod.fst hxy)
+        have hv' : J v = x - y := hv
+        rw [← hL v,hv',map_sub]; exact sub_eq_zero.mpr (congrArg Prod.fst hxy)
       exact sub_eq_zero.mp (hv.symm.trans (by rw [hv₀,map_zero]))
     · rintro ⟨z,w⟩
       obtain ⟨x,hx⟩ := hB w
@@ -111,8 +113,11 @@ theorem local_registered_held_frame (B : X → S →L[ℝ] F) (J : X → Z →L[
   obtain ⟨L,hbase⟩ := exists_registered_held_frame_pivot (B x₀) (J x₀) hb hr hi
   let T := fun x => L.prod (B x)
   let R := fun x => L.comp (J x)
-  have hT : ContDiffOn ℝ ∞ T O := (ContinuousLinearMap.prodL (𝕜 := ℝ) ℝ).contDiff.comp_contDiffOn
-    (contDiffOn_const.prodMk hB)
+  have hT : ContDiffOn ℝ ∞ T O := by
+    have hTeq : T = fun x => (ContinuousLinearMap.inl ℝ Z F).comp L + (ContinuousLinearMap.inr ℝ Z F).comp (B x) := by
+      funext x; ext v <;> simp [T]
+    rw [hTeq]
+    exact contDiffOn_const.add (contDiffOn_const.clm_comp hB)
   have hR : ContDiffOn ℝ ∞ R O := contDiffOn_const.clm_comp hJ
   let U := O∩{x | heldFramePivot L (B x) (J x)}
   have ho : IsOpen U := by
@@ -149,7 +154,7 @@ private theorem held_scale_cutoff (r : ℝ) (hr : 0<r) :
     have h : cutoff t=1 := cutoff.one_of_mem_closedBall (by
       change dist t 0≤r/4
       simpa only [Real.dist_eq,sub_zero] using ht)
-    rw [h,one_mul]
+    dsimp only; rw [h,one_mul]
 
 /-- The frame is smooth on the full cylinder used by the registered
 election. Throughout a positive collar it spans exactly the physical
@@ -163,12 +168,12 @@ theorem registered_held_frame_scale_chart (B : ℝ × X → S →L[ℝ] F) (J : 
       ContDiffOn ℝ ∞ frame ((univ : Set ℝ) ×ˢ U) ∧
       ∀ t : ℝ, |t|≤η → ∀ x∈U, (t,x)∈O ∧ (frame (t,x)).range=(B (t,x)).ker ∧
         Function.Injective (frame (t,x)) ∧ ((J (t,x)).range≤(B (t,x)).ker → frame (t,x)=J (t,x)) := by
-  obtain ⟨D,L,hD,h₀,hDO,hF,hchart⟩ := local_registered_held_frame B J O hO hB hJ (0,x₀) hx hb hr hi
+  obtain ⟨«D»,L,hD,h₀,hDO,hF,hchart⟩ := local_registered_held_frame B J O hO hB hJ (0,x₀) hx hb hr hi
   obtain ⟨r,hr₀,hball⟩ := Metric.mem_nhds_iff.mp (hD.mem_nhds h₀)
   obtain ⟨η,clock,hη,hclock,hclockr,hid⟩ := held_scale_cutoff r hr₀
   let U := Metric.ball x₀ r
   let pull : ℝ × X → ℝ × X := fun w => (clock w.1,w.2)
-  have hmem (w : ℝ × X) (hw : w.2∈U) : pull w∈D := by
+  have hmem (w : ℝ × X) (hw : w.2∈U) : pull w∈«D» := by
     apply hball
     rw [Metric.mem_ball,Prod.dist_eq]
     exact max_lt (by simpa only [pull,Real.dist_eq,sub_zero] using hclockr w.1) (Metric.mem_ball.mp hw)
@@ -177,8 +182,8 @@ theorem registered_held_frame_scale_chart (B : ℝ × X → S →L[ℝ] F) (J : 
   · exact hF.comp (((hclock.comp contDiff_fst).prodMk contDiff_snd).contDiffOn) (fun w hw => hmem w hw.2)
   · intro t ht x hxU
     have hp : pull (t,x)=(t,x) := Prod.ext (hid t ht) rfl
-    have hd : (t,x)∈D := hp ▸ hmem (t,x) hxU
-    rw [hp]
+    have hd : (t,x)∈«D» := hp ▸ hmem (t,x) hxU
+    dsimp only; rw [hp]
     exact ⟨hDO hd,hchart (t,x) hd⟩
 
 end Pivot
@@ -191,7 +196,7 @@ open CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "Col" N:arg => Eu 4 →L[ℝ] Eu N
 
-variable {ι E H M EY HY Y : Type*} [Fintype ι] {N : ℕ}
+variable {«ι» E H M EY HY Y : Type*} [Fintype «ι»] {N : ℕ}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {IM : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold IM ∞ M]
     [BoundarylessManifold IM M] [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
@@ -205,7 +210,7 @@ variable {n q m s v d p : ℕ} {S F V Reg Lab Donor Copy Z : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
 
-variable {f : M → Eu N} {π : Y → M} {R χ : ι → Y → ℝ} {A : ι → Y → Col N}
+variable {f : M → Eu N} {π : Y → M} {R χ : «ι» → Y → ℝ} {A : «ι» → Y → Col N}
     {hnA : ∀ y i x, A i y x∈normalSpace (I := IM) f (π y)}
     {hΩ : ∀ q y i x, CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily (I := IM) f π R χ A q y i x∈
       normalSpace (I := IM) f (π y)} {b e : ℕ}
@@ -215,16 +220,16 @@ variable {f : M → Eu N} {π : Y → M} {R χ : ι → Y → ℝ} {A : ι → Y
 same mark and second reading. The invertible chart supplies the entire
 kernel and frame injectivity; both follow from the defining frame formula. -/
 theorem RegisteredEnergyMarkChart.apply_groups_of_held_frame
-    (D : RegisteredEnergyMarkChart Reg Lab Donor Copy S F V Z Mark n q m s v d p b e f π R χ A hnA hΩ)
-    (J l : ℕ) (t : ℝ) (u : RealChartSpace (finrank ℝ (ι → Col N))) (a : Mark)
-    (hg : D.groupsAt J l t u a) (L : PencilStressCoordinates n →L[ℝ] Z)
+    («D» : RegisteredEnergyMarkChart Reg Lab Donor Copy S F V Z Mark n q m s v d p b e f π R χ A hnA hΩ)
+    (J l : ℕ) (t : ℝ) (u : RealChartSpace (finrank ℝ («ι» → Col N))) (a : Mark)
+    (hg : «D».groupsAt J l t u a) (L : PencilStressCoordinates n →L[ℝ] Z)
     (H : PencilStressCoordinates n →L[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (J₀ : Z →L[ℝ] PencilStressCoordinates n) :
     let w := (t,u,a)
-    let z := (a,D.vel w)
-    D.read t z=(terminalCovectorBasis (D.data w).primal).equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
-    H.toLinearMap=(D.data w).held → D.frame (t,z)=registeredHeldFrame L H J₀ → heldFramePivot L H J₀ →
-    RegisteredMaterialGroupConclusion (D.data w) D.tensor (D.β t z) (D.mask t z) J b e l := by
+    let z := (a,«D».vel w)
+    «D».read t z=(terminalCovectorBasis («D».data w).primal).equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+    H.toLinearMap=(«D».data w).held → «D».frame (t,z)=registeredHeldFrame L H J₀ → heldFramePivot L H J₀ →
+    RegisteredMaterialGroupConclusion («D».data w) «D».tensor («D».β t z) («D».mask t z) J b e l := by
   intro w z hread hheld hframe hp
   obtain ⟨hr,hinj⟩ := registeredHeldFrame_range_inj L H J₀ hp
   apply hg hread
