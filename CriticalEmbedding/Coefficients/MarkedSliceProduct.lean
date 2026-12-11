@@ -9,6 +9,7 @@ prescribed target normal rectangle. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.MarkedSliceProduct
 
@@ -107,8 +108,7 @@ local notation "cΦ" => lifted_deck S i srcM mark fD (fun _ => rfl)
 def tangentProjection (j : RadiusPair J) :
     TopCat.of {v : (neighborhood J j).val // v.val∉V} ⟶ TopCat.of (Base (F := D) (a := b) j.s) :=
   let e := productCoordinates J j.s j.r j.box
-  let m : C(_,_) := ⟨e,e.continuous⟩
-  TopCat.ofHom ((ContinuousMap.fst _ _).comp (m.comp ⟨Subtype.val,continuous_subtype_val⟩))
+  TopCat.ofHom ⟨fun x => (e x.val).1, continuous_fst.comp (e.continuous.comp continuous_subtype_val)⟩
 
 local notation "π₁" => base S i srcM ≫ tangentProjection (V := U) H src
 local notation "π₂" => base S i mark ≫ tangentProjection (V := V) J target
