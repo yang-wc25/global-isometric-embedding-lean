@@ -1,26 +1,35 @@
+import CriticalEmbedding.Coefficients.NativeComponentReferenceWindow
+import CriticalEmbedding.Coefficients.NativeElectedWindowCoordinates
+import CriticalEmbedding.Coefficients.NativeFundedRecipeShapeInputs
+import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
 import CriticalEmbedding.Coefficients.NativePolarPayerIdentity
-import CriticalEmbedding.Coefficients.NativePolarTerminalBudgets
 
 /-! Shape inputs of the particular terminal map and the material
 window in which its displacement and genuine pre-pulse frame were paid. -/
 
 noncomputable section
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -38,194 +47,180 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+open Installation.FiniteInstallationFamily
 
-
-open CategoryTheory
+local notation "Pulse" => Icc (0 : ℝ) 1
+local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
 open scoped Manifold
-
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "Label" => Fin (4*n)
-
-attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-
-local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-
-open MeasureTheory
-open scoped MeasureTheory
-attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
-
-local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-
-
 open NativeStress
+private abbrev measuredRawDecode :
+    (Fin (Module.finrank ℝ Raw) → ℝ) ≃L[ℝ] Raw :=
+  (Module.finBasis ℝ Raw).equivFun.toContinuousLinearEquiv.symm
+
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
-local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-
-open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)
 
 variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
-  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
-  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
-  seed orderₚ radius₁ B spray (materialRawDecode q) pulse
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B spray (measuredRawDecode (n := n) q) pulse
 
 
-variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
-  (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
-  (q : Parameter) (u : M → Amb)
+  (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+  (u : M → ReferenceAmbient n)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
-local notation "priceRead" => (∀ τ : M → Time,
-  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+local notation "Th" t:arg => Tread B spray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
-variable (place : Placed)
+variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
+  ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
+    (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
 
-local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
-local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+private abbrev measuredWindowRecipe : Recipe M «D».beforePulse 4 :=
+  ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+      amplitude := fun i => physicalDonorWeight χ
+        (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+        strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => measuredWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initial" => referenceGraph u physicalHeight s
 local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
 local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
-
+  (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
 
 local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
 local notation "αp" => (A*rp)
 local notation "αt" => (A*rt)
 local notation "bCount" => «D».beforePulse
-variable (width : Fin «D».beforePulse → Scale) (pulseWidth : Scale)
+variable (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (pulseWidth : Installation.FiniteInstallationFamily.Scale)
 local notation "st" => realize (n := n) innerData columns initial width α pulseWidth αp
-variable (doors : ∀ j≤bCount,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
-local notation "rows" => historyDebit (n := n) innerData columns initial width α pulseWidth αp
-local notation "slope" => historySlope α αp
+variable (doors : ∀ j≤«D».beforePulse,
+  let recipe₀ :=
+    ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+        amplitude := fun i => physicalDonorWeight χ
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+          strength i.castSucc } : Recipe M «D».beforePulse 4)
+  let cols₀ := actualGraphColumns recipe₀ f u (inventoryHeight «D» height) s
+    place.immersive place.door weak (fun i x _ => (And.left (And.right (And.right (And.right fields)))) i x)
+  let hist₀ := realize (n := n) recipe₀ cols₀ (referenceGraph u (inventoryHeight «D» height) s)
+    width (fun i => A*ratios i) pulseWidth (A*rp)
+  ProjectionDoor (n := n) (hist₀ j).F (hist₀ (j+1)).F)
 local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
 local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
-local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
+local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
 local notation "table" => Th time
-local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
-local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (st j).F)
-local notation "errs" => ActualMetricHistory.stageError moves rows slope
-
-local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-  (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-    place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+local notation "paid" => criticalHistoryColumns «D» h₇ columns
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "lastLift" => (fun x : M => LinearIsometry.comp
+  (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
+  (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    place.immersive place.door weak member₄ (fun i x => And.right ((And.left (And.right fields)) i x)) (And.left (And.right (And.right (And.right (And.right fields)))))
     width α pulseWidth αp doors x))
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
-variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
+variable (rawSmooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
 local notation "ψ" => originalPaidCopyWeight core copies
-local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
-local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
 
-open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
-  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
-local notation "paid" => criticalHistoryColumns «D» h₇ columns
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+  Installation.NativeAccelerationJets Installation.DonorGramJets
 local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
-local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
-  (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
-local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 local notation "Cells" => physicalTerminalLabels H₁
-local notation "Ev" => MainPacket.Event Cells (criticalDim n)
 local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "pull" i => ((atlas.chart i).symm : Model → M)
-local notation "chartBill" i => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
-  (terminalDebitChartData H₁ (pull i))
-local notation "startAt" i win fund rad => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
+private abbrev measuredChartPull (i : «ι») : Model → M := (atlas.chart i).symm
+local notation "pull" i:arg => measuredChartPull atlas i
+local notation "startAt" i:arg win:arg fund:arg rad:arg => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
   (pull i) win fund rad
-local notation "workAt" i win fund rad => withNativeTangentLift
-  (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
+local notation "workAt" i:arg win:arg fund:arg rad:arg => jetWithNativeTangentLift
+  (receiptCarriedWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
 
+open Installation.PolarGap Installation.FiniteStageMetricBudget Installation.PulseStageMetricBudget
+private abbrev measuredAlignment {Reg Lab Donor Copy : Type*} {n' d' N' : ℕ}
+    (w : Window Reg Lab Donor Copy n' d' N') (ratio oldCap : ℝ) (c : CriticalEmbedding.E n')
+    (r : FiniteInstallationFamily.Scale) (μ held : ℝ) (U K : Set (CriticalEmbedding.E n')) :
+    Window Reg Lab Donor Copy n' d' N' :=
+  {w with
+    t := ratio, eOld := oldCap, center := c,scale := r,μ := μ,C := held,
+    domain := (fun y => c+(r:ℝ) • y) ⁻¹' U,observations := (fun y => c+(r:ℝ) • y) ⁻¹' K}
 
 variable {atlas}
-variable (U : PrefixChartCollars atlas bCount)
-local notation "Pheight" => criticalHeightReadout n h₇
-local notation "path" => nativeInstalledHistory innerData paid physical width α pulseWidth αp Fout
-
-local notation "Receipt" i J U₀ init history lead tail =>
-  ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
-    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=materialRawDecode q)
-    (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
+variable (U : PrefixChartCollars atlas «D».beforePulse)
 
 variable (J : ℕ) (charge fund cap τ : ℝ)
-local notation "prepared" i y start => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
+local notation "prepared" i:arg y:arg start:arg => measuredAlignment start τ cap
   y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
-local notation "funded" i y start => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
-
-
-open SignedPencils.P04 Installation.TerminalShapeBudget
-private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
+local notation "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
+open SignedPencils.P04 Installation.TerminalShapeBudget GlobalEmbedding.NormalPolar
 
 local notation "Rnormal" => Fin ((2*n-1)-n)
-variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
     place.smooth hh place.immersive place.door rooms names)
-local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
-local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
-local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
-local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+local notation "roomAt" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
+local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "fraction" => (fun j : Fin bCount => donorFraction χ (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc j))
+local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
-local notation "critValid" => (critical_history_valid «D» h₇ innerData columns u height s).mpr valid
-local notation "critDoors" => (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp).mpr doors
+local notation "critValid" => Iff.mpr (critical_history_valid «D» h₇ innerData columns u height s) valid
+local notation "critDoors" => Iff.mpr (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp) doors
 
+set_option maxHeartbeats 2400000 in
 include hh in
 /-- The copy chosen by the installed integer layout pays the full
 cutoff on the original closed donor support at this exact start. -/
@@ -238,12 +233,13 @@ theorem funded_reference_payer_plateau (i : «ι») (center : Model) (start : Lo
       fraction j ((pull i) ((funded i center start).point y))=1 := by
   let partition := ClosedCopyPrograms.partitions (I:=IM) «D».name core d ds copies
   let base := terminalDebitChartData H₁ (pull i)
-  let T := terminalFourierChartData table (pull i)
-  let axisForm := solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+  let localTable := terminalFourierChartData table (pull i)
+  let axisForm := solvedScalarFamily (CoupledQuint.measuring pos «D».name
+    (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
     restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
   have paidFields := funded_payer_cutoff_on_support «D» z m raw sf d ds χ outer smooth layer
     partition.choose (fun g => (partition.choose_spec g).1) C code ε axisForm strength (fun x => (speed x).val)
-    T base (atlas.chart i) (fun y => lastLift ((pull i) y)) (pre ∘ (pull i))
+    localTable base (atlas.chart i) (fun y => lastLift ((pull i) y)) (pre ∘ (pull i))
     (prepared i center start) (fun _ => fund) (fun _ => pulseWidth)
   have phases : (fun i' => (fun x => axisForm x i') ∘ (pull i))=(fun j => paidPhase j ∘ (pull i)) := by
     funext j
@@ -253,6 +249,7 @@ theorem funded_reference_payer_plateau (i : «ι») (center : Model) (start : Lo
   rw [phases] at paidFields
   exact paidFields points
 
+set_option maxHeartbeats 2400000 in
 include hh in
 /-- The chart family used by the shape receipt is the one chosen for
 the true incoming pulse, including its pulse phase, radial strength,
@@ -262,19 +259,28 @@ theorem funded_reference_recipe_eq (i : «ι») (a : M) (center : Model) (start 
     recipeMaterialWindow w (pre ∘ (pull i)) (actualFrame a i w) (fun j => names.symm (.inl j))=w := by
   let windowStart := startAt i (prepared i center start) (fun _ => fund) (fun _ => pulseWidth)
   have fields₁ := inner_history_chart_fields («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ)
-    (ds:=ds) (σ:=χ) (weight:=weight) strength (pull i) columns initial prior pulseWidth valid carry
-  have phase : (fun j => paidPhase j ∘ (pull i))=terminalHistoryPhase innerData (pull i) := by
+    (ε:=ε) (ds:=ds) (σ:=χ) (weight:=weight) strength (pull i) columns initial prior pulseWidth valid carry
+  have phase : (fun j => paidPhase j ∘ (pull i)) =
+      (fun j : Fin (bCount+1) => Fin.lastCases (Recipe.pulsePhase innerData ∘ (pull i))
+        (fun k => Recipe.phase innerData k ∘ (pull i)) j) := by
     funext j
-    refine Fin.lastCases ?_ (fun j => ?_) j <;> rfl
+    refine Fin.lastCases ?_ (fun k => ?_) j
+    · simp only [Fin.lastCases_last]
+    · simp only [Fin.lastCases_castSucc]
   have h := measured_polar_window_is_recipe «D» raw z m ρ θ ds χ ε strength weight weak fields
     u height s h₇ place.smooth hh place.immersive place.door rooms names seeds
     width α pulseWidth αp doors a (pull i)
     (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i)) windowStart V V
-  rw [←phase,←fields₁.2] at h
+  have strengthEq : (fun j => paidStrength j ∘ (pull i)) =
+      (fun j : Fin (bCount+1) => Fin.lastCases (fun y => Recipe.pulseAmplitude innerData ((pull i) y) *
+        ‖pulseK innerData columns prior ((pull i) y,(pulseWidth:ℝ)⁻¹ * Recipe.pulsePhase innerData ((pull i) y))‖)
+        (fun k => Recipe.amplitude innerData k ∘ (pull i)) j) := fields₁.2
+  dsimp only
+  rw [phase, strengthEq]
   exact h
 
 private theorem localized_centered_smooth {i : «ι»} {F : M→Target} (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
-    (center : Model) (e : Scale) {V : Set Model}
+    (center : Model) (e : FiniteInstallationFamily.Scale) {V : Set Model}
     (maps : MapsTo (fun y : Model => center+(e:ℝ) • y) V (atlas.chart i).target) :
     ContDiffOn ℝ ∞ (nativePosition (F ∘ (pull i)) center e) V := by
   let g := fun y : Model => center+(e:ℝ) • y
@@ -284,6 +290,7 @@ private theorem localized_centered_smooth {i : «ι»} {F : M→Target} (smooth 
   exact (((material.comp aff.contDiffOn maps).sub contDiffOn_const).const_smul _)
 
 
+set_option maxHeartbeats 5000000 in
 include hh in
 /-- The funded reference map supplies the shape inputs at the actual
 finite polar room. All terms on the right are evaluated at the
@@ -294,21 +301,21 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     (regular : ∀ s,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ s)) (ranged : ∀ s,range (χ s)⊆Icc 0 1)
     (outer : ∀ s,tsupport (d s)⊆interior {x | ds s x=1})
     (layer : ∀ s,tsupport (d s)⊆interior {x | χ s x=1} ∧ tsupport (χ s)⊆interior {x | ds s x=1})
-    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (smoothEnd : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
     (rateO : α=(fun j => L*(width j:ℝ))) (rateP : αp=L*(pulseWidth:ℝ))
     (rateT : αt=L*(terminalWidth:ℝ)) (ratio : τ=(terminalWidth:ℝ)/(pulseWidth:ℝ))
     (oneP : (pulseWidth:ℝ)≤1) :
     let i := rooms.chart a
     let e := atlas.chart i
-    let cd := innerData.inChart e
-    let cb := paid.inChart e
+    let cd := (innerData).inChart e
+    let cb := (paid).inChart e
     let Ω := roomAt a
     let K := coreAt a
-    let w₀ := funded i center start
+    let w₀ : Local := funded i center start
     let V := w₀.point ⁻¹' roomBase a
     let w := workingShapeWindow w₀ V V
-    let axis := fun (r : Fin qFrame) x =>
+    let axis := fun (r : Fin qFrame) (x : Model) =>
       (seeds.critical a (e.symm x) ((EuclideanSpace.basisFun (Fin qFrame) ℝ) r)).val
     let past := ordinaryPrefix (n:=n) cd cb (physical ∘ (e.symm : Model→M)) width α bCount
     let post := pulseStep (n:=n) cd cb past pulseWidth αp
@@ -321,7 +328,7 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     (∀ r (S : Set Model),S⊆Ω → JetBudget J pulseWidth Ω S (fraction r ∘ (e.symm : Model→M)) 2) →
     Nonempty (ShapeInputs j K Ω (fun _ => charge)
       (fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2) w (actualFrame a i w)) := by
-  intro i e cd cb Ω K w₀ V w axis past post rec reads axisPrice cutPrice
+  intro i e cd cb Ω K w₀ V w axis past post receipt reads axisPrice cutPrice
   have rpos := rooms.positive a
   have normRoom : K⊆Ω := Metric.closedBall_subset_ball (by linarith : rooms.radius a/8<rooms.radius a/4)
   have sub : Ω⊆U.patch i := by
@@ -342,13 +349,13 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have phasePaid := contMDiff_pi_module_iff.mp solve.2.1
   have φ (r : Fin bCount) : ContDiffOn ℝ ∞ (cd.phase r) Ω :=
     ((phasePaid r.castSucc).comp_contMDiffOn smoothC).contDiffOn
-  have ψ : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
+  have pulseRegular : ContDiffOn ℝ ∞ cd.pulsePhase Ω :=
     ((phasePaid (Fin.last bCount)).comp_contMDiffOn smoothC).contDiffOn
-  have cost := rec.2.2.2.1
+  have cost := receipt.2.2.2.1
   have cost₀ : JetBudget (j+2) nativeScale w₀.domain w₀.observations (w₀.μ⁻¹ • w₀.Z) divided :=
     ⟨cost.1.of_le (by exact_mod_cast (show j+2≤J+1 by omega)),cost.2.1,
       fun l hl y hy => cost.2.2 l (by omega) y hy⟩
-  have dim := (funded_frame_dimension pos names).trans (inventory_target_size «D» h₇)
+  have dim := (funded_frame_dimension pos names).trans (inventory_target_size (M:=M) (n:=n) (pos:=pos) «D»)
   have lowerReads := prefix_readings_in_room (reads.lower_order (show j≤J by omega)) sub
   have obsRoom : w.point '' w.observations⊆Ω := by
     rintro _ ⟨y,hy,rfl⟩
@@ -364,41 +371,44 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
   have plateau := funded_reference_payer_plateau (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
     (q:=q) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
-    i center start regular outer layer (fun _ hy => U.patch_target i (rec.1.material hy))
-  have fixed := funded_reference_recipe_eq (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (place:=place) (seed:=seed) (spray:=spray)
+    i center start regular outer layer (fun _ hy => U.patch_target i (receipt.1.material hy))
+  have fixed := funded_reference_recipe_eq (hh:=hh) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (place:=place) (seed:=seed) (spray:=spray)
     (q:=q) (terminalWidth:=terminalWidth) (doors:=doors) (core:=core) (copies:=copies)
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center start V
   have nativeSm := localized_centered_smooth (atlas:=atlas) (i:=i) smoothEnd center terminalWidth
     (fun x hx => U.patch_target i (sub (mapsO hx)))
-  have use := funded_recipe_shape_inputs (J:=j) w₀ V (tsupport (atlas.cutoff i)) (U.patch i) K Ω
-    (fun _ => charge) fees hist (original_window_lower_order rec.1 order) rec.2.2.1 rec.2.1
+  have assemble := funded_recipe_shape_inputs (J:=j) w₀ V (tsupport (atlas.cutoff i)) (U.patch i) K Ω
+    (fun _ => charge) fees hist (original_window_lower_order receipt.1 order) receipt.2.2.1 receipt.2.1
     openV seen sub mapsO mapsK names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction
-    physical (seeds.critical a) paid.weak width pulseWidth L B₀ low hlow column divided axes 2
+    physical (seeds.critical a) (paid).weak width pulseWidth L B₀ low hlow column divided axes 2
     e (atlas.smoothChart i) Metric.isOpen_ball (sub.trans (U.patch_target i)) oneP ratio hL rateT dim
     (fun r x => donorFraction_range χ ranged upperSiteLabel r.castSucc x) cost₀
   change Nonempty (ShapeInputs j K Ω _ _ w (measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) w.point))
   have same := seeds.critical_columns a
-  dsimp only at use
-  rw [←rateO,←rateP] at use
-  have ok : (recipeInitialColumns names physical (seeds.critical a) paid.weak).Valid (n:=n) innerData physical := by
+  dsimp only at assemble
+  rw [←rateO,←rateP] at assemble
+  have ok : (recipeInitialColumns names physical (seeds.critical a) (paid).weak).Valid (n:=n) innerData physical := by
     rw [same]
     exact critValid
   have doorAt : ∀ l≤bCount,ProjectionDoor (n:=n)
-      (realize innerData (recipeInitialColumns names physical (seeds.critical a) paid.weak)
+      (realize innerData (recipeInitialColumns names physical (seeds.critical a) (paid).weak)
         physical width α pulseWidth αp l).F
-      (realize innerData (recipeInitialColumns names physical (seeds.critical a) paid.weak)
+      (realize innerData (recipeInitialColumns names physical (seeds.critical a) (paid).weak)
         physical width α pulseWidth αp (l+1)).F := by
     rw [same]
     exact critDoors
-  have after := use ok doorAt
+  have after := assemble ok doorAt
   unfold measuredPolarFrame at fixed ⊢
-  refine ⟨after ?_ ?_ ?_ ?_ cut φ ψ (nativePosition (Fout ∘ (pull i)) center terminalWidth)
-    ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) rec.2.2.2.2.2.2.1 nativeSm⟩
+  refine ⟨after ?_ ?_ ?_ ?_ cut φ pulseRegular (nativePosition (Fout ∘ (pull i)) center terminalWidth)
+    ((w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)) receipt.2.2.2.2.2.2.1 nativeSm⟩
   · simpa only [same] using lowerReads
   · simpa only [same] using fixed
   · intro r y hy
-    exact plateau r y ⟨rec.1.observed (seen hy.1),hy.2⟩
+    exact plateau r y ⟨receipt.1.observed (seen hy.1),hy.2⟩
   · simpa only [same] using ax
 
+#print axioms funded_reference_payer_plateau
+#print axioms funded_reference_recipe_eq
+#print axioms funded_measured_shape_in_room
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
