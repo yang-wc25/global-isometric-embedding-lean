@@ -10,6 +10,10 @@ a smooth basis for the original reference normal bundle.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Endpoint
 
 open Function Set Metric Manifold Module GlobalEmbedding.Paper
@@ -475,7 +479,7 @@ theorem native_main_acceleration_price
       (loc.read (fun x => horizontal x (if c.1 then T.sinAccel i x c.2 else T.cosAccel i x c.2))) (P i c)) :
     let p := carriedMainPacket T H L receive
     let slot : Label H → Bool × Fin 2 → ℝ := Sum.elim P (fun i c =>
-      if c.1=false ∧ c.2=0 then |-(H.masterAmplitude*H.code i.1 i.2.2.1)|*C else 0)
+      if c.1=false ∧ c.2=0 then |-(H.masterAmplitude*H.code i.1 i.2.2.1)| *C else 0)
     ∀ i, JetBudget J r U S (p.accel i)
       (∑ c : Bool × Fin 2, ‖packetSlotInsertion (N:=N) c.1 c.2‖*slot i c) := by
   intro p slot i
@@ -493,7 +497,7 @@ theorem native_main_acceleration_price
     · by_cases zero : h=0
       · have b := JetBudget.const_smul opened inside (-(H.masterAmplitude*H.code i.1 i.2.2.1)) (axis (receive i.1))
         have mat : JetBudget J r U S (fun x => (-(H.masterAmplitude*H.code i.1 i.2.2.1)) •
-            terminalNamedAxis (L x) (receive i.1)) (|-(H.masterAmplitude*H.code i.1 i.2.2.1)|*C) :=
+            terminalNamedAxis (L x) (receive i.1)) (|-(H.masterAmplitude*H.code i.1 i.2.2.1)| *C) :=
           packet_price_congr opened inside (fun x hx => congrArg
             (fun v => (-(H.masterAmplitude*H.code i.1 i.2.2.1)) • v) (named (receive i.1) hx)) b
         simpa only [p,slot,Sum.elim_inr,carriedMainPacket,packet,packetSlot,if_pos zero,if_true,
@@ -512,7 +516,7 @@ def nativeMainPrices (H : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)) (r
     Sum.elim (fun _ => P+((m+1:ℕ):ℝ)*D) (fun _ => D)
   accel := fun i => ∑ c : Bool × Fin 2, ‖packetSlotInsertion (N:=N) c.1 c.2‖*
     Sum.elim weakSlot (fun j c => if c.1=false ∧ c.2=0 then
-      |-(H.masterAmplitude*H.code j.1 j.2.2.1)|*C else 0) i c
+      |-(H.masterAmplitude*H.code j.1 j.2.2.1)| *C else 0) i c
   rMask := fun _ => r
   rTransport := fun _ => r
   rAccel := fun _ => r
@@ -744,7 +748,7 @@ theorem packet_paidCovector_regular (p : MainPacket Reg Lab n d N)
     cases o with
     | inl e => exact ⟨(phase e.1.1.1).fderiv_of_isOpen (m:=∞) opened (by simp),
         (phase e.1.2.1).fderiv_of_isOpen (m:=∞) opened (by simp)⟩
-    | inr e => exact ⟨received e.1.1,(phase e.1.1).fderiv_of_isOpen (m:=∞) opened (by simp)⟩
+    | inr e => exact ⟨received e.1.1,received e.1.1⟩
   intro o
   apply ContDiffOn.sum
   intro c _
@@ -886,13 +890,12 @@ open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline
 open Installation.ElectedHarmonics Stress
 open scoped AtlasParameterInstances
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
+  (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
 local notation "Ax" => Fin (D.beforePulse+1)
 local notation "Site" => RetainedSite n (D.beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
@@ -950,9 +953,9 @@ theorem native_invoice_firsts_regular (z : NativeInteger n pos Nmin) (choices : 
         have priv (t : Triples n) : ContDiffOn ℝ ∞ (registeredPrivate D G inv bank t) U :=
           df _ (linearMaterialPotential_smooth _ _ (fun k => hg (.inr (bank,k))))
         change ContDiffOn ℝ ∞ (fun x => primaryPairShift bank i j c (fun s t => registeredPrivate D G inv s t x)) U
-        by_cases lt : i<j
+        by_cases lt : i < j
         · simpa only [primaryPairShift,dif_pos lt] using priv (⟨(i,j),lt⟩,c)
-        by_cases gt : j<i
+        by_cases gt : j < i
         · simpa only [primaryPairShift,dif_neg lt,dif_pos gt] using priv (⟨(j,i),gt⟩,c)
         simp only [primaryPairShift,dif_neg lt,dif_neg gt]
         exact contDiffOn_const
