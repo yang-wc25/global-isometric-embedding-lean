@@ -1849,19 +1849,19 @@ theorem native_terminal_full_normal_coordinates
     ∀ z ∈ firstJetNormal (fderiv ℝ (w.old+w.Z) y), ∃ u : Eu q,
       terminalCarrierFrame w f y u = z ∧ ‖u‖ = ‖z‖ ∧
       ∀ i, (terminalCarrierReader w f y z) i = f.gain w.C i y * u i := by
-  let D := fderiv ℝ (w.μ⁻¹ • w.Z) y
+  let scaledDerivative := fderiv ℝ (w.μ⁻¹ • w.Z) y
   let A := fderiv ℝ w.old y
   let K₀ := firstJetNormal A
   let K₁ := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
-  have size : ‖D‖ ≤ p.firsts := by
-    simpa only [D,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+  have size : ‖scaledDerivative‖ ≤ p.firsts := by
+    simpa only [scaledDerivative,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
       h.firstDisplacement.2 0 (Nat.zero_le _) y hy
   have small := (mul_le_mul_of_nonneg_left size h.valid.μ_pos.le).trans cap
   have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
     rw [smul_smul,mul_inv_cancel₀ h.valid.μ_pos.ne',one_smul]
   have df := (h.nativeOldSmooth.contDiffAt (h.valid.openDomain.mem_nhds hy)).differentiableAt (by simp)
   have du := (h.displacementSmooth.contDiffAt (h.valid.openDomain.mem_nhds hy)).differentiableAt (by simp)
-  have derivative : fderiv ℝ (w.old+w.Z) y = A + w.μ • D := by
+  have derivative : fderiv ℝ (w.old+w.Z) y = A + w.μ • scaledDerivative := by
     rw [← update]
     exact (df.hasFDerivAt.add (du.hasFDerivAt.const_smul w.μ)).fderiv
   have gap : ‖K₁.starProjection - K₀.starProjection‖ < 1 := by
@@ -1869,8 +1869,8 @@ theorem native_terminal_full_normal_coordinates
     have project := congrArg (fun L : Eu n →L[ℝ] Eu k => (firstJetNormal L).starProjection) derivative
     rw [project]
     have pos := p.elliptic_pos
-    have estimate := normal_projection_gap A D p.elliptic w.μ pos h.valid.μ_pos.le (h.lower y hy)
-      (show w.μ * ‖D‖ ≤ p.elliptic/2 by linarith)
+    have estimate := normal_projection_gap A scaledDerivative p.elliptic w.μ pos h.valid.μ_pos.le (h.lower y hy)
+      (show w.μ * ‖scaledDerivative‖ ≤ p.elliptic/2 by linarith)
     have bound := mul_le_mul_of_nonneg_right small (show 0 ≤ 3/p.elliptic by positivity)
     have half : (p.elliptic/6)*(3/p.elliptic) = 1/2 := by field_simp [pos.ne'] <;> ring
     exact (estimate.trans bound).trans_lt (by rw [half]; norm_num)
@@ -2295,7 +2295,7 @@ theorem native_performed_full_normal_shape_jet_budget
       mat.compact mat.openSet mat.isCompact mat.isOpen mat.included mat.phases sh.mainMask sh.mainTransport sh.mainAccel
       sh.mainMask.property sh.mainTransport.property sh.mainAccel.property
     let back := nativeTerminalSynthesisJetPrice n (criticalDim n) q J w.C cut read app.shape.valid.C_ge
-    let D := fun l => (native_terminal_phase_covector_price J mat.compact mat.openSet mat.isCompact mat.isOpen
+    let covectorPrice := fun l => (native_terminal_phase_covector_price J mat.compact mat.openSet mat.isCompact mat.isOpen
       mat.included (fr.phase l) (phaseRegular l)).choose
     let physical := fun (g : Eu n → ℝ) (P : ℝ) => ∃ raw : Eu n → ℝ,
       EqOn g (raw ∘ w.point) w.domain ∧ JetBudget J app.shape.previousWidth mat.openSet (w.point '' w.observations) raw P
@@ -2304,9 +2304,9 @@ theorem native_performed_full_normal_shape_jet_budget
     JetBudget J nativeScale w.domain w.observations (shapeResidual w fr) residual →
     JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w fr) read →
     JetBudget J nativeScale w.domain w.observations (fun y => w.μ⁻¹ • nativeSecondFormArray ref y)
-      ((2:ℝ)^J*back*(residual+((∑ l, (2:ℝ)^J*D l*((2:ℝ)^J*D l*(max 1 pulse)))+(2:ℝ)^J*(sh.reader:ℝ)*(2*main.choose)))) := by
+      ((2:ℝ)^J*back*(residual+((∑ l, (2:ℝ)^J*covectorPrice l*((2:ℝ)^J*covectorPrice l*(max 1 pulse)))+(2:ℝ)^J*(sh.reader:ℝ)*(2*main.choose)))) := by
   classical
-  intro w fr ref phase main back D physical cutRows pulseRows delta measured
+  intro w fr ref phase main back covectorPrice physical cutRows pulseRows delta measured
   have op := app.shape.valid.openDomain
   have sub := app.shape.valid.observed
   have pull {g : Eu n → ℝ} {P : ℝ} (row : physical g P) : JetBudget J nativeScale w.domain w.observations g P := by
@@ -2319,7 +2319,7 @@ theorem native_performed_full_normal_shape_jet_budget
     rw [((eq.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ j).eq_of_nhds]
     exact val.2.2 j hj y hy
   have phases (l : Fin q) : JetBudget J nativeScale w.domain w.observations
-      (fun y => fderiv ℝ (fr.phase l) (w.point y)) (D l) :=
+      (fun y => fderiv ℝ (fr.phase l) (w.point y)) (covectorPrice l) :=
     (native_terminal_phase_covector_price J mat.compact mat.openSet mat.isCompact mat.isOpen mat.included
       (fr.phase l) (phaseRegular l)).choose_spec.2 w.center w.scale w.domain w.observations
       app.shape.valid.scale_le app.shape.valid.material app.shape.valid.compactMaterial
@@ -2330,12 +2330,12 @@ theorem native_performed_full_normal_shape_jet_budget
     cases l <;> rfl
   have leading := native_main_acceleration_jet_price app.shape phase shapePhase
     mat.isCompact mat.isOpen mat.included mat.phases
-  let row := fun l => (2:ℝ)^J*D l*((2:ℝ)^J*D l*(max 1 pulse))
+  let row := fun l => (2:ℝ)^J*covectorPrice l*((2:ℝ)^J*covectorPrice l*(max 1 pulse))
   have old : JetBudget J nativeScale w.domain w.observations (fr.model w.C w.point) (∑ l, row l) :=
     native_terminal_jet_sum op sub (fun l => fr.rowModel w.C l w.point) row (fun l => native_fitted_row_jet_price
       op sub fr w.C app.shape.valid.C_ge app.shape.cutoff_range w.point l (phases l) (fun tag => pull (pulseRows l tag)))
   have refModel : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w fr)
-      ((∑ l, (2:ℝ)^J*D l*((2:ℝ)^J*D l*(max 1 pulse)))+(2:ℝ)^J*(sh.reader:ℝ)*(2*main.choose)) :=
+      ((∑ l, (2:ℝ)^J*covectorPrice l*((2:ℝ)^J*covectorPrice l*(max 1 pulse)))+(2:ℝ)^J*(sh.reader:ℝ)*(2*main.choose)) :=
     JetBudget.add op sub old (native_terminal_tensor_jet_price op sub app.shape.oldReading leading)
   have backPrice := native_terminal_synthesis_jet_budget (J:=J) w.C cut read app.shape.valid.C_ge cutNN w fr rfl
     op sub app.shape.valid.μ_pos app.shape.cutoff_range (fun l tag => pull (cutRows l tag)) measured
@@ -10237,10 +10237,10 @@ private theorem native_radial_column_quadrature {X Z B:Type*}
   intro ν
   letI : IsFiniteMeasure ν := (compactMaterialHaar_spec body law cb).1
   letI : CompactSpace body := isCompact_iff_compactSpace.mp cb
-  let D := K ×ˢ (Icc (0:ℝ) rad ×ˢ body)
+  let parameterSet := K ×ˢ (Icc (0:ℝ) rad ×ˢ body)
   let track := fun p:X×(ℝ×Z)=>(p.1,shift p.1+p.2.1 • p.2.2)
-  let core := track '' D
-  have joint : ContinuousOn track D := continuousOn_fst.prodMk ((continuous.comp continuousOn_fst
+  let core := track '' parameterSet
+  have joint : ContinuousOn track parameterSet := continuousOn_fst.prodMk ((continuous.comp continuousOn_fst
     (fun _ hp=>hp.1)).add (((continuous_fst.comp continuous_snd).smul (continuous_snd.comp continuous_snd)).continuousOn))
   have cc : IsCompact core := (compact.prod (isCompact_Icc.prod cb)).image_of_continuousOn joint
   have inside : core⊆guard := by
