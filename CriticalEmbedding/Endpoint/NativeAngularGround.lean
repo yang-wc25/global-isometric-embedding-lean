@@ -441,7 +441,7 @@ end GroundMenu
 
 section AngularLaw
 
-variable {n k : ℕ} {M S Z : Type*}
+variable {n k : ℕ} {M : Type*} {S : Type} {Z : Type*}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z]
@@ -608,6 +608,20 @@ def markedCellAngularField (basis : Basis (Fin n) ℝ X) (x₀ : X) (hx : x₀ �
   exact native_ground_sample_metric «D».stress («D».row p.1) («D».onto p.1 hp.1) («D».metric x₀) («D».metric p.1)
     («D».positive x₀ hx) («D».positive p.1 hp.1) basis _ _ _ _ _ (samples _ hp.2).1
 
+end MarkedChart
+
+section MarkedChartMenu
+
+variable {n k r : ℕ} {M : Type*} {S : Type} {P K κ : Type*}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K] [Fintype κ] [DecidableEq κ]
+local notation "X" => E n
+local notation "V" => E (criticalDim n)
+local notation "Raw" => X × ((S →L[ℝ] E k) × (X →L[ℝ] S →L[ℝ] E k))
+variable {e : OpenPartialHomeomorph M X} {F : M → V} {σ : ℝ} («D» : NormalMeanChart S k F e σ)
+
 /-- An installed cubic center actually elects one smooth marked cell,
 one chart ball and one growing Gaussian profile. Every angle of the
 original compact source at every admitted center is inside its compact
@@ -692,6 +706,6 @@ theorem exists_original_cell_growing_ground (hr : 4 ≤ r) (basis : Basis (Fin n
     exact ⟨P,⟨0,one_pos⟩,G.fiberMenu_column (μ := μ c.d) (L c.d) (compact c.d)
       x good.1 b a maps weight cw scalar cs coord frame J⟩
 
-end MarkedChart
+end MarkedChartMenu
 end CriticalEmbedding.Endpoint
 end
