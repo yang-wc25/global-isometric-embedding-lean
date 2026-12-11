@@ -14,6 +14,10 @@ or shrinking the last width does not increase these constants.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Endpoint
 
 open Set Filter Function Bundle Manifold GlobalEmbedding.Paper
@@ -285,7 +289,7 @@ section PhysicalMaterials
 
 variable {n d N : ℕ} {Reg Lab Donor Copy M : Type*}
   [Fintype Lab] [Fintype Donor] [Fintype Copy]
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
 
 /-- The four first rows of an invoice are actual first derivatives of
 their material phases. This construction keeps a diagonal's left row
@@ -378,7 +382,7 @@ end PhysicalMaterials
 section PhysicalPacket
 
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M : Type*} [Fintype Reg]
-  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 abbrev physicalTerminalLabels (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) :=
@@ -494,7 +498,7 @@ end PhysicalPacket
 section OriginalWindow
 
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M : Type*} [Fintype Reg]
-  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private theorem registeredReadSmooth (T : TerminalFourierData Reg Res Mode M W)
@@ -623,7 +627,7 @@ section FinalInstallation
 
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M Patch : Type*} [Fintype Reg]
   [Fintype Donor] [Fintype Copy] [Fintype Patch] [TopologicalSpace M] [ChartedSpace (Eu n) M]
-  [IsManifold (IM n) ∞ M] {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private def physicalAngleRow (T : TerminalFourierData Reg Res Mode M W)
@@ -822,12 +826,11 @@ open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline
 open Installation.ElectedHarmonics Stress
 open scoped AtlasParameterInstances
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
-  [IsManifold (IM n) ∞ M] [CompactSpace M] {pos : 0<n} (D : NativeInventory (IM n) M n pos)
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n} (D : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos)
   {Ord : Type*} {Nmin : Fin 2 → ℕ}
 local notation "PayAxis" => Fin (D.beforePulse+1)
 local notation "PaySite" => RetainedSite n (D.beforePulse+1)
@@ -890,11 +893,11 @@ theorem native_registered_copy_potentials (z : NativeInteger n pos Nmin) (choice
         let priv (t : Triples n) := CoupledQuint.bankPotential G bank (DirectedMasterFunding.donor t)
         have reg (t : Triples n) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (priv t) :=
           linearMaterialPotential_smooth _ _ (fun s => hg (.inr (bank,s)))
-        by_cases lt : i<j
+        by_cases lt : i < j
         · refine ⟨priv (⟨(i,j),lt⟩,c),nul,reg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
           change primaryPairShift bank i j c (fun b t => registeredPrivate D G pull b t x)=_
           simp only [primaryPairShift,dif_pos lt,registeredPrivate,priv]
-        by_cases gt : j<i
+        by_cases gt : j < i
         · refine ⟨priv (⟨(j,i),gt⟩,c),nul,reg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
           change primaryPairShift bank i j c (fun b t => registeredPrivate D G pull b t x)=_
           simp only [primaryPairShift,dif_neg lt,dif_pos gt,registeredPrivate,priv]
@@ -908,7 +911,7 @@ section Height
 
 variable {n m k : ℕ} {Reg Res Ord Ax Mode Site Donor Copy M : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [T2Space M] [CompactSpace M]
-  [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- Apply the height margin to the literal installed map. Physical
