@@ -652,6 +652,46 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_selected
 
 #print axioms CriticalEmbedding.Endpoint.charged_site_primary_selected
 
+/-- The actual product-law prices supply the primary of the material
+continuation, with no change of phase, spatial site, label, or price.
+In particular a previously constructed cover can be used verbatim. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_of_product_cost
+    {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (G : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (space : ∀ i, Fin (points i) → ℝ) (nn : ∀ i l, 0 ≤ space i l)
+    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
+    (site : MixedPhysicalSite Key ι n M) (m d : ℕ) (K fee : ℝ) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let rawAt := fun a : layout ↦ (G a.1.1 a.1.2).select (atoms a.1.1 a.1.2).point
+    let mass := fun j : Fin num ↦
+      space (enum j).1.1 (enum j).1.2 * (atoms (enum j).1.1 (enum j).1.2).weight (enum j).2.2
+    let raw : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (rawAt (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagSmooth (enum j).2.2⟩
+    let wave := fun j : Fin num ↦ waves ⟨(enum j).1,(enum j).2.2⟩
+    let prim := fun i l ↦ (G i l).reweight (fun _ ↦ space i l)
+    let U : MixedPhysicalWeight Key n M :=
+      ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ cost : SampledPrimaryCosts (fixedLabelCells num) (primaryAtomicLaw mass) id raw wave site m d K fee,
+      let V := (cost.components (fixedLabelCells num) (primaryAtomicLaw mass) id raw wave).selected
+      U = V ∧ ∀ C : MixedPrimaryCover site U, ∃ C' : MixedPrimaryCover site V,
+        HEq C' C ∧ C'.countRate = C.countRate ∧ C'.loss = C.loss := by
+  intro layout num enum rawAt mass raw wave prim U cost V
+  let pack (P : GlobalSamplingPrimary (Fin num) n M) : MixedPhysicalWeight Key n M :=
+    ⟨⟨num,0,P.realPosition,P.imagPosition,contMDiff_const,P.realSmooth,wave⟩,sampledPrimaryLabel⟩
+  have same := Endpoint.charged_site_product_positions atoms G space nn
+  dsimp only at same
+  have eq : U = V := congrArg pack same.symm
+  exact ⟨eq,fun C ↦ transport_primary_cover eq C⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_primary_of_product_cost
+
 /-- Decode the physical address of a registered lattice letter, down to the
 original Haar sample. The normal row and its stress metric belong to the
 owner chart recorded in the register. -/
