@@ -623,5 +623,49 @@ theorem exists_material_lattice_metric_variation (J s L : ℕ)
   ring
 
 end MaterialAssembly
+
+open CriticalEmbedding.Correction.Phase1
+
+/-- The normal reconstruction vanishes under the adjoint of the reference
+derivative. Thus either tangential pairing costs just the jet of the
+input covector, even when the frame has no global derivative bound. -/
+theorem reconstructed_tangent_pairing_jet
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (σ : ℝ) (G : X → Y) (C : X → X)
+    (frame : X → Qn →L[ℝ] Y) (str : X → Qn →L[ℝ] Qn)
+    (V : X → Y) {m : ℕ} {δ : Pos} {O Z : Set X} {B : ℝ}
+    (op : IsOpen O) (seen : Z ⊆ O)
+    (imm : ∀ x ∈ O, Function.Injective (fderiv ℝ G x))
+    (normal : ∀ x ∈ O, ∀ a : Qn, frame x (str x a) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (same : EqOn V (reconstructedPosition j σ G C frame str) O)
+    (price : ForcingJet m δ O Z C B) (u : X) :
+    ForcingJet m δ O Z (fun x ↦ inner ℝ (fderiv ℝ G x u) (V x)) (|σ|*B*‖u‖) ∧
+    ForcingJet m δ O Z (fun x ↦ inner ℝ (V x) (fderiv ℝ G x u)) (|σ|*B*‖u‖) := by
+  let L : X →L[ℝ] ℝ := (InnerProductSpace.toDual ℝ X) u
+  have normL : ‖L‖ = ‖u‖ := (InnerProductSpace.toDual ℝ X).norm_map u
+  have jet : ForcingJet m δ O Z (σ • (L ∘ C)) (|σ|*B*‖u‖) :=
+    (ForcingJet.scale op seen σ (ForcingJet.linear op seen L price)).increase
+      (le_of_eq (by rw [normL]; ring))
+  have pair (x : X) (hx : x ∈ O) :
+      inner ℝ (fderiv ℝ G x u) (V x) = (σ • (L ∘ C)) x := by
+    let A := fderiv ℝ G x
+    let a := (InnerProductSpace.toDual ℝ Qn).symm (reconstructedCoefficient j σ G C frame str x)
+    have ortho := normal x hx a
+    rw [ContinuousLinearMap.orthogonal_range] at ortho
+    change A.adjoint (frame x (str x a)) = 0 at ortho
+    have lower : A.adjoint (V x) = σ • C x := by
+      rw [same hx]
+      change A.adjoint (freeGramRightInverse A (σ • C x) + frame x (str x a)) = _
+      rw [map_add, ortho, add_zero]
+      exact (frame_gram_positive_invertible A (imm x hx)).2.2.self_apply_inverse _
+    calc
+      _ = inner ℝ (A.adjoint (V x)) u :=
+        (real_inner_comm _ _).trans (A.adjoint_inner_left u (V x)).symm
+      _ = σ * inner ℝ u (C x) := by rw [lower, real_inner_smul_left, real_inner_comm]
+      _ = _ := rfl
+  exact ⟨ForcingJet.congr op seen jet (fun x hx ↦ pair x hx),
+    ForcingJet.congr op seen jet (fun x hx ↦ (real_inner_comm _ _).trans (pair x hx))⟩
+
+#print axioms reconstructed_tangent_pairing_jet
+
 end CriticalEmbedding.Endpoint
 end
