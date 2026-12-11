@@ -1,0 +1,94 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796993603674",
+  "timestamp_utc": "2026-12-11T12:56:13Z",
+  "commit_sha": "5236923cee33bb3d9439a886fcf2308bc4c8f8a6",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 13,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeAngularGround"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.native_ground_row_metric",
+    "CriticalEmbedding.Endpoint.native_ground_table_metric",
+    "CriticalEmbedding.Endpoint.native_ground_pair_metric",
+    "CriticalEmbedding.Endpoint.native_ground_ratio_metric",
+    "CriticalEmbedding.Endpoint.native_ground_sample_metric",
+    "CriticalEmbedding.Endpoint.NativeAngularField",
+    "CriticalEmbedding.Endpoint.NativeAngularGround",
+    "CriticalEmbedding.Endpoint.nativeHaarSampling_congr",
+    "CriticalEmbedding.Endpoint.exists_native_affine_body_scale",
+    "CriticalEmbedding.Endpoint.nativeHaarSampling_inner",
+    "CriticalEmbedding.Endpoint.exists_original_native_angular_ground",
+    "CriticalEmbedding.Endpoint.NativeAngularField.realGround",
+    "CriticalEmbedding.Endpoint.NativeAngularField.realGround_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.realGround_shape",
+    "CriticalEmbedding.Endpoint.NativeAngularField.realGround_hessian_pairing",
+    "CriticalEmbedding.Endpoint.NativeAngularField.realGround_first_transport",
+    "CriticalEmbedding.Endpoint.NativeAngularField.hessianForm_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.damping_definite",
+    "CriticalEmbedding.Endpoint.ground_cut_extension",
+    "CriticalEmbedding.Endpoint.exists_ground_cut",
+    "CriticalEmbedding.Endpoint.NativeAngularField.exists_ground_growing_primary",
+    "CriticalEmbedding.Endpoint.NativeAngularGround.exists_purchased_ground_primary",
+    "CriticalEmbedding.Endpoint.NativeAngularField.fiberMenu",
+    "CriticalEmbedding.Endpoint.NativeAngularField.fiberMenu_column",
+    "CriticalEmbedding.Endpoint.NativeAngularGround.exists_original_fiber_menus",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.nativeChartJet",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.nativeChartJet_smooth",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.nativeCellPoint",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.nativeCellPoint_smooth",
+    "CriticalEmbedding.Endpoint.markedCellAngularField",
+    "CriticalEmbedding.Endpoint.exists_original_cell_growing_ground"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeAngularGround.lean": {
+      "bytes": 48413,
+      "git_blob_sha": "662e06ac35bfa91441fc739336630617ca655302"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeAngularGround",
+      "exit_code": 0,
+      "duration_sec": 139.38,
+      "output_bytes": 1946517
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 6.82,
+      "output_bytes": 49030
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 177.35
+}
