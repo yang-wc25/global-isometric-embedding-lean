@@ -507,14 +507,14 @@ All coordinate derivatives and the factor 2μ are included in the price. -/
 theorem metricVariation_of_stress_coordinates
     (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (μ : ℝ) (G : X₀ → Y₀)
     (frame : X₀ → E k →L[ℝ] Y₀) (strength : X₀ → E k →L[ℝ] E k)
-    (c : X₀ → Fin n → ℂ) (rows : X₀ → κ → S) (λ₀ : κ → X₀ → ℝ)
+    (c : X₀ → Fin n → ℂ) (rows : X₀ → κ → S) («λ₀» : κ → X₀ → ℝ)
     (u w x : X₀) (J : ℕ) (v : Pos) (O : Set X₀) (op : IsOpen O) (hx : x∈O)
-    (C P : κ → ℝ) (cp : ∀ a,ForcingJet J v O {x} (λ₀ a) (P a))
+    (C P : κ → ℝ) (cp : ∀ a,ForcingJet J v O {x} («λ₀» a) (P a))
     (stress : ∀ a,PhysicalStressRowJets j G c (fun y => rows y a) J v O x (C a))
     (expands : ∀ y∈O,let B := physicalMaterialShapeRow j μ G frame strength y
       let R := metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv B
       let t := j.symm (symmetricSquareProduct X₀ u w)
-      t-R (B t)=∑ a,λ₀ a y • rows y a)
+      t-R (B t)=∑ a,«λ₀» a y • rows y a)
     (reading : ∀ y∈O,let B := physicalMaterialShapeRow j μ G frame strength y
       let R := metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv B
       let t := j.symm (symmetricSquareProduct X₀ u w)
@@ -533,7 +533,7 @@ theorem metricVariation_of_stress_coordinates
   have one (V : X₀ → X₀) (paid : ∀ a,ForcingJet J v O {x}
       (fun y => homogeneousStress j G V y (rows y a)) (C a))
       (eq : ∀ y∈O,primaryMetricVariation G (reconstructedPosition j μ G V frame strength) u w y=
-        2*μ*(homogeneousStress j G V y (∑ a,λ₀ a y • rows y a))) :
+        2*μ*(homogeneousStress j G V y (∑ a,«λ₀» a y • rows y a))) :
       ForcingJet J v O {x} (primaryMetricVariation G (reconstructedPosition j μ G V frame strength) u w) fee := by
     have sum := ForcingJet.sum op sub Finset.univ _ _ (fun a _ => ForcingJet.product op sub (cp a) (paid a))
     apply ForcingJet.congr op sub (ForcingJet.scale op sub (2*μ) sum)

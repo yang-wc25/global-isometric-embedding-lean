@@ -20,6 +20,12 @@ namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
 open GlobalEmbedding.Paper
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 variable {n : ℕ}
 local notation "I₀" => Fin n
 local notation "X₀" => E n
@@ -44,7 +50,7 @@ theorem native_phase_difference (H : MatC) :
   change H i j-conj (H i j) = (2*Complex.I)*((H i j).im:ℂ)
   apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im] <;> ring
 
-private theorem conjugateProduct {ι κ τ : Type*} [Fintype κ] (A : Matrix ι κ ℂ) (B : Matrix κ τ ℂ) :
+private theorem conjugateProduct {«ι» κ τ : Type*} [Fintype κ] (A : Matrix «ι» κ ℂ) (B : Matrix κ τ ℂ) :
     conjugateMatrix (A*B) = conjugateMatrix A * conjugateMatrix B := by
   ext i j
   simp [conjugateMatrix,Matrix.mul_apply]
@@ -160,13 +166,13 @@ variable {κ ν : Type*} [Fintype κ] [Fintype ν]
 
 /-- Transform the independent direction slot. The output row and the
 physical cotangent index of each input column have not moved. -/
-def directionChange (A : MatR) (D : I₀ → Matrix κ ν ℂ) (i : I₀) : Matrix κ ν ℂ :=
-  fun a j => ∑ t, (A i t:ℂ)*D t a j
+def directionChange (A : MatR) («D» : I₀ → Matrix κ ν ℂ) (i : I₀) : Matrix κ ν ℂ :=
+  fun a j => ∑ t, (A i t:ℂ)*«D» t a j
 
-theorem symbolColumns_directionChange (A : MatR) (D : I₀ → Matrix κ ν ℂ) (B : ν → ℂ) :
-    symbolColumns (directionChange A D) B = symbolColumns D B*(realMatrixC A).transpose := by
+theorem symbolColumns_directionChange (A : MatR) («D» : I₀ → Matrix κ ν ℂ) (B : ν → ℂ) :
+    symbolColumns (directionChange A «D») B = symbolColumns «D» B*(realMatrixC A).transpose := by
   ext a i
-  change (∑ j,(∑ t,(A i t:ℂ)*D t a j)*B j) = ∑ t,(∑ j,D t a j*B j)*(A i t:ℂ)
+  change (∑ j,(∑ t,(A i t:ℂ)*«D» t a j)*B j) = ∑ t,(∑ j,«D» t a j*B j)*(A i t:ℂ)
   simp only [Finset.sum_mul]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -175,25 +181,25 @@ theorem symbolColumns_directionChange (A : MatR) (D : I₀ → Matrix κ ν ℂ)
   intro j _
   ring
 
-theorem projected_directionChange (A : MatR) (D : I₀ → Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ) :
-    (L*symbolColumns (directionChange A D) B).transpose =
-      realMatrixC A*(L*symbolColumns D B).transpose := by
+theorem projected_directionChange (A : MatR) («D» : I₀ → Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ) :
+    (L*symbolColumns (directionChange A «D») B).transpose =
+      realMatrixC A*(L*symbolColumns «D» B).transpose := by
   rw [symbolColumns_directionChange,← Matrix.mul_assoc,Matrix.transpose_mul,Matrix.transpose_transpose]
 
 /-- The source index of the derivative is a dual index. The direction
 and derivative transformations therefore give the two sides of the
 same physical interpolation in the elected real coordinates. -/
 theorem whitened_projected_interpolation (H : MatC) (hs : H.transpose=H) (hp : (phaseImaginaryWeight H).PosDef)
-    (D T : I₀ → Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ)
-    (h : H*(L*symbolColumns D B).transpose = -(L*symbolColumns T B).transpose) :
-    whitenedHessian H*(L*symbolColumns (directionChange (nativeRoot H) D) B).transpose =
+    («D» T : I₀ → Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) (B : ν → ℂ)
+    (h : H*(L*symbolColumns «D» B).transpose = -(L*symbolColumns T B).transpose) :
+    whitenedHessian H*(L*symbolColumns (directionChange (nativeRoot H) «D») B).transpose =
       -(L*symbolColumns (directionChange (nativeBack H).transpose T) B).transpose := by
   rw [projected_directionChange,projected_directionChange,realMatrixC_transpose]
   simpa only [Matrix.mul_neg] using whitenedHessian_interpolation H hs hp _ _ h
 
-theorem directionChange_real (A : MatR) (D : I₀ → Matrix κ ν ℂ)
-    (realD : ∀ i a j, conj (D i a j)=D i a j) (i : I₀) (a : κ) (j : ν) :
-    conj (directionChange A D i a j)=directionChange A D i a j := by
+theorem directionChange_real (A : MatR) («D» : I₀ → Matrix κ ν ℂ)
+    (realD : ∀ i a j, conj («D» i a j)=«D» i a j) (i : I₀) (a : κ) (j : ν) :
+    conj (directionChange A «D» i a j)=directionChange A «D» i a j := by
   simp [directionChange,map_sum,map_mul,realD]
 
 end Readings
@@ -296,8 +302,10 @@ theorem sourceCoordinates_jet (W : X₀ ≃L[ℝ] X₀) (q : X₀ → Matrix κ 
   have h := W.symm.iteratedFDerivWithin_comp_right f (by simp : UniqueDiffOn ℝ (Set.univ : Set X₀))
     (by simp : W.symm (W z) ∈ (Set.univ : Set X₀)) (i := k)
   change iteratedFDeriv ℝ k (f ∘ W.symm) (W z) v = _
-  simpa only [preimage_univ,iteratedFDerivWithin_univ,ContinuousMultilinearMap.compContinuousLinearMap_apply,
-    W.symm_apply_apply] using congrArg (fun A => A v) h
+  have ev := congrArg (fun A => A v) h
+  simp only [preimage_univ, iteratedFDerivWithin_univ,
+    ContinuousMultilinearMap.compContinuousLinearMap_apply, W.symm_apply_apply] at ev
+  exact ev
 
 theorem sourceCoordinates_taylor (W : X₀ ≃L[ℝ] X₀) (q : X₀ → Matrix κ ν ℂ)
     (z y : X₀) (k : ℕ) (a : κ) (j : ν) :
@@ -419,13 +427,14 @@ theorem actual_whitened_transport_factor (S : ℕ) (H : MatC) (hs : H.transpose=
     exact reserve u (by simpa using hu) v (by simpa using hv)
   have solve := actual_stress_transport_coefficients S 1 zero_lt_one H' (W z) car' conn' dir' L B rL
     (fun i a j => by
-      change conj (spatialEntries car' (W z) i a j)=_
+      change conj (spatialEntries car' (W z) i a j) = spatialEntries car' (W z) i a j
       rw [spatial]
-      exact directionChange_real _ _ rT _ _ _)
+      exact directionChange_real (nativeBack H).transpose _ rT i a j)
     (fun i a j => by
       have eq := congrArg (fun d : I₀ → Matrix κ ν ℂ => d i a j) directions
+      change conj (dir' i (W z) a j) = dir' i (W z) a j
       rw [eq]
-      exact directionChange_real _ _ rA _ _ _)
+      exact directionChange_real (nativeRoot H) _ rA i a j)
     (fun a j => by rw [carrier]; exact rC a j)
     (whitenedHessian_symm H hs) (whitenedHessian_imaginary H hs hp) phase
     (by rwa [carrier]) (by rwa [carrier]) (by rwa [Ueq]) (by rw [Ueq]; exact paid)
@@ -482,8 +491,9 @@ private theorem native_real_symbol (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (ξ 
       mixedStressCovector j ξ b q := by
   have eq := congrArg (fun β : Cov => ξ (contractionKernelCovectorOperator j.toLinearMap β q))
     (primaryDerivative_coordinates b)
-  simpa only [mixedStressCovector_apply,map_sum,map_smul,Finset.sum_apply,ContinuousLinearMap.smul_apply,
-    smul_eq_mul,mul_comm] using eq.symm
+  simp only [mixedStressCovector_apply, map_sum, map_smul, _root_.sum_apply,
+    ContinuousLinearMap.smul_apply, smul_eq_mul, mul_comm] at eq ⊢
+  exact eq.symm
 
 theorem native_complex_symbol (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (ξ : Cov) (b : Fin 2 → Cov) (q : S) :
     (∑ l, (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X₀ (e₀ l)) q : ℂ)*nativeRightColumn b l) =
@@ -535,9 +545,9 @@ private theorem nativeLeft_complex {N : Type*} [NormedAddCommGroup N] [NormedSpa
     (∑ a,(actualLeftCoordinates C frame q hq l a:ℂ)*
       ((f (frame a:S):ℂ)+(g (frame a:S):ℂ)*Complex.I)) =
       (f (q l):ℂ)+(g (q l):ℂ)*Complex.I := by
-  let λ₀ := actualLeftCoordinates C frame q hq
+  let «λ₀» := actualLeftCoordinates C frame q hq
   have m (k : StrongDual ℝ S) :
-      ∑ a,(λ₀ l a:ℂ)*(k (frame a:S):ℂ)=(k (q l):ℂ) := by
+      ∑ a,(«λ₀» l a:ℂ)*(k (frame a:S):ℂ)=(k (q l):ℂ) := by
     exact_mod_cast actualLeftCoordinates_read C frame q hq k l
   simp only [mul_add,← mul_assoc,Finset.sum_add_distrib,← Finset.sum_mul]
   rw [m,m]
@@ -561,14 +571,14 @@ theorem native_physical_symbol_tables {N : Type*} [NormedAddCommGroup N] [InnerP
     (kern : ∀ a,(fun y => C y (rows y a)) =ᶠ[𝓝 z] fun _ => 0)
     (ξ : Cov) (r : Fin 2 → Cov) (q : Fin 2 → S)
     (null : ∀ i,mixedStressPencil j (C z) ξ (r i)=0) (left : ∀ i,q i ∈ (C z).ker) :
-    let L := fun i a => (actualLeftCoordinates (C z) frame q left i a:ℂ)
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (C z) frame q left i a:ℂ)
     let B := nativeRightColumn r
     let T := spatialEntries (physicalKernelSymbol j rows ξ) z
-    let D := fun i => physicalKernelSymbol j rows (InnerProductSpace.toDual ℝ X₀ (e₀ i)) z
-    let pair := nativePhysicalPair j metric e₀.toBasis (C z) (fderiv ℝ C z) ξ r q
-    (L*symbolColumns D B).transpose=pair.1 ∧ -(L*symbolColumns T B).transpose=pair.2 ∧
+    let «D» := fun i => physicalKernelSymbol j rows (InnerProductSpace.toDual ℝ X₀ (e₀ i)) z
+    let pair := nativePhysicalPair j metric (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (C z) (fderiv ℝ C z) ξ r q
+    (L*symbolColumns «D» B).transpose=pair.1 ∧ -(L*symbolColumns T B).transpose=pair.2 ∧
       physicalKernelSymbol j rows ξ z *ᵥ B=0 := by
-  intro L B T D pair
+  intro L B T «D» pair
   let h := fun k => mixedStressCovector j ξ (r k)
   have kills (k : Fin 2) : ∀ t∈(C z).ker,h k t=0 :=
     (mem_mixedStressPencil_ker_iff _ _ _ _).mp (null k)
@@ -579,16 +589,18 @@ theorem native_physical_symbol_tables {N : Type*} [NormedAddCommGroup N] [InnerP
     simpa only [base] using metricRowCoefficient_kernel_section_reading C (fun y => rows y a) dc
       (regular a) (kern a) metric positive onto (h k) (kills k) (e₀ i)
   constructor
-  · ext i l
+  · apply Matrix.ext
+    intro i l
     let f := fun k => mixedStressCovector j (InnerProductSpace.toDual ℝ X₀ (e₀ i)) (r k)
     change (∑ a,L l a*(physicalKernelSymbol j rows _ z *ᵥ nativeRightColumn r) a) = openedRightTable _ i l
     simp_rw [native_symbol_mul_right,base]
     rw [nativeLeft_complex (C z) frame q left (f 0) (f 1) l,openedRead]
     exact congrArg₂ (fun v w : ℝ => (v:ℂ)+(w:ℂ)*Complex.I)
-      (EuclideanSpace.basisFun_inner (contractionKernelCovectorOperator j.toLinearMap (r 0) (q l)) i)
-      (EuclideanSpace.basisFun_inner (contractionKernelCovectorOperator j.toLinearMap (r 1) (q l)) i)
+      (EuclideanSpace.basisFun_inner (𝕜 := ℝ) («ι» := Fin n) (contractionKernelCovectorOperator j.toLinearMap (r 0) (q l)) i)
+      (EuclideanSpace.basisFun_inner (𝕜 := ℝ) («ι» := Fin n) (contractionKernelCovectorOperator j.toLinearMap (r 1) (q l)) i)
   constructor
-  · ext i l
+  · apply Matrix.ext
+    intro i l
     change -(∑ a,L l a*(spatialEntries (physicalKernelSymbol j rows ξ) z i *ᵥ nativeRightColumn r) a) =
       openedRightTable _ i l
     rw [← Finset.sum_neg_distrib]
@@ -602,7 +614,7 @@ theorem native_physical_symbol_tables {N : Type*} [NormedAddCommGroup N] [InnerP
       change -(L l a*((h 0 _:ℂ)+(h 1 _:ℂ)*Complex.I)) = _
       change -(L l a*_) = L l a*((coef 0 _:ℂ)+(coef 1 _:ℂ)*Complex.I)
       simp only [Complex.ofReal_neg] at eq0 eq1
-      rw [← eq0,← eq1]
+      refine Eq.trans ?_ (congrArg₂ (fun p q : ℂ => L l a * (p + q * Complex.I)) eq0 eq1)
       ring
     simp_rw [slot]
     rw [nativeLeft_complex (C z) frame q left (f 0) (f 1) l,openedRead]
@@ -685,9 +697,9 @@ section MarkedTransport
 
 open CriticalEmbedding.Phase1
 
-variable {k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace X₀ M] [IsManifold 𝓘(ℝ,X₀) ∞ M]
+variable {k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,(E n)) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M X₀} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} («D» : NormalMeanChart S k F e σ)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 local notation "V₀" => E (criticalDim n)
@@ -695,22 +707,22 @@ local notation "V₀" => E (criticalDim n)
 /-- Continue the chosen central kernel basis by the original right
 inverse. All sections stay in the true moving kernel, and recover the
 elected basis at the center. No extension of a different frame is used. -/
-def materialKernelRows (z : X₀) (frame : Module.Basis κ ℝ (D.row z).ker) (x : X₀) (a : κ) : S :=
-  D.kernelPart x (frame a:S)
+def materialKernelRows (z : X₀) (frame : Module.Basis κ ℝ («D».row z).ker) (x : X₀) (a : κ) : S :=
+  «D».kernelPart x (frame a:S)
 
-theorem materialKernelRows_spec (z : X₀) (hz : z∈D.domain) (frame : Module.Basis κ ℝ (D.row z).ker) :
-    (∀ a,materialKernelRows D z frame z a=(frame a:S)) ∧
-    (∀ a,ContDiffOn ℝ ∞ (fun x => materialKernelRows D z frame x a) D.domain) ∧
-    (∀ a,(fun y => D.row y (materialKernelRows D z frame y a))=ᶠ[𝓝 z] fun _ => 0) := by
-  have inverse : ContDiffOn ℝ ∞ (fun y => metricRowRightInverse (D.metric y) (D.row y)) D.domain :=
-    (contMDiffOn_metricRowRightInverse D.metric D.row D.metricSmooth.contMDiffOn D.rowSmooth.contMDiffOn
-      D.positive D.onto).contDiffOn
+theorem materialKernelRows_spec (z : X₀) (hz : z∈«D».domain) (frame : Module.Basis κ ℝ («D».row z).ker) :
+    (∀ a,materialKernelRows «D» z frame z a=(frame a:S)) ∧
+    (∀ a,ContDiffOn ℝ ∞ (fun x => materialKernelRows «D» z frame x a) «D».domain) ∧
+    (∀ a,(fun y => «D».row y (materialKernelRows «D» z frame y a))=ᶠ[𝓝 z] fun _ => 0) := by
+  have inverse : ContDiffOn ℝ ∞ (fun y => metricRowRightInverse («D».metric y) («D».row y)) «D».domain :=
+    (contMDiffOn_metricRowRightInverse «D».metric «D».row «D».metricSmooth.contMDiffOn «D».rowSmooth.contMDiffOn
+      «D».positive «D».onto).contDiffOn
   refine ⟨fun a => ?_,fun a => ?_,fun a => ?_⟩
-  · have eq : D.row z (frame a:S)=0 := (frame a).property
+  · have eq : «D».row z (frame a:S)=0 := (frame a).property
     simp [materialKernelRows,NormalMeanChart.kernelPart,eq]
-  · exact contDiffOn_const.sub (inverse.clm_apply (D.rowSmooth.clm_apply contDiffOn_const))
-  · filter_upwards [D.openDomain.mem_nhds hz] with y hy
-    exact D.kernelPart_mem hy _
+  · exact contDiffOn_const.sub (inverse.clm_apply («D».rowSmooth.clm_apply contDiffOn_const))
+  · filter_upwards [«D».openDomain.mem_nhds hz] with y hy
+    exact «D».kernelPart_mem hy _
 
 /-- A selected ordinary P04 Gaussian sample acts on the original normal
 chart with its own right pair, left stresses, source covector and H.
@@ -718,34 +730,34 @@ The actual finite coefficient family needs the exact cokernel dimension
 of the measured zeroth matrix and the nonresonance of its paid angular
 sample. Its interpolation, Gaussian normalization and all positive-order
 coefficient equations are built here. -/
-theorem marked_whitened_transport (order : ℕ) (z : X₀) (hz : z∈D.domain) (ξ : StrongDual ℝ X₀)
+theorem marked_whitened_transport (order : ℕ) (z : X₀) (hz : z∈«D».domain) (ξ : StrongDual ℝ X₀)
     (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : MatC)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H)
-    (frame : Module.Basis κ ℝ (D.row z).ker) :
-    let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
-    let rows := materialKernelRows D z frame
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H)
+    (frame : Module.Basis κ ℝ («D».row z).ker) :
+    let pair := nativePhysicalPair «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
+    let rows := materialKernelRows «D» z frame
     let B := nativeRightColumn b
-    let L := fun i a => (actualLeftCoordinates (D.row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
-    let car := physicalKernelSymbol D.stress rows ξ
-    let con := physicalConnectionMatrix D.stress (F ∘ (e.symm : X₀ → M)) rows
-    let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
+    let car := physicalKernelSymbol «D».stress rows ξ
+    let con := physicalConnectionMatrix «D».stress (F ∘ (e.symm : X₀ → M)) rows
+    let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
     let Hsym := sample.2.2.1
     let Hpos := sample.2.2.2.2.1
     let W := physicalCoframe H Hsym Hpos
     let U := realMatrixC (nativeRoot H)*pair.1
     let mat := Complex.I • car z
     mat.mulVecLin.range=L.mulVecLin.ker →
-    Irrational (nativePhysicalRatio D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H) →
+    Irrational (nativePhysicalRatio «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H) →
     let P := stressOperators 1 (whitenedHessian H) (W z) (sourceCoordinates W car) (sourceCoordinates W con)
       (directionCoordinates W (nativeRoot H) dir)
     let vs := transportCoefficients P mat L B 1 U order
     vs.length=order+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish P vs ∧
       polyApply (constMatrix L) (coefficientRow P 1 vs)=0 := by
   intro pair rows B L car con dir Hsym Hpos W U mat range irr P vs
-  have ⟨base,sm,within⟩ := materialKernelRows_spec D z hz frame
-  have reg a := (sm a).contDiffAt (D.openDomain.mem_nhds hz) |>.differentiableAt (by simp)
-  have tables := native_physical_symbol_tables D.stress (D.metric z) (D.positive z hz) D.row z
-    (D.onto z hz) ((D.rowSmooth.contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp))
+  have ⟨base,sm,within⟩ := materialKernelRows_spec «D» z hz frame
+  have reg a := (sm a).contDiffAt («D».openDomain.mem_nhds hz) |>.differentiableAt (by simp)
+  have tables := native_physical_symbol_tables «D».stress («D».metric z) («D».positive z hz) «D».row z
+    («D».onto z hz) ((«D».rowSmooth.contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp))
     frame rows base reg within ξ b l sample.1 (fun i => (sample.2.1 i).1)
   have du : (L*symbolColumns (fun i => dir i z) B).transpose=pair.1 := tables.1
   have dt : -(L*symbolColumns (spatialEntries car z) B).transpose=pair.2 := tables.2.1
@@ -757,10 +769,10 @@ theorem marked_whitened_transport (order : ℕ) (z : X₀) (hz : z∈D.domain) (
       Hsym hF Hpos.posSemidef]
     exact hG
   have spatial (i : I₀) (a : κ) (v : I₀) : conj (spatialEntries car z i a v)=spatialEntries car z i a v :=
-    physicalKernelSymbol_fderiv_real D.stress rows ξ z _ a v
-      ((mixedStressCovector D.stress ξ (InnerProductSpace.toDual ℝ X₀ (e₀ v))).differentiableAt.comp z (reg a))
+    physicalKernelSymbol_fderiv_real «D».stress rows ξ z _ a v
+      ((mixedStressCovector «D».stress ξ (InnerProductSpace.toDual ℝ X₀ (e₀ v))).differentiableAt.comp z (reg a))
   have solve := actual_whitened_transport_factor order H Hsym Hpos z car con dir L B
-    (fun a v => ((Complex.ofRealCLM.comp (mixedStressCovector D.stress ξ
+    (fun a v => ((Complex.ofRealCLM.comp (mixedStressCovector «D».stress ξ
       (InnerProductSpace.toDual ℝ X₀ (e₀ v)))).differentiableAt.comp z (reg a)))
     (fun _ _ => Complex.conj_ofReal _) (fun _ _ => Complex.conj_ofReal _) spatial
     (fun _ _ _ => Complex.conj_ofReal _)
@@ -791,7 +803,12 @@ theorem whitened_seed_retained {α : Type*} [Fintype α] (P : ℕ → PolyCol �
     ∃ rest : List PolyCol, transportCoefficients P M L (nativeRightColumn b) 1 U S R =
       rest ++ [fun i => C (nativeRightColumn b i)] := by
   induction S with
-  | zero => exact ⟨[],by simp [transportCoefficients,rankOne]⟩
+  | zero =>
+    have h : rankOne (nativeRightColumn b) (1 : MvPolynomial I₀ ℂ) =
+        (fun i => C (nativeRightColumn b i)) := by
+      funext i
+      exact mul_one _
+    exact ⟨[], congrArg (fun w : PolyCol => [w]) h⟩
   | succ S ih =>
     obtain ⟨rest,eq⟩ := ih
     exact ⟨transportStep P M L (nativeRightColumn b) 1 U (transportCoefficients P M L (nativeRightColumn b) 1 U S R) R::rest,
@@ -816,18 +833,21 @@ theorem real_coframe_covector_stress (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (G
         ∑ t,(directionChange (nativeRoot H) dir t *ᵥ
           (fun i => fderiv ℝ (fun y => f y i) (W x) (e₀ t))) a := by
   intro W dir
-  have dif (i : I₀) := (regular i).hasFDerivAt.comp x W.toContinuousLinearMap.hasFDerivAt
+  have dif (i : I₀) : HasFDerivAt (fun y => f (W y) i)
+      ((fderiv ℝ (fun y => f y i) (W x)).comp W.toContinuousLinearMap) x :=
+    (regular i).hasFDerivAt.comp x W.toContinuousLinearMap.hasFDerivAt
   have allRows (i l : I₀) : fderiv ℝ (fun y => f (W y) i) x (e₀ l) =
       ∑ t,(nativeRoot H t l:ℂ)*fderiv ℝ (fun y => f y i) (W x) (e₀ t) := by
     rw [(dif i).fderiv,ContinuousLinearMap.comp_apply]
     let A := fderiv ℝ (fun y => f y i) (W x)
     change A (W (e₀ l))=_
     calc
-      _ = A (∑ t,W (e₀ l) t • e₀ t) := congrArg A (e₀.sum_repr (W (e₀ l))).symm
-      _ = _ := by simp only [map_sum,map_smul,Complex.real_smul,native_forward_basis]
-  rw [complexCovectorStress_matrix j G rows _ x (fun i => (dif i).differentiableAt) a,
+      _ = A (∑ t,W (e₀ l) t • e₀ t) := congrArg A ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr (W (e₀ l))).symm
+      _ = _ := by simp only [map_sum, map_smul, Complex.real_smul, A, W, native_forward_basis]
+  rw [complexCovectorStress_matrix j G rows (fun y => f (W y)) x (fun i => (dif i).differentiableAt) a,
     physical_direction_contraction]
   simp_rw [allRows]
+  rfl
 
 /-- Both the phase and all spatial derivatives belong to the actual
 finite primary. The polynomial rows are evaluated at the new real
@@ -852,9 +872,21 @@ theorem finite_whitened_covector_stress (j : S ≃ₗ[ℝ] SymmetricSquare X₀)
   intro W H' ξ' Y phase dir
   rw [real_coframe_covector_stress j G rows H hs hp _ x a (fun i =>
     (finitePrimaryCovector_smooth_component 1 H' ξ' (W z) d vs i).differentiable (by simp) (W x))]
-  simp only [finitePrimaryCovector_apply,finitePrimaryCovector_fderiv_basis 1 H' ξ' (W z) d vs
-    zero_lt_one hd (whitenedHessian_symm H hs),show primaryCarrier H' ξ' (W z) d (W x)=phase from
-      primaryCarrier_whitened H hs hp ξ z x d]
+  have ph : primaryCarrier H' ξ' (W z) d (W x) = phase := primaryCarrier_whitened H hs hp ξ z x d
+  apply congrArg₂ (· + ·)
+  · apply congrArg (fun w : I₀ → ℂ => (physicalConnectionMatrix j G rows x *ᵥ w) a)
+    funext i
+    have eq := finitePrimaryCovector_apply 1 H' ξ' (W z) d vs (W x) i
+    rw [ph] at eq
+    exact eq
+  · apply Finset.sum_congr rfl
+    intro t _
+    apply congrArg (fun w : I₀ → ℂ => (directionChange (nativeRoot H) dir t *ᵥ w) a)
+    funext i
+    have eq := finitePrimaryCovector_fderiv_basis 1 H' ξ' (W z) d vs zero_lt_one hd
+      (whitenedHessian_symm H hs) (W x) i t
+    rw [ph] at eq
+    exact eq
 
 end PhysicalWave
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
@@ -873,13 +905,18 @@ section RealAndComplex
 
 variable {α β γ : Type*} [Fintype α] [Fintype β]
 
+omit [Fintype β] in
 /-- Taking real and imaginary parts of the application of a scalar-
 extended real matrix reads its two original real systems. -/
 theorem ofRealMatrix_parts (A : Matrix β α ℝ) (v : α → ℂ) :
     (fun i => ((A.map Complex.ofRealHom *ᵥ v) i).re) = A *ᵥ (fun i => (v i).re) ∧
     (fun i => ((A.map Complex.ofRealHom *ᵥ v) i).im) = A *ᵥ (fun i => (v i).im) := by
+  have sum_re (f : α → ℂ) : (∑ j, f j).re = ∑ j, (f j).re :=
+    map_sum Complex.reCLM f Finset.univ
+  have sum_im (f : α → ℂ) : (∑ j, f j).im = ∑ j, (f j).im :=
+    map_sum Complex.imCLM f Finset.univ
   constructor <;> funext i <;>
-    simp [Matrix.mulVec,dotProduct,Complex.sum_re,Complex.sum_im,Complex.mul_re,Complex.mul_im]
+    simp [Matrix.mulVec,dotProduct,sum_re,sum_im,Complex.mul_re,Complex.mul_im]
 
 /-- Full complex row range of a real matrix implies full real row
 range. Only the real part of a lift of the real right-hand side is used. -/
@@ -903,7 +940,8 @@ theorem imaginary_matrix_image_of_real_exact (A : Matrix β α ℝ) (L : Matrix 
   let Lc := L.map Complex.ofRealHom
   have kill (v : α → ℝ) : L *ᵥ (A *ᵥ v)=0 := by
     have mem : A *ᵥ v ∈ A.mulVecLin.range := ⟨v,rfl⟩
-    exact exactReal ▸ mem
+    rw [exactReal] at mem
+    exact mem
   have exactC : Ac.mulVecLin.range=Lc.mulVecLin.ker := by
     ext v
     constructor
@@ -951,8 +989,8 @@ theorem imaginary_matrix_image_of_real_exact (A : Matrix β α ℝ) (L : Matrix 
 /-- Positive Gram on a projected pair forces the original two real left
 rows to have full rank. Both the real whitening and the position table
 factor through the displayed two rows. -/
-theorem ordinary_left_onto_of_projected_gram {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (L : Matrix (Fin 2) β ℝ) (A : Matrix β ι ℂ) (W : Matrix ι ι ℂ)
+theorem ordinary_left_onto_of_projected_gram {«ι» : Type*} [Fintype «ι»] [DecidableEq «ι»]
+    (L : Matrix (Fin 2) β ℝ) (A : Matrix β «ι» ℂ) (W : Matrix «ι» «ι» ℂ)
     (positive : (twoColumnGram (W*((L.map Complex.ofRealHom)*A).transpose)).PosDef) :
     Function.Surjective L.mulVec := by
   let Lc := L.map Complex.ofRealHom
@@ -1005,7 +1043,7 @@ theorem nativeRealCarrier_rank (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (C : S �
     (frame : Module.Basis κ ℝ C.ker) (corank : Module.finrank ℝ (mixedStressPencil j C ξ).ker=2) :
     (nativeRealCarrier j C ξ frame).rank+2=n := by
   let P := mixedStressPencil j C ξ
-  let d := nativeDualEvaluation e₀.toBasis
+  let d := nativeDualEvaluation (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   let t := nativeDualEvaluation frame
   let A := nativeRealCarrier j C ξ frame
   have measure (b : StrongDual ℝ X₀) : A *ᵥ d b = t (P b) :=
@@ -1015,7 +1053,9 @@ theorem nativeRealCarrier_rank (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (C : S �
     constructor
     · rintro ⟨w,rfl⟩
       refine ⟨P (d.symm w),⟨d.symm w,rfl⟩,?_⟩
-      simpa only [d.apply_symm_apply] using (measure (d.symm w)).symm
+      have measured := (measure (d.symm w)).symm
+      rw [d.apply_symm_apply] at measured
+      exact measured
     · rintro ⟨_,⟨b,rfl⟩,rfl⟩
       exact ⟨d b,measure b⟩
   have rank : A.rank=Module.finrank ℝ P.range := by
@@ -1035,7 +1075,7 @@ theorem nativeRealCarrier_left (j : S ≃ₗ[ℝ] SymmetricSquare X₀) (C : S �
     (hq : ∀ i,q i∈C.ker) (ann : ∀ i b,mixedStressCovector j ξ b (q i)=0) :
     (nativeRealCarrier j C ξ frame).mulVecLin.range ≤ (Matrix.mulVecLin (actualLeftCoordinates C frame q hq)).ker := by
   rintro _ ⟨w,rfl⟩
-  let d := nativeDualEvaluation e₀.toBasis
+  let d := nativeDualEvaluation (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   let b := d.symm w
   have dr : d b=w := d.apply_symm_apply w
   have row a : (nativeRealCarrier j C ξ frame *ᵥ w) a=mixedStressCovector j ξ b (frame a:S) := by
@@ -1053,7 +1093,7 @@ section OrdinaryCokernel
 
 variable {n k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} («D» : NormalMeanChart S k F e σ)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "I₀" => Fin n
 local notation "X₀" => E n
@@ -1064,34 +1104,34 @@ of the two selected stresses written in the real central kernel basis.
 Positive Gram gives full left rank without passing in an independent
 left basis. The rank of the real carrier uses only the corank of the
 original geometric pencil. -/
-theorem marked_ordinary_cokernel (z : X₀) (hz : z∈D.domain) (ξ : StrongDual ℝ X₀)
+theorem marked_ordinary_cokernel (z : X₀) (hz : z∈«D».domain) (ξ : StrongDual ℝ X₀)
     (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : Matrix I₀ I₀ ℂ)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H)
-    (frame : Module.Basis κ ℝ (D.row z).ker) (dim : Module.finrank ℝ (D.row z).ker=n)
-    (ordinary : Module.finrank ℝ (mixedStressPencil D.stress (D.row z) ξ).ker=2) :
-    let rows := materialKernelRows D z frame
-    let car := physicalKernelSymbol D.stress rows ξ
-    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H)
+    (frame : Module.Basis κ ℝ («D».row z).ker) (dim : Module.finrank ℝ («D».row z).ker=n)
+    (ordinary : Module.finrank ℝ (mixedStressPencil «D».stress («D».row z) ξ).ker=2) :
+    let rows := materialKernelRows «D» z frame
+    let car := physicalKernelSymbol «D».stress rows ξ
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
     (Complex.I • car z).mulVecLin.range=L.mulVecLin.ker := by
   intro rows car L
   let left := fun i => (sample.2.1 i).1
-  let Lr : Matrix (Fin 2) κ ℝ := actualLeftCoordinates (D.row z) frame l left
-  let A := nativeRealCarrier D.stress (D.row z) ξ frame
-  have ⟨base,sm,within⟩ := materialKernelRows_spec D z hz frame
+  let Lr : Matrix (Fin 2) κ ℝ := actualLeftCoordinates («D».row z) frame l left
+  let A := nativeRealCarrier «D».stress («D».row z) ξ frame
+  have ⟨base,sm,within⟩ := materialKernelRows_spec «D» z hz frame
   have ac : A.map Complex.ofRealHom=car z := by
     ext a i
-    change (mixedStressCovector D.stress ξ _ (frame a:S):ℂ)=
-      (mixedStressCovector D.stress ξ _ (materialKernelRows D z frame z a):ℂ)
+    change (mixedStressCovector «D».stress ξ _ (frame a:S):ℂ)=
+      (mixedStressCovector «D».stress ξ _ (materialKernelRows «D» z frame z a):ℂ)
     rw [base]
   have sub : A.mulVecLin.range≤Lr.mulVecLin.ker :=
-    nativeRealCarrier_left D.stress (D.row z) ξ frame l left fun i => (sample.2.1 i).2
+    nativeRealCarrier_left «D».stress («D».row z) ξ frame l left fun i => (sample.2.1 i).2
   let B := nativeRightColumn b
-  let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i)) z
-  let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
+  let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i)) z
+  let pair := nativePhysicalPair «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
   have du : ((Lr.map Complex.ofRealHom)*symbolColumns dir B).transpose=pair.1 :=
-    (native_physical_symbol_tables D.stress (D.metric z) (D.positive z hz) D.row z (D.onto z hz)
-      ((D.rowSmooth.contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)) frame rows base
-      (fun a => ((sm a).contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp))
+    (native_physical_symbol_tables «D».stress («D».metric z) («D».positive z hz) «D».row z («D».onto z hz)
+      ((«D».rowSmooth.contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp)) frame rows base
+      (fun a => ((sm a).contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp))
       within ξ b l sample.1 left).1
   have hs : H.transpose=H := sample.2.2.1
   have hp : (phaseImaginaryWeight H).PosDef := sample.2.2.2.2.1
@@ -1103,7 +1143,7 @@ theorem marked_ordinary_cokernel (z : X₀) (hz : z∈D.domain) (ξ : StrongDual
   have leftDim : Module.finrank ℝ Lr.mulVecLin.range=2 := by
     rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_pi,Fintype.card_fin]
   have card : Fintype.card κ=n := (Module.finrank_eq_card_basis frame).symm.trans dim
-  have rankA : Module.finrank ℝ A.mulVecLin.range+2=n := nativeRealCarrier_rank D.stress (D.row z) ξ frame ordinary
+  have rankA : Module.finrank ℝ A.mulVecLin.range+2=n := nativeRealCarrier_rank «D».stress («D».row z) ξ frame ordinary
   have rankL := Lr.mulVecLin.finrank_range_add_finrank_ker
   rw [leftDim,Module.finrank_pi,card] at rankL
   have exactReal := Submodule.eq_of_le_of_finrank_eq sub (by omega)
@@ -1113,39 +1153,39 @@ theorem marked_ordinary_cokernel (z : X₀) (hz : z∈D.domain) (ξ : StrongDual
 
 /-- The usual dimension balance follows directly from the onto normal
 row and the dimension of its material stress space. -/
-theorem normalChart_cokernel_dimension (z : X₀) (hz : z∈D.domain)
+theorem normalChart_cokernel_dimension (z : X₀) (hz : z∈«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n) :
-    Module.finrank ℝ (D.row z).ker=n := by
-  have rk := (D.row z).toLinearMap.finrank_range_add_finrank_ker
-  change Module.finrank ℝ (D.row z).range+Module.finrank ℝ (D.row z).ker=Module.finrank ℝ S at rk
-  rw [show (D.row z).range=⊤ from LinearMap.range_eq_top.mpr (D.onto z hz),finrank_top] at rk
+    Module.finrank ℝ («D».row z).ker=n := by
+  have rk := («D».row z).toLinearMap.finrank_range_add_finrank_ker
+  change Module.finrank ℝ («D».row z).range+Module.finrank ℝ («D».row z).ker=Module.finrank ℝ S at rk
+  rw [show («D».row z).range=⊤ from LinearMap.range_eq_top.mpr («D».onto z hz),finrank_top] at rk
   omega
 
 /-- An ordinary native source pays the complete complementary solve
 on every finite order of the physical transport. The matrix section
 appearing inside the list is the existing section of its true range. -/
-theorem ordinary_marked_whitened_transport (order : ℕ) (z : X₀) (hz : z∈D.domain) (ξ : StrongDual ℝ X₀)
+theorem ordinary_marked_whitened_transport (order : ℕ) (z : X₀) (hz : z∈«D».domain) (ξ : StrongDual ℝ X₀)
     (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : Matrix I₀ I₀ ℂ)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H)
-    (frame : Module.Basis κ ℝ (D.row z).ker) (dim : Module.finrank ℝ (D.row z).ker=n)
-    (ordinary : Module.finrank ℝ (mixedStressPencil D.stress (D.row z) ξ).ker=2)
-    (irr : Irrational (nativePhysicalRatio D.stress (D.metric z) e₀.toBasis
-      (D.row z) (fderiv ℝ D.row z) ξ b l H)) :
-    let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
-    let rows := materialKernelRows D z frame
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H)
+    (frame : Module.Basis κ ℝ («D».row z).ker) (dim : Module.finrank ℝ («D».row z).ker=n)
+    (ordinary : Module.finrank ℝ (mixedStressPencil «D».stress («D».row z) ξ).ker=2)
+    (irr : Irrational (nativePhysicalRatio «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      («D».row z) (fderiv ℝ «D».row z) ξ b l H)) :
+    let pair := nativePhysicalPair «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
+    let rows := materialKernelRows «D» z frame
     let B := nativeRightColumn b
-    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
-    let car := physicalKernelSymbol D.stress rows ξ
-    let con := physicalConnectionMatrix D.stress (F ∘ (e.symm : X₀ → M)) rows
-    let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
+    let car := physicalKernelSymbol «D».stress rows ξ
+    let con := physicalConnectionMatrix «D».stress (F ∘ (e.symm : X₀ → M)) rows
+    let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
     let W := physicalCoframe H sample.2.2.1 sample.2.2.2.2.1
     let P := stressOperators 1 (whitenedHessian H) (W z) (sourceCoordinates W car) (sourceCoordinates W con)
       (directionCoordinates W (nativeRoot H) dir)
     let vs := transportCoefficients P (Complex.I • car z) L B 1 (realMatrixC (nativeRoot H)*pair.1) order
     vs.length=order+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish P vs ∧
       polyApply (constMatrix L) (coefficientRow P 1 vs)=0 :=
-  marked_whitened_transport D order z hz ξ b l H sample frame
-    (marked_ordinary_cokernel D z hz ξ b l H sample frame dim ordinary) irr
+  marked_whitened_transport «D» order z hz ξ b l H sample frame
+    (marked_ordinary_cokernel «D» z hz ξ b l H sample frame dim ordinary) irr
 
 end OrdinaryCokernel
 
@@ -1167,10 +1207,12 @@ theorem native_linear_phase_slot (H : Matrix I₀ I₀ ℂ) (hs : H.transpose=H)
     let ξ' := ξ.comp W.symm.toContinuousLinearMap
     ∑ t,(nativeRoot H t l:ℂ)*(ξ' (e₀ t):ℂ) = (ξ (e₀ l):ℂ) := by
   intro W ξ'
-  have expand := congrArg ξ' (e₀.sum_repr (W (e₀ l)))
+  have coord (t : I₀) : (EuclideanSpace.basisFun (Fin n) ℝ).repr (W (e₀ l)) t =
+      nativeRoot H t l := native_forward_basis H hs hp l t
+  have expand := congrArg ξ' ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr (W (e₀ l)))
+  have last : ξ' (W (e₀ l)) = ξ (e₀ l) := congrArg ξ (W.symm_apply_apply _)
   have real : ∑ t,nativeRoot H t l*ξ' (e₀ t)=ξ (e₀ l) := by
-    simpa only [map_sum,map_smul,smul_eq_mul,EuclideanSpace.basisFun_repr,native_forward_basis,ξ',
-      ContinuousLinearMap.comp_apply,ContinuousLinearEquiv.coe_coe,W.symm_apply_apply] using expand
+    simpa only [map_sum,map_smul,smul_eq_mul,coord] using expand.trans last
   exact_mod_cast real
 
 private theorem coframe_density_slot (H : Matrix I₀ I₀ ℂ) (hs : H.transpose=H)
@@ -1213,7 +1255,7 @@ theorem finite_whitened_original_trace (j : S ≃ₗ[ℝ] SymmetricSquare X₀) 
   intro W H' ξ' Y car conn dir read
   let dC := (d:ℂ)
   let phase := primaryCarrier H ξ z d x
-  let D := fun i => dir i x
+  let «D» := fun i => dir i x
   let v := fun i => waveValue dC (fun f : PolyCol => eval (fun t => (Y t:ℂ)) (f i)) vs
   let u := fun t i => waveValue dC (fun f : PolyCol => eval (fun l => (Y l:ℂ)) (envelopeRow 1 H' t (f i))) vs
   let orig := fun l i => ∑ t,(nativeRoot H t l:ℂ)*u t i
@@ -1222,22 +1264,30 @@ theorem finite_whitened_original_trace (j : S ≃ₗ[ℝ] SymmetricSquare X₀) 
   have measured := observedStress_waveValue 1 d H' (W z) Y (sourceCoordinates W car) (sourceCoordinates W conn)
     (directionCoordinates W (nativeRoot H) dir) vs a
   simp only [observer,sourceCoordinates,directionCoordinates,W.symm_apply_apply] at measured
-  have inRows : (∑ t,(directionChange (nativeRoot H) D t *ᵥ
+  have inRows : (∑ t,(directionChange (nativeRoot H) «D» t *ᵥ
       (fun i => dC^2*phase*(Complex.I*(ξ' (e₀ t):ℂ)*v i+dC*u t i))) a) =
-      ∑ l,(D l *ᵥ (fun i => dC^2*phase*(Complex.I*(ξ (e₀ l):ℂ)*v i+dC*orig l i))) a := by
-    rw [physical_direction_contraction]
-    simp_rw [coframe_density_slot H hs hp ξ]
-  have outRows : (∑ l,(D l *ᵥ orig l) a) = ∑ t,(directionChange (nativeRoot H) D t *ᵥ u t) a :=
-    (physical_direction_contraction (nativeRoot H) D u a).symm
+      ∑ l,(«D» l *ᵥ (fun i => dC^2*phase*(Complex.I*(ξ (e₀ l):ℂ)*v i+dC*orig l i))) a := by
+    let g : I₀ → I₀ → ℂ := fun t i => dC^2*phase*(Complex.I*(ξ' (e₀ t):ℂ)*v i+dC*u t i)
+    calc
+      _ = ∑ l,(«D» l *ᵥ (fun i => ∑ t,(nativeRoot H t l:ℂ)*g t i)) a :=
+        physical_direction_contraction (nativeRoot H) «D» g a
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro l _
+        apply congrArg (fun w : I₀ → ℂ => («D» l *ᵥ w) a)
+        funext i
+        exact coframe_density_slot H hs hp ξ l dC phase (v i) (fun t => u t i)
+  have outRows : (∑ l,(«D» l *ᵥ orig l) a) = ∑ t,(directionChange (nativeRoot H) «D» t *ᵥ u t) a :=
+    (physical_direction_contraction (nativeRoot H) «D» u a).symm
   rw [finite_whitened_covector_stress j G rows H hs hp ξ z x d hd vs a]
   simp only [primaryWaveValue_add,primaryWaveValue_mul]
   change (conn x *ᵥ (fun i => dC^4*phase*v i)) a+
-      (∑ t,(directionChange (nativeRoot H) D t *ᵥ
+      (∑ t,(directionChange (nativeRoot H) «D» t *ᵥ
         (fun i => dC^2*phase*(Complex.I*(ξ' (e₀ t):ℂ)*v i+dC*u t i))) a)=_
   rw [inRows]
-  change (conn x *ᵥ _) a+(∑ l,(D l *ᵥ _) a)=_ at algebra
+  change (conn x *ᵥ _) a+(∑ l,(«D» l *ᵥ _) a)=_ at algebra
   rw [algebra]
-  change dC^2*phase*(Complex.I*(car x *ᵥ v) a+dC*(∑ l,(D l *ᵥ orig l) a)+dC^2*(conn x *ᵥ v) a)=_
+  change dC^2*phase*(Complex.I*(car x *ᵥ v) a+dC*(∑ l,(«D» l *ᵥ orig l) a)+dC^2*(conn x *ᵥ v) a)=_
   rw [outRows]
   exact congrArg (fun t => dC^2*phase*t) measured.symm
 
@@ -1280,7 +1330,7 @@ section OrdinaryPhysicalTrace
 
 variable {n k : ℕ} {M S : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} (D : NormalMeanChart S k F e σ)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} («D» : NormalMeanChart S k F e σ)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "I₀" => Fin n
 local notation "X₀" => E n
@@ -1291,22 +1341,22 @@ transport equations, and the final uncut original Levi-Civita stress
 are read from the same ordinary native sample. Irrationality of every
 point in the source is unnecessary: these are only the finite
 denominators of the actual spectral matrix already chosen there. -/
-theorem ordinary_whitened_physical_trace (order : ℕ) (z : X₀) (hz : z∈D.domain) (ξ : StrongDual ℝ X₀)
+theorem ordinary_whitened_physical_trace (order : ℕ) (z : X₀) (hz : z∈«D».domain) (ξ : StrongDual ℝ X₀)
     (b : Fin 2 → StrongDual ℝ X₀) (l : Fin 2 → S) (H : Matrix I₀ I₀ ℂ)
-    (sample : NativePhysicalSampleAt D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l H)
-    (frame : Module.Basis κ ℝ (D.row z).ker) (dim : Module.finrank ℝ (D.row z).ker=n)
-    (ordinary : Module.finrank ℝ (mixedStressPencil D.stress (D.row z) ξ).ker=2) :
-    let pair := nativePhysicalPair D.stress (D.metric z) e₀.toBasis (D.row z) (fderiv ℝ D.row z) ξ b l
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l H)
+    (frame : Module.Basis κ ℝ («D».row z).ker) (dim : Module.finrank ℝ («D».row z).ker=n)
+    (ordinary : Module.finrank ℝ (mixedStressPencil «D».stress («D».row z) ξ).ker=2) :
+    let pair := nativePhysicalPair «D».stress («D».metric z) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis («D».row z) (fderiv ℝ «D».row z) ξ b l
     let Z := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
     (∀ u≤3*order+n,∀ v≤3*order+n, ((u:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
       ((v:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z) ≠ 0) →
-    let rows := materialKernelRows D z frame
+    let rows := materialKernelRows «D» z frame
     let B := nativeRightColumn b
-    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
+    let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) frame l (fun i => (sample.2.1 i).1) i a:ℂ)
     let G := F ∘ (e.symm : X₀ → M)
-    let car := physicalKernelSymbol D.stress rows ξ
-    let con := physicalConnectionMatrix D.stress G rows
-    let dir := fun i => physicalKernelSymbol D.stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
+    let car := physicalKernelSymbol «D».stress rows ξ
+    let con := physicalConnectionMatrix «D».stress G rows
+    let dir := fun i => physicalKernelSymbol «D».stress rows (InnerProductSpace.toDual ℝ X₀ (e₀ i))
     let W := physicalCoframe H sample.2.2.1 sample.2.2.2.2.1
     let H' := whitenedHessian H
     let ξ' := ξ.comp W.symm.toContinuousLinearMap
@@ -1314,38 +1364,39 @@ theorem ordinary_whitened_physical_trace (order : ℕ) (z : X₀) (hz : z∈D.do
       (directionCoordinates W (nativeRoot H) dir)
     let vs := transportCoefficients P (Complex.I • car z) L B 1 (realMatrixC (nativeRoot H)*pair.1) order
     vs.length=order+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish P vs ∧
-      (∃ tail,vs=tail++[fun i => C (B i)]) ∧
+      (∃ tail : List (I₀ → MvPolynomial I₀ ℂ),
+        vs = tail ++ [(fun i => C (B i) : I₀ → MvPolynomial I₀ ℂ)]) ∧
       ∀ d β : ℝ, 0<d → 0<β → ∀ x : X₀,∀ a,
         let Y := primaryNormalized 1 (W z) d (W x)
         let q := fun f => observedStress 1 d H' (W z) Y (sourceCoordinates W car) (sourceCoordinates W con)
           (directionCoordinates W (nativeRoot H) dir) f a
         let tails := observedTail (d:ℂ) q (fun i f => eval (fun t => (Y t:ℂ)) (P i f a))
-        complexCovectorStress D.stress G
+        complexCovectorStress «D».stress G
           (fun y => finitePrimaryCovector 1 H' ξ' (W z) d vs (W y)) x (rows x a) =
           primaryCarrier H ξ z d x*((d:ℂ)^2*((d:ℂ)/(β:ℂ))^order)*
             ((β:ℂ)^order*(d:ℂ)*tailValue tails 1 vs) := by
   intro pair Z paid rows B L G car con dir W H' ξ' P vs
-  have ⟨base,sm,within⟩ := materialKernelRows_spec D z hz frame
-  have reg (a : κ) := ((sm a).contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)
-  have tables := native_physical_symbol_tables D.stress (D.metric z) (D.positive z hz) D.row z
-    (D.onto z hz) ((D.rowSmooth.contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)) frame
+  have ⟨base,sm,within⟩ := materialKernelRows_spec «D» z hz frame
+  have reg (a : κ) := ((sm a).contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp)
+  have tables := native_physical_symbol_tables «D».stress («D».metric z) («D».positive z hz) «D».row z
+    («D».onto z hz) ((«D».rowSmooth.contDiffAt («D».openDomain.mem_nhds hz)).differentiableAt (by simp)) frame
     rows base reg within ξ b l sample.1 (fun i => (sample.2.1 i).1)
   have du : (L*symbolColumns (fun i => dir i z) B).transpose=pair.1 := tables.1
   have dt : -(L*symbolColumns (spatialEntries car z) B).transpose=pair.2 := tables.2.1
   have interp : H*pair.1=pair.2 := sample.2.2.2.1
   have gram : (phaseRowGram pair.1 pair.2).PosDef := sample.2.2.2.2.2.2.1
-  have rang := marked_ordinary_cokernel D z hz ξ b l H sample frame dim ordinary
-  have rc (a : κ) (i : I₀) := (mixedStressCovector D.stress ξ (InnerProductSpace.toDual ℝ X₀ (e₀ i))).differentiableAt.comp z (reg a)
+  have rang := marked_ordinary_cokernel «D» z hz ξ b l H sample frame dim ordinary
+  have rc (a : κ) (i : I₀) := (mixedStressCovector «D».stress ξ (InnerProductSpace.toDual ℝ X₀ (e₀ i))).differentiableAt.comp z (reg a)
   have canceled := actual_whitened_transport_factor order H sample.2.2.1 sample.2.2.2.2.1 z car con dir L B
     (fun a i => Complex.ofRealCLM.differentiableAt.comp z (rc a i))
     (fun _ _ => Complex.conj_ofReal _) (fun _ _ => Complex.conj_ofReal _)
-    (fun i a v => physicalKernelSymbol_fderiv_real D.stress rows ξ z _ a v (rc a v))
+    (fun i a v => physicalKernelSymbol_fderiv_real «D».stress rows ξ z _ a v (rc a v))
     (fun _ _ _ => Complex.conj_ofReal _) (by rwa [du,dt]) (by rwa [du,dt]) tables.2.2 rang
     (by rw [du]; exact paid)
   rw [du] at canceled
   refine ⟨canceled.1,canceled.2.1,canceled.2.2.1,whitened_seed_retained P _ L b _ order _,?_⟩
   intro d β hd hβ x a
-  exact finite_whitened_original_trace_factor D.stress G rows H sample.2.2.1 sample.2.2.2.2.1 ξ z x d β hd hβ
+  exact finite_whitened_original_trace_factor «D».stress G rows H sample.2.2.1 sample.2.2.2.2.1 ξ z x d β hd hβ
     order vs canceled.1 canceled.2.2.1 a
 
 end OrdinaryPhysicalTrace

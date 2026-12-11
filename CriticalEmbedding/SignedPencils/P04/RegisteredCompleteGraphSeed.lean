@@ -22,7 +22,7 @@ local notation "IM" => 𝓘(ℝ,Eu n)
 local notation "Hdim" => 2*n-1
 local notation "Vdim" => (n-2)*(n-1)/2
 
-private def splitNames {ι κ : Type*} : ι ⊕ (Unit ⊕ κ) ≃ Option ι ⊕ κ where
+private def splitNames {α β : Type*} : α ⊕ (Unit ⊕ β) ≃ Option α ⊕ β where
   toFun
     | .inl i => .inl (some i)
     | .inr (.inl _) => .inl none
@@ -73,7 +73,7 @@ theorem exists_registered_split_seed (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin 
   let v := fun x (h : Option (Fin m)) => (⟨initialRegisteredAxis cols h x,axisMem x h⟩ : N x)
   let w := fun x (j : Fin r) => frame x (EuclideanSpace.basisFun (Fin r) ℝ j)
   let z := fun x j => (⟨(w x j).val,(w x j).property.1⟩ : N x)
-  let e := names.trans (splitNames (ι:=Fin m) (κ:=Fin r))
+  let e := names.trans (splitNames (α:=Fin m) (β:=Fin r))
   let g := fun x => (Sum.elim (v x) (z x)) ∘ e
   have ortho (x) : Orthonormal ℝ (g x) := by
     refine Orthonormal.comp (v:=Sum.elim (v x) (z x)) ?_ e e.injective
@@ -82,7 +82,8 @@ theorem exists_registered_split_seed (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin 
         (Submodule.subset_span (Set.mem_range_self h))
     apply orthonormal_iff_ite.mpr
     rintro (h | i) (k | j)
-    · simpa only [Sum.elim_inl,Sum.inl.injEq] using orthonormal_iff_ite.mp (axisNorm x) h k
+    · change inner ℝ (initialRegisteredAxis cols h x) (initialRegisteredAxis cols k x) = _
+      simpa only [Sum.inl.injEq] using orthonormal_iff_ite.mp (axisNorm x) h k
     · simpa using cross h j
     · simpa [real_inner_comm (z x i) (v x k)] using cross k i
     · change inner ℝ (w x i) (w x j) = _
@@ -139,16 +140,8 @@ theorem exists_registered_complete_graph_seed (hn : 7≤n) (u fRef : M → Eu Hd
     rw [← hz]
     exact (normalSpace (I:=IM) F x).starProjection_apply_mem _
   obtain ⟨seed,meas,pulse,rest⟩ := exists_registered_split_seed names F cols axes hmem (fun x => (Q x).toLinearIsometry)
-  have colsEq : recipeInitialColumns names F seed weak = cols := by
-    have measured : (recipeInitialColumns names F seed weak).measured = cols.measured := by
-      funext i x
-      exact meas x i
-    have spare : (recipeInitialColumns names F seed weak).spare = cols.spare := funext pulse
-    cases cols with
-    | mk c a w =>
-      cases measured
-      cases spare
-      rfl
+  have colsEq : recipeInitialColumns names F seed weak = cols :=
+    congrArg₂ (fun f g => InitialColumns.mk f g weak) (funext fun i => funext fun x => meas x i) (funext pulse)
   have real (x j) : (seed x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr j))))).val =
       initialGraphReferencePlacement hn u fRef hgap x (frame x (EuclideanSpace.basisFun (Fin (Hdim-n)) ℝ j)) := rest x j
   refine ⟨op,at₀,frame,seed,colsEq,real,?_⟩
