@@ -331,7 +331,7 @@ theorem realGround_hessian_pairing (j : Fin 2) {p : Mark} (hp : p ∈ G.guard)
       dsimp only [q]
       rw [mixedStressCovector_apply, «D».stress.apply_symm_apply, contractionKernelCovectorEval_apply,
         contractionKernelQuotientMap_product]
-      simp only [map_smul, map_add, smul_eq_mul] <;> ring
+      simp only [map_smul, map_add, smul_eq_mul] <;> ring!
 
 /-- The first spatial Taylor coefficient of the moving ground vector
 cancels the Hessian pairing of the frozen one. The angular parameter
@@ -461,7 +461,7 @@ theorem exists_ground_growing_primary (coord : X ≃L[ℝ] (Fin n → ℝ))
   let raw := fun t : ℝ × Mark ↦ (⟨t.1,cut t.2 * weight t.2,cut t.2 • ξ t.2,
     cut t.2 • Q t.2,cut t.2 • R t.2,fun _ ↦ cut t.2 • G.realGround 0 t.2,
     fun _ ↦ cut t.2 • G.realGround 1 t.2⟩ : PolynomialMark (Fin 1) n (criticalDim n))
-  have paid {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] (f : Mark → A)
+  have paid {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] (f : Mark → A)
       (sf : ContDiffOn ℝ ∞ f G.guard) :
       ContDiff ℝ ∞ (fun t : ℝ × Mark ↦ cut t.2 • f t.2) :=
     (ground_cut_extension G.guard G.isOpen_guard f sf cut sc body).comp contDiff_snd
@@ -471,14 +471,14 @@ theorem exists_ground_growing_primary (coord : X ≃L[ℝ] (Fin n → ℝ))
       fun _ ↦ paid _ (G.realGround_smooth 1)⟩
   let K := Icc (0:ℝ) 1 ×ˢ core
   have compact : IsCompact K := isCompact_Icc.prod (isCompact_closedBall _ _)
-  obtain ⟨λ₀,pos,floor⟩ := exists_spatialGaussian_floor raw smooth K compact (by
+  obtain ⟨dampingFloor,pos,floor⟩ := exists_spatialGaussian_floor raw smooth K compact (by
     intro p hp y hy
     change 0 < (cut p.2 • Q p.2) y y
     rw [(one p.2 hp.2).eq_of_nhds,one_smul]
     exact G.damping_definite coord (included p.2 hp.2) y hy)
   let T : GrowingPrimaryMenu (Fin 1) (ℝ × Mark) n :=
     ⟨raw,smooth,χx,supportχ,regχ,fun i ↦ (ContinuousLinearMap.proj i).comp coord.toContinuousLinearMap,
-      fun _ ↦ 0,fun _ _ ↦ 0,K,compact,λ₀,pos,floor⟩
+      fun _ ↦ 0,fun _ _ ↦ 0,K,compact,dampingFloor,pos,floor⟩
   refine ⟨r,positive,T,rfl,rfl,fun _ ↦ ⟨rfl,fun _ ↦ rfl⟩,?_⟩
   intro p hp d
   simp only [T,raw,(one p hp).eq_of_nhds,one_mul,one_smul,Q,R]
@@ -535,7 +535,7 @@ namespace NativeAngularField
 body. Restriction to the chart, all angle dependence and the two weights
 are distinct: the law density weights the measure, the scalar inside
 the physical mark weights its own tensor. -/
-def fiberMenu (K : Set Z) (compact : IsCompact K) (x : X) (hx : x ∈ «D».domain)
+def fiberMenu {μ : Measure Z} [μ.IsAddHaarMeasure] (K : Set Z) (compact : IsCompact K) (x : X) (hx : x ∈ «D».domain)
     (b : Z) (a : ℝ) (maps : MapsTo (fun θ : Z ↦ (x,b+a • θ)) K G.guard)
     (weight : K → ℝ≥0) (cw : Continuous weight) (scalar : K → ℝ) (cs : Continuous scalar)
     (coord : X ≃L[ℝ] (Fin n → ℝ)) {dim : ℕ} (frame : («D».row x).ker ≃L[ℝ] E dim) (J : ℝ) :
@@ -548,7 +548,7 @@ def fiberMenu (K : Set Z) (compact : IsCompact K) (x : X) (hx : x ∈ «D».doma
   let z := fun θ : K ↦ (x,b+a • θ.val)
   have cz : Continuous z := continuous_const.prodMk (continuous_const.add (continuous_subtype_val.const_smul a))
   have inside (θ : K) : z θ ∈ G.guard := maps θ.property
-  have pull {Y : Type*} [TopologicalSpace Y] (f : Mark → Y) (cont : ContinuousOn f G.guard) :
+  have pull {Y : Type} [TopologicalSpace Y] (f : Mark → Y) (cont : ContinuousOn f G.guard) :
       Continuous (fun θ : K ↦ f (z θ)) :=
     continuous_iff_continuousAt.mpr fun θ ↦
       (cont.continuousAt (G.isOpen_guard.mem_nhds (inside θ))).comp cz.continuousAt
@@ -752,9 +752,11 @@ theorem exists_original_cell_growing_ground (hr : 4 ≤ r) (basis : Module.Basis
   have rawCont : ContinuousAt raw x₀ := («D».nativeChartJet_smooth.contDiffAt («D».openDomain.mem_nhds hx)).continuousAt
   have sectionCont := atBase.2.1.continuousAt.comp rawCont
   have «near» : ∀ᶠ x in 𝓝 x₀, x ∈ «D».domain ∧ raw x ∈ ball (raw x₀) budget ∧
-      x ∈ ball x₀ (r₀/4) ∧ c.sectionPoint (raw x) ∈ ball o.2 (r₀/4) :=
-    («D».openDomain.mem_nhds hx).and ((rawCont.preimage_mem_nhds (ball_mem_nhds _ hb)).and
-      ((ball_mem_nhds _ (by positivity)).and (sectionCont.preimage_mem_nhds (ball_mem_nhds _ (by positivity)))))
+      x ∈ ball x₀ (r₀/4) ∧ c.sectionPoint (raw x) ∈ ball o.2 (r₀/4) := by
+    filter_upwards [«D».openDomain.mem_nhds hx, rawCont.preimage_mem_nhds (ball_mem_nhds _ hb),
+      ball_mem_nhds x₀ (show 0 < r₀/4 by positivity),
+      sectionCont.preimage_mem_nhds (ball_mem_nhds _ (show 0 < r₀/4 by positivity))] with x h₁ h₂ h₃ h₄
+    exact ⟨h₁,h₂,h₃,h₄⟩
   obtain ⟨ε,ep,window⟩ := Metric.mem_nhds_iff.mp «near»
   refine ⟨c,smooth,cost,T,ε,ep,min h c.scale,lt_min hpos cap,min_le_right _ _,cut,degree,?_⟩
   intro x hε
