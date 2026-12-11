@@ -26,12 +26,13 @@ local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {M : Type*} {n d m k q : ℕ} [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
 local notation "IM" => 𝓘(ℝ,Eu n)
 
-private theorem residual_inventory_sum {ι W X : Type*} [Fintype ι] [DecidableEq ι]
+private theorem residual_inventory_sum {«ι» W X : Type*} [Fintype «ι»] [DecidableEq «ι»]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [FiniteDimensional ℝ X] (b : Basis (Fin n) ℝ X) (L : Finset ι) (β : ι → X)
-    (a : ι → ℝ) (v : ι → W) (h : Fin ((n+1).choose 2)) :
+    [FiniteDimensional ℝ X] (b : Basis (Fin n) ℝ X) (L : Finset «ι») (β : «ι» → X)
+    (a : «ι» → ℝ) (v : «ι» → W) (h : Fin ((n+1).choose 2)) :
     (∑ i : ↥L, originalMaskedSquareEntry b (fun k : ↥L => β k) (fun k : ↥L => a k) i h • v i) =
-    ∑ i : ι, originalMaskedSquareEntry b β (fun k => if k ∈ L then a k else 0) i h • v i := by
+    ∑ i : «ι», originalMaskedSquareEntry b β (fun k => if k ∈ L then a k else 0) i h • v i := by
+  change (∑ i : ↥L, originalMaskedSquareEntry b β a ↑i h • v ↑i) = _
   rw [Finset.sum_coe_sort L (fun i => originalMaskedSquareEntry b β a i h • v i)]
   calc
     _ = ∑ i ∈ L, originalMaskedSquareEntry b β (fun k => if k ∈ L then a k else 0) i h • v i := by
