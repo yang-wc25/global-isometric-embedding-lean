@@ -89,7 +89,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 open NativeStress
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
