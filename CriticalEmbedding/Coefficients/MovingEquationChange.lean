@@ -31,7 +31,7 @@ theorem matrixCLM_apply (D : Mat) (v : R) : matrixCLM D v=D.mulVec v := rfl
 
 section Matrices
 
-variable {X : Type*} [TopologicalSpace X] (M N : X → Mat) (p : X)
+variable {X : Type*} [TopologicalSpace X] (M N : X → Matrix (Fin w) (Fin w) ℝ) (p : X)
 
 def readingChange (x : X) : R →L[ℝ] R := matrixCLM (N x*(M x)⁻¹)
 
@@ -98,8 +98,8 @@ theorem equationAtRecord_probe (b : Basis (Fin h) ℝ E) (j : Fin h) (k : Mod) (
 
 variable (b : Basis (Fin h) ℝ E) (j : Fin h) (b' : Basis (Fin h) ℝ E) (d' : ProjectorChartIndex n h E)
 local notation "sw" => switchChart A b j b' d'
-local notation "rec₁" u => chartMark A b j u
-local notation "rec₂" u => chartMark A b' d'.pivot u
+local notation:max "rec₁" u:arg => chartMark A b j u
+local notation:max "rec₂" u:arg => chartMark A b' (ProjectorChartIndex.pivot d') u
 
 /-- The actual transition on every equation throughout a neighborhood
 of the root, with a single continuous operator on the fixed output
@@ -155,14 +155,14 @@ theorem exists_equation_change (k : Mod) (valid : rec₁ k∈chartMarkTarget A b
   intro f
   let e := chartEquationEquiv A b j z K a
   let e' := equationAtRecord A K b' d'.pivot (sw z) (rec₁ z) eq a'
-  apply represented X Y z e e' (fun i => equationSection A K (rec₁ z) (probes i)) _ _ invert f
+  refine represented X Y z e e' (fun i => equationSection A K (rec₁ z) (probes i)) ?_ ?_ invert f
   · intro i k'
     change probes i (chartLeft b j z.2) (u z k')=_
-    rw [← hu]
+    rw [← hu k']
     exact (chartEquation_value A b j z K a _ _).symm
   · intro i k'
     change probes i (chartLeft b' d'.pivot (sw z).2) (v z k')=_
-    rw [← hv]
+    rw [← hv k']
     exact (equationAtRecord_probe A K b' d'.pivot (sw z) (rec₁ z) eq a' (probes i) k').symm
 
 #print axioms equationAtRecord_probe
