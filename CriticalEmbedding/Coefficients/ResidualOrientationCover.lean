@@ -76,6 +76,16 @@ theorem constant_near (J : Chart Q R G a' c) (pos : 0<c) (p : P)
     (fun h : (integral c).obj (normalPair H.read.ker) ≃+ (integral c).obj (normalPair J.read.ker) => h k)
     (fixed v hU))
 
+private theorem reading_transport (pos : 0<c) (x y : P)
+    (hx : x∈H.coordinates.chart.source) (hy : y∈H.coordinates.chart.source)
+    (outx : x∉G) (outy : y∉G) (v : costalk G x c) :
+    H.reading pos y hy outy
+      (DiscriminantCostalkTransport.transport H.coordinates G H.good
+        (H.point x hx outx) (H.point y hy outy) c v) =
+      H.reading pos x hx outx v :=
+  congrArg (H.numeric pos) (trivialization_transports H.coordinates G H.good
+    (H.point x hx outx) (H.point y hy outy) c v)
+
 end Chart
 
 variable {G : Set P} {c : ℕ} {B : Type*} [TopologicalSpace B]
@@ -105,10 +115,10 @@ def atlas : Atlas (ι := B) (fun b => costalk G (parameter b) c) where
     intro i j b hb
     obtain ⟨U,op,has,fixed⟩ := (charts i).constant_near (charts j) pos (parameter b) hb.1 hb.2 (bad b)
     refine ⟨parameter ⁻¹' U,op.preimage continuous_parameter,has,?_⟩
-    intro q hq near
-    rw [read_on parameter bad pos charts i q near.1,read_on parameter bad pos charts j q near.2,
+    intro q hq hnear
+    rw [read_on parameter bad pos charts i q hnear.1,read_on parameter bad pos charts j q hnear.2,
       read_on parameter bad pos charts i b hb.1,read_on parameter bad pos charts j b hb.2]
-    exact fixed (parameter q) hq near.1 near.2 (bad q)
+    exact fixed (parameter q) hq hnear.1 hnear.2 (bad q)
 
 theorem chart_generator (i : B)
     (x : (atlas parameter continuous_parameter bad pos charts).Total)
@@ -119,6 +129,14 @@ theorem chart_generator (i : B)
   rw [← read_on parameter bad pos charts i x.proj inside]
   exact (atlas parameter continuous_parameter bad pos charts).chart_reads i x
 
+private theorem read_on_apply (i b : B) (hb : b∈domain parameter charts i)
+    (v : costalk G (parameter b) c) :
+    read parameter bad pos charts i b v =
+      (charts i).reading pos (parameter b) hb (bad b) v :=
+  congrArg (fun e : costalk G (parameter b) c ≃+ ℤ => e v)
+    (read_on parameter bad pos charts i b hb)
+
+set_option maxHeartbeats 800000 in
 /-- The coordinates also read the original transported class at every
 nearby point. This specifies the sheet over the endpoint of a chart
 translation without choosing an orientation. -/
@@ -127,11 +145,14 @@ theorem horizontal_reading (i b₁ b₂ : B) (h₁ : b₁∈domain parameter cha
     let H := charts i
     let p := H.point (parameter b₁) h₁ (bad b₁)
     let q := H.point (parameter b₂) h₂ (bad b₂)
-    read parameter bad pos charts i b₂ (transport H.coordinates G H.good p q c v)=
+    read parameter bad pos charts i b₂ (DiscriminantCostalkTransport.transport H.coordinates G H.good p q c v)=
       read parameter bad pos charts i b₁ v := by
   intro H p q
-  rw [read_on parameter bad pos charts i b₂ h₂,read_on parameter bad pos charts i b₁ h₁]
-  exact congrArg (H.numeric pos) (trivialization_transports H.coordinates G H.good p q c v)
+  let w : costalk G (parameter b₂) c :=
+    DiscriminantCostalkTransport.transport H.coordinates G H.good p q c v
+  exact (read_on_apply parameter bad pos charts i b₂ h₂ w).trans
+    ((Chart.reading_transport H pos (parameter b₁) (parameter b₂) h₁ h₂ (bad b₁) (bad b₂) v).trans
+      (read_on_apply parameter bad pos charts i b₁ h₁ v).symm)
 
 #print axioms Chart.constant_near
 #print axioms atlas
