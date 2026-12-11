@@ -520,7 +520,7 @@ theorem metricVariation_of_stress_coordinates
         2*μ*(complexCovectorStress j G c y q).re ∧
       primaryMetricVariation G (reconstructedPosition j μ G (primaryImagPart c) frame strength) u w y =
         2*μ*(complexCovectorStress j G c y q).im) :
-    let fee := |2*μ|*∑ a,(2:ℝ)^J*P a*C a
+    let fee := |2*μ| * ∑ a,(2:ℝ)^J*P a*C a
     ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j μ G (primaryRealPart c) frame strength) u w) fee ∧
     ForcingJet J v O {x} (primaryMetricVariation G
@@ -572,7 +572,7 @@ theorem finite_primary_metric_native_jet (j : S ≃ₗ[ℝ] SymmetricSquare X₀
     let rows := rieszTestRows j μ G frame strength basis
     (∀ a,PhysicalStressRowJets j G c (fun y => rows y a) J v O x (C a)) → ∀ u w : X₀,
     let t := j.symm (symmetricSquareProduct X₀ u w)
-    let fee := |2*μ|*∑ a,(2:ℝ)^J*|basis.repr t a|*C a
+    let fee := |2*μ| * ∑ a,(2:ℝ)^J*|basis.repr t a| * C a
     ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j μ G (primaryRealPart c) frame strength) u w) fee ∧
     ForcingJet J v O {x} (primaryMetricVariation G
@@ -605,7 +605,7 @@ theorem whitened_primary_metric_native_jet (j : S ≃ₗ[ℝ] SymmetricSquare X�
     let rows := rieszTestRows j μ G frame strength basis
     (∀ a,PhysicalStressRowJets j G c (fun y => rows y a) J v O x (C a)) → ∀ u w : X₀,
     let t := j.symm (symmetricSquareProduct X₀ u w)
-    let fee := |2*μ|*∑ a,(2:ℝ)^J*|basis.repr t a|*C a
+    let fee := |2*μ| * ∑ a,(2:ℝ)^J*|basis.repr t a| * C a
     ForcingJet J v O {x} (primaryMetricVariation G
       (reconstructedPosition j μ G (primaryRealPart c) frame strength) u w) fee ∧
     ForcingJet J v O {x} (primaryMetricVariation G
@@ -771,7 +771,7 @@ theorem ordinary_kernel_metric_native_price (z : X₀) (hz : z∈D.domain) (basi
       (∀ a,PhysicalStressRowJets D.stress G c (fun y => rows y a) J v O x (C a)) →
       ∀ u w : X₀,
         let t := D.stress.symm (symmetricSquareProduct X₀ u w)
-        let fee := |2*σ|*∑ a,(2:ℝ)^J*(‖t‖*P)*C a
+        let fee := |2*σ| * ∑ a,(2:ℝ)^J*(‖t‖*P)*C a
         ForcingJet J v O {x} (primaryMetricVariation G
           (reconstructedPosition D.stress σ G (primaryRealPart c) D.frame str) u w) fee ∧
         ForcingJet J v O {x} (primaryMetricVariation G
@@ -825,7 +825,7 @@ theorem material_whitened_stress_metric_price (J s : ℕ) (C : ℝ) (price : Pri
       let cost := (max 1 ‖W.toContinuousLinearMap‖)^J*physicalPrimaryStressPrice J s 1 H' ξ' (W z) (W x) d v b C C₀ F₀
       (∀ a,PhysicalStressRowJets D.stress G c (fun y => rows y a) J v O x cost) ∧
       ∀ u w : X₀,let t := D.stress.symm (symmetricSquareProduct X₀ u w)
-        let fee := |2*σ|*∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*cost
+        let fee := |2*σ| * ∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*cost
         ForcingJet J v O {x} (primaryMetricVariation G
           (reconstructedPosition D.stress σ G (primaryRealPart c) D.frame str) u w) fee ∧
         ForcingJet J v O {x} (primaryMetricVariation G
