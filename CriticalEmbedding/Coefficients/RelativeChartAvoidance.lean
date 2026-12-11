@@ -137,7 +137,7 @@ private theorem compact_chart_tube {K : Set X} (B : Set K) (hB : IsCompact B) (f
       have hz : v=0 := hv
       simpa only [mem_preimage,hz,add_zero] using inside hx)
   obtain ⟨r,hr,all⟩ := Metric.mem_nhds_iff.mp (openU.mem_nhds (zero (mem_singleton _)))
-  exact ⟨r,hr,W,openW,loc,?_⟩
+  refine ⟨r,hr,W,openW,loc,?_⟩
   intro x hx v hv
   have mem : v ∈ U := all (show v ∈ Metric.ball (0 : Y) r by
     simpa only [Metric.mem_ball,dist_zero_right] using hv)
