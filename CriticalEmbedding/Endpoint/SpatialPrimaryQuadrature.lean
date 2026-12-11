@@ -327,7 +327,7 @@ theorem nativeDampingSqrt_norm (A : Mat) (hA : A.PosDef) (y : X) :
 theorem nativeDampingSqrt_jacobian (A : Mat) (hA : A.PosDef) :
     |(LinearMap.det (nativeDampingSqrt A hA).toLinearEquiv.toLinearMap)⁻¹| =
       (Real.sqrt A.det)⁻¹ := by
-  rw [nativeDampingSqrt_matrix,euclideanMatrix_det,dampingSqrt_det]
+  rw [nativeDampingSqrt_matrix,euclideanMatrix_det,dampingSqrt_det A hA]
   exact abs_of_pos (inv_pos.mpr (Real.sqrt_pos.mpr hA.det_pos))
 
 /-- The map from the original offset coordinates to the whitened physical
@@ -1018,6 +1018,100 @@ def windowedOriginalTensor (a : I) (t : MeanIntensityField A) (j : ℕ) (χ : X 
     (p : X × X) : Cov :=
   χ p.1 • (G.mother pol a).toTaylor.centerAmplitude t j p.2 p.1
 
+/-- Charge the partition to the signed density at the sampling center.
+No derivative in the observation variable acts on this scalar. -/
+def centerWindowIntensity (χ : X → ℝ) (t : MeanIntensityField A) : MeanIntensityField A :=
+  fun z b l ↦ χ z.val * t z b l
+
+/-- The very same angular realization, with the window inside the
+center derivative. Its compact center set and buffer are unchanged. -/
+def centerWindowCoefficients (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t)
+    (χ : X → ℝ) (sc : ContDiff ℝ ∞ χ) : G.Coefficients a (centerWindowIntensity χ t) where
+  buffer := E.buffer
+  openBuffer := E.openBuffer
+  centers := E.centers
+  inside := E.inside
+  placed := E.placed
+  raw := E.raw
+  smooth := E.smooth
+  marks := E.marks
+  density := fun p ↦ χ p.2.2 * E.density p
+  smoothDensity := (sc.comp (contDiff_snd.comp contDiff_snd)).mul E.smoothDensity
+  certified := by
+    intro z hz θ
+    rw [E.certified z hz θ]
+    simp only [centerWindowIntensity, mul_assoc]
+  compactCenters := E.compactCenters
+  compact := E.compact
+  contains := E.contains
+  definite := E.definite
+
+theorem centerWindow_operator_zero (t : MeanIntensityField A) (χ : X → ℝ) (z : «D».domain) :
+    (G.table pol).operator 0 (centerWindowIntensity χ t) z =
+      χ z.val • (G.table pol).operator 0 t z := by
+  rw [MaterialPrimaryTable.operator_zero, MaterialPrimaryTable.operator_zero]
+  simp only [leadingMeanField, PhysicalMeanCover.leading, PhysicalMeanMenu.fullMean,
+    centerWindowIntensity, Finset.smul_sum, smul_smul]
+
+theorem centerWindow_amplitude (a : I) (t : MeanIntensityField A) (χ : X → ℝ)
+    (j : ℕ) (y z : X) :
+    (G.mother pol a).toTaylor.centerAmplitude (centerWindowIntensity χ t) j y z =
+      G.windowedOriginalTensor pol a t j χ (z,y) := by
+  let L := G.mother pol a
+  have factor : L.siteIntensity (centerWindowIntensity χ t) z = χ z * L.siteIntensity t z := by
+    by_cases hz : z ∈ «D».domain
+    · exact (G.mother_intensity pol a ⟨z,hz⟩ (centerWindowIntensity χ t)).trans
+        (congrArg (fun b ↦ χ z * b) (G.mother_intensity pol a ⟨z,hz⟩ t).symm)
+    · have inactive : L.site z = none := by
+        change spatialMaterialName G.labels a z = none
+        rw [spatialMaterialName, dif_neg hz]
+      simp only [MaterialPrimarySource.siteIntensity, inactive, mul_zero]
+  change (L.siteIntensity (centerWindowIntensity χ t) z * L.centerJacobian z) •
+    (∫ θ, L.kernelCoefficient j z y θ ∂L.siteLaw z) =
+    χ z • ((L.siteIntensity t z * L.centerJacobian z) •
+      (∫ θ, L.kernelCoefficient j z y θ ∂L.siteLaw z))
+  rw [factor, mul_assoc, smul_smul]
+
+/-- Every center derivative, including the terms differentiating χ,
+is taken before the offset is integrated or the covector transported. -/
+theorem centerWindow_nativeReading (a : I) (t : MeanIntensityField A) (χ : X → ℝ)
+    (j r : ℕ) (y z : X) :
+    G.nativeReading pol a (centerWindowIntensity χ t) j r y z =
+      (G.transport a) (((r.factorial : ℝ)⁻¹) • iteratedFDeriv ℝ r
+        (fun x ↦ G.windowedOriginalTensor pol a t j χ (x,y)) z (fun _ ↦ -y)) := by
+  have eq : (G.mother pol a).toTaylor.centerAmplitude (centerWindowIntensity χ t) j y =
+      fun x ↦ G.windowedOriginalTensor pol a t j χ (x,y) :=
+    funext (G.centerWindow_amplitude pol a t χ j y)
+  rw [← eq]
+  rfl
+
+/-- Vanishing is a germ assertion in the center variable. It holds in
+all grades, even when the unweighted density is nonzero at that center. -/
+theorem centerWindow_operator_off (t : MeanIntensityField A) (χ : X → ℝ)
+    (sc : ContDiff ℝ ∞ χ) (q : ℕ) (z : «D».domain) (hz : z.val ∉ tsupport χ) :
+    (G.table pol).operator q (centerWindowIntensity χ t) z = 0 := by
+  let T := centerWindowIntensity χ t
+  have dead (a : I) (j r : ℕ) (y : X) : G.nativeReading pol a T j r y z.val = 0 := by
+    have germ : (fun x ↦ G.windowedOriginalTensor pol a t j χ (x,y)) =ᶠ[𝓝 z.val] fun _ ↦ 0 := by
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hz] with x hx
+      change χ x = 0 at hx
+      simp only [windowedOriginalTensor, hx, zero_smul]
+    change G.nativeReading pol a (centerWindowIntensity χ t) j r y z.val = 0
+    rw [G.centerWindow_nativeReading pol a t χ,
+      (germ.iteratedFDeriv ℝ r).eq_of_nhds, iteratedFDeriv_fun_zero]
+    simp
+  have integrable : (G.table pol).NativeTermsIntegrable volume T q z := by
+    intro i l j
+    let a := (G.labels z).symm ⟨i,l⟩
+    change Integrable (fun y ↦ G.nativeReading pol a T j.val (q-j.val) y z.val)
+    simp [dead]
+  have vanish (y : X) : (G.table pol).operatorIntegrand T q z y = 0 := by
+    rw [G.operatorIntegrand_eq pol z T q]
+    simp [dead]
+  change (G.table pol).operator q T z = 0
+  rw [(G.table pol).operator_eq_integral T q z (G.table_native pol z) integrable]
+  simp [vanish]
+
 /-- Derive a global integrable envelope for every joint derivative from
 the compact menu of polynomial marks, the true density and the finite
 angular law. The same bound covers the transition where χ vanishes. -/
@@ -1055,14 +1149,16 @@ theorem exists_windowedOriginalTensor_mixed_rows (a : I) (t : MeanIntensityField
   obtain ⟨B,hB,raw⟩ := gaussianTensorRead_price T M₀ (G.menu a).plateau (N+j)
   let a₀ := ‖widthCoefficientMap (P:=P) (n:=n) (B:=Cov) j‖*B
   let b₀ := a₀*G.law₀.real univ
-  have hb : 0≤b₀ := mul_nonneg (mul_nonneg (norm_nonneg _) hB) measureReal_nonneg
+  have hop : 0 ≤ ‖widthCoefficientMap (P:=P) (n:=n) (B:=Cov) j‖ :=
+    norm_nonneg (widthCoefficientMap (P:=P) (n:=n) (B:=Cov) j)
+  have hb : 0≤b₀ := mul_nonneg (mul_nonneg hop hB) measureReal_nonneg
   let g := fun y : X => b₀*Real.exp (-(c/2)*‖y‖^2)
   have hh (z : X) (hz : z∈tsupport χ) (y : X) (q : ℕ) (hq : q≤N) :
       ‖iteratedFDeriv ℝ q H (z,y)‖≤g y := by
     have each (θ : Kθ) : ‖iteratedFDeriv ℝ q coeff ((θ.val,z),y)‖≤a₀*Real.exp (-(c/2)*‖y‖^2) := by
       apply (materialWidthCoefficient_price j q full sf _).trans
       have h := raw (θ.val,((0:ℝ),z)) ⟨θ.property,by simp,E.contains (support hz)⟩ y (q+j) (by omega)
-      exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+      exact (mul_le_mul_of_nonneg_left h hop).trans_eq (mul_assoc _ _ _).symm
     have h := angularIntegral_jet_price G.law₀ ((↑) : Kθ → P) continuous_subtype_val coeff sq
       (z,y) q (ae_of_all _ each)
     simpa only [g,b₀,mul_right_comm] using h
