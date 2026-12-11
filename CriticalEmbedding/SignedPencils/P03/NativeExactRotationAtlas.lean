@@ -38,6 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 
+set_option quotPrecheck false
+
 local notation "Vold" => (stressBundleCore I M).Fiber
 private local instance (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -206,7 +208,7 @@ theorem native_basic_window_exact_registered_election
     (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2) :
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
-      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric (lo := lo) (hi := hi) δ C code ε κ ∧
       ∃ (T : Atlas) (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
       ∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n))
         (frame : T.ids → ∀ x : M, Eu L ≃ₗᵢ[ℝ] normalSpace (I := I) f x),
@@ -247,7 +249,7 @@ theorem native_basic_window_exact_registered_election
     (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => seed (T.decode i a))
 
-end Actual
+end «Actual»
 end CriticalEmbedding.SignedPencils.P03
 
 #print axioms CriticalEmbedding.SignedPencils.P03.native_finite_exact_registered_rotation
