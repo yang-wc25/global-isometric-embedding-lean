@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.OriginalIncidenceAvoidance
 import CriticalEmbedding.Coefficients.SingularFaceHomotopies
 
 /-! The four original deletion problems in the singular chain comparison.
@@ -5,6 +6,11 @@ The same material, height, coefficient tuple and closed exceptional set
 are used on both the parameter and nonpolar marked sides. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option maxRecDepth 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
@@ -19,7 +25,7 @@ private theorem simplexRemoval_of_compact_coordinates {Y : Type*} [TopologicalSp
   let e := simplexCoordinateHomeomorph d
   let B : Set (range (coordinates (d := d))) := e '' boundarySet d
   have clB : IsClosed B := e.isClosedMap _ (boundarySet_closed d)
-  let F : C(range (coordinates (d := d)),Y) := f.comp e.symm.toContinuousMap
+  let F : C(range (coordinates (d := d)),Y) := f.comp (_root_.toContinuousMap e.symm)
   have fix (x) (hx : x∈B) : F x∉S := by
     obtain ⟨v,hv,rfl⟩ := hx
     change f (e.symm (e v))∉S
@@ -28,7 +34,7 @@ private theorem simplexRemoval_of_compact_coordinates {Y : Type*} [TopologicalSp
   obtain ⟨G,⟨H⟩,avoid⟩ := test d dim B clB F fix
   let pull : C(unitInterval×Dom (d+1),Y) := ⟨fun p => H (p.1,e p.2),H.continuous.comp
     (continuous_fst.prodMk (e.continuous.comp continuous_snd))⟩
-  refine ⟨G.comp e.toContinuousMap,⟨{toContinuousMap := pull,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩,
+  refine ⟨G.comp (_root_.toContinuousMap e),⟨{toContinuousMap := pull,map_zero_left := ?_,map_one_left := ?_,prop' := ?_}⟩,
     fun x => avoid (e x)⟩
   · intro x
     exact (H.apply_zero (e x)).trans (congrArg f (e.symm_apply_apply x))
@@ -69,18 +75,21 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
   {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -89,9 +98,9 @@ local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -99,28 +108,28 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
 local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "Row" => frameOptionalRow «D» raw z sf ds b x
+local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Root" => originalNominatedRoot (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
+local notation "Dir" => originalNominatedDirection (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 
 variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
-local notation "RootAt" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "RootAt" => fullEnergyMarkedRoot (n := n) (M := M) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 variable (pol : P →L[ℝ] (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
   normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
 local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 local notation "Pzero" => (Fin 0 → ℝ)
@@ -133,9 +142,9 @@ theorem original_parameter_deletion_chart_cover
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     locallyCoveredBad (SphereFam×P) {p | (p.1.val,p.2)∈Bad pol} (n+6) := by
   intro p
   let basis := Module.finBasisOfFinrankEq ℝ (Nrm x)
@@ -149,7 +158,7 @@ theorem original_parameter_deletion_chart_cover
   have ha : a∈A.target := (congrArg (fun q : SphereFam => q∈A.target) center).mp
     (A.map_source (mem_univ (0 : EnergyTangentProduct a.val)))
   obtain ⟨covered,_⟩ := exceptional_in_real_coordinates (f := f) (lo := lo) (hi := hi) (code := code)
-    D raw z m ρ sf θ d ds δ C ε x s c b R a basis pol idx metric hn hR κ frames hf hsol
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R a basis pol idx metric hn hR κ frames hf hsol
   apply local_cover_in_coordinates p chart ⟨ha,mem_univ _⟩
   exact covered.mono (fun _ h => h.2) (fun v _ => ⟨mem_univ _,mem_univ _⟩) (fun _ h => h)
 
@@ -162,9 +171,9 @@ theorem original_four_simplex_removals
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
     let cod := n+1-n/20
     let smallH : Set SphereFam := {a | (a.val,(0:Pol))∈Bad IdP}
     let largeH : Set (SphereFam×Pol) := {p | (p.1.val,p.2)∈Bad IdP}
@@ -174,11 +183,11 @@ theorem original_four_simplex_removals
       SimplexRemoval smallJ (n+6-cod) ∧ SimplexRemoval largeJ (n+6-cod) := by
   intro cod smallH largeH smallJ largeJ
   have cLarge : IsClosed largeH := isClosed_energyExceptional (f := f) (code := code)
-    D raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol
   have cSmall : IsClosed smallH := (energy_exceptional_closed_on_small_and_marked (f := f) (code := code)
-    D raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol).1
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol).1
   have hLarge : SimplexRemoval largeH (n+6) := simplexRemoval_of_chart_cover cLarge
-    (original_parameter_deletion_chart_cover (P := Pol) (f := f) (code := code) D raw z m ρ sf θ d ds
+    (original_parameter_deletion_chart_cover (P := Pol) (f := f) (code := code) «D» raw z m ρ sf θ d ds
       δ C ε x s c b R IdP metric hn inj κ frames hR hf hsol)
   let expanded : Set (SphereFam×Pzero) := {p | (p.1.val,p.2)∈Bad Zer}
   have zeroSlice (v : SphereFam×Pzero) : v∈expanded ↔ v.1∈smallH := by
@@ -192,7 +201,7 @@ theorem original_four_simplex_removals
     rw [show expanded = (Prod.fst : SphereFam×Pzero → SphereFam) ⁻¹' smallH from Set.ext zeroSlice]
     exact cSmall.preimage continuous_fst
   have hZ : SimplexRemoval expanded (n+6) := simplexRemoval_of_chart_cover cZ
-    (original_parameter_deletion_chart_cover (P := Pzero) (f := f) (code := code) D raw z m ρ sf θ d ds
+    (original_parameter_deletion_chart_cover (P := Pzero) (f := f) (code := code) «D» raw z m ρ sf θ d ds
       δ C ε x s c b R Zer metric hn inj κ frames hR hf hsol)
   have hSmall : SimplexRemoval smallH (n+6) := by
     intro k hk F clean
@@ -206,7 +215,7 @@ theorem original_four_simplex_removals
       map_one_left := fun x => congrArg Prod.fst (H.apply_one x),prop' := fun t x hx => congrArg Prod.fst (H.eq_fst t hx)}⟩,
       fun v h => avoid v ((zeroSlice (q v)).mpr h)⟩
   have marked (j : ℕ) (dim : j<n+6-cod) :=
-    original_nonpolar_relative_avoidance (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ
+    original_nonpolar_relative_avoidance (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ
       frames hR hf hsol (range (coordinates (d := j))) (isCompact_range coordinates_embedding.continuous)
       (bundledSimplexCoordinatesCover j (n+6-cod) dim)
   refine ⟨hSmall,hLarge,simplexRemoval_of_compact_coordinates (S := smallJ) (b := n+6-cod) ?_,
