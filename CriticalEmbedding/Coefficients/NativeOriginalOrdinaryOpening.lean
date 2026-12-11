@@ -30,13 +30,13 @@ local notation "operator" => originalDirectionOperator W C
 in the Euclidean coordinates of the *dual* stress kernel. -/
 def originalOpeningRiesz : C.ker ≃ₗ[ℝ] Target :=
   (Module.evalEquiv ℝ C.ker).trans
-    ((encode.arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
+    (((encode).arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
       (LinearMap.toContinuousLinearMap.trans
         (InnerProductSpace.toDual ℝ Target).symm.toContinuousLinearEquiv.toLinearEquiv))
 
 theorem originalOpeningRiesz_pair (l : C.ker) (v : Target) :
-    ⟪originalOpeningRiesz W C l,v⟫_ℝ=encode.symm v l := by
-  let dual := ((encode.arrowCongr (LinearEquiv.refl ℝ ℝ)) ((Module.evalEquiv ℝ C.ker) l)).toContinuousLinearMap
+    ⟪originalOpeningRiesz W C l,v⟫_ℝ=(encode).symm v l := by
+  let dual := (((encode).arrowCongr (LinearEquiv.refl ℝ ℝ)) ((Module.evalEquiv ℝ C.ker) l)).toContinuousLinearMap
   calc
     _ = dual v := InnerProductSpace.toDual_symm_apply
     _ = _ := rfl
@@ -85,7 +85,7 @@ theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : 
         Surjective (intrinsicTerminalSchur W D C (direction y)) ∧
         (y.1≠0 → finrank ℝ (rightAt W C (direction y))=2) := by
   let B₀ := operator u
-  let move := operator.comp D.subtypeL
+  let move := (operator).comp D.subtypeL
   let r' (i : Fin 2) : B₀.ker := ⟨(r₀ i:X),by
     change (r₀ i:X)∈(operator u).ker
     simpa only [originalDirectionOperator_ker] using (r₀ i).property⟩
@@ -101,14 +101,14 @@ theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : 
     r' ri (φ a) (φ c₀) (φ c₁) li
   let direction (y : ℝ×ℝ) := u+(ψ y:X)
   have identity (y : ℝ×ℝ) : B₀+move (ψ y)=operator (direction y) :=
-    (operator.map_add u (ψ y:X)).symm
+    ((operator).map_add u (ψ y:X)).symm
   have read (v : X) : sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ=sign*kernelForm W C τ v v :=
     congrArg (fun x : ℝ => sign*x) (read_opening_pair W C τ v v)
   have center : direction (0,0)=u := by simp [direction,(startR 0).1]
   have sm := opened.self_of_nhds.1
   have cont : ContinuousAt direction (0,0) := continuousAt_const.add (D.subtypeL.continuousAt.comp sm.continuousAt)
   have cs : Continuous (fun v : X => sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ) :=
-    continuous_const.mul (continuous_const.inner (operator.continuous.clm_apply continuous_id))
+    continuous_const.mul (continuous_const.inner ((operator).continuous.clm_apply continuous_id))
   have nearby : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),0<sign*⟪originalOpeningRiesz W C τ,operator (direction y) (direction y)⟫_ℝ := by
     have h₀ : 0<sign*⟪originalOpeningRiesz W C τ,operator (direction (0,0)) (direction (0,0))⟫_ℝ := by
       rwa [center,read]
@@ -193,7 +193,7 @@ local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -202,7 +202,7 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
@@ -214,8 +214,8 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow D raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
@@ -229,7 +229,7 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -250,20 +250,20 @@ section Patch
 variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "BaseOp" P => (P.compression P.center)
+local notation "Velocities" P:arg => (Label → Nrm (μ (P).center.2).1.1)
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "BaseOp" P:arg => ((P).compression (P).center)
 local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "Kmark" s:arg => sprayMark ord (μ (s).1)
 local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
