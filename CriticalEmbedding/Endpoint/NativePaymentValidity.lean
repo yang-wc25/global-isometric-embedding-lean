@@ -101,7 +101,8 @@ theorem inner_fraction_of_copy (σ ds : Site → M → ℝ)
   apply fraction_full_of_off «D»
   intro s hs
   by_contra nz
-  have one : ds s x=1 := interior_subset (nested s (subset_tsupport _ nz))
+  have one := interior_subset (nested s (subset_tsupport _ nz))
+  change ds s x = 1 at one
   exact good ⟨s,subset_tsupport _ (one.trans_ne one_ne_zero),by rw [show upperSiteLabel s=i from hs,slot]⟩
 
 private theorem optional_mask_kills_point (sf : OldLine n → M → ℝ) (ds : Site → M → ℝ)
@@ -148,7 +149,8 @@ theorem old_pair_full_inner_strength
   apply fraction_full_of_off «D»
   intro s name
   by_contra nz
-  have one : ds s x=1 := interior_subset (nested s (subset_tsupport _ nz))
+  have one := interior_subset (nested s (subset_tsupport _ nz))
+  change ds s x = 1 at one
   fin_cases h
   · exact left (optional_mask_kills_point «D» sf ds s _ j.val.1
       (retainedPairLeft (oldRetainedLines n pos) j).property name x one)
@@ -256,7 +258,8 @@ theorem whole_invoice_inner_fraction {Nmin : Fin 2 → ℕ} (z : NativeInteger n
   classical
   intro data G old pairs plan p size evt x active
   have onOuter (s : Site) (hx : inv x∈tsupport (d s)) : inv x∈tsupport (ds s) := by
-    have one : ds s (inv x)=1 := interior_subset (outer s hx)
+    have one := interior_subset (outer s hx)
+    change ds s (inv x) = 1 at one
     exact subset_tsupport _ (one.trans_ne one_ne_zero)
   cases evt with
   | inr o =>
@@ -445,8 +448,8 @@ theorem native_payment_validity {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos 
       have off : donorFraction σ upperSiteLabel a.1.val (inv (v.point y))=0 := by
         apply on_closed_support _ (v.main.mask (.inr a) ∘ v.point) 0 y (fractionAt _ y hy) mark
         intro q nonzero
-        have «on» : σ a.2.1.val (inv (v.point q))=1 :=
-          interior_subset ((layer a.2.1.val).1 (subset_tsupport _ nonzero))
+        have «on» := interior_subset ((layer a.2.1.val).1 (subset_tsupport _ nonzero))
+        change σ a.2.1.val (inv (v.point q)) = 1 at «on»
         exact Finset.prod_eq_zero (Finset.mem_filter.mpr ⟨Finset.mem_univ a.2.1.val,owner⟩) (by rw [«on»,sub_self])
       have different : a.1.val≠j.castSucc := by
         intro same
@@ -534,7 +537,9 @@ theorem innerTerminalFields_of_candidate (z : NativeInteger n pos Nmin) (m : Mas
       upperSiteLabel positive i.castSucc,?_,inverse_physicalDonorWeight_uniform σ (fun s => (smooth s).2)
       upperSiteLabel positive,fun i => multiplier_times_weight σ (fun s => (smooth s).2)
       upperSiteLabel positive i.castSucc,prior.2.2.2.2.1,sep,installed,deformed,mean⟩
-  exact fun s x hx => physicalDonorWeight_on_mark σ upperSiteLabel strength s x (interior_subset (marked s hx))
+  intro s x hx
+  have plateau := interior_subset (marked s hx)
+  exact physicalDonorWeight_on_mark σ upperSiteLabel strength s x plateau
 
 /-- On the actual native chart the inverse selected for an ordinary
 invoice is the inverse appearing in its four-part metric debit. The
@@ -701,7 +706,8 @@ theorem innerMultiplier_siteAmplitude (d σ : Site → M → ℝ)
   · simp only [if_pos owns]
     by_cases live : d s x=0
     · rw [live,mul_zero]
-    · have «on» : σ s x=1 := interior_subset (marked s (subset_tsupport _ live))
+    · have «on» := interior_subset (marked s (subset_tsupport _ live))
+      change σ s x = 1 at «on»
       have off : donorFraction σ upperSiteLabel i x=0 :=
         Finset.prod_eq_zero (Finset.mem_filter.mpr ⟨Finset.mem_univ s,owns⟩) (by rw [«on»,sub_self])
       simp [physicalLeftMultiplier,off]
