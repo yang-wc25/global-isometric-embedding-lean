@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49036568233",
+  "timestamp_utc": "2026-12-12T22:55:31Z",
+  "commit_sha": "19db6e7edbc86afc47f58de6c32b44496b30ad18",
+  "worker_session": "gh-actions-49036568233",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGaussianFullPencil"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalChartCotangentEquiv",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_polar_ext",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussian_full_shape_pencil",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussian_full_shape_tables",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledCubicRowsAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledCubicRowsAt.output_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledCubicRowsAt.native_center",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeWeakOutputRead",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledWeakCubicSuccess",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledWeakCubicSuccess.forget",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledWeakCubicSuccess.native_center",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.InstalledWeakCubicSuccess.output_center",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.weakNormalCovector_from_native",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussian_metric_weak_read"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGaussianFullPencil.lean": {
+      "bytes": 48189,
+      "git_blob_sha": "9e3bfe48725a36c751a850e7d4203ccdaf89d1ba"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 133.91,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGaussianFullPencil",
+      "exit_code": 1,
+      "duration_sec": 131.25,
+      "output_bytes": 3200771
+    }
+  ]
+}
