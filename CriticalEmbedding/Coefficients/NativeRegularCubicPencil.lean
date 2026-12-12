@@ -11,6 +11,7 @@ Their target dimensions agree on the square pencil.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -34,26 +35,8 @@ local notation "coord" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
 /-- Coordinate the algebraic functional on the original kernel after both
 direction arguments have been evaluated. -/
 def originalDirectionOperator : X →L[ℝ] (X →L[ℝ] Y) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun u => ((coord).toLinearMap.comp (pencilAt W C u)).toContinuousLinearMap
-      map_add' := fun u v => by
-        apply ContinuousLinearMap.ext
-        intro b
-        change coord (pencilAt W C (u+v) b)=coord (pencilAt W C u b)+coord (pencilAt W C v b)
-        rw [←map_add]
-        congr 1
-        ext l
-        change (kernelForm W C l) (u+v) b=(kernelForm W C l) u b+(kernelForm W C l) v b
-        rw [map_add,LinearMap.add_apply]
-      map_smul' := fun a u => by
-        apply ContinuousLinearMap.ext
-        intro b
-        change coord (pencilAt W C (a • u) b)=a • coord (pencilAt W C u b)
-        rw [←map_smul]
-        congr 1
-        ext l
-        change (kernelForm W C l) (a • u) b=a • (kernelForm W C l) u b
-        rw [map_smul,LinearMap.smul_apply] }
+  let F := (rightKernelFamily W C).compr₂ (coord).toLinearMap
+  ((LinearMap.toContinuousLinearMap : (X →ₗ[ℝ] Y) ≃ₗ[ℝ] (X →L[ℝ] Y)).toLinearMap.comp F).toContinuousLinearMap
 
 local notation "op" => originalDirectionOperator W C
 
@@ -141,7 +124,8 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
     exact original_schur_normal_zero_iff W C P u v
   · have kernel : B.ker=rightAt W C u := originalDirectionOperator_ker W C u
     have orth := B.range.finrank_add_finrank_orthogonal
-    have hB := B.toLinearMap.finrank_range_add_finrank_ker
+    have hB : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ X :=
+      B.toLinearMap.finrank_range_add_finrank_ker
     have left := leftAt_finrank_eq_rightAt_of_square W C square u
     have codim : finrank ℝ B.rangeᗮ=finrank ℝ (leftAt W C u) := by
       have hy := operator_space_finrank W C
@@ -226,8 +210,9 @@ theorem normalized_sheet_immersion {V T : Type*}
     (inv : ∀ y∈U,read (ψ y)=y) (y : T) (hy : y∈U) :
     Injective (fderiv ℝ (fun t => u+(ψ t : V)) y) := by
   have dψ := (an y hy).differentiableAt.hasFDerivAt
-  have recover : (read ∘ ψ)=ᶠ[𝓝 y] id :=
-    (openU.mem_nhds hy).mono fun t ht => inv t ht
+  have recover : (read ∘ ψ)=ᶠ[𝓝 y] id := by
+    filter_upwards [openU.mem_nhds hy] with t ht
+    exact inv t ht
   have chain : read.comp (fderiv ℝ ψ y)=ContinuousLinearMap.id ℝ T :=
     (read.hasFDerivAt.comp y dψ).unique ((hasFDerivAt_id y).congr_of_eventuallyEq recover)
   have inj : Injective (fderiv ℝ ψ y) := by
@@ -277,6 +262,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -338,7 +325,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -346,7 +333,8 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -356,7 +344,7 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- Through a normalized regular direction of the actual measured
 pencil there is a full local real analytic sheet. Its bad charts use
@@ -453,7 +441,7 @@ theorem original_regular_cubic_charts_on_window
   obtain ⟨one,two⟩ := bounds _ sub
   exact ⟨c,hx,hp,dimension,one,two,sheet⟩
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_schur_normal_zero_iff
 #print axioms original_schur_normal_onto_iff
