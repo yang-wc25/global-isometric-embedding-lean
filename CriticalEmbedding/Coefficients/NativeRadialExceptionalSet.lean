@@ -217,7 +217,7 @@ theorem slice_radial_branch {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   have non : (0 : RealChartSpace a)∈V := by simpa only [V,mem_preimage,t,map_zero,add_zero] using hz
   let φ := e ∘ b.map ∘ t
   refine ⟨V,φ,b.isOpen_domain.preimage smooth.continuous,⟨0,non⟩,?_,?_,?_⟩
-  · exact e.contDiff.comp_contDiffOn ((fun y hy => ((b.analytic y hy).contDiffAt.of_le (by simp)).contDiffWithinAt :
+  · exact e.contDiff.comp_contDiffOn ((fun y hy => ((b.analytic y hy).contDiffAt (n := ∞)).contDiffWithinAt :
         ContDiffOn ℝ ∞ b.map b.domain).comp smooth.contDiffOn (fun _ hy => hy))
   · intro x hx
     have dt : HasFDerivAt t j x := by simpa only [zero_add] using (hasFDerivAt_const z x).add j.hasFDerivAt
