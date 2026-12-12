@@ -161,19 +161,10 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
     letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
     exact operatorDualDimension (leftAt W C u) (rightAt W C u)
 
-private theorem radial_onto_aux {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (L : X →L[ℝ] Z) (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
-    (hu : piv.read u = 1) (radial : L u = 0)
-    (onP : Surjective (fun v : P => L (v : X))) :
-    Surjective (fun v : piv.read.ker => L (v : X)) := by
-  intro y
-  obtain ⟨v,hv⟩ := onP y
-  refine ⟨⟨(v:X) - piv.read (v:X) • u, ?_⟩, ?_⟩
-  · change piv.read ((v:X) - piv.read (v:X) • u) = 0
-    simp [hu]
-  · change L ((v:X) - piv.read (v:X) • u) = y
-    rw [map_sub, map_smul, radial, smul_zero, sub_zero]
-    exact hv
+private theorem radial_difference_mem (piv : CubicWitnessPivot X ℝ) (u v : X)
+    (hu : piv.read u = 1) : v - piv.read v • u ∈ piv.read.ker := by
+  change piv.read (v - piv.read v • u) = 0
+  simp [hu]
 
 set_option maxHeartbeats 1000000 in
 private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
@@ -183,7 +174,12 @@ private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : Cubic
   let L := (rankQNormalBlock B).comp op
   have radial : L u = 0 := rankQBlockD_self B
   have onto : Surjective (fun v : P => L (v : X)) := onP
-  exact radial_onto_aux L P u piv hu radial onto
+  intro y
+  obtain ⟨v,hv⟩ := onto y
+  refine ⟨⟨(v:X) - piv.read (v:X) • u, radial_difference_mem piv u v hu⟩, ?_⟩
+  change L ((v:X) - piv.read (v:X) • u) = y
+  rw [map_sub, map_smul, radial, smul_zero, sub_zero]
+  exact hv
 
 set_option maxHeartbeats 1400000 in
 /-- The chart retains the inverse readout on the original affine
