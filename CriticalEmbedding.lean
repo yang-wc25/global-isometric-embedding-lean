@@ -37111,6 +37111,216 @@ theorem registered_radial_ticket_window [DecidableEq L]
 
 #print axioms registered_radial_ticket_window
 
+section RegisteredFourthMaterial
+open Installation.PolarGap
+local notation "MaterialWeight" => MixedPhysicalWeight (ℕ⊕ℕ) n M
+
+/-- A single positive entry for both fourth-order purchases. It depends
+only on the announced prices and can be supplied before the failed state
+or the new Gaussian partition is known. -/
+def registeredRadialMaterialCap (frame : ℕ)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (A : BufferedScalarAtlas L n M)
+    (geometry : MixedPriceGeometry A) (N degree sheets : ℕ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (mass joint rate value cap γ slow radius cost coord : ℝ)
+    (hr : 0 < rate) (hγ : 0 < γ) (rowCost invCost : ℝ) : Pos :=
+  let p := nativeGridFeedbackDepth n stage-520
+  let x := exists_registered_fourth_threshold frame tensor A geometry p N (degree+1) sheets
+    par mass joint rate value cap γ slow hr hγ rowCost invCost
+  let y := exists_registered_fourth_angular_threshold tensor A geometry p N degree sheets
+    par mass joint rate value cap γ slow radius cost coord hr hγ
+  ⟨min x.choose y.choose,lt_min x.choose_spec.1 y.choose_spec.1⟩
+
+private theorem registered_radial_packet_exists {s degree slots : ℕ} {arity : Fin s → ℕ}
+    {reserve : ℝ} (pos : 0 < reserve) (strata : RadialMomentStrata arity degree slots reserve) :
+    Nonempty (RadialFixedMomentPacket arity degree slots) := by
+  obtain ⟨U,mass,build⟩ := strata
+  have hit (j : Fin slots) : (U j).Nonempty :=
+    nonempty_of_measure_ne_zero ((ENNReal.ofReal_pos.mpr pos).trans_le (mass j).2).ne'
+  choose node inside using hit
+  obtain ⟨packet,_⟩ := build node inside
+  exact ⟨packet⟩
+
+/-- Read the frozen derivatives, dimensions, packet strata and coordinate
+bounds from the same registered room. The additional radial coordinate is
+included in the coordinate comparisons, but not in the old angular rule. -/
+theorem registered_room_angular_material
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {i : L} {radius : ℝ} {x : M}
+    {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met
+      (nativeRadialLaws (ordinaryLaw i)) (nativeRadialBodies (ordinaryBody i)) radius x}
+    (trace : OriginalRadialRoomTrace (δ₁:=δ₁) fullBank R true)
+    {degrees observer : ℕ → ℕ} {angular : ℕ → ℝ} {coord : ℝ}
+    (inventory : fullBank.RadialAngularInventory degrees observer coord angular)
+    (stage slots : ℕ) (reserve speed : ℝ) (positive : 0 < reserve)
+    (counted : R.packet.count ≤ ∑ o : L, Fintype.card (fullBank.Label o true))
+    (layouts : ∀ c ≤ ∑ o : L, Fintype.card (fullBank.Label o true), ∀ a : Fin c → ℕ,
+      (∀ j, a j ≤ fullBank.momentArityBound) →
+        RadialMomentStrata a (degrees stage) slots reserve ∧
+        Real.sqrt ((radialMomentHaar a).real univ)*Real.sqrt slots ≤ speed) :
+    (∀ k ≤ observer stage, R.packet.FrozenAngularJets (degrees stage+1+k) (angular stage)) ∧
+    ∃ a : Fin R.packet.count → ℕ, R.packet.arity = (fun j ↦ a j+1) ∧
+      (‖(nativeMomentEuclidean (fun j ↦ a j+1)).toContinuousLinearMap‖ ≤ coord ∧
+       ‖(nativeMomentEuclidean (fun j ↦ a j+1)).symm.toContinuousLinearMap‖ ≤ coord) ∧
+      RadialMomentStrata a (degrees stage) slots reserve ∧
+      Real.sqrt ((radialMomentHaar a).real univ)*Real.sqrt slots ≤ speed ∧
+      Nonempty (RadialFixedMomentPacket a (degrees stage) slots) := by
+  have old := OriginalRadialRoomTrace.to_unregistered (anchors:=fullBank) trace
+  obtain ⟨a,layout,strata,bound⟩ := OriginalRadialRoomTrace.moment_strata (anchors:=fullBank)
+    old (degrees stage) slots reserve speed counted layouts
+  have coordinates := inventory.2.1 _ counted (fun j ↦ a j+1)
+    (fun j => (layout j).symm.le.trans (OriginalRadialRoomTrace.arity_le (anchors:=fullBank) old j))
+  exact ⟨inventory.2.2.2 stage i site x radius R old (fun _ _ => Set.Subset.rfl),
+    a,funext layout,coordinates,strata,bound,registered_radial_packet_exists positive strata⟩
+
+#print axioms registeredRadialMaterialCap
+#print axioms registered_room_angular_material
+
+/-- Apply the fourth solve to the original room witnesses. The partition
+is chosen before the packets. The mask estimate uses this new partition
+and the actual exit width. All admissible packet choices remain available
+to the simultaneous frequency selection. -/
+theorem registered_radial_terminal_from_inventory [DecidableEq L]
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+      (r*site.amplitude^par.β) x)
+    (grades degrees : ℕ → ℕ) (coord : ℝ) (angular : ℕ → ℝ)
+    (inventory : fullBank.RadialAngularInventory degrees
+      (fun k => quarticFeedbackBase (grades k) (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc)
+      coord angular)
+    (degree : (9/8:ℝ) < ((degrees stage+1:ℕ):ℝ)*par.β)
+    (slots : ℕ) (reserve speed : ℝ) (positive : 0 < reserve)
+    (layouts : ∀ c ≤ ∑ o : L, Fintype.card (fullBank.Label o true), ∀ a : Fin c → ℕ,
+      (∀ j, a j ≤ fullBank.momentArityBound) →
+        RadialMomentStrata a (degrees stage) slots reserve ∧
+        Real.sqrt ((radialMomentHaar a).real univ)*Real.sqrt slots ≤ speed)
+    (joint rate value cap γ slow : ℝ) (hr : 0 < rate) (hγ : 0 < γ) (rowCost invCost : ℝ)
+    (oneSlow : 1 ≤ slow)
+    (charted : ∀ i, (site.atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
+    (cover : ∀ i, originalCutoffBody site.atlas chart i ⊆ interior (site.window i))
+    (width : site.exponent = blockExponent stage + 2*par.β)
+    (flight : RegisteredFlightGain par site.amplitude)
+    (det : Fin 3 → Pos) (phase : (ℕ⊕ℕ) → M → ℝ) (wave : (ℕ⊕ℕ) → ℝ)
+    (U V Z : MaterialWeight) (uLabel : U.label = sampledPrimaryLabel) :
+    let a := site.amplitude
+    let e := blockExponent stage
+    let N := grades stage
+    let deg := degrees stage
+    let count := ∑ o : L, Fintype.card (fullBank.Label o true)
+    let mass := fullBank.productMassFee
+    let depth := nativeGridFeedbackDepth n stage
+    let p := depth-520
+    let J₀ := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage N)
+      depth (0:Fin 2).castSucc+3
+    let t := (1+32:ℝ)*a^(e/2-par.β-(e/640-par.β))
+    ∀ ht : 0 < t/128,
+    (∀ x : M, (R x).packet.count ≤ count) →
+    (∀ x : M, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (R x) true ∧
+      PurchasedNormalRowBounds (R x).normal met J₀ (R x).packet.window t rowCost invCost) →
+    (∀ x : M, (R x).FourthReceipt J₀ count ⟨t/128,ht⟩ t cap γ slow) →
+    (∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
+      ∀ D ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ D joint) →
+    let J := N+p+5
+    let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
+    let d₀ := Real.sqrt (secondaryAmplitude a^e)
+    let geometry : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let prices := registeredFourthPrices j₀ site.atlas geometry J count mass joint rate value
+      cap (γ/2) slow hr (half_pos hγ)
+    let scalar := gain*prices.1
+    let step : Pos := ⟨d₀*a^par.β,(registered_fourth_charges par site.positive site.small degree).2.2.1⟩
+    a ≤ (registeredRadialMaterialCap qFrame j₀ site.atlas geometry N deg count par mass joint
+      rate value cap γ slow r (angular stage) coord hr hγ rowCost invCost:ℝ) →
+    let base := site.fourthExit stage
+    let live := base.withMaterialPhases phase wave
+    let T := mixedFourthZeroTensor live U V Z
+    ∀ bill : ℝ, bill ≤ 1 →
+    (∀ o z, z ∈ site.obs o → ∃ O, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart o).target ∧
+      ForcingJet (quarticFeedbackSourceOrder N depth 2) w O {z}
+        (gain⁻¹ • chartTensorField (site.chart o) T.val) bill) →
+    (∀ i, ∃ (b : L) (palette : Finset (ℕ⊕ℕ)) (O : Set X),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b)) →
+    ∃ reg : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target,
+    ∃ fit : ∀ x : M, 32*(w:ℝ) ≤ (R x).radius,
+    let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+    ∃ E₀ : ReachedGaussianPartition F, E₀.width = (fun x ↦ (F x).radius/2) ∧
+      E₀.PhysicalBumps F w ∧
+    (∀ i : ↥E₀.labels, ∀ j : ℕ, ∀ ell : Pos, (ell:ℝ) ≤ base.δ → ∀ O Z₀ : Set X,
+      ForcingJet j ell O Z₀ (materialChartPart (site.chart (owner i.val)) (E₀.amplitude F i))
+        (materialNativeAmplitudePrice site.atlas geometry j)) ∧
+    ∃ arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ,
+    ∃ layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1,
+    (∀ i, RadialMomentStrata (arity i) deg slots reserve ∧
+      Real.sqrt ((radialMomentHaar (arity i)).real univ)*Real.sqrt slots ≤ speed) ∧
+    Nonempty (∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+      RadialFixedMomentPacket (arity i) deg slots) ∧
+    ∀ (order : ℕ) (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+      RadialFixedMomentPacket (arity i) deg slots),
+    let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary F order p scalar par.secondary
+      (x:=e) (Or.inl rfl) i d₀ step
+    let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => base.δ)
+    ∀ C₀ : MaterialWeight, C₀.weight.mean = 0 →
+    (∀ i, ∃ (b : L) (palette : Finset (ℕ⊕ℕ)) (O : Set X),
+      C₀.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)) →
+    RadialTerminal site phase wave stage N U V Z W C₀ := by
+  intro a e N deg count mass depth p J₀ t ht counts traced receipts rooms J w gain d₀ geometry
+    prices scalar step entry base live T bill cheap paid prior
+  have material (x : M) := registered_room_angular_material (fullBank:=fullBank)
+    (traced x).1 inventory stage slots reserve speed positive (counts x) layouts
+  have frozen (x : M) (k : ℕ) (hk : k ≤ N) :=
+    (material x).1 k (hk.trans (quarticFeedbackBase_ge N depth (0:Fin 2).castSucc))
+  have enough : N+p+5 ≤ J₀ := by
+    change N+p+5 ≤ N+p+3+2*(depth+1)+3
+    omega
+  have nn : 0 ≤ r*a^par.β :=
+    mul_nonneg (δpos.le.trans δsmall) (Real.rpow_nonneg site.positive.le _)
+  have inside (o : L) : site.obs o ⊆ CenteredGaussianMenu.sourceInterior site o :=
+    observed_inside_physical_source site chart charted cover o
+  have thin : (w:ℝ) ≤ t/128 :=
+    (registered_flight_grid_gain par site width ⟨t/128,ht⟩ rfl flight).2.1
+  let xPrice := exists_registered_fourth_threshold qFrame j₀ site.atlas geometry p N (deg+1) count
+    par mass joint rate value cap γ slow hr hγ rowCost invCost
+  let yPrice := exists_registered_fourth_angular_threshold j₀ site.atlas geometry p N deg count
+    par mass joint rate value cap γ slow r (angular stage) coord hr hγ
+  have below : a ≤ min xPrice.choose yPrice.choose := entry
+  obtain ⟨reg,fit,E₀,kept,bumps,solve⟩ := registered_radial_terminal R par N deg count J₀
+    degree enough mass joint rate value cap γ slow hr hγ rowCost invCost fullBank.productMassFee_one
+    oneSlow r (angular stage) coord nn rfl inventory.1 inside t ht thin counts (fun x => (traced x).2)
+    receipts rooms frozen (registeredPhysicalSeed det) (by norm_num [registeredPhysicalSeed])
+    (by norm_num [registeredPhysicalSeed]) phase wave U V Z width uLabel
+    (below.trans (min_le_left _ _)) (below.trans (min_le_right _ _)) bill cheap paid prior
+  let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+  refine ⟨reg,fit,E₀,kept,bumps,?_,?_⟩
+  · intro i j ell le O Z₀
+    have old : site.δ ≤ a^e := by
+      change a^site.exponent ≤ a^e
+      rw [width]
+      exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        (le_add_of_nonneg_right (mul_nonneg (by norm_num) par.beta_pos.le))
+    have small : (w:ℝ) ≤ 1 :=
+      (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le)).trans_eq Real.sqrt_one
+    have last : a^e ≤ (w:ℝ) := (Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)).symm.le.trans
+      (by rw [pow_two]; exact mul_le_of_le_one_right w.property.le small)
+    exact E₀.charged_source_mask_jet F i j w ell
+      (le.trans ((site.fourthExit_width par width).2.trans (old.trans last))) bumps site.smallScale O Z₀
+  let arity := fun i : ↥E₀.labels => (material i.val).2.choose
+  have selected (i : ↥E₀.labels) := (material i.val).2.choose_spec
+  let layout := fun i : ↥E₀.labels => (selected i).1
+  refine ⟨arity,layout,fun i => ⟨(selected i).2.2.1,(selected i).2.2.2.1⟩,
+    ⟨fun i _ => Classical.choice (selected i).2.2.2.2⟩,?_⟩
+  intro order packets prim atoms W C₀ zero mixed
+  exact solve order arity layout (fun i => (selected i).2.1) slots packets
+    (fun _ => base.δ) C₀ zero mixed
+
+#print axioms registered_radial_terminal_from_inventory
+end RegisteredFourthMaterial
+
 end OriginalRegisterReading
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
