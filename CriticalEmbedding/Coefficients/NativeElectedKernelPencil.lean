@@ -210,6 +210,19 @@ private theorem registeredKernelReadings {A W V Z U : Type*}
   let e := (LinearEquiv.ofInjective output inj).trans (LinearEquiv.ofEq _ _ rangeO)
   exact ⟨e,mixed,fun t u => (mixed t u u).trans (diag (read (T t)).val u)⟩
 
+-- Express all three comparisons before transporting the material carrier.
+private abbrev transportedKernelReadings {X Z V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup Z] [Module ℝ Z] [FiniteDimensional ℝ Z]
+    [AddCommGroup V] [Module ℝ V]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] Z)
+    (K : Submodule ℝ V) (pairing : V → X → X → ℝ) (square : V → X → ℝ) : Prop :=
+  ∃ e : C.ker ≃ₗ[ℝ] K,
+    (∀ Q u v, pencilAt W C u v Q = pairing (e Q).val u v) ∧
+    (∀ u v, v ∈ (pencilAt W C u).ker ↔ ∀ t : K, pairing t.val u v = 0) ∧
+    ∀ (t : K) (u : X) (sign : ℝ), 0 < sign * kernelForm W C (e.symm t) u u ↔
+      0 < sign * square t.val u
+
 private theorem compressionPencilReadings {A X Z K : Type*}
     [AddCommGroup A] [Module ℝ A]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -434,18 +447,16 @@ def ElectedPencilAt (b : Module.Basis (Fin n) ℝ Model) (ord : lo≤hi)
     (hq : (q,a)∈P.rawSource) (hit : sprayMark ord (μ a)=k),
     let s := (a,(P.rawRead (q,a)).2)
     let hs := P.within_support (materialRawDecode (n := n) q,a) hq
-    let W := materialCubicHeld (P.cubicOperator b s)
+    let W := materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
     let C₀ := P.cubicCompression b q s hs imm
     let cot := P.cotangentReindex s hs
     let Y : Submodule ℝ (Old (sprayMark ord (μ a)).1) :=
       Eq.ndrec (motive := fun j : Marks => Submodule ℝ (Old j.1)) K hit.symm
-    ∃ e : ↥(C₀.ker) ≃ₗ[ℝ] ↥Y,
-      (∀ (Q : ↥(C₀.ker)) (u v : Cov),pencilAt W C₀ u v Q=HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M (μ a).1.1)
-        (e Q).val (cot u) (cot v)) ∧
-      (∀ u v,v∈(pencilAt W C₀ u).ker ↔ ∀ t : ↥Y,HeldPencil.bilinear
-        (Stress.referenceNormalSprayStressQuadratic IM M (μ a).1.1) t.val (cot u) (cot v)=0) ∧
-      ∀ (t : ↥Y) (u : Cov) (sign : ℝ),0<sign*kernelForm W C₀ (e.symm t) u u ↔
-        0<sign*originalSquare (I := IM) (μ a).1.1 (cot u) t.val
+    transportedKernelReadings (X := Cov) (V := Old (sprayMark ord (μ a)).1) W C₀ Y
+      (fun t u v => HeldPencil.bilinear
+        (Stress.referenceNormalSprayStressQuadratic IM M (sprayMark ord (μ a)).1)
+        t (cot u) (cot v))
+      (fun t u => originalSquare (I := IM) (sprayMark ord (μ a)).1 (cot u) t)
 
 theorem OriginalFourRotation.pencil_at (b : Module.Basis (Fin n) ℝ Model) (ord : lo≤hi)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter)
@@ -467,6 +478,7 @@ end Cover
 #print axioms restrict_kernel_map
 #print axioms restrictedKernelImage
 #print axioms registeredKernelReadings
+#print axioms transportedKernelReadings
 #print axioms compressionPencilReadings
 #print axioms kernelDiagonal
 #print axioms materialAmbientKernel
