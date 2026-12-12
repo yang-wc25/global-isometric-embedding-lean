@@ -31,6 +31,10 @@ open CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Instal
 open CriticalEmbedding.Reference CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.Stress
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances InnerProductSpace
 
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
 open CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket
@@ -48,9 +52,9 @@ variable {Ord Ax Site Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
 with zero mask. The prescribed basis may be the local frame already
 chosen for the simultaneous raw election. -/
 theorem registered_carried_optional_primitive
-    (D : NativeInventory IM M n pos) (raw : D.Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
+    («D» : NativeInventory IM M n pos) (raw : «D».Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
     (z : NativeInteger n pos Nmin) (sf : OldLine n → M → ℝ)
-    (ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (foot : Eu n → M)
+    (ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (foot : Eu n → M)
     {Fib : Eu n → Type*} [∀ x, NormedAddCommGroup (Fib x)] [∀ x, InnerProductSpace ℝ (Fib x)]
     [∀ x, CompleteSpace (Fib x)] (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) Fib)
     (B : OldLine n → (x : Eu n) → Eu 4 →L[ℝ] Fib x)
@@ -59,8 +63,8 @@ theorem registered_carried_optional_primitive
     (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin rest)) (order : Fin (verticalSlotCount n) ≃ Fin (m+1))
     (data : Recipe M m k) (χ : Fin m → M → ℝ) (basis : ∀ x, Eu rest ≃ₗᵢ[ℝ] Fib x)
     (axes : Eu n → Eu q →ₗᵢ[ℝ] Eu p) (accel : M → Eu p) (y : Eu n) :
-    let F := registeredElectedFourier D raw z T foot
-    let four := registeredOptionalInventory D sf ds foot base
+    let F := registeredElectedFourier «D» raw z T foot
+    let four := registeredOptionalInventory «D» sf ds foot base
     ∀ w : Window (Register n) (Label four) Donor Copy n p p,
       w.main=carriedMainPacket (registeredFourSlotData F B) four L recv →
       (∀ i, axes y (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr i)))) =
@@ -70,9 +74,9 @@ theorem registered_carried_optional_primitive
         (H : Eu n → Matrix (Fin n) (Fin t) ℝ) (first : Fin s → Fin t → ℝ),
       let a := registeredNamedGroupData names order w f rows slots b H first y
       let x := w.point y
-      let φ := fun j => installedOptionalScalar D raw z j ∘ foot
+      let φ := fun j => installedOptionalScalar «D» raw z j ∘ foot
       let β := fun j => fderiv ℝ (φ j) x
-      let mask := fun j => installedOptionalMask D sf ds j (foot x)
+      let mask := fun j => installedOptionalMask «D» sf ds j (foot x)
       let angle := fun j => ((φ j x / (w.scale:ℝ) : ℝ) : Real.Angle)
       let G := fun j => (basis x).symm (B j x (fourHarmonicAccelerationColumn (angle j)))
       ∀ h, registeredPrimitiveResidual a h = ∑ j : OldLine n,
@@ -84,7 +88,7 @@ theorem registered_carried_optional_primitive
   rw [← registeredPrimitiveResidual_single]
   refine hv.trans (full.trans ?_)
   have hφ (j : OldLine n) : F.read (F.residualRow j)=φ j :=
-    registered_elected_residual_scalar D raw z T foot j
+    registered_elected_residual_scalar «D» raw z T foot j
   let term := fun j : OldLine n => originalMaskedSquareEntry (terminalCovectorBasis b) β mask j h • G j
   change (∑ l : ↥four.residual, _) = ∑ j, term j
   calc
@@ -102,10 +106,10 @@ theorem registered_carried_optional_primitive
 elected finite atlas. The output is the original masked-square table
 used by the signed group election. -/
 theorem registered_optional_sum_at_paid_mark
-    (D : NativeInventory IM M n pos) (raw : D.Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
+    («D» : NativeInventory IM M n pos) (raw : «D».Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
     (z : NativeInteger n pos Nmin) (sf : OldLine n → M → ℝ)
-    (ds : RetainedSite n (D.beforePulse+1) → M → ℝ) {lo hi : ℝ}
-    (T : NativeCompactMarkAtlas D.atlas n lo hi) (i : T.ids)
+    (ds : RetainedSite n («D».beforePulse+1) → M → ℝ) {lo hi : ℝ}
+    (T : NativeCompactMarkAtlas «D».atlas n lo hi) (i : T.ids)
     (a : HeldChartMark (Eu n) (n/20)) (ha : a∈T.K i) (scale : ℝ)
     (physical : (T.decode i a).2.1 = physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw)
       scale (T.decode i a).1)
@@ -114,12 +118,12 @@ theorem registered_optional_sum_at_paid_mark
     (V : OldLine n → Eu 4 →L[ℝ] Eu rest) :
     let c := (T.center i:M)
     let foot := (extChartAt IM c).symm
-    let φ := fun j => installedOptionalScalar D raw z j ∘ foot
+    let φ := fun j => installedOptionalScalar «D» raw z j ∘ foot
     let β := fun j => fderiv ℝ (φ j) x
-    let mask := fun j => installedOptionalMask D sf ds j (foot x)
+    let mask := fun j => installedOptionalMask «D» sf ds j (foot x)
     let θ := fun j => ((φ j x/scale : ℝ) : Real.Angle)
-    let β₀ := nativeChartTerminalLabel D raw z b c (terminalCovectorBasis b) a.1
-    let mask₀ := nativeChartTerminalMask D c sf ds a.1
+    let β₀ := nativeChartTerminalLabel «D» raw z b c (terminalCovectorBasis b) a.1
+    let mask₀ := nativeChartTerminalMask «D» c sf ds a.1
     ∀ h : Fin ((n+1).choose 2),
       (∑ j : OldLine n, originalMaskedSquareEntry (terminalCovectorBasis b) β mask j h •
         V j (fourHarmonicAccelerationColumn (θ j))) =
@@ -127,14 +131,14 @@ theorem registered_optional_sum_at_paid_mark
         V j (nativeFiniteAccelerationRows z a j 0) := by
   subst x
   intro c foot φ β mask θ β₀ mask₀ h
-  let F := registeredElectedFourier D raw z src foot
+  let F := registeredElectedFourier «D» raw z src foot
   have cov (j : OldLine n) : β j=β₀ j := by
-    have he : F.read (F.residualRow j)=φ j := registered_elected_residual_scalar D raw z src foot j
+    have he : F.read (F.residualRow j)=φ j := registered_elected_residual_scalar «D» raw z src foot j
     rw [show β j=fderiv ℝ (F.read (F.residualRow j)) a.1 from congrArg (fun g => fderiv ℝ g a.1) he.symm]
-    exact registered_optional_chart_covector D raw z src b c a.1 j
+    exact registered_optional_chart_covector «D» raw z src b c a.1 j
   have hpoint : (T.decode i a).1=foot a.1 := (T.decode_values i a ha).1
   have eqAngle (j : OldLine n) : nativeFiniteMarkedAngle z a j=θ j := by
-    simpa only [hpoint,θ,φ,Function.comp_apply] using native_finite_acceleration_material_angle D z raw T i a ha scale physical j
+    simpa only [hpoint,θ,φ,Function.comp_apply] using native_finite_acceleration_material_angle «D» z raw T i a ha scale physical j
   apply Finset.sum_congr rfl
   intro j _
   change originalMaskedSquareEntry (terminalCovectorBasis b) β mask j h • _ =
@@ -144,10 +148,10 @@ theorem registered_optional_sum_at_paid_mark
 /-- The same registered datum and the same graph-fiber coordinates give
 the primitive table required by the signed election at the physical mark. -/
 theorem registered_carried_native_primitive_at
-    (D : NativeInventory IM M n pos) (raw : D.Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
+    («D» : NativeInventory IM M n pos) (raw : «D».Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
     (z : NativeInteger n pos Nmin) (sf : OldLine n → M → ℝ)
-    (ds : RetainedSite n (D.beforePulse+1) → M → ℝ) {lo hi : ℝ}
-    (atlas : NativeCompactMarkAtlas D.atlas n lo hi) (i : atlas.ids)
+    (ds : RetainedSite n («D».beforePulse+1) → M → ℝ) {lo hi : ℝ}
+    (atlas : NativeCompactMarkAtlas «D».atlas n lo hi) (i : atlas.ids)
     (a₀ : HeldChartMark (Eu n) (n/20)) (ha : a₀∈atlas.K i)
     {Fib : Eu n → Type*} [∀ x, NormedAddCommGroup (Fib x)] [∀ x, InnerProductSpace ℝ (Fib x)]
     [∀ x, CompleteSpace (Fib x)] (T : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) Fib)
@@ -158,8 +162,8 @@ theorem registered_carried_native_primitive_at
     (data : Recipe M m k) (χ : Fin m → M → ℝ) (basis : ∀ x, Eu rest ≃ₗᵢ[ℝ] Fib x)
     (axes : Eu n → Eu q →ₗᵢ[ℝ] Eu p) (accel : M → Eu p) (y : Eu n) :
     let foot := (extChartAt IM (atlas.center i:M)).symm
-    let F := registeredElectedFourier D raw z T foot
-    let four := registeredOptionalInventory D sf ds foot base
+    let F := registeredElectedFourier «D» raw z T foot
+    let four := registeredOptionalInventory «D» sf ds foot base
     ∀ w : Window (Register n) (Label four) Donor Copy n p p,
       w.main=carriedMainPacket (registeredFourSlotData F B) four L recv →
       (∀ i, axes y (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr i)))) =
@@ -173,15 +177,15 @@ theorem registered_carried_native_primitive_at
       let a := registeredNamedGroupData names order w f rows slots b H first y
       let x := w.point y
       let db := terminalCovectorBasis b
-      let β := nativeChartTerminalLabel D raw z b (atlas.center i:M) db a₀.1
-      let mask := nativeChartTerminalMask D (atlas.center i:M) sf ds a₀.1
+      let β := nativeChartTerminalLabel «D» raw z b (atlas.center i:M) db a₀.1
+      let mask := nativeChartTerminalMask «D» (atlas.center i:M) sf ds a₀.1
       let G := fun j => (basis x).symm (B j x (nativeFiniteAccelerationRows z a₀ j 0))
       ∀ h, registeredPrimitiveResidual a h = ∑ j : OldLine n, originalMaskedSquareEntry db β mask j h • G j := by
   intro foot F four w hw shared point physical f rows slots b H first a x db β mask G h
-  let C := fun j : OldLine n => (basis x).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp (B j x)
-  exact (registered_carried_optional_primitive D raw z sf ds foot T B base L recv names order data χ basis
+  let C : OldLine n → Eu 4 →L[ℝ] Eu rest := fun j => (basis x).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp (B j x)
+  exact (registered_carried_optional_primitive «D» raw z sf ds foot T B base L recv names order data χ basis
     axes accel y w hw shared rows slots b H first h).trans
-    (registered_optional_sum_at_paid_mark D raw z sf ds atlas i a₀ ha (w.scale:ℝ) physical T b x point C h)
+    (registered_optional_sum_at_paid_mark «D» raw z sf ds atlas i a₀ ha (w.scale:ℝ) physical T b x point C h)
 
 end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_carried_optional_primitive
