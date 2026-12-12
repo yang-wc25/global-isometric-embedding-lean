@@ -2101,3 +2101,662 @@ theorem quarticModeBill_of_active_prices
 #print axioms quarticModeBill_of_active_prices
 end CriticalEmbedding.Convergence
 end
+
+namespace CriticalEmbedding.Convergence
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+
+variable {κ : Type*} [DecidableEq κ]
+
+private theorem integerPrimaryLetters_project {P : Finset κ} (Q : Finset κ)
+    {x : κ →₀ ℤ} (letter : x ∈ integerPrimaryLetters P) :
+    ∃ y ∈ integerPrimaryLetters Q, ∀ i, y i = if i ∈ Q then x i else 0 := by
+  have single (j : κ) (s : ℤ) (sign : s = 1 ∨ s = -1) :
+      ∃ y ∈ integerPrimaryLetters Q, ∀ i,
+        y i = if i ∈ Q then (Finsupp.single j s : κ →₀ ℤ) i else 0 := by
+    by_cases hj : j ∈ Q
+    · refine ⟨Finsupp.single j s,(mem_integerPrimaryLetters Q _).2 (Or.inr ⟨j,hj,?_⟩),?_⟩
+      · rcases sign with rfl | rfl
+        · exact Or.inl rfl
+        · exact Or.inr rfl
+      intro i
+      by_cases hi : i ∈ Q
+      · rw [if_pos hi]
+      have ne : j ≠ i := fun eq ↦ hi (eq ▸ hj)
+      simp [hi,Finsupp.single_apply,ne,Ne.symm ne]
+    · refine ⟨0,(mem_integerPrimaryLetters Q _).2 (Or.inl rfl),?_⟩
+      intro i
+      by_cases hi : i ∈ Q
+      · have ne : i ≠ j := fun eq ↦ hj (eq ▸ hi)
+        simp [hi,Finsupp.single_apply,ne,Ne.symm ne]
+      · simp [hi]
+  rcases (mem_integerPrimaryLetters P _).1 letter with rfl | ⟨j,_,rfl | rfl⟩
+  · exact ⟨0,(mem_integerPrimaryLetters Q _).2 (Or.inl rfl),fun i ↦ by simp⟩
+  · exact single j 1 (Or.inl rfl)
+  · exact single j (-1) (Or.inr rfl)
+
+/-- Erase each letter outside the new palette by replacing it with a
+zero slot. This preserves the word length even if erased letters cancel. -/
+theorem integerPrimaryWords_project {P : Finset κ} (Q : Finset κ) {k : ℕ} {m : κ →₀ ℤ}
+    (word : m ∈ integerPrimaryWords P k) :
+    ∃ y ∈ integerPrimaryWords Q k, ∀ i, y i = if i ∈ Q then m i else 0 := by
+  induction k generalizing m with
+  | zero =>
+    have hm : m = 0 := by simpa [integerPrimaryWords] using word
+    exact ⟨0,integerPrimaryWords_zero_mem Q 0,fun i ↦ by simp [hm]⟩
+  | succ k ih =>
+    obtain ⟨a,ha,b,hb,rfl⟩ := (mem_integerPrimaryWords_succ P k _).1 word
+    obtain ⟨u,hu,eu⟩ := ih ha
+    obtain ⟨v,hv,ev⟩ := integerPrimaryLetters_project Q hb
+    refine ⟨u+v,(mem_integerPrimaryWords_succ Q k _).2 ⟨u,hu,v,hv,rfl⟩,?_⟩
+    intro i
+    rw [Finsupp.add_apply,eu i,ev i,Finsupp.add_apply]
+    by_cases hi : i ∈ Q <;> simp [hi]
+
+theorem integerPrimaryWords_of_label_support {P Q : Finset κ} {k : ℕ} {m : κ →₀ ℤ}
+    (word : m ∈ integerPrimaryWords P k) (inside : m.support ⊆ Q) :
+    m ∈ integerPrimaryWords Q k := by
+  obtain ⟨y,hy,values⟩ := integerPrimaryWords_project Q word
+  have eq : y = m := by
+    ext i
+    rw [values i]
+    by_cases hi : i ∈ Q
+    · rw [if_pos hi]
+    · have zero : m i = 0 := by
+        by_contra nonzero
+        exact hi (inside (Finsupp.mem_support_iff.mpr nonzero))
+      rw [if_neg hi,zero]
+  exact eq ▸ hy
+
+/-- A signed letter can add at most one coordinate to the support. -/
+theorem integerPrimaryWords_card_support_le {P : Finset κ} {k : ℕ} {m : κ →₀ ℤ}
+    (word : m ∈ integerPrimaryWords P k) : m.support.card ≤ k := by
+  induction k generalizing m with
+  | zero =>
+    have hm : m = 0 := by simpa [integerPrimaryWords] using word
+    simp [hm]
+  | succ k ih =>
+    obtain ⟨a,ha,b,hb,rfl⟩ := (mem_integerPrimaryWords_succ P k _).1 word
+    have previous := ih ha
+    have step (j : κ) (s : ℤ) : (a + Finsupp.single j s).support.card ≤ k+1 := by
+      have sub : (a + Finsupp.single j s).support ⊆ insert j a.support := by
+        intro i hi
+        rw [Finset.mem_insert]
+        by_cases eq : i = j
+        · exact Or.inl eq
+        · right
+          simpa [Finsupp.mem_support_iff,Finsupp.single_apply,eq,Ne.symm eq] using hi
+      exact (Finset.card_le_card sub).trans
+        ((Finset.card_insert_le j a.support).trans (Nat.add_le_add_right previous 1))
+    rcases (mem_integerPrimaryLetters P _).1 hb with rfl | ⟨j,_,rfl | rfl⟩
+    · rw [add_zero]
+      exact previous.trans (Nat.le_succ k)
+    · exact step j 1
+    · exact step j (-1)
+
+#print axioms integerPrimaryWords_of_label_support
+#print axioms integerPrimaryWords_card_support_le
+end CriticalEmbedding.Convergence
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology Classical
+namespace CriticalEmbedding.Convergence
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Site" => MixedPhysicalSite κ idx n M
+local notation "Weight" => MixedPhysicalWeight κ n M
+
+/-- A mode's letter order does not depend on the next cell. Its
+witnessing palette may depend on the mode. -/
+def MixedPhysicalWeight.hasLetterOrder (W : Weight) (k : ℕ) : Prop :=
+  ∀ a, ∃ P : Finset κ, W.label a ∈ integerPrimaryWords P k
+
+theorem MixedPrimaryCover.hasLetterOrder {L : Site} {U : Weight} (cover : MixedPrimaryCover L U) :
+    U.hasLetterOrder 1 := by
+  intro a
+  refine ⟨{cover.primary a},integerPrimaryWords_of_letter ?_⟩
+  exact (mem_integerPrimaryLetters _ _).mpr
+    (Or.inr ⟨cover.primary a,Finset.mem_singleton_self _,cover.label a⟩)
+
+theorem RegisteredGridSpectrum.hasLetterOrder
+    {L : Site} {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (w : Fin G.count → ℝ) (P : QuarticMeanField n M) (modes : Fin G.count → QuarticModeField n M) :
+    let W : Weight := ⟨QuarticWeight.fromComponents w P modes,mixedGridLabel G.labels⟩
+    W.hasLetterOrder (i.val+2) := by
+  intro W a
+  let allLetters := Finset.univ.biUnion G.palette
+  have contains (c : Cut) : G.palette c ⊆ allLetters :=
+    fun _ hm ↦ Finset.mem_biUnion.mpr ⟨c,Finset.mem_univ _,hm⟩
+  exact ⟨allLetters,mixedGridLabel_ancestry G.palette (i.val+2) G.body
+    (fun c ↦ L.forcing U V Z i (G.origin c)) allLetters contains a⟩
+
+def MixedPhysicalWeight.occupiedModes (W : Weight) (B : Set M) : Finset (Fin W.weight.count) :=
+  Finset.univ.filter fun a ↦ ∃ x ∈ B,
+    x ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a)
+
+def MixedPhysicalWeight.occupiedLetters (W : Weight) (B : Set M) : Finset κ :=
+  (W.occupiedModes B).biUnion fun a ↦ (W.label a).support
+
+theorem MixedPhysicalWeight.velocity_of_occupiedLetters (W : Weight) {k : ℕ}
+    (degree : W.hasLetterOrder k) (L : Site) (b : idx) (z u : X)
+    (B : Set M) (here : (L.chart b).symm z ∈ B)
+    {P : Finset κ} (paid : W.occupiedLetters B ⊆ P) :
+    IntegerVelocityWordsAt (W.carriers (L.phase b) (L.wavelength b)) P k (L.chart b) z u := by
+  apply integerVelocityWords_of_closed_carriers (W.carriers (L.phase b) (L.wavelength b)) P k (L.chart b) z u
+    (fun a ↦ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a))
+    (fun _ ↦ Set.subset_union_left) (fun _ ↦ Set.subset_union_right)
+  intro a hit
+  obtain ⟨Q,word⟩ := degree a
+  apply integerPrimaryWords_of_label_support word
+  intro l hl
+  apply paid
+  exact Finset.mem_biUnion.mpr ⟨a,Finset.mem_filter.mpr
+    ⟨Finset.mem_univ _,(L.chart b).symm z,here,hit⟩,hl⟩
+
+def occupiedFeedbackPalette (U V Z : Weight) (i : Fin 3) (B : Set M) : Finset κ :=
+  U.occupiedLetters B ∪ (if 1 ≤ i.val then V.occupiedLetters B else ∅) ∪
+    (if 2 ≤ i.val then Z.occupiedLetters B else ∅)
+
+/-- The spectrum is determined after placement. This remains valid
+even when the cutoff enlarges the support of the source. -/
+theorem occupied_integer_feedback (L : Site) (U V Z : Weight) (i : Fin 3)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (B : Set M) (b : idx) (z u v : X) (here : (L.chart b).symm z ∈ B) :
+    IntegerTableOn (occupiedFeedbackPalette U V Z i B) (i.val+2) (L.forcing U V Z i b u v z) := by
+  let P := occupiedFeedbackPalette U V Z i B
+  let ka := U.carriers (L.phase b) (L.wavelength b)
+  let kb := V.carriers (L.phase b) (L.wavelength b)
+  let kc := Z.carriers (L.phase b) (L.wavelength b)
+  have one (x : X) : IntegerVelocityWordsAt ka P 1 (L.chart b) z x := by
+    apply U.velocity_of_occupiedLetters first L b z x B here
+    intro l hl
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl hl)))
+  have two (h : 1 ≤ i.val) (x : X) : IntegerVelocityWordsAt kb P 2 (L.chart b) z x := by
+    apply V.velocity_of_occupiedLetters (second h) L b z x B here
+    intro l hl
+    change l ∈ occupiedFeedbackPalette U V Z i B
+    unfold occupiedFeedbackPalette
+    rw [if_pos h]
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr hl)))
+  have three (h : 2 ≤ i.val) (x : X) : IntegerVelocityWordsAt kc P 3 (L.chart b) z x := by
+    apply Z.velocity_of_occupiedLetters (third h) L b z x B here
+    intro l hl
+    change l ∈ occupiedFeedbackPalette U V Z i B
+    unfold occupiedFeedbackPalette
+    rw [if_pos h]
+    exact Finset.mem_union.mpr (Or.inr hl)
+  fin_cases i
+  · exact (physicalGram_integerTableOn ka ka P 1 1 _ z u v (one u) (one v)).neg
+  · exact ((physicalGram_integerTableOn ka kb P 1 2 _ z u v (one u) (two (by decide) v)).add
+      (physicalGram_integerTableOn kb ka P 2 1 _ z u v (two (by decide) u) (one v))).neg
+  · exact (quartic_physical_integer_word_tables ka kb kc P _ z u v one
+      (two (by decide)) (three (by decide))).2.2
+
+/-- Install a partition once and evaluate its palette on the actual
+inverse images of its cell bodies. -/
+def RegisteredGridSpectrum.of_occupied_modes (L : Site) (U V Z : Weight) (i : Fin 3)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (origin : Cut → idx) (body : Cut → Set X) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (hit : ∀ c x, part c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ body c) :
+    RegisteredGridSpectrum L U V Z i Cut where
+  origin := origin
+  palette := fun c ↦ occupiedFeedbackPalette U V Z i ((L.chart (origin c)).symm '' body c)
+  body := body
+  partition := part
+  support := fun c y hy u v ↦ occupied_integer_feedback L U V Z i first second third
+    ((L.chart (origin c)).symm '' body c) (origin c) y u v ⟨y,hy,rfl⟩
+  carries := hit
+
+theorem MixedPhysicalWeight.occupiedLetters_bound (W : Weight) {k : ℕ}
+    (degree : W.hasLetterOrder k) (B : Set M) :
+    (W.occupiedLetters B).card ≤ (W.occupiedModes B).card * k := by
+  unfold MixedPhysicalWeight.occupiedLetters
+  calc
+    _ ≤ ∑ a ∈ W.occupiedModes B, (W.label a).support.card := Finset.card_biUnion_le
+    _ ≤ ∑ _a ∈ W.occupiedModes B, k := by
+      refine Finset.sum_le_sum fun a _ ↦ ?_
+      obtain ⟨_,word⟩ := degree a
+      exact integerPrimaryWords_card_support_le word
+    _ = _ := by simp [Finset.sum_const]
+
+
+/-- Charge only slots that reach the cell. In particular the square
+block uses the actual second weight and the cross block the actual third. -/
+theorem occupiedFourthPalette_bound (U V Z : Weight)
+    (first : U.hasLetterOrder 1) (second : V.hasLetterOrder 2) (third : Z.hasLetterOrder 3)
+    (B : Set M) :
+    (occupiedFeedbackPalette U V Z 2 B).card ≤
+      (U.occupiedModes B).card + (V.occupiedModes B).card * 2 + (Z.occupiedModes B).card * 3 := by
+  have one : (U.occupiedLetters B).card ≤ (U.occupiedModes B).card := by
+    simpa only [Nat.mul_one] using U.occupiedLetters_bound first B
+  have two := V.occupiedLetters_bound second B
+  have three := Z.occupiedLetters_bound third B
+  change (U.occupiedLetters B ∪ (if 1 ≤ (2:ℕ) then V.occupiedLetters B else ∅) ∪
+    (if 2 ≤ (2:ℕ) then Z.occupiedLetters B else ∅)).card ≤ _
+  rw [if_pos (by decide : 1 ≤ (2:ℕ)),if_pos le_rfl]
+  exact (Finset.card_union_le _ _).trans
+    (Nat.add_le_add ((Finset.card_union_le _ _).trans (Nat.add_le_add one two)) three)
+
+/-- A fourth-order grid is available directly from the first two
+selected spectra, even if neither return is supported in its original
+nonzero source set. -/
+def RegisteredGridSpectrum.fourth_of_selected {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃]
+    {L : Site} {U : Weight} (cover : MixedPrimaryCover L U)
+    (second : RegisteredGridSpectrum L U U U 0 C₂)
+    (v : Fin second.count → ℝ) (P : QuarticMeanField n M)
+    (p : Fin second.count → QuarticModeField n M)
+    (origin : Cut → idx) (body : Cut → Set X) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (hit : ∀ c x, part c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ body c) :
+    let V : Weight := ⟨QuarticWeight.fromComponents v P p,mixedGridLabel second.labels⟩
+    ∀ (third : RegisteredGridSpectrum L U V U 1 C₃)
+      (w : Fin third.count → ℝ) (Q : QuarticMeanField n M)
+      (q : Fin third.count → QuarticModeField n M),
+      let Z : Weight := ⟨QuarticWeight.fromComponents w Q q,mixedGridLabel third.labels⟩
+      RegisteredGridSpectrum L U V Z 2 Cut := by
+  intro V third w Q q Z
+  exact RegisteredGridSpectrum.of_occupied_modes L U V Z 2 cover.hasLetterOrder
+    (fun _ ↦ second.hasLetterOrder v P p) (fun _ ↦ third.hasLetterOrder w Q q)
+    origin body part hit
+
+#print axioms occupiedFourthPalette_bound
+#print axioms RegisteredGridSpectrum.fourth_of_selected
+
+#print axioms MixedPrimaryCover.hasLetterOrder
+#print axioms RegisteredGridSpectrum.hasLetterOrder
+#print axioms MixedPhysicalWeight.velocity_of_occupiedLetters
+#print axioms occupied_integer_feedback
+#print axioms RegisteredGridSpectrum.of_occupied_modes
+#print axioms MixedPhysicalWeight.occupiedLetters_bound
+
+/-- Keep the funded partition and the room assignment fixed through
+the three solves. The selected letters may change at each stage. -/
+def RegisteredGridSpectrum.on_rooms (L : Site) (U V Z : Weight) (i : Fin 3)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) :
+    RegisteredGridSpectrum L U V Z i Cut :=
+  RegisteredGridSpectrum.of_occupied_modes L U V Z i first second third chart
+    (fun c ↦ (L.chart (chart c)) '' tsupport (part c)) part (by
+      intro c x nz
+      have support : x ∈ tsupport (part c) := subset_tsupport (part c : M → ℝ) nz
+      exact ⟨inside c support,x,support,rfl⟩)
+
+theorem RegisteredGridSpectrum.on_rooms_spec (L : Site) (U V Z : Weight) (i : Fin 3)
+    (first : U.hasLetterOrder 1) (second : 1 ≤ i.val → V.hasLetterOrder 2)
+    (third : 2 ≤ i.val → Z.hasLetterOrder 3)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) :
+    let G := RegisteredGridSpectrum.on_rooms L U V Z i first second third chart part inside
+    G.partition = part ∧ G.origin = chart ∧ ∀ c,
+      G.body c ⊆ (L.chart (chart c)).target ∧
+      G.palette c = occupiedFeedbackPalette U V Z i (tsupport (part c)) := by
+  intro G
+  refine ⟨rfl,rfl,?_⟩
+  intro c
+  let e := L.chart (chart c)
+  constructor
+  · change e '' tsupport (part c) ⊆ e.target
+    rintro y ⟨x,hx,rfl⟩
+    exact e.map_source (inside c hx)
+  · have back : e.symm '' (e '' tsupport (part c)) = tsupport (part c) := by
+      ext x
+      constructor
+      · rintro ⟨y,⟨z,hz,rfl⟩,rfl⟩
+        rw [e.left_inv (inside c hz)]
+        exact hz
+      · exact fun hx ↦ ⟨e x,⟨x,hx,rfl⟩,e.left_inv (inside c hx)⟩
+    exact congrArg (occupiedFeedbackPalette U V Z i) back
+
+#print axioms RegisteredGridSpectrum.on_rooms
+#print axioms RegisteredGridSpectrum.on_rooms_spec
+
+theorem RegisteredGridSpectrum.exists_successive_rooms
+    (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) :
+    ∃ G₂ : RegisteredGridSpectrum L U U U 0 Cut,
+      G₂.partition = part ∧ G₂.origin = chart ∧
+      (∀ c, G₂.body c ⊆ (L.chart (chart c)).target ∧
+        G₂.palette c = U.occupiedLetters (tsupport (part c))) ∧
+      ∀ (v : Fin G₂.count → ℝ) (P : QuarticMeanField n M)
+        (p : Fin G₂.count → QuarticModeField n M),
+      let V : Weight := ⟨QuarticWeight.fromComponents v P p,mixedGridLabel G₂.labels⟩
+      ∃ G₃ : RegisteredGridSpectrum L U V U 1 Cut,
+        G₃.partition = part ∧ G₃.origin = chart ∧
+        (∀ c, G₃.body c = G₂.body c ∧ G₃.palette c =
+          U.occupiedLetters (tsupport (part c)) ∪ V.occupiedLetters (tsupport (part c))) ∧
+        ∀ (w : Fin G₃.count → ℝ) (Q : QuarticMeanField n M)
+          (q : Fin G₃.count → QuarticModeField n M),
+        let Z : Weight := ⟨QuarticWeight.fromComponents w Q q,mixedGridLabel G₃.labels⟩
+        ∃ G₄ : RegisteredGridSpectrum L U V Z 2 Cut,
+          G₄.partition = part ∧ G₄.origin = chart ∧
+          ∀ c, G₄.body c = G₂.body c ∧
+            G₄.palette c = occupiedFeedbackPalette U V Z 2 (tsupport (part c)) ∧
+            (G₄.palette c).card ≤ (U.occupiedModes (tsupport (part c))).card +
+              (V.occupiedModes (tsupport (part c))).card * 2 + (Z.occupiedModes (tsupport (part c))).card * 3 := by
+  have one := cover.hasLetterOrder
+  let G₂ := RegisteredGridSpectrum.on_rooms L U U U 0 one (fun h ↦ by omega) (fun h ↦ by omega)
+    chart part inside
+  have h₂ := RegisteredGridSpectrum.on_rooms_spec L U U U 0 one (fun h ↦ by omega) (fun h ↦ by omega)
+    chart part inside
+  refine ⟨G₂,rfl,rfl,?_,?_⟩
+  · intro c
+    refine ⟨(h₂.2.2 c).1,?_⟩
+    simpa [occupiedFeedbackPalette] using (h₂.2.2 c).2
+  intro v P p V
+  have two : V.hasLetterOrder 2 := G₂.hasLetterOrder v P p
+  let G₃ := RegisteredGridSpectrum.on_rooms L U V U 1 one (fun _ ↦ two) (fun h ↦ by omega)
+    chart part inside
+  have h₃ := RegisteredGridSpectrum.on_rooms_spec L U V U 1 one (fun _ ↦ two) (fun h ↦ by omega)
+    chart part inside
+  refine ⟨G₃,rfl,rfl,?_,?_⟩
+  · intro c
+    refine ⟨rfl,?_⟩
+    simpa [occupiedFeedbackPalette] using (h₃.2.2 c).2
+  intro w Q q Z
+  have three : Z.hasLetterOrder 3 := G₃.hasLetterOrder w Q q
+  let G₄ := RegisteredGridSpectrum.on_rooms L U V Z 2 one (fun _ ↦ two) (fun _ ↦ three)
+    chart part inside
+  have h₄ := RegisteredGridSpectrum.on_rooms_spec L U V Z 2 one (fun _ ↦ two) (fun _ ↦ three)
+    chart part inside
+  refine ⟨G₄,rfl,rfl,fun c ↦ ⟨rfl,(h₄.2.2 c).2,?_⟩⟩
+  exact le_trans (congrArg Finset.card (h₄.2.2 c).2).le
+    (occupiedFourthPalette_bound U V Z one two three _)
+
+#print axioms RegisteredGridSpectrum.exists_successive_rooms
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology Classical
+namespace CriticalEmbedding.Convergence
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Site" => MixedPhysicalSite κ idx n M
+local notation "Weight" => MixedPhysicalWeight κ n M
+
+theorem occupiedFeedbackPalette_mono (U V Z : Weight) (room : Set M)
+    {i j : Fin 3} (h : i.val ≤ j.val) :
+    occupiedFeedbackPalette U V Z i room ⊆ occupiedFeedbackPalette U V Z j room := by
+  have keep (t : ℕ) (S : Finset κ) :
+      (if t ≤ i.val then S else ∅) ⊆ (if t ≤ j.val then S else ∅) := by
+    by_cases live : t ≤ i.val
+    · simp [live,live.trans h]
+    · simp [live]
+  intro l hl
+  simp only [occupiedFeedbackPalette,Finset.mem_union] at hl ⊢
+  rcases hl with (hu | hv) | hz
+  · exact Or.inl (Or.inl hu)
+  · exact Or.inl (Or.inr (keep 1 (V.occupiedLetters room) hv))
+  · exact Or.inr (keep 2 (Z.occupiedLetters room) hz)
+
+/-- The same three occupancy caps work for each degree on a room.
+Both quadratures of a mode count as one slot in its weight. -/
+theorem occupiedFeedbackPalette_uniform (U V Z : Weight)
+    (one : U.hasLetterOrder 1) (two : V.hasLetterOrder 2) (three : Z.hasLetterOrder 3)
+    (room : Set M) {A B C : ℕ}
+    (hu : (U.occupiedModes room).card ≤ A)
+    (hv : (V.occupiedModes room).card ≤ B)
+    (hz : (Z.occupiedModes room).card ≤ C) (i : Fin 3) :
+    (occupiedFeedbackPalette U V Z i room).card ≤ A + 2*B + 3*C := by
+  have le : i.val ≤ (2 : Fin 3).val := by omega
+  refine (Finset.card_le_card (occupiedFeedbackPalette_mono U V Z room le)).trans ?_
+  exact (occupiedFourthPalette_bound U V Z one two three room).trans (by omega)
+
+namespace RegisteredGridSpectrum
+
+/-- Count selected labels over any set of contributing rooms. The
+cell is retained in the index, including when two cells share a label. -/
+theorem count_over_rooms {L : Site} {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut) {K : ℕ}
+    (slots : Finset (Fin G.count)) (cells : Finset Cut)
+    (used : ∀ a ∈ slots, mixedGridCell G.labels a ∈ cells)
+    (cap : ∀ c ∈ cells, (G.palette c).card ≤ K) :
+    slots.card ≤ cells.card * (1+2*K)^(i.val+2) := by
+  let pick := fun a ↦ (mixedGridCell G.labels a,mixedGridLabel G.labels a)
+  let tagged := fun c ↦ (G.labels c).image (fun l ↦ (c,l))
+  have incl : slots.image pick ⊆ cells.biUnion tagged := by
+    intro x hx
+    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hx
+    refine Finset.mem_biUnion.mpr ⟨mixedGridCell G.labels a,used a ha,?_⟩
+    exact Finset.mem_image.mpr ⟨mixedGridLabel G.labels a,(mixedGridIndex G.labels a).2.property,rfl⟩
+  calc
+    slots.card = (slots.image pick).card := (Finset.card_image_of_injective slots
+      (mixedGridCell_label_injective G.labels)).symm
+    _ ≤ (cells.biUnion tagged).card := Finset.card_le_card incl
+    _ ≤ ∑ c ∈ cells, (tagged c).card := Finset.card_biUnion_le
+    _ ≤ ∑ _c ∈ cells, (1+2*K)^(i.val+2) := by
+      refine Finset.sum_le_sum fun c hc ↦ ?_
+      have sub : G.labels c ⊆ integerPrimaryWords (G.palette c) (i.val+2) := by
+        unfold labels selectedReturnWordSet
+        exact integerPatchActive_subset _ _ _ _
+      have base : 1+2*(G.palette c).card ≤ 1+2*K := by
+        have := cap c hc
+        omega
+      calc
+        (tagged c).card ≤ (G.labels c).card := Finset.card_image_le
+        _ ≤ _ := (Finset.card_le_card sub).trans
+          ((integerPrimaryWords_card _ _).trans (pow_le_pow_left₀ (Nat.zero_le _) base _))
+    _ = _ := by simp [Finset.sum_const]
+
+theorem count_of_room_palette {L : Site} {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut) {K : ℕ}
+    (cap : ∀ c, (G.palette c).card ≤ K) :
+    G.count ≤ Fintype.card Cut * (1+2*K)^(i.val+2) := by
+  simpa only [Finset.card_univ,Fintype.card_fin] using
+    G.count_over_rooms (K:=K) Finset.univ Finset.univ
+      (fun _ _ ↦ Finset.mem_univ _) (fun c _ ↦ cap c)
+
+/-- Each actual return fixes the letter order for the next spectrum.
+The occupancy bounds are tested after both returns, on the same rooms
+as all three grids. No cap on the global number of incoming modes is used. -/
+theorem successive_room_prices (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) (A B C : ℕ) :
+    let G₂ := on_rooms L U U U 0 cover.hasLetterOrder
+      (fun h ↦ by omega) (fun h ↦ by omega) chart part inside
+    ∀ (v : Fin G₂.count → ℝ) (P : QuarticMeanField n M)
+      (p : Fin G₂.count → QuarticModeField n M),
+    let V : Weight := ⟨QuarticWeight.fromComponents v P p,mixedGridLabel G₂.labels⟩
+    let two : V.hasLetterOrder 2 := G₂.hasLetterOrder v P p
+    let G₃ := on_rooms L U V U 1 cover.hasLetterOrder (fun _ ↦ two)
+      (fun h ↦ by omega) chart part inside
+    ∀ (w : Fin G₃.count → ℝ) (Q : QuarticMeanField n M)
+      (q : Fin G₃.count → QuarticModeField n M),
+    let Z : Weight := ⟨QuarticWeight.fromComponents w Q q,mixedGridLabel G₃.labels⟩
+    let three : Z.hasLetterOrder 3 := G₃.hasLetterOrder w Q q
+    let G₄ := on_rooms L U V Z 2 cover.hasLetterOrder (fun _ ↦ two) (fun _ ↦ three)
+      chart part inside
+    (∀ c, (U.occupiedModes (tsupport (part c))).card ≤ A ∧
+      (V.occupiedModes (tsupport (part c))).card ≤ B ∧
+      (Z.occupiedModes (tsupport (part c))).card ≤ C) →
+    let K := A + 2*B + 3*C
+    (∀ c, (G₂.palette c).card ≤ K ∧ (G₃.palette c).card ≤ K ∧ (G₄.palette c).card ≤ K) ∧
+    G₂.count ≤ Fintype.card Cut * (1+2*K)^2 ∧
+    G₃.count ≤ Fintype.card Cut * (1+2*K)^3 ∧
+    G₄.count ≤ Fintype.card Cut * (1+2*K)^4 ∧
+    G₂.count + G₃.count + G₄.count ≤
+      Fintype.card Cut * ((1+2*K)^2 + (1+2*K)^3 + (1+2*K)^4) := by
+  intro G₂ v P p V two G₃ w Q q Z three G₄ occupied K
+  have h₂ := on_rooms_spec L U U U 0 cover.hasLetterOrder
+    (fun h ↦ by omega) (fun h ↦ by omega) chart part inside
+  have h₃ := on_rooms_spec L U V U 1 cover.hasLetterOrder
+    (fun _ ↦ two) (fun h ↦ by omega) chart part inside
+  have h₄ := on_rooms_spec L U V Z 2 cover.hasLetterOrder
+    (fun _ ↦ two) (fun _ ↦ three) chart part inside
+  have caps (c : Cut) :
+      (G₂.palette c).card ≤ K ∧ (G₃.palette c).card ≤ K ∧ (G₄.palette c).card ≤ K := by
+    obtain ⟨hu,hv,hz⟩ := occupied c
+    have bound := occupiedFeedbackPalette_uniform U V Z cover.hasLetterOrder two three
+      (tsupport (part c)) hu hv hz
+    have e₂ : G₂.palette c = occupiedFeedbackPalette U U U 0 (tsupport (part c)) := (h₂.2.2 c).2
+    have e₃ : G₃.palette c = occupiedFeedbackPalette U V U 1 (tsupport (part c)) := (h₃.2.2 c).2
+    have e₄ : G₄.palette c = occupiedFeedbackPalette U V Z 2 (tsupport (part c)) := (h₄.2.2 c).2
+    rw [e₂,e₃,e₄]
+    refine ⟨?_,?_,bound 2⟩
+    · simpa [occupiedFeedbackPalette] using bound 0
+    · simpa [occupiedFeedbackPalette] using bound 1
+  have a : G₂.count ≤ Fintype.card Cut * (1+2*K)^2 :=
+    G₂.count_of_room_palette (K:=K) (fun c ↦ (caps c).1)
+  have b : G₃.count ≤ Fintype.card Cut * (1+2*K)^3 :=
+    G₃.count_of_room_palette (K:=K) (fun c ↦ (caps c).2.1)
+  have d : G₄.count ≤ Fintype.card Cut * (1+2*K)^4 :=
+    G₄.count_of_room_palette (K:=K) (fun c ↦ (caps c).2.2)
+  refine ⟨caps,a,b,d,?_⟩
+  simpa only [Nat.mul_add] using Nat.add_le_add (Nat.add_le_add a b) d
+
+#print axioms count_over_rooms
+#print axioms successive_room_prices
+end RegisteredGridSpectrum
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology Classical
+namespace CriticalEmbedding.Convergence
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Site" => MixedPhysicalSite κ idx n M
+local notation "Weight" => MixedPhysicalWeight κ n M
+
+/-- Pull an observation back over all source cells whose placed
+windows meet it, including the full extent of the cutoff. -/
+def returnSourceRegion (room window : Cut → Set M) (B : Set M) : Set M :=
+  B ∪ {y | ∃ c, y ∈ room c ∧ ∃ x ∈ B, x ∈ window c}
+
+theorem MixedPhysicalWeight.occupiedLetters_mono (U : Weight) {B C : Set M} (h : B ⊆ C) :
+    U.occupiedLetters B ⊆ U.occupiedLetters C := by
+  intro l hl
+  obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp hl
+  obtain ⟨_,x,hx,live⟩ := Finset.mem_filter.mp ha
+  exact Finset.mem_biUnion.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,x,h hx,live⟩,letter⟩
+
+def MixedPhysicalWeight.carriedByRooms (W : Weight)
+    (window : Cut → Set M) (palette : Cut → Finset κ) : Prop :=
+  ∀ a, ∃ c, (W.label a).support ⊆ palette c ∧
+    tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆ window c
+
+theorem RegisteredGridSpectrum.output_carried [Fintype Cut]
+    {L : Site} {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (w : Fin G.count → ℝ) (P : QuarticMeanField n M) (p : Fin G.count → QuarticModeField n M)
+    (window : Cut → Set M) (palette : Cut → Finset κ)
+    (inside : ∀ c, G.palette c ⊆ palette c)
+    (placed : ∀ a, tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
+      window (mixedGridCell G.labels a)) :
+    let W : Weight := ⟨QuarticWeight.fromComponents w P p,mixedGridLabel G.labels⟩
+    W.carriedByRooms window palette := by
+  intro W a
+  let c := mixedGridCell G.labels a
+  have selected : mixedGridLabel G.labels a ∈ selectedReturnWordSet (G.palette c)
+      (i.val+2) (G.body c) (L.forcing U V Z i (G.origin c)) :=
+    (mixedGridIndex G.labels a).2.property
+  exact ⟨c,fun _ h ↦ inside c ((selectedReturnWordSet_spec selected).2.1 h),placed a⟩
+
+private theorem room_letters_pullback {W : Weight} {window : Cut → Set M}
+    {palette : Cut → Finset κ} (placed : W.carriedByRooms window palette)
+    (B : Set M) (P : Finset κ)
+    (pay : ∀ c, (∃ x ∈ B, x ∈ window c) → palette c ⊆ P) :
+    W.occupiedLetters B ⊆ P := by
+  intro l hl
+  obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp hl
+  obtain ⟨_,x,hx,active⟩ := Finset.mem_filter.mp ha
+  obtain ⟨c,used,sub⟩ := placed a
+  exact pay c ⟨x,hx,sub active⟩ (used letter)
+
+theorem occupiedThirdPalette_pullback (U V : Weight)
+    (room window : Cut → Set M)
+    (second : V.carriedByRooms window (fun c ↦ U.occupiedLetters (room c))) (B : Set M) :
+    U.occupiedLetters B ∪ V.occupiedLetters B ⊆
+      U.occupiedLetters (returnSourceRegion room window B) := by
+  refine Finset.union_subset (U.occupiedLetters_mono Set.subset_union_left)
+    (room_letters_pullback second B _ ?_)
+  intro c hit
+  exact U.occupiedLetters_mono (fun _ hy ↦ Or.inr ⟨c,hy,hit⟩)
+
+/-- All three spectra use letters from the primary field on the region
+obtained by following the two actual support enlargements back in order. -/
+theorem occupiedFeedbackPalette_pullback (U V Z : Weight)
+    (room w₂ w₃ : Cut → Set M)
+    (second : V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
+    (third : Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
+    (B : Set M) (i : Fin 3) :
+    occupiedFeedbackPalette U V Z i B ⊆
+      U.occupiedLetters (returnSourceRegion room w₂ (returnSourceRegion room w₃ B)) := by
+  let C := returnSourceRegion room w₃ B
+  let P := U.occupiedLetters C ∪ V.occupiedLetters C
+  have incl : B ⊆ C := Set.subset_union_left
+  have last : Z.occupiedLetters B ⊆ P := by
+    refine room_letters_pullback third B P ?_
+    intro c hit
+    have hc : room c ⊆ C := fun _ hy ↦ Or.inr ⟨c,hy,hit⟩
+    exact Finset.union_subset_union (U.occupiedLetters_mono hc) (V.occupiedLetters_mono hc)
+  intro l hl
+  apply occupiedThirdPalette_pullback U V room w₂ second C
+  have hi : i.val ≤ (2 : Fin 3).val := by omega
+  have member := occupiedFeedbackPalette_mono U V Z B hi hl
+  change l ∈ (U.occupiedLetters B ∪ (if 1 ≤ (2:ℕ) then V.occupiedLetters B else ∅)) ∪
+    (if 2 ≤ (2:ℕ) then Z.occupiedLetters B else ∅) at member
+  rw [if_pos (by decide : 1 ≤ (2:ℕ)),if_pos le_rfl] at member
+  rcases Finset.mem_union.mp member with older | hz
+  · exact Finset.union_subset_union (U.occupiedLetters_mono incl) (V.occupiedLetters_mono incl) older
+  · exact last hz
+
+theorem RegisteredGridSpectrum.count_from_primary [Fintype Cut]
+    {L : Site} {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut) (cover : MixedPrimaryCover L U)
+    (room w₂ w₃ : Cut → Set M)
+    (second : V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
+    (third : Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
+    (source : ∀ c, G.palette c ⊆ occupiedFeedbackPalette U V Z i (room c))
+    (slots : Finset (Fin G.count)) (cells : Finset Cut)
+    (used : ∀ a ∈ slots, mixedGridCell G.labels a ∈ cells)
+    (K : ℕ) (cap : ∀ c ∈ cells, (U.occupiedModes
+      (returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)))).card ≤ K) :
+    slots.card ≤ cells.card * (1+2*K)^(i.val+2) := by
+  refine G.count_over_rooms slots cells used ?_
+  intro c hc
+  have inc := occupiedFeedbackPalette_pullback U V Z room w₂ w₃ second third (room c) i
+  have small := U.occupiedLetters_bound cover.hasLetterOrder
+    (returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)))
+  rw [Nat.mul_one] at small
+  exact (Finset.card_le_card (fun _ h ↦ inc (source c h))).trans (small.trans (cap c hc))
+
+#print axioms RegisteredGridSpectrum.output_carried
+#print axioms occupiedFeedbackPalette_pullback
+#print axioms RegisteredGridSpectrum.count_from_primary
+end CriticalEmbedding.Convergence
+end
