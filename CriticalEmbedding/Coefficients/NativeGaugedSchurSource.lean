@@ -409,6 +409,9 @@ def MaterialKernelPatch.augmentedSchurReadout {G : ℕ} (x₀ : P.schurAugmented
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) (x : P.schurAugmentedSource G) :=
   P.augmentedFrameCoordinates b x₀ h₀ imm (jointMaterialSchurInput P.rawRead x)
 
+private local instance augmentedSourceModule (G : ℕ) : Module ℝ (P.schurAugmentedSource G) :=
+  (inferInstanceAs (NormedSpace ℝ (P.schurAugmentedSource G))).toModule
+
 theorem MaterialKernelPatch.augmentedSchurReadout_regular {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
     let F := P.augmentedSchurReadout b x₀ h₀ imm
@@ -444,14 +447,17 @@ theorem MaterialKernelPatch.augmentedSchurReadout_column {G : ℕ} (x₀ : P.sch
     (Forms b P m).subtype.comp ((P.augmentedGaugeFrame b x hx).comp e.symm.toLinearMap)=
       (P.movingSchurEmbedding b s₀ hs m).comp ((cubicKernelCoordinatesEquiv _).symm (χ x).2.1) := by
   intro s₀ m hs e χ
+  let W := Forms b P s₀
+  let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let j := (Split P).toLinearEquiv.trans (P.formEquiv b s₀ hs)
   let lifted := liftedKernelGraphFrame (P.rawRead (x.1.1,x.2.1)).1 x.1.2
-  have frame : (χ x).2.1=cubicKernelCoordinatesEquiv _ ((j.toLinearMap.comp lifted.toLinearMap).comp e.symm.toLinearMap) := rfl
+  have frame : (χ x).2.1=cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] W)
+      ((j.toLinearMap.comp lifted.toLinearMap).comp e.symm.toLinearMap) := rfl
   rw [frame,LinearEquiv.symm_apply_apply]
   ext1 a
-  let t := Split P (lifted (e.symm a))
+  let t := (Split P) (lifted (e.symm a))
   change P.materialForm b m t=P.materialForm b m ((P.formEquiv b s₀ hs).symm (P.formEquiv b s₀ hs t))
-  rw [LinearEquiv.symm_apply_apply]
+  exact (congrArg (P.materialForm b m) ((P.formEquiv b s₀ hs).symm_apply_apply t)).symm
 
 end Patch
 
