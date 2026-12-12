@@ -234,7 +234,9 @@ theorem MaterialKernelPatch.physical_cubic_structured_submersion (hf : ∀ j,Con
     rw [eq]
     simp only [physicalFastCovector,LinearMap.add_apply,LinearMap.comp_apply,LinearMap.sum_apply,
       LinearMap.smul_apply,ContinuousLinearMap.coe_coe,smul_eq_mul,weak,
-      physicalHeldCovectors_apply «D» raw z d δ C code hf,offset,row]
+      offset,row]
+    exact congrArg (fun t => paidNormalCovector names (e (i,σ)) t + ∑ l, row l)
+      (physicalHeldCovectors_apply «D» raw z d δ C code hf x (Y i a) v.2 (direction i ν c)).symm
   have Hsmooth := materialPairRead_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray v
   have component (i : Fin 2) : ContDiff ℝ ∞ (fun p : Parameter => fun j : Label => H p j i) :=
     contDiff_pi.mpr fun j => (contDiff_pi.mp (contDiff_pi.mp Hsmooth j)) i
