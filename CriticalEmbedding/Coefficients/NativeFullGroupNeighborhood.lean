@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
 import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
-import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
+import CriticalEmbedding.Coefficients.NativeCompactStressMarks
 import CriticalEmbedding.Coefficients.NativeWeakGroupPersistence
 import CriticalEmbedding.Coefficients.NativeCubicGroupPersistence
 
@@ -342,7 +342,7 @@ theorem MaterialKernelPatch.physicalGroupNeighborhoodAt_of_fiber
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (fiber : P.regularSignedGroupFiber b imm q (MarkAt q a) ha) :
+    (fiber : P.windowRegularFiber b imm q (MarkAt q a) ha) :
     P.physicalGroupNeighborhoodAt b q a ha imm := by
   intro s C₀ native σ hσ sign hs
   have ht : native.symm σ≠0 := fun h => hσ (native.symm.injective (h.trans native.symm.map_zero.symm))
@@ -362,7 +362,7 @@ theorem OriginalRegularSignedGroupRotation.full_physical_groups_at
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (room : 17*96≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q)
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q)
     (k : PaidMark n M lo hi) :
     ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
       sprayMark ord (μ a)=k ∧ P.physicalGroupNeighborhoodAt b q a ha imm := by
