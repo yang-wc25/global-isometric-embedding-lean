@@ -116,22 +116,22 @@ theorem elect_coordinated_registered_column_cover
     (μ : K → ∀ k, Measure (NativeMarkSource 96 k)) (haar : ∀ x k, (μ x k).IsAddHaarMeasure)
     (support : K → ∀ k, Set (NativeMarkSource 96 k)) (hsupport : ∀ x k, IsCompact (support x k)) :
     let C := fun z => (data z).full j
-    let D := fun z => (registeredColumnReconstruction b j T).comp (ContinuousLinearMap.pi (leading z))
+    let «D» := fun z => (registeredColumnReconstruction b j T).comp (ContinuousLinearMap.pi (leading z))
     ∀ center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n
-      ref foot rad cutoff cols j C D x,
+      ref foot rad cutoff cols j C «D» x,
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
     (∀ x : K, ContinuousAt sign (x:Z) ∧ (τ (0,(x:Z)) : S) = ((center x).stress : S) ∧ sign x = (center x).sign) →
     ∃ raw ∈ Metric.ball (0 : Raw) ε, rawCoordinates.symm raw ∉ prior ∧
-      SmoothNativeSignedSamplingCover j metric b K (fun x => C (raw,x)) (fun x => D (raw,x))
+      SmoothNativeSignedSamplingCover j metric b K (fun x => C (raw,x)) (fun x => «D» (raw,x))
         (fun x => τ (raw,x)) sign μ support := by
-  intro C D center τ sign ht hmark
-  have smooth : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z := by
+  intro C «D» center τ sign ht hmark
+  have smooth : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z := by
     intro x
     filter_upwards [hs x] with z hz
     exact registered_columns_joint_shape_jet_smooth j b T data leading basis output z
       (fun h => (hz h).1) (fun h => (hz h).2)
-  exact elect_coordinated_smooth_signed_native_haar_cover j metric hm b hdim K hK C D center smooth
+  exact elect_coordinated_smooth_signed_native_haar_cover j metric hm b hdim K hK C «D» center smooth
     τ sign ht hmark count rawCoordinates prior hprior ε hε g base hbase μ haar support hsupport
 
 /-- Reconstruction changes the written operator, while the actual stress
@@ -158,17 +158,17 @@ theorem SmoothNativeSignedSamplingCover.registeredDataColumns
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (b : Basis (Fin n) ℝ (Eu n)) (T : Eu q →L[ℝ] F) (K : Set Z)
     (data : Z → Data) (basis : ∀ z, (data z).primal = b) (output : ∀ z, (data z).output = T)
-    (D : Z → Eu n →L[ℝ] S →L[ℝ] F) (τ : ∀ z, ((data z).full j).ker) (sign : Z → ℝ)
+    («D» : Z → Eu n →L[ℝ] S →L[ℝ] F) (τ : ∀ z, ((data z).full j).ker) (sign : Z → ℝ)
     (μ : K → ∀ k, Measure (NativeMarkSource 96 k)) (support : K → ∀ k, Set (NativeMarkSource 96 k))
-    (cover : SmoothNativeSignedSamplingCover j metric b K (fun z => (data z).full j) D τ sign μ support) :
+    (cover : SmoothNativeSignedSamplingCover j metric b K (fun z => (data z).full j) «D» τ sign μ support) :
     SmoothNativeSignedSamplingCover j metric b K
-      (fun z => registeredColumnReconstruction b j T (registeredDataColumns (data z))) D
+      (fun z => registeredColumnReconstruction b j T (registeredDataColumns (data z))) «D»
       (fun z => registeredDataStress (data z) j b T (basis z) (output z) (τ z)) sign μ support := by
   have transfer (C₀ C₁ : Z → S →L[ℝ] F) (same : C₀ = C₁)
       (τ₀ : ∀ z, (C₀ z).ker) (τ₁ : ∀ z, (C₁ z).ker)
       (stress : ∀ z, (τ₀ z:S) = (τ₁ z:S))
-      (h : SmoothNativeSignedSamplingCover j metric b K C₀ D τ₀ sign μ support) :
-      SmoothNativeSignedSamplingCover j metric b K C₁ D τ₁ sign μ support := by
+      (h : SmoothNativeSignedSamplingCover j metric b K C₀ «D» τ₀ sign μ support) :
+      SmoothNativeSignedSamplingCover j metric b K C₁ «D» τ₁ sign μ support := by
     subst C₁
     have eqstress : τ₀ = τ₁ := funext fun z => Subtype.ext (stress z)
     subst τ₁
