@@ -9,6 +9,7 @@ allows the original kernel, its four right planes, and the material mark
 to vary after a single choice of the rotation. -/
 
 noncomputable section
+set_option quotPrecheck false
 open Set Function Filter MeasureTheory Module GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology MeasureTheory
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -24,6 +25,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -122,7 +125,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -134,17 +137,18 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 local notation "Axes" P:arg p:arg U:arg => MarkedMaterialCubicAxes p U ChartSpace (Velocities P)
-local notation "«D»₄" => (n-1-96*96)
+local notation "CubicFiberDim" => (n-1-96*96)
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RawDim" => Module.finrank ℝ Raw
-local notation "Fee" k:arg => (k<RawDim+4*«D»₄)
+local notation "Fee" k:arg => (k<RawDim+4*CubicFiberDim)
 
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 local notation "RightAxes" piv:arg => AmbientRightFrameAxes piv 96
@@ -266,12 +270,12 @@ theorem MaterialKernelPatch.all_original_frame_charts
   P.variable_right_frame_charts b imm piv (fun planes R => P.all_four_projection b g tail imm hf hflag hsite
     hκ geom floor numeric sw K O η installed piv planes R pick)
 
-end Patch
+end MaterialPatchProofs
 
 section Elected
 
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
-local notation "«D»₄" => (n-1-96*96)
+local notation "CubicFiberDim" => (n-1-96*96)
 local notation "RawDim" => Module.finrank ℝ Raw
 local notation "Ωold" => materialSpray (f := f)
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
@@ -302,18 +306,18 @@ theorem elect_material_four_frame_fiber {F : Type*} [Countable F]
         (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
         (∀ k : Marks,∃ j : ↥centers,∃ x∈U j,∃ l : L j,sprayMark ord (μ j x)=k ∧
           (q,x)∈(charts j l).rawSource) ∧
-        ∀ (T : Set (Fin 4 → RealChartSpace «D»₄)) (φ : (Fin 4 → RealChartSpace «D»₄) → Directions)
-          (x : Fin 4 → RealChartSpace «D»₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
+        ∀ (T : Set (Fin 4 → RealChartSpace CubicFiberDim)) (φ : (Fin 4 → RealChartSpace CubicFiberDim) → Directions)
+          (x : Fin 4 → RealChartSpace CubicFiberDim),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
           Injective (fderiv ℝ φ x) → ∃ w∈T,∀ j l e,(q,φ w)∉(charts j l).ambientFailures b (piv e) univ imm := by
   obtain ⟨a,ha,physical,centers,U,μ,chartSmooth,_,represented,patches⟩ := atlas
   choose L count charts source using patches
   letI : ∀ j,Countable (L j) := count
   let Index := (j : ↥centers) × (L j × F)
   let S := fun i : Index => (charts i.1 i.2.1).ambientFailures b (piv i.2.2) univ imm
-  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*«D»₄) :=
+  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*CubicFiberDim) :=
     (charts i.1 i.2.1).all_original_frame_charts b g tail imm hf hflag hsite hκ geom floor
       numeric sw K O η installed (piv i.2.2) pick
-  have fibers := ae_direction_outside_union S covers
+  have fibers := ae_direction_outside_union (p := RawDim) (d := n-1-96*96) S covers
   let e := materialRawDecode (n := n)
   let near : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
   have hnear : IsOpen near := openV.inter (Metric.isOpen_ball.preimage e.continuous)
