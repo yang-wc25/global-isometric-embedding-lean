@@ -200,6 +200,7 @@ theorem masterSpeed_in_chart (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
   exact transpose_register_speed hx Φ (masterSlowMap_smooth axis raw hf) v
 
 section RotationPredicate
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 AngularPolynomial
 open SmallEndpoint Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
 open Module MeasureTheory CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped MeasureTheory
@@ -213,7 +214,7 @@ private abbrev transposeMaterialPivot {X : Type*} [NormedAddCommGroup X] [Normed
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Fin p → Real.Angle) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
@@ -236,17 +237,17 @@ local notation "allPivots" => (fun (e : Pivots) (j : Fin 4) => transposeMaterial
 private abbrev TransposeFourRotation (e : ℝ) (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) : Prop :=
   (∀ v : UnitMark,
-    (∀ i,seedColumnEnergy (Ωat B radius ord (materialRawDecode (n := n) q) v.1 i)=(Rads radius ord i v.1)^2) ∧
-    (∀ i,3≤Module.finrank ℝ (Ωat B radius ord (materialRawDecode (n := n) q) v.1 i).toLinearMap.range) ∧
+    (∀ i,seedColumnEnergy ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 i)=((Rads radius ord) i v.1)^2) ∧
+    (∀ i,3≤Module.finrank ℝ ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 i).toLinearMap.range) ∧
     Surjective (SmallEndpoint.weak (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds e δ C f
-      (fun i => columnCoordinates (Ωat B radius ord (materialRawDecode (n := n) q) v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+      (fun i => columnCoordinates ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
     NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B (materialRawDecode (n := n) q) v) ∧
   (∀ k : Marks,(∀ i,3≤Module.finrank ℝ
     (materialSpray (f := f) radius B (materialRawDecode (n := n) q) (k.1,k.2.2) i).toLinearMap.range) ∧
     Surjective (materialCompression «D» raw z m ρ sf θ d ds e δ C code (f := f) radius B (materialRawDecode (n := n) q) k)) ∧
   ∃ centers : Finset ((M×Angles)×M),∃ (U : (↥centers) → Set ChartSpace)
     (μ : (↥centers) → ChartSpace → UnitMark) (L : (↥centers) → Type)
-    (charts : ∀ j : ↥centers,L j → TransposePatch e ord radius B (μ j)),
+    (charts : ∀ j : ↥centers,L j → (TransposePatch e) ord radius B (μ j)),
     (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
     (∀ k : Marks,∃ j : ↥centers,∃ x∈U j,∃ l : L j,sprayMark ord (μ j x)=k ∧
       (q,x)∈(charts j l).rawSource) ∧
