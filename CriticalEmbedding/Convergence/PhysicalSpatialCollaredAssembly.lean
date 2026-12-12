@@ -2775,6 +2775,144 @@ theorem QuarticModeGerm.of_observed_double_return
 
 #print axioms QuarticModeGerm.of_observed_double_return
 
+section HarmonicPlacement
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation
+
+private theorem harmonicNarrowJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {f : X → V} {N : ℕ} {b w : Pos} {Ω Z : Set X} {C : ℝ}
+    (le : (w : ℝ) ≤ b) (jet : ForcingJet N b Ω Z f C) :
+    ForcingJet N w Ω Z f C := by
+  simpa only [max_eq_left ((div_le_one b.property).2 le),one_pow,one_mul] using
+    jet.change_width (v := w) (le_refl N) (Subset.refl Ω) (Subset.refl Z)
+
+/-- The position price is differentiated once. Only the remaining derivatives
+pay for changing from the harmonic wavelength to the observation width. -/
+theorem ForcingJet.harmonic_native_bound {g : ℕ} {w : Pos} {Ω Z : Set X}
+    {e : OpenPartialHomeomorph M X} {U : M → Y} {C δ : ℝ} {z : X}
+    (jet : ForcingJet (g+1) w Ω Z (U ∘ (e.symm : X → M)) C)
+    (hit : z ∈ Z) (target : z ∈ e.target) (small : (w : ℝ) ≤ 1) (hδ : 0 ≤ δ) :
+    NativePacketBound e z g δ U ((max 1 (δ/(w:ℝ)))^g * (C/(w:ℝ))) := by
+  have nn := jet.budget.2.1
+  have wp := w.property
+  have one : 1 ≤ max 1 (δ/(w:ℝ)) := le_max_left _ _
+  constructor
+  · have val := jet.budget.2.2 0 (Nat.zero_le _) z hit
+    rw [pow_zero,one_mul,norm_iteratedFDeriv_zero] at val
+    exact val.trans (((le_div_iff₀ wp).2 (mul_le_of_le_one_right nn small)).trans
+      (le_mul_of_one_le_left (div_nonneg nn wp.le) (one_le_pow₀ one)))
+  intro i hi
+  rw [iteratedFDerivWithin_of_isOpen _ e.open_target target]
+  have pay := jet.budget.2.2 (i+1) (Nat.add_le_add_right hi 1) z hit
+  have cmp : (δ/(w:ℝ))^i ≤ (max 1 (δ/(w:ℝ)))^g :=
+    (pow_le_pow_left₀ (div_nonneg hδ wp.le) (le_max_right _ _) i).trans
+      (pow_le_pow_right₀ one hi)
+  calc
+    _ = (δ/(w:ℝ))^i * (((w:ℝ)^(i+1) *
+        ‖iteratedFDeriv ℝ (i+1) (U ∘ (e.symm : X → M)) z‖)/(w:ℝ)) := by
+          rw [div_pow,pow_succ]
+          field_simp [wp.ne'] <;> ring
+    _ ≤ _ := mul_le_mul cmp (div_le_div_of_nonneg_right pay wp.le)
+      (by positivity) (pow_nonneg (zero_le_one.trans one) _)
+
+/-- Place a real quadrature of a harmonic return and price that very field.
+The geometry is purchased before choosing the cutoff, wavelength or input.
+The normal price uses the difference of the covector stress and half the
+forcing, so cancellations may be taken before any norm. The stress metric
+need not be the Riesz metric used by the geometry budget. -/
+theorem exists_priced_harmonic_quadrature [T2Space M]
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {q : ℕ} (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (g : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
+    ∀ (F : M → Y) (_ : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (e : OpenPartialHomeomorph M X)
+      (_ : e ∈ maximalAtlas IM ∞ M) (μ : ℝ) (_ : μ ≠ 0)
+      (χ : X → ℝ) (C : X → X) (T : X → StrongDual ℝ S)
+      (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
+      (Ω Z K : Set X) (b : Pos), (b:ℝ) ≤ 1 → IsOpen Ω → Z ⊆ Ω → Ω ⊆ e.target →
+      IsCompact K → K ⊆ Ω → tsupport χ ⊆ K → (∀ x ∈ Ω, x ∉ K → T x = 0) →
+      ContDiffOn ℝ ∞ χ Ω → ContDiffOn ℝ ∞ C Ω → ContDiffOn ℝ ∞ T Ω →
+      let G := F ∘ (e.symm : X → M)
+      let B := physicalMaterialShapeRow j μ G frame strength
+      let cut := fun x ↦ χ x • C x
+      let H := homogeneousStress j G cut
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z b b (g+1) cG G₀ R₀ R_B F₀ E₀ →
+      (∀ x ∈ Z, ‖B x‖ ≤ B₀) →
+      ∃ U : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ U ∧ tsupport U ⊆ e.symm '' K ∧
+        (∀ x ∈ Ω, ∀ u v : X, let t := j.symm (symmetricSquareProduct X u v)
+          let P := metricKernelProjection met (B x)
+          quarticPacketComponent e u v (linearStrain (I := IM) μ F U) x =
+            T x t - T x (P t) + 2 * H x (P t)) ∧
+        ∀ (w : Pos) (L R : ℝ), (w:ℝ) ≤ b →
+          ForcingJet (g+1) w Ω Z cut L →
+          ForcingJet (g+1) w Ω Z (fun x ↦ H x - (1/2 : ℝ) • T x) R →
+          let cost := A * (|μ| * L) + D₀ * R
+          ForcingJet (g+1) w Ω Z (U ∘ (e.symm : X → M)) cost ∧
+            ∀ z ∈ Z, ∀ δ : ℝ, 0 ≤ δ →
+              NativePacketBound e z g δ U ((max 1 (δ/(w:ℝ)))^g * (cost/(w:ℝ))) := by
+  let N := g+1
+  let a := (2:ℝ)^N
+  let tangent := a*G₀*slowInverseMajorant cG⁻¹ (a*G₀^2) N
+  have ha : 0 ≤ a := by unfold a; positivity
+  have ht : 0 ≤ tangent := mul_nonneg (mul_nonneg ha hg)
+    (slowInverseMajorant_nonneg (inv_nonneg.mpr hcG.le) (mul_nonneg ha (sq_nonneg _)) N)
+  obtain ⟨s,hs,normal⟩ := PhysicalSourceRowGeometry.normalSynthesisMap_jet
+    (k := q) j N B₀ R₀ R_B F₀ E₀ hB hR hright hF hE
+  let Mrow := B₀ + ‖Coefficients.ReachedShape.assembleShapeRows q j‖ * R₀
+  obtain ⟨p,hp,projection⟩ := exists_metricKernelProjection_field_jet_price
+    (n := n) (W := E q) met positive R_B Mrow N
+  let I := ContinuousLinearMap.id ℝ S
+  refine ⟨a*tangent,a*s*(a*(‖I‖+p)),mul_nonneg ha ht,
+    mul_nonneg (mul_nonneg ha hs) (mul_nonneg ha (add_nonneg (norm_nonneg _) hp)),?_⟩
+  intro F smooth e chart μ nonzero χ C T frame strength Ω Z K b hb op inside target
+    compact buffer cutoff off hχ hC hT G B cut H geo zero
+  obtain ⟨U,su,ku,localU,read⟩ := exists_placed_material_forcing_covector F smooth e chart j met
+    positive nonzero χ C T frame strength op target compact buffer cutoff off hχ hC hT geo
+  refine ⟨U,su,ku,read,?_⟩
+  let riesz := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let sectionR := fun x ↦ metricRowRightInverse riesz (B x)
+  have right (x : X) (hx : x ∈ Ω) : RightInverse (sectionR x) (B x) :=
+    metricRowRightInverse_rightInverse riesz (fun _ h ↦ real_inner_self_pos.mpr h) (B x) (geo.onto x hx)
+  have row : ForcingJet N b Ω Z B Mrow := primary_material_row_jet j geo op inside hb hR hB zero
+  have proj := projection b Ω Z B op inside geo.onto geo.rowSmooth
+    (fun k _ hk ↦ row.budget.2.2 k hk)
+    (fun x hx ↦ ⟨sectionR x,ContinuousLinearMap.ext (right x (inside hx)),geo.inverse x hx⟩)
+  have complement := ForcingJet.sub op inside (ForcingJet.const I) proj
+  obtain ⟨_,_,transfer⟩ := exists_metricRowRightInverse_transfer_price (W := E q) met positive
+  have reg : ContDiffOn ℝ ∞ (fderiv ℝ G) Ω := geo.smooth.fderiv_of_isOpen op (by simp)
+  obtain ⟨sr,paid⟩ := actual_freeGramRightInverse_slow_jets_on_samples
+    (fderiv ℝ G) Ω Z op inside reg geo.immersion N b cG G₀ b.property hcG hg geo.gram
+    (fun k hk x hx ↦ by rw [norm_iteratedFDeriv_fderiv]; exact geo.position k hk x hx)
+  have lift : ForcingJet N b Ω Z (fun x ↦ freeGramRightInverse (fderiv ℝ G x)) tangent :=
+    ⟨sr,sr.of_le (by simp),ht,paid⟩
+  have synth := normal b hb μ cG G₀ G frame strength Ω Z op inside geo zero
+  intro w L R narrow cov err cost
+  have tang := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (X →L[ℝ] Y))
+    ContinuousLinearMap.norm_id_le (harmonicNarrowJet narrow lift) (ForcingJet.scale op inside μ cov)
+  have reduced := ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ S S ℝ)
+    (ContinuousLinearMap.norm_compL_le ℝ S S ℝ) err (harmonicNarrowJet narrow complement)
+  have corrected := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (StrongDual ℝ S →L[ℝ] Y))
+    ContinuousLinearMap.norm_id_le (harmonicNarrowJet narrow synth) reduced
+  have total := ForcingJet.add op inside tang corrected
+  have jet : ForcingJet N w Ω Z (U ∘ (e.symm : X → M)) cost := by
+    have fee : a*tangent*(|μ|*L) + a*s*(a*R*(‖I‖+p)) ≤ cost := by
+      dsimp only [cost]
+      exact le_of_eq (by ring)
+    apply ForcingJet.congr op inside (total.increase fee)
+    intro x hx
+    rw [(localU x hx).eq_of_nhds]
+    change freeGramRightInverse (fderiv ℝ G x) (μ • cut x) +
+      frame x (strength x ((InnerProductSpace.toDual ℝ (E q)).symm
+        ((H x - (1/2 : ℝ) • T x).comp (metricRowRightInverse met (B x))))) = _
+    rw [(transfer (B x) (sectionR x) (right x hx)).2.1] <;> rfl
+  exact ⟨jet,fun z hz δ hδ ↦ jet.harmonic_native_bound hz (target (inside hz)) (narrow.trans hb) hδ⟩
+
+#print axioms ForcingJet.harmonic_native_bound
+#print axioms exists_priced_harmonic_quadrature
+
+end HarmonicPlacement
+
 end StrainResidual
 
 /-- Read the four separately priced components at the actual reached site.
