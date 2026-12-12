@@ -193,14 +193,27 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_normal (p : Parameter×ChartSpac
     (sprayTwoReads z v j 1)
   exact ((Nrm v.1.1).orthogonalProjectionOnto w).property
 
+section SpeedForm
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 800000
+
 private theorem speedFormEval {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (read : X →L[ℝ] Y →L[ℝ] Y →L[ℝ] ℝ) (y : Z)
     ⦃A : Z → X⦄ ⦃u v : Z → Y⦄ (sa : ContDiffAt ℝ ∞ A y)
     (su : ContDiffAt ℝ ∞ u y) (sv : ContDiffAt ℝ ∞ v y) :
-    ContDiffAt ℝ ∞ (fun t => read (A t) (u t) (v t)) y :=
-  (((read.contDiff.contDiffAt.comp y sa).clm_apply su).clm_apply sv)
+    ContDiffAt ℝ ∞ (fun t => read (A t) (u t) (v t)) y := by
+  letI : NormedAddCommGroup (Y →L[ℝ] Y →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := Y) (F := Y →L[ℝ] ℝ)
+  letI : NormedSpace ℝ (Y →L[ℝ] Y →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := Y) (F := Y →L[ℝ] ℝ)
+  have sr : ContDiffAt ℝ ∞ (fun t => read (A t)) y := read.contDiff.contDiffAt.comp y sa
+  exact (sr.clm_apply su).clm_apply sv
+
+end SpeedForm
 
 set_option synthInstance.maxSize 4096 in
 set_option maxHeartbeats 1100000 in
