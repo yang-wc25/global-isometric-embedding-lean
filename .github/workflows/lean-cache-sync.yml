@@ -134,7 +134,10 @@ jobs:
           fi
           echo "Warming targets: $TARGETS"
           read -r -a modules <<< "$TARGETS"
-          timeout 2700 lake build "${modules[@]}"
+          python3 scripts/lean_targets.py "${modules[@]}" > /tmp/warm-targets
+          mapfile -t specs < /tmp/warm-targets
+          test "${#specs[@]}" -gt 0
+          timeout 2700 lake build "${specs[@]}"
           echo "Total .olean count now: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
 
       - name: Save updated .lake/build to Actions Cache
