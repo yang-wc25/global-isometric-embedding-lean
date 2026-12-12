@@ -53,7 +53,7 @@ open Filter Topology
 variable {N : ℕ}
 local notation "Col" => (Eu 4 →L[ℝ] Eu N)
 local notation "Raw" => (OldLine n → Col)
-local notation "ISlow" => (𝓘(ℝ,Eu n)).prod 𝓘(ℝ,ℝ)
+local notation "ISlow" => ModelWithCorners.prod (𝓘(ℝ,Eu n)) (𝓘(ℝ,ℝ))
 
 /-- Every point of the globally perturbed column family remains in the
 same physical normal fiber, before choosing a pulse or an installation. -/
