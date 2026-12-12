@@ -84,6 +84,7 @@ local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
 local notation "Table" t:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
 local notation "Debit" o:arg p:arg t:arg s:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
@@ -203,6 +204,96 @@ theorem elected_occurrence_jet_prices (J : ℕ) (e : «ι» → OpenPartialHomeo
     mul_nonneg (mul_nonneg (by positivity) (finiteFee_pos _).le) (posA l).le
   exact cost.le ((mul_le_mul_of_nonneg_right (walk _ sameScheme i.2.2) nnPrice).trans
     ((le_abs_self (fees l)).trans (abs_le_finiteFee fees l)))
+
+section EnergyJets
+variable {energySpray}
+local notation "TableEnergy" t:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B energySpray q t
+local notation "anchorEnergy" => TableEnergy zeroTime
+
+/-- One strictly positive derivative fee for all the actual copies on
+the selected numerical and material data. Its zero-order analogue is
+the separate pre-held initial charge. -/
+theorem elected_occurrence_jet_pricesOfEnergy (J : ℕ) (e : «ι» → OpenPartialHomeomorph M Model)
+    (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
+    (K U : «ι» → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
+    (sub : ∀ l,K l⊆U l) (chart : ∀ l,U l⊆(e l).target)
+    (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
+    ∃ fund>(0:ℝ),∃ limit>(0:ℝ),limit≤1 ∧
+    ∀ (base rp : Installation.FiniteInstallationFamily.Scale),(base:ℝ)≤limit → (rp:ℝ)≤base →
+    ∀ {N m' : ℕ} (data : Recipe M m' 4),data.weight=weight → data.pulsePhase=φ →
+    ∀ (cols : InitialColumns M N m' 4) (F : M → CriticalEmbedding.E N) (st : State M N)
+      (valid : cols.Valid (n:=n) data F) (carry : Carries (n:=n) F st)
+      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : (∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)) (l : «ι»),
+    let p := incomingPulseMark data cols F st valid carry rp
+    let pull := ((e l).symm : Model → M)
+    let T := terminalFourierChartData (TableEnergy (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (p x))) pull
+    let H := terminalDebitChartData (Debit o up rt strength) pull
+    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+    let size := fun a y => jetHistoryStrength «D» σ strength (fun x => (p x).val) a (pull y)
+    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+    let plan := nativeInvoicePlan (N:=criticalDim n) «D» z m raw pull ε pieces H
+    ∀ i : plan.Entry,JetBudget J rp (U l) (K l)
+      (plan.slowCharge (packet₀.amplitude (receivingScale H axes size)) i) fund := by
+  classical
+  letI := Fintype.ofFinite «ι»
+  obtain ⟨A,posA,limit,hlim,hlim₁,events⟩ := elected_event_jet_pricesOfEnergy (seed:=seed) (B:=B) (energySpray:=energySpray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) J e he K U hc ho sub chart φ hφ hsf hds hd marked
+  let share := fun (j : Ev × Fin 2) (x : M) => (Share) j.1 j.2 x
+  let read (l : «ι») (j : Ev × Fin 2) := share j ∘ ((e l).symm : Model → M)
+  have smooth (j : Ev × Fin 2) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (share j) := by
+    let program := ClosedCopyPrograms.partitions (I:=IM) «D».name core d ds copies
+    exact native_funded_partition_smooth (N:=criticalDim n) «D» reference _ program.choose j.1 j.2
+  have reg (l : «ι») (j : Ev × Fin 2) : ContDiffOn ℝ ∞ (read l j) (U l) :=
+    ((smooth j).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (chart l)
+  choose price nn paid using fun l => jet_fixed_field_prices (read l) (K l) (U l) (hc l) (ho l) (sub l) (reg l) J
+  let part (l : «ι») := finiteFee (price l)
+  let coeff (j : (Σ o : Ev,Σ c : Fin 2,Fin ((Scheme) o c).count)) := ((Scheme) j.1 j.2.1).weight j.2.2
+  let V := finiteFee coeff
+  let fees (l : «ι») := V*((2:ℝ)^J*part l*A l)
+  refine ⟨finiteFee fees,finiteFee_pos _,limit,hlim,hlim₁,?_⟩
+  intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L l
+    p foot T H axes size packet₀ plan i
+  -- A change of ratios and pulse amplitude leaves both the payer names
+  -- and the partition unchanged. Reduce the two dependent matches together.
+  have agree := native_invoice_global_entries (N := criticalDim n) «D» (Debit o up rt strength) z m raw ε pieces foot
+  -- The funded labels have the same indices at both debits. Expose the
+  -- event constructors before comparing the two dependent match expressions.
+  have fixed (v : Ev) (c : Fin 2) :
+      nativeFundedScheme (N := criticalDim n) «D» (Debit o up rt strength) z m ε v c = (Scheme) v c ∧
+      nativeFundedPartition (N := criticalDim n) «D» (Debit o up rt strength) pieces v c = (Share) v c := by
+    cases v with
+    | inl p =>
+      rcases p with ⟨⟨⟨a,h⟩,⟨b,k⟩⟩,ch⟩
+      cases a <;> cases b <;> exact ⟨rfl,rfl⟩
+    | inr p =>
+      rcases p with ⟨⟨a,h⟩,tag⟩
+      cases a <;> exact ⟨rfl,rfl⟩
+  have scheme (v : Ev) (k : Fin 2) : plan.scheme v k=(Scheme) v k :=
+    (congrFun (congrFun agree.1 v) k).trans (fixed v k).1
+  have sameScheme : plan.scheme i.1 i.2.1=(Scheme) i.1 i.2.1 := scheme i.1 i.2.1
+  have walk (Z : Funding (Fin «D».beforePulse)) (h : Z=(Scheme) i.1 i.2.1) :
+      ∀ k : Fin Z.count, |Z.weight k|≤V := by
+    subst Z
+    intro k
+    exact abs_le_finiteFee coeff ⟨i.1,i.2.1,k⟩
+  have hpart (evt : Ev) (c : Fin 2) : JetBudget J rp (U l) (K l) (plan.partition evt c) (part l) := by
+    have name : plan.partition evt c=read l (evt,c) := by
+      funext x
+      exact (congrFun (agree.2 evt c) x).trans (congrFun (fixed evt c).2 (foot x))
+    rw [name]
+    exact (paid l rp (below.trans (narrow.trans hlim₁)) (U l) (K l) Subset.rfl Subset.rfl (evt,c)).le
+      ((le_abs_self _).trans (abs_le_finiteFee (price l) (evt,c)))
+  have amp := events base rp narrow below data hw ph cols F st valid carry o up rt strength L l
+  have cost := (funded_occurrence_jet_price plan (packet₀.amplitude (receivingScale H axes size))
+    (part l) (A l) (ho l) (sub l) hpart amp i).1
+  have nnPrice : 0≤(2:ℝ)^J*part l*A l :=
+    mul_nonneg (mul_nonneg (by positivity) (finiteFee_pos _).le) (posA l).le
+  exact cost.le ((mul_le_mul_of_nonneg_right (walk _ sameScheme i.2.2) nnPrice).trans
+    ((le_abs_self (fees l)).trans (abs_le_finiteFee fees l)))
+
+end EnergyJets
 
 #print axioms elected_occurrence_jet_prices
 

@@ -84,6 +84,7 @@ local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
 local notation "Table" t:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
 local notation "Debit" o:arg p:arg t:arg s:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
@@ -283,6 +284,111 @@ theorem elected_covector_jet_prices (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ
   · refine ⟨fun _ _ => 1,fun _ _ => zero_lt_one,limit,hlim,one,?_⟩
     intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L
     exact (existsSplit ⟨L⟩).elim
+
+section EnergyJets
+variable {energySpray}
+local notation "TableEnergy" t:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B energySpray q t
+local notation "anchorEnergy" => TableEnergy zeroTime
+
+/-- All costs precede the later graph and the normalized pulse width.
+Changing the rotation mark changes the true amplitude and preserves the
+material firsts in the copy remainder. -/
+theorem elected_covector_jet_pricesOfEnergy (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (Φ : Ax → M → ℝ) (smoothΦ : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (Φ i)) (J : ℕ) (e : «ι» → OpenPartialHomeomorph M Model)
+    (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
+    (K U : «ι» → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
+    (sub : ∀ l,K l⊆U l) (chart : ∀ l,U l⊆(e l).target)
+    (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
+    ∃ bill : «ι» → Ev → ℝ,(∀ l evt,0<bill l evt) ∧ ∃ limit>(0:ℝ),limit≤1 ∧
+    ∀ (base rp : FiniteInstallationFamily.Scale),(base:ℝ)≤limit → (rp:ℝ)≤base →
+    ∀ {N m' : ℕ} (data : Recipe M m' 4),data.weight=weight → data.pulsePhase=φ →
+    ∀ (cols : InitialColumns M N m' 4) (F : M → CriticalEmbedding.E N) (st : State M N)
+      (valid : cols.Valid (n:=n) data F) (carry : Carries (n:=n) F st)
+      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : (∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)) (l : «ι»),
+    let p := incomingPulseMark data cols F st valid carry rp
+    let pull := ((e l).symm : Model → M)
+    let T := terminalFourierChartData (TableEnergy (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (p x))) pull
+    let H := terminalDebitChartData (Debit o up rt strength) pull
+    let axes := fun a y => fundedTerminalNamedAxis (L (pull y)) a
+    let size := fun a y => jetHistoryStrength «D» σ strength (fun x => (p x).val) a (pull y)
+    let packet₀ := fundedCarriedMainPacket T H (fun y => L (pull y)) id
+    let plan := nativeInvoicePlan (N:=criticalDim n) «D» z m raw pull ε pieces H
+    let recv := receivingFirst H (fun i => fderiv ℝ (Φ i ∘ pull))
+    ∀ evt : Ev,JetBudget J rp (U l) (K l)
+      (packet₀.paidCovector plan (receivingScale H axes size) recv evt) (bill l evt) := by
+  classical
+  obtain ⟨A,posA,limit,hlim,one,events⟩ := elected_event_jet_pricesOfEnergy (seed:=seed) (B:=B) (energySpray:=energySpray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) J e he K U hc ho sub chart φ hφ hsf hds hd marked
+  by_cases existsSplit : Nonempty (∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+  · let L₀ : (∀ x : M,WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) := Classical.choice existsSplit
+    let foot (l : «ι») := ((e l).symm : Model → M)
+    let W (l : «ι») := terminalDebitChartData reference (foot l)
+    let Tf (l : «ι») := terminalFourierChartData anchorEnergy (foot l)
+    let p₀ (l : «ι») := fundedCarriedMainPacket (Tf l) (W l) (fun y => L₀ (foot l y)) id
+    let plan₀ (l : «ι») := nativeInvoicePlan (N:=criticalDim n) «D» z m raw (foot l) ε pieces (W l)
+    let v₀ (l : «ι») := receivingFirst (W l) (fun i => fderiv ℝ (Φ i ∘ foot l))
+    let rem (l : «ι») (evt : Ev) := paidRemainder (p₀ l) (plan₀ l) (v₀ l) evt
+    have pull (l : «ι») (g : M → ℝ) (hg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ g) :
+        ContDiffOn ℝ ∞ (g ∘ foot l) (U l) :=
+      (hg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (chart l)
+    have regular (l : «ι») (evt : Ev) : ContDiffOn ℝ ∞ (rem l evt) (U l) := by
+      have phase (j : physicalTerminalLabels reference) : ContDiffOn ℝ ∞ ((p₀ l).phase j) (U l) := by
+        have same : (p₀ l).phase = fundedMaterialPhase «D» z raw (foot l) (W l) :=
+          carried_phase_fundedMaterialPhase «D» z raw (foot l) (Tf l) (W l) (fun y => L₀ (foot l y))
+        rw [same]
+        exact fundedMaterialPhase_smooth «D» z raw rawSmooth (W l) (e l) (he l) (U l) (chart l) j
+      have recv (j : physicalTerminalLabels reference) : ContDiffOn ℝ ∞ (v₀ l j) (U l) := by
+        cases j with
+        | inl j => exact contDiffOn_const
+        | inr j => exact (pull l _ (smoothΦ j.1)).fderiv_of_isOpen (m:=∞) (ho l) (by simp)
+      have original := native_invoice_global_entries (N:=criticalDim n) «D» reference z m raw ε pieces (foot l)
+      have part (j : Ev) (c : Fin 2) : ContDiffOn ℝ ∞ ((plan₀ l).partition j c) (U l) := by
+        rw [show (plan₀ l).partition j c=(Share) j c ∘ foot l from original.2 j c]
+        let program := ClosedCopyPrograms.partitions (I:=IM) «D».name core d ds copies
+        exact pull l _ (native_funded_partition_smooth (N:=criticalDim n) «D» reference _ program.choose j c)
+      have first := native_funded_firsts_regular (N:=criticalDim n) «D» reference z m raw rawSmooth
+        ε pieces (e l) (he l)
+      exact fundedRemainder_smooth (p₀ l) (plan₀ l) (v₀ l) (U l) (ho l) phase recv part
+        (fun j c => (first j c).1.mono (chart l)) (fun j c => (first j c).2.mono (chart l)) evt
+    choose R nn bound using fun l => jet_fixed_field_prices (rem l) (K l) (U l)
+      (hc l) (ho l) (sub l) (regular l) J
+    let bill (l : «ι») (evt : Ev) := 1+(2:ℝ)^J*A l*R l evt
+    have positive (l : «ι») (evt : Ev) : 0<bill l evt :=
+      add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (mul_nonneg (by positivity) (posA l).le) (nn l evt))
+    refine ⟨bill,positive,limit,hlim,one,?_⟩
+    intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L l
+      pulse inv T H axes size pkt plan recv evt
+    have amp := events base rp narrow below data hw ph cols F st valid carry o up rt strength L l evt
+    have fixed : paidRemainder pkt plan recv evt=rem l evt := by
+      refine fundedRemainder_congr pkt (p₀ l) plan (plan₀ l) recv (v₀ l) ?_ ?_ ?_ evt
+      · have actual : pkt.phase = fundedMaterialPhase «D» z raw inv H :=
+          carried_phase_fundedMaterialPhase «D» z raw inv T H (fun y => L (inv y))
+        have original : (p₀ l).phase = fundedMaterialPhase «D» z raw (foot l) (W l) :=
+          carried_phase_fundedMaterialPhase «D» z raw (foot l) (Tf l) (W l) (fun y => L₀ (foot l y))
+        refine actual.trans (Eq.trans ?_ original.symm)
+        funext j
+        cases j <;> rfl
+      · funext j
+        cases j <;> rfl
+      · intro v c
+        cases v with
+        | inl pair =>
+          rcases pair with ⟨⟨⟨i,h⟩,⟨j,k⟩⟩,tag⟩
+          cases i <;> cases j <;> exact ⟨rfl,rfl,rfl,rfl⟩
+        | inr receiver =>
+          rcases receiver with ⟨⟨i,h⟩,tag⟩
+          cases i <;> exact ⟨rfl,rfl,rfl,rfl⟩
+    have remBill := bound l rp (below.trans (narrow.trans one)) (U l) (K l) Subset.rfl Subset.rfl evt
+    have actual := paidCovector_jet_price pkt plan recv (receivingScale H axes size) evt (A l) (R l evt)
+      (ho l) (sub l) amp (by rw [fixed]; exact remBill)
+    exact actual.le (le_add_of_nonneg_left zero_le_one)
+  · refine ⟨fun _ _ => 1,fun _ _ => zero_lt_one,limit,hlim,one,?_⟩
+    intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L
+    exact (existsSplit ⟨L⟩).elim
+
+end EnergyJets
 
 #print axioms elected_covector_jet_prices
 

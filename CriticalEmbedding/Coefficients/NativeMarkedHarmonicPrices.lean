@@ -76,6 +76,7 @@ local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFami
 
 variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+variable (energySpray : HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
 
 local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
 open Installation.FiniteInstallationFamily Installation.PulseWindowAcceleration Installation.NativeAccelerationJets
@@ -186,6 +187,109 @@ theorem elected_marked_harmonic_prices {«ι» : Type*} [Finite «ι»] (k J : �
   exact bank r₀ hr₀ rp hrp q hq l V S hV sub obs Y p v hp hv
     (fun _ x hx => ⟨mem_univ _,chart l (sub hx),feasiblePulseRange_inside k (hit x hx)⟩)
     (fun x hx => hit x (obs hx).1) j
+
+section HistoryHarmonics
+local notation "TEnergy" => electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B energySpray
+
+/-- The ambient value of a true unmasked cosine or sine slot, on one
+material chart, at a free real speed. -/
+def markedChartHarmonicOfEnergy (k : ℕ) (e : OpenPartialHomeomorph M Model) (j : Entry) (p : Z) : Amb :=
+  let x := e.symm p.2.1
+  let table := TEnergy p.1 (fun _ => pulseChartCoordinate k p.2.2)
+  if j.2.1 then (table.sinAccel j.1 x j.2.2 : Amb) else (table.cosAccel j.1 x j.2.2 : Amb)
+
+local notation "HarmEnergy" => markedChartHarmonicOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B energySpray
+
+
+/-- Regularity in all Euclidean parameters, with the actual manifold
+inverse chart and the open physical speed interval. -/
+theorem markedChartHarmonic_regularOfEnergy (k : ℕ) (e : OpenPartialHomeomorph M Model)
+    (he : e∈IsManifold.maximalAtlas IM ∞ M) (j : Entry) :
+    ContDiffOn ℝ ∞ (HarmEnergy k e j) (markedFieldDomain k e) := by
+  let V := markedFieldDomain (n := n) k e
+  let Ω := Ωat B radius ord
+  have joint : ContMDiff (ModelWithCorners.prod 𝓘(ℝ,Raw) IUnit) 𝓘(ℝ,Raw) ∞
+      (fun t : Raw × UnitSlow => Ω t.1 t.2) := energySpray.choose_spec.1
+  have qsm : ContMDiffOn 𝓘(ℝ,Z) 𝓘(ℝ,Raw) ∞ (fun t : Z => t.1) V :=
+    (contDiff_fst.contMDiff).contMDiffOn
+  have xsm : ContMDiffOn 𝓘(ℝ,Z) IM ∞ (fun t : Z => e.symm t.2.1) V :=
+    (contMDiffOn_symm_of_mem_maximalAtlas he).comp
+      ((contDiff_fst.comp contDiff_snd).contMDiff.contMDiffOn) (fun _ ht => ht.2.1)
+  have tsm : ContMDiffOn 𝓘(ℝ,Z) (𝓡∂ 1) ∞ (fun t : Z => pulseChartCoordinate k t.2.2) V :=
+    (pulseChartCoordinate_smooth k).comp
+      ((contDiff_snd.comp contDiff_snd).contMDiff.contMDiffOn) (fun _ ht => ht.2.2)
+  have args : ContMDiffOn 𝓘(ℝ,Z) (ModelWithCorners.prod 𝓘(ℝ,Raw) IUnit) ∞
+      (fun t : Z => (t.1,(e.symm t.2.1,pulseChartCoordinate k t.2.2))) V :=
+    qsm.prodMk (xsm.prodMk tsm)
+  have field := contMDiffOn_pi_module_iff.mp (joint.comp_contMDiffOn args) ((sprayLabel n).symm j.1)
+  have acc (v : FourEnergy) : ContDiffOn ℝ ∞
+      (fun t : Z => Ω t.1 (e.symm t.2.1,pulseChartCoordinate k t.2.2) ((sprayLabel n).symm j.1) v) V :=
+    (field.clm_apply (show ContMDiffOn 𝓘(ℝ,Z) 𝓘(ℝ,FourEnergy) ∞ (fun _ : Z => v) V
+      from contMDiffOn_const)).contDiffOn
+  rcases j with ⟨i,harmonic,a⟩
+  have hscale : ContDiffOn ℝ ∞ (fun _ : Z =>
+      Real.sqrt 2 * (TerminalFourierData.harmonicOrder a : ℝ)) V := contDiffOn_const
+  cases harmonic
+  · exact hscale.smul (acc (EuclideanSpace.single (![0,2] a) 1))
+  · exact hscale.smul (acc (EuclideanSpace.single (![1,3] a) 1))
+
+/-- Pointwise identification uses the physical pulse's own chart
+coordinate and the same global rotated column. -/
+theorem markedChartHarmonic_readOfEnergy {k : ℕ} (e : OpenPartialHomeomorph M Model)
+    (q : Raw) (speed : M → Icc (materialPulseLower k) (materialPulseUpper k))
+    (j : Entry) (y : Model) :
+    let x := e.symm y
+    let table := TEnergy q (fun x => physicalPulseCoordinate (materialPulseInterval k).2.1 (speed x))
+    HarmEnergy k e j (q,(y,(speed x).val))=
+      if j.2.1 then (table.sinAccel j.1 x j.2.2 : Amb) else (table.cosAccel j.1 x j.2.2 : Amb) := by
+  intro x table
+  unfold markedChartHarmonicOfEnergy
+  simp only [pulseChartCoordinate_read] <;> rfl
+
+/-- Derivative and value prices of all four actual slots on every
+buffered chart, uniform in a compact set of rotation parameters.
+The width cutoff may depend on the later weights. The price does not. -/
+theorem elected_marked_harmonic_pricesOfEnergy {«ι» : Type*} [Finite «ι»] (k J : ℕ)
+    (e : «ι» → OpenPartialHomeomorph M Model) (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
+    (Kpar : Set Raw) (hpar : IsCompact Kpar) (K U : «ι» → Set Model)
+    (compact : ∀ l, IsCompact (K l)) (opened : ∀ l, IsOpen (U l)) (seen : ∀ l, K l⊆U l)
+    (chart : ∀ l,U l⊆(e l).target)
+    (φ : M → ℝ) (smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
+    ∃ Q > (0:ℝ), ∀ w : «ι» → Model → Fin k → ℝ,
+      (∀ l,ContDiffOn ℝ ∞ (w l) (U l)) → (∀ l,∀ x∈U l,∀ i,|w l x i|≤1) →
+      ∃ rmax > (0:ℝ), rmax≤1 ∧ ∀ r₀ : FiniteInstallationFamily.Scale,(r₀:ℝ)≤rmax →
+      ∀ rp : «ι» → FiniteInstallationFamily.Scale,(∀ l,(rp l:ℝ)≤r₀) → ∀ q∈Kpar,
+      ∀ (l : «ι») (V S : Set Model),IsOpen V → V⊆U l → S⊆V∩K l →
+      ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+        (p : Model → Y) (v : Fin k → Model → Y),
+      (∀ x∈V,inner ℝ (p x) (p x)=1) →
+      (∀ x∈V,∀ i,w l x i≠0 → inner ℝ (p x) (v i x)=0 ∧ inner ℝ (v i x) (v i x)=1) →
+      let speed (x : Model) := ‖acceleration (p x) (w l x) (fun i => v i x) (φ ((e l).symm x)/(rp l:ℝ))‖
+      ∀ j : Entry,JetBudget J (rp l) V S (fun x => HarmEnergy k (e l) j (q,(x,speed x))) Q ∧
+        ∀ x∈S,‖HarmEnergy k (e l) j (q,(x,speed x))‖≤Q := by
+  classical
+  let domains (l : «ι») (_ : Entry) := markedFieldDomain (n := n) k (e l)
+  let phase (l : «ι») := φ ∘ ((e l).symm : Model → M)
+  have hs (l : «ι») : ContDiffOn ℝ ∞ (phase l) (U l) :=
+    ((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn).mono (chart l)
+  obtain ⟨Q,hQ,pay⟩ := exists_prepaid_marked_pulse_price_bank
+    (n := n) (Atlas := «ι») («Entry» := OldLine n × (Bool × Fin 2)) (Target := ReferenceAmbient n) k J Kpar K U (fun _ => feasiblePulseRange k)
+    hpar compact opened seen (fun _ => feasiblePulseRange_compact k) (fun l j => HarmEnergy k (e l) j)
+    domains (fun l _ => markedFieldDomain_open k (e l))
+    (fun l j => markedChartHarmonic_regularOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B energySpray k (e l) (he l) j)
+    (fun l _ z hz => ⟨mem_univ _,chart l (seen l hz.2.1),feasiblePulseRange_inside k hz.2.2⟩) phase hs
+  refine ⟨Q,hQ,?_⟩
+  intro w regular bound
+  obtain ⟨rmax,hrmax,unit,bank⟩ := pay w regular bound
+  refine ⟨rmax,hrmax,unit,?_⟩
+  intro r₀ hr₀ rp hrp q hq l V S hV sub obs Y _ _ p v hp hv speed j
+  have hit (x : Model) (hx : x∈V) : speed x∈feasiblePulseRange k :=
+    acceleration_mem_feasible _ _ _ _ (hp x hx) (bound l x (sub hx)) (hv x hx)
+  exact bank r₀ hr₀ rp hrp q hq l V S hV sub obs Y p v hp hv
+    (fun _ x hx => ⟨mem_univ _,chart l (sub hx),feasiblePulseRange_inside k (hit x hx)⟩)
+    (fun x hx => hit x (obs hx).1) j
+
+end HistoryHarmonics
 
 #print axioms markedChartHarmonic_read
 #print axioms elected_marked_harmonic_prices

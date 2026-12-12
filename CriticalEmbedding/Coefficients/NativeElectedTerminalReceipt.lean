@@ -134,6 +134,7 @@ local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 
 local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
 
 variable (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) ((fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))) B) (q : ((Fin (4*n) → FourEnergy →L[ℝ] (ReferenceAmbient n))))
 local notation "Table" t:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
 local notation "Debit" o:arg p:arg t:arg s:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
@@ -335,6 +336,195 @@ theorem elected_carried_terminal_receipt {a : «ι»} {J : ℕ} {U : Set Model}
       ∀ y∈w.domain,∀ v v',w.μ^2*w.main.mean (w.point y) v v'=terminalDebit T H A (w.point y) v v' := by
   intro T H w wh wa valid covered
   exact ⟨rfl,paid o up rt strength t A L phase size w rfl rfl rfl wh wa valid covered⟩
+
+section EnergyJets
+variable {energySpray}
+local notation "TableEnergy" t:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B energySpray q t
+local notation "anchorEnergy" => TableEnergy zeroTime
+local notation "atTableEnergy" a:arg t:arg => terminalFourierChartData (TableEnergy t) (invAt a)
+
+/-- The actual two Fourier coefficients in each harmonic have the same
+weighted energy at any two times. Both sides use the identical material
+point and the same original parameter. -/
+theorem elected_chart_preserves_energyOfEnergy (a : «ι») (t t' : M → Pulse) :
+    (atTableEnergy a t).PreservesEnergy (atTableEnergy a t').cosAccel (atTableEnergy a t').sinAccel := by
+  intro i y
+  let x : M := (atlas.chart a).symm y
+  let energy (τ : M → Pulse) := ∑ j : Fin 2,
+    (‖(TableEnergy τ).cosAccel i x j‖^2+‖(TableEnergy τ).sinAccel i x j‖^2)/
+      (TerminalFourierData.harmonicOrder j : ℝ)^2
+  have unit (τ : M → Pulse) : (1/2:ℝ)*energy τ=(1:ℝ)^2 :=
+    SliceCoordinates.electedSliceColumn_energyOfEnergy «D» raw z m ρ sf θ d ds ε δ C code ord₄ Radius B energySpray q τ i x
+  change energy t'=energy t
+  linarith only [unit t',unit t]
+
+private theorem chart_rowsOfEnergy (a : «ι») (t : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
+    (atTableEnergy a t).RowSeparation (atDebit a o p r s) := by
+  have sep : (TableEnergy t).RowSeparation (Debit o p r s) :=
+    elected_integer_row_separation hn z hz (TableEnergy t) (Debit o p r s) upperSiteLabel d
+      (fundedReceiver «D».name) C (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
+  exact ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
+
+/-- The weighted four-slot identity gives equality of the actual
+two-slot chart debits, including at points outside the residual mask. -/
+theorem elected_chart_terminal_debitOfEnergy (a : «ι») (t t' : M → Pulse) (o : Fin «D».beforePulse → ℝ) (p r s : ℝ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (A : ℝ) (y v w : Model) :
+    terminalDebit (atTableEnergy a t') (atDebit a o p r s) A y v w=
+      terminalDebit (atTableEnergy a t) (atDebit a o p r s) A y v w := by
+  have sep : (atTableEnergy a t).RowSeparation (atDebit a o p r s) := chart_rowsOfEnergy a t o p r s hn hz
+  have energy : (atTableEnergy a t).PreservesEnergy (atTableEnergy a t').cosAccel (atTableEnergy a t').sinAccel :=
+    elected_chart_preserves_energyOfEnergy a t t'
+  have eqn : (atTableEnergy a t').meanValue (atDebit a o p r s) A y v w=
+      (atTableEnergy a t).meanValue (atDebit a o p r s) A y v w :=
+    (atTableEnergy a t).meanValue_eq_of_preserved_energy (atDebit a o p r s) sep
+      (atTableEnergy a t').cosAccel (atTableEnergy a t').sinAccel energy A y v w
+  unfold terminalDebit
+  rw [eqn]
+
+theorem chart_reading_smoothOfEnergy (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : «ι»)
+    (k : Register n → ℤ) (U : Set Model) (chart : U⊆(atlas.chart a).target) :
+    ContDiffOn ℝ ∞ (fun y => (atTableEnergy a zeroTime).physicalReading 1 y k) U := by
+  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchorEnergy).slow :=
+    masterSlowMap_smooth (fundedTorusAxis n) raw hf
+  have coord (j : Register n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => (anchorEnergy).slow x j) :=
+    (contMDiff_pi_module_iff.mp slow) j
+  have rd : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((anchorEnergy).read k) :=
+    by
+      change ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => ∑ j : Register n, (k j : ℝ) * (anchorEnergy).slow x j)
+      apply ContMDiff.sum
+      intro j _
+      exact (show ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun _ : M => (k j : ℝ)) from contMDiff_const).mul (coord j)
+  have readOn : ContDiffOn ℝ ∞ ((anchorEnergy).read k ∘ invAt a) U :=
+    ((rd.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart a))).contDiffOn).mono chart
+  change ContDiffOn ℝ ∞ (fun y => (anchorEnergy).read k ((atlas.chart a).symm y)/1) U
+  simp only [div_one]
+  exact readOn
+
+/-- The conclusion can be used after filling the other fields of the
+working window, including its inverse tangent lift. The scope of all
+quantified history inputs is after both stages of pricing. -/
+def ElectedTerminalReceiptAtOfEnergy (a : «ι») (J : ℕ) (U : Set Model)
+    (initial : EventAt a → ℝ) (history : HistoryPrices) (lead tail held : ℝ) : Prop :=
+  ∀ (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
+    (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (phase size : Ax → M → ℝ) (w : WindowAt a),
+    let T := atTableEnergy a t
+    let H := atDebit a o up rt strength
+    let Q := fun y => fundedTerminalWeakReader (L ((atlas.chart a).symm y))
+    let axes := fun i y => fundedTerminalNamedAxis (L ((atlas.chart a).symm y)) i
+    w.main=packet T H Q axes →
+    w.receiverSize=receivingScale H axes (fun i => size i ∘ invAt a) →
+    w.receiverFirst=receivingFirst H (fun i => fderiv ℝ (phase i ∘ invAt a)) →
+    w.C=held → w.μ=A*rt → w.Valid J (tsupport (atlas.cutoff a)) U initial → history.Covers w →
+    JetBudget J nativeScale w.domain w.observations w.residual (lead/held^2+tail*(w.eOld+w.t+w.μ)) ∧
+      ∀ y∈w.domain,∀ v v',w.μ^2*w.main.mean (w.point y) v v'=terminalDebit T H A (w.point y) v v'
+
+local notation "ReceiptEnergy" a:arg J:arg U:arg initial:arg history:arg lead:arg tail:arg held:arg =>
+  ElectedTerminalReceiptAtOfEnergy («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+    (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := σ)
+    (weight := weight) (weak := weak) (fields := fields) (B := B) (energySpray := energySpray) (q := q)
+    (atlas := atlas) a J U initial history lead tail held
+
+/-- The compact cutoff of one actual atlas chart has a terminal price
+uniform over all amplitude ratios, held pulse fields and later graphs. -/
+theorem elected_terminal_chart_receiptOfEnergy (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (a : «ι») (J : ℕ) (U : Set Model) (opened : IsOpen U)
+    (inside : tsupport (atlas.cutoff a)⊆U) (chart : U⊆(atlas.chart a).target)
+    (initial : EventAt a → ℝ) (nn : ∀ e,0 ≤ initial e) :
+    ∃ K₀>(0:ℝ),∀ held≥(1:ℝ),∀ history : HistoryPrices,∃ KC>(0:ℝ),ReceiptEnergy a J U initial history K₀ KC held := by
+  have sep : (atTableEnergy a zeroTime).RowSeparation (base a) := chart_rowsOfEnergy a zeroTime (fun _ => 1) 1 1 1 hn hz
+  have ph (i) : ContDiffOn ℝ ∞ (materialPhase (atTableEnergy a zeroTime) (base a) i) U :=
+    chart_reading_smoothOfEnergy hf a (baseRow (atTableEnergy a zeroTime) (base a) i) U chart
+  have ang (e) : ContDiffOn ℝ ∞ (materialEventPhase (atTableEnergy a zeroTime) (base a) e) U := by
+    unfold materialEventPhase
+    exact chart_reading_smoothOfEnergy hf a _ U chart
+  obtain ⟨K₀,hK,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios.{_, _, _, _, _, _, _, _, _, 0} (κ := Fin «D».beforePulse) (G := Fin 2)
+    J (atTableEnergy a zeroTime) (base a) sep initial (tsupport (atlas.cutoff a)) U
+    (atlas.compactCutoff a) opened inside ph ang nn
+  refine ⟨K₀,hK,?_⟩
+  intro held ge history
+  obtain ⟨KC,hKC,estimate⟩ := buy held ge history
+  refine ⟨KC,hKC,?_⟩
+  intro o up rt strength t A L phase size w T H Q axes main sized first wh wa valid covered
+  have energy : (atTableEnergy a zeroTime).PreservesEnergy T.cosAccel T.sinAccel :=
+    elected_chart_preserves_energyOfEnergy a zeroTime t
+  have result := estimate H.ordinaryWeight H.pulseAmplitude H.pulseEnergy o up rt w A
+    T.cosAccel T.sinAccel Q axes (fun i => size i ∘ invAt a) (fun i => phase i ∘ invAt a)
+    energy main sized first wh wa
+    (fun y _ => by
+      apply orthonormal_iff_ite.mpr
+      intro i j
+      simp only [axes, fundedTerminalNamedAxis_inner, Subtype.val_injective.eq_iff])
+    (fun y _ i v => funded_terminal_weak_named (L ((atlas.chart a).symm y)) v i.val) valid covered
+  refine ⟨result.1,?_⟩
+  intro y hy v v'
+  have idents := result.2.2.1 y hy v v'
+  exact (idents.1.trans idents.2).trans
+    (elected_chart_terminal_debitOfEnergy a zeroTime t o up rt strength hn hz A (w.point y) v v').symm
+
+private theorem receipt_monoOfEnergy {a : «ι»} {J : ℕ} {U : Set Model} {initial : EventAt a → ℝ}
+    {hist : HistoryPrices} {k₁ k₂ c₁ c₂ held : ℝ}
+    (old : ReceiptEnergy a J U initial hist k₁ c₁ held) (hk : k₁≤k₂) (hc : c₁≤c₂) :
+    ReceiptEnergy a J U initial hist k₂ c₂ held := by
+  intro o up rt strength t A L phase size w T H Q axes main sized first wh wa valid covered
+  have pair := old o up rt strength t A L phase size w main sized first wh wa valid covered
+  have positive : 0≤w.eOld+w.t+w.μ := add_nonneg (add_nonneg valid.oldError_nonneg valid.t_nonneg) valid.μ_pos.le
+  exact ⟨JetBudget.le pair.1 (add_le_add (div_le_div_of_nonneg_right hk (sq_nonneg held))
+    (mul_le_mul_of_nonneg_right hc positive)),pair.2⟩
+
+private theorem positive_finite_priceOfEnergy {κ : Type*} [Fintype κ] (k : κ → ℝ) (pos : ∀ i,0<k i) :
+    ∃ b>(0:ℝ),∀ i,k i≤b := by
+  classical
+  have sum : 0≤∑ i,k i := Finset.sum_nonneg (fun i _ => (pos i).le)
+  exact ⟨1+∑ i,k i,by linarith,fun i =>
+    (Finset.single_le_sum (f := k) (fun j _ => (pos j).le) (Finset.mem_univ i)).trans
+      (by linarith)⟩
+
+/-- One leading price for the entire finite atlas. Each later chart can
+use its own covered history and keeps both its own cutoff and its own
+actual inverse chart in the metric identity. -/
+theorem elected_terminal_atlas_receiptOfEnergy (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (J : ℕ) (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a))
+    (inside : ∀ a,tsupport (atlas.cutoff a)⊆U a) (chart : ∀ a,U a⊆(atlas.chart a).target)
+    (initial : ∀ a,EventAt a → ℝ) (nn : ∀ a e,0 ≤ initial a e) :
+    ∃ K₀>(0:ℝ),∀ held≥(1:ℝ),∀ history : «ι» → HistoryPrices,∃ KC>(0:ℝ),
+      ∀ a,ReceiptEnergy a J (U a) (initial a) (history a) K₀ KC held := by
+  classical
+  have localPrice (a : «ι») :
+      ∃ k>(0:ℝ),∀ h≥(1:ℝ),∀ hist : HistoryPrices,∃ l>(0:ℝ),ReceiptEnergy a J (U a) (initial a) hist k l h :=
+    elected_terminal_chart_receiptOfEnergy hf hn hz a J (U a) (opened a) (inside a) (chart a) (initial a) (nn a)
+  choose k kpos before using localPrice
+  obtain ⟨K₀,hK,dom⟩ := positive_finite_priceOfEnergy k kpos
+  refine ⟨K₀,hK,?_⟩
+  intro held ge hist
+  have late (a : «ι») := before a held ge (hist a)
+  choose cost posCost paid using late
+  obtain ⟨KC,hKC,all⟩ := positive_finite_priceOfEnergy cost posCost
+  exact ⟨KC,hKC,fun a => receipt_monoOfEnergy (paid a) (dom a) (all a)⟩
+
+/-- Insert exactly the same material split, phase, strengths and old map
+as the funded terminal window. The ticket includes the old position
+identity on the entire native chart domain. -/
+theorem elected_carried_terminal_receiptOfEnergy {a : «ι»} {J : ℕ} {U : Set Model}
+    {initial : EventAt a → ℝ} {history : HistoryPrices} {lead tail held : ℝ}
+    (paid : ReceiptEnergy a J U initial history lead tail held)
+    (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (t : M → Pulse) (A : ℝ)
+    (L : ∀ x : M, WithLp 2 (CriticalEmbedding.E («D».beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target) (phase size : Ax → M → ℝ) (old : M → Target) (starting : WindowAt a) :
+    let T := atTableEnergy a t
+    let H := atDebit a o up rt strength
+    let w := receiptCarriedWindow T H (fun y => L ((atlas.chart a).symm y)) id id
+      (fun i => phase i ∘ invAt a) (fun i => size i ∘ invAt a) (old ∘ invAt a) starting
+    starting.C=held → starting.μ=A*rt → w.Valid J (tsupport (atlas.cutoff a)) U initial → history.Covers w →
+    w.old=nativePosition (old ∘ invAt a) w.center w.scale ∧
+      JetBudget J nativeScale w.domain w.observations w.residual (lead/held^2+tail*(w.eOld+w.t+w.μ)) ∧
+      ∀ y∈w.domain,∀ v v',w.μ^2*w.main.mean (w.point y) v v'=terminalDebit T H A (w.point y) v v' := by
+  intro T H w wh wa valid covered
+  exact ⟨rfl,paid o up rt strength t A L phase size w rfl rfl rfl wh wa valid covered⟩
+
+end EnergyJets
 
 /-- A single positive old-error allowance suffices after the leading
 strength has been fixed. There are no later choices in the bound on
