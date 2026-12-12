@@ -306,12 +306,17 @@ def PositiveMomentRule.scalarReadout {Θ V : Type*} [MeasurableSpace Θ] [Normed
 
 variable {P : ℕ} {Θ : Type*} [MeasurableSpace Θ]
 
+/-- The dependent type of the rule is fixed by the site law and its mark.
+Keep these parameters visible when the index runs over the occupied set. -/
+abbrev NativeCubatureSiteRule (ν : Measure Θ) (mark : Θ → Z) (P N : ℕ) :=
+  PositiveMomentRule (samplingProbability ν)
+      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) P)
+        (fun θ => nativeCubatureCoordinates (mark θ))) N
+
 /-- The full set of normalized and unnormalized cubature identities
 for the actual affine mark sent to the observer at this site. -/
 def OriginalFiberPolynomialReading (ν : Measure Θ) (mark : Θ → Z)
-    {N : ℕ} (rule : PositiveMomentRule (samplingProbability ν)
-      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) P)
-        (fun θ => nativeCubatureCoordinates (mark θ))) N) : Prop :=
+    {N : ℕ} (rule : NativeCubatureSiteRule ν mark P N) : Prop :=
   (∑ j,ν.real univ*rule.weight j=ν.real univ) ∧
   (∀ j,0<ν.real univ*rule.weight j) ∧
   ∀ p : MvPolynomial (Fin (Module.finrank ℝ Z)) ℝ,p.totalDegree≤P →
@@ -324,9 +329,7 @@ def OriginalFiberPolynomialReading (ν : Measure Θ) (mark : Θ → Z)
 of the density times restricted Haar. -/
 theorem OriginalFiberPolynomialReading.pushforward {N : ℕ} [TopologicalSpace Θ] [OpensMeasurableSpace Θ]
     {ν : Measure Θ} {mark : Θ → Z} (continuous : Continuous mark)
-    {rule : PositiveMomentRule (samplingProbability ν)
-      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) P)
-        (fun θ => nativeCubatureCoordinates (mark θ))) N}
+    {rule : NativeCubatureSiteRule ν mark P N}
     (h : OriginalFiberPolynomialReading ν mark rule)
     (p : MvPolynomial (Fin (Module.finrank ℝ Z)) ℝ) (degree : p.totalDegree≤P) :
     (∑ j,(ν.real univ*rule.weight j)*MvPolynomial.eval (nativeCubatureCoordinates (mark (rule.node j))) p) =
@@ -344,20 +347,18 @@ theorem exists_native_site_cubature [μ.IsAddHaarMeasure] (compact : IsCompact K
     (degree : ℕ) :
     let active := nativeOccupiedSites μ K w sites
     let count := originalCubatureSlots (Fin (Module.finrank ℝ Z)) degree
-    ∃ rule : ∀ i : ↥active,PositiveMomentRule (samplingProbability (nativeCubatureLaw μ K w i.val))
-      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
-        (fun θ => nativeCubatureCoordinates (mark i.val θ))) count,
-      ∀ i,OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ K w i.val) (mark i.val) (rule i) := by
+    ∃ rule : ∀ i : ↥active,NativeCubatureSiteRule (nativeCubatureLaw μ K w i.val) (mark i.val) degree count,
+      ∀ i : ↥active,OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ K w i.val) (mark i.val) (rule i) := by
   intro active count
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   have atSite (i : ↥active) :
-      ∃ R : PositiveMomentRule (samplingProbability (nativeCubatureLaw μ K w i.val))
-        (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
-          (fun θ => nativeCubatureCoordinates (mark i.val θ))) count,
+      ∃ R : NativeCubatureSiteRule (nativeCubatureLaw μ K w i.val) (mark i.val) degree count,
         OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ K w i.val) (mark i.val) R := by
     obtain ⟨inside,occupied⟩ := (mem_nativeOccupiedSites μ K w).mp i.property
     letI := nativeCubatureLaw_finite μ K w compact i.val (cw i.val inside)
-    exact exists_original_degree_cubature (nativeCubatureLaw μ K w i.val) occupied (fun θ => nativeCubatureCoordinates (mark i.val θ)) (nativeCubatureCoordinates_continuous.comp (cm i.val inside)) degree
+    exact exists_original_degree_cubature (nativeCubatureLaw μ K w i.val) occupied
+      (fun θ => nativeCubatureCoordinates (mark i.val θ))
+      (nativeCubatureCoordinates_continuous.comp (cm i.val inside)) degree
   choose rules exactness using atSite
   exact ⟨rules,exactness⟩
 
@@ -395,10 +396,8 @@ def OrdinaryAngularSection.CubatureLatticeMetric (ck : IsCompact support) (χ : 
   let active := nativeOccupiedSites μ support weight sites
   let inSites := fun i : ↥active => ((mem_nativeOccupiedSites μ support weight).mp i.property).1
   let mark := fun (i : I₀ → ℤ) (u : support) => family.point (physicalLatticeSite (r:ℝ) i)+a • u.val
-  ∃ rules : ∀ i : ↥active,PositiveMomentRule (samplingProbability (nativeCubatureLaw μ support weight i.val))
-    (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
-      (fun u => nativeCubatureCoordinates (mark i.val u))) count,
-    (∀ i,OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ support weight i.val) (mark i.val) (rules i)) ∧
+  ∃ rules : ∀ i : ↥active,NativeCubatureSiteRule (nativeCubatureLaw μ support weight i.val) (mark i.val) degree count,
+    (∀ i : ↥active,OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ support weight i.val) (mark i.val) (rules i)) ∧
     let R := originalFiberSampling μ support ck active count (fun i => weight i.val)
       (fun i => cw i.val (inSites i)) (fun _ _ => (0:ℝ)) (fun i => (rules i).scalarReadout)
     let z := fun l : Slot active count => PhysicalSiteSampling.center r l.1
