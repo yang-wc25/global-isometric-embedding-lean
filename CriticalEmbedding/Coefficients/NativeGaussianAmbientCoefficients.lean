@@ -326,43 +326,43 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 /-- The original full-transpose reader along an arbitrary parameter
 family. Normal coordinates may be chosen independently at every point. -/
 def MaterialKernelPatch.gaussianAmbientFamily
-    (π : X → Parameter×ChartSpace)
+    («π» : X → Parameter×ChartSpace)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ («π» w).2).1.1)
     (u v : X → Cov) (w : X) : Obs →L[ℝ] ℝ :=
-  if hp : π w∈P.rawSource then
-    P.gaussianAmbientReader (π w) hp names (basis w) (u w) (v w)
+  if hp : «π» w∈P.rawSource then
+    P.gaussianAmbientReader («π» w) hp names (basis w) (u w) (v w)
   else 0
 
 
 /-- The transported reader solves the original full transpose equation
 as an equality of continuous linear maps on all primitive stresses. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_lift
-    (π : X → Parameter×ChartSpace)
+    («π» : X → Parameter×ChartSpace)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ («π» w).2).1.1)
     (u v : X → Cov)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (w : X) (hp : π w∈P.rawSource) (onto : Surjective (AtCompression (π w).1 (π w).2 hp imm))
-    (gonto : Surjective (Hold (sprayMark ord (μ (π w).2))))
-    (right : v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
-      (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
-    (P.gaussianAmbientFamily π names basis u v w).comp (P.gaussianJointPacket b (π w))=
+    (w : X) (hp : «π» w∈P.rawSource) (onto : Surjective (AtCompression («π» w).1 («π» w).2 hp imm))
+    (gonto : Surjective (Hold (sprayMark ord (μ («π» w).2))))
+    (right : v w∈rightAt (Forms (MarkAt («π» w).1 («π» w).2))
+      (AtCompression («π» w).1 («π» w).2 hp imm) (u w)) :
+    (P.gaussianAmbientFamily «π» names basis u v w).comp (P.gaussianJointPacket b («π» w))=
       ((materialPencilRead b).flip (u w)).flip (v w) := by
   ext Q
-  change P.gaussianAmbientFamily π names basis u v w (P.gaussianJointPacket b (π w) Q)=
+  change P.gaussianAmbientFamily «π» names basis u v w (P.gaussianJointPacket b («π» w) Q)=
     materialPencilRead b Q (u w) (v w)
   simp only [MaterialKernelPatch.gaussianAmbientFamily,dif_pos hp]
-  exact P.gaussianAmbientReader_lift b width spray (π w) hp imm onto gonto names (basis w) (u w) (v w) right Q
+  exact P.gaussianAmbientReader_lift b width spray («π» w) hp imm onto gonto names (basis w) (u w) (v w) right Q
 
 /-- Joint smoothness follows from the true joint image and its constant
 rank. Only the parameter and the two actual covectors are differentiated;
 no regularity of the normal bases is required. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_smoothAt
-    (π : X → Parameter×ChartSpace)
+    («π» : X → Parameter×ChartSpace)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ («π» w).2).1.1)
     (u v : X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
@@ -370,15 +370,15 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_smoothAt
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (y : X) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
-    (physical : ∀ᶠ w in 𝓝 y,∃ hp : π w∈P.rawSource,
-      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
-        v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
-          (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
-    ContDiffAt ℝ ∞ (P.gaussianAmbientFamily π names basis u v) y := by
-  let joint (w : X) := P.gaussianJointPacket b (π w)
+    (y : X) (hπ : ContDiffAt ℝ ∞ «π» y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
+    (physical : ∀ᶠ w in 𝓝 y,∃ hp : «π» w∈P.rawSource,
+      Surjective (AtCompression («π» w).1 («π» w).2 hp imm) ∧
+        v w∈rightAt (Forms (MarkAt («π» w).1 («π» w).2))
+          (AtCompression («π» w).1 («π» w).2 hp imm) (u w)) :
+    ContDiffAt ℝ ∞ (P.gaussianAmbientFamily «π» names basis u v) y := by
+  let joint (w : X) := P.gaussianJointPacket b («π» w)
   let polar (w : X) := ((materialPencilRead b).flip (u w)).flip (v w)
-  let read (w : X) := P.gaussianAmbientFamily π names basis u v w
+  let read (w : X) := P.gaussianAmbientFamily «π» names basis u v w
   obtain ⟨hy,ontoY,_⟩ := physical.self_of_nhds
   have smoothF := P.gaussianJointPacket_smooth b spray hf hflag hsite hinner hsol
   have base : ContMDiffOn 𝓘(ℝ,ChartSpace) IM ∞ (fun x => (μ x).1.1) P.support :=
@@ -395,41 +395,41 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_smoothAt
     exact (contDiffAt_const.clm_apply hu).clm_apply hv
   apply smoothAt_of_basis_evaluation
   intro value
-  let target (w : X) : Obs := (value.1,(Nrm (μ (π w).2).1.1).starProjection value.2)
+  let target (w : X) : Obs := (value.1,(Nrm (μ («π» w).2).1.1).starProjection value.2)
   have st : ContDiffAt ℝ ∞ target y := contDiffAt_const.prodMk
     (((normal.contDiffAt (P.raw_submersion.1.mem_nhds hy)).comp y hπ).clm_apply contDiffAt_const)
   apply smooth_image_polar_reading joint polar target (fun w => read w value) y sj sl st
   · filter_upwards [physical] with w hw
     obtain ⟨hp,ontoW,_⟩ := hw
-    have dim (t : X) : finrank ℝ (Nrm (μ (π t).2).1.1)=finrank ℝ (CriticalEmbedding.E r) :=
+    have dim (t : X) : finrank ℝ (Nrm (μ («π» t).2).1.1)=finrank ℝ (CriticalEmbedding.E r) :=
       (basis t).toLinearEquiv.finrank_eq.symm
-    simp only [joint,P.gaussianJointPacket_rank b width spray (π w) hp imm ontoW (gonto _),
-      P.gaussianJointPacket_rank b width spray (π y) hy imm ontoY (gonto _),dim,le_refl]
+    simp only [joint,P.gaussianJointPacket_rank b width spray («π» w) hp imm ontoW (gonto _),
+      P.gaussianJointPacket_rank b width spray («π» y) hy imm ontoY (gonto _),dim,le_refl]
   · filter_upwards [physical] with w hw
     obtain ⟨hp,ontoW,_⟩ := hw
-    exact (P.gaussianJointPacket_image b width spray (π w) hp imm ontoW (gonto _) (target w)).mpr
-      ((Nrm (μ (π w).2).1.1).orthogonalProjectionOnto value.2).property
+    exact (P.gaussianJointPacket_image b width spray («π» w) hp imm ontoW (gonto _) (target w)).mpr
+      ((Nrm (μ («π» w).2).1.1).orthogonalProjectionOnto value.2).property
   · filter_upwards [physical] with w hw
     intro Q eq
     obtain ⟨hp,ontoW,right⟩ := hw
-    let reader := P.gaussianAmbientReader (π w) hp names (basis w) (u w) (v w)
+    let reader := P.gaussianAmbientReader («π» w) hp names (basis w) (u w) (v w)
     calc
       read w value=reader value := by
         simp only [read,MaterialKernelPatch.gaussianAmbientFamily,dif_pos hp]
       _=reader (target w) :=
-        (P.gaussianAmbientReader_projected (π w) hp names (basis w) (u w) (v w) value).symm
+        (P.gaussianAmbientReader_projected («π» w) hp names (basis w) (u w) (v w) value).symm
       _=reader (joint w Q) := congrArg reader eq.symm
       _=polar w Q :=
-        P.gaussianAmbientReader_lift b width spray (π w) hp imm ontoW (gonto _) names (basis w) (u w) (v w) right Q
+        P.gaussianAmbientReader_lift b width spray («π» w) hp imm ontoW (gonto _) names (basis w) (u w) (v w) right Q
 
 
 /-- Differentiate the actual full-transpose identity. The derivative
 of the moving joint packet is retained, so this includes the paid,
 normal, raw and material changes on the same family. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
-    (π : X → Parameter×ChartSpace)
+    («π» : X → Parameter×ChartSpace)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ («π» w).2).1.1)
     (u v : X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
@@ -437,13 +437,13 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (y : X) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
-    (physical : ∀ᶠ w in 𝓝 y,∃ hp : π w∈P.rawSource,
-      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
-        v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
-          (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
-    let read := P.gaussianAmbientFamily π names basis u v
-    let joint := fun w => P.gaussianJointPacket b (π w)
+    (y : X) (hπ : ContDiffAt ℝ ∞ «π» y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
+    (physical : ∀ᶠ w in 𝓝 y,∃ hp : «π» w∈P.rawSource,
+      Surjective (AtCompression («π» w).1 («π» w).2 hp imm) ∧
+        v w∈rightAt (Forms (MarkAt («π» w).1 («π» w).2))
+          (AtCompression («π» w).1 («π» w).2 hp imm) (u w)) :
+    let read := P.gaussianAmbientFamily «π» names basis u v
+    let joint := fun w => P.gaussianJointPacket b («π» w)
     ∀ (ξ : X) (Q : Primitives),
       (fderiv ℝ read y ξ) (joint y Q)+read y ((fderiv ℝ joint y ξ) Q)=
         materialPencilRead b Q (fderiv ℝ u y ξ) (v y)+
@@ -451,7 +451,7 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
   intro read joint ξ Q
   let polar (w : X) := ((materialPencilRead b).flip (u w)).flip (v w)
   have sr : ContDiffAt ℝ ∞ read y :=
-    P.gaussianAmbientFamily_smoothAt b π names basis u v href width spray imm
+    P.gaussianAmbientFamily_smoothAt b «π» names basis u v href width spray imm
       hf hflag hsite hinner hsol gonto y hπ hu hv physical
   obtain ⟨hy,_,_⟩ := physical.self_of_nhds
   have sj : ContDiffAt ℝ ∞ joint y :=
@@ -464,7 +464,7 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
   have germ : (fun w => (read w).comp (joint w))=ᶠ[𝓝 y] polar := by
     filter_upwards [physical] with w hw
     obtain ⟨hp,onto,right⟩ := hw
-    exact P.gaussianAmbientFamily_lift b π names basis u v width spray imm w hp onto (gonto _) right
+    exact P.gaussianAmbientFamily_lift b «π» names basis u v width spray imm w hp onto (gonto _) right
   have derivative := congrArg (fun L : X →L[ℝ] (Primitives →L[ℝ] ℝ) => L ξ Q)
     (((sr.differentiableAt (by simp)).hasFDerivAt.clm_comp
       (sj.differentiableAt (by simp)).hasFDerivAt).fderiv)
@@ -492,9 +492,9 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
 /-- The local image argument applies on any open parameter region,
 including a Schur chart whose raw and material coordinates both move. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_smoothOn
-    (π : X → Parameter×ChartSpace)
+    («π» : X → Parameter×ChartSpace)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ («π» w).2).1.1)
     (u v : X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
@@ -503,16 +503,16 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_smoothOn
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
     (U : Set X) (opened : IsOpen U)
-    (hπ : ContDiffOn ℝ ∞ π U) (hu : ContDiffOn ℝ ∞ u U) (hv : ContDiffOn ℝ ∞ v U)
-    (physical : ∀ w∈U,∃ hp : π w∈P.rawSource,
-      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
-        v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
-          (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
-    ContDiffOn ℝ ∞ (P.gaussianAmbientFamily π names basis u v) U := by
+    (hπ : ContDiffOn ℝ ∞ «π» U) (hu : ContDiffOn ℝ ∞ u U) (hv : ContDiffOn ℝ ∞ v U)
+    (physical : ∀ w∈U,∃ hp : «π» w∈P.rawSource,
+      Surjective (AtCompression («π» w).1 («π» w).2 hp imm) ∧
+        v w∈rightAt (Forms (MarkAt («π» w).1 («π» w).2))
+          (AtCompression («π» w).1 («π» w).2 hp imm) (u w)) :
+    ContDiffOn ℝ ∞ (P.gaussianAmbientFamily «π» names basis u v) U := by
   intro y hy
   have «near» := opened.mem_nhds hy
   apply ContDiffAt.contDiffWithinAt
-  apply P.gaussianAmbientFamily_smoothAt b π names basis u v href width spray imm hf hflag hsite hinner hsol gonto
+  apply P.gaussianAmbientFamily_smoothAt b «π» names basis u v href width spray imm hf hflag hsite hinner hsol gonto
     y (hπ.contDiffAt «near») (hu.contDiffAt «near») (hv.contDiffAt «near»)
   filter_upwards [«near»] with w hw
   exact physical w hw
@@ -521,9 +521,9 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_smoothOn
 finite-order price on a compact joint raw and material parameter set. -/
 theorem MaterialKernelPatch.compact_ambient_family_jets
     {J : Type*} [Fintype J]
-    (π : X → Parameter×ChartSpace)
+    («π» : X → Parameter×ChartSpace)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ («π» w).2).1.1)
     (u v : J → X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
@@ -532,16 +532,16 @@ theorem MaterialKernelPatch.compact_ambient_family_jets
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
     (order : ℕ) (K U : Set X) (compact : IsCompact K) (opened : IsOpen U) (sub : K⊆U)
-    (hπ : ContDiffOn ℝ ∞ π U) (hu : ∀ i,ContDiffOn ℝ ∞ (u i) U) (hv : ∀ i,ContDiffOn ℝ ∞ (v i) U)
-    (physical : ∀ i w,w∈U → ∃ hp : π w∈P.rawSource,
-      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
-        v i w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
-          (AtCompression (π w).1 (π w).2 hp imm) (u i w)) :
+    (hπ : ContDiffOn ℝ ∞ «π» U) (hu : ∀ i,ContDiffOn ℝ ∞ (u i) U) (hv : ∀ i,ContDiffOn ℝ ∞ (v i) U)
+    (physical : ∀ i w,w∈U → ∃ hp : «π» w∈P.rawSource,
+      Surjective (AtCompression («π» w).1 («π» w).2 hp imm) ∧
+        v i w∈rightAt (Forms (MarkAt («π» w).1 («π» w).2))
+          (AtCompression («π» w).1 («π» w).2 hp imm) (u i w)) :
     ∃ price : ℝ,0<price ∧ ∀ i j,j≤order → ∀ w∈K,
-      ‖iteratedFDeriv ℝ j (P.gaussianAmbientFamily π names basis (u i) (v i)) w‖≤price :=
-  compactChartFiniteOrders order (fun i => P.gaussianAmbientFamily π names basis (u i) (v i))
+      ‖iteratedFDeriv ℝ j (P.gaussianAmbientFamily «π» names basis (u i) (v i)) w‖≤price :=
+  compactChartFiniteOrders order (fun i => P.gaussianAmbientFamily «π» names basis (u i) (v i))
     (fun _ => K) (fun _ => U) (fun _ => compact) (fun _ => opened) (fun _ => sub)
-    (fun i => (P.gaussianAmbientFamily_smoothOn b π names basis (u i) (v i) href width spray imm
+    (fun i => (P.gaussianAmbientFamily_smoothOn b «π» names basis (u i) (v i) href width spray imm
       hf hflag hsite hinner hsol gonto U opened hπ (hu i) (hv i) (physical i)).of_le (by simp))
 
 end SmoothFamily
