@@ -49,6 +49,31 @@ private theorem cubicSquareReader_eq {X J : Type*} [AddCommGroup X] [Module ℝ 
   intro Q
   rfl
 
+private theorem labelsOfErasure {X J : Type*} [AddCommGroup X] [Module ℝ X] [Fintype J]
+    {W W₀ : Submodule ℝ (LinearMap.BilinForm ℝ X)} (same : W = W₀)
+    (U : Submodule ℝ X) (u : J → U) (mask : J → ℝ) (k : ℕ)
+    (erase : ∀ L : Finset J, k ≤ L.card → Submodule.span ℝ
+      ((fun j => maskedFormSquare W₀ (u j : X) (mask j)) '' (L : Set J)) = ⊤) :
+    ∀ L : Finset J, L.card = k → (∀ j ∈ L, mask j ≠ 0) →
+      Submodule.span ℝ
+        (CriticalEmbedding.SignedPencils.P03.heldCubicSquare W U u mask '' (L : Set J)) = ⊤ := by
+  subst W₀
+  intro L card _
+  rw [cubicSquareReader_eq]
+  exact erase L card.ge
+
+private theorem fourSlotBounds {n : ℕ} (hn : 6400*(2048+1) ≤ n) :
+    4*96 ≤ n ∧ 4*96+(n-4*96)=n ∧ 100000 ≤ n := by omega
+
+private theorem restrictAvoidance {S : Type*} {N : Set S} {C : S → Type*}
+    {rawOK readOK out : S → Prop} {bad : ∀ s, C s → Prop}
+    {fail : ∀ s, rawOK s → Prop}
+    (avoid : ∀ s∈N, ∀ c : C s, rawOK s → readOK s → bad s c → out s)
+    (witness : ∀ s (h : rawOK s), fail s h → ∃ c, bad s c) :
+    ∀ s∈N, ∀ h : rawOK s, readOK s → fail s h → out s := by
+  intro s hs h hr hf
+  exact (witness s h hf).elim fun c hc => avoid s hs c h hr hc
+
 /-- The full span of any p labels determines the common register
 intrinsically. This removes the choice of auxiliary subspace from
 the geometric Schur input on later samples of the local election. -/
@@ -193,6 +218,7 @@ theorem MaterialKernelPatch.p03_kernel_graph (q : Parameter) (s : Point P)
   rw [P.cubicCompression_ker b q s hs imm]
   exact P.ordered_form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2 coord
 
+set_option maxHeartbeats 700000 in
 /-- The actual pointwise register can be expressed in the exact algebraic
 square functional used by the moving cubic incidence. -/
 theorem MaterialKernelPatch.p03_labels (s : Point P) (h : P.registerData b s) :
@@ -206,9 +232,8 @@ theorem MaterialKernelPatch.p03_labels (s : Point P) (h : P.registerData b s) :
   have bound : Module.finrank ℝ U ≤ n/20 :=
     dim.elim (fun h => h.le) (fun h => h.le.trans (Nat.sub_le _ _))
   refine ⟨U,u,eq,bound,full,budget,?_⟩
-  intro L card _
-  rw [cubicSquareReader_eq]
-  exact erasure L card.ge
+  exact labelsOfErasure (congrArg LinearMap.range (P.cubic_operator_typed b s))
+    U u (P.cubicMask s) ((31*n+9)/10) erasure
 
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 local notation "FourAxes" P:arg piv:arg D':arg => MarkedMaterialCubicAxes piv D' ChartSpace (Velocities P)
@@ -261,6 +286,7 @@ def MaterialKernelPatch.geometricFourFailure
     (∀ i,Surjective (intrinsicTerminalSchur W (RegSpace P s.1) C₀ (dirs i))) ∧
     ∀ i,allPairsCubicFailure W C₀ (dirs i) (P.cubicBeta s.1) (P.cubicMask s.1)
 
+set_option maxHeartbeats 1500000 in
 /-- Around an eligible original four-frame center the same original
 rotation tuple is valid for every immersed direction test. Within each
 such test there is a direction tuple outside all eligible failures at
@@ -296,26 +322,27 @@ theorem MaterialKernelPatch.ae_original_four_directions
   obtain ⟨hu,hT,hβ,hm,_⟩ := P.cubic_inputs b hf hflag hsite
   obtain ⟨ho,hF,epi⟩ := P.raw_submersion
   obtain ⟨dimX,dimW,_,dimK,graphdim,markdim⟩ := P.cubic_dimensions b g geom s₀.1 hbase (imm _)
-  let coord := P.cubicCoord (by omega) dimK
+  have size := fourSlotBounds tail
+  let coord := P.cubicCoord size.1 dimK
   have graph := P.p03_kernel_graph b p₀.1 s₀.1 h₀ imm coord
   have hinj : Injective (materialCubicForm (P.cubicOperator b s₀.1)) := P.materialForm_injective b s₀.1 hbase
   obtain ⟨N,hn,hN,elect⟩ := ae_original_raw_avoids_moving_cubic_tuples piv planes frame pick (Split P) coord
     (n := n) (k := n-4*96) (p := Module.finrank ℝ Raw)
     (X := Cov) (M := ChartSpace) (V := Velocities P) (Z := ↥P.domain) (J := Label) (E := NormalCoordinates)
-    dimX dimW (by omega) (by omega) markdim.le graphdim
+    dimX dimW size.2.1 size.2.2 markdim.le graphdim
     (P.cubicOperator b) P.cubicBeta P.cubicMask U hu hT hβ hm P.rawSource ho P.rawRead hF epi
     s₀ ⟨hbase,mem_univ _⟩ (P.rawRead p₀).1 C₀ hinj graph span mixed (n/20) ((31*n+9)/10) (n/20) le_rfl
   refine ⟨N,hn,hN,?_⟩
   filter_upwards [elect] with q hq
   intro O' φ t hO ht hφ iφ
   obtain ⟨w,hw,avoid⟩ := hq O' φ t hO ht hφ iφ
-  refine ⟨w,hw,?_⟩
-  intro s hs hraw readSecond fail
+  refine ⟨w,hw,restrictAvoidance avoid ?_⟩
+  intro s hraw fail
   let base := P.within_support (materialRawDecode (n := n) q,s.1.1) hraw
   have regs : P.registerData b s.1 := P.cubic_active_register b g tail hf hκ geom floor numeric sw K O η installed s.1 base
-  obtain ⟨right,indep,left,hSchur,hbad⟩ := fail
-  have bad := P.actual_bad_sample b piv planes frame coord q s hraw imm regs right indep left hSchur hbad
-  exact avoid s hs (P.cubicCompression b q s.1 base imm) hraw readSecond bad
+  exact ⟨P.cubicCompression b q s.1 base imm,
+    P.actual_bad_sample b piv planes frame coord q s hraw imm regs
+      fail.1 fail.2.1 fail.2.2.1 fail.2.2.2.1 fail.2.2.2.2⟩
 
 end CubicPatchProofs
 
