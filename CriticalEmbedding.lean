@@ -28446,6 +28446,338 @@ theorem ReachedGaussianPartition.charged_grid_atomic_intensity_le (order p J:ℕ
     (mul_nonneg ((R i.val).packet.density a).property (le_max_left _ _)) μcap.property
 
 
+section RegisteredSinePlacement
+
+set_option maxHeartbeats 2600000 in
+/-- Demodulate in the normalized offset variable, keeping the prescribed
+positive carrier, the original chart and the same cutoff. -/
+theorem registered_inverse_material {site : Site} (B : FixedGaussianMaterial site)
+    (U V : X → Y) (su : ContDiff ℝ ∞ U) (sv : ContDiff ℝ ∞ V) :
+    let d := (B.width:ℝ)
+    let x := fun y : X => B.center + d • y
+    let t := fun y : X => B.frequency y / d
+    ∃ T : FixedGaussianMaterial site,
+      T.source = B.source ∧ T.center = B.center ∧ T.width = B.width ∧
+      T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧
+      (∀ y : X,
+        GaussianPrimary.envelope y • T.realShape y =
+          ((d^2)⁻¹ * B.cutoff y) • (Real.cos (t y) • U (x y) + Real.sin (t y) • V (x y)) ∧
+        GaussianPrimary.envelope y • T.imagShape y =
+          ((d^2)⁻¹ * B.cutoff y) • (Real.cos (t y) • V (x y) - Real.sin (t y) • U (x y))) ∧
+      T.nativeReal = (fun w => B.cutoff (GaussianPrimary.offset B.center d w) • U w) ∧
+      T.nativeImag = (fun w => B.cutoff (GaussianPrimary.offset B.center d w) • V w) := by
+  intro d x t
+  let f := fun y : X => Real.cos (t y) • U (x y) + Real.sin (t y) • V (x y)
+  let g := fun y : X => Real.cos (t y) • V (x y) - Real.sin (t y) • U (x y)
+  let a := fun y : X => (GaussianPrimary.envelope y)⁻¹ * (d^2)⁻¹
+  have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul d)
+  have st : ContDiff ℝ ∞ t := B.frequency.contDiff.div_const d
+  have sf : ContDiff ℝ ∞ f := (st.cos.smul (su.comp sx)).add (st.sin.smul (sv.comp sx))
+  have sg : ContDiff ℝ ∞ g := (st.cos.smul (sv.comp sx)).sub (st.sin.smul (su.comp sx))
+  have nz (y : X) : GaussianPrimary.envelope y ≠ 0 := (Real.exp_pos _).ne'
+  have sa : ContDiff ℝ ∞ a := contDiffOn_univ.mp
+    ((GaussianPrimary.envelope_smooth.contDiffOn.inv (fun y _ => nz y)).mul contDiffOn_const)
+  let T : FixedGaussianMaterial site := {B with
+    cosine := fun y => a y • f y
+    sine := fun y => a y • g y
+    cosine_regular := sa.smul sf
+    sine_regular := sa.smul sg}
+  have scale (y : X) (v : Y) :
+      GaussianPrimary.envelope y • (B.cutoff y • (a y • v)) =
+        ((d^2)⁻¹ * B.cutoff y) • v := by
+    simp only [a,smul_smul]
+    congr 1
+    field_simp [nz y,show d ≠ 0 from B.width.property.ne'] <;> ring
+  have re (y : X) : GaussianPrimary.envelope y • T.realShape y =
+      ((d^2)⁻¹ * B.cutoff y) • f y := scale y _
+  have im (y : X) : GaussianPrimary.envelope y • T.imagShape y =
+      ((d^2)⁻¹ * B.cutoff y) • g y := scale y _
+  refine ⟨T,rfl,rfl,rfl,rfl,rfl,fun y => ⟨re y,im y⟩,?_⟩
+  have both (w : X) :
+      let y := GaussianPrimary.offset B.center d w
+      T.nativeReal w = B.cutoff y • U w ∧ T.nativeImag w = B.cutoff y • V w := by
+    intro y
+    have dn : d ≠ 0 := B.width.property.ne'
+    have back : x y = w := by
+      dsimp only [x,y,GaussianPrimary.offset]
+      rw [smul_smul,mul_inv_cancel₀ dn,one_smul]
+      abel
+    have angle : GaussianPrimary.phase B.frequency B.center w / d^2 = t y := by
+      dsimp only [t,y,GaussianPrimary.phase,GaussianPrimary.offset]
+      rw [map_smul,smul_eq_mul]
+      field_simp [dn] <;> ring
+    have cancel (v : Y) : d^2 • (((d^2)⁻¹ * B.cutoff y) • v) = B.cutoff y • v := by
+      rw [smul_smul,←mul_assoc,mul_inv_cancel₀ (pow_ne_zero 2 dn),one_mul]
+    have ra : GaussianPrimary.positionAmplitude T.realShape B.center d w = B.cutoff y • f y := by
+      change d^2 • (GaussianPrimary.envelope y • T.realShape y) = _
+      rw [re,cancel]
+    have ia : GaussianPrimary.positionAmplitude T.imagShape B.center d w = B.cutoff y • g y := by
+      change d^2 • (GaussianPrimary.envelope y • T.imagShape y) = _
+      rw [im,cancel]
+    have rot := GaussianPrimary.position_rotation B.frequency T.realShape T.imagShape B.center d w
+    constructor
+    · apply rot.1.trans
+      rw [ra,ia,angle]
+      change _ = B.cutoff y • U w
+      simp only [f,g,back]
+      calc
+        _ = (Real.sin (t y)^2 + Real.cos (t y)^2) • (B.cutoff y • U w) := by module
+        _ = _ := by rw [Real.sin_sq_add_cos_sq,one_smul]
+    · apply rot.2.trans
+      rw [ra,ia,angle]
+      simp only [f,g,back]
+      calc
+        _ = (Real.sin (t y)^2 + Real.cos (t y)^2) • (B.cutoff y • V w) := by module
+        _ = _ := by rw [Real.sin_sq_add_cos_sq,one_smul]
+  exact ⟨funext fun w => (both w).1,funext fun w => (both w).2⟩
+
+end RegisteredSinePlacement
+
+set_option maxHeartbeats 2200000 in
+theorem registered_moving_cut (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1) (ρ : ℝ) (d : Pos) (z : X)
+    (D E : X →L[ℝ] Y) :
+    let c := fun r => registeredGroundCarrier m χ r d z false
+    let s := fun r => registeredGroundCarrier m χ r d z true
+    let V := fun r => registeredMovingPosition (c r) (-s r) z (m.realCoeff 0) (m.imagCoeff 0) D
+    let W := fun r => registeredMovingPosition (c r) (s r) z (m.imagCoeff 0) (m.realCoeff 0) E
+    V ρ = (fun x => χ (ρ • GaussianPrimary.offset z d x) • V 0 x) ∧
+      W ρ = (fun x => χ (ρ • GaussianPrimary.offset z d x) • W 0 x) := by
+  intro c s V W
+  have zero : χ 0 = 1 := unit _ (by simp)
+  constructor <;> funext x <;>
+    simp only [V,W,c,s,registeredMovingPosition,registeredGroundCarrier,Pi.neg_apply,
+      zero_smul,zero,mul_one] <;> module
+
+set_option maxHeartbeats 9500000 in
+/-- The same angular rule, weights, physical strength and original mark
+produce both moving fields in one positive-frequency placement. -/
+theorem ReachedGaussianPartition.registered_moving_source_cell
+    (order p : ℕ) (C : ℝ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain) (jac : ℝ) (jp : 0 ≤ jac)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let ρ := h₀^par.β
+    let A := R i.val
+    let field := A.packet.original a
+    let χ := A.ground.cut
+    let N := fun (θ : A.packet.commonBody) (k : Fin 2) (y : X) =>
+      field.angular.realGround k (y,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
+    let mark := fun θ => (G.menu a).mark θ ((d:ℝ),z)
+    let c := fun θ r => registeredGroundCarrier (mark θ) χ r d z false
+    let s := fun θ r => registeredGroundCarrier (mark θ) χ r d z true
+    let V := fun θ r => registeredMovingPosition (c θ r) (-s θ r) z
+      ((mark θ).realCoeff 0) ((mark θ).imagCoeff 0) (fderiv ℝ (N θ 1) z)
+    let W := fun θ r => registeredMovingPosition (c θ r) (s θ r) z
+      ((mark θ).imagCoeff 0) ((mark θ).realCoeff 0) (fderiv ℝ (N θ 0) z)
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let strength := (A.packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d z)
+    ∃ (B : Fin atoms.count → FixedGaussianMaterial site)
+      (P : GlobalSamplingPrimary A.packet.commonBody n M),
+      (∀ j k, atoms.point j = atoms.point k → B j = B k) ∧
+      ∀ j, let θ := atoms.point j
+        let T := (B j).masked mask sm
+        let amp := Real.sqrt jac * Real.sqrt (atoms.weight j * strength)
+        (B j).source = owner i.val ∧ (B j).center = z ∧ (B j).width = d ∧
+        (B j).frequency = (mark θ).frequency ∧ (B j).cutoff = (fun y => χ (ρ • y)) ∧
+        (B j).nativeReal = V θ ρ ∧ (B j).nativeImag = W θ ρ ∧
+        (∀ y : X, let t := (mark θ).frequency y / (d:ℝ)
+                  let w := z + (d:ℝ) • y
+                  GaussianPrimary.envelope y • (B j).realShape y =
+                    (((d:ℝ)^2)⁻¹ * χ (ρ • y)) •
+                      (Real.cos t • V θ 0 w + Real.sin t • W θ 0 w) ∧
+                  GaussianPrimary.envelope y • (B j).imagShape y =
+                    (((d:ℝ)^2)⁻¹ * χ (ρ • y)) •
+                      (Real.cos t • W θ 0 w - Real.sin t • V θ 0 w)) ∧
+        (atoms.positions P).realPosition j = amp • T.onManifold T.nativeReal ∧
+        (atoms.positions P).imagPosition j = amp • T.onManifold T.nativeImag ∧
+        ∀ w ∈ (B j).chart.target, ∀ u v : X, (atoms.positions P).chartMean (B j).chart j w u v =
+          (atoms.weight j * (jac * strength)) * chargedMaskedGram (B j) mask
+            (primaryOffset (B j).center (B j).width w) u v := by
+  intro G d ρ A field χ N mark c s V W mask sm strength
+  let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+  let plan := Q.plan a
+  have good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+    ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+  have active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+  have rad : Q.radius a d = ρ := ((physical_band_radius par band).2.2 h₀ hp).1
+  let receipt := fun (θ : A.packet.commonBody) (B : FixedGaussianMaterial site) =>
+    B.source = owner i.val ∧ B.center = z ∧ B.width = d ∧
+    B.frequency = (mark θ).frequency ∧ B.cutoff = (fun y => χ (ρ • y)) ∧
+    B.nativeReal = V θ ρ ∧ B.nativeImag = W θ ρ ∧
+    (∀ y : X, let t := (mark θ).frequency y / (d:ℝ)
+              let w := z + (d:ℝ) • y
+              GaussianPrimary.envelope y • B.realShape y =
+                (((d:ℝ)^2)⁻¹ * χ (ρ • y)) • (Real.cos t • V θ 0 w + Real.sin t • W θ 0 w) ∧
+              GaussianPrimary.envelope y • B.imagShape y =
+                (((d:ℝ)^2)⁻¹ * χ (ρ • y)) • (Real.cos t • W θ 0 w - Real.sin t • V θ 0 w))
+  have buy : ∀ θ ∈ range atoms.point, ∃ B : FixedGaussianMaterial site, receipt θ B := by
+    intro θ _
+    let B := plan.selected (d:ℝ) good z active θ
+    have cb : B.cutoff = (fun y => χ (ρ • y)) := by
+      change (fun y => (G.menu a).cutoff (Q.radius a d • y)) = _
+      rw [rad]
+      <;> rfl
+    obtain ⟨sc,ss,_⟩ := registered_ground_carrier (mark θ) χ A.ground.smoothCut A.ground.unitCut 0 d z
+    have sv : ContDiff ℝ ∞ (V θ 0) :=
+      (registered_moving_velocity (c θ 0) (-s θ 0) z ((mark θ).realCoeff 0)
+        ((mark θ).imagCoeff 0) (fderiv ℝ (N θ 1) z) sc ss.neg).1
+    have sw : ContDiff ℝ ∞ (W θ 0) :=
+      (registered_moving_velocity (c θ 0) (s θ 0) z ((mark θ).imagCoeff 0)
+        ((mark θ).realCoeff 0) (fderiv ℝ (N θ 0) z) sc ss).1
+    obtain ⟨T,home,center,width,freq,cut,profile,re,im⟩ :=
+      registered_inverse_material B (V θ 0) (W θ 0) sv sw
+    have paired := registered_moving_cut (mark θ) χ A.ground.unitCut ρ d z
+      (fderiv ℝ (N θ 1) z) (fderiv ℝ (N θ 0) z)
+    rw [cb] at re im
+    refine ⟨T,home,center,width,freq,cut.trans cb,re.trans paired.1.symm,im.trans paired.2.symm,?_⟩
+    intro y
+    have atY := profile y
+    rw [cb] at atY
+    exact atY
+  have sp : 0 ≤ strength := mul_nonneg (A.packet.density a).property (le_max_left _ _)
+  obtain ⟨B,P,paid,same,read⟩ := registered_primary_marked_cell atoms mask sm jac strength jp sp receipt buy
+  refine ⟨B,P,same,?_⟩
+  intro j
+  obtain ⟨home,center,width,freq,cut,re,im,profile⟩ := paid j
+  exact ⟨home,center,width,freq,cut,re,im,profile,read j⟩
+
+#print axioms ReachedGaussianPartition.registered_moving_source_cell
+
+/-- Envelope jets are priced *after* demodulating. In these coordinates
+the moving coefficient has a reflected component at twice the carrier. -/
+private theorem registered_reflected_trig (t q : ℝ) (A B C D : Y) :
+    let a := Real.cos (t+q) • A - Real.sin (t+q) • (B + (1/2:ℝ) • D)
+    let b := Real.cos (t+q) • B + Real.sin (t+q) • (A + (1/2:ℝ) • C)
+    let r := Real.cos q - Real.cos (2*t+q)
+    let s := Real.sin (2*t+q) + Real.sin q
+    Real.cos t • a + Real.sin t • b =
+      Real.cos q • A - Real.sin q • B + (1/4:ℝ) • (r • C - s • D) ∧
+    Real.cos t • b - Real.sin t • a =
+      Real.sin q • A + Real.cos q • B + (1/4:ℝ) • (s • C + r • D) := by
+  intro a b r s
+  have ci : Real.cos t * Real.cos (t+q) + Real.sin t * Real.sin (t+q) = Real.cos q := by
+    rw [mul_comm (Real.cos t),mul_comm (Real.sin t),← Real.cos_sub,add_sub_cancel_left]
+  have si : Real.cos t * Real.sin (t+q) - Real.sin t * Real.cos (t+q) = Real.sin q := by
+    rw [mul_comm (Real.cos t),mul_comm (Real.sin t),← Real.sin_sub,add_sub_cancel_left]
+  have ri : r = 2*Real.sin t*Real.sin (t+q) := by
+    dsimp only [r]
+    rw [show 2*t+q = t+(t+q) by ring,Real.cos_add,← ci]
+    ring
+  have sj : s = 2*Real.cos t*Real.sin (t+q) := by
+    dsimp only [s]
+    rw [show 2*t+q = t+(t+q) by ring,Real.sin_add,← si]
+    ring
+  constructor <;> rw [ri,sj,←ci,←si] <;> dsimp only [a,b] <;> module
+
+set_option maxHeartbeats 2300000 in
+theorem registered_reflected_profile (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1) (ρ : ℝ) (d : Pos) (z : X)
+    (DA DB : X →L[ℝ] Y) (y : X) :
+    let A := m.realCoeff 0
+    let B := m.imagCoeff 0
+    let c := registeredGroundCarrier m χ 0 d z false
+    let s := registeredGroundCarrier m χ 0 d z true
+    let V := registeredMovingPosition c (-s) z A B DB
+    let W := registeredMovingPosition c s z B A DA
+    let t := m.frequency y / (d:ℝ)
+    let q := m.chirp y y/2
+    let r := Real.cos q - Real.cos (2*t+q)
+    let b := Real.sin (2*t+q) + Real.sin q
+    let w := z + (d:ℝ) • y
+    let H := χ (ρ • y) * Real.exp (-(m.damping y y)/2)
+    (((d:ℝ)^2)⁻¹ * χ (ρ • y)) • (Real.cos t • V w + Real.sin t • W w) =
+      H • (Real.cos q • A - Real.sin q • B +
+        ((d:ℝ)/4) • (r • DA y - b • DB y)) ∧
+    (((d:ℝ)^2)⁻¹ * χ (ρ • y)) • (Real.cos t • W w - Real.sin t • V w) =
+      H • (Real.sin q • A + Real.cos q • B +
+        ((d:ℝ)/4) • (b • DA y + r • DB y)) := by
+  intro A B c s V W t q r b w H
+  have back : w-z = (d:ℝ) • y := add_sub_cancel_left _ _
+  have off : GaussianPrimary.offset z d w = y :=
+    GaussianPrimary.offset_centered d.property.ne' z y
+  have phase : m.frequency (w-z)/(d:ℝ)^2 = t := by
+    dsimp only [t]
+    rw [back,map_smul,smul_eq_mul]
+    field_simp [d.property.ne'] <;> ring
+  let e := (d:ℝ)^2 * Real.exp (-(m.damping y y)/2)
+  have cz : c w = e * Real.cos (t+q) := by
+    simp only [c,registeredGroundCarrier,off,zero_smul,unit 0 (by simp),mul_one,phase,
+      Bool.false_eq_true,if_false,q,e]
+  have sz : s w = e * Real.sin (t+q) := by
+    simp only [s,registeredGroundCarrier,off,zero_smul,unit 0 (by simp),mul_one,phase,if_true,q,e]
+  have factor : ((d:ℝ)^2)⁻¹ * χ (ρ • y) * e = H := by
+    dsimp only [e,H]
+    field_simp [d.property.ne'] <;> ring
+  let a₀ := Real.cos (t+q) • A - Real.sin (t+q) • (B + (1/2:ℝ) • DB ((d:ℝ) • y))
+  let b₀ := Real.cos (t+q) • B + Real.sin (t+q) • (A + (1/2:ℝ) • DA ((d:ℝ) • y))
+  have vr : V w = e • a₀ := by
+    simp only [V,registeredMovingPosition,a₀,Pi.neg_apply,cz,sz,back]
+    module
+  have wi : W w = e • b₀ := by
+    simp only [W,registeredMovingPosition,b₀,cz,sz,back]
+    module
+  have pair := registered_reflected_trig t q A B (DA ((d:ℝ) • y)) (DB ((d:ℝ) • y))
+  constructor
+  · rw [vr,wi,show Real.cos t • (e • a₀) + Real.sin t • (e • b₀) =
+        e • (Real.cos t • a₀ + Real.sin t • b₀) by module,smul_smul,factor,pair.1]
+    simp only [r,b,map_smul]
+    module
+  · rw [vr,wi,show Real.cos t • (e • b₀) - Real.sin t • (e • a₀) =
+        e • (Real.cos t • b₀ - Real.sin t • a₀) by module,smul_smul,factor,pair.2]
+    simp only [r,b,map_smul]
+    module
+
+/-- The linear part of the extra angle is measured in the normalized
+profile variable, so its derivative has an inverse width. -/
+theorem registered_reflected_frequency (ξ : StrongDual ℝ X) (d : Pos) (y u : X) :
+    fderiv ℝ (fun w => 2*(ξ w / (d:ℝ))) y u = 2 * ξ u / (d:ℝ) := by
+  simp only [div_eq_inv_mul]
+  rw [((ξ.hasFDerivAt.const_mul (d:ℝ)⁻¹).const_mul 2).fderiv]
+  simp only [ContinuousLinearMap.smul_apply,smul_eq_mul]
+  ring
+
+#print axioms registered_reflected_profile
+#print axioms registered_reflected_frequency
+
+/-- Exact second derivative along the ray y = x • u of the scalar
+coefficient of DA y in the reflected term. Put k = ξ u and
+q = chirp u u / 2. No positivity assumption on k or on the node. -/
+theorem registered_reflected_coefficient (d : Pos) (k q : ℝ) :
+    let r := fun x : ℝ => ((d:ℝ)/4) *
+      (Real.cos (q*x*x) - Real.cos ((2*k/(d:ℝ))*x+q*x*x))
+    r 0 = 0 ∧ deriv r 0 = 0 ∧ deriv (deriv r) 0 = k^2/(d:ℝ) := by
+  intro r
+  let l := 2*k/(d:ℝ)
+  let b := fun x : ℝ => q*x*x
+  let t := fun x : ℝ => l*x+b x
+  have db (x : ℝ) : HasDerivAt b (2*q*x) x := by
+    have h := ((hasDerivAt_id' x).const_mul q).mul (hasDerivAt_id' x)
+    convert h using 1
+    ring
+  have dt (x : ℝ) : HasDerivAt t (l+2*q*x) x := by
+    simpa [t] using ((hasDerivAt_id' x).const_mul l).add (db x)
+  have read : deriv r = fun x => ((d:ℝ)/4) *
+      (-Real.sin (b x)*(2*q*x) - -Real.sin (t x)*(l+2*q*x)) := by
+    funext x
+    exact ((((Real.hasDerivAt_cos (b x)).comp x (db x)).sub
+      ((Real.hasDerivAt_cos (t x)).comp x (dt x))).const_mul ((d:ℝ)/4)).deriv
+  refine ⟨by simp [r],by rw [read]; simp [b,t],?_⟩
+  have dx := (hasDerivAt_id' (0:ℝ)).const_mul (2*q)
+  have h₁ := ((Real.hasDerivAt_sin (b 0)).comp 0 (db 0)).neg.mul dx
+  have h₂ := ((Real.hasDerivAt_sin (t 0)).comp 0 (dt 0)).neg.mul (dx.const_add l)
+  rw [read]
+  apply ((h₁.sub h₂).const_mul ((d:ℝ)/4)).deriv.trans
+  simp [b,t,l]
+  <;> field_simp [d.property.ne'] <;> ring
+
+#print axioms registered_reflected_coefficient
+
 set_option maxHeartbeats 8000000 in
 /-- Read an actual node of the charged primary. No new angular draw is made. -/
 theorem ReachedGaussianPartition.registered_source_cell
