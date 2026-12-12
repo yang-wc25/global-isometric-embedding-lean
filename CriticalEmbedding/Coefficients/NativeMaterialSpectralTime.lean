@@ -237,8 +237,71 @@ section UnitKernelTransport
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-  ContinuousLinearMap.toSeminormedAddCommGroup ContinuousLinearMap.hasOpNorm
-  ContinuousLinearMap.toNormedSpace
+
+private abbrev spectralMapSeminorm (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : SeminormedAddCommGroup (V →L[ℝ] W) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := W)
+
+private abbrev spectralMapNorm (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (V →L[ℝ] W) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := W)
+
+private abbrev spectralMapSpace (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (V →L[ℝ] W) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := V) (F := W)
+
+attribute [local instance 2300] spectralMapNorm spectralMapSeminorm spectralMapSpace
+
+private abbrev spectralMapOpNorm (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : Norm (V →L[ℝ] W) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := V) (F := W)
+
+attribute [local instance 2300] spectralMapOpNorm
+
+private abbrev spectralDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] spectralDualSeminorm
+
+private abbrev spectralFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev spectralFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] spectralFormNorm spectralFormSeminorm
+
+private abbrev spectralFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] spectralFormSpace
+
+private abbrev spectralInsertionNorm (V S W : Type*)
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] :
+    Norm ((V →L[ℝ] V →L[ℝ] ℝ) →L[ℝ] S →L[ℝ] W) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂:=RingHom.id ℝ)
+    (E:=V →L[ℝ] V →L[ℝ] ℝ) (F:=S →L[ℝ] W)
+
+attribute [local instance 2400] spectralInsertionNorm
+
+private theorem spectralJetSmulNorm {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {k : ℕ} {g : V → W} {x : V} (hg : ContDiffAt ℝ k g x) (c : ℝ) :
+    ‖iteratedFDeriv ℝ k (c • g) x‖ = |c| * ‖iteratedFDeriv ℝ k g x‖ := by
+  rw [iteratedFDeriv_const_smul_apply hg,norm_smul,Real.norm_eq_abs]
+
+private theorem spectralPostSmooth {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] {f : E → F} {U : Set E}
+    (L : F →L[ℝ] G) (hf : ContDiffOn ℝ ∞ f U) :
+    ContDiffOn ℝ ∞ (L ∘ f) U := L.contDiff.comp_contDiffOn hf
 set_option maxHeartbeats 2400000
 
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
@@ -735,8 +798,10 @@ private theorem completeMeanReaders_smooth (metric : S₁≃L[ℝ] StrongDual �
   have second : ContDiffOn ℝ ∞ (metricKernelProjection metric : (S₁→L[ℝ] N₁)→S₁→L[ℝ] S₁) U :=
     contDiffOn_metricKernelProjection (fun _ : S₁→L[ℝ] N₁ => metric) id
       contDiffOn_const contDiff_id.contDiffOn (fun _ _ => positive) (fun _ h => h)
-  exact (((ContinuousLinearMap.compL ℝ N₁ S₁ ℝ).flip.contDiff.comp_contDiffOn first).prodMk
-    ((ContinuousLinearMap.compL ℝ S₁ S₁ ℝ).flip.contDiff.comp_contDiffOn second))
+  exact (spectralPostSmooth (G:=StrongDual ℝ S₁ →L[ℝ] StrongDual ℝ N₁)
+    (ContinuousLinearMap.compL ℝ N₁ S₁ ℝ).flip first).prodMk
+    (spectralPostSmooth (G:=StrongDual ℝ S₁ →L[ℝ] StrongDual ℝ S₁)
+      (ContinuousLinearMap.compL ℝ S₁ S₁ ℝ).flip second)
 
 /-- A uniform operator price for the two readers automatically applies to
 every later demand by multiplication by its norm. -/
@@ -1015,11 +1080,12 @@ private theorem spatial_variable_demand_price {X A S B : Type*}
     (price : ℝ) (fees : ∀ i≤k,‖iteratedFDeriv ℝ i op (row x)‖≤price) :
     ‖iteratedFDeriv ℝ k (fun z => (demand z).comp (op (row z))) x‖≤
       spatialMeanReaderFee row demand x order k price := by
-  let lift := (ContinuousLinearMap.compL ℝ B S ℝ).flip
+  let lift : (B →L[ℝ] S) →L[ℝ] StrongDual ℝ S →L[ℝ] StrongDual ℝ B :=
+    (ContinuousLinearMap.compL ℝ B S ℝ).flip
   have nl : ‖lift‖≤1 := by
     rw [show ‖lift‖=‖ContinuousLinearMap.compL ℝ B S ℝ‖ from ContinuousLinearMap.opNorm_flip _]
     exact ContinuousLinearMap.norm_compL_le ℝ B S ℝ
-  have lifted : ContDiffOn ℝ ∞ (lift ∘ op) U := lift.contDiff.comp_contDiffOn so
+  have lifted : ContDiffOn ℝ ∞ (lift ∘ op) U := spectralPostSmooth lift so
   have sc := so.contDiffAt (oU.mem_nhds hr)
   apply spatial_reader_apply_price row (lift ∘ op) demand oΩ oU sr lifted sd x hx hr order k hk price
   intro i hi
@@ -1446,19 +1512,21 @@ theorem weighted_affine_output_row {X E Y : Type*}
         _ = (k.choose i:ℝ)*((v:ℝ)^i * ‖iteratedFDeriv ℝ i A x‖) *
             ((v:ℝ)^(k-i)*‖iteratedFDeriv ℝ (k-i) ref x‖) := by ring
         _ ≤ _ := by
+          have hn (j : ℕ) : 0 ≤ (v:ℝ)^j * ‖iteratedFDeriv ℝ j ref x‖ :=
+            mul_nonneg (pow_nonneg v.property.le j) (norm_nonneg _)
           by_cases zero : i=0
           · subst i
-            simpa [fee0] using mul_le_mul a0 (price.2 k hk x hx) (by positivity) (by positivity)
+            simpa [fee0] using mul_le_mul a0 (price.2 k hk x hx) (hn k) (add_nonneg zero_le_one hΛ)
           by_cases one : i=1
           · subst i
             simpa [fee1] using mul_le_mul
               (mul_le_mul_of_nonneg_left a1 (Nat.cast_nonneg k))
-              (price.2 (k-1) ((Nat.sub_le _ _).trans hk) x hx) (by positivity) (by positivity)
+              (price.2 (k-1) ((Nat.sub_le _ _).trans hk) x hx) (hn (k-1)) (mul_nonneg (Nat.cast_nonneg k) hΛ)
           · simp [zero,one,az i (by omega)]
     _ = fee0+(if 1∈Finset.range (k+1) then fee1 else 0) := by
       simp [Finset.sum_add_distrib]
     _ ≤ fee0+fee1 := by
-      apply add_le_add_left
+      refine add_le_add le_rfl ?_
       split
       · exact le_rfl
       · dsimp [fee1]; positivity
@@ -1467,7 +1535,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
         mul_le_mul_of_nonneg_right (by exact_mod_cast hk) hΛ
       calc
         _ = (1+Λ+(k:ℝ)*Λ)*R := by dsimp [fee0,fee1]; ring
-        _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add_left bigger _) hR
+        _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add le_rfl bigger) hR
         _ = _ := by ring
 
 /-- A calibrated row determines the entire affine slope via the right inverse
@@ -1632,15 +1700,12 @@ theorem frozen_normal_shape_row_budget {n₁ p₁ J : ℕ} {Ω B : Set (E n₁)}
     intro k hk z hz
     have differentiable : ContDiffAt ℝ k hess z :=
       (second.contDiffAt (opened.mem_nhds (inside hz))).of_le (by simp)
-    rw [iteratedFDeriv_const_smul_apply differentiable,norm_smul,Real.norm_eq_abs]
+    rw [spectralJetSmulNorm differentiable (σ⁻¹)]
     simpa only [hess,norm_iteratedFDeriv_fderiv] using curvature k hk z hz
   have normal (z : E n₁) (_ : z∈Ω) : ν z ∈ firstJetNormal (fderiv ℝ F z) := by
     exact (firstJetNormal (fderiv ℝ F z)).starProjection_apply_mem u
   let pair := NewBatch09.normalHessianPair (X:=E n₁) (H:=E p₁)
-  have small : ‖pair‖ ≤ 1 := by
-    unfold pair NewBatch09.normalHessianPair
-    apply (ContinuousLinearMap.norm_precompR_le (E n₁) _).trans
-    exact (ContinuousLinearMap.norm_precompR_le (E n₁) _).trans (norm_innerSL_le ℝ)
+  have small := NewBatch09.norm_normalHessianPair_le_one (X:=E n₁) (H:=E p₁)
   have product := JetBudget.bilinear opened inside pair small
     (budget_frozen_column v opened inside _ u projector) hessian
   have eq : EqOn (NewBatch09.normalizedNormalShapeRow σ F ν)
@@ -1881,10 +1946,7 @@ theorem frozen_normal_positive_shape_jets {n₁ p₁ J:ℕ} (v:{r:ℝ // 0<r}) {
   have sn:=budget_frozen_column w op inside _ u proj
   have sh:ContDiffOn ℝ ∞ hess Ω:=(sf.fderiv_of_isOpen op (m:=∞) (by simp)).fderiv_of_isOpen op (m:=∞) (by simp)
   have sh' : ContDiffOn ℝ ∞ H Ω:=sh.const_smul (μ⁻¹)
-  have contract:‖pair‖≤1:=by
-    unfold pair NewBatch09.normalHessianPair
-    apply (ContinuousLinearMap.norm_precompR_le (E n₁) _).trans
-    exact (ContinuousLinearMap.norm_precompR_le (E n₁) _).trans (norm_innerSL_le ℝ)
+  have contract := NewBatch09.norm_normalHessianPair_le_one (X:=E n₁) (H:=E p₁)
   have same : EqOn (NewBatch09.normalizedNormalShapeRow μ F ν) (fun z=>pair (ν z) (H z)) Ω:=by
     intro z hz
     rw [NewBatch09.normalizedNormalShapeRow_eqOn_hessian μ F ν
@@ -1901,7 +1963,7 @@ theorem frozen_normal_positive_shape_jets {n₁ p₁ J:ℕ} (v:{r:ℝ // 0<r}) {
       _≤_:=bound
   have curvature (i:ℕ):‖iteratedFDeriv ℝ i H x‖=μ⁻¹*‖iteratedFDeriv ℝ (i+2) F x‖:=by
     have reg:ContDiffAt ℝ i hess x:=(sh.contDiffAt (op.mem_nhds xo)).of_le (by simp)
-    rw [show H=μ⁻¹ • hess from rfl,iteratedFDeriv_const_smul_apply reg,norm_smul,Real.norm_eq_abs,
+    rw [show H=μ⁻¹ • hess from rfl,spectralJetSmulNorm reg (μ⁻¹),
       abs_of_pos (inv_pos.mpr hμ)]
     simp only [hess,norm_iteratedFDeriv_fderiv]
   have terms (i:ℕ) (hi:i≤k) :
