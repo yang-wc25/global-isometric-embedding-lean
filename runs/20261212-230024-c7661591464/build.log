@@ -1,0 +1,499 @@
+$ lake build CriticalEmbedding.ThirdBatch01.Checks
+[exit=0 duration=25.93s]
+ℹ [1890/1982] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularPivot
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1891/1982] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover
+info: CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean:46:0: 'CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2582/2589] Built CriticalEmbedding.ThirdBatch05.UniformMarkSeparation (2.6s)
+✔ [2583/2589] Built CriticalEmbedding.ThirdBatch01.MovingRegisterRestriction (3.1s)
+ℹ [2584/2589] Built CriticalEmbedding.ThirdBatch01.MatrixChecks (1.8s)
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:22:0: @registerFormPullback.{u_1, u_2,
+    u_3} : {K : Type u_1} →
+  {M : Type u_2} →
+    {N : Type u_3} →
+      [inst : Field.{u_1} K] →
+        [Fintype.{u_2} M] →
+          Matrix.{u_2, u_3, u_1} M N K →
+            @LinearMap.{u_1, u_1, max u_1 u_2, max u_1 u_3} K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@RingHom.id.{u_1} K
+                (@Semiring.toNonAssocSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (Matrix.{u_2, u_2, u_1} M M K) (Matrix.{u_3, u_3, u_1} N N K)
+              (@addCommMonoid.{u_1, u_2, u_2} M M K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@addCommMonoid.{u_1, u_3, u_3} N N K
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_2, u_2, u_1} M M K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@module.{u_1, u_3, u_3, u_1} N N K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:25:0: @RegisterRestrictionAt.{u_1, u_2,
+    u_3} : {K : Type u_1} →
+  {M : Type u_2} →
+    {N : Type u_3} →
+      [Field.{u_1} K] →
+        [Fintype.{u_2} M] →
+          [Fintype.{u_3} N] →
+            Matrix.{u_2, u_3, u_1} M N K →
+              {r : Nat} → Function.Embedding.{1, u_2 + 1} (Fin r) M → Function.Embedding.{1, u_3 + 1} (Fin r) N → Prop
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:28:0: @registerRestrictionAtPivot.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} M]
+  [inst_2 : Fintype.{u_3} N] (A : Matrix.{u_2, u_3, u_1} M N K) {r : Nat}
+  (i : Function.Embedding.{1, u_2 + 1} (Fin r) M) (j : Function.Embedding.{1, u_3 + 1} (Fin r) N),
+  @Ne.{u_1 + 1} K
+      (@det.{u_1, 0} (Fin r) (instDecidableEqFin r) (Fin.fintype r) K (@Field.toCommRing.{u_1} K inst)
+        (@submatrix.{u_1, 0, u_2, u_3, 0} (Fin r) M N (Fin r) K A
+          (@DFunLike.coe.{u_2 + 1, 1, u_2 + 1} (Function.Embedding.{1, u_2 + 1} (Fin r) M) (Fin r) (fun x => M)
+            (@Function.instFunLikeEmbedding.{1, u_2 + 1} (Fin r) M) i)
+          (@DFunLike.coe.{u_3 + 1, 1, u_3 + 1} (Function.Embedding.{1, u_3 + 1} (Fin r) N) (Fin r) (fun x => N)
+            (@Function.instFunLikeEmbedding.{1, u_3 + 1} (Fin r) N) j)))
+      (@OfNat.ofNat.{u_1} K (nat_lit 0)
+        (@Zero.toOfNat0.{u_1} K
+          (@MulZeroClass.toZero.{u_1} K
+            (@instMulZeroClassOfSemiring.{u_1} K
+              (@CommSemiring.toSemiring.{u_1} K
+                (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))) →
+    @LE.le.{0} Nat instLENat
+        (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A) r →
+      @RegisterRestrictionAt.{u_1, u_2, u_3} K M N inst inst_1 inst_2 A r i j
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:31:0: @existsRegisterRestriction.{u_1, u_2,
+    u_3} : ∀ {K : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Field.{u_1} K] [inst_1 : Fintype.{u_2} M]
+  [inst_2 : Fintype.{u_3} N] (A : Matrix.{u_2, u_3, u_1} M N K),
+  ∃ i j,
+    And
+      (@Ne.{u_1 + 1} K
+        (@det.{u_1, 0}
+          (Fin
+            (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              A))
+          (instDecidableEqFin
+            (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              A))
+          (Fin.fintype
+            (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              A))
+          K (@Field.toCommRing.{u_1} K inst)
+          (@submatrix.{u_1, 0, u_2, u_3, 0}
+            (Fin
+              (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+                A))
+            M N
+            (Fin
+              (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+                A))
+            K A
+            (@DFunLike.coe.{u_2 + 1, 1, u_2 + 1}
+              (Function.Embedding.{1, u_2 + 1}
+                (Fin
+                  (@rank.{u_2, u_3, u_1} M N K inst_2
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A))
+                M)
+              (Fin
+                (@rank.{u_2, u_3, u_1} M N K inst_2
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A))
+              (fun x => M)
+              (@Function.instFunLikeEmbedding.{1, u_2 + 1}
+                (Fin
+                  (@rank.{u_2, u_3, u_1} M N K inst_2
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A))
+                M)
+              i)
+            (@DFunLike.coe.{u_3 + 1, 1, u_3 + 1}
+              (Function.Embedding.{1, u_3 + 1}
+                (Fin
+                  (@rank.{u_2, u_3, u_1} M N K inst_2
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A))
+                N)
+              (Fin
+                (@rank.{u_2, u_3, u_1} M N K inst_2
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A))
+              (fun x => N)
+              (@Function.instFunLikeEmbedding.{1, u_3 + 1}
+                (Fin
+                  (@rank.{u_2, u_3, u_1} M N K inst_2
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A))
+                N)
+              j)))
+        (@OfNat.ofNat.{u_1} K (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} K
+            (@MulZeroClass.toZero.{u_1} K
+              (@instMulZeroClassOfSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))))
+      (@RegisterRestrictionAt.{u_1, u_2, u_3} K M N inst inst_1 inst_2 A
+        (@rank.{u_2, u_3, u_1} M N K inst_2 (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) A) i
+        j)
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:33:0: 'CriticalEmbedding.ThirdBatch01.registerFormPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:34:0: 'CriticalEmbedding.ThirdBatch01.RegisterRestrictionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:35:0: 'CriticalEmbedding.ThirdBatch01.registerRestrictionAtPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch01/MatrixChecks.lean:36:0: 'CriticalEmbedding.ThirdBatch01.existsRegisterRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2585/2589] Built CriticalEmbedding.ThirdBatch01.ParametricRootSeparation (2.8s)
+✔ [2586/2589] Built CriticalEmbedding.ThirdBatch01.MovingRegisterKernel (4.3s)
+✔ [2587/2589] Built CriticalEmbedding.ThirdBatch01.MovingRegisterAnalyticPivot (11s)
+✔ [2588/2589] Built CriticalEmbedding.ThirdBatch01.All (2.1s)
+ℹ [2589/2589] Built CriticalEmbedding.ThirdBatch01.Checks (2.2s)
+info: CriticalEmbedding/ThirdBatch01/Checks.lean:28:0: @exists_uniform_vertical_chord_lower.{u_1, u_2,
+    u_3} : ∀ {P : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : @NormedSpace.{0, u_1} Real P Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)]
+  [inst_2 : NormedAddCommGroup.{u_2} E]
+  [inst_3 : @NormedSpace.{0, u_2} Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2)]
+  [@FiniteDimensional.{0, u_2} Real E Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)
+      (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)]
+  [inst_5 : NormedAddCommGroup.{u_3} F]
+  [inst_6 : @NormedSpace.{0, u_3} Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5)]
+  (f : Prod.{u_1, u_2} P E → F) (p : P) (x : E),
+  @ContDiffAt.{0, max u_1 u_2, u_3} Real
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) (Prod.{u_1, u_2} P E)
+      (@Prod.normedAddCommGroup.{u_1, u_2} P E inst inst_2)
+      (@Prod.normedSpace.{0, u_1, u_2} Real P E
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_1 inst_3)
+      F inst_5 inst_6
+      (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 1)
+        (@One.toOfNat1.{0} (WithTop.{0} ENat) (@WithTop.one.{0} ENat instOneENat)))
+      f (@Prod.mk.{u_1, u_2} P E p x) →
+    @Function.Injective.{u_2 + 1, u_3 + 1} E F
+        (@DFunLike.coe.{max (u_2 + 1) (u_3 + 1), u_2 + 1, u_3 + 1}
+          (@ContinuousLinearMap.{0, 0, u_2, u_3} Real Real
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@RingHom.id.{0} Real
+              (@Semiring.toNonAssocSemiring.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            E
+            (@UniformSpace.toTopologicalSpace.{u_2} E
+              (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} E (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)) F
+            (@UniformSpace.toTopologicalSpace.{u_3} F
+              (@PseudoMetricSpace.toUniformSpace.{u_3} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5))))
+            (@AddCommGroup.toAddCommMonoid.{u_3} F (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5))
+            (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)
+            (@NormedSpace.toModule.{0, u_3} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5) inst_6))
+          E (fun x => F)
+          (@ContinuousLinearMap.funLike.{0, 0, u_2, u_3} Real Real
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@RingHom.id.{0} Real
+              (@Semiring.toNonAssocSemiring.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            E
+            (@UniformSpace.toTopologicalSpace.{u_2} E
+              (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} E (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)) F
+            (@UniformSpace.toTopologicalSpace.{u_3} F
+              (@PseudoMetricSpace.toUniformSpace.{u_3} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5))))
+            (@AddCommGroup.toAddCommMonoid.{u_3} F (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5))
+            (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)
+            (@NormedSpace.toModule.{0, u_3} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5) inst_6))
+          (@fderiv.{0, u_2, u_3} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) E
+            (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)
+            (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)
+            (@UniformSpace.toTopologicalSpace.{u_2} E
+              (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+            F (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5)
+            (@NormedSpace.toModule.{0, u_3} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5) inst_6)
+            (@UniformSpace.toTopologicalSpace.{u_3} F
+              (@PseudoMetricSpace.toUniformSpace.{u_3} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5))))
+            (fun y => f (@Prod.mk.{u_1, u_2} P E p y)) x)) →
+      ∃ c,
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+          (∃ U,
+            And
+              (@Membership.mem.{u_1, u_1} (Set.{u_1} P) (Filter.{u_1} P) (@instMembership.{u_1} P)
+                (@nhds.{u_1} P
+                  (@UniformSpace.toTopologicalSpace.{u_1} P
+                    (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+                  p)
+                U)
+              (∃ V,
+                And
+                  (@Membership.mem.{u_2, u_2} (Set.{u_2} E) (Filter.{u_2} E) (@instMembership.{u_2} E)
+                    (@nhds.{u_2} E
+                      (@UniformSpace.toTopologicalSpace.{u_2} E
+                        (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+                      x)
+                    V)
+                  (∀ (a : P),
+                    @Membership.mem.{u_1, u_1} P (Set.{u_1} P) (@Set.instMembership.{u_1} P) U a →
+                      ∀ (y : E),
+                        @Membership.mem.{u_2, u_2} E (Set.{u_2} E) (@Set.instMembership.{u_2} E) V y →
+                          ∀ (z : E),
+                            @Membership.mem.{u_2, u_2} E (Set.{u_2} E) (@Set.instMembership.{u_2} E) V z →
+                              @LE.le.{0} Real Real.instLE
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+                                  (@norm.{u_2} E (@NormedAddCommGroup.toNorm.{u_2} E inst_2)
+                                    (@HSub.hSub.{u_2, u_2, u_2} E E E
+                                      (@instHSub.{u_2} E
+                                        (@SubNegMonoid.toSub.{u_2} E
+                                          (@AddGroup.toSubNegMonoid.{u_2} E
+                                            (@AddCommGroup.toAddGroup.{u_2} E
+                                              (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)))))
+                                      y z)))
+                                (@norm.{u_3} F (@NormedAddCommGroup.toNorm.{u_3} F inst_5)
+                                  (@HSub.hSub.{u_3, u_3, u_3} F F F
+                                    (@instHSub.{u_3} F
+                                      (@SubNegMonoid.toSub.{u_3} F
+                                        (@AddGroup.toSubNegMonoid.{u_3} F
+                                          (@AddCommGroup.toAddGroup.{u_3} F
+                                            (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5)))))
+                                    (f (@Prod.mk.{u_1, u_2} P E a y)) (f (@Prod.mk.{u_1, u_2} P E a z)))))))
+info: CriticalEmbedding/ThirdBatch01/Checks.lean:31:0: @not_injective_vertical_fderiv_of_coalescing_collisions.{u_1, u_2, u_3,
+    u_4} : ∀ {P : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : @NormedSpace.{0, u_1} Real P Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)]
+  [inst_2 : NormedAddCommGroup.{u_2} E]
+  [inst_3 : @NormedSpace.{0, u_2} Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2)]
+  [@FiniteDimensional.{0, u_2} Real E Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)
+      (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)]
+  [inst_5 : NormedAddCommGroup.{u_3} F]
+  [inst_6 : @NormedSpace.{0, u_3} Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5)]
+  {ι : Type u_4} {l : Filter.{u_4} ι} [@NeBot.{u_4} ι l] (f : Prod.{u_1, u_2} P E → F) (p : P) (x : E),
+  @ContDiffAt.{0, max u_1 u_2, u_3} Real
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) (Prod.{u_1, u_2} P E)
+      (@Prod.normedAddCommGroup.{u_1, u_2} P E inst inst_2)
+      (@Prod.normedSpace.{0, u_1, u_2} Real P E
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_1 inst_3)
+      F inst_5 inst_6
+      (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 1)
+        (@One.toOfNat1.{0} (WithTop.{0} ENat) (@WithTop.one.{0} ENat instOneENat)))
+      f (@Prod.mk.{u_1, u_2} P E p x) →
+    ∀ (a : ι → P) (y z : ι → E),
+      @Tendsto.{u_4, u_1} ι P a l
+          (@nhds.{u_1} P
+            (@UniformSpace.toTopologicalSpace.{u_1} P
+              (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+            p) →
+        @Tendsto.{u_4, u_2} ι E y l
+            (@nhds.{u_2} E
+              (@UniformSpace.toTopologicalSpace.{u_2} E
+                (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+              x) →
+          @Tendsto.{u_4, u_2} ι E z l
+              (@nhds.{u_2} E
+                (@UniformSpace.toTopologicalSpace.{u_2} E
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+                x) →
+            @Filter.Eventually.{u_4} ι (fun i => @Ne.{u_2 + 1} E (y i) (z i)) l →
+              @Filter.Eventually.{u_4} ι
+                  (fun i =>
+                    @Eq.{u_3 + 1} F (f (@Prod.mk.{u_1, u_2} P E (a i) (y i))) (f (@Prod.mk.{u_1, u_2} P E (a i) (z i))))
+                  l →
+                Not
+                  (@Function.Injective.{u_2 + 1, u_3 + 1} E F
+                    (@DFunLike.coe.{max (u_2 + 1) (u_3 + 1), u_2 + 1, u_3 + 1}
+                      (@ContinuousLinearMap.{0, 0, u_2, u_3} Real Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@RingHom.id.{0} Real
+                          (@Semiring.toNonAssocSemiring.{0} Real
+                            (@CommSemiring.toSemiring.{0} Real
+                              (@Semifield.toCommSemiring.{0} Real
+                                (@Field.toSemifield.{0} Real
+                                  (@NormedField.toField.{0} Real
+                                    (@NontriviallyNormedField.toNormedField.{0} Real
+                                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                        Real.denselyNormedField))))))))
+                        E
+                        (@UniformSpace.toTopologicalSpace.{u_2} E
+                          (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+                        (@AddCommGroup.toAddCommMonoid.{u_2} E (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)) F
+                        (@UniformSpace.toTopologicalSpace.{u_3} F
+                          (@PseudoMetricSpace.toUniformSpace.{u_3} F
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} F
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5))))
+                        (@AddCommGroup.toAddCommMonoid.{u_3} F (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5))
+                        (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)
+                        (@NormedSpace.toModule.{0, u_3} Real F Real.normedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5) inst_6))
+                      E (fun x => F)
+                      (@ContinuousLinearMap.funLike.{0, 0, u_2, u_3} Real Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                        (@RingHom.id.{0} Real
+                          (@Semiring.toNonAssocSemiring.{0} Real
+                            (@CommSemiring.toSemiring.{0} Real
+                              (@Semifield.toCommSemiring.{0} Real
+                                (@Field.toSemifield.{0} Real
+                                  (@NormedField.toField.{0} Real
+                                    (@NontriviallyNormedField.toNormedField.{0} Real
+                                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                        Real.denselyNormedField))))))))
+                        E
+                        (@UniformSpace.toTopologicalSpace.{u_2} E
+                          (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+                        (@AddCommGroup.toAddCommMonoid.{u_2} E (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)) F
+                        (@UniformSpace.toTopologicalSpace.{u_3} F
+                          (@PseudoMetricSpace.toUniformSpace.{u_3} F
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} F
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5))))
+                        (@AddCommGroup.toAddCommMonoid.{u_3} F (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5))
+                        (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)
+                        (@NormedSpace.toModule.{0, u_3} Real F Real.normedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5) inst_6))
+                      (@fderiv.{0, u_2, u_3} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) E
+                        (@NormedAddCommGroup.toAddCommGroup.{u_2} E inst_2)
+                        (@NormedSpace.toModule.{0, u_2} Real E Real.normedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2) inst_3)
+                        (@UniformSpace.toTopologicalSpace.{u_2} E
+                          (@PseudoMetricSpace.toUniformSpace.{u_2} E
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} E
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} E inst_2))))
+                        F (@NormedAddCommGroup.toAddCommGroup.{u_3} F inst_5)
+                        (@NormedSpace.toModule.{0, u_3} Real F Real.normedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5) inst_6)
+                        (@UniformSpace.toTopologicalSpace.{u_3} F
+                          (@PseudoMetricSpace.toUniformSpace.{u_3} F
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} F
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} F inst_5))))
+                        (fun v => f (@Prod.mk.{u_1, u_2} P E p v)) x)))
+info: CriticalEmbedding/ThirdBatch01/Checks.lean:33:0: 'CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch01/Checks.lean:34:0: 'CriticalEmbedding.ThirdBatch01.not_injective_vertical_fderiv_of_coalescing_collisions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2589 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.33s]
+@CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower : ∀ {P : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F] (f : P × E → F) (p : P) (x : E),
+  ContDiffAt ℝ 1 f (p, x) →
+    Function.Injective ⇑(fderiv ℝ (fun y => f (p, y)) x) →
+      ∃ c, 0 < c ∧ ∃ U ∈ nhds p, ∃ V ∈ nhds x, ∀ a ∈ U, ∀ y ∈ V, ∀ z ∈ V, c * ‖y - z‖ ≤ ‖f (a, y) - f (a, z)‖
+'CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch01.not_injective_vertical_fderiv_of_coalescing_collisions : ∀ {P : Type u_1} {E : Type u_2}
+  {F : Type u_3} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F]
+  {ι : Type u_4} {l : Filter ι} [l.NeBot] (f : P × E → F) (p : P) (x : E),
+  ContDiffAt ℝ 1 f (p, x) →
+    ∀ (a : ι → P) (y z : ι → E),
+      Filter.Tendsto a l (nhds p) →
+        Filter.Tendsto y l (nhds x) →
+          Filter.Tendsto z l (nhds x) →
+            (∀ᶠ (i : ι) in l, y i ≠ z i) →
+              (∀ᶠ (i : ι) in l, f (a i, y i) = f (a i, z i)) → ¬Function.Injective ⇑(fderiv ℝ (fun v => f (p, v)) x)
+'CriticalEmbedding.ThirdBatch01.not_injective_vertical_fderiv_of_coalescing_collisions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
