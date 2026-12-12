@@ -32291,6 +32291,278 @@ theorem MaterialHaarRoom.registered_slot_error
 #print axioms MaterialHaarRoom.registered_slot_error
 end RegisteredSourceError
 
+section RegisteredPhysicalSlotSolve
+open Metric GlobalEmbedding.Paper.SymmetricSquareNorms
+open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.TerminalMetricBudget.InstalledPacket Installation.PulseStageMetricBudget
+  Installation.TerminalShapeBudget Installation.PolarGap Installation.NativeAccelerationJets
+open Reference SignedPencils.P04 Endpoint.InvoicePrimitives GlobalEmbedding.Upgrade
+open SliceCoordinates Incidence.ActualCopies DirectedMasterFunding Matrix
+open scoped AtlasParameterInstances
+open scoped TensorProduct ComplexConjugate InnerProductSpace
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+set_option maxHeartbeats 6400000
+set_option synthInstance.maxHeartbeats 290000
+set_option synthInstance.maxSize 4096
+variable [DecidableEq L]
+
+/-- A support certificate for the original fields. The auxiliary scalar is
+identically one on the entire old cutoff support, so neither field changes. -/
+private theorem registered_solved_slot_cutoff (e : OpenPartialHomeomorph M X)
+    (c : X) (r : ℝ) (χ : X → ℝ) (compact : HasCompactSupport χ)
+    (sub : tsupport χ ⊆ ball c r) (seen : tsupport χ ⊆ e.target)
+    (W : QuarticModeField n M) (real : tsupport W.realField ⊆ e.symm '' tsupport χ)
+    (imag : tsupport W.imagField ⊆ e.symm '' tsupport χ) :
+    RegisteredCutoffMode e c r W := by
+  obtain ⟨θ,Z,_,_,held,_,_,core,one⟩ := Smoothing.exists_buffer_cutoff compact isOpen_ball sub
+  have same (f : M → Y) (hf : tsupport f ⊆ e.symm '' tsupport χ) (y : X) (hy : y ∈ e.target) :
+      f (e.symm y) = θ y • f (e.symm y) := by
+    by_cases hit : e.symm y ∈ tsupport f
+    · obtain ⟨z,hz,back⟩ := hf hit
+      have eq : z = y := by
+        simpa only [e.right_inv (seen hz),e.right_inv hy] using congrArg (e : M → X) back
+      rw [← eq,show θ z = 1 from one (core hz),one_smul]
+    rw [image_eq_zero_of_notMem_tsupport hit,smul_zero]
+  refine ⟨θ,W.realField ∘ (e.symm : X → M),W.imagField ∘ (e.symm : X → M),held,
+    fun y hy => ⟨same _ real y hy,same _ imag y hy⟩,?_⟩
+  intro p hp
+  have outside : p ∉ e.symm '' tsupport χ := by
+    rintro ⟨z,hz,rfl⟩
+    exact hp (e.map_target (seen hz))
+  exact ⟨image_eq_zero_of_notMem_tsupport (fun h => outside (real h)),
+    image_eq_zero_of_notMem_tsupport (fun h => outside (imag h))⟩
+
+/-- Solve with the physical grid mask. The same four profiles carry the
+spectral receipts, the complementary inverse readings and the error budget.
+The final table can be chosen after the solve, with the actual observed
+symbols. No further residual identity or extension is required. -/
+theorem exists_registered_physical_slot_solve
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+    ∀ (site : Site) (origins : L → X) (mesh : Pos) (o : L) (idx : Fin n → ℤ)
+      {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Y}
+    {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ (site.chart o) σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {ε : ℝ} (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    {κ : Type*} [DecidableEq κ] {A₀ B₀ C₀ : QuarticWeight n M}
+    {pa : WeightCarrierTable A₀} {pb : WeightCarrierTable B₀} {pc : WeightCarrierTable C₀}
+    (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+    (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+    (ia : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (A₀.imagField i))
+    (ib : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (B₀.imagField i))
+    (ic : ∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (C₀.imagField i))
+    (sa : ∀ i, ContDiffOn ℝ ∞ (pa.phase i) (P.window ∩ (site.chart o).target))
+    (sb : ∀ i, ContDiffOn ℝ ∞ (pb.phase i) (P.window ∩ (site.chart o).target))
+    (sc : ∀ i, ContDiffOn ℝ ∞ (pc.phase i) (P.window ∩ (site.chart o).target))
+    (χ : X → ℝ) (regularχ : ContDiff ℝ ∞ χ) (compactχ : HasCompactSupport χ)
+    (l : κ) (harmonic : ℤ) (hp : 0 < harmonic) (grade : Fin 3)
+    (d : Pos) (φ : κ → X → ℝ) (wave : κ → ℝ)
+    (regφ : ContDiffOn ℝ ∞ (φ l) (P.window ∩ (site.chart o).target))
+    {Z : Set X} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ},
+    let chart := site.chart o
+    let cell := physicalGridSourceBody site.atlas site.center site.scale origins mesh o idx
+    let source := nativeGridMaskExtension site.atlas site.center site.scale origins mesh o idx
+    let center₀ := nativeGridCenter (origins o) mesh idx
+    let radius := materialGridRadius n mesh
+    let ball₀ := ball center₀ radius
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let label := Finsupp.single l harmonic
+    let rows := quarticFoldedSourceRows N₁.stress ka kb kc chart chart label grade source
+    let carrier := materialIntegerPhase label φ wave
+    let G := F₁ ∘ (chart.symm : X → M)
+    let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+    let physical := field.angular.physical addr (field.inside c hc t)
+    let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr)
+    let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+    let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * ε)
+    Module.finrank ℝ sym.ker = 2 →
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    cell.Nonempty → 2*radius ≤ site.atlas.radius → ball₀ ⊆ P.window →
+    tsupport χ ⊆ ball₀ → (∀ z ∈ cell, χ =ᶠ[𝓝 z] fun _ ↦ 1) →
+    0 < wave l → (d:ℝ) = registeredHarmonicScale (wave l) harmonic → (d:ℝ) ≤ 1 →
+    ∃ (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+      (U V : M → Y),
+      (∃ input : Fin 2 → SchwartzMap X ℂ,
+        (∀ i y, let x := c+(d:ℝ) • y
+          let v := metricKernelProjection (N₁.metric x) (N₁.row x) (field.angular.left addr i)
+          input i y = ((rows.1 x v : ℂ)+Complex.I*(rows.2 x v : ℂ))/2) ∧
+        ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+          fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
+            ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) ∧
+      (∃ (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ X)
+          (r s : SchwartzMap X (StrongDual ℝ (N₁.row c).ker)),
+        (∀ v : StrongDual ℝ (N₁.row c).ker, (∀ i, v (tests i) = 0) ↔ sym (T v) = v) ∧
+        (∀ y (q : (N₁.row c).ker), let x := c+(d:ℝ) • y
+          let v := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+          r y q = (rows.1 x v)/2 ∧ s y q = (rows.2 x v)/2) ∧
+        let H := P.ordinaryKernelAction j c t 2 A B
+        let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+        let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+        a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T (s-SchwartzMap.postcompCLM im H) ∧
+        b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T (r-SchwartzMap.postcompCLM re H) ∧
+        T = mixedStressRangeSection N₁.stress (N₁.row c) ξ ∧
+        let er := r-SchwartzMap.postcompCLM re H
+        let ei := s-SchwartzMap.postcompCLM im H
+        let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+          (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) T
+        (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+        ∀ k l : ℕ,
+          SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+          SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er) ∧
+      ∃ sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U, ContMDiff IM 𝓘(ℝ,Y) ∞ V ∧
+      tsupport U ⊆ chart.symm '' tsupport χ ∧ tsupport V ⊆ chart.symm '' tsupport χ ∧
+      let mode := registeredHarmonicMode U V sU
+      let combine := fun (p q : StrongDual ℝ S) =>
+        Complex.ofRealCLM.comp p + Complex.I • (Complex.ofRealCLM.comp q)
+      let forcing := fun z => combine (rows.1 z) (rows.2 z)
+      let cov := ordinaryReturnCovectors c d β carrier A B a b
+      let hom := fun z => combine (homogeneousStress N₁.stress G (fun y => χ y • (cov y).1) z)
+        (homogeneousStress N₁.stress G (fun y => χ y • (cov y).2) z)
+      let src := fun u w z => forcing z (N₁.stress.symm (symmetricSquareProduct X u w))
+      let principal := fun z u w => (carrier z * src u w z).re
+      RegisteredCutoffMode chart center₀ radius mode ∧
+      ∀ (m : ℕ) (center : X) {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+        (fixedFee : I → ℝ) (C shift G₁ R H : ℝ),
+      let x := fun y : X => c+(d:ℝ) • y
+      let O := x ⁻¹' ball₀
+      let proj := fun y => metricKernelProjection (N₁.metric (x y)) (N₁.row (x y))
+      let p₀ := metricKernelProjection (N₁.metric c) (N₁.row c)
+      let back := p₀.codRestrict (N₁.row c).ker
+        (metricKernelProjection_mem (N₁.metric c) (N₁.positive c (P.inDomain hc))
+          (N₁.row c) (N₁.onto c (P.inDomain hc)))
+      let read := fun i => Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+      let cost := ∑ i, (2:ℝ)^m * (‖read i‖ * (‖back‖ * C)) * fixedFee i
+      let drift := ((2:ℝ)^m*shift)^2 * ((2:ℝ)^m*C)
+      let total := ‖Complex.reCLM‖ * doubleReturnResidualFee m G₁ cost R H drift *
+        ‖normalMeanStressReader N₁.stress‖
+      let v : Pos := ⟨(d:ℝ)^2,pow_pos d.2 2⟩
+      (∀ y ∈ O, φ l =ᶠ[𝓝 (x y)] fun z => ξ (z-center)) →
+      (∀ i, ForcingJet m d O O
+        (fun y => P.ordinaryDoubleKernelRemainder j c y t (basis i) d A B a b χ) (fixedFee i)) →
+      ForcingJet m d O O proj C → ForcingJet m d O O (fun y => proj y-p₀) shift →
+      ForcingJet m d O O (carrier ∘ x) G₁ →
+      ForcingJet m d O O (forcing ∘ x) R → ForcingJet m d O O (hom ∘ x) H →
+      0 ≤ total ∧ ∃ err : X → ChartForm X, ContDiffOn ℝ ∞ err ball₀ ∧
+        (∀ z ∈ ball₀, ∀ u w, quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ U) z -
+          principal z u w = err z u w) ∧
+        (∀ k ≤ m, ∀ u w : X, ForcingJet k v ball₀ ball₀ (fun z => err z u w) (total * ‖u‖ * ‖w‖)) ∧
+        ∀ (realFee imagFee : ℝ) {N : ℕ} («D» : QuarticComponentData n L N) (s : Fin N),
+        let room := tsupport (physicalGridMask site.atlas site.center site.scale origins mesh o idx) ∪
+          (tsupport U ∪ tsupport V)
+        let T := site.atlas.integerPacketTransitionCost site.atlas.observationBody
+          (fun i => (site.atlas.compact_observationBody i).isClosed) site.atlas.observationBody_subset_source m
+        let price := fun p : ℝ => packetTransitionPrice T (m+2) *
+          ((max 1 (site.δ/(d:ℝ)))^(m+2) * (p/(d:ℝ)))
+        ForcingJet (m+3) d ball₀ ball₀ (U ∘ (chart.symm : X → M)) realFee →
+        ForcingJet (m+3) d ball₀ ball₀ (V ∘ (chart.symm : X → M)) imagFee →
+        «D».wavelength s ≠ 0 →
+        (∀ i, «D».carrier i s = observedIntegerCarrier chart (site.chart i) ball₀ carrier) →
+        (∀ i, «D».principal i s = observedIntegerPrincipal chart (site.chart i) ball₀ src) →
+        (∀ i, ∀ z ∈ site.obs i, 0 ≤ «D».packetValue i z s ∧ ∀ k ≤ m, 0 ≤ «D».packetError i z k s) →
+        (∀ i, ∀ z ∈ site.obs i, (site.chart i).symm z ∈ room →
+          price realFee ≤ «D».packetValue i z s ∧ ∀ k ≤ m, packetTransportPrice T k *
+            (max 1 ((site.δ/(v:ℝ))^k) * total) ≤ «D».packetError i z k s) →
+        «D».ModeReady site.chart site.obs F₁ σ₁ site.δ m s mode ∧
+        ∀ i, ∀ z ∈ site.obs i, NativePacketBound (site.chart i) z (m+2) site.δ V
+          (if (site.chart i).symm z ∈ tsupport V then price imagFee else 0) := by
+  obtain ⟨ids,fee,nn,buy⟩ := exists_priced_registered_harmonic_residual_with_section
+    (n:=n) (M:=M) (Vg:=S) (qFrame:=h) floor cap lower upper
+  refine ⟨ids,fee,nn,?_⟩
+  intro site origins mesh o idx Host law body F₁ σ₁ N₁ yc P j std c hc t ε pos sel paid sF nonzero
+    κ _ A₀ B₀ C₀ pa pb pc ka kb kc ia ib ic sa sb sc χ hχ cχ l harmonic hp grade d φ wave regφ
+    Z ℓ Δ cG G₀ R₀ R_B F₀ E₀ ord chart cell source center₀ radius ball₀ Ω field addr ξ β sym label
+    rows carrier G str physical tests pair W gap rank metric geo live fits roomIn held flat positive scale small
+  have atlas (i : L) : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have target : ball₀ ⊆ chart.target := fun _ hz =>
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+      (physicalGrid_closedBall_observed site origins mesh o idx live fits (ball_subset_closedBall hz))
+  have contained : ball₀ ⊆ Ω := subset_inter roomIn target
+  have mask := nativeGridMaskExtension_spec site.atlas site.center site.scale origins mesh o idx site.smallScale
+  have localCell : cell ⊆ ball₀ := physicalGridSourceBody_ball site origins mesh o idx
+  have maskCell : tsupport source ⊆ cell := mask.1
+  have cs : HasCompactSupport source :=
+    (physicalGridSourceBody_spec site.atlas site.center site.scale origins mesh o idx site.smallScale).1.of_isClosed_subset
+      (isClosed_tsupport _) maskCell
+  obtain ⟨A,B,a,b,U,V,profiles,complement,sU,sV,ku,kv,actual⟩ :=
+    buy P j std c hc t pos sel paid (atlas o) sF nonzero ka kb kc ia ib ic sa sb sc
+      source mask.2.1 cs (maskCell.trans (localCell.trans contained)) χ hχ cχ (held.trans contained)
+      (fun z hz => flat z (maskCell hz)) l harmonic hp grade d d.2 φ wave regφ rank metric geo
+  refine ⟨A,B,a,b,U,V,profiles,complement,sU,sV,ku,kv,?_⟩
+  intro mode combine forcing cov hom src principal
+  have cut := registered_solved_slot_cutoff chart center₀ radius χ cχ held (held.trans target) mode ku kv
+  refine ⟨cut,?_⟩
+  intro m center I _ basis fixedFee C shift G₁ R H x O proj p₀ back read cost drift total v
+    affine fixed projection variation phaseJet load stress
+  have domain : ball₀ ⊆ N₁.domain := fun _ hz => P.inDomain (roomIn hz)
+  obtain ⟨nonneg,err,regular,defect,testsPaid,_⟩ := P.registered_slot_error std j c hc t d
+    A B a b χ hχ l φ center (J:=m) (Ω:=ball₀) isOpen_ball domain basis fixedFee C shift G₁ R H
+    U V carrier forcing hom affine fixed projection variation phaseJet load stress
+    (fun y u w hy => actual y u w center (contained hy) positive scale (affine y hy))
+  refine ⟨nonneg,err,regular,defect,testsPaid,?_⟩
+  intro realFee imagFee N «D» s room T price realJet imagJet wavelength obsCarrier obsPrincipal sign fees
+  have active (i : L) (y : X) : «D».carrier i s y ≠ 0 := by
+    rw [obsCarrier,observedIntegerCarrier]
+    split
+    · have unit (z : X) : ‖carrier z‖ = 1 := materialIntegerPhase_unit label φ wave z
+      exact norm_pos_iff.mp (by rw [unit]; exact one_pos)
+    exact one_ne_zero
+  refine registered_slot_mode_ready site origins mesh o idx m d v small «D» s mode sV F₁ sF σ₁ nonzero
+    wavelength active realFee imagFee (fun _ => total) (fun _ _ => nonneg) principal err
+    live fits cut realJet imagJet regular defect testsPaid ?_ sign fees ?_
+  · intro i y hy outside u w
+    rw [obsPrincipal]
+    by_cases hit : y ∈ integerModeSolveOverlap chart (site.chart i) ball₀
+    · let z := chart ((site.chart i).symm y)
+      have gone : z ∉ tsupport source := by
+        intro hz
+        apply outside
+        left
+        rw [← physicalGridSourceBody_inverse_image site origins mesh o idx]
+        exact ⟨z,maskCell hz,chart.left_inv hit.1.2⟩
+      have zero : source z = 0 := image_eq_zero_of_notMem_tsupport gone
+      have vanish : ∀ p q, src p q z = 0 := by
+        intro p q
+        simp [src,forcing,combine,rows,quarticFoldedSourceRows,zero]
+      simp only [observedIntegerPrincipal,if_pos hit]
+      exact vanish _ _
+    simp only [observedIntegerPrincipal,if_neg hit]
+  · intro i z hz member u w
+    have sourceRoom : room ⊆ chart.symm '' ball₀ := by
+      apply Set.union_subset
+      · rw [← physicalGridSourceBody_inverse_image site origins mesh o idx]
+        exact image_mono localCell
+      exact (Set.union_subset ku kv).trans (image_mono held)
+    obtain ⟨y,hy,eq⟩ := sourceRoom member
+    have hit : z ∈ integerModeSolveOverlap chart (site.chart i) ball₀ := by
+      refine ⟨⟨nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff i) _ _ hz,?_⟩,?_⟩
+      · rw [← eq]
+        exact chart.map_target (target hy)
+      · rw [← eq,chart.right_inv (target hy)]
+        exact hy
+    filter_upwards [observedIntegerSymbols_germ chart (site.chart i) (atlas o) (atlas i)
+      isOpen_ball carrier src z u w hit] with y hy
+    let f := (chart : M → X) ∘ ((site.chart i).symm : X → M)
+    change («D».carrier i s y * «D».principal i s u w y).re =
+      (carrier (f y) * src (fderiv ℝ f y u) (fderiv ℝ f y w) (f y)).re
+    rw [obsCarrier,obsPrincipal,hy.1,hy.2] <;> rfl
+
+#print axioms exists_registered_physical_slot_solve
+end RegisteredPhysicalSlotSolve
+
 section RegisteredForwardGrid
 
 variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
