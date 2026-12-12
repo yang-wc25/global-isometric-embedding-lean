@@ -94,6 +94,15 @@ private theorem frameDirectionReader_apply (F : K →ₗ[ℝ] ScalarForm) (u v :
   let e := cubicKernelCoordinatesEquiv (K →ₗ[ℝ] ScalarForm)
   exact congrArg (fun T : K →ₗ[ℝ] ScalarForm => directionOfFrame T u v) (e.symm_apply_apply F)
 
+private theorem sameFrameOperator (A B : X →L[ℝ] (X →L[ℝ] Out))
+    {F G : K →ₗ[ℝ] ScalarForm} (h : F = G)
+    (ha : ∀ u v, A u v = cubicKernelCoordinatesEquiv (Module.Dual ℝ K) ((F.flip u).flip v))
+    (hb : ∀ u v, B u v = cubicKernelCoordinatesEquiv (Module.Dual ℝ K) ((G.flip u).flip v)) :
+    A = B := by
+  subst G
+  exact ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun v =>
+    (ha u v).trans (hb u v).symm
+
 private theorem frameReaderPost {Z A B : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] (L : A →L[ℝ] B)
@@ -132,6 +141,26 @@ private theorem smoothComposedCoordinates {Z A B E : Type*}
   exact coord_map_apply embed (fun w => rep w (finBasis ℝ A i)) x emb
     (coord_map_apply rep (fun _ => finBasis ℝ A i) x rp contDiffAt_const)
 
+private theorem readComposedCoordinates {Z A B E Y : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B]
+    [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L : CubicKernelCoordinates (A →ₗ[ℝ] E) →L[ℝ] Y)
+    (embed : Z → B →ₗ[ℝ] E) (f : Z → CubicKernelCoordinates (A →ₗ[ℝ] B)) (x : Z)
+    (emb : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (embed w)) x)
+    (hf : ContDiffAt ℝ ∞ f x) {U : Set Z} :
+    ContDiffWithinAt ℝ ∞ (fun w => L (cubicKernelCoordinatesEquiv _
+      ((embed w).comp ((cubicKernelCoordinatesEquiv (A →ₗ[ℝ] B)).symm (f w))))) U x := by
+  let J := cubicKernelCoordinatesEquiv (A →ₗ[ℝ] B)
+  let rep := fun w => J.symm (f w)
+  have h : (fun w => J (rep w)) = f := funext fun w => J.apply_symm_apply (f w)
+  have rp : ContDiffAt ℝ ∞ (fun w => J (rep w)) x :=
+    Eq.mpr (congrArg (fun g => ContDiffAt ℝ ∞ g x) h) hf
+  have st := smoothComposedCoordinates embed rep x emb rp
+  exact (frameReaderPost L (fun w => cubicKernelCoordinatesEquiv _ ((embed w).comp (rep w))) x st).contDiffWithinAt
+
 private theorem zeroInDualCoordinates {A B E : Type*}
     [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
     [AddCommGroup E] [Module ℝ E] (enc : Module.Dual ℝ A ≃ₗ[ℝ] E)
@@ -163,6 +192,21 @@ private theorem kernelInDualCoordinates {X A B E : Type*}
     (evaluates : ∀ v a,enc.symm (F v) a=g v (p a)) : F.ker=g.ker := by
   apply Submodule.ext
   exact fun v => zeroInDualCoordinates enc p onto (F v) (g v) (evaluates v)
+
+private theorem columnKernel {X A B E : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+    (enc : Module.Dual ℝ A ≃ₗ[ℝ] E) (p : A → B) (onto : Surjective p)
+    (F : X →L[ℝ] E) (u : X) (T : A →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+    (H : B →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+    (read : ∀ v, F v = enc ((T.flip u).flip v))
+    (col : ∀ a, H (p a) = T a) :
+    F.ker = (H.flip u).flip.ker ∧ ∀ v a, enc.symm (F v) a = H (p a) u v := by
+  have ev (v : X) (a : A) : enc.symm (F v) a = H (p a) u v := by
+    have h := (congrArg enc.symm (read v)).trans (enc.symm_apply_apply _)
+    exact (DFunLike.congr_fun h a).trans
+      (congrArg (fun L : LinearMap.BilinForm ℝ X => L u v) (col a).symm)
+  exact ⟨kernelInDualCoordinates enc p onto F (H.flip u).flip ev, ev⟩
 
 private theorem continueInActualKernels {X E J Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -361,18 +405,9 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
     have emb : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (embed w)) x :=
       (P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite (P.augmentedMark x)
         (P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) hx.1)).comp x arg
-    have rp : ContDiffAt ℝ ∞ (fun w => J (rep w)) x := by
-      have eq : (fun w => J (rep w)) = fun w => (χ w).2.1 :=
-        funext fun w => J.apply_symm_apply _
-      rw [eq]
-      exact hc.snd.fst
-    have st : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (T w)) x :=
-      smoothComposedCoordinates (A := ↥C₀.ker) (B := ↥W₀) (E := LinearMap.BilinForm ℝ Cov)
-        embed rep x emb rp
-    exact (frameReaderPost (A := CubicKernelCoordinates (C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov))
-      (B := Cov →L[ℝ] (Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker)))
-      (frameDirectionReader (X := Cov) (K := C₀.ker))
-      (fun w => cubicKernelCoordinatesEquiv _ (T w)) x st).contDiffWithinAt
+    exact readComposedCoordinates (Z := P.schurAugmentedSource d₀) (A := ↥C₀.ker) (B := ↥W₀) (E := LinearMap.BilinForm ℝ Cov)
+      (Y := Cov →L[ℝ] (Cov →L[ℝ] Y)) (frameDirectionReader (X := Cov) (K := C₀.ker))
+      embed (fun w => (χ w).2.1) x emb hc.snd.fst
   have baseRep : rep x₀ = C₀.ker.subtype := by
     have h : (χ x₀).2.1 = J C₀.ker.subtype :=
       congrArg Prod.fst (congrArg Prod.snd (P.augmentedSchurReadout_center b x₀ h₀ imm))
@@ -380,28 +415,17 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
   have baseT : T x₀ = W₀.subtype.comp C₀.ker.subtype :=
     congrArg₂ (fun (L : W₀ →ₗ[ℝ] LinearMap.BilinForm ℝ Cov) (R : C₀.ker →ₗ[ℝ] W₀) => L.comp R)
       (P.movingSchurEmbedding_center b s₀ hs) baseRep
-  have center : A x₀ = originalDirectionOperator W₀ C₀ := by
-    apply ContinuousLinearMap.ext
-    intro u
-    apply ContinuousLinearMap.ext
-    intro v
-    have h : enc (((T x₀).flip u).flip v) = enc (pencilAt W₀ C₀ u v) :=
-      congrArg (fun L : C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov => enc ((L.flip u).flip v)) baseT
-    exact (read x₀ u v).trans (h.trans (originalDirectionOperator_apply W₀ C₀ u v).symm)
+  have center : A x₀ = originalDirectionOperator W₀ C₀ :=
+    sameFrameOperator (X := Cov) (K := ↥C₀.ker) (A x₀) (originalDirectionOperator W₀ C₀)
+      baseT (read x₀) (originalDirectionOperator_apply W₀ C₀)
   refine ⟨A,smooth,center,?_⟩
   intro x hx s C' e e₀' u
   have col : (Forms b P s).subtype.comp ((P.augmentedGaugeFrame b x hx).comp e₀.symm.toLinearMap)=T x :=
     P.augmentedSchurReadout_column b x₀ h₀ imm x hx
-  have evaluates (Q : C₀.ker) (v : Cov) :
-      enc.symm (A x u v) Q=pencilAt (Forms b P s) C' u v (e (e₀.symm Q)) := by
-    have h : enc.symm (A x u v) = ((T x).flip u).flip v :=
-      (congrArg enc.symm (read x u v)).trans (enc.symm_apply_apply _)
-    exact (DFunLike.congr_fun h Q).trans
-      (congrArg (fun L : C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov => L Q u v) col.symm)
-  refine ⟨?_,fun v Q => evaluates Q v⟩
-  exact kernelInDualCoordinates (X := Cov) (A := ↥C₀.ker) (B := ↥C'.ker) (E := Y) enc (fun Q => e (e₀.symm Q))
-    (e.surjective.comp e₀.symm.surjective) (A x u)
-    (pencilAt (Forms b P s) C' u) (fun v Q => evaluates Q v)
+  exact columnKernel (X := Cov) (A := ↥C₀.ker) (B := ↥C'.ker) (E := Y)
+    enc (fun Q => e (e₀.symm Q)) (e.surjective.comp e₀.symm.surjective)
+    (A x u) u (T x) (kernelForm (Forms b P s) C') (read x u)
+    (fun Q => DFunLike.congr_fun col Q)
 
 private def MaterialKernelPatch.fixedRotationMark (q : Parameter) (v : ChartSpace) : P.schurAugmentedSource 0 :=
   ((q,ContinuousLinearMap.id ℝ _),(v,0))
