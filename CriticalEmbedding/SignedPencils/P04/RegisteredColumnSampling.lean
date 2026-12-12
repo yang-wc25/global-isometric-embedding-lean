@@ -112,7 +112,7 @@ theorem registeredJetPrimitiveColumns_reconstruction
     simp [Finset.sum_apply,Pi.single_apply]
   change R (src.symm t) = jet v (src.symm t)
   rw [← expand]
-  simp only [map_sum,map_smul,single]
+  simp only [_root_.map_sum,map_smul,single]
 
 /-- Shared column tolerance, also valid for the zero reconstruction map. -/
 theorem registered_column_half_tolerance (L ρ : ℝ) (hL : 0 ≤ L) (hρ : 0 < ρ) :
