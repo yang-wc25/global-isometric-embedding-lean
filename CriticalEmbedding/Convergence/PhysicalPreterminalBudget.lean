@@ -1,6 +1,7 @@
 import CriticalEmbedding.Convergence.PhysicalBackwardTerminalEntry
 import CriticalEmbedding.Installation.FiniteStageMetricBudget
 import CriticalEmbedding.Installation.PulseStageMetricBudget
+import CriticalEmbedding.Endpoint.FiniteStageBudgetAssembly
 
 /-!
 # The preterminal history in the installed metric budget
@@ -21,6 +22,9 @@ open Filter Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped ContDiff Topology BigOperators InnerProductSpace
 
 namespace CriticalEmbedding.Convergence
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
 open Smoothing Installation Installation.NativeAccelerationJets
 open Installation.DonorGramJets (nativeScale)
 open Installation.FiniteStageMetricBudget
@@ -46,82 +50,19 @@ def preterminalAllowance (η cutoff : ℝ) : ℝ := min (η/2) cutoff
 def preterminalInitialCutoff (m : ℕ) (K η cutoff : ℝ) : ℝ :=
   preterminalAllowance η cutoff / (((m:ℝ)+1)*(max 1 K)^m*(1+2*(m:ℝ)))
 
-private theorem last_error_at_ratios {t : Fin m → ℝ} {τ K δ A : ℝ}
-    (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hτ : 0 ≤ τ) (hτ₁ : τ ≤ 1) (hA : A ≤ 1)
-    (ht : ∀ i, 0 < t i ∧ t i ≤ 1 ∧ t i ≤ δ*(tailRatio τ t i)^2)
-    (slope e : ℕ → ℝ) (same : ∀ i : Fin m, slope i.val = A*prefixRatio t i)
-    (initial : e 0 ≤ δ*(totalRatio τ t)^2)
-    (recur : ∀ i : Fin m, e (i.val+1) ≤ K*(e i.val+t i+slope i.val)) :
-    e m ≤ (max 1 K)^m*(1+2*(m:ℝ))*δ := by
-  classical
-  let G : ℝ := max 1 K
-  have hG : 1 ≤ G := le_max_left _ _
-  have hKG : K ≤ G := le_max_right _ _
-  have hG₀ : 0 ≤ G := zero_le_one.trans hG
-  have product (B : Finset (Fin m)) : 0 ≤ ∏ i ∈ B, t i :=
-    Finset.prod_nonneg (fun i _ ↦ (ht i).1.le)
-  have unit (B : Finset (Fin m)) : ∏ i ∈ B, t i ≤ 1 :=
-    Finset.prod_le_one₀ (fun i _ ↦ (ht i).1.le) (fun i _ ↦ (ht i).2.1)
-  have total₀ : 0 ≤ totalRatio τ t := mul_nonneg hτ (product _)
-  have total₁ : totalRatio τ t ≤ 1 := (mul_le_of_le_one_right hτ (unit _)).trans hτ₁
-  have start : e 0 ≤ δ := initial.trans (mul_le_of_le_one_right hδ (pow_le_one₀ total₀ total₁))
-  have small (i : Fin m) : t i ≤ δ := by
-    have lo : 0 ≤ tailRatio τ t i := mul_nonneg hτ (product _)
-    have hi : tailRatio τ t i ≤ 1 := (mul_le_of_le_one_right hτ (unit _)).trans hτ₁
-    exact (ht i).2.2.trans (mul_le_of_le_one_right hδ (pow_le_one₀ lo hi))
-  have slopeSmall (i : Fin m) : slope i.val ≤ δ := by
-    have sub : {i} ⊆ Finset.univ.filter (fun j : Fin m ↦ j ≤ i) := by simp
-    have ant := Finset.prod_anti_set_of_le_one₀ (fun j ↦ (ht j).1.le) (fun j ↦ (ht j).2.1) sub
-    have fact : prefixRatio t i ≤ t i := by simpa [prefixRatio] using ant
-    rw [same i]
-    exact (mul_le_of_le_one_left (product _) hA).trans (fact.trans (small i))
-  have bound (k : ℕ) : k ≤ m → e k ≤ G^k*(1+2*(k:ℝ))*δ := by
-    induction k with
-    | zero => intro _; simpa using start
-    | succ k ih =>
-      intro hk
-      let i : Fin m := ⟨k,by omega⟩
-      have prev := ih (by omega)
-      have pv : 0 ≤ G^k*(1+2*(k:ℝ))*δ := by positivity
-      have boost : 2*δ ≤ G^k*(2*δ) :=
-        le_mul_of_one_le_left (by positivity) (one_le_pow₀ hG)
-      calc
-        e (k+1) ≤ K*(e k+t i+slope k) := recur i
-        _ ≤ K*(G^k*(1+2*(k:ℝ))*δ+2*δ) :=
-          mul_le_mul_of_nonneg_left (by linarith only [prev,small i,slopeSmall i]) hK
-        _ ≤ G*(G^k*(1+2*(k:ℝ))*δ+2*δ) :=
-          mul_le_mul_of_nonneg_right hKG (by positivity)
-        _ ≤ G*(G^k*(1+2*(k:ℝ))*δ+G^k*(2*δ)) :=
-          mul_le_mul_of_nonneg_left (add_le_add le_rfl boost) hG₀
-        _ = _ := by push_cast; rw [pow_succ]; ring
-  exact bound m le_rfl
-
-private theorem final_error_paid {η cutoff K : ℝ} (hη : 0 < η) (hc : 0 < cutoff)
-    (m : ℕ) :
-    (max 1 K)^m*(1+2*(m:ℝ))*preterminalInitialCutoff m K η cutoff ≤ cutoff := by
-  let q := (max 1 K)^m*(1+2*(m:ℝ))
-  have hg : 0 < max 1 K := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  have hq : 0 < q := by dsimp [q]; positivity
-  have fee : 0 ≤ preterminalAllowance η cutoff := (lt_min (by positivity) hc).le
-  have same : q*preterminalInitialCutoff m K η cutoff = preterminalAllowance η cutoff / ((m:ℝ)+1) := by
-    unfold preterminalInitialCutoff
-    rw [show ((m:ℝ)+1)*(max 1 K)^m*(1+2*(m:ℝ)) = ((m:ℝ)+1)*q by dsimp [q]; ring]
-    field_simp [hq.ne',show (m:ℝ)+1 ≠ 0 by positivity] <;> ring
-  change q*preterminalInitialCutoff m K η cutoff ≤ cutoff
-  rw [same]
-  exact (div_le_self fee (le_add_of_nonneg_left (Nat.cast_nonneg m))).trans (min_le_right _ _)
-
 /-- A TB07 price per preterminal operation with the smaller allowance
 fits the original stage tolerance for the whole history of length m+1. -/
 private theorem share_with_terminal (m : ℕ) {η cutoff : ℝ} (hη : 0 ≤ η) :
     preterminalAllowance η cutoff/((m:ℝ)+1) ≤ η/(((m+1:ℕ):ℝ)+1) := by
+  unfold preterminalAllowance
   apply (div_le_div_of_nonneg_right (min_le_left _ _) (by positivity : 0 ≤ (m:ℝ)+1)).trans
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   push_cast
   nlinarith only [mul_nonneg (Nat.cast_nonneg m : 0 ≤ (m:ℝ)) hη]
 
 section Finite
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "Debit" => Phase1.CovariantTwoTensorField n M
 
 /-- Open neighborhoods, observations, and the pullback of each prior window
@@ -130,8 +71,10 @@ can vary with the material chart and the tested point. -/
 structure PreterminalMetricObservation (m : ℕ) (width : Fin m → Width) (s : Width)
     (c z : X) where
   center : Fin m → X
-  oldOpen oldObserved : Fin m → Set X
-  buffer observed : Set X
+  oldOpen : Fin m → Set X
+  oldObserved : Fin m → Set X
+  buffer : Set X
+  observed : Set X
   openBuffer : IsOpen buffer
   observedIn : observed ⊆ buffer
   sample : z ∈ observed
@@ -147,6 +90,51 @@ def PreterminalMetricSource (J : ℕ) (K : ℝ) (t : Fin m → ℝ) (width : Fin
   JetBudget J nativeScale (obs.oldOpen i) (obs.oldObserved i)
     (nativeInstallationStage F H slope i.val chart (obs.center i) (width i))
     (K*(e i.val+t i+slope i.val))
+
+/-- Intersect the pullbacks of the actual open stage domains at the terminal sample.
+The center, domain and observation set in every source are those of the given
+stage. No independent choice of an observation or of a replacement radius is needed. -/
+theorem exists_preterminal_observation_of_native_windows
+    {J : ℕ} {K : ℝ} {t : Fin m → ℝ} {width : Fin m → Width}
+    {F : ℕ → M → Y} {H : ℕ → Debit} {slope e : ℕ → ℝ}
+    {chart : OpenPartialHomeomorph M X} {c z : X} {s : Width}
+    (stage : ∀ i : Fin m, CriticalEmbedding.Endpoint.NativeStageMetricWindow
+      J F H slope i.val chart c s (width i) z (K*(e i.val+t i+slope i.val))) :
+    ∃ obs : PreterminalMetricObservation m width s c z,
+      obs.center = (fun i ↦ (stage i).origin) ∧
+      obs.oldOpen = (fun i ↦ (stage i).domain) ∧
+      obs.oldObserved = (fun i ↦ (stage i).observed) ∧
+      (∀ i, PreterminalMetricSource J K t width F H slope e chart obs i) := by
+  let point := fun i : Fin m ↦ terminalObservation (stage i).origin (width i) c s
+  let buffer : Set X := ⋂ i : Fin m, (point i) ⁻¹' (stage i).domain
+  have openBuffer : IsOpen buffer := by
+    apply isOpen_iInter_of_finite
+    intro i
+    apply (stage i).openDomain.preimage
+    change Continuous (fun y : X ↦ (width i : ℝ)⁻¹ • (c-(stage i).origin) +
+      ((s : ℝ)/(width i : ℝ)) • y)
+    exact (continuous_const : Continuous (fun _ : X ↦ (width i : ℝ)⁻¹ • (c-(stage i).origin))).add
+      ((continuous_id : Continuous (fun y : X ↦ y)).const_smul
+      ((s : ℝ)/(width i : ℝ)))
+  have pull (i : Fin m) : MapsTo (point i) {z} (stage i).observed := by
+    intro y hy
+    have eq : y = z := Set.mem_singleton_iff.mp hy
+    subst y
+    exact (stage i).sample
+  have inside : {z} ⊆ buffer := fun _ hy ↦
+    Set.mem_iInter.mpr (fun i ↦ (stage i).included (pull i hy))
+  let obs : PreterminalMetricObservation m width s c z :=
+    { center := fun i ↦ (stage i).origin
+      oldOpen := fun i ↦ (stage i).domain
+      oldObserved := fun i ↦ (stage i).observed
+      buffer := buffer
+      observed := {z}
+      openBuffer := openBuffer
+      observedIn := inside
+      sample := Set.mem_singleton z
+      pullOpen := fun i _ hy ↦ Set.mem_iInter.mp hy i
+      pullObserved := pull }
+  exact ⟨obs,rfl,rfl,rfl,fun i ↦ (stage i).metric⟩
 
 /-- Select the preterminal ratios at the earlier shape and metric allowances.
 For every later amplitude and starting radius the same ratios control the
@@ -177,30 +165,36 @@ theorem exists_preterminal_rows_and_old_error (J m : ℕ) (K η cutoff τ : ℝ)
           (preterminalAllowance η cutoff) := by
   intro δ
   have pos : 0 < preterminalAllowance η cutoff := lt_min (by positivity) hc
-  have hmax : 0 < max 1 K := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  have δpos : 0 < δ := by dsimp only [δ,preterminalInitialCutoff]; positivity
-  obtain ⟨t,ht,htot,chooseWidth⟩ := exists_finite_stage_metric_budget (n := n) (M := M)
+  obtain ⟨t,ht,htot,chooseWidth⟩ := exists_finite_stage_metric_budget_with_terminal_error (n := n) (M := M)
     J m K (preterminalAllowance η cutoff) τ hK pos hτ hτ₁
   refine ⟨t,ht,htot,?_⟩
   intro a ha ha₁ r₀
   obtain ⟨width,s,hwidth,hs,hμ,scale,relative,use⟩ := chooseWidth a ha ha₁ r₀
   refine ⟨width,s,hwidth,hs,hμ,scale,relative,?_⟩
   intro F H slope e same he initial recur
-  refine ⟨(last_error_at_ratios hK δpos.le hτ.le hτ₁ ha₁ ht slope e same initial recur).trans
-    (final_error_paid hη hc m),?_⟩
+  obtain ⟨last,metric⟩ := use F H slope e same he initial recur
+  have paid : e m ≤ cutoff := by
+    have small : τ^2 * preterminalAllowance η cutoff ≤ preterminalAllowance η cutoff :=
+      mul_le_of_le_one_left pos.le (pow_le_one₀ hτ.le hτ₁)
+    exact last.trans ((div_le_self (mul_nonneg (sq_nonneg τ) pos.le)
+      (le_add_of_nonneg_left (Nat.cast_nonneg m))).trans (small.trans (min_le_right _ _)))
+  refine ⟨paid,?_⟩
   intro chart c z obs source
-  obtain ⟨rows,sum⟩ := use F H slope e same he initial recur chart obs.center c obs.oldOpen obs.oldObserved
+  obtain ⟨rows,sum⟩ := metric chart obs.center c obs.oldOpen obs.oldObserved
     obs.buffer obs.observed obs.openBuffer obs.observedIn obs.pullOpen obs.pullObserved source
   refine ⟨?_,sum⟩
   intro i k hk
   have priced := (rows i).2.2 k hk z obs.sample
   simp only [nativeScale,one_pow,one_mul] at priced
-  exact priced.trans (mul_le_mul_of_nonneg_left (share_with_terminal m hη.le) (sq_nonneg _))
+  exact priced.trans (mul_le_mul_of_nonneg_left (share_with_terminal (cutoff := cutoff) m hη.le)
+    (sq_nonneg ((a*totalRatio τ t)/slope i.val)))
 
 end Finite
 
 section Pulse
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+universe uPreterminal
+variable {M : Type uPreterminal} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "Debit" => Phase1.CovariantTwoTensorField n M
 
 /-- The held pulse class before the choice of the backward ratios. The
@@ -208,12 +202,16 @@ phase lives on the original open material region. -/
 structure PreterminalPulseMaterial (n : ℕ) where
   modes : ℕ
   phase : E n → ℝ
-  compact domain : Set (E n)
+  compact : Set (E n)
+  domain : Set (E n)
   isCompact : IsCompact compact
   isOpen : IsOpen domain
   included : compact ⊆ domain
   smooth : ContDiffOn ℝ ∞ phase domain
-  upper lower rawPrice errorPrice : ℝ
+  upper : ℝ
+  lower : ℝ
+  rawPrice : ℝ
+  errorPrice : ℝ
   lower_pos : 0 < lower
   raw_nn : 0 ≤ rawPrice
   error_nn : 0 ≤ errorPrice
@@ -222,20 +220,21 @@ structure PreterminalPulseMaterial (n : ℕ) where
 acceleration, the angle mean and both consecutive maps. The polar shape
 error is read from the old map; the new metric increment has no input
 bound here. -/
-structure PreterminalPulseWindow (D : PreterminalPulseMaterial n) (J : ℕ)
+structure PreterminalPulseWindow («D» : PreterminalPulseMaterial n) (J : ℕ)
     (maps : ℕ → M → Y) (H : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ)
     (chart : OpenPartialHomeomorph M X) (center : X) (width : Width) (ratio error : ℝ) (O S : Set X) where
-  old pole : X → Y
-  weight : Fin D.modes → X → ℝ
-  column : Fin D.modes → X → Y
+  old : X → Y
+  pole : X → Y
+  weight : Fin «D».modes → X → ℝ
+  column : Fin «D».modes → X → Y
   amplitude : X → ℝ
   model : X → X →L[ℝ] X →L[ℝ] Y
   previous : Width
   frequency : ℝ
   openBuffer : IsOpen O
   observed : S ⊆ O
-  mapsOpen : MapsTo (fun y : X ↦ center+(width:ℝ) • y) O D.domain
-  mapsCompact : MapsTo (fun y : X ↦ center+(width:ℝ) • y) S D.compact
+  mapsOpen : MapsTo (fun y : X ↦ center+(width:ℝ) • y) O «D».domain
+  mapsCompact : MapsTo (fun y : X ↦ center+(width:ℝ) • y) S «D».compact
   smaller : (width : ℝ) ≤ previous
   unit : (previous : ℝ) ≤ 1
   ratio_eq : (width : ℝ)/(previous : ℝ) = ratio
@@ -243,17 +242,17 @@ structure PreterminalPulseWindow (D : PreterminalPulseMaterial n) (J : ℕ)
   slope_eq : slope i = frequency*(width : ℝ)
   slope_unit : slope i ≤ 1
   error_nn : 0 ≤ error
-  smoothOld : ContDiffOn ℝ ∞ old D.domain
+  smoothOld : ContDiffOn ℝ ∞ old «D».domain
   smoothRaw : ContDiffOn ℝ ∞ (fun x ↦ ((pole x,(fun l ↦ weight l x),
-    (fun l ↦ weight l x • column l x),amplitude x) : PulseProfileBudget.Raw Y D.modes)) D.domain
-  elliptic : ∀ x ∈ D.domain, fderiv ℝ old x ∈ FirstJetClass.firstJets D.upper D.lower
+    (fun l ↦ weight l x • column l x),amplitude x) : PulseProfileBudget.Raw Y «D».modes)) «D».domain
+  elliptic : ∀ x ∈ «D».domain, fderiv ℝ old x ∈ FirstJetClass.firstJets «D».upper «D».lower
   oldJets : WeightedJetBound (J+1) previous ((fun y : X ↦ center+(width:ℝ) • y) '' S)
-    (fderiv ℝ old) D.rawPrice
+    (fderiv ℝ old) «D».rawPrice
   rawJets : WeightedJetBound (J+1) previous ((fun y : X ↦ center+(width:ℝ) • y) '' S)
     (fun x ↦ ((pole x,(fun l ↦ weight l x),(fun l ↦ weight l x • column l x),amplitude x) :
-      PulseProfileBudget.Raw Y D.modes)) D.rawPrice
-  shape : JetBudget J previous D.domain ((fun y : X ↦ center+(width:ℝ) • y) '' S)
-    (oldError old frequency model) (D.errorPrice*error)
+      PulseProfileBudget.Raw Y «D».modes)) «D».rawPrice
+  shape : JetBudget J previous «D».domain ((fun y : X ↦ center+(width:ℝ) • y) '' S)
+    (oldError old frequency model) («D».errorPrice*error)
   partition : ∀ y ∈ O, ∑ l, weight l (center+(width:ℝ) • y) = 1
   normal : ∀ y ∈ O, let x := center+(width:ℝ) • y
     pole x ∈ PolarGap.firstJetNormal (fderiv ℝ old x) ∧
@@ -270,22 +269,22 @@ structure PreterminalPulseWindow (D : PreterminalPulseMaterial n) (J : ℕ)
   previousMap : EqOn (maps i ∘ (chart.symm : X → M)) old material
   nextMap : EqOn (maps (i+1) ∘ (chart.symm : X → M))
     (PulsePhysicalStage.physicalMap old (2*Real.pi) (pulseAcceleration pole weight column)
-      amplitude D.phase width (slope i)) material
+      amplitude «D».phase width (slope i)) material
   debit_eq : ∀ y ∈ O, ∀ z w : X, let x := center+(width:ℝ) • y
     chartTensorField chart (fun p ↦ (H i p).toLinearMap₁₂) x z w =
-      (slope i)^2 * (PulseStageMetricBudget.debit (pulseAcceleration pole weight column) amplitude D.phase x z w)
+      (slope i)^2 * (PulseStageMetricBudget.debit (pulseAcceleration pole weight column) amplitude «D».phase x z w)
 
 /-- A single constant prices every realization from the held pulse class,
 even though its maps, source center, two widths and old shape vary. -/
-theorem PreterminalPulseMaterial.exists_metric_source (D : PreterminalPulseMaterial n) (J : ℕ) :
+theorem PreterminalPulseMaterial.exists_metric_source («D» : PreterminalPulseMaterial n) (J : ℕ) :
     ∃ K : ℝ, 0 < K ∧ ∀ (m : ℕ) (t : Fin m → ℝ) (width : Fin m → Width)
       (F : ℕ → M → Y) (H : ℕ → Debit) (slope e : ℕ → ℝ) (chart : OpenPartialHomeomorph M X)
       (s : Width) (c z : X) (obs : PreterminalMetricObservation m width s c z) (i : Fin m),
-      PreterminalPulseWindow D J F H slope i.val chart (obs.center i) (width i)
+      PreterminalPulseWindow «D» J F H slope i.val chart (obs.center i) (width i)
         (t i) (e i.val) (obs.oldOpen i) (obs.oldObserved i) →
       PreterminalMetricSource J K t width F H slope e chart obs i := by
-  obtain ⟨K,hK,price⟩ := exists_actual_pulse_stage_metric_budget J D.modes D.phase D.compact D.domain
-    D.isCompact D.isOpen D.included D.smooth D.upper D.lower D.rawPrice D.errorPrice D.lower_pos D.raw_nn D.error_nn
+  obtain ⟨K,hK,price⟩ := exists_actual_pulse_stage_metric_budget.{uPreterminal} J «D».modes «D».phase «D».compact «D».domain
+    «D».isCompact «D».isOpen «D».included «D».smooth «D».upper «D».lower «D».rawPrice «D».errorPrice «D».lower_pos «D».raw_nn «D».error_nn
   refine ⟨K,hK,?_⟩
   intro m t width F H slope e chart s c z obs i w
   have pulse := price w.old w.pole w.weight w.column w.amplitude w.model (obs.center i) (width i)
@@ -294,25 +293,25 @@ theorem PreterminalPulseMaterial.exists_metric_source (D : PreterminalPulseMater
     w.error_nn w.smoothOld w.smoothRaw w.elliptic w.oldJets w.rawJets w.shape w.partition w.normal w.annihilates
     M F H slope i.val chart w.maximal rfl w.smoothIn w.smoothOut w.material w.openMaterial w.inChart
     w.intoMaterial w.previousMap w.nextMap w.debit_eq
-  simpa only [PreterminalMetricSource,nativeInstallationStage,w.ratio_eq] using pulse.1
+  simpa only [PreterminalMetricSource,nativeInstallationStage,w.ratio_eq] using! pulse.1
 
 /-- One common H6 coefficient for arbitrary selections from a finite pulse
 family and the other stage operations with their prescribed old-width
 geometric prices. No terminal map has been selected when the common
 coefficient is constructed. -/
-theorem exists_mixed_preterminal_price {L : Type*} [Fintype L] (D : L → PreterminalPulseMaterial n)
+theorem exists_mixed_preterminal_price {L : Type*} [Fintype L] («D» : L → PreterminalPulseMaterial n)
     (J : ℕ) (other : ℝ) (other_nn : 0 ≤ other) :
     ∃ K : ℝ, 0 ≤ K ∧ other ≤ K ∧
       ∀ (m : ℕ) (t : Fin m → ℝ) (width : Fin m → Width) (F : ℕ → M → Y) (H : ℕ → Debit)
         (slope e : ℕ → ℝ) (chart : OpenPartialHomeomorph M X) (s : Width)
         (c z : X) (obs : PreterminalMetricObservation m width s c z) (i : Fin m),
         0 ≤ e i.val+t i+slope i.val →
-        ((∃ l, Nonempty (PreterminalPulseWindow (D l) J F H slope i.val chart (obs.center i) (width i)
+        ((∃ l, Nonempty (PreterminalPulseWindow («D» l) J F H slope i.val chart (obs.center i) (width i)
           (t i) (e i.val) (obs.oldOpen i) (obs.oldObserved i))) ∨
           PreterminalMetricSource J other t width F H slope e chart obs i) →
         PreterminalMetricSource J K t width F H slope e chart obs i := by
   classical
-  choose pulse pos use using fun l ↦ (D l).exists_metric_source (M := M) J
+  choose pulse pos use using fun l ↦ («D» l).exists_metric_source (M := M) J
   let K := other + ∑ l, pulse l
   have nn : 0 ≤ ∑ l, pulse l := Finset.sum_nonneg (fun l _ ↦ (pos l).le)
   have spare : other ≤ K := le_add_of_nonneg_right nn
@@ -329,16 +328,20 @@ end Pulse
 
 section Last
 open TerminalMetricBudget TerminalMetricBudget.InstalledPacket
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 variable {Ord Res Ax Mode Site Reg Donor Copy L : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype L]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {W : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup (W x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ (W x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace (W x)]
 local notation "Debit" => Phase1.CovariantTwoTensorField n M
 
 /-- The old error on the final packet is the recursion value on its
 actual incoming shape. The last ratio is the elected terminal ratio.
 There are no size hypotheses on either recorded field. -/
-def LastInstallationPacket (T : L → TerminalFourierData Reg Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+def LastInstallationPacket (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l))
     (hist : L → HistoryPrices) (J m : ℕ) (C a error τ : ℝ)
     (F : ℕ → M → Y) (H : ℕ → Debit) (slope : ℕ → ℝ) (chart : OpenPartialHomeomorph M X)
     (c : X) (s : Width) (z : X) : Prop :=
@@ -352,8 +355,8 @@ normal Hessian error on the receiving chart. Its two geometric readings
 pay the old rows of the final packet. Numerical fields from the original
 window can be rebooked without altering the wave or the adjacent maps. -/
 theorem lastInstallationPacket_of_polar_readings
-    (T : L → TerminalFourierData Reg Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l))
     (hist : L → HistoryPrices) (l : L) (J m q shapeOrder : ℕ) (grade : J ≤ shapeOrder+1)
     (C a error τ : ℝ) (he : 0 ≤ error) (F : ℕ → M → Y) (H : ℕ → Debit) (slope : ℕ → ℝ)
     (chart : OpenPartialHomeomorph M X) (c z : X) (s : Width)
@@ -382,8 +385,8 @@ theorem lastInstallationPacket_of_polar_readings
 /-- Because the actual last slope is the reference slope, the leading
 terminal share is independent of all the ratios chosen later. The entire
 history is measured with m+1 operations in its accounting denominator. -/
-theorem exists_last_installation_response (T : L → TerminalFourierData Reg Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+theorem exists_last_installation_response (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l))
     (J m : ℕ) {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ hist : L → HistoryPrices, ∃ cutoff : ℝ, 0 < cutoff ∧ cutoff ≤ 1 ∧
       ∀ (a error τ μ : ℝ), error ≤ cutoff → τ ≤ cutoff → 0 < μ → μ ≤ cutoff →
@@ -406,7 +409,7 @@ theorem exists_last_installation_response (T : L → TerminalFourierData Reg Res
   obtain ⟨l,w,⟨geo⟩,oldEq,ratioEq,read,size,sample⟩ := packet
   have μEq : w.μ = μ := read.strength.symm.trans same
   have rest := pay l w.eOld w.t w.μ (oldEq.trans_le he) (ratioEq.trans_le ht) (μEq.trans_le cap)
-  have bound : leading l/C^2+response l*(w.eOld+w.t+w.μ) ≤ share l := by linarith only [held l,rest]
+  have bound : leading l/C ^ 2+response l*(w.eOld+w.t+w.μ) ≤ share l := by linarith only [held l,rest]
   obtain ⟨jet,reading⟩ := estimate l w a geo
   have row := read.jet reading geo.valid.openDomain geo.valid.observed (JetBudget.le jet bound) c s z sample k hk
   have rel : (s:ℝ)/(w.scale:ℝ) ≤ 1 := (div_le_iff₀ w.scale.property).mpr (by simpa using size)
@@ -419,8 +422,8 @@ then the old H6 ratios, then the amplitude and the actual widths. The
 last packet consumes the same scalar recursion and the same physical
 maps as the earlier stage tensors. This admits an empty preterminal
 history. The resulting metric rows feed PhysicalSpraySource.install_at_scale. -/
-theorem exists_complete_installation_metric_rows (T : L → TerminalFourierData Reg Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+theorem exists_complete_installation_metric_rows (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l))
     (J m : ℕ) {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ hist : L → HistoryPrices, ∃ cutoff : ℝ, 0 < cutoff ∧ cutoff ≤ 1 ∧
       ∀ K : ℝ, 0 ≤ K → ∀ τ : ℝ, 0 < τ → τ ≤ cutoff →
@@ -466,6 +469,7 @@ theorem exists_complete_installation_metric_rows (T : L → TerminalFourierData 
 
 end Last
 
+#print axioms exists_preterminal_observation_of_native_windows
 #print axioms exists_preterminal_rows_and_old_error
 #print axioms PreterminalPulseMaterial.exists_metric_source
 #print axioms exists_mixed_preterminal_price
