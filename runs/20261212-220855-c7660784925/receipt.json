@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49032016657",
+  "timestamp_utc": "2026-12-12T22:12:02Z",
+  "commit_sha": "3c2d235a102f7acd81978849cdbc39755c0fcd27",
+  "worker_session": "gh-actions-49032016657",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeSignedCubicGroups"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.ae_original_signed_groups_from_high_node",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_material_groups_on_plane",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.signedCubicGroups",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.signed_material_group_fees",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.signed_projective_sheet_immersed"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeSignedCubicGroups.lean": {
+      "bytes": 18080,
+      "git_blob_sha": "0dd52120eb137c5f71e364acd7462361767fa641"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 187.31,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeSignedCubicGroups",
+      "exit_code": 0,
+      "duration_sec": 182.73,
+      "output_bytes": 2066023
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.87,
+      "output_bytes": 12213
+    }
+  ]
+}
