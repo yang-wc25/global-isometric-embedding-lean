@@ -68,15 +68,26 @@ private theorem direction_read_in_range (u : X) (p : Module.Dual ℝ C.ker) :
   exact ⟨fun hp l => (Submodule.mem_dualAnnihilator p).mp hp _ l.property,
     fun hp => (Submodule.mem_dualAnnihilator p).mpr (fun l hl => hp ⟨l,hl⟩)⟩
 
+private theorem perpProjectionZero {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (S : Submodule ℝ V) (z : V) :
+    Sᗮ.orthogonalProjectionOnto z = 0 ↔ z ∈ S := by
+  rw [Submodule.orthogonalProjectionOnto_eq_zero_iff]
+  simp
+
+private theorem clmDimension (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [FiniteDimensional ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B] :
+    finrank ℝ (A →L[ℝ] B) = finrank ℝ A * finrank ℝ B := by
+  let e : (A →ₗ[ℝ] B) ≃ₗ[ℝ] (A →L[ℝ] B) := LinearMap.toContinuousLinearMap
+  rw [e.symm.finrank_eq, Module.finrank_linearMap]
+
+set_option maxHeartbeats 1000000 in
 /-- On any fixed variation plane the vanishing of the projected
 operator block is exactly the vanishing of the two original kernel
 evaluations on all pairs of vectors. -/
 theorem original_schur_normal_zero_iff (P : Submodule ℝ X) (u : X) (v : P) :
     (rankQNormalBlock (op u)) (op (v : X))=0 ↔ intrinsicTerminalSchur W P C u v=0 := by
   have hk := originalDirectionOperator_ker W C u
-  have normal (z : Y) : (op u).rangeᗮ.orthogonalProjectionOnto z=0 ↔ z∈(op u).range := by
-    rw [Submodule.orthogonalProjectionOnto_eq_zero_iff]
-    simp
+  have normal := perpProjectionZero (op u).range
   constructor
   · intro hz
     ext l b
@@ -125,6 +136,7 @@ private theorem operatorDualDimension (A B : Type*) [AddCommGroup A] [Module ℝ
 private theorem operator_space_finrank : finrank ℝ Y=finrank ℝ C.ker :=
   (coord).symm.finrank_eq.trans Subspace.dual_finrank_eq
 
+set_option maxHeartbeats 1000000 in
 /-- Surjectivity on the true registered plane is equivalent to
 surjectivity of the actual Schur block on that very same plane. -/
 theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X) (P : Submodule ℝ X) (u : X) :
@@ -141,35 +153,36 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
     have hB : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ X :=
       B.toLinearMap.finrank_range_add_finrank_ker
     have left := leftAt_finrank_eq_rightAt_of_square W C square u
+    have hk := congrArg (fun S : Submodule ℝ X => finrank ℝ S) kernel
     have codim : finrank ℝ B.rangeᗮ=finrank ℝ (leftAt W C u) := by
       have hy := operator_space_finrank W C
-      have hk := congrArg (fun S : Submodule ℝ X => finrank ℝ S) kernel
       omega
-    let e : (B.ker →ₗ[ℝ] B.rangeᗮ) ≃ₗ[ℝ] (B.ker →L[ℝ] B.rangeᗮ) := LinearMap.toContinuousLinearMap
-    calc
-      _ = finrank ℝ (B.ker →ₗ[ℝ] B.rangeᗮ) := e.symm.finrank_eq
-      _ = finrank ℝ (rightAt W C u)*finrank ℝ (leftAt W C u) := by
-        rw [Module.finrank_linearMap,kernel,codim]
-      _ = finrank ℝ (leftAt W C u →ₗ[ℝ] Module.Dual ℝ (rightAt W C u)) := by
-        letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
-        exact operatorDualDimension (leftAt W C u) (rightAt W C u)
+    refine (clmDimension B.ker B.rangeᗮ).trans ((congrArg₂ Nat.mul hk codim).trans ?_)
+    letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
+    exact operatorDualDimension (leftAt W C u) (rightAt W C u)
 
+private theorem radial_onto_aux {F Z : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (A : X →L[ℝ] F) (N : F →L[ℝ] Z) (P : Submodule ℝ X) (u : X)
+    (piv : CubicWitnessPivot X ℝ) (hu : piv.read u = 1) (radial : N (A u) = 0)
+    (onP : Surjective (N.comp (A.comp P.subtypeL))) :
+    Surjective (N.comp (A.comp piv.read.ker.subtypeL)) := by
+  intro y
+  obtain ⟨v,hv⟩ := onP y
+  refine ⟨⟨(v:X) - piv.read (v:X) • u, ?_⟩, ?_⟩
+  · change piv.read ((v:X) - piv.read (v:X) • u) = 0
+    simp [hu]
+  · change N (A ((v:X) - piv.read (v:X) • u)) = y
+    rw [map_sub, map_smul, map_sub, map_smul, radial, smul_zero, sub_zero]
+    exact hv
+
+set_option maxHeartbeats 1000000 in
 private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
     (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL))) :
     Surjective ((rankQNormalBlock (op u)).comp ((op).comp piv.read.ker.subtypeL)) := by
-  let B := op u
-  let L := (rankQNormalBlock B).comp op
-  have radial : L u=0 := rankQBlockD_self B
-  intro y
-  obtain ⟨v,hv⟩ := onP y
-  let v' : piv.read.ker := ⟨(v:X)-piv.read (v:X) • u,by
-    change piv.read ((v:X)-piv.read (v:X) • u)=0
-    simp [hu]⟩
-  refine ⟨v',?_⟩
-  change L ((v:X)-piv.read (v:X) • u)=y
-  rw [map_sub,map_smul,radial,smul_zero,sub_zero]
-  exact hv
+  exact radial_onto_aux op (rankQNormalBlock (op u)) P u piv hu (rankQBlockD_self (op u)) onP
 
+set_option maxHeartbeats 1400000 in
 /-- The chart retains the inverse readout on the original affine
 hyperplane and all exact-corank points in its material neighborhood.
 The open guard keeps surjectivity on the original registered plane at
@@ -194,9 +207,7 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
   have hs0 : shift 0=u := by simp only [shift,Submodule.coe_zero,add_zero]
   have onP := (original_schur_normal_onto_iff W C square P u).mpr schur
   have hG : (0 : pivot.read.ker)∈G := by
-    change Surjective ((rankQNormalBlock (op (shift 0))).comp E₀)
-    rw [hs0]
-    exact onP
+    exact (congrArg (fun x => Surjective ((rankQNormalBlock (op x)).comp E₀)) hs0).mpr onP
   have opSquare : finrank ℝ X=finrank ℝ Y := square.symm.trans (operator_space_finrank W C).symm
   have hr : finrank ℝ B.ker=r := by
     rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u]
@@ -236,9 +247,11 @@ theorem normalized_sheet_immersion {V T : Type*}
     change (read.comp (fderiv ℝ ψ y)) a=(read.comp (fderiv ℝ ψ y)) b at this
     rwa [chain] at this
   have dh := (hasFDerivAt_const u y).add (H.subtypeL.hasFDerivAt.comp y dψ)
+  change Injective (fderiv ℝ ((fun _ : T => u) + (⇑H.subtypeL ∘ ψ)) y)
   rw [dh.fderiv,zero_add]
   exact H.subtype_injective.comp inj
 
+set_option maxHeartbeats 1000000 in
 /-- The public real sheet data used by the physical cubic determinant.
 Both the original normalization and the original registered Schur plane
 remain fixed on the resulting analytic immersion. -/
@@ -255,8 +268,8 @@ theorem original_intrinsic_regular_sheet (square : finrank ℝ C.ker=finrank ℝ
   obtain ⟨k,dim,ψ,read,U,O,openU,zu,_,_,ψ0,an,bij,inv,onP⟩ :=
     original_regular_normalized_sheet W C square P pivot u hu rank schur
   have hd : d=k := by dsimp only [d]; omega
-  rw [hd]
-  let φ (y : Fin k → ℝ) := u+(ψ y:X)
+  subst k
+  let φ (y : Fin d → ℝ) := u+(ψ y:X)
   refine ⟨φ,U,openU,zu,by simp [φ,ψ0],?_,normalized_sheet_immersion openU _ u ψ read an inv,?_,?_,?_⟩
   · exact fun y hy => analyticAt_const.add ((pivot.read.ker.subtypeL.analyticAt _).comp (an y hy))
   · intro y _
