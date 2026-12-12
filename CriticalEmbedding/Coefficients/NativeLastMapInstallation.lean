@@ -1,3 +1,12 @@
+import CriticalEmbedding.Coefficients.NativeCarriedHarmonicElection
+import CriticalEmbedding.Coefficients.NativeHarmonicIndexTransport
+import CriticalEmbedding.Coefficients.NativeFundedCovectorPrices
+import CriticalEmbedding.Coefficients.NativeFundedPrefixElection
+import CriticalEmbedding.Coefficients.NativeFundedReferenceGrade
+import CriticalEmbedding.Coefficients.NativeComponentReferenceWindow
+import CriticalEmbedding.Coefficients.NativePolarSeedElection
+import CriticalEmbedding.Coefficients.NativeElectedWindowCoordinates
+import CriticalEmbedding.Coefficients.NativeCriticalWindowValidity
 import CriticalEmbedding.Coefficients.NativePhysicalChartRates
 import CriticalEmbedding.Coefficients.NativeElectedTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativePrefixHeightBudget
@@ -350,3 +359,623 @@ theorem funded_last_map_height (t : Fin (bCount+1) → ℝ) (base : Installation
     Reference.Draft.heightMargins (Pheight ∘ physical) d₁ cb db) hd) place.height_margin
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Stress NativeStress
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance chart0_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance chart0_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance chart0_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => (Fin (n/20) → Real.Angle)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance chart0_oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance chart0_oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance chart0_oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+section
+open Installation.PolarGap Installation.FiniteInstallationFamily Installation.NativeAccelerationJets
+variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+
+-- The width recursion needs only the nesting inequalities.
+private theorem bufferedPreviousWidth {m : ℕ}
+    (base₀ : Installation.FiniteInstallationFamily.Scale)
+    (r₀ : Fin m → Installation.FiniteInstallationFamily.Scale)
+    (nest : ∀ i, (r₀ i : ℝ) ≤ previousWidth base₀ r₀ i.val)
+    (j : ℕ) (hj : j ≤ m) : (previousWidth base₀ r₀ j : ℝ) ≤ base₀ := by
+  induction j with
+  | zero => exact le_rfl
+  | succ j ih =>
+    let i : Fin m := ⟨j,hj⟩
+    rw [show j+1=i.val+1 from rfl,previousWidth_succ]
+    exact (nest i).trans (ih (Nat.le_of_lt i.isLt))
+
+-- Transport a slot bill without rewriting under the concrete chart reader.
+private theorem bufferedReadAtMark {X Z : Type*} {a b : X}
+    (slotAt : X → Z) (same : a = b) {P Q : Z → Prop}
+    (slotEquiv : ∀ z, P z ↔ Q z) (bound : P (slotAt a)) : Q (slotAt b) :=
+  (slotEquiv (slotAt b)).mp ((congrArg (fun x => P (slotAt x)) same).mp bound)
+
+private theorem bufferedCutBounds {b₀ pulse₀ term₀ slotMax feeMax covMax : ℝ}
+    (small : b₀ ≤ min slotMax (min feeMax covMax)) (slotOne : slotMax ≤ 1)
+    (pulseBase : pulse₀ ≤ b₀) (termPulse : term₀ ≤ pulse₀) :
+    (b₀ ≤ slotMax ∧ b₀ ≤ feeMax ∧ b₀ ≤ covMax) ∧ pulse₀ ≤ 1 ∧ term₀ ≤ 1 := by
+  have hs : b₀ ≤ slotMax := small.trans (min_le_left _ _)
+  have hv : b₀ ≤ min feeMax covMax := small.trans (min_le_right _ _)
+  have hp : pulse₀ ≤ 1 := pulseBase.trans (hs.trans slotOne)
+  exact ⟨⟨hs,hv.trans (min_le_left _ _),hv.trans (min_le_right _ _)⟩,hp,termPulse.trans hp⟩
+
+private theorem bufferedPrefixTransfer {m k : ℕ} (U : PrefixChartCollars atlas m)
+    (recipe₀ : Recipe M m k) (bank₀ bank₁ : InitialColumns M (criticalDim n) m k)
+    (init₀ init₁ : M → Target) (hb : bank₀ = bank₁) (hg : init₀ = init₁)
+    {J : ℕ} {t : Fin (m+1) → ℝ} {τ target A : ℝ}
+    {base : Installation.FiniteInstallationFamily.Scale}
+    {width : Fin m → Installation.FiniteInstallationFamily.Scale}
+    {p e : Installation.FiniteInstallationFamily.Scale} {upper lower stages price err : ℝ}
+    (hp : NativePrefixPayment U recipe₀ bank₁ init₁ J t τ target A base width p e)
+    (hf : FixedPrefixChartPrices U recipe₀ bank₁ init₁ J t τ target A base width p upper lower stages price err) :
+    NativePrefixPayment U recipe₀ bank₀ init₀ J t τ target A base width p e ∧
+    FixedPrefixChartPrices U recipe₀ bank₀ init₀ J t τ target A base width p upper lower stages price err := by
+  cases hb
+  cases hg
+  exact ⟨hp,hf⟩
+
+end
+
+#print axioms bufferedPreviousWidth
+#print axioms bufferedReadAtMark
+#print axioms bufferedCutBounds
+#print axioms bufferedPrefixTransfer
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+
+set_option quotPrecheck false
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance chart1_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance chart1_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance chart1_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+open Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.DonorGramJets
+open Installation.PulseStageMetricBudget Installation.FiniteStageMetricBudget Correction.Phase1
+open GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2100) installedFormNorm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    SeminormedAddCommGroup (ChartForm X) := inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
+
+section
+open Installation.PolarGap
+
+private theorem installedCapSplit {a b c d y : ℝ} (hb : b ≤ 1)
+    (h : y ∈ Ioo (0 : ℝ) (min (min (min a b) c) d)) :
+    y ∈ Ioo (0 : ℝ) a ∧ y < b ∧ y ∈ Ioo (0 : ℝ) c ∧ y ∈ Ioc (0 : ℝ) 1 := by
+  have first : y < min (min a b) c := h.2.trans_le (min_le_left _ _)
+  have pair : y < min a b := first.trans_le (min_le_left _ _)
+  have yb : y < b := pair.trans_le (min_le_right _ _)
+  exact ⟨⟨h.1,pair.trans_le (min_le_left _ _)⟩,yb,
+    ⟨h.1,first.trans_le (min_le_right _ _)⟩,h.1,yb.le.trans hb⟩
+
+private theorem installedScaleBound {m : ℕ} {A τ : ℝ} {t : Fin (m+1) → ℝ}
+    (hA : 0 < A) (ht : τ ∈ Ioc (0:ℝ) 1) (ratios : ∀ i, t i ∈ Ioc (0:ℝ) 1) :
+    A * totalRatio τ t ≤ A := by
+  unfold totalRatio
+  exact mul_le_of_le_one_right hA.le
+    ((mul_le_of_le_one_right ht.1.le
+      (Finset.prod_le_one₀ (fun i _ => (ratios i).1.le) (fun i _ => (ratios i).2))).trans ht.2)
+
+private theorem installedResponseAmplitude (count : ℕ) (a K cb db : ℝ) (ha : 0<a)
+    (nn : 0≤K) (hc : 0<cb) (hd : 0<db) :
+    ∃ embeddingRadius>0, embeddingRadius≤1 ∧ ∀ A : ℝ, 0<A → A<embeddingRadius →
+      (count:ℝ)*(2*((2/a)*(K*A)))≤cb/2 ∧ (count:ℝ)*(2*(K*A))≤db/4 := by
+  let horizontalCost := (count:ℝ)*(2*((2/a)*K))
+  let V := (count:ℝ)*(2*K)
+  have d : 0≤horizontalCost := by dsimp only [horizontalCost]; positivity
+  have v : 0≤V := by dsimp only [V]; positivity
+  have denD : 0<1+horizontalCost := by linarith
+  have denV : 0<1+V := by linarith
+  let embeddingRadius := min 1 (min ((cb/2)/(1+horizontalCost)) ((db/4)/(1+V)))
+  refine ⟨embeddingRadius,lt_min zero_lt_one (lt_min (div_pos (half_pos hc) denD) (div_pos (by linarith) denV)),
+    min_le_left _ _,?_⟩
+  intro A hp small
+  have inner := small.trans_le (min_le_right _ _)
+  have dpaid := (lt_div_iff₀ denD).mp (inner.trans_le (min_le_left _ _))
+  have vpaid := (lt_div_iff₀ denV).mp (inner.trans_le (min_le_right _ _))
+  dsimp only [horizontalCost] at dpaid
+  dsimp only [V] at vpaid
+  constructor <;> nlinarith only [dpaid,vpaid,hp]
+
+private theorem installedPrefixRates {Charts : Type*} {Rates : Type*}
+    (R : Charts → Rates → ℝ → ℝ → Prop)
+    {r₀ r₁ : Rates} {p₀ p₁ ceiling : ℝ}
+    (ratesEq : r₀ = r₁) (pulseEq : p₀ = p₁)
+    (charts : ∃ old : ℝ, ∀ i, old ≤ ceiling ∧ R i r₀ p₀ old) :
+    ∃ cap : ℝ, cap ≤ ceiling ∧ (∀ i, R i r₀ p₀ cap) ∧ (∀ i, R i r₁ p₁ cap) := by
+  obtain ⟨old,h⟩ := charts
+  have atCap (i : Charts) : R i r₀ p₀ (min old ceiling) := by
+    rw [min_eq_left (h i).1]
+    exact (h i).2
+  refine ⟨min old ceiling,min_le_right _ _,atCap,?_⟩
+  rw [← ratesEq,← pulseEq]
+  exact atCap
+
+private theorem installedTerminalRates {a₀ a₁ r₀ r₁ bound column : ℝ}
+    (ampEq : a₀ = a₁) (ratioEq : r₀ = r₁)
+    (narrow : r₀ ≤ bound) (unit : a₀ ≤ 1) (short : r₀ ≤ 1) (quarter : r₀*column ≤ 1/4) :
+    r₁ ≤ bound ∧ a₁ ≤ 1 ∧ r₁ ≤ 1 ∧ r₁*column ≤ 1/4 := by
+  rw [← ratioEq,← ampEq]
+  exact ⟨narrow,unit,short,quarter⟩
+
+
+-- Purchase the common history before choosing a ratio or amplitude.
+-- The two additional estimates must use that same history.
+private theorem installedPaidPrices {H : Type*} {F : Type*}
+    {Early : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
+    {Windows : ℝ → ℝ → ℝ → ℝ → ℝ → H → F → Prop}
+    {Move Jets : H → ℝ → Prop}
+    {Result : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → H → F → ℝ → Prop}
+    (start : ∃ initialPrice≥(2:ℝ), ∃ upper>(0:ℝ), ∃ lower>(0:ℝ), ∃ stages>(0:ℝ),
+      ∃ column>(0:ℝ), ∃ pre>(0:ℝ), Early initialPrice upper lower stages column pre)
+    (book : ∀ upper lower stages column : ℝ, 0<lower → 0≤stages → 0≤column →
+      ∃ fund>(0:ℝ), ∃ hist fees, Windows upper lower stages column fund hist fees)
+    (motion : ∀ hist, ∃ cost≥(0:ℝ), Move hist cost)
+    (position : ∀ hist, ∃ bill≥(0:ℝ), Jets hist bill)
+    (finish : ∀ initialPrice upper lower stages column pre, 0<lower → 0<stages → 0<column →
+      0<pre → Early initialPrice upper lower stages column pre →
+      ∀ fund hist fees, 0<fund → Windows upper lower stages column fund hist fees →
+      ∀ cost, 0≤cost → Move hist cost → ∀ bill, 0≤bill → Jets hist bill →
+      Result initialPrice upper lower stages column fund hist fees bill) :
+    ∃ initialPrice≥(2:ℝ), ∃ upper : ℝ, ∃ lower>(0:ℝ), ∃ stages>(0:ℝ), ∃ column>(0:ℝ),
+      ∃ fund>(0:ℝ), ∃ hist fees, ∃ bill≥(0:ℝ),
+      Result initialPrice upper lower stages column fund hist fees bill := by
+  obtain ⟨price,hprice,upper,_,lower,low,stages,hs,column,hc,pre,hpre,early⟩ := start
+  obtain ⟨fund,hf,hist,fees,windows⟩ := book upper lower stages column low hs.le hc.le
+  obtain ⟨cost,hcost,move⟩ := motion hist
+  obtain ⟨bill,hbill,jets⟩ := position hist
+  exact ⟨price,hprice,upper,lower,low,stages,hs,column,hc,fund,hf,hist,fees,bill,hbill,
+    finish price upper lower stages column pre low hs hc hpre early fund hist fees hf windows
+      cost hcost move bill hbill jets⟩
+
+-- The initial price can be retained or forgotten after selecting the same
+-- collar, charge and threshold for the incoming request.
+private theorem projectInstalledSeed {X : Type*}
+    {P : X → ℝ → ℝ → ℝ → Prop} {R : X → ℝ → ℝ → Prop}
+    (source : ∃ U : X, ∃ charge>(0:ℝ), ∃ minimum≥(1:ℝ), ∀ held≥minimum,
+      ∃ initialPrice≥(2:ℝ), P U charge held initialPrice)
+    (project : ∀ U charge held price, 2≤price → P U charge held price → R U charge held) :
+    ∃ U : X, ∃ charge>(0:ℝ), ∃ minimum≥(1:ℝ), ∀ held≥minimum, R U charge held := by
+  obtain ⟨U,charge,hcharge,minimum,hmin,buy⟩ := source
+  refine ⟨U,charge,hcharge,minimum,hmin,?_⟩
+  intro held large
+  obtain ⟨price,hprice,choice⟩ := buy held large
+  exact project U charge held price hprice choice
+
+-- Keep the full sequence of prices and both arbitrary caps, changing
+-- only the receipt attached to the graph returned for each amplitude.
+private theorem projectInstalledPrices {I : Type*} {V : Type*} {H : Type*} {F : Type*}
+    {Graph : ℝ → (I → ℝ) → ℝ → ℝ → ℝ → V → Prop}
+    {P R : ∀ (upper lower stages column fund : ℝ) (_ : H) (_ : F) (bill τ : ℝ)
+      (t : I → ℝ) (A fee η : ℝ) (u : V), Graph τ t A fee η u → Prop}
+    (source : ∃ upper : ℝ, ∃ lower>(0:ℝ), ∃ stages>(0:ℝ), ∃ column>(0:ℝ),
+      ∃ fund>(0:ℝ), ∃ hist : H, ∃ fees : F, ∃ bill≥(0:ℝ),
+      ∀ ratioCap>(0:ℝ), ∀ amplitudeCap>(0:ℝ), ∃ τ∈Ioc (0:ℝ) 1, τ≤ratioCap ∧
+      ∃ t : I → ℝ, (∀ i, t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ), maxA≤amplitudeCap ∧ ∃ fee>(0:ℝ), ∀ A∈Ioo (0:ℝ) maxA,
+      ∃ η∈Ioc (0:ℝ) (1/4), ∃ (u : V) (pl : Graph τ t A fee η u),
+        P upper lower stages column fund hist fees bill τ t A fee η u pl)
+    (project : ∀ upper lower stages column fund hist fees bill τ t A fee η u pl,
+      P upper lower stages column fund hist fees bill τ t A fee η u pl →
+      R upper lower stages column fund hist fees bill τ t A fee η u pl) :
+    ∃ upper : ℝ, ∃ lower>(0:ℝ), ∃ stages>(0:ℝ), ∃ column>(0:ℝ),
+      ∃ fund>(0:ℝ), ∃ hist : H, ∃ fees : F, ∃ bill≥(0:ℝ),
+      ∀ ratioCap>(0:ℝ), ∀ amplitudeCap>(0:ℝ), ∃ τ∈Ioc (0:ℝ) 1, τ≤ratioCap ∧
+      ∃ t : I → ℝ, (∀ i, t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ), maxA≤amplitudeCap ∧ ∃ fee>(0:ℝ), ∀ A∈Ioo (0:ℝ) maxA,
+      ∃ η∈Ioc (0:ℝ) (1/4), ∃ (u : V) (pl : Graph τ t A fee η u),
+        R upper lower stages column fund hist fees bill τ t A fee η u pl := by
+  obtain ⟨upper,lower,low,stages,hs,column,hc,fund,hf,hist,fees,bill,hb,pick⟩ := source
+  refine ⟨upper,lower,low,stages,hs,column,hc,fund,hf,hist,fees,bill,hb,?_⟩
+  intro ratioCap hr amplitudeCap ha
+  obtain ⟨τ,hτ,hcap,t,ht,maximum,hmax,within,fee,hfee,move⟩ := pick ratioCap hr amplitudeCap ha
+  refine ⟨τ,hτ,hcap,t,ht,maximum,hmax,within,fee,hfee,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,actual⟩ := move A hA
+  exact ⟨η,hη,u,pl,project upper lower stages column fund hist fees bill τ t A fee η u pl actual⟩
+
+-- The first table only needs the response at unit caps. Its threshold,
+-- graph and widths are those of the full component purchase.
+private theorem selectInstalledTable {X : Type*} {I : Type*} {V : Type*} {H : Type*} {F : Type*}
+    {Graph : ℝ → ℝ → (I → ℝ) → ℝ → ℝ → ℝ → V → Prop}
+    {P : ∀ (_ : X) (charge held upper lower stages column fund : ℝ) (_ : H) (_ : F)
+      (bill τ : ℝ) (t : I → ℝ) (A fee η : ℝ) (u : V), Graph held τ t A fee η u → Prop}
+    {R : ∀ (_ : X) (held τ : ℝ) (t : I → ℝ) (A fee η : ℝ) (u : V),
+      Graph held τ t A fee η u → Prop}
+    (source : ∃ U : X, ∃ charge>(0:ℝ), ∃ minimum≥(1:ℝ), ∀ held≥minimum,
+      ∃ upper : ℝ, ∃ lower>(0:ℝ), ∃ stages>(0:ℝ), ∃ column>(0:ℝ),
+      ∃ fund>(0:ℝ), ∃ hist : H, ∃ fees : F, ∃ bill≥(0:ℝ),
+      ∀ ratioCap>(0:ℝ), ∀ amplitudeCap>(0:ℝ), ∃ τ∈Ioc (0:ℝ) 1, τ≤ratioCap ∧
+      ∃ t : I → ℝ, (∀ i, t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ), maxA≤amplitudeCap ∧ ∃ fee>(0:ℝ), ∀ A∈Ioo (0:ℝ) maxA,
+      ∃ η∈Ioc (0:ℝ) (1/4), ∃ (u : V) (pl : Graph held τ t A fee η u),
+        P U charge held upper lower stages column fund hist fees bill τ t A fee η u pl)
+    (project : ∀ U charge held upper lower stages column fund hist fees bill τ t A fee η u pl,
+      P U charge held upper lower stages column fund hist fees bill τ t A fee η u pl →
+      R U held τ t A fee η u pl) :
+    ∃ U : X, ∃ minimum≥(1:ℝ), ∀ held≥minimum,
+      ∃ τ∈Ioc (0:ℝ) 1, ∃ t : I → ℝ, (∀ i, t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ), ∃ fee>(0:ℝ), ∀ A∈Ioo (0:ℝ) maxA, ∃ η∈Ioc (0:ℝ) (1/4),
+      ∃ (u : V) (pl : Graph held τ t A fee η u), R U held τ t A fee η u pl := by
+  obtain ⟨U,charge,_,minimum,unit,choosePrices⟩ := source
+  refine ⟨U,minimum,unit,?_⟩
+  intro held lower
+  obtain ⟨upper,lo,_,stages,_,column,_,fund,_,hist,fees,bill,_,chooseRates⟩ := choosePrices held lower
+  obtain ⟨τ,hτ,_,t,ht,amax,hmax,_,fee,hfee,buy⟩ := chooseRates 1 zero_lt_one 1 zero_lt_one
+  refine ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,actual⟩ := buy A hA
+  exact ⟨η,hη,u,pl,project U charge held upper lo stages column fund hist fees bill τ t A fee η u pl actual⟩
+
+private abbrev InstalledWidth := Installation.FiniteInstallationFamily.Scale
+
+-- The graph determines the doors from the ordinary and pulse widths.
+-- No projection below may change them or the paid terminal width.
+private theorem projectInstalledRun {m : ℕ}
+    {Table : InstalledWidth → Prop}
+    {Pay : InstalledWidth → (Fin m → InstalledWidth) → InstalledWidth → InstalledWidth → Prop}
+    {Doors : (Fin m → InstalledWidth) → InstalledWidth → Prop}
+    {P R : ∀ (_ : InstalledWidth) (width : Fin m → InstalledWidth) (p e : InstalledWidth),
+      Doors width p → Prop}
+    (source : ∀ bound>(0:ℝ), ∃ base : InstalledWidth, (base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+      Table base ∧ ∃ (width : Fin m → InstalledWidth) (p e : InstalledWidth),
+      Pay base width p e ∧ ∃ doors : Doors width p, P base width p e doors)
+    (project : ∀ base width p e doors, P base width p e doors → R base width p e doors) :
+    ∀ bound>(0:ℝ), ∃ base : InstalledWidth, (base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+      Table base ∧ ∃ (width : Fin m → InstalledWidth) (p e : InstalledWidth),
+      Pay base width p e ∧ ∃ doors : Doors width p, R base width p e doors := by
+  intro bound positive
+  obtain ⟨base,hbase,unit,table,width,p,e,pay,doors,rows⟩ := source bound positive
+  exact ⟨base,hbase,unit,table,width,p,e,pay,doors,project base width p e doors rows⟩
+
+-- Project the history on the selected graph while preserving every earlier choice.
+private theorem projectInstalledHistories {X : Type*} {I : Type*} {V : Type*}
+    {Graph : ℝ → ℝ → (I → ℝ) → ℝ → ℝ → ℝ → V → Sort _}
+    {P R : ∀ (_ : X) (held τ : ℝ) (t : I → ℝ) (A fee η : ℝ) (u : V),
+      Graph held τ t A fee η u → Prop}
+    (source : ∃ U : X, ∃ minimum ≥ (1:ℝ), ∀ held ≥ minimum,
+      ∃ τ ∈ Ioc (0:ℝ) 1, ∃ t : I → ℝ, (∀ i, t i ∈ Ioc (0:ℝ) 1) ∧
+      ∃ maxA > (0:ℝ), ∃ fee > 0, ∀ A ∈ Ioo (0:ℝ) maxA, ∃ η ∈ Ioc (0:ℝ) (1/4),
+      ∃ (u : V) (pl : Graph held τ t A fee η u), P U held τ t A fee η u pl)
+    (project : ∀ U held τ t A fee η u pl,
+      P U held τ t A fee η u pl → R U held τ t A fee η u pl) :
+    ∃ U : X, ∃ minimum ≥ (1:ℝ), ∀ held ≥ minimum,
+      ∃ τ ∈ Ioc (0:ℝ) 1, ∃ t : I → ℝ, (∀ i, t i ∈ Ioc (0:ℝ) 1) ∧
+      ∃ maxA > (0:ℝ), ∃ fee > 0, ∀ A ∈ Ioo (0:ℝ) maxA, ∃ η ∈ Ioc (0:ℝ) (1/4),
+      ∃ (u : V) (pl : Graph held τ t A fee η u), R U held τ t A fee η u pl := by
+  obtain ⟨U,minimum,ge,buy⟩ := source
+  refine ⟨U,minimum,ge,?_⟩
+  intro held big
+  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,run⟩ := buy held big
+  refine ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,chosen⟩ := run A hA
+  exact ⟨η,hη,u,pl,project U held τ t A fee η u pl chosen⟩
+
+end
+
+#print axioms installedCapSplit
+#print axioms installedScaleBound
+#print axioms installedResponseAmplitude
+#print axioms installedPrefixRates
+#print axioms installedTerminalRates
+#print axioms installedPaidPrices
+#print axioms projectInstalledSeed
+#print axioms projectInstalledPrices
+#print axioms selectInstalledTable
+#print axioms projectInstalledRun
+#print axioms projectInstalledHistories
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance chart2_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance chart2_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance chart2_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+open Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.DonorGramJets
+open Installation.PulseStageMetricBudget Installation.FiniteStageMetricBudget Correction.Phase1
+open GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
+
+section PaymentReduction
+open scoped BigOperators Classical
+local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
+universe uExtendedOrd uExtendedFiber
+
+private abbrev PaymentFiber (B : Type) :=
+  PiLp 2 (fun _ : PUnit.{uExtendedFiber+1} => B)
+
+private def paymentFiberEquiv {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B] :
+    PaymentFiber.{uExtendedFiber} B ≃ₗᵢ[ℝ] B where
+  toFun x := x PUnit.unit
+  invFun b := WithLp.toLp 2 (fun _ => b)
+  left_inv x := by
+    apply (WithLp.ext_iff 2).mpr
+    funext i
+    cases i
+    rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  norm_map' x := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [PiLp.norm_sq_eq_of_L2,Fintype.sum_unique] <;> rfl
+
+private def paymentRead {k : ℕ} {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B] :
+    WithLp 2 (Eu k × PaymentFiber.{uExtendedFiber} B) →ₗᵢ[ℝ] WithLp 2 (Eu k × B) :=
+  (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ (Eu k))
+    (paymentFiberEquiv.{uExtendedFiber} (B := B))).toLinearIsometry
+
+/-- Reparametrizing the weak fibre by an isometry preserves its projection. -/
+private theorem paymentProjection {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B]
+    [CompleteSpace B] {k N : ℕ} (L : WithLp 2 (Eu k × B) →ₗᵢ[ℝ] Eu N) :
+    let Q := (terminalWeakReader L).toContinuousLinearMap
+    let R := (terminalWeakReader (L.comp paymentRead.{uExtendedFiber})).toContinuousLinearMap
+    R.comp R.adjoint = Q.comp Q.adjoint := by
+  intro Q R
+  let e := paymentFiberEquiv.{uExtendedFiber} (B := B)
+  apply ContinuousLinearMap.ext
+  intro x
+  change Q (e ((Q.comp (e : PaymentFiber.{uExtendedFiber} B →L[ℝ] B)).adjoint x)) =
+    Q (Q.adjoint x)
+  rw [ContinuousLinearMap.adjoint_comp, LinearIsometryEquiv.adjoint_eq_symm] <;>
+    exact congrArg Q (e.apply_symm_apply (Q.adjoint x))
+
+private def paymentFourier {Reg Res Mode X : Type} {W : X → Type}
+    (T : TerminalFourierData Reg Res Mode X W) :
+    TerminalFourierData Reg Res Mode X (fun x => PaymentFiber.{uExtendedFiber} (W x)) :=
+  ⟨T.slow,T.primaryU,T.primaryV,T.residualRow,
+    fun i x j => WithLp.toLp 2 (fun _ => T.cosAccel i x j),
+    fun i x j => WithLp.toLp 2 (fun _ => T.sinAccel i x j)⟩
+
+private def paymentDebit {Ord Res Axis Mode Site X : Type}
+    (debit : SlowDebit.FourPartData Ord Res Axis Mode Site X) :
+    SlowDebit.FourPartData (ULift.{uExtendedOrd} Ord) Res Axis Mode Site X :=
+  ⟨debit.ordinary.map ⟨ULift.up, fun _ _ h => congrArg ULift.down h⟩,
+    debit.residual,debit.axes,debit.modes,debit.sites,
+    debit.ordinaryRatio ∘ ULift.down,debit.pulseRatio,debit.terminalRatio,debit.masterAmplitude,
+    debit.ordinaryWeight ∘ ULift.down,debit.ordinaryPhase ∘ ULift.down,
+    debit.pulseAmplitude,debit.pulseEnergy,debit.pulsePhase,debit.residualMask,
+    debit.residualEnergy,debit.residualPhase,debit.cutoff,debit.code,debit.primaryU,debit.primaryV⟩
+
+private theorem paymentPacketEq.{uOrd,uFiber} {n N m : ℕ} {Reg Ord Res Axis Mode Site : Type} [Fintype Reg]
+    {W : Eu n → Type} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+    [∀ x, CompleteSpace (W x)] (T : TerminalFourierData Reg Res Mode (Eu n) W)
+    (data : SlowDebit.FourPartData Ord Res Axis Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Axis → Fin (m+1)) :
+    carriedMainPacket (paymentFourier.{uFiber} T) (paymentDebit.{uOrd} data)
+      (fun x => (L x).comp paymentRead.{uFiber}) receive = carriedMainPacket T data L receive := by
+  unfold carriedMainPacket Installation.TerminalMetricBudget.InstalledPacket.packet
+  congr 1
+  all_goals first
+    | rfl
+    | (funext i; cases i <;> rfl)
+    | (funext i x; cases i <;> first | rfl | exact paymentProjection.{uFiber} (L x))
+
+variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
+local notation "Src" => Eu n
+local notation "Groups" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+
+/-- Restrict a polymorphic payment statement to the finite installation.
+The lifted ordinary labels are absent from the event table. A single copy of
+the weak fibre keeps every actual acceleration and projection. -/
+theorem finiteInstallationPaymentFirsts {Nmin : Fin 2 → ℕ}
+    {z : NativeInteger n pos Nmin} {choices : MasterChoices n}
+    {raw : «D».Inputs → M → ℝ} {sf : OldLine n → M → ℝ} {cut η : Site → M → ℝ}
+    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((«D».beforePulse+1)*colors n) → ℝ}
+    {ψ : Groups → Fin 2 → M → ℝ} {ε : ℝ} {Φ : M → Ax → ℝ}
+    (h : WholePaymentFirsts.{_,uExtendedOrd,uExtendedFiber} «D» z choices raw sf cut η C code ψ ε Φ) :
+    WholePaymentFirsts.{_,0,0} «D» z choices raw sf cut η C code ψ ε Φ := by
+  classical
+  unfold WholePaymentFirsts
+  intro G V N Ord W nw iw cw T debit L strength e chart inv data F old pairs recvs physical initial price width v y hy target evt c
+  let W' (x : Src) := PaymentFiber.{uExtendedFiber} (W x)
+  let T' := paymentFourier.{uExtendedFiber} T
+  let debit' := paymentDebit.{uExtendedOrd} debit
+  let L' (x : Src) : WithLp 2 (Eu («D».beforePulse+1) × W' x) →ₗᵢ[ℝ] Eu N :=
+    (L x).comp paymentRead.{uExtendedFiber}
+  let data' := nativeSiteMenu «D» (withNativeResidualMasks «D» debit' sf η inv) cut inv C V
+  let F' := registeredTerminalFourier «D» T' z raw inv
+  have mainEq : carriedMainPacket F' data' L' id = carriedMainPacket F data L id :=
+    paymentPacketEq.{uExtendedOrd,uExtendedFiber} F data L id
+  have paid := h T' debit' L' strength e chart physical initial price width y hy target evt c
+  dsimp only [carriedTerminalWindow] at paid
+  rw [mainEq] at paid
+  exact paid
+
+end PaymentReduction
+
+private theorem analytic_total_ratio {m : ℕ} {τ A : ℝ} {t : Fin m → ℝ}
+    (hτ : τ ∈ Ioc (0:ℝ) 1) (ht : ∀ j, t j ∈ Ioc (0:ℝ) 1) (hA : A ∈ Ioc (0:ℝ) 1) :
+    0 < A * totalRatio τ t ∧ A * totalRatio τ t ≤ 1 := by
+  have pos : 0 < ∏ j, t j := Finset.prod_pos fun j _ => (ht j).1
+  have unit : (∏ j, t j) ≤ 1 := Finset.prod_le_one₀ (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
+  exact ⟨mul_pos hA.1 (mul_pos hτ.1 pos),
+    (mul_le_of_le_one_right hA.1.le ((mul_le_of_le_one_right hτ.1.le unit).trans hτ.2)).trans hA.2⟩
+
+#print axioms paymentFiberEquiv
+#print axioms paymentRead
+#print axioms paymentProjection
+#print axioms paymentFourier
+#print axioms paymentDebit
+#print axioms paymentPacketEq
+#print axioms finiteInstallationPaymentFirsts
+#print axioms analytic_total_ratio
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance chart3_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance chart3_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance chart3_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+open Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.DonorGramJets
+open Installation.PulseStageMetricBudget Installation.FiniteStageMetricBudget Correction.Phase1
+open GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
+private theorem polar_total_ratio {m : ℕ} {τ A : ℝ} {t : Fin m → ℝ}
+    (hτ : τ ∈ Ioc (0:ℝ) 1) (ht : ∀ j, t j ∈ Ioc (0:ℝ) 1) (hA : A ∈ Ioc (0:ℝ) 1) :
+    0 < A * totalRatio τ t ∧ A * totalRatio τ t ≤ 1 := by
+  have pos : 0 < ∏ j, t j := Finset.prod_pos fun j _ => (ht j).1
+  have unit : (∏ j, t j) ≤ 1 := Finset.prod_le_one₀ (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
+  exact ⟨mul_pos hA.1 (mul_pos hτ.1 pos),
+    (mul_le_of_le_one_right hA.1.le ((mul_le_of_le_one_right hτ.1.le unit).trans hτ.2)).trans hA.2⟩
+
+private theorem polar_last_width {m : ℕ} (base : Installation.FiniteInstallationFamily.Scale)
+    (width : Fin m → Installation.FiniteInstallationFamily.Scale)
+    (nested : ∀ i, (width i : ℝ) ≤ previousWidth base width i.val) :
+    (previousWidth base width m : ℝ) ≤ base := by
+  have step (j : ℕ) (hj : j ≤ m) : (previousWidth base width j : ℝ) ≤ base := by
+    induction j with
+    | zero => exact le_rfl
+    | succ j ih =>
+      let l : Fin m := ⟨j, hj⟩
+      rw [show j+1 = l.val+1 from rfl, previousWidth_succ base width l]
+      exact (nested l).trans (ih (Nat.le_of_succ_le hj))
+  exact step m le_rfl
+
+#print axioms polar_total_ratio
+#print axioms polar_last_width
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
