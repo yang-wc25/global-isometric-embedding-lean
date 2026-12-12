@@ -237,6 +237,8 @@ theorem native_exact_held_window_polynomial_half_floor
                Bundle.instInnerProductSpaceReal (E := (Eν f)) x
              letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
              letI : ∀ x, FiniteDimensional ℝ ((Eν f) x) := fun x => VectorBundle.finiteDimensional ℝ G (Eν f) x
+             letI : ∀ x, CompleteSpace ((Eν f) x) := fun x =>
+               FiniteDimensional.complete ℝ ((Eν f) x)
              let Qker (u : Z) : (H u).ker →L[ℝ] (Eν f) u.1.1 := (Q u.1 u.2).comp (H u).ker.subtypeL
              ∃ r : C(Z, ℝ), (∀ u : Z, r u = ‖Q u.1 u.2 - A u‖) ∧
                (∀ (k : Slow) (φ : Ang), ‖Q k φ - A (k, φ)‖ < κ / 2) ∧ ‖r‖ < κ / 2 ∧
