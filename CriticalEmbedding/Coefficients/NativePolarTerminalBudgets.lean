@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePolarAxisInstallation
+import CriticalEmbedding.Installation.FiniteStageMetricBudget
 
 /-! Terminal ratio and amplitude ceilings for a finite family of
 original polar windows. The old error is the number inserted into
@@ -9,7 +10,7 @@ open Set Function Filter
 open scoped Classical BigOperators Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Installation Installation.FiniteInstallationFamily Installation.TerminalMetricBudget
+open Installation.FiniteStageMetricBudget
 
 private theorem finite_shape_floor {I : Type*} (s : Finset I) (goal : I→ℝ)
     (positive : ∀ i∈s,0<goal i) :
@@ -38,22 +39,28 @@ theorem finite_polar_terminal_caps {I : Type*} (rooms : Finset I) (amplitude err
           A*totalRatio τ t≤amplitude i ∧ old+τ+A*totalRatio τ t≤error i := by
   obtain ⟨δ,pos,unit,budget⟩ := finite_shape_floor rooms error he
   obtain ⟨η,hη,one,amp⟩ := finite_shape_floor rooms amplitude ha
-  let t₀ := δ/4
-  have ht₀ : 0<t₀ := div_pos pos (by norm_num)
-  have small : t₀≤1 := by dsimp [t₀]; linarith
-  refine ⟨t₀,ht₀,min η t₀,lt_min hη ht₀,small,(min_le_left _ _).trans one,?_⟩
-  intro m τ A entry old t ht hA ints entryOne cap i hi
-  have τone := ht.2.trans small
-  have prodOne : ∏ j,t j≤1 := Finset.prod_le_one₀ (fun j _ => (ints j).1.le) (fun j _ => (ints j).2)
-  have rate : totalRatio τ t≤1 := (mul_le_of_le_one_right ht.1.le prodOne).trans τone
-  have μA := mul_le_of_le_one_right hA.1.le rate
-  have den : 1≤(m:ℝ)+2 := by linarith [Nat.cast_nonneg (α:=ℝ) m]
-  have e : entry/4≤1 := by linarith
-  have τ² : τ^2≤τ := by nlinarith [mul_nonneg ht.1.le (sub_nonneg.mpr τone)]
-  have oldτ : old≤τ := cap.trans ((div_le_iff₀ (zero_lt_one.trans_le den)).mpr
-    (((mul_le_of_le_one_right (sq_nonneg _) e).trans τ²).trans (le_mul_of_one_le_right ht.1.le den)))
-  have aδ := μA.trans (hA.2.trans (min_le_right _ _))
-  refine ⟨μA.trans ((hA.2.trans (min_le_left _ _)).trans (amp i hi)),?_⟩
-  exact (show old+τ+A*totalRatio τ t≤δ by dsimp [t₀] at ht aδ; linarith [ht.2]).trans (budget i hi)
+  let t₀ := δ / 4
+  have ht₀ : 0 < t₀ := div_pos pos (by norm_num)
+  have small : t₀ ≤ 1 := by dsimp [t₀]; linarith
+  refine ⟨t₀, ht₀, η, hη, small, one, ?_⟩
+  intro m τ A entry old t ht hA parts entryOne cap i hi
+  have unitRatio : τ ≤ 1 := ht.2.trans small
+  have shrink : totalRatio τ t ≤ τ :=
+    mul_le_of_le_one_right ht.1.le
+      (Finset.prod_le_one₀ (fun j _ => (parts j).1.le) (fun j _ => (parts j).2))
+  have pulseBound : A * totalRatio τ t ≤ τ :=
+    (mul_le_mul_of_nonneg_left shrink hA.1.le).trans
+      (mul_le_of_le_one_left ht.1.le (hA.2.trans one))
+  have amplitudeBound : A * totalRatio τ t ≤ amplitude i :=
+    (mul_le_of_le_one_right hA.1.le (shrink.trans unitRatio)).trans (hA.2.trans (amp i hi))
+  have den : 1 ≤ (m : ℝ) + 2 := by linarith [Nat.cast_nonneg (α := ℝ) m]
+  have square : τ ^ 2 ≤ τ := by nlinarith [mul_nonneg ht.1.le (sub_nonneg.mpr unitRatio)]
+  have oldBound : old ≤ τ :=
+    cap.trans ((div_le_iff₀ (zero_lt_one.trans_le den)).mpr
+      (((mul_le_of_le_one_right (sq_nonneg _) (show entry / 4 ≤ 1 by linarith)).trans square).trans
+        (le_mul_of_one_le_right ht.1.le den)))
+  refine ⟨amplitudeBound, le_trans ?_ (budget i hi)⟩
+  have ratioBound : τ ≤ δ / 4 := ht.2
+  linarith only [oldBound, pulseBound, ratioBound, pos]
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
