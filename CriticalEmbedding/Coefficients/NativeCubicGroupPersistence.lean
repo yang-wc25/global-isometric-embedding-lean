@@ -1,5 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
-import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
+import CriticalEmbedding.Coefficients.NativeOriginalStressFrame
+import CriticalEmbedding.Coefficients.NativeGaussianSpeedContraction
 
 /-! The masked cubic columns are continued from their original full
 span. A single open set retains all of the finite groups and each
@@ -44,24 +44,6 @@ theorem spanning_columns_neighborhood (z : Z) (U : Set Z) (op : IsOpen U) (hz : 
   rw [←h]
   exact Submodule.span_mono fun _ ⟨i,hi⟩ => ⟨index i,hi⟩
 
-/-- Smoothness of both moving factors of a cubic column, in their fixed
-coefficient and stress coordinates. -/
-private theorem smooth_cubic_table {T X H K : Type*}
-    [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup K] [NormedSpace ℝ K]
-    {U : Set T} (pair : H →L[ℝ] K →L[ℝ] ℝ) (A : T → X →L[ℝ] X →L[ℝ] H)
-    (β : T → X) (mask : T → ℝ) (right : T → Fin 2 → X) (left : T → Fin 96 → K)
-    (sA : ContDiffOn ℝ ∞ A U) (sb : ContDiffOn ℝ ∞ β U) (sm : ContDiffOn ℝ ∞ mask U)
-    (sr : ∀ i, ContDiffOn ℝ ∞ (fun w => right w i) U)
-    (sl : ∀ i, ContDiffOn ℝ ∞ (fun w => left w i) U) :
-    ContDiffOn ℝ ∞ (fun w ν c a => mask w *
-      (pair (A w (β w) (right w ν)) (left w c) * pair (A w (β w) (β w)) (left w a))) U := by
-  have smooth (v : T → X) (sv : ContDiffOn ℝ ∞ v U) (i : Fin 96) :
-      ContDiffOn ℝ ∞ (fun w => pair (A w (β w) (v w)) (left w i)) U :=
-    (pair.contDiff.comp_contDiffOn ((sA.clm_apply sb).clm_apply sv)).clm_apply (sl i)
-  exact contDiffOn_pi.mpr fun ν => contDiffOn_pi.mpr fun c => contDiffOn_pi.mpr fun a =>
-    sm.mul ((smooth _ (sr ν) c).mul (smooth β sb a))
-
 end ColumnPersistence
 
 private theorem commonSpanningNeighborhood {Z Y J I : Type*} [Finite I]
@@ -100,13 +82,14 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -116,7 +99,6 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 section
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -127,110 +109,106 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
-attribute [local instance] oldNorm oldSpace oldFinite
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
-variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+set_option quotPrecheck false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
-    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
 
 open CategoryTheory
 open scoped Manifold
 
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+local notation "SF" => SymmetricSquare Model
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
-local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-
-local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
-
+local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
 open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
+
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
-  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
-    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
-local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))
-local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
-local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
-local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" basisArg:arg patchData:arg s:arg =>
-  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
+local notation:max "BaseOp" P:arg => ((P).compression (P).center)
+local notation:max "ModelKer" P:arg => (BaseOp P).ker
+local notation:max "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 
 private local instance cubicNeighborhoodFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-
-
-local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
-local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
-local notation "Dim" => (n-(pencilTestDim 96 n+1))
-
-local notation "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
-local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
+local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
+local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation:max "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+private def MaterialKernelPatch.columnCotangent (s : ChartSpace × Vel) (hx : s.1∈P.support) : Cov ≃ₗ[ℝ] (TangentSpace IM (μ s.1).1.1 →L[ℝ] ℝ) :=
+  let e := (chart_tangent_equiv (P.material_source s.1 hx)).choose
+  { toFun := fun u => u.comp e.toContinuousLinearMap
+    invFun := fun u => u.comp e.symm.toContinuousLinearMap
+    left_inv := fun u => ContinuousLinearMap.ext fun v => congrArg u (e.apply_symm_apply v)
+    right_inv := fun u => ContinuousLinearMap.ext fun v => congrArg u (e.symm_apply_apply v)
+    map_add' := fun _ _ => rfl
+    map_smul' := fun _ _ => rfl }
+
+private abbrev MaterialKernelPatch.columnHeldTensor (s : ChartSpace × Vel) (hs : s.1∈P.support) :
+    Forms s →ₗ[ℝ] Old (μ s.1).1.1 :=
+  (Hold (sprayMark ord (μ s.1))).ker.subtype.comp ((P.heldCoord s.1 hs).toLinearMap.comp (P.formEquiv b s hs).symm.toLinearMap)
+
+private theorem MaterialKernelPatch.columnHeldTensor_read (s : ChartSpace × Vel)
+    (hs : s.1∈P.support) (Q : Forms s) (u v : Cov) :
+    Q.val u v = HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M (μ s.1).1.1)
+      (P.columnHeldTensor b s hs Q) (P.columnCotangent s hs u) (P.columnCotangent s hs v) := by
+  obtain ⟨w,rfl⟩ := (P.formEquiv b s hs).surjective Q
+  have read : P.columnHeldTensor b s hs (P.formEquiv b s hs w)=(P.heldCoord s.1 hs w).val := by
+    change (P.heldCoord s.1 hs ((P.formEquiv b s hs).symm (P.formEquiv b s hs w))).val=_
+    rw [LinearEquiv.symm_apply_apply]
+  rw [read]
+  exact P.materialForm_original b s hs w u v
+
+private theorem cubicPolarTangent_read (x : M) (Q : Old x) (η ξ : TangentSpace IM x →L[ℝ] ℝ) :
+    ξ (gaussianPolarTangent x Q η) = packetPolarRow x ξ η Q := by
+  let A := (LinearMap.toContinuousLinearMap : Module.Dual ℝ (TangentSpace IM x) ≃ₗ[ℝ] (TangentSpace IM x →L[ℝ] ℝ))
+  let L := ((HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x) Q).flip η).comp A.toLinearMap
+  exact DFunLike.congr_fun ((Module.evalEquiv ℝ (TangentSpace IM x)).apply_symm_apply L) ξ.toLinearMap
+
+
+private theorem weighted_cubic_entry {x y u v : ℝ} (t : ℝ) (mixed : x = u) (square : y = v) :
+    t * (x * y) = t * v * u := by rw [mixed,square,mul_comm u,← mul_assoc]
 
 local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
 
@@ -240,10 +218,11 @@ def MaterialKernelPatch.signedMaterialCubic (q : Parameter) (a : ChartSpace) (ha
     (right : Fin 2 → Cov) (j : Label) : Table :=
   let s := MarkAt q x
   let C' := AtCompression q x hx imm
-  let e := P.stress_between_marks b q a ha x hx imm
+  let e := P.frameBetweenMarks b q a ha x hx imm
   let dec := (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm
-  P.cubicMask s j • markedCubicColumn (fun i => kernelForm (Forms b P s) C' (e (dec (l i)))) right (P.cubicBeta s j)
+  P.cubicMask s j • markedCubicColumn (fun i => kernelForm (Forms s) C' (e (dec (l i)))) right (P.cubicBeta s j)
 
+set_option maxHeartbeats 1100000 in
 theorem MaterialKernelPatch.signedMaterialCubic_entry
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
@@ -252,21 +231,57 @@ theorem MaterialKernelPatch.signedMaterialCubic_entry
     (right : Fin 2 → Cov) (j : Label) (ν : Fin 2) (c h : Fin 96) :
     let s := MarkAt q x
     let hs := P.within_support (materialRawDecode (n := n) q,x) hx
-    let e := P.stress_between_marks b q a ha x hx imm
+    let e := P.frameBetweenMarks b q a ha x hx imm
     let Q := fun i => e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm (l i))
     let p := (μ x).1.1
-    let Y := fun i => P.heldTensor b s hs (Q i).val
-    let cov := terminalCovector «D» raw z p (sprayLabel n j)
+    let Y := fun i => P.columnHeldTensor b s hs (Q i).val
+    let cov := terminalCovector (I := IM) «D» raw z p (sprayLabel n j)
     P.signedMaterialCubic b q a ha x hx imm l right j ν c h=
       installedOptionalMask «D» sf ds (sprayLabel n j) p * originalSquare (I := IM) p cov (Y h) *
-      cov (originalStressTangent p (Y c) (P.cotangentReindex s hs (right ν))) := by
+      cov (gaussianPolarTangent p (Y c) (P.columnCotangent s hs (right ν))) := by
   intro s hs e Q p Y cov
-  exact P.actual_cubic_column b hf q s hs imm Q right j ν c h
+  let β := P.cubicBeta s j
+  let cot := P.columnCotangent s hs
+  let H := HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M p)
+  have pull : cot β = cov :=
+    materialCovectorInChart_pullback «D» raw z P.anchor p (P.material_source x hs) hf j
+  have read (i : Fin 96) (v : Cov) :
+      (Q i).val.val β v = H (Y i) cov (cot v) :=
+    (P.columnHeldTensor_read b s hs (Q i).val β v).trans
+      (congrArg (fun r => H (Y i) r (cot v)) pull)
+  have sq : (Q h).val.val β β = originalSquare (I := IM) p cov (Y h) :=
+    (read h β).trans ((congrArg (H (Y h) cov) pull).trans
+      (HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M p) (Y h) cov))
+  have mixed : (Q c).val.val β (right ν) = cov (gaussianPolarTangent p (Y c) (cot (right ν))) :=
+    (read c (right ν)).trans (cubicPolarTangent_read p (Y c) (cot (right ν)) cov).symm
+  exact weighted_cubic_entry (P.cubicMask s j) mixed sq
+
+section CubicTableRegularity
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance cubicFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance cubicOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
 
 section Family
 
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 1600000 in
 /-- A single genuine cubic table in fixed real coordinates. The square
 factor and the mixed factor evaluate the same continued original left
 tensors, against the actual label covector and nominated right pair. -/
@@ -282,47 +297,43 @@ theorem MaterialKernelPatch.smooth_signed_cubic_columns
     ∃ col : Z → Label → Table,(∀ j,ContDiffOn ℝ ∞ (fun w => col w j) U) ∧
       ∀ w (hw : w∈U) j,col w j=P.signedMaterialCubic b q a ha (x w) (hx w hw) imm (l w) (right w) j := by
   let C₀ := AtCompression q a ha imm
-  let em := P.signedMarkInput q
-  let z₀ := em a
-  have mark₀ := P.signedMarkInput_in q a ha
-  obtain ⟨A,sa,center,read⟩ := P.augmented_direction_family (d₀ := 0) b z₀ mark₀ imm hf hflag hsite
+  let enc := cubicKernelCoordinatesEquiv C₀.ker
+  let e := P.graphFrameEquiv b q a ha imm
+  let decode := (enc.symm.trans e.symm).toContinuousLinearEquiv.toContinuousLinearMap
+  let split := (Split P).toContinuousLinearMap
   let s (w : Z) := MarkAt q (x w)
-  have arg : ContDiffOn ℝ ∞ (fun w => em (x w)) U :=
-    (contDiffOn_const.prodMk contDiffOn_const).prodMk (sx.prodMk contDiffOn_const)
-  have sA : ContDiffOn ℝ ∞ (fun w => A (em (x w))) U :=
-    sa.comp arg fun w hw => P.signedMarkInput_in q (x w) (hx w hw)
+  let K (w : Z) (i : Fin 96) := decode (l w i)
+  let left (w : Z) (i : Fin 96) :=
+    split (K w i, (P.rawRead (q,x w)).1 (K w i))
   have rawSm : ContDiffOn ℝ ∞ (fun w => P.rawRead (q,x w)) U :=
     P.raw_submersion.2.1.comp (contDiffOn_const.prodMk sx) hx
+  have sk (i : Fin 96) : ContDiffOn ℝ ∞ (fun w => K w i) U :=
+    decode.contDiff.comp_contDiffOn (sl i)
+  have sleft (i : Fin 96) : ContDiffOn ℝ ∞ (fun w => left w i) U :=
+    split.contDiff.comp_contDiffOn ((sk i).prodMk (rawSm.fst.clm_apply (sk i)))
   have ms : ContDiffOn ℝ ∞ s U := sx.prodMk rawSm.snd
-  obtain ⟨_,_,sb,sm,images⟩ := P.cubic_inputs b hf hflag hsite
-  have beta (j : Label) : ContDiffOn ℝ ∞ (fun w => P.cubicBeta (s w) j) U :=
-    (sb j).comp ms fun w hw => images (q,x w) (hx w hw)
-  have mask (j : Label) : ContDiffOn ℝ ∞ (fun w => P.cubicMask (s w) j) U :=
-    (sm j).comp ms fun w hw => images (q,x w) (hx w hw)
-  let val (w : Z) (u v : Cov) (i : Fin 96) :=
-    coefficientPair C₀.ker (A (em (x w)) u v) (l w i)
+  obtain ⟨_,sc,sb,sm,images⟩ := P.cubic_inputs b hf hflag hsite
+  have inside : MapsTo s U (P.support ×ˢ (univ : Set Vel)) :=
+    fun w hw => images (q,x w) (hx w hw)
+  let A (w : Z) := P.cubicOperator b (s w)
+  have sa : ContDiffOn ℝ ∞ A U := sc.comp ms inside
   let col (w : Z) (j : Label) : Table := fun ν c h =>
-    P.cubicMask (s w) j * (val w (P.cubicBeta (s w) j) (right w ν) c *
-      val w (P.cubicBeta (s w) j) (P.cubicBeta (s w) j) h)
+    let β := P.cubicBeta (s w) j
+    P.cubicMask (s w) j *
+      (A w (left w c) β (right w ν) * A w (left w h) β β)
   refine ⟨col,?_,?_⟩
   · intro j
-    exact smooth_cubic_table (coefficientPair C₀.ker) (fun w => A (em (x w)))
-      (fun w => P.cubicBeta (s w) j) (fun w => P.cubicMask (s w) j)
-      right l sA (beta j) (mask j) sr sl
+    have beta := (sb j).comp ms inside
+    have mask := (sm j).comp ms inside
+    have ev (i : Fin 96) := (sa.clm_apply (sleft i)).clm_apply beta
+    exact contDiffOn_pi.mpr fun ν => contDiffOn_pi.mpr fun c =>
+      contDiffOn_pi.mpr fun h =>
+        mask.mul (((ev c).clm_apply (sr ν)).mul ((ev h).clm_apply beta))
   · intro w hw j
-    have hh := P.signedMarkInput_in q (x w) (hx w hw)
-    let e := P.stress_between_marks b q a ha (x w) (hx w hw) imm
-    let C' := AtCompression q (x w) (hx w hw) imm
-    let β := P.cubicBeta (s w) j
-    let R := fun i => e ((cubicKernelCoordinatesEquiv C₀.ker).symm (l w i))
-    have hrow (i : Fin 96) (v : Cov) : val w β v i=kernelForm (Forms b P (s w)) C' (R i) β v :=
-      (read (em (x w)) hh β).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm (l w i))
     funext ν c h
-    change P.cubicMask (s w) j * (val w β (right w ν) c * val w β β h)=
-      P.cubicMask (s w) j * (kernelForm (Forms b P (s w)) C' (R c) β (right w ν) *
-        kernelForm (Forms b P (s w)) C' (R h) β β)
-    rw [hrow,hrow]
+    rfl
 
+set_option maxHeartbeats 900000 in
 /-- Every original full-span cubic group persists on the same open
 set. The mask is allowed to vanish, and no new labels or rotation
 are chosen. -/
@@ -347,6 +358,7 @@ theorem MaterialKernelPatch.cubic_group_window
       U x hx sx (l g) (r g) (sl g) (sr g)
 
 end Family
+end CubicTableRegularity
 end MaterialPatchProofs
 
 #print axioms spanning_columns_neighborhood

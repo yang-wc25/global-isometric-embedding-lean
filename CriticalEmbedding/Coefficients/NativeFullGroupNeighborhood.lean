@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
+import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
+import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
 import CriticalEmbedding.Coefficients.NativeWeakGroupPersistence
 import CriticalEmbedding.Coefficients.NativeCubicGroupPersistence
 
@@ -210,11 +213,11 @@ def MaterialKernelPatch.fullGroupAt
         (∀ i j,weak i (MC radius B (materialRawDecode (n := n) q) k (P.heldCoord x hs (finBasis ℝ P.domain j)))=
           P.weakBasisValues b q x (u i.1) (r i.1 i.2) j) ∧
         (∀ i (t : (Hold k).ker),weak i (MC radius B (materialRawDecode (n := n) q) k t)=
-          originalPolarRow k.1 (cot (u i.1)) (cot (r i.1 i.2)) t.val) ∧
+          packetPolarRow (n := n) (M := M) k.1 (cot (u i.1)) (cot (r i.1 i.2)) t.val) ∧
         ∀ j,Submodule.span ℝ (range (col j))=⊤ ∧
           col j=P.signedMaterialCubic b q a ha x hx imm (l j) (r j) ∧
           ∀ h ν d₀ d₁,
-            let cov := terminalCovector «D» raw z k.1 (sprayLabel n h)
+            let cov := terminalCovector (I := IM) «D» raw z k.1 (sprayLabel n h)
             let Y := fun i => P.heldTensor b s hs (Q j i).val
             col j h ν d₀ d₁=installedOptionalMask «D» sf ds (sprayLabel n h) k.1 *
               originalSquare (I := IM) k.1 cov (Y d₁) * cov (originalStressTangent k.1 (Y d₀) (cot (r j ν)))
@@ -243,6 +246,8 @@ def MaterialKernelPatch.fullGroupNeighborhood
         P.fullGroupAt b q a ha w.1 hx imm w.2 sign plane pivot (fun j => u j w) (fun j => r j w)
           (fun j => l j w) (col w)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 100000 in
 /-- The elected left bases and directions persist on a common open
 set in the real mark and stress. All physical weak readings remain
 independent and every original masked cubic group spans its target. -/
@@ -269,7 +274,10 @@ theorem MaterialKernelPatch.full_group_neighborhood
     (((«on» w hw).choose_spec.2.2 j).2.2.2.2.1 i)
   have leftCenter (j : G) (i : Fin 96) :
       P.stress_between_marks b q a ha a ha imm (encode.symm (l j c i))=(F.mark j).leftVector i := by
-    rw [(init j).2.2 i,encode.symm_apply_apply,P.stress_between_marks_refl]
+    let Q := (F.mark j).leftVector i
+    let tr := P.stress_between_marks b q a ha a ha imm
+    exact (congrArg tr ((congrArg encode.symm ((init j).2.2 i)).trans
+      (encode.symm_apply_apply Q))).trans (P.stress_between_marks_refl b q a ha imm Q)
   have weakAt (i : G × Fin 2) :
       weakReading W₀ C₀ onto (u i.1 c) ⟨r i.1 c i.2,rr c zU i.1 i.2⟩=(F.mark i.1).reading onto i.2 :=
     groupWeakReading_congr W₀ C₀ onto (u i.1 c) (F.mark i.1).u
@@ -277,7 +285,7 @@ theorem MaterialKernelPatch.full_group_neighborhood
       (init i.1).1 ((init i.1).2.1 i.2)
   have weak := P.weak_group_window b q c U op zU Prod.fst admitted contDiffOn_fst imm hf hflag hsite u r
     (fun j => (smooth j).1) (fun j => (smooth j).2.1) rr onto
-    (by rw [funext weakAt]; exact F.weak_independent)
+    ((congrArg (fun v => LinearIndependent ℝ v) (funext weakAt)).mpr F.weak_independent)
   obtain ⟨V,oV,zV,subV,sweak,validWeak⟩ := weak
   let src (w : E) (hw : w∈V) := admitted w (subV hw)
   have full (j : G) : Submodule.span ℝ (range (P.signedMaterialCubic b q a (src c zV) a (src c zV) imm (l j c) (r j c)))=⊤ := by
@@ -310,8 +318,8 @@ theorem MaterialKernelPatch.full_group_neighborhood
   · intro j
     refine ⟨(same j).2,(same j).1,?_⟩
     intro h ν i k
-    rw [(same j).1]
-    exact P.signedMaterialCubic_entry b hf q a ha w.1 hx imm (l j w) (r j w) h ν i k
+    exact (congrArg (fun t : Label → Table => t h ν i k) (same j).1).trans
+      (P.signedMaterialCubic_entry b hf q a ha w.1 hx imm (l j w) (r j w) h ν i k)
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/

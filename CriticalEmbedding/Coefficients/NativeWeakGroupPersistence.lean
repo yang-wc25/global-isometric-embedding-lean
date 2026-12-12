@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeRegisteredSchurTuples
-import CriticalEmbedding.Coefficients.NativeSignedWeakReaders
+import CriticalEmbedding.Coefficients.NativeOriginalStressFrame
 
 /-! The elected weak functionals at nearby marks are tested on a fixed
 basis of the actual held domain. Their values there are the material
@@ -19,13 +18,13 @@ section WeakCoordinates
 
 variable {U Y I : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup Y] [Module ℝ Y]
 
-def weakBasisRead (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) :
+def weakBasisRead (d : Module.Basis I ℝ U) (T : U →ₗ[ℝ] Y) :
     Module.Dual ℝ Y →ₗ[ℝ] (I → ℝ) where
   toFun L i := L (T (d i))
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem weakBasisRead_injective (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto : Surjective T) :
+theorem weakBasisRead_injective (d : Module.Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto : Surjective T) :
     Injective (weakBasisRead d T) := by
   intro L L' h
   have all : L.comp T=L'.comp T := d.ext fun i => congrFun h i
@@ -49,7 +48,7 @@ theorem onto_of_same_kernel_dimension {W : Type*} [AddCommGroup W] [Module ℝ W
 open neighborhood. The normal fiber enters only at the center. -/
 private theorem independent_basis_values_near {Z J : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [Fintype I] [Fintype J]
-    (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto : Surjective T)
+    (d : Module.Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto : Surjective T)
     (r : J → Module.Dual ℝ Y) (ind : LinearIndependent ℝ r)
     {A : Set Z} {z : Z} (op : IsOpen A) (hz : z ∈ A)
     (values : Z → J → I → ℝ) (base : ∀ j, weakBasisRead d T (r j) = values z j)
@@ -68,7 +67,7 @@ private theorem independent_basis_values_near {Z J : Type*}
   exact ⟨V,opened,⟨hz,initial⟩,inter_subset_left,fun j => (sm j).mono inter_subset_left,fun _ h => h.2⟩
 
 private theorem physical_basis_value {V W : Type*} [AddCommGroup V] [Module ℝ V]
-    (d : Basis I ℝ U) (e : U ≃ₗ[ℝ] V) (A : V →ₗ[ℝ] Y) (coord : W → Y) (f : U → W)
+    (d : Module.Basis I ℝ U) (e : U ≃ₗ[ℝ] V) (A : V →ₗ[ℝ] Y) (coord : W → Y) (f : U → W)
     (agrees : ∀ v, A v = coord (f (e.symm v))) (r : Module.Dual ℝ Y) (values : I → ℝ)
     (read : weakBasisRead d (A.comp e.toLinearMap) r = values) (i : I) :
     r (coord (f (d i))) = values i := by
@@ -77,8 +76,24 @@ private theorem physical_basis_value {V W : Type*} [AddCommGroup V] [Module ℝ 
   rw [agrees,e.symm_apply_apply] at h
   exact h
 
-end WeakCoordinates
+private theorem independent_weak_transport {W J : Type*} [AddCommGroup W] [Module ℝ W]
+    (R : Module.Dual ℝ Y →ₗ[ℝ] (I → ℝ)) (r : J → Module.Dual ℝ Y)
+    (v : J → I → ℝ) (eq : ∀ j, R (r j) = v j)
+    (ind : LinearIndependent ℝ v) (T : W →ₗ[ℝ] Y) (onto : Surjective T) :
+    LinearIndependent ℝ (fun j => (r j).comp T) := by
+  have hd : LinearIndependent ℝ (R ∘ r) := by
+    rw [show R ∘ r = v from funext eq]
+    exact ind
+  have hi : Injective T.dualMap := by
+    intro a b h
+    apply LinearMap.ext
+    intro y
+    obtain ⟨w,rfl⟩ := onto y
+    exact DFunLike.congr_fun h w
+  have hr : LinearIndependent ℝ r := LinearIndependent.of_comp R hd
+  exact hr.map' T.dualMap (LinearMap.ker_eq_bot.mpr hi)
 
+end WeakCoordinates
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -92,13 +107,14 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -108,7 +124,6 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 section
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -119,8 +134,18 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
-attribute [local instance] oldNorm oldSpace oldFinite
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+
+set_option quotPrecheck false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -130,109 +155,62 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
   (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation:max "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
 
 open CategoryTheory
 open scoped Manifold
 
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
-local notation:max "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+local notation "SF" => SymmetricSquare Model
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
-local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation:max "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-
-local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
-
+local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
 open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
+
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
-local notation:max "Point" P:arg => (ChartSpace×Velocities P)
-local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))
-local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
+local notation:max "BaseOp" P:arg => ((P).compression (P).center)
+local notation:max "ModelKer" P:arg => (BaseOp P).ker
 local notation:max "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
-local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" basisArg:arg patchData:arg s:arg =>
-  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance weakNeighborhoodFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-
-
-local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
-local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-local notation:max "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
-local notation "Dim" => (n-(pencilTestDim 96 n+1))
-
-local notation "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
-local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
+local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
+local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation:max "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
+set_option maxHeartbeats 900000 in
 theorem MaterialKernelPatch.cubicCompression_onto_near (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (x : ChartSpace) (hx : (q,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (onto : Surjective (AtCompression q a ha imm)) : Surjective (AtCompression q x hx imm) := by
   let sa := P.within_support (materialRawDecode (n := n) q,a) ha
   let sx := P.within_support (materialRawDecode (n := n) q,x) hx
   let e := (P.formEquiv b (MarkAt q a) sa).symm.trans (P.formEquiv b (MarkAt q x) sx)
-  let chart (y : ChartSpace) (hy : (q,y)∈P.rawSource) :
-      ModelKer P ≃ₗ[ℝ] (AtCompression q y hy imm).ker :=
-    let h := P.registeredOrderedFrame_image b q (MarkAt q y) hy imm
-    (LinearEquiv.ofInjective (P.registeredOrderedFrame b q (MarkAt q y) hy)
-      h.1).trans (LinearEquiv.ofEq _ _ h.2)
   exact onto_of_same_kernel_dimension (AtCompression q a ha imm)
-    (AtCompression q x hx imm) e ((chart a ha).symm.trans (chart x hx)) onto
+    (AtCompression q x hx imm) e (P.frameBetweenMarks b q a ha x hx imm) onto
 
 section Family
 
@@ -248,18 +226,39 @@ def MaterialKernelPatch.weakBasisValues (q : Parameter) (x : ChartSpace) (u v : 
 theorem MaterialKernelPatch.weakBasisValues_read (q : Parameter) (x : ChartSpace)
     (hx : (q,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (onto : Surjective (AtCompression q x hx imm)) (u : Cov)
-    (v : rightAt (Forms b P (MarkAt q x)) (AtCompression q x hx imm) u) :
+    (v : rightAt (Forms (MarkAt q x)) (AtCompression q x hx imm) u) :
     let s := MarkAt q x
     let hs := P.within_support (materialRawDecode (n := n) q,x) hx
     let C' := AtCompression q x hx imm
     let T := C'.comp (P.formEquiv b s hs).toLinearMap
-    weakBasisRead (finBasis ℝ P.domain) T (weakReading (Forms b P s) C' onto u v)=
+    weakBasisRead (finBasis ℝ P.domain) T (weakReading (Forms s) C' onto u v)=
       P.weakBasisValues b q x u v.val := by
   intro s hs C' T
   funext k
-  exact weakReading_apply (Forms b P s) C' onto u v (P.formEquiv b s hs (finBasis ℝ P.domain k))
+  exact weakReading_apply (Forms s) C' onto u v (P.formEquiv b s hs (finBasis ℝ P.domain k))
+
+section InputRegularity
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance cubicFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance cubicOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
 
 set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.weakBasisValues_smooth (q : Parameter)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
@@ -275,6 +274,9 @@ private theorem MaterialKernelPatch.weakBasisValues_smooth (q : Parameter)
   exact contDiffOn_pi.mpr fun i =>
     ((cub.clm_apply (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Z => finBasis ℝ P.domain i) A)).clm_apply us).clm_apply vs
 
+end InputRegularity
+
+set_option maxHeartbeats 1500000 in
 /-- Shrink a neighborhood carrying nominated right directions only
 once for all groups. Their true weak readings are linearly independent
 on each original normal space. The complete fixed held-basis table is
@@ -287,12 +289,12 @@ theorem MaterialKernelPatch.weak_group_window
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
     (u : G → Z → Cov) (r : G → Z → Fin 2 → Cov)
     (su : ∀ j,ContDiffOn ℝ ∞ (u j) A) (sr : ∀ j i,ContDiffOn ℝ ∞ (fun w => r j w i) A)
-    (right : ∀ w (hw : w∈A) j i,r j w i∈rightAt (Forms b P (MarkAt q (x w)))
+    (right : ∀ w (hw : w∈A) j i,r j w i∈rightAt (Forms (MarkAt q (x w)))
       (AtCompression q (x w) (admitted w hw) imm) (u j w)) :
     let a := x z₀
     let ha := admitted z₀ hz
     let C₀ := AtCompression q a ha imm
-    let W₀ := Forms b P (MarkAt q a)
+    let W₀ := Forms (MarkAt q a)
     ∀ (onto : Surjective C₀),
       LinearIndependent ℝ (fun i : G × Fin 2 => weakReading W₀ C₀ onto (u i.1 z₀) ⟨r i.1 z₀ i.2,right z₀ hz i.1 i.2⟩) →
         ∃ A' : Set Z,IsOpen A' ∧ z₀∈A' ∧ A'⊆A ∧
@@ -300,8 +302,9 @@ theorem MaterialKernelPatch.weak_group_window
           ∀ w∈A',∃ hw : w∈A,∃ onto' : Surjective (AtCompression q (x w) (admitted w hw) imm),
             let h := P.within_support (materialRawDecode (n := n) q,x w) (admitted w hw)
             let s := MarkAt q (x w)
-            let R := fun i : G × Fin 2 => P.physicalWeakReading b q s h imm onto' (u i.1 w)
-              ⟨r i.1 w i.2,right w hw i.1 i.2⟩
+            let R := fun i : G × Fin 2 =>
+              (weakReading (Forms s) (AtCompression q (x w) (admitted w hw) imm) onto'
+                (u i.1 w) ⟨r i.1 w i.2,right w hw i.1 i.2⟩).comp (P.normalCoord s imm).toLinearMap
             LinearIndependent ℝ R ∧ ∀ i k,R i (MC radius B (materialRawDecode (n := n) q) (sprayMark ord (μ (x w)))
               (P.heldCoord (x w) h (finBasis ℝ P.domain k)))=P.weakBasisValues b q (x w) (u i.1 w) (r i.1 w i.2) k := by
   intro a ha C₀ W₀ onto weak
@@ -324,20 +327,17 @@ theorem MaterialKernelPatch.weak_group_window
   have onto' := P.cubicCompression_onto_near b q a ha (x w) hx imm onto
   let f' := P.formEquiv b s hs
   let R' := weakBasisRead (finBasis ℝ P.domain) (C'.comp f'.toLinearMap)
-  let vec (i : G × Fin 2) : rightAt (Forms b P s) C' (u i.1 w) := ⟨r i.1 w i.2,right w hwA i.1 i.2⟩
-  let λ' (i : G × Fin 2) := weakReading (Forms b P s) C' onto' (u i.1 w) (vec i)
-  have eq (i : G × Fin 2) : R' (λ' i)=vals w i :=
+  let vec (i : G × Fin 2) : rightAt (Forms s) C' (u i.1 w) := ⟨r i.1 w i.2,right w hwA i.1 i.2⟩
+  let readsAt (i : G × Fin 2) := weakReading (Forms s) C' onto' (u i.1 w) (vec i)
+  have eq (i : G × Fin 2) : R' (readsAt i)=vals w i :=
     P.weakBasisValues_read b q (x w) hx imm onto' _ (vec i)
-  have ind : LinearIndependent ℝ (R' ∘ λ') := by
-    rw [show R' ∘ λ' = vals w from funext eq]
-    exact independentAt w hw
-  have independent := P.physicalWeakReading_independent b q s hs imm onto' (fun i : G × Fin 2 => u i.1 w) vec
-    (LinearIndependent.of_comp R' ind)
-  refine ⟨hwA,onto',independent,?_⟩
+  have ind := independent_weak_transport R' readsAt (vals w) eq (independentAt w hw)
+    (P.normalCoord s imm).toLinearMap (P.normalCoord s imm).surjective
+  refine ⟨hwA,onto',ind,?_⟩
   intro i k
   exact physical_basis_value (finBasis ℝ P.domain) f' C' (P.normalCoord s imm)
     (fun t => MC radius B (materialRawDecode (n := n) q) (sprayMark ord (μ (x w)))
-      (P.heldCoord (x w) hs t)) (fun _ => rfl) (λ' i) (vals w i) (eq i) k
+      (P.heldCoord (x w) hs t)) (fun _ => rfl) (readsAt i) (vals w i) (eq i) k
 
 end Family
 end MaterialPatchProofs
