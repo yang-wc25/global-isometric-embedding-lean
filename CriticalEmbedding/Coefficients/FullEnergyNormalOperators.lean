@@ -595,25 +595,62 @@ private abbrev normalRoomPrimitiveLaw {B : Type} {X I : Type*}
     (⟨T.proj (e w),(T.primitive (e w)).val⟩ : Σ t : B, N t) =
       ⟨w.val.1,ξ w.val.1 (normalPullbackPrimitive S p w)⟩
 
-/-- All entries are supplied together by the original regular-energy
-generator cover. The last coordinate identity is imposed at each
-point of the chart domain. -/
-structure FullRoomOrientation where
-  atlas : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim)
-  coefficient : ∀ t : Disc,orient t ≃+ costalk trueGood t.val cDim
-  cover : Lift ≃ₜ atlas.Total
-  project : ∀ w : Lift,atlas.proj (cover w)=w.val.1
-  minus : ∀ w : Lift,cover (deckFull w)=atlas.deck (cover w)
-  primitive : normalRoomPrimitiveLaw (B := ↥Disc) (X := Mk) (I := Mk)
+-- Build the field types in the abstract cover before inserting the energy
+-- spaces. The public constructor still takes all eight original entries.
+private structure NormalOrientationFields where
+  atlasType : Type
+  coefficientType : Type
+  coverType : atlasType → Type
+  projectionLaw : ∀ T, coverType T → Prop
+  minusLaw : ∀ T, coverType T → Prop
+  primitiveLaw : ∀ T, coefficientType → coverType T → Prop
+  domainLaw : atlasType → Prop
+  readingLaw : atlasType → Prop
+
+private abbrev orientationFieldsOfCover {B X I : Type}
+    [TopologicalSpace X] [TopologicalSpace B]
+    {L : X → Type} [gL : ∀ x, AddCommGroup (L x)]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (S₀ : Atlas (ι := I) L) (p : B → X)
+    (dom : (B → Set B) → Prop) (reads : Atlas (ι := B) N → Prop) :
+    NormalOrientationFields where
+  atlasType := Atlas (ι := B) N
+  coefficientType := ∀ t, L (p t) ≃+ N t
+  coverType := fun T => Atlas.PullbackTotal S₀ p ≃ₜ T.Total
+  projectionLaw := fun T e => ∀ w : Atlas.PullbackTotal S₀ p, T.proj (e w) = w.val.1
+  minusLaw := fun T e => ∀ w : Atlas.PullbackTotal S₀ p, e (Atlas.pullbackNeg S₀ p w) = T.deck (e w)
+  primitiveLaw := fun T ξ e => normalRoomPrimitiveLaw S₀ p T ξ e
+  domainLaw := fun T => dom T.domain
+  readingLaw := reads
+
+private abbrev normalNativeFields : NormalOrientationFields :=
+  orientationFieldsOfCover (B := ↥Disc) (X := Mk) (I := Mk)
     (L := fun m₀ : Mk => ↥(Orientation m₀))
     (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
     (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
     (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    full μ atlas coefficient cover
-  domain : roomChartDomain (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt)
-    (topP := roomTop) (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain) atlas.domain
-  read : normalRoomReadLaw (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H keptOpen atlas
+    full μ
+    (roomChartDomain (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt)
+      (topP := roomTop) (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain))
+    (normalRoomReadLaw (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H keptOpen)
+
+local notation "roomFields" => normalNativeFields (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H
+
+/-- All entries are supplied together by the original regular-energy
+generator cover. The last coordinate identity is imposed at each
+point of the chart domain. -/
+structure FullRoomOrientation where
+  atlas : (roomFields).atlasType
+  coefficient : (roomFields).coefficientType
+  cover : (roomFields).coverType atlas
+  project : (roomFields).projectionLaw atlas cover
+  minus : (roomFields).minusLaw atlas cover
+  primitive : (roomFields).primitiveLaw atlas coefficient cover
+  domain : (roomFields).domainLaw atlas
+  read : (roomFields).readingLaw atlas
 
 local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames L
