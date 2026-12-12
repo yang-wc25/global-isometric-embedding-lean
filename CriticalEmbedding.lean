@@ -14501,6 +14501,28 @@ private theorem registered_mode_sums {h A g B K E₀ S₀ velocity error loss : 
       (mul_nonneg (Real.rpow_nonneg hh.le _) (Real.rpow_nonneg vv.le _))),
     paid.2.trans (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg hh.le _))⟩
 
+/-- A common amplitude allowance for the returned seeds. The number of
+primary carriers is charged at its preselected coefficient. -/
+def registeredReturnSeedPrice (count : ℝ≥0) (c : MixedStageRates) (i : Fin 3)
+    (h δ : ℝ) : ℝ :=
+  ((c.cut:ℝ)*(1+2*(count:ℝ))^(i.val+2)*c.seed)*h^(-(1/160:ℝ))*δ^(-3*(i.val:ℝ)/2)
+
+private theorem registered_return_seed_price (count actual : ℝ≥0) (c : MixedStageRates)
+    (i : Fin 3) (h δ loss : ℝ) (hp : 0 < h) (small : h ≤ 1) (hd : 0 ≤ δ)
+    (many : actual ≤ count) (tight : loss ≤ 1/160) :
+    ((c.cut:ℝ)*(1+2*(actual:ℝ))^(i.val+2)*c.seed)*h^(-loss)*δ^(-3*(i.val:ℝ)/2) ≤
+      registeredReturnSeedPrice count c i h δ := by
+  unfold registeredReturnSeedPrice
+  have crowded : 1+2*(actual:ℝ) ≤ 1+2*(count:ℝ) :=
+    add_le_add (le_refl (1:ℝ)) (mul_le_mul_of_nonneg_left (NNReal.coe_le_coe.mpr many) (by norm_num))
+  have front : (c.cut:ℝ)*(1+2*(actual:ℝ))^(i.val+2)*c.seed ≤
+      (c.cut:ℝ)*(1+2*(count:ℝ))^(i.val+2)*c.seed :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ (by positivity) crowded _) c.cut.2) c.seed.2
+  exact mul_le_mul_of_nonneg_right (mul_le_mul front
+    (Real.rpow_le_rpow_of_exponent_ge hp small (neg_le_neg tight))
+    (Real.rpow_nonneg hp.le _) (by positivity)) (Real.rpow_nonneg hd _)
+
 namespace MixedStageInput
 variable {L : MixedPhysicalSite κ «ι» n M} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ}
   {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3} {cover : MixedPrimaryCover L U}
@@ -14573,11 +14595,70 @@ def registeredPaidStage
     exact (add_le_add (mean.2 b z hz k hk) (pay k hk).2).trans_eq
       (by rw [←add_mul,show (3:ℝ)+1 = 4 by norm_num] <;> rfl)
 
+theorem registeredPaidStage_output
+    (tight : c.cutLoss+((i.val+2:ℕ):ℝ)*cover.loss+c.seedLoss ≤ 1/160)
+    (discount : let bill := mixedChainPrices (q:=q) j β basis L R c m depth (i.val+2) cover.countRate
+      bill.1*L.amplitude^(3/160:ℝ) ≤ 1 ∧ bill.2*L.amplitude^(3/160:ℝ) ≤ 1)
+    (mean : S₀.RegisteredMeanBounds j β basis) :
+    (S₀.registeredPaidStage j β basis tight discount mean).output = S₀.output j β basis := rfl
+
+/-- Count a returned mode only once, including when both quadratures
+are supported at the observation. -/
+def supportedReturnModes (x : M) : Finset (Fin S₀.count) := by
+  classical
+  exact Finset.univ.filter (fun a =>
+    x ∈ tsupport ((S₀.output j β basis).weight.realField a) ∨
+    x ∈ tsupport ((S₀.output j β basis).weight.imagField a))
+
+theorem supportedReturnModes_carried (x : M) {a : Fin S₀.count}
+    (ha : a ∈ S₀.supportedReturnModes j β basis x) :
+    x ∈ (L.chart (S₀.words a).source).symm '' (S₀.words a).body ∧
+    x ∈ L.window (S₀.words a).source := by
+  classical
+  have hit : x ∈ (L.chart (S₀.words a).source).symm '' (S₀.words a).body := by
+    unfold supportedReturnModes at ha
+    rcases (Finset.mem_filter.mp ha).2 with h | h
+    · exact (S₀.piece j β basis a).paid.realSupport h
+    · exact (S₀.piece j β basis a).paid.imagSupport h
+  have outer : (S₀.words a).body ⊆ (S₀.words a).outerBody :=
+    mixedWordBody_subset (S₀.words a).forcing (S₀.geometry a).compact.isClosed (S₀.geometry a).input.2.2.1
+  exact ⟨hit,S₀.inWindow a (Set.image_mono outer hit)⟩
+
+def supportedReturnSeed (x : M) : ℝ :=
+  ∑ a ∈ S₀.supportedReturnModes j β basis x, (S₀.words a).seed
+
+theorem supportedReturnSeed_le {count : ℝ≥0} (many : cover.countRate ≤ count)
+    (tight : c.cutLoss+((i.val+2:ℕ):ℝ)*cover.loss+c.seedLoss ≤ 1/160)
+    (b : «ι») (z : E n) (hz : z ∈ L.obs b)
+    (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
+    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) :
+    S₀.supportedReturnSeed j β basis ((L.chart b).symm z) ≤
+      registeredReturnSeedPrice count c i L.amplitude L.δ := by
+  classical
+  let active := activeIntegerPacketModes L.chart (fun a ↦ (S₀.words a).source)
+    (fun a ↦ (S₀.words a).body) b z
+  have sub : S₀.supportedReturnModes j β basis ((L.chart b).symm z) ⊆ active := by
+    intro a ha
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(S₀.supportedReturnModes_carried j β basis _ ha).1⟩
+  have bound : S₀.supportedReturnSeed j β basis ((L.chart b).symm z) ≤
+      ∑ a ∈ active, (S₀.words a).seed :=
+    Finset.sum_le_sum_of_subset_of_nonneg sub (fun a _ _ => (S₀.geometry a).seed_pos.le)
+  have hv : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  exact (bound.trans (S₀.seedSum j β basis b z hz priorB priorC)).trans
+    (registered_return_seed_price count cover.countRate c i L.amplitude L.δ _
+      L.positive L.small hv.le many tight)
+
 end MixedStageInput
 
 #print axioms registered_block_budgets
 #print axioms registered_mixed_discount
 #print axioms registered_grid_loss
+#print axioms registeredReturnSeedPrice
+#print axioms MixedStageInput.registeredPaidStage_output
+#print axioms MixedStageInput.supportedReturnModes
+#print axioms MixedStageInput.supportedReturnModes_carried
+#print axioms MixedStageInput.supportedReturnSeed
+#print axioms MixedStageInput.supportedReturnSeed_le
 #print axioms MixedStageInput.registeredPaidStage
 
 end CriticalEmbedding.Convergence
@@ -22840,6 +22921,40 @@ theorem RegisteredFeedbackHistory.packet
     (fun _ => ⟨le_rfl,le_rfl⟩)
 
 #print axioms RegisteredFeedbackHistory.packet
+
+/-- The three finite sums use the same observation and the actual
+incoming outputs. The shorter first solve and the enlarged later
+coefficients have the same amplitude loss allowance. -/
+theorem RegisteredFeedbackHistory.supported_seed_sum
+    (history : fixed₁) (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (a : «ι») (z : X) (hz : z ∈ (L).obs a) :
+    let x := ((L).chart a).symm z
+    history.second.supportedReturnSeed j β basis x +
+      history.third.supportedReturnSeed j β basis x +
+      history.fourth.supportedReturnSeed j β basis x ≤
+    registeredReturnSeedPrice rawCost.primaryCount.coefficient tariff₀ 0 (L).amplitude (L).δ +
+      registeredReturnSeedPrice rawCost.primaryCount.coefficient (rates₁ 1) 1 (L).amplitude (L).δ +
+      registeredReturnSeedPrice rawCost.primaryCount.coefficient (rates₁ 2) 2 (L).amplitude (L).δ := by
+  intro x
+  have sameParams : P₁ = P := (registered_quadratic_velocity_purchase (q:=q) j β basis site r m rawRates rawCost).1
+  have loss' : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ₁ := by rw [sameParams]; exact loss
+  have original := registered_grid_loss (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m R Q (nativeGridCountRate «ι» n) 0 cover.loss loss
+  have tight (i : Fin 3) := registered_grid_loss (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m R next₀ (nativeGridCountRate «ι» n) i cover.loss loss'
+  have useB := history.second.uses_source j β basis
+  have useC := history.third.uses_source j β basis
+  have b₂ := history.second.supportedReturnSeed_le j β basis many original a z hz
+    (fun h => False.elim ((by decide : ¬ 1 ≤ (0:Fin 3).val) h))
+    (fun h => False.elim ((by decide : ¬ 2 ≤ (0:Fin 3).val) h))
+  have b₃ := history.third.supportedReturnSeed_le j β basis many (tight 1) a z hz
+    (fun _ => useB) (fun h => False.elim ((by decide : ¬ 2 ≤ (1:Fin 3).val) h))
+  have b₄ := history.fourth.supportedReturnSeed_le j β basis many (tight 2) a z hz
+    (fun _ => useB) (fun _ => useC)
+  exact add_le_add (add_le_add b₂ b₃) b₄
+
+#print axioms RegisteredFeedbackHistory.supported_seed_sum
 
 open Coefficients.FlagStarRows.SmallPaths
 
