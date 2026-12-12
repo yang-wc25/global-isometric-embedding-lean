@@ -107,6 +107,7 @@ local notation "Tv" => RelativeCarrierResolution.vertical G R
 local notation "B" => RelativeCarrierResolution.columnGrid G R
 local notation "diagS" => diagonal τ N
 local notation "diagT" => columnAt G R c
+section CutBounds
 variable (A : NestedFlagHomotopies.System τ G N c)
 
 theorem cutValue_below {n b : ℕ} {z : diagS n} (h : BelowRow b z.val) :
@@ -136,6 +137,8 @@ theorem cutValue_top {n r k : ℕ} (sum : r+k=n) (z : diagS n) (h : BelowRow (r+
       by_contra h'
       apply ne
       apply Prod.ext <;> omega
+
+end CutBounds
 
 def signedSlot {n : ℕ} (r k : ℕ) (total : r+k=n) (z : Signed τ N r k) : diagS n :=
   ⟨Pi.single r (Pi.single k z),by
