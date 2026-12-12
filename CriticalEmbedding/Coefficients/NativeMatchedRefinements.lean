@@ -438,7 +438,7 @@ private theorem separatedDiscriminant : T2Space ↥smallDisc :=
 
 theorem matched_augmentation_isIso (j : ℕ) :
     IsIso (HomologicalComplex.homologyMap (NestedCarrierResolution.augmentation τ Γ) j) :=
-  pairedMarkedIso (D₁ := ↥smallDisc) (P := TopCat.of remaining) (K := Idx) full ν
+  pairedMarkedIso (D₁ := ↥smallDisc) (P := TopCat.of remaining) («K» := Idx) full ν
     (separatedDiscriminant (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)
     (fun i : Idx => feet i) Γ (exact_foot (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
     (finite_lower (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames) j
