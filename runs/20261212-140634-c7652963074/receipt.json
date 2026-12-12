@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797084394756",
+  "timestamp_utc": "2026-12-12T14:34:36Z",
+  "commit_sha": "5421111cad76e49bc9ab8e095e186d44b633d518",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyCarrierFoot",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoomGuard",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoomGuard_near",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoom_sign",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.FullEnergyRoomIndex",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoom_mark",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoom_augmentation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/FullEnergyCarrierAugmentation.lean": {
+      "bytes": 26437,
+      "git_blob_sha": "3b2e4c65f3d82405ed8f04b118109a2f4cf51ffa"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation",
+      "exit_code": 1,
+      "duration_sec": 1665.49,
+      "output_bytes": 1445190
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1695.92
+}
