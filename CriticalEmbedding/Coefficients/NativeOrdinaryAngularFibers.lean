@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeOriginalMovingRows
+import CriticalEmbedding.SignedPencils.P04.OpenedPhysicalKernels
 import CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
 
 /-! Parameterize all the ordinary angular directions along the selected
@@ -9,7 +9,7 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Filter Set Function Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Phase1
 open scoped Classical ContDiff Topology InnerProductSpace
 
 section Graph
@@ -67,8 +67,11 @@ theorem original_full_angular_zero_chart
   have tb : take (base,0)=((c,t₀),(0:K)) := by simp [take,base]
   have F0 : F (base,0)=0 := by change S (take (base,0))=0; rw [tb]; exact central.self_of_nhds
   have stAt : ContinuousAt take (base,(0:Z)) := st.continuous.continuousAt
+  have nearTake : ∀ᶠ z in 𝓝 (take (base,0)), ContDiffAt ℝ ∞ S z := by
+    rw [tb]
+    exact smooth
   have sF : ∀ᶠ w in 𝓝 (base,(0:Z)),ContDiffAt ℝ ∞ F w :=
-    (stAt.tendsto.eventually (tb.symm ▸ smooth)).mono fun w hw => hw.comp w st.contDiffAt
+    (stAt.tendsto.eventually nearTake).mono fun w hw => hw.comp w st.contDiffAt
   have der : HasFDerivAt (fun a : Z => F (base,a)) (ContinuousLinearMap.id ℝ Z) 0 := by
     have h := (show HasFDerivAt (fun k => S ((c,t₀),k)) N (R 0) from by simpa only [map_zero] using normal).comp
       (0:Z) R.hasFDerivAt
@@ -94,7 +97,9 @@ theorem original_full_angular_zero_chart
   have dec : Continuous decompose :=
     (continuous_fst.prodMk (free.continuous.comp continuous_snd)).prodMk (N.continuous.comp continuous_snd)
   have atBase : decompose ((c,t₀),(0:K))=(base,0) := by simp [decompose,free,base]
-  have nearby := (dec.tendsto ((c,t₀),(0:K))).eventually (atBase.symm ▸ onlyOne)
+  have td : Tendsto decompose (𝓝 ((c,t₀),(0:K))) (𝓝 (base,0)) := by
+    simpa only [atBase] using dec.tendsto ((c,t₀),(0:K))
+  have nearby := td.eventually onlyOne
   refine ⟨R,inverse,angle,?_,fun z => originalAngularFreePart_of_split N R inverse z.2 (g z),?_,?_⟩
   · filter_upwards [along,central] with t hr ht
     have eq : F (centerLine t)=F (base,0) := calc
@@ -109,7 +114,7 @@ theorem original_full_angular_zero_chart
     have split := originalAngularFreePart_split N R inverse z.2
     have form : F (decompose z)=S z := by
       change S (z.1,(free z.2:K)+R (N z.2))=S z
-      rw [split]
+      exact congrArg (fun k : K => S (z.1,k)) split
     change F (decompose z)=F (base,0) ↔ g (z.1,free z.2)=N z.2 at h
     have unique : S z=0 ↔ g (z.1,free z.2)=N z.2 := by simpa only [form,F0] using h
     constructor
@@ -121,7 +126,8 @@ theorem original_full_angular_zero_chart
       apply unique.mpr
       have eq := congrArg N hz
       change N z.2=N ((free z.2:K)+R (g (z.1,free z.2))) at eq
-      rw [map_add,(free z.2).property,zero_add,show N (R (g (z.1,free z.2)))=g (z.1,free z.2) from
+      have hfree : N (free z.2 : K) = 0 := (free z.2).property
+      rw [map_add,hfree,zero_add,show N (R (g (z.1,free z.2)))=g (z.1,free z.2) from
         DFunLike.congr_fun inverse _] at eq
       exact eq.symm
 
@@ -131,6 +137,31 @@ section Rows
 variable {P X H : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+
+/-- Eliminating the range component changes a test vector only by a column
+of the current pencil, so the projected left row recovers the given one. -/
+private theorem angular_left_recovery (B C : X →L[ℝ] H)
+    (pivot : (rankQBlockA B C).IsInvertible) (l : H) (hl : ∀ x, ⟪l,C x⟫_ℝ = 0) :
+    schurCokernelGraph B C (B.rangeᗮ.orthogonalProjectionOnto l) = l := by
+  apply (InnerProductSpace.toDual ℝ H).injective
+  ext y
+  let u := (rankQBlockA B C).inverse (B.range.orthogonalProjectionOnto y)
+  let x := rankQRangeSection B u
+  have perp : y - C x ∈ B.rangeᗮ := by
+    apply B.range.orthogonalProjectionOnto_eq_zero_iff.mp
+    rw [map_sub]
+    change B.range.orthogonalProjectionOnto y - rankQBlockA B C u = 0
+    exact sub_eq_zero.mpr (pivot.self_apply_inverse _).symm
+  have proj : (schurCokernelProjection B C y : H) = y - C x := by
+    have h : schurCokernelProjection B C y = B.rangeᗮ.orthogonalProjectionOnto (y - C x) := by
+      rw [map_sub]
+      rfl
+    rw [h]
+    exact congrArg Subtype.val
+      (B.rangeᗮ.orthogonalProjectionOnto_mem_subspace_eq_self ⟨y - C x,perp⟩)
+  change ⟪schurCokernelGraph B C (B.rangeᗮ.orthogonalProjectionOnto l),y⟫_ℝ = ⟪l,y⟫_ℝ
+  rw [schurCokernelGraph_inner,B.rangeᗮ.inner_orthogonalProjectionOnto_eq_of_mem_right,
+    proj,inner_sub_right,hl,sub_zero]
 
 private theorem schur_zero_iff_ordinary (B C : X →L[ℝ] H)
     (pivot : (rankQBlockA B C).IsInvertible) (two : finrank ℝ B.ker=2) :
@@ -145,13 +176,14 @@ private theorem schur_zero_iff_ordinary (B C : X →L[ℝ] H)
 theorem original_angular_free_dimension (B : X →L[ℝ] H) (K : Submodule ℝ X)
     (N : K →L[ℝ] (B.ker →L[ℝ] B.rangeᗮ)) (onto : Surjective N) (sq : finrank ℝ X=finrank ℝ H)
     (two : finrank ℝ B.ker=2) : finrank ℝ N.ker+4=finrank ℝ K := by
-  have index := B.toLinearMap.finrank_range_add_finrank_ker
+  have index : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ X :=
+    B.toLinearMap.finrank_range_add_finrank_ker
   have orth := B.range.finrank_add_finrank_orthogonal
   have cok : finrank ℝ B.rangeᗮ=2 := by omega
   have equivalence : (B.ker →ₗ[ℝ] B.rangeᗮ) ≃ₗ[ℝ] (B.ker →L[ℝ] B.rangeᗮ) :=
     LinearMap.toContinuousLinearMap
   have bill : finrank ℝ (B.ker →L[ℝ] B.rangeᗮ)=4 := by
-    rw [←equivalence.finrank_eq,Module.finrank_linearMap,two,cok]
+    rw [←equivalence.finrank_eq,Module.finrank_linearMap,two,cok] <;> norm_num
   have full : N.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr onto
   have total := N.toLinearMap.finrank_range_add_finrank_ker
   rw [full,finrank_top,bill] at total
@@ -204,7 +236,10 @@ theorem original_ordinary_free_angle_rows
       ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))⟩
   have piv : ∀ᶠ z in 𝓝 center,(rankQBlockA B (operator z)).IsInvertible := by
     have cont := (rankQBlockA_contDiff B).continuous.continuousAt.comp field.self_of_nhds.2.continuousAt
-    exact cont.eventually ((zeroBase.symm ▸ pi₀ : (rankQBlockA B (operator center)).IsInvertible).eventually_nhds)
+    have pivBase : (rankQBlockA B (operator center)).IsInvertible := by
+      rw [zeroBase]
+      exact pi₀
+    exact cont.eventually pivBase.eventually_nhds
   have localS := (field.and piv).mono fun z hz => (rankQSchur_contDiffAt B _ hz.2).comp z hz.1.2
   let inject := (A c).comp K.subtypeL
   have op_eq (k : K) : operator ((c,t₀),k)=B+inject k := (A c).map_add _ _
@@ -228,29 +263,32 @@ theorem original_ordinary_free_angle_rows
   have ab : angle base=0 := anchor.self_of_nhds
   have actBase : act base=center := Prod.ext rfl ab
   have actCont : ContinuousAt act base := continuousAt_fst.prodMk localA.self_of_nhds.1.continuousAt
-  have prop := actCont.tendsto.eventually (actBase.symm ▸ (field.and piv))
+  have ta : Tendsto act (𝓝 base) (𝓝 center) := by
+    simpa only [actBase] using actCont.tendsto
+  have prop := ta.eventually (field.and piv)
   have lineTime : ContinuousAt (fun z : (P×ℝ)×V => z.1.2) base := continuousAt_snd.comp continuousAt_fst
-  have useRef := lineTime.tendsto.eventually ((reference.and pivotLine).and zeroLine)
+  have useRef := lineTime.tendsto.eventually reference
   have all : ∀ᶠ z in 𝓝 base,
       (∀ i,ContDiffAt ℝ ∞ (fun w => right w i) z) ∧ (∀ i,ContDiffAt ℝ ∞ (fun w => left w i) z) ∧
       finrank ℝ (C z).ker=2 ∧ (∀ i,C z (right z i)=0) ∧ ∀ i x,⟪left z i,C z x⟫_ℝ=0 := by
     filter_upwards [prop,localA,useRef] with z h data ref
     have st := (contDiffAt_snd.comp z contDiffAt_fst : ContDiffAt ℝ ∞ (fun w : (P×ℝ)×V => w.1.2) z)
     have sr : ContDiffAt ℝ ∞ C z := h.1.2.comp z (contDiffAt_fst.prodMk data.1)
-    have hp₀ : (rankQBlockA B (C₀ z.1.2)).IsInvertible := by
-      simpa only [operator,central,C₀,Submodule.coe_zero,add_zero] using ref.1.2
-    have sz : rankQSchur B (C₀ z.1.2)=0 := by
-      simpa only [S,operator,central,C₀,Submodule.coe_zero,add_zero] using ref.2
-    have transports (i : Fin 2) := original_schur_pair_transport B (C₀ z.1.2) (C z)
-      hp₀ h.2 (data.2.trans sz.symm) (r z.1.2 i) (l z.1.2 i)
-      (ref.1.1.2.2.2.2.1 i) (ref.1.1.2.2.2.2.2 i)
+    have zeroS : rankQSchur B (C z) = 0 := data.2
+    have kr (i : Fin 2) : C z (right z i) = 0 := by
+      apply (rankQKernelGraph_mem_ker_iff B (C z) h.2 (rankQKernelProjection B (r z.1.2 i))).mpr
+      simp only [zeroS, ContinuousLinearMap.zero_apply]
+    have kl (i : Fin 2) (x : X) : ⟪left z i,C z x⟫_ℝ = 0 := by
+      dsimp only [left]
+      rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ h.2,zeroS]
+      simp
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun w : (P×ℝ)×V => B.rangeᗮ.orthogonalProjectionOnto (l w.1.2 i))
       (fun w : (P×ℝ)×V => rankQKernelProjection B (r w.1.2 i)) z sr
-      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.1.1.2.2.1 i).comp z st))
-      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.1.1.2.1 i).comp z st)) h.2
+      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.2.2.1 i).comp z st))
+      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.2.1 i).comp z st)) h.2
     exact ⟨fun i => (lifts i).1,fun i => (lifts i).2,(schur_zero_iff_ordinary B (C z) h.2 two).mp data.2,
-      fun i => (transports i).2.2.1,fun i => (transports i).2.2.2⟩
+      kr,kl⟩
   refine ⟨R,hR,angle,right,left,original_angular_free_dimension B K N onto sq two,recover,?_,?_,?_⟩
   · filter_upwards [anchor,pivotLine,reference] with t ha hp hr
     have here : C ((c,t),(0:V))=C₀ t := by simp only [C,act,operator,ha,Submodule.coe_zero,add_zero,C₀]
@@ -262,7 +300,7 @@ theorem original_ordinary_free_angle_rows
       exact rankQKernelGraph_projection_of_mem_ker B (C₀ t) pivot₀ (r t i) (hr.2.2.2.2.1 i)
     · change schurCokernelGraph B (C ((c,t),0)) (B.rangeᗮ.orthogonalProjectionOnto (l t i))=l t i
       rw [here]
-      exact original_cokernel_graph_recovers B (C₀ t) pivot₀ (l t i) (hr.2.2.2.2.2 i)
+      exact angular_left_recovery B (C₀ t) pivot₀ (l t i) (hr.2.2.2.2.2 i)
   · filter_upwards [prop,localA,all] with z h ha rows
     exact ⟨h.1.1,ha.1,rows⟩
   · filter_upwards [piv,chart] with z hp he
