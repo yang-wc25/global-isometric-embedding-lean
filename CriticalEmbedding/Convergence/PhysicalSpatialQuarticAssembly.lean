@@ -763,6 +763,7 @@ theorem componentSolve_of_discounted_return
       (discounted _ _ c.meanError.property discount.2)
       (S₀.seedSum j β basis b z hz priorB priorC) bound.1 (bound.2 k hk)
   have hv : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have combined (x : ℝ) : 3*x + 1*x = 4*x := by ring
   refine ⟨S₀.count,«D»,{P},fun _ a ↦ {modes a},?_,?_,?_,⟨P,rfl,physicalMean⟩,?_⟩
   · rintro W ⟨P',hp,V',hv',eq⟩
     have ep : P' = P := hp
@@ -774,13 +775,13 @@ theorem componentSolve_of_discounted_return
       (mul_nonneg (Real.rpow_nonneg L.positive.le _) (Real.rpow_nonneg hv.le _)))
     rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
     exact (add_le_add bound (sums b z hz 0 (Nat.zero_le m)).1).trans_eq
-      (by rw [← add_mul,show (3:ℝ)+1 = 4 by norm_num] <;> rfl)
+      (combined _)
   · intro b z hz k hk
     have bound := (S₀.meanLast b z hz k hk).trans
       (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg L.positive.le _))
     rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
     exact (add_le_add bound (sums b z hz k hk).2).trans_eq
-      (by rw [← add_mul,show (3:ℝ)+1 = 4 by norm_num] <;> rfl)
+      (combined _)
   · intro _ _ _ a
     exact ⟨modes a,rfl,(S₀.paidModes j β basis a).1⟩
 
