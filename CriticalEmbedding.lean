@@ -4298,6 +4298,96 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_positive_history_mean
 
 end ChargedPositiveEstimate
 
+section ChargedMaskedPositiveEstimate
+
+open GaussianPrimary
+open scoped InnerProductSpace
+
+private theorem charged_masked_pair {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (R I : X → V) (mask : X → ℝ) (x u v : X)
+    (dr : DifferentiableAt ℝ R x) (di : DifferentiableAt ℝ I x)
+    (dm : DifferentiableAt ℝ mask x) :
+    let A := mask x
+    let dA := fderiv ℝ mask x
+    let mixed := fun t => inner ℝ (R x) (fderiv ℝ R x t) + inner ℝ (I x) (fderiv ℝ I x t)
+    let mass := inner ℝ (R x) (R x) + inner ℝ (I x) (I x)
+    let gram := fun r i : X → V => (1/2:ℝ) * (inner ℝ (fderiv ℝ r x u) (fderiv ℝ r x v) +
+      inner ℝ (fderiv ℝ i x u) (fderiv ℝ i x v))
+    gram (fun z => mask z • R z) (fun z => mask z • I z) =
+      A^2 * gram R I + (1/2:ℝ) *
+        (A * (dA u * mixed v + dA v * mixed u) + dA u * dA v * mass) := by
+  dsimp only
+  rw [fderiv_fun_smul dm dr,fderiv_fun_smul dm di]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply,inner_add_left,inner_add_right,
+    real_inner_smul_left,real_inner_smul_right]
+  rw [real_inner_comm (fderiv ℝ R x u) (R x),real_inner_comm (fderiv ℝ I x u) (I x)]
+  ring
+
+private theorem charged_masked_error_read (A d core p₃ p₄ model fee : ℝ)
+    (bound : ‖core - model‖ ≤ fee) :
+    ‖(A^2 * core + d^3 * p₃ + d^4 * p₄) - (A^2 * model + d^3 * p₃ + d^4 * p₄)‖ ≤ A^2 * fee := by
+  rw [show (A^2 * core + d^3 * p₃ + d^4 * p₄) - (A^2 * model + d^3 * p₃ + d^4 * p₄) =
+      A^2 * (core - model) by ring,norm_mul,Real.norm_eq_abs,
+    abs_of_nonneg (sq_nonneg A)]
+  exact mul_le_mul_of_nonneg_left bound (sq_nonneg A)
+
+/-- The true spatial kernel of a masked native pair at positive width.
+The cubic and quartic terms use the actual shapes at this width. Keeping
+both terms exact transfers any approximation of the unmasked Gram
+with just the squared mask factor. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_masked_native_estimate
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M}
+    (B : FixedGaussianMaterial site) (mask : X → ℝ) (sm : ContDiff ℝ ∞ mask) (w u v : X) :
+    let d := (B.width:ℝ)
+    let x := B.center + d • w
+    let A := mask x
+    let dA := fderiv ℝ mask x
+    let a := B.realShape
+    let b := B.imagShape
+    let mixed := fun t => inner ℝ (a w) (envelopeRow a w t) + inner ℝ (b w) (envelopeRow b w t)
+    let mass := inner ℝ (a w) (a w) + inner ℝ (b w) (b w)
+    let p₃ := (1/2:ℝ) * envelope w^2 * A * (dA u * mixed v + dA v * mixed u)
+    let p₄ := (1/2:ℝ) * envelope w^2 * (dA u * dA v) * mass
+    let gram := fun C : FixedGaussianMaterial site =>
+      (1/2:ℝ) * (inner ℝ (fderiv ℝ C.nativeReal x u) (fderiv ℝ C.nativeReal x v) +
+        inner ℝ (fderiv ℝ C.nativeImag x u) (fderiv ℝ C.nativeImag x v))
+    gram (B.masked mask sm) = spatialAmplitudeKernel B.frequency a b d w A dA u v ∧
+    ∀ model fee : ℝ, ‖gram B - model‖ ≤ fee →
+      ‖gram (B.masked mask sm) - (A^2 * model + d^3 * p₃ + d^4 * p₄)‖ ≤ A^2 * fee := by
+  intro d x A dA a b mixed mass p₃ p₄ gram
+  have da := B.smooth_shapes.1.differentiable (by simp) w
+  have db := B.smooth_shapes.2.differentiable (by simp) w
+  have gram₀ : gram B = GaussianPrimary.kernel B.frequency a b d w u v :=
+    actual_hermitian B.frequency a b B.width.property.ne' B.center w u v da db
+  obtain ⟨square,moment⟩ := gaussian_position_moments B.frequency a b B.width.property.ne' B.center w da db
+  change inner ℝ (B.nativeReal x) (B.nativeReal x) + inner ℝ (B.nativeImag x) (B.nativeImag x) =
+    d^4 * envelope w^2 * mass at square
+  change ∀ t : X, inner ℝ (B.nativeReal x) (fderiv ℝ B.nativeReal x t) +
+    inner ℝ (B.nativeImag x) (fderiv ℝ B.nativeImag x t) = d^3 * envelope w^2 * mixed t at moment
+  have split : gram (B.masked mask sm) = A^2 * gram B + d^3 * p₃ + d^4 * p₄ := by
+    have re : (B.masked mask sm).nativeReal = fun z => mask z • B.nativeReal z :=
+      funext fun z => (B.masked_positions mask sm z).1
+    have im : (B.masked mask sm).nativeImag = fun z => mask z • B.nativeImag z :=
+      funext fun z => (B.masked_positions mask sm z).2
+    have product := charged_masked_pair B.nativeReal B.nativeImag mask x u v
+      (B.native_regular.1.differentiable (by simp) x) (B.native_regular.2.differentiable (by simp) x)
+      (sm.differentiable (by simp) x)
+    dsimp only at product
+    rw [← re,← im,moment v,moment u,square] at product
+    refine product.trans ?_
+    dsimp only [A,dA,p₃,p₄,gram]
+    ring
+  refine ⟨?_,fun model fee bound => ?_⟩
+  · rw [split,gram₀] <;> rfl
+  · rw [split]
+    exact charged_masked_error_read A d (gram B) p₃ p₄ model fee bound
+
+#print axioms CriticalEmbedding.Endpoint.charged_masked_native_estimate
+
+end ChargedMaskedPositiveEstimate
+
+
 section ChargedTrace
 
 private def chargedTraceMaterial
@@ -5240,6 +5330,76 @@ theorem OriginalChargedRowReturnAt.registered_width
 #print axioms registered_radial_order_bounds
 #print axioms OriginalChargedRowReturnAt.registered_width
 
+/-- Use the same normalized row radius for the positive-width projection,
+the masked Taylor correction and the determinant comparison. -/
+theorem RegisteredFlightGain.observed_rows
+    {k : ℕ} {par : PhysicalFeedbackParameters n k} {C : {t : ℝ // 0 < t}} {h : ℝ}
+    (gain : RegisteredFlightGain par h) (row : OriginalChargedRowReturnAt par C h)
+    (m : ℕ) {x : ℝ} (band : x = blockExponent k ∨ x = blockExponent k + 2 * par.β) :
+    let D := nativeGridFeedbackDepth n k
+    let P := D-520+1
+    let Q := m+3*P
+    let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k m) D (0:Fin 2).castSucc+3
+    let t := (1+32:ℝ)*h^(blockExponent k/2-par.β-(blockExponent k/640-par.β))
+    let b := t/128
+    let d := Real.sqrt (h^x)
+    0 < b ∧ b ≤ 1 ∧ 0 < d ∧ d ≤ b ∧ m+1 ≤ Q ∧ Q+1 ≤ quarticFeedbackOrder m D ∧
+    Q+2 ≤ J ∧ d^2*(d/b)^(2*P) ≤ h^(2:ℝ) ∧ (d/b)^(Q+1) ≤ (d/b)^(2*P)*d^2 ∧
+      ∀ Δ : ℝ, h^par.detLoss ≤ (C:ℝ)*Δ → d/b ≤ Δ/2 := by
+  intro D P Q J t b d
+  obtain ⟨scale,bp,b1,paid⟩ := row.registered_width
+  have first := (paid x band).2
+  obtain ⟨dp,db,source,_,orders⟩ := gain.2.2 x band
+  obtain ⟨lo,hi,reader,taylor⟩ := orders m
+  refine ⟨bp,b1,dp,(paid x band).1,lo,hi,reader,?_,?_,first⟩
+  · rw [show b = _ from scale]
+    exact source
+  · rw [show b = _ from scale]
+    exact taylor
+
+#print axioms RegisteredFlightGain.observed_rows
+
+private theorem registered_first_eq {h k : ℝ}
+    {hp : 0 < h} {hs : h < 1} {kp : 0 < k} {ks : k < 1} (same : h = k) :
+    PhysicalIterationState.first (n:=n) (M:=M) h hp hs =
+      PhysicalIterationState.first (n:=n) (M:=M) k kp ks := by
+  subst k
+  rfl
+
+/-- All centers keep their entrance after spending the positive-stage
+budgets. The terminal map, slope and finite installation are unchanged. -/
+theorem EmbeddedMetricStart.registered_actual_caps
+    {atlas : BufferedScalarAtlas L n M} {chosen : PhysicalTransferBlocks atlas}
+    {initial : ℕ → ℝ} {hp : ∀ j, 0 < initial j} {room : ℝ} {positive : 0 < room}
+    {height₀ : M → CriticalEmbedding.E ((n-2)*(n-1)/2)}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)}
+    {e : Installation.FiniteInstallationFamily.Scale} {slope : ℝ}
+    (installed : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=chosen) (analytic:=initial)
+      (hα:=hp) (guard:=room) (hg:=positive) height₀ cb db Fout e slope)
+    (caps : ℕ → ℝ) (capsPos : ∀ j, 0 < caps j) (atZero : caps 0 = initial 0)
+    (same : installedQuarticAmplitude atlas chosen caps room positive =
+      installedQuarticAmplitude atlas chosen initial room positive) :
+    EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=chosen) (analytic:=caps)
+      (hα:=capsPos) (guard:=room) (hg:=positive) height₀ cb db Fout e slope := by
+  obtain ⟨smooth,closed,margin,finite,enter⟩ := installed
+  refine ⟨smooth,closed,margin,finite,?_⟩
+  intro centers
+  obtain ⟨small,table,entered,elliptic,zero,low⟩ := enter centers
+  refine ⟨small,?_,?_⟩
+  · intro i y hy j hj
+    exact (table i y hy j hj).trans_eq same.symm
+  · have old := installedQuarticAmplitude_spec atlas chosen initial hp room positive
+    have fresh := installedQuarticAmplitude_spec atlas chosen caps capsPos room positive
+    rw [registered_first_eq (n:=n) (M:=M) (hp:=fresh.1) (hs:=fresh.2.1)
+      (kp:=old.1) (ks:=old.2.1) same]
+    have paid : installedQuarticAmplitude atlas chosen initial room positive ≤
+        finiteExitCap atlas chosen caps room positive 0 := by
+      rw [finiteExitCap_congr_at atlas chosen caps initial room positive 0 atZero]
+      exact entered.2.2.2.1
+    exact ⟨⟨entered.1,entered.2.1,entered.2.2.1,paid,entered.2.2.2.2⟩,elliptic,zero,low⟩
+
+#print axioms EmbeddedMetricStart.registered_actual_caps
+
 private theorem registered_degree_schedule (parAt : ∀ k, PhysicalFeedbackParameters n k)
     (required : ℕ → ℝ) :
     ∃ degrees : ℕ → ℕ, ∀ k, 0 < degrees k ∧
@@ -5263,7 +5423,9 @@ private theorem registered_row_at {entry h : ℝ} {P : Prop}
 /-- One registered book supplies the quadratic windows, the degree and
 angular prices and the actual initial and successor caps. The charged returns and
 budgets use the same two fees. The selected terminal map, entry, height,
-registered windows and density estimates survive this projection. -/
+registered windows and density estimates survive this projection. The finite
+installation and the metric start share its original terminal map. At the
+actual successor budget the first state keeps its zero low part and exit cap. -/
 theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
     {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
     {atlas : BufferedScalarAtlas L n M} {chart : L → M}
@@ -5292,7 +5454,10 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
     tol ≤ δ₁/8 ∧ bank.sampledBookPrices true ∧
     ∃ physical > 0, ∃ γ > 0, ∃ scalar > 0, ∃ geometry : MixedPriceGeometry atlas,
     (∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i)) ∧
-    ∀ shapeOrder : ℕ, ∃ radius > (0:ℝ), radius ≤ 1 ∧
+    ∃ cap₂ > (0:ℝ), cap₂ ≤ 1 ∧
+    OriginalTwoColumnSmoothing (q:=criticalDim n-n) g atlas (registeredMaterialTensor n) tol cap₂ ∧
+    ∀ shapeOrder : ℕ, ∃ weightL α radius : ℝ, 0 < weightL ∧ 0 < α ∧ 0 < radius ∧
+    radius ≤ 1 ∧ radius ≤ cap₂ ∧
     ∀ room : ℝ, ∀ positive : 0 < room, room ≤ radius → ∀ comparison velocity : ℕ → ℝ≥0,
     ∃ chosen : PhysicalTransferBlocks atlas, ObservedQuarticBlockPrices chosen comparison velocity ∧
     (∀ k, CorrectionSourceObservation atlas (chosen.block k)
@@ -5324,7 +5489,7 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
     ∀ request : ℕ → ℝ, ∀ req : (∀ k, 0 < request k),
     let initial := weightInitialAllowance request mc
     let h₀ := installedQuarticAmplitude atlas chosen initial room positive
-    0 < h₀ ∧ h₀ ≤ request 0 ∧ h₀ ≤ upperBound ∧
+    0 < h₀ ∧ h₀ < 1 ∧ h₀ ≤ request 0 ∧ h₀ ≤ upperBound ∧
     ∃ held τ : ℝ, ∃ t : Fin («D».beforePulse+1) → ℝ,
     ∃ A price η : ℝ, ∃ u : M → ReferenceAmbient n,
     let rat := fun k : Fin «D».beforePulse => prefixRatio t k.castSucc
@@ -5358,6 +5523,14 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
       (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
       (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies),
+    (∀ (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+        ⟨g.toRiemannianMetric⟩
+      dist = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal)),
+     EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=chosen) (analytic:=initial)
+      (hα:=weightInitialAllowance_pos req hmc) (guard:=room) (hg:=positive)
+      (fun x => s • height x) cb db Fout e slope) ∧
+    (∃ I : FiniteInstallationTo g (fun x => s • height x)
+      (criticalHeightReadout n h₇) Fout (cb/2) (db/4), I.K = «D».beforePulse+2 ∧ 2 ≤ I.K) ∧
     OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=p) (spray:=live)
       (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
       (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
@@ -5373,6 +5546,14 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
     installedQuarticAmplitude atlas chosen caps room positive = h₀ ∧
     (∀ k, k ≠ 0 → caps k ≤ ceiling k) ∧
     EndpointReferenceTable atlas chosen centers e Fout caps room positive ∧
+    (let spec := installedQuarticAmplitude_spec atlas chosen initial
+        (weightInitialAllowance_pos req hmc) room positive
+     let start := PhysicalIterationState.first (n:=n) (M:=M) h₀ spec.1 spec.2.1
+     PhysicalIterationStandard atlas centers e widthSmall chosen.block g Fout ((e:ℝ)*slope) 0 start ∧
+       h₀ ≤ finiteExitCap atlas chosen caps room positive 0 ∧
+       CurrentPhysicalEllipticity g Fout ∧ start.low atlas centers e = 0 ∧
+       ‖start.low atlas centers e‖ < room) ∧
+    (∀ k, finiteExitCap atlas chosen caps room positive k ≤ initial k) ∧
     (∀ k : ℕ, let entry := if k = 0 then h₀ else finiteExitCap atlas chosen caps room positive k
     0 < entry ∧ ∀ h : ℝ, 0 < h → h ≤ entry →
       h ≤ (charges.cap atlas geometry (parAt k) (slow k) (joint k) (ceiling k):ℝ) ∧
@@ -5426,10 +5607,11 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
   classical
   obtain ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap,capOne,smoothed,serve⟩ := installed
-  refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,?_⟩
+  refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,?_⟩
   intro shapeOrder
   obtain ⟨weightL,α,radius,hL,hα,hr,one,below,select⟩ := serve shapeOrder
-  refine ⟨radius,hr,one,?_⟩
+  refine ⟨weightL,α,radius,hL,hα,hr,one,below,?_⟩
   intro room positive within comparison velocity
   obtain ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,law,depthPaid,readerPaid,
     early,hEarly,entries⟩ := select room positive within comparison velocity
@@ -5454,7 +5636,9 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
   obtain ⟨⟨numeric,firstRows,firstBudget⟩,minHeld,heldOne,chooseHeld⟩ := respond request req
   have firstSmall : h₀ ≤ taylor :=
     numeric.2.2.2.1.trans ((min_le_right _ _).trans (min_le_left _ _))
-  refine ⟨numeric.1,numeric.2.1,firstSmall.trans (belowT.trans (min_le_right _ _)),?_⟩
+  have spec := installedQuarticAmplitude_spec atlas chosen initial
+    (weightInitialAllowance_pos req hmc) room positive
+  refine ⟨numeric.1,spec.2.1,numeric.2.1,firstSmall.trans (belowT.trans (min_le_right _ _)),?_⟩
   obtain ⟨axis,hx,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,
     bill,hb,H,hH,maxμ,hmaxμ,firstBand,chooseRatio⟩ := chooseHeld minHeld le_rfl
   obtain ⟨τ,hτ,tauCap,t,htime,maxA,hA,byAmp,fee,hfee,pick⟩ :=
@@ -5473,15 +5657,41 @@ theorem OriginalRadialPrimaryInstallationFor.registered_stage_receipts
   intro data₀ cols₀ trajectory
   refine ⟨doors,?_⟩
   intro Fout
-  refine ⟨correction,installedHeight,firstTable,rowCost,inverseCost,rowZero,inverseZero,
+  have finite : ∃ I : FiniteInstallationTo g (fun x => s • height x)
+      (criticalHeightReadout n h₇) Fout (cb/2) (db/4), I.K = «D».beforePulse+2 ∧ 2 ≤ I.K := by
+    obtain ⟨I,len,_,_⟩ := installedHeight.2.1
+    have projected : criticalHeightReadout n h₇ ∘
+        (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) = (fun x => s • height x) :=
+      funext (criticalHeightReadout_graph h₇ u height s)
+    rw [← projected]
+    exact ⟨I,len,(show 2 ≤ «D».beforePulse+2 by omega).trans_eq len.symm⟩
+  obtain ⟨I,lengthI,many⟩ := finite
+  have embedded (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+        ⟨g.toRiemannianMetric⟩
+      dist = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal)) : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=chosen) (analytic:=initial)
+      (hα:=weightInitialAllowance_pos req hmc) (guard:=room) (hg:=positive)
+      (fun x => s • height x) cb db Fout e slope := by
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+      ⟨g.toRiemannianMetric⟩
+    obtain ⟨margin,closed⟩ := installedHeight.2.2 hdist
+    exact ⟨installedHeight.1,closed,margin,⟨I,many⟩,correction⟩
+  refine ⟨correction,installedHeight,embedded,⟨I,lengthI,many⟩,firstTable,
+    rowCost,inverseCost,rowZero,inverseZero,
     slow,joint,feesAtZero,?_⟩
   intro ceiling ceilingPos zero
   obtain ⟨slot,inRooms,atCenters⟩ := schedule ceiling ceilingPos
   refine ⟨slot,inRooms,?_⟩
   intro centers
   obtain ⟨widthSmall,caps,capBounds,atZero,same,successor,reference,states⟩ := atCenters centers
+  obtain ⟨_,_,entered,elliptic,lowZero,lowSmall⟩ := correction centers
+  have startPaid : h₀ ≤ finiteExitCap atlas chosen caps room positive 0 := by
+    rw [finiteExitCap_congr_at atlas chosen caps initial room positive 0 atZero]
+    exact entered.2.2.2.1
+  have exits : ∀ k, finiteExitCap atlas chosen caps room positive k ≤ initial k :=
+    fun k => (finiteExitCap_le_uniform atlas chosen caps room positive k).trans
+      ((min_le_left _ _).trans (capBounds k).2)
   refine ⟨caps,capBounds,atZero,same,fun k hk => (successor k hk).1,
-    reference,?_,states⟩
+    reference,⟨entered.1,startPaid,elliptic,lowZero,lowSmall⟩,exits,?_,states⟩
   intro k entry
   by_cases hk : k = 0
   · subst k
