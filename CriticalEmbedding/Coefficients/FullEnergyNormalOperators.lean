@@ -137,6 +137,22 @@ private theorem normalResidualBox
     base src center op localGuard sign j U near
   exact ⟨i,hit,small⟩
 
+-- Infer the entire atlas from the chosen box. The open-core calculation
+-- only uses its membership and the failure of the good predicate.
+open NestedCarrierResolution in
+private theorem normalNearFromIndex
+    {B : Type} [TopologicalSpace B] {W : Set B} {«G» : Set W}
+    {J : Type} {P Z : J → Type}
+    [∀ i,NormedAddCommGroup (P i)] [∀ i,NormedSpace ℝ (P i)] [∀ i,FiniteDimensional ℝ (P i)]
+    [∀ i,NormedAddCommGroup (Z i)] [∀ i,NormedSpace ℝ (Z i)] [∀ i,FiniteDimensional ℝ (Z i)]
+    {e : (i : J) → OpenPartialHomeomorph (P i) B} {a : (i : J) → P i}
+    {res : (i : J) → P i → Z i} {env : (i : J) → Set (P i)}
+    {coords : ∀ i,ResidualCoordinates (res i) (a i) (env i)} {«guard» : (i : J) → Set (P i)}
+    (i : RealizedAtlas.BoxIndex W «G» e coords «guard») (q : W)
+    (hit : q ∈ RealizedAtlas.room W «G» e coords «guard» i) (bad : q ∉ «G») :
+    RealizedAtlas.room W «G» e coords «guard» i ∈ 𝓝 q :=
+  mem_interior_iff_mem_nhds.mp (RealizedAtlas.open_core W «G» e coords «guard» i hit bad)
+
 private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k : ℕ)
     (ν : (x : X) → costalk U (p x) k) {I : Type} (box : I → Set P)
     (nearby : ∀ i (w : p ⁻¹' box i),box i∈𝓝 (p w.val))
@@ -465,11 +481,15 @@ private abbrev normalRoomSets := normalSetsOfNodes carrier
 local notation "normalRooms" => normalRoomSets (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 local notation:max "inside" i:max => normalRooms i
-local notation:max "nearZ" i:max t:max h:max => mem_interior_iff_mem_nhds.mp
-    (RealizedAtlas.open_core (B := Sphere × Pol) (J := Disc) (P := ModelAt)
-      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
-      (a := origin) (res := fun t : Disc => (H t).germ.residual)
-      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt i h (Subtype.property (t : Disc)))
+
+private theorem normalRoomNear (i : Idx) (t : Disc) (hit : t.val ∈ inside i) :
+    inside i ∈ 𝓝 t.val :=
+  normalNearFromIndex i t.val hit t.property
+
+local notation:max "nearZ" i:max t:max h:max => normalRoomNear (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H i t h
+
 local notation "orient" => (fun t : Disc => Orientation ((μ) t))
 
 private theorem normalRoomResidualNear (t : Disc) :
@@ -595,10 +615,21 @@ private theorem models_match (p : ModelAt j₀) (hp : p∈A₀') (h : E₀' p∈
 local notation "match₀" => models_match (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
 
-local notation "actualIso" => RealizedRoomReadings.rectangleIso H₀' U₀ E₀' remaining trueGood i.radii
-  i.source i.keep match₀
+private abbrev normalRectangleIso :=
+  RealizedRoomReadings.rectangleIso H₀' U₀ E₀' remaining trueGood i.radii
+    i.source i.keep match₀
 
-local notation "num₀" => ResidualOrientationCover.Chart.numeric (NChart j₀) (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
+local notation "actualIso" => normalRectangleIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H i
+
+private abbrev normalChartNumber :=
+  ResidualOrientationCover.Chart.numeric (NChart j₀)
+    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
+
+local notation "num₀" => normalChartNumber (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H i
 
 def fullRoomNumeric : localGroup trueGood V₀ cDim ≃+ ℤ :=
   (NormalOrientationClass.underlyingGroup ((integral cDim).mapIso (actualIso).symm ≪≫

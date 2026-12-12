@@ -16,6 +16,10 @@ on:
         description: "Also update olean-cache-unified Draft Release asset (true/false)"
         required: false
         default: "false"
+      seed_from_release:
+        description: "Force overlay from olean-cache-unified Draft Release tarball (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -107,7 +111,7 @@ jobs:
         run: |
           CNT=$(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l || echo 0)
           echo "Existing .olean count: $CNT"
-          if [ "$CNT" -lt 1000 ]; then
+          if [ "$CNT" -lt 1000 ] || [ "${{ inputs.seed_from_release }}" = "true" ]; then
             sudo apt-get -qq update && sudo apt-get -qq install -y zstd
             python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ce_build_unified.tar.zst --out /tmp/ce_build_unified.tar.zst
             tar -I 'zstd -d -T0' -xf /tmp/ce_build_unified.tar.zst -C /content/repo
@@ -117,28 +121,31 @@ jobs:
 
       - name: Compile newly merged main module(s) into cache
         working-directory: /content/repo
+        env:
+          REQUEST_TARGETS: ${{ inputs.targets }}
         run: |
-          if [ -n "${{ inputs.targets }}" ]; then
-            TARGETS="${{ inputs.targets }}"
+          if [ -n "$REQUEST_TARGETS" ]; then
+            TARGETS="$REQUEST_TARGETS"
           else
-            TARGETS=$(git diff --diff-filter=ACMR --name-only HEAD~1 HEAD -- 'CriticalEmbedding/*.lean' 'CriticalEmbedding/**/*.lean' | sed 's/\.lean$//; s/\//./g' | tr '\n' ' ')
+            TARGETS=$(git diff --diff-filter=ACMR --name-only HEAD~1 HEAD -- 'CriticalEmbedding.lean' 'CriticalEmbedding/*.lean' | sed -e 's/\.lean$//' -e 's/\//./g' -e 's/^CriticalEmbedding$/+CriticalEmbedding/' | tr '\n' ' ')
           fi
-          echo "Warming targets: $TARGETS"
           if [ -z "$TARGETS" ]; then
             TARGETS="CriticalEmbedding.Foundations.Target"
           fi
-          timeout 2700 lake build $TARGETS || true
+          echo "Warming targets: $TARGETS"
+          read -r -a modules <<< "$TARGETS"
+          timeout 2700 lake build "${modules[@]}"
           echo "Total .olean count now: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
 
       - name: Save updated .lake/build to Actions Cache
         uses: actions/cache/save@v4
-        if: always()
+        if: success()
         with:
           path: .lake/build
           key: ce-build-v1-${{ github.sha }}-${{ github.run_id }}
 
       - name: Prune old ce-build-v1-* Actions Caches (keep latest 2)
-        if: always()
+        if: success()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         working-directory: /content/repo

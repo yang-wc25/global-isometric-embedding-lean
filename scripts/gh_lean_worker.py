@@ -32,6 +32,88 @@ TOP_LEVEL_GUARDED_TARGETS = {
     "CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold",
 }
 MAX_TARGETS_PER_BUILD = 2
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+FINAL_TARGET = "CriticalEmbedding.PrescribedMetricTarget"
+LEAN_COMMIT = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+DECL_NAME = re.compile(r"[\w']+(?:\.[\w']+)*")
+AXIOM_LIST = re.compile(r"depends on axioms:\s*\[([^\]]*)\]")
+
+
+def final_query(decl: str) -> str:
+    """Inspect the actual kernel declaration, without unfolding the target."""
+    return """open Lean in
+run_cmd do
+  let .thmInfo proof ← getConstInfo `DECL
+    | throwError "expected a theorem"
+  let [u] := proof.levelParams
+    | throwError "expected one arbitrary manifold universe"
+  unless proof.type == mkConst `CriticalEmbedding.PrescribedMetricTarget [.param u] do
+    throwError "expected an unconditional proof of PrescribedMetricTarget"
+  let axs ← collectAxioms proof.name
+  unless axs.size == 3 && [`propext, `Classical.choice, `Quot.sound].all axs.contains do
+    throwError "unexpected axioms: {axs}"
+  logInfo "verified unconditional PrescribedMetricTarget"
+""".replace("DECL", decl)
+
+
+def verify_output(steps, queried, final=False):
+    """Lean can exit zero for sorry. Inspect multiline reports and the separate query."""
+    for step in steps:
+        out = step["output"]
+        if "sorryAx" in out or "uses 'sorry'" in out:
+            return "Lean reported a placeholder proof"
+        rows = AXIOM_LIST.findall(out)
+        if len(rows) != out.count("depends on axioms:"):
+            return "Incomplete axiom report"
+        for row in set(rows):
+            extra = {a.strip() for a in row.split(",")} - STANDARD_AXIOMS
+            if extra:
+                return f"Nonstandard axioms: {sorted(extra)}"
+    if queried:
+        output = steps[-1]["output"]
+        for decl in queried:
+            if (f"'{decl}' depends on axioms:" not in output and
+                    f"'{decl}' does not depend on any axioms" not in output):
+                return f"Missing #print axioms output for {decl}"
+        if final and "verified unconditional PrescribedMetricTarget" not in output:
+            return "Missing kernel declaration check"
+    return None
+
+
+def scan_source(label, text):
+    """Ignore docstrings, nested block comments and strings, preserving line numbers."""
+    depth = 0
+    string = False
+    for idx, line in enumerate(text.splitlines(), 1):
+        parts = []
+        pos = 0
+        while pos < len(line):
+            if depth:
+                token = re.search(r"/-|-/", line[pos:])
+                if not token:
+                    break
+                depth += 1 if token[0] == "/-" else -1
+                pos += token.end()
+            elif string:
+                token = re.search(r'\\.|"', line[pos:])
+                if not token:
+                    break
+                string = token[0] != '"'
+                pos += token.end()
+            else:
+                token = re.search(r'/-|--|"', line[pos:])
+                if not token:
+                    parts.append(line[pos:])
+                    break
+                parts.append(line[pos:pos+token.start()])
+                if token[0] == "--":
+                    break
+                string = token[0] == '"'
+                depth = int(not string)
+                pos += token.end()
+        code = re.sub(r"#print\s+axioms\b", "", " ".join(parts))
+        if re.search(r"\b(sorry|admit|axioms?)\b", code):
+            yield f"{label}:{idx}: {line.strip()[:120]}"
 
 
 def load_config(repo: Path) -> dict:
@@ -296,6 +378,14 @@ def parse_build_request(body: str) -> dict | None:
 
 def check_build_policy(req: dict) -> str | None:
     targets = req.get("targets") or []
+    axioms = req.get("axioms") or []
+    if any(not DECL_NAME.fullmatch(d) for d in axioms):
+        return "Invalid declaration name in axioms request"
+    if "CriticalEmbedding" in targets and req.get("allow_top"):
+        if targets != ["CriticalEmbedding"] or req.get("files") or req.get("overlays"):
+            return "Final library build requires a single unmodified CriticalEmbedding target"
+        if len(axioms) != 1 or axioms[0] == FINAL_TARGET:
+            return "Supply the single unconditional theorem proving PrescribedMetricTarget"
     norm = [t.lstrip("+").split(":", 1)[0] for t in targets]
     if not req.get("allow_top"):
         hit_top = [t for t, nt in zip(targets, norm) if nt in TOP_LEVEL_GUARDED_TARGETS]
@@ -377,13 +467,15 @@ def checkout_source_preserving_lake(repo: Path, commit_sha: str, extra_paths: li
     rc, _, _ = run_cmd(["git", "cat-file", "-e", f"{commit_sha}^{{commit}}"], cwd=repo, check=False, timeout=30)
     if rc != 0:
         raise RuntimeError(f"Commit {commit_sha} not available in git object db")
-    _, files_out, _ = run_cmd(["git", "ls-tree", "-r", "--name-only", commit_sha], cwd=repo, timeout=60)
-    tracked = {l.strip() for l in files_out.splitlines() if l.strip()}
+    _, files_out, _ = run_cmd(["git", "ls-tree", "-rz", "--name-only", commit_sha], cwd=repo, timeout=60)
+    tracked = set(files_out.split("\0")) - {""}
     extras = {p.strip().lstrip("./") for p in (extra_paths or []) if p and ".." not in p}
     wanted = [
         f for f in sorted(tracked)
         if f in {"lean-toolchain", "lakefile.lean", "lake-manifest.json", "CriticalEmbedding.lean"}
         or (f.startswith("CriticalEmbedding/") and f.endswith(".lean"))
+        or (f.startswith("CriticalEmbedding/NewBatch07/Sublevel/Verification/")
+            and f.endswith("/declarations.json"))
         or f in extras
     ]
     p = subprocess.Popen(
@@ -414,11 +506,12 @@ def checkout_source_preserving_lake(repo: Path, commit_sha: str, extra_paths: li
     for f in wanted:
         header = p.stdout.readline().decode("utf-8", errors="replace").strip()
         parts = header.split()
-        if len(parts) < 3 or parts[1] == "missing":
-            continue
+        if len(parts) != 3 or parts[1] != "blob":
+            raise RuntimeError(f"Missing source blob for {f}")
         sz = int(parts[2])
         data = p.stdout.read(sz)
-        p.stdout.read(1)
+        if len(data) != sz or p.stdout.read(1) != b"\n" or blob_sha(data) != parts[0]:
+            raise RuntimeError(f"Incomplete source sync for {f}")
         if f in root_keep:
             root_prov[f] = {"bytes": len(data), "git_blob_sha": blob_sha(data)}
         dest = repo / f
@@ -428,11 +521,13 @@ def checkout_source_preserving_lake(repo: Path, commit_sha: str, extra_paths: li
         dest.write_bytes(data)
         written += 1
     wt.join(timeout=60)
-    p.wait(timeout=60)
+    if p.wait(timeout=60) != 0:
+        raise RuntimeError("git cat-file failed during source sync")
 
     ce_dir = repo / "CriticalEmbedding"
     if ce_dir.exists():
-        for existing in list(ce_dir.rglob("*.lean")):
+        manifests = ce_dir / "NewBatch07/Sublevel/Verification"
+        for existing in [*ce_dir.rglob("*.lean"), *manifests.rglob("declarations.json")]:
             rel = existing.relative_to(repo).as_posix()
             if rel not in wanted_set:
                 existing.unlink()
@@ -582,6 +677,12 @@ def cmd_route(args):
         return
 
     ok, reason = should_run_on_github(req, cid, max_lines, cfg)
+    policy_err = check_build_policy(req)
+    if ok and policy_err:
+        if cid:
+            post_issue_comment(ISSUE_NUM, f"### ⛔ REJECTED (Build Policy) — `#issuecomment-{cid}`\n\n{policy_err}")
+        _write_outputs({"run": "false", "reason": "invalid build request"})
+        raise SystemExit(policy_err)
     print(f"ROUTE cid={cid} sha={resolved_sha[:10]} targets={req['targets']} max_lines={max_lines} cfg={cfg} -> run={ok} ({reason})")
     spec = {
         "comment_id": cid,
@@ -627,6 +728,7 @@ def cmd_build(args):
 
     steps = []
     overall_ok = True
+    final = req.get("targets") == ["CriticalEmbedding"]
     compiled_inputs = {}
     temp_backups = []
     temp_created = []
@@ -697,11 +799,16 @@ def cmd_build(args):
             imports = {t.lstrip("+").split(":", 1)[0] for t in safe_targets}
             if not imports:
                 imports.add("CriticalEmbedding")
-            lines = [f"import {m}" for m in sorted(imports)]
+            # Lake accepts path components containing hyphens. Lean imports quote them.
+            lines = ["import " + ".".join(f"«{s}»" if "-" in s else s for s in m.split("."))
+                     for m in sorted(imports)]
+            if final:
+                lines.insert(0, "import Lean")
             for decl in axioms:
-                if re.fullmatch(r"[A-Za-z0-9_.']+", decl):
-                    lines.append(f"#check @{decl}")
-                    lines.append(f"#print axioms {decl}")
+                lines.append(f"#check @{decl}")
+                lines.append(f"#print axioms {decl}")
+            if final:
+                lines.append(final_query(axioms[0]))
             qfile = Path("/tmp/gh_axiom_query.lean")
             qfile.write_text("\n".join(lines) + "\n", encoding="utf-8")
             res = sh_budget("lake env lean /tmp/gh_axiom_query.lean", repo, deadline, timeout=300)
@@ -711,6 +818,9 @@ def cmd_build(args):
 
         sorry_hits = []
         scan_paths = []
+        if final:
+            for p in sorted((repo / "CriticalEmbedding").rglob("*.lean")):
+                scan_paths.append((p.relative_to(repo).as_posix(), p))
         for t in safe_targets:
             mod = t.lstrip("+").split(":", 1)[0]
             p = repo / (mod.replace(".", "/") + ".lean")
@@ -726,12 +836,20 @@ def cmd_build(args):
                 continue
             seen.add(label)
             txt = p.read_text(encoding="utf-8", errors="replace")
-            for idx, line in enumerate(txt.splitlines(), 1):
-                stripped = line.strip()
-                if stripped.startswith("--"):
-                    continue
-                if re.search(r"\b(sorry|admit)\b", stripped) or re.match(r"^(private\s+)?axiom\b", stripped):
-                    sorry_hits.append(f"{label}:{idx}: {stripped[:120]}")
+            sorry_hits.extend(scan_source(label, txt))
+        if overall_ok:
+            problem = verify_output(steps, axioms, final)
+            if not steps:
+                problem = "No compilation step"
+            elif ("version 4.35.0," not in lean_ver or LEAN_COMMIT not in lean_ver
+                  or "Lean version 4.35.0" not in lake_ver):
+                problem = "Expected the pinned Lean 4.35.0 release"
+            elif sorry_hits:
+                problem = "Source scan failed"
+            if problem:
+                steps.append({"cmd": "verify Lean evidence", "exit_code": 1,
+                              "duration_sec": 0.0, "output": problem})
+                overall_ok = False
     finally:
         for p, old_bytes in temp_backups:
             p.write_bytes(old_bytes)
@@ -777,6 +895,8 @@ def cmd_build(args):
     comment_body = format_issue_comment(run_id, receipt, log_url, cid)
     post_issue_comment(ISSUE_NUM, comment_body)
     print(f"[gh-worker] DONE run_id={run_id} ok={overall_ok} wall={receipt['total_wall_sec']}s url={log_url}", flush=True)
+    if not overall_ok:
+        raise SystemExit(1)
 
 
 def main():

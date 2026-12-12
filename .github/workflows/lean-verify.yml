@@ -35,6 +35,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.issue.number == 217 &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
        !contains(github.event.comment.body, 'Native Build Receipt') &&
        (contains(github.event.comment.body, '/gh-build') ||
         contains(github.event.comment.body, '/colab-build')))
@@ -54,14 +55,16 @@ jobs:
         id: decide
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUEST_COMMIT: ${{ inputs.commit }}
+          REQUEST_TARGETS: ${{ inputs.targets }}
+          REQUEST_AXIOMS: ${{ inputs.axioms }}
+          ALLOW_TOP: ${{ inputs.allow_top }}
+          COMMENT_ID: ${{ inputs.comment_id }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python3 scripts/gh_lean_worker.py route --mode dispatch --spec-out /tmp/spec.json \
-              --commit "${{ inputs.commit }}" \
-              --targets "${{ inputs.targets }}" \
-              --axioms "${{ inputs.axioms }}" \
-              --allow-top "${{ inputs.allow_top }}" \
-              --comment-id "${{ inputs.comment_id }}"
+              --commit "$REQUEST_COMMIT" --targets "$REQUEST_TARGETS" \
+              --axioms "$REQUEST_AXIOMS" --allow-top "$ALLOW_TOP" --comment-id "$COMMENT_ID"
           else
             python3 scripts/gh_lean_worker.py route --mode comment --spec-out /tmp/spec.json
           fi
