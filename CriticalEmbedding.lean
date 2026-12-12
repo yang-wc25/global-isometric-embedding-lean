@@ -138,6 +138,91 @@ def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation
         (ReachedFeedbackComponents (κ:=Key) ag blocks (nativeGridFeedbackDepth n) g Fstar smooth μ hμ hμ₁ c s hs
           K fee budget sampling guard hg h hp hsmall L α rowPrice → ∃ F : M → Y, PrescribedMetricWitness g F)
 
+set_option maxHeartbeats 2400000 in
+/-- Use the installation's own budget and the next block's recorded grade at
+every reached prefix. The primary and three returns are taken from one
+history on this site, after the amplitude bound has been transported to
+the priced grid. -/
+theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.exists_of_spatial_histories
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (ag : BufferedScalarAtlas idx n M) (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (chord gap L α guard : ℝ) (hg : 0 < guard) (primaryK primaryFee : ℕ → ℝ≥0)
+    (inverse : ℕ → Fin 3 → MixedInverseRates) (kernel : ℕ → Fin 3 → MaterialGridKernelCosts)
+    (seed : ℕ → NativeGridSeedCosts)
+    (installed : Endpoint.NativeSpatialGridInstallation (q:=q) j dual basis ag geometry collar g h7
+      heightMap chord gap L α guard hg primaryK primaryFee inverse kernel seed)
+    (c : idx → X) :
+  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
+  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (inverse r i)
+  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r)
+  let book := fun r ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r (grade r) (inverse r) (seed r)
+  let K := fun r ↦ Fin.cases (primaryK r) (fun i ↦ (book r i).1.toNNReal)
+  let fee := fun r ↦ Fin.cases (primaryFee r) (fun i ↦ (book r i).2.toNNReal)
+  let fraction := fun r : ℕ ↦
+    let common := commonMaterialSpectralFraction (fun i ↦ (kernel r i).spectralFraction j dual basis (inverse r i))
+    let spectral := (⟨min 1 (common:ℝ),lt_min zero_lt_one common.2⟩ : {v : ℝ // 0 < v})
+    let collared := (⟨min (spectral:ℝ) ((collar.radius:ℝ)/2),lt_min spectral.2 (half_pos collar.radius.2)⟩ : {v : ℝ // 0 < v})
+    materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared (commonMaterialDeterminantPrice (seed r).determinant)
+  let cap := fun r ↦ pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r (grade r)
+    (rates r) (seed r) (fraction r)
+  let depth := nativeGridFeedbackDepth n
+  let windows : FeedbackMaterialWindows ag Key := ⟨geometry, fun _ _ _ ↦ 0, fun _ _ ↦ 0⟩
+  (∀ blocks : PhysicalTransferBlocks ag,
+    ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice (grade r) (K r) (fee r))
+      (fun r ↦ quarticBlockVelocityPrice (K r)) →
+    ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+      (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+      2 ≤ I.K → ∀ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (rowPrice : ℝ),
+        (∀ r, 0 < budget r ∧ finiteExitCap ag blocks budget guard hg r ≤ cap r) →
+        EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c s hs
+          g Fstar μ L α h budget guard hg →
+        let β := fun r ↦ (sampling r).β
+        let σ := (s:ℝ)*μ
+        let limitAt := finiteExitCap ag blocks budget guard hg
+        let sys := finiteExitSystem ag c s hs blocks.block g Fstar σ β limitAt guard
+        let record := ExecutedQuarticWeights ag c s hs blocks.block g Fstar σ K fee β
+        ∀ r p, sys.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+          sys.standard r p → p.amplitude ≤ limitAt r → p.amplitude ≤ cap r → ‖p.low ag c s‖ < guard →
+          PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r (allQuarticOrders blocks depth r) p →
+          QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p →
+          IncomingReferenceRows ag blocks.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+          FirstBlockFeedbackHessianAt ag blocks (allQuarticOrders blocks depth) c s Fstar r p →
+          let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+          let m := (blocks.block (r+1)).grade
+          ∃ (phase : Key → M → ℝ) (wave : Key → ℝ) (box : Finset (Fin n → ℤ))
+            (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m (primaryK r) (primaryFee r))
+            (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) primary.selected),
+              cover.countRate ≤ (seed r).primaryCount.coefficient ∧
+              Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m (inverse r) (seed r)
+                box primary.selected cover)) →
+    ∃ F : M → Y, PrescribedMetricWitness g F := by
+  intro grade rates sampling book K fee fraction cap depth windows histories
+  obtain ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,atCenter⟩ := installed
+  obtain ⟨hs,budget,rowPrice,bounded,reader,run⟩ := atCenter c
+  apply run
+  intro β σ limitAt sys record r p reached std small low correction pass incoming hess
+  obtain ⟨phase,wave,box,primary,cover,many,⟨hist⟩⟩ :=
+    histories blocks ticket h hp hsmall Fstar smooth s μ hμ hμ₁ I length hs budget rowPrice bounded reader
+      r p reached std small (small.trans (bounded r).2) low correction pass incoming hess
+  obtain ⟨actual,_,parts,_⟩ := reached_feedback_components_of_spatial_history (q:=q) j dual basis ag
+    blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) windows (inverse r) (seed r)
+    (primaryK r) (primaryFee r) p phase wave box primary cover many hist
+  let price := fun m ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r m (inverse r) (seed r)
+  let kAt := fun m ↦ Fin.cases (primaryK r) (fun i ↦ (price m i).1.toNNReal)
+  let feeAt := fun m ↦ Fin.cases (primaryFee r) (fun i ↦ (price m i).2.toNNReal)
+  have gradeEq : (blocks.block (r+1)).grade = grade r := (ticket.prices (r+1)).1
+  have hk : K r = kAt (blocks.block (r+1)).grade := congrArg kAt gradeEq.symm
+  have hf : fee r = feeAt (blocks.block (r+1)).grade := congrArg feeAt gradeEq.symm
+  refine ⟨actual,?_⟩
+  rw [hk,hf]
+  exact ⟨parts⟩
+
+#print axioms CriticalEmbedding.Endpoint.NativeSpatialGridInstallation.exists_of_spatial_histories
+
 /-- Install the grouped chain with its own priced-grid sampling parameters and the
 amplitude cap of the elected material collar. The finite exit bounds apply after
 tightening the analytic budget at every reached prefix of this installation. -/
@@ -186,6 +271,136 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   obtain ⟨hs,budget,rowPrice,bounded,_,_,_,_,_,reader,_,run⟩ := atCenter c
   refine ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,?_⟩,reader,fun parts ↦ (run parts).exists_prescribed_metric⟩
   exact (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
+
+section FundedGrid
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The same terminal map, scale and slope support both the updated room
+rows and the component continuation. The row bound is fixed before the
+choice of any of the four prices. -/
+def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWithRows
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (ag : BufferedScalarAtlas idx n M) (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
+    (primaryK primaryFee : ℕ → ℝ≥0)
+    (inverse : ℕ → Fin 3 → MixedInverseRates) (kernel : ℕ → Fin 3 → MaterialGridKernelCosts)
+    (seed : ℕ → NativeGridSeedCosts) : Prop :=
+  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
+  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (inverse r i)
+  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (seed r)
+  let book := fun r ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r (grade r) (inverse r) (seed r)
+  let K := fun r ↦ Fin.cases (primaryK r) (fun i ↦ (book r i).1.toNNReal)
+  let fee := fun r ↦ Fin.cases (primaryFee r) (fun i ↦ (book r i).2.toNNReal)
+  let fraction := fun r : ℕ ↦
+    let common := commonMaterialSpectralFraction (fun i ↦ (kernel r i).spectralFraction j dual basis (inverse r i))
+    let spectral := (⟨min 1 (common:ℝ),lt_min zero_lt_one common.2⟩ : {v : ℝ // 0 < v})
+    let collared := (⟨min (spectral:ℝ) ((collar.radius:ℝ)/2),lt_min spectral.2 (half_pos collar.radius.2)⟩ : {v : ℝ // 0 < v})
+    materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared (commonMaterialDeterminantPrice (seed r).determinant)
+  let cap := fun r ↦ pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r (grade r)
+    (rates r) (seed r) (fraction r)
+  ∃ blocks : PhysicalTransferBlocks ag,
+    ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice (grade r) (K r) (fee r))
+      (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+    ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+      (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+      2 ≤ I.K ∧ Endpoint.FundedUpdatedRoomRows ag j q Fstar s μ guard rowBound ∧
+      ∀ c : idx → X, ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (rowPrice : ℝ),
+        (∀ r, 0 < budget r ∧ finiteExitCap ag blocks budget guard hg r ≤ cap r) ∧
+        EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks (nativeGridFeedbackDepth n)) c s hs
+          g Fstar μ L α h budget guard hg ∧
+        (ReachedFeedbackComponents (κ:=Key) ag blocks (nativeGridFeedbackDepth n) g Fstar smooth μ hμ hμ₁ c s hs
+          K fee budget sampling guard hg h hp hsmall L α rowPrice → ∃ F : M → Y, PrescribedMetricWitness g F)
+
+/-- Project the funded installation onto its original grid continuation. -/
+theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWithRows.toGrid
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (ag : BufferedScalarAtlas idx n M) (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
+    (primaryK primaryFee : ℕ → ℝ≥0)
+    (inverse : ℕ → Fin 3 → MixedInverseRates) (kernel : ℕ → Fin 3 → MaterialGridKernelCosts)
+    (seed : ℕ → NativeGridSeedCosts)
+    (installed : Endpoint.NativeSpatialGridInstallationWithRows (q:=q) j dual basis ag geometry collar
+      g h7 heightMap chord gap L α guard hg rowBound primaryK primaryFee inverse kernel seed) :
+    Endpoint.NativeSpatialGridInstallation (q:=q) j dual basis ag geometry collar
+      g h7 heightMap chord gap L α guard hg primaryK primaryFee inverse kernel seed := by
+  obtain ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,_,atCenter⟩ := installed
+  exact ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,atCenter⟩
+
+#print axioms CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWithRows.toGrid
+
+/-- Use the stress basis and the number of frame columns selected by the
+original grouped atlas in the grid prices. Keep its uniform row estimate
+on the very map installed at the resulting amplitude cap. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installation_with_row_price
+    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (g : Reference.Draft.Metric n M)
+    (requestedJ : ℕ) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ (h7 : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (scale : ℝ), 0 < scale ∧
+    ∃ (chord gap : ℝ) (bounds : Reference.Draft.heightMargins (fun x ↦ scale • height x) distance chord gap),
+    ∃ (idx : Type u) (finite : Fintype idx) (decideIdx : DecidableEq idx),
+      letI := finite
+      letI := decideIdx
+      ∃ (ag : BufferedScalarAtlas idx n M) (cut : ∀ i y, |ag.cutoff i y| ≤ 1),
+      ∃ (L α guard : ℝ) (hg : 0 < guard), 0 < L ∧ 0 < α ∧
+        guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag cut).choose_spec.2
+          (criticalHeightReadout n h7) (half_pos bounds.1) (half_pos bounds.2.1)).choose ∧
+      let geometry := spatialObservedPriceGeometry ag
+      ∃ collar : MaterialPhaseCollar ag geometry.window,
+      ∃ (b : Module.Basis (Fin n) ℝ X) (beforePulse : ℕ) (rowBound : ℝ), 0 ≤ rowBound ∧
+      let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
+      let qFrame := Fintype.card (Fin beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+      qFrame+n = criticalDim n ∧
+      ∀ (primaryK primaryFee : ℕ → ℝ≥0) (inverse : ℕ → Fin 3 → MixedInverseRates)
+        (kernel : ℕ → Fin 3 → MaterialGridKernelCosts) (seed : ℕ → NativeGridSeedCosts),
+        Endpoint.NativeSpatialGridInstallationWithRows (q:=qFrame) j dual basis ag geometry collar g h7
+          (fun x ↦ scale • height x) chord gap L α guard hg rowBound primaryK primaryFee inverse kernel seed := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨h7,height,scale,posScale,chord,gap,bounds,hpos,inventory,b,Tg,ag,cut,L,α,guard,hg,hL,hα,
+    within,rowBound,nonneg,buy⟩ :=
+    Endpoint.absoluteEndpoint_original_metric_atlas_schedules_with_row_price
+      (κ:=Key) (g:=g) (requestedJ:=requestedJ) dimension
+  refine ⟨h7,height,scale,posScale,chord,gap,bounds,Tg.ids,inferInstance,inferInstance,ag,cut,L,α,guard,hg,hL,hα,within,?_⟩
+  intro geometry
+  obtain ⟨collar⟩ := exists_materialPhaseCollar ag geometry.window geometry.closed geometry.inside
+  refine ⟨collar,b,inventory.beforePulse,rowBound,nonneg,?_⟩
+  intro j qFrame
+  constructor
+  · have slots : qFrame = inventory.beforePulse+(1+((2*n-1)-n)) := by simp [qFrame]
+    have held := inventory.heldCount
+    have total := CriticalEmbedding.Coefficients.stressHeldCount hpos
+    have count := CriticalEmbedding.Coefficients.stressCoordinateCount n
+    omega
+  intro primaryK primaryFee inverse kernel seed grade rates sampling book K fee fraction cap
+  have positive (r : ℕ) : 0 < cap r :=
+    (pricedGridAmplitudeCap_spec (κ:=Key) (q:=qFrame) j dual basis ag geometry r (grade r) (rates r) (seed r) (fraction r)).1
+  obtain ⟨blocks,ticket,mc,mcPos,_,install⟩ := buy K fee sampling
+  obtain ⟨Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,atCenter⟩ := install cap positive
+  let initial := weightInitialAllowance cap mc
+  let h := installedQuarticAmplitude ag blocks initial guard hg
+  have spec := installedQuarticAmplitude_spec ag blocks initial (weightInitialAllowance_pos positive mcPos) guard hg
+  refine ⟨blocks,ticket.1,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,?_⟩
+  intro c
+  obtain ⟨hs,budget,rowPrice,bounded,_,_,_,_,_,reader,_,run⟩ := atCenter c
+  refine ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,?_⟩,reader,fun parts ↦ (run parts).exists_prescribed_metric⟩
+  exact (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installation_with_row_price
+
+end FundedGrid
 
 /-- Buy the primary velocity and comparison slots from the fixed growing
 menu, its physical overlap count and the single-node reconstruction price.
@@ -255,6 +470,476 @@ open scoped BigOperators Classical
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 150000
+
+/-- Restriction keeps both coordinate functions. On the original cutoff
+body the restricted chart is still defined, and the cutoff support is
+contained in the target of the preferred chart. -/
+theorem original_cutoff_of_restricted_chart
+    {idx : Type*} [Fintype idx] (ag : BufferedScalarAtlas idx n M)
+    (center : idx → M) (domain : idx → Set M)
+    (desc : ∀ i, ag.chart i = (chartAt (CriticalEmbedding.E n) (center i)).restr (domain i))
+    (i : idx) :
+    (ag.chart i : M → CriticalEmbedding.E n) = (extChartAt IM (center i) : M → CriticalEmbedding.E n) ∧
+    ((ag.chart i).symm : CriticalEmbedding.E n → M) =
+      ((extChartAt IM (center i)).symm : CriticalEmbedding.E n → M) ∧
+    (ag.chart i).source ⊆ (extChartAt IM (center i)).source ∧
+    (ag.chart i).target ⊆ (extChartAt IM (center i)).target ∧
+    tsupport (ag.cutoff i) ⊆ (extChartAt IM (center i)).target ∧
+    originalCutoffBody ag center i = ag.observationBody i ∧
+    originalCutoffBody ag center i ⊆ (ag.chart i).source := by
+  have fw : (ag.chart i : M → CriticalEmbedding.E n) =
+      (extChartAt IM (center i) : M → CriticalEmbedding.E n) := by
+    rw [desc i] <;> rfl
+  have invEq : ((ag.chart i).symm : CriticalEmbedding.E n → M) =
+      ((extChartAt IM (center i)).symm : CriticalEmbedding.E n → M) := by
+    rw [desc i] <;> rfl
+  have src : (ag.chart i).source ⊆ (extChartAt IM (center i)).source := by
+    rw [desc i, extChartAt_source]
+    intro x hx
+    exact hx.1
+  have tgt : (ag.chart i).target ⊆ (extChartAt IM (center i)).target := by
+    intro y hy
+    have h := (extChartAt IM (center i)).map_source (src ((ag.chart i).map_target hy))
+    rw [←fw, (ag.chart i).right_inv hy] at h
+    exact h
+  have body : originalCutoffBody ag center i = ag.observationBody i := by
+    exact congrArg (fun f : CriticalEmbedding.E n → M => f '' tsupport (ag.cutoff i)) invEq.symm
+  refine ⟨fw,invEq,src,tgt,(ag.supportCutoff i).trans tgt,body,?_⟩
+  rw [body]
+  exact ag.observationBody_subset_source i
+
+#print axioms original_cutoff_of_restricted_chart
+
+/-- Carry an attained spatial primary to the enumeration used by its charged
+site cover. The equalities compare positions after applying the cell masses.
+Both sums are transported by the same bijection. Changing the phase register
+leaves the observation charts and the reference strain unchanged. -/
+def _root_.CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_reindex
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M} {m d N N' : ℕ} {K fee : ℝ}
+    (law : Measure (Fin N)) [IsFiniteMeasure law] (G : GlobalSamplingPrimary (Fin N) n M)
+    (wave : Fin N → ℝ)
+    (cost : SampledPrimaryCosts (fixedLabelCells N) law id G wave site m d K fee)
+    (flat : GlobalSamplingPrimary (Fin N') n M) (wave' : Fin N' → ℝ)
+    (e : Fin N' ≃ Fin N) (hw : ∀ a, wave' a = wave (e a))
+    (hrs : ∀ a, flat.realPosition a = ((fixedLabelCells N).positions law id G).realPosition (e a))
+    (his : ∀ a, flat.imagPosition a = ((fixedLabelCells N).positions law id G).imagPosition (e a))
+    (letters : Key → M → ℝ) (freq : Key → ℝ) :
+    SampledPrimaryCosts (fixedLabelCells N') (primaryAtomicLaw (fun _ : Fin N' ↦ (1:ℝ))) id
+      flat wave' (site.withMaterialPhases letters freq) m d K fee := by
+  let cells := fixedLabelCells N'
+  let μ := primaryAtomicLaw (fun _ : Fin N' ↦ (1:ℝ))
+  have unitMass : cells.weight μ = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin N' ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have same : cells.positions μ id flat = flat := by
+    cases flat with
+    | mk re im sre sim =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  refine ⟨fun b z a ↦ cost.value b z (e a),fun b z k a ↦ cost.error b z k (e a),?_,?_,?_,?_,?_⟩
+  · intro a
+    rw [hw]
+    exact cost.wave_ne (e a)
+  · intro b z hz a
+    rw [same,hrs a,his a]
+    exact cost.native b z hz (e a)
+  · intro b z hz a k hk u v
+    rw [same,hrs a]
+    exact cost.homogeneous b z hz (e a) k hk u v
+  · intro b z hz
+    exact (congrArg (fun f : ℝ ↦ |Real.sqrt site.amplitude|^(1:ℕ)*f)
+      (e.sum_comp (cost.value b z))).le.trans (cost.movement b z hz)
+  · intro b z hz k hk
+    exact (congrArg (fun f : ℝ ↦ |Real.sqrt site.amplitude|^(1:ℕ)*f)
+      (e.sum_comp (cost.error b z k))).le.trans (cost.comparison b z hz k hk)
+
+#print axioms CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_reindex
+
+/-- Convert the singleton register of each occupied site to the spatial
+primary's product order without choosing a new order of angular slots. -/
+def _root_.CriticalEmbedding.Endpoint.chargedSiteSpatialIndex
+    (C : Type*) [Fintype C] (slots : ℕ) :
+    Fin (Fintype.card (Σ _ : C, Fin 1 × Fin slots)) ≃ Fin (Fintype.card (C × Fin slots)) :=
+  let erase : (Σ _ : C, Fin 1 × Fin slots) ≃ C × Fin slots :=
+    { toFun := fun j ↦ (j.1,j.2.2)
+      invFun := fun j ↦ ⟨j.1,0,j.2⟩
+      left_inv := by
+        rintro ⟨c,i,j⟩
+        have zero : i = 0 := Subsingleton.elim _ _
+        subst i
+        rfl
+      right_inv := fun _ ↦ rfl }
+  (Fintype.equivFin (Σ _ : C, Fin 1 × Fin slots)).symm.trans
+    (erase.trans (spatialPrimaryIndex C slots).symm)
+
+theorem _root_.CriticalEmbedding.Endpoint.chargedSiteSpatialIndex_read
+    (C : Type*) [Fintype C] (slots : ℕ) (a : Fin (Fintype.card (Σ _ : C, Fin 1 × Fin slots))) :
+    let j := (Fintype.equivFin (Σ _ : C, Fin 1 × Fin slots)).symm a
+    spatialPrimaryIndex C slots (Endpoint.chargedSiteSpatialIndex C slots a) = (j.1,j.2.2) := by
+  intro j
+  exact (spatialPrimaryIndex C slots).apply_symm_apply (j.1,j.2.2)
+
+#print axioms CriticalEmbedding.Endpoint.chargedSiteSpatialIndex_read
+
+/-- In product order the spatial quadrature reads a product mass.
+In site order the same spatial factor already belongs to the primary.
+The singleton register therefore changes neither observed displacement
+nor the homogeneous debit, including when a spatial factor is zero. -/
+def _root_.CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_spatial_moments
+    {ι C Θ V : Type*} [Fintype ι] [Fintype C] [MeasurableSpace Θ]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {site : MixedPhysicalSite Key ι n M} {m d N : ℕ} {K fee : ℝ}
+    {μ : C → Measure Θ} {φ : C → Θ → V}
+    (R : ∀ c, PositiveMomentRule (μ c) (φ c) N)
+    (space : C → ℝ) (nn : ∀ c, 0 ≤ space c)
+    (G : C → GlobalSamplingPrimary Θ n M) (wave : C → Fin N → ℝ)
+    (cost : SampledPrimaryCosts (fixedLabelCells (Fintype.card (C × Fin N)))
+      (spatialPrimaryLaw R space) id (spatialPrimaryRaw R G)
+      (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2) site m d K fee)
+    (letters : Key → M → ℝ) (freq : Key → ℝ) :
+    let layout := Σ _ : C, Fin 1 × Fin N
+    let num := Fintype.card layout
+    let enum := (Fintype.equivFin layout).symm
+    let chosen := fun c ↦ (R c).positions ((G c).reweight (fun _ ↦ space c))
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j).1).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j).1).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j).1).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j).1).imagSmooth (enum j).2.2⟩
+    let wave' := fun j ↦ wave (enum j).1 (enum j).2.2
+    SampledPrimaryCosts (fixedLabelCells num) (primaryAtomicLaw (fun _ : Fin num ↦ (1:ℝ)))
+      id flat wave' (site.withMaterialPhases letters freq) m d K fee := by
+  intro layout num enum chosen flat wave'
+  refine Endpoint.SampledPrimaryCosts.charged_reindex (spatialPrimaryLaw R space) (spatialPrimaryRaw R G)
+    (fun i ↦ wave (spatialPrimaryIndex C N i).1 (spatialPrimaryIndex C N i).2)
+    cost flat wave' (Endpoint.chargedSiteSpatialIndex C N) ?_ ?_ ?_ letters freq
+  · intro a
+    rw [Endpoint.chargedSiteSpatialIndex_read]
+    rfl
+  · intro a
+    rw [spatialPrimary_indexed_positions R space nn G,spatialPrimary_real_position R space nn G,
+      Endpoint.chargedSiteSpatialIndex_read]
+    let c := (enum a).1
+    let j := (enum a).2.2
+    change Real.sqrt ((R c).weight j) • (Real.sqrt (space c) • (G c).realPosition ((R c).node j)) =
+      Real.sqrt (space c) • (Real.sqrt ((R c).weight j) • (G c).realPosition ((R c).node j))
+    exact smul_comm _ _ _
+  · intro a
+    rw [spatialPrimary_indexed_positions R space nn G,spatialPrimary_imag_position R space nn G,
+      Endpoint.chargedSiteSpatialIndex_read]
+    let c := (enum a).1
+    let j := (enum a).2.2
+    change Real.sqrt ((R c).weight j) • (Real.sqrt (space c) • (G c).imagPosition ((R c).node j)) =
+      Real.sqrt (space c) • (Real.sqrt ((R c).weight j) • (G c).imagPosition ((R c).node j))
+    exact smul_comm _ _ _
+
+#print axioms CriticalEmbedding.Endpoint.SampledPrimaryCosts.charged_spatial_moments
+
+private theorem split_primary_mass {Θ : Type*} (G : GlobalSamplingPrimary Θ n M)
+    (space density strength : ℝ) (hs : 0 ≤ space) :
+    G.reweight (fun _ ↦ space*density*strength) =
+      (G.reweight (fun _ ↦ 1*density*strength)).reweight (fun _ ↦ space) := by
+  cases G with
+  | mk re im sre sim =>
+    simp only [GlobalSamplingPrimary.reweight,one_mul,mul_assoc,Real.sqrt_mul hs,mul_smul]
+
+/-- Separate the lattice mass from a charged Gaussian at its original
+center. Keeping the unit-space primary leaves the sheet density, material
+amplitude and solved intensity in the sampled field. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_grid_spatial_mass
+    {ι : Type*} [Fintype ι] {h : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite Key ι n M} {owner : M → ι}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (order p : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (i : ↥E₀.labels) (d : ℝ) (hd : 0 < d) (step : {s : ℝ // 0 < s})
+    (l : Fin (Fintype.card (E₀.chargedGridIndex R i step))) :
+    let a := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let c := physicalLatticeSite (step:ℝ) a.2.val
+    E₀.chargedGridPrimary R order p C par band i d step l =
+      (E₀.chargedBandPrimary R order p C par band i a.1 d 1 c).reweight
+        (fun _ ↦ ((step:ℝ)/d)^n) := by
+  intro a c
+  exact split_primary_mass _ (((step:ℝ)/d)^n) ((R i.val).packet.density a.1 : ℝ)
+    (max 0 (E₀.actualStrength R order p C i a.1 d c))
+    (pow_nonneg (div_nonneg step.property.le hd.le) n)
+
+#print axioms CriticalEmbedding.Endpoint.charged_grid_spatial_mass
+
+/-- With the elected mesh the separated factor is precisely the
+spatial mass used in the primary moment law with exponent β. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_grid_measured_positions
+    {ι : Type*} [Fintype ι] {h : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite Key ι n M} {owner : M → ι}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (order p : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (i : ↥E₀.labels) (d : ℝ) (hd : 0 < d) (step : {s : ℝ // 0 < s})
+    (spacing : (step:ℝ) = d * site.amplitude^par.β)
+    (l : Fin (Fintype.card (E₀.chargedGridIndex R i step))) :
+    let a := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let c := physicalLatticeSite (step:ℝ) a.2.val
+    E₀.chargedGridPrimary R order p C par band i d step l =
+      (E₀.chargedBandPrimary R order p C par band i a.1 d 1 c).reweight
+        (fun _ ↦ site.amplitude^((n:ℝ)*par.β)) := by
+  intro a c
+  have ratio : (step:ℝ) / d = site.amplitude^par.β :=
+    (div_eq_iff hd.ne').mpr (spacing.trans (mul_comm _ _))
+  have mass : ((step:ℝ) / d)^n = site.amplitude^((n:ℝ)*par.β) := by
+    rw [ratio,← Real.rpow_mul_natCast site.positive.le,mul_comm par.β]
+  have eq := Endpoint.charged_grid_spatial_mass R E₀ order p C par band i d hd step l
+  dsimp only at eq
+  rw [mass] at eq
+  exact eq
+
+#print axioms CriticalEmbedding.Endpoint.charged_grid_measured_positions
+
+private theorem primary_positions_ext {Θ : Type*} {P Q : GlobalSamplingPrimary Θ n M}
+    (re : P.realPosition = Q.realPosition) (im : P.imagPosition = Q.imagPosition) : P = Q := by
+  cases P with
+  | mk a b sa sb =>
+    cases Q with
+    | mk c d sc sd =>
+      change a = c at re
+      change b = d at im
+      subst c
+      subst d
+      rfl
+
+/-- Read the original angular labels with their actual site-dependent
+types. Moving the spatial mass into the atomic law preserves the two
+position fields, including all cutoffs and the order of repeated nodes. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_product_positions
+    {I₁ : Type*} [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (G : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (space : ∀ i, Fin (points i) → ℝ) (nn : ∀ i l, 0 ≤ space i l) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let rawAt := fun a : layout ↦ (G a.1.1 a.1.2).select (atoms a.1.1 a.1.2).point
+    let mass := fun j : Fin num ↦
+      space (enum j).1.1 (enum j).1.2 * (atoms (enum j).1.1 (enum j).1.2).weight (enum j).2.2
+    let chosen := fun a : layout ↦ (atoms a.1.1 a.1.2).positions
+      ((G a.1.1 a.1.2).reweight (fun _ ↦ space a.1.1 a.1.2))
+    let raw : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (rawAt (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagSmooth (enum j).2.2⟩
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagSmooth (enum j).2.2⟩
+    (fixedLabelCells num).positions (primaryAtomicLaw mass) id raw = flat := by
+  intro layout num enum rawAt mass chosen raw flat
+  have nonneg : ∀ a, 0 ≤ mass a := fun j ↦
+    mul_nonneg (nn _ _) ((atoms (enum j).1.1 (enum j).1.2).positive (enum j).2.2).le
+  have weights : (fixedLabelCells num).weight (primaryAtomicLaw mass) = mass :=
+    funext (primaryAtomicLaw_cell_weight mass nonneg)
+  unfold MeanSamplingCells.positions
+  rw [weights]
+  apply primary_positions_ext
+  · funext j
+    let a := enum j
+    let w := (atoms a.1.1 a.1.2).weight a.2.2
+    let v := (rawAt a).realPosition a.2.2
+    change Real.sqrt (space a.1.1 a.1.2*w) • v = Real.sqrt w • (Real.sqrt (space a.1.1 a.1.2) • v)
+    rw [Real.sqrt_mul (nn _ _),mul_smul,smul_comm]
+  · funext j
+    let a := enum j
+    let w := (atoms a.1.1 a.1.2).weight a.2.2
+    let v := (rawAt a).imagPosition a.2.2
+    change Real.sqrt (space a.1.1 a.1.2*w) • v = Real.sqrt w • (Real.sqrt (space a.1.1 a.1.2) • v)
+    rw [Real.sqrt_mul (nn _ _),mul_smul,smul_comm]
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_product_positions
+
+/-- Transport the same cover, including both charged constants, across an
+identification of full labelled weights. -/
+private theorem transport_primary_cover
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M}
+    {U V : MixedPhysicalWeight Key n M} (eq : U = V) (C : MixedPrimaryCover site U) :
+    ∃ C' : MixedPrimaryCover site V, HEq C' C ∧ C'.countRate = C.countRate ∧ C'.loss = C.loss := by
+  cases eq
+  exact ⟨C,HEq.rfl,rfl,rfl⟩
+
+/-- Index the charged sites in their original order. The site singleton in
+the register is retained. Reading the already weighted atoms against unit
+masses gives exactly the selected labelled weight, so the original covering
+and its two prices are still available for the primary return. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_selected
+    {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (prim : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
+    (site : MixedPhysicalSite Key ι n M) (m d : ℕ) (K fee : ℝ) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let chosen := fun a : layout ↦ (atoms a.1.1 a.1.2).positions (prim a.1.1 a.1.2)
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagSmooth (enum j).2.2⟩
+    let wave := fun j : Fin num ↦ waves ⟨(enum j).1,(enum j).2.2⟩
+    let cells := fixedLabelCells num
+    let law := primaryAtomicLaw (fun _ : Fin num ↦ (1:ℝ))
+    let U : MixedPhysicalWeight Key n M :=
+      ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ cost : SampledPrimaryCosts cells law id flat wave site m d K fee,
+      let V := (cost.components cells law id flat wave).selected
+      U = V ∧ ∀ C : MixedPrimaryCover site U, ∃ C' : MixedPrimaryCover site V,
+        HEq C' C ∧ C'.countRate = C.countRate ∧ C'.loss = C.loss := by
+  intro layout num enum chosen flat wave cells law U cost V
+  have unitMass : cells.weight law = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin num ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have identity (P : GlobalSamplingPrimary (Fin num) n M) : cells.positions law id P = P := by
+    cases P with
+    | mk re im sre sim =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  let pack (P : GlobalSamplingPrimary (Fin num) n M) : MixedPhysicalWeight Key n M :=
+    ⟨⟨num,0,P.realPosition,P.imagPosition,contMDiff_const,P.realSmooth,wave⟩,sampledPrimaryLabel⟩
+  have eq : U = V := by
+    change pack flat = pack (cells.positions law id flat)
+    exact congrArg pack (identity flat).symm
+  exact ⟨eq,fun C ↦ transport_primary_cover eq C⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_primary_selected
+
+/-- Local counts, source projections and the two actual position fields pay
+for the primary on the original site enumeration. The selected weight
+retains its labels, so a cover and its return stages can use that weight. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_of_counted_atoms
+    {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (prim : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
+    (site : MixedPhysicalSite Key ι n M) (m d r S : ℕ) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let chosen := fun a : layout ↦ (atoms a.1.1 a.1.2).positions (prim a.1.1 a.1.2)
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagSmooth (enum j).2.2⟩
+    let wave := fun j : Fin num ↦ waves ⟨(enum j).1,(enum j).2.2⟩
+    let cells := fixedLabelCells num
+    let law := primaryAtomicLaw (fun _ : Fin num ↦ (1:ℝ))
+    let U : MixedPhysicalWeight Key n M :=
+      ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ (B : Fin num → FixedGaussianMaterial site) (t : Fin num → ℝ)
+    (depthPaid : nativeGridFeedbackDepth n r+1 ≤ S)
+    (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
+    (tags : ℕ) (halo radius freq shape E : ℝ≥0)
+    (intensity : ∀ a : Fin num, t a ≤ (radius:ℝ)^2)
+    (count : ∀ b z, z ∈ site.obs b →
+      ((activeIntegerPacketModes site.chart (fun a : Fin num ↦ (B a).source) (fun a ↦ (B a).body) b z).card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*site.amplitude^(-(δ+ν))+5)^n)
+    (raw : ∀ a : Fin num, SampledGaussianMaterial (B a).chart (B a).body
+      ((B a).onManifold (B a).nativeReal) ((B a).onManifold (B a).nativeImag)
+      ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (((B a).width:ℝ)^2) (quarticFeedbackOrder m d))
+    (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
+    (small : ∀ a : Fin num, ((B a).width:ℝ) ≤ 1) (band : ∀ a, site.δ ≤ ((B a).width:ℝ)^2)
+    (buffer : {v : ℝ // 0 < v}) (bufferRatio : ∀ a : Fin num, ((B a).width:ℝ)/buffer ≤ site.amplitude^(physicalFeedbackMargin r))
+    (row : Fin num → X → X → X → ℝ)
+    (reconstructed : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+      site.reference site.σ u v =ᶠ[𝓝 x] ((((B a).width:ℝ)^2)*(((B a).width:ℝ)/buffer)^S) • row a u v)
+    (regular : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (jet : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+      site.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (hw : ∀ a, wave a = ((B a).width:ℝ)^2)
+    (re : ∀ a, flat.realPosition a = Real.sqrt (site.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeReal))
+    (im : ∀ a, flat.imagPosition a = Real.sqrt (site.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeImag)),
+    let A := spatialPrimaryTotalPrice n tags 1 halo radius
+    let g := quarticFeedbackOrder m d
+    let K := A*(packetTransitionPrice (site.transition g) g*spatialPrimaryNativePrice g freq shape)
+    let fee := A*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*E)
+    ∃ P : PrimaryFeedbackComponents site m K.toNNReal fee.toNNReal, P.selected = U := by
+  intro layout num enum chosen flat wave cells law U B t depthPaid δ ν hδ hν reserve tags halo radius freq shape E
+    intensity count raw profile frequency small band buffer bufferRatio row reconstructed regular jet hw re im A g K fee
+  have unitMass : cells.weight law = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin num ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have identity (P : GlobalSamplingPrimary (Fin num) n M) : cells.positions law id P = P := by
+    cases P with
+    | mk r₀ i₀ sr si =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  let paid : SampledPrimaryCosts cells law id flat wave site m d K fee := by
+    rw [show wave = (fun a ↦ ((B a).width:ℝ)^2) from funext hw]
+    exact spatialPrimaryCosts_of_counted_atoms site B t law flat m d r S depthPaid δ ν hδ hν reserve
+      tags halo radius freq shape E intensity count raw profile frequency small band buffer bufferRatio row
+      reconstructed regular jet (fun a ↦ (congrArg (fun P : GlobalSamplingPrimary (Fin num) n M ↦ P.realPosition a) (identity flat)).trans (re a))
+      (fun a ↦ (congrArg (fun P : GlobalSamplingPrimary (Fin num) n M ↦ P.imagPosition a) (identity flat)).trans (im a))
+  let sampled := paid.components cells law id flat wave
+  let P : PrimaryFeedbackComponents site m K.toNNReal fee.toNNReal :=
+    { sampled with
+      movement := fun a z hz ↦ (sampled.movement a z hz).trans (mul_le_mul_of_nonneg_right
+        (Real.le_coe_toNNReal _) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
+          (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)))
+      comparison := fun a z hz k hk ↦ (sampled.comparison a z hz k hk).trans
+        (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (Real.rpow_nonneg site.positive.le _)) }
+  exact ⟨P,(Endpoint.charged_site_primary_selected atoms prim waves site m d K fee paid).1.symm⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_primary_of_counted_atoms
+
+/-- The actual product-law prices supply the primary of the material
+continuation, with no change of phase, spatial site, label, or price.
+In particular a previously constructed cover can be used verbatim. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_of_product_cost
+    {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (G : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (space : ∀ i, Fin (points i) → ℝ) (nn : ∀ i l, 0 ≤ space i l)
+    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
+    (site : MixedPhysicalSite Key ι n M) (m d : ℕ) (K fee : ℝ) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let rawAt := fun a : layout ↦ (G a.1.1 a.1.2).select (atoms a.1.1 a.1.2).point
+    let mass := fun j : Fin num ↦
+      space (enum j).1.1 (enum j).1.2 * (atoms (enum j).1.1 (enum j).1.2).weight (enum j).2.2
+    let raw : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (rawAt (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (rawAt (enum j)).imagSmooth (enum j).2.2⟩
+    let wave := fun j : Fin num ↦ waves ⟨(enum j).1,(enum j).2.2⟩
+    let prim := fun i l ↦ (G i l).reweight (fun _ ↦ space i l)
+    let U : MixedPhysicalWeight Key n M :=
+      ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ cost : SampledPrimaryCosts (fixedLabelCells num) (primaryAtomicLaw mass) id raw wave site m d K fee,
+      let V := (cost.components (fixedLabelCells num) (primaryAtomicLaw mass) id raw wave).selected
+      U = V ∧ ∀ C : MixedPrimaryCover site U, ∃ C' : MixedPrimaryCover site V,
+        HEq C' C ∧ C'.countRate = C.countRate ∧ C'.loss = C.loss := by
+  intro layout num enum rawAt mass raw wave prim U cost V
+  let pack (P : GlobalSamplingPrimary (Fin num) n M) : MixedPhysicalWeight Key n M :=
+    ⟨⟨num,0,P.realPosition,P.imagPosition,contMDiff_const,P.realSmooth,wave⟩,sampledPrimaryLabel⟩
+  have same := Endpoint.charged_site_product_positions atoms G space nn
+  dsimp only at same
+  have eq : U = V := congrArg pack same.symm
+  exact ⟨eq,fun C ↦ transport_primary_cover eq C⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_primary_of_product_cost
 
 /-- Decode the physical address of a registered lattice letter, down to the
 original Haar sample. The normal row and its stress metric belong to the
@@ -1869,6 +2554,58 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
     (by simpa only [Metric.mem_closedBall,dist_eq_norm,C] using close)⟩
 
 #print axioms ReferenceOutputRoom.SamplingTemplate.registered_material_center_price
+
+/-- A single determinant price for all the nominated centers, including
+an empty family. It is fixed before the receiver, angle and installed
+rows are read. The two row maps are common to the entire family. -/
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.Phase1 in
+theorem ReferenceOutputRoom.SamplingTemplate.uniform_measured_center_determinants
+    {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {k h p : ℕ} {f : M → CriticalEmbedding.E p} {body : Set A} {mat : A → M}
+    {names : Fin h ≃ Fin k ⊕ (Unit ⊕ Fin (p-n))}
+    {i : ReferenceOutputRoom f body mat names} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Module.Basis (Fin n) ℝ X}
+    {packet : A → S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {angular : A → X →L[ℝ] S →L[ℝ] (CriticalEmbedding.E (k+1) × CriticalEmbedding.E p)}
+    {σ : A → S} {sg : A → ℝ} {μ : body → ∀ d, Measure (NativeMarkSource 96 d)}
+    {marks : body → ∀ d, Set (NativeMarkSource 96 d)} {r : ℝ}
+    (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ marks r)
+    (windows : T.QuadraticWindows)
+    (onto : ∀ cell : T.centers, Function.Surjective (T.nominatedShape cell))
+    (boundedNominals : ContinuousOn (outputOrbitShape (i.shape packet))
+      (i.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E h)))
+    (dual registeredDual : Module.Basis (Fin n) ℝ (StrongDual ℝ X)) (basis : Module.Basis (Fin n) ℝ F)
+    (registeredRows : ∀ cell : T.centers, Module.Basis (Fin n) ℝ (T.nominatedShape cell).ker)
+    {Z : Type*} [AddCommGroup Z] [Module ℝ Z]
+    (H₀ : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+    (Q₀ : PencilStressCoordinates n →ₗ[ℝ] Z) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ cell : T.centers, ∀ z ∈ T.window cell,
+      ∀ (B : S →L[ℝ] CriticalEmbedding.E h), ‖B-outputOrbitShape (i.shape packet) z‖ ≤ r/2 →
+      ∀ (frame : B.ker ≃ₗᵢ[ℝ] F) (rows : InstalledPencilRows j B dual H₀ Q₀)
+        (ξ : StrongDual ℝ X) (cut debit quoted : ℝ), 0 ≤ debit → debit*fee ≤ quoted →
+        cut ≤ debit*|(nativeRegisteredPencilMatrix j registeredDual
+          (fun l ↦ rankQKernelGraph (T.nominatedShape cell) B (registeredRows cell l)) ξ).det| →
+        cut ≤ quoted*|(materialCenterCoefficientMatrix j dual basis B frame rows ξ).det| := by
+  classical
+  choose rate one compare using fun cell : T.centers ↦
+    T.registered_material_center_price windows cell (onto cell) boundedNominals dual registeredDual
+      basis (registeredRows cell)
+  have nonneg (cell : T.centers) : 0 ≤ rate cell := zero_le_one.trans (one cell)
+  let fee := 1 + ∑ cell : T.centers, rate cell
+  have lower : 1 ≤ fee := le_add_of_nonneg_right (Finset.sum_nonneg fun cell _ ↦ nonneg cell)
+  refine ⟨fee,lower,?_⟩
+  intro cell z hz B close frame rows ξ cut debit quoted hd paid received
+  have included : rate cell ≤ fee :=
+    (Finset.single_le_sum (f := rate) (fun a _ ↦ nonneg a) (Finset.mem_univ cell)).trans
+      (le_add_of_nonneg_left zero_le_one)
+  have bound := compare cell z hz B close frame ξ
+  rw [materialGridCenterMatrix_eq_measured j dual basis B frame rows ξ] at bound
+  refine received.trans ((mul_le_mul_of_nonneg_left bound hd).trans ?_)
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left included hd).trans paid) (abs_nonneg _)
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.uniform_measured_center_determinants
 
 section OriginalMixedMomentCost
 
