@@ -5444,7 +5444,7 @@ private theorem incoming_word_jets {U : Weight} {p : WeightCarrierTable U.weight
     obtain ⟨p₂,q₂⟩ := supported w hw d v _ opposite
     simp [p₁,p₂,q₁,q₂] at nonzero
 
-variable {U V Z : Weight} {i : Fin 3} (site : MixedPhysicalSite κ «ι» n M)
+variable {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3} (site : MixedPhysicalSite κ «ι» n M)
   (phase : κ → M → ℝ) (wave : κ → ℝ)
 local notation "live" => site.withMaterialPhases phase wave
 variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
