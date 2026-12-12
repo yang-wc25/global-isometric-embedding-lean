@@ -18,8 +18,14 @@ open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Insta
 open CriticalEmbedding.SignedPencils.P03
 open scoped Classical
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
-local notation "Idx" n:arg => Fin ((n+1).choose 2)
+
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+local notation "Idx" n:arg => Fin (Nat.choose (n+1) 2)
 variable {n q m rest s t d : ℕ} {Reg Lab Donor Copy : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
@@ -53,21 +59,21 @@ theorem registered_named_full_column_budget
   have restore (z : Eu n) : col z=back (held z,weak z) := by
     rw [← decompose z]
     exact (e.symm_apply_apply _).symm
-  let D := (fderiv ℝ held y).prod (fderiv ℝ weak y)
-  have full : HasFDerivAt col (back.comp D) y := by
+  let «D» := (fderiv ℝ held y).prod (fderiv ℝ weak y)
+  have full : HasFDerivAt col (back.comp «D») y := by
     rw [show col=back ∘ (fun z => (held z,weak z)) from funext restore]
     exact back.hasFDerivAt.comp y (hh.hasFDerivAt.prodMk hw.hasFDerivAt)
   refine ⟨full.differentiableAt.hasFDerivAt,restore y,?_⟩
   rw [full.fderiv]
-  have linear : back.comp D-back.comp (H.prod V)=back.comp (D-H.prod V) := by
+  have linear : back.comp «D»-back.comp (H.prod V)=back.comp («D»-H.prod V) := by
     apply ContinuousLinearMap.ext
     intro u
     exact (back.map_sub _ _).symm
   rw [linear]
-  apply (back.opNorm_comp_le _).trans
-  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-  have hmax : 0≤max pH pV := (norm_nonneg _).trans (bh.trans (le_max_left _ _))
-  apply ContinuousLinearMap.opNorm_le_bound _ hmax
+  apply (back.opNorm_comp_le («D» - H.prod V)).trans
+  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg back)
+  have hmax : 0≤max pH pV := (norm_nonneg (fderiv ℝ held y - H)).trans (bh.trans (le_max_left _ _))
+  refine ContinuousLinearMap.opNorm_le_bound («D» - H.prod V) hmax ?_
   intro u
   change max ‖(fderiv ℝ held y-H) u‖ ‖(fderiv ℝ weak y-V) u‖ ≤ _
   apply max_le
