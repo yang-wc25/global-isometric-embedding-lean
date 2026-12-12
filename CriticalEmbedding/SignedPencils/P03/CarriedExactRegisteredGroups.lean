@@ -102,7 +102,7 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
     let old := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z mc «D».name ρ θ raw i x
     (∀ s x, x∈tsupport (donor s) → terminalSlotSwitch χ (layout.target s) x=0) →
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
-      nativeTerminalScoreFloor «D» raw z mc ρ sf θ donor sw bM metric δ C code ε κ ∧
+      nativeTerminalScoreFloor (lo:=lo) (hi:=hi) «D» raw z mc ρ sf θ donor sw bM metric δ C code ε κ ∧
       ∃ atlas : NativeCompactMarkAtlas «D».atlas n lo hi,
       (∀ mark : PaidMark n M lo hi,
         let B := NativeStress.nativeOriginalHeldOperator «D» raw z mc ρ θ donor sw δ C code ε mark
@@ -251,7 +251,7 @@ theorem native_carried_exact_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
     let old := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z mc «D».name ρ θ raw i x
     (∀ s x, x∈tsupport (donor s) → terminalSlotSwitch χ (layout.target s) x=0) →
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
-      nativeTerminalScoreFloor «D» raw z mc ρ sf θ donor sw bM metric δ C code ε κ ∧
+      nativeTerminalScoreFloor (lo:=lo) (hi:=hi) «D» raw z mc ρ sf θ donor sw bM metric δ C code ε κ ∧
       ∃ atlas : NativeCompactMarkAtlas «D».atlas n lo hi,
       (∀ mark : PaidMark n M lo hi,
         let B := NativeStress.nativeOriginalHeldOperator «D» raw z mc ρ θ donor sw δ C code ε mark
