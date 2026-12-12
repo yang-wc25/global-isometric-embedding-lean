@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
+import CriticalEmbedding.Coefficients.RelativeCarrierAugmentation
 import CriticalEmbedding.Coefficients.NormalCycleTruncation
 
 /-! The shifted target augmentation forgets all rectangle flags and
@@ -8,6 +9,8 @@ two actual cycle-truncation isomorphisms. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 2300] Submodule.module
 namespace CriticalEmbedding.Coefficients.RelativeTruncatedAugmentation
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
 open SingularChainComparison IntegralHomologyComparison RelativeExcision RelativeCarrierResolution
@@ -23,18 +26,19 @@ local notation "A" => NormalCycleTruncation.complex P c
 def direct : T ⟶ relative P :=
   nativeAugmentation G room ≫ (relativeIso P).inv
 
-private theorem direct_comm (i j : ℕ) (q : T.X i) :
-    (relative P).d i j ((direct G room).f i q)=(direct G room).f j (T.d i j q) :=
-  congrArg (fun f : T.X i ⟶ (relative P).X j => f q) ((direct G room).comm i j)
+private theorem direct_comm (i j : ℕ) (q : (T).X i) :
+    (relative P).d i j ((direct G room).f i q)=(direct G room).f j ((T).d i j q) :=
+  congrArg (fun f : (T).X i ⟶ (relative P).X j => f q) ((direct G room).comm i j)
 
-def value : (n : ℕ) → D.X n ⟶ A.X n
+def value : (n : ℕ) → (D).X n ⟶ (A).X n
   | 0 => ModuleCat.ofHom ((((direct G room).f c).hom.comp (cutAt G room c 0).subtype).codRestrict
       (NormalChains.Cut P c).g.hom.ker (fun z => by
         change (relative P).d c (c-1) ((direct G room).f c z.val)=0
-        rw [direct_comm,floor_zero_chain_closed G room c z,map_zero]))
+        have hz : (T).d c (c-1) z.val=0 := floor_zero_chain_closed G room c z
+        rw [direct_comm,hz,map_zero]))
   | k+1 => cutInclusion G room c (k+1) ≫ (direct G room).f (c+k+1)
 
-theorem value_read (n : ℕ) (z : D.X n) :
+theorem value_read (n : ℕ) (z : (D).X n) :
     NormalCycleTruncation.inclusion P c n (value G room c n z)=(direct G room).f (c+n) z.val := by
   cases n <;> rfl
 
@@ -52,7 +56,7 @@ def chainMap : D ⟶ A :=
     rw [direct_comm,total_d]
     rfl)
 
-theorem chainMap_read (n : ℕ) (q : D.X n) :
+theorem chainMap_read (n : ℕ) (q : (D).X n) :
     NormalCycleTruncation.inclusion P c n ((chainMap G room c).f n q)=(direct G room).f (c+n) q.val :=
   value_read G room c n q
 
@@ -64,11 +68,15 @@ private theorem square (n : ℕ) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  obtain ⟨q,rfl⟩ := represented_surjective (D.sc' (n+1) n (n-1)) x
-  change ShortComplex.homologyMap _ (ShortComplex.homologyMap _ (represented _ q))=
-    ShortComplex.homologyMap _ (ShortComplex.homologyMap _ (represented _ q))
-  simp only [represented_move]
-  apply congrArg (represented _)
+  obtain ⟨q,rfl⟩ := represented_surjective ((D).sc' (n+1) n (n-1)) x
+  let a := chainArrow (chainMap G room c) n
+  let b := NormalCycleTruncation.cutArrow P c n
+  let u := cutArrow G room c n
+  let v := chainArrow (direct G room) (c+n)
+  change ShortComplex.homologyMap b (ShortComplex.homologyMap a (represented ((D).sc' (n+1) n (n-1)) q)) =
+    ShortComplex.homologyMap v (ShortComplex.homologyMap u (represented ((D).sc' (n+1) n (n-1)) q))
+  rw [represented_move a,represented_move b,represented_move u,represented_move v]
+  apply congrArg (represented (NormalChains.Cut P (c+n)))
   exact Subtype.ext (chainMap_read G room c n q.val)
 
 variable (fills : FillsBelow G room c)
@@ -88,8 +96,8 @@ theorem homology_square (n : ℕ) :
   let nf := ShortComplex.homologyMap (chainArrow (chainMap G room c) n)
   let ng := ShortComplex.homologyMap (chainArrow (direct G room) (c+n))
   let e := (relativeHomologyIso P (c+n)).hom
-  have a : f ≫ eA.hom=eS.hom ≫ nf := chain_natural _ _
-  have b : g ≫ eP.hom=eT.hom ≫ ng := chain_natural _ _
+  have a : f ≫ eA.hom=eS.hom ≫ nf := chain_natural (chainMap G room c) n
+  have b : g ≫ eP.hom=eT.hom ≫ ng := chain_natural (direct G room) (c+n)
   have b' : eT.inv ≫ g=ng ≫ eP.inv := by
     apply (cancel_mono eP.hom).mp
     simp only [Category.assoc,b,eT.inv_hom_id_assoc,eP.inv_hom_id,Category.comp_id]
@@ -116,5 +124,10 @@ theorem chainMap_isIso (n : ℕ) : IsIso (homologyMap (chainMap G room c) n) := 
     exact homology_square G room c fills n
   rw [eq]
   infer_instance
+
+#print axioms value_read
+#print axioms chainMap_read
+#print axioms homology_square
+#print axioms chainMap_isIso
 
 end CriticalEmbedding.Coefficients.RelativeTruncatedAugmentation
