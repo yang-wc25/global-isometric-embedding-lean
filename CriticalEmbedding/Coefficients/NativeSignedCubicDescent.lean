@@ -77,7 +77,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
   intro H
   let B := op u
   let shift (h : H) := u+(h:X)
-  let «D»₀ := (originalDirectionOperator W C).comp H.subtypeL
+  let planeDir := (originalDirectionOperator W C).comp H.subtypeL
   let P₀ := (originalDirectionOperator W C).comp P.subtypeL
   let value (x : X) := sign*kernelForm W C τ x x
   have hs : Continuous shift := continuous_const.add H.subtypeL.continuous
@@ -93,13 +93,13 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
     ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
       (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
-  have ht : Surjective ((rankQNormalBlock B).comp «D»₀) := original_plane_tangent_onto W C «D» pivot u inside normed
+  have ht : Surjective ((rankQNormalBlock B).comp planeDir) := original_plane_tangent_onto W C «D» pivot u inside normed
     ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
   obtain ⟨γ,start,analytic,near⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
-    «D»₀ ht guard (first.and (signnear.and normnear))
+    planeDir ht guard (first.and (signnear.and normnear))
   refine ⟨γ,start,analytic,near.mono ?_⟩
   rintro t ⟨rank',⟨hG',positive',hP⟩,hD⟩
-  have he : op (shift (γ t))=B+«D»₀ (γ t) := map_add op u ((γ t):X)
+  have he : op (shift (γ t))=B+planeDir (γ t) := map_add op u ((γ t):X)
   rw [←he,originalDirectionOperator_ker] at rank'
   rw [←he] at hD
   have normalized : pivot.read (shift (γ t))=1 := by
@@ -240,6 +240,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -291,7 +293,6 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
@@ -309,7 +310,8 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
