@@ -161,26 +161,29 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
     letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
     exact operatorDualDimension (leftAt W C u) (rightAt W C u)
 
-private theorem radial_onto_aux {F Z : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (A : X →L[ℝ] F) (N : F →L[ℝ] Z) (P : Submodule ℝ X) (u : X)
-    (piv : CubicWitnessPivot X ℝ) (hu : piv.read u = 1) (radial : N (A u) = 0)
-    (onP : Surjective (N.comp (A.comp P.subtypeL))) :
-    Surjective (N.comp (A.comp piv.read.ker.subtypeL)) := by
+private theorem radial_onto_aux {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (L : X →L[ℝ] Z) (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
+    (hu : piv.read u = 1) (radial : L u = 0)
+    (onP : Surjective (fun v : P => L (v : X))) :
+    Surjective (fun v : piv.read.ker => L (v : X)) := by
   intro y
   obtain ⟨v,hv⟩ := onP y
   refine ⟨⟨(v:X) - piv.read (v:X) • u, ?_⟩, ?_⟩
   · change piv.read ((v:X) - piv.read (v:X) • u) = 0
     simp [hu]
-  · change N (A ((v:X) - piv.read (v:X) • u)) = y
-    rw [map_sub, map_smul, map_sub, map_smul, radial, smul_zero, sub_zero]
+  · change L ((v:X) - piv.read (v:X) • u) = y
+    rw [map_sub, map_smul, radial, smul_zero, sub_zero]
     exact hv
 
 set_option maxHeartbeats 1000000 in
 private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
     (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL))) :
     Surjective ((rankQNormalBlock (op u)).comp ((op).comp piv.read.ker.subtypeL)) := by
-  exact radial_onto_aux op (rankQNormalBlock (op u)) P u piv hu (rankQBlockD_self (op u)) onP
+  let B := op u
+  let L := (rankQNormalBlock B).comp op
+  have radial : L u = 0 := rankQBlockD_self B
+  have onto : Surjective (fun v : P => L (v : X)) := onP
+  exact radial_onto_aux L P u piv hu radial onto
 
 set_option maxHeartbeats 1400000 in
 /-- The chart retains the inverse readout on the original affine
@@ -221,7 +224,7 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
     rw [←he,originalDirectionOperator_ker]
   refine ⟨d,by omega,ψ,read,U,O,openU,zu,openO,zo,ψ0,an,?_,inv,?_⟩
   · have levels : {p : pivot.read.ker | finrank ℝ (B+«D» p).ker=r}=
-        {p | finrank ℝ (rightAt W C (u+(p:X)))=r} := by
+        {p : pivot.read.ker | finrank ℝ (rightAt W C (u+(p:X)))=r} := by
       ext p
       change finrank ℝ (B+«D» p).ker=r ↔ finrank ℝ (rightAt W C (shift p))=r
       rw [eqRank]
@@ -276,6 +279,19 @@ theorem original_intrinsic_regular_sheet (square : finrank ℝ C.ker=finrank ℝ
     simp only [φ,map_add,hu,show pivot.read (ψ y : X)=0 from (ψ y).property,add_zero]
   · exact fun y hy => (bij.mapsTo hy).2
   · exact fun y hy => onP _ (bij.mapsTo hy).1
+
+private theorem regularSheetAtDimension {N r : ℕ} (dimX : finrank ℝ X = N)
+    (square : finrank ℝ C.ker = finrank ℝ X) (P : Submodule ℝ X)
+    (pivot : CubicWitnessPivot X ℝ) (u : X) (hu : pivot.read u = 1)
+    (rank : finrank ℝ (rightAt W C u) = r)
+    (schur : Surjective (intrinsicTerminalSchur W P C u)) :
+    let d := N - 1 - r*r
+    ∃ (φ : (Fin d → ℝ) → X) (U : Set (Fin d → ℝ)), IsOpen U ∧ 0∈U ∧ φ 0=u ∧
+      AnalyticOnNhd ℝ φ U ∧ (∀ y∈U, Injective (fderiv ℝ φ y)) ∧
+      (∀ y∈U, pivot.read (φ y)=1) ∧ (∀ y∈U, finrank ℝ (rightAt W C (φ y))=r) ∧
+      ∀ y∈U, Surjective (intrinsicTerminalSchur W P C (φ y)) := by
+  subst N
+  exact original_intrinsic_regular_sheet W C square P pivot u hu rank schur
 
 end Operators
 
@@ -373,6 +389,7 @@ local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
+set_option maxHeartbeats 1400000 in
 /-- Through a normalized regular direction of the actual measured
 pencil there is a full local real analytic sheet. Its bad charts use
 the same elected raw rotation, original labels and original integer mask. -/
@@ -398,15 +415,19 @@ theorem MaterialKernelPatch.original_regular_direction_bad_charts
       ∃ (I : Type) (_ : Countable I),
         Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ U I) := by
   intro W hs C₀ rank schur
-  obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  have patch := original_intrinsic_regular_sheet (r := 96) W C₀ (square.trans dimX.symm) (RegSpace P s) pivot u normalized rank schur
-  dsimp only at patch
-  rw [dimX] at patch
-  obtain ⟨φ,U,openU,base,center,analytic,immersed,normed,exactRank,ontoP⟩ := patch
+  obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g ((by decide : 2 ≤ 1000000000).trans tail) imm geom q s hq onto
+  obtain ⟨φ,U,openU,base,center,analytic,immersed,normed,exactRank,ontoP⟩ :=
+    regularSheetAtDimension (N := n) (r := 96) W C₀ dimX
+      (square.trans dimX.symm) (RegSpace P s) pivot u normalized rank schur
   refine ⟨φ,U,openU,base,center,analytic,immersed,normed,exactRank,ontoP,?_⟩
   exact P.original_intrinsic_cubic_bad_charts b g tail imm geom q s hq second onto pivot fiber U openU φ
     analytic immersed normed exactRank ontoP
 
+private theorem regularWindowTail {m : ℕ} (h : nativeComplexDirectionThreshold ≤ m) :
+    1000000000 ≤ m :=
+  (by norm_num : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans h)
+
+set_option maxHeartbeats 1400000 in
 /-- Use the original positive coupling window before choosing a raw
 rotation or a material patch. On that same rotation the full velocity
 is its second chart readout and the compression is onto by its actual
@@ -452,8 +473,7 @@ theorem original_regular_cubic_charts_on_window
               (∀ y∈O,Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ (φ y))) ∧
               ∃ (J : Type) (_ : Countable J),
                 Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ O J) := by
-  have tail : 1000000000 ≤ n :=
-    (by norm_num : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans hn)
+  have tail := regularWindowTail hn
   obtain ⟨ε',he,κ,hκ,geom,atMark⟩ :=
     NativeMainlineWindow.complex_directions (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       «D» raw smooth z m ρ sf θ d ds b g lo hi δ C code paid upper hu
@@ -461,7 +481,7 @@ theorem original_regular_cubic_charts_on_window
   intro ord radius B markChart P q v inSource pivot fiber u normalized s hs W C₀ corank regular
   have onto := P.compression_onto_on_rawSource b g imm geom q s inSource
   have dimension : finrank ℝ C₀.ker = n :=
-    (P.original_direction_geometry b g (by omega) imm geom q s inSource onto).2.2.1
+    (P.original_direction_geometry b g ((by decide : 2 ≤ 1000000000).trans tail) imm geom q s inSource onto).2.2.1
   have sheet := P.original_regular_direction_bad_charts b g tail imm geom q s inSource rfl
     onto pivot fiber u normalized corank regular
   obtain ⟨c,hx,hp,same,sub,bounds⟩ :=
