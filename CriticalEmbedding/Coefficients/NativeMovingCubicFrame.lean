@@ -111,6 +111,14 @@ private theorem rangeAfterCoordinates {X Y Z : Type*}
     refine ⟨coord.symm y,?_⟩
     exact (atCoord (coord.symm y)).trans (congrArg param (coord.apply_symm_apply y))
 
+private theorem smoothPostcomposeOnProduct {X Y W U V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {S : Set X}
+    {F : X → W →L[ℝ] U} (T : U →L[ℝ] V) (h : ContDiffOn ℝ ∞ F S) :
+    ContDiffOn ℝ ∞ (fun p : X × Y => T.comp (F p.1)) (S ×ˢ univ) :=
+  contDiffOn_const.clm_comp (h.comp contDiff_fst.contDiffOn (fun _ hp => hp.1))
+
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -203,6 +211,7 @@ def MaterialKernelPatch.cubicOperator (p : ChartSpace × Velocities P) :
 def MaterialKernelPatch.cubicBeta (p : ChartSpace × Velocities P) (i : Label) := P.beta p.1 i
 def MaterialKernelPatch.cubicMask (p : ChartSpace × Velocities P) (i : Label) := P.mask p.1 i
 
+set_option synthInstance.maxSize 4096 in
 /-- All three source functions in a material cubic chart are smooth on the
 joint mark and velocity domain. The submersive map's own value lies there. -/
 theorem MaterialKernelPatch.cubic_inputs (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
@@ -215,7 +224,7 @@ theorem MaterialKernelPatch.cubic_inputs (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) 
   intro U
   obtain ⟨frame,hs,hm⟩ := P.measured_rows_smooth b hf hflag hsite
   have base : MapsTo (Prod.fst : ChartSpace × Velocities P → ChartSpace) U P.support := fun _ hp => hp.1
-  exact ⟨P.open_support.prod isOpen_univ,contDiffOn_const.clm_comp (frame.comp contDiff_fst.contDiffOn base),
+  exact ⟨P.open_support.prod isOpen_univ,smoothPostcomposeOnProduct (Y := Velocities P) (materialPencilRead b) frame,
     fun i => (hs i).comp contDiff_fst.contDiffOn base,fun i => (hm i).comp contDiff_fst.contDiffOn base,
     fun p hp => ⟨P.within_support (materialRawDecode (n := n) p.1,p.2) hp,mem_univ _⟩⟩
 
