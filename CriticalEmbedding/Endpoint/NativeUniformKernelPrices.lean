@@ -82,15 +82,15 @@ theorem graphRieszProjection_mem (x : X₀) (hx : x∈«D».domain) (t : S) :
 
 section Inverse
 variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o)
-local notation "K₀" => («D».row o).ker
 
 /-- The square matrix acts on one fixed Hilbert space for both
 variables. At a common center it is the identity in the graph chart. -/
-def kernelGraphTransfer (z x : X₀) : K₀ →L[ℝ] K₀ :=
+def kernelGraphTransfer (c : KernelAtlasChart «D».row («D».row o).ker o) (z x : X₀) :
+    («D».row o).ker →L[ℝ] («D».row o).ker :=
   c.coordinates.comp ((graphMaterialProjection «D» x).comp (c.inclusion z))
 
 theorem kernelGraphTransfer_diagonal (z : X₀) (hz : z∈c.domain) :
-    kernelGraphTransfer «D» c z z=ContinuousLinearMap.id ℝ K₀ := by
+    kernelGraphTransfer «D» c z z=ContinuousLinearMap.id ℝ («D».row o).ker := by
   apply ContinuousLinearMap.ext
   intro v
   change c.coordinates («D».kernelPart z (c.inclusion z v))=v
@@ -109,7 +109,9 @@ theorem kernelGraphTransfer_joint (sub : c.domain⊆«D».domain) :
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
 
-def kernelGraphDual (a : κ) (z x : X₀) : StrongDual ℝ S :=
+def kernelGraphDual (c : KernelAtlasChart «D».row («D».row o).ker o)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    (a : κ) (z x : X₀) : StrongDual ℝ S :=
   (basis.coord a).toContinuousLinearMap.comp
     ((kernelGraphTransfer «D» c z x).inverse.comp (c.coordinates.comp (graphRieszProjection «D» x)))
 
@@ -148,7 +150,7 @@ theorem exists_kernelGraph_transfer_window (sub : c.domain⊆«D».domain) :
         ∑ a,kernelGraphDual «D» c basis a z x t • nativeGraphRows «D» c basis z x a := by
   let f := fun p : X₀ × X₀ => kernelGraphTransfer «D» c p.1 p.2
   let W := c.domain ×ˢ c.domain
-  let O := W ∩ f ⁻¹' {u : K₀ →L[ℝ] K₀ | u.IsInvertible}
+  let O := W ∩ f ⁻¹' {u : («D».row o).ker →L[ℝ] («D».row o).ker | u.IsInvertible}
   have wOpen : IsOpen W := c.isOpen_domain.prod c.isOpen_domain
   have regular := kernelGraphTransfer_joint «D» c sub
   have openO : IsOpen O := regular.continuousOn.isOpen_inter_preimage wOpen ContinuousLinearMap.isOpen_setOfPred_isInvertible
@@ -156,7 +158,7 @@ theorem exists_kernelGraph_transfer_window (sub : c.domain⊆«D».domain) :
     refine ⟨⟨c.center_mem,c.center_mem⟩,?_⟩
     change (kernelGraphTransfer «D» c o o).IsInvertible
     rw [kernelGraphTransfer_diagonal «D» c o c.center_mem]
-    exact ⟨ContinuousLinearEquiv.refl ℝ K₀,rfl⟩
+    exact ⟨ContinuousLinearEquiv.refl ℝ («D».row o).ker,rfl⟩
   obtain ⟨r,hr,«near»⟩ := Metric.isOpen_iff.mp openO (o,o) oIn
   let U := ball o r
   have hit (z x : X₀) (hz : z∈U) (hx : x∈U) : (z,x)∈O := by
@@ -304,18 +306,18 @@ theorem exists_graph_coordinate_prices (U : Set X₀) (openU : IsOpen U) (inD : 
       (∀ a,ForcingJet J v U {x} (fun y => kernelGraphDual «D» c basis a z y t) (‖t‖*P)) ∧
         ForcingJet J v U {x} (fun y => graphRieszProjection «D» y t) (‖t‖*Q) := by
   obtain ⟨P,hP,cb⟩ := exists_compact_observer_price U U openU openU K A ki ai ck ca
-    (fun a q => kernelGraphDual «D» c basis a q.1 q.2) reg J
+    (fun (a : κ) (q : X₀ × X₀) => kernelGraphDual «D» c basis a q.1 q.2) reg J
   have rq := (graphRieszProjection_smooth «D»).mono inD
   obtain ⟨Q,hQ,qb⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => A) (fun _ => ca)
     (fun _ => graphRieszProjection «D») (fun _ y hy => rq.contDiffAt (openU.mem_nhds (ai hy))) 0 J
   refine ⟨P,Q,hP,hQ,?_⟩
   intro z hz x hx v v1 t
   have sub : ({x}:Set X₀)⊆U := singleton_subset_iff.mpr (ai hx)
-  refine ⟨?_,graph_evaluation_jet openU sub v v1 t _ Q rq hQ (fun a ha => by simpa only [Nat.add_zero] using qb () a ha x hx)⟩
+  refine ⟨?_,graph_evaluation_jet openU sub v v1 t (graphRieszProjection «D») Q rq hQ (fun a ha => by simpa only [Nat.add_zero] using qb () a ha x hx)⟩
   intro a
   have smooth : ContDiffOn ℝ ∞ (kernelGraphDual «D» c basis a z) U :=
     (reg a).comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨ki hz,hy⟩)
-  exact graph_evaluation_jet openU sub v v1 t _ P smooth hP (fun j hj => cb z hz x hx a j hj)
+  exact graph_evaluation_jet openU sub v v1 t (kernelGraphDual «D» c basis a z) P smooth hP (fun j hj => cb z hz x hx a j hj)
 
 end Raw
 
