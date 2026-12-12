@@ -7,7 +7,7 @@ priced quartic block family on the given buffered atlas. -/
 noncomputable section
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
-open scoped Classical BigOperators ContDiff Topology
+open scoped Classical BigOperators ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -17,10 +17,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [CompactSpace M]
 
+set_option quotPrecheck false
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Amb" => ReferenceAmbient n
-local notation "Target" => CriticalEmbedding.E (criticalDim n)
+set_option quotPrecheck true
 
 /-- The height projection of the actual map in the first correction
 block belongs to the same original metric as its measured Gram error.
@@ -34,14 +35,14 @@ theorem original_metric_quartic_reference_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
         Draft.heightMargins (fun x => s • height x) dist cb db ∧
         ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
-          ∀ {ι : Type*} [Fintype ι] (atlas : BufferedScalarAtlas ι n M) (comparison velocity : ℕ → ℝ≥0),
+          ∀ {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M) (comparison velocity : ℕ → ℝ≥0),
             (∀ blocks : PhysicalTransferBlocks atlas,QuarticBlockPrices blocks comparison velocity →
               ReferencedBlockStarts blocks g h₇ (fun x => s • height x) cb db) ∧
             ∃ blocks : PhysicalTransferBlocks atlas,QuarticBlockPrices blocks comparison velocity ∧
@@ -50,15 +51,16 @@ theorem original_metric_quartic_reference_starts
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,choose⟩ :=
     elected_gaussian_graphs_for_original_metric hn g U hU Nmin
-  let J := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1
-  let H := J ∘ b₀
-  have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ H := J.toContinuousLinearMap.contMDiff.comp hb
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
-  intro f exactGram contract ι inst atlas comparison velocity
-  obtain ⟨P,a,ha,small,smooth,inj,near,diff,material⟩ := choose f exactGram contract
+  intro f exactGram contract «ι» inst atlas comparison velocity
+  obtain ⟨P,a,ha,small,smooth,inj,«near»,diff,material⟩ := choose f exactGram contract
   have each (blocks : PhysicalTransferBlocks atlas) (priced : QuarticBlockPrices blocks comparison velocity) :
       ReferencedBlockStarts blocks g h₇ (fun x => s • height x) cb db :=
-    GaussianGraphMaterialData.referenced_starts (hh:=hh) (blocks:=blocks) (priced_block_two blocks priced)
+    GaussianGraphMaterialData.referenced_starts (F := P) (imm := inj)
+      (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height)
+      (s:=s) (cb:=cb) (db:=db) (regions:=U) (Nmin:=Nmin) (lim:=f)
+      (blocks:=blocks) (priced_block_two blocks priced)
       smooth material rfl
   obtain ⟨family,prices,observe⟩ := exists_physicalBlockFamily atlas comparison velocity
   let blocks := physicalTransferBlocksOfExitFamily atlas family (fun r => (prices r).1) observe

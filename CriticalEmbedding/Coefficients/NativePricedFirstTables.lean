@@ -147,7 +147,7 @@ private theorem firstTableTransportHeight {w₀ w₁ : M → CriticalEmbedding.E
     (len : installed.K = steps₀+2) :
     ∃ I : FiniteInstallationTo g w₁ (criticalHeightReadout n h₇) last c₀ d₀, 2 ≤ I.K := by
   subst w₁
-  exact ⟨installed,len.symm ▸ (Nat.le_add_left 2 steps₀ : 2 ≤ steps₀+2)⟩
+  exact ⟨installed,by rw [len]; exact Nat.le_add_left 2 steps₀⟩
 
 end
 
@@ -207,8 +207,27 @@ local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussian
   orderₚ radius₁ B imm q sign y
 set_option quotPrecheck true
 
-include hh seed spray q rawSmooth in
-theorem elect_first_table_block_starts
+private theorem firstTableSmoothHeight {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {height : M → V} {s : ℝ}
+    (smooth : ContMDiff IM 𝓘(ℝ,V) ∞ (fun x => s • height x))
+    (separates : Injective (fun x => s • height x)) :
+    ContMDiff IM 𝓘(ℝ,V) ∞ height := by
+  by_cases hs : s = 0
+  · intro x
+    have eq : height = fun _ : M => height x := by
+      funext y
+      exact congrArg height (show y = x from separates (by simp [hs]))
+    rw [eq]
+    exact (show ContMDiff IM 𝓘(ℝ,V) ∞ (fun _ : M => height x) from contMDiff_const) x
+  · let L := s⁻¹ • ContinuousLinearMap.id ℝ V
+    have back : L ∘ (fun x => s • height x) = height := by
+      funext x
+      change s⁻¹ • (s • height x) = height x
+      rw [smul_smul,inv_mul_cancel₀ hs,one_smul]
+    exact back ▸ (L.contMDiff.comp smooth)
+
+include seed spray q rawSmooth in
+private theorem elect_first_table_block_starts_at
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -222,14 +241,25 @@ theorem elect_first_table_block_starts
       dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
     FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
   classical
+  have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height := by
+    obtain ⟨K,A₀,c,_,ha,_,_,buy⟩ := (prices (fun _ => 1) 1 1 1 zero_lt_one).2
+    obtain ⟨u,_,_,_,_,_,_,smooth,_,_,margin,_⟩ :=
+      buy (A₀/2) ⟨half_pos ha,half_lt_self ha⟩ 1 zero_lt_one
+    have read : criticalHeightReadout n h₇ ∘ (criticalF u) = (fun x => s • height x) :=
+      funext (criticalHeightReadout_graph h₇ u height s)
+    apply firstTableSmoothHeight (s:=s)
+    · rw [← read]
+      exact (criticalHeightReadout n h₇).contMDiff.comp smooth
+    · rw [← read]
+      exact CriticalEmbedding.Reference.injective_of_heightMargins margin
   intro mc hm geom request req room positive allow
   have hp := weightInitialAllowance_pos req hm
-  obtain ⟨collar,C,one,stages⟩ := elect_original_installed_first_table
+  obtain ⟨collar,minimum,one,stages⟩ := elect_original_installed_first_table
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp) («guard»:=room) (hg:=positive)
     href imm (fun i => (inner i).1) (fun i => (inner i).2) hsf hds hd outer layer (@firsts)
     hn hz solved prices mc geom (min_le_right _ _)
-  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,buy⟩ := stages C le_rfl
+  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,buy⟩ := stages minimum le_rfl
   let A := (min amax 1)/2
   have bounds := firstTableStartAmplitude hτ ht hmax
   have hA : A ∈ Ioo (0:ℝ) amax := bounds.1
@@ -239,10 +269,31 @@ theorem elect_first_table_block_starts
   obtain ⟨F,r,inBound,installed,refs⟩ := OriginalCorrectionFirstTableHistory.embedded_first_table
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp)
-    («guard»:=room) (hg:=positive) (U:=collar) history bound hb hdist
+    («guard»:=room) (hg:=positive) (U:=collar) (held:=minimum) (τ:=τ) (t:=t)
+    (A:=A) (fee:=fee) (η:=η) (u:=u) (pl:=pl) history bound hb hdist
   exact ⟨F,r,A*(termR τ t),inBound,bounds.2.1,bounds.2.2,installed,refs⟩
 
-include hh rawSmooth in
+include spray rawSmooth in
+theorem elect_first_table_block_starts
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+      dist=(fun x y : M => (riemannianEDist IM x y).toReal)) :
+    FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
+  obtain ⟨seed⟩ := exists_unitReferenceSeed (n:=n) (E:=CriticalEmbedding.E n) (M:=M)
+    ((show 11≤100 by decide).trans hn) (by simp [CriticalEmbedding.E]) f href imm
+  exact elect_first_table_block_starts_at (seed:=seed) (spray:=spray) (q:=0)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices hdist
+
+include rawSmooth in
 theorem GaussianMaterialProgram.to_first_table_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
@@ -267,11 +318,10 @@ theorem GaussianMaterialProgram.to_first_table_starts (href : ContMDiff IM 𝓘(
   intro extra ae W op zero
   obtain ⟨q,hq,p,hit,test,groups,rot,unit,read,pair,gauss⟩ := pick extra ae W op zero
   refine ⟨q,hq,p,hit,test,groups,rot,pair,gauss,?_⟩
-  exact elect_first_table_block_starts (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+  exact elect_first_table_block_starts_at (seed:=seed) (spray:=live) (q:=p)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
     href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices hdist
 
-include hh in
 theorem NamedGaussianGraphFiber.first_table_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
     (f₀ : «D».Inputs → M → ℝ) (hf₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
@@ -297,7 +347,7 @@ theorem NamedGaussianGraphFiber.first_table_starts (href : ContMDiff IM 𝓘(ℝ
   have pay := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ 1
     sites tubes (library.1 θ hθ) code C candidate copies coupled
   obtain ⟨ε,interval,⟨solved,geom,rotation,prices⟩,firsts⟩ := pay 1 zero_lt_one
-  obtain ⟨B',live,acquire⟩ := GaussianMaterialProgram.to_first_table_starts (b:=b) (hh:=hh) (seed:=seed)
+  obtain ⟨B',live,acquire⟩ := GaussianMaterialProgram.to_first_table_starts (b:=b) (seed:=seed)
     (rawSmooth:=rawSmooth) (core:=K) (copies:=copies) (blocks:=blocks) href imm inner prog.switch_smooth
     sites.layout.selector_smooth sites.layout.donor_smooth sites.layout.selector_plateau layer
     (@firsts) hn hz solved prices rotation hdist
@@ -305,7 +355,6 @@ theorem NamedGaussianGraphFiber.first_table_starts (href : ContMDiff IM 𝓘(ℝ
     acquire (fun _ => True) (Filter.Eventually.of_forall fun _ => trivial) univ isOpen_univ (mem_univ _)
   exact starts
 
-include hh in
 theorem GaussianGraphMaterialData.first_table_starts {F : M → Amb}
     {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) F x)} (sm : ContMDiff IM 𝓘(ℝ,Amb) ∞ F)
     {regions : M → Set M} {Nmin : Fin 2 → ℕ}
@@ -319,7 +368,7 @@ theorem GaussianGraphMaterialData.first_table_starts {F : M → Amb}
     isOpen_univ.measure_pos volume Set.univ_nonempty
   exact NamedGaussianGraphFiber.first_table_starts («D»:=«D») (seed:=seed) (C:=C) (b:=_) (g:=g)
     (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
-    (weight:=w) (weak:=weak) (fields:=fields) (hh:=hh) (blocks:=blocks)
+    (weight:=w) (weak:=weak) (fields:=fields) (blocks:=blocks)
     sm imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank lib num univ (choose univ room) hdist
 
 #print axioms firstTableStartAmplitude

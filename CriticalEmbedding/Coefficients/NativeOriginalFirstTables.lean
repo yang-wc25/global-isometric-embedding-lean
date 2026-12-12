@@ -57,13 +57,12 @@ theorem original_metric_first_tables
     elected_gaussian_graphs_for_original_metric hn g U hU Nmin
   let J := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1
   let H := J ∘ b₀
-  have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ H := J.toContinuousLinearMap.contMDiff.comp hb
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
   intro f exactGram contract «ι» inst atlas blocks
   obtain ⟨P,a,ha,small,smooth,inj,«near»,diff,material⟩ := choose f exactGram contract
   exact GaussianGraphMaterialData.first_table_starts (F := P) (imm := inj)
     (g := g) (g₀ := g₀) (h₇ := h₇) (height := H) (s := s) (cb := cb) (db := db)
-    (regions := U) (Nmin := Nmin) (lim := f) (hh := hh) (blocks := blocks) smooth material rfl
+    (regions := U) (Nmin := Nmin) (lim := f) (blocks := blocks) smooth material rfl
 
 #print axioms original_metric_first_tables
 
