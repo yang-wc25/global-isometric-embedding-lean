@@ -9,6 +9,9 @@ separate rank bound for the common register is inherited from the
 actual basic map of the same original integer table. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -24,6 +27,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -35,84 +40,28 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-  [CompactSpace M] {pos : 0<n}
-local notation "Model" => CriticalEmbedding.E n
-local notation "IM" => 𝓘(ℝ,Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
-local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
-local notation "Arr" => FourColumnFamily n Amb
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-
-variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
-    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
-
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
-
-open CategoryTheory
-open scoped Manifold
-
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
-local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
-
-attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
-local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
-
-local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
-
-local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
-local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-
-local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
+private theorem cubicActiveOutside {J X : Type*} [Fintype J] [AddCommGroup X] [Module ℝ X]
+    (U : Submodule ℝ X) {p e : ℕ} (u : J → U) (mask : J → ℝ)
+    (full : ∀ L : Finset J, L.card = p → Submodule.span ℝ (u '' (L : Set J)) = ⊤)
+    (budget : e + p ≤ (Finset.univ.filter (fun i => mask i ≠ 0)).card + 1)
+    (S : Submodule ℝ U) (proper : S ≠ ⊤) :
+    e ≤ (Finset.univ.filter (fun i => mask i ≠ 0 ∧ u i ∉ S)).card := by
+  let live := Finset.univ.filter (fun i => mask i ≠ 0)
+  let dead := live.filter (fun i => u i ∈ S)
+  have few : dead.card < p := by
+    by_contra! too
+    obtain ⟨L,hL,hcount⟩ := Finset.exists_subset_card_eq too
+    apply proper
+    apply top_unique
+    rw [← full L hcount]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,hi,rfl⟩
+    exact (Finset.mem_filter.mp (hL hi)).2
+  have cut := Finset.card_filter_add_card_filter_not (s := live) (fun i => u i ∈ S)
+  change dead.card + (live.filter (fun i => u i ∉ S)).card = live.card at cut
+  change e + p ≤ live.card + 1 at budget
+  have count : e ≤ (live.filter (fun i => u i ∉ S)).card := by omega
+  simpa only [live,Finset.filter_filter] using count
 
 /-- If a selector suppresses no more factors than the counting mask,
 every zero of the realized mask is included in the old changed set.
@@ -133,6 +82,85 @@ private theorem realized_zeros_le {J I₀ : Type*} [Fintype I₀] [Fintype J]
   calc
     Z.card = (Z.map e.toEmbedding).card := (Finset.card_map _).symm
     _ ≤ _ := (Finset.card_le_card sub).trans cap
+
+private theorem span_internal {X J : Type*} [AddCommGroup X] [Module ℝ X]
+    (U : Submodule ℝ X) (r : J → X) (belongs : ∀ i,r i∈U) (S : Set J)
+    (spans : Submodule.span ℝ (r '' S)=U) :
+    Submodule.span ℝ ((fun i => (⟨r i,belongs i⟩ : U)) '' S)=⊤ := by
+  let u (i : J) : U := ⟨r i,belongs i⟩
+  let A := Submodule.span ℝ (u '' S)
+  have image : U.subtype '' (u '' S)=r '' S := by rw [Set.image_image] <;> rfl
+  have full : A.map U.subtype=U := by
+    unfold A
+    rw [Submodule.map_span,image,spans]
+  apply top_unique
+  intro w _
+  have hw : (w : X)∈A.map U.subtype := by rw [full]; exact w.property
+  obtain ⟨a,ha,eq⟩ := hw
+  have h : a=w := Subtype.ext eq
+  exact h ▸ ha
+
+private theorem cubicCenterDimensions {Z N : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N]
+    {n : ℕ} (L : Z →L[ℝ] N) (onto : Surjective L)
+    (dom : Module.finrank ℝ Z = 2*n-1) (dimN : Module.finrank ℝ N = n-1) :
+    Module.finrank ℝ Z=n+(n-1) ∧ Module.finrank ℝ L.ker=n := by
+  have rk := L.toLinearMap.finrank_range_add_finrank_ker
+  have full : L.toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr onto
+  rw [full,finrank_top,dimN,dom] at rk
+  change _ ∧ Module.finrank ℝ L.toLinearMap.ker=n
+  constructor <;> omega
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "ℓ" => sprayLabel n
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+
+local notation "Cov" => (Model →L[ℝ] ℝ)
+
+local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 /-- The zero masks among the four-n terminal labels at any material
 point have the absolute retained-mask budget. The active labels satisfy
@@ -163,22 +191,7 @@ theorem installed_cubic_label_budget (tail : 6400*(2048+1)≤n)
   change zeros + (Finset.univ.filter (fun j => mask j≠0)).card=4*n at sum
   exact ⟨hzero,square,by omega⟩
 
-private theorem span_internal {X J : Type*} [AddCommGroup X] [Module ℝ X]
-    (U : Submodule ℝ X) (r : J → X) (belongs : ∀ i,r i∈U) (S : Set J)
-    (spans : Submodule.span ℝ (r '' S)=U) :
-    Submodule.span ℝ ((fun i => (⟨r i,belongs i⟩ : U)) '' S)=⊤ := by
-  let u (i : J) : U := ⟨r i,belongs i⟩
-  let A := Submodule.span ℝ (u '' S)
-  have image : U.subtype '' (u '' S)=r '' S := by rw [Set.image_image]; rfl
-  have full : A.map U.subtype=U := by rw [A,Submodule.map_span,image,spans]
-  apply top_unique
-  intro w _
-  have hw : (w : X)∈A.map U.subtype := by rw [full]; exact w.property
-  obtain ⟨a,ha,eq⟩ := hw
-  have h : a=w := Subtype.ext eq
-  exact h ▸ ha
-
-section Patch
+section CubicPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -199,20 +212,17 @@ theorem MaterialKernelPatch.cubic_dimensions {κ : ℝ} (geom : Runtime κ)
       Module.finrank ℝ ((P.compression P.center).ker →L[ℝ] (P.compression P.center).kerᗮ)=n*(n-1) ∧
       Module.finrank ℝ ChartSpace=n+1+n/20 := by
   let k := sprayMark ord (μ p.1)
-  let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε k
+  let L := nativeOriginalHeldOperator (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε k
   have a := geom.2.2 k
-  have hdim : Module.finrank ℝ L.ker=2*n-1 := (originalHeldForms_finrank k.1 L).symm.trans a.2.1
+  have hdim : Module.finrank ℝ L.ker=2*n-1 :=
+    (originalHeldForms_finrank (I := IM) k.1 L).symm.trans a.2.1
   have dom : Module.finrank ℝ P.domain=2*n-1 := (P.heldCoord p.1 hp).finrank_eq.trans hdim
   have cov : Module.finrank ℝ Cov=n := by
     simpa only [Module.finrank_pi,Fintype.card_fin] using (modelCotangentBasis b).equivFun.finrank_eq
-  have norm := referenceHorizontalNormal_finrank (I := IM) f (by simp [CriticalEmbedding.E]) (μ P.center.2).1.1 imm
-  let op := P.compression P.center
-  have rn : Module.finrank ℝ op.range=n-1 := by
-    rw [LinearMap.range_eq_top.mpr P.center_onto,finrank_top]
-    exact norm
-  have rk := op.toLinearMap.finrank_range_add_finrank_ker
-  change Module.finrank ℝ op.range+Module.finrank ℝ op.ker=Module.finrank ℝ P.domain at rk
-  exact ⟨cov,by omega,norm,by omega,P.dim,materialChartSpace_finrank⟩
+  have norm := referenceHorizontalNormal_finrank (I := IM) (n := n) f (by simp [CriticalEmbedding.E]) (μ P.center.2).1.1 imm
+  have dims := cubicCenterDimensions (n := n) (P.compression P.center) P.center_onto dom norm
+  exact ⟨cov,dims.1,norm,dims.2,P.dim,materialChartSpace_finrank (n := n)⟩
 
 /-- On the same mark all p-element selections of original integer
 labels span the internal common cotangent space, including its
@@ -262,27 +272,11 @@ theorem MaterialKernelPatch.cubic_active_register (tail : 6400*(2048+1)≤n)
             (P.cubicMask p i)) '' (active : Set Label))=⊤ := by
   obtain ⟨U,u,hu,dim,span,full⟩ := P.cubic_register_labels b g (by omega) hf hκ geom floor p hp
   have budget := (installed_cubic_label_budget «D» raw ρ sf θ d ds tail numeric sw K O η installed (μ p.1).1.1).2.2
-  let live := Finset.univ.filter (fun i => P.cubicMask p i≠0)
-  change (31*n+9)/10+n/20≤live.card+1 at budget
-  refine ⟨U,u,hu,dim,span,budget,full,?_⟩
+  have live : (31*n+9)/10+n/20 ≤ (Finset.univ.filter (fun i => P.cubicMask p i ≠ 0)).card+1 := budget
+  refine ⟨U,u,hu,dim,span,live,full,?_⟩
   intro S proper active
-  let dead := live.filter (fun i => u i∈S)
-  have few : dead.card<n/20 := by
-    by_contra! too
-    obtain ⟨L,hL,hcount⟩ := Finset.exists_subset_card_eq too
-    apply proper
-    apply top_unique
-    rw [←span L hcount]
-    apply Submodule.span_le.mpr
-    rintro _ ⟨i,hi,rfl⟩
-    exact (Finset.mem_filter.mp (hL hi)).2
-  have eq : live.filter (fun i => u i∉S)=active := by
-    ext i
-    simp [live,active,and_assoc]
-  have cut := Finset.card_filter_add_card_filter_not (s := live) (fun i => u i∈S)
-  change dead.card+(live.filter (fun i => u i∉S)).card=live.card at cut
-  rw [eq] at cut
-  have count : (31*n+9)/10≤active.card := by omega
+  have count : (31*n+9)/10 ≤ active.card :=
+    cubicActiveOutside U u (P.cubicMask p) span live S proper
   exact ⟨count,full active count⟩
 
 /-- Complete label data read by a variable Grassmann chart. The square
@@ -299,8 +293,7 @@ def MaterialKernelPatch.registerData (p : ChartSpace×Velocities P) : Prop :=
       (31*n+9)/10≤A.card ∧ Submodule.span ℝ
         ((fun i => maskedFormSquare (P.materialForm b p).range (u i : Cov) (P.cubicMask p i)) '' (A : Set Label))=⊤
 
-
-end Patch
+end CubicPatchProofs
 
 /-- The original paid window supplies every label, size and erasure
 input on one interval of positive couplings. The common interval is
@@ -309,7 +302,7 @@ theorem original_cubic_label_window (tail : 6400*(2048+1)≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
     (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
-    (win : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
+    (win : NativeMainlineWindow (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ a : ℝ,0<a ∧ ∀ ε'∈Ioc 0 a,∀ (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
       (μ : ChartSpace → UnitMark)
       (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B μ)
@@ -318,7 +311,7 @@ theorem original_cubic_label_window (tail : 6400*(2048+1)≤n)
         Module.finrank ℝ (Nrm (μ P.center.2).1.1)=n-1 ∧ Module.finrank ℝ (P.compression P.center).ker=n ∧
         Module.finrank ℝ ((P.compression P.center).ker →L[ℝ] (P.compression P.center).kerᗮ)=n*(n-1) ∧
         Module.finrank ℝ ChartSpace=n+1+n/20 := by
-  obtain ⟨a,κframe,κ,ha,_,hκ,works⟩ := NativeMainlineWindow.original_floor_and_geometry «D» raw z m ρ sf θ d ds
+  obtain ⟨a,κframe,κ,ha,_,hκ,works⟩ := NativeMainlineWindow.original_floor_and_geometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds
     b g lo hi δ C code win
   refine ⟨a,ha,?_⟩
   intro ε' he ord radius B μ P p hp
