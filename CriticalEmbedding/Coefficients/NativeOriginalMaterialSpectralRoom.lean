@@ -41,6 +41,34 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
+private theorem spectral_register_speed
+    {E V P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace P] [ChartedSpace E P]
+    [T2Space P] [IsManifold 𝓘(ℝ,E) ∞ P]
+    {c x : P} (hx : x ∈ (extChartAt 𝓘(ℝ,E) c).source) (g : P → V)
+    (hg : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,V) ∞ g) (v : E) :
+    fderiv ℝ (g ∘ (extChartAt 𝓘(ℝ,E) c).symm) (extChartAt 𝓘(ℝ,E) c x) v =
+      mvfderiv 𝓘(ℝ,E) g x ((chart_tangent_equiv hx).choose.symm v) := by
+  let e := extChartAt 𝓘(ℝ,E) c
+  let T := (chart_tangent_equiv hx).choose
+  have diff : DifferentiableAt ℝ (g ∘ e.symm) (e x) :=
+    (((hg.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn).contDiffAt
+      ((isOpen_extChartAt_target (I := 𝓘(ℝ,E)) c).mem_nhds (e.map_source hx))).differentiableAt (by simp)
+  have he : MDifferentiableAt 𝓘(ℝ,E) 𝓘(ℝ,E) e x :=
+    mdifferentiableAt_extChartAt (by simpa only [extChartAt_source] using hx)
+  have repr : (g ∘ e.symm) ∘ e =ᶠ[𝓝 x] g :=
+    Filter.mem_of_superset (extChartAt_source_mem_nhds' hx) fun y hy => congrArg g (e.left_inv hy)
+  have chain : mvfderiv 𝓘(ℝ,E) g x =
+      (fderiv ℝ (g ∘ e.symm) (e x)).comp (mvfderiv 𝓘(ℝ,E) e x) := by
+    have same : mvfderiv 𝓘(ℝ,E) ((g ∘ e.symm) ∘ e) x = mvfderiv 𝓘(ℝ,E) g x := by
+      apply ContinuousLinearMap.ext
+      intro w
+      exact DFunLike.congr_fun (repr.mfderiv_eq (I := 𝓘(ℝ,E)) (I' := 𝓘(ℝ,V))) w
+    rw [←same,mvfderiv_comp x diff.mdifferentiableAt he,mvfderiv_eq_fderiv] <;> rfl
+  have tangent : mvfderiv 𝓘(ℝ,E) e x (T.symm v) = v :=
+    (DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec.symm (T.symm v)).trans (T.apply_symm_apply v)
+  rw [chain,ContinuousLinearMap.comp_apply,tangent]
+
 private theorem nominalAngularLine
     {X A Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -2046,7 +2074,7 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
     baseField spray parameter bounded c j x hx hf solved (arc h) t Q
   change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q))=_
   rw [read,angle,completeObservationMap_on_packet,chartOutputCovector_apply,
-    show ω=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
+    show ω=mvfderiv IM Φ x tangent from spectral_register_speed hx Φ (masterSlowMap_smooth (fundedTorusAxis n) raw hf) v]
   rfl
 
 section Core
