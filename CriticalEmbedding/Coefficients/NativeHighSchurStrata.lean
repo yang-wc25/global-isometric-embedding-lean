@@ -115,6 +115,15 @@ private theorem same_kernel_onto_iff {A B H : Type*} [AddCommGroup A] [Module �
     rw [LinearMap.range_eq_top.mpr h,finrank_top] at hG
     exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq (by omega))
 
+private theorem operatorDualDim (A B : Type*) [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B] :
+    finrank ℝ B * finrank ℝ A = finrank ℝ (A →ₗ[ℝ] Module.Dual ℝ B) := by
+  have hom (T : Type*) [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T] :
+      finrank ℝ (A →ₗ[ℝ] T) = finrank ℝ A * finrank ℝ T := by rw [Module.finrank_linearMap]
+  exact (Nat.mul_comm _ _).trans ((congrArg (fun d => finrank ℝ A * d)
+    (show finrank ℝ (Module.Dual ℝ B) = finrank ℝ B from Subspace.dual_finrank_eq).symm).trans
+      (hom (Module.Dual ℝ B)).symm)
+
 private theorem operator_space_finrank : finrank ℝ Y=finrank ℝ C.ker :=
   (coord).symm.finrank_eq.trans Subspace.dual_finrank_eq
 
@@ -144,7 +153,7 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
       _ = finrank ℝ (rightAt W C u)*finrank ℝ (leftAt W C u) := by
         rw [Module.finrank_linearMap,kernel,codim]
       _ = finrank ℝ (leftAt W C u →ₗ[ℝ] Module.Dual ℝ (rightAt W C u)) := by
-        rw [Module.finrank_linearMap,Subspace.dual_finrank_eq,Nat.mul_comm]
+        exact operatorDualDim (leftAt W C u) (rightAt W C u)
 
 end Operators
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -276,7 +285,8 @@ private theorem original_normal_surjective (A : X →L[ℝ] Y) : Surjective (ran
     (LinearMap.ker_eq_bot.mpr A.ker.subtype_injective)
   intro T
   refine ⟨A.rangeᗮ.subtypeL.comp (T.comp p.toContinuousLinearMap),?_⟩
-  ext k
+  apply ContinuousLinearMap.ext
+  intro k
   have eq : p k.val=k := LinearMap.congr_fun left k
   change A.rangeᗮ.orthogonalProjectionOnto ((T (p k.val) : A.rangeᗮ) : Y)=T k
   rw [eq,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
@@ -286,13 +296,11 @@ abbrev OriginalOrbitParameters (Z X Y : Type*) [NormedAddCommGroup X] [NormedSpa
 
 /-- Matrix of the tangent to the two frame actions, in fixed spaces. -/
 def originalFrameOrbit : (X →L[ℝ] Y) →L[ℝ] (OriginalOrbitParameters Z X Y →L[ℝ] (X →L[ℝ] Y)) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun A => LinearMap.toContinuousLinearMap
-        { toFun := fun x => x.2.1.comp A+A.comp x.2.2
-          map_add' := fun x y => by ext z; simp [add_assoc,add_left_comm,add_comm]
-          map_smul' := fun c x => by ext z; simp [smul_add] }
-      map_add' := fun A B => by ext x z; simp [add_assoc,add_left_comm,add_comm]
-      map_smul' := fun c A => by ext x z; simp [smul_add] }
+  let back := ContinuousLinearMap.snd ℝ Z ((Y →L[ℝ] Y) × (X →L[ℝ] X))
+  let left := (ContinuousLinearMap.fst ℝ (Y →L[ℝ] Y) (X →L[ℝ] X)).comp back
+  let right := (ContinuousLinearMap.snd ℝ (Y →L[ℝ] Y) (X →L[ℝ] X)).comp back
+  ((ContinuousLinearMap.compL ℝ X Y Y).comp left).flip +
+    ((ContinuousLinearMap.compL ℝ X X Y).flip.comp right).flip
 
 def originalRegisteredPresentation (V : Z →L[ℝ] (X →L[ℝ] Y)) (A : X →L[ℝ] Y) :
     OriginalOrbitParameters Z X Y →L[ℝ] (X →L[ℝ] Y) :=
@@ -334,8 +342,11 @@ private theorem zero_iff_equal_nullity (A B : X →L[ℝ] Y) (h : (rankQBlockA A
   constructor
   · intro zero
     have dim := (rankQSchurKernelEquiv A B h).finrank_eq
-    rw [zero] at dim
-    simpa using dim.symm
+    have hk0 : (0 : A.ker →L[ℝ] A.rangeᗮ).ker = ⊤ := by
+      ext v
+      exact iff_of_true rfl trivial
+    rw [zero,hk0,finrank_top] at dim
+    exact dim.symm
   · exact schur_zero_of_same_kernel_finrank A B h
 
 private theorem paired_nullity_branches {N : ℕ} (j : Fin N)
@@ -417,6 +428,14 @@ private theorem failure_by_nullity {A B : Type*} [NormedAddCommGroup A] [NormedS
     rw [LinearMap.range_eq_top.mpr epi,finrank_top] at d
     omega
 
+private theorem ontoAfterEquiv {A B D : Type*} (f : A → B) (e : B → D) (he : Bijective e) :
+    Surjective (fun a => e (f a)) ↔ Surjective f := by
+  constructor
+  · intro h b
+    obtain ⟨a,ha⟩ := h (e b)
+    exact ⟨a,he.1 ha⟩
+  · exact fun h => he.2.comp h
+
 /-- All and only the actual high directions where the registered reading
 fails, covered by countably many immersed analytic branches. No upper
 bound on the branch dimensions is required at this stage. -/
@@ -442,12 +461,8 @@ theorem original_high_schur_analytic_branches (square : finrank ℝ C.ker=finran
     congrFun (e.apply_symm_apply x) j
   have same (x : RealChartSpace (finrank ℝ X)) :
       Surjective (H x) ↔ Surjective (intrinsicTerminalSchur W P C (e.symm x)) := by
-    have cancel : Surjective (H x) ↔ Surjective (L x) := by
-      constructor
-      · intro ep y
-        obtain ⟨t,eq⟩ := ep (enc y)
-        exact ⟨t,enc.injective eq⟩
-      · exact fun ep => enc.surjective.comp ep
+    have cancel : Surjective (H x) ↔ Surjective (L x) :=
+      ontoAfterEquiv (A := Z) (B := Hom) (D := CubicKernelCoordinates Hom) (L x) enc enc.bijective
     exact cancel.trans ((originalRegisteredPresentation_onto ang (A x)).trans
       (original_schur_normal_onto_iff W C square P (e.symm x)))
   let S := {kl : ℕ × ℕ // r≤kl.1 ∧ finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+kl.2}
@@ -494,8 +509,7 @@ private theorem high_branch_fee {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   let V := t ⁻¹' b.domain
   have openV : IsOpen V := b.isOpen_domain.preimage (continuous_const.add inc.continuous)
   have inside : (0 : RealChartSpace a)∈V := by simpa only [V,t,mem_preimage,map_zero,add_zero] using hx
-  have dt : HasFDerivAt t inc 0 := by
-    simpa only [zero_add] using (hasFDerivAt_const (𝕜 := ℝ) x (0 : RealChartSpace a)).add inc.hasFDerivAt
+  have dt : HasFDerivAt t inc 0 := inc.hasFDerivAt.const_add x
   have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt (n := ∞)
   have db := (smooth.differentiableAt (by simp)).hasFDerivAt
   let φ := e ∘ b.map ∘ t
@@ -560,12 +574,16 @@ slope produce all normal variations of its evaluated matrix.
 -/
 
 noncomputable section
-set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch
 open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
 
 section Graph
@@ -589,8 +607,12 @@ def materialGraphVertical (F : (K × H) →L[ℝ] Y) : (K →L[ℝ] H) →L[ℝ]
       map_smul' := fun c V => by
         ext x
         change F (0,c • V x)=c • F (0,V x)
-        rw [←map_smul]
-        simp }
+        have pair : ((0 : K), c • V x) = c • ((0 : K), V x) := by
+          apply Prod.ext
+          · change (0 : K) = c • (0 : K)
+            exact (smul_zero c).symm
+          · rfl
+        exact (congrArg F pair).trans (map_smul F c ((0 : K), V x)) }
 
 private theorem materialGraphEvaluation_affine (F : (K × H) →L[ℝ] Y) (g : K →L[ℝ] H) :
     materialGraphEvaluation F g=materialGraphEvaluation F 0+materialGraphVertical F g := by
@@ -648,15 +670,16 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
     finrank ℝ Z<(finrank ℝ (F z.2).range-r)*(finrank ℝ K-r)}
   apply avoidance_image_null_of_locally_null volume bad Prod.fst
   rintro z ⟨hz,hr,fee⟩
+  -- The full image is frozen at z. Nearby graphs can have larger images.
   let T := (F z.2).range
   let π := T.orthogonalProjectionOnto
   let C (t : Src) := materialGraphEvaluation (π.comp (F t.2)) (g t)
   let B := C z
-  have project (t : Src) : C t=π.comp (Mrd t) := rfl
   have full : Surjective (π.comp (F z.2)) := by
     intro y
     obtain ⟨x,eq⟩ := y.property
-    exact ⟨x,by change π (F z.2 x)=y; rw [eq]; exact T.orthogonalProjectionOnto_mem_subspace_eq_self y⟩
+    have hx : F z.2 x = (y : Y) := eq
+    exact ⟨x,(congrArg π hx).trans (T.orthogonalProjectionOnto_mem_subspace_eq_self y)⟩
   have recover (k : K) : ((B k : T) : Y)=(Mrd z) k := by
     let t : T := ⟨(Mrd z) k,⟨(k,g z k),rfl⟩⟩
     change ((π (t:Y):T):Y)=(t:Y)
@@ -666,10 +689,13 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
     change B x=0 ↔ (Mrd z) x=0
     rw [←recover]
     exact ⟨fun h => congrArg Subtype.val h,fun h => Subtype.ext h⟩
-  have kdim := (Mrd z).toLinearMap.finrank_range_add_finrank_ker
-  have bdim := B.toLinearMap.finrank_range_add_finrank_ker
-  have kd : finrank ℝ B.ker=finrank ℝ K-r := by rw [kerB]; omega
-  have br : finrank ℝ B.range=r := by rw [kerB] at bdim; omega
+  have kdim : finrank ℝ (Mrd z).range + finrank ℝ (Mrd z).ker = finrank ℝ K :=
+    (Mrd z).toLinearMap.finrank_range_add_finrank_ker
+  have bdim : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ K :=
+    B.toLinearMap.finrank_range_add_finrank_ker
+  rw [hr] at kdim
+  have kd : finrank ℝ B.ker = finrank ℝ K - r := by rw [kerB]; omega
+  have br : finrank ℝ B.range = r := by rw [kerB] at bdim; omega
   let i₁ := ContinuousLinearMap.inl ℝ K H
   let i₂ := ContinuousLinearMap.inr ℝ K H
   have graph (t : Src) : (ContinuousLinearMap.id ℝ K).prod (g t)=i₁+i₂.comp (g t) := by
@@ -684,16 +710,18 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
   let N := U∩O
   have op : IsOpen N := ((rankQBlockA_contDiff B).comp_contDiffOn diff).continuousOn.isOpen_inter_preimage
     oU ContinuousLinearMap.isOpen_setOfPred_isInvertible
-  have «on» : (rankQBlockA B B).IsInvertible := by
+  have hPivot : (rankQBlockA B B).IsInvertible := by
     rw [rankQBlockA_self]
     exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
-  have hn : z∈N := ⟨hz,«on»⟩
+  have hn : z∈N := ⟨hz,hPivot⟩
   let normal (t : Src) := rankQSchur B (C t)
   have sm : ContDiffOn ℝ ∞ normal N := by
     intro t ht
-    exact ((analyticAt_rankQSchur B (C t) ht.2).contDiffAt (n := ∞)).comp_contDiffWithinAt t
-      ((diff.mono inter_subset_left) t ht)
-  have nzero : normal z=0 := schur_zero_of_same_kernel_finrank B B «on» rfl
+    have smoothC := diff.contDiffAt (oU.mem_nhds ht.1)
+    have smoothSchur : ContDiffAt ℝ ∞ (rankQSchur B) (C t) :=
+      (analyticAt_rankQSchur B (C t) ht.2).contDiffAt
+    exact (smoothSchur.comp t smoothC).contDiffWithinAt
+  have nzero : normal z=0 := schur_zero_of_same_kernel_finrank B B hPivot rfl
   let L : Par →L[ℝ] Src := (ContinuousLinearMap.id ℝ Par).prod 0
   let inc (u : Par) : Src := (u,z.2)
   have di : HasFDerivAt inc L z.1 := hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
@@ -708,11 +736,16 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
         (fun u : Par => materialGraphEvaluation (π.comp (F z.2)) 0 + V (sl u)) :=
       funext fun u => materialGraphEvaluation_affine (π.comp (F z.2)) (sl u)
     rw [affine]
-    simpa only [zero_add] using
-      (hasFDerivAt_const (materialGraphEvaluation (π.comp (F z.2)) 0) z.1).add (V.hasFDerivAt.comp z.1 slD)
+    have dVertical := V.hasFDerivAt.comp z.1 slD
+    exact dVertical.const_add (materialGraphEvaluation (π.comp (F z.2)) 0)
   have dN := ((sm.contDiffAt (op.mem_nhds hn)).differentiableAt (by simp)).hasFDerivAt
+  have dSlice := dN.comp z.1 di
+  have dSchur := (rankQSchur_hasFDerivAt_self B).comp z.1 dc
+  change HasFDerivAt (fun u : Par => normal (u,z.2)) ((fderiv ℝ normal z).comp L) z.1 at dSlice
+  change HasFDerivAt (fun u : Par => normal (u,z.2))
+    ((rankQNormalBlock B).comp (V.comp (fderiv ℝ sl z.1))) z.1 at dSchur
   have identity : (fderiv ℝ normal z).comp L=(rankQNormalBlock B).comp (V.comp (fderiv ℝ sl z.1)) :=
-    (dN.comp z.1 di).unique ((rankQSchur_hasFDerivAt_self B).comp z.1 dc)
+    dSlice.unique dSchur
   have sur : Surjective (fderiv ℝ normal z) := by
     have s₀ := (graph_evaluation_normal_surjective (π.comp (F z.2)) full (g z)).comp (epi z hz)
     intro w
@@ -729,20 +762,26 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
     have hp : finrank ℝ Par=p := by simp [RealChartSpace]
     rw [hp,Nat.mul_comm]
     exact Nat.add_lt_add_left fee _
-  obtain ⟨V₀,hV,hzV,_,null⟩ := avoidance_euclidean_local_projection_null op sm contDiff_fst.contDiffOn hn nzero price
+  have fstSm : ContDiffOn ℝ ∞ (Prod.fst : Src → Par) N := contDiff_fst.contDiffOn
+  obtain ⟨V₀,hV,hzV,_,null⟩ := avoidance_euclidean_local_projection_null op sm fstSm hn nzero price
   refine ⟨V₀∩N,hV.inter op,⟨hzV,hn⟩,measure_mono_null ?_ null⟩
   rintro _ ⟨t,⟨ht,hN⟩,rfl⟩
-  have dimt := (Mrd t).toLinearMap.finrank_range_add_finrank_ker
+  have dimt : finrank ℝ (Mrd t).range + finrank ℝ (Mrd t).ker = finrank ℝ K :=
+    (Mrd t).toLinearMap.finrank_range_add_finrank_ker
   have incl : (Mrd t).ker≤(C t).ker := by
     intro x hx
     change π ((Mrd t) x)=0
     rw [show (Mrd t) x=0 from hx,map_zero]
-  have small := Submodule.finrank_mono incl
+  have rank_t : finrank ℝ (Mrd t).range = r := ht.2.1
+  rw [rank_t] at dimt
   have piv : (rankQBlockA B (C t)).IsInvertible := hN.2.2
-  have upper := (rankQSchurKernelEquiv B (C t) piv).finrank_eq
-  have bound := (rankQSchur B (C t)).ker.finrank_le
-  have rank_t : finrank ℝ (Mrd t).range=r := ht.2.1
-  have nullity : finrank ℝ (C t).ker=finrank ℝ B.ker := by omega
+  -- Projection can only enlarge the kernel. The invertible pivot gives the reverse bound.
+  have nullity : finrank ℝ (C t).ker = finrank ℝ B.ker := by
+    apply le_antisymm
+    · rw [← (rankQSchurKernelEquiv B (C t) piv).finrank_eq]
+      exact (rankQSchur B (C t)).ker.finrank_le
+    · have lower := Submodule.finrank_mono incl
+      omega
   exact ⟨t,⟨hN.1,schur_zero_of_same_kernel_finrank B (C t) piv nullity⟩,rfl⟩
 
 /-- The raw value is common to every marked evaluation, even when its
@@ -766,7 +805,7 @@ private theorem three_directions_after_charge {n : ℕ} (hn : 1000000000000≤n)
   have floor : 1000000≤Nat.sqrt n := Nat.le_sqrt'.mpr (by norm_num; omega)
   have linear : 1000000*Nat.sqrt n≤n := by
     apply (Nat.mul_le_mul_right (Nat.sqrt n) floor).trans
-    simpa only [pow_two] using Nat.sqrt_le' n
+    simpa only [pow_two] using Nat.le_sqrt'.mp (le_refl (Nat.sqrt n))
   omega
 
 private theorem direction_rank_nonzero {n d k r c : ℕ}
@@ -796,9 +835,16 @@ private theorem read_rank_represented {A B V T : Type*}
     (F : A →ₗ[ℝ] T) (L : B →ₗ[ℝ] V) (i : A →ₗ[ℝ] B) (onto : Surjective i)
     (c : V ≃ₗ[ℝ] T) (same : ∀ x,F x=c (L (i x))) :
     finrank ℝ F.range=finrank ℝ L.range := by
-  have e : F=c.toLinearMap.comp (L.comp i) := LinearMap.ext same
-  rw [e,LinearMap.range_comp,LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr onto)]
-  exact (L.range.equivMapOfInjective c.toLinearMap c.injective).finrank_eq.symm
+  have rangeEq : F.range = L.range.map c.toLinearMap := by
+    ext y
+    constructor
+    · rintro ⟨x,rfl⟩
+      exact ⟨L (i x), ⟨i x,rfl⟩, (same x).symm⟩
+    · rintro ⟨z, ⟨v,rfl⟩, rfl⟩
+      obtain ⟨x,rfl⟩ := onto v
+      exact ⟨x,same x⟩
+  rw [rangeEq]
+  exact c.finrank_map_eq _
 
 private theorem readRankOnKernel {A B V T : Type*}
     [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
@@ -807,11 +853,13 @@ private theorem readRankOnKernel {A B V T : Type*}
     (i : A →ₗ[ℝ] B) (image : i.range = S) (c : V ≃ₗ[ℝ] T)
     (same : ∀ x, ∀ hx : i x ∈ S, F x = c (L ⟨i x,hx⟩)) :
     finrank ℝ F.range = finrank ℝ L.range := by
-  have inside (x : A) : i x ∈ S := image ▸ (show i x ∈ i.range from ⟨x,rfl⟩)
+  have inside (x : A) : i x ∈ S := by
+    rw [← image]
+    exact ⟨x,rfl⟩
   let e := i.codRestrict S inside
   have onto : Surjective e := by
     rintro ⟨y,hy⟩
-    have member : y ∈ i.range := image.symm ▸ hy
+    have member : y ∈ i.range := by rw [image]; exact hy
     obtain ⟨x,hx⟩ := member
     exact ⟨x,Subtype.ext hx⟩
   exact read_rank_represented F L e onto c (fun x => same x (inside x))
@@ -859,17 +907,18 @@ private theorem excludeLargeDirectionCorank (C₀ : W →ₗ[ℝ] E) {n : ℕ}
     rw [leftAt_finrank_eq_rightAt_of_square W C₀ (square.trans dimCov.symm)] at hh
     exact hh.trans square
   constructor
-  · apply (LinearMap.ker_eq_bot (f := (originalDirectionOperator W C₀).toLinearMap)).mp
-    apply LinearMap.ker_eq_bot'.mpr
-    intro u hu
+  · intro x y hxy
+    apply sub_eq_zero.mp
     by_contra ne
-    have eq : rightAt W C₀ u=⊤ := by
-      rw [←originalDirectionOperator_ker,show originalDirectionOperator W C₀ u=0 from hu]
+    have hz : originalDirectionOperator W C₀ (x-y) = 0 := by
+      rw [map_sub,hxy,sub_self]
+    have eq : rightAt W C₀ (x-y) = ⊤ := by
+      rw [← originalDirectionOperator_ker,hz]
       simp
-    have dimr : finrank ℝ (rightAt W C₀ u)=n := by rw [eq,finrank_top,dimCov]
+    have dimr : finrank ℝ (rightAt W C₀ (x-y)) = n := by rw [eq,finrank_top,dimCov]
     exact direction_rank_nonzero tail
-      ((W.subtype.flip u).finrank_range_add_finrank_ker.trans dimW)
-      (single u ne) (dims u) dimr (price u)
+      ((W.subtype.flip (x-y)).finrank_range_add_finrank_ker.trans dimW)
+      (single (x-y) ne) (dims (x-y)) dimr (price (x-y))
   · intro u onto S hS
     have full : finrank ℝ (W.subtype.flip u).range=n := by
       rw [LinearMap.range_eq_top.mpr onto,finrank_top,Subspace.dual_finrank_eq,dimCov]
@@ -878,6 +927,7 @@ private theorem excludeLargeDirectionCorank (C₀ : W →ₗ[ℝ] E) {n : ℕ}
     exact direction_corank_bound tail (dims u) bill hS
 
 end DirectionEstimate
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -892,6 +942,8 @@ the original kernel supplies exactly twice the kernel dimension.
 
 noncomputable section
 set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -899,6 +951,7 @@ open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedd
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
 
 section TwoDirections
+open Submodule
 
 variable {K H Y : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
@@ -913,8 +966,70 @@ theorem materialGraphVertical_surjective_at_zero (F : (K×H) →L[ℝ] Y) (g : K
     (graph_evaluation_normal_surjective F full g)
   intro A
   obtain ⟨⟨v,L,R⟩,eq⟩ := all A
-  exact ⟨v,by simpa only [originalRegisteredPresentation_apply,zero,ContinuousLinearMap.comp_zero,
-    ContinuousLinearMap.zero_comp,add_zero] using eq⟩
+  rw [originalRegisteredPresentation_apply,zero] at eq
+  exact ⟨v,by simpa only [ContinuousLinearMap.comp_zero,ContinuousLinearMap.zero_comp,add_zero] using eq⟩
+
+private theorem radialGraphSmooth {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (U : Set A) (F : A → (K × H) →L[ℝ] Y) (g : A → K →L[ℝ] H)
+    (sF : ContDiffOn ℝ ∞ F U) (sg : ContDiffOn ℝ ∞ g U) :
+    ContDiffOn ℝ ∞ (fun t => materialGraphEvaluation (F t) (g t)) U := by
+  let i₁ := ContinuousLinearMap.inl ℝ K H
+  let i₂ := ContinuousLinearMap.inr ℝ K H
+  have graph : (fun t => (ContinuousLinearMap.id ℝ K).prod (g t)) =
+      (fun t => i₁ + i₂.comp (g t)) := by
+    funext t
+    apply ContinuousLinearMap.ext
+    intro x
+    exact Prod.ext (add_zero _).symm (zero_add _).symm
+  have smooth : ContDiffOn ℝ ∞ (fun t => (ContinuousLinearMap.id ℝ K).prod (g t)) U := by
+    rw [graph]
+    exact contDiffOn_const.add (contDiffOn_const.clm_comp sg)
+  exact sF.clm_comp smooth
+
+/-- Restrict the differential to the raw variables. All material data
+then remain fixed, so the derivative factors through the vertical map. -/
+private theorem radialGraphDerivativeOnto {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (F : B → (K × H) →L[ℝ] Y) (g : A × B → K →L[ℝ] H) (z : A × B)
+    (sg : DifferentiableAt ℝ g z)
+    (smooth : DifferentiableAt ℝ (fun t => materialGraphEvaluation (F t.2) (g t)) z)
+    (epi : Surjective (fderiv ℝ (fun q => g (q,z.2)) z.1))
+    (full : Surjective (F z.2)) (zero : materialGraphEvaluation (F z.2) (g z) = 0) :
+    Surjective (fderiv ℝ (fun t => materialGraphEvaluation (F t.2) (g t)) z) := by
+  let read (t : A × B) := materialGraphEvaluation (F t.2) (g t)
+  let embed : A → A × B := fun q => (q,z.2)
+  let insert : A →L[ℝ] (A × B) := (ContinuousLinearMap.id ℝ A).prod 0
+  let slope := g ∘ embed
+  let L := fderiv ℝ slope z.1
+  let V := materialGraphVertical (F z.2)
+  have di : HasFDerivAt embed insert z.1 :=
+    hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
+  have dg : HasFDerivAt g (fderiv ℝ g z) (embed z.1) := sg.hasFDerivAt
+  have dSlope : HasFDerivAt (g ∘ embed) ((fderiv ℝ g z).comp insert) z.1 :=
+    dg.comp z.1 di
+  have ds : HasFDerivAt slope L z.1 := dSlope.differentiableAt.hasFDerivAt
+  have dv : HasFDerivAt (V ∘ slope) (V.comp L) z.1 := V.hasFDerivAt.comp z.1 ds
+  have affine : read ∘ embed =
+      (fun q => materialGraphEvaluation (F z.2) 0 + V (slope q)) := by
+    funext q
+    apply ContinuousLinearMap.ext
+    intro k
+    change F z.2 (k,slope q k) = F z.2 (k,0) + F z.2 (0,slope q k)
+    rw [← map_add]
+    simp
+  have dr : HasFDerivAt (read ∘ embed) (V.comp L) z.1 := by
+    rw [affine]
+    exact dv.const_add (materialGraphEvaluation (F z.2) 0)
+  have dRead : HasFDerivAt read (fderiv ℝ read z) (embed z.1) := smooth.hasFDerivAt
+  have restricted : HasFDerivAt (read ∘ embed) ((fderiv ℝ read z).comp insert) z.1 :=
+    dRead.comp z.1 di
+  have eq : (fderiv ℝ read z).comp insert = V.comp L :=
+    restricted.fderiv.symm.trans dr.fderiv
+  have onto : Surjective (V.comp L) :=
+    (materialGraphVertical_surjective_at_zero (F z.2) (g z) full zero).comp epi
+  intro T
+  obtain ⟨q,hq⟩ := onto T
+  exact ⟨insert q,(DFunLike.congr_fun eq q).trans hq⟩
 
 variable {X Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
@@ -937,47 +1052,14 @@ theorem ae_radial_pair_fiber (U : Set Src) (oU : IsOpen U)
   let bad := {z∈U | read z=0 ∧ Surjective (F z.2)}
   let project (z : Src) := (z.1,z.2.2)
   have smoothProject : ContDiff ℝ ∞ project := contDiff_fst.prodMk (contDiff_snd.comp contDiff_snd)
-  have graph (t : Src) : (ContinuousLinearMap.id ℝ K).prod (g t)=
-      ContinuousLinearMap.inl ℝ K H+(ContinuousLinearMap.inr ℝ K H).comp (g t) := by
-    apply ContinuousLinearMap.ext
-    intro x
-    exact Prod.ext (add_zero _).symm (zero_add _).symm
-  have smooth : ContDiffOn ℝ ∞ read U := by
-    change ContDiffOn ℝ ∞ (fun z : Src => (F z.2).comp ((ContinuousLinearMap.id ℝ K).prod (g z))) U
-    simp_rw [graph]
-    exact sF.clm_comp (contDiffOn_const.add (contDiffOn_const.clm_comp sg))
-  have affine (F : (K×H) →L[ℝ] Y) (a : K →L[ℝ] H) :
-      materialGraphEvaluation F a=materialGraphEvaluation F 0+materialGraphVertical F a := by
-    apply ContinuousLinearMap.ext
-    intro x
-    change F (x,a x)=F (x,0)+F (0,a x)
-    rw [←map_add]
-    simp
+  have smooth : ContDiffOn ℝ ∞ read U := radialGraphSmooth U (fun z : Src => F z.2) g sF sg
   have rank (z : Src) (hz : z∈bad) :
-      finrank ℝ (K →L[ℝ] Y)≤finrank ℝ (fderiv ℝ read z).range := by
-    let insert := (ContinuousLinearMap.id ℝ Q).prod (0 : Q →L[ℝ] Z×Dirs)
-    let fix (q : Q) := (q,z.2)
-    have di : HasFDerivAt fix insert z.1 := hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
-    have dg := (((sg.contDiffAt (oU.mem_nhds hz.1)).differentiableAt (by simp)).hasFDerivAt.comp z.1 di)
-    let L := fderiv ℝ (fun q => g (q,z.2)) z.1
-    let b := materialGraphVertical (F z.2)
-    have dG : HasFDerivAt (fun q => g (q,z.2)) L z.1 := dg.differentiableAt.hasFDerivAt
-    have dr : HasFDerivAt (fun q => read (q,z.2)) (b.comp L) z.1 := by
-      change HasFDerivAt (fun q => materialGraphEvaluation (F z.2) (g (q,z.2))) _ _
-      have affineRead :
-          (fun q : Q => materialGraphEvaluation (F z.2) (g (q,z.2))) =
-          (fun q : Q => materialGraphEvaluation (F z.2) 0 + b (g (q,z.2))) :=
-        funext fun q => affine (F z.2) (g (q,z.2))
-      rw [affineRead]
-      simpa only [zero_add] using
-        (hasFDerivAt_const (materialGraphEvaluation (F z.2) 0) z.1).add (b.hasFDerivAt.comp z.1 dG)
-    have eq : (fderiv ℝ read z).comp insert=b.comp L :=
-      ((((smooth.contDiffAt (oU.mem_nhds hz.1)).differentiableAt (by simp)).hasFDerivAt).comp z.1 di).unique dr
-    have sur : Surjective (fderiv ℝ read z) := by
-      have all := (materialGraphVertical_surjective_at_zero (F z.2) (g z) hz.2.2 hz.2.1).comp (epi z hz.1)
-      intro T
-      obtain ⟨q,hq⟩ := all T
-      exact ⟨insert q,(DFunLike.congr_fun eq q).trans hq⟩
+      finrank ℝ (K →L[ℝ] Y) ≤ finrank ℝ (fderiv ℝ read z).range := by
+    have sur : Surjective (fderiv ℝ read z) :=
+      radialGraphDerivativeOnto F g z
+        ((sg.contDiffAt (oU.mem_nhds hz.1)).differentiableAt (by simp))
+        ((smooth.contDiffAt (oU.mem_nhds hz.1)).differentiableAt (by simp))
+        (epi z hz.1) hz.2.2 hz.2.1
     rw [LinearMap.range_eq_top.mpr sur,finrank_top]
   obtain ⟨I,m,O,γ,cI,charts,cover⟩ := projected_zero_set_rank_countable_charts U oU read smooth bad
     (fun _ hz => ⟨hz.1,hz.2.1⟩) (finrank ℝ (K →L[ℝ] Y)) rank project smoothProject.contDiffOn
@@ -987,22 +1069,22 @@ theorem ae_radial_pair_fiber (U : Set Src) (oU : IsOpen U)
     rw [←e.finrank_eq,Module.finrank_linearMap]
   have dimSrc : finrank ℝ Src=p+(finrank ℝ Z+2*finrank ℝ X) := by
     simp [RealChartSpace,Module.finrank_prod,Module.finrank_pi_fintype,two_mul]
-  have price (i : I) : m i<p+finrank ℝ (Fin 2 → RealChartSpace d) := by
-    have budget := (charts i).2.2
+  have dimPair : finrank ℝ (Fin 2 → RealChartSpace d) = 2*d := by
+    simp [RealChartSpace,Module.finrank_pi_fintype,two_mul]
+  have price (i : I) : m i < p + finrank ℝ (Fin 2 → RealChartSpace d) := by
+    have budget : m i + finrank ℝ (K →L[ℝ] Y) ≤ finrank ℝ Src := (charts i).2.2
     rw [dimRows,dimSrc] at budget
-    rw [Module.finrank_pi_fintype]
-    simp only [RealChartSpace,Module.finrank_fin_fun,Finset.sum_const,Finset.card_univ,
-      Fintype.card_fin,smul_eq_mul]
+    rw [dimPair]
     omega
-  have election := ae_joint_fibers_avoid_immersed_patches (T := Fin 2 → RealChartSpace d) m O
+  have election := ae_joint_fibers_avoid_immersed_patches (p := p) (T := Fin 2 → RealChartSpace d) m O
     (fun i t => (γ i t).1) (fun i t => (γ i t).2) price
     (fun i => (charts i).2.1.fst.differentiableOn (by simp)) (fun i => (charts i).2.1.snd.differentiableOn (by simp))
   filter_upwards [election] with q keep
   intro V φ z hV hz ana imm
   obtain ⟨w,hw,out⟩ := keep V φ z hV hz ana imm
   refine ⟨w,hw,?_⟩
-  intro s hu «on» zero
-  have inside : project (q,s,φ w)∈project '' bad := ⟨(q,s,φ w),⟨hu,zero,«on»⟩,rfl⟩
+  intro s hu on zero
+  have inside : project (q,s,φ w)∈project '' bad := ⟨(q,s,φ w),⟨hu,zero,on⟩,rfl⟩
   obtain ⟨i,t,ht,eq⟩ := mem_iUnion.mp (cover inside)
   exact out i t ht (congrArg Prod.fst eq) (congrArg Prod.snd eq)
 
@@ -1029,29 +1111,51 @@ private def packRadialValues {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ
       map_add' := fun x y => by ext t i; rfl
       map_smul' := fun a x => by ext t i; rfl }
 
-private theorem independent_radial_values {T : Type*} [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T]
+/-- Assemble the two diagonal evaluations using a fixed splitting of
+the source. Only the frame and the two directions move. -/
+private theorem radialFrameSmooth {A T W X Y : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [FiniteDimensional ℝ T] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (U : Set A) (frame : A → W →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) (dir : A → Fin 2 → X)
+    (split : T →L[ℝ] W) (pack : (Fin 2 → ℝ) →L[ℝ] Y)
+    (hf : ContDiffOn ℝ ∞ frame U) (hd : ContDiffOn ℝ ∞ dir U) :
+    ContDiffOn ℝ ∞ (fun z => pack.comp (ContinuousLinearMap.pi (fun i : Fin 2 =>
+      (ContinuousLinearMap.apply ℝ ℝ (dir z i)).comp
+        ((ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (dir z i)).comp
+          ((frame z).comp split))))) U := by
+  let eval₁ : X →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ) :=
+    ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ)
+  let eval₂ : X →L[ℝ] (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ
+  let rows (z : A) (i : Fin 2) := (eval₂ (dir z i)).comp
+    ((eval₁ (dir z i)).comp ((frame z).comp split))
+  have hs : ContDiffOn ℝ ∞ (fun _ : A => split) U := contDiffOn_const
+  have hp : ContDiffOn ℝ ∞ (fun _ : A => pack) U := contDiffOn_const
+  have sm : ContDiffOn ℝ ∞ rows U := by
+    apply contDiffOn_pi.mpr
+    intro i
+    have d := (ContinuousLinearMap.proj i : (Fin 2 → X) →L[ℝ] X).contDiff.comp_contDiffOn hd
+    exact (eval₂.contDiff.comp_contDiffOn d).clm_comp
+      ((eval₁.contDiff.comp_contDiffOn d).clm_comp (hf.clm_comp hs))
+  exact hp.clm_comp ((packRadialValues (T := T)).contDiff.comp_contDiffOn sm)
+
+private theorem independent_radial_values {T : Type*} [AddCommGroup T] [Module ℝ T]
     (α : Fin 2 → Module.Dual ℝ T) (hi : LinearIndependent ℝ α) (y : Fin 2 → ℝ) :
     ∃ w : T,∀ i,α i w=y i := by
-  let L := Fintype.linearCombination ℝ α
-  have inj : Injective L := hi.fintypeLinearCombination_injective
-  let b := Pi.basisFun ℝ (Fin 2)
-  let target := b.constr ℝ y
-  obtain ⟨«λ'»,eq⟩ := LinearMap.dualMap_surjective_of_injective (f := L) inj target
-  let w := (Module.evalEquiv ℝ T).symm «λ'»
-  refine ⟨w,?_⟩
-  intro i
-  have ev := DFunLike.congr_fun ((Module.evalEquiv ℝ T).apply_symm_apply «λ'») (α i)
-  have test := DFunLike.congr_fun eq (b i)
-  have row : L (b i)=α i := by simp [L,b,Pi.basisFun_apply,Fintype.linearCombination_apply_single]
-  change «λ'» (L (b i))=target (b i) at test
-  rw [row,show target (b i)=y i from b.constr_basis ℝ y i] at test
-  exact ev.trans test
+  have hf : LinearIndependent ℝ (fun i t => α i t) :=
+    hi.map' (LinearMap.ltoFun ℝ T ℝ ℝ) (LinearMap.ker_eq_bot.mpr DFunLike.coe_injective)
+  have h := span_flip_eq_top_iff_linearIndependent.mpr hf
+  change Submodule.span ℝ ((LinearMap.pi α).range : Set (Fin 2 → ℝ)) = ⊤ at h
+  have onto : Surjective (LinearMap.pi α) :=
+    LinearMap.range_eq_top.mp (by simpa only [Submodule.span_eq] using h)
+  obtain ⟨w,hw⟩ := onto y
+  exact ⟨w,fun i => congrFun hw i⟩
 
 private theorem radialValuesOnGraph {K H Y T : Type*}
     [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T]
+    [AddCommGroup T] [Module ℝ T]
     (F : (K × H) →L[ℝ] Y) (g : K →L[ℝ] H) (e : (Fin 2 → ℝ) ≃L[ℝ] Y)
     (v : K × H → T) (onto : Surjective v) (α : Fin 2 → Module.Dual ℝ T)
     (hi : LinearIndependent ℝ α) (rows : ∀ x i, e.symm (F x) i = α i (v x))
@@ -1131,7 +1235,7 @@ theorem cover_misses_immersed_patch {a : ℕ} (S : Set X) (chart : differentiabl
   letI : Countable I := ci
   have fee (i) : m i<0+finrank ℝ (RealChartSpace a) := by simpa [RealChartSpace] using small i
   have h := ae_joint_fibers_avoid_immersed_patches (T := RealChartSpace a) m O
-    (fun _ _ => (0 : RealChartSpace 0)) γ fee (fun _ => differentiableOn_const) diff
+    (fun _ _ => (0 : RealChartSpace 0)) γ fee (fun _ => differentiableOn_const (0 : RealChartSpace 0)) diff
   obtain ⟨q,out⟩ := h.exists
   obtain ⟨y,hy,away⟩ := out V φ z op hz sm imm
   refine ⟨y,hy,?_⟩
@@ -1229,8 +1333,14 @@ theorem original_independent_diagonal_pair {J a : ℕ} (room : J+1<a)
       ContDiffAt ℝ ∞ (fun x : Fin 2 → RealChartSpace a => φ (x i)) t :=
     (sm.contDiffAt (op.mem_nhds (ht i (mem_univ _)))).comp t
       (ContinuousLinearMap.proj i : (Fin 2 → RealChartSpace a) →L[ℝ] RealChartSpace a).contDiff.contDiffAt
-  have cont : ContinuousOn coord T := fun t ht => (continuousAt_pi.mpr
-    (fun i => ((diagonal_coord_smooth W (φ (t i))).comp t (smAt t ht i)).continuousAt)).continuousWithinAt
+  have cont : ContinuousOn coord T := by
+    intro t ht
+    apply ContinuousAt.continuousWithinAt
+    apply continuousAt_pi.mpr
+    intro i
+    have d : ContDiffAt ℝ ∞ (fun y => e (materialDirectionReading W y y)) (φ (t i)) :=
+      diagonal_coord_smooth W (φ (t i))
+    exact (d.comp t (smAt t ht i)).continuousAt
   let O := T∩coord ⁻¹' {v | LinearIndependent ℝ v}
   have ho : IsOpen O := cont.isOpen_inter_preimage openT isOpen_setOfPred_linearIndependent
   have zO : z₀∈O := ⟨inz,indep.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)⟩
@@ -1296,10 +1406,11 @@ theorem slice_radial_branch {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   have non : (0 : RealChartSpace a)∈V := by simpa only [V,mem_preimage,t,map_zero,add_zero] using hz
   let φ := e ∘ b.map ∘ t
   refine ⟨V,φ,b.isOpen_domain.preimage smooth.continuous,⟨0,non⟩,?_,?_,?_⟩
-  · exact e.contDiff.comp_contDiffOn ((fun y hy => ((b.analytic y hy).contDiffAt (n := ∞)).contDiffWithinAt :
-        ContDiffOn ℝ ∞ b.map b.domain).comp smooth.contDiffOn (fun _ hy => hy))
+  · have sm : ContDiffOn ℝ ∞ b.map b.domain :=
+      fun y hy => ((b.analytic y hy).contDiffAt (n := ∞)).contDiffWithinAt
+    exact e.contDiff.comp_contDiffOn (sm.comp (smooth.contDiffOn (s := V)) (fun _ hy => hy))
   · intro x hx
-    have dt : HasFDerivAt t j x := by simpa only [zero_add] using (hasFDerivAt_const z x).add j.hasFDerivAt
+    have dt : HasFDerivAt t j x := j.hasFDerivAt.const_add z
     have hm := (b.analytic (t x) hx).differentiableAt.hasFDerivAt
     rw [show fderiv ℝ φ x=e.toContinuousLinearMap.comp ((fderiv ℝ b.map (t x)).comp j) from
       (e.toContinuousLinearMap.hasFDerivAt.comp x (hm.comp x dt)).fderiv]
@@ -1441,9 +1552,9 @@ private theorem patch_minimum_nullity {d : ℕ} (U : Set (RealChartSpace d)) (op
   obtain ⟨t₀,h₀,rank₀⟩ := Nat.find_spec has
   let V := {t∈U | (rankQBlockA (A t₀) (A t)).IsInvertible}
   have cA : ContinuousOn A U := (originalDirectionOperator W C).continuous.comp_continuousOn sφ
-  have hV : IsOpen V := (ContinuousOn.isOpen_inter_preimage
-    ((rankQBlockA_contDiff (A t₀)).continuous.comp_continuousOn cA) op
-    ContinuousLinearMap.isOpen_setOfPred_isInvertible)
+  have openPivot := ((rankQBlockA_contDiff (A t₀)).continuous.comp_continuousOn cA).isOpen_inter_preimage
+    op ContinuousLinearMap.isOpen_setOfPred_isInvertible
+  have hV : IsOpen V := openPivot
   refine ⟨V,r,fun _ h => h.1,hV,⟨t₀,h₀,?_⟩,?_⟩
   · rw [rankQBlockA_self]
     exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
