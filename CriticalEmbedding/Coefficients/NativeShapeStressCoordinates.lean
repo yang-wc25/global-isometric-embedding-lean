@@ -2619,6 +2619,18 @@ private theorem finite_signed_sample_cover {A X Y T : Type*} [PseudoMetricSpace 
 
 end SignedSampleCover
 
+private theorem native_output_action_lift {N : Type*}
+    [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N]
+    (O : N →L[ℝ] N) (hO : O ∈ orthogonalOutputActions N) :
+    ∃ T : N ≃L[ℝ] N, T.toContinuousLinearMap = O := by
+  let U : N →ₗᵢ[ℝ] N := ⟨O.toLinearMap,hO⟩
+  have onto : Function.Surjective U :=
+    (LinearMap.injective_iff_surjective (f := O.toLinearMap)).mp U.injective
+  refine ⟨(LinearIsometryEquiv.ofSurjective U onto).toContinuousLinearEquiv, ?_⟩
+  apply ContinuousLinearMap.ext
+  intro v
+  rfl
+
 section FirstWeakSources
 
 variable {V S N A P K M «ι» κ : Type*}
@@ -4015,24 +4027,17 @@ theorem compact_weak_quadratic_output_sampling
     have post : Continuous (fun z : A × (N →L[ℝ] N) => (ContinuousLinearMap.compL ℝ S N N) z.2) :=
       (ContinuousLinearMap.compL ℝ S N N).continuous.comp continuous_snd
     exact post.continuousOn.clm_comp (hd.comp continuous_fst.continuousOn proj)
-  apply compact_weak_native_quadratic_cover j metric positive e dim marks
-    (compact.prod isCompact_orthogonalOutputActions) (outputOrbitShape C) (outputOrbitJet D₁)
+  refine compact_weak_native_quadratic_cover j metric positive e dim marks
+    (compact.prod (isCompact_orthogonalOutputActions (N := N))) (outputOrbitShape C) (outputOrbitJet D₁)
     hc' hd' (outputOrbitStress C τ) (fun z => sg z.1) (ht.comp continuous_fst.continuousOn proj)
     (hs.comp continuous_fst.continuousOn proj) (fun z => weakOutputOrbitRead weak z.2)
-    (fun _ _ => ((weakOutputOrbitRead weak).continuous.comp continuous_snd).continuousAt) _ g
-    (fun z => base z.1) (hbase.comp contMDiff_fst) _ (fun z d => haar ⟨z.val.1,z.property.1⟩ d)
-    _ (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
-  intro z hz
-  let U : N →ₗᵢ[ℝ] N := ⟨z.2.toLinearMap,hz.2⟩
-  let T := (LinearIsometryEquiv.ofSurjective U
-    ((LinearMap.injective_iff_surjective (f:=z.2.toLinearMap)).mp U.injective)).toContinuousLinearEquiv
-  have same : T.toContinuousLinearMap=z.2 := by
-    apply ContinuousLinearMap.ext
-    intro v
-    rfl
-  have picked := elect z.1 hz.1 T
-  rw [same] at picked
-  obtain ⟨l,s,stress,sign,seen⟩ := picked
+    (fun _ _ => ((weakOutputOrbitRead weak).continuous.comp continuous_snd).continuousAt) ?_ g
+    (fun z => base z.1) (hbase.comp (ContinuousLinearMap.fst ℝ A (N →L[ℝ] N)).contDiff.contMDiff)
+    (fun z => μ ⟨z.val.1,z.property.1⟩) (fun z d => haar ⟨z.val.1,z.property.1⟩ d)
+    (fun z => L ⟨z.val.1,z.property.1⟩) (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
+  rintro ⟨x,O⟩ hz
+  obtain ⟨T,rfl⟩ := native_output_action_lift O hz.2
+  obtain ⟨l,s,stress,sign,seen⟩ := elect x hz.1 T
   exact ⟨l,s,Subtype.ext stress,sign,seen⟩
 
 theorem compact_weak_orthogonal_output_sampling
