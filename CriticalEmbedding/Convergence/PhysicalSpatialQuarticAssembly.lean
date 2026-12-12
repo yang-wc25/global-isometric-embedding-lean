@@ -5566,7 +5566,7 @@ private theorem buy_with_native_rows
   have carried (a : Fin G.count) (ha : keep a) :
       (L.chart (W a).source).symm '' (W a).body ⊆ tsupport (G.partition (cell a)) :=
     mixedFoldedBody_subset_partition (baseWord a) j L U V Z i G.partition (cell a) (maskAt a)
-      (fun _ _ _ h ↦ h) (target a ha)
+      (fun _ _ h ↦ h) (target a ha)
   constructor
   · intro a ha
     constructor
@@ -5621,7 +5621,8 @@ private theorem buy_with_native_rows
       paid.some.realSupport.trans (carried a ha),paid.some.imagSupport.trans (carried a ha),
       (union_subset paid.some.realSupport paid.some.imagSupport).trans localBody,
       union_subset paid.some.realSupport paid.some.imagSupport,?_⟩
-    intro offer small Y₀ T t hr hi symbol
+    intro small Y₀ T t hr hi symbol
+    let offer := prepaidGridReturn (κ:=κ) («ι»:=«ι») (M:=M) (q:=q) j β basis R m depth c.determinant
     let buy := exists_purchasedWord_velocity_proportional (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
       j β basis R m depth c.determinant
     have gain : offer.1*((L.amplitude^«D».exponent)/(Real.sqrt (L.amplitude^«D».exponent)*«D».determinant)) ≤ 1 :=
@@ -5633,7 +5634,7 @@ private theorem buy_with_native_rows
       le_rfl le_rfl (Or.inl rfl) (Or.inl rfl) (band a ha).1 (band a ha).2.1 hd (band a ha).2.2.2.1
       gain (geom a ha) (fees).1 (fees).2 paid Y₀ T t hr hi symbol
     refine ⟨f,fr.budget.2.1,by simpa only [add_zero] using le,?_⟩
-    intro N hN v fee e
+    intro N hN v
     exact ⟨fr.change_width hN Subset.rfl Subset.rfl,fi.change_width hN Subset.rfl Subset.rfl⟩
   intro b z hz
   let I := Finset.univ.filter fun a : Fin G.count ↦ 2 ≤ (mixedGridLabel G.labels a).support.card
@@ -6249,7 +6250,10 @@ theorem RegisteredGridSpectrum.exists_mixed_unit_blanks
   · right
     obtain ⟨first,hfirst⟩ := existsMixed
     have get (a : Fin G.count) (ha : many a) :
-        ∃ W : Word, ({W with source := owner a, label := key a, phase := L.phase (owner a),
+        ∃ W : Word, ({W with
+          source := owner a
+          label := key a
+          phase := L.phase (owner a)
           wavelength := L.wavelength (owner a)} : Word) = W ∧
           (MaterialGridKernelCosts.rates basis (inverse i)).buffered.words j β basis
             ({W.blank with seed := 1} : Word) (L.chart (owner a)) L.G L.slope L.amplitude N ∧
@@ -6268,7 +6272,8 @@ theorem RegisteredGridSpectrum.exists_mixed_unit_blanks
         (le_commonMaterialDeterminantPrice cost.determinant i) pos.le))
       let low : MaterialGridCarrierSource (q:=q) L j β basis (inverse i) (kernel i) N
           (owner a) (key a) (center a) (materialGridRadius n b) x Δ :=
-        {src with phaseJets := fun k hk bound ↦ src.phaseJets k hk (bound.trans lower),
+        {src with
+          phaseJets := fun k hk bound ↦ src.phaseJets k hk (bound.trans lower)
           material := src.material.lower lower}
       obtain ⟨W,receipt⟩ := exists_materialGridWordReceipt L j β basis (inverse i) (kernel i) N o b
         (owner a) (index (cut a)) (key a) x Δ pos unit
@@ -6309,8 +6314,11 @@ theorem RegisteredGridSpectrum.exists_mixed_unit_blanks
       exact congrArg (fun u : {u // many u} ↦ pick u.val u.property) equal
     obtain ⟨reg,raw,supp,inside,window,kind,floor,samples⟩ := (get a ha).choose_spec
     have installed : W = pick a ha := by
-      change {geometry (cut a) (key a) with source := owner a, label := key a,
-        phase := L.phase (owner a), wavelength := L.wavelength (owner a)} = pick a ha
+      change ({geometry (cut a) (key a) with
+        source := owner a
+        label := key a
+        phase := L.phase (owner a)
+        wavelength := L.wavelength (owner a)} : Word) = pick a ha
       rw [same]
       exact reg
     rw [installed]
