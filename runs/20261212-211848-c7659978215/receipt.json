@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49027013678",
+  "timestamp_utc": "2026-12-12T21:20:50Z",
+  "commit_sha": "1c9c55baa45a55e412f3449dc0b2c24dc603df39",
+  "worker_session": "gh-actions-49027013678",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeElectedDebitAmplitude"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.HistorySprayAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.historySpray_of_physical",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.electedSliceColumnOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.electedFourierTableOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_slice_evaluation_smoothOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_slice_harmonics_smoothOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.electedSliceColumn_energyOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.electedSlowDebit_closedOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SliceCoordinates.electedFourierTable_meanOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialEnergyDebit_transfer_priceOfEnergy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_slice_harmonics_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialEnergyDebit_transfer_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeElectedDebitAmplitude.lean": {
+      "bytes": 18888,
+      "git_blob_sha": "7f963c076a682515cc8632c5f0c4ea993c6a5f71"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 122.27,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeElectedDebitAmplitude",
+      "exit_code": 0,
+      "duration_sec": 117.9,
+      "output_bytes": 1421192
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.74,
+      "output_bytes": 40249
+    }
+  ]
+}
