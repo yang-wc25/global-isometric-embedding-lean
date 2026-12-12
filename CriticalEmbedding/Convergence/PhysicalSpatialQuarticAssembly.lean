@@ -3653,8 +3653,9 @@ private theorem registered_primary_count_price {a β : ℝ} (ha : 0 < a) (bp : 0
   intro rate
   have price : (rate.coefficient:ℝ) = (tags:ℝ)*9^n := by norm_num [rate,primaryGridCountRate]
   have loss : ((rate.loss*⟨β,bp⟩:ℝ≥0):ℝ) = (n:ℝ)*2*β := by
-    change ((((n:ℝ≥0)*2)*⟨β,bp⟩ : ℝ≥0):ℝ) = _
-    rw [NNReal.coe_mul,NNReal.coe_mul,NNReal.coe_natCast,NNReal.coe_ofNat] <;> rfl
+    have scale (b : ℝ≥0) : (((n:ℝ≥0)*2*b : ℝ≥0):ℝ) = (n:ℝ)*2*(b:ℝ) := by
+      simp only [NNReal.coe_mul,NNReal.coe_natCast,NNReal.coe_ofNat]
+    exact scale ⟨β,bp⟩
   rw [price,loss,mul_pow,← Real.rpow_mul_natCast ha.le,show -(β+β)*(n:ℝ) = -((n:ℝ)*2*β) by ring]
   ring
 
