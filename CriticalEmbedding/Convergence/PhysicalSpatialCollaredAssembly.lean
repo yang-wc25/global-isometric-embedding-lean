@@ -3527,6 +3527,165 @@ theorem exists_buffered_harmonic_window [T2Space M] {ι₁ : Type*} [Fintype ι�
 
 end BufferedHarmonicWindow
 
+section HarmonicSupport
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport
+open scoped Classical
+set_option synthInstance.maxSize 4096
+variable {ι₁ : Type*} [Fintype ι₁]
+
+/-- Select the masks before solving for the profiles. The same pair that
+realizes the complex strain and the observed prices is supported on the
+compact image of the outer cutoff, inside the registered closed ball. -/
+theorem exists_supported_harmonic_pair [T2Space M]
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {q : ℕ} (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (g : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ A D₀ gate cut : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧ 0 ≤ gate ∧ 0 ≤ cut ∧
+    ∀ {site : MixedPhysicalSite Key ι₁ n M} (mat : FixedGaussianMaterial site)
+      (c : X) (r : Pos) (W K : Set X) (amplitude π₀ : M → ℝ),
+      mat.body = closedBall c (r:ℝ) → IsOpen W → closedBall c (r:ℝ) ⊆ W →
+      K ⊆ mat.body → mat.chart.symm '' K ⊆ tsupport amplitude →
+      tsupport amplitude ⊆ mat.chart.source ∩ (mat.chart : M → X) ⁻¹' ball c ((r:ℝ)/2) →
+      ContMDiff IM 𝓘(ℝ,ℝ) ∞ π₀ →
+      let e := mat.chart
+      let Ω := W ∩ e.target
+      let mask := π₀ ∘ (e.symm : X → M)
+      ∃ source χ : X → ℝ, ContDiff ℝ ∞ source ∧ HasCompactSupport source ∧
+        tsupport source ⊆ Ω ∧ EqOn source mask K ∧
+        ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+        (∀ x ∈ tsupport source, χ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+        let room := e.symm '' tsupport χ
+        IsCompact room ∧ room ⊆ e.symm '' closedBall c (r:ℝ) ∧ room ⊆ site.window mat.source ∧
+        ∀ (w : Pos) (l : Key) (h : ℤ) (φ : Key → X → ℝ) (wave : Key → ℝ),
+          0 < h → (h:ℝ)*(w:ℝ) = 2*wave l → φ l = mat.extension.phase ∘ (e.symm : X → M) →
+          let carrier := materialIntegerPhase (Finsupp.single l h) φ wave
+          let factor := (max 1 ((w:ℝ)/(r:ℝ)))^(g+2)
+          let p := (max 1 ‖(2:ℝ) • mat.frequency‖)^(g+2)
+          let osc := ‖Complex.ofRealCLM‖*p + (2:ℝ)^(g+2)*p*‖Complex.I‖
+          ForcingJet (g+2) w Ω mat.body χ (factor*cut) ∧
+          ForcingJet (g+2) w Ω mat.body carrier osc ∧
+          (∀ L : ℝ, ForcingJet (g+2) w Ω mat.body mask L →
+            ForcingJet (g+2) w Ω mat.body source (factor*((2:ℝ)^(g+2)*gate*L))) ∧
+          ∀ (C : X → X × X) (R₁ R₂ : X → StrongDual ℝ S)
+            (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
+            (b : Pos), (b:ℝ) ≤ 1 →
+            ContDiffOn ℝ ∞ (fun x ↦ (C x).1) Ω → ContDiffOn ℝ ∞ (fun x ↦ (C x).2) Ω →
+            ContDiffOn ℝ ∞ R₁ Ω → ContDiffOn ℝ ∞ R₂ Ω →
+            let T₁ := fun x ↦ source x • R₁ x
+            let T₂ := fun x ↦ source x • R₂ x
+            let G := site.reference ∘ (e.symm : X → M)
+            let B := physicalMaterialShapeRow j site.σ G frame strength
+            let c₁ := fun x ↦ χ x • (C x).1
+            let c₂ := fun x ↦ χ x • (C x).2
+            let H₁ := homogeneousStress j G c₁
+            let H₂ := homogeneousStress j G c₂
+            PhysicalSourceRowGeometry j site.σ G frame strength Ω mat.body b b (g+1)
+              cG G₀ R₀ R_B F₀ E₀ →
+            (∀ x ∈ mat.body, ‖B x‖ ≤ B₀) →
+            ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+              tsupport P.realField ∪ tsupport P.imagField ⊆ room ∧
+              (∀ x ∈ Ω, ∀ u v : X, let t := j.symm (symmetricSquareProduct X u v)
+                let k := metricKernelProjection met (B x) t
+                let strain := fun f ↦ quarticPacketComponent e u v
+                  (linearStrain (I := IM) site.σ site.reference f) x
+                (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
+                  carrier x * (((T₁ x t - T₁ x k : ℝ) : ℂ) + Complex.I * ((T₂ x t - T₂ x k : ℝ) : ℂ)) +
+                    2 * ((H₁ x k : ℂ) + Complex.I * (H₂ x k : ℂ))) ∧
+              ∀ (L H R : ℝ), (w:ℝ) ≤ b →
+                ForcingJet (g+1) w Ω mat.body c₁ L → ForcingJet (g+1) w Ω mat.body c₂ L →
+                ForcingJet (g+1) w Ω mat.body H₁ H → ForcingJet (g+1) w Ω mat.body H₂ H →
+                ForcingJet (g+1) w Ω mat.body T₁ R → ForcingJet (g+1) w Ω mat.body T₂ R →
+                let rotated := (2:ℝ)^(g+1)*((‖Complex.reCLM‖+‖Complex.imCLM‖)*osc)*R
+                let cost := A * (|site.σ| * L) + D₀ * (H + |(1/2:ℝ)| * rotated)
+                let price := packetTransitionPrice (site.transition (g-2)) g *
+                  ((max 1 (site.δ/(w:ℝ)))^g * (cost/(w:ℝ)))
+                ∀ a z, z ∈ site.obs a →
+                  NativePacketBound (site.chart a) z g site.δ P.realField
+                    (if (site.chart a).symm z ∈ tsupport P.realField then price else 0) ∧
+                  NativePacketBound (site.chart a) z g site.δ P.imagField
+                    (if (site.chart a).symm z ∈ tsupport P.imagField then price else 0) := by
+  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_observed_harmonic_pair
+    (κ := Key) (ι₁ := ι₁) (M := M) (q := q) j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
+  obtain ⟨gate,cut,hg₁,hc₁,masks⟩ := exists_buffered_harmonic_window (n := n) (M := M) (ι₁ := ι₁) (g+2)
+  refine ⟨A,D₀,gate,cut,ha,hd,hg₁,hc₁,?_⟩
+  intro site mat c r W K amplitude π₀ wide op region small held subordinate smooth e Ω mask
+  obtain ⟨_,source,χ,ss,cs,ks,equal,sc,cc,kc,flat,bound,window,sample,_,jets⟩ :=
+    masks mat c r W K amplitude π₀ wide region small held subordinate smooth
+  refine ⟨source,χ,ss,cs,ks,equal,sc,cc,kc,flat,?_⟩
+  intro room
+  have compact : IsCompact room := (show IsCompact (tsupport χ) from cc).image_of_continuousOn
+    (e.continuousOn_symm.mono (kc.trans inter_subset_right))
+  have fit : room ⊆ e.symm '' closedBall c (r:ℝ) := by
+    rw [← wide]
+    exact image_mono bound
+  refine ⟨compact,fit,window,?_⟩
+  intro w l h φ wave hp clock registered carrier factor p osc
+  obtain ⟨cutJet,sourceJet,carrierJet⟩ := jets w
+  have paid := carrierJet l h φ wave hp clock registered
+  refine ⟨cutJet,paid,sourceJet,?_⟩
+  intro C R₁ R₂ frame strength b hb reg₁ reg₂ sr₁ sr₂ T₁ T₂ G B c₁ c₂ H₁ H₂ geo zero
+  have off (x : X) (_ : x ∈ Ω) (out : x ∉ tsupport χ) : T₁ x = 0 ∧ T₂ x = 0 := by
+    have missing : x ∉ tsupport source := fun hit ↦ out (subset_tsupport χ
+      (show χ x ≠ 0 by rw [(flat x hit).eq_of_nhds]; exact one_ne_zero))
+    simp [T₁,T₂,image_eq_zero_of_notMem_tsupport missing]
+  have active : mat.body ⊆ Ω := fun _ hx ↦ ⟨region (wide ▸ hx),mat.target hx⟩
+  have slope : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  obtain ⟨P,sm,realHit,imagHit,strain,price⟩ :=
+    buy site mat.source site.reference site.smooth site.σ slope χ C carrier T₁ T₂ frame strength
+      Ω mat.body (tsupport χ) b hb (op.inter e.open_target) active inter_subset_right cc kc Subset.rfl
+      off sc.contDiffOn reg₁ reg₂ paid.smooth (ss.contDiffOn.smul sr₁) (ss.contDiffOn.smul sr₂) geo zero
+  refine ⟨P,sm,union_subset realHit imagHit,strain,?_⟩
+  intro L H R narrow u v hu hv t₁ t₂
+  have low : ForcingJet (g+1) w Ω mat.body carrier osc :=
+    ⟨paid.smooth,paid.smooth.of_le (by simp),paid.budget.2.1,
+      fun k hk ↦ paid.budget.2.2 k (hk.trans (Nat.le_succ _))⟩
+  exact price w L H R osc narrow u v hu hv t₁ t₂ low window sample
+
+#print axioms exists_supported_harmonic_pair
+
+/-- On each grid cell retain just the partition support and the compact
+cutoff images of its selected single-letter returns. This is the least
+such family, even among windows that are not closed. -/
+theorem RegisteredGridSpectrum.exists_harmonic_rooms [T2Space M]
+    {κ Cut : Type*} [DecidableEq κ] [Fintype Cut]
+    {site : MixedPhysicalSite κ ι₁ n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum site U V Z i Cut) :
+    let single := fun a : Fin G.count ↦ (mixedGridLabel G.labels a).support.card ≤ 1
+    let cell := fun a : Fin G.count ↦ mixedGridCell G.labels a
+    ∀ (room : ∀ a, single a → Set M), (∀ a h, IsCompact (room a h)) →
+      ∃ windows : Cut → Set M, (∀ c, IsClosed (windows c)) ∧
+        (∀ c, tsupport (G.partition c) ⊆ windows c) ∧
+        (∀ a h, room a h ⊆ windows (cell a)) ∧
+        (∀ (p : Fin G.count → QuarticModeField n M),
+          (∀ a h, tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ room a h) →
+          ∀ a, single a → tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ windows (cell a)) ∧
+        ∀ other : Cut → Set M, (∀ c, tsupport (G.partition c) ⊆ other c) →
+          (∀ a h, room a h ⊆ other (cell a)) → ∀ c, windows c ⊆ other c := by
+  intro single cell room compact
+  let members := fun c ↦ {a : Fin G.count // single a ∧ cell a = c}
+  let windows := fun c ↦ tsupport (G.partition c) ∪ ⋃ a : members c, room a.val a.property.1
+  have placed (a : Fin G.count) (h : single a) : room a h ⊆ windows (cell a) := by
+    intro x hx
+    exact Or.inr (mem_iUnion.mpr ⟨⟨a,h,rfl⟩,hx⟩)
+  refine ⟨windows,?_,fun _ ↦ subset_union_left,placed,?_,?_⟩
+  · intro c
+    exact (isClosed_tsupport _).union (isClosed_iUnion_of_finite
+      (fun a : members c ↦ (compact a.val a.property.1).isClosed))
+  · intro p hp a h
+    exact (hp a h).trans (placed a h)
+  · intro other part fit c x hx
+    rcases hx with h | h
+    · exact part c h
+    obtain ⟨a,ha⟩ := mem_iUnion.mp h
+    rw [← a.property.2]
+    exact fit a.val a.property.1 ha
+
+#print axioms RegisteredGridSpectrum.exists_harmonic_rooms
+
+end HarmonicSupport
+
 end StrainResidual
 
 /-- Read the four separately priced components at the actual reached site.
