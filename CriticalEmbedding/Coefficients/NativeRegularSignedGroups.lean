@@ -13,6 +13,8 @@ open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedd
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
 
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 100000
 
@@ -193,7 +195,7 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
       (regularCubicFailures W C P (originalMaterialPivot i) 96 β mask) (n-1-96*96)) :
     ∃ («D» : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ «D»=n/9 ∧
       Nonempty (RegularSignedGroupFamily W C hC τ sign «D» P (originalMaterialPivot i) β mask n) := by
-  obtain ⟨«D»,j,dk,Q,qd,an,proj,reg,ChartIdx,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
+  obtain ⟨«D»,j,dk,Q,qd,an,proj,reg,ChartIdx,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers (n := n) (a := a) W C
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
   exact ⟨«D»,j,dk,regularOnExactSheet (W := W) (C := C) (n := n) hC P β mask τ sign
     (originalMaterialPivot (X := X) j) «D» Q qd an proj reg ChartIdx c Z

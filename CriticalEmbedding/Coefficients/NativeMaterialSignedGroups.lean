@@ -269,7 +269,8 @@ private theorem MaterialKernelPatch.regularCubicAtPivot
     imm geom q s hq onto
   have square : finrank ℝ C₀.ker = finrank ℝ Cov := geo.2.2.1.trans geo.1.symm
   have dim : Dim₄ + 1 + 96*96 = finrank ℝ Cov := cubicDimensionAtTail tail geo.1
-  refine ambient_regular_cubic_image_cover (d := Dim₄) W C₀ (RegSpace P s) pivot 96
+  refine ambient_regular_cubic_image_cover (X := Cov) (E := Fin (n-1) → ℝ) (J := Label)
+    (d := Dim₄) W C₀ (RegSpace P s) pivot 96
     (P.cubicBeta s) (P.cubicMask s) square dim ?_
   intro U φ openU analytic immersed regular
   exact P.original_intrinsic_cubic_bad_charts b g ((by decide : 1000000000≤1000000000000).trans tail)
@@ -318,7 +319,8 @@ theorem MaterialKernelPatch.original_material_regular_groups
   refine ⟨hC,?_⟩
   intro τ ht sign choice
   have definite := P.original_material_signed_indices b signs imm q s hq τ ht sign choice
-  exact original_regular_groups_of_two_incidence_covers (n := n) (a := a) W C₀ tail topology geo.1 geo.2.1 dimension geo.2.2.1 hC
+  exact original_regular_groups_of_two_incidence_covers (X := Cov) (E := Fin (n-1) → ℝ)
+    (J := Label) (n := n) (a := a) W C₀ tail topology geo.1 geo.2.1 dimension geo.2.2.1 hC
     (RegSpace P s) (P.cubicBeta s) (P.cubicMask s) geo.2.2.2.1 geo.2.2.2.2.2.1 geo.2.2.2.2.2.2
     τ sign definite high fee cubic
 
@@ -350,7 +352,7 @@ theorem MaterialKernelPatch.original_material_signed_groups
       signedCubicGroups W C₀ hC τ sign (univ∩(A:Set Cov)∩{x | (originalMaterialPivot (X := Cov) j).read x=1})
         (P.cubicBeta s) (P.cubicMask s) n := by
   intro W hs C₀ high
-  exact forgetRegularMarks W C₀ (RegSpace P s) (P.cubicBeta s) (P.cubicMask s) n
+  exact forgetRegularMarks (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) W C₀ (RegSpace P s) (P.cubicBeta s) (P.cubicMask s) n
     (P.original_material_regular_groups b g tail topology imm geom signs q s hq second onto fiber fee high)
 
 end Patch
