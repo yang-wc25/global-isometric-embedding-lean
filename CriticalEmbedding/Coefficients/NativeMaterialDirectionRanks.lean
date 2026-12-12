@@ -8,6 +8,7 @@ actual moving form and every one- or two-direction kernel with the
 corresponding original object on the material cotangent fiber. -/
 
 noncomputable section
+set_option quotPrecheck false
 
 open Set Function Module Filter MeasureTheory GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology MeasureTheory
@@ -110,6 +111,13 @@ private theorem cubicComplexForms_reindex {n : ℕ} (B : Basis (Fin n) ℝ Y)
     obtain ⟨w,rfl⟩ := t.surjective Q
     exact ⟨w,congrArg (fun A : Matrix (Fin n) (Fin n) ℝ => A.map Complex.ofReal) (mat w)⟩
 
+private theorem onto_of_direction_dimensions (T : X →ₗ[ℝ] Y) {n : ℕ}
+    (domain : finrank ℝ X = n + (n-1)) (target : finrank ℝ Y = n-1)
+    (small : finrank ℝ T.ker ≤ n) : Surjective T := by
+  have rank := T.finrank_range_add_finrank_ker
+  have upper : finrank ℝ T.range ≤ finrank ℝ Y := T.range.finrank_le
+  exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq (by omega))
+
 end Congruence
 
 open Bundle Manifold Matrix CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -123,6 +131,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -163,7 +173,8 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -221,7 +232,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -233,7 +244,8 @@ local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKern
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -291,21 +303,13 @@ theorem MaterialKernelPatch.compression_onto_on_rawSource
     (P.heldCoord p.2 hs).symm.finrank_eq.trans domain
   have htar : finrank ℝ (Nrm (μ s.1).1.1) = n-1 :=
     referenceHorizontalNormal_finrank (I := IM) f (by simp [CriticalEmbedding.E]) _ (imm _)
-  have hgraph : finrank ℝ graph.range ≤ n := by
-    have rg := graph.toLinearMap.finrank_range_add_finrank_ker
-    change finrank ℝ graph.range + finrank ℝ graph.ker = finrank ℝ (P.compression P.center).ker at rg
-    omega
+  have hgraph : finrank ℝ graph.range ≤ n :=
+    graph.toLinearMap.finrank_range_le.trans_eq centerKer
   have small : finrank ℝ F.ker ≤ n := by
     have image : graph.range.map (P.heldCoord p.2 hs).toLinearMap = F.ker := P.kernel_eq p hp
     rw [←image]
     exact (Submodule.finrank_map_le _ _).trans hgraph
-  have rank := F.toLinearMap.finrank_range_add_finrank_ker
-  change finrank ℝ F.range + finrank ℝ F.ker = finrank ℝ (Pressed ord (μ s.1)) at rank
-  have upper : finrank ℝ F.range ≤ finrank ℝ (Nrm (μ s.1).1.1) := F.range.finrank_le
-  have top : F.toLinearMap.range = ⊤ := Submodule.eq_top_of_finrank_eq (by
-    change finrank ℝ F.range = finrank ℝ (Nrm (μ s.1).1.1)
-    omega)
-  exact LinearMap.range_eq_top.mp top
+  exact onto_of_direction_dimensions (n := n) F.toLinearMap hdom htar small
 
 /-- In the transported coframe the moving pencil has exactly the
 matrices of the prescribed-metric stress pencil. Its cubic compression
@@ -400,7 +404,7 @@ theorem MaterialKernelPatch.original_direction_geometry (hn : 2≤n)
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- The inherited square-root charge fits the direction test once the
 dimension passes a single absolute integer. -/
@@ -472,7 +476,7 @@ theorem MaterialKernelPatch.good_cubic_point
     exact ⟨⟨R,fun _ _ => rfl⟩,hR,⟨L,hL⟩,fun i => schur _ (inU i),fun i => bad _ (inU i)⟩
   · exact funext fun i => congrArg (realRowCoordinates Cov) (dirs i)
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms real_bilinear_rank_reindex
 #print axioms MaterialKernelPatch.toOriginalForm_apply
