@@ -145,7 +145,7 @@ private theorem shift_pair_comparison {n : ℕ} {P Q S T : TopPair.{0}}
   have offset : k-(n+1-n/20) ≤ n/20+1 := by omega
   have restored : (n+1-n/20)+(k-(n+1-n/20)) = k := by omega
   apply transfer
-  simpa only [restored] using compare _ offset
+  exact Eq.mp (congrArg (fun t : ℕ => IsIso ((integral t).map j)) restored) (compare _ offset)
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
