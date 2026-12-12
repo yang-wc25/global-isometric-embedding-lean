@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation
+import CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover
 import CriticalEmbedding.Coefficients.RealizedRoomReadings
 import CriticalEmbedding.Coefficients.OriginalRectangleThom
 import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
@@ -9,6 +10,11 @@ The chart at each vertex reads the primitive on the actual lifted
 sheet over that vertex throughout the rectangle. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -31,6 +37,30 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+private def normalRoomRestriction {X : Type*} (W U : Set X) : Set ↥W :=
+  (Subtype.val : ↥W → X) ⁻¹' U
+
+private theorem normalReadInAmbient {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
+    (e : A ≃+ B) (x : A) (y : B) (read₀ : A → C) (number : C → ℤ) (t : C)
+    (maps : e x = y) (eval₀ : read₀ x = t) :
+    number t = number (read₀ (e.symm y)) := by
+  have back : x = e.symm y :=
+    (e.symm_apply_apply x).symm.trans (congrArg e.symm maps)
+  exact congrArg number (eval₀.symm.trans (congrArg read₀ back))
+
+-- The coordinate isomorphisms identify a vertex class by its signed reading.
+private theorem normalVertexByReading {A B C : Type*}
+    [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    (place₀ : A ≃+ B) (disk₀ : A ≃+ C) (number : C ≃+ ℤ)
+    (x : A) (u v : B) (j : ℤ)
+    (placed : u = place₀ x) (read₀ : disk₀ x = j • (number.symm 1))
+    (signed : j = number (disk₀ (place₀.symm v))) : u = v := by
+  apply place₀.symm.injective
+  apply disk₀.injective
+  apply number.injective
+  rw [placed,place₀.symm_apply_apply,read₀,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
+  exact signed
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -44,17 +74,22 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -63,18 +98,18 @@ local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
+local notation "Row" => frameOptionalRow «D» raw z sf ds b x
+local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
@@ -82,53 +117,67 @@ local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
 local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
-local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "A₀" => z.oldRows
-local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+local notation "A₀" => (SparseIntegerCharacters.oldRows z)
+local notation "compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c
+local notation:max "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
-local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
+private abbrev normalRoomAmbientGood : Set (Sphere × Pol) :=
+  {p | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (p.1.val i)).range) ∧
+    ∀ angle : Torus (n/20),Surjective (compression p.1.val p.2 angle)}
+
+local notation "ambientGood" => normalRoomAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "trueGood" => (normalRoomRestriction (X := Sphere × Pol) remaining ambientGood)
+local notation:max "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
-local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
-local notation "Tangent" a => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
-local notation "Patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R a u H
+local notation "Orientation" => markOrientation (E := Nrm x) (V := Old x) (SparseIntegerCharacters.oldRows z) K (Fin mDim) (Fin cDim)
+local notation:max "Tangent" a:max => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
+local notation:max "Patch" a:max u:max => EnergyOrientationPatch (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation:max "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
-variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos «D».name
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin («D».beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i point) ε))
   (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
-  (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε η)
+  (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
+    (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
+
+include hR hf hs frames in
+private def normalRoomFullMark (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) : C(Disc,Mk) :=
+  ⟨discriminantMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis,
+    mark_continuous (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
+      (energyMarkGraph_closed (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric η frames hR hf hs basis)⟩
 
 local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
   (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
-  x D raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
+  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
 open MarkedRectangleRestrictions NormalSlicePatches NestedCarrierResolution
 
@@ -139,40 +188,78 @@ local notation "chartAtMark" => (fun t : Disc => hemi (At t))
 local notation "origin" => (fun t : Disc => ((0,PolAt t) : ModelAt t))
 local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
   (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-local notation "μ" => EnergySliceProductCharts.fullMark (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "μ" => normalRoomFullMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric η frames canonical
 local notation "Lift" => Atlas.PullbackTotal full μ
 local notation "deckFull" => fullFlip full μ
-local notation "foot" => fullEnergyCarrierFoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+private abbrev normalRoomFoot : TopCat.of Lift ⟶ TopCat.of remaining :=
+  fullEnergyCarrierFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
-variable (H : (t : Disc) → EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R t.val.val.1 t.val.val.2)
+local notation "foot" => normalRoomFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
-local notation "guardAt" => fullEnergyRoomGuard (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+private theorem normalRoomFoot_deck (w : Lift) : foot (deckFull w) = foot w := rfl
+
+local notation "footDeck" => normalRoomFoot_deck (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+variable (H : (t : (
+    let fiberSpace := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x
+    let rowSpace := J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] fiberSpace
+    let sphereSpace := EnergySphereProduct (V := EnergyColumnSpace fiberSpace) R
+    let excluded := exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ rowSpace)
+    let visible := ({w : sphereSpace × rowSpace | (Subtype.val (Prod.fst w),Prod.snd w)∉excluded} : Set (sphereSpace × rowSpace))
+    let ambientSet := normalRoomAmbientGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+    ((normalRoomRestriction (X := sphereSpace × rowSpace) visible ambientSet)ᶜ : Set visible))) → EnergyOrientationPatch (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R (Prod.fst (Subtype.val (Subtype.val t)))
+    (Prod.snd (Subtype.val (Subtype.val t))))
+
+private abbrev normalRoomGuard (t : Disc) : Set (ModelAt t) :=
+  fullEnergyRoomGuard (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H t
+
+local notation "guardAt" => normalRoomGuard (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 local notation "coordAt" => (fun t : Disc => EnergyOrientationPatch.coord (H t))
-local notation "keptOpen" => IsClosed.isOpen_compl (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R metric
+local notation "keptOpen" => IsClosed.isOpen_compl (isClosed_energyExceptional (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R metric
   hn inj η frames hR hf hs)
 
-local notation "Idx" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
-local notation "carrier" => RealizedAtlas.carrierNodes remaining trueGood chartAtMark coordAt guardAt deckFull foot (fun _ => rfl)
+local notation "Idx" => FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+
+open NestedNormalFlags in
+private abbrev normalRoomCarrier : Idx →o Carrier deckFull (TopCat.of remaining) :=
+  RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+      (a := origin) (res := fun t : Disc => (H t).germ.residual)
+      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt deckFull foot footDeck
+
+local notation "carrier" => normalRoomCarrier (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 
 open IntegralOrientationCover IncidenceOrientation NormalDisk NormalHomologyDegrees
 open ResidualHomologyPatch NormalHomologyCostalk DiscriminantCostalkTransport SignedNormalChainComparison
 open SingularChainComparison LocalRelativeHomology OriginalNormalProductComparison SignedSubspaceChains
-open SingularSubdivision.Realization NestedNormalFlags NormalCostalkEvaluation SignedSingular
+open SingularSubdivision.Realization NestedNormalFlags NormalCostalkEvaluation SignedSingular NormalChains
 
-local notation "NChart" j => normalChart (At j) (PolAt j) (H j)
-local notation "place" i:max t:max => OpenPartialHomeomorph.symm (chartAtMark (i : Disc)) (Subtype.val (Subtype.val (t : Disc)))
-local notation "rc" j:max t:max ht:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR (At j)
+local notation:max "NChart" j:max => normalChart (At j) (PolAt j) (H j)
+local notation:max "place" i:max t:max => OpenPartialHomeomorph.symm (chartAtMark (i : Disc)) (Subtype.val (Subtype.val (t : Disc)))
+local notation:max "rc" j:max t:max ht:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j)
   (place j t) (Subtype.val (t : Disc)) (OpenPartialHomeomorph.right_inv (chartAtMark j) ht) keptOpen cDim
-local notation "inside" i:max => RealizedAtlas.room remaining trueGood chartAtMark coordAt guardAt i
-local notation "nearZ" i:max t:max h:max => mem_interior_iff_mem_nhds.mp
-    (RealizedAtlas.open_core remaining trueGood chartAtMark coordAt guardAt i h (Subtype.property (t : Disc)))
+local notation:max "inside" i:max => RealizedAtlas.room (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+      (a := origin) (res := fun t : Disc => (H t).germ.residual)
+      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt i
+local notation:max "nearZ" i:max t:max h:max => mem_interior_iff_mem_nhds.mp
+    (RealizedAtlas.open_core (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+      (a := origin) (res := fun t : Disc => (H t).germ.residual)
+      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt i h (Subtype.property (t : Disc)))
 local notation "orient" => (fun t : Disc => Orientation ((μ) t))
 
 /-- All entries are supplied together by the original regular-energy
@@ -190,14 +277,14 @@ structure FullRoomOrientation where
   domain : ∀ j t : Disc,t.val.val∈(chartAtMark j).target → place j t∈(H j).domain → t∈atlas.domain j
   read : ∀ j t : Disc,∀ (ht : t.val.val∈(chartAtMark j).target) (hp : place j t∈(H j).domain)
     (bad : place j t∉good (At j)) (v : costalk trueGood t.val cDim),
-    atlas.read j t v=(NChart j).reading (by omega) (place j t) ((H j).inside hp) bad ((rc j t ht).symm v)
+    atlas.read j t v=(NChart j).reading (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (place j t) ((H j).inside hp) bad ((rc j t ht).symm v)
 
-local notation "Orients" L => FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames L
 
 theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt t),Nonempty (Orients L) := by
   obtain ⟨L,T,ξ,E,_,project,minus,primitive,rows⟩ := retained_energy_generator_cover
-    (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε
+    (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε
     x s c b R hR hf hs metric hn inj η frames
   refine ⟨L,⟨{
     atlas := T
@@ -210,18 +297,18 @@ theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt 
     read := fun j t ht hp bad v => (rows j t ht hp).2.2 bad v
   }⟩⟩
 
-variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+variable (S : FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H)
 
 include S in
 def fullEnergyPrimitive (w : Lift) : costalk trueGood w.val.1.val cDim :=
   S.coefficient w.val.1 (w.property.symm ▸ ((full).primitive w.val.2).val)
 
-local notation "prim" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "prim" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
-local notation "X₀" i:max => TopCat.of (Prod.fst (Subtype.val (carrier i)))
-local notation "π₀" i:max => (fun w : X₀ i => Prod.fst (Subtype.val (Subtype.val w)))
-local notation "τ₀" i:max => deck deckFull (Prod.fst (Subtype.val (carrier i))) (Subtype.property (carrier i))
+local notation:max "X₀" i:max => TopCat.of (Prod.fst (Subtype.val (carrier i)))
+local notation:max "π₀" i:max => (fun w : X₀ i => Prod.fst (Subtype.val (Subtype.val w)))
+local notation "τ₀" i:max => SignedSubspaceChains.deck deckFull (Prod.fst (Subtype.val (carrier i))) (Subtype.property (carrier i))
 
 include S in
 def fullRoomSheet (i : Idx) : C(X₀ i,Sheet) := by
@@ -237,7 +324,7 @@ def fullRoomSheet (i : Idx) : C(X₀ i,Sheet) := by
     exact (S.project w.val).symm ▸ belongs
   exact ⟨fun w => (tr (onCover w)).2,continuous_snd.comp (tr.continuousOn.comp_continuous cf lands)⟩
 
-local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
 
 theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
@@ -246,37 +333,37 @@ theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
     (congrArg (fun v : Σ t : Disc,costalk trueGood t.val cDim => S.atlas.read i.index v.1 v.2)
       (S.primitive w.val))
 
-theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=flip (χ i w) := by
+theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) := by
   change (S.atlas.core.localTriv i.index (S.cover (deckFull w.val))).2=_
   rw [S.minus]
   exact S.atlas.chart_deck i.index (S.cover w.val)
 
-variable (i : FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+variable (i : FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H)
 local notation "j₀" => i.index
 local notation "E₀'" => chartAtMark j₀
 local notation "H₀'" => EnergyOrientationPatch.coord (H j₀)
 local notation "U₀" => good (At j₀)
 local notation "V₀" => inside i
-local notation "A₀'" => Subtype.val (neighborhood H₀' i.radii)
+local notation "A₀'" => Subtype.val (NormalHomologyCostalk.neighborhood H₀' i.radii)
 
 private theorem models_match (p : ModelAt j₀) (hp : p∈A₀') (h : E₀' p∈remaining) :
     E₀' p∈ambientGood ↔ p∈U₀ :=
   (i.good p hp h).trans ((H j₀).good _ hp.1).symm
 
-local notation "match₀" => models_match (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "match₀" => models_match (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
 
 local notation "actualIso" => RealizedRoomReadings.rectangleIso H₀' U₀ E₀' remaining trueGood i.radii
   i.source i.keep match₀
 
-local notation "num₀" => ResidualOrientationCover.Chart.numeric (NChart j₀) (show 0<cDim by omega)
+local notation "num₀" => ResidualOrientationCover.Chart.numeric (NChart j₀) (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
 
 def fullRoomNumeric : localGroup trueGood V₀ cDim ≃+ ℤ :=
   (NormalOrientationClass.underlyingGroup ((integral cDim).mapIso (actualIso).symm ≪≫
     fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim)).trans num₀
 
-local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
 
 theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueGood t.val cDim) :
@@ -290,103 +377,108 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
     intro ok
     have belongs : E₀' p ∈ ambientGood := (match₀ p hp keep).mpr ok
     exact t.property (show t.val.val ∈ ambientGood from eq ▸ belongs)
-  let hg := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq
+  let hg := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq
   let back := RealizedRoomReadings.inward H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
     i.keep match₀ t.val hit t.property
-  have act : back.push cDim v=(rc j₀ t ht).symm v := by
-    let e₁ := physicalChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq cDim
-    apply e₁.injective
-    change hg.choose.push cDim (back.push cDim v)=e₁ (e₁.symm ((retainedInclusion remaining ambientGood t.val).push cDim v))
-    rw [e₁.apply_symm_apply]
-    exact RealizedRoomReadings.to_ambient H₀' U₀ (H j₀).good E₀' remaining i.radii i.keep t.val hit
+  let e₁ := physicalChart (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq cDim
+  have act : e₁ (back.push cDim v) = (retainedInclusion remaining ambientGood t.val).push cDim v :=
+    RealizedRoomReadings.to_ambient H₀' U₀ (H j₀).good E₀' remaining i.radii i.keep t.val hit
       ambientGood hg.choose hg.choose_spec.1 match₀ t.property cDim v
+  let evalAt := DiscriminantCostalkTransport.trivialization H₀' U₀ (H j₀).good
+    (RealizedRoomReadings.zeroPoint H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
+      i.keep match₀ t.val hit t.property) cDim
+  have ev := RealizedRoomReadings.inward_evaluation H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
+    i.source i.keep match₀ t.val hit t.property cDim v
   rw [S.read j₀ t ht (i.guard_inside hp).1 bad v]
   change num₀ (((integral cDim).map (actualIso).inv ≫
       (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom)
-        (v.val ⟨V₀,nearZ i t hit⟩))=num₀ _
+        (v.val ⟨V₀,nearZ i t hit⟩))=num₀ (evalAt ((rc j₀ t ht).symm v))
   rw [fullIso_hom,← (integral cDim).map_comp]
-  apply congrArg num₀
-  rw [←act]
-  exact (RealizedRoomReadings.inward_evaluation H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
-    i.source i.keep match₀ t.val hit t.property cDim v).symm
+  exact normalReadInAmbient e₁ (back.push cDim v)
+    ((retainedInclusion remaining ambientGood t.val).push cDim v)
+    (fun u => evalAt u) (fun y => num₀ y) _ act ev
 
-def fullRoomTangent : X₀ i ⟶ TopCat.of (Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) := by
+def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) := by
   let u : X₀ i → ModelAt j₀ := fun w => place j₀ (π₀ i w)
   have onBase : Continuous (fun w : X₀ i => (π₀ i w).val) :=
     (foot).hom.continuous.comp continuous_subtype_val
-  have c : Continuous (fun w : X₀ i => (π₀ i w).val.val) := continuous_subtype_val.comp onBase
-  have cu : Continuous u := (E₀').symm.continuousOn.comp_continuous c (fun w => w.property.1)
+  have continuousPoint : Continuous (fun w : X₀ i => (π₀ i w).val.val) := continuous_subtype_val.comp onBase
+  have cu : Continuous u := (E₀').symm.continuousOn.comp_continuous continuousPoint (fun w => w.property.1)
   have cp : Continuous fun w : X₀ i => (H₀').chart (u w) :=
     (H₀').chart.continuousOn.comp_continuous cu (fun w => w.property.2.1)
   exact TopCat.ofHom ⟨fun w => ⟨((H₀').chart (u w)).1,w.property.2.2.1⟩,cp.fst.subtype_mk _⟩
 
-local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
-local notation "negχ" => fullRoomSheet_deck (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+private theorem normalRoomTangent_deck (w : X₀ i) : base₀ (τ₀ i w) = base₀ w := rfl
+
+local notation "tangentDeck" => normalRoomTangent_deck (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i
+
+local notation "negχ" => fullRoomSheet_deck (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S i
 
 include S in
 def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFull trueGood (carrier i)) :=
-  move (actualIso).hom (original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl) negχ
-    cDim (by omega) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box)
+  move (actualIso).hom (OriginalNormalProductComparison.original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) tangentDeck negχ
+    cDim (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box)
 
-local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
 
 theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     let w := CostalkFlagProducts.vertexPoint σ
     classOf _ cDim (atVertex (entry i) σ)=(prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩ := by
   intro w
-  let A := original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl) negχ
-    cDim (by omega) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box
-  apply (roomNum).injective
-  rw [fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
-    (π₀ i w) w.property (prim w.val)]
-  change num₀ (((integral cDim).map (actualIso).inv ≫ (fullIso H₀' U₀ (H j₀).good i.radii.s
-    i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom) (classOf _ _ (atVertex (move (actualIso).hom A) σ)))=_
-  rw [move_vertex]
-  have cancel : (integral cDim).map (actualIso).inv ((integral cDim).map (actualIso).hom (classOf _ _ (atVertex A σ)))=
-      classOf _ _ (atVertex A σ) := by
-    change ((integral cDim).mapIso actualIso).inv (((integral cDim).mapIso actualIso).hom _)=_
-    exact ((NormalOrientationClass.underlyingGroup ((integral cDim).mapIso actualIso)).symm_apply_apply _)
-  change num₀ ((fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom
-    ((integral cDim).map (actualIso).inv ((integral cDim).map (actualIso).hom _)))=_
-  rw [cancel,fullIso_hom]
-  change num₀ ((integral cDim).map (read H₀' U₀ (H j₀).good i.radii.s i.radii.r)
-    (classOf _ _ (atVertex A σ)))=_
-  rw [OriginalNormalProductComparison.read_vertex H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl)
-    negχ cDim (by omega) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box σ,
-    map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
-  exact fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w
+  let A := OriginalNormalProductComparison.original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) tangentDeck negχ
+    cDim (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box
+  have readA : (integral cDim).map (ResidualHomologyPatch.read H₀' U₀ (H j₀).good i.radii.s i.radii.r)
+      (classOf _ cDim (atVertex A σ)) = ((χ i) w).val • ((num₀).symm 1) :=
+    OriginalNormalProductComparison.read_vertex H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) tangentDeck
+      negχ cDim (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (H j₀).dim
+      ((num₀).symm 1) i.radii.hr i.radii.box σ
+  refine normalVertexByReading
+    (NormalOrientationClass.underlyingGroup ((integral cDim).mapIso actualIso))
+    (NormalOrientationClass.underlyingGroup
+      (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim))
+    (num₀) (classOf _ cDim (atVertex A σ)) _ _ ((χ i) w).val
+    (OriginalNormalProductComparison.move_vertex (actualIso).hom A σ) ?_ ?_
+  · change (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom
+      (classOf _ cDim (atVertex A σ)) = _
+    rw [fullIso_hom]
+    exact readA
+  · exact (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).trans
+      (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
+        (π₀ i w) w.property (prim w.val)).symm
 
 theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
-    IsZero (Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  IsZero.of_iso (original_off (H j₀).germ.read.ker cDim (by omega) (H j₀).dim k neq)
+    IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
+  IsZero.of_iso (original_off (H j₀).germ.read.ker cDim (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (H j₀).dim k neq)
     ((integral k).mapIso (actualIso).symm ≪≫ fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs
       i.radii.hr i.radii.box k)
 
 theorem fullRoom_off (k : ℕ) (high : cDim<k) :
-    IsZero (Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  fullRoom_off_degree (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i k high.ne'
+    IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
+  fullRoom_off_degree (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i k high.ne'
 
-local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H
 local notation "nr" => (fun i (w : Prod.fst (Subtype.val (carrier i))) => nearZ i (π₀ i w) (Subtype.property w))
 
 theorem fullRoom_calibrated :
     CostalkFlagProducts.Calibrated deckFull trueGood foot cDim prim carrier nr entry :=
-  fun i => fullEnergyRoom_vertex_read (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
+  fun i => fullEnergyRoom_vertex_read (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
 
 def fullRoom_edges (j : Idx) (ij : i≤j) : Comparison
     (upperEdge deckFull trueGood carrier entry ij) (lowerEdge deckFull trueGood carrier entry ij) :=
   CostalkFlagProducts.edge deckFull trueGood foot cDim prim carrier nr entry
-    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S)
+    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S)
     (fullFlip_squared full μ) (fullFlip_free full μ) off i j ij
 
 include S in
 def fullEnergyNormalFiltration : (r : ℕ) → Stage deckFull trueGood carrier r (cDim+r) (parity r) :=
   filtration deckFull trueGood carrier (fullFlip_squared full μ) (fullFlip_free full μ) entry
-    (fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S) off
+    (fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S) off
 
 /-- The actual sheet has a locally constant value in every containing
 relative neighborhood, including neighborhoods specified independently
@@ -397,11 +489,14 @@ theorem fullEnergyPrimitive_stable :
     (fun i : Idx => inside i) (fun i : Idx => (carrier i).val.1) nr
   · intro w V hV
     let t : Disc := w.val.1
-    obtain ⟨i,_,atW,small⟩ := RealizedAtlas.box_in_neighborhood remaining trueGood chartAtMark coordAt guardAt
+    obtain ⟨i,_,atW,small⟩ := RealizedAtlas.box_in_neighborhood (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+      (a := origin) (res := fun t : Disc => (H t).germ.residual)
+      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
       (fun t : Disc => t.val) (fun _ => ⟨mem_univ _,mem_univ _⟩)
       (fun t => Prod.ext (energyChart_center R hR (At t)) rfl) keptOpen
-      (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
-      (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR H) t V hV
+      (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
+      (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H) t V hV
     have roomNear : inside i ∈ 𝓝 (foot w) := mem_interior_iff_mem_nhds.mp atW
     have sheetNear : foot ⁻¹' inside i ∈ 𝓝 w := (foot).hom.continuous.continuousAt.tendsto roomNear
     exact ⟨i,mem_interior_iff_mem_nhds.mpr sheetNear,small⟩
@@ -410,15 +505,44 @@ theorem fullEnergyPrimitive_stable :
     have ev := (χ i).continuous.continuousAt.preimage_mem_nhds singleton
     filter_upwards [ev] with y hy
     have eq : χ i y=χ i w := hy
-    let e₀ := fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i
+    let e₀ := fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i
     have sheetValue (z' : X₀ i) : e₀ ((prim z'.val).val ⟨inside i,nearZ i (π₀ i z') z'.property⟩) =
         ((χ i) z').val :=
       (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code)
-        D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
         (π₀ i z') z'.property (prim z'.val)).trans
       (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code)
-        D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i z').symm
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i z').symm
     exact e₀.injective ((sheetValue y).trans ((congrArg Subtype.val eq).trans (sheetValue w).symm))
+
+#print axioms normalRoomRestriction
+#print axioms normalReadInAmbient
+#print axioms normalVertexByReading
+#print axioms normalRoomAmbientGood
+#print axioms normalRoomFullMark
+#print axioms normalRoomFoot
+#print axioms normalRoomFoot_deck
+#print axioms normalRoomGuard
+#print axioms normalRoomCarrier
+#print axioms models_match
+#print axioms normalRoomTangent_deck
+#print axioms FullRoomOrientation
+#print axioms exists_fullRoomOrientation
+#print axioms fullEnergyPrimitive
+#print axioms fullRoomSheet
+#print axioms fullRoomSheet_at
+#print axioms fullRoomSheet_deck
+#print axioms fullRoomNumeric
+#print axioms fullRoomNumeric_value
+#print axioms fullRoomTangent
+#print axioms fullRoomOperator
+#print axioms fullEnergyRoom_vertex_read
+#print axioms fullRoom_off_degree
+#print axioms fullRoom_off
+#print axioms fullRoom_calibrated
+#print axioms fullRoom_edges
+#print axioms fullEnergyNormalFiltration
+#print axioms fullEnergyPrimitive_stable
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
