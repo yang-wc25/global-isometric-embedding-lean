@@ -5,6 +5,193 @@ import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily
 
+import CriticalEmbedding.Convergence.PhysicalSpatialParameterElection
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing
+
+local notation "Pos" => {s : ℝ // 0 < s}
+
+section DirectCountedAtoms
+open scoped Classical
+variable {n : ℕ}
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance directCountedChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance directCountedChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+private local instance directCountedFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
+private theorem direct_counted_root_sum {I : Type*} (active : Finset I) (tags : ℕ)
+    (h δ ν : ℝ) (hh : 0 < h) (small : h ≤ 1) (hδ : 0 ≤ δ) (hν : 0 ≤ ν)
+    (halo radius : ℝ≥0) (t : I → ℝ) (v : ℝ) (vn : 0 ≤ v)
+    (intensity : ∀ a, t a ≤ (radius:ℝ)^2)
+    (count : (active.card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*h^(-(δ+ν))+5)^n) :
+    (∑ a ∈ active, Real.sqrt (h^((n:ℝ)*δ))*Real.sqrt (t a)*v) ≤
+      spatialPrimaryTotalPrice n tags 1 halo radius*v*h^(-spatialPrimaryLoss n δ ν) := by
+  have bound (a : I) : Real.sqrt (t a) ≤ (radius:ℝ) :=
+    (Real.sqrt_le_sqrt (intensity a)).trans_eq (Real.sqrt_sq radius.property)
+  have big : 1 ≤ h^(-(δ+ν)) := by
+    simpa using Real.rpow_le_rpow_of_exponent_ge hh small (show -(δ+ν) ≤ 0 by linarith)
+  have factor : 2*(halo:ℝ)*h^(-(δ+ν))+5 ≤ (2*(halo:ℝ)+5)*h^(-(δ+ν)) := by nlinarith only [big]
+  have hp : (h^(-(δ+ν)))^n = h^(-((n:ℝ)*(δ+ν))) := by
+    rw [← Real.rpow_mul_natCast hh.le]
+    congr 1
+    ring
+  have count' : (active.card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)+5)^n*h^(-((n:ℝ)*(δ+ν))) := by
+    have bounded := pow_le_pow_left₀ (show 0 ≤ 2*(halo:ℝ)*h^(-(δ+ν))+5 by positivity) factor n
+    exact count.trans ((mul_le_mul_of_nonneg_left bounded (Nat.cast_nonneg _)).trans_eq (by rw [mul_pow,hp]; ring))
+  have root : Real.sqrt (h^((n:ℝ)*δ)) = h^((n:ℝ)*δ/2) := by
+    simpa only [mul_one, Real.sqrt_one] using
+      (spatialPrimary_root_factor (δ:=δ) (t:=1) («ω»:=1) hh n)
+  calc
+    _ ≤ ∑ _a ∈ active, Real.sqrt (h^((n:ℝ)*δ))*(radius:ℝ)*v := by
+      exact Finset.sum_le_sum fun a _ ↦ mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (bound a) (Real.sqrt_nonneg _)) vn
+    _ = (active.card:ℝ)*(h^((n:ℝ)*δ/2)*(radius:ℝ)*v) := by
+      rw [Finset.sum_const,nsmul_eq_mul,root]
+    _ ≤ ((tags:ℝ)*(2*(halo:ℝ)+5)^n*h^(-((n:ℝ)*(δ+ν))))*(h^((n:ℝ)*δ/2)*(radius:ℝ)*v) :=
+      mul_le_mul_of_nonneg_right count' (mul_nonneg (mul_nonneg (Real.rpow_nonneg hh.le _) radius.2) vn)
+    _ = _ := by
+      rw [← spatialPrimary_mass_exponents hh n]
+      simp only [spatialPrimaryTotalPrice,Nat.cast_one,Real.sqrt_one,mul_one]
+      ring
+
+variable {«ι» M : Type*} [Fintype «ι»] {N : ℕ}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+variable (L : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (B : Fin N → FixedGaussianMaterial L)
+  (t : Fin N → ℝ) (law : Measure (Fin N)) [IsFiniteMeasure law]
+  (G : GlobalSamplingPrimary (Fin N) n M)
+local notation "waveAt" => (fun a : Fin N ↦ ((B a).width:ℝ)^2)
+local notation "activeAt" => (fun b z ↦ activeIntegerPacketModes L.chart
+  (fun a : Fin N ↦ (B a).source) (fun a ↦ (B a).body) b z)
+local notation "readings" => (fixedLabelCells N).positions law id G
+
+/-- Charge the counted atoms using the actual gain of each reconstructed
+source. Both position fields retain their labels and wavelengths. -/
+def spatialPrimaryCosts_of_counted_atoms_direct (m depth S : ℕ)
+    (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
+    (tags : ℕ) (halo radius freq shape E : ℝ≥0)
+    (intensity : ∀ a : Fin N, t a ≤ (radius:ℝ)^2)
+    (count : ∀ b z, z ∈ L.obs b →
+      ((activeAt b z).card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*L.amplitude^(-(δ+ν))+5)^n)
+    (raw : ∀ a : Fin N, SampledGaussianMaterial (B a).chart (B a).body
+      ((B a).onManifold (B a).nativeReal) ((B a).onManifold (B a).nativeImag)
+      ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (waveAt a) (quarticFeedbackOrder m depth))
+    (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
+    (small : ∀ a : Fin N, ((B a).width:ℝ) ≤ 1) (band : ∀ a, L.δ ≤ waveAt a)
+    (buffer : Pos)
+    (sourceGain : ∀ a : Fin N, (waveAt a)*(((B a).width:ℝ)/buffer)^S ≤ L.amplitude^(2:ℝ))
+    (row : Fin N → X → X → X → ℝ)
+    (reconstructed : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+      L.reference L.σ u v =ᶠ[𝓝 x] ((waveAt a)*(((B a).width:ℝ)/buffer)^S) • row a u v)
+    (regular : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (jet : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+      L.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (realEq : ∀ a, (readings).realPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeReal))
+    (imagEq : ∀ a, (readings).imagPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeImag)) :
+    let A := spatialPrimaryTotalPrice n tags 1 halo radius
+    let g := quarticFeedbackOrder m depth
+    let P := packetTransitionPrice (L.transition g) g*spatialPrimaryNativePrice g freq shape
+    let Q := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E
+    SampledPrimaryCosts (fixedLabelCells N) law id G waveAt L m depth (A*P) (A*Q) := by
+  intro A g P Q
+  let coef (a : Fin N) := Real.sqrt (L.amplitude^((n:ℝ)*δ))*Real.sqrt (t a)
+  let h := L.amplitude
+  let charge (b : «ι») (z : X) (C₀ : ℝ) (a : Fin N) := coef a * (if a ∈ activeAt b z then C₀ else 0)
+  have c0 (a : Fin N) : 0 ≤ coef a := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have hpos := L.positive
+  have TR := L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside g
+  have tr0 : 0 ≤ packetTransitionPrice (L.transition g) g := by
+    have hT : 0 ≤ L.transition g := zero_le_one.trans TR.1
+    unfold packetTransitionPrice
+    positivity
+  have ep0 := (gaussianProjectionFactor_spec L.atlas L.window L.closed L.inside m).2.1
+  have Q0 : 0 ≤ Q := mul_nonneg ep0 E.2
+  have P0 : 0 ≤ P := mul_nonneg tr0 (by unfold spatialPrimaryNativePrice; positivity)
+  have A0 : 0 ≤ A := by dsimp [A,spatialPrimaryTotalPrice]; positivity
+  have decomp (a : Fin N) :
+      (readings).realPosition a = coef a • (B a).onManifold (B a).nativeReal ∧
+      (readings).imagPosition a = coef a • (B a).onManifold (B a).nativeImag :=
+    ⟨(realEq a).trans (mul_smul _ _ _).symm,(imagEq a).trans (mul_smul _ _ _).symm⟩
+  have paid (b : «ι») (z : X) (hz : z ∈ L.obs b) (v : ℝ) (vn : 0 ≤ v) :
+      ∑ a, charge b z v a ≤ A*v*h^(-spatialPrimaryLoss n δ ν) := by
+    have grid := direct_counted_root_sum (n := n) (activeAt b z) tags h δ ν hpos L.small hδ hν
+      halo radius t v vn intensity (count b z hz)
+    have equal : (∑ a, charge b z v a) = ∑ a ∈ activeAt b z, coef a*v := by
+      simp only [charge,mul_ite,mul_zero,activeIntegerPacketModes,Finset.sum_filter,Finset.mem_filter,Finset.mem_univ,true_and]
+    exact equal.trans_le grid
+  have realFee0 : 0 ≤ Q*h^(2:ℝ) := mul_nonneg Q0 (Real.rpow_nonneg hpos.le _)
+  have totals (b : «ι») (z : X) (hz : z ∈ L.obs b) := spatialPrimary_two_charges hpos L.small A0 P0 Q0 reserve
+    (paid b z hz P P0) (paid b z hz (Q*h^(2:ℝ)) realFee0)
+  refine { value := fun b z a ↦ charge b z P a
+           error := fun b z _ a ↦ charge b z (Q*h^(2:ℝ)) a
+           wave_ne := fun a ↦ pow_ne_zero 2 (B a).width.property.ne'
+           native := ?_, homogeneous := ?_, movement := ?_, comparison := ?_ }
+  · intro b z hz a
+    have square : ((raw a).spatial:ℝ)^2 = ((B a).width:ℝ)^2 := (raw a).width.symm
+    have sr : ((raw a).spatial:ℝ) ≤ 1 := by
+      have eq := (sq_eq_sq₀ (raw a).spatial.property.le (B a).width.property.le).1 square
+      exact eq.le.trans (small a)
+    have obs := spatialPrimary_observed_native L (B a) (raw a) sr (band a) b z hz
+    have cap : spatialPrimaryNativePrice g ‖(raw a).frequency‖ (raw a).profile ≤ spatialPrimaryNativePrice g freq shape := by
+      have f := pow_le_pow_left₀ (show 0 ≤ max 1 ‖(raw a).frequency‖ by positivity)
+        (max_le_max_left 1 (frequency a)) (g+1)
+      apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
+      exact mul_le_mul (mul_le_mul_of_nonneg_left f (by positivity)) (by exact_mod_cast profile a)
+        (raw a).profile.2 (by positivity)
+    have cost :
+        (if (L.chart b).symm z ∈ (B a).chart.symm '' (B a).body then
+          packetTransitionPrice (L.transition g) g*spatialPrimaryNativePrice g ‖(raw a).frequency‖ (raw a).profile else 0) ≤
+        (if a ∈ activeAt b z then P else 0) := by
+      simp only [activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and]
+      split_ifs <;> first | exact mul_le_mul_of_nonneg_left cap tr0 | exact le_rfl
+    have he := nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) (L.center b) L.scale
+    have ht := nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) (L.center b) L.scale hz
+    have widen {f : M → Y} {v w : ℝ} (h : NativePacketBound (L.chart b) z g L.δ f v) (hw : v ≤ w) :
+        NativePacketBound (L.chart b) z g L.δ f w := ⟨h.1.trans hw,fun q hq ↦ (h.2 q hq).trans hw⟩
+    rw [(decomp a).1,(decomp a).2]
+    exact ⟨nativePacketBound_nonnegative_smul (B a).real_spec.1 he ht (c0 a) (widen obs.1 cost),
+      nativePacketBound_nonnegative_smul (B a).imag_spec.1 he ht (c0 a) (widen obs.2 cost)⟩
+  · intro b z hz a k hk u v
+    obtain ⟨p⟩ := spatialPrimary_projection_row (B a) m S buffer E (row a) (reconstructed a)
+      (regular a) (jet a) (sourceGain a) b z hz k hk u v
+    let f := fun y ↦ quarticPacketComponent (L.chart b) u v
+      (linearStrain (I:=IM) L.σ L.reference ((B a).onManifold (B a).nativeReal)) y
+    have actual : (fun y ↦ quarticPacketComponent (L.chart b) u v (linearStrain (I:=IM) L.σ L.reference
+        ((readings).realPosition a)) y) = coef a • f := by
+      rw [(decomp a).1]
+      exact funext fun y ↦ primary_strain_smul L.reference _ (B a).real_spec.1 L.σ (coef a) _ _ _ y
+    rw [actual]
+    have weight := primary_jet_nonnegative_smul (c0 a) p
+    simp only [charge,activeIntegerPacketModes,Finset.mem_filter,Finset.mem_univ,true_and,Q,h,mul_assoc] at weight ⊢
+    exact weight
+  · intro b z hz
+    simp only [pow_one,zero_add,mul_zero,zero_div,Real.rpow_zero,mul_one]
+    exact (totals b z hz).1
+  · intro b z hz k hk
+    simp only [pow_one]
+    exact (totals b z hz).2
+
+#print axioms spatialPrimaryCosts_of_counted_atoms_direct
+
+end DirectCountedAtoms
+end CriticalEmbedding.Convergence
+end
+
 noncomputable section
 
 open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -1264,6 +1451,84 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_rows_of_local_projection_jets
 /-- Local counts, source projections and the two actual position fields pay
 for the primary on the original site enumeration. The selected weight
 retains its labels, so a cover and its return stages can use that weight. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_of_observed_gain
+    {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
+    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
+    (prim : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
+    (site : MixedPhysicalSite Key ι n M) (m d S : ℕ) :
+    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
+    let num := Fintype.card layout
+    let enum : Fin num ≃ layout := (Fintype.equivFin layout).symm
+    let chosen := fun a : layout ↦ (atoms a.1.1 a.1.2).positions (prim a.1.1 a.1.2)
+    let flat : GlobalSamplingPrimary (Fin num) n M :=
+      ⟨fun j ↦ (chosen (enum j)).realPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagPosition (enum j).2.2,
+       fun j ↦ (chosen (enum j)).realSmooth (enum j).2.2,
+       fun j ↦ (chosen (enum j)).imagSmooth (enum j).2.2⟩
+    let wave := fun j : Fin num ↦ waves ⟨(enum j).1,(enum j).2.2⟩
+    let cells := fixedLabelCells num
+    let law := primaryAtomicLaw (fun _ : Fin num ↦ (1:ℝ))
+    let U : MixedPhysicalWeight Key n M :=
+      ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ (B : Fin num → FixedGaussianMaterial site) (t : Fin num → ℝ)
+    (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
+    (tags : ℕ) (halo radius freq shape E : ℝ≥0)
+    (intensity : ∀ a : Fin num, t a ≤ (radius:ℝ)^2)
+    (count : ∀ b z, z ∈ site.obs b →
+      ((activeIntegerPacketModes site.chart (fun a : Fin num ↦ (B a).source) (fun a ↦ (B a).body) b z).card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*site.amplitude^(-(δ+ν))+5)^n)
+    (raw : ∀ a : Fin num, SampledGaussianMaterial (B a).chart (B a).body
+      ((B a).onManifold (B a).nativeReal) ((B a).onManifold (B a).nativeImag)
+      ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (((B a).width:ℝ)^2) (quarticFeedbackOrder m d))
+    (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
+    (small : ∀ a : Fin num, ((B a).width:ℝ) ≤ 1) (band : ∀ a, site.δ ≤ ((B a).width:ℝ)^2)
+    (buffer : {v : ℝ // 0 < v}) (sourceGain : ∀ a : Fin num,
+      ((B a).width:ℝ)^2*(((B a).width:ℝ)/buffer)^S ≤ site.amplitude^(2:ℝ))
+    (row : Fin num → X → X → X → ℝ)
+    (reconstructed : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+      site.reference site.σ u v =ᶠ[𝓝 x] ((((B a).width:ℝ)^2)*(((B a).width:ℝ)/buffer)^S) • row a u v)
+    (regular : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (jet : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+      site.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (hw : ∀ a, wave a = ((B a).width:ℝ)^2)
+    (re : ∀ a, flat.realPosition a = Real.sqrt (site.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeReal))
+    (im : ∀ a, flat.imagPosition a = Real.sqrt (site.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeImag)),
+    let A := spatialPrimaryTotalPrice n tags 1 halo radius
+    let g := quarticFeedbackOrder m d
+    let K := A*(packetTransitionPrice (site.transition g) g*spatialPrimaryNativePrice g freq shape)
+    let fee := A*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*E)
+    ∃ P : PrimaryFeedbackComponents site m K.toNNReal fee.toNNReal, P.selected = U := by
+  intro layout num enum chosen flat wave cells law U B t δ ν hδ hν reserve tags halo radius freq shape E
+    intensity count raw profile frequency small band buffer sourceGain row reconstructed regular jet hw re im A g K fee
+  have unitMass : cells.weight law = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin num ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have identity (P : GlobalSamplingPrimary (Fin num) n M) : cells.positions law id P = P := by
+    cases P with
+    | mk r₀ i₀ sr si =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  let paid : SampledPrimaryCosts cells law id flat wave site m d K fee := by
+    rw [show wave = (fun a ↦ ((B a).width:ℝ)^2) from funext hw]
+    exact spatialPrimaryCosts_of_counted_atoms_direct site B t law flat m d S δ ν hδ hν reserve
+      tags halo radius freq shape E intensity count raw profile frequency small band buffer sourceGain row
+      reconstructed regular jet (fun a ↦ (congrArg (fun P : GlobalSamplingPrimary (Fin num) n M ↦ P.realPosition a) (identity flat)).trans (re a))
+      (fun a ↦ (congrArg (fun P : GlobalSamplingPrimary (Fin num) n M ↦ P.imagPosition a) (identity flat)).trans (im a))
+  let sampled := paid.components cells law id flat wave
+  let P : PrimaryFeedbackComponents site m K.toNNReal fee.toNNReal :=
+    { sampled with
+      movement := fun a z hz ↦ (sampled.movement a z hz).trans (mul_le_mul_of_nonneg_right
+        (Real.le_coe_toNNReal _) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
+          (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)))
+      comparison := fun a z hz k hk ↦ (sampled.comparison a z hz k hk).trans
+        (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (Real.rpow_nonneg site.positive.le _)) }
+  exact ⟨P,(Endpoint.charged_site_primary_selected atoms prim waves site m d K fee paid).1.symm⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_site_primary_of_observed_gain
+
+/-- The standard-state buffer is one sufficient way to pay the observed gain. -/
 theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_of_counted_atoms
     {ι I₁ : Type*} [Fintype ι] [Fintype I₁] {angle : I₁ → Type*}
     [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
@@ -1316,28 +1581,18 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_of_counted_atoms
     ∃ P : PrimaryFeedbackComponents site m K.toNNReal fee.toNNReal, P.selected = U := by
   intro layout num enum chosen flat wave cells law U B t depthPaid δ ν hδ hν reserve tags halo radius freq shape E
     intensity count raw profile frequency small band buffer bufferRatio row reconstructed regular jet hw re im A g K fee
-  have unitMass : cells.weight law = (fun _ ↦ 1) :=
-    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin num ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
-  have identity (P : GlobalSamplingPrimary (Fin num) n M) : cells.positions law id P = P := by
-    cases P with
-    | mk r₀ i₀ sr si =>
-      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
-        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
-  let paid : SampledPrimaryCosts cells law id flat wave site m d K fee := by
-    rw [show wave = (fun a ↦ ((B a).width:ℝ)^2) from funext hw]
-    exact spatialPrimaryCosts_of_counted_atoms site B t law flat m d r S depthPaid δ ν hδ hν reserve
-      tags halo radius freq shape E intensity count raw profile frequency small band buffer bufferRatio row
-      reconstructed regular jet (fun a ↦ (congrArg (fun P : GlobalSamplingPrimary (Fin num) n M ↦ P.realPosition a) (identity flat)).trans (re a))
-      (fun a ↦ (congrArg (fun P : GlobalSamplingPrimary (Fin num) n M ↦ P.imagPosition a) (identity flat)).trans (im a))
-  let sampled := paid.components cells law id flat wave
-  let P : PrimaryFeedbackComponents site m K.toNNReal fee.toNNReal :=
-    { sampled with
-      movement := fun a z hz ↦ (sampled.movement a z hz).trans (mul_le_mul_of_nonneg_right
-        (Real.le_coe_toNNReal _) (mul_nonneg (Real.rpow_nonneg site.positive.le _)
-          (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)))
-      comparison := fun a z hz k hk ↦ (sampled.comparison a z hz k hk).trans
-        (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (Real.rpow_nonneg site.positive.le _)) }
-  exact ⟨P,(Endpoint.charged_site_primary_selected atoms prim waves site m d K fee paid).1.symm⟩
+  have sourceGain (a : Fin num) :
+      ((B a).width:ℝ)^2*(((B a).width:ℝ)/buffer)^S ≤ site.amplitude^(2:ℝ) := by
+    have bought : 2 ≤ physicalFeedbackMargin r*(S:ℝ) := by
+      have low := (nativeGridFeedbackDepth_spec n r).1
+      have high := mul_le_mul_of_nonneg_left (show ((nativeGridFeedbackDepth n r+1:ℕ):ℝ) ≤ S by exact_mod_cast depthPaid)
+        (physicalFeedbackMargin_pos r).le
+      linarith only [low,high]
+    exact (spatialPrimary_depth_ratio site.positive site.small (sq_nonneg _) (pow_le_one₀ (B a).width.property.le (small a))
+      (B a).width.property.le buffer.property (bufferRatio a) S bought).2
+  exact Endpoint.charged_site_primary_of_observed_gain atoms prim waves site m d S
+    B t δ ν hδ hν reserve tags halo radius freq shape E intensity count raw profile frequency
+    small band buffer sourceGain row reconstructed regular jet hw re im
 
 #print axioms CriticalEmbedding.Endpoint.charged_site_primary_of_counted_atoms
 
@@ -3737,6 +3992,312 @@ private theorem chargedHistory_compact_price {graph : KernelAtlasChart N.row (N.
   have paid := history z hz dom
   exact ⟨paid.1,paid.2.1,paid.2.2.1⟩
 
+section ChargedPositiveEstimate
+
+open CriticalEmbedding.NewBatch09 GaussianPrimary IsManifold Filter
+open scoped InnerProductSpace Classical BigOperators ENNReal
+
+/-- A bounded right section and the fixed stress decoder give the lower
+bound for the true synthesis map. The estimate also covers zero codimension. -/
+private theorem charged_synthesis_lower {A V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (D : A →L[ℝ] StrongDual ℝ S) (R : S →L[ℝ] V) (I : V →L[ℝ] S)
+    (right : Function.RightInverse I R) {K : ℝ} (bound : ‖I‖ ≤ K)
+    (b : V) (a : A) (read : D a = (InnerProductSpace.toDual ℝ V b).comp R) :
+    (1 + ‖D‖*K)⁻¹ * ‖b‖ ≤ ‖a‖ := by
+  have hK := (norm_nonneg I).trans bound
+  have pos : 0 < 1+‖D‖*K := by positivity
+  have eq : (D a).comp I = InnerProductSpace.toDual ℝ V b := by
+    rw [read]
+    apply ContinuousLinearMap.ext
+    intro v
+    change InnerProductSpace.toDual ℝ V b (R (I v)) = _
+    rw [right v]
+  rw [← div_eq_inv_mul,div_le_iff₀ pos]
+  calc
+    ‖b‖ = ‖(D a).comp I‖ := by
+      rw [eq]
+      exact ((InnerProductSpace.toDual ℝ V).norm_map b).symm
+    _ ≤ ‖D a‖ * ‖I‖ := (D a).opNorm_comp_le I
+    _ ≤ (‖D‖ * ‖a‖) * K := mul_le_mul (D.le_opNorm _) bound (norm_nonneg _)
+      (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    _ ≤ _ := by nlinarith only [norm_nonneg a]
+
+/-- The observation tube gets a quantitative shape source directly from
+the normal chart. Its stress metric need not be constant on the tube. -/
+private theorem charged_shape_source (N : NormalMeanChart S q F e σ)
+    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X → M)) N.domain)
+    (K : Set X) (ck : IsCompact K) (ki : K ⊆ N.domain) :
+    ∃ (O : Set X) (α : ℝ), IsOpen O ∧ K ⊆ O ∧ O ⊆ N.domain ∧
+      PhysicalShapeRowSource σ α (F ∘ (e.symm : X → M)) N.frame
+        (fun _ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E q)) O := by
+  obtain ⟨buf⟩ := exists_nativeMaterialBuffer K N.domain ck N.openDomain ki
+  let I := fun x => metricRowRightInverse (N.metric x) (N.row x)
+  have sm : ContDiffOn ℝ ∞ I N.domain :=
+    (contMDiffOn_metricRowRightInverse N.metric N.row N.metricSmooth.contMDiffOn
+      N.rowSmooth.contMDiffOn N.positive N.onto).contDiffOn
+  have cc : IsCompact (tsupport buf.cutoff) := buf.compact
+  obtain ⟨B,price⟩ := cc.exists_bound_of_continuousOn (sm.continuousOn.mono buf.supported)
+  let A := normalMeanStressReader N.stress
+  let D := A.toLinearMap.leftInverse.toContinuousLinearMap
+  have inj : Function.Injective A := by
+    intro a b h
+    apply mean_stress_read_ext N.stress
+    intro u v
+    exact congrArg (fun f : ChartForm X => f u v) h
+  have left (a : StrongDual ℝ S) : D (A a) = a :=
+    LinearMap.leftInverse_apply_of_inj (f:=A.toLinearMap) (LinearMap.ker_eq_bot.mpr inj) a
+  have nonneg : 0 ≤ max 0 B := le_max_left _ _
+  refine ⟨buf.body,(1+‖D‖*max 0 B)⁻¹,buf.openBody,buf.includes,buf.body_in,
+    by positivity,fun _ hx => hG.contDiffAt (N.openDomain.mem_nhds (buf.body_in hx)),?_⟩
+  intro x hx b
+  have dom := buf.body_in hx
+  have supp : x ∈ tsupport buf.cutoff := by
+    apply subset_tsupport
+    change buf.cutoff x ≠ 0
+    rw [buf.plateau hx]
+    exact one_ne_zero
+  apply charged_synthesis_lower D (N.row x) (I x)
+    (metricRowRightInverse_rightInverse (N.metric x) (N.positive x dom) (N.row x) (N.onto x dom))
+    ((price x supp).trans (le_max_right 0 B)) b
+  refine Eq.trans (congrArg D ?_) (left _)
+  apply ContinuousLinearMap.ext
+  intro u
+  apply ContinuousLinearMap.ext
+  intro v
+  exact RealizedNormalMean.synthesis_pair N x dom b u v
+
+/-- Read the scalar component of the zero-th derivative estimate. -/
+private theorem charged_receiver_zero {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : V → ℝ) (J : ℕ) (x z v : V) {fee : ℝ}
+    (bound : ‖iteratedFDeriv ℝ 0 f x - frechetTaylor (iteratedFDeriv ℝ 0 f) J z v‖ ≤ fee) :
+    ‖f x - frechetTaylor (iteratedFDeriv ℝ 0 f) J z v (0 : Fin 0 → V)‖ ≤ fee := by
+  let A := iteratedFDeriv ℝ 0 f x - frechetTaylor (iteratedFDeriv ℝ 0 f) J z v
+  change ‖A (0 : Fin 0 → V)‖ ≤ fee
+  exact (A.le_opNorm _).trans (by simpa only [Finset.univ_eq_empty,Finset.prod_empty,mul_one] using
+    (show ‖A‖ ≤ fee from bound))
+
+variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  {graph : KernelAtlasChart N.row (N.row y).ker y}
+  (T : OrdinaryRecursionMaterial N graph Z) (basis : Basis (Fin n) ℝ (N.row y).ker)
+  {rank : ℕ} {probe : Matrix (Fin rank) (Fin n) ℂ} {cols : Matrix (Fin n) (Fin rank) ℂ}
+  (W : T.ImageWindow basis probe cols)
+
+private theorem charged_divisor_price_window (sub : graph.domain ⊆ N.domain)
+    (K : Set Z) (ck : IsCompact K) (ki : K ⊆ W.parameters) (ε : ℝ) (positive : 0 < ε) (s : ℕ) :
+    ∃ H U : Set Z, IsCompact H ∧ IsOpen U ∧ H ⊆ U ∧ U ⊆ W.parameters ∧
+      (∀ z ∈ K, Endpoint.SpectralSeparated (T.originalRate z) ε → z ∈ H) ∧
+      ∀ z ∈ U, T.Divisors basis s z := by
+  obtain ⟨plus,minus,negative⟩ := T.ordinary_branches basis sub
+  have inD := ki.trans W.inside
+  obtain ⟨H,compact,small,read⟩ := charged_closed_divisor_set K ck _ _
+    (plus.continuousOn.mono inD) (minus.continuousOn.mono inD) ε
+  have avoid (z : Z) (hz : z ∈ H) : T.Divisors basis s z := by
+    intro i _ l _
+    have neg := negative z (inD (small hz))
+    apply abs_pos.mp
+    exact lt_of_lt_of_le (div_pos (mul_pos (abs_pos.mpr neg.ne) positive)
+      (by positivity : (0:ℝ) < ((i:ℝ)+1)^2)) ((read z (small hz)).mp hz i l)
+  obtain ⟨U,r,hr,op,hu,uw,fees⟩ := T.exists_divisor_collar basis sub W.parameters H
+    W.openParameters W.inside compact (small.trans ki) s avoid
+  refine ⟨H,U,compact,op,hu,uw,?_,?_⟩
+  · intro z hz selected
+    exact (read z hz).mpr (shiftedCurlFloor_of_diophantine positive (negative z (inD hz))
+      (T.originalRate_eq basis sub z (inD hz)) selected).1
+  · intro z hz i hi l hl zero
+    have paid := fees z hz i hi l hl
+    rw [zero,abs_zero] at paid
+    exact lt_asymm hr paid
+
+/-- The physical two-column energy, before the outer mask. The buffer
+does not enter the field. Only the Taylor coordinates depend on it. -/
+def _root_.CriticalEmbedding.Endpoint.chargedPositiveGram
+    (T : OrdinaryRecursionMaterial N graph Z) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    {rank : ℕ} (probe : Matrix (Fin rank) (Fin n) ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ)
+    (s : ℕ) (p : Z) (hp : p ∈ T.domain) (d : ℝ) (x u v : X) : ℝ :=
+  let sample := T.sample p hp
+  let f := pulledPrimary (T.hessian p) sample.2.2.1 sample.2.2.2.2.1 (T.frequency p) (T.center p) d
+    (T.history basis probe cols s p hp)
+  let V := fun im => reconstructedPosition N.stress σ (F ∘ (e.symm : X → M)) (covectorChannel im f)
+    N.frame (fun _ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E q))
+  (1/2:ℝ) * (inner ℝ (fderiv ℝ (V false) x u) (fderiv ℝ (V false) x v) +
+    inner ℝ (fderiv ℝ (V true) x u) (fderiv ℝ (V true) x v))
+
+/-- On the inner plateau this is the energy of the actual placed pair.
+No constancy at the edge of the cutoff is required or asserted. -/
+theorem _root_.CriticalEmbedding.Endpoint.chargedPositiveGram_placed
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+    (probe : Matrix (Fin rank) (Fin n) ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ)
+    (s : ℕ) (p : Z) (hp : p ∈ T.domain) (d : {r : ℝ // 0 < r}) (x u v : X)
+    {χ η : X → ℝ} {ρ : ℝ} (inside : ‖ρ • primaryOffset (T.center p) d x‖ < 1)
+    (one : ∀ w : X, ‖w‖ < 1 → χ w = 1)
+    (B : PositiveForwardMaterial site i N.stress σ (F ∘ (e.symm : X → M))
+      N.frame (fun _ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E q)) (T.hessian p)
+      (T.sample p hp).2.2.1 (T.sample p hp).2.2.2.2.1 (T.frequency p)
+      (T.history basis probe cols s p hp) χ η ρ (T.center p) d) :
+    chargedPositiveGram T basis probe cols s p hp d x u v =
+      (1/2:ℝ) * (inner ℝ (fderiv ℝ B.placed.nativeReal x u) (fderiv ℝ B.placed.nativeReal x v) +
+        inner ℝ (fderiv ℝ B.placed.nativeImag x u) (fderiv ℝ B.placed.nativeImag x v)) :=
+  (B.inner_hermitian x u v inside one).symm
+
+/-- Independent ratio and buffer coordinates. The chosen section is fixed
+throughout the Taylor expansion, including its base at ratio zero. -/
+def _root_.CriticalEmbedding.Endpoint.chargedReceiver
+    {τ : Type*} [Fintype τ] (tensorBasis : Basis τ ℝ S)
+    (T : OrdinaryRecursionMaterial N graph Z) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    {rank : ℕ} (probe : Matrix (Fin rank) (Fin n) ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ)
+    (s : ℕ) (a l : Fin n) : ((ℝ × (Z × ℝ)) × X) × X → ℝ :=
+  ratioReceiverEnergy tensorBasis N.stress σ (F ∘ (e.symm : X → M)) N.frame
+    (fun _ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E q))
+    (fun p : Z × ℝ => T.hessian p.1) (fun p => T.frequency p.1)
+    (T.bufferedRows basis probe cols s) Prod.snd (fun _ => 1) (3*s) a l
+
+variable {τ : Type*} [Fintype τ] (tensorBasis : Basis τ ℝ S)
+  (sub : graph.domain ⊆ N.domain)
+  (balance : finrank ℝ S = finrank ℝ (CriticalEmbedding.E q) + n)
+  (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X → M)) N.domain)
+  (imm : ∀ x ∈ N.domain, Function.Injective (fderiv ℝ (F ∘ (e.symm : X → M)) x))
+
+include sub balance hG imm in
+/-- Uniform Taylor price for the ordinary history at positive width. The
+price is chosen before the separated mark and before either scale. The
+mixed derivative bounds concern the smooth extension in all coordinates. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_positive_history_taylor
+    (K : Set Z) (ck : IsCompact K) (ki : K ⊆ W.parameters)
+    (L₀ : Set X) (cl : IsCompact L₀) (li : L₀ ⊆ N.domain)
+    (ε : ℝ) (positive : 0 < ε) (s m J : ℕ) (a l : Fin n) :
+    let E₁ := chargedReceiver tensorBasis T basis probe cols s a l
+    let e₁ := EuclideanSpace.basisFun (Fin n) ℝ
+    ∃ c > (0:ℝ), ∃ C ≥ (0:ℝ), ∀ p ∈ K, ∀ hp : p ∈ T.domain,
+      Endpoint.SpectralSeparated (T.originalRate p) ε →
+      ∀ b ∈ Ioc (0:ℝ) 1, ∀ h ∈ Ioc (0:ℝ) 1, ∀ w : X,
+      let z := T.center p
+      let d := h*b
+      let x := z + d • w
+      (∀ t ∈ Icc (0:ℝ) 1, z + t • (d • w) ∈ L₀) →
+      E₁ (((h,(p,b)),x),w) = chargedPositiveGram T basis probe cols s p hp d x (e₁ a) (e₁ l) ∧
+      ∀ k ≤ m, ‖iteratedFDeriv ℝ k E₁ (((h,(p,b)),x),w) -
+        frechetTaylor (iteratedFDeriv ℝ k E₁) J ((((0,(p,b)),z) : (ℝ × (Z × ℝ)) × X),w)
+          (h • (((1,0),b • w),0))‖ ≤ C * h^(J+1) * Real.exp (-c * ‖w‖^2) := by
+  intro E₁ e₁
+  obtain ⟨O,α,op,lo,ond,phys⟩ := charged_shape_source N hG L₀ cl li
+  obtain ⟨H,U,ch,ou,hu,uw,selected,avoid⟩ := charged_divisor_price_window T basis W sub K ck ki ε positive s
+  let Ω := U ×ˢ (univ : Set ℝ)
+  let B := H ×ˢ Icc (0:ℝ) 1
+  let G := F ∘ (e.symm : X → M)
+  let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E q)
+  let A := fun p : Z × ℝ => T.hessian p.1
+  let ξ := fun p : Z × ℝ => T.frequency p.1
+  let fs := T.bufferedRows basis probe cols s
+  have bo : B ⊆ Ω := fun _ hp => ⟨hu hp.1,mem_univ _⟩
+  have ud : U ⊆ T.domain := uw.trans W.inside
+  have od : MapsTo Prod.fst Ω T.domain := fun _ hp => ud hp.1
+  have sh (i j) : ContDiffOn ℝ ∞ (fun p => A p i j) Ω :=
+    (T.hessian_smooth i j).comp contDiffOn_fst od
+  have reg : ContDiffOn ℝ ∞ ξ Ω := T.frequency_smooth.comp contDiffOn_fst od
+  have sym (p : Z × ℝ) (hp : p ∈ Ω) : (A p).transpose = A p := (T.sample _ (od hp)).2.2.1
+  have pos (p : Z × ℝ) (hp : p ∈ Ω) : (phaseImaginaryWeight (A p)).PosDef :=
+    (T.sample _ (od hp)).2.2.2.2.1
+  have sf := T.bufferedRows_smooth basis probe cols sub hG imm U W.observers ou W.openObservers
+    ud (fun _ hp => W.centers (uw hp)) (fun p hp => W.rays p (uw hp))
+    (fun p hp => W.det p (uw hp)) s avoid
+  have inj := fun x (hx : x ∈ O) => imm x (ond hx)
+  have norm := fun x (hx : x ∈ O) => N.normal x (ond hx)
+  obtain ⟨c,hc,C,hC,price⟩ := exists_marked_receiver_taylor tensorBasis N.stress σ α G N.frame str
+    A ξ fs Prod.snd (fun _ => 1) m J (3*s) Ω O (ou.prod isOpen_univ) op B L₀
+    (ch.prod isCompact_Icc) cl bo lo phys inj (N.frameSmooth.mono ond) contDiffOn_const
+    norm sh reg sym pos contDiffOn_snd contDiffOn_const sf a l
+  refine ⟨c,hc,C,hC,?_⟩
+  intro p hk hp sep b hb h hh w z d x track
+  have key := selected p hk sep
+  have pk : (p,b) ∈ B := ⟨key,hb.1.le,hb.2⟩
+  refine ⟨?_,price (p,b) pk z w h ⟨hh.1.le,hh.2⟩ ⟨hb.1.le,hb.2⟩ track⟩
+  have hx : x ∈ O := lo (by simpa only [x,one_smul] using track 1 ⟨zero_le_one,le_rfl⟩)
+  obtain ⟨len,graded,_⟩ := T.history_equations basis probe cols sub balance s p hp
+    (avoid p (hu key)) (W.inverse_image p (uw (hu key)))
+  have actual := same_material_receiver_hermitian tensorBasis N.stress σ α G N.frame str A ξ fs
+    Prod.snd (fun _ => 1) (3*s) Ω O (ou.prod isOpen_univ) op phys inj (N.frameSmooth.mono ond)
+    contDiffOn_const norm sh reg sym pos contDiffOn_snd sf (p,b) (bo pk) z x hx h hh.1 hb.1
+    _ (T.bufferedRows_read basis probe cols s p hp b) (receiver_transport_cap _ graded s len.le) a l
+  have hd : 0 < d := mul_pos hh.1 hb.1
+  have offset : primaryOffset z d x = w := by simp [primaryOffset,x,smul_smul,hd.ne']
+  change E₁ (((h,(p,b)),x),primaryOffset z d x) =
+    1 * chargedPositiveGram T basis probe cols s p hp d x (e₁ a) (e₁ l) at actual
+  rw [offset,one_mul] at actual
+  exact actual
+
+#print axioms CriticalEmbedding.Endpoint.charged_positive_history_taylor
+
+/-- Total variation of the input weight pays for the average. The error
+may be measured with any law, including a restricted native angular law. -/
+private theorem charged_mean_from_price {Θ : Type*} [MeasurableSpace Θ] (μ : Measure Θ)
+    (β err : Θ → ℝ) (hβ : Integrable β μ) (fee : ℝ)
+    (bound : ∀ᵐ θ ∂μ, ‖err θ‖ ≤ fee) :
+    (∫⁻ θ, ENNReal.ofReal ‖β θ * err θ‖ ∂μ) ≤ (∫⁻ θ, ENNReal.ofReal (fee * ‖β θ‖) ∂μ) ∧
+    ‖∫ θ, β θ * err θ ∂μ‖ ≤ fee * (∫ θ, ‖β θ‖ ∂μ) ∧
+    (AEStronglyMeasurable err μ → Integrable (fun θ => β θ * err θ) μ) := by
+  have dom : ∀ᵐ θ ∂μ, ‖β θ * err θ‖ ≤ fee * ‖β θ‖ := by
+    filter_upwards [bound] with θ hθ
+    rw [norm_mul,mul_comm]
+    exact mul_le_mul_of_nonneg_right hθ (norm_nonneg _)
+  have paid := hβ.norm.const_mul fee
+  refine ⟨lintegral_mono_ae (dom.mono (fun _ h => ENNReal.ofReal_le_ofReal h)),?_,
+    fun hm => paid.mono' (hβ.aestronglyMeasurable.mul hm) dom⟩
+  simpa only [integral_const_mul] using norm_integral_le_of_norm_le paid dom
+
+include sub balance hG imm in
+/-- A common physical width for a signed mixture of actual marks. Each
+mark keeps its own center, normalized history and buffer. The price only
+uses the lower bound for the buffers and the weight's integrated mass.
+The upper integral estimate is valid even before proving measurability. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_positive_history_mean
+    (K : Set Z) (ck : IsCompact K) (ki : K ⊆ W.parameters)
+    (L₀ : Set X) (cl : IsCompact L₀) (li : L₀ ⊆ N.domain)
+    (ε : ℝ) (positive : 0 < ε) (s J : ℕ) (a l : Fin n) :
+    let E₁ := chargedReceiver tensorBasis T basis probe cols s a l
+    let e₁ := EuclideanSpace.basisFun (Fin n) ℝ
+    ∃ c > (0:ℝ), ∃ C ≥ (0:ℝ),
+    ∀ (Θ : Type*) [MeasurableSpace Θ] (μ : Measure Θ) (β : Θ → ℝ), Integrable β μ →
+    ∀ (key : Θ → T.domain) (b : Θ → ℝ) (r : ℝ), 0 < r →
+      (∀ᵐ θ ∂μ, (key θ).val ∈ K ∧ Endpoint.SpectralSeparated (T.originalRate (key θ).val) ε ∧
+        b θ ∈ Icc r 1) →
+      ∀ d ∈ Ioc (0:ℝ) r, ∀ w : X,
+      (∀ᵐ θ ∂μ, ∀ t ∈ Icc (0:ℝ) 1, T.center (key θ).val + t • (d • w) ∈ L₀) →
+      let err := fun θ =>
+        let p := (key θ).val
+        let z := T.center p
+        chargedPositiveGram T basis probe cols s p (key θ).property d (z + d • w) (e₁ a) (e₁ l) -
+          frechetTaylor (iteratedFDeriv ℝ 0 E₁) J ((((0,(p,b θ)),z) : (ℝ × (Z × ℝ)) × X),w)
+            ((d/b θ) • (((1,0),b θ • w),0)) 0
+      let fee := C * (d/r)^(J+1) * Real.exp (-c * ‖w‖^2)
+      (∫⁻ θ, ENNReal.ofReal ‖β θ * err θ‖ ∂μ) ≤ (∫⁻ θ, ENNReal.ofReal (fee * ‖β θ‖) ∂μ) ∧
+      ‖∫ θ, β θ * err θ ∂μ‖ ≤ fee * (∫ θ, ‖β θ‖ ∂μ) ∧
+      (AEStronglyMeasurable err μ → Integrable (fun θ => β θ * err θ) μ) := by
+  intro E₁ e₁
+  obtain ⟨c,hc,C,hC,price⟩ := Endpoint.charged_positive_history_taylor T basis W tensorBasis
+    sub balance hG imm K ck ki L₀ cl li ε positive s 0 J a l
+  refine ⟨c,hc,C,hC,?_⟩
+  intro Θ _ μ β hβ key b r hr marks d hd w track err fee
+  apply charged_mean_from_price μ β err hβ fee
+  filter_upwards [marks,track] with θ good path
+  let p := (key θ).val
+  have bp : 0 < b θ := hr.trans_le good.2.2.1
+  have quot : d/b θ ∈ Ioc (0:ℝ) 1 :=
+    ⟨div_pos hd.1 bp,(div_le_one bp).mpr (hd.2.trans good.2.2.1)⟩
+  have eq : d/b θ*b θ = d := div_mul_cancel₀ d bp.ne'
+  obtain ⟨read,paid⟩ := price p good.1 (key θ).property good.2.1 (b θ) ⟨bp,good.2.2.2⟩
+    (d/b θ) quot w (fun t ht => by simpa only [eq] using path t ht)
+  have est := charged_receiver_zero E₁ J _ _ _ (paid 0 le_rfl)
+  rw [read,eq] at est
+  have ratio : d/b θ ≤ d/r := div_le_div_of_nonneg_left hd.1.le hr good.2.2.1
+  exact est.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ quot.1.le ratio _) hC) (Real.exp_pos _).le)
+
+#print axioms CriticalEmbedding.Endpoint.charged_positive_history_mean
+
+end ChargedPositiveEstimate
+
 section ChargedTrace
 
 private def chargedTraceMaterial
@@ -4456,6 +5017,115 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_regis
     radius,posRadius,tolerance,posTol,fit,sampling,installation⟩⟩
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Convergence Endpoint Installation
+open scoped BigOperators Classical ContDiff NNReal
+
+variable {n k : ℕ}
+
+/-- Pay two copies of the flight error for the observed projection
+and one copy for the extra square in the masked Taylor error. -/
+private theorem flight_three_powers {h θ d : ℝ} (hp : 0 < h) (small : h ≤ 1)
+    (nn : 0 ≤ θ) (one : θ ≤ 1) (d1 : d^2 ≤ 1) (lower : h^(9/8:ℝ) ≤ d^2)
+    (P Q : ℕ) (order : 3*P ≤ Q+1) (cost : θ^P ≤ h^(9/8:ℝ)) :
+    d^2*θ^(2*P) ≤ h^(2:ℝ) ∧ θ^(Q+1) ≤ θ^(2*P)*d^2 := by
+  have two : θ^(2*P) ≤ h^(2:ℝ) := calc
+    _ = θ^P*θ^P := by rw [two_mul,pow_add]
+    _ ≤ h^(9/8:ℝ)*h^(9/8:ℝ) :=
+      mul_le_mul cost cost (pow_nonneg nn _) (Real.rpow_nonneg hp.le _)
+    _ = h^((9/8:ℝ)+9/8) := (Real.rpow_add hp _ _).symm
+    _ ≤ h^(2:ℝ) := Real.rpow_le_rpow_of_exponent_ge hp small (by norm_num)
+  refine ⟨(mul_le_of_le_one_left (pow_nonneg nn (2*P)) d1).trans two,?_⟩
+  calc
+    θ^(Q+1) ≤ θ^(2*P+P) := pow_le_pow_of_le_one nn one (by omega)
+    _ = θ^(2*P)*θ^P := pow_add _ _ _
+    _ ≤ θ^(2*P)*d^2 := mul_le_mul_of_nonneg_left (cost.trans lower) (pow_nonneg nn _)
+
+/-- The flight window is narrower than the standard-state buffer.
+The two readings below use its actual radius on both bands. -/
+def RegisteredFlightGain (par : PhysicalFeedbackParameters n k) (h : ℝ) : Prop :=
+  let D := nativeGridFeedbackDepth n k
+  let P := D-520+1
+  let b := (1+32:ℝ)*h^(blockExponent k/2-blockExponent k/640)/128
+  0 < b ∧ b ≤ 1 ∧ ∀ x : ℝ, (x=blockExponent k ∨ x=blockExponent k+2*par.β) →
+    let d := Real.sqrt (h^x)
+    let θ := d/b
+    0 < d ∧ d ≤ b ∧ d^2*θ^(2*P) ≤ h^(2:ℝ) ∧
+    ∀ m : ℕ,
+    let Q := m+3*D+2
+    Q+1 ≤ quarticFeedbackOrder m D ∧ θ^(Q+1) ≤ θ^(2*P)*d^2
+
+theorem exists_registered_flight_gain (par : PhysicalFeedbackParameters n k) :
+    ∃ cap : ℝ, 0 < cap ∧ ∀ h : ℝ, 0 < h → h ≤ cap → RegisteredFlightGain par h := by
+  obtain ⟨cap,positive,small,spend⟩ :=
+    exists_fixed_positive_primary_entry n k par 1 1 le_rfl zero_lt_one
+  refine ⟨cap,positive,?_⟩
+  intro h hp hcap
+  unfold RegisteredFlightGain
+  intro D P b
+  have h1 := hcap.trans small
+  have ep := blockExponent_pos k
+  have bp : 0 < b := by dsimp only [b]; positivity
+  have b1 : b ≤ 1 := by
+    have low := Real.rpow_le_one hp.le h1 (show 0 ≤ blockExponent k/2-blockExponent k/640 by linarith only [ep])
+    dsimp only [b]
+    linarith only [low]
+  refine ⟨bp,b1,?_⟩
+  intro x band d θ
+  have det : 0 ≤ par.detLoss := add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le)
+  have upper : x ≤ 9/8 := by
+    have gap := par.sampling_ratio_gap
+    unfold physicalFeedbackMargin at gap
+    rcases band with eq | eq <;> rw [eq] <;> linarith only [det,gap,blockExponent_le k]
+  have dp : 0 < d := Real.sqrt_pos.2 (Real.rpow_pos_of_pos hp _)
+  have wave : d^2 = h^x := Real.sq_sqrt (Real.rpow_nonneg hp.le _)
+  have lower : h^(9/8:ℝ) ≤ d^2 := (Real.rpow_le_rpow_of_exponent_ge hp h1 upper).trans_eq wave.symm
+  obtain ⟨bill,db⟩ := spend h hp hcap x band
+  have cost : θ^P ≤ h^(9/8:ℝ) := by simpa only [one_mul] using bill
+  have d1 : d^2 ≤ 1 := pow_le_one₀ dp.le (db.trans b1)
+  have paid (m : ℕ) := flight_three_powers hp h1 (div_nonneg dp.le bp.le) ((div_le_one bp).2 db)
+    d1 lower P (m+3*D+2) (by dsimp only [P]; omega) cost
+  refine ⟨dp,db,(paid 0).1,?_⟩
+  intro m Q
+  refine ⟨?_,(paid m).2⟩
+  change m+3*D+2+1 ≤ m+5+3*D
+  omega
+
+/-- Decrease only the cluster allowance. All lattice, displacement
+and collision receipts that used the original charges remain available. -/
+theorem RegisteredRadialCharges.with_flight_gain (c : RegisteredRadialCharges)
+    (par : ∀ k, PhysicalFeedbackParameters n k) :
+    ∃ refined : RegisteredRadialCharges, refined.transferFee = c.transferFee ∧
+      refined.tolerance = c.tolerance ∧
+      ∀ {M I : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+        [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [T2Space M] [CompactSpace M]
+        [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype I]
+        (atlas : BufferedScalarAtlas I n M) (geometry : MixedPriceGeometry atlas)
+        (k : ℕ) (slow joint eps h : ℝ), 0 < h →
+        h ≤ (refined.cap atlas geometry (par k) slow joint eps : ℝ) →
+        h ≤ (c.cap atlas geometry (par k) slow joint eps : ℝ) ∧ RegisteredFlightGain (par k) h := by
+  choose threshold pos spend using fun k => exists_registered_flight_gain (par k)
+  let refined : RegisteredRadialCharges := ⟨c.transferFee,c.tolerance,fun k slow joint eps =>
+    ⟨min (c.clusterEntry k slow joint eps : ℝ) (threshold k),
+      lt_min (c.clusterEntry k slow joint eps).property (pos k)⟩⟩
+  refine ⟨refined,rfl,rfl,?_⟩
+  intro M I top charts smooth haus compact closed finite atlas geometry k slow joint eps h hp paid
+  have read := (refined.cap_iff atlas geometry (par k) slow joint eps h).mp paid
+  have both : h ≤ (c.clusterEntry k slow joint eps : ℝ) ∧ h ≤ threshold k :=
+    le_min_iff.mp read.1
+  exact ⟨(c.cap_iff atlas geometry (par k) slow joint eps h).mpr ⟨both.1,read.2⟩,
+    spend k h hp both.2⟩
+
+#print axioms RegisteredRadialCharges.with_flight_gain
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
