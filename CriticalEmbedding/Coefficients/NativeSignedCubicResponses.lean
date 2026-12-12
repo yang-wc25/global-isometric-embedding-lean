@@ -6,6 +6,7 @@ all signed cubic readings imposed on a single raw parameter. -/
 
 noncomputable section
 set_option maxRecDepth 8192
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 1500000
@@ -106,9 +107,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Amb" => ReferenceAmbient n
+open AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
 open Endpoint Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-open Incidence.ActualCopies Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
-local notation "Angles" => Torus (n/20)
+local notation "Angles" => (Fin (n/20) → Real.Angle)
 local notation "Arr" => FourColumnFamily n Amb
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -129,7 +130,7 @@ local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Fin p → Real.Angle) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
@@ -191,7 +192,7 @@ section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
-    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+    (M × Icc (0:ℝ) 1) × (Fin (n/20) → Real.Angle)}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
