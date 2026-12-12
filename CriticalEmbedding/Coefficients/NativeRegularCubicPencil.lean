@@ -11,6 +11,9 @@ Their target dimensions agree on the square pencil.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -34,26 +37,8 @@ local notation "coord" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
 /-- Coordinate the algebraic functional on the original kernel after both
 direction arguments have been evaluated. -/
 def originalDirectionOperator : X →L[ℝ] (X →L[ℝ] Y) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun u => ((coord).toLinearMap.comp (pencilAt W C u)).toContinuousLinearMap
-      map_add' := fun u v => by
-        apply ContinuousLinearMap.ext
-        intro b
-        change coord (pencilAt W C (u+v) b)=coord (pencilAt W C u b)+coord (pencilAt W C v b)
-        rw [←map_add]
-        congr 1
-        ext l
-        change (kernelForm W C l) (u+v) b=(kernelForm W C l) u b+(kernelForm W C l) v b
-        rw [map_add,LinearMap.add_apply]
-      map_smul' := fun a u => by
-        apply ContinuousLinearMap.ext
-        intro b
-        change coord (pencilAt W C (a • u) b)=a • coord (pencilAt W C u b)
-        rw [←map_smul]
-        congr 1
-        ext l
-        change (kernelForm W C l) (a • u) b=a • (kernelForm W C l) u b
-        rw [map_smul,LinearMap.smul_apply] }
+  let F := (rightKernelFamily W C).compr₂ (coord).toLinearMap
+  ((LinearMap.toContinuousLinearMap : (X →ₗ[ℝ] Y) ≃ₗ[ℝ] (X →L[ℝ] Y)).toLinearMap.comp F).toContinuousLinearMap
 
 local notation "op" => originalDirectionOperator W C
 
@@ -141,7 +126,8 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
     exact original_schur_normal_zero_iff W C P u v
   · have kernel : B.ker=rightAt W C u := originalDirectionOperator_ker W C u
     have orth := B.range.finrank_add_finrank_orthogonal
-    have hB := B.toLinearMap.finrank_range_add_finrank_ker
+    have hB : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ X :=
+      B.toLinearMap.finrank_range_add_finrank_ker
     have left := leftAt_finrank_eq_rightAt_of_square W C square u
     have codim : finrank ℝ B.rangeᗮ=finrank ℝ (leftAt W C u) := by
       have hy := operator_space_finrank W C
@@ -226,8 +212,9 @@ theorem normalized_sheet_immersion {V T : Type*}
     (inv : ∀ y∈U,read (ψ y)=y) (y : T) (hy : y∈U) :
     Injective (fderiv ℝ (fun t => u+(ψ t : V)) y) := by
   have dψ := (an y hy).differentiableAt.hasFDerivAt
-  have recover : (read ∘ ψ)=ᶠ[𝓝 y] id :=
-    (openU.mem_nhds hy).mono fun t ht => inv t ht
+  have recover : (read ∘ ψ)=ᶠ[𝓝 y] id := by
+    filter_upwards [openU.mem_nhds hy] with t ht
+    exact inv t ht
   have chain : read.comp (fderiv ℝ ψ y)=ContinuousLinearMap.id ℝ T :=
     (read.hasFDerivAt.comp y dψ).unique ((hasFDerivAt_id y).congr_of_eventuallyEq recover)
   have inj : Injective (fderiv ℝ ψ y) := by
@@ -277,6 +264,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -328,9 +317,8 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "Runtime" => NativeMainlineGeometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -338,7 +326,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -346,7 +334,8 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -356,7 +345,7 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- Through a normalized regular direction of the actual measured
 pencil there is a full local real analytic sheet. Its bad charts use
@@ -364,7 +353,7 @@ the same elected raw rotation, original labels and original integer mask. -/
 theorem MaterialKernelPatch.original_regular_direction_bad_charts
     (tail : 1000000000≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     {κ : ℝ} (geom : Runtime κ) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
-    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (pivot : CubicWitnessPivot Cov ℝ)
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
@@ -372,7 +361,7 @@ theorem MaterialKernelPatch.original_regular_direction_bad_charts
         ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm)
     (u : Cov) (normalized : pivot.read u=1) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     finrank ℝ (rightAt W C₀ u)=96 → Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ u) →
     ∃ (φ : RealChartSpace Dim₄ → Cov) (U : Set (RealChartSpace Dim₄)),
@@ -384,7 +373,7 @@ theorem MaterialKernelPatch.original_regular_direction_bad_charts
         Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ U I) := by
   intro W hs C₀ rank schur
   obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  have patch := original_intrinsic_regular_sheet W C₀ (square.trans dimX.symm) (RegSpace P s) pivot u normalized rank schur
+  have patch := original_intrinsic_regular_sheet (r := 96) W C₀ (square.trans dimX.symm) (RegSpace P s) pivot u normalized rank schur
   dsimp only at patch
   rw [dimX] at patch
   obtain ⟨φ,U,openU,base,center,analytic,immersed,normed,exactRank,ontoP⟩ := patch
@@ -400,10 +389,10 @@ forms that enter the cubic sheet at this point. -/
 theorem original_regular_cubic_charts_on_window
     (hn : nativeComplexDirectionThreshold ≤ n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (paid : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
+    (paid : NativeMainlineWindow (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code)
     (upper : ℝ) (hu : 0 < upper) :
     100*(13603*(Nat.sqrt n+1)) < n ∧ ∃ ε' ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
-      NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε' κ ∧
+      NativeMainlineGeometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code ε' κ ∧
       ∀ {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
         {markChart : ChartSpace → UnitMark}
         (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B markChart)
@@ -415,7 +404,7 @@ theorem original_regular_cubic_charts_on_window
             ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm) →
         ∀ u : Cov, pivot.read u = 1 →
           let s := (v,(P.rawRead (q,v)).2)
-          let hs := P.within_support (materialRawDecode q,v) inSource
+          let hs := P.within_support (materialRawDecode (n := n) q,v) inSource
           let W := Forms b P s
           let C₀ := P.cubicCompression b q s hs imm
           finrank ℝ (rightAt W C₀ u) = 96 → Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ u) →
@@ -440,7 +429,8 @@ theorem original_regular_cubic_charts_on_window
   have tail : 1000000000 ≤ n :=
     (by norm_num : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans hn)
   obtain ⟨ε',he,κ,hκ,geom,atMark⟩ :=
-    NativeMainlineWindow.complex_directions «D» raw smooth z m ρ sf θ d ds b g lo hi δ C code paid upper hu
+    NativeMainlineWindow.complex_directions (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      «D» raw smooth z m ρ sf θ d ds b g lo hi δ C code paid upper hu
   refine ⟨nativeComplexDirectionThreshold_fee hn,ε',he,κ,hκ,geom,?_⟩
   intro ord radius B markChart P q v inSource pivot fiber u normalized s hs W C₀ corank regular
   have onto := P.compression_onto_on_rawSource b g imm geom q s inSource
@@ -453,8 +443,13 @@ theorem original_regular_cubic_charts_on_window
   obtain ⟨one,two⟩ := bounds _ sub
   exact ⟨c,hx,hp,dimension,one,two,sheet⟩
 
-end Patch
+end MaterialPatchProofs
 
+#print axioms originalDirectionOperator_apply
+#print axioms originalDirectionOperator_ker
+#print axioms original_regular_normalized_sheet
+#print axioms normalized_sheet_immersion
+#print axioms original_regular_cubic_charts_on_window
 #print axioms original_schur_normal_zero_iff
 #print axioms original_schur_normal_onto_iff
 #print axioms original_intrinsic_regular_sheet
