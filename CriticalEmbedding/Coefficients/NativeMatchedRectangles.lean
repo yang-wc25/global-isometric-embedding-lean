@@ -35,6 +35,33 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+namespace EnergySliceProductCharts
+open NormalSlicePatches NormalHomologyCostalk
+
+private theorem realized_near {P X : Type} [TopologicalSpace P] [TopologicalSpace X]
+    (e : OpenPartialHomeomorph P X) (W : Set X) (T : Set P) {v : P} {w : W}
+    (ok : v∈e.source) (centerEq : e v=w.val) («near» : T∈𝓝 v) : realized e W T∈𝓝 w := by
+  have h := realized_center e W (interior T) ok centerEq (mem_interior_iff_mem_nhds.mpr «near»)
+  exact mem_of_superset ((realized_open e W (interior T) isOpen_interior).mem_nhds h)
+    (fun _ hz => ⟨hz.1,interior_subset hz.2⟩)
+
+private theorem pairedRealizations {A B X Y : Type}
+    [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
+    (e : OpenPartialHomeomorph A X) (d : OpenPartialHomeomorph B Y)
+    (S : Set X) (T : Set Y) (x : S) (y : T) (a : A) (b : B)
+    (U : Neighborhood a) (V : Neighborhood b) (N : Neighborhood x) (M : Neighborhood y)
+    (src : a ∈ e.source) (dst : b ∈ d.source) (cx : e a = x.val) (cy : d b = y.val)
+    (small : ∀ p ∈ U.val, ∀ h : e p ∈ S, (⟨e p,h⟩ : S) ∈ N.val)
+    (large : ∀ p ∈ V.val, ∀ h : d p ∈ T, (⟨d p,h⟩ : T) ∈ M.val) :
+    realized e S U.val ∈ 𝓝 x ∧ realized e S U.val ⊆ N.val ∧
+    realized d T V.val ∈ 𝓝 y ∧ realized d T V.val ⊆ M.val :=
+  ⟨realized_near e S U.val (w := x) src cx U.property,
+   realized_subset e S U.val N.val small,
+   realized_near d T V.val (w := y) dst cy V.property,
+   realized_subset d T V.val M.val large⟩
+
+end EnergySliceProductCharts
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -220,32 +247,17 @@ local notation "lB" => largeRootBox (f := f) (lo := lo) (hi := hi) (code := code
 local notation "imS" => ((fun p : smallDisc => Subtype.val p) ⁻¹' U)
 local notation "imL" => ((fun p : Disc => Subtype.val p) ⁻¹' V)
 
-private theorem realized_near {P X : Type} [TopologicalSpace P] [TopologicalSpace X]
-    (e : OpenPartialHomeomorph P X) (W : Set X) (T : Set P) {v : P} {w : W}
-    (ok : v∈e.source) (centerEq : e v=w.val) («near» : T∈𝓝 v) : realized e W T∈𝓝 w := by
-  have h := realized_center e W (interior T) ok centerEq (mem_interior_iff_mem_nhds.mpr «near»)
-  exact mem_of_superset ((realized_open e W (interior T) isOpen_interior).mem_nhds h)
-    (fun _ hz => ⟨hz.1,interior_subset hz.2⟩)
-
 theorem cofinal_rooms :
     U∈𝓝 q.val ∧ U⊆NS.val ∧ V∈𝓝 (inclP q.val) ∧ V⊆NL.val := by
-  have centerS : (eS) (0 : Tg)=q.val.val := energyChart_center R hR centerEnergy
-  have centerL : (eL) ((0 : Tg),(0 : Pol))=(inclP q.val).val := Prod.ext centerS rfl
-  exact ⟨realized_near eS (retainedZeroSet) (BoxS j₀ N₀) (w := q.val) (mem_univ _)
-      centerS (neighborhood H.small src).property,
-    realized_subset eS (retainedZeroSet) (BoxS j₀ N₀) NS.val C₀.smallWithin,
-    realized_near eL remaining (BoxL j₀) (w := inclP q.val) ⟨mem_univ _,mem_univ _⟩
-      centerL (neighborhood H.big j₀).property,
-    realized_subset eL remaining (BoxL j₀) NL.val C₀.largeWithin⟩
+  exact pairedRealizations eS eL retainedZeroSet remaining q.val (inclP q.val) (0 : Tg) ((0,0) : Par)
+    (neighborhood H.small src) (neighborhood H.big j₀) NS NL (mem_univ _) ⟨mem_univ _,mem_univ _⟩
+    (energyChart_center R hR centerEnergy) (Prod.ext (energyChart_center R hR centerEnergy) rfl)
+    C₀.smallWithin C₀.largeWithin
 
 theorem maps_rooms : MapsTo inclP U V := by
-  have targetSource : (BoxL j₀)⊆(eL).source := fun _ _ => ⟨mem_univ _,mem_univ _⟩
-  have inside : MapsTo (f₀).f (BoxS j₀ N₀) (BoxL j₀) :=
-    fun _ hp => (carrier_bounds H.small H.big f₀ j₀ N₀ hp).2.2
-  have zeroSlice (v : Tg) (_ : v∈BoxS j₀ N₀) (kept : (eS) v∈retainedZeroSet) :
-      (inclP (⟨(eS) v,kept⟩ : ↥retainedZeroSet)).val=(eL) ((f₀).f v) := rfl
   exact realized_mapsTo (W := retainedZeroSet) («V» := remaining) («U» := BoxS j₀ N₀) (T := BoxL j₀)
-    eS eL targetSource C₀.keepSmall f₀ inside (inclP).hom zeroSlice
+    eS eL (fun _ _ => ⟨mem_univ _,mem_univ _⟩) C₀.keepSmall f₀
+    (fun _ hp => (carrier_bounds H.small H.big f₀ j₀ N₀ hp).2.2) (inclP).hom (fun _ _ _ => rfl)
 
 local notation "fD" => retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "discArrow" => (⟨fD,by exact Continuous.subtype_mk (Continuous.subtype_mk
@@ -266,14 +278,10 @@ local notation "globalM" => fullMark (f := f) (lo := lo) (hi := hi) (code := cod
 local notation "smallM" => ContinuousMap.comp globalM discArrow
 
 theorem chart_mark (w : Dt) : ν w=globalM (lB w).val := by
-  let point : Disc := (lB w).val
-  have physicalPoint : point.val.val=(eL) w.val.val := rfl
-  have hit : atMark point.val.val.1.val point.val.val.2 (ν w) := by
-    rw [physicalPoint]
-    exact real_root (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R q H j₀ w
   exact mark_unique (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c R basis point (ν w) hit
+    «D» raw z m ρ sf θ d ds δ C ε x s c R basis (lB w).val (ν w)
+    (real_root (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R q H j₀ w)
 
 theorem physical_rectangle_square (w : Ds) : discArrow (sB w).val=(lB (smallArrow w)).val := by
   apply Subtype.ext
@@ -290,15 +298,17 @@ local notation "sr" => small_mark (f := f) (lo := lo) (hi := hi) (code := code) 
 variable (i : ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (SparseIntegerCharacters.oldRows z))
 local notation "sourceBox" => toFull full i US sB smallM μ sr
 local notation "targetBox" => toFull full i VL lB globalM ν lr
-local notation "localφ" => lift full i μ ν smallArrow (fun _ => rfl)
+local notation "localφ" => MarkedSliceProduct.lift (X := Ds) (Y := Dt) full i μ ν smallArrow (fun _ => rfl)
 local notation "globalφ" => globalLift full smallM globalM discArrow (fun _ => rfl)
 
 /-- Both vertical maps are homeomorphisms onto the indicated
 subspaces of the global original mark covers. Their horizontal map
 acts on exactly the same lifted point as the zero-polynomial arrow. -/
-theorem physical_cover_square (w : Domain full i μ) :
+theorem physical_cover_square (w : MarkedSliceProduct.Domain (X := Ds) full i μ) :
     globalφ (sourceBox w).val=(targetBox (localφ w)).val := by
-  exact Subtype.ext (Prod.ext (physical w.val.val.1) rfl)
+  exact congrArg Subtype.val (MarkedRectangleRestrictions.global_square
+    full i US sB smallM μ sr VL lB globalM ν lr discArrow (fun _ => rfl)
+    (TopCat.Hom.hom smallArrow) physical w)
 
 end EnergySliceProductCharts
 #print axioms EnergySliceProductCharts.cofinal_rooms
