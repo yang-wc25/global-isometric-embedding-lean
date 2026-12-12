@@ -152,7 +152,8 @@ theorem native_carried_physical_field_rows {Nmin : Fin 2 → ℕ} {Ord Donor Cop
     exact ((extChartAt (IM n) (center:M)).right_inv hx).symm
   have physical : (atlas.decode i a).2.1=physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw)
       (w.scale:ℝ) (atlas.decode i a).1 := by
-    simpa only [hmark] using (rfl : mark.2.1=physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) (w.scale:ℝ) mark.1)
+    rw [hmark]
+    rfl
   have shared (k : Fin (d-n)) : axes y (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr k)))) =
       terminalWeakReader (L x) (frame i (inv x) (EuclideanSpace.basisFun (Fin (d-n)) ℝ k)) := by
     have incl := (realizedTerminalSplit_registeredWeak data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)).1
@@ -204,7 +205,8 @@ theorem native_carried_physical_field_rows {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       (nativeAtlasHeld_on_core «D» raw z bM mc ρ θ donor sw δ C code lo hi ε atlas i a ha).symm)
   have primitive (h) : registeredPrimitiveResidual A h=
       ∑ l, originalMaskedSquareEntry (terminalCovectorBasis bM) β mask l h • modelG l := by
-    simpa only [values] using hcol h
+    simp only [values]
+    exact hcol h
   exact ⟨slow,rfl,rfl,held,primitive,registered_residual_eq_exact_columns A β mask modelG primitive⟩
 
 end CriticalEmbedding.SignedPencils.P03
