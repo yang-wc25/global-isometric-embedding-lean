@@ -702,4 +702,129 @@ private theorem open_region_fixed_second {X Y : Type*}
 
 end OrdinaryTableEntries
 
+set_option synthInstance.maxHeartbeats 160000
+set_option maxHeartbeats 2200000
+
+section LinearSpeeds
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {h : ℕ}
+
+/-- Differentiating the measured output with fixed angular speed
+preserves its linear dependence on both the stress and the output
+coefficient vector. The derivative on individual output rows suffices. -/
+theorem packetDerivativeReads (curve : ℝ → V →ₗ[ℝ] (Fin h → ℝ))
+    (read : V → (Fin h → ℝ) → ℝ)
+    (hd : ∀ Q e,HasDerivAt (fun t => ∑ i,e i*curve t Q i) (read Q e) 0) :
+    ∃ speed : V →L[ℝ] (Fin h → ℝ),∀ Q e,read Q e=∑ i,e i*speed Q i := by
+  classical
+  let val (Q : V) (i : Fin h) := read Q (Pi.single i 1)
+  have single (Q : V) (i : Fin h) : HasDerivAt (fun t => curve t Q i) (val Q i) 0 := by
+    simpa [val,Pi.single_apply] using hd Q (Pi.single i 1)
+  let speed : V →ₗ[ℝ] (Fin h → ℝ) := {
+    toFun := val
+    map_add' := by
+      intro Q S
+      funext i
+      apply (single (Q+S) i).unique
+      simpa only [map_add,Pi.add_apply] using (single Q i).add (single S i)
+    map_smul' := by
+      intro c Q
+      funext i
+      apply (single (c • Q) i).unique
+      simpa only [map_smul,Pi.smul_apply,smul_eq_mul] using (single Q i).const_mul c }
+  refine ⟨speed.toContinuousLinearMap,?_⟩
+  intro Q e
+  exact (hd Q e).unique (HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => (single Q i).const_mul (e i)))
+
+end LinearSpeeds
+
+def openingPost {X Y Z T : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] (h : Z →L[ℝ] T) (A : X →L[ℝ] Y →L[ℝ] Z) :
+    X →L[ℝ] Y →L[ℝ] T := (ContinuousLinearMap.compL ℝ Y Z T h).comp A
+
+def openingPolarCore {X U S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [AddCommGroup U] [Module ℝ U]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (cot : X ≃ₗ[ℝ] U) (B : S →ₗ[ℝ] LinearMap.BilinForm ℝ U) :
+    X →L[ℝ] X →L[ℝ] S →L[ℝ] ℝ :=
+  let lift := (LinearMap.toContinuousLinearMap :
+    (S →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (S →L[ℝ] ℝ)).toLinearMap
+  let read (u : X) := ((lift.comp ((B.flip (cot u)).flip)).comp cot.toLinearMap).toContinuousLinearMap
+  LinearMap.toContinuousLinearMap {
+    toFun := read
+    map_add' := by
+      intro u v
+      ext r Q
+      change B Q (cot (u+v)) (cot r)=B Q (cot u) (cot r)+B Q (cot v) (cot r)
+      rw [map_add,map_add,LinearMap.add_apply]
+    map_smul' := by
+      intro c u
+      ext r Q
+      change B Q (cot (c • u)) (cot r)=c*(B Q (cot u) (cot r))
+      rw [map_smul,map_smul,LinearMap.smul_apply,smul_eq_mul] }
+
+theorem openingEntryCore {A Y S : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup S] [NormedSpace ℝ S]
+    {n h : ℕ} (left : Y →L[ℝ] S) (pol : A →L[ℝ] A →L[ℝ] S →L[ℝ] ℝ)
+    (row : Fin n → A) (inverse : (S →L[ℝ] ℝ) →L[ℝ] (Fin h → ℝ))
+    (speed : Fin n → S →L[ℝ] (Fin h → ℝ)) :
+    ∃ (X : Fin n → A →L[ℝ] Y →L[ℝ] ℝ) (V : Fin n → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ),
+      ∀ i u v l, X i v l=pol (row i) v (left l) ∧
+        V i u v l=∑ j,inverse (pol u v) j*speed i (left l) j := by
+  let X (i : Fin n) := ((ContinuousLinearMap.compL ℝ Y S ℝ).flip left).comp (pol (row i))
+  let coeff (j : Fin h) := openingPost ((ContinuousLinearMap.proj j).comp inverse) pol
+  let entry (i : Fin n) (j : Fin h) : Y →L[ℝ] ℝ := (ContinuousLinearMap.proj j).comp ((speed i).comp left)
+  let V (i : Fin n) := ∑ j : Fin h,openingPost ((ContinuousLinearMap.id ℝ ℝ).smulRight (entry i j)) (coeff j)
+  refine ⟨X,V,?_⟩
+
+  intro i u v l
+  refine ⟨rfl,?_⟩
+  simp only [V,ContinuousLinearMap.sum_apply]
+  exact Finset.sum_congr rfl fun j _ => rfl
+
+section OrdinaryTables
+open scoped Matrix.Norms.Elementwise
+
+/-- Smoothness of a pair of physical row matrices along an angular
+opening, in the original tangent and normal bases at the fixed material
+mark. The basis may be chosen independently on every other fiber. -/
+theorem smooth_ordinary_gaussian_tables {A Y T : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    {«ι» : Type*} [Fintype «ι»] [DecidableEq «ι»]
+    (X : «ι» → A →L[ℝ] Y →L[ℝ] ℝ) (V : «ι» → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ)
+    {at₀ : T} (u : T → A) (v : T → Fin 2 → A) (l : T → Fin 2 → Y) (smoothU : ContDiffAt ℝ ∞ u at₀)
+    (smoothV : ∀ i,ContDiffAt ℝ ∞ (fun t => v t i) at₀) (smoothL : ∀ i,ContDiffAt ℝ ∞ (fun t => l t i) at₀) :
+    (∀ ν,ContDiffAt ℝ ∞ (fun t => (fun i j => X i (v t ν) (l t j) : Matrix «ι» (Fin 2) ℝ)) at₀) ∧
+      ∀ ν,ContDiffAt ℝ ∞ (fun t => (fun i j => V i (u t) (v t ν) (l t j) : Matrix «ι» (Fin 2) ℝ)) at₀ := by
+  constructor
+  · intro ν
+    apply contDiffAt_pi.mpr
+    intro i
+    apply contDiffAt_pi.mpr
+    intro j
+    have hX : ContDiffAt ℝ ∞ (fun t => X i (v t ν)) at₀ :=
+      (X i).contDiff.contDiffAt.comp (f := fun t => v t ν) at₀ (smoothV ν)
+    exact hX.clm_apply (smoothL j)
+  · intro ν
+    apply contDiffAt_pi.mpr
+    intro i
+    apply contDiffAt_pi.mpr
+    intro j
+    letI : SeminormedAddCommGroup (StrongDual ℝ Y) :=
+      ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := Y) (F := ℝ)
+    letI : NormedAddCommGroup (A →L[ℝ] Y →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := StrongDual ℝ Y)
+    letI : SeminormedAddCommGroup (A →L[ℝ] Y →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := StrongDual ℝ Y)
+    letI : NormedSpace ℝ (A →L[ℝ] Y →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := A) (F := StrongDual ℝ Y)
+    have hV : ContDiff ℝ ∞ (V i) :=
+      ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞) (E := A) (F := A →L[ℝ] Y →L[ℝ] ℝ) (V i)
+    have hu : ContDiffAt ℝ ∞ (fun t => V i (u t)) at₀ :=
+      hV.contDiffAt.comp (f := u) at₀ smoothU
+    exact (hu.clm_apply (smoothV ν)).clm_apply (smoothL j)
+
+end OrdinaryTables
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas
