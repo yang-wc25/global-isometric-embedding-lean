@@ -20,6 +20,29 @@ open CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Paper GlobalEmbedding.O
 open PhysicalSiteSampling
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1600000
+set_option backward.isDefEq.respectTransparency false
+
+private theorem recursion_finite_margin {Z I : Type*} [TopologicalSpace Z] [Fintype I] [Nonempty I]
+    (U K : Set Z) (op : IsOpen U) (compact : IsCompact K) (inside : K ⊆ U)
+    (g : I → Z → ℝ) (cont : ∀ i, ContinuousOn (g i) U) (pos : ∀ i, ∀ p ∈ K, 0 < g i p) :
+    ∃ O : Set Z, ∃ m > (0 : ℝ), IsOpen O ∧ K ⊆ O ∧ O ⊆ U ∧ ∀ p ∈ O, ∀ i, m < g i p := by
+  classical
+  have paid (i : I) : ∃ t > (0:ℝ), ∀ p ∈ K, t ≤ g i p := by
+    by_cases ne : K.Nonempty
+    · obtain ⟨p,hp,low⟩ := compact.exists_isMinOn ne ((cont i).mono inside)
+      exact ⟨g i p,pos i p hp,isMinOn_iff.mp low⟩
+    · exact ⟨1,zero_lt_one,fun p hp => False.elim (ne ⟨p,hp⟩)⟩
+  choose t positive lower using paid
+  obtain ⟨i₀,_,least⟩ := Finset.exists_min_image (Finset.univ : Finset I) t Finset.univ_nonempty
+  let V := fun i : I => U ∩ (g i) ⁻¹' Ioi (t i₀ / 2)
+  have ov (i : I) : IsOpen (V i) := (cont i).isOpen_inter_preimage op isOpen_Ioi
+  refine ⟨U ∩ ⋂ i, V i, t i₀ / 2, half_pos (positive i₀), op.inter (isOpen_iInter_of_finite ov),
+    ?_, inter_subset_left, ?_⟩
+  · intro q hq
+    refine ⟨inside hq,mem_iInter.mpr (fun i => ⟨inside hq,?_⟩)⟩
+    exact (half_lt_self (positive i₀)).trans_le ((least i (Finset.mem_univ i)).trans (lower i q hq))
+  · intro q hq i
+    exact (mem_iInter.mp hq.2 i).2
 
 variable {n k : ℕ}
 local notation "I₀" => Fin n
@@ -77,14 +100,14 @@ be inserted after the purchase with its exact power. -/
 theorem exists_recursion_coefficient_price {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (U K : Set P) (op : IsOpen U) (compact : IsCompact K) (inside : K⊆U)
     (H : P → Mat) (sh : ∀ i j,ContDiffOn ℝ ∞ (fun q => H q i j) U)
-    (fs : List (P → Column)) (sf : ∀ f∈fs,SmoothColumnOn U f) (N D : ℕ) :
-    ∃ C : ℝ,0≤C ∧ ∀ f∈fs,∀ a i,∀ h : I₀ → Fin (D+2),∀ j≤N,∀ q∈K,
-      let row := fun t => (recursionPolynomial H f a i t).coeff (boundedMomentExponent (D+1) h)
+    (fs : List (P → Column)) (sf : ∀ f∈fs,SmoothColumnOn U f) (N «D» : ℕ) :
+    ∃ C : ℝ,0≤C ∧ ∀ f∈fs,∀ a i,∀ h : I₀ → Fin («D»+2),∀ j≤N,∀ q∈K,
+      let row := fun t => (recursionPolynomial H f a i t).coeff (boundedMomentExponent («D»+1) h)
       ‖iteratedFDeriv ℝ j row q‖≤C ∧ ∀ v : Pos,∀ o : P,
         (v:ℝ)^j*‖iteratedFDeriv ℝ j (fun y => row ((v:ℝ)⁻¹ • (y-o))) (o+(v:ℝ) • q)‖≤C := by
   classical
   let A := Fin fs.length × Option I₀ × I₀
-  have pay (t : A) := compact_cartesian_jet_fee (boundedMomentExponent (σ:=I₀) (D+1))
+  have pay (t : A) := compact_cartesian_jet_fee (boundedMomentExponent (σ:=I₀) («D»+1))
     K compact inside op (recursionPolynomial H (fs.get t.1) t.2.1 t.2.2)
     (recursionPolynomial_smooth U H sh _ (sf _ (List.get_mem fs t.1)) t.2.1 t.2.2) N
   choose costs nonneg buy using pay
@@ -107,8 +130,8 @@ section Materials
 variable {S M Z : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-variable {F : M → Y₀} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ) {o : X₀} (c : KernelAtlasChart D.row (D.row o).ker o)
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+variable («D» : NormalMeanChart S k F e σ) {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o)
 
 /-- The original smooth family of ordinary physical marks on a patch.
 The two right covectors, two left stresses and Hessian are coordinates of
@@ -127,20 +150,20 @@ structure OrdinaryRecursionMaterial (Z : Type*) [NormedAddCommGroup Z] [NormedSp
   right_smooth : ∀ i,ContDiffOn ℝ ∞ (fun p => rightMark p i) domain
   left_smooth : ∀ i,ContDiffOn ℝ ∞ (fun p => leftMark p i) domain
   hessian_smooth : ∀ i j,ContDiffOn ℝ ∞ (fun p => hessian p i j) domain
-  sample : ∀ p∈domain,NativePhysicalSampleAt D.stress (D.metric (center p)) e₀.toBasis
-    (D.row (center p)) (fderiv ℝ D.row (center p)) (frequency p) (rightMark p) (leftMark p) (hessian p)
-  ordinary : ∀ p∈domain,Module.finrank ℝ (mixedStressPencil D.stress (D.row (center p)) (frequency p)).ker=2
+  sample : ∀ p∈domain,NativePhysicalSampleAt «D».stress («D».metric (center p)) (e₀).toBasis
+    («D».row (center p)) (fderiv ℝ «D».row (center p)) (frequency p) (rightMark p) (leftMark p) (hessian p)
+  ordinary : ∀ p∈domain,Module.finrank ℝ (mixedStressPencil «D».stress («D».row (center p)) (frequency p)).ker=2
 
 namespace OrdinaryRecursionMaterial
-variable {D c} (T : OrdinaryRecursionMaterial D c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
-variable (basis : Module.Basis κ ℝ (D.row o).ker)
+variable {«D» c} (T : OrdinaryRecursionMaterial «D» c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
+variable (basis : Module.Basis κ ℝ («D».row o).ker)
 
 def arrays (p : Z) : PrimaryStressArrays n κ :=
-  physicalStressArrays D.stress (F ∘ (e.symm : X₀ → M)) (nativeGraphRows D c basis (T.center p)) (T.frequency p)
+  physicalStressArrays «D».stress (F ∘ (e.symm : X₀ → M)) (nativeGraphRows «D» c basis (T.center p)) (T.frequency p)
 
 def symbol (p : Z) := Complex.I • (T.arrays basis p).carrier (T.center p)
 
-def left (p : Z) : Matrix (Fin 2) κ ℂ := fun i a => (nativeGraphLeft D c basis (T.leftMark p) i a:ℂ)
+def left (p : Z) : Matrix (Fin 2) κ ℂ := fun i a => (nativeGraphLeft «D» c basis (T.leftMark p) i a:ℂ)
 
 def projected (p : Z) := nativeProjectedColumn (T.hessian p) (T.center p) (T.arrays basis p).direction
   (T.left basis p) (nativeRightColumn (T.rightMark p))
@@ -187,7 +210,7 @@ theorem bufferedRows_read (s : ℕ) (p : Z) (hp : p∈T.domain) (b : ℝ) :
 
 /-- Same-section physical cancellation and grading. The inverse acts
 only on the original carrier image. -/
-theorem history_equations (sub : c.domain⊆D.domain)
+theorem history_equations (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
     (s : ℕ) (p : Z) (hp : p∈T.domain) (reserve : T.Divisors basis s p)
     (sec : ∀ y∈(T.symbol basis p).mulVecLin.range,
@@ -196,35 +219,33 @@ theorem history_equations (sub : c.domain⊆D.domain)
     vs.length=s+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish (T.operator basis p hp) vs := by
   let z := T.center p
   have hz := T.center_inside hp
-  let frame := nativeGraphFrame D c basis z hz
-  have eqRows := nativeGraphRows_same D c basis z hz
+  let frame := nativeGraphFrame «D» c basis z hz
+  have eqRows := nativeGraphRows_same «D» c basis z hz
   have sm := T.sample p hp
-  have eqLeft := nativeGraphLeft_same D c basis z hz (T.leftMark p) (fun i => (sm.2.1 i).1)
-  have pair := nativeGraph_projected_pair D c basis sub z hz (T.frequency p) (T.rightMark p)
+  have eqLeft := nativeGraphLeft_same «D» c basis z hz (T.leftMark p) (fun i => (sm.2.1 i).1)
+  have pair := nativeGraph_projected_pair «D» c basis sub z hz (T.frequency p) (T.rightMark p)
     (T.leftMark p) (T.hessian p) sm
   let R := T.sectionAt basis probe cols p
-  have sectionEq : ∀ y∈(Complex.I • physicalKernelSymbol D.stress (materialKernelRows D z frame)
-    (T.frequency p) z).mulVecLin.range, (Complex.I • physicalKernelSymbol D.stress
-      (materialKernelRows D z frame) (T.frequency p) z) *ᵥ (R *ᵥ y)=y := by
+  have sectionEq : ∀ y∈(Complex.I • physicalKernelSymbol «D».stress (materialKernelRows «D» z frame)
+    (T.frequency p) z).mulVecLin.range, (Complex.I • physicalKernelSymbol «D».stress
+      (materialKernelRows «D» z frame) (T.frequency p) z) *ᵥ (R *ᵥ y)=y := by
     rw [← eqRows]
     exact sec
-  have result := ordinary_whitened_physical_trace_with_section D s z (sub hz) (T.frequency p) (T.rightMark p)
-    (T.leftMark p) (T.hessian p) sm frame (normalChart_cokernel_dimension D z (sub hz) balance)
+  have result := ordinary_whitened_physical_trace_with_section «D» s z (sub hz) (T.frequency p) (T.rightMark p)
+    (T.leftMark p) (T.hessian p) sm frame (normalChart_cokernel_dimension «D» z (sub hz) balance)
     (T.ordinary p hp) R sectionEq (by
       intro i hi j hj
-      have h := reserve i hi j hj
-      change _≠0 at h
       rw [←pair.2.2.1,←pair.2.2.2]
-      exact h)
-  let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates (D.row z) frame
+      exact reserve i hi j hj)
+  let L : Matrix (Fin 2) κ ℂ := fun i a => (actualLeftCoordinates («D».row z) frame
     (T.leftMark p) (fun i => (sm.2.1 i).1) i a:ℂ)
   have leftEq : T.left basis p=L := by
-    funext i a
+    ext i a
     exact congrArg Complex.ofReal (congrFun (congrFun eqLeft i) a)
   have actual := And.intro result.1 (And.intro result.2.1 result.2.2.1)
   dsimp only [history,operator,symbol,arrays,physicalStressArrays,PrimaryStressArrays.inCoframe,
     PrimaryStressArrays.operators,coframe]
-  rw [show T.center p=z from rfl,eqRows,leftEq,show T.projected basis p=_ from pair.1]
+  rw [eqRows,leftEq,show T.projected basis p=_ from pair.1]
   exact actual
 
 end OrdinaryRecursionMaterial
@@ -235,34 +256,34 @@ section BufferedPurchase
 variable {S M Z : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-variable {F : M → Y₀} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-variable {D : NormalMeanChart S k F e σ} {o : X₀} {c : KernelAtlasChart D.row (D.row o).ker o}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+variable {«D» : NormalMeanChart S k F e σ} {o : E n} {c : KernelAtlasChart «D».row («D».row o).ker o}
 namespace OrdinaryRecursionMaterial
-variable (T : OrdinaryRecursionMaterial D c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
-variable (basis : Module.Basis κ ℝ (D.row o).ker)
+variable (T : OrdinaryRecursionMaterial «D» c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
+variable (basis : Module.Basis κ ℝ («D».row o).ker)
 variable {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ) (cols : Matrix I₀ τ ℂ)
 
 private theorem recurse_material_fst {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω O : Set Z} (inside : O⊆Ω)
     {f : Z → E} (hf : ContDiffOn ℝ ∞ f Ω) :
     ContDiffOn ℝ ∞ (fun q : Z × P => f q.1) (O ×ˢ univ) :=
-  hf.comp contDiffOn_fst (fun _ hq => inside hq.1)
+  hf.comp contDiffOn_fst (fun (q : Z × P) (hq : q∈O ×ˢ univ) => inside hq.1)
 
 private theorem recurse_lift_observer {Ω O : Set Z} (inside : O⊆Ω) (V : Set X₀)
     {f : Z × X₀ → ℂ} (hf : ContDiffOn ℝ ∞ f (Ω ×ˢ V)) :
     ContDiffOn ℝ ∞ (fun q : (Z × ℝ) × X₀ => f (q.1.1,q.2)) ((O ×ˢ univ) ×ˢ V) := by
-  apply hf.comp ((contDiff_fst.comp contDiff_fst).contDiffOn.prodMk contDiffOn_snd)
-  exact fun _ hq => ⟨inside hq.1.1,hq.2⟩
+  exact hf.comp ((contDiff_fst.comp contDiff_fst).contDiffOn.prodMk contDiffOn_snd)
+    (fun (q : (Z × ℝ) × X₀) (hq : q∈(O ×ˢ univ) ×ˢ V) => ⟨inside hq.1.1,hq.2⟩)
 
 /-- Joint regularity in the original mark and an independent real
 buffer. The actual matrix rows are differentiated in their observation
 argument before insertion at the moving center. -/
-theorem bufferedRows_smooth (sub : c.domain⊆D.domain)
-    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+theorem bufferedRows_smooth (sub : c.domain⊆«D».domain)
+    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (U : Set Z) (V : Set X₀) (ou : IsOpen U) (ov : IsOpen V) (within : U⊆T.domain)
     (centers : MapsTo (fun p => nativeForwardPoint (T.hessian p) (T.center p)) U V)
-    (observers : ∀ p∈U,∀ y∈V,nativeBackPoint (T.hessian p) y∈D.domain)
+    (observers : ∀ p∈U,∀ y∈V,nativeBackPoint (T.hessian p) y∈«D».domain)
     (unit : ∀ p∈U,(probe*T.symbol basis p*cols).det≠0)
     (s : ℕ) (reserve : ∀ p∈U,T.Divisors basis s p) :
     ∀ f∈T.bufferedRows basis probe cols s,SmoothColumnOn (U ×ˢ (univ : Set ℝ)) f := by
@@ -275,22 +296,22 @@ theorem bufferedRows_smooth (sub : c.domain⊆D.domain)
   let O := U ×ˢ (univ : Set ℝ)
   have positive (q : Z × ℝ) (hq : q∈O) :
       (twoColumnGram (nativeProjectedColumn (H q) (z q) (A q).direction (L q) (B q))).PosDef :=
-    (nativeGraph_projected_pair D c basis sub _ (T.center_inside (within hq.1)) _ _ _ _ (T.sample _ (within hq.1))).2.1
-  have sm := native_whitened_material_smooth O (ou.prod isOpen_univ) D.domain V ov s H z
+    (nativeGraph_projected_pair «D» c basis sub _ (T.center_inside (within hq.1)) _ _ _ _ (T.sample _ (within hq.1))).2.1
+  have sm := native_whitened_material_smooth O (ou.prod isOpen_univ) «D».domain V ov s H z
     (fun q => (A q).carrier) (fun q => (A q).connection) (fun q => (A q).direction) probe cols L B b
     (fun i j => recurse_material_fst within (T.hessian_smooth i j))
     (recurse_material_fst within T.center_smooth)
     (fun q hq => (T.sample _ (within hq.1)).2.2.1)
     (fun q hq => (T.sample _ (within hq.1)).2.2.2.2.1)
     (fun q hq => centers hq.1) (fun q hq => observers _ hq.1)
-    (fun a i => recurse_lift_observer within _ (nativeGraphSymbol_joint D c basis T.domain T.center
+    (fun a i => recurse_lift_observer within _ (nativeGraphSymbol_joint «D» c basis T.domain T.center
       T.frequency T.center_smooth T.center_inside T.frequency_smooth a i))
-    (fun a i => recurse_lift_observer within _ (nativeGraphConnection_joint D c basis T.domain T.center
+    (fun a i => recurse_lift_observer within _ (nativeGraphConnection_joint «D» c basis T.domain T.center
       T.center_smooth T.center_inside _ hG imm a i))
-    (fun l a i => recurse_lift_observer within _ (nativeGraphSymbol_joint D c basis T.domain T.center
+    (fun l a i => recurse_lift_observer within _ (nativeGraphSymbol_joint «D» c basis T.domain T.center
       (fun _ => InnerProductSpace.toDual ℝ X₀ (e₀ l)) T.center_smooth T.center_inside contDiffOn_const a i))
     (fun a i => recurse_material_fst within (Complex.ofRealCLM.contDiff.comp_contDiffOn
-      (nativeGraphLeft_smooth D c basis T.domain T.leftMark T.left_smooth a i)))
+      (nativeGraphLeft_smooth «D» c basis T.domain T.leftMark T.left_smooth a i)))
     (fun i => recurse_material_fst within (nativeRightColumn_smoothOn T.domain T.rightMark T.right_smooth i))
     (Complex.ofRealCLM.contDiff.comp_contDiffOn contDiffOn_snd)
     (fun q hq => unit _ hq.1) positive (fun q hq => reserve _ hq.1)
@@ -310,7 +331,7 @@ def BufferCoefficientPrice (s N : ℕ) (K : Set Z) (C : ℝ) : Prop :=
 /-- The finite nonresonance test is made on the original compact
 material set. Its positive minimum gives an open material collar at
 that order. The argument uses no measure-zero exclusion at observers. -/
-theorem exists_divisor_collar (sub : c.domain⊆D.domain)
+theorem exists_divisor_collar (sub : c.domain⊆«D».domain)
     (U K : Set Z) (op : IsOpen U) (within : U⊆T.domain)
     (compact : IsCompact K) (inside : K⊆U) (s : ℕ) (avoid : ∀ p∈K,T.Divisors basis s p) :
     ∃ O : Set Z,∃ margin > (0:ℝ),IsOpen O ∧ K⊆O ∧ O⊆U ∧
@@ -321,52 +342,40 @@ theorem exists_divisor_collar (sub : c.domain⊆D.domain)
   classical
   let C := T.projected basis
   have reg (i a) : ContDiffOn ℝ ∞ (fun p => C p i a) T.domain :=
-    nativeProjectedColumn_smoothOn T.domain D.domain T.hessian T.center
+    nativeProjectedColumn_smoothOn T.domain «D».domain T.hessian T.center
       (fun p => (T.arrays basis p).direction) (T.left basis) (fun p => nativeRightColumn (T.rightMark p))
       T.hessian_smooth T.center_smooth (fun p hp => sub (T.center_inside hp))
       (fun p hp => (T.sample p hp).2.2.1) (fun p hp => (T.sample p hp).2.2.2.2.1)
-      (fun l a i => nativeGraphSymbol_joint D c basis T.domain T.center
+      (fun l a i => nativeGraphSymbol_joint «D» c basis T.domain T.center
         (fun _ => InnerProductSpace.toDual ℝ X₀ (e₀ l)) T.center_smooth T.center_inside contDiffOn_const a i)
-      (fun a i => Complex.ofRealCLM.contDiff.comp_contDiffOn (nativeGraphLeft_smooth D c basis T.domain
+      (fun a i => Complex.ofRealCLM.contDiff.comp_contDiffOn (nativeGraphLeft_smooth «D» c basis T.domain
         T.leftMark T.left_smooth a i)) (nativeRightColumn_smoothOn T.domain T.rightMark T.right_smooth) i a
-  have branches := physical_branches_smooth reg (fun p hp =>
-    (nativeGraph_projected_pair D c basis sub _ (T.center_inside hp) _ _ _ _ (T.sample p hp)).2.1)
+  have branches := physical_branches_smooth (U := C) reg (fun p hp =>
+    (nativeGraph_projected_pair «D» c basis sub _ (T.center_inside hp) _ _ _ _ (T.sample p hp)).2.1)
   let I := Fin (3*s+n+1) × Fin (3*s+n+1)
   let g (i : I) (p : Z) := |((i.1.val:ℝ)+1)*spectralPlus (gramCross (C p)) (gramDet (C p))+
     ((i.2.val:ℝ)+1)*spectralMinus (gramCross (C p)) (gramDet (C p))|
   have cont (i : I) : ContinuousOn (g i) U :=
     (((continuousOn_const.mul branches.1.continuousOn).add
       (continuousOn_const.mul branches.2.continuousOn)).abs).mono within
-  have paid (i : I) : ∃ t > (0:ℝ),∀ p∈K,t≤g i p := by
-    by_cases ne : K.Nonempty
-    · obtain ⟨p,hp,low⟩ := compact.exists_isMinOn ne ((cont i).mono inside)
-      exact ⟨g i p,abs_pos.mpr (avoid p hp i.1 (by omega) i.2 (by omega)),fun q hq => isMinOn_iff.mp low q hq⟩
-    · exact ⟨1,zero_lt_one,fun p hp => False.elim (ne ⟨p,hp⟩)⟩
-  choose t pos lower using paid
-  let m := Finset.univ.inf' (show (Finset.univ : Finset I).Nonempty from Finset.univ_nonempty) t
-  have hm : 0<m := (Finset.lt_inf'_iff Finset.univ_nonempty).mpr (fun i _ => pos i)
-  let V := fun i : I => U ∩ (g i) ⁻¹' Ioi (m/2)
-  let O := U ∩ ⋂ i,V i
-  have ov (i : I) : IsOpen (V i) := (cont i).isOpen_inter_preimage op isOpen_Ioi
-  refine ⟨O,m/2,half_pos hm,op.inter (isOpen_iInter_of_finite ov),?_,inter_subset_left,?_⟩
-  · intro q hq
-    refine ⟨inside hq,mem_iInter.mpr (fun i => ⟨inside hq,?_⟩)⟩
-    exact ((half_lt_self hm).trans_le (Finset.inf'_le t (Finset.mem_univ i))).trans_le (lower i q hq)
-  · intro q hq i hi j hj
-    let ij : I := (⟨i,by omega⟩,⟨j,by omega⟩)
-    exact (mem_iInter.mp hq.2 ij).2
+  obtain ⟨O,margin,hm,opened,ko,ou,lower⟩ := recursion_finite_margin U K op compact inside g cont
+    (fun i p hp => abs_pos.mpr (avoid p hp i.1 (Nat.le_of_lt_succ i.1.isLt)
+      i.2 (Nat.le_of_lt_succ i.2.isLt)))
+  refine ⟨O,margin,hm,opened,ko,ou,?_⟩
+  intro q hq i hi j hj
+  exact lower q hq (⟨i,Nat.lt_succ_of_le hi⟩,⟨j,Nat.lt_succ_of_le hj⟩)
 
 /-- One compact purchase supplies coefficient derivatives and the
 observer estimates through independent orders N and J. The actual
 angular window must avoid the finite divisors through s. Buffer zero
 is a genuine endpoint of the purchase. -/
-theorem exists_buffered_history_price (sub : c.domain⊆D.domain)
+theorem exists_buffered_history_price (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
-    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (U : Set Z) (V : Set X₀) (ou : IsOpen U) (ov : IsOpen V) (within : U⊆T.domain)
     (centers : MapsTo (fun p => nativeForwardPoint (T.hessian p) (T.center p)) U V)
-    (observers : ∀ p∈U,∀ y∈V,nativeBackPoint (T.hessian p) y∈D.domain)
+    (observers : ∀ p∈U,∀ y∈V,nativeBackPoint (T.hessian p) y∈«D».domain)
     (unit : ∀ p∈U,(probe*T.symbol basis p*cols).det≠0)
     (sec : ∀ p∈U,∀ y∈(T.symbol basis p).mulVecLin.range,
       T.symbol basis p *ᵥ (T.sectionAt basis probe cols p *ᵥ y)=y)
@@ -420,8 +429,10 @@ theorem primaryNormalized_damping (H : Mat) (sym : H.transpose=H)
   intro W
   have read : primaryOffset (W z) d (W x)=W (primaryOffset z d x) := by
     simp only [primaryOffset,map_smul,map_sub]
+  have damp : ‖W (primaryOffset z d x)‖^2=2*primaryDamping H (primaryOffset z d x) :=
+    physicalCoframe_damping H sym pos _
   rw [primaryNormalized,mul_one,read,norm_smul,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _),
-    mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤2),physicalCoframe_damping H sym pos]
+    mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤2),damp]
   ring
 
 /-- Keep a Gaussian half after paying every polynomial observer jet of
@@ -435,7 +446,7 @@ theorem damped_primaryColumn_observation (H : Mat) (sym : H.transpose=H)
     let deg := 3*s+1
     PrimaryColumnJets J 1 (whitenedHessian H) Y b vs (A*(1+‖Y‖)^deg) →
     ∀ f∈normalizeHistory (b:ℂ) vs,∀ a i,∀ j≤J,
-      let read := fun y : X₀ => eval (fun t => (y t:ℂ))
+      let read := fun y : X₀ => MvPolynomial.eval (fun t => (y t:ℂ))
         (recursionPolynomial (fun _ : Unit => whitenedHessian H) (fun _ => f) a i ())
       ‖primaryCarrier H ξ z d x‖ * ‖iteratedFDeriv ℝ j read Y‖ ≤
         A*((deg.factorial:ℝ)*Real.exp 3)*Real.exp (-(primaryDamping H (primaryOffset z d x))/2) := by
@@ -468,11 +479,11 @@ variable {S M Z Θ V : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [MeasurableSpace Θ]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-variable {F : M → Y₀} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-variable {D : NormalMeanChart S k F e σ} {o : X₀} {c : KernelAtlasChart D.row (D.row o).ker o}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+variable {«D» : NormalMeanChart S k F e σ} {o : E n} {c : KernelAtlasChart «D».row («D».row o).ker o}
 namespace OrdinaryRecursionMaterial
-variable (T : OrdinaryRecursionMaterial D c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
-variable (basis : Module.Basis κ ℝ (D.row o).ker)
+variable (T : OrdinaryRecursionMaterial «D» c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
+variable (basis : Module.Basis κ ℝ («D».row o).ker)
 
 structure ImageWindow {τ : Type*} [Fintype τ] [DecidableEq τ]
     (probe : Matrix τ κ ℂ) (cols : Matrix I₀ τ ℂ) where
@@ -482,22 +493,22 @@ structure ImageWindow {τ : Type*} [Fintype τ] [DecidableEq τ]
   openObservers : IsOpen observers
   inside : parameters⊆T.domain
   centers : MapsTo (fun p => nativeForwardPoint (T.hessian p) (T.center p)) parameters observers
-  rays : ∀ p∈parameters,∀ y∈observers,nativeBackPoint (T.hessian p) y∈D.domain
+  rays : ∀ p∈parameters,∀ y∈observers,nativeBackPoint (T.hessian p) y∈«D».domain
   det : ∀ p∈parameters,(probe*T.symbol basis p*cols).det≠0
   inverse_image : ∀ p∈parameters,∀ y∈(T.symbol basis p).mulVecLin.range,
     T.symbol basis p *ᵥ (T.sectionAt basis probe cols p *ᵥ y)=y
 
 /-- Elect a single pivot and observation window using the original
 ordinary rank. Neither of them depends on the transport order or buffer. -/
-theorem exists_imageWindow (sub : c.domain⊆D.domain)
+theorem exists_imageWindow (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n) (p₀ : Z) (hit : p₀∈T.domain) :
     let rank := Module.finrank ℂ (T.symbol basis p₀).mulVecLin.range
     ∃ (probe : Matrix (Fin rank) κ ℂ) (cols : Matrix I₀ (Fin rank) ℂ)
       (W : T.ImageWindow basis probe cols),p₀∈W.parameters := by
-  obtain ⟨_,probe,cols,U,ou,here,within,unit,_,sec⟩ := exists_ordinary_material_pivot D c basis sub balance
+  obtain ⟨_,probe,cols,U,ou,here,within,unit,_,sec⟩ := exists_ordinary_material_pivot «D» c basis sub balance
     T.domain T.opened T.center T.frequency T.center_smooth T.center_inside T.frequency_smooth
     T.rightMark T.leftMark T.hessian T.sample T.ordinary p₀ hit
-  obtain ⟨A,B,oa,ob,ha,ai,centers,observations⟩ := exists_native_whitened_window U ou D.domain D.openDomain
+  obtain ⟨A,B,oa,ob,ha,ai,centers,observations⟩ := exists_native_whitened_window U ou «D».domain «D».openDomain
     T.hessian T.center (fun i j => (T.hessian_smooth i j).mono within) (T.center_smooth.mono within)
     (fun p hp => (T.sample p (within hp)).2.2.1) (fun p hp => (T.sample p (within hp)).2.2.2.2.1)
     p₀ here (sub (T.center_inside hit))
@@ -509,9 +520,9 @@ history directly on its early compact body. The last estimate reads the
 same physical carrier, including its strict Gaussian damping. -/
 theorem ImageWindow.exists_history_observer_price {τ : Type*} [Fintype τ] [DecidableEq τ]
     {probe : Matrix τ κ ℂ} {cols : Matrix I₀ τ ℂ} (W : T.ImageWindow basis probe cols)
-    (sub : c.domain⊆D.domain) (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
-    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+    (sub : c.domain⊆«D».domain) (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
+    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (s J N : ℕ) (K : Set Z) (ck : IsCompact K) (ki : K⊆W.parameters)
     (avoid : ∀ p∈K,T.Divisors basis s p) :
     ∃ A : ℝ,0≤A ∧ ∃ P : ℝ,0≤P ∧ T.BufferCoefficientPrice basis probe cols s N K P ∧
@@ -526,17 +537,15 @@ theorem ImageWindow.exists_history_observer_price {τ : Type*} [Fintype τ] [Dec
       ∀ b∈Icc (0:ℝ) 1,∀ d : Pos,∀ x : X₀,∀ f∈normalizeHistory (b:ℂ) vs,
         ∀ a i,∀ j≤J,
           let Y := primaryNormalized 1 (w z) d (w x)
-          let read := fun y : X₀ => eval (fun t => (y t:ℂ))
+          let read := fun y : X₀ => MvPolynomial.eval (fun t => (y t:ℂ))
             (recursionPolynomial (fun _ : Unit => H') (fun _ => f) a i ())
           ‖primaryCarrier H (T.frequency p) z d x‖*‖iteratedFDeriv ℝ j read Y‖≤
             A*(((3*s+1).factorial:ℝ)*Real.exp 3)*Real.exp (-primaryDamping H (primaryOffset z d x)/2) := by
   obtain ⟨O,margin,positive,op,ko,ow,collar⟩ := T.exists_divisor_collar basis sub W.parameters K
     W.openParameters W.inside ck ki s avoid
   have nonzero (p : Z) (hp : p∈O) : T.Divisors basis s p := by
-    intro i hi j hj zero
-    have h := collar p hp i hi j hj
-    rw [zero,abs_zero] at h
-    exact lt_asymm positive h
+    intro i hi j hj
+    exact abs_pos.mp (positive.trans (collar p hp i hi j hj))
   obtain ⟨A,hA,P,hP,coeff,rows⟩ := T.exists_buffered_history_price basis probe cols sub balance
     hG imm O W.observers op W.openObservers (ow.trans W.inside)
     (fun p hp => W.centers (ow hp)) (fun p hp => W.rays p (ow hp)) (fun p hp => W.det p (ow hp))
@@ -553,12 +562,12 @@ theorem ImageWindow.exists_history_observer_price {τ : Type*} [Fintype τ] [Dec
 site. Its carrier, two projected directions, right section and transport
 history are then fixed. A separate finite divisor window can be used
 at each order inside the already elected material body. -/
-theorem exists_recursion_lattice_metric (sub : c.domain⊆D.domain)
+theorem exists_recursion_lattice_metric (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
     (α : ℝ) (nz : σ≠0)
-    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (χ : X₀ → ℝ) (cχ : HasCompactSupport χ) (sχ : ContDiff ℝ ∞ χ) (oneχ : ∀ y,‖y‖<1 → χ y=1)
     (p₀ : Z) (hit : p₀∈T.domain) :
     let G := F ∘ (e.symm : X₀ → M)
@@ -585,8 +594,8 @@ theorem exists_recursion_lattice_metric (sub : c.domain⊆D.domain)
           (T.sample _ (hd l)).2.2.2.2.1 (T.frequency (p l)) (PhysicalSiteSampling.center r l.1) d ρ
           (T.history basis probe cols s (p l) (hd l)) im
         let field := R.field r d θ t (fun i a => q (i,a))
-        ForcingJet J v U {x} (primaryMetricVariation G (reconstructedPosition D.stress σ G field D.frame str) u w)
-          (cap*Real.sqrt count*C*‖D.stress.symm (symmetricSquareProduct X₀ u w)‖*
+        ForcingJet J v U {x} (primaryMetricVariation G (reconstructedPosition «D».stress σ G field «D».frame str) u w)
+          (cap*Real.sqrt count*C*‖«D».stress.symm (symmetricSquareProduct X₀ u w)‖*
             ((d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1)))*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
   intro G str rank
   obtain ⟨probe,cols,W,pIn⟩ := T.exists_imageWindow basis sub balance p₀ hit
@@ -594,7 +603,7 @@ theorem exists_recursion_lattice_metric (sub : c.domain⊆D.domain)
   intro base compact bi
   have bd : base⊆T.domain := bi.trans W.inside
   obtain ⟨radius,hr,centerWindow,read⟩ := exists_uniform_ball_lattice_metric (Θ:=Θ) (V:=V)
-    D c sub basis α nz phys imm T.domain base bd compact T.hessian T.frequency T.hessian_smooth
+    «D» c sub basis α nz phys imm T.domain base bd compact T.hessian T.frequency T.hessian_smooth
     T.frequency_smooth.continuousOn (fun p h => (T.sample p h).2.2.1)
     (fun p h => (T.sample p h).2.2.2.2.1) χ cχ sχ oneχ
   refine ⟨radius,hr,?_⟩
@@ -605,15 +614,15 @@ theorem exists_recursion_lattice_metric (sub : c.domain⊆D.domain)
   refine ⟨C,hC,P,hP,coeff,?_⟩
   intro r d v b rd db b1 fast sites hz count R key p hp hd same θ t cap hc centers x hx ρ hρ im u w
   let vs := fun l => T.history basis probe cols s (p l) (hd l)
-  apply metric r d v b rd db b1 fast sites hz count R key (fun l => kb (hp l)) θ t cap hc centers
-    x hx ρ hρ vs _ im u w
+  refine metric r d v b rd db b1 fast sites hz count R key (fun l => kb (hp l)) θ t cap hc centers
+    x hx ρ hρ vs ?_ im u w
   intro l W' H' rows' arrays' Y _
   have h := rows (p l) (hp l) (hd l)
   refine ⟨h.1,?_,h.2.2.1 (b:ℝ) ⟨b.property.le,b1⟩ Y⟩
   have cancel := h.2.1
   have eq : T.operator basis (p l) (hd l)=arrays'.operators 1 H' (W' (PhysicalSiteSampling.center r l.1)) := by
     dsimp only [operator,arrays]
-    rw [same l,nativeGraphRows_same D c basis _ (centerWindow (hz l.1.val l.1.property))]
+    rw [same l,nativeGraphRows_same «D» c basis _ (centerWindow (hz l.1.val l.1.property))]
   rw [←eq]
   exact cancel
 
