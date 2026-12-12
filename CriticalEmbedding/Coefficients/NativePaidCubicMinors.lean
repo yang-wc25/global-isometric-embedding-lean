@@ -1,3 +1,6 @@
+import CriticalEmbedding.ThirdBatch06.ContractionCoordinates
+import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
+import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
 import CriticalEmbedding.Coefficients.NativeFixedValueCubicElection
 
 /-! Successful contraction minors for the fast derivative of the
@@ -34,6 +37,75 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem recoverNormalizedPulse {l h : ℝ} (width : l < h) (t : ℝ) :
+    (l + (h - l) * t - l) / (h - l) = t := by
+  field_simp [(sub_pos.mpr width).ne'] <;> ring
+
+section PaidEntries
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.ThirdBatch06
+open scoped Matrix.Norms.Elementwise
+
+/-- Relabel the physical weak term in the derivative and add the paid term
+without changing either the curve or its parameter. -/
+private theorem paid_derivative_of_columns {I J W : Type*} [Fintype I] [Fintype J]
+    [AddCommGroup W] [Module ℝ W]
+    (names : J ≃ I) (actual elected : Module.Dual ℝ W) (same : actual = elected)
+    (velocity : I → W) (read : J → W) (agree : ∀ j, velocity (names j) = read j)
+    (mask square tangent : I → ℝ) (curve : ℝ → ℝ) (offset entry : ℝ)
+    (column : entry = ∑ j, mask (names j) * elected (read j) * square (names j) * tangent (names j))
+    (obs : HasDerivAt curve (offset + ∑ l, mask l * actual (velocity l) * square l * tangent l) 0) :
+    HasDerivAt curve (offset + entry) 0 := by
+  let row := fun l => mask l * actual (velocity l) * square l * tangent l
+  have total : entry = ∑ l, row l := by
+    rw [← names.sum_comp row]
+    simpa only [row,same,agree] using column
+  rw [total]
+  exact obs
+
+local notation "EntryTable" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
+
+/-- Use the unique transpose lifts at the reference point for every
+prescribed offset. The chosen residual agrees at that point, so the
+complete packet and every row representation persist. -/
+private theorem paid_tables_of_lifts {X R V G W : Type*} [AddCommGroup V] [Module ℝ V] {h : ℕ}
+    (q : X) (U : Set X) (residual : X → R) (base : R) (matchBase : residual q = base)
+    (packet : R → V →ₗ[ℝ] (Fin h → ℝ)) (polar : G × Fin 2 → V → ℝ)
+    (weak : (Fin h → ℝ) → W) (target : G × Fin 2 → W)
+    (lift : ∀ i, ∃! e : Fin h → ℝ,
+      (∀ t, ∑ j, e j * packet base t j = polar i t) ∧ weak e = target i)
+    (offset : (G × Fin 2 → Fin h → ℝ) → G × Fin 2 → EntryTable)
+    (response : X → G × Fin 2 → EntryTable)
+    (curve : X → (G × Fin 2 → Fin h → ℝ) → G × Fin 2 → Fin 2 → Fin 96 → Fin 96 → ℝ → ℝ)
+    (fixed : X → Prop)
+    (elect : ∀ B : G × Fin 2 → EntryTable, ∃ p ∈ U, fixed p ∧ residual p = residual q ∧
+      ∀ i : G, let w := contractionReadings (fun ν σ => (B + response p) (i,σ) ν)
+        (w.2.map Complex.re).det ≠ 0 ∧ (physicalEvaluationMinor w).det ≠ 0)
+    (price : ∀ p (e : G × Fin 2 → Fin h → ℝ), (∀ i, weak (e i) = target i) → ∀ i ν c a,
+      HasDerivAt (curve p e i ν c a) (offset e i ν c a + response p i ν c a) 0) :
+    ∃ p ∈ U, packet (residual p) = packet (residual q) ∧
+      ∃ (e : G × Fin 2 → Fin h → ℝ) (J : G × Fin 2 → EntryTable),
+        (∀ i t, ∑ j, e i j * packet (residual p) t j = polar i t) ∧
+        (∀ i, weak (e i) = target i) ∧
+        (∀ i ν c a, HasDerivAt (curve p e i ν c a) (J i ν c a) 0) ∧
+        ∀ i : G, let w := contractionReadings (fun ν σ => J (i,σ) ν)
+          (w.2.map Complex.re).det ≠ 0 ∧ (physicalEvaluationMinor w).det ≠ 0 := by
+  let e := fun i => Classical.choose (lift i).exists
+  have rep := fun i => Classical.choose_spec (lift i).exists
+  have selected : ∀ i, weak (e i) = target i := fun i => (rep i).2
+  obtain ⟨p,hp,_,same,tests⟩ := elect (offset e)
+  refine ⟨p,hp,congrArg packet same,e,offset e + response p,?_,selected,price p e selected,tests⟩
+  intro i t
+  rw [same,matchBase]
+  exact (rep i).1 t
+
+end PaidEntries
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -59,11 +131,13 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
+private local instance columnNormalComplete (x : M) : CompleteSpace (Nrm x) :=
+  FiniteDimensional.complete ℝ _
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -122,7 +196,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 
-open SignedPencils.P04
+open SignedPencils.P04 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
@@ -135,17 +209,17 @@ theorem materialMarkColumn_elected (width : lo<hi) (radius : OldLine n → M×�
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
     (v : UnitMark) (q : Parameter) (l : OldLine n) :
     materialMarkColumn (f := f) width.le radius B v q l =
-      electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray (materialRawDecode q)
+      SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray (materialRawDecode q)
         (fun _ => physicalPulseCoordinate width (sprayPulse lo hi width.le v.1.2)) l v.1.1 := by
   have time : physicalPulseCoordinate width (sprayPulse lo hi width.le v.1.2)=v.1.2 := by
     apply Subtype.ext
     change (lo+(hi-lo)*(v.1.2:ℝ)-lo)/(hi-lo)=(v.1.2:ℝ)
-    field_simp [(sub_pos.mpr width).ne'] <;> ring
+    exact recoverNormalizedPulse width _
   rw [time]
   apply ContinuousLinearMap.ext
   intro y
   exact (Nrm v.1.1).orthogonalProjectionOnto_mem_subspace_eq_self
-    (electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray
+    (SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray
       (materialRawDecode q) (fun _ => v.1.2) l v.1.1 y)
 
 theorem materialMarkColumn_velocity (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
@@ -154,7 +228,7 @@ theorem materialMarkColumn_velocity (ord : lo≤hi) (radius : OldLine n → M×�
       materialPairRead z (f := f) ord radius B v q j 1 := by
   simp only [fastFourierColumn,materialMarkColumn,materialPairRead,sprayTwoReads,Equiv.symm_apply_apply] <;> rfl
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -164,7 +238,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -204,41 +278,45 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
           (w.2.map Complex.re).det≠0 ∧ (physicalEvaluationMinor w).det≠0 := by
   intro v x A F Y ξ η direction
   let Λ := fun i : Fin N × Fin 2 => P.physicalWeakReading b q s hs imm onto (group i.1).u ((group i.1).rightPair i.2)
-  have lift (i : Fin N × Fin 2) : ∃ e : Fin h → ℝ,
-      (∀ t,∑ j,e j*F q v.2 t j=originalPolarRow x (ξ i.1) (η i.1 i.2) t) ∧ weakNormalCovector names basis e=Λ i := by
-    obtain ⟨e,⟨rep,weak⟩,_⟩ := P.signed_weak_vector b width q s hs imm onto gonto spray names basis
-      (group i.1).u ((group i.1).rightPair i.2)
-    refine ⟨e,?_,weak⟩
-    simpa only [F,A,materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep
-  choose e rep weak using lift
-  let offset (i : Fin N × Fin 2) (ν : Fin 2) (c a : Fin 96) :=
-    paidNormalCovector names (e i) (fastHeldRows «D» raw z d δ C code x (Y i.1 a) v.2
-      (mvfderiv IM (masterSlowMap axis raw) x (direction i.1 ν c)))
+  let elected := fun l => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+    width.le radius B spray (materialRawDecode (n := n) q)
+    (fun _ => physicalPulseCoordinate width (sprayPulse lo hi width.le v.1.2)) l x
+  let residual := fun cols : OldLine n → FourEnergy →L[ℝ] Nrm x =>
+    originalFourierResidual «D» raw z sf ds x (fun l => (cols l).toLinearMap) v.2
+  let speed := fun i ν c => mvfderiv IM (masterSlowMap axis raw) x (direction i ν c)
+  let offset (e : Fin N × Fin 2 → Fin h → ℝ) : Fin N × Fin 2 → Table := fun i ν c a =>
+    paidNormalCovector names (e i) (fastHeldRows «D» raw z d δ C code x (Y i.1 a) v.2 (speed i.1 ν c))
   let col (i : Fin N) (j : Label) := P.cubicMask s j • markedCubicColumn
     (fun k => kernelForm (Forms s) (C₀ q s hs imm) ((group i).leftVector k))
     (fun a => ((group i).rightPair a : Cov)) (P.cubicBeta s j)
-  obtain ⟨p,hp,_,same,tests⟩ := P.fixed_value_cubic_minors b imm q s hs regular spray onto τ sign S group free offset U hU
-  have full : F p v.2=F q v.2 := congrArg (completePacketOperator names basis (Hold (Kmark s)).toLinearMap) same
-  let V' := fun j => materialPairRead z (f := f) ord radius B v p j 1
-  let J := offset + maskedCubicReadings Λ col V'
-  refine ⟨p,hp,full,e,J,?_,weak,?_,tests⟩
-  · intro i t
-    rw [full]
-    exact rep i t
-  · intro i ν c a
-    let k := direction i.1 ν c
-    let row (l : OldLine n) := installedOptionalMask «D» sf ds l x * Λ i (fastFourierColumn z (A p) v.2 l) *
-      originalSquare (I := IM) x (terminalCovector «D» raw z x l) (Y i.1 a) * terminalCovector «D» raw z x l k
-    have obs := original_fast_normal_read «D» raw z m ρ sf θ d ds ε δ C code hf ord x (Kmark s).2.2
-      k v.2 (Y i.1 a) (A p) names basis (e i)
-    rw [weak] at obs
-    have entry := P.physical_cubic_readings b hf q s hs imm onto τ sign S group V' i ν c a
-    have sum : maskedCubicReadings Λ col V' i ν c a=∑ l,row l := by
-      rw [←(ℓ).sum_comp row]
-      simpa only [row,A,materialMarkColumn_velocity] using entry
-    change HasDerivAt _ (offset i ν c a+maskedCubicReadings Λ col V' i ν c a) 0
-    rw [sum]
-    exact obs
+  let H := materialPairRead z (f := f) ord radius B v
+  let V' := fun p j => H p j 1
+  exact paid_tables_of_lifts q U (fun p => residual (A p)) (residual elected)
+    (congrArg residual (funext (materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code
+      width radius B spray v q)))
+    (completePacketOperator names basis (Hold (Kmark s)).toLinearMap)
+    (fun i => originalPolarRow x (ξ i.1) (η i.1 i.2)) (weakNormalCovector names basis) Λ
+    (fun i => P.signed_weak_vector b width q s hs imm onto gonto spray names basis
+      (group i.1).u ((group i.1).rightPair i.2))
+    offset (fun p => maskedCubicReadings Λ col (V' p))
+    (fun p e i ν c a t => ∑ j, e i j * F p (torusLine v.2 (speed i.1 ν c) t) (Y i.1 a) j)
+    (fun p => ∀ j, H p j 0 = H q j 0)
+    (fun B₀ => P.fixed_value_cubic_minors b imm q s hs regular spray onto τ sign S group free B₀ U hU)
+    (fun p e weak i ν c a => paid_derivative_of_columns (ℓ)
+      (weakNormalCovector names basis (e i)) (Λ i) (weak i)
+      (fastFourierColumn z (A p) v.2) (V' p) (materialMarkColumn_velocity z (f := f) ord radius B v p)
+      (fun l => installedOptionalMask «D» sf ds l x)
+      (fun l => originalSquare (I := IM) x (terminalCovector «D» raw z x l) (Y i.1 a))
+      (fun l => terminalCovector «D» raw z x l (direction i.1 ν c))
+      (fun t => ∑ j, e i j * F p (torusLine v.2 (speed i.1 ν c) t) (Y i.1 a) j)
+      (offset e i ν c a) (maskedCubicReadings Λ col (V' p) i ν c a)
+      (P.physical_cubic_readings b hf q s hs imm onto τ sign S group (V' p) i ν c a)
+      (original_fast_normal_read «D» raw z m ρ sf θ d ds ε δ C code hf ord x (Kmark s).2.2
+        (direction i.1 ν c) v.2 (Y i.1 a) (A p) names basis (e i)))
 
-end Patch
+end MaterialPatchProofs
+#print axioms materialMarkColumn_elected
+#print axioms materialMarkColumn_velocity
+#print axioms MaterialKernelPatch.paid_fast_cubic_minors
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
