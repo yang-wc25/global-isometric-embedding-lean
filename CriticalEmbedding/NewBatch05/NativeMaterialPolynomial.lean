@@ -629,4 +629,117 @@ theorem native_polynomial_trial_uniform_right_inverse
       «D» raw z m ρ θ d ds δ C ε f Q (mark u) (J y)).trans ?_
     exact solve y
 
+private theorem scaledTrialLift {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (p : X → ℝ) {c C s : ℝ} (hc : 0 < c) (hC : 0 ≤ C) (hs : C < s * c)
+    (T R : X →L[ℝ] Y) (J : Y →L[ℝ] X) (right : RightInverse J T)
+    (price : ∀ y, p (J y) ≤ ‖y‖ / c) (err : ∀ w, ‖R w‖ ≤ C * p w) :
+    ∃ L : Y →L[ℝ] X, RightInverse L (R + s • T) ∧
+      ∀ y, p (L y) ≤ ‖y‖ / (s * c - C) := by
+  let U := (R + s • T).comp J
+  have spos : 0 < s := by
+    by_contra! hn
+    exact (not_lt_of_ge (mul_nonpos_of_nonpos_of_nonneg hn hc.le)) (hC.trans_lt hs)
+  have lower (y : Y) : (s * c - C) * ‖y‖ ≤ ‖U y‖ * c := by
+    have h : U y - R (J y) = s • y := by
+      change R (J y) + s • T (J y) - R (J y) = _
+      rw [right y, add_sub_cancel_left]
+    have h₁ := norm_sub_le (U y) (R (J y))
+    rw [h, norm_smul, Real.norm_of_nonneg spos.le] at h₁
+    have h₂ := mul_le_mul_of_nonneg_right (err (J y)) hc.le
+    have h₃ := mul_le_mul_of_nonneg_left ((le_div_iff₀ hc).mp (price y)) hC
+    linarith only [mul_le_mul_of_nonneg_right h₁ hc.le, h₂, h₃]
+  have inj : Injective U := by
+    intro y z he
+    by_contra hne
+    have h := lower (y - z)
+    rw [map_sub, he, sub_self, norm_zero, zero_mul] at h
+    exact (not_lt_of_ge h) (mul_pos (sub_pos.mpr hs) (norm_pos_iff.mpr (sub_ne_zero.mpr hne)))
+  let e := (LinearEquiv.ofBijective U.toLinearMap
+    ⟨inj, (LinearMap.injective_iff_surjective (f := U.toLinearMap)).mp inj⟩).toContinuousLinearEquiv
+  have hit (y : Y) : U (e.symm y) = y := e.apply_symm_apply y
+  refine ⟨J.comp e.symm.toContinuousLinearMap, hit, ?_⟩
+  intro y
+  have h := lower (e.symm y)
+  rw [hit] at h
+  refine (price (e.symm y)).trans ?_
+  exact (div_le_div_iff₀ hc (sub_pos.mpr hs)).mpr ((mul_comm _ _).trans_le h)
+
+set_option maxRecDepth 8192 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 3200000 in
+/-- For the same finite polynomial and all marked points, absorb a bounded normal
+term while retaining a linear lift with an explicit stress bound. -/
+theorem native_polynomial_trial_large_multiple
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse + 1) → M → ℝ)
+    (basis : Module.Basis (Fin n) ℝ GM)
+    (g : ContMDiffRiemannianMetric IM ∞ GM (TangentSpace IM : M → Type _))
+    (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((«D».beforePulse + 1) * colors n) → ℝ) (hn : 4 ≤ n) (hseg : lo < hi)
+    (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x))
+    (hraw : ∀ i, ContMDiff IM 𝓘(ℝ, ℝ) ∞ (raw i))
+    (hd : ∀ j, ContMDiff IM 𝓘(ℝ, ℝ) ∞ (d j))
+    (win : NativeExactHeldWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z m ρ sf θ d ds basis g lo hi δ C) :
+    let Npre := immersionNormalPrebundle (I := IM) f hf hinj
+    letI := Npre.totalSpaceTopology
+    letI := Npre.toFiberBundle
+    letI := Npre.toVectorBundle
+    letI : FiberBundle FG (Us f) := FiberBundle.pullback (B' := Slow) («F» := FG)
+      (E := fun x : M => V x →L[ℝ] (Eν f) x) πM
+    let gS := stressRiemannianMetric g
+    ∃ η : ℝ, 0 < η ∧ ∀ ε ∈ Ioc 0 η,
+      let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+        originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+      ∃ (κ : ℝ) (freqs : Finset (AngIdx → ℤ))
+        (a b : (AngIdx → ℤ) → (k : Slow) → V k.1 →L[ℝ] (Eν f) k.1),
+        0 < κ ∧
+        (∀ l : AngIdx → ℤ,
+          ContMDiff IK (ModelWithCorners.prod IK 𝓘(ℝ, FG)) ∞
+            (fun k => TotalSpace.mk' FG (E := Us f) k (a l k)) ∧
+          ContMDiff IK (ModelWithCorners.prod IK 𝓘(ℝ, FG)) ∞
+            (fun k => TotalSpace.mk' FG (E := Us f) k (b l k))) ∧
+        (∀ l ∉ freqs, ∀ k : Slow, a l k = 0 ∧ b l k = 0) ∧
+        let Q (k : PaidMark n M lo hi) : V k.1 →L[ℝ] (Eν f) k.1 :=
+          let s := (k.1, iccHomeoI lo hi hseg k.2.2)
+          ∑ l ∈ freqs, ((integerRowCharacter l k.2.1).cos • a l s +
+            (integerRowCharacter l k.2.1).sin • b l s)
+        let Trial := EnlargedEndpoint.trial (I := IM) (M := M) (n := n) (pos := pos)
+          (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε f
+          (ProbeRetraction.shadow (I := IM) (M := M) (n := n) (pos := pos)
+            (lo := lo) (hi := hi) «D» f Q)
+        ∀ (B s : ℝ), 0 ≤ B → B < s * (κ / 2) →
+          ∀ (k : PaidMark n M lo hi) (R : V k.1 →L[ℝ] (Eν f) k.1),
+          (∀ w : (Hold k).ker, ‖R w.val‖ ≤ B * Real.sqrt (gS.inner k.1 w.val w.val)) →
+          ∃ L : (Eν f) k.1 →L[ℝ] (Hold k).ker,
+            RightInverse L (R.comp (Hold k).ker.subtypeL + s • Trial k) ∧
+            ∀ y, Real.sqrt (gS.inner k.1 (L y).val (L y).val) ≤
+              ‖y‖ / (s * (κ / 2) - B) := by
+  classical
+  let Npre := immersionNormalPrebundle (I := IM) f hf hinj
+  let _ := Npre.totalSpaceTopology
+  let _ := Npre.toFiberBundle
+  let _ := Npre.toVectorBundle
+  let gS := stressRiemannianMetric g
+  obtain ⟨η,hη,paid⟩ := native_polynomial_trial_uniform_right_inverse
+    (M := M) (n := n) (pos := pos) (Nmin := Nmin) (code := code)
+    «D» raw z m ρ sf θ d ds basis g lo hi δ C hn hseg f hf hinj hraw hd win
+  refine ⟨η,hη,?_⟩
+  intro ε he Hold
+  obtain ⟨κ,freqs,a,b,hκ,smooth,supp,lifts⟩ := paid ε he
+  refine ⟨κ,freqs,a,b,hκ,smooth,supp,?_⟩
+  intro Q Trial B s hB hs k R err
+  obtain ⟨J,_,right,price⟩ := lifts k
+  let p (w : (Hold k).ker) := Real.sqrt (gS.inner k.1 w.val w.val)
+  refine scaledTrialLift p (half_pos hκ) hB hs (Trial k) (R.comp (Hold k).ker.subtypeL)
+    J right ?_ err
+  intro y
+  rw [norm_eq_sqrt_real_inner y]
+  exact price y
+
 end CriticalEmbedding.NewBatch05
