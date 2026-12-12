@@ -9,28 +9,30 @@ depth works for all surviving flags in the finite input. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory Set Filter Function
 open SingularSubdivision SingularSubdivision.Realization SingularSubdivision.SmallChains
 open NestedNormalFlags SignedSingular SupportedSingular
+open TwoOpenExcision (inside)
 open scoped Classical Topology Simplicial
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
 local notation "badM" => TopCat.of (Gᶜ : Set M)
-local notation "π" => (TopCat.ofHom (⟨Subtype.val,continuous_subtype_val⟩ : C(badM,M)))
+private def badInclusion : badM ⟶ M :=
+  TopCat.ofHom (⟨Subtype.val,continuous_subtype_val⟩ : C(badM,M))
 local notation "Γ" => nodes room
 local notation "gen₀" => NestedCarrierResolution.gen (𝟙 M) Γ
 local notation "labels" => NestedCarrierResolution.labelAtom (𝟙 M) Γ
 local notation "α" => NestedCarrierResolution.attach (𝟙 M) Γ
 local notation "ready" => NestedCarrierResolution.Enabled (𝟙 M) Γ
 
-abbrev BadLower := NestedCarrierResolution.AmbientBasis.FiniteLower π room
+abbrev BadLower := NestedCarrierResolution.AmbientBasis.FiniteLower (badInclusion G) room
 
 variable (oG : IsOpen G) (lower : BadLower G room)
 
-private def opensFor (R : badM → I) : Option badM → Set M
-  | none => G
-  | some x => interior (room (R x))
+private def opensFor (R : badM → I) (j : Option badM) : Set M :=
+  j.elim G (fun x => interior (room (R x)))
 
 include oG in
 private theorem opensFor_open (R : badM → I) (j : Option badM) : IsOpen (opensFor G room R j) := by
@@ -57,7 +59,7 @@ theorem refined_ready [T2Space M] {r k : ℕ} (z : Raw room r k) :
   let old (j : L) := j.val.labels 0
   have closed (j : L) : IsClosed (F j) := (isCompact_range (TopCat.toSSetObjEquiv M _ j.val.simplex).continuous).isClosed
   have sub (j : L) : F j⊆room (old j) := j.val.fits
-  choose R hit below using NestedCarrierResolution.AmbientBasis.finite_room_cut π room lower F closed old sub
+  choose R hit below using NestedCarrierResolution.AmbientBasis.finite_room_cut (badInclusion G) room lower F closed old sub
   let U := opensFor G room R
   have op := opensFor_open G room oG R
   have all := opensFor_cover G room R hit
@@ -65,7 +67,7 @@ theorem refined_ready [T2Space M] {r k : ℕ} (z : Raw room r k) :
   let pick : Simplex M k → Option I := choiceFor G room R
   refine ⟨pick,Finset.univ.sup depth,?_⟩
   intro m hm
-  let T := Finsupp.supported ℤ ℤ {s : Atom room r k | Good G room s ∨ ready pick s}
+  let T := Finsupp.supported ℤ ℤ (setOf (fun s : Atom room r k => Good G room s ∨ ready pick s))
   let transform := NestedCarrierResolution.onSheets (𝟙 M) Γ (fun Y => refineChain Y m k) r
   have each (s : Atom room r k) (hs : s∈z.support) : transform (gen₀ s)∈T := by
     let j : L := ⟨s,hs⟩
@@ -92,7 +94,8 @@ theorem refined_ready [T2Space M] {r k : ℕ} (z : Raw room r k) :
           have trace : range (TopCat.toSSetObjEquiv M _ γ)⊆F j := by
             rintro _ ⟨u,rfl⟩
             exact ⟨affineMap v u,by dsimp [γ]; rw [reparam_map] <;> rfl⟩
-          have p := mem_range_self (f := TopCat.toSSetObjEquiv M _ γ) (.single (0 : Fin (k+1)))
+          have p : TopCat.toSSetObjEquiv M _ γ (.single 0) ∈ range (TopCat.toSSetObjEquiv M _ γ) :=
+            ⟨.single 0,rfl⟩
           refine ⟨R yes.choose,?_,below _ j ⟨_,within p,trace p⟩,?_⟩
           · change choiceFor G room R atomV.simplex=_
             rw [eq,choiceFor,dif_pos yes]
@@ -104,10 +107,15 @@ theorem refined_ready [T2Space M] {r k : ℕ} (z : Raw room r k) :
       exact Finsupp.single_mem_supported ℤ 1 test
     have support := map_supported (boxed k (shrink k^m)) T readV entry _ (iterated_standard_box k m)
     rw [←NestedCarrierResolution.attach_lift (𝟙 M) Γ s]
-    change NestedCarrierResolution.onSheets (𝟙 M) Γ _ r (α s.labels k (atom b))∈T
-    rw [NestedCarrierResolution.onSheets_attach,←read_standard V b,refineChain_read]
+    change NestedCarrierResolution.onSheets (𝟙 M) Γ (fun Y => refineChain Y m k) r (α s.labels k (atom b))∈T
+    rw [NestedCarrierResolution.onSheets_attach]
+    change α s.labels k (refineChain V m k (atom b))∈T
+    rw [←read_standard V b,refineChain_read]
     exact support
-  exact map_supported (↑z.support : Set (Atom room r k)) T transform each z (Finsupp.mem_supported_support ℤ z)
+  have supported := map_supported (↑z.support : Set (Atom room r k)) T transform each z
+    (Finsupp.mem_supported_support ℤ z)
+  intro a ha
+  exact (Finsupp.mem_supported ℤ _).mp supported ha
 
 include oG lower in
 /-- A full relative chain needs only a bad-point rectangle or the
@@ -144,7 +152,8 @@ theorem unlabelled_after_refining {k : ℕ} (z : RelativeSmallChains.FullGroup G
       simp only [f,LinearMap.sub_apply,LinearMap.comp_apply,NestedCarrierResolution.startRaw_atom,eq,map_zero,
         LinearMap.id_apply,zero_sub]
       exact (inside M G k).neg_mem (Finsupp.single_mem_supported ℤ 1 within)
-  have hw := map_supported _ (inside M G k) f condition w (mesh m hm)
+  have hw := map_supported (setOf fun σ : Simplex M k =>
+    ∃ j, range (TopCat.toSSetObjEquiv M _ σ) ⊆ U j) (inside M G k) f condition w (mesh m hm)
   exact ⟨project G room 0 k (NestedCarrierResolution.startRaw (𝟙 M) Γ pick w),
     (Submodule.Quotient.eq _).mpr hw⟩
 
