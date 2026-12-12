@@ -840,9 +840,15 @@ private def directionOfFrame (F : K →ₗ[ℝ] ScalarForm) : X →L[ℝ] (X →
         exact (congrArg enc h).trans (enc.map_smul r _) }
   A.toContinuousLinearMap
 
+private def frameCoordinateReader {A B : Type*}
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (f : A →ₗ[ℝ] B) :
+    CubicKernelCoordinates A →L[ℝ] B :=
+  let L : CubicKernelCoordinates A →ₗ[ℝ] B := f.comp (cubicKernelCoordinatesEquiv A).symm.toLinearMap
+  L.toContinuousLinearMap
+
 private def frameDirectionReader :
     CubicKernelCoordinates (K →ₗ[ℝ] ScalarForm) →L[ℝ] (X →L[ℝ] (X →L[ℝ] Out)) :=
-  let e := cubicKernelCoordinatesEquiv (K →ₗ[ℝ] ScalarForm)
   let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ K)
   let raw : (K →ₗ[ℝ] ScalarForm) →ₗ[ℝ] (X →L[ℝ] (X →L[ℝ] Out)) :=
     { toFun := directionOfFrame
@@ -862,13 +868,20 @@ private def frameDirectionReader :
         have h : ((r • a).flip u).flip v = r • (a.flip u).flip v :=
           LinearMap.ext fun _ => rfl
         exact (congrArg enc h).trans (enc.map_smul r _) }
-  (raw.comp e.symm.toLinearMap).toContinuousLinearMap
+  frameCoordinateReader (A := K →ₗ[ℝ] ScalarForm) (B := X →L[ℝ] (X →L[ℝ] Out)) raw
 
 private theorem frameDirectionReader_apply (F : K →ₗ[ℝ] ScalarForm) (u v : X) :
     frameDirectionReader (X := X) (K := K) (cubicKernelCoordinatesEquiv _ F) u v =
       cubicKernelCoordinatesEquiv (Module.Dual ℝ K) ((F.flip u).flip v) := by
   let e := cubicKernelCoordinatesEquiv (K →ₗ[ℝ] ScalarForm)
   exact congrArg (fun T : K →ₗ[ℝ] ScalarForm => directionOfFrame T u v) (e.symm_apply_apply F)
+
+private theorem frameReaderPost {Z A B : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (L : A →L[ℝ] B)
+    (F : Z → A) (z : Z) (hf : ContDiffAt ℝ ∞ F z) :
+    ContDiffAt ℝ ∞ (fun w => L (F w)) z :=
+  L.contDiff.contDiffAt.comp z hf
 
 end PackedPencil
 
