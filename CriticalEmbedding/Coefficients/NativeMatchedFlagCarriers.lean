@@ -33,6 +33,81 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+section AbstractRooms
+
+open CategoryTheory CategoryTheory.Limits IntegralOrientationCover
+  MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
+  FlagStarRows.ClosedIncidence NormalHomologyCostalk LocalRelativeHomology
+
+private theorem coveredNearPoint {B I X : Type} [TopologicalSpace X] [TopologicalSpace B]
+    {L : B → Type} [∀ b,AddCommGroup (L b)] (S : Atlas (ι := I) L)
+    (i : I) (U : Set X) (m : C(X,B)) (w : Atlas.PullbackTotal S m)
+    («near» : U ∈ 𝓝 w.val.1) (center : m w.val.1 ∈ S.domain i) :
+    markedSet S i U m ∈ 𝓝 w := by
+  have cont : Continuous (fun z : Atlas.PullbackTotal S m => z.val.1) :=
+    continuous_fst.comp continuous_subtype_val
+  exact inter_mem (cont.continuousAt «near»)
+    ((m.continuous.comp cont).continuousAt ((S.opens i).mem_nhds center))
+
+variable {B I D₁ D₂ X Y : Type} [TopologicalSpace B] [TopologicalSpace D₁] [TopologicalSpace D₂]
+    [TopologicalSpace X] [TopologicalSpace Y] {L : B → Type} [∀ b,AddCommGroup (L b)]
+    (S : Atlas (ι := I) L) (i : I) (j : C(D₁,D₂)) (m : C(D₂,B)) (p : D₁ → X) (q : D₂ → Y)
+
+private def roomsOverMap (f : C(X,Y)) (U : Set X) (V : Set Y)
+    (comp : ∀ z, f (p z) = q (j z)) (hit : MapsTo f U V) :
+    Rooms (fullFlip S (m.comp j)) (fullFlip S m)
+      (TopCat.ofHom (globalLift S (m.comp j) m j (fun _ => rfl))) (TopCat.ofHom f) where
+  small := ⟨(markedSet S i (p ⁻¹' U) (m.comp j),U),invariant S i (p ⁻¹' U) (m.comp j)⟩
+  large := ⟨(markedSet S i (q ⁻¹' V) m,V),invariant S i (q ⁻¹' V) m⟩
+  cover_maps := by
+    intro w hw
+    change q (j w.val.1) ∈ V ∧ m (j w.val.1) ∈ S.domain i
+    rw [← comp]
+    exact ⟨hit hw.1,hw.2⟩
+  parameter_maps := hit
+
+private theorem supportsOverMap (cp : Continuous p) (cq : Continuous q) (x : D₁)
+    (U : Set X) (V : Set Y) (N : Set X) (M : Set Y)
+    (bounds : U ∈ 𝓝 (p x) ∧ U ⊆ N ∧ V ∈ 𝓝 (q (j x)) ∧ V ⊆ M)
+    (mark : B) (read : (m.comp j) x = mark) (inChart : mark ∈ S.domain i)
+    (w : Atlas.PullbackTotal S (m.comp j)) (here : w.val.1 = x) :
+    markedSet S i (p ⁻¹' U) (m.comp j) ∈ 𝓝 w ∧
+    markedSet S i (q ⁻¹' V) m ∈ 𝓝 (globalLift S (m.comp j) m j (fun _ => rfl) w) ∧
+    U ⊆ N ∧ V ⊆ M := by
+  have nearS : p ⁻¹' U ∈ 𝓝 w.val.1 := by
+    rw [here]
+    exact cp.continuousAt bounds.1
+  have nearL : q ⁻¹' V ∈ 𝓝 (j w.val.1) := by
+    rw [here]
+    exact cq.continuousAt bounds.2.2.1
+  have root : (m.comp j) w.val.1 ∈ S.domain i := by
+    rw [here,read]
+    exact inChart
+  exact ⟨coveredNearPoint S i _ _ w nearS root,
+    coveredNearPoint S i _ m (globalLift S (m.comp j) m j (fun _ => rfl) w) nearL root,
+    bounds.2.1,bounds.2.2.2⟩
+
+private theorem positiveRoomDegree (k : ℕ) : 0 < k+1-k/20 := by omega
+
+private theorem realizedRoomOff {P Z T : Type} [TopologicalSpace T]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    {F : P → Z} {a : P} {O : Set P} (H : ResidualCoordinates F a O)
+    (A : Set P) (good : ∀ v ∈ H.chart.source, v ∈ A ↔ (H.chart v).2 ≠ 0)
+    (r : RadiusPair H) (e : OpenPartialHomeomorph P T) (W G : Set T)
+    (src : (neighborhood H r).val ⊆ e.source)
+    (keep : MapsTo e (neighborhood H r).val W)
+    (overGood : ∀ v ∈ (neighborhood H r).val, v ∈ A ↔ e v ∈ G)
+    (c : ℕ) (pos : 0 < c) (dim : Module.finrank ℝ Z = c) (k : ℕ) (above : c < k) :
+    IsZero ((integral k).obj (neighborhoodPair ((Subtype.val : W → T) ⁻¹' G)
+      (realized e W (neighborhood H r).val))) := by
+  let ch := chartPair e src keep overGood
+  have zero := NormalHomologyDegrees.original_off Z c pos dim k above.ne'
+  have disk := NormalHomologyCostalk.model H A good r k
+  exact IsZero.of_iso (IsZero.of_iso zero disk) ((integral k).mapIso ch.symm)
+
+end AbstractRooms
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -183,11 +258,9 @@ local notation "maps" => EnergySliceProductCharts.maps_rooms (f := f) (lo := lo)
 
 /-- The four supports remember the actual cover domain and parameter
 region on each side. Both horizontal arrows are the original ones. -/
-def rooms : Rooms τ υ φ inclP where
-  small := ⟨(sS,rS),invariant full T.markChart locS ν⟩
-  large := ⟨(sL,rL),invariant full T.markChart locL μ⟩
-  cover_maps := fun _ hz => ⟨maps hz.1,hz.2⟩
-  parameter_maps := maps
+def rooms : Rooms τ υ φ inclP :=
+  roomsOverMap full T.markChart inclD μ (Subtype.val : smallDisc → ↥retainedZeroSet)
+    (Subtype.val : Disc → ↥remaining) (inclP).hom rS rL (fun _ => rfl) maps
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
@@ -196,35 +269,25 @@ theorem covered_near {B₁ I₁ X : Type} [TopologicalSpace X] [TopologicalSpace
     (i : I₁) (U : Set X) (m₀ : C(X,B₁)) (w : Atlas.PullbackTotal S m₀)
     («near» : U∈𝓝 w.val.1) (center : m₀ w.val.1∈S.domain i) :
     markedSet S i U m₀∈𝓝 w := by
-  have cont : Continuous (fun w : Atlas.PullbackTotal S m₀ => w.val.1) :=
-    continuous_fst.comp continuous_subtype_val
-  exact inter_mem (cont.continuousAt «near»)
-    ((m₀.continuous.comp cont).continuousAt ((S.opens i).mem_nhds center))
+  exact coveredNearPoint S i U m₀ w «near» center
 
 theorem center_mark : ν p=(H).mark := by
-  have hit := mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R canonical (fDisc p)
-  exact fullEnergy_root_singleton (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a (H).basis 0 (p).val.property
-    (H).mark (H).center_hit _ hit
+  exact (mark_unique (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c R canonical (fDisc p) (H).mark (H).center_hit).symm
 
 /-- The actual two marked supports are neighborhoods of each lift of
 the selected root, and are bounded by the original requested rooms. -/
 theorem supports_at_center (w : Atlas.PullbackTotal full ν) (here : w.val.1=p) :
     (F T).small.val.1∈𝓝 w ∧ (F T).large.val.1∈𝓝 (φ w) ∧
     (F T).small.val.2⊆T.first.val ∧ (F T).large.val.2⊆T.second.val := by
-  obtain ⟨nearS,insideS,nearL,insideL⟩ := EnergySliceProductCharts.cofinal_rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR p H T.first T.second T.boxes
-  have root : ν w.val.1=(H).mark := (congrArg ν here).trans
-    (center_mark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
-  have mark : ν w.val.1∈(full).domain T.markChart := root.symm ▸ T.center_chart
-  have sourceNear : rS∈𝓝 w.val.1.val := by
-    simpa only [here] using nearS
-  have targetNear : rL∈𝓝 (inclP w.val.1.val) := by
-    simpa only [here] using nearL
-  have s₀ : locS∈𝓝 w.val.1 := continuous_subtype_val.continuousAt sourceNear
-  have l₀ : locL∈𝓝 (fDisc w.val.1) :=
-    continuous_subtype_val.continuousAt targetNear
-  have targetMark : μ (fDisc w.val.1)∈(full).domain T.markChart := mark
-  exact ⟨covered_near full T.markChart locS ν w s₀ mark,
-    covered_near full T.markChart locL μ (φ w) l₀ targetMark,insideS,insideL⟩
+  exact supportsOverMap full T.markChart inclD μ (Subtype.val : smallDisc → ↥retainedZeroSet)
+    (Subtype.val : Disc → ↥remaining) continuous_subtype_val continuous_subtype_val p
+    rS rL T.first.val T.second.val
+    (EnergySliceProductCharts.cofinal_rooms (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR p H T.first T.second T.boxes)
+    (H).mark (center_mark (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
+    T.center_chart w here
 
 /-- A new member of the common flag index can be chosen at any
 original retained root in arbitrarily prescribed rooms on both sides. -/
@@ -247,14 +310,11 @@ theorem cofinal (w : Atlas.PullbackTotal full ν) (U : Neighborhood w.val.1.val)
 parameter room, by its original chart isomorphism to the normal disk. -/
 theorem original_room_off (j : ℕ) (above : cDim<j) :
     IsZero (Group (NestedNormalFlags.region υ trueGood (F T).large) j) := by
-  have inSource : Bl⊆(eL).source := fun _ _ => ⟨mem_univ _,mem_univ _⟩
-  have overGood : ∀ y∈Bl,y∈good a ↔ (eL) y∈ambientGood := fun y hy =>
-    ⟨fun h => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-      ((eL) y).1 ((eL) y).2 (T.boxes.keepLarge hy)).1,h⟩,And.right⟩
-  let ch := chartPair eL inSource T.boxes.keepLarge overGood
-  let disk := fullIso (H).big (good a) (H).target_good (j₀).s (j₀).r (j₀).hs (j₀).hr (j₀).box j
-  have z₀ := original_off (H).germ.read.toLinearMap.ker cDim (by omega) (H).dimension j above.ne'
-  exact IsZero.of_iso (IsZero.of_iso z₀ disk) ((integral j).mapIso ch.symm)
+  exact realizedRoomOff (H).big (good a) (H).target_good j₀ eL remaining ambientGood
+    (fun _ _ => ⟨mem_univ _,mem_univ _⟩) T.boxes.keepLarge
+    (fun y hy => ⟨fun h => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R ((eL) y).1 ((eL) y).2 (T.boxes.keepLarge hy)).1,h⟩,And.right⟩)
+    cDim (positiveRoomDegree n) (H).dimension j above
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.cofinal
