@@ -58,9 +58,15 @@ private def directionOfFrame (F : K →ₗ[ℝ] ScalarForm) : X →L[ℝ] (X →
         exact (congrArg enc h).trans (enc.map_smul r _) }
   A.toContinuousLinearMap
 
+private def frameCoordinateReader {A B : Type*}
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (f : A →ₗ[ℝ] B) :
+    CubicKernelCoordinates A →L[ℝ] B :=
+  let L : CubicKernelCoordinates A →ₗ[ℝ] B := f.comp (cubicKernelCoordinatesEquiv A).symm.toLinearMap
+  L.toContinuousLinearMap
+
 private def frameDirectionReader :
     CubicKernelCoordinates (K →ₗ[ℝ] ScalarForm) →L[ℝ] (X →L[ℝ] (X →L[ℝ] Out)) :=
-  let e := cubicKernelCoordinatesEquiv (K →ₗ[ℝ] ScalarForm)
   let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ K)
   let raw : (K →ₗ[ℝ] ScalarForm) →ₗ[ℝ] (X →L[ℝ] (X →L[ℝ] Out)) :=
     { toFun := directionOfFrame
@@ -80,13 +86,20 @@ private def frameDirectionReader :
         have h : ((r • a).flip u).flip v = r • (a.flip u).flip v :=
           LinearMap.ext fun _ => rfl
         exact (congrArg enc h).trans (enc.map_smul r _) }
-  (raw.comp e.symm.toLinearMap).toContinuousLinearMap
+  frameCoordinateReader (A := K →ₗ[ℝ] ScalarForm) (B := X →L[ℝ] (X →L[ℝ] Out)) raw
 
 private theorem frameDirectionReader_apply (F : K →ₗ[ℝ] ScalarForm) (u v : X) :
     frameDirectionReader (X := X) (K := K) (cubicKernelCoordinatesEquiv _ F) u v =
       cubicKernelCoordinatesEquiv (Module.Dual ℝ K) ((F.flip u).flip v) := by
   let e := cubicKernelCoordinatesEquiv (K →ₗ[ℝ] ScalarForm)
   exact congrArg (fun T : K →ₗ[ℝ] ScalarForm => directionOfFrame T u v) (e.symm_apply_apply F)
+
+private theorem frameReaderPost {Z A B : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] (L : A →L[ℝ] B)
+    (F : Z → A) (z : Z) (hf : ContDiffAt ℝ ∞ F z) :
+    ContDiffAt ℝ ∞ (fun w => L (F w)) z :=
+  L.contDiff.contDiffAt.comp z hf
 
 end PackedPencil
 
@@ -216,6 +229,27 @@ local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 150000
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance schurContBilinearGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance schurContBilinearSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance schurContOperatorGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance schurContOperatorSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -264,8 +298,8 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
   let embed (x : P.schurAugmentedSource d₀) := P.movingSchurEmbedding b s₀ hs (P.augmentedMark x)
   let rep (x : P.schurAugmentedSource d₀) : C₀.ker →ₗ[ℝ] W₀ := J.symm (χ x).2.1
   let T (x : P.schurAugmentedSource d₀) := (embed x).comp (rep x)
-  let A (x : P.schurAugmentedSource d₀) :=
-    frameDirectionReader (X := Cov) (K := C₀.ker) (cubicKernelCoordinatesEquiv _ (T x))
+  let A (x : P.schurAugmentedSource d₀) : Cov →L[ℝ] (Cov →L[ℝ] Y) :=
+    frameDirectionReader (X := Cov) (K := C₀.ker) (cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov) (T x))
   have read (x : P.schurAugmentedSource d₀) (u v : Cov) : A x u v=enc (((T x).flip u).flip v) :=
     frameDirectionReader_apply (X := Cov) (K := C₀.ker) (T x) u v
   have smχ := (P.augmentedSchurReadout_regular b x₀ h₀ imm).1
@@ -284,7 +318,10 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
     have st : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (T w)) x :=
       smoothComposedCoordinates (A := ↥C₀.ker) (B := ↥W₀) (E := LinearMap.BilinForm ℝ Cov)
         embed rep x emb rp
-    exact ((frameDirectionReader (X := Cov) (K := C₀.ker)).contDiff.contDiffAt.comp x st).contDiffWithinAt
+    exact (frameReaderPost (A := CubicKernelCoordinates (C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov))
+      (B := Cov →L[ℝ] (Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker)))
+      (frameDirectionReader (X := Cov) (K := C₀.ker))
+      (fun w => cubicKernelCoordinatesEquiv _ (T w)) x st).contDiffWithinAt
   have baseRep : rep x₀ = C₀.ker.subtype := by
     have h : (χ x₀).2.1 = J C₀.ker.subtype :=
       congrArg Prod.fst (congrArg Prod.snd (P.augmentedSchurReadout_center b x₀ h₀ imm))
@@ -311,7 +348,7 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
     exact (DFunLike.congr_fun h Q).trans
       (congrArg (fun L : C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov => L Q u v) col.symm)
   refine ⟨?_,fun v Q => evaluates Q v⟩
-  exact kernelInDualCoordinates enc (fun Q => e (e₀.symm Q))
+  exact kernelInDualCoordinates (X := Cov) (A := ↥C₀.ker) (B := ↥C'.ker) (E := Y) enc (fun Q => e (e₀.symm Q))
     (e.surjective.comp e₀.symm.surjective) (A x u)
     (pencilAt (Forms b P s) C' u) (fun v Q => evaluates Q v)
 
@@ -360,7 +397,8 @@ theorem MaterialKernelPatch.continue_regular_groups_on_material
   let U := {v : ChartSpace | (q,v)∈P.rawSource}
   have openU : IsOpen U := P.raw_submersion.1.preimage (continuous_const.prodMk continuous_id)
   have sm : ContDiff ℝ ∞ inc := contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
-  have sA : ContDiffOn ℝ ∞ (A ∘ inc) U := cert.1.comp sm.contDiffOn (fun v hv => P.fixedRotationMark_in q v hv)
+  have maps : MapsTo inc U (P.augmentedDomain 0) := fun v hv => P.fixedRotationMark_in q v hv
+  have sA : ContDiffOn ℝ ∞ (A ∘ inc) U := cert.1.comp sm.contDiffOn maps
   exact continueInActualKernels W₀ C₀ F square (A ∘ inc) a U openU ha sA cert.2.1 guard op center
     (fun x h u => rightAt (Forms b P (s x))
       (P.cubicCompression b q (s x) (P.within_support (materialRawDecode (n := n) q,x) h) imm) u)
