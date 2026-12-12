@@ -194,8 +194,15 @@ theorem indexed_funded_chart_window {N : ℕ} (room : d+(«D».beforePulse+1)=N)
     z choices raw hr ρ sf θ dcut ds σ hsf hds hd outer inner layer ψ sub code mix
     ε strength hstrength weights P hP weak hn hw unit e he K U compact opened seen chart debit J B a C ha hC
     (@firsts) phases pulse fund positive
-  obtain ⟨coef,coefPos,proj,projPos,mask,works⟩ := offer
-  refine ⟨coef,coefPos,proj,projPos,mask,?_⟩
+  -- Select each witness from the same stored response. The later
+  -- chart and graph do not participate in any of these three choices.
+  let coef : Label four → ℝ := Exists.choose offer
+  have coefSpec := Exists.choose_spec offer
+  let proj : ℝ := Exists.choose coefSpec.2
+  have projSpec := Exists.choose_spec coefSpec.2
+  let mask : Label four → ℝ := Exists.choose projSpec.2
+  have works := Exists.choose_spec projSpec.2
+  refine ⟨coef,coefSpec.1,proj,projSpec.1,mask,?_⟩
   intro slots cov initial u b δ hu hb hi door source r rp slope cap small slopePos T cols F heights μp st ctr bank pre post
     doors readings L physical phase size main charges paid bounded center radius fits below narrow height
     a' inversePrice mprice base w harmonics covectors
