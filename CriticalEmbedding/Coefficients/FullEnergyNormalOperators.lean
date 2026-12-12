@@ -205,6 +205,42 @@ private abbrev operatorNormedReading {I J V F Q Y : Type} [Fintype I] [Fintype J
   H.reading pos p inside outside
 end
 
+-- Recover the same nodes used in the augmentation, before specializing to any degree.
+open NestedCarrierResolution HomologicalComplex in
+private abbrev normalNodesOfIso {X Y : TopCat.{0}} {I : Type} [Preorder I]
+    {τ : X ⟶ X} {nodes : I →o NestedNormalFlags.Carrier τ Y}
+    (_ : IsIso (homologyMap (augmentation τ nodes) 0)) := nodes
+
+private abbrev normalSetsOfNodes {X Y : TopCat.{0}} {I : Type} [Preorder I]
+    {τ : X ⟶ X} (nodes : I →o NestedNormalFlags.Carrier τ Y) : I → Set Y :=
+  fun i => (nodes i).val.2
+
+private abbrev roomChartDomain {B Y : Type} [TopologicalSpace Y]
+    {P : B → Type} [topP : ∀ i, TopologicalSpace (P i)]
+    (q : B → Y) (E : (i : B) → OpenPartialHomeomorph (P i) Y)
+    (U : (i : B) → Set (P i)) (domains : B → Set B) : Prop :=
+  ∀ i t : B, q t ∈ (E i).target → (E i).symm (q t) ∈ U i → t ∈ domains i
+
+private abbrev roomChartRead {B Y : Type} [TopologicalSpace B] [TopologicalSpace Y]
+    {P : B → Type} [topP : ∀ i, TopologicalSpace (P i)]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    {Local : (i : B) → P i → Type} [gLocal : ∀ i p, AddCommGroup (Local i p)]
+    (T : Atlas (ι := B) N)
+    (q : B → Y) (E : (i : B) → OpenPartialHomeomorph (P i) Y)
+    (U : (i : B) → Set (P i)) (Bad : (i : B) → P i → Prop)
+    (read : ∀ i p, p ∈ U i → Bad i p → Local i p ≃+ ℤ)
+    (lift₀ : ∀ i p t, E i p = q t → Local i p ≃+ N t) : Prop :=
+  ∀ i t : B,
+    let p := (E i).symm (q t)
+    ∀ (ht : q t ∈ (E i).target) (hp : p ∈ U i) (bad : Bad i p) (v : N t),
+      T.read i t v = read i p hp bad ((lift₀ i p t ((E i).right_inv ht)).symm v)
+
+private abbrev roomChartTopology {I V : Type} [Fintype I]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a : I → V) (W : Type) [topW : TopologicalSpace W] :
+    TopologicalSpace (EnergyTangentProduct a × W) :=
+  @instTopologicalSpaceProd (EnergyTangentProduct a) W Pi.topologicalSpace topW
+
 end RoomCoordinates
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -276,8 +312,12 @@ open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => (SparseIntegerCharacters.oldRows z)
 local notation "compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c
-local notation:max "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
+private abbrev operatorChartGood (a : Sphere) : Set (EnergyTangentProduct a.val × Pol) :=
+  {p | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R a.val p.1) p.2 α)}
+
+local notation:max "good" a:max => operatorChartGood
+  (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a
 local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) (P := Pol)
   «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
@@ -403,10 +443,10 @@ local notation "Idx" => FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 
 private abbrev normalRoomCarrier :=
-  RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt) (X := TopCat.of Lift)
-      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
-      (a := origin) (res := fun t : Disc => (H t).germ.residual)
-      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt deckFull foot footDeck
+  normalNodesOfIso
+    (fullEnergyRoom_augmentation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H 0)
 
 local notation "carrier" => normalRoomCarrier (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
@@ -420,11 +460,7 @@ local notation:max "NChart" j:max => normalChart (At j) (PolAt j) (H j)
 local notation:max "place" i:max t:max => OpenPartialHomeomorph.symm (chartAtMark (i : Disc)) (Subtype.val (Subtype.val (t : Disc)))
 local notation:max "rc" j:max t:max ht:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j)
   (place j t) (Subtype.val (t : Disc)) (OpenPartialHomeomorph.right_inv (chartAtMark j) ht) keptOpen cDim
-private abbrev normalRoomSets :=
-  RealizedAtlas.room (B := Sphere × Pol) (J := Disc) (P := ModelAt)
-      (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
-      (a := origin) (res := fun t : Disc => (H t).germ.residual)
-      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
+private abbrev normalRoomSets := normalSetsOfNodes carrier
 
 local notation "normalRooms" => normalRoomSets (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
@@ -460,6 +496,22 @@ private theorem normalRoomBasis (t : Disc) (V : Set remaining) (hV : V∈𝓝 t.
     (normalRoomResidualNear (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H) t V hV
 
+local notation "roomTop" => (fun i : Disc =>
+  roomChartTopology (topW := Pi.topologicalSpace) (Subtype.val (At i)) Pol)
+
+private abbrev normalRoomReadLaw (op : IsOpen remaining)
+    (T : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim)) : Prop :=
+  roomChartRead (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt) (topP := roomTop)
+    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
+    (Local := fun (i : Disc) (p : ModelAt i) => ↥(costalk (good (At i)) p cDim))
+    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
+    (gLocal := fun i p => AddSubgroup.toAddCommGroup (costalk (good (At i)) p cDim))
+    T (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain)
+    (fun i p => p ∉ good (At i)) (fun i => patchRead (At i) (PolAt i) (H i))
+    (fun i p t eq => retainedChart (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At i) p t.val eq op cDim)
+
 /-- All entries are supplied together by the original regular-energy
 generator cover. The last coordinate identity is imposed at each
 point of the chart domain. -/
@@ -472,16 +524,10 @@ structure FullRoomOrientation where
   primitive : ∀ w : Lift,
     (⟨atlas.proj (cover w),(atlas.primitive (cover w)).val⟩ : Σ t : Disc,costalk trueGood t.val cDim)=
       ⟨w.val.1,coefficient w.val.1 (roomPrimitive w)⟩
-  domain : ∀ j t : Disc,
-    let E := chartAtMark j
-    let p := E.symm t.val.val
-    t.val.val ∈ E.target → p ∈ (H j).domain → t ∈ atlas.domain j
-  read : ∀ j t : Disc,
-    let E := chartAtMark j
-    let p := E.symm t.val.val
-    ∀ (ht : t.val.val ∈ E.target) (hp : p ∈ (H j).domain)
-      (bad : p ∉ good (At j)) (v : costalk trueGood t.val cDim),
-      atlas.read j t v = patchRead (At j) (PolAt j) (H j) p hp bad ((rc j t ht).symm v)
+  domain : roomChartDomain (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt)
+    (topP := roomTop) (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain) atlas.domain
+  read : normalRoomReadLaw (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H keptOpen atlas
 
 local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames L
