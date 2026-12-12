@@ -211,6 +211,25 @@ def MaterialKernelPatch.cubicOperator (p : ChartSpace × Velocities P) :
 def MaterialKernelPatch.cubicBeta (p : ChartSpace × Velocities P) (i : Label) := P.beta p.1 i
 def MaterialKernelPatch.cubicMask (p : ChartSpace × Velocities P) (i : Label) := P.mask p.1 i
 
+section InputRegularity
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance cubicFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance cubicOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
 set_option synthInstance.maxSize 4096 in
 /-- All three source functions in a material cubic chart are smooth on the
 joint mark and velocity domain. The submersive map's own value lies there. -/
@@ -227,6 +246,8 @@ theorem MaterialKernelPatch.cubic_inputs (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) 
   exact ⟨P.open_support.prod isOpen_univ,smoothPostcomposeOnProduct (Y := Velocities P) (materialPencilRead b) frame,
     fun i => (hs i).comp contDiff_fst.contDiffOn base,fun i => (hm i).comp contDiff_fst.contDiffOn base,
     fun p hp => ⟨P.within_support (materialRawDecode (n := n) p.1,p.2) hp,mem_univ _⟩⟩
+
+end InputRegularity
 
 def MaterialKernelPatch.materialForm (p : ChartSpace × Velocities P) :
     P.domain →ₗ[ℝ] LinearMap.BilinForm ℝ Cov where
