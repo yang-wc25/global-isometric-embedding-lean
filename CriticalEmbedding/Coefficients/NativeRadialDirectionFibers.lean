@@ -152,8 +152,8 @@ theorem ae_radial_pair_fiber (U : Set Src) (oU : IsOpen U)
   intro V φ z hV hz ana imm
   obtain ⟨w,hw,out⟩ := keep V φ z hV hz ana imm
   refine ⟨w,hw,?_⟩
-  intro s hu on zero
-  have inside : project (q,s,φ w)∈project '' bad := ⟨(q,s,φ w),⟨hu,zero,on⟩,rfl⟩
+  intro s hu ontoF zero
+  have inside : project (q,s,φ w)∈project '' bad := ⟨(q,s,φ w),⟨hu,zero,ontoF⟩,rfl⟩
   obtain ⟨i,t,ht,eq⟩ := mem_iUnion.mp (cover inside)
   exact out i t ht (congrArg Prod.fst eq) (congrArg Prod.snd eq)
 
@@ -180,6 +180,18 @@ private def packRadialValues {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ
       map_add' := fun x y => by ext t i; rfl
       map_smul' := fun a x => by ext t i; rfl }
 
+set_option synthInstance.maxSize 4096 in
+/-- Evaluate a single slot with an arbitrary normed codomain. -/
+private theorem smoothRadialSlot {A T X Y : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (U : Set A) (coeff : A → T →L[ℝ] (X →L[ℝ] Y)) (dir : A → X)
+    (hf : ContDiffOn ℝ ∞ coeff U) (hd : ContDiffOn ℝ ∞ dir U) :
+    ContDiffOn ℝ ∞ (fun z => (ContinuousLinearMap.apply ℝ Y (dir z)).comp (coeff z)) U := by
+  let ev : X →L[ℝ] ((X →L[ℝ] Y) →L[ℝ] Y) := ContinuousLinearMap.apply ℝ Y
+  exact (ev.contDiff.comp_contDiffOn hd).clm_comp hf
+
+set_option synthInstance.maxSize 4096 in
 /-- Assemble the two diagonal evaluations using a fixed splitting of
 the source. Only the frame and the two directions move. -/
 private theorem radialFrameSmooth {A T W X Y : Type*}
@@ -193,19 +205,21 @@ private theorem radialFrameSmooth {A T W X Y : Type*}
       (ContinuousLinearMap.apply ℝ ℝ (dir z i)).comp
         ((ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (dir z i)).comp
           ((frame z).comp split))))) U := by
-  let eval₁ : X →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ) :=
-    ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ)
-  let eval₂ : X →L[ℝ] (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ
-  let rows (z : A) (i : Fin 2) := (eval₂ (dir z i)).comp
-    ((eval₁ (dir z i)).comp ((frame z).comp split))
+  let first (z : A) (i : Fin 2) :=
+    (ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (dir z i)).comp ((frame z).comp split)
+  let rows (z : A) (i : Fin 2) :=
+    (ContinuousLinearMap.apply ℝ ℝ (dir z i)).comp (first z i)
   have hs : ContDiffOn ℝ ∞ (fun _ : A => split) U := contDiffOn_const
   have hp : ContDiffOn ℝ ∞ (fun _ : A => pack) U := contDiffOn_const
   have sm : ContDiffOn ℝ ∞ rows U := by
     apply contDiffOn_pi.mpr
     intro i
-    have d := (ContinuousLinearMap.proj i : (Fin 2 → X) →L[ℝ] X).contDiff.comp_contDiffOn hd
-    exact (eval₂.contDiff.comp_contDiffOn d).clm_comp
-      ((eval₁.contDiff.comp_contDiffOn d).clm_comp (hf.clm_comp hs))
+    have d : ContDiffOn ℝ ∞ (fun z => dir z i) U :=
+      (ContinuousLinearMap.proj i : (Fin 2 → X) →L[ℝ] X).contDiff.comp_contDiffOn hd
+    have h₁ : ContDiffOn ℝ ∞ (fun z => first z i) U :=
+      smoothRadialSlot (Y := X →L[ℝ] ℝ) U (fun z => (frame z).comp split)
+        (fun z => dir z i) (hf.clm_comp hs) d
+    exact smoothRadialSlot (Y := ℝ) U (fun z => first z i) (fun z => dir z i) h₁ d
   exact hp.clm_comp ((packRadialValues (T := T)).contDiff.comp_contDiffOn sm)
 
 private theorem independent_radial_values {T : Type*} [AddCommGroup T] [Module ℝ T]

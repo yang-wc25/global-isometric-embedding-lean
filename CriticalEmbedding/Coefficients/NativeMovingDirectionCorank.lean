@@ -176,7 +176,9 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
     exact dVertical.const_add (materialGraphEvaluation (π.comp (F z.2)) 0)
   have dN := ((sm.contDiffAt (op.mem_nhds hn)).differentiableAt (by simp)).hasFDerivAt
   have dSlice := dN.comp z.1 di
-  have dSchur := (rankQSchur_hasFDerivAt_self B).comp z.1 dc
+  have dAt : HasFDerivAt (rankQSchur B) (rankQNormalBlock B) (C (z.1,z.2)) :=
+    rankQSchur_hasFDerivAt_self B
+  have dSchur := dAt.comp z.1 dc
   change HasFDerivAt (fun u : Par => normal (u,z.2)) ((fderiv ℝ normal z).comp L) z.1 at dSlice
   change HasFDerivAt (fun u : Par => normal (u,z.2))
     ((rankQNormalBlock B).comp (V.comp (fderiv ℝ sl z.1))) z.1 at dSchur

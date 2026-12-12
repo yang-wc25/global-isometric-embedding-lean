@@ -227,7 +227,15 @@ private theorem failure_by_nullity {A B : Type*} [NormedAddCommGroup A] [NormedS
     rw [LinearMap.range_eq_top.mpr epi,finrank_top] at d
     omega
 
-private theorem ontoAfterEquiv {A B D : Type*} (f : A → B) (e : B → D) (he : Bijective e) :
+private theorem linearImageAnalytic {Src Mid Dest : Type*}
+    [NormedAddCommGroup Src] [NormedSpace ℝ Src]
+    [NormedAddCommGroup Mid] [NormedSpace ℝ Mid]
+    [NormedAddCommGroup Dest] [NormedSpace ℝ Dest]
+    (T : Mid →L[ℝ] Dest) (f : Src → Mid) (hf : ContDiff ℝ ω f) :
+    ContDiff ℝ ω (fun x => T (f x)) :=
+  T.contDiff.comp hf
+
+private theorem ontoAfterEquiv {A B Out : Type*} (f : A → B) (e : B → Out) (he : Bijective e) :
     Surjective (fun a => e (f a)) ↔ Surjective f := by
   constructor
   · intro h b
@@ -254,14 +262,17 @@ theorem original_high_schur_analytic_branches (square : finrank ℝ C.ker=finran
   let L (x : RealChartSpace (finrank ℝ X)) := originalRegisteredPresentation ang (A x)
   let H (x : RealChartSpace (finrank ℝ X)) := enc.toContinuousLinearMap.comp (L x)
   have a : ContDiff ℝ ω A := op.contDiff.comp e.symm.contDiff
-  have hl : ContDiff ℝ ω L := contDiff_const.add ((originalFrameOrbit (Z := P)).contDiff.comp a)
+  have orbitSm : ContDiff ℝ ω (fun x => originalFrameOrbit (Z := P) (X := X) (Y := Y) (A x)) :=
+    linearImageAnalytic (Src := RealChartSpace (finrank ℝ X)) (Mid := Hom) (Dest := Z →L[ℝ] Hom)
+      (originalFrameOrbit (Z := P) (X := X) (Y := Y)) A a
+  have hl : ContDiff ℝ ω L := contDiff_const.add orbitSm
   have h : ContDiff ℝ ω H := contDiff_const.clm_comp hl
   have normed (x : RealChartSpace (finrank ℝ X)) : (originalMaterialPivot j).read (e.symm x)=x j :=
     congrFun (e.apply_symm_apply x) j
   have same (x : RealChartSpace (finrank ℝ X)) :
       Surjective (H x) ↔ Surjective (intrinsicTerminalSchur W P C (e.symm x)) := by
     have cancel : Surjective (H x) ↔ Surjective (L x) :=
-      ontoAfterEquiv (A := Z) (B := Hom) (D := CubicKernelCoordinates Hom) (L x) enc enc.bijective
+      ontoAfterEquiv (A := Z) (B := Hom) (Out := CubicKernelCoordinates Hom) (L x) enc enc.bijective
     exact cancel.trans ((originalRegisteredPresentation_onto ang (A x)).trans
       (original_schur_normal_onto_iff W C square P (e.symm x)))
   let S := {kl : ℕ × ℕ // r≤kl.1 ∧ finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+kl.2}
