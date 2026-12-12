@@ -79,6 +79,36 @@ def restrictedCover : {x : X // p x∈V} ≃ₜ {y : Y // q y∈V} where
 
 end Restriction
 
+section
+variable {X Y B T : Type} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace B] [TopologicalSpace T]
+  (e : X ≃ₜ Y) (p : X → B) (q : Y → B) (projects : ∀ x,q (e x)=p x)
+  (V : Set B) (a : Bundle.Trivialization Sheet q) (sub : V ⊆ a.baseSet)
+  (h : V ≃ₜ T)
+
+/-- Lift the base coordinate chart through the same trivialization as the sheet. -/
+def liftedBaseChart : {x : X // p x ∈ V} ≃ₜ T × Sheet :=
+  (restrictedCover e p q projects V).trans
+    ((a.preimageHomeomorph sub).trans (h.prodCongr (Homeomorph.refl Sheet)))
+
+theorem liftedBaseChart_read (w : {x : X // p x ∈ V}) :
+    liftedBaseChart e p q projects V a sub h w =
+      (h ⟨p w.val,w.property⟩,(a (e w.val)).2) := by
+  let u := restrictedCover e p q projects V w
+  change (h (a.preimageHomeomorph sub u).1,(a.preimageHomeomorph sub u).2) = _
+  rw [a.preimageHomeomorph_apply]
+  refine Prod.ext (congrArg h (Subtype.ext ?_)) rfl
+  exact projects w.val
+
+end
+
+theorem induced_moved_iso {X : TopCat.{0}} {τ : X ⟶ X} {c : ℕ} {P Q : TopPair.{0}}
+    (j : P ≅ Q) (A : Operator τ c P) (k : ℕ) (h : IsIso (induced A k)) :
+    IsIso (induced (move j.hom A) k) := by
+  letI := h
+  rw [OriginalRectangleThom.induced_move j.hom A k]
+  infer_instance
+
 section CoordinateChange
 variable {X Y : TopCat.{0}} {τ : X ⟶ X} {υ : Y ⟶ Y} (e : X ≃ₜ Y)
   (eq : ∀ x,e (τ x)=υ (e x))
@@ -200,6 +230,21 @@ theorem split_rectangle_isIso (e : X ≃ₜ B₀ × Sheet) (reads : ∀ x,e x=(p
   change IsIso (induced A k)
   rw [homotopic_induced cmp k]
   infer_instance
+
+
+include hs in
+theorem split_moved_isIso {Q : TopPair.{0}} (j : R₀ ≅ Q) (e : X ≃ₜ B₀ × Sheet)
+    (reads : ∀ x,e x=(p x,χ x)) (k : ℕ) :
+    IsIso (induced (move j.hom (original H U good τ p χ same opposite c pos
+      (by simpa using Module.finrank_eq_card_basis b)
+      ((SignedNormalCharts.normalRead Y pos b).symm 1) hr box)) k) :=
+  induced_moved_iso j _ k
+    (split_rectangle_isIso τ H U good hs hr box p χ same opposite c pos b e reads k)
+
+#print axioms liftedBaseChart
+#print axioms liftedBaseChart_read
+#print axioms induced_moved_iso
+#print axioms split_moved_isIso
 
 end CriticalEmbedding.Coefficients.SplitRoomHomology
 
