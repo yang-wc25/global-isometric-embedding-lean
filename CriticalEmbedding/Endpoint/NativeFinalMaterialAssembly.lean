@@ -83,7 +83,7 @@ theorem terminal_profile_slot_bill (φ : Lab → Eu n → ℝ) (K U : Set (Eu n)
       (finalOrderOne (valid.masks i)) (finalOrderOne (valid.transports i))
       (finalOrderOne (valid.accelerations i)) 0
     apply JetBudget.le _ (le_abs_self _)
-    simpa only [term,phases,zero_add,TerminalFourierData.harmonicOrder] using paid
+    simpa only [term,phases,zero_add,TerminalFourierData.harmonicOrder] using! paid
   exact nativeJetBudget_finset_sum domain seen Finset.univ term _ (fun i _ => each i)
 
 /-- The contribution of one signed occurrence, priced before its
@@ -122,7 +122,7 @@ private theorem chargedAngles (ψ : MainPacket.Event Lab d → Eu n → ℝ)
      else Real.cos (nativePhase (w.main.eventPhase a.1) w.center w.scale y))) _
   rw [phases]
   cases ht : tag <;> simpa [off, ht, add_comm (-(Real.pi/2)), ← sub_eq_add_neg,
-    Real.cos_sub_pi_div_two] using bill
+    Real.cos_sub_pi_div_two] using! bill
 
 /-- Each actual funding recipe writes at most five charged occurrences
 per group. The same estimate covers the zero-length diagonal, whose
@@ -166,7 +166,7 @@ theorem terminal_strong_position_occurrences (w : Window Reg Lab Donor Copy n d 
     _ = val a • w.donorColumn (w.plan.payName a) y := by simp
 
 def terminalStrongBill (H : MainPacket.Event Lab d → ℝ) (C : ℝ) (G : Type*) [Fintype G] : ℝ :=
-  ∑ o : MainPacket.Event Lab d, ∑ _g : G, (5:ℝ)*(2*|H o|*(1+|C|))
+  ∑ o : MainPacket.Event Lab d, ∑ _g : G, (5:ℝ)*(2*|H o| *(1+|C|))
 
 /-- Use the actual column's unit height and positive jets. The strong
 price now precedes every width and is shared by all admissible plans,
@@ -198,7 +198,7 @@ theorem terminal_profile_strong_bill (ψ : MainPacket.Event Lab d → Eu n → �
   let f (a : w.plan.Entry) (y : Eu n) :=
     (w.plan.slowCharge (w.main.amplitude w.receiverSize) a (w.point y) *
       w.main.carrier a.1 w.center w.scale y) • w.donorColumn (w.plan.payName a) y
-  let price (o : MainPacket.Event Lab d) := 2*|H o|*(1+|C|)
+  let price (o : MainPacket.Event Lab d) := 2*|H o| *(1+|C|)
   have each (a : w.plan.Entry) : JetBudget 1 nativeScale w.domain w.observations (f a) (price a.1) := by
     have both := JetBudget.smul h.openDomain h.observed (buy w grade phase h a) (col (w.plan.payName a))
     simpa only [f,price,pow_one,abs_of_pos (hH a.1)] using both
@@ -345,7 +345,10 @@ theorem terminal_scalar_remainder_smooth
     e.target (df left hl) (df right hr) (df angle hw) (df shift hs) (df step ht)
   apply (((reg part hp).mul (reg amp ha)).smul remainder).congr
   intro z hz
-  simp only [«D»,inv,Function.comp_apply,terminal_scalar_first_chart left hl e he hz,
+  change _ = (part (e.symm z)*amp (e.symm z)) •
+    fund.remain«D» («D» left z) («D» right z) («D» angle z) («D» shift z) («D» step z)
+  dsimp only [der, inv]
+  rw [terminal_scalar_first_chart left hl e he hz,
     terminal_scalar_first_chart right hr e he hz,terminal_scalar_first_chart angle hw e he hz,
     terminal_scalar_first_chart shift hs e he hz,terminal_scalar_first_chart step ht e he hz]
 
@@ -397,6 +400,17 @@ def terminalCarriedChart (T : TerminalFourierData Reg Res Mode M W)
   carriedMainPacket (terminalFourierChartData T pull) (terminalDebitChartData «D» pull)
     (fun z => L (pull z)) receive
 
+private theorem invoice_rows_same (T : TerminalFourierData Reg Res Mode M W)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (pull pin : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    (terminalCarriedChart T «D» L receive pull).eventRow o =
+      (terminalCarriedChart T «D» L receive pin).eventRow o := by
+  have same (i : physicalTerminalLabels «D») :
+      (terminalCarriedChart T «D» L receive pull).row i =
+        (terminalCarriedChart T «D» L receive pin).row i := by cases i <;> rfl
+  cases o <;> simp only [MainPacket.eventRow,MainPacket.atomRow,same]
+
 /-- The actual global scalar amplitude of an event. It uses only
 point evaluations of the split, the four debit components and the
 receiver's strength. The constant map is used only for evaluating
@@ -435,7 +449,8 @@ theorem terminalEventAmount_chart (T : TerminalFourierData Reg Res Mode M W)
   change p.amplitude size o z=q.amplitude other o 0
   cases o with
   | inl e =>
-    have rows : p.eventRow (.inl e)=q.eventRow (.inl e) := rfl
+    have rows : p.eventRow (.inl e)=q.eventRow (.inl e) :=
+      invoice_rows_same T «D» L receive pull pin (.inl e)
     simp only [MainPacket.amplitude,rows,MainPacket.quadCoeff,MainPacket.atomCos,MainPacket.atomSin,
       mask,transport,coef]
   | inr e =>
@@ -491,7 +506,15 @@ theorem terminalEventAngle_chart (T : TerminalFourierData Reg Res Mode M W)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
     (terminalCarriedChart T «D» L receive pull).eventPhase o=
-      terminalEventAngle (n:=n) T «D» L receive o ∘ pull := by rfl
+      terminalEventAngle (n:=n) T «D» L receive o ∘ pull := by
+  funext z
+  let pin := fun _ : Eu n => pull z
+  let p := terminalCarriedChart T «D» L receive pull
+  let q := terminalCarriedChart T «D» L receive pin
+  change p.slow z (p.eventRow o) = q.slow 0 (q.eventRow o)
+  have rows : p.eventRow o = q.eventRow o := invoice_rows_same T «D» L receive pull pin o
+  rw [rows]
+  rfl
 
 end PhysicalPacket
 
@@ -528,8 +551,17 @@ theorem terminalEventAngle_smooth (T : TerminalFourierData Reg Res Mode M W)
     (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
     ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAngle (n:=n) T «D» L receive o) := by
   intro x
-  let row := (terminalCarriedChart T «D» L receive (fun _ : Eu n => x)).eventRow o
-  have f : terminalEventAngle (n:=n) T «D» L receive o=T.read row := by funext y; exact div_one _
+  let pin := fun _ : Eu n => x
+  let p := terminalCarriedChart T «D» L receive pin
+  let row := p.eventRow o
+  have f : terminalEventAngle (n:=n) T «D» L receive o=T.read row := by
+    funext y
+    let q := terminalCarriedChart T «D» L receive (fun _ : Eu n => y)
+    have eq : q.eventRow o=p.eventRow o :=
+      invoice_rows_same T «D» L receive (fun _ : Eu n => y) pin o
+    change q.slow 0 (q.eventRow o) = T.read row y
+    rw [eq]
+    exact div_one (T.read row y)
   rw [f]
   exact registeredReadSmooth T slow row x
 
@@ -648,7 +680,15 @@ private theorem terminalEventRead_data (T : TerminalFourierData Reg Res Mode M W
     (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
     (terminalCarriedChart T «D» L receive pull).eventPhase o=T.read (physicalAngleRow T «D» o) ∘ pull := by
   funext z
-  cases o <;> exact div_one _
+  let p := terminalCarriedChart T «D» L receive pull
+  let base : physicalTerminalLabels «D» → Reg → ℤ :=
+    fun i => match i with | .inl j => T.residualRow j | .inr j => T.masterRow (j.2.2.1,j.2.2.2)
+  have rows (i : physicalTerminalLabels «D») : p.row i = base i := by cases i <;> rfl
+  have fixed : p.eventRow o = physicalAngleRow T «D» o := by
+    cases o <;> simp only [MainPacket.eventRow, MainPacket.atomRow, rows] <;> rfl
+  change p.slow z (p.eventRow o) = T.read (physicalAngleRow T «D» o) (pull z)
+  rw [fixed]
+  exact div_one (T.read (physicalAngleRow T «D» o) (pull z))
 
 private theorem terminal_payment_event_smooth (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
@@ -954,7 +994,7 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
         ‖fderiv ℝ ((Fnew-Fpre) ∘ ((e l).symm : Eu n → M)) ((w l).point y)‖≤μ*Kterm) →
       (∀ x, ‖Fnew x-F₀ x‖≤(Kpre+Kterm)*A*(r₀:ℝ)) ∧
       (∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) (Fnew-F₀) x‖≤(2/a)*(Kpre+Kterm)*A) ∧
-      Reference.Draft.heightMargins Fnew distG (cb/2) (db/2) ∧ IsClosedEmbedding Fnew := by
+      Reference.Draft.heightMargins Fnew distG (cb/2) (db/2) ∧ Topology.IsClosedEmbedding Fnew := by
   letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distG
   obtain ⟨cb,hcb,db,hdb,pay⟩ := exists_uniform_global_terminal_embedding (m:=m) (k:=k) hn g b hb hinj hder δ hδ
@@ -979,7 +1019,7 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
   have same : Fpre+(Fnew-Fpre)=Fnew := by abel
   change (∀ x, ‖(Fpre+(Fnew-Fpre)) x-F₀ x‖≤_) ∧
     (∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) ((Fpre+(Fnew-Fpre))-F₀) x‖≤_) ∧
-    Reference.Draft.heightMargins (Fpre+(Fnew-Fpre)) distG _ _ ∧ IsClosedEmbedding (Fpre+(Fnew-Fpre)) at result
+    Reference.Draft.heightMargins (Fpre+(Fnew-Fpre)) distG _ _ ∧ Topology.IsClosedEmbedding (Fpre+(Fnew-Fpre)) at result
   simpa only [same] using result
 
 end Height
