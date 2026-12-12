@@ -27476,33 +27476,40 @@ private def registeredConnectionCost (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
   (2:ℝ)^J*(‖integerFeedbackStressRead j‖*((2:ℝ)^J*
     (‖registeredGramReader (axes₁ i)‖*registeredTangentCost J cG G₀)*G₀))*T
 
-/-- The physical table supplies the scaled connection at every narrower
-harmonic width. No separate assumption on the Hessian is needed. -/
+/-- The physical table also pays the first harmonic, whose width can
+exceed the base scale. The enlargement costs a fixed factor at each order. -/
 private theorem registered_connection_from_geometry (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
     {q N J : ℕ} {G : X → Target₁} {frame : X → E q →L[ℝ] Target₁}
     {strength : X → E q →L[ℝ] E q} {U Z : Set X} {d : Pos}
     {μ ell Δ cG G₀ R₀ R_B F₀ E₀ T : ℝ}
     (geo : PhysicalSourceRowGeometry j μ G frame strength U Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
     (op : IsOpen U) (sub : Z ⊆ U) (hc : 0 < cG) (hg : 0 ≤ G₀)
-    (order : J+1 ≤ N) (width : (d:ℝ) ≤ ell)
+    (order : J+1 ≤ N) (width : (d:ℝ) ≤ 2*ell)
     (k : X → Vg) (test : ForcingJet J d U Z k T) (i : Fin n) :
     ForcingJet J d U Z (fun x ↦ (d:ℝ)*homogeneousStress j G (fun _ ↦ axes₁ i) x (k x))
-      (registeredConnectionCost j J cG G₀ T i) := by
+      (registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T i) := by
+  let L := (2:ℝ)^(J+1)*G₀
+  have hp : 0 ≤ L := mul_nonneg (by positivity) hg
+  have he : 0 ≤ ell := by linarith only [width,d.property]
   have regular : ContDiffOn ℝ ∞ (fderiv ℝ G) U := geo.smooth.fderiv_of_isOpen op (by simp)
-  have position : ForcingJet (J+1) d U Z (fderiv ℝ G) G₀ := by
-    refine ⟨regular,regular.of_le (by simp),hg,?_⟩
+  have position : ForcingJet (J+1) d U Z (fderiv ℝ G) L := by
+    refine ⟨regular,regular.of_le (by simp),hp,?_⟩
     intro r hr z hz
     rw [norm_iteratedFDeriv_fderiv]
-    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le width r)
-      (norm_nonneg _)).trans (geo.position r (hr.trans order) z hz)
+    calc
+      _ ≤ (2*ell)^r*‖iteratedFDeriv ℝ (r+1) G z‖ :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le width r) (norm_nonneg _)
+      _ = (2:ℝ)^r*(ell^r*‖iteratedFDeriv ℝ (r+1) G z‖) := by rw [mul_pow,mul_assoc]
+      _ ≤ L := mul_le_mul (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hr)
+        (geo.position r (hr.trans order) z hz) (by positivity) (by positivity)
   have hess := registered_scaled_derivative op sub position
   obtain ⟨smooth,bound⟩ := GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets_on_samples
-    (fderiv ℝ G) U Z op sub regular geo.immersion J d cG G₀ d.property hc hg geo.gram
+    (fderiv ℝ G) U Z op sub regular geo.immersion J d cG L d.property hc hp geo.gram
     (registered_lower_jet position).budget.2.2
-  have nn : 0 ≤ registeredTangentCost J cG G₀ := mul_nonneg (mul_nonneg (by positivity) hg)
+  have nn : 0 ≤ registeredTangentCost J cG L := mul_nonneg (mul_nonneg (by positivity) hp)
     (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
   have tangent : ForcingJet J d U Z (fun x ↦ freeGramRightInverse (fderiv ℝ G x))
-      (registeredTangentCost J cG G₀) := ⟨smooth,smooth.of_le (by simp),nn,bound⟩
+      (registeredTangentCost J cG L) := ⟨smooth,smooth.of_le (by simp),nn,bound⟩
   have axis := registered_scaled_connection j G op sub geo.immersion tangent hess (axes₁ i)
   exact ForcingJet.bilinear (V := Vg →L[ℝ] ℝ) (P := Vg) (Q := ℝ) op sub
     (ContinuousLinearMap.id ℝ (Vg →L[ℝ] ℝ))
