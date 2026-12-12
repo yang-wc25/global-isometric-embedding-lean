@@ -17,7 +17,6 @@ open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEm
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
-
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
@@ -115,8 +114,6 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 section
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -127,8 +124,14 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
-attribute [local instance] oldNorm oldSpace oldFinite
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 set_option quotPrecheck false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
@@ -142,65 +145,26 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
   (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation:max "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
 
 open CategoryTheory
 open scoped Manifold
 
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
-
-local notation:max "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
-local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation:max "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-
-local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
-
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
 open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 /-- This unit condition uses the prescribed stress metric at the actual
 base of the moving tensor. -/
@@ -212,37 +176,17 @@ section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-local notation:max "Velocities" P:arg => (Label → Nrm (μ (P).center.2).1.1)
-local notation:max "Point" P:arg => (ChartSpace×Velocities P)
-local notation:max "BaseOp" P:arg => ((P).compression (P).center)
-local notation:max "ModelKer" P:arg => (BaseOp P).ker
-local notation:max "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
-local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation:max "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance compactMovingFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-
-local notation:max "Kmark" s:arg => sprayMark ord (μ (s).1)
-local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-local notation:max "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
-local notation "Dim" => (n-(pencilTestDim 96 n+1))
 
 local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation:max "MoveEquivAt" q:arg a:arg ha:arg p:arg x:arg hx:arg imm:arg =>
-  ((P.augmentedKernelEquiv b (P.signedMarkInput q a) (P.signedMarkInput_in q a ha) imm).symm.trans
-    (P.augmentedKernelEquiv b (P.signedMarkInput p x) (P.signedMarkInput_in p x hx) imm))
-local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+  ((P.graphFrameEquiv b q a ha imm).symm.trans
+    (P.graphFrameEquiv b p x hx imm))
 
-local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
-
-local notation:max "Admitted" q:arg => {x : ChartSpace // (q,x)∈P.rawSource}
-local notation:max "Physical" q:arg => OriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) (lo := lo) (hi := hi) radius B q
-local notation:max "MarkOf" y:arg => ((y).val.1.proj,(y).val.2)
 local notation:max "NativeAt" x:arg => sprayMark ord (μ x)
 local notation:max "Coords" q:arg a:arg ha:arg imm:arg => CubicKernelCoordinates (AtCompression q a ha imm).ker
 
@@ -251,7 +195,7 @@ local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds
 local notation:max "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation:max "Place" t:arg => ((t).1,NativeAt (t).2)
 
-
+set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (t : P.rawSource) :
     let energy (v : Coords q a ha imm) := (fun y : Moving =>
@@ -261,24 +205,12 @@ private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Paramete
   let h := t.property
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
   let e := MoveEquivAt q a ha t.val.1 t.val.2 h imm
-  let native := P.nativeStressAtMark b t.val.1 t.val.2 h imm
+  let native := P.intrinsicStressAtMark b t.val.1 t.val.2 h imm
   let L := enc.symm.trans (e.trans native)
-  have form (v : Coords q a ha imm) : energy v=stressMetricCLM g (NativeAt t.val.2).1 (L v).val (L v).val := rfl
-  constructor
-  · intro v hv
-    rw [form,stressMetricCLM_apply]
-    apply stressMetricForm_pos
-    intro hzero
-    apply hv
-    apply L.injective
-    rw [map_zero]
-    exact Subtype.ext hzero
-  · intro v r
-    rw [form,form,map_smul]
-    change stressMetricCLM g (NativeAt t.val.2).1 (r • (L v).val) (r • (L v).val)=_
-    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
-    ring
+  exact stress_energy_reindex L (stressMetricCLM g (NativeAt t.val.2).1)
+    (fun v hv => stressMetricForm_pos g (NativeAt t.val.2).1 v hv)
 
+set_option maxHeartbeats 900000 in
 /-- One compact subset of the moving shell contains every original unit
 stress above a neighborhood of the selected pair of rotation and mark. -/
 theorem MaterialKernelPatch.compact_moving_unit_window (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
@@ -309,7 +241,7 @@ space. The moving fibers need not be identified across different marks. -/
 theorem movingUnitStressMarks_compact_near
     (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
     let K := movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) g (lo := lo) (hi := hi) radius B
     ∃ r : ℝ,0<r ∧ IsCompact (K ∩ (fun y => y.val.1) ⁻¹' Metric.closedBall q r) := by
   intro K
@@ -318,8 +250,8 @@ theorem movingUnitStressMarks_compact_near
   let foot (y : MovingAt radius B) : Marks := (y.val.2.1.proj,y.val.2.2)
   apply compact_over_parameter_ball p (continuous_fst.comp continuous_subtype_val) foot K q
   intro k
-  obtain ⟨j,a,_,i,hit,ha⟩ := covers k
-  exact hit ▸ (chart j i).compact_moving_unit_window b g q a ha imm
+  obtain ⟨j,a,_,i,rfl,ha⟩ := covers k
+  exact (chart j i).compact_moving_unit_window b g q a ha imm
 
 /-- An open family covering the successively chosen central unit
 stresses has a finite subfamily covering every unit stress of every
@@ -327,7 +259,7 @@ rotation on a single smaller closed ball. -/
 theorem movingUnitStressMarks_finite_window
     (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) {J : Type*}
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) {J : Type*}
     (V : J → Set (MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) (lo := lo) (hi := hi) radius B))
     (openV : ∀ i,IsOpen (V i)) :
     let K := movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) g (lo := lo) (hi := hi) radius B

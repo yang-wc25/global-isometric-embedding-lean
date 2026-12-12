@@ -41,7 +41,9 @@ theorem local_section_on_open {X Y : Type*} [TopologicalSpace X] [TopologicalSpa
   have stays : ∀ᶠ y in 𝓝 (p x.val),l y∈U := cv (openU.mem_nhds x.property)
   have eg : (fun y => (g y).val)=ᶠ[𝓝 (p x.val)] l := stays.mono fun y h => by simp only [g,dif_pos h]
   have cs : ContinuousAt (fun y => (g y).val) (p x.val) := (continuousAt_congr eg).2 cl
-  refine ⟨g,cs.subtype_mk (fun y => (g y).property),?_,?_⟩
+  refine ⟨g,?_,?_,?_⟩
+  · apply tendsto_subtype_rng.mpr
+    exact cs
   · apply Subtype.ext
     have hy : l (p x.val)∈U := by rw [lx]; exact x.property
     simpa only [g,dif_pos hy] using lx
@@ -51,25 +53,25 @@ theorem local_section_on_open {X Y : Type*} [TopologicalSpace X] [TopologicalSpa
 theorem fixed_section_from_recovery {T V E Y L : Type*}
     [TopologicalSpace T] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Y] [TopologicalSpace L]
-    (π : T × V → Y) (place : T → L) (foot : Y → L) (w : T × V)
+    («π» : T × V → Y) (place : T → L) (foot : Y → L) (w : T × V)
     (spec : LocalMarkSectionAt place w.1) (co : Continuous foot)
-    (hit : foot (π w)=place w.1)
-    (R : T → E →L[ℝ] V) (cr : Continuous R) (A : Y → E) (ca : ContinuousAt A (π w))
-    (read : R w.1 (A (π w))=w.2)
-    (decode : ∀ t y,place t=foot y → π (t,R t (A y))=y) :
-    LocalMarkSectionAt π w := by
+    (hit : foot («π» w)=place w.1)
+    (R : T → E →L[ℝ] V) (cr : Continuous R) (A : Y → E) (ca : ContinuousAt A («π» w))
+    (read : R w.1 (A («π» w))=w.2)
+    (decode : ∀ t y,place t=foot y → «π» (t,R t (A y))=y) :
+    LocalMarkSectionAt «π» w := by
   obtain ⟨lift,cl,center,back⟩ := spec
   rw [← hit] at cl center back
   let pick (y : Y) := lift (foot y)
   let value (y : Y) := R (pick y) (A y)
-  have cm : ContinuousAt pick (π w) := cl.comp co.continuousAt
-  have atCenter : pick (π w)=w.1 := center
-  have cv : ContinuousAt value (π w) := (cr.continuousAt.comp cm).clm_apply ca
+  have cm : ContinuousAt pick («π» w) := cl.comp co.continuousAt
+  have atCenter : pick («π» w)=w.1 := center
+  have cv : ContinuousAt value («π» w) := (cr.continuousAt.comp cm).clm_apply ca
   refine ⟨fun y => (pick y,value y),cm.prodMk cv,Prod.ext atCenter ?_,?_⟩
-  · change R (pick (π w)) (A (π w))=w.2
+  · change R (pick («π» w)) (A («π» w))=w.2
     rw [atCenter]
     exact read
-  · have back' : ∀ᶠ y in 𝓝 (π w),place (pick y)=foot y := co.continuousAt.eventually back
+  · have back' : ∀ᶠ y in 𝓝 («π» w),place (pick y)=foot y := co.continuousAt.eventually back
     exact back'.mono fun y hy => decode (pick y) y hy
 
 set_option maxRecDepth 8192
@@ -142,7 +144,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 physical mark factors. The tensor retains its own base point. -/
 abbrev OriginalStressMarks (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) (q : Parameter) :=
   {v : TotalSpace SF (fun x : M => Old x) × Angles × Icc lo hi //
-    v.1.snd ∈ materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B (materialRawDecode (n := n) q)
+    v.1.snd ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B (materialRawDecode (n := n) q)
       (v.1.proj,v.2)}
 
 section MaterialPatchProofs
@@ -156,7 +158,7 @@ private local instance totalFrameFormGroup {X : Type*} [AddCommGroup X] [Module 
 local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation:max "Admitted" q:arg => {x : ChartSpace // (q,x)∈P.rawSource}
 local notation:max "Physical" q:arg => OriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) (lo := lo) (hi := hi) radius B q
@@ -172,8 +174,8 @@ def MaterialKernelPatch.originalStressMarkMap (q : Parameter) (a : ChartSpace) (
   let x := w.1.val
   let h := w.1.property
   let k := NativeAt x
-  let e := P.stress_between_marks b q a ha x h imm
-  let native := P.nativeStressAtMark b q x h imm
+  let e := P.frameBetweenMarks b q a ha x h imm
+  let native := P.intrinsicStressAtMark b q x h imm
   let σ := native (e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm w.2))
   ⟨(TotalSpace.mk' SF (E := fun x : M => Old x) k.1 σ.val,k.2),σ.property⟩
 
@@ -193,6 +195,7 @@ theorem MaterialKernelPatch.originalStressAnchor_continuousAt
   have here : v∈t.source := t.mem_source.mpr h
   exact P.anchor_model.continuousAt.comp (t.continuousOn.continuousAt (t.open_source.mem_nhds here)).snd
 
+set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.originalStressMarkMap_decode
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (x : Admitted q) (y : Physical q) (mark : NativeAt x.val=MarkOf y) :
@@ -207,8 +210,8 @@ theorem MaterialKernelPatch.originalStressMarkMap_decode
   subst pulse
   let hs := P.within_support (materialRawDecode (n := n) q,x.val) x.property
   let Q : NativeKer radius B (materialRawDecode (n := n) q) (NativeAt x.val) := ⟨v,hσ⟩
-  let e := P.stress_between_marks b q a ha x.val x.property imm
-  let native := P.nativeStressAtMark b q x.val x.property imm
+  let e := P.frameBetweenMarks b q a ha x.val x.property imm
+  let native := P.intrinsicStressAtMark b q x.val x.property imm
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
   have read := P.originalStressRecovery_read b q a ha imm x.val x.property Q
   have anchor := P.originalStressAnchor_apply x.val hs v
@@ -217,12 +220,16 @@ theorem MaterialKernelPatch.originalStressMarkMap_decode
     (congrArg (P.originalStressRecovery b q a ha imm x.val) anchor).trans read
   have tensor : native (e (enc.symm (P.originalStressRecovery b q a ha imm x.val
       (P.originalStressAnchor (TotalSpace.mk' SF (E := fun x : M => Old x) (μ x.val).1.1 v)))))=Q := by
-    rw [reading,enc.symm_apply_apply,e.apply_symm_apply,native.apply_symm_apply]
+    have h₁ := congrArg (fun t => native (e (enc.symm t))) reading
+    have h₂ := congrArg (fun t => native (e t)) (enc.symm_apply_apply (e.symm (native.symm Q)))
+    have h₃ := congrArg native (e.apply_symm_apply (native.symm Q))
+    exact h₁.trans (h₂.trans (h₃.trans (native.apply_symm_apply Q)))
   apply Subtype.ext
   refine Prod.ext ?_ rfl
   exact congrArg (fun u : NativeKer radius B (materialRawDecode (n := n) q) (NativeAt x.val) =>
     TotalSpace.mk' SF (E := fun x : M => Old x) (μ x.val).1.1 u.val) tensor
 
+set_option maxHeartbeats 1200000 in
 /-- Local section through the exact chosen stress, in the topology of
 the original kernel-tensor total space. The inverse pulse lift can be
 nonsmooth at a closed endpoint and is used only for continuity. -/
@@ -240,15 +247,16 @@ theorem MaterialKernelPatch.original_stress_mark_section
   have hs := P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property
   have sectionAt := local_section_on_open (fun x => NativeAt x) openU w.1 (P.original_mark_section w.1.val hs)
   have ca : ContinuousAt (fun y : Physical q => P.originalStressAnchor y.val.1) y₀ :=
-    (P.originalStressAnchor_continuousAt y₀.val.1 (P.anchor_mem w.1.val hs)).comp proj.continuousAt
+    ContinuousAt.comp (f := fun y : Physical q => y.val.1) (x := y₀)
+      (P.originalStressAnchor_continuousAt y₀.val.1 (P.anchor_mem w.1.val hs)) proj.continuousAt
   have eq : P.originalStressAnchor y₀.val.1=P.originalStressChart b q a ha imm w.1.val w.2 :=
     (P.originalStressAnchor_apply w.1.val hs y₀.val.1.snd).trans
       (P.originalStressChart_realizes b q a ha imm w.1.val w.1.property w.2)
   have recovered : P.originalStressRecovery b q a ha imm w.1.val (P.originalStressAnchor y₀.val.1)=w.2 := by
-    rw [eq]
-    exact ProbeRetraction.retract_left (NativeNormalCoefficients.coordinatePairing StressModel)
+    exact (congrArg (P.originalStressRecovery b q a ha imm w.1.val) eq).trans
+      (ProbeRetraction.retract_left (NativeNormalCoefficients.coordinatePairing StressModel)
       NativeNormalCoefficients.coordinatePairing_pos (P.originalStressChart b q a ha imm w.1.val)
-      (P.originalStressChart_injective b q a ha imm w.1.val w.1.property) w.2
+      (P.originalStressChart_injective b q a ha imm w.1.val w.1.property) w.2)
   exact fixed_section_from_recovery F (fun t : Admitted q => NativeAt t.val) foot w sectionAt footC rfl
     (fun t : Admitted q => P.originalStressRecovery b q a ha imm t.val)
     ((P.originalStressRecovery_smooth b q a ha imm).continuousOn.comp_continuous

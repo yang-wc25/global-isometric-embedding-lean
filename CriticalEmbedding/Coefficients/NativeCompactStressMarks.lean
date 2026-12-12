@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMarkedStressSections
+import CriticalEmbedding.Coefficients.NativeRegularSignedGroups
 
 /-! Compactness of the prescribed unit stresses in the original marked
 kernel. The chart shell is bounded using the true metric of its
@@ -14,7 +15,6 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
-
 
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
@@ -110,15 +110,15 @@ theorem fixed_unit_window_of_section {T L Y V : Type*}
   letI : CompactSpace J := (isCompact_closedBall center (r/2)).compactSpace
   have adm (t : J) : t.val∈U := inside (Metric.closedBall_subset_ball (half_lt_self hr) t.property)
   let fromJ (t : J) : U := ⟨t.val,adm t⟩
-  let π (w : J × V) := chart (fromJ w.1,w.2)
-  have co : Continuous π := cc.comp
+  let «π» (w : J × V) := chart (fromJ w.1,w.2)
+  have co : Continuous «π» := cc.comp
     (((continuous_subtype_val.subtype_mk adm).comp continuous_fst).prodMk continuous_snd)
-  let E (w : J × V) := F (π w)
+  let E (w : J × V) := F («π» w)
   have compact : IsCompact {w | E w=1} :=
     compact_energy_shell E (cf.comp co) (fun t => (rows (fromJ t)).1) (fun t => (rows (fromJ t)).2)
   have image := hs.image_mem_nhds (Metric.closedBall_mem_nhds center (half_pos hr))
   obtain ⟨O,sub,openO,present⟩ := mem_nhds_iff.mp image
-  refine ⟨O,π '' {w | E w=1},openO,present,compact.image co,?_,?_⟩
+  refine ⟨O,«π» '' {w | E w=1},openO,present,compact.image co,?_,?_⟩
   · rintro _ ⟨w,hw,rfl⟩
     exact hw
   · intro y hy hO
@@ -144,6 +144,25 @@ private theorem continuous_in_fixed_chart {X Y Z : Type*}
   rw [eq] at cont
   exact cont
 
+/-- Pulling a positive pairing back through coordinates of a subspace
+preserves strict positivity and its exact quadratic scaling law. -/
+theorem stress_energy_reindex {X V : Type*} [AddCommGroup X] [Module ℝ X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {S : Submodule ℝ V}
+    (L : X ≃ₗ[ℝ] S) (H : V →L[ℝ] V →L[ℝ] ℝ) (pos : ∀ v : V, v ≠ 0 → 0 < H v v) :
+    let energy := fun v => H (L v).val (L v).val
+    (∀ v, v ≠ 0 → 0 < energy v) ∧ ∀ v (r : ℝ), energy (r • v) = r*r*energy v := by
+  intro energy
+  constructor
+  · intro v hv
+    apply pos
+    exact fun h => hv (L.injective ((Subtype.ext h).trans (map_zero L).symm))
+  · intro v r
+    have scaled : (L (r • v)).val = r • (L v).val := congrArg Subtype.val (L.map_smul r v)
+    dsimp only [energy]
+    rw [scaled]
+    simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    ring
+
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 
@@ -154,7 +173,6 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 section
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -254,10 +272,20 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 private local instance compactStressFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
+local notation "Cov" => (Model →L[ℝ] ℝ)
+
+abbrev MaterialKernelPatch.windowRegularFiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
+    (s : ChartSpace × (Label → normalSpace (I := IM) f (μ P.center.2).1.1)) (h : (q,s.1)∈P.rawSource) : Prop :=
+  let W := materialCubicHeld (P.cubicOperator b s)
+  let C₀ := P.cubicCompression b q s (P.within_support (materialRawDecode (n := n) q,s.1) h) imm
+  ∃ sur : Surjective C₀,∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+    ∃ (A : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)),finrank ℝ A=n/9 ∧
+      Nonempty (RegularSignedGroupFamily W C₀ sur τ sign A (Submodule.span ℝ (Set.range (P.cubicBeta s))) (originalMaterialPivot (X := Cov) j)
+        (P.cubicBeta s) (P.cubicMask s) n)
+
 local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation:max "Admitted" q:arg => {x : ChartSpace // (q,x)∈P.rawSource}
 local notation:max "Physical" q:arg => OriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) (lo := lo) (hi := hi) radius B q
@@ -265,13 +293,14 @@ local notation:max "MarkOf" y:arg => ((y).val.1.proj,(y).val.2)
 local notation:max "NativeAt" x:arg => sprayMark ord (μ x)
 local notation:max "Coords" q:arg a:arg ha:arg imm:arg => CubicKernelCoordinates (AtCompression q a ha imm).ker
 
+set_option maxHeartbeats 1200000 in
 /-- Forward continuity is in the topology of the original tensor bundle.
 The stress value is read in the fixed trivialization of this patch. -/
 theorem MaterialKernelPatch.originalStressMarkMap_continuous (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
     Continuous (P.originalStressMarkMap b q a ha imm) := by
   let X := Admitted q × Coords q a ha imm
-  let π := P.originalStressMarkMap b q a ha imm
+  let «π» := P.originalStressMarkMap b q a ha imm
   let T := trivializationAt SF (fun x : M => Old x) P.anchor
   let x (w : X) := w.1.val
   have xs : Continuous x := continuous_subtype_val.comp continuous_fst
@@ -284,7 +313,7 @@ theorem MaterialKernelPatch.originalStressMarkMap_continuous (q : Parameter) (a 
       apply Continuous.subtype_mk
       exact continuous_const.add (continuous_const.mul continuous_subtype_val)
     exact cs.fst.fst.prodMk (cs.snd.prodMk (pulse.comp cs.fst.snd))
-  let tensor (w : X) := (π w).val.1
+  let tensor (w : X) := («π» w).val.1
   have coord : Continuous (fun w : X => P.originalStressChart b q a ha imm (x w) w.2) :=
     ((P.originalStressChart_smooth b q a ha imm).continuousOn.comp_continuous xs
       (fun w => w.1.property)).clm_apply continuous_snd
@@ -304,6 +333,7 @@ theorem MaterialKernelPatch.originalStressMarkMap_continuous (q : Parameter) (a 
       (markC.fst.prodMk (P.anchor_model.symm.continuous.comp coord)) expressed
   exact (tc.prodMk markC.snd).subtype_mk _
 
+set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : Admitted q) :
     let energy (v : Coords q a ha imm) := (fun y : Physical q =>
@@ -311,26 +341,13 @@ private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a :
     (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v := by
   intro energy
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
-  let e := P.stress_between_marks b q a ha x.val x.property imm
-  let native := P.nativeStressAtMark b q x.val x.property imm
+  let e := P.frameBetweenMarks b q a ha x.val x.property imm
+  let native := P.intrinsicStressAtMark b q x.val x.property imm
   let L := enc.symm.trans (e.trans native)
-  have formula (v : Coords q a ha imm) :
-      energy v=stressMetricCLM g (NativeAt x.val).1 (L v).val (L v).val := rfl
-  constructor
-  · intro v hv
-    rw [formula,stressMetricCLM_apply]
-    apply stressMetricForm_pos
-    intro h
-    apply hv
-    apply L.injective
-    rw [map_zero]
-    exact Subtype.ext h
-  · intro v r
-    rw [formula,formula,map_smul]
-    change stressMetricCLM g (NativeAt x.val).1 (r • (L v).val) (r • (L v).val)=_
-    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
-    ring
+  exact stress_energy_reindex L (stressMetricCLM g (NativeAt x.val).1)
+    (fun v hv => stressMetricForm_pos g (NativeAt x.val).1 v hv)
 
+set_option maxHeartbeats 900000 in
 /-- Choose one compact piece of the original unit shell above a base
 neighborhood of this mark. It contains every unit stress over that
 neighborhood, including physical kernels of dimension zero. -/
@@ -355,12 +372,30 @@ theorem MaterialKernelPatch.compact_unit_stress_window (q : Parameter) (a : Char
 
 end MaterialPatchProofs
 
+local notation "Angles" => Torus (n/20)
+local notation "UnitMark" => ((M × Icc (0:ℝ) 1) × Angles)
+local notation "MarkModel" => ModelWithCorners.prod (ModelWithCorners.prod IM (𝓡∂ 1))
+  𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+
+/-- The full regular signed family on every admitted chart, with the same
+ordered marks and countable cover as in the election theorem. -/
+abbrev StressMarkRotation (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) : Prop :=
+  ∃ (centers : Finset ((M×Angles)×M)) (U : (↥centers) → Set ChartSpace)
+    (μ : (↥centers) → ChartSpace → UnitMark) (L : (↥centers) → Type) (_ : ∀ j,Countable (L j))
+    (chart : ∀ j,L j → MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B (μ j)),
+    (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
+    (∀ k : PaidMark n M lo hi,∃ j : ↥centers,∃ x∈U j,∃ i : L j,sprayMark ord (μ j x)=k ∧
+      (q,x)∈(chart j i).rawSource) ∧
+    ∀ (j : ↥centers) (i : L j) (x : ChartSpace) (h : (q,x)∈(chart j i).rawSource),
+      (chart j i).windowRegularFiber b imm q (x,((chart j i).rawRead (q,x)).2) h
+
 /-- The actual prescribed unit stresses, on all material, angular and
 closed pulse marks, form a compact subset for the same elected parameter. -/
 theorem materialUnitStressMarks_isCompact
     (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
     IsCompact (materialUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f) g
       (lo := lo) (hi := hi) radius B q) := by
   obtain ⟨centers,U,μ,L,count,chart,_,cover,_⟩ := elected
@@ -368,14 +403,13 @@ theorem materialUnitStressMarks_isCompact
       (lo := lo) (hi := hi) radius B q) : Marks := (y.val.1.proj,y.val.2)
   apply compact_of_fiber_windows foot
   intro k
-  obtain ⟨j,a,_,i,hit,ha⟩ := cover k
-  exact hit ▸ (chart j i).compact_unit_stress_window b g q a ha imm
+  obtain ⟨j,a,_,i,rfl,ha⟩ := cover k
+  exact (chart j i).compact_unit_stress_window b g q a ha imm
 
 #print axioms compact_energy_shell
 #print axioms originalStressEnergy_continuous
 #print axioms MaterialKernelPatch.originalStressMarkMap_continuous
 #print axioms MaterialKernelPatch.compact_unit_stress_window
 #print axioms materialUnitStressMarks_isCompact
-
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
