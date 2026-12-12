@@ -2506,6 +2506,120 @@ theorem QuarticModeGerm.of_strain_defect (V : QuarticModeField n M) (F : M → Y
 
 #print axioms QuarticModeGerm.of_strain_defect
 
+/-- Extract the paid real defect on the very same window.  No
+nonvanishing wavelength or regularity of the imaginary field is needed
+in this direction. -/
+theorem QuarticModeGerm.strain_defect {V : QuarticModeField n M} {F : M → Y}
+    {e : OpenPartialHomeomorph M X} {a d z : X} {k : ℕ} {σ δ w fee : ℝ}
+    {carrier principal : X → ℂ}
+    (g : QuarticModeGerm V F e a d z k σ δ w fee carrier principal)
+    (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hσ : σ ≠ 0) :
+    Nonempty (QuarticComponentJet (fun y ↦
+      quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y -
+        (carrier y * principal y).re) z k δ fee) := by
+  let first (U : M → Y) (y : X) := deriv (fun t : ℝ ↦ quarticPacketComponent e a d
+    (inducedMetric (I := IM) (fun x ↦ F x + t • U x)) y) 0
+  have same : EqOn (fun y ↦
+      quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y -
+        (carrier y * principal y).re)
+      (fun y ↦ w * (carrier y * g.transport y).re) g.jet.window := by
+    intro y hy
+    let Z := (first V.realField y : ℂ) + Complex.I * (first V.imagField y : ℂ)
+    have dem : (carrier y)⁻¹ * Z =
+        (σ : ℂ) * (principal y + (w : ℂ) * g.transport y) := g.demodulated y hy
+    have eq : ((σ⁻¹ : ℝ) : ℂ) * Z - carrier y * principal y =
+        (w : ℂ) * (carrier y * g.transport y) := by
+      have hs : (σ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hσ
+      have scale : (σ : ℂ)⁻¹ * ((carrier y)⁻¹ * Z) =
+          principal y + (w : ℂ) * g.transport y := by
+        rw [dem,← mul_assoc,inv_mul_cancel₀ hs,one_mul]
+      rw [Complex.ofReal_inv]
+      calc
+        _ = carrier y * ((σ : ℂ)⁻¹ * ((carrier y)⁻¹ * Z)) - carrier y * principal y := by
+          rw [mul_left_comm (carrier y),← mul_assoc (carrier y),mul_inv_cancel₀ (g.nonzero y hy),one_mul]
+        _ = _ := by rw [scale]; ring
+    have realPart : σ⁻¹ * first V.realField y =
+        quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y := by
+      dsimp only [first, quarticPacketComponent, chartBilinCoefficient, materialTensorComponent]
+      rw [deriv_actual_metric_path F V.realField hF V.realSmooth] <;> rfl
+    change quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y -
+      (carrier y * principal y).re = w * (carrier y * g.transport y).re
+    rw [← realPart]
+    simpa only [Z, Complex.sub_re, Complex.add_re, Complex.ofReal_re, Complex.mul_re,
+      Complex.I_re, Complex.I_im, Complex.ofReal_im, zero_mul, mul_zero,
+      sub_zero, add_zero] using congrArg Complex.re eq
+  refine ⟨⟨g.jet.window,g.jet.isOpen,g.jet.mem,?_,?_⟩⟩
+  · exact g.jet.reg.congr_of_mem (fun _ hy ↦ same hy) g.jet.mem
+  · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k g.jet.mem]
+    exact g.jet.bound
+
+/-- At any index, including a pure harmonic, the original modal contract
+is equivalent to an estimate on the real strain minus the realized
+principal.  Both sides retain exactly the same field and fees. -/
+theorem QuarticComponentData.modeReady_iff_strain_defect {«ι» : Type*} {N : ℕ}
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X)
+    (observe : «ι» → Set X) (F : M → Y) (σ δ : ℝ) (m : ℕ) (j : Fin N)
+    (V : QuarticModeField n M) (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (hσ : σ ≠ 0) (hw : «D».wavelength j ≠ 0) (hc : ∀ b y, «D».carrier b j y ≠ 0) :
+    «D».ModeReady chart observe F σ δ m j V ↔
+      ∀ b, ∀ z ∈ observe b, NativePacketBound (chart b) z (m+2) δ V.realField («D».packetValue b z j) ∧
+      ∀ k ≤ m, ∀ a d, Nonempty (QuarticComponentJet (fun y ↦
+        quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F V.realField) y -
+          («D».carrier b j y * «D».principal b j a d y).re) z k δ
+            («D».packetError b z k j * (‖a‖*‖d‖))) := by
+  constructor
+  · intro mode b z hz
+    refine ⟨(mode b z hz).1,?_⟩
+    intro k hk a d
+    obtain ⟨g⟩ := (mode b z hz).2 k hk a d
+    exact g.strain_defect hF hσ
+  · intro paid b z hz
+    refine ⟨(paid b z hz).1,?_⟩
+    intro k hk a d
+    obtain ⟨jet⟩ := (paid b z hz).2 k hk a d
+    exact QuarticModeGerm.of_strain_defect V F hF (chart b) a d z k σ δ _ _ _ _ hσ hw (hc b) jet
+
+/-- Transfer a solved local mode into a differently indexed table. Only
+the real principal product must agree near each observation. In particular
+a doubled representation can be returned to its original harmonic
+without identifying the wavelengths, phases or imaginary principals. -/
+theorem QuarticComponentData.ModeReady.of_local_real_product {«ι» : Type*} {N N' : ℕ}
+    {«D» : QuarticComponentData n «ι» N} {chart : «ι» → OpenPartialHomeomorph M X}
+    {observe : «ι» → Set X} {F : M → Y} {σ δ : ℝ} {m : ℕ} {j : Fin N}
+    {V : QuarticModeField n M} (old : «D».ModeReady chart observe F σ δ m j V)
+    (E₁ : QuarticComponentData n «ι» N') (l : Fin N') (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (hσ : σ ≠ 0) (hw : E₁.wavelength l ≠ 0) (hc : ∀ b y, E₁.carrier b l y ≠ 0)
+    (value : ∀ b z, z ∈ observe b → «D».packetValue b z j ≤ E₁.packetValue b z l)
+    (error : ∀ b z, z ∈ observe b → ∀ k ≤ m, «D».packetError b z k j ≤ E₁.packetError b z k l)
+    (read : ∀ b z, z ∈ observe b → ∀ a d, ∀ᶠ y in 𝓝 z,
+      (E₁.carrier b l y * E₁.principal b l a d y).re =
+        («D».carrier b j y * «D».principal b j a d y).re) :
+    E₁.ModeReady chart observe F σ δ m l V := by
+  apply (E₁.modeReady_iff_strain_defect chart observe F σ δ m l V hF hσ hw hc).mpr
+  intro b z hz
+  obtain ⟨native,germs⟩ := old b z hz
+  refine ⟨⟨native.1.trans (value b z hz),fun i hi ↦ (native.2 i hi).trans (value b z hz)⟩,?_⟩
+  intro k hk a d
+  obtain ⟨g⟩ := germs k hk a d
+  obtain ⟨jet⟩ := g.strain_defect hF hσ
+  let f := quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F V.realField)
+  have same : (fun y ↦ f y - (E₁.carrier b l y * E₁.principal b l a d y).re) =ᶠ[𝓝 z]
+      fun y ↦ f y - («D».carrier b j y * «D».principal b j a d y).re := by
+    filter_upwards [read b z hz a d] with y hy
+    rw [hy]
+  dsimp only [f] at same
+  refine ⟨⟨jet.window,jet.isOpen,jet.mem,?_,?_⟩⟩
+  · exact ((jet.reg.contDiffAt (jet.isOpen.mem_nhds jet.mem)).congr_of_eventuallyEq same).contDiffWithinAt
+  · rw [iteratedFDerivWithin_of_isOpen k jet.isOpen jet.mem, (same.iteratedFDeriv ℝ k).eq_of_nhds]
+    have paid := jet.bound
+    rw [iteratedFDerivWithin_of_isOpen k jet.isOpen jet.mem] at paid
+    exact paid.trans (mul_le_mul_of_nonneg_right (error b z hz k hk)
+      (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
+
+#print axioms QuarticModeGerm.strain_defect
+#print axioms QuarticComponentData.modeReady_iff_strain_defect
+#print axioms QuarticComponentData.ModeReady.of_local_real_product
+
 /-- A local formula for the placed complex residual suffices at any
 observation in its region of validity. No lower bound for a pencil
 determinant is used in the passage to a mode germ. -/
@@ -2662,6 +2776,133 @@ theorem QuarticModeGerm.of_observed_double_return
 #print axioms QuarticModeGerm.of_observed_double_return
 
 end StrainResidual
+
+/-- Read the four separately priced components at the actual reached site.
+The new phase table only changes the carriers. The forcing, observation
+sets, smoothed reference and native scale still belong to the same state.
+The chosen block prices therefore pay for this very packet, without a
+common bound on the four fees or an inverse for every integer word. -/
+theorem physicalQuarticPacketSolve_of_registered_components
+    {M «ι» κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»] [DecidableEq κ]
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : Pos) (hs : (s : ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (F : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ)
+    (P : PhysicalFeedbackParameters n r) (p : PhysicalIterationState (n := n) (M := M))
+    (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (K fee : ℕ → Fin 4 → ℝ≥0)
+    (book : QuarticBlockPrices B
+      (fun j ↦ quarticBlockComparisonPrice (Checks.outputGrade (blockExponent (j+1))) (K j) (fee j))
+      (fun j ↦ quarticBlockVelocityPrice (K j)))
+    (components : FeedbackComponentWeights
+      ((reachedMixedPhysicalSite A B c s hs g F smooth μ hμ hμ₁ r P p windows).withMaterialPhases phase wave)
+      (B.block (r+1)).grade (K r) (fee r)) :
+    PhysicalQuarticPacketSolve A c s hs B.block g F ((s:ℝ)*μ) r P.β p := by
+  have paid : PricedQuarticWeights A c s hs B.block g F ((s:ℝ)*μ) r P.β p (K r) (fee r)
+      components.weights := by
+    intro i b z hz
+    exact components.prices i b z hz
+  have velocity : quarticBlockVelocityPrice (K r) ≤ (B.block r).velocityPrice :=
+    (book r).2.2.2.ge
+  have comparison : quarticBlockComparisonPrice (B.block (r+1)).grade (K r) (fee r) ≤
+      (B.block r).comparisonPrice := by
+    rw [(book (r+1)).1]
+    exact (book r).2.2.1.ge
+  exact ⟨QuarticPacketFamily.ofWeights components.weights,
+    PricedQuarticWeights.packet A c s hs B.block g F ((s:ℝ)*μ) paid velocity comparison⟩
+
+#print axioms physicalQuarticPacketSolve_of_registered_components
+
+/-- Assemble the three registered returns with the actual lower outputs.
+For the uniform five-unit estimate we charge a common bound directly, so
+the four equal charges are counted only once in the block inequalities. -/
+theorem physicalQuarticPacketSolve_of_split_stages
+    {M «ι» κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [Fintype «ι»] [DecidableEq «ι»] [DecidableEq κ]
+    {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : Pos) (hs : (s : ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ)
+    (P : PhysicalFeedbackParameters n r) (p : PhysicalIterationState (n := n) (M := M))
+    (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {C₂ C₃ C₄ : Type*} [Fintype C₂] [Fintype C₃] [Fintype C₄] :
+    let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r P p windows
+    let m := (B.block (r+1)).grade
+    let price : ℝ := ((5 : ℝ≥0) : ℝ)
+    4 * price ≤ (B.block r).velocityPrice →
+    4 * price + (2 : ℝ)^m * (10 * price^2) ≤ (B.block r).comparisonPrice →
+    ∀ (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m 1 1)
+      (second : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+        primary.selected primary.selected primary.selected 0 C₂)
+      (third : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+        primary.selected second.output primary.selected 1 C₃),
+      RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+        primary.selected second.output third.output 2 C₄ →
+      PhysicalQuarticPacketSolve A c s hs B.block g Fstar ((s:ℝ)*μ) r P.β p := by
+  intro site m price velocity comparison primary second third fourth
+  obtain ⟨parts,_⟩ := feedbackComponents_of_split_stages (q:=q) j dual basis site phase wave
+    r m raw cost primary second third fourth
+  let live := site.withMaterialPhases phase wave
+  refine ⟨QuarticPacketFamily.ofWeights parts.weights, ?_⟩
+  intro b z hz
+  change z ∈ live.obs b at hz
+  refine ⟨quarticPacketPrices_of_weightPrices parts.weights live.demand live.reference
+    (live.chart b) z (B.block r) m (Real.sqrt live.amplitude) live.σ live.amplitude live.δ
+    price price (5 : ℝ≥0).property velocity comparison ?_⟩
+  intro i
+  exact (parts.prices i b z hz).some
+
+#print axioms physicalQuarticPacketSolve_of_split_stages
+
+/-- Assemble the registered fields on the original material windows, before
+any late choice of phases.  The primary uses only one unit of each budget.
+Each later return is charged at its own index.  The equality fixes all four
+outputs at once, including the fields seen by the next forcing. -/
+theorem feedbackComponents_on_original_windows_of_split_stages
+    {M «ι» κ J S F : Type*} {q : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [Fintype «ι»] [DecidableEq «ι»] [DecidableEq κ] [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {C₂ C₃ C₄ : Type*} [Fintype C₂] [Fintype C₃] [Fintype C₄]
+    (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m 1 1)
+    (second : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+      primary.selected primary.selected primary.selected 0 C₂)
+    (third : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+      primary.selected second.output primary.selected 1 C₃)
+    (fourth : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+      primary.selected second.output third.output 2 C₄)
+    {K fee : Fin 4 → ℝ≥0}
+    (movement : ∀ i, (if i = 0 then (1:ℝ) else 5) ≤ (K i : ℝ))
+    (comparison : ∀ i, (if i = 0 then (1:ℝ) else 5) ≤ (fee i : ℝ)) :
+    ∃ parts : FeedbackComponentWeights site m K fee,
+      parts.weights = ![primary.selected.weight,second.output.weight,third.output.weight,fourth.output.weight] := by
+  have width : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  apply feedbackComponents_of_fixed_weights
+  intro i
+  fin_cases i
+  · exact quarticComponentSolve_retain_field primary.componentSolve le_rfl site.positive.le width
+      (movement 0) (comparison 0) rfl
+  · exact quarticComponentSolve_retain_field second.solve le_rfl site.positive.le width
+      (movement 1) (comparison 1) rfl
+  · exact quarticComponentSolve_retain_field third.solve le_rfl site.positive.le width
+      (movement 2) (comparison 2) rfl
+  · exact quarticComponentSolve_retain_field fourth.solve le_rfl site.positive.le width
+      (movement 3) (comparison 3) rfl
+
+#print axioms feedbackComponents_on_original_windows_of_split_stages
 
 #print axioms ForcingJet.exists_open_neighborhood
 #print axioms PhysicalIterationStandard.exists_collared_spatial_mesh
