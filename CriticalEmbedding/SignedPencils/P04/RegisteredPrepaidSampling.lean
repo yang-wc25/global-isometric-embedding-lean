@@ -170,7 +170,7 @@ theorem PricedSmoothNativeSignedSamplingCover.registeredNamedJets
     let T := ContinuousLinearMap.id ℝ (Eu q)
     let L₀ := registeredColumnReconstruction b j T
     PricedSmoothNativeSignedSamplingCover j metric b K
-      (fun z => L₀ (registeredDataColumns (data z)))
+      (fun z => L₀ (CriticalEmbedding.SignedPencils.P04.registeredDataColumns (data z)))
       (fun z => L₀.comp (ContinuousLinearMap.pi (registeredJetPrimitiveColumns b j (jet z))))
       (fun z => registeredDataStress (data z) j b T (basis z) (output z) (τ z)) sign μ support := by
   intro T L₀
@@ -423,7 +423,7 @@ theorem registered_named_columns_prepaid_budget
     ∀ (y : Eu n) (h : Fin ((n+1).choose 2))
       (H : Eu n →L[ℝ] (Fin (verticalSlotCount n) → ℝ)) (V : Eu n →L[ℝ] Eu rest),
     let held := fun z => (data z).held (Pi.single h 1)
-    let residual := fun z => registeredPrimitiveResidual (data z) h
+    let residual := fun z => P03.registeredPrimitiveResidual (data z) h
     DifferentiableAt ℝ held y → DifferentiableAt ℝ residual y →
     ‖fderiv ℝ held y-H‖≤(w.scale:ℝ)*C₀+((w.scale:ℝ)/pulse)*C₁ →
     ‖fderiv ℝ residual y-V‖≤(w.scale:ℝ)*C₂+((w.scale:ℝ)/pulse)*C₃ →
@@ -456,7 +456,7 @@ theorem registered_named_prepaid_column_table
     ∀ (y : Eu n) (H : Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] (Fin (verticalSlotCount n) → ℝ))
       (V : Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] Eu rest),
     let held := fun h z => (data z).held (Pi.single h 1)
-    let residual := fun h z => registeredPrimitiveResidual (data z) h
+    let residual := fun h z => P03.registeredPrimitiveResidual (data z) h
     (∀ h, DifferentiableAt ℝ (held h) y) → (∀ h, DifferentiableAt ℝ (residual h) y) →
     (∀ h, ‖fderiv ℝ (held h) y-H h‖≤(w.scale:ℝ)*C₀+((w.scale:ℝ)/pulse)*C₁) →
     (∀ h, ‖fderiv ℝ (residual h) y-V h‖≤(w.scale:ℝ)*C₂+((w.scale:ℝ)/pulse)*C₃) →
