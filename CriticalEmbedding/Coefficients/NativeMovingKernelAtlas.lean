@@ -10,6 +10,11 @@ The Euclidean raw chart retains both readings and their joint submersion
 for the marked cubic and Schur incidence theorems. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -25,6 +30,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -35,6 +42,42 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem mapKernelOfCompression {A B C : Type*}
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+    [AddCommGroup C] [Module ℝ C] (e : A ≃ₗ[ℝ] B)
+    (L : A →ₗ[ℝ] C) (R : B →ₗ[ℝ] C) (read : ∀ w, L w = R (e w)) :
+    L.ker.map e.toLinearMap = R.ker := by
+  ext t
+  constructor
+  · rintro ⟨w,hw,rfl⟩
+    exact (read w).symm.trans hw
+  · intro ht
+    refine ⟨e.symm t,?_,e.apply_symm_apply t⟩
+    change L (e.symm t) = 0
+    rw [read,e.apply_symm_apply]
+    exact ht
+
+private theorem rawParameterSubmersion {A B X V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (e : A ≃L[ℝ] B) (U : Set (B × X)) (F : B × X → V)
+    (opened : IsOpen U) (smooth : ContDiffOn ℝ ∞ F U)
+    (subm : ∀ p ∈ U,
+      let G := fun q => F (q,p.2)
+      HasFDerivAt G (fderiv ℝ G p.1) p.1 ∧ Surjective (fderiv ℝ G p.1)) :
+    let pick : A × X → B × X := fun p => (e p.1,p.2)
+    IsOpen (pick ⁻¹' U) ∧ ContDiffOn ℝ ∞ (F ∘ pick) (pick ⁻¹' U) ∧
+      ∀ p ∈ pick ⁻¹' U, Surjective (fderiv ℝ (fun q => F (e q,p.2)) p.1) := by
+  intro pick
+  have sm : ContDiff ℝ ∞ pick := (e.contDiff.comp contDiff_fst).prodMk contDiff_snd
+  refine ⟨opened.preimage sm.continuous,smooth.comp sm.contDiffOn (fun _ h => h),?_⟩
+  intro p hp
+  have native := subm (pick p) hp
+  let G := fun q : B => F (q,p.2)
+  change Surjective (fderiv ℝ (G ∘ e) p.1)
+  rw [(native.1.comp p.1 e.toContinuousLinearMap.hasFDerivAt).fderiv]
+  exact native.2.comp e.surjective
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -65,13 +108,15 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 open CategoryTheory
 open scoped Manifold
@@ -124,7 +169,7 @@ local notation "Ωold" => materialSpray (f := f)
 
 theorem materialSpray_pullback (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (q : Raw) (y : UnitSlow) (i : Label) :
-    Ωold radius B q (spraySlow ord y) i = Ωat B radius ord q y i := rfl
+    Ωold radius B q (spraySlow ord y) i = (Ωat B radius ord) q y i := rfl
 
 def materialVelocity (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (q : Raw) (k : Marks) (l : OldLine n) : Amb :=
@@ -202,8 +247,8 @@ local notation "castHeld" => originalHeldEquiv «D» raw z m ρ θ d ds ε δ C 
 /-- The signed kernel used by the physical atlas transports to the original
 material weak kernel at the very same raw coefficient table. -/
 theorem material_signed_kernel (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (norm : ∀ q y i t,Ωat B radius ord q y i t∈Nrm y.1) (q : Raw) (v : UnitMark) :
-    let familyAt := fun (y : UnitSlow) i => ((Ωat B radius ord q y i).codRestrict (Nrm y.1) (norm q y i)).toLinearMap
+    (norm : ∀ q y i t,(Ωat B radius ord) q y i t∈Nrm y.1) (q : Raw) (v : UnitMark) :
+    let familyAt := fun (y : UnitSlow) i => (((Ωat B radius ord) q y i).codRestrict (Nrm y.1) (norm q y i)).toLinearMap
     let H := fun (u : UnitMark) => (Held ord u).toLinearMap
     let row := fun (u : UnitMark) i => (Row u i).toLinearMap
     (Stress.Phase1.signedKernel («V» := fun y : UnitSlow => Old y.1) (E := fun y : UnitSlow => Nrm y.1)
@@ -215,19 +260,12 @@ theorem material_signed_kernel (ord : lo≤hi) (radius : OldLine n → M×ℝ �
   have same (w : (Held ord v).ker) : T w = MC radius B q (sprayMark ord v) (castHeld ord v w) := by
     rw [show T w=∑ i : Label,row v i w.val • A v.1 i (phaseZero i (angleRow z v i)) from
       Stress.Phase1.compression_apply _ _ _ _ _ _ _ _]
-    have h := spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v _ (norm q v.1) w
-    simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
+    have h := spray_compression_eq (f := f) «D» raw z m ρ sf θ d ds ε δ C code
+      ord v ((Ωat B radius ord) q v.1) (norm q v.1) w
+    simpa only [Finset.sum_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
       ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using h
-  ext w
-  constructor
-  · rintro ⟨t,ht,rfl⟩
-    exact (same t).symm.trans ht
-  · intro hw
-    let e := castHeld ord v
-    refine ⟨e.symm w,?_,e.apply_symm_apply w⟩
-    change T (e.symm w)=0
-    rw [same,e.apply_symm_apply]
-    exact hw
+  exact mapKernelOfCompression (castHeld ord v) T
+    (MC radius B q (sprayMark ord v)).toLinearMap same
 
 /-- A common ball and a finite material atlas with countably many kernel
 patches per chart. Both original and normalized mark spaces are covered. -/
@@ -267,7 +305,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   have hB : ContMDiff UnitModel 𝓘(ℝ,Arr) ∞ (fun y : UnitSlow => B (Time ord y)) :=
     smooth.comp_contMDiff (spraySlow_smooth (M := M) ord) inV
   have hA (i) : ContMDiff UnitModel 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ (A i) :=
-    energyColumnOperator.contDiff.contMDiff.comp ((contMDiff_pi_module_iff.mp hB) (ℓ i))
+    (energyColumnOperator (V := Amb)).contDiff.contMDiff.comp ((contMDiff_pi_module_iff.mp hB) (ℓ i))
   have hN (y : UnitSlow) (i : Label) (t : FourEnergy) : A i y t∈Nrm y.1 :=
     (normal _ (inV y) _).1 t
   have hE (y : UnitSlow) (i : Label) : seedColumnEnergy (A i y)=r i y ^ 2 := by
@@ -281,17 +319,22 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     have old : 3≤Module.finrank ℝ (A i v.1).toLinearMap.range := rank (spraySlow ord v.1) (ℓ i)
     have eq : (A i v.1).toLinearMap=(Nrm v.1.1).subtype.comp L := rfl
     rwa [eq,LinearMap.range_comp,Submodule.finrank_map_subtype_eq] at old
-  have hC (v : UnitMark) : Surjective (∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
-      ((A i v.1).codRestrict (Nrm v.1.1) (hN v.1 i) (sprayTwoReads z v i 0))) := by
-    apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ _).mpr
+  have hC (v : UnitMark) : Surjective ((∑ i : Label,((Row v i).comp (Held ord v).ker.subtypeL).smulRight
+      ((A i v.1).codRestrict (Nrm v.1.1) (hN v.1 i) (sprayTwoReads z v i 0))) :
+        (Held ord v).ker →L[ℝ] Nrm v.1.1) := by
+    have transfer := (spray_compression_surjective_iff (f := f) «D» raw z m ρ sf θ d ds ε δ C code
+      ord v (fun i => A i v.1) (hN v.1)).mpr
     have old : (fun l => columnCoordinates (A ((sprayLabel n).symm l) v.1))=B (Time ord v.1) := by
       funext l
       simp only [A,Equiv.apply_symm_apply,coordinates_operator]
-    rw [old]
-    exact epi (sprayMark ord v)
+    have seedOnto : Surjective (wk (fun l => columnCoordinates (A ((sprayLabel n).symm l) v.1))
+        (sprayMark ord v)) := by
+      rw [old]
+      exact epi (sprayMark ord v)
+    simpa only [Surjective, Finset.sum_apply, ContinuousLinearMap.sum_apply] using transfer seedOnto
   obtain ⟨hs,hr⟩ := spray_physical_rows_smooth «D» raw z m ρ sf θ d ds ε δ C code ord hf hflag hsite hinner hsol
   have result := referenceNormalSprayGlobalFamily_physical_bad_projection_null_and_election
-    hn (n/20) f href imm r (fun _ _ => (1:ℝ)) A
+    (n := n) (M := M) hn (n/20) f href imm r (fun _ _ => (1:ℝ)) A
     (fun i y => hR (ℓ i) (spraySlow ord y)) (fun i => (rad (ℓ i)).comp (spraySlow_smooth (M := M) ord))
     (fun _ => contMDiff_const) hA hN hE (angleRow z) (phaseZero (n := n)) (phaseOne (n := n))
     (fun i => sprayTwoReads_smooth z i 0) (fun i => sprayTwoReads_smooth z i 1) (sprayTwoReads_independent z)
@@ -337,16 +380,18 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     obtain ⟨rankAt,onto,_,_⟩ := all q hq v
     constructor
     · intro i
-      let L := ((Ωat B radius ord q v.1 i).codRestrict (Nrm v.1.1) (allNormal q v.1 i)).toLinearMap
+      let L := (((Ωat B radius ord) q v.1 i).codRestrict (Nrm v.1.1) (allNormal q v.1 i)).toLinearMap
       have lower : 3≤Module.finrank ℝ L.range := rankAt i
       change 3≤Module.finrank ℝ ((Nrm v.1.1).subtype.comp L).range
       rwa [LinearMap.range_comp,Submodule.finrank_map_subtype_eq]
-    · apply (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _ (allNormal q v.1)).mp
-      intro y
+    · intro y
       obtain ⟨w,hw⟩ := onto y
-      refine ⟨w,?_⟩
+      refine ⟨castHeld ord v w,?_⟩
+      have h := spray_compression_eq (f := f) «D» raw z m ρ sf θ d ds ε δ C code
+        ord v ((Ωat B radius ord) q v.1) (allNormal q v.1) w
+      apply h.symm.trans
       rw [Stress.Phase1.compression_apply] at hw
-      simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
+      simpa only [Finset.sum_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
         ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using hw
   · intro k
     obtain ⟨v,hv⟩ := sprayMark_onto (M := M) (n := n) ord k
@@ -358,17 +403,17 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     let undo (x : ChartSpace) := ((trivializationAt SF (fun x : M => Old x) b.val.2).symmL ℝ (foot x).1.1).comp
       I₀.symm.toContinuousLinearMap
     let centerHeld (x : ChartSpace) := H₀.toContinuousLinearMap.comp ((Held ord (foot x)).comp (undo x))
-    let «D»₀ (i : c) := (centerHeld i.val.val.2).ker
-    let op (i : c) (p : Raw×ChartSpace) : «D»₀ i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
+    let anchorKernel (i : c) := (centerHeld i.val.val.2).ker
+    let op (i : c) (p : Raw×ChartSpace) : anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
       ∑ l : Label,(((Row (foot p.2) l).comp (undo p.2)).comp (J i p.2)).smulRight
         ((Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
-          (Ωat B radius ord p.1 (foot p.2).1 l (phaseZero l (angleRow z (foot p.2) l))))
+          ((Ωat B radius ord) p.1 (foot p.2).1 l (phaseZero l (angleRow z (foot p.2) l))))
     have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
     let read (i : c) (p : Raw×ChartSpace) :=
       (supportedRankKernelGraph (op i i.val.val) (onto i) (op i p),fun l : Label =>
         (Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
-          (Ωat B radius ord p.1 (foot p.2).1 l (phaseOne l (angleRow z (foot p.2) l))))
-    have readEq (i : c) : Graph ord radius B foot i.val.val («D»₀ i) (op i) (onto i)=read i := by
+          ((Ωat B radius ord) p.1 (foot p.2).1 l (phaseOne l (angleRow z (foot p.2) l))))
+    have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
       funext p
       apply Prod.ext
       · rfl
@@ -376,7 +421,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
       obtain ⟨opSmooth,hopen,hcenter,hpivot,hsmooth,hder,hker⟩ := regular i
-      refine ⟨{ domain := «D»₀ i,center := i.val.val,source := patch i,support := U i,
+      refine ⟨{ domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
         mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
         within_support := fun p hp => (hDU i hp).2,
         anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
@@ -430,10 +475,10 @@ theorem MaterialKernelPatch.original_mark_section (x : ChartSpace) (hx : x∈P.s
   (original_pulse_mark_section ord (μ x)).comp (P.mark_section x hx)
 
 def MaterialKernelPatch.rawSource : Set (Parameter×ChartSpace) :=
-  (fun p => (materialRawDecode p.1,p.2)) ⁻¹' P.source
+  (fun p => (materialRawDecode (n := n) p.1,p.2)) ⁻¹' P.source
 
 def MaterialKernelPatch.rawRead (p : Parameter×ChartSpace) :=
-  Graph ord radius B μ P.center P.domain P.compression P.center_onto (materialRawDecode p.1,p.2)
+  Graph ord radius B μ P.center P.domain P.compression P.center_onto (materialRawDecode (n := n) p.1,p.2)
 
 /-- Input for the local cubic and Schur elections. Only the raw rotations
 are varied in the onto statement. The point of the material chart stays
@@ -441,16 +486,9 @@ fixed through that derivative. -/
 theorem MaterialKernelPatch.raw_submersion :
     IsOpen P.rawSource ∧ ContDiffOn ℝ ∞ P.rawRead P.rawSource ∧
     ∀ p∈P.rawSource,Surjective (fderiv ℝ (fun q => P.rawRead (q,p.2)) p.1) := by
-  let e := materialRawDecode (n := n)
-  let pick : Parameter×ChartSpace → Raw×ChartSpace := fun p => (e p.1,p.2)
-  have sm : ContDiff ℝ ∞ pick := (e.contDiff.comp contDiff_fst).prodMk contDiff_snd
-  refine ⟨P.open_source.preimage sm.continuous,P.smooth.comp sm.contDiffOn (fun _ h => h),?_⟩
-  intro p hp
-  have native := P.submersive (pick p) hp
-  let F := fun q : Raw => Graph ord radius B μ P.center P.domain P.compression P.center_onto (q,p.2)
-  change Surjective (fderiv ℝ (F ∘ e) p.1)
-  rw [(native.1.comp p.1 e.toContinuousLinearMap.hasFDerivAt).fderiv]
-  exact native.2.comp e.surjective
+  exact rawParameterSubmersion (materialRawDecode (n := n)) P.source
+    (Graph ord radius B μ P.center P.domain P.compression P.center_onto)
+    P.open_source P.smooth P.submersive
 
 end RawCoordinates
 
@@ -466,7 +504,8 @@ theorem elect_moving_kernel_atlas_from_original_comparison (ord : lo≤hi) (hn :
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
@@ -474,7 +513,7 @@ theorem elect_moving_kernel_atlas_from_original_comparison (ord : lo≤hi) (hn :
           NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B := by
   obtain ⟨η,hη,select⟩ := elect_physical_spray_from_original_comparison (b := b) («D» := «D»)
     (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
-    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
+    (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
     ord hn href imm hf hflag hsite hinner win
   obtain ⟨a,κ,ha,hκ,floor⟩ := NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code win
   obtain ⟨_,_,a₀,_,ha₀,_,_,_,_,_,works,paid⟩ := win
