@@ -40635,6 +40635,75 @@ theorem registered_joined_diagonal (U : Fin 2 → Weight)
 
 #print axioms registered_joined_diagonal
 
+/-- Uniform reweighting changes the energy of a primary by exactly the
+prescribed factor on every chart, with the original labels and wavelengths. -/
+theorem registered_rescaled_diagonal (W : Weight)
+    (zero : W.weight.mean = 0)
+    (smooth : ∀ l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (W.weight.imagField l))
+    (named : W.label = sampledPrimaryLabel) (s : ℝ) (hs : 0 ≤ s)
+    (φ : Letter → Model → ℝ) (wave : Letter → ℝ)
+    (e : OpenPartialHomeomorph M Model) (z u v : Model) :
+    let A := W.rescaledModes (fun _ => Real.sqrt s)
+    A.observedGram A φ wave e z u v = s * W.observedGram W φ wave e z u v := by
+  intro A
+  let flat : GlobalSamplingPrimary (Fin W.weight.count) n M :=
+    ⟨W.weight.realField,W.weight.imagField,W.weight.realSmooth,smooth⟩
+  let mass := fun _ : Fin W.weight.count => s
+  have old : W.observedGram W φ wave e z u v = ∑ i, flat.chartMean e i z u v := by
+    have eq := registered_atomic_weight_diagonal W.weight zero smooth φ wave e z u v
+    dsimp only at eq
+    have tag : (⟨W.weight,sampledPrimaryLabel⟩ : Weight) = W := by rw [← named]
+    rw [tag] at eq
+    exact eq
+  have newTag : (⟨A.weight,sampledPrimaryLabel⟩ : Weight) = A := by
+    have tag : A.label = sampledPrimaryLabel := named
+    rw [← tag]
+  have priced := registered_atomic_weight_diagonal A.weight rfl
+    (flat.reweight mass).imagSmooth φ wave e z u v
+  dsimp only at priced
+  rw [newTag] at priced
+  calc
+    _ = ∑ i, (flat.reweight mass).chartMean e i z u v := priced
+    _ = _ := by
+      rw [old, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      exact congrArg (fun T : ChartForm Model => T u v)
+        (flat.chartMean_reweight mass (fun _ => hs) e i z)
+
+/-- Both bands see the entire demand. Half of each energy therefore
+retains exactly one demand, with no restriction on the later weights. -/
+theorem registered_half_band_mean (U : Fin 2 → Weight)
+    (zero : ∀ t, (U t).weight.mean = 0)
+    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
+    (named : ∀ t, (U t).label = sampledPrimaryLabel)
+    (installed : Site) (V Z : Weight) (b : L) (u v z : Model) :
+    let A := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
+    let read := fun T : Weight =>
+      (mixedChartLift installed T V Z (0:Fin 2).castSucc).formalMean b (installed.chart b) u v z
+    read A = (1/2:ℝ) * ∑ t, read (U t) := by
+  intro A read
+  let W := registered_band_weight U
+  let I := Σ t : Fin 2, Fin (U t).weight.count
+  let atSlot : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
+  have sumZero : W.weight.mean = 0 := by
+    change (U 0).weight.mean + (U 1).weight.mean = 0
+    rw [zero,zero,add_zero]
+  let gram := fun T : Weight => T.observedGram T (installed.phase b)
+    (installed.wavelength b) (installed.chart b) z u v
+  have scaled : gram A = (1/2:ℝ) * gram W :=
+    registered_rescaled_diagonal W sumZero (fun i => smooth (atSlot i).1 (atSlot i).2)
+      rfl _ (by norm_num) _ _ _ _ _ _
+  have joined : gram W = ∑ t, gram (U t) :=
+    registered_joined_diagonal U zero smooth named _ _ _ _ _ _
+  let demand := quarticPacketComponent (installed.chart b) u v installed.demand.val z
+  have extract (T : Weight) : read T = demand - gram T := rfl
+  rw [Fin.sum_univ_two, extract, extract, extract, scaled, joined, Fin.sum_univ_two]
+  ring
+
+#print axioms registered_rescaled_diagonal
+#print axioms registered_half_band_mean
+
 /-- On the live support two purchases with the same phase geometry
 agree in every chart. Away from it both physical velocities vanish. -/
 private theorem registered_velocity_slot
