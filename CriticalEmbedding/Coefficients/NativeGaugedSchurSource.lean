@@ -9,6 +9,7 @@ derivatives, while retaining the same material mark and directions.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -115,6 +116,28 @@ theorem jointMaterialSchurInput_submersion (F : Q×B → Slope K H × V)
     from fderiv_comp x d₁ d₀]
   exact (gaugeLift_epi (gaugeInputs F x) hg).comp (gaugeInputs_epi F x (d.differentiableAt (by simp)) epi)
 
+private theorem jointInputInCoordinates {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (F : Q × B → Slope K H × V) (U : Set (Q × B))
+    (e : Lifted (B := B) (V := V) (K := K) (H := H) («D» := «D») ≃L[ℝ] T)
+    (op : IsOpen U) (sm : ContDiffOn ℝ ∞ F U)
+    (sub : ∀ p ∈ U, Surjective (fderiv ℝ (fun q => F (q,p.2)) p.1)) :
+    let A := {x : Source (Q := Q) (B := B) (K := K) («D» := «D») |
+      (x.1.1,x.2.1) ∈ U ∧ x.1.2.IsInvertible}
+    let χ := fun x => e (jointMaterialSchurInput («D» := «D») F x)
+    ContDiffOn ℝ ∞ χ A ∧ ∀ x ∈ A, Surjective (fderiv ℝ χ x) := by
+  intro A χ
+  have point (x : Source (Q := Q) (B := B) (K := K) («D» := «D»)) (hx : x ∈ A) :
+      ContDiffAt ℝ ∞ F (x.1.1,x.2.1) := sm.contDiffAt (op.mem_nhds hx.1)
+  constructor
+  · intro x hx
+    exact (e.contDiff.contDiffAt.comp x (jointMaterialSchurInput_smooth F x (point x hx))).contDiffWithinAt
+  · intro x hx
+    have d := (jointMaterialSchurInput_smooth F x (point x hx)).differentiableAt (by simp)
+    have df := (e.toContinuousLinearMap.hasFDerivAt.comp x d.hasFDerivAt).fderiv
+    change Surjective (fderiv ℝ (e.toContinuousLinearMap ∘ jointMaterialSchurInput («D» := «D») F) x)
+    rw [df]
+    exact e.surjective.comp (jointMaterialSchurInput_submersion F x (point x hx) (sub _ hx.1) hx.2)
+
 end Gauges
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -130,6 +153,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -211,7 +236,6 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
@@ -239,7 +263,8 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -272,7 +297,7 @@ def MaterialKernelPatch.augmentedGaugeFrame {G : ℕ} (x : P.schurAugmentedSourc
 private theorem MaterialKernelPatch.augmentedGaugeFrame_image {G : ℕ} (x : P.schurAugmentedSource G)
     (h : x∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
     let m := P.augmentedMark x
-    let hs := P.within_support (materialRawDecode x.1.1,x.2.1) h.1
+    let hs := P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) h.1
     let C₀ := P.cubicCompression b x.1.1 m hs imm
     let T := P.augmentedGaugeFrame b x h
     Injective T ∧ T.range=C₀.ker := by
@@ -287,7 +312,7 @@ private theorem MaterialKernelPatch.augmentedGaugeFrame_image {G : ℕ} (x : P.s
 
 def MaterialKernelPatch.augmentedKernelEquiv {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
-    let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+    let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
     ModelKer P ≃ₗ[ℝ] (P.cubicCompression b x₀.1.1 (P.augmentedMark x₀) hs imm).ker :=
   let cert := P.augmentedGaugeFrame_image b x₀ h₀ imm
   (LinearEquiv.ofInjective (P.augmentedGaugeFrame b x₀ h₀) cert.1).trans (LinearEquiv.ofEq _ _ cert.2)
@@ -295,7 +320,7 @@ def MaterialKernelPatch.augmentedKernelEquiv {G : ℕ} (x₀ : P.schurAugmentedS
 private def MaterialKernelPatch.augmentedFrameCoordinates {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :=
   let s₀ := P.augmentedMark x₀
-  let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+  let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
   let W := Forms b P s₀
   let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let e := P.augmentedKernelEquiv b x₀ h₀ imm
@@ -317,24 +342,13 @@ theorem MaterialKernelPatch.augmentedSchurReadout_regular {G : ℕ} (x₀ : P.sc
     let F := P.augmentedSchurReadout b x₀ h₀ imm
     ContDiffOn ℝ ∞ F (P.augmentedDomain G) ∧ ∀ x∈P.augmentedDomain G,Surjective (fderiv ℝ F x) := by
   intro F
-  let e := P.augmentedFrameCoordinates b x₀ h₀ imm
-  obtain ⟨op,sm,sub⟩ := P.raw_submersion
-  have point (x : P.schurAugmentedSource G) (hx : x∈P.augmentedDomain G) :=
-    sm.contDiffAt (op.mem_nhds hx.1)
-  constructor
-  · intro x hx
-    exact (e.contDiff.contDiffAt.comp x (jointMaterialSchurInput_smooth P.rawRead x (point x hx))).contDiffWithinAt
-  · intro x hx
-    have d := (jointMaterialSchurInput_smooth P.rawRead x (point x hx)).differentiableAt (by simp)
-    have df := (e.toContinuousLinearMap.hasFDerivAt.comp x d.hasFDerivAt).fderiv
-    change Surjective (fderiv ℝ (fun t : P.schurAugmentedSource G => e (jointMaterialSchurInput P.rawRead t)) x)
-    rw [df]
-    exact e.surjective.comp (jointMaterialSchurInput_submersion P.rawRead x (point x hx) (sub _ hx.1) hx.2)
+  exact jointInputInCoordinates P.rawRead P.rawSource (P.augmentedFrameCoordinates b x₀ h₀ imm)
+    P.raw_submersion.1 P.raw_submersion.2.1 P.raw_submersion.2.2
 
 theorem MaterialKernelPatch.augmentedSchurReadout_center {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
     let s₀ := P.augmentedMark x₀
-    let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+    let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
     let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
     P.augmentedSchurReadout b x₀ h₀ imm x₀=(s₀,cubicKernelCoordinatesEquiv _ C₀.ker.subtype,
       fun i => cubicKernelCoordinatesEquiv Cov (x₀.2.2 i)) := by
@@ -356,7 +370,7 @@ theorem MaterialKernelPatch.augmentedSchurReadout_column {G : ℕ} (x₀ : P.sch
     (x : P.schurAugmentedSource G) (hx : x∈P.augmentedDomain G) :
     let s₀ := P.augmentedMark x₀
     let m := P.augmentedMark x
-    let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+    let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
     let e := P.augmentedKernelEquiv b x₀ h₀ imm
     let χ := P.augmentedSchurReadout b x₀ h₀ imm
     (Forms b P m).subtype.comp ((P.augmentedGaugeFrame b x hx).comp e.symm.toLinearMap)=
