@@ -1056,7 +1056,7 @@ theorem funded_mean_value_of_room_jets (site : MixedPhysicalSite κ idx n M)
       rw [show C l = 0 from if_neg live]
       cases k with
       | zero =>
-        rw [norm_iteratedFDeriv_zero,show f l z = 0 from image_eq_zero_of_notMem_tsupport off,
+        rw [norm_iteratedFDeriv_zero,show f l z = 0 from (show (means l).field x = 0 from image_eq_zero_of_notMem_tsupport off),
           norm_zero,mul_zero]
       | succ k =>
         rw [show iteratedFDeriv ℝ (k+1) (f l) z = 0 from placedNormalMean_zero_off site (means l) b z hz off k,
@@ -1408,7 +1408,14 @@ variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ]
   (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
 local notation "Weight" => MixedPhysicalWeight κ n M
 local notation "live" => site.withMaterialPhases phase wave
-local notation "orderAt" => quarticFeedbackBase m (nativeGridFeedbackDepth n r)
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 2900000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+private abbrev spatialSplitGrade (n r m : ℕ) (i : Fin 3) : ℕ :=
+  quarticFeedbackBase m (nativeGridFeedbackDepth n r) i
 
 /-- One selected Fourier partition, with separate obligations on the two
 disjoint sets of labels. Each stage below receives the actual preceding
@@ -1424,22 +1431,23 @@ structure RegisteredSplitStage (U V Z : Weight) (i : Fin 3) (Cut : Type*) [Finty
   movement : (cost.meanMovement i:ℝ) ≤ 3
   comparison : (cost.meanError i:ℝ) ≤ 3
   singleMode : ∀ a, (mixedGridLabel spectrum.labels a).support.card ≤ 1 →
-    data.ModeReady (live).chart (live).obs (live).reference (live).σ (live).δ (orderAt i) a (modes a)
+    data.ModeReady (live).chart (live).obs (live).reference (live).σ (live).δ (spatialSplitGrade n r m i) a (modes a)
   mixedMode : ∀ a, 2 ≤ (mixedGridLabel spectrum.labels a).support.card →
-    data.ModeReady (live).chart (live).obs (live).reference (live).σ (live).δ (orderAt i) a (modes a)
-  singlePrice : quarticModeBill live i.succ (orderAt i) data
+    data.ModeReady (live).chart (live).obs (live).reference (live).σ (live).δ (spatialSplitGrade n r m i) a (modes a)
+  singlePrice : quarticModeBill live i.succ (spatialSplitGrade n r m i) data
     (fun a ↦ (mixedGridLabel spectrum.labels a).support.card ≤ 1)
-  mixedPrice : quarticModeBill live i.succ (orderAt i) data
+  mixedPrice : quarticModeBill live i.succ (spatialSplitGrade n r m i) data
     (fun a ↦ 2 ≤ (mixedGridLabel spectrum.labels a).support.card)
 
 namespace RegisteredSplitStage
-variable {j β basis site phase wave r m raw cost}
+variable {j} {β} {basis} {site} {phase} {wave} {r} {m} {raw} {cost}
 variable {U V Z : Weight} {i : Fin 3} {Cut : Type*} [Fintype Cut]
   (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost U V Z i Cut)
 
 def output : Weight :=
-  ⟨QuarticWeight.fromComponents A.data.wavelength (finiteNormalMean Finset.univ A.mean.summands)
-    A.modes, mixedGridLabel A.spectrum.labels⟩
+  let placed := finiteNormalMean Finset.univ A.mean.summands
+  let assembled := QuarticWeight.fromComponents A.data.wavelength placed A.modes
+  ⟨assembled, fun a ↦ mixedGridLabel A.spectrum.labels a⟩
 
 theorem solve :
     QuarticComponentSolve (live).chart (live).obs i.succ
