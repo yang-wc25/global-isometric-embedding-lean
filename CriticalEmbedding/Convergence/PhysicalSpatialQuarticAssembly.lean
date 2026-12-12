@@ -5513,25 +5513,24 @@ theorem fourth_count_of_placed_returns (L : Site) (U : Weight) (cover : MixedPri
     (room w₂ w₃ : Cut → Set M) (sub : ∀ c, tsupport (part c) ⊆ room c)
     (price : ℝ) (cap : ∀ c, ((U.occupiedModes
       (returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)))).card:ℝ) ≤ price) :
-    let G₂ := secondPriceGrid L U cover chart part inside
-    ∀ (v : Fin G₂.count → ℝ) (P : QuarticMeanField n M)
-      (p : Fin G₂.count → QuarticModeField n M),
+    ∀ (v : Fin (secondPriceGrid L U cover chart part inside).count → ℝ) (P : QuarticMeanField n M)
+      (p : Fin (secondPriceGrid L U cover chart part inside).count → QuarticModeField n M),
       (∀ a, tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
-        w₂ (mixedGridCell G₂.labels a)) →
-      let V := G₂.pricedReturn v P p
-      let G₃ := thirdPriceGrid L U V cover (G₂.hasLetterOrder v P p) chart part inside
-      ∀ (w : Fin G₃.count → ℝ) (Q : QuarticMeanField n M)
-        (q : Fin G₃.count → QuarticModeField n M),
+        w₂ (mixedGridCell (secondPriceGrid L U cover chart part inside).labels a)) →
+      ∀ (w : Fin (thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).count → ℝ) (Q : QuarticMeanField n M)
+        (q : Fin (thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).count → QuarticModeField n M),
         (∀ a, tsupport (q a).realField ∪ tsupport (q a).imagField ⊆
-          w₃ (mixedGridCell G₃.labels a)) →
-        let Z := G₃.pricedReturn w Q q
-        let G₄ := fourthPriceGrid L U V Z cover
-          (G₂.hasLetterOrder v P p) (G₃.hasLetterOrder w Q q) chart part inside
-        ∀ (slots : Finset (Fin G₄.count)) (cells : Finset Cut),
-          (∀ a ∈ slots, mixedGridCell G₄.labels a ∈ cells) →
+          w₃ (mixedGridCell (thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).labels a)) →
+        ∀ (slots : Finset (Fin (fourthPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) ((thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).pricedReturn w Q q) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) ((thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).hasLetterOrder w Q q) chart part inside).count)) (cells : Finset Cut),
+          (∀ a ∈ slots, mixedGridCell (fourthPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) ((thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).pricedReturn w Q q) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) ((thirdPriceGrid L U ((secondPriceGrid L U cover chart part inside).pricedReturn v P p) cover ((secondPriceGrid L U cover chart part inside).hasLetterOrder v P p) chart part inside).hasLetterOrder w Q q) chart part inside).labels a ∈ cells) →
           slots.card ≤ cells.card * (1+2*⌊price⌋₊)^4 ∧
           (slots.card:ℝ) ≤ (cells.card:ℝ) * (1+2*price)^4 := by
-  intro G₂ v P p placed₂ V G₃ w Q q placed₃ Z G₄ slots cells used
+  intro v P p placed₂ w Q q placed₃ slots cells used
+  let G₂ := secondPriceGrid L U cover chart part inside
+  let V := G₂.pricedReturn v P p
+  let G₃ := thirdPriceGrid L U V cover (G₂.hasLetterOrder v P p) chart part inside
+  let Z := G₃.pricedReturn w Q q
+  let G₄ := fourthPriceGrid L U V Z cover (G₂.hasLetterOrder v P p) (G₃.hasLetterOrder w Q q) chart part inside
   have second := second_return_carried L U cover chart part inside room w₂ sub v P p placed₂
   have third := third_return_carried L U V cover (G₂.hasLetterOrder v P p)
     chart part inside room w₃ sub w Q q placed₃
@@ -5940,29 +5939,28 @@ theorem registered_fourth_count_on_physical_grid (site : Site)
     (∀ c, tsupport (part c) ⊆ room c) →
     (∀ c, ((U.occupiedModes
       (returnSourceRegion room window (returnSourceRegion room window (room c)))).card:ℝ) ≤ price) →
-    let G₂ := RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside
-    ∀ (v : Fin G₂.count → ℝ) (P : QuarticMeanField n M)
-      (p : Fin G₂.count → QuarticModeField n M),
+    ∀ (v : Fin (RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).count → ℝ) (P : QuarticMeanField n M)
+      (p : Fin (RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).count → QuarticModeField n M),
       (∀ a x,
-        let c := mixedGridCell G₂.labels a
+        let c := mixedGridCell (RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).labels a
         part c x = 0 → x ∉ (site.chart (chart c)).symm '' ball c →
           (p a).realField x = 0 ∧ (p a).imagField x = 0) →
-      let V := G₂.pricedReturn v P p
-      let G₃ := RegisteredGridSpectrum.thirdPriceGrid site U V cover (G₂.hasLetterOrder v P p) chart part inside
-      ∀ (w : Fin G₃.count → ℝ) (Q : QuarticMeanField n M)
-        (q : Fin G₃.count → QuarticModeField n M),
+      ∀ (w : Fin (RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).count → ℝ) (Q : QuarticMeanField n M)
+        (q : Fin (RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).count → QuarticModeField n M),
         (∀ a x,
-          let c := mixedGridCell G₃.labels a
+          let c := mixedGridCell (RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).labels a
           part c x = 0 → x ∉ (site.chart (chart c)).symm '' ball c →
             (q a).realField x = 0 ∧ (q a).imagField x = 0) →
-        let Z := G₃.pricedReturn w Q q
-        let G₄ := RegisteredGridSpectrum.fourthPriceGrid site U V Z cover
-          (G₂.hasLetterOrder v P p) (G₃.hasLetterOrder w Q q) chart part inside
-        ∀ (slots : Finset (Fin G₄.count)) (cells : Finset J),
-          (∀ a ∈ slots, mixedGridCell G₄.labels a ∈ cells) →
+        ∀ (slots : Finset (Fin (RegisteredGridSpectrum.fourthPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) ((RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).pricedReturn w Q q) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) ((RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).hasLetterOrder w Q q) chart part inside).count)) (cells : Finset J),
+          (∀ a ∈ slots, mixedGridCell (RegisteredGridSpectrum.fourthPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) ((RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).pricedReturn w Q q) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) ((RegisteredGridSpectrum.thirdPriceGrid site U ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside).hasLetterOrder v P p) chart part inside).hasLetterOrder w Q q) chart part inside).labels a ∈ cells) →
           slots.card ≤ cells.card * (1+2*⌊price⌋₊)^4 ∧
           (slots.card:ℝ) ≤ (cells.card:ℝ) * (1+2*price)^4 := by
-  intro room ball window sub cap G₂ v P p off₂ V G₃ w Q q off₃ Z G₄ slots cells used
+  intro room ball window sub cap v P p off₂ w Q q off₃ slots cells used
+  let G₂ := RegisteredGridSpectrum.secondPriceGrid site U cover chart part inside
+  let V := G₂.pricedReturn v P p
+  let G₃ := RegisteredGridSpectrum.thirdPriceGrid site U V cover (G₂.hasLetterOrder v P p) chart part inside
+  let Z := G₃.pricedReturn w Q q
+  let G₄ := RegisteredGridSpectrum.fourthPriceGrid site U V Z cover (G₂.hasLetterOrder v P p) (G₃.hasLetterOrder w Q q) chart part inside
   have bodySub := fun c => registered_physical_body_of_support site origins b (chart c)
     (cell c) (part c) (sub c)
   have placed₂ := registered_native_mode_windows site G₂ origins b cell fits bodySub p off₂
@@ -5973,4 +5971,1113 @@ theorem registered_fourth_count_on_physical_grid (site : Site)
 #print axioms registered_fourth_count_on_physical_grid
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal Classical
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+set_option maxHeartbeats 2600000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+local notation "Pos" => {t : ℝ // 0 < t}
+
+/-- A fixed compact smooth function pays for all its centered rescalings.
+The order zero estimate is included, even outside the original support. -/
+private theorem registered_plateau_rescaling {n : ℕ} (N : ℕ)
+    (f : CriticalEmbedding.E n → ℝ) (reg : ContDiff ℝ ∞ f) (cc : HasCompactSupport f) :
+    ∃ C : ℝ≥0, ∀ (x₀ : CriticalEmbedding.E n) (b : Pos),
+      ForcingJet N b univ univ (fun y ↦ f (x₀+(b:ℝ)⁻¹ • y)) C := by
+  have compact : IsCompact (tsupport f) := cc
+  obtain ⟨cost,nn,jet⟩ := GlobalEmbedding.Initialization.exists_compact_smooth_derivative_bounds
+    compact isOpen_univ (Set.subset_univ _) f reg.contDiffOn
+  let C := ∑ k ∈ Finset.range (N+1), cost k
+  have hC : 0 ≤ C := Finset.sum_nonneg fun k _ ↦ nn k
+  have price (k : ℕ) (hk : k ≤ N) (z : CriticalEmbedding.E n) :
+      ‖iteratedFDeriv ℝ k f z‖ ≤ C := by
+    by_cases active : z ∈ tsupport f
+    · exact (jet k z active).trans (Finset.single_le_sum (fun l _ ↦ nn l)
+        (by simpa using hk : k ∈ Finset.range (N+1)))
+    have eq := (notMem_tsupport_iff_eventuallyEq.mp active).iteratedFDeriv ℝ k
+    rw [eq.eq_of_nhds]
+    cases k with
+    | zero =>
+      change ‖iteratedFDeriv ℝ 0 (0 : CriticalEmbedding.E n → ℝ) z‖ ≤ C
+      simpa only [norm_iteratedFDeriv_zero,Pi.zero_apply,norm_zero] using hC
+    | succ k =>
+      change ‖iteratedFDeriv ℝ (k+1) (fun _ : CriticalEmbedding.E n ↦ (0:ℝ)) z‖ ≤ C
+      simpa only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℝ),Pi.zero_apply,norm_zero] using hC
+  refine ⟨⟨C,hC⟩,?_⟩
+  intro x₀ b
+  have smooth : ContDiff ℝ ∞ (fun y : CriticalEmbedding.E n ↦ f (x₀+(b:ℝ)⁻¹ • y)) :=
+    reg.comp (contDiff_const.add (contDiff_id.const_smul _))
+  refine ⟨smooth.contDiffOn,smooth.contDiffOn.of_le (by simp),hC,?_⟩
+  intro k hk y _
+  rw [GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling f x₀ b.property.ne' k y,
+    norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (inv_nonneg.mpr b.property.le) _)]
+  calc
+    _ = ‖iteratedFDeriv ℝ k f (x₀+(b:ℝ)⁻¹ • y)‖ := by
+      rw [← mul_assoc,← mul_pow,mul_inv_cancel₀ b.property.ne',one_pow,one_mul]
+    _ ≤ _ := price k hk _
+
+/-- The model cutoff is chosen before either the center or the spacing.
+Its plateau contains a neighborhood of the entire inner closed ball. -/
+theorem exists_registered_ball_plateau_prices (n N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (c : CriticalEmbedding.E n) (b : Pos),
+      ∃ χ : CriticalEmbedding.E n → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
+        tsupport χ ⊆ Metric.ball c (materialGridRadius n b) ∧
+        (∀ z ∈ Metric.closedBall c (Real.sqrt (n:ℝ)*(b:ℝ)), χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+        ForcingJet N b univ univ χ C := by
+  let r := Real.sqrt (n:ℝ)
+  have inside : Metric.closedBall (0 : CriticalEmbedding.E n) r ⊆ Metric.ball 0 (r+1) := by
+    intro z hz
+    exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hz).trans_lt (by linarith))
+  obtain ⟨f,V,reg,cc,supp,_,op,sub,flat⟩ :=
+    Smoothing.exists_buffer_cutoff (isCompact_closedBall (0 : CriticalEmbedding.E n) r)
+      Metric.isOpen_ball inside
+  obtain ⟨C,paid⟩ := registered_plateau_rescaling N f reg cc
+  refine ⟨C,?_⟩
+  intro c b
+  let x₀ := -((b:ℝ)⁻¹ • c)
+  let read := fun z : CriticalEmbedding.E n ↦ x₀+(b:ℝ)⁻¹ • z
+  let χ := fun z ↦ f (read z)
+  have smooth : ContDiff ℝ ∞ read := contDiff_const.add (contDiff_id.const_smul _)
+  have radial (z : CriticalEmbedding.E n) : dist (read z) 0 = dist z c / (b:ℝ) := by
+    have eq : read z = (b:ℝ)⁻¹ • (z-c) := by
+      dsimp only [read,x₀]
+      rw [smul_sub]
+      abel
+    rw [dist_zero_right,eq,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos b.property,
+      inv_mul_eq_div,← dist_eq_norm]
+  have closed : tsupport χ ⊆ read ⁻¹' tsupport f := by
+    refine closure_minimal ?_ ((isClosed_tsupport f).preimage smooth.continuous)
+    intro z hz
+    change read z ∈ tsupport f
+    exact subset_tsupport f hz
+  have placed : tsupport χ ⊆ Metric.ball c (materialGridRadius n b) := by
+    intro z hz
+    have active : read z ∈ tsupport f := closed hz
+    have withinBall : dist (read z) 0 < r+1 := Metric.mem_ball.mp (supp active)
+    rw [radial] at withinBall
+    exact Metric.mem_ball.mpr ((div_lt_iff₀ b.property).mp withinBall)
+  have compact : IsCompact (tsupport χ) :=
+    (isCompact_closedBall c (materialGridRadius n b)).of_isClosed_subset
+      (isClosed_tsupport χ) (fun _ hz ↦ Metric.mem_closedBall.mpr (Metric.mem_ball.mp (placed hz)).le)
+  refine ⟨χ,reg.comp smooth,compact,placed,?_,paid x₀ b⟩
+  intro z hz
+  have core : read z ∈ Metric.closedBall (0 : CriticalEmbedding.E n) r := by
+    apply Metric.mem_closedBall.mpr
+    rw [radial]
+    exact (div_le_iff₀ b.property).mpr (Metric.mem_closedBall.mp hz)
+  exact (flat.eventuallyEq_of_mem (op.mem_nhds (sub core))).comp_tendsto
+    (smooth.continuous.continuousAt : ContinuousAt read z)
+
+/-- A single price for all physical grid cells. The closed support of the
+physical source lies in the inner ball, including boundary grid points. -/
+theorem exists_registered_native_plateau_prices (n N : ℕ) :
+    ∃ C : ℝ≥0, ∀ {κ : Type*} {M : Type*} {L : Type*}
+      [DecidableEq κ] [Fintype L] [DecidableEq L]
+      [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+      [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [CompactSpace M] [T2Space M]
+      (site : MixedPhysicalSite κ L n M) (origins : L → CriticalEmbedding.E n)
+      (b : Pos) (o : L) (idx : Fin n → ℤ),
+      ∃ χ : CriticalEmbedding.E n → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
+        tsupport χ ⊆ Metric.ball (nativeGridCenter (origins o) b idx) (materialGridRadius n b) ∧
+        (∀ z ∈ physicalGridSourceBody site.atlas site.center site.scale origins b o idx,
+          χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧ ForcingJet N b univ univ χ C := by
+  obtain ⟨C,model⟩ := exists_registered_ball_plateau_prices n N
+  refine ⟨C,?_⟩
+  intro κ M L _ _ _ _ _ _ _ _ site origins b o idx
+  let c := nativeGridCenter (origins o) b idx
+  obtain ⟨χ,smooth,cc,placed,flat,jet⟩ := model c b
+  refine ⟨χ,smooth,cc,placed,?_,jet⟩
+  intro z hz
+  let v := z-c
+  have each (k : Fin n) : (v k)^2 ≤ (b:ℝ)^2 := by
+    have bound := physicalGridSourceBody_coordinate site origins b o idx hz k
+    exact sq_le_sq.mpr (by rw [abs_of_pos b.property]; exact bound.trans (by linarith only [b.property.le]))
+  have sum : ‖v‖^2 ≤ (n:ℝ)*(b:ℝ)^2 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+      Finset.sum_le_sum (fun k (_ : k ∈ Finset.univ) ↦ each k)
+  apply flat z
+  apply Metric.mem_closedBall.mpr
+  rw [dist_eq_norm]
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) b.property.le)).mp
+  simpa only [mul_pow,Real.sq_sqrt (Nat.cast_nonneg n)] using sum
+
+#print axioms exists_registered_ball_plateau_prices
+#print axioms exists_registered_native_plateau_prices
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal Classical
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+set_option maxHeartbeats 2600000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+variable {n : ℕ} {M L : Type*} [Fintype L] [DecidableEq L] [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
+local notation "X" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Pos" => {t : ℝ // 0 < t}
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
+local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+
+section RegisteredModePlacement
+
+/-- The chart formula is for the original fields of P. It includes the
+extension by zero off the source, independently for both quadratures. -/
+def RegisteredCutoffMode (e : OpenPartialHomeomorph M X) (z : X) (r : ℝ)
+    (P : QuarticModeField n M) : Prop :=
+  ∃ (χ : X → ℝ) (A B : X → CriticalEmbedding.E (criticalDim n)),
+    tsupport χ ⊆ Metric.ball z r ∧
+    (∀ y ∈ e.target, P.realField (e.symm y) = χ y • A y ∧
+      P.imagField (e.symm y) = χ y • B y) ∧
+    ∀ x ∉ e.source, P.realField x = 0 ∧ P.imagField x = 0
+
+/-- A compact visible ball controls the topological support across
+the chart boundary as well as inside the chart. -/
+theorem registered_cutoff_mode_support (e : OpenPartialHomeomorph M X)
+    (z : X) (r : ℝ) (P : QuarticModeField n M)
+    (target : Metric.closedBall z r ⊆ e.target)
+    (formula : RegisteredCutoffMode e z r P) :
+    tsupport P.realField ∪ tsupport P.imagField ⊆ e.symm '' Metric.closedBall z r := by
+  obtain ⟨χ,A,B,cut,onChart,away⟩ := formula
+  have compact : IsCompact (e.symm '' Metric.closedBall z r) :=
+    (isCompact_closedBall z r).image_of_continuousOn (e.symm.continuousOn.mono target)
+  have zero (x : M) (hx : x ∉ e.symm '' Metric.closedBall z r) :
+      P.realField x = 0 ∧ P.imagField x = 0 := by
+    by_cases seen : x ∈ e.source
+    · have gone : e x ∉ tsupport χ := fun hit =>
+        hx ⟨e x,Metric.ball_subset_closedBall (cut hit),e.left_inv seen⟩
+      have eqs := onChart (e x) (e.map_source seen)
+      rw [e.left_inv seen,image_eq_zero_of_notMem_tsupport gone,zero_smul,zero_smul] at eqs
+      exact eqs
+    · exact away x seen
+  apply Set.union_subset
+  · apply closure_minimal _ compact.isClosed
+    intro x hx
+    by_contra absent
+    exact hx (zero x absent).1
+  · apply closure_minimal _ compact.isClosed
+    intro x hx
+    by_contra absent
+    exact hx (zero x absent).2
+
+/-- The support of a paid mixed mode is contained in the partition
+support. Its selected physical body puts that support in the same ball
+as the harmonic cutoff. The two cases keep the given modes unchanged. -/
+theorem registered_split_mode_windows (site : Site) {J : Type*} [Fintype J]
+    {U V Z : Weight} {i : Fin 3} (G : RegisteredGridSpectrum site U V Z i J)
+    (origins : L → X) (b : Pos) (cell : J → Fin n → ℤ)
+    (fits : 2*materialGridRadius n b ≤ site.atlas.radius)
+    (sub : ∀ c, G.body c ⊆ physicalGridSourceBody site.atlas site.center site.scale
+      origins b (G.origin c) (cell c))
+    (modes : Fin G.count → QuarticModeField n M) :
+    let e := fun c => site.chart (G.origin c)
+    let center := fun c => nativeGridCenter (origins (G.origin c)) b (cell c)
+    let radius := materialGridRadius n b
+    let ball := fun c => Metric.closedBall (center c) radius
+    let window := fun c => (e c).symm ''
+      (nativeGridPaletteWindow site origins b (G.origin c) (cell c) ∪ ball c)
+    (∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      let c := mixedGridCell G.labels a
+      RegisteredCutoffMode (e c) (center c) radius (modes a)) →
+    (∀ a, 2 ≤ (mixedGridLabel G.labels a).support.card →
+      tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆
+        tsupport (G.partition (mixedGridCell G.labels a))) →
+    (∀ a,
+      let c := mixedGridCell G.labels a
+      tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆ (e c).symm '' ball c) ∧
+    (∀ a, tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆
+      window (mixedGridCell G.labels a)) ∧
+    ∀ a x,
+      let c := mixedGridCell G.labels a
+      G.partition c x = 0 → x ∉ (e c).symm '' ball c →
+        (modes a).realField x = 0 ∧ (modes a).imagField x = 0 := by
+  intro e center radius ball window single mixed
+  have all (a : Fin G.count) :
+      let c := mixedGridCell G.labels a
+      tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆ (e c).symm '' ball c := by
+    intro c
+    let o := G.origin c
+    let src := physicalGridSourceBody site.atlas site.center site.scale origins b o (cell c)
+    by_cases small : (mixedGridLabel G.labels a).support.card ≤ 1
+    · have selected : mixedGridLabel G.labels a ∈ selectedReturnWordSet (G.palette c)
+          (i.val+2) (G.body c) (site.forcing U V Z i o) :=
+        (mixedGridIndex G.labels a).2.property
+      obtain ⟨_,_,_,z,hz,_⟩ := selectedReturnWordSet_spec selected
+      have live : src.Nonempty := ⟨z,sub c hz⟩
+      have target : ball c ⊆ (e c).target := fun _ hx =>
+        nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+          (physicalGrid_closedBall_observed site origins b o (cell c) live fits hx)
+      exact registered_cutoff_mode_support (e c) (center c) radius (modes a) target (single a small)
+    · have body : tsupport (G.partition c) ⊆ (e c).symm '' src := by
+        apply closure_minimal _ (registered_physical_source_closed site origins b o (cell c))
+        intro x hx
+        obtain ⟨visible,hit⟩ := G.carries c x hx
+        exact ⟨e c x,sub c hit,(e c).left_inv visible⟩
+      apply (mixed a (by omega)).trans
+      apply body.trans
+      rintro _ ⟨y,hy,rfl⟩
+      have palette := (nativeGridPaletteWindow_spec site origins b o (cell c)).2.2 hy
+      have inBall := registered_palette_inside_material_ball site origins b o (cell c) palette
+      exact ⟨y,Metric.ball_subset_closedBall inBall,rfl⟩
+  refine ⟨all,?_,?_⟩
+  · intro a
+    apply (all a).trans
+    rintro _ ⟨y,hy,rfl⟩
+    exact ⟨y,Or.inr hy,rfl⟩
+  · intro a x c _ outside
+    exact ⟨image_eq_zero_of_notMem_tsupport (fun h => outside (all a (Or.inl h))),
+      image_eq_zero_of_notMem_tsupport (fun h => outside (all a (Or.inr h)))⟩
+
+#print axioms registered_cutoff_mode_support
+#print axioms registered_split_mode_windows
+end RegisteredModePlacement
+
+/-- Extend the same pair of local profiles across the chart boundary.
+Both components use the full priced cutoff, with no support restriction
+on the profiles before multiplication. -/
+theorem registered_plateau_mode (site : Site) (o : L) (z : X) (r : ℝ)
+    (target : Metric.ball z r ⊆ (site.chart o).target)
+    (χ : X → ℝ) (compact : HasCompactSupport χ) (smooth : ContDiff ℝ ∞ χ)
+    (sub : tsupport χ ⊆ Metric.ball z r)
+    (raw : Bool → X → CriticalEmbedding.E (criticalDim n))
+    (reg : ∀ a, ContDiffOn ℝ ∞ (raw a) (Metric.ball z r)) :
+    let e := site.chart o
+    ∃ V : QuarticModeField n M,
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ V.imagField ∧
+      RegisteredCutoffMode e z r V ∧
+      EqOn (V.realField ∘ (e.symm : X → M)) (fun y => χ y • raw false y) e.target ∧
+      EqOn (V.imagField ∘ (e.symm : X → M)) (fun y => χ y • raw true y) e.target := by
+  classical
+  intro e
+  let K := e.symm '' tsupport χ
+  let localField := fun a y => χ y • raw a y
+  let field := fun a => e.source.indicator (localField a ∘ (e : M → X))
+  have tight : IsCompact (tsupport χ) := compact
+  have bounded : IsClosed K :=
+    (tight.image_of_continuousOn (e.symm.continuousOn.mono (sub.trans target))).isClosed
+  have held (a) : tsupport (field a) ⊆ K := by
+    apply closure_minimal _ bounded
+    intro x hx
+    by_cases seen : x ∈ e.source
+    · have hit : e x ∈ tsupport χ := by
+        apply subset_tsupport
+        intro zero
+        exact hx (by simp [field,seen,localField,zero])
+      exact ⟨e x,hit,e.left_inv seen⟩
+    · exact (hx (Set.indicator_of_notMem seen _)).elim
+  have good (a) : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ (field a) := by
+    apply contMDiff_of_tsupport
+    intro x live
+    obtain ⟨y,hy,rfl⟩ := held a live
+    have seen := e.map_target (target (sub hy))
+    have here : e (e.symm y) ∈ Metric.ball z r := by
+      rw [e.right_inv (target (sub hy))]
+      exact sub hy
+    have atPoint : ContDiffAt ℝ ∞ (localField a) (e (e.symm y)) :=
+      smooth.contDiffAt.smul ((reg a).contDiffAt (Metric.isOpen_ball.mem_nhds here))
+    have chart : ContMDiffAt IM 𝓘(ℝ,X) ∞ (e : M → X) (e.symm y) :=
+      contMDiffAt_of_mem_maximalAtlas (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale) seen
+    apply (atPoint.contMDiffAt.comp (e.symm y) chart).congr_of_eventuallyEq
+    filter_upwards [e.open_source.mem_nhds seen] with p hp
+    exact Set.indicator_of_mem hp _
+  have read (a) : EqOn (field a ∘ (e.symm : X → M)) (localField a) e.target := by
+    intro y hy
+    simp only [field,Function.comp_apply,Set.indicator_of_mem (e.map_target hy),e.right_inv hy]
+  refine ⟨⟨field false,field true,good false⟩,good true,?_,read false,read true⟩
+  exact ⟨χ,raw false,raw true,sub,fun _ hy => ⟨read false hy,read true hy⟩,
+    fun _ hx => ⟨Set.indicator_of_notMem hx _,Set.indicator_of_notMem hx _⟩⟩
+
+/-- The cutoff keeps its normalized price at every finer width. -/
+theorem registered_plateau_product {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N : ℕ} {b d : Pos} {O Z : Set X}
+    (op : IsOpen O) (incl : Z ⊆ O) (fit : (d:ℝ) ≤ (b:ℝ))
+    {χ : X → ℝ} {f g : X → V} {C A : ℝ}
+    (guardJet : ForcingJet N b Set.univ Set.univ χ C)
+    (jet : ForcingJet N d O Z f A) (read : EqOn g (fun y => χ y • f y) O) :
+    ForcingJet N d O Z g ((2:ℝ)^N*C*A) := by
+  have paid := guardJet.change_width (v:=d) (le_refl N) (Set.subset_univ O) (Set.subset_univ Z)
+  have ratio : (d:ℝ)/(b:ℝ) ≤ 1 := (div_le_one b.property).mpr fit
+  have small : ForcingJet N d O Z χ C := by
+    simpa only [max_eq_left ratio,one_pow,one_mul] using paid
+  exact ForcingJet.congr op incl (ForcingJet.product op incl small jet) (fun y hy ↦ read hy)
+
+#print axioms registered_plateau_mode
+#print axioms registered_plateau_product
+
+/-- A single numerical charge chosen before the cell. Both local
+profiles give the same fields on the physical source, with all germs.
+Their zero extensions are supported in the material ball. -/
+theorem exists_registered_priced_slot (N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (site : Site) (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ),
+    let e := site.chart o
+    let cell := physicalGridSourceBody site.atlas site.center site.scale origins b o idx
+    let c := nativeGridCenter (origins o) b idx
+    let r := materialGridRadius n b
+    let O := Metric.ball c r
+    cell.Nonempty → 2*r ≤ site.atlas.radius →
+    ∀ (d : Pos) (Z : Set X), (d:ℝ) ≤ 2*(b:ℝ) → Z ⊆ O →
+    ∀ (raw : Bool → X → CriticalEmbedding.E (criticalDim n)) (A : Bool → ℝ),
+    (∀ a, ForcingJet N d O Z (raw a) (A a)) →
+    ∃ V : QuarticModeField n M,
+      RegisteredCutoffMode e c r V ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ V.imagField ∧
+      tsupport V.realField ∪ tsupport V.imagField ⊆ e.symm '' Metric.closedBall c r ∧
+      (∀ z ∈ cell, V.realField ∘ (e.symm : X → M) =ᶠ[𝓝 z] raw false ∧
+        V.imagField ∘ (e.symm : X → M) =ᶠ[𝓝 z] raw true) ∧
+      ForcingJet N d O Z (V.realField ∘ (e.symm : X → M)) ((2:ℝ)^N*C*A false) ∧
+      ForcingJet N d O Z (V.imagField ∘ (e.symm : X → M)) ((2:ℝ)^N*C*A true) := by
+  obtain ⟨C,plateau⟩ := exists_registered_native_plateau_prices n N
+  let B : ℝ≥0 := (2:ℝ≥0)^N*C
+  refine ⟨B,?_⟩
+  intro site origins b o idx e cell c r O live fits d Z db incl raw A jets
+  obtain ⟨χ,smooth,cc,sub,flat,price⟩ := plateau site origins b o idx
+  have priceD : ForcingJet N d Set.univ Set.univ χ (B:ℝ) := by
+    apply (price.change_width (v:=d) (le_refl N) Subset.rfl Subset.rfl).increase
+    have ratio : max 1 ((d:ℝ)/(b:ℝ)) ≤ 2 :=
+      max_le (by norm_num) ((div_le_iff₀ b.property).mpr db)
+    have cast : (B:ℝ) = (2:ℝ)^N*(C:ℝ) := by simp only [B,NNReal.coe_mul,NNReal.coe_pow,NNReal.coe_ofNat]
+    rw [cast]
+    exact mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) ratio N) C.property
+  have seen : Metric.closedBall c r ⊆ e.target := fun _ hx =>
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+      (physicalGrid_closedBall_observed site origins b o idx live fits hx)
+  have target : O ⊆ e.target := Metric.ball_subset_closedBall.trans seen
+  obtain ⟨V,imag,formula,re,im⟩ := registered_plateau_mode site o c r target χ cc smooth sub
+    raw (fun a => (jets a).smooth)
+  refine ⟨V,formula,imag,registered_cutoff_mode_support e c r V seen formula,?_,
+    registered_plateau_product Metric.isOpen_ball incl le_rfl priceD (jets false) (re.mono target),
+    registered_plateau_product Metric.isOpen_ball incl le_rfl priceD (jets true) (im.mono target)⟩
+  intro z hz
+  have chart := e.open_target.mem_nhds (target (physicalGridSourceBody_ball site origins b o idx hz))
+  constructor
+  · filter_upwards [chart,flat z hz] with y hy one
+    rw [re hy,show χ y = 1 from one,one_smul]
+  · filter_upwards [chart,flat z hz] with y hy one
+    rw [im hy,show χ y = 1 from one,one_smul]
+
+#print axioms exists_registered_priced_slot
+
+private theorem registered_affine_jet_norm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : X → V) (c : X) (d : Pos) (l : ℕ) (y : X) :
+    ‖iteratedFDeriv ℝ l (fun z ↦ f (c+(d:ℝ) • z)) y‖ =
+      (d:ℝ)^l * ‖iteratedFDeriv ℝ l f (c+(d:ℝ) • y)‖ := by
+  let shift := fun z : X ↦ f (c+z)
+  change ‖iteratedFDeriv ℝ l (shift ∘ GlobalEmbedding.Continuation.slowDilation (d:ℝ) d.property.ne') y‖ = _
+  have step : iteratedFDeriv ℝ l shift ((d:ℝ) • y) = iteratedFDeriv ℝ l f (c+(d:ℝ) • y) :=
+    iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := f) l c ((d:ℝ) • y)
+  rw [GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation shift (d:ℝ) d.property l y,step]
+
+private theorem registered_profile_at {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J p : ℕ) (U : Set X) (c y : X) (d : Pos) (h : SchwartzMap X V) :
+    ∃ A : ℝ, ForcingJet J d U {c+(d:ℝ) • y} (fun u ↦ h ((d:ℝ)⁻¹ • (u-c))) A ∧
+      ‖y‖^p*A ≤ ∑ i ∈ Finset.range (J+1), SchwartzMap.seminorm ℝ p i h := by
+  let f := fun u : X ↦ h ((d:ℝ)⁻¹ • (u-c))
+  have sm : ContDiff ℝ ∞ f := h.smooth'.comp ((contDiff_id.sub contDiff_const).const_smul _)
+  have same : (fun z : X ↦ f (c+(d:ℝ) • z)) = (h : X → V) := by
+    funext z
+    simp only [f,add_comm c,add_sub_cancel,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
+  let cost := fun i ↦ ‖iteratedFDeriv ℝ i (h : X → V) y‖
+  refine ⟨∑ i ∈ Finset.range (J+1), cost i,?_,?_⟩
+  · refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _),?_⟩
+    intro i hi x hx
+    rw [Set.mem_singleton_iff.mp hx]
+    change (d:ℝ)^i * ‖iteratedFDeriv ℝ i f (c+(d:ℝ) • y)‖ ≤ _
+    rw [← registered_affine_jet_norm f c d i y,same]
+    exact Finset.single_le_sum (f := cost) (fun _ _ ↦ norm_nonneg _)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))
+  · rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ ↦ SchwartzMap.le_seminorm ℝ p i h y
+
+
+/-- The profile charge is computed on the given Schwartz field.
+Only orders up to the requested order enter the charge. -/
+theorem registered_schwartz_slot_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (N : ℕ) (O : Set X) (c : X) (d : Pos) (h : SchwartzMap X V) :
+    ForcingJet N d O O (fun u ↦ h ((d:ℝ)⁻¹ • (u-c)))
+      (∑ i ∈ Finset.range (N+1), SchwartzMap.seminorm ℝ 0 i h) := by
+  obtain ⟨A₀,j₀,p₀⟩ := registered_profile_at N 0 O c (0:X) d h
+  refine ⟨j₀.smooth,j₀.budget.1,j₀.budget.2.1.trans ?_,?_⟩
+  · simpa only [pow_zero,one_mul,mul_one] using p₀
+  intro k hk x _
+  let y := (d:ℝ)⁻¹ • (x-c)
+  have here : x = c+(d:ℝ) • y := by
+    simp only [y,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
+    abel
+  obtain ⟨A,jet,pay⟩ := registered_profile_at N 0 O c y d h
+  exact (jet.budget.2.2 k hk x (Set.mem_singleton_iff.mpr here)).trans
+    (by simpa only [pow_zero,one_mul] using pay)
+
+#print axioms registered_schwartz_slot_jet
+
+/-- Place any pair of elected Schwartz profiles at the actual harmonic
+width. Both positions are supported in the closed material ball. -/
+theorem exists_registered_harmonic_slot (N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (site : Site) (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ),
+    let e := site.chart o
+    let cell := physicalGridSourceBody site.atlas site.center site.scale origins b o idx
+    let c := nativeGridCenter (origins o) b idx
+    let r := materialGridRadius n b
+    let O := Metric.ball c r
+    cell.Nonempty → 2*r ≤ site.atlas.radius → (b:ℝ) ≤ 1 →
+    ∀ (W : ℝ) (h : ℤ), 1 ≤ h → h ≤ 4 → 0 < W → Real.sqrt W ≤ 1/2 → Real.sqrt W ≤ (b:ℝ) →
+    ∀ (y : X) (profile : Bool → SchwartzMap X (CriticalEmbedding.E (criticalDim n))),
+    let fee := fun a => ∑ i ∈ Finset.range (N+1), SchwartzMap.seminorm ℝ 0 i (profile a)
+    ∃ (d : Pos) (V : QuarticModeField n M), (d:ℝ) = registeredHarmonicScale W h ∧
+      RegisteredCutoffMode e c r V ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ V.imagField ∧
+      tsupport V.realField ∪ tsupport V.imagField ⊆ e.symm '' Metric.closedBall c r ∧
+      (∀ z ∈ cell, V.realField ∘ (e.symm : X → M) =ᶠ[𝓝 z]
+          (fun u => profile false ((d:ℝ)⁻¹ • (u-y))) ∧
+        V.imagField ∘ (e.symm : X → M) =ᶠ[𝓝 z]
+          (fun u => profile true ((d:ℝ)⁻¹ • (u-y)))) ∧
+      ForcingJet N d O O (V.realField ∘ (e.symm : X → M)) ((2:ℝ)^N*C*fee false) ∧
+      ForcingJet N d O O (V.imagField ∘ (e.symm : X → M)) ((2:ℝ)^N*C*fee true) := by
+  obtain ⟨C,make⟩ := exists_registered_priced_slot (n:=n) (M:=M) (L:=L) N
+  refine ⟨C,?_⟩
+  intro site origins b o idx e cell c r O live fits small W h lo hi pos tiny fit y profile fee
+  obtain ⟨dp,_,_,_,db,_,_,upper,_⟩ := registered_harmonic_scale lo hi pos tiny fit small
+  let d : Pos := ⟨registeredHarmonicScale W h,dp⟩
+  let raw := fun (a : Bool) (u : X) => profile a ((d:ℝ)⁻¹ • (u-y))
+  obtain ⟨V,placed,smooth,supported,same,re,im⟩ := make site origins b o idx live fits
+    d O (db.trans upper) Subset.rfl raw fee (fun a => registered_schwartz_slot_jet N O y d (profile a))
+  exact ⟨d,V,rfl,placed,smooth,supported,same,re,im⟩
+
+#print axioms exists_registered_harmonic_slot
+
+/-- Buy the plateau before selecting the scale, chart and cell.
+The same scalar function provides the support and the normalized jets. -/
+theorem exists_registered_grid_gate_chart_prices (N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (site : Site) (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ),
+    2*materialGridRadius n b ≤ site.atlas.radius →
+    let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)
+    let e := site.chart o
+    ∃ θ : M → ℝ,
+      (body.Nonempty → ∃ η : X → ℝ, ContDiff ℝ ∞ η ∧ HasCompactSupport η ∧
+        tsupport η ⊆ Metric.ball (nativeGridCenter (origins o) b idx) (materialGridRadius n b) ∧
+        tsupport η ⊆ e.target ∧
+        (∀ z ∈ physicalGridSourceBody site.atlas site.center site.scale origins b o idx,
+          η =ᶠ[𝓝 z] fun _ ↦ 1) ∧ θ = e.source.indicator (η ∘ (e : M → X))) ∧
+      ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧
+      (∀ x ∈ body, θ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+      (∀ x ∈ tsupport θ, body.Nonempty ∧ x ∈ e.symm ''
+        Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b)) ∧
+      (∀ χ : M → ℝ, tsupport (fun x ↦ θ x * χ x) ⊆ tsupport θ ∩ tsupport χ) ∧
+      ForcingJet N b e.target e.target (θ ∘ (e.symm : X → M)) C := by
+  classical
+  obtain ⟨C,plateau⟩ := exists_registered_native_plateau_prices n N
+  refine ⟨C,?_⟩
+  intro site origins b o idx fits body e
+  have product (θ χ : M → ℝ) :
+      tsupport (fun x ↦ θ x * χ x) ⊆ tsupport θ ∩ tsupport χ := by
+    apply subset_inter
+    · apply closure_mono
+      exact fun x hx hz ↦ hx (by simp [hz])
+    · apply closure_mono
+      exact fun x hx hz ↦ hx (by simp [hz])
+  by_cases live : body.Nonempty
+  · let c := nativeGridCenter (origins o) b idx
+    let closed := Metric.closedBall c (materialGridRadius n b)
+    have active : (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty := by
+      obtain ⟨x,hx⟩ := live
+      exact ⟨e x,x,hx,rfl⟩
+    obtain ⟨η,reg,cc,held,flat,prices⟩ := plateau site origins b o idx
+    have inside : closed ⊆ e.target := fun _ hz ↦
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+        (physicalGrid_closedBall_observed site origins b o idx active fits hz)
+    have compact : IsCompact (e.symm '' closed) :=
+      (isCompact_closedBall _ _).image_of_continuousOn (e.symm.continuousOn.mono inside)
+    have buffer : closure (e.symm '' closed) ⊆ e.source := by
+      rw [compact.isClosed.closure_eq]
+      rintro _ ⟨z,hz,rfl⟩
+      exact e.map_target (inside hz)
+    have supported : tsupport η ⊆ closed := held.trans Metric.ball_subset_closedBall
+    obtain ⟨smooth,supp,_,germ⟩ :=
+      CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer
+        e (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale)
+        η reg.contDiffOn supported buffer
+    rw [compact.isClosed.closure_eq] at supp
+    let θ := e.source.indicator (η ∘ (e : M → X))
+    refine ⟨θ,fun _ ↦ ⟨η,reg,cc,held,supported.trans inside,flat,rfl⟩,smooth,?_,fun x hx ↦ ⟨live,supp hx⟩,product θ,?_⟩
+    · intro x hx
+      have src : x ∈ e.source := site.atlas.subordinate o
+        (physicalGridMask_tsupport site.atlas site.center site.scale origins b o idx hx)
+      have member : e x ∈ physicalGridSourceBody site.atlas site.center site.scale origins b o idx :=
+        ⟨x,hx,rfl⟩
+      have one := (flat (e x) member).comp_tendsto (e.continuousAt src)
+      filter_upwards [e.open_source.mem_nhds src,one] with y hy he
+      exact (Set.indicator_of_mem hy (η ∘ (e : M → X))).trans he
+    · have restricted : ForcingJet N b e.target e.target η C :=
+        ⟨prices.smooth.mono (Set.subset_univ _),prices.budget.1.mono (Set.subset_univ _),
+          prices.budget.2.1,fun k hk y _ ↦ prices.budget.2.2 k hk y (Set.mem_univ _)⟩
+      apply ForcingJet.congr e.open_target Subset.rfl restricted
+      intro y hy
+      exact (germ y hy).eq_of_nhds.symm
+  · refine ⟨fun _ ↦ 0,fun h ↦ (live h).elim,contMDiff_const,fun x hx ↦ (live ⟨x,hx⟩).elim,?_,product _,?_⟩
+    · intro x hx
+      have zero : (fun _ : M ↦ (0:ℝ)) =ᶠ[𝓝 x] fun _ ↦ 0 := by rfl
+      exact ((notMem_tsupport_iff_eventuallyEq.mpr zero) hx).elim
+    · exact (ForcingJet.const (N:=N) (ell:=b) (U:=e.target) (Z:=e.target) (0:ℝ)).increase
+        (by simpa only [norm_zero] using C.property)
+
+#print axioms exists_registered_grid_gate_chart_prices
+
+theorem exists_registered_grid_gate_prices (N : ℕ) :
+    ∃ C : ℝ≥0, ∀ (site : Site) (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ),
+    2*materialGridRadius n b ≤ site.atlas.radius →
+    let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)
+    let e := site.chart o
+    ∃ θ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧
+      (∀ x ∈ body, θ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+      (∀ x ∈ tsupport θ, body.Nonempty ∧ x ∈ e.symm ''
+        Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b)) ∧
+      (∀ χ : M → ℝ, tsupport (fun x ↦ θ x * χ x) ⊆ tsupport θ ∩ tsupport χ) ∧
+      ForcingJet N b e.target e.target (θ ∘ (e.symm : X → M)) C := by
+  obtain ⟨C,build⟩ := exists_registered_grid_gate_chart_prices (n:=n) (L:=L) (M:=M) N
+  refine ⟨C,?_⟩
+  intro site origins b o idx fits body e
+  obtain ⟨θ,_,rest⟩ := build site origins b o idx fits
+  exact ⟨θ,rest⟩
+
+#print axioms exists_registered_grid_gate_prices
+
+section RegisteredSharedGate
+
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+
+/-- The support clause of the chosen grid gate already places its
+entire support in the solving chart, including when the cell is empty. -/
+theorem registered_grid_gate_source (site : Site)
+    (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ)
+    (fits : 2*materialGridRadius n b ≤ site.atlas.radius) (θ : M → ℝ)
+    (placed : ∀ x ∈ tsupport θ,
+      (tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)).Nonempty ∧
+      x ∈ (site.chart o).symm '' Metric.closedBall (nativeGridCenter (origins o) b idx)
+        (materialGridRadius n b)) :
+    tsupport θ ⊆ (site.chart o).source := by
+  intro x hx
+  obtain ⟨⟨p,hp⟩,y,hy,rfl⟩ := placed x hx
+  have active : (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty :=
+    ⟨site.chart o p,p,hp,rfl⟩
+  exact (site.chart o).map_target
+    (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+      (physicalGrid_closedBall_observed site origins b o idx active fits hy))
+
+/-- Use a single previously chosen physical gate for both profiles.
+The chart jets give smoothness on the support, and charge the very
+same fields on the full chart target. -/
+theorem registered_shared_gate_mode (site : Site) (o : L) {N : ℕ} {b d : Pos} {C : ℝ}
+    (θ : M → ℝ) (inside : tsupport θ ⊆ (site.chart o).source)
+    (fit : (d:ℝ) ≤ 2*(b:ℝ)) (raw : Bool → X → Y) (A : Bool → ℝ) :
+    let e := site.chart o
+    ForcingJet N b e.target e.target (θ ∘ (e.symm : X → M)) C →
+    (∀ a, ForcingJet N d e.target e.target (raw a) (A a)) →
+    ∃ V : QuarticModeField n M,
+      (∀ x, V.realField x = θ x • raw false (e x) ∧
+        V.imagField x = θ x • raw true (e x)) ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ V.imagField ∧
+      tsupport V.realField ∪ tsupport V.imagField ⊆ tsupport θ ∧
+      EqOn (V.realField ∘ (e.symm : X → M)) (fun y ↦ θ (e.symm y) • raw false y) e.target ∧
+      EqOn (V.imagField ∘ (e.symm : X → M)) (fun y ↦ θ (e.symm y) • raw true y) e.target ∧
+      ForcingJet N d e.target e.target (V.realField ∘ (e.symm : X → M))
+        ((2:ℝ)^N*((2:ℝ)^N*C)*A false) ∧
+      ForcingJet N d e.target e.target (V.imagField ∘ (e.symm : X → M))
+        ((2:ℝ)^N*((2:ℝ)^N*C)*A true) := by
+  intro e gate jets
+  let field := fun (a : Bool) (x : M) ↦ θ x • raw a (e x)
+  have held (a : Bool) : tsupport (field a) ⊆ tsupport θ := by
+    apply closure_mono
+    intro x hx
+    change θ x ≠ 0
+    intro zero
+    exact hx (by simp only [field,zero,zero_smul])
+  have read (a : Bool) : EqOn (field a ∘ (e.symm : X → M))
+      (fun y ↦ θ (e.symm y) • raw a y) e.target := by
+    intro y hy
+    simp only [Function.comp_apply,field,e.right_inv hy]
+  have scaled : ForcingJet N d e.target e.target (θ ∘ (e.symm : X → M)) ((2:ℝ)^N*C) := by
+    apply (gate.change_width (v:=d) (le_refl N) Subset.rfl Subset.rfl).increase
+    have ratio : max 1 ((d:ℝ)/(b:ℝ)) ≤ 2 :=
+      max_le (by norm_num) ((div_le_iff₀ b.property).mpr fit)
+    exact mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) ratio N) gate.budget.2.1
+  have paid (a : Bool) : ForcingJet N d e.target e.target (field a ∘ (e.symm : X → M))
+      ((2:ℝ)^N*((2:ℝ)^N*C)*A a) :=
+    ForcingJet.congr e.open_target Subset.rfl
+      (ForcingJet.product e.open_target Subset.rfl scaled (jets a)) (fun y hy ↦ read a hy)
+  have good (a : Bool) : ContMDiff IM 𝓘(ℝ,Y) ∞ (field a) := by
+    apply contMDiff_of_tsupport
+    intro x hx
+    have seen : x ∈ e.source := inside (held a hx)
+    have chart : ContMDiffAt IM 𝓘(ℝ,X) ∞ (e : M → X) x :=
+      contMDiffAt_of_mem_maximalAtlas
+        (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale) seen
+    have localSmooth := (paid a).smooth.contDiffAt (e.open_target.mem_nhds (e.map_source seen))
+    apply (localSmooth.contMDiffAt.comp x chart).congr_of_eventuallyEq
+    filter_upwards [e.open_source.mem_nhds seen] with y hy
+    simp only [Function.comp_apply,e.left_inv hy]
+  exact ⟨⟨field false,field true,good false⟩,fun _ ↦ ⟨rfl,rfl⟩,good true,
+    Set.union_subset (held false) (held true),read false,read true,paid false,paid true⟩
+
+#print axioms registered_grid_gate_source
+#print axioms registered_shared_gate_mode
+
+
+/-- Both components use the gate chosen for the physical return count.
+The charge measures each actual profile at the elected harmonic width. -/
+theorem registered_shared_harmonic_slot (site : Site) (o : L) {N : ℕ} {b : Pos} {C : ℝ}
+    (θ : M → ℝ) (inside : tsupport θ ⊆ (site.chart o).source)
+    (body : Set M) (flat : ∀ x ∈ body, θ =ᶠ[𝓝 x] fun _ ↦ 1)
+    (gate : ForcingJet N b (site.chart o).target (site.chart o).target
+      (θ ∘ ((site.chart o).symm : X → M)) C) (small : (b:ℝ) ≤ 1)
+    {W : ℝ} {h : ℤ} (lo : 1 ≤ h) (hi : h ≤ 4) (pos : 0 < W)
+    (tiny : Real.sqrt W ≤ 1/2) (fit : Real.sqrt W ≤ (b:ℝ))
+    (y : X) (profile : Bool → SchwartzMap X Y) :
+    let e := site.chart o
+    let fee := fun a => ∑ i ∈ Finset.range (N+1), SchwartzMap.seminorm ℝ 0 i (profile a)
+    ∃ (d : Pos) (V : QuarticModeField n M),
+      let raw := fun (a : Bool) (x : M) ↦ profile a ((d:ℝ)⁻¹ • (e x-y))
+      (d:ℝ) = registeredHarmonicScale W h ∧
+      V.realField = (fun x => θ x • raw false x) ∧ V.imagField = (fun x => θ x • raw true x) ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ V.imagField ∧
+      tsupport V.realField ∪ tsupport V.imagField ⊆ tsupport θ ∧
+      (∀ x ∈ body, V.realField =ᶠ[𝓝 x] raw false ∧ V.imagField =ᶠ[𝓝 x] raw true) ∧
+      ForcingJet N d e.target e.target (V.realField ∘ (e.symm : X → M))
+        ((2:ℝ)^N*((2:ℝ)^N*C)*fee false) ∧
+      ForcingJet N d e.target e.target (V.imagField ∘ (e.symm : X → M))
+        ((2:ℝ)^N*((2:ℝ)^N*C)*fee true) := by
+  intro e fee
+  obtain ⟨dp,_,_,_,db,_,_,upper,_⟩ := registered_harmonic_scale lo hi pos tiny fit small
+  let d : Pos := ⟨registeredHarmonicScale W h,dp⟩
+  let f := fun (a : Bool) (u : X) => profile a ((d:ℝ)⁻¹ • (u-y))
+  obtain ⟨V,formula,imag,held,_,_,rea,ima⟩ :=
+    registered_shared_gate_mode site o (d:=d) θ inside (db.trans upper) f fee gate
+      (fun a => registered_schwartz_slot_jet N e.target y d (profile a))
+  refine ⟨d,V,rfl,funext (fun x ↦ (formula x).1),funext (fun x ↦ (formula x).2),
+    imag,held,?_,rea,ima⟩
+  intro x hx
+  constructor
+  · filter_upwards [flat x hx] with z hz
+    exact (formula z).1.trans (by simp only [hz,one_smul,f])
+  · filter_upwards [flat x hx] with z hz
+    exact (formula z).2.trans (by simp only [hz,one_smul,f])
+
+#print axioms registered_shared_harmonic_slot
+
+/-- Pull back even the boundary of the source support. In particular
+the physical plateau of a partition mask applies to a source cut out
+by that mask anywhere inside the solving window. -/
+theorem registered_source_image_subset (e : OpenPartialHomeomorph M X)
+    (mask : M → ℝ) (source : X → ℝ) (inside : tsupport source ⊆ e.target)
+    (zero : ∀ y ∈ tsupport source, mask (e.symm y) = 0 → source y = 0) :
+    e.symm '' tsupport source ⊆ tsupport mask := by
+  rintro _ ⟨z,hz,rfl⟩
+  by_contra off
+  have dead := (notMem_tsupport_iff_eventuallyEq.mp off).comp_tendsto
+    (e.continuousAt_symm (inside hz))
+  have vanish : source =ᶠ[𝓝 z] fun _ ↦ 0 := by
+    filter_upwards [dead] with y h
+    by_cases hy : y ∈ tsupport source
+    · exact zero y hy h
+    · exact image_eq_zero_of_notMem_tsupport hy
+  exact (notMem_tsupport_iff_eventuallyEq.mpr vanish) hz
+
+/-- Read support back through the chart, including zeros on the
+boundary of the model cutoff. No compactness is needed this way. -/
+theorem registered_gate_image_subset (e : OpenPartialHomeomorph M X)
+    (θ : M → ℝ) (η : X → ℝ)
+    (gate : θ = e.source.indicator (η ∘ (e : M → X)))
+    (inside : tsupport η ⊆ e.target) :
+    e.symm '' tsupport η ⊆ tsupport θ := by
+  apply registered_source_image_subset e θ η inside
+  intro z hz h
+  rw [gate,Set.indicator_of_mem (e.map_target (inside hz)),Function.comp_apply,
+    e.right_inv (inside hz)] at h
+  exact h
+
+/-- Store both original quadratures of the harmonic solver verbatim. -/
+def registeredHarmonicMode (U V : M → Y) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U) :
+    QuarticModeField n M := ⟨U,V,sU⟩
+
+/-- Apply directly to either return with the solver's own cutoff η. -/
+theorem registered_harmonic_mode_in_gate (site : Site) (o : L)
+    (θ : M → ℝ) (η : X → ℝ)
+    (gate : θ = (site.chart o).source.indicator (η ∘ (site.chart o : M → X)))
+    (inside : tsupport η ⊆ (site.chart o).target)
+    (U V : M → Y) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U) (sV : ContMDiff IM 𝓘(ℝ,Y) ∞ V)
+    (ku : tsupport U ⊆ (site.chart o).symm '' tsupport η)
+    (kv : tsupport V ⊆ (site.chart o).symm '' tsupport η) :
+    let W := registeredHarmonicMode U V sU
+    W.realField = U ∧ W.imagField = V ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ W.imagField ∧
+      tsupport W.realField ∪ tsupport W.imagField ⊆ tsupport θ := by
+  exact ⟨rfl,rfl,sV,(Set.union_subset ku kv).trans
+    (registered_gate_image_subset (site.chart o) θ η gate inside)⟩
+
+private theorem registered_harmonic_cutoff_core (site : Site) (o : L)
+    (θ : M → ℝ) (window : Set X) (source : X → ℝ) (cs : HasCompactSupport source)
+    (core : ∀ z ∈ tsupport source, ∀ᶠ y in 𝓝 z,
+      y ∈ window ∩ (site.chart o).target ∧ θ ((site.chart o).symm y) = 1) :
+    ∃ χ : X → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
+      tsupport χ ⊆ window ∩ (site.chart o).target ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ∀ (U V : M → Y) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U), ContMDiff IM 𝓘(ℝ,Y) ∞ V →
+        tsupport U ⊆ (site.chart o).symm '' tsupport χ →
+        tsupport V ⊆ (site.chart o).symm '' tsupport χ →
+        let W := registeredHarmonicMode U V sU
+        W.realField = (fun x ↦ θ x • U x) ∧ W.imagField = (fun x ↦ θ x • V x) ∧
+        ContMDiff IM 𝓘(ℝ,Y) ∞ W.imagField ∧
+        tsupport W.realField ∪ tsupport W.imagField ⊆ tsupport θ := by
+  let e := site.chart o
+  let activeSet := {y : X | y ∈ window ∩ e.target ∧ θ (e.symm y) = 1}
+  have inner : tsupport source ⊆ interior activeSet :=
+    fun z hz ↦ mem_interior_iff_mem_nhds.mpr (core z hz)
+  obtain ⟨χ,H,reg,cc,supp,_,opened,sub,one⟩ :=
+    Smoothing.exists_buffer_cutoff (show IsCompact (tsupport source) from cs) isOpen_interior inner
+  have held : tsupport χ ⊆ activeSet := supp.trans interior_subset
+  refine ⟨χ,reg,cc,fun _ hz ↦ (held hz).1,
+    fun _ hz ↦ one.eventuallyEq_of_mem (opened.mem_nhds (sub hz)),?_⟩
+  intro U V sU sV ku kv
+  have fixed : ∀ x ∈ e.symm '' tsupport χ, θ x = 1 := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact (held hz).2
+  have keep (f : M → Y) (kf : tsupport f ⊆ e.symm '' tsupport χ) :
+      f = fun x ↦ θ x • f x := by
+    funext x
+    by_cases hx : x ∈ tsupport f
+    · rw [fixed x (kf hx),one_smul]
+    · rw [image_eq_zero_of_notMem_tsupport hx,smul_zero]
+  have small : e.symm '' tsupport χ ⊆ tsupport θ := by
+    intro x hx
+    exact subset_tsupport θ (show θ x ≠ 0 by rw [fixed x hx]; exact one_ne_zero)
+  exact ⟨keep U ku,keep V kv,sV,(Set.union_subset ku kv).trans small⟩
+
+/-- Choose the solver cutoff before either solve. Its support lies
+where the common gate equals one, so the pure-slot amplitudes can be
+the original solver fields themselves. -/
+theorem exists_registered_harmonic_inner_gate (site : Site) (o : L)
+    (θ : M → ℝ) (η : X → ℝ)
+    (gate : θ = (site.chart o).source.indicator (η ∘ (site.chart o : M → X)))
+    (window : Set X) (inside : tsupport η ⊆ window ∩ (site.chart o).target)
+    (source : X → ℝ) (cs : HasCompactSupport source)
+    (hnear : ∀ z ∈ tsupport source, η =ᶠ[𝓝 z] fun _ ↦ 1) :
+    ∃ χ : X → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
+      tsupport χ ⊆ window ∩ (site.chart o).target ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ∀ (U V : M → Y) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U), ContMDiff IM 𝓘(ℝ,Y) ∞ V →
+        tsupport U ⊆ (site.chart o).symm '' tsupport χ →
+        tsupport V ⊆ (site.chart o).symm '' tsupport χ →
+        let W := registeredHarmonicMode U V sU
+        W.realField = (fun x ↦ θ x • U x) ∧ W.imagField = (fun x ↦ θ x • V x) ∧
+        ContMDiff IM 𝓘(ℝ,Y) ∞ W.imagField ∧
+        tsupport W.realField ∪ tsupport W.imagField ⊆ tsupport θ := by
+  apply registered_harmonic_cutoff_core site o θ window source cs
+  intro z hz
+  filter_upwards [hnear z hz] with y hy
+  have h : y ∈ window ∩ (site.chart o).target := inside (subset_tsupport η
+    (show η y ≠ 0 by rw [show η y = 1 from hy]; exact one_ne_zero))
+  refine ⟨h,?_⟩
+  rw [gate,Set.indicator_of_mem ((site.chart o).map_target h.2),
+    Function.comp_apply,(site.chart o).right_inv h.2]
+  exact hy
+
+/-- The already priced physical gate suffices even when its own
+support extends past the chosen open solver window. -/
+theorem exists_registered_harmonic_cutoff_of_physical_gate (site : Site) (o : L)
+    (θ : M → ℝ) (window : Set X) (op : IsOpen window)
+    (source : X → ℝ) (cs : HasCompactSupport source)
+    (sub : tsupport source ⊆ window ∩ (site.chart o).target)
+    (flat : ∀ z ∈ tsupport source, θ =ᶠ[𝓝 ((site.chart o).symm z)] fun _ ↦ 1) :
+    ∃ χ : X → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
+      tsupport χ ⊆ window ∩ (site.chart o).target ∧
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
+      ∀ (U V : M → Y) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U), ContMDiff IM 𝓘(ℝ,Y) ∞ V →
+        tsupport U ⊆ (site.chart o).symm '' tsupport χ →
+        tsupport V ⊆ (site.chart o).symm '' tsupport χ →
+        let W := registeredHarmonicMode U V sU
+        W.realField = (fun x ↦ θ x • U x) ∧ W.imagField = (fun x ↦ θ x • V x) ∧
+        ContMDiff IM 𝓘(ℝ,Y) ∞ W.imagField ∧
+        tsupport W.realField ∪ tsupport W.imagField ⊆ tsupport θ := by
+  apply registered_harmonic_cutoff_core site o θ window source cs
+  intro z hz
+  have nearby := (flat z hz).comp_tendsto ((site.chart o).continuousAt_symm (sub hz).2)
+  filter_upwards [(op.inter (site.chart o).open_target).mem_nhds (sub hz),nearby] with y hy hit
+  exact ⟨hy,hit⟩
+
+#print axioms registered_source_image_subset
+#print axioms registered_gate_image_subset
+#print axioms registered_harmonic_mode_in_gate
+#print axioms exists_registered_harmonic_inner_gate
+#print axioms exists_registered_harmonic_cutoff_of_physical_gate
+
+
+end RegisteredSharedGate
+
+section RegisteredGateSupports
+variable {Cell : Type*} [Fintype Cell] {baseSite : Site} {U V Z : Weight} {i : Fin 3}
+local notation "ModeVector" => CriticalEmbedding.E (criticalDim n)
+
+/-- Only pure slots have raw amplitudes. The modes are the actual two
+quadratures used by the next spectrum. -/
+structure RegisteredGatedModes (G : RegisteredGridSpectrum baseSite U V Z i Cell)
+    (θ : Cell → M → ℝ) (p : Fin G.count → QuarticModeField n M) where
+  A : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 → M → ModeVector
+  B : ∀ a : Fin G.count, (mixedGridLabel G.labels a).support.card ≤ 1 → M → ModeVector
+  single : ∀ a (h : (mixedGridLabel G.labels a).support.card ≤ 1), (p a).realField = (fun x => θ (mixedGridCell G.labels a) x • A a h x) ∧
+    (p a).imagField = (fun x => θ (mixedGridCell G.labels a) x • B a h x)
+  mixed : ∀ a, 2 ≤ (mixedGridLabel G.labels a).support.card →
+    tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
+      tsupport (G.partition (mixedGridCell G.labels a))
+
+variable {G : RegisteredGridSpectrum baseSite U V Z i Cell} {θ : Cell → M → ℝ}
+    {p : Fin G.count → QuarticModeField n M}
+
+def RegisteredGatedModes.extra (d : RegisteredGatedModes G θ p) (c : Cell) : Set M :=
+  {x | ∃ (a : Fin G.count) (h : (mixedGridLabel G.labels a).support.card ≤ 1),
+    mixedGridCell G.labels a = c ∧ x ∈ tsupport (d.A a h) ∪ tsupport (d.B a h)}
+
+theorem RegisteredGatedModes.in_room (d : RegisteredGatedModes G θ p)
+    (body extra : Cell → Set M) (sub : ∀ c, tsupport (G.partition c) ⊆ body c)
+    (keep : ∀ c, d.extra c ⊆ extra c) :
+    ∀ a,
+      let c := mixedGridCell G.labels a
+      tsupport (p a).realField ∪ tsupport (p a).imagField ⊆
+        body c ∪ (tsupport (θ c) ∩ extra c) := by
+  have hold (g : M → ℝ) (f : M → ModeVector) :
+      tsupport (fun x => g x • f x) ⊆ tsupport g ∩ tsupport f := by
+    apply subset_inter
+    · apply closure_mono
+      exact fun x hx hz => hx (by simp [hz])
+    · apply closure_mono
+      exact fun x hx hz => hx (by simp [hz])
+  intro a c x hit
+  by_cases h : (mixedGridLabel G.labels a).support.card ≤ 1
+  · rw [(d.single a h).1,(d.single a h).2] at hit
+    rcases hit with re | im
+    · have t := hold (θ c) (d.A a h) re
+      exact Or.inr ⟨t.1,keep c ⟨a,h,rfl,Or.inl t.2⟩⟩
+    · have t := hold (θ c) (d.B a h) im
+      exact Or.inr ⟨t.1,keep c ⟨a,h,rfl,Or.inr t.2⟩⟩
+  · exact Or.inl (sub c (d.mixed a (by omega) hit))
+
+/-- Choose the union after both outputs have been fixed. The original
+joint receipt then applies to the resulting room at both returns. -/
+theorem registered_fourth_count_of_gated_modes (baseSite : Site) (U : Weight)
+    (cover : MixedPrimaryCover baseSite U) (chart : Cell → L)
+    (part : SmoothPartitionOfUnity Cell IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (baseSite.chart (chart c)).source)
+    (body window : Cell → Set M) (sub : ∀ c, tsupport (part c) ⊆ body c)
+    (θ : Cell → M → ℝ) (price : ℝ)
+    (joint : ∀ extra : Cell → Set M,
+      let room := fun c => body c ∪ (tsupport (θ c) ∩ extra c)
+      (∀ c, room c ⊆ window c) ∧ ∀ c,
+        let B := returnSourceRegion room window (returnSourceRegion room window (room c))
+        ((U.occupiedModes B).card:ℝ) ≤ price ∧ ((U.occupiedLetters B).card:ℝ) ≤ price) :
+    ∀ (v : Fin (RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).count → ℝ) (P : QuarticMeanField n M)
+      (p : Fin (RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).count → QuarticModeField n M), RegisteredGatedModes (RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside) θ p →
+      ∀ (w : Fin (RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside).count → ℝ) (Q : QuarticMeanField n M)
+        (q : Fin (RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside).count → QuarticModeField n M), RegisteredGatedModes (RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside) θ q →
+        ∀ (slots : Finset (Fin (RegisteredGridSpectrum.fourthPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) ((RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside).pricedReturn w Q q) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) ((RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside).hasLetterOrder w Q q) chart part inside).count)) (cells : Finset Cell),
+          (∀ a ∈ slots, mixedGridCell (RegisteredGridSpectrum.fourthPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) ((RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside).pricedReturn w Q q) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) ((RegisteredGridSpectrum.thirdPriceGrid baseSite U ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).pricedReturn v P p) cover ((RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside).hasLetterOrder v P p) chart part inside).hasLetterOrder w Q q) chart part inside).labels a ∈ cells) →
+          slots.card ≤ cells.card * (1+2*⌊price⌋₊)^4 ∧
+          (slots.card:ℝ) ≤ (cells.card:ℝ) * (1+2*price)^4 := by
+  intro v P p d₂ w Q q d₃ slots cells used
+  let G₂ := RegisteredGridSpectrum.secondPriceGrid baseSite U cover chart part inside
+  let V := G₂.pricedReturn v P p
+  let G₃ := RegisteredGridSpectrum.thirdPriceGrid baseSite U V cover (G₂.hasLetterOrder v P p) chart part inside
+  let Z := G₃.pricedReturn w Q q
+  let G₄ := RegisteredGridSpectrum.fourthPriceGrid baseSite U V Z cover (G₂.hasLetterOrder v P p) (G₃.hasLetterOrder w Q q) chart part inside
+  let extra := fun c => d₂.extra c ∪ d₃.extra c
+  let room := fun c => body c ∪ (tsupport (θ c) ∩ extra c)
+  obtain ⟨fits,caps⟩ := joint extra
+  have left := d₂.in_room body extra sub (fun _ => Set.subset_union_left)
+  have right := d₃.in_room body extra sub (fun _ => Set.subset_union_right)
+  exact RegisteredGridSpectrum.fourth_count_of_placed_returns baseSite U cover chart part inside
+    room window window (fun c => (sub c).trans Set.subset_union_left) price (fun c => (caps c).1)
+    v P p (fun a => (left a).trans (fits (mixedGridCell G₂.labels a)))
+    w Q q (fun a => (right a).trans (fits (mixedGridCell G₃.labels a)))
+    slots cells used
+
+#print axioms RegisteredGatedModes.in_room
+#print axioms registered_fourth_count_of_gated_modes
+end RegisteredGateSupports
+
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology Classical
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers CriticalEmbedding.Phase1
+set_option maxHeartbeats 2600000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Pos" => {s : ℝ // 0 < s}
+
+/-- The physical path used by ModeReady differentiates to the same
+normalized strain that the ordinary solver reads. -/
+theorem registered_metric_deriv_strain (F U : M → Y)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U)
+    (σ : ℝ) (ob : OpenPartialHomeomorph M X) (u v z : X) :
+    deriv (fun t : ℝ => quarticPacketComponent ob u v
+      (inducedMetric (I:=IM) (fun x => F x + t • U x)) z) 0 / σ =
+      quarticPacketComponent ob u v (linearStrain (I:=IM) σ F U) z := by
+  change _ = σ⁻¹ * metricCrossTerm (I:=IM) F U (ob.symm z)
+    (inverseChartTangent ob z u) (inverseChartTangent ob z v)
+  rw [← deriv_actual_metric_path F U sF sU,div_eq_mul_inv,mul_comm]
+  <;> rfl
+
+/-- The ordinary solver uses x = c + d y. Return to the chart variable
+without dropping the factor two or the homogeneous drift. -/
+theorem registered_harmonic_offset_parts (F U V : M → Y) (σ : ℝ)
+    (e : OpenPartialHomeomorph M X) (Ω : Set X) (c : X) {d : ℝ} (hd : 0 < d)
+    (carrier : X → ℂ) (row rem rowDrift homDrift : X → X → X → ℂ)
+    (residual : ∀ y u v : X,
+      let x := c+d • y
+      x ∈ Ω →
+      let strain := fun f => quarticPacketComponent e u v (linearStrain (I:=IM) σ F f) x
+      (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row u v x =
+        2*carrier x*rem u v y + carrier x*rowDrift u v x - 2*homDrift u v x) :
+    let kernel := fun u v x => 2*carrier x*rem u v (d⁻¹ • (x-c))
+    let drift := fun u v x => carrier x*rowDrift u v x - 2*homDrift u v x
+    ∀ x ∈ Ω, ∀ u v : X,
+      let strain := fun f => quarticPacketComponent e u v (linearStrain (I:=IM) σ F f) x
+      (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row u v x =
+        kernel u v x + drift u v x := by
+  intro kernel drift x hx u v strain
+  let y := d⁻¹ • (x-c)
+  have back : c+d • y = x := by
+    dsimp only [y]
+    rw [smul_smul,mul_inv_cancel₀ hd.ne',one_smul]
+    abel
+  have got := residual y u v (by rwa [back])
+  rw [back] at got
+  exact got.trans (add_sub_assoc _ _ _)
+
+/-- Transport both slots by the derivative of the owner chart composed
+with the observer inverse. Off the overlap the actual metric path has
+zero derivative, by the support of its real field. -/
+theorem registered_observed_harmonic_parts
+    (F U V : M → Y) (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (sU : ContMDiff IM 𝓘(ℝ,Y) ∞ U)
+    (σ : ℝ) (e ob : OpenPartialHomeomorph M X)
+    (he : e ∈ maximalAtlas IM ∞ M) (ho : ob ∈ maximalAtlas IM ∞ M)
+    (Ω : Set X) (inside : Ω ⊆ e.target) (placed : tsupport U ⊆ e.symm '' Ω)
+    (carrier : X → ℂ) (row kernel drift : X → X → X → ℂ)
+    (actual : ∀ x ∈ Ω, ∀ u v : X,
+      let strain := fun f => quarticPacketComponent e u v (linearStrain (I:=IM) σ F f) x
+      (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row u v x =
+        kernel u v x + drift u v x)
+    (u v z : X) (hz : z ∈ ob.target) :
+    deriv (fun t : ℝ => quarticPacketComponent ob u v
+      (inducedMetric (I:=IM) (fun x => F x + t • U x)) z) 0 / σ -
+      (observedIntegerCarrier e ob Ω carrier z * observedIntegerPrincipal e ob Ω row u v z).re =
+      (observedIntegerPrincipal e ob Ω kernel u v z +
+        observedIntegerPrincipal e ob Ω drift u v z).re := by
+  by_cases hit : z ∈ integerModeSolveOverlap e ob Ω
+  · let x := e (ob.symm z)
+    let J := fderiv ℝ ((e : M → X) ∘ (ob.symm : X → M)) z
+    have move : quarticPacketComponent ob u v (linearStrain (I:=IM) σ F U) z =
+        quarticPacketComponent e (J u) (J v) (linearStrain (I:=IM) σ F U) x :=
+      quarticPacketComponent_chart_transition e ob he ho (linearStrain (I:=IM) σ F U)
+        z u v hz hit.1.2
+    rw [registered_metric_deriv_strain F U sF sU,move]
+    simp only [observedIntegerCarrier,observedIntegerPrincipal,if_pos hit]
+    change quarticPacketComponent e (J u) (J v) (linearStrain (I:=IM) σ F U) x -
+      (carrier x*row (J u) (J v) x).re = (kernel (J u) (J v) x + drift (J u) (J v) x).re
+    have real := congrArg Complex.re (actual x hit.2 (J u) (J v))
+    simpa only [Complex.sub_re,Complex.add_re,Complex.mul_re,Complex.ofReal_re,
+      Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,mul_zero,sub_zero,add_zero] using real
+  · have outside : ob.symm z ∉ tsupport U := by
+      intro active
+      obtain ⟨x,hx,back⟩ := placed active
+      have seen : ob.symm z ∈ e.source := by rw [← back]; exact e.map_target (inside hx)
+      have here : e (ob.symm z) ∈ Ω := by rw [← back,e.right_inv (inside hx)]; exact hx
+      exact hit ⟨⟨hz,seen⟩,here⟩
+    have dead : deriv (fun t : ℝ => quarticPacketComponent ob u v
+        (inducedMetric (I:=IM) (fun x => F x + t • U x)) z) 0 = 0 :=
+      quarticMetricPath_off_support F U (ob.symm z) outside
+        (inverseChartTangent ob z u) (inverseChartTangent ob z v)
+    rw [dead]
+    simp [observedIntegerCarrier,observedIntegerPrincipal,hit]
+
+/-- Only the two transported complex jets and the movement estimate
+remain to be priced. The real residual identity is derived on every
+observer, including points outside the solving overlap. -/
+theorem RegisteredGridSpectrum.modeReady_of_owner_parts
+    {κ idx Cut : Type*} [DecidableEq κ] [Fintype Cut]
+    {L : MixedPhysicalSite κ idx n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (data : QuarticComponentData n idx G.count) (a : Fin G.count)
+    (P : QuarticModeField n M) (m : ℕ) (hw : data.wavelength a ≠ 0)
+    (hc : ∀ b y, data.carrier b a y ≠ 0)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+    (Ω : Set X) (inside : Ω ⊆ e.target) (placed : tsupport P.realField ⊆ e.symm '' Ω)
+    (carrier : X → ℂ) (row kernel drift : X → X → X → ℂ)
+    (matched : ∀ b y, y ∈ (L.chart b).target → ∀ u v,
+      (data.carrier b a y * data.principal b a u v y).re =
+        (observedIntegerCarrier e (L.chart b) Ω carrier y *
+          observedIntegerPrincipal e (L.chart b) Ω row u v y).re)
+    (actual : ∀ x ∈ Ω, ∀ u v : X,
+      let strain := fun f => quarticPacketComponent e u v
+        (linearStrain (I:=IM) L.σ L.reference f) x
+      (strain P.realField : ℂ)+Complex.I*(strain P.imagField : ℂ)-carrier x*row u v x =
+        kernel u v x + drift u v x)
+    (move : ∀ b z, z ∈ L.obs b →
+      NativePacketBound (L.chart b) z (m+2) L.δ P.realField (data.packetValue b z a))
+    (jets : ∀ b z, z ∈ L.obs b → ∀ k ≤ m, ∀ u v : X,
+      ∃ (O : Set X) (d₁ d₂ : Pos) (p q : ℝ),
+        IsOpen O ∧ z ∈ O ∧
+        ForcingJet k d₁ O {z} (observedIntegerPrincipal e (L.chart b) Ω kernel u v) p ∧
+        ForcingJet k d₂ O {z} (observedIntegerPrincipal e (L.chart b) Ω drift u v) q ∧
+        (max 1 (L.δ/(d₁:ℝ)))^k * (‖Complex.reCLM‖*p) +
+          (max 1 (L.δ/(d₂:ℝ)))^k * (‖Complex.reCLM‖*q) ≤
+            data.packetError b z k a * (‖u‖*‖v‖)) :
+    data.ModeReady L.chart L.obs L.reference L.σ L.δ m a P := by
+  apply G.modeReady_of_harmonic_parts data a P m hw hc move
+  intro b z hz k hk u v
+  let ob := L.chart b
+  have ho : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) (L.center b) L.scale
+  have seen : z ∈ ob.target :=
+    nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) _ _ hz
+  obtain ⟨O,d₁,d₂,p,q,op,hit,left,right,pay⟩ := jets b z hz k hk u v
+  have trim {d : Pos} {f : X → ℂ} {C : ℝ} (jet : ForcingJet k d O {z} f C) :
+      ForcingJet k d (O ∩ ob.target) {z} f C :=
+    ⟨jet.smooth.mono inter_subset_left,jet.budget.1.mono inter_subset_left,jet.budget.2.1,
+      fun j hj y hy => jet.budget.2.2 j hj y hy⟩
+  refine ⟨O ∩ ob.target,observedIntegerPrincipal e ob Ω kernel u v,
+    observedIntegerPrincipal e ob Ω drift u v,d₁,d₂,p,q,op.inter ob.open_target,
+    ⟨hit,seen⟩,?_,trim left,trim right,pay⟩
+  intro y hy
+  rw [matched b y hy.2 u v]
+  exact registered_observed_harmonic_parts L.reference P.realField P.imagField
+    L.smooth P.realSmooth L.σ e ob he ho Ω inside placed carrier row kernel drift actual u v y hy.2
+
+#print axioms registered_metric_deriv_strain
+#print axioms registered_harmonic_offset_parts
+#print axioms registered_observed_harmonic_parts
+#print axioms RegisteredGridSpectrum.modeReady_of_owner_parts
+end CriticalEmbedding.Convergence
 end
