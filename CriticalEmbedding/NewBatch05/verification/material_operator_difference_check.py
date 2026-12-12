@@ -36,7 +36,7 @@ for name, rel, sha in [
     ('ContMDiffSection_object','.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean','72f7d1b7df6a5d34123f66b3a5bdc14e411653463069723dc144d5a37dbd756c'),
     ('C2_plan','CriticalEmbedding/NewBatch05/MATERIAL_OPERATOR_DIFFERENCE_PLAN.md','ec95d7cce7bb4c77f738102af3f2c966f0378ed226d50badc25da55bafe644ad'),
     ('C2_registration','CriticalEmbedding/NewBatch05/verification/material-operator-difference-registration-01.json','88f5d4336e5f8afabcf68c6fdfa9fc4dee0045d41d37cceb054ca6e558c08be6'),
-    ('C1_historical_source','CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC1-02.lean','c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd'),
+    ('C1_historical_source','CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialOperatorNormC1-02.lean.snapshot','c381cd296c81b7b69151373fe957cc8061f0359d1de5d2a392d81edcb21c1ebd'),
     ('C1_historical_object','../agent_theorem_proof/verified-material-operator-norm-c1/CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.olean','9f1f7448d4c98543f815048ccab0f26d98f1c3103eef27cc5cc075b8d94b3014')]:
     paths[name] = repo / rel
     frozen[name] = sha
@@ -47,7 +47,7 @@ def digest(path):
 stage, grade = sys.argv[1:3]
 assert stage in ('source', 'reader') and grade.isdigit()
 entry = source if stage == 'source' else reader
-snapshot = receipts / 'attempt-sources' / ('ChecksMaterialOperatorNormC2' + ('Reader' if stage == 'reader' else '') + '-' + grade + '.lean')
+snapshot = receipts / 'attempt-sources' / ('ChecksMaterialOperatorNormC2' + ('Reader' if stage == 'reader' else '') + '-' + grade + '.lean.snapshot')
 stem = receipts / ('material-operator-difference-' + stage + '-' + grade)
 log = stem.with_suffix('.log')
 receipt = stem.with_suffix('.json')
