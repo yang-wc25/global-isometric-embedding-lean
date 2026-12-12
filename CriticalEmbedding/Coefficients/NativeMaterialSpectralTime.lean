@@ -412,12 +412,13 @@ private theorem signed_schur_chart {S : Type*} [NormedAddCommGroup S] [NormedSpa
     rw [ξ₀]
     exact positive
   have sdir : ContinuousAt direction (c,0) :=
-    continuousAt_const.add (K.subtypeL.continuousAt.comp vary.self_of_nhds.2.1.continuousAt)
+    continuousAt_const.add (K.subtypeL.continuous.continuousAt.comp vary.self_of_nhds.2.1.continuousAt)
   have first : ContinuousAt (fun t : (E × K) × S => A t.1.1) z₀ :=
     (smooth.continuousOn.continuousAt (opened.mem_nhds hc)).comp (continuousAt_fst.comp continuousAt_fst)
-  have dir : ContinuousAt (fun t : (E × K) × S => direction t.1) z₀ := sdir.comp continuousAt_fst
+  have dir : ContinuousAt (fun t : (E × K) × S => direction t.1) z₀ :=
+    sdir.comp (f := fun t : (E × K) × S => t.1) (x := z₀) continuousAt_fst
   have cs : ContinuousAt signed z₀ :=
-    continuousAt_const.mul ((pair.continuousAt.comp ((first.clm_apply dir).clm_apply dir)).clm_apply continuousAt_snd)
+    continuousAt_const.mul ((pair.continuous.continuousAt.comp ((first.clm_apply dir).clm_apply dir)).clm_apply continuousAt_snd)
   refine ⟨angle,fixed,?_⟩
   filter_upwards [(continuous_fst.tendsto z₀).eventually vary,cs.eventually (Ioi_mem_nhds start)] with t ht hs
   exact ⟨ht.1,ht.2.1,ht.2.2.1,ht.2.2.2.2.2.2,hs⟩
@@ -510,9 +511,11 @@ theorem transport_original_ordinary_rows (A : E → X →L[ℝ] X →L[ℝ] H)
   let right (z : E×T) (i : Fin 2) := rankQKernelGraph B (C z) (rankQKernelProjection B (r z.2 i))
   let left (z : E×T) (i : Fin 2) := schurCokernelGraph B (C z) (B.rangeᗮ.orthogonalProjectionOnto (l z.2 i))
   have src : Tendsto argument (𝓝 (z₀,time)) (𝓝 (z₀,(0:K))) := by
-    simpa only [argument,atTime] using
-      (continuousAt_fst.prodMk (curve.self_of_nhds.1.continuousAt.comp
-        (continuousAt_snd : ContinuousAt Prod.snd (z₀,time)))).tendsto
+    have dcont : ContinuousAt (fun w : E×T => displ w.2) (z₀,time) :=
+      curve.self_of_nhds.1.continuousAt.comp continuousAt_snd
+    have ac : ContinuousAt argument (z₀,time) := continuousAt_fst.prodMk dcont
+    have atBase : argument (z₀,time)=(z₀,(0:K)) := Prod.ext rfl atTime
+    simpa only [atBase] using ac.tendsto
   have hlocal := src.eventually «near»
   have hcurve := (continuous_snd.tendsto (z₀,time)).eventually curve
   have hdata : ∀ᶠ z : (E×T) in 𝓝 (z₀,time),
@@ -678,7 +681,7 @@ private theorem paired_read_tables_smooth {ι T : Type*}
     ContDiffAt ℝ ∞ (fun t => ((tab t).1 β i k,(tab t).2 β i k)) y := by
   have spread : β = ∑ ν, β ν • Pi.single ν (1 : ℝ) := by
     funext j
-    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply,eq_comm]
+    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply]
   have sx : ContDiffAt ℝ ∞ (fun t => ∑ ν, β ν * (tab t).1 (Pi.single ν 1) i k) y :=
     ContDiffAt.sum fun ν _ => contDiffAt_const.mul (se ν).fst
   have sv : ContDiffAt ℝ ∞ (fun t => ∑ ν, β ν * (tab t).2 (Pi.single ν 1) i k) y :=
