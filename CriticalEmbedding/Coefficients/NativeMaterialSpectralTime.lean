@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
 import CriticalEmbedding.Convergence.PhysicalAnalyticClass
@@ -222,7 +221,7 @@ private theorem nominalAngularLine
       (read (fderiv ℝ F (u,a,t) (0,«ω»,0))) 0 := by
   let arc := fun h : ℝ => a+h • «ω»
   have speed : HasDerivAt arc «ω» 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const «ω»).const_add a
+    simpa only [arc,id_eq,one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const «ω»).const_add a
   have ins := (hasFDerivAt_const (𝕜 := ℝ) u a).prodMk
     ((hasFDerivAt_id (𝕜 := ℝ) a).prodMk (hasFDerivAt_const (𝕜 := ℝ) t a))
   have tangent := dF.hasFDerivAt.comp a ins
@@ -235,7 +234,11 @@ private theorem nominalAngularLine
 
 section UnitKernelTransport
 
-set_option synthInstance.maxHeartbeats 150000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+  ContinuousLinearMap.toSeminormedAddCommGroup ContinuousLinearMap.hasOpNorm
+  ContinuousLinearMap.toNormedSpace
 set_option maxHeartbeats 2400000
 
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
@@ -1396,7 +1399,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
       ((1+((J:ℝ)+1)*Λ)*R) := by
   classical
   let A := fun z : X => ContinuousLinearMap.id ℝ Y + L (z-y)
-  have hΛ : 0 ≤ Λ := (mul_nonneg v.property.le (norm_nonneg _)).trans slope
+  have hΛ : 0 ≤ Λ := (mul_nonneg v.property.le (norm_nonneg L)).trans slope
   have hR := price.1
   have aSmooth : ContDiff ℝ ∞ A :=
     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
@@ -1521,14 +1524,14 @@ theorem weighted_calibrated_row_of_measured_jet {X : Type*}
   have ds : (v:ℝ)*‖D₁‖ ≤ M+R := by
     calc
       _ ≤ (v:ℝ)*(‖fderiv ℝ measured y‖+‖fderiv ℝ ref y‖) :=
-        mul_le_mul_of_nonneg_left (norm_sub_le _ _) v.property.le
+        mul_le_mul_of_nonneg_left (norm_sub_le (fderiv ℝ measured y) (fderiv ℝ ref y)) v.property.le
       _ ≤ _ := by rw [mul_add]; exact add_le_add first refFirst
   apply weighted_affine_output_row ref y L opened smooth v J inside ball
     ⟨price.1,fun k hk => price.2 k (hk.trans (le_max_right 1 J))⟩
   calc
     _ ≤ (v:ℝ)*(‖D₁‖*‖inv‖) := mul_le_mul_of_nonneg_left bound v.property.le
     _ = ((v:ℝ)*‖D₁‖)*‖inv‖ := (mul_assoc _ _ _).symm
-    _ ≤ (M+R)*K := mul_le_mul ds early.2.2.1 (norm_nonneg _) ((mul_nonneg v.property.le (norm_nonneg _)).trans ds)
+    _ ≤ (M+R)*K := mul_le_mul ds early.2.2.1 (norm_nonneg inv) ((mul_nonneg v.property.le (norm_nonneg D₁)).trans ds)
 
 section FrozenProjectionPrice
 
@@ -1580,10 +1583,10 @@ theorem exists_weighted_frozen_projection_price (n₁ p₁ J : ℕ) (a P : ℝ) 
     have h : ContDiffAt ℝ ∞ A (φ 0) := by rw [center]; exact smooth.contDiffAt (opened.mem_nhds xΩ)
     exact (h.comp 0 sφ.contDiffAt).of_le (by simp)
   have outer : ContDiffAt ℝ k proj ((A ∘ φ) 0) := by
-    rw [comp_apply,center]
+    rw [Function.comp_apply,center]
     exact (UniformPolar.contDiffAt_normalProjection _ a ha atA.2).of_le (by simp)
   have op (i : ℕ) (hi : i≤k) : ‖iteratedFDeriv ℝ i proj ((A ∘ φ) 0)‖≤total := by
-    rw [comp_apply,center]
+    rw [Function.comp_apply,center]
     exact (bound i _ atA).trans (term (hi.trans hk))
   have jet (i : ℕ) (pos : 1 ≤ i) (hi : i≤k) : ‖iteratedFDeriv ℝ i (A ∘ φ) 0‖≤H^i := by
     have paid := bounded_material_dilated_jet A hx budget i (hi.trans hk)
@@ -1696,7 +1699,7 @@ theorem exists_frozen_material_row_budget {n₁ p₁ q₁ : ℕ} {S : Type*}
     have idForms : forms i=NewBatch09.normalizedNormalShapeRow σ F
         (fun z => (firstJetNormal (fderiv ℝ F z)).starProjection (U unit)) := by
       simp only [forms,CriticalEmbedding.Convergence.physicalShapeColumns,ref,id₀,unit,
-        EuclideanSpace.basisFun_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply]
+        EuclideanSpace.basisFun_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply] <;> rfl
     rw [idForms]
     exact paid.le (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hu hC.le) (by positivity)) hH)
@@ -1921,7 +1924,7 @@ theorem frozen_normal_positive_shape_jets {n₁ p₁ J:ℕ} (v:{r:ℝ // 0<r}) {
       rw [curvature]
       have dsmall:d≤R:=(le_mul_of_one_le_left d0 gd).trans dg
       exact mul_le_mul dsmall ((high _ wherePos (by omega) x hx).trans (le_max_left _ _))
-        (by positivity) r0
+        (mul_nonneg (pow_nonneg v.property.le _) (mul_nonneg (inv_nonneg.mpr hμ.le) (norm_nonneg _))) r0
   have product:=pair.norm_iteratedFDerivWithin_le_of_bilinear_of_le_one sn.1
     (sh'.of_le (by simp : (J:ℕ∞ω)≤∞)) op.uniqueDiffOn xo (by exact_mod_cast hk : (k:ℕ∞ω)≤J) contract
   simp only [iteratedFDerivWithin_of_isOpen _ op xo] at product
@@ -1977,7 +1980,7 @@ theorem frozen_material_positive_jets {n₁ p₁ q₁ J:ℕ} {S:Type*}
   have same (i:Fin q₁):forms i=NewBatch09.normalizedNormalShapeRow μ F
       (fun z=>(firstJetNormal (fderiv ℝ F z)).starProjection (U (EuclideanSpace.basisFun (Fin q₁) ℝ i))):=by
     simp only [forms,CriticalEmbedding.Convergence.physicalShapeColumns,V,id₀,EuclideanSpace.basisFun_apply,
-      ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply]
+      ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply] <;> rfl
   have sm (i:Fin q₁):ContDiffOn ℝ J (forms i) Ω:=by
     rw [same i]
     apply NewBatch09.contDiffOn_normalizedNormalShapeRow μ F _ op J (sf.of_le (by simp))
@@ -2005,7 +2008,7 @@ theorem frozen_material_positive_jets {n₁ p₁ q₁ J:ℕ} {S:Type*}
   have jet (i:Fin q₁):(v:ℝ)^k*‖iteratedFDeriv ℝ k (f i) x‖≤‖emit i‖*fee:=by
     have bound:=(emit i).norm_iteratedFDeriv_comp_left ((sm i).contDiffAt (op.mem_nhds (inside hx))) ord
     calc
-      _≤(v:ℝ)^k*(‖emit i‖*‖iteratedFDeriv ℝ k (forms i) x‖):=mul_le_mul_of_nonneg_left bound (by positivity)
+      _≤(v:ℝ)^k*(‖emit i‖*‖iteratedFDeriv ℝ k (forms i) x‖):=mul_le_mul_of_nonneg_left bound (pow_nonneg v.property.le k)
       _=‖emit i‖*((v:ℝ)^k*‖iteratedFDeriv ℝ k (forms i) x‖):=by ring
       _≤_:=mul_le_mul_of_nonneg_left (sl i) (norm_nonneg _)
   have sum:=NewBatch08.weighted_finset_sum_jet_le Finset.univ op.uniqueDiffOn (inside hx) f
