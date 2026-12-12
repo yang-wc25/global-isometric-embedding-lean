@@ -10,6 +10,8 @@ inside this very space of forms. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 600000
 set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -26,19 +28,6 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
-
 private theorem kernelInFormCoordinates {E F G H : Type*}
     [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
     [AddCommMonoid G] [Module ℝ G] [AddCommMonoid H] [Module ℝ H]
@@ -60,12 +49,23 @@ private theorem kernelInFormCoordinates {E F G H : Type*}
     have same : w = b.symm Q := a.injective eq
     exact ⟨w,hw,(congrArg b same).trans (b.apply_symm_apply Q)⟩
 
+private def composeBefore {A B C : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup C] [NormedSpace ℝ C] (T : A →L[ℝ] B) :
+    (B →L[ℝ] C) →L[ℝ] (A →L[ℝ] C) :=
+  (ContinuousLinearMap.compL ℝ A B C).flip T
+
+private def composeAfter {A B C : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup C] [NormedSpace ℝ C] (T : B →L[ℝ] C) :
+    (A →L[ℝ] B) →L[ℝ] (A →L[ℝ] C) :=
+  ContinuousLinearMap.compL ℝ A B C T
+
 private def bilinearPull {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) :
     OrdinaryBilinearForm X →L[ℝ] OrdinaryBilinearForm Z :=
-  let read := (ContinuousLinearMap.compL ℝ Z X ℝ).flip T
-  ((ContinuousLinearMap.compL ℝ Z X (Z →L[ℝ] ℝ)).flip T).comp
-    ((ContinuousLinearMap.compL ℝ X (X →L[ℝ] ℝ) (Z →L[ℝ] ℝ)) read)
+  let read := composeBefore (C := ℝ) T
+  (composeBefore (C := Z →L[ℝ] ℝ) T).comp (composeAfter (A := X) read)
 
 private theorem bilinearPull_apply {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) (Q : OrdinaryBilinearForm X) (u v : Z) :
@@ -109,7 +109,20 @@ private theorem rangeAfterCoordinates {X Y Z : Type*}
     exact ⟨coord x,(atCoord x).symm⟩
   · rintro ⟨y,rfl⟩
     refine ⟨coord.symm y,?_⟩
-    rw [atCoord,coord.apply_symm_apply]
+    exact (atCoord (coord.symm y)).trans (congrArg param (coord.apply_symm_apply y))
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -184,7 +197,7 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 /-- This is the continuous bilinear operator used in the moving material
 incidence. The held frame can be evaluated at every joint mark and velocity. -/
 def MaterialKernelPatch.cubicOperator (p : ChartSpace × Velocities P) :
-    P.domain →L[ℝ] Cov →L[ℝ] Cov →L[ℝ] ℝ :=
+    P.domain →L[ℝ] OrdinaryBilinearForm Cov :=
   (materialPencilRead b).comp (P.primitive b p.1)
 
 def MaterialKernelPatch.cubicBeta (p : ChartSpace × Velocities P) (i : Label) := P.beta p.1 i
