@@ -115,7 +115,7 @@ local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
 
@@ -185,7 +185,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_left_energy
     (L : P.RawSignedProgram b q a ha imm F) (K : Set Z) (compact : IsCompact K) (sub : K⊆L.region) :
     ∃ κ : ℝ,0<κ ∧ ∀ w∈K,∃ hx : w.1∈P.rawSource,
       let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-      let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+      let nat := P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm
       let frame := fun i : G×Fin 96 => (nat (e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left i.1 w i.2)))).val
       ∀ t : G×Fin 96 → ℝ,‖t‖=1 → κ≤stressMetricForm g (k₀ w).1 (∑ i,t i • frame i) (∑ i,t i • frame i) := by
   classical
@@ -214,7 +214,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_left_energy
     let w := y.1.val
     let hx := (point y.1).property
     let e := (cubicKernelCoordinatesEquiv (C₀).ker).symm.trans ((P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm).trans
-      (P.nativeStressAtMark b w.1.1 w.1.2 hx imm))
+      (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm))
     have van : e (coeff y)=0 := Subtype.ext zero
     have scalar : coeff y=0 := e.injective (van.trans e.map_zero.symm)
     have ind : LinearIndependent ℝ (fun i : A => L.left i.1 w i.2) :=
@@ -287,14 +287,9 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_weak_norm
   have same (i : G×Fin 2) (j : Pos) : L.weakValues w i j=weak i (probe j) := by
     let s := mark₀ w
     let Q := finBasis ℝ P.domain j
-    let read := P.formEquiv b s hs
     refine (congrFun (actual.2.2.1 i) j).trans ?_
     refine Eq.trans ?_ (polar i (P.heldCoord w.1.2 hs Q)).symm
-    have h := P.heldTensor_read b s hs (read Q) (L.u i.1 w) (L.right i.1 w i.2)
-    change _ = packetPolarRow (n := n) (M := M) (μ w.1.2).1.1 (P.cotangentReindex s hs (L.u i.1 w))
-      (P.cotangentReindex s hs (L.right i.1 w i.2)) (P.heldCoord w.1.2 hs (read.symm (read Q))).val at h
-    rw [read.symm_apply_apply] at h
-    exact h
+    exact P.materialForm_original b s hs Q (L.u i.1 w) (L.right i.1 w i.2)
   exact (div_le_iff₀ posT).mpr ((low w hw v hv).trans (finite_probe_norm probe weak (L.weakValues w) same posT.le cap' v))
 
 /-- The four numerical inequalities and both original geometric norms
@@ -307,7 +302,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_group_norms
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (K : Set Z) (compact : IsCompact K) (sub : K⊆L.region) :
     ∃ κ : ℝ,0<κ ∧ ∀ w∈K,∃ hx : w.1∈P.rawSource,
       let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-      let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+      let nat := P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm
       let frame := fun i : G×Fin 96 => (nat (e ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left i.1 w i.2)))).val
       let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx
       L.floorAt w hx κ ∧

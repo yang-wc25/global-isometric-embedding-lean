@@ -1,6 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
 import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
 import CriticalEmbedding.Coefficients.NativeGaussianUnitElection
-import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
 
 /-! Finite compact neighborhoods for the actual selected Gaussian groups, with lower and upper bounds on the same programs. -/
@@ -163,10 +163,6 @@ local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
 local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
 local notation "Endp" ε':arg => UniformEndpoint (n := n) (M := M)
   (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) (f := f)
   b «D» raw z sf ds seed m ρ θ d δ C ε'
@@ -190,27 +186,17 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
 local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
-
-local notation:max "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -246,7 +232,7 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
   {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)}
   {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
   {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm) onto τ sign plane (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2))))
-    (originalMaterialPivot pivot) (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
+    (originalMaterialPivot (X := Cov) pivot) (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation:max "Mark" w:arg => sprayMark ord (μ (w).1.2)
@@ -261,11 +247,11 @@ def MaterialKernelPatch.RawSignedProgram.gaussianCoreReadings (L : P.RawSignedPr
     let C' := CmpAt w hx
     let W' := Forms P (At w)
     let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-    let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+    let nat := P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm
     let frame := fun i : Groups×Fin 96 => (nat (e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm (L.left i.1 w i.2)))).val
     let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx
     Metric.closedBall (Target L w j) κ ⊆ gaussianSuccessWindow v ∧
-      Surjective (intrinsicTerminalSchur W' (plane⊓(originalMaterialPivot pivot).read.ker) C' (L.u j w)) ∧
+      Surjective (intrinsicTerminalSchur W' (plane⊓(originalMaterialPivot (X := Cov) pivot).read.ker) C' (L.u j w)) ∧
       Surjective (intrinsicTerminalSchur W' (Register P (At w)) C' (L.u j w)) ∧ L.floorAt w hx κ ∧
       (∀ t : Groups×Fin 96 → ℝ,‖t‖=1 → κ≤stressMetricForm g (Mark w).1 (∑ i,t i • frame i) (∑ i,t i • frame i)) ∧
       ∃ (onto' : Surjective C') (right : ∀ j i,L.right j w i∈rightAt W' C' (L.u j w)),
@@ -282,7 +268,7 @@ def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B 
     let cmp := Cmp P q a ha imm
     ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
       finrank ℝ plane=n/9 ∧
-      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot pivot)
+      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot (X := Cov) pivot)
         (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b q a ha imm F) (j : Fin (n/(17*96)))
         (v : Fin 96 → ℝ) (K : Set ((Parameter×ChartSpace)×CubicKernelCoordinates cmp.ker)),
         IsCompact K ∧ K⊆prog.region ∧ prog.gaussianCoreReadings g j v K κ ∧

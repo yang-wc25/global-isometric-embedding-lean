@@ -338,7 +338,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
     ∃ κ price : ℝ,0<κ ∧ 0<price ∧ prog.gaussianJetBounds names basis coords order K price ∧
       ∀ w∈K,∃ hx : w.1∈P.rawSource,
         let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-        let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+        let nat := P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm
         let frame := fun i : Gamma×Fin 96 =>
           (nat (e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm (prog.left i.1 w i.2)))).val
         let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx

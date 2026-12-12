@@ -131,10 +131,6 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse+1) → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
-  χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
-  seed orderₚ radius₁ B spray (materialRawDecode (n := n) q) pulse
 
 
 
@@ -144,8 +140,6 @@ local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» ra
   ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
 local notation "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
-local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
-  orderₚ radius₁ B imm q sign y
 
 local notation "Reads" spray:arg q:arg => OriginalGaussianReads («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
   (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (χ := χ)
@@ -269,6 +263,8 @@ theorem NamedRegularSchurGraphFiber.with_buffered_gaussian_program (hn : 16320�
       g₀ h₇ height s dist cb db lim imm) :
     NamedBufferedGaussianGraphFiber «D» seed r Nmin f₀ t b g old bank num region C weight weak fields
       g₀ h₇ height s dist cb db lim imm := by
+  unfold NamedBufferedGaussianGraphFiber
+  intro raw base
   obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,margin,sites,copies,χ,reg,inside,nerve,
     code,inCode,detect,choose⟩ := fiber
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,margin,sites,copies,χ,reg,inside,nerve,
@@ -278,11 +274,10 @@ theorem NamedRegularSchurGraphFiber.with_buffered_gaussian_program (hn : 16320�
   refine ⟨z,m,atJ,cand,main,mixed,four,?_,initial,stalls⟩
   intro upper positive
   obtain ⟨ε,hε,sol,geometry,rot,prices⟩ := select upper positive
-  let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
   have smooth (i : «D».Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i) :=
     (hf₀ i).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) i)
   exact ⟨ε,hε,sol,geometry,RotatedRegularOriginalMean.buffered_gaussian_program b «D» raw z m ρ sf θ d ds ε δ C code
-    seed g χ weight weak fields hn imm smooth prog.switch_smooth _ sw K O margin sites sol geometry rot,prices⟩
+    seed g χ weight weak fields hn imm smooth prog.switch_smooth base sw K O margin sites sol geometry rot,prices⟩
 
 def BufferedGaussianMaterialData (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (g : Reference.Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ)
