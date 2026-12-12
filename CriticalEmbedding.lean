@@ -32761,6 +32761,167 @@ end RegisteredHarmonicGrid
 end SharpPrimaryJoin
 
 end RegisteredForwardGrid
+
+section FailedRadialRoom
+open Installation.PolarGap
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+variable [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+    {e : Pos} {small : (e:ℝ) ≤ 1} {g : Reference.Draft.Metric n M}
+    {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers e small g Fout
+      ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (P : PhysicalFeedbackParameters n failed.stage)
+    (geometry : MixedPriceGeometry atlas)
+    (phase₀ : L → Key → X → ℝ) (wave₀ : L → Key → ℝ)
+local notation "roomSite" => physicalMixedSite atlas geometry centers e small (chosen.block failed.stage)
+  g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+
+/-- Recover the width and both support conditions at the actual failed
+state, using the original cutoff purchase and the measured flight. -/
+theorem RegisteredFailedStage.radial_room_geometry
+    (chart : L → M)
+    (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
+    (cover : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
+    (flight : RegisteredFlightGain P failed.state.amplitude) :
+    let k := failed.stage
+    let site := roomSite
+    let t := (1+32:ℝ)*failed.state.amplitude^(blockExponent k/2-P.β-(blockExponent k/640-P.β))
+    site.exponent = blockExponent k + 2*P.β ∧
+    (∀ i, site.obs i ⊆ CenteredGaussianMenu.sourceInterior site i) ∧
+    (∀ i, tsupport (site.atlas.part i) ⊆ site.window i) ∧
+    0 < t/128 ∧ Real.sqrt (site.amplitude^blockExponent k) ≤ t/128 ∧
+    Real.sqrt (site.fourthExit k).δ ≤ Real.sqrt site.δ ∧
+    Real.sqrt site.δ ≤ t/128 ∧
+    ∀ x : ℝ, x = t/4 → 32*Real.sqrt (site.amplitude^blockExponent k) ≤ x := by
+  intro k site t
+  have positive : 0 < t/128 := by
+    unfold t
+    exact div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos failed.state.positive _)) (by norm_num)
+  have fine : site.exponent = blockExponent k + 2*P.β := rfl
+  obtain ⟨_,coarse,precise,_⟩ := registered_flight_grid_gain P site fine ⟨t/128,positive⟩ rfl flight
+  refine ⟨fine,observed_inside_physical_source site chart charted cover,
+    fun i => (registered_part_carried atlas chart charted i).trans ((cover i).trans interior_subset),
+    positive,coarse,
+    Real.sqrt_le_sqrt (site.fourthExit_width P fine).2,precise,?_⟩
+  intro x hx
+  change Real.sqrt (site.amplitude^blockExponent k) ≤ t/128 at coarse
+  linarith only [coarse,hx]
+
+#print axioms RegisteredFailedStage.radial_room_geometry
+
+private theorem radial_subcount_price {a : ℝ} (ha : 0 < a) {n x y : ℕ} (xy : x ≤ y)
+    (radius : ℝ≥0) (v : ℝ)
+    (paid : spatialPrimaryTotalPrice n y 1 2 radius*v*a^(3/160:ℝ) ≤ 1) :
+    spatialPrimaryTotalPrice n x 1 2 radius*v*a^(3/160:ℝ) ≤ 11 := by
+  have mono : spatialPrimaryTotalPrice n x 1 2 radius ≤ spatialPrimaryTotalPrice n y 1 2 radius := by
+    unfold spatialPrimaryTotalPrice
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr xy) (by positivity))
+        (Real.sqrt_nonneg _)) radius.property
+  rcases le_total 0 v with pos | neg
+  · exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right mono pos)
+      (Real.rpow_nonneg ha.le _)).trans (paid.trans (by norm_num))
+  · have nn : 0 ≤ spatialPrimaryTotalPrice n x 1 2 radius := by
+      unfold spatialPrimaryTotalPrice
+      positivity
+    exact (mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos nn neg)
+      (Real.rpow_nonneg ha.le _)).trans (by norm_num)
+
+/-- A single prepaid quote with the coarse return count pays for the
+radial nodes on the shortened rooms. The changed demand has no role in
+this homogeneous solve. The packet count, angular count, mesh spacing
+and both finite purchase inequalities are recovered here. -/
+theorem RegisteredFailedStage.radial_room_secondary
+    {q : ℕ} {Idx V : Type*} [Fintype Idx] [DecidableEq Idx]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ V)
+    (C sheets slots : ℕ) (det : Fin 3 → Pos) (dv : ℕ) (power : Pos)
+    (reply : RegisteredPhysicalQuote) (B K u : ℝ)
+    {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ} :
+    let stage := failed.stage
+    let m := (chosen.block (stage+1)).grade
+    let depth := nativeGridFeedbackDepth n stage
+    let count := registeredCoarseCount n C M L sheets
+    let site := roomSite
+    (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m
+      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state →
+    ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
+      (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x,
+    (∀ x, (R x).packet.count ≤ sheets) →
+    ∀ (T : SymmetricTensorSection (I:=IM) (M:=M))
+      (reg : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target),
+    let w : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ fit : ∀ x : M, 32*(w:ℝ) ≤ (R x).radius,
+    let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+    let exit : Site := {(site.fourthExit stage) with demand := T}
+    ∀ E₀ : ReachedGaussianPartition F, E₀.PhysicalBumps F w →
+    let s := Real.sqrt (secondaryAmplitude site.amplitude ^ blockExponent stage)
+    let step : Pos := ⟨s*site.amplitude^P.β,mul_pos (Real.sqrt_pos.mpr
+      (Real.rpow_pos_of_pos (Real.rpow_pos_of_pos site.positive (4097/4096:ℝ)) _)) (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ (order deg : ℕ) (scalar : ℝ) (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+      (layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1)
+      (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+        RadialFixedMomentPacket (arity i) deg slots),
+    let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary F order (depth-520) scalar P.secondary
+      (x:=blockExponent stage) (Or.inl rfl) i s step
+    let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+    let d : Pos := ⟨Real.sqrt exit.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos exit.positive _)⟩
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => exit.δ)
+    let roomAt := E₀.chargedGridRoom F order step atoms
+    let address := E₀.chargedGridPhaseData F order step d atoms
+    let H₀ := quarticFeedbackOrder m depth
+    let radius := reply.mass*reply.intensity
+    ∀ (src : Fin W.weight.count → FixedGaussianMaterial exit) (t : Fin W.weight.count → ℝ),
+      (∀ a, (src a).width = d) →
+      (∀ a, (src a).source = (address a).1 ∧
+        (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+        ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β)) →
+      (∀ a, t a ≤ (radius:ℝ)^2) →
+      ∀ raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+        ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+        ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (((src a).width:ℝ)^2) H₀,
+      (∀ a, (raw a).profile ≤ reply.shape) → (∀ a, ‖(raw a).frequency‖ ≤ reply.frequency) →
+      (∀ a, ∀ x ∈ (src a).body, ∀ u v : X,
+        ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩ O {x}
+            ((src a).spatialSite.sourceProjection site.reference site.σ u v)
+            ((site.amplitude^(2:ℝ))*((reply.error:ℝ)*‖u‖*‖v‖))) →
+      let ρ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*P.β))*Real.sqrt (t a)
+      (∀ a, W.weight.realField a = ρ a • (src a).onManifold (src a).nativeReal) →
+      (∀ a, W.weight.imagField a = ρ a • (src a).onManifold (src a).nativeImag) →
+      W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+        site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude
+          (site.fourthExit stage).δ 11 11) := by
+  intro stage m depth count site paid R counts T reg w fit F exit E₀ bumps s step order deg scalar arity
+    layout packets prim atoms d W roomAt address H₀ radius src t width located intensity raw profile frequency
+    projection ρ re im
+  have delta : secondaryAmplitude site.amplitude ^ blockExponent stage = exit.δ :=
+    (site.fourthExit_width P rfl).1
+  have spacing : (step:ℝ) = Real.sqrt exit.δ*exit.amplitude^P.β :=
+    congrArg (fun x : ℝ => Real.sqrt x*site.amplitude^P.β) delta
+  have sub : registeredReturnCount n M L sheets*slots ≤ count*slots :=
+    Nat.mul_le_mul_right slots (Nat.le_add_right _ _)
+  obtain ⟨_,move,last⟩ := RegisteredPhysicalQuote.PaidFailure.primary_prices
+    (q:=q) tensor dual basis geometry stage m count slots det dv power P reply B K u chosen centers
+    e small g Fout smooth μ hμ hμ₁ failed.state paid phase₀ wave₀
+  exact E₀.registered_secondary_exit_at_square F P sheets slots order w bumps
+    (fun i => counts i.val) step spacing atoms (fun _ _ => le_rfl) prim m depth radius
+    reply.frequency reply.shape reply.error src t width located intensity raw profile frequency projection
+    re im (radial_subcount_price site.positive sub radius _ move)
+    (radial_subcount_price site.positive sub radius _ last)
+
+#print axioms RegisteredFailedStage.radial_room_secondary
+end FailedRadialRoom
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
