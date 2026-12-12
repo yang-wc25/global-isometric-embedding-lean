@@ -78,7 +78,7 @@ private theorem decoded_response_window {X Y : Type*}
     (onBall : ∀ q, decode q ∈ Metric.ball (0:Y) a → regular q) :
     ∃ U : Set X, IsOpen U ∧ 0 ∈ U ∧ ∀ q ∈ U, regular q := by
   refine ⟨decode ⁻¹' Metric.ball 0 a, Metric.isOpen_ball.preimage decode.continuous, ?_, onBall⟩
-  change decode 0 ∈ Metric.ball 0 a
+  change decode (0 : X) ∈ Metric.ball (0 : Y) a
   rw [map_zero]
   exact Metric.mem_ball_self ha
 
@@ -106,6 +106,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Amb" => ReferenceAmbient n
+open Endpoint Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+open Incidence.ActualCopies Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
 
