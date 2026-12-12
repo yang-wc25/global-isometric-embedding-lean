@@ -45,6 +45,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -96,7 +98,6 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
@@ -161,7 +162,8 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -171,7 +173,7 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 
 /-- Every nonzero nominated stress in the actual compression inherits
@@ -180,7 +182,7 @@ theorem MaterialKernelPatch.original_material_signed_indices
     (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     ∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
       n/9≤signedInertiaIndex (kernelForm W C₀ τ).toQuadraticMap sign := by
@@ -208,14 +210,14 @@ theorem MaterialKernelPatch.original_material_regular_groups
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
     (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
-    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
       IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
         ∃ w∈T,∀ j : Fin (finrank ℝ Cov),(q,φ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm)
     {a : ℕ} (fee : a+(pencilTestDim 96 n+1)≤n) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     (∀ j : Fin (finrank ℝ Cov),differentiableImageCover
       (highRegisteredSchurFailure W C₀ (RegSpace P s) (originalMaterialPivot j) 96) a) →
@@ -226,7 +228,7 @@ theorem MaterialKernelPatch.original_material_regular_groups
   intro W hs C₀ high
   obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
   have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
-    (materialRawDecode q) s hs onto)
+    (materialRawDecode (n := n) q) s hs onto)
   have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
       (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
     apply ambient_regular_cubic_image_cover W C₀ (RegSpace P s) _ 96 _ _ (square.trans dimX.symm) (by omega)
@@ -255,14 +257,14 @@ theorem MaterialKernelPatch.original_material_signed_groups
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
     (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
-    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
       IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
         ∃ w∈T,∀ j : Fin (finrank ℝ Cov),(q,φ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm)
     {a : ℕ} (fee : a+(pencilTestDim 96 n+1)≤n) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     (∀ j : Fin (finrank ℝ Cov),differentiableImageCover
       (highRegisteredSchurFailure W C₀ (RegSpace P s) (originalMaterialPivot j) 96) a) →
