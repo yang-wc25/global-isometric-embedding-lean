@@ -3750,15 +3750,20 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
   have strict : κ₀<|H₂ (o,z₀)| := half_lt_self (abs_pos.mpr atCenter)
   have pivot : (rankQBlockA C₀ C₀).IsInvertible := by
     rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  let readShape := fun w : Raw × NativeMarkSource r d => w.1.2.1
+  have readCont : ContinuousAt readShape (o,z₀) :=
+    (continuous_fst.comp (continuous_snd.comp continuous_fst)).continuousAt
   have pivots : ∀ᶠ w:Raw×NativeMarkSource r d in 𝓝 (o,z₀),(rankQBlockA C₀ w.1.2.1).IsInvertible :=
-    ((rankQBlockA_contDiff C₀).continuous.continuousAt.comp
-      (continuous_fst.comp (continuous_snd.comp continuous_fst)).continuousAt).eventually
-        (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds pivot)
+    (ContinuousAt.comp (f := readShape) (g := rankQBlockA C₀) (x := (o,z₀))
+      (rankQBlockA_contDiff C₀).continuous.continuousAt readCont).eventually
+      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds pivot)
   have graph : ContinuousAt (fun w:Raw×NativeMarkSource r d=>cur w.1) (o,z₀) := by
+    have graphCont := ContinuousAt.comp (f := readShape) (g := rankQKernelGraph C₀) (x := (o,z₀))
+      (schur_graphs_smooth_at_pivot C₀ C₀ pivot).1.continuousAt readCont
     apply continuousAt_pi.mpr
     intro l
-    exact (((schur_graphs_smooth_at_pivot C₀ C₀ pivot).1.continuousAt.comp
-      (continuous_fst.comp (continuous_snd.comp continuous_fst)).continuousAt).clm_apply continuousAt_const
+    exact graphCont.clm_apply
+      (show ContinuousAt (fun _ : Raw × NativeMarkSource r d => rows l) (o,z₀) from continuousAt_const)
   have fcont : ContinuousAt freq (o,z₀) := s.chart.continuous.continuousAt.comp
     (continuousAt_const.prodMk (hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hcenter))).continuousAt)
   have nearPrice : ∀ᶠ w:Raw×NativeMarkSource r d in 𝓝 (o,z₀),
