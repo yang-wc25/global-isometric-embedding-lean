@@ -509,7 +509,10 @@ private theorem directionReadSmooth {Z X : Type*} (Y : Type*)
     (su : ContDiffOn ℝ ∞ u U) :
     ContDiffOn ℝ ∞ (fun z => ContinuousLinearMap.apply ℝ Y (u z)) U := by
   let ev : X →L[ℝ] ((X →L[ℝ] Y) →L[ℝ] Y) := ContinuousLinearMap.apply ℝ Y
-  exact ev.contDiff.comp_contDiffOn su
+  have post (T : Type _) [NormedAddCommGroup T] [NormedSpace ℝ T]
+      (L : X →L[ℝ] T) : ContDiffOn ℝ ∞ (fun z => L (u z)) U :=
+    L.contDiff.comp_contDiffOn su
+  exact post ((X →L[ℝ] Y) →L[ℝ] Y) ev
 
 private theorem directionEvaluationSmooth {Z A W X T : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
