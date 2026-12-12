@@ -1,0 +1,81 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49001797560",
+  "timestamp_utc": "2026-12-12T17:16:56Z",
+  "commit_sha": "68dcad1db1750d9c81333b8ffd5684f0c78ef61c",
+  "worker_session": "gh-actions-49001797560",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMovingKernelAtlas"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayTwoReads_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spray_physical_rows_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spray_held_kernel_detects",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayHeldCoordinates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeCurrentKernelGraph",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.current_kernel_graph_at",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_spray_current_graphs",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_current_graphs_from_original_comparison",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialSpray",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialSpray_pullback",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialVelocity",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialCompression",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialGraphRead",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_signed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeMovingKernelAtlas",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.moving_atlas_of_elected_field",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialRawDecode",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialChartSpace_finrank",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.original_mark_section",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.rawSource",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.rawRead",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.raw_submersion",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_moving_kernel_atlas_from_original_comparison"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMovingKernelAtlas.lean": {
+      "bytes": 43216,
+      "git_blob_sha": "63b6fb61e116cccbc261111f00afbacd1dcb334f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 313.24,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMovingKernelAtlas",
+      "exit_code": 1,
+      "duration_sec": 310.4,
+      "output_bytes": 1616267
+    }
+  ]
+}
