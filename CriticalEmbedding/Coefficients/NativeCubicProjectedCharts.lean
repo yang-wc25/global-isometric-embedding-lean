@@ -121,6 +121,24 @@ private theorem matched_material_dimension {m n k b c l : ℕ} (hn : 100000 ≤ 
       _ = _ := by rw [hslots,ha]
   omega
 
+private theorem cubicProductFee {m n k : ℕ} (B V A G : Type*)
+    [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B]
+    [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup G] [Module ℝ G] [FiniteDimensional ℝ G]
+    (tail : 6400*(2048+1) ≤ n) (hslots : 4*96+k=n)
+    (hb : finrank ℝ B=n+1+n/20) (ha : finrank ℝ A=4*(n-1)+4*96*(n-96))
+    (hg : finrank ℝ G=n*(n-1))
+    (h : m+4*((n-1)-(3*96+2*(n/20)))+4 ≤
+      finrank ℝ ((B × V) × A)+k*((n-1)-4*96)+4*(96*((n-1)-3*96))+4*(2*96*96)) :
+    m < finrank ℝ (G × V)+4*(n-1-96*96) := by
+  rw [Module.finrank_prod,Module.finrank_prod,ha] at h
+  rw [Module.finrank_prod,hg]
+  exact matched_material_dimension (by omega) hslots hb.le (le_refl (n/20)) h
+
+private theorem cubicSlotCount {n : ℕ} (h : 6400*(2048+1) ≤ n) :
+    4*96 ≤ n ∧ 4*96+(n-4*96)=n := by omega
+
 private theorem cubicProjectionOfLocal {S T : Type*} [TopologicalSpace S] [HereditarilyLindelofSpace S]
     [NormedAddCommGroup T] [NormedSpace ℝ T]
     (active : Set S) (project : Set S → Set T) (fee : ℕ → Prop)
@@ -249,6 +267,7 @@ def MaterialKernelPatch.projectedFailures
     (P.rawRead (r.1,s.1.1)).2=s.1.2 ∧ P.geometricFourFailure b piv planes R r.1 s hq imm ∧
       (fun i => realRowCoordinates Cov (movingCubicDirection piv planes s.2 i))=r.2}
 
+set_option maxHeartbeats 1800000 in
 /-- Every actual failure near an eligible four-frame center belongs
 to one of countably many joint charts with the claimed strict dimension. -/
 theorem MaterialKernelPatch.original_four_projection
@@ -279,13 +298,14 @@ theorem MaterialKernelPatch.original_four_projection
   obtain ⟨openU,hT,hβ,hmask,_⟩ := P.cubic_inputs b hf hflag hsite
   obtain ⟨openΩ,hF,epi⟩ := P.raw_submersion
   obtain ⟨dimX,dimW,_,dimK,dimGraph,dimMark⟩ := P.cubic_dimensions b g geom s₀.1 hb (imm _)
-  let coord := P.cubicCoord (by omega) dimK
+  have slots := cubicSlotCount tail
+  let coord := P.cubicCoord slots.1 dimK
   have graph := P.p03_kernel_graph b p₀.1 s₀.1 h₀ imm coord
   have inj : Injective (materialCubicForm (P.cubicOperator b s₀.1)) := P.materialForm_injective b s₀.1 hb
   let T' := fun s : S => P.cubicOperator b s.1
   let β' := fun s : S => P.cubicBeta s.1
   let mask' := fun s : S => P.cubicMask s.1
-  have hslots : 4*96+(n-4*96)=n := by omega
+  have hslots := slots.2
   obtain ⟨N,I,c,m',V,g',openN,here,_,charts,cover⟩ :=
     actual_moving_material_cubic_incidence (X := Cov) (S := S) (Z := ↥P.domain)
       (E := NormalCoordinates) (J := Label) (n := n) (h := n-1) (r := 96) (k := n-4*96)
@@ -306,14 +326,10 @@ theorem MaterialKernelPatch.original_four_projection
       (charts i).2.1.fst.fst.snd
   have hd (i) : ContDiffOn ℝ ∞ (dir i) (V i) := contDiffOn_pi.mpr fun j =>
     (movingCubicDirection_smooth piv planes j).comp_contDiffOn (charts i).2.1.fst.snd
-  have hdim : finrank ℝ S=finrank ℝ ChartSpace+finrank ℝ (Velocities P)+(4*(n-1)+4*96*(n-96)) := by
-    change finrank ℝ ((ChartSpace×Velocities P)×FourCubicAxes piv planes)=_
-    rw [Module.finrank_prod,Module.finrank_prod,fourCubicAxes_dimension piv planes R dimX]
-  have hfee (i) : m' i<finrank ℝ (((ModelKer P) →L[ℝ] (ModelKer P)ᗮ)×Velocities P)+4*D₄ := by
-    rw [Module.finrank_prod,dimGraph]
-    apply matched_material_dimension (n := n) (b := finrank ℝ ChartSpace) (l := n/20) (by omega) hslots dimMark.le (le_refl (n/20))
-    have h := (charts i).2.2
-    rwa [hdim] at h
+  have hfee (i) : m' i<finrank ℝ (((ModelKer P) →L[ℝ] (ModelKer P)ᗮ)×Velocities P)+4*D₄ :=
+    cubicProductFee ChartSpace (Velocities P) (FourCubicAxes piv planes)
+      ((ModelKer P) →L[ℝ] (ModelKer P)ᗮ) tail hslots dimMark
+      (fourCubicAxes_dimension piv planes R dimX) dimGraph (charts i).2.2
   have joint := matchingDirections_charts (p := RawDim) (d := D₄) (G := 4) (Z := ChartSpace)
     (Y := RealRowCoordinates Cov) (A := ((ModelKer P) →L[ℝ] (ModelKer P)ᗮ)×Velocities P)
     m' V mark γ dir P.rawSource openΩ P.rawRead hF epi
