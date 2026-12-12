@@ -50,17 +50,20 @@ private theorem fundedAffinePreimages {E : Type*} [NormedAddCommGroup E] [Normed
     continuous_const.add (continuous_id.const_smul r)
   exact ⟨opened.preimage affine, fun _ h => seen h, fun _ h => h, fun _ h => h⟩
 
--- Keep the three prices fixed while changing the statement proved for
--- each later graph. Eliminate the existential witnesses at abstract labels.
+-- Keep the whole response as a single argument while the prices move
+-- from the original graph to the indexed one.
+private abbrev fundedPriceOffer {Lab : Type*}
+    (P : (Lab → ℝ) → ℝ → (Lab → ℝ) → Prop) : Prop :=
+  ∃ coef : Lab → ℝ, (∀ i, 0 < coef i) ∧
+    ∃ proj : ℝ, 0 < proj ∧ ∃ mask : Lab → ℝ, P coef proj mask
+
 set_option autoImplicit false in
 private theorem transferFundedPrices {Lab : Type*}
     {P Q : (Lab → ℝ) → ℝ → (Lab → ℝ) → Prop}
-    (offer : ∃ coef : Lab → ℝ, (∀ i, 0 < coef i) ∧
-      ∃ proj : ℝ, 0 < proj ∧ ∃ mask : Lab → ℝ, P coef proj mask)
+    (offer : fundedPriceOffer P)
     (transfer : ∀ coef proj mask, P coef proj mask → Q coef proj mask) :
-    ∃ coef : Lab → ℝ, (∀ i, 0 < coef i) ∧
-      ∃ proj : ℝ, 0 < proj ∧ ∃ mask : Lab → ℝ, Q coef proj mask :=
-  offer.elim fun coef hc => hc.2.elim fun proj hp => hp.2.elim fun mask h =>
+    fundedPriceOffer Q :=
+  Exists.elim offer fun coef hc => hc.2.elim fun proj hp => hp.2.elim fun mask h =>
     ⟨coef, hc.1, proj, hp.1, mask, transfer coef proj mask h⟩
 
 section
@@ -140,7 +143,7 @@ private abbrev fundedChartResponse
       (fun x => normalSpace (I:=IM n) P (e.symm x)))
     (fund : plan.Entry → ℝ) : Prop :=
     let inv := (e.symm : Eu n → M)
-    ∃ coef : Label four → ℝ, (∀ i,0<coef i) ∧ ∃ proj>0, ∃ mask : Label four → ℝ,
+    fundedPriceOffer (Lab:=Label four) fun coef proj mask =>
     ∀ (slots : ↥four.residual → Bool × Fin 2 → ℝ) (cov initial : MainPacket.Event (Label four) N → ℝ)
       (u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
       (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu (m+1)) ∞ b)
@@ -211,7 +214,7 @@ private theorem fundedChartSpecialize
       let N := d+(m+1)
       let plan := plans N
       ∀ fund : plan.Entry → ℝ, (∀ a, 0<fund a) →
-      ∃ coef : Label four → ℝ, (∀ i,0<coef i) ∧ ∃ proj>0, ∃ mask : Label four → ℝ,
+      fundedPriceOffer (Lab:=Label four) fun coef proj mask =>
       ∀ (slots : ↥four.residual → Bool × Fin 2 → ℝ) (cov initial : MainPacket.Event (Label four) N → ℝ)
         (u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
         (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu (m+1)) ∞ b)
@@ -354,6 +357,7 @@ theorem indexed_funded_chart_window {N : ℕ} (room : d+(«D».beforePulse+1)=N)
       (@firsts) phases pulse)
 
 #print axioms fundedAffinePreimages
+#print axioms fundedPriceOffer
 #print axioms transferFundedPrices
 #print axioms fundedChartSpecialize
 #print axioms indexed_funded_chart_window
