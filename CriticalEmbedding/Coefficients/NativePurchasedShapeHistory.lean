@@ -72,6 +72,10 @@ private theorem purchasedRawDistance {A X Y : Type*}
   change max (_root_.dist v.1 w.1) (max (_root_.dist v.2.1 w.2.1) (_root_.dist v.2.2 w.2.2)) ≤ r ↔ _
   rw [max_le_iff, max_le_iff, dist_eq_norm v.2.1 w.2.1, dist_eq_norm v.2.2 w.2.2]
 
+private theorem purchasedRowDistanceLt {X : Type*} [NormedAddCommGroup X]
+    {x y : X} {r : ℝ} (h : _root_.dist x y < r) : ‖x-y‖ < r := by
+  rwa [dist_eq_norm x y] at h
+
 private theorem purchasedClosedBall {X : Type*} [NormedAddCommGroup X]
     (x y : X) {r : ℝ} : x ∈ Metric.closedBall y r ↔ ‖x-y‖ ≤ r := by
   rw [Metric.mem_closedBall, dist_eq_norm x y]
@@ -5369,12 +5373,12 @@ theorem terminalNonordinaryProjection_fixed {n₁ p₁ q₁:ℕ}
   · rw [if_pos ordinary,supported i ordinary,zero_mul]
   · rw [if_neg ordinary,mul_one]
 
-/-- The complete physical terminal frame is the original diagonal
-followed by the two actual polar operators. Hence it dominates the
-original weak projection uniformly in the later held strength. -/
 open Installation Installation.PolarGap Installation.FiniteInstallationFamily
   Installation.TerminalMetricBudget Installation.NativeAccelerationJets
   Installation.DonorGramJets Installation.PulseStageMetricBudget in
+/-- The complete physical terminal frame is the original diagonal
+followed by the two actual polar operators. Hence it dominates the
+original weak projection uniformly in the later held strength. -/
 theorem physical_terminal_nonordinary_floor {n₁ q₁ p₁ d₁:ℕ}
     {Reg La Do Co:Type*} [Fintype La] [Fintype Do] [Fintype Co]
     (w:Window Reg La Do Co n₁ d₁ p₁) (frame:OldFrame n₁ p₁ q₁)
@@ -5786,10 +5790,7 @@ theorem jointPhysicalHaarColumn_tube
     · exact (dist_triangle _ x _).trans_lt (by linarith)
     · have base : x∈B := (closure_minimal inside kB.isClosed) inV
       apply stable _ ⟨x,base,rfl⟩ _
-      have dc : _root_.dist (row (x+u)) (row x) ≤ _root_.dist (x+u) x :=
-        (le_max_left _ _).trans (le_max_right _ _)
-      exact (show ‖row (x+u)-row x‖≤δ₀ by simpa only [dist_eq_norm] using dc.trans dx).trans
-        (min_le_left _ _)
+      exact ((purchasedRawDistance (x+u) x).mp dx).2.1.trans (min_le_left _ _)
   let K₀ : Set JHost := tube ×ˢ Metric.closedBall (0:JFrame) bmax
   have k₀ : IsCompact K₀ := kt.prod (isCompact_closedBall _ _)
   have sub : K₀⊆O := fun z hz => room z.1 hz.1
@@ -5946,10 +5947,7 @@ private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
     · exact (dist_triangle _ x _).trans_lt (by linarith)
     · have base : x∈B := (closure_minimal inside kB.isClosed) inV
       apply stable _ ⟨x,base,rfl⟩ _
-      have dc : _root_.dist (row (x+u)) (row x) ≤ _root_.dist (x+u) x :=
-        (le_max_left _ _).trans (le_max_right _ _)
-      exact (show ‖row (x+u)-row x‖≤δ₀ by simpa only [dist_eq_norm] using dc.trans dx).trans
-        (min_le_left _ _)
+      exact ((purchasedRawDistance (x+u) x).mp dx).2.1.trans (min_le_left _ _)
   refine ⟨δ₀,hd₀,gap.le,tube,kt,?_,?_⟩
   · intro v hv w hw
     refine ⟨(v,w-v),⟨subset_closure hv,?_⟩,?_⟩
@@ -8188,7 +8186,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
     have «near»:_root_.dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
     have rowDist:_root_.dist u.1.2.1 Cnom<δ₀:=
       ((le_max_left _ _).trans (le_max_right _ _)).trans_lt «near»
-    simpa only [dist_eq_norm] using rowDist
+    exact purchasedRowDistanceLt rowDist
   have works:∀ u∈O,(T.cell (R.index l)).works tensor metric basis
       (T.source (R.index l).val)
       (law (R.nomination l) (T.cell (R.index l)).d)
