@@ -63,8 +63,8 @@ private theorem nonradial_open {d : ℕ} (U : Set (RealChartSpace d)) (op : IsOp
     ((originalDirectionOperator W C).continuous.comp_continuousOn sm.continuousOn).clm_apply sm.continuousOn
   have eq : {t∈U | φ t∉rightAt W C (φ t)}=U∩A ⁻¹' ({0} : Set _)ᶜ := by
     ext t
-    rw [←originalDirectionOperator_ker W C]
-    rfl
+    change (t∈U ∧ φ t∉rightAt W C (φ t)) ↔ _
+    rw [←originalDirectionOperator_ker W C (φ t)] <;> rfl
   rw [eq]
   exact cA.isOpen_inter_preimage op isClosed_singleton.isOpen_compl
 
@@ -169,9 +169,9 @@ theorem original_high_cover_of_ordered_escape {K : Type*} [AddCommGroup K] [Modu
     exact mem_iUnion.mpr ⟨i,hy⟩
   have dim (i : A) : (b i.down.val).dim<d := by
     by_contra! large
-    obtain ⟨U,φ,op,live,sm,immersed,on⟩ := slice_radial_branch e.symm _ large i.down.property
+    obtain ⟨U,φ,op,live,sm,immersed,«on»⟩ := slice_radial_branch e.symm _ large i.down.property
     obtain ⟨r,O,lr,rc,ho,⟨z,hz⟩,bad⟩ := original_ordered_high_patch W C P (originalMaterialPivot j)
-      dimW square sym single double floor fees thin U φ op live sm immersed (fun t ht => within _ _ (on t ht))
+      dimW square sym single double floor fees thin U φ op live sm immersed (fun t ht => within _ _ («on» t ht))
     obtain ⟨y,hy,notBad⟩ := escape r lr rc O (fun v i => φ (v i)) z ho hz (bad z hz).1 (bad z hz).2.1
     exact notBad (ordered_registered_of_kernel_range W C T mono same P _ (bad y hy).2.2)
   refine ⟨A,inferInstance,fun i => (b i.down.val).dim,fun i => (b i.down.val).domain,
@@ -194,6 +194,39 @@ theorem original_64_ordered_fees {n : ℕ} (tail : 1000000000000≤n)
     (by simpa only [pow_two] using Nat.sqrt_le' n)
   omega
 
+private theorem registeredHighAtRank {K : Type*} [AddCommGroup K] [Module ℝ K]
+    [FiniteDimensional ℝ K] (T : K →ₗ[ℝ] W) (mono : Injective T) (same : T.range = C.ker)
+    {n : ℕ} (tail : 1000000000000 ≤ n) (topology : signedHighNodeThreshold96 ≤ n)
+    (P : Submodule ℝ X) (j : Fin (finrank ℝ X))
+    (dimX : finrank ℝ X = n) (dimW : finrank ℝ W = 2*n-1) (square : finrank ℝ C.ker = n)
+    (sym : ∀ Q : W, ∀ u v : X, Q.val u v = Q.val v u)
+    (single : ∀ u : X, u ≠ 0 → finrank ℝ (W.subtype.flip u).ker ≤ n-1+13603*(Nat.sqrt n+1))
+    (double : ∀ u v : X, LinearIndependent ℝ ![u,v] →
+      finrank ℝ (doubleStressKernel W u v) ≤ 13603*(Nat.sqrt n+1))
+    (floor : ∀ Q : C.ker, Q ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W C Q).range)
+    (thin : differentiableImageCover {u : X | (originalMaterialPivot j).read u = 1 ∧
+      (¬Surjective (W.subtype.flip u) ∨ u ∈ rightAt W C u ∨ 2*(Nat.sqrt n+1) ≤ finrank ℝ (rightAt W C u))}
+      (n-(pencilTestDim 96 n+1)))
+    (escape : ∀ r, 96 ≤ r → r < 2*(Nat.sqrt n+1) →
+      ∀ (O : Set (Fin 64 → RealChartSpace (n-(pencilTestDim 96 n+1))))
+        (F : (Fin 64 → RealChartSpace (n-(pencilTestDim 96 n+1))) → Fin 64 → X)
+        (z : Fin 64 → RealChartSpace (n-(pencilTestDim 96 n+1))), IsOpen O → z ∈ O →
+          ContDiffAt ℝ ∞ F z → Injective (fderiv ℝ F z) → ∃ y ∈ O, ¬orderedSchurFailureTuple W P r T (F y)) :
+    differentiableImageCover (highRegisteredSchurFailure W C P (originalMaterialPivot j) 96)
+      (n-(pencilTestDim 96 n+1)) := by
+  refine original_high_cover_of_ordered_escape W C T mono same
+    (d := n-(pencilTestDim 96 n+1)) (J := 13603*(Nat.sqrt n+1)) (rank := 97*n/100)
+    (G := 64) (low := 96) (cap := 2*(Nat.sqrt n+1)) P j
+    ?_ (square.trans dimX.symm) sym ?_ double floor ?_ thin escape
+  · rwa [dimX]
+  · simpa only [dimX] using single
+  · intro r _ cap
+    simpa only [dimX] using original_64_ordered_fees tail topology r cap
+
+private theorem graphFrameInjective {K H Y : Type*} (e : K × H → Y) (he : Injective e) (g : K → H) :
+    Injective (fun x => e (x,g x)) :=
+  fun _ _ h => congrArg Prod.fst (he h)
+
 end Tuples
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -209,6 +242,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -307,7 +342,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -319,7 +354,8 @@ local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKern
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -337,26 +373,25 @@ Its range equals the kernel of the compression used by the signed
 pencil at this same raw value, material mark and velocity. -/
 def MaterialKernelPatch.registeredOrderedFrame (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
     ModelKer P →ₗ[ℝ] Forms b P s :=
-  let hs := P.within_support (materialRawDecode q,s.1) hq
+  let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
   let j := (Split P).toLinearEquiv.trans (P.formEquiv b s hs)
   unshearedSchurFrame (Forms b P s) j (P.rawRead (q,s.1)).1
 
 theorem MaterialKernelPatch.registeredOrderedFrame_image (q : Parameter) (s : Point P)
     (hq : (q,s.1)∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     let T := P.registeredOrderedFrame b q s hq
     Injective T ∧ T.range=C₀.ker := by
   intro hs C₀ T
   constructor
-  · intro x y he
-    let j := (Split P).toLinearEquiv.trans (P.formEquiv b s hs)
-    have h : j (x,(P.rawRead (q,s.1)).1 x)=j (y,(P.rawRead (q,s.1)).1 y) := he
-    exact congrArg Prod.fst (j.injective h)
+  · let j := (Split P).toLinearEquiv.trans (P.formEquiv b s hs)
+    exact graphFrameInjective j j.injective (P.rawRead (q,s.1)).1
   · change ((P.formEquiv b s hs).toLinearMap.comp
-      (supportedKernelParametrization (BaseOp P) P.center_onto (P.compression (materialRawDecode q,s.1))).toLinearMap).range=C₀.ker
-    rw [LinearMap.range_comp,P.cubicCompression_ker]
-    exact P.form_kernel_graph b (materialRawDecode q,s.1) hq s.2
+      (supportedKernelParametrization (BaseOp P) P.center_onto (P.compression (materialRawDecode (n := n) q,s.1))).toLinearMap).range=C₀.ker
+    rw [LinearMap.range_comp]
+    exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
+      (P.cubicCompression_ker b q s hs imm).symm
 
 /-- For almost every original raw rotation, an ordered-tuple escape
 on its moving form frame gives the entire exceptional-image cover
@@ -368,9 +403,9 @@ theorem MaterialKernelPatch.ae_registered_high_cover_of_ordered_escape
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     ∀ᵐ q : Parameter,∀ (s : Point P) (hq : (q,s.1)∈P.rawSource),
-      Surjective (MC radius B (materialRawDecode q) (Kmark s)) →
+      Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)) →
         let W := Forms b P s
-        let hs := P.within_support (materialRawDecode q,s.1) hq
+        let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
         let C₀ := P.cubicCompression b q s hs imm
         let T := P.registeredOrderedFrame b q s hq
         (∀ r,96≤r → r<2*(Nat.sqrt n+1) →
@@ -381,17 +416,20 @@ theorem MaterialKernelPatch.ae_registered_high_cover_of_ordered_escape
           (highRegisteredSchurFailure W C₀ (Reg s) (originalMaterialPivot j) 96) Dim := by
   filter_upwards [P.ae_preliminary_direction_cover b g tail topology imm geom hf hflag hsite] with q pre
   intro s hq onto W hs C₀ T avoid j
-  obtain ⟨dimX,dimW,square,sym,single,double,floor⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  obtain ⟨mono,same⟩ := P.registeredOrderedFrame_image b q s hq imm
-  have small := (pre s hq onto).2 (originalMaterialPivot j) (Nat.sqrt n+1) (Nat.lt_succ_sqrt n).le
-  exact original_high_cover_of_ordered_escape W C₀ T mono same (Reg s) j
-    (by rwa [dimX]) (square.trans dimX.symm) sym (by simpa only [dimX] using single) double floor
-    (fun r _ cap => by simpa only [dimX] using original_64_ordered_fees tail topology r cap) small avoid
+  have geo := P.original_direction_geometry b g ((by decide : 2≤1000000000000).trans tail)
+    imm geom q s hq onto
+  have frame := P.registeredOrderedFrame_image b q s hq imm
+  exact registeredHighAtRank W C₀ T frame.1 frame.2 tail topology (Reg s) j
+    geo.1 geo.2.1 geo.2.2.1 geo.2.2.2.1 geo.2.2.2.2.1 geo.2.2.2.2.2.1 geo.2.2.2.2.2.2
+    ((pre s hq onto).2 (originalMaterialPivot j) (Nat.sqrt n+1) (Nat.lt_succ_sqrt n).le) avoid
 
-end Patch
+end MaterialPatchProofs
 
+#print axioms ordered_registered_of_kernel_range
 #print axioms original_ordered_high_patch
 #print axioms original_high_cover_of_ordered_escape
+#print axioms original_64_ordered_fees
+#print axioms MaterialKernelPatch.registeredOrderedFrame
 #print axioms MaterialKernelPatch.registeredOrderedFrame_image
 #print axioms MaterialKernelPatch.ae_registered_high_cover_of_ordered_escape
 
