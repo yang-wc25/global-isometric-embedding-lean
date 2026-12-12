@@ -99,9 +99,11 @@ theorem transport_original_ordinary_rows (A : E → X →L[ℝ] X →L[ℝ] H)
   let right (z : E×T) (i : Fin 2) := rankQKernelGraph B (C z) (rankQKernelProjection B (r z.2 i))
   let left (z : E×T) (i : Fin 2) := schurCokernelGraph B (C z) (B.rangeᗮ.orthogonalProjectionOnto (l z.2 i))
   have src : Tendsto argument (𝓝 (z₀,time)) (𝓝 (z₀,(0:K))) := by
-    simpa only [argument,atTime] using
-      (continuousAt_fst.prodMk (curve.self_of_nhds.1.continuousAt.comp
-        (continuousAt_snd : ContinuousAt Prod.snd (z₀,time)))).tendsto
+    have dcont : ContinuousAt (fun w : E×T => displ w.2) (z₀,time) :=
+      curve.self_of_nhds.1.continuousAt.comp continuousAt_snd
+    have ac : ContinuousAt argument (z₀,time) := continuousAt_fst.prodMk dcont
+    have atBase : argument (z₀,time)=(z₀,(0:K)) := Prod.ext rfl atTime
+    simpa only [atBase] using ac.tendsto
   have hlocal := src.eventually «near»
   have hcurve := (continuous_snd.tendsto (z₀,time)).eventually curve
   have hdata : ∀ᶠ z : (E×T) in 𝓝 (z₀,time),
@@ -132,11 +134,17 @@ theorem transport_original_ordinary_rows (A : E → X →L[ℝ] X →L[ℝ] H)
       (contDiffAt_fst.prodMk (hc.1.comp z contDiffAt_snd))
     have sc : ContDiffAt ℝ ∞ C z := ((smooth.contDiffAt (opened.mem_nhds hz.1)).comp z contDiffAt_fst).clm_apply
       (contDiffAt_const.add (K.subtypeL.contDiff.contDiffAt.comp z sd))
+    have smoothR (i : Fin 2) : ContDiffAt ℝ ∞ (fun w : E×T => r w.2 i) z := by
+      have hr : ContDiffAt ℝ ∞ (fun t => r t i) z.2 := hc.2.1 i
+      exact hr.comp z contDiffAt_snd
+    have smoothL (i : Fin 2) : ContDiffAt ℝ ∞ (fun w : E×T => l w.2 i) z := by
+      have hl : ContDiffAt ℝ ∞ (fun t => l t i) z.2 := hc.2.2.1 i
+      exact hl.comp z contDiffAt_snd
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun z : E×T => B.rangeᗮ.orthogonalProjectionOnto (l z.2 i))
       (fun z : E×T => rankQKernelProjection B (r z.2 i)) z sc
-      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((hc.2.2.1 i).comp z contDiffAt_snd))
-      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((hc.2.1 i).comp z contDiffAt_snd)) hz.2.2.2.1
+      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z (smoothL i))
+      ((rankQKernelProjection B).contDiff.contDiffAt.comp z (smoothR i)) hz.2.2.2.1
     exact ⟨hz.1,sd,fun i => (lifts i).1,fun i => (lifts i).2,fun i => (rows i).2.2.1,
       fun i => (rows i).2.2.2,hz.2.2.2.2.2.2⟩
 

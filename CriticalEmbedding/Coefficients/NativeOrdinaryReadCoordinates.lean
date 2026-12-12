@@ -46,7 +46,7 @@ private theorem paired_read_tables_smooth {ι T : Type*}
     ContDiffAt ℝ ∞ (fun t => ((tab t).1 β i k,(tab t).2 β i k)) y := by
   have spread : β = ∑ ν, β ν • Pi.single ν (1 : ℝ) := by
     funext j
-    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply,eq_comm]
+    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply]
   have sx : ContDiffAt ℝ ∞ (fun t => ∑ ν, β ν * (tab t).1 (Pi.single ν 1) i k) y :=
     ContDiffAt.sum fun ν _ => contDiffAt_const.mul (se ν).fst
   have sv : ContDiffAt ℝ ∞ (fun t => ∑ ν, β ν * (tab t).2 (Pi.single ν 1) i k) y :=
@@ -343,7 +343,8 @@ theorem MaterialKernelPatch.ordinaryLeftPrimitive_tensor
   intro co
   rw [MaterialKernelPatch.ordinaryLeftPrimitive,P.gaussianLeftPrimitive_original b c.1 c.2 hc imm p hp,
     LinearEquiv.symm_apply_apply,P.nativeStressAtMark_eq_tensor]
-  simp only [MaterialKernelPatch.gaussianLeftTensor,LinearEquiv.symm_apply_apply]
+  simp only [P.gaussianLeftTensor_eq_heldTensor b c.1 c.2 hc imm p.1 p.2 hp,
+    LinearEquiv.symm_apply_apply]
 
 /-- Both actual tables, linearly evaluated on the same two right coefficients. -/
 def MaterialKernelPatch.ordinaryMaterialTables

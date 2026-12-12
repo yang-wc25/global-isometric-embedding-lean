@@ -57,12 +57,13 @@ theorem original_moving_schur_chart
       exact bInv
     exact cont.eventually pivot.eventually_nhds
   have ss : ∀ᶠ z in 𝓝 o,ContDiffAt ℝ ∞ S z :=
-    (so.and pi).mono fun z h => (rankQSchur_contDiffAt B _ h.2).comp z h.1
+    (so.and pi).mono fun z h => (rankQSchur_contDiffAt B (op z) h.2).comp z h.1
   let v := (A z₀).comp K.subtypeL
   have add (a : K) : op (z₀,0+a)=B+v a := by simp [op,B,v]
   have hd : HasFDerivAt (fun a : K => S (z₀,0+a)) ((rankQNormalBlock B).comp v) 0 := by
     simpa only [S,add] using rankQSchur_hasFDerivAt_add_packet B v
-  obtain ⟨θ,here,move⟩ := exists_smooth_schur_level_identification S z₀ 0 _ onto ss hd
+  obtain ⟨θ,here,move⟩ := exists_smooth_schur_level_identification (A := B.ker →L[ℝ] B.rangeᗮ)
+    S z₀ 0 ((rankQNormalBlock B).comp v) onto ss hd
   have center : θ (z₀,(0:K))=0 := here.self_of_nhds
   have toNew : Tendsto (fun z : E×K => (z.1,θ z)) (𝓝 o) (𝓝 o) := by
     have hcomp : ContinuousAt (fun z : E×K => (z.1,θ z)) o :=
@@ -108,12 +109,13 @@ private theorem signed_schur_chart {S : Type*} [NormedAddCommGroup S] [NormedSpa
     rw [ξ₀]
     exact positive
   have sdir : ContinuousAt direction (c,0) :=
-    continuousAt_const.add (K.subtypeL.continuousAt.comp vary.self_of_nhds.2.1.continuousAt)
+    continuousAt_const.add (K.subtypeL.continuous.continuousAt.comp vary.self_of_nhds.2.1.continuousAt)
   have first : ContinuousAt (fun t : (E × K) × S => A t.1.1) z₀ :=
     (smooth.continuousOn.continuousAt (opened.mem_nhds hc)).comp (continuousAt_fst.comp continuousAt_fst)
-  have dir : ContinuousAt (fun t : (E × K) × S => direction t.1) z₀ := sdir.comp continuousAt_fst
+  have dir : ContinuousAt (fun t : (E × K) × S => direction t.1) z₀ :=
+    sdir.comp (f := fun t : (E × K) × S => t.1) (x := z₀) continuousAt_fst
   have cs : ContinuousAt signed z₀ :=
-    continuousAt_const.mul ((pair.continuousAt.comp ((first.clm_apply dir).clm_apply dir)).clm_apply continuousAt_snd)
+    continuousAt_const.mul ((pair.continuous.continuousAt.comp ((first.clm_apply dir).clm_apply dir)).clm_apply continuousAt_snd)
   refine ⟨angle,fixed,?_⟩
   filter_upwards [(continuous_fst.tendsto z₀).eventually vary,cs.eventually (Ioi_mem_nhds start)] with t ht hs
   exact ⟨ht.1,ht.2.1,ht.2.2.1,ht.2.2.2.2.2.2,hs⟩
