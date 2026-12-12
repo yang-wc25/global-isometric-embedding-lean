@@ -17,11 +17,12 @@ open Convergence Convergence.Smoothing CriticalEmbedding.Installation CriticalEm
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1400000
+set_option backward.isDefEq.respectTransparency false
 
 variable {n k : ℕ} {S M : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ)
+variable («D» : NormalMeanChart S k F e σ)
 local notation "X₀" => E n
 local notation "Y₀" => E (criticalDim n)
 local notation "Pos" => {r : ℝ // 0<r}
@@ -29,75 +30,76 @@ local notation "I₀" => Fin n
 local notation "e₀" => EuclideanSpace.basisFun I₀ ℝ
 
 def graphMaterialProjection (x : X₀) : S →L[ℝ] S :=
-  ContinuousLinearMap.id ℝ S-(metricRowRightInverse (D.metric x) (D.row x)).comp (D.row x)
+  ContinuousLinearMap.id ℝ S-(metricRowRightInverse («D».metric x) («D».row x)).comp («D».row x)
 
 def graphRieszProjection (x : X₀) : S →L[ℝ] S :=
   ContinuousLinearMap.id ℝ S-
-    (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (D.row x)).comp (D.row x)
+    (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row x)).comp («D».row x)
 
-theorem graphRieszProjection_smooth : ContDiffOn ℝ ∞ (graphRieszProjection D) D.domain := by
+theorem graphRieszProjection_smooth : ContDiffOn ℝ ∞ (graphRieszProjection «D») «D».domain := by
   have inv := (contMDiffOn_metricRowRightInverse
-    (fun _ : X₀ => (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) D.row contMDiffOn_const
-    D.rowSmooth.contMDiffOn (fun _ _ q hq => real_inner_self_pos.mpr hq) D.onto).contDiffOn
-  exact contDiffOn_const.sub (inv.clm_comp D.rowSmooth)
+    (fun _ : X₀ => (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) «D».row contMDiffOn_const
+    «D».rowSmooth.contMDiffOn (fun _ _ q hq => real_inner_self_pos.mpr hq) «D».onto).contDiffOn
+  exact contDiffOn_const.sub (inv.clm_comp «D».rowSmooth)
 
-theorem graphRieszProjection_mem (x : X₀) (hx : x∈D.domain) (t : S) :
-    graphRieszProjection D x t∈(D.row x).ker := by
-  change D.row x (t-metricRowRightInverse _ (D.row x) (D.row x t))=0
+theorem graphRieszProjection_mem (x : X₀) (hx : x∈«D».domain) (t : S) :
+    graphRieszProjection «D» x t∈(«D».row x).ker := by
+  change «D».row x (t-metricRowRightInverse _ («D».row x) («D».row x t))=0
   rw [map_sub,metricRowRightInverse_rightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
-    (fun a ha => real_inner_self_pos.mpr ha) _ (D.onto x hx),sub_self]
+    (fun a ha => real_inner_self_pos.mpr ha) _ («D».onto x hx),sub_self]
 
 section Inverse
-variable {o : X₀} (c : KernelAtlasChart D.row (D.row o).ker o)
-local notation "K₀" => (D.row o).ker
+variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o)
+local notation "K₀" => («D».row o).ker
 
 /-- The square matrix acts on one fixed Hilbert space for both
 variables. At a common center it is the identity in the graph chart. -/
 def kernelGraphTransfer (z x : X₀) : K₀ →L[ℝ] K₀ :=
-  c.coordinates.comp ((graphMaterialProjection D x).comp (c.inclusion z))
+  c.coordinates.comp ((graphMaterialProjection «D» x).comp (c.inclusion z))
 
 theorem kernelGraphTransfer_diagonal (z : X₀) (hz : z∈c.domain) :
-    kernelGraphTransfer D c z z=ContinuousLinearMap.id ℝ K₀ := by
-  ext v
-  change c.coordinates (D.kernelPart z (c.inclusion z v))=v
+    kernelGraphTransfer «D» c z z=ContinuousLinearMap.id ℝ K₀ := by
+  apply ContinuousLinearMap.ext
+  intro v
+  change c.coordinates («D».kernelPart z (c.inclusion z v))=v
   have src := c.inclusion_eq z hz v
-  have mem : c.inclusion z v∈(D.row z).ker := by rw [src]; exact (c.fiberEquiv z hz v).property
-  have fix : D.kernelPart z (c.inclusion z v)=c.inclusion z v := by
+  have mem : c.inclusion z v∈(«D».row z).ker := by rw [src]; exact (c.fiberEquiv z hz v).property
+  have fix : «D».kernelPart z (c.inclusion z v)=c.inclusion z v := by
     unfold NormalMeanChart.kernelPart
-    rw [show D.row z (c.inclusion z v)=0 from mem,map_zero,sub_zero]
+    rw [show «D».row z (c.inclusion z v)=0 from mem,map_zero,sub_zero]
   rw [fix,src,c.coordinates_eq z hz (c.fiberEquiv z hz v),(c.fiberEquiv z hz).symm_apply_apply]
 
-theorem kernelGraphTransfer_joint (sub : c.domain⊆D.domain) :
-    ContDiffOn ℝ ∞ (fun q : X₀ × X₀ => kernelGraphTransfer D c q.1 q.2) (c.domain ×ˢ c.domain) := by
-  have pr := (nativeKernelProjector_smooth D).comp contDiffOn_snd (fun q hq => sub hq.2)
-  have inc := c.smooth_inclusion.comp contDiffOn_fst (fun q hq => hq.1)
+theorem kernelGraphTransfer_joint (sub : c.domain⊆«D».domain) :
+    ContDiffOn ℝ ∞ (fun q : X₀ × X₀ => kernelGraphTransfer «D» c q.1 q.2) (c.domain ×ˢ c.domain) := by
+  have pr := (nativeKernelProjector_smooth «D»).comp contDiffOn_snd (fun (q : X₀ × X₀) (hq : q ∈ c.domain ×ˢ c.domain) => sub hq.2)
+  have inc := c.smooth_inclusion.comp contDiffOn_fst (fun (q : X₀ × X₀) (hq : q ∈ c.domain ×ˢ c.domain) => hq.1)
   exact contDiffOn_const.clm_comp (pr.clm_comp inc)
 
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ K₀)
+variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
 
 def kernelGraphDual (a : κ) (z x : X₀) : StrongDual ℝ S :=
   (basis.coord a).toContinuousLinearMap.comp
-    ((kernelGraphTransfer D c z x).inverse.comp (c.coordinates.comp (graphRieszProjection D x)))
+    ((kernelGraphTransfer «D» c z x).inverse.comp (c.coordinates.comp (graphRieszProjection «D» x)))
 
 private theorem graph_equal_of_coordinates (x : X₀) (hx : x∈c.domain) (a b : S)
-    (ha : a∈(D.row x).ker) (hb : b∈(D.row x).ker) (same : c.coordinates a=c.coordinates b) : a=b := by
+    (ha : a∈(«D».row x).ker) (hb : b∈(«D».row x).ker) (same : c.coordinates a=c.coordinates b) : a=b := by
   have coords := (c.coordinates_eq x hx ⟨a,ha⟩).symm.trans (same.trans (c.coordinates_eq x hx ⟨b,hb⟩))
   exact congrArg Subtype.val ((c.fiberEquiv x hx).symm.injective coords)
 
 /-- Expansion in the oblique material rows of the actual selected
 transport basis. The tensor being expanded uses the physical Riesz
 right inverse, which can differ from the material right inverse. -/
-theorem kernelGraphDual_expands (z x : X₀) (hx : x∈c.domain) (dx : x∈D.domain)
-    (unit : (kernelGraphTransfer D c z x).IsInvertible) (t : S) :
-    graphRieszProjection D x t =
-      ∑ a,kernelGraphDual D c basis a z x t • nativeGraphRows D c basis z x a := by
-  let A := (graphMaterialProjection D x).comp (c.inclusion z)
-  let b := graphRieszProjection D x t
-  let v := (kernelGraphTransfer D c z x).inverse (c.coordinates b)
+theorem kernelGraphDual_expands (z x : X₀) (hx : x∈c.domain) (dx : x∈«D».domain)
+    (unit : (kernelGraphTransfer «D» c z x).IsInvertible) (t : S) :
+    graphRieszProjection «D» x t =
+      ∑ a,kernelGraphDual «D» c basis a z x t • nativeGraphRows «D» c basis z x a := by
+  let A := (graphMaterialProjection «D» x).comp (c.inclusion z)
+  let b := graphRieszProjection «D» x t
+  let v := (kernelGraphTransfer «D» c z x).inverse (c.coordinates b)
   have eq : A v=b := by
-    apply graph_equal_of_coordinates D c x hx (A v) b (D.kernelPart_mem dx _) (graphRieszProjection_mem D x dx t)
+    apply graph_equal_of_coordinates «D» c x hx (A v) b («D».kernelPart_mem dx _) (graphRieszProjection_mem «D» x dx t)
     exact unit.self_apply_inverse (c.coordinates b)
-  have exp := congrArg A (basis.sum_repr v)
+  have exp := congrArg (fun u => A u) (basis.sum_repr v)
   calc
     _=A v := eq.symm
     _=∑ a,basis.repr v a • A (basis a) := by simpa only [map_sum,map_smul] using exp.symm
@@ -105,76 +107,77 @@ theorem kernelGraphDual_expands (z x : X₀) (hx : x∈c.domain) (dx : x∈D.dom
 
 /-- One ball works as both center window and observer window. Its
 radius is fixed before all grades, sample sites and lattice widths. -/
-theorem exists_kernelGraph_transfer_window (sub : c.domain⊆D.domain) :
+theorem exists_kernelGraph_transfer_window (sub : c.domain⊆«D».domain) :
     ∃ radius > (0:ℝ),ball o radius⊆c.domain ∧
-      (∀ z∈ball o radius,∀ x∈ball o radius,(kernelGraphTransfer D c z x).IsInvertible) ∧
-      (∀ a : κ,ContDiffOn ℝ ∞ (fun p : X₀ × X₀ => kernelGraphDual D c basis a p.1 p.2)
+      (∀ z∈ball o radius,∀ x∈ball o radius,(kernelGraphTransfer «D» c z x).IsInvertible) ∧
+      (∀ a : κ,ContDiffOn ℝ ∞ (fun p : X₀ × X₀ => kernelGraphDual «D» c basis a p.1 p.2)
         (ball o radius ×ˢ ball o radius)) ∧
-      ∀ z∈ball o radius,∀ x∈ball o radius,∀ t : S,graphRieszProjection D x t=
-        ∑ a,kernelGraphDual D c basis a z x t • nativeGraphRows D c basis z x a := by
-  let f := fun p : X₀ × X₀ => kernelGraphTransfer D c p.1 p.2
+      ∀ z∈ball o radius,∀ x∈ball o radius,∀ t : S,graphRieszProjection «D» x t=
+        ∑ a,kernelGraphDual «D» c basis a z x t • nativeGraphRows «D» c basis z x a := by
+  let f := fun p : X₀ × X₀ => kernelGraphTransfer «D» c p.1 p.2
   let W := c.domain ×ˢ c.domain
   let O := W ∩ f ⁻¹' {u : K₀ →L[ℝ] K₀ | u.IsInvertible}
   have wOpen : IsOpen W := c.isOpen_domain.prod c.isOpen_domain
-  have regular := kernelGraphTransfer_joint D c sub
+  have regular := kernelGraphTransfer_joint «D» c sub
   have openO : IsOpen O := regular.continuousOn.isOpen_inter_preimage wOpen ContinuousLinearMap.isOpen_setOfPred_isInvertible
   have oIn : (o,o)∈O := by
     refine ⟨⟨c.center_mem,c.center_mem⟩,?_⟩
-    change (kernelGraphTransfer D c o o).IsInvertible
-    rw [kernelGraphTransfer_diagonal D c o c.center_mem]
+    change (kernelGraphTransfer «D» c o o).IsInvertible
+    rw [kernelGraphTransfer_diagonal «D» c o c.center_mem]
     exact ⟨ContinuousLinearEquiv.refl ℝ K₀,rfl⟩
   obtain ⟨r,hr,near⟩ := Metric.isOpen_iff.mp openO (o,o) oIn
   let U := ball o r
   have hit (z x : X₀) (hz : z∈U) (hx : x∈U) : (z,x)∈O := by
     apply near
-    simpa only [mem_ball,Prod.dist_eq,max_lt_iff] using And.intro hz hx
+    rw [mem_ball,Prod.dist_eq]
+    exact max_lt hz hx
   have uIn : U⊆c.domain := fun z hz => (hit z z hz hz).1.1
-  have inv (z x : X₀) (hz : z∈U) (hx : x∈U) : (kernelGraphTransfer D c z x).IsInvertible :=
+  have inv (z x : X₀) (hz : z∈U) (hx : x∈U) : (kernelGraphTransfer «D» c z x).IsInvertible :=
     (hit z x hz hx).2
   have smoothInv : ContDiffOn ℝ ∞ (fun p : X₀ × X₀ => (f p).inverse) (U ×ˢ U) := by
     intro p hp
     exact ((inv p.1 p.2 hp.1 hp.2).contDiffAt_map_inverse.comp p
       (regular.contDiffAt (wOpen.mem_nhds ⟨uIn hp.1,uIn hp.2⟩))).contDiffWithinAt
-  have q := (graphRieszProjection_smooth D).comp contDiffOn_snd (show MapsTo Prod.snd (U ×ˢ U) D.domain
+  have q := (graphRieszProjection_smooth «D»).comp contDiffOn_snd (show MapsTo Prod.snd (U ×ˢ U) «D».domain
     from fun p hp => sub (uIn hp.2))
   refine ⟨r,hr,uIn,fun z hz x hx => inv z x hz hx,?_,?_⟩
   · intro a
     exact contDiffOn_const.clm_comp (smoothInv.clm_comp (contDiffOn_const.clm_comp q))
   · intro z hz x hx t
-    exact kernelGraphDual_expands D c basis z x (uIn hx) (sub (uIn hx)) (inv z x hz hx) t
+    exact kernelGraphDual_expands «D» c basis z x (uIn hx) (sub (uIn hx)) (inv z x hz hx) t
 
 end Inverse
 
 section Slices
-variable {Z E V ι : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype ι]
+variable {Z E V «ι» : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype «ι»]
 
 /-- Price the observer derivatives on the true compact product using
 the joint open-buffer germs. The row type may depend on its order. -/
 theorem exists_compact_observer_price (U : Set Z) (O : Set E) (ou : IsOpen U) (oo : IsOpen O)
     (K : Set Z) (A : Set E) (kU : K⊆U) (aO : A⊆O) (ck : IsCompact K) (ca : IsCompact A)
-    (f : ι → Z × E → V) (reg : ∀ a,ContDiffOn ℝ ∞ (f a) (U ×ˢ O)) (J : ℕ) :
+    (f : «ι» → Z × E → V) (reg : ∀ a,ContDiffOn ℝ ∞ (f a) (U ×ˢ O)) (J : ℕ) :
     ∃ C ≥ (0:ℝ),∀ z∈K,∀ x∈A,∀ a,∀ j≤J,
       ‖iteratedFDeriv ℝ j (fun y => f a (z,y)) x‖≤C := by
   classical
   have prodK : K ×ˢ A⊆U ×ˢ O := Set.prod_mono kU aO
-  obtain ⟨C,paid⟩ : ∃ C : ι × Fin (J+1) → ℝ,∀ a : ι × Fin (J+1),∀ q∈K ×ˢ A,
+  obtain ⟨C,paid⟩ : ∃ C : «ι» × Fin (J+1) → ℝ,∀ a : «ι» × Fin (J+1),∀ q∈K ×ˢ A,
       ‖iteratedFDeriv ℝ a.2.val (fun y => f a.1 (q.1,y)) q.2‖≤C a := by
-    choose C inputs using fun a : ι × Fin (J+1) =>
+    choose C inputs using fun a : «ι» × Fin (J+1) =>
       (ck.prod ca).exists_bound_of_continuousOn
         ((spatial_slice_jet_smoothOn (f a.1) (U ×ˢ O) (ou.prod oo) (reg a.1) a.2.val).continuousOn.mono prodK)
     exact ⟨C,inputs⟩
   obtain ⟨B,bound⟩ := (Set.finite_range C).bddAbove
   refine ⟨max 0 B,le_max_left _ _,?_⟩
   intro z hz x hx a j hj
-  let index : ι × Fin (J+1) := (a,⟨j,by omega⟩)
+  let index : «ι» × Fin (J+1) := (a,⟨j,by omega⟩)
   exact (paid index (z,x) ⟨hz,hx⟩).trans ((bound ⟨index,rfl⟩).trans (le_max_right _ _))
 
 end Slices
 
 section Raw
-variable {o : X₀} (c : KernelAtlasChart D.row (D.row o).ker o)
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ (D.row o).ker)
+variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o)
+variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
 local notation "MatR" => I₀ → I₀ → ℝ
 local notation "Params" => (X₀ × StrongDual ℝ X₀) × MatR
 local notation "Tag" => Unit ⊕ (Unit ⊕ I₀)
@@ -183,14 +186,14 @@ local notation "Tag" => Unit ⊕ (Unit ⊕ I₀)
 last change of observer. This leaves the inverse coframe as one linear
 precomposition on each of the three matrix functions. -/
 def nativeGraphRawMatrix (G : X₀ → Y₀) (p : Params) (tag : Tag) (y : X₀) : Matrix κ I₀ ℂ :=
-  let T := physicalStressArrays D.stress G (nativeGraphRows D c basis p.1.1) p.1.2
+  let T := physicalStressArrays «D».stress G (nativeGraphRows «D» c basis p.1.1) p.1.2
   tag.elim (fun _ => Complex.I • T.carrier y)
     (fun q => q.elim (fun _ => T.connection y) (fun i => directionChange p.2 (fun l => T.direction l y) i))
 
-theorem nativeGraphRawMatrix_joint (G : X₀ → Y₀) (regular : ContDiffOn ℝ ∞ G D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ G x)) (tag : Tag) (a : κ) (i : I₀) :
+theorem nativeGraphRawMatrix_joint (G : X₀ → Y₀) (regular : ContDiffOn ℝ ∞ G «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ G x)) (tag : Tag) (a : κ) (i : I₀) :
     let U := (c.domain ×ˢ (univ : Set (StrongDual ℝ X₀))) ×ˢ (univ : Set MatR)
-    ContDiffOn ℝ ∞ (fun q : Params × X₀ => nativeGraphRawMatrix D c basis G q.1 tag q.2 a i) (U ×ˢ D.domain) := by
+    ContDiffOn ℝ ∞ (fun q : Params × X₀ => nativeGraphRawMatrix «D» c basis G q.1 tag q.2 a i) (U ×ˢ «D».domain) := by
   intro U
   let z := fun p : Params => p.1.1
   have center : ContDiffOn ℝ ∞ z U := (contDiff_fst.comp contDiff_fst).contDiffOn
@@ -199,17 +202,17 @@ theorem nativeGraphRawMatrix_joint (G : X₀ → Y₀) (regular : ContDiffOn ℝ
     (contDiff_snd.comp contDiff_fst).contDiffOn
   cases tag with
   | inl u =>
-    exact contDiffOn_const.mul (nativeGraphSymbol_joint D c basis U z _ center hit freq a i)
+    exact contDiffOn_const.mul (nativeGraphSymbol_joint «D» c basis U z _ center hit freq a i)
   | inr tag =>
     cases tag with
-    | inl u => exact nativeGraphConnection_joint D c basis U z center hit G regular imm a i
+    | inl u => exact nativeGraphConnection_joint «D» c basis U z center hit G regular imm a i
     | inr l =>
       have entry (j : I₀) : ContDiff ℝ ∞ (fun q : Params × X₀ => (q.1.2 l j:ℂ)) := by
         apply Complex.ofRealCLM.contDiff.comp
         change ContDiff ℝ ∞ (fun q : Params × X₀ => ((q.1.2 : I₀ → I₀ → ℝ) l) j)
         fun_prop
-      exact ContDiffOn.sum (fun j _ => (entry j).contDiffOn.mul
-        (nativeGraphSymbol_joint D c basis U z (fun _ => InnerProductSpace.toDual ℝ X₀ (e₀ j))
+      exact ContDiffOn.sum (s := Finset.univ) (fun j _ => (entry j).contDiffOn.mul
+        (nativeGraphSymbol_joint «D» c basis U z (fun _ => InnerProductSpace.toDual ℝ X₀ (e₀ j))
           center hit contDiffOn_const a i))
 
 /-- Uniformity over centers includes all finite orders of the carrier,
@@ -217,13 +220,13 @@ connection and true transformed directions on the whole physical
 segment. The matrix and frequency bodies are early compact material
 images. Only the norm of the inverse coframe is used when evaluating
 the already differentiated physical functions. -/
-theorem exists_native_graph_segment_price (G : X₀ → Y₀) (regular : ContDiffOn ℝ ∞ G D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ G x))
-    (K A : Set X₀) (ck : IsCompact K) (ca : IsCompact A) (ki : K⊆c.domain) (ai : A⊆D.domain)
+theorem exists_native_graph_segment_price (G : X₀ → Y₀) (regular : ContDiffOn ℝ ∞ G «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ G x))
+    (K A : Set X₀) (ck : IsCompact K) (ca : IsCompact A) (ki : K⊆c.domain) (ai : A⊆«D».domain)
     (freq : Set (StrongDual ℝ X₀)) (cf : IsCompact freq) (mat : Set MatR) (cm : IsCompact mat)
     (J s : ℕ) (back : ℝ) :
     ∃ C₀ ≥ (0:ℝ),∀ z∈K,∀ ξ∈freq,∀ B∈mat,∀ W : X₀ ≃L[ℝ] X₀,‖W.symm.toContinuousLinearMap‖≤back →
-      let T := (physicalStressArrays D.stress G (nativeGraphRows D c basis z) ξ).inCoframe W B
+      let T := (physicalStressArrays «D».stress G (nativeGraphRows «D» c basis z) ξ).inCoframe W B
       ∀ (m : ℝ) (z' Y : X₀) (d : ℝ) (b : Pos),(b:ℝ)≤1 →
       (∀ τ∈Icc (0:ℝ) 1,W.symm (z'+(τ*d*(Real.sqrt (2*m))⁻¹) • Y)∈A) →
       T.Segment J s m z' Y d b C₀ := by
@@ -231,12 +234,12 @@ theorem exists_native_graph_segment_price (G : X₀ → Y₀) (regular : ContDif
   let U := (c.domain ×ˢ (univ : Set (StrongDual ℝ X₀))) ×ˢ (univ : Set MatR)
   let K₀ := (K ×ˢ freq) ×ˢ mat
   let I := Tag × κ × I₀
-  let read (j : I) (q : Params × X₀) := nativeGraphRawMatrix D c basis G q.1 j.1 q.2 j.2.1 j.2.2
+  let read (j : I) (q : Params × X₀) := nativeGraphRawMatrix «D» c basis G q.1 j.1 q.2 j.2.1 j.2.2
   have ku : K₀⊆U := fun _ h => ⟨⟨ki h.1.1,mem_univ _⟩,mem_univ _⟩
   let order := s+1+J
-  obtain ⟨P,hP,purchased⟩ := exists_compact_observer_price U D.domain
-    ((c.isOpen_domain.prod isOpen_univ).prod isOpen_univ) D.openDomain K₀ A ku ai ((ck.prod cf).prod cm) ca
-    read (fun j => nativeGraphRawMatrix_joint D c basis G regular imm j.1 j.2.1 j.2.2) order
+  obtain ⟨P,hP,purchased⟩ := exists_compact_observer_price U «D».domain
+    ((c.isOpen_domain.prod isOpen_univ).prod isOpen_univ) «D».openDomain K₀ A ku ai ((ck.prod cf).prod cm) ca
+    read (fun j => nativeGraphRawMatrix_joint «D» c basis G regular imm j.1 j.2.1 j.2.2) order
   let bound := max 1 back
   have one : 1≤bound := le_max_left _ _
   refine ⟨P*bound^order,mul_nonneg hP (pow_nonneg (zero_le_one.trans one) _),?_⟩
@@ -245,12 +248,12 @@ theorem exists_native_graph_segment_price (G : X₀ → Y₀) (regular : ContDif
   have hp : p∈K₀ := ⟨⟨hz,hξ⟩,hB⟩
   have entry (slot : Tag) (a : κ) (i : I₀) (h β : ℕ) (limit : h≤order) (τ : ℝ) (hτ : τ∈Icc (0:ℝ) 1) :
       let y := z'+(τ*d*(Real.sqrt (2*m))⁻¹) • Y
-      (b:ℝ)^β*‖iteratedFDeriv ℝ h (fun u => sourceCoordinates W (nativeGraphRawMatrix D c basis G p slot) u a i) y‖≤
+      (b:ℝ)^β*‖iteratedFDeriv ℝ h (fun u => sourceCoordinates W (nativeGraphRawMatrix «D» c basis G p slot) u a i) y‖≤
         P*bound^order := by
     intro y
     have geom := track τ hτ
     have physical := purchased p hp (W.symm y) geom (slot,a,i) h limit
-    have coframe := inverse_coframe_entry_jet W (nativeGraphRawMatrix D c basis G p slot) (W.symm y) h a i
+    have coframe := inverse_coframe_entry_jet W (nativeGraphRawMatrix «D» c basis G p slot) (W.symm y) h a i
     rw [W.apply_symm_apply] at coframe
     have shrink := pow_le_pow_left₀ (norm_nonneg _) (hBack.trans (le_max_right _ _)) h
     exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.property.le small)).trans
@@ -266,17 +269,17 @@ theorem exists_native_graph_segment_price (G : X₀ → Y₀) (regular : ContDif
 /-- All coefficients of the moving dual frame and the whole Riesz
 projection are charged in observer jets. Both estimates hold for
 every tangent tensor with a factor of its actual norm. -/
-theorem exists_graph_coordinate_prices (U : Set X₀) (openU : IsOpen U) (inD : U⊆D.domain)
-    (reg : ∀ a : κ,ContDiffOn ℝ ∞ (fun p : X₀ × X₀ => kernelGraphDual D c basis a p.1 p.2) (U ×ˢ U))
+theorem exists_graph_coordinate_prices (U : Set X₀) (openU : IsOpen U) (inD : U⊆«D».domain)
+    (reg : ∀ a : κ,ContDiffOn ℝ ∞ (fun p : X₀ × X₀ => kernelGraphDual «D» c basis a p.1 p.2) (U ×ˢ U))
     (K A : Set X₀) (ki : K⊆U) (ai : A⊆U) (ck : IsCompact K) (ca : IsCompact A) (J : ℕ) :
     ∃ P Q : ℝ,0≤P ∧ 0≤Q ∧ ∀ z∈K,∀ x∈A,∀ v : Pos,(v:ℝ)≤1 → ∀ t : S,
-      (∀ a,ForcingJet J v U {x} (fun y => kernelGraphDual D c basis a z y t) (‖t‖*P)) ∧
-        ForcingJet J v U {x} (fun y => graphRieszProjection D y t) (‖t‖*Q) := by
+      (∀ a,ForcingJet J v U {x} (fun y => kernelGraphDual «D» c basis a z y t) (‖t‖*P)) ∧
+        ForcingJet J v U {x} (fun y => graphRieszProjection «D» y t) (‖t‖*Q) := by
   obtain ⟨P,hP,cb⟩ := exists_compact_observer_price U U openU openU K A ki ai ck ca
-    (fun a q => kernelGraphDual D c basis a q.1 q.2) reg J
-  have rq := (graphRieszProjection_smooth D).mono inD
+    (fun a q => kernelGraphDual «D» c basis a q.1 q.2) reg J
+  have rq := (graphRieszProjection_smooth «D»).mono inD
   obtain ⟨Q,hQ,qb⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => A) (fun _ => ca)
-    (fun _ => graphRieszProjection D) (fun _ y hy => rq.contDiffAt (openU.mem_nhds (ai hy))) 0 J
+    (fun _ => graphRieszProjection «D») (fun _ y hy => rq.contDiffAt (openU.mem_nhds (ai hy))) 0 J
   refine ⟨P,Q,hP,hQ,?_⟩
   intro z hz x hx v v1 t
   have sub : ({x}:Set X₀)⊆U := singleton_subset_iff.mpr (ai hx)
@@ -294,15 +297,15 @@ theorem exists_graph_coordinate_prices (U : Set X₀) (openU : IsOpen U) (inD : 
     exact (ForcingJet.linear openU sub ev full).increase (mul_le_mul_of_nonneg_right norm hC)
   refine ⟨?_,serve _ Q rq hQ (fun a ha => by simpa only [Nat.add_zero] using qb () a ha x hx)⟩
   intro a
-  have smooth : ContDiffOn ℝ ∞ (kernelGraphDual D c basis a z) U :=
+  have smooth : ContDiffOn ℝ ∞ (kernelGraphDual «D» c basis a z) U :=
     (reg a).comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨ki hz,hy⟩)
   exact serve _ P smooth hP (fun j hj => cb z hz x hx a j hj)
 
 end Raw
 
 section SinglePacket
-variable {o : X₀} (c : KernelAtlasChart D.row (D.row o).ker o)
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ (D.row o).ker)
+variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o)
+variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
 local notation "Col" => I₀ → MvPolynomial I₀ ℂ
 
 /-- In the original coordinates the ray is affine. Reading it at the
@@ -318,8 +321,8 @@ theorem inverse_coframe_ray (W : X₀ ≃L[ℝ] X₀) (z x : X₀) (d : Pos) (τ
 
 /-- Consume a segment price already paid on the joint material body.
 The output is the actual covariant stress of the pulled Gaussian. -/
-theorem graph_whitened_stress_of_raw (G : X₀ → Y₀) (hG : ContDiffOn ℝ ∞ G D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ G x)) (U : Set X₀) (op : IsOpen U) (inD : U⊆D.domain)
+theorem graph_whitened_stress_of_raw (G : X₀ → Y₀) (hG : ContDiffOn ℝ ∞ G «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ G x)) (U : Set X₀) (op : IsOpen U) (inD : U⊆«D».domain)
     (J s : ℕ) (C : ℝ) (price : PrimaryArrayPrice n J κ C)
     (H : Matrix I₀ I₀ ℂ) (hH : H.transpose=H) (pos : (phaseImaginaryWeight H).PosDef)
     (ξ : StrongDual ℝ X₀) (z x : X₀) (hz : z∈c.domain) (hx : x∈U) (v d b : Pos)
@@ -329,20 +332,20 @@ theorem graph_whitened_stress_of_raw (G : X₀ → Y₀) (hG : ContDiffOn ℝ �
     let W := physicalCoframe H hH pos
     let H' := whitenedHessian H
     let ξ' := ξ.comp W.symm.toContinuousLinearMap
-    let rows := nativeGraphRows D c basis z
-    let T := (physicalStressArrays D.stress G rows ξ).inCoframe W (nativeRoot H)
+    let rows := nativeGraphRows «D» c basis z
+    let T := (physicalStressArrays «D».stress G rows ξ).inCoframe W (nativeRoot H)
     let Y := primaryNormalized 1 (W z) d (W x)
     CoefficientsVanish (T.operators 1 H' (W z)) vs → T.Segment J s 1 (W z) Y d b C₀ →
     PrimaryColumnJets J 1 H' Y b vs F₀ → ∀ a,
-      PhysicalStressRowJets D.stress G (pulledPrimary H hH pos ξ z d vs) (fun y => rows y a) J v U x
+      PhysicalStressRowJets «D».stress G (pulledPrimary H hH pos ξ z d vs) (fun y => rows y a) J v U x
         ((max 1 ‖W.toContinuousLinearMap‖)^J*physicalPrimaryStressPrice J s 1 H' ξ' (W z) (W x) d v b C C₀ F₀) := by
   intro W H' ξ' rows T Y cancel segment amp a
   let O := W.symm ⁻¹' U
   have openO : IsOpen O := op.preimage W.symm.continuous
   have regRows (i) : ContDiffOn ℝ ∞ (fun y => rows y i) U :=
-    ((nativeKernelProjector_smooth D).clm_apply (g:=fun _ => c.inclusion z (basis i)) contDiffOn_const).mono inD
+    ((nativeKernelProjector_smooth «D»).clm_apply (g:=fun _ => c.inclusion z (basis i)) contDiffOn_const).mono inD
   have reg : T.Regular O := PrimaryStressArrays.inCoframe_regular _ W (nativeRoot H) U
-    (physicalStressArrays_regular D.stress G rows ξ U op (hG.mono inD) (fun y hy => imm y (inD hy)) regRows)
+    (physicalStressArrays_regular «D».stress G rows ξ U op (hG.mono inD) (fun y hy => imm y (inD hy)) regRows)
   have inside (τ : ℝ) (ht : τ∈Icc (0:ℝ) 1) : W z+(τ*(d:ℝ)*(Real.sqrt (2*(1:ℝ)))⁻¹) • Y∈O := by
     change W.symm _∈U
     rw [inverse_coframe_ray W z x d τ]
@@ -355,51 +358,55 @@ theorem graph_whitened_stress_of_raw (G : X₀ → Y₀) (hG : ContDiffOn ℝ �
   apply physicalStressRowJets_of_complex _ _ _ _ _ _ _ _ op hx _
   apply ForcingJet.congr op (singleton_subset_iff.mpr hx) pull
   intro y _
-  have actual := finite_whitened_original_trace D.stress G rows H hH pos ξ z y d d.property vs a
+  have actual := finite_whitened_original_trace «D».stress G rows H hH pos ξ z y d d.property vs a
   change _=((d:ℝ):ℂ)^2*primaryCarrier H ξ z d y*
     waveValue ((d:ℝ):ℂ) (fun f => observedStress 1 d H' (W z) (primaryNormalized 1 (W z) d (W y))
       T.carrier T.connection T.direction f a) vs at actual
-  rw [actual]
-  change ((d:ℝ):ℂ)^2*primaryCarrier H ξ z d y*_=
-    primaryCarrier H' ξ' (W z) d (W y)*((((d:ℝ)^2:ℝ):ℂ)*_)
-  rw [primaryCarrier_whitened H hH pos ξ z y d,Complex.ofReal_pow]
+  refine actual.trans ?_
+  let wave := waveValue ((d:ℝ):ℂ) (fun f => observedStress 1 d H' (W z) (primaryNormalized 1 (W z) d (W y))
+    T.carrier T.connection T.direction f a) vs
+  change ((d:ℝ):ℂ)^2 * primaryCarrier H ξ z d y * wave =
+    primaryCarrier H' ξ' (W z) d (W y) * ((((d:ℝ)^2:ℝ):ℂ) * wave)
+  have ph : primaryCarrier H' ξ' (W z) d (W y) = primaryCarrier H ξ z d y :=
+    primaryCarrier_whitened H hH pos ξ z y d
+  rw [ph,Complex.ofReal_pow]
   ring
 
 /-- True Re/Im metric variation from the fixed dual frame, including
 the actual projected test q=t−R(Bt). This version keeps the prescribed
 P across all later centers. -/
-theorem graph_uncut_metric_read (U : Set X₀) (op : IsOpen U) (inD : U⊆D.domain)
+theorem graph_uncut_metric_read (U : Set X₀) (op : IsOpen U) (inD : U⊆«D».domain)
     (z x : X₀) (hx : x∈U) (J : ℕ) (v : Pos) (α : ℝ) (nz : σ≠0)
-    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ y∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) y))
-    (expand : ∀ y∈U,∀ t : S,graphRieszProjection D y t=∑ a,kernelGraphDual D c basis a z y t • nativeGraphRows D c basis z y a)
-    (P : ℝ) (dual : ∀ t : S,∀ a,ForcingJet J v U {x} (fun y => kernelGraphDual D c basis a z y t) (‖t‖*P))
+    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ y∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) y))
+    (expand : ∀ y∈U,∀ t : S,graphRieszProjection «D» y t=∑ a,kernelGraphDual «D» c basis a z y t • nativeGraphRows «D» c basis z y a)
+    (P : ℝ) (dual : ∀ t : S,∀ a,ForcingJet J v U {x} (fun y => kernelGraphDual «D» c basis a z y t) (‖t‖*P))
     (q : X₀ → I₀ → ℂ) (sq : ∀ i,ContDiff ℝ ∞ (fun y => q y i)) (cost : ℝ) :
     let G := F ∘ (e.symm : X₀ → M)
     let str := fun _ : X₀ => ContinuousLinearMap.id ℝ (E k)
-    (∀ a,PhysicalStressRowJets D.stress G q (fun y => nativeGraphRows D c basis z y a) J v U x cost) →
-    ∀ u w : X₀,let t := D.stress.symm (symmetricSquareProduct X₀ u w)
+    (∀ a,PhysicalStressRowJets «D».stress G q (fun y => nativeGraphRows «D» c basis z y a) J v U x cost) →
+    ∀ u w : X₀,let t := «D».stress.symm (symmetricSquareProduct X₀ u w)
       let fee := |2*σ|*(∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*cost)
       ∀ im : Bool,ForcingJet J v U {x} (primaryMetricVariation G
-        (reconstructedPosition D.stress σ G (covectorChannel im q) D.frame str) u w) fee := by
+        (reconstructedPosition «D».stress σ G (covectorChannel im q) «D».frame str) u w) fee := by
   intro G str stress u w t fee im
-  have normal (y : X₀) (hy : y∈D.domain) (a : E k) := D.normal y hy a
-  have re := (original_primary_metric_projection D.stress σ α nz G (primaryRealPart q) D.frame str D.openDomain phys
-    imm (primaryRealPart_smooth q sq).contDiffOn D.frameSmooth contDiffOn_const normal).2
-  have iam := (original_primary_metric_projection D.stress σ α nz G (primaryImagPart q) D.frame str D.openDomain phys
-    imm (primaryImagPart_smooth q sq).contDiffOn D.frameSmooth contDiffOn_const normal).2
-  have reading := metricVariation_of_stress_coordinates D.stress σ G D.frame str q (nativeGraphRows D c basis z)
-    (fun a y => kernelGraphDual D c basis a z y t) u w x J v U op hx (fun _ => cost)
+  have normal (y : X₀) (hy : y∈«D».domain) (a : E k) := «D».normal y hy a
+  have re := (original_primary_metric_projection «D».stress σ α nz G (primaryRealPart q) «D».frame str «D».openDomain phys
+    imm (primaryRealPart_smooth q sq).contDiffOn «D».frameSmooth contDiffOn_const normal).2
+  have iam := (original_primary_metric_projection «D».stress σ α nz G (primaryImagPart q) «D».frame str «D».openDomain phys
+    imm (primaryImagPart_smooth q sq).contDiffOn «D».frameSmooth contDiffOn_const normal).2
+  have reading := metricVariation_of_stress_coordinates «D».stress σ G «D».frame str q (nativeGraphRows «D» c basis z)
+    (fun a y => kernelGraphDual «D» c basis a z y t) u w x J v U op hx (fun _ => cost)
     (fun _ => ‖t‖*P) (dual t) stress
     (by
       intro y hy
-      have eq := normalChart_physical_shape D y (inD hy) (phys.regular y (inD hy))
+      have eq := normalChart_physical_shape «D» y (inD hy) (phys.regular y (inD hy))
       simpa only [graphRieszProjection,ContinuousLinearMap.sub_apply,ContinuousLinearMap.id_apply,
         ContinuousLinearMap.comp_apply,eq] using expand y hy t)
     (by
       intro y hy
-      simpa only [complexCovectorStress_re,complexCovectorStress_im] using
+      simpa only [primaryMetricVariation,complexCovectorStress_re,complexCovectorStress_im] using
         And.intro (re y (inD hy) u w).2.deriv (iam y (inD hy) u w).2.deriv)
   cases im
   · exact reading.1
@@ -434,32 +441,33 @@ theorem native_compact_coframe_prices (Ω K : Set Z) (inK : K⊆Ω) (ck : IsComp
   have smoothH' := primaryHessian_continuousOn K (fun p => whitenedHessian (H p))
     (fun i j => (H' i j).continuousOn.mono inK)
   obtain ⟨B,hB⟩ := ck.exists_bound_of_continuousOn smoothH'
-  let λ := Real.sqrt (2*g)
-  have hλ : 0<λ := Real.sqrt_pos.mpr (by linarith)
-  let back := λ⁻¹
+  let scale := Real.sqrt (2*g)
+  have hscale : 0<scale := Real.sqrt_pos.mpr (by linarith)
+  let back := scale⁻¹
   let fore := Real.sqrt T
   have Tpos := zero_lt_one.trans_le hT
   have Vone : 1≤1+T*back+2*|B| := by
-    have backNonneg : 0≤back := (inv_pos.mpr hλ).le
+    have backNonneg : 0≤back := (inv_pos.mpr hscale).le
     linarith [mul_nonneg Tpos.le backNonneg,abs_nonneg B]
   refine ⟨_,Vone,back,fore,g,hg,?_⟩
   intro p hp W
   have budget := whole p hp
   have original := budget.2
   have lower : ‖W.symm.toContinuousLinearMap‖≤back := by
-    apply ContinuousLinearMap.opNorm_le_bound _ (inv_pos.mpr hλ).le
+    apply ContinuousLinearMap.opNorm_le_bound _ (inv_pos.mpr hscale).le
     intro y
     have eq := physicalCoframe_damping (H p) (sym p (inK hp)) (pos p (inK hp)) (W.symm y)
     change ‖W (W.symm y)‖^2=_ at eq
     rw [W.apply_symm_apply] at eq
-    have power : (λ*‖W.symm y‖)^2≤‖y‖^2 := by
+    have power : (scale*‖W.symm y‖)^2≤‖y‖^2 := by
+      dsimp only [scale]
       rw [mul_pow,Real.sq_sqrt (by linarith : 0≤2*g)]
-      linarith [original (W.symm y)]
-    have lin : λ*‖W.symm y‖≤‖y‖ := by
-      nlinarith [norm_nonneg y,mul_nonneg hλ.le (norm_nonneg (W.symm y))]
-    change ‖W.symm y‖≤λ⁻¹*‖y‖
+      linarith only [eq,original (W.symm y)]
+    have lin : scale*‖W.symm y‖≤‖y‖ := by
+      exact le_of_sq_le_sq power (norm_nonneg y)
+    change ‖W.symm y‖≤scale⁻¹*‖y‖
     rw [←div_eq_inv_mul]
-    exact (le_div_iff₀ hλ).mpr (by simpa only [mul_comm] using lin)
+    exact (le_div_iff₀ hscale).mpr (by simpa only [mul_comm] using lin)
   have upper : ‖W.toContinuousLinearMap‖≤fore := by
     apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
     intro y
@@ -470,11 +478,12 @@ theorem native_compact_coframe_prices (Ω K : Set Z) (inK : K⊆Ω) (ck : IsComp
     have im : (primaryHessian (H p) y y).im ≤ ‖primaryHessian (H p) y y‖ :=
       (le_abs_self _).trans (Complex.abs_im_le_norm _)
     have power : ‖W y‖^2≤(fore*‖y‖)^2 := by
+      dsimp only [fore]
       rw [mul_pow,Real.sq_sqrt Tpos.le]
       change ‖W y‖^2=2*((primaryHessian (H p) y y).im/2) at eq
-      nlinarith [mul_le_mul_of_nonneg_right cap (sq_nonneg ‖y‖)]
+      linarith only [eq,im,hn,mul_le_mul_of_nonneg_right cap (sq_nonneg ‖y‖)]
     change ‖W y‖≤fore*‖y‖
-    nlinarith [norm_nonneg (W y),mul_nonneg (Real.sqrt_nonneg T) (norm_nonneg y)]
+    exact le_of_sq_le_sq power (mul_nonneg (Real.sqrt_nonneg T) (norm_nonneg y))
   have ξcap : ‖ξ p‖≤T := by linarith [budget.1,norm_nonneg (primaryHessian (H p))]
   have comp := ((ξ p).opNorm_comp_le W.symm.toContinuousLinearMap).trans
     (mul_le_mul ξcap lower (norm_nonneg _) Tpos.le)
@@ -483,19 +492,20 @@ theorem native_compact_coframe_prices (Ω K : Set Z) (inK : K⊆Ω) (ck : IsComp
 end Spectral
 
 section Metric
-variable {o : X₀} (c : KernelAtlasChart D.row (D.row o).ker o) (inC : c.domain⊆D.domain)
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ (D.row o).ker)
+variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o) (inC : c.domain⊆«D».domain)
+variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 local notation "Col" => I₀ → MvPolynomial I₀ ℂ
 
+include inC in
 /-- Select one common graph and make every numerical purchase on its
 compact center/observer bodies and the original material body. The
 three coordinate costs are generated before a center or width appears
 in a finite wave. Its price retains the two distinct width gains. -/
 theorem exists_uniform_graph_metric_price (α : ℝ) (nz : σ≠0)
-    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (Ω K : Set Z) (ki : K⊆Ω) (ck : IsCompact K)
     (H : Z → Matrix I₀ I₀ ℂ) (ξ : Z → StrongDual ℝ X₀)
     (sh : ∀ i j,ContDiffOn ℝ ∞ (fun p => H p i j) Ω) (sξ : ContinuousOn ξ Ω)
@@ -510,43 +520,43 @@ theorem exists_uniform_graph_metric_price (α : ℝ) (nz : σ≠0)
       ∀ ρ∈Icc (0:ℝ) 1,∀ vs : List Col,
       let W := physicalCoframe (H p) (sym p (ki hp)) (pos p (ki hp))
       let H' := whitenedHessian (H p)
-      let rows := nativeGraphRows D c basis z
-      let T := (physicalStressArrays D.stress G rows (ξ p)).inCoframe W (nativeRoot (H p))
+      let rows := nativeGraphRows «D» c basis z
+      let T := (physicalStressArrays «D».stress G rows (ξ p)).inCoframe W (nativeRoot (H p))
       let Y := primaryNormalized 1 (W z) d (W x)
       (ρ • primaryOffset z d x∈tsupport χ → (∀ τ∈Icc (0:ℝ) 1,z+τ • (x-z)∈K₀) ∧
         vs.length=s+1 ∧ CoefficientsVanish (T.operators 1 H' (W z)) vs ∧
         PrimaryColumnJets J 1 H' Y b vs (A*(1+‖Y‖)^(3*s+1))) →
       ∀ im : Bool,∀ u w : X₀,
       let q := physicalCutChannel χ (H p) (sym p (ki hp)) (pos p (ki hp)) (ξ p) z d ρ vs im
-      ForcingJet J v U {x} (primaryMetricVariation G (reconstructedPosition D.stress σ G q D.frame str) u w)
-        ((fee*‖D.stress.symm (symmetricSquareProduct X₀ u w)‖*((d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1))))*
+      ForcingJet J v U {x} (primaryMetricVariation G (reconstructedPosition «D».stress σ G q «D».frame str) u w)
+        ((fee*‖«D».stress.symm (symmetricSquareProduct X₀ u w)‖*((d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1))))*
           Real.exp (-rate*‖siteOffset d x z‖^2)) := by
   classical
   intro G str
-  obtain ⟨radius,hr,uc,_,joint,expands⟩ := exists_kernelGraph_transfer_window D c basis inC
+  obtain ⟨radius,hr,uc,_,joint,expands⟩ := exists_kernelGraph_transfer_window «D» c basis inC
   let U := ball o radius
-  have uD : U⊆D.domain := uc.trans inC
+  have uD : U⊆«D».domain := uc.trans inC
   obtain ⟨cf,cm,V,hV,back,fore,g,hg,material⟩ := native_compact_coframe_prices Ω K ki ck H ξ sh sξ sym pos
-  have hG : ContDiffOn ℝ ∞ G D.domain := fun x hx => (phys.regular x hx).contDiffWithinAt
-  have localPhys : PhysicalShapeRowSource σ α G D.frame str U :=
+  have hG : ContDiffOn ℝ ∞ G «D».domain := fun x hx => (phys.regular x hx).contDiffWithinAt
+  have localPhys : PhysicalShapeRowSource σ α G «D».frame str U :=
     ⟨phys.positive,fun x hx => phys.regular x (uD hx),fun x hx => phys.floor x (uD hx)⟩
-  have normal (x : X₀) (hx : x∈U) (v : E k) := D.normal x (uD hx) v
+  have normal (x : X₀) (hx : x∈U) (v : E k) := «D».normal x (uD hx) v
   refine ⟨radius,hr,uc,?_⟩
   intro Z₀ K₀ zi ki₀ cz ck₀ J s L A hA
-  obtain ⟨P,Q,hP,hQ,coordinate⟩ := exists_graph_coordinate_prices D c basis U isOpen_ball uD joint
+  obtain ⟨P,Q,hP,hQ,coordinate⟩ := exists_graph_coordinate_prices «D» c basis U isOpen_ball uD joint
     Z₀ K₀ zi ki₀ cz ck₀ J
-  obtain ⟨C₀,h₀,segment⟩ := exists_native_graph_segment_price D c basis G hG imm Z₀ K₀ cz ck₀
+  obtain ⟨C₀,h₀,segment⟩ := exists_native_graph_segment_price «D» c basis G hG imm Z₀ K₀ cz ck₀
     (zi.trans uc) (ki₀.trans uD) _ cf _ cm J s back
   obtain ⟨C,hC,array⟩ := exists_primary_array_price n J κ
   obtain ⟨c0,hc,B,hB,cut,hcut,tail⟩ := exists_whitened_cut_stress K ck H ξ
     (fun i j => (sh i j).continuousOn.mono ki) (sξ.mono ki) (fun p hp => sym p (ki hp))
-    (fun p hp => pos p (ki hp)) D.stress χ cχ sχ oneχ J L (3*s+1)
-  obtain ⟨fee,hFee,upper⟩ := exists_uniform_cutSiteMetricFee_gaussian J s L D.stress σ g C B c0 cut C₀ P Q A V fore
+    (fun p hp => pos p (ki hp)) «D».stress χ cχ sχ oneχ J L (3*s+1)
+  obtain ⟨fee,hFee,upper⟩ := exists_uniform_cutSiteMetricFee_gaussian J s L «D».stress σ g C B c0 cut C₀ P Q A V fore
     hg hC.le hB.le hc hcut h₀ hP hQ hA hV (Fintype.card κ)
   let rate := min (g/2) c0
   refine ⟨rate,lt_min (half_pos hg) hc,fee,hFee,?_⟩
   intro p hp z hz x hx v d b b1 db fast ρ hρ vs W H' rows T Y paper im u w q
-  let t := D.stress.symm (symmetricSquareProduct X₀ u w)
+  let t := «D».stress.symm (symmetricSquareProduct X₀ u w)
   let f := pulledPrimary (H p) (sym p (ki hp)) (pos p (ki hp)) (ξ p) z d vs
   let θ := observationCut χ z d ρ
   have hd := d.property
@@ -559,12 +569,12 @@ theorem exists_uniform_graph_metric_price (α : ℝ) (nz : σ≠0)
       1 (W z) Y d b b1 (by intro τ hτ; rw [inverse_coframe_ray W z x d τ]; exact ray τ hτ)
     let F₀ := A*(1+‖Y‖)^(3*s+1)
     have hF₀ : 0≤F₀ := by dsimp only [F₀]; positivity
-    have physical := graph_whitened_stress_of_raw D c basis G hG imm U isOpen_ball uD J s C array
+    have physical := graph_whitened_stress_of_raw «D» c basis G hG imm U isOpen_ball uD J s C array
       (H p) (sym p (ki hp)) (pos p (ki hp)) (ξ p) z x (uc (zi hz)) (ki₀ hx) v d b b1 db fast
       (fun τ hτ => ki₀ (ray τ hτ)) vs len C₀ F₀ h₀ hF₀ cancel tested amp
     have v1 := fast.trans (pow_le_one₀ d.property.le (db.trans b1))
     have source (s₀ : S) := coordinate z hz x hx v v1 s₀
-    have coords := graph_uncut_metric_read D c basis U isOpen_ball uD z x (ki₀ hx) J v α nz phys imm
+    have coords := graph_uncut_metric_read «D» c basis U isOpen_ball uD z x (ki₀ hx) J v α nz phys imm
       (expands z (zi hz)) P (fun t => (source t).1) f
       (pulledPrimary_smooth (H p) (sym p (ki hp)) (pos p (ki hp)) (ξ p) z d vs) _ physical u w im
     obtain ⟨cutJet,annular⟩ := tail p hp z x v d b (db.trans b1) db fast ρ hρ vs A hA
@@ -572,27 +582,27 @@ theorem exists_uniform_graph_metric_price (α : ℝ) (nz : σ≠0)
     have restrict {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {f : X₀ → V} {B : ℝ}
         (f0 : ForcingJet J v univ {x} f B) : ForcingJet J v U {x} f B :=
       ⟨f0.smooth.mono (subset_univ _),f0.budget.1.mono (subset_univ _),f0.budget.2⟩
-    let B₀ := physicalMaterialShapeRow D.stress σ G D.frame str
+    let B₀ := physicalMaterialShapeRow «D».stress σ G «D».frame str
     let R := fun y => metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (B₀ y)
     have geom : ForcingJet J v U {x} (fun y => t-R y (B₀ y t)) (‖t‖*Q) := by
       apply ForcingJet.congr isOpen_ball (singleton_subset_iff.mpr (ki₀ hx)) (source t).2
       intro y hy
-      have shape := normalChart_physical_shape D y (uD hy) (phys.regular y (uD hy))
-      change t-R y (B₀ y t)=t-metricRowRightInverse _ (D.row y) (D.row y t)
+      have shape := normalChart_physical_shape «D» y (uD hy) (phys.regular y (uD hy))
+      change t-R y (B₀ y t)=t-metricRowRightInverse _ («D».row y) («D».row y t)
       rw [shape]
-    have cutMetric := cut_primary_metric_jet D.stress σ α nz G D.frame str θ (covectorChannel im f) U isOpen_ball
+    have cutMetric := cut_primary_metric_jet «D».stress σ α nz G «D».frame str θ (covectorChannel im f) U isOpen_ball
       localPhys (fun y hy => imm y (uD hy)) (covectorChannel_smooth im f
         (pulledPrimary_smooth (H p) (sym p (ki hp)) (pos p (ki hp)) (ξ p) z d vs)).contDiffOn
-      (D.frameSmooth.mono uD) contDiffOn_const normal u w x (ki₀ hx) v J _ _ _ _
+      («D».frameSmooth.mono uD) contDiffOn_const normal u w x (ki₀ hx) v J _ _ _ _
       (restrict cutJet) coords (restrict (annular im)) geom
-    have exactFee : ForcingJet J v U {x} (primaryMetricVariation G (reconstructedPosition D.stress σ G q D.frame str) u w)
-        (cutSiteMetricFee J s L (3*s+1) (s+1) D.stress σ W H' ((ξ p).comp W.symm.toContinuousLinearMap)
+    have exactFee : ForcingJet J v U {x} (primaryMetricVariation G (reconstructedPosition «D».stress σ G q «D».frame str) u w)
+        (cutSiteMetricFee J s L (3*s+1) (s+1) «D».stress σ W H' ((ξ p).comp W.symm.toContinuousLinearMap)
           z x v d b ρ C B c0 cut C₀ P Q A im u w (Fintype.card κ)) := by
       simpa only [cutSiteMetricFee,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,len,mul_assoc] using cutMetric
     exact exactFee.increase (upper (H p) (sym p (ki hp)) (pos p (ki hp)) (ξ p) damp symbolPaid forePaid
       z x v d b (db.trans b1) fast ρ hρ im u w)
-  · have raw := inactive_cut_metric_jet D.stress σ α nz G D.frame str U isOpen_ball localPhys
-      (fun y hy => imm y (uD hy)) (D.frameSmooth.mono uD) contDiffOn_const normal χ sχ (H p)
+  · have raw := inactive_cut_metric_jet «D».stress σ α nz G «D».frame str U isOpen_ball localPhys
+      (fun y hy => imm y (uD hy)) («D».frameSmooth.mono uD) contDiffOn_const normal χ sχ (H p)
       (sym p (ki hp)) (pos p (ki hp)) (ξ p) z x (ki₀ hx) v d ρ vs im u w J live
     exact raw.increase (by positivity)
 
@@ -600,21 +610,22 @@ end Metric
 
 section Lattice
 open PhysicalSiteSampling
-variable {o : X₀} (c : KernelAtlasChart D.row (D.row o).ker o) (inC : c.domain⊆D.domain)
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ (D.row o).ker)
+variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o) (inC : c.domain⊆«D».domain)
+variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
 variable {Z Θ V : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [MeasurableSpace Θ]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 local notation "Col" => I₀ → MvPolynomial I₀ ℂ
 local notation "Ix" => Fin n → ℤ
 
+include inC in
 /-- All basis, derivative, coframe, cutoff and spatial-summation prices
 are fixed before selecting the physical lattice and its corrected angular
 nodes. The remaining coefficient equations use the original material
 rows at the transported basis of each actual center. -/
 theorem exists_uniform_graph_lattice_metric (α : ℝ) (nz : σ≠0)
-    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (Ω K : Set Z) (ki : K⊆Ω) (ck : IsCompact K)
     (H : Z → Matrix I₀ I₀ ℂ) (ξ : Z → StrongDual ℝ X₀)
     (sh : ∀ i j,ContDiffOn ℝ ∞ (fun p => H p i j) Ω) (sξ : ContinuousOn ξ Ω)
@@ -634,8 +645,8 @@ theorem exists_uniform_graph_lattice_metric (α : ℝ) (nz : σ≠0)
       (∀ i,R.centerPrice r θ t i≤cap) → ∀ x∈K₀,∀ ρ∈Icc (0:ℝ) 1,∀ vs : Slot sites N → List Col,
       (∀ l,let W := physicalCoframe (H (p l)) (sym _ (ki (hp l))) (pos _ (ki (hp l)))
         let H' := whitenedHessian (H (p l))
-        let rows := materialKernelRows D (z l) (nativeGraphFrame D c basis (z l) (uc (zi (hit l.1.val l.1.property))))
-        let T := (physicalStressArrays D.stress G rows (ξ (p l))).inCoframe W (nativeRoot (H (p l)))
+        let rows := materialKernelRows «D» (z l) (nativeGraphFrame «D» c basis (z l) (uc (zi (hit l.1.val l.1.property))))
+        let T := (physicalStressArrays «D».stress G rows (ξ (p l))).inCoframe W (nativeRoot (H (p l)))
         let Y := primaryNormalized 1 (W (z l)) d (W x)
         ρ • primaryOffset (z l) d x∈tsupport χ → (∀ τ∈Icc (0:ℝ) 1,z l+τ • (x-z l)∈K₀) ∧
           (vs l).length=s+1 ∧ CoefficientsVanish (T.operators 1 H' (W (z l))) (vs l) ∧
@@ -643,26 +654,26 @@ theorem exists_uniform_graph_lattice_metric (α : ℝ) (nz : σ≠0)
       ∀ im : Bool,∀ u w : X₀,
       let q := fun l => physicalCutChannel χ (H (p l)) (sym _ (ki (hp l))) (pos _ (ki (hp l))) (ξ (p l)) (z l) d ρ (vs l) im
       let field := R.field r d θ t (fun i a => q (i,a))
-      let V₀ := reconstructedPosition D.stress σ G field D.frame str
+      let V₀ := reconstructedPosition «D».stress σ G field «D».frame str
       ForcingJet J v U {x} (primaryMetricVariation G V₀ u w)
-        (cap*Real.sqrt N*C*‖D.stress.symm (symmetricSquareProduct X₀ u w)‖*
+        (cap*Real.sqrt N*C*‖«D».stress.symm (symmetricSquareProduct X₀ u w)‖*
           ((d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1)))*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
   classical
   intro G str
-  obtain ⟨radius,hr,uc,prepaid⟩ := exists_uniform_graph_metric_price D c inC basis α nz phys imm
+  obtain ⟨radius,hr,uc,prepaid⟩ := exists_uniform_graph_metric_price «D» c inC basis α nz phys imm
     Ω K ki ck H ξ sh sξ sym pos χ cχ sχ oneχ
   let U := ball o radius
-  have uD : U⊆D.domain := uc.trans inC
-  have localPhys : PhysicalShapeRowSource σ α G D.frame str U :=
+  have uD : U⊆«D».domain := uc.trans inC
+  have localPhys : PhysicalShapeRowSource σ α G «D».frame str U :=
     ⟨phys.positive,fun x hx => phys.regular x (uD hx),fun x hx => phys.floor x (uD hx)⟩
-  have normal (x : X₀) (hx : x∈U) (v : E k) := D.normal x (uD hx) v
+  have normal (x : X₀) (hx : x∈U) (v : E k) := «D».normal x (uD hx) v
   refine ⟨radius,hr,uc,?_⟩
   intro Z₀ K₀ zi ai cz ca J s L A hA
   obtain ⟨rate,hRate,E,hE,one⟩ := prepaid Z₀ K₀ zi ai cz ca J s L A hA
   obtain ⟨M₀,hM,mass⟩ := exists_compact_physical_gaussian_mass Z₀ cz rate hRate
   refine ⟨E*M₀,mul_pos hE hM,?_⟩
   intro r d v b rd db b1 fast sites hit N R key z p hp θ t cap hCap cut x hx ρ hρ vs packets im u w q field V₀
-  let tensor := D.stress.symm (symmetricSquareProduct X₀ u w)
+  let tensor := «D».stress.symm (symmetricSquareProduct X₀ u w)
   let gain := (d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1))
   have hd := d.property
   have hb := b.property
@@ -672,13 +683,13 @@ theorem exists_uniform_graph_lattice_metric (α : ℝ) (nz : σ≠0)
   let price := fun l : Slot sites N => bound*Real.exp (-rate*‖siteOffset d x (z l)‖^2)
   have sf (l) : ContDiff ℝ ∞ (q l) := physicalCutChannel_smooth χ sχ _ _ _ _ _ d ρ _ im
   have leaf (l : Slot sites N) : ForcingJet J v U {x}
-      (primaryMetricVariation G (reconstructedPosition D.stress σ G (q l) D.frame str) u w) (price l) := by
+      (primaryMetricVariation G (reconstructedPosition «D».stress σ G (q l) «D».frame str) u w) (price l) := by
     have hz := hit l.1.val l.1.property
-    apply one (p l) (hp l) (z l) hz x hx v d b b1 db fast ρ hρ (vs l) _ im u w
-    rw [nativeGraphRows_same D c basis (z l) (uc (zi hz))]
+    refine one (p l) (hp l) (z l) hz x hx v d b b1 db fast ρ hρ (vs l) ?_ im u w
+    rw [nativeGraphRows_same «D» c basis (z l) (uc (zi hz))]
     exact packets l
-  have actual := R.same_patch_metric_jet D.stress σ α nz G D.frame str U isOpen_ball localPhys
-    (fun y hy => imm y (uD hy)) (D.frameSmooth.mono uD) contDiffOn_const normal r d v θ t q
+  have actual := R.same_patch_metric_jet «D».stress σ α nz G «D».frame str U isOpen_ball localPhys
+    (fun y hy => imm y (uD hy)) («D».frameSmooth.mono uD) contDiffOn_const normal r d v θ t q
     (fun l => (sf l).contDiffOn) u w x (ai hx) J (fun _ => U) price leaf
   have sum := R.gaussian_sum_price r d θ t x rate cap bound M₀ hCap
     (mul_nonneg (mul_nonneg hE.le (norm_nonneg _)) hGain) cut (mass r d rd (db.trans b1) x sites hit)
@@ -688,14 +699,15 @@ theorem exists_uniform_graph_lattice_metric (α : ℝ) (nz : σ≠0)
   change cap*Real.sqrt N*(E*‖tensor‖*gain)*M₀*_=cap*Real.sqrt N*(E*M₀)*‖tensor‖*gain*_
   ring
 
+include inC in
 /-- On the half-radius closed ball the whole physical Taylor segment
 stays in the already priced body. Even the ray condition is removed
 from the local solver input. Both the radius and the material prices
 precede the actual finite selected sites. -/
 theorem exists_uniform_ball_lattice_metric (α : ℝ) (nz : σ≠0)
-    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) D.frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
-    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
+    (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X₀ → M)) «D».frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (Ω K : Set Z) (ki : K⊆Ω) (ck : IsCompact K)
     (H : Z → Matrix I₀ I₀ ℂ) (ξ : Z → StrongDual ℝ X₀)
     (sh : ∀ i j,ContDiffOn ℝ ∞ (fun p => H p i j) Ω) (sξ : ContinuousOn ξ Ω)
@@ -716,8 +728,8 @@ theorem exists_uniform_ball_lattice_metric (α : ℝ) (nz : σ≠0)
       (∀ i,R.centerPrice r θ t i≤cap) → ∀ x∈K₀,∀ ρ∈Icc (0:ℝ) 1,∀ vs : Slot sites N → List Col,
       (∀ l,let W := physicalCoframe (H (p l)) (sym _ (ki (hp l))) (pos _ (ki (hp l)))
         let H' := whitenedHessian (H (p l))
-        let rows := materialKernelRows D (z l) (nativeGraphFrame D c basis (z l) (centerWindow (hit l.1.val l.1.property)))
-        let T := (physicalStressArrays D.stress G rows (ξ (p l))).inCoframe W (nativeRoot (H (p l)))
+        let rows := materialKernelRows «D» (z l) (nativeGraphFrame «D» c basis (z l) (centerWindow (hit l.1.val l.1.property)))
+        let T := (physicalStressArrays «D».stress G rows (ξ (p l))).inCoframe W (nativeRoot (H (p l)))
         let Y := primaryNormalized 1 (W (z l)) d (W x)
         ρ • primaryOffset (z l) d x∈tsupport χ →
           (vs l).length=s+1 ∧ CoefficientsVanish (T.operators 1 H' (W (z l))) (vs l) ∧
@@ -725,12 +737,12 @@ theorem exists_uniform_ball_lattice_metric (α : ℝ) (nz : σ≠0)
       ∀ im : Bool,∀ u w : X₀,
       let q := fun l => physicalCutChannel χ (H (p l)) (sym _ (ki (hp l))) (pos _ (ki (hp l))) (ξ (p l)) (z l) d ρ (vs l) im
       let field := R.field r d θ t (fun i a => q (i,a))
-      let V₀ := reconstructedPosition D.stress σ G field D.frame str
+      let V₀ := reconstructedPosition «D».stress σ G field «D».frame str
       ForcingJet J v U {x} (primaryMetricVariation G V₀ u w)
-        (cap*Real.sqrt N*C*‖D.stress.symm (symmetricSquareProduct X₀ u w)‖*
+        (cap*Real.sqrt N*C*‖«D».stress.symm (symmetricSquareProduct X₀ u w)‖*
           ((d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1)))*((d:ℝ)/(r:ℝ))^((n:ℝ)/2)) := by
   intro G str
-  obtain ⟨r₀,hr,uc,body⟩ := exists_uniform_graph_lattice_metric (Θ:=Θ) (V:=V) D c inC basis α nz phys imm Ω K ki ck
+  obtain ⟨r₀,hr,uc,body⟩ := exists_uniform_graph_lattice_metric (Θ:=Θ) (V:=V) «D» c inC basis α nz phys imm Ω K ki ck
     H ξ sh sξ sym pos χ cχ sχ oneχ
   let B := closedBall o (r₀/2)
   have small : B⊆ball o r₀ := closedBall_subset_ball (by linarith)
@@ -741,7 +753,7 @@ theorem exists_uniform_ball_lattice_metric (α : ℝ) (nz : σ≠0)
   obtain ⟨C,hC,all⟩ := body B B small small compact compact J s L A hA
   refine ⟨C,hC,?_⟩
   intro r d v b rd db b1 fast sites hit N R key z p hp θ t cap hc centers x hx ρ hρ vs components im u w
-  apply all r d v b rd db b1 fast sites hit N R key hp θ t cap hc centers x hx ρ hρ vs _ im u w
+  refine all r d v b rd db b1 fast sites hit N R key hp θ t cap hc centers x hx ρ hρ vs ?_ im u w
   intro l W H' rows T Y live
   exact ⟨fun τ hτ => convex.add_smul_sub_mem (hit l.1.val l.1.property) hx hτ,components l live⟩
 
