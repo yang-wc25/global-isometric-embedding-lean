@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeRegularCubicPencil
-import CriticalEmbedding.SignedPencils.P03.FourPointFiberRecovery
+import CriticalEmbedding.Coefficients.NativeCubicPlaneSlices
 import CriticalEmbedding.SignedPencils.P03.SchurPlaneTransversality
 import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
 import CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes
@@ -113,7 +112,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
       (by change 0<value (shift 0); rw [hs0]; exact positive))
   have normnear : ∀ᶠ h : H in 𝓝 0,Surjective ((rankQNormalBlock (op (shift h))).comp P₀) :=
     ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
-      (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
+      ((congrArg (fun x : X => Surjective ((rankQNormalBlock (op x)).comp P₀)) hs0).mpr hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
   have ht : Surjective ((rankQNormalBlock B).comp planeDir) := original_plane_tangent_onto W C «D» pivot u inside normed
     ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
@@ -122,12 +121,14 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
   refine ⟨γ,start,analytic,«near».mono ?_⟩
   rintro t ⟨rank',⟨hG',positive',hP⟩,hD⟩
   have he : op (shift (γ t))=B+planeDir (γ t) := map_add op u ((γ t):X)
-  rw [←he,originalDirectionOperator_ker] at rank'
-  rw [←he] at hD
+  have actualRank : finrank ℝ (rightAt W C (shift (γ t))) = r :=
+    (congrArg (fun L : Submodule ℝ X => finrank ℝ L) (originalDirectionOperator_ker W C (shift (γ t)))).symm.trans
+      ((congrArg (fun L : X →L[ℝ] Y => finrank ℝ L.ker) he).trans rank')
+  have actualNormal := (congrArg (fun L : X →L[ℝ] Y => Surjective ((rankQNormalBlock L).comp planeDir)) he).mpr hD
   have normalized : pivot.read (shift (γ t))=1 := by
     simp only [shift,map_add,normed,show pivot.read (γ t:X)=0 from (γ t).property.2,add_zero]
-  exact ⟨hG',«D».add_mem inside (γ t).property.1,normalized,positive',rank',
-    (original_schur_normal_onto_iff W C square H _).mp hD,(original_schur_normal_onto_iff W C square P _).mp hP⟩
+  exact ⟨hG',«D».add_mem inside (γ t).property.1,normalized,positive',actualRank,
+    (original_schur_normal_onto_iff W C square H _).mp actualNormal,(original_schur_normal_onto_iff W C square P _).mp hP⟩
 
 /-- Once an exact node has been opened, an affine neighborhood inside
 the same plane yields all the nearby points of that nullity. The
@@ -160,11 +161,11 @@ theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank �
       ((isOpen_surjective_angular_normal T).preimage ((originalDirectionOperator W C).continuous.comp hs)))
   have hs0 : shift 0=u := by simp [shift]
   have full := (original_schur_normal_onto_iff W C square H u).mpr onH
-  have zero : (0:H)∈guard := by
-    change 0<value (shift 0) ∧ Surjective ((rankQNormalBlock (op (shift 0))).comp F) ∧
-      Surjective ((rankQNormalBlock (op (shift 0))).comp T)
-    rw [hs0]
-    exact ⟨positive,full,(original_schur_normal_onto_iff W C square P u).mpr onP⟩
+  have zero : (0:H)∈guard :=
+    ⟨(congrArg (fun x : X => 0<value x) hs0).mpr positive,
+      (congrArg (fun x : X => Surjective ((rankQNormalBlock (op x)).comp F)) hs0).mpr full,
+      (congrArg (fun x : X => Surjective ((rankQNormalBlock (op x)).comp T)) hs0).mpr
+        ((original_schur_normal_onto_iff W C square P u).mpr onP)⟩
   have center : finrank ℝ B.ker=r := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,openO,zo,good,start,analytic,bij,inv,_⟩ :=
     exists_exact_corank_sheet_coordinates B (square_operator W C square) center F full guard (openG.mem_nhds zero)
@@ -183,7 +184,10 @@ theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank �
     ext h
     have he : op (shift h)=B+F h := map_add op u (h:X)
     change finrank ℝ (B+F h).ker=r ↔ finrank ℝ (rightAt W C (shift h))=r
-    rw [←he,originalDirectionOperator_ker]
+    have eq : finrank ℝ (rightAt W C (shift h))=finrank ℝ (B+F h).ker :=
+      (congrArg (fun L : Submodule ℝ X => finrank ℝ L) (originalDirectionOperator_ker W C (shift h))).symm.trans
+        (congrArg (fun L : X →L[ℝ] Y => finrank ℝ L.ker) he)
+    exact ⟨fun h => eq.trans h,fun h => eq.symm.trans h⟩
   rw [levels] at bij
   refine ⟨d,by omega,ψ,read,U,O,openU,zu,openO,zo,start,analytic,bij,inv,?_⟩
   intro h hh
@@ -242,7 +246,7 @@ theorem original_plane_signed_projective_sheet (square : finrank ℝ C.ker=finra
       smooth := fun y hy => (analytic y hy.1).contDiffAt.contDiffWithinAt
       read_eq := readback
       normalized := fun y hy => (guard _ (bij.mapsTo hy.1).1).2.1
-      onSheet := fun y hy => ⟨⟨interior_subset hy.2,(guard _ (bij.mapsTo hy.1).1).1⟩,(guard _ (bij.mapsTo hy.1).1).2.1⟩
+      onSheet := fun y hy => ⟨⟨(show y ∈ φ ⁻¹' G from interior_subset hy.2),(guard _ (bij.mapsTo hy.1).1).1⟩,(guard _ (bij.mapsTo hy.1).1).2.1⟩
       signed := fun y hy => (guard _ (bij.mapsTo hy.1).1).2.2.1
       rightDimension := fun y hy => (bij.mapsTo hy.1).2 }
   exact ⟨Q,dim,fun y hy => analytic y hy.1,fun y hy => (guard _ (bij.mapsTo hy.1).1).2.2.2.1,
@@ -253,109 +257,6 @@ end Descent
 #print axioms original_signed_descent_in_plane
 #print axioms original_signed_exact_plane_sheet
 #print axioms original_plane_signed_projective_sheet
-end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-end
-
-noncomputable section
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 100000
-set_option synthInstance.maxSize 4096
-set_option quotPrecheck false
-set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency false
-namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
-open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
-open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
-
-section Slices
-
-universe u
-
-variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-
-def differentiableImageCover (S : Set X) (d : ℕ) : Prop :=
-  ∃ (I : Type u) (_ : Countable I) (m : I → ℕ) (O : ∀ i,Set (RealChartSpace (m i)))
-    (f : ∀ i,RealChartSpace (m i) → X),(∀ i,m i<d) ∧
-    (∀ i,DifferentiableOn ℝ (f i) (O i)) ∧ ∀ x∈S,∃ i,x∈f i '' O i
-
-private theorem cover_from_neighborhoods (T S : Set X) {d : ℕ} (sub : S⊆T)
-    (loc : ∀ x∈T,∃ V : Set X,IsOpen V ∧ x∈V ∧ differentiableImageCover (S∩V) d) :
-    differentiableImageCover S d := by
-  choose V op here cov using fun x : T => loc x.val x.property
-  have all : T⊆⋃ x : T,V x := fun z hz => mem_iUnion.mpr ⟨⟨z,hz⟩,here ⟨z,hz⟩⟩
-  obtain ⟨K,count,covered⟩ := (HereditarilyLindelofSpace.isLindelof T).elim_countable_subcover V op all
-  letI : Countable K := count.to_subtype
-  choose I ci m O f small diff hit using fun j : K => cov j.val
-  letI : ∀ j,Countable (I j) := ci
-  let J := (j : K) × I j
-  refine ⟨J,inferInstance,(fun j => m j.1 j.2),(fun j => O j.1 j.2),(fun j => f j.1 j.2),
-    (fun j => small j.1 j.2),(fun j => diff j.1 j.2),?_⟩
-  intro x hx
-  obtain ⟨j,hj,hv⟩ := mem_iUnion₂.mp (covered (sub hx))
-  obtain ⟨i,hi⟩ := hit ⟨j,hj⟩ x ⟨hx,hv⟩
-  exact ⟨⟨⟨j,hj⟩,i⟩,hi⟩
-variable {E J : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [Fintype J]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
-
-private local instance sliceHeldGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-
-variable (C : W →ₗ[ℝ] E) (P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (r : ℕ)
-
-def regularCubicDirections : Set X :=
-  {x | pivot.read x=1 ∧ finrank ℝ (rightAt W C x)=r ∧ Surjective (intrinsicTerminalSchur W P C x)}
-
-variable (β : J → X) (mask : J → ℝ)
-
-def regularCubicFailures : Set X :=
-  regularCubicDirections W C P pivot r∩{x | allPairsCubicFailure W C x β mask}
-
-/-- Collect the bad directions on all regular ambient patches before
-choosing a thin plane. Local ambient charts cover a neighborhood in
-the exact-rank locus by the inverse property of the actual Schur chart. -/
-theorem ambient_regular_cubic_image_cover (square : finrank ℝ C.ker=finrank ℝ X)
-    {d : ℕ} (dim : d+1+r*r=finrank ℝ X)
-    (localCharts : ∀ (U : Set (RealChartSpace d)) (φ : RealChartSpace d → X),
-      IsOpen U → AnalyticOnNhd ℝ φ U → (∀ y∈U,Injective (fderiv ℝ φ y)) →
-      (∀ y∈U,φ y∈regularCubicDirections W C P pivot r) →
-      ∃ (I : Type u) (_ : Countable I),Nonempty (IntrinsicCubicBadCharts W C β mask φ U I)) :
-    differentiableImageCover (regularCubicFailures W C P pivot r β mask) d := by
-  apply cover_from_neighborhoods (regularCubicDirections W C P pivot r) _ inter_subset_left
-  intro x hx
-  obtain ⟨k,hk,ψ,read,U,O,openU,_,openO,zo,ψ0,an,bij,inv,guard⟩ :=
-    original_regular_normalized_sheet W C square P pivot x hx.1 hx.2.1 hx.2.2
-  have eq : k=d := by omega
-  subst k
-  let H := pivot.read.ker
-  let φ (y : RealChartSpace d) := x+(ψ y:X)
-  have analytic : AnalyticOnNhd ℝ φ U := fun y hy =>
-    analyticAt_const.add ((H.subtypeL.analyticAt _).comp (an y hy))
-  have target (y) (hy : y∈U) : φ y∈regularCubicDirections W C P pivot r := by
-    refine ⟨?_,(bij.mapsTo hy).2,guard _ (bij.mapsTo hy).1⟩
-    change pivot.read (x+(ψ y:X))=1
-    rw [map_add,hx.1,show pivot.read (ψ y:X)=0 from (ψ y).property,add_zero]
-  obtain ⟨I,c,⟨A⟩⟩ := localCharts U φ openU analytic (normalized_sheet_immersion openU H x ψ read an inv) target
-  obtain ⟨π,lft⟩ := H.subtype.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr H.subtype_injective)
-  let off (w : X) := π (w-x)
-  let N := off ⁻¹' O
-  have openN : IsOpen N := openO.preimage (π.toContinuousLinearMap.continuous.comp (continuous_id.sub continuous_const))
-  have inside : x∈N := by change π (x-x)∈O; simpa only [sub_self,map_zero] using zo
-  refine ⟨N,openN,inside,I,c,A.m,A.Z,A.bad,A.dim_lt,A.differentiable,?_⟩
-  intro w hw
-  have normalized := hw.1.1.1
-  have zero : w-x∈H := by change pivot.read (w-x)=0; rw [map_sub,normalized,hx.1,sub_self]
-  let v : H := ⟨w-x,zero⟩
-  have undo : off w=v := DFunLike.congr_fun lft v
-  have inO : v∈O := undo ▸ hw.2
-  have back : x+(v:X)=w := by change x+(w-x)=w; abel
-  have exactRank : finrank ℝ (rightAt W C (x+(v:X)))=r := back.symm ▸ hw.1.1.2.1
-  obtain ⟨y,hy,he⟩ := bij.surjOn ⟨inO,exactRank⟩
-  have hyw : φ y=w := (congrArg (fun h : H => x+(h:X)) he).trans back
-  obtain ⟨i,hi⟩ := A.covers y hy (hyw.symm ▸ hw.1.2)
-  exact ⟨i,hyw ▸ hi⟩
-end Slices
-#print axioms ambient_regular_cubic_image_cover
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -432,8 +333,17 @@ private theorem frameBudget {m d n h : ℕ} (j : Fin k) (small : m<d) (fee : d+k
   rw [←sum]
   omega
 
-private abbrev frameParamSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (m : ℕ) (j : Fin k) :=
-  (RealChartSpace m × FrameDomain k) × ((axisRead j).ker →L[ℝ] V)
+private abbrev FrameParamSpace (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (m : ℕ) (j : Fin k) :=
+  (RealChartSpace m × FrameDomain k) × ((axisRead j).ker →L[ℝ] X)
+
+private def frameHostCoordinates (V : Type*) [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] : RealChartSpace (finrank ℝ V) ≃L[ℝ] V :=
+  (realRowCoordinates V).toContinuousLinearEquiv.symm
+
+private theorem frameHostDifferentiable (V : Type*) [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
+    Differentiable ℝ (frameHostCoordinates V) := (frameHostCoordinates V).differentiable
 
 /-- Almost every original frame admits no immersed h-dimensional
 patch of exceptional nonzero directions in its range. The parameter
@@ -448,23 +358,26 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
   obtain ⟨I,c,m,O,f,small,diff,hit⟩ := cover
   letI : Countable I := c
   let A := I × Fin k
-  let dim (a : A) := finrank ℝ ((frameParamSpace X (m a.1) a.2))
-  let host (a : A) : RealChartSpace (dim a) ≃L[ℝ] (frameParamSpace X (m a.1) a.2) := (Module.finBasis ℝ ((frameParamSpace X (m a.1) a.2))).equivFun.toContinuousLinearEquiv.symm
+  let E (a : A) := FrameParamSpace X (m a.1) a.2
+  let dim (a : A) := finrank ℝ (E a)
+  let host (a : A) := frameHostCoordinates (FrameParamSpace X (m a.1) a.2)
+  have dhost (a : A) : Differentiable ℝ (host a) :=
+    frameHostDifferentiable (FrameParamSpace X (m a.1) a.2)
   let dom (a : A) := {v : RealChartSpace (dim a) | (host a v).1.1∈O a.1 ∧ (host a v).1.2 a.2≠0}
   let param := linearFrameCoordinates (FrameDomain k) X
   let dir (a : A) (v : RealChartSpace (dim a)) := f a.1 (host a v).1.1
   let frame (a : A) (v : RealChartSpace (dim a)) :=
     param.symm (solveFrame a.2 (host a v).1.2 (host a v).2 (dir a v))
   have ddir (a : A) : DifferentiableOn ℝ (dir a) (dom a) :=
-    (diff a.1).comp ((host a).differentiable.fst.fst.differentiableOn) (fun _ hx => hx.1)
+    (diff a.1).comp ((dhost a).fst.fst.differentiableOn) (fun _ hx => hx.1)
   have df (a : A) : DifferentiableOn ℝ (frame a) (dom a) :=
     param.symm.differentiable.comp_differentiableOn (solveFrame_differentiable a.2 _ _ _
-      (host a).differentiable.fst.snd.differentiableOn (host a).differentiable.snd.differentiableOn
+      (dhost a).fst.snd.differentiableOn (dhost a).snd.differentiableOn
       (ddir a) (fun _ hx => hx.2))
   have budget (a : A) : dim a<finrank ℝ (FrameDomain k →L[ℝ] X)+finrank ℝ (RealChartSpace h) := by
     obtain ⟨total,off⟩ := planeFrameDimension (X := X) a.2
     have vdim : dim a=m a.1+k+(k-1)*finrank ℝ X := by
-      dsimp only [dim,frameParamSpace]
+      dsimp only [dim,E,FrameParamSpace]
       rw [Module.finrank_prod,Module.finrank_prod,off]
       simp [RealChartSpace,FrameDomain]
     have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
@@ -482,7 +395,7 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
     exact ne (same.symm.trans (by rw [zero,map_zero]))
   obtain ⟨j,hj⟩ := active
   let a : A := (i,j)
-  let w : (frameParamSpace X (m a.1) a.2) := ((v,b),T.comp (axisRead j).ker.subtypeL)
+  let w : E a := ((v,b),T.comp (axisRead j).ker.subtypeL)
   let data := (host a).symm w
   have hdata : host a data=w := (host a).apply_symm_apply w
   have fits : data∈dom a := by change (host a data).1.1∈O i ∧ (host a data).1.2 j≠0; rw [hdata]; exact ⟨hv,hj⟩
@@ -508,22 +421,23 @@ private local instance frameFormGroup : AddCommGroup W := Module.addCommMonoidTo
 
 variable (C : W →ₗ[ℝ] E) (P : Submodule ℝ X) {k d h r : ℕ}
 
-private theorem unrestrictFrameNormal {U Z : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (N : U →L[ℝ] Z) (B : X →L[ℝ] U) (L : Submodule ℝ X)
-    (h : Surjective (N.comp (B.comp L.subtypeL))) : Surjective (N.comp B) := by
-  intro z
-  obtain ⟨v,hv⟩ := h z
-  exact ⟨v.val,hv⟩
-
-private theorem rangeFrameNormal {U Z V : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] (N : U →L[ℝ] Z) (B : X →L[ℝ] U) (T : V →L[ℝ] X)
-    (h : Surjective (N.comp (B.comp T))) : Surjective (N.comp (B.comp T.range.subtypeL)) := by
-  intro z
-  obtain ⟨v,hv⟩ := h z
+private theorem frame_normal_onto {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : X →L[ℝ] (X →L[ℝ] V)) (T : (Fin k → ℝ) →L[ℝ] X)
+    (y : Fin k → ℝ) (S : Submodule ℝ X)
+    (step : Surjective ((rankQNormalBlock (A (T y))).comp A) →
+      Surjective ((rankQNormalBlock (A (T y))).comp (A.comp T)))
+    (onS : Surjective ((rankQNormalBlock (A (T y))).comp (A.comp S.subtypeL))) :
+    Surjective ((rankQNormalBlock (A (T y))).comp (A.comp T.range.subtypeL)) := by
+  have ambient : Surjective ((rankQNormalBlock (A (T y))).comp A) := by
+    intro w
+    obtain ⟨v,hv⟩ := onS w
+    exact ⟨v.val,hv⟩
+  intro w
+  obtain ⟨v,hv⟩ := step ambient w
   exact ⟨⟨T v,⟨v,rfl⟩⟩,hv⟩
 
+set_option maxHeartbeats 700000 in
 private theorem frame_transverse_at_registered (square : finrank ℝ C.ker=finrank ℝ X) :
     ∀ᵐ θ : RealChartSpace (finrank ℝ ((Fin k → ℝ) →L[ℝ] X)),
       let T := linearFrameCoordinates (Fin k → ℝ) X θ
@@ -534,12 +448,9 @@ private theorem frame_transverse_at_registered (square : finrank ℝ C.ker=finra
   intro T x inside hx onto
   obtain ⟨y,rfl⟩ := inside
   have hy : y≠0 := fun h => hx (by rw [h,map_zero])
-  let N := rankQNormalBlock (B (T y))
   have hP := (original_schur_normal_onto_iff W C square P (T y)).mpr onto
-  have ambient := unrestrictFrameNormal N B P hP
-  have hT := trans y hy ambient
   exact (original_schur_normal_onto_iff W C square T.range (T y)).mp
-    (rangeFrameNormal N B T hT)
+    (frame_normal_onto (V := CubicKernelCoordinates (Module.Dual ℝ C.ker)) B T y P (trans y hy) hP)
 
 /-- One full-rank frame parameter pays all nominated projective
 normalizations and also retains the transverse Schur differential

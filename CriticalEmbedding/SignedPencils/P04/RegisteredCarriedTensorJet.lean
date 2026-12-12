@@ -23,11 +23,32 @@ open scoped BigOperators ContDiff Matrix.Norms.Elementwise Classical
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+set_option synthInstance.maxSize 4096
+private local instance tensorLineNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tensorLineSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance heldTensorNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldTensorSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance heldDerivativeNorm {n q : ℕ} :
+    NormedAddCommGroup (Eu n →L[ℝ] HeldShapeTensor n q) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldDerivativeSpace {n q : ℕ} :
+    NormedSpace ℝ (Eu n →L[ℝ] HeldShapeTensor n q) := inferInstance
+
+private local instance (priority := 2500) carriedTensorReaderNorm {n q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (NativeHeldTensorJet n q →L[ℝ] ((A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))) :=
+  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
+    (E := NativeHeldTensorJet n q) (F := (A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))
+
 variable {n m N p q s v : ℕ} {M E H Pulse Reg Res Ord Mode Ax Site Donor Copy S Y : Type*}
   [TopologicalSpace H] [NormedAddCommGroup E] [NormedSpace ℝ E] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [Fintype Reg] [Fintype Donor] [Fintype Copy]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
+set_option maxHeartbeats 1200000 in
+set_option synthInstance.maxHeartbeats 120000 in
 theorem registered_carried_tensor_jet_discrepancy (P : M → Eu N) (foot : Eu n → M) (pulse : Eu n → Pulse)
     (T : TerminalFourierData Reg Res Mode (Eu n) (fun x => normalSpace (I:=I) P (foot x)))
     (four : FourPartData Ord Res Ax Mode Site (Eu n)) (recv : Ax → Fin (m+1)) (pay : Donor → Fin m)
@@ -38,7 +59,9 @@ theorem registered_carried_tensor_jet_discrepancy (P : M → Eu N) (foot : Eu n 
     (f : OldFrame n p q) (y : Eu n) :
     let Ω := referenceNormalSprayGlobalFamily (I:=I) P (Prod.fst : M × Pulse → M) R χ A
     ∀ (hΩ : ∀ raw z i a, Ω raw z i a ∈ normalSpace (I:=I) P z.1) (raw : Res → Eu 4 →L[ℝ] Eu N),
-      let B := fun l x => (Ω raw (foot x,pulse x) l).codRestrict (normalSpace (I:=I) P (foot x)) (hΩ _ _ _)
+      let B := fun (l : Res) (x : Eu n) =>
+        (Ω raw (foot x,pulse x) l).codRestrict (normalSpace (I:=I) P (foot x))
+          (hΩ raw (foot x,pulse x) l)
       let F := registeredFourSlotData T B
       let w := carriedTerminalWindow F four transport recv pay phase strength physical initial
       let Q := fun x => terminalWeakReader (transport x)
