@@ -39,14 +39,14 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-private theorem materialSpanOfFloor {X Y W ι κ : Type*}
+private theorem materialSpanOfFloor {X Y W Idx κ : Type*}
     [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y] [AddCommGroup W] [Module ℝ W]
-    (T : X →ₗ[ℝ] Y) (e : W ≃ₗ[ℝ] T.ker) (labels : ι ≃ κ) (rows : κ → X →ₗ[ℝ] ℝ)
+    (T : X →ₗ[ℝ] Y) (e : W ≃ₗ[ℝ] T.ker) (labels : Idx ≃ κ) (rows : κ → X →ₗ[ℝ] ℝ)
     (energy : X → ℝ) (positive : ∀ x, x ≠ 0 → 0 < energy x)
-    {p : ℕ} (L : Finset ι) (count : p ≤ L.card)
+    {p : ℕ} (L : Finset Idx) (count : p ≤ L.card)
     (floor : ∀ S : Finset κ, S.card = p → ∀ x, T x = 0 → energy x ≤ ∑ j ∈ S, (rows j x)^2) :
     let row := fun i => (rows (labels i)).comp (T.ker.subtype.comp e.toLinearMap)
-    Submodule.span ℝ (row '' (L : Set ι)) = ⊤ := by
+    Submodule.span ℝ (row '' (L : Set Idx)) = ⊤ := by
   intro row
   obtain ⟨S,hSL,hS⟩ := Finset.exists_subset_card_eq count
   let old := S.map labels.toEmbedding
@@ -97,10 +97,10 @@ private theorem primitiveRangeInFrame {X Y W V : Type*}
       rw [original,e.apply_symm_apply]
       exact co.apply_symm_apply t
 
-private theorem measuredSpanOfSquares {W ι κ : Type*}
+private theorem measuredSpanOfSquares {W Idx κ : Type*}
     [AddCommGroup W] [Module ℝ W] [Fintype κ]
-    (mask : ι → ℝ) (rows : ι → κ → ℝ) (p : W →ₗ[ℝ] (κ → ℝ))
-    {native : ι → W →ₗ[ℝ] ℝ} {L : Set ι}
+    (mask : Idx → ℝ) (rows : Idx → κ → ℝ) (p : W →ₗ[ℝ] (κ → ℝ))
+    {native : Idx → W →ₗ[ℝ] ℝ} {L : Set Idx}
     (top : Submodule.span ℝ (native '' L) = ⊤)
     (square : ∀ w i, native i w = mask i * dotProduct (rows i) (p w)) :
     let measured := fun i => mask i • ((∑ j, rows i j •
@@ -117,23 +117,23 @@ private theorem measuredSpanOfSquares {W ι κ : Type*}
   rw [eq]
   exact top
 
-private theorem commonSpanInFrame {X Y F ι κ : Type*} [Fintype ι]
+private theorem commonSpanInFrame {X Y F Idx κ : Type*} [Fintype Idx]
     [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y] [AddCommGroup F] [Module ℝ F]
-    {p : ℕ} (labels : ι ≃ κ) (basic : Fin p → X) (term : κ → X) (beta : ι → Y)
+    {p : ℕ} (labels : Idx ≃ κ) (basic : Fin p → X) (term : κ → X) (beta : Idx → Y)
     (source : X ≃ₗ[ℝ] F) (target : Y ≃ₗ[ℝ] F)
     (same : ∀ i, target (beta i) = source (term (labels i)))
     (native : ∀ S : Finset κ, S.card = p →
       Submodule.span ℝ (term '' (S : Set κ)) = Submodule.span ℝ (range basic))
-    (pos : 0 < p) (total : p ≤ Fintype.card ι) :
+    (pos : 0 < p) (total : p ≤ Fintype.card Idx) :
     ∃ V : Submodule ℝ Y,
       Module.finrank ℝ V = Module.finrank ℝ (Submodule.span ℝ (range basic)) ∧
       Module.finrank ℝ V ≤ p ∧ (∀ i, beta i ∈ V) ∧
-      ∀ L : Finset ι, L.card = p → Submodule.span ℝ (beta '' (L : Set ι)) = V := by
+      ∀ L : Finset Idx, L.card = p → Submodule.span ℝ (beta '' (L : Set Idx)) = V := by
   let coords := source.trans target.symm
   let V := (Submodule.span ℝ (range basic)).map coords.toLinearMap
-  have swapped (i : ι) : coords (term (labels i)) = beta i :=
+  have swapped (i : Idx) : coords (term (labels i)) = beta i :=
     (congrArg target.symm (same i).symm).trans (target.symm_apply_apply _)
-  have span (L : Finset ι) (hL : L.card = p) : Submodule.span ℝ (beta '' (L : Set ι)) = V := by
+  have span (L : Finset Idx) (hL : L.card = p) : Submodule.span ℝ (beta '' (L : Set Idx)) = V := by
     let S := L.map labels.toEmbedding
     have card : S.card = p := (Finset.card_map _).trans hL
     change _ = (Submodule.span ℝ (range basic)).map coords.toLinearMap
@@ -152,10 +152,10 @@ private theorem commonSpanInFrame {X Y F ι κ : Type*} [Fintype ι]
   · rw [dim]
     exact (finrank_range_le_card (R := ℝ) basic).trans_eq (Fintype.card_fin p)
   · intro i
-    have count : ({i} : Finset ι).card ≤ p := by simpa using pos
-    have bound : p ≤ (Finset.univ : Finset ι).card := by simpa using total
+    have count : ({i} : Finset Idx).card ≤ p := by simpa using pos
+    have bound : p ≤ (Finset.univ : Finset Idx).card := by simpa using total
     obtain ⟨L,includes,_,hL⟩ :=
-      Finset.exists_subsuperset_card_eq (Finset.subset_univ ({i} : Finset ι)) count bound
+      Finset.exists_subsuperset_card_eq (Finset.subset_univ ({i} : Finset Idx)) count bound
     rw [← span L hL]
     exact Submodule.subset_span ⟨i,includes (Finset.mem_singleton_self i),rfl⟩
 
@@ -239,8 +239,9 @@ theorem materialCovectorInChart_pullback (c : M) (x : M) (hx : x∈(extChartAt I
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (i : Label) :
     (materialCovectorInChart «D» raw z c i x).comp (chart_tangent_equiv hx).choose.toContinuousLinearMap =
       terminalCovector (I := IM) «D» raw z x (ℓ i) := by
-  rw [terminalCovector,mvfderiv_eq_chart_first hx
-    ((installedOptionalScalar_smooth «D» raw z hf (ℓ i)).mdifferentiableAt (by simp)),←(chart_tangent_equiv hx).choose_spec] <;> rfl
+  rw [(chart_tangent_equiv hx).choose_spec]
+  exact (mvfderiv_eq_chart_first hx
+    ((installedOptionalScalar_smooth «D» raw z hf (ℓ i)).mdifferentiableAt (by simp))).symm
 
 def modelMaterialMask (μ : ChartSpace → UnitMark) (i : Label) (y : ChartSpace) : ℝ :=
   installedOptionalMask «D» sf ds (ℓ i) (μ y).1.1
