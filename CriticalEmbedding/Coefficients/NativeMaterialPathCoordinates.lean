@@ -12,6 +12,11 @@ coordinates preserves every Fourier equation and every individual
 radius, including the distinguished zero-polynomial subspace. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -27,6 +32,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -82,7 +89,14 @@ theorem normal_columns_read_back (N : Submodule ℝ V) (a : EnergyColumnSpace N)
   apply PiLp.ext
   intro i
   rw [changeColumns_entry,changeColumns_entry]
-  exact Submodule.orthogonalProjectionOnto_mem_subspace_eq_self _ _
+  exact Submodule.orthogonalProjectionOnto_mem_subspace_eq_self (K := N) (a i)
+
+private theorem projected_lift_operator (N : Submodule ℝ V) (a : EnergyColumnSpace N) :
+    (N.orthogonalProjectionOnto.comp (energyColumnOperator (changeColumns N.subtypeL a))).toLinearMap =
+      (energyColumnEquiv (V := N)).symm a :=
+  (congrArg ContinuousLinearMap.toLinearMap
+    (changeColumns_operator N.orthogonalProjectionOnto (changeColumns N.subtypeL a)).symm).trans
+    (congrArg (energyColumnEquiv (V := N)).symm (normal_columns_read_back N a))
 
 theorem ambient_columns_read_back (N : Submodule ℝ V) (a : EnergyColumnSpace V) :
     changeColumns N.subtypeL (changeColumns N.orthogonalProjectionOnto a)=projectColumns N.starProjection a := by
@@ -104,6 +118,65 @@ theorem relative_via_coordinates {Y Z : Type*} [TopologicalSpace Y] [Topological
   obtain ⟨H,start,last,boundary⟩ := fill m fee (r.comp f) (fun s => restrict _ (side s))
   exact ⟨l.comp H,fun v => (congrArg l (start v)).trans (fixed _),fun v => recover _ (last v),
     fun t s => recover _ (boundary t s)⟩
+
+-- Transfer one part of an election without expanding its final assertion.
+private theorem passChoice {α : Sort*} {P Q : α → Prop} (h : ∃ a, P a)
+    (step : ∀ a, P a → Q a) : ∃ a, Q a :=
+  h.elim fun a ha => ⟨a, step a ha⟩
+
+private theorem passChoiceWith {α : Sort*} {A P Q : α → Prop} (h : ∃ a, A a ∧ P a)
+    (step : ∀ a, A a → P a → Q a) : ∃ a, A a ∧ Q a :=
+  h.elim fun a ha => ⟨a, ha.1, step a ha.1 ha.2⟩
+
+private theorem passFact {A P Q : Prop} (h : A ∧ P) (step : A → P → Q) : A ∧ Q :=
+  ⟨h.1, step h.1 h.2⟩
+
+private theorem passFacts {A B P Q : Prop} (h : A ∧ B ∧ P) (step : A → B → P → Q) : A ∧ B ∧ Q :=
+  ⟨h.1, h.2.1, step h.1 h.2.1 h.2.2⟩
+
+private theorem relative_homeomorph {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    (e : Y ≃ₜ Z) (S : Set Y) (T : Set Z) (zero : ∀ y, e y ∈ T ↔ y ∈ S)
+    (d : ℕ) (fill : RelativeDiskContractions d T) : RelativeDiskContractions d S := by
+  refine relative_via_coordinates ⟨e,e.continuous⟩ ⟨e.symm,e.symm.continuous⟩
+    e.symm_apply_apply S T (fun y hy => (zero y).mpr hy) ?_ d fill
+  intro z hz
+  apply (zero (e.symm z)).mp
+  rwa [e.apply_symm_apply]
+
+private theorem three_positive_windows {P : ℝ → Prop} {a b c : ℝ}
+    (ha : 0<a) (hb : 0<b) (hc : 0<c)
+    (build : ∀ t : ℝ,t∈Ioc 0 a → t∈Ioc 0 b → t∈Ioc 0 c → |t|≤c → P t) :
+    ∃ η : ℝ,0<η ∧ ∀ t∈Ioc 0 η,P t := by
+  refine ⟨min a (min b c),lt_min ha (lt_min hb hc),?_⟩
+  intro t ht
+  obtain ⟨ta,tbc⟩ := le_min_iff.mp ht.2
+  obtain ⟨tb,tc⟩ := le_min_iff.mp tbc
+  exact build t ⟨ht.1,ta⟩ ⟨ht.1,tb⟩ ⟨ht.1,tc⟩ ((abs_of_pos ht.1).le.trans tc)
+
+private def sectionHomeomorph {A X T : Type*} [TopologicalSpace A]
+    [TopologicalSpace X] [TopologicalSpace T] {S : A → Prop}
+    (U : X → Prop) {V : Subtype U × T → Prop}
+    (read : C(A,X × T)) (lift : C(X × T,A))
+    (left : ∀ p : Subtype S, lift (read p.val)=p.val)
+    (right : ∀ u, read (lift u)=u)
+    (radius : ∀ p : Subtype S,U (read p.val).1)
+    (forward : ∀ p : Subtype S,V (⟨(read p.val).1,radius p⟩,(read p.val).2))
+    (back : ∀ q : Subtype V,S (lift (q.val.1.val,q.val.2))) :
+    Subtype S ≃ₜ Subtype V where
+  toFun p := ⟨(⟨(read p.val).1,radius p⟩,(read p.val).2),forward p⟩
+  invFun q := ⟨lift (q.val.1.val,q.val.2),back q⟩
+  left_inv p := Subtype.ext (left p)
+  right_inv q := by
+    have inv := right (q.val.1.val,q.val.2)
+    exact Subtype.ext (Prod.ext (Subtype.ext (congrArg Prod.fst inv)) (congrArg Prod.snd inv))
+  continuous_toFun := by
+    have cr : Continuous (fun p : Subtype S => read p.val) := read.continuous.comp continuous_subtype_val
+    exact ((cr.fst.subtype_mk _).prodMk cr.snd).subtype_mk _
+  continuous_invFun := by
+    have cf : Continuous (fun q : Subtype V => (q.val.1.val,q.val.2)) :=
+      (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+        (continuous_snd.comp continuous_subtype_val)
+    exact (lift.continuous.comp cf).subtype_mk _
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -164,21 +237,21 @@ local notation "NF" y:max => EnergyColumnSpace (Nrm (Prod.fst (y : Slo)))
 local notation "NP" y:max => (e.samples → Old (Prod.fst (y : Slo)) →L[ℝ] Nrm (Prod.fst y))
 local notation "Intr" y:max => ((OldLine n → NF y) × NP y)
 local notation "Sect" y:max => Endpoint.goodSpace (Ept y) (Good y)
-local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (Prod.fst (y : Slo)) (Prod.snd y)
+local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) (P := NP y) «D» raw z m ρ sf θ d ds δ C ε (Prod.fst (y : Slo)) (Prod.snd y)
   e.fourier (fun i => R i y) (ContinuousLinearMap.id ℝ (NP y))
-local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (Prod.fst (y : Slo)) (Prod.snd y) e.fourier (fun i => R i y)
+local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε (Prod.fst (y : Slo)) (Prod.snd y) e.fourier (fun i => R i y)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g e «λ₀» R hR}
 
 private def liftState (y : Slo) : C(Intr y, Arr × Pol) where
-  toFun p := (fun i => changeColumns (Nrm y.1).subtypeL (p.1 i),fun j => liftPoly «D» y.1 (p.2 j))
+  toFun p := (fun i => changeColumns (Nrm y.1).subtypeL (p.1 i),fun j => liftPoly «D» (f := f) y.1 (p.2 j))
   continuous_toFun := (continuous_pi (fun i => (changeColumns (Nrm y.1).subtypeL).continuous.comp
     ((continuous_apply i).comp continuous_fst))).prodMk (continuous_pi (fun j => by
       change Continuous (fun p : Intr y => (Nrm y.1).subtypeL.comp ((p.2 j).comp (ProbeRetraction.original «D» y.1)))
       exact continuous_const.clm_comp (((continuous_apply j).comp continuous_snd).clm_comp continuous_const)))
 
 private def readState (y : Slo) : C(Arr × Pol, Intr y) where
-  toFun p := (fun i => changeColumns (Nrm y.1).orthogonalProjectionOnto (p.1 i),fun j => compressPoly «D» y.1 (p.2 j))
+  toFun p := (fun i => changeColumns (Nrm y.1).orthogonalProjectionOnto (p.1 i),fun j => compressPoly «D» (f := f) y.1 (p.2 j))
   continuous_toFun := (continuous_pi (fun i => (changeColumns (Nrm y.1).orthogonalProjectionOnto).continuous.comp
     ((continuous_apply i).comp continuous_fst))).prodMk (continuous_pi (fun j => by
       change Continuous (fun p : Arr × Pol => (Nrm y.1).orthogonalProjectionOnto.comp
@@ -193,7 +266,7 @@ private theorem read_lift (y : Slo) (p : Intr y) : readY y (liftY y p)=p := by
   · funext i
     exact normal_columns_read_back (Nrm y.1) (p.1 i)
   · funext j
-    exact compress_liftPoly «D» y.1 (p.2 j)
+    exact compress_liftPoly «D» (f := f) y.1 (p.2 j)
 
 private theorem lift_read (y : Slo) (p : Sect y) : liftY y (readY y p.val)=p.val := by
   apply Prod.ext
@@ -204,19 +277,16 @@ private theorem lift_read (y : Slo) (p : Sect y) : liftY y (readY y p.val)=p.val
 private theorem liftedGood_iff (y : Slo) (p : Intr y) :
     liftY y p ∈ Good y ↔
       (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm y.1)).symm (p.1 i)).range) ∧
-      ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier p.1 p.2 k) := by
+      ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 e.fourier p.1 p.2 k) := by
   have B (i) : ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap =
-      energyColumnEquiv.symm (p.1 i) := by
-    have eq := congrArg (fun a : EnergyColumnSpace (Nrm y.1) => (energyColumnOperator a).toLinearMap)
-      (normal_columns_read_back (Nrm y.1) (p.1 i))
-    rw [changeColumns_operator] at eq
-    exact eq
-  have U : (fun j => compressPoly «D» y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly «D» y.1 (p.2 j)
+      (energyColumnEquiv (V := Nrm y.1)).symm (p.1 i) :=
+    projected_lift_operator (Nrm y.1) (p.1 i)
+  have U : (fun j => compressPoly «D» (f := f) y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly «D» (f := f) y.1 (p.2 j)
   change ((∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Amb)).symm (changeColumns (Nrm y.1).subtypeL (p.1 i))).range) ∧
     ∀ k,Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
       (code := code) «D» raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
       (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap)
-      (fun j => compressPoly «D» y.1 ((liftY y p).2 j)) k)) ↔ _
+      (fun j => compressPoly «D» (f := f) y.1 ((liftY y p).2 j)) k)) ↔ _
   simp_rw [normal_column_rank,B,U]
   rfl
 
@@ -228,29 +298,21 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     have restore := congrArg (fun z : Arr × Pol => z.1 i) (lift_read (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y p)
     exact (normal_column_norm (Nrm y.1) ((r p).1 i)).symm.trans ((congrArg norm restore).trans (p.property.1 i).2)
   let forget (q : IntGood y) : Intr y := (q.val.1.val,q.val.2)
-  refine {toFun := fun p => ⟨(⟨(r p).1,radius p⟩,(r p).2),?_⟩,
-    invFun := fun q => ⟨liftY y (forget q),?_⟩,
-    left_inv := ?_,right_inv := ?_,continuous_toFun := ?_,continuous_invFun := ?_}
-  · exact (liftedGood_iff (e := e) y (r p)).mp ((lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).symm ▸ p.property.2.2)
-  · let u := forget q
+  refine sectionHomeomorph (A := Arr × Pol) (X := OldLine n → NF y) (T := NP y)
+    (V := IntGood y) (fun z : OldLine n → NF y => ∀ i, ‖z i‖=R i y)
+    (readY y) (liftY y) (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y)
+    (read_lift (e := e) y) radius ?_ ?_
+  · intro p
+    exact (liftedGood_iff (e := e) y (r p)).mp ((lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).symm ▸ p.property.2.2)
+  · intro q
+    let u := forget q
     refine ⟨fun i => ⟨?_,(normal_column_norm (Nrm y.1) (u.1 i)).trans (q.val.1.property i)⟩,?_,?_⟩
     · change projectColumns (Nrm y.1).starProjection (changeColumns (Nrm y.1).subtypeL (u.1 i))=_
       rw [←ambient_columns_read_back,normal_columns_read_back]
     · funext j
-      change liftPoly «D» y.1 (compressPoly «D» y.1 (liftPoly «D» y.1 (u.2 j)))=_
+      change liftPoly «D» (f := f) y.1 (compressPoly «D» (f := f) y.1 (liftPoly «D» (f := f) y.1 (u.2 j)))=_
       rw [compress_liftPoly]
     · exact (liftedGood_iff (e := e) y u).mpr q.property
-  · intro p
-    exact Subtype.ext (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p)
-  · intro q
-    have inv := read_lift (e := e) y (forget q)
-    exact Subtype.ext (Prod.ext (Subtype.ext (congrArg Prod.fst inv)) (congrArg Prod.snd inv))
-  · apply Continuous.subtype_mk
-    have cr := (readY y).continuous.comp continuous_subtype_val
-    exact (cr.fst.subtype_mk _).prodMk cr.snd
-  · apply Continuous.subtype_mk
-    exact (liftY y).continuous.comp (((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))).prodMk
-      (continuous_snd.comp continuous_subtype_val))
 
 local notation "Ecoord" y:max => materialGoodCoordinates (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y
 
@@ -261,11 +323,11 @@ theorem materialGoodCoordinates_zero (y : Slo) (p : Sect y) :
   constructor
   · intro small
     have restore := congrArg Prod.snd (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p)
-    change (fun j => liftPoly «D» y.1 ((Ecoord y p).val.2 j))=p.val.2 at restore
+    change (fun j => liftPoly «D» (f := f) y.1 ((Ecoord y p).val.2 j))=p.val.2 at restore
     rw [small] at restore
     exact restore.symm.trans (by funext j; ext v; simp [liftPoly])
   · intro small
-    change (fun j => compressPoly «D» y.1 (p.val.2 j))=0
+    change (fun j => compressPoly «D» (f := f) y.1 (p.val.2 j))=0
     rw [small]
     funext j
     ext v
@@ -276,22 +338,17 @@ coordinates gives the required genuine-path spheres in the material
 coordinates, at the chosen enlarged endpoint in the same fiber. -/
 theorem material_genuine_spheres_of_comparison (y : Slo) (paid : ((Ept y).value,(Ept y).poly)∈Good y)
     (hn : 100≤n) (inj : Injective (mfderiv IM 𝓘(ℝ,Amb) f y.1)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn «D» raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := IM) (code := code) «D» raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ sol)
     (compare : ∀ k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map (Pair y))) :
     SphereNullhomotopies (n+1) (TruePath y) := by
   have rel := (original_good_path_spheres_of_comparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier b
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 e.fourier b
     (fun i => R i y) g hn inj κ frames (fun i => hR i y) hf hsol compare).1
-  let iso := Ecoord y
   apply Endpoint.genuine_spheres_of_relative_disks (Ept y) (Good y) paid
-  exact relative_via_coordinates iso.toContinuousMap iso.symm.toContinuousMap iso.symm_apply_apply
-    ((Ept y).smallSpace (Good y)) {w : IntGood y | w.val.2=0}
-    (fun p hp => (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).mpr hp)
-    (fun w hw => (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y (iso.symm w)).mp (by
-      change (iso (iso.symm w)).val.2=0
-      rw [iso.apply_symm_apply]; exact hw))
-    (n+1) rel
+  exact relative_homeomorph (Ecoord y) ((Ept y).smallSpace (Good y))
+    {w : IntGood y | w.val.2=0}
+    (materialGoodCoordinates_zero (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y) (n+1) rel
 
 /-- Start from the elected exact held window once. The polynomial samples
 are chosen before the independent radii. Original relative comparison
@@ -306,7 +363,7 @@ theorem elect_smooth_from_original_comparison (ord : lo≤hi) (hn : 100≤n)
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr) (L : ℝ),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
@@ -323,12 +380,9 @@ theorem elect_smooth_from_original_comparison (ord : lo≤hi) (hn : 100≤n)
   obtain ⟨b₀,κ,hb,_,frames⟩ := NativeExactHeldWindow.optional_frames «D» raw z sf ds b m ρ θ d g lo hi δ C code
     hn hf hflag hsite hinner win
   obtain ⟨_,_,a₀,_,ha₀,_,_,_,_,_,works,paid⟩ := win
-  refine ⟨min a (min b₀ a₀),lt_min ha (lt_min hb ha₀),?_⟩
-  intro ε' he
-  have ea : ε'∈Ioc 0 a := ⟨he.1,he.2.trans (min_le_left _ _)⟩
-  have eb : ε'∈Ioc 0 b₀ := ⟨he.1,he.2.trans ((min_le_right _ _).trans (min_le_left _ _))⟩
-  have es : ε'∈Ioc 0 a₀ := ⟨he.1,he.2.trans ((min_le_right _ _).trans (min_le_right _ _))⟩
-  have smooth := (works ε' (by rw [abs_of_pos es.1]; exact es.2)).1
+  refine three_positive_windows ha hb ha₀ ?_
+  intro ε' ea eb es epsAbs
+  have smooth := (works ε' epsAbs).1
   have onto (k : Marks) := ((paid ε' es).2.2.2 k).1.1
   obtain ⟨E,threshold⟩ := elect ε' ea
   refine ⟨E,?_⟩
@@ -377,7 +431,7 @@ theorem choose_prescribed_radii_smooth_endpoint_of_original_comparison
               (∀ y : Slo, ((atPoint y).value,(atPoint y).poly) ∈ good y) ∧
               ((∀ (y : Slo) (k : ℕ), 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
                   (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
-                    (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 endpoint.fourier
+                    (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 endpoint.fourier
                     (fun i => radius i (y.1,y.2.val))))) →
               ∃ H : C(Slo,Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
                 (∀ y, (atPoint y).Admissible (good y) (H y)) ∧
@@ -483,7 +537,7 @@ theorem choose_prescribed_radii_smooth_endpoint
   refine ⟨endpointGood,afterComparison ?_⟩
   intro y k low high
   exact Equatorial.original_native_good_pair_isIso (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 endpoint.fourier b
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 endpoint.fourier b
     (fun i => radius i (y.1,y.2.val)) g hn (imm y.1) κ geometry.2.1 (fun i => positive i y)
     hf hs k low high
 
@@ -547,8 +601,7 @@ theorem choose_seed_and_prescribed_radii_smooth_endpoint
 
 section FiberElection
 
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 
 /-- The original terminal fiber with smooth endpoints on its own coupling,
 normal ball and frame window for every positive upper bound. -/
@@ -620,11 +673,43 @@ theorem prescribed_radii_smooth_of_terminal_fiber
     PrescribedRadiiSmoothFiber «D» seed r Nmin f₀ t b g old bank w region lo hi C := by
   unfold PrescribedRadiiSmoothFiber
   intro raw base
-  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,detect,election⟩ := fiber
-  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,detect,?_⟩
-  intro δ hδ J hJ hbase
-  obtain ⟨z,m,hm,cand,paid,terminal,initial,prefixPass⟩ := election δ hδ J hJ hbase
-  refine ⟨z,m,hm,cand,paid,terminal,initial,prefixPass,?_⟩
+  refine passChoiceWith fiber ?_
+  intro ρ _ firstData
+  refine passChoiceWith firstData ?_
+  intro sf _ secondData
+  refine passChoiceWith secondData ?_
+  intro θ _ thirdData
+  refine passChoiceWith thirdData ?_
+  intro sw _ properties
+  refine passFacts properties ?_
+  intro prog _ rowData
+  refine passFact rowData ?_
+  intro _ siteData
+  refine passChoice siteData ?_
+  intro K atK
+  refine passChoice atK ?_
+  intro O atO
+  refine passChoice atO ?_
+  intro d atD
+  refine passChoice atD ?_
+  intro ds atDS
+  refine passChoice atDS ?_
+  intro η atEta
+  refine passFacts atEta ?_
+  intro sites _ codeData
+  refine passChoiceWith codeData ?_
+  intro code _ detection
+  refine passFact detection ?_
+  intro _ election δ hδ J hJ hbase
+  refine passChoice (election δ hδ J hJ hbase) ?_
+  intro z atZ
+  refine passChoice atZ ?_
+  intro m atM
+  refine passFacts atM ?_
+  intro _ _ windows
+  refine passFacts windows ?_
+  intro paid terminal prefixData
+  refine ⟨prefixData.1, prefixData.2, ?_⟩
   obtain ⟨a,κ,ha,hκ,works⟩ := terminal
   refine ⟨κ,hκ,?_⟩
   intro upper hu
@@ -698,9 +783,32 @@ theorem exists_native_prescribed_radii_smooth (hn : nativeBasicRankThreshold≤n
     have h : nativeCoefficientThreshold 35≤n := (le_max_left _ _).trans ((le_max_right _ _).trans hn)
     dsimp only [nativeCoefficientThreshold] at h
     omega
-  obtain ⟨seed,r,hr,hpos,«D»,cover,C,minors,distance,old,ho,bank,hb,lib,w,t,rewritten,basic,regions⟩ :=
-    exists_native_terminal (n := n) (M := M) hn f hf hiF g U hU Nmin lo hi hl
-  refine ⟨seed,r,hr,hpos,«D»,cover,C,minors,distance,old,ho,bank,hb,lib,w,t,rewritten,basic,?_⟩
+  refine passChoice (exists_native_terminal (n := n) (M := M) hn f hf hiF g U hU Nmin lo hi hl) ?_
+  intro seed choices
+  refine passChoiceWith choices ?_
+  intro r _ parameters
+  refine passChoice parameters ?_
+  intro hpos inventories
+  refine passChoice inventories ?_
+  intro «D» bounded
+  refine passFact bounded ?_
+  intro _ codeChoices
+  refine passChoice codeChoices ?_
+  intro C codeFacts
+  refine passFacts codeFacts ?_
+  intro _ _ oldChoices
+  refine passChoiceWith oldChoices ?_
+  intro old _ bankChoices
+  refine passChoice bankChoices ?_
+  intro bank bankFacts
+  refine passFacts bankFacts ?_
+  intro _ _ characters
+  refine passChoice characters ?_
+  intro w jetChoices
+  refine passChoice jetChoices ?_
+  intro t data
+  refine passFacts data ?_
+  intro _ _ regions
   intro region hreg
   exact prescribed_radii_smooth_of_terminal_fiber («D» := «D») (f := f) (seed := seed) (r := r)
     (f₀ := fun _ _ => 0) h100 ord (fun _ => contMDiff_const) hf hiF (regions region hreg)
@@ -740,6 +848,17 @@ theorem exists_native_prescribed_radii_smooth_of_compact_manifold
 
 end FiberElection
 
+#print axioms changeColumns
+#print axioms changeColumns_operator
+#print axioms changeColumns_linear
+#print axioms changeColumns_entry
+#print axioms normal_column_norm
+#print axioms normal_column_rank
+#print axioms normal_columns_read_back
+#print axioms ambient_columns_read_back
+#print axioms relative_via_coordinates
+#print axioms PrescribedRadiiSmoothAt
+#print axioms PrescribedRadiiSmoothFiber
 #print axioms materialGoodCoordinates
 #print axioms materialGoodCoordinates_zero
 #print axioms material_genuine_spheres_of_comparison
