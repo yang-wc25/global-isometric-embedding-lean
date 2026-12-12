@@ -826,11 +826,11 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 
 section BasisTransfer
 
-variable {A B ι : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+variable {A B «ι» : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
 
 theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R : Submodule ℝ B)
-    (b : Basis ι ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
-    ∃ c : Basis ι ℝ R,∀ i,(c i:B)=e (b i:A) := by
+    (b : Basis «ι» ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
+    ∃ c : Basis «ι» ℝ R,∀ i,(c i:B)=e (b i:A) := by
   have hit : L.map e.toLinearMap=R := by
     ext z
     obtain ⟨x,rfl⟩ := e.surjective z
