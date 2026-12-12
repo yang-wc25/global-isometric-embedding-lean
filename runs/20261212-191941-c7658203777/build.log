@@ -1,0 +1,581 @@
+$ lake build CriticalEmbedding.NewBatch04.PostContinuousParityAxioms
+[exit=0 duration=380.01s]
+✔ [2512/2517] Built CriticalEmbedding.NewBatch04.WeightBounds (6.1s)
+✔ [2514/2525] Built CriticalEmbedding.NewBatch04.L2Operators (7.2s)
+✔ [2515/2525] Built CriticalEmbedding.NewBatch04.MatrixBlocks (5.3s)
+✔ [2516/2530] Built CriticalEmbedding.NewBatch04.CompactDiagonal (10s)
+⚠ [2517/2530] Replayed CriticalEmbedding.SignedPencils.P02.CompactCommutators
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:110:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:111:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:112:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:113:0: 'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2518/2530] Built CriticalEmbedding.NewBatch04.HardyModel (12s)
+⚠ [2519/2530] Built CriticalEmbedding.NewBatch04.CompactCongruence (8.8s)
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2520/2530] Built CriticalEmbedding.NewBatch04.CompactDegree (5.9s)
+✔ [2521/2530] Built CriticalEmbedding.NewBatch04.HardyWords (8.1s)
+✔ [2522/2551] Built CriticalEmbedding.NewBatch04.SphereRelation (6.6s)
+✔ [2548/2570] Built CriticalEmbedding.NewBatch04.ExteriorNumber (10s)
+✔ [2555/2572] Built CriticalEmbedding.NewBatch04.Commutator (14s)
+✔ [2558/2572] Built CriticalEmbedding.NewBatch04.DegreeProjections (13s)
+✔ [2559/2572] Built CriticalEmbedding.NewBatch04.MonomialToeplitz (13s)
+✔ [2561/2572] Built CriticalEmbedding.NewBatch04.HardyNormalization (4.5s)
+ℹ [2562/2572] Built CriticalEmbedding.NewBatch04.Checks (6.1s)
+info: CriticalEmbedding/NewBatch04/Checks.lean:72:0: @hardyCommutator_factorization : ∀ {m : ℕ} (j l : Fin m) (hm : 0 < m),
+  hardyCommutator j l = hardyCommutatorFactor j l ∘SL degreeReciprocal m hm
+info: CriticalEmbedding/NewBatch04/Checks.lean:73:0: @isCompactOperator_hardyCommutator : ∀ {m : ℕ} (j l : Fin m), IsCompactOperator ⇑(hardyCommutator j l)
+info: CriticalEmbedding/NewBatch04/Checks.lean:74:0: @hardyCommutator_constant : ∀ {m : ℕ} (j l : Fin m) (z : ℂ),
+  (hardyCommutator j l) (lp.single 2 0 z) = if j = l then lp.single 2 0 ((↑m)⁻¹ * z) else 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:75:0: CriticalEmbedding.NewBatch04.hardyCommutator_fin_one :
+  hardyCommutator 0 0 = lp.singleContinuousLinearMap ℂ (fun x => ℂ) 2 0 ∘SL lp.evalCLM ℂ (fun x => ℂ) 2 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:77:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_scaled_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:78:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:79:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hardyCommutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:80:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:81:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_fin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2564/2572] Built CriticalEmbedding.NewBatch04.H5Audit (8.7s)
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:92:0: 'CriticalEmbedding.NewBatch04.matrixSymbolValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:93:0: 'CriticalEmbedding.NewBatch04.normalMonomial_sphere_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:94:0: 'CriticalEmbedding.NewBatch04.disk_hol_anti_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:95:0: 'CriticalEmbedding.NewBatch04.disk_anti_hol_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2566/2572] Built CriticalEmbedding.NewBatch04.MatrixPolynomial (11s)
+✔ [2567/2576] Built CriticalEmbedding.NewBatch04.All (3.2s)
+✔ [2568/2579] Built CriticalEmbedding.NewBatch04.PolynomialKoszul (6.7s)
+✔ [2570/2579] Built CriticalEmbedding.NewBatch04.H5All (5.9s)
+✔ [2573/2581] Built CriticalEmbedding.NewBatch04.ContinuationAll (5.2s)
+✔ [2585/2591] Built CriticalEmbedding.NewBatch04.PolynomialHardy (6.6s)
+✔ [2588/2591] Built CriticalEmbedding.NewBatch04.HomogeneousKoszul (5.2s)
+✔ [2589/2619] Built CriticalEmbedding.NewBatch04.DegreeCompletion (4.9s)
+✔ [2949/2957] Built CriticalEmbedding.NewBatch04.PolynomialHardyTensor (6.8s)
+✔ [2953/2958] Built CriticalEmbedding.NewBatch04.SphereGaussianMoments (5.9s)
+✔ [2954/2958] Built CriticalEmbedding.NewBatch04.RadialGaussianMoments (4.0s)
+✔ [2955/2973] Built CriticalEmbedding.NewBatch04.BridgeAll (3.6s)
+✔ [2970/2977] Built CriticalEmbedding.NewBatch04.ComplexAmbientHaar (5.1s)
+✔ [2972/2981] Built CriticalEmbedding.NewBatch04.NormalizedKoszulAlgebra (6.0s)
+✔ [2988/2999] Built CriticalEmbedding.CompactParametrix.ExteriorHilbert (5.1s)
+✔ [2989/3001] Built CriticalEmbedding.NewBatch04.SphereMonomialMoments (8.1s)
+✔ [2991/3001] Built CriticalEmbedding.NewBatch04.M2All (3.0s)
+✔ [2992/3002] Built CriticalEmbedding.NewBatch04.SphereRotations (7.5s)
+✔ [2995/3006] Built CriticalEmbedding.CompactParametrix.ExteriorMatrix (12s)
+✔ [2999/3014] Built CriticalEmbedding.NewBatch04.SphereMonomialOrthogonality (5.7s)
+✔ [3035/3064] Built CriticalEmbedding.CompactParametrix.ExteriorAdjoint (5.6s)
+✔ [3195/3211] Built CriticalEmbedding.NewBatch04.PolynomialSphereEvaluation (6.6s)
+✔ [3196/3211] Built CriticalEmbedding.CompactParametrix.TensorEuclidean (9.3s)
+✔ [3197/3212] Built CriticalEmbedding.NewBatch04.SphereMultipliers (7.2s)
+✔ [3198/3212] Built CriticalEmbedding.NewBatch04.PolynomialSphereGram (8.4s)
+✔ [3199/3212] Built CriticalEmbedding.NewBatch04.HomotopyWeights (6.9s)
+✔ [3200/3213] Built CriticalEmbedding.CompactParametrix.TensorCompact (10s)
+✔ [3201/3214] Built CriticalEmbedding.NewBatch04.HardyDerivative (10s)
+✔ [3202/3215] Built CriticalEmbedding.NewBatch04.HilbertKoszul (23s)
+✔ [3203/3215] Built CriticalEmbedding.NewBatch04.SphereHardyUnitary (9.6s)
+✔ [3204/3215] Built CriticalEmbedding.NewBatch04.HilbertVacuum (7.8s)
+✔ [3205/3217] Built CriticalEmbedding.NewBatch04.SphereKoszulAll (6.4s)
+✔ [3206/3217] Built CriticalEmbedding.NewBatch04.SphereToeplitz (18s)
+✔ [3207/3217] Built CriticalEmbedding.NewBatch04.KoszulSquare (31s)
+✔ [3208/3219] Built CriticalEmbedding.NewBatch04.PolynomialSphereAll (3.5s)
+✔ [3209/3219] Built CriticalEmbedding.NewBatch04.KernelCoordinates (9.0s)
+✔ [3210/3219] Built CriticalEmbedding.CompactParametrix.SquareZeroHilbert (10s)
+✔ [3211/3219] Built CriticalEmbedding.NewBatch04.SphereCoordinateShift (8.9s)
+✔ [3212/3219] Built CriticalEmbedding.NewBatch04.KoszulEnergy (19s)
+✔ [3213/3220] Built CriticalEmbedding.NewBatch04.KoszulCompact (11s)
+✔ [3214/3220] Built CriticalEmbedding.NewBatch04.SphereToeplitzAll (4.2s)
+✔ [3215/3220] Built CriticalEmbedding.NewBatch04.SphereCoordinateDensity (4.7s)
+✔ [3216/3220] Built CriticalEmbedding.NewBatch04.SphereCoordinateWords (10s)
+✔ [3217/3223] Built CriticalEmbedding.NewBatch04.HilbertHarmonicKernel (14s)
+✔ [3218/3223] Built CriticalEmbedding.NewBatch04.ToeplitzKoszulAll (4.0s)
+✔ [3219/3223] Built CriticalEmbedding.NewBatch04.HarmonicDensityAll (4.3s)
+✔ [3220/3226] Built CriticalEmbedding.CompactParametrix.LpMultiplierAdjoint (5.2s)
+✔ [3221/3226] Built CriticalEmbedding.NewBatch04.SphereNormalSymbolSpan (5.6s)
+✔ [3222/3227] Built CriticalEmbedding.CompactParametrix.ExteriorScalar (7.0s)
+✔ [3223/3228] Built CriticalEmbedding.NewBatch04.HardyDegreeInvolution (6.7s)
+✔ [3225/3231] Built CriticalEmbedding.NewBatch04.SphereNormalSymbols (17s)
+✔ [3226/3231] Built CriticalEmbedding.NewBatch04.HilbertKoszulParity (29s)
+✔ [3227/3231] Built CriticalEmbedding.NewBatch04.SphereNormalSymbolCompact (57s)
+⚠ [3228/3231] Built CriticalEmbedding.NewBatch04.SphereContinuousSymbolCompact (14s)
+warning: CriticalEmbedding/NewBatch04/SphereContinuousSymbolCompact.lean: imports `Mathlib.Topology.Sequences` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3229/3231] Built CriticalEmbedding.NewBatch04.HilbertKoszulJointInvolution (48s)
+✔ [3230/3231] Built CriticalEmbedding.NewBatch04.ContinuousParityAll (3.1s)
+ℹ [3231/3231] Built CriticalEmbedding.NewBatch04.PostContinuousParityAxioms (3.6s)
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:9:0: 'CriticalEmbedding.NewBatch04.L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:10:0: 'CriticalEmbedding.NewBatch04.scalar_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:11:0: 'CriticalEmbedding.NewBatch04.weightedDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:12:0: 'CriticalEmbedding.NewBatch04.weightedDiagonal_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:13:0: 'CriticalEmbedding.NewBatch04.weightedDiagonal_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:14:0: 'CriticalEmbedding.NewBatch04.weightedDiagonal_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:15:0: 'CriticalEmbedding.NewBatch04.coordinateLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:16:0: 'CriticalEmbedding.NewBatch04.coordinateLines_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:17:0: 'CriticalEmbedding.NewBatch04.coordinateEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:18:0: 'CriticalEmbedding.NewBatch04.coordinateEmbedding_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:19:0: 'CriticalEmbedding.NewBatch04.HardyIndex' does not depend on any axioms
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:20:0: 'CriticalEmbedding.NewBatch04.HardySpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:21:0: 'CriticalEmbedding.NewBatch04.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:22:0: 'CriticalEmbedding.NewBatch04.raise' depends on axioms: [propext]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:23:0: 'CriticalEmbedding.NewBatch04.coord_le_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:24:0: 'CriticalEmbedding.NewBatch04.finite_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:25:0: 'CriticalEmbedding.NewBatch04.raise_same' depends on axioms: [propext]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:26:0: 'CriticalEmbedding.NewBatch04.raise_other' depends on axioms: [propext]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:27:0: 'CriticalEmbedding.NewBatch04.degree_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:28:0: 'CriticalEmbedding.NewBatch04.raise_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:29:0: 'CriticalEmbedding.NewBatch04.raise_comm' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:30:0: 'CriticalEmbedding.NewBatch04.exists_raise_eq' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:31:0: 'CriticalEmbedding.NewBatch04.shiftWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:32:0: 'CriticalEmbedding.NewBatch04.shiftWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:33:0: 'CriticalEmbedding.NewBatch04.shiftWeight_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:34:0: 'CriticalEmbedding.NewBatch04.norm_shiftWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:35:0: 'CriticalEmbedding.NewBatch04.hardyShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:36:0: 'CriticalEmbedding.NewBatch04.hardyShift_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:37:0: 'CriticalEmbedding.NewBatch04.hardyShift_adjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:38:0: 'CriticalEmbedding.NewBatch04.hardyShift_adjoint_single_raise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:39:0: 'CriticalEmbedding.NewBatch04.hardyShift_adjoint_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:40:0: 'CriticalEmbedding.NewBatch04.hardyShift_comp_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:41:0: 'CriticalEmbedding.NewBatch04.hardyShift_adjoint_comp_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:42:0: 'CriticalEmbedding.NewBatch04.sqrt_div_mul_sqrt_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:43:0: 'CriticalEmbedding.NewBatch04.offDiagonal_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:44:0: 'CriticalEmbedding.NewBatch04.diagonal_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:45:0: 'CriticalEmbedding.NewBatch04.boundary_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:46:0: 'CriticalEmbedding.NewBatch04.diagonal_coefficient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:47:0: 'CriticalEmbedding.NewBatch04.diagonal_coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:48:0: 'CriticalEmbedding.NewBatch04.reciprocal_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:49:0: 'CriticalEmbedding.NewBatch04.offDiagonal_coefficient_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:50:0: 'CriticalEmbedding.NewBatch04.finiteDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:51:0: 'CriticalEmbedding.NewBatch04.finiteDiagonal_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:52:0: 'CriticalEmbedding.NewBatch04.finiteDimensional_range_finiteDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:53:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_finiteDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:54:0: 'CriticalEmbedding.NewBatch04.diagonal_tail_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:55:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:56:0: 'CriticalEmbedding.NewBatch04.degreeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:57:0: 'CriticalEmbedding.NewBatch04.degreeWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:58:0: 'CriticalEmbedding.NewBatch04.norm_degreeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:59:0: 'CriticalEmbedding.NewBatch04.norm_degreeWeight_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:60:0: 'CriticalEmbedding.NewBatch04.degreeReciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:61:0: 'CriticalEmbedding.NewBatch04.degreeReciprocal_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:62:0: 'CriticalEmbedding.NewBatch04.degreeReciprocal_tail_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:63:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_degreeReciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:64:0: 'CriticalEmbedding.NewBatch04.hardyCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:65:0: 'CriticalEmbedding.NewBatch04.hardyCommutatorFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:66:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_scaled_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:67:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:68:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hardyCommutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:69:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:70:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_fin_one_raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:71:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_fin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:72:0: 'CriticalEmbedding.NewBatch04.sum_shiftWeight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:73:0: 'CriticalEmbedding.NewBatch04.hardyShift_sum_adjoint_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:74:0: 'CriticalEmbedding.NewBatch04.holomorphicWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:75:0: 'CriticalEmbedding.NewBatch04.holomorphicWord_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:76:0: 'CriticalEmbedding.NewBatch04.holomorphicWord_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:77:0: 'CriticalEmbedding.NewBatch04.holomorphicWord_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:78:0: 'CriticalEmbedding.NewBatch04.holomorphicWord_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:79:0: 'CriticalEmbedding.NewBatch04.holomorphicWord_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:80:0: 'CriticalEmbedding.NewBatch04.normalMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:81:0: 'CriticalEmbedding.NewBatch04.normalMonomial_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:82:0: 'CriticalEmbedding.NewBatch04.adjoint_holomorphicWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:83:0: 'CriticalEmbedding.NewBatch04.blockOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:84:0: 'CriticalEmbedding.NewBatch04.blockOperator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:85:0: 'CriticalEmbedding.NewBatch04.blockOperator_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:86:0: 'CriticalEmbedding.NewBatch04.blockOperator_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:87:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_blockOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:88:0: 'CriticalEmbedding.NewBatch04.blockOperator_comp_sub_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:89:0: 'CriticalEmbedding.NewBatch04.wordValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:90:0: 'CriticalEmbedding.NewBatch04.normalMonomialValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:91:0: 'CriticalEmbedding.NewBatch04.normalMonomialValue_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:92:0: 'CriticalEmbedding.NewBatch04.matrixSymbolValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:93:0: 'CriticalEmbedding.NewBatch04.matrixSymbolValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:94:0: 'CriticalEmbedding.NewBatch04.normalMonomial_sphere_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:95:0: 'CriticalEmbedding.NewBatch04.disk_hol_anti_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:96:0: 'CriticalEmbedding.NewBatch04.disk_anti_hol_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:97:0: 'CriticalEmbedding.NewBatch04.compactCongruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:98:0: 'CriticalEmbedding.NewBatch04.compactCongruent_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:99:0: 'CriticalEmbedding.NewBatch04.compactCongruent_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:100:0: 'CriticalEmbedding.NewBatch04.compactCongruent_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:101:0: 'CriticalEmbedding.NewBatch04.compactCongruent_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:102:0: 'CriticalEmbedding.NewBatch04.compactCongruent_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:103:0: 'CriticalEmbedding.NewBatch04.compactCongruent_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:104:0: 'CriticalEmbedding.NewBatch04.compactCongruent_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:105:0: 'CriticalEmbedding.NewBatch04.compactCongruent_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:106:0: 'CriticalEmbedding.NewBatch04.compactCongruent_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:107:0: 'CriticalEmbedding.NewBatch04.compactCongruent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:108:0: 'CriticalEmbedding.NewBatch04.compactCommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:109:0: 'CriticalEmbedding.NewBatch04.compactCommute_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:110:0: 'CriticalEmbedding.NewBatch04.compactCommute_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:111:0: 'CriticalEmbedding.NewBatch04.compactCommute_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:112:0: 'CriticalEmbedding.NewBatch04.compactCommute_list_prod_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:113:0: 'CriticalEmbedding.NewBatch04.compactCommute_list_prod_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:114:0: 'CriticalEmbedding.NewBatch04.compactCommute_list_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:115:0: 'CriticalEmbedding.NewBatch04.compactCongruent_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:116:0: 'CriticalEmbedding.NewBatch04.compactCongruent_mul_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:117:0: 'CriticalEmbedding.NewBatch04.holomorphicWord_compactCommute_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:118:0: 'CriticalEmbedding.NewBatch04.normalMonomial_mul_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:119:0: 'CriticalEmbedding.NewBatch04.finiteNormalPolynomial_mul_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:120:0: 'CriticalEmbedding.NewBatch04.normalPolynomialMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:121:0: 'CriticalEmbedding.NewBatch04.matrixNormalPolynomial_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:122:0: 'CriticalEmbedding.NewBatch04.ExteriorFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:123:0: 'CriticalEmbedding.NewBatch04.exteriorCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:124:0: 'CriticalEmbedding.NewBatch04.exteriorCreate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:125:0: 'CriticalEmbedding.NewBatch04.exteriorContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:126:0: 'CriticalEmbedding.NewBatch04.exteriorContract_anticommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:127:0: 'CriticalEmbedding.NewBatch04.exteriorContract_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:128:0: 'CriticalEmbedding.NewBatch04.exteriorContract_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:129:0: 'CriticalEmbedding.NewBatch04.exteriorNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:130:0: 'CriticalEmbedding.NewBatch04.exteriorNumber_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:131:0: 'CriticalEmbedding.NewBatch04.exteriorNumber_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:132:0: 'CriticalEmbedding.NewBatch04.exteriorNumber_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:133:0: 'CriticalEmbedding.NewBatch04.exteriorNumber_blade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:134:0: 'CriticalEmbedding.NewBatch04.exteriorNumber_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:135:0: 'CriticalEmbedding.NewBatch04.coordinateBlade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:136:0: 'CriticalEmbedding.NewBatch04.exteriorNumber_coordinateBlade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:137:0: 'CriticalEmbedding.NewBatch04.KoszulPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:138:0: 'CriticalEmbedding.NewBatch04.PolynomialKoszulSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:139:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:140:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:141:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:142:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:143:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:144:0: 'CriticalEmbedding.NewBatch04.polynomialKoszul_anticommutator_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:145:0: 'CriticalEmbedding.NewBatch04.polynomial_euler_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:146:0: 'CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_coordinateBlade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:147:0: 'CriticalEmbedding.NewBatch04.hardyDegreeIndices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:148:0: 'CriticalEmbedding.NewBatch04.mem_hardyDegreeIndices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:149:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:150:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:151:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:152:0: 'CriticalEmbedding.NewBatch04.finiteDimensional_range_hardyDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:153:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hardyDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:154:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:155:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:156:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:157:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_comp_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:158:0: 'CriticalEmbedding.NewBatch04.forall_hardyDegreeProjection_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:159:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:160:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:161:0: 'CriticalEmbedding.NewBatch04.hardyDegreeProjection_zero_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:162:0: 'CriticalEmbedding.NewBatch04.hardyShift_adjoint_degreeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:163:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:164:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:165:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:166:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:167:0: 'CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:168:0: 'CriticalEmbedding.NewBatch04.hardyExponentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:169:0: 'CriticalEmbedding.NewBatch04.hardyExponentEquiv_add_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:170:0: 'CriticalEmbedding.NewBatch04.degree_hardyExponentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:171:0: 'CriticalEmbedding.NewBatch04.normalizedCoeff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:172:0: 'CriticalEmbedding.NewBatch04.polynomialHardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:173:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:174:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:175:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:176:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:177:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:178:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_denseRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:179:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:180:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:181:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:182:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:183:0: 'CriticalEmbedding.NewBatch04.normalizedKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:184:0: 'CriticalEmbedding.NewBatch04.normalizedKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:185:0: 'CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:186:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:187:0: 'CriticalEmbedding.NewBatch04.monomial_coordinateBlade_mem_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:188:0: 'CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:189:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_mem_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:190:0: 'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_normalizedHomotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:191:0: 'CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:192:0: 'CriticalEmbedding.NewBatch04.hardyDegreeCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:193:0: 'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:194:0: 'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:195:0: 'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:196:0: 'CriticalEmbedding.NewBatch04.tendsto_hardyDegreeCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:197:0: 'CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:198:0: 'CriticalEmbedding.NewBatch04.complexGaussianMonomialMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:199:0: 'CriticalEmbedding.NewBatch04.productGaussianMonomialMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:200:0: 'CriticalEmbedding.NewBatch04.complexAmbientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:201:0: 'CriticalEmbedding.NewBatch04.complexAmbientEquiv_apply_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:202:0: 'CriticalEmbedding.NewBatch04.complexAmbientEquiv_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:203:0: 'CriticalEmbedding.NewBatch04.complexAmbientHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:204:0: 'CriticalEmbedding.NewBatch04.complexAmbientHaar_isAddHaarMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:205:0: 'CriticalEmbedding.NewBatch04.integral_complexAmbientHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:206:0: 'CriticalEmbedding.NewBatch04.complexAmbientGaussianMonomialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:207:0: 'CriticalEmbedding.NewBatch04.radialGaussianMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:208:0: 'CriticalEmbedding.NewBatch04.radialGaussianMoment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:209:0: 'CriticalEmbedding.NewBatch04.radialGaussianMoment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:210:0: 'CriticalEmbedding.NewBatch04.ComplexUnitSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:211:0: 'CriticalEmbedding.NewBatch04.complexSphereProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:212:0: 'CriticalEmbedding.NewBatch04.complexSphereProbability_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:213:0: 'CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:214:0: 'CriticalEmbedding.NewBatch04.complexSpherePolarIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:215:0: 'CriticalEmbedding.NewBatch04.complexMonomialSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:216:0: 'CriticalEmbedding.NewBatch04.complexMonomialSq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:217:0: 'CriticalEmbedding.NewBatch04.sphereGaussianMonomialFactorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:218:0: 'CriticalEmbedding.NewBatch04.sphereSurfaceMonomialMoment_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:219:0: 'CriticalEmbedding.NewBatch04.complexSphereSurfaceMass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:220:0: 'CriticalEmbedding.NewBatch04.sphereProbabilityMonomialMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:221:0: 'CriticalEmbedding.NewBatch04.coordinateRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:222:0: 'CriticalEmbedding.NewBatch04.coordinateRotation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:223:0: 'CriticalEmbedding.NewBatch04.sphereRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:224:0: 'CriticalEmbedding.NewBatch04.sphereRotation_apply_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:225:0: 'CriticalEmbedding.NewBatch04.coordinateRotation_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:226:0: 'CriticalEmbedding.NewBatch04.sphereRotation_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:227:0: 'CriticalEmbedding.NewBatch04.complexMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:228:0: 'CriticalEmbedding.NewBatch04.complexMonomial_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:229:0: 'CriticalEmbedding.NewBatch04.complexMonomial_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:230:0: 'CriticalEmbedding.NewBatch04.sphereMonomial_cross_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:231:0: 'CriticalEmbedding.NewBatch04.sphereMonomial_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:232:0: 'CriticalEmbedding.NewBatch04.sphereMonomial_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:233:0: 'CriticalEmbedding.NewBatch04.normalizedKoszulDelta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:234:0: 'CriticalEmbedding.NewBatch04.HardyKoszulSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:235:0: 'CriticalEmbedding.NewBatch04.hardyKoszulSpace_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:236:0: 'CriticalEmbedding.NewBatch04.hardyKoszulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:237:0: 'CriticalEmbedding.NewBatch04.hardyKoszulEquiv_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:238:0: 'CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:239:0: 'CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:240:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:241:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:242:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:243:0: 'CriticalEmbedding.NewBatch04.polynomialHilbertKoszulMap_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:244:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:245:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:246:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:247:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:248:0: 'CriticalEmbedding.NewBatch04.sphereCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:249:0: 'CriticalEmbedding.NewBatch04.sphereCoordinate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:250:0: 'CriticalEmbedding.NewBatch04.spherePolynomialContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:251:0: 'CriticalEmbedding.NewBatch04.spherePolynomialContinuous_monomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:252:0: 'CriticalEmbedding.NewBatch04.spherePolynomialLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:253:0: 'CriticalEmbedding.NewBatch04.spherePolynomialLp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:254:0: 'CriticalEmbedding.NewBatch04.spherePolynomialLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:255:0: 'CriticalEmbedding.NewBatch04.spherePolynomialLp_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:256:0: 'CriticalEmbedding.NewBatch04.spherePolynomialLp_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:257:0: 'CriticalEmbedding.NewBatch04.spherePolynomialLp_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:258:0: 'CriticalEmbedding.NewBatch04.sphereHardySubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:259:0: 'CriticalEmbedding.NewBatch04.SphereHardySpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:260:0: 'CriticalEmbedding.NewBatch04.sphereHardyPolynomialMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:261:0: 'CriticalEmbedding.NewBatch04.sphereHardyPolynomialMap_denseRange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:262:0: 'CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:263:0: 'CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:264:0: 'CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary_symm_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:265:0: 'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:266:0: 'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:267:0: 'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:268:0: 'CriticalEmbedding.NewBatch04.sphereHardyProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:269:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:270:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:271:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:272:0: 'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_coordinate_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:273:0: 'CriticalEmbedding.NewBatch04.sphereCoordinateMultiplier_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:274:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_coordinate_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:275:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:276:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_sub_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:277:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hilbertKoszulDirac_square_sub_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:278:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:279:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:280:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:281:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:282:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:283:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:284:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:285:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:286:0: 'CriticalEmbedding.NewBatch04.polynomialHardy_pderiv_monomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:287:0: 'CriticalEmbedding.NewBatch04.hardyKoszulVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:288:0: 'CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:289:0: 'CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:290:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:291:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:292:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:293:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_homogeneous_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:294:0: 'CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:295:0: 'CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:296:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_ker_eq_span_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:297:0: 'CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:298:0: 'CriticalEmbedding.NewBatch04.sphereCoordinateWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:299:0: 'CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:300:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:301:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:302:0: 'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:303:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:304:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:305:0: 'CriticalEmbedding.NewBatch04.sphereCoordinates_adjoin_eq_span_normalSymbols' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:306:0: 'CriticalEmbedding.NewBatch04.sphereNormalSymbolSpan_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:307:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:308:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulParity_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:309:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulParity_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:310:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulParity_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:311:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulParity_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:312:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulParity_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:313:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:314:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:315:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:316:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:317:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:318:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:319:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:320:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:321:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:322:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:323:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:324:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:325:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:326:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:327:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_normalWord_defect_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:328:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_adjoin_defect_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/PostContinuousParityAxioms.lean:329:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_continuous_defect_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3231 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=6.24s]
+CriticalEmbedding.NewBatch04.scalar_norm_le : ∀ (z : ℂ), ‖z • ContinuousLinearMap.id ℂ ℂ‖ ≤ ‖z‖
+'CriticalEmbedding.NewBatch04.scalar_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
