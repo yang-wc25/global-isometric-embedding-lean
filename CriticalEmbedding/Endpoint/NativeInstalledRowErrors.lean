@@ -1025,8 +1025,8 @@ private theorem installedRow_core {n d m k : ℕ} {M Reg Ord Res Mode Site : Typ
   let limit : ℝ := invoice.2.2.choose
   have hlimit : 0 < limit := invoice.2.2.choose_spec.1
   have allow := invoice.2.2.choose_spec.2
-  apply Exists.intro limit
-  apply And.intro hlimit
+  refine @Exists.intro ℝ (fun t => 0 < t ∧ installedRowAtLimit (n:=n) data P u b δ hu hb hi
+    door weak hn hw unit e K U T four plan J rp strength fund t) limit ⟨hlimit,?_⟩
   delta installedRowAtLimit
   intro r slope B a C cap hL ha cols F heights μp st ctr bank pre post menu doors before after preReg postReg
     old df gap inventory L physical phase size main charges paid
