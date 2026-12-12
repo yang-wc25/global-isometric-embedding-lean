@@ -23286,6 +23286,184 @@ theorem registered_feedback_from_carriers
       (fun _ => t.uses_source j β basis),last⟩⟩
 
 #print axioms registered_feedback_from_carriers
+
+/-- A discount set before the two physical spectra are chosen. -/
+def radialPairLimit (x y : ℝ × ℝ) : Pos :=
+  let fee := max (max |x.1| |x.2|) (max |y.1| |y.2|)
+  have nn : 0 ≤ fee := (abs_nonneg _).trans ((le_max_left _ _).trans (le_max_left _ _))
+  ⟨fixedSourceThreshold fee (3/160) 1,
+    (fixedSourceThreshold_spec nn (by norm_num : (0:ℝ)<3/160) zero_lt_one).1⟩
+
+private theorem radial_pair_discounts (x y : ℝ × ℝ) {a : ℝ} (hp : 0 < a)
+    (below : a ≤ (radialPairLimit x y:ℝ)) :
+    (x.1*a^(3/160:ℝ) ≤ 1 ∧ x.2*a^(3/160:ℝ) ≤ 1) ∧
+    (y.1*a^(3/160:ℝ) ≤ 1 ∧ y.2*a^(3/160:ℝ) ≤ 1) := by
+  let fee := max (max |x.1| |x.2|) (max |y.1| |y.2|)
+  have nn : 0 ≤ fee := (abs_nonneg _).trans ((le_max_left _ _).trans (le_max_left _ _))
+  have one (v : ℝ) (hv : |v| ≤ fee) : v*a^(3/160:ℝ) ≤ 1 := by
+    have paid := (fixedSourceThreshold_spec nn (by norm_num : (0:ℝ)<3/160) zero_lt_one).2.2
+      a 1 hp below zero_lt_one le_rfl 1 le_rfl |v| (abs_nonneg v) hv
+    rw [one_mul,pow_one,mul_comm] at paid
+    exact (mul_le_mul_of_nonneg_right (le_abs_self v) (Real.rpow_nonneg hp.le _)).trans paid
+  exact ⟨⟨one _ ((le_max_left _ _).trans (le_max_left _ _)),
+    one _ ((le_max_right _ _).trans (le_max_left _ _))⟩,
+    one _ ((le_max_left _ _).trans (le_max_right _ _)),
+    one _ ((le_max_right _ _).trans (le_max_right _ _))⟩
+
+def registeredRadialReturnCap (A : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry A)
+    (r₀ m₀ : ℕ) (raw₀ : Fin 3 → MixedInverseRates) (cost₀ : NativeGridSeedCosts)
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
+    (frame : Module.Basis J ℝ F) : Pos :=
+  let depth := nativeGridFeedbackDepth n r₀
+  let K := cost₀.physicalAtlasPrices A win.window win.closed win.inside r₀ m₀
+  let buffered := fun i : Fin 3 => (raw₀ i).buffered
+  let count := nativeGridCountRate «ι» n
+  let extra := registeredQuadraticVelocity (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    tensor dual frame r₀ m₀ buffered K
+  let nextCost := (cost₀.registeredQuadraticReserve extra.coefficient).physicalAtlasPrices
+    A win.window win.closed win.inside r₀ m₀
+  let parameters := fun T => nativeGridFeedbackParameters (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    tensor dual frame r₀ m₀ buffered T count
+  let table := fun T => prepaidGridRates (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    tensor dual frame r₀ m₀ depth buffered T count (parameters T)
+  let short := { (table K 0) with gap := 2*physicalFeedbackGain r₀ }
+  let early := earlyMixedPrice (κ:=κ) (q:=q) tensor dual frame A win (buffered 0) short
+    (quarticFeedbackBase m₀ depth 0) (depth-520) 2 cost₀.primaryCount.coefficient
+  let later := earlyMixedWeightPrices (κ:=κ) (q:=q) tensor dual frame A win m₀ depth
+    buffered (table nextCost) cost₀.primaryCount.coefficient 1
+  radialPairLimit early later
+
+set_option maxHeartbeats 6500000 in
+include enough in
+/-- Stop the measured construction after the cubic step. Both spectra
+retain their selected labels. The normalized fourth jet uses just the
+three purchased velocities and no fourth-order mean. -/
+theorem registered_radial_pair_from_carriers
+    (calibrated : ∀ i, rawRates i = MaterialGridKernelCosts.rates basis (inverse i))
+    (collar : 2*gridRadius ≤ site.atlas.radius) (size : reserveSize) (physical : receivers)
+    (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = fine) (can : site.amplitude ≤ cap) (canLater : site.amplitude ≤ cap₁)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : ∀ i : Fin 3, read₀ U i 0)
+    (first : MaterialGridMeanData (q:=q) j β basis site phase wave r m rawRates rawCost U U U 0)
+    (zero : U.weight.mean = 0)
+    (move : ∀ i, (rawCost.meanMovement i:ℝ) ≤ 3) (error : ∀ i, (rawCost.meanError i:ℝ) ≤ 3) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let limit := registeredRadialReturnCap (κ:=κ) (q:=q) site.atlas win r m rawRates rawCost j β basis
+    let live := (site.fourthExit r).withMaterialPhases phase wave
+    let w : Pos := ⟨coarseRadius,Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let A₀ := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    let rate := quarticGramSeedRate (order 2) ((more₀).2 0) ((more₀).2 1) ((more₀).2 2) 2
+    ∃ B C : Weight, C.weight.mean = 0 ∧ C.hasLetterOrder 3 ∧
+      (∀ i, ∃ (a : «ι») (p : Finset κ) (O : Set X),
+        B.label i ∈ selectedReturnWordSet p 2 O (live.forcing U U U 0 a)) ∧
+      (∀ i, ∃ (a : «ι») (p : Finset κ) (O : Set X),
+        C.label i ∈ selectedReturnWordSet p 3 O (live.forcing U B U 1 a)) ∧
+      (∀ a z, z ∈ site.obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart a).target ∧
+        ForcingJet (order 2) w O {z}
+          (A₀⁻¹ • chartTensorField (site.chart a) (mixedFourthZeroTensor live U B C).val)
+          ((rate.coefficient:ℝ)*site.amplitude^(coarse/64))) ∧
+      (site.amplitude ≤ (limit:ℝ) →
+        ∃ second : PaidQuarticStage L (grade 0) U U U 0 (4,4),
+        ∃ third : PaidQuarticStage L (grade 1) U second.output U 1 (4,4),
+          second.output = B ∧ third.output = C) := by
+  classical
+  intro win limit live w A₀ rate
+  obtain ⟨supply,laterWords⟩ := registered_words_from_receivers (q:=q) j β basis site phase wave
+    r m rawRates rawCost o b box enough U cover inverse kernel calibrated collar size physical
+  obtain ⟨s,hs,labels₂,_⟩ := exists_registered_quadratic_stage j β basis site phase wave r m rawRates rawCost
+    o b box enough U cover first supply zero small fits width can loss carry (primary 0)
+  let B := s.output j β basis
+  have same : P₁ = P := (registered_quadratic_velocity_purchase (q:=q) j β basis site r m rawRates rawCost).1
+  have width' : site.exponent = fine₁ := by rw [same]; exact width
+  have fits' : ∀ y, y = coarse ∨ y = fine₁ → Real.sqrt (site.amplitude^y) ≤ b := by
+    rw [same]
+    exact fits
+  have loss' : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ₁ := by rw [same]; exact loss
+  have readU (i : Fin 3) : read₁ U i 0 := by
+    intro y band
+    rw [same] at band ⊢
+    exact primary i y band
+  have readB (i : Fin 3) (hi : 0 < i) : read₁ B i 1 := by
+    intro y band
+    rw [same] at band ⊢
+    exact RegisteredQuadraticReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+      s i hs can hi many loss y band
+  have useB : (L).uses B ((L).forcing U U U 0) := s.uses_source j β basis
+  let cubic := actualSecondReturn_cubicMeanData j β basis site phase wave r m rawRates reserve₀
+    (R 0) tariff₀ (grade 0) depth₀ U U cover zero s
+  have words₃ := laterWords B U 1 (by decide) (fun _ => useB) (by simp)
+  let ex := fun c : Cuts ↦ fun l : Row ↦
+    if h : l ∈ activeWords B U 1 c then ((words₃ c ⟨l,h⟩).choose).exponent else 0
+  obtain ⟨t,identity,ht,labels₃⟩ := exists_selected_material_grid_stage_with_exponent
+    j β basis site phase wave r m rawRates reserve₀ o b box enough U cover B U 1 cubic ex
+    (fun c l => ⟨(words₃ c l).choose,(words₃ c l).choose_spec,by simp [ex,l.property]⟩)
+    (fun _ => useB) (by simp) small fits' width' canLater loss' carry (readU 1)
+    (fun _ => readB 1 (by decide)) (by simp)
+  let C := t.output j β basis
+  have empty : (finiteNormalMean Finset.univ cubic.summands).field = 0 := by
+    let means : Fin 0 → QuarticMeanField n M := fun i ↦ Fin.elim0 i
+    change (finiteNormalMean Finset.univ means).field = 0
+    simp [finiteNormalMean]
+  have cubicZero : C.weight.mean = 0 := identity.trans empty
+  have useC : (L).uses C ((L).forcing U B U 1) := t.uses_source j β basis
+  have readC : read₁ C 2 2 :=
+    MaterialGridReturn.observed j β basis site phase wave r m rawRates reserve₀ box U cover
+      (1:Fin 2) 2 t ht width' canLater (by decide) (fun _ => useB) many loss'
+  have jets := registered_fourth_from_windows (q:=q) j β basis site phase wave r m rawRates reserve₀
+    U B C width' (readU 2) (readB 2 (by decide)) readC
+  refine ⟨B,C,cubicZero,?_,?_,?_,jets,?_⟩
+  · intro i
+    obtain ⟨word,_⟩ := Finset.mem_filter.mp (orientIntegerRows_subset _ (labels₃ i).1)
+    exact ⟨palette (t.cut i),word⟩
+  · intro i
+    exact ⟨base (s.cut i),palette (s.cut i),body (s.cut i),labels₂ i⟩
+  · intro i
+    exact ⟨base (t.cut i),palette (t.cut i),body (t.cut i),(labels₃ i).1⟩
+  intro below
+  let prices := earlyMixedWeightPrices (κ:=κ) (q:=q) j β basis site.atlas win m d R rates₁
+    rawCost.primaryCount.coefficient
+  let early := earlyMixedPrice (κ:=κ) (q:=q) j β basis site.atlas win (R 0) tariff₀
+    (grade 0) depth₀ 2 rawCost.primaryCount.coefficient
+  obtain ⟨⟨earlyMove,earlyLast⟩,later⟩ := radial_pair_discounts early (prices 1) site.positive below
+  have original := registered_grid_loss (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m R Q (nativeGridCountRate «ι» n) 0 cover.loss loss
+  have tight (i : Fin 3) := registered_grid_loss (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m R next₀ (nativeGridCountRate «ι» n) i cover.loss loss'
+  have pos : 0 ≤ site.amplitude^(3/160:ℝ) := Real.rpow_nonneg site.positive.le _
+  have short :
+      let amount := mixedChainPrices (q:=q) j β basis L (R 0) tariff₀ (grade 0) depth₀ 2 cover.countRate
+      amount.1*site.amplitude^(3/160:ℝ) ≤ 1 ∧ amount.2*site.amplitude^(3/160:ℝ) ≤ 1 := by
+    intro amount
+    have cmp : amount.1 ≤ early.1 ∧ amount.2 ≤ early.2 := by
+      dsimp only [amount,early]
+      rw [mixedChainPrices_eq_early j β basis site.atlas win L rfl rfl]
+      exact earlyMixedPrice_monotone (κ:=κ) (q:=q) j β basis site.atlas win
+        (R 0) tariff₀ (grade 0) depth₀ 2 many
+    exact ⟨(mul_le_mul_of_nonneg_right cmp.1 pos).trans earlyMove,
+      (mul_le_mul_of_nonneg_right cmp.2 pos).trans earlyLast⟩
+  have discount (i : Fin 3) (hi : i = 1) :
+      let amount := mixedChainPrices (q:=q) j β basis L (R i) (rates₁ i) (grade i) d (i.val+2) cover.countRate
+      amount.1*site.amplitude^(3/160:ℝ) ≤ 1 ∧ amount.2*site.amplitude^(3/160:ℝ) ≤ 1 := by
+    intro amount
+    have cmp : amount.1 ≤ (prices i).1 ∧ amount.2 ≤ (prices i).2 := by
+      dsimp only [amount,prices,earlyMixedWeightPrices]
+      rw [mixedChainPrices_eq_early j β basis site.atlas win L rfl rfl]
+      exact earlyMixedPrice_monotone (κ:=κ) (q:=q) j β basis site.atlas win
+        (R i) (rates₁ i) (grade i) d (i.val+2) many
+    subst i
+    exact ⟨(mul_le_mul_of_nonneg_right cmp.1 pos).trans later.1,
+      (mul_le_mul_of_nonneg_right cmp.2 pos).trans later.2⟩
+  let second := s.registeredPaidStage j β basis original short
+    (s.registered_mean_of_prices j β basis (move 0) (error 0))
+  let third := t.registeredPaidStage j β basis (tight 1) (discount 1 rfl)
+    (t.registered_mean_of_prices j β basis (move 1) (error 1))
+  exact ⟨second,third,rfl,rfl⟩
+
+#print axioms registeredRadialReturnCap
+#print axioms registered_radial_pair_from_carriers
 end CriticalEmbedding.Convergence
 end
 
@@ -23778,6 +23956,93 @@ theorem RegisteredPhysicalQuote.PaidFailure.reject
   exact ⟨paid.materialMean (q:=q) tensor dual basis reply.inverse full site phase wave stage m U V Z⟩
 
 #print axioms RegisteredPhysicalQuote.PaidFailure.reject
+
+set_option maxHeartbeats 6500000 in
+/-- At failure the actual mesh, all discount exponents and the fourth
+coefficient are already fixed. The old and exit sites have identical
+charts and material phases. The tensor therefore has the same physical
+reading even though its next observation width is smaller. -/
+theorem RegisteredPhysicalQuote.PaidFailure.radial_pair
+    (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (P : PhysicalFeedbackParameters n stage) (reply : RegisteredPhysicalQuote)
+    (B K u : ℝ) (chosen : PhysicalTransferBlocks atlas)
+    (centers : L → CriticalEmbedding.E n) (e : Pos) (small : (e:ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    (failed : reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
+      B K u chosen centers e small g Fout smooth μ μpos μone state)
+    (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ)
+    (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (U : Weight) :
+  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+    reply.mass reply.intensity reply.shape reply.frequency
+  let cost := registeredFirstMovement raw
+  let depth := nativeGridFeedbackDepth n stage
+  let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
+  let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage m
+  let R := fun i : Fin 3 => (rates i).buffered
+  let extra := registeredQuadraticVelocity (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis stage m R Q
+  let full := cost.registeredQuadraticReserve extra.coefficient
+  let later := full.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage m
+  let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis m depth R later (nativeGridCountRate L n)
+  let fourth := quarticGramSeedRate (quarticFeedbackSourceOrder m depth 2)
+    (book.2 0) (book.2 1) (book.2 2) 2
+  let start := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis m depth R Q (nativeGridCountRate L n)
+  let site := physicalMixedSite atlas geometry centers e small (chosen.block stage) g Fout smooth
+    μ μpos μone stage P.β P.beta_pos.le P.fine_width state phase₀ wave₀
+  let installed := site.withMaterialPhases phase wave
+  let coarse := blockExponent stage
+  let b : Pos := ⟨Real.sqrt (site.amplitude^coarse),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+  let N := quarticFeedbackSourceOrder m depth
+  (∀ a, tsupport (atlas.part a) ⊆ geometry.window a) →
+  ∀ cover : MixedPrimaryCover installed U, cover.countRate ≤ cost.primaryCount.coefficient →
+    (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*(P.β+P.η) →
+    (∀ (i : Fin 3) (y : ℝ), y = coarse ∨ y = coarse+2*P.β →
+      ∀ a z, z ∈ site.obs a →
+      let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      installed.observedVelocityWindow U a (N i) w (start.2 0) (P.β+P.η) 0 z) →
+    Nonempty (MaterialGridMeanData (q:=q) tensor dual basis site phase wave stage m rates cost U U U 0) →
+    U.weight.mean = 0 →
+    ∀ origins : L → X,
+    RegisteredCellCarriers (q:=q) tensor dual basis site phase wave stage m rates cost origins b
+      U cover reply.inverse reply.kernel →
+    let live := (site.fourthExit stage).withMaterialPhases phase wave
+    let gain := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    let limit := registeredRadialReturnCap (κ:=ℕ⊕ℕ) (q:=q) atlas geometry stage m rates cost tensor dual basis
+    ∃ V Z : Weight, Z.weight.mean = 0 ∧ Z.hasLetterOrder 3 ∧
+      (∀ i, ∃ (a : L) (p : Finset (ℕ⊕ℕ)) (O : Set X),
+        V.label i ∈ selectedReturnWordSet p 2 O (live.forcing U U U 0 a)) ∧
+      (∀ i, ∃ (a : L) (p : Finset (ℕ⊕ℕ)) (O : Set X),
+        Z.label i ∈ selectedReturnWordSet p 3 O (live.forcing U V U 1 a)) ∧
+      (∀ a z, z ∈ site.obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart a).target ∧
+        ForcingJet (N 2) b O {z}
+          (gain⁻¹ • chartTensorField (site.chart a) (mixedFourthZeroTensor live U V Z).val) 1) ∧
+      (site.amplitude ≤ (limit:ℝ) →
+        ∃ second : PaidQuarticStage installed (quarticFeedbackBase m depth 0) U U U 0 (4,4),
+        ∃ third : PaidQuarticStage installed (quarticFeedbackBase m depth 1) U second.output U 1 (4,4),
+          second.output = V ∧ third.output = Z) := by
+  obtain ⟨election,_,mesh,grid,cheap,short,_⟩ := failed
+  subst P
+  intro raw cost depth rates Q R extra full later book fourth start site installed coarse b N carry
+    cover many loss velocity mean zero origins supplied live gain limit
+  obtain ⟨first⟩ := mean
+  obtain ⟨box,stencil⟩ := exists_gridStencil_truncation site.atlas site.center site.scale origins b
+  obtain ⟨smallMesh,_,_,collar,fits,size⟩ := mesh
+  obtain ⟨_,_,_,_,_,_,move,error⟩ := registered_physical_atoms_paid geometry stage m count slots det
+    d power reply.pre reply.mass reply.intensity reply.shape reply.frequency
+  obtain ⟨V,Z,empty,order,quadratic,cubic,jets,prices⟩ := registered_radial_pair_from_carriers
+    (q:=q) tensor dual basis site phase wave stage m rates cost origins b box stencil U cover
+    reply.inverse reply.kernel (fun _ => rfl) collar size supplied smallMesh fits rfl short grid
+    many loss carry velocity first zero (fun i => (move i).le) (fun i => (error i).le)
+  refine ⟨V,Z,empty,order,quadratic,cubic,?_,prices⟩
+  intro a z hz
+  obtain ⟨O,opened,hit,target,jet⟩ := jets a z hz
+  exact ⟨O,opened,hit,target,jet.increase cheap⟩
+
+#print axioms RegisteredPhysicalQuote.PaidFailure.radial_pair
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
