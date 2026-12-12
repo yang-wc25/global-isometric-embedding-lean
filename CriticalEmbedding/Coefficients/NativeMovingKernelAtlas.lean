@@ -443,6 +443,33 @@ private def angleRow (v : UnitMark) (i : Label) := markedIntegerAngle (z.oldRows
 private def phaseZero (_ : Label) (a : Real.Angle) := accelerationEnergyCoordinates (fourHarmonicColumn a)
 private def phaseOne (_ : Label) (a : Real.Angle) := accelerationEnergyCoordinates (fourHarmonicVelocity a)
 
+-- Keep the graph fixed while changing the velocity before projection.
+private theorem pairProjectedRead {I L X Y Z : Type*} (graph : I → X) (proj : Y → Z)
+    (u v : I → L → Y) (eq : ∀ p i, u p i = v p i) :
+    (fun p => (graph p, fun i => proj (u p i))) = (fun p => (graph p, fun i => proj (v p i))) :=
+  congrArg (fun a : I → L → Y => fun p => (graph p, fun i => proj (a p i)))
+    (funext fun p => funext (eq p))
+
+private theorem materialVelocity_pullback (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (q : Raw) (v : UnitMark) (i : Label) :
+    Vel radius B q (sprayMark ord v) (ℓ i) =
+      (Ωat B radius ord) q v.1 i (phaseOne i (angleRow z v i)) := by
+  simp only [materialVelocity,Equiv.symm_apply_apply] <;> rfl
+
+private theorem graphRead_pullback (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (μ : ChartSpace → UnitMark) (center : Raw × ChartSpace)
+    (W : Submodule ℝ StressModel) (op : Raw × ChartSpace → W →L[ℝ] Nrm (μ center.2).1.1)
+    (epi : Surjective (op center)) :
+    Graph ord radius B μ center W op epi = fun p =>
+      (supportedRankKernelGraph (op center) epi (op p),fun i : Label =>
+        (Nrm (μ center.2).1.1).orthogonalProjectionOnto
+          ((Ωat B radius ord) p.1 (μ p.2).1 i (phaseOne i (angleRow z (μ p.2) i)))) :=
+  pairProjectedRead (fun p => supportedRankKernelGraph (op center) epi (op p))
+    (fun w : Amb => (Nrm (μ center.2).1.1).orthogonalProjectionOnto w)
+    (fun p i => Vel radius B p.1 (sprayMark ord (μ p.2)) (ℓ i))
+    (fun p i => (Ωat B radius ord) p.1 (μ p.2).1 i (phaseOne i (angleRow z (μ p.2) i)))
+    (fun p => materialVelocity_pullback z (f := f) ord radius B p.1 (μ p.2))
+
 private def originalHeldEquiv (ord : lo≤hi) (v : UnitMark) :
     (Held ord v).ker ≃ₗ[ℝ] Pressed ord v :=
   LinearEquiv.ofEq _ _ (sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v)
@@ -592,13 +619,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
         let read (i : c) := chartFunction (regular i).2.2.2.2.1
         have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
-          -- Keep kernel checking of the graph identity separate from patch assembly.
           as_aux_lemma =>
-            funext p
-            apply Prod.ext
-            · rfl
-            · funext l
-              simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply] <;> rfl
+            exact graphRead_pullback z (f := f) ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)
         have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
           as_aux_lemma =>
             refine usePatchConditions (X := ↥(anchorKernel i)) (Y := ↥(Nrm (foot i.val.val.2).1.1))
@@ -708,6 +730,9 @@ theorem elect_moving_kernel_atlas_from_original_comparison (ord : lo≤hi) (hn :
   obtain ⟨_,_,Q,_,hQ⟩ := solve v w
   exact ⟨Q,hQ⟩
 
+#print axioms pairProjectedRead
+#print axioms materialVelocity_pullback
+#print axioms graphRead_pullback
 #print axioms usePatchConditions
 #print axioms transportReadCondition
 #print axioms assembleKernelPatch
