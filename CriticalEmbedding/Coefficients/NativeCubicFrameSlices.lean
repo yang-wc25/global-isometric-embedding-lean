@@ -126,6 +126,10 @@ private theorem frameParamPreimage {m : ℕ} (j : Fin k) (T : FrameDomain k →L
   change solveFrame j b (T.comp (axisRead j).ker.subtypeL) (f v) = T
   rw [repr,←same,recoverFrame j T b hj]
 
+private theorem frameEquivDifferentiable {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (H : V ≃L[ℝ] W) : Differentiable ℝ H := H.differentiable
+
 private theorem frameHostDiffOn {m p : ℕ} {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (j : Fin k)
     (H : Z ≃L[ℝ] FrameParamSpace X m j)
@@ -137,7 +141,8 @@ private theorem frameHostDiffOn {m p : ℕ} {Z : Type*}
     DifferentiableOn ℝ (fun v => e (solveFrame j (H v).1.2 (H v).2 (x v))) chartDomain ∧
       DifferentiableOn ℝ x chartDomain := by
   intro chartDomain x
-  have dH : Differentiable ℝ H := H.differentiable
+  have dH : Differentiable ℝ H :=
+    frameEquivDifferentiable (V := Z) (W := FrameParamSpace X m j) H
   have dx : DifferentiableOn ℝ x chartDomain :=
     df.comp dH.fst.fst.differentiableOn (fun _ hv => hv.1)
   exact ⟨e.differentiable.comp_differentiableOn
