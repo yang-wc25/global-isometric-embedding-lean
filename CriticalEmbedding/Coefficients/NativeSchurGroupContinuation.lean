@@ -38,7 +38,7 @@ theorem continue_at_fixed_mark (F : Z×H → N) (U : Set (Z×H)) (op : IsOpen U)
   have derivG : fderiv ℝ G center=Fst.prod D := by
     have fstDeriv : HasFDerivAt (fun t : Z×H => t.1) Fst center := Fst.hasFDerivAt
     have lhs : HasFDerivAt (fun t : Z×H => t.1-z) Fst center := by
-      simpa only [sub_zero] using fstDeriv.sub (hasFDerivAt_const center z)
+      simpa only [sub_zero] using fstDeriv.sub (hasFDerivAt_const z center)
     exact (lhs.prodMk dF).fderiv
   have epi : Surjective (fderiv ℝ G center) := by
     rw [derivG]
@@ -173,7 +173,7 @@ theorem RegularSignedGroupFamily.continue_mark
   have sop : ContDiffOn ℝ ∞ operator O := sa.clm_apply sc.snd.contDiffOn
   have center : operator (z,0)=Op x := by simp only [operator,shifted,Submodule.coe_zero,add_zero,atCenter]
   have dshift : HasFDerivAt shifted H.subtypeL (0:H) := by
-    simpa only [zero_add] using (hasFDerivAt_const (0:H) x).add H.subtypeL.hasFDerivAt
+    simpa only [zero_add] using (hasFDerivAt_const x (0:H)).add H.subtypeL.hasFDerivAt
   have jac : fderiv ℝ (fun h : H => operator (z,h)) 0=(A z).comp H.subtypeL :=
     ((A z).hasFDerivAt.comp 0 dshift).fderiv
   have normal : Surjective ((rankQNormalBlock (operator (z,0))).comp
