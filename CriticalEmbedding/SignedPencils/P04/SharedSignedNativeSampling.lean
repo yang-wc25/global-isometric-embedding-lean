@@ -17,12 +17,12 @@ open scoped ContDiff Matrix.Norms.Elementwise InnerProductSpace ENNReal
 
 namespace CriticalEmbedding.SignedPencils.P04
 
-variable {V S F Z M₀ ι : Type*}
+variable {V S F Z M₀ «ι» : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-    [TopologicalSpace M₀] [ChartedSpace V M₀] [IsManifold 𝓘(ℝ,V) ∞ M₀] [Fintype ι] [DecidableEq ι]
+    [TopologicalSpace M₀] [ChartedSpace V M₀] [IsManifold 𝓘(ℝ,V) ∞ M₀] [Fintype «ι»] [DecidableEq «ι»]
 
 local notation "Shape" => S →L[ℝ] F
 local notation "Jet" => V →L[ℝ] S →L[ℝ] F
@@ -38,18 +38,18 @@ local notation "Raw" => I → Cols
 /-- Restrict the election to the neighborhood where both raw fields and the stress
 are continuous. All three restrictions and the cubic success use one coefficient. -/
 private theorem elect_signed_native_slices
-    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ V)
-    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V)
+    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) («D» : Raw × Z → Jet)
+    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
     {m : ℕ} (coord : (Fin m → ℝ) ≃L[ℝ] Raw) (prior : Set (Fin m → ℝ)) (ε : ℝ) (hε : 0 < ε)
     (elect : ∀ δ : ℝ, 0 < δ → ∃ q ∈ Metric.ball (0 : Raw) δ, coord.symm q ∉ prior ∧
-      ∀ z ∈ K, InstalledCubicSuccess j metric e (C (q,z)) (D (q,z)) (τ (q,z)) (sign z)) :
+      ∀ z ∈ K, InstalledCubicSuccess j metric e (C (q,z)) («D» (q,z)) (τ (q,z)) (sign z)) :
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧ ContinuousOn (fun z : Z => C (q,z)) K ∧
-      ContinuousOn (fun z : Z => D (q,z)) K ∧ ContinuousOn (fun z : Z => (τ (q,z) : S)) K ∧
-      ∀ z ∈ K, InstalledCubicSuccess j metric e (C (q,z)) (D (q,z)) (τ (q,z)) (sign z) := by
-  let good := {z : Raw × Z | (ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z) ∧ ContinuousAt (fun z => (τ z : S)) z}
+      ContinuousOn (fun z : Z => «D» (q,z)) K ∧ ContinuousOn (fun z : Z => (τ (q,z) : S)) K ∧
+      ∀ z ∈ K, InstalledCubicSuccess j metric e (C (q,z)) («D» (q,z)) (τ (q,z)) (sign z) := by
+  let good := {z : Raw × Z | (ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) ∧ ContinuousAt (fun z => (τ z : S)) z}
   have hu := uniform_state_on_compact_marks (0:Raw) K hK good (fun x => (hs x).and (ht x))
   obtain ⟨η,hη,hball⟩ := Metric.mem_nhds_iff.mp hu
   obtain ⟨q,hq,hp,he⟩ := elect (min η ε) (lt_min hη hε)
@@ -58,7 +58,7 @@ private theorem elect_signed_native_slices
   have hmap : Continuous (fun z : Z => (q,z)) := continuous_const.prodMk continuous_id
   have hc : ContinuousOn (fun z : Z => C (q,z)) K := fun z hz =>
     (((hgood ⟨z,hz⟩).1.1.continuousAt).comp hmap.continuousAt).continuousWithinAt
-  have hd : ContinuousOn (fun z : Z => D (q,z)) K := fun z hz =>
+  have hd : ContinuousOn (fun z : Z => «D» (q,z)) K := fun z hz =>
     (((hgood ⟨z,hz⟩).1.2.continuousAt).comp hmap.continuousAt).continuousWithinAt
   have ht' : ContinuousOn (fun z : Z => (τ (q,z) : S)) K := fun z hz =>
     ((hgood ⟨z,hz⟩).2.comp hmap.continuousAt).continuousWithinAt
@@ -69,12 +69,12 @@ produces real finite Gaussian/Haar charts on all original compact material
 marks. The source retains both actual operator tolerances after this raw
 coefficient has been chosen. -/
 theorem elect_shared_smooth_signed_native_haar_cover
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
-    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
-    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
+    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) («D» : Raw × Z → Jet)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C «D» x)
+    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
     (hmark : ∀ x : K, ContinuousAt sign (x:Z) ∧
@@ -87,10 +87,10 @@ theorem elect_shared_smooth_signed_native_haar_cover
     (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (hmμ : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : K → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧
-      SmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => D (q,x)) (fun x => τ (q,x)) sign μ L := by
+      SmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => «D» (q,x)) (fun x => τ (q,x)) sign μ L := by
   letI : CompleteSpace Z := FiniteDimensional.complete ℝ Z
   obtain ⟨q,hq,hp,hc,hd,ht',he⟩ := elect_signed_native_slices
-    j metric e K hK C D hs τ sign ht coord prior ε hε
+    j metric e K hK C «D» hs τ sign ht coord prior ε hε
     (elect_compact_reference_cubic_mark_rows K hK metric hm e center hs (fun z => (τ z : S)) sign
       (fun x => ⟨(ht x).self_of_nhds,hmark x⟩) hcount coord prior hprior)
   have hsign : ContinuousOn sign K := fun z hz => (hmark ⟨z,hz⟩).1.continuousWithinAt
@@ -100,12 +100,12 @@ theorem elect_shared_smooth_signed_native_haar_cover
 /-- The selected raw coefficient and its finite signed source are
 unchanged when the extra smoothness fields are forgotten. -/
 theorem elect_shared_signed_native_haar_cover
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
-    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
-    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
+    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) («D» : Raw × Z → Jet)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C «D» x)
+    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
     (hmark : ∀ x : K, ContinuousAt sign (x:Z) ∧
@@ -118,9 +118,9 @@ theorem elect_shared_signed_native_haar_cover
     (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (hmμ : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : K → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧
-      NativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => D (q,x)) (fun x => τ (q,x)) sign μ L := by
+      NativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => «D» (q,x)) (fun x => τ (q,x)) sign μ L := by
   obtain ⟨q,hq,hprior',hcover⟩ := elect_shared_smooth_signed_native_haar_cover
-    j metric hm e hdim K hK C D center hs τ sign ht hmark hcount coord prior hprior
+    j metric hm e hdim K hK C «D» center hs τ sign ht hmark hcount coord prior hprior
     ε hε g base hbase μ hmμ L hL
   exact ⟨q,hq,hprior',hcover.toNativeSignedSamplingCover⟩
 
@@ -129,12 +129,12 @@ residual coordinates. The model jet need not be the full material derivative;
 the subsequent column estimates pay the difference at the same raw coefficient. -/
 theorem elect_coordinated_smooth_signed_native_haar_cover
     {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
-    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref π rad χ cols j C D x)
-    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
+    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) («D» : Raw × Z → Jet)
+    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref «π» rad χ cols j C «D» x)
+    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
     (hmark : ∀ x : K, ContinuousAt sign (x:Z) ∧
@@ -147,10 +147,10 @@ theorem elect_coordinated_smooth_signed_native_haar_cover
     (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (hmμ : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : K → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧
-      SmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => D (q,x)) (fun x => τ (q,x)) sign μ L := by
+      SmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => «D» (q,x)) (fun x => τ (q,x)) sign μ L := by
   letI : CompleteSpace Z := FiniteDimensional.complete ℝ Z
   obtain ⟨q,hq,hp,hc,hd,ht',he⟩ := elect_signed_native_slices
-    j metric e K hK C D hs τ sign ht coord prior ε hε
+    j metric e K hK C «D» hs τ sign ht coord prior ε hε
     (elect_compact_coordinated_reference_cubic_marks K hK metric hm e center hs (fun z => (τ z : S)) sign
       (fun x => ⟨(ht x).self_of_nhds,hmark x⟩) hcount coord prior hprior)
   have hsign : ContinuousOn sign K := fun z hz => (hmark ⟨z,hz⟩).1.continuousWithinAt
@@ -167,12 +167,12 @@ local notation "JetW" => W →L[ℝ] S →L[ℝ] F
 /-- The elected raw coefficient supplies the signed Haar charts and a common bound
 for their canonical sections at every allowed scale and radial frequency. -/
 theorem elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
-    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → JetW)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
-    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
+    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) («D» : Raw × Z → JetW)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C «D» x)
+    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
     (hmark : ∀ x : K, ContinuousAt sign (x:Z) ∧
@@ -185,10 +185,10 @@ theorem elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound
     (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (hmμ : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : K → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧
-      PricedSmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => D (q,x)) (fun x => τ (q,x)) sign μ L := by
+      PricedSmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => «D» (q,x)) (fun x => τ (q,x)) sign μ L := by
   letI : CompleteSpace Z := FiniteDimensional.complete ℝ Z
   obtain ⟨q,hq,hp,hc,hd,ht',he⟩ := elect_signed_native_slices
-    j metric e K hK C D hs τ sign ht coord prior ε hε
+    j metric e K hK C «D» hs τ sign ht coord prior ε hε
     (elect_compact_reference_cubic_mark_rows K hK metric hm e center hs (fun z => (τ z : S)) sign
       (fun x => ⟨(ht x).self_of_nhds,hmark x⟩) hcount coord prior hprior)
   have hsign : ContinuousOn sign K := fun z hz => (hmark ⟨z,hz⟩).1.continuousWithinAt
@@ -199,12 +199,12 @@ theorem elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound
 signed samples and the radial section estimate for its original material fields. -/
 theorem elect_coordinated_smooth_signed_native_haar_cover_with_radial_section_bound
     {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
-    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
-    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → JetW)
-    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref π rad χ cols j C D x)
-    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
+    (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) («D» : Raw × Z → JetW)
+    (center : ∀ x : K, CoordinatedReferenceCubicMarkRows (Y := Y) (IM := IM) n ref «π» rad χ cols j C «D» x)
+    (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (ht : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z)
     (hmark : ∀ x : K, ContinuousAt sign (x:Z) ∧
@@ -217,10 +217,10 @@ theorem elect_coordinated_smooth_signed_native_haar_cover_with_radial_section_bo
     (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (hmμ : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : K → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     ∃ q ∈ Metric.ball (0 : Raw) ε, coord.symm q ∉ prior ∧
-      PricedSmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => D (q,x)) (fun x => τ (q,x)) sign μ L := by
+      PricedSmoothNativeSignedSamplingCover j metric e K (fun x => C (q,x)) (fun x => «D» (q,x)) (fun x => τ (q,x)) sign μ L := by
   letI : CompleteSpace Z := FiniteDimensional.complete ℝ Z
   obtain ⟨q,hq,hp,hc,hd,ht',he⟩ := elect_signed_native_slices
-    j metric e K hK C D hs τ sign ht coord prior ε hε
+    j metric e K hK C «D» hs τ sign ht coord prior ε hε
     (elect_compact_coordinated_reference_cubic_marks K hK metric hm e center hs (fun z => (τ z : S)) sign
       (fun x => ⟨(ht x).self_of_nhds,hmark x⟩) hcount coord prior hprior)
   have hsign : ContinuousOn sign K := fun z hz => (hmark ⟨z,hz⟩).1.continuousWithinAt
