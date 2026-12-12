@@ -20,13 +20,14 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 
 section Register
 
-variable {X B ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  [NormedAddCommGroup B] [NormedSpace ℝ B] [Fintype ι]
-  (β : B → ι → X) (s₀ : B)
+variable {X B «ι» : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [NormedAddCommGroup B] [NormedSpace ℝ B] [Fintype «ι»]
+  (β : B → «ι» → X) (s₀ : B)
+set_option quotPrecheck false
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (β s))
 
 private theorem center_register_weights (h : Fin (finrank ℝ (Reg s₀))) :
-    ∃ w : ι → ℝ,∑ i,w i • β s₀ i=(finBasis ℝ (Reg s₀) h : X) := by
+    ∃ w : «ι» → ℝ,∑ i,w i • β s₀ i=(finBasis ℝ (Reg s₀) h : X) := by
   have member : (finBasis ℝ (Reg s₀) h : X) ∈ (Fintype.linearCombination ℝ (β s₀)).range := by
     rw [Fintype.range_linearCombination]
     exact (finBasis ℝ (Reg s₀) h).property
@@ -317,9 +318,9 @@ private theorem schur_embedding_smooth_of_entries
     (rows (finBasis ℝ A i) (finBasis ℝ X j) (finBasis ℝ X k))
 
 private theorem schur_register_span
-    {X ι : Type*} [AddCommGroup X] [Module ℝ X] [Fintype ι]
-    {n : ℕ} (hn : 1 ≤ n) (U : Submodule ℝ X) (β : ι → X)
-    (u : ι → U) (hu : ∀ i,(u i : X)=β i) (mask : ι → ℝ)
+    {X «ι» : Type*} [AddCommGroup X] [Module ℝ X] [Fintype «ι»]
+    {n : ℕ} (hn : 1 ≤ n) (U : Submodule ℝ X) (β : «ι» → X)
+    (u : «ι» → U) (hu : ∀ i,(u i : X)=β i) (mask : «ι» → ℝ)
     (proper : ∀ S : Submodule ℝ U,S≠⊤ →
       (31*n+9)/10≤(Finset.univ.filter (fun i => mask i≠0 ∧ u i∉S)).card) :
     Submodule.span ℝ (Set.range β)=U := by
