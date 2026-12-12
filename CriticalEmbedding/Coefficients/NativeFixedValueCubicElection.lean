@@ -152,6 +152,15 @@ theorem materialMarkColumn_residual_eq (ord : lo≤hi) (radius : OldLine n → M
   simp only [col,terminalFourierVector,materialMarkColumn,sprayTwoReads,Equiv.symm_apply_apply]
   exact eq j
 
+private theorem shifted_election_derivative {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (F : X → Y) (dF : X →L[ℝ] Y) (q : X) (c : Y) (h : HasFDerivAt F dF q) :
+    HasFDerivAt (fun t => c + F (q+t)) dF 0 := by
+  have shift : HasFDerivAt (fun t : X => q+t) (ContinuousLinearMap.id ℝ X) 0 :=
+    (hasFDerivAt_id (0 : X)).const_add q
+  have h0 : HasFDerivAt F dF (q+0) := by simpa only [add_zero] using h
+  exact (h0.comp 0 shift).const_add c
+
 private theorem translated_cubic_tables {X V G : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] [Fintype G]
@@ -165,10 +174,8 @@ private theorem translated_cubic_tables {X V G : Type*}
   let obs := fun t : X => ((0 : V),offset) + bare (q+t)
   have shift : HasFDerivAt (fun t : X => q+t) (ContinuousLinearMap.id ℝ X) 0 :=
     (hasFDerivAt_id (0 : X)).const_add q
-  have hd : HasFDerivAt obs (fderiv ℝ bare q) 0 := by
-    have hb0 : HasFDerivAt bare (fderiv ℝ bare q) (q+0) := by simpa only [add_zero] using hb
-    have base := hb0.comp 0 shift
-    simpa only [ContinuousLinearMap.comp_id] using base.const_add ((0 : V),offset)
+  have hd : HasFDerivAt obs (fderiv ℝ bare q) 0 :=
+    shifted_election_derivative bare (fderiv ℝ bare q) q ((0 : V),offset) hb
   have hs : ContDiff ℝ ∞ obs := contDiff_const.add (sm.comp (contDiff_const.add contDiff_id))
   have room : (fun t : X => q+t) ⁻¹' U ∈ 𝓝 0 :=
     (show Tendsto (fun t : X => q+t) (𝓝 0) (𝓝 q) by

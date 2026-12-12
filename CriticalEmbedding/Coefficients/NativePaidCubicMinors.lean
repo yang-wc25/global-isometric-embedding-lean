@@ -189,7 +189,7 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
     simp only [F,hc]
     exact rep t
   choose e rep weak using lift
-  let offset (i : Fin N × Fin 2) (ν : Fin 2) (c a : Fin 96) :=
+  let offset : Fin N × Fin 2 → Table := fun i ν c a =>
     paidNormalCovector names (e i) (fastHeldRows «D» raw z d δ C code x (Y i.1 a) v.2
       (mvfderiv IM (masterSlowMap axis raw) x (direction i.1 ν c)))
   let col (i : Fin N) (j : Label) := P.cubicMask s j • markedCubicColumn
@@ -198,7 +198,7 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
   obtain ⟨p,hp,_,same,tests⟩ := P.fixed_value_cubic_minors b imm q s hs regular spray onto τ sign S group free offset U hU
   have full : F p v.2=F q v.2 := congrArg (packetStratumRows names basis (Hold (Kmark s))) same
   let V' := fun j => materialPairRead z (f := f) ord radius B v p j 1
-  let J := offset + maskedCubicReadings Λ col V'
+  let J : Fin N × Fin 2 → Table := offset + maskedCubicReadings Λ col V'
   refine ⟨p,hp,full,e,J,?_,weak,?_,tests⟩
   · intro i t
     rw [full]
