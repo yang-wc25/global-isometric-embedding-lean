@@ -6,7 +6,6 @@ on:
     paths:
       - "CriticalEmbedding/**/*.lean"
       - "CriticalEmbedding.lean"
-      - ".github/workflows/lean-cache-sync.yml"
   workflow_dispatch:
     inputs:
       targets:
@@ -23,7 +22,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: lean-cache-sync-main-v3
+  group: lean-cache-sync-${{ github.event_name }}-v3
   cancel-in-progress: false
 
 jobs:
