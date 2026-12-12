@@ -380,13 +380,17 @@ private theorem normalNearFromIndex
   mem_interior_iff_mem_nhds.mp (RealizedAtlas.open_core W «G» e coords «guard» i hit bad)
 end IndexedRooms
 
+private abbrev normalBasisAt {X I : Type} [TopologicalSpace X]
+    (rooms : I → Set X) (p : X) (U : Set X) : Prop :=
+  ∃ i, p ∈ interior (rooms i) ∧ rooms i ⊆ U
+
 private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k : ℕ)
     (ν : (x : X) → costalk U (p x) k) {I : Type} (box : I → Set P)
     (sheet : I → Set X) (covers : ∀ i, p ⁻¹' box i ⊆ sheet i)
     (nearby : ∀ i (w : sheet i),box i∈𝓝 (p w.val))
     (signs : ∀ i,C(sheet i,Sheet)) (number : ∀ i,localGroup U (box i) k ≃+ ℤ)
     (reads : ∀ i (w : sheet i),number i ((ν w.val).val ⟨box i,nearby i w⟩)=(signs i w).val)
-    (basis : ∀ x W,W∈𝓝 (p x) → ∃ i,p x∈interior (box i) ∧ box i⊆W) :
+    (basis : ∀ x W,W∈𝓝 (p x) → normalBasisAt box (p x) W) :
     CostalkFlagProducts.StableRead U p k ν := by
   refine CostalkFlagProducts.stable_from_boxes U p k ν box sheet nearby ?_ ?_
   · intro x W hW
@@ -399,10 +403,6 @@ private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k 
     filter_upwards [(signs i).continuous.continuousAt.preimage_mem_nhds single] with y hy
     have eq : signs i y=signs i w := hy
     exact (number i).injective ((reads i y).trans ((congrArg Subtype.val eq).trans (reads i w).symm))
-
-private abbrev normalBasisAt {X I : Type} [TopologicalSpace X]
-    (rooms : I → Set X) (p : X) (U : Set X) : Prop :=
-  ∃ i, p ∈ interior (rooms i) ∧ rooms i ⊆ U
 
 private abbrev operatorProductChart {I V : Type} [Fintype I]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -723,21 +723,58 @@ local notation:max "nearZ" i:max t:max h:max => normalRoomNear (M := M) (n := n)
 
 local notation "orient" => (fun t : Disc => Orientation ((μ) t))
 
-private theorem normalRoomBasis (t : Disc) (V : Set remaining) (hV : V∈𝓝 t.val) :
-    normalBasisAt (X := ↥remaining) normalRooms t.val V := by
-  have src (q : Disc) : origin q ∈ (chartAtMark q).source :=
-    ⟨mem_univ _,mem_univ _⟩
-  have ctr (q : Disc) : chartAtMark q (origin q) = q.val.val :=
-    Prod.ext (energyChart_center R hR (At q)) rfl
-  exact normalResidualBox (B := Sphere × Pol) (J := Disc) (P := ModelAt)
-    (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
-    (a := origin) (res := fun t : Disc => (H t).germ.residual)
-    (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
-    (fun q : Disc => q.val) src ctr keptOpen
+-- Use the index type of the existing family to recover the chart,
+-- its coordinates and the normed-space instances in a single step.
+section
+open FlagStarRows.ClosedIncidence
+
+private theorem normalBasisFromRooms
+    {B : Type} [TopologicalSpace B] {W : Set B} {G : Set W}
+    {A : Type} {P Z : A → Type}
+    [∀ i, NormedAddCommGroup (P i)] [∀ i, NormedSpace ℝ (P i)] [∀ i, FiniteDimensional ℝ (P i)]
+    [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)] [∀ i, FiniteDimensional ℝ (Z i)]
+    {e : (i : A) → OpenPartialHomeomorph (P i) B} {a : (i : A) → P i}
+    {res : (i : A) → P i → Z i} {env : (i : A) → Set (P i)}
+    {coords : ∀ i, ResidualCoordinates (res i) (a i) (env i)}
+    {cut : (i : A) → Set (P i)}
+    (rooms : RealizedAtlas.BoxIndex W G e coords cut → Set W)
+    (same : rooms = fun i => normalSetAtIndex i)
+    (base : A → W) (src : ∀ i, a i ∈ (e i).source) (ctr : ∀ i, e i (a i) = (base i).val)
+    (opened : IsOpen W) (guardNear : ∀ i, cut i ∈ 𝓝 (a i))
+    (sign : ∀ i, ∀ᶠ p in 𝓝 (a i), ∀ h : e i p ∈ W,
+      ((⟨e i p,h⟩ : W) ∈ G ↔ ((coords i).chart p).2 ≠ 0))
+    (j : A) (V : Set W) (hV : V ∈ 𝓝 (base j)) :
+    normalBasisAt (X := ↥W) rooms (base j) V := by
+  subst rooms
+  exact normalResidualBox W G e coords cut base src ctr opened guardNear sign j V hV
+
+end
+
+private theorem normalRoomSource (q : Disc) :
+    origin q ∈ (chartAtMark q).source :=
+  ⟨mem_univ _,mem_univ _⟩
+
+private theorem normalRoomCenter (q : Disc) :
+    chartAtMark q (origin q) = q.val.val :=
+  Prod.ext (energyChart_center R hR (At q)) rfl
+
+-- Leave the center, neighborhood and membership proof as arguments.
+set_option maxHeartbeats 1200000 in
+private abbrev normalRoomBasis :=
+  normalBasisFromRooms normalRooms rfl (fun q : Disc => q.val)
+    (normalRoomSource (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R hR)
+    (normalRoomCenter (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R hR)
+    keptOpen
     (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
     (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H) t V hV
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H)
+
+#print axioms normalBasisFromRooms
+#print axioms normalRoomSource
+#print axioms normalRoomCenter
 
 #print axioms normalRoomRestriction
 #print axioms normalSetAtIndex
