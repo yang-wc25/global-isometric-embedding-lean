@@ -3,7 +3,7 @@ import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
 import CriticalEmbedding.Coefficients.NativeRawSchurGroupContinuation
 import CriticalEmbedding.Coefficients.NativeStructuredGaussianTarget
 import CriticalEmbedding.Coefficients.NativeFixedValueGaussianSubmersion
-import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
+import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
 
 /-! Parameter surjectivity at a genuine continued signed-group center,
 using the original complete packet and the original sphere variables. -/
@@ -126,7 +126,7 @@ theorem MaterialKernelPatch.gaussianLeftTensor_eq_heldTensor
       P.heldTensor b (MarkAt p x) (P.within_support (materialRawDecode (n := n) p,x) hx)
         (P.varyingStressEquiv b q a ha p x hx imm ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm v)).val := by
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
-  let e₀ := P.augmentedKernelEquiv b (P.signedMarkInput q a) (P.signedMarkInput_in q a ha) imm
+  let e₀ := P.graphFrameEquiv b q a ha imm
   let K := e₀.symm (enc.symm v)
   let split := supportedRankKernelCoordinates (P.compression P.center)
   let read := P.formEquiv b (MarkAt q a) (P.within_support (materialRawDecode (n := n) q,a) ha)
