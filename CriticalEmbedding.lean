@@ -40459,6 +40459,269 @@ theorem exists_registered_joined_slot_or_zero (grade depth : ℕ)
   exact ready z hz price price price speed (fun _ => speed) (fun _ => speed)
 
 #print axioms exists_registered_joined_slot_or_zero
+/-- The transition bill depends on the fixed atlas windows and the
+requested velocity order, before choosing a cell or an angular node. -/
+def registeredOwnerVelocityPrice (atlas : BufferedScalarAtlas L n M)
+    (geometry : MixedPriceGeometry atlas) (N : ℕ) : ℝ≥0 :=
+  returnedVelocityChartPrice (registeredOwnerTransition atlas geometry N).toNNReal N
+
+/-- Use the actual observation at the given grid chart. Only the
+physical window and target are needed on the receiving chart. -/
+theorem registered_owner_velocity_at_sample
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ) (W : Weight)
+    (a : L) (z : X) (target : z ∈ (site.chart a).target)
+    (own : (site.chart a).symm z ∈ site.window a)
+    (o : L) (win : (site.chart a).symm z ∈ site.window o)
+    (sample : site.chart o ((site.chart a).symm z) ∈ site.obs o)
+    {N J : ℕ} (lower : N ≤ J) {v b : Pos} (fit : (v:ℝ) ≤ b) (small : (v:ℝ) ≤ 1)
+    {rate : ForcingSeedRate} {τ : ℝ} {prior : ℕ} :
+    let actual := site.withMaterialPhases phase wave
+    let tab := WeightCarrierTable.integer W.weight W.label (actual.phase a) (actual.wavelength a)
+    let fee := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N:ℝ) *
+      rate.value site.amplitude site.δ τ prior
+    (∀ y ∈ site.obs o, actual.observedVelocityWindow W o J b rate τ prior y) →
+    ∃ O : Set X, ∃ costs : Option (Fin W.weight.count) → ℝ,
+      IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart a).target ∧
+      FullVelocityJetTable tab (site.chart a) N v O {z} costs ∧ (∑ l, costs l) ≤ fee := by
+  classical
+  intro actual tab fee observed
+  let x := (site.chart a).symm z
+  have hit : x ∈ (site.chart o).source := site.inside o win
+  let tr := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+    (fun i => (site.closed i).isCompact) site.inside (N+1)
+  let T := tr.choose.toNNReal
+  have one : 1 ≤ T := by
+    have h₁ : (1:ℝ) ≤ (T:ℝ) := tr.choose_spec.1.trans (Real.le_coe_toNNReal _)
+    exact_mod_cast h₁
+  let R := (site.chart o : M → X) ∘ ((site.chart a).symm : X → M)
+  have changeChart (k : ℕ) (hk : 1 ≤ k) (high : k ≤ N+1) :
+      ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k :=
+    (tr.choose_spec.2 o a (site.center o) (site.center a) site.scale site.smallScale
+      k hk high z target ⟨win,own⟩).trans
+        (pow_le_pow_left₀ (zero_le_one.trans tr.choose_spec.1) (Real.le_coe_toNNReal _) _)
+  obtain ⟨U,cost,opened,member,_,jets,paid⟩ := observed _ sample
+  let A := (returnedVelocityChartPrice T N:ℝ)
+  let costs := fun i => A * cost i
+  have reduce {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {f : X → V} {C : ℝ} (jet : ForcingJet J b U {R z} f C) : ForcingJet N v U {R z} f C := by
+    simpa only [max_eq_left ((div_le_one b.2).mpr fit),one_pow,one_mul] using
+      jet.change_width (v:=v) lower (Subset.refl U) (Subset.refl {R z})
+  have each (i : Option (Fin W.weight.count)) : ∃ P : Set X, IsOpen P ∧ z ∈ P ∧
+      ForcingJet N v P {z} (fun y => (fullIntegerVelocityOperators tab (site.chart a) y i).1) (costs i) ∧
+      ForcingJet N v P {z} (fun y => (fullIntegerVelocityOperators tab (site.chart a) y i).2) (costs i) :=
+    returnedVelocity_at_observer W site phase wave o a i N v small U {R z} opened z target hit T one
+      member (mem_singleton _) changeChart (cost i) ⟨reduce (jets i).1,reduce (jets i).2⟩
+  choose P op mem bound using each
+  let O := (site.chart a).target ∩ ⋂ i, P i
+  refine ⟨O,costs,(site.chart a).open_target.inter (isOpen_iInter_of_finite op),
+    ⟨target,mem_iInter.mpr mem⟩,inter_subset_left,?_,?_⟩
+  · intro i
+    have sub : O ⊆ P i := fun _ hy => mem_iInter.mp hy.2 i
+    exact ⟨(bound i).1.restrict_domain sub,(bound i).2.restrict_domain sub⟩
+  · unfold costs
+    rw [← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left paid.bound (NNReal.coe_nonneg _)
+
+/-- At a point of the owner window take a single observing chart for
+all letters. Transport the paid pair with the full Jacobian, retaining
+the sum of the pointwise costs on a common open neighborhood. -/
+theorem registered_owner_velocity_window
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ) (W : Weight)
+    (carry : ∀ o, tsupport (site.atlas.part o) ⊆ site.window o)
+    (a : L) (z : X) (target : z ∈ (site.chart a).target)
+    (own : (site.chart a).symm z ∈ site.window a)
+    {N J : ℕ} (lower : N ≤ J) {v b : Pos} (fit : (v:ℝ) ≤ b) (small : (v:ℝ) ≤ 1)
+    {rate : ForcingSeedRate} {τ : ℝ} {prior : ℕ} :
+    let actual := site.withMaterialPhases phase wave
+    let tab := WeightCarrierTable.integer W.weight W.label (actual.phase a) (actual.wavelength a)
+    let fee := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N:ℝ) *
+      rate.value site.amplitude site.δ τ prior
+    (∀ o, ∀ y ∈ site.obs o, actual.observedVelocityWindow W o J b rate τ prior y) →
+    ∃ O : Set X, ∃ costs : Option (Fin W.weight.count) → ℝ,
+      IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart a).target ∧
+      FullVelocityJetTable tab (site.chart a) N v O {z} costs ∧ (∑ l, costs l) ≤ fee := by
+  classical
+  intro actual tab fee observed
+  let x := (site.chart a).symm z
+  obtain ⟨o,pos⟩ := site.atlas.part.exists_pos_of_mem (mem_univ x)
+  have active : x ∈ tsupport (site.atlas.part o) := subset_tsupport _ pos.ne'
+  have sample : site.chart o x ∈ site.obs o := by
+    apply site.atlas.native_window_subset_cutoff site.center site.scale site.smallScale o
+    exact Metric.mem_thickening_iff.mpr ⟨_,⟨x,active,rfl⟩,by simpa using site.atlas.radius_pos⟩
+  exact registered_owner_velocity_at_sample (rate:=rate) (τ:=τ) (prior:=prior)
+    site phase wave W a z target own o (carry o active) sample lower fit small (observed o)
+
+/-- Pointwise paid jets glue on their true domain, including its
+boundary if a closed subset is subsequently requested. -/
+private theorem registered_owner_glue {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N : ℕ} {v : Pos} {U : Set X} {f : X → V} {fee : ℝ} (nn : 0 ≤ fee)
+    (each : ∀ z ∈ U, ∃ P : Set X, IsOpen P ∧ z ∈ P ∧ ForcingJet N v P {z} f fee) :
+    ForcingJet N v U U f fee := by
+  have reg : ContDiffOn ℝ ∞ f U := by
+    intro z hz
+    obtain ⟨P,op,mem,jet⟩ := each z hz
+    exact (jet.smooth.contDiffAt (op.mem_nhds mem)).contDiffWithinAt
+  refine ⟨reg,reg.of_le (by simp),nn,?_⟩
+  intro k hk z hz
+  obtain ⟨P,_,_,jet⟩ := each z hz
+  exact jet.budget.2.2 k hk z (mem_singleton _)
+
+/-- On the owner's actual solve region the constant entry price is
+available for the full table. For each folded row we sum the original
+fees at one point before taking the uniform bound. -/
+theorem registered_owner_folded_velocity
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ) (W : Weight)
+    (carry : ∀ o, tsupport (site.atlas.part o) ⊆ site.window o)
+    (a : L) {U : Set X} (inside : U ⊆ CenteredGaussianMenu.sourceInterior site a)
+    {N J : ℕ} (lower : N ≤ J) {v b : Pos} (fit : (v:ℝ) ≤ b) (small : (v:ℝ) ≤ 1)
+    {rate : ForcingSeedRate} {τ : ℝ}
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (source : X → ℝ)
+    {D : ℝ} {mesh : Pos} {G : ℕ} (enough : N ≤ G)
+    (cut : ForcingJet G mesh univ univ source D) :
+    let actual := site.withMaterialPhases phase wave
+    let chart := site.chart a
+    let tab := WeightCarrierTable.integer W.weight W.label (actual.phase a) (actual.wavelength a)
+    let ka := W.carriers (actual.phase a) (actual.wavelength a)
+    let fee := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N:ℝ) *
+      rate.value site.amplitude site.δ τ 0
+    let Q := (2*(2:ℝ)^N)*fee*fee
+    let maskFee := (max 1 ((v:ℝ)/(mesh:ℝ)))^N*D
+    let rowFee := (2:ℝ)^N*maskFee*(‖integerFeedbackStressRead j‖*(Q+Q))
+    (∀ o, ∀ y ∈ site.obs o, actual.observedVelocityWindow W o J b rate τ 0 y) →
+    FullVelocityJetTable tab chart N v U U (fun _ => fee) ∧
+    ∀ label : Key →₀ ℤ,
+      let rows := quarticFoldedSourceRows j ka ka ka chart chart label 0 source
+      ForcingJet N v U U rows.1 rowFee ∧ ForcingJet N v U U rows.2 rowFee := by
+  classical
+  intro actual chart tab ka fee Q maskFee rowFee observed
+  have nn : 0 ≤ fee := mul_nonneg (NNReal.coe_nonneg _)
+    (rate.value_nonneg site.positive.le (Real.rpow_pos_of_pos site.positive _).le τ 0)
+  have windows (z : X) (hz : z ∈ U) :=
+    registered_owner_velocity_window (rate:=rate) (τ:=τ) (prior:=0) site phase wave W carry a z
+      (interior_subset (inside hz)).1 (interior_subset (inside hz)).2 lower fit small observed
+  constructor
+  · intro i
+    have each (z : X) (hz : z ∈ U) : ∃ P : Set X, IsOpen P ∧ z ∈ P ∧
+        ForcingJet N v P {z} (fun y => (fullIntegerVelocityOperators tab chart y i).1) fee ∧
+        ForcingJet N v P {z} (fun y => (fullIntegerVelocityOperators tab chart y i).2) fee := by
+      obtain ⟨P,cost,op,mem,_,table,sum⟩ := windows z hz
+      have bound : cost i ≤ fee :=
+        (Finset.single_le_sum (f:=cost) (fun l _ => (table l).1.budget.2.1) (Finset.mem_univ i)).trans sum
+      exact ⟨P,op,mem,(table i).1.increase bound,(table i).2.increase bound⟩
+    exact ⟨registered_owner_glue nn (fun z hz => by
+        obtain ⟨P,op,mem,left,_⟩ := each z hz
+        exact ⟨P,op,mem,left⟩),
+      registered_owner_glue nn (fun z hz => by
+        obtain ⟨P,op,mem,_,right⟩ := each z hz
+        exact ⟨P,op,mem,right⟩)⟩
+  intro label rows
+  have dm := cut.budget.2.1
+  have mn : 0 ≤ maskFee := mul_nonneg (pow_nonneg (le_max_of_le_left zero_le_one) _) dm
+  have qn : 0 ≤ Q := by unfold Q; positivity
+  have price : 0 ≤ rowFee := by unfold rowFee; positivity
+  let H := fun t z => quarticIntegerBinary ka ka ka chart z t 0
+  let path := (chart : M → X) ∘ (chart.symm : X → M)
+  have same (z : X) (hz : z ∈ chart.target) :
+      rows.1 z = source z • integerFeedbackStressRead j ((H label z).1 + (H (-label) z).1) ∧
+      rows.2 z = source z • integerFeedbackStressRead j ((H (-label) z).2 - (H label z).2) := by
+    have eq : path =ᶠ[𝓝 z] id := (chart.open_target.mem_nhds hz).mono fun y hy => chart.right_inv hy
+    have df : fderiv ℝ path z = ContinuousLinearMap.id ℝ X := eq.fderiv_eq.trans fderiv_id
+    change source z • integerFeedbackStressRead j (((H label (path z)).1 + (H (-label) (path z)).1).bilinearComp
+      (fderiv ℝ path z) (fderiv ℝ path z)) = _ ∧
+      source z • integerFeedbackStressRead j (((H (-label) (path z)).2 - (H label (path z)).2).bilinearComp
+      (fderiv ℝ path z) (fderiv ℝ path z)) = _
+    rw [df,eq.eq_of_nhds]
+    exact ⟨rfl,rfl⟩
+  have each (z : X) (hz : z ∈ U) : ∃ P : Set X, IsOpen P ∧ z ∈ P ∧
+      ForcingJet N v P {z} rows.1 rowFee ∧ ForcingJet N v P {z} rows.2 rowFee := by
+    obtain ⟨P,cost,op,mem,target,table,sum⟩ := windows z hz
+    have sub : ({z} : Set X) ⊆ P := singleton_subset_iff.mpr mem
+    have costNN (l) : 0 ≤ cost l := (table l).1.budget.2.1
+    have total : 0 ≤ ∑ l, cost l := Finset.sum_nonneg fun l _ => costNN l
+    have scaleNN : 0 ≤ 2*(2:ℝ)^N := by positivity
+    have cap (t : Key →₀ ℤ) : quarticSourcePrice ka ka ka N cost cost cost t 0 ≤ Q :=
+      (integerGramSourcePrice_le_slot_mass ka ka N cost cost costNN costNN t).2.trans
+        (mul_le_mul (mul_le_mul_of_nonneg_left sum scaleNN) sum total (mul_nonneg scaleNN nn))
+    have mask : ForcingJet N v P {z} source maskFee :=
+      cut.change_width enough (subset_univ P) (subset_univ {z})
+    have binary (t : Key →₀ ℤ) := quarticIntegerBinary_jet ka ka ka chart N v P {z} op sub
+      cost cost cost t 0 table (fun _ => table) (fun _ => table)
+    have left := ForcingJet.product op sub mask (ForcingJet.linear op sub (integerFeedbackStressRead j)
+      (ForcingJet.add op sub ((binary label).1.increase (cap label)) ((binary (-label)).1.increase (cap (-label)))))
+    have right := ForcingJet.product op sub mask (ForcingJet.linear op sub (integerFeedbackStressRead j)
+      (ForcingJet.sub op sub ((binary (-label)).2.increase (cap (-label))) ((binary label).2.increase (cap label))))
+    exact ⟨P,op,mem,ForcingJet.congr op sub left (fun y hy => (same y (target hy)).1),
+      ForcingJet.congr op sub right (fun y hy => (same y (target hy)).2)⟩
+  exact ⟨registered_owner_glue price (fun z hz => by
+      obtain ⟨P,op,mem,left,_⟩ := each z hz
+      exact ⟨P,op,mem,left⟩),
+    registered_owner_glue price (fun z hz => by
+      obtain ⟨P,op,mem,_,right⟩ := each z hz
+      exact ⟨P,op,mem,right⟩)⟩
+
+/-- The joined election pays the transported velocity and both actual
+folded rows on the open image of a contacting grid ball. Its containment
+in the closed room is provided by the owner grid price theorem. -/
+theorem registered_joined_owner_velocity
+    {site : Site} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+    {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
+    (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
+    (part : ReachedGaussianPartition rooms) (i : ↥part.labels)
+    (chart : L → M) (charted : ∀ a, (site.atlas.chart a).toPartialEquiv = extChartAt IM (chart a))
+    (covering : ∀ a, originalCutoffBody site.atlas chart a ⊆ interior (site.window a))
+    (phase : Key → M → ℝ) (wave : Key → ℝ) (W : Weight)
+    (grade depth : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {exponent : ℝ} (band : exponent = blockExponent stage ∨ exponent = blockExponent stage + 2*par.β)
+    (rate : ForcingSeedRate) :
+    let m := quarticFeedbackBase grade depth 0
+    let actual := site.withMaterialPhases phase wave
+    let τ := par.β+par.η
+    (∀ j : Fin 3, ∀ y : ℝ, (y = blockExponent stage ∨ y = blockExponent stage+2*par.β) →
+      ∀ o : L, ∀ z ∈ site.obs o,
+      let width : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      actual.observedVelocityWindow W o (quarticFeedbackSourceOrder grade depth j) width rate τ 0 z) →
+    ∀ (O : Set X), O ⊆ closedBall (rooms i.val).center (part.width i.val) →
+    ∀ (source : X → ℝ) {C : ℝ} {mesh : Pos}, ForcingJet (m+4) mesh univ univ source C →
+    let a := owner i.val
+    let j := (rooms i.val).normal.stress
+    let e := site.chart a
+    let d : Pos := ⟨Real.sqrt (site.amplitude^exponent),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let v : Pos := ⟨(d:ℝ)^2,pow_pos d.2 2⟩
+    let tab := WeightCarrierTable.integer W.weight W.label (actual.phase a) (actual.wavelength a)
+    let ka := W.carriers (actual.phase a) (actual.wavelength a)
+    let fee := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ (m+3):ℝ) *
+      rate.value site.amplitude site.δ τ 0
+    let Q := (2*(2:ℝ)^(m+3))*fee*fee
+    let maskFee := (max 1 ((v:ℝ)/(mesh:ℝ)))^(m+3)*C
+    let rowFee := (2:ℝ)^(m+3)*maskFee*(‖integerFeedbackStressRead j‖*(Q+Q))
+    FullVelocityJetTable tab e (m+3) v O O (fun _ => fee) ∧
+    ∀ label : Key →₀ ℤ,
+      let rows := quarticFoldedSourceRows j ka ka ka e e label 0 source
+      ForcingJet (m+3) v O O rows.1 rowFee ∧ ForcingJet (m+3) v O O rows.2 rowFee := by
+  intro m actual τ velocity O held source C mesh cut a j e d v tab ka fee Q maskFee rowFee
+  have carry (o : L) : tsupport (site.atlas.part o) ⊆ site.window o :=
+    (registered_part_carried site.atlas chart charted o).trans ((covering o).trans interior_subset)
+  have inside : O ⊆ CenteredGaussianMenu.sourceInterior site a :=
+    fun _ hz => (rooms i.val).source (subset_closure ((part.buffer i.val).2 (held hz)).1)
+  have he : 0 ≤ exponent := by
+    rcases band with eq|eq <;> rw [eq] <;> linarith only [blockExponent_pos stage,par.beta_pos]
+  have small : (d:ℝ) ≤ 1 := by
+    simpa only [d,Real.sqrt_one] using Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small he)
+  have narrow : (v:ℝ) ≤ d := by
+    change (d:ℝ)^2 ≤ d
+    rw [pow_two]
+    exact mul_le_of_le_one_right d.2.le small
+  have order : m+3 ≤ quarticFeedbackSourceOrder grade depth 0 := Nat.le_add_right _ _
+  exact registered_owner_folded_velocity (rate:=rate) (τ:=τ) site phase wave W carry a inside order
+    narrow (narrow.trans small) j source (Nat.le_succ _) cut (velocity 0 exponent band)
+
+#print axioms registered_owner_velocity_at_sample
+#print axioms registered_owner_velocity_window
+#print axioms registered_owner_folded_velocity
+#print axioms registered_joined_owner_velocity
+
 end RegisteredJoinedSlot
 
 /-- Form one physical cover and pay for it by the sum of the two
