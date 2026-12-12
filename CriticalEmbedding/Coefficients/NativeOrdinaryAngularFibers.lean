@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P04.OpenedPhysicalKernels
 import CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 /-! Parameterize all the ordinary angular directions along the selected
 time curve, retaining a fixed right inverse for the four Schur equations.
@@ -183,12 +184,25 @@ theorem original_angular_free_dimension (B : X →L[ℝ] H) (K : Submodule ℝ X
   have equivalence : (B.ker →ₗ[ℝ] B.rangeᗮ) ≃ₗ[ℝ] (B.ker →L[ℝ] B.rangeᗮ) :=
     LinearMap.toContinuousLinearMap
   have bill : finrank ℝ (B.ker →L[ℝ] B.rangeᗮ)=4 := by
-    rw [←equivalence.finrank_eq,Module.finrank_linearMap,two,cok] <;> norm_num
+    rw [←equivalence.finrank_eq,Module.finrank_linearMap ℝ ℝ B.ker B.rangeᗮ,two,cok] <;> norm_num
   have full : N.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr onto
-  have total := N.toLinearMap.finrank_range_add_finrank_ker
+  have total : finrank ℝ N.toLinearMap.range + finrank ℝ N.ker = finrank ℝ K :=
+    N.toLinearMap.finrank_range_add_finrank_ker
   rw [full,finrank_top,bill] at total
   omega
 
+private theorem angular_graph_nulls (B C : X →L[ℝ] H)
+    (hp : (rankQBlockA B C).IsInvertible) (hz : rankQSchur B C = 0)
+    (v : B.ker) (u : B.rangeᗮ) :
+    C (rankQKernelGraph B C v) = 0 ∧ ∀ x, ⟪schurCokernelGraph B C u,C x⟫_ℝ = 0 := by
+  constructor
+  · exact (rankQKernelGraph_mem_ker_iff B C hp v).mpr (by simp only [hz, ContinuousLinearMap.zero_apply])
+  · intro x
+    rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil B C hp,hz]
+    simp
+
+set_option maxHeartbeats 2400000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- Every nearby ordinary angle in the full pivot slice has a unique free
 coordinate. At free coordinate zero the central time curve, both right
 vectors and both left vectors agree exactly with the input germ. -/
@@ -275,20 +289,15 @@ theorem original_ordinary_free_angle_rows
     have st := (contDiffAt_snd.comp z contDiffAt_fst : ContDiffAt ℝ ∞ (fun w : (P×ℝ)×V => w.1.2) z)
     have sr : ContDiffAt ℝ ∞ C z := h.1.2.comp z (contDiffAt_fst.prodMk data.1)
     have zeroS : rankQSchur B (C z) = 0 := data.2
-    have kr (i : Fin 2) : C z (right z i) = 0 := by
-      apply (rankQKernelGraph_mem_ker_iff B (C z) h.2 (rankQKernelProjection B (r z.1.2 i))).mpr
-      simp only [zeroS, ContinuousLinearMap.zero_apply]
-    have kl (i : Fin 2) (x : X) : ⟪left z i,C z x⟫_ℝ = 0 := by
-      dsimp only [left]
-      rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ h.2,zeroS]
-      simp
+    have nulls (i : Fin 2) := angular_graph_nulls B (C z) h.2 zeroS
+      (rankQKernelProjection B (r z.1.2 i)) (B.rangeᗮ.orthogonalProjectionOnto (l z.1.2 i))
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun w : (P×ℝ)×V => B.rangeᗮ.orthogonalProjectionOnto (l w.1.2 i))
       (fun w : (P×ℝ)×V => rankQKernelProjection B (r w.1.2 i)) z sr
       (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.2.2.1 i).comp z st))
       ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.2.1 i).comp z st)) h.2
     exact ⟨fun i => (lifts i).1,fun i => (lifts i).2,(schur_zero_iff_ordinary B (C z) h.2 two).mp data.2,
-      kr,kl⟩
+      fun i => (nulls i).1,fun i => (nulls i).2⟩
   refine ⟨R,hR,angle,right,left,original_angular_free_dimension B K N onto sq two,recover,?_,?_,?_⟩
   · filter_upwards [anchor,pivotLine,reference] with t ha hp hr
     have here : C ((c,t),(0:V))=C₀ t := by simp only [C,act,operator,ha,Submodule.coe_zero,add_zero,C₀]
