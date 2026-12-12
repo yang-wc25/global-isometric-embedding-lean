@@ -283,8 +283,8 @@ private theorem fundedChartSpecialize
   intro fund positive
   delta fundedChartResponse
   intro inv
-  refine transferFundedPrices (Lab := Label four) (offer fund positive) ?_
-  intro coef proj mask works
+  obtain ⟨coef,coefPos,proj,projPos,mask,works⟩ := offer fund positive
+  refine ⟨coef,coefPos,proj,projPos,mask,?_⟩
   intro slots cov initial u b δ hu hb hi door source r rp slope cap small slopePos T cols F heights μp st ctr bank pre post
     doors readings L physical phase size main charges paid bounded center radius fits below narrow height
     a' inversePrice mprice base w
