@@ -1,3 +1,4 @@
+import CriticalEmbedding.Endpoint.FundedPairInvoices
 import CriticalEmbedding.Coefficients.NativePhysicalChartRates
 import CriticalEmbedding.Coefficients.NativeElectedTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativePrefixHeightBudget
@@ -350,3 +351,275 @@ theorem funded_last_map_height (t : Fin (bCount+1) → ℝ) (base : Installation
     Reference.Draft.heightMargins (Pheight ∘ physical) d₁ cb db) hd) place.height_margin
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Stress NativeStress
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance chart0_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance chart0_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance chart0_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => (Fin (n/20) → Real.Angle)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance chart0_oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance chart0_oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance chart0_oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+section
+open Convergence.Smoothing
+open Installation.PolarGap Installation.FiniteInstallationFamily Installation.NativeAccelerationJets
+variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+
+-- The width recursion needs only the nesting inequalities.
+private theorem bufferedPreviousWidth {m : ℕ}
+    (base₀ : Installation.FiniteInstallationFamily.Scale)
+    (r₀ : Fin m → Installation.FiniteInstallationFamily.Scale)
+    (nest : ∀ i, (r₀ i : ℝ) ≤ previousWidth base₀ r₀ i.val)
+    (j : ℕ) (hj : j ≤ m) : (previousWidth base₀ r₀ j : ℝ) ≤ base₀ := by
+  induction j with
+  | zero => exact le_rfl
+  | succ j ih =>
+    let i : Fin m := ⟨j,hj⟩
+    rw [show j+1=i.val+1 from rfl,previousWidth_succ]
+    exact (nest i).trans (ih (Nat.le_of_lt i.isLt))
+
+-- Transport a slot bill without rewriting under the concrete chart reader.
+private theorem bufferedReadAtMark {X Z : Type*} {a b : X}
+    (slotAt : X → Z) (same : a = b) {P Q : Z → Prop}
+    (slotEquiv : ∀ z, P z ↔ Q z) (bound : P (slotAt a)) : Q (slotAt b) :=
+  (slotEquiv (slotAt b)).mp ((congrArg (fun x => P (slotAt x)) same).mp bound)
+
+private theorem bufferedCutBounds {b₀ pulse₀ term₀ slotMax feeMax covMax : ℝ}
+    (small : b₀ ≤ min slotMax (min feeMax covMax)) (slotOne : slotMax ≤ 1)
+    (pulseBase : pulse₀ ≤ b₀) (termPulse : term₀ ≤ pulse₀) :
+    (b₀ ≤ slotMax ∧ b₀ ≤ feeMax ∧ b₀ ≤ covMax) ∧ pulse₀ ≤ 1 ∧ term₀ ≤ 1 := by
+  have hs : b₀ ≤ slotMax := small.trans (min_le_left _ _)
+  have hv : b₀ ≤ min feeMax covMax := small.trans (min_le_right _ _)
+  have hp : pulse₀ ≤ 1 := pulseBase.trans (hs.trans slotOne)
+  exact ⟨⟨hs,hv.trans (min_le_left _ _),hv.trans (min_le_right _ _)⟩,hp,termPulse.trans hp⟩
+
+private theorem bufferedPrefixTransfer {m k : ℕ} (U : PrefixChartCollars atlas m)
+    (recipe₀ : Recipe M m k) (bank₀ bank₁ : InitialColumns M (criticalDim n) m k)
+    (init₀ init₁ : M → Target) (hb : bank₀ = bank₁) (hg : init₀ = init₁)
+    {J : ℕ} {t : Fin (m+1) → ℝ} {τ target A : ℝ}
+    {base : Installation.FiniteInstallationFamily.Scale}
+    {width : Fin m → Installation.FiniteInstallationFamily.Scale}
+    {p e : Installation.FiniteInstallationFamily.Scale} {upper lower stages price err : ℝ}
+    (hp : NativePrefixPayment U recipe₀ bank₁ init₁ J t τ target A base width p e)
+    (hf : FixedPrefixChartPrices U recipe₀ bank₁ init₁ J t τ target A base width p upper lower stages price err) :
+    NativePrefixPayment U recipe₀ bank₀ init₀ J t τ target A base width p e ∧
+    FixedPrefixChartPrices U recipe₀ bank₀ init₀ J t τ target A base width p upper lower stages price err := by
+  cases hb
+  cases hg
+  exact ⟨hp,hf⟩
+
+end
+
+#print axioms bufferedPreviousWidth
+#print axioms bufferedReadAtMark
+#print axioms bufferedCutBounds
+#print axioms bufferedPrefixTransfer
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance chart2_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance chart2_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance chart2_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+
+open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
+open Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.DonorGramJets
+open Installation.PulseStageMetricBudget Installation.FiniteStageMetricBudget Correction.Phase1
+open GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
+
+section PaymentReduction
+open scoped BigOperators Classical
+local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
+universe uExtendedOrd uExtendedFiber
+
+private abbrev PaymentFiber (B : Type) :=
+  PiLp 2 (fun _ : PUnit.{uExtendedFiber+1} => B)
+
+private def paymentFiberEquiv {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B] :
+    PaymentFiber.{uExtendedFiber} B ≃ₗᵢ[ℝ] B where
+  toFun x := x PUnit.unit
+  invFun b := WithLp.toLp 2 (fun _ => b)
+  left_inv x := by
+    apply (WithLp.ext_iff 2).mpr
+    funext i
+    cases i
+    rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  norm_map' x := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [PiLp.norm_sq_eq_of_L2,Fintype.sum_unique] <;> rfl
+
+private def paymentRead {k : ℕ} {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B] :
+    WithLp 2 (Eu k × PaymentFiber.{uExtendedFiber} B) →ₗᵢ[ℝ] WithLp 2 (Eu k × B) :=
+  (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ (Eu k))
+    (paymentFiberEquiv.{uExtendedFiber} (B := B))).toLinearIsometry
+
+/-- Reparametrizing the weak fibre by an isometry preserves its projection. -/
+private theorem paymentProjection {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B]
+    [CompleteSpace B] {k N : ℕ} (L : WithLp 2 (Eu k × B) →ₗᵢ[ℝ] Eu N) :
+    let Q := (terminalWeakReader L).toContinuousLinearMap
+    let R := (terminalWeakReader (L.comp paymentRead.{uExtendedFiber})).toContinuousLinearMap
+    R.comp R.adjoint = Q.comp Q.adjoint := by
+  intro Q R
+  let e := paymentFiberEquiv.{uExtendedFiber} (B := B)
+  apply ContinuousLinearMap.ext
+  intro x
+  change Q (e ((Q.comp (e : PaymentFiber.{uExtendedFiber} B →L[ℝ] B)).adjoint x)) =
+    Q (Q.adjoint x)
+  rw [ContinuousLinearMap.adjoint_comp, LinearIsometryEquiv.adjoint_eq_symm] <;>
+    exact congrArg Q (e.apply_symm_apply (Q.adjoint x))
+
+private def paymentFourier {Reg Res Mode X : Type} {W : X → Type}
+    (T : TerminalFourierData Reg Res Mode X W) :
+    TerminalFourierData Reg Res Mode X (fun x => PaymentFiber.{uExtendedFiber} (W x)) :=
+  ⟨T.slow,T.primaryU,T.primaryV,T.residualRow,
+    fun i x j => WithLp.toLp 2 (fun _ => T.cosAccel i x j),
+    fun i x j => WithLp.toLp 2 (fun _ => T.sinAccel i x j)⟩
+
+private def paymentDebit {Ord Res Axis Mode Site X : Type}
+    (debit : SlowDebit.FourPartData Ord Res Axis Mode Site X) :
+    SlowDebit.FourPartData (ULift.{uExtendedOrd} Ord) Res Axis Mode Site X :=
+  ⟨debit.ordinary.map ⟨ULift.up, fun _ _ h => congrArg ULift.down h⟩,
+    debit.residual,debit.axes,debit.modes,debit.sites,
+    debit.ordinaryRatio ∘ ULift.down,debit.pulseRatio,debit.terminalRatio,debit.masterAmplitude,
+    debit.ordinaryWeight ∘ ULift.down,debit.ordinaryPhase ∘ ULift.down,
+    debit.pulseAmplitude,debit.pulseEnergy,debit.pulsePhase,debit.residualMask,
+    debit.residualEnergy,debit.residualPhase,debit.cutoff,debit.code,debit.primaryU,debit.primaryV⟩
+
+private theorem paymentPacketEq.{uOrd,uFiber} {n N m : ℕ} {Reg Ord Res Axis Mode Site : Type} [Fintype Reg]
+    {W : Eu n → Type} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+    [∀ x, CompleteSpace (W x)] (T : TerminalFourierData Reg Res Mode (Eu n) W)
+    (data : SlowDebit.FourPartData Ord Res Axis Mode Site (Eu n))
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Axis → Fin (m+1)) :
+    carriedMainPacket (paymentFourier.{uFiber} T) (paymentDebit.{uOrd} data)
+      (fun x => (L x).comp paymentRead.{uFiber}) receive = carriedMainPacket T data L receive := by
+  unfold carriedMainPacket Installation.TerminalMetricBudget.InstalledPacket.packet
+  congr 1
+  all_goals first
+    | rfl
+    | (funext i; cases i <;> rfl)
+    | (funext i x; cases i <;> first | rfl | exact paymentProjection.{uFiber} (L x))
+
+variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
+variable («D» : NativeInventory 𝓘(ℝ,Eu n) M n pos)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Ax" => Fin («D».beforePulse+1)
+local notation "Src" => Eu n
+local notation "Groups" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+
+/-- Restrict a polymorphic payment statement to the finite installation.
+The lifted ordinary labels are absent from the event table. A single copy of
+the weak fibre keeps every actual acceleration and projection. -/
+theorem finiteInstallationPaymentFirsts {Nmin : Fin 2 → ℕ}
+    {z : NativeInteger n pos Nmin} {choices : MasterChoices n}
+    {raw : «D».Inputs → M → ℝ} {sf : OldLine n → M → ℝ} {cut η : Site → M → ℝ}
+    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((«D».beforePulse+1)*colors n) → ℝ}
+    {ψ : Groups → Fin 2 → M → ℝ} {ε : ℝ} {Φ : M → Ax → ℝ}
+    (h : WholePaymentFirsts.{_,uExtendedOrd,uExtendedFiber} «D» z choices raw sf cut η C code ψ ε Φ) :
+    WholePaymentFirsts.{_,0,0} «D» z choices raw sf cut η C code ψ ε Φ := by
+  classical
+  unfold WholePaymentFirsts
+  intro G V N Ord W nw iw cw T debit L strength e chart inv data F old pairs recvs physical initial price width v y hy target evt c
+  let W' (x : Src) := PaymentFiber.{uExtendedFiber} (W x)
+  let T' := paymentFourier.{uExtendedFiber} T
+  let debit' := paymentDebit.{uExtendedOrd} debit
+  let L' (x : Src) : WithLp 2 (Eu («D».beforePulse+1) × W' x) →ₗᵢ[ℝ] Eu N :=
+    (L x).comp paymentRead.{uExtendedFiber}
+  let data' := nativeSiteMenu «D» (withNativeResidualMasks «D» debit' sf η inv) cut inv C V
+  let F' := registeredTerminalFourier «D» T' z raw inv
+  have mainEq : carriedMainPacket F' data' L' id = carriedMainPacket F data L id :=
+    paymentPacketEq.{uExtendedOrd,uExtendedFiber} F data L id
+  -- The price and width fields do not enter the first-derivative identity.
+  -- The projected funding plans agree on each actual pair and receiver.
+  have paid := h T' debit' L' strength e chart physical initial
+    (fun _ => 0) (fun _ => initial.scale) y hy target evt c
+  dsimp only [carriedTerminalWindow] at paid
+  rw [mainEq] at paid
+  rcases evt with ⟨⟨⟨i,hi⟩,⟨j,hj⟩⟩,ch⟩ | ⟨⟨i,hi⟩,ch⟩
+  · cases i <;> cases j <;> exact paid
+  · cases i <;> exact paid
+
+end PaymentReduction
+
+#print axioms paymentFiberEquiv
+#print axioms paymentRead
+#print axioms paymentProjection
+#print axioms paymentFourier
+#print axioms paymentDebit
+#print axioms paymentPacketEq
+#print axioms finiteInstallationPaymentFirsts
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
