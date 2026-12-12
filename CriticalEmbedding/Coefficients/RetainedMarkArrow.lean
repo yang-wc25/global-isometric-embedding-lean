@@ -57,6 +57,46 @@ private def retainRestrictedTotal :
       continuous_subtype_val.comp (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
     exact (((c.prodMk (continuous_snd.comp continuous_subtype_val)).subtype_mk _).subtype_mk _).subtype_mk _
 
+private abbrev RetBig := {v : Atlas.PullbackTotal S p // v.val.1 ∈ W}
+private abbrev RetSmall := {v : {u : Atlas.PullbackTotal S p // u.val.1 ∈ U} // v.val.val.1 ∈ W}
+private def retainedBigNeg (v : RetBig S p W) : RetBig S p W :=
+  ⟨Atlas.pullbackNeg S p v.val,v.property⟩
+private def retainedSmallNeg (v : RetSmall S p U W) : RetSmall S p U W :=
+  ⟨⟨Atlas.pullbackNeg S p v.val.val,v.val.property⟩,v.property⟩
+private def retainedKeep (v : RetSmall S p U W) : RetBig S p W :=
+  ⟨v.val.val,v.property⟩
+
+variable {C Z : Type} [TopologicalSpace C] [TopologicalSpace Z]
+  (j : C → Z) (cj : Continuous j) (m : Z → X)
+
+private def retainedSquareData : Prop :=
+  ∃ (small : RetSmall S p U W ≃ₜ Atlas.PullbackTotal S (m ∘ j))
+    (big : RetBig S p W ≃ₜ Atlas.PullbackTotal S m),
+    (∀ t,small (retainedSmallNeg S p U W t) = Atlas.pullbackNeg S (m ∘ j) (small t)) ∧
+    (∀ t,big (retainedBigNeg S p W t) = Atlas.pullbackNeg S m (big t)) ∧
+    (∀ t,(small t).val.2 = t.val.val.val.2) ∧
+    (∀ t,(big t).val.2 = t.val.val.2) ∧
+    ∀ t,big (retainedKeep S p U W t) = Atlas.markInclusion j cj S m (small t)
+
+private theorem retainedSquareOfBase
+    (a : {v : U // v.val ∈ W} ≃ₜ C) (b h : W ≃ₜ Z)
+    (over : ∀ x, b x = h x)
+    (square : ∀ x : {v : U // v.val ∈ W}, b ⟨x.val.val,x.property⟩ = j (a x))
+    (read : ∀ z, p (h.symm z).val = m z) :
+    retainedSquareData S p U W j cj m := by
+  have mb (v : W) : p v.val = m (b v) :=
+    (congrArg (fun r : W => p r.val) (h.symm_apply_apply v)).symm.trans
+      ((read (h v)).trans (congrArg m (over v).symm))
+  have ma (v : {u : U // u.val ∈ W}) : p v.val.val = (m ∘ j) (a v) :=
+    (mb ⟨v.val.val,v.property⟩).trans (congrArg m (square v))
+  let small := (retainRestrictedTotal S p U W).trans
+    (Atlas.reindexBase S (fun v : {u : U // u.val ∈ W} => p v.val.val) (m ∘ j) a ma)
+  let big := (retainTotal S p W).trans (Atlas.reindexBase S (fun v : W => p v.val) m b mb)
+  unfold retainedSquareData
+  refine ⟨small,big,fun _ => rfl,fun _ => rfl,fun _ => rfl,fun _ => rfl,?_⟩
+  intro t
+  exact Subtype.ext (Prod.ext (square (retainRestrictedTotal S p U W t).val.1) rfl)
+
 end RestrictTotal
 
 open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -181,27 +221,13 @@ local notation "μ" => discriminantMark (f := f) (lo := lo) (hi := hi) (code := 
 local notation "incl" => (⟨fDisc,by exact Continuous.subtype_mk (Continuous.subtype_mk
   (Continuous.prodMk (Continuous.comp continuous_subtype_val continuous_subtype_val) continuous_const) _) _⟩ :
   C(↥SmallΔ,↥BigΔ))
-local notation "largeL" => largeRetainedLift (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R S
-local notation "smallL" => smallRetainedLift (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R S
-local notation "keep" => (fun t : U₀ => (⟨Subtype.val (Subtype.val t),Subtype.property t⟩ : W₀))
-local notation "bigFlip" => (fun t : W₀ => (⟨⟨(Prod.fst (Subtype.val (Subtype.val t)),S.deck (Prod.snd (Subtype.val (Subtype.val t)))),Subtype.property (Subtype.val t)⟩,Subtype.property t⟩ : W₀))
-local notation "smFlip" => (fun t : U₀ => (⟨⟨⟨(Prod.fst (Subtype.val (Subtype.val (Subtype.val t))),S.deck (Prod.snd (Subtype.val (Subtype.val (Subtype.val t))))),Subtype.property (Subtype.val (Subtype.val t))⟩,
-  Subtype.property (Subtype.val t)⟩,Subtype.property t⟩ : U₀))
-
 include hR hf hs frames in
 /-- The very two retained lifts of the marked deformation and deletion
 calculation are homeomorphic to the fiber products on the physical
 discriminants. Both vertical maps retain each individual cover point. -/
 theorem retained_mark_arrow_square :
-    ∃ (small : U₀ ≃ₜ Atlas.PullbackTotal S (μ ∘ fDisc))
-      (big : W₀ ≃ₜ Atlas.PullbackTotal S μ),
-      (∀ t,small (smFlip t)=Atlas.pullbackNeg S (μ ∘ fDisc) (small t)) ∧
-      (∀ t,big (bigFlip t)=Atlas.pullbackNeg S μ (big t)) ∧
-      (∀ t,(small t).val.2=t.val.val.val.2) ∧
-      (∀ t,(big t).val.2=t.val.val.2) ∧
-      ∀ t,big (keep t)=Atlas.markInclusion fDisc (incl).continuous S μ (small t) := by
+    retainedSquareData S (fun y : EnergyInc => y.val.1)
+      {y | y.val.2.2 = 0} {y | y.val.2 ∉ Bad IdP} fDisc (incl).continuous μ := by
   have rel := retained_discriminant_square (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R metric η frames hR hf hs basis
   refine Exists.elim rel ?_
@@ -210,18 +236,9 @@ theorem retained_mark_arrow_square :
   intro b' facts
   let h := retainedEnergyDiscriminantEquiv (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R metric η frames hR hf hs basis
-  have reads (p : BigΔ) : bigMark (h.symm p) = μ p := rfl
-  have markB (v : BigJ) : bigMark v = μ (b' v) := by
-    have eq : b' v = h v := Subtype.ext (Subtype.ext (facts.1 v))
-    exact (congrArg bigMark (h.symm_apply_apply v)).symm.trans
-      ((reads (h v)).trans (congrArg μ eq.symm))
-  have markA (v : SmallJ) : smMark v = μ (fDisc (a v)) :=
-    (markB (fInc v)).trans (congrArg μ (facts.2.2 v))
-  let small := (smallL).trans (Atlas.reindexBase S smMark (μ ∘ fDisc) a markA)
-  let big := (largeL).trans (Atlas.reindexBase S bigMark μ b' markB)
-  refine ⟨small,big,fun _ => rfl,fun _ => rfl,fun _ => rfl,fun _ => rfl,?_⟩
-  intro t
-  exact Subtype.ext (Prod.ext (facts.2.2 (smallL t).val.1) rfl)
+  exact retainedSquareOfBase S (fun y : EnergyInc => y.val.1)
+      {y | y.val.2.2 = 0} {y | y.val.2 ∉ Bad IdP} fDisc (incl).continuous μ
+      a b' h (fun v => Subtype.ext (Subtype.ext (facts.1 v))) facts.2.2 (fun _ => rfl)
 
 end Reordering
 
