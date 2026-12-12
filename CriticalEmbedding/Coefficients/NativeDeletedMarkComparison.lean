@@ -66,6 +66,19 @@ theorem signed_marked_inclusion_after_removal (bad : Set Inc) {b : ℕ} (cover :
     inferInstanceAs (IsIso (signedPullbackHomologyIso A kernel row c radius «π» flip overBase k).hom)
   exact ⟨hU,hW,retainedSigned_isIso σ τ incl deckEq U W iU iW keep k hU hW whole⟩
 
+/-- The three isomorphisms on the retained orientation cover. Kept
+reducible so that both the vertical maps and the bottom arrow have
+the exact original signed chain complexes. -/
+abbrev retainedMarkedComparison
+    (BadSet : Set ((OldLine n → EnergyColumnSpace E) × (J → V →L[ℝ] E))) (k : ℕ) : Prop :=
+    let U : Set S := {v | (v.val.val.1.val.2.1,v.val.val.1.val.2.2)∉BadSet}
+    let W : Set L := {v | (v.val.1.val.2.1,v.val.1.val.2.2)∉BadSet}
+    let iU : SignedExcision.Invariant σ U := fun _ => Iff.rfl
+    let iW : SignedExcision.Invariant τ W := fun _ => Iff.rfl
+    let keep : MapsTo incl U W := fun _ h => h
+    IsIso (signedEmbedding σ U iU k) ∧ IsIso (signedEmbedding τ W iW k) ∧
+      IsIso (homologyMap (retainedSignedMap σ τ incl deckEq U W iU iW keep) k)
+
 private theorem signed_marked_of_four
     (BadSet : Set ((OldLine n → EnergyColumnSpace E) × (J → V →L[ℝ] E)))
     {b : ℕ} (cover : IsCoveringMap «π») {P Q : Prop}
@@ -73,13 +86,7 @@ private theorem signed_marked_of_four
       SimplexRemoval {p : {y : Inc // y.val.2.2=0} | (p.val.val.2.1,p.val.val.2.2)∈BadSet} b ∧
       SimplexRemoval {p : Inc | (p.val.2.1,p.val.2.2)∈BadSet} b)
     (k : ℕ) (fee : k+1<b) :
-    let U : Set S := {v | (v.val.val.1.val.2.1,v.val.val.1.val.2.2)∉BadSet}
-    let W : Set L := {v | (v.val.1.val.2.1,v.val.1.val.2.2)∉BadSet}
-    let iU : SignedExcision.Invariant σ U := fun _ => Iff.rfl
-    let iW : SignedExcision.Invariant τ W := fun _ => Iff.rfl
-    let keep : MapsTo incl U W := fun _ h => h
-    IsIso (signedEmbedding σ U iU k) ∧ IsIso (signedEmbedding τ W iW k) ∧
-      IsIso (homologyMap (retainedSignedMap σ τ incl deckEq U W iU iW keep) k) :=
+    retainedMarkedComparison A kernel row c radius «π» flip overBase BadSet k :=
   signed_marked_inclusion_after_removal A kernel row c radius «π» flip overBase
     {p : Inc | (p.val.2.1,p.val.2.2)∈BadSet} cover h.2.2.1 h.2.2.2 k fee
 
@@ -210,20 +217,10 @@ theorem original_retained_orientation_homology
     let «π» : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
     let flip : C(T.Total,T.Total) := ⟨T.deck,T.continuous_deck⟩
     let overBase : ∀ o,«π» (flip o)=«π» o := fun _ => rfl
-    let S := smallPullbackDeck (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip overBase
-    let L := pullbackDeck (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip overBase
-    let f₀ := TopCat.ofHom (pullbackSmallEquiv (SparseIntegerCharacters.oldRows z) K Rows c R «π»).toFun
-    let hf₀ := pullbackDeck_forward (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip overBase
-    let U : Set {v : MarkedPullback (SparseIntegerCharacters.oldRows z) K Rows c R «π» // PullbackSmall (SparseIntegerCharacters.oldRows z) K Rows c R «π» v} :=
-      {v | (v.val.val.1.val.2.1,v.val.val.1.val.2.2)∉Bad IdP}
-    let W : Set (MarkedPullback (SparseIntegerCharacters.oldRows z) K Rows c R «π») := {v | (v.val.1.val.2.1,v.val.1.val.2.2)∉Bad IdP}
-    let iU : SignedExcision.Invariant S U := fun _ => Iff.rfl
-    let iW : SignedExcision.Invariant L W := fun _ => Iff.rfl
-    let keep : MapsTo f₀ U W := fun _ h => h
-    IsIso (signedEmbedding S U iU k) ∧ IsIso (signedEmbedding L W iW k) ∧
-      IsIso (homologyMap (retainedSignedMap S L f₀ hf₀ U W iU iW keep) k) := by
+    retainedMarkedComparison (E := Nrm x) (V := Old x) (J := J) (O := T.Total)
+      (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip overBase (Bad IdP) k := by
   intro T «π» flip overBase
-  exact signed_marked_of_four (E := Nrm x) (V := Old x) (J := J)
+  exact signed_marked_of_four (E := Nrm x) (V := Old x) (J := J) (O := T.Total)
     (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip overBase (Bad IdP) (b := n+6-(n+1-n/20)) T.isCoveringMap
     (original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
