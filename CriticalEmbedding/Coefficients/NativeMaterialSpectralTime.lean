@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets
 import CriticalEmbedding.Convergence.PhysicalAnalyticClass
@@ -30,9 +31,9 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Filter Function CriticalEmbedding.NewBatch06
 open scoped ComplexOrder Classical Topology ContDiff BigOperators Matrix.Norms.Elementwise
 
-variable {X ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] [Fintype ι] [DecidableEq ι]
+variable {X «ι» : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] [Fintype «ι»] [DecidableEq «ι»]
 local notation "D" => X×ℝ
-local notation "Cols" => Matrix ι (Fin 2) ℂ
+local notation "Cols" => Matrix «ι» (Fin 2) ℂ
 
 /-- The root time is selected once over an open parameter set. The closed
 bracket witnesses the inverse estimate; the price applies on balls in all
@@ -59,19 +60,19 @@ theorem original_material_time_window (pos neg : D → ℝ) (good : D → Prop) 
     {L t₀ R σ : ℝ} (ltime : L<t₀) (rtime : t₀<R) (slope : 0<σ) (f₀ : ℝ → ℝ)
     (floor : ∀ t∈Icc L R,σ≤deriv f₀ t) (hit : f₀ t₀=quadraticSurd q)
     (germ : (fun t => pos (c,t)/|neg (c,t)|) =ᶠ[𝓝 t₀] f₀)
-    (near : ∀ᶠ y in 𝓝 (c,t₀),good y ∧ neg y<0 ∧ ContDiffAt ℝ ∞ neg y ∧
+    («near» : ∀ᶠ y in 𝓝 (c,t₀),good y ∧ neg y<0 ∧ ContDiffAt ℝ ∞ neg y ∧
       ContDiffAt ℝ ∞ (fun v => pos v/|neg v|) y) :
     OriginalMaterialTimeWindow pos neg good c L t₀ R q := by
   let ratio (y : D) := pos y/|neg y|
   let center : D := (c,t₀)
-  have at₀ := near.self_of_nhds
+  have at₀ := «near».self_of_nhds
   have floor₀ : σ≤deriv (fun s => ratio (c,s)) t₀ := by
     change σ≤deriv (fun s => pos (c,s)/|neg (c,s)|) t₀
     rw [germ.deriv_eq]
     exact floor _ ⟨ltime.le,rtime.le⟩
   have hd := eventually_partial_deriv_gt_half ratio c t₀ (at₀.2.2.2.of_le (by norm_num))
     (slope.trans_le floor₀)
-  have common := near.and (hd.mono fun y hy => (div_le_div_of_nonneg_right floor₀ (by norm_num : (0:ℝ)≤2)).trans_lt hy)
+  have common := «near».and (hd.mono fun y hy => (div_le_div_of_nonneg_right floor₀ (by norm_num : (0:ℝ)≤2)).trans_lt hy)
   rw [nhds_prod_eq] at common
   obtain ⟨Q,hQ,J,hJ,rect⟩ := Filter.eventually_prod_iff.mp common
   obtain ⟨l,r,η,oldL,lt,tr,oldR,hη,low,high,inside⟩ :=
@@ -129,7 +130,7 @@ theorem original_material_time_window (pos neg : D → ℝ) (good : D → Prop) 
 closed material-time room. The chosen imaginary weight belongs to the same
 unscaled physical columns for every nearby material parameter. -/
 theorem original_phase_material_time_price
-    (P F : D → Cols) (s : ℝ → ℂ) (H₀ : ℝ → Matrix ι ι ℂ) (c : X) (t₀ : ℝ)
+    (P F : D → Cols) (s : ℝ → ℂ) (H₀ : ℝ → Matrix «ι» «ι» ℂ) (c : X) (t₀ : ℝ)
     (good : D → Prop) (localGood : ∀ᶠ y in 𝓝 (c,t₀),good y)
     (smooth : ∀ᶠ y in 𝓝 (c,t₀),ContDiffAt ℝ ∞ P y ∧ ContDiffAt ℝ ∞ F y)
     (ss : ∀ᶠ t in 𝓝 t₀,ContDiffAt ℝ ∞ s t) (small : ‖s t₀‖<1)
@@ -144,7 +145,7 @@ theorem original_phase_material_time_price
       let U := rightChartColumns (P (c,t)) (s t)
       let Z := sqrtWeightedColumns (phaseImaginaryWeight (H₀ t)) U
       spectralRatio (gramCross Z) (gramDet Z)=f₀ t) :
-    ∃ (θ : D → ℂ) (H : D → Matrix ι ι ℂ),
+    ∃ (θ : D → ℂ) (H : D → Matrix «ι» «ι» ℂ),
       (∀ᶠ t in 𝓝 t₀,θ (c,t)=s t) ∧
       let U (y : D) := rightChartColumns (P y) (θ y)
       let Z (y : D) := sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y)
@@ -178,6 +179,7 @@ set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 open Set Module Function Filter Bundle Manifold Matrix MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.Phase1 CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+open CriticalEmbedding.Coefficients.Continuation
 open Endpoint Convergence Convergence.Smoothing NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference Installation
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open NativeStress NativeStress.ElectedRows NativeStress.ElectedRows.PacketColumns
@@ -214,13 +216,13 @@ private theorem spectral_register_speed
 private theorem nominalAngularLine
     {X A Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (F : X × A × ℝ → Y) (read : Y →L[ℝ] ℝ) (u : X) (a ω : A) (t : ℝ)
+    (F : X × A × ℝ → Y) (read : Y →L[ℝ] ℝ) (u : X) (a «ω» : A) (t : ℝ)
     (dF : DifferentiableAt ℝ F (u,a,t)) :
-    HasDerivAt (fun h : ℝ => read (F (u,a+h • ω,t)))
-      (read (fderiv ℝ F (u,a,t) (0,ω,0))) 0 := by
-  let arc := fun h : ℝ => a+h • ω
-  have speed : HasDerivAt arc ω 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add a
+    HasDerivAt (fun h : ℝ => read (F (u,a+h • «ω»,t)))
+      (read (fderiv ℝ F (u,a,t) (0,«ω»,0))) 0 := by
+  let arc := fun h : ℝ => a+h • «ω»
+  have speed : HasDerivAt arc «ω» 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const «ω»).const_add a
   have ins := (hasFDerivAt_const (𝕜 := ℝ) u a).prodMk
     ((hasFDerivAt_id (𝕜 := ℝ) a).prodMk (hasFDerivAt_const (𝕜 := ℝ) t a))
   have tangent := dF.hasFDerivAt.comp a ins
@@ -232,6 +234,9 @@ private theorem nominalAngularLine
 
 
 section UnitKernelTransport
+
+set_option synthInstance.maxHeartbeats 150000
+set_option maxHeartbeats 2400000
 
 variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
   [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
@@ -912,7 +917,7 @@ def spatialRowJetScale {X A : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 private theorem spatialRowJetScale_power {X A : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup A] [NormedSpace ℝ A] (row : X→A) (x : X) (order i : ℕ)
-    (pos : 1≤i) (hi : i≤order) :
+    (pos : 1 ≤ i) (hi : i≤order) :
     ‖iteratedFDeriv ℝ i row x‖≤(spatialRowJetScale row x order)^i := by
   let d := spatialRowJetScale row x order
   have one : 1≤d := le_max_left _ _
@@ -949,7 +954,7 @@ theorem spatial_operator_comp_price {X A B : Type*}
   have outer (i : ℕ) (hi : i≤k) : ‖iteratedFDerivWithin ℝ i op U (row x)‖≤price := by
     rw [iteratedFDerivWithin_of_isOpen i openU hr]
     exact fees i hi
-  have inner (i : ℕ) (pos : 1≤i) (hi : i≤k) :
+  have inner (i : ℕ) (pos : 1 ≤ i) (hi : i≤k) :
       ‖iteratedFDerivWithin ℝ i row V x‖≤(spatialRowJetScale row x order)^i := by
     rw [iteratedFDerivWithin_of_isOpen i ov hv]
     exact spatialRowJetScale_power row x order i pos (hi.trans hk)
@@ -1185,7 +1190,7 @@ theorem FullMeanReaderJetPrice.spatial_demand_parts {X : Type*} [NormedAddCommGr
   have bound := (FullMeanReaderJetPrice.spatial metric positive row demand opened sr sd x hx J K hR hP k hk).2.2.2
   refine ⟨eq_sub_iff_add_eq.mp identity,?_,bound⟩
   rw [identity]
-  exact (norm_sub_le _ _).trans (add_le_add_left bound _)
+  exact (norm_sub_le _ _).trans (add_le_add le_rfl bound)
 
 /-- The two full demands of a spatially weighted chart are priced with
 the same previously bought K. All derivatives of its actual local weight
@@ -1361,8 +1366,8 @@ theorem FullMeanReaderJetPrice.dilated_weighted_demand_parts
   have mem : (0:X) ∈ φ ⁻¹' Ω := by
     change φ 0 ∈ Ω
     rwa [mid]
-  have r0 : FullMetricRowJetPrice metric J K ((row ∘ φ) 0) := by simpa only [comp_apply, mid] using hR
-  have p0 : FullMeanReaderJetPrice metric J K ((row ∘ φ) 0) := by simpa only [comp_apply, mid] using hP
+  have r0 : FullMetricRowJetPrice metric J K ((row ∘ φ) 0) := by simpa only [Function.comp_apply, mid] using hR
+  have p0 : FullMeanReaderJetPrice metric J K ((row ∘ φ) 0) := by simpa only [Function.comp_apply, mid] using hP
   have old := FullMeanReaderJetPrice.weighted_spatial_demand_parts metric positive
     (row ∘ φ) (demand ∘ φ) (weight ∘ φ) (opened.preimage φsmooth.continuous)
     (sr.comp φsmooth.contDiffOn (fun _ h => h)) (sd.comp φsmooth.contDiffOn (fun _ h => h))
@@ -1567,8 +1572,7 @@ theorem exists_weighted_frozen_projection_price (n₁ p₁ J : ℕ) (a P : ℝ) 
   refine ⟨sProj.of_le (by simp),by positivity,?_⟩
   intro k hk x hx
   have xΩ := inside hx
-  have atA : A x ∈ family := ⟨by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
-    budget.2 0 (Nat.zero_le J) x hx, lower x hx⟩
+  have atA : A x ∈ family := ⟨by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using budget.2 0 (Nat.zero_le J) x hx, lower x hx⟩
   let φ := fun t : E n₁ => x + (v:ℝ) • t
   have center : φ 0=x := by simp [φ]
   have sφ : ContDiff ℝ ∞ φ := contDiff_const.add (contDiff_id.const_smul (v:ℝ))
@@ -1581,7 +1585,7 @@ theorem exists_weighted_frozen_projection_price (n₁ p₁ J : ℕ) (a P : ℝ) 
   have op (i : ℕ) (hi : i≤k) : ‖iteratedFDeriv ℝ i proj ((A ∘ φ) 0)‖≤total := by
     rw [comp_apply,center]
     exact (bound i _ atA).trans (term (hi.trans hk))
-  have jet (i : ℕ) (pos : 1≤i) (hi : i≤k) : ‖iteratedFDeriv ℝ i (A ∘ φ) 0‖≤H^i := by
+  have jet (i : ℕ) (pos : 1 ≤ i) (hi : i≤k) : ‖iteratedFDeriv ℝ i (A ∘ φ) 0‖≤H^i := by
     have paid := bounded_material_dilated_jet A hx budget i (hi.trans hk)
     have step : H≤H^i := by simpa only [pow_one] using (pow_le_pow_right₀ hH pos)
     exact paid.trans ((le_add_of_nonneg_left zero_le_one : P≤H).trans step)
@@ -1824,7 +1828,9 @@ theorem exists_scaled_normal_projection_jets (n₁ p₁ J:ℕ) (a P:ℝ) (ha:0<a
     calc
       _=g^(i+1)*(v:ℝ)*((v:ℝ)^i*‖iteratedFDeriv ℝ (i+2) F z‖):=by rw [mul_pow,pow_succ (v:ℝ) i];ring
       _≤g^J*(v:ℝ)*(μ*max H₀ H₁):=mul_le_mul
-        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hg hk) v.property.le) gain (by positivity) (by positivity)
+        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hg hk) v.property.le) gain
+        (mul_nonneg (pow_nonneg v.property.le _) (norm_nonneg _))
+        (mul_nonneg (pow_nonneg (zero_le_one.trans hg) _) v.property.le)
       _≤1:=by dsimp only [g]; linarith only [small,show (1+H₀)^J*(v:ℝ)*(μ*max H₀ H₁)=(v:ℝ)*μ*max H₀ H₁*(1+H₀)^J by ring]
       _≤_:=le_max_right _ _
 
@@ -1871,7 +1877,7 @@ theorem frozen_normal_positive_shape_jets {n₁ p₁ J:ℕ} (v:{r:ℝ // 0<r}) {
   have r0:0≤R:=mul_nonneg (norm_nonneg _) proj.2.1
   have sn:=budget_frozen_column w op inside _ u proj
   have sh:ContDiffOn ℝ ∞ hess Ω:=(sf.fderiv_of_isOpen op (m:=∞) (by simp)).fderiv_of_isOpen op (m:=∞) (by simp)
-  have sh' : ContDiffOn ℝ ∞ H Ω:=sh.const_smul _
+  have sh' : ContDiffOn ℝ ∞ H Ω:=sh.const_smul (μ⁻¹)
   have contract:‖pair‖≤1:=by
     unfold pair NewBatch09.normalHessianPair
     apply (ContinuousLinearMap.norm_precompR_le (E n₁) _).trans
