@@ -455,4 +455,38 @@ theorem firstTableTransportHeight {w₀ w₁ : M → CriticalEmbedding.E Q}
   subst w₁
   exact ⟨installed, by rw [len]; exact Nat.le_add_left 2 steps₀⟩
 
+theorem smooth_height_of_separating_scale {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {height : M → V} {s : ℝ}
+    (smooth : ContMDiff IM 𝓘(ℝ,V) ∞ (fun x => s • height x))
+    (separates : Injective (fun x => s • height x)) :
+    ContMDiff IM 𝓘(ℝ,V) ∞ height := by
+  by_cases hs : s = 0
+  · intro x
+    have eq : height = fun _ : M => height x := by
+      funext y
+      exact congrArg height (show y = x from separates (by simp [hs]))
+    rw [eq]
+    exact (show ContMDiff IM 𝓘(ℝ,V) ∞ (fun _ : M => height x) from contMDiff_const) x
+  · let L := s⁻¹ • ContinuousLinearMap.id ℝ V
+    have back : L ∘ (fun x => s • height x) = height := by
+      funext x
+      change s⁻¹ • (s • height x) = height x
+      rw [smul_smul,inv_mul_cancel₀ hs,one_smul]
+    exact back ▸ (L.contMDiff.comp smooth)
+
+theorem smooth_height_from_graph
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {a : ℕ} {height : M → CriticalEmbedding.E a} {s : ℝ}
+    {dist : M → M → ℝ} {cb db : ℝ}
+    (π₀ : Y →L[ℝ] CriticalEmbedding.E a) {F : M → Y}
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (margin : Draft.heightMargins (π₀ ∘ F) dist cb db)
+    (read : π₀ ∘ F = fun x => s • height x) :
+    ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E a) ∞ height := by
+  apply smooth_height_of_separating_scale (s:=s)
+  · rw [← read]
+    exact π₀.contMDiff.comp smooth
+  · rw [← read]
+    exact CriticalEmbedding.Reference.injective_of_heightMargins margin
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.AnalyticLemmas
