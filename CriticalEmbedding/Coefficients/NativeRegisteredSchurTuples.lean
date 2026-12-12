@@ -503,6 +503,14 @@ private theorem directionCompositionSmooth {Z A W V Y T : Type*}
     ContDiffOn ℝ ∞ (fun z => out.comp ((read z).comp ((frame z).comp split))) U :=
   contDiffOn_const.clm_comp (sr.clm_comp (sf.clm_comp contDiffOn_const))
 
+private theorem directionReadSmooth {Z X : Type*} (Y : Type*)
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (U : Set Z) (u : Z → X)
+    (su : ContDiffOn ℝ ∞ u U) :
+    ContDiffOn ℝ ∞ (fun z => ContinuousLinearMap.apply ℝ Y (u z)) U := by
+  let ev : X →L[ℝ] ((X →L[ℝ] Y) →L[ℝ] Y) := ContinuousLinearMap.apply ℝ Y
+  exact ev.contDiff.comp_contDiffOn su
+
 private theorem directionEvaluationSmooth {Z A W X T : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -513,7 +521,7 @@ private theorem directionEvaluationSmooth {Z A W X T : Type*}
     ContDiffOn ℝ ∞ (fun z => directionEvaluation out split (frame z) (u z)) U :=
   directionCompositionSmooth (V := OrdinaryBilinearForm X) (Y := X →L[ℝ] ℝ)
     out split U frame (fun z => directionApply X (u z)) sf
-    ((directionApply X).contDiff.comp_contDiffOn su)
+    (directionReadSmooth (X →L[ℝ] ℝ) U u su)
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -569,7 +577,7 @@ private theorem MaterialKernelPatch.direction_ranks (q : Parameter) (s : Point P
   have eq : read.range=C₀.ker := by
     let G := supportedKernelParametrization (BaseOp P) P.center_onto
       (P.compression (materialRawDecode (n := n) q,s.1))
-    refine (LinearMap.range_comp (P.formEquiv b s hs).toLinearMap G.toLinearMap).trans ?_
+    refine (LinearMap.range_comp G.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
     exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
       (P.cubicCompression_ker b q s hs imm).symm
   exact readRankOnKernel (S := C₀.ker) (materialGraphEvaluation F₀ g₀).toLinearMap
@@ -1937,7 +1945,7 @@ theorem MaterialKernelPatch.registeredOrderedFrame_image (q : Parameter) (s : Po
     exact graphFrameInjective j j.injective (P.rawRead (q,s.1)).1
   · let T₀ := supportedKernelParametrization (P.compression P.center) P.center_onto
       (P.compression (materialRawDecode (n := n) q,s.1))
-    refine (LinearMap.range_comp (P.formEquiv b s hs).toLinearMap T₀.toLinearMap).trans ?_
+    refine (LinearMap.range_comp T₀.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
     exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
       (P.cubicCompression_ker b q s hs imm).symm
 
