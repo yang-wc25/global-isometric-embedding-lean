@@ -88,7 +88,11 @@ theorem registered_raw_ball_residual_width (b : Basis (Fin n) ℝ (Eu n)) (φ ma
     registered_joint_slow_block_smooth b φ mask B L h U O openU atPoint hφ hm hB hL
   have hpartial h : ContDiffOn ℝ ∞ (fun z => (fderiv ℝ (M h) z).comp incl) O :=
     ((hs h).fderiv_of_isOpen openO (by simp) : ContDiffOn ℝ ∞ (fderiv ℝ (M h)) O).clm_comp contDiffOn_const
-  choose A hA using fun h => compact.exists_bound_of_continuousOn ((hpartial h).continuousOn.mono inside)
+  have bounds (h : Fin ((n+1).choose 2)) :
+      ∃ R : ℝ, ∀ z ∈ K, ‖(fderiv ℝ (M h) z).comp incl‖ ≤ R :=
+    compact.exists_bound_of_continuousOn (f := fun z => (fderiv ℝ (M h) z).comp incl)
+      ((hpartial h).continuousOn.mono inside)
+  choose A hA using bounds
   obtain ⟨R,hR,angle⟩ := registered_acceleration_readings_bounded (J:=J)
   let total : ℝ := 1 + ∑ h, max 0 (A h)
   have htotal : 0<total := add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun i _ => le_max_left _ _)
