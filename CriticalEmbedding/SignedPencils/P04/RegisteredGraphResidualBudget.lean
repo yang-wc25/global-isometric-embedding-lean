@@ -30,6 +30,11 @@ open CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Instal
 open CriticalEmbedding.Reference CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.Stress
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances InnerProductSpace
 
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
 variable {n : ℕ} {pos : 0<n} {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -40,7 +45,7 @@ private local instance (h : ℕ) : Fintype (RetainedPlanePoint h) := Fintype.ofF
 private local instance (h : ℕ) (hpos : 0<h) : Fintype (RetainedFlag (RetainedPlanePoint h) (oldRetainedLines h hpos)) :=
   Fintype.ofFinite _
 
-variable (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+variable («D» : NativeInventory I M n pos) (raw : «D».Inputs → M → ℝ)
   {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin)
 
 variable {N rest : ℕ}
@@ -53,7 +58,7 @@ theorem registered_graph_raw_ball_residual_budget (f : M → Eu N) (foot : Eu n 
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hR : ∀ j x, 0<R j x) (hRs : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (R j))
     (hχ : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (χ j)) (hA : ∀ j, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A j))
-    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (hsf : ∀ j, ContMDiff I 𝓘(ℝ) ∞ (sf j)) (hds : ∀ j, ContMDiff I 𝓘(ℝ) ∞ (ds j))
     (hr : ∀ j, ContMDiff I 𝓘(ℝ) ∞ (raw j)) (primal : Basis (Fin n) ℝ (Eu n))
     (frame : ∀ a, Eu rest ≃ₗᵢ[ℝ] normalSpace (I:=I) f a) (W : Set M)
@@ -63,8 +68,8 @@ theorem registered_graph_raw_ball_residual_budget (f : M → Eu N) (foot : Eu n 
     (range : MapsTo foot U W) (hp : ContDiffOn ℝ ∞ pulse U)
     (K : Set (Raw × Eu n)) (compact : IsCompact K) (inside : MapsTo Prod.snd K U) :
     let Ω := referenceNormalSprayGlobalFamily (I:=I) f (Prod.fst : M × ℝ → M) R χ A
-    let φ := fun j => installedOptionalScalar D raw z j ∘ foot
-    let mask := fun j => installedOptionalMask D sf ds j ∘ foot
+    let φ := fun j => installedOptionalScalar «D» raw z j ∘ foot
+    let mask := fun j => installedOptionalMask «D» sf ds j ∘ foot
     let B := fun j (a : Raw × Eu n) => Ω a.1 (foot a.2,pulse a.2) j
     let L := fun x => physicalFrameNormalReader (normalSpace (I:=I) f (foot x)) (frame (foot x))
     ∃ C : ℝ, 0<C ∧ ∀ η : ℝ, 0<η → ∃ width : ℝ, 0<width ∧
@@ -81,16 +86,16 @@ theorem registered_graph_raw_ball_residual_budget (f : M → Eu N) (foot : Eu n 
   have op : IsOpen O := isOpen_univ.prod openU
   have sndU : MapsTo Prod.snd O U := fun _ hw => hw.2
   have hφ (j) : ContDiffOn ℝ ∞ (φ j) U :=
-    ((installedOptionalScalar_smooth D raw z hr j).comp_contMDiffOn hfoot).contDiffOn
+    ((installedOptionalScalar_smooth «D» raw z hr j).comp_contMDiffOn hfoot).contDiffOn
   have hm (j) : ContDiffOn ℝ ∞ (mask j) U :=
-    ((installedOptionalMask_smooth D sf ds hsf hds j).comp_contMDiffOn hfoot).contDiffOn
+    ((installedOptionalMask_smooth «D» sf ds hsf hds j).comp_contMDiffOn hfoot).contDiffOn
   have hL₀ : ContDiffOn ℝ ∞ L U := physicalFrameNormalReader_smooth (fun x => normalSpace (I:=I) f (foot x))
     (fun x => frame (foot x)) U (fun i => ((axes i).comp hfoot range).contDiffOn)
   have hL : ContDiffOn ℝ ∞ (fun a : Raw × Eu n => L a.2) O := hL₀.comp contDiff_snd.contDiffOn sndU
   have hs : ContMDiffOn 𝓘(ℝ,Raw × Eu n) ISlow ∞ (fun a => (foot a.2,pulse a.2)) O :=
     (hfoot.comp contDiff_snd.contMDiff.contMDiffOn sndU).prodMk ((hp.comp contDiff_snd.contDiffOn sndU).contMDiffOn)
   have joint : ContDiffOn ℝ ∞ (fun a : Raw × Eu n => Ω a.1 (foot a.2,pulse a.2)) O :=
-    ((native_reference_spray_contMDiff f R χ A hf hi hR hRs hχ hA).comp_contMDiffOn
+    ((native_reference_spray_contMDiff (I := I) f R χ A hf hi hR hRs hχ hA).comp_contMDiffOn
       (contDiff_fst.contMDiff.contMDiffOn.prodMk hs)).contDiffOn
   have hB (j) : ContDiffOn ℝ ∞ (B j) O := (contDiff_apply ℝ (fun _ : OldLine n => Col) j).comp_contDiffOn joint
   exact registered_raw_ball_residual_width primal φ mask B (fun a => L a.2) K O U compact
