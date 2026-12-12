@@ -2043,6 +2043,19 @@ def nativeRegisteredPencilMatrix {V S : Type*}
     (ξ : StrongDual ℝ V) : Matrix J J ℝ :=
   fun i l => coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S) (β l) (rows i)
 
+private theorem native_smooth_det {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (A : X → Matrix J J ℝ) (entry : ∀ i l, ContDiff ℝ ∞ (fun z => A z i l)) :
+    ContDiff ℝ ∞ (fun z => (A z).det) := by
+  have smoothProd (σ : Equiv.Perm J) (s : Finset J) :
+      ContDiff ℝ ∞ (fun z => ∏ i ∈ s, A z (σ i) i) := by
+    induction s using Finset.induction_on with
+    | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : X => (1 : ℝ)))
+    | insert i s hi ih => simpa only [Finset.prod_insert hi] using (entry (σ i) i).mul ih
+  simp_rw [Matrix.det_apply']
+  exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
+
+#print axioms native_smooth_det
+
 /-- Genuine bivariate radial polynomial for the original signed matrix
 determinant. Its top coefficient is the Hessian of this same pencil
 matrix in the second fresh direction, even in the presence of an
@@ -2061,10 +2074,12 @@ theorem nativeRegisteredPencilMatrix_two_radii {V S : Type*}
         a^(Fintype.card J-2)*b^2*((fderiv ℝ (fderiv ℝ p) u v) v/2) := by
   intro mat p Q
   have sm : ContDiff ℝ ∞ p := by
-    dsimp [p,mat,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
+    refine native_smooth_det mat ?_
+    intro i l
+    let col : S →L[ℝ] V := contractionKernelCovectorOperator j.toLinearMap (β l)
+    change ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ (col (rows i)))
+    have cov : ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ) := contDiff_id
+    exact cov.clm_apply contDiff_const
   have line (s : ℝ) : mat (u+s • v)=mat u+s • mat v := by
     ext i l
     simp [mat,nativeRegisteredPencilMatrix,mixedStressCovector,smul_eq_mul]
@@ -2121,7 +2136,9 @@ private def nativeSchurSourceCoordinates {X W : Type*}
   invFun x := (B.rangeRestrict x,rankQKernelProjection B x)
   map_add' p q := by simp <;> abel
   map_smul' t p := by simp [smul_add]
-  right_inv x := by simp only [rankQKernelProjection_coe]; abel
+  right_inv x := by
+    change rankQRangeSection B (B.rangeRestrict x) + (rankQKernelProjection B x : X) = x
+    simp
   left_inv p := by
     apply Prod.ext
     · apply Subtype.ext
@@ -2163,7 +2180,6 @@ private theorem native_det_basis_factor {X W I K : Type*}
 /-- At a two-dimensional kernel a surjective normal differential supplies
 an actual direction with nonzero determinant Hessian. Both input and
 output bases of the requested determinant are arbitrary. -/
-open GlobalEmbedding.Upgrade in
 theorem native_pencil_hessian_of_normal_onto {X W E : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
@@ -2223,9 +2239,10 @@ theorem native_pencil_hessian_of_normal_onto {X W E : Type*}
   have sm : ContDiff ℝ ∞ p := by
     let coord (i l : J) : (X→L[ℝ]W) →L[ℝ] ℝ :=
       (b₂.coord i).toContinuousLinearMap.comp (ContinuousLinearMap.apply ℝ W (b₁ l))
-    change ContDiff ℝ ∞ (fun ξ=>(fun i l=>coord i l (L ξ) : Matrix J J ℝ).det)
-    simp only [Matrix.det_apply']
-    fun_prop
+    refine native_smooth_det (fun ξ => LinearMap.toMatrix b₁ b₂ (L ξ).toLinearMap) ?_
+    intro i l
+    change ContDiff ℝ ∞ (fun ξ => coord i l (L ξ))
+    exact (coord i l).contDiff.comp L.contDiff
   refine ⟨v,?_⟩
   rw [←native_line_second_fderiv p sm u v]
   have f := nativeRadialDetLine_second (mat B) (mat (L v))
@@ -2270,7 +2287,8 @@ theorem native_registered_hessian_direction {V S N : Type*}
     rw [sharp.symm_apply_apply,Module.Basis.dualBasis_repr]
     rfl
   obtain ⟨v,hv⟩ := native_pencil_hessian_of_normal_onto β bt (mixedStressRieszPencil j C) u
-    ((congrArg (fun K => finrank ℝ K) (mixedStressRieszPencil_ker j C u)).trans kernel) ordinary
+    ((congrArg (fun K : Submodule ℝ (StrongDual ℝ V) => finrank ℝ K)
+      (mixedStressRieszPencil_ker j C u)).trans kernel) ordinary
   change (fderiv ℝ (fderiv ℝ (fun ξ=>(LinearMap.toMatrix β bt (mixedStressRieszPencil j C ξ).toLinearMap).det)) u v) v≠0 at hv
   simp only [table] at hv
   exact ⟨v,hv⟩
@@ -2298,8 +2316,9 @@ theorem native_registered_hessian_quadratic_visible {V S N P : Type*}
     intro zero
     have val := congrArg (fun q : QuadraticForm ℝ (ℝ×P) => q (chart.symm v)) zero
     apply hv
-    simpa only [QuadraticMap.comp_apply,ContinuousLinearEquiv.coe_coe,chart.apply_symm_apply,
-      QuadraticMap.zero_apply] using val
+    change Q (chart (chart.symm v)) = 0 at val
+    rw [chart.apply_symm_apply] at val
+    exact val
   exact lt_of_le_of_ne (norm_nonneg _) (Ne.symm (mt (homogeneousCoefficientNorm_eq_zero_iff _).mp nz))
 
 /-- The directional Hessian varies continuously with every physical row
@@ -2314,13 +2333,14 @@ theorem native_registered_hessian_continuous {V S : Type*}
   let F := fun z:T=>(nativeRegisteredPencilMatrix j β z.1 z.2).det
   let w : T := (0,v)
   have entry (i l:J) : ContDiff ℝ ∞ (fun z:T=>nativeRegisteredPencilMatrix j β z.1 z.2 i l) := by
-    change ContDiff ℝ ∞ (fun z:T=>ambientMixedAngularPencil j z.2 (β l) (z.1 i))
-    exact ((((ambientMixedAngularPencil j).contDiff.comp contDiff_snd).clm_apply contDiff_const).clm_apply
-      ((ContinuousLinearMap.proj i : (J→S)→L[ℝ] S).contDiff.comp contDiff_fst))
-  have smooth : ContDiff ℝ ∞ F := by
-    dsimp only [F]
-    simp only [Matrix.det_apply']
-    fun_prop (disch := assumption)
+    let column : S →L[ℝ] V := contractionKernelCovectorOperator j.toLinearMap (β l)
+    have row : ContDiff ℝ ∞ (fun z : T => z.1 i) :=
+      (ContinuousLinearMap.proj i : (J → S) →L[ℝ] S).contDiff.comp contDiff_fst
+    have cov : ContDiff ℝ ∞ (fun z : T => z.2) := contDiff_snd
+    change ContDiff ℝ ∞ (fun z : T => z.2 (column (z.1 i)))
+    exact cov.clm_apply (column.contDiff.comp row)
+  have smooth : ContDiff ℝ ∞ F :=
+    native_smooth_det (fun z : T => nativeRegisteredPencilMatrix j β z.1 z.2) entry
   have h := (((smooth.fderiv_right (m:=∞) (by simp)).fderiv_right (m:=∞) (by simp)).continuous.clm_apply
     (continuous_const (y:=w))).clm_apply (continuous_const (y:=w))
   apply h.congr
@@ -2409,10 +2429,15 @@ theorem nativeRegisteredPencilMatrix_change {V S:Type*}
   classical
   have mat : nativeRegisteredPencilMatrix j β' rows' ξ=A*(nativeRegisteredPencilMatrix j β rows ξ)*B := by
     ext i l
-    simp only [nativeRegisteredPencilMatrix,coordinatePencilOperator_apply,ContinuousLinearMap.id_apply,
-      changeRows i,changeCov l,Matrix.mul_apply]
-    simp [mixedStressCovector,map_sum,Finset.sum_mul,Finset.mul_sum,mul_assoc,mul_comm,mul_left_comm]
-    all_goals apply Finset.sum_comm
+    let read := coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S)
+    simp only [Matrix.mul_apply]
+    change read (β' l) (rows' i) = ∑ t, (∑ k, A i k * read (β t) (rows k)) * B t l
+    rw [changeCov l, map_sum, ContinuousLinearMap.sum_apply]
+    apply Finset.sum_congr rfl
+    intro t _
+    rw [map_smul, ContinuousLinearMap.smul_apply, changeRows i, map_sum]
+    simp only [map_smul, smul_eq_mul]
+    exact mul_comm _ _
   rw [mat,Matrix.det_mul,Matrix.det_mul]
   ring
 
