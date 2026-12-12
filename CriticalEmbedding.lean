@@ -33564,9 +33564,10 @@ private theorem registered_grid_wide_mask (site : Site) (o : L) (z : Model) (w :
     rw [(site.chart o).left_inv src]
     exact ⟨src,fun j => (bound j).trans_lt (by norm_num)⟩
   · have eq : gridCardinalCube t = 1 := by
+      unfold gridCardinalCube
       apply Finset.prod_eq_one
       intro j _
-      have pair := abs_le.mp (bound j)
+      obtain ⟨lo,hi⟩ := abs_le.mp (bound j)
       rw [gridCardinalLine,Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 2*t j+3/2),
         Real.smoothTransition.zero_of_nonpos (by linarith : 2*t j-1/2 ≤ 0),sub_zero]
     change site.atlas.part o p * gridCardinalCube t = _
@@ -33704,6 +33705,7 @@ theorem registered_selected_word_window {Cut : Type*}
     change physicalGridMask site.atlas site.center site.scale big w (origin c) zero p ≠ 0
     rw [(close p (Or.inl (Or.inl old))).2]
     intro off
+    change mask p ≠ 0 at hp
     apply hp
     unfold mask physicalGridMask
     rw [off,zero_mul]
@@ -33823,6 +33825,116 @@ theorem registered_mixed_word_nodes
   rw [values,atKey]
 
 #print axioms registered_mixed_word_nodes
+
+
+/-- Price the larger mask before any amplitude or center is selected.
+The original lattice estimate pays the extra width by enlarging the
+constant in its span. The exponent stays unchanged. -/
+theorem registered_wide_word_entry {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (A δ radius fee : ℝ) (one : 1 ≤ A) (hd : 0 < δ) (hr : 0 < radius) (hn : 0 ≤ fee) :
+    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+    let C := A*factor
+    1 ≤ factor ∧ A ≤ C ∧
+    ∃ entry > 0, entry ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ entry →
+      let e := blockExponent stage
+      let b := Real.sqrt (h^e)
+      let w := 33*h^(e/2-e/640)/128
+      let r := ((n:ℝ)+1)*b
+      let W := factor*b
+      let diam := (2*(n+1:ℝ))*W
+      let step := A*diam
+      let cut := fun x : ℝ => Real.sqrt (n:ℝ)*(Real.sqrt (h^x)*(2/h^par.β))
+      let halo := ((C+1)*(C*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*h^(e/2-par.β)
+      b ≤ W ∧ 4*(r+A*(A*(2*r)+2*r)) ≤ W ∧
+      2*((Real.sqrt (n:ℝ)+1)*W) ≤ radius ∧ step ≤ 4*w ∧ halo ≤ w ∧
+      ∀ s : ℝ, 0 ≤ s → s ≤ 1 → ∀ x y : ℝ, (x=e ∨ x=e+2*par.β) → (y=e ∨ y=e+2*par.β) →
+        s*(A*(2*r)+2*r) ≤ δ ∧ s*diam ≤ δ ∧ s*(step+cut x) ≤ δ ∧
+        A*(step+cut x)+step ≤ 4*w ∧ A*(step+cut x)+step+cut y ≤ halo ∧
+        4*(fee*((A*(step+cut x)+step+cut y)/w)) ≤ h^par.detLoss := by
+  intro factor C
+  have ann := zero_le_one.trans one
+  have nf : 1 ≤ factor := by
+    have nn : 0 ≤ A*(A*2+2) := by positivity
+    have first : 1 ≤ 4*((n:ℝ)+1) := by linarith [(Nat.cast_nonneg n : 0 ≤ (n:ℝ))]
+    exact first.trans (le_mul_of_one_le_right (zero_le_one.trans first) (le_add_of_nonneg_right nn))
+  have ac : A ≤ C := le_mul_of_one_le_right ann nf
+  obtain ⟨entry,positive,small,paid⟩ := exists_charged_lattice_reference_entry_with_span par
+    C (min δ radius) fee (1/4) (one.trans ac) (lt_min hd hr) hn (by norm_num)
+  refine ⟨nf,ac,entry,positive,small,?_⟩
+  intro h hp low e b w r W diam step cut halo
+  have bp : 0 < b := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have rp : 0 ≤ r := by unfold r; positivity
+  have large : 4*(r+A*(A*(2*r)+2*r)) = W := by unfold W factor r; ring
+  have bw : b ≤ W := le_mul_of_one_le_left bp.le nf
+  have wp := bp.trans_le bw
+  have dn : 0 ≤ diam := by unfold diam; positivity
+  have exactStep : C*((2*(n+1:ℝ))*Real.sqrt (h^e)) = step := by
+    unfold step diam W b C
+    ring
+  have base := paid h hp low 1 zero_le_one le_rfl e e (Or.inl rfl) (Or.inl rfl)
+  have haloPaid : halo ≤ w := base.1
+  have stepSmall : step ≤ 4*w := exactStep.symm.trans_le base.2.2.2.1
+  have cutNN (x : ℝ) : 0 ≤ cut x := by unfold cut; positivity
+  have cap : step + cut e ≤ min δ radius := by
+    have p := base.2.2.2.2.1
+    rw [one_mul] at p
+    rw [← exactStep]
+    exact p
+  have rad : diam ≤ radius :=
+    (le_mul_of_one_le_left dn one).trans ((le_add_of_nonneg_right (cutNN e)).trans
+      (cap.trans (min_le_right _ _)))
+  have lower : Real.sqrt (n:ℝ) ≤ n := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨Nat.cast_nonneg n,?_⟩
+    rcases Nat.eq_zero_or_pos n with zero|positive
+    · simp [zero]
+    have one : 1 ≤ (n:ℝ) := by exact_mod_cast positive
+    nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)) (sub_nonneg.mpr one)]
+  refine ⟨bw,large.le,?_,stepSmall,haloPaid,?_⟩
+  · refine le_trans ?_ rad
+    unfold diam
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+      (add_le_add lower (le_refl (1:ℝ))) (by norm_num)) wp.le
+  intro s hs ss x y xb yb
+  have test := paid h hp low s hs ss x y xb yb
+  have old : s*(step+cut x) ≤ δ := by
+    rw [← exactStep]
+    exact test.2.2.2.2.1.trans (min_le_left _ _)
+  have cover : s*diam ≤ δ :=
+    (mul_le_mul_of_nonneg_left ((le_mul_of_one_le_left dn one).trans
+      (le_add_of_nonneg_right (cutNN x))) hs).trans old
+  have path : A*(2*r)+2*r ≤ diam := by
+    have near : 0 ≤ A*(2*r)+2*r := by positivity
+    have expand := le_mul_of_one_le_left near one
+    have short : A*(2*r)+2*r ≤ W := by linarith only [large,rp,near,expand]
+    have price : 1 ≤ 2*((n:ℝ)+1) := by linarith [(Nat.cast_nonneg n : 0 ≤ (n:ℝ))]
+    exact short.trans (le_mul_of_one_le_left wp.le price)
+  have move := mul_le_mul_of_nonneg_right ac (add_nonneg (mul_nonneg ann dn) (cutNN x))
+  change A * (step+cut x) ≤ C * (step+cut x) at move
+  have both := add_le_add move (le_refl step)
+  have total := add_le_add both (le_refl (cut y))
+  refine ⟨(mul_le_mul_of_nonneg_left path hs).trans cover,cover,old,?_,?_,?_⟩
+  · apply both.trans
+    rw [← exactStep]
+    exact test.2.2.2.2.2.1
+  · apply total.trans
+    rw [← exactStep]
+    exact test.2.1
+  · have wpos : 0 < w := by unfold w; positivity
+    have paidErr : fee*((C*(step+cut x)+step+cut y)/w) ≤
+        (1/4)*(h^(2*par.β))^n*h^par.η := by
+      rw [← exactStep]
+      exact test.2.2.2.2.2.2
+    have err := (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right total wpos.le) hn).trans paidErr
+    have power : (h^(2*par.β))^n*h^par.η = h^par.detLoss := by
+      rw [←Real.rpow_mul_natCast hp.le,←Real.rpow_add hp]
+      unfold PhysicalFeedbackParameters.detLoss
+      congr 1
+      ring
+    linarith only [err,power]
+
+#print axioms registered_wide_word_entry
 
 /-- Return the paid data to the original cell without moving the center,
 changing the elected basis or recalculating any phase. -/
