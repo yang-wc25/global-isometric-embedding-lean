@@ -437,13 +437,14 @@ def ElectedPencilAt (b : Module.Basis (Fin n) ℝ Model) (ord : lo≤hi)
     let W := materialCubicHeld (P.cubicOperator b s)
     let C₀ := P.cubicCompression b q s hs imm
     let cot := P.cotangentReindex s hs
-    let Y := Eq.ndrec (motive := fun j : Marks => Submodule ℝ (Old j.1)) K hit.symm
-    ∃ e : C₀.ker ≃ₗ[ℝ] Y,
-      (∀ Q u v,pencilAt W C₀ u v Q=HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M (μ a).1.1)
+    let Y : Submodule ℝ (Old (sprayMark ord (μ a)).1) :=
+      Eq.ndrec (motive := fun j : Marks => Submodule ℝ (Old j.1)) K hit.symm
+    ∃ e : ↥(C₀.ker) ≃ₗ[ℝ] ↥Y,
+      (∀ (Q : ↥(C₀.ker)) (u v : Cov),pencilAt W C₀ u v Q=HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M (μ a).1.1)
         (e Q).val (cot u) (cot v)) ∧
-      (∀ u v,v∈(pencilAt W C₀ u).ker ↔ ∀ t : Y,HeldPencil.bilinear
+      (∀ u v,v∈(pencilAt W C₀ u).ker ↔ ∀ t : ↥Y,HeldPencil.bilinear
         (Stress.referenceNormalSprayStressQuadratic IM M (μ a).1.1) t.val (cot u) (cot v)=0) ∧
-      ∀ (t : Y) (u : Cov) (sign : ℝ),0<sign*kernelForm W C₀ (e.symm t) u u ↔
+      ∀ (t : ↥Y) (u : Cov) (sign : ℝ),0<sign*kernelForm W C₀ (e.symm t) u u ↔
         0<sign*originalSquare (I := IM) (μ a).1.1 (cot u) t.val
 
 theorem OriginalFourRotation.pencil_at (b : Module.Basis (Fin n) ℝ Model) (ord : lo≤hi)
