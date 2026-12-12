@@ -498,13 +498,12 @@ private theorem directionCompositionSmooth {Z A W V Y T : Type*}
     ContDiffOn ℝ ∞ (fun z => out.comp ((read z).comp ((frame z).comp split))) U :=
   contDiffOn_const.clm_comp (sr.clm_comp (sf.clm_comp contDiffOn_const))
 
-private theorem directionReadSmooth {Z X : Type*} (Y : Type*)
+private theorem directionPostSmooth {Z X Y : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (U : Set Z) (u : Z → X)
-    (su : ContDiffOn ℝ ∞ u U) :
-    ContDiffOn ℝ ∞ (fun z => ContinuousLinearMap.apply ℝ Y (u z)) U := by
-  let ev : X →L[ℝ] ((X →L[ℝ] Y) →L[ℝ] Y) := ContinuousLinearMap.apply ℝ Y
-  exact ev.contDiff.comp_contDiffOn su
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L : X →L[ℝ] Y) (u : Z → X) (U : Set Z) (su : ContDiffOn ℝ ∞ u U) :
+    ContDiffOn ℝ ∞ (fun z => L (u z)) U :=
+  L.contDiff.comp_contDiffOn su
 
 private theorem directionEvaluationSmooth {Z A W X T : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -516,7 +515,8 @@ private theorem directionEvaluationSmooth {Z A W X T : Type*}
     ContDiffOn ℝ ∞ (fun z => directionEvaluation out split (frame z) (u z)) U :=
   directionCompositionSmooth (V := OrdinaryBilinearForm X) (Y := X →L[ℝ] ℝ)
     out split U frame (fun z => directionApply X (u z)) sf
-    (directionReadSmooth (X →L[ℝ] ℝ) U u su)
+    (directionPostSmooth (Z := Z) (X := X) (Y := OrdinaryBilinearForm X →L[ℝ] (X →L[ℝ] ℝ))
+      (directionApply X) u U su)
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}

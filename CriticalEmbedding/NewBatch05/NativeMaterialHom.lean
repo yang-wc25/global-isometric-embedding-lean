@@ -55,11 +55,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "GM" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,GM)
 local notation "F" => SymmetricSquare GM
-local notation "V" => (stressBundleCore IM M).Fiber
+local notation "V" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Ang" => Fin (n/20) → Real.Angle
 local notation "IT" => 𝓘(ℝ, Fin (n/20) → AM)
 local notation "Z" => (M × unitInterval) × (Fin (n/20) → Real.Angle)
-local notation "IZ" => (IM.prod (𝓡∂ 1)).prod IT
+local notation "IZ" => ModelWithCorners.prod (ModelWithCorners.prod IM (𝓡∂ 1)) IT
 
 private local instance nativeOldNorm (x : M) : NormedAddCommGroup (V x) :=
   inferInstanceAs (NormedAddCommGroup F)
@@ -78,23 +78,14 @@ private local instance nativePulledSpace (u : Z) : NormedSpace ℝ (VZ u) :=
 private local instance : FiberBundle F VZ := FiberBundle.pullback (B':=Z) («F»:=F) (E:=V) pZ
 private local instance : VectorBundle ℝ F VZ := VectorBundle.pullback (B':=Z) (𝕜:=ℝ) («F»:=F) (E:=V) pZ
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ : OldLine n → M → ℝ)
-  (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ}
-
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p:=D.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "W" => EuclideanSpace ℝ (Fin (D.beforePulse+1))
-local notation "J" => EuclideanSpace ℝ (Fin (Module.finrank ℝ F - Module.finrank ℝ W))
+local notation "RowModel" q:max => EuclideanSpace ℝ (Fin q)
+local notation "FixedModel" q:max =>
+  EuclideanSpace ℝ (Fin (Module.finrank ℝ F - Module.finrank ℝ (RowModel q)))
 local notation "G" => KernelAtlasModel (ReferenceAmbient n) (StrongDual ℝ GM)
 
+set_option maxHeartbeats 1600000 in
 private theorem nativeSquareRow_smooth (s : M → ℝ) (hs : ContMDiff IM 𝓘(ℝ,ℝ) ∞ s) :
-    ContMDiff IM (IM.prod 𝓘(ℝ,F →L[ℝ] ℝ)) ∞
+    ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,F →L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] ℝ)
         (E := fun y => V y →L[ℝ] (Bundle.Trivial M ℝ) y) x
         (NativeStress.originalSquare (I := IM) x (mvfderiv IM s x))) := by
@@ -113,12 +104,12 @@ private theorem nativeSquareRow_smooth (s : M → ℝ) (hs : ContMDiff IM 𝓘(�
   have ht := (isOpen_extChartAt_target (I := IM) c).mem_nhds ((extChartAt IM c).map_source hc)
   have he : ContMDiffAt IM 𝓘(ℝ,GM) ∞ (extChartAt IM c) c :=
     contMDiffAt_extChartAt (I := IM) (x := c)
-  have hv : ContDiffAt ℝ ∞ (fun y : GM => heldChartSquare b c s y vY) (extChartAt IM c c) :=
+  have hv : ContDiffAt ℝ ∞ (fun y : GM => heldChartSquare (I := IM) b c s y vY) (extChartAt IM c c) :=
     ((heldChartSquare_smooth b c s hs).contDiffAt ht).clm_apply (contDiffAt_const (c := vY))
-  apply (hv.contMDiffAt.comp c he).congr_of_eventuallyEq
+  apply (hv.comp_contMDiffAt he).congr_of_eventuallyEq
   filter_upwards [(isOpen_extChartAt_source (I := IM) c).mem_nhds hc] with x hx
   change NativeStress.originalSquare (I := IM) x (mvfderiv IM s x)
-      ((trivializationAt F V c).symmL ℝ x v) = heldChartSquare b c s (extChartAt IM c x) vY
+      ((trivializationAt F V c).symmL ℝ x v) = heldChartSquare (I := IM) b c s (extChartAt IM c x) vY
   simpa only [vY, originalStressFrame_apply, ContinuousLinearEquiv.symm_apply_apply] using
     (heldChartSquare_original b c s hs x hx vY).symm
 
@@ -146,41 +137,44 @@ private theorem nativePhysicalPulse_smooth {lo hi : ℝ} (hseg : lo < hi) :
   letI : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
   have ht : ContMDiff (𝓡∂ 1) 𝓘(ℝ,ℝ) ∞ (fun t : unitInterval => (t : ℝ)) :=
     contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
-  simpa only [iccHomeoI_symm_apply_coe] using
+  simpa only [iccHomeoI_symm_apply_coe, Pi.mul_def, Pi.add_def] using
     ((contMDiff_const (c := hi-lo)).mul ht).add (contMDiff_const (c := lo))
 
-private abbrev nativeNormalReadAmbient (f : M → ReferenceAmbient n)
-    (T : (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n) (x : M) :
+private abbrev nativeNormalReadAmbient
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (f : M → ReferenceAmbient n)
+    (T : (Probe (I := IM) (M := M) «D».atlas → ℝ) →L[ℝ] ReferenceAmbient n) (x : M) :
     V x →L[ℝ] ReferenceAmbient n :=
-  (normalSpace (I := IM) f x).starProjection.comp (T.comp (originalProbes D.atlas x))
+  (normalSpace (I := IM) f x).starProjection.comp (T.comp (originalProbes (I := IM) (M := M) «D».atlas x))
 
-private theorem nativeNormalReadAmbient_contMDiff (f : M → ReferenceAmbient n)
+set_option maxHeartbeats 1600000 in
+private theorem nativeNormalReadAmbient_contMDiff
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (f : M → ReferenceAmbient n)
     (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
-    (T : (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n) :
-    ContMDiff IM (IM.prod 𝓘(ℝ,F →L[ℝ] ReferenceAmbient n)) ∞
+    (T : (Probe (I := IM) (M := M) «D».atlas → ℝ) →L[ℝ] ReferenceAmbient n) :
+    ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,F →L[ℝ] ReferenceAmbient n)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] ReferenceAmbient n)
         (E := fun y => V y →L[ℝ] (Bundle.Trivial M (ReferenceAmbient n)) y)
-        x (nativeNormalReadAmbient D f T x)) := by
+        x (nativeNormalReadAmbient «D» f T x)) := by
   let b : Module.Basis (Fin n) ℝ GM := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   intro c
   apply contMDiffAt_bundleHom_of_frame_evaluations («I» := IM) (k := ∞)
     (S := F) (T := ReferenceAmbient n) («F» := V) (D := Bundle.Trivial M (ReferenceAmbient n))
-    (nativeNormalReadAmbient D f T) c
+    (nativeNormalReadAmbient «D» f T) c
   intro v
   apply (contMDiffAt_section c).mpr
   change ContMDiffAt IM 𝓘(ℝ,ReferenceAmbient n) ∞ (fun x : M =>
-    nativeNormalReadAmbient D f T x ((trivializationAt F V c).symmL ℝ x v)) c
-  have hp : ContMDiffAt IM 𝓘(ℝ,StressCoordinateModel n →L[ℝ] (Probe D.atlas → ℝ)) ∞
-      (fun x : M => chartProbes D.atlas b c (extChartAt IM c x)) c :=
-    ((chartProbes_smooth D.atlas b c).contDiffAt
+    nativeNormalReadAmbient «D» f T x ((trivializationAt F V c).symmL ℝ x v)) c
+  have hp : ContMDiffAt IM 𝓘(ℝ,StressCoordinateModel n →L[ℝ] (Probe (I := IM) (M := M) «D».atlas → ℝ)) ∞
+      (fun x : M => chartProbes (I := IM) (M := M) «D».atlas b c (extChartAt IM c x)) c :=
+    ((chartProbes_smooth (I := IM) (M := M) «D».atlas b c).contDiffAt
       ((isOpen_extChartAt_target (I := IM) c).mem_nhds (mem_extChartAt_target c))).comp_contMDiffAt
         (contMDiffAt_extChartAt (I := IM) (x := c))
   have hu := T.contDiff.comp_contMDiffAt
     (hp.clm_apply (contMDiffAt_const (c := NativeStress.coordinateEquiv b v)))
   apply (((smooth_immersion_normal_projection f hf hinj) c).clm_apply hu).congr_of_eventuallyEq
   filter_upwards [(isOpen_extChartAt_source (I := IM) c).mem_nhds (mem_extChartAt_source c)] with x hx
-  have hh := chartProbes_original D.atlas b c x hx (NativeStress.coordinateEquiv b v)
+  have hh := chartProbes_original (I := IM) (M := M) «D».atlas b c x hx (NativeStress.coordinateEquiv b v)
   rw [originalStressFrame_apply, ContinuousLinearEquiv.symm_apply_apply] at hh
   exact congrArg (fun u => (normalSpace (I := IM) f x).starProjection (T u)) hh.symm
 
@@ -194,26 +188,28 @@ private local instance nativeReadCotangentSpace (x : M) :
     NormedSpace ℝ (StrongDual ℝ (TangentSpace IM x)) :=
   inferInstanceAs (NormedSpace ℝ (StrongDual ℝ GM))
 
-private theorem nativeNormalRead_contMDiff (f : M → ReferenceAmbient n)
+set_option maxHeartbeats 1600000 in
+private theorem nativeNormalRead_contMDiff
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (f : M → ReferenceAmbient n)
     (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
-    (T : (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n) :
+    (T : (Probe (I := IM) (M := M) «D».atlas → ℝ) →L[ℝ] ReferenceAmbient n) :
     let N := immersionNormalPrebundle (I := IM) f hf hinj
     letI := N.totalSpaceTopology
     letI := N.toFiberBundle
     letI := N.toVectorBundle
-    ContMDiff IM (IM.prod 𝓘(ℝ,F →L[ℝ] G)) ∞
+    ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,F →L[ℝ] G)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] G)
         (E := fun y => V y →L[ℝ] ↥(normalSpace (I := IM) f y)) x
-        (FrozenNormal.normalRead D f T x)) := by
-  let L := nativeNormalReadAmbient D f T
+        (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x)) := by
+  let L := nativeNormalReadAmbient «D» f T
   let Pred := fun (K : M → Submodule ℝ (ReferenceAmbient n))
       (p : VectorPrebundle ℝ G (fun x => K x)) =>
     ∀ hc : ∀ x w, L x w ∈ K x,
       letI := p.totalSpaceTopology
       letI := p.toFiberBundle
       letI := p.toVectorBundle
-      ContMDiff IM (IM.prod 𝓘(ℝ,F →L[ℝ] G)) ∞
+      ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,F →L[ℝ] G)) ∞
         (fun x => TotalSpace.mk' (F →L[ℝ] G) (E := fun y => V y →L[ℝ] K y)
           x ((L x).codRestrict (K x) (hc x)))
   have hn : Pred (normalSpace (I := IM) f) (immersionNormalPrebundle f hf hinj) := by
@@ -223,10 +219,10 @@ private theorem nativeNormalRead_contMDiff (f : M → ReferenceAmbient n)
       (Bundle.Trivial M (ReferenceAmbient n)) (fun x => StrongDual ℝ (TangentSpace IM x))
       (immersionNormalRow (I := IM) f) (contMDiff_immersionNormalRow f hf)
       (fun x => immersionNormalRow_surjective f x (hinj x)) F V L hc
-      (nativeNormalReadAmbient_contMDiff D f hf hinj T)
+      (nativeNormalReadAmbient_contMDiff «D» f hf hinj T)
   have hm : ∀ x w, L x w ∈ normalSpace (I := IM) f x := fun x w =>
     (normalSpace (I := IM) f x).starProjection_apply_mem _
-  have heq : FrozenNormal.normalRead D f T = (fun x =>
+  have heq : FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T = (fun x =>
       (L x).codRestrict (normalSpace (I := IM) f x) (hm x)) := by
     funext x
     apply ContinuousLinearMap.ext
@@ -236,16 +232,18 @@ private theorem nativeNormalRead_contMDiff (f : M → ReferenceAmbient n)
   rw [heq]
   exact hn hm
 
-private theorem nativeFixedKernelNormalRead_contMDiff (f : M → ReferenceAmbient n)
+set_option maxHeartbeats 1600000 in
+private theorem nativeFixedKernelNormalRead_contMDiff
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (f : M → ReferenceAmbient n)
     (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
-    (T : (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n)
-    (H₀ : (x : M) → V x →L[ℝ] W)
-    (h₀ : ContMDiff IM (IM.prod 𝓘(ℝ,F →L[ℝ] W)) ∞
-      (fun x => TotalSpace.mk' (F →L[ℝ] W)
-        (E := fun y => V y →L[ℝ] (Bundle.Trivial M W) y) x (H₀ x)))
+    (T : (Probe (I := IM) (M := M) «D».atlas → ℝ) →L[ℝ] ReferenceAmbient n)
+    (H₀ : (x : M) → V x →L[ℝ] (RowModel («D».beforePulse+1)))
+    (h₀ : ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,F →L[ℝ] (RowModel («D».beforePulse+1)))) ∞
+      (fun x => TotalSpace.mk' (F →L[ℝ] (RowModel («D».beforePulse+1)))
+        (E := fun y => V y →L[ℝ] (Bundle.Trivial M (RowModel («D».beforePulse+1))) y) x (H₀ x)))
     (ho₀ : ∀ x, Surjective (H₀ x)) :
-    let B₀ := euclideanModelPrebundle (bundleKernelPrebundle F W IM V (Bundle.Trivial M W) H₀ h₀ ho₀)
+    let B₀ := euclideanModelPrebundle (bundleKernelPrebundle F (RowModel («D».beforePulse+1)) IM V (Bundle.Trivial M (RowModel («D».beforePulse+1))) H₀ h₀ ho₀)
     letI := B₀.totalSpaceTopology
     letI := B₀.toFiberBundle
     letI := B₀.toVectorBundle
@@ -253,57 +251,73 @@ private theorem nativeFixedKernelNormalRead_contMDiff (f : M → ReferenceAmbien
     letI := N.totalSpaceTopology
     letI := N.toFiberBundle
     letI := N.toVectorBundle
-    ContMDiff IM (IM.prod 𝓘(ℝ,J →L[ℝ] G)) ∞ (fun x => TotalSpace.mk' (J →L[ℝ] G)
+    ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,(FixedModel («D».beforePulse+1)) →L[ℝ] G)) ∞ (fun x => TotalSpace.mk' ((FixedModel («D».beforePulse+1)) →L[ℝ] G)
       (E := fun y => (H₀ y).ker →L[ℝ] ↥(normalSpace (I := IM) f y)) x
-      ((FrozenNormal.normalRead D f T x).comp (H₀ x).ker.subtypeL)) := by
+      ((FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL)) := by
   let K := fun x => (H₀ x).ker
-  let a₀ := bundleKernelPrebundle F W IM V (Bundle.Trivial M W) H₀ h₀ ho₀
+  let a₀ := bundleKernelPrebundle F (RowModel («D».beforePulse+1)) IM V (Bundle.Trivial M (RowModel («D».beforePulse+1))) H₀ h₀ ho₀
   let a := euclideanModelPrebundle a₀
-  let _ : TopologicalSpace (TotalSpace J (fun x => K x)) := a.totalSpaceTopology
-  let _ : FiberBundle J (fun x => K x) := a.toFiberBundle
-  let _ : VectorBundle ℝ J (fun x => K x) := a.toVectorBundle
+  let _ : TopologicalSpace (TotalSpace (FixedModel («D».beforePulse+1)) (fun x => K x)) := a.totalSpaceTopology
+  let _ : FiberBundle (FixedModel («D».beforePulse+1)) (fun x => K x) := a.toFiberBundle
+  let _ : VectorBundle ℝ (FixedModel («D».beforePulse+1)) (fun x => K x) := a.toVectorBundle
   let N := immersionNormalPrebundle (I := IM) f hf hinj
   let _ := N.totalSpaceTopology
   let _ := N.toFiberBundle
   let _ := N.toVectorBundle
-  let rows := fun x => (FrozenNormal.normalRead D f T x).comp (H₀ x).ker.subtypeL
-  have hn := nativeNormalRead_contMDiff D f hf hinj T
+  let rows := fun x => (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL
+  have hn := nativeNormalRead_contMDiff «D» f hf hinj T
   have hraw :
       letI := a₀.totalSpaceTopology
       letI := a₀.toFiberBundle
       letI := a₀.toVectorBundle
-      ContMDiff IM (IM.prod 𝓘(ℝ,KernelAtlasModel F W →L[ℝ] G)) ∞ (fun x =>
-        TotalSpace.mk' (KernelAtlasModel F W →L[ℝ] G)
+      ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,KernelAtlasModel F (RowModel («D».beforePulse+1)) →L[ℝ] G)) ∞ (fun x =>
+        TotalSpace.mk' (KernelAtlasModel F (RowModel («D».beforePulse+1)) →L[ℝ] G)
           (E := fun y => (H₀ y).ker →L[ℝ] ↥(normalSpace (I := IM) f y)) x (rows x)) := by
     let _ := a₀.totalSpaceTopology
     let _ := a₀.toFiberBundle
     let _ := a₀.toVectorBundle
-    let _ := bundleKernelPrebundle_isContMDiff F W IM V (Bundle.Trivial M W) H₀ h₀ ho₀
-    let _ : ContMDiffVectorBundle ∞ (KernelAtlasModel F W) (fun x => K x) IM :=
+    let _ := bundleKernelPrebundle_isContMDiff F (RowModel («D».beforePulse+1)) IM V (Bundle.Trivial M (RowModel («D».beforePulse+1))) H₀ h₀ ho₀
+    let _ : ContMDiffVectorBundle ∞ (KernelAtlasModel F (RowModel («D».beforePulse+1))) (fun x => K x) IM :=
       a₀.contMDiffVectorBundle (n := ∞) IM
-    exact contMDiff_bundle_comp (S := KernelAtlasModel F W) (T := F) (U := G)
+    exact contMDiff_bundle_comp (S := KernelAtlasModel F (RowModel («D».beforePulse+1))) (T := F) (U := G)
       («F» := fun x => K x) (D := V) («G» := fun x => ↥(normalSpace (I := IM) f x))
-      (fun x => (H₀ x).ker.subtypeL) (FrozenNormal.normalRead D f T)
-      (bundleKernelSubtype_contMDiff IM F W V (Bundle.Trivial M W) H₀ h₀ ho₀) hn
+      (fun x => (H₀ x).ker.subtypeL) (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T)
+      (bundleKernelSubtype_contMDiff IM F (RowModel («D».beforePulse+1)) V (Bundle.Trivial M (RowModel («D».beforePulse+1))) H₀ h₀ ho₀) hn
   exact recoord_hom_source_contMDiff («W» := G) (D := fun x => ↥(normalSpace (I := IM) f x))
     IM a₀ (kernelModelEuclidean _) rows hraw
 
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+set_option maxHeartbeats 3200000 in
 private theorem nativeIntegerHeld_contMDiff
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (ε : ℝ) {lo hi : ℝ}
     (hseg : lo < hi)
     (hraw : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+      (solvedScalarFamily (CoupledQuint.measuring pos «D».name
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n)))
+        ds (fun (x : M) (i : Fin («D».beforePulse+1)) =>
+          restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε)) :
+    let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+      originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
     let mark : Z → PaidMark n M lo hi := fun u => (u.1.1,u.2,(iccHomeoI lo hi hseg).symm u.1.2)
-    let e := kernelModelEuclidean (D.beforePulse+1)
-    ContMDiff IZ (IZ.prod 𝓘(ℝ,F →L[ℝ] W)) ∞ (fun u => TotalSpace.mk' (F →L[ℝ] W)
-      (E := fun s => VZ s →L[ℝ] (Bundle.Trivial Z W) s) u (e.toContinuousLinearMap.comp (Hold (mark u)))) := by
+    let e := kernelModelEuclidean («D».beforePulse+1)
+    ContMDiff IZ (ModelWithCorners.prod IZ 𝓘(ℝ,F →L[ℝ] (RowModel («D».beforePulse+1)))) ∞ (fun u : Z => TotalSpace.mk' (F →L[ℝ] (RowModel («D».beforePulse+1)))
+      (E := fun s => VZ s →L[ℝ] (Bundle.Trivial Z (RowModel («D».beforePulse+1))) s) u (e.toContinuousLinearMap.comp (Hold (mark u)))) := by
   classical
-  intro mark e
-  apply (contMDiff_bundleHom_iff_totalSpace («F» := F) («G» := W)
-    (U := VZ) («V» := Bundle.Trivial Z W) (I := IZ)
-    (fun u => e.toContinuousLinearMap.comp (Hold (mark u)))).mpr
+  intro Hold mark e
+  apply (contMDiff_bundleHom_iff_totalSpace («F» := F) («G» := (RowModel («D».beforePulse+1)))
+    (U := VZ) («V» := Bundle.Trivial Z (RowModel («D».beforePulse+1))) (I := IZ)
+    (fun u : Z => e.toContinuousLinearMap.comp (Hold (mark u)))).mpr
   let Y := TotalSpace F VZ
-  let IY := IZ.prod 𝓘(ℝ,F)
+  let IY := ModelWithCorners.prod IZ 𝓘(ℝ,F)
   let x (y : Y) : M := y.proj.1.1
   let t (y : Y) : ℝ := ((iccHomeoI lo hi hseg).symm y.proj.1.2 : ℝ)
   let φ (y : Y) : Ang := y.proj.2
@@ -312,9 +326,9 @@ private theorem nativeIntegerHeld_contMDiff
   have hφ : ContMDiff IY IT ∞ φ := contMDiff_snd.comp hz
   have ht : ContMDiff IY 𝓘(ℝ,ℝ) ∞ t :=
     (nativePhysicalPulse_smooth hseg).comp ((contMDiff_snd.comp contMDiff_fst).comp hz)
-  have hlift : ContMDiff IY (IM.prod 𝓘(ℝ,F)) ∞
+  have hlift : ContMDiff IY (ModelWithCorners.prod IM 𝓘(ℝ,F)) ∞
       (fun y : Y => Pullback.lift (pZ : Z → M) y) :=
-    ((contMDiff_into_pullback_iff (E := V) IY pZ (fun y : Y => y)).mp contMDiff_id).2
+    ((contMDiff_into_pullback_iff («F» := F) (E := V) IY pZ (fun y : Y => y)).mp contMDiff_id).2
   let square (s : M → ℝ) (y : Y) : ℝ :=
     NativeStress.originalSquare (I := IM) (x y) (mvfderiv IM s (x y)) y.snd
   have hsquare (s : M → ℝ) (hs : ContMDiff IM 𝓘(ℝ,ℝ) ∞ s) :
@@ -325,11 +339,15 @@ private theorem nativeIntegerHeld_contMDiff
         (nativeSquareRow_smooth s hs)
     intro y
     exact (Bundle.contMDiffAt_totalSpace.mp ((h.comp hlift) y)).2
-  let solv (j : Fin (D.beforePulse+1)) (w : M) := solvedScalarFamily layout ds base ε w j
+  let layout := (CoupledQuint.measuring pos «D».name
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n)))
+  let base := (fun (x : M) (i : Fin («D».beforePulse+1)) =>
+          restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x)
+  let solv (j : Fin («D».beforePulse+1)) (w : M) := solvedScalarFamily layout ds base ε w j
   have hsolv (j) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (solv j) :=
-    (ContinuousLinearMap.proj j : (Fin (D.beforePulse+1) → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp hsol
+    (ContinuousLinearMap.proj j : (Fin («D».beforePulse+1) → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp hsol
   let axis := fundedTorusAxis n
-  let pub := publicScalar axis z raw
+  let pub := publicScalar (I₀ := Fin «D».ordinaryCount) (M := M) (n := n) (pos := pos) (Nmin := Nmin) axis z raw
   have hpub (a l i) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (pub a l i) :=
     linearMaterialPotential_smooth _ _ (fun _ => hraw _)
   let α (a l i) (y : Y) := publicAngle axis z.elementary a l i (φ y)
@@ -348,15 +366,16 @@ private theorem nativeIntegerHeld_contMDiff
     exact ((((hc a l 0).neg.mul (hsquare _ (hpub a l 0))).add
       ((hc a l 1).neg.mul (hsquare _ (hpub a l 1)))).add
       (hadd.neg.mul (hsquare _ ((hpub a l 0).add (hpub a l 1)))))
-  let recv := fundedReceiver D.name
-  let coeff := restoredMasterCode z D.name recv (rowCode code)
-  have hplain : ContMDiff IY 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+  let recv := fundedReceiver «D».name
+  let coeff := restoredMasterCode (n := n) (q := «D».beforePulse+1) (m := colors n)
+    (I₀ := Fin «D».ordinaryCount) (pos := pos) (Nmin := Nmin) z «D».name recv (rowCode code)
+  have hplain : ContMDiff IY 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
       (fun y : Y => (Hold (mark y.proj)) y.snd) := by
     apply contMDiff_pi_module_iff.mpr
     intro j
     have hdiag : ContMDiff IY 𝓘(ℝ,ℝ) ∞
-        (fun y => pulseDiagonal (Fin.last D.beforePulse) (t y) j) := by
-      by_cases hj : j = Fin.last D.beforePulse
+        (fun y => pulseDiagonal (Fin.last «D».beforePulse) (t y) j) := by
+      by_cases hj : j = Fin.last «D».beforePulse
       · simpa only [pulseDiagonal, if_pos hj] using ht
       · simp only [pulseDiagonal, if_neg hj]
         exact contMDiff_const
@@ -366,34 +385,49 @@ private theorem nativeIntegerHeld_contMDiff
         ∑ l, C.mulVec (coeff j) l * harm (recv j) l y) :=
       ContMDiff.sum (t := Finset.univ) (fun l _ =>
         (contMDiff_const (c := C.mulVec (coeff j) l)).mul (hharm (recv j) l))
-    simp only [originalIntegerHeld, NativeStress.originalHeld, originalPublicHarmonic, paidPulse,
+    simp only [Hold, originalIntegerHeld, NativeStress.originalHeld, originalPublicHarmonic, paidPulse,
       ContinuousLinearMap.pi_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply,
-      ContinuousLinearMap.add_apply, smul_eq_mul]
+      ContinuousLinearMap.add_apply, smul_eq_mul, (show (CoupledQuint.measuring pos «D».name
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))).target = upperSiteLabel by rfl)]
     exact (hdiag.mul (hsquare _ (hsolv j))).add (((contMDiff_const (c := δ)).mul hamp).mul hsum)
-  have hEuclidean : ContMDiff IY 𝓘(ℝ,W) ∞ (fun y : Y => e ((Hold (mark y.proj)) y.snd)) :=
+  have hEuclidean : ContMDiff IY 𝓘(ℝ,(RowModel («D».beforePulse+1))) ∞ (fun y : Y => e ((Hold (mark y.proj)) y.snd)) :=
     e.contDiff.contMDiff.comp hplain
   intro y
   exact Bundle.contMDiffAt_totalSpace.mpr ⟨hz y, hEuclidean y⟩
 
-set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3200000 in
 /-- The actual integer held row is smooth, and the same fixed parameter gives a smooth
 normal reading on its frozen kernel in the Euclidean-model kernel atlas. -/
 theorem originalIntegerHeld_and_frozenNormalRead_contMDiff
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (ε : ℝ) {lo hi : ℝ}
     (hseg : lo < hi) (f : M → ReferenceAmbient n) (hf : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
-    (T : (Probe D.atlas → ℝ) →L[ℝ] ReferenceAmbient n)
+    (T : (Probe (I := IM) (M := M) «D».atlas → ℝ) →L[ℝ] ReferenceAmbient n)
     (hraw : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
-    (ho : ∀ k : PaidMark n M lo hi, Surjective (Hold k)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+      (solvedScalarFamily (CoupledQuint.measuring pos «D».name
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n)))
+        ds (fun (x : M) (i : Fin («D».beforePulse+1)) =>
+          restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (ho : ∀ k : PaidMark n M lo hi, Surjective
+      (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε k)) :
+    let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+      originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
     let mark : Z → PaidMark n M lo hi := fun u => (u.1.1,u.2,(iccHomeoI lo hi hseg).symm u.1.2)
-    let e := kernelModelEuclidean (D.beforePulse+1)
-    let H : (u : Z) → V u.1.1 →L[ℝ] W := fun u => e.toContinuousLinearMap.comp (Hold (mark u))
-    ∃ hH : ContMDiff IZ (IZ.prod 𝓘(ℝ,F →L[ℝ] W)) ∞ (fun u => TotalSpace.mk' (F →L[ℝ] W)
-      (E := fun s => VZ s →L[ℝ] (Bundle.Trivial Z W) s) u (H u)),
+    let e := kernelModelEuclidean («D».beforePulse+1)
+    let H : (u : Z) → V u.1.1 →L[ℝ] (RowModel («D».beforePulse+1)) := fun u : Z => e.toContinuousLinearMap.comp (Hold (mark u))
+    ∃ hH : ContMDiff IZ (ModelWithCorners.prod IZ 𝓘(ℝ,F →L[ℝ] (RowModel («D».beforePulse+1)))) ∞ (fun u : Z => TotalSpace.mk' (F →L[ℝ] (RowModel («D».beforePulse+1)))
+      (E := fun s => VZ s →L[ℝ] (Bundle.Trivial Z (RowModel («D».beforePulse+1))) s) u (H u)),
       let H₀ (x : M) := H ((x,0),0)
-      let h₀ := (contMDiff_material_fixed_mark_rows («F» := F) («V» := V)
+      let h₀ := (contMDiff_material_fixed_mark_rows («F» := F) («W» := (RowModel («D».beforePulse+1))) («V» := V)
         («IM» := IM) (ID := 𝓡∂ 1) («IT» := IT) H hH 0 0).1
-      let B₀ := euclideanModelPrebundle (bundleKernelPrebundle F W IM V (Bundle.Trivial M W) H₀ h₀
+      let B₀ := euclideanModelPrebundle (bundleKernelPrebundle F (RowModel («D».beforePulse+1)) IM V (Bundle.Trivial M (RowModel («D».beforePulse+1))) H₀ h₀
         (fun x => e.surjective.comp (ho (mark ((x,0),0)))))
       letI := B₀.totalSpaceTopology
       letI := B₀.toFiberBundle
@@ -402,14 +436,15 @@ theorem originalIntegerHeld_and_frozenNormalRead_contMDiff
       letI := N.totalSpaceTopology
       letI := N.toFiberBundle
       letI := N.toVectorBundle
-      ContMDiff IM (IM.prod 𝓘(ℝ,J →L[ℝ] G)) ∞ (fun x => TotalSpace.mk' (J →L[ℝ] G)
+      ContMDiff IM (ModelWithCorners.prod IM 𝓘(ℝ,(FixedModel («D».beforePulse+1)) →L[ℝ] G)) ∞ (fun x => TotalSpace.mk' ((FixedModel («D».beforePulse+1)) →L[ℝ] G)
         (E:=fun u => (H₀ u).ker →L[ℝ] ↥(normalSpace (I:=IM) f u)) x
-        ((FrozenNormal.normalRead D f T x).comp (H₀ x).ker.subtypeL)) := by
-  intro mark e H
-  have hH := nativeIntegerHeld_contMDiff D raw z m ρ θ d ds δ C code ε hseg hraw hd hsol
+        ((FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL)) := by
+  intro Hold mark e H
+  have hH := nativeIntegerHeld_contMDiff (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε hseg hraw hd hsol
   refine ⟨hH, ?_⟩
-  exact nativeFixedKernelNormalRead_contMDiff D f hf hinj T (fun x => H ((x,0),0))
-    (contMDiff_material_fixed_mark_rows («F» := F) («V» := V) («IM» := IM) (ID := 𝓡∂ 1)
+  exact nativeFixedKernelNormalRead_contMDiff «D» f hf hinj T (fun x => H ((x,0),0))
+    (contMDiff_material_fixed_mark_rows («F» := F) («W» := (RowModel («D».beforePulse+1))) («V» := V) («IM» := IM) (ID := 𝓡∂ 1)
       («IT» := IT) H hH 0 0).1 (fun x => e.surjective.comp (ho (mark ((x,0),0))))
 
 end CriticalEmbedding.NewBatch05
