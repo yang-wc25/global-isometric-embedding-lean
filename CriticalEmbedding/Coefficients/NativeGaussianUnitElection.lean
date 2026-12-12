@@ -277,7 +277,7 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_sign
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
     (sign : ℝ) (hsign : sign=1 ∨ sign= -1) :
     ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r →
       ∀ y∈UnitAt radius B,y.val.1=p → Stable width.le radius B imm q sign y := by
@@ -352,7 +352,7 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_both
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
     ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r → ∀ y∈UnitAt radius B,
       y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Stable width.le radius B imm q sign y := by
   exact simultaneousSignWindow (volume : Measure Parameter) q (UnitAt radius B) (fun y => y.val.1)
@@ -368,7 +368,7 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
     (sign : ℝ) (hsign : sign=1 ∨ sign= -1) :
     ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r →
       ∀ y∈UnitAt radius B,y.val.1=p → Success width.le radius B imm q sign y := by
@@ -387,7 +387,7 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_both
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
     ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r → ∀ y∈UnitAt radius B,
       y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Success width.le radius B imm q sign y := by
   exact simultaneousSignWindow (volume : Measure Parameter) q (UnitAt radius B) (fun y => y.val.1)
