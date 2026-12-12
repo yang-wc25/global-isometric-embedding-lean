@@ -32,6 +32,89 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+section AbstractRoomReads
+
+open CategoryTheory FlagStarRows.ClosedIncidence LocalRelativeHomology
+  NormalHomologyCostalk NormalSlicePatches ResidualHomologyPatch IncidenceOrientation
+
+private theorem mapRoomReads {A B U V Z : TopPair.{0}}
+    (s : A ≅ U) (l : B ≅ V) (i : U ⟶ V) (j : A ⟶ B) (a : A ⟶ Z) (b : B ⟶ Z)
+    (forward : s.hom ≫ i = j ≫ l.hom) (same : j ≫ b = a) (k : ℕ)
+    (rs : (integral k).obj A ≅ (integral k).obj Z)
+    (rl : (integral k).obj B ≅ (integral k).obj Z)
+    (readS : rs.hom = (integral k).map a) (readL : rl.hom = (integral k).map b) :
+    (integral k).map i ≫ ((integral k).mapIso l.symm ≪≫ rl).hom =
+      ((integral k).mapIso s.symm ≪≫ rs).hom := by
+  have back : i ≫ l.inv = s.inv ≫ j := by
+    apply (cancel_epi s.hom).mp
+    rw [← Category.assoc,forward,Category.assoc,Iso.hom_inv_id,Category.comp_id,
+      Iso.hom_inv_id_assoc]
+  have eq : i ≫ l.inv ≫ b = s.inv ≫ a := by
+    rw [← Category.assoc,back,Category.assoc,same]
+  change (integral k).map i ≫ (integral k).map l.inv ≫ rl.hom =
+    (integral k).map s.inv ≫ rs.hom
+  rw [readS,readL]
+  simpa only [Functor.map_comp] using (integral k).congr_map eq
+
+private theorem realizedReadSquare {P Q Y X Z : Type}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [TopologicalSpace X] [TopologicalSpace Z]
+    {F : P → Y} {K : Q → Y} {a : P} {b : Q} {O : Set P} {R : Set Q}
+    (A : ResidualCoordinates F a O) (B : ResidualCoordinates K b R)
+    (G : Set P) (H : Set Q)
+    (ga : ∀ p ∈ A.chart.source, p ∈ G ↔ (A.chart p).2 ≠ 0)
+    (gb : ∀ q ∈ B.chart.source, q ∈ H ↔ (B.chart q).2 ≠ 0)
+    (h : CostalkMapGerms.Germ G H a b) (i : RadiusPair A) (j : RadiusPair B)
+    (within : (neighborhood A i).val ⊆ h.domain)
+    (hit : MapsTo h.f (neighborhood A i).val (neighborhood B j).val)
+    (same : ∀ p ∈ (neighborhood A i).val, K (h.f p) = F p)
+    (e : OpenPartialHomeomorph P X) (d : OpenPartialHomeomorph Q Z)
+    (W S : Set X) (V T : Set Z)
+    (src : (neighborhood A i).val ⊆ e.source) (dst : (neighborhood B j).val ⊆ d.source)
+    (ke : MapsTo e (neighborhood A i).val W) (kd : MapsTo d (neighborhood B j).val V)
+    (se : ∀ p ∈ (neighborhood A i).val, p ∈ G ↔ e p ∈ S)
+    (ld : ∀ p ∈ (neighborhood B j).val, p ∈ H ↔ d p ∈ T)
+    (f : C(W,V)) (pres : MapsTo f (Subtype.val ⁻¹' S) (Subtype.val ⁻¹' T))
+    (eq : ∀ p ∈ (neighborhood A i).val, ∀ keep : e p ∈ W, (f ⟨e p,keep⟩).val = d (h.f p))
+    (land : MapsTo f (realized e W (neighborhood A i).val) (realized d V (neighborhood B j).val))
+    (k : ℕ) :
+    (integral k).map (onPatch f pres land) ≫
+      ((integral k).mapIso (chartPair d dst kd ld).symm ≪≫
+        fullIso B H gb j.s j.r j.hs j.hr j.box k).hom =
+      ((integral k).mapIso (chartPair e src ke se).symm ≪≫
+        fullIso A G ga i.s i.r i.hs i.hr i.box k).hom := by
+  exact mapRoomReads (chartPair e src ke se) (chartPair d dst kd ld)
+    (onPatch f pres land) (h.pairMap within hit) (read A G ga i.s i.r) (read B H gb j.s j.r)
+    (realized_map_square e d src dst ke kd se ld h within hit f pres eq land)
+    (ResidualSliceCostalk.patch_square A B ga gb h i j within hit same) k
+    (fullIso A G ga i.s i.r i.hs i.hr i.box k) (fullIso B H gb j.s j.r j.hs j.hr j.box k)
+    (fullIso_hom A G ga i.s i.r i.hs i.hr i.box k) (fullIso_hom B H gb j.s j.r j.hs j.hr j.box k)
+
+private theorem isoHomFromRead {C : Type*} [Category C] {X Y Z : C}
+    (s : X ≅ Z) (l : Y ≅ Z) (f : X ⟶ Y) (h : f ≫ l.hom = s.hom) :
+    (s ≪≫ l.symm).hom = f := by
+  apply (cancel_mono l.hom).mp
+  change (s.hom ≫ l.inv) ≫ l.hom = _
+  rw [Category.assoc,Iso.inv_hom_id,Category.comp_id,h]
+
+private theorem isIsoFromHom {C : Type*} [Category C] {X Y : C}
+    (e : X ≅ Y) (f : X ⟶ Y) (h : e.hom = f) : IsIso f := by
+  subst f
+  infer_instance
+
+private theorem roomDegreePos (k : ℕ) : 0 < k+1-k/20 := by omega
+
+private def normalNumberInFrame (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [FiniteDimensional ℝ Y] (c : ℕ) (pos : 0 < c) (dim : Module.finrank ℝ Y = c) :
+    (integral c).obj (normalPair Y) ≃+ ℤ :=
+  let w : Module.Basis (Fin c) ℝ Y := (Module.finBasis ℝ Y).reindex (finCongr dim)
+  (NormalOrientationClass.positiveClassIso pos w).trans
+    (IncidenceOrientation.evaluate basisSign w basisSign_self basisSign_comp)
+
+end AbstractRoomReads
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -214,31 +297,17 @@ local notation "lr" => largeRoomRead (f := f) (lo := lo) (hi := hi) (code := cod
 /-- Both maps to the normal group coincide at the level of the original maps
 of pairs. On hemisphere coordinates the included point has polynomial zero. -/
 theorem room_square (k : ℕ) : (integral k).map f₂ ≫ (lr k).hom=(sr k).hom := by
-  let rs : originalPair (H).small G₀ (src).s (src).r ⟶ normalPair (H).germ.read.toLinearMap.ker :=
-    read (H).small G₀ (H).source_good (src).s (src).r
-  let rl : originalPair (H).big (good a) (j₀).s (j₀).r ⟶ normalPair (H).germ.read.toLinearMap.ker :=
-    read (H).big (good a) (H).target_good (j₀).s (j₀).r
-  have within : Bs⊆(f₀).domain := fun _ hv => (carrier_bounds (H).small (H).big f₀ j₀ N₀ hv).2.1
-  have hit : MapsTo (f₀).f Bs Bl := fun _ hv => (carrier_bounds (H).small (H).big f₀ j₀ N₀ hv).2.2
-  have forward : (pairS).hom ≫ f₂=j₂ ≫ (pairL).hom :=
-    realized_map_square eS eL (fun _ _ => mem_univ _) (fun _ _ => ⟨mem_univ _,mem_univ _⟩)
-      T.boxes.keepSmall T.boxes.keepLarge
-      (smallGoodOn (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
-      (largeGoodOn (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
-      f₀ within hit (inclP).hom (fun _ h => h) (fun _ _ _ => rfl) maps
-  have chartSq : f₂ ≫ (pairL).inv=(pairS).inv ≫ j₂ := by
-    apply (cancel_epi (pairS).hom).mp
-    rw [← Category.assoc,forward,Category.assoc,Iso.hom_inv_id,Category.comp_id,
-      Iso.hom_inv_id_assoc]
-  have sameR : j₂ ≫ rl=rs :=
-    patch_square (H).small (H).big (H).source_good (H).target_good f₀ src j₀ within hit (fun _ _ => rfl)
-  have eq : f₂ ≫ (pairL).inv ≫ rl=(pairS).inv ≫ rs := by
-    rw [←Category.assoc,chartSq,Category.assoc,sameR]
-  have image := (integral k).congr_map eq
-  simpa only [smallRoomRead,largeRoomRead,Iso.trans_hom,Functor.mapIso_hom,Iso.symm_hom,
-    fullIso_hom,Functor.map_comp,rs,rl] using image
+  exact realizedReadSquare (H).small (H).big G₀ (good a) (H).source_good (H).target_good f₀ src j₀
+    (fun _ hv => (carrier_bounds (H).small (H).big f₀ j₀ N₀ hv).2.1)
+    (fun _ hv => (carrier_bounds (H).small (H).big f₀ j₀ N₀ hv).2.2)
+    (fun _ _ => rfl) eS eL retainedZeroSet smallG remaining ambientGood
+    (fun _ _ => mem_univ _) (fun _ _ => ⟨mem_univ _,mem_univ _⟩)
+    T.boxes.keepSmall T.boxes.keepLarge
+    (smallGoodOn (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
+    (largeGoodOn (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T)
+    (inclP).hom (fun _ h => h) (fun _ _ _ => rfl) maps k
 
 def inclusionHomologyIso (k : ℕ) : Group (NestedNormalFlags.region τ smallGood (ns T)) k ≅
     Group (NestedNormalFlags.region υ trueGood (nl T)) k := sr k ≪≫ (lr k).symm
@@ -247,20 +316,17 @@ local notation "actualIso" => inclusionHomologyIso (f := f) (lo := lo) (hi := hi
   hR hf hs metric hn inj η frames T
 
 theorem inclusionHomologyIso_hom (k : ℕ) : (actualIso k).hom=(integral k).map f₂ := by
-  apply (cancel_mono (lr k).hom).mp
-  change ((sr k).hom ≫ (lr k).inv) ≫ (lr k).hom=_
-  rw [Category.assoc,Iso.inv_hom_id,Category.comp_id]
-  exact (room_square (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T k).symm
+  exact isoHomFromRead (sr k) (lr k) ((integral k).map f₂)
+    (room_square (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T k)
 
 theorem inclusion_isIso (k : ℕ) : IsIso ((integral k).map f₂) := by
-  rw [←inclusionHomologyIso_hom (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T k]
-  infer_instance
+  exact isIsoFromHom (actualIso k) ((integral k).map f₂)
+    (inclusionHomologyIso_hom (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames T k)
 
 private def normalNumber : (integral cDim).obj (normalPair (H).germ.read.toLinearMap.ker) ≃+ ℤ :=
-  let w : Module.Basis (Fin cDim) ℝ (H).germ.read.toLinearMap.ker :=
-    (Module.finBasis ℝ (H).germ.read.toLinearMap.ker).reindex (finCongr (H).dimension)
-  (NormalOrientationClass.positiveClassIso (show 0<cDim by omega) w).trans
-    (IncidenceOrientation.evaluate basisSign w basisSign_self basisSign_comp)
+  normalNumberInFrame (H).germ.read.toLinearMap.ker cDim (roomDegreePos n) (H).dimension
 
 def smallNumber : Group (NestedNormalFlags.region τ smallGood (ns T)) cDim ≃+ ℤ :=
   (NormalOrientationClass.underlyingGroup (sr cDim)).trans
@@ -272,7 +338,7 @@ def largeNumber : Group (NestedNormalFlags.region υ trueGood (nl T)) cDim ≃+ 
 
 theorem small_off (k : ℕ) (high : cDim<k) :
     IsZero (Group (NestedNormalFlags.region τ smallGood (ns T)) k) :=
-  IsZero.of_iso (original_off (H).germ.read.toLinearMap.ker cDim (by omega) (H).dimension k high.ne') (sr k)
+  IsZero.of_iso (original_off (H).germ.read.toLinearMap.ker cDim (roomDegreePos n) (H).dimension k high.ne') (sr k)
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.room_square
