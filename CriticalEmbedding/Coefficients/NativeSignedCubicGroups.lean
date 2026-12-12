@@ -121,6 +121,36 @@ theorem elect_material_groups_on_plane {n : ℕ} (tail : 1000000000000≤n)
     (by decide) minrank double (by simpa only [hd,dimX] using hLeft) (by simpa only [hd] using hRight)
   exact ⟨Q,I,c,Z,hd,exists_independent_signed_groups W C hC τ sign (Z.goodPart S) β mask 96 (n/(17*96)) step⟩
 
+private theorem ae_groups_of_plane_charts {n : ℕ} (tail : 1000000000000≤n)
+    (hC : Surjective C) (P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
+    (β : J → X) (mask : J → ℝ) (L : X →L[ℝ] RealChartSpace (n-n/9))
+    (span : Surjective (L.toLinearMap.comp pivot.read.ker.subtype))
+    (thin : ∀ᵐ a : RealChartSpace (n-n/9), ∀ (U : Set (RealChartSpace (n/9-1-96*96))) (φ : RealChartSpace (n/9-1-96*96) → X),
+      IsOpen U → AnalyticOnNhd ℝ φ U → (∀ y∈U,Injective (fderiv ℝ φ y)) →
+      (∀ y∈U,φ y∈regularCubicDirections W C P pivot 96) →
+      (∀ y∈U,φ y∈translatedMaterialPlane pivot.read L a) →
+        ∃ (I : Type u) (_ : Countable I),Nonempty (IntrinsicCubicBadCharts W C β mask φ U I))
+    (dims : finrank ℝ X=n ∧ finrank ℝ W=2*n-1 ∧ finrank ℝ C.ker=n ∧
+      (∀ (Q : W) v w,Q.val v w=Q.val w v) ∧
+      (∀ v : X,v≠0 → finrank ℝ (W.subtype.flip v).ker≤n-1+13603*(Nat.sqrt n+1)) ∧
+      (∀ v w : X,LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W v w)≤13603*(Nat.sqrt n+1)) ∧
+      ∀ Q : C.ker,Q≠0 → 97*n/100≤finrank ℝ (kernelForm W C Q).range) :
+    ∀ᵐ a : RealChartSpace (n-n/9),
+      let A := translatedMaterialPlane pivot.read L a
+      finrank ℝ A=n/9 ∧ ∀ (τ : C.ker) (sign : ℝ) (G : Set X) (u : X),
+      IsOpen G → u∈G → u∈A → pivot.read u=1 → 0<sign*kernelForm W C τ u u →
+      96≤finrank ℝ (rightAt W C u) → Surjective (intrinsicTerminalSchur W A C u) →
+      Surjective (intrinsicTerminalSchur W P C u) →
+      signedCubicGroups W C hC τ sign (G∩(A:Set X)∩{x | pivot.read x=1}) β mask n := by
+  obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := dims
+  filter_upwards [thin] with a charts
+  let A := translatedMaterialPlane pivot.read L a
+  have dim := translatedMaterialPlane_finrank pivot.read L span a
+  refine ⟨by change finrank ℝ A+(n-n/9)=finrank ℝ X at dim; omega,?_⟩
+  intro τ sign G u openG base inside hu strict high onA onR
+  exact elect_material_groups_on_plane W C tail hC P pivot β mask
+    L span a charts dimX dimW square symm double minrank τ sign G openG u base inside hu strict high onA onR
+
 end Groups
 open Bundle Manifold Matrix CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped BigOperators InnerProductSpace TensorProduct Bundle
@@ -242,16 +272,12 @@ theorem MaterialKernelPatch.ae_original_signed_groups_from_high_node
   intro W hs C₀
   have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
     (materialRawDecode (n := n) q) s hs onto)
-  obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  refine ⟨hC,?_⟩
-  have thin := P.ae_original_slice_bad_charts b g (by omega) imm geom q s hq second onto pivot fiber L
-  filter_upwards [thin] with a charts
-  let A := translatedMaterialPlane pivot.read L a
-  have dim := translatedMaterialPlane_finrank pivot.read L span a
-  refine ⟨by change finrank ℝ A+(n-n/9)=finrank ℝ Cov at dim; omega,?_⟩
-  intro τ sign G u openG base inside hu strict high onA onR
-  exact elect_material_groups_on_plane W C₀ tail hC (RegSpace P s) pivot (P.cubicBeta s) (P.cubicMask s)
-    L span a charts dimX dimW square symm double minrank τ sign G openG u base inside hu strict high onA onR
+  exact ⟨hC, ae_groups_of_plane_charts W C₀ tail hC (RegSpace P s) pivot (P.cubicBeta s)
+    (P.cubicMask s) L span
+    (P.ae_original_slice_bad_charts b g (Nat.le_trans (by decide : 1000000000≤1000000000000) tail)
+      imm geom q s hq second onto pivot fiber L)
+    (P.original_direction_geometry b g (Nat.le_trans (by decide : 2≤1000000000000) tail)
+      imm geom q s hq onto)⟩
 
 end Patch
 
