@@ -49,6 +49,71 @@ private theorem graph_segment_entry_bound {n : ℕ} {κ : Type*} [Fintype κ]
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hb small)).trans
     (coframe.trans (mul_le_mul physical (shrink.trans (pow_le_pow_right₀ one limit)) (by positivity) hP))
 
+section Slices
+variable {Z E V «ι» : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype «ι»]
+
+/-- Price the observer derivatives on the true compact product using
+the joint open-buffer germs. The row type may depend on its order. -/
+theorem exists_compact_observer_price (U : Set Z) (O : Set E) (ou : IsOpen U) (oo : IsOpen O)
+    (K : Set Z) (A : Set E) (kU : K⊆U) (aO : A⊆O) (ck : IsCompact K) (ca : IsCompact A)
+    (f : «ι» → Z × E → V) (reg : ∀ a,ContDiffOn ℝ ∞ (f a) (U ×ˢ O)) (J : ℕ) :
+    ∃ C ≥ (0:ℝ),∀ z∈K,∀ x∈A,∀ a,∀ j≤J,
+      ‖iteratedFDeriv ℝ j (fun y => f a (z,y)) x‖≤C := by
+  classical
+  have prodK : K ×ˢ A⊆U ×ˢ O := Set.prod_mono kU aO
+  obtain ⟨C,paid⟩ : ∃ C : «ι» × Fin (J+1) → ℝ,∀ a : «ι» × Fin (J+1),∀ q∈K ×ˢ A,
+      ‖iteratedFDeriv ℝ a.2.val (fun y => f a.1 (q.1,y)) q.2‖≤C a := by
+    choose C inputs using fun a : «ι» × Fin (J+1) =>
+      (ck.prod ca).exists_bound_of_continuousOn
+        ((spatial_slice_jet_smoothOn (f a.1) (U ×ˢ O) (ou.prod oo) (reg a.1) a.2.val).continuousOn.mono prodK)
+    exact ⟨C,inputs⟩
+  obtain ⟨B,bound⟩ := (Set.finite_range C).bddAbove
+  refine ⟨max 0 B,le_max_left _ _,?_⟩
+  intro z hz x hx a j hj
+  let index : «ι» × Fin (J+1) := (a,⟨j,by omega⟩)
+  exact (paid index (z,x) ⟨hz,hx⟩).trans ((bound ⟨index,rfl⟩).trans (le_max_right _ _))
+
+end Slices
+
+private theorem graph_family_jet_price {n : ℕ} {κ S V : Type*}
+    [Fintype κ] [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {U K A : Set (E n)} (op : IsOpen U) (ki : K ⊆ U) (ai : A ⊆ U)
+    (ck : IsCompact K) (ca : IsCompact A) (J : ℕ)
+    (f : κ → E n → E n → S →L[ℝ] V)
+    (reg : ∀ a, ContDiffOn ℝ ∞ (fun p : E n × E n => f a p.1 p.2) (U ×ˢ U)) :
+    ∃ P ≥ (0:ℝ), ∀ z∈K, ∀ x∈A, ∀ v : {r : ℝ // 0 < r}, (v:ℝ) ≤ 1 → ∀ t : S,
+      ∀ a, ForcingJet J v U {x} (fun y => f a z y t) (‖t‖*P) := by
+  obtain ⟨P,hP,cb⟩ := exists_compact_observer_price U U op op K A ki ai ck ca
+    (fun (a : κ) (p : E n × E n) => f a p.1 p.2) reg J
+  refine ⟨P,hP,?_⟩
+  intro z hz x hx v v1 t a
+  have pair : ContDiffOn ℝ ∞ (fun y : E n => (z,y)) U := contDiffOn_const.prodMk contDiffOn_id
+  have smooth : ContDiffOn ℝ ∞ (f a z) U :=
+    (reg a).comp pair (fun _ hy => ⟨ki hz,hy⟩)
+  exact graph_evaluation_jet op (singleton_subset_iff.mpr (ai hx)) v v1 t (f a z) P smooth hP
+    (fun j hj => cb z hz x hx a j hj)
+
+private theorem graph_coordinate_jet_prices {n : ℕ} {κ S V W : Type*}
+    [Fintype κ] [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {U K A : Set (E n)} (op : IsOpen U) (ki : K ⊆ U) (ai : A ⊆ U)
+    (ck : IsCompact K) (ca : IsCompact A) (J : ℕ)
+    (f : κ → E n → E n → S →L[ℝ] V)
+    (reg : ∀ a, ContDiffOn ℝ ∞ (fun p : E n × E n => f a p.1 p.2) (U ×ˢ U))
+    (g : E n → S →L[ℝ] W) (rq : ContDiffOn ℝ ∞ g U) :
+    ∃ P Q : ℝ, 0 ≤ P ∧ 0 ≤ Q ∧ ∀ z∈K, ∀ x∈A, ∀ v : {r : ℝ // 0 < r}, (v:ℝ) ≤ 1 → ∀ t : S,
+      (∀ a, ForcingJet J v U {x} (fun y => f a z y t) (‖t‖*P)) ∧
+        ForcingJet J v U {x} (fun y => g y t) (‖t‖*Q) := by
+  obtain ⟨P,hP,cb⟩ := graph_family_jet_price op ki ai ck ca J f reg
+  obtain ⟨Q,hQ,qb⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => A) (fun _ => ca)
+    (fun _ => g) (fun _ y hy => rq.contDiffAt (op.mem_nhds (ai hy))) 0 J
+  refine ⟨P,Q,hP,hQ,?_⟩
+  intro z hz x hx v v1 t
+  exact ⟨cb z hz x hx v v1 t,graph_evaluation_jet op (singleton_subset_iff.mpr (ai hx)) v v1 t
+    g Q rq hQ (fun a ha => qb () a ha x hx)⟩
+
 variable {n k : ℕ} {S M : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
@@ -182,33 +247,6 @@ theorem exists_kernelGraph_transfer_window (sub : c.domain⊆«D».domain) :
 
 end Inverse
 
-section Slices
-variable {Z E V «ι» : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype «ι»]
-
-/-- Price the observer derivatives on the true compact product using
-the joint open-buffer germs. The row type may depend on its order. -/
-theorem exists_compact_observer_price (U : Set Z) (O : Set E) (ou : IsOpen U) (oo : IsOpen O)
-    (K : Set Z) (A : Set E) (kU : K⊆U) (aO : A⊆O) (ck : IsCompact K) (ca : IsCompact A)
-    (f : «ι» → Z × E → V) (reg : ∀ a,ContDiffOn ℝ ∞ (f a) (U ×ˢ O)) (J : ℕ) :
-    ∃ C ≥ (0:ℝ),∀ z∈K,∀ x∈A,∀ a,∀ j≤J,
-      ‖iteratedFDeriv ℝ j (fun y => f a (z,y)) x‖≤C := by
-  classical
-  have prodK : K ×ˢ A⊆U ×ˢ O := Set.prod_mono kU aO
-  obtain ⟨C,paid⟩ : ∃ C : «ι» × Fin (J+1) → ℝ,∀ a : «ι» × Fin (J+1),∀ q∈K ×ˢ A,
-      ‖iteratedFDeriv ℝ a.2.val (fun y => f a.1 (q.1,y)) q.2‖≤C a := by
-    choose C inputs using fun a : «ι» × Fin (J+1) =>
-      (ck.prod ca).exists_bound_of_continuousOn
-        ((spatial_slice_jet_smoothOn (f a.1) (U ×ˢ O) (ou.prod oo) (reg a.1) a.2.val).continuousOn.mono prodK)
-    exact ⟨C,inputs⟩
-  obtain ⟨B,bound⟩ := (Set.finite_range C).bddAbove
-  refine ⟨max 0 B,le_max_left _ _,?_⟩
-  intro z hz x hx a j hj
-  let index : «ι» × Fin (J+1) := (a,⟨j,by omega⟩)
-  exact (paid index (z,x) ⟨hz,hx⟩).trans ((bound ⟨index,rfl⟩).trans (le_max_right _ _))
-
-end Slices
-
 section Raw
 variable {o : E n} (c : KernelAtlasChart «D».row («D».row o).ker o)
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
@@ -304,20 +342,9 @@ theorem exists_graph_coordinate_prices (U : Set X₀) (openU : IsOpen U) (inD : 
     (K A : Set X₀) (ki : K⊆U) (ai : A⊆U) (ck : IsCompact K) (ca : IsCompact A) (J : ℕ) :
     ∃ P Q : ℝ,0≤P ∧ 0≤Q ∧ ∀ z∈K,∀ x∈A,∀ v : Pos,(v:ℝ)≤1 → ∀ t : S,
       (∀ a,ForcingJet J v U {x} (fun y => kernelGraphDual «D» c basis a z y t) (‖t‖*P)) ∧
-        ForcingJet J v U {x} (fun y => graphRieszProjection «D» y t) (‖t‖*Q) := by
-  obtain ⟨P,hP,cb⟩ := exists_compact_observer_price U U openU openU K A ki ai ck ca
-    (fun (a : κ) (q : X₀ × X₀) => kernelGraphDual «D» c basis a q.1 q.2) reg J
-  have rq := (graphRieszProjection_smooth «D»).mono inD
-  obtain ⟨Q,hQ,qb⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => A) (fun _ => ca)
-    (fun _ => graphRieszProjection «D») (fun _ y hy => rq.contDiffAt (openU.mem_nhds (ai hy))) 0 J
-  refine ⟨P,Q,hP,hQ,?_⟩
-  intro z hz x hx v v1 t
-  have sub : ({x}:Set X₀)⊆U := singleton_subset_iff.mpr (ai hx)
-  refine ⟨?_,graph_evaluation_jet openU sub v v1 t (graphRieszProjection «D») Q rq hQ (fun a ha => by simpa only [Nat.add_zero] using qb () a ha x hx)⟩
-  intro a
-  have smooth : ContDiffOn ℝ ∞ (kernelGraphDual «D» c basis a z) U :=
-    (reg a).comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨ki hz,hy⟩)
-  exact graph_evaluation_jet openU sub v v1 t (kernelGraphDual «D» c basis a z) P smooth hP (fun j hj => cb z hz x hx a j hj)
+        ForcingJet J v U {x} (fun y => graphRieszProjection «D» y t) (‖t‖*Q) :=
+  graph_coordinate_jet_prices (κ:=κ) (S:=S) (V:=ℝ) (W:=S) openU ki ai ck ca J
+    (kernelGraphDual «D» c basis) reg (graphRieszProjection «D») ((graphRieszProjection_smooth «D»).mono inD)
 
 end Raw
 
@@ -440,8 +467,9 @@ section Spectral
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
 private theorem uniform_kernel_compact_bound {A V : Type*} [TopologicalSpace A]
-    [NormedAddCommGroup V] {K : Set A} (compact : IsCompact K) (f : A → V)
-    (cont : ContinuousOn f K) : ∃ B : ℝ, ∀ p ∈ K, ‖f p‖ ≤ B :=
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {K : Set A} (compact : IsCompact K)
+    (f : A → V →L[ℝ] V →L[ℝ] ℂ) (cont : ContinuousOn f K) :
+    ∃ B : ℝ, ∀ p ∈ K, ‖f p‖ ≤ B :=
   compact.exists_bound_of_continuousOn cont
 
 private theorem uniform_kernel_coframe_norms {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -510,7 +538,7 @@ theorem native_compact_coframe_prices (Ω K : Set Z) (inK : K⊆Ω) (ck : IsComp
   have H' := whitenedHessian_material_entries H Ω sh sym pos
   have smoothH' := primaryHessian_continuousOn K (fun p => whitenedHessian (H p))
     (fun i j => (H' i j).continuousOn.mono inK)
-  obtain ⟨B,hB⟩ := uniform_kernel_compact_bound (V := X₀ →L[ℝ] X₀ →L[ℝ] ℂ) ck
+  obtain ⟨B,hB⟩ := uniform_kernel_compact_bound (V := X₀) ck
     (fun p => primaryHessian (whitenedHessian (H p))) smoothH'
   let back := (Real.sqrt (2*g))⁻¹
   have Vone : 1 ≤ 1+T*back+2*|B| := by
