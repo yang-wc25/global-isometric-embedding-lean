@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeShapeStressCoordinates
 import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
 import CriticalEmbedding.SignedPencils.P04.StructuredCubicSubmersion
 import CriticalEmbedding.Coefficients.NativeFullShapePencilReadings
@@ -274,9 +275,136 @@ theorem fullDemandParts_transport {S₂ N₂ : Type*}
   · ext Q
     change T₂ (metricKernelProjection metric₂ G (source Q))=T (metricKernelProjection metric F Q)
     rw [pr,same]
+theorem fullDemandParts_sum (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (F : S₁→L[ℝ] N₁) (demand : StrongDual ℝ S₁) :
+    fullRowDemand metric F demand+fullKernelDemand metric F demand=demand := by
+  ext Q
+  exact completeMeanReaders_decompose metric F demand Q
+
+theorem fullRowDemand_annihilator (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
+    (positive : ∀ v:S₁,v≠0→0<metric v v) (F : S₁→L[ℝ] N₁) (onto : Surjective F)
+    (T : StrongDual ℝ S₁) (ann : ∀ v∈F.ker,T v=0) :
+    fullKernelDemand metric F T=0 ∧ fullRowDemand metric F T=T ∧
+      ∀ β:StrongDual ℝ N₁, β.comp F=T ↔ β=metricRowCoefficient metric F T := by
+  have zero : fullKernelDemand metric F T=0 := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact ann _ (metricKernelProjection_mem metric positive F onto v)
+  have total := fullDemandParts_sum metric F T
+  rw [zero,add_zero] at total
+  refine ⟨zero,total,?_⟩
+  intro β
+  constructor
+  · intro lift
+    apply ContinuousLinearMap.ext
+    intro z
+    obtain ⟨v,rfl⟩ := onto z
+    exact (DFunLike.congr_fun lift v).trans (DFunLike.congr_fun total v).symm
+  · rintro rfl
+    exact total
+
+/-- The same full detected demand has the same coefficient after source
+and output changes. The two metrics here are independently prescribed
+positive metrics. The argument uses the full kernel of the actual row. -/
+theorem annihilatingRowCoefficient_transport {S₂ N₂ : Type*}
+    [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
+    [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂] [FiniteDimensional ℝ N₂]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (metric₂ : S₂≃L[ℝ] StrongDual ℝ S₂)
+    (pos : ∀ v:S₁,v≠0→0<metric v v) (pos₂ : ∀ v:S₂,v≠0→0<metric₂ v v)
+    (F : S₁→L[ℝ] N₁) (G : S₂→L[ℝ] N₂) (onto : Surjective F)
+    (E : S₁≃L[ℝ] S₂) (L : N₁≃L[ℝ] N₂) (rows : ∀ v,G (E v)=L (F v))
+    (T : StrongDual ℝ S₁) (T₂ : StrongDual ℝ S₂) (same : ∀ v,T₂ (E v)=T v)
+    (ann : ∀ v∈F.ker,T v=0) :
+    (metricRowCoefficient metric₂ G T₂).comp L.toContinuousLinearMap=metricRowCoefficient metric F T ∧
+      fullRowDemand metric F T=T ∧ fullRowDemand metric₂ G T₂=T₂ := by
+  have onto₂ : Surjective G := by
+    intro w
+    obtain ⟨z,rfl⟩ := L.surjective w
+    obtain ⟨v,rfl⟩ := onto z
+    exact ⟨E v,rows v⟩
+  have ann₂ (w : S₂) (null : w∈G.ker) : T₂ w=0 := by
+    obtain ⟨v,rfl⟩ := E.surjective w
+    have hz : G (E v)=0 := null
+    have fv : F v=0 := L.injective ((rows v).symm.trans (hz.trans (map_zero L).symm))
+    exact (same v).trans (ann v fv)
+  obtain ⟨_,old,uniq⟩ := fullRowDemand_annihilator metric pos F onto T ann
+  have new := (fullRowDemand_annihilator metric₂ pos₂ G onto₂ T₂ ann₂).2.1
+  refine ⟨(uniq _).mp ?_,old,new⟩
+  apply ContinuousLinearMap.ext
+  intro v
+  change metricRowCoefficient metric₂ G T₂ (L (F v))=T v
+  rw [←rows v]
+  exact (DFunLike.congr_fun new (E v)).trans (same v)
+
+/-- Chain rule for the whole operator on overlapping material
+coordinates. The change in the stress coordinate contributes even on
+the kernel of the shape. -/
+theorem movingShapeChart_derivative {X Z S₂ N₂ : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup S₂] [NormedSpace ℝ S₂] [NormedAddCommGroup N₂] [NormedSpace ℝ N₂]
+    (φ : Z→X) (F : X→S₁→L[ℝ] N₁) (G : Z→S₂→L[ℝ] N₂)
+    (E : Z→S₁→L[ℝ] S₂) (L : Z→N₁→L[ℝ] N₂) (y : Z)
+    (pd : DifferentiableAt ℝ φ y) (fd : DifferentiableAt ℝ F (φ y))
+    (gd : DifferentiableAt ℝ G y) (ed : DifferentiableAt ℝ E y) (ld : DifferentiableAt ℝ L y)
+    (germ : ∀ᶠ z in 𝓝 y,∀ v,G z (E z v)=L z (F (φ z) v)) :
+    (∀ η v,G y (fderiv ℝ E y η v)+fderiv ℝ G y η (E y v)=
+      L y (fderiv ℝ F (φ y) (fderiv ℝ φ y η) v)+fderiv ℝ L y η (F (φ y) v)) ∧
+    ∀ η (v : (F (φ y)).ker),G y (fderiv ℝ E y η v)+fderiv ℝ G y η (E y v)=
+      L y (fderiv ℝ F (φ y) (fderiv ℝ φ y η) v) := by
+  have eqn : (fun z => (G z).comp (E z))=ᶠ[𝓝 y] fun z => (L z).comp (F (φ z)) :=
+    germ.mono (fun _ h => ContinuousLinearMap.ext h)
+  have left := gd.hasFDerivAt.clm_comp ed.hasFDerivAt
+  have right := ld.hasFDerivAt.clm_comp (fd.hasFDerivAt.comp y pd.hasFDerivAt)
+  have deriv (η : Z) (v : S₁) :=
+    congrArg (fun C : Z→L[ℝ] S₁→L[ℝ] N₂ => C η v)
+      (left.unique (right.congr_of_eventuallyEq eqn))
+  refine ⟨deriv,?_⟩
+  intro η v
+  have zero : F (φ y) v=0 := v.property
+  simpa only [zero,map_zero,add_zero] using
+    (show G y (fderiv ℝ E y η v)+fderiv ℝ G y η (E y v)=
+      L y (fderiv ℝ F (φ y) (fderiv ℝ φ y η) v)+fderiv ℝ L y η (F (φ y) v) from deriv η v)
+
+/-- Full readings of the same kernel column in two material charts. Only
+the derivative of the output gauge drops out. The change of the stress
+basis is evaluated by the same physical mixed demand. -/
+theorem movingAnnihilatingRead_chart {X Z S₂ N₂ : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
+    [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂] [FiniteDimensional ℝ N₂]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (metric₂ : S₂≃L[ℝ] StrongDual ℝ S₂)
+    (pos : ∀ v:S₁,v≠0→0<metric v v) (pos₂ : ∀ v:S₂,v≠0→0<metric₂ v v)
+    (φ : Z→X) (F : X→S₁→L[ℝ] N₁) (G : Z→S₂→L[ℝ] N₂)
+    (E : Z→S₁≃L[ℝ] S₂) (L : Z→N₁≃L[ℝ] N₂) (y : Z)
+    (pd : DifferentiableAt ℝ φ y) (fd : DifferentiableAt ℝ F (φ y))
+    (gd : DifferentiableAt ℝ G y) (ed : DifferentiableAt ℝ (fun z => (E z).toContinuousLinearMap) y)
+    (ld : DifferentiableAt ℝ (fun z => (L z).toContinuousLinearMap) y)
+    (germ : ∀ᶠ z in 𝓝 y,∀ v,G z (E z v)=L z (F (φ z) v))
+    (onto : Surjective (F (φ y))) (T : StrongDual ℝ S₁) (T₂ : StrongDual ℝ S₂)
+    (same : ∀ v,T₂ (E y v)=T v) (ann : ∀ v∈(F (φ y)).ker,T v=0) :
+    ∀ η (v : (F (φ y)).ker),
+      metricRowCoefficient metric₂ (G y) T₂ (fderiv ℝ G y η (E y v))=
+        metricRowCoefficient metric (F (φ y)) T (fderiv ℝ F (φ y) (fderiv ℝ φ y η) v)-
+        T₂ (fderiv ℝ (fun z => (E z).toContinuousLinearMap) y η v) := by
+  intro η v
+  have differential := (movingShapeChart_derivative φ F G (fun z => (E z).toContinuousLinearMap)
+    (fun z => (L z).toContinuousLinearMap) y pd fd gd ed ld germ).2 η v
+  obtain ⟨co,_,new⟩ := annihilatingRowCoefficient_transport metric metric₂ pos pos₂ (F (φ y))
+    (G y) onto (E y) (L y) germ.self_of_nhds T T₂ same ann
+  let β := metricRowCoefficient metric₂ (G y) T₂
+  let V := fderiv ℝ (fun z => (E z).toContinuousLinearMap) y η (v:S₁)
+  let U := fderiv ℝ F (φ y) (fderiv ℝ φ y η) (v:S₁)
+  have tt : β (G y V)=T₂ V := DFunLike.congr_fun new V
+  have cc : β (L y U)=metricRowCoefficient metric (F (φ y)) T U := DFunLike.congr_fun co U
+  have price : β (G y V+fderiv ℝ G y η (E y v))=β (L y U) := congrArg β differential
+  rw [map_add,tt,cc] at price
+  change β (fderiv ℝ G y η (E y v))=metricRowCoefficient metric (F (φ y)) T U-T₂ V
+  linarith only [price]
+
 end RowTransport
 
 section CoordinateChanges
+variable (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "SF₁" => SymmetricSquare Model
 local notation "TrS" c => trivializationAt SF₁ (fun x : M => Old x) c
@@ -300,7 +428,7 @@ private theorem spectral_tangent_trivialization {c x : M} (hx : Anchored c x) (v
   calc
     _ = mvfderiv IM (extChartAt IM c) x v := DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec v
     _ = t.continuousLinearMapAt ℝ x v := DFunLike.congr_fun eq.symm v
-    _ = _ := t.continuousLinearMapAt_apply_of_mem (spectral_tangent_base hx) v
+    _ = _ := t.continuousLinearMapAt_apply_of_mem ℝ (spectral_tangent_base hx) v
 
 private theorem spectral_tangent_change {a c x : M} (ha : Anchored a x) (hc : Anchored c x)
     (v : TangentSpace IM x) :
@@ -313,7 +441,7 @@ private theorem spectral_tangent_change {a c x : M} (ha : Anchored a x) (hc : An
 private theorem spectral_stress_change {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] (j : H ≃ₗ[ℝ] SF₁) {a c x : M} (ha : Anchored a x) (hc : Anchored c x)
     (v : StressCoordinateModel n) :
-    pencilChartEquiv j hc (originalStressFrame b a x ha v)=
+    originalChartTensorEquiv j hc (originalStressFrame b a x ha v)=
       chartMaterialStressFrame j b c ((NativeStress.coordinateEquiv b)
         ((TrS a).coordChangeL ℝ (TrS c) x ((NativeStress.coordinateEquiv b).symm v))) := by
   let ta := (TrS a).continuousLinearEquivAt ℝ x (spectral_stress_base ha)
@@ -324,7 +452,7 @@ private theorem spectral_stress_change {H : Type*} [NormedAddCommGroup H] [Inner
     DFunLike.congr_fun (Trivialization.comp_continuousLinearEquivAt_eq_coord_change (R:=ℝ) (TrS a) (TrS c)
       ⟨spectral_stress_base ha,spectral_stress_base hc⟩).symm _
   rw [eq,←chartMaterialStressFrame_original j b hc]
-  apply congrArg (pencilChartEquiv j hc)
+  apply congrArg (originalChartTensorEquiv j hc)
   change ta.symm (e.symm v)=tc.symm (e.symm (e (tc (ta.symm (e.symm v)))))
   rw [e.symm_apply_apply,tc.symm_apply_apply]
 
@@ -337,7 +465,7 @@ variable {S Y : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteD
     (j : S≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) {c x : M} (hx : x∈(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).source)
 
 local notation "tangAt" => (chart_tangent_equiv hx).choose
-local notation "tenAt" => pencilChartEquiv j hx
+local notation "tenAt" => originalChartTensorEquiv j hx
 local notation "pullAt" a:arg => (a : StrongDual ℝ Model).comp (tangAt).toContinuousLinearMap
 
 
@@ -347,8 +475,8 @@ models. -/
 def originalStressChartChange {S₂ : Type*} [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂]
     [FiniteDimensional ℝ S₂] (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M}
     (hx₂ : x∈(extChartAt IM c₂).source) : S≃L[ℝ] S₂ :=
-  let e := pencilChartEquiv j hx
-  let e₂ := pencilChartEquiv j₂ hx₂
+  let e := originalChartTensorEquiv j hx
+  let e₂ := originalChartTensorEquiv j₂ hx₂
   let f : S≃ₗ[ℝ] S₂ := {
     toFun := fun v => e₂ (e.symm v)
     invFun := fun w => e (e₂.symm w)
@@ -362,8 +490,8 @@ theorem originalStressChartChange_original {S₂ : Type*} [NormedAddCommGroup S�
     [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
     (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M}
     (hx₂ : x∈(extChartAt IM c₂).source) (Q : Old x) :
-    originalStressChartChange j hx j₂ hx₂ (tenAt Q)=pencilChartEquiv j₂ hx₂ Q := by
-  change pencilChartEquiv j₂ hx₂ ((tenAt).symm (tenAt Q))=_
+    originalStressChartChange j hx j₂ hx₂ (tenAt Q)=originalChartTensorEquiv j₂ hx₂ Q := by
+  change originalChartTensorEquiv j₂ hx₂ ((tenAt).symm (tenAt Q))=_
   rw [(tenAt).symm_apply_apply]
 
 /-- The full pairing of the prescribed stress metric in these particular
@@ -423,7 +551,7 @@ theorem originalPrescribedStressMetric_change {S₂ : Type*} [NormedAddCommGroup
     (v w : S) :
     originalPrescribedStressMetric j₂ hx₂ g (originalStressChartChange j hx j₂ hx₂ v)
         (originalStressChartChange j hx j₂ hx₂ w)=originalPrescribedStressMetric j hx g v w := by
-  let t := pencilChartEquiv j₂ hx₂
+  let t := originalChartTensorEquiv j₂ hx₂
   change stressMetricForm g x (t.symm (t ((tenAt).symm v))) (t.symm (t ((tenAt).symm w)))=_
   simpa only [t.symm_apply_apply] using (originalPrescribedStressMetric_apply j hx g v w).symm
 
@@ -483,7 +611,7 @@ theorem originalPrescribedRow_change {S₂ Y₂ : Type*} [NormedAddCommGroup S�
     (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M} (hx₂ : x∈(extChartAt IM c₂).source)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (F : S→L[ℝ] Y) (G : S₂→L[ℝ] Y₂) (output : Y≃L[ℝ] Y₂)
-    (onto : Surjective F) (rows : ∀ Q:Old x,G (pencilChartEquiv j₂ hx₂ Q)=output (F (tenAt Q)))
+    (onto : Surjective F) (rows : ∀ Q:Old x,G (originalChartTensorEquiv j₂ hx₂ Q)=output (F (tenAt Q)))
     (T : StrongDual ℝ (Old x)) :
     let source := originalStressChartChange j hx j₂ hx₂
     let m₁ := originalPrescribedStressMetric j hx g
@@ -563,7 +691,7 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
     (onto : Surjective (F (φ y))) (A V : StrongDual ℝ (TangentSpace IM x))
     (right : V.comp (tangAt).symm.toContinuousLinearMap ∈
       (normedMixedStressPencil j (F (φ y)) (A.comp (tangAt).symm.toContinuousLinearMap)).ker) :
-    let t₂ := pencilChartEquiv j₂ hx₂
+    let t₂ := originalChartTensorEquiv j₂ hx₂
     let β := metricRowCoefficient metric (F (φ y)) (originalMixedChartDemand j hx A V)
     let γ := metricRowCoefficient metric₂ (G y) (originalMixedChartDemand j₂ hx₂ A V)
     γ.comp (L y).toContinuousLinearMap=β ∧
@@ -659,11 +787,13 @@ theorem full_table_original_sample (metric : S≃L[ℝ] StrongDual ℝ S) (e : B
   apply Prod.ext
   · funext i k
     have h := originalChartTensorEquiv_position j hx e ((tenAt).symm (left k)) v i
-    simpa only [(tenAt).apply_symm_apply] using h
+    rw [(tenAt).apply_symm_apply] at h
+    exact h
   · funext i k
     change _ = metricRowCoefficient metric rowOp (mixedStressCovector j a v)
       (rowJet (tangAt ((tangAt).symm (e i))) (tenAt ((tenAt).symm (left k))))
     rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
+    rfl
 
 /-- Transport of the actual ordinary mixed equations to intrinsic cotangents
 and tensors. The signed margin scales with the norm of the input tensor in
