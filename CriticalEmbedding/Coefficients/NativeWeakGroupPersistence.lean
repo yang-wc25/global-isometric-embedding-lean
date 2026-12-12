@@ -237,6 +237,27 @@ theorem MaterialKernelPatch.weakBasisValues_read (q : Parameter) (x : ChartSpace
   funext k
   exact weakReading_apply (Forms s) C' onto u v (P.formEquiv b s hs (finBasis ℝ P.domain k))
 
+section InputRegularity
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance cubicFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance cubicOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.weakBasisValues_smooth (q : Parameter)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
@@ -252,6 +273,8 @@ private theorem MaterialKernelPatch.weakBasisValues_smooth (q : Parameter)
     val.2.1.comp (xs.prodMk rawSm.snd) (fun w hw => val.2.2.2.2 (q,x w) (admitted w hw))
   exact contDiffOn_pi.mpr fun i =>
     ((cub.clm_apply (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Z => finBasis ℝ P.domain i) A)).clm_apply us).clm_apply vs
+
+end InputRegularity
 
 set_option maxHeartbeats 1500000 in
 /-- Shrink a neighborhood carrying nominated right directions only
