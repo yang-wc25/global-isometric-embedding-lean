@@ -5,6 +5,9 @@ import CriticalEmbedding.SignedPencils.P04.RegisteredLeadingSlice
 /-! # Recentered physical cubic marks in the elected weak coordinates -/
 
 noncomputable section
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -64,7 +67,7 @@ theorem native_elected_recentered_cubic_field
       3≤finrank ℝ (((A j y).codRestrict (normalSpace (I:=I) f y.1) (hn y j)).toLinearMap.range))
     (elected : Set Chart) (ρ : ℝ) (hρ : 0<ρ) (he : ∀ᵐ q : Chart, q∈Metric.closedBall (0 : Chart) ρ → q∈elected) :
     let Ω := referenceNormalSprayGlobalFamily (I:=I) f Prod.fst R χ A
-    ∃ θ∈elected, θ∈Metric.ball 0 ρ ∧
+    ∃ θ∈elected, θ∈Metric.ball (0 : Chart) ρ ∧
       let A' := fun j y => Ω (originalSprayRawDecode (OldLine n) N θ) y j
       let Ψ := referenceNormalSprayGlobalFamily (I:=I) f Prod.fst R χ A'
       ∃ hn' : ∀ y j v, A' j y v∈normalSpace (I:=I) f y.1,
