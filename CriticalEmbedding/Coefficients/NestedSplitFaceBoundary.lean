@@ -20,10 +20,6 @@ variable {I : Type} [Preorder I] {X M : TopCat.{0}} (τ : X ⟶ X) («G» : Set 
   (N : I →o Carrier τ M) {a b r k m j : ℕ}
 
 local notation "R" => rooms τ N
-local notation "TG" r k => RelativeCarrierResolution.Group «G» R r k
-local notation "ins" v k => RelativeCarrierResolution.relativeInsert «G» R v k
-local notation "dH" b k => RelativeCarrierResolution.horizontal «G» R b k
-local notation "dV" b k => RelativeCarrierResolution.vertical «G» R b k
 
 private theorem agreeOnCutLabels {B : Type*} [AddCommGroup B] [Module ℤ B] (f g : Raw τ N r k →ₗ[ℤ] B)
     (h : ∀ (v : Flag I r) (z : SingularChain (SheetAt τ N v) k),
@@ -44,8 +40,8 @@ private theorem hom_sum_apply {U V : SingularChainComparison.IntMod} {L : Type*}
     rw [ih]
 
 def read (A : NestedNormalFlags.Array τ «G» N a k m) (i : I) (x : (source τ (N i)).X k)
-    (p : Flag I a) (t : Flag I b) : TG b m :=
-  ins t m ((readIn τ «G» N A i (t 0) p) x)
+    (p : Flag I a) (t : Flag I b) : RelativeCarrierResolution.Group «G» R b m :=
+  RelativeCarrierResolution.relativeInsert «G» R t m ((readIn τ «G» N A i (t 0) p) x)
 
 theorem read_prefix_faces (A : NestedNormalFlags.Array τ «G» N a k m) (i : I) (x : (source τ (N i)).X k)
     (p : Flag I (a+1)) (t : Flag I b) (lo : i≤p 0) (hi : p (Fin.last (a+1))≤t 0) :
@@ -53,11 +49,11 @@ theorem read_prefix_faces (A : NestedNormalFlags.Array τ «G» N a k m) (i : I)
       ∑ j : Fin (a+2),((-1:ℤ)^j.val) • read τ «G» N A i x («omit» p j) t := by
   unfold read
   rw [readIn_coboundary τ «G» N A (a := i) (b := t 0) p lo hi]
-  change ins t m ((∑ j : Fin (a+2),((-1:ℤ)^j.val) • readIn τ «G» N A i (t 0) («omit» p j)) x)=_
+  change RelativeCarrierResolution.relativeInsert «G» R t m ((∑ j : Fin (a+2),((-1:ℤ)^j.val) • readIn τ «G» N A i (t 0) («omit» p j)) x)=_
   rw [hom_sum_apply,map_sum]
   apply Finset.sum_congr rfl
   intro j _
-  exact map_smul (ins t m) ((-1:ℤ)^j.val) ((readIn τ «G» N A i (t 0) («omit» p j)) x)
+  exact map_smul (RelativeCarrierResolution.relativeInsert «G» R t m) ((-1:ℤ)^j.val) ((readIn τ «G» N A i (t 0) («omit» p j)) x)
 
 theorem readIn_right (A : NestedNormalFlags.Array τ «G» N a k m) (i d e : I) (p : Flag I a)
     (lo : i≤p 0) (hi : p (Fin.last a)≤d) (de : d≤e) (x : (source τ (N i)).X k) :
@@ -87,7 +83,7 @@ theorem facetPair_actual (t : Flag I (b+1)) (j : Fin (b+2)) :
 
 theorem read_tail_faces (A : NestedNormalFlags.Array τ «G» N a k m) (i : I) (x : (source τ (N i)).X k)
     (p : Flag I a) (t : Flag I (b+1)) (lo : i≤p 0) (hi : p (Fin.last a)≤t 0) :
-    dH b m (read τ «G» N A i x p t)=
+    RelativeCarrierResolution.horizontal «G» R b m (read τ «G» N A i x p t)=
       ∑ j : Fin (b+2),((-1:ℤ)^j.val) • read τ «G» N A i x p («omit» t j) := by
   unfold read
   rw [RelativeCarrierResolution.relativeInsert_horizontal]
@@ -117,7 +113,7 @@ theorem labelled_cut_boundary (A : NestedNormalFlags.Array τ «G» N a k m) (v 
     (cutSign (a+1) b * (-1)^b) •
       read τ «G» N (coboundary τ «G» N A) (v 0) x
         (block v 0 (a+1) (by omega)) (block v (a+1) b (by omega))+
-    cutSign a (b+1) • dH b m (read τ «G» N A (v 0) x
+    cutSign a (b+1) • RelativeCarrierResolution.horizontal «G» R b m (read τ «G» N A (v 0) x
         (block v 0 a (by omega)) (block v a (b+1) (by omega)))=
     cutSign a b • (∑ i : Fin (a+b+2),((-1:ℤ)^i.val) •
       read τ «G» N A (v 0) x (front a b («omit» v i)) (tailFlag a b («omit» v i))) := by
@@ -140,21 +136,21 @@ theorem face_read (A : NestedNormalFlags.Array τ «G» N a k m) (v : Flag I (a+
     (first_le_omit v i) (le_refl _) (le_refl _) x
   refine Eq.trans ?_ (cut_at_label τ «G» N A w (push (facetMap τ N v i) k z))
   rw [move] at eq
-  exact congrArg (ins (tailFlag a b w) m) eq.symm
+  exact congrArg (RelativeCarrierResolution.relativeInsert «G» R (tailFlag a b w) m) eq.symm
 
 theorem labelled_horizontal (A : NestedNormalFlags.Array τ «G» N a k m) (v : Flag I (a+b+1))
     (z : SingularChain (SheetAt τ N v) k) :
     (cutSign (a+1) b * (-1)^b) •
       read τ «G» N (coboundary τ «G» N A) (v 0) (projection (sideDeck τ N v) k z)
         (block v 0 (a+1) (by omega)) (block v (a+1) b (by omega))+
-    cutSign a (b+1) • dH b m (splitAt τ «G» N (b := b+1) A v z)=
+    cutSign a (b+1) • RelativeCarrierResolution.horizontal «G» R b m (splitAt τ «G» N (b := b+1) A v z)=
     cutSign a b • splitSigned τ «G» N (b := b) A
       (horizontalD τ N (a+b) k (project τ N (a+b+1) k (attach τ N v k z))) := by
   have eq := labelled_cut_boundary τ «G» N A v (projection (sideDeck τ N v) k z)
   rw [block_front a (b+1) v,block_tail a (b+1) v,cut_at_label] at eq
   simp only [face_read] at eq
   refine eq.trans ?_
-  apply congrArg (fun u : TG b m => cutSign a b • u)
+  apply congrArg (fun u : RelativeCarrierResolution.Group «G» R b m => cutSign a b • u)
   change _=splitRaw τ «G» N A (NestedCarrierResolution.horizontal τ N (a+b) k (attach τ N v k z))
   rw [attach_horizontal]
   simp only [sideSum,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,map_sum,map_smul,
@@ -175,11 +171,11 @@ relative and signed chain maps. -/
 theorem split_horizontal (A : NestedNormalFlags.Array τ «G» N a k m) (q : Signed τ N (a+b+1) k) :
     (cutSign (a+1) b * (-1)^b) • splitSigned τ «G» N (b := b) (coboundary τ «G» N A)
       (castSource τ N (show a+b+1=(a+1)+b by omega) k q)+
-    cutSign a (b+1) • dH b m (splitSigned τ «G» N (b := b+1) A q)=
+    cutSign a (b+1) • RelativeCarrierResolution.horizontal «G» R b m (splitSigned τ «G» N (b := b+1) A q)=
     cutSign a b • splitSigned τ «G» N (b := b) A (horizontalD τ N (a+b) k q) := by
   let U := (cutSign (a+1) b * (-1)^b) • ((splitSigned τ «G» N (b := b) (coboundary τ «G» N A)).comp
       (castSource τ N (show a+b+1=(a+1)+b by omega) k))+
-    cutSign a (b+1) • ((dH b m).comp (splitSigned τ «G» N (b := b+1) A))
+    cutSign a (b+1) • ((RelativeCarrierResolution.horizontal «G» R b m).comp (splitSigned τ «G» N (b := b+1) A))
   let V := cutSign a b • ((splitSigned τ «G» N (b := b) A).comp (horizontalD τ N (a+b) k))
   have eq : U.comp (project τ N (a+b+1) k)=V.comp (project τ N (a+b+1) k) := by
     apply agreeOnCutLabels
@@ -190,8 +186,8 @@ theorem split_horizontal (A : NestedNormalFlags.Array τ «G» N a k m) (q : Sig
   exact DFunLike.congr_fun eq z
 
 theorem split_target (A : NestedNormalFlags.Array τ «G» N a k (m+1)) (q : Signed τ N (a+b) k) :
-    dV b m (splitSigned τ «G» N A q)=splitSigned τ «G» N (targetBoundary τ «G» N m A) q := by
-  have eq : (dV b m).comp (splitRaw τ «G» N (b := b) A)=splitRaw τ «G» N (b := b) (targetBoundary τ «G» N m A) := by
+    RelativeCarrierResolution.vertical «G» R b m (splitSigned τ «G» N A q)=splitSigned τ «G» N (targetBoundary τ «G» N m A) q := by
+  have eq : (RelativeCarrierResolution.vertical «G» R b m).comp (splitRaw τ «G» N (b := b) A)=splitRaw τ «G» N (b := b) (targetBoundary τ «G» N m A) := by
     apply agreeOnCutLabels
     intro v z
     simp only [LinearMap.comp_apply,splitRaw_attach,splitAt]
@@ -207,7 +203,7 @@ theorem split_source (A : NestedNormalFlags.Array τ «G» N a k m) (q : Signed 
     apply agreeOnCutLabels
     intro v z
     simp only [LinearMap.comp_apply,attach_vertical,splitRaw_attach,splitAt]
-    apply congrArg (ins (tailFlag a b v) m)
+    apply congrArg (RelativeCarrierResolution.relativeInsert «G» R (tailFlag a b v) m)
     apply congrArg (A (front a b v))
     change (source τ (N (v 0))).d (k+1) k (projection (sideDeck τ N v) (k+1) z)=_
     rw [SignedChainComplex.complex_d]
@@ -223,7 +219,7 @@ theorem split_add_scale (A B : NestedNormalFlags.Array τ «G» N a k m) (s : �
     apply agreeOnCutLabels
     intro v z
     simp only [LinearMap.add_apply,LinearMap.smul_apply,splitRaw_attach,splitAt,LinearMap.comp_apply]
-    change ins (tailFlag a b v) m (A (front a b v) _+s • B (front a b v) _)=_
+    change RelativeCarrierResolution.relativeInsert «G» R (tailFlag a b v) m (A (front a b v) _+s • B (front a b v) _)=_
     rw [map_add,map_smul]
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact DFunLike.congr_fun eq z
