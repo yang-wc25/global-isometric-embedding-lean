@@ -106,7 +106,7 @@ open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => (SparseIntegerCharacters.oldRows z)
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+local notation:max "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
@@ -115,7 +115,7 @@ local notation "ambientGood" => ({q : Sphere × Pol |
   (∀ i, 3 ≤ Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (q.1.val i)).range) ∧
   ∀ angle : Torus (n/20), Surjective (compression q.1.val ((ContinuousLinearMap.id ℝ Pol) q.2) angle)} : Set (Sphere × Pol))
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
+local notation:max "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c
 
@@ -126,26 +126,32 @@ variable (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := �
     (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))})
   (eq : ((energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))) p=q.val)
 
+private theorem restrictChartRank {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : OpenPartialHomeomorph X Y) (x : X) (y : Y)
+    (R₀ Q : Y → Prop) (src : x ∈ e.source) (ctr : e x = y)
+    (op : IsOpen {z | R₀ z}) (hr : R₀ y) :
+    ∃ g : Germ {t | Q (e t)} {z | R₀ z ∧ Q z} x y,
+      g.f = e ∧ ∀ k, Bijective (g.push k) := by
+  have high : ∀ᶠ t in 𝓝 x, R₀ (e t) :=
+    (e.continuousAt src).tendsto (op.mem_nhds (x := e x) ((congrArg R₀ ctr).mpr hr))
+  have agree : ∀ᶠ t in 𝓝 x, t ∈ {t | Q (e t)} ↔ e t ∈ {z | R₀ z ∧ Q z} := by
+    filter_upwards [high] with t ht
+    exact ⟨fun h => ⟨ht,h⟩,And.right⟩
+  obtain ⟨g,_,acts,_,iso,_⟩ := chart_germs e src ctr agree
+  exact ⟨g,acts,iso⟩
+
 include eq in
 theorem chart_to_physical_germ :
     ∃ g : Germ (good a) ambientGood p q.val,g.f=(hemi a) ∧ ∀ k,Bijective (g.push k) := by
   have rank : allFourRankThree q.val.1.val := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c R q.val.1 q.val.2 q.property).1
-  have here : allFourRankThree (energyHemisphereFamily R a.val p.1) :=
-    (congrArg (fun t : Sphere × Pol => allFourRankThree t.1.val) eq).mpr rank
-  have chartContinuous : Continuous (fun t : EnergyTangentProduct a.val × Pol =>
-      energyHemisphereFamily R a.val t.1) :=
-    (energyHemisphere_smooth R hR a.val).continuous.comp continuous_fst
-  have nearRank : ∀ᶠ t : EnergyTangentProduct a.val × Pol in 𝓝 p,allFourRankThree (energyHemisphereFamily R a.val t.1) :=
-    ((isOpen_allFourRankThree n).preimage chartContinuous).mem_nhds (x := p) here
-  have agree : ∀ᶠ t in 𝓝 p,t∈good a ↔ (hemi a) t∈ambientGood := by
-    filter_upwards [nearRank] with t ht
-    change (∀ α,Surjective (compression (energyHemisphereFamily R a.val t.1) t.2 α)) ↔
-      allFourRankThree (energyHemisphereFamily R a.val t.1) ∧ _
-    exact ⟨fun h => ⟨ht,h⟩,And.right⟩
-  have source : p∈(hemi a).source := ⟨mem_univ _,mem_univ _⟩
-  obtain ⟨g,_,acts,_,iso,_⟩ := chart_germs (hemi a) source eq agree
-  exact ⟨g,acts,iso⟩
+  exact restrictChartRank (hemi a) p q.val
+    (fun t : Sphere × Pol => allFourRankThree t.1.val)
+    (fun t : Sphere × Pol => ∀ α : Angles, Surjective (compression t.1.val t.2 α))
+    ⟨mem_univ _,mem_univ _⟩ eq
+    ((isOpen_allFourRankThree n).preimage
+      (show Continuous (fun t : Sphere × Pol => t.1.val) from continuous_subtype_val.comp continuous_fst))
+    rank
 
 local notation "chG" => chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R hR a p q eq
@@ -172,7 +178,7 @@ local notation "changeG" => energyCostalkChange (f := f) (lo := lo) (hi := hi) (
   «D» raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂
 local notation:max "pc" a:arg p:arg e:arg => physicalChart (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R hR a p q e
-local notation "rc" a:max p:max e:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code)
+local notation:max "rc" a:max p:max e:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R hR a p q e opened
 
 theorem chart_change_same_point (y : EnergyTangentProduct a₁.val × Pol) (hy : y∈dom) :
@@ -214,9 +220,9 @@ variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞
       (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin («D».beforePulse+1)) =>
         restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i point) ε))
 
-local notation "patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+local notation:max "patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "coef" a:max u:max => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code)
+local notation:max "coef" a:max u:max => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
