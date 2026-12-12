@@ -3440,6 +3440,331 @@ theorem OriginalSpatialSiteRoom.registered_ground_motion
     (mul_le_mul_of_nonneg_left measured (mul_nonneg (abs_nonneg _) (norm_nonneg _)))
 
 #print axioms OriginalSpatialSiteRoom.registered_ground_motion
+
+/-- Native phase and damping are kept together.  Only the coefficient
+multiplying the sine will be transported. -/
+def registeredGroundCarrier (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (ρ : ℝ) (d : {s : ℝ // 0<s}) (z : X) (sine : Bool) (x : X) : ℝ :=
+  let y := GaussianPrimary.offset z d x
+  let t := m.frequency (x-z)/(d:ℝ)^2 + m.chirp y y/2
+  ((d:ℝ)^2 * χ (ρ • y) * Real.exp (-(m.damping y y)/2)) *
+    (if sine then Real.sin t else Real.cos t)
+
+set_option maxHeartbeats 2500000 in
+theorem registered_ground_carrier (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (smooth : ContDiff ℝ ∞ χ) (unit : ∀ x : X, ‖x‖ < 1 → χ x = 1)
+    (ρ : ℝ) (d : {s : ℝ // 0<s}) (z : X) :
+    let c := registeredGroundCarrier m χ ρ d z false
+    let s := registeredGroundCarrier m χ ρ d z true
+    ContDiff ℝ ∞ c ∧ ContDiff ℝ ∞ s ∧ c z = (d:ℝ)^2 ∧ s z = 0 ∧
+      fderiv ℝ c z = 0 ∧ fderiv ℝ s z = m.frequency := by
+  intro c s
+  let y := GaussianPrimary.offset z d
+  let g := fun x => χ (ρ • y x)
+  let q := fun (B : X →L[ℝ] StrongDual ℝ X) (x : X) => B (y x) (y x)
+  let a := fun x => (d:ℝ)^2 * g x * Real.exp (-(q m.damping x)/2)
+  let t := fun x => m.frequency (x-z)/(d:ℝ)^2 + q m.chirp x/2
+  have sy : ContDiff ℝ ∞ y := (contDiff_id.sub contDiff_const).const_smul _
+  have sg : ContDiff ℝ ∞ g := smooth.comp (sy.const_smul ρ)
+  have sq (B : X →L[ℝ] StrongDual ℝ X) : ContDiff ℝ ∞ (q B) :=
+    (B.contDiff.comp sy).clm_apply sy
+  have sa : ContDiff ℝ ∞ a :=
+    (contDiff_const.mul sg).mul (((sq m.damping).neg.div_const 2).exp)
+  have st : ContDiff ℝ ∞ t :=
+    ((m.frequency.contDiff.comp (contDiff_id.sub contDiff_const)).div_const _).add
+      ((sq m.chirp).div_const 2)
+  have yz : y z = 0 := by simp [y,GaussianPrimary.offset]
+  have eq : g =ᶠ[𝓝 z] (fun _ => 1) := by
+    have small : ∀ᶠ x in 𝓝 z, ‖ρ • y x‖ < 1 :=
+      (sy.continuous.const_smul ρ).norm.continuousAt.eventually
+        (gt_mem_nhds (by simp [yz] : ‖ρ • y z‖ < 1))
+    filter_upwards [small] with x hx using unit _ hx
+  have dg : HasFDerivAt g (0 : StrongDual ℝ X) z :=
+    (hasFDerivAt_const (1:ℝ) z).congr_of_eventuallyEq eq
+  have dq (B : X →L[ℝ] StrongDual ℝ X) : HasFDerivAt (q B) (0 : StrongDual ℝ X) z := by
+    have deriv := (sq B).differentiable (by simp) z
+    suffices h : fderiv ℝ (q B) z = 0 by exact h ▸ deriv.hasFDerivAt
+    ext u
+    unfold q
+    rw [fderiv_clm_apply ((B.contDiff.comp sy).differentiable (by simp) z)
+      (sy.differentiable (by simp) z)]
+    simp [yz]
+  have da : HasFDerivAt a (0 : StrongDual ℝ X) z := by
+    unfold a
+    simp only [div_eq_inv_mul]
+    simpa using (dg.const_mul ((d:ℝ)^2)).mul ((dq m.damping).neg.const_mul (2:ℝ)⁻¹).exp
+  have dt : HasFDerivAt t (((d:ℝ)^2)⁻¹ • m.frequency) z := by
+    unfold t
+    simp only [div_eq_inv_mul]
+    simpa [Function.comp_def] using
+      ((m.frequency.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_mul
+        ((d:ℝ)^2)⁻¹).add ((dq m.chirp).const_mul (2:ℝ)⁻¹)
+  have az : a z = (d:ℝ)^2 := by simp [a,eq.eq_of_nhds,q,yz]
+  have tz : t z = 0 := by simp [t,q,yz]
+  change ContDiff ℝ ∞ (fun x => a x * Real.cos (t x)) ∧
+    ContDiff ℝ ∞ (fun x => a x * Real.sin (t x)) ∧ a z * Real.cos (t z) = _ ∧
+    a z * Real.sin (t z) = _ ∧ fderiv ℝ (fun x => a x * Real.cos (t x)) z = _ ∧
+      fderiv ℝ (fun x => a x * Real.sin (t x)) z = _
+  refine ⟨sa.mul st.cos,sa.mul st.sin,by simp [az,tz],by simp [tz],?_,?_⟩
+  · rw [(da.mul dt.cos).fderiv]
+    simp [tz]
+  · rw [(da.mul dt.sin).fderiv]
+    simp [tz,az,smul_smul,pow_ne_zero 2 d.property.ne']
+
+/-- Moving the sine column at half its tangent speed preserves *both*
+central velocities. -/
+def registeredMovingPosition (a b : X → ℝ) (z : X) (A B : Y)
+    (D : X →L[ℝ] Y) (x : X) : Y :=
+  a x • A + b x • (B + (1/2:ℝ) • D (x-z))
+
+theorem registered_moving_velocity (a b : X → ℝ) (z : X) (A B : Y)
+    (D : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) :
+    let W := registeredMovingPosition a b z A B D
+    ContDiff ℝ ∞ W ∧ ∀ x u : X, fderiv ℝ W x u =
+      fderiv ℝ a x u • A + fderiv ℝ b x u • (B + (1/2:ℝ) • D (x-z)) +
+      b x • ((1/2:ℝ) • D u) := by
+  intro W
+  let L := fun x => B + (1/2:ℝ) • D (x-z)
+  have sl : ContDiff ℝ ∞ L :=
+    contDiff_const.add ((D.contDiff.comp (contDiff_id.sub contDiff_const)).const_smul _)
+  refine ⟨(sa.smul contDiff_const).add (sb.smul sl),?_⟩
+  intro x u
+  have dl : HasFDerivAt L ((1/2:ℝ) • D) x := by
+    simpa [L,Function.comp_def] using
+      (((D.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z)).const_smul (1/2:ℝ)).const_add B)
+  have h := (((sa.differentiable (by simp) x).hasFDerivAt.smul_const A).add
+    ((sb.differentiable (by simp) x).hasFDerivAt.smul dl))
+  rw [show fderiv ℝ W x = _ from h.fderiv]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply,L]
+  abel
+
+set_option maxHeartbeats 1800000 in
+theorem registered_moving_center (a b : X → ℝ) (z : X) (A B : Y)
+    (D : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b)
+    (da : fderiv ℝ a z = 0) (bz : b z = 0) (u : X)
+    (G : X →L[ℝ] Y) (K : Y)
+    (na : inner ℝ (G u) A = 0) (nb : inner ℝ (G u) B = 0)
+    (transport : inner ℝ (G u) (D u) + inner ℝ K B = 0) :
+    let W := registeredMovingPosition a b z A B D
+    W z = a z • A ∧ fderiv ℝ W z u = fderiv ℝ b z u • B ∧
+    inner ℝ K (fderiv ℝ W z u) + inner ℝ (G u) (fderiv ℝ (fderiv ℝ W) z u u) = 0 := by
+  intro W
+  obtain ⟨sw,read⟩ := registered_moving_velocity a b z A B D sa sb
+  have first : fderiv ℝ W z u = fderiv ℝ b z u • B := by
+    rw [read]
+    simp [da,bz]
+  refine ⟨by simp [W,registeredMovingPosition,bz],first,?_⟩
+  let L := fun x => B + (1/2:ℝ) • D (x-z)
+  have dl : HasFDerivAt L ((1/2:ℝ) • D) z := by
+    simpa [L,Function.comp_def] using
+      (((D.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_smul (1/2:ℝ)).const_add B)
+  have row (f : X → ℝ) (sf : ContDiff ℝ ∞ f) :
+      DifferentiableAt ℝ (fun x => fderiv ℝ f x u) z :=
+    ((sf.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z).clm_apply
+      (differentiableAt_const u)
+  have h := (((row a sa).hasFDerivAt.smul_const A).add
+    ((row b sb).hasFDerivAt.smul dl)).add
+      ((sb.differentiable (by simp) z).hasFDerivAt.smul_const ((1/2:ℝ) • D u))
+  have diff : DifferentiableAt ℝ (fderiv ℝ W) z :=
+    (sw.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have pair : fderiv ℝ (fun x => fderiv ℝ W x u) z u = fderiv ℝ (fderiv ℝ W) z u u := by
+    rw [fderiv_clm_apply diff (differentiableAt_const u)]
+    simp
+  have same : (fun x => fderiv ℝ W x u) =
+      (fun x => fderiv ℝ a x u • A + fderiv ℝ b x u • L x + b x • ((1/2:ℝ) • D u)) :=
+    funext fun x => read x u
+  rw [first,← pair,same,h.fderiv]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply,L,sub_self,map_zero,smul_zero,add_zero,
+    inner_add_right,real_inner_smul_right,na,nb]
+  rw [eq_neg_of_add_eq_zero_left transport]
+  ring
+
+set_option maxHeartbeats 6500000 in
+/-- The selected mark with a moving sine column in each quadrature.
+Both velocities and their mixed diagonal are preserved at the center.
+The second variations now cancel inside the native fields themselves. -/
+theorem OriginalSpatialSiteRoom.registered_unfrozen_pair
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {L H₀ : Type*} [Fintype L] {site : MixedPhysicalSite Key L n M} {i : L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : H₀ → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H₀ → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=q) site i tensor met laws body r x)
+    (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X) (hz : z ∈ R.active)
+    (ρ : ℝ) (d : {s:ℝ // 0<s}) :
+    let field := R.packet.original j
+    let p := (z,field.offset z + R.packet.samplingRadius • (R.packet.key j θ).val)
+    let ξ := field.frequency p
+    let N := fun (k : Fin 2) (y : X) => field.angular.realGround k (y,p.2)
+    let G := site.reference ∘ ((site.chart i).symm : X → M)
+    let menu := R.packet.groundPacket j R.ground.gate R.ground.smoothGate R.ground.gateSupport
+      R.ground.cut R.ground.smoothCut R.ground.compactCut R.ground.unitCut
+    let m := menu.mark θ ((d:ℝ),z)
+    let c := registeredGroundCarrier m R.ground.cut ρ d z false
+    let s := registeredGroundCarrier m R.ground.cut ρ d z true
+    let V := registeredMovingPosition c (-s) z (m.realCoeff 0) (m.imagCoeff 0) (fderiv ℝ (N 1) z)
+    let W := registeredMovingPosition c s z (m.imagCoeff 0) (m.realCoeff 0) (fderiv ℝ (N 0) z)
+    ContDiff ℝ ∞ V ∧ ContDiff ℝ ∞ W ∧ m.frequency = ξ ∧
+      V z = (d:ℝ)^2 • N 0 z ∧ W z = (d:ℝ)^2 • N 1 z ∧
+      ∀ u : X, fderiv ℝ V z u = -(ξ u) • N 1 z ∧ fderiv ℝ W z u = ξ u • N 0 z ∧
+      inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) +
+        inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ V) z u u) = 0 ∧
+      inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ W z u) +
+        inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ W) z u u) = 0 ∧
+      ∀ v : X, (1/2:ℝ) * (inner ℝ (fderiv ℝ V z u) (fderiv ℝ V z v) +
+        inner ℝ (fderiv ℝ W z u) (fderiv ℝ W z v)) =
+          (1/2:ℝ) * (‖m.realCoeff 0‖^2 + ‖m.imagCoeff 0‖^2) * ξ u * ξ v := by
+  intro field p ξ N G menu m c s V W
+  have live : p ∈ field.angular.guard := R.packet.phasePoint_mem j θ z (R.subset hz)
+  have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have regular : ContDiffAt ℝ ∞ G z :=
+    ((site.smooth ((site.chart i).symm z)).comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas (R.normal.inside (R.packet.inDomain (R.subset hz))))).contDiffAt
+  have dr : DifferentiableAt ℝ (fderiv ℝ G) z :=
+    (regular.fderiv_right (m:=∞) (by simp)).differentiableAt (by simp)
+  have plateau : R.ground.gate z = 1 := (R.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have freq : m.frequency = ξ := by
+    change R.ground.gate z • ξ = ξ
+    rw [plateau,one_smul]
+  have real : m.realCoeff 0 = N 0 z := by
+    change R.ground.gate z • N 0 z = N 0 z
+    rw [plateau,one_smul]
+  have imag : m.imagCoeff 0 = N 1 z := by
+    change R.ground.gate z • N 1 z = N 1 z
+    rw [plateau,one_smul]
+  obtain ⟨sc,ss,cz,sz,dc,ds⟩ := registered_ground_carrier m R.ground.cut
+    R.ground.smoothCut R.ground.unitCut ρ d z
+  change ContDiff ℝ ∞ c at sc
+  change ContDiff ℝ ∞ s at ss
+  change c z = (d:ℝ)^2 at cz
+  change s z = 0 at sz
+  change fderiv ℝ c z = 0 at dc
+  change fderiv ℝ s z = m.frequency at ds
+  have ns : ContDiff ℝ ∞ (-s) := ss.neg
+  have dn : fderiv ℝ (-s) z = -ξ := by
+    have neg : fderiv ℝ (-s) z = -(fderiv ℝ s z) :=
+      (ss.differentiable (by simp) z).hasFDerivAt.neg.fderiv
+    rw [neg,ds,freq]
+  have nz : (-s) z = 0 := by simp [sz]
+  have norm (k : Fin 2) (u : X) : inner ℝ (fderiv ℝ G z u) (N k z) = 0 :=
+    (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape k live).2 _ ⟨u,rfl⟩
+  have transport (k : Fin 2) (u : X) :
+      inner ℝ (fderiv ℝ G z u) (fderiv ℝ (N k) z u) +
+        inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (N k z) = 0 := by
+    have nzσ : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+    apply mul_left_cancel₀ (inv_ne_zero nzσ)
+    rw [mul_add,mul_zero]
+    exact eq_neg_iff_add_eq_zero.mp ((field.angular.realGround_first_transport k live dr u u).trans
+      (congrArg Neg.neg (field.angular.realGround_hessian_pairing k live u u).symm))
+  have first (u : X) := registered_moving_center c (-s) z (m.realCoeff 0) (m.imagCoeff 0)
+    (fderiv ℝ (N 1) z) sc ns dc nz u (fderiv ℝ G z) (fderiv ℝ (fderiv ℝ G) z u u)
+    (by rw [real]; exact norm 0 u) (by rw [imag]; exact norm 1 u) (by rw [imag]; exact transport 1 u)
+  have second (u : X) := registered_moving_center c s z (m.imagCoeff 0) (m.realCoeff 0)
+    (fderiv ℝ (N 0) z) sc ss dc sz u (fderiv ℝ G z) (fderiv ℝ (fderiv ℝ G) z u u)
+    (by rw [imag]; exact norm 1 u) (by rw [real]; exact norm 0 u) (by rw [real]; exact transport 0 u)
+  have vr (u : X) : fderiv ℝ V z u = -(ξ u) • N 1 z := by
+    rw [(first u).2.1,dn,imag] <;> rfl
+  have vi (u : X) : fderiv ℝ W z u = ξ u • N 0 z := by
+    rw [(second u).2.1,ds,freq,real]
+  refine ⟨(registered_moving_velocity c (-s) z (m.realCoeff 0) (m.imagCoeff 0) (fderiv ℝ (N 1) z) sc ns).1,
+    (registered_moving_velocity c s z (m.imagCoeff 0) (m.realCoeff 0) (fderiv ℝ (N 0) z) sc ss).1,freq,?_,?_,?_⟩
+  · rw [(first 0).1,cz,real]
+  · rw [(second 0).1,cz,imag]
+  intro u
+  refine ⟨vr u,vi u,(first u).2.2,(second u).2.2,?_⟩
+  intro v
+  rw [vr u,vr v,vi u,vi v,real,imag]
+  simp only [real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq]
+  ring
+
+#print axioms OriginalSpatialSiteRoom.registered_unfrozen_pair
+
+/-- Away from the center both new velocity terms enter the diagonal
+invoice.  At x = z the two increments vanish since the sine is zero. -/
+theorem registered_moving_diagonal (a b : X → ℝ) (z : X) (A B : Y)
+    (D : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) (x u v : X) :
+    let W := registeredMovingPosition a b z A B D
+    let V := registeredMovingPosition a b z A B 0
+    let E := fun h : X => fderiv ℝ b x h • ((1/2:ℝ) • D (x-z)) +
+      b x • ((1/2:ℝ) • D h)
+    (∀ h, fderiv ℝ W x h = fderiv ℝ V x h + E h) ∧
+    |inner ℝ (fderiv ℝ W x u) (fderiv ℝ W x v) -
+      inner ℝ (fderiv ℝ V x u) (fderiv ℝ V x v)| ≤
+      ‖E u‖ * ‖fderiv ℝ W x v‖ + ‖fderiv ℝ V x u‖ * ‖E v‖ := by
+  intro W V E
+  have changeRow (h : X) : fderiv ℝ W x h = fderiv ℝ V x h + E h := by
+    rw [(registered_moving_velocity a b z A B D sa sb).2,
+      (registered_moving_velocity a b z A B 0 sa sb).2]
+    simp only [E,ContinuousLinearMap.zero_apply,smul_zero,add_zero,smul_add]
+    abel
+  refine ⟨changeRow,?_⟩
+  have split : inner ℝ (fderiv ℝ W x u) (fderiv ℝ W x v) -
+      inner ℝ (fderiv ℝ V x u) (fderiv ℝ V x v) =
+      inner ℝ (E u) (fderiv ℝ W x v) + inner ℝ (fderiv ℝ V x u) (E v) := by
+    rw [changeRow u,changeRow v,inner_add_left,inner_add_right]
+    ring
+  rw [split]
+  exact (abs_add_le _ _).trans (add_le_add (abs_real_inner_le_norm _ _)
+    (abs_real_inner_le_norm _ _))
+
+#print axioms registered_moving_diagonal
+
+set_option maxHeartbeats 1800000 in
+/-- Zero transport recovers the old Fin 1 packet on the entire chart,
+including the original cutoff outside the carrier. -/
+theorem registered_moving_frozen (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (coord : Fin n → StrongDual ℝ X)
+    (ρ : ℝ) (d : {s:ℝ // 0<s}) (z : X) :
+    let c := registeredGroundCarrier m χ ρ d z false
+    let s := registeredGroundCarrier m χ ρ d z true
+    let amp := fun side => (fun y : X => χ (ρ • y)) •
+      m.chartAmplitude χ coord (fun _ => 0) (fun _ _ => 0) false side 0
+    GaussianPrimary.realPosition m.frequency (amp false) (amp true) z d =
+      registeredMovingPosition c (-s) z (m.realCoeff 0) (m.imagCoeff 0) 0 ∧
+    GaussianPrimary.imagPosition m.frequency (amp false) (amp true) z d =
+      registeredMovingPosition c s z (m.imagCoeff 0) (m.realCoeff 0) 0 := by
+  intro c s amp
+  have value (x : X) (side : Bool) :
+      let y := GaussianPrimary.offset z d x
+      GaussianPrimary.positionAmplitude (amp side) z d x =
+        ((d:ℝ)^2 * χ (ρ • y) * Real.exp (-(m.damping y y)/2)) •
+          m.chirped coord (fun _ => 0) (fun _ _ => 0) side y := by
+    intro y
+    have fac : GaussianPrimary.envelope y * relativeFactor (fun t => m.damping t t) y =
+        Real.exp (-(m.damping y y)/2) := by
+      unfold GaussianPrimary.envelope relativeFactor
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    change (d:ℝ)^2 • (GaussianPrimary.envelope y • (χ (ρ • y) •
+      m.chartAmplitude χ coord (fun _ => 0) (fun _ _ => 0) false side 0 y)) = _
+    rw [← fac]
+    simp only [PolynomialMark.chartAmplitude,Bool.false_eq_true,if_false,smul_smul]
+    congr 1
+    ring
+  have poly (w : Fin 1 → Y) (y : X) :
+      m.polynomial coord (fun _ => 0) (fun _ _ => 0) w y = w 0 := by
+    simp [PolynomialMark.polynomial,Fin.sum_univ_one]
+  constructor
+  · funext x
+    rw [(GaussianPrimary.position_rotation m.frequency (amp false) (amp true) z d x).1,
+      value x false,value x true]
+    simp only [c,s,registeredMovingPosition,registeredGroundCarrier,GaussianPrimary.phase,
+      PolynomialMark.chirped,poly,Bool.false_eq_true,if_true,if_false,Pi.neg_apply,
+      ContinuousLinearMap.zero_apply,smul_zero,add_zero,Real.sin_add,Real.cos_add]
+    module
+  · funext x
+    rw [(GaussianPrimary.position_rotation m.frequency (amp false) (amp true) z d x).2,
+      value x false,value x true]
+    simp only [c,s,registeredMovingPosition,registeredGroundCarrier,GaussianPrimary.phase,
+      PolynomialMark.chirped,poly,Bool.false_eq_true,if_true,if_false,
+      ContinuousLinearMap.zero_apply,smul_zero,add_zero,Real.sin_add,Real.cos_add]
+    module
+
+#print axioms registered_moving_frozen
 end MovingGround
 
 end ReconstructedGroundEnergy
