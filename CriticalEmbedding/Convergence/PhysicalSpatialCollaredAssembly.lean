@@ -3173,8 +3173,7 @@ theorem ForcingJet.harmonic_covector_stress (j : S ≃ₗ[ℝ] SymmetricSquare X
   intro x hx
   have same : C = primaryRealCovector (fun y i ↦ a i y) := by
     funext y
-    rw [primaryRealCovector_eq]
-    rfl
+    rw [primaryRealCovector_eq] <;> rfl
   have regular (i : Fin n) : DifferentiableAt ℝ (a i) x :=
     ((paid i).smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
   apply ContinuousLinearMap.ext
@@ -3257,6 +3256,160 @@ theorem PhysicalSourceRowGeometry.harmonic_connection
 #print axioms PhysicalSourceRowGeometry.harmonic_connection
 
 end HarmonicProfiles
+
+section HarmonicGeometry
+open scoped Classical
+
+/-- The registered letter needs its affine germ only at the points where
+derivatives are charged. At the harmonic clock the frequency is exactly
+twice the original covector, independently of the selected multiplicity. -/
+theorem ForcingJet.harmonic_affine_carrier {κ : Type*} [DecidableEq κ]
+    (l : κ) (h : ℤ) (hp : 0 < h) (φ : κ → X → ℝ) (wave : κ → ℝ)
+    (N : ℕ) (w : Pos) (clock : (h:ℝ)*(w:ℝ) = 2*wave l)
+    (ξ : StrongDual ℝ X) (c : X) {Ω Z : Set X}
+    (smooth : ContDiffOn ℝ ∞ (φ l) Ω)
+    (localPhase : ∀ z ∈ Z, φ l =ᶠ[𝓝 z] fun x ↦ ξ (x-c)) :
+    let p := (max 1 ‖(2:ℝ) • ξ‖)^N
+    ForcingJet N w Ω Z (materialIntegerPhase (Finsupp.single l h) φ wave)
+      (‖Complex.ofRealCLM‖*p + (2:ℝ)^N*p*‖Complex.I‖) := by
+  intro p
+  have hpos : 0 < (h:ℝ) := by exact_mod_cast hp
+  have pos : 0 < wave l := by
+    have := mul_pos hpos w.property
+    rw [clock] at this
+    linarith
+  let carrier := materialIntegerPhase (Finsupp.single l h) φ wave
+  have angle : carrier = fun x ↦ Complex.exp (Complex.I*(((h:ℝ) * φ l x / wave l : ℝ) : ℂ)) := by
+    funext x
+    have value := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
+      (Finsupp.single l h) φ wave) x
+    simpa [carrier,materialIntegerPhase,hp.ne',Finsupp.prod] using value
+  have regular : ContDiffOn ℝ ∞ carrier Ω := by
+    rw [angle]
+    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
+      ((contDiffOn_const.mul smooth).div_const _))).cexp
+  let θ := fun x ↦ GaussianPrimary.phase ((2:ℝ) • ξ) c x / (w:ℝ)
+  let model := fun x ↦ (Real.cos (θ x) : ℂ) + Real.sin (θ x) • Complex.I
+  have cosJet := spatialPrimary_affine_trig Real.cos Real.contDiff_cos Real.abs_iteratedDeriv_cos_le_one
+    ((2:ℝ) • ξ) c w N univ Z
+  have sinJet := spatialPrimary_affine_trig Real.sin Real.contDiff_sin Real.abs_iteratedDeriv_sin_le_one
+    ((2:ℝ) • ξ) c w N univ Z
+  have paid : ForcingJet N w univ Z model (‖Complex.ofRealCLM‖*p + (2:ℝ)^N*p*‖Complex.I‖) :=
+    ForcingJet.add isOpen_univ (subset_univ _)
+      (ForcingJet.linear isOpen_univ (subset_univ _) Complex.ofRealCLM cosJet)
+      (ForcingJet.product isOpen_univ (subset_univ _) sinJet (ForcingJet.const Complex.I))
+  refine ⟨regular,regular.of_le (by simp),paid.budget.2.1,?_⟩
+  intro k hk z hz
+  have eq : carrier =ᶠ[𝓝 z] model := by
+    rw [angle]
+    filter_upwards [localPhase z hz] with x hx
+    have arg : (h:ℝ)*φ l x / wave l = θ x := by
+      change (h:ℝ)*φ l x / wave l = 2 * ξ (x-c) / (w:ℝ)
+      rw [hx,div_eq_div_iff pos.ne' w.property.ne']
+      linear_combination ξ (x-c) * clock
+    rw [arg,mul_comm Complex.I]
+    apply Complex.ext <;> simp [model,Complex.real_smul,Complex.mul_re,Complex.mul_im,
+      Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+  change (w:ℝ)^k * ‖iteratedFDeriv ℝ k carrier z‖ ≤ _
+  rw [(eq.iteratedFDeriv ℝ k).eq_of_nhds]
+  exact paid.budget.2.2 k hk z hz
+
+/-- The actual phase extension of the selected primary supplies both
+smoothness on the chart and the required local affine identities on its
+open buffer, including the collar outside the primary cutoff. -/
+theorem FixedGaussianMaterial.harmonic_carrier_jet
+    [T2Space M] {ι₁ : Type*} [Fintype ι₁] {site : MixedPhysicalSite Key ι₁ n M}
+    (mat : FixedGaussianMaterial site) (l : Key) (h : ℤ) (hp : 0 < h)
+    (φ : Key → X → ℝ) (wave : Key → ℝ) (N : ℕ) (w : Pos)
+    (clock : (h:ℝ)*(w:ℝ) = 2*wave l)
+    (registered : φ l = mat.extension.phase ∘ (mat.chart.symm : X → M))
+    {Ω Z : Set X} (inside : Ω ⊆ mat.chart.target) (buffer : Z ⊆ mat.extension.buffer) :
+    let p := (max 1 ‖(2:ℝ) • mat.frequency‖)^N
+    ForcingJet N w Ω Z (materialIntegerPhase (Finsupp.single l h) φ wave)
+      (‖Complex.ofRealCLM‖*p + (2:ℝ)^N*p*‖Complex.I‖) := by
+  apply ForcingJet.harmonic_affine_carrier l h hp φ wave N w clock mat.frequency mat.center
+  · rw [registered]
+    exact (mat.extension.smooth.comp_contMDiffOn
+      (contMDiffOn_symm_of_mem_maximalAtlas mat.localPhase.smoothChart)).contDiffOn.mono inside
+  · intro z hz
+    rw [registered]
+    exact (mat.extension.native_germ (buffer hz)).symm
+
+/-- Select both masks in normalized coordinates. The two seminorm fees
+precede the center, scale, carrier and cell weight. The outer plateau
+holds near the full support of the localized source. -/
+theorem exists_priced_harmonic_masks {K O : Set X} (compact : IsCompact K)
+    (opened : IsOpen O) (inside : K ⊆ O) (N : ℕ) :
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ (c : X) (d : Pos) (Ω : Set X),
+      IsOpen Ω → MapsTo (fun y ↦ c + (d:ℝ) • y) O Ω →
+      ∀ mask : X → ℝ, ContDiffOn ℝ ∞ mask Ω →
+      ∃ source χ : X → ℝ, ContDiff ℝ ∞ source ∧ HasCompactSupport source ∧
+        tsupport source ⊆ Ω ∧ EqOn source mask ((fun y ↦ c+(d:ℝ) • y) '' K) ∧
+        ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+        (∀ x ∈ tsupport source, χ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+        ∀ (w : Pos), (w:ℝ) ≤ d → ∀ Z ⊆ Ω,
+          ForcingJet N w Ω Z χ B ∧ ∀ L : ℝ, ForcingJet N w Ω Z mask L →
+            ForcingJet N w Ω Z source ((2:ℝ)^N*A*L) := by
+  obtain ⟨gate,W,sg,cg,kg,_,_,inner,one⟩ := Smoothing.exists_buffer_cutoff compact opened inside
+  obtain ⟨outer,V,so,co,ko,_,ov,buffer,flat⟩ :=
+    Smoothing.exists_buffer_cutoff (show IsCompact (tsupport gate) from cg) opened kg
+  let g := cg.toSchwartzMap sg
+  let f := co.toSchwartzMap so
+  let u : Pos := ⟨1,one_pos⟩
+  refine ⟨NewBatch08.schwartzPacketPrice 0 N g,NewBatch08.schwartzPacketPrice 0 N f,
+    (harmonicCenteredJet (d := u) (w := u) (le_refl (u:ℝ)) N (0:X) g univ univ).budget.2.1,
+    (harmonicCenteredJet (d := u) (w := u) (le_refl (u:ℝ)) N (0:X) f univ univ).budget.2.1,?_⟩
+  intro c d Ω op maps mask smooth
+  let offset := GaussianPrimary.offset c d
+  have sd : ContDiff ℝ ∞ offset := (contDiff_id.sub contDiff_const).const_smul _
+  let mul := gate ∘ offset
+  let χ := outer ∘ offset
+  let source := fun x ↦ mul x * mask x
+  have body {θ : X → ℝ} (fin : HasCompactSupport θ) (sub : tsupport θ ⊆ O) :
+      HasCompactSupport (θ ∘ offset) ∧ tsupport (θ ∘ offset) ⊆ Ω ∧
+      ∀ x ∈ tsupport (θ ∘ offset), offset x ∈ tsupport θ := by
+    have ck := primaryCutoffBody_compact θ fin c d
+    have small : tsupport (θ ∘ offset) ⊆ primaryCutoffBody θ c d :=
+      closure_minimal (fun x hx ↦ (primaryCutoffBody_offset θ c d x).mpr
+        (subset_tsupport θ (show θ (offset x) ≠ 0 from hx))) ck.isClosed
+    refine ⟨ck.of_isClosed_subset (isClosed_tsupport _) small,small.trans ?_,
+      fun x hx ↦ (primaryCutoffBody_offset θ c d x).mp (small hx)⟩
+    rintro _ ⟨y,hy,rfl⟩
+    exact maps (sub hy)
+  obtain ⟨cm,km,back⟩ := body cg kg
+  obtain ⟨cc,kc,_⟩ := body co ko
+  have active : tsupport source ⊆ tsupport mul := by
+    apply closure_mono
+    intro x hx
+    change mul x ≠ 0
+    intro h
+    exact hx (by simp [source,h])
+  have inO := active.trans km
+  have good : ContDiff ℝ ∞ source := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hz : x ∈ tsupport source
+    · exact (sg.comp sd).contDiffAt.mul (smooth.contDiffAt (op.mem_nhds (inO hz)))
+    · exact contDiffAt_const.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.mp hz)
+  refine ⟨source,χ,good,(show IsCompact (tsupport mul) from cm).of_isClosed_subset
+    (isClosed_tsupport _) active,inO,?_,so.comp sd,cc,kc,?_,?_⟩
+  · rintro _ ⟨y,hy,rfl⟩
+    change gate (GaussianPrimary.offset c d (c+(d:ℝ) • y)) * _ = _
+    rw [GaussianPrimary.offset_centered d.property.ne',show gate y = 1 from one (inner hy),one_mul]
+  · intro x hx
+    have nearV : ∀ᶠ y in 𝓝 x, offset y ∈ V :=
+      sd.continuous.continuousAt (ov.mem_nhds (buffer (back x (active hx))))
+    exact nearV.mono (fun y hy ↦ flat hy)
+  · intro w le Z sub
+    refine ⟨harmonicCenteredJet le N c f Ω Z,?_⟩
+    intro L paid
+    exact ForcingJet.product op sub (harmonicCenteredJet le N c g Ω Z) paid
+
+#print axioms ForcingJet.harmonic_affine_carrier
+#print axioms FixedGaussianMaterial.harmonic_carrier_jet
+#print axioms exists_priced_harmonic_masks
+
+end HarmonicGeometry
 
 end StrainResidual
 
