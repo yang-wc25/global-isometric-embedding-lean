@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.P04.RegisteredRecipeFrame
 import CriticalEmbedding.Installation.FiniteInstallationFamily
 import CriticalEmbedding.SignedPencils.P04.RegisteredPacketRows
 
@@ -20,17 +21,6 @@ open scoped Classical BigOperators InnerProductSpace ContDiff Topology
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {M : Type*} {n p m k : ℕ} [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
-
-/-- The spare is the last held unit of the pulse. -/
-def initialRegisteredAxis (cols : InitialColumns M p m k) : Option (Fin m) → M → Eu p
-  | none => cols.spare
-  | some i => cols.measured i
-
-/-- All residual directions, including arbitrary optional coefficient
-columns, lie in this fiber before the common rotation and polar. -/
-def initialRegisteredResidual (F : M → Eu p) (cols : InitialColumns M p m k) (x : M) : Submodule ℝ (Eu p) :=
-  normalSpace (I := 𝓘(ℝ,Eu n)) F x ⊓
-    (Submodule.span ℝ (Set.range (fun i : Option (Fin m) => initialRegisteredAxis cols i x)))ᗮ
 
 private theorem initial_axis_mem (F : M → Eu p) (cols : InitialColumns M p m k) (data : Recipe M m k)
     (valid : cols.Valid (n := n) data F) (i : Option (Fin m)) (x : M) :
@@ -104,13 +94,6 @@ theorem realized_registered_split_pairings (F : M → Eu p) (cols : InitialColum
         inner ℝ (state.G x s.val) (registeredSplitMode F cols state x weak c) = inner ℝ s.val weak.val := by
   intro state
   exact registeredSplitMode_pairings F cols data valid state (realize_carries data cols F r μ rp up valid doors (m+1)) x weak c
-
-/-- A held output is tested on its transported registered axis. A
-complementary output uses the transported original weak normal. -/
-def registeredSplitTest (F : M → Eu p) (cols : InitialColumns M p m k) (state : State M p) (x : M) :
-    Option (Fin m) ⊕ initialRegisteredResidual (n:=n) F cols x → Eu p
-  | .inl i => state.read (initialRegisteredAxis cols i) x
-  | .inr s => state.G x s.val
 
 def registeredSplitCoefficient (F : M → Eu p) (cols : InitialColumns M p m k) (x : M)
     (weak : initialRegisteredResidual (n:=n) F cols x) (c : Option (Fin m) → ℝ) :
