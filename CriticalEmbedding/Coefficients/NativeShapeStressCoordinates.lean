@@ -4245,6 +4245,28 @@ theorem QuadraticCellPrice.weaken {T : ReferenceOutputRoom.SamplingTemplate i j 
       exact inv_anti₀ (by exact_mod_cast positive) (by exact_mod_cast order)
     _ ≤ C' * t^((m':ℝ)⁻¹) := mul_le_mul_of_nonneg_right cost (Real.rpow_nonneg ht.le _)
 
+/-- A pivot bound with its own radius. It is independent of the smaller
+sampling scale used for the angular and radial variables. -/
+def ShapePivotRadius (R : ℝ) : Prop :=
+  ∀ k : T.centers, ∀ z ∈ T.window k, ∀ B₁ : S →L[ℝ] Yout,
+    ‖B₁ - outputOrbitShape (i.shape packet) z‖ ≤ R →
+    (rankQBlockA (T.nominatedShape k) B₁).IsInvertible
+
+/-- The original jet at the same window point witnesses the pivot test.
+Shrinking the sampling scale keeps both that point and its nominated cell. -/
+theorem shapePivotRadius_smaller (paid : T.QuadraticWindows)
+    (r : ℝ) (positive : 0 < r) (small : r ≤ ρ) :
+    (T.smaller r positive small).ShapePivotRadius ρ := by
+  change T.ShapePivotRadius ρ
+  intro k z hz B₁ close
+  obtain ⟨_,_,_,_,_,_,pivot⟩ := paid k
+  let jet := outputOrbitJet (i.jet angular)
+  exact (pivot (z.val,(B₁,jet z.val)) ⟨z,hz,by simp [T.positive.le],
+    close,by simp [jet,T.positive.le]⟩).1
+
+#print axioms ShapePivotRadius
+#print axioms shapePivotRadius_smaller
+
 theorem quadraticWindows_smaller (paid : T.QuadraticWindows)
     (r : ℝ) (positive : 0<r) (small : r≤ρ) :
     (T.smaller r positive small).QuadraticWindows := by
