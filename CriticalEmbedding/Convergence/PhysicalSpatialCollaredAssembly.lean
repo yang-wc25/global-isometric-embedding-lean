@@ -2862,6 +2862,48 @@ theorem physicalQuarticPacketSolve_of_split_stages
 
 #print axioms physicalQuarticPacketSolve_of_split_stages
 
+/-- Assemble the registered fields on the original material windows, before
+any late choice of phases.  The primary uses only one unit of each budget.
+Each later return is charged at its own index.  The equality fixes all four
+outputs at once, including the fields seen by the next forcing. -/
+theorem feedbackComponents_on_original_windows_of_split_stages
+    {M «ι» κ J S F : Type*} {q : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [Fintype «ι»] [DecidableEq «ι»] [DecidableEq κ] [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {C₂ C₃ C₄ : Type*} [Fintype C₂] [Fintype C₃] [Fintype C₄]
+    (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m 1 1)
+    (second : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+      primary.selected primary.selected primary.selected 0 C₂)
+    (third : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+      primary.selected second.output primary.selected 1 C₃)
+    (fourth : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+      primary.selected second.output third.output 2 C₄)
+    {K fee : Fin 4 → ℝ≥0}
+    (movement : ∀ i, (if i = 0 then (1:ℝ) else 5) ≤ (K i : ℝ))
+    (comparison : ∀ i, (if i = 0 then (1:ℝ) else 5) ≤ (fee i : ℝ)) :
+    ∃ parts : FeedbackComponentWeights site m K fee,
+      parts.weights = ![primary.selected.weight,second.output.weight,third.output.weight,fourth.output.weight] := by
+  have width : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  apply feedbackComponents_of_fixed_weights
+  intro i
+  fin_cases i
+  · exact quarticComponentSolve_retain_field primary.componentSolve le_rfl site.positive.le width
+      (movement 0) (comparison 0) rfl
+  · exact quarticComponentSolve_retain_field second.solve le_rfl site.positive.le width
+      (movement 1) (comparison 1) rfl
+  · exact quarticComponentSolve_retain_field third.solve le_rfl site.positive.le width
+      (movement 2) (comparison 2) rfl
+  · exact quarticComponentSolve_retain_field fourth.solve le_rfl site.positive.le width
+      (movement 3) (comparison 3) rfl
+
+#print axioms feedbackComponents_on_original_windows_of_split_stages
+
 #print axioms ForcingJet.exists_open_neighborhood
 #print axioms PhysicalIterationStandard.exists_collared_spatial_mesh
 #print axioms collaredSpatialMaterialData
