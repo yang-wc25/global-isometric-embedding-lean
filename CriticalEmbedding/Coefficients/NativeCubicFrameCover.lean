@@ -9,10 +9,19 @@ allows the original kernel, its four right planes, and the material mark
 to vary after a single choice of the rotation. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 open Set Function Filter MeasureTheory Module GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology MeasureTheory
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Equatorial CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+private theorem basis_span_in_ambient {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {k : ℕ} («D» : Submodule ℝ V) (R : Basis (Fin k) ℝ «D») :
+    Submodule.span ℝ (range (fun i => (R i : V)))=«D» := by
+  change Submodule.span ℝ (range («D».subtype ∘ R))=«D»
+  rw [Set.range_comp,← Submodule.map_span,R.span_eq,Submodule.map_top,Submodule.range_subtype]
+
 open Bundle Manifold Matrix CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped BigOperators InnerProductSpace TensorProduct Bundle
 
@@ -24,6 +33,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -43,7 +54,7 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
+
 local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
@@ -60,17 +71,8 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
+local notation "Marks" => PaidMark n M lo hi
 
 open CategoryTheory
 open scoped Manifold
@@ -79,50 +81,35 @@ local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
+
 local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
-local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
-local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
-local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
+local notation "Cov" => (Model →L[ℝ] ℝ)
+
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
-
+local notation "Runtime" => NativeMainlineGeometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
 open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -130,21 +117,17 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))
-local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
-local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
-local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-
-local notation "Axes" P:arg p:arg U:arg => MarkedMaterialCubicAxes p U ChartSpace (Velocities P)
-local notation "«D»₄" => (n-1-96*96)
+local notation "CubicFiberDim" => (n-1-96*96)
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RawDim" => Module.finrank ℝ Raw
-local notation "Fee" k:arg => (k<RawDim+4*«D»₄)
+local notation "Fee" k:arg => (k<RawDim+4*CubicFiberDim)
 
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 local notation "RightAxes" piv:arg => AmbientRightFrameAxes piv 96
@@ -174,12 +157,6 @@ def MaterialKernelPatch.ambientFailures (piv : Fin 4 → CubicWitnessPivot Cov �
   {r | ∃ a∈S,∃ x : Point P,∃ hq : (r.1,x.1)∈P.rawSource,(P.rawRead (r.1,x.1)).2=x.2 ∧
     P.ambientFourFailure b piv r.1 x hq a imm ∧
     (fun i => realRowCoordinates Cov (originalRightFrameDirections piv a i))=r.2}
-
-private theorem basis_span_in_ambient {V : Type*} [AddCommGroup V] [Module ℝ V]
-    {k : ℕ} («D» : Submodule ℝ V) (R : Basis (Fin k) ℝ «D») :
-    Submodule.span ℝ (range (fun i => (R i : V)))=«D» := by
-  change Submodule.span ℝ (range («D».subtype ∘ R))=«D»
-  rw [Set.range_comp,← Submodule.map_span,R.span_eq,Submodule.map_top,Submodule.range_subtype]
 
 /-- A moving ambient frame represented in a Grassmann chart has exactly
 the same right space and induces independent readings. Changing the
@@ -246,7 +223,7 @@ theorem MaterialKernelPatch.variable_right_frame_charts
   have covers : S⊆⋃ i : S,N i := fun x hx => mem_iUnion.mpr ⟨⟨x,hx⟩,here ⟨x,hx⟩⟩
   obtain ⟨A,count,sub⟩ := (HereditarilyLindelofSpace.isLindelof S).elim_countable_subcover N openN covers
   letI : Countable A := count.to_subtype
-  apply (smoothImagesIn.iUnion (fun i : A => charts i.val)).mono _ (Subset.rfl) (fun _ h => h)
+  apply (smoothImagesIn.iUnion (s := fun i : A => P.ambientFailures b piv (N i.val) imm) (fun i => charts i.val)).mono _ (Subset.rfl) (fun _ h => h)
   rintro ⟨q,y⟩ ⟨a,_,x,hq,second,bad,dir⟩
   obtain ⟨i,hi,inside⟩ := mem_iUnion₂.mp (sub (show a∈S from ⟨q,x,hq,bad⟩))
   exact mem_iUnion.mpr ⟨⟨i,hi⟩,a,inside,x,hq,second,bad,dir⟩
@@ -266,12 +243,12 @@ theorem MaterialKernelPatch.all_original_frame_charts
   P.variable_right_frame_charts b imm piv (fun planes R => P.all_four_projection b g tail imm hf hflag hsite
     hκ geom floor numeric sw K O η installed piv planes R pick)
 
-end Patch
+end MaterialPatchProofs
 
 section Elected
 
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
-local notation "«D»₄" => (n-1-96*96)
+local notation "CubicFiberDim" => (n-1-96*96)
 local notation "RawDim" => Module.finrank ℝ Raw
 local notation "Ωold" => materialSpray (f := f)
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
@@ -302,22 +279,23 @@ theorem elect_material_four_frame_fiber {F : Type*} [Countable F]
         (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
         (∀ k : Marks,∃ j : ↥centers,∃ x∈U j,∃ l : L j,sprayMark ord (μ j x)=k ∧
           (q,x)∈(charts j l).rawSource) ∧
-        ∀ (T : Set (Fin 4 → RealChartSpace «D»₄)) (φ : (Fin 4 → RealChartSpace «D»₄) → Directions)
-          (x : Fin 4 → RealChartSpace «D»₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
+        ∀ (T : Set (Fin 4 → RealChartSpace CubicFiberDim)) (φ : (Fin 4 → RealChartSpace CubicFiberDim) → Directions)
+          (x : Fin 4 → RealChartSpace CubicFiberDim),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
           Injective (fderiv ℝ φ x) → ∃ w∈T,∀ j l e,(q,φ w)∉(charts j l).ambientFailures b (piv e) univ imm := by
   obtain ⟨a,ha,physical,centers,U,μ,chartSmooth,_,represented,patches⟩ := atlas
   choose L count charts source using patches
   letI : ∀ j,Countable (L j) := count
   let Index := (j : ↥centers) × (L j × F)
   let S := fun i : Index => (charts i.1 i.2.1).ambientFailures b (piv i.2.2) univ imm
-  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*«D»₄) :=
+  have covers (i : Index) : smoothImagesIn (S i) univ (fun k => k<RawDim+4*CubicFiberDim) :=
     (charts i.1 i.2.1).all_original_frame_charts b g tail imm hf hflag hsite hκ geom floor
       numeric sw K O η installed (piv i.2.2) pick
-  have fibers := ae_direction_outside_union S covers
+  have fibers := ae_direction_outside_union (p := RawDim) (d := n-1-96*96) (G := 4)
+    (Y := RealRowCoordinates Cov) S covers
   let e := materialRawDecode (n := n)
-  let near : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
-  have hnear : IsOpen near := openV.inter (Metric.isOpen_ball.preimage e.continuous)
-  have h₀ : (0:Parameter)∈near := ⟨origin,by simpa only [mem_preimage,map_zero,Metric.mem_ball,dist_self] using ha⟩
+  let «near» : Set Parameter := V ∩ e ⁻¹' Metric.ball (0:Raw) a
+  have hnear : IsOpen «near» := openV.inter (Metric.isOpen_ball.preimage e.continuous)
+  have h₀ : (0:Parameter)∈«near» := ⟨origin,by simpa only [mem_preimage,map_zero,Metric.mem_ball,dist_self] using ha⟩
   obtain ⟨q,hq,hext,hfiber⟩ := ((frequently_ae_mem_iff.mpr ((hnear.measure_pos volume ⟨0,h₀⟩).ne')).and_eventually
     (regular.and fibers)).exists
   refine ⟨q,a,ha,hq.1,hext,hq.2,physical _ hq.2,centers,U,μ,L,charts,chartSmooth,?_,?_⟩
@@ -334,6 +312,7 @@ theorem elect_material_four_frame_fiber {F : Type*} [Countable F]
 
 end Elected
 
+#print axioms MaterialKernelPatch.variable_right_frame_charts
 #print axioms MaterialKernelPatch.failure_in_right_chart
 #print axioms MaterialKernelPatch.all_original_frame_charts
 #print axioms elect_material_four_frame_fiber
