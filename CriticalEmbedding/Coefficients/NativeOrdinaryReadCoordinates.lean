@@ -24,10 +24,12 @@ private theorem paired_read_tables_ext {ι : Type*}
   apply Prod.ext
   · apply (Pi.basisFun ℝ (Fin 2)).ext
     intro ν
+    rw [Pi.basisFun_apply]
     ext i k : 1
     exact congrArg Prod.fst (agree ν k i)
   · apply (Pi.basisFun ℝ (Fin 2)).ext
     intro ν
+    rw [Pi.basisFun_apply]
     ext i k : 1
     exact congrArg Prod.snd (agree ν k i)
 
