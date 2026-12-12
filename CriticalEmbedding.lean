@@ -34329,6 +34329,205 @@ theorem MaterialHaarRoom.registered_kernel_jet_of_buffer
 
 end RegisteredKernelExtension
 
+section RegisteredKernelProjection
+
+/-- Pay the operator before the test, ball or harmonic width is chosen.
+Only the positive derivatives of the material row and its original right
+inverse enter this price. -/
+theorem MaterialHaarRoom.registered_projection_price
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc) (c : X) (hc : c ∈ P.window)
+    {J ord : ℕ} {Z : Set X} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ}
+    (metric : ∀ z ∈ P.window ∩ chart.target, N₁.metric z = N₁.metric c)
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (order : J+1 ≤ ord) (ell : 0 < ℓ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ U : Set X, IsOpen U → U ⊆ P.window → U ⊆ Z →
+      ForcingJet (J+1) (⟨ℓ,ell⟩ : Pos) U U
+        (fun z => metricKernelProjection (N₁.metric z) (N₁.row z)) C := by
+  let w : Pos := ⟨ℓ,ell⟩
+  let G := F₁ ∘ (chart.symm : X → M)
+  let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+  let B := physicalMaterialShapeRow N₁.stress σ₁ G N₁.frame str
+  obtain ⟨Mrow,_,rows⟩ := exists_physical_material_row_jet_price (k := h)
+    N₁.stress (J+1) |R₀*Δ| (abs_nonneg _)
+  obtain ⟨C,nn,buy⟩ := Endpoint.exists_physical_projection_positive_jet_price
+    (n := n) (q := h) (N₁.metric c) (N₁.positive c (P.inDomain hc)) Mrow R_B (J+1)
+  refine ⟨C,nn,?_⟩
+  intro U op room sample
+  have inside : U ⊆ P.window ∩ chart.target :=
+    fun _ hz => ⟨room hz,N₁.inside (P.inDomain (room hz))⟩
+  have localGeo : PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str U U w 1 (J+1)
+      cG G₀ |R₀*Δ| R_B F₀ E₀ := by
+    refine ⟨geo.smooth.mono inside,fun z hz => geo.immersion z (inside hz),
+      fun z hz => geo.gram z (sample hz),fun i hi z hz => geo.position i (hi.trans order) z (sample hz),
+      geo.rowSmooth.mono inside,fun z hz => geo.onto z (inside hz),fun z hz => geo.reading z (inside hz),
+      fun z hz => geo.normal z (inside hz),fun i => (geo.components i).mono inside,?_,
+      geo.frameSmooth.mono inside,geo.strengthSmooth.mono inside,fun z hz => geo.inverse z (sample hz),
+      fun i hi z hz => geo.frameJets i (hi.trans order) z (sample hz)⟩
+    intro i lo hi z hz
+    rw [mul_one]
+    exact (geo.rows i lo (hi.trans order) z (sample hz)).trans (le_abs_self _)
+  have price := rows w U U σ₁ 1 cG G₀ R_B F₀ E₀ G N₁.frame str op Subset.rfl le_rfl localGeo
+  have paid := buy w U U B op Subset.rfl localGeo.onto localGeo.rowSmooth price.1 localGeo.inverse
+  apply ForcingJet.congr op Subset.rfl paid
+  intro z hz
+  have row := normalChart_physical_shape N₁ z (P.inDomain (room hz))
+    (geo.smooth.contDiffAt ((P.openWindow.inter chart.open_target).mem_nhds (inside hz)))
+  simp only [B,G,str,row,metric z (inside hz)]
+
+/-- The displacement is the sum of the variation on the sampled ball
+and the measured difference at the anchor. Choosing the solving centre
+as anchor makes that second term zero whenever it lies in the ball. -/
+theorem registered_projection_on_ball {J : ℕ} {d w : Pos} {C r : ℝ} {u : X}
+    {proj : X → S →L[ℝ] S} (paid : ForcingJet (J+1) w (ball u r) (ball u r) proj C)
+    (c z : X) (anchor : z ∈ ball u r) (small : (d:ℝ) ≤ 1) :
+    let U := ball u r
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let b := max (d:ℝ) (w:ℝ)
+    let total := (max 1 (b/(w:ℝ)))^(J+1)*C
+    let drift := max ((r+dist u z)/b) ((d:ℝ)/b)*total + ‖proj z-proj c‖
+    ForcingJet J d U U proj total ∧
+    ForcingJet J d U U (fun y => proj y-proj c) drift ∧
+    ForcingJet J d O O (proj ∘ x) total ∧
+    ForcingJet J d O O (fun y => proj (x y)-proj c) drift := by
+  intro U x O b total drift
+  let width : Pos := ⟨b,d.2.trans_le (le_max_left _ _)⟩
+  have op : IsOpen U := isOpen_ball
+  have fit : (d:ℝ) ≤ width := le_max_left _ _
+  have full : ForcingJet (J+1) width U U proj total :=
+    paid.change_width (le_refl _) Subset.rfl Subset.rfl
+  have test : ForcingJet J d U U proj total := registeredSlotNarrow fit (registered_lower_jet full)
+  have radius (y : X) (hy : y ∈ U) : ‖y-z‖ ≤ r+dist u z := by
+    rw [← dist_eq_norm]
+    exact (dist_triangle y u z).trans (add_le_add (mem_ball.mp hy).le le_rfl)
+  have move := Endpoint.centered_variation_jet (width := d) op Subset.rfl (convex_ball u r)
+    width fit (Nat.succ_pos J) proj full.smooth total full.budget.2.1
+    (fun k _ hk => full.budget.2.2 k hk) z anchor (r+dist u z) radius
+  have diff : ForcingJet J d U U (fun y => proj y-proj c) drift := by
+    apply ForcingJet.congr op Subset.rfl (ForcingJet.add op Subset.rfl
+      (registered_lower_jet move) (ForcingJet.const (proj z-proj c)))
+    intro y _
+    change proj y-proj c = proj y-proj z+(proj z-proj c)
+    abel
+  exact ⟨test,diff,registeredKernelPull c small test,registeredKernelPull c small diff⟩
+
+/-- At each fixed test the central projection acts as the identity.
+Evaluation uses one continuous linear map on the two operator jets. -/
+theorem registered_projection_test {J : ℕ} {d : Pos} {U : Set X} {C D₀ : ℝ}
+    {proj : X → S →L[ℝ] S} {c : X} (op : IsOpen U)
+    (full : ForcingJet J d U U proj C)
+    (diff : ForcingJet J d U U (fun z => proj z-proj c) D₀)
+    (q : S) (fixed : proj c q = q) :
+    let ev := ContinuousLinearMap.apply ℝ S q
+    ForcingJet J d U U (fun z => proj z q) (‖ev‖*C) ∧
+      ForcingJet J d U U (fun z => proj z q-q) (‖ev‖*D₀) := by
+  intro ev
+  refine ⟨ForcingJet.linear op Subset.rfl ev full,?_⟩
+  apply ForcingJet.congr op Subset.rfl (ForcingJet.linear op Subset.rfl ev diff)
+  intro z _
+  change proj z q-q = proj z q-proj c q
+  rw [fixed]
+
+/-- Buy all fixed tests and both offset projection jets on the original
+ball. The certificate is uniform in the harmonic width. The source mask
+keeps its own mesh, with the explicit change of width if necessary. -/
+theorem MaterialHaarRoom.registered_kernel_on_ball
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (tests : I → (N₁.row c).ker)
+    (χ : X → ℝ) (compact : HasCompactSupport χ)
+    {J ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+    (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : tsupport χ ⊆ ball y₀ r)
+    (metric : ∀ z ∈ P.window ∩ chart.target, N₁.metric z = N₁.metric c)
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (order : J+1 ≤ ord) (ell : 0 < ℓ) (hc : 0 < cG)
+    (cut : ForcingJet (J+1) mesh univ univ χ C) :
+    ∃ K F : ℝ, 0 ≤ K ∧ 0 ≤ F ∧ ∀ (d : Pos), (d:ℝ) ≤ 1 → ∀ z ∈ ball y₀ r,
+    let U := ball y₀ r
+    let proj := fun y => metricKernelProjection (N₁.metric y) (N₁.row y)
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let w := max (d:ℝ) ℓ
+    let total := (max 1 (w/ℓ))^(J+1)*F
+    let drift := max ((r+dist y₀ z)/w) ((d:ℝ)/w)*total + ‖proj z-proj c‖
+    let gate : Pos := ⟨max (d:ℝ) (mesh:ℝ),d.2.trans_le (le_max_left _ _)⟩
+    let mask := (max 1 ((gate:ℝ)/(mesh:ℝ)))^(J+1)*C
+    ForcingJet J d O O (proj ∘ x) total ∧
+    ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
+    ∀ (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+      (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+      (input : Fin 2 → SchwartzMap X ℂ)
+      (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+      {invFee : ℝ},
+    (∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er) →
+    ∀ {u v gap : ℝ}, 0 ≤ u → 0 ≤ v → 0 < gap →
+    (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) →
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i ei) +
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i er)
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    ∀ i : I,
+    let ev := ContinuousLinearMap.apply ℝ S (tests i).val
+    ForcingJet J d O O (fun y => P.ordinaryDoubleKernelRemainder j c y t (tests i) d A B a b χ)
+        (registeredKernelFee N₁.stress ξ β J d ⟨1,zero_lt_one⟩ gate K mask
+          (‖ev‖*total) (‖ev‖*drift) cG row sectionFee price gap size) := by
+  obtain ⟨V,K,opened,_,cover,inside,hk,buy⟩ :=
+    P.registered_offset_extensions j c center t tests J χ compact (held.trans room) geo
+  obtain ⟨F,hF,projection⟩ := P.registered_projection_price c center metric geo order ell
+  refine ⟨K,F,hk,hF,?_⟩
+  intro d small z anchor U proj x O w total drift gate mask
+  have op : IsOpen U := isOpen_ball
+  obtain ⟨full,diff,actual,changeJet⟩ :=
+    registered_projection_on_ball (d := d) (projection U op room sample) c z anchor small
+  refine ⟨actual,changeJet,?_⟩
+  intro A B a b ids fee hfee input er ei invFee sectionPaid u v gap hu hv pg cost
+    field addr ξ β out req size price sectionFee row i ev
+  let q := tests i
+  have fix : proj c q.val = q.val := metricKernelProjection_of_mem (N₁.metric c) (N₁.row c) q.val q.property
+  obtain ⟨test,move⟩ := registered_projection_test op full diff q.val fix
+  have restrict {f : X → S} {R : ℝ} (jet : ForcingJet J d U U f R) :
+      ForcingJet J d (U ∩ V) (U ∩ V) f R :=
+    ⟨jet.smooth.mono inter_subset_left,jet.budget.1.mono inter_subset_left,
+      jet.budget.2.1,fun k h y hy => jet.budget.2.2 k h y hy.1⟩
+  have gateJet : ForcingJet (J+1) gate (U ∩ V) (U ∩ V) χ mask :=
+    cut.change_width le_rfl (subset_univ _) (subset_univ _)
+  let one : Pos := ⟨1,zero_lt_one⟩
+  obtain ⟨⟨pos⟩,⟨neg⟩⟩ := buy i one le_rfl
+  have paid := P.registered_kernel_jet j c t q A B a b χ geo (op.inter opened)
+    (inter_subset_right.trans inside) (inter_subset_left.trans sample) order ell hc
+    (show (d:ℝ) ≤ one from small) le_rfl (show (d:ℝ) ≤ gate from le_max_left _ _) gateJet hk
+    (pos.restrict inter_subset_right) (neg.restrict inter_subset_right)
+    ids fee hfee input er ei sectionPaid hu hv pg cost (restrict test) (restrict move)
+  exact P.registered_kernel_jet_of_buffer j c t q A B a b χ (op.inter opened)
+    (subset_inter held cover) paid
+
+#print axioms MaterialHaarRoom.registered_projection_price
+#print axioms registered_projection_on_ball
+#print axioms registered_projection_test
+#print axioms MaterialHaarRoom.registered_kernel_on_ball
+
+end RegisteredKernelProjection
+
 /-- Solve with the physical grid mask. The same four profiles carry the
 spectral receipts, the complementary inverse readings and the error budget.
 The final table can be chosen after the solve, with the actual observed
