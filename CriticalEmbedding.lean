@@ -21619,6 +21619,47 @@ theorem secondary_cubic_exit_prices {Cut : Type*} [Fintype Cut] (U W : Weight)
   simpa only [priced,zero_add,abs_of_nonneg (Real.sqrt_nonneg _)] using bill o y hy
 
 #print axioms secondary_cubic_exit_prices
+
+/-- The cubic response can also be paid before exit.  If the split stage
+was built with the empty secondary mean, keep its actual output (including
+the indexing of its modes).  The observation at exit needs neither a second
+inverse nor another choice of labels. -/
+theorem RegisteredSplitStage.secondary_at_fourth_exit {Cut : Type*} [Fintype Cut]
+    {U W : Weight} (par : PhysicalFeedbackParameters n r)
+    (width : site.exponent = blockExponent r + 2*par.β)
+    (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost U W U 1 Cut)
+    (noMean : A.mean.count = 0) :
+    let exitSite := (site.fourthExit r).withMaterialPhases phase wave
+    A.output.weight.mean = 0 ∧ A.output.hasLetterOrder 3 ∧
+      (∀ a, ∃ (b : «ι») (palette : Finset Key) (O : Set X),
+        A.output.label a ∈ selectedReturnWordSet palette 3 O (exitSite.forcing U W U 1 b)) ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2
+        (quarticThirdForcing U.weight W.weight) A.output.weight site.reference
+        (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude exitSite.δ 11 11) := by
+  intro exitSite
+  refine ⟨?_,A.spectrum.hasLetterOrder A.data.wavelength
+    (finiteNormalMean Finset.univ A.mean.summands) A.modes,?_,?_⟩
+  · have empty : (Finset.univ : Finset (Fin A.mean.count)) = ∅ := by
+      apply Finset.eq_empty_of_forall_notMem
+      intro i _
+      exact (Nat.not_lt_zero i.val) (i.isLt.trans_eq noMean)
+    change (finiteNormalMean Finset.univ A.mean.summands).field = 0
+    simp only [finiteNormalMean,empty,Finset.sum_empty]
+  · intro a
+    let t := mixedGridCell A.spectrum.labels a
+    exact ⟨A.spectrum.origin t,A.spectrum.palette t,A.spectrum.body t,
+      (mixedGridIndex A.spectrum.labels a).2.property⟩
+  · obtain ⟨V,hV,priced⟩ := QuarticComponentSolve.exists_weight A.solve
+    have fixed : V = A.output.weight := hV
+    subst V
+    have pos : 0 < exitSite.δ := Real.rpow_pos_of_pos site.positive _
+    have fit : exitSite.δ ≤ site.δ := (site.fourthExit_width par width).2
+    intro b z hz
+    obtain ⟨before⟩ := priced b z hz
+    exact ⟨(before.atNarrowerWidth site.positive pos fit (by norm_num)).enlarge
+      site.positive.le pos.le (by norm_num) (by norm_num)⟩
+
+#print axioms RegisteredSplitStage.secondary_at_fourth_exit
 end SecondaryExit
 end CriticalEmbedding.Convergence
 end
