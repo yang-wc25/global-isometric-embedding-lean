@@ -115,14 +115,15 @@ private structure RetainedPairSquare {A B U V : TopPair.{0}} (j : A ⟶ B) (f : 
 private def retainedChartSquare {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
     {a : A} {b : B} {G₁ : Set A} {G₂ : Set B}
     (h : CostalkMapGerms.Germ G₁ G₂ a b) (U : Set A) (V : Set B)
-    (inside : U ⊆ h.domain) (hit : MapsTo h.f U V)
+    (insidePreimage : U ⊆ h.domain ∩ (h.f ⁻¹' V))
     (e : OpenPartialHomeomorph A X) (d : OpenPartialHomeomorph B (X × P))
     (src : U ⊆ e.source) (dst : V ⊆ d.source)
     (ke : MapsTo e U S) (kd : MapsTo d V T)
     (se : ∀ p ∈ U, p ∈ G₁ → (e p,(0 : P)) ∈ «G»)
     (ld : ∀ p ∈ V, p ∈ G₂ → d p ∈ «G»)
     (comm : ∀ p ∈ U, d (h.f p) = (e p,(0 : P))) :
-    RetainedPairSquare (h.pairMap inside hit) (zeroPair S T «G» zeroTest keep) := by
+    RetainedPairSquare (h.pairMap (A := U) (B := V)
+      (fun _ hp => (insidePreimage hp).1) (fun _ hp => (insidePreimage hp).2)) (zeroPair S T «G» zeroTest keep) := by
   have ce : Continuous (fun p : U => e p.val) :=
     e.continuousOn.comp_continuous continuous_subtype_val (fun p => src p.property)
   have cd : Continuous (fun p : V => d p.val) :=
@@ -295,8 +296,18 @@ local notation "coordL" => H.big
 variable (NS : Neighborhood q.val)
   (NL : Neighborhood (realizedAmbientInclusion (n := n) (M := M) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R q.val))
-local notation:max "BoxS" j:arg N:arg => Subtype.val (neighborhood H.small (carrier H.small H.big f₀ j N))
-local notation:max "BoxL" j:arg => Subtype.val (neighborhood H.big j)
+
+-- Elaborate the two neighborhood applications once, before the dependent
+-- fields of Realization. Keep them reducible to the original carrier sets.
+private abbrev realizationSourceSet :=
+  fun j N => Subtype.val (neighborhood H.small (carrier H.small H.big f₀ j N))
+private abbrev realizationTargetSet :=
+  fun j => Subtype.val (neighborhood H.big j)
+
+local notation:max "BoxS" j:arg N:arg => realizationSourceSet (f := f) (lo := lo) (hi := hi)
+  (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q H j N
+local notation:max "BoxL" j:arg => realizationTargetSet (f := f) (lo := lo) (hi := hi)
+  (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q H j
 
 set_option genSizeOf false in
 set_option genInjectivity false in
@@ -336,8 +347,7 @@ local notation "arrow" => actualMap H.small H.big f₀ j₀ N₀
 
 private def realizedChartMaps : RetainedPairSquare arrow Fpair :=
   retainedChartSquare retainedS remaining ambientGood zeroTestAt keeps f₀ (BoxS j₀ N₀) (BoxL j₀)
-    (fun _ h => (carrier_bounds H.small H.big f₀ j₀ N₀ h).2.1)
-    (fun _ h => (carrier_bounds H.small H.big f₀ j₀ N₀ h).2.2) eS eL
+    (fun _ h => (carrier_bounds H.small H.big f₀ j₀ N₀ h).2) eS eL
     (fun _ _ => mem_univ _) (fun _ _ => ⟨mem_univ _,mem_univ _⟩) C₀.keepSmall C₀.keepLarge
     (fun p hp hg => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R ((eS) p) 0 (C₀.keepSmall hp)).1,hg⟩)
