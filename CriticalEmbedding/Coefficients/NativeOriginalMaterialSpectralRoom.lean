@@ -7220,7 +7220,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
       apply (le_div_iff₀ (by linarith : 0<1+H)).mp
       simpa only [one_div] using ratio
     nlinarith only [h,tSmall.1]
-  have prefix:‖jet (native pre)-jet (native F)‖≤(if k=0 then H else 1):=by
+  have prefixBound : ‖jet (native pre)-jet (native F)‖≤(if k=0 then H else 1):=by
     change ‖μ⁻¹ • _-μ⁻¹ • _‖≤_
     rw [←smul_sub]
     by_cases h:k=0
@@ -7245,7 +7245,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
            apply congrArg norm;abel
          _≤_ := (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
   have final:‖jet out-jet (native pre)‖≤B:=terminal
-  exact triangle.trans (by linarith only [final,prefix,start])
+  exact triangle.trans (by linarith only [final,prefixBound,start])
 
 
 theorem original_prefix_window_curvature {m₀ degrees:ℕ} {Idx:Type*} [Fintype Idx]
