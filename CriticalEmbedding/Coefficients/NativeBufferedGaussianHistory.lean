@@ -158,7 +158,7 @@ def BufferedGaussianProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
           ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
@@ -247,8 +247,8 @@ def NamedBufferedGaussianGraphFiber (seed : UnitReferenceSeed (E := CriticalEmbe
             BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm ∧
             GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw
-          plateauInitialBound pos «D».name «D».reserve «D».atlas b held ∧
-          RestoredPrefixPass 35 pos «D».name «D».reserve «D».atlas b held
+          RewrittenPrefix.plateauInitialBound pos «D».name «D».reserve «D».atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos «D».name «D».reserve «D».atlas b held
 
 theorem NamedRegularSchurGraphFiber.with_buffered_gaussian_program (hn : 16320≤n)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -323,6 +323,7 @@ theorem RespondingMaterialData.buffered_gaussian_material (large : physicalSchur
       (physicalSchurThreshold_spec large).1) regular
 
 open CriticalEmbedding.Reference Topology
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 theorem elected_buffered_gaussian_graphs_for_original_metric (hn : max originalFourThreshold physicalSchurThreshold≤n) (g : Draft.Metric n M)
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
