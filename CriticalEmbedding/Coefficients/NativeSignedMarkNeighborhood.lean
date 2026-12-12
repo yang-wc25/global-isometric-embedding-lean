@@ -560,8 +560,7 @@ theorem RegularSignedGroupFamily.continue_left_frames
     rw [center,signedLeftReading_original] <;> rfl
   let b (j : G n) := (F.mark j).leftBasis.map (LinearEquiv.ofEq _ _ (base j).symm)
   have init (j : G n) (i : Fin 96) : (b j i:C.ker)=(F.mark j).leftVector i := by
-    change (((F.mark j).leftBasis.map _) i:C.ker)=_
-    rw [Basis.map_apply] <;> rfl
+    simp only [b, Module.Basis.map_apply] <;> rfl
   choose V l hV zV sub atZ smooth basis using fun j : G n =>
     continue_left_reader_basis square (A j) U op z hz (sm j)
       (fun w hw => (rank j w hw).trans (rank j z hz).symm) (b j)
@@ -650,7 +649,7 @@ theorem RegularSignedGroupFamily.square_at_group
     (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n) (j : G) : finrank ℝ C.ker=finrank ℝ X := by
   let L := (kernelForm W C).flip (F.mark j).u
   have left : finrank ℝ L.ker=96 := by
-    simpa only [Fintype.card_fin] using Module.finrank_eq_card_basis (F.mark j).leftBasis
+    exact (Module.finrank_eq_card_basis (F.mark j).leftBasis).trans (Fintype.card_fin 96)
   have right : finrank ℝ L.flip.ker=96 :=
     (RegularSignedGroupFamily.at_mark (W := W) (C := C) F j).1
   have same : finrank ℝ L.flip.range=finrank ℝ L.range := by
@@ -690,14 +689,14 @@ theorem RegularSignedGroupFamily.signed_neighborhood
   let ext (w : H) := A w.1
   have oO : IsOpen O := op.prod isOpen_univ
   have hb : c∈O := ⟨hz,mem_univ _⟩
-  have se : ContDiffOn ℝ ∞ ext O := sm.comp contDiffOn_fst (fun _ hw => hw.1)
+  have se : ContDiffOn ℝ ∞ ext O := sm.comp contDiff_fst.contDiffOn (fun _ hw => hw.1)
   let S : Set (H×X) := O×ˢuniv
   let value (p : H×X) := sign*coefficientPair C.ker (ext p.1 p.2 p.2) p.1.2
   have sv : ContDiffOn ℝ ∞ value S := by
     have ss : ContDiffOn ℝ ∞ (fun p : H×X => ext p.1) S :=
-      se.comp contDiffOn_fst (fun _ hp => hp.1)
+      se.comp contDiff_fst.contDiffOn (fun _ hp => hp.1)
     exact contDiffOn_const.mul (((coefficientPair C.ker).contDiff.comp_contDiffOn
-      ((ss.clm_apply contDiffOn_snd).clm_apply contDiffOn_snd)).clm_apply (contDiff_fst.snd.contDiffOn))
+      ((ss.clm_apply contDiff_snd.contDiffOn).clm_apply contDiff_snd.contDiffOn)).clm_apply (contDiff_fst.snd.contDiffOn))
   let live := S∩value ⁻¹' Ioi 0
   have openLive : IsOpen live := sv.continuousOn.isOpen_inter_preimage (oO.prod isOpen_univ) isOpen_Ioi
   have current (j : G) : (c,(F.mark j).u)∈live := by
@@ -715,13 +714,13 @@ theorem RegularSignedGroupFamily.signed_neighborhood
     rw [atCenter,(rows j).1]
   have rank (j : G) (w : H) (hw : w∈V) : finrank ℝ (T j w).ker=96 :=
     ((rows j).2.2.2.2 w hw).2.2.2.1
-  obtain ⟨V',l,ov',zv',sub',left,sleft,on⟩ :=
+  obtain ⟨V',l,ov',zv',sub',left,sleft,continued⟩ :=
     RegularSignedGroupFamily.continue_left_frames (W := W) (C := C) F square T c V ov zv smooth center rank
   refine ⟨V',u,r,l,ov',zv',sub'.trans sub,?_,?_,?_⟩
   · exact fun j => ⟨(rows j).1,(rows j).2.1,left j⟩
   · exact fun j => ⟨((rows j).2.2.1).mono sub',fun i => ((rows j).2.2.2.1 i).mono sub',sleft j⟩
   · intro w hw
-    obtain ⟨ind,bases⟩ := on w hw
+    obtain ⟨ind,bases⟩ := continued w hw
     refine ⟨ind,?_⟩
     intro j
     obtain ⟨hg,plane,normalized,dim,mem⟩ := (rows j).2.2.2.2 w (sub' hw)
