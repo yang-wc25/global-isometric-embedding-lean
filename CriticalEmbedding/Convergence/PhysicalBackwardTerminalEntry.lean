@@ -365,14 +365,18 @@ set_option synthInstance.maxHeartbeats 160000
 set_option synthInstance.maxSize 4096
 open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site G Kp Rp : Type*} [Fintype Rp] [Fintype G] [Fintype Kp]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-variable {T : TerminalFourierData Rp Res Mode X W} {data : SlowDebit.FourPartData Ord Res Ax Mode Site X}
+variable {W : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup (W x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ (W x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace (W x)]
+variable {T : TerminalFourierData Rp Res Mode (CriticalEmbedding.E n) W}
+  {data : SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
 
 /-- The full previous terminal shape and its price use the identical old
 frame, physical graph, updated accelerations and material window. Its bound
 can be used as the predecessor tensor in terminalOldRows_of_previous_tensor
 when those two old-row reading identities hold. -/
-theorem exists_previous_shape_price (S : FourPartEntryMaterial T data) (J : ℕ) :
+theorem exists_previous_shape_price (S : FourPartEntryMaterial (W := W) T data) (J : ℕ) :
     ∃ K₀ : ℝ, 0 < K₀ ∧ ∀ C ≥ (1 : ℝ), ∀ p : ShapePrices, ∃ η KC : ℝ, 0 < η ∧ 0 < KC ∧
       ∀ (h : HistoryPrices) (w : Window Rp (TerminalMetricBudget.InstalledPacket.Label data) Kp G n (criticalDim n) (criticalDim n))
       (a : ℝ) (frame : OldFrame n (criticalDim n) q),
@@ -406,7 +410,7 @@ theorem TerminalStageReading.withOldBounds {w : Win} {debit : X → X → X → 
 /-- A fitted price on a single realization need not be the price of the
 whole history class. Replace it by the common held receipt using the
 actual old jet and row prices, leaving its physical packet unchanged. -/
-def FourPartEntryWindow.withOldBounds {S : FourPartEntryMaterial T data} {J : ℕ} {C a : ℝ}
+def FourPartEntryWindow.withOldBounds {S : FourPartEntryMaterial (W := W) T data} {J : ℕ} {C a : ℝ}
     {localPrice common : HistoryPrices} {w : Window Rp (TerminalMetricBudget.InstalledPacket.Label data) Kp G n (criticalDim n) (criticalDim n)}
     (geo : FourPartEntryWindow S J C localPrice w a) (first error : ℝ) (he : 0 ≤ error)
     (jet : JetBudget J nativeScale w.domain w.observations (fderiv ℝ w.old) first)
@@ -450,7 +454,10 @@ set_option synthInstance.maxSize 4096
 open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site R Dn Cp L P : Type*} [Fintype R] [Fintype Dn] [Fintype Cp]
   [TopologicalSpace P]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {W : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup (W x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ (W x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace (W x)]
 variable {M : Type*} [TopologicalSpace M] [backCharts : ChartedSpace (CriticalEmbedding.E n) M]
   [backSmooth : IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
@@ -462,8 +469,8 @@ amplitude are all chosen later. The input old shape bounds concern the
 previously computed cost, without any assumption on the arbitrary eOld
 price originally stored in this window. -/
 theorem exists_backward_terminal_observation
-    (T : L → TerminalFourierData R Res Mode X W) (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (shape : L → ShapePrices)
+    (T : L → TerminalFourierData R Res Mode (CriticalEmbedding.E n) W) (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l)) (shape : L → ShapePrices)
     (U : ∀ l, TerminalPriceParameters P ((TerminalMetricBudget.InstalledPacket.Label (data l)) × Fin (criticalDim n)) Dn) :
     ∃ common : L → HistoryPrices, ∀ l (metricGrade positionGrade m : ℕ), metricGrade ≤ m+1 →
       ∀ (C a δ : ℝ) (loc : HistoryPrices)
@@ -488,7 +495,7 @@ theorem exists_backward_terminal_observation
       TerminalStageReading w (terminalDebit (T l) (data l) a) F «D» slope i e →
       ∀ (c : X) (s : {r : ℝ // 0 < r}) (z : X), (s : ℝ) ≤ w.scale →
       terminalObservation w.center w.scale c s z ∈ w.observations →
-      JointTerminalObservation (Donor := Dn) (Copy := Cp) T data S common metricGrade positionGrade
+      JointTerminalObservation (W := W) (Donor := Dn) (Copy := Cp) T data S common metricGrade positionGrade
         C δ a F «D» slope i e c s z := by
   classical
   choose common receipt using fun l ↦ exists_uniform_terminal_history
@@ -509,8 +516,8 @@ theorem exists_backward_terminal_observation
 /-- A concrete selectable leaf prior to applying the uniform budget. The
 present and predecessor windows carry the actual shape residual and the
 old-row reading maps, so the input needed from finite geometry is explicit. -/
-structure BackwardTerminalLeaf (T : TerminalFourierData R Res Mode X W)
-    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : FourPartEntryMaterial T data)
+structure BackwardTerminalLeaf (T : TerminalFourierData R Res Mode (CriticalEmbedding.E n) W)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : FourPartEntryMaterial (W := W) T data)
     (p : ShapePrices) (U : TerminalPriceParameters P ((TerminalMetricBudget.InstalledPacket.Label data) × Fin (criticalDim n)) Dn)
     (q J Jpos : ℕ) (C δ a : ℝ) (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ)
     (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : {r : ℝ // 0 < r}) (z : X) where
@@ -555,8 +562,8 @@ histories still selectable at arbitrary tighter backward width and amplitude
 caps. The choice at the resulting caps returns both its physical side
 property and the true installed rows on that very history. -/
 theorem exists_paid_backward_terminal_rows {I : Type*} [Fintype I] [Fintype L]
-    (A : BufferedScalarAtlas I n M) (T : L → TerminalFourierData R Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (A : BufferedScalarAtlas I n M) (T : L → TerminalFourierData R Res Mode (CriticalEmbedding.E n) W)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := W) (T l) (data l))
     (q J Jpos m : ℕ) (terminalStages : Set ℕ) {rFinal η : ℝ} (hf : 0 < rFinal) (hr : ∀ l, 0 < (data l).terminalRatio) (hη : 0 < η)
     (side : ℝ → (I → X) → {r : ℝ // 0 < r} → (ℕ → M → Y) → (ℕ → Debit) → (ℕ → ℝ) → Prop)
     (select : ∀ C ≥ (1 : ℝ), ∃ (p : L → ShapePrices)
@@ -571,7 +578,7 @@ theorem exists_paid_backward_terminal_rows {I : Type*} [Fintype I] [Fintype L]
         ∀ i < m, i ∈ terminalStages → ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k ≤ J,
           ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart j) (c j) s) z‖ ≤
             initialStageTolerance (a*rFinal) slope m η i := by
-  obtain ⟨C,hC,selectPrices⟩ := exists_fourPart_terminal_entry_plan (Donor := Dn) (Copy := Cp)
+  obtain ⟨C,hC,selectPrices⟩ := exists_fourPart_terminal_entry_plan (W := W) (Donor := Dn) (Copy := Cp)
     (M := M) T data S J m hf hr hη
   obtain ⟨p,U,chooseWindow⟩ := select C hC
   obtain ⟨common,convertWindow⟩ := exists_backward_terminal_observation
