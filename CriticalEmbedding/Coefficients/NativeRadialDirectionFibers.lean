@@ -10,6 +10,7 @@ the original kernel supplies exactly twice the kernel dimension.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -108,8 +109,9 @@ theorem ae_radial_pair_fiber (U : Set Src) (oU : IsOpen U)
   have price (i : I) : m i<p+finrank ℝ (Fin 2 → RealChartSpace d) := by
     have budget := (charts i).2.2
     rw [dimRows,dimSrc] at budget
-    simp only [Module.finrank_pi_fintype,Module.finrank_fin_fun,Fintype.card_fin,Finset.sum_const,
-      Finset.card_univ,smul_eq_mul]
+    rw [Module.finrank_pi_fintype]
+    simp only [RealChartSpace,Module.finrank_fin_fun,Finset.sum_const,Finset.card_univ,
+      Fintype.card_fin,smul_eq_mul]
     omega
   have election := ae_joint_fibers_avoid_immersed_patches (T := Fin 2 → RealChartSpace d) m O
     (fun i t => (γ i t).1) (fun i t => (γ i t).2) price
@@ -125,6 +127,73 @@ theorem ae_radial_pair_fiber (U : Set Src) (oU : IsOpen U)
 
 end TwoDirections
 
+private theorem radialFirstDerivative {A B C E : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup C] [NormedSpace ℝ C] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (F : A × B → C × E) (q : A) (z : B) (sm : ContDiffAt ℝ ∞ F (q,z))
+    (onto : Surjective (fderiv ℝ (fun u => F (u,z)) q)) :
+    Surjective (fderiv ℝ (fun u => (F (u,z)).1) q) := by
+  let read := fun u : A => F (u,z)
+  have hd : DifferentiableAt ℝ read q := (sm.differentiableAt (by simp)).comp q
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) q z).differentiableAt
+  let fst := ContinuousLinearMap.fst ℝ C E
+  change Surjective (fderiv ℝ (fst ∘ read) q)
+  rw [(fst.hasFDerivAt.comp q hd.hasFDerivAt).fderiv]
+  exact (show Surjective fst from fun x => ⟨(x,0),rfl⟩).comp onto
+
+private def packRadialValues {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] :
+    (Fin 2 → T →L[ℝ] ℝ) →L[ℝ] (T →L[ℝ] (Fin 2 → ℝ)) :=
+  LinearMap.toContinuousLinearMap
+    { toFun := ContinuousLinearMap.pi
+      map_add' := fun x y => by ext t i; rfl
+      map_smul' := fun a x => by ext t i; rfl }
+
+private theorem independent_radial_values {T : Type*} [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T]
+    (α : Fin 2 → Module.Dual ℝ T) (hi : LinearIndependent ℝ α) (y : Fin 2 → ℝ) :
+    ∃ w : T,∀ i,α i w=y i := by
+  let L := Fintype.linearCombination ℝ α
+  have inj : Injective L := hi.fintypeLinearCombination_injective
+  let b := Pi.basisFun ℝ (Fin 2)
+  let target := b.constr ℝ y
+  obtain ⟨«λ'»,eq⟩ := LinearMap.dualMap_surjective_of_injective (f := L) inj target
+  let w := (Module.evalEquiv ℝ T).symm «λ'»
+  refine ⟨w,?_⟩
+  intro i
+  have ev := DFunLike.congr_fun ((Module.evalEquiv ℝ T).apply_symm_apply «λ'») (α i)
+  have test := DFunLike.congr_fun eq (b i)
+  have row : L (b i)=α i := by simp [L,b,Pi.basisFun_apply,Fintype.linearCombination_apply_single]
+  change «λ'» (L (b i))=target (b i) at test
+  rw [row,show target (b i)=y i from b.constr_basis ℝ y i] at test
+  exact ev.trans test
+
+private theorem radialValuesOnGraph {K H Y T : Type*}
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T]
+    (F : (K × H) →L[ℝ] Y) (g : K →L[ℝ] H) (e : (Fin 2 → ℝ) ≃L[ℝ] Y)
+    (v : K × H → T) (onto : Surjective v) (α : Fin 2 → Module.Dual ℝ T)
+    (hi : LinearIndependent ℝ α) (rows : ∀ x i, e.symm (F x) i = α i (v x))
+    (zero : ∀ k i, α i (v (k,g k)) = 0) :
+    Surjective F ∧ materialGraphEvaluation F g = 0 := by
+  constructor
+  · intro y
+    obtain ⟨t,ht⟩ := independent_radial_values α hi (e.symm y)
+    obtain ⟨x,hx⟩ := onto t
+    refine ⟨x,e.symm.injective (funext fun i => ?_)⟩
+    exact (rows x i).trans ((congrArg (α i) hx).trans (ht i))
+  · apply ContinuousLinearMap.ext
+    intro k
+    apply e.symm.injective
+    funext i
+    exact (rows (k,g k) i).trans ((zero k i).trans (congrFun e.symm.map_zero i).symm)
+
+private theorem radialDimensionPrice {n d m k r l : ℕ}
+    (fee : n+1+n/20 < 2*d) (cov : m = n) (ker : k = n) (mark : r = n+1+n/20) (out : l = 2) :
+    r+2*m < k*l+2*d := by
+  rw [cov,ker,mark,out]
+  omega
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -138,6 +207,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -235,7 +306,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -247,7 +318,8 @@ local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKern
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -259,37 +331,6 @@ local notation "Host" => ChartSpace × (Fin 2 → Cov)
 local notation "encode" => LinearEquiv.toContinuousLinearEquiv (LinearEquiv.symm (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)))
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 
-private def packRadialValues {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] :
-    (Fin 2 → T →L[ℝ] ℝ) →L[ℝ] (T →L[ℝ] (Fin 2 → ℝ)) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := ContinuousLinearMap.pi
-      map_add' := fun x y => by ext t i; rfl
-      map_smul' := fun a x => by ext t i; rfl }
-
-private theorem independent_radial_values {T : Type*} [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T]
-    (α : Fin 2 → Module.Dual ℝ T) (hi : LinearIndependent ℝ α) (y : Fin 2 → ℝ) :
-    ∃ w : T,∀ i,α i w=y i := by
-  let L := Fintype.linearCombination ℝ α
-  have inj : Injective L := by
-    apply LinearMap.ker_eq_bot.mp
-    apply LinearMap.ker_eq_bot'.mpr
-    intro v hv
-    apply funext
-    apply Fintype.linearIndependent_iff.mp hi v
-    simpa only [L,Fintype.linearCombination_apply] using hv
-  let b := Pi.basisFun ℝ (Fin 2)
-  let target := b.constr ℝ y
-  obtain ⟨«λ'»,eq⟩ := LinearMap.dualMap_surjective_of_injective (f := L) inj target
-  let w := (Module.evalEquiv ℝ T).symm «λ'»
-  refine ⟨w,?_⟩
-  intro i
-  have ev := DFunLike.congr_fun ((Module.evalEquiv ℝ T).apply_symm_apply «λ'») (α i)
-  have test := DFunLike.congr_fun eq (b i)
-  have row : L (b i)=α i := by simp [L,b,Pi.basisFun_apply,Fintype.linearCombination_apply_single]
-  change «λ'» (L (b i))=target (b i) at test
-  rw [row,show target (b i)=y i from b.constr_basis ℝ y i] at test
-  exact ev.trans test
-
 def MaterialKernelPatch.radialFull (s : Host) : (ModelKer P × (ModelKer P)ᗮ) →L[ℝ] PairOut :=
   (encode).toContinuousLinearMap.comp (ContinuousLinearMap.pi (fun i : Fin 2 =>
     (ContinuousLinearMap.apply ℝ ℝ (s.2 i)).comp
@@ -299,7 +340,7 @@ def MaterialKernelPatch.radialFull (s : Host) : (ModelKer P × (ModelKer P)ᗮ) 
 private theorem MaterialKernelPatch.radial_incidence_at (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (u : Fin 2 → Cov) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     LinearIndependent ℝ (fun i => materialDirectionReading W (u i) (u i)) →
       (∀ i,u i∈rightAt W C₀ (u i)) →
@@ -314,25 +355,17 @@ private theorem MaterialKernelPatch.radial_incidence_at (q : Parameter) (s : Poi
     change (encode).symm (encode _) i=_
     rw [(encode).symm_apply_apply]
     rfl
-  constructor
-  · intro y
-    obtain ⟨Q,hQ⟩ := independent_radial_values _ li ((encode).symm y)
-    obtain ⟨w,rfl⟩ := forms.surjective Q
-    obtain ⟨k,rfl⟩ := split.surjective w
-    refine ⟨k,(encode).symm.injective (funext fun i => (rows k i).trans (hQ i))⟩
-  · let slope := (P.rawRead (q,s.1)).1
-    let G := supportedKernelParametrization (BaseOp P) P.center_onto (P.compression (materialRawDecode q,s.1))
-    have included (k : ModelKer P) : forms (split (k,slope k))∈C₀.ker := by
-      rw [MaterialKernelPatch.cubicCompression_ker,←P.form_kernel_graph b (materialRawDecode q,s.1) hq s.2]
-      exact ⟨G k,⟨k,rfl⟩,rfl⟩
-    apply ContinuousLinearMap.ext
-    intro k
-    apply (encode).symm.injective
-    funext i
-    let Q : C₀.ker := ⟨forms (split (k,slope k)),included k⟩
-    have hz : pencilAt W C₀ (u i) (u i)=0 := radial i
-    have val : materialDirectionReading W (u i) (u i) Q.val=0 := DFunLike.congr_fun hz Q
-    exact (rows (k,slope k) i).trans (val.trans (congrFun ((encode).symm.map_zero) i).symm)
+  let slope := (P.rawRead (q,s.1)).1
+  refine radialValuesOnGraph (T := ↥W) read slope encode (fun x => forms (split x))
+    (forms.surjective.comp split.surjective) (fun i => materialDirectionReading W (u i) (u i)) li rows ?_
+  intro k i
+  let G := supportedKernelParametrization (BaseOp P) P.center_onto (P.compression (materialRawDecode (n := n) q,s.1))
+  have included : forms (split (k,slope k)) ∈ C₀.ker := by
+    rw [P.cubicCompression_ker b q s hs imm,←P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2]
+    exact ⟨G k,⟨k,rfl⟩,rfl⟩
+  let Q : C₀.ker := ⟨forms (split (k,slope k)),included⟩
+  have hz : pencilAt W C₀ (u i) (u i)=0 := radial i
+  exact DFunLike.congr_fun hz Q
 
 /-- Two independently detected diagonal readings cannot both vanish
 on every point of a post-elected immersed two-direction patch. Every
@@ -345,7 +378,7 @@ theorem MaterialKernelPatch.ae_original_radial_pairs (d₀ : ℕ) (fee : n+1+n/2
       (z : Fin 2 → RealChartSpace d₀),IsOpen V → z∈V → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
       ∃ w∈V,∀ (s : Point P) (hq : (q,s.1)∈P.rawSource),
         let W := Forms b P s
-        let hs := P.within_support (materialRawDecode q,s.1) hq
+        let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
         let C₀ := P.cubicCompression b q s hs imm
         LinearIndependent ℝ (fun i => materialDirectionReading W (φ w i) (φ w i)) →
           ¬∀ i,φ w i∈rightAt W C₀ (φ w i) := by
@@ -353,51 +386,50 @@ theorem MaterialKernelPatch.ae_original_radial_pairs (d₀ : ℕ) (fee : n+1+n/2
   let U := proj ⁻¹' P.rawSource
   let sl (z : Parameter × Host) := (P.rawRead (proj z)).1
   have pr : ContDiff ℝ ∞ proj := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
-  obtain ⟨op,sRead,epi⟩ := P.raw_submersion
+  have op := P.raw_submersion.1
+  have sRead := P.raw_submersion.2.1
+  have epi := P.raw_submersion.2.2
   have slSm : ContDiffOn ℝ ∞ sl U := (sRead.comp pr.contDiffOn (fun _ h => h)).fst
   have slEpi (z : Parameter × Host) (hz : z∈U) :
       Surjective (fderiv ℝ (fun q => sl (q,z.2)) z.1) := by
-    let rawRead := fun q : Parameter => P.rawRead (q,z.2.1)
-    have hd : DifferentiableAt ℝ rawRead z.1 := DifferentiableAt.comp (g := P.rawRead)
-      (f := fun q : Parameter => (q,z.2.1)) z.1
-      ((sRead.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp))
-      (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
-    let fst := ContinuousLinearMap.fst ℝ ((ModelKer P) →L[ℝ] (ModelKer P)ᗮ) (Velocities P)
-    change Surjective (fderiv ℝ (fst ∘ rawRead) z.1)
-    rw [(fst.hasFDerivAt.comp z.1 hd.hasFDerivAt).fderiv]
-    exact (show Surjective fst from fun g => ⟨(g,0),rfl⟩).comp (epi (proj z) hz)
+    exact radialFirstDerivative P.rawRead z.1 z.2.1
+      (sRead.contDiffAt (op.mem_nhds hz)) (epi (proj z) hz)
   let toPoint (z : Parameter×Host) : Point P := (z.2.1,0)
-  have into : MapsTo toPoint U (P.support ×ˢ univ) := fun z hz => ⟨P.within_support _ hz,mem_univ _⟩
+  have into : MapsTo toPoint U (P.support ×ˢ univ) := fun z hz =>
+    ⟨P.within_support (materialRawDecode (n := n) z.1,z.2.1) hz,mem_univ _⟩
   have smPoint : ContDiff ℝ ∞ toPoint := (contDiff_fst.comp contDiff_snd).prodMk contDiff_const
   have frame := (P.cubic_inputs b hf hflag hsite).2.1.comp smPoint.contDiffOn into
   have fullSm : ContDiffOn ℝ ∞ (fun z : Parameter × Host => P.radialFull b z.2) U := by
     apply contDiffOn_const.clm_comp
-    apply packRadialValues.contDiff.comp_contDiffOn
+    apply (packRadialValues (T := (ModelKer P) × (ModelKer P)ᗮ)).contDiff.comp_contDiffOn
     apply contDiffOn_pi.mpr
     intro i
     have d' : ContDiff ℝ ∞ (fun z : Parameter × Host => z.2.2 i) :=
-      (contDiff_apply ℝ _ i).comp (contDiff_snd.comp contDiff_snd)
+      (contDiff_apply ℝ (fun _ : Fin 2 => Cov) i).comp (contDiff_snd.comp contDiff_snd)
     exact (((ContinuousLinearMap.apply ℝ ℝ).contDiff.comp d').contDiffOn).clm_comp
       ((((ContinuousLinearMap.apply ℝ (Cov →L[ℝ] ℝ)).contDiff.comp d').contDiffOn).clm_comp
         (frame.clm_comp contDiffOn_const))
-  obtain ⟨cov,_,_,kerdim,_,mark⟩ := P.cubic_dimensions b g geom (P.center.2,0)
+  have dims := P.cubic_dimensions b g geom (P.center.2,0)
     (P.within_support P.center P.mem_source) (imm _)
   have dimY : finrank ℝ PairOut=2 := by simp
-  have cost : finrank ℝ ChartSpace+2*finrank ℝ Cov<finrank ℝ (ModelKer P)*finrank ℝ PairOut+2*d₀ := by
-    rw [cov,kerdim,dimY,mark]
-    omega
-  have event := ae_radial_pair_fiber U (op.preimage pr.continuous) (P.radialFull b) fullSm sl slSm slEpi cost
+  have cost : finrank ℝ ChartSpace+2*finrank ℝ Cov<finrank ℝ (ModelKer P)*finrank ℝ PairOut+2*d₀ :=
+    radialDimensionPrice fee dims.1 dims.2.2.2.1 dims.2.2.2.2.2 dimY
+  have event := ae_radial_pair_fiber (p := Module.finrank ℝ Raw) (d := d₀) U
+    (op.preimage pr.continuous) (P.radialFull b) fullSm sl slSm slEpi cost
   filter_upwards [event] with q good
   intro V φ z hopen hz sm hi
-  obtain ⟨w,hw,avoid⟩ := good V φ z hopen hz sm hi
-  refine ⟨w,hw,?_⟩
+  refine Exists.elim (good V φ z hopen hz sm hi) ?_
+  intro w hw
+  refine ⟨w,hw.1,?_⟩
   intro s hq W hs C₀ independent all
-  obtain ⟨full,zero⟩ := P.radial_incidence_at b q s hq imm (φ w) independent all
-  exact avoid s.1 hq full zero
+  have hit := P.radial_incidence_at b q s hq imm (φ w) independent all
+  exact hw.2 s.1 hq hit.1 hit.2
 
-end Patch
+end MaterialPatchProofs
 
+#print axioms materialGraphVertical_surjective_at_zero
 #print axioms ae_radial_pair_fiber
+#print axioms MaterialKernelPatch.radialFull
 #print axioms MaterialKernelPatch.ae_original_radial_pairs
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
