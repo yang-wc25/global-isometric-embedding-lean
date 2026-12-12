@@ -32,7 +32,7 @@ theorem real_bilinear_rank_reindex (e : X ≃ₗ[ℝ] Y)
   let b := Module.finBasis ℝ X
   have mat : LinearMap.BilinForm.toMatrix b B=LinearMap.BilinForm.toMatrix (b.map e) C := by
     ext i j
-    exact same (b i) (b j)
+    simpa only [LinearMap.BilinForm.toMatrix_apply, Module.Basis.map_apply] using same (b i) (b j)
   rw [← NativeStress.coframe_bilinear_rank b B,← NativeStress.coframe_bilinear_rank (b.map e) C,mat]
 
 private theorem subspace_rank_transport {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
@@ -105,7 +105,7 @@ private theorem cubicComplexForms_reindex {n : ℕ} (B : Basis (Fin n) ℝ Y)
   have mat (Q : W) : LinearMap.BilinForm.toMatrix (B.map e.symm) Q.val =
       LinearMap.BilinForm.toMatrix B (t Q).val := by
     ext i j
-    change Q.val (e.symm (B i)) (e.symm (B j)) = (t Q).val (B i) (B j)
+    simp only [LinearMap.BilinForm.toMatrix_apply, Module.Basis.map_apply]
     simpa only [e.apply_symm_apply] using same Q (e.symm (B i)) (e.symm (B j))
   unfold cubicComplexForms
   apply congrArg (Submodule.span ℂ)
@@ -259,7 +259,9 @@ theorem MaterialKernelPatch.toOriginalForm_apply (s : Point P) (hx : s.1∈P.sup
       (P.cotangentReindex s hx u) (P.cotangentReindex s hx v) := by
   obtain ⟨w,rfl⟩ := (P.formEquiv b s hx).surjective Q
   have eq := P.materialForm_original b s hx w u v
-  simpa only [MaterialKernelPatch.toOriginalForm,LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply] using eq
+  erw [MaterialKernelPatch.toOriginalForm, LinearEquiv.trans_apply, LinearEquiv.trans_apply,
+    (P.formEquiv b s hx).symm_apply_apply w]
+  exact eq
 
 /-- The full measured compression is onto at every raw-source point.
 Its actual kernel is the mapped image of the center-kernel graph, so
@@ -315,7 +317,8 @@ theorem MaterialKernelPatch.complex_direction_geometry
         ∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
           finrank ℂ (complexPencilRadical V (Submodule.span ℂ (range u))) ≤ Charge := by
   intro hs W C₀ L
-  obtain ⟨c,hx,hp⟩ := «D».atlas.covers (Kmark s).1
+  obtain ⟨c,hx,plateau⟩ := «D».atlas.covers (Kmark s).1
+  have hp : «D».atlas.bump c (Kmark s).1 = 1 := plateau.eq_of_nhds
   refine ⟨c,hx,hp,?_⟩
   let e := P.cotangentReindex s hs
   let B₀ := materialCoframe b hx
@@ -383,6 +386,12 @@ local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
+-- Both bases are indexed by a full tuple. Transport their tests together.
+private theorem transportDirectionWitnesses {I X : Type*} {u v : I → X}
+    (e : ∀ i, u i = v i) (tests : (I → X) → Prop) (h : tests v) : tests u :=
+  (congrArg tests (funext e)).mpr h
+
+set_option maxHeartbeats 600000 in
 /-- On every nominated actual constant-corank open patch where the
 register Schur map is onto there is a point passing the physical cubic
 test. The full signed four-frame independence is produced on a smaller
@@ -438,9 +447,15 @@ theorem MaterialKernelPatch.good_cubic_point
   by_contra! bad
   apply avoid
   refine ⟨axes,mem_univ _,s,hq,second,?_,?_⟩
-  · dsimp only [MaterialKernelPatch.ambientFourFailure]
-    simp only [dirs]
-    exact ⟨⟨R,fun _ _ => rfl⟩,hR,⟨L,hL⟩,fun i => schur _ (inU i),fun i => bad _ (inU i)⟩
+  · exact transportDirectionWitnesses dirs (fun u =>
+      (∃ E : (i : Fin 4) → Basis (Fin 96) ℝ (rightAt W C₀ (u i)),
+        ∀ i j, axes.2 i j=(E i j : Cov)) ∧
+      LinearIndependent ℝ (fun j : FourCubicIndex 96 => (W.subtype.flip (u j.1)).flip (axes.2 j.1 j.2)) ∧
+      (∃ H : (i : Fin 4) → Basis (Fin 96) ℝ (leftAt W C₀ (u i)),
+        LinearIndependent ℝ (fun j : FourCubicIndex 96 => (H j.1 j.2 : C₀.ker))) ∧
+      (∀ i, Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ (u i))) ∧
+      ∀ i, allPairsCubicFailure W C₀ (u i) (P.cubicBeta s) (P.cubicMask s))
+      ⟨⟨R,fun _ _ => rfl⟩,hR,⟨L,hL⟩,fun i => schur _ (inU i),fun i => bad _ (inU i)⟩
   · exact funext fun i => congrArg (realRowCoordinates Cov) (dirs i)
 
 end MaterialPatchProofs
