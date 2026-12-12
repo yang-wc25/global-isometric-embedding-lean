@@ -52,6 +52,18 @@ local notation "ISlow" => I.prod 𝓘(ℝ)
 local notation "Raw" => (OldLine n → Col N)
 local notation "Chart" => RealChartSpace (finrank ℝ Raw)
 
+private abbrev nativeRecenteredAtCore (f : M → Eu N)
+    (A' : OldLine n → Slow → Col N) (Ψ : Raw → Slow → OldLine n → Col N)
+    (hn' : ∀ y j v, A' j y v ∈ normalSpace (I:=I) f y.1)
+    (hΨ : ∀ q y j v, Ψ q y j v ∈ normalSpace (I:=I) f y.1)
+    (b : Raw) (y : Slow) (axes : OldLine n → Fin 2 → Eu 4) : Prop :=
+  (∀ j, 3≤finrank ℝ (((A' j y).codRestrict (normalSpace (I:=I) f y.1) (hn' y j)).toLinearMap.range)) ∧
+  (∀ j, 3≤finrank ℝ (((Ψ b y j).codRestrict (normalSpace (I:=I) f y.1) (hΨ b y j)).toLinearMap.range)) ∧
+  let readings := fun (b : Raw) (j : OldLine n) (k : Fin 2) => (⟨Ψ b y j (axes j k),
+    hΨ b y j (axes j k)⟩ :
+    normalSpace (I:=I) f y.1)
+  HasFDerivAt readings (fderiv ℝ readings b) b ∧ Function.Surjective (fderiv ℝ readings b)
+
 set_option Elab.async false in
 set_option maxRecDepth 8192 in
 /-- The compact parameter space here is the disjoint union of the
@@ -64,12 +76,12 @@ theorem native_elected_recentered_cubic_field
     (hχ : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (χ j)) (hA : ∀ j, ContMDiff ISlow 𝓘(ℝ,Col N) ∞ (A j))
     (hn : ∀ y j v, A j y v∈normalSpace (I:=I) f y.1)
     (henergy : ∀ y j, (∑ k : Fin 4, ‖A j y (EuclideanSpace.single k 1)‖^2)=R j y^2)
-    (hcut : ∀ i a, a∈T.K i → ∀ j, χ j (nativeFiniteSlowPoint «D» T i a)=1)
-    (hrank : ∀ i a, a∈T.K i → ∀ j, let y := nativeFiniteSlowPoint «D» T i a
+    (hcut : ∀ (i : T.ids) (a : HeldChartMark E (n/20)), a∈T.K i → ∀ j, χ j (nativeFiniteSlowPoint «D» T i a)=1)
+    (hrank : ∀ (i : T.ids) (a : HeldChartMark E (n/20)), a∈T.K i → ∀ j, let y := nativeFiniteSlowPoint «D» T i a
       3≤finrank ℝ (((A j y).codRestrict (normalSpace (I:=I) f y.1) (hn y j)).toLinearMap.range))
     (elected : Set Chart) (ρ : ℝ) (hρ : 0<ρ) (he : ∀ᵐ q : Chart, q∈Metric.closedBall (0 : Chart) ρ → q∈elected) :
     let Ω := referenceNormalSprayGlobalFamily (I:=I) f Prod.fst R χ A
-    ∃ θ∈elected, θ∈Metric.ball (0 : Chart) ρ ∧
+    ∃ θ : Chart, θ ∈ elected ∧ θ∈Metric.ball (0 : Chart) ρ ∧
       let A' := fun j y => Ω (originalSprayRawDecode (OldLine n) N θ) y j
       let Ψ := referenceNormalSprayGlobalFamily (I:=I) f Prod.fst R χ A'
       ∃ hn' : ∀ y j v, A' j y v∈normalSpace (I:=I) f y.1,
@@ -77,14 +89,9 @@ theorem native_elected_recentered_cubic_field
         (∀ j, ContMDiff ISlow 𝓘(ℝ,Col N) ∞ (A' j)) ∧
         (∀ y j, Ψ 0 y j=A' j y) ∧
         (∀ b y j, (∑ k : Fin 4, ‖Ψ b y j (EuclideanSpace.single k 1)‖^2)=R j y^2) ∧
-        ∃ δ>0, ∀ b∈Metric.ball (0:Raw) δ, ∀ i a, a∈T.K i →
-          let y := nativeOpenSlowPoint (I:=I) (T.center i:M) a
-          (∀ j, 3≤finrank ℝ (((A' j y).codRestrict (normalSpace (I:=I) f y.1) (hn' y j)).toLinearMap.range)) ∧
-          (∀ j, 3≤finrank ℝ (((Ψ b y j).codRestrict (normalSpace (I:=I) f y.1) (hΨ b y j)).toLinearMap.range)) ∧
-          let readings := fun (b : Raw) j k => (⟨Ψ b y j (nativeFiniteAccelerationRows z a j k),
-            hΨ b y j (nativeFiniteAccelerationRows z a j k)⟩ :
-            normalSpace (I:=I) f y.1)
-          HasFDerivAt readings (fderiv ℝ readings b) b ∧ Function.Surjective (fderiv ℝ readings b) := by
+        ∃ δ>0, ∀ b∈Metric.ball (0:Raw) δ, ∀ (i : T.ids) (a : HeldChartMark E (n/20)), a∈T.K i →
+          let y := nativeOpenSlowPoint (I:=I) (n:=n) (T.center i:M) a
+          nativeRecenteredAtCore (I:=I) (n:=n) f A' Ψ hn' hΨ b y (nativeFiniteAccelerationRows z a) := by
   intro Ω
   letI : ∀ i : T.ids, CompactSpace (T.K i) := fun i => isCompact_iff_compactSpace.mp (T.compactK i)
   let Z := Σ i : T.ids, T.K i
@@ -106,7 +113,9 @@ theorem native_elected_recentered_cubic_field
   have second := first.2.2.2.choose_spec
   let δ := second.2.2.2.2.choose
   have uniform := second.2.2.2.2.choose_spec
-  refine ⟨θ,res.1,res.2.1,hN,hΨ,first.1,second.2.1,second.2.2.2.1,δ,uniform.1,?_⟩
+  refine ⟨θ,res.1,res.2.1,?_⟩
+  intro A' Ψ
+  refine ⟨hN,hΨ,first.1,second.2.1,second.2.2.2.1,δ,uniform.1,?_⟩
   intro b hb i a ha y
   dsimp only [y]
   rw [nativeOpenSlowPoint_on_core «D» T i a ha]
