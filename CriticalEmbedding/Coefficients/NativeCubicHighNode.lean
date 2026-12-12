@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeCubicFrameSlices
+import CriticalEmbedding.Coefficients.NativeSignedCubicGroups
+import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
 import CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes
 
 /-! # An original high node on the common signed frame
@@ -31,20 +33,26 @@ theorem originalMaterialPivot_nonzero (x : X) (hx : x≠0) :
     ∃ i : Fin (finrank ℝ X),(originalMaterialPivot i).read x≠0 := by
   by_contra! h
   apply hx
-  apply (Module.finBasis ℝ X).repr.injective
-  ext i
-  exact (h i).trans (by simp)
+  apply (Module.finBasis ℝ X).equivFun.injective
+  funext i
+  have zero : (Module.finBasis ℝ X).coord i x=0 := h i
+  simpa using zero
 
 variable (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 private local instance nodeFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 variable (C : W →ₗ[ℝ] E)
 
+private theorem scale_kernel_family {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
+    (A : X →ₗ[ℝ] X →ₗ[ℝ] Y) (x : X) (t : ℝ) (ht : t≠0) :
+    (A (t • x)).ker = (A x).ker := by
+  rw [map_smul]
+  ext y
+  change t • A x y = 0 ↔ A x y = 0
+  simp [ht]
+
 theorem original_right_at_scale (x : X) (t : ℝ) (ht : t≠0) :
     rightAt W C (t • x)=rightAt W C x := by
-  rw [←originalDirectionOperator_ker W C,←originalDirectionOperator_ker W C,map_smul]
-  ext y
-  change t • originalDirectionOperator W C x y=0 ↔ originalDirectionOperator W C x y=0
-  simp [ht]
+  exact scale_kernel_family (rightKernelFamily W C) x t ht
 
 def highRegisteredSchurFailure (P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (r : ℕ) : Set X :=
   {x | pivot.read x=1 ∧ r≤finrank ℝ (rightAt W C x) ∧ ¬Surjective (intrinsicTerminalSchur W P C x)}
@@ -92,11 +100,11 @@ theorem original_high_node_on_common_frame {n k t a : ℕ}
   let small (L : V₀ →L[ℝ] X) := ∀ i x,x∈L.range → x≠0 → x∉bad i
   have smallAE : ∀ᵐ θ : RealChartSpace (finrank ℝ (V₀ →L[ℝ] X)),small (linearFrameCoordinates V₀ X θ) :=
     ae_all_iff.mpr (fun i => ae_frame_avoids_high_images (bad i) (charts i) cost)
-  have nested := ae_nested_frame_restriction inc hf small smallAE
+  have nested := ae_nested_frame_restriction (X := X) (t := t) (k := k) inc hf small smallAE
   obtain ⟨«D»,dimD,signedD⟩ := exists_definite_testPlane_of_index Q sign definite
   have sameD : finrank ℝ «D»=finrank ℝ V := by simpa [V] using dimD
   obtain ⟨O,openO,nonempty,guard⟩ := exists_open_frames_from_definite_plane (Y := V) Q sign
-    ∅ isClosed_empty (fun _ _ _ h => h.elim) «D» sameD signedD (fun _ _ _ => notMem_empty _)
+    ∅ isClosed_empty (by simp) «D» sameD signedD (fun _ _ _ => notMem_empty _)
   let read := linearFrameCoordinates V X
   have pos := (openO.preimage read.continuous).measure_pos volume (nonempty.preimage read.surjective)
   obtain ⟨θ,inO,hT,hS⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae pos.ne'
@@ -119,7 +127,7 @@ theorem original_high_node_on_common_frame {n k t a : ℕ}
   have good : u∉bad j := hS j u us une
   have scaled : finrank ℝ (rightAt W C u)=finrank ℝ (rightAt W C (x:X)) :=
     congrArg (fun J : Submodule ℝ X => finrank ℝ J) (original_right_at_scale W C (x:X) _ (inv_ne_zero live))
-  have high : 96≤finrank ℝ (rightAt W C u) := scaled.symm ▸ rank
+  have high : 96≤finrank ℝ (rightAt W C u) := le_trans rank (le_of_eq scaled.symm)
   exact ⟨T,S,j,u,hT,hTinj,hTdim.trans (by simp [V]),sub,hs,us,hu,strict _ (sub us) une,high,
     Classical.byContradiction (fun h => good ⟨hu,high,h⟩)⟩
 
@@ -174,22 +182,27 @@ theorem original_signed_sheet_of_two_incidence_covers {n a : ℕ}
       (∀ y∈U,Injective (fderiv ℝ φ y)) → (∀ y∈U,φ y∈regularCubicDirections W C P (piv i) 96) →
       (∀ y∈U,φ y∈T.range) → ∃ (I : Type u) (_ : Countable I),Nonempty (IntrinsicCubicBadCharts W C β mask φ U I)
   have aeReady : ∀ᵐ θ : RealChartSpace (finrank ℝ ((Fin k → ℝ) →L[ℝ] X)),ready (linearFrameCoordinates (Fin k → ℝ) X θ) :=
-    ae_frame_slice_and_schur W C P (square.trans hn.symm) piv β mask (by dsimp [k,h]; omega) cubic
+    ae_frame_slice_and_schur (k := k) (h := h) (d := n-1-96*96) (r := 96)
+      W C P (square.trans hn.symm) piv β mask (by dsimp only [h,k]; omega) cubic
   obtain ⟨n96,room⟩ := signedHighNodeThreshold96_spec topology
   obtain ⟨T,S,j,u,both,_,dk,inD,_,us,normed,positive,rank,onP⟩ :=
-    original_high_node_on_common_frame W C hn dimW dimE hC n96 le_rfl room P τ sign definite high
-      (hn.symm ▸ cost) ready aeReady
+    original_high_node_on_common_frame (k := k) (t := pencilTestDim 96 n+1)
+      W C hn dimW dimE hC n96 le_rfl room P τ sign definite high
+      (le_trans cost (le_of_eq hn.symm)) ready aeReady
   have une : u≠0 := fun eq => by rw [eq,map_zero] at normed; exact zero_ne_one normed
   have full := both.1 u (inD us) une onP
   obtain ⟨Q,dim,an,projective,registered⟩ := original_plane_signed_projective_sheet W C (square.trans hn.symm)
     T.range P (piv j) u (inD us) normed τ sign positive rank rfl full onP univ isOpen_univ (mem_univ _)
-  have qd : Q.d=h := by dsimp only [h,k] at *; omega
+  have qd : Q.d=h := by
+    have dimPlane : Q.d+1+96*96=k := dim.trans dk
+    change Q.d=k-1-96*96
+    omega
   let good := regularCubicDirections W C P (piv j) 96∩(T.range:Set X)
-  have on (y) (hy : y∈Q.U) : Q.φ y∈good :=
+  have sheetMem (y) (hy : y∈Q.U) : Q.φ y∈good :=
     ⟨⟨(Q.onSheet y hy).2,Q.rightDimension y hy,registered y hy⟩,(Q.onSheet y hy).1.2⟩
-  obtain ⟨I,c,⟨A⟩⟩ := charts_at_sheet_dimension W C Q qd an good on β mask
-    (fun U φ openU analytic immersed on => both.2 j U φ openU analytic immersed
-      (fun y hy => (on y hy).1) (fun y hy => (on y hy).2))
+  obtain ⟨I,c,⟨A⟩⟩ := charts_at_sheet_dimension W C Q qd an good sheetMem β mask
+    (fun U φ openU analytic immersed localMem => both.2 j U φ openU analytic immersed
+      (fun y hy => (localMem y hy).1) (fun y hy => (localMem y hy).2))
   exact ⟨T.range,j,dk,Q,qd,an,projective,registered,I,c,⟨A⟩⟩
 
 /-- The two actual exceptional sets have distinct roles. Cubic failures
@@ -216,9 +229,10 @@ theorem original_groups_of_two_incidence_covers {n a : ℕ} (tail : 100000000000
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
   letI : Countable I := c
   obtain ⟨left,weak⟩ := signed_material_group_fees tail
-  let sheet := univ∩(«D»:Set X)∩{x | (originalMaterialPivot j).read x=1}
+  let sheet := univ∩(«D»:Set X)∩{x | (originalMaterialPivot (X := X) j).read x=1}
+  have stressDim : finrank ℝ W=2*finrank ℝ X-1 := by rw [hn]; exact dimW
   have step := signedGroupStep_outside_cubic_bad_charts W C hC τ sign sheet β mask 96 (97*n/100)
-    (n/(17*96)) (13603*(Nat.sqrt n+1)) Q A (hn.symm ▸ dimW) (square.trans hn.symm) symm
+    (n/(17*96)) (13603*(Nat.sqrt n+1)) Q A stressDim (square.trans hn.symm) symm
     (by decide) minrank double (by simpa only [qd,hn] using left) (by simpa only [qd] using weak)
   refine ⟨«D»,j,dk,Q,I,c,A,qd,?_⟩
   exact exists_independent_signed_groups W C hC τ sign (A.goodPart sheet) β mask 96 (n/(17*96)) step
