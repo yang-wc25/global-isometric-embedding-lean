@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePhysicalCubicCoordinates
-import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
+import CriticalEmbedding.Coefficients.NativePaidCubicMinors
 
 /-! Positive scalar phases for the position and angular derivative of the
 original material Fourier packet, with the marked tensor rows held fixed. -/
@@ -143,7 +143,8 @@ def physicalPairMap (w : Fin 2 → A) : (Fin 2 → ℝ) →ₗ[ℝ] A :=
 
 theorem physicalPairMap_single (w : Fin 2 → A) (i : Fin 2) :
     physicalPairMap w (Pi.single i 1) = w i := by
-  exact (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ w i
+  simpa only [physicalPairMap, Pi.basisFun_apply] using
+    (Pi.basisFun ℝ (Fin 2)).constr_basis ℝ w i
 
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
@@ -174,7 +175,7 @@ theorem positive_phase_of_tangent_readings (b : Basis I ℝ A)
   · simpa only [physicalPairMap_single] using hw
 
 end TangentCoordinates
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -184,7 +185,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -208,7 +209,7 @@ theorem MaterialKernelPatch.fixed_mark_physical_gaussians (hf : ∀ j,ContMDiff 
     let v := μ s.1
     let x := v.1.1
     let A := materialMarkColumn (f := f) ord radius B v
-    let F := fun p a => completePacketOperator names basis (Hold (x,a,(Kmark s).2.2)).toLinearMap
+    let F := fun p a => packetStratumRows names basis (Hold (x,a,(Kmark s).2.2)).toLinearMap
       (originalFourierResidual «D» raw z sf ds x (fun l => (A p l).toLinearMap) a)
     let Y := fun i k => P.heldTensor b s hs ((group i).leftVector k).val
     let ξ := fun i => P.cotangentReindex s hs (group i).u
@@ -238,5 +239,5 @@ theorem MaterialKernelPatch.fixed_mark_physical_gaussians (hf : ∀ j,ContMDiff 
     (physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code hf ord x (Kmark s).2.2
       (direction i ν c) v.2 (Y i a) (A p) names basis (e (i,σ)))
 
-end Patch
+end MaterialPatchProofs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
