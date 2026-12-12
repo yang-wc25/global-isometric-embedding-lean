@@ -1435,9 +1435,9 @@ theorem MaterialHaarRoom.common_signed (z : Model) (hz : z∈P.window)
   rw [P.common_vector haar compact z hz j,P.vector_eq z hz j]
   exact hj
 
+include haar compact in
 /-- Mass of the unnormalised product law used by the common material
 source and its compensating density on each sheet. -/
-include haar compact in
 theorem MaterialHaarRoom.product_masses :
     (compactMaterialHaar P.commonBody P.commonHaar).real univ =
       ∏j,(laws j).real (bodies j) ∧
@@ -1456,9 +1456,9 @@ theorem MaterialHaarRoom.product_masses :
     change ((materialOtherMass P.arity laws bodies j)⁻¹).toReal=_
     simp only [materialOtherMass,ENNReal.toReal_inv,ENNReal.toReal_prod,Measure.real,Finset.prod_inv_distrib]
 
+include haar compact in
 /-- Adding the independently sampled radial interval of mass one preserves the
 whole product mass and the compensating density of each original sheet. -/
-include haar compact in
 theorem MaterialHaarRoom.radial_product_masses
     {y':Model} {N':NormalMeanChart S h F e σ}
     (P':MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y')
@@ -7830,7 +7830,7 @@ open Endpoint GaussianPrimary CriticalEmbedding.Convergence MeasureTheory Metric
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Currying a derivative preserves the operator norm also when
+/- Currying a derivative preserves the operator norm also when
 higher derivatives are subsequently taken. -/
 
 
@@ -8561,7 +8561,7 @@ section SmoothWidthExchange
 
 open Endpoint GaussianPrimary CriticalEmbedding.Convergence MeasureTheory Metric
 
-/-- Spatial and width derivatives commute as complete multilinear maps on
+/- Spatial and width derivatives commute as complete multilinear maps on
 the actual smooth material extension. Directional words are interchanged
 using symmetry of the second derivative. -/
 
@@ -21751,7 +21751,7 @@ theorem ReachedGaussianPartition.charged_position_profile_price (order N : ℕ)
   intro y _
   exact smul_comm _ _ _
 
-/-- The two spatially located fields carry the same source, phase extension, width
+/- The two spatially located fields carry the same source, phase extension, width
 and original node. The cell mass and signed-density square roots stay outside the
 normalized profile. Shrinking the physical support by the partition keeps the
 entire smaller body in the original compact window. -/
@@ -24039,7 +24039,7 @@ theorem material_registered_pencil_transported
   ext i l
   exact DFunLike.congr_fun (material_mixed_covector_at_common_point obs own back ξ (β l)) (rows i)
 
-/-- Build the carrier on the full lattice ball using its selected real covectors.
+/- Build the carrier on the full lattice ball using its selected real covectors.
 The center logarithmic derivative agrees exactly with the nominal signed sum.
 The determinant is tested on the chosen physical row and its kernel basis. -/
 /-- The signed relation uses the original wavelength of every surviving
@@ -34622,12 +34622,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.registered_ordi
   exact (radialMomentSheet_event_price arity l (P.sheetLaw j) read projected B).trans
     (mul_le_mul_of_nonneg_left source ENNReal.toReal_nonneg)
 
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
+  CriticalEmbedding.Endpoint.PrimaryGaussianTransport in
 /-- The original Hermite multiplier and its two missing rows at one
 actual sampled direction. The occupation estimate includes both signs
 of the harmonic. The Cartesian two-row solution uses positive
 multiplicity and preserves its stated finite polynomial degree. -/
-open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
-  CriticalEmbedding.Endpoint.PrimaryGaussianTransport in
 theorem MaterialHaarRoom.pure_draw_transport
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)}
@@ -45471,7 +45471,7 @@ theorem OriginalFixedMomentSamplingAt.fixed_angular_spatial_installation
     fullOrder G upper lower stages column bill hist fees comparison velocity prices (numeric.2.2.2.1.trans (min_le_left _ _))
     (fun h hh bound x band=>(actual h hh (bound.trans (numeric.2.2.2.1.trans (min_le_right _ _))) x band).2) windows
 
-/-- The installed history with the augmented angular and radial source at every material point.
+/- The installed history with the augmented angular and radial source at every material point.
 For each prescribed degree, the positive strata and their velocity allowance precede the first
 amplitude. The density entry uses the actual radial Gaussian costs on both bands. -/
 /-- The receiver consumes the original determinant allowance at this stage. -/
