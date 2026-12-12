@@ -19,14 +19,14 @@ local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ K)
 local notation "enc" => cubicKernelCoordinatesEquiv (Module.Dual ℝ K)
 
 def signedLeftReading : (X →L[ℝ] Y) →ₗ[ℝ] K →ₗ[ℝ] Module.Dual ℝ X :=
-  { toFun := fun A => (enc.symm.toLinearMap.comp A.toLinearMap).flip
+  { toFun := fun A => ((enc).symm.toLinearMap.comp A.toLinearMap).flip
     map_add' := fun A B => by
       ext t v
-      change enc.symm (A v+B v) t=enc.symm (A v) t+enc.symm (B v) t
+      change (enc).symm (A v+B v) t=(enc).symm (A v) t+(enc).symm (B v) t
       rw [map_add] <;> rfl
     map_smul' := fun c A => by
       ext t v
-      change enc.symm (c • A v) t=c*enc.symm (A v) t
+      change (enc).symm (c • A v) t=c*(enc).symm (A v) t
       rw [map_smul] <;> rfl }
 
 /-- The original right and left nullities agree for every member of a
@@ -36,8 +36,8 @@ theorem signedLeftReading_nullity (square : finrank ℝ K=finrank ℝ X) (A : X 
   let L := signedLeftReading A
   have kerR : L.flip.ker=A.ker := by
     ext v
-    change enc.symm (A v)=0 ↔ A v=0
-    exact enc.symm.map_eq_zero_iff
+    change (enc).symm (A v)=0 ↔ A v=0
+    exact (enc).symm.map_eq_zero_iff
   have rank : finrank ℝ L.flip.range=finrank ℝ L.range := by
     change finrank ℝ (L.dualMap.comp (Module.evalEquiv ℝ X).toLinearMap).range=_
     rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _),LinearMap.finrank_range_dualMap_eq_finrank_range]
