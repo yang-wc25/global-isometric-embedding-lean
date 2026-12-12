@@ -144,9 +144,9 @@ private theorem ae_groups_of_plane_charts {n : ℕ} (tail : 1000000000000≤n)
       signedCubicGroups W C hC τ sign (G∩(A:Set X)∩{x | pivot.read x=1}) β mask n := by
   obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := dims
   filter_upwards [thin] with a charts
-  let A := translatedMaterialPlane pivot.read L a
   have dim := translatedMaterialPlane_finrank pivot.read L span a
-  refine ⟨by change finrank ℝ A+(n-n/9)=finrank ℝ X at dim; omega,?_⟩
+  refine ⟨Nat.add_right_cancel ((dim.trans dimX).trans
+    (Nat.add_sub_of_le (Nat.div_le_self n 9)).symm), ?_⟩
   intro τ sign G u openG base inside hu strict high onA onR
   exact elect_material_groups_on_plane W C tail hC P pivot β mask
     L span a charts dimX dimW square symm double minrank τ sign G openG u base inside hu strict high onA onR
