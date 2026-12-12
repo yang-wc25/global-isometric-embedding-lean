@@ -248,9 +248,9 @@ theorem original_projected_moving_schur_charts (U : Set Z) (openU : IsOpen U) (z
     rw [sameReading,hv]
     exact mem_iInter.mp (sub hz).2 i
   have l (i) : finrank ℝ (framedSchurForm W' T' (v i)).ker=finrank ℝ (Q i).ker :=
-    (left i).trans (by simpa using (Module.finrank_eq_card_basis (L i)).symm)
+    (left i).trans ((Module.finrank_eq_card_basis (L i)).trans (Fintype.card_fin r)).symm
   have t (i) : finrank ℝ (framedSchurForm W' T' (v i)).flip.ker=finrank ℝ (Q i).flip.ker :=
-    (right i).trans (by simpa using (Module.finrank_eq_card_basis (R i)).symm)
+    (right i).trans ((Module.finrank_eq_card_basis (R i)).trans (Fintype.card_fin r)).symm
   obtain ⟨Λ,valid,zero⟩ := original_moving_schur_witness W' P' T' v (axis (χ z).1) incl
     Q L R piv l t sy fail
   apply proj z hz
