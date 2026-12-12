@@ -435,7 +435,7 @@ def NativeMovingKernelAtlas (ord : lo≤hi) (radius : OldLine n → M×ℝ → �
     ∀ b : ↥atlas,∃ (L : Type) (_ : Countable L) (charts : L → Patch ord radius B (μ b)),
       (⋃ i,(charts i).source)=Metric.ball (0:Raw) a ×ˢ U b ∧ ∀ i,(charts i).support ⊆ U b
 
-set_option maxHeartbeats 720000 in
+set_option maxHeartbeats 2200000 in
 /-- Construct the finite atlas from the elected original field. This uses the
 physical mark theorem on the closed slab. Its countable charts retain the
 change of coordinates into the moving material held kernel. -/
@@ -492,7 +492,16 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     (fun i => sprayTwoReads_smooth z i 0) (fun i => sprayTwoReads_smooth z i 1) (sprayTwoReads_independent z)
     (fun _ _ => rfl) hRank (Held ord) Row hs hr (sprayHeld_surjective «D» raw z m ρ θ d ds ε δ C code ord hheld)
     (fun v => spray_held_kernel_detects «D» raw z m ρ sf θ d ds ε δ C code g ord hκ floor v) hC
-  obtain ⟨allNormal,_,_,_,a,ha,all,atlas,cover,covered,geom,_⟩ := result
+  -- Project only the radius, rank and chart assertions. In particular no
+  -- eliminator below needs a motive over the exceptional-set estimate.
+  refine result.elim (fun allNormal family => ?_)
+  refine family.2.2.2.elim (fun a ballData => ?_)
+  have ha := ballData.1
+  have all := ballData.2.1
+  refine ballData.2.2.elim (fun atlas atlasData => ?_)
+  have cover := atlasData.1
+  refine atlasData.2.elim (fun _ chartData => ?_)
+  have geom := chartData.1
   let μ := materialChartMark (n := n) (M := M)
   let O := materialChartDomain (n := n) (M := M)
   have μSm := materialChartControl (n := n) (M := M)
@@ -504,7 +513,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   refine ⟨a,ha,?_,atlas,fun b => O b.val,fun b => μ b.val,fun b => μSm b.val,coveredMark,?_,?_⟩
   · intro q hq k
     obtain ⟨v,rfl⟩ := sprayMark_onto (M := M) (n := n) ord k
-    obtain ⟨rankAt,onto,_,_⟩ := all q hq v
+    have rankAt := (all q hq v).1
+    have onto := (all q hq v).2.1
     constructor
     · intro i
       change 3≤Module.finrank ℝ ((Ωat B radius ord) q v.1 i).toLinearMap.range
@@ -515,7 +525,20 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   · exact coverAfterMap (sprayMark ord) (sprayMark_onto (M := M) (n := n) ord)
       (fun b : ↥atlas => O b.val) (fun b => μ b.val) coveredMark
   · intro b
-    obtain ⟨c,hc,patch,hu,U,hU,J,eW,eS,frames,hB₀,hDU,regular,hdim,_⟩ := geom b
+    refine (geom b).elim (fun c hcData => ?_)
+    have hc := hcData.1
+    refine hcData.2.elim (fun patch patchData => ?_)
+    have hu := patchData.1
+    refine patchData.2.elim (fun U supports => ?_)
+    refine supports.elim (fun hU inclusions => ?_)
+    refine inclusions.elim (fun J charts => ?_)
+    refine charts.elim (fun eW normalCharts => ?_)
+    refine normalCharts.elim (fun _ localData => ?_)
+    have frames := localData.1
+    refine localData.2.elim (fun hB₀ domains => ?_)
+    refine domains.elim (fun hDU chartFacts => ?_)
+    have regular := chartFacts.1
+    have hdim := chartFacts.2.1
     let foot (x : ChartSpace) := μ b.val x
     let anchorKernel (i : c) : Submodule ℝ StressModel := chartSourceSpace (J i)
     let op (i : c) : Raw × ChartSpace → anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
