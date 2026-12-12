@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGaugedSchurSource
 import CriticalEmbedding.Coefficients.NativeMarkedSchurGraphElection
+import CriticalEmbedding.Coefficients.NativeRegisteredSchurTuples
 
 /-! # Simultaneous high restricted-Schur directions on a material chart
 
@@ -10,12 +11,103 @@ dimension are both taken on the same real material table.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open NativeMarkedSchurElection
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+private theorem frameAtItsKernel {K V : Type*} [AddCommGroup K] [Module ℝ K]
+    [AddCommGroup V] [Module ℝ V] {S : Submodule ℝ V} (T : K →ₗ[ℝ] V) (e : K ≃ₗ[ℝ] S)
+    (read : ∀ x,T x=(e x : V)) : T.comp e.symm.toLinearMap=S.subtype := by
+  apply LinearMap.ext
+  intro y
+  exact (read (e.symm y)).trans (congrArg (fun z : S => (z : V)) (e.apply_symm_apply y))
+
+private theorem orderedFailureRanks {X K : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] {G r : ℕ}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
+    (T : K →ₗ[ℝ] W) (v : Fin G → X) (bad : orderedSchurFailureTuple W P r T v) :
+    (∀ i,finrank ℝ (framedSchurForm W T (v i)).ker=r) ∧
+    (∀ i,finrank ℝ (framedSchurForm W T (v i)).flip.ker=r) ∧
+    (∀ i,¬Surjective (framedSchurNormal W P T (v i))) := by
+  obtain ⟨_,L,R,_,_,_,fails⟩ := bad
+  refine ⟨fun i => ?_,fun i => ?_,fails⟩
+  · simpa using Module.finrank_eq_card_basis (L i)
+  · simpa using Module.finrank_eq_card_basis (R i)
+
+private theorem augmentedDimension {X K A : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    {n : ℕ} (k : ℕ) (ha : finrank ℝ A=n+1+n/20) (hx : finrank ℝ X=n) :
+    finrank ℝ (((Fin k → ℝ) × (K →L[ℝ] K)) × (A × (Fin 64 → X))) =
+      k+gaugeDim K+(n+1+n/20)+64*n := by
+  simp only [Module.finrank_prod,Module.finrank_pi_fintype,Module.finrank_self,
+    Module.finrank_fin_fun,Fintype.card_fin,ha,hx,gaugeDim] <;> omega
+
+private theorem registeredChartSize {n r k g m ell z : ℕ}
+    (cost : 64*n+(n+1+n/20)<64*originalHighDimension n+originalRestrictedFee n r)
+    (span : ell=n/20 ∨ ell=n/20-1) (dim : z=k+g+(n+1+n/20)+64*n)
+    (bill : m+64*(ell-(originalSchurJ n+64*r+1))≤z) :
+    m<joinedDim k g+64*originalHighDimension n := by
+  rw [joinedDim_eq]
+  rw [dim] at bill
+  exact original_registered_chart_dimension (raw := k) (gauge := g) (ell := ell)
+    (marks := n+1+n/20) cost (le_refl _) (by omega) bill
+
+private theorem failureAtActualMark {Z : Type*} (eligible source : Z → Prop)
+    (fails : ∀ z,source z → Prop) {z z' : Z} (h : source z) (h' : source z')
+    (eq : z'=z) (ok : eligible z) (bad : fails z h) : eligible z' ∧ fails z' h' := by
+  subst z'
+  exact ⟨ok,bad⟩
+
+private theorem escapeOfLocalSchurCharts {X K Z A : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    {k d r : ℕ} (W : Z → Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Z → Submodule ℝ X)
+    (eligible : RealChartSpace k → Z → Prop)
+    (T : (q : RealChartSpace k) → (z : Z) → eligible q z → K →ₗ[ℝ] W z)
+    (S : Set A) (par : A → JoinedRaw k (gaugeDim K)) (dir : A → Fin 64 → X)
+    (pSmooth : ContDiff ℝ ∞ par) (dSmooth : ContDiff ℝ ∞ dir)
+    (charts : ∀ x₀∈S,∃ (N : Set A) (I : Type) (_ : Countable I) (m : I → ℕ)
+      (V : ∀ i,Set (RealChartSpace (m i))) (γ : ∀ i,RealChartSpace (m i) → A),
+      IsOpen N ∧ x₀∈N ∧ (∀ i,ContDiffOn ℝ ∞ (γ i) (V i) ∧ m i<joinedDim k (gaugeDim K)+64*d) ∧
+      ∀ x∈N,x∈S → x∈⋃ i,γ i '' V i)
+    (realize : ∀ q a,a∈invertibleGauges K → ∀ (s : Z) (hs : eligible q s) (u : Fin 64 → X),
+      orderedSchurFailureTuple (W s) (P s) r ((T q s hs).comp (gaugeReadout K a).toLinearMap) u →
+      ∃ x∈S,par x=joinRaw k (gaugeDim K) (q,a) ∧ dir x=u) :
+    ∀ᵐ q : RealChartSpace k,∀ (V : Set (Fin 64 → RealChartSpace d))
+      (F : (Fin 64 → RealChartSpace d) → Fin 64 → X) (z : Fin 64 → RealChartSpace d),
+      IsOpen V → z∈V → ContDiffAt ℝ ∞ F z → Injective (fderiv ℝ F z) →
+        ∃ y∈V,∀ (s : Z) (hs : eligible q s),¬orderedSchurFailureTuple (W s) (P s) r (T q s hs) (F y) := by
+  choose N J c m O γ openN live rows hit using fun x : S => charts x.val x.property
+  obtain ⟨I,count,cover⟩ := TopologicalSpace.isOpen_iUnion_countable N openN
+  letI : Countable I := count.to_subtype
+  letI (i : I) : Countable (J i.val) := c i.val
+  let Index := (i : I) × J i.val
+  let dim := fun j : Index => m j.1.val j.2
+  let region := fun j : Index => O j.1.val j.2
+  let maps := fun j : Index => γ j.1.val j.2
+  refine ae_original_ordered_schur_of_charts (r := r) (d := d) W P eligible T dim region
+    (fun j => par ∘ maps j) (fun j => dir ∘ maps j)
+    (fun j => (rows j.1.val j.2).2)
+    (fun j => (pSmooth.comp_contDiffOn (rows j.1.val j.2).1).differentiableOn (by simp))
+    (fun j => (dSmooth.comp_contDiffOn (rows j.1.val j.2).1).differentiableOn (by simp)) ?_
+  intro q a gauged s hs u fail
+  obtain ⟨x,bad,first,second⟩ := realize q a gauged s hs u fail
+  have atUnion : x∈⋃ y : S,N y := mem_iUnion.mpr ⟨⟨x,bad⟩,live ⟨x,bad⟩⟩
+  rw [←cover] at atUnion
+  obtain ⟨i,hi⟩ := mem_iUnion.mp atUnion
+  obtain ⟨ii,hiN⟩ := mem_iUnion.mp hi
+  obtain ⟨j,t,ht,eq⟩ := mem_iUnion.mp (hit i x hiN bad)
+  exact ⟨⟨⟨i,ii⟩,j⟩,t,ht,(congrArg par eq).trans first,(congrArg dir eq).trans second⟩
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -30,6 +122,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -128,7 +222,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -140,12 +234,8 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
-
-private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-
-
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
@@ -160,7 +250,7 @@ local notation "Gdim" => gaugeDim Ker₀
 
 def MaterialKernelPatch.schurEligible (q : Parameter) (s : Point P) : Prop :=
   (q,s.1)∈P.rawSource ∧ s.2=(P.rawRead (q,s.1)).2 ∧
-    Surjective (MC radius B (materialRawDecode q) (Kmark s)) ∧ P.registerData b s
+    Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)) ∧ P.registerData b s
 
 private def MaterialKernelPatch.actualGaugedSchurSet (r : ℕ) : Set Src :=
   {x | ∃ hx : x∈P.augmentedDomain 64, P.schurEligible b x.1.1 (P.augmentedMark x) ∧
@@ -176,9 +266,11 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
       (V : ∀ i,Set (RealChartSpace (d i))) (γ : ∀ i,RealChartSpace (d i) → Src),
       IsOpen N ∧ x₀∈N ∧ (∀ i,ContDiffOn ℝ ∞ (γ i) (V i) ∧ d i<joinedDim Kdim Gdim+64*originalHighDimension n) ∧
       ∀ x∈N,x∈P.actualGaugedSchurSet b r → x∈⋃ i,γ i '' V i := by
-  obtain ⟨h₀,ok,bad₀⟩ := bad
+  refine Exists.elim bad ?_
+  intro h₀ cert
+  have ok := cert.1
   let s₀ := P.augmentedMark x₀
-  let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+  let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
   let W := Forms b P s₀
   let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let T := P.augmentedGaugeFrame b x₀ h₀
@@ -186,64 +278,53 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
   let χ := P.augmentedSchurReadout b x₀ h₀ imm
   let β := materialSchurAxes P.cubicBeta s₀
   let embed := P.movingSchurEmbedding b s₀ hs
-  have same : T.comp e.symm.toLinearMap=C₀.ker.subtype := by
-    ext1 y
-    obtain ⟨a,rfl⟩ := e.surjective y
-    change T (e.symm (e a))=(e a : W)
-    rw [e.symm_apply_apply]
-    rfl
-  have initial := orderedSchurFailureTuple_reindex W (Reg s₀) T x₀.2.2 e bad₀
+  have same : T.comp e.symm.toLinearMap=C₀.ker.subtype :=
+    frameAtItsKernel (S := C₀.ker) T e (fun _ => rfl)
+  have initial := orderedSchurFailureTuple_reindex W (Reg s₀) T x₀.2.2 e cert.2
   rw [same] at initial
   obtain ⟨_,L,R,hL,hR,radial,_⟩ := initial
-  obtain ⟨dx,dW,_,sym,_,two,_⟩ := P.original_direction_geometry b g hn imm geom x₀.1.1 s₀ h₀.1 ok.2.2.1
-  obtain ⟨regular,onto⟩ := P.augmentedSchurReadout_regular b x₀ h₀ imm
-  obtain ⟨axes,inside,axesSm⟩ := P.registered_schur_axes b s₀ hf hflag hsite
+  have geo := P.original_direction_geometry b g hn imm geom x₀.1.1 s₀ h₀.1 ok.2.2.1
+  have regular := P.augmentedSchurReadout_regular b x₀ h₀ imm
+  have axes := P.registered_schur_axes b s₀ hf hflag hsite
   have step (x : Src) (hx : x∈P.augmentedDomain 64) : (P.augmentedMark x).1∈P.support :=
-    P.within_support (materialRawDecode x.1.1,x.2.1) hx.1
-  have on (x : Src) (hx : x∈P.augmentedDomain 64) (h) :
+    P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) hx.1
+  have «on» (x : Src) (hx : x∈P.augmentedDomain 64) (h) :
       ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (β s h)) (P.augmentedMark x) := by
-    have sm := (axesSm h).contDiffAt ((P.open_support.prod isOpen_univ).mem_nhds
+    have sm := (axes.2.2 h).contDiffAt ((P.open_support.prod isOpen_univ).mem_nhds
       (show P.augmentedMark x∈P.support ×ˢ (univ : Set (Velocities P)) from ⟨step x hx,mem_univ _⟩))
     exact (cubicKernelCoordinatesEquiv Cov).toContinuousLinearEquiv.contDiff.contDiffAt.comp _ sm
   obtain ⟨N,I,c,d,V,γ,openN,live,sub,rows,hit⟩ := original_projected_moving_schur_charts
     W C₀ (Reg s₀) x₀.2.2 L R embed β χ (P.augmentedDomain 64) (P.augmentedDomain_open 64) x₀ h₀ s₀
-    (P.augmentedSchurReadout_center b x₀ h₀ imm) (onto x₀ h₀) regular
-    (P.movingSchurEmbedding_center b s₀ hs) axes
-    (fun x hx => P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite _ (step x hx)) on sym hL hR
-    (by rwa [dx]) (by omega) radial (originalSchurJ n) two
-  have span := P.schurRegister_dimension b s₀ ok.2.2.2 (by omega)
-  have dim : finrank ℝ Src=Kdim+Gdim+(n+1+n/20)+64*n := by
-    change finrank ℝ ((Parameter × (Ker₀ →L[ℝ] Ker₀)) × (ChartSpace × (Fin 64 → Cov)))=_
-    simp only [Module.finrank_prod,Module.finrank_pi_fintype,Module.finrank_self,
-      Module.finrank_fin_fun,Fintype.card_fin,materialChartSpace_finrank,dx,gaugeDim]
-    omega
+    (P.augmentedSchurReadout_center b x₀ h₀ imm) (regular.2 x₀ h₀) regular.1
+    (P.movingSchurEmbedding_center b s₀ hs) axes.1
+    (fun x hx => P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite (P.augmentedMark x) (step x hx)) «on» geo.2.2.2.1 hL hR
+    (geo.2.1.trans (congrArg (fun k => 2*k-1) geo.1.symm)) ((show 1≤n from pos).trans geo.1.ge)
+    radial (originalSchurJ n) geo.2.2.2.2.2.1
+  have span := P.schurRegister_dimension b s₀ ok.2.2.2 pos
+  have dim : finrank ℝ Src=Kdim+Gdim+(n+1+n/20)+64*n :=
+    augmentedDimension (K := Ker₀) Kdim (materialChartSpace_finrank (n := n)) geo.1
   refine ⟨N,I,c,d,V,γ,openN,live,?_,?_⟩
-  · intro i
-    obtain ⟨_,sm,bill⟩ := rows i
-    rw [dim] at bill
-    refine ⟨sm,?_⟩
-    rw [joinedDim_eq]
-    exact original_registered_chart_dimension cost (le_refl _) (by omega) bill
-  · rintro x hx ⟨h,_,fails⟩
+  · exact fun i => ⟨(rows i).2.1,registeredChartSize cost span dim (rows i).2.2⟩
+  · intro x hx bad'
+    refine Exists.elim bad' ?_
+    intro h row
     let m := P.augmentedMark x
     let W' := Forms b P m
     let shape := P.augmentedGaugeFrame b x h
     let F := shape.comp e.symm.toLinearMap
-    obtain ⟨_,L',R',_,_,_,allBad⟩ :=
-      orderedSchurFailureTuple_reindex W' (Reg m) shape x.2.2 e fails
+    have ranks := orderedFailureRanks W' (Reg m) F x.2.2
+      (orderedSchurFailureTuple_reindex W' (Reg m) shape x.2.2 e row.2)
     apply hit x hx W' (Reg m) F x.2.2
     · intro i
       change x.2.2 i=(cubicKernelCoordinatesEquiv Cov).symm (cubicKernelCoordinatesEquiv Cov (x.2.2 i))
       exact ((cubicKernelCoordinatesEquiv Cov).symm_apply_apply _).symm
     · exact P.augmentedSchurReadout_column b x₀ h₀ imm x h
-    · exact inside m
+    · exact axes.2.1 m
     · rintro ⟨_,a,rfl⟩ i j
       exact P.materialForm_symmetric b m a i j
-    · intro i
-      simpa using Module.finrank_eq_card_basis (L' i)
-    · intro i
-      simpa using Module.finrank_eq_card_basis (R' i)
-    · exact allBad
+    · exact ranks.1
+    · exact ranks.2.1
+    · exact ranks.2.2
 
 /-- Almost every raw rotation escapes all eligible material marks in
 one point of any later nominated immersed direction-tuple family. -/
@@ -258,51 +339,26 @@ theorem MaterialKernelPatch.ae_actual_ordered_schur_escape {r : ℕ} (hn : 2≤n
         ∃ y∈V,∀ (s : Point P) (h : P.schurEligible b q s),¬orderedSchurFailureTuple
           (Forms b P s) (Reg s) r (P.registeredOrderedFrame b q s h.1) (F y) := by
   let S := P.actualGaugedSchurSet b r
-  choose N A c d O γ openN live rows hit using fun x : S => P.local_schur_failure_charts b g hn cost
-    imm geom hf hflag hsite x.val x.property
-  obtain ⟨I,count,cover⟩ := TopologicalSpace.isOpen_iUnion_countable N openN
-  letI : Countable I := count.to_subtype
-  letI (i : I) : Countable (A i.val) := c i.val
-  let List := (i : I) × A i.val
-  let dim := fun j : List => d j.1.val j.2
-  let region := fun j : List => O j.1.val j.2
-  let maps := fun j : List => γ j.1.val j.2
   let par : Src → JoinedRaw Kdim Gdim := fun x => joinRaw Kdim Gdim (x.1.1,(gaugeReadout Ker₀).symm x.1.2)
   let dir : Src → Fin 64 → Cov := fun x => x.2.2
   have pSmooth : ContDiff ℝ ∞ par := (joinRaw Kdim Gdim).contDiff.comp
     (contDiff_fst.fst.prodMk ((gaugeReadout Ker₀).symm.contDiff.comp contDiff_fst.snd))
   have dSmooth : ContDiff ℝ ∞ dir := contDiff_snd.comp contDiff_snd
-  apply ae_original_ordered_schur_of_charts (fun s : Point P => Forms b P s) (fun s : Point P => Reg s)
-    (P.schurEligible b) (fun q s h => P.registeredOrderedFrame b q s h.1) dim region
-    (fun j => par ∘ maps j) (fun j => dir ∘ maps j)
-    (fun j => (rows j.1.val j.2).2)
-    (fun j => (pSmooth.comp_contDiffOn (rows j.1.val j.2).1).differentiableOn (by simp))
-    (fun j => (dSmooth.comp_contDiffOn (rows j.1.val j.2).1).differentiableOn (by simp))
+  refine escapeOfLocalSchurCharts (k := Kdim) (K := Ker₀) (d := Dim) (r := r)
+    (fun s : Point P => Forms b P s) (fun s : Point P => Reg s)
+    (P.schurEligible b) (fun q s h => P.registeredOrderedFrame b q s h.1) S par dir pSmooth dSmooth
+    (P.local_schur_failure_charts b g hn cost imm geom hf hflag hsite) ?_
   intro q a gauged s hs u fail
   let x : Src := ((q,gaugeReadout Ker₀ a),(s.1,u))
   have actual : P.augmentedMark x=s := Prod.ext rfl hs.2.1.symm
   have hdom : x∈P.augmentedDomain 64 := ⟨hs.1,gauged⟩
-  have bad : x∈S := by
-    refine ⟨hdom,actual.symm ▸ hs,?_⟩
-    change orderedSchurFailureTuple (Forms b P (P.augmentedMark x)) (Reg (P.augmentedMark x)) r
-      ((P.registeredOrderedFrame b x.1.1 (P.augmentedMark x) hdom.1).comp x.1.2.toLinearMap) x.2.2
-    cases s with
-    | mk mark velocity =>
-      dsimp only at actual
-      have eq : (P.rawRead (q,mark)).2=velocity := congrArg Prod.snd actual
-      subst velocity
-      exact fail
-  have atUnion : x∈⋃ y : S,N y := mem_iUnion.mpr ⟨⟨x,bad⟩,live ⟨x,bad⟩⟩
-  rw [←cover] at atUnion
-  obtain ⟨i,hi⟩ := mem_iUnion.mp atUnion
-  obtain ⟨ii,hiN⟩ := mem_iUnion.mp hi
-  obtain ⟨j,t,ht,eq⟩ := mem_iUnion.mp (hit i x hiN bad)
-  refine ⟨⟨⟨i,ii⟩,j⟩,t,ht,?_,?_⟩
-  · change par (γ i j t)=joinRaw Kdim Gdim (q,a)
-    rw [eq]
-    change joinRaw Kdim Gdim (q,(gaugeReadout Ker₀).symm (gaugeReadout Ker₀ a))=_
+  refine ⟨x,⟨hdom,?_⟩,?_,rfl⟩
+  · exact failureAtActualMark (P.schurEligible b q) (fun t : Point P => (q,t.1)∈P.rawSource)
+      (fun t ht => orderedSchurFailureTuple (Forms b P t) (Reg t) r
+        ((P.registeredOrderedFrame b q t ht).comp (gaugeReadout Ker₀ a).toLinearMap) u)
+      hs.1 hdom.1 actual hs fail
+  · change joinRaw Kdim Gdim (q,(gaugeReadout Ker₀).symm (gaugeReadout Ker₀ a))=_
     rw [ContinuousLinearEquiv.symm_apply_apply]
-  · exact congrArg dir eq
 
 /-- All finite coranks are elected on the same raw fiber. The absolute
 threshold is taken before the manifold, metric and native spray. -/
@@ -315,20 +371,19 @@ theorem MaterialKernelPatch.ae_actual_high_schur_cover
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     ∀ᵐ q : Parameter,∀ (s : Point P) (h : P.schurEligible b q s),
       let W := Forms b P s
-      let hs := P.within_support (materialRawDecode q,s.1) h.1
+      let hs := P.within_support (materialRawDecode (n := n) q,s.1) h.1
       let C₀ := P.cubicCompression b q s hs imm
       ∀ j : Fin (finrank ℝ Cov),differentiableImageCover
         (highRegisteredSchurFailure W C₀ (Reg s) (originalMaterialPivot j) 96) Dim := by
   let R := {r : ℕ // r<2*(Nat.sqrt n+1)}
-  have all := ae_all_iff.mpr (fun r : R => P.ae_actual_ordered_schur_escape b g (by omega)
+  have all := ae_all_iff.mpr (fun r : R => P.ae_actual_ordered_schur_escape b g ((by decide : 2≤1000000000000).trans tail)
     (cost r.val r.property) imm geom hf hflag hsite)
   filter_upwards [P.ae_registered_high_cover_of_ordered_escape b g tail topology imm geom hf hflag hsite,all]
     with q build avoid
   intro s hs W cover C₀ j
-  apply build s hs.1 hs.2.2.1 _ j
+  refine build s hs.1 hs.2.2.1 ?_ j
   intro r _ cap V F z openV hz sm mono
-  obtain ⟨y,hy,miss⟩ := avoid ⟨r,cap⟩ V F z openV hz sm mono
-  exact ⟨y,hy,miss s hs⟩
+  exact Exists.elim (avoid ⟨r,cap⟩ V F z openV hz sm mono) fun y hy => ⟨y,hy.1,hy.2 s hs⟩
 
 /-- A single absolute dimension bound, including the signed test plane
 and the projected moving-register price. -/
@@ -348,15 +403,17 @@ theorem MaterialKernelPatch.ae_physical_high_schur_cover (large : physicalSchurT
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     ∀ᵐ q : Parameter,∀ (s : Point P) (h : P.schurEligible b q s),
-      let hs := P.within_support (materialRawDecode q,s.1) h.1
+      let hs := P.within_support (materialRawDecode (n := n) q,s.1) h.1
       let C₀ := P.cubicCompression b q s hs imm
       ∀ j : Fin (finrank ℝ Cov),differentiableImageCover
         (highRegisteredSchurFailure (Forms b P s) C₀ (Reg s) (originalMaterialPivot j) 96) Dim :=
   let paid := physicalSchurThreshold_spec large
   P.ae_actual_high_schur_cover b g paid.1 paid.2.1 paid.2.2 imm geom hf hflag hsite
 
-end Patch
+end MaterialPatchProofs
 
+#print axioms MaterialKernelPatch.schurEligible
+#print axioms physicalSchurThreshold
 #print axioms physicalSchurThreshold_spec
 #print axioms MaterialKernelPatch.ae_physical_high_schur_cover
 
