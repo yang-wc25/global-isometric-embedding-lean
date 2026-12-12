@@ -319,7 +319,7 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_contract_of_read
   have lifted : (⟨val.2,P.gaussianSpeedPacket_normal b p A T η⟩ : Nrm v.1.1)=∑ j,coeff j • speed j := by
     apply Subtype.ext
     change (∑ j,coeff j • (speed j).val)=(∑ j,coeff j • speed j).val
-    exact ((Nrm v.1.1).subtypeL.map_sum (fun j => coeff j • speed j) Finset.univ).symm
+    exact (map_sum (Nrm v.1.1).subtypeL (fun j : Label => coeff j • speed j) Finset.univ).symm
   have cov (j : Label) : (β j).comp frame.toContinuousLinearMap=terminalCovector «D» raw z v.1.1 (ℓ j) :=
     materialCovectorInChart_pullback «D» raw z P.anchor v.1.1 (P.material_source p.2 hx) hf j
   have square (j : Label) : materialPencilRead b T (β j) (β j)=
