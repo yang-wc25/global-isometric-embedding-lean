@@ -252,11 +252,14 @@ theorem physicalQuarticPacketSolve_of_two_widths [T2Space M]
     (B.block r) (B.block (r+1)).grade (Real.sqrt site.amplitude) site.σ site.amplitude w
     16 16 (by norm_num) budget.1 budget.2 ?_⟩
   intro i
+  suffices h : Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights W).forcing site.demand i)
+      (W i) site.reference (site.chart a) z (B.block (r+1)).grade
+      (Real.sqrt site.amplitude) site.σ site.amplitude w 16 16) from h.some
   fin_cases i
-  · exact (read first fit (by norm_num)).some
-  · exact (read second fit (by norm_num)).some
-  · exact (read third fit (by norm_num)).some
-  · exact (read fourth le_rfl (by norm_num)).some
+  · exact read first fit (by norm_num)
+  · exact read second fit (by norm_num)
+  · exact read third fit (by norm_num)
+  · exact read fourth le_rfl (by norm_num)
 
 #print axioms physicalQuarticPacketSolve_of_two_widths
 
