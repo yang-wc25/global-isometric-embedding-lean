@@ -1,6 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeGaussianSpeedPacket
-import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
-import CriticalEmbedding.Coefficients.NativePhysicalCubicCoordinates
 
 /-! Contract the actual angular variation with the unique complete-packet polar coefficient. -/
 
@@ -33,19 +31,6 @@ set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
-/-- The stratum computation and the complete frame have the same three kinds of rows. -/
-private theorem speedPacketRows {h m r : ℕ} {V W : Type*} [AddCommGroup V] [Module ℝ V]
-    [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
-    (Γ : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) :
-    completePacketOperator names basis Γ R = packetStratumRows names basis Γ R := by
-  apply LinearMap.ext
-  intro v
-  funext j
-  obtain ⟨a,rfl⟩ := names.symm.surjective j
-  rcases a with i | (u | i) <;> simp [completePacketOperator, packetStratumRows]
-
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -109,6 +94,26 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+/- The following are the projected Fourier column and the tangent given by
+   the double dual. Neither one requires a choice of a signed group. -/
+private abbrev speedColumn (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (v : (M × Icc (0:ℝ) 1) × Torus (n/20)) (q : Parameter) (l : OldLine n) :
+    FourEnergy →L[ℝ] Nrm v.1.1 :=
+  (Nrm v.1.1).orthogonalProjectionOnto.comp
+    (materialSpray (f := f) radius B (materialRawDecode (n := n) q) (spraySlow ord v.1) ((ℓ).symm l))
+
+private abbrev speedTangent (x : M) (Q : Old x) (η : TangentSpace IM x →L[ℝ] ℝ) : TangentSpace IM x :=
+  let read := ((HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x) Q).flip η).comp
+    (LinearMap.toContinuousLinearMap : Module.Dual ℝ (TangentSpace IM x) ≃ₗ[ℝ] (TangentSpace IM x →L[ℝ] ℝ)).toLinearMap
+  (Module.evalEquiv ℝ (TangentSpace IM x)).symm read
+
+private theorem speedTangent_read (x : M) (Q : Old x) (η ξ : TangentSpace IM x →L[ℝ] ℝ) :
+    ξ (speedTangent x Q η) = packetPolarRow x ξ η Q := by
+  let A := (LinearMap.toContinuousLinearMap : Module.Dual ℝ (TangentSpace IM x) ≃ₗ[ℝ] (TangentSpace IM x →L[ℝ] ℝ))
+  let L := ((HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x) Q).flip η).comp A.toLinearMap
+  exact DFunLike.congr_fun ((Module.evalEquiv ℝ (TangentSpace IM x)).apply_symm_apply L) ξ.toLinearMap
+
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -121,22 +126,20 @@ local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 
-local notation:max "Slow" r:arg => (fun x => dotProduct (fun j => ((r j : ℤ) : ℝ)) (masterSlowMap axis raw x))
-
 theorem MaterialKernelPatch.gaussianModeSpeed_spec
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (x : ChartSpace) (hx : x∈P.support)
     (A T : Primitives) (η : Cov) (r : Fin (n/20) → ℤ) :
     let y := (μ x).1.1
     let co := originalStressCoordinates b (P.material_source x hx)
     let e := (chart_tangent_equiv (P.material_source x hx)).choose
-    let tangent := originalStressTangent y (co.symm A) (η.comp e.toContinuousLinearMap)
+    let tangent := speedTangent y (co.symm A) (η.comp e.toContinuousLinearMap)
     P.gaussianModeSpeed b x A T η r=
       physicalModeCovector «D» raw y (co.symm T) (μ x).2 r tangent := by
   intro y co e tangent
   refine P.gaussianModeSpeed_of_read b hf x hx A T η tangent ?_ r
   intro ξ
   rw [P.gaussianPrimitivePolar b x hx A]
-  exact (originalStressTangent_read y (co.symm A)
+  exact (speedTangent_read y (co.symm A)
     (η.comp e.toContinuousLinearMap) (ξ.comp e.toContinuousLinearMap)).symm
 
 theorem MaterialKernelPatch.gaussianSpeedPacket_contract
@@ -147,19 +150,21 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_contract
     let v := μ p.2
     let co := originalStressCoordinates b (P.material_source p.2 hx)
     let frame := (chart_tangent_equiv (P.material_source p.2 hx)).choose
-    let tangent := originalStressTangent v.1.1 (co.symm A) (η.comp frame.toContinuousLinearMap)
+    let tangent := speedTangent v.1.1 (co.symm A) (η.comp frame.toContinuousLinearMap)
     let val := P.gaussianSpeedPacket b p A T η
     physicalFastCovector «D» raw z sf d ds δ C code v.1.1 (co.symm T) v.2
-      (materialMarkColumn (f := f) ord radius B v p.1) names basis e tangent =
+      (speedColumn (f := f) ord radius B v p.1) names basis e tangent =
       paidNormalCovector names e val.1 +
         weakNormalCovector names basis e ⟨val.2,P.gaussianSpeedPacket_normal b p A T η⟩ := by
   intro v co frame tangent val
   refine P.gaussianSpeedPacket_contract_of_read b hf p hx A T η tangent ?_ names basis e
   intro ξ
   rw [P.gaussianPrimitivePolar b p.2 hx A]
-  exact (originalStressTangent_read v.1.1 (co.symm A)
+  exact (speedTangent_read v.1.1 (co.symm A)
     (η.comp frame.toContinuousLinearMap) (ξ.comp frame.toContinuousLinearMap)).symm
 
+set_option maxHeartbeats 1800000 in
+set_option synthInstance.maxHeartbeats 80000 in
 /-- The signed right direction solves the full polar equation.  Hence
 any input with the indicated physical angular output gives the same
 scalar Gaussian entry. -/
@@ -176,37 +181,76 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_lift_reads
     let v := μ p.2
     let hs := P.within_support (materialRawDecode (n := n) p.1,p.2) hp
     let co := originalStressCoordinates b (P.material_source p.2 hs)
-    let cot := P.cotangentReindex (MarkAt p.1 p.2) hs
-    let tangent := originalStressTangent v.1.1 (co.symm A) (cot η)
-    let e := P.gaussianNormalRead p.1 p.2 hp names basis u w
+    let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source p.2 hs)).choose.toContinuousLinearMap
+    let tangent := speedTangent v.1.1 (co.symm A) (cot η)
+    let e := NativeNormalCoefficients.coefficients
+      (packetStratumRows names basis (Hold (sprayMark ord v)).toLinearMap
+        (originalFourierResidual «D» raw z sf ds v.1.1
+          (fun l => (speedColumn (f := f) ord radius B v p.1 l).toLinearMap) v.2)).toContinuousLinearMap
+      (packetPolarRow v.1.1 (cot u) (cot w)).toContinuousLinearMap
     physicalFastCovector «D» raw z sf d ds δ C code v.1.1 (co.symm T) v.2
-      (materialMarkColumn (f := f) ord radius B v p.1) names basis e tangent =
+      (speedColumn (f := f) ord radius B v p.1) names basis e tangent =
       materialPencilRead b Q u w := by
   intro v hs co cot tangent e
   let s := MarkAt p.1 p.2
   let k := sprayMark ord v
   let val := P.gaussianSpeedPacket b p A T η
-  let col := materialMarkColumn (f := f) ord radius B v p.1
+  let col := speedColumn (f := f) ord radius B v p.1
   let R := originalFourierResidual «D» raw z sf ds v.1.1 (fun j => (col j).toLinearMap) v.2
-  obtain ⟨e',⟨rep,_⟩,_⟩ := P.signed_weak_vector b width p.1 s hs imm onto gonto spray names basis u ⟨w,right⟩
-  have exact' (S : Old v.1.1) : ∑ i,e' i*packetStratumRows names basis (Hold k).toLinearMap R S i=
-      originalPolarRow v.1.1 (cot u) (cot w) S := by
-    simpa only [R,col,speedPacketRows,materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep S
-  have eEq : e=e' := P.gaussianNormalRead_unique b width spray p.1 p.2 hp imm onto gonto names basis u w e' exact'
-  have pay : Hold k (co.symm Q)=val.1 := by
+  let G := (Hold k).toLinearMap
+  let mc := materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
+    (materialRawDecode (n := n) p.1) k
+  have restrict : R.domRestrict G.ker = mc.toLinearMap := by
+    apply LinearMap.ext
+    intro y
+    simp only [mc,materialCompression,SmallEndpoint.weak,SmallEndpoint.operator_coordinates] <;> rfl
+  have hit : Surjective (R.domRestrict G.ker) := by
+    intro y
+    obtain ⟨z',hz'⟩ := onto (P.normalCoord s imm y)
+    refine ⟨P.heldCoord p.2 hs ((P.formEquiv b s hs).symm z'),?_⟩
+    rw [restrict]
+    exact (P.normalCoord s imm).injective hz'
+  let F := packetStratumRows names basis G R
+  have ontoF : Surjective F := packetStratumRows_onto names basis G R gonto hit
+  let pol := packetPolarRow v.1.1 (cot u) (cot w)
+  have kill (t : F.ker) : pol t.val = 0 := by
+    have both : t.val ∈ G.ker ⊓ R.ker :=
+      (packetStratumRows_ker names basis G R).le t.property
+    let T₀ : G.ker := ⟨t.val,both.1⟩
+    obtain ⟨d₀,hd⟩ := (P.heldCoord p.2 hs).surjective T₀
+    have mz : mc T₀ = 0 :=
+      (DFunLike.congr_fun restrict T₀).symm.trans (show R t.val = 0 from both.2)
+    let E' := P.formEquiv b s hs
+    let C₁ := AtCompression p.1 p.2 hp imm
+    let W := materialCubicHeld (P.cubicOperator b s)
+    have hk : E' d₀ ∈ C₁.ker := by
+      change P.normalCoord s imm (mc (P.heldCoord p.2 hs (E'.symm (E' d₀)))) = 0
+      rw [E'.symm_apply_apply,hd,mz,map_zero]
+    have van : P.materialForm b s d₀ u w = 0 :=
+      DFunLike.congr_fun (show pencilAt W C₁ u w = 0 from right) (⟨E' d₀,hk⟩ : C₁.ker)
+    have ident : P.materialForm b s d₀ u w = pol (P.heldCoord p.2 hs d₀).val :=
+      P.materialForm_original b s hs d₀ u w
+    rw [hd] at ident
+    exact ident.symm.trans van
+  obtain ⟨e',exact',_⟩ := (packetNormalCoefficient_iff F ontoF pol).mpr kill
+  have eEq : e=e' :=
+    NativeNormalCoefficients.coefficients_unique F.toContinuousLinearMap ontoF pol.toContinuousLinearMap e' exact'
+  have out : (Hold k (co.symm Q), (R (co.symm Q)).val) = val := by
     unfold MaterialKernelPatch.gaussianJointPacket at eq
     rw [dif_pos hs] at eq
-    have proj := congrArg Prod.fst eq
-    exact proj
-  have normal : R (co.symm Q)=⟨val.2,P.gaussianSpeedPacket_normal b p A T η⟩ := by
+    exact eq
+  have pay : Hold k (co.symm Q) = val.1 := congrArg Prod.fst out
+  have normal : R (co.symm Q) =
+      (⟨val.2, P.gaussianSpeedPacket_normal b p A T η⟩ : Nrm v.1.1) := by
     apply Subtype.ext
-    unfold MaterialKernelPatch.gaussianJointPacket at eq
-    rw [dif_pos hs] at eq
-    have proj := congrArg Prod.snd eq
-    exact proj
-  rw [P.gaussianSpeedPacket_contract b hf p hs A T η names basis e,←pay,←normal,
-    ←completeNormalCoefficient_split names basis (Hold k).toLinearMap R e (co.symm Q),eEq,exact']
-  exact (P.gaussianPrimitivePolar b p.2 hs Q u w).symm
+    exact congrArg Prod.snd out
+  have decomp := completeNormalCoefficient_split names basis G R e' (co.symm Q)
+  have polar := decomp.symm.trans (exact' (co.symm Q))
+  change paidNormalCovector names e' (Hold k (co.symm Q)) +
+      weakNormalCovector names basis e' (R (co.symm Q)) = pol (co.symm Q) at polar
+  rw [← eEq, pay, normal] at polar
+  exact (P.gaussianSpeedPacket_contract b hf p hs A T η names basis e).trans
+    (polar.trans (P.gaussianPrimitivePolar b p.2 hs Q u w).symm)
 
 end MaterialPatchProofs
 
