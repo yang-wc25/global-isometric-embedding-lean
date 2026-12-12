@@ -1,6 +1,5 @@
-import CriticalEmbedding.Coefficients.OriginalPacketRankStrata
 import CriticalEmbedding.Coefficients.NativeFullShapePencilReadings
-import CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients
+import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
 
 /-! The elected original Gaussian compression and the full terminal P04
 pencil use the same mixed tensor on its whole stress kernel. Terminal
@@ -92,7 +91,6 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
@@ -154,7 +152,7 @@ local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 
 
-open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+open SignedPencils.P04
 
 open Endpoint
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -167,10 +165,10 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 
 local notation "Paid" => Fin («D».beforePulse+1) → ℝ
 local notation "Obs" => (Paid × Amb)
-local notation "MarkAt" p:arg x:arg => (x,Prod.snd (P.rawRead (p,x)))
-local notation "AtCompression" p:arg x:arg hx:arg imm:arg =>
+local notation:max "MarkAt" p:arg x:arg => (x,Prod.snd (P.rawRead (p,x)))
+local notation:max "AtCompression" p:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b p (MarkAt p x) (P.within_support (materialRawDecode (n := n) p,x) hx) imm
-local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation:max "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -191,6 +189,20 @@ theorem original_polar_ext (j : S ≃ₗ[ℝ] SymmetricSquare Model) {c x : M}
   exact (HeldPencil.bilinear_diagonal σ Q u).symm.trans
     ((same u).trans (HeldPencil.bilinear_diagonal σ R u))
 
+private theorem pencil_restricted_kernel {X U W : Type*} [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup W] [Module ℝ W]
+    (G : X →ₗ[ℝ] U) (R : X →ₗ[ℝ] W) (H : G.ker →ₗ[ℝ] W)
+    (h : R.domRestrict G.ker = H) : G.ker ⊓ R.ker = H.ker.map G.ker.subtype := by
+  subst H
+  ext t
+  constructor
+  · intro ht
+    exact ⟨⟨t,ht.1⟩,ht.2,rfl⟩
+  · rintro ⟨u,hu,rfl⟩
+    exact ⟨u.property,hu⟩
+
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 1400000 in
 /-- Cross-chart comparison for the very same elected full operator.
 The stress equivalence sends the actual Schur left vectors to the
 registered original material tensors, including their normalization. -/
@@ -209,40 +221,49 @@ theorem MaterialKernelPatch.gaussian_full_shape_pencil
     let W := Forms s
     let V := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B mark names basis p
     let shape := chartNamedShape j hx V.toLinearMap
-    let L := (P.cotangentReindex s hs).trans (originalChartCotangentEquiv hx)
+    let cot := (originalChartCotangentEquiv (P.material_source a hs)).symm
+    let L := cot.trans (originalChartCotangentEquiv hx)
+    let held := fun T : W => (P.heldCoord a hs ((P.formEquiv b s hs).symm T)).val
     Surjective shape ∧ ∃ e : C₀.ker ≃ₗ[ℝ] shape.ker,
-      (∀ Q : C₀.ker,(e Q).val=pencilChartEquiv j hx (P.heldTensor b s hs Q.val)) ∧
+      (∀ Q : C₀.ker,(e Q).val=pencilChartEquiv j hx (held Q.val)) ∧
       ∀ (Q : C₀.ker) (u v : Cov),pencilAt W C₀ u v Q=mixedStressCovector j (L u) (L v) (e Q).val := by
-  intro mark s hs C₀ W V shape L
+  intro mark s hs C₀ W V shape cot L held
   let k := sprayMark ord mark
-  let heldMap := (Hold k).toLinearMap
-  let col := materialMarkColumn (f := f) ord radius B mark p
-  let R := originalFourierResidual «D» raw z sf ds k.1 (fun i => (col i).toLinearMap) mark.2
-  let K := materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B (materialRawDecode (n := n) p) k
-  have exactKer : V.ker=K := by
-    change (NativeStress.packetStratumRows names basis heldMap R).ker=K
-    rw [NativeStress.packetStratumRows_ker]
-    simpa only [R,col,materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using
-      (electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code radius B width spray
-        (materialRawDecode (n := n) p) (fun _ => k.2.2) k.1 k.2.1)
-  obtain ⟨e,reads,_,_⟩ := P.compression_pencil_reads b p s hp imm
+  let G₀ := (Hold k).toLinearMap
+  let col := gaussianValueColumn (f := f) ord radius B mark p
+  let R := originalFourierResidual «D» raw z sf ds mark.1.1 (fun i => (col i).toLinearMap) mark.2
+  let mc := materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    radius B (materialRawDecode (n := n) p) k
+  have restrict : R.domRestrict G₀.ker = mc.toLinearMap := by
+    apply LinearMap.ext
+    intro y
+    simp only [mc,materialCompression,SmallEndpoint.weak,SmallEndpoint.operator_coordinates] <;> rfl
+  let K := mc.toLinearMap.ker.map G₀.ker.subtype
+  have exactKer : V.toLinearMap.ker = K :=
+    (NativeStress.packetStratumRows_ker names basis G₀ R).trans
+      (pencil_restricted_kernel G₀ R mc.toLinearMap restrict)
+  let e := P.intrinsicStressAtMark b p a hp imm
   let lift : C₀.ker ≃ₗ[ℝ] shape.ker :=
-    (e.trans (LinearEquiv.ofEq K V.ker exactKer.symm)).trans
+    (e.trans (LinearEquiv.ofEq K V.toLinearMap.ker exactKer.symm)).trans
       (chartNamedKernelEquiv j hx V.toLinearMap)
-  have lifted (Q : C₀.ker) : (lift Q).val=pencilChartEquiv j hx (e Q).val := rfl
-  have equal (Q : C₀.ker) : (e Q).val=P.heldTensor b s hs Q.val := by
-    apply original_polar_ext j hx
-    intro u
-    obtain ⟨v,rfl⟩ := (P.cotangentReindex s hs).surjective u
-    exact (reads Q v v).symm.trans (P.heldTensor_read b s hs Q.val v v)
+  have lifted (Q : C₀.ker) :
+      (lift Q).val = pencilChartEquiv j hx (held Q.val) :=
+    congrArg (pencilChartEquiv j hx) (P.nativeStressAtMark_eq_tensor b p a hp imm Q)
   refine ⟨chartNamedShape_onto j hx V.toLinearMap
     (P.gaussianValuePacket_onto b width spray p a hp imm onto gonto names basis),
-    lift,fun Q => (lifted Q).trans (congrArg (pencilChartEquiv j hx) (equal Q)),?_⟩
+    lift,lifted,?_⟩
   intro Q u v
-  rw [lifted]
-  exact (reads Q u v).trans
-    (originalChartTensorEquiv_covectors j hx (e Q).val (P.cotangentReindex s hs u) (P.cotangentReindex s hs v)).symm
+  let F := P.formEquiv b s hs
+  have read : pencilAt W C₀ u v Q =
+      pencilPolarRow mark.1.1 (cot u) (cot v) (held Q.val) :=
+    (congrArg (fun T : W => T.val u v) (F.apply_symm_apply Q.val).symm).trans
+      (P.materialForm_original b s hs (F.symm Q.val) u v)
+  exact read.trans
+    ((originalChartTensorEquiv_covectors j hx (held Q.val) (cot u) (cot v)).symm.trans
+      (congrArg (mixedStressCovector j (L u) (L v)) (lifted Q).symm))
 
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 1400000 in
 /-- The canonical Gaussian reader is exactly P04's positive metric
 row on the complete terminal output. Its value and position use the
 same right covector and the nominated original left stresses. -/
@@ -263,7 +284,7 @@ theorem MaterialKernelPatch.gaussian_full_shape_tables
     let hs := P.within_support (materialRawDecode (n := n) p,a) hp
     let V := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B mark names basis p
     let shape := chartNamedShape j hx V.toLinearMap
-    let cot := P.cotangentReindex s hs
+    let cot := (originalChartCotangentEquiv (P.material_source a hs)).symm
     let L := cot.trans (originalChartCotangentEquiv hx)
     let coeff := P.gaussianNormalRead p a hp names basis u v
     let T := pencilChartEquiv j hx
@@ -271,31 +292,35 @@ theorem MaterialKernelPatch.gaussian_full_shape_tables
     L v∈(mixedStressPencil j shape (L u)).ker ∧
       metricRowCoefficient metric shape (mixedStressCovector j (L u) (L v))=chartOutputCovector coeff ∧
       (∀ i k,table.1 i k=coords.coord i ((chart_tangent_equiv hx).choose
-        (originalStressTangent mark.1.1 (left k) (cot v)))) ∧
+        (pencilStressTangent mark.1.1 (left k) (cot v)))) ∧
       ∀ i k,table.2 i k=∑ l,coeff l*(jet (coords i) (T (left k))) l := by
   intro mark s hs V shape cot L coeff T table
-  let k := sprayMark ord mark
-  obtain ⟨e',⟨rep,_⟩,_⟩ := P.signed_weak_vector b width p s hs imm onto gonto spray names basis u ⟨v,right⟩
-  have exactRow (t : Old mark.1.1) :
-      ∑ i,e' i*V t i=pencilPolarRow mark.1.1 (cot u) (cot v) t := by
-    have hcol : gaussianValueColumn (f := f) ord radius B mark p =
-        materialMarkColumn (f := f) ord radius B mark p := rfl
-    simpa only [V,gaussianValuePacket,hcol,
-      materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep t
+  have full := P.gaussianValuePacket_onto b width spray p a hp imm onto gonto names basis
+  obtain ⟨_,e,_,pair⟩ :=
+    P.gaussian_full_shape_pencil b width spray p a hp imm onto gonto names basis j hx
+  let polar := pencilPolarRow mark.1.1 (cot u) (cot v)
+  have kill (Q : V.toLinearMap.ker) : polar Q.val = 0 := by
+    obtain ⟨R,hr⟩ := e.surjective (chartNamedKernelEquiv j hx V.toLinearMap Q)
+    have hz := (pair R u v).symm.trans
+      (DFunLike.congr_fun
+        (show pencilAt (Forms s) (AtCompression p a hp imm) u v = 0 from right) R)
+    exact (originalChartTensorEquiv_covectors j hx Q.val (cot u) (cot v)).symm.trans
+      ((congrArg (fun y : shape.ker => mixedStressCovector j (L u) (L v) y.val) hr.symm).trans hz)
+  obtain ⟨e',exactRow,_⟩ := (packetNormalCoefficient_iff V.toLinearMap full polar).mpr kill
   have name : coeff=e' := P.gaussianNormalRead_unique b width spray p a hp imm onto gonto names basis u v e' exactRow
   let E := (chart_tangent_equiv hx).choose
   have pull (w : Cov) : (L w).comp E.toContinuousLinearMap=cot w :=
     pencilDualPush_pull E (cot w)
   have eq (t : Old mark.1.1) : ∑ i,coeff i*V t i=
       pencilPolarRow mark.1.1 ((L u).comp E.toContinuousLinearMap) ((L v).comp E.toContinuousLinearMap) t := by
-    rw [name,pull,pull]
+    rw [name,pull u,pull v]
     exact exactRow t
-  have full := P.gaussianValuePacket_onto b width spray p a hp imm onto gonto names basis
   obtain ⟨right',row⟩ := chartNamedShape_coefficient j hx V.toLinearMap full metric hm (L u) (L v) coeff eq
   obtain ⟨position,covector⟩ := chartShape_full_table j hx V.toLinearMap full metric hm coords (L u) (L v) coeff eq jet left
   refine ⟨right',row,?_,covector⟩
   intro i k
-  simpa only [pull] using position i k
+  exact (position i k).trans (congrArg
+    (fun ξ => coords.coord i (E (pencilStressTangent mark.1.1 (left k) ξ))) (pull v))
 
 end FullPencilChart
 #print axioms pencilDualPush

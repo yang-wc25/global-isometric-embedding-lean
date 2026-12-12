@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeGaussianFullPencil
+import CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients
 import CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer
 import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
 import CriticalEmbedding.Coefficients.NativeGaussianBufferedRooms
