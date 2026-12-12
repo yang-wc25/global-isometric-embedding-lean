@@ -12,6 +12,7 @@ sheet over that vertex throughout the rectangle. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxHeartbeats 260000
+set_option maxErrors 4
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 48000
 set_option backward.isDefEq.respectTransparency false
@@ -209,17 +210,18 @@ private theorem normalNearFromIndex
 
 private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k : ℕ)
     (ν : (x : X) → costalk U (p x) k) {I : Type} (box : I → Set P)
-    (nearby : ∀ i (w : p ⁻¹' box i),box i∈𝓝 (p w.val))
-    (signs : ∀ i,C(p ⁻¹' box i,Sheet)) (number : ∀ i,localGroup U (box i) k ≃+ ℤ)
-    (reads : ∀ i (w : p ⁻¹' box i),number i ((ν w.val).val ⟨box i,nearby i w⟩)=(signs i w).val)
+    (sheet : I → Set X) (covers : ∀ i, p ⁻¹' box i ⊆ sheet i)
+    (nearby : ∀ i (w : sheet i),box i∈𝓝 (p w.val))
+    (signs : ∀ i,C(sheet i,Sheet)) (number : ∀ i,localGroup U (box i) k ≃+ ℤ)
+    (reads : ∀ i (w : sheet i),number i ((ν w.val).val ⟨box i,nearby i w⟩)=(signs i w).val)
     (basis : ∀ x W,W∈𝓝 (p x) → ∃ i,p x∈interior (box i) ∧ box i⊆W) :
     CostalkFlagProducts.StableRead U p k ν := by
-  refine CostalkFlagProducts.stable_from_boxes U p k ν box (fun i => p ⁻¹' box i) nearby ?_ ?_
+  refine CostalkFlagProducts.stable_from_boxes U p k ν box sheet nearby ?_ ?_
   · intro x W hW
     obtain ⟨i,hi,small⟩ := basis x W hW
     have h : p ⁻¹' box i ∈ 𝓝 x :=
       p.hom.continuous.continuousAt.preimage_mem_nhds (mem_interior_iff_mem_nhds.mp hi)
-    exact ⟨i,mem_interior_iff_mem_nhds.mpr h,small⟩
+    exact ⟨i,mem_interior_iff_mem_nhds.mpr (mem_of_superset h (covers i)),small⟩
   · intro i w
     have single : ({signs i w} : Set Sheet)∈𝓝 (signs i w) := (isOpen_discrete _).mem_nhds rfl
     filter_upwards [(signs i).continuous.continuousAt.preimage_mem_nhds single] with y hy
@@ -455,12 +457,20 @@ local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
 local notation "μ" => normalRoomFullMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric η frames canonical
-local notation "Lift" => Atlas.PullbackTotal full μ
+private abbrev normalRoomLift := Atlas.PullbackTotal full μ
+local notation "Lift" => normalRoomLift (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
 local notation "roomPrimitive" => normalPullbackPrimitive
   (B := ↥(Disc)) (X := Mk) (I := Mk)
   (L := fun m₀ : Mk => ↥(Orientation m₀))
   (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀)) full μ
-local notation "deckFull" => fullFlip full μ
+private abbrev normalRoomDeck : TopCat.of Lift ⟶ TopCat.of Lift := fullFlip full μ
+local notation "deckFull" => normalRoomDeck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
 private abbrev normalRoomFoot : TopCat.of Lift ⟶ TopCat.of remaining :=
   fullEnergyCarrierFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
@@ -470,18 +480,11 @@ local notation "foot" => normalRoomFoot (n := n) (M := M) (pos := pos) (Nmin := 
 
 private theorem normalRoomFoot_deck (w : Lift) : foot (deckFull w) = foot w := rfl
 
-variable (H : (t : (
-    let fiberSpace := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x
-    let rowSpace := J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] fiberSpace
-    let sphereSpace := EnergySphereProduct (V := EnergyColumnSpace fiberSpace) R
-    let excluded := exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) (P := rowSpace) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ rowSpace)
-    let visible := ({w : sphereSpace × rowSpace | (Subtype.val (Prod.fst w),Prod.snd w)∉excluded} : Set (sphereSpace × rowSpace))
-    let ambientSet := normalRoomAmbientGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-    ((normalRoomRestriction (X := sphereSpace × rowSpace) visible ambientSet)ᶜ : Set visible))) → EnergyOrientationPatch (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R (Prod.fst (Subtype.val (Subtype.val t)))
-    (Prod.snd (Subtype.val (Subtype.val t))))
+private abbrev normalRoomPatches := (t : Disc) → Patch (At t) (PolAt t)
+
+variable (H : normalRoomPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 
 private abbrev normalRoomGuard (t : Disc) : Set (ModelAt t) :=
   fullEnergyRoomGuard (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
@@ -693,6 +696,14 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
     keptOpen cDim (hg.choose_spec.2 cDim) num₀ v).trans
     (S.read j₀ t ht (i.guard_inside hp).1 bad v).symm
 
+private theorem normalRoomSheetNumber (w : X₀ i) :
+    roomNum ((prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩) = ((χ i) w).val :=
+  (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
+    (π₀ i w) w.property (prim w.val)).trans
+    (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
+
 def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) :=
   normalBaseOn (X := TopCat.of Lift) (B := Sphere × Pol) (P := ModelAt j₀)
     (Y := ↥((H j₀).germ.read.toLinearMap.ker)) H₀' i.radii E₀' remaining foot
@@ -735,9 +746,8 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     (OriginalNormalProductComparison.move_vertex (actualIso).hom A σ) ?_ ?_
   · exact RealizedRoomReadings.fullIso_of_read H₀' U₀ (H j₀).good i.radii cDim
       (classOf _ cDim (atVertex A σ)) readA
-  · exact (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).trans
-      (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
-        (π₀ i w) w.property (prim w.val)).symm
+  · exact (normalRoomSheetNumber (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
 
 theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
     IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
@@ -774,18 +784,15 @@ of the chosen residual charts. -/
 theorem fullEnergyPrimitive_stable :
     CostalkFlagProducts.StableRead trueGood foot cDim prim := by
   refine normalStability (X := TopCat.of Lift) (P := TopCat.of remaining) (I := Idx)
-    trueGood foot cDim prim (fun i : Idx => inside i) nr χ
+    trueGood foot cDim prim normalRooms (fun j : Idx => (carrier j).val.1)
+    (fun _ => Subset.rfl) nr χ
     (fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H) ?_ ?_
-  · intro i w
-    exact (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
-      (π₀ i w) w.property (prim w.val)).trans
-      (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
-  · intro w V hV
-    exact normalRoomBasis (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H w.val.1 V hV
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
+    (normalRoomSheetNumber (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S) ?_
+  intro w V hV
+  exact normalRoomBasis (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H w.val.1 V hV
 
 #print axioms normalRoomRestriction
 #print axioms normalResidualNonzero
@@ -797,8 +804,12 @@ theorem fullEnergyPrimitive_stable :
 #print axioms normalSheetOn
 #print axioms normalBaseOn
 #print axioms normalStability
+#print axioms normalRoomSheetNumber
 #print axioms normalRoomAmbientGood
 #print axioms normalRoomFullMark
+#print axioms normalRoomLift
+#print axioms normalRoomDeck
+#print axioms normalRoomPatches
 #print axioms normalRoomFoot
 #print axioms normalRoomFoot_deck
 #print axioms normalRoomGuard
