@@ -49,6 +49,10 @@ private theorem measuredPairDistance {X Y : Type*}
   change max (_root_.dist v.1 w.1) (_root_.dist v.2 w.2) ≤ r ↔ _
   rw [max_le_iff, dist_eq_norm v.1 w.1, dist_eq_norm v.2 w.2]
 
+private theorem measuredOperatorBall {X : Type*} [NormedAddCommGroup X]
+    {x y : X} {r : ℝ} : x ∈ Metric.ball y r ↔ ‖x-y‖ < r := by
+  rw [Metric.mem_ball, dist_eq_norm x y]
+
 private theorem measuredOperatorDistance {X : Type*} [NormedAddCommGroup X]
     {x y : X} {r : ℝ} : _root_.dist x y ≤ r ↔ ‖x-y‖ ≤ r := by
   rw [dist_eq_norm x y]
@@ -3455,9 +3459,9 @@ section MeasuredNormalMean
 
 open CriticalEmbedding.Endpoint
 
+open scoped ComplexOrder MatrixOrder in
 /-- The second physical phase matrix contains only first shape derivatives.
 Its Hermitian Gram excludes a zero derivative at an actual sampled node. -/
-open scoped ComplexOrder MatrixOrder in
 theorem OriginalMeasuredSignedNode.differentiableAt
     (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
     (field : Model→Fibre→L[ℝ] ObsOut) (y : Model) (v : Fibre) (sg r : ℝ)
@@ -19288,7 +19292,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains
     (small:∀ z∈B,∀ j,‖P.vector z j-P.vector y j‖<γ) : B⊆W.domain :=
   fun z hz=>W.accept z (inside hz) («near» z hz) (frame z hz) (raw z hz) (small z hz)
 
-/-- Pay motion of each true column on a closed observation ball using
+/- Pay motion of each true column on a closed observation ball using
 its first spatial derivative at the purchased width. -/
 /-- Compare the actual fixed Haar columns and their kernel coordinates at two points of the first room. -/
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
@@ -19349,11 +19353,10 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
     exact (value i true live stem stemClose (N.row y) (fderiv ℝ N.row y) centerNear (N.frame y) fy).1
   have moveCol:‖col z-col y‖≤price*η:=by rw [identify z hz mz,identify y P.atCenter my];exact diff
   let O:=Metric.ball nominal.1 δread
-  have valid (C:Vg→L[ℝ]ObsOut) (hC:C∈O) := read C (by simpa only [Metric.mem_ball,dist_eq_norm] using hC)
+  have valid (C:Vg→L[ℝ]ObsOut) (hC:C∈O) := read C (measuredOperatorBall.mp hC)
   exact normalizedMeanGraphColumn_oscillation N y z P.graph P.coordinates menu.center_projection
     menu.coordinates_norm met pos my mz O Metric.isOpen_ball (convex_ball _ _) (fun C hC=>(valid C hC).1)
-    (by simpa only [Metric.mem_ball,dist_eq_norm] using readY)
-    (by simpa only [Metric.mem_ball,dist_eq_norm] using readZ) hK hη hp hM
+    (measuredOperatorBall.mpr readY) (measuredOperatorBall.mpr readZ) hK hη hp hM
     (fun C hC=>(valid C hC).2) drow col basePrice moveCol
 
 /-- The original coordinate margin persists on any specified subset of the first room
@@ -20462,7 +20465,7 @@ theorem OriginalTerminalTemplates.original_anchored_prices_before_scale (book:Or
       rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass strength₁ framePrice hs
   exact ⟨δ₁,hδ,hr₁,A,physical,hp,γ,hγ,margin,K,hK,reader,M₀,hM,bounds,jets⟩
 
-/-- Fix one family of anchors, one radius, and the complete row and Gaussian
+/- Fix one family of anchors, one radius, and the complete row and Gaussian
 bounds before the reached state. Every later finite derivative order is
 priced on that same closed neighborhood, including each smaller tolerance. -/
 /-- Full reader and Gaussian bounds on one early tube. The two signed lower
