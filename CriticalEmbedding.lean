@@ -25010,6 +25010,122 @@ theorem MaterialHaarRoom.registered_remainder_moving_tests
   exact ⟨pos,nn,fun v ↦ ForcingJet.congr op sub (kernel v)
     (fun y hy ↦ (equal y hy (back (proj y v))).symm),drifting⟩
 
+/-- Solve the next kernel equation on a general Schwartz source, with
+the sampled sheet, frequency and center fixed. The input already carries
+the sign of the previous error and receives no additional factor. -/
+theorem exists_priced_registered_feedback_profiles
+    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+    ∀ {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {ε : ℝ} (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap),
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let physical := field.angular.physical addr (field.inside c hc t)
+    let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr)
+    let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+    let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * ε)
+    Module.finrank ℝ sym.ker = 2 →
+    ∀ F : SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ),
+    let input := fun i => SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) F
+    let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+    let r := SchwartzMap.postcompCLM re F
+    let s := SchwartzMap.postcompCLM im F
+    let T := mixedStressRangeSection N₁.stress (N₁.row c) ξ
+    ∃ (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)),
+      (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+        fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
+          ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ Model ℂ)) (input i)) ∧
+      (∀ y q, P.ordinaryKernelAction j c t 2 A B y q +
+        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = F y q) ∧
+      let H := P.ordinaryKernelAction j c t 2 A B
+      let er := r-SchwartzMap.postcompCLM re H
+      let ei := s-SchwartzMap.postcompCLM im H
+      let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+        (F := StrongDual ℝ Model) (σ₁₂ := RingHom.id ℝ) T
+      a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+      b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
+      (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+      ∀ k l : ℕ,
+        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er := by
+  classical
+  obtain ⟨ids,fee,nonneg,buy⟩ := exists_physical_double_rows_rectangle
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
+  refine ⟨ids,fee,nonneg,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P j c hc t ε pos sel paid field addr ξ β sym
+    physical tests pair W gap rank F input re im r s T
+  obtain ⟨A,B,left,prices⟩ := buy P j c hc t pos sel paid input
+  let H := P.ordinaryKernelAction j c t 2 A B
+  let er := r-SchwartzMap.postcompCLM re H
+  let ei := s-SchwartzMap.postcompCLM im H
+  have readings (i : Fin 2) (y : Model) : H y (tests i) = F y (tests i) := by
+    have col := registeredProfileColumns_read N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr) (fun k ↦ (physical.2.1 k).1)
+    change P.registeredProfileAction j c t 2 A B y (tests i) = _
+    simp only [MaterialHaarRoom.registeredProfileAction, SchwartzMap.add_apply, ContinuousLinearMap.add_apply,
+      registeredProfileRow_read, ContinuousLinearMap.comp_apply, (show ∀ v : ℂ, Complex.conjCLE v = conj v from fun _ ↦ rfl),
+      fun k ↦ (col k i).1, fun k ↦ (col k i).2]
+    exact left i y
+  obtain ⟨T₀,hit,_⟩ := P.pure_draw_complementary_section j c hc t rank
+  have compatible (f : StrongDual ℝ (N₁.row c).ker) (h : ∀ i, f (tests i) = 0) :
+      f ∈ sym.range := ⟨T₀ f,(hit f).mp h⟩
+  have eR (y : Model) (i : Fin 2) : er y (tests i) = 0 := by
+    change (F y (tests i)).re - (H y (tests i)).re = 0
+    rw [readings, sub_self]
+  have eI (y : Model) (i : Fin 2) : ei y (tests i) = 0 := by
+    change (F y (tests i)).im - (H y (tests i)).im = 0
+    rw [readings, sub_self]
+  let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei
+  let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
+  let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+    (F := StrongDual ℝ Model) (σ₁₂ := RingHom.id ℝ) T
+  have estimates := mixedStressPencil_schwartz_section_estimates N₁.stress (N₁.row c) ξ T
+    (apply_mixedStressRangeSection N₁.stress (N₁.row c) ξ) (price := price) le_rfl
+    (m := 2) (by norm_num) er ei (fun y ↦ compatible (er y) (eR y)) (fun y ↦ compatible (ei y) (eI y))
+  have back (y : Model) : (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y :=
+    estimates.1 y
+  refine ⟨A,B,a,b,prices,?_,?_⟩
+  · intro y q
+    have br := DFunLike.congr_fun (back y).1 q
+    have bi := DFunLike.congr_fun (back y).2 q
+    change (-2:ℝ)*(sym (b y) q) = (F y q).re - (H y q).re at br
+    change (2:ℝ)*(sym (a y) q) = (F y q).im - (H y q).im at bi
+    change H y q + Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = F y q
+    apply Complex.ext <;> simp <;> linarith only [br,bi]
+  · exact ⟨rfl,rfl,back,estimates.2⟩
+
+#print axioms exists_priced_registered_feedback_profiles
+
+/-- Both the scalar cutoff and its differential vanish outside the
+same closed support. This applies to the complementary columns as well. -/
+theorem MaterialHaarRoom.registered_remainder_off
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c y : Model) (t : body (P.sheet j) (P.arity j))
+    (q : (N₁.row c).ker) (d : ℝ) (A B : SchwartzMap Model ℂ)
+    (a b : SchwartzMap Model (StrongDual ℝ Model)) (χ : Model → ℝ)
+    (off : c+d • y ∉ tsupport χ) :
+    P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ = 0 := by
+  simp only [MaterialHaarRoom.ordinaryDoubleKernelRemainder,
+    image_eq_zero_of_notMem_tsupport off, fderiv_of_notMem_tsupport ℝ off,
+    mixedStressCovector_apply, ContinuousLinearMap.zero_apply, Complex.ofReal_zero,
+    zero_mul,mul_zero,add_zero]
+
+#print axioms MaterialHaarRoom.registered_remainder_off
+
 #print axioms MaterialHaarRoom.registered_remainder_linear
 #print axioms MaterialHaarRoom.registered_remainder_moving_tests
 
@@ -26744,5 +26860,238 @@ theorem ForcingJet.registered_harmonic_residual [FiniteDimensional ℝ K]
     (fun i ↦ hom i y) (fun i ↦ rem i y) (first y hy) (nextStep y hy) v j
 
 #print axioms ForcingJet.registered_harmonic_residual
+
+theorem registered_harmonic_support_compact (c : X) {d : ℝ} (hd : 0 < d)
+    (χ : X → ℝ) (compact : HasCompactSupport χ) :
+    IsCompact {y : X | c+d • y ∈ tsupport χ} := by
+  have eq : {y : X | c+d • y ∈ tsupport χ} = (fun x : X => d⁻¹ • (x-c)) '' tsupport χ := by
+    ext y
+    constructor
+    · intro h
+      exact ⟨c+d • y,h,by rw [add_comm c,add_sub_cancel,smul_smul,inv_mul_cancel₀ hd.ne',one_smul]⟩
+    · rintro ⟨x,hx,rfl⟩
+      change c+d • (d⁻¹ • (x-c)) ∈ tsupport χ
+      rwa [smul_smul,mul_inv_cancel₀ hd.ne',one_smul,add_comm c,sub_add_cancel]
+  rw [eq]
+  exact (show IsCompact (tsupport χ) from compact).image
+    (continuous_const.smul (continuous_id.sub continuous_const))
+
+#print axioms registered_harmonic_support_compact
+
+open scoped ContDiff
+
+-- Work in the offset variable. No dilation factor is included in these
+-- estimates, since the next physical row solver uses Schwartz seminorms.
+private theorem registered_weighted_extension {U Z : Set X}
+    (op : IsOpen U) (compact : IsCompact Z) (sub : Z ⊆ U)
+    (u : X → ℂ) (smooth : ContDiffOn ℝ ∞ u U) (zero : ∀ y ∈ U, y ∉ Z → u y = 0) :
+    ∃ f : SchwartzMap X ℂ, EqOn (f : X → ℂ) u U ∧ tsupport (f : X → ℂ) ⊆ Z ∧
+      ∀ (k l : ℕ) {C : ℝ}, 0 ≤ C →
+        (∀ y ∈ Z, ‖y‖^k * ‖iteratedFDeriv ℝ l u y‖ ≤ C) →
+        SchwartzMap.seminorm ℝ k l f ≤ C := by
+  classical
+  let g := U.indicator u
+  have agrees (y : X) (hy : y ∈ U) : g =ᶠ[𝓝 y] u := by
+    filter_upwards [op.mem_nhds hy] with z hz
+    exact Set.indicator_of_mem hz _
+  have small : tsupport g ⊆ Z := by
+    apply closure_minimal _ compact.isClosed
+    intro y h
+    by_contra hz
+    by_cases hy : y ∈ U
+    · exact h ((agrees y hy).eq_of_nhds.trans (zero y hy hz))
+    · exact h (Set.indicator_of_notMem hy _)
+  have regular : ContDiff ℝ ∞ g := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro y
+    by_cases hy : y ∈ tsupport g
+    · have hit := sub (small hy)
+      exact (smooth.contDiffAt (op.mem_nhds hit)).congr_of_eventuallyEq (agrees y hit)
+    · exact contDiffAt_const.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.mp hy)
+  have fin : HasCompactSupport g := compact.of_isClosed_subset (isClosed_tsupport _) small
+  refine ⟨fin.toSchwartzMap regular, fun y hy => (agrees y hy).eq_of_nhds, small, ?_⟩
+  intro k l C hC bound
+  apply SchwartzMap.seminorm_le_bound ℝ k l _ hC
+  intro y
+  change ‖y‖^k * ‖iteratedFDeriv ℝ l g y‖ ≤ C
+  by_cases hy : y ∈ Z
+  · rw [((agrees y (sub hy)).iteratedFDeriv ℝ l).eq_of_nhds]
+    exact bound y hy
+  · have off : g =ᶠ[𝓝 y] (fun _ : X => (0:ℂ)) :=
+      notMem_tsupport_iff_eventuallyEq.mp (show y ∉ tsupport g from fun h => hy (small h))
+    rw [(off.iteratedFDeriv ℝ l).eq_of_nhds]
+    cases l with
+    | zero => simpa only [norm_iteratedFDeriv_zero,norm_zero,mul_zero] using hC
+    | succ l =>
+      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0:ℂ),Pi.zero_apply,norm_zero,mul_zero]
+      exact hC
+
+private theorem registered_postcomp_rectangle {E₁ E₂ : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    (T : E₁ →L[ℝ] E₂) (f : SchwartzMap X E₁) (s : Finset (ℕ × ℕ)) {C : ℝ} (hC : 0 ≤ C)
+    (bound : ∀ k l, (k,l) ∈ s → SchwartzMap.seminorm ℝ k l f ≤ C) :
+    (s.sup (schwartzSeminormFamily ℝ X E₂)) (SchwartzMap.postcompCLM T f) ≤ ‖T‖ * C := by
+  apply Seminorm.finset_sup_apply_le (mul_nonneg (norm_nonneg _) hC)
+  intro i hi
+  exact (CriticalEmbedding.SignedPencils.P04.schwartz_seminorm_postcompCLM_le T f i.1 i.2).trans
+    (mul_le_mul_of_nonneg_left (bound i.1 i.2 hi) (norm_nonneg T))
+
+/-- A compactly supported kernel remainder can be fed back into the same
+two-column solver. The scalar tests and both complementary rows come from
+one negative source. Its price is valid for every finite input rectangle
+chosen by the solver, including a different rectangle at each step. -/
+theorem registered_harmonic_next_input [FiniteDimensional ℝ K] {U Z : Set X}
+    (op : IsOpen U) (compact : IsCompact Z) (sub : Z ⊆ U)
+    (basis : Module.Basis I ℝ K) (tests : Fin 2 → K) (rem : X → K →ₗ[ℝ] ℂ)
+    (smooth : ∀ i, ContDiffOn ℝ ∞ (fun y => rem y (basis i)) U)
+    (zero : ∀ y ∈ U, y ∉ Z → ∀ i, rem y (basis i) = 0) :
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ K ℂ (basis.coord i).toContinuousLinearMap
+    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    ∃ F : SchwartzMap X (K →L[ℝ] ℂ),
+      let input := fun j => SchwartzMap.postcompCLM (evaluate j) F
+      let r := SchwartzMap.postcompCLM re F
+      let s := SchwartzMap.postcompCLM im F
+      tsupport (F : X → K →L[ℝ] ℂ) ⊆ Z ∧
+      (∀ y ∈ U, ∀ q, F y q = -rem y q) ∧
+      (∀ j y, input j y = (r y (tests j) : ℂ) + Complex.I * (s y (tests j) : ℂ)) ∧
+      (∀ χ : X → ℝ, (∀ y ∈ Z, χ y = 1) → ∀ y ∈ U, ∀ q,
+        (χ y : ℂ) * ((r y q : ℂ) + Complex.I * (s y q : ℂ)) = -rem y q) ∧
+      ∀ (ids : Finset (ℕ × ℕ)) (fee : I → ℝ), (∀ i, 0 ≤ fee i) →
+        (∀ i k l, (k,l) ∈ ids → ∀ y ∈ Z,
+          ‖y‖^k * ‖iteratedFDeriv ℝ l (fun z => rem z (basis i)) y‖ ≤ fee i) →
+        let price := ∑ i, ‖attach i‖ * fee i
+        (∀ j, (ids.sup (schwartzSeminormFamily ℂ X ℂ)) (input j) ≤ ‖evaluate j‖ * price) ∧
+        (ids.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ K))) r ≤ ‖re‖ * price ∧
+        (ids.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ K))) s ≤ ‖im‖ * price := by
+  classical
+  intro attach evaluate re im
+  choose f agrees support prices using fun i =>
+    registered_weighted_extension op compact sub (fun y => rem y (basis i))
+      (smooth i) (fun y hy hz => zero y hy hz i)
+  let part := fun i => SchwartzMap.postcompCLM (attach i) (f i)
+  let F := -(∑ i, part i)
+  have sum (y : X) (q : K) : F y q = -∑ i, (basis.repr q i) • (f i y) := by
+    change -((∑ i, part i) y q) = _
+    rw [SchwartzMap.sum_apply, ContinuousLinearMap.sum_apply] <;> rfl
+  have supp : tsupport (F : X → K →L[ℝ] ℂ) ⊆ Z := by
+    apply closure_minimal _ compact.isClosed
+    intro y hy
+    by_contra hz
+    apply hy
+    apply ContinuousLinearMap.ext
+    intro q
+    rw [sum]
+    have off (i : I) : f i y = 0 :=
+      image_eq_zero_of_notMem_tsupport (fun h => hz (support i h))
+    simp only [off,smul_zero,Finset.sum_const_zero,neg_zero,ContinuousLinearMap.zero_apply]
+  have answer (y : X) (hy : y ∈ U) (q : K) : F y q = -rem y q := by
+    rw [sum]
+    have eq := congrArg (rem y) (basis.sum_repr q)
+    rw [map_sum] at eq
+    simp only [map_smul] at eq
+    simp only [fun i => agrees i hy, eq]
+  refine ⟨F, ?_⟩
+  intro input r s
+  have rows (y : X) (q : K) : (r y q : ℂ) + Complex.I * (s y q : ℂ) = F y q := by
+    change ((F y q).re : ℂ) + Complex.I * ((F y q).im : ℂ) = F y q
+    rw [mul_comm Complex.I, Complex.re_add_im]
+  refine ⟨supp,answer,fun j y => (rows y (tests j)).symm,?_,?_⟩
+  · intro χ one y hy q
+    rw [rows, ← answer y hy q]
+    by_cases hz : y ∈ Z
+    · rw [one y hz,Complex.ofReal_one,one_mul]
+    · have off : F y = 0 := image_eq_zero_of_notMem_tsupport (fun h => hz (supp h))
+      rw [off,ContinuousLinearMap.zero_apply,mul_zero]
+  · intro ids fee nonneg paid price
+    have hprice : 0 ≤ price := Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _) (nonneg i)
+    have bound (k l : ℕ) (h : (k,l) ∈ ids) : SchwartzMap.seminorm ℝ k l F ≤ price := by
+      dsimp only [F]
+      rw [map_neg_eq_map]
+      calc
+        _ ≤ ∑ i, SchwartzMap.seminorm ℝ k l (part i) :=
+          Finset.map_sum_le_sum (SchwartzMap.seminorm ℝ k l) _ _
+        _ ≤ price := Finset.sum_le_sum fun i _ =>
+          (CriticalEmbedding.SignedPencils.P04.schwartz_seminorm_postcompCLM_le (attach i) (f i) k l).trans
+            (mul_le_mul_of_nonneg_left (prices i k l (nonneg i) (paid i k l h)) (norm_nonneg _))
+    refine ⟨?_,registered_postcomp_rectangle re F ids hprice bound,
+      registered_postcomp_rectangle im F ids hprice bound⟩
+    intro j
+    have eq : (ids.sup (schwartzSeminormFamily ℝ X ℂ)) (input j) =
+        (ids.sup (schwartzSeminormFamily ℂ X ℂ)) (input j) := by
+      rw [Seminorm.finset_sup_apply, Seminorm.finset_sup_apply]
+      rfl
+    rw [← eq]
+    exact registered_postcomp_rectangle (evaluate j) F ids hprice bound
+
+#print axioms registered_weighted_extension
+#print axioms registered_postcomp_rectangle
+#print axioms registered_harmonic_next_input
+
+
+/-- Use the same gain for the terminal kernel tests and the projection drift.
+The prices at earlier steps may refer to larger derivative rectangles. -/
+private theorem registered_return_geometric {J L : ℕ} (x : Fin (L+1) → ℝ)
+    {g M P R H C Δ : ℝ} (hg : 0 ≤ g) (hp : 0 ≤ P) (hr : 0 ≤ R)
+    (hh : 0 ≤ H) (hc : 0 ≤ C) (hd : 0 ≤ Δ) (slide : (2:ℝ)^J*Δ ≤ g)
+    (start : x 0 ≤ M*g) (step : ∀ i : Fin L, x i.succ ≤ x i.castSucc*g) :
+    doubleReturnResidualFee J P (x (Fin.last L)) R H ((2:ℝ)^J*C*((2:ℝ)^J*Δ)^(L+1)) ≤
+      doubleReturnResidualFee J P M R H ((2:ℝ)^J*C)*g^(L+1) := by
+  have bound (i : Fin (L+1)) : x i ≤ M*g^(i.val+1) := by
+    induction i using Fin.induction with
+    | zero => simpa using start
+    | succ i ih =>
+      refine (step i).trans ((mul_le_mul_of_nonneg_right ih hg).trans_eq ?_)
+      change M*g^(i.val+1)*g = M*g^(i.val+1+1)
+      rw [pow_succ g (i.val+1),mul_assoc]
+  have terminal : x (Fin.last L) ≤ M*g^(L+1) := bound (Fin.last L)
+  have drift := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) slide (L+1))
+    (show 0 ≤ (2:ℝ)^J*C by positivity)
+  have left := mul_le_mul_of_nonneg_left terminal (show 0 ≤ (2:ℝ)^J*P by positivity)
+  have middle := mul_le_mul_of_nonneg_left drift (show 0 ≤ (2:ℝ)^J*R by positivity)
+  have right := mul_le_mul_of_nonneg_left drift (show 0 ≤ (2:ℝ)^J*H by positivity)
+  unfold doubleReturnResidualFee
+  refine (add_le_add (add_le_add (mul_le_mul_of_nonneg_left left (by norm_num : (0:ℝ) ≤ 2))
+    (mul_le_mul_of_nonneg_left middle (show 0 ≤ (2:ℝ)^J*P by positivity)))
+    (mul_le_mul_of_nonneg_left right (by norm_num : (0:ℝ) ≤ 2))).trans_eq ?_
+  ring
+
+/-- The fixed price remains outside the power of the amplitude. -/
+private theorem registered_return_depth (n r : ℕ) {h K : ℝ}
+    (hp : 0 < h) (small : h ≤ 1) (hk : 0 ≤ K) :
+    (K*h^(physicalFeedbackGain r))^(nativeGridFeedbackDepth n r+1) ≤
+      K^(nativeGridFeedbackDepth n r+1)*h^(3:ℝ) := by
+  rw [mul_pow,← Real.rpow_mul_natCast hp.le]
+  exact mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge hp small (nativeGridFeedbackDepth_spec n r).2)
+    (pow_nonneg hk _)
+
+/-- The inverse spectral gap and the change of harmonic scale are charged once.
+The window bound uses the determinant reserve truncated at one. -/
+private theorem registered_harmonic_gap_gain {W b h gap C : ℝ} {r : ℕ} {m : ℤ}
+    (lo : 1 ≤ m) (hi : m ≤ 4) (positive : 0 < W)
+    (tiny : Real.sqrt W ≤ 1/2) (fit : Real.sqrt W ≤ b) (one : b ≤ 1)
+    (pg : 0 < gap)
+    (window : Real.sqrt W/(b*min 1 gap) ≤ C*h^(physicalFeedbackGain r)) :
+    registeredHarmonicScale W m/min 1 (2*b)*(1+gap⁻¹) ≤ 4*C*h^(physicalFeedbackGain r) := by
+  have scale := (registered_harmonic_scale lo hi positive tiny fit one).2.2.2.2.2.2.2.2.1
+  have bp : 0 < b := (Real.sqrt_pos.2 positive).trans_le fit
+  have mp : 0 < min 1 gap := lt_min zero_lt_one pg
+  have upper : 1+gap⁻¹ ≤ 2*(min 1 gap)⁻¹ := by
+    have a := one_div_le_one_div_of_le mp (min_le_left 1 gap)
+    have b' := one_div_le_one_div_of_le mp (min_le_right 1 gap)
+    simp only [one_div,inv_one] at a b'
+    linarith only [a,b']
+  calc
+    _ ≤ 2*Real.sqrt W/b*(2*(min 1 gap)⁻¹) :=
+      mul_le_mul scale upper (by positivity) (by positivity)
+    _ = 4*(Real.sqrt W/(b*min 1 gap)) := by simp only [div_eq_mul_inv,mul_inv_rev]; ring
+    _ ≤ 4*(C*h^(physicalFeedbackGain r)) := mul_le_mul_of_nonneg_left window (by norm_num)
+    _ = _ := by ring
+
+#print axioms registered_return_geometric
+#print axioms registered_return_depth
+#print axioms registered_harmonic_gap_gain
 end CriticalEmbedding.Convergence
 end
