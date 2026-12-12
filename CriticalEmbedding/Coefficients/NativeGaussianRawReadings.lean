@@ -53,7 +53,7 @@ theorem smooth_bilinear_evaluation (T : X →ₗ[ℝ] V →ₗ[ℝ] W) (u : Z �
     (hu : ContDiffAt ℝ ∞ u z) (hv : ContDiffAt ℝ ∞ v z) :
     ContDiffAt ℝ ∞ (fun s => T (u s) (v s)) z := by
   let A : X →L[ℝ] V →L[ℝ] W := (LinearMap.toContinuousLinearMap.toLinearMap.comp T).toContinuousLinearMap
-  exact (A.contDiffAt.comp z hu).clm_apply hv
+  exact (A.contDiff.contDiffAt.comp z hu).clm_apply hv
 
 end Polar
 
@@ -138,19 +138,25 @@ theorem gaussianValuePacket_smooth :
   rcases i with i | (i | i)
   · simpa only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,LinearMap.proj_apply] using
-        (contDiffAt_const (c := Hold (sprayMark ord v) Q i.castSucc) (x := p) (n := ∞) (𝕜 := ℝ))
+        (contDiffAt_const (c := (Hold (sprayMark ord v)).toLinearMap Q i.castSucc) (x := p) (n := ∞) (𝕜 := ℝ))
   · simpa only [packetStratumRows,
       LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,LinearMap.proj_apply] using
-        (contDiffAt_const (c := Hold (sprayMark ord v) Q (Fin.last «D».beforePulse)) (x := p) (n := ∞) (𝕜 := ℝ))
+        (contDiffAt_const (c := (Hold (sprayMark ord v)).toLinearMap Q (Fin.last «D».beforePulse)) (x := p) (n := ∞) (𝕜 := ℝ))
   · have res : ContDiffAt ℝ ∞ (fun p : Parameter => originalFourierResidual «D» raw z sf ds v.1.1
         (fun l => (col p l).toLinearMap) v.2 Q) p := by
       simp only [originalFourierResidual_apply]
       apply ContDiffAt.sum
       intro l _
-      exact contDiffAt_const.smul (((materialMarkColumn_smooth «D» raw z m ρ sf θ d ds ε δ C code radius B spray v l).contDiffAt).clm_apply contDiffAt_const)
-    have sm := (innerSL ℝ (basis ((EuclideanSpace.basisFun (Fin r) ℝ) i))).contDiffAt.comp p res
+      let a := accelerationEnergyCoordinates (fourHarmonicColumn (markedIntegerAngle (z.oldRows l) v.2))
+      let c := installedOptionalMask «D» sf ds l v.1.1 *
+        originalSquare (I := IM) v.1.1 (terminalCovector «D» raw z v.1.1 l) Q
+      change ContDiffAt ℝ ∞ (fun t => c • col t l a) p
+      exact (contDiffAt_const (c := c) (x := p) (n := ∞) (𝕜 := ℝ)).smul
+        ((materialMarkColumn_smooth «D» raw z m ρ sf θ d ds ε δ C code radius B spray v l).contDiffAt.clm_apply
+          (contDiffAt_const (c := a)))
+    have sm := (innerSL ℝ (basis ((EuclideanSpace.basisFun (Fin r) ℝ) i))).contDiff.contDiffAt.comp p res
     simpa only [packetStratumRows,
-      LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,ContinuousLinearMap.coe_coe,R] using sm
+      LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,ContinuousLinearMap.coe_coe,R,Function.comp_def] using sm
 
 end Packet
 
@@ -184,7 +190,7 @@ theorem MaterialKernelPatch.gaussianNormalRead_raw_smoothAt
     apply smoothAt_of_basis_evaluation
     intro Q
     exact smooth_bilinear_evaluation (HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M v.1.1) Q)
-      (fun p => cot (u p)) (fun p => cot (w p)) q (cot.contDiffAt.comp q hu) (cot.contDiffAt.comp q hw)
+      (fun p => cot (u p)) (fun p => cot (w p)) q (cot.contDiff.contDiffAt.comp q hu) (cot.contDiff.contDiffAt.comp q hw)
   have sF := (gaussianValuePacket_smooth «D» raw z m ρ sf θ d ds ε δ C code radius B spray v names basis).contDiffAt (x := q)
   have epi := P.gaussianValuePacket_onto b width spray q a ha imm onto gonto names basis
   exact ⟨fun p => NativeNormalCoefficients.coefficients (F p) (L p),
