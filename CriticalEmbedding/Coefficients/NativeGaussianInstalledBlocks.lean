@@ -6,6 +6,11 @@ on the same successful rotation. The center of the Gaussian chart may
 differ from the physical rotation used for the original packet. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -45,19 +50,19 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -72,7 +77,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -87,10 +92,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 open NativeStress
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
-local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "orderₚ" => (le_of_lt (And.left (And.right (materialPulseInterval 4))))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode (n := n) q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -99,34 +104,34 @@ local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)
 
 variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
-  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
-  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → (ReferenceAmbient n)) (χ : (RetainedSite n («D».beforePulse+1)) → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → (ReferenceAmbient n))
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
-  seed orderₚ radius₁ B spray (materialRawDecode q) pulse
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B spray (materialRawDecode (n := n) q) pulse
 
 
-variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
-  (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
-  (q : Parameter) (u : M → Amb)
+  (B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n)))
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)) (u : M → (ReferenceAmbient n))
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
-local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((H₁).family (n := n) A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
+local notation "Th" t:arg => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
   (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
-    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=(H₁).family (n := n) a x v w)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
-variable (rawSmooth : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
-  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+variable (rawSmooth : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw j))
+  (core : (RetainedSite n («D».beforePulse+1)) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
 local notation "ψ" => originalPaidCopyWeight core copies
 
 open Convergence Convergence.Smoothing
@@ -134,7 +139,7 @@ variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n
 local notation "Φ" => solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
 
-local notation "Program" σq xq => OriginalPaidBlockProgram (hh:=hh) (seed:=seed) (spray:=σq) (q:=xq)
+local notation "Program" σq:arg xq:arg => OriginalPaidBlockProgram (hh:=hh) (seed:=seed) (spray:=σq) (q:=xq)
   (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
   (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
   (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
@@ -143,9 +148,9 @@ local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotati
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
 local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
   ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
-local notation "Units" B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
-local notation "Gaussian" B imm q sign y => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
 
 def GaussianInstalledProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
@@ -153,7 +158,7 @@ def GaussianInstalledProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f 
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (f := f) (lo := lowerₚ) (hi := upperₚ) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
           ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
@@ -185,7 +190,7 @@ def GaussianComplexInstalledProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (f := f) (lo := lowerₚ) (hi := upperₚ) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
           ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
@@ -207,7 +212,7 @@ theorem GaussianMaterialProgram.to_installed_program (href : ContMDiff IM 𝓘(�
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
@@ -219,7 +224,7 @@ theorem GaussianMaterialProgram.to_installed_program (href : ContMDiff IM 𝓘(�
   refine ⟨q,hq,p,hp,test,groups,rot,unit,reads,pair,gaussian,?_⟩
   exact elect_original_block_program (hh:=hh) (seed:=seed) (spray:=spray) (q:=p)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
-    href imm inner hsf hds hd outer layer firsts hn hz solved prices
+    href imm inner hsf hds hd outer layer (@firsts) hn hz solved prices
 
 local notation "ComplexRot" => GaussianComplexInstalledProgram (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth)
   (core:=core) (copies:=copies) (blocks:=blocks) (b:=b) (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height)
@@ -279,7 +284,7 @@ private def installedFiberWithCharts (charted : Bool) (seed : UnitReferenceSeed 
           (∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
             SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight r ∧
-            WholePaymentFirsts «D» z m raw sf d ds C code (originalPaidCopyWeight K copies) ε
+            WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight K copies) ε
               (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
                 restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε) ∧
             (if charted then
@@ -341,6 +346,8 @@ theorem NamedGaussianInstalledFiber.with_complex_charts
     g₀ h₇ height s dist cb db lim imm hh blocks) :
     NamedGaussianComplexInstalledFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
     g₀ h₇ height s dist cb db lim imm hh blocks := by
+  delta NamedGaussianComplexInstalledFiber
+  delta installedFiberWithCharts
   intro raw base
   obtain ⟨hs,ρ,hρ,sf,hsf,θ,hθ,sw,hsw,flag,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,select⟩ := paid
@@ -370,6 +377,8 @@ theorem NamedGaussianGraphFiber.to_installed_blocks (href : ContMDiff IM 𝓘(�
     NamedGaussianInstalledFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
       g₀ h₇ height s dist cb db lim imm hh blocks := by
   classical
+  delta NamedGaussianInstalledFiber
+  delta installedFiberWithCharts
   intro raw base
   obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,pick⟩ := fiber
@@ -389,7 +398,7 @@ theorem NamedGaussianGraphFiber.to_installed_blocks (href : ContMDiff IM 𝓘(�
   exact GaussianMaterialProgram.to_installed_program (b:=b) (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth)
     (core:=K) (copies:=copies) (blocks:=blocks) href imm inner prog.switch_smooth
     sites.layout.selector_smooth sites.layout.donor_smooth sites.layout.selector_plateau layer
-    firsts hn hz solved prices rotation
+    (@firsts) hn hz solved prices rotation
 
 theorem NamedGaussianGraphFiber.to_complex_installed_blocks (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (large : 17*96 ≤ n) (r : ℝ) (Nmin : Fin 2 → ℕ)
@@ -439,7 +448,6 @@ theorem GaussianGraphMaterialData.to_installed_blocks {P : M → Amb}
     {U : M → Set M} {Nmin : Fin 2 → ℕ}
     (material : GaussianGraphMaterialData P imm g U Nmin g₀ h₇ height s dist cb db lim) :
     GaussianInstalledMaterialData P imm g U Nmin g₀ h₇ height s dist cb db lim hh blocks := by
-  intro hd
   obtain ⟨seed,weight,weak,fields,r,hr,hpos,«D»,hD,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,every⟩ :=
     material
   refine ⟨seed,weight,weak,fields,r,hr,hpos,«D»,hD,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,?_⟩
@@ -452,5 +460,15 @@ theorem GaussianGraphMaterialData.to_installed_blocks {P : M → Amb}
 #print axioms GaussianMaterialProgram.to_installed_program
 #print axioms NamedGaussianGraphFiber.to_installed_blocks
 #print axioms GaussianGraphMaterialData.to_installed_blocks
+
+#print axioms GaussianInstalledProgram
+#print axioms ElectedPulseGeometry.complex_charts_at_installed_rotation
+#print axioms GaussianComplexInstalledProgram
+#print axioms GaussianInstalledProgram.with_complex_charts
+#print axioms NamedGaussianInstalledFiber
+#print axioms NamedGaussianComplexInstalledFiber
+#print axioms NamedGaussianInstalledFiber.with_complex_charts
+#print axioms NamedGaussianGraphFiber.to_complex_installed_blocks
+#print axioms GaussianInstalledMaterialData
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
