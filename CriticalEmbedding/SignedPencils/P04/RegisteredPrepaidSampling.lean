@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.P04.CoordinatedColumnSampling
 import CriticalEmbedding.SignedPencils.P04.RegisteredColumnSampling
 import CriticalEmbedding.SignedPencils.P04.RegisteredSplitColumnBudget
 import CriticalEmbedding.SignedPencils.P04.RegisteredFullColumnBudget
@@ -33,6 +34,38 @@ open scoped ContDiff Topology BigOperators Classical AtlasParameterInstances Mat
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+private local instance prepaidJetEuMapNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance prepaidJetEuMapSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance prepaidJetHeldShapeNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance prepaidJetHeldShapeSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance prepaidJetStressMapNorm {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] Eu q) := inferInstance
+private local instance prepaidJetStressMapSpace {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] Eu q) := inferInstance
+private local instance prepaidJetReadOpNorm {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (HeldShapeTensor n q →L[ℝ] S →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance prepaidJetChangeNorm {q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup ((A →L[ℝ] Eu q) →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance prepaidJetDerivativeNorm {n : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (Eu n →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance prepaidJetDerivativeSpace {n : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedSpace ℝ (Eu n →L[ℝ] A →L[ℝ] B) := inferInstance
+private local instance prepaidReconstructionNorm {k q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup ((Fin k → Eu q) →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 /-- The reserve is selected after the actual compact prices and before
 either terminal scale. The prices may be zero; no nonempty family is
@@ -84,10 +117,69 @@ private theorem prepaid_terminal_shape_price (A B ρ : ℝ) (hA : 0≤A) (hB : 0
   intro price hprice
   calc
     A*(B*price+δ) ≤ A*((B+1)*δ) :=
-      mul_le_mul_of_nonneg_left (by rw [add_mul,one_mul]; exact add_le_add_right (mul_le_mul_of_nonneg_left hprice hB) _) hA
+      mul_le_mul_of_nonneg_left (by rw [add_mul,one_mul]; exact add_le_add (mul_le_mul_of_nonneg_left hprice hB) le_rfl) hA
     _ ≤ (A+1)*((B+1)*δ) :=
       mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg (by linarith) hδ.le)
     _ = ρ/2 := by rw [← mul_assoc]; change denominator*((ρ/2)/denominator)=ρ/2; field_simp [hp.ne']
+
+section ElectedColumns
+
+open CriticalEmbedding.SignedPencils.P03
+variable {n q m s v d p : ℕ} {S F Y Z Reg Lab Donor Copy : Type*}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [Fintype Lab] [Fintype Donor] [Fintype Copy]
+
+local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p
+
+/-- Transport the very same priced cells to the primitive value columns. -/
+theorem PricedSmoothNativeSignedSamplingCover.registeredDataColumns
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (b : Basis (Fin n) ℝ (Eu n)) (T : Eu q →L[ℝ] F) (K : Set Z)
+    (data : Z → Data) (basis : ∀ z, (data z).primal = b) (output : ∀ z, (data z).output = T)
+    («D» : Z → Eu n →L[ℝ] S →L[ℝ] F) (τ : ∀ z, ((data z).full j).ker) (sign : Z → ℝ)
+    (μ : K → ∀ k, Measure (NativeMarkSource 96 k)) (support : K → ∀ k, Set (NativeMarkSource 96 k))
+    (cover : PricedSmoothNativeSignedSamplingCover j metric b K (fun z => (data z).full j) «D» τ sign μ support) :
+    PricedSmoothNativeSignedSamplingCover j metric b K
+      (fun z => registeredColumnReconstruction b j T (registeredDataColumns (data z))) «D»
+      (fun z => registeredDataStress (data z) j b T (basis z) (output z) (τ z)) sign μ support := by
+  have transfer (C₀ C₁ : Z → S →L[ℝ] F) (same : C₀ = C₁)
+      (τ₀ : ∀ z, (C₀ z).ker) (τ₁ : ∀ z, (C₁ z).ker)
+      (stress : ∀ z, (τ₀ z:S) = (τ₁ z:S))
+      (h : PricedSmoothNativeSignedSamplingCover j metric b K C₀ «D» τ₀ sign μ support) :
+      PricedSmoothNativeSignedSamplingCover j metric b K C₁ «D» τ₁ sign μ support := by
+    subst C₁
+    have eqstress : τ₀ = τ₁ := funext fun z => Subtype.ext (stress z)
+    subst τ₁
+    exact h
+  exact transfer _ _ (funext fun z => registeredDataColumns_full (data z) j b T (basis z) (output z))
+    τ _ (fun _ => rfl) cover
+
+/-- For the named output the jet is recovered from its primitive columns,
+so no prior agreement with the spatial derivative is required. -/
+theorem PricedSmoothNativeSignedSamplingCover.registeredNamedJets
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (b : Basis (Fin n) ℝ (Eu n)) (K : Set Z)
+    (data : Z → RegisteredMaterialGroupData Reg Lab Donor Copy (Eu q) Y n q m s v d p)
+    (basis : ∀ z, (data z).primal = b) (output : ∀ z, (data z).output = ContinuousLinearMap.id ℝ (Eu q))
+    (jet : Z → Eu n →L[ℝ] S →L[ℝ] Eu q) (τ : ∀ z, ((data z).full j).ker) (sign : Z → ℝ)
+    (μ : K → ∀ k, Measure (NativeMarkSource 96 k)) (support : K → ∀ k, Set (NativeMarkSource 96 k))
+    (cover : PricedSmoothNativeSignedSamplingCover j metric b K (fun z => (data z).full j) jet τ sign μ support) :
+    let T := ContinuousLinearMap.id ℝ (Eu q)
+    let L₀ := registeredColumnReconstruction b j T
+    PricedSmoothNativeSignedSamplingCover j metric b K
+      (fun z => L₀ (registeredDataColumns (data z)))
+      (fun z => L₀.comp (ContinuousLinearMap.pi (registeredJetPrimitiveColumns b j (jet z))))
+      (fun z => registeredDataStress (data z) j b T (basis z) (output z) (τ z)) sign μ support := by
+  intro T L₀
+  have jets : (fun z => L₀.comp (ContinuousLinearMap.pi (registeredJetPrimitiveColumns b j (jet z)))) = jet :=
+    funext fun z => registeredJetPrimitiveColumns_reconstruction b j (jet z)
+  rw [jets]
+  exact PricedSmoothNativeSignedSamplingCover.registeredDataColumns j metric b T K data basis output jet τ sign μ support cover
+
+end ElectedColumns
 
 variable {n p q v m k d s h : ℕ} {M W N U L R Reg Lab Donor Copy S Site Color F Z : Type*}
   [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
@@ -157,9 +249,9 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       let first := completeFundedFirst banks mark.enabled mark.shift mark.name (physicalColumnOrder ord)
       let columns := registeredMaterialColumn w f rows slots b P first
       let actual := fun ε y => T.comp (terminalPhysicalShape j w (frame ε) y)
-      ∃ r : ℝ, 0<r ∧ ∀ i, ∀ z∈O i, ∀ D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
-        (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
-        (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖D h-A₁ z h‖≤ηcol) →
+      ∃ r : ℝ, 0<r ∧ ∀ i, ∀ z∈O i, ∀ «D» : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
+        (∀ h, HasFDerivAt (fun y => columns y h) («D» h) (atMark z)) →
+        (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖«D» h-A₁ z h‖≤ηcol) →
         ∀ ε : ℝ, |ε|≤r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
         ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ price : ℝ,
         JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
@@ -171,13 +263,7 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
               ρ<(c i).sampledStress j (seed i.val).chart point (σ:S) sign' scale u := by
   intro L₀ nominal nominalJet τ sign cover
   obtain ⟨l,seed,hseed,centers,c,O,ρ,hρ,hcover,hcell⟩ := cover
-  let ηcol := (ρ/2)/(‖L₀‖+1)
-  have hp : 0<‖L₀‖+1 := by positivity
-  have hηcol : 0<ηcol := div_pos (half_pos hρ) hp
-  have hcolumn : ‖L₀‖*ηcol≤ρ/2 := by
-    calc
-      _ ≤ (‖L₀‖+1)*ηcol := mul_le_mul_of_nonneg_right (by linarith) hηcol.le
-      _ = ρ/2 := by dsimp only [ηcol]; field_simp [hp.ne']
+  obtain ⟨ηcol,hηcol,hcolumn⟩ := registered_column_half_tolerance ‖L₀‖ ρ (norm_nonneg L₀) hρ
   obtain ⟨δ,hδ,hprice⟩ := prepaid_terminal_shape_price
     ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖ ρ
     (norm_nonneg _) (norm_nonneg _) hρ
@@ -197,19 +283,19 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
       inChart δ hδ T
     refine ⟨r,hr,?_⟩
-    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
+    intro i z hz «D» diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
       hresidual small y point σ hσ sign' hsign
     let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
     have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
-      (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
+      (registeredReferenceShape_column_jet_error j w f rows slots b P first y T «D» diff
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
     have physical := hreal y hy ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
-    obtain ⟨_,_,_,_,_,_,use⟩ := hcell i
-    exact use z hz (z:Z) (by simpa only [dist_self] using hρ.le)
+    obtain ⟨_,_,_,_,_,_,useCell⟩ := hcell i
+    exact useCell z hz (z:Z) (by simpa only [dist_self] using hρ.le)
       (actual ε y) hvalue (fderiv ℝ (actual ε) y) hjet (σ:S) hσ sign' hsign
 
 /-- The registered material jet enters the elected priced cell. Its positive section
@@ -255,9 +341,9 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
       let first := completeFundedFirst banks mark.enabled mark.shift mark.name (physicalColumnOrder ord)
       let columns := registeredMaterialColumn w f rows slots b P first
       let actual := fun ε y => T.comp (terminalPhysicalShape j w (frame ε) y)
-      ∃ r : ℝ, 0<r ∧ ∀ i, ∀ z∈O i, ∀ D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
-        (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
-        (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖D h-A₁ z h‖≤ηcol) →
+      ∃ r : ℝ, 0<r ∧ ∀ i, ∀ z∈O i, ∀ «D» : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
+        (∀ h, HasFDerivAt (fun y => columns y h) («D» h) (atMark z)) →
+        (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖«D» h-A₁ z h‖≤ηcol) →
         ∀ ε : ℝ, |ε|≤r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
         ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ price : ℝ,
         JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
@@ -277,13 +363,7 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
                   radius⁻¹ * sectionPrice := by
   intro L₀ nominal nominalJet τ sign cover
   obtain ⟨l,seed,hseed,centers,c,O,ρ,sectionPrice,hρ,hsectionPrice,hcover,hcell⟩ := cover
-  let ηcol := (ρ/2)/(‖L₀‖+1)
-  have hp : 0<‖L₀‖+1 := by positivity
-  have hηcol : 0<ηcol := div_pos (half_pos hρ) hp
-  have hcolumn : ‖L₀‖*ηcol≤ρ/2 := by
-    calc
-      _ ≤ (‖L₀‖+1)*ηcol := mul_le_mul_of_nonneg_right (by linarith) hηcol.le
-      _ = ρ/2 := by dsimp only [ηcol]; field_simp [hp.ne']
+  obtain ⟨ηcol,hηcol,hcolumn⟩ := registered_column_half_tolerance ‖L₀‖ ρ (norm_nonneg L₀) hρ
   obtain ⟨δ,hδ,hprice⟩ := prepaid_terminal_shape_price
     ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖ ρ
     (norm_nonneg _) (norm_nonneg _) hρ
@@ -303,19 +383,19 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
       inChart δ hδ T
     refine ⟨r,hr,?_⟩
-    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
+    intro i z hz «D» diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
       hresidual small y point
     let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
     have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
-      (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
+      (registeredReferenceShape_column_jet_error j w f rows slots b P first y T «D» diff
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
     have physical := hreal y hy ε hε J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
-    obtain ⟨_,_,_,_,_,_,use⟩ := hcell i
-    have raw := use z hz (z:Z) (by simpa only [dist_self] using hρ.le)
+    obtain ⟨_,_,_,_,_,_,useCell⟩ := hcell i
+    have raw := useCell z hz (z:Z) (by simpa only [dist_self] using hρ.le)
       (actual ε y) hvalue (fderiv ℝ (actual ε) y) hjet
     obtain ⟨works,_,onto,radial⟩ := raw (τ z:S) (by simpa using hρ.le) (sign z) (by simpa using hρ.le)
     exact ⟨works,fun σ hσ sign' hsign => (raw (σ:S) hσ sign' hsign).2.1,onto,radial⟩
@@ -359,6 +439,42 @@ theorem registered_named_columns_prepaid_budget
     ((w.scale:ℝ)*C₀+((w.scale:ℝ)/pulse)*C₁) ((w.scale:ℝ)*C₂+((w.scale:ℝ)/pulse)*C₃) hh hv ph pv
   exact ⟨diff,value,price.trans_lt (buy (w.scale:ℝ) pulse w.scale.property.le hp hsmall hratio)⟩
 
+/-- One reserve buys a simultaneous derivative table for the installation
+consumer. All observations use the same two scale tests. -/
+theorem registered_named_prepaid_column_table
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin rest))
+    (order : Fin (verticalSlotCount n) ≃ Fin (m+1))
+    (C₀ C₁ C₂ C₃ ηcol : ℝ) (h₀ : 0≤C₀) (h₁ : 0≤C₁) (h₂ : 0≤C₂) (h₃ : 0≤C₃) (hηcol : 0<ηcol) :
+    let back := (registeredNamedOutputSplit (registeredFundedOrder names order)).toContinuousLinearEquiv.symm.toContinuousLinearMap
+    ∃ reserve : ℝ, 0<reserve ∧
+    ∀ (w : Window Reg Lab Donor Copy n d d) (f : OldFrame n d q)
+      (rows : OrdinaryFramePosition f → Fin m) (slots : Fin m → Fin s)
+      (b : Basis (Fin n) ℝ (Eu n)) (P : Eu n → Matrix (Fin n) (Fin t) ℝ) (first : Fin s → Fin t → ℝ)
+      (pulse : ℝ), 0<pulse → (w.scale:ℝ)<reserve → (w.scale:ℝ)/pulse<reserve →
+    let data := registeredNamedGroupData names order w f rows slots b P first
+    let column := registeredMaterialColumn w f rows slots b P first
+    ∀ (y : Eu n) (H : Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] (Fin (verticalSlotCount n) → ℝ))
+      (V : Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] Eu rest),
+    let held := fun h z => (data z).held (Pi.single h 1)
+    let residual := fun h z => registeredPrimitiveResidual (data z) h
+    (∀ h, DifferentiableAt ℝ (held h) y) → (∀ h, DifferentiableAt ℝ (residual h) y) →
+    (∀ h, ‖fderiv ℝ (held h) y-H h‖≤(w.scale:ℝ)*C₀+((w.scale:ℝ)/pulse)*C₁) →
+    (∀ h, ‖fderiv ℝ (residual h) y-V h‖≤(w.scale:ℝ)*C₂+((w.scale:ℝ)/pulse)*C₃) →
+    ∃ deriv : Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] Eu q,
+      (∀ h, HasFDerivAt (fun z => column z h) (deriv h) y) ∧
+      (∀ h, column y h = back (held h y,residual h y)) ∧
+      (∀ h, ‖deriv h - back.comp ((H h).prod (V h))‖ ≤ ηcol) := by
+  intro back
+  obtain ⟨reserve,hr,buy⟩ := registered_named_columns_prepaid_budget
+    (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy) (d := d) (s := s) (t := t)
+    names order C₀ C₁ C₂ C₃ ηcol h₀ h₁ h₂ h₃ hηcol
+  refine ⟨reserve,hr,?_⟩
+  intro w f rows slots b P first pulse hp hsmall hratio data column y H V held residual hh hv ph pv
+  have ready (i : Fin (Nat.choose (n+1) 2)) := buy w f rows slots b P first pulse hp hsmall hratio
+    y i (H i) (V i) (hh i) (hv i) (ph i) (pv i)
+  exact ⟨fun i => fderiv ℝ (fun z => column z i) y,fun i => (ready i).1,
+    fun i => (ready i).2.1,fun i => (ready i).2.2.le⟩
+
 end NamedColumns
 
 end CriticalEmbedding.SignedPencils.P04
@@ -368,3 +484,6 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_prepaid_smooth_installed_sampling
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_prepaid_smooth_installed_sampling_with_radial_section_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_named_columns_prepaid_budget
+#print axioms CriticalEmbedding.SignedPencils.P04.PricedSmoothNativeSignedSamplingCover.registeredDataColumns
+#print axioms CriticalEmbedding.SignedPencils.P04.PricedSmoothNativeSignedSamplingCover.registeredNamedJets
+#print axioms CriticalEmbedding.SignedPencils.P04.registered_named_prepaid_column_table
