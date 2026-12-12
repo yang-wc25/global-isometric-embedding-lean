@@ -633,8 +633,8 @@ private def sheetOnItsImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
     rightDimension := Q.rightDimension }
 
 private def forgetImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
-    {β : J → X} {mask : J → ℝ} {ι : Type u} (Q : ExactSignedProjectiveSheet W C τ sign S r)
-    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ι)
+    {β : J → X} {mask : J → ℝ} {ChartIdx : Type u} (Q : ExactSignedProjectiveSheet W C τ sign S r)
+    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ChartIdx)
     (v : SignedGroupMark W C τ sign (Z.goodPart (Q.φ '' Q.U)) β mask r) :
     SignedGroupMark W C τ sign (Z.goodPart S) β mask r :=
   { u := v.u
@@ -652,9 +652,9 @@ private def forgetImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
 /-- Elect in the image of the chart, then retain a preimage of each
 mark. Enlarging the sheet back to S leaves both families unchanged. -/
 private theorem regularMarksOnImage {τ : C.ker} {sign : ℝ} {S : Set X} {r G : ℕ}
-    {β : J → X} {mask : J → ℝ} {ι : Type u} (hC : Surjective C)
+    {β : J → X} {mask : J → ℝ} {ChartIdx : Type u} (hC : Surjective C)
     (Q : ExactSignedProjectiveSheet W C τ sign S r)
-    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ι)
+    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ChartIdx)
     (step : SignedGroupStep W C hC τ sign (Z.goodPart (Q.φ '' Q.U)) β mask r G) :
     ∃ (v : Fin G → SignedGroupMark W C τ sign (Z.goodPart S) β mask r)
       (y : Fin G → Fin Q.d → ℝ),
@@ -843,7 +843,7 @@ theorem original_material_signature_window
   let angles (a l i) (mark : Mark) := publicAngle axis z.elementary a l i mark.2.1
   let pub := publicScalar axis z raw
   let orig := originalPublicHarmonic (I := IM) foot angles pub
-  let diag := paidPulse (Fin.last «D».beforePulse) (lo := lo) (hi := hi) (M := M)
+  let diag := paidPulse (n := n) (Fin.last «D».beforePulse) (lo := lo) (hi := hi) (M := M)
   have same : NativeStress.pullbackHarmonics (I := IM) b foot continuous_fst orig =
       publicHarmonic (I := IM) (n := n) (V := (NativeStress.core (I := IM) b foot continuous_fst).Fiber)
         foot σ angles pub :=
