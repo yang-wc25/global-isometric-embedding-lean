@@ -43,8 +43,8 @@ variable {n N : ℕ} {pos : 0<n} {M E H : Type*} [NormedAddCommGroup E] [InnerPr
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
     {lo hi : ℝ} {Nmin : Fin 2 → ℕ}
 
-local instance (h : ℕ) : Fintype (RetainedPlanePoint h) := Fintype.ofFinite _
-local instance (h : ℕ) (hp : 0<h) : Fintype (RetainedFlag (RetainedPlanePoint h) (oldRetainedLines h hp)) :=
+private local instance (h : ℕ) : Fintype (RetainedPlanePoint h) := Fintype.ofFinite _
+private local instance (h : ℕ) (hp : 0<h) : Fintype (RetainedFlag (RetainedPlanePoint h) (oldRetainedLines h hp)) :=
   Fintype.ofFinite _
 
 local notation "Slow" => (M × ℝ)
@@ -52,12 +52,14 @@ local notation "ISlow" => I.prod 𝓘(ℝ)
 local notation "Raw" => (OldLine n → Col N)
 local notation "Chart" => RealChartSpace (finrank ℝ Raw)
 
+set_option Elab.async false in
+set_option maxRecDepth 8192 in
 /-- The compact parameter space here is the disjoint union of the
 original finite atlas cores. Both rows use their actual integer phases. -/
 theorem native_elected_recentered_cubic_field
     («D» : NativeInventory I M n pos) (z : NativeInteger n pos Nmin) (T : NativeCompactMarkAtlas «D».atlas n lo hi)
     (f : M → Eu N) (R χ : OldLine n → Slow → ℝ) (A : OldLine n → Slow → Col N)
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hImm : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hR : ∀ j y, 0<R j y) (hRs : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (R j))
     (hχ : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (χ j)) (hA : ∀ j, ContMDiff ISlow 𝓘(ℝ,Col N) ∞ (A j))
     (hn : ∀ y j v, A j y v∈normalSpace (I:=I) f y.1)
@@ -84,7 +86,7 @@ theorem native_elected_recentered_cubic_field
             normalSpace (I:=I) f y.1)
           HasFDerivAt readings (fderiv ℝ readings b) b ∧ Function.Surjective (fderiv ℝ readings b) := by
   intro Ω
-  letI (i : T.ids) : CompactSpace (T.K i) := isCompact_iff_compactSpace.mp (T.compactK i)
+  letI : ∀ i : T.ids, CompactSpace (T.K i) := fun i => isCompact_iff_compactSpace.mp (T.compactK i)
   let Z := Σ i : T.ids, T.K i
   let slow : Z → Slow := fun v => nativeFiniteSlowPoint «D» T v.1 v.2.val
   let axis := fun (v : Z) => nativeFiniteAccelerationRows z v.2.val
@@ -92,7 +94,7 @@ theorem native_elected_recentered_cubic_field
   have hv (j k) : Continuous (fun v : Z => axis v j k) :=
     continuous_sigma (fun _ => (nativeFiniteAccelerationRows_smooth z j k).continuous.comp continuous_subtype_val)
   have chosen :=
-    exists_elected_recentered_normal_spray («IM» := I) (IY := ISlow) f Prod.fst R χ A hf hi contMDiff_fst
+    exists_elected_recentered_normal_spray («IM» := I) (IY := ISlow) f Prod.fst R χ A hf hImm contMDiff_fst
       hR hRs hχ hA hn henergy slow axis hs hv (fun v j => nativeFiniteAccelerationRows_independent z v.2.val j)
       (fun v => hcut v.1 v.2.val v.2.property) (fun v => hrank v.1 v.2.val v.2.property)
       elected ρ hρ he
