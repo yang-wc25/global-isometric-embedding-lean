@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49022567714",
+  "timestamp_utc": "2026-12-12T20:37:46Z",
+  "commit_sha": "c683788ee4a763bafc3743713282f27ae62e0135",
+  "worker_session": "gh-actions-49022567714",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGaussianNormalRows"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.chartStressKernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.intrinsicStressAtMark",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.graphFrameEquiv",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.frameBetweenMarks",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.nativeStressAtMark_eq_tensor",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.kernelStressFrame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.kernelStressFrame_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.kernelStressFrame_realizes",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.kernelStressFrame_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressChart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressChart_realizes",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressChart_injective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressChart_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressRecovery",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressRecovery_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.originalStressRecovery_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussianValuePacket",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.gaussianValuePacket_fixed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussianNormalRead",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussianNormalRead_fixed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussianTensor_fixed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussianValuePacket_onto",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.gaussianNormalRead_unique"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGaussianNormalRows.lean": {
+      "bytes": 18909,
+      "git_blob_sha": "c0fc4ccac4732b9ce1887d39e721cb22bb264597"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 172.52,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGaussianNormalRows",
+      "exit_code": 0,
+      "duration_sec": 166.32,
+      "output_bytes": 2207252
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.69,
+      "output_bytes": 93137
+    }
+  ]
+}
