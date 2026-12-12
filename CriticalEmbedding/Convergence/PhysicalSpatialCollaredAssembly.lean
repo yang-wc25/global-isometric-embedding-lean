@@ -3750,7 +3750,7 @@ private theorem harmonicGridBump_placement (site : MixedPhysicalSite Key I n M)
         θ =ᶠ[𝓝 x] ((harmonicGridBump n : X → ℝ) ∘ GaussianPrimary.offset c b) ∘ (e : M → X) := by
   intro body c e
   by_cases live : body.Nonempty
-  · let D := closedBall c (materialGridRadius n b)
+  · let «D» := closedBall c (materialGridRadius n b)
     let η := harmonicGridBump n
     let f := (η : X → ℝ) ∘ GaussianPrimary.offset c b
     have sf : ContDiff ℝ ∞ f := η.contDiff.comp ((contDiff_id.sub contDiff_const).const_smul _)
@@ -3758,11 +3758,11 @@ private theorem harmonicGridBump_placement (site : MixedPhysicalSite Key I n M)
       obtain ⟨x,hx⟩ := live
       exact ⟨e x,x,hx,rfl⟩
     have obs := physicalGrid_closedBall_observed site origins b o idx active fits
-    have inside : D ⊆ e.target := fun _ hz ↦
+    have inside : «D» ⊆ e.target := fun _ hz ↦
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ (obs hz)
-    have compact : IsCompact (e.symm '' D) :=
+    have compact : IsCompact (e.symm '' «D») :=
       (isCompact_closedBall _ _).image_of_continuousOn (e.continuousOn_symm.mono inside)
-    have buffer : closure (e.symm '' D) ⊆ e.source := by
+    have buffer : closure (e.symm '' «D») ⊆ e.source := by
       rw [compact.isClosed.closure_eq]
       rintro _ ⟨z,hz,rfl⟩
       exact e.map_target (inside hz)
@@ -3833,9 +3833,9 @@ theorem exists_harmonic_grid_product_price
           (site.chart a).symm '' Z ⊆ site.window a →
           let gate := θ ∘ ((site.chart a).symm : X → M)
           ForcingJet N b Ω Z gate C ∧
-          ∀ (v w : Pos), (v:ℝ) ≤ b → ∀ (χ : X → ℝ) (D : ℝ), ForcingJet N v Ω Z χ D →
+          ∀ (v w : Pos), (v:ℝ) ≤ b → ∀ (χ : X → ℝ) («D» : ℝ), ForcingJet N v Ω Z χ «D» →
             ForcingJet N w Ω Z (fun x ↦ gate x * χ x)
-              ((max 1 ((w:ℝ)/(v:ℝ)))^N*((2:ℝ)^N*C*D)) := by
+              ((max 1 ((w:ℝ)/(v:ℝ)))^N*((2:ℝ)^N*C*«D»)) := by
   let K (o a : I) := A.chart a '' (A.observationBody o ∩ window a)
   have compact (o a : I) : IsCompact (K o a) :=
     ((A.compact_observationBody o).inter_right (closed a)).image_of_continuousOn
@@ -3916,7 +3916,7 @@ theorem exists_harmonic_grid_product_price
       rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
       exact hC
   refine ⟨paid,?_⟩
-  intro v w le χ D jet
+  intro v w le χ «D» jet
   exact (ForcingJet.product op samples (harmonicNarrowJet le paid) jet).change_width
     (v := w) (le_refl N) (Subset.refl Ω) (Subset.refl Z)
 
