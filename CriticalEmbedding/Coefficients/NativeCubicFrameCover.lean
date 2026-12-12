@@ -16,6 +16,10 @@ open Set Function Filter MeasureTheory Module GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology MeasureTheory
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Equatorial CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+private theorem transportFrameTests {X : Type*} {u v : Fin 4 → X}
+    (hu : ∀ i, u i = v i) (tests : (Fin 4 → X) → Prop) (h : tests v) : tests u :=
+  (congrArg tests (funext hu)).mpr h
+
 private theorem basis_span_in_ambient {V : Type*} [AddCommGroup V] [Module ℝ V]
     {k : ℕ} («D» : Submodule ℝ V) (R : Basis (Fin k) ℝ «D») :
     Submodule.span ℝ (range (fun i => (R i : V)))=«D» := by
@@ -158,6 +162,7 @@ def MaterialKernelPatch.ambientFailures (piv : Fin 4 → CubicWitnessPivot Cov �
     P.ambientFourFailure b piv r.1 x hq a imm ∧
     (fun i => realRowCoordinates Cov (originalRightFrameDirections piv a i))=r.2}
 
+set_option maxHeartbeats 650000 in
 /-- A moving ambient frame represented in a Grassmann chart has exactly
 the same right space and induces independent readings. Changing the
 basis has no effect on the actual left spaces, Schur maps or cubic tests. -/
@@ -181,13 +186,16 @@ theorem MaterialKernelPatch.failure_in_right_chart (piv : Fin 4 → CubicWitness
     a.2 (movingCubicRight piv planes R s) (fun i => (hsp i).symm) mixed
   change (∀ i,Submodule.span ℝ (range (movingCubicRight piv planes R s i))=
     rightAt W C₀ (movingCubicDirection piv planes s i)) ∧ _
-  refine ⟨fun i => ?_,?_,?_,?_,?_⟩
+  refine ⟨fun i => ?_,?_,?_⟩
   · rw [hu i]
     exact (hsp i).trans (right i)
   · simpa only [hu] using mixed'
-  · simpa only [hu] using left
-  · simpa only [hu] using schur
-  · simpa only [hu] using fail
+  · exact transportFrameTests hu (fun v =>
+      (∃ L : (i : Fin 4) → Basis (Fin 96) ℝ (leftAt W C₀ (v i)),
+        LinearIndependent ℝ (fun j : FourCubicIndex 96 => (L j.1 j.2 : C₀.ker))) ∧
+      (∀ i, Surjective (intrinsicTerminalSchur W (RegSpace P x) C₀ (v i))) ∧
+      ∀ i, allPairsCubicFailure W C₀ (v i) (P.cubicBeta x) (P.cubicMask x))
+      ⟨left,schur,fail⟩
 
 /-- Use the frame vectors as fixed ambient coordinates before taking
 a raw fiber. The four intersections can therefore differ at every
