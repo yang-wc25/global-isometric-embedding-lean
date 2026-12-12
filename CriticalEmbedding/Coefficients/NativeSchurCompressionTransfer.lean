@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeRegularCubicPencil
+import CriticalEmbedding.SignedPencils.P03.CanonicalMaterialCubicCone
 import CriticalEmbedding.Coefficients.NormalBlockConjugacy
 import CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
 import CriticalEmbedding.SignedPencils.P04.GlobalInstalledMarkElection
@@ -18,6 +18,9 @@ open Set Function Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.Phase1
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical InnerProductSpace
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 4096
 
 section OriginalPencil
 
@@ -35,24 +38,23 @@ variable (C : W →ₗ[ℝ] E) (j : S ≃ₗ[ℝ] SymmetricSquare V) (shape : S 
 
 local notation "Coord" => CubicKernelCoordinates (Module.Dual ℝ C.ker)
 local notation "encode" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
-local notation "op" => originalDirectionOperator W C
 local notation "mixed" => mixedStressRieszPencil j shape
 
 /-- Decode the functional on the original kernel, pull it to the actual
 shape kernel, and apply the latter kernel's own Riesz inverse. -/
 def originalMixedOutputEquiv (r : C.ker ≃ₗ[ℝ] shape.ker) : Coord ≃L[ℝ] shape.ker :=
-  (encode.symm.trans
+  ((encode).symm.trans
     ((r.arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
       (LinearMap.toContinuousLinearMap.trans
         (InnerProductSpace.toDual ℝ shape.ker).symm.toContinuousLinearEquiv.toLinearEquiv))).toContinuousLinearEquiv
 
 theorem originalMixedOutputEquiv_dual (r : C.ker ≃ₗ[ℝ] shape.ker) (y : Coord) :
     (InnerProductSpace.toDual ℝ shape.ker) (originalMixedOutputEquiv W C shape r y)=
-      ((r.arrowCongr (LinearEquiv.refl ℝ ℝ)) (encode.symm y)).toContinuousLinearMap := by
+      ((r.arrowCongr (LinearEquiv.refl ℝ ℝ)) ((encode).symm y)).toContinuousLinearMap := by
   exact (InnerProductSpace.toDual ℝ shape.ker).apply_symm_apply _
 
 theorem originalMixedOutputEquiv_pair (r : C.ker ≃ₗ[ℝ] shape.ker) (y : Coord) (Q : shape.ker) :
-    ⟪originalMixedOutputEquiv W C shape r y,Q⟫_ℝ=encode.symm y (r.symm Q) := by
+    ⟪originalMixedOutputEquiv W C shape r y,Q⟫_ℝ=(encode).symm y (r.symm Q) := by
   have identity := DFunLike.congr_fun (originalMixedOutputEquiv_dual W C shape r y) Q
   exact identity
 
@@ -63,12 +65,51 @@ It is the actual chart identity consumed by the transfer. -/
 def OriginalMixedPencilIdentity : Prop :=
   ∀ a b Q,pencilAt W C a b Q=mixedStressCovector j (l a) (l b) (r Q).val
 
+/-- At any pair of directions, the decoded operator agrees with the
+physical Riesz operator precisely when the original three-argument
+pairing agrees on every kernel vector. No compatibility of the two
+coordinate equivalences is assumed in this characterization. -/
+theorem original_mixed_operator_iff (a b : X) :
+    mixed (l a) (l b) = originalMixedOutputEquiv W C shape r (encode (pencilAt W C a b)) ↔
+    ∀ Q, pencilAt W C a b Q = mixedStressCovector j (l a) (l b) (r Q).val := by
+  have physical (Q : shape.ker) :
+      (InnerProductSpace.toDual ℝ shape.ker) (mixed (l a) (l b)) Q =
+        mixedStressCovector j (l a) (l b) Q.val := by
+    change (InnerProductSpace.toDual ℝ shape.ker)
+      ((InnerProductSpace.toDual ℝ shape.ker).symm (mixedStressPencil j shape (l a) (l b))) Q = _
+    rw [(InnerProductSpace.toDual ℝ shape.ker).apply_symm_apply]
+    rfl
+  have decoded (Q : C.ker) :
+      (InnerProductSpace.toDual ℝ shape.ker)
+        (originalMixedOutputEquiv W C shape r (encode (pencilAt W C a b))) (r Q) = pencilAt W C a b Q := by
+    rw [originalMixedOutputEquiv_dual]
+    change (encode).symm (encode (pencilAt W C a b)) (r.symm (r Q)) = _
+    rw [(encode).symm_apply_apply,r.symm_apply_apply]
+  constructor
+  · intro eq Q
+    exact (decoded Q).symm.trans ((congrArg
+      (fun v : shape.ker ↦ (InnerProductSpace.toDual ℝ shape.ker) v (r Q)) eq.symm).trans
+        (physical (r Q)))
+  · intro equal
+    apply (InnerProductSpace.toDual ℝ shape.ker).injective
+    apply ContinuousLinearMap.ext
+    intro y
+    obtain ⟨Q,rfl⟩ := r.surjective y
+    exact (physical (r Q)).trans ((equal Q).symm.trans (decoded Q).symm)
+
+theorem originalMixedPencilIdentity_iff :
+    OriginalMixedPencilIdentity W C j shape l r ↔
+      ∀ a b, mixed (l a) (l b) = originalMixedOutputEquiv W C shape r (encode (pencilAt W C a b)) :=
+  ⟨fun p a b ↦ (original_mixed_operator_iff W C j shape l r a b).mpr (p a b),
+   fun h a b ↦ (original_mixed_operator_iff W C j shape l r a b).mp (h a b)⟩
+
 variable (pair : OriginalMixedPencilIdentity W C j shape l r)
+include pair
 
 /-- The two Riesz-valued pencils are conjugate under the decoded dual
 map, rather than under the stress map itself. -/
 theorem original_mixed_operator (a b : X) :
-    mixed (l a) (l b)=originalMixedOutputEquiv W C shape r (op a b) := by
+    mixed (l a) (l b)=originalMixedOutputEquiv W C shape r (encode (pencilAt W C a b)) := by
   apply (InnerProductSpace.toDual ℝ shape.ker).injective
   apply ContinuousLinearMap.ext
   intro Q
@@ -83,10 +124,10 @@ theorem original_mixed_operator (a b : X) :
     _ = pencilAt W C a b (r.symm Q) := by
       simpa only [r.apply_symm_apply] using (pair a b (r.symm Q)).symm
     _ = (InnerProductSpace.toDual ℝ shape.ker)
-        (originalMixedOutputEquiv W C shape r (op a b)) Q := by
-      rw [originalMixedOutputEquiv_dual,originalDirectionOperator_apply]
-      change pencilAt W C a b (r.symm Q)=encode.symm (encode (pencilAt W C a b)) (r.symm Q)
-      rw [encode.symm_apply_apply]
+        (originalMixedOutputEquiv W C shape r (encode (pencilAt W C a b))) Q := by
+      rw [originalMixedOutputEquiv_dual]
+      change pencilAt W C a b (r.symm Q)=(encode).symm (encode (pencilAt W C a b)) (r.symm Q)
+      rw [(encode).symm_apply_apply]
 
 /-- Every right kernel vector is transported by the same angular map. -/
 theorem original_mixed_right_iff (u v : X) :
@@ -174,17 +215,28 @@ theorem original_schur_mixed_normal_on
     (square : finrank ℝ C.ker=finrank ℝ X) (T : Submodule ℝ X) (u : X)
     (onto : Surjective (intrinsicTerminalSchur W T C u)) :
     Surjective ((rankQNormalBlock (mixed (l u))).comp
-      (mixed.comp (l.toContinuousLinearEquiv.toContinuousLinearMap.comp T.subtypeL))) := by
+      ((mixed).comp (l.toContinuousLinearEquiv.toContinuousLinearMap.comp T.subtypeL))) := by
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let lc := l.toContinuousLinearEquiv
-  let e := originalMixedOutputEquiv W C shape r
-  let old := op.comp T.subtypeL
-  let actual := mixed.comp (lc.toContinuousLinearMap.comp T.subtypeL)
-  apply angular_normal_of_conjugacy (op u) (mixed (l u)) old actual lc e
-  · intro v
-    exact original_mixed_operator W C j shape l r pair u v
-  · intro p v
-    exact original_mixed_operator W C j shape l r pair p v
-  · exact (original_schur_normal_onto_iff W C square T u).mpr onto
+  let K := cubicKernelCoordinatesEquiv C.ker
+  let read : CubicKernelCoordinates C.ker ≃ₗ[ℝ] Module.Dual ℝ (CubicKernelCoordinates C.ker) :=
+    (InnerProductSpace.toDual ℝ (CubicKernelCoordinates C.ker)).toContinuousLinearEquiv.toLinearEquiv.trans
+      LinearMap.toContinuousLinearMap.symm
+  let decode := read.trans (K.symm.arrowCongr (LinearEquiv.refl ℝ ℝ))
+  let e := (decode.trans encode).toContinuousLinearEquiv.trans (originalMixedOutputEquiv W C shape r)
+  let A := materialKernelRieszPencil W C
+  have agrees (a b : X) : mixed (l a) (l b) = e (A a b) := by
+    have same : decode (A a b) = pencilAt W C a b := by
+      apply LinearMap.ext
+      intro Q
+      change ⟪A a b,K Q⟫_ℝ = kernelForm W C Q a b
+      exact materialKernelRieszPencil_inner W C a b Q
+    change mixed (l a) (l b) = originalMixedOutputEquiv W C shape r (encode (decode (A a b)))
+    rw [same]
+    exact original_mixed_operator W C j shape l r pair a b
+  exact angular_normal_of_conjugacy (A u) (mixed (l u)) (A.comp T.subtypeL)
+    ((mixed).comp (lc.toContinuousLinearMap.comp T.subtypeL)) lc e
+    (agrees u) (fun p v => agrees (p : X) v) ((materialKernelRieszPencil_normal W C T u).mpr onto)
 
 /-- In particular the full actual angular family is normally onto.
 The witness is the image of a direction in the original allowed plane. -/
@@ -244,7 +296,8 @@ theorem fullShapeJetTableFor_kernel_congr {κ : Type*}
     («D» D' : X →L[ℝ] S →L[ℝ] N) (same : ∀ v (q : C.ker), «D» v q = D' v q)
     (u b : StrongDual ℝ X) (Q : κ → S) (left : ∀ k, Q k ∈ C.ker) :
     fullShapeJetTableFor j metric e (C,«D») u b Q = fullShapeJetTableFor j metric e (C,D') u b Q := by
-  apply Prod.ext rfl
+  refine Prod.ext ?_ ?_
+  · rfl
   funext i k
   exact congrArg (metricRowCoefficient metric C (mixedStressCovector j u b))
     (same (e i) ⟨Q k,left k⟩)
@@ -316,7 +369,7 @@ theorem installedProjectedJet_bound (C₀ : S →L[ℝ] N) («D» D₀ : X →L[
       rw [hg]
       exact add_le_add (h₁.trans (mul_le_mul_of_nonneg_left (P.le_opNorm q) (by positivity)))
         (h₂.trans (mul_le_mul (D₀.le_opNorm v) ((P-P₀).le_opNorm q) (norm_nonneg _)
-          (mul_nonneg (norm_nonneg _) (norm_nonneg _))))
+          (by positivity)))
     _ = _ := by dsimp [K]; ring
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -355,7 +408,10 @@ end InstalledKernelJets
 section NativeCellJets
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 MeasureTheory Measure Manifold Bundle Filter
-open scoped ContDiff Topology Manifold ENNReal Matrix.Norms.Elementwise
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 1200000
+open scoped ContDiff Topology Manifold Matrix.Norms.Elementwise
 
 variable {V S N A P K «ι» κ : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -405,19 +461,19 @@ theorem centeredCellJet_bound (Ci : Shape) (Di : Jet) (C : Shape) («D» : Jet)
     (onto : Surjective Ci) (pivot : (rankQBlockA Ci C).IsInvertible)
     (δ : ℝ) (hδ : 0≤δ) (pay : ∀ v (q : C.ker),‖«D» v q-Di v q‖ ≤ δ*‖v‖*‖(q:S)‖) :
     ‖centeredCellJet Ci Di C «D»-Di‖ ≤ δ*‖cellKernelProjection Ci C‖ := by
-  let Π := cellKernelProjection Ci C
-  have eq : centeredCellJet Ci Di C «D»-Di=((ContinuousLinearMap.compL ℝ S S N).flip Π).comp («D»-Di) := by
+  let projK := cellKernelProjection Ci C
+  have eq : centeredCellJet Ci Di C «D»-Di=((ContinuousLinearMap.compL ℝ S S N).flip projK).comp («D»-Di) := by
     unfold centeredCellJet
     abel
   rw [eq]
-  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hδ (norm_nonneg Π))
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hδ (norm_nonneg projK))
   intro v
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro z
-  change ‖«D» v (Π z) - Di v (Π z)‖ ≤ δ*‖Π‖*‖v‖*‖z‖
+  change ‖«D» v (projK z) - Di v (projK z)‖ ≤ δ*‖projK‖*‖v‖*‖z‖
   calc
-    _ ≤ δ*‖v‖*‖Π z‖ := pay v ⟨Π z,cellKernelProjection_mem Ci C onto pivot z⟩
-    _ ≤ δ*‖v‖*(‖Π‖*‖z‖) := mul_le_mul_of_nonneg_left (Π.le_opNorm z) (by positivity)
+    _ ≤ δ*‖v‖*‖projK z‖ := pay v ⟨projK z,cellKernelProjection_mem Ci C onto pivot z⟩
+    _ ≤ δ*‖v‖*(‖projK‖*‖z‖) := mul_le_mul_of_nonneg_left (projK.le_opNorm z) (by positivity)
     _ = _ := by ring
 
 def cellPivotDomain (Ci : Shape) : Set Shape :=
@@ -439,14 +495,21 @@ private theorem cellPivotDomain_center (Ci : Shape) : Ci∈cellPivotDomain Ci :=
 private def cellJetMap (Ci : Shape) (Di : Jet) (v : RawCell) : RawCell :=
   (v.1,(v.2.1,centeredCellJet Ci Di v.2.1 v.2.2))
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem cellJetMap_smooth (Ci : Shape) (Di : Jet) (v : RawCell)
     (hp : (rankQBlockA Ci v.2.1).IsInvertible) : ContDiffAt ℝ ∞ (cellJetMap Ci Di) v := by
   have shape : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.1) v := contDiffAt_fst.comp v contDiffAt_snd
   have jet : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.2) v := contDiffAt_snd.comp v contDiffAt_snd
   have proj := (cellKernelProjection_smooth Ci v.2.1 hp).comp v shape
-  let post := (ContinuousLinearMap.compL ℝ S S N).flip
+  let post : (S →L[ℝ] S) →L[ℝ] (Shape →L[ℝ] Shape) := (ContinuousLinearMap.compL ℝ S S N).flip
+  have postSmooth := ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := S →L[ℝ] S)
+    (F := Shape →L[ℝ] Shape) (n := ∞) post
+  have hpj : ContDiffAt ℝ ∞ (fun w : RawCell => post (cellKernelProjection Ci w.2.1)) v :=
+    postSmooth.contDiffAt.comp v proj
+  have hd : ContDiffAt ℝ ∞ (fun _ : RawCell => Di) v := contDiffAt_const
+  have delta : ContDiffAt ℝ ∞ (fun w : RawCell => w.2.2-Di) v := jet.sub hd
   have rep : ContDiffAt ℝ ∞ (fun w : RawCell => centeredCellJet Ci Di w.2.1 w.2.2) v :=
-    contDiffAt_const.add ((post.contDiff.contDiffAt.comp v proj).clm_comp (jet.sub contDiffAt_const))
+    hd.add (hpj.clm_comp delta)
   exact contDiffAt_fst.prodMk (shape.prodMk rep)
 
 private def cellTimeMap {Z : Type*} (Ci : Shape) (Di : Jet) (w : RawCell×Z) : RawCell×Z :=
@@ -483,12 +546,12 @@ theorem kernelJetCell_guard {r : ℕ} (c : NativeMarkedCell r A P V S N «ι») 
     exact Filter.inter_mem (shape.tendsto ((cellPivotDomain_open Ci).mem_nhds ht.1))
       ((«near» t ht).continuousAt.tendsto (opened.mem_nhds ht.2))
   · obtain ⟨sr,sl,sh,sa⟩ := smooth
+    dsimp only [NativeMarkedCell.smoothOnGuard, kernelJetCell]
     refine ⟨fun i t ht => ?_,fun i t ht => ?_,fun t ht => ?_,fun t ht => ?_⟩
     · exact (((sr i).contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
     · exact (((sl i).contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
     · exact ((sh.contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
     · exact ((sa.contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
-
 
 private theorem cell_native_pair_eq
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V)
@@ -529,8 +592,13 @@ theorem kernelJetCell_works {r : ℕ} (c : NativeMarkedCell r A P V S N «ι»)
   let w : RawCell×NativeMarkSource r c.d := (v,c.sectionPoint (T v))
   let u (t : RawCell×NativeMarkSource r c.d) := s.chart (1,c.angle (F t))
   obtain ⟨mem,sectionSmooth,inv,dim,ker,pos,ratio,rs,ls,corr,angleSmooth,allSample,allInv,law⟩ := old
-  refine ⟨⟨inDomain,mem⟩,sectionSmooth.comp v (cellJetMap_smooth Ci Di v inDomain.1),
-    inv,dim,ker,pos,ratio,rs,ls,?_,angleSmooth.comp w (cellTimeMap_smooth Ci Di w inDomain.1),?_,?_,?_⟩
+  have ss : ContDiffAt ℝ ∞ (c.sectionPoint ∘ T) v := sectionSmooth.comp v
+    (show ContDiffAt ℝ ∞ T v from cellJetMap_smooth Ci Di v inDomain.1)
+  have oldAngle : ContDiffAt ℝ ∞ c.angle (F w) := angleSmooth
+  have aa : ContDiffAt ℝ ∞ (c.angle ∘ F) w := oldAngle.comp w
+    (show ContDiffAt ℝ ∞ F w from cellTimeMap_smooth Ci Di w inDomain.1)
+  refine ⟨⟨inDomain,mem⟩,ss,
+    inv,dim,ker,pos,ratio,rs,ls,?_,aa,?_,?_,?_⟩
   · have same := cell_native_pair_eq j metric e Ci v.2.1 Di v.2.2 inDomain.1 (u w)
       (c.right (F w)) (c.left (F w)) (fun i => (ls i).1)
     exact (congrArg (fun pair : Matrix «ι» (Fin 2) ℂ × Matrix «ι» (Fin 2) ℂ =>
@@ -578,8 +646,7 @@ theorem native_cell_kernel_jet_reserve {r : ℕ} (c : NativeMarkedCell r A P V S
   apply Metric.mem_ball.mpr
   change max (dist p x) (max (dist C Ci) (dist (centeredCellJet Ci Di C «D») Di))<ρ
   exact max_lt (hp.trans_lt toR) (max_lt (by simpa only [dist_eq_norm] using hC.trans_lt toR)
-    (by simpa only [dist_eq_norm] using dprice))
-
+    ((dist_eq_norm (centeredCellJet Ci Di C «D») Di).trans_lt dprice))
 
 /-- Shrink each nominated cell before taking a finite subcover. The common tolerance
 controls the material variable, the shape, and the derivative restricted to the current
@@ -639,7 +706,8 @@ theorem compact_native_kernel_jet_sampling {r : ℕ} (hr : 4≤r)
     have loc := max_lt_iff.mp within
     have components := max_lt_iff.mp loc.2
     have shapes : ‖C₀ x-C₀ i.val‖<η i.val/2 := by simpa only [dist_eq_norm] using components.1
-    have jets : ‖D₀ x-D₀ i.val‖<η i.val/2 := by simpa only [dist_eq_norm] using components.2
+    have jets : ‖D₀ x-D₀ i.val‖<η i.val/2 :=
+      (dist_eq_norm (D₀ x) (D₀ i.val)).symm.trans_lt components.2
     apply keep i.val p C «D»
     · exact (dist_triangle p (x:A) (i.val:A)).trans (by linarith [loc.1])
     · have triangle : ‖C-C₀ i.val‖≤‖C-C₀ x‖+‖C₀ x-C₀ i.val‖ := by
@@ -663,14 +731,17 @@ end NativeCellJets
 #print axioms native_cell_kernel_jet_reserve
 #print axioms compact_native_kernel_jet_sampling
 
+#print axioms original_mixed_operator_iff
+#print axioms originalMixedPencilIdentity_iff
 #print axioms original_mixed_operator
+#print axioms original_schur_mixed_normal_on
 #print axioms original_mixed_kernel_finrank
 #print axioms original_schur_mixed_normal
 #print axioms original_mixed_group_geometry
 
 section OutputCovariance
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 MeasureTheory Measure Manifold Bundle Filter
-open scoped ContDiff Topology Manifold ENNReal Matrix.Norms.Elementwise
+open scoped ContDiff Topology Manifold Matrix.Norms.Elementwise
 
 variable {V S N «ι» : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -710,11 +781,11 @@ private theorem angularOnKernel_shape (j : S ≃ₗ[ℝ] SymmetricSquare V) (C :
   apply (InnerProductSpace.toDual ℝ C.ker).injective
   apply ContinuousLinearMap.ext
   intro q
-  change ⟪angularOnKernel j C.ker u b,q⟫_ℝ = ⟪mixedStressRieszPencil j C u b,q⟫_ℝ
-  calc
-    _ = mixedStressCovector j u b (q:S) := InnerProductSpace.toDual_symm_apply
-    _ = _ := (show ⟪mixedStressRieszPencil j C u b,q⟫_ℝ = mixedStressCovector j u b (q:S) from
-      InnerProductSpace.toDual_symm_apply).symm
+  change (InnerProductSpace.toDual ℝ C.ker) ((InnerProductSpace.toDual ℝ C.ker).symm
+      (mixedStressPencil j C u b)) q =
+    (InnerProductSpace.toDual ℝ C.ker) ((InnerProductSpace.toDual ℝ C.ker).symm
+      (mixedStressPencil j C u b)) q
+  rfl
 
 private def normalOntoOnKernel (j : S ≃ₗ[ℝ] SymmetricSquare V) (u : StrongDual ℝ V)
     (K : Submodule ℝ S) : Prop :=
@@ -724,13 +795,14 @@ theorem same_shape_kernel_normal (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (C C' : S →L[ℝ] N) (same : C'.ker = C.ker) (u : StrongDual ℝ V)
     (onto : Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp (mixedStressRieszPencil j C))) :
     Surjective ((rankQNormalBlock (mixedStressRieszPencil j C' u)).comp (mixedStressRieszPencil j C')) := by
-  have old : normalOntoOnKernel j u C.ker := by
-    unfold normalOntoOnKernel
-    rw [angularOnKernel_shape]
-    exact onto
+  let good (K : Submodule ℝ S) (L : StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] K) : Prop :=
+    Surjective ((rankQNormalBlock (L u)).comp L)
+  have old : normalOntoOnKernel j u C.ker :=
+    (congrArg (good C.ker) (angularOnKernel_shape j C)).mpr onto
+
   have current : normalOntoOnKernel j u C'.ker := (congrArg (normalOntoOnKernel j u) same).mpr old
-  unfold normalOntoOnKernel at current
-  simpa only [angularOnKernel_shape] using current
+
+  exact (congrArg (good C'.ker) (angularOnKernel_shape j C')).mp current
 
 /-- The covector representing the same mixed functional on the original
 stress space transforms by the inverse output map. -/
@@ -765,7 +837,8 @@ theorem fullShapeJetTableFor_output_change {κ : Type*}
     fullShapeJetTableFor j metric e
       (T.toContinuousLinearMap.comp C,outputChangedJet T.toContinuousLinearMap «D») u b Q =
       fullShapeJetTableFor j metric e (C,«D») u b Q := by
-  apply Prod.ext rfl
+  refine Prod.ext ?_ ?_
+  · rfl
   funext i k
   change metricRowCoefficient metric (T.toContinuousLinearMap.comp C) (mixedStressCovector j u b)
     (T («D» (e i) (Q k))) = _
@@ -896,12 +969,13 @@ theorem compact_orthogonal_output_sampling
         (outputOrbitStress C τ z) (sg z.1) := by
     have win := installed_success_forward j metric hm e (C z.1) («D» z.1)
       (orthogonalActionEquiv z.2 hz.2) (τ z.1) (sg z.1) (elect z.1 hz.1)
+    change InstalledCubicSuccess j metric e (z.2.comp (C z.1)) (outputChangedJet z.2 («D» z.1)) (τ z.1 : S) (sg z.1)
     simpa only [orthogonalActionEquiv_map] using win
   exact compact_smooth_native_sampled_stress_cover j metric hm e hdim H
     (hB.prod isCompact_orthogonalOutputActions) (outputOrbitShape C) (outputOrbitJet «D») hc' hd'
     (outputOrbitStress C τ) (fun z => sg z.1) (ht.comp continuous_fst.continuousOn proj)
     (hs.comp continuous_fst.continuousOn proj) all g (fun z => base z.1)
-    (hbase.comp contMDiff_fst) (fun z => μ ⟨z.val.1,z.property.1⟩)
+    (hbase.comp (ContinuousLinearMap.fst ℝ A (N →L[ℝ] N)).contDiff.contMDiff) (fun z => μ ⟨z.val.1,z.property.1⟩)
     (fun z d => haar ⟨z.val.1,z.property.1⟩ d) (fun z => L ⟨z.val.1,z.property.1⟩)
     (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
 
@@ -923,7 +997,6 @@ def actualSmoothSamplingAt (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃
           (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,«D»)) ∧
             ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
               ρ < (c i).sampledStress j (s i.val).chart (p,(C,«D»)) σ a scale t
-
 
 theorem smoothNativeSamplingAt_smaller
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V)
