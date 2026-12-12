@@ -32961,6 +32961,133 @@ theorem RegisteredFailedStage.radial_room_secondary
     (radial_subcount_price site.positive sub radius _ last)
 
 #print axioms RegisteredFailedStage.radial_room_secondary
+
+private theorem radial_taylor_shrink {b d D : ℝ} (hb : 0 < b) (hd : 0 < d)
+    (le : d ≤ D) {steps terms : ℕ} (order : steps+2 ≤ terms)
+    (paid : (D/b)^terms ≤ (D/b)^steps*D^2) :
+    (d/b)^terms ≤ (d/b)^steps*d^2 := by
+  have hD := hd.trans_le le
+  let r := d/D
+  have rn : 0 ≤ r := div_nonneg hd.le hD.le
+  have ro : r ≤ 1 := (div_le_one hD).2 le
+  have split : r*D = d := div_mul_cancel₀ d hD.ne'
+  have ratio : r*(D/b) = d/b := by rw [← mul_div_assoc,split]
+  calc
+    _ = r^terms*(D/b)^terms := by rw [← mul_pow,ratio]
+    _ ≤ r^(steps+2)*((D/b)^steps*D^2) :=
+      mul_le_mul (pow_le_pow_of_le_one rn ro order) paid
+        (pow_nonneg (div_nonneg hD.le hb.le) _) (pow_nonneg rn _)
+    _ = (r*(D/b))^steps*(r*D)^2 := by rw [pow_add,mul_pow,mul_pow]; ring
+    _ = _ := by rw [ratio,split]
+
+/-- Transfer the actual fine-band Taylor allowance to the exit width.
+The divisor is the original flight radius. No third band is required
+in the room purchase. -/
+theorem RegisteredFailedStage.radial_room_taylor
+    (flight : RegisteredFlightGain P failed.state.amplitude) :
+    let k := failed.stage
+    let m := (chosen.block (k+1)).grade
+    let site := roomSite
+    let depth := nativeGridFeedbackDepth n k
+    let p := depth-520+1
+    let Q := m+3*p
+    let b := (1+32:ℝ)*site.amplitude^(blockExponent k/2-P.β-(blockExponent k/640-P.β))/128
+    let d := Real.sqrt (site.fourthExit k).δ
+    0 < b ∧ b ≤ 1 ∧ d ≤ b ∧ d^2*(d/b)^(2*p) ≤ site.amplitude^(2:ℝ) ∧
+    (d/b)^(Q+1) ≤ (d/b)^(2*p)*d^2 ∧
+    Q+1 ≤ quarticFeedbackOrder m depth ∧
+    Q+2 ≤ quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k m)
+      depth (0:Fin 2).castSucc+3 := by
+  intro k m site depth p Q b d
+  have bp : 0 < b := by
+    unfold b
+    exact div_pos (mul_pos (by norm_num) (Real.rpow_pos_of_pos site.positive _)) (by norm_num)
+  have fine : site.exponent = blockExponent k + 2*P.β := rfl
+  have smaller : d ≤ Real.sqrt site.δ := Real.sqrt_le_sqrt (site.fourthExit_width P fine).2
+  have positive : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)
+  obtain ⟨_,_,db,gain⟩ := registered_flight_grid_gain P site fine ⟨b,bp⟩ rfl flight
+  have eq : b = (1+32:ℝ)*site.amplitude^(blockExponent k/2-blockExponent k/640)/128 := by
+    unfold b
+    rw [show blockExponent k/2-P.β-(blockExponent k/640-P.β) =
+      blockExponent k/2-blockExponent k/640 by ring]
+  obtain ⟨_,_,_,_,taylor⟩ := flight.2.2 (blockExponent k+2*P.β) (Or.inr rfl)
+  obtain ⟨_,order,grade,paid⟩ := taylor m
+  refine ⟨bp,eq.trans_le flight.2.1,smaller.trans db,?_,?_,order,grade⟩
+  · exact (mul_le_mul (pow_le_pow_left₀ positive.le smaller 2)
+      (pow_le_pow_left₀ (div_nonneg positive.le bp.le)
+        (div_le_div_of_nonneg_right smaller bp.le) (2*p))
+      (pow_nonneg (div_nonneg positive.le bp.le) _) (sq_nonneg _)).trans gain
+  · apply radial_taylor_shrink bp positive smaller (by dsimp only [Q,p]; omega)
+    have delta : site.δ = site.amplitude^(blockExponent k+2*P.β) := rfl
+    rw [eq,delta]
+    exact paid
+
+#print axioms RegisteredFailedStage.radial_room_taylor
+
+/-- On the very same reference used for failure, the measured Taylor
+remainder and the masked outer variation suffice for the local square
+budget. Both derivatives of the mask are retained. -/
+theorem RegisteredFailedStage.radial_room_projection
+    (flight : RegisteredFlightGain P failed.state.amplitude)
+    (T : SymmetricTensorSection (I:=IM) (M:=M)) :
+    let k := failed.stage
+    let m := (chosen.block (k+1)).grade
+    let site := roomSite
+    let exit : Site := {(site.fourthExit k) with demand := T}
+    let p := nativeGridFeedbackDepth n k-520+1
+    let Q := m+3*p
+    let b := (1+32:ℝ)*site.amplitude^(blockExponent k/2-P.β-(blockExponent k/640-P.β))/128
+    let δ : Pos := ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩
+    ∀ (B : FixedGaussianMaterial exit) (a : X → ℝ) (sa : ContDiff ℝ ∞ a),
+    (B.width:ℝ) = Real.sqrt exit.δ →
+    ∀ (outer : X → Y) (x u v : X) (O : Set X), IsOpen O → x ∈ O → O ⊆ B.chart.target →
+    ∀ (fee A H price : ℝ) (err : ℝ≥0), 0 ≤ fee → 0 ≤ H →
+    let S := (B.masked a sa).spatialSite
+    let d := (B.width:ℝ)
+    let θ := d/b
+    let ell : Pos := ⟨d^2,pow_pos B.width.property _⟩
+    let gain := d^2*θ^(2*p)
+    let E := fee*(d^2*θ^(Q+1))
+    let G := (e:ℝ)⁻¹ • (site.reference ∘ (B.chart.symm : X → M))
+    let Δ := B.spatialSite.localReal-outer
+    let fee' := (2:ℝ)^(m+1)*A*fee
+    price+(2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H*fee' ≤ (err:ℝ) →
+    ForcingJet (m+1) ell O {x} a A →
+    ForcingJet (m+1) ell O {x} Δ E →
+    ForcingJet (m+1) ell O {x} (primaryLowered G Δ) (μ*((2^(Q+1)+2^Q)*H*E)) →
+    ForcingJet m δ O {x} (μ⁻¹ • ShapeResponse.rawHessian G) H →
+    ForcingJet m δ O {x} (fun y ↦ μ⁻¹ * (a y * incrementsCoordinateMetricVariation G outer y u v +
+      fderiv ℝ a y u * inner ℝ (primaryLowered G outer y) v +
+      fderiv ℝ a y v * inner ℝ (primaryLowered G outer y) u)) (gain*(price*‖u‖*‖v‖)) →
+    ForcingJet m δ O {x} (S.sourceProjection site.reference site.σ u v)
+      ((site.amplitude^(2:ℝ))*((err:ℝ)*‖u‖*‖v‖)) := by
+  intro k m site exit p Q b δ B a sa width outer x u v O op mem target fee A H price err hf hH
+    S d θ ell gain E G Δ fee' budget mask pos lower hess outerPrice
+  obtain ⟨bp,b1,db,discount,reserve,_⟩ :=
+    RegisteredFailedStage.radial_room_taylor failed smooth hμ hμ₁ P geometry phase₀ wave₀ flight
+  let buffer : Pos := ⟨b,bp⟩
+  have fast : (δ:ℝ) ≤ (B.width:ℝ)^2 := by
+    rw [width]
+    exact (Real.sq_sqrt (Real.rpow_nonneg exit.positive.le _)).ge
+  have enough : θ^(Q+1) ≤ θ^(2*p)*d^2 := by
+    dsimp only [θ,d]
+    rw [width]
+    exact reserve
+  have gainBound : gain ≤ site.amplitude^(2:ℝ) := by
+    dsimp only [gain,θ,d]
+    rw [width]
+    exact discount
+  have paid := Endpoint.charged_masked_projection_of_taylor B a sa e μ hμ rfl outer x u v m Q (2*p)
+    buffer δ (width.trans_le db) b1 fast O op mem target fee A H price hf hH
+    enough mask pos lower hess outerPrice
+  have nn : 0 ≤ gain := mul_nonneg (sq_nonneg _)
+    (pow_nonneg (div_nonneg B.width.property.le bp.le) _)
+  exact paid.increase ((mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget (norm_nonneg u))
+      (norm_nonneg v)) nn).trans
+    (mul_le_mul_of_nonneg_right gainBound (by positivity)))
+
+#print axioms RegisteredFailedStage.radial_room_projection
 end FailedRadialRoom
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
