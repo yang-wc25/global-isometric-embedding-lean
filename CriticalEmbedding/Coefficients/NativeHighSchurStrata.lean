@@ -448,6 +448,34 @@ private theorem ontoAfterEquiv {A B Out : Type*} (f : A → B) (e : B → Out) (
     exact ⟨a,he.1 ha⟩
   · exact fun h => he.2.comp h
 
+private theorem pricedNullityUnion {N : ℕ} (j : Fin N) (k l : RealChartSpace N → ℕ)
+    (r d c : ℕ) (U : Set (RealChartSpace N))
+    (mem : ∀ x, x ∈ U ↔ x j = 1 ∧ r ≤ k x ∧ d < c + l x)
+    (charts : ∀ m n : ℕ, ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch N),
+      {x | x j=1 ∧ k x=m ∧ l x=n}=⋃ i,(b i).image) :
+    ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch N), U=⋃ i,(b i).image := by
+  let S := {p : ℕ × ℕ // r ≤ p.1 ∧ d < c + p.2}
+  choose J cJ b images using fun s : S => charts s.val.1 s.val.2
+  letI (s : S) : Countable (J s) := cJ s
+  refine ⟨(s : S) × J s,inferInstance,fun i => b i.1 i.2,?_⟩
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨hx',high,fee⟩ := (mem x).mp hx
+    let s : S := ⟨(k x,l x),high,fee⟩
+    have h : x ∈ ⋃ i,(b s i).image := by
+      rw [← images s]
+      exact ⟨hx',rfl,rfl⟩
+    obtain ⟨i,hi⟩ := mem_iUnion.mp h
+    exact mem_iUnion.mpr ⟨⟨s,i⟩,hi⟩
+  · intro hx
+    obtain ⟨⟨s,i⟩,hi⟩ := mem_iUnion.mp hx
+    have h : x ∈ ⋃ i,(b s i).image := mem_iUnion.mpr ⟨i,hi⟩
+    rw [← images s] at h
+    obtain ⟨one,hk,hl⟩ := h
+    exact (mem x).mpr ⟨one,s.property.1.trans hk.ge,
+      lt_of_lt_of_eq s.property.2 (congrArg (fun a => c+a) hl.symm)⟩
+
 /-- All and only the actual high directions where the registered reading
 fails, covered by countably many immersed analytic branches. No upper
 bound on the branch dimensions is required at this stage. -/
@@ -480,31 +508,19 @@ theorem original_high_schur_analytic_branches (square : finrank ℝ C.ker=finran
       ontoAfterEquiv (A := Z) (B := Hom) (Out := CubicKernelCoordinates Hom) (L x) enc enc.bijective
     exact cancel.trans ((originalRegisteredPresentation_onto ang (A x)).trans
       (original_schur_normal_onto_iff W C square P (e.symm x)))
-  let S := {kl : ℕ × ℕ // r≤kl.1 ∧ finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+kl.2}
-  choose J cJ b images using fun s : S => paired_nullity_branches j A H a h s.val.1 s.val.2
-  letI (s : S) : Countable (J s) := cJ s
-  refine ⟨(s : S) × J s,inferInstance,fun i => b i.1 i.2,?_⟩
-  ext x
+  refine pricedNullityUnion j (fun x => finrank ℝ (A x).ker) (fun x => finrank ℝ (H x).ker)
+    r (finrank ℝ Z) (finrank ℝ (CubicKernelCoordinates Hom))
+    (e.symm ⁻¹' highRegisteredSchurFailure W C P (originalMaterialPivot j) r) ?_
+    (paired_nullity_branches j A H a h)
+  intro x
+  have kd : finrank ℝ (A x).ker = finrank ℝ (rightAt W C (e.symm x)) :=
+    congrArg (fun R : Submodule ℝ X => finrank ℝ R) (originalDirectionOperator_ker W C (e.symm x))
+  have bill := failure_by_nullity (H x)
   constructor
   · rintro ⟨hx,high,bad⟩
-    have ker := originalDirectionOperator_ker W C (e.symm x)
-    have fee := (failure_by_nullity (H x)).mp (fun ep => bad ((same x).mp ep))
-    let s : S := ⟨(finrank ℝ (A x).ker,finrank ℝ (H x).ker),
-      (by simpa only [A,op,ker] using high),fee⟩
-    have member : x∈{z | z j=1 ∧ finrank ℝ (A z).ker=s.val.1 ∧ finrank ℝ (H z).ker=s.val.2} :=
-      ⟨(normed x).symm.trans hx,rfl,rfl⟩
-    obtain ⟨i,hi⟩ := mem_iUnion.mp ((images s) ▸ member)
-    exact mem_iUnion.mpr ⟨⟨s,i⟩,hi⟩
-  · intro hx
-    obtain ⟨⟨s,i⟩,hi⟩ := mem_iUnion.mp hx
-    have member : x∈{z | z j=1 ∧ finrank ℝ (A z).ker=s.val.1 ∧ finrank ℝ (H z).ker=s.val.2} :=
-      (images s).symm ▸ (mem_iUnion.mpr ⟨i,hi⟩)
-    have high : r≤finrank ℝ (A x).ker := member.2.1.symm ▸ s.property.1
-    have fee : finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+finrank ℝ (H x).ker :=
-      member.2.2.symm ▸ s.property.2
-    exact ⟨(normed x).trans member.1,
-      (show (A x).ker=rightAt W C (e.symm x) from originalDirectionOperator_ker W C _) ▸ high,
-      fun sur => (failure_by_nullity (H x)).mpr fee ((same x).mpr sur)⟩
+    exact ⟨(normed x).symm.trans hx,high.trans kd.ge,bill.mp (fun ep => bad ((same x).mp ep))⟩
+  · rintro ⟨hx,high,fee⟩
+    exact ⟨(normed x).trans hx,high.trans kd.le,fun sur => bill.mpr fee ((same x).mpr sur)⟩
 
 /-- A forbidden immersed patch of a given dimension cuts out every
 analytic branch of that dimension or larger. A larger branch is sliced
