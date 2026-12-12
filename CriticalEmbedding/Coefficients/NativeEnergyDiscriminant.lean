@@ -259,8 +259,42 @@ private theorem closed_retained_section {X Y : Type*} [TopologicalSpace X] [Topo
   have cont : Continuous ι₀ := (continuous_subtype_val.prodMk continuous_const).subtype_mk _
   exact h.preimage cont
 
-private theorem outside_pair_projections {X Y : Type*} (S : Set (X × Y)) (p : X × Y)
-    (h : p ∉ S) : (p.1,p.2) ∉ S := h
+private def graphProjection
+    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (S : X → Prop) (A : Z × X × Y → Prop) (B : Set (X × Y))
+    (Δ : Set {p : {a : X // S a} × Y // (p.1.val,p.2) ∉ B})
+    (P : {p : {a : X // S a} × Y // (p.1.val,p.2) ∉ B} → Z → Prop)
+    (hS : ∀ a : {u // A u}, S a.val.2.1)
+    (test : ∀ p : {p : {a : X // S a} × Y // (p.1.val,p.2) ∉ B}, p ∈ Δ ↔ ∃ z, P p z)
+    (relation : ∀ (p : {p : {a : X // S a} × Y // (p.1.val,p.2) ∉ B}) z, A (z,p.val.1.val,p.val.2) ↔ P p z)
+    (mark : Δ → Z) (chosen : ∀ p : Δ, P p.val (mark p))
+    (uniqueMark : ∀ (p : Δ) z, P p.val z → z = mark p)
+    (cm : Continuous mark) :
+    {a : {u // A u} // a.val.2 ∉ B} ≃ₜ Δ := by
+  let pr (a : {a : {u // A u} // a.val.2 ∉ B}) :
+      {p : {a : X // S a} × Y // (p.1.val,p.2) ∉ B} :=
+    ⟨(⟨a.val.val.2.1,hS a.val⟩,a.val.val.2.2),a.property⟩
+  have cpr : Continuous pr := by
+    have cp : Continuous (fun a : {a : {u // A u} // a.val.2 ∉ B} => a.val.val.2) :=
+      continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)
+    exact (((continuous_fst.comp cp).subtype_mk _).prodMk (continuous_snd.comp cp)).subtype_mk _
+  have recorded (a : {a : {u // A u} // a.val.2 ∉ B}) : P (pr a) a.val.val.1 :=
+    (relation (pr a) a.val.val.1).mp a.val.property
+  let forward (a : {a : {u // A u} // a.val.2 ∉ B}) : Δ :=
+    ⟨pr a,(test (pr a)).mpr ⟨a.val.val.1,recorded a⟩⟩
+  let back (p : Δ) : {a : {u // A u} // a.val.2 ∉ B} :=
+    ⟨⟨(mark p,p.val.val.1.val,p.val.val.2),(relation p.val (mark p)).mpr (chosen p)⟩,p.val.property⟩
+  refine ⟨⟨forward,back,?_,?_⟩,cpr.subtype_mk _,?_⟩
+  · intro a
+    apply Subtype.ext
+    apply Subtype.ext
+    refine Prod.ext ?_ rfl
+    exact (uniqueMark (forward a) a.val.val.1 (recorded a)).symm
+  · intro p
+    rfl
+  · have cp : Continuous (fun p : Δ => p.val.val) := continuous_subtype_val.comp continuous_subtype_val
+    exact ((cm.prodMk ((continuous_subtype_val.comp (continuous_fst.comp cp)).prodMk
+      (continuous_snd.comp cp))).subtype_mk _).subtype_mk _
 
 private theorem outside_zero_section {X Y : Type*} [Zero Y]
     (S : Set (X × Y)) (q : X × Y) (h : q.2 = 0) (hq : q ∉ S) : (q.1,(0 : Y)) ∉ S := by
@@ -299,40 +333,16 @@ def retainedEnergyDiscriminantEquiv
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) : BigJ ≃ₜ BigΔ := by
-  let pr (p : BigJ) : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)) := by
-    let y : EnergyInc := p.val
-    let a : SphereFam := ⟨y.val.2.1,fun i => (y.property.1 i).1⟩
-    refine ⟨(a,y.val.2.2),?_⟩
-    change (y.val.2.1,y.val.2.2) ∉ Bad IdP
-    exact outside_pair_projections (Bad IdP) y.val.2 p.property
-  have cpr : Continuous pr := ((incidenceEnergyParameter_continuous (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).comp
-    continuous_subtype_val).subtype_mk _
-  have recorded (p : BigJ) : AtMark (pr p).val.1.val (pr p).val.2 p.val.val.1 :=
-    (nonpolar_iff_root (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c R (pr p) p.val.val.1).mp p.val.property
-  let forward (p : BigJ) : BigΔ := ⟨pr p,
-    (in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c R basis (pr p)).mpr ⟨p.val.val.1,recorded p⟩⟩
-  let μ : BigΔ → Marks := discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
-  have mu (p : BigΔ) : AtMark p.val.val.1.val p.val.val.2 (μ p) :=
-    mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p
-  let back (p : BigΔ) : BigJ :=
-    ⟨⟨(μ p,p.val.val.1.val,p.val.val.2),(nonpolar_iff_root (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c R p.val (μ p)).mpr (mu p)⟩,p.val.property⟩
-  have cm := mark_continuous (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
-    (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis)
-  refine ⟨⟨forward,back,?_,?_⟩,cpr.subtype_mk _,?_⟩
-  · intro p
-    apply Subtype.ext
-    apply Subtype.ext
-    refine Prod.ext ?_ rfl
-    exact (mark_unique (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis (forward p) p.val.val.1
-      (recorded p)).symm
-  · intro p
-    rfl
-  · let cp : Continuous (fun p : BigΔ => p.val.val) := continuous_subtype_val.comp continuous_subtype_val
-    exact ((cm.prodMk ((continuous_subtype_val.comp (continuous_fst.comp cp)).prodMk
-      (continuous_snd.comp cp))).subtype_mk _).subtype_mk _
+  exact graphProjection (X := FourColumnFamily n (Nrm x)) (Y := Pol) (Z := Marks)
+    (fun v => ∀ i, ‖v i‖ = R i) (admissible z.oldRows K Rows c R) (Bad IdP) BigΔ
+    (fun p μ => AtMark p.val.1.val p.val.2 μ) (fun a i => (a.property.1 i).1)
+    (in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis)
+    (nonpolar_iff_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)
+    (discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis)
+    (mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis)
+    (mark_unique (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis)
+    (mark_continuous (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
+      (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis))
 
 /-- The same retained mark with its zero-polynomial constraint forgotten. -/
 def retainedIncidenceInclusion (p : SmallJ) : BigJ := ⟨p.val.val,p.property⟩
@@ -348,16 +358,22 @@ private def smallJReorder : SmallJ ≃ₜ {y : BigJ // y.val.val.2.2=0} where
   continuous_toFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
   continuous_invFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
 
-private def smallΔReorder : SmallΔ ≃ₜ {p : BigΔ // p.val.val.2=0} where
-  toFun p := ⟨retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p,rfl⟩
+private def reorderZeroSection {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y]
+    (S G : Set (X × Y)) :
+    {x : {a : X // (a,(0 : Y)) ∉ S} // (x.val,(0 : Y)) ∉ G} ≃ₜ
+      {p : {b : {q : X × Y // q ∉ S} // b.val ∉ G} // p.val.val.2 = 0} where
+  toFun x := ⟨⟨⟨(x.val.val,0),x.val.property⟩,x.property⟩,rfl⟩
   invFun p :=
-    ⟨⟨p.val.val.val.1,outside_zero_section LargeBad p.val.val.val p.property p.val.val.property⟩,
-      outside_zero_section LargeG p.val.val.val p.property p.val.property⟩
+    ⟨⟨p.val.val.val.1,outside_zero_section S p.val.val.val p.property p.val.val.property⟩,
+      outside_zero_section G p.val.val.val p.property p.val.property⟩
   left_inv _ := rfl
   right_inv p := Subtype.ext (Subtype.ext (Subtype.ext (Prod.ext rfl p.property.symm)))
   continuous_toFun := ((((continuous_subtype_val.comp continuous_subtype_val).prodMk continuous_const).subtype_mk _).subtype_mk _).subtype_mk _
   continuous_invFun := ((continuous_fst.comp (continuous_subtype_val.comp
     (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _).subtype_mk _
+
+private def smallΔReorder : SmallΔ ≃ₜ {p : BigΔ // p.val.val.2=0} :=
+  reorderZeroSection (X := SphereFam) (Y := Pol) LargeBad LargeG
 
 private def restrictHomeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) (S : Set X) (T : Set Y) (eq : ∀ x,x∈S ↔ e x∈T) : S ≃ₜ T where
