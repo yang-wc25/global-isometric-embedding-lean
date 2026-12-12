@@ -8,6 +8,7 @@ filling with both components. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function NestedCarrierResolution NestedNormalFlags
 open SignedNormalChainComparison NormalProductHomology SignedSubspaceChains
@@ -16,22 +17,22 @@ open scoped Classical BigOperators
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
 local notation "R" => rooms τ N
 local notation "S" => diagonal τ N
-local notation "T" => RelativeCarrierResolution.cutAt G R c
+local notation "T" => columnAt G R c
 local notation "dS" => totalD τ N
-local notation "dT" => RelativeCarrierResolution.cutBoundary G R c
+local notation "dT" => columnBoundary G R c
 
 private theorem cyclic_slot {n r k : ℕ} (deg : r+k=n+1) (p : Signed τ N r k) (cl : SignedColumnCycle τ N r k p) :
     BelowRow r (dS n (signedSlot τ N r k deg p)).val := by
   apply (signedD_below τ N _ (signedSlot_below τ N deg p)).tighten
   intro j
   cases k with
-  | zero => exact (dS n _).property r j (by omega)
+  | zero => exact (dS n (signedSlot τ N r 0 deg p)).property r j (by omega)
   | succ k =>
     by_cases eq : j=k
     · subst j
       rw [signedD_read τ N _ (signedSlot_below τ N deg p),signedSlot_at,
         show verticalD τ N r k p=0 from cl,smul_zero]
-    · exact (dS n _).property r j (by omega)
+    · exact (dS n (signedSlot τ N r (k+1) deg p)).property r j (by omega)
 
 variable (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
   (entry : ∀ i,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
@@ -40,11 +41,11 @@ variable (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
 local notation "E" => NestedFlagTransport.elected τ G N sq fr entry edge off
 local notation "F" => cutValue τ G N E
 local notation "L" => leading τ G N E
-local notation "Pair" n => CyclePair τ G N E n
+local notation:max "Pair" n:arg => CyclePair τ G N E n
 local notation "rem" => CyclePair.remove τ G N E
 local notation "band" => PairBelow τ G N E
 variable (iso : ∀ i k,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
-variable (law : ChainLaw τ G N E)
+variable (law : ChainLaw τ G N (NestedFlagTransport.elected τ G N sq fr entry edge off))
 
 include iso in
 theorem clear_target_column {n r : ℕ} (x : Pair n) (src : BelowRow r x.source.val)
@@ -97,12 +98,12 @@ theorem remove_column {n r : ℕ} (x : Pair n) (bound : band (r+1) x) :
   obtain ⟨a,ha,clear⟩ := clear_source_column τ G N sq fr entry edge off iso law x bound
   let y := rem law x a 0
   have hy : band (r+1) y := remove_below τ G N E law bound a ha 0 (fun _ _ _ => rfl)
-  obtain ⟨u,v,done⟩ := clear_target_column τ G N sq fr entry edge off iso law y clear hy.2
+  obtain ⟨u,v,cleared⟩ := clear_target_column τ G N sq fr entry edge off iso law y clear hy.2
   refine ⟨a+u,v,?_⟩
-  change band r (rem law (rem law x a 0) u v) at done
-  rwa [CyclePair.remove_twice,zero_add] at done
+  change band r (rem law (rem law x a 0) u v) at cleared
+  rwa [CyclePair.remove_twice,zero_add] at cleared
 
-include iso in
+include iso law in
 theorem cone_filling_below {n : ℕ} (j : ℕ) (x : Pair n) (bound : band j x) :
     ∃ a : S (n+1),∃ b : T (n+2),dS n a=x.source ∧ dT (n+1) b=x.target-F (n+1) a := by
   induction j generalizing x with
@@ -119,7 +120,7 @@ theorem cone_filling_below {n : ℕ} (j : ℕ) (x : Pair n) (bound : band j x) :
     · rw [map_add,hu]; abel
     · rw [map_add,hv,map_add]; abel
 
-include iso in
+include iso law in
 theorem cone_filling {n : ℕ} (x : Pair n) :
     ∃ a : S (n+1),∃ b : T (n+2),dS n a=x.source ∧ dT (n+1) b=x.target-F (n+1) a := by
   apply cone_filling_below τ G N sq fr entry edge off iso law (n+2) x
@@ -129,5 +130,10 @@ theorem cone_filling {n : ℕ} (x : Pair n) :
     by_cases low : k<c
     · exact x.target.property.1 r k low
     · exact x.target.val.property r k (by omega)
+
+#print axioms clear_target_column
+#print axioms remove_column
+#print axioms cone_filling_below
+#print axioms cone_filling
 
 end CriticalEmbedding.Coefficients.NestedThomTargetLifts
