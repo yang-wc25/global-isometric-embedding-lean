@@ -206,7 +206,6 @@ local notation "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 
@@ -300,7 +299,7 @@ theorem MaterialKernelPatch.moving_signed_patch_at
     intro zero
     have notZero : («π» (t,enc τ)).val.2.1.snd≠0 := by simpa only [physical] using nz
     apply notZero
-    let nat := P.nativeStressAtMark b q a ha imm
+    let nat := P.intrinsicStressAtMark b q a ha imm
     change (nat (P.varyingStressEquiv b q a ha q a ha imm (enc.symm (enc τ)))).val=0
     simp only [enc.symm_apply_apply,zero,map_zero,Submodule.coe_zero]
   obtain ⟨onto,chooseGroup⟩ := fiber

@@ -199,7 +199,6 @@ local notation "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 
@@ -218,7 +217,7 @@ def MaterialKernelPatch.movingSignedValue (q : Parameter) (a : ChartSpace) (ha :
   let s := MarkAt p x
   let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) p,x) hx)
   let e := P.varyingStressEquiv b q a ha p x hx imm
-  let Q := P.nativeStressAtMark b p x hx imm (e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm v))
+  let Q := P.intrinsicStressAtMark b p x hx imm (e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm v))
   sign * originalSquare (I := IM) (AtMark x).1 (cot u) Q.val
 
 section Program
@@ -286,7 +285,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_floors
   let left (w : Z) (i : G×Fin 96) := L.left i.1 w i.2
   have leftInd (w : Z) (hw : w∈K) : LinearIndependent ℝ (left w) := by
     let e := enc.symm.trans ((P.varyingStressEquiv b q a ha w.1.1 w.1.2 (hx w hw) imm).trans
-      (P.nativeStressAtMark b w.1.1 w.1.2 (hx w hw) imm))
+      (P.intrinsicStressAtMark b w.1.1 w.1.2 (hx w hw) imm))
     exact LinearIndependent.of_comp e.toLinearMap (actual w hw).1.1
   obtain ⟨κ,pos,low⟩ := moving_table_floor K compact value left L.weakValues L.columns signed
     (fun i => ((L.smooth i.1).2.2 i.2).continuousOn.mono sub) leftInd

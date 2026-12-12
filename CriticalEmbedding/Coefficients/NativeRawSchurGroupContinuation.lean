@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
 import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
 
 /-! Continue all signed Schur groups over the actual rotation, material
@@ -10,6 +11,29 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+
+section RawBasisTransfer
+
+variable {A B Idx : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+
+private theorem raw_basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R : Submodule ℝ B)
+    (b : Module.Basis Idx ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
+    ∃ c : Module.Basis Idx ℝ R,∀ i,(c i:B)=e (b i:A) := by
+  have hit : L.map e.toLinearMap=R := by
+    ext z
+    obtain ⟨x,rfl⟩ := e.surjective z
+    constructor
+    · rintro ⟨y,hy,eq⟩
+      exact (members x).mp (e.injective eq ▸ hy)
+    · intro h
+      exact ⟨x,(members x).mpr h,rfl⟩
+  let F := (L.equivMapOfInjective e.toLinearMap e.injective).trans (LinearEquiv.ofEq _ _ hit)
+  refine ⟨b.map F,?_⟩
+  intro i
+  rw [Module.Basis.map_apply] <;> rfl
+
+end RawBasisTransfer
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -82,6 +106,13 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+private abbrev rawContinuationPair (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (v : ((M × Icc (0:ℝ) 1) × Torus (n/20))) (p : Parameter) (i : Label) (j : Fin 2) : normalSpace (I := IM) f v.1.1 :=
+  (normalSpace (I := IM) f v.1.1).orthogonalProjectionOnto
+    (materialSpray (f := f) radius B (materialRawDecode (n := n) p) (spraySlow ord v.1) i
+      (sprayTwoReads z v i j))
+
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -108,8 +139,8 @@ def MaterialKernelPatch.fixedValueGroupData {K : Type*} (U : Set ((Parameter×Ch
     (u : G → (Parameter×ChartSpace)×K → Cov) (r : G → (Parameter×ChartSpace)×K → Fin 2 → Cov)
     (l : G → (Parameter×ChartSpace)×K → Fin 96 → K) : Prop :=
   ∀ p p' x,(p,x)∈P.rawSource → (p',x)∈P.rawSource →
-    (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0 =
-      materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
+    (∀ i,rawContinuationPair z (f := f) ord radius B (μ x) p i 0 =
+      rawContinuationPair z (f := f) ord radius B (μ x) p' i 0) →
     ∀ v,let c := ((p,x),v); let c' := ((p',x),v)
         (c∈U ↔ c'∈U) ∧ ∀ j,u j c=u j c' ∧ r j c=r j c' ∧ l j c=l j c'
 
@@ -127,7 +158,7 @@ def MaterialKernelPatch.rawSchurGroupAt (q : Parameter) (a : ChartSpace) (ha : (
   let W' := Forms b P s
   let e := P.varyingStressEquiv b q a ha p x hx imm
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
-  let native := P.nativeStressAtMark b p x hx imm
+  let native := P.intrinsicStressAtMark b p x hx imm
   let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) p,x) hx)
   LinearIndependent ℝ (fun i : G×Fin 96 => native (e (enc.symm (l i.1 i.2)))) ∧
     (∀ Q v₁ v₂,pencilAt W' C' v₁ v₂ Q=HeldPencil.bilinear
@@ -137,6 +168,7 @@ def MaterialKernelPatch.rawSchurGroupAt (q : Parameter) (a : ChartSpace) (ha : (
       finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
       ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=e (enc.symm (l j i))
 
+set_option maxHeartbeats 1600000 in
 /-- The implicit-function selection is made on the space of pencil
 operators before composition with the actual raw and material map.
 This gives equality along zeroth-value fibers of every continued row,
@@ -198,7 +230,13 @@ theorem MaterialKernelPatch.raw_signed_group_window
     have hx : w.1∈P.rawSource := hw.1.1
     refine ⟨hx,?_⟩
     intro s k C' W' e enc' native cot
-    obtain ⟨polar,_,signed⟩ := (P.compression_pencil_reads b w.1.1 s hx imm).choose_spec
+    let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx
+    let H := HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1)
+    have polar (Q : C'.ker) (u₁ v₁ : Cov) :
+        pencilAt W' C' u₁ v₁ Q = H (native Q).val (cot u₁) (cot v₁) :=
+      (P.toOriginalForm_apply b s hs Q.val u₁ v₁).trans
+        (congrArg (packetPolarRow k.1 (cot u₁) (cot v₁))
+          (P.nativeStressAtMark_eq_tensor b w.1.1 w.1.2 hx imm Q).symm)
     obtain ⟨ind,rows⟩ := groups (read w) hw.2
     let fwd := enc.symm.trans (e.trans native)
     have indNative := ind.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective)
@@ -210,35 +248,23 @@ theorem MaterialKernelPatch.raw_signed_group_window
     obtain ⟨kerEq,eval⟩ := actual w.1.1 w.1.2 hx u'
     have value (η : Cov) (Q : C₀.ker) :
         (cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)).symm (T η) Q=pencilAt W' C' u' η (e Q) := eval η Q
-    have actualSign : 0<sign*kernelForm W' C' (e (enc.symm w.2)) u' u' := by
-      change 0 < sign * pencilAt W' C' u' u' (e (enc.symm w.2))
-      rw [← value u' (enc.symm w.2)]
-      exact positive
+    let Q₀ := e (enc.symm w.2)
+    have diag := (value u' (enc.symm w.2)).trans
+      ((polar Q₀ u' u').trans (HeldPencil.bilinear_diagonal
+        (Stress.referenceNormalSprayStressQuadratic IM M k.1)
+        (native Q₀).val (cot u')))
     refine ⟨inPlane,unit,?_,?_,?_,?_⟩
-    · apply (signed (native (e (enc.symm w.2))) u' sign).mp
-      change 0 < sign * kernelForm W' C' (native.symm (native (e (enc.symm w.2)))) u' u'
-      rw [native.symm_apply_apply]
-      exact actualSign
-    · change finrank ℝ (rightAt W' C' u') = 96
-      rw [← kerEq]
-      exact corank
+    · exact lt_of_lt_of_eq positive (congrArg (fun t : ℝ => sign*t) diag)
+    · exact (congrArg (fun R : Submodule ℝ Cov => finrank ℝ R) kerEq).symm.trans corank
     · intro i
-      change r j (read w) i ∈ rightAt W' C' u'
-      rw [← kerEq]
-      exact right i
-    · have relate (Q : C₀.ker) : Q∈(signedLeftReading T).ker ↔ e Q∈leftAt W' C' u' := by
-        constructor
-        · intro h
-          change (kernelForm W' C').flip u' (e Q)=0
-          apply LinearMap.ext
-          intro η
-          exact (value η Q).symm.trans (DFunLike.congr_fun (show signedLeftReading T Q=0 from h) η)
-        · intro h
-          change signedLeftReading T Q=0
-          apply LinearMap.ext
-          intro η
-          exact (value η Q).trans (DFunLike.congr_fun (show (kernelForm W' C').flip u' (e Q)=0 from h) η)
-      obtain ⟨out,back⟩ := basis_of_left_equivalence e (signedLeftReading T).ker (leftAt W' C' u') basis relate
+      exact Eq.mp (congrArg (fun R : Submodule ℝ Cov => r j (read w) i ∈ R) kerEq) (right i)
+    · let LT₀ := signedLeftReading (K := C₀.ker) T
+      have relate (Q : C₀.ker) : Q∈LT₀.ker ↔ e Q∈leftAt W' C' u' := by
+        have h : LT₀ Q = (kernelForm W' C').flip u' (e Q) :=
+          LinearMap.ext fun η => value η Q
+        exact ⟨fun h₀ => h.symm.trans h₀,fun h₀ => h.trans h₀⟩
+      obtain ⟨out,back⟩ := raw_basis_of_left_equivalence e LT₀.ker
+        (leftAt W' C' u') basis relate
       exact ⟨out,fun i => (back i).trans (congrArg e (repr i))⟩
 
 end MaterialPatchProofs
