@@ -35390,3 +35390,374 @@ end OriginalRegisterReading
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open scoped Classical ContDiff Topology BigOperators NNReal
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M]
+
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open NewBatch01 NewBatch06 Correction.IntegerCarriers
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
+local notation "Model" => CriticalEmbedding.E n
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,Model)
+set_option maxHeartbeats 7200000
+set_option synthInstance.maxHeartbeats 250000
+set_option maxRecDepth 12000
+
+open GaussianPrimary Metric
+open scoped MeasureTheory
+@[reducible] private local instance (priority := 2500) registeredJoinRiemannianENorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+variable {L : Type*} [Fintype L] {h : ℕ}
+  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+
+local notation "Pos" => {s:ℝ // 0<s}
+local notation "X" => CriticalEmbedding.E n
+
+local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
+
+/-- Stack the actual fields, keeping their original wavelengths. Only
+the integer names are changed to make the two alphabets disjoint. -/
+def registered_band_weight (U : Fin 2 → Weight) : Weight :=
+  let I := Σ t : Fin 2, Fin (U t).weight.count
+  let read := (Fintype.equivFin I).symm
+  let W : QuarticWeight n M :=
+    ⟨Fintype.card I, (U 0).weight.mean + (U 1).weight.mean,
+      fun a => (U (read a).1).weight.realField (read a).2,
+      fun a => (U (read a).1).weight.imagField (read a).2,
+      (U 0).weight.meanSmooth.add (U 1).weight.meanSmooth,
+      fun a => (U (read a).1).weight.realSmooth (read a).2,
+      fun a => (U (read a).1).weight.wavelength (read a).2⟩
+  ⟨W,sampledPrimaryLabel⟩
+
+theorem registered_band_weight_field (U : Fin 2 → Weight) :
+    (registered_band_weight U).weight.field = (U 0).weight.field + (U 1).weight.field := by
+  let I := Σ t : Fin 2, Fin (U t).weight.count
+  let read := (Fintype.equivFin I).symm
+  let field := fun p : I => (U p.1).weight.realField p.2
+  unfold QuarticWeight.field
+  change (U 0).weight.mean + (U 1).weight.mean + (∑ a, field (read a)) = _
+  rw [read.sum_comp field]
+  dsimp only [I,field]
+  rw [Fintype.sum_sigma,Fin.sum_univ_two]
+  abel
+
+#print axioms registered_band_weight_field
+
+/-- Form one physical cover and pay for it by the sum of the two
+active counts. The actual buffer membership follows the same readout. -/
+theorem registered_band_cover [DecidableEq L]
+    {site : Site} {owner : M → L} {r : ℝ}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare Model} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {H : L → Type*} {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)}
+    (R : ∀ p : M, OriginalSpatialSiteRoom (h:=h) site (owner p) tensor metric
+      (laws (owner p)) (bodies (owner p)) r p) (E₀ : ReachedGaussianPartition R)
+    (U : Fin 2 → Weight) (src : ∀ t, Fin (U t).weight.count → FixedGaussianMaterial site)
+    (geometry : ∀ t, Fin (U t).weight.count → L × Model × StrongDual ℝ Model)
+    (room : ∀ t, Fin (U t).weight.count → ↥E₀.labels)
+    (ph : Fin 2 → (ℕ⊕ℕ) → M → ℝ) (wv : Fin 2 → (ℕ⊕ℕ) → ℝ)
+    (cover : ∀ t, MixedPrimaryCover (site.withMaterialPhases (ph t) (wv t)) (U t))
+    (rate loss : ℝ≥0)
+    (paid : ∀ t, (cover t).countRate = rate ∧ (cover t).loss = loss ∧
+      E₀.ChargedBufferedLayout R (cover t) (src t) (geometry t) (room t))
+    (phase : (ℕ⊕ℕ) → M → ℝ) (wave : (ℕ⊕ℕ) → ℝ) :
+    let W := registered_band_weight U
+    let I := Σ t : Fin 2, Fin (U t).weight.count
+    let read : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
+    let source := fun p : I => (cover p.1).source p.2
+    let body := fun p : I => (cover p.1).body p.2
+    let joined := fun p : I => src p.1 p.2
+    let geom := fun p : I => geometry p.1 p.2
+    let rooms := fun p : I => room p.1 p.2
+    ∃ P : MixedPrimaryCover (site.withMaterialPhases phase wave) W,
+      P.source = source ∘ read ∧ P.body = body ∘ read ∧ P.countRate = 2*rate ∧ P.loss = loss ∧
+      E₀.ChargedBufferedLayout R P (joined ∘ read) (geom ∘ read) (rooms ∘ read) := by
+  intro W I read source body joined geom rooms
+  have count (o : L) (z : Model) (seen : z ∈ site.obs o) :
+      ((activeIntegerPacketModes site.chart (source ∘ read) (body ∘ read) o z).card:ℝ) ≤
+        ((2*rate:ℝ≥0):ℝ)*site.amplitude^(-(loss:ℝ)) := by
+    let row := fun t => activeIntegerPacketModes site.chart (cover t).source (cover t).body o z
+    let all := (Finset.univ : Finset (Fin 2)).sigma row
+    let active := activeIntegerPacketModes site.chart (source ∘ read) (body ∘ read) o z
+    have subset : active ⊆ all.image read.symm := by
+      intro l hl
+      refine Finset.mem_image.mpr ⟨read l,?_,read.symm_apply_apply l⟩
+      exact Finset.mem_sigma.mpr ⟨Finset.mem_univ _,Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _,(Finset.mem_filter.mp hl).2⟩⟩
+    have size : active.card ≤ all.card := (Finset.card_le_card subset).trans Finset.card_image_le
+    have bound (t : Fin 2) : ((row t).card:ℝ) ≤ (rate:ℝ)*site.amplitude^(-(loss:ℝ)) := by
+      rw [← (paid t).1,← (paid t).2.1]
+      exact (cover t).count o z seen
+    calc
+      _ ≤ (all.card:ℝ) := by exact_mod_cast size
+      _ = ∑ t : Fin 2, ((row t).card:ℝ) := by simp only [all,Finset.card_sigma,Nat.cast_sum]
+      _ ≤ ∑ _t : Fin 2, (rate:ℝ)*site.amplitude^(-(loss:ℝ)) := Finset.sum_le_sum (fun t _ => bound t)
+      _ = _ := by rw [Fin.sum_univ_two]; push_cast; ring
+  let P : MixedPrimaryCover (site.withMaterialPhases phase wave) W :=
+    ⟨source ∘ read,body ∘ read,fun a => Sum.inl a.val,
+      fun a => (cover (read a).1).closed (read a).2,
+      fun a => (cover (read a).1).realBody (read a).2,
+      fun a => (cover (read a).1).imagBody (read a).2,
+      fun _ => Or.inl rfl,2*rate,loss,count⟩
+  refine ⟨P,rfl,rfl,rfl,rfl,?_,?_⟩
+  · intro l
+    exact (paid (read l).1).2.2.1 (read l).2
+  · intro l
+    exact (paid (read l).1).2.2.2 (read l).2
+
+#print axioms registered_band_cover
+
+section OriginalRegisterReading
+open SignedPencils SignedPencils.P03 SignedPencils.P04
+open Module MeasureTheory GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.PulseStageMetricBudget Installation.TerminalShapeBudget Incidence.ActualCopies
+open scoped AtlasParameterInstances
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+variable {pos : 0<n} {inv : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos} {Nmin : Fin 2 → ℕ}
+  {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
+  {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+  {d ds : RetainedSite n (inv.beforePulse+1) → M → ℝ} {ε δ : ℝ}
+  {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((inv.beforePulse+1)*colors n) → ℝ}
+  {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
+  {fields : ReferencePulseFields (f:=f) weight weak}
+  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+  {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f:=f)
+    (materialPulseInterval 4).2.1.le (fun (_:OldLine n) (_:M×ℝ) ↦ (1:ℝ)) B}
+  {parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+  {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))}
+  {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+  {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart : L → M} {r δ₁ : ℝ}
+  {δpos : 0 < δ₁} {δsmall : δ₁ ≤ r}
+
+local notation "momentCore" idx =>
+  nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)
+    B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
+local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
+local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
+local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
+  weight (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
+
+variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
+  (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+  (fun _ _ k ↦ nativeSamplingUnitBall k) r}
+variable (fullBank : cbk.Anchors δ₁ δpos δsmall)
+
+
+set_option maxHeartbeats 12000000
+set_option synthInstance.maxHeartbeats 420000
+set_option maxRecDepth 18000
+
+/-- A single globally indexed primary. The matrix election uses exactly
+the same keys as the two original radial packets and both phase tables. -/
+theorem registered_joined_radial_window [DecidableEq L]
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {radius : ℝ}
+    (Rᵣ : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
+    (Eᵣ : ReachedGaussianPartition Rᵣ)
+    (trace : ∀ p, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (Rᵣ p) true)
+    (order p N sheets degree slots:ℕ) (C₀:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (x:Fin 2→ℝ) (band:∀t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
+    (step:Fin 2→{s:ℝ//0<s})
+    (spacing:∀t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
+    (w:{s:ℝ//0<s})
+    (widthEq:(w:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+    (within:∀t,Real.sqrt (site.amplitude^(x t))≤(w:ℝ))
+    (bumps:Eᵣ.PhysicalBumps Rᵣ w) (wide:∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (cut:∀i:↥Eᵣ.labels,(Rᵣ i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate)
+    (early:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.PolynomialGaussianBounds radius rate value)
+    (admitted:∀t i a,Eᵣ.admitsBand Rᵣ order par (x t) site.amplitude i a)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1)
+    (A δ₀ fee : ℝ) (hA : 1 ≤ A) (hδ : 0 < δ₀) (feeNN : 0 ≤ fee) (vNN : 0 ≤ value)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ₀ A)
+    (carried : ∀ o:L, tsupport (site.atlas.part o) ⊆ site.window o)
+    (hJ : 1 ≤ N)
+    (joint : ∀ i : ↥Eᵣ.labels, ∀ T ⊆ (Rᵣ i.val).packet.window,
+      (Rᵣ i.val).packet.JointCoefficientPrice N w T fee) :
+    let price := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    let bill := fee*price + value*price^3
+    let priceOne : 1 ≤ price := (compact_material_native_transition_price site.atlas.chart
+      site.atlas.smoothChart site.window (fun k => (site.closed k).isCompact) site.inside 2).choose_spec.1.trans
+        (le_max_right _ _)
+    let priceNN := zero_le_one.trans priceOne
+    let billNN : 0 ≤ bill := add_nonneg (mul_nonneg feeNN priceNN) (mul_nonneg vNN (pow_nonneg priceNN 3))
+    let entry := (registered_wide_word_entry par A δ₀ site.atlas.radius bill hA hδ
+      site.atlas.radius_pos billNN).2.2.choose
+    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+    let C₁ := A*factor
+    let e := blockExponent stage
+    let h₀ := site.amplitude
+    let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    let halo := span*h₀^(e/2-par.β)
+    let big := factor*Real.sqrt (h₀^e)
+    let d:=fun t:Fin 2=>(⟨Real.sqrt (h₀^(x t)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩:{s:ℝ//0<s})
+    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Key:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val) center
+      (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
+    let own := fun a : Key => owner a.2.1.val
+    let ref := fun (a k : Key) => site.chart (own k) ((site.chart (own a)).symm (center a))
+    let baseRadius := ((n:ℝ)+1)*Real.sqrt (h₀^e)
+    let sheet := fun a : Key => (trace a.2.1.val).registered_sheet (anchors:=fullBank) a.2.2.1.1
+    1 ≤ price ∧ 0 < entry ∧ entry ≤ 1 ∧ (h₀ ≤ entry →
+    0 ≤ halo ∧ halo ≤ (w:ℝ) ∧ ∃ b : Pos, (b:ℝ) = big ∧
+    (site.scale:ℝ)*(A*(2*baseRadius)+2*baseRadius) ≤ δ₀ ∧
+    2*materialGridRadius n b ≤ site.atlas.radius ∧
+    (site.scale:ℝ)*((2*(n+1:ℝ))*(b:ℝ)) ≤ δ₀ ∧ A*((2*(n+1:ℝ))*(b:ℝ)) ≤ 4*(w:ℝ) ∧
+    ∃ coord : Key → Key → StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+    let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)
+    let chartRead := fun a k => if a=k then idv else
+      if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ price then coord a k else idv
+    let rf := fun a k => if ref a k ∈ (Rᵣ k.2.1.val).packet.window then
+      fun t : radialMomentBody (arity k.2.1) =>
+        chartRead a k ((sheet k).momentFrequency (ref a k) (arity k.2.1) (selected k.2.1) t)
+      else fun _ => 0
+    ∀ (packets:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots)
+      (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ),
+      let index:=fun (t:Fin 2) (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm
+      let atoms:=fun t i l=>Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i) (packets t ⟨i,index t i l⟩)
+      let prim:=fun t i=>Eᵣ.chargedGridPrimary Rᵣ order p C₀ par (band t) i (d t) (step t)
+      let U:=fun t:Fin 2=>(⟨originalSiteLatticeWeight (atoms t) (prim t) (fun _=>(d t:ℝ)^2),
+        sampledPrimaryLabel⟩:MixedPhysicalWeight (ℕ⊕ℕ) n M)
+      let lay:=fun t:Fin 2=>Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),
+        Fin 1×Fin slots
+      let room:=fun (t:Fin 2) (l:Fin (U t).weight.count)=>((Fintype.equivFin (lay t)).symm l).1.1
+      let ticket:=fun a:Key=>Fintype.equivFin (lay a.1)
+        ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩
+      let geometry := fun t => Eᵣ.chargedGridPhaseData Rᵣ order (step t) (d t) (atoms t)
+      let draw := fun a : Key => (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+      let reach := fun t : Fin 2 => Real.sqrt (n:ℝ)*((d t:ℝ)*(2/h₀^par.β))
+      let W := registered_band_weight U
+      let I := Σ t : Fin 2, Fin (U t).weight.count
+      let decode : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
+      let picked := fun l : Fin W.weight.count => geometry (decode l).1 (decode l).2
+      let rooms := fun l : Fin W.weight.count => room (decode l).1 (decode l).2
+      let fine := fun l : Fin W.weight.count => decide (x (decode l).1 ≠ e)
+      let waves := chargedWavelengthRegister (fun l => if fine l then h₀^(e+2*par.β) else h₀^e) later
+      let rate₀ := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2
+      W.weight.field = (U 0).weight.field + (U 1).weight.field ∧
+      (∀ l, W.label l = Finsupp.single (Sum.inl l.val) 1) ∧
+      (∀ l : Fin W.weight.count, W.weight.wavelength l = waves (Sum.inl l.val)) ∧
+      ∃ number : Key ≃ Fin W.weight.count,
+        (∀ a, decode (number a) = ⟨a.1,ticket a⟩) ∧
+      ∃ (src : Fin W.weight.count → FixedGaussianMaterial site)
+        (P : MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister src other) waves) W),
+        P.countRate = 2*rate₀.coefficient ∧ P.loss = rate₀.loss*⟨par.β,par.beta_pos.le⟩ ∧
+        Eᵣ.ChargedBufferedLayout Rᵣ P src picked rooms ∧
+        (∀ l, ‖(picked l).2.2‖ ≤ value) ∧
+        (∀ a : Key, rooms (number a) = a.2.1 ∧ (src (number a)).center = center a ∧
+          P.body (number a) ⊆ Metric.closedBall (center a) (reach a.1) ∧
+          center a ∈ Metric.closedBall (Rᵣ a.2.1.val).center (Eᵣ.width a.2.1.val) ∧
+          (picked (number a)).1 = own a) ∧
+        ∀ (origins:L→Model) (o:L) (idx:Fin n→ℤ),
+          (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+          let z₀ := nativeGridCenter (origins o) b idx
+          let hit := fun a : Key => ∃ y ∈ nativeGridPaletteWindow site origins b o idx,
+            (site.chart o).symm y ∈ (site.chart (P.source (number a))).symm '' P.body (number a)
+          let J := fun a : Key => fderiv ℝ ((site.chart (own a):M→Model) ∘ ((site.chart o).symm:Model→M)) z₀
+          ∀ a k, hit a → hit k →
+            k ∈ zone a ∧ ref a a = center a ∧
+            ‖(picked (number k)).2.2.comp (J k) - (rf a k (draw k)).comp (J a)‖ ≤ h₀^par.detLoss/4) := by
+  intro price bill priceOne priceNN billNN entry factor C₁ e h₀ span halo big d Sites Key center zone own ref baseRadius sheet
+  obtain ⟨one,posEntry,entryOne,all⟩ := registered_radial_ticket_window (fullBank:=fullBank)
+    Rᵣ Eᵣ trace order p N sheets degree slots C₀ par x band step spacing w widthEq within bumps wide
+    siteSmall sheetBound cut rate value positive early admitted arity selected A δ₀ fee hA hδ feeNN vNN
+    compare carried hJ joint
+  refine ⟨one,posEntry,entryOne,?_⟩
+  intro low
+  obtain ⟨hp,hw,b,bigEq,path,fits,collar,mesh,coord,read⟩ := all low
+  refine ⟨hp,hw,b,bigEq,path,fits,collar,mesh,coord,?_⟩
+  intro idv chartRead rf packets other later index atoms prim U lay room ticket geometry draw reach
+    W I decode picked rooms fine waves rate₀
+  obtain ⟨enumerate,encoded,src,cover,layout,baseData,pair⟩ :=
+    read packets (fun _ => other) (fun _ => later)
+  let number : Key ≃ Fin W.weight.count := enumerate.trans decode.symm
+  have decodeNumber (a : Key) : decode (number a) = ⟨a.1,ticket a⟩ :=
+    (decode.apply_symm_apply (enumerate a)).trans (encoded a)
+  refine ⟨registered_band_weight_field U,fun _ => rfl,?_,number,decodeNumber,?_⟩
+  · intro l
+    have expEq : (if fine l then h₀^(e+2*par.β) else h₀^e) = h₀^(x (decode l).1) := by
+      by_cases h : x (decode l).1 = e
+      · simp [fine,h]
+      · have second := (band (decode l).1).resolve_left h
+        have hf : fine l = true := decide_eq_true h
+        rw [if_pos hf,second]
+    have sq : (d (decode l).1:ℝ)^2 = h₀^(x (decode l).1) :=
+      Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)
+    change (d (decode l).1:ℝ)^2 = _
+    simp only [sq,waves,chargedWavelengthRegister,dif_pos l.isLt,expEq]
+  let joined := fun l : Fin W.weight.count => src (decode l).1 (decode l).2
+  obtain ⟨P,sourceEq,bodyEq,rateEq,lossEq,buffered⟩ :=
+    registered_band_cover Rᵣ Eᵣ U src geometry room
+      (fun t => chargedPhaseRegister (src t) other)
+      (fun t => chargedWaveRegister (U t).weight.count (d t) later) cover
+      rate₀.coefficient (rate₀.loss*⟨par.β,par.beta_pos.le⟩) layout
+      (chargedPhaseRegister joined other) waves
+  have geomEq (a : Key) : picked (number a) = geometry a.1 (ticket a) := by
+    exact congrArg (fun p : I => geometry p.1 p.2) (decodeNumber a)
+  have labelEq (a : Key) : P.source (number a) = (cover a.1).source (ticket a) := by
+    rw [sourceEq]
+    exact congrArg (fun p : I => (cover p.1).source p.2) (decodeNumber a)
+  have supportEq (a : Key) : P.body (number a) = (cover a.1).body (ticket a) := by
+    rw [bodyEq]
+    exact congrArg (fun p : I => (cover p.1).body p.2) (decodeNumber a)
+  refine ⟨joined,P,rateEq,lossEq,buffered,?_,?_,?_⟩
+  · intro l
+    obtain ⟨a,rfl⟩ := number.surjective l
+    rw [geomEq]
+    exact (baseData a).2.2.2.2.2
+  · intro a
+    have roomEq : rooms (number a) = room a.1 (ticket a) := by
+      exact congrArg (fun p : I => room p.1 p.2) (decodeNumber a)
+    have srcEq : joined (number a) = src a.1 (ticket a) := by
+      exact congrArg (fun p : I => src p.1 p.2) (decodeNumber a)
+    rw [roomEq,srcEq,supportEq,geomEq]
+    obtain ⟨p₁,p₂,p₃,p₄,p₅,_⟩ := baseData a
+    exact ⟨p₁,p₂,p₃,p₄,p₅⟩
+  intro origins o idx active z₀ hit J a k ha hk
+  simp only [hit,labelEq,supportEq] at ha hk
+  rw [geomEq]
+  exact pair origins o idx active a k ha hk
+
+#print axioms registered_joined_radial_window
+end OriginalRegisterReading
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
