@@ -30117,6 +30117,214 @@ theorem ReachedGaussianPartition.registered_native_return_prices [DecidableEq L]
 
 #print axioms ReachedGaussianPartition.registered_native_return_prices
 
+section RegisteredHarmonicGrid
+open Convergence.Smoothing Metric
+variable [DecidableEq L]
+
+/-- One cutoff per physical cell, independently of the number and ownership of
+its harmonics. It is flat on a neighborhood of the entire closed partition
+support. An empty cell buys no additional room. -/
+theorem registered_harmonic_grid_gate (site : Site)
+    (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ)
+    (fits : 2*materialGridRadius n b ≤ site.atlas.radius) :
+    let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)
+    ∃ θ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧
+      (∀ x ∈ body, θ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+      (∀ x ∈ tsupport θ, body.Nonempty ∧ x ∈ (site.chart o).symm ''
+        Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b)) ∧
+      (∀ χ : M → ℝ, tsupport (fun x ↦ θ x * χ x) ⊆ tsupport θ ∩ tsupport χ) := by
+  intro body
+  have product (θ χ : M → ℝ) :
+      tsupport (fun x ↦ θ x * χ x) ⊆ tsupport θ ∩ tsupport χ := by
+    apply subset_inter
+    · apply closure_mono
+      exact fun x hx hz ↦ hx (by simp [hz])
+    · apply closure_mono
+      exact fun x hx hz ↦ hx (by simp [hz])
+  by_cases live : body.Nonempty
+  · let e := site.chart o
+    let c := nativeGridCenter (origins o) b idx
+    let D := Metric.closedBall c (materialGridRadius n b)
+    let η : ContDiffBump c :=
+      ⟨(Real.sqrt (n:ℝ)+1/2)*(b:ℝ),materialGridRadius n b,
+        mul_pos (by positivity) b.2,
+        by unfold materialGridRadius; exact mul_lt_mul_of_pos_right (by linarith) b.2⟩
+    have active : (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty := by
+      obtain ⟨x,hx⟩ := live
+      exact ⟨e x,x,hx,rfl⟩
+    have inside : D ⊆ e.target := fun _ hz ↦
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+        (physicalGrid_closedBall_observed site origins b o idx active fits hz)
+    have compact : IsCompact (e.symm '' D) :=
+      (isCompact_closedBall _ _).image_of_continuousOn (e.continuousOn_symm.mono inside)
+    have buffer : closure (e.symm '' D) ⊆ e.source := by
+      rw [compact.isClosed.closure_eq]
+      rintro _ ⟨z,hz,rfl⟩
+      exact e.map_target (inside hz)
+    have supported : tsupport (η : X → ℝ) ⊆ D := by
+      rw [η.tsupport_eq]
+      exact subset_rfl
+    obtain ⟨smooth,supp,_,_⟩ :=
+      CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer
+        e (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale)
+        η η.contDiff.contDiffOn supported buffer
+    rw [compact.isClosed.closure_eq] at supp
+    refine ⟨e.source.indicator ((η : X → ℝ) ∘ (e : M → X)),smooth,?_,fun x hx ↦ ⟨live,supp hx⟩,product _⟩
+    intro x hx
+    have src : x ∈ e.source := site.atlas.subordinate o
+      (physicalGridMask_tsupport site.atlas site.center site.scale origins b o idx hx)
+    have member : e x ∈ physicalGridSourceBody site.atlas site.center site.scale origins b o idx :=
+      ⟨x,hx,rfl⟩
+    let v := e x - c
+    have each (k : Fin n) : (v k)^2 ≤ (b:ℝ)^2 := by
+      have bound := physicalGridSourceBody_coordinate site origins b o idx member k
+      exact sq_le_sq.mpr (by rw [abs_of_pos b.2]; exact bound.trans (by linarith only [b.2.le]))
+    have sum : ‖v‖^2 ≤ (n:ℝ)*(b:ℝ)^2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+        Finset.sum_le_sum (fun k (_ : k ∈ Finset.univ) ↦ each k)
+    have radical : ‖v‖ ≤ Real.sqrt (n:ℝ)*(b:ℝ) := by
+      apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) b.2.le)).mp
+      simpa only [mul_pow,Real.sq_sqrt (Nat.cast_nonneg n)] using sum
+    have core : e x ∈ Metric.ball c η.rIn := by
+      rw [Metric.mem_ball,dist_eq_norm]
+      change ‖v‖ < (Real.sqrt (n:ℝ)+1/2)*(b:ℝ)
+      exact radical.trans_lt (by linarith only [b.2])
+    filter_upwards [e.open_source.mem_nhds src,
+      e.continuousAt src (Metric.isOpen_ball.mem_nhds core)] with y hy hball
+    rw [Set.indicator_of_mem hy,Function.comp_apply]
+    exact (η.eventuallyEq_one_of_mem_ball hball).eq_of_nhds
+  · refine ⟨fun _ ↦ 0,contMDiff_const,fun x hx ↦ (live ⟨x,hx⟩).elim,?_,product _⟩
+    intro x hx
+    have zero : (fun _ : M ↦ (0:ℝ)) =ᶠ[𝓝 x] fun _ ↦ 0 := by rfl
+    exact ((notMem_tsupport_iff_eventuallyEq.mpr zero) hx).elim
+
+/-- The original mask supplies an anchor even when both endpoints are
+in the added collar. In particular one return still costs a single leg. -/
+theorem registered_harmonic_grid_leg (site : Site)
+    (carry : ∀ o, tsupport (site.atlas.part o) ⊆ site.window o)
+    (origins : L → X) (b : Pos) (o : L) (idx : Fin n → ℤ)
+    (fits : 2*materialGridRadius n b ≤ site.atlas.radius) :
+    let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)
+    let window := (site.chart o).symm '' (nativeGridPaletteWindow site origins b o idx ∪
+      Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b))
+    body.Nonempty → ∀ p ∈ window, ∀ y ∈ window,
+      RegisteredMeshLeg site ((2*((n:ℝ)+1))*(b:ℝ)) p y := by
+  intro body window active p hp y hy
+  obtain ⟨x,hx⟩ := active
+  have anchor : x ∈ (site.chart o).symm ''
+      physicalGridSourceBody site.atlas site.center site.scale origins b o idx := by
+    rw [physicalGridSourceBody_inverse_image site origins b o idx]
+    exact hx
+  obtain ⟨source,member⟩ := registered_physical_source_point site carry origins b o idx anchor
+  have live : (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty := by
+    obtain ⟨z,hz,_⟩ := anchor
+    exact ⟨z,hz⟩
+  let c := nativeGridCenter (origins o) b idx
+  let r₀ := ((n:ℝ)+1)*(b:ℝ)
+  have lower : Real.sqrt (n:ℝ) ≤ n := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨Nat.cast_nonneg n,?_⟩
+    rcases Nat.eq_zero_or_pos n with zero|positive
+    · simp [zero]
+    have one : 1 ≤ (n:ℝ) := by exact_mod_cast positive
+    nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)) (sub_nonneg.mpr one)]
+  have bound : ∀ q ∈ window, q ∈ (site.chart o).source ∧ dist (site.chart o q) c ≤ r₀ := by
+    rintro _ ⟨z,hz,rfl⟩
+    have obs : z ∈ (site.chart o).target := by
+      rcases hz with palette | ball
+      · exact palette.1
+      · exact nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+          (physicalGrid_closedBall_observed site origins b o idx live fits ball)
+    refine ⟨(site.chart o).map_target obs,?_⟩
+    rw [(site.chart o).right_inv obs]
+    rcases hz with palette | ball
+    · exact original_charged_palette_center_radius site origins b o idx palette
+    · exact (Metric.mem_closedBall.mp ball).trans
+        (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) b.property.le)
+  have back : dist c (site.chart o p) ≤ r₀ := by
+    rw [dist_comm]
+    exact (bound p hp).2
+  have diam (q : M) (hq : dist (site.chart o q) c ≤ r₀) :
+      dist (site.chart o q) (site.chart o p) ≤ (2*((n:ℝ)+1))*(b:ℝ) :=
+    (dist_triangle _ c _).trans ((add_le_add hq back).trans (by unfold r₀; exact le_of_eq (by ring)))
+  exact Or.inr ⟨o,x,source,(bound y hy).1,(bound p hp).1,
+    diam x (original_charged_palette_center_radius site origins b o idx member),diam y (bound y hy).2⟩
+
+/-- Take any collection of harmonic rooms, already unioned by cut. Intersect
+it with the support of the shared grid cutoff, and adjoin the original
+partition support. Even when this larger set is used for the source as well
+as both returns, the same receipt bounds both counts. -/
+theorem ReachedGaussianPartition.registered_harmonic_return_prices
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    {spectral detPrice : Pos}
+    (paid : OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
+      P spectral detPrice site.amplitude site.positive)
+    (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (hw : (w:ℝ) = 33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+    (wide : ∀ i : ↥E₀.labels, 16*(w:ℝ) ≤ E₀.width i.val)
+    (fine : site.exponent = blockExponent stage + 2*P.β)
+    (step : Pos) (spacing : (step:ℝ) = Real.sqrt site.δ*site.amplitude^P.β)
+    {U : Weight} {price : ℝ} {J : Type*} :
+    let C := 3 * registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    let b : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    (∀ (B : Set M) (center : L → X),
+      (∀ i : ↥E₀.labels, ∀ p ∈ B, p ∈ tsupport (E₀.amplitude R i) →
+        dist (center (owner i.val)) (site.chart (owner i.val) p) ≤
+          (step:ℝ)*((C:ℝ)*site.amplitude^(-(P.β+P.β)))) →
+      ∃ K : ℕ, (K:ℝ) ≤ price ∧
+        (U.occupiedModes B).card ≤ K ∧ (U.occupiedLetters B).card ≤ K) →
+    (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
+    ∀ (origins : L → X) (chart : J → L) (cell : J → Fin n → ℤ),
+    let body := fun j => tsupport (physicalGridMask site.atlas site.center site.scale
+      origins b (chart j) (cell j))
+    ∃ θ : J → M → ℝ, (∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (θ j)) ∧
+      (∀ j, ∀ x ∈ body j, θ j =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+      (∀ j (χ : M → ℝ), tsupport (fun x ↦ θ j x * χ x) ⊆ tsupport (θ j) ∩ tsupport χ) ∧
+      ∀ extra : J → Set M,
+        let room := fun j => body j ∪ (tsupport (θ j) ∩ extra j)
+        let window := fun j => (site.chart (chart j)).symm ''
+          (nativeGridPaletteWindow site origins b (chart j) (cell j) ∪
+           Metric.closedBall (nativeGridCenter (origins (chart j)) b (cell j)) (materialGridRadius n b))
+        (∀ j, room j ⊆ window j) ∧
+        ∀ j : J,
+          let B := returnSourceRegion room window (returnSourceRegion room window (room j))
+          ((U.occupiedModes B).card:ℝ) ≤ price ∧ ((U.occupiedLetters B).card:ℝ) ≤ price := by
+  intro C b receipt carry origins chart cell body
+  have fits : 2*materialGridRadius n b ≤ site.atlas.radius := paid.2.2.2.1
+  choose θ smooth flat placed product using
+    fun j : J ↦ registered_harmonic_grid_gate site origins b (chart j) (cell j) fits
+  refine ⟨θ,smooth,flat,product,?_⟩
+  intro extra room window
+  have contained : ∀ j, ∀ p ∈ room j, (body j).Nonempty ∧ p ∈ window j := by
+    intro j p hp
+    rcases hp with orig | added
+    · have image : p ∈ (site.chart (chart j)).symm ''
+          physicalGridSourceBody site.atlas site.center site.scale origins b (chart j) (cell j) := by
+        rw [physicalGridSourceBody_inverse_image site origins b (chart j) (cell j)]
+        exact orig
+      refine ⟨⟨p,orig⟩,?_⟩
+      obtain ⟨z,hz,rfl⟩ := image
+      exact ⟨z,Or.inl ((nativeGridPaletteWindow_spec site origins b (chart j) (cell j)).2.2 hz),rfl⟩
+    · obtain ⟨live,z,hz,rfl⟩ := placed j p added.1
+      exact ⟨live,z,Or.inr hz,rfl⟩
+  have sub : ∀ j, room j ⊆ window j := fun j p hp ↦ (contained j p hp).2
+  have leg : ∀ j, ∀ p ∈ room j, ∀ y ∈ window j,
+      RegisteredMeshLeg site ((2*((n:ℝ)+1))*(b:ℝ)) p y := by
+    intro j p hp
+    obtain ⟨active,mem⟩ := contained j p hp
+    exact registered_harmonic_grid_leg site carry origins b (chart j) (cell j) fits active p mem
+  refine ⟨sub,?_⟩
+  exact E₀.registered_two_return_prices (U:=U) (price:=price) (J:=J) R P paid w bumps hw wide fine step spacing receipt
+    room window window (fun j p hp y hy => leg j p hp y (sub j hy)) leg leg
+
+#print axioms registered_harmonic_grid_gate
+#print axioms registered_harmonic_grid_leg
+#print axioms ReachedGaussianPartition.registered_harmonic_return_prices
+
+end RegisteredHarmonicGrid
+
 end SharpPrimaryJoin
 
 end RegisteredForwardGrid
