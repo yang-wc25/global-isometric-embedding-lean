@@ -27093,5 +27093,91 @@ private theorem registered_harmonic_gap_gain {W b h gap C : ℝ} {r : ℕ} {m : 
 #print axioms registered_return_geometric
 #print axioms registered_return_depth
 #print axioms registered_harmonic_gap_gain
+
+section HarmonicRectangles
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open scoped ContDiff
+
+/-- Pull back the exact weight and derivative rectangle required by a Taylor
+remainder through the two-row solver. All input indices are fixed by its
+order table, independently of the input fields and the spectral gap. -/
+private theorem registered_profile_rectangle (J : ℕ)
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ) (A B : SchwartzMap X ℂ)
+    {U V gap : ℝ} (hu : 0 ≤ U) (hv : 0 ≤ V) (pg : 0 < gap)
+    (cost : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*U*V*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i ↦ ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*U*V
+    ordinarySchwartzRectangle n J A + ordinarySchwartzRectangle n J B ≤ price*(1+gap⁻¹)*size := by
+  classical
+  intro out req size price
+  let p := schwartzSeminormFamily ℂ X ℂ
+  let bill := ∑ i ∈ out, fee i.1 i.2
+  have hb : 0 ≤ bill := Finset.sum_nonneg fun i _ ↦ hfee i.1 i.2
+  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _
+  have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ bill*U*V*(1+gap⁻¹)*size := by
+    have one : fee i.1 i.2 ≤ bill := Finset.single_le_sum (fun j _ ↦ hfee j.1 j.2) hi
+    have inc : (ids i.1 i.2).sup p ≤ req.sup p :=
+      Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+    exact (cost i.1 i.2).trans (mul_le_mul
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right one hu) hv) (by positivity))
+      (Finset.sum_le_sum fun j _ ↦ inc (input j))
+      (Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _) (by positivity))
+  have nn : 0 ≤ bill*U*V*(1+gap⁻¹)*size := by positivity
+  have left := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=A) nn
+    (fun i hi ↦ (le_add_of_nonneg_right (apply_nonneg (p i) B)).trans (each i hi))
+  have right := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=B) nn
+    (fun i hi ↦ (le_add_of_nonneg_left (apply_nonneg (p i) A)).trans (each i hi))
+  unfold ordinarySchwartzRectangle
+  rw [← mul_add]
+  refine (mul_le_mul_of_nonneg_left (add_le_add left right)
+    (by positivity : (0:ℝ) ≤ 2^(J+2))).trans_eq ?_
+  change _ = ((2:ℝ)^(J+2)*(2*bill)*U*V)*(1+gap⁻¹)*size
+  ring
+
+/-- The two offset errors gain one harmonic factor on every requested
+derivative and polynomial weight. The cutoff and the complementary
+displacement are separate terms of the full kernel remainder. -/
+private theorem registered_offset_rectangle_gain
+    (J : ℕ) (c : X) (d b K : ℝ) (hd : 0 < d) (fit : d ≤ b) (small : b ≤ 1) (hk : 0 ≤ K)
+    (pos neg : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ))
+    (sp : ContDiff ℝ ∞ pos.1) (dp : ∀ i, ContDiff ℝ ∞ (pos.2.1 i)) (gp : ContDiff ℝ ∞ pos.2.2)
+    (sn : ContDiff ℝ ∞ neg.1) (dn : ∀ i, ContDiff ℝ ∞ (neg.2.1 i)) (gn : ContDiff ℝ ∞ neg.2.2)
+    (cp : OrdinaryOffsetCoefficientPrice b J K pos.1 pos.2.1 pos.2.2)
+    (cn : OrdinaryOffsetCoefficientPrice b J K neg.1 neg.2.1 neg.2.2)
+    (A B : SchwartzMap X ℂ) {price gap size G : ℝ}
+    (hp : 0 ≤ price) (hs : 0 ≤ size) (pg : 0 < gap)
+    (priced : ordinarySchwartzRectangle n J A + ordinarySchwartzRectangle n J B ≤ price*(1+gap⁻¹)*size)
+    (gain : d/b*(1+gap⁻¹) ≤ G) {k l : ℕ} (hw : k ≤ J) (hl : l ≤ J) (y : X) :
+    let remP := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
+    let remN := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
+    (1+‖y‖)^k*(‖iteratedFDeriv ℝ l remP y‖+‖iteratedFDeriv ℝ l remN y‖) ≤
+      size * ((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*G) := by
+  intro remP remN
+  have plus := ordinaryOffsetRemainder_rectangle c d b 2 hd fit small J K hk
+    pos.1 pos.2.1 pos.2.2 sp dp gp cp A hw hl y
+  have minus := ordinaryOffsetRemainder_rectangle c d b 2 hd fit small J K hk
+    neg.1 neg.2.1 neg.2.2 sn dn gn cn B hw hl y
+  have bp := hd.trans_le fit
+  let rate := ((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price
+  have rn : 0 ≤ rate := by dsimp only [rate]; positivity
+  calc
+    _ ≤ (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K*
+          (ordinarySchwartzRectangle n J A+ordinarySchwartzRectangle n J B) := by
+      simpa only [mul_add] using add_le_add plus minus
+    _ ≤ (d/b)*((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*(2:ℝ)^l*K*(price*(1+gap⁻¹)*size) :=
+      mul_le_mul_of_nonneg_left priced (by positivity)
+    _ = size*(rate*(2:ℝ)^l*(d/b*(1+gap⁻¹))) := by dsimp only [rate]; ring
+    _ ≤ size*(rate*(2:ℝ)^J*G) := mul_le_mul_of_nonneg_left
+      (mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hl) rn)
+        gain (by positivity) (by positivity)) hs
+
+#print axioms registered_profile_rectangle
+#print axioms registered_offset_rectangle_gain
+end HarmonicRectangles
 end CriticalEmbedding.Convergence
 end
