@@ -17,10 +17,6 @@ open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedd
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
 
-private theorem gaugeGraphFrameInjective {K H Y : Type*} (e : K × H → Y) (he : Injective e) (g : K → H) :
-    Injective (fun x => e (x,g x)) :=
-  fun _ _ h => congrArg Prod.fst (he h)
-
 section Gauges
 
 variable {Q B V K H «D» : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
@@ -154,6 +150,20 @@ private theorem jointInputInCoordinates {T : Type*} [NormedAddCommGroup T] [Norm
     rw [df]
     exact e.surjective.comp (jointMaterialSchurInput_submersion F x (point x hx) (sub _ hx.1) hx.2)
 
+private def gaugedFrameCoordinates {L W X : Type*}
+    [AddCommGroup L] [Module ℝ L] [AddCommGroup W] [Module ℝ W]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (G : ℕ) (e : K ≃ₗ[ℝ] L) (j : K × H ≃ₗ[ℝ] W) :=
+  letI : FiniteDimensional ℝ L := FiniteDimensional.of_surjective e.toLinearMap e.surjective
+  letI : FiniteDimensional ℝ W := FiniteDimensional.of_surjective j.toLinearMap j.surjective
+  let toAlg := (LinearMap.toContinuousLinearMap :
+    (K →ₗ[ℝ] K × H) ≃ₗ[ℝ] (K →L[ℝ] K × H)).symm
+  let frame := (toAlg.trans ((e.arrowCongr j).trans
+    (cubicKernelCoordinatesEquiv (L →ₗ[ℝ] W)))).toContinuousLinearEquiv
+  let dirs := (LinearEquiv.piCongrRight
+    (fun _ : Fin G => cubicKernelCoordinatesEquiv X)).toContinuousLinearEquiv
+  (ContinuousLinearEquiv.refl ℝ B).prodCongr (frame.prodCongr dirs)
+
 end Gauges
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -268,6 +278,11 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 100000
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -299,13 +314,20 @@ private local instance gaugeSubspaceNorm {X : Type*} [NormedAddCommGroup X] [Nor
 private local instance gaugeSubspaceFinite {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [FiniteDimensional ℝ X] (U : Submodule ℝ X) : FiniteDimensional ℝ U := inferInstance
 
+private local instance gaugeKernelSpace : NormedSpace ℝ ↥(ModelKer P) :=
+  gaugeSubspaceNorm (X := ↥P.domain) (ModelKer P)
+
+private local instance gaugeKernelFinite : FiniteDimensional ℝ ↥(ModelKer P) :=
+  gaugeSubspaceFinite (X := ↥P.domain) (ModelKer P)
+
 -- Only the graph of the raw compression is used here. The high-rank
 -- exceptional-set argument for ordered tuples is independent of this chart.
 private def MaterialKernelPatch.gaugeOrderedFrame (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
     ModelKer P →ₗ[ℝ] Forms b P s :=
   let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
-  let j := (Split P).toLinearEquiv.trans (P.formEquiv b s hs)
-  unshearedSchurFrame (Forms b P s) j (P.rawRead (q,s.1)).1
+  let T₀ := supportedKernelParametrization (BaseOp P) P.center_onto
+    (P.compression (materialRawDecode (n := n) q,s.1))
+  (P.formEquiv b s hs).toLinearMap.comp T₀.toLinearMap
 
 private theorem MaterialKernelPatch.gaugeOrderedFrame_image (q : Parameter) (s : Point P)
     (hq : (q,s.1)∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
@@ -315,8 +337,9 @@ private theorem MaterialKernelPatch.gaugeOrderedFrame_image (q : Parameter) (s :
     Injective T ∧ T.range=C₀.ker := by
   intro hs C₀ T
   constructor
-  · let j := (Split P).toLinearEquiv.trans (P.formEquiv b s hs)
-    exact gaugeGraphFrameInjective j j.injective (P.rawRead (q,s.1)).1
+  · exact (P.formEquiv b s hs).injective.comp
+      (CriticalEmbedding.Phase1.kernelParametrization_leftInverse (BaseOp P) P.center_onto
+        (P.compression (materialRawDecode (n := n) q,s.1))).injective
   · let T₀ := supportedKernelParametrization (P.compression P.center) P.center_onto
       (P.compression (materialRawDecode (n := n) q,s.1))
     refine (LinearMap.range_comp T₀.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
@@ -371,11 +394,7 @@ private def MaterialKernelPatch.augmentedFrameCoordinates {G : ℕ} (x₀ : P.sc
   let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let e := P.augmentedKernelEquiv b x₀ h₀ imm
   let j := (Split P).toLinearEquiv.trans (P.formEquiv b s₀ hs)
-  let toAlg := (LinearMap.toContinuousLinearMap :
-    (ModelKer P →ₗ[ℝ] ModelKer P×(ModelKer P)ᗮ) ≃ₗ[ℝ] (ModelKer P →L[ℝ] ModelKer P×(ModelKer P)ᗮ)).symm
-  let frame := (toAlg.trans ((e.arrowCongr j).trans (cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] W)))).toContinuousLinearEquiv
-  let dirs := (LinearEquiv.piCongrRight (fun _ : Fin G => cubicKernelCoordinatesEquiv Cov)).toContinuousLinearEquiv
-  (ContinuousLinearEquiv.refl ℝ (Point P)).prodCongr (frame.prodCongr dirs)
+  gaugedFrameCoordinates (B := Point P) (X := Cov) G e j
 
 /-- Centered coordinates for the entire moving incidence. Its one
 source is physical raw, gauge, material chart point, and all directions. -/
