@@ -57,6 +57,23 @@ private theorem mapKernelOfCompression {A B C : Type*}
     rw [read,e.apply_symm_apply]
     exact ht
 
+-- Keep derivatives on the parameter vector space. In particular the
+-- kernel, ambient chart and normal transport need not be unfolded here.
+private abbrev movingGraphSmooth {X V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (F : X → V) (U : Set X) : Prop := ContDiffOn ℝ ∞ F U
+
+private abbrev movingGraphOntoAt {A X V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (F : A × X → V) (p : A × X) : Prop :=
+  let G := fun q => F (q,p.2)
+  HasFDerivAt G (fderiv ℝ G p.1) p.1 ∧ Surjective (fderiv ℝ G p.1)
+
+private abbrev movingKernelImage {V W : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (S : Submodule ℝ V) (e : V ≃ₗ[ℝ] W) (T : Submodule ℝ W) : Prop :=
+  S.map e.toLinearMap = T
+
 private theorem rawParameterSubmersion {A B X V : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -274,6 +291,7 @@ def materialGraphRead (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B
 
 local notation "Graph" => materialGraphRead z (f := f)
 
+set_option maxHeartbeats 750000 in
 /-- One actual moving chart. Its transported kernel is the original residual
 kernel. Both the normalized and original pulse values may lie at endpoints. -/
 structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
@@ -303,13 +321,13 @@ structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ →
   compression_smooth : ContDiffOn ℝ ∞ compression (univ ×ˢ support)
   pivot : ∀ p∈source,(supportedKernelRightBlock
     (supportedRankKernelChartOperator (compression center) center_onto (compression p))).IsInvertible
-  kernel_eq : ∀ p (hp : p∈source),
-    ((supportedKernelParametrization (compression center) center_onto (compression p)).range).map
-      (heldCoord p.2 (within_support p hp)).toLinearMap=(MC radius B p.1 (sprayMark ord (μ p.2))).ker
+  kernel_eq : ∀ p (hp : p∈source), movingKernelImage
+    (supportedKernelParametrization (compression center) center_onto (compression p)).range
+    (heldCoord p.2 (within_support p hp)) (MC radius B p.1 (sprayMark ord (μ p.2))).ker
   dim : Module.finrank ℝ ((compression center).ker →L[ℝ] (compression center).kerᗮ)=n*(n-1)
-  smooth : ContDiffOn ℝ ∞ (Graph ord radius B μ center domain compression center_onto) source
-  submersive : ∀ p∈source,let F := fun q => Graph ord radius B μ center domain compression center_onto (q,p.2)
-    HasFDerivAt F (fderiv ℝ F p.1) p.1 ∧ Surjective (fderiv ℝ F p.1)
+  smooth : movingGraphSmooth (Graph ord radius B μ center domain compression center_onto) source
+  submersive : ∀ p∈source, movingGraphOntoAt
+    (Graph ord radius B μ center domain compression center_onto) p
 
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
