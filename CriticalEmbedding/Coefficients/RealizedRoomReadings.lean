@@ -1,3 +1,8 @@
+import CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation
+import CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover
+import CriticalEmbedding.Coefficients.OriginalRectangleThom
+import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
+import CriticalEmbedding.Coefficients.CostalkFlagProducts
 import CriticalEmbedding.Coefficients.NormalSlicePatches
 import CriticalEmbedding.Coefficients.NormalCostalkEvaluation
 import CriticalEmbedding.Coefficients.ResidualSliceCostalk
@@ -201,6 +206,17 @@ theorem fullIso_of_read (k : ℕ)
 
 #print axioms fullIso_of_read
 
+include good in
+theorem rectangle_off_at {Q : TopPair.{0}}
+    (box : originalPair H U i.s i.r ≅ Q)
+    (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y = c) (k : ℕ) (neq : k ≠ c) :
+    IsZero ((integral k).obj Q) :=
+  IsZero.of_iso
+    (IsZero.of_iso (NormalHomologyDegrees.original_off Y c pos dim k neq)
+      (fullIso H U good i.s i.r i.hs i.hr i.box k))
+    ((integral k).mapIso box.symm)
+
+#print axioms rectangle_off_at
 /-- The value of a costalk on a realized rectangle can be read by pulling
 its ambient germ back to the normal chart. Both readings use the same
 normal-disk isomorphism, including its sign. -/
@@ -240,3 +256,122 @@ theorem rectangle_numeric
 
 #print axioms rectangle_numeric
 end CriticalEmbedding.Coefficients.RealizedRoomReadings
+end
+
+/-! Signed normal chains on the original retained energy rectangles.
+The chart at each vertex reads the primitive on the actual lifted
+sheet over that vertex throughout the rectangle. -/
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 260000
+set_option maxErrors 4
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 48000
+set_option backward.isDefEq.respectTransparency false
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+open Set Function Filter Manifold Module
+open scoped Topology Classical ContDiff
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+theorem normalVertexByReading {A B C : Type*}
+    [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    (place₀ : A ≃+ B) (disk₀ : A ≃+ C) (number : C ≃+ ℤ)
+    (x : A) (u v : B) (j : ℤ)
+    (placed : u = place₀ x) (read₀ : disk₀ x = j • (number.symm 1))
+    (signed : j = number (disk₀ (place₀.symm v))) : u = v := by
+  apply place₀.symm.injective
+  apply disk₀.injective
+  apply number.injective
+  rw [placed,place₀.symm_apply_apply,read₀,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
+  exact signed
+
+open IntegralOrientationCover IncidenceOrientation NormalDisk NormalHomologyDegrees
+open ResidualHomologyPatch NormalHomologyCostalk DiscriminantCostalkTransport SignedNormalChainComparison
+open SingularChainComparison LocalRelativeHomology OriginalNormalProductComparison SignedSubspaceChains
+open SingularSubdivision.Realization NestedNormalFlags NormalCostalkEvaluation SignedSingular NormalChains
+open CategoryTheory CategoryTheory.Limits NormalSlicePatches
+theorem normalSheetReadAt {B I : Type} [TopologicalSpace B]
+    {L : B → Type} [∀ t, AddCommGroup (L t)] (T : Atlas (ι := I) L)
+    (i : I) (z : T.Total) (t : B) (v : L t)
+    (h : (⟨T.proj z,(T.primitive z).val⟩ : Σ b : B, L b) = ⟨t,v⟩) :
+    (T.core.localTriv i z).2.val = T.read i t v :=
+  (T.chart_reads i z).trans
+    (congrArg (fun u : Σ b : B, L b => T.read i u.1 u.2) h)
+
+theorem normalSheetFlipAt {B I : Type} [TopologicalSpace B]
+    {L : B → Type} [∀ t, AddCommGroup (L t)] (T : Atlas (ι := I) L)
+    (i : I) (z z' : T.Total) (h : z' = T.deck z) :
+    (T.core.localTriv i z').2 = IntegralOrientationCover.flip (T.core.localTriv i z).2 :=
+  (congrArg (fun u : T.Total => (T.core.localTriv i u).2) h).trans (T.chart_deck i z)
+
+-- Compare the moved vertex with a prescribed local class before
+-- specializing the rectangle to the energy chart and its coefficient group.
+section
+open FlagStarRows.ClosedIncidence
+theorem normalVertexOnRectangle
+    {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [TopologicalSpace B]
+    {F : P → Y} {a : P} {O : Set P} {G V : Set B} {X : TopCat.{0}}
+    (D₀ : ResidualCoordinates F a O) (U : Set P)
+    (ok : ∀ p ∈ D₀.chart.source, p ∈ U ↔ (D₀.chart p).2 ≠ 0)
+    (r : RadiusPair D₀) (k : ℕ)
+    (box : originalPair D₀ U r.s r.r ≅ neighborhoodPair G V)
+    (number : (integral k).obj (normalPair Y) ≃+ ℤ)
+    (τ : X ⟶ X) (A : Operator τ k (originalPair D₀ U r.s r.r))
+    (σ : Simplex X 0) (v : localGroup G V k) (j : ℤ)
+    (read₀ : (integral k).map (ResidualHomologyPatch.read D₀ U ok r.s r.r)
+      (classOf _ k (atVertex A σ)) = j • (number.symm 1))
+    (signed₀ : ((NormalOrientationClass.underlyingGroup ((integral k).mapIso box.symm ≪≫
+      fullIso D₀ U ok r.s r.r r.hs r.hr r.box k)).trans number) v = j) :
+    classOf _ k (atVertex (move box.hom A) σ) = v :=
+  normalVertexByReading
+    (NormalOrientationClass.underlyingGroup ((integral k).mapIso box))
+    (NormalOrientationClass.underlyingGroup (fullIso D₀ U ok r.s r.r r.hs r.hr r.box k))
+    number (classOf _ k (atVertex A σ)) _ v j
+    (OriginalNormalProductComparison.move_vertex box.hom A σ)
+    (RealizedRoomReadings.fullIso_of_read D₀ U ok r k (classOf _ k (atVertex A σ)) read₀)
+    signed₀.symm
+
+theorem normalVertexOfOriginal
+    {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [TopologicalSpace B]
+    {F : P → Y} {a : P} {O : Set P} {G V : Set B} {X : TopCat.{0}}
+    (D₀ : ResidualCoordinates F a O) (U : Set P)
+    (ok : ∀ p ∈ D₀.chart.source, p ∈ U ↔ (D₀.chart p).2 ≠ 0)
+    (r : RadiusPair D₀) (k : ℕ)
+    (pos : 0 < k) (dim : Module.finrank ℝ Y = k)
+    (box : originalPair D₀ U r.s r.r ≅ neighborhoodPair G V)
+    (number : (integral k).obj (normalPair Y) ≃+ ℤ)
+    (τ : X ⟶ X) (base : X ⟶ TopCat.of (ResidualHomologyPatch.Base (F := F) (a := a) r.s))
+    (sheet : C(X,Sheet)) (fixed : ∀ w : X, base (τ w) = base w)
+    (neg : ∀ w : X, sheet (τ w) = IntegralOrientationCover.flip (sheet w))
+    (σ : Simplex X 0) (v : localGroup G V k)
+    (signed₀ : ((NormalOrientationClass.underlyingGroup ((integral k).mapIso box.symm ≪≫
+      fullIso D₀ U ok r.s r.r r.hs r.hr r.box k)).trans number) v =
+        (sheet (CostalkFlagProducts.vertexPoint σ)).val) :
+    let A := OriginalNormalProductComparison.original D₀ U ok τ base sheet fixed neg
+      k pos dim (number.symm 1) r.hr r.box
+    classOf _ k (atVertex (move box.hom A) σ) = v := by
+  intro A
+  exact normalVertexOnRectangle D₀ U ok r k box number τ A σ v _
+    (OriginalNormalProductComparison.read_vertex D₀ U ok τ base sheet fixed neg
+      k pos dim (number.symm 1) r.hr r.box σ) signed₀
+
+end
+#print axioms normalSheetReadAt
+#print axioms normalSheetFlipAt
+#print axioms normalVertexByReading
+#print axioms normalVertexOnRectangle
+#print axioms normalVertexOfOriginal
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
