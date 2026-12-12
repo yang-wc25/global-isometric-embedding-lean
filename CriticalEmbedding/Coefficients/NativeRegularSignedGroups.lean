@@ -94,6 +94,36 @@ private def forgetImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
     rightPair := v.rightPair
     cubic := v.cubic }
 
+private theorem regularFamilyOfImage {τ : C.ker} {sign : ℝ} {«D» P : Submodule ℝ X}
+    {pivot : CubicWitnessPivot X ℝ} {β : J → X} {mask : J → ℝ} {n : ℕ} {ι : Type u}
+    (hC : Surjective C) (Q : ExactSignedProjectiveSheet W C τ sign (univ∩(«D»:Set X)∩{u | pivot.read u=1}) 96)
+    (qd : Q.d=n/9-1-96*96) (an : AnalyticOnNhd ℝ Q.φ Q.U)
+    (proj : ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W («D»⊓pivot.read.ker) C (Q.φ y)))
+    (reg : ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W P C (Q.φ y)))
+    (c : Countable ι) (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ι)
+    (step : SignedGroupStep W C hC τ sign (Z.goodPart (Q.φ '' Q.U)) β mask 96 (n/(17*96))) :
+    Nonempty (RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n) := by
+  obtain ⟨v,hleft,hweak⟩ := exists_independent_signed_groups W C hC τ sign (Z.goodPart (Q.φ '' Q.U))
+    β mask 96 (n/(17*96)) step
+  have param (g : Fin (n/(17*96))) : ∃ y∈Q.U,Q.φ y=(v g).u := (v g).onSheet.1
+  choose y hy hit using param
+  exact ⟨{
+    sheet := Q
+    dim := qd
+    analytic := an
+    projective := proj
+    registered := reg
+    Index := ι
+    countable := c
+    bad := Z
+    mark := fun g => forgetImage Q Z (v g)
+    parameter := y
+    inside := hy
+    at_parameter := hit
+    left_independent := hleft
+    weak_independent := hweak
+  }⟩
+
 variable (W C)
 
 /-- Apply the two original incidence estimates to the same signed
@@ -118,31 +148,15 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
   letI : Countable ι := c
   let Q' := sheetOnItsImage Q
+  have imageDim : Q'.d=n/9-1-96*96 := qd
+  have stressDim : finrank ℝ W=2*finrank ℝ X-1 := by rw [hn]; exact dimW
   obtain ⟨left,weak⟩ := signed_material_group_fees tail
   have step := signedGroupStep_outside_cubic_bad_charts W C hC τ sign (Q.φ '' Q.U) β mask 96
-    (97*n/100) (n/(17*96)) (13603*(Nat.sqrt n+1)) Q' Z (hn.symm ▸ dimW) (square.trans hn.symm)
-    symm (by decide) minrank double (by simpa only [Q',sheetOnItsImage,qd,hn] using left)
-    (by simpa only [Q',sheetOnItsImage,qd] using weak)
-  obtain ⟨v,hleft,hweak⟩ := exists_independent_signed_groups W C hC τ sign (Z.goodPart (Q.φ '' Q.U))
-    β mask 96 (n/(17*96)) step
-  have param (g : Fin (n/(17*96))) : ∃ y∈Q.U,Q.φ y=(v g).u := (v g).onSheet.1
-  choose y hy hit using param
-  exact ⟨«D»,j,dk,⟨{
-    sheet := Q
-    dim := qd
-    analytic := an
-    projective := proj
-    registered := reg
-    Index := ι
-    countable := c
-    bad := Z
-    mark := fun g => forgetImage Q Z (v g)
-    parameter := y
-    inside := hy
-    at_parameter := hit
-    left_independent := hleft
-    weak_independent := hweak
-  }⟩⟩
+    (97*n/100) (n/(17*96)) (13603*(Nat.sqrt n+1)) Q' Z stressDim (square.trans hn.symm)
+    symm (by decide) minrank double (by simpa only [imageDim,hn] using left)
+    (by simpa only [imageDim] using weak)
+  exact ⟨«D»,j,dk,regularFamilyOfImage (n := n) (P := P) (pivot := originalMaterialPivot (X := X) j)
+    hC Q qd an proj reg c Z step⟩
 
 #print axioms original_regular_groups_of_two_incidence_covers
 #print axioms RegularSignedGroupFamily.at_mark
