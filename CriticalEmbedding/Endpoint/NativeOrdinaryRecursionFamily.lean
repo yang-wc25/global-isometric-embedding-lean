@@ -115,7 +115,7 @@ def branchMinus (p : P) := spectralMinus (gramCross (T.projected basis p)) (gram
 theorem originalRate_eq (sub : c.domain⊆«D».domain) (p : P) (hp : p∈T.domain) :
     T.originalRate p=T.branchPlus basis p/|T.branchMinus basis p| := by
   have h := nativeGraph_projected_pair «D» c basis sub _ (T.center_inside hp) _ _ _ _ (T.sample p hp)
-  unfold originalRate nativePhysicalRatio branchPlus branchMinus spectralRatio
+  dsimp only [originalRate,nativePhysicalRatio,branchPlus,branchMinus,spectralRatio]
   rw [←h.2.2.1,←h.2.2.2] <;> rfl
 
 theorem ordinary_branches (sub : c.domain⊆«D».domain) :
@@ -353,9 +353,8 @@ theorem exists_affine_section_tube (A : Set X) (B : Set Z) (ck : IsCompact B)
     dsimp [M]
     linarith [le_abs_self m]
   have price := (le_div_iff₀ hM).mp ha.2
-  have distEq : _root_.dist (point x+a • θ) (point x)=‖a • θ‖ := by
-    rw [dist_eq_norm,show point x+a • θ-point x=a • θ by abel]
-  rw [Prod.dist_eq,dist_self,max_eq_right dist_nonneg,distEq,norm_smul,Real.norm_eq_abs,abs_of_nonneg ha.1]
+  rw [Prod.dist_eq,dist_self,max_eq_right dist_nonneg,dist_eq_norm,
+    show point x+a • θ-point x=a • θ by abel, norm_smul, Real.norm_eq_abs, abs_of_nonneg ha.1]
   exact (mul_le_mul_of_nonneg_left normθ ha.1).trans price
 
 variable {x₀ : E n} {c : KernelAtlasChart «D».row («D».row x₀).ker x₀}
@@ -412,7 +411,7 @@ theorem OrdinaryAngularSection.exists_affine_lattice (ck : IsCompact support)
       ∀ s : ℕ,∃ a₀ > (0:ℝ),a₀≤family.scale ∧ ∃ body : Set (X × Z),IsCompact body ∧ body⊆W.parameters ∧
         (∀ x∈closedBall x₀ ε,∀ a∈Icc (0:ℝ) a₀,∀ θ∈support,(x,family.point x+a • θ)∈body) ∧
         ∃ floor > (0:ℝ),(∀ p∈body,∀ i≤3*s+n,∀ j≤3*s+n,
-            floor<|((i:ℝ)+1)*T.branchPlus basis p+((j:ℝ)+1)*T.branchMinus basis p|) ∧
+            floor < |((i:ℝ)+1)*T.branchPlus basis p+((j:ℝ)+1)*T.branchMinus basis p|) ∧
           ∀ J L N : ℕ,∃ C > (0:ℝ),∃ P≥(0:ℝ),T.BufferCoefficientPrice basis probe cols s N body P ∧
             family.LatticeMetric basis probe cols ck χ s J L ε rad a₀ C V := by
   intro anchor rank
@@ -585,7 +584,7 @@ theorem exists_original_ordinary_lattice (hr : 4≤r) (hx₀ : x₀∈«D».doma
             (∀ x∈closedBall x₀ ε,∀ a∈Icc (0:ℝ) a₀,∀ θ∈B A.d,
               (x,A.sectionPoint («D».nativeChartJet x)+a • θ)∈body) ∧
             ∃ floor > (0:ℝ),(∀ p∈body,∀ i≤3*order+n,∀ j≤3*order+n,
-              floor<|((i:ℝ)+1)*T.branchPlus basis p+((j:ℝ)+1)*T.branchMinus basis p|) ∧
+              floor < |((i:ℝ)+1)*T.branchPlus basis p+((j:ℝ)+1)*T.branchMinus basis p|) ∧
               ∀ J L N : ℕ,∃ C > (0:ℝ),∃ price≥(0:ℝ),T.BufferCoefficientPrice basis probe cols order N body price ∧
                 family.LatticeMetric basis probe cols (compact A.d) χ order J L ε rad a₀ C V := by
   have dim : Module.finrank ℝ S=Module.finrank ℝ (E k)+Module.finrank ℝ X := by
