@@ -361,15 +361,20 @@ private theorem frameInversePost {Z A B : Type*}
     DifferentiableOn ℝ (fun z => e.symm (u z)) U :=
   e.symm.differentiable.comp_differentiableOn hu
 
+private theorem frameProductDimension (V : Type*) [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] (m k : ℕ) :
+    finrank ℝ ((RealChartSpace m × FrameDomain k) × V) = m+k+finrank ℝ V := by
+  rw [Module.finrank_prod, Module.finrank_prod]
+  simp [RealChartSpace,FrameDomain]
+
 private theorem frameChartBudget {m d h : ℕ} (j : Fin k) (small : m < d)
     (fee : d + k ≤ finrank ℝ X + h) :
     finrank ℝ (FrameParamSpace X m j) <
       finrank ℝ (FrameDomain k →L[ℝ] X) + finrank ℝ (RealChartSpace h) := by
   obtain ⟨total,off⟩ := planeFrameDimension (X := X) j
-  have vdim : finrank ℝ (FrameParamSpace X m j) = m+k+(k-1)*finrank ℝ X := by
-    unfold FrameParamSpace
-    rw [Module.finrank_prod, Module.finrank_prod, off]
-    simp [RealChartSpace, FrameDomain]
+  have vdim : finrank ℝ (FrameParamSpace X m j) = m+k+(k-1)*finrank ℝ X :=
+    (frameProductDimension ((axisRead j).ker →L[ℝ] X) m k).trans
+      (congrArg (fun a => m+k+a) off)
   have hd : finrank ℝ (RealChartSpace h) = h := by simp [RealChartSpace]
   rw [vdim, total, hd]
   exact frameBudget j small fee
@@ -494,6 +499,7 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
 #print axioms frameHostCoordinates
 #print axioms frameCoordinateParts
 #print axioms frameInversePost
+#print axioms frameProductDimension
 #print axioms frameChartBudget
 #print axioms frameChartWithCoordinates
 #print axioms frameChartAtAxis
