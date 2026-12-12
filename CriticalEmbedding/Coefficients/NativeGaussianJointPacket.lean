@@ -39,6 +39,34 @@ set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+-- The correction of a lift lives in the kernel of the paid component.
+-- Keep both summands in the same vector space throughout the argument.
+private theorem joint_range_of_restriction {X E Y W : Type*}
+    [AddCommGroup X] [Module ℝ X] [AddCommGroup E] [Module ℝ E]
+    [AddCommGroup Y] [Module ℝ Y] [AddCommGroup W] [Module ℝ W]
+    (N : Submodule ℝ W) (G : X →ₗ[ℝ] Y) (R : X →ₗ[ℝ] N)
+    (co : X ≃ₗ[ℝ] E) (packet : E →ₗ[ℝ] (Y × W))
+    (atQ : ∀ Q, packet (co Q) = (G Q, (R Q).val))
+    (gonto : Surjective G) (hit : Surjective (R.domRestrict G.ker)) (val : Y × W) :
+    val ∈ packet.range ↔ val.2 ∈ N := by
+  constructor
+  · rintro ⟨u,rfl⟩
+    obtain ⟨Q,rfl⟩ := co.surjective u
+    rw [atQ]
+    exact (R Q).property
+  · intro mem
+    obtain ⟨Q,hQ⟩ := gonto val.1
+    obtain ⟨w,hw⟩ := hit (⟨val.2,mem⟩-R Q)
+    change R w.val=⟨val.2,mem⟩-R Q at hw
+    refine ⟨co (Q+w.val),?_⟩
+    rw [atQ]
+    apply Prod.ext
+    · change G (Q+w.val)=val.1
+      rw [map_add,show G w.val=0 from w.property,add_zero,hQ]
+    · change (R (Q+w.val)).val=val.2
+      have eq : R (Q+w.val)=⟨val.2,mem⟩ := by rw [map_add,hw]; abel
+      exact congrArg Subtype.val eq
+
 private theorem gaussian_joint_rank_of_image
     {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
@@ -235,23 +263,8 @@ theorem MaterialKernelPatch.gaussianJointPacket_image
     rw [dif_pos hs]
     change (G (co.symm (co Q)),(R (co.symm (co Q))).val)=_
     rw [co.symm_apply_apply]
-  constructor
-  · rintro ⟨u,rfl⟩
-    obtain ⟨Q,rfl⟩ := co.surjective u
-    rw [atQ]
-    exact (R Q).property
-  · intro mem
-    obtain ⟨Q,hQ⟩ := gonto val.1
-    obtain ⟨w,hw⟩ := hit (⟨val.2,mem⟩-R Q)
-    change R w.val=⟨val.2,mem⟩-R Q at hw
-    refine ⟨co (Q+w.val),?_⟩
-    rw [atQ]
-    apply Prod.ext
-    · change G (Q+w.val)=val.1
-      rw [map_add,show G w.val=0 from w.property,add_zero,hQ]
-    · change (R (Q+w.val)).val=val.2
-      have eq : R (Q+w.val)=⟨val.2,mem⟩ := by rw [map_add,hw]; abel
-      exact congrArg Subtype.val eq
+  exact joint_range_of_restriction N G.toLinearMap R co (P.gaussianJointPacket b p).toLinearMap
+    atQ gonto hit val
 
 /-- Finrank is the same on any election neighborhood on which the true
 normal dimension and the two original surjectivity conditions hold. -/
@@ -265,6 +278,7 @@ theorem MaterialKernelPatch.gaussianJointPacket_rank
 
 end MaterialPatchProofs
 
+#print axioms joint_range_of_restriction
 #print axioms MaterialKernelPatch.gaussianJointPacket_formula
 #print axioms MaterialKernelPatch.gaussianJointPacket_smooth
 #print axioms MaterialKernelPatch.gaussianJointPacket_image
