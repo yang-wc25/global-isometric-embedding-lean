@@ -157,7 +157,7 @@ theorem elect_inner_priced_pulse (metric : Reference.Draft.Metric n M)
       (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1) ∧
       (∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1}) ∧
       (∀ J : Finset (RetainedSite n («D».beforePulse+1)),(⋂ i∈J,tsupport (χ i))=∅ ↔ (⋂ i∈J,tsupport (d i))=∅) ∧
-      ∀ upper>0,∃ e∈Ioo 0 upper,
+      ∀ upper > (0 : ℝ), ∃ e ∈ Ioo (0 : ℝ) upper,
         ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds e δ C code b g weight rad ∧
         PhysicalFourDirectionAt b «D» raw z m ρ sf θ d ds e δ C code seed imm ∧
         ∀ (R : OldLine n → M → ℝ) (o : Fin «D».beforePulse → ℝ) (p t s : ℝ),0<s →
