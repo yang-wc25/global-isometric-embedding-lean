@@ -16,6 +16,10 @@ on:
         description: "Also update olean-cache-unified Draft Release asset (true/false)"
         required: false
         default: "false"
+      seed_from_release:
+        description: "Force overlay from olean-cache-unified Draft Release tarball (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -107,7 +111,7 @@ jobs:
         run: |
           CNT=$(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l || echo 0)
           echo "Existing .olean count: $CNT"
-          if [ "$CNT" -lt 1000 ]; then
+          if [ "$CNT" -lt 1000 ] || [ "${{ inputs.seed_from_release }}" = "true" ]; then
             sudo apt-get -qq update && sudo apt-get -qq install -y zstd
             python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ce_build_unified.tar.zst --out /tmp/ce_build_unified.tar.zst
             tar -I 'zstd -d -T0' -xf /tmp/ce_build_unified.tar.zst -C /content/repo
