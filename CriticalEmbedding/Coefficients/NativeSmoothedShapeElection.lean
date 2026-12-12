@@ -22345,7 +22345,7 @@ private theorem ReachedGaussianPartition.charged_grid_active_count [DecidableEq 
       (fun a _=>angleBound a) coord (by dsimp [radius];positivity) «near»
   exact raw
 
-private theorem ReachedGaussianPartition.grid_cover_with_data [DecidableEq L]
+theorem ReachedGaussianPartition.grid_cover_with_data [DecidableEq L]
     (order:ℕ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
     (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
     (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (sheets angles:ℕ)
@@ -22461,7 +22461,7 @@ theorem ReachedGaussianPartition.charged_grid_primary_cover [DecidableEq L] (ord
     U room pick (fun a=>(angle a).val) (fun a=>(angle a).isLt.trans_le (angleBound _)) inj
     (fun _=>rfl) body
 
-private theorem gaussian_site_register_injective {Room : Type*}
+theorem gaussian_site_register_injective {Room : Type*}
     (sheets : Room → ℕ) (sites : Room → Finset (Fin n → ℤ))
     (angles : ∀ i, Fin (Fintype.card (Fin (sheets i) × ↥(sites i))) → ℕ) :
     let layout := Σ j : (Σ i : Room, Fin (Fintype.card (Fin (sheets i) × ↥(sites i)))),
