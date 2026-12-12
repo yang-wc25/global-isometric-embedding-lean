@@ -118,7 +118,7 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ radius>0, ∃ elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))),
-      (∀ᵐ ω, ω∈Metric.closedBall 0 radius → ω∈elected) ∧
+      (∀ᵐ sprayPoint, sprayPoint∈Metric.closedBall 0 radius → sprayPoint∈elected) ∧
       ∀ Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1,
       ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
       let center := atlas.center i
@@ -158,7 +158,7 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
         A.held=nativeAtlasHeld «D» raw z bM mc ρ θ donor sw δ C code lo hi ε atlas i a ∧
         (∀ h, registeredPrimitiveResidual A h=∑ l, originalMaskedSquareEntry (terminalCovectorBasis bM) β mask l h • G l) ∧
         A.residual=(exactColumnResidual (terminalCovectorBasis bM) β mask G).toLinearMap ∧
-        (∀ ω∈elected, G=nativeFrameFourierRead z P R cutoff A₀ hΩ (center:M) (frame i) 0 (0,ω,a) →
+        (∀ sprayPoint∈elected, G=nativeFrameFourierRead z P R cutoff A₀ hΩ (center:M) (frame i) 0 (0,sprayPoint,a) →
           RegisteredSignedGroupPair A j β mask) := by
   classical
   intro Ω axis recv det layout old off
@@ -184,22 +184,22 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
     «D» raw hr z mc ρ sf θ donor sw lo hi δ C code bM recipe P u graph δ₀ hu hb hiu door wk hw wt unit
     r μ rp up base names χ pay hP hiP ε atlas H.anchor off hreg
   obtain ⟨radius,hrad,good⟩ := chooseRaw (fun _ => bM) frame smooth plateau rank epi
-  let elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))) := {ω |
+  let elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))) := {sprayPoint |
     ∀ i a, a∈atlas.K i → nativeExactRegisteredAt
       (Reg := Register n) (Lab := InstalledPacket.Label template) (Donor := Donor) (Copy := Copy)
       (S := Tensor) (F := Eu q) (q₁ := q) (m₁ := «D».beforePulse) (s₁ := «D».beforePulse+1)
       (v₁ := «D».beforePulse+1) (d₁ := d+(«D».beforePulse+1)) (p₁ := d+(«D».beforePulse+1))
       «D» raw z bM mc ρ θ donor sw δ C code lo hi ε sf atlas i bM
-      (nativeFrameFourierRead z P R cutoff A₀ hΩ (atlas.center i:M) (frame i) 0 (0,ω,a)) a}
+      (nativeFrameFourierRead z P R cutoff A₀ hΩ (atlas.center i:M) (frame i) 0 (0,sprayPoint,a)) a}
   refine ⟨frame,seed,same,radius,hrad,elected,?_,?_⟩
-  · filter_upwards [good] with ω hω
+  · filter_upwards [good] with sprayPoint hω
     exact fun hball => (hω hball).1
   intro Φ i doors center inv pulse B source src fourM four valid carr L fields strength initial
     w axes f order y hx x hs mark lift hlift a A j β mask printedSlow modelG
   have ha : a∈atlas.K i := ⟨lift,hlift,rfl⟩
   obtain ⟨hs,hpr,hsp,held,primitive,residual⟩ := physical Φ i doors source initial y hx hs hlift
   refine ⟨hs,hpr,hsp,held,primitive,residual,?_⟩
-  intro ω selected matchReadings
+  intro sprayPoint selected matchReadings
   exact (selected i a ha).2 A j rfl held (fun h => by simpa only [← matchReadings] using primitive h)
 
 /-- Apply the field formula to every raw parameter of the first spray.
@@ -262,12 +262,12 @@ theorem native_carried_exact_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ radius>0, ∃ elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))),
-      (∀ᵐ ω, ω∈Metric.closedBall 0 radius → ω∈elected) ∧
-      ∀ ω, ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
+      (∀ᵐ sprayPoint, sprayPoint∈Metric.closedBall 0 radius → sprayPoint∈elected) ∧
+      ∀ sprayPoint, ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
       let center := atlas.center i
       let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
       let pulse := fun x => data.pulseAmplitude (inv x)*‖acc (inv x)‖
-      let B := fun (j : OldLine n) (x : Eu n) => (Ω (originalSprayRawDecode (OldLine n) d ω) (inv x,pulse x) j).codRestrict
+      let B := fun (j : OldLine n) (x : Eu n) => (Ω (originalSprayRawDecode (OldLine n) d sprayPoint) (inv x,pulse x) j).codRestrict
         (normalSpace (I:=IM n) P (inv x)) (hΩ _ _ j)
       ∀ source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (inv x)),
       let src := registeredElectedFourier «D» raw z source inv
@@ -296,12 +296,12 @@ theorem native_carried_exact_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
         (physicalCoefficientTensorEquiv bM)
       let β := nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) a.1
       let mask := nativeChartTerminalMask «D» (center:M) sf sw a.1
-      let G := nativeFrameFourierRead z P R cutoff A₀ hΩ (center:M) (frame i) 0 (0,ω,a)
+      let G := nativeFrameFourierRead z P R cutoff A₀ hΩ (center:M) (frame i) 0 (0,sprayPoint,a)
       A.primal=bM ∧ A.split=registeredNamedOutputSplit (registeredFundedOrder names order) ∧
         A.held=nativeAtlasHeld «D» raw z bM mc ρ θ donor sw δ C code lo hi ε atlas i a ∧
         (∀ h, registeredPrimitiveResidual A h=∑ l, originalMaskedSquareEntry (terminalCovectorBasis bM) β mask l h • G l) ∧
         A.residual=(exactColumnResidual (terminalCovectorBasis bM) β mask G).toLinearMap ∧
-        (ω∈elected → RegisteredSignedGroupPair A j β mask) := by
+        (sprayPoint∈elected → RegisteredSignedGroupPair A j β mask) := by
   classical
   intro Ω axis recv det layout old off
   obtain ⟨η,κ,hη,hκ,physical⟩ := native_carried_exact_field_election (Donor:=Donor) (Copy:=Copy)
@@ -315,12 +315,12 @@ theorem native_carried_exact_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
   intro epi g data F cols st acc
   obtain ⟨frame,seed,same,radius,hr,elected,hae,all⟩ := run epi
   refine ⟨frame,seed,same,radius,hr,elected,hae,?_⟩
-  intro ω i doors center inv pulse B source src fourM four valid carr L fields strength initial
+  intro sprayPoint i doors center inv pulse B source src fourM four valid carr L fields strength initial
     w axes f order y hx x hs mark lift hlift a A j β mask G
-  let Φ := fun (t : M × ℝ) (l : OldLine n) => (Ω (originalSprayRawDecode (OldLine n) d ω) t l).codRestrict
+  let Φ := fun (t : M × ℝ) (l : OldLine n) => (Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t l).codRestrict
     (normalSpace (I:=IM n) P t.1) (hΩ _ t l)
   obtain ⟨_,hpr,hsp,hheld,hcol,hres,groups⟩ := all Φ i doors source initial y hx hs hlift
-  exact ⟨hpr,hsp,hheld,hcol,hres,fun selected => groups ω selected rfl⟩
+  exact ⟨hpr,hsp,hheld,hcol,hres,fun selected => groups sprayPoint selected rfl⟩
 
 end CriticalEmbedding.SignedPencils.P03
 
