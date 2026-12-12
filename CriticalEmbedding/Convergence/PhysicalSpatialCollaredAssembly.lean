@@ -2896,7 +2896,7 @@ theorem exists_priced_harmonic_quadrature [T2Space M]
     ContinuousLinearMap.norm_id_le (harmonicNarrowJet narrow synth) reduced
   have total := ForcingJet.add op inside tang corrected
   have jet : ForcingJet N w Ω Z (U ∘ (e.symm : X → M)) cost := by
-    have fee : a*tangent*(|μ|*L) + a*s*(a*R*(‖I‖+p)) ≤ cost := by
+    have fee : a*tangent*(|μ| *L) + a*s*(a*R*(‖I‖+p)) ≤ cost := by
       dsimp only [cost]
       exact le_of_eq (by ring)
     apply ForcingJet.congr op inside (total.increase fee)
@@ -3096,7 +3096,7 @@ theorem ForcingJet.harmonic_cut_profiles
     let leading := fun r : ℝ ↦ t*(r*(t*W*p))*‖sharp (β 0)‖ +
       t*(r*(t*(t*W*‖Complex.I‖)*p))*‖sharp (β 1)‖
     let correction := fun u v : ℝ ↦ ‖sharp‖ * (t*(‖Complex.reCLM‖*W)*u + t*(‖Complex.imCLM‖*W)*v)
-    let cost := fun r u v : ℝ ↦ t*K*(|(d:ℝ)|*leading r + |(d:ℝ)^2|*correction u v)
+    let cost := fun r u v : ℝ ↦ t*K*(|(d:ℝ)| *leading r + |(d:ℝ)^2| *correction u v)
     let L := max (cost ‖Complex.reCLM‖ (q a) (q b)) (cost ‖Complex.imCLM‖ (q b) (q a))
     ForcingJet N w Ω Z (fun x ↦ χ x • (cov x).1) L ∧
       ForcingJet N w Ω Z (fun x ↦ χ x • (cov x).2) L := by
@@ -3185,6 +3185,50 @@ theorem ForcingJet.harmonic_covector_stress (j : S ≃ₗ[ℝ] SymmetricSquare X
 #print axioms ForcingJet.harmonic_cut_profiles
 #print axioms ForcingJet.harmonic_covector_stress
 
+private theorem harmonicComposeJet
+    {U V W : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {N : ℕ} {b : Pos} {Ω Z : Set X} (op : IsOpen Ω) (inside : Z ⊆ Ω)
+    {f : X → (V →L[ℝ] W)} {g : X → (U →L[ℝ] V)} {c d : ℝ}
+    (hf : ForcingJet N b Ω Z f c) (hg : ForcingJet N b Ω Z g d) :
+    ForcingJet N b Ω Z (fun x => (f x).comp (g x)) ((2 : ℝ)^N * c * d) :=
+  ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ U V W)
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) hf hg
+
+private theorem harmonicPostJet (U : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {N : ℕ} {d : Pos} {O Z : Set X} (op : IsOpen O) (inside : Z ⊆ O)
+    {f : X → V →L[ℝ] W} {c : ℝ} (hf : ForcingJet N d O Z f c) :
+    ForcingJet N d O Z (fun x => ContinuousLinearMap.compL ℝ U V W (f x)) c := by
+  have h := ForcingJet.linear op inside (ContinuousLinearMap.compL ℝ U V W) hf
+  exact h.increase (mul_le_of_le_one_left hf.budget.2.1 (ContinuousLinearMap.norm_compL_le _ _ _ _))
+
+private theorem harmonicFixedStress (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
+    (a x : X) (inj : Function.Injective (fderiv ℝ G x)) :
+    homogeneousStress j G (fun _ ↦ a) x =
+    -integerFeedbackStressRead j
+      ((ContinuousLinearMap.compL ℝ X Y ℝ ((innerSL ℝ) (freeGramRightInverse (fderiv ℝ G x) a))).comp
+        (ShapeResponse.rawHessian G x)) := by
+  let lift := fun z ↦ freeGramRightInverse (fderiv ℝ G z)
+  let dual : Y →L[ℝ] StrongDual ℝ Y := innerSL ℝ
+  have same : packetLeviCivitaForm G (fun _ ↦ a) x =
+      (-2:ℝ) • ((ContinuousLinearMap.compL ℝ X Y ℝ (dual (lift x a))).comp (ShapeResponse.rawHessian G x)) := by
+    ext u v
+    have read := increments_hessian_pairing_gram_normal G x u v a (0:Y) inj (by simp)
+    change inner ℝ (ShapeResponse.rawHessian G x u v) (lift x a+0) =
+      inner ℝ (primaryChristoffel G x u v) a+inner ℝ (primaryNormalHessian G x u v) 0 at read
+    simp only [add_zero,inner_zero_right] at read
+    change inner ℝ (fderiv ℝ (fun _ : X ↦ a) x u) v + inner ℝ (fderiv ℝ (fun _ : X ↦ a) x v) u -
+      2*inner ℝ (primaryChristoffel G x u v) a = (-2)*inner ℝ (lift x a) (ShapeResponse.rawHessian G x u v)
+    have dc : fderiv ℝ (fun _ : X ↦ a) x = 0 := (hasFDerivAt_const (𝕜:=ℝ) a x).fderiv
+    simp only [dc,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,←read]
+    rw [real_inner_comm (lift x a)]
+    ring
+  change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm G (fun _ ↦ a) x) = _
+  rw [same,map_smul,smul_smul]
+  norm_num <;> rfl
+
 open GlobalEmbedding.Continuation in
 /-- The same source geometry pays the fixed covectors of the connection.
 One additional position order supplies the Hessian. Neither the sign of
@@ -3229,29 +3273,12 @@ theorem PhysicalSourceRowGeometry.harmonic_connection
   have pole := (ForcingJet.linear op sub dual ((ForcingJet.linear op sub ev jet).increase
     (mul_le_mul_of_nonneg_right hEv hr))).increase
     (mul_le_of_le_one_left (mul_nonneg (norm_nonneg _) hr) hDual)
-  have raised := (ForcingJet.linear op sub (ContinuousLinearMap.compL ℝ X Y ℝ) pole).increase
-    (mul_le_of_le_one_left pole.budget.2.1 (ContinuousLinearMap.norm_compL_le _ _ _ _))
-  have product := ForcingJet.bilinear op sub (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] ℝ))
-    (ContinuousLinearMap.norm_compL_le _ _ _ _) raised raw
+  have raised := harmonicPostJet X (V := Y) (W := ℝ) op sub pole
+  have product := harmonicComposeJet op sub raised raw
   have price := ForcingJet.neg op sub (ForcingJet.linear op sub (integerFeedbackStressRead j) product)
   apply ForcingJet.congr op sub (price.increase (le_of_eq (by dsimp only [D₀]; ring)))
   intro x hx
-  have same : packetLeviCivitaForm G (fun _ ↦ a) x =
-      (-2:ℝ) • ((ContinuousLinearMap.compL ℝ X Y ℝ (dual (lift x a))).comp (ShapeResponse.rawHessian G x)) := by
-    ext u v
-    have read := increments_hessian_pairing_gram_normal G x u v a (0:Y) (geo.immersion x hx) (by simp)
-    change inner ℝ (ShapeResponse.rawHessian G x u v) (lift x a+0) =
-      inner ℝ (primaryChristoffel G x u v) a+inner ℝ (primaryNormalHessian G x u v) 0 at read
-    simp only [add_zero,inner_zero_right] at read
-    change inner ℝ (fderiv ℝ (fun _ : X ↦ a) x u) v + inner ℝ (fderiv ℝ (fun _ : X ↦ a) x v) u -
-      2*inner ℝ (primaryChristoffel G x u v) a = (-2)*inner ℝ (lift x a) (ShapeResponse.rawHessian G x u v)
-    have dc : fderiv ℝ (fun _ : X ↦ a) x = 0 := (hasFDerivAt_const (𝕜:=ℝ) a x).fderiv
-    simp only [dc,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,←read]
-    rw [real_inner_comm (lift x a)]
-    ring
-  change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm G (fun _ ↦ a) x) = _
-  rw [same,map_smul,smul_smul]
-  norm_num <;> rfl
+  exact harmonicFixedStress j G a x (geo.immersion x hx)
 
 #print axioms PhysicalSourceRowGeometry.harmonic_connection
 
@@ -3310,6 +3337,7 @@ theorem ForcingJet.harmonic_affine_carrier {κ : Type*} [DecidableEq κ]
     rw [arg,mul_comm Complex.I]
     apply Complex.ext <;> simp [model,Complex.real_smul,Complex.mul_re,Complex.mul_im,
       Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+    all_goals simp only [← Complex.ofReal_cos,← Complex.ofReal_sin,Complex.ofReal_re]
   change (w:ℝ)^k * ‖iteratedFDeriv ℝ k carrier z‖ ≤ _
   rw [(eq.iteratedFDeriv ℝ k).eq_of_nhds]
   exact paid.budget.2.2 k hk z hz
@@ -3486,7 +3514,8 @@ theorem exists_buffered_harmonic_window [T2Space M] {ι₁ : Type*} [Fintype ι�
     · rw [mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr r.property),inv_mul_le_iff₀ r.property]
       linarith
-    · rw [smul_smul,mul_inv_cancel₀ r.property.ne',one_smul]
+    · change c + (r:ℝ) • ((r:ℝ)⁻¹ • (x-c)) = x
+      rw [smul_smul,mul_inv_cancel₀ r.property.ne',one_smul]
       abel
   have regular : ContDiffOn ℝ ∞ mask O :=
     (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas mat.localPhase.smoothChart)).contDiffOn.mono
