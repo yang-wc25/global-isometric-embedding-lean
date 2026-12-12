@@ -27413,6 +27413,110 @@ theorem registered_complement_displacement_rectangle
 #print axioms registered_displacement_cost_nonneg
 #print axioms registered_cut_stress
 #print axioms registered_complement_displacement_rectangle
+
+section RegisteredConnection
+
+open Installation Correction.Phase1 Smoothing
+
+-- Pair the raw Hessian with the tangent lift of a fixed vector.
+private def registeredGramReader (a : X) :
+    (X →L[ℝ] Target₁) →L[ℝ] (X →L[ℝ] Target₁) →L[ℝ] (X →L[ℝ] ℝ) :=
+  let read : (X →L[ℝ] Target₁) →L[ℝ] Target₁ := ContinuousLinearMap.apply ℝ Target₁ a
+  let dual : Target₁ →L[ℝ] StrongDual ℝ Target₁ := innerSL ℝ
+  (ContinuousLinearMap.compL ℝ X Target₁ ℝ).comp (dual.comp read)
+
+private theorem registered_connection_read (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (G : X → Target₁)
+    (x a : X) (imm : Injective (fderiv ℝ G x)) :
+    homogeneousStress j G (fun _ ↦ a) x = -integerFeedbackStressRead j
+      ((registeredGramReader a (freeGramRightInverse (fderiv ℝ G x))).comp (ShapeResponse.rawHessian G x)) := by
+  let T := freeGramRightInverse (fderiv ℝ G x)
+  have form : packetLeviCivitaForm G (fun _ ↦ a) x =
+      (-2:ℝ) • ((registeredGramReader a T).comp (ShapeResponse.rawHessian G x)) := by
+    ext u w
+    have read := increments_hessian_pairing_gram_normal G x u w a (0:Target₁) imm (by simp)
+    change inner ℝ (ShapeResponse.rawHessian G x u w) (T a+0) =
+      inner ℝ (primaryChristoffel G x u w) a+inner ℝ (primaryNormalHessian G x u w) 0 at read
+    simp only [add_zero,inner_zero_right] at read
+    change inner ℝ (fderiv ℝ (fun _ : X ↦ a) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ a) x w) u -
+      2*inner ℝ (primaryChristoffel G x u w) a = (-2)*inner ℝ (T a) (ShapeResponse.rawHessian G x u w)
+    have dc : fderiv ℝ (fun _ : X ↦ a) x = 0 := (hasFDerivAt_const (𝕜:=ℝ) a x).fderiv
+    simp only [dc,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,← read]
+    rw [real_inner_comm (T a)]
+    ring
+  unfold homogeneousStress
+  rw [form,map_smul,smul_smul]
+  norm_num <;> rfl
+
+-- Put d on the raw Hessian, before composing with the tangent inverse.
+-- Its price will follow from the J+1 position table at width d.
+private theorem registered_scaled_connection (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (G : X → Target₁)
+    {J : ℕ} {d : Pos} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
+    (imm : ∀ x ∈ U, Injective (fderiv ℝ G x)) {R H : ℝ}
+    (tangent : ForcingJet J d U Z (fun x ↦ freeGramRightInverse (fderiv ℝ G x)) R)
+    (hess : ForcingJet J d U Z ((d:ℝ) • ShapeResponse.rawHessian G) H) (a : X) :
+    ForcingJet J d U Z ((d:ℝ) • homogeneousStress j G (fun _ ↦ a))
+      (‖integerFeedbackStressRead j‖*((2:ℝ)^J*(‖registeredGramReader a‖*R)*H)) := by
+  have left := ForcingJet.linear op sub (registeredGramReader a) tangent
+  have pair := ForcingJet.bilinear op sub
+    (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Target₁) (X →L[ℝ] ℝ))
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) left hess
+  apply ForcingJet.congr op sub (ForcingJet.neg op sub
+    (ForcingJet.linear op sub (integerFeedbackStressRead j) pair))
+  intro x hx
+  change (d:ℝ) • homogeneousStress j G (fun _ ↦ a) x =
+    -integerFeedbackStressRead j ((registeredGramReader a (freeGramRightInverse (fderiv ℝ G x))).comp
+      ((d:ℝ) • ShapeResponse.rawHessian G x))
+  rw [registered_connection_read j G x a (imm x hx),ContinuousLinearMap.comp_smul,map_smul,smul_neg]
+
+private abbrev registeredTangentCost (J : ℕ) (cG G₀ : ℝ) : ℝ :=
+  (2:ℝ)^J*G₀*GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^J*G₀^2) J
+
+private def registeredConnectionCost (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (J : ℕ) (cG G₀ T : ℝ) (i : Fin n) : ℝ :=
+  (2:ℝ)^J*(‖integerFeedbackStressRead j‖*((2:ℝ)^J*
+    (‖registeredGramReader (axes₁ i)‖*registeredTangentCost J cG G₀)*G₀))*T
+
+/-- The physical table supplies the scaled connection at every narrower
+harmonic width. No separate assumption on the Hessian is needed. -/
+private theorem registered_connection_from_geometry (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    {q N J : ℕ} {G : X → Target₁} {frame : X → E q →L[ℝ] Target₁}
+    {strength : X → E q →L[ℝ] E q} {U Z : Set X} {d : Pos}
+    {μ ell Δ cG G₀ R₀ R_B F₀ E₀ T : ℝ}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength U Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (sub : Z ⊆ U) (hc : 0 < cG) (hg : 0 ≤ G₀)
+    (order : J+1 ≤ N) (width : (d:ℝ) ≤ ell)
+    (k : X → Vg) (test : ForcingJet J d U Z k T) (i : Fin n) :
+    ForcingJet J d U Z (fun x ↦ (d:ℝ)*homogeneousStress j G (fun _ ↦ axes₁ i) x (k x))
+      (registeredConnectionCost j J cG G₀ T i) := by
+  have regular : ContDiffOn ℝ ∞ (fderiv ℝ G) U := geo.smooth.fderiv_of_isOpen op (by simp)
+  have position : ForcingJet (J+1) d U Z (fderiv ℝ G) G₀ := by
+    refine ⟨regular,regular.of_le (by simp),hg,?_⟩
+    intro r hr z hz
+    rw [norm_iteratedFDeriv_fderiv]
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le width r)
+      (norm_nonneg _)).trans (geo.position r (hr.trans order) z hz)
+  have hess := registered_scaled_derivative op sub position
+  obtain ⟨smooth,bound⟩ := GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets_on_samples
+    (fderiv ℝ G) U Z op sub regular geo.immersion J d cG G₀ d.property hc hg geo.gram
+    (registered_lower_jet position).budget.2.2
+  have nn : 0 ≤ registeredTangentCost J cG G₀ := mul_nonneg (mul_nonneg (by positivity) hg)
+    (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
+  have tangent : ForcingJet J d U Z (fun x ↦ freeGramRightInverse (fderiv ℝ G x))
+      (registeredTangentCost J cG G₀) := ⟨smooth,smooth.of_le (by simp),nn,bound⟩
+  have axis := registered_scaled_connection j G op sub geo.immersion tangent hess (axes₁ i)
+  exact ForcingJet.bilinear (V := Vg →L[ℝ] ℝ) (P := Vg) (Q := ℝ) op sub
+    (ContinuousLinearMap.id ℝ (Vg →L[ℝ] ℝ))
+    (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := Vg →L[ℝ] ℝ)) axis test
+
+#print axioms registeredGramReader
+#print axioms registered_connection_read
+#print axioms registered_scaled_connection
+#print axioms registeredTangentCost
+#print axioms registeredConnectionCost
+#print axioms registered_connection_from_geometry
+
+end RegisteredConnection
+
 end RegisteredDisplacement
 end CriticalEmbedding.Convergence
 end
