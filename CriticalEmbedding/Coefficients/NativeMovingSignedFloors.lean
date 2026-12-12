@@ -310,7 +310,7 @@ def MaterialKernelPatch.movingSignedFloorPatch (q : Parameter) (a : ChartSpace) 
     (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (y : Moving) (sign : ℝ) (O : Set Moving) (κ : ℝ) : Prop :=
   let C₀ := AtCompression q a ha imm
   let W₀ := Forms b P (MarkAt q a)
-  let π := P.movingStressMarkMap b q a ha imm
+  let «π» := P.movingStressMarkMap b q a ha imm
   ∃ (onto : Surjective C₀) (τ : C₀.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
     finrank ℝ plane=n/9 ∧
     ∃ F : RegularSignedGroupFamily W₀ C₀ onto τ sign plane (Reg (MarkAt q a)) (originalMaterialPivot (X := Cov) pivot)
@@ -318,9 +318,9 @@ def MaterialKernelPatch.movingSignedFloorPatch (q : Parameter) (a : ChartSpace) 
       ∃ program : P.RawSignedProgram b q a ha imm F,
         let c := ((q,a),cubicKernelCoordinatesEquiv C₀.ker τ)
         ∃ core : Set (Zraw C₀),IsCompact core ∧ c∈core ∧ core⊆program.region ∧
-          π (⟨(q,a),ha⟩,c.2)=y ∧
+          «π» (⟨(q,a),ha⟩,c.2)=y ∧
           (∀ y'∈O,∃ w : P.rawSource × CubicKernelCoordinates C₀.ker,
-            (w.1.val,w.2)∈core ∧ π w=y') ∧
+            (w.1.val,w.2)∈core ∧ «π» w=y') ∧
           ∀ w∈core,∃ hx : w.1∈P.rawSource,program.floorAt w hx κ
 
 theorem MaterialKernelPatch.movingSignedPatch.uniform_floor

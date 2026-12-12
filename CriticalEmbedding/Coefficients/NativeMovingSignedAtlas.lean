@@ -34,11 +34,11 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 private theorem marked_compact_core {X Y Z : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [MetricSpace Z] [ProperSpace Z]
-    (π : X → Y) (strip : X → Z) (cs : Continuous strip) (w : X)
-    (hs : LocalMarkSectionAt π w) (y : Y) (hit : π w=y)
+    («π» : X → Y) (strip : X → Z) (cs : Continuous strip) (w : X)
+    (hs : LocalMarkSectionAt «π» w) (y : Y) (hit : «π» w=y)
     (U : Set Z) (op : IsOpen U) (hw : strip w∈U) :
     ∃ (O : Set Y) (core : Set Z),IsOpen O ∧ y∈O ∧ IsCompact core ∧ strip w∈core ∧
-      core⊆U ∧ ∀ y'∈O,∃ x,strip x∈core ∧ π x=y' := by
+      core⊆U ∧ ∀ y'∈O,∃ x,strip x∈core ∧ «π» x=y' := by
   obtain ⟨r,hr,inside⟩ := Metric.mem_nhds_iff.mp (op.mem_nhds hw)
   let core := Metric.closedBall (strip w) (r/2)
   have hcore : core∈𝓝 (strip w) := Metric.closedBall_mem_nhds _ (half_pos hr)
@@ -266,7 +266,7 @@ def MaterialKernelPatch.movingSignedPatch (q : Parameter) (a : ChartSpace) (ha :
     (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (y : Moving) (sign : ℝ) (O : Set Moving) : Prop :=
   let C₀ := AtCompression q a ha imm
   let W₀ := Forms b P (MarkAt q a)
-  let π := P.movingStressMarkMap b q a ha imm
+  let «π» := P.movingStressMarkMap b q a ha imm
   ∃ (onto : Surjective C₀) (τ : C₀.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
     finrank ℝ plane=n/9 ∧
     ∃ F : RegularSignedGroupFamily W₀ C₀ onto τ sign plane (Reg (MarkAt q a)) (originalMaterialPivot (X := Cov) pivot)
@@ -274,9 +274,9 @@ def MaterialKernelPatch.movingSignedPatch (q : Parameter) (a : ChartSpace) (ha :
       ∃ program : P.RawSignedProgram b q a ha imm F,
         let c := ((q,a),cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker τ)
         ∃ core : Set (Zraw C₀),IsCompact core ∧ c∈core ∧ core⊆program.region ∧
-          π (⟨(q,a),ha⟩,c.2)=y ∧
+          «π» (⟨(q,a),ha⟩,c.2)=y ∧
           ∀ y'∈O,∃ w : P.rawSource × CubicKernelCoordinates C₀.ker,
-            (w.1.val,w.2)∈core ∧ π w=y'
+            (w.1.val,w.2)∈core ∧ «π» w=y'
 
 theorem MaterialKernelPatch.moving_signed_patch_at
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
@@ -289,16 +289,16 @@ theorem MaterialKernelPatch.moving_signed_patch_at
   let C₀ := AtCompression q a ha imm
   let enc := cubicKernelCoordinatesEquiv C₀.ker
   let t : P.rawSource := ⟨(q,a),ha⟩
-  let π := P.movingStressMarkMap b q a ha imm
+  let «π» := P.movingStressMarkMap b q a ha imm
   let v := P.movingStressRecovery b q a ha imm t.val (P.originalStressAnchor y.val.2.1)
   let τ := enc.symm v
-  have physical : π (t,enc τ)=y := by
-    change π (t,enc (enc.symm v))=y
+  have physical : «π» (t,enc τ)=y := by
+    change «π» (t,enc (enc.symm v))=y
     rw [enc.apply_symm_apply]
     exact P.movingStressMarkMap_decode b q a ha imm t y hit
   have nonzero : τ≠0 := by
     intro zero
-    have notZero : (π (t,enc τ)).val.2.1.snd≠0 := by simpa only [physical] using nz
+    have notZero : («π» (t,enc τ)).val.2.1.snd≠0 := by simpa only [physical] using nz
     apply notZero
     let nat := P.nativeStressAtMark b q a ha imm
     change (nat (P.varyingStressEquiv b q a ha q a ha imm (enc.symm (enc τ)))).val=0
@@ -310,7 +310,7 @@ theorem MaterialKernelPatch.moving_signed_patch_at
   let program : P.RawSignedProgram b q a ha imm F := ⟨U,u,r,l,weakArray,col,op,hU,fixed,init,sm,sw,sc,fixedTables,physicalRows⟩
   let strip (w : P.rawSource × CubicKernelCoordinates C₀.ker) : Zraw C₀ := (w.1.val,w.2)
   have cs : Continuous strip := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
-  obtain ⟨O,core,openO,hO,compact,present,inside,back⟩ := marked_compact_core π strip cs (t,enc τ)
+  obtain ⟨O,core,openO,hO,compact,present,inside,back⟩ := marked_compact_core «π» strip cs (t,enc τ)
     (P.moving_stress_mark_section b q a ha imm (t,enc τ)) y physical U op hU
   exact ⟨O,openO,hO,onto,τ,plane,pivot,dim,F,program,core,compact,present,inside,physical,back⟩
 
