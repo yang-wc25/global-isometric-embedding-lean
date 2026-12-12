@@ -21525,6 +21525,67 @@ def secondaryCubicMeanData (U W : Weight)
 #print axioms secondary_cubic_support
 #print axioms secondary_cubic_zero
 #print axioms secondaryCubicMeanData_count
+
+section SecondaryExit
+
+set_option maxHeartbeats 2800000
+set_option backward.isDefEq.respectTransparency false
+
+include q j β basis r rawRates rawCost in
+/-- The mixed cubic response needs no normal solve or one-letter
+budget. A single total over the actual mixed slots suffices at grade m.
+The returned labels identify the very same response in the radial rule. -/
+theorem secondary_cubic_exit_prices {Cut : Type*} [Fintype Cut] (U W : Weight)
+    (old : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (zu : U.weight.mean = 0) (zw : W.weight.mean = 0)
+    (G : RegisteredGridSpectrum (L) U W U 1 Cut)
+    (data : QuarticComponentData n «ι» G.count) (read : ∀ a, G.reads data a)
+    (modes : Fin G.count → QuarticModeField n M)
+    (ready : ∀ a, 2 ≤ (mixedGridLabel G.labels a).support.card →
+      data.ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes a))
+    (bill : ∀ b z, z ∈ site.obs b →
+      (Real.sqrt site.amplitude)^3*(∑ a, data.packetValue b z a) ≤
+        11*(site.amplitude^((((2:Fin 4).val:ℝ)+1)/2-1/40)*site.δ^(-3*((2:Fin 4).val:ℝ)/2)) ∧
+      ∀ k ≤ m, (Real.sqrt site.amplitude)^3*(∑ a, data.packetError b z k a) ≤
+        11*site.amplitude^(2+1/8:ℝ)) :
+    ∃ C : Weight, C.weight.mean = 0 ∧ C.hasLetterOrder 3 ∧
+      (∀ a, ∃ (b : «ι») (palette : Finset Key) (O : Set X),
+        C.label a ∈ selectedReturnWordSet palette 3 O ((L).forcing U W U 1 b)) ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2
+        (quarticThirdForcing U.weight W.weight) C.weight site.reference (site.chart b) z m
+        (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 11 11) := by
+  let mean := secondaryCubicMeanData (q:=q) j β basis site phase wave r m rawRates rawCost U W old fresh zw
+  let P := finiteNormalMean Finset.univ mean.summands
+  let priced := {data with meanValue := fun _ _ ↦ 0, meanError := fun _ _ _ ↦ 0}
+  let C : Weight := ⟨QuarticWeight.fromComponents data.wavelength P modes,mixedGridLabel G.labels⟩
+  have labels (a : Fin G.count) :
+      ∃ (b : «ι») (palette : Finset Key) (O : Set X),
+        mixedGridLabel G.labels a ∈ selectedReturnWordSet palette 3 O ((L).forcing U W U 1 b) := by
+    let c := mixedGridCell G.labels a
+    exact ⟨G.origin c,G.palette c,G.body c,(mixedGridIndex G.labels a).2.property⟩
+  refine ⟨C,?_,G.hasLetterOrder data.wavelength P modes,labels,?_⟩
+  · let empty : Fin 0 → QuarticMeanField n M := fun i ↦ Fin.elim0 i
+    change (finiteNormalMean Finset.univ empty).field = 0
+    simp [finiteNormalMean]
+  have full := RegisteredGridSpectrum.physical_mean (q:=q) site phase wave G j β basis
+    r m rawRates rawCost mean priced read rfl rfl
+  have enough := quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) 1
+  have normal : priced.MeanReady site.chart site.obs (quarticThirdForcing U.weight W.weight)
+      site.reference site.σ site.δ m P := by
+    intro b z hz
+    obtain ⟨v,jet⟩ := full b z hz
+    exact ⟨⟨v.1,fun k hk ↦ v.2 k (hk.trans (Nat.add_le_add_right enough 2))⟩,
+      fun k hk ↦ jet k (hk.trans enough)⟩
+  have all (a : Fin G.count) : priced.ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes a) := by
+    obtain ⟨b,p,O,selected⟩ := labels a
+    exact ready a (secondary_cubic_support L U W old fresh zu zw b p O _ selected)
+  intro b z hz
+  refine ⟨priced.weightPricesOfComponents (i:=2) P modes normal all ?_ b z hz⟩
+  intro o y hy
+  simpa only [priced,zero_add,abs_of_nonneg (Real.sqrt_nonneg _)] using bill o y hy
+
+#print axioms secondary_cubic_exit_prices
+end SecondaryExit
 end CriticalEmbedding.Convergence
 end
 
@@ -24153,6 +24214,91 @@ theorem RegisteredFailedStage.reject_exit_solve
     budget primary second third last fourth
 
 #print axioms RegisteredFailedStage.reject_exit_solve
+
+section RadialExit
+universe uEndpointCut
+
+set_option maxHeartbeats 3400000
+set_option backward.isDefEq.respectTransparency false
+local notation "RKey" => (ℕ ⊕ ℕ)
+local notation "RWeight" => MixedPhysicalWeight RKey n M
+
+/-- Use the actual secondary and mixed cubic additions at the failed
+stage. The transfer block pays 16, leaving 11 for each additional list.
+No new prices are requested for the three original output fields. -/
+theorem RegisteredFailedStage.reject_radial_terminal
+    {L : Type*} [Fintype L] [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    {chosen : PhysicalTransferBlocks atlas} {centers : L → CriticalEmbedding.E n}
+    {e : {v : ℝ // 0 < v}} {small : (e:ℝ) ≤ 1} {g : Reference.Draft.Metric n M}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers e small g Fout
+      ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+    (prices : ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity)
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (P : PhysicalFeedbackParameters n failed.stage)
+    {Cut : Type uEndpointCut} [Fintype Cut] (geometry : MixedPriceGeometry atlas)
+    (phase₀ : L → RKey → CriticalEmbedding.E n → ℝ) (wave₀ : L → RKey → ℝ)
+    (phase : RKey → M → ℝ) (wave : RKey → ℝ)
+    {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis J ℝ F)
+    (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃] :
+    let r := failed.stage
+    let m := (chosen.block (r+1)).grade
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block r) g Fout smooth
+      μ hμ hμ₁ r P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+    let installed := site.withMaterialPhases phase wave
+    ∀ U : MixedPhysicalWeight RKey n M,
+      (∃ primary : PrimaryFeedbackComponents installed m 1 1, primary.selected = U) →
+      ∀ (second : RegisteredSplitStage (q:=q) tensor dual basis site phase wave r m raw cost
+        U U U 0 C₂)
+      (third : RegisteredSplitStage (q:=q) tensor dual basis site phase wave r m raw cost
+        U second.output U 1 C₃)
+    (W C : RWeight),
+    let base := site.fourthExit r
+    let live := base.withMaterialPhases phase wave
+    let V := second.output
+    let Z := third.output
+    RadialTerminal.{uEndpointCut,_,_} site phase wave r m U V Z W C →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+      site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2 (quarticThirdForcing U.weight W.weight)
+      C.weight site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    ∀ (G : RegisteredGridSpectrum live U (V.appendModes W) (Z.appendModes C) 2 Cut)
+      (data : QuarticComponentData n L G.count), (∀ a, G.reads data a) →
+    ∀ modes : Fin G.count → QuarticModeField n M,
+    (∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes a)) →
+    quarticModeBill live 3 m (data.exitPrices site.δ base.δ)
+      (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) →
+    quarticModeBill live 3 m (data.exitPrices site.δ base.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) → False := by
+  intro r m site installed U charged
+  obtain ⟨primary,rfl⟩ := charged
+  intro second third W C base live V Z terminal secondary mixed G data read modes ready one many
+  obtain ⟨P₄,solve⟩ := terminal
+  let Y₄ := QuarticWeight.fromComponents data.wavelength P₄ modes
+  have final := solve G data read modes ready one many
+  have budget := registered_room_budgets prices.prices r
+  obtain ⟨u,hu,p₁⟩ := QuarticComponentSolve.exists_weight primary.componentSolve
+  obtain ⟨v,hv,p₂⟩ := QuarticComponentSolve.exists_weight second.solve
+  obtain ⟨z,hz,p₃⟩ := QuarticComponentSolve.exists_weight third.solve
+  have eu : u = primary.selected.weight := hu
+  have ev : v = V.weight := hv
+  have ez : z = Z.weight := hz
+  subst u v z
+  have pay := final.2 (chosen.block r) 16 (by norm_num) budget p₁ p₂ p₃
+    (by rw [show (16:ℝ)-5=11 by norm_num]; exact secondary)
+    (by rw [show (16:ℝ)-5=11 by norm_num]; exact mixed)
+  let ws : Fin 4 → QuarticWeight n M :=
+    ![primary.selected.weight,(V.appendModes W).weight,(Z.appendModes C).weight,Y₄]
+  apply failed.failure
+  exact ⟨QuarticPacketFamily.ofWeights ws,pay⟩
+
+#print axioms RegisteredFailedStage.reject_radial_terminal
+end RadialExit
 
 /-- Keep the coarse material templates and a fourth-order cap evaluated
 at the actual row, inverse, slow and joint prices, including stage zero. -/
