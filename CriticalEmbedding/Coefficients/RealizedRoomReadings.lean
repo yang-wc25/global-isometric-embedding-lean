@@ -172,3 +172,71 @@ theorem inward_bijective (openW : IsOpen W) (k : ℕ) (bij : Bijective (physical
 #print axioms inward_bijective
 end CriticalEmbedding.Coefficients.RealizedRoomReadings
 
+namespace CriticalEmbedding.Coefficients.RealizedRoomReadings
+
+open CategoryTheory CategoryTheory.Limits Set Filter Function
+open FlagStarRows.ClosedIncidence LocalRelativeHomology SingularChainComparison
+open NormalSlicePatches ResidualHomologyPatch NormalHomologyCostalk DiscriminantCostalkTransport
+open CostalkMapGerms ResidualSliceCostalk
+open scoped Classical Topology
+
+variable {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [TopologicalSpace B]
+  {F : P → Y} {a : P} {O : Set P}
+  (H : ResidualCoordinates F a O) (U : Set P)
+  (good : ∀ p ∈ H.chart.source, p ∈ U ↔ (H.chart p).2 ≠ 0)
+  (e : OpenPartialHomeomorph P B) (W : Set B) (i : RadiusPair H)
+
+/-- A homology class with a prescribed residual reading has the same
+value under the additive equivalence of the full normal patch. -/
+theorem fullIso_of_read (k : ℕ)
+    (x : (integral k).obj (originalPair H U i.s i.r))
+    {y : (integral k).obj (normalPair Y)}
+    (h : (integral k).map (ResidualHomologyPatch.read H U good i.s i.r) x = y) :
+    NormalOrientationClass.underlyingGroup
+      (fullIso H U good i.s i.r i.hs i.hr i.box k) x = y := by
+  exact (congrArg (fun f : (integral k).obj (originalPair H U i.s i.r) ⟶
+      (integral k).obj (normalPair Y) => f x)
+    (ResidualHomologyPatch.fullIso_hom H U good i.s i.r i.hs i.hr i.box k)).trans h
+
+#print axioms fullIso_of_read
+
+/-- The value of a costalk on a realized rectangle can be read by pulling
+its ambient germ back to the normal chart. Both readings use the same
+normal-disk isomorphism, including its sign. -/
+theorem rectangle_numeric
+    (src : (NormalHomologyCostalk.neighborhood H i).val ⊆ e.source)
+    (kept : MapsTo e (NormalHomologyCostalk.neighborhood H i).val W)
+    (q : W) (hq : q ∈ realized e W (NormalHomologyCostalk.neighborhood H i).val)
+    (ambient : Set B) (physical : Germ U ambient (e.symm q.val) q.val)
+    (acts : physical.f = e)
+    (agrees : ∀ p ∈ (NormalHomologyCostalk.neighborhood H i).val,
+      ∀ _ : e p ∈ W, e p ∈ ambient ↔ p ∈ U)
+    (loss : q.val ∉ ambient) (op : IsOpen W) (k : ℕ) (bij : Bijective (physical.push k))
+    (number : (integral k).obj (normalPair Y) ≃+ ℤ)
+    (v : costalk (Subtype.val ⁻¹' ambient) q k) :
+    let G : Set W := Subtype.val ⁻¹' ambient
+    let box := rectangleIso H U e W G i src kept agrees
+    let disk := fullIso H U good i.s i.r i.hs i.hr i.box k
+    let L := NormalOrientationClass.underlyingGroup ((integral k).mapIso box.symm ≪≫ disk)
+    let near := near_rectangle H U good e W G i kept agrees q hq loss
+    let atZero := zeroPoint H U good e W G i kept agrees q hq loss
+    let E := AddEquiv.ofBijective (physical.push k) bij
+    (L.trans number) (v.val ⟨_,near⟩) =
+      ((trivialization H U good atZero k).trans number)
+        (E.symm ((retainedInclusion W ambient q).push k v)) := by
+  intro G box disk L near atZero E
+  let back := inward H U good e W G i kept agrees q hq loss
+  let T := trivialization H U good atZero k
+  have invertible := inward_bijective H U good e W i kept q hq ambient physical acts
+    agrees loss op k bij
+  have eval₀ : L.symm (T (back.push k v)) = v.val ⟨_,near⟩ :=
+    evaluationIso_apply H U good e W G i src kept agrees q hq loss k invertible v
+  have maps : E (back.push k v) = (retainedInclusion W ambient q).push k v :=
+    to_ambient H U good e W i kept q hq ambient physical acts agrees loss k v
+  have recover := (congrArg L eval₀.symm).trans (L.apply_symm_apply _)
+  have inverse := (E.symm_apply_apply (back.push k v)).symm.trans (congrArg E.symm maps)
+  exact congrArg number (recover.trans (congrArg T inverse))
+
+#print axioms rectangle_numeric
+end CriticalEmbedding.Coefficients.RealizedRoomReadings
