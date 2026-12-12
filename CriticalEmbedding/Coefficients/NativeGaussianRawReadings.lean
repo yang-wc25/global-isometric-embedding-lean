@@ -55,6 +55,11 @@ theorem smooth_bilinear_evaluation (T : X →ₗ[ℝ] V →ₗ[ℝ] W) (u : Z �
   let A : X →L[ℝ] V →L[ℝ] W := (LinearMap.toContinuousLinearMap.toLinearMap.comp T).toContinuousLinearMap
   exact (A.contDiff.contDiffAt.comp z hu).clm_apply hv
 
+private theorem smooth_normal_component {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (w : H) (F : Z → H) (p : Z) (h : ContDiffAt ℝ ∞ F p) :
+    ContDiffAt ℝ ∞ (fun t => (innerSL ℝ w).toLinearMap (F t)) p :=
+  (innerSL ℝ w).contDiff.contDiffAt.comp p h
+
 end Polar
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -154,9 +159,9 @@ theorem gaussianValuePacket_smooth :
       exact (contDiffAt_const (c := c) (x := p) (n := ∞) (𝕜 := ℝ)).smul
         ((materialMarkColumn_smooth «D» raw z m ρ sf θ d ds ε δ C code radius B spray v l).contDiffAt.clm_apply
           (contDiffAt_const (c := a)))
-    have sm := (innerSL ℝ (basis ((EuclideanSpace.basisFun (Fin r) ℝ) i))).contDiff.contDiffAt.comp p res
-    simpa only [packetStratumRows,
-      LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,ContinuousLinearMap.coe_coe,R,Function.comp_def] using sm
+    simp only [packetStratumRows,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply]
+    exact smooth_normal_component (basis ((EuclideanSpace.basisFun (Fin r) ℝ) i))
+      (fun t => R t Q) p res
 
 end Packet
 
