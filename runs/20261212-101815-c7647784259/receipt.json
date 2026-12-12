@@ -1,0 +1,37 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1797070689796",
+  "timestamp_utc": "2026-12-12T10:36:20Z",
+  "commit_sha": "dcb3433df86fc4020e8748494ee6e421dcd2d31a",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.LiftedIncidenceAvoidance"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/LiftedIncidenceAvoidance.lean": {
+      "bytes": 18576,
+      "git_blob_sha": "4243c0eecf99b5c8e40852d7e12b0e344172a95d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.LiftedIncidenceAvoidance",
+      "exit_code": 1,
+      "duration_sec": 1075.93,
+      "output_bytes": 1335386
+    }
+  ]
+}
