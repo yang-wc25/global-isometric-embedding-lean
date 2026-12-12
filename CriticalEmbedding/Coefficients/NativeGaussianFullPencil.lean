@@ -1,3 +1,8 @@
+import CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer
+import CriticalEmbedding.Coefficients.NativePaidCubicMinors
+import CriticalEmbedding.Coefficients.NativeSignedWeakReaders
+import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
+import CriticalEmbedding.SignedPencils.P04.GlobalInstalledMarkElection
 import CriticalEmbedding.Coefficients.NativeFullShapePencilReadings
 import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
 
@@ -330,4 +335,481 @@ end FullPencilChart
 #print axioms MaterialKernelPatch.gaussian_full_shape_pencil
 #print axioms MaterialKernelPatch.gaussian_full_shape_tables
 
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+private theorem surjective_on_radial_kernel {X₁ Y₁ : Type*}
+    [NormedAddCommGroup X₁] [NormedSpace ℝ X₁]
+    [NormedAddCommGroup Y₁] [NormedSpace ℝ Y₁]
+    (R : X₁ →L[ℝ] Y₁) (l : StrongDual ℝ X₁) (u : X₁)
+    (hl : l u = 1) (hz : R u = 0) (hR : Surjective R) :
+    Surjective (fun x : l.ker => R x.val) := by
+  intro y
+  obtain ⟨w,hw⟩ := hR y
+  refine ⟨⟨w-l w • u,by change l (w-l w • u)=0; simp [hl]⟩,?_⟩
+  change R (w-l w • u) = y
+  rw [map_sub,map_smul,hz,smul_zero,sub_zero]
+  exact hw
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+section
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance fullGrouprelClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance fullGroupsqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance fullGroupoldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance fullGroupoldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance fullGroupoldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance fullGroupstressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance fullGroupstressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance fullGroupstressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+end
+attribute [local instance] fullGroupoldNorm fullGroupoldSpace fullGroupoldFinite fullGroupstressFiberNorm fullGroupstressFiberSpace fullGroupstressFiberFinite
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := (CriticalEmbedding.E n)) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "G" => (Probe «D».atlas → ℝ)
+local notation "EC" => EnergyColumnSpace Amb
+local notation "Slo" => M × Icc lo hi
+local notation "Marks" => PaidMark n M lo hi
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos)
+  (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
+local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
+local notation "Label" => Fin (4*n)
+local notation "axis" => fundedTorusAxis n
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance fullGroupsprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => sprayLabel n
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
+
+local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation:max "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+
+
+local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
+
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
+
+
+open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+open scoped Matrix.Norms.Elementwise
+
+local notation:max "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+  (lo := lo) (hi := hi) radius B
+local notation:max "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+  (lo := lo) (hi := hi) g radius B
+local notation:max "groupMark₀" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation:max "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (groupMark₀ P p a) ((P).within_support (materialRawDecode (n := n) p,a) ha) imm
+local notation:max "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation:max "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
+private local instance fullGroupformGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+section Program
+variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))} {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ} {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)}
+variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
+
+/-- The installed high equations with the angle and all right and left vectors named. -/
+def InstalledCubicRowsAt {V S N I : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    [Fintype I] [DecidableEq I]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis I ℝ V) (shape : S→L[ℝ] N) (jet : V→L[ℝ] S→L[ℝ] N)
+    (stress : S) (sign : ℝ) (u : StrongDual ℝ V) (b : Fin 2→StrongDual ℝ V)
+    (Q : Fin 96→S) : Prop :=
+    let tab := fun i => fullShapeJetTableFor j metric e (shape,jet) u (b i) Q
+    let U := columnsOfRealImag (tab 0).1 (tab 1).1
+    let «D» := columnsOfRealImag (tab 0).2 (tab 1).2
+    Function.Surjective shape ∧ finrank ℝ (mixedStressPencil j shape u).ker = 96 ∧
+      0 < sign * mixedStressCovector j u u stress ∧ (∀ i, mixedStressPencil j shape u (b i) = 0) ∧
+      (∀ k, Q k ∈ shape.ker ∧ ∀ v, mixedStressCovector j u v (Q k) = 0) ∧
+      LinearIndependent ℝ b ∧ LinearIndependent ℝ Q ∧
+      Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j shape u)).comp (mixedStressRieszPencil j shape)) ∧
+      9 ≤ ((phaseRowGram U «D»).map Complex.re).rank ∧
+      ∃ a : Fin 96 → ℝ, LinearIndependent ℝ (fun k => physicalReadingForms U «D» k a)
+
+
+/-- The whole high crossing survives a change of full output coordinates
+with its original angle, two right vectors and all 96 left tensors. -/
+theorem InstalledCubicRowsAt.output_change
+    {V H N I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N] [Fintype I] [DecidableEq I]
+    {j : H≃ₗ[ℝ] SymmetricSquare V} {metric : H≃L[ℝ] StrongDual ℝ H} {e : Basis I ℝ V}
+    {C₁ : H→L[ℝ] N} {jet : V→L[ℝ] H→L[ℝ] N} {σ : H} {sign : ℝ}
+    {u : StrongDual ℝ V} {v : Fin 2 → StrongDual ℝ V} {Q : Fin 96→H}
+    (rows : InstalledCubicRowsAt j metric e C₁ jet σ sign u v Q)
+    (positive : ∀ x:H,x≠0→0<metric x x) (T : N≃L[ℝ] N) :
+    InstalledCubicRowsAt j metric e (T.toContinuousLinearMap.comp C₁)
+      (outputChangedJet T.toContinuousLinearMap jet) σ sign u v Q := by
+  obtain ⟨onto,corank,pos,right,left,vi,qi,normal,rank,a,forms⟩ := rows
+  let C' := T.toContinuousLinearMap.comp C₁
+  have K : C'.ker=C₁.ker := reindexed_shape_kernel C₁ T
+  have k := same_shape_kernel_right j C₁ C' K u
+  have tab (i : Fin 2) := fullShapeJetTableFor_output_change j metric positive e C₁ onto jet T u (v i) (right i) Q
+  refine ⟨T.surjective.comp onto,?_,pos,?_,?_,vi,qi,same_shape_kernel_normal j C₁ C' K u normal,?_,a,?_⟩
+  · change finrank ℝ (mixedStressPencil j C' u).ker=96
+    rw [k,corank]
+  · intro i
+    change v i ∈ (mixedStressPencil j C' u).ker
+    rw [k]
+    exact right i
+  · intro i
+    exact ⟨K.ge (left i).1,(left i).2⟩
+  · simpa only [tab 0,tab 1] using rank
+  · simpa only [tab 0,tab 1] using forms
+
+private def installedTableReadings {I : Type*} [Fintype I] [DecidableEq I]
+    (tab : Fin 2 → Matrix I (Fin 96) ℝ × Matrix I (Fin 96) ℝ) : Prop :=
+  let U := columnsOfRealImag (tab 0).1 (tab 1).1
+  let W := columnsOfRealImag (tab 0).2 (tab 1).2
+  9 ≤ ((phaseRowGram U W).map Complex.re).rank ∧
+    ∃ a : Fin 96 → ℝ, LinearIndependent ℝ (fun k => physicalReadingForms U W k a)
+
+private theorem installedReadings_of_tables {I : Type*} [Fintype I] [DecidableEq I]
+    {T R : Fin 2 → Matrix I (Fin 96) ℝ × Matrix I (Fin 96) ℝ}
+    (eq : ∀ i, T i = R i) (good : installedTableReadings R) : installedTableReadings T :=
+  (congrArg installedTableReadings (funext eq)).mpr good
+
+private theorem normal_on_angle_kernel {A V W : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (L : A →L[ℝ] (V →L[ℝ] W)) (l : StrongDual ℝ A) (u : A) (hl : l u = 1)
+    (onto : Function.Surjective ((rankQNormalBlock (L u)).comp L))
+    (a : A) (ha : a = u) : Function.Surjective
+      ((rankQNormalBlock (L a)).comp (L.comp l.ker.subtypeL)) := by
+  subst a
+  let R := (rankQNormalBlock (L u)).comp L
+  have radial : R u = 0 := rankQBlockD_self (L u)
+  change Function.Surjective (fun x : l.ker => R x.val)
+  refine surjective_on_radial_kernel (X₁ := A) (Y₁ := (L u).ker →L[ℝ] (L u).rangeᗮ)
+    R l u hl radial ?_
+  exact onto
+
+private theorem native_center_chart
+    {V S N I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N] [Fintype I] [DecidableEq I]
+    {j : S≃ₗ[ℝ] SymmetricSquare V} {metric : S≃L[ℝ] StrongDual ℝ S} {e : Basis I ℝ V}
+    {C₁ : S→L[ℝ] N} {jet : V→L[ℝ] S→L[ℝ] N} {σ : C₁.ker} {sign : ℝ}
+    {u : StrongDual ℝ V} {b : Fin 2 → StrongDual ℝ V} {Q : Fin 96→S}
+    (rows : InstalledCubicRowsAt j metric e C₁ jet σ sign u b Q)
+    (dim : finrank ℝ S=finrank ℝ N+finrank ℝ V)
+    (l : StrongDual ℝ (StrongDual ℝ V)) (angular : (ℝ × l.ker) ≃L[ℝ] StrongDual ℝ V)
+    (hl : l u=1) (hc : angular (1,0)=u)
+    (cut : affineAngularSlice angular (ContinuousLinearMap.id ℝ l.ker)=l.ker.subtypeL) :
+    ∃ functional : StrongDual ℝ (StrongDual ℝ V),
+      ∃ s : NativeCubicCenter 96 j metric e C₁ jet functional.ker functional.ker (Fin 96),
+      s.stress=σ ∧ s.sign=sign ∧ s.slice=ContinuousLinearMap.id ℝ functional.ker ∧
+      functional (s.chart (1,0))=1 ∧ s.chart (1,0)=u ∧ ∀ i,(s.right i).val=b i := by
+  classical
+  subst u
+  obtain ⟨hon,rank,signed,rb,kl,_,ind,normal,good⟩ := rows
+  let slice := ContinuousLinearMap.id ℝ l.ker
+  have normOn : Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₁ (angular (1,0)))).comp
+      ((mixedStressRieszPencil j C₁).comp (affineAngularSlice angular slice))) := by
+    have cutSlice : affineAngularSlice angular slice=l.ker.subtypeL := cut
+    rw [cutSlice]
+    exact normal_on_angle_kernel (mixedStressRieszPencil j C₁) l (angular (1,0)) hl normal _ rfl
+  let rr : Fin 2 → (mixedStressRieszPencil j C₁ (angular (1,0))).ker :=
+    fun i => ⟨b i,by rw [mixedStressRieszPencil_ker]; exact rb i⟩
+  obtain ⟨target,hread⟩ := exists_native_target_reading_elected_stresses j C₁ hon dim
+    (angular (1,0)) rank Q kl ind
+  let cov := fun k => (target.coord k).toContinuousLinearMap.comp
+    (mixedStressRieszPencil j C₁ (angular (1,0))).rangeᗮ.orthogonalProjectionOnto
+  have table (i : Fin 2) : materialShapeTables j metric C₁ jet e (angular (1,0)) (rr i) cov=
+      fullShapeJetTableFor j metric e (C₁,jet) (angular (1,0)) (b i) Q := by
+    have same : (fun k => ((InnerProductSpace.toDual ℝ C₁.ker).symm (cov k):S))=Q := funext hread
+    exact congrArg (fullShapeJetTableFor j metric e (C₁,jet) (angular (1,0)) (b i)) same
+  let s : NativeCubicCenter 96 j metric e C₁ jet l.ker l.ker (Fin 96) :=
+    { chart := angular, slice := slice, stress := σ, sign := sign, onto := hon,
+      positive := by simpa only [mixedStressPencil_apply,mixedStressCovector_apply] using signed,
+      corank := rank, normal := normOn,
+      right := rr, target := target, readings := installedReadings_of_tables table good }
+  exact ⟨l,s,rfl,rfl,rfl,hl,rfl,fun _ => rfl⟩
+
+/-- Choosing the reciprocal target basis fixes both appointed right
+vectors of the high crossing. In particular any joint assertion on
+their two output covectors survives this first choice of center. -/
+theorem InstalledCubicRowsAt.native_center
+    {V S N I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N] [Fintype I] [DecidableEq I]
+    {j : S≃ₗ[ℝ] SymmetricSquare V} {metric : S≃L[ℝ] StrongDual ℝ S} {e : Basis I ℝ V}
+    {C₁ : S→L[ℝ] N} {jet : V→L[ℝ] S→L[ℝ] N} {σ : C₁.ker} {sign : ℝ}
+    {u : StrongDual ℝ V} {b : Fin 2 → StrongDual ℝ V} {Q : Fin 96→S}
+    (rows : InstalledCubicRowsAt j metric e C₁ jet σ sign u b Q)
+    (dim : finrank ℝ S=finrank ℝ N+finrank ℝ V) :
+    ∃ functional : StrongDual ℝ (StrongDual ℝ V),
+      ∃ s : NativeCubicCenter 96 j metric e C₁ jet functional.ker functional.ker (Fin 96),
+      s.stress=σ ∧ s.sign=sign ∧ s.slice=ContinuousLinearMap.id ℝ functional.ker ∧
+      functional (s.chart (1,0))=1 ∧ s.chart (1,0)=u ∧ ∀ i,(s.right i).val=b i := by
+  classical
+  have signed := rows.2.2.1
+  have un : u≠0 := by
+    intro zero
+    rw [mixedStressCovector_apply,zero,ContinuousLinearMap.zero_apply,mul_zero] at signed
+    exact (lt_irrefl (0 : ℝ)) signed
+  obtain ⟨l₀,_,hl₀⟩ := exists_dual_vector ℝ u (norm_ne_zero_iff.mpr un)
+  let l := ‖u‖⁻¹ • l₀
+  have hl : l u=1 := by simp [l,hl₀,norm_ne_zero_iff.mpr un]
+  let angular := installedAngularCoordinates l u hl
+  let slice := ContinuousLinearMap.id ℝ l.ker
+  have hc : angular (1,0)=u := by change (1:ℝ) • u+0=u; simp
+  have cut : affineAngularSlice angular slice=l.ker.subtypeL := by
+    apply ContinuousLinearMap.ext
+    intro x
+    change (0:ℝ) • u+(x : StrongDual ℝ V)=x
+    simp
+  exact native_center_chart (σ := σ) rows dim l angular hl hc cut
+
+/-- Restriction of a complete output covector to the actual weak slots,
+in their named order. -/
+def nativeWeakOutputRead {h p r : ℕ} (names : Fin h≃Fin p⊕(Unit⊕Fin r)) :
+    StrongDual ℝ (CriticalEmbedding.E h) →L[ℝ] (Fin r→ℝ) :=
+  ContinuousLinearMap.pi fun i => ContinuousLinearMap.apply ℝ ℝ
+    ((EuclideanSpace.basisFun (Fin h) ℝ) (names.symm (.inr (.inr i))))
+
+/-- Installed high data whose two appointed rights have independent
+weak components in the named output coordinates. -/
+def InstalledWeakCubicSuccess {V H I : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [Fintype I] [DecidableEq I]
+    {h p r : ℕ} (names : Fin h≃Fin p⊕(Unit⊕Fin r))
+    (j : H≃ₗ[ℝ] SymmetricSquare V) (metric : H≃L[ℝ] StrongDual ℝ H) (e : Basis I ℝ V)
+    (C₁ : H→L[ℝ] CriticalEmbedding.E h) (jet : V→L[ℝ] H→L[ℝ] CriticalEmbedding.E h)
+    (σ : H) (sg : ℝ) : Prop :=
+  ∃ u : StrongDual ℝ V,∃ v : Fin 2→StrongDual ℝ V,∃ Q : Fin 96→H,
+    InstalledCubicRowsAt j metric e C₁ jet σ sg u v Q ∧ LinearIndependent ℝ (fun i : Fin 2 =>
+      nativeWeakOutputRead names (metricRowCoefficient metric C₁ (mixedStressCovector j u (v i))))
+
+section WeakInstalled
+
+variable {V H I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [Fintype I] [DecidableEq I]
+    {h p r : ℕ} {names : Fin h≃Fin p⊕(Unit⊕Fin r)}
+    {j : H≃ₗ[ℝ] SymmetricSquare V} {metric : H≃L[ℝ] StrongDual ℝ H} {e : Basis I ℝ V}
+    {C₁ : H→L[ℝ] CriticalEmbedding.E h} {jet : V→L[ℝ] H→L[ℝ] CriticalEmbedding.E h} {σ : H} {sg : ℝ}
+
+theorem InstalledWeakCubicSuccess.forget (buy : InstalledWeakCubicSuccess names j metric e C₁ jet σ sg) :
+    InstalledCubicSuccess j metric e C₁ jet σ sg := by
+  obtain ⟨u,v,Q,rows,_⟩ := buy
+  exact ⟨u,v,Q,rows⟩
+
+theorem InstalledWeakCubicSuccess.native_center
+    (buy : InstalledWeakCubicSuccess names j metric e C₁ jet σ sg) (ker : C₁ σ=0)
+    (dim : finrank ℝ H=finrank ℝ (CriticalEmbedding.E h)+finrank ℝ V) :
+    ∃ l : StrongDual ℝ (StrongDual ℝ V),
+      ∃ s : NativeCubicCenter 96 j metric e C₁ jet l.ker l.ker (Fin 96),
+      (s.stress:H)=σ ∧ s.sign=sg ∧ s.slice=ContinuousLinearMap.id ℝ l.ker ∧ l (s.chart (1,0))=1 ∧
+        LinearIndependent ℝ (fun i : Fin 2 => nativeWeakOutputRead names
+          (metricRowCoefficient metric C₁ (mixedStressCovector j (s.chart (1,0)) (s.right i).val))) := by
+  obtain ⟨u,v,Q,rows,weak⟩ := buy
+  obtain ⟨l,s,stress,sign,slice,equal,angle,rights⟩ :=
+    InstalledCubicRowsAt.native_center (σ:=(⟨σ,ker⟩:C₁.ker)) rows dim
+  exact ⟨l,s,congrArg Subtype.val stress,sign,slice,equal,by simpa only [angle,rights] using weak⟩
+
+/-- At every output isometry (indeed every invertible full output change),
+the first native center can be chosen with independent original weak
+restrictions of its two actual right rows. -/
+theorem InstalledWeakCubicSuccess.output_center
+    (buy : InstalledWeakCubicSuccess names j metric e C₁ jet σ sg)
+    (positive : ∀ x:H,x≠0→0<metric x x) (ker : C₁ σ=0)
+    (dim : finrank ℝ H=finrank ℝ (CriticalEmbedding.E h)+finrank ℝ V)
+    (T : CriticalEmbedding.E h ≃L[ℝ] CriticalEmbedding.E h) :
+    let C' := T.toContinuousLinearMap.comp C₁
+    let jet' := outputChangedJet T.toContinuousLinearMap jet
+    ∃ l : StrongDual ℝ (StrongDual ℝ V),∃ s : NativeCubicCenter 96 j metric e C' jet' l.ker l.ker (Fin 96),
+      (s.stress:H)=σ ∧ s.sign=sg ∧ s.slice=ContinuousLinearMap.id ℝ l.ker ∧ l (s.chart (1,0))=1 ∧
+        LinearIndependent ℝ (fun i : Fin 2 => nativeWeakOutputRead names
+          ((metricRowCoefficient metric C' (mixedStressCovector j (s.chart (1,0)) (s.right i).val)).comp
+            T.toContinuousLinearMap)) := by
+  intro C' jet'
+  obtain ⟨u,v,Q,rows,weak⟩ := buy
+  have k : C' σ=0 := by change T (C₁ σ)=0; rw [ker,map_zero]
+  have rows' := rows.output_change positive T
+  obtain ⟨l,s,stress,sign,slice,unit,angle,rights⟩ :=
+    InstalledCubicRowsAt.native_center (σ:=(⟨σ,k⟩:C'.ker)) rows' dim
+  have pair (i : Fin 2) :
+      (metricRowCoefficient metric C' (mixedStressCovector j u (v i))).comp T.toContinuousLinearMap =
+        metricRowCoefficient metric C₁ (mixedStressCovector j u (v i)) := by
+    dsimp only [C']
+    rw [metricRowCoefficient_output_change j metric positive C₁ rows.1 T u (v i) (rows.2.2.2.1 i)]
+    apply ContinuousLinearMap.ext
+    intro x
+    exact congrArg (metricRowCoefficient metric C₁ (mixedStressCovector j u (v i))) (T.symm_apply_apply x)
+  exact ⟨l,s,congrArg Subtype.val stress,sign,slice,unit,by simpa only [angle,rights,pair] using weak⟩
+
+end WeakInstalled
+
+private def weakDualOfCoefficients {r : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (frame : CriticalEmbedding.E r≃ₗᵢ[ℝ] W) : (Fin r→ℝ) →ₗ[ℝ] Module.Dual ℝ W :=
+  ∑ i : Fin r,(LinearMap.proj i).smulRight
+    (innerSL ℝ (frame ((EuclideanSpace.basisFun (Fin r) ℝ) i))).toLinearMap
+
+theorem weakNormalCovector_from_native {h p r : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (names : Fin h≃Fin p⊕(Unit⊕Fin r)) (frame : CriticalEmbedding.E r≃ₗᵢ[ℝ] W)
+    (row : StrongDual ℝ (CriticalEmbedding.E h)) :
+    weakDualOfCoefficients frame (nativeWeakOutputRead names row)=weakNormalCovector names frame
+      (fun i => row ((EuclideanSpace.basisFun (Fin h) ℝ) i)) := by
+  simp only [weakDualOfCoefficients,LinearMap.sum_apply,LinearMap.smulRight_apply,LinearMap.proj_apply] <;> rfl
+
+private theorem packetSum_congr {I A : Type*} {h : ℕ}
+    (R : (I → A) → Fin h → ℝ) (w : Fin h → ℝ) {a b : I → A}
+    (hc : ∀ i, a i = b i) : (∑ j, w j * R a j) = ∑ j, w j * R b j :=
+  congrArg (fun c => ∑ j, w j * R c j) (funext hc)
+
+/-- The mixed coefficient of a true right vector restricts on the named
+weak block to its original physical covector. Both identifications use
+the same full packet on every stress tensor. -/
+theorem MaterialKernelPatch.gaussian_metric_weak_read
+    (P : Patch ord radius B μ)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (sur : Surjective (Cmp P p x hx imm))
+    (gonto : Surjective (Hold (sprayMark ord (μ x))))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+
+    (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (positive : ∀ A : Fibre,A≠0 → 0<metric A A) {c : M} (chart : (μ x).1.1∈(extChartAt IM c).source)
+    (u : Cov) (v : rightAt (Forms P (groupMark₀ P p x)) (Cmp P p x hx imm) u) :
+    let hs := P.within_support (materialRawDecode (n := n) p,x) hx
+    let change := (P.cotangentReindex (groupMark₀ P p x) hs).trans (originalChartCotangentEquiv chart)
+    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B (μ x) names frame p
+    let shape := chartNamedShape j chart packet.toLinearMap
+    let e := fun i => metricRowCoefficient metric shape (mixedStressCovector j (change u) (change v.val))
+      ((EuclideanSpace.basisFun (Fin h) ℝ) i)
+    e=P.gaussianNormalRead p x hx names frame u v.val ∧
+      weakNormalCovector names frame e=P.physicalWeakReading b p (groupMark₀ P p x) hs imm sur u v := by
+  intro hs change packet shape e
+  have tables := P.gaussian_full_shape_tables b width spray p x hx imm sur gonto names frame j metric positive
+    chart u v.val v.property (fun _ => 0) b 0
+  have named : e=P.gaussianNormalRead p x hx names frame u v.val := by
+    funext i
+    change metricRowCoefficient metric shape (mixedStressCovector j (change u) (change v.val))
+      ((EuclideanSpace.basisFun (Fin _) ℝ) i)=_
+    have row : metricRowCoefficient metric shape (mixedStressCovector j (change u) (change v.val)) =
+        chartOutputCovector (P.gaussianNormalRead p x hx names frame u v.val) := tables.2.1
+    rw [row]
+    simp [chartOutputCovector_apply,EuclideanSpace.basisFun_apply,PiLp.single_apply]
+  obtain ⟨e',⟨rep,correct⟩,_⟩ := P.signed_weak_vector b width p (groupMark₀ P p x) hs imm sur gonto spray names frame u v
+  have rep' (Q : Old (μ x).1.1) :
+      ∑ i,e' i*(packet Q) i=pencilPolarRow (μ x).1.1
+        (P.cotangentReindex (groupMark₀ P p x) hs u) (P.cotangentReindex (groupMark₀ P p x) hs v.val) Q := by
+    let mark := μ x
+    let rows (c : OldLine n → FourEnergy →L[ℝ] Nrm mark.1.1) :=
+      packetStratumRows names frame (Hold (sprayMark ord mark)).toLinearMap
+        (originalFourierResidual «D» raw z sf ds mark.1.1 (fun l => (c l).toLinearMap) mark.2) Q
+    exact (packetSum_congr rows e' (materialMarkColumn_elected «D» raw z m ρ sf θ d ds
+      ε δ C code width radius B spray mark p)).trans (rep Q)
+  have equal := P.gaussianNormalRead_unique b width spray p x hx imm sur gonto names frame u v.val e' rep'
+  exact ⟨named,(congrArg (weakNormalCovector names frame) (named.trans equal)).trans correct⟩
+
+end Program
+#print axioms InstalledCubicRowsAt
+#print axioms InstalledCubicRowsAt.output_change
+#print axioms InstalledCubicRowsAt.native_center
+#print axioms nativeWeakOutputRead
+#print axioms InstalledWeakCubicSuccess
+#print axioms InstalledWeakCubicSuccess.forget
+#print axioms InstalledWeakCubicSuccess.native_center
+#print axioms InstalledWeakCubicSuccess.output_center
+#print axioms weakNormalCovector_from_native
+#print axioms MaterialKernelPatch.gaussian_metric_weak_read
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
