@@ -14831,12 +14831,12 @@ private local instance registeredDiscountedFinMetric (N : ℕ) : MetricSpace (Fi
   (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
     (by ext s; simp [isOpen_discrete])
 
-private theorem registered_primary_sums {h loss A P E v e : ℝ} (hh : 0 < h) (small : h ≤ 1)
+private theorem registered_primary_sums {h loss A P E v e limit : ℝ} (hh : 0 < h) (small : h ≤ 1)
     (ha : 0 ≤ A) (hp : 0 ≤ P) (he : 0 ≤ E) (reserve : loss ≤ 1/160)
-    (move : A*P*h^(3/160:ℝ) ≤ 1) (last : A*E*h^(3/160:ℝ) ≤ 1)
+    (move : A*P*h^(3/160:ℝ) ≤ limit) (last : A*E*h^(3/160:ℝ) ≤ limit)
     (value : v ≤ A*P*h^(-loss)) (residual : e ≤ A*(E*h^(2:ℝ))*h^(-loss)) :
-    |Real.sqrt h| * v ≤ 1*h^(1/2-1/40:ℝ) ∧
-      |Real.sqrt h| * e ≤ 1*h^(2+1/8:ℝ) := by
+    |Real.sqrt h| * v ≤ limit*h^(1/2-1/40:ℝ) ∧
+      |Real.sqrt h| * e ≤ limit*h^(2+1/8:ℝ) := by
   have same (a : ℝ) : A*a*h^(-loss) = (A*h^(3/160:ℝ))*a*h^(-(loss+3/160)) := by
     calc
       _ = A*a*(h^(3/160:ℝ)*h^(-(loss+3/160))) := by
@@ -14862,7 +14862,7 @@ local notation "activeAt" => (fun b z ↦ activeIntegerPacketModes L.chart
 local notation "readings" => (fixedLabelCells N).positions law id G
 
 /-- The same counted atoms and homogeneous rows fit fixed primary prices. -/
-def registeredPrimaryCosts (m depth S : ℕ)
+def registeredPrimaryCostsAt (limit : ℝ) (m depth S : ℕ)
     (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/160)
     (tags : ℕ) (halo radius freq shape E : ℝ≥0)
     (intensity : ∀ a : Fin N, t a ≤ (radius:ℝ)^2)
@@ -14889,8 +14889,8 @@ def registeredPrimaryCosts (m depth S : ℕ)
     let g := quarticFeedbackOrder m depth
     let P := packetTransitionPrice (L.transition g) g*spatialPrimaryNativePrice g freq shape
     let Q := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E
-    A*P*L.amplitude^(3/160:ℝ) ≤ 1 → A*Q*L.amplitude^(3/160:ℝ) ≤ 1 →
-    SampledPrimaryCosts (fixedLabelCells N) law id G waveAt L m depth 1 1 := by
+    A*P*L.amplitude^(3/160:ℝ) ≤ limit → A*Q*L.amplitude^(3/160:ℝ) ≤ limit →
+    SampledPrimaryCosts (fixedLabelCells N) law id G waveAt L m depth limit limit := by
   intro A g P Q move last
   let original := spatialPrimaryCosts_of_counted_atoms_direct L B t law G m depth S
     δ ν hδ hν (reserve.trans (by norm_num)) tags halo radius freq shape E intensity count
@@ -14926,6 +14926,40 @@ def registeredPrimaryCosts (m depth S : ℕ)
   · intro b z hz k hk
     simp only [pow_one]
     exact (totals b z hz).2
+
+#print axioms registeredPrimaryCostsAt
+
+def registeredPrimaryCosts (m depth S : ℕ)
+    (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/160)
+    (tags : ℕ) (halo radius freq shape E : ℝ≥0)
+    (intensity : ∀ a : Fin N, t a ≤ (radius:ℝ)^2)
+    (count : ∀ b z, z ∈ L.obs b →
+      ((activeAt b z).card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*L.amplitude^(-(δ+ν))+5)^n)
+    (raw : ∀ a : Fin N, SampledGaussianMaterial (B a).chart (B a).body
+      ((B a).onManifold (B a).nativeReal) ((B a).onManifold (B a).nativeImag)
+      ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (waveAt a) (quarticFeedbackOrder m depth))
+    (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
+    (small : ∀ a : Fin N, ((B a).width:ℝ) ≤ 1) (band : ∀ a, L.δ ≤ waveAt a)
+    (buffer : Pos)
+    (sourceGain : ∀ a : Fin N, (waveAt a)*(((B a).width:ℝ)/buffer)^S ≤ L.amplitude^(2:ℝ))
+    (row : Fin N → X → X → X → ℝ)
+    (reconstructed : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+      L.reference L.σ u v =ᶠ[𝓝 x] ((waveAt a)*(((B a).width:ℝ)/buffer)^S) • row a u v)
+    (regular : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (jet : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+      L.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (realEq : ∀ a, (readings).realPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeReal))
+    (imagEq : ∀ a, (readings).imagPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeImag)) :
+    let A := spatialPrimaryTotalPrice n tags 1 halo radius
+    let g := quarticFeedbackOrder m depth
+    let P := packetTransitionPrice (L.transition g) g*spatialPrimaryNativePrice g freq shape
+    let Q := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E
+    A*P*L.amplitude^(3/160:ℝ) ≤ 1 → A*Q*L.amplitude^(3/160:ℝ) ≤ 1 →
+    SampledPrimaryCosts (fixedLabelCells N) law id G waveAt L m depth 1 1 :=
+  registeredPrimaryCostsAt L B t law G 1 m depth S δ ν hδ hν reserve tags halo radius freq shape E
+    intensity count raw profile frequency small band buffer sourceGain row reconstructed regular jet realEq imagEq
 
 #print axioms registeredPrimaryCosts
 end RegisteredCountedAtoms
@@ -29974,6 +30008,185 @@ theorem ReachedGaussianPartition.registered_primary_charged_count [DecidableEq L
 #print axioms registeredReturnCount
 #print axioms registeredReturnCount_bounds
 #print axioms ReachedGaussianPartition.registered_primary_charged_count
+
+/-- Pay the fresh lattice at the observed width. The site may carry
+the fourth tensor as demand. Only its reference, charts and amplitude
+enter the homogeneous estimate. The label of every returned node stays
+in the secondary register. -/
+theorem ReachedGaussianPartition.registered_secondary_exit_prices [DecidableEq L]
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (sheets angles order : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
+    (step : Pos) (spacing : (step:ℝ) = Real.sqrt site.δ*site.amplitude^P.β)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleCap : ∀ i l, (atoms i l).count ≤ angles)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (m depth steps : ℕ) (buffer : Pos) (radius freq shape err : ℝ≥0) :
+    let d : Pos := ⟨Real.sqrt site.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => site.δ)
+    let room := E₀.chargedGridRoom R order step atoms
+    let address := E₀.chargedGridPhaseData R order step d atoms
+    let H₀ := quarticFeedbackOrder m depth
+    let tags := registeredReturnCount n M L sheets*angles
+    let A := spatialPrimaryTotalPrice n tags 1 2 radius
+    ∀ (src : Fin W.weight.count → FixedGaussianMaterial site) (t : Fin W.weight.count → ℝ),
+      (∀ a, (src a).width = d) →
+      (∀ a, (src a).source = (address a).1 ∧
+        (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude R (room a)) ∧
+        ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β)) →
+      (∀ a, t a ≤ (radius:ℝ)^2) →
+      ∀ raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+        ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+        ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (((src a).width:ℝ)^2) H₀,
+      (∀ a, (raw a).profile ≤ shape) → (∀ a, ‖(raw a).frequency‖ ≤ freq) →
+      site.δ*((d:ℝ)/buffer)^steps ≤ site.amplitude^(2:ℝ) →
+      (∀ a, ∀ x ∈ (src a).body, ∀ u v : X,
+        ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+            ((src a).spatialSite.sourceProjection site.reference site.σ u v)
+            ((site.δ*((d:ℝ)/buffer)^steps)*((err:ℝ)*‖u‖*‖v‖))) →
+      let ρ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*P.β))*Real.sqrt (t a)
+      (∀ a, W.weight.realField a = ρ a • (src a).onManifold (src a).nativeReal) →
+      (∀ a, W.weight.imagField a = ρ a • (src a).onManifold (src a).nativeImag) →
+      A*(packetTransitionPrice (site.transition H₀) H₀*spatialPrimaryNativePrice H₀ freq shape)*
+        site.amplitude^(3/160:ℝ) ≤ 11 →
+      A*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*err)*
+        site.amplitude^(3/160:ℝ) ≤ 11 →
+      W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+        site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 11 11) := by
+  intro d W room address H₀ tags A src t width located intensity raw profile frequency gain projection ρ re im move last
+  have reserve : spatialPrimaryLoss n P.β P.β ≤ 1/160 := by
+    have loss := P.determinant_loss
+    unfold physicalFeedbackMargin at loss
+    unfold spatialPrimaryLoss
+    linarith only [loss,P.eta_pos,blockExponent_le stage]
+  have sq : (d:ℝ)^2 = site.δ := Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)
+  have smallD : (d:ℝ) ≤ 1 :=
+    (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small site.exponent_nonneg)).trans_eq Real.sqrt_one
+  have count := E₀.registered_primary_charged_count R P sheets angles order w bumps sheetCap
+    step spacing atoms angleCap src (fun a => (located a).1) (fun a => (located a).2.1)
+    (fun a y hy j => by simpa only [NNReal.coe_ofNat] using (located a).2.2 y hy j)
+  have charged (i) (x) (hx : x ∈ (src i).body) (u v : X) :
+      ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+          ((src i).spatialSite.sourceProjection site.reference site.σ u v)
+          ((((src i).width:ℝ)^2*(((src i).width:ℝ)/buffer)^steps)*((err:ℝ)*‖u‖*‖v‖)) := by
+    rw [width i,sq]
+    exact projection i x hx u v
+  obtain ⟨row,reconstructed,regular,jet⟩ :=
+    Endpoint.charged_rows_of_local_projection_jets src m steps buffer err charged
+  let flat : GlobalSamplingPrimary (Fin W.weight.count) n M :=
+    ⟨W.weight.realField,W.weight.imagField,W.weight.realSmooth,fun a => by
+      rw [im a]
+      exact contMDiff_const.smul (src a).imag_spec.1⟩
+  let cells := fixedLabelCells W.weight.count
+  let law₀ := primaryAtomicLaw (fun _ : Fin W.weight.count ↦ (1:ℝ))
+  have unitMass : cells.weight law₀ = (fun _ ↦ 1) :=
+    funext fun j ↦ primaryAtomicLaw_cell_weight (fun _ : Fin W.weight.count ↦ (1:ℝ)) (fun _ ↦ zero_le_one) j
+  have identity (Q : GlobalSamplingPrimary (Fin W.weight.count) n M) :
+      cells.positions law₀ id Q = Q := by
+    cases Q with
+    | mk r₀ i₀ sr si =>
+      simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,
+        GlobalSamplingPrimary.reweight,unitMass,id_eq,Real.sqrt_one,one_smul]
+  let waves := fun _ : Fin W.weight.count ↦ site.δ
+  let paid : SampledPrimaryCosts cells law₀ id flat waves site m depth 11 11 := by
+    have same : waves = fun a ↦ ((src a).width:ℝ)^2 := by
+      funext a
+      rw [width a,sq] <;> rfl
+    rw [same]
+    refine registeredPrimaryCostsAt site src t law₀ flat 11 m depth steps P.β P.β
+      P.beta_pos.le P.beta_pos.le reserve tags 2 radius freq shape err intensity count raw profile
+      frequency (fun i => (congrArg Subtype.val (width i)).le.trans smallD)
+      (fun i => sq.ge.trans (congrArg (fun u : Pos => (u:ℝ)^2) (width i)).symm.le)
+      buffer ?_ row reconstructed regular jet ?_ ?_ move last
+    · intro a
+      change ((src a).width:ℝ)^2*(((src a).width:ℝ)/buffer)^steps ≤ site.amplitude^(2:ℝ)
+      rw [width a,sq]
+      exact gain
+    · intro a
+      exact (congrArg (fun Q : GlobalSamplingPrimary (Fin W.weight.count) n M ↦ Q.realPosition a)
+        (identity flat)).trans ((re a).trans (smul_smul _ _ _).symm)
+    · intro a
+      exact (congrArg (fun Q : GlobalSamplingPrimary (Fin W.weight.count) n M ↦ Q.imagPosition a)
+        (identity flat)).trans ((im a).trans (smul_smul _ _ _).symm)
+  let primary := paid.components cells law₀ id flat waves
+  have same : W.weight = primary.selected.weight :=
+    congrArg MixedPhysicalWeight.weight (Endpoint.charged_site_primary_selected
+      atoms prim (fun _ => site.δ) site m depth 11 11 paid).1
+  obtain ⟨out,hout,paidAt⟩ := QuarticComponentSolve.exists_weight primary.componentSolve
+  have eq : out = W.weight := (show out = primary.selected.weight from hout).trans same.symm
+  subst out
+  exact ⟨rfl,rfl,paidAt⟩
+
+#print axioms ReachedGaussianPartition.registered_secondary_exit_prices
+
+/-- The local projection can be priced directly at the square of the
+original amplitude. The auxiliary divisor only normalizes the rows and
+does not change the grid, its width or any field. -/
+theorem ReachedGaussianPartition.registered_secondary_exit_at_square [DecidableEq L]
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (sheets angles order : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
+    (step : Pos) (spacing : (step:ℝ) = Real.sqrt site.δ*site.amplitude^P.β)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleCap : ∀ i l, (atoms i l).count ≤ angles)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (m depth : ℕ) (radius freq shape err : ℝ≥0) :
+    let d : Pos := ⟨Real.sqrt site.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => site.δ)
+    let room := E₀.chargedGridRoom R order step atoms
+    let address := E₀.chargedGridPhaseData R order step d atoms
+    let H₀ := quarticFeedbackOrder m depth
+    let tags := registeredReturnCount n M L sheets*angles
+    let A := spatialPrimaryTotalPrice n tags 1 2 radius
+    ∀ (src : Fin W.weight.count → FixedGaussianMaterial site) (t : Fin W.weight.count → ℝ),
+      (∀ a, (src a).width = d) →
+      (∀ a, (src a).source = (address a).1 ∧
+        (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude R (room a)) ∧
+        ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β)) →
+      (∀ a, t a ≤ (radius:ℝ)^2) →
+      ∀ raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+        ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+        ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (((src a).width:ℝ)^2) H₀,
+      (∀ a, (raw a).profile ≤ shape) → (∀ a, ‖(raw a).frequency‖ ≤ freq) →
+      (∀ a, ∀ x ∈ (src a).body, ∀ u v : X,
+        ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+            ((src a).spatialSite.sourceProjection site.reference site.σ u v)
+            ((site.amplitude^(2:ℝ))*((err:ℝ)*‖u‖*‖v‖))) →
+      let ρ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*P.β))*Real.sqrt (t a)
+      (∀ a, W.weight.realField a = ρ a • (src a).onManifold (src a).nativeReal) →
+      (∀ a, W.weight.imagField a = ρ a • (src a).onManifold (src a).nativeImag) →
+      A*(packetTransitionPrice (site.transition H₀) H₀*spatialPrimaryNativePrice H₀ freq shape)*
+        site.amplitude^(3/160:ℝ) ≤ 11 →
+      A*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*err)*
+        site.amplitude^(3/160:ℝ) ≤ 11 →
+      W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+        site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 11 11) := by
+  intro d W room address H₀ tags A src t width located intensity raw profile frequency projection ρ re im move last
+  have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have hsq : 0 < site.amplitude^(2:ℝ) := Real.rpow_pos_of_pos site.positive _
+  let buffer : Pos := ⟨site.δ*(d:ℝ)/site.amplitude^(2:ℝ),div_pos (mul_pos hδ d.property) hsq⟩
+  have gain : site.δ*((d:ℝ)/buffer)^1 = site.amplitude^(2:ℝ) := by
+    rw [pow_one,← mul_div_assoc]
+    apply (div_eq_iff buffer.property.ne').2
+    change site.δ*(d:ℝ) = site.amplitude^(2:ℝ)*(site.δ*(d:ℝ)/site.amplitude^(2:ℝ))
+    rw [mul_comm (site.amplitude^(2:ℝ)),div_mul_cancel₀ _ hsq.ne']
+  refine E₀.registered_secondary_exit_prices R P sheets angles order w bumps sheetCap step spacing
+    atoms angleCap prim m depth 1 buffer radius freq shape err src t width located intensity raw
+    profile frequency gain.le ?_ re im move last
+  intro i x hx u v
+  rw [gain]
+  exact projection i x hx u v
+
+#print axioms ReachedGaussianPartition.registered_secondary_exit_at_square
 
 /-- The dimension and chart factors are kept in the announced price.
 All returns use the given cells and their existing support windows. -/
