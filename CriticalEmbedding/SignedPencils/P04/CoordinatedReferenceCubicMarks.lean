@@ -61,11 +61,9 @@ theorem globalSprayCoordinatePair_submersive
     ContinuousLinearEquiv.piCongrRight fun _ : I =>
       ContinuousLinearEquiv.piCongrRight fun _ : Fin 2 => coord
   obtain ⟨hs,ho⟩ := globalSprayMarkedPair_submersive (IM:=IM) ref π rad χ cols y hn hR hχ basisChange θ hrank
-  have hd : HasFDerivAt sample (read.toContinuousLinearMap.comp (fderiv ℝ original 0)) 0 :=
-    have hcomp := HasFDerivAt.comp (𝕜 := ℝ) (f := original)
-      (g := fun v => read v) (f' := fderiv ℝ original 0) (g' := read.toContinuousLinearMap)
-      (0 : Raw) read.toContinuousLinearMap.hasFDerivAt hs
-    with_unfolding_all exact hcomp
+  have hd : HasFDerivAt sample (read.toContinuousLinearMap.comp (fderiv ℝ original 0)) 0 := by
+    have hcomp := read.toContinuousLinearMap.hasFDerivAt.comp (0 : Raw) hs
+    simpa only [] using! hcomp
   refine ⟨hd.differentiableAt.hasFDerivAt,?_⟩
   rw [hd.fderiv]
   exact read.surjective.comp ho
