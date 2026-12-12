@@ -102,9 +102,11 @@ private theorem frameParamBudget {m d h : ℕ} (j : Fin k) (small : m < d)
       finrank ℝ (FrameDomain k →L[ℝ] X) + finrank ℝ (RealChartSpace h) := by
   obtain ⟨total,off⟩ := planeFrameDimension (X := X) j
   have vdim : finrank ℝ (FrameParamSpace X m j) = m + k + (k-1)*finrank ℝ X := by
-    unfold FrameParamSpace
-    rw [frameProductRank,frameProductRank,off]
-    simp [RealChartSpace,FrameDomain]
+    have dim₁ : finrank ℝ (RealChartSpace m × FrameDomain k) = m + k := by
+      rw [Module.finrank_prod]
+      simp [RealChartSpace,FrameDomain]
+    exact (frameProductRank (RealChartSpace m × FrameDomain k) ((axisRead j).ker →L[ℝ] X)).trans
+      (congrArg₂ Nat.add dim₁ off)
   have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
   rw [vdim,total,hd]
   exact frameBudget j small fee
@@ -130,32 +132,32 @@ private theorem frameHostDiffOn {m p : ℕ} {Z : Type*}
     (e : (FrameDomain k →L[ℝ] X) ≃L[ℝ] RealChartSpace p)
     {O : Set (RealChartSpace m)} {f : RealChartSpace m → X}
     (df : DifferentiableOn ℝ f O) :
-    let D := {v : Z | (H v).1.1 ∈ O ∧ (H v).1.2 j ≠ 0}
+    let chartDomain := {v : Z | (H v).1.1 ∈ O ∧ (H v).1.2 j ≠ 0}
     let x := fun v => f (H v).1.1
-    DifferentiableOn ℝ (fun v => e (solveFrame j (H v).1.2 (H v).2 (x v))) D ∧
-      DifferentiableOn ℝ x D := by
-  intro D x
+    DifferentiableOn ℝ (fun v => e (solveFrame j (H v).1.2 (H v).2 (x v))) chartDomain ∧
+      DifferentiableOn ℝ x chartDomain := by
+  intro chartDomain x
   have dH : Differentiable ℝ H := H.differentiable
-  have dx : DifferentiableOn ℝ x D :=
+  have dx : DifferentiableOn ℝ x chartDomain :=
     df.comp dH.fst.fst.differentiableOn (fun _ hv => hv.1)
   exact ⟨e.differentiable.comp_differentiableOn
     (solveFrame_differentiable j (fun v => (H v).1.2) (fun v => (H v).2) x
       dH.fst.snd.differentiableOn dH.snd.differentiableOn dx (fun _ hv => hv.2)), dx⟩
 
 private theorem ae_project_miss {I : Type*} [Countable I] {p h : ℕ}
-    (m : I → ℕ) (D : ∀ i, Set (RealChartSpace (m i)))
+    (m : I → ℕ) (chartDomain : ∀ i, Set (RealChartSpace (m i)))
     (F : ∀ i, RealChartSpace (m i) → RealChartSpace p)
     (G : ∀ i, RealChartSpace (m i) → X)
     (budget : ∀ i, m i < p + finrank ℝ (RealChartSpace h))
-    (dF : ∀ i, DifferentiableOn ℝ (F i) (D i))
-    (dG : ∀ i, DifferentiableOn ℝ (G i) (D i))
+    (dF : ∀ i, DifferentiableOn ℝ (F i) (chartDomain i))
+    (dG : ∀ i, DifferentiableOn ℝ (G i) (chartDomain i))
     (S : Set X) (R : RealChartSpace p → X → Prop)
-    (lift : ∀ θ x, x ∈ S → R θ x → ∃ i t, t ∈ D i ∧ F i t = θ ∧ G i t = x) :
+    (lift : ∀ θ x, x ∈ S → R θ x → ∃ i t, t ∈ chartDomain i ∧ F i t = θ ∧ G i t = x) :
     ∀ᵐ θ : RealChartSpace p, ∀ (U : Set (RealChartSpace h)) (φ : RealChartSpace h → X)
       (z : RealChartSpace h), IsOpen U → z ∈ U → ContDiffAt ℝ ∞ φ z →
       Injective (fderiv ℝ φ z) → (∀ y ∈ U, R θ (φ y)) → ∃ y ∈ U, φ y ∉ S := by
   filter_upwards [ae_joint_fibers_avoid_immersed_patches
-    (T := RealChartSpace h) m D F G budget dF dG] with θ outside
+    (T := RealChartSpace h) m chartDomain F G budget dF dG] with θ outside
   intro U φ z ho hz sm inj hr
   obtain ⟨y,hy,miss⟩ := outside U φ z ho hz sm inj
   refine ⟨y,hy,fun bad => ?_⟩
