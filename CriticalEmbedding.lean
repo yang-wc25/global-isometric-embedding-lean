@@ -32732,3 +32732,366 @@ end SharpPrimaryJoin
 end RegisteredForwardGrid
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open scoped Classical ContDiff Topology BigOperators NNReal
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M]
+
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open NewBatch01 NewBatch06 Correction.IntegerCarriers
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
+local notation "Model" => CriticalEmbedding.E n
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,Model)
+set_option maxHeartbeats 7200000
+set_option synthInstance.maxHeartbeats 250000
+set_option maxRecDepth 12000
+
+private theorem registered_center_chart_prices {L₁ : Type*} [Fintype L₁]
+    (atlas : BufferedScalarAtlas L₁ n M) (windows : MixedPriceGeometry atlas) (J : ℕ) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (c : L₁→Model) (s : {t:ℝ // 0<t}), (s:ℝ)≤1 →
+      ∀ o i, let ob := atlas.nativeCharts c s o
+      let own := atlas.nativeCharts c s i
+      let back := (own:M→Model) ∘ (ob.symm:Model→M)
+      let inv := (ob:M→Model) ∘ (own.symm:Model→M)
+      ∀ z ∈ atlas.observationSet c s o, z∈ob.target → ob.symm z ∈ windows.window i →
+        (∀ k,1≤k → k≤max 2 (J+1) → ‖iteratedFDeriv ℝ k back z‖ ≤ A^k) ∧
+        ‖fderiv ℝ inv (back z)‖ ≤ A := by
+  let cores (i:L₁) := atlas.observationBody i ∪ windows.window i
+  have compact (i:L₁) : IsCompact (cores i) :=
+    (atlas.compact_observationBody i).union (windows.closed i).isCompact
+  have inside (i:L₁) : cores i ⊆ (atlas.chart i).source :=
+    union_subset (atlas.observationBody_subset_source i) (windows.inside i)
+  obtain ⟨A,one,jets⟩ := compact_material_native_transition_price atlas.chart atlas.smoothChart
+    cores compact inside (max 2 (J+1))
+  refine ⟨A,one,?_⟩
+  intro c s small o i ob own back inv z seen target visit
+  have nativeCut : c o+(s:ℝ) • z ∈ tsupport (atlas.cutoff o) := by
+    change z ∈ tsupport (atlas.nativeCutoffs c s o) at seen
+    rwa [nativeOuterCutoff_tsupport] at seen
+  have observed : ob.symm z ∈ atlas.observationBody o := ⟨_,nativeCut,rfl⟩
+  have ownerSource : ob.symm z ∈ own.source := windows.inside i visit
+  have rootPoint : own.symm (back z) = ob.symm z := own.left_inv ownerSource
+  have commonO : ob.symm z ∈ cores o := Or.inl observed
+  have commonI : ob.symm z ∈ cores i := Or.inr visit
+  refine ⟨fun k hk hJ ↦ jets i o (c i) (c o) s small k hk hJ z target ⟨commonI,commonO⟩,?_⟩
+  have reverse := jets o i (c o) (c i) s small 1 le_rfl (by omega) (back z)
+    (own.map_source ownerSource) (show own.symm (back z) ∈ cores o ∩ cores i by
+      rw [rootPoint]; exact ⟨commonO,commonI⟩)
+  simpa only [norm_iteratedFDeriv_one,pow_one] using reverse
+
+private theorem registered_center_jacobian_right
+    (ob own : OpenPartialHomeomorph M Model)
+    (hb : ob ∈ IsManifold.maximalAtlas IM ∞ M) (ho : own ∈ IsManifold.maximalAtlas IM ∞ M)
+    (z : Model) (hz : z ∈ ob.target) (hx : ob.symm z ∈ own.source) :
+    let f : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+    let g : Model → Model := (ob : M → Model) ∘ (own.symm : Model → M)
+    (fderiv ℝ f z).comp (fderiv ℝ g (f z)) = ContinuousLinearMap.id ℝ Model := by
+  intro f g
+  let U := ob.target ∩ (ob.symm : Model → M) ⁻¹' own.source
+  let V := own.target ∩ (own.symm : Model → M) ⁻¹' ob.source
+  have hU : IsOpen U := ob.isOpen_inter_preimage_symm own.open_source
+  have hV : IsOpen V := own.isOpen_inter_preimage_symm ob.open_source
+  have inside : f z ∈ V := by
+    refine ⟨own.map_source hx,?_⟩
+    change own.symm (own (ob.symm z)) ∈ ob.source
+    rw [own.left_inv hx]
+    exact ob.map_target hz
+  have gf : g (f z) = z := by
+    change ob (own.symm (own (ob.symm z))) = z
+    rw [own.left_inv hx,ob.right_inv hz]
+  have smoothF : ContDiffOn ℝ ∞ f U := maximalTransition_contDiffOn ho hb
+  have smoothG : ContDiffOn ℝ ∞ g V := maximalTransition_contDiffOn hb ho
+  have df := (smoothF.contDiffAt (hU.mem_nhds (show z ∈ U from ⟨hz,hx⟩))).differentiableAt (by simp)
+  have dg := (smoothG.contDiffAt (hV.mem_nhds inside)).differentiableAt (by simp)
+  have pair : f ∘ g =ᶠ[𝓝 (f z)] id := by
+    filter_upwards [hV.mem_nhds inside] with b h
+    change own (ob.symm (ob (own.symm b))) = b
+    rw [ob.left_inv h.2,own.right_inv h.1]
+  have chain := fderiv_comp (f z) (show DifferentiableAt ℝ f (g (f z)) by simpa only [gf] using df) dg
+  rw [gf] at chain
+  exact chain.symm.trans (pair.fderiv_eq.trans (by simp only [fderiv_id]))
+
+
+/-- Pull the measured covector back to the owner for the determinant test.
+The matrix is then read at the exact observed covector. There is no further
+charge against the spectral fraction of the kernel. -/
+private theorem registered_center_pull
+    (ob own : OpenPartialHomeomorph M Model)
+    (hb : ob ∈ IsManifold.maximalAtlas IM ∞ M) (ho : own ∈ IsManifold.maximalAtlas IM ∞ M)
+    (z : Model) (hz : z ∈ ob.target) (hx : ob.symm z ∈ own.source)
+    (nominal frozen : StrongDual ℝ Model) (B D : ℝ) :
+    let back := (own : M → Model) ∘ (ob.symm : Model → M)
+    let inv := (ob : M → Model) ∘ (own.symm : Model → M)
+    let J := fderiv ℝ back z
+    let I₀ := fderiv ℝ inv (back z)
+    let η := nominal.comp I₀
+    ‖I₀‖ ≤ B → ‖frozen.comp J - nominal‖ ≤ D →
+    η.comp J = nominal ∧ ‖frozen-η‖ ≤ D*B ∧ ‖η‖ ≤ ‖nominal‖*B := by
+  intro back inv J I₀ η hI err
+  have gf : inv (back z) = z := by
+    change ob (own.symm (own (ob.symm z))) = z
+    rw [own.left_inv hx,ob.right_inv hz]
+  have source : own.symm (back z) ∈ ob.source := by
+    change own.symm (own (ob.symm z)) ∈ ob.source
+    rw [own.left_inv hx]
+    exact ob.map_target hz
+  have left : I₀.comp J = ContinuousLinearMap.id ℝ Model := by
+    have rev := registered_center_jacobian_right own ob ho hb (back z) (own.map_source hx) source
+    change (fderiv ℝ inv (back z)).comp (fderiv ℝ back (inv (back z))) = _ at rev
+    rw [gf] at rev
+    exact rev
+  have right : J.comp I₀ = ContinuousLinearMap.id ℝ Model :=
+    registered_center_jacobian_right ob own hb ho z hz hx
+  refine ⟨?_,?_,(nominal.opNorm_comp_le I₀).trans (mul_le_mul_of_nonneg_left hI (norm_nonneg _))⟩
+  · change nominal.comp (I₀.comp J) = nominal
+    rw [left,ContinuousLinearMap.comp_id]
+  · have read : frozen - η = (frozen.comp J - nominal).comp I₀ := by
+      apply ContinuousLinearMap.ext
+      intro u
+      change frozen u - nominal (I₀ u) = frozen ((J.comp I₀) u) - nominal (I₀ u)
+      simp only [right,ContinuousLinearMap.id_apply]
+    rw [read]
+    exact ((frozen.comp J - nominal).opNorm_comp_le I₀).trans
+      (mul_le_mul err hI (norm_nonneg _) ((norm_nonneg _).trans err))
+
+/-- The early chart and row prices suffice for every occupied cell.
+Only the original owner pencil is tested. The chosen two-band determinant,
+the kernel coordinates and the carrier on the closed grid ball are outputs. -/
+theorem registered_grid_carrier_from_owner
+    {L₁ : Type*} [Fintype L₁] [DecidableEq L₁]
+    {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
+    (tensor : S₁ ≃ₗ[ℝ] SymmetricSquare Model) (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+    (atlas:BufferedScalarAtlas L₁ n M) (windows:MixedPriceGeometry atlas)
+    (J degree h:ℕ) (orderPos:1≤J)
+    (C:{z:ℝ//0<z}) (α₀:{z:ℝ//0<z}) (L₀ R₀ K value:ℝ) (nonneg:0≤value) :
+    let T:ℝ:=atlas.integerPacketTransitionCost windows.window windows.closed windows.inside J
+    ∃ A:ℝ,1≤A ∧ ∃ P₀:ℝ,0≤P₀ ∧
+      let cost:=fun j:ℕ ↦ ∑l:Fin h,materialTensorPullbackPrice j A*(‖physicalNormalColumnRead tensor l‖*R₀)
+      let rates:=measuredGridInverseRates α₀ L₀ (cost J) (1+P₀*K) (((J.factorial:ℝ)*A^J)*2) value T J
+      let budget:=measuredGridKernelCosts (cost 1) value T degree
+      ∃ gain : ℝ, 0 ≤ gain ∧
+      ∀ (stage:ℕ) (par:PhysicalFeedbackParameters n stage) (c:L₁→Model) (s:{u:ℝ//0<u}) (small:(s:ℝ)≤1) (blocks:ℕ→TransferBlock)
+        (g₁:Reference.Draft.Metric n M) (F:M→Target) (regular:ContMDiff IM 𝓘(ℝ,Target) ∞ F)
+        (μ low:ℝ) (hμ:0<μ) (one:μ≤1) (state:PhysicalIterationState (n:=n) (M:=M)),
+        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage J state →
+        PhysicalIterationStandard atlas c s small blocks g₁ F ((s:ℝ)*μ) stage state →
+        (blocks stage).ε=blockExponent stage/2048 →
+        state.amplitude≤originalChargedGridRowCap par C →
+        state.amplitude^par.detLoss ≤ (C:ℝ) →
+      ∀(ph:L₁→(ℕ⊕ℕ)→Model→ℝ) (wv:L₁→(ℕ⊕ℕ)→ℝ),
+        let site:=physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
+          stage par.β par.beta_pos.le par.fine_width state ph wv
+        ∀ (owner:M→L₁) (H:L₁→Type*) (laws:∀i,H i→∀k,Measure (NativeMarkSource 96 k))
+          (bodies:∀i,H i→∀k,Set (NativeMarkSource 96 k)) (r:ℝ)
+          (R:∀x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (laws (owner x)) (bodies (owner x)) r x)
+          (E₀:ReachedGaussianPartition R) (U:MixedPhysicalWeight (ℕ⊕ℕ) n M)
+          (src:Fin U.weight.count→FixedGaussianMaterial site) (other:(ℕ⊕ℕ)→M→ℝ) (fine:Fin U.weight.count→Bool) (later:(ℕ⊕ℕ)→ℝ),
+          let exp₀:=blockExponent stage
+          let waves:=chargedWavelengthRegister (fun a=>if fine a then state.amplitude^(exp₀+2*par.β) else state.amplitude^exp₀) later
+          let phase:=chargedPhaseRegister src other
+          let installed:=site.withMaterialPhases phase waves
+          ∀ (cover:MixedPrimaryCover installed U) (geometry:Fin U.weight.count→L₁×Model×StrongDual ℝ Model)
+            (room:Fin U.weight.count→↥E₀.labels),E₀.ChargedBufferedLayout R cover src geometry room →
+            (∀a,U.label a=Finsupp.single (Sum.inl a.val) 1) → (∀a,‖(geometry a).2.2‖≤value) →
+          ∀(w:{u:ℝ//0<u}), (w:ℝ)=33*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 →
+            E₀.PhysicalBumps R w → (∀i:↥E₀.labels,8*(w:ℝ)≤E₀.width i.val) →
+          ∀(δ B:ℝ), 1≤B → ChargedAtlasComparisonNear atlas windows δ B →
+            (∀o:L₁,tsupport (atlas.part o)⊆windows.window o) →
+          ∀(origins:L₁→Model) (b:{u:ℝ//0<u}) (o:L₁) (idx:Fin n→ℤ),
+            (s:ℝ)*((2*(n+1:ℝ))*(b:ℝ))≤δ → B*((2*(n+1:ℝ))*(b:ℝ))≤4*(w:ℝ) →
+          ∀(a:Fin U.weight.count),(∃z∈nativeGridPaletteWindow site origins b o idx,
+            (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+            (physicalGridSourceBody atlas c s origins b o idx).Nonempty →
+            2*materialGridRadius n b≤atlas.radius →
+          let i:=room a
+          let N:=(R i.val).normal
+          let obs:=site.chart o
+          let back:Model→Model:=(site.chart (owner i.val):M→Model) ∘ (obs.symm:Model→M)
+          let frame:=N.frame ∘ back
+          let ident:=fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+          let center:=nativeGridCenter (origins o) b idx
+          let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:Model→M)) frame ident center
+          let palette:=fourierCellPrimaryPalette installed U cover o (nativeGridPaletteWindow site origins b o idx)
+          ∀t,0<t → (w:ℝ)≤2*t → PurchasedNormalRowBounds N metric J (R i.val).packet.window t R₀ K →
+          ∀(m:(ℕ⊕ℕ)→₀ℤ),m∈integerPrimaryWords palette degree →
+            let x:=if ∃l∈m.support,chargedBandAt fine l=true then exp₀+2*par.β else exp₀
+            let ξ := chargedObservedFrequency site.chart geometry other obs center
+            let nominal := ∑ l ∈ m.support, ((m l:ℝ)*(state.amplitude^x/waves l)) • ξ l
+            let y := (src a).center
+            ∀ (start : y ∈ Metric.closedBall (R i.val).center (E₀.width i.val)),
+            let visible := (R i.val).subset (((E₀.buffer i.val).2 start).1)
+            let oldBasis := (R i.val).packet.actualKernelCoordinates y visible
+            ∀ (cut : ℝ), cover.body a ⊆ Metric.closedBall y cut →
+              K*(R₀*(B*((2*(n+1:ℝ))*(b:ℝ))+cut)) ≤ state.amplitude^par.detLoss →
+            ∀ frozen : StrongDual ℝ Model,
+              ‖frozen.comp (fderiv ℝ back center) - nominal‖ ≤ state.amplitude^par.detLoss →
+              gain*state.amplitude^par.detLoss <
+                |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis frozen).det| →
+              ∃ Δ : ℝ, 0 < Δ ∧ Δ ≤ 1 ∧ state.amplitude^par.detLoss = (C:ℝ)*Δ ∧
+                materialGridCenterCarrier installed o m x center = Complex.ofRealCLM.comp nominal ∧
+                ∃ data : MaterialGridCarrierSource (q:=h) installed tensor dual basis rates budget J o m center
+                  (materialGridRadius n b) x Δ, data.nominal = nominal ∧ data.frame = frame ∧
+                  data.strength = ident := by
+  intro T
+  obtain ⟨A,hA,P₀,hP,geo⟩:=charged_physical_grid_geometry tensor metric atlas windows J
+  obtain ⟨jac,hjac,transitions⟩ := registered_center_chart_prices atlas windows 0
+  let limit := (degree:ℝ)*(value*T)
+  let capOwner := limit*jac+jac
+  obtain ⟨chartFee,hc,rowFee,hr,transfer⟩ :=
+    purchased_grid_det_from_owner_reference (M:=M) tensor dual basis jac capOwner
+  let gain := rowFee*(chartFee*(2/(C:ℝ))+1+jac)
+  have gainNN : 0 ≤ gain := by
+    have cp := C.property
+    have jp := zero_lt_one.trans_le hjac
+    have rp := zero_lt_one.trans_le hr
+    have chp := zero_lt_one.trans_le hc
+    unfold gain
+    positivity
+  refine ⟨A,hA,P₀,hP,?_⟩
+  intro cost rates budget
+  refine ⟨gain,gainNN,?_⟩
+  intro stage par c s small blocks g₁ F regular μ low hμ one state source std exp cap floorCap ph wv site owner H
+    laws bodies r R E₀ U src other fine later exp₀ waves phase installed cover geometry room layout named bounded
+    w width bumps wide δ B hB compare carried origins b o idx collar mesh a hit occupied seen i N obs back
+    frame ident center row palette t ht fit prices m admitted x ξ nominal y start visible oldBasis cut bodyRadius
+    allowed frozen err separated
+  let D₀ := state.amplitude^par.detLoss
+  let Δ := D₀/(C:ℝ)
+  have reserve : state.amplitude^par.detLoss = (C:ℝ)*Δ := by
+    change D₀ = (C:ℝ)*(D₀/(C:ℝ))
+    field_simp [C.property.ne']
+  have unit : Δ ≤ 1 := (div_le_one C.property).mpr floorCap
+  obtain ⟨band,_,coeff⟩:=charged_registered_word_band (e:=exp₀) cover named o (nativeGridPaletteWindow site origins b o idx)
+    degree m fine later state.positive state.small.le par.beta_pos.le admitted
+  have widthBand (l:ℕ⊕ℕ) (hl:l∈m.support):state.amplitude^x≤waves l:=(coeff l hl).1
+  let ell:=Real.sqrt (state.amplitude^x)
+  have windows₀:=std.feedback_windows exp par C.property reserve.le band
+  have hpΔ:=windows₀.1
+  have limits:0<(w:ℝ) ∧ (w:ℝ)≤1 ∧ ell≤w ∧ ell/(w:ℝ)≤Δ/2:=by
+    rw [width]
+    exact (originalChargedGridRowCap_spec par C).2.2 state.amplitude state.positive cap Δ x reserve.le band
+  have leΔ:ell≤Δ:=by
+    have first:= (div_le_iff₀ w.property).mp limits.2.2.2
+    exact first.trans ((mul_le_of_le_one_right (half_nonneg hpΔ.le) limits.2.1).trans
+      (half_le_self hpΔ.le))
+  obtain ⟨O,op,entry,domain,_,_,slope,full⟩:=geo c s small blocks stage g₁ F regular μ L₀ α₀ low hμ one
+    α₀.property par.β par.beta_pos.le par.fine_width state source ph wv h owner H laws bodies r R E₀ U
+    phase waves cover src geometry room layout w bumps wide δ B hB compare carried origins b o idx collar mesh
+    a hit occupied seen t R₀ K ht prices w ell (Δ/2) limits.2.1 fit (Real.sqrt_nonneg _) limits.2.2.1
+    limits.2.2.2 windows₀.2.2.1
+  obtain ⟨p₁,p₂,pN,pθ,pr,physical⟩:=measured_grid_carrier_rates tensor site.slope
+    (site.G ∘ (obs.symm:Model→M)) frame ident O (Metric.closedBall center (materialGridRadius n b))
+    ell Δ hpΔ.le J degree α₀ L₀ (cost 1) (cost J) (1+P₀*K) (((J.factorial:ℝ)*A^J)*2) value T full slope
+  have actual:=E₀.charged_material_grid_source_with_wavelengths R src geometry room other waves cover
+    layout named w bumps wide δ B hB compare carried origins b o idx collar mesh degree J m occupied seen
+    value nonneg bounded dual basis rates budget orderPos x Δ O frame ident admitted op entry domain
+    (limits.2.2.1.trans limits.2.1) leΔ widthBand p₁ p₂ pN pθ
+  let own := site.chart (owner i.val)
+  let z := center
+  let diameter := (2*(n+1:ℝ))*(b:ℝ)
+  let motion := K*(R₀*(B*diameter+cut))
+  have resident:z∈Metric.closedBall z (materialGridRadius n b):=Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  obtain ⟨inOwner,srcBody,_⟩:=E₀.charged_buffered_closed_ball_letter R phase waves cover src geometry room layout
+    w bumps wide δ B hB compare carried origins b o idx collar mesh a hit occupied seen z resident
+  obtain ⟨sourceEq,bodyEq,_⟩:=layout.2 a
+  have inChart:obs.symm z∈own.source:=by simpa only [FixedGaussianMaterial.chart,sourceEq,own,i] using inOwner
+  have finish:back z∈Metric.closedBall (R i.val).center (E₀.width i.val):=by
+    simpa only [bodyEq,FixedGaussianMaterial.chart,sourceEq,back,own,i,Function.comp_apply] using srcBody
+  let interior:=(R i.val).packet.window
+  have roomIn:Metric.closedBall (R i.val).center (E₀.width i.val)⊆interior:=fun q hq ↦
+    (R i.val).subset (((E₀.buffer i.val).2 hq).1)
+  have packetDomain:interior⊆N.domain:=(R i.val).packet.inDomain
+  have distance:=E₀.charged_buffered_closed_ball_lattice_distance R phase waves cover src geometry room layout
+    w bumps wide δ B hB compare carried origins b o idx collar mesh a hit occupied seen z resident cut bodyRadius
+  have distBound:‖back z-y‖≤B*diameter+cut:=by
+    simpa only [FixedGaussianMaterial.chart,sourceEq,back,own,i,y,dist_eq_norm,Function.comp_apply] using distance
+  have visit:obs.symm z∈site.window (owner i.val):=by
+    have temp:= (interior_subset ((R i.val).source (subset_closure (((E₀.buffer i.val).2 finish).1)))).2
+    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+  have observedHere:z∈site.obs o:=physicalGrid_closedBall_observed site origins b o idx occupied seen resident
+  have target:z∈obs.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ observedHere
+  have trans:=transitions site.center site.scale site.smallScale o (owner i.val) z observedHere target visit
+  have forward:‖fderiv ℝ back z‖≤jac:=by
+    simpa only [norm_iteratedFDeriv_one,pow_one] using trans.1 1 le_rfl (by decide)
+  have smooth:ContMDiff IM 𝓘(ℝ,Target) ∞ site.G:=
+    (show ContDiff ℝ ∞ (fun u:Target=>(site.scale:ℝ)⁻¹ • u) from contDiff_id.const_smul _).contMDiff.comp site.smooth
+  let Nd:=E₀.collarEquation R i
+  have lower:0≤R₀:=(prices.unweighted_first ht roomIn).1
+  have kNN:0≤K:=(norm_nonneg _).trans (prices.section_at (roomIn finish)).2
+  have move:K*(R₀*‖back z-y‖)≤motion:=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left distBound lower) kNN
+  have hOb : obs ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  have hOwn : own ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val)) (site.center (owner i.val)) site.scale
+  let I₀ := fderiv ℝ ((obs:M→Model) ∘ (own.symm:Model→M)) (back z)
+  let η := nominal.comp I₀
+  have pull := registered_center_pull obs own hOb hOwn z target inChart nominal frozen jac D₀ trans.2 err
+  have cancel : η.comp (fderiv ℝ back z) = nominal := pull.1
+  have diff : ‖frozen - η‖ ≤ D₀*jac := pull.2.1
+  have floorPos:0≤par.detLoss:=by
+    dsimp only [PhysicalFeedbackParameters.detLoss]
+    exact add_nonneg par.eta_pos.le (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n)) par.beta_pos.le)
+  have dsmall : D₀ ≤ 1 := Real.rpow_le_one state.positive.le state.small.le floorPos
+  have jnn := zero_le_one.trans hjac
+  have etaCap : ‖η‖ ≤ limit*jac := pull.2.2.trans (mul_le_mul_of_nonneg_right actual.1 jnn)
+  have fcap : ‖frozen‖ ≤ capOwner := by
+    have bound := diff.trans (mul_le_of_le_one_left jnn dsmall)
+    calc
+      ‖frozen‖ = ‖η+(frozen-η)‖ := by rw [show η+(frozen-η)=frozen by abel]
+      _ ≤ ‖η‖+‖frozen-η‖ := norm_add_le _ _
+      _ ≤ capOwner := add_le_add etaCap bound
+  have rowOnto : Surjective row := physical.onto center (entry resident)
+  let gridBasis : row.ker ≃ₗᵢ[ℝ] Model := (physicalKernelEuclideanRead row rowOnto).trans
+    ((physicalKernelEuclideanRead (N.row y) (N.onto _ (packetDomain (roomIn start)))).symm.trans oldBasis)
+  have charge : rowFee*(chartFee*(2*Δ)+K*(R₀*‖back z-y‖)+‖frozen-η‖) ≤
+      |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis frozen).det| := by
+    refine le_trans ?_ separated.le
+    calc
+      _ ≤ rowFee*(chartFee*(2*Δ)+D₀+D₀*jac) :=
+        mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl (move.trans allowed)) diff) (zero_le_one.trans hr)
+      _ = gain*D₀ := by
+        unfold gain Δ
+        ring
+  have gridDet : 2*Δ ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis
+      (η.comp (fderiv ℝ back z))).det| :=
+    transfer site.G smooth obs own hOb hOwn h site.slope Nd (R i.val).tensor_eq metric
+      J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn (roomIn.trans packetDomain)
+      y start z target inChart finish forward trans.2 (move.trans (allowed.trans dsmall)) oldBasis gridBasis frozen η fcap
+      (etaCap.trans (le_add_of_nonneg_right jnn)) Δ charge
+  rw [cancel] at gridDet
+  have close : ‖nominal-nominal‖ ≤ (budget.spectralFraction tensor dual basis rates:ℝ)*Δ := by
+    rw [sub_self,norm_zero]
+    exact mul_nonneg (budget.spectralFraction tensor dual basis rates).property.le hpΔ.le
+  obtain ⟨same,data,nom,frm,str,_,_⟩ := actual.2 nominal actual.1 close gridBasis gridDet pr physical
+  exact ⟨Δ,hpΔ,unit,reserve,same,data,nom,frm,str⟩
+
+#print axioms registered_grid_carrier_from_owner
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
