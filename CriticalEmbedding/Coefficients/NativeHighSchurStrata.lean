@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMaterialSignedGroups
+import CriticalEmbedding.Coefficients.NativeCubicHighNode
 import CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification
 
 /-! # Real analytic strata of the original registered Schur failure
@@ -10,6 +10,11 @@ surjectivity in fixed vector spaces, including at a jump of the nullity.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 100000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -79,7 +84,8 @@ private theorem original_normal_surjective (A : X →L[ℝ] Y) : Surjective (ran
     (LinearMap.ker_eq_bot.mpr A.ker.subtype_injective)
   intro T
   refine ⟨A.rangeᗮ.subtypeL.comp (T.comp p.toContinuousLinearMap),?_⟩
-  ext k
+  apply ContinuousLinearMap.ext
+  intro k
   have eq : p k.val=k := LinearMap.congr_fun left k
   change A.rangeᗮ.orthogonalProjectionOnto ((T (p k.val) : A.rangeᗮ) : Y)=T k
   rw [eq,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
@@ -89,13 +95,11 @@ abbrev OriginalOrbitParameters (Z X Y : Type*) [NormedAddCommGroup X] [NormedSpa
 
 /-- Matrix of the tangent to the two frame actions, in fixed spaces. -/
 def originalFrameOrbit : (X →L[ℝ] Y) →L[ℝ] (OriginalOrbitParameters Z X Y →L[ℝ] (X →L[ℝ] Y)) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun A => LinearMap.toContinuousLinearMap
-        { toFun := fun x => x.2.1.comp A+A.comp x.2.2
-          map_add' := fun x y => by ext z; simp [add_assoc,add_left_comm,add_comm]
-          map_smul' := fun c x => by ext z; simp [smul_add] }
-      map_add' := fun A B => by ext x z; simp [add_assoc,add_left_comm,add_comm]
-      map_smul' := fun c A => by ext x z; simp [smul_add] }
+  let back := ContinuousLinearMap.snd ℝ Z ((Y →L[ℝ] Y) × (X →L[ℝ] X))
+  let left := (ContinuousLinearMap.fst ℝ (Y →L[ℝ] Y) (X →L[ℝ] X)).comp back
+  let right := (ContinuousLinearMap.snd ℝ (Y →L[ℝ] Y) (X →L[ℝ] X)).comp back
+  ((ContinuousLinearMap.compL ℝ X Y Y).comp left).flip +
+    ((ContinuousLinearMap.compL ℝ X X Y).flip.comp right).flip
 
 def originalRegisteredPresentation (V : Z →L[ℝ] (X →L[ℝ] Y)) (A : X →L[ℝ] Y) :
     OriginalOrbitParameters Z X Y →L[ℝ] (X →L[ℝ] Y) :=
@@ -137,8 +141,11 @@ private theorem zero_iff_equal_nullity (A B : X →L[ℝ] Y) (h : (rankQBlockA A
   constructor
   · intro zero
     have dim := (rankQSchurKernelEquiv A B h).finrank_eq
-    rw [zero] at dim
-    simpa using dim.symm
+    have hk0 : (0 : A.ker →L[ℝ] A.rangeᗮ).ker = ⊤ := by
+      ext v
+      exact iff_of_true rfl trivial
+    rw [zero,hk0,finrank_top] at dim
+    exact dim.symm
   · exact schur_zero_of_same_kernel_finrank A B h
 
 private theorem paired_nullity_branches {N : ℕ} (j : Fin N)
@@ -220,6 +227,14 @@ private theorem failure_by_nullity {A B : Type*} [NormedAddCommGroup A] [NormedS
     rw [LinearMap.range_eq_top.mpr epi,finrank_top] at d
     omega
 
+private theorem ontoAfterEquiv {A B D : Type*} (f : A → B) (e : B → D) (he : Bijective e) :
+    Surjective (fun a => e (f a)) ↔ Surjective f := by
+  constructor
+  · intro h b
+    obtain ⟨a,ha⟩ := h (e b)
+    exact ⟨a,he.1 ha⟩
+  · exact fun h => he.2.comp h
+
 /-- All and only the actual high directions where the registered reading
 fails, covered by countably many immersed analytic branches. No upper
 bound on the branch dimensions is required at this stage. -/
@@ -245,12 +260,8 @@ theorem original_high_schur_analytic_branches (square : finrank ℝ C.ker=finran
     congrFun (e.apply_symm_apply x) j
   have same (x : RealChartSpace (finrank ℝ X)) :
       Surjective (H x) ↔ Surjective (intrinsicTerminalSchur W P C (e.symm x)) := by
-    have cancel : Surjective (H x) ↔ Surjective (L x) := by
-      constructor
-      · intro ep y
-        obtain ⟨t,eq⟩ := ep (enc y)
-        exact ⟨t,enc.injective eq⟩
-      · exact fun ep => enc.surjective.comp ep
+    have cancel : Surjective (H x) ↔ Surjective (L x) :=
+      ontoAfterEquiv (A := Z) (B := Hom) (D := CubicKernelCoordinates Hom) (L x) enc enc.bijective
     exact cancel.trans ((originalRegisteredPresentation_onto ang (A x)).trans
       (original_schur_normal_onto_iff W C square P (e.symm x)))
   let S := {kl : ℕ × ℕ // r≤kl.1 ∧ finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+kl.2}
@@ -297,8 +308,8 @@ private theorem high_branch_fee {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   let V := t ⁻¹' b.domain
   have openV : IsOpen V := b.isOpen_domain.preimage (continuous_const.add inc.continuous)
   have inside : (0 : RealChartSpace a)∈V := by simpa only [V,t,mem_preimage,map_zero,add_zero] using hx
-  have dt : HasFDerivAt t inc 0 := by simpa only [zero_add] using (hasFDerivAt_const (0 : RealChartSpace a) x).add inc.hasFDerivAt
-  have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt.of_le (by simp)
+  have dt : HasFDerivAt t inc 0 := inc.hasFDerivAt.const_add x
+  have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt (n := ∞)
   have db := (smooth.differentiableAt (by simp)).hasFDerivAt
   let φ := e ∘ b.map ∘ t
   have deriv : fderiv ℝ φ 0=e.toContinuousLinearMap.comp ((fderiv ℝ b.map (t 0)).comp inc) :=
@@ -344,6 +355,10 @@ theorem original_high_schur_cover_of_patch_escape (square : finrank ℝ C.ker=fi
 end Original
 
 #print axioms original_normal_zero_iff_frame_variation
+#print axioms OriginalOrbitParameters
+#print axioms originalFrameOrbit
+#print axioms originalRegisteredPresentation
+#print axioms originalRegisteredPresentation_apply
 #print axioms originalRegisteredPresentation_onto
 #print axioms original_high_schur_analytic_branches
 #print axioms original_high_schur_cover_of_patch_escape
