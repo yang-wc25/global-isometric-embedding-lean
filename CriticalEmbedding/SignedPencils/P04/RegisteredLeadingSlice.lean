@@ -20,7 +20,13 @@ open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation 
 open CriticalEmbedding.Incidence.FundedGraph CriticalEmbedding.SignedPencils.P03
 open scoped ContDiff BigOperators
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
+
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
 
 variable {n q m s v d p : ℕ} {S F Y I Reg Lab Donor Copy : Type*}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -67,6 +73,7 @@ theorem registeredLeadingValueShape_smooth (j : S ≃ₗ[ℝ] SymmetricSquare (E
     exact (ContinuousLinearMap.smulRightL ℝ (PencilStressCoordinates n) Y
       (mask i • measuredSquareRow (terminalCovectorBasis b) (β i))).contDiff.comp
         (contDiff_apply ℝ (fun _ : I => Y) i)
+  unfold registeredLeadingValueShape
   exact contDiff_const.add (contDiff_const.clm_comp (hr.clm_comp contDiff_const))
 
 /-- A genuine registered stack is the affine model once its entire held
@@ -130,7 +137,7 @@ theorem registered_exact_residual_fields_smooth
     apply ContDiffOn.sum
     intro h _
     exact (ContinuousLinearMap.smulRightL ℝ (PencilStressCoordinates n) Y
-      (ContinuousLinearMap.proj h)).contDiff.comp_contDiffOn (hcolumn h)
+      (ContinuousLinearMap.proj h : PencilStressCoordinates n →L[ℝ] ℝ)).contDiff.comp_contDiffOn (hcolumn h)
   apply hs.congr
   intro z _
   apply ContinuousLinearMap.ext
@@ -142,7 +149,7 @@ theorem registered_exact_residual_fields_smooth
     exactColumnResidual basis (β z) (mask z) (values z) a =
         exactColumnResidual basis (β z) (mask z) (values z) (∑ h, a h • Pi.single h (1:ℝ)) :=
       congrArg (exactColumnResidual basis (β z) (mask z) (values z)) ha.symm
-    _ = ∑ h, a h • column z h := by simp only [map_sum,map_smul,exactColumnResidual_single]; rfl
+    _ = ∑ h, a h • column z h := by simp only [map_sum,map_smul,exactColumnResidual_single] <;> rfl
     _ = assembled z a := by
       simp only [assembled,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
         ContinuousLinearMap.proj_apply]
@@ -157,6 +164,7 @@ theorem registered_residual_leading_fields_smooth
     (hinclusion : ContDiffOn ℝ ∞ includeResidual U)
     (hvelocity : ∀ i, ContDiffOn ℝ ∞ (fun z => velocity z i) U) :
     ContDiffOn ℝ ∞ (fun z => residualShapeDerivative j (β z) (mask z) (includeResidual z) (velocity z)) U := by
+  unfold residualShapeDerivative
   apply ContDiffOn.sum
   intro i _
   have hsq := ((ambientMixedAngularPencil j).contDiff.comp_contDiffOn (hβ i)).clm_apply (hβ i)
@@ -187,6 +195,37 @@ theorem registered_leading_shape_jet_fields_smooth
   refine ⟨?_,hH.add (registered_residual_leading_fields_smooth j β mask includeResidual velocity U hβ hmask hi hvelocity)⟩
   exact ((hsplit.clm_comp (contDiffOn_const.clm_comp hheld)).clm_comp contDiffOn_const).add
     (hi.clm_comp (hres.clm_comp contDiffOn_const))
+
+/-- Joint regularity on the open material patch follows from its primitive
+rows. The jet here is the stated leading model, with its held term intact. -/
+theorem registered_primitive_shape_jet_fields_smooth (data : P → Data)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (b : Basis (Fin n) ℝ (Eu n))
+    (split : P → F ≃ₗ[ℝ] (Vertical × Y)) (held : P → Held) (H : P → Eu n →L[ℝ] S →L[ℝ] F)
+    (β : P → I → Cov) (mask : P → I → ℝ) (values velocity : P → I → Y) (U : Set P) (hU : IsOpen U)
+    (hb : ∀ z ∈ U, (data z).primal = b) (ht : ∀ z ∈ U, (data z).split = split z)
+    (hh : ∀ z ∈ U, (data z).held = held z)
+    (hc : ∀ z ∈ U, ∀ h : Fin (Nat.choose (n+1) 2), registeredPrimitiveResidual (data z) h =
+      ∑ i, originalMaskedSquareEntry (terminalCovectorBasis b) (β z) (mask z) i h • values z i)
+    (hsplit : ContDiffOn ℝ ∞ (fun z => (split z).symm.toContinuousLinearEquiv.toContinuousLinearMap) U)
+    (hheld : ContDiffOn ℝ ∞ (fun z => (held z).toContinuousLinearMap) U)
+    (hH : ContDiffOn ℝ ∞ H U) (hβ : ∀ i, ContDiffOn ℝ ∞ (fun z => β z i) U)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun z => mask z i) U)
+    (hvalues : ∀ i, ContDiffOn ℝ ∞ (fun z => values z i) U)
+    (hvelocity : ∀ i, ContDiffOn ℝ ∞ (fun z => velocity z i) U) :
+    let includeResidual := fun z => (split z).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      (ContinuousLinearMap.inr ℝ Vertical Y)
+    ∀ x ∈ U, ∀ᶠ z in 𝓝 x, ContDiffAt ℝ ∞ (fun w => (data w).full j) z ∧
+      ContDiffAt ℝ ∞ (fun w => H w + residualShapeDerivative j (β w) (mask w) (includeResidual w) (velocity w)) z := by
+  intro includeResidual x hx
+  have model := registered_leading_shape_jet_fields_smooth j b split held H β mask values velocity U
+    hsplit hheld hH hβ hmask hvalues hvelocity
+  have actual : ContDiffOn ℝ ∞ (fun z => (data z).full j) U := by
+    apply model.1.congr
+    intro z hz
+    exact registered_full_eq_leading_primitive (data z) j b (split z) (held z) (β z) (mask z)
+      (values z) (hb z hz) (ht z hz) (hh z hz) (hc z hz)
+  filter_upwards [hU.mem_nhds hx] with z hz
+  exact ⟨actual.contDiffAt (hU.mem_nhds hz),model.2.contDiffAt (hU.mem_nhds hz)⟩
 
 end MovingFields
 
@@ -238,7 +277,7 @@ theorem coordinated_cubic_pair_of_registered_primitive
       positive.β = β ∧ negative.β = β ∧ positive.mask = mask ∧ negative.mask = mask := by
   intro axes sample includeResidual hcolumns hjet
   let values := registeredLeadingValueShape square (data (0,x)).primal (data (0,x)).split (data (0,x)).held β mask
-  apply coordinated_cubic_marks_of_registered_pair data square jet x reference foot energy cutoff columns
+  refine coordinated_cubic_marks_of_registered_pair (IM := IM) data square jet x reference foot energy cutoff columns
     mark hnormal reader henergy hplateau harmonicBasis angle hrank β mask values (fun _ => heldJet) ?_ hpair stress hne
   refine ⟨(registeredLeadingValueShape_smooth square (data (0,x)).primal (data (0,x)).split
     (data (0,x)).held β mask).contDiffAt,contDiffAt_const,?_⟩
@@ -253,3 +292,4 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_full_eq_leading_primitive
 #print axioms CriticalEmbedding.SignedPencils.P04.coordinated_cubic_pair_of_registered_primitive
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_leading_shape_jet_fields_smooth
+#print axioms CriticalEmbedding.SignedPencils.P04.registered_primitive_shape_jet_fields_smooth
