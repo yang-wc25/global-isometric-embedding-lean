@@ -164,7 +164,8 @@ theorem native_old_shape_row_budget (w : Window Reg Lab Donor Copy n N N)
   have native := lastPhysicalBudget_native w U r small points err cap old
   have priced := JetBudget.bilinear opened obs normalHessianPair norm_normalHessianPair_le_one axis native
   rw [show cap*((2:ℝ)^J*R)=(2:ℝ)^J*R*cap by ring]
-  apply oldRow_eq_price opened obs (g:=fun y => normalHessianPair (col y) (err (w.point y))) _ priced
+  apply oldRow_eq_price (f := fun y => normalizedNormalShapeRow w.μ (nativePosition physical w.center w.scale) col y - b y)
+    opened obs (g:=fun y => normalHessianPair (col y) (err (w.point y))) _ priced
   intro y hy
   ext a b' : 2
   have actual := native_old_secondForm_read physical w.center w.scale L hL y (smooth y hy) (col y) a b'
@@ -432,7 +433,8 @@ theorem realized_window_old_shape_rows (data : Recipe M m k)
     exact col.trans (congrArg (fun A : Eu (d+(m+1)) →L[ℝ] Eu (d+(m+1)) => A (cols.measured i (inv x)))
       (after.operator_eq hx))
   have row := inventory (.inl i)
-  exact oldRow_eq_price opened seen (fun x hx => pair x hx)
+  exact oldRow_eq_price (f := fun x => terminalNamedAxis (L x) i.castSucc) (g := field)
+    opened seen (fun ⦃x⦄ hx => pair x hx)
     ⟨row.1.of_le (by simp),row.2.1.1,fun j hj x hx => row.2.1.2 j (Nat.le.step hj) x (seen hx)⟩
 
 end InstalledRows
@@ -503,7 +505,8 @@ theorem native_terminal_coefficient_prices
   have value := oldRow_linear_test domain seen nativeScale read one
     (show JetBudget J nativeScale w.domain w.observations prim B from
       ⟨actual.1.of_le (by exact_mod_cast Nat.le_succ J),actual.2.1,fun j hj y hy => actual.2.2 j (Nat.le.step hj) y hy⟩)
-  apply oldRow_eq_price domain seen _ value
+  apply oldRow_eq_price (f := w.main.coefficient (i,k) w.center w.scale)
+    (g := read ∘ prim) domain seen _ value
   intro y _
   change _=inner ℝ a (w.main.mask i (w.point y) • _)
   rw [real_inner_smul_right] <;> rfl
@@ -941,7 +944,8 @@ theorem native_installed_window_valid
         r heights rp μp doors (inv x)).2 (some i)
       exact read.trans (congrArg (fun A : Eu N →L[ℝ] Eu N => A (cols.measured i (inv x))) (after.operator_eq hx))
     have row := inventory (.inl i)
-    exact oldRow_eq_price opened seenU idn
+    exact oldRow_eq_price (f := fun x => terminalNamedAxis (L x) i.castSucc) (g := sourceAxis)
+      opened seenU idn
       ⟨row.1.of_le (by simp),row.2.1.1,fun j hj x hx => row.2.1.2 j hj x (seenU hx)⟩
   have donor (j : Fin «D».beforePulse) : JetBudget (J+1) nativeScale w.domain w.observations (w.donorColumn j) C :=
     lastPhysicalBudget_native w U rp fit points _ _ (axis j)
