@@ -161,7 +161,9 @@ private def sectionHomeomorph {A X T : Type*} [TopologicalSpace A]
   left_inv p := Subtype.ext (left p)
   right_inv q := by
     have inv := right (q.val.1.val,q.val.2)
-    exact Subtype.ext (Prod.ext (Subtype.ext (congrArg Prod.fst inv)) (congrArg Prod.snd inv))
+    have fstEq := congrArg Prod.fst inv
+    have sndEq := congrArg Prod.snd inv
+    exact Subtype.ext (Prod.ext (Subtype.ext fstEq) sndEq)
   continuous_toFun := by
     have cr : Continuous (fun p : Subtype S => read p.val) := read.continuous.comp continuous_subtype_val
     exact ((cr.fst.subtype_mk _).prodMk cr.snd).subtype_mk _
@@ -254,39 +256,39 @@ private def readState (y : Slo) : C(Arr × Pol, Intr y) where
 local notation "liftY" y:max => liftState («D» := «D») (f := f) (e := e) y
 local notation "readY" y:max => readState («D» := «D») (f := f) (e := e) y
 
-private theorem read_lift (y : Slo) (p : Intr y) : readY y (liftY y p)=p := by
+private theorem read_lift (y : Slo) (p : Intr y) : (readY y) ((liftY y) p)=p := by
   apply Prod.ext
   · funext i
     exact normal_columns_read_back (Nrm y.1) (p.1 i)
   · funext j
     exact compress_liftPoly «D» (f := f) y.1 (p.2 j)
 
-private theorem lift_read (y : Slo) (p : Sect y) : liftY y (readY y p.val)=p.val := by
+private theorem lift_read (y : Slo) (p : Sect y) : (liftY y) ((readY y) p.val)=p.val := by
   apply Prod.ext
   · funext i
     exact (ambient_columns_read_back (Nrm y.1) (p.val.1 i)).trans (p.property.1 i).1
   · exact p.property.2.1
 
 private theorem liftedGood_iff (y : Slo) (p : Intr y) :
-    liftY y p ∈ Good y ↔
+    (liftY y) p ∈ Good y ↔
       (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm y.1)).symm (p.1 i)).range) ∧
       ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 e.fourier p.1 p.2 k) := by
-  have B (i) : ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap =
+  have B (i) : ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (((liftY y) p).1 i))).toLinearMap =
       (energyColumnEquiv (V := Nrm y.1)).symm (p.1 i) :=
     projected_lift_operator (Nrm y.1) (p.1 i)
-  have U : (fun j => compressPoly «D» (f := f) y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly «D» (f := f) y.1 (p.2 j)
+  have U : (fun j => compressPoly «D» (f := f) y.1 (((liftY y) p).2 j))=p.2 := funext fun j => compress_liftPoly «D» (f := f) y.1 (p.2 j)
   change ((∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Amb)).symm (changeColumns (Nrm y.1).subtypeL (p.1 i))).range) ∧
     ∀ k,Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
       (code := code) «D» raw z sf ds m ρ θ d δ C ε e.fourier y.1 y.2
-      (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap)
-      (fun j => compressPoly «D» (f := f) y.1 ((liftY y p).2 j)) k)) ↔ _
+      (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (((liftY y) p).1 i))).toLinearMap)
+      (fun j => compressPoly «D» (f := f) y.1 (((liftY y) p).2 j)) k)) ↔ _
   simp_rw [normal_column_rank,B,U]
   rfl
 
 /-- The two actual good spaces in the same slow fiber are homeomorphic.
 The first coordinates preserve the Hilbert norms of all four-column arrays. -/
 private def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
-  let r (p : Sect y) := readY y p.val
+  let r (p : Sect y) := (readY y) p.val
   have radius (p : Sect y) (i) : ‖(r p).1 i‖=R i y := by
     have restore := congrArg (fun z : Arr × Pol => z.1 i) (lift_read (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y p)
     exact (normal_column_norm (Nrm y.1) ((r p).1 i)).symm.trans ((congrArg norm restore).trans (p.property.1 i).2)
@@ -312,11 +314,11 @@ local notation "Ecoord" y:max => materialGoodCoordinates (e := e) (R := R) (hR :
 /-- On the literal zero-polynomial locus both presentations use the same
 zero. No angular or polynomial evaluation has been discarded. -/
 private theorem materialGoodCoordinates_zero (y : Slo) (p : Sect y) :
-    (Ecoord y p).val.2=0 ↔ p.val.2=0 := by
+    ((Ecoord y) p).val.2=0 ↔ p.val.2=0 := by
   constructor
   · intro small
     have restore := congrArg Prod.snd (lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p)
-    change (fun j => liftPoly «D» (f := f) y.1 ((Ecoord y p).val.2 j))=p.val.2 at restore
+    change (fun j => liftPoly «D» (f := f) y.1 (((Ecoord y) p).val.2 j))=p.val.2 at restore
     rw [small] at restore
     exact restore.symm.trans (by funext j; ext v; simp [liftPoly])
   · intro small
