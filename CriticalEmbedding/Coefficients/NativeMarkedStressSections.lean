@@ -124,6 +124,44 @@ theorem fixed_section_from_recovery {T V E Y L : Type*}
   · have back' : ∀ᶠ y in 𝓝 («π» w),place (pick y)=foot y := co.continuousAt.eventually back
     exact back'.mono fun y hy => decode (pick y) y hy
 
+/-- Prove the subtype and product continuity facts before specializing to
+the stress bundle and the dimension of the compression kernel. -/
+private theorem marked_product_section {X BaseFiber M B E V : Type*}
+    [TopologicalSpace X] [TopologicalSpace BaseFiber] [TopologicalSpace M] [TopologicalSpace B]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (U : Set X) (Q : BaseFiber × B → Prop) (base : BaseFiber → M) (cb : Continuous base)
+    (place : X → M × B) (F : U × V → Subtype Q) (w : U × V)
+    (op : IsOpen U) (sectionAt : LocalMarkSectionAt place w.1.val)
+    (hit : (base (F w).val.1,(F w).val.2) = place w.1.val)
+    (R : X → E →L[ℝ] V) (cr : ContinuousOn R U)
+    (A : BaseFiber → E) (ca : ContinuousAt A (F w).val.1)
+    (recover : R w.1.val (A (F w).val.1) = w.2)
+    (decode : ∀ (x : U) (y : Subtype Q), place x.val = (base y.val.1,y.val.2) →
+      F (x,R x.val (A y.val.1)) = y) :
+    LocalMarkSectionAt F w := by
+  have proj : Continuous (fun y : Subtype Q => y.val.1) :=
+    continuous_fst.comp continuous_subtype_val
+  have foot : Continuous (fun y : Subtype Q => (base y.val.1,y.val.2)) :=
+    (cb.comp proj).prodMk (continuous_snd.comp continuous_subtype_val)
+  have read : Continuous (fun t : U => R t.val) :=
+    cr.comp_continuous continuous_subtype_val (fun t => t.property)
+  exact fixed_section_from_recovery F (fun t : U => place t.val)
+    (fun y : Subtype Q => (base y.val.1,y.val.2)) w
+    (local_section_on_open place op w.1 sectionAt) foot hit
+    (fun t : U => R t.val) read (fun y : Subtype Q => A y.val.1)
+    (ContinuousAt.comp (f := fun y : Subtype Q => y.val.1) (x := F w) ca proj.continuousAt)
+    recover decode
+
+private theorem marked_product_image {X V Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace V] [TopologicalSpace Y]
+    (S : Set X) (F : S × V → Y) (w : S × V)
+    (sectionAt : LocalMarkSectionAt F w) (U : Set (X × V))
+    (op : IsOpen U) (hw : (w.1.val,w.2) ∈ U) :
+    F '' {v | (v.1.val,v.2) ∈ U} ∈ 𝓝 (F w) := by
+  have proj : Continuous (fun v : S × V => (v.1.val,v.2)) :=
+    (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+  exact sectionAt.image_mem_nhds ((op.preimage proj).mem_nhds hw)
+
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 
@@ -264,11 +302,14 @@ private theorem MaterialKernelPatch.originalStressMarkMap_recover
   let x := w.1.val
   let hs := P.within_support (materialRawDecode (n := n) q,x) w.1.property
   let e := P.markTensorEquiv b q a ha q x w.1.property imm
-  have rep := P.originalStressAnchor_apply x hs (e w.2).val
-  have read : P.originalStressRecovery b q a ha imm x (P.ambient x hs (e w.2).val)=e.symm (e w.2) :=
-    P.originalStressRecovery_read b q a ha imm x w.1.property (e w.2)
-  exact (congrArg (P.originalStressRecovery b q a ha imm x) rep).trans
-    (read.trans (e.symm_apply_apply w.2))
+  have chart : P.originalStressAnchor (P.originalStressMarkMap b q a ha imm w).val.1 =
+      P.originalStressChart b q a ha imm x w.2 :=
+    (P.originalStressAnchor_apply x hs (e w.2).val).trans
+      (P.originalStressChart_realizes b q a ha imm x w.1.property w.2)
+  exact (congrArg (P.originalStressRecovery b q a ha imm x) chart).trans
+    (ProbeRetraction.retract_left (NativeNormalCoefficients.coordinatePairing StressModel)
+      NativeNormalCoefficients.coordinatePairing_pos (P.originalStressChart b q a ha imm x)
+      (P.originalStressChart_injective b q a ha imm x w.1.property) w.2)
 
 set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.originalStressMarkMap_decode
@@ -290,25 +331,22 @@ nonsmooth at a closed endpoint and is used only for continuity. -/
 theorem MaterialKernelPatch.original_stress_mark_section
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (w : Admitted q × Coords q a ha imm) : LocalMarkSectionAt (P.originalStressMarkMap b q a ha imm) w := by
-  let F := P.originalStressMarkMap b q a ha imm
-  let y₀ := F w
-  let foot := fun y : Physical q => MarkOf y
-  have proj : Continuous (fun y : Physical q => y.val.1) := continuous_fst.comp continuous_subtype_val
-  have footC : Continuous foot := ((FiberBundle.continuous_proj SF (fun x : M => Old x)).comp proj).prodMk
-    (continuous_snd.comp continuous_subtype_val)
-  have openU : IsOpen {x : ChartSpace | (q,x)∈P.rawSource} :=
-    P.raw_submersion.1.preimage (continuous_const.prodMk continuous_id)
-  have hs := P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property
-  have sectionAt := local_section_on_open (fun x => NativeAt x) openU w.1 (P.original_mark_section w.1.val hs)
-  have ca : ContinuousAt (fun y : Physical q => P.originalStressAnchor y.val.1) y₀ :=
-    ContinuousAt.comp (f := fun y : Physical q => y.val.1) (x := y₀)
-      (P.originalStressAnchor_continuousAt y₀.val.1 (P.anchor_mem w.1.val hs)) proj.continuousAt
-  have recovered := P.originalStressMarkMap_recover b q a ha imm w
-  exact fixed_section_from_recovery F (fun t : Admitted q => NativeAt t.val) foot w sectionAt footC rfl
-    (fun t : Admitted q => P.originalStressRecovery b q a ha imm t.val)
-    ((P.originalStressRecovery_smooth b q a ha imm).continuousOn.comp_continuous
-      continuous_subtype_val (fun t => t.property))
-    (fun y : Physical q => P.originalStressAnchor y.val.1) ca recovered
+  let hs := P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property
+  exact marked_product_section (X := ChartSpace) (V := Coords q a ha imm)
+    (D := TotalSpace SF (fun x : M => Old x)) (M := M) (B := Angles × Icc lo hi)
+    (E := StressModel) {x | (q,x) ∈ P.rawSource}
+    (fun v => v.1.snd ∈ NativeKer radius B (materialRawDecode (n := n) q) (v.1.proj,v.2))
+    (TotalSpace.proj (F := SF) (E := fun x : M => Old x))
+    (FiberBundle.continuous_proj SF (fun x : M => Old x))
+    (fun x => NativeAt x) (P.originalStressMarkMap b q a ha imm) w
+    (P.raw_submersion.1.preimage ((continuous_const (y := q)).prodMk continuous_id))
+    (P.original_mark_section w.1.val hs) rfl
+    (P.originalStressRecovery b q a ha imm)
+    (P.originalStressRecovery_smooth b q a ha imm).continuousOn
+    P.originalStressAnchor
+    (P.originalStressAnchor_continuousAt (P.originalStressMarkMap b q a ha imm w).val.1
+      (P.anchor_mem w.1.val hs))
+    (P.originalStressMarkMap_recover b q a ha imm w)
     (P.originalStressMarkMap_decode b q a ha imm)
 
 /-- An open set of the selected chart and stress coefficients therefore
@@ -318,10 +356,9 @@ theorem MaterialKernelPatch.original_stress_open_image
     (w : Admitted q × Coords q a ha imm) (U : Set (ChartSpace × Coords q a ha imm))
     (op : IsOpen U) (hw : (w.1.val,w.2)∈U) :
     P.originalStressMarkMap b q a ha imm '' {v | (v.1.val,v.2)∈U} ∈𝓝 (P.originalStressMarkMap b q a ha imm w) := by
-  apply (P.original_stress_mark_section b q a ha imm w).image_mem_nhds
-  have proj : Continuous (fun v : Admitted q × Coords q a ha imm => (v.1.val,v.2)) :=
-    (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
-  exact (op.preimage proj).mem_nhds hw
+  exact marked_product_image (X := ChartSpace) (V := Coords q a ha imm) (Y := Physical q)
+    {x | (q,x) ∈ P.rawSource} (P.originalStressMarkMap b q a ha imm) w
+    (P.original_stress_mark_section b q a ha imm w) U op hw
 
 end MaterialPatchProofs
 
