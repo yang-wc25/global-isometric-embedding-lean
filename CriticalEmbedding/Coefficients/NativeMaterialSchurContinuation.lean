@@ -208,6 +208,32 @@ private theorem columnKernel {X A B E : Type*}
       (congrArg (fun L : LinearMap.BilinForm ℝ X => L u v) (col a).symm)
   exact ⟨kernelInDualCoordinates enc p onto F (H.flip u).flip ev, ev⟩
 
+section SmoothTable
+
+attribute [local instance 2300] frameFamilyGroup frameFamilySpace
+  frameTableGroup frameTableModule frameTableFinite
+
+private theorem smoothDirectionTable {Z X E R S : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup R] [NormedSpace ℝ R] [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+    (embed : R → W →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+    (χ : Z → R × (CubicKernelCoordinates (C.ker →ₗ[ℝ] W) × S))
+    (U : Set Z) (op : IsOpen U) (sm : ContDiffOn ℝ ∞ χ U)
+    (he : ∀ x ∈ U, ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv _ (embed y)) (χ x).1) :
+    ContDiffOn ℝ ∞ (fun w => frameDirectionReader (X := X) (K := C.ker)
+      (cubicKernelCoordinatesEquiv _ ((embed (χ w).1).comp
+        ((cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] W)).symm (χ w).2.1)))) U := by
+  intro x hx
+  have hc := sm.contDiffAt (op.mem_nhds hx)
+  exact readComposedCoordinates (A := ↥C.ker) (B := ↥W) (E := LinearMap.BilinForm ℝ X)
+    (frameDirectionReader (X := X) (K := C.ker))
+    (fun w => embed (χ w).1) (fun w => (χ w).2.1) x ((he x hx).comp x hc.fst) hc.snd.fst
+
+end SmoothTable
+
 private theorem continueInActualKernels {X E J Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [Fintype J]
@@ -397,17 +423,12 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
     frameDirectionReader (X := Cov) (K := C₀.ker) (cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov) (T x))
   have read (x : P.schurAugmentedSource d₀) (u v : Cov) : A x u v=enc (((T x).flip u).flip v) :=
     frameDirectionReader_apply (X := Cov) (K := C₀.ker) (T x) u v
-  have smχ := (P.augmentedSchurReadout_regular b x₀ h₀ imm).1
-  have smooth : ContDiffOn ℝ ∞ A (P.augmentedDomain d₀) := by
-    intro x hx
-    have hc := smχ.contDiffAt ((P.augmentedDomain_open d₀).mem_nhds hx)
-    have arg : ContDiffAt ℝ ∞ (P.augmentedMark (G := d₀)) x := hc.fst
-    have emb : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (embed w)) x :=
-      (P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite (P.augmentedMark x)
-        (P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) hx.1)).comp x arg
-    exact readComposedCoordinates (Z := P.schurAugmentedSource d₀) (A := ↥C₀.ker) (B := ↥W₀) (E := LinearMap.BilinForm ℝ Cov)
-      (Y := Cov →L[ℝ] (Cov →L[ℝ] Y)) (frameDirectionReader (X := Cov) (K := C₀.ker))
-      embed (fun w => (χ w).2.1) x emb hc.snd.fst
+  have smooth : ContDiffOn ℝ ∞ A (P.augmentedDomain d₀) :=
+    smoothDirectionTable (Z := P.schurAugmentedSource d₀) (X := Cov) W₀ C₀
+      (P.movingSchurEmbedding b s₀ hs) χ (P.augmentedDomain d₀)
+      (P.augmentedDomain_open d₀) (P.augmentedSchurReadout_regular b x₀ h₀ imm).1
+      (fun x hx => P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite (P.augmentedMark x)
+        (P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) hx.1))
   have baseRep : rep x₀ = C₀.ker.subtype := by
     have h : (χ x₀).2.1 = J C₀.ker.subtype :=
       congrArg Prod.fst (congrArg Prod.snd (P.augmentedSchurReadout_center b x₀ h₀ imm))
