@@ -2775,6 +2775,43 @@ theorem QuarticModeGerm.of_observed_double_return
 
 end StrainResidual
 
+/-- Read the four separately priced components at the actual reached site.
+The new phase table only changes the carriers. The forcing, observation
+sets, smoothed reference and native scale still belong to the same state.
+The chosen block prices therefore pay for this very packet, without a
+common bound on the four fees or an inverse for every integer word. -/
+theorem physicalQuarticPacketSolve_of_registered_components
+    {M «ι» κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype «ι»] [DecidableEq κ]
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : Pos) (hs : (s : ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (F : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ)
+    (P : PhysicalFeedbackParameters n r) (p : PhysicalIterationState (n := n) (M := M))
+    (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (K fee : ℕ → Fin 4 → ℝ≥0)
+    (book : QuarticBlockPrices B
+      (fun j ↦ quarticBlockComparisonPrice (Checks.outputGrade (blockExponent (j+1))) (K j) (fee j))
+      (fun j ↦ quarticBlockVelocityPrice (K j)))
+    (components : FeedbackComponentWeights
+      ((reachedMixedPhysicalSite A B c s hs g F smooth μ hμ hμ₁ r P p windows).withMaterialPhases phase wave)
+      (B.block (r+1)).grade (K r) (fee r)) :
+    PhysicalQuarticPacketSolve A c s hs B.block g F ((s:ℝ)*μ) r P.β p := by
+  have paid : PricedQuarticWeights A c s hs B.block g F ((s:ℝ)*μ) r P.β p (K r) (fee r)
+      components.weights := by
+    intro i b z hz
+    exact components.prices i b z hz
+  have velocity : quarticBlockVelocityPrice (K r) ≤ (B.block r).velocityPrice :=
+    (book r).2.2.2.ge
+  have comparison : quarticBlockComparisonPrice (B.block (r+1)).grade (K r) (fee r) ≤
+      (B.block r).comparisonPrice := by
+    rw [(book (r+1)).1]
+    exact (book r).2.2.1.ge
+  exact ⟨QuarticPacketFamily.ofWeights components.weights,
+    PricedQuarticWeights.packet A c s hs B.block g F ((s:ℝ)*μ) paid velocity comparison⟩
+
+#print axioms physicalQuarticPacketSolve_of_registered_components
+
 #print axioms ForcingJet.exists_open_neighborhood
 #print axioms PhysicalIterationStandard.exists_collared_spatial_mesh
 #print axioms collaredSpatialMaterialData
