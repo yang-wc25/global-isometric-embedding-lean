@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSignedCubicGroups
+import CriticalEmbedding.Coefficients.NativeCubicPlaneSlices
 import CriticalEmbedding.SignedPencils.P03.SchurPlaneTransversality
 
 /-! # Cubic slicing in the full space of real material frames
@@ -25,7 +25,8 @@ private abbrev FrameDomain (k : ℕ) := Fin k → ℝ
 private abbrev axisRead (j : Fin k) : FrameDomain k →L[ℝ] ℝ := ContinuousLinearMap.proj j
 
 private def axisDrop (j : Fin k) : FrameDomain k →L[ℝ] (axisRead j).ker :=
-  ((ContinuousLinearMap.id ℝ _)-(axisRead j).smulRight (Pi.single j 1)).codRestrict _ fun v => by
+  ((ContinuousLinearMap.id ℝ (FrameDomain k))-(axisRead j).smulRight (Pi.single j 1)).codRestrict
+    (axisRead j).ker fun v => by
     change (v j)-(axisRead j v) • (Pi.single j (1:ℝ) : FrameDomain k) j=0
     simp [axisRead]
 
@@ -54,6 +55,7 @@ private theorem planeFrameDimension (j : Fin k) :
   have rank := (axisRead j).toLinearMap.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hf,finrank_top,Module.finrank_self] at rank
   have full : finrank ℝ (FrameDomain k)=k := by simp [FrameDomain]
+  change 1+finrank ℝ (axisRead j).ker=finrank ℝ (FrameDomain k) at rank
   have small : finrank ℝ (axisRead j).ker=k-1 := by omega
   let d : (FrameDomain k →ₗ[ℝ] X) ≃ₗ[ℝ] (FrameDomain k →L[ℝ] X) := LinearMap.toContinuousLinearMap
   let t : ((axisRead j).ker →ₗ[ℝ] X) ≃ₗ[ℝ] ((axisRead j).ker →L[ℝ] X) := LinearMap.toContinuousLinearMap
@@ -72,6 +74,14 @@ private theorem solveFrame_differentiable {Z : Type*} [NormedAddCommGroup Z] [No
     a.smul (dx.sub (dR.clm_apply ((axisDrop j).differentiable.comp_differentiableOn dy)))
   let push := (ContinuousLinearMap.smulRightL ℝ (FrameDomain k) X) (axisRead j)
   exact dB.add (push.differentiable.comp_differentiableOn col)
+
+private theorem frameBudget {m d n h : ℕ} (j : Fin k) (small : m<d) (fee : d+k≤n+h) :
+    m+k+(k-1)*n<k*n+h := by
+  have kpos := j.isLt
+  have sum : (k-1)*n+n=k*n := by
+    conv_rhs => rw [show k=(k-1)+1 by omega,add_mul,one_mul]
+  rw [←sum]
+  omega
 
 /-- Almost every original frame admits no immersed h-dimensional
 patch of exceptional nonzero directions in its range. The parameter
@@ -103,13 +113,12 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
   have budget (a : A) : dim a<finrank ℝ (FrameDomain k →L[ℝ] X)+finrank ℝ (RealChartSpace h) := by
     obtain ⟨total,off⟩ := planeFrameDimension (X := X) a.2
     have vdim : dim a=m a.1+k+(k-1)*finrank ℝ X := by
-      simp [dim,E,Module.finrank_prod,RealChartSpace,FrameDomain,off]
-    have kpos := a.2.isLt
-    have sum : (k-1)*finrank ℝ X+finrank ℝ X=k*finrank ℝ X := by
-      conv_rhs => rw [show k=(k-1)+1 by omega,add_mul,one_mul]
-    have cost := small a.1
+      dsimp only [dim,E]
+      rw [Module.finrank_prod,Module.finrank_prod,off]
+      simp [RealChartSpace,FrameDomain]
     have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
-    omega
+    rw [vdim,total,hd]
+    exact frameBudget a.2 (small a.1) fee
   filter_upwards [ae_joint_fibers_avoid_immersed_patches (T := RealChartSpace h) dim dom frame dir budget df ddir] with θ outside
   intro T U φ z openU hin smooth injective inRange
   obtain ⟨y,hy,miss⟩ := outside U φ z openU hin smooth injective
@@ -157,7 +166,7 @@ private theorem frame_transverse_at_registered (square : finrank ℝ C.ker=finra
   filter_upwards [ae_linearFrame_transverse_actual_pencil (k := k) B] with θ trans
   intro T x inside hx onto
   obtain ⟨y,rfl⟩ := inside
-  have hy : y≠0 := fun h => hx (h ▸ T.map_zero)
+  have hy : y≠0 := fun h => hx (by rw [h,map_zero])
   let N := rankQNormalBlock (B (T y))
   have hP := (original_schur_normal_onto_iff W C square P (T y)).mpr onto
   have ambient : Surjective (N.comp B) := by
@@ -185,8 +194,8 @@ theorem ae_frame_slice_and_schur (square : finrank ℝ C.ker=finrank ℝ X)
         IsOpen U → AnalyticOnNhd ℝ φ U → (∀ y∈U,Injective (fderiv ℝ φ y)) →
         (∀ y∈U,φ y∈regularCubicDirections W C P (piv j) r) → (∀ y∈U,φ y∈T.range) →
           ∃ (I : Type u) (_ : Countable I),Nonempty (IntrinsicCubicBadCharts W C β mask φ U I) := by
-  have all := (ae_all_iff.mpr (fun j => ae_full_frame_misses_cubic_images
-    (regularCubicFailures W C P (piv j) r β mask) (cover j) fee))
+  have all := ae_all_iff.mpr (fun j : F => ae_full_frame_misses_cubic_images
+    (k := k) (d := d) (h := h) (regularCubicFailures W C P (piv j) r β mask) (cover j) fee)
   filter_upwards [all,frame_transverse_at_registered (k := k) W C P square] with θ misses transverse
   intro T
   refine ⟨transverse,?_⟩
@@ -194,13 +203,13 @@ theorem ae_frame_slice_and_schur (square : finrank ℝ C.ker=finrank ℝ X)
   apply actual_bad_charts_of_dense_good W C β mask square U openU φ analytic (fun y hy => (regular y hy).2.1)
   intro V openV ne sub
   obtain ⟨z,hz⟩ := ne
-  have on (v) (hv : v∈V) : φ v≠0 ∧ φ v∈T.range := by
+  have rangeWitness (v) (hv : v∈V) : φ v≠0 ∧ φ v∈T.range := by
     refine ⟨?_,inPlane v (sub hv)⟩
     intro zero
     have normed := (regular v (sub hv)).1
     rw [zero,map_zero] at normed
     exact zero_ne_one normed
-  obtain ⟨y,hy,good⟩ := misses j V φ z openV hz (analytic z (sub hz)).contDiffAt (immersed z (sub hz)) on
+  obtain ⟨y,hy,good⟩ := misses j V φ z openV hz (analytic z (sub hz)).contDiffAt (immersed z (sub hz)) rangeWitness
   exact ⟨y,hy,fun fail => good ⟨regular y (sub hy),fail⟩⟩
 
 end RegularFrames
