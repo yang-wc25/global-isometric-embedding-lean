@@ -61,12 +61,12 @@ private theorem finiteUnitWindow {P Y J : Type*} [PseudoMetricSpace P]
     ∃ r : ℝ, 0 < r ∧ ∀ᵐ p ∂ν, p ∈ Metric.closedBall q r →
       ∀ y ∈ K, atP y = p → valid y := by
   classical
-  obtain ⟨s,r,hr,over⟩ := covering
+  obtain ⟨s,r,hr,coverAt⟩ := covering
   refine ⟨r,hr,?_⟩
   have all := ae_all_iff.mpr (fun j : s => rules j.val)
   filter_upwards [all] with p ok
   intro small y hy key
-  obtain ⟨j,mem,hj⟩ := over y hy (by simpa only [key] using small)
+  obtain ⟨j,mem,hj⟩ := coverAt y hy (by simpa only [key] using small)
   exact ok ⟨j,mem⟩ y hj key
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
