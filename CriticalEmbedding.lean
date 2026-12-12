@@ -30980,6 +30980,215 @@ theorem exists_registered_harmonic_slot (N : ℕ) :
 
 #print axioms exists_registered_harmonic_slot
 
+section RegisteredSlotObservation
+open Convergence.Smoothing Metric
+
+@[reducible] private local instance registeredSlotFormNorm (n : ℕ) :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+@[reducible] private local instance registeredSlotFormSpace (n : ℕ) :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+
+/-- The field jets are bought on the open ball. The closed-ball support
+estimate alone would not justify evaluating those jets on the boundary. -/
+theorem registered_slot_open_support (e : OpenPartialHomeomorph M X) (c : X) (r : ℝ)
+    (V : QuarticModeField n M) (target : ball c r ⊆ e.target)
+    (mode : RegisteredCutoffMode e c r V) :
+    tsupport V.realField ∪ tsupport V.imagField ⊆ e.symm '' ball c r := by
+  obtain ⟨χ,A,B,cut,read,away⟩ := mode
+  have compact : IsCompact (tsupport χ) :=
+    (isCompact_closedBall c r).of_isClosed_subset (isClosed_tsupport _)
+      (cut.trans ball_subset_closedBall)
+  have closed := (compact.image_of_continuousOn
+    (e.symm.continuousOn.mono (cut.trans target))).isClosed
+  have zero (x : M) (hx : x ∉ e.symm '' tsupport χ) : V.realField x = 0 ∧ V.imagField x = 0 := by
+    by_cases seen : x ∈ e.source
+    · have gone : e x ∉ tsupport χ := fun hit => hx ⟨e x,hit,e.left_inv seen⟩
+      have eqs := read (e x) (e.map_source seen)
+      rw [e.left_inv seen,image_eq_zero_of_notMem_tsupport gone,zero_smul,zero_smul] at eqs
+      exact eqs
+    exact away x seen
+  suffices held : tsupport V.realField ∪ tsupport V.imagField ⊆ e.symm '' tsupport χ from
+    held.trans (image_mono cut)
+  apply Set.union_subset
+  · refine closure_minimal ?_ closed
+    intro x hx
+    by_contra absent
+    exact hx (zero x absent).1
+  · refine closure_minimal ?_ closed
+    intro x hx
+    by_contra absent
+    exact hx (zero x absent).2
+
+private theorem registered_slot_native_bound {g : ℕ} {w : Pos} {Ω Z : Set X}
+    {e : OpenPartialHomeomorph M X} {U : M → Y} {C δ : ℝ} {z : X}
+    (jet : ForcingJet (g+1) w Ω Z (U ∘ (e.symm : X → M)) C)
+    (hit : z ∈ Z) (target : z ∈ e.target) (small : (w : ℝ) ≤ 1) (hδ : 0 ≤ δ) :
+    NativePacketBound e z g δ U ((max 1 (δ/(w:ℝ)))^g * (C/(w:ℝ))) := by
+  have nn := jet.budget.2.1
+  have wp := w.property
+  have one : 1 ≤ max 1 (δ/(w:ℝ)) := le_max_left _ _
+  constructor
+  · have val := jet.budget.2.2 0 (Nat.zero_le _) z hit
+    rw [pow_zero,one_mul,norm_iteratedFDeriv_zero] at val
+    exact val.trans (((le_div_iff₀ wp).2 (mul_le_of_le_one_right nn small)).trans
+      (le_mul_of_one_le_left (div_nonneg nn wp.le) (one_le_pow₀ one)))
+  intro i hi
+  rw [iteratedFDerivWithin_of_isOpen _ e.open_target target]
+  have pay := jet.budget.2.2 (i+1) (Nat.add_le_add_right hi 1) z hit
+  have cmp : (δ/(w:ℝ))^i ≤ (max 1 (δ/(w:ℝ)))^g :=
+    (pow_le_pow_left₀ (div_nonneg hδ wp.le) (le_max_right _ _) i).trans
+      (pow_le_pow_right₀ one hi)
+  calc
+    _ = (δ/(w:ℝ))^i * (((w:ℝ)^(i+1) *
+        ‖iteratedFDeriv ℝ (i+1) (U ∘ (e.symm : X → M)) z‖)/(w:ℝ)) := by
+          rw [div_pow,pow_succ]
+          field_simp [wp.ne'] <;> ring
+    _ ≤ _ := mul_le_mul cmp (div_le_div_of_nonneg_right pay wp.le)
+      (by positivity) (pow_nonneg (zero_le_one.trans one) _)
+
+/-- The same harmonic slot supplies the real and imaginary velocity tables.
+Only the real strain defect in the solving chart is transported. The symbols
+need agree through their real product on the observed germs. -/
+theorem registered_slot_mode_ready (site : Site) (origins : L → X) (b : Pos)
+    (o : L) (idx : Fin n → ℤ) (m : ℕ) (d v : Pos) (small : (d:ℝ) ≤ 1)
+    {N : ℕ} («D» : QuarticComponentData n L N) (j : Fin N)
+    (V : QuarticModeField n M) (imag : ContMDiff IM 𝓘(ℝ,Y) ∞ V.imagField)
+    (F : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (σ : ℝ) (nonzero : σ ≠ 0)
+    (wave : «D».wavelength j ≠ 0) (carrier : ∀ a y, «D».carrier a j y ≠ 0)
+    (A B : ℝ) (C : ℕ → ℝ) (nn : ∀ k ≤ m, 0 ≤ C k)
+    (principal : X → X → X → ℝ) (err : X → ChartForm X) :
+    let e := site.chart o
+    let cell := physicalGridSourceBody site.atlas site.center site.scale origins b o idx
+    let c := nativeGridCenter (origins o) b idx
+    let r := materialGridRadius n b
+    let O := ball c r
+    let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx) ∪
+      (tsupport V.realField ∪ tsupport V.imagField)
+    let T := site.atlas.integerPacketTransitionCost site.atlas.observationBody
+      (fun i => (site.atlas.compact_observationBody i).isClosed) site.atlas.observationBody_subset_source m
+    let price := fun P : ℝ => packetTransitionPrice T (m+2) *
+      ((max 1 (site.δ/(d:ℝ)))^(m+2) * (P/(d:ℝ)))
+    cell.Nonempty → 2*r ≤ site.atlas.radius → RegisteredCutoffMode e c r V →
+    ForcingJet (m+3) d O O (V.realField ∘ (e.symm : X → M)) A →
+    ForcingJet (m+3) d O O (V.imagField ∘ (e.symm : X → M)) B →
+    ContDiffOn ℝ ∞ err O →
+    (∀ x ∈ O, ∀ u t, quarticPacketComponent e u t (linearStrain (I:=IM) σ F V.realField) x -
+      principal x u t = err x u t) →
+    (∀ k ≤ m, ∀ u t : X, ForcingJet k v O O (fun x => err x u t) (C k * ‖u‖ * ‖t‖)) →
+    (∀ a y, y ∈ (site.chart a).target → (site.chart a).symm y ∉ body →
+      ∀ u t, «D».principal a j u t y = 0) →
+    (∀ a, ∀ z ∈ site.obs a, 0 ≤ «D».packetValue a z j ∧ ∀ k ≤ m, 0 ≤ «D».packetError a z k j) →
+    (∀ a, ∀ z ∈ site.obs a, (site.chart a).symm z ∈ body →
+      price A ≤ «D».packetValue a z j ∧ ∀ k ≤ m, packetTransportPrice T k *
+        (max 1 ((site.δ/(v:ℝ))^k) * C k) ≤ «D».packetError a z k j) →
+    (∀ a, ∀ z ∈ site.obs a, (site.chart a).symm z ∈ body → ∀ u t, ∀ᶠ y in 𝓝 z,
+      let f := (e : M → X) ∘ ((site.chart a).symm : X → M)
+      («D».carrier a j y * «D».principal a j u t y).re =
+        principal (f y) (fderiv ℝ f y u) (fderiv ℝ f y t)) →
+    «D».ModeReady site.chart site.obs F σ site.δ m j V ∧
+    ∀ a, ∀ z ∈ site.obs a, NativePacketBound (site.chart a) z (m+2) site.δ V.imagField
+      (if (site.chart a).symm z ∈ tsupport V.imagField then price B else 0) := by
+  intro e cell c r O body T price live fits mode re im regular defect source away sign fees symbols
+  have obs (i : L) : site.obs i ⊆ (site.chart i).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff i) _ _
+  have atlas (i : L) : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have visible : O ⊆ site.obs o :=
+    ball_subset_closedBall.trans (physicalGrid_closedBall_observed site origins b o idx live fits)
+  have target : O ⊆ e.target := visible.trans (obs o)
+  have held : body ⊆ e.symm '' O := by
+    apply Set.union_subset
+    · rw [← physicalGridSourceBody_inverse_image site origins b o idx]
+      exact image_mono (physicalGridSourceBody_ball site origins b o idx)
+    exact registered_slot_open_support e c r V target mode
+  have inside (x : M) (hx : x ∈ body) :
+      x ∈ e.source ∧ e x ∈ O ∧ x ∈ site.atlas.observationBody o := by
+    obtain ⟨z,hz,rfl⟩ := held hx
+    refine ⟨e.map_target (target hz),by rwa [e.right_inv (target hz)],?_⟩
+    have raw : z ∈ tsupport (nativeOuterCutoff (site.atlas.cutoff o) (site.center o) site.scale) :=
+      visible hz
+    rw [nativeOuterCutoff_tsupport] at raw
+    exact ⟨_,raw,rfl⟩
+  have pos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have tiny : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+  have tr := site.atlas.integerPacketTransitionCost_spec site.atlas.observationBody
+    (fun i => (site.atlas.compact_observationBody i).isClosed) site.atlas.observationBody_subset_source m
+  have transfer (a : L) (z : X) (hz : z ∈ site.obs a) (mem : (site.chart a).symm z ∈ body) :
+      ∀ p, 1 ≤ p → p ≤ m+3 → ‖iteratedFDeriv ℝ p ((e : M → X) ∘ (site.chart a).symm) z‖ ≤ T^p :=
+    tr.2 site.center site.scale site.smallScale o a z hz (inside _ mem).2.2
+  have velocity (a : L) (z : X) (hz : z ∈ site.obs a) (mem : (site.chart a).symm z ∈ body)
+      (U : M → Y) (hU : ContMDiff IM 𝓘(ℝ,Y) ∞ U) (P : ℝ)
+      (jet : ForcingJet (m+3) d O O (U ∘ (e.symm : X → M)) P) :
+      NativePacketBound (site.chart a) z (m+2) site.δ U (price P) := by
+    have room := inside _ mem
+    exact nativePacketBound_chart_transition e (site.chart a) (atlas o) (atlas a) U hU z
+      (obs a hz) room.1 (m+2) site.δ pos.le tiny T _ tr.1 (transfer a z hz mem)
+      (registered_slot_native_bound (g:=m+2) (e:=e) (U:=U) jet room.2.1 (target room.2.1) small pos.le)
+  constructor
+  · apply «D».modeReady_of_closed_body site.chart site.obs obs F σ site.δ m j V body
+      ((isClosed_tsupport _).union ((isClosed_tsupport _).union (isClosed_tsupport _)))
+      (fun _ hx => Or.inr (Or.inl hx)) (fun _ hx => Or.inr (Or.inr hx))
+      (fun a y hy h => ⟨carrier a y,away a y hy h⟩) sign
+    intro a z hz mem
+    have cost := fees a z hz mem
+    have native := velocity a z hz mem _ V.realSmooth A re
+    refine ⟨⟨native.1.trans cost.1,fun i hi => (native.2 i hi).trans cost.1⟩,?_⟩
+    intro k hk u t
+    apply QuarticModeGerm.of_strain_defect V F smooth (site.chart a) u t z k σ site.δ
+      («D».wavelength j) _ («D».carrier a j) («D».principal a j u t) nonzero wave (carrier a)
+    let f := (e : M → X) ∘ ((site.chart a).symm : X → M)
+    let U := (site.chart a).target ∩ ((site.chart a).symm : X → M) ⁻¹' e.source
+    have openU : IsOpen U := (site.chart a).isOpen_inter_preimage_symm e.open_source
+    have sf : ContDiffOn ℝ ∞ f U := maximalTransition_contDiffOn (atlas o) (atlas a)
+    obtain ⟨S₀,sub,opened,point⟩ := mem_nhds_iff.mp (symbols a z hz mem u t)
+    let P := (U ∩ f ⁻¹' O) ∩ S₀
+    have op : IsOpen P := (sf.continuousOn.isOpen_inter_preimage openU isOpen_ball).inter opened
+    have here : z ∈ P := ⟨⟨⟨obs a hz,(inside _ mem).1⟩,(inside _ mem).2.1⟩,point⟩
+    have inc : P ⊆ U := fun _ hy => hy.1.1
+    have maps : MapsTo f P O := fun _ hy => hy.1.2
+    let pulled := fun y => (err (f y)).bilinearComp (fderiv ℝ f y) (fderiv ℝ f y)
+    have reg := chartForm_pullback_contDiffOn (regular.comp (sf.mono inc) maps)
+      (((contDiffOn_infty_iff_fderiv_of_isOpen openU).mp sf).2.mono inc)
+    have eq : EqOn (fun y => quarticPacketComponent (site.chart a) u t
+        (linearStrain (I:=IM) σ F V.realField) y - («D».carrier a j y * «D».principal a j u t y).re)
+        (fun y => pulled y u t) P := by
+      intro y hy
+      have sym := sub hy.2
+      change («D».carrier a j y * «D».principal a j u t y).re =
+        principal (f y) (fderiv ℝ f y u) (fderiv ℝ f y t) at sym
+      have cross := quarticPacketComponent_chart_transition e (site.chart a) (atlas o) (atlas a)
+        (linearStrain (I:=IM) σ F V.realField) y u t (inc hy).1 (inc hy).2
+      change quarticPacketComponent (site.chart a) u t (linearStrain (I:=IM) σ F V.realField) y =
+        quarticPacketComponent e (fderiv ℝ f y u) (fderiv ℝ f y t)
+          (linearStrain (I:=IM) σ F V.realField) (f y) at cross
+      rw [cross,sym]
+      exact defect (f y) (maps hy) _ _
+    refine ⟨P,op,here,?_,?_⟩
+    · exact ((((reg.clm_apply contDiffOn_const).clm_apply contDiffOn_const).congr eq).of_le
+        (by simp)) z here
+    · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k here,iteratedFDerivWithin_of_isOpen k op here]
+      have ratio : 0 ≤ max 1 ((site.δ/(v:ℝ))^k) := zero_le_one.trans (le_max_left _ _)
+      refine (packetTransport_chart_jet isOpen_ball op f (sf.mono inc) maps err regular z here k
+        site.δ T _ pos tiny (zero_le_one.trans tr.1) (mul_nonneg ratio (nn k hk))
+        (fun p hp hi => transfer a z hz mem p hp (by omega)) ?_ u t).trans
+        (mul_le_mul_of_nonneg_right (cost.2 k hk) (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
+      intro q hq l s
+      exact (packetTransport_width_conversion v.2 pos.le
+        (mul_nonneg (mul_nonneg (nn k hk) (norm_nonneg l)) (norm_nonneg s)) hq
+        ((source k hk l s).budget.2.2 q hq _ (maps here))).trans_eq (by ring)
+  · intro a z hz
+    by_cases hit : (site.chart a).symm z ∈ tsupport V.imagField
+    · rw [if_pos hit]
+      exact velocity a z hz (Or.inr (Or.inr hit)) _ imag B im
+    rw [if_neg hit]
+    exact nativePacketBound_off_support V.imagField (site.chart a) z (obs a hz) hit (m+2) site.δ
+
+#print axioms registered_slot_open_support
+#print axioms registered_slot_mode_ready
+end RegisteredSlotObservation
+
 
 /-- Buy the plateau before selecting the scale, chart and cell.
 The same scalar function provides the support and the normalized jets. -/
