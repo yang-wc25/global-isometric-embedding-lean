@@ -36,6 +36,127 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+section ZeroSection
+open CategoryTheory NormalHomologyCostalk
+
+-- Use the actual inclusion of the zero slice in the good subspace.
+-- Both components reduce to the corresponding native pair maps.
+variable {X P : Type} [TopologicalSpace X] [TopologicalSpace P] [Zero P]
+  (S : Set X) (T : Set (X × P)) («G» : Set (X × P))
+  (zeroTest : ∀ x, x∈S ↔ (x,(0 : P))∈T) (keep : «G» ⊆ T)
+
+local notation "zeroPart" => ({v : ↥«G» | Prod.snd (Subtype.val v) = 0} : Set ↥«G»)
+
+private abbrev zeroInto : TopCat.of S ⟶ TopCat.of T :=
+  TopCat.ofHom ⟨fun x => ⟨(x.val,0),(zeroTest _).mp x.property⟩,
+    (continuous_subtype_val.prodMk continuous_const).subtype_mk _⟩
+
+private abbrev zeroProject : TopCat.of zeroPart ⟶ TopCat.of S :=
+  TopCat.ofHom ⟨fun v => ⟨v.val.val.1,(zeroTest _).mpr (by
+    have eq : (v.val.val.1,(0 : P)) = v.val.val := Prod.ext rfl v.property.symm
+    exact (congrArg (fun p => p∈T) eq).mpr (keep v.val.property))⟩,
+    (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _⟩
+
+private theorem zeroProject_embedding :
+    Topology.IsEmbedding (zeroProject S T «G» zeroTest keep) := by
+  let u : ↥zeroPart → ↥S := zeroProject S T «G» zeroTest keep
+  let v : ↥S → X × P := fun x => (x.val,0)
+  have eq : v ∘ u =
+      (Subtype.val : ↥«G» → X × P) ∘ (Subtype.val : ↥zeroPart → ↥«G») :=
+    funext fun p => Prod.ext rfl p.property.symm
+  apply Topology.IsEmbedding.of_comp (f := u) (g := v)
+    (zeroProject S T «G» zeroTest keep).hom.continuous (continuous_subtype_val.prodMk continuous_const)
+  rw [eq]
+  exact Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
+
+private abbrev zeroPair :
+    TopPair.of (zeroProject S T «G» zeroTest keep) (zeroProject_embedding S T «G» zeroTest keep) ⟶
+      SupportedSingular.actualPair (X := TopCat.of (X × P)) keep :=
+  TopPair.ofHom (zeroInto S T zeroTest) (SupportedSingular.embed (X := TopCat.of «G») zeroPart) (by
+    apply ConcreteCategory.hom_ext
+    intro v
+    exact Subtype.ext (Prod.ext rfl v.property))
+
+private theorem fitRetainedBoxes {A B J : Type} [TopologicalSpace A] [TopologicalSpace B]
+    {a : A} {b : B} (e : OpenPartialHomeomorph A X) (d : OpenPartialHomeomorph B (X × P))
+    (x : S) (NS : Neighborhood x) (NL : Neighborhood (zeroInto S T zeroTest x))
+    (src : a ∈ e.source) (dst : b ∈ d.source)
+    (cx : e a = x.val) (cy : d b = (x.val, (0 : P))) (opened : IsOpen T)
+    (small : J → Neighborhood a → Set A) (large : J → Set B)
+    (bound : ∀ j N, small j N ⊆ N.val)
+    (chooseBox : ∀ M : Neighborhood b, {j : J // large j ⊆ M.val})
+    {Z : Type*} (build : ∀ (j : J) (N : Neighborhood a),
+      MapsTo e (small j N) S → MapsTo d (large j) T →
+      (∀ p ∈ small j N, ∀ h : e p ∈ S, (⟨e p,h⟩ : S) ∈ NS.val) →
+      (∀ p ∈ large j, ∀ h : d p ∈ T, (⟨d p,h⟩ : T) ∈ NL.val) → Z) :
+    Nonempty Z := by
+  have smallOpen : IsOpen S := by
+    have eq : S = (fun y : X => (y,(0 : P))) ⁻¹' T := Set.ext zeroTest
+    rw [eq]
+    exact opened.preimage (continuous_id.prodMk continuous_const)
+  let N : Neighborhood a :=
+    ⟨{p | p ∈ e.source ∧ e p ∈ S ∧ ∀ h : e p ∈ S, (⟨e p,h⟩ : S) ∈ NS.val},
+      NormalSlicePatches.coordinate_neighborhood e S (w := x) src cx (smallOpen.mem_nhds x.property) NS⟩
+  let M : Neighborhood b :=
+    ⟨{p | p ∈ d.source ∧ d p ∈ T ∧ ∀ h : d p ∈ T, (⟨d p,h⟩ : T) ∈ NL.val},
+      NormalSlicePatches.coordinate_neighborhood d T (w := zeroInto S T zeroTest x) dst cy
+        (opened.mem_nhds (zeroInto S T zeroTest x).property) NL⟩
+  let j := chooseBox M
+  have hS := bound j.val N
+  have hL : large j.val ⊆ M.val := j.property
+  exact ⟨build j.val N (fun _ hp => (hS hp).2.1) (fun _ hp => (hL hp).2.1)
+    (fun _ hp => (hS hp).2.2) (fun _ hp => (hL hp).2.2)⟩
+
+private structure RetainedPairSquare {A B U V : TopPair.{0}} (j : A ⟶ B) (f : U ⟶ V) where
+  small : A ⟶ U
+  large : B ⟶ V
+  commutes : j ≫ large = small ≫ f
+
+private def retainedChartSquare {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
+    {a : A} {b : B} {G₁ : Set A} {G₂ : Set B}
+    (h : CostalkMapGerms.Germ G₁ G₂ a b) (U : Set A) (V : Set B)
+    (inside : U ⊆ h.domain) (hit : MapsTo h.f U V)
+    (e : OpenPartialHomeomorph A X) (d : OpenPartialHomeomorph B (X × P))
+    (src : U ⊆ e.source) (dst : V ⊆ d.source)
+    (ke : MapsTo e U S) (kd : MapsTo d V T)
+    (se : ∀ p ∈ U, p ∈ G₁ → (e p,(0 : P)) ∈ «G»)
+    (ld : ∀ p ∈ V, p ∈ G₂ → d p ∈ «G»)
+    (comm : ∀ p ∈ U, d (h.f p) = (e p,(0 : P))) :
+    RetainedPairSquare (h.pairMap inside hit) (zeroPair S T «G» zeroTest keep) := by
+  have ce : Continuous (fun p : U => e p.val) :=
+    e.continuousOn.comp_continuous continuous_subtype_val (fun p => src p.property)
+  have cd : Continuous (fun p : V => d p.val) :=
+    d.continuousOn.comp_continuous continuous_subtype_val (fun p => dst p.property)
+  let smallAmbient : C(↥U,↥S) :=
+    ⟨fun p => ⟨e p.val,ke p.property⟩,ce.subtype_mk _⟩
+  let largeAmbient : C(↥V,↥T) :=
+    ⟨fun p => ⟨d p.val,kd p.property⟩,cd.subtype_mk _⟩
+  let smallGood : C({p : ↥U // p.val ∈ G₁},↥zeroPart) :=
+    ⟨fun p => ⟨⟨(e p.val.val,0),se _ p.val.property p.property⟩,rfl⟩,
+      (((ce.comp continuous_subtype_val).prodMk continuous_const).subtype_mk _).subtype_mk _⟩
+  let largeGood : C({p : ↥V // p.val ∈ G₂},↥«G») :=
+    ⟨fun p => ⟨d p.val.val,ld _ p.val.property p.property⟩,
+      (cd.comp continuous_subtype_val).subtype_mk _⟩
+  refine ⟨TopPair.ofHom (TopCat.ofHom smallAmbient) (TopCat.ofHom smallGood) rfl,
+    TopPair.ofHom (TopCat.ofHom largeAmbient) (TopCat.ofHom largeGood) rfl,?_⟩
+  apply MorphismProperty.Arrow.Hom.ext
+  · apply TopCat.ext
+    intro p
+    exact Subtype.ext (comm p.val.val p.val.property)
+  · apply TopCat.ext
+    intro p
+    exact Subtype.ext (comm p.val p.property)
+
+private theorem noSurjectiveAnnihilator {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (g : W → V) (onto : Surjective g) (l : V) (hl : l ≠ 0)
+    (ann : ∀ w, _root_.Inner.inner ℝ l (g w) = 0) : False := by
+  obtain ⟨w,hw⟩ := onto l
+  have zero := ann w
+  rw [hw] at zero
+  exact (real_inner_self_pos.mpr hl).ne' zero
+
+end ZeroSection
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -117,48 +238,6 @@ open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCa
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
 
-section ZeroSection
-
--- Use the actual inclusion of the zero slice in the good subspace.
--- Both components reduce to the corresponding native pair maps.
-variable {X P : Type} [TopologicalSpace X] [TopologicalSpace P] [Zero P]
-  (S : Set X) (T : Set (X × P)) («G» : Set (X × P))
-  (zeroTest : ∀ x, x∈S ↔ (x,(0 : P))∈T) (keep : «G» ⊆ T)
-
-local notation "zeroPart" => ({v : ↥«G» | Prod.snd (Subtype.val v) = 0} : Set ↥«G»)
-
-private abbrev zeroInto : TopCat.of S ⟶ TopCat.of T :=
-  TopCat.ofHom ⟨fun x => ⟨(x.val,0),(zeroTest _).mp x.property⟩,
-    (continuous_subtype_val.prodMk continuous_const).subtype_mk _⟩
-
-private abbrev zeroProject : TopCat.of zeroPart ⟶ TopCat.of S :=
-  TopCat.ofHom ⟨fun v => ⟨v.val.val.1,(zeroTest _).mpr (by
-    have eq : (v.val.val.1,(0 : P)) = v.val.val := Prod.ext rfl v.property.symm
-    exact (congrArg (fun p => p∈T) eq).mpr (keep v.val.property))⟩,
-    (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _⟩
-
-private theorem zeroProject_embedding :
-    Topology.IsEmbedding (zeroProject S T «G» zeroTest keep) := by
-  let u : ↥zeroPart → ↥S := zeroProject S T «G» zeroTest keep
-  let v : ↥S → X × P := fun x => (x.val,0)
-  have eq : v ∘ u =
-      (Subtype.val : ↥«G» → X × P) ∘ (Subtype.val : ↥zeroPart → ↥«G») :=
-    funext fun p => Prod.ext rfl p.property.symm
-  apply Topology.IsEmbedding.of_comp (f := u) (g := v)
-    (zeroProject S T «G» zeroTest keep).hom.continuous (continuous_subtype_val.prodMk continuous_const)
-  rw [eq]
-  exact Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
-
-private abbrev zeroPair :
-    TopPair.of (zeroProject S T «G» zeroTest keep) (zeroProject_embedding S T «G» zeroTest keep) ⟶
-      SupportedSingular.actualPair (X := TopCat.of (X × P)) keep :=
-  TopPair.ofHom (zeroInto S T zeroTest) (SupportedSingular.embed (X := TopCat.of «G») zeroPart) (by
-    apply ConcreteCategory.hom_ext
-    intro v
-    exact Subtype.ext (Prod.ext rfl v.property))
-
-end ZeroSection
-
 local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 local notation "retainedS" => ((smallBad)ᶜ : Set Sphere)
 
@@ -177,12 +256,8 @@ private theorem realizedGoodRetained : ambientGood ⊆ remaining := by
   · obtain ⟨i,small⟩ := low.2
     exact (show ¬ (3 : ℕ) ≤ 2 by decide) ((hy.1 i).trans small)
   · let angle : Angles := fun i => (v i : Real.Angle)
-    obtain ⟨Q,hQ⟩ := hy.2 angle l
-    have vanishes : _root_.Inner.inner ℝ l (compression y.1.val y.2 angle Q) = 0 :=
-      root Q.val Q.property
-    have reads : compression y.1.val y.2 angle Q = l := hQ
-    rw [reads] at vanishes
-    exact (real_inner_self_pos.mpr hl).ne' vanishes
+    exact noSurjectiveAnnihilator (compression y.1.val y.2 angle) (hy.2 angle) l hl
+      (fun Q => root Q.val Q.property)
 
 local notation "keeps" => realizedGoodRetained (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R
@@ -239,28 +314,15 @@ local notation "RealizedBoxes" => Realization (f := f) (lo := lo) (hi := hi) (co
 
 include frames hR hf hs hn inj in
 theorem realizes : Nonempty RealizedBoxes := by
-  obtain ⟨closed,_,_⟩ := energy_exceptional_closed_on_small_and_marked (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε
-    x s c b R metric hn inj η frames hR hf hs
-  have bigClosed := isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames hR hf hs
-  let N : Neighborhood (0:Tg) :=
-    ⟨{v : Tg | v∈(eS).source ∧ (eS) v∈retainedS ∧
-        ∀ hv : (eS) v∈retainedS,(⟨(eS) v,hv⟩ : retainedS)∈NS.val},
-      coordinate_neighborhood (e := eS) (W := retainedS) (a := (0:Tg)) (w := q.val)
-        (show (0:Tg)∈(eS).source from mem_univ _) (energyChart_center R hR centerEnergy)
-        (closed.isOpen_compl.mem_nhds q.val.property) NS⟩
-  let M₁ : Neighborhood ((0,0):Par) :=
-    ⟨{v : Par | v∈(eL).source ∧ (eL) v∈remaining ∧
-        ∀ hv : (eL) v∈remaining,(⟨(eL) v,hv⟩ : remaining)∈NL.val},
-      coordinate_neighborhood (e := eL) (W := remaining) (a := ((0,0):Par)) (w := inclP q.val)
-        (show ((0,0):Par)∈(eL).source from ⟨mem_univ _,mem_univ _⟩)
-        (Prod.ext (energyChart_center R hR centerEnergy) rfl)
-        (bigClosed.isOpen_compl.mem_nhds (inclP q.val).property) NL⟩
-  let j : RadiusPair H.big := (fit H.big M₁).val
-  have hS : BoxS j N ⊆ N.val := fun _ hv => (carrier_bounds H.small H.big f₀ j N hv).1
-  have hL : BoxL j ⊆ M₁.val := (fit H.big M₁).property
-  refine ⟨⟨j,N,fun p hp => (hS hp).2.1,fun p hp => (hL hp).2.1,?_,?_⟩⟩
-  · exact fun p hp => (hS hp).2.2
-  · exact fun p hp => (hL hp).2.2
+  have opened := (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames hR hf hs).isOpen_compl
+  exact fitRetainedBoxes (a := (0 : Tg)) (b := ((0,0) : Par)) (J := RadiusPair H.big)
+    (Z := RealizedBoxes) retainedS remaining zeroTestAt eS eL q.val NS NL
+    (mem_univ _) ⟨mem_univ _,mem_univ _⟩ (energyChart_center R hR centerEnergy)
+    (Prod.ext (energyChart_center R hR centerEnergy) rfl) opened
+    (fun j N => BoxS j N) (fun j => BoxL j)
+    (fun j N _ h => (carrier_bounds H.small H.big f₀ j N h).1) (fit H.big)
+    (fun j N ks kl ws wl => ⟨j,N,ks,kl,ws,wl⟩)
 
 variable (C₀ : Realization (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR q H NS NL)
@@ -270,36 +332,31 @@ local notation "src" => carrier H.small H.big f₀ j₀ N₀
 local notation "SBox" => originalPair H.small zeroG (RadiusPair.s src) (RadiusPair.r src)
 local notation "LBox" => originalPair H.big largeG (RadiusPair.s j₀) (RadiusPair.r j₀)
 
-def largeInto : LBox ⟶ LNative := by
-  let eg (p : BoxL j₀) : Sphere × Pol := (eL) p.val
-  have cont : Continuous eg := (eL).continuousOn.comp_continuous continuous_subtype_val
-    (fun _ => ⟨mem_univ _,mem_univ _⟩)
-  have land (p : BoxL j₀) (hgood : p.val∈largeG) : eg p∈ambientGood :=
-    ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (eg p).1 (eg p).2 (C₀.keepLarge p.property)).1,hgood⟩
-  let ambient : C(↥(BoxL j₀),↥remaining) :=
-    ⟨fun p => ⟨eg p,C₀.keepLarge p.property⟩,cont.subtype_mk _⟩
-  let onGood : C({p : ↥(BoxL j₀) // p.val∈largeG},↥ambientGood) :=
-    ⟨fun p => ⟨eg p.val,land p.val p.property⟩,(cont.comp continuous_subtype_val).subtype_mk _⟩
-  exact TopPair.ofHom (TopCat.ofHom ambient) (TopCat.ofHom onGood) rfl
+local notation "arrow" => actualMap H.small H.big f₀ j₀ N₀
 
-def smallInto : SBox ⟶ SNative := by
-  let eg (p : BoxS j₀ N₀) : Sphere := (eS) p.val
-  have cont : Continuous eg := (eS).continuousOn.comp_continuous continuous_subtype_val (fun _ => mem_univ _)
-  have land (p : BoxS j₀ N₀) (hgood : p.val∈zeroG) : (eg p,(0:Pol))∈ambientGood :=
-    ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (eg p) 0 (C₀.keepSmall p.property)).1,hgood⟩
-  let ambient : C(↥(BoxS j₀ N₀),↥retainedS) :=
-    ⟨fun p => ⟨eg p,C₀.keepSmall p.property⟩,cont.subtype_mk _⟩
-  let onGood : C({p : ↥(BoxS j₀ N₀) // p.val∈zeroG},{v : ↥ambientGood // v.val.2=0}) :=
-    ⟨fun p => ⟨⟨(eg p.val,0),land p.val p.property⟩,rfl⟩,
-      (((cont.comp continuous_subtype_val).prodMk continuous_const).subtype_mk _).subtype_mk _⟩
-  exact TopPair.ofHom (TopCat.ofHom ambient) (TopCat.ofHom onGood) rfl
+private def realizedChartMaps : RetainedPairSquare arrow Fpair :=
+  retainedChartSquare retainedS remaining ambientGood zeroTestAt keeps f₀ (BoxS j₀ N₀) (BoxL j₀)
+    (fun _ h => (carrier_bounds H.small H.big f₀ j₀ N₀ h).2.1)
+    (fun _ h => (carrier_bounds H.small H.big f₀ j₀ N₀ h).2.2) eS eL
+    (fun _ _ => mem_univ _) (fun _ _ => ⟨mem_univ _,mem_univ _⟩) C₀.keepSmall C₀.keepLarge
+    (fun p hp hg => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R ((eS) p) 0 (C₀.keepSmall hp)).1,hg⟩)
+    (fun p hp hg => ⟨(not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R ((eL) p).1 ((eL) p).2 (C₀.keepLarge hp)).1,hg⟩)
+    (fun _ _ => rfl)
+
+local notation "chartMaps" => realizedChartMaps (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR q H NS NL C₀
+
+def largeInto : LBox ⟶ LNative := (chartMaps).large
+
+def smallInto : SBox ⟶ SNative := (chartMaps).small
 
 local notation "sIn" => smallInto (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR q H NS NL C₀
 local notation "lIn" => largeInto (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR q H NS NL C₀
-local notation "arrow" => actualMap H.small H.big f₀ j₀ N₀
 
-theorem native_pair_square : arrow ≫ lIn=sIn ≫ Fpair := by
-  apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro point <;> rfl
+theorem native_pair_square : arrow ≫ lIn=sIn ≫ Fpair :=
+  (chartMaps).commutes
 
 /-- After the two actual hemisphere coordinate embeddings, the normal
 product comparison is a homotopy of the two composites formed with
