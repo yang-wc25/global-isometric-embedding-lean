@@ -62,6 +62,11 @@ private theorem bijective_of_slice_read {A B Z : Type*} [Add A] [Add B] [Add Z]
   exact ⟨fun x y h => l.injective ((law x).symm.trans ((congrArg r h).trans (law y))),
     fun y => ⟨l.symm (r y),r.injective ((law _).trans (l.apply_symm_apply _))⟩⟩
 
+private theorem withSliceDegree {I : Type*} {P : I → Prop} {R : I → ℕ → Prop} {T : Prop}
+    (k : ℕ) (src : ∃ i, P i ∧ ∀ j, R i j) (use : ∀ i, R i k → T) : T := by
+  obtain ⟨i,_,read⟩ := src
+  exact use i (read k)
+
 private theorem retained_slice_neighborhoods {X T : Type*}
     [TopologicalSpace X] [TopologicalSpace T] [Zero T]
     (B : Set (X × T)) (closed : IsClosed B) (x : X) (kept : (x,0) ∉ B) :
@@ -82,7 +87,8 @@ private theorem residual_on_open_rank {P T X Y I : Type*}
     (eq : ∀ p ∈ O, (∃ i, ¬ test (e p.1) p.2 i) ↔ F p = 0) :
     ∀ᶠ p : P × T in 𝓝 (0,0), F p ≠ 0 ↔ (e p.1,p.2) ∈ good := by
   have cont : ContinuousAt (fun p : P × T => e p.1) (0,0) :=
-    (e.continuousAt src).comp continuous_fst.continuousAt
+    ContinuousAt.comp (f := Prod.fst) (g := ⇑e) (x := ((0,0) : P × T))
+      (e.continuousAt src) continuousAt_fst
   have rank : ∀ᶠ p : P × T in 𝓝 (0,0), e p.1 ∈ r := cont.tendsto (op.mem_nhds atZero)
   filter_upwards [ho.mem_nhds ctr,rank] with p hp hr
   rw [criterion]
@@ -338,6 +344,55 @@ abbrev retainedOpenSlicePatches (q : ↥RetainedSmall) : Prop :=
 local notation "patches" => retainedOpenSlicePatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
+private abbrev commonNormalReading {X₁ X₂ : Type} [TopologicalSpace X₁] [TopologicalSpace X₂]
+    {G₁ : Set X₁} {G₂ : Set X₂} {x₁ : X₁} {x₂ : X₂}
+    (g : Germ G₁ G₂ x₁ x₂) (Y : Type) [NormedAddCommGroup Y] : Prop :=
+  ∀ k, ∃ (sIso : costalk G₁ x₁ k ≃+ (integral k).obj (normalPair Y))
+    (lIso : costalk G₂ x₂ k ≃+ (integral k).obj (normalPair Y)),
+    ∀ v, lIso (g.push k v) = sIso v
+
+private abbrev retainedFrameReading (q : ↥RetainedSmall) : Prop :=
+    ∃ (mark : Marks) (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
+      (k₀ : Mod) (fr : Fr) (Z : retainedProjectionGerm (f := f) (x := x) (R := R) (J := J) q.val
+        (spherePolynomialEquation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (f := f) «D» raw z sf ds x s c b R q.val basis idx.pivot fr) k₀),
+      AtMark q.val.val 0 mark ∧ k₀∈(originalProjectorChart (SparseIntegerCharacters.oldRows z) basis idx).source ∧
+      chartMark (SparseIntegerCharacters.oldRows z) basis idx.pivot k₀=mark ∧ FrData k₀ fr ∧ Module.finrank ℝ Z.read.toLinearMap.ker=n+1-n/20 ∧
+      patches q ∧ commonNormalReading (nativeGerm q) ↥(Z.read.toLinearMap.ker)
+
+local notation "readingAt" => retainedFrameReading (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+
+private theorem retainedCoordinates_read {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [FiniteDimensional ℝ Y] (q : ↥RetainedSmall) (hR : ∀ i,0<R i)
+    (rank : allFourRankThree q.val.val) (lc : IsClosed LargeBad)
+    (F : EnergyTangentProduct q.val.val × Pol → Y)
+    (O : Set (EnergyTangentProduct q.val.val × Pol))
+    (B : ResidualCoordinates F (0,0) O)
+    (A : ResidualCoordinates (fun t : EnergyTangentProduct q.val.val => F (t,0)) 0
+      ((fun t : EnergyTangentProduct q.val.val => (t,(0:Pol))) ⁻¹' O))
+    (op : IsOpen O) (ctr : ((0,0) : EnergyTangentProduct q.val.val × Pol) ∈ O)
+    (equations : ∀ p ∈ O, (∃ i : Angles, ¬ Surjective
+      (Compression (energyProductHemisphere R hR q.val p.1).val p.2 i)) ↔ F p = 0) :
+    patches q ∧ commonNormalReading (nativeGerm q) Y := by
+  let a : SphereFam := q.val
+  let Tg := EnergyTangentProduct a.val
+  let e := energyProductHemisphere R hR a
+  have windows := retained_slice_neighborhoods LargeBad lc q.val q.property
+  exact productSliceCore (P := Tg) (T := Pol) (X := SphereFam) (Y := Y)
+    F O B A
+    (pTop := (Pi.topologicalSpace : TopologicalSpace Tg))
+    (tTop := (Pi.topologicalSpace : TopologicalSpace Pol))
+    (slice_pi_top_eq_normed_top (ι := OldLine n) (F := fun i => ↥((innerSL ℝ (a.val i)).toLinearMap.ker)))
+    (slice_pi_top_eq_normed_top (ι := J) (F := fun _ => Old x →L[ℝ] Nrm x))
+    op ctr RetainedSmall SmallG RetainedLarge LargeG q (smallToBig).hom
+    (fun _ hg => hg) (nativeGerm q) rfl (fun _ => rfl) (fun _ => Iff.rfl)
+    e (energyChart_center R hR a) (mem_univ _) windows.1 windows.2
+    (I := Angles) {v : SphereFam | allFourRankThree v.val}
+    ((isOpen_allFourRankThree (V := Nrm x) n).preimage continuous_subtype_val) rank
+    (fun v t i => Surjective (Compression v.val t i)) (fun _ _ => Iff.rfl)
+    equations
+
 /-- In every degree the actual map between retained costalks is read as
 the identity in the common normal pair. The normal dimension is the one
 computed from the held rows and the original angular and line marks. -/
@@ -350,27 +405,21 @@ theorem retained_energy_slice_read_with_frame_and_open
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (q : ↥RetainedSmall) (bad : q∉SmG) :
-    ∃ (mark : Marks) (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
-      (k₀ : Mod) (fr : Fr) (Z : retainedProjectionGerm (f := f) (x := x) (R := R) (J := J) q.val
-        (spherePolynomialEquation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-          (lo := lo) (hi := hi) (f := f) «D» raw z sf ds x s c b R q.val basis idx.pivot fr) k₀),
-      AtMark q.val.val 0 mark ∧ k₀∈(originalProjectorChart (SparseIntegerCharacters.oldRows z) basis idx).source ∧
-      chartMark (SparseIntegerCharacters.oldRows z) basis idx.pivot k₀=mark ∧ FrData k₀ fr ∧ Module.finrank ℝ Z.read.toLinearMap.ker=n+1-n/20 ∧
-      patches q ∧ ∀ k,∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair Z.read.toLinearMap.ker))
-        (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair Z.read.toLinearMap.ker)),
-        ∀ v,lIso ((nativeGerm q).push k v) = sIso v := by
+    readingAt q := by
   classical
   let a : SphereFam := q.val
-  let Tg := EnergyTangentProduct a.val
   have rank : allFourRankThree a.val := (not_exceptional_energy (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a 0 q.property).1
   have miss : ∃ ang : Angles,¬ Surjective (Compression a.val 0 ang) := by
     exact not_forall.mp (fun onto => bad ⟨rank,onto⟩)
   let basis : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x)
     (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-  obtain ⟨mark,hit⟩ := (fullEnergy_failure_iff (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c basis a.val 0).mpr miss
-  refine withFrameGerms
+  refine Exists.elim ((fullEnergy_failure_iff (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c basis a.val (0 : Pol)).mpr miss) ?_
+  intro mark hit
+  refine withFrameGerms (B := Module.Basis (Fin (n-1)) ℝ (Nrm x))
+    (I := ProjectorChartIndex n (n-1) (Nrm x)) (K := Mod) (E := Fr)
+    (O := Set (EnergyTangentProduct a.val × Pol))
     (full_energy_discriminant_slice_with_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a metric
       hn inj κ frames hR hf hsol 0 q.property mark hit) ?_
@@ -383,27 +432,14 @@ theorem retained_energy_slice_read_with_frame_and_open
   have dim := tail.1
   have record := tail.2.1
   have equations := tail.2.2.1
-  let F := Z.residual
-  let e := energyProductHemisphere R hR a
   have lc := isClosed_energyExceptional (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric
     hn inj κ frames hR hf hsol
-  have windows := retained_slice_neighborhoods LargeBad lc q.val q.property
   refine ⟨mark,basis₁,idx,k₀,fr,Z,hit,atChart,?_,data,dim,?_⟩
   · exact (congrArg (chartMark (SparseIntegerCharacters.oldRows z) basis₁ idx.pivot) Z.mark_at).symm.trans record
-  exact productSliceCore (P := Tg) (T := Pol) (X := SphereFam) (Y := ↥(Z.read.toLinearMap.ker))
-    F O B A
-    (pTop := (Pi.topologicalSpace : TopologicalSpace Tg))
-    (tTop := (Pi.topologicalSpace : TopologicalSpace Pol))
-    (slice_pi_top_eq_normed_top (ι := OldLine n) (F := fun i => ↥((innerSL ℝ (a.val i)).toLinearMap.ker)))
-    (slice_pi_top_eq_normed_top (ι := J) (F := fun _ => Old x →L[ℝ] Nrm x))
-    op ctr RetainedSmall SmallG RetainedLarge LargeG q (smallToBig).hom
-    (fun _ hg => hg) (nativeGerm q) rfl (fun _ => rfl) (fun _ => Iff.rfl)
-    e (energyChart_center R hR a) (mem_univ _) windows.1 windows.2
-    (I := Angles) {v : SphereFam | allFourRankThree v.val}
-    ((isOpen_allFourRankThree (V := Nrm x) n).preimage continuous_subtype_val) rank
-    (fun v t i => Surjective (Compression v.val t i)) (fun _ _ => Iff.rfl)
-    (fun p hp => (equations p hp).1)
+  exact retainedCoordinates_read (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+    q hR rank lc Z.residual O B A op ctr (fun p hp => (equations p hp).1)
 
 theorem retained_energy_slice_read_with_frame
     (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
@@ -477,10 +513,11 @@ theorem retained_energy_slice_bijective
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (q : ↥RetainedSmall) (bad : q∉SmG) (k : ℕ) : Bijective ((nativeGerm q).push k) := by
-  obtain ⟨_,_,read⟩ := retained_energy_slice_read (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-    metric hn inj κ frames hR hf hsol q bad
-  exact bijective_of_slice_read ((nativeGerm q).push k) (read k)
+  exact withSliceDegree k
+    (retained_energy_slice_read (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+      metric hn inj κ frames hR hf hsol q bad)
+    (fun _ read => @bijective_of_slice_read _ _ _ _ _ _ ((nativeGerm q).push k) read)
 
 #print axioms energySliceGerm
 #print axioms energySliceGerm_original
