@@ -672,6 +672,64 @@ private theorem smoothComposedCoordinates {Z A B E : Type*}
   exact coord_map_apply embed (fun w => rep w (finBasis ℝ A i)) x emb
     (coord_map_apply rep (fun _ => finBasis ℝ A i) x rp contDiffAt_const)
 
+/-- Fix the norm on the bilinear maps before taking concrete kernel coordinates. -/
+private abbrev schurOperatorSmooth {Z X Y : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (A : Z → X →L[ℝ] (X →L[ℝ] Y)) (U : Set Z) : Prop :=
+  ContDiffOn ℝ ∞ A U
+
+private theorem schurOperatorPullback {Z B X Y : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (A : Z → X →L[ℝ] (X →L[ℝ] Y)) (i : B → Z) (S : Set Z) (U : Set B)
+    (hA : ContDiffOn ℝ ∞ A S) (hi : ContDiff ℝ ∞ i) (hm : MapsTo i U S) :
+    ContDiffOn ℝ ∞ (A ∘ i) U :=
+  hA.comp hi.contDiffOn hm
+
+/-- Encode the entire algebraic frame before evaluating the direction
+reader. Both steps use the same bases as the dual kernel coordinates. -/
+private abbrev schurFrameReader {X K : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    (F : K →ₗ[ℝ] LinearMap.BilinForm ℝ X) :
+    X →L[ℝ] (X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K)) :=
+  frameDirectionReader (X := X) (K := K) (cubicKernelCoordinatesEquiv _ F)
+
+/-- Decode the coordinates at the center, move the resulting frame to
+its actual space of forms, then read the corresponding pencil. -/
+private theorem smoothSchurFrameReader {Z X K W : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
+    (embed : Z → W →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+    (coords : Z → CubicKernelCoordinates (K →ₗ[ℝ] W)) (U : Set Z)
+    (regular : ∀ x ∈ U,
+      ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (embed w)) x ∧
+      ContDiffAt ℝ ∞ coords x) :
+    schurOperatorSmooth (Z := Z) (X := X) (Y := CubicKernelCoordinates (Module.Dual ℝ K))
+      (fun w => schurFrameReader (X := X) (K := K)
+        ((embed w).comp ((cubicKernelCoordinatesEquiv (K →ₗ[ℝ] W)).symm (coords w)))) U := by
+  let J := cubicKernelCoordinatesEquiv (K →ₗ[ℝ] W)
+  let rep (w : Z) := J.symm (coords w)
+  have decode : (fun w => J (rep w)) = coords := funext fun _ => J.apply_symm_apply _
+  intro x hx
+  have hc := regular x hx
+  have rp : ContDiffAt ℝ ∞ (fun w => J (rep w)) x := by
+    rw [decode]
+    exact hc.2
+  have st := smoothComposedCoordinates (Z := Z) (A := K) (B := W)
+    (E := LinearMap.BilinForm ℝ X) embed rep x hc.1 rp
+  exact (frameReaderPost (Z := Z)
+    (A := CubicKernelCoordinates (K →ₗ[ℝ] LinearMap.BilinForm ℝ X))
+    (B := X →L[ℝ] (X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K)))
+    (frameDirectionReader (X := X) (K := K))
+    (fun w => cubicKernelCoordinatesEquiv _ ((embed w).comp (rep w))) x st).contDiffWithinAt
+
 private theorem zeroInDualCoordinates {A B E : Type*}
     [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
     [AddCommGroup E] [Module ℝ E] (enc : Module.Dual ℝ A ≃ₗ[ℝ] E)
@@ -868,7 +926,8 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
     let C₀ := AtComp x₀ h₀ imm
     let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
     ∃ A : P.schurAugmentedSource d₀ → Cov →L[ℝ] (Cov →L[ℝ] Y),
-      ContDiffOn ℝ ∞ A (P.augmentedDomain d₀) ∧ A x₀=originalDirectionOperator W₀ C₀ ∧
+      schurOperatorSmooth (Z := P.schurAugmentedSource d₀) (X := Cov) (Y := Y)
+        A (P.augmentedDomain d₀) ∧ A x₀=originalDirectionOperator W₀ C₀ ∧
       ∀ (x : P.schurAugmentedSource d₀) (hx : x∈P.augmentedDomain d₀),
         let s := P.augmentedMark x
         let C' := AtComp x hx imm
@@ -887,29 +946,20 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
   let rep (x : P.schurAugmentedSource d₀) : C₀.ker →ₗ[ℝ] W₀ := J.symm (χ x).2.1
   let T (x : P.schurAugmentedSource d₀) := (embed x).comp (rep x)
   let A (x : P.schurAugmentedSource d₀) : Cov →L[ℝ] (Cov →L[ℝ] Y) :=
-    frameDirectionReader (X := Cov) (K := C₀.ker) (cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov) (T x))
+    schurFrameReader (X := Cov) (K := ↥C₀.ker) (T x)
   have read (x : P.schurAugmentedSource d₀) (u v : Cov) : A x u v=enc (((T x).flip u).flip v) :=
     frameDirectionReader_apply (X := Cov) (K := C₀.ker) (T x) u v
   have smχ := (P.augmentedSchurReadout_regular b x₀ h₀ imm).1
-  have smooth : ContDiffOn ℝ ∞ A (P.augmentedDomain d₀) := by
+  have smooth : schurOperatorSmooth (Z := P.schurAugmentedSource d₀) (X := Cov)
+      (Y := Y) A (P.augmentedDomain d₀) := by
+    refine smoothSchurFrameReader (Z := P.schurAugmentedSource d₀) (X := Cov)
+      (K := ↥C₀.ker) (W := ↥W₀) embed (fun w => (χ w).2.1) (P.augmentedDomain d₀) ?_
     intro x hx
     have hc := smχ.contDiffAt ((P.augmentedDomain_open d₀).mem_nhds hx)
     have arg : ContDiffAt ℝ ∞ (P.augmentedMark (G := d₀)) x := hc.fst
-    have emb : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (embed w)) x :=
-      (P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite (P.augmentedMark x)
-        (P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) hx.1)).comp x arg
-    have rp : ContDiffAt ℝ ∞ (fun w => J (rep w)) x := by
-      have eq : (fun w => J (rep w)) = fun w => (χ w).2.1 :=
-        funext fun w => J.apply_symm_apply _
-      rw [eq]
-      exact hc.snd.fst
-    have st : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (T w)) x :=
-      smoothComposedCoordinates (A := ↥C₀.ker) (B := ↥W₀) (E := LinearMap.BilinForm ℝ Cov)
-        embed rep x emb rp
-    exact (frameReaderPost (A := CubicKernelCoordinates (C₀.ker →ₗ[ℝ] LinearMap.BilinForm ℝ Cov))
-      (B := Cov →L[ℝ] (Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker)))
-      (frameDirectionReader (X := Cov) (K := C₀.ker))
-      (fun w => cubicKernelCoordinatesEquiv _ (T w)) x st).contDiffWithinAt
+    refine ⟨?_,hc.snd.fst⟩
+    exact (P.movingSchurEmbedding_smooth b s₀ hs hf hflag hsite (P.augmentedMark x)
+      (P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) hx.1)).comp x arg
   have baseRep : rep x₀ = C₀.ker.subtype := by
     have h : (χ x₀).2.1 = J C₀.ker.subtype :=
       congrArg Prod.fst (congrArg Prod.snd (P.augmentedSchurReadout_center b x₀ h₀ imm))
@@ -987,14 +1037,19 @@ theorem MaterialKernelPatch.continue_regular_groups_on_material
   have sm : ContDiff ℝ ∞ inc :=
     schurContinueInsert_smooth (Q := Parameter) (B := ChartSpace) (K := ↥(ContinueMarkKernel)) (V := Cov) q
   have maps : MapsTo inc U (P.augmentedDomain 0) := fun v hv => P.fixedRotationMark_in q v hv
-  have sA : ContDiffOn ℝ ∞ (A ∘ inc) U := cert.1.comp sm.contDiffOn maps
-  exact continueInActualKernels W₀ C₀ F square (A ∘ inc) a U openU ha sA cert.2.1 guard op center
+  have sA := schurOperatorPullback (Z := P.schurAugmentedSource 0) (B := ChartSpace)
+    (X := Cov) (Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+    A inc (P.augmentedDomain 0) U cert.1 sm maps
+  exact continueInActualKernels (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Z := ChartSpace)
+    W₀ C₀ F square (A ∘ inc) a U openU ha sA cert.2.1 guard op center
     (fun x h u => rightAt (Forms b P (s x))
       (P.cubicCompression b q (s x) (P.within_support (materialRawDecode (n := n) q,x) h) imm) u)
     (fun x h u => (cert.2.2 (inc x) (P.fixedRotationMark_in q x h) u).1)
 
 end MaterialPatchProofs
 
+#print axioms schurOperatorPullback
+#print axioms smoothSchurFrameReader
 #print axioms MaterialKernelPatch.augmented_direction_family
 #print axioms MaterialKernelPatch.continue_regular_groups_on_material
 
@@ -1908,11 +1963,11 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 
 section BasisTransfer
 
-variable {A B ι : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+variable {A B «ι» : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
 
 theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R : Submodule ℝ B)
-    (b : Basis ι ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
-    ∃ c : Basis ι ℝ R,∀ i,(c i:B)=e (b i:A) := by
+    (b : Basis «ι» ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
+    ∃ c : Basis «ι» ℝ R,∀ i,(c i:B)=e (b i:A) := by
   have hit : L.map e.toLinearMap=R := by
     ext z
     obtain ⟨x,rfl⟩ := e.surjective z
@@ -1928,6 +1983,16 @@ theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R
   rw [Module.Basis.map_apply] <;> rfl
 
 end BasisTransfer
+
+private theorem neighborhoodOperatorPullback {Z B X Y : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (A : Z → X →L[ℝ] (X →L[ℝ] Y)) (i : B → Z) (S : Set Z) (U : Set B)
+    (hA : ContDiffOn ℝ ∞ A S) (hi : ContDiff ℝ ∞ i) (hm : MapsTo i U S) :
+    ContDiffOn ℝ ∞ (A ∘ i) U :=
+  hA.comp hi.contDiffOn hm
 
 section NeighborhoodSources
 variable {Q B V K : Type*}
@@ -2202,7 +2267,9 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   have sm : ContDiff ℝ ∞ inc :=
     neighborhoodInsert_smooth (Q := Parameter) (B := ChartSpace) (K := ↥(MarkKernel)) (V := Cov) q
   have maps : MapsTo inc U (P.augmentedDomain 0) := fun x hx => P.signedMarkInput_in q x hx
-  have readSmooth : ContDiffOn ℝ ∞ (A ∘ inc) U := cert.1.comp sm.contDiffOn maps
+  have readSmooth := neighborhoodOperatorPullback (Z := P.schurAugmentedSource 0) (B := ChartSpace)
+    (X := Cov) (Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+    A inc (P.augmentedDomain 0) U cert.1 sm maps
   have allGroups := RegularSignedGroupFamily.signed_neighborhood (X := Cov) (E := Fin (n-1) → ℝ)
       (J := Label) (Z := ChartSpace) (W := W₀) (C := C₀)
       F square (A ∘ inc) a U op ha readSmooth cert.2.1
@@ -2288,6 +2355,7 @@ theorem OriginalRegularSignedGroupRotation.material_neighborhood_at
     (fibers j i a ha)⟩
 
 #print axioms basis_of_left_equivalence
+#print axioms neighborhoodOperatorPullback
 #print axioms neighborhoodInsert_smooth
 #print axioms materialNeighborhoodTransfer
 #print axioms MaterialKernelPatch.signedMarkInput
