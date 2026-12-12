@@ -15,6 +15,76 @@ set_option maxHeartbeats 260000
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 48000
 set_option backward.isDefEq.respectTransparency false
+
+namespace CriticalEmbedding.Coefficients.RealizedRoomReadings
+
+open CategoryTheory CategoryTheory.Limits Set Filter Function
+open FlagStarRows.ClosedIncidence LocalRelativeHomology SingularChainComparison
+open NormalSlicePatches ResidualHomologyPatch NormalHomologyCostalk DiscriminantCostalkTransport
+open CostalkMapGerms ResidualSliceCostalk
+open scoped Classical Topology
+
+variable {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [TopologicalSpace B]
+  {F : P → Y} {a : P} {O : Set P}
+  (H : ResidualCoordinates F a O) (U : Set P)
+  (good : ∀ p ∈ H.chart.source, p ∈ U ↔ (H.chart p).2 ≠ 0)
+  (e : OpenPartialHomeomorph P B) (W : Set B) (i : RadiusPair H)
+
+/-- A homology class with a prescribed residual reading has the same
+value under the additive equivalence of the full normal patch. -/
+private theorem fullIso_of_read (k : ℕ)
+    (x : (integral k).obj (originalPair H U i.s i.r))
+    {y : (integral k).obj (normalPair Y)}
+    (h : (integral k).map (ResidualHomologyPatch.read H U good i.s i.r) x = y) :
+    NormalOrientationClass.underlyingGroup
+      (fullIso H U good i.s i.r i.hs i.hr i.box k) x = y := by
+  exact (congrArg (fun f : (integral k).obj (originalPair H U i.s i.r) ⟶
+      (integral k).obj (normalPair Y) => f x)
+    (ResidualHomologyPatch.fullIso_hom H U good i.s i.r i.hs i.hr i.box k)).trans h
+
+#print axioms fullIso_of_read
+
+/-- The value of a costalk on a realized rectangle can be read by pulling
+its ambient germ back to the normal chart. Both readings use the same
+normal-disk isomorphism, including its sign. -/
+private theorem rectangle_numeric
+    (src : (NormalHomologyCostalk.neighborhood H i).val ⊆ e.source)
+    (kept : MapsTo e (NormalHomologyCostalk.neighborhood H i).val W)
+    (q : W) (hq : q ∈ realized e W (NormalHomologyCostalk.neighborhood H i).val)
+    (ambient : Set B) (physical : Germ U ambient (e.symm q.val) q.val)
+    (acts : physical.f = e)
+    (agrees : ∀ p ∈ (NormalHomologyCostalk.neighborhood H i).val,
+      ∀ _ : e p ∈ W, e p ∈ ambient ↔ p ∈ U)
+    (loss : q.val ∉ ambient) (op : IsOpen W) (k : ℕ) (bij : Bijective (physical.push k))
+    (number : (integral k).obj (normalPair Y) ≃+ ℤ)
+    (v : costalk (Subtype.val ⁻¹' ambient) q k) :
+    let G : Set W := Subtype.val ⁻¹' ambient
+    let box := rectangleIso H U e W G i src kept agrees
+    let disk := fullIso H U good i.s i.r i.hs i.hr i.box k
+    let L := NormalOrientationClass.underlyingGroup ((integral k).mapIso box.symm ≪≫ disk)
+    let near := near_rectangle H U good e W G i kept agrees q hq loss
+    let atZero := zeroPoint H U good e W G i kept agrees q hq loss
+    let E := AddEquiv.ofBijective (physical.push k) bij
+    (L.trans number) (v.val ⟨_,near⟩) =
+      ((trivialization H U good atZero k).trans number)
+        (E.symm ((retainedInclusion W ambient q).push k v)) := by
+  intro G box disk L near atZero E
+  let back := inward H U good e W G i kept agrees q hq loss
+  let T := trivialization H U good atZero k
+  have invertible := inward_bijective H U good e W i kept q hq ambient physical acts
+    agrees loss op k bij
+  have eval₀ : L.symm (T (back.push k v)) = v.val ⟨_,near⟩ :=
+    evaluationIso_apply H U good e W G i src kept agrees q hq loss k invertible v
+  have maps : E (back.push k v) = (retainedInclusion W ambient q).push k v :=
+    to_ambient H U good e W i kept q hq ambient physical acts agrees loss k v
+  have recover := (congrArg L eval₀.symm).trans (L.apply_symm_apply _)
+  have inverse := (E.symm_apply_apply (back.push k v)).symm.trans (congrArg E.symm maps)
+  exact congrArg number (recover.trans (congrArg T inverse))
+
+#print axioms rectangle_numeric
+end CriticalEmbedding.Coefficients.RealizedRoomReadings
+
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -29,24 +99,8 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
-
 private def normalRoomRestriction {X : Type*} (W U : Set X) : Set ↥W :=
   (Subtype.val : ↥W → X) ⁻¹' U
-
-private theorem normalReadInAmbient {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
-    (e : A ≃+ B) (x : A) (y : B) (read₀ : A → C) (number : C → ℤ) (t : C)
-    (maps : e x = y) (eval₀ : read₀ x = t) :
-    number t = number (read₀ (e.symm y)) := by
-  have back : x = e.symm y :=
-    (e.symm_apply_apply x).symm.trans (congrArg e.symm maps)
-  exact congrArg number (eval₀.symm.trans (congrArg read₀ back))
 
 -- The coordinate isomorphisms identify a vertex class by its signed reading.
 private theorem normalVertexByReading {A B C : Type*}
@@ -268,9 +322,20 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+end StressFiberNorms
+attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -474,8 +539,6 @@ open SingularSubdivision.Realization NestedNormalFlags NormalCostalkEvaluation S
 
 local notation:max "NChart" j:max => normalChart (At j) (PolAt j) (H j)
 local notation:max "place" i:max t:max => OpenPartialHomeomorph.symm (chartAtMark (i : Disc)) (Subtype.val (Subtype.val (t : Disc)))
-local notation:max "rc" j:max t:max ht:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j)
-  (place j t) (Subtype.val (t : Disc)) (OpenPartialHomeomorph.right_inv (chartAtMark j) ht) keptOpen cDim
 private abbrev normalRoomSets := normalSetsOfNodes carrier
 
 local notation "normalRooms" => normalRoomSets (n := n) (M := M) (pos := pos) (Nmin := Nmin)
@@ -650,25 +713,10 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
     have belongs : E₀' p ∈ ambientGood := (match₀ p hp keep).mpr ok
     exact t.property (show t.val.val ∈ ambientGood from eq ▸ belongs)
   let hg := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq
-  let back := RealizedRoomReadings.inward H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
-    i.keep match₀ t.val hit t.property
-  let e₁ := physicalChart (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq cDim
-  have act : e₁ (back.push cDim v) = (retainedInclusion remaining ambientGood t.val).push cDim v :=
-    RealizedRoomReadings.to_ambient H₀' U₀ (H j₀).good E₀' remaining i.radii i.keep t.val hit
-      ambientGood hg.choose hg.choose_spec.1 match₀ t.property cDim v
-  let evalAt := DiscriminantCostalkTransport.trivialization H₀' U₀ (H j₀).good
-    (RealizedRoomReadings.zeroPoint H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
-      i.keep match₀ t.val hit t.property) cDim
-  have ev := RealizedRoomReadings.inward_evaluation H₀' U₀ (H j₀).good E₀' remaining trueGood i.radii
-    i.source i.keep match₀ t.val hit t.property cDim v
-  rw [S.read j₀ t ht (i.guard_inside hp).1 bad v]
-  change num₀ (((integral cDim).map (actualIso).inv ≫
-      (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom)
-        (v.val ⟨V₀,nearZ i t hit⟩))=num₀ (evalAt ((rc j₀ t ht).symm v))
-  rw [fullIso_hom,← (integral cDim).map_comp]
-  exact normalReadInAmbient e₁ (back.push cDim v)
-    ((retainedInclusion remaining ambientGood t.val).push cDim v)
-    (fun u => evalAt u) (fun y => num₀ y) _ act ev
+  exact (RealizedRoomReadings.rectangle_numeric H₀' U₀ (H j₀).good E₀' remaining i.radii
+    i.source i.keep t.val hit ambientGood hg.choose hg.choose_spec.1 match₀ t.property
+    keptOpen cDim (hg.choose_spec.2 cDim) num₀ v).trans
+    (S.read j₀ t ht (i.guard_inside hp).1 bad v).symm
 
 def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) :=
   normalBaseOn (X := TopCat.of Lift) (B := Sphere × Pol) (P := ModelAt j₀)
@@ -710,10 +758,8 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
       (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim))
     (num₀) (classOf _ cDim (atVertex A σ)) _ _ ((χ i) w).val
     (OriginalNormalProductComparison.move_vertex (actualIso).hom A σ) ?_ ?_
-  · change (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom
-      (classOf _ cDim (atVertex A σ)) = _
-    rw [fullIso_hom]
-    exact readA
+  · exact RealizedRoomReadings.fullIso_of_read H₀' U₀ (H j₀).good i.radii cDim
+      (classOf _ cDim (atVertex A σ)) readA
   · exact (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).trans
       (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
         (π₀ i w) w.property (prim w.val)).symm
@@ -771,7 +817,6 @@ theorem fullEnergyPrimitive_stable :
 #print axioms normalResidualBox
 #print axioms normalRoomResidualNear
 #print axioms normalRoomBasis
-#print axioms normalReadInAmbient
 #print axioms normalVertexByReading
 #print axioms normalPullbackPrimitive
 #print axioms normalSheetOn
@@ -804,4 +849,3 @@ theorem fullEnergyPrimitive_stable :
 #print axioms fullEnergyPrimitive_stable
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
-
