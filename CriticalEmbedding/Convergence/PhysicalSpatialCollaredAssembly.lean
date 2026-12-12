@@ -3053,6 +3053,211 @@ theorem exists_observed_harmonic_pair [T2Space M]
 
 end HarmonicObservation
 
+section HarmonicProfiles
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport CriticalEmbedding.NewBatch08
+set_option synthInstance.maxSize 4096
+
+private theorem harmonicCenteredJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {d w : Pos} (le : (w:ℝ) ≤ d) (N : ℕ) (c : X) (f : SchwartzMap X V) (Ω Z : Set X) :
+    ForcingJet N w Ω Z (centeredProfile (d:ℝ) c f) (schwartzPacketPrice 0 N f) := by
+  have smooth : ContDiff ℝ ∞ (centeredProfile (d:ℝ) c f) :=
+    f.smooth'.comp ((contDiff_id.sub contDiff_const).const_smul _)
+  have pay (k : ℕ) (hk : k ≤ N) (x : X) :
+      (d:ℝ)^k * ‖iteratedFDeriv ℝ k (centeredProfile (d:ℝ) c f) x‖ ≤ schwartzPacketPrice 0 N f := by
+    simpa only [pow_zero,one_mul] using centeredProfile_jet_le d.property c x f 0 N k hk
+  have nn := pay 0 (Nat.zero_le _) c
+  rw [pow_zero,one_mul] at nn
+  exact harmonicNarrowJet le ⟨smooth.contDiffOn,smooth.contDiffOn.of_le (by simp),
+    (norm_nonneg _).trans nn,fun k hk x _ ↦ pay k hk x⟩
+
+/-- Both cut quadratures of the ordinary return, with the leading and
+complementary powers of d kept separate. All four input fees are finite
+Schwartz seminorms at the original profile scale. -/
+theorem ForcingJet.harmonic_cut_profiles
+    {N : ℕ} {Ω Z : Set X} {d w : Pos} (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    (le : (w:ℝ) ≤ d) (c : X) (β : Fin 2 → StrongDual ℝ X)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    {χ : X → ℝ} {carrier : X → ℂ} {K W : ℝ}
+    (cut : ForcingJet N w Ω Z χ K) (wave : ForcingJet N w Ω Z carrier W) :
+    let y := fun x : X ↦ (d:ℝ)⁻¹ • (x-c)
+    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    let plus := fun x ↦ carrier x * (A (y x) + B (y x))
+    let minus := fun x ↦ carrier x * Complex.I * (A (y x) - B (y x))
+    let smallR := fun x ↦ (carrier x).re • a (y x) - (carrier x).im • b (y x)
+    let smallI := fun x ↦ (carrier x).re • b (y x) + (carrier x).im • a (y x)
+    let cov := fun x ↦
+      ((d:ℝ) • ((plus x).re • sharp (β 0) + (minus x).re • sharp (β 1)) +
+          (d:ℝ)^2 • sharp (smallR x),
+       (d:ℝ) • ((plus x).im • sharp (β 0) + (minus x).im • sharp (β 1)) +
+          (d:ℝ)^2 • sharp (smallI x))
+    let t := (2:ℝ)^N
+    let p := schwartzPacketPrice 0 N A + schwartzPacketPrice 0 N B
+    let q := fun (f : SchwartzMap X (StrongDual ℝ X)) ↦ schwartzPacketPrice 0 N f
+    let leading := fun r : ℝ ↦ t*(r*(t*W*p))*‖sharp (β 0)‖ +
+      t*(r*(t*(t*W*‖Complex.I‖)*p))*‖sharp (β 1)‖
+    let correction := fun u v : ℝ ↦ ‖sharp‖ * (t*(‖Complex.reCLM‖*W)*u + t*(‖Complex.imCLM‖*W)*v)
+    let cost := fun r u v : ℝ ↦ t*K*(|(d:ℝ)|*leading r + |(d:ℝ)^2|*correction u v)
+    let L := max (cost ‖Complex.reCLM‖ (q a) (q b)) (cost ‖Complex.imCLM‖ (q b) (q a))
+    ForcingJet N w Ω Z (fun x ↦ χ x • (cov x).1) L ∧
+      ForcingJet N w Ω Z (fun x ↦ χ x • (cov x).2) L := by
+  intro y sharp plus minus smallR smallI cov t p q leading correction cost L
+  have ja := harmonicCenteredJet le N c a Ω Z
+  have jb := harmonicCenteredJet le N c b Ω Z
+  have jA := harmonicCenteredJet le N c A Ω Z
+  have jB := harmonicCenteredJet le N c B Ω Z
+  have jp := ForcingJet.bilinear op sub (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) wave (ForcingJet.add op sub jA jB)
+  have rot := ForcingJet.bilinear op sub (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) wave (ForcingJet.const Complex.I)
+  have jm := ForcingJet.bilinear op sub (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) rot (ForcingJet.sub op sub jA jB)
+  have main (r : ℂ →L[ℝ] ℝ) :
+      ForcingJet N w Ω Z (fun x ↦ r (plus x) • sharp (β 0) + r (minus x) • sharp (β 1))
+        (leading ‖r‖) :=
+    ForcingJet.add op sub
+      (ForcingJet.product op sub (ForcingJet.linear op sub r jp) (ForcingJet.const (sharp (β 0))))
+      (ForcingJet.product op sub (ForcingJet.linear op sub r jm) (ForcingJet.const (sharp (β 1))))
+  have re := ForcingJet.linear op sub Complex.reCLM wave
+  have im := ForcingJet.linear op sub Complex.imCLM wave
+  have realPart := ForcingJet.linear op sub sharp (ForcingJet.sub op sub
+    (ForcingJet.product op sub re ja) (ForcingJet.product op sub im jb))
+  have imagPart := ForcingJet.linear op sub sharp (ForcingJet.add op sub
+    (ForcingJet.product op sub re jb) (ForcingJet.product op sub im ja))
+  exact ⟨(ForcingJet.product op sub cut (ForcingJet.add op sub
+      (ForcingJet.scale op sub (d:ℝ) (main Complex.reCLM))
+      (ForcingJet.scale op sub ((d:ℝ)^2) realPart))).increase (le_max_left _ _),
+    (ForcingJet.product op sub cut (ForcingJet.add op sub
+      (ForcingJet.scale op sub (d:ℝ) (main Complex.imCLM))
+      (ForcingJet.scale op sub ((d:ℝ)^2) imagPart))).increase (le_max_right _ _)⟩
+
+variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+
+/-- The same cut covector pays the entire stress as a dual map, before
+any kernel tests. The derivative term costs one inverse wavelength. -/
+theorem ForcingJet.harmonic_covector_stress (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
+    {N : ℕ} {Ω Z : Set X} {w : Pos} (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    {C : X → X} {L : ℝ} {H : Fin n → ℝ} (cov : ForcingJet (N+1) w Ω Z C L)
+    (connection : ∀ i, ForcingJet N w Ω Z
+      (homogeneousStress j G (fun _ ↦ EuclideanSpace.basisFun (Fin n) ℝ i)) (H i)) :
+    let axis := EuclideanSpace.basisFun (Fin n) ℝ
+    let dual := fun i ↦ InnerProductSpace.toDual ℝ X (axis i)
+    let read := fun i ↦ (ContinuousLinearMap.apply ℝ ℝ (axis i) : StrongDual ℝ X →L[ℝ] ℝ)
+    let slot := fun i ↦ ‖(EuclideanSpace.proj i : X →L[ℝ] ℝ)‖ * L
+    let fee := ∑ i, ((2:ℝ)^N*slot i*H i + ∑ l, (2:ℝ)^N*(‖read l‖*(slot i/(w:ℝ)))*
+      ‖mixedStressCovector j (dual l) (dual i)‖)
+    ForcingJet N w Ω Z (homogeneousStress j G C) fee := by
+  intro axis dual read slot fee
+  let a := fun i : Fin n ↦ fun x ↦ C x i
+  let M₀ := fun i l ↦ mixedStressCovector j (dual l) (dual i)
+  have paid (i : Fin n) : ForcingJet (N+1) w Ω Z (a i) (slot i) :=
+    ForcingJet.linear op sub (EuclideanSpace.proj i : X →L[ℝ] ℝ) cov
+  have low (i : Fin n) : ForcingJet N w Ω Z (a i) (slot i) :=
+    ⟨(paid i).smooth,(paid i).smooth.of_le (by simp),(paid i).budget.2.1,
+      fun k hk ↦ (paid i).budget.2.2 k (hk.trans (Nat.le_succ _))⟩
+  have deriv (i : Fin n) : ForcingJet N w Ω Z (fderiv ℝ (a i)) (slot i/(w:ℝ)) := by
+    apply ForcingJet.derivative op (paid i).smooth (div_nonneg (paid i).budget.2.1 w.property.le)
+    intro k hk x hx
+    rw [le_div_iff₀ w.property]
+    simpa only [pow_succ,mul_assoc,mul_comm,mul_left_comm] using
+      (paid i).budget.2.2 (k+1) (Nat.succ_le_succ hk) x hx
+  let part := fun i l x ↦ fderiv ℝ (a i) x (axis l) • M₀ i l
+  let cost := fun i l ↦ (2:ℝ)^N*(‖read l‖*(slot i/(w:ℝ)))*‖M₀ i l‖
+  have component (i l : Fin n) : ForcingJet N w Ω Z (part i l) (cost i l) :=
+    ForcingJet.product op sub (ForcingJet.linear op sub (read l) (deriv i)) (ForcingJet.const (M₀ i l))
+  let col := fun i x ↦ a i x • homogeneousStress j G (fun _ ↦ axis i) x + ∑ l, part i l x
+  let price := fun i ↦ (2:ℝ)^N*slot i*H i + ∑ l, cost i l
+  have column (i : Fin n) : ForcingJet N w Ω Z (col i) (price i) :=
+    ForcingJet.add op sub (ForcingJet.product op sub (low i) (connection i))
+      (ForcingJet.sum op sub Finset.univ (part i) (cost i) (fun l _ ↦ component i l))
+  apply ForcingJet.congr op sub (ForcingJet.sum op sub Finset.univ col price (fun i _ ↦ column i))
+  intro x hx
+  have same : C = primaryRealCovector (fun y i ↦ a i y) := by
+    funext y
+    rw [primaryRealCovector_eq]
+    rfl
+  have regular (i : Fin n) : DifferentiableAt ℝ (a i) x :=
+    ((paid i).smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
+  apply ContinuousLinearMap.ext
+  intro v
+  rw [same,homogeneousStress_coordinates j G (fun y i ↦ a i y) x regular v]
+  simp only [col,part,M₀,axis,dual,_root_.sum_apply,ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply,smul_eq_mul]
+
+#print axioms ForcingJet.harmonic_cut_profiles
+#print axioms ForcingJet.harmonic_covector_stress
+
+open GlobalEmbedding.Continuation in
+/-- The same source geometry pays the fixed covectors of the connection.
+One additional position order supplies the Hessian. Neither the sign of
+the slope nor the ratio between the two widths costs a constant. -/
+theorem PhysicalSourceRowGeometry.harmonic_connection
+    {q N : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare X} {G : X → Y}
+    {frame : X → E q →L[ℝ] Y} {strength : X → E q →L[ℝ] E q}
+    {μ cG G₀ R₀ R_B F₀ E₀ Δ : ℝ} {Ω Z : Set X} {b w : Pos}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z b Δ (N+1) cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen Ω) (sub : Z ⊆ Ω) (hc : 0 < cG) (hg : 0 ≤ G₀) (le : (w:ℝ) ≤ b) :
+    let R := (2:ℝ)^N*G₀*slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+    let D₀ := ‖integerFeedbackStressRead j‖*((2:ℝ)^N*R*(G₀/(b:ℝ)))
+    ∀ a : X, ForcingJet N w Ω Z (homogeneousStress j G (fun _ ↦ a)) (D₀*‖a‖) := by
+  intro R D₀ a
+  apply harmonicNarrowJet le
+  let A := fderiv ℝ G
+  let lift := fun x ↦ freeGramRightInverse (A x)
+  have hr : 0 ≤ R := mul_nonneg (mul_nonneg (by positivity) hg)
+    (slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
+  have sA : ContDiffOn ℝ ∞ A Ω := geo.smooth.fderiv_of_isOpen op (by simp)
+  have raw : ForcingJet N b Ω Z (ShapeResponse.rawHessian G) (G₀/(b:ℝ)) := by
+    apply ForcingJet.derivative op sA (div_nonneg hg b.property.le)
+    intro k hk x hx
+    rw [le_div_iff₀ b.property]
+    dsimp only [A]
+    rw [norm_iteratedFDeriv_fderiv]
+    simpa only [pow_succ,mul_assoc,mul_comm,mul_left_comm] using
+      geo.position (k+1) (Nat.succ_le_succ hk) x hx
+  obtain ⟨reg,paid⟩ := actual_freeGramRightInverse_slow_jets_on_samples
+    A Ω Z op sub sA geo.immersion N b cG G₀ b.property hc hg geo.gram
+    (fun k hk x hx ↦ by
+      rw [norm_iteratedFDeriv_fderiv]
+      exact geo.position k (hk.trans (Nat.le_succ _)) x hx)
+  have jet : ForcingJet N b Ω Z lift R := ⟨reg,reg.of_le (by simp),hr,paid⟩
+  let ev : (X →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y a
+  have hEv : ‖ev‖ ≤ ‖a‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun f ↦ (f.le_opNorm a).trans_eq (mul_comm _ _))
+  let dual : Y →L[ℝ] StrongDual ℝ Y := innerSL ℝ
+  have hDual : ‖dual‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun y ↦ by
+    change ‖InnerProductSpace.toDual ℝ Y y‖ ≤ 1*‖y‖
+    rw [LinearIsometryEquiv.norm_map,one_mul])
+  have pole := (ForcingJet.linear op sub dual ((ForcingJet.linear op sub ev jet).increase
+    (mul_le_mul_of_nonneg_right hEv hr))).increase
+    (mul_le_of_le_one_left (mul_nonneg (norm_nonneg _) hr) hDual)
+  have raised := (ForcingJet.linear op sub (ContinuousLinearMap.compL ℝ X Y ℝ) pole).increase
+    (mul_le_of_le_one_left pole.budget.2.1 (ContinuousLinearMap.norm_compL_le _ _ _ _))
+  have product := ForcingJet.bilinear op sub (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] ℝ))
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) raised raw
+  have price := ForcingJet.neg op sub (ForcingJet.linear op sub (integerFeedbackStressRead j) product)
+  apply ForcingJet.congr op sub (price.increase (le_of_eq (by dsimp only [D₀]; ring)))
+  intro x hx
+  have same : packetLeviCivitaForm G (fun _ ↦ a) x =
+      (-2:ℝ) • ((ContinuousLinearMap.compL ℝ X Y ℝ (dual (lift x a))).comp (ShapeResponse.rawHessian G x)) := by
+    ext u v
+    have read := increments_hessian_pairing_gram_normal G x u v a (0:Y) (geo.immersion x hx) (by simp)
+    change inner ℝ (ShapeResponse.rawHessian G x u v) (lift x a+0) =
+      inner ℝ (primaryChristoffel G x u v) a+inner ℝ (primaryNormalHessian G x u v) 0 at read
+    simp only [add_zero,inner_zero_right] at read
+    change inner ℝ (fderiv ℝ (fun _ : X ↦ a) x u) v + inner ℝ (fderiv ℝ (fun _ : X ↦ a) x v) u -
+      2*inner ℝ (primaryChristoffel G x u v) a = (-2)*inner ℝ (lift x a) (ShapeResponse.rawHessian G x u v)
+    have dc : fderiv ℝ (fun _ : X ↦ a) x = 0 := (hasFDerivAt_const (𝕜:=ℝ) a x).fderiv
+    simp only [dc,ContinuousLinearMap.zero_apply,inner_zero_left,zero_add,zero_sub,←read]
+    rw [real_inner_comm (lift x a)]
+    ring
+  change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm G (fun _ ↦ a) x) = _
+  rw [same,map_smul,smul_smul]
+  norm_num <;> rfl
+
+#print axioms PhysicalSourceRowGeometry.harmonic_connection
+
+end HarmonicProfiles
+
 end StrainResidual
 
 /-- Read the four separately priced components at the actual reached site.
