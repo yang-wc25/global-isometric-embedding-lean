@@ -20,6 +20,15 @@ open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation 
 open CriticalEmbedding.Incidence.FundedGraph CriticalEmbedding.SignedPencils.P03
 open scoped ContDiff BigOperators
 
+private theorem smoothRankOneField {X A W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {U : Set X} {f : X → StrongDual ℝ A} {g : X → W}
+    (hf : ContDiffOn ℝ ∞ f U) (hg : ContDiffOn ℝ ∞ g U) :
+    ContDiffOn ℝ ∞ (fun z => (f z).smulRight (g z)) U := by
+  let L : (A →L[ℝ] ℝ) →L[ℝ] W →L[ℝ] A →L[ℝ] W := ContinuousLinearMap.smulRightL ℝ A W
+  have smooth := (L.contDiff.comp_contDiffOn hf).clm_apply hg
+  exact smooth
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
 
@@ -153,13 +162,6 @@ theorem registered_exact_residual_fields_smooth
     _ = assembled z a := by
       simp only [assembled,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
         ContinuousLinearMap.proj_apply]
-
-private theorem smoothRankOneField {X A W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup W] [NormedSpace ℝ W]
-    {U : Set X} {f : X → StrongDual ℝ A} {g : X → W}
-    (hf : ContDiffOn ℝ ∞ f U) (hg : ContDiffOn ℝ ∞ g U) :
-    ContDiffOn ℝ ∞ (fun z => (f z).smulRight (g z)) U :=
-  ((ContinuousLinearMap.smulRightL ℝ A W).contDiff.comp_contDiffOn hf).clm_apply hg
 
 /-- All three occurrences of the material covector and the actual
 normal inclusion remain in the smooth leading derivative. -/
