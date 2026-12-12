@@ -913,3 +913,1191 @@ theorem NormalMeanChart.exists_funded_row_placement
 end CriticalEmbedding.Endpoint
 end
 
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Endpoint Correction.Phase1 Installation Smoothing
+open scoped ContDiff Topology BigOperators
+
+variable {n : ℕ} {κ idx M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype idx]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+
+/-- The discrepancy at weight two splits between the kernel contribution
+and the sampled primary metric. The intermediate scalar is shared by both
+estimates, whose open neighborhoods may be different. -/
+theorem secondMeanReady_of_kernel_estimates
+    (site : MixedPhysicalSite κ idx n M) (W : Fin 4 → QuarticWeight n M)
+    {m N : ℕ} (data : QuarticComponentData n idx N) (mean : QuarticMeanField n M)
+    (residual : idx → X → X → X → ℝ)
+    (balance : ∀ b z, z ∈ (site.chart b).target → ∀ u v,
+      quarticPacketComponent (site.chart b) u v site.demand.val z -
+        quarticPacketComponent (site.chart b) u v (linearStrain (I:=IM) site.σ site.reference mean.field) z =
+        residual b u v z)
+    (value : ∀ b z, z ∈ site.obs b →
+      meanObservationPrice (mean.field ∘ ((site.chart b).symm : X → M)) z m site.δ ≤ data.meanValue b z)
+    (estimates : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, ∀ u v : X,
+      ∃ (continuum : X → ℝ) (slow fast : ℝ), slow + fast ≤ data.meanError b z k * (‖u‖*‖v‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ residual b u v y - continuum y) z k site.δ slow) ∧
+        Nonempty (QuarticComponentJet (fun y ↦
+          quarticPacketComponent (site.chart b) u v (inducedMetric (I:=IM) (W 0).field) y +
+            (∑ a, (data.carrier b a y * data.principal b a u v y).re) - continuum y) z k site.δ fast)) :
+    data.MeanReady site.chart site.obs ((QuarticPacketFamily.ofWeights W).forcing site.demand 1)
+      site.reference site.σ site.δ m mean := by
+  intro b z hz
+  have target : z ∈ (site.chart b).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz
+  have hδ : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  have native := nativePacketBound_meanObservation mean (site.chart b) z target m site.δ hδ
+  refine ⟨⟨native.1.trans (value b z hz),fun i hi ↦ (native.2 i hi).trans (value b z hz)⟩,?_⟩
+  intro k hk u v
+  obtain ⟨a,slow,fast,paid,⟨p⟩,⟨q⟩⟩ := estimates b z hz k hk u v
+  let e := site.chart b
+  let O := p.window ∩ q.window ∩ e.target
+  have hO : IsOpen O := (p.isOpen.inter q.isOpen).inter e.open_target
+  have hit : z ∈ O := ⟨⟨p.mem,q.mem⟩,target⟩
+  let f := fun y ↦ residual b u v y - a y
+  let g := fun y ↦ quarticPacketComponent e u v (inducedMetric (I:=IM) (W 0).field) y +
+    (∑ t, (data.carrier b t y * data.principal b t u v y).re) - a y
+  have fp : ContDiffWithinAt ℝ k f O z := p.reg.mono fun _ hy ↦ hy.1.1
+  have gq : ContDiffWithinAt ℝ k g O z := q.reg.mono fun _ hy ↦ hy.1.2
+  let err := fun y ↦ quarticPacketComponent e u v (quarticSecondForcing site.demand (W 0)) y -
+    quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference mean.field) y -
+    ∑ t, (data.carrier b t y * data.principal b t u v y).re
+  have eq : EqOn err (f - g) O := by
+    intro y hy
+    have sub : quarticPacketComponent e u v (quarticSecondForcing site.demand (W 0)) y =
+        quarticPacketComponent e u v site.demand.val y -
+        quarticPacketComponent e u v (inducedMetric (I:=IM) (W 0).field) y := rfl
+    simp only [err,f,g,Pi.sub_apply,sub,← balance b y hy.2 u v,e]
+    ring
+  change Nonempty (QuarticComponentJet err z k site.δ (data.meanError b z k * (‖u‖*‖v‖)))
+  refine ⟨⟨O,hO,hit,(fp.sub gq).congr_of_mem (fun _ hy ↦ eq hy) hit,?_⟩⟩
+  change site.δ^k * ‖iteratedFDerivWithin ℝ k err O z‖ ≤ _
+  rw [eq.iteratedFDerivWithin (𝕜:=ℝ) k hit,iteratedFDerivWithin_sub_apply fp gq hO.uniqueDiffOn hit]
+  apply le_trans _ paid
+  calc
+    _ ≤ site.δ^k * (_ + _) := mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg hδ _)
+    _ ≤ slow+fast := by rw [mul_add]; exact add_le_add (p.restrict_bound hO hit) (q.restrict_bound hO hit)
+
+#print axioms secondMeanReady_of_kernel_estimates
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Endpoint Correction.Phase1 Installation Smoothing
+open scoped ContDiff Topology BigOperators Classical
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {κ idx M I : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M] [Fintype idx] [Fintype I]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+
+/-- One finite price for each observed room position and its derivatives.
+This compactness estimate is for the already chosen fields at one site. -/
+theorem exists_funded_mean_room_bound (site : MixedPhysicalSite κ idx n M)
+    (means : I → QuarticMeanField n M) (m : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ b z, z ∈ site.obs b → ∀ l : I, ∀ k ≤ m+3,
+      site.δ^(k-1) * ‖iteratedFDeriv ℝ k ((means l).field ∘ ((site.chart b).symm : X → M)) z‖ ≤ C := by
+  let T := fun a : idx × I ↦ site.obs a.1
+  let f := fun a : idx × I ↦ (means a.2).field ∘ ((site.chart a.1).symm : X → M)
+  have compact (a : idx × I) : IsCompact (T a) :=
+    nativeOuterCutoff_hasCompactSupport (site.atlas.compactCutoff a.1) _ _
+  have regular (a : idx × I) (z : X) (hz : z ∈ T a) : ContDiffAt ℝ ∞ (f a) z := by
+    have target : z ∈ (site.chart a.1).target :=
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a.1) _ _ hz
+    have chart : site.chart a.1 ∈ maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart a.1) (site.center a.1) site.scale
+    exact ((means a.2).smooth.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart target)).contDiffAt
+  obtain ⟨C,nn,price⟩ := exists_compact_coefficient_jet_price T compact f regular 0 (m+3)
+  refine ⟨C,nn,?_⟩
+  intro b z hz l k hk
+  have pos : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  have small : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ pos small)).trans (price (b,l) k hk z hz)
+
+/-- Only rooms whose masks meet the observer contribute. All derivative
+orders in the price belong to the same finite sum of placed fields. -/
+theorem funded_mean_value_of_room_jets (site : MixedPhysicalSite κ idx n M)
+    (means : I → QuarticMeanField n M) (mask : I → M → ℝ)
+    (supp : ∀ l, tsupport (means l).field ⊆ tsupport (mask l))
+    (m : ℕ) (cost : I → idx → X → ℝ)
+    (jets : ∀ b z, z ∈ site.obs b → ∀ l, (site.chart b).symm z ∈ tsupport (mask l) →
+      ∀ k ≤ m+3, site.δ^(k-1) * ‖iteratedFDeriv ℝ k
+        ((means l).field ∘ ((site.chart b).symm : X → M)) z‖ ≤ cost l b z) :
+    ∀ b z, z ∈ site.obs b →
+      meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ ((site.chart b).symm : X → M)) z m site.δ ≤
+        ((m+3:ℕ):ℝ) * ∑ l, if (site.chart b).symm z ∈ tsupport (mask l) then cost l b z else 0 := by
+  intro b z hz
+  let ob := site.chart b
+  let x := ob.symm z
+  let f := fun l ↦ (means l).field ∘ (ob.symm : X → M)
+  let C := fun l ↦ if x ∈ tsupport (mask l) then cost l b z else 0
+  have target : z ∈ ob.target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz
+  have chart : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
+  have regular (l : I) : ContDiffAt ℝ ∞ (f l) z :=
+    ((means l).smooth.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart target)).contDiffAt
+  have positive : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  have oneRoom (l : I) (k : ℕ) (hk : k ≤ m+3) :
+      site.δ^(k-1) * ‖iteratedFDeriv ℝ k (f l) z‖ ≤ C l := by
+    by_cases live : x ∈ tsupport (mask l)
+    · rw [show C l = cost l b z from if_pos live]
+      exact jets b z hz l live k hk
+    · have off : x ∉ tsupport (means l).field := fun hit ↦ live (supp l hit)
+      rw [show C l = 0 from if_neg live]
+      cases k with
+      | zero =>
+        rw [norm_iteratedFDeriv_zero,show f l z = 0 from (show (means l).field x = 0 from image_eq_zero_of_notMem_tsupport off),
+          norm_zero,mul_zero]
+      | succ k =>
+        rw [show iteratedFDeriv ℝ (k+1) (f l) z = 0 from placedNormalMean_zero_off site (means l) b z hz off k,
+          norm_zero,mul_zero]
+  have sumBound (k : ℕ) (hk : k ≤ m+3) :
+      site.δ^(k-1) * ‖iteratedFDeriv ℝ k (∑ l, f l) z‖ ≤ ∑ l, C l := by
+    have reg (l : I) (_ : l ∈ (Finset.univ : Finset I)) : ContDiffAt ℝ k (f l) z :=
+      (regular l).of_le (by simp)
+    rw [iteratedFDeriv_sum_apply reg]
+    refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg positive _)).trans ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun l _ ↦ oneRoom l k hk
+  have orig : (finiteNormalMean Finset.univ means).field ∘ (ob.symm : X → M) = ∑ l, f l := by
+    funext y
+    simp only [finiteNormalMean,Function.comp_apply,Finset.sum_apply,f]
+  change meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (ob.symm : X → M)) z m site.δ ≤
+    ((m+3:ℕ):ℝ) * ∑ l, C l
+  rw [orig]
+  unfold meanObservationPrice
+  apply max_le
+  · have value : ‖(∑ l, f l) z‖ ≤ ∑ l, C l := by
+      simpa only [Nat.zero_sub,pow_zero,one_mul,norm_iteratedFDeriv_zero] using sumBound 0 (Nat.zero_le _)
+    exact value.trans (le_mul_of_one_le_left ((norm_nonneg _).trans value)
+      (by exact_mod_cast (by omega : 1 ≤ m+3)))
+  · calc
+      _ ≤ ∑ _i : Fin (m+3), ∑ l, C l := by
+        refine Finset.sum_le_sum ?_
+        intro i _
+        rw [norm_iteratedFDeriv_fderiv]
+        exact sumBound (i.val+1) i.isLt
+      _ = _ := by rw [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,Fintype.card_fin]
+
+#print axioms exists_funded_mean_room_bound
+#print axioms funded_mean_value_of_room_jets
+
+/-- Compactness gives a common bound at the fixed site. Its multiplicity
+is the number of room supports at the observed point. -/
+theorem exists_funded_mean_value (site : MixedPhysicalSite κ idx n M)
+    (means : I → QuarticMeanField n M) (mask : I → M → ℝ)
+    (supp : ∀ l, tsupport (means l).field ⊆ tsupport (mask l)) (m : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ b z, z ∈ site.obs b →
+      meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ ((site.chart b).symm : X → M)) z m site.δ ≤
+        ((m+3:ℕ):ℝ) * (((Finset.univ.filter fun l ↦ (site.chart b).symm z ∈ tsupport (mask l)).card:ℝ) * C) := by
+  obtain ⟨C,nn,room⟩ := exists_funded_mean_room_bound site means m
+  refine ⟨C,nn,?_⟩
+  intro b z hz
+  have value := funded_mean_value_of_room_jets site means mask supp m (fun _ _ _ ↦ C)
+    (fun i y hy l _ ↦ room i y hy l) b z hz
+  rw [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul] at value
+  exact value
+
+#print axioms exists_funded_mean_value
+
+/-- The second weight uses the original symbols, wavelengths and mode fees.
+The occupied room costs determine its mean value. The last identity
+gives the exact movement rate of this measured value. -/
+theorem secondMeanReady_of_funded_room_jets
+    (site : MixedPhysicalSite κ idx n M) (W : Fin 4 → QuarticWeight n M)
+    {m N : ℕ} (data : QuarticComponentData n idx N)
+    (means : I → QuarticMeanField n M) (mask : I → M → ℝ)
+    (supp : ∀ l, tsupport (means l).field ⊆ tsupport (mask l))
+    (cost : I → idx → X → ℝ)
+    (jets : ∀ b z, z ∈ site.obs b → ∀ l, (site.chart b).symm z ∈ tsupport (mask l) →
+      ∀ k ≤ m+3, site.δ^(k-1) * ‖iteratedFDeriv ℝ k
+        ((means l).field ∘ ((site.chart b).symm : X → M)) z‖ ≤ cost l b z)
+    (residual : idx → X → X → X → ℝ)
+    (balance : ∀ b z, z ∈ (site.chart b).target → ∀ u v,
+      quarticPacketComponent (site.chart b) u v site.demand.val z -
+        quarticPacketComponent (site.chart b) u v (linearStrain (I:=IM) site.σ site.reference
+          (finiteNormalMean Finset.univ means).field) z = residual b u v z)
+    (estimates : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, ∀ u v : X,
+      ∃ (continuum : X → ℝ) (slow fast : ℝ), slow + fast ≤ data.meanError b z k * (‖u‖*‖v‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ residual b u v y - continuum y) z k site.δ slow) ∧
+        Nonempty (QuarticComponentJet (fun y ↦
+          quarticPacketComponent (site.chart b) u v (inducedMetric (I:=IM) (W 0).field) y +
+            (∑ a, (data.carrier b a y * data.principal b a u v y).re) - continuum y) z k site.δ fast)) :
+    let amount := fun b z ↦ ((m+3:ℕ):ℝ) * ∑ l,
+      if (site.chart b).symm z ∈ tsupport (mask l) then cost l b z else 0
+    let priced := { data with meanValue := amount }
+    priced.MeanReady site.chart site.obs ((QuarticPacketFamily.ofWeights W).forcing site.demand 1)
+      site.reference site.σ site.δ m (finiteNormalMean Finset.univ means) ∧
+    ∀ b z, (Real.sqrt site.amplitude)^2 * priced.meanValue b z =
+      (amount b z * site.amplitude^(1/40:ℝ) * site.δ^(3/2:ℝ)) *
+        (site.amplitude^(((1:ℝ)+1)/2-1/40) * site.δ^(-3*(1:ℝ)/2)) := by
+  intro amount priced
+  refine ⟨secondMeanReady_of_kernel_estimates (m:=m) site W priced
+    (finiteNormalMean Finset.univ means) residual balance
+    (funded_mean_value_of_room_jets site means mask supp m cost jets) estimates,?_⟩
+  intro b z
+  have dp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have split : site.amplitude^(1/40:ℝ) * site.amplitude^(((1:ℝ)+1)/2-1/40) = site.amplitude := by
+    rw [← Real.rpow_add site.positive,show (1/40:ℝ)+((1+1:ℝ)/2-1/40) = 1 by norm_num,Real.rpow_one]
+  have cancel : site.δ^(3/2:ℝ) * site.δ^(-3*(1:ℝ)/2) = 1 := by
+    rw [← Real.rpow_add dp,show (3/2:ℝ)+(-3*1/2) = 0 by norm_num,Real.rpow_zero]
+  rw [Real.sq_sqrt site.positive.le]
+  change site.amplitude * amount b z = _
+  calc
+    _ = amount b z * (site.amplitude^(1/40:ℝ) * site.amplitude^(((1:ℝ)+1)/2-1/40)) *
+        (site.δ^(3/2:ℝ) * site.δ^(-3*(1:ℝ)/2)) := by rw [split,cancel,mul_one,mul_comm]
+    _ = _ := by ring
+
+#print axioms secondMeanReady_of_funded_room_jets
+
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+private theorem spatial_split_payment {A : Type*} [Fintype A] (f : A → ℝ) (p : A → Prop)
+    [DecidablePred p] {a t r : ℝ} (mean : t*a ≤ 3*r)
+    (single : t*(∑ j with p j, f j) ≤ r) (mixed : t*(∑ j with ¬ p j, f j) ≤ r) :
+    t*(a+∑ j, f j) ≤ 5*r := by
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ p f,mul_add,mul_add]
+  linarith only [mean,single,mixed]
+
+variable {κ «ι» M : Type*} {n N : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+local notation "Tensor" => TensorSection (I:=𝓘(ℝ,E n)) (M:=M)
+
+def quarticModeBill (L : Site) (i : Fin 4) (m : ℕ)
+    («D» : QuarticComponentData n «ι» N) (keep : Fin N → Prop) [DecidablePred keep] : Prop :=
+  ∀ b z, z ∈ L.obs b →
+    (Real.sqrt L.amplitude)^(i.val+1)*(∑ a with keep a, «D».packetValue b z a) ≤
+      L.amplitude^(((i.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.val:ℝ)/2) ∧
+    ∀ k ≤ m, (Real.sqrt L.amplitude)^(i.val+1)*(∑ a with keep a, «D».packetError b z k a) ≤
+      L.amplitude^(2+1/8:ℝ)
+
+#print axioms quarticModeBill
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ «ι» M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+
+/-- One physical partition and its complete selected spectrum, before
+deciding which inverse will solve each nonzero frequency. -/
+structure RegisteredGridSpectrum (L : Site) (U V Z : Weight) (i : Fin 3) (Cut : Type*) where
+  origin : Cut → «ι»
+  palette : Cut → Finset κ
+  body : Cut → Set X
+  partition : SmoothPartitionOfUnity Cut IM M univ
+  support : ∀ c y, y ∈ body c → ∀ u v, IntegerTableOn (palette c) (i.val+2)
+    (L.forcing U V Z i (origin c) u v y)
+  carries : ∀ c x, partition c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧
+    L.chart (origin c) x ∈ body c
+
+namespace RegisteredGridSpectrum
+variable {L : MixedPhysicalSite κ «ι» n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+  (A : RegisteredGridSpectrum L U V Z i Cut)
+
+def labels (c : Cut) : Finset (κ →₀ ℤ) :=
+  selectedReturnWordSet (A.palette c) (i.val+2) (A.body c) (L.forcing U V Z i (A.origin c))
+
+abbrev count := Fintype.card (MixedGridEntries A.labels)
+
+def entry (a : Fin A.count) (b : «ι») (z u v : X) : ℝ :=
+  let c := mixedGridCell A.labels a
+  let l := mixedGridLabel A.labels a
+  let x := (L.chart b).symm z
+  let e := L.chart (A.origin c)
+  let J := fderiv ℝ ((e : M → X) ∘ ((L.chart b).symm : X → M)) z
+  A.partition c x * (materialIntegerPhase l (L.phase (A.origin c)) (L.wavelength (A.origin c)) (e x) *
+    foldedIntegerSource (L.forcing U V Z i (A.origin c) (J u) (J v) (e x)) l).re
+
+def reads («D» : QuarticComponentData n «ι» A.count) (a : Fin A.count) : Prop :=
+  ∀ b z, z ∈ (L.chart b).target → ∀ u v,
+    («D».carrier b a z * «D».principal b a u v z).re =
+      (A.entry a b z u v + A.entry a b z v u)/2
+
+variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+local notation "live" => site.withMaterialPhases phase wave
+variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+
+theorem principal_sum («D» : QuarticComponentData n «ι» G.count) (read : ∀ a, G.reads «D» a)
+    (b : «ι») (z u v : X) (hz : z ∈ ((live).chart b).target) :
+    let Q := mixedChartSelection (live).demand U V Z (live).phase (live).wavelength i
+    Q.observed b ((live).chart b) z u v - ∑ a, («D».carrier b a z * «D».principal b a u v z).re =
+      (mixedChartLift live U V Z i).formalMean b ((live).chart b) u v z := by
+  intro Q
+  let θ := materialIntegerAngle ((live).phase b) ((live).wavelength b) z
+  let f := (live).forcing U V Z i b
+  have each (x y : X) : trigRealize θ (f x y z) =
+      (f x y z).1 0 + ∑ a, G.entry a b z x y :=
+    mixedGrid_physical_fourier_sum site phase wave U V Z i G.origin G.palette G.body G.partition
+      G.support G.carries b z x y hz
+  have split : (∑ a, («D».carrier b a z * «D».principal b a u v z).re) =
+      ((∑ a, G.entry a b z u v) + ∑ a, G.entry a b z v u)/2 := by
+    rw [← Finset.sum_add_distrib,Finset.sum_div]
+    exact Finset.sum_congr rfl fun a _ ↦ read a b z hz u v
+  obtain ⟨same,realized⟩ := mixedForcing_zero_and_realize_symmetric live U V Z i b z u v
+  change (f u v z).1 0 = (f v u z).1 0 at same
+  change trigRealize θ (f u v z) = trigRealize θ (f v u z) at realized
+  have osc := mixedChartLift_oscillatory live U V Z i b z u v
+  change Q.observed b ((live).chart b) z u v -
+    (mixedChartLift live U V Z i).formalMean b ((live).chart b) u v z =
+      trigRealize θ (f u v z) - (f u v z).1 0 at osc
+  rw [split]
+  linarith only [each u v,each v u,same,realized,osc]
+
+variable [Fintype «ι»] [DecidableEq «ι»] [T2Space M] [CompactSpace M]
+  {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J ℝ F) (r m : ℕ)
+  (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+  (mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m raw cost U V Z i)
+local notation "grade" => quarticFeedbackBase m (nativeGridFeedbackDepth n r) i
+
+/-- Recover the full mean germ using every selected principal, preserving
+the actual summands of the original angular and spatial quadratures. -/
+theorem physical_mean («D» : QuarticComponentData n «ι» G.count)
+    (read : ∀ a, G.reads «D» a) (value : «D».meanValue = mean.value) (error : «D».meanError = mean.error) :
+    «D».MeanReady (live).chart (live).obs (mixedLowerForcing (live).demand U.weight V.weight Z.weight i)
+      (live).reference (live).σ (live).δ grade (finiteNormalMean Finset.univ mean.summands) := by
+  let Q := mixedChartSelection (live).demand U V Z (live).phase (live).wavelength i
+  let H := mixedLowerForcing (live).demand U.weight V.weight Z.weight i
+  refine QuarticComponentData.MeanReady.of_normalized_reference «D» (live).chart (live).obs H (live).scale
+    (live).reference (live).smooth (live).slope (live).δ grade _ ?_
+  dsimp only [H]
+  rw [← mixedChartSelection_tensor (live).demand U V Z (live).phase (live).wavelength i]
+  apply meanReady_of_actual_fourier_sampling Q «D» (live).chart (live).obs (live).G
+    (contMDiff_const_rescale (live).reference (live).smooth ((live).scale:ℝ)⁻¹)
+    (fun b ↦ nativeChart_mem_maximalAtlas ((live).atlas.smoothChart b) _ _)
+    (fun b ↦ nativeOuterCutoff_support_in_chart ((live).atlas.supportCutoff b) _ _)
+    (live).slope_ne (Real.rpow_nonneg (live).positive.le _) grade Finset.univ mean.summands
+  · rw [value]
+    exact mean.movement
+  intro b z hz k hk u v
+  obtain ⟨O,row,continuum,e₁,e₂,op,hit,normal,bound,⟨left⟩,right⟩ := mean.remaining b z hz k hk u v
+  rw [error]
+  refine ⟨O,row,continuum,e₁,e₂,op,hit,normal,bound,?_,right⟩
+  have target := nativeOuterCutoff_support_in_chart ((live).atlas.supportCutoff b)
+    ((live).center b) (live).scale hz
+  let T := left.window ∩ ((live).chart b).target
+  have ot : IsOpen T := left.isOpen.inter ((live).chart b).open_target
+  have there : z ∈ T := ⟨left.mem,target⟩
+  have same : EqOn (fun x ↦ Q.observed b ((live).chart b) x u v -
+      (∑ a, («D».carrier b a x * «D».principal b a u v x).re)-continuum x)
+      (fun x ↦ (mixedChartLift live U V Z i).formalMean b ((live).chart b) u v x-continuum x) T := by
+    intro x hx
+    exact congrArg (fun y ↦ y - continuum x) (principal_sum site phase wave G «D» read b x u v hx.2)
+  refine ⟨⟨T,ot,there,?_,?_⟩⟩
+  · exact (left.reg.mono Set.inter_subset_left).congr_of_eventuallyEq_of_mem
+      (same.eventuallyEq_of_mem self_mem_nhdsWithin) there
+  · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k there]
+    exact left.restrict_bound ot there
+
+#print axioms principal_sum
+#print axioms physical_mean
+
+/-- Use the full selected principal sum for the mean. Pure and mixed
+indices provide their own mode germs and pay one unit each. No mixed
+inverse is required on an index with a single supporting letter. -/
+theorem solve_of_split_modes
+    («D» : QuarticComponentData n «ι» G.count)
+    (modes : Fin G.count → QuarticModeField n M)
+    (read : ∀ a, G.reads «D» a) (value : «D».meanValue = mean.value) (error : «D».meanError = mean.error)
+    (move : (cost.meanMovement i:ℝ) ≤ 3) (last : (cost.meanError i:ℝ) ≤ 3)
+    (pureModes : ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      «D».ModeReady (live).chart (live).obs (live).reference (live).σ (live).δ grade a (modes a))
+    (mixedModes : ∀ a, 2 ≤ (mixedGridLabel G.labels a).support.card →
+      «D».ModeReady (live).chart (live).obs (live).reference (live).σ (live).δ grade a (modes a))
+    (one : quarticModeBill live i.succ grade «D» (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (many : quarticModeBill live i.succ grade «D» (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card)) :
+    let P := finiteNormalMean Finset.univ mean.summands
+    QuarticComponentSolve (live).chart (live).obs i.succ
+      (mixedLowerForcing (live).demand U.weight V.weight Z.weight i)
+      (live).reference m (Real.sqrt (live).amplitude) (live).σ (live).amplitude (live).δ 5 5
+      {QuarticWeight.fromComponents «D».wavelength P modes} := by
+  intro P
+  have full := physical_mean (q:=q) site phase wave G j β basis r m raw cost mean «D» read value error
+  have width : 0 ≤ (live).δ := Real.rpow_nonneg site.positive.le _
+  have eq : (Finset.univ.filter fun a ↦ ¬ (mixedGridLabel G.labels a).support.card ≤ 1) =
+      (Finset.univ.filter fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) := by
+    ext a
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+    omega
+  refine quarticComponentSolve_retain_field (N:=grade) (K:=5) (fee:=5)
+    (W:=QuarticWeight.fromComponents «D».wavelength P modes) ?_
+    (quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) i)
+    site.positive.le width le_rfl le_rfl rfl
+  refine ⟨G.count,«D»,{P},fun _ a ↦ {modes a},?_,?_,?_,⟨P,rfl,full⟩,?_⟩
+  · rintro W ⟨P',hp,V',hv,hW⟩
+    have ep : P' = P := hp
+    have ev : V' = modes := funext fun a ↦ hv a
+    subst P' V'
+    exact hW
+  · intro b z hz
+    rw [abs_of_nonneg (Real.sqrt_nonneg _)]
+    refine spatial_split_payment («D».packetValue b z) (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1)
+      ?_ (one b z hz).1 ?_
+    · rw [value]
+      exact (mean.paidPosition b z hz).trans (mul_le_mul_of_nonneg_right move
+        (mul_nonneg (Real.rpow_nonneg site.positive.le _) (Real.rpow_nonneg width _)))
+    · rw [eq]
+      exact (many b z hz).1
+  · intro b z hz k hk
+    rw [abs_of_nonneg (Real.sqrt_nonneg _)]
+    refine spatial_split_payment («D».packetError b z k) (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1)
+      ?_ ((one b z hz).2 k hk) ?_
+    · rw [error]
+      exact (mean.paidError b z hz k hk).trans (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg site.positive.le _))
+    · rw [eq]
+      exact (many b z hz).2 k hk
+  · intro _ _ _ a
+    refine ⟨modes a,rfl,?_⟩
+    by_cases small : (mixedGridLabel G.labels a).support.card ≤ 1
+    · exact pureModes a small
+    · exact mixedModes a (by omega)
+
+#print axioms solve_of_split_modes
+end RegisteredGridSpectrum
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [Fintype «ι»] [DecidableEq «ι»] [T2Space M] [CompactSpace M]
+  {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 2900000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+private abbrev spatialSplitGrade (n r m : ℕ) (i : Fin 3) : ℕ :=
+  quarticFeedbackBase m (nativeGridFeedbackDepth n r) i
+
+/-- One selected Fourier partition, with separate obligations on the two
+disjoint sets of labels. Each stage below receives the actual preceding
+fields, including their means, modes and wavelengths. -/
+structure RegisteredSplitStage {q : ℕ} (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F) (site : MixedPhysicalSite κ «ι» n M)
+    (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (U V Z : MixedPhysicalWeight κ n M) (i : Fin 3) (Cut : Type*) [Fintype Cut] where
+  spectrum : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut
+  mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m raw cost U V Z i
+  data : QuarticComponentData n «ι» spectrum.count
+  modes : Fin spectrum.count → QuarticModeField n M
+  read : ∀ a, spectrum.reads data a
+  value : data.meanValue = mean.value
+  error : data.meanError = mean.error
+  movement : (cost.meanMovement i:ℝ) ≤ 3
+  comparison : (cost.meanError i:ℝ) ≤ 3
+  singleMode : ∀ a, (mixedGridLabel spectrum.labels a).support.card ≤ 1 →
+    data.ModeReady (site.withMaterialPhases phase wave).chart (site.withMaterialPhases phase wave).obs (site.withMaterialPhases phase wave).reference (site.withMaterialPhases phase wave).σ (site.withMaterialPhases phase wave).δ (spatialSplitGrade n r m i) a (modes a)
+  mixedMode : ∀ a, 2 ≤ (mixedGridLabel spectrum.labels a).support.card →
+    data.ModeReady (site.withMaterialPhases phase wave).chart (site.withMaterialPhases phase wave).obs (site.withMaterialPhases phase wave).reference (site.withMaterialPhases phase wave).σ (site.withMaterialPhases phase wave).δ (spatialSplitGrade n r m i) a (modes a)
+  singlePrice : quarticModeBill (site.withMaterialPhases phase wave) i.succ (spatialSplitGrade n r m i) data
+    (fun a ↦ (mixedGridLabel spectrum.labels a).support.card ≤ 1)
+  mixedPrice : quarticModeBill (site.withMaterialPhases phase wave) i.succ (spatialSplitGrade n r m i) data
+    (fun a ↦ 2 ≤ (mixedGridLabel spectrum.labels a).support.card)
+
+namespace RegisteredSplitStage
+
+def output {q : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {basis : Module.Basis J ℝ F} {site : MixedPhysicalSite κ «ι» n M}
+    {phase : κ → M → ℝ} {wave : κ → ℝ} {r m : ℕ} {raw : Fin 3 → MixedInverseRates} {cost : NativeGridSeedCosts}
+    {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3} {Cut : Type*} [Fintype Cut]
+    (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost U V Z i Cut) : MixedPhysicalWeight κ n M :=
+  let placed := finiteNormalMean Finset.univ A.mean.summands
+  let assembled := QuarticWeight.fromComponents A.data.wavelength placed A.modes
+  ⟨assembled, fun a ↦ mixedGridLabel A.spectrum.labels a⟩
+
+theorem solve {q : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {basis : Module.Basis J ℝ F} {site : MixedPhysicalSite κ «ι» n M}
+    {phase : κ → M → ℝ} {wave : κ → ℝ} {r m : ℕ} {raw : Fin 3 → MixedInverseRates} {cost : NativeGridSeedCosts}
+    {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3} {Cut : Type*} [Fintype Cut]
+    (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost U V Z i Cut) :
+    QuarticComponentSolve (site.withMaterialPhases phase wave).chart (site.withMaterialPhases phase wave).obs i.succ
+      (mixedLowerForcing (site.withMaterialPhases phase wave).demand U.weight V.weight Z.weight i)
+      (site.withMaterialPhases phase wave).reference m (Real.sqrt (site.withMaterialPhases phase wave).amplitude) (site.withMaterialPhases phase wave).σ (site.withMaterialPhases phase wave).amplitude (site.withMaterialPhases phase wave).δ 5 5
+      {A.output.weight} :=
+  RegisteredGridSpectrum.solve_of_split_modes (q:=q) site phase wave A.spectrum
+    j β basis r m raw cost A.mean A.data A.modes A.read A.value A.error A.movement A.comparison
+    A.singleMode A.mixedMode A.singlePrice A.mixedPrice
+
+#print axioms output
+#print axioms solve
+end RegisteredSplitStage
+
+/-- No history requiring a nonsingular mixed operator on a one-letter
+word is used here. The last mean reads the exact quadratic and cubic
+outputs of the first two partitions. -/
+theorem feedbackComponents_of_split_stages
+  (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J ℝ F)
+  (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+  (r m : ℕ) (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {C₂ C₃ C₄ : Type*} [Fintype C₂] [Fintype C₃] [Fintype C₄]
+    (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m 1 1)
+    (second : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost
+      primary.selected primary.selected primary.selected 0 C₂)
+    (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost
+      primary.selected second.output primary.selected 1 C₃)
+    (fourth : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost
+      primary.selected second.output third.output 2 C₄) :
+    ∃ parts : FeedbackComponentWeights (site.withMaterialPhases phase wave) m (fun _ ↦ 5) (fun _ ↦ 5),
+      parts.weights = ![primary.selected.weight,second.output.weight,third.output.weight,fourth.output.weight] := by
+  have width : 0 ≤ (site.withMaterialPhases phase wave).δ := Real.rpow_nonneg site.positive.le _
+  have initial : (1:ℝ) ≤ ((5:ℝ≥0):ℝ) := by norm_num
+  have rest : (5:ℝ) ≤ ((5:ℝ≥0):ℝ) := by norm_num
+  apply feedbackComponents_of_fixed_weights
+  intro i
+  fin_cases i
+  · exact quarticComponentSolve_retain_field primary.componentSolve le_rfl site.positive.le width initial initial rfl
+  · exact quarticComponentSolve_retain_field second.solve le_rfl site.positive.le width rest rest rfl
+  · exact quarticComponentSolve_retain_field third.solve le_rfl site.positive.le width rest rest rfl
+  · exact quarticComponentSolve_retain_field fourth.solve le_rfl site.positive.le width rest rest rfl
+
+#print axioms feedbackComponents_of_split_stages
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
+open scoped BigOperators ContDiff Topology
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Row" => κ →₀ ℤ
+
+private theorem fourth_fold_add (f g : (Row →₀ ℝ) × (Row →₀ ℝ)) (l : Row) :
+    foldedIntegerSource (f+g) l = foldedIntegerSource f l + foldedIntegerSource g l := by
+  simp only [foldedIntegerSource,Prod.fst_add,Prod.snd_add,Finsupp.add_apply,
+    Complex.ofReal_add,Complex.ofReal_sub]
+  ring
+
+theorem fourth_forcing_table_lower (L : MixedPhysicalSite κ idx n M)
+    (U V Z : Weight) (b : idx) (u v z : X) :
+    L.forcing U V Z 2 b u v z = L.forcing U Z Z 1 b u v z + L.forcing V V V 0 b u v z := by
+  let k := fun A : Weight ↦ A.carriers (L.phase b) (L.wavelength b)
+  let g := fun A B ↦ physicalGramCoefficients (k A) (k B) (L.chart b) z u v
+  change -(g U Z + g Z U + g V V) = -(g U Z + g Z U) + -(g V V)
+  abel
+
+namespace RegisteredGridSpectrum
+
+variable {L : MixedPhysicalSite κ idx n M} {U V Z : MixedPhysicalWeight κ n M}
+  (G : RegisteredGridSpectrum L U V Z 2 Cut)
+
+/-- Evaluate a lower Gram block on a selected fourth label, with the
+original cut, material phase and transported tangent vectors. -/
+def fourthBlockEntry (A B C : Weight) (i : Fin 3) (a : Fin G.count) (b : idx) (z u v : X) : ℝ :=
+  let c := mixedGridCell G.labels a
+  let l := mixedGridLabel G.labels a
+  let x := (L.chart b).symm z
+  let e := L.chart (G.origin c)
+  let J := fderiv ℝ ((e : M → X) ∘ ((L.chart b).symm : X → M)) z
+  G.partition c x * (materialIntegerPhase l (L.phase (G.origin c)) (L.wavelength (G.origin c)) (e x) *
+    foldedIntegerSource (L.forcing A B C i (G.origin c) (J u) (J v) (e x)) l).re
+
+theorem fourth_entry_lower (a : Fin G.count) (b : idx) (z u v : X) :
+    G.entry a b z u v =
+      G.fourthBlockEntry U Z Z 1 a b z u v + G.fourthBlockEntry V V V 0 a b z u v := by
+  dsimp only [entry,fourthBlockEntry]
+  rw [fourth_forcing_table_lower,fourth_fold_add,mul_add,Complex.add_re,mul_add]
+
+def fourthBlockReads (A B C : Weight) (i : Fin 3)
+    (data : QuarticComponentData n idx G.count) (a : Fin G.count) : Prop :=
+  ∀ b z, z ∈ (L.chart b).target → ∀ u v,
+    (data.carrier b a z * data.principal b a u v z).re =
+      (G.fourthBlockEntry A B C i a b z u v + G.fourthBlockEntry A B C i a b z v u)/2
+
+/-- The two symbols may occupy the same frequency. Add them before
+taking the real part, using just the fourth spectrum for both blocks. -/
+theorem fourth_reads_of_blocks (A B : QuarticComponentData n idx G.count)
+    (same : A.carrier = B.carrier)
+    (cross : ∀ a, G.fourthBlockReads U Z Z 1 A a)
+    (square : ∀ a, G.fourthBlockReads V V V 0 B a) :
+    ∀ a, G.reads { A with principal := A.principal + B.principal } a := by
+  intro a b z hz u v
+  change (A.carrier b a z * (A.principal b a u v z + B.principal b a u v z)).re =
+    (G.entry a b z u v + G.entry a b z v u)/2
+  rw [mul_add,Complex.add_re,cross a b z hz u v,same,square a b z hz u v,
+    G.fourth_entry_lower a b z u v,G.fourth_entry_lower a b z v u]
+  ring
+
+#print axioms fourth_entry_lower
+#print axioms fourth_reads_of_blocks
+end RegisteredGridSpectrum
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology ComplexConjugate
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers CriticalEmbedding.Phase1
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1700000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+
+/-- Keep the receiver's carrier and principal, and use the actual new
+imaginary metric derivative in the complex transport. Its remodulated
+real error is the same function everywhere, hence has the same jets. -/
+theorem QuarticModeGerm.registered_change_imag
+    {V W : QuarticModeField n M} {F : M → Y} {e : OpenPartialHomeomorph M X}
+    {a b z : X} {k : ℕ} {σ δ w fee : ℝ} {carrier principal : X → ℂ}
+    (old : QuarticModeGerm V F e a b z k σ δ w fee carrier principal)
+    (same : W.realField = V.realField) (hs : σ ≠ 0) (hw : w ≠ 0) :
+    Nonempty (QuarticModeGerm W F e a b z k σ δ w fee carrier principal) := by
+  let speed (y : X) (P : M → Y) := deriv (fun t : ℝ ↦ quarticPacketComponent e a b
+    (inducedMetric (I := IM) (fun x ↦ F x + t • P x)) y) 0
+  let addIm (y : X) := (speed y W.imagField - speed y V.imagField) / (σ*w)
+  let T (y : X) := old.transport y + (carrier y)⁻¹ * (Complex.I * (addIm y : ℂ))
+  have equal : (fun y ↦ w * (carrier y * T y).re) =
+      (fun y ↦ w * (carrier y * old.transport y).re) := by
+    funext y
+    by_cases empty : carrier y = 0
+    · simp [empty]
+    dsimp only [T]
+    rw [mul_add, ← mul_assoc (carrier y) (carrier y)⁻¹, mul_inv_cancel₀ empty, one_mul]
+    simp [Complex.mul_re]
+  let jet : QuarticComponentJet (fun y ↦ w * (carrier y * T y).re) z k δ fee :=
+    ⟨old.jet.window, old.jet.isOpen, old.jet.mem,
+      by rw [equal]; exact old.jet.reg, by rw [equal]; exact old.jet.bound⟩
+  refine ⟨⟨T, jet, old.nonzero, ?_⟩⟩
+  intro y hy
+  have known : (carrier y)⁻¹ * ((speed y V.realField : ℂ) +
+      Complex.I * (speed y V.imagField : ℂ)) =
+      (σ : ℂ) * (principal y + (w : ℂ) * old.transport y) := old.demodulated y hy
+  have amount : σ * (w * addIm y) = speed y W.imagField - speed y V.imagField := by
+    dsimp only [addIm]
+    rw [← mul_assoc, mul_div_cancel₀ _ (mul_ne_zero hs hw)]
+  have paid := congrArg Complex.ofReal amount
+  simp only [Complex.ofReal_mul, Complex.ofReal_sub] at paid
+  change (carrier y)⁻¹ * ((speed y W.realField : ℂ) +
+    Complex.I * (speed y W.imagField : ℂ)) = (σ : ℂ) * (principal y + (w : ℂ) * T y)
+  rw [same]
+  calc
+    _ = (carrier y)⁻¹ * ((speed y V.realField : ℂ) + Complex.I * (speed y V.imagField : ℂ)) +
+        (carrier y)⁻¹ * (Complex.I * ((speed y W.imagField : ℂ) - (speed y V.imagField : ℂ))) := by ring
+    _ = _ := by rw [known, ← paid]; dsimp only [T]; ring
+
+/-- Use the positive representative's solve with the opposite integer label. -/
+def QuarticModeField.registered_neg_imag (V : QuarticModeField n M) : QuarticModeField n M :=
+  ⟨V.realField, -V.imagField, V.realSmooth⟩
+
+theorem QuarticComponentData.ModeReady.registered_neg_imag
+    {N m : ℕ} {«D» : QuarticComponentData n «ι» N} {V : QuarticModeField n M}
+    {chart : «ι» → OpenPartialHomeomorph M X} {obs : «ι» → Set X}
+    {F : M → Y} {σ δ : ℝ} {a : Fin N}
+    (ready : «D».ModeReady chart obs F σ δ m a V)
+    (hs : σ ≠ 0) (hw : «D».wavelength a ≠ 0) :
+    «D».ModeReady chart obs F σ δ m a V.registered_neg_imag := by
+  intro b z hz
+  refine ⟨(ready b z hz).1, ?_⟩
+  intro k hk u v
+  obtain ⟨g⟩ := (ready b z hz).2 k hk u v
+  exact g.registered_change_imag (W := V.registered_neg_imag) rfl hs hw
+
+/-- An existing native bound for the imaginary field transfers at every
+derivative order. The mode germ by itself does not supply this bound. -/
+theorem NativePacketBound.registered_neg
+    {e : OpenPartialHomeomorph M X} {z : X} {m : ℕ} {δ price : ℝ} {f : M → Y}
+    (bound : NativePacketBound e z m δ f price) (hz : z ∈ e.target) :
+    NativePacketBound e z m δ (-f) price := by
+  refine ⟨by simpa only [Pi.neg_apply, norm_neg] using bound.1, ?_⟩
+  intro k hk
+  have old := bound.2 k hk
+  rw [iteratedFDerivWithin_of_isOpen (k+1) e.open_target hz] at old ⊢
+  change δ^k * ‖iteratedFDeriv ℝ (k+1) (-(f ∘ (e.symm : X → M))) z‖ ≤ price
+  simpa only [iteratedFDeriv_neg_apply, norm_neg] using old
+
+/-- The actual demodulated velocity is conjugated when the label and
+imaginary field are both negated. This holds as an identity of functions
+of the chart point, before taking any spatial derivatives. -/
+theorem registered_signed_velocity {κ : Type*} [DecidableEq κ] (s : κ →₀ ℤ)
+    (phase : κ → X → ℝ) (wave : κ → ℝ) (V : QuarticModeField n M)
+    (smooth : ContMDiff IM IY ∞ V.imagField) (e : OpenPartialHomeomorph M X)
+    (u : X) (j : Fin (criticalDim n)) :
+    (fun z ↦ demodulatedVelocity (materialIntegerPhase (-s) phase wave z)
+      (weightChartVelocity e V.registered_neg_imag.realField z u)
+      (weightChartVelocity e V.registered_neg_imag.imagField z u) j) =
+    (fun z ↦ conj (demodulatedVelocity (materialIntegerPhase s phase wave z)
+      (weightChartVelocity e V.realField z u) (weightChartVelocity e V.imagField z u) j)) := by
+  funext z
+  have ph : materialIntegerPhase (-s) phase wave z = conj (materialIntegerPhase s phase wave z) := by
+    simpa only [zero_sub, materialIntegerPhase_zero, mul_one] using
+      materialIntegerPhase_sub s 0 phase wave z
+  have neg : weightChartVelocity e V.registered_neg_imag.imagField z u =
+      -weightChartVelocity e V.imagField z u := by
+    have vel : actualVelocity (I:=IM) (fun x => (-1:ℝ) • V.imagField x) (e.symm z) =
+        (-1:ℝ) • actualVelocity (I:=IM) V.imagField (e.symm z) :=
+      const_smul_mfderiv (smooth.mdifferentiable (by simp) (e.symm z)) (-1:ℝ)
+    have same : (fun x => (-1:ℝ) • V.imagField x) = -V.imagField := by
+      funext x
+      simp
+    rw [same] at vel
+    have result := congrArg (fun d => d (inverseChartTangent e z u)) vel
+    simpa [weightChartVelocity, QuarticModeField.registered_neg_imag] using result
+  rw [ph, neg]
+  let r := weightChartVelocity e V.realField z u
+  let t := weightChartVelocity e V.imagField z u
+  let p := materialIntegerPhase s phase wave z
+  change (conj p)⁻¹ * ((r j : ℂ) + Complex.I * ((-(t j) : ℝ) : ℂ)) =
+    conj (p⁻¹ * ((r j : ℂ) + Complex.I * (t j : ℂ)))
+  simp [map_inv₀] <;> ring
+
+#print axioms QuarticModeGerm.registered_change_imag
+#print axioms QuarticComponentData.ModeReady.registered_neg_imag
+#print axioms NativePacketBound.registered_neg
+#print axioms registered_signed_velocity
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+variable {n N : ℕ} {M ι₀ : Type*} [TopologicalSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+
+private theorem registered_transport_real {c : ℂ} (p : ℂ) {σ w : ℝ} (u v : ℝ)
+    (hc : c ≠ 0) (hs : σ ≠ 0) (hw : w ≠ 0) :
+    let t := (c⁻¹ * ((u:ℂ) + Complex.I * (v:ℂ)) / (σ:ℂ) - p) / (w:ℂ)
+    w * (c*t).re = u/σ - (c*p).re := by
+  intro t
+  have wc : (w:ℂ) ≠ 0 := by exact_mod_cast hw
+  have sc : (σ:ℂ) ≠ 0 := by exact_mod_cast hs
+  have eq : ((w:ℂ) * (c*t) + c*p) * (σ:ℂ) = (u:ℂ) + Complex.I * (v:ℂ) := by
+    dsimp only [t]
+    field_simp
+    <;> ring
+  apply (eq_sub_iff_add_eq).mpr
+  apply (eq_div_iff hs).mpr
+  simpa [Complex.mul_re] using congrArg Complex.re eq
+
+/-- A real error estimate suffices for the germ. Use both actual metric
+path derivatives to construct the transport, then recover the priced real
+function on the common open window. -/
+theorem QuarticModeGerm.of_registered_real_error
+    (V : QuarticModeField n M) (F : M → Y) (e : OpenPartialHomeomorph M X)
+    (a b z : X) (k : ℕ) (σ δ w fee : ℝ) (carrier principal : X → ℂ)
+    (hs : σ ≠ 0) (hw : w ≠ 0) (hz : z ∈ e.target)
+    (hc : ∀ y ∈ e.target, carrier y ≠ 0)
+    (paid : Nonempty (QuarticComponentJet (fun y ↦
+      deriv (fun t : ℝ ↦ quarticPacketComponent e a b
+        (inducedMetric (I:=IM) (fun x ↦ F x + t • V.realField x)) y) 0 / σ -
+      (carrier y * principal y).re) z k δ fee)) :
+    Nonempty (QuarticModeGerm V F e a b z k σ δ w fee carrier principal) := by
+  obtain ⟨jet⟩ := paid
+  let speed (y : X) (P : M → Y) := deriv (fun t : ℝ ↦ quarticPacketComponent e a b
+    (inducedMetric (I:=IM) (fun x ↦ F x + t • P x)) y) 0
+  let both (y : X) := (speed y V.realField:ℂ) + Complex.I * (speed y V.imagField:ℂ)
+  let T (y : X) := ((carrier y)⁻¹ * both y / (σ:ℂ) - principal y) / (w:ℂ)
+  let O := jet.window ∩ e.target
+  have opened : IsOpen O := jet.isOpen.inter e.open_target
+  have here : z ∈ O := ⟨jet.mem,hz⟩
+  have same : EqOn (fun y ↦ w * (carrier y * T y).re)
+      (fun y ↦ speed y V.realField / σ - (carrier y * principal y).re) O :=
+    fun y hy ↦ registered_transport_real (principal y) (speed y V.realField) (speed y V.imagField) (hc y hy.2) hs hw
+  refine ⟨⟨T,⟨O,opened,here,?_,?_⟩,fun y hy ↦ hc y hy.2,?_⟩⟩
+  · exact (jet.reg.mono (show O ⊆ jet.window from Set.inter_subset_left)).congr_of_mem (fun _ hy ↦ same hy) here
+  · rw [same.iteratedFDerivWithin (𝕜:=ℝ) k here]
+    exact jet.restrict_bound opened here
+  intro y _
+  change (carrier y)⁻¹ * both y = (σ:ℂ) * (principal y + (w:ℂ) * T y)
+  have wc : (w:ℂ) ≠ 0 := by exact_mod_cast hw
+  have sc : (σ:ℂ) ≠ 0 := by exact_mod_cast hs
+  dsimp only [T]
+  rw [mul_div_cancel₀ _ wc, add_comm, sub_add_cancel, mul_div_cancel₀ _ sc]
+
+#print axioms QuarticModeGerm.of_registered_real_error
+
+/-- The ordinary receiver is tested against its signed grid entry. Only
+the averaged real entry occurs in the error, while the complex transport
+uses the actual two paths of this very mode. -/
+theorem RegisteredGridSpectrum.modeReady_of_entry
+    {κ Cut : Type*} [DecidableEq κ] [Fintype Cut]
+    {L : MixedPhysicalSite κ ι₀ n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (data : QuarticComponentData n ι₀ G.count) (a : Fin G.count) (P : QuarticModeField n M)
+    (m : ℕ) (hw : data.wavelength a ≠ 0)
+    (nonzero : ∀ b y, y ∈ (L.chart b).target → data.carrier b a y ≠ 0)
+    (read : G.reads data a)
+    (move : ∀ b z, z ∈ L.obs b →
+      NativePacketBound (L.chart b) z (m+2) L.δ P.realField (data.packetValue b z a))
+    (estimate : ∀ b z, z ∈ L.obs b → ∀ k ≤ m, ∀ u v : X,
+      Nonempty (QuarticComponentJet (fun y ↦
+        deriv (fun t : ℝ ↦ quarticPacketComponent (L.chart b) u v
+          (inducedMetric (I:=IM) (fun x ↦ L.reference x + t • P.realField x)) y) 0 / L.σ -
+        (G.entry a b y u v + G.entry a b y v u)/2) z k L.δ (data.packetError b z k a * (‖u‖*‖v‖)))) :
+    data.ModeReady L.chart L.obs L.reference L.σ L.δ m a P := by
+  intro b z hz
+  refine ⟨move b z hz,?_⟩
+  intro k hk u v
+  have target : z ∈ (L.chart b).target :=
+    nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) _ _ hz
+  have slope : L.σ ≠ 0 := mul_ne_zero L.scale.property.ne' L.slope_ne
+  apply QuarticModeGerm.of_registered_real_error P L.reference (L.chart b) u v z k L.σ L.δ
+    (data.wavelength a) _ (data.carrier b a) (data.principal b a u v) slope hw target (nonzero b)
+  obtain ⟨jet⟩ := estimate b z hz k hk u v
+  let O := jet.window ∩ (L.chart b).target
+  have opened : IsOpen O := jet.isOpen.inter (L.chart b).open_target
+  have here : z ∈ O := ⟨jet.mem,target⟩
+  let f := fun y ↦ deriv (fun t : ℝ ↦ quarticPacketComponent (L.chart b) u v
+    (inducedMetric (I:=IM) (fun x ↦ L.reference x + t • P.realField x)) y) 0 / L.σ
+  have same : EqOn (fun y ↦ f y - (data.carrier b a y * data.principal b a u v y).re)
+      (fun y ↦ f y - (G.entry a b y u v + G.entry a b y v u)/2) O := by
+    intro y hy
+    exact congrArg (fun c ↦ f y - c) (read b y hy.2 u v)
+  change Nonempty (QuarticComponentJet (fun y ↦ f y - (data.carrier b a y *
+    data.principal b a u v y).re) z k L.δ (data.packetError b z k a * (‖u‖*‖v‖)))
+  refine ⟨⟨O,opened,here,(jet.reg.mono (show O ⊆ jet.window from Set.inter_subset_left)).congr_of_mem
+    (fun _ hy ↦ same hy) here,?_⟩⟩
+  rw [same.iteratedFDerivWithin (𝕜:=ℝ) k here]
+  exact jet.restrict_bound opened here
+
+#print axioms RegisteredGridSpectrum.modeReady_of_entry
+
+/-- Convert a complex estimate at its native width to the real error
+observed by a mode. The width conversion is charged at the requested
+order, including when the harmonic clock is narrower. -/
+theorem ForcingJet.registered_real_component {J k : ℕ} {U Z : Set X}
+    {d : {r : ℝ // 0 < r}} {C δ price : ℝ} {z : X} {f : X → ℂ} {g : X → ℝ}
+    (jet : ForcingJet J d U Z f C) (op : IsOpen U) (inside : Z ⊆ U)
+    (hit : z ∈ Z) (hk : k ≤ J) (width : 0 < δ)
+    (read : ∀ y ∈ U, g y = (f y).re)
+    (pay : (max 1 (δ/(d:ℝ)))^k * (‖Complex.reCLM‖*C) ≤ price) :
+    Nonempty (QuarticComponentJet g z k δ price) := by
+  have re : ForcingJet J d U Z g (‖Complex.reCLM‖*C) :=
+    ForcingJet.congr op inside (ForcingJet.linear op inside Complex.reCLM jet) read
+  have scaled := ForcingJet.change_width (v:=⟨δ,width⟩) re hk
+    (Set.Subset.refl U) (Set.Subset.refl Z)
+  refine ⟨⟨U,op,inside hit,scaled.budget.1 z (inside hit),?_⟩⟩
+  rw [iteratedFDerivWithin_of_isOpen k op (inside hit)]
+  exact (scaled.budget.2.2 k le_rfl z hit).trans pay
+
+#print axioms ForcingJet.registered_real_component
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+  (site : MixedPhysicalSite κ idx n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+local notation "X" => E n
+local notation "live" => site.withMaterialPhases phase wave
+variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+
+/-- The active folded source is tested in the same grid cell that
+selected the label. The closure allows derivatives of a vanishing value. -/
+def RegisteredGridSpectrum.localSourceSet (a : Fin G.count) : Set M :=
+  let d := G.origin (mixedGridCell G.labels a)
+  {x | x ∈ ((live).chart d).source ∧ ∃ u v, foldedIntegerSource
+    ((live).forcing U V Z i d u v ((live).chart d x)) (mixedGridLabel G.labels a) ≠ 0}
+
+/-- Transfer the support of both fields to every observation neighborhood
+before evaluating the next forcing on this chosen output. -/
+theorem RegisteredGridSpectrum.uses_of_local_source
+    (w : Fin G.count → ℝ) (mean : QuarticMeanField n M)
+    (modes : Fin G.count → QuarticModeField n M)
+    (localSource : ∀ a, tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆
+      closure (RegisteredGridSpectrum.localSourceSet site phase wave G a)) :
+    let outWeight : MixedPhysicalWeight κ n M :=
+      ⟨QuarticWeight.fromComponents w mean modes, mixedGridLabel G.labels⟩
+    (live).uses outWeight ((live).forcing U V Z i) := by
+  intro outWeight b O op inside z hz a active
+  right
+  let e := (live).chart b
+  let T := e.source ∩ (e : M → X) ⁻¹' O
+  have hT : T ∈ 𝓝 (e.symm z) := by
+    have mem : e.symm z ∈ e.source := e.map_target (inside hz)
+    have atObserver : e (e.symm z) ∈ O := by rw [e.right_inv (inside hz)]; exact hz
+    exact inter_mem (e.open_source.mem_nhds mem) (e.continuousAt mem (op.mem_nhds atObserver))
+  have around : e.symm z ∈ closure (RegisteredGridSpectrum.localSourceSet site phase wave G a) := localSource a active
+  obtain ⟨x,hx,owner,u,v,read⟩ := (mem_closure_iff_nhds.mp around) T hT
+  let d := G.origin (mixedGridCell G.labels a)
+  let ep := (live).chart d
+  have hy : ep x ∈ ep.target := ep.map_source owner
+  have hit : ep.symm (ep x) ∈ e.source := by rw [ep.left_inv owner]; exact hx.1
+  have eq := (live).forcing_chart_transition U V Z i d b (ep x) u v hy hit
+    (U.materialAgreement_of_pullback site phase wave hy hit)
+    (fun _ ↦ V.materialAgreement_of_pullback site phase wave hy hit)
+    (fun _ ↦ Z.materialAgreement_of_pullback site phase wave hy hit)
+  let J := fderiv ℝ ((e : M → X) ∘ (ep.symm : X → M)) (ep x)
+  change (live).forcing U V Z i d u v (ep x) =
+    (live).forcing U V Z i b (J u) (J v) (e (ep.symm (ep x))) at eq
+  rw [ep.left_inv owner] at eq
+  refine ⟨e x,hx.2,J u,J v,?_⟩
+  apply (foldedIntegerSource_ne_zero_iff _ _).mp
+  change foldedIntegerSource ((live).forcing U V Z i b (J u) (J v) (e x))
+    (mixedGridLabel G.labels a) ≠ 0
+  rw [← eq]
+  exact read
+
+#print axioms RegisteredGridSpectrum.localSourceSet
+#print axioms RegisteredGridSpectrum.uses_of_local_source
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+open Set Function Manifold GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+open scoped BigOperators ContDiff Topology
+/-- The selected source itself, with a common point of support, decides
+between a mixed receiver and an oriented positive harmonic. In particular
+no determinant is requested at an ordinary one-letter frequency. -/
+theorem registered_selected_harmonic {n : ℕ} {κ : Type*} [DecidableEq κ]
+    {palette : Finset κ} {grade : Fin 3} {body : Set (E n)}
+    {source : E n → E n → E n → ((κ →₀ ℤ) →₀ ℝ) × ((κ →₀ ℤ) →₀ ℝ)}
+    {m : κ →₀ ℤ} (selected : m ∈ selectedReturnWordSet palette (grade.val+2) body source) :
+    2 ≤ m.support.card ∨
+    ∃ l ∈ palette, ∃ h : ℤ, 1 ≤ h ∧ h ≤ (grade.val:ℤ)+2 ∧ h ≤ 4 ∧
+      (m = Finsupp.single l h ∨ m = -Finsupp.single l h) ∧
+      ∃ z ∈ body, ∃ u v, foldedIntegerSource (source u v z) (Finsupp.single l h) ≠ 0 := by
+  classical
+  obtain ⟨nz,used,mass,z,hz,u,v,read⟩ := selectedReturnWordSet_spec selected
+  by_cases large : 2 ≤ m.support.card
+  · exact Or.inl large
+  have live := Finset.card_pos.mpr (Finsupp.support_nonempty_iff.mpr nz)
+  obtain ⟨l,only⟩ := Finset.card_eq_one.mp (show m.support.card = 1 by omega)
+  have has : l ∈ m.support := by rw [only]; simp
+  have single : m = Finsupp.single l (m l) := by
+    ext j
+    by_cases eq : l = j
+    · subst j
+      simp
+    · rw [Finsupp.single_eq_of_ne (Ne.symm eq)]
+      exact Finsupp.notMem_support_iff.mp (by rw [only]; simpa using Ne.symm eq)
+  have cost : |(m l:ℝ)| ≤ ((grade.val+2:ℕ):ℝ) := by
+    simpa only [only,Finset.sum_singleton] using mass
+  have limit : |m l| ≤ (grade.val:ℤ)+2 := by exact_mod_cast cost
+  have nonzero := Finsupp.mem_support_iff.mp has
+  apply Or.inr
+  rcases lt_or_gt_of_ne nonzero with neg | pos
+  · have eq : m = -Finsupp.single l (-(m l)) := by
+      have swap : Finsupp.single l (-(m l)) = -Finsupp.single l (m l) :=
+        map_neg (Finsupp.singleAddHom l) (m l)
+      rw [swap,neg_neg]
+      exact single
+    rw [eq,foldedIntegerSource_neg] at read
+    rw [abs_of_neg neg] at limit
+    exact ⟨l,used has,-(m l),by omega,limit,by omega,Or.inr eq,z,hz,u,v,
+      fun zero => read (by rw [zero,map_zero])⟩
+  · rw [abs_of_pos pos] at limit
+    rw [single] at read
+    exact ⟨l,used has,m l,by omega,limit,by omega,Or.inl single,z,hz,u,v,read⟩
+
+#print axioms registered_selected_harmonic
+
+open Manifold
+open scoped ContDiff
+
+/-- The quadratic pure branch is exactly a double frequency. The linear
+characters vanish before choosing any inverse. -/
+theorem registered_selected_quadratic_double
+    {n : ℕ} {κ «ι» M : Type*} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    (L : MixedPhysicalSite κ «ι» n M) (U : MixedPhysicalWeight κ n M) (cover : MixedPrimaryCover L U)
+    (zero : U.weight.mean = 0) (b : «ι») (P : Finset κ)
+    (O : Set (E n)) (m : κ →₀ ℤ)
+    (selected : m ∈ selectedReturnWordSet P 2 O (L.forcing U U U 0 b)) :
+    2 ≤ m.support.card ∨
+      ∃ l ∈ P, (m = Finsupp.single l (2 : ℤ) ∨ m = -Finsupp.single l (2 : ℤ)) ∧
+        ∃ z ∈ O, ∃ u v, foldedIntegerSource (L.forcing U U U 0 b u v z)
+          (Finsupp.single l (2 : ℤ)) ≠ 0 := by
+  have miss := selected_quadratic_label_no_single_character L U cover zero b P O m selected
+  rcases registered_selected_harmonic (grade := (0 : Fin 3)) selected with
+    many | ⟨l,hl,h,lo,hi,_,orient,active⟩
+  · exact Or.inl many
+  have ne : h ≠ 1 := by
+    intro eq
+    apply miss
+    rcases orient with pos | neg
+    · left
+      rw [pos,eq]
+      simp
+    · right
+      rw [neg,eq]
+      simp
+  have two : h = 2 := by
+    change h ≤ (0:ℤ) + 2 at hi
+    omega
+  subst h
+  exact Or.inr ⟨l,hl,orient,active⟩
+
+#print axioms registered_selected_quadratic_double
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [Fintype idx] [DecidableEq idx] [T2Space M] [CompactSpace M]
+  {L : MixedPhysicalSite κ idx n M} {U : MixedPhysicalWeight κ n M}
+  (G : RegisteredGridSpectrum L U U U 0 Cut)
+
+/-- Count only the cells that contribute at this observation. Each
+letter has at most its two orientations, even when a letter belongs
+to several cells. No estimate on all integer words is used. -/
+theorem RegisteredGridSpectrum.quadratic_single_count
+    (cover : MixedPrimaryCover L U) (zero : U.weight.mean = 0)
+    (A : Finset (Fin G.count)) (cells : Finset Cut)
+    (one : ∀ a ∈ A, (mixedGridLabel G.labels a).support.card ≤ 1)
+    (used : ∀ a ∈ A, mixedGridCell G.labels a ∈ cells) :
+    A.card ≤ ∑ c ∈ cells, 2 * (G.palette c).card := by
+  classical
+  let pick := fun a ↦ (mixedGridCell G.labels a,mixedGridLabel G.labels a)
+  let pos := fun (c : Cut) (l : κ) ↦ (c,Finsupp.single l (2:ℤ))
+  let neg := fun (c : Cut) (l : κ) ↦ (c,-Finsupp.single l (2:ℤ))
+  let both := fun c ↦ (G.palette c).image (pos c) ∪ (G.palette c).image (neg c)
+  have incl : A.image pick ⊆ cells.biUnion both := by
+    intro x hx
+    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hx
+    let c := mixedGridCell G.labels a
+    let v := mixedGridLabel G.labels a
+    have selected : v ∈ selectedReturnWordSet (G.palette c) 2 (G.body c)
+        (L.forcing U U U 0 (G.origin c)) := (mixedGridIndex G.labels a).2.property
+    rcases registered_selected_quadratic_double L U cover zero (G.origin c) (G.palette c)
+        (G.body c) v selected with many | ⟨l,hl,orient,_⟩
+    · exact False.elim (Nat.not_succ_le_self 1 (many.trans (one a ha)))
+    apply Finset.mem_biUnion.mpr
+    refine ⟨c,used a ha,Finset.mem_union.mpr ?_⟩
+    change (c,v) ∈ (G.palette c).image (pos c) ∨ (c,v) ∈ (G.palette c).image (neg c)
+    rcases orient with hp | hn
+    · exact Or.inl (Finset.mem_image.mpr ⟨l,hl,Prod.ext rfl hp.symm⟩)
+    · exact Or.inr (Finset.mem_image.mpr ⟨l,hl,Prod.ext rfl hn.symm⟩)
+  calc
+    A.card = (A.image pick).card := (Finset.card_image_of_injective A
+      (mixedGridCell_label_injective G.labels)).symm
+    _ ≤ (cells.biUnion both).card := Finset.card_le_card incl
+    _ ≤ ∑ c ∈ cells, (both c).card := Finset.card_biUnion_le
+    _ ≤ _ := by
+      refine Finset.sum_le_sum fun c _ ↦ ?_
+      rw [two_mul]
+      exact (Finset.card_union_le _ _).trans (Nat.add_le_add Finset.card_image_le Finset.card_image_le)
+
+#print axioms RegisteredGridSpectrum.quadratic_single_count
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M : Type*} {n N : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+private theorem registered_active_sum (keep : Fin N → Prop) [DecidablePred keep]
+    (A : Finset (Fin N)) (n₀ : ℕ) (t : ℝ) (f : Fin N → ℝ) (p B : ℝ)
+    (sub : ∀ a ∈ A, keep a) (size : A.card ≤ n₀)
+    (off : ∀ a, keep a → a ∉ A → f a = 0)
+    (cap : ∀ a ∈ A, t * f a ≤ p) (nn : 0 ≤ p) (fee : (n₀:ℝ)*p ≤ B) :
+    t * (∑ a with keep a, f a) ≤ B := by
+  have eq : (∑ a ∈ A, f a) = ∑ a with keep a, f a := by
+    refine Finset.sum_subset ?_ ?_
+    · intro a ha
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ a,sub a ha⟩
+    · intro a ha bad
+      exact off a (Finset.mem_filter.mp ha).2 bad
+  rw [← eq,Finset.mul_sum]
+  calc
+    _ ≤ ∑ _a ∈ A, p := Finset.sum_le_sum cap
+    _ = (A.card:ℝ)*p := by rw [Finset.sum_const,nsmul_eq_mul]
+    _ ≤ (n₀:ℝ)*p := mul_le_mul_of_nonneg_right (by exact_mod_cast size) nn
+    _ ≤ B := fee
+
+/-- Pay the two sums from the same active slots. Inactive declarations
+need no fictitious price. The cardinal bound is local to each observation. -/
+theorem quarticModeBill_of_active_prices
+    (L : MixedPhysicalSite κ idx n M) (i : Fin 4) (m : ℕ)
+    (data : QuarticComponentData n idx N) (keep : Fin N → Prop) [DecidablePred keep]
+    (prices : ∀ b z, z ∈ L.obs b →
+      ∃ (A : Finset (Fin N)) (count : ℕ) (V E₀ : ℝ),
+        (∀ a ∈ A, keep a) ∧ A.card ≤ count ∧
+        (∀ a, keep a → a ∉ A → data.packetValue b z a = 0 ∧ ∀ k ≤ m, data.packetError b z k a = 0) ∧
+        (∀ a ∈ A, (Real.sqrt L.amplitude)^(i.val+1)*data.packetValue b z a ≤ V ∧
+          ∀ k ≤ m, (Real.sqrt L.amplitude)^(i.val+1)*data.packetError b z k a ≤ E₀) ∧
+        0 ≤ V ∧ 0 ≤ E₀ ∧
+        (count:ℝ)*V ≤ L.amplitude^(((i.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.val:ℝ)/2) ∧
+        (count:ℝ)*E₀ ≤ L.amplitude^(2+1/8:ℝ)) :
+    quarticModeBill L i m data keep := by
+  intro b z hz
+  obtain ⟨A,count,V,E₀,sub,size,off,cap,hv,he,move,last⟩ := prices b z hz
+  refine ⟨registered_active_sum keep A count _ (data.packetValue b z) V _ sub size
+    (fun a ha na ↦ (off a ha na).1) (fun a ha ↦ (cap a ha).1) hv move,?_⟩
+  intro k hk
+  exact registered_active_sum keep A count _ (data.packetError b z k) E₀ _ sub size
+    (fun a ha na ↦ (off a ha na).2 k hk) (fun a ha ↦ (cap a ha).2 k hk) he last
+
+#print axioms quarticModeBill_of_active_prices
+end CriticalEmbedding.Convergence
+end
