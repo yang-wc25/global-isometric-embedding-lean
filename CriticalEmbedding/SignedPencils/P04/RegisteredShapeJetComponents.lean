@@ -10,13 +10,30 @@ remaining reference-to-leading tolerance in the native sampling theorem.
 noncomputable section
 namespace CriticalEmbedding.SignedPencils.P04
 open Set Filter Topology Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Endpoint CriticalEmbedding.Installation CriticalEmbedding.Installation.TerminalShapeBudget
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Installation.DonorGramJets
 open CriticalEmbedding.Convergence CriticalEmbedding.Correction.IntegerCarriers CriticalEmbedding.Phase1
-open scoped ContDiff Matrix.Norms.Elementwise BigOperators
+open scoped ContDiff Matrix.Norms.Elementwise BigOperators Classical
+
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+set_option synthInstance.maxSize 4096
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+private local instance tensorLineNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tensorLineSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance heldTensorNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldTensorSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance heldDerivativeNorm {n q : ℕ} :
+    NormedAddCommGroup (Eu n →L[ℝ] HeldShapeTensor n q) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldDerivativeSpace {n q : ℕ} :
+    NormedSpace ℝ (Eu n →L[ℝ] HeldShapeTensor n q) := inferInstance
 
 variable {n q m s d p v : ℕ} {S F Reg Lab Donor Copy : Type*}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -60,6 +77,31 @@ theorem registeredReferenceShape_spatial_jet_components
   · change fderiv ℝ actual y = R.comp (fderiv ℝ ordinary y + fderiv ℝ old y + fderiv ℝ packet y)
     rw [heq,(R.hasFDerivAt.comp y hdiff).fderiv]
 
+private local instance (priority := 2500) tensorReaderNorm {n q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (NativeHeldTensorJet n q →L[ℝ] ((A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))) :=
+  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
+    (E := NativeHeldTensorJet n q) (F := (A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))
+
+private theorem read_three_tensor_dist {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (R : X →L[ℝ] Y) (o d g a b c : X) :
+    dist (R (o+d+g)) (R (a+b+c)) ≤ ‖R‖ * (dist o a + dist d b + dist g c) := by
+  have rearrange : (o+d+g)-(a+b+c) = (o-a)+(d-b)+(g-c) := by abel
+  rw [dist_eq_norm, ← map_sub, rearrange]
+  refine (R.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg R))
+  simp only [dist_eq_norm]
+  exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
+
+private theorem read_jet_dist {X Y U : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (R : (X × (U →L[ℝ] X)) →L[ℝ] (Y × (U →L[ℝ] Y)))
+    (o d g a b c : X × (U →L[ℝ] X)) (y : Y × (U →L[ℝ] Y)) (hy : y = R (o+d+g)) :
+    dist y (R (a+b+c)) ≤ ‖R‖ * (dist o a + dist d b + dist g c) := by
+  subst y
+  exact read_three_tensor_dist (X := X × (U →L[ℝ] X)) (Y := Y × (U →L[ℝ] Y)) R o d g a b c
+
 /-- Pay the complete shape and stress derivative discrepancy by the
 three actual material summands. The constant is the norm of the fixed
 registered stress and target reading in those same operator norms. -/
@@ -83,13 +125,8 @@ theorem registeredReferenceShape_jet_discrepancy
   let d := physicalShapeJetAt old y
   let g := physicalShapeJetAt packet y
   have he := registeredReferenceShape_spatial_jet_components j T w f rows slots b P first y hO hF hP
-  change physicalShapeJetAt actual y = R (o+d+g) at he
-  rw [he,dist_eq_norm,← map_sub]
-  have rearrange : (o+d+g)-(O+B+G) = (o-O)+(d-B)+(g-G) := by abel
-  rw [rearrange]
-  refine (R.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg R))
-  simp only [dist_eq_norm]
-  exact (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+  exact read_jet_dist (X := HeldShapeTensor n q) (Y := S →L[ℝ] F) (U := Eu n)
+    R o d g O B G (physicalShapeJetAt actual y) he
 
 end CriticalEmbedding.SignedPencils.P04
 

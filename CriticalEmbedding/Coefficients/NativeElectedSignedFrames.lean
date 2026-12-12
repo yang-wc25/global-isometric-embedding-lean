@@ -90,7 +90,7 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
-open Endpoint SignedPencils.P04
+open _root_.CriticalEmbedding.Endpoint SignedPencils.P04
 open SmallEndpoint Equatorial GlobalPolynomialEndpoint AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
@@ -160,7 +160,7 @@ local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (A
 local notation "bound₄" => (fun i x => And.right ((And.left (And.right fields)) i x))
 local notation "unit₄" => And.left (And.right (And.right (And.right (And.right fields))))
 
-local notation "data₁" => CriticalEmbedding.Endpoint.innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => _root_.CriticalEmbedding.Endpoint.innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak mem₄
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄
@@ -168,7 +168,7 @@ local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ 
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := CriticalEmbedding.Endpoint.innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let recipe := _root_.CriticalEmbedding.Endpoint.innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
   let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -186,7 +186,7 @@ local notation "Amb" => ReferenceAmbient n
 
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
   (parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
 local notation "rot₀" => materialRawDecode (n := n) parameter
@@ -217,7 +217,7 @@ theorem exists_signed_placed_frame (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
       ContMDiffOn IM 𝓘(ℝ,CriticalEmbedding.E ((2*n-1)-n) →L[ℝ] Amb) ∞ observer patch ∧
       (∀ x∈patch,observer x=(Nrm x).subtypeL.comp (basis x).toContinuousLinearEquiv.toContinuousLinearMap) ∧
     ∃ S : ∀ x,CriticalEmbedding.E ((«D».beforePulse+1)+((2*n-1)-n)) →ₗᵢ[ℝ] normalSpace (I := IM) graph₀ x,
-      recipeInitialColumns names graph₀ S (graphCols).weak=graphCols ∧
+      _root_.CriticalEmbedding.Endpoint.recipeInitialColumns names graph₀ S (graphCols).weak=graphCols ∧
       ∀ (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y∈(extChartAt IM c).target),
         let inv := (extChartAt IM c).symm
         let point := fun v : Model => center+(s:ℝ) • v
@@ -229,9 +229,9 @@ theorem exists_signed_placed_frame (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
         let H := materialChartDebit debit inv
         let L := fun v : Model => splitAt (inv v)
         let packet := NativeStress.ElectedRows.PacketColumns.carriedMainPacket T H L id
-        let carry := recipeCarriedAxes graph₀ S endState endCarry
+        let carry := _root_.CriticalEmbedding.Endpoint.recipeCarriedAxes graph₀ S endState endCarry
         let pulseVector := fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
-        let F := recipeTerminalFrame names data₁ fraction inv point (fun u => carry (inv (point u))) pulseVector
+        let F := _root_.CriticalEmbedding.Endpoint.recipeTerminalFrame names data₁ fraction inv point (fun u => carry (inv (point u))) pulseVector
         let full := installedFrameContraction b hx (fun v w =>
           F.model strength point y v w + F.reader strength y (packetAcceleration packet center s y v w))
         ElectedPencilAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) materialRad baseField b ord₄ imm parameter mark full.ker ∧
