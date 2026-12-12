@@ -180,6 +180,89 @@ theorem reached_priced_quartic_weights_of_components [T2Space M]
   intro i b z hz
   exact components.prices i b z hz
 
+/-- A single priced response can be read at a finer derivative scale
+before the other responses are assembled. Its original carrier domains,
+complex transport identities and paid error terms are unchanged. -/
+private def price_weight_at_exit_width
+    {i : Fin 4} {H : Tensor} {W : QuarticWeight n M} {F : M → Y}
+    {e : OpenPartialHomeomorph M X} {z : X} {m : ℕ} {t σ h v w K L : ℝ}
+    (cost : QuarticWeightPrices i H W F e z m t σ h v K L)
+    (hh : 0 ≤ h) (hw : 0 < w) (fit : w ≤ v) (positive : 0 ≤ K) :
+    QuarticWeightPrices i H W F e z m t σ h w K L := by
+  have jet {j : ℕ} {a b : ℝ} (ha : 0 ≤ a) (paid : v^j * a ≤ b) : w^j * a ≤ b :=
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hw.le fit j) ha).trans paid
+  have native {f : M → Y} {b : ℝ} (paid : NativePacketBound e z (m+2) v f b) :
+      NativePacketBound e z (m+2) w f b :=
+    ⟨paid.1,fun j hj ↦ jet (norm_nonneg _) (paid.2 j hj)⟩
+  have fee : v^(-3*(i.val:ℝ)/2) ≤ w^(-3*(i.val:ℝ)/2) := by
+    rw [neg_mul,neg_div,Real.rpow_neg hw.le,Real.rpow_neg (hw.le.trans fit)]
+    exact inv_anti₀ (Real.rpow_pos_of_pos hw _) (Real.rpow_le_rpow hw.le fit (by positivity))
+  refine ⟨cost.meanPrice,cost.packetPrice,cost.errorPrice,native cost.mean,
+    fun j ↦ native (cost.packet j),?_,cost.error,?_⟩
+  · exact cost.degree.trans (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left fee (Real.rpow_nonneg hh _)) positive)
+  · intro k hk a d
+    obtain ⟨slot⟩ := cost.slot k hk a d
+    exact ⟨⟨slot.window,slot.isOpen,slot.mem,slot.carrier,slot.principal,slot.transport,
+      slot.nonzero,slot.demodulated,slot.meanFee,slot.transportFee,slot.meanRegular,
+      slot.transportRegular,jet (norm_nonneg _) slot.meanBound,
+      fun j ↦ jet (norm_nonneg _) (slot.transportBound j),slot.total⟩⟩
+
+/-- Read the first three responses at the sampling scale and the final
+response at the outgoing scale. Only the former are narrowed. All four
+use the same smoothed pair and physical fields of the installed state. -/
+theorem physicalQuarticPacketSolve_of_two_widths [T2Space M]
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
+    (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
+    (windows : FeedbackMaterialWindows A κ) (U V Z T : QuarticWeight n M)
+    (budget : 4*(16:ℝ) ≤ (B.block r).velocityPrice ∧
+      4*16+(2:ℝ)^(B.block (r+1)).grade*(10*16^2) ≤ (B.block r).comparisonPrice) :
+    let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+    let w := p.amplitude^(blockExponent r + 2*(blockExponent r/8192))
+    let solve := fun (i : Fin 4) (H : Tensor) (v K : ℝ) (W : QuarticWeight n M) ↦
+      QuarticComponentSolve site.chart site.obs i H site.reference (B.block (r+1)).grade
+        (Real.sqrt site.amplitude) site.σ site.amplitude v K K {W}
+    solve 0 0 site.δ 1 U →
+    solve 1 (quarticSecondForcing site.demand U) site.δ 5 V →
+    solve 2 (quarticThirdForcing U V) site.δ 5 Z →
+    solve 3 (quarticFourthForcing U V Z) w 5 T →
+    PhysicalQuarticPacketSolve A c s hs B.block g Fstar ((s:ℝ)*μ) r (blockExponent r/8192) p := by
+  intro site w solve first second third fourth
+  have hw : 0 < w := Real.rpow_pos_of_pos p.positive _
+  have fit : w ≤ site.δ := by
+    change p.amplitude^(blockExponent r + 2*(blockExponent r/8192)) ≤
+      p.amplitude^(blockExponent r + 2*sampling.β)
+    exact Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by linarith only [sampling.fine_width])
+  let W : Fin 4 → QuarticWeight n M := ![U,V,Z,T]
+  refine ⟨QuarticPacketFamily.ofWeights W,?_⟩
+  intro a z hz
+  change z ∈ site.obs a at hz
+  have read {i : Fin 4} {H : Tensor} {v K : ℝ} {R : QuarticWeight n M}
+      (raw : solve i H v K R) (narrow : w ≤ v) (limit : K ≤ 16) :
+      Nonempty (QuarticWeightPrices i H R site.reference (site.chart a) z (B.block (r+1)).grade
+        (Real.sqrt site.amplitude) site.σ site.amplitude w 16 16) := by
+    obtain ⟨R',member,paid⟩ := QuarticComponentSolve.exists_weight raw
+    have eq : R' = R := member
+    subst R'
+    obtain ⟨bill⟩ := paid a z hz
+    exact ⟨price_weight_at_exit_width (bill.enlarge site.positive.le (hw.le.trans narrow) limit limit)
+      site.positive.le hw narrow (by norm_num)⟩
+  refine ⟨quarticPacketPrices_of_weightPrices W site.demand site.reference (site.chart a) z
+    (B.block r) (B.block (r+1)).grade (Real.sqrt site.amplitude) site.σ site.amplitude w
+    16 16 (by norm_num) budget.1 budget.2 ?_⟩
+  intro i
+  suffices h : Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights W).forcing site.demand i)
+      (W i) site.reference (site.chart a) z (B.block (r+1)).grade
+      (Real.sqrt site.amplitude) site.σ site.amplitude w 16 16) from h.some
+  fin_cases i
+  · exact read first fit (by norm_num)
+  · exact read second fit (by norm_num)
+  · exact read third fit (by norm_num)
+  · exact read fourth le_rfl (by norm_num)
+
+#print axioms physicalQuarticPacketSolve_of_two_widths
+
 end ActualSite
 
 section Stages
@@ -784,6 +867,108 @@ def ReachedFeedbackComponents (A : BufferedScalarAtlas «ι» n M) (B : Physical
       Nonempty (FeedbackComponentWeights
         (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows)
         (B.block (r+1)).grade (K r) (fee r))
+
+/-- Select the priced response and restrict its output set to that very
+response. The next forcing may inspect both its membership and its prices. -/
+private theorem select_quartic_component_response
+    {chart : «ι» → OpenPartialHomeomorph M X} {obs : «ι» → Set X} {i : Fin 4} {H : Tensor} {F : M → Y}
+    {m : ℕ} {t σ h δ K fee : ℝ} {out : Set (QuarticWeight n M)}
+    (raw : QuarticComponentSolve chart obs i H F m t σ h δ K fee out) :
+    ∃ W ∈ out, QuarticComponentSolve chart obs i H F m t σ h δ K fee {W} ∧
+      ∀ b, ∀ z ∈ obs b, Nonempty (QuarticWeightPrices i H W F (chart b) z m t σ h δ K fee) := by
+  classical
+  obtain ⟨count,data,means,modes,output,move,err,⟨P,hP,ready⟩,modal⟩ := raw
+  choose V hv good using modal P hP ready
+  let W := QuarticWeight.fromComponents data.wavelength P V
+  refine ⟨W,output ⟨P,hP,V,hv,rfl⟩,?_,?_⟩
+  · refine ⟨count,data,{P},fun _ a ↦ {V a},?_,move,err,⟨P,rfl,ready⟩,?_⟩
+    · rintro Z ⟨Q,hQ,U,hU,eq⟩
+      have eqQ : Q = P := hQ
+      have eqU : U = V := funext fun a ↦ hU a
+      subst Q U
+      exact eq
+    · intro _ _ _ a
+      exact ⟨V a,rfl,good a⟩
+  · intro b z hz
+    exact ⟨data.weightPricesOfComponents (i:=i) P V ready good
+      (fun a y hy ↦ ⟨move a y hy,err a y hy⟩) b z hz⟩
+
+/-- Realize all four adaptive output sets on the given material windows.
+The first three membership statements refer to the assembled global fields
+that occur in the later equations, even for nonsingleton output sets. -/
+theorem reached_component_weights_of_adaptive_solves
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {g : MetricData} {Fstar : M → Y} (smooth : ContMDiff IM IY ∞ Fstar)
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : «ι» → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
+    {r : ℕ} (sampling : PhysicalFeedbackParameters n r) {p : State} (windows : FeedbackMaterialWindows A κ)
+    {K fee : Fin 4 → ℝ≥0} {selected : QuarticWeightSelections (QuarticWeight n M)}
+    (raw : PhysicalQuarticComponentSolves A c s hs B.block g Fstar ((s:ℝ)*μ) r sampling.β p K fee selected) :
+    let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
+    ∃ parts : FeedbackComponentWeights site (B.block (r+1)).grade K fee,
+      parts.weights 0 ∈ selected.primary ∧
+      parts.weights 1 ∈ selected.second (parts.weights 0) ∧
+      parts.weights 2 ∈ selected.third (parts.weights 0) (parts.weights 1) := by
+  classical
+  intro site
+  obtain ⟨first,second,third,fourth⟩ := raw
+  obtain ⟨U,hU,sU,pU⟩ := select_quartic_component_response first
+  obtain ⟨V,hV,sV,pV⟩ := select_quartic_component_response (second U hU pU)
+  obtain ⟨Z,hZ,sZ,pZ⟩ := select_quartic_component_response (third U hU V hV pU pV)
+  obtain ⟨T,_,sT,_⟩ := select_quartic_component_response (fourth U hU V hV Z hZ pU pV pZ)
+  let W : Fin 4 → QuarticWeight n M := ![U,V,Z,T]
+  have solved (i : Fin 4) : QuarticComponentSolve site.chart site.obs i
+      ((QuarticPacketFamily.ofWeights W).forcing site.demand i) site.reference (B.block (r+1)).grade
+      (Real.sqrt site.amplitude) site.σ site.amplitude site.δ (K i) (fee i) {W i} := by
+    fin_cases i
+    · exact sU
+    · exact sV
+    · exact sZ
+    · exact sT
+  choose count data means modes output move err meanSol modeSol using solved
+  choose P hp ready using meanSol
+  choose V₀ hv modal using fun i ↦ modeSol i (P i) (hp i) (ready i)
+  have eq : (fun i ↦ QuarticWeight.fromComponents (data i).wavelength (P i) (V₀ i)) = W :=
+    funext fun i ↦ output i ⟨P i,hp i,V₀ i,hv i,rfl⟩
+  have coupled (i : Fin 4) : (data i).MeanReady site.chart site.obs
+      ((QuarticPacketFamily.ofWeights
+        (fun a ↦ QuarticWeight.fromComponents (data a).wavelength (P a) (V₀ a))).forcing site.demand i)
+      site.reference site.σ site.δ (B.block (r+1)).grade (P i) := by
+    rw [eq]
+    exact ready i
+  let parts : FeedbackComponentWeights site (B.block (r+1)).grade K fee :=
+    ⟨count,data,P,V₀,coupled,modal,move,err⟩
+  have same : parts.weights = W := eq
+  refine ⟨parts,?_⟩
+  rw [same]
+  exact ⟨hU,hV,hZ⟩
+
+/-- Preserve the windows selected on the executed prefix, including the
+sampling exponent and all four installed prices. -/
+theorem reachedFeedbackComponents_of_histories
+    {J S F Cut : Type*} [DecidableEq Cut] [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : «ι» → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
+    {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
+    (supply : ReachedMixedFeedbackHistory (κ:=κ) (Cut:=Cut) (q:=q) j dual basis A B depth g Fstar smooth
+      μ hμ hμ₁ c s hs K fee analytic sampling ρ hρ h hp hsmall L α rowPrice) :
+    ReachedFeedbackComponents (κ:=κ) A B depth g Fstar smooth
+      μ hμ hμ₁ c s hs K fee analytic sampling ρ hρ h hp hsmall L α rowPrice := by
+  intro r p reached std entry low source passes rows hessian
+  obtain ⟨windows,⟨history⟩⟩ := supply r p reached std entry low source passes rows hessian
+  obtain ⟨fields,raw⟩ := reached_quartic_components_of_history j dual basis A B c s hs g Fstar smooth
+    μ hμ hμ₁ r (depth r) (sampling r) p (K r) (fee r) windows history
+  obtain ⟨parts,_⟩ := reached_component_weights_of_adaptive_solves (B:=B) (μ:=μ)
+    smooth hμ hμ₁ (sampling r) windows raw
+  exact ⟨windows,⟨parts⟩⟩
+
+#print axioms reached_component_weights_of_adaptive_solves
+#print axioms reachedFeedbackComponents_of_histories
 
 /-- The original component equations suffice for the continuation's
 individual weight prices, including for pure returns. -/
