@@ -726,12 +726,14 @@ theorem packetDerivativeReads (curve : ℝ → V →ₗ[ℝ] (Fin h → ℝ))
       intro Q S
       funext i
       apply (single (Q+S) i).unique
-      simpa only [map_add,Pi.add_apply] using (single Q i).add (single S i)
+      simp only [map_add, Pi.add_apply]
+      exact (single Q i).add (single S i)
     map_smul' := by
       intro c Q
       funext i
       apply (single (c • Q) i).unique
-      simpa only [map_smul,Pi.smul_apply,smul_eq_mul] using (single Q i).const_mul c }
+      simp only [map_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+      exact (single Q i).const_mul c }
   refine ⟨speed.toContinuousLinearMap,?_⟩
   intro Q e
   exact (hd Q e).unique (HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => (single Q i).const_mul (e i)))
