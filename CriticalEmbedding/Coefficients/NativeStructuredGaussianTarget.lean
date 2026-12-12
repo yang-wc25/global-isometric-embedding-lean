@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
+import CriticalEmbedding.Coefficients.NativePhysicalCubicCoordinates
+import CriticalEmbedding.Coefficients.NativePaidCubicMinors
 import CriticalEmbedding.SignedPencils.P04.SecondMaterialCubicElection
 
 /-! The four independent structured target matrices for the angular derivative
@@ -14,7 +15,6 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
-
 
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
@@ -35,6 +35,56 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+section StructuredEntries
+open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+open scoped Matrix.Norms.Elementwise
+
+private theorem structured_of_cubic_entries {P V I G : Type*} [Fintype I] [Fintype G]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (bare : P → CubicGroupObservation V G) (shift : G × Fin 2 → Fin 2 → CubicRankMatrix)
+    (X : G → Fin 2 → Matrix I (Fin 96) ℝ) (F : P → G → Fin 2 → Matrix I (Fin 96) ℝ)
+    (q : P) (sm : ContDiff ℝ ∞ bare) (onto : Surjective (fderiv ℝ bare q))
+    (entry : ∀ p i ν σ c a,(((0:V),shift)+bare p).2 (i,σ) ν c a = ((X i ν).transpose * F p i σ) c a) :
+    let observe (p : P) := ((bare p).1,fun i : G =>
+      physicalCubicTarget (columnsOfRealImag (X i 0) (X i 1)) (columnsOfRealImag (F p i 0) (F p i 1)))
+    ContDiff ℝ ∞ observe ∧ Surjective (fderiv ℝ observe q) := by
+  intro observe
+  let full (p : P) : CubicGroupObservation V G := ((0:V),shift)+bare p
+  have ident : observe=(cubicValueAndStructured V G) ∘ full := by
+    funext p
+    refine Prod.ext ?_ (funext fun i => ?_)
+    · change (bare p).1=0+(bare p).1
+      exact (zero_add _).symm
+    · symm
+      change cubicStructuredReading (fun ν σ => (full p).2 (i,σ) ν)=_
+      apply cubicStructuredReading_physical
+      have tab : (fun ν σ => (full p).2 (i,σ) ν) =
+          ![![(X i 0).transpose*F p i 0,(X i 0).transpose*F p i 1],
+            ![(X i 1).transpose*F p i 0,(X i 1).transpose*F p i 1]] := by
+        funext ν σ
+        fin_cases ν <;> fin_cases σ
+        · exact Matrix.ext (entry p i 0 0)
+        · exact Matrix.ext (entry p i 0 1)
+        · exact Matrix.ext (entry p i 1 0)
+        · exact Matrix.ext (entry p i 1 1)
+      rw [tab,contractionReadings_physical]
+  have sf : ContDiff ℝ ∞ full := contDiff_const.add sm
+  have df : HasFDerivAt full (fderiv ℝ bare q) q :=
+    (sm.differentiable (by simp) q).hasFDerivAt.const_add ((0:V),shift)
+  rw [ident]
+  refine ⟨(cubicValueAndStructured V G).contDiff.comp sf,cubicValueAndStructured_fderiv full q df.differentiableAt ?_⟩
+  rw [df.fderiv]
+  exact onto
+
+end StructuredEntries
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -42,9 +92,6 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
-local notation "Arr" => FourColumnFamily n Amb
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
@@ -60,82 +107,36 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 
 open CategoryTheory
 open scoped Manifold
 
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
-
-local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-
-local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
-
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
 open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
-
 
 open SignedPencils.P04
 open scoped Matrix.Norms.Elementwise
 
-local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
-local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
-local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
-  (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
-
-
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -143,10 +144,9 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
     (M × Icc (0:ℝ) 1) × Torus (n/20)}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
-local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
-local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
-local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
+local notation:max "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation:max "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
+local notation:max "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
@@ -199,11 +199,12 @@ theorem MaterialKernelPatch.physical_cubic_structured_submersion (hf : ∀ j,Con
   let col (i : Fin N) (j : Label) := P.cubicMask s j • markedCubicColumn
     (fun k => kernelForm (Forms s) (C₀ q s hs imm) ((group i).leftVector k))
     (fun ν => ((group i).rightPair ν : Cov)) (P.cubicBeta s j)
-  let offset (i : Fin N × Fin 2) (ν : Fin 2) (c a : Fin 96) :=
+  let offset : Fin N × Fin 2 → Fin 2 → CubicRankMatrix := fun i ν c a =>
     paidNormalCovector names (e i) (fastHeldRows «D» raw z d δ C code x (Y i.1 a) v.2
       (mvfderiv IM (masterSlowMap axis raw) x (direction i.1 ν c)))
-  let bare (p : Parameter) := ((fun j : Label => H p j 0),maskedCubicReadings Λ col (fun j => H p j 1))
-  let full := fun p : Parameter => (0,offset)+bare p
+  let bare (p : Parameter) : CubicGroupObservation (Label → Nrm x) (Fin N) :=
+    ((fun j : Label => H p j 0),maskedCubicReadings Λ col (fun j => H p j 1))
+  let full := fun p : Parameter => ((0 : Label → Nrm x),offset)+bare p
   have entry (p : Parameter) (i : Fin N) (ν σ : Fin 2) (c a : Fin 96) :
       (full p).2 (i,σ) ν c a = ((X i ν).transpose * fcols p i σ) c a := by
     rw [position_covector_matrix]
@@ -218,30 +219,15 @@ theorem MaterialKernelPatch.physical_cubic_structured_submersion (hf : ∀ j,Con
     simp only [physicalFastCovector,LinearMap.add_apply,LinearMap.comp_apply,LinearMap.sum_apply,
       LinearMap.smul_apply,ContinuousLinearMap.coe_coe,smul_eq_mul,weak,
       physicalHeldCovectors_apply «D» raw z d δ C code hf,offset,row]
-  let V := Label → Nrm x
-  have ident : observe=(cubicValueAndStructured V (Fin N)) ∘ full := by
-    funext p
-    refine Prod.ext ?_ (funext fun i => ?_)
-    · change (fun j : Label => H p j 0)=0+(fun j => H p j 0)
-      exact (zero_add _).symm
-    · symm
-      apply cubicStructuredReading_physical
-      have tab : (fun ν σ => (full p).2 (i,σ) ν) =
-          ![![(X i 0).transpose*fcols p i 0,(X i 0).transpose*fcols p i 1],
-            ![(X i 1).transpose*fcols p i 0,(X i 1).transpose*fcols p i 1]] := by
-        funext ν σ
-        fin_cases ν <;> fin_cases σ <;> exact Matrix.ext (entry p i _ _)
-      rw [tab,contractionReadings_physical]
   have Hsmooth := materialPairRead_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray v
   have component (i : Fin 2) : ContDiff ℝ ∞ (fun p : Parameter => fun j : Label => H p j i) :=
     contDiff_pi.mpr (fun j => (contDiff_apply ℝ _ i).comp ((contDiff_apply ℝ _ j).comp Hsmooth))
   have sb : ContDiff ℝ ∞ bare := (component 0).prodMk ((maskedCubicReadings Λ col).contDiff.comp (component 1))
-  have sf' : ContDiff ℝ ∞ full := contDiff_const.add sb
-  have db := P.signed_cubic_raw_derivative b imm q s hs regular onto τ sign S group free
-  have df : HasFDerivAt full (fderiv ℝ bare q) q := db.1.const_add (0,offset)
-  rw [ident]
-  exact ⟨(cubicValueAndStructured V (Fin N)).contDiff.comp sf',
-    cubicValueAndStructured_fderiv full q df.differentiableAt (df.fderiv.symm ▸ db.2)⟩
+  exact structured_of_cubic_entries bare offset X fcols q sb
+    (P.signed_cubic_raw_derivative b imm q s hs regular onto τ sign S group free).2 entry
 
-end Patch
+end MaterialPatchProofs
+
+#print axioms MaterialKernelPatch.physical_cubic_structured_submersion
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
