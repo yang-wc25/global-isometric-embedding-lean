@@ -334,8 +334,102 @@ private theorem assemble_angular_rows {Z : Type*} [NormedAddCommGroup Z] [Normed
   filter_upwards [piv,chart] with z hp he
   exact (schur_zero_iff_ordinary B (operator z) hp two).symm.trans ((zero z).symm.trans he)
 
-set_option maxHeartbeats 2400000 in
+set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
+private theorem assemble_schur_angular_chart
+    (A : P → X →L[ℝ] X →L[ℝ] H) (U : Set P) (c : P)
+    (K : Submodule ℝ X) (ξ : ℝ → X) (r : ℝ → Fin 2 → X)
+    (l : ℝ → Fin 2 → H) (t₀ : ℝ) (B : X →L[ℝ] H)
+    (N : K →L[ℝ] (B.ker →L[ℝ] B.rangeᗮ)) (onto : Surjective N)
+    (dim : finrank ℝ N.ker + 4 = finrank ℝ K) (two : finrank ℝ B.ker = 2)
+    (field : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)),z.1.1 ∈ U ∧
+      ContDiffAt ℝ ∞ (fun w : (P×ℝ)×K => A w.1.1 (ξ w.1.2+(w.2:X))) z)
+    (piv : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)), (rankQBlockA B (A z.1.1 (ξ z.1.2+(z.2:X)))).IsInvertible)
+    (derivative : HasFDerivAt (fun k : K => rankQSchur B (A c (ξ t₀+(k:X)))) N 0)
+    (zeroLine : ∀ᶠ t in 𝓝 t₀,rankQSchur B (A c (ξ t+((0:K):X)))=0)
+    (oldRows : ∀ᶠ t in 𝓝 t₀,
+      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
+      (∀ i,A c (ξ t+((0:K):X)) (r t i)=0) ∧ ∀ i x,⟪l t i,A c (ξ t+((0:K):X)) x⟫_ℝ=0) :
+    angularRowChart
+      (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N := by
+  let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
+  let S (z : (P×ℝ)×K) := rankQSchur B (operator z)
+  have localS : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)), ContDiffAt ℝ ∞ S z :=
+    (field.and piv).mono fun z hz => (rankQSchur_contDiffAt B (operator z) hz.2).comp z hz.1.2
+  exact assemble_angular_rows (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N onto
+    dim B two S localS derivative zeroLine field piv (fun _ => Iff.rfl) oldRows
+
+set_option maxHeartbeats 1100000 in
+set_option backward.isDefEq.respectTransparency false in
+private theorem ordinary_rows_at_pivot
+    (A : P → X →L[ℝ] X →L[ℝ] H) (U : Set P) (openU : IsOpen U) (c : P) (hc : c∈U)
+    (sA : ContDiffOn ℝ ∞ A U) (K : Submodule ℝ X) (ξ : ℝ → X) (r : ℝ → Fin 2 → X)
+    (l : ℝ → Fin 2 → H) (t₀ : ℝ) (sq : finrank ℝ X=finrank ℝ H)
+    (B : X →L[ℝ] H) (N : K →L[ℝ] (B.ker →L[ℝ] B.rangeᗮ))
+    (hB : A c (ξ t₀) = B)
+    (hN : N = (rankQNormalBlock B).comp ((A c).comp K.subtypeL))
+    (onto : Surjective N)
+    (reference : ∀ᶠ t in 𝓝 t₀,
+      ContDiffAt ℝ ∞ ξ t ∧ (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧ finrank ℝ (A c (ξ t)).ker=2 ∧
+      (∀ i,A c (ξ t) (r t i)=0) ∧ ∀ i x,⟪l t i,A c (ξ t) x⟫_ℝ=0) :
+    angularRowChart
+      (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N := by
+  let center : (P×ℝ)×K := ((c,t₀),0)
+  let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
+  let S (z : (P×ℝ)×K) := rankQSchur B (operator z)
+  have op₀ (t : ℝ) : operator ((c,t),0)=A c (ξ t) :=
+    congrArg (fun x : X => A c x) (add_zero (ξ t))
+  have zeroBase : operator center=B := (op₀ t₀).trans hB
+  have pi₀ : (rankQBlockA B B).IsInvertible := by
+    rw [rankQBlockA_self]
+    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  have field : ∀ᶠ z in 𝓝 center,z.1.1∈U ∧ ContDiffAt ℝ ∞ operator z := by
+    have c₁ : ContinuousAt (fun z : (P×ℝ)×K => z.1.1) center := continuousAt_fst.comp continuousAt_fst
+    have c₂ : ContinuousAt (fun z : (P×ℝ)×K => z.1.2) center := continuousAt_snd.comp continuousAt_fst
+    filter_upwards [c₁.tendsto.eventually (openU.mem_nhds hc),c₂.tendsto.eventually reference] with z hz ht
+    exact ⟨hz,((sA.contDiffAt (openU.mem_nhds hz)).comp z (contDiffAt_fst.comp z contDiffAt_fst)).clm_apply
+      ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))⟩
+  have piv : ∀ᶠ z in 𝓝 center,(rankQBlockA B (operator z)).IsInvertible := by
+    have cont := (rankQBlockA_contDiff B).continuous.continuousAt.comp field.self_of_nhds.2.continuousAt
+    have pivBase : (rankQBlockA B (operator center)).IsInvertible := by
+      rw [zeroBase]
+      exact pi₀
+    exact cont.eventually pivBase.eventually_nhds
+  let inject : K →L[ℝ] (X →L[ℝ] H) := (A c).comp K.subtypeL
+  have op_eq (k : K) : operator ((c,t₀),k)=B+inject k :=
+    ((A c).map_add (ξ t₀) (k : X)).trans
+      (congrArg (fun T : X →L[ℝ] H => T + inject k) hB)
+  have derivative : HasFDerivAt (fun k => S ((c,t₀),k)) N 0 := by
+    have eqCurve : (fun k : K => S ((c,t₀),k)) =
+        (fun k : K => rankQSchur B (B+inject k)) :=
+      funext fun k => congrArg (rankQSchur B) (op_eq k)
+    rw [eqCurve,hN]
+    exact rankQSchur_hasFDerivAt_add_packet B inject
+  have two : finrank ℝ B.ker=2 := by
+    rw [← hB]
+    exact reference.self_of_nhds.2.2.2.1
+  let central (t : ℝ) : (P×ℝ)×K := ((c,t),0)
+  have cc : Continuous central := (continuous_const.prodMk continuous_id).prodMk continuous_const
+  have pivotLine : ∀ᶠ t in 𝓝 t₀,(rankQBlockA B (operator ((c,t),0))).IsInvertible :=
+    (cc.tendsto t₀).eventually piv
+  have zeroLine : ∀ᶠ t in 𝓝 t₀,S ((c,t),0)=0 := by
+    filter_upwards [reference,pivotLine] with t ht hp
+    apply (schur_zero_iff_ordinary B (operator ((c,t),0)) hp two).mpr
+    rw [op₀ t]
+    exact ht.2.2.2.1
+  have oldRows : ∀ᶠ t in 𝓝 t₀,
+      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
+      (∀ i,operator ((c,t),0) (r t i)=0) ∧ ∀ i x,⟪l t i,operator ((c,t),0) x⟫_ℝ=0 := by
+    filter_upwards [reference] with t ht
+    rw [op₀ t]
+    exact ⟨ht.2.1,ht.2.2.1,ht.2.2.2.2⟩
+  exact assemble_schur_angular_chart A U c K ξ r l t₀ B N onto
+    (original_angular_free_dimension B K N onto sq two) two field piv derivative zeroLine oldRows
+
+set_option maxHeartbeats 900000 in
 /-- Every nearby ordinary angle in the full pivot slice has a unique free
 coordinate. At free coordinate zero the central time curve, both right
 vectors and both left vectors agree exactly with the input germ. -/
@@ -352,49 +446,7 @@ theorem original_ordinary_free_angle_rows
     let N := (rankQNormalBlock B).comp ((A c).comp K.subtypeL)
     angularRowChart (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N := by
   intro B N
-  let center : (P×ℝ)×K := ((c,t₀),0)
-  let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
-  let S (z : (P×ℝ)×K) := rankQSchur B (operator z)
-  have zeroBase : operator center=B := by simp [operator,center,B]
-  have pi₀ : (rankQBlockA B B).IsInvertible := by
-    rw [rankQBlockA_self]
-    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
-  have field : ∀ᶠ z in 𝓝 center,z.1.1∈U ∧ ContDiffAt ℝ ∞ operator z := by
-    have c₁ : ContinuousAt (fun z : (P×ℝ)×K => z.1.1) center := continuousAt_fst.comp continuousAt_fst
-    have c₂ : ContinuousAt (fun z : (P×ℝ)×K => z.1.2) center := continuousAt_snd.comp continuousAt_fst
-    filter_upwards [c₁.tendsto.eventually (openU.mem_nhds hc),c₂.tendsto.eventually reference] with z hz ht
-    exact ⟨hz,((sA.contDiffAt (openU.mem_nhds hz)).comp z (contDiffAt_fst.comp z contDiffAt_fst)).clm_apply
-      ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))⟩
-  have piv : ∀ᶠ z in 𝓝 center,(rankQBlockA B (operator z)).IsInvertible := by
-    have cont := (rankQBlockA_contDiff B).continuous.continuousAt.comp field.self_of_nhds.2.continuousAt
-    have pivBase : (rankQBlockA B (operator center)).IsInvertible := by
-      rw [zeroBase]
-      exact pi₀
-    exact cont.eventually pivBase.eventually_nhds
-  have localS : ∀ᶠ z in 𝓝 center, ContDiffAt ℝ ∞ S z :=
-    (field.and piv).mono fun z hz => (rankQSchur_contDiffAt B _ hz.2).comp z hz.1.2
-  let inject := (A c).comp K.subtypeL
-  have op_eq (k : K) : operator ((c,t₀),k)=B+inject k := (A c).map_add _ _
-  have derivative : HasFDerivAt (fun k => S ((c,t₀),k)) N 0 := by
-    simpa only [S,op_eq] using rankQSchur_hasFDerivAt_add_packet B inject
-  have two : finrank ℝ B.ker=2 := reference.self_of_nhds.2.2.2.1
-  let central (t : ℝ) : (P×ℝ)×K := ((c,t),0)
-  have cc : Continuous central := (continuous_const.prodMk continuous_id).prodMk continuous_const
-  have pivotLine := (cc.tendsto t₀).eventually piv
-  have zeroLine : ∀ᶠ t in 𝓝 t₀,S ((c,t),0)=0 := by
-    filter_upwards [reference,pivotLine] with t ht hp
-    apply (schur_zero_iff_ordinary B _ hp two).mpr
-    simpa only [operator,central,Submodule.coe_zero,add_zero] using ht.2.2.2.1
-  have oldRows : ∀ᶠ t in 𝓝 t₀,
-      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
-      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
-      (∀ i,operator ((c,t),0) (r t i)=0) ∧ ∀ i x,⟪l t i,operator ((c,t),0) x⟫_ℝ=0 := by
-    filter_upwards [reference] with t ht
-    simp only [operator,Submodule.coe_zero,add_zero]
-    exact ⟨ht.2.1,ht.2.2.1,ht.2.2.2.2⟩
-  exact assemble_angular_rows (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N onto
-    (original_angular_free_dimension B K N onto sq two) B two S localS derivative zeroLine
-    field piv (fun _ => Iff.rfl) oldRows
+  exact ordinary_rows_at_pivot A U openU c hc sA K ξ r l t₀ sq B N rfl rfl onto reference
 
 end Rows
 
