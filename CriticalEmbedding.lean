@@ -21620,6 +21620,62 @@ theorem secondary_cubic_exit_prices {Cut : Type*} [Fintype Cut] (U W : Weight)
 
 #print axioms secondary_cubic_exit_prices
 
+include q j β basis r rawRates rawCost in
+/-- All retained secondary cubic words are genuinely mixed. The
+single mixed bill at exit therefore pays for the entire response,
+even if the individual germs were constructed at the earlier width. -/
+theorem secondary_cubic_of_mixed_exit_bill {Cut : Type*} [Fintype Cut] (U W : Weight)
+    (old : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (zu : U.weight.mean = 0) (zw : W.weight.mean = 0)
+    (G : RegisteredGridSpectrum (L) U W U 1 Cut)
+    (data : QuarticComponentData n «ι» G.count) (read : ∀ a, G.reads data a)
+    (modes : Fin G.count → QuarticModeField n M) (δ : ℝ) (fit : site.δ ≤ δ)
+    (ready : ∀ a, 2 ≤ (mixedGridLabel G.labels a).support.card →
+      data.ModeReady site.chart site.obs site.reference site.σ δ m a (modes a))
+    (bill : quarticModeBill (L) 2 m (data.exitPrices δ site.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card)) :
+    ∃ C : Weight, C.weight.mean = 0 ∧ C.hasLetterOrder 3 ∧
+      (∀ a, ∃ (b : «ι») (palette : Finset Key) (O : Set X),
+        C.label a ∈ selectedReturnWordSet palette 3 O ((L).forcing U W U 1 b)) ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2
+        (quarticThirdForcing U.weight W.weight) C.weight site.reference (site.chart b) z m
+        (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 11 11) := by
+  have hp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have hδ := hp.trans_le fit
+  let priced := data.exitPrices δ site.δ
+  have all (a : Fin G.count) : 2 ≤ (mixedGridLabel G.labels a).support.card := by
+    let cell := mixedGridCell G.labels a
+    exact secondary_cubic_support L U W old fresh zu zw (G.origin cell) (G.palette cell)
+      (G.body cell) _ (mixedGridIndex G.labels a).2.property
+  have kept : (Finset.univ.filter fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) =
+      (Finset.univ : Finset (Fin G.count)) := by
+    ext a
+    simp [all a]
+  refine secondary_cubic_exit_prices (q:=q) j β basis site phase wave r m rawRates rawCost
+    U W old fresh zu zw G priced read modes ?_ ?_
+  · intro a ha b z hz
+    obtain ⟨native,terms⟩ := ready a ha b z hz
+    refine ⟨⟨native.1,fun i hi ↦
+      (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hp.le fit i) (norm_nonneg _)).trans
+        (native.2 i hi)⟩,?_⟩
+    intro k hk u v
+    obtain ⟨g⟩ := terms k hk u v
+    refine ⟨⟨g.transport,⟨g.jet.window,g.jet.isOpen,g.jet.mem,g.jet.reg,?_⟩,
+      g.nonzero,g.demodulated⟩⟩
+    have bound := mul_le_mul_of_nonneg_left g.jet.bound (pow_nonneg (div_nonneg hp.le hδ.le) k)
+    rw [← mul_assoc,← mul_pow,div_mul_cancel₀ _ hδ.ne',← mul_assoc] at bound
+    exact bound
+  · intro b z hz
+    have paid := bill b z hz
+    rw [kept] at paid
+    have large (x : ℝ) (hx : 0 ≤ x) : x ≤ 11*x :=
+      le_mul_of_one_le_left hx (by norm_num)
+    exact ⟨paid.1.trans (large _ (mul_nonneg (Real.rpow_nonneg site.positive.le _)
+      (Real.rpow_nonneg hp.le _))),fun k hk ↦ (paid.2 k hk).trans
+        (large _ (Real.rpow_nonneg site.positive.le _))⟩
+
+#print axioms secondary_cubic_of_mixed_exit_bill
+
 /-- The cubic response can also be paid before exit.  If the split stage
 was built with the empty secondary mean, keep its actual output (including
 the indexing of its modes).  The observation at exit needs neither a second
