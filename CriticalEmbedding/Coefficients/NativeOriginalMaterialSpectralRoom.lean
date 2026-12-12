@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeReachedPacketObservation
+import CriticalEmbedding.Coefficients.NativeElectedTransposeRead
 import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.Coefficients.NativeMaterialSpectralTime
@@ -21,6 +22,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 right and left null spaces of the originally elected group. -/
 
 noncomputable section
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -39,6 +42,26 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
+private theorem nominalAngularLine
+    {X A Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (F : X × A × ℝ → Y) (read : Y →L[ℝ] ℝ) (u : X) (a ω : A) (t : ℝ)
+    (dF : DifferentiableAt ℝ F (u,a,t)) :
+    HasDerivAt (fun h : ℝ => read (F (u,a+h • ω,t)))
+      (read (fderiv ℝ F (u,a,t) (0,ω,0))) 0 := by
+  let arc := fun h : ℝ => a+h • ω
+  have speed : HasDerivAt arc ω 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add a
+  have ins := (hasFDerivAt_const (𝕜 := ℝ) u a).prodMk
+    ((hasFDerivAt_id (𝕜 := ℝ) a).prodMk (hasFDerivAt_const (𝕜 := ℝ) t a))
+  have tangent := dF.hasFDerivAt.comp a ins
+  let J := (ContinuousLinearMap.inr ℝ X (A × ℝ)).comp (ContinuousLinearMap.inl ℝ A ℝ)
+  have atZero : HasFDerivAt (fun b => F (u,b,t)) ((fderiv ℝ F (u,a,t)).comp J) (arc 0) := by
+    rw [show arc 0 = a by simp [arc]]
+    exact tangent
+  exact read.hasFDerivAt.comp_hasDerivAt 0 (atZero.comp_hasDerivAt 0 speed)
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -62,15 +85,16 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb}
+  {f : M → ReferenceAmbient n}
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos)
+  (Nmin := Nmin) (code := code) «D» raw z m ρ θ d ds δ C ε
 
 open CategoryTheory
 open scoped Manifold
@@ -98,11 +122,14 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section SpectralIntervals
+variable {lo hi : ℝ}
+
+section SpectralPatch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n))} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -114,11 +141,11 @@ local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 
 local notation "ChartParam" => (Parameter × ChartSpace)
-local notation "MarkCmp" c:arg hc:arg im:arg => AtCompression c.1 c.2 hc im
-local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b c.1 c.2 hc im
+local notation "MarkCmp" c:arg hc:arg im:arg => AtCompression (c).1 (c).2 hc im
+local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b (c).1 (c).2 hc im
 local notation "MarkCot" c:arg hc:arg =>
-  P.cotangentReindex (MarkAt c.1 c.2) (P.within_support (materialRawDecode c.1,c.2) hc)
-local notation "MarkForms" c:arg => Forms b P (MarkAt c.1 c.2)
+  P.cotangentReindex (MarkAt (c).1 (c).2) (P.within_support (materialRawDecode (c).1,(c).2) hc)
+local notation "MarkForms" c:arg => Forms b P (MarkAt (c).1 (c).2)
 local notation "MarkRiesz" c:arg h:arg im:arg => originalOpeningRiesz (MarkForms c) (MarkCmp c h im)
 local notation "LeftSpace" c:arg h:arg im:arg => CubicKernelCoordinates (Module.Dual ℝ (MarkCmp c h im).ker)
 
@@ -148,16 +175,16 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    {V : Type*} [TopologicalSpace V] (π : V → ChartParam) (ξ : V → Cov) (σ : V → Sig c hc imm)
-    (x : V) (hπ : π x=c) (sπ : ContinuousAt π x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
+    {V : Type*} [TopologicalSpace V] («π» : V → ChartParam) (ξ : V → Cov) (σ : V → Sig c hc imm)
+    (x : V) (hπ : «π» x=c) (sπ : ContinuousAt «π» x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
     (sign : ℝ) (positive : 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x))
       ((MarkTensor c hc imm) ((Enc c hc imm).symm (σ x))).val) :
-    ∀ᶠ y in 𝓝 x,∃ h : π y∈P.rawSource,
-      let Q := P.varyingStressEquiv b c.1 c.2 hc (π y).1 (π y).2 h imm ((Enc c hc imm).symm (σ y))
-      0<sign*originalSquare (I := IM) (μ (π y).2).1.1 ((MarkCot (π y) h) (ξ y))
-        ((MarkTensor (π y) h imm) Q).val := by
+    ∀ᶠ y in 𝓝 x,∃ h : «π» y∈P.rawSource,
+      let Q := P.varyingStressEquiv b c.1 c.2 hc («π» y).1 («π» y).2 h imm ((Enc c hc imm).symm (σ y))
+      0<sign*originalSquare (I := IM) (μ («π» y).2).1.1 ((MarkCot («π» y) h) (ξ y))
+        ((MarkTensor («π» y) h imm) Q).val := by
   obtain ⟨A,sA,_,read,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
-  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A (π y) (ξ y) (ξ y)) (σ y)
+  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A («π» y) (ξ y) (ξ y)) (σ y)
   have spec (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
       0<sign*coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' ↔
         0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v)
@@ -170,9 +197,9 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
     rw [(MarkTensor p hp imm).symm_apply_apply] at t
     rw [coefficientPair_apply,(read p.1 p.2 hp v).2]
     exact t
-  have inside : π x∈P.rawSource := by rwa [hπ]
+  have inside : «π» x∈P.rawSource := by rwa [hπ]
   have atX : 0<score x := by
-    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A (π x) (ξ x) (ξ x)) (σ x)
+    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A («π» x) (ξ x) (ξ x)) (σ x)
     rw [hπ]
     exact (spec c hc _ _).mpr (by simpa only [P.varyingStressEquiv_self] using positive)
   have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sπ
@@ -266,7 +293,7 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
     (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (reserve : let base (t : AngularTime) := P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ t) (r₀ t) (l₀ t)
       OriginalOpeningReserve (fun t => (base t).1) (fun t => (base t).2) β (fun t =>
@@ -356,14 +383,14 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
 
 section ElectedGroup
 
-variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)}
-  {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker}
-  {sign : ℝ} {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
-  {F : RegularSignedGroupFamily (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign plane
-    (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n}
+variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
+  {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm)} {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm).ker}
+  {sign : ℝ} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : CubicWitnessPivot (CriticalEmbedding.E n →L[ℝ] ℝ) ℝ}
+  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm) onto τ sign plane
+    (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "C₀" => AtCompression q a ha imm
-local notation "Z" => (ChartParam×CubicKernelCoordinates C₀.ker)
+local notation "Z" => (ChartParam×CubicKernelCoordinates (C₀).ker)
 local notation "Tang" => plane⊓pivot.read.ker
 variable {b P}
 
@@ -377,7 +404,7 @@ theorem MaterialKernelPatch.RawSignedProgram.winning_original_material_time
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
@@ -389,7 +416,7 @@ theorem MaterialKernelPatch.RawSignedProgram.winning_original_material_time
         ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
     let c := w.1
     let u := L.u j w
-    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv C₀.ker).symm w.2)
+    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
     let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt (MarkForms c) (MarkCmp c hx imm) (u+(x:Cov)))=2}
     ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),IsOpen U ∧ 0∈U ∧
       ∃ (ψ : AngularTime → Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
@@ -420,7 +447,7 @@ def MaterialKernelPatch.RawSignedProgram.originalTimeBracket
     (j : Fin (n/(17*96))) : Prop :=
     let c := w.1
     let u := L.u j w
-    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv C₀.ker).symm w.2)
+    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
     let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt (MarkForms c) (MarkCmp c hx imm) (u+(x:Cov)))=2}
     ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),IsOpen U ∧ 0∈U ∧
       ∃ (ψ : AngularTime → Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
@@ -433,7 +460,7 @@ def MaterialKernelPatch.RawSignedProgram.originalTimeBracket
             x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x)
 
 end ElectedGroup
-end Patch
+end SpectralPatch
 
 section UnitMarkTime
 
@@ -460,7 +487,7 @@ theorem OriginalGaussianUnitAt.material_time
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k)) :
     ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
       let s := sitePoint P q a
       let cmp := siteCmp P q a ha imm
@@ -559,22 +586,22 @@ end CoordinateChanges
 section BufferedCore
 
 open CriticalEmbedding.ThirdBatch06
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a)
+local notation "S" P:arg p:arg a:arg => (a,Prod.snd ((P).rawRead (p,a)))
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a)
   ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 attribute [local instance] formAddGroup
 
-variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
-  {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n))}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))} {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ} {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm)}
+  {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
+  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm) onto τ sign plane (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2))))
+    (originalMaterialPivot pivot) (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
@@ -584,7 +611,7 @@ local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (N
 
 
 variable {b}
-  {g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _)}
+  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
 
 
 /-- The linear map used to store the physical cubic coordinates controls
@@ -740,7 +767,7 @@ theorem MaterialKernelPatch.RawSignedProgram.material_time_of_gaussian_core
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k)) :
     L.originalTimeBracket w hp j := by
   obtain ⟨_,ball,normal,_⟩ := core w hw
   let pair := L.gaussianMatrices b P Names (NB imm μ) (TC μ) w j
@@ -875,24 +902,24 @@ section JointFiniteRooms
 open CriticalEmbedding.ThirdBatch06
 attribute [local instance] formAddGroup
 
-variable (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
 local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "S" P:arg p:arg a:arg => (a,Prod.snd ((P).rawRead (p,a)))
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-  {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (center : J → M)
-  (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt IM (center i)).source)
+  {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (center : J → M)
+  (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) (center i)).source)
 
 def PaidGaussianChartRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
@@ -922,8 +949,8 @@ def FiniteGaussianChartRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → 
     ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code g}
-  {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {q p : Parameter} {order : ℕ}
+  {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n))}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {q p : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {order : ℕ}
   {r κ price bound sign : ℝ}
 
 local notation "OldAtlas" sg => FiniteGaussianReaderRooms b «D» raw z m ρ sf θ d ds ε δ C code g
@@ -995,13 +1022,14 @@ theorem finite_signed_chart_geometry (closedCore : ∀ i,IsCompact (core₀ i))
   · exact minusRoom _ (le_max_right _ _)
 
 end JointFiniteRooms
+end SpectralIntervals
 
 section EarlySignedHistory
 
 open NativeStress
-variable (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "lowerₚ" => materialPulseLower 4
 local notation "upperₚ" => materialPulseUpper 4
@@ -1012,7 +1040,7 @@ local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRa
 
 
 open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
-variable (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+variable (χ : (RetainedSite n («D».beforePulse+1)) → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → (ReferenceAmbient n))
   (fields : ReferencePulseFields (f := f) weight weak)
 
 local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
@@ -1032,8 +1060,8 @@ local notation "Signed" B imm q sign y => SignedGaussianDirection (b := b) (imm 
   (B := B) (q := q) (sign := sign) (ord := orderₚ) y
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-  {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (center : J → M)
-  (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt IM (center i)).source)
+  {J : Type*} [Fintype J] (tensor : H ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (center : J → M)
+  (core₀ : J → Set M) (inChart : ∀ i,core₀ i⊆(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) (center i)).source)
 
 /-- The full history chooses the two common prices once for this finite material
 atlas. The subsequent normal frames and widths are absent from that choice. -/
@@ -1042,7 +1070,7 @@ def BufferedGaussianChartProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
           ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
@@ -1089,58 +1117,84 @@ theorem BufferedGaussianProgram.with_preferred_chart_prices
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
     BufferedGaussianChartProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
       tensor center core₀ inChart imm := by
-  have original := program.with_original_reader_bound imm href hf hflag sites solved geom
-  exact original.with_chart_geometry tensor center core₀ inChart closedCore imm
+  have original := BufferedGaussianProgram.with_original_reader_bound b «D» raw z m ρ sf θ d ds ε δ C code
+    seed g χ weight weak fields imm href hf hflag sites solved geom program
+  exact BufferedGaussianReaderProgram.with_chart_geometry b «D» raw z m ρ sf θ d ds ε δ C code
+    seed g χ weight weak fields tensor center core₀ inChart closedCore imm original
 
 end EarlySignedHistory
 
 
 section ReachedTime
 
+open NativeStress.ElectedRows NativeStress.ElectedRows.PacketColumns Incidence.ActualCopies Convergence.Smoothing
+open SliceCoordinates DirectedMasterFunding
 open Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
-attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype formAddGroup
+attribute [local instance] formAddGroup
 
-variable (seed : UnitReferenceSeed (E := Model) f)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 local notation "Rest" => Fin ((2*n-1)-n)
-local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
 variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (strength : ℝ) (weight : Fin 4 → M → ℝ)
   (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
-  (hu : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
-  (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) u x))
+  (hu : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+  (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
+  (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
-local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
-local notation "bound₄" => (fun i x => (fields.2.1 i x).2)
-local notation "unit₄" => fields.2.2.2.2.1
+local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (And.right (And.right fields)))) i x)
+local notation "bound₄" => (fun i x => And.right ((And.left (And.right fields)) i x))
+local notation "unit₄" => And.left (And.right (And.right (And.right (And.right fields))))
 
-local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak mem₄
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄
 
-variable (radii : Fin «D».beforePulse → Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : Scale) (up : ℝ)
+variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
-variable (gap : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n) (states j).F (states (j+1)).F)
-local notation "prior" => states «D».beforePulse
-local notation "pulse₁" => incomingPulseMark data₁ graphCols graph₀ prior graphValid
+variable (gap : ∀ j ≤ «D».beforePulse,
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
+  let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
+  let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
+  ProjectionDoor (n := n) (history j).F (history (j+1)).F)
+local notation "endState" => states («D».beforePulse+1)
+local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
+local notation "reachedPrior₀" => states «D».beforePulse
+local notation "pulse₁" => incomingPulseMark data₁ graphCols graph₀ reachedPrior₀ graphValid
   (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
-variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
-  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := IM) graph₀ x)
-  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
-local notation "ord₄" => (materialPulseInterval 4).2.1.le
-variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → Arr)
-local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i v.1)
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ materialRad baseField)
-  (parameter : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] Amb)) → ℝ)
+local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄ radii slopes rp up gap
+local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i)
+
+variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) (Reference.referenceGraph u height h₀) x)
+  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
+local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
+local notation "pulseVector" => fun x => pulseK data₁ graphCols reachedPrior₀ (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
+local notation "fullFrame" inv:max point:max => recipeTerminalFrame names data₁ fraction inv point
+  (fun y => carried (inv (point y))) pulseVector
+
+local notation "ord₄" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
+local notation "time₁" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (pulse₁ x))
+variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+  (parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+  ord₄ materialRad baseField spray (frameRawDecode (n:=n) parameter) time₁
+local notation "chartFourier" chartPoint:max => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
+  ord₄ materialRad baseField spray (frameRawDecode (n:=n) parameter) time₁ chartPoint
+local notation "debit" => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+  Radii ord pulseRatio terminalRatio strength
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 local notation "MovingMark" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f:=f) (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) materialRad baseField
-local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "fullAt" j:max b:max c:max pt:max s:max y:max hy:max P:max A:max L:max => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1148,7 +1202,7 @@ local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«
       (names:=names) (S:=S) (basis:=basis)
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c pt s y hy P A L
-local notation "paidAt" j b c pt s y hy e k => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "paidAt" j:max b:max c:max pt:max s:max y:max hy:max e:max k:max => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1158,24 +1212,7 @@ local notation "paidAt" j b c pt s y hy e k => ElectedPricedJetReadAt («D»:=«
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c pt s y hy e k
 
 
-local notation "endState" => states («D».beforePulse+1)
-local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
-local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄ radii slopes rp up gap
-local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
-local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
-local notation "fullFrame" inv point => recipeTerminalFrame names data₁ fraction inv point
-  (fun y => carried (inv (point y))) pulseVector
-
-local notation "time₁" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse₁ x))
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
-  ord₄ materialRad baseField spray (materialRawDecode parameter) time₁
-local notation "chartFourier" π => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
-  ord₄ materialRad baseField spray (materialRawDecode parameter) time₁ π
-local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
-  Radii ord pulseRatio terminalRatio strength
 
 
 local notation "Par" => Parameter
@@ -1191,7 +1228,7 @@ def reachedMaterialModel (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M)
   terminalTensorStressRead j
     (F.model strength point y+readTensor (F.reader strength y) (packetAcceleration packet center s y))
 
-local notation "ActualJet" j c center s y => (fderiv ℝ (reachedMaterialModel («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation "ActualJet" j:max c:max center:max s:max y:max => (fderiv ℝ (reachedMaterialModel («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
     (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
     (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1227,10 +1264,7 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
   have cols : (fun i => electedField i x)=materialMarkColumn (f := f) ord₄ materialRad baseField ((x,t),a) parameter := by
     funext i
     rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code (materialPulseInterval 4).2.1 materialRad baseField spray]
-    apply ContinuousLinearMap.ext
-    intro h
-    apply Subtype.ext
-    simp only [electedSliceColumn_value,te]
+    rw [te] <;> rfl
   let X := (chart_tangent_equiv source).choose v
   let A := originalChartTensorEquiv j source Q
   have amount := (read A X).2
@@ -1271,7 +1305,7 @@ theorem FiniteGaussianReaderRooms.reached_material_time
     ∃ (onto : Surjective cmp) (τ₀ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
       finrank ℝ plane=n/9 ∧
       ∃ (F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b m₀)) cmp onto τ₀ sign plane
-          (Submodule.span ℝ (range (P.cubicBeta m₀))) (originalMaterialPivot pivot) (P.cubicBeta m₀) (P.cubicMask m₀) n)
+          (Submodule.span ℝ (Set.range (P.cubicBeta m₀))) (originalMaterialPivot pivot) (P.cubicBeta m₀) (P.cubicMask m₀) n)
         (L : P.RawSignedProgram b old a₀ ha₀ imm F) (i : Fin (n/(17*96))) (v : Fin 96 → ℝ)
         (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp.ker))
         (low high : ℝ) (w : P.rawSource × CubicKernelCoordinates cmp.ker),
@@ -1306,27 +1340,32 @@ theorem FiniteGaussianReaderRooms.reached_material_time
 
 section WinningTable
 
-variable {μ : ChartSpace → UnitMark}
-  {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄ materialRad baseField μ}
-  {old : Par} {a₀ : ChartSpace} {ha₀ : (old,a₀)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+variable
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × AngularPolynomial.Torus (n/20))}
+  {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4))))
+    (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField μ}
+  {old : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+  {a₀ : CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))} {ha₀ : (old,a₀)∈P.rawSource}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
 local notation "atMark" p a => (a,(P.rawRead (p,a)).2)
 local notation "atCmp" p a h => P.cubicCompression b p (atMark p a)
   (P.within_support (materialRawDecode p,a) h) imm
 local notation "cmp₀" => atCmp old a₀ ha₀
 local notation "forms₀" => materialCubicHeld (P.cubicOperator b (atMark old a₀))
-local notation "reg₀" => Submodule.span ℝ (range (P.cubicBeta (atMark old a₀)))
-variable {onto₀ : Surjective cmp₀} {stress₀ : cmp₀.ker} {sign : ℝ}
-  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
-  {F : RegularSignedGroupFamily forms₀ cmp₀ onto₀ stress₀ sign plane reg₀ (originalMaterialPivot pivot)
-    (P.cubicBeta (atMark old a₀)) (P.cubicMask (atMark old a₀)) n}
+local notation "reg₀" => Submodule.span ℝ (Set.range (P.cubicBeta (atMark old a₀)))
+
 
 /-- Entrywise transfer for the actual four contractions. Each estimate uses
 the original core's contracted Gaussian matrix, the installed spatial jet,
 and the price of the two specific original tensors in this chart. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
+  {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
+  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
+  {F : RegularSignedGroupFamily forms₀ cmp₀ onto₀ stress₀ sign plane reg₀ (originalMaterialPivot pivot)
+    (P.cubicBeta (atMark old a₀)) (P.cubicMask (atMark old a₀)) n}
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (mem : ((parameter,a),ξ)∈L.region) (hp : (parameter,a)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ a)))) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)
@@ -1385,8 +1424,12 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
 /-- The complete structured-target distance for the actual terminal model.
 The scalar geometry factor retains all 96 tensors and both true tangents. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
+  {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
+  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
+  {F : RegularSignedGroupFamily forms₀ cmp₀ onto₀ stress₀ sign plane reg₀ (originalMaterialPivot pivot)
+    (P.cubicBeta (atMark old a₀)) (P.cubicMask (atMark old a₀)) n}
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (mem : ((parameter,a),ξ)∈L.region) (hp : (parameter,a)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ a)))) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)
@@ -1493,7 +1536,7 @@ def InstalledReachedGaussian
     ∃ (onto : Surjective cmp) (τ₀ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
       finrank ℝ plane=n/9 ∧
       ∃ (F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b m₀)) cmp onto τ₀ sign plane
-          (Submodule.span ℝ (range (P.cubicBeta m₀))) (originalMaterialPivot pivot) (P.cubicBeta m₀) (P.cubicMask m₀) n)
+          (Submodule.span ℝ (Set.range (P.cubicBeta m₀))) (originalMaterialPivot pivot) (P.cubicBeta m₀) (P.cubicMask m₀) n)
         (L : P.RawSignedProgram b old a₀ ha₀ imm F) (i : Fin (n/(17*96))) (v : Fin 96 → ℝ)
         (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp.ker))
         (low high : ℝ) (a : ChartSpace) (ξ : CubicKernelCoordinates cmp.ker) (hp : (parameter,a)∈P.rawSource)
@@ -1614,19 +1657,30 @@ end FiniteReachedTarget
 section InstalledPolarRooms
 
 local notation "H₀" => (n-2)*(n-1)/2
-variable (materialHeight : M → CriticalEmbedding.E H₀)
-  (heightSmooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E H₀) ∞ materialHeight)
+variable (materialHeight : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+  (heightSmooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ materialHeight)
   (h₇ : 7≤n) {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
   {collar : PrefixChartCollars atlas «D».beforePulse}
   (rooms : FundedPolarChartCover atlas collar (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds σ ε strength weight weak fields
     u materialHeight h₀ h₇ hu heightSmooth hi door rooms names)
-local notation "materialHeight₀" => inventoryHeight «D» materialHeight
-local notation "smoothHeight₀" => inventoryHeight_smooth «D» heightSmooth
+private theorem spectralHeightSmooth (h : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (hs : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ h) :
+    ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ (HistoryCoordinates.inventoryHeight «D» h) :=
+  (HistoryCoordinates.blockIndexIsometry
+    (HistoryCoordinates.inventory_height_count «D»).symm).toContinuousLinearEquiv.contDiff.contMDiff.comp hs
+local notation "materialHeight₀" => HistoryCoordinates.inventoryHeight «D» materialHeight
+local notation "smoothHeight₀" => spectralHeightSmooth «D» materialHeight heightSmooth
 local notation "polarGraph" => Reference.referenceGraph u materialHeight₀ h₀
 local notation "polarCols" => actualGraphColumns data₁ f u materialHeight₀ h₀ hi door weak mem₄
 local notation "polarStates" => realize (n:=n) data₁ polarCols polarGraph radii slopes rp up
-variable (polarGap : ∀ k≤«D».beforePulse, ProjectionDoor (n:=n) (polarStates k).F (polarStates (k+1)).F)
+variable (polarGap : ∀ k ≤ «D».beforePulse,
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
+  let hgt := HistoryCoordinates.inventoryHeight «D» materialHeight
+  let columns := actualGraphColumns recipe f u hgt h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
+  let history := realize (n := n) recipe columns (Reference.referenceGraph u hgt h₀) radii slopes rp up
+  ProjectionDoor (n := n) (history k).F (history (k+1)).F)
 
 local notation "polarValid" => actualGraphColumns_valid data₁ f u materialHeight₀ h₀ hu smoothHeight₀ hi door weak mem₄ bound₄ unit₄
 local notation "polarPulse" => incomingPulseMark data₁ polarCols polarGraph (polarStates «D».beforePulse) polarValid
@@ -1756,13 +1810,13 @@ local notation "Val₀" => ((RowCoord →L[ℝ] Paid₀)×(RowCoord →L[ℝ] Am
 local notation "Φ" => masterSlowMap (fundedTorusAxis n) raw
 
 variable (bounded : ∀ i x,|weight i x|≤1) (c : M)
-  (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model)
+  (j : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 local notation "chart₀" => extChartAt IM c
 local notation "free₀" => freeMaterialPacket b «D» raw z m ρ sf θ d ds ε δ C code
   weight bounded materialRad baseField spray parameter c
 local notation "join₀" => joinPacketOperators (P₀:=Paid₀) (W₀:=Amb)
   (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
-local notation "Ω₀" => chart₀.target ×ˢ (univ : Set (Vel×ℝ))
+local notation "Ω₀" => (chart₀).target ×ˢ (univ : Set (Vel×ℝ))
 
 /-- The entire nominal value uses no terminal history, correction scale or
 choice of output coordinates in the material normal fiber. -/
@@ -1772,8 +1826,8 @@ def nominalPacketShape (p : Host₀) : Fibre →L[ℝ] Obs₀ := join₀ (free�
 material tangents and all stress coordinates. -/
 def nominalPacketDerivative (p : Host₀) : Model →L[ℝ] Fibre →L[ℝ] Obs₀ :=
   let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-  let speed := fderiv ℝ (Φ ∘ chart₀.symm) p.1
-  join₀.comp ((fderiv ℝ free₀ p).comp (insert.comp speed))
+  let speed := fderiv ℝ (Φ ∘ (chart₀).symm) p.1
+  (join₀).comp ((fderiv ℝ free₀ p).comp (insert.comp speed))
 
 local notation "C₀" => nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
 local notation "D₀" => nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
@@ -1787,13 +1841,13 @@ theorem nominalPacket_smooth
     baseField spray parameter c smooth hf hd hsf hds solved
   have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
   have ds₀ : ContDiffOn ℝ ∞ (fderiv ℝ free₀) Ω₀ := ss.fderiv_of_isOpen oo (by simp)
-  have phi : ContDiffOn ℝ ∞ (Φ ∘ chart₀.symm) chart₀.target :=
+  have phi : ContDiffOn ℝ ∞ (Φ ∘ (chart₀).symm) (chart₀).target :=
     ((masterSlowMap_smooth (fundedTorusAxis n) raw hf).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
-  have pull : MapsTo (Prod.fst : Host₀→Model) Ω₀ chart₀.target := fun _ hz => hz.1
-  have dphi : ContDiffOn ℝ ∞ (fun p : Host₀ => fderiv ℝ (Φ ∘ chart₀.symm) p.1) Ω₀ :=
+  have pull : MapsTo (Prod.fst : Host₀→Model) Ω₀ (chart₀).target := fun _ hz => hz.1
+  have dphi : ContDiffOn ℝ ∞ (fun p : Host₀ => fderiv ℝ (Φ ∘ (chart₀).symm) p.1) Ω₀ :=
     (phi.fderiv_of_isOpen (isOpen_extChartAt_target (I:=IM) c) (by simp)).comp contDiff_fst.contDiffOn pull
   constructor
-  · exact join₀.contDiff.comp_contDiffOn ss
+  · exact (join₀).contDiff.comp_contDiffOn ss
   · exact contDiffOn_const.clm_comp (ds₀.clm_comp (contDiffOn_const.clm_comp dphi))
 
 /-- The whole ambient full shape and the unscaled angular derivative have one
@@ -1902,7 +1956,7 @@ local notation "res₀" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε �
 
 /-- The nominal value evaluates the elected held and Fourier operators
 on the same original tensor at a free angle and pulse phase. -/
-theorem nominalPacketShape_original (x : M) (hx : x∈chart₀.source)
+theorem nominalPacketShape_original (x : M) (hx : x∈(chart₀).source)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     (a : Vel) (t : ℝ) (Q : Fibre) :
@@ -1917,8 +1971,8 @@ theorem nominalPacketShape_original (x : M) (hx : x∈chart₀.source)
   have original : free₀ (chart₀ x,a,t) =
       (held₀ (chart₀ x,a,(pulseMark x t).val),res₀ (time₀ t) b c (chart₀ x,a,0)) := by
     apply Prod.ext
-    · change held₀ (chart₀ x,a,(pulseMark (chart₀.symm (chart₀ x)) t).val)=_
-      rw [chart₀.left_inv hx]
+    · change held₀ (chart₀ x,a,(pulseMark ((chart₀).symm (chart₀ x)) t).val)=_
+      rw [(chart₀).left_inv hx]
     · apply Finset.sum_congr rfl
       intro l _
       rfl
@@ -1926,13 +1980,14 @@ theorem nominalPacketShape_original (x : M) (hx : x∈chart₀.source)
   rw [original,co]
   apply Prod.ext
   · ext i
-    exact nativeIntegerHeldChart_original b c «D» raw z m ρ θ d ds δ C code ε hf solved x hx a (pulseMark x t) y i
+    exact nativeIntegerHeldChart_original (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) b c «D» raw z m ρ θ d ds δ C ε hf solved x hx a (pulseMark x t) y i
   · exact rotatedChartResidual_original «D» raw z m ρ sf θ d ds ε δ C code ord₄ materialRad baseField spray decode₀
       (time₀ t) b c hf x hx a 0 y
 
 /-- The full nominal derivative reads the exact angular speed covector
 at every free mark. Its equality holds for every physical output row. -/
-theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
+theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -1945,30 +2000,19 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
     chartOutputCovector e (completeObservationMap names (Nrm x) frame (D₀ at₀ v Q)) =
       physicalFastCovector «D» raw z sf d ds δ C code x T φ (cols₀ t x) names frame e tangent := by
   intro at₀ φ T tangent
-  let ω := fderiv ℝ (Φ ∘ chart₀.symm) (chart₀ x) v
+  let ω := fderiv ℝ (Φ ∘ (chart₀).symm) (chart₀ x) v
   let arc := fun h : ℝ => a+h • ω
   let ins := fun a' : Vel => (chart₀ x,a',t)
   let reader := (chartOutputCovector e).comp (completeObservationMap names (Nrm x) frame)
   let evaluate : Val₀ →L[ℝ] ℝ := reader.comp ((ContinuousLinearMap.apply ℝ Obs₀ Q).comp join₀)
   have ss := freeMaterialPacket_smooth b «D» raw z m ρ sf θ d ds ε δ C code weight bounded materialRad
     baseField spray parameter c smooth hf hd hsf hds solved
-  have inΩ : at₀∈Ω₀ := ⟨chart₀.map_source hx,mem_univ _⟩
+  have inΩ : at₀∈Ω₀ := ⟨(chart₀).map_source hx,mem_univ _⟩
   have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
   have base := (ss.contDiffAt (oo.mem_nhds inΩ)).differentiableAt (by simp)
-  have vins := (hasFDerivAt_const (𝕜:=ℝ) a (chart₀ x)).prodMk
-    ((hasFDerivAt_id (𝕜:=ℝ) a).prodMk (hasFDerivAt_const (𝕜:=ℝ) a t))
-  have derivative := evaluate.hasFDerivAt.comp a (base.hasFDerivAt.comp a vins)
-  have ds₀ : HasDerivAt arc ω 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add a
-  have zero : arc 0=a := by simp [arc]
   have derAt : HasDerivAt (fun h : ℝ => evaluate (free₀ (ins (arc h))))
-      (chartOutputCovector e (completeObservationMap names (Nrm x) frame (D₀ at₀ v Q))) 0 := by
-    let J := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-    have vd : HasFDerivAt (fun y : Vel => evaluate (free₀ (ins y)))
-        (evaluate.comp ((fderiv ℝ free₀ at₀).comp J)) (arc 0) := by
-      rw [zero]
-      exact derivative
-    exact vd.comp_hasDerivAt 0 ds₀
+      (chartOutputCovector e (completeObservationMap names (Nrm x) frame (D₀ at₀ v Q))) 0 :=
+    nominalAngularLine free₀ evaluate (chart₀ x) a ω t base
   apply derAt.unique
   have true₀ := physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code hf ord₄
     x (pulseMark x t) tangent φ T (cols₀ t x) names frame e
@@ -1985,18 +2029,18 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
 
 section Core
 
-variable {μ : ChartSpace → UnitMark}
-  {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄ materialRad baseField μ}
-  {old : Par} {a₀ : ChartSpace} {ha₀ : (old,a₀)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+variable
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × AngularPolynomial.Torus (n/20))}
+  {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4))))
+    (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField μ}
+  {old : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+  {a₀ : CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))} {ha₀ : (old,a₀)∈P.rawSource}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
 local notation "site₀" p u => (u,(P.rawRead (p,u)).2)
 local notation "cmp₀" => P.cubicCompression b old (site₀ old a₀)
   (P.within_support (materialRawDecode old,a₀) ha₀) imm
-variable {onto₀ : Surjective cmp₀} {stress₀ : cmp₀.ker} {sign : ℝ}
-  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
-  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (site₀ old a₀))) cmp₀ onto₀ stress₀ sign
-    plane (Submodule.span ℝ (range (P.cubicBeta (site₀ old a₀)))) (originalMaterialPivot pivot)
-    (P.cubicBeta (site₀ old a₀)) (P.cubicMask (site₀ old a₀)) n}
+
 local notation "w₀" a ξ => ((parameter,a),ξ)
 local notation "width₄" => (materialPulseInterval 4).2.1
 local notation "lo₄" => materialPulseLower 4
@@ -2006,14 +2050,19 @@ local notation "hi₄" => materialPulseUpper 4
 Gaussian core. All four contraction matrices are literally the elected
 ones; neither a slow-jet error nor a cell-guard hypothesis enters here. -/
 theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+  {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
+  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
+  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (site₀ old a₀))) cmp₀ onto₀ stress₀ sign
+    plane (Submodule.span ℝ (Set.range (P.cubicBeta (site₀ old a₀)))) (originalMaterialPivot pivot)
+    (P.cubicBeta (site₀ old a₀)) (P.cubicMask (site₀ old a₀)) n}
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (group : Fin (n/(17*96))) (v : Fin 96→ℝ)
-    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp₀.ker)) (low : ℝ)
+    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates (cmp₀).ker)) (low : ℝ)
     (core : L.gaussianCoreReadings g group v K low) (hlow : 0≤low) (sub : K⊆L.region)
-    (u : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
+    (u : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ u))))
-    (hx : (μ u).1.1∈chart₀.source) (a : Vel) (t : ℝ)
+    (hx : (μ u).1.1∈(chart₀).source) (a : Vel) (t : ℝ)
     (angular : (fun i => (a i:Real.Angle))=(μ u).2)
     (pulse : sprayPulse lo₄ hi₄ ord₄ (μ u).1.2=pulseMark (μ u).1.1 t)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -2029,7 +2078,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     let fr := completeObservationMap labels (Nrm x) basis
     let des := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₀ z₀)
     let σ₀ := (P.nativeStressAtMark b parameter u hp imm
-      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ))).val
+      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ))).val
     L.terminalGroupTarget (w₀ u ξ) hp group labels basis j metric coords hx des =
       P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
@@ -2050,19 +2099,11 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     (move (L.right group w row)) (fun i => T (Y i))
   let original := L.gaussianMatrices b P (completeOutputOrder «D».beforePulse (n-1))
     (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1) w group
-  have timeEq : freePacketTime weight bounded (x,t)=mark.1.2 := by
-    change physicalPulseCoordinate width₄ (pulseMark x t)=mark.1.2
-    rw [←pulse]
-    apply Subtype.ext
-    change (lo₄+(hi₄-lo₄)*(mark.1.2:ℝ)-lo₄)/(hi₄-lo₄)=(mark.1.2:ℝ)
-    field_simp [width₄.ne'] <;> ring
+  have timeEq : sprayPulse lo₄ hi₄ ord₄ mark.1.2 = pulseMark x t := pulse
   have cols : cols₀ t x=materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter := by
     funext l
     rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width₄ materialRad baseField spray]
-    apply ContinuousLinearMap.ext
-    intro h
-    apply Subtype.ext
-    simp only [electedSliceColumn_value,timeEq]
+    rw [timeEq] <;> rfl
   have named : fr.comp (C₀ z₀)=shape := by
     apply ContinuousLinearMap.ext
     intro Q
@@ -2107,10 +2148,10 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     have weak := L.high_named_weak_independent w (sub hw) hp group width₄ spray gonto labels basis j metric positive hx
     exact ⟨move (L.u group w),fun i => move (L.right group w i),fun i => T (Y i),stored,weak⟩
   · let X := P.cubicCompression b parameter (site₀ parameter u) hs imm
-    let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ)
+    let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ)
     let N := P.nativeStressAtMark b parameter u hp imm
     obtain ⟨_,_,_,_,_,_,onto,_,_⟩ := core w hw
-    obtain ⟨_,lift,carried,_⟩ := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
+    obtain ⟨_,lift,carriedLift,_⟩ := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
     have mat := (L.physical w (sub hw)).choose_spec.1
     have rep : (N moved).val=P.heldTensor b (site₀ parameter u) hs moved.val := by
       apply original_polar_ext j hx
@@ -2118,19 +2159,24 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       obtain ⟨k,rfl⟩ := cot.surjective l
       exact (mat.2.1 moved k k).symm.trans (P.heldTensor_read b (site₀ parameter u) hs moved.val k k)
     have eqv : (lift moved).val=originalChartTensorEquiv j hx σ₀ :=
-      (carried moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
+      (carriedLift moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
     rw [named,←eqv]
     exact (lift moved).property
 
 theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
+  {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
+  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
+  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (site₀ old a₀))) cmp₀ onto₀ stress₀ sign
+    plane (Submodule.span ℝ (Set.range (P.cubicBeta (site₀ old a₀)))) (originalMaterialPivot pivot)
+    (P.cubicBeta (site₀ old a₀)) (P.cubicMask (site₀ old a₀)) n}
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (group : Fin (n/(17*96))) (v : Fin 96→ℝ)
-    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp₀.ker)) (low : ℝ)
+    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates (cmp₀).ker)) (low : ℝ)
     (core : L.gaussianCoreReadings g group v K low) (hlow : 0≤low) (sub : K⊆L.region)
-    (u : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
+    (u : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ u))))
-    (hx : (μ u).1.1∈chart₀.source) (a : Vel) (t : ℝ)
+    (hx : (μ u).1.1∈(chart₀).source) (a : Vel) (t : ℝ)
     (angular : (fun i => (a i:Real.Angle))=(μ u).2)
     (pulse : sprayPulse lo₄ hi₄ ord₄ (μ u).1.2=pulseMark (μ u).1.1 t)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -2146,7 +2192,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
     let fr := completeObservationMap labels (Nrm x) basis
     let des := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₀ z₀)
     let σ₀ := (P.nativeStressAtMark b parameter u hp imm
-      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ))).val
+      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ))).val
     L.terminalGroupTarget (w₀ u ξ) hp group labels basis j metric coords hx des =
       P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
@@ -2159,14 +2205,19 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
   exact ⟨ans.1,ans.2.1.forget,ans.2.2⟩
 
 theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
+  {onto₀ : Surjective cmp₀} {stress₀ : (cmp₀).ker} {sign : ℝ}
+  {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)}
+  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (site₀ old a₀))) cmp₀ onto₀ stress₀ sign
+    plane (Submodule.span ℝ (Set.range (P.cubicBeta (site₀ old a₀)))) (originalMaterialPivot pivot)
+    (P.cubicBeta (site₀ old a₀)) (P.cubicMask (site₀ old a₀)) n}
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (group : Fin (n/(17*96))) (v : Fin 96→ℝ)
-    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp₀.ker)) (low : ℝ)
+    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates (cmp₀).ker)) (low : ℝ)
     (core : L.gaussianCoreReadings g group v K low) (hlow : 0≤low) (sub : K⊆L.region)
-    (u : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
+    (u : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ u))))
-    (hx : (μ u).1.1∈chart₀.source) (a : Vel) (t : ℝ)
+    (hx : (μ u).1.1∈(chart₀).source) (a : Vel) (t : ℝ)
     (angular : (fun i => (a i:Real.Angle))=(μ u).2)
     (pulse : sprayPulse lo₄ hi₄ ord₄ (μ u).1.2=pulseMark (μ u).1.1 t)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -2182,7 +2233,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
     let fr := completeObservationMap labels (Nrm x) basis
     let des := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₀ z₀)
     let σ₀ := (P.nativeStressAtMark b parameter u hp imm
-      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ))).val
+      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ))).val
     L.terminalGroupTarget (w₀ u ξ) hp group labels basis j metric coords hx des =
       P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
@@ -2207,10 +2258,10 @@ The chosen center determines the same primitive chart for all its fibers. -/
 def nominalStressCoordinate (s : TS₀) : Fibre :=
   chartMaterialStressFrame j b c (NativeStress.coordinateEquiv b ((Tr₀ s).2))
 
-theorem nominalStressCoordinate_at {x : M} (hx : x∈chart₀.source) (Q : Old x) :
+theorem nominalStressCoordinate_at {x : M} (hx : x∈(chart₀).source) (Q : Old x) :
     nominalStressCoordinate b c j (TotalSpace.mk' (SymmetricSquare Model) x Q)=originalChartTensorEquiv j hx Q := by
   let e := NativeStress.coordinateEquiv b
-  let T := Tr₀.continuousLinearEquivAt ℝ x (spectral_stress_base hx)
+  let T := (Tr₀).continuousLinearEquivAt ℝ x (spectral_stress_base hx)
   change chartMaterialStressFrame j b c (e (T Q))=_
   rw [←chartMaterialStressFrame_original j b hx]
   apply congrArg (originalChartTensorEquiv j hx)
@@ -2218,9 +2269,9 @@ theorem nominalStressCoordinate_at {x : M} (hx : x∈chart₀.source) (Q : Old x
   rw [e.symm_apply_apply,T.symm_apply_apply]
 
 theorem nominalStressCoordinate_continuousOn :
-    ContinuousOn (nominalStressCoordinate b c j) Tr₀.source :=
+    ContinuousOn (nominalStressCoordinate b c j) (Tr₀).source :=
   (chartMaterialStressFrame j b c).toContinuousLinearEquiv.continuous.comp_continuousOn
-    ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn Tr₀.continuousOn.snd)
+    ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn (Tr₀).continuousOn.snd)
 
 /-- All marked unit tensors at the purchased rotation are compact. Both
 signs use this identical shell. -/
@@ -2270,7 +2321,7 @@ def nominalUnitChartCore
       (fun i => (a i:Real.Angle))=y.val.2.2.1 ∧ pulseMark y.val.2.1.proj t=y.val.2.2.2 ∧
       ((chart₀ y.val.2.1.proj,a,t),nominalStressCoordinate b c j y.val.2.1)=z₁}
 
-local notation "chartShell" g core => nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "chartShell" g core => nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
 /-- The charted shell is the continuous image of the closed incidence
@@ -2282,7 +2333,7 @@ theorem nominalUnitChartCore_compact
     (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
       materialRad baseField imm parameter)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (materialCore : Set M)
-    (compactCore : IsCompact materialCore) (inside : materialCore⊆chart₀.source) :
+    (compactCore : IsCompact materialCore) (inside : materialCore⊆(chart₀).source) :
     IsCompact (chartShell g materialCore) := by
   classical
   let S := Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' {parameter}
@@ -2317,21 +2368,21 @@ theorem nominalUnitChartCore_compact
       exact ⟨y,hy.1,hy.2,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
     · rintro ⟨y,hy,hp,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
       exact ⟨(y,a,t),⟨⟨⟨⟨⟨hy,hp⟩,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
-  have domain (w : X) (h : w∈H) : foot w∈chart₀.source := inside h.1.1.2
+  have domain (w : X) (h : w∈H) : foot w∈(chart₀).source := inside h.1.1.2
   have csp : ContinuousOn (fun w => chart₀ (foot w)) H :=
     (continuousOn_extChartAt (I:=IM) c).comp cf.continuousOn domain
   have sc : ContinuousOn (fun w => nominalStressCoordinate b c j (tensor w)) H :=
     (nominalStressCoordinate_continuousOn b c j).comp ct.continuousOn
-      (fun w hw => Tr₀.mem_source.mpr (spectral_stress_base (domain w hw)))
+      (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
   rw [←image]
   exact ch.image_of_continuousOn ((csp.prodMk continuous_snd.continuousOn).prodMk sc)
 
 theorem nominalUnitChartCore_in_target
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) {materialCore : Set M}
-    (inside : materialCore⊆chart₀.source) :
-    ∀ w∈chartShell g materialCore,w.1.1∈chart₀.target := by
+    (inside : materialCore⊆(chart₀).source) :
+    ∀ w∈chartShell g materialCore,w.1.1∈(chart₀).target := by
   rintro _ ⟨y,_,_,foot,a,t,_,_,_,_,rfl⟩
-  exact chart₀.map_source (inside foot)
+  exact (chart₀).map_source (inside foot)
 
 /-- At every point of the compact charted shell the elected signed
 Gaussian room represents the *same* original stress. The chosen sign's
@@ -2345,7 +2396,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
     (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
     (menu : FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
       ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
-    (i : J) (gonto : ∀ k,Surjective (Hold k))
+    (i : J) (gonto : ∀ k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4),Surjective (Hold k))
     (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
     (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -2356,7 +2407,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
     let c := chart i
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
-    ∀ w∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
+    ∀ w∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
       let x := (extChartAt IM c).symm w.1.1
       let fr := completeObservationMap labels (Nrm x) (frame x)
       let shape := fr.comp (A w.1)
@@ -2402,7 +2453,7 @@ theorem FiniteGaussianChartRooms.nominal_success_on_unit_core
     (inside : ∀ i,cores i⊆(extChartAt IM (chart i)).source)
     (menu : FiniteGaussianChartRooms b «D» raw z m ρ sf θ d ds ε δ C code g j chart cores inside
       ord₄ materialRad baseField imm old parameter sign order r κ jets total geometry)
-    (i : J) (gonto : ∀ k,Surjective (Hold k))
+    (i : J) (gonto : ∀ k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4),Surjective (Hold k))
     (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
     (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -2413,7 +2464,7 @@ theorem FiniteGaussianChartRooms.nominal_success_on_unit_core
     let c := chart i
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
-    ∀ w∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
+    ∀ w∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i),
       let x := (extChartAt IM c).symm w.1.1
       let fr := completeObservationMap labels (Nrm x) (frame x)
       let shape := fr.comp (A w.1)
@@ -2468,7 +2519,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     IsCompact B ∧ (∀ w∈B,w.1.1∈(extChartAt IM c).target) ∧
@@ -2503,7 +2554,7 @@ theorem FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
   let frames (z₀ : M) : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm z₀ :=
     if e : z₀=x then e.symm ▸ frame else (dim z₀).some
   have frames_at : frames x=frame := by simp [frames]
-  have hG : ∀ k,Surjective (Hold k) := fun k => ((geom.choose_spec.2.2.1 k).1).1.1
+  have hG : ∀ k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4),Surjective (Hold k) := fun k => ((geom.choose_spec.2.2.1 k).1).1.1
   have win := FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
@@ -2535,7 +2586,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     let D₁ := nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     IsCompact B ∧ (∀ w∈B,w.1.1∈(extChartAt IM c).target) ∧
@@ -2631,8 +2682,8 @@ theorem nominalPacket_on_closed_representative (u : Model) (a : Vel) (t : ℝ) :
   apply Prod.ext
   · exact congrArg join₀ A
   · let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-    let speed := fderiv ℝ (Φ ∘ chart₀.symm) u
-    exact congrArg (fun T : Host₀→L[ℝ] Val₀ => join₀.comp (T.comp (insert.comp speed))) D₁
+    let speed := fderiv ℝ (Φ ∘ (chart₀).symm) u
+    exact congrArg (fun T : Host₀→L[ℝ] Val₀ => (join₀).comp (T.comp (insert.comp speed))) D₁
 
 /-- Derivatives of every order agree after moving the pulse by its full
 integer period. The argument translates the whole ambient domain, including
@@ -2655,9 +2706,9 @@ theorem nominalPacket_pulse_jet_eq (k : ℕ) (u : Model) (a : Vel) (t : ℝ) :
   have vShift (y : Host₀) : C₀ (y+shift)=C₀ y := congrArg join₀ (free y)
   let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
   have jShift (y : Host₀) : D₀ (y+shift)=D₀ y := by
-    change join₀.comp ((fderiv ℝ free₀ (y+shift)).comp (insert.comp
-      (fderiv ℝ (Φ ∘ chart₀.symm) (y.1+0))))=
-      join₀.comp ((fderiv ℝ free₀ y).comp (insert.comp (fderiv ℝ (Φ ∘ chart₀.symm) y.1)))
+    change (join₀).comp ((fderiv ℝ free₀ (y+shift)).comp (insert.comp
+      (fderiv ℝ (Φ ∘ (chart₀).symm) (y.1+0))))=
+      (join₀).comp ((fderiv ℝ free₀ y).comp (insert.comp (fderiv ℝ (Φ ∘ (chart₀).symm) y.1)))
     rw [add_zero,dFree]
   have move : (u,a,t₀)+shift=(u,a,t) := by
     change (u+0,a+0,t₀+(l:ℝ)*(2*Real.pi))=(u,a,t)
@@ -2771,7 +2822,7 @@ theorem nominalPacket_historical_jets (order : ℕ)
       spray parameter bounded (chart i) j
     ∃ price>0,∀ s rp : Scale,∀ i (x : M),x∈K i → ∀ k≤order,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let w : Host₀ := ((extChartAt IM (chart i)) x,angle,t)
       ∀ {h : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
         (frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x) (dirs : Fin k→Host₀)
@@ -2794,13 +2845,13 @@ actual point in the previously purchased charted unit shell. The point
 uses the very same material tensor as the terminal row. -/
 theorem nominalUnitChartCore_contains_terminal
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source) (x : M) (hx : x∈materialCore)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source) (x : M) (hx : x∈materialCore)
     (s : Scale) (Q : Old x)
     (unit : stressMetricForm g x Q Q=1)
     (kernel : Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
       (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x)) :
     let a := centeredMaterialAngle Φ (s:ℝ) x
-    let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+    let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
     let h := (chart₀ x,a,nominalPulseRepresentative t)
     let k := (chart₀ x,a,t)
     (h,originalChartTensorEquiv j (inside hx) Q)∈chartShell g materialCore ∧
@@ -2815,9 +2866,9 @@ theorem nominalUnitChartCore_contains_terminal
   have angle : (fun i => (a i:Real.Angle))=angles₀ s x := by
     simpa only [sub_self,smul_zero,add_zero] using centeredMaterialAngle_reduces Φ (s:ℝ) x x
   have actualPulse : pulse₁ x=pulseMark x t := by
-    exact congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ prior graphValid
+    exact congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ reachedPrior₀ graphValid
       (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
-        graphValid.weight_abs) x
+        (graphValid).weight_abs) x
   have pt : pulseMark x (nominalPulseRepresentative t)=pulse₁ x :=
     (nominalPulseRepresentative_mark weight bounded x t).trans actualPulse.symm
   refine ⟨?_,pt,nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code
@@ -3273,15 +3324,15 @@ theorem completeObservation_demand_transport {B : Type*} [NormedAddCommGroup B] 
     let current := completeObservationMap newNames W newBasis
     let F := old.comp shape
     let G := current.comp shape
-    let D₀ := ((ContinuousLinearMap.compL ℝ S₁ _ _) old).comp angular
+    let Dprev := ((ContinuousLinearMap.compL ℝ S₁ _ _) old).comp angular
     let D₁ := ((ContinuousLinearMap.compL ℝ S₁ _ _) current).comp angular
     let L := (completeObservationOutputEquiv oldNames newNames W oldBasis newBasis).toContinuousLinearEquiv
     Surjective G ∧ (metricRowRightInverse metric G).comp L.toContinuousLinearMap=metricRowRightInverse metric F ∧
     metricKernelProjection metric G=metricKernelProjection metric F ∧
     fullRowDemand metric G demand=fullRowDemand metric F demand ∧
     fullKernelDemand metric G demand=fullKernelDemand metric F demand ∧
-    ∀ v Q,metricRowCoefficient metric G demand (D₁ v Q)=metricRowCoefficient metric F demand (D₀ v Q) := by
-  intro old current F G D₀ D₁ L
+    ∀ v Q,metricRowCoefficient metric G demand (D₁ v Q)=metricRowCoefficient metric F demand (Dprev v Q) := by
+  intro old current F G Dprev D₁ L
   obtain ⟨alignment,derivative⟩ := completeObservation_output_pair oldNames newNames W oldBasis newBasis shape angular
   have rowEq : G=L.toContinuousLinearMap.comp F := alignment.symm
   have sur : Surjective G := by
@@ -3295,9 +3346,9 @@ theorem completeObservation_demand_transport {B : Type*} [NormedAddCommGroup B] 
   refine ⟨sur,inverse,project,ContinuousLinearMap.ext (fun Q => DFunLike.congr_fun mean Q),
     ContinuousLinearMap.ext (fun Q => DFunLike.congr_fun ker Q),?_⟩
   intro v Q
-  have jet : L (D₀ v Q)=D₁ v Q := DFunLike.congr_fun (DFunLike.congr_fun derivative v) Q
+  have jet : L (Dprev v Q)=D₁ v Q := DFunLike.congr_fun (DFunLike.congr_fun derivative v) Q
   rw [←jet]
-  exact DFunLike.congr_fun coef (D₀ v Q)
+  exact DFunLike.congr_fun coef (Dprev v Q)
 
 /-- The genuine split of any smooth varying demand remains smooth on the
 surjective locus of its own row. -/
@@ -3817,7 +3868,7 @@ theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts
   have both (l : ℕ) (hl : l≤k) := FullMeanReaderJetPrice.spatial_demand_parts
     metric positive row demand opened sr sd x hx J K hR hP l (hl.trans hk)
   have buy (part : X→StrongDual ℝ S₁) (sp : ContDiffOn ℝ ∞ part V)
-      (prior : ∀ l≤k,‖iteratedFDeriv ℝ l part x‖≤
+      (hprior : ∀ l≤k,‖iteratedFDeriv ℝ l part x‖≤
         ‖iteratedFDeriv ℝ l demand x‖+spatialMeanReaderFee row demand x J l K) :
       ‖iteratedFDeriv ℝ k (fun z => weight z • part z) x‖≤fee := by
     have pr := norm_iteratedFDerivWithin_smul_le (sw.mono sub) sp ov.uniqueDiffOn hv
@@ -3827,7 +3878,7 @@ theorem FullMeanReaderJetPrice.weighted_spatial_demand_parts
     apply Finset.sum_le_sum
     intro i _
     rw [iteratedFDerivWithin_of_isOpen i ov hv,iteratedFDerivWithin_of_isOpen (k-i) ov hv]
-    exact mul_le_mul_of_nonneg_left (prior (k-i) (Nat.sub_le _ _)) (mul_nonneg (by positivity) (norm_nonneg _))
+    exact mul_le_mul_of_nonneg_left (hprior (k-i) (Nat.sub_le _ _)) (mul_nonneg (by positivity) (norm_nonneg _))
   exact ⟨buy a smooth.1 (fun l hl => (both l hl).2.1),
     buy b smooth.2 (fun l hl => (both l hl).2.2.trans (le_add_of_nonneg_left (norm_nonneg _)))⟩
 
@@ -4209,7 +4260,7 @@ theorem frozen_normal_shape_row_budget {n₁ p₁ J : ℕ} {Ω B : Set (E n₁)}
     (opened : IsOpen Ω) (inside : B⊆Ω) (v : {s : ℝ // 0<s}) (σ : ℝ)
     (F : E n₁ → E p₁) (sf : ContDiffOn ℝ ∞ F Ω) (u : E p₁) {C H : ℝ} (hH : 0≤H)
     (projector : JetBudget J v Ω B (fun z => (firstJetNormal (fderiv ℝ F z)).starProjection) C)
-    (curvature : ∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹|*‖iteratedFDeriv ℝ (k+2) F z‖)≤H) :
+    (curvature : ∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹| * ‖iteratedFDeriv ℝ (k+2) F z‖)≤H) :
     JetBudget J v Ω B (NewBatch09.normalizedNormalShapeRow σ F
       (fun z => (firstJetNormal (fderiv ℝ F z)).starProjection u)) (2^J*(‖u‖*C)*H) := by
   let ν := fun z => (firstJetNormal (fderiv ℝ F z)).starProjection u
@@ -4261,7 +4312,7 @@ theorem exists_frozen_material_row_budget {n₁ p₁ q₁ : ℕ} {S : Type*}
     ∃ C>0,∀ (v : {s:ℝ // 0<s}) (Ω B : Set (E n₁)) (op : IsOpen Ω) (inside : B⊆Ω)
       (F : E n₁ → E p₁), ContDiffOn ℝ ∞ F Ω → (∀ z∈Ω,Injective (fderiv ℝ F z)) →
       (∀ z∈B,∀ t:E n₁,a*‖t‖≤‖fderiv ℝ F z t‖) → WeightedJetBound J v B (fderiv ℝ F) P →
-      ∀ (σ H : ℝ), 0≤H → (∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹|*‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
+      ∀ (σ H : ℝ), 0≤H → (∀ k≤J,∀ z∈B,(v:ℝ)^k*(|σ⁻¹| * ‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
       ∀ (U : E q₁ →L[ℝ] E p₁) (G : ℝ), ‖U‖ ≤ G →
       let ref := fun z => (firstJetNormal (fderiv ℝ F z)).starProjection.comp U
       let id₀ := fun _ : E n₁ => ContinuousLinearMap.id ℝ (E q₁)
@@ -4339,7 +4390,7 @@ theorem exists_calibrated_material_row_price {n₁ p₁ q₁ : ℕ} {S : Type*}
     ∃ C>0,∀ (v : {s:ℝ // 0<s}) (Ω B : Set (E n₁)) (op : IsOpen Ω) (inside : B⊆Ω)
       (F : E n₁→E p₁), ContDiffOn ℝ ∞ F Ω → (∀ z∈Ω,Injective (fderiv ℝ F z)) →
       (∀ z∈B,∀ t:E n₁,a*‖t‖≤‖fderiv ℝ F z t‖) → WeightedJetBound I v B (fderiv ℝ F) P →
-      ∀ (σ H : ℝ), 0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|σ⁻¹|*‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
+      ∀ (σ H : ℝ), 0≤H → (∀ k≤I,∀ z∈B,(v:ℝ)^k*(|σ⁻¹| * ‖iteratedFDeriv ℝ (k+2) F z‖)≤H) →
       ∀ (U : E q₁→L[ℝ]E p₁) (G : ℝ), ‖U‖≤G →
       let ref := fun z => (firstJetNormal (fderiv ℝ F z)).starProjection.comp U
       let id₀ := fun _ : E n₁ => ContinuousLinearMap.id ℝ (E q₁)
@@ -4635,7 +4686,7 @@ theorem normalized_native_shape_budget_at_source_order {n₁ : ℕ} {X₁ ι₁ 
     let T := fderiv ℝ fn
     let P := max L 1
     (∀ x∈B,T x∈firstJets L α) ∧ WeightedJetBound m v B T P ∧
-    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) := by
+    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) := by
   intro w σ current demand native pair Fbar fn T P
   have tables := paid.native_source small
   have atSample (x : E n₁) (hx : x∈B) := tables.2.2 i x (observed hx)
@@ -4661,7 +4712,7 @@ theorem normalized_native_shape_budget_at_source_order {n₁ : ℕ} {X₁ ι₁ 
     have h : (v:ℝ)^k*‖iteratedFDeriv ℝ (k+2) fn x‖ ≤ P := by
       simpa only [T,norm_iteratedFDeriv_fderiv,Nat.add_sub_cancel] using fromTable
     calc
-      _ = |μ⁻¹|*((v:ℝ)^k*‖iteratedFDeriv ℝ (k+2) fn x‖) := by ring
+      _ = |μ⁻¹| * ((v:ℝ)^k*‖iteratedFDeriv ℝ (k+2) fn x‖) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left h (abs_nonneg _)
 
 /-- The analytic comparison already contains the correction-order table through the next
@@ -4716,7 +4767,7 @@ theorem normalized_native_shape_budget_of_low_or_width {n₁ : ℕ} {X₁ ι₁ 
     let T := fderiv ℝ fn
     let P := max L 1
     (∀ x∈B,T x∈firstJets L α) ∧ WeightedJetBound m v B T P ∧
-    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) :=
+    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) :=
   normalized_native_shape_budget_at_source_order atlas c s small blocks g F μ L α low stage state
     _ (analytic_correction_order_at_exit analytic) m grade v unit fit i B observed
 
@@ -4742,7 +4793,7 @@ theorem normalized_native_shape_budget {n₁ : ℕ} {X₁ ι₁ : Type*}
     let T := fderiv ℝ fn
     let P := max L 1
     (∀ x∈B,T x∈firstJets L α) ∧ WeightedJetBound m v B T P ∧
-    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) :=
+    (∀ k≤m,∀ x∈B,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) :=
   normalized_native_shape_budget_of_low_or_width atlas c s small blocks g F μ L α low stage state
     analytic m grade v unit (Or.inr fit) i B observed
 
@@ -5212,20 +5263,20 @@ theorem normalized_native_shape_next_order {n₁:ℕ} {X₁ ι₁:Type*}
     let P := max L 1
     (∀ x∈S,fderiv ℝ fn x∈firstJets L α) ∧
     WeightedJetBound (J+1) w S (fderiv ℝ fn) P ∧
-    (∀ k≤J+1,∀ x∈S,(w:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) ∧
+    (∀ k≤J+1,∀ x∈S,(w:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) ∧
     ∀ v:{r:ℝ // 0<r},∀ k≤J,∀ x∈S,
-      (v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖)≤
-        ((v:ℝ)/(w:ℝ))^k*((|μ⁻¹|*P)/(w:ℝ)) := by
+      (v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖)≤
+        ((v:ℝ)/(w:ℝ))^k*((|μ⁻¹| * P)/(w:ℝ)) := by
   intro β σ current T₀ native pair Fbar fn P
   obtain ⟨first,slopes,curvature⟩ := normalized_native_shape_budget atlas c s small blocks g F μ L α
     low stage state analytic (J+1) grade w unit fit i S observed
   refine ⟨first,slopes,curvature,?_⟩
   intro v k hk x hx
   have price := curvature (k+1) (Nat.add_le_add_right hk 1) x hx
-  change (w:ℝ)^(k+1)*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹|*P at price
+  change (w:ℝ)^(k+1)*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹| * P at price
   calc
     _ = ((v:ℝ)/(w:ℝ))^k*
-        (((w:ℝ)^(k+1)*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖))/(w:ℝ)) := by
+        (((w:ℝ)^(k+1)*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖))/(w:ℝ)) := by
           rw [div_pow,pow_succ]
           field_simp [w.property.ne'] <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right price w.property.le)
@@ -5258,8 +5309,8 @@ theorem normalized_native_curvature_on_squared_scale {n₁:ℕ} {X₁ ι₁:Type
     (∀ x∈S,fderiv ℝ fn x∈firstJets L α) ∧
     ∀ v:{r:ℝ // 0<r},(v:ℝ)≤w^2 →
       WeightedJetBound (J+1) v S (fderiv ℝ fn) P ∧
-      (∀ k≤J+1,∀ x∈S,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹|*P) ∧
-      ∀ k≤J,∀ x∈S,(v:ℝ)^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹|*P := by
+      (∀ k≤J+1,∀ x∈S,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+2) fn x‖)≤|μ⁻¹| * P) ∧
+      ∀ k≤J,∀ x∈S,(v:ℝ)^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn x‖)≤|μ⁻¹| * P := by
   intro β σ current T₀ native pair Fbar fn P w
   have βpos : 0<β := by
     dsimp only [β]
@@ -5296,10 +5347,10 @@ theorem normalized_native_curvature_on_squared_scale {n₁:ℕ} {X₁ ι₁:Type
       (show ((v:ℝ)/w)^(l+1)≤(v:ℝ)/w by
         simpa only [pow_one] using
           pow_le_pow_of_le_one nonneg (ratio.trans wone) (Nat.succ_le_succ (Nat.zero_le l))).trans ratio
-    have Hpos : 0≤|μ⁻¹|*P := mul_nonneg (abs_nonneg _) (zero_le_one.trans (le_max_right _ _))
+    have Hpos : 0≤|μ⁻¹| * P := mul_nonneg (abs_nonneg _) (zero_le_one.trans (le_max_right _ _))
     calc
-      _ ≤ ((v:ℝ)/w)^(l+1)*((|μ⁻¹|*P)/w) := third v (l+1) hk x hx
-      _ ≤ w*((|μ⁻¹|*P)/w) := mul_le_mul_of_nonneg_right power (div_nonneg Hpos wpos.le)
+      _ ≤ ((v:ℝ)/w)^(l+1)*((|μ⁻¹| * P)/w) := third v (l+1) hk x hx
+      _ ≤ w*((|μ⁻¹| * P)/w) := mul_le_mul_of_nonneg_right power (div_nonneg Hpos wpos.le)
       _ = _ := by field_simp [wpos.ne'] <;> ring
 
 /-- A terminal length may be prescribed before this test is applied.
@@ -5478,9 +5529,9 @@ theorem native_intermediate_material_jets {n₁:ℕ} {Y:Type*} [NormedAddCommGro
       _ ≤ _ := mul_le_mul_of_nonneg_left (kernelDerivative_L1_le_gainConstant volume K hj) hL
   have price₁ : (w:ℝ)^j*‖iteratedFDeriv ℝ j f₀ x-iteratedFDeriv ℝ j u x‖≤
       B*kernelTailConstant volume K (m+1) := by
-    let mom := ∫ y,|K y|*‖y‖^(m+1)
+    let mom := ∫ y,|K y| * ‖y‖^(m+1)
     calc
-      _ ≤ (w:ℝ)^j*((B/weight*|(w:ℝ)|^(m+1)/(m.factorial:ℝ))*mom) :=
+      _ ≤ (w:ℝ)^j*((B/weight*|(w:ℝ)| ^ (m+1)/(m.factorial:ℝ))*mom) :=
         mul_le_mul_of_nonneg_left error sj
       _ = B*(mom/(m.factorial:ℝ)) := by
         dsimp only [weight]
@@ -5525,10 +5576,10 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
     let price := P*kernelGainConstant volume K J + kernelTailConstant volume K 512
     ∀ (U V:Set (E n₁)),IsOpen U → IsOpen V → V⊆A.observationSet c s i∩(native.chart i).target →
       (∀ y∈U,Metric.closedBall y u⊆V) →
-      (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹|*price) ∧
+      (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹| * price) ∧
       ∀ η:ℝ,0<η →
-        h≤fixedSourceThreshold (|μ⁻¹|*price) (physicalFeedbackMargin stage-blockExponent stage/1024) η →
-        ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
+        h≤fixedSourceThreshold (|μ⁻¹| * price) (physicalFeedbackMargin stage-blockExponent stage/1024) η →
+        ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
   intro h w u t σ current demand native pair Fbar fn P K price U V ou ov observed collar
   obtain ⟨hw,_,hu,_,ht,tu,hgain,fine,absorbed,threshold⟩ :=
     native_feedback_interpolation_window standard exp par x label
@@ -5563,15 +5614,15 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
   have bnd := native_intermediate_material_jets 511 J field U V ou ov smoothField
     ⟨u,hu⟩ collar P 1 hP zero_le_one val highest
   have paid : WeightedJetBound J ⟨u,hu⟩ U field price := by simpa only [one_mul] using bnd
-  have hf : 0≤|μ⁻¹|*price := mul_nonneg (abs_nonneg _) paid.1
+  have hf : 0≤|μ⁻¹| * price := mul_nonneg (abs_nonneg _) paid.1
   have ratio : t/u≤1 := (div_le_one hu).mpr tu
   have ratio₀ : 0≤t/u := div_nonneg ht.le hu.le
   have scaled (k:ℕ) (hk:k≤J) (y:E n₁) (hy:y∈U) :
-      t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤(t/u)^k*(|μ⁻¹|*price) := by
+      t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤(t/u)^k*(|μ⁻¹| * price) := by
     have now : u^k*‖iteratedFDeriv ℝ (k+3) fn y‖≤price := by
       simpa only [field,norm_iteratedFDeriv_iteratedFDeriv] using paid.2 k hk y hy
     calc
-      _ = (t/u)^k*(|μ⁻¹|*(u^k*‖iteratedFDeriv ℝ (k+3) fn y‖)) := by
+      _ = (t/u)^k*(|μ⁻¹| * (u^k*‖iteratedFDeriv ℝ (k+3) fn y‖)) := by
         rw [div_pow]; field_simp [hu.ne'] <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left now (abs_nonneg _)) (pow_nonneg ratio₀ _)
   refine ⟨?_,?_⟩
@@ -5582,7 +5633,7 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
     have pow : (t/u)^k≤t/u := by
       simpa only [pow_one] using pow_le_pow_of_le_one ratio₀ ratio positive
     exact (scaled k hk y hy).trans ((mul_le_mul_of_nonneg_right pow hf).trans
-      (by simpa only [mul_comm (|μ⁻¹|*price)] using threshold (|μ⁻¹|*price) hf η hη fit))
+      (by simpa only [mul_comm (|μ⁻¹| * price)] using threshold (|μ⁻¹| * price) hf η hη fit))
 
 
 /-- On the original finite polar cover, the gap from the one-eighth room
@@ -5657,7 +5708,7 @@ theorem FundedPolarChartCover.feedback_curvature_on_original_rooms {n₁ m₁:�
       let price := (max L 1)*kernelGainConstant volume K J+kernelTailConstant volume K 512
       let gain := physicalFeedbackMargin stage-blockExponent stage/1024
       let cap := min (fixedSourceThreshold 1 (blockExponent stage/1024) gap)
-        (fixedSourceThreshold (|μ⁻¹|*price) gain η)
+        (fixedSourceThreshold (|μ⁻¹| * price) gain η)
       0<cap ∧ ∀ (a:X₁),a∈rooms.centers → ∀ (c:ι₁→E n₁) (s:{r:ℝ // 0<r}) (small:(s:ℝ)≤1)
         (blocks:ℕ→TransferBlock) (g:Reference.Draft.Metric n₁ X₁) (F:X₁→E (criticalDim n₁))
         (α low:ℝ) (p:PhysicalIterationState (n:=n₁) (M:=X₁)),
@@ -5677,8 +5728,8 @@ theorem FundedPolarChartCover.feedback_curvature_on_original_rooms {n₁ m₁:�
           let Fbar := installedPosition F pair.1 σ
           let fn := nativePosition (Fbar ∘ ((A.chart i).symm : E n₁→X₁)) (c i) s
           let t := Real.sqrt (p.amplitude^x)
-          (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹|*price) ∧
-          ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹|*‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
+          (∀ k≤J,∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤|μ⁻¹| * price) ∧
+          ∀ k≤J,0<k → ∀ y∈U,t^k*(|μ⁻¹| * ‖iteratedFDeriv ℝ (k+3) fn y‖)≤η := by
   obtain ⟨gap,hgap,room⟩ := rooms.native_interpolation_collars
   refine ⟨gap,hgap,?_⟩
   intro stage J μ L η hη K price gain cap
@@ -6209,8 +6260,8 @@ theorem exists_normalized_comparison_displacement_price {n₁:ℕ} {X I:Type*}
       b^(k-1)*‖μ⁻¹ • (iteratedFDeriv ℝ (k+2) now y-iteratedFDeriv ℝ (k+2) base y)‖ ≤
         C*‖A.lowPosition c s W hW‖ := by
   obtain ⟨C,hC,hi⟩:=exists_smoothed_displacement_first_array_gain A m (J+1)
-  obtain ⟨C₀,hC₀,lo⟩:=A.exists_lowPosition_smoothing_bound (F:=CriticalEmbedding.E (criticalDim n₁))
-  refine ⟨max C₀ C,lt_of_lt_of_le hC₀ (le_max_left _ _),?_⟩
+  obtain ⟨Cbase,hC₀,lo⟩:=A.exists_lowPosition_smoothing_bound (F:=CriticalEmbedding.E (criticalDim n₁))
+  refine ⟨max Cbase C,lt_of_lt_of_le hC₀ (le_max_left _ _),?_⟩
   intro c s small b hb unit room μ pos F W hF hW demand i y seen k hk e pair Fbar base now
   rw [normalized_comparison_displacement_jet A c s m b μ hb pos F W hF hW demand i y seen k]
   by_cases zero:k=0
@@ -6226,6 +6277,8 @@ theorem exists_normalized_comparison_displacement_price {n₁:ℕ} {X I:Type*}
 
 section TerminalPacketPrices
 
+private local instance spectralNormalComplete (x : M) : CompleteSpace (Nrm x) :=
+  FiniteDimensional.complete ℝ _
 open Installation.TerminalMetricBudget Installation.NativeAccelerationJets
   Installation.NativeCircleJets Installation.DonorGramJets CriticalEmbedding.ThirdBatch07.TerminalMixedGram CriticalEmbedding.NewBatch09
 
@@ -6481,13 +6534,13 @@ theorem elected_terminal_packet_value_bound
     (dReg:∀i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) :
     ∃ V>0,∀ (held:ℝ) (rat:Fin «D».beforePulse→ℝ) (pRat tRat:ℝ)
       (pulse:M→Icc (0:ℝ) 1) (B:M×ℝ→Arr)
-      (fixedSpray:NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄
+      (fixedSpray:SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄
         (fun _ _=>1) B) (q₁:Parameter) (inv:Model→M)
       (Q₁:(y:Model)→Nrm (inv y) →ₗᵢ[ℝ] E (criticalDim n))
       (axis : Fin («D».beforePulse+1)→Model→E (criticalDim n)) (x:Model),
-      let H:=electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+      let H:=receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
         (fun _ _=>1) rat pRat tRat held
-      let T:=electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+      let T:=SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
         (fun _ _=>1) B fixedSpray (materialRawDecode q₁) pulse
       let cH:=terminalDebitChartData H inv
       let packet:=InstalledPacket.packet (terminalFourierChartData T inv) cH Q₁ axis
@@ -6497,7 +6550,7 @@ theorem elected_terminal_packet_value_bound
   obtain ⟨Lm,hm,mask⟩:=finite_material_scalar_bound (installedOptionalMask «D» sf ds)
     (fun i=>(installedOptionalMask_smooth «D» sf ds sfReg dsReg i).continuous)
   obtain ⟨Ld,hd,cut⟩:=finite_material_scalar_bound d (fun i=>(dReg i).continuous)
-  let seedH:=electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+  let seedH:=receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
     (fun _ _=>1) (fun _=>1) 1 1 1
   let coef:=fun (i:Fin («D».beforePulse+1)) (l:PublicMode n)=>‖δ*seedH.code i l‖
   let Mcode:=∑ i,∑ l,coef i l
@@ -6526,7 +6579,7 @@ theorem elected_terminal_packet_value_bound
       exact (mul_le_mul p p (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
     have ene:(1/2:ℝ)*∑ k:Fin 2,(‖T.cosAccel a (inv x) k‖^2+‖T.sinAccel a (inv x) k‖^2)/
           (TerminalFourierData.harmonicOrder k:ℝ)^2=1:=by
-      simpa only [one_pow] using electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
+      simpa only [one_pow] using SliceCoordinates.electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
         ord₄ (fun _ _=>1) B fixedSpray (materialRawDecode q₁) pulse a (inv x)
     have four:=unit_energy_fourier_values (T.cosAccel a (inv x)) (T.sinAccel a (inv x)) ene
     refine ⟨(mask a (inv x)).trans (by dsimp [V];linarith),pr.trans one,?_⟩
@@ -6561,20 +6614,20 @@ section OriginalChartPrices
 open Endpoint Installation.TerminalMetricBudget.InstalledPacket
 
 variable {I₁:Type*} [Fintype I₁] (atlas₁:BufferedScalarAtlas I₁ n M)
-    (B₁:M×ℝ→Arr)
-    (spr₁:NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord₄
-      (fun _ _=>1) B₁) (q₁:Parameter)
+    (B₁:M×ℝ→(FourColumnFamily n (ReferenceAmbient n)))
+    (spr₁:SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) (le_of_lt (And.left (And.right (materialPulseInterval 4))))
+      (fun _ _=>1) B₁) (q₁:(Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ))
 
-local notation "WindowDebit₁" o p r h => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
+local notation "WindowDebit₁" o:arg p:arg r:arg h:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code
   σ weight weak fields (fun _ _=>1) o p r h
-local notation "WindowTable₁" t => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
+local notation "WindowTable₁" t:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord₄
   (fun _ _=>1) B₁ spr₁ (materialRawDecode q₁) t
-local notation "pSource₁" a => ((atlas₁.chart a).symm:Model→M)
-local notation "chartTable₁" a t => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
-local notation "chartDebit₁" a o p r h => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
-local notation "originDebit₁" a => chartDebit₁ a (fun _=>1) 1 1 1
-local notation "originTable₁" a => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
-local notation "currentWindow₁" a => Window (Register n)
+local notation "pSource₁" a:arg => ((atlas₁.chart a).symm:Model→M)
+local notation "chartTable₁" a:arg t:arg => terminalFourierChartData (WindowTable₁ t) (pSource₁ a)
+local notation "chartDebit₁" a:arg o:arg p:arg r:arg h:arg => terminalDebitChartData (WindowDebit₁ o p r h) (pSource₁ a)
+local notation "originDebit₁" a:arg => chartDebit₁ a (fun _=>1) 1 1 1
+local notation "originTable₁" a:arg => chartTable₁ a (fun _ : M=>(⟨0,by simp⟩:Pulse))
+local notation "currentWindow₁" a:arg => Window (Register n)
   (InstalledPacket.Label (originDebit₁ a)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "currentSplit₁" => (∀ x:M,WithLp 2 (E («D».beforePulse+1)×Nrm x) →ₗᵢ[ℝ] E (criticalDim n))
 
@@ -6607,8 +6660,8 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
       ∀ (a:I₁) (o:Fin «D».beforePulse→ℝ) (up rt held:ℝ) (t:M→Pulse)
         (L:currentSplit₁) (w:currentWindow₁ a),
         w.main=InstalledPacket.packet (chartTable₁ a t) (chartDebit₁ a o up rt held)
-          (fun y=>terminalWeakReader (L ((pSource₁ a) y)))
-          (fun i y=>terminalNamedAxis (L ((pSource₁ a) y)) i) →
+          (fun y=>fundedTerminalWeakReader (L ((pSource₁ a) y)))
+          (fun i y=>fundedTerminalNamedAxis (L ((pSource₁ a) y)) i) →
         w.Valid J (tsupport (atlas₁.cutoff a)) (U.patch a) (fun _=>charge) → (hist a).Covers w →
         w.t≤ratioCap → w.μ≤amplitudeCap →
         JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) bill := by
@@ -6642,8 +6695,8 @@ theorem elected_original_atlas_terminal_price_before_history (J:ℕ)
     (ratioSmall.trans (rmin a)) (ampSmall.trans (smin a)) (by
       intro i y hy
       rw [main]
-      exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a) (fun v=>terminalWeakReader (L ((pSource₁ a) v)))
-        (fun i v=>terminalNamedAxis (L ((pSource₁ a) v)) i) (w.point y) (fun i=>terminalNamedAxis_norm _ _) i)
+      exact values held o up rt t B₁ spr₁ q₁ (pSource₁ a) (fun v=>fundedTerminalWeakReader (L ((pSource₁ a) v)))
+        (fun i v=>fundedTerminalNamedAxis (L ((pSource₁ a) v)) i) (w.point y) (fun i=>fundedTerminalNamedAxis_norm _ _) i)
   have limit:B a≤bill:=by
     have h:=Finset.single_le_sum (fun i _=>(hB i).le) (Finset.mem_univ a)
     dsimp only [bill];linarith
@@ -7156,7 +7209,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
       apply (le_div_iff₀ (by linarith : 0<1+H)).mp
       simpa only [one_div] using ratio
     nlinarith only [h,tSmall.1]
-  have prefix:‖jet (native pre)-jet (native F)‖≤(if k=0 then H else 1):=by
+  have prefixBound : ‖jet (native pre)-jet (native F)‖≤(if k=0 then H else 1):=by
     change ‖μ⁻¹ • _-μ⁻¹ • _‖≤_
     rw [←smul_sub]
     by_cases h:k=0
@@ -7181,7 +7234,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
            apply congrArg norm;abel
          _≤_ := (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
   have final:‖jet out-jet (native pre)‖≤B:=terminal
-  exact triangle.trans (by linarith only [final,prefix,start])
+  exact triangle.trans (by linarith only [final,prefixBound,start])
 
 
 theorem original_prefix_window_curvature {m₀ degrees:ℕ} {Idx:Type*} [Fintype Idx]
@@ -7465,27 +7518,27 @@ end UnitKernelTransport
 section PhysicalEnergyTransport
 
 private def nominalChartTensor (p : Model×Fibre) : TS₀ :=
-  Tr₀.toOpenPartialHomeomorph.symm (chart₀.symm p.1,
+  (Tr₀).toOpenPartialHomeomorph.symm ((chart₀).symm p.1,
     (NativeStress.coordinateEquiv b).symm ((chartMaterialStressFrame j b c).symm p.2))
 
-private theorem nominalChartTensor_original (x : M) (hx : x∈chart₀.source) (v : Fibre) :
+private theorem nominalChartTensor_original (x : M) (hx : x∈(chart₀).source) (v : Fibre) :
     nominalChartTensor b c j (chart₀ x,v)=
       TotalSpace.mk' (SymmetricSquare Model) x ((originalChartTensorEquiv j hx).symm v) := by
   let Q := (originalChartTensorEquiv j hx).symm v
   let s : TS₀ := TotalSpace.mk' (SymmetricSquare Model) x Q
   let M₁ := chartMaterialStressFrame j b c
   let M₂ := NativeStress.coordinateEquiv b
-  have src : s∈Tr₀.source := Tr₀.mem_source.mpr (spectral_stress_base hx)
+  have src : s∈(Tr₀).source := (Tr₀).mem_source.mpr (spectral_stress_base hx)
   have second : (Tr₀ s).2=M₂.symm (M₁.symm v) := by
     apply M₂.injective
     apply M₁.injective
     change nominalStressCoordinate b c j s=M₁ (M₂ (M₂.symm (M₁.symm v)))
     rw [M₂.apply_symm_apply,M₁.apply_symm_apply]
     exact (nominalStressCoordinate_at b c j hx Q).trans ((originalChartTensorEquiv j hx).apply_symm_apply v)
-  have rep : (x,M₂.symm (M₁.symm v))=Tr₀ s := Prod.ext (Tr₀.coe_fst src).symm second.symm
-  change Tr₀.toOpenPartialHomeomorph.symm (chart₀.symm (chart₀ x),M₂.symm (M₁.symm v))=s
-  rw [chart₀.left_inv hx,rep]
-  exact Tr₀.left_inv src
+  have rep : (x,M₂.symm (M₁.symm v))=Tr₀ s := Prod.ext ((Tr₀).coe_fst src).symm second.symm
+  change (Tr₀).toOpenPartialHomeomorph.symm ((chart₀).symm (chart₀ x),M₂.symm (M₁.symm v))=s
+  rw [(chart₀).left_inv hx,rep]
+  exact (Tr₀).left_inv src
 
 /-- The prescribed quadratic form in the numerical stress chart.
 This depends on the material coordinate even for a constant numerical
@@ -7497,7 +7550,7 @@ def nominalChartEnergy
 
 theorem nominalChartEnergy_original
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (x : M) (hx : x∈chart₀.source) (v : Fibre) :
+    (x : M) (hx : x∈(chart₀).source) (v : Fibre) :
     nominalChartEnergy b c j g (chart₀ x,v)=
       stressMetricForm g x ((originalChartTensorEquiv j hx).symm v) ((originalChartTensorEquiv j hx).symm v) := by
   unfold nominalChartEnergy
@@ -7505,30 +7558,30 @@ theorem nominalChartEnergy_original
 
 theorem nominalChartEnergy_continuousOn
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) :
-    ContinuousOn (nominalChartEnergy b c j g) (chart₀.target ×ˢ (univ:Set Fibre)) := by
-  let T := Tr₀.toOpenPartialHomeomorph
+    ContinuousOn (nominalChartEnergy b c j g) ((chart₀).target ×ˢ (univ:Set Fibre)) := by
+  let T := (Tr₀).toOpenPartialHomeomorph
   let F := (chartMaterialStressFrame j b c).symm.toContinuousLinearEquiv
   let E := (NativeStress.coordinateEquiv b).symm
-  let X := chart₀.target ×ˢ (univ:Set Fibre)
-  let α (w : Model×Fibre) := (chart₀.symm w.1,E (F w.2))
+  let X := (chart₀).target ×ˢ (univ:Set Fibre)
+  let α (w : Model×Fibre) := ((chart₀).symm w.1,E (F w.2))
   have ca : ContinuousOn α X :=
     ((continuousOn_extChartAt_symm (I:=IM) c).comp continuous_fst.continuousOn (fun _ h => h.1)).prodMk
       ((E.continuous.comp (F.continuous.comp continuous_snd)).continuousOn)
   have src (w : Model×Fibre) (hw : w∈X) : α w∈T.target :=
-    Tr₀.mem_target.mpr (spectral_stress_base (chart₀.map_target hw.1))
+    (Tr₀).mem_target.mpr (spectral_stress_base ((chart₀).map_target hw.1))
   have ct : ContinuousOn (nominalChartTensor b c j) X := T.symm.continuousOn.comp ca src
   exact (originalStressEnergy_continuous g).comp_continuousOn ct
 
 private theorem nominalChartEnergy_quadratic
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) {y : Model}
-    (hy : y∈chart₀.target) (v : Fibre) :
+    (hy : y∈(chart₀).target) (v : Fibre) :
     (v≠0 → 0<nominalChartEnergy b c j g (y,v)) ∧
       ∀ r : ℝ,nominalChartEnergy b c j g (y,r • v)=r*r*nominalChartEnergy b c j g (y,v) := by
-  let x := chart₀.symm y
-  have hx : x∈chart₀.source := chart₀.map_target hy
+  let x := (chart₀).symm y
+  have hx : x∈(chart₀).source := (chart₀).map_target hy
   have atPoint (u : Fibre) : nominalChartEnergy b c j g (y,u)=
       stressMetricForm g x ((originalChartTensorEquiv j hx).symm u) ((originalChartTensorEquiv j hx).symm u) := by
-    simpa only [x,chart₀.right_inv hy] using nominalChartEnergy_original b c j g x hx u
+    simpa only [x,(chart₀).right_inv hy] using nominalChartEnergy_original b c j g x hx u
   rw [atPoint]
   constructor
   · intro hv
@@ -7543,7 +7596,7 @@ private theorem nominalChartEnergy_quadratic
 /-- The full output in arbitrary orthonormal normal coordinates vanishes
 exactly on the original physical stress kernel. This also identifies
 kernels for stresses other than the one used to choose a sampling cell. -/
-theorem nominalPacketShape_named_kernel (x : M) (hx : x∈chart₀.source) (a : Vel) (t : ℝ)
+theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a : Vel) (t : ℝ)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
@@ -7557,10 +7610,10 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈chart₀.source) (a : 
   let Q := (originalChartTensorEquiv j hx).symm v
   let G := (Hold mark).toLinearMap
   let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
-  let old := completePacketOperator labels frame G R
+  let old := packetStratumRows labels frame G R
   have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
       (materialRawDecode parameter) mark := by
-    rw [completePacketOperator_ker]
+    rw [show old.ker = G.ker ⊓ R.ker from packetStratumRows_ker labels frame G R]
     exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
       (materialPulseInterval 4).2.1 spray (materialRawDecode parameter) (fun z₀ => pulseMark z₀ t) x φ
   change completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v)=0 ↔ _
@@ -7579,13 +7632,13 @@ of the same nominal kernel. The chart, rotation, angle and pulse
 coordinates stay fixed under this operation. -/
 theorem nominalUnitChartCore_replace_stress
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     (w : Host₀×Fibre) (hw : w∈chartShell g materialCore) (v : Fibre)
     (unit : nominalChartEnergy b c j g (w.1.1,v)=1)
     {h l : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin l))
-    (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm (chart₀.symm w.1.1))
+    (frame : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm ((chart₀).symm w.1.1))
     (null : (completeObservationMap labels _ frame).comp (C₀ w.1) v=0) :
     (w.1,v)∈chartShell g materialCore := by
   obtain ⟨y,_,_,inCore,a,t,ha,ht,haEq,htEq,rfl⟩ := hw
@@ -7599,7 +7652,7 @@ theorem nominalUnitChartCore_replace_stress
     subst u
     exact (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
       baseField spray parameter bounded c j x hx a t hf solved labels fr v).mp hn
-  have kernel := frameAt _ (chart₀.left_inv hx) frame null
+  have kernel := frameAt _ ((chart₀).left_inv hx) frame null
   let vm : TS₀ := TotalSpace.mk' (SymmetricSquare Model) x (T v)
   let y' : MovingMark := ⟨(parameter,vm,(fun i => (a i:Real.Angle)),pulseMark x t),kernel⟩
   have one : y'∈Unit₀ g := (nominalChartEnergy_original b c j g x hx v).symm.trans unit
@@ -7630,7 +7683,7 @@ theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ K : Set (Fibre→L[ℝ] CriticalEmbedding.E h),IsCompact K ∧ (∀ C∈K,Surjective C) ∧
       ∀ w∈B,let x := (extChartAt IM c).symm w.1.1
@@ -7721,7 +7774,7 @@ theorem FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) (tolerance : ℝ) (htol : 0<tolerance) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ θ₀>0,∀ w∈B,
       let x := (extChartAt IM c).symm w.1.1
@@ -7790,7 +7843,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_kernel_recovery
     (metric : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ Q : Fibre,Q≠0→0<metric Q Q)
     (coords : Basis (Fin n) ℝ Model) (tolerance : ℝ) (htol : 0<tolerance) :
     let c := chart i
-    let B := nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
+    let B := nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField parameter bounded c j g (cores i)
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ θ₀>0,∀ w∈B,
       let x := (extChartAt IM c).symm w.1.1
@@ -7817,7 +7870,7 @@ base. It is needed only to enter the compact source. The stress used in
 a subsequent recovery is selected from the actual perturbed kernel. -/
 theorem nominalUnitChartCore_has_fiber
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (core : Set M) (inside : core⊆chart₀.source) (x : M) (hx : x∈core) (a : Vel) (t : ℝ)
+    (core : Set M) (inside : core⊆(chart₀).source) (x : M) (hx : x∈core) (a : Vel) (t : ℝ)
     (ha : a∈Metric.closedBall 0 Real.pi) (ht : t∈Icc (-Real.pi) Real.pi)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -7834,7 +7887,7 @@ theorem nominalUnitChartCore_has_fiber
   obtain ⟨v,hv,nz⟩ := A.ker.ne_bot_iff.mp nonzero
   let energy (q : Model×Fibre) := nominalChartEnergy b c j g q
   let u := energyUnitRadial energy (chart₀ x) v
-  have quadratic := nominalChartEnergy_quadratic b c j g (chart₀.map_source (inside hx)) v
+  have quadratic := nominalChartEnergy_quadratic b c j g ((chart₀).map_source (inside hx)) v
   have unit := energyUnitRadial_one energy (chart₀ x) v (quadratic.1 nz) quadratic.2
   have ku : u∈A.ker := A.ker.smul_mem _ hv
   let Q := (originalChartTensorEquiv j (inside hx)).symm u
@@ -7854,7 +7907,7 @@ def NominalUnitKernelRecoveryAt
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (h : ℕ) (δ₁ tolerance : ℝ) : Prop :=
   ∀ w∈chartShell g materialCore,
-      let x := chart₀.symm w.1.1
+      let x := (chart₀).symm w.1.1
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
       ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       let C₁ := (completeObservationMap late (Nrm x) frame).comp (C₀ w.1)
@@ -7869,7 +7922,7 @@ def NominalFullRowRankAt
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (h : ℕ) (δ₁ : ℝ) : Prop :=
   ∀ w∈chartShell g materialCore,
-    let x := chart₀.symm w.1.1
+    let x := (chart₀).symm w.1.1
     ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
     ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       let C₁ := (completeObservationMap late (Nrm x) frame).comp (C₀ w.1)
@@ -7881,7 +7934,7 @@ def NominalMetricRowJetsAt
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (h : ℕ) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (order : ℕ) (δ₁ price : ℝ) : Prop :=
-  ∀ w∈chartShell g materialCore,let x := chart₀.symm w.1.1
+  ∀ w∈chartShell g materialCore,let x := (chart₀).symm w.1.1
     ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
     ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       let nominal := (completeObservationMap late (Nrm x) frame).comp (C₀ w.1)
@@ -7893,7 +7946,7 @@ def NominalMeanReaderJetsAt
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (materialCore : Set M) (h : ℕ) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (order : ℕ) (δ₁ price : ℝ) : Prop :=
-  ∀ w∈chartShell g materialCore,let x := chart₀.symm w.1.1
+  ∀ w∈chartShell g materialCore,let x := (chart₀).symm w.1.1
     ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
     ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       let nominal := (completeObservationMap late (Nrm x) frame).comp (C₀ w.1)
@@ -8122,19 +8175,19 @@ theorem nominalNativeOutputDimension (x : M) {h : ℕ}
 point, closed pulse representative, and complete named output frame. -/
 private theorem original_terminal_property_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (δ₁ : ℝ)
     (property : (Fibre→L[ℝ] CriticalEmbedding.E h)→Prop)
-    (pays : ∀ w∈chartShell g materialCore,let x := chart₀.symm w.1.1
+    (pays : ∀ w∈chartShell g materialCore,let x := (chart₀).symm w.1.1
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
       ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x,
       let nominal := (completeObservationMap late (Nrm x) frame).comp (C₀ w.1)
       ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-nominal‖≤δ₁ → property F) :
-    ∀ x∈materialCore,∀ hx : x∈chart₀.source,∀ s : Scale,
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let pt := (chart₀ x,angle,nominalPulseRepresentative t)
       let canonical := (chart₀ x,angle,t)
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
@@ -8155,27 +8208,27 @@ private theorem original_terminal_property_at
     (nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
       spray parameter bounded c j (chart₀ x) angle t)
   have step := pays (pt,anchor) mem
-  change let x' := chart₀.symm (chart₀ x)
+  change let x' := (chart₀).symm (chart₀ x)
          ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
          ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x',
          let C₁ := (completeObservationMap late (Nrm x') frame).comp (C₀ pt)
          ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ → property F at step
-  rw [chart₀.left_inv hx] at step
+  rw [(chart₀).left_inv hx] at step
   apply step late frame F
   rwa [same]
 
 /-- The earlier full rank reserve holds at the actual terminal material point. -/
 theorem original_terminal_full_rank_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (δ₁ : ℝ)
     (rank : NominalFullRowRankAt b «D» raw z m ρ sf θ d ds ε δ C code
       weight Radii baseField spray parameter bounded c j g materialCore h δ₁) :
-    ∀ x∈materialCore,∀ hx : x∈chart₀.source,∀ s : Scale,
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let pt := (chart₀ x,angle,nominalPulseRepresentative t)
       let canonical := (chart₀ x,angle,t)
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
@@ -8193,16 +8246,16 @@ theorem original_terminal_full_rank_at
 point, for the original unwrapped pulse and any later frame. -/
 theorem original_terminal_metric_row_jets_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (order : ℕ) (δ₁ price : ℝ)
     (bought : NominalMetricRowJetsAt b «D» raw z m ρ sf θ d ds ε δ C code
       weight Radii baseField spray parameter bounded c j g materialCore h metric order δ₁ price) :
-    ∀ x∈materialCore,∀ hx : x∈chart₀.source,∀ s : Scale,
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let pt := (chart₀ x,angle,nominalPulseRepresentative t)
       let canonical := (chart₀ x,angle,t)
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
@@ -8220,16 +8273,16 @@ theorem original_terminal_metric_row_jets_at
 same early bound, for any subsequent full stress demand. -/
 theorem original_terminal_mean_reader_jets_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
     (order : ℕ) (δ₁ price : ℝ)
     (bought : NominalMeanReaderJetsAt b «D» raw z m ρ sf θ d ds ε δ C code
       weight Radii baseField spray parameter bounded c j g materialCore h metric order δ₁ price) :
-    ∀ x∈materialCore,∀ hx : x∈chart₀.source,∀ s : Scale,
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let pt := (chart₀ x,angle,nominalPulseRepresentative t)
       let canonical := (chart₀ x,angle,t)
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
@@ -8248,7 +8301,7 @@ the point is the inverse chart image of the exact coordinate, and the
 terminal row is compared at that same point in the later output frame. -/
 theorem original_terminal_spatial_position_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
@@ -8264,7 +8317,7 @@ theorem original_terminal_spatial_position_at
     (sr : ContDiffOn ℝ ∞ row Ω) (sd : ContDiffOn ℝ ∞ demand Ω) (sf : ContDiffOn ℝ ∞ frame Ω)
     (atPoint : y∈Ω)
     (close : let x := e.symm y
-      let p := (chart₀ x,centeredMaterialAngle Φ (s:ℝ) x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+      let p := (chart₀ x,centeredMaterialAngle Φ (s:ℝ) x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
       ‖row y-(completeObservationMap late (Nrm x) output).comp (C₀ p)‖≤δ₁) :
     let coeff := fun v => (-1/2:ℝ) • metricRowCoefficient metric (row v) (demand v)
     let pos := fun v => frame v ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm (coeff v))
@@ -8293,7 +8346,7 @@ theorem original_terminal_spatial_position_at
 paying its weighted row and kernel parts from the early physical window. -/
 theorem original_terminal_weighted_demand_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
@@ -8309,7 +8362,7 @@ theorem original_terminal_weighted_demand_at
     (sr : ContDiffOn ℝ ∞ row Ω) (sd : ContDiffOn ℝ ∞ demand Ω) (sw : ContDiffOn ℝ ∞ patchWeight Ω)
     (atPoint : y∈Ω)
     (close : let x := e.symm y
-      let p := (chart₀ x,centeredMaterialAngle Φ (s:ℝ) x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+      let p := (chart₀ x,centeredMaterialAngle Φ (s:ℝ) x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
       ‖row y-(completeObservationMap late (Nrm x) output).comp (C₀ p)‖≤δ₁) :
     let T := demand y
     let F := row y
@@ -8339,7 +8392,7 @@ terminal point. The three spatial jet bounds are for its actual row, unweighted
 forcing, and single cutoff on the specified observation set. -/
 theorem original_terminal_dilated_demand_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
@@ -8357,7 +8410,7 @@ theorem original_terminal_dilated_demand_at
     (rj : WeightedJetBound order v B row R) (dj : WeightedJetBound order v B demand D₀)
     (wj : WeightedJetBound order v B patchWeight W)
     (close : let x := e.symm y
-      let p := (chart₀ x,centeredMaterialAngle Φ (s:ℝ) x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+      let p := (chart₀ x,centeredMaterialAngle Φ (s:ℝ) x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
       ‖row y-(completeObservationMap late (Nrm x) output).comp (C₀ p)‖≤δ₁) :
     let T := demand y
     let F := row y
@@ -8390,15 +8443,15 @@ passed from the earlier stage. Neither the radius nor the metric
 normalization is chosen again at this width or at this output basis. -/
 theorem original_terminal_kernel_recovery_at
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source)
     (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     {h : ℕ} (δ₁ tolerance : ℝ)
     (recovery : NominalUnitKernelRecoveryAt b «D» raw z m ρ sf θ d ds ε δ C code
       weight Radii baseField spray parameter bounded c j g materialCore h δ₁ tolerance) :
-    ∀ x∈materialCore,∀ hx : x∈chart₀.source,∀ s : Scale,
+    ∀ x∈materialCore,∀ hx : x∈(chart₀).source,∀ s : Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let pt := (chart₀ x,angle,nominalPulseRepresentative t)
       let canonical := (chart₀ x,angle,t)
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
@@ -8411,7 +8464,7 @@ theorem original_terminal_kernel_recovery_at
           ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
             Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
               (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
-            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
               weight Radii baseField parameter bounded c j g materialCore ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro x hc hx s angle t pt canonical late frame F close v null V unit
@@ -8429,16 +8482,16 @@ theorem original_terminal_kernel_recovery_at
   have gain : nominalChartEnergy b c j g (chart₀ x,v)=1 :=
     (nominalChartEnergy_original b c j g x hx v).trans unit
   have step := recovery (pt,anchor) mem
-  change let x' := chart₀.symm (chart₀ x)
+  change let x' := (chart₀).symm (chart₀ x)
          ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
          ∀ frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x',
          let C₁ := (completeObservationMap late (Nrm x') frame).comp (C₀ pt)
          ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ →
            ∀ v∈F.ker,nominalChartEnergy b c j g (chart₀ x,v)=1 →
            ∃ u∈C₁.ker,nominalChartEnergy b c j g (chart₀ x,u)=1 ∧
-             (pt,u)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+             (pt,u)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
                parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
-  rw [chart₀.left_inv hx] at step
+  rw [(chart₀).left_inv hx] at step
   have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
   obtain ⟨u,ku,eu,um,uv⟩ := step late frame F close' v null gain
   let Q := (originalChartTensorEquiv j hx).symm u
@@ -8449,9 +8502,9 @@ theorem original_terminal_kernel_recovery_at
     simpa only [sub_self,smul_zero,add_zero] using centeredMaterialAngle_reduces Φ (s:ℝ) x x
   have pulse : pulseMark x (nominalPulseRepresentative t)=pulse₁ x := by
     apply (nominalPulseRepresentative_mark weight bounded x t).trans
-    exact (congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ prior graphValid
+    exact (congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ reachedPrior₀ graphValid
       (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
-        graphValid.weight_abs) x).symm
+        (graphValid).weight_abs) x).symm
   change Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
     (materialRawDecode parameter) (x,(fun i => (angle i : Real.Angle)),pulseMark x (nominalPulseRepresentative t)) at ket
   rw [phase,pulse] at ket
@@ -8487,7 +8540,7 @@ theorem FiniteGaussianChartRooms.original_terminal_kernel_recovery
     let A := nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
     ∃ δ₁>0,∀ x∈cores i,∀ hx : x∈(extChartAt IM c).source,∀ s : Scale,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x
       let pt := ((extChartAt IM c) x,angle,nominalPulseRepresentative t)
       let canonical := ((extChartAt IM c) x,angle,t)
       ∀ late : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)),
@@ -8500,7 +8553,7 @@ theorem FiniteGaussianChartRooms.original_terminal_kernel_recovery
           ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
             Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
               (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
-            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f := f) b «D» raw z m ρ sf θ d ds ε δ C code
               weight Radii baseField parameter bounded c j g (cores i) ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro c A
@@ -8531,11 +8584,11 @@ section MeasuredMaterialNodes
 
 variable {S Y : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-    (j : S≃ₗ[ℝ] SymmetricSquare Model) {c x : M} (hx : x∈(extChartAt IM c).source)
+    (j : S≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) {c x : M} (hx : x∈(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).source)
 
 local notation "tangAt" => (chart_tangent_equiv hx).choose
 local notation "tenAt" => originalChartTensorEquiv j hx
-local notation "pullAt" a:arg => (a : StrongDual ℝ Model).comp tangAt.toContinuousLinearMap
+local notation "pullAt" a:arg => (a : StrongDual ℝ Model).comp (tangAt).toContinuousLinearMap
 
 
 /-- The two finite coordinate models label the same original tensor at the
@@ -8560,15 +8613,15 @@ theorem originalStressChartChange_original {S₂ : Type*} [NormedAddCommGroup S�
     (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M}
     (hx₂ : x∈(extChartAt IM c₂).source) (Q : Old x) :
     originalStressChartChange j hx j₂ hx₂ (tenAt Q)=originalChartTensorEquiv j₂ hx₂ Q := by
-  change originalChartTensorEquiv j₂ hx₂ (tenAt.symm (tenAt Q))=_
-  rw [tenAt.symm_apply_apply]
+  change originalChartTensorEquiv j₂ hx₂ ((tenAt).symm (tenAt Q))=_
+  rw [(tenAt).symm_apply_apply]
 
 /-- The full pairing of the prescribed stress metric in these particular
 coordinates. Both arguments represent original tensors at this point. -/
 def originalStressChartForm
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) :
     S→L[ℝ] StrongDual ℝ S := by
-  let a : S→ₗ[ℝ] Old x := tenAt.symm.toLinearMap
+  let a : S→ₗ[ℝ] Old x := (tenAt).symm.toLinearMap
   let e : S→L[ℝ] Old x := a.toContinuousLinearMap
   let B : Old x→L[ℝ] StrongDual ℝ (Old x) := stressMetricCLM g x
   let pre : StrongDual ℝ (Old x)→L[ℝ] StrongDual ℝ S :=
@@ -8577,7 +8630,7 @@ def originalStressChartForm
 
 theorem originalStressChartForm_apply
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) (v w : S) :
-    originalStressChartForm j hx g v w=stressMetricForm g x (tenAt.symm v) (tenAt.symm w) := rfl
+    originalStressChartForm j hx g v w=stressMetricForm g x ((tenAt).symm v) ((tenAt).symm w) := rfl
 
 private theorem originalStressChartForm_positive
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
@@ -8585,7 +8638,7 @@ private theorem originalStressChartForm_positive
   rw [originalStressChartForm_apply]
   apply stressMetricForm_pos
   intro zero
-  exact hv (tenAt.symm.injective (zero.trans (map_zero tenAt.symm).symm))
+  exact hv ((tenAt).symm.injective (zero.trans (map_zero (tenAt).symm).symm))
 
 /-- Positivity of the prescribed metric and equality of the two finite
 dimensions supply the metric equivalence used by the row projection. -/
@@ -8609,7 +8662,7 @@ def originalPrescribedStressMetric
 
 theorem originalPrescribedStressMetric_apply
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) (v w : S) :
-    originalPrescribedStressMetric j hx g v w=stressMetricForm g x (tenAt.symm v) (tenAt.symm w) := rfl
+    originalPrescribedStressMetric j hx g v w=stressMetricForm g x ((tenAt).symm v) ((tenAt).symm w) := rfl
 
 /-- The full prescribed bilinear form agrees on the overlap for any two
 original tensors, including mixed pairings. -/
@@ -8621,7 +8674,7 @@ theorem originalPrescribedStressMetric_change {S₂ : Type*} [NormedAddCommGroup
     originalPrescribedStressMetric j₂ hx₂ g (originalStressChartChange j hx j₂ hx₂ v)
         (originalStressChartChange j hx j₂ hx₂ w)=originalPrescribedStressMetric j hx g v w := by
   let t := originalChartTensorEquiv j₂ hx₂
-  change stressMetricForm g x (t.symm (t (tenAt.symm v))) (t.symm (t (tenAt.symm w)))=_
+  change stressMetricForm g x (t.symm (t ((tenAt).symm v))) (t.symm (t ((tenAt).symm w)))=_
   simpa only [t.symm_apply_apply] using (originalPrescribedStressMetric_apply j hx g v w).symm
 
 /-- A supplied coordinate Riesz map represents the prescribed metric exactly
@@ -8633,36 +8686,36 @@ theorem originalPrescribedStressMetric_eq_iff
       ∀ Q V:Old x,A (tenAt Q) (tenAt V)=stressMetricForm g x Q V := by
   constructor
   · rintro rfl Q V
-    simpa only [tenAt.symm_apply_apply] using originalPrescribedStressMetric_apply j hx g (tenAt Q) (tenAt V)
+    simpa only [(tenAt).symm_apply_apply] using originalPrescribedStressMetric_apply j hx g (tenAt Q) (tenAt V)
   · intro compare
     apply DFunLike.ext
     intro v
     apply ContinuousLinearMap.ext
     intro w
-    have h := compare (tenAt.symm v) (tenAt.symm w)
-    simp only [tenAt.apply_symm_apply] at h
+    have h := compare ((tenAt).symm v) ((tenAt).symm w)
+    simp only [(tenAt).apply_symm_apply] at h
     exact h.trans (originalPrescribedStressMetric_apply j hx g v w).symm
 
 /-- A full original forcing uses the inverse tensor coordinate map. -/
 def originalStressChartDemand (T : StrongDual ℝ (Old x)) : StrongDual ℝ S :=
-  T.comp tenAt.symm.toLinearMap.toContinuousLinearMap
+  T.comp (tenAt).symm.toLinearMap.toContinuousLinearMap
 
 theorem originalStressChartDemand_original (T : StrongDual ℝ (Old x)) (Q : Old x) :
     originalStressChartDemand j hx T (tenAt Q)=T Q := by
-  change T (tenAt.symm (tenAt Q))=T Q
-  rw [tenAt.symm_apply_apply]
+  change T ((tenAt).symm (tenAt Q))=T Q
+  rw [(tenAt).symm_apply_apply]
 
 /-- Reading an existing full coordinate demand on the original fiber gives
 the unique original functional that returns this same coordinate demand. -/
 theorem existsUnique_originalStressChartDemand (T₁ : StrongDual ℝ S) :
     ∃! T : StrongDual ℝ (Old x), originalStressChartDemand j hx T=T₁ := by
-  let L := tenAt.toLinearMap.toContinuousLinearMap
+  let L := (tenAt).toLinearMap.toContinuousLinearMap
   let T := T₁.comp L
   refine ⟨T,?_,?_⟩
   · apply ContinuousLinearMap.ext
     intro v
-    change T₁ (tenAt (tenAt.symm v))=T₁ v
-    rw [tenAt.apply_symm_apply]
+    change T₁ (tenAt ((tenAt).symm v))=T₁ v
+    rw [(tenAt).apply_symm_apply]
   · intro A same
     apply ContinuousLinearMap.ext
     intro Q
@@ -8698,11 +8751,11 @@ theorem originalPrescribedRow_change {S₂ Y₂ : Type*} [NormedAddCommGroup S�
   have pos₁ (v:S) (nz:v≠0) : 0<m₁ v v := originalStressChartForm_positive j hx g v nz
   have pos₂ (v:S₂) (nz:v≠0) : 0<m₂ v v := originalStressChartForm_positive j₂ hx₂ g v nz
   have eqRow (v:S) : G (source v)=output (F v) := by
-    obtain ⟨Q,rfl⟩ := tenAt.surjective v
+    obtain ⟨Q,rfl⟩ := (tenAt).surjective v
     rw [show source (tenAt Q)=_ from originalStressChartChange_original j hx j₂ hx₂ Q]
     exact rows Q
   have eqT (v:S) : T₂ (source v)=T₁ v := by
-    obtain ⟨Q,rfl⟩ := tenAt.surjective v
+    obtain ⟨Q,rfl⟩ := (tenAt).surjective v
     rw [show source (tenAt Q)=_ from originalStressChartChange_original j hx j₂ hx₂ Q]
     exact (originalStressChartDemand_original j₂ hx₂ T Q).trans (originalStressChartDemand_original j hx T Q).symm
   have energy := originalPrescribedStressMetric_change j hx j₂ hx₂ g
@@ -8713,19 +8766,19 @@ theorem originalPrescribedRow_change {S₂ Y₂ : Type*} [NormedAddCommGroup S�
 /-- The physical polar read in the chosen independent stress and tangent
 coordinates. -/
 def originalMixedChartDemand (A V : StrongDual ℝ (TangentSpace IM x)) : StrongDual ℝ S :=
-  mixedStressCovector j (A.comp tangAt.symm.toContinuousLinearMap)
-    (V.comp tangAt.symm.toContinuousLinearMap)
+  mixedStressCovector j (A.comp (tangAt).symm.toContinuousLinearMap)
+    (V.comp (tangAt).symm.toContinuousLinearMap)
 
 theorem originalMixedChartDemand_original (A V : StrongDual ℝ (TangentSpace IM x)) (Q : Old x) :
     originalMixedChartDemand j hx A V (tenAt Q)=originalPolarRow x A V Q := by
   have pull (u : StrongDual ℝ (TangentSpace IM x)) :
-      (u.comp tangAt.symm.toContinuousLinearMap).comp tangAt.toContinuousLinearMap=u := by
+      (u.comp (tangAt).symm.toContinuousLinearMap).comp (tangAt).toContinuousLinearMap=u := by
     apply ContinuousLinearMap.ext
     intro v
-    change u (tangAt.symm (tangAt v))=u v
-    rw [tangAt.symm_apply_apply]
+    change u ((tangAt).symm (tangAt v))=u v
+    rw [(tangAt).symm_apply_apply]
   have compare := originalChartTensorEquiv_mixed j hx Q
-    (A.comp tangAt.symm.toContinuousLinearMap) (V.comp tangAt.symm.toContinuousLinearMap)
+    (A.comp (tangAt).symm.toContinuousLinearMap) (V.comp (tangAt).symm.toContinuousLinearMap)
   simp only [pull] at compare
   exact compare
 
@@ -8734,7 +8787,7 @@ theorem originalMixedChartDemand_change {S₂ : Type*} [NormedAddCommGroup S₂]
     {c₂ : M} (hx₂ : x∈(extChartAt IM c₂).source) (A V : StrongDual ℝ (TangentSpace IM x)) (v : S) :
     originalMixedChartDemand j₂ hx₂ A V (originalStressChartChange j hx j₂ hx₂ v)=
       originalMixedChartDemand j hx A V v := by
-  obtain ⟨Q,rfl⟩ := tenAt.surjective v
+  obtain ⟨Q,rfl⟩ := (tenAt).surjective v
   rw [originalStressChartChange_original]
   exact (originalMixedChartDemand_original j₂ hx₂ A V Q).trans
     (originalMixedChartDemand_original j hx A V Q).symm
@@ -8758,8 +8811,8 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
     (ld : DifferentiableAt ℝ (fun z => (L z).toContinuousLinearMap) y)
     (germ : ∀ᶠ z in 𝓝 y,∀ v,G z (E z v)=L z (F (φ z) v))
     (onto : Surjective (F (φ y))) (A V : StrongDual ℝ (TangentSpace IM x))
-    (right : V.comp tangAt.symm.toContinuousLinearMap ∈
-      (normedMixedStressPencil j (F (φ y)) (A.comp tangAt.symm.toContinuousLinearMap)).ker) :
+    (right : V.comp (tangAt).symm.toContinuousLinearMap ∈
+      (normedMixedStressPencil j (F (φ y)) (A.comp (tangAt).symm.toContinuousLinearMap)).ker) :
     let t₂ := originalChartTensorEquiv j₂ hx₂
     let β := metricRowCoefficient metric (F (φ y)) (originalMixedChartDemand j hx A V)
     let γ := metricRowCoefficient metric₂ (G y) (originalMixedChartDemand j₂ hx₂ A V)
@@ -8771,8 +8824,8 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
   let T := originalMixedChartDemand j hx A V
   let T₂ := originalMixedChartDemand j₂ hx₂ A V
   have ann : ∀ v∈(F (φ y)).ker,T v=0 :=
-    (mem_normedMixedStressPencil_ker_iff j (F (φ y)) (A.comp tangAt.symm.toContinuousLinearMap)
-      (V.comp tangAt.symm.toContinuousLinearMap)).mp right
+    (mem_normedMixedStressPencil_ker_iff j (F (φ y)) (A.comp (tangAt).symm.toContinuousLinearMap)
+      (V.comp (tangAt).symm.toContinuousLinearMap)).mp right
   have same (v : S) : T₂ (E y v)=T v := by
     rw [center]
     exact originalMixedChartDemand_change j hx j₂ hx₂ A V v
@@ -8823,15 +8876,15 @@ old stress and the two signed Haar cells, while testing a nonzero original tenso
 theorem on_full_original_kernel_of_unit
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) (rowOp : S→L[ℝ] Y)
     (event : S→Prop)
-    (onUnit : ∀ v∈rowOp.ker,stressMetricForm g x (tenAt.symm v) (tenAt.symm v)=1 → event v)
+    (onUnit : ∀ v∈rowOp.ker,stressMetricForm g x ((tenAt).symm v) ((tenAt).symm v)=1 → event v)
     (Q : Old x) (nz : Q≠0) (null : tenAt Q∈rowOp.ker) :
     let a := Real.sqrt (stressMetricForm g x Q Q)
     let v := tenAt (prescribedStressDirection g x Q)
     0<a ∧ a • v=tenAt Q ∧ event v := by
   intro a v
   obtain ⟨ha,scale,member,unit⟩ := prescribedStressDirection_kernel_unit j hx g Q nz rowOp null
-  refine ⟨ha,(tenAt.map_smul a _).symm.trans (congrArg tenAt scale),onUnit v member ?_⟩
-  simpa only [v,tenAt.symm_apply_apply] using unit
+  refine ⟨ha,((tenAt).map_smul a _).symm.trans (congrArg tenAt scale),onUnit v member ?_⟩
+  simpa only [v,(tenAt).symm_apply_apply] using unit
 
 /-- Pull the full derivative at this point back in both of its arguments. -/
 def originalSampleJetAt (rowJet : Model→L[ℝ] S→L[ℝ] Y)
@@ -8846,21 +8899,21 @@ def originalSampleTables (metric : S≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin 
     Matrix (Fin n) (Fin 2) ℝ × Matrix (Fin n) (Fin 2) ℝ :=
   (fun i k => e.coord i (tangAt (originalStressTangent x (Q k) (pullAt v))),
    fun i k => metricRowCoefficient metric rowOp (mixedStressCovector j a v)
-     (originalSampleJetAt j hx rowJet (tangAt.symm (e i)) (Q k)))
+     (originalSampleJetAt j hx rowJet ((tangAt).symm (e i)) (Q k)))
 
 theorem full_table_original_sample (metric : S≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
     (rowOp : S→L[ℝ] Y) (rowJet : Model→L[ℝ] S→L[ℝ] Y)
     (a v : StrongDual ℝ Model) (left : Fin 2→S) :
     fullShapeJetTable j metric e (rowOp,rowJet) a v left=
-      originalSampleTables j hx metric e rowOp rowJet a v (fun k => tenAt.symm (left k)) := by
+      originalSampleTables j hx metric e rowOp rowJet a v (fun k => (tenAt).symm (left k)) := by
   apply Prod.ext
   · funext i k
-    have h := originalChartTensorEquiv_position j hx e (tenAt.symm (left k)) v i
-    simpa only [tenAt.apply_symm_apply] using h
+    have h := originalChartTensorEquiv_position j hx e ((tenAt).symm (left k)) v i
+    simpa only [(tenAt).apply_symm_apply] using h
   · funext i k
     change _ = metricRowCoefficient metric rowOp (mixedStressCovector j a v)
-      (rowJet (tangAt (tangAt.symm (e i))) (tenAt (tenAt.symm (left k))))
-    rw [tangAt.apply_symm_apply,tenAt.apply_symm_apply]
+      (rowJet (tangAt ((tangAt).symm (e i))) (tenAt ((tenAt).symm (left k))))
+    rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
 
 /-- Transport of the actual ordinary mixed equations to intrinsic cotangents
 and tensors. The signed margin scales with the norm of the input tensor in
@@ -8875,7 +8928,7 @@ theorem source_sample_original_signed_rows
     (signed : r<sg*mixedStressCovector j a a (tenAt (prescribedStressDirection g x Q))) :
     let angle := pullAt a
     let rights := fun k => pullAt (right k)
-    let actual := fun k => tenAt.symm (left k)
+    let actual := fun k => (tenAt).symm (left k)
     let tables := fun k => originalSampleTables j hx metric e rowOp rowJet a (right k) actual
     r*Real.sqrt (stressMetricForm g x Q Q)<sg*originalPolarRow x angle angle Q ∧
     (∀ k (P : Old x),tenAt P∈rowOp.ker → originalPolarRow x angle (rights k) P=0) ∧
@@ -8913,17 +8966,17 @@ theorem source_sample_original_signed_rows
       ((mem_normedMixedStressPencil_ker_iff j rowOp a (right k)).mp killed _ member)
   · intro k
     have hleft := physical.2.1 k
-    refine ⟨by simpa only [actual,tenAt.apply_symm_apply] using hleft.1,?_⟩
+    refine ⟨by simpa only [actual,(tenAt).apply_symm_apply] using hleft.1,?_⟩
     intro v
-    let w := v.comp tangAt.symm.toContinuousLinearMap
+    let w := v.comp (tangAt).symm.toContinuousLinearMap
     have back : pullAt w=v := by
       ext t
-      change v (tangAt.symm (tangAt t))=v t
-      rw [tangAt.symm_apply_apply]
+      change v ((tangAt).symm (tangAt t))=v t
+      rw [(tangAt).symm_apply_apply]
     have mixed := originalChartTensorEquiv_mixed j hx (actual k) a w
     rw [back] at mixed
     rw [←mixed]
-    simpa only [actual,tenAt.apply_symm_apply] using hleft.2 w
+    simpa only [actual,(tenAt).apply_symm_apply] using hleft.2 w
   · change (openedRightTable _,openedRightTable _)=_
     have each (k : Fin 2) : fullShapeJetTable j metric e (rowOp,rowJet) a (right k) left=tables k :=
       full_table_original_sample j hx metric e rowOp rowJet a (right k) left
@@ -8944,7 +8997,7 @@ theorem original_sample_metric_row_eq
   constructor
   · intro h
     ext s
-    obtain ⟨Q,rfl⟩ := tenAt.surjective s
+    obtain ⟨Q,rfl⟩ := (tenAt).surjective s
     exact (h Q).trans (originalChartTensorEquiv_mixed j hx Q a v).symm
   · intro h Q
     exact (DFunLike.congr_fun h (tenAt Q)).trans (originalChartTensorEquiv_mixed j hx Q a v)
@@ -8988,8 +9041,8 @@ theorem measured_signed_node_on_original_cone
       H.transpose=H ∧ H*tab.1=tab.2 ∧ (phaseImaginaryWeight H).PosDef ∧
       (phaseRowGram tab.1 tab.2).PosDef ∧ Irrational rate ∧ OpenedScalarCorrection e a H tab.1 tab.2 := by
   obtain ⟨a,b₁,L,H,floor,rank,atNode,imag,gram,irr,correct⟩ := node
-  let actual := fun k => tenAt.symm (L k)
-  have back : (fun k => tenAt (actual k))=L := funext (fun k => tenAt.apply_symm_apply (L k))
+  let actual := fun k => (tenAt).symm (L k)
+  have back : (fun k => tenAt (actual k))=L := funext (fun k => (tenAt).apply_symm_apply (L k))
   obtain ⟨intrinsic,rightKernel,leftKernel,tabEq⟩ :=
     source_sample_original_signed_rows j hx g metric e rowOp rowJet a b₁ L H atNode Q nz sg r floor
   change nativePhysicalPair j metric e rowOp rowJet a b₁ L=originalOpenedPair j hx metric e rowOp rowJet a b₁ actual at tabEq
@@ -9051,7 +9104,7 @@ def namedOriginalJetTable {J : Type*} (coords : Basis (Fin n) ℝ Model)
     (rowJet : Model→L[ℝ] S→L[ℝ] OutAt) (v : StrongDual ℝ Model) (Q : J→Old x) (e : Fin h→ℝ) :
     Matrix (Fin n) J ℝ × Matrix (Fin n) J ℝ :=
   (fun i k => coords.coord i (tangAt (originalStressTangent x (Q k) (pullAt v))),
-   fun i k => ∑ l,e l*(originalSampleJetAt j hx rowJet (tangAt.symm (coords i)) (Q k)) l)
+   fun i k => ∑ l,e l*(originalSampleJetAt j hx rowJet ((tangAt).symm (coords i)) (Q k)) l)
 
 theorem fullShapeJetTableFor_named {J : Type*} (metric : S≃L[ℝ] StrongDual ℝ S)
     (coords : Basis (Fin n) ℝ Model) (C₁ : S→L[ℝ] OutAt) (D₁ : Model→L[ℝ] S→L[ℝ] OutAt)
@@ -9064,8 +9117,8 @@ theorem fullShapeJetTableFor_named {J : Type*} (metric : S≃L[ℝ] StrongDual �
   · funext i k
     let e := namedMixedStressRow j metric C₁ a v
     change metricRowCoefficient metric C₁ (mixedStressCovector j a v) (D₁ (coords i) (tenAt (Q k))) =
-      ∑ l,e l*(D₁ (tangAt (tangAt.symm (coords i))) (tenAt (Q k))) l
-    rw [tangAt.apply_symm_apply,←namedMixedStressRow_covector j metric C₁ a v,chartOutputCovector_apply]
+      ∑ l,e l*(D₁ (tangAt ((tangAt).symm (coords i))) (tenAt (Q k))) l
+    rw [(tangAt).apply_symm_apply,←namedMixedStressRow_covector j metric C₁ a v,chartOutputCovector_apply]
 
 /-- Both ordinary rows are bought from the current full shape, on every
 original stress. The interpolation equation and the derivative table use the
@@ -9076,7 +9129,7 @@ theorem actual_sample_named_transpose
     (D₁ : Model→L[ℝ] S→L[ℝ] OutAt) (a : StrongDual ℝ Model)
     (right : Fin 2→StrongDual ℝ Model) (left : Fin 2→S) (H : Matrix (Fin n) (Fin n) ℂ)
     (sample : NativePhysicalSampleAt j metric coords C₁ D₁ a right left H) :
-    let actual := fun k => tenAt.symm (left k)
+    let actual := fun k => (tenAt).symm (left k)
     let e := fun k => namedMixedStressRow j metric C₁ a (right k)
     let t := fun k => namedOriginalJetTable j hx coords D₁ (right k) actual (e k)
     let pair := (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))
@@ -9088,7 +9141,7 @@ theorem actual_sample_named_transpose
     H*pair.1=pair.2 := by
   intro actual e t pair
   have iffRow (k : Fin 2) := named_full_transpose_iff j hx metric positive C₁ onto a (right k) (sample.1 k)
-  have sameLeft : (fun k => tenAt (actual k))=left := funext (fun k => tenAt.apply_symm_apply (left k))
+  have sameLeft : (fun k => tenAt (actual k))=left := funext (fun k => (tenAt).apply_symm_apply (left k))
   have table (k : Fin 2) : fullShapeJetTable j metric coords (C₁,D₁) a (right k) left=t k := by
     have eq := fullShapeJetTableFor_named j hx metric coords C₁ D₁ a (right k) actual
     rw [sameLeft] at eq
@@ -9129,16 +9182,16 @@ theorem installed_high_named_transpose
       9≤((phaseRowGram X₁ F₁).map Complex.re).rank ∧
       ∃ v : Fin 96→ℝ, LinearIndependent ℝ (fun k => physicalReadingForms X₁ F₁ k v) := by
   obtain ⟨a,right,source,full,rank,sign,rightNull,leftNull,rightInd,leftInd,normal,gram,read⟩ := success
-  let actual := fun k => tenAt.symm (source k)
+  let actual := fun k => (tenAt).symm (source k)
   let e := fun k => namedMixedStressRow j metric C₁ a (right k)
   let t := fun k => namedOriginalJetTable j hx coords D₁ (right k) actual (e k)
-  have left : (fun k => tenAt (actual k))=source := funext (fun k => tenAt.apply_symm_apply (source k))
+  have left : (fun k => tenAt (actual k))=source := funext (fun k => (tenAt).apply_symm_apply (source k))
   have eq (k : Fin 2) : fullShapeJetTableFor j metric coords (C₁,D₁) a (right k) source=t k := by
     have h₁ := fullShapeJetTableFor_named j hx metric coords C₁ D₁ a (right k) actual
     rwa [left] at h₁
   have name (k : Fin 2) := named_full_transpose_iff j hx metric positive C₁ full a (right k) (rightNull k)
   have actualInd : LinearIndependent ℝ actual :=
-    leftInd.map' tenAt.symm.toLinearMap (LinearMap.ker_eq_bot.mpr tenAt.symm.injective)
+    leftInd.map' (tenAt).symm.toLinearMap (LinearMap.ker_eq_bot.mpr (tenAt).symm.injective)
   refine ⟨a,right,actual,?_⟩
   intro left' e' t' X₁ F₁ rawTables
   have tt (k : Fin 2) : rawTables k=t' k := by
@@ -9151,9 +9204,9 @@ theorem installed_high_named_transpose
     simp only [tt]
   · rwa [←originalChartTensorEquiv_mixed j hx stress a a]
   · intro k
-    change tenAt (tenAt.symm (source k))∈C₁.ker ∧
-      ∀ v,mixedStressCovector j a v (tenAt (tenAt.symm (source k)))=0
-    simpa only [tenAt.apply_symm_apply] using leftNull k
+    change tenAt ((tenAt).symm (source k))∈C₁.ker ∧
+      ∀ v,mixedStressCovector j a v (tenAt ((tenAt).symm (source k)))=0
+    simpa only [(tenAt).apply_symm_apply] using leftNull k
   · simpa only [X₁,F₁,eq] using gram
   · simpa only [X₁,F₁,eq] using read
 
@@ -9199,13 +9252,13 @@ theorem original_named_projection_differential
     (a v : StrongDual ℝ Model) (u : Model) (Q : S) (null : Q∈(row y).ker) :
     let proj := fun z => metricKernelProjection (met z) (row z)
     let read := namedMixedStressRow j (met y) (row y) a v
-    -originalPolarRow x (pullAt a) (pullAt v) (tenAt.symm (fderiv ℝ proj y u Q))=
+    -originalPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))=
       ∑ l,read l*(fderiv ℝ row y u Q) l := by
   intro proj read
   have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
     positive onto inside u Q null
-  have polar := originalChartTensorEquiv_mixed j hx (tenAt.symm (fderiv ℝ proj y u Q)) a v
-  rw [tenAt.apply_symm_apply] at polar
+  have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
+  rw [(tenAt).apply_symm_apply] at polar
   calc
     _ = -mixedStressCovector j a v (fderiv ℝ proj y u Q) := congrArg (fun w : ℝ => -w) polar.symm
     _ = metricRowCoefficient (met y) (row y) (mixedStressCovector j a v) (fderiv ℝ row y u Q) := by
@@ -9229,18 +9282,18 @@ theorem original_normal_mean_sample_readings
     (physical : NativePhysicalSampleAt j (met y) coords (row y) (fderiv ℝ row y) a right left H) :
     let proj := fun z => metricKernelProjection (met z) (row z)
     let means := namedMeanRow (met y) (row y) forcing
-    let actual := fun k => tenAt.symm (left k)
+    let actual := fun k => (tenAt).symm (left k)
     let e := fun k => namedMixedStressRow j (met y) (row y) a (right k)
     let t := fun k => namedOriginalJetTable j hx coords (fderiv ℝ row y) (right k) actual (e k)
     let pair := (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))
     (∀ A : Old x,let Q := tenAt A
       forcing Q= -2*(∑ i,means i*(row y Q) i)+forcing (proj y Q)) ∧
-    (∀ k (A : Old x),originalPolarRow x (pullAt a) (pullAt (right k)) (tenAt.symm (proj y (tenAt A)))=0) ∧
+    (∀ k (A : Old x),originalPolarRow x (pullAt a) (pullAt (right k)) ((tenAt).symm (proj y (tenAt A)))=0) ∧
     (∀ k (f₁ : Fin h→ℝ),
       (∀ A : Old x,∑ i,f₁ i*(row y (tenAt A)) i=originalPolarRow x (pullAt a) (pullAt (right k)) A) ↔
         f₁=e k) ∧
     (∀ k i l,(t k).2 i l= -originalPolarRow x (pullAt a) (pullAt (right k))
-      (tenAt.symm (fderiv ℝ proj y (coords i) (left l)))) ∧
+      ((tenAt).symm (fderiv ℝ proj y (coords i) (left l)))) ∧
     nativePhysicalPair j (met y) coords (row y) (fderiv ℝ row y) a right left=pair ∧ H*pair.1=pair.2 := by
   intro proj means actual e t pair
   obtain ⟨_,_,pairEq,hess⟩ := actual_sample_named_transpose j hx (met y) (positive y inside)
@@ -9251,15 +9304,15 @@ theorem original_normal_mean_sample_readings
     have null : Q∈(row y).ker :=
       metricKernelProjection_mem (met y) (positive y inside) (row y) (onto y inside) (tenAt A)
     have killed := (mem_normedMixedStressPencil_ker_iff j (row y) a (right k)).mp (physical.1 k) Q null
-    have polar := originalChartTensorEquiv_mixed j hx (tenAt.symm Q) a (right k)
-    rw [tenAt.apply_symm_apply] at polar
+    have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm Q) a (right k)
+    rw [(tenAt).apply_symm_apply] at polar
     exact polar.symm.trans killed
   · intro k f₁
     exact named_full_transpose_iff j hx (met y) (positive y inside) (row y) (onto y inside)
       a (right k) (physical.1 k) f₁
   · intro k i l
-    change (∑ z,(e k z)*(fderiv ℝ row y (tangAt (tangAt.symm (coords i))) (tenAt (tenAt.symm (left l)))) z)=_
-    rw [tangAt.apply_symm_apply,tenAt.apply_symm_apply]
+    change (∑ z,(e k z)*(fderiv ℝ row y (tangAt ((tangAt).symm (coords i))) (tenAt ((tenAt).symm (left l)))) z)=_
+    rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
     exact (original_named_projection_differential j hx Ω opened met row smoothMet smoothRow positive onto inside
       a (right k) (coords i) (left l) (physical.2.1 l).1).symm
 
@@ -9268,24 +9321,25 @@ end PhysicalNamedOutput
 end MeasuredMaterialNodes
 
 section ElectedNamedTranspose
+variable {lo hi : ℝ}
 
 open CriticalEmbedding.ThirdBatch06
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a)
+local notation "S" P:arg p:arg a:arg => (a,Prod.snd ((P).rawRead (p,a)))
+local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a)
   ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 attribute [local instance] formAddGroup
 
-variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
-  {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n))}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))} {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ} {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f x)} {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm)}
+  {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm).ker} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
+  {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm) onto τ sign plane (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2))))
+    (originalMaterialPivot pivot) (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
@@ -9295,7 +9349,7 @@ local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (N
 
 
 variable {b}
-  {g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _)}
+  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
 
 
 
@@ -9371,6 +9425,8 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
 end ElectedNamedTranspose
 
 
+#print axioms ElectedPricedJetReadAt.original_tensor_direction
+#print axioms MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
 #print axioms compact_full_row_rank_radius
 #print axioms FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
 #print axioms original_terminal_full_rank_at
