@@ -37,10 +37,12 @@ theorem continue_at_fixed_mark (F : Z×H → N) (U : Set (Z×H)) (op : IsOpen U)
   let Fst := ContinuousLinearMap.fst ℝ Z H
   have sm := smooth.contDiffAt (op.mem_nhds here)
   have dF : HasFDerivAt F «D» center := (sm.differentiableAt (by simp)).hasFDerivAt
-  have inc : HasFDerivAt (fun h : H => (z,h)) (ContinuousLinearMap.inr ℝ Z H) (0:H) :=
+  let includeH (h : H) := (z,h)
+  have inc : HasFDerivAt includeH (ContinuousLinearMap.inr ℝ Z H) (0:H) :=
     hasFDerivAt_prodMk_right (𝕜 := ℝ) z (0:H)
+  have dAt : HasFDerivAt F «D» (includeH 0) := dF
   have fixedDeriv : fderiv ℝ (fun h : H => F (z,h)) 0=«D».comp (ContinuousLinearMap.inr ℝ Z H) :=
-    (dF.comp_of_eq (0:H) inc rfl).fderiv
+    (dAt.comp (0:H) inc).fderiv
   have derivG : fderiv ℝ G center=Fst.prod «D» := by
     have fstDeriv : HasFDerivAt (fun t : Z×H => t.1) Fst center := Fst.hasFDerivAt
     have lhs : HasFDerivAt (fun t : Z×H => t.1-z) Fst center := fstDeriv.sub_const z
@@ -75,7 +77,7 @@ theorem continue_at_fixed_mark (F : Z×H → N) (U : Set (Z×H)) (op : IsOpen U)
     exact (coord.normal_coordinate (T w)).symm.trans (congrArg Prod.snd (coord.chart.right_inv mem))
   have fixed (w) (hw : w∈V) : (T w).1=w := by
     have eq : (T w).1-z = w-z := congrArg Prod.fst (hit w hw).2
-    exact sub_right_cancel eq
+    simpa only [sub_add_cancel] using congrArg (fun x : Z => x+z) eq
   have atCenter : T z=center := by
     change coord.chart.symm (probe z)=center
     rw [origin,coord.chart.left_inv coord.center]
@@ -124,15 +126,20 @@ theorem continue_original_operator (A : Z×H → X →L[ℝ] Y) (z : Z)
       (analyticAt_rankQSchur B (A t) ht.2).contDiffAt
     exact (sSchur.comp t (smooth.contDiffAt (op.mem_nhds ht.1))).contDiffWithinAt
   have zero : F (z,0)=0 := schur_zero_of_same_kernel_finrank B B pivot rfl
-  have inc : HasFDerivAt (fun h : H => (z,h)) (ContinuousLinearMap.inr ℝ Z H) (0:H) :=
+  let includeH (h : H) := (z,h)
+  have inc : HasFDerivAt includeH (ContinuousLinearMap.inr ℝ Z H) (0:H) :=
     hasFDerivAt_prodMk_right (𝕜 := ℝ) z (0:H)
-  have dA := ((smooth.contDiffAt (op.mem_nhds here)).differentiableAt (by simp)).hasFDerivAt
+  have dA : HasFDerivAt A (fderiv ℝ A (z,0)) (includeH 0) :=
+    ((smooth.contDiffAt (op.mem_nhds here)).differentiableAt (by simp)).hasFDerivAt
   have fixed : DifferentiableAt ℝ (fun h : H => A (z,h)) 0 :=
-    (dA.comp_of_eq (0:H) inc rfl).differentiableAt
-  have atBase : A (z,(0:H)) = B := rfl
+    (dA.comp (0:H) inc).differentiableAt
+  let slice (h : H) := A (z,h)
+  have dSlice : HasFDerivAt slice (fderiv ℝ slice 0) 0 := fixed.hasFDerivAt
+  have dAt : HasFDerivAt (rankQSchur B) (rankQNormalBlock B) (slice 0) :=
+    rankQSchur_hasFDerivAt_self B
   have diff : fderiv ℝ (fun h : H => F (z,h)) 0=
       (rankQNormalBlock B).comp (fderiv ℝ (fun h : H => A (z,h)) 0) :=
-    ((rankQSchur_hasFDerivAt_self B).comp_of_eq (0:H) fixed.hasFDerivAt atBase).fderiv
+    (dAt.comp (0:H) dSlice).fderiv
   have ontoF : Surjective (fderiv ℝ (fun h : H => F (z,h)) 0) := by
     rw [diff]
     exact onto
@@ -145,9 +152,47 @@ theorem continue_original_operator (A : Z×H → X →L[ℝ] Y) (z : Z)
     apply top_unique
     intro b _
     change rankQSchur B (A (w,lift w)) b = 0
-    rw [atZero, ContinuousLinearMap.zero_apply]
+    rw [atZero, zero_apply]
   refine ⟨inside,piv,atZero,?_⟩
   rw [← (rankQSchurKernelEquiv B (A (w,lift w)) piv).finrank_eq, full, finrank_top]
+
+/-- Carry the two prescribed kernel vectors on the operator chart.
+Transport the value and derivative before introducing the kernel graph. -/
+private theorem continue_operator_pair (A : Z×H → X →L[ℝ] Y) (z : Z)
+    (U : Set (Z×H)) (op : IsOpen U) (here : (z,0)∈U) (smooth : ContDiffOn ℝ ∞ A U)
+    (B : X →L[ℝ] Y) (L : H →L[ℝ] (X →L[ℝ] Y))
+    (center : A (z,0)=B) (jac : fderiv ℝ (fun h : H => A (z,h)) 0=L)
+    (onto : Surjective ((rankQNormalBlock B).comp L)) (pair : Fin 2 → B.ker) :
+    ∃ (V : Set Z) (lift : Z → H) (v : Z → Fin 2 → X),
+      IsOpen V ∧ z∈V ∧ lift z=0 ∧ ContDiffOn ℝ ∞ lift V ∧
+      (∀ i,v z i=(pair i).val) ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => v w i) V) ∧
+      ∀ w∈V,(w,lift w)∈U ∧ finrank ℝ (A (w,lift w)).ker=finrank ℝ B.ker ∧
+        ∀ i,v w i∈(A (w,lift w)).ker := by
+  subst L
+  subst B
+  let B₀ := A (z,0)
+  obtain ⟨V,lift,ov,zV,lz,sm,stays⟩ := continue_original_operator A z U op here smooth onto
+  let family (w : Z) := A (w,lift w)
+  have familySmooth : ContDiffOn ℝ ∞ family V :=
+    smooth.comp (contDiff_id.contDiffOn.prodMk sm) (fun w hw => (stays w hw).1)
+  let v (w : Z) (i : Fin 2) := rankQKernelGraph B₀ (family w) (pair i)
+  have fz : family z=B₀ := congrArg (fun h : H => A (z,h)) lz
+  have vz (i : Fin 2) : v z i=(pair i).val := by
+    change rankQKernelGraph B₀ (family z) (pair i)=_
+    rw [fz]
+    exact (kernelGraph_continues_on_equal_rank B₀ (pair i)).1
+  have sv (i : Fin 2) : ContDiffOn ℝ ∞ (fun w => v w i) V := by
+    intro w hw
+    have graph : ContDiffAt ℝ ∞ (fun T => rankQKernelGraph B₀ T (pair i)) (family w) :=
+      (original_kernel_graph_analytic B₀ (family w) (stays w hw).2.1 (pair i)).contDiffAt
+    exact (graph.comp w (familySmooth.contDiffAt (ov.mem_nhds hw))).contDiffWithinAt
+  refine ⟨V,lift,v,ov,zV,lz,sm,vz,sv,?_⟩
+  intro w hw
+  obtain ⟨inside,piv,zero,same⟩ := stays w hw
+  refine ⟨inside,same,?_⟩
+  intro i
+  apply (rankQKernelGraph_mem_ker_iff B₀ (A (w,lift w)) piv (pair i)).mpr
+  rw [zero, zero_apply]
 
 end Operator
 
@@ -208,41 +253,24 @@ theorem RegularSignedGroupFamily.continue_mark
   have dA : HasFDerivAt (A z) (A z) (shifted 0) := (A z).hasFDerivAt
   have jac : fderiv ℝ (fun h : H => operator (z,h)) 0=(A z).comp H.subtypeL :=
     (dA.comp (0:H) dshift).fderiv
-  have normal : Surjective ((rankQNormalBlock (operator (z,0))).comp
-      (fderiv ℝ (fun h : H => operator (z,h)) 0)) := by
-    rw [jac,center,atCenter]
-    exact (original_schur_normal_onto_iff W C square H x).mpr (RegularSignedGroupFamily.at_mark (W := W) (C := C) F j).2.1
-  obtain ⟨V,lift,ov,zV,lz,sm,stays⟩ := continue_original_operator operator z O op here sop normal
-  let u (w : Z) := shifted (lift w)
-  let family (w : Z) := A w (u w)
+  have jacOp : fderiv ℝ (fun h : H => operator (z,h)) 0=(Op).comp H.subtypeL :=
+    jac.trans (congrArg (fun L : X →L[ℝ] (X →L[ℝ] Y) => L.comp H.subtypeL) atCenter)
   let B := Op x
-  have su : ContDiffOn ℝ ∞ u V := sx.comp_contDiffOn sm
-  have sub : V⊆U := fun w hw => (stays w hw).1.1.1
-  have familySmooth : ContDiffOn ℝ ∞ family V := (smooth.mono sub).clm_apply su
-  have uz : u z=x := (congrArg shifted lz).trans shiftZero
-  have fz : family z=B := by
-    change A z (u z) = Op x
-    rw [uz,atCenter]
-  have near (w : Z) (hw : w∈V) :
-      (rankQBlockA B (family w)).IsInvertible ∧ rankQSchur B (family w)=0 ∧
-        finrank ℝ (family w).ker=finrank ℝ B.ker := by
-    have data := (stays w hw).2
-    rw [center] at data
-    exact data
+  have rankAndNormal := RegularSignedGroupFamily.at_mark (W := W) (C := C) F j
+  have normal : Surjective ((rankQNormalBlock B).comp ((Op).comp H.subtypeL)) :=
+    (original_schur_normal_onto_iff W C square H x).mpr rankAndNormal.2.1
   have rk : B.ker=rightAt W C x := originalDirectionOperator_ker W C x
+  have baseRank : finrank ℝ B.ker=96 :=
+    (congrArg (fun S : Submodule ℝ X => finrank ℝ S) rk).trans rankAndNormal.1
   let vector (i : Fin 2) : B.ker := ⟨((F.mark j).rightPair i).val, by
     rw [rk]
     exact ((F.mark j).rightPair i).property⟩
-  let v (w : Z) (i : Fin 2) := rankQKernelGraph B (family w) (vector i)
-  have vz (i : Fin 2) : v z i=((F.mark j).rightPair i).val := by
-    change rankQKernelGraph B (family z) (vector i)=_
-    rw [fz]
-    exact (kernelGraph_continues_on_equal_rank B (vector i)).1
-  have sv (i : Fin 2) : ContDiffOn ℝ ∞ (fun w => v w i) V := by
-    intro w hw
-    have graph : ContDiffAt ℝ ∞ (fun T => rankQKernelGraph B T (vector i)) (family w) :=
-      (original_kernel_graph_analytic B (family w) (near w hw).1 (vector i)).contDiffAt
-    exact (graph.comp w (familySmooth.contDiffAt (ov.mem_nhds hw))).contDiffWithinAt
+  obtain ⟨V,lift,v,ov,zV,lz,sm,vz,sv,stays⟩ :=
+    continue_operator_pair operator z O op here sop B ((Op).comp H.subtypeL) center jacOp normal vector
+  let u (w : Z) := shifted (lift w)
+  have su : ContDiffOn ℝ ∞ u V := sx.comp_contDiffOn sm
+  have sub : V⊆U := fun w hw => (stays w hw).1.1.1
+  have uz : u z=x := (congrArg shifted lz).trans shiftZero
   have dx : x∈«D» := (F.mark j).onSheet.1.1.2
   have px : pivot.read x=1 := (F.mark j).onSheet.1.2
   refine ⟨V,u,v,ov,zV,sub,uz,vz,su,sv,?_⟩
@@ -250,13 +278,8 @@ theorem RegularSignedGroupFamily.continue_mark
   refine ⟨(stays w hw).1.2,«D».add_mem dx (lift w).property.1,?_,?_,?_⟩
   · change pivot.read (x+(lift w:X))=1
     rw [map_add,px,show pivot.read (lift w:X)=0 from (lift w).property.2,add_zero]
-  · have baseRank : finrank ℝ B.ker=96 := by
-      rw [rk]
-      exact (RegularSignedGroupFamily.at_mark (W := W) (C := C) F j).1
-    exact (near w hw).2.2.trans baseRank
-  · intro i
-    apply (rankQKernelGraph_mem_ker_iff B (family w) (near w hw).1 (vector i)).mpr
-    simp only [(near w hw).2.1,ContinuousLinearMap.zero_apply]
+  · exact (stays w hw).2.1.trans baseRank
+  · exact (stays w hw).2.2
 
 /-- Every finite group is continued on one neighborhood of the
 specified parameter. Each has its own directions inside the common

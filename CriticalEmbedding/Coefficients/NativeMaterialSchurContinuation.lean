@@ -20,6 +20,15 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 
 section PackedPencil
 
+private local instance materialFrameMapGroup {X K : Type*} [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup K] [Module ℝ K] : AddCommGroup (K →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (K →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
+private local instance materialFrameMapFinite {X K : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] :
+    FiniteDimensional ℝ (K →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (K →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
 variable {X K : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
 
@@ -104,13 +113,15 @@ private theorem zeroInDualCoordinates {A B E : Type*}
     apply LinearMap.ext
     intro b
     obtain ⟨a,rfl⟩ := onto b
-    rw [← evaluates, hy, map_zero] <;> rfl
+    rw [← evaluates, hy, map_zero]
+    rfl
   · intro hg
     apply enc.symm.injective
     rw [map_zero]
     apply LinearMap.ext
     intro a
-    rw [evaluates, hg] <;> rfl
+    rw [evaluates, hg]
+    rfl
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -204,6 +215,16 @@ local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
+attribute [local instance] materialFrameMapGroup materialFrameMapFinite
+
+private local instance materialScalarFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
+    AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
+private local instance materialScalarFormFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
