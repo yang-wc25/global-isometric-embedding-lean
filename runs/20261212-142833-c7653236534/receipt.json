@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48985291063",
+  "timestamp_utc": "2026-12-12T14:29:35Z",
+  "commit_sha": "fa066913ae4ddce3d2b71aac47db16e87567af4c",
+  "worker_session": "gh-actions-48985291063",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeRecursionJetBudget"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizeHistory_graded",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizeHistory_member_degree",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.recursionPolynomial_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_recursion_coefficient_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryNormalized_damping",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.damped_primaryColumn_observation",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.bufferedRows_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.history_equations",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.bufferedRows_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_divisor_collar",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_buffered_history_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_imageWindow",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.ImageWindow.exists_history_observer_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_recursion_lattice_metric"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeRecursionJetBudget.lean": {
+      "bytes": 40117,
+      "git_blob_sha": "e02807c16cd1becd73414681a94cf09a58605f7f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 62.65,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeRecursionJetBudget",
+      "exit_code": 1,
+      "duration_sec": 56.38,
+      "output_bytes": 2038821
+    }
+  ]
+}
