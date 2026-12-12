@@ -1,3 +1,4 @@
+import CriticalEmbedding.ThirdBatch06.ContractionCoordinates
 import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 
@@ -35,6 +36,24 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem smoothProjectedPair {X A V W I J : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [Fintype I] [Fintype J] (L : X → I → A →L[ℝ] V)
+    (P : V →L[ℝ] W) (w : I → J → A) (smooth : ContDiff ℝ ∞ L) :
+    ContDiff ℝ ∞ (fun x i j => P (L x i (w i j))) := by
+  apply contDiff_pi.mpr
+  intro i
+  apply contDiff_pi.mpr
+  intro j
+  exact P.contDiff.comp (((contDiff_apply ℝ _ i).comp smooth).clm_apply contDiff_const)
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -64,7 +83,7 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -123,7 +142,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 
-open SignedPencils.P04
+open SignedPencils.P04 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
@@ -138,12 +157,7 @@ theorem materialPairRead_smooth (ord : lo≤hi) (radius : OldLine n → M×ℝ �
   obtain ⟨_,smooth,_⟩ := spray
   have all : ContDiff ℝ ∞ (fun p : Parameter => (Ωat B radius ord) (materialRawDecode p) v.1) :=
     (smooth.comp ((materialRawDecode (n := n)).contDiff.contMDiff.prodMk contMDiff_const)).contDiff
-  apply contDiff_pi.mpr
-  intro i
-  apply contDiff_pi.mpr
-  intro j
-  exact (Nrm v.1.1).orthogonalProjectionOnto.contDiff.comp
-    (((contDiff_apply ℝ _ i).comp all).clm_apply contDiff_const)
+  exact smoothProjectedPair _ (Nrm v.1.1).orthogonalProjectionOnto (sprayTwoReads z v) all
 
 def materialMarkColumn (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (v : UnitMark) (q : Parameter) (l : OldLine n) : FourEnergy →L[ℝ] Nrm v.1.1 :=
@@ -166,7 +180,7 @@ theorem materialMarkColumn_residual_eq (ord : lo≤hi) (radius : OldLine n → M
   simpa only [col,materialMarkColumn,terminalFourierVector,materialPairRead,sprayTwoReads,
     integerEnergyValue,Equiv.symm_apply_apply] using eq j
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -175,7 +189,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -227,5 +241,9 @@ theorem MaterialKernelPatch.fixed_value_cubic_minors
     simpa [obs,bare] using congrFun first j
   exact ⟨q+t,ht,fixed,materialMarkColumn_residual_eq «D» raw z sf ds ord radius B v _ _ fixed,tests⟩
 
-end Patch
+end MaterialPatchProofs
+#print axioms materialPairRead_smooth
+#print axioms materialMarkColumn_residual_eq
+#print axioms MaterialKernelPatch.fixed_value_cubic_minors
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
