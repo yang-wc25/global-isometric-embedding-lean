@@ -150,6 +150,8 @@ private theorem paidDimension («D» : NativeInventory 𝓘(ℝ,CriticalEmbeddin
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+set_option maxRecDepth 8192 in
+set_option synthInstance.maxHeartbeats 120000 in
 set_option maxHeartbeats 3200000 in
 /-- For every sufficiently small positive coupling from the given exact held window, choose the
 frozen normal reading, extend the transported row in the prescribed stress metric, and approximate
@@ -226,10 +228,12 @@ theorem native_exact_held_window_polynomial_half_floor
              letI : ∀ x, InnerProductSpace ℝ (V x) := fun x =>
                Bundle.instInnerProductSpaceReal (E := V) x
              letI : RiemannianBundle (Eν f) := ⟨gN.toContinuousRiemannianMetric.toRiemannianMetric⟩
-             letI : ∀ x, NormedAddCommGroup ((Eν f) x) := fun x =>
+             letI normalNorm : ∀ x, NormedAddCommGroup ((Eν f) x) := fun x =>
                Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
                  (E := (Eν f)) x
-             letI : ∀ x, InnerProductSpace ℝ ((Eν f) x) := fun x =>
+             letI : ∀ x, SeminormedAddCommGroup ((Eν f) x) := fun x =>
+               (normalNorm x).toSeminormedAddCommGroup
+             letI : ∀ x, @InnerProductSpace ℝ ((Eν f) x) _ (normalNorm x).toSeminormedAddCommGroup := fun x =>
                Bundle.instInnerProductSpaceReal (E := (Eν f)) x
              letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
              letI : ∀ x, FiniteDimensional ℝ ((Eν f) x) := fun x => VectorBundle.finiteDimensional ℝ G (Eν f) x
@@ -302,7 +306,10 @@ theorem native_exact_held_window_polynomial_half_floor
   obtain ⟨hsupp, hweight, hcoeff, hQ, hsamples, r, hr, hpoint, hsup, hmark⟩ := hpoly
   refine ⟨hsupp, hweight, hcoeff, hQ, hsamples, r, hr, hpoint, hsup, ?_⟩
   intro u
-  obtain ⟨hlower, hontoKer, hontoFull⟩ := hmark u
+  have atMark := hmark u
+  have hlower := atMark.1
+  have hontoKer := atMark.2.1
+  have hontoFull := atMark.2.2
   refine ⟨hlower, hontoKer, hontoFull, ?_⟩
   intro y
   obtain ⟨w, hw⟩ := hontoKer y
