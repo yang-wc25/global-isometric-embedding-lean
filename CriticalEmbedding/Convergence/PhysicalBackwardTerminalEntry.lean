@@ -175,7 +175,8 @@ The compact parameter class itself has to contain the selectable histories. -/
 structure TerminalPriceParameters (Param Atom Donor : Type*) [TopologicalSpace Param] where
   body : Set Param
   compact : IsCompact body
-  coefficient mainError : Atom → Param → ℝ
+  coefficient : Atom → Param → ℝ
+  mainError : Atom → Param → ℝ
   donorError : Donor → Param → ℝ
   coefficient_cont : ∀ i, ContinuousOn (coefficient i) body
   main_cont : ∀ i, ContinuousOn (mainError i) body
@@ -209,8 +210,9 @@ theorem TerminalPriceParameters.exists_error_prices {P Atom Dn : Type*} [Topolog
     have b : |U.donorError j x| ≤ F j := by simpa only [Real.norm_eq_abs] using cost j x hx
     have e : U.donorError j x ≤ ((F j).toNNReal : ℝ) :=
       (le_abs_self _).trans (b.trans (Real.le_coe_toNNReal _))
-    exact e.trans (by exact_mod_cast
-      (Finset.single_le_sum (fun k _ ↦ zero_le (F k).toNNReal) (Finset.mem_univ j) : (F j).toNNReal ≤ Ed))
+    have hj : (F j).toNNReal ≤ Ed :=
+      Finset.single_le_sum (fun k _ ↦ (show 0 ≤ (F k).toNNReal from bot_le)) (Finset.mem_univ j)
+    exact e.trans (by exact_mod_cast hj)
 
 /-- The family parameter is selected with the operation. One pair of old
 error ceilings covers every such realization from the given shape class. -/
@@ -229,14 +231,36 @@ theorem exists_uniform_terminal_history {P : Type*} [TopologicalSpace P] (p : Sh
     (fun j ↦ (donor j).trans ((prices x hx).2 j))
 
 section Predecessor
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
+
+@[reducible] private local instance (priority := 2200) backwardChartGroup (n : ℕ) :
+    NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+
+@[reducible] private local instance (priority := 2200) backwardChartSpace (n : ℕ) :
+    NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
+
+@[reducible] private local instance (priority := 2200) backwardReaderGroup (n : ℕ)
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (V →L[ℝ] ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ChartForm (E n))
+
+@[reducible] private local instance (priority := 2200) backwardReaderSpace (n : ℕ)
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (V →L[ℝ] ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := ChartForm (E n))
+
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- Reading an actual old discrepancy on the receiving width uses its own
 chartwise map, with the exact dilation factor in each derivative. -/
-private theorem prior_budget_at_width {J : ℕ} {D S O U : Set X} (f : X → V) {E : ℝ}
-    (jet : JetBudget J nativeScale D S f E) (openD : IsOpen D) (subsetD : S ⊆ D)
+private theorem prior_budget_at_width {J : ℕ} {«D» S O U : Set X} (f : X → V) {E : ℝ}
+    (jet : JetBudget J nativeScale «D» S f E) (openD : IsOpen «D») (subsetD : S ⊆ «D»)
     (d c : X) (t s : {r : ℝ // 0 < r}) (width : (s : ℝ) ≤ t)
-    (mapO : MapsTo (terminalObservation d t c s) O D) (mapU : MapsTo (terminalObservation d t c s) U S) :
+    (mapO : MapsTo (terminalObservation d t c s) O «D») (mapU : MapsTo (terminalObservation d t c s) U S) :
     JetBudget J nativeScale O U (f ∘ terminalObservation d t c s) E := by
   let r := (s : ℝ)/(t : ℝ)
   let v := (t : ℝ)⁻¹ • (c-d)
@@ -335,6 +359,9 @@ theorem PreviousShapeReaders.oldRows {w : Win} {J : ℕ} {f : X → V} {c : X} {
 end Predecessor
 
 section Physical
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
 open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site G Kp Rp : Type*} [Fintype Rp] [Fintype G] [Fintype Kp]
 variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
@@ -350,7 +377,7 @@ theorem exists_previous_shape_price (S : FourPartEntryMaterial T data) (J : ℕ)
       (a : ℝ) (frame : OldFrame n (criticalDim n) q),
       FourPartEntryWindow S (J+1) C h w a →
       ShapeInputs J S.compact S.openSet S.initial p w frame → w.μ ≤ η →
-      JetBudget J nativeScale w.domain w.observations (shapeResidual w frame) (K₀/C^2+KC*(w.eOld+w.t+w.μ)) := by
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w frame) (K₀/C ^ 2+KC*(w.eOld+w.t+w.μ)) := by
   obtain ⟨K₀,hK,price⟩ := TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget
     (κ := Kp) (G := G) (q := q) J T data S.initial S.compact S.openSet S.isCompact S.isOpen
     S.included S.phases S.eventPhases S.ceiling
@@ -369,9 +396,9 @@ local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 /-- Transfer the exact physical reading of the original chart stage when
 only its two numerical old bounds are changed. -/
 theorem TerminalStageReading.withOldBounds {w : Win} {debit : X → X → X → ℝ}
-    {F : ℕ → M → Y} {D : ℕ → Debit} {slope : ℕ → ℝ} {i : ℕ} {e : OpenPartialHomeomorph M X}
-    (read : TerminalStageReading w debit F D slope i e) (first error : ℝ) :
-    TerminalStageReading (terminalWindowWithOldBounds w first error) debit F D slope i e :=
+    {F : ℕ → M → Y} {«D» : ℕ → Debit} {slope : ℕ → ℝ} {i : ℕ} {e : OpenPartialHomeomorph M X}
+    (read : TerminalStageReading w debit F «D» slope i e) (first error : ℝ) :
+    TerminalStageReading (terminalWindowWithOldBounds w first error) debit F «D» slope i e :=
   ⟨read.strength,read.smoothOld,read.smoothNew,read.maximal,read.inside,read.old,read.newPosition,read.purchased⟩
 
 /-- A fitted price on a single realization need not be the price of the
@@ -406,8 +433,8 @@ end Physical
 has already been paid at its own held strength, and the three late errors
 are bounded at the scalar cutoff for the held response constant. -/
 theorem previous_shape_cost_le {K₀ C K e t μ δ : ℝ} (hK : 0 < K)
-    (leading : K₀/C^2 ≤ δ/2) (he : e ≤ δ/(6*K)) (ht : t ≤ δ/(6*K)) (hμ : μ ≤ δ/(6*K)) :
-    K₀/C^2+K*(e+t+μ) ≤ δ := by
+    (leading : K₀/C ^ 2 ≤ δ/2) (he : e ≤ δ/(6*K)) (ht : t ≤ δ/(6*K)) (hμ : μ ≤ δ/(6*K)) :
+    K₀/C ^ 2+K*(e+t+μ) ≤ δ := by
   have den : 0 < 6*K := by positivity
   have e' := (le_div_iff₀ den).mp he
   have t' := (le_div_iff₀ den).mp ht
@@ -415,6 +442,9 @@ theorem previous_shape_cost_le {K₀ C K e t μ δ : ℝ} (hK : 0 < K)
   nlinarith only [leading,e',t',μ']
 
 section Family
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
 open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site R Dn Cp L P : Type*} [Fintype R] [Fintype Dn] [Fintype Cp]
   [TopologicalSpace P]
@@ -451,18 +481,18 @@ theorem exists_backward_terminal_observation
       JetBudget metricGrade nativeScale prev.domain prev.observations (shapeResidual prev prevFrame)
         (K₀/Cprev^2+KC*(ePrev+tPrev+μPrev)) →
       PreviousShapeReaders w metricGrade (shapeResidual prev prevFrame) prev.center prev.scale prev.domain prev.observations →
-      ∀ (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (e : OpenPartialHomeomorph M X),
-      TerminalStageReading w (terminalDebit (T l) (data l) a) F D slope i e →
+      ∀ (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (e : OpenPartialHomeomorph M X),
+      TerminalStageReading w (terminalDebit (T l) (data l) a) F «D» slope i e →
       ∀ (c : X) (s : {r : ℝ // 0 < r}) (z : X), (s : ℝ) ≤ w.scale →
       terminalObservation w.center w.scale c s z ∈ w.observations →
       JointTerminalObservation (Donor := Dn) (Copy := Cp) T data S common metricGrade positionGrade
-        C δ a F D slope i e c s z := by
+        C δ a F «D» slope i e c s z := by
   classical
   choose common receipt using fun l ↦ exists_uniform_terminal_history
     (n := n) (Reg := R) (Copy := Cp) (q := q) (shape l) (U l)
   refine ⟨common,?_⟩
   intro l J Jpos m grade C a δ loc w frame geo high raw width x hx main donor K₀ Cprev KC ePrev tPrev
-    μPrev hK hKC he ht hμ lead oldCap widthCap slopeCap kPrev prev prevFrame previous readers F D slope i e reading c s z size seen
+    μPrev hK hKC he ht hμ lead oldCap widthCap slopeCap kPrev prev prevFrame previous readers F «D» slope i e reading c s z size seen
   let E := K₀/Cprev^2+KC*(ePrev+tPrev+μPrev)
   have hE : 0 ≤ E := add_nonneg (div_nonneg hK (sq_nonneg _)) (mul_nonneg hKC.le (add_nonneg (add_nonneg he ht) hμ))
   have bounded : E ≤ δ := previous_shape_cost_le hKC lead oldCap widthCap slopeCap
@@ -479,7 +509,7 @@ old-row reading maps, so the input needed from finite geometry is explicit. -/
 structure BackwardTerminalLeaf (T : TerminalFourierData R Res Mode X W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : FourPartEntryMaterial T data)
     (p : ShapePrices) (U : TerminalPriceParameters P ((TerminalMetricBudget.InstalledPacket.Label data) × Fin (criticalDim n)) Dn)
-    (q J Jpos : ℕ) (C δ a : ℝ) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ)
+    (q J Jpos : ℕ) (C δ a : ℝ) (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ)
     (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : {r : ℝ // 0 < r}) (z : X) where
   w : Window R (TerminalMetricBudget.InstalledPacket.Label data) Dn Cp n (criticalDim n) (criticalDim n)
   localPrice : HistoryPrices
@@ -499,20 +529,21 @@ structure BackwardTerminalLeaf (T : TerminalFourierData R Res Mode X W)
   prevFrame : OldFrame n (criticalDim n) oldRank
   previousPosition : ∃ offset : Y, EqOn (nativePosition (F i ∘ (e.symm : X → M)) prev.center prev.scale)
     (fun y ↦ (prev.old+prev.Z) y - offset) prev.domain
-  K₀ KC : ℝ
+  K₀ : ℝ
+  KC : ℝ
   K₀_nn : 0 ≤ K₀
   KC_pos : 0 < KC
   e_nn : 0 ≤ prev.eOld
   t_nn : 0 ≤ prev.t
   μ_nn : 0 ≤ prev.μ
-  leading : K₀/prev.C^2 ≤ δ/2
+  leading : K₀/prev.C ^ 2 ≤ δ/2
   e_cap : prev.eOld ≤ δ/(6*KC)
   t_cap : prev.t ≤ δ/(6*KC)
   μ_cap : prev.μ ≤ δ/(6*KC)
   prior : JetBudget J nativeScale prev.domain prev.observations (shapeResidual prev prevFrame)
-    (K₀/prev.C^2+KC*(prev.eOld+prev.t+prev.μ))
+    (K₀/prev.C ^ 2+KC*(prev.eOld+prev.t+prev.μ))
   readers : PreviousShapeReaders w J (shapeResidual prev prevFrame) prev.center prev.scale prev.domain prev.observations
-  reading : TerminalStageReading w (terminalDebit T data a) F D slope i e
+  reading : TerminalStageReading w (terminalDebit T data a) F «D» slope i e
   smaller : (s : ℝ) ≤ w.scale
   observed : terminalObservation w.center w.scale c s z ∈ w.observations
 
@@ -528,14 +559,14 @@ theorem exists_paid_backward_terminal_rows {I : Type*} [Fintype I] [Fintype L]
     (select : ∀ C ≥ (1 : ℝ), ∃ (p : L → ShapePrices)
       (U : ∀ l, TerminalPriceParameters P ((TerminalMetricBudget.InstalledPacket.Label (data l)) × Fin (criticalDim n)) Dn),
       ∀ δ : ℝ, 0 < δ → ∀ cap : ℝ, 0 < cap → ∃ a : ℝ, 0 < a ∧ a ≤ cap ∧
-      ∃ (c : I → X) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ),
-        side a c s F D slope ∧ ∀ i < m, i ∈ terminalStages → ∀ j, ∀ z ∈ A.observationSet c s j, ∃ l : L,
+      ∃ (c : I → X) (s : {r : ℝ // 0 < r}) (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ),
+        side a c s F «D» slope ∧ ∀ i < m, i ∈ terminalStages → ∀ j, ∀ z ∈ A.observationSet c s j, ∃ l : L,
         Nonempty (BackwardTerminalLeaf (Cp := Cp) (T l) (data l) (S l) (p l) (U l)
-          q J Jpos C δ a F D slope i (A.chart j) (c j) s z)) :
+          q J Jpos C δ a F «D» slope i (A.chart j) (c j) s z)) :
     ∃ a : ℝ, 0 < a ∧ ∃ (c : I → X) (s : {r : ℝ // 0 < r})
-      (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ), side a c s F D slope ∧
+      (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ), side a c s F «D» slope ∧
         ∀ i < m, i ∈ terminalStages → ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k ≤ J,
-          ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart j) (c j) s) z‖ ≤
+          ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart j) (c j) s) z‖ ≤
             initialStageTolerance (a*rFinal) slope m η i := by
   obtain ⟨C,hC,selectPrices⟩ := exists_fourPart_terminal_entry_plan (Donor := Dn) (Copy := Cp)
     (M := M) T data S J m hf hr hη
@@ -543,17 +574,17 @@ theorem exists_paid_backward_terminal_rows {I : Type*} [Fintype I] [Fintype L]
   obtain ⟨common,convertWindow⟩ := exists_backward_terminal_observation
     (Cp := Cp) (M := M) (q := q) T data S p U
   obtain ⟨δ,hδ,_,cap,hcap,use⟩ := selectPrices common
-  obtain ⟨a,ha,hac,c,s,F,D,slope,physical,all⟩ := chooseWindow δ hδ cap hcap
-  refine ⟨a,ha,c,s,F,D,slope,physical,?_⟩
+  obtain ⟨a,ha,hac,c,s,F,«D»,slope,physical,all⟩ := chooseWindow δ hδ cap hcap
+  refine ⟨a,ha,c,s,F,«D»,slope,physical,?_⟩
   intro i hi terminal j z hz k hk
   obtain ⟨l,⟨leaf⟩⟩ := all i hi terminal j z hz
   have joint := convertWindow l J Jpos leaf.shapeOrder leaf.grade C a δ leaf.localPrice leaf.w leaf.frame
     leaf.geo leaf.position leaf.shapeInputs leaf.radius leaf.parameter leaf.inside leaf.mainPrice leaf.donorPrice
     leaf.K₀ leaf.prev.C leaf.KC leaf.prev.eOld leaf.prev.t leaf.prev.μ leaf.K₀_nn leaf.KC_pos leaf.e_nn leaf.t_nn
     leaf.μ_nn leaf.leading leaf.e_cap leaf.t_cap leaf.μ_cap leaf.oldRank leaf.prev leaf.prevFrame leaf.prior
-    leaf.readers F D slope i (A.chart j) leaf.reading (c j) s z leaf.smaller leaf.observed
+    leaf.readers F «D» slope i (A.chart j) leaf.reading (c j) s z leaf.smaller leaf.observed
   obtain ⟨leaf',w,⟨geo⟩,_,he,ht,read,size,seen⟩ := joint
-  exact use a ha hac leaf' w geo he ht F D slope i (A.chart j) read (c j) s size z seen k hk
+  exact use a ha hac leaf' w geo he ht F «D» slope i (A.chart j) read (c j) s size z seen k hk
 
 end Family
 
