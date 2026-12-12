@@ -33095,3 +33095,495 @@ theorem registered_grid_carrier_from_owner
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open scoped Classical ContDiff Topology BigOperators NNReal
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M]
+
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open NewBatch01 NewBatch06 Correction.IntegerCarriers
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
+local notation "Model" => CriticalEmbedding.E n
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,Model)
+set_option maxHeartbeats 7200000
+set_option synthInstance.maxHeartbeats 250000
+set_option maxRecDepth 12000
+
+
+variable {L : Type*} [Fintype L] [DecidableEq L]
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
+local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+local notation "Pos" => {r : ℝ // 0 < r}
+
+/-- A selected frequency is tested only at the live letters, even when the
+same letter occurs repeatedly in the original signed word. -/
+theorem registered_word_owner_frequency
+    {site : Site} {U : Weight} (cover : MixedPrimaryCover site U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (o : L) (O : Set Model) (degree : ℕ) (m : (ℕ⊕ℕ) →₀ ℤ)
+    (fine : Fin U.weight.count → Bool) (later : (ℕ⊕ℕ) → ℝ)
+    {h e β : ℝ} (hp : 0 < h) (small : h ≤ 1) (βnn : 0 ≤ β)
+    (admitted : m ∈ integerPrimaryWords (fourierCellPrimaryPalette site U cover o O) degree)
+    (geometry : Fin U.weight.count → L × Model × StrongDual ℝ Model)
+    (other : (ℕ⊕ℕ) → M → ℝ) (z : Model) (J : Model →L[ℝ] Model)
+    (ρ : (ℕ⊕ℕ) → StrongDual ℝ Model) (err : ℝ) (nonneg : 0 ≤ err) :
+    let x := if ∃ l ∈ m.support, chargedBandAt fine l = true then e+2*β else e
+    let wave := chargedWavelengthRegister (fun a => if fine a then h^(e+2*β) else h^e) later
+    let coeff := fun l => (m l:ℝ)*(h^x/wave l)
+    let ξ := chargedObservedFrequency site.chart geometry other (site.chart o) z
+    let hit := fun a => ∃ y ∈ O, (site.chart o).symm y ∈ (site.chart (cover.source a)).symm '' cover.body a
+    (∀ a : Fin U.weight.count, Sum.inl a.val ∈ m.support → hit a →
+      ‖(geometry a).2.2.comp (fderiv ℝ (((site.chart (geometry a).1):M→Model) ∘
+          ((site.chart o).symm:Model→M)) z) - (ρ (Sum.inl a.val)).comp J‖ ≤ err) →
+    (∀ a : Fin U.weight.count, Sum.inl a.val ∈ m.support → hit a) ∧
+    ‖(∑ l ∈ m.support, coeff l • ρ l).comp J - ∑ l ∈ m.support, coeff l • ξ l‖ ≤ (degree:ℝ)*err := by
+  intro x wave coeff ξ hit per
+  have alphabet:∀a, cover.primary a=Sum.inl a.val:=by
+    intro a
+    by_contra different
+    rcases cover.label a with pos|neg
+    · have eqn:=congrArg (fun f:(ℕ⊕ℕ)→₀ℤ=>f (Sum.inl a.val)) ((named a).symm.trans pos)
+      simp [Finsupp.single_apply,different,Ne.symm different] at eqn
+    · have eqn:=congrArg (fun f:(ℕ⊕ℕ)→₀ℤ=>f (Sum.inl a.val)) ((named a).symm.trans neg)
+      simp [Finsupp.single_apply,different,Ne.symm different] at eqn
+  have locate (l : ℕ⊕ℕ) (hl : l ∈ m.support) :
+      ∃ a : Fin U.weight.count, Sum.inl a.val = l ∧ hit a := by
+    have listed := (integerPrimaryWords_support_mass admitted).1 hl
+    change l ∈ ((Finset.univ : Finset (Fin U.weight.count)).filter hit).image cover.primary at listed
+    obtain ⟨a,ha,eqn⟩ := Finset.mem_image.mp listed
+    exact ⟨a,(alphabet a).symm.trans eqn,(Finset.mem_filter.mp ha).2⟩
+  refine ⟨?_,?_⟩
+  · intro a ha
+    obtain ⟨b,eqn,hb⟩ := locate _ ha
+    have ba : b = a := Fin.ext (Sum.inl.inj eqn)
+    exact ba ▸ hb
+  have each (l : ℕ⊕ℕ) (hl : l ∈ m.support) : ‖(ρ l).comp J - ξ l‖ ≤ err := by
+    obtain ⟨a,rfl,ha⟩ := locate l hl
+    rw [norm_sub_rev]
+    simpa only [ξ,chargedObservedFrequency,dif_pos a.isLt] using per a hl ha
+  have split : (∑ l ∈ m.support, coeff l • ρ l).comp J - ∑ l ∈ m.support, coeff l • ξ l =
+      ∑ l ∈ m.support, coeff l • ((ρ l).comp J - ξ l) := by
+    apply ContinuousLinearMap.ext
+    intro v
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_sub,Finset.sum_sub_distrib]
+  rw [split]
+  obtain ⟨_,_,scale⟩ := charged_registered_word_band (e:=e) cover named o O degree m fine later hp small βnn admitted
+  refine (norm_sum_le _ _).trans ?_
+  calc
+    _ ≤ ∑ l ∈ m.support, |(m l:ℝ)|*err := by
+      apply Finset.sum_le_sum
+      intro l hl
+      have pos := Real.rpow_pos_of_pos hp x
+      have fastest : h^x ≤ wave l := (scale l hl).1
+      have wpos := pos.trans_le fastest
+      dsimp only [coeff]
+      rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_nonneg (div_nonneg pos.le wpos.le)]
+      exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ((div_le_one wpos).mpr fastest))
+        (each l hl) (norm_nonneg _) (abs_nonneg _)
+    _ = (∑ l ∈ m.support, |(m l:ℝ)|)*err := (Finset.sum_mul ..).symm
+    _ ≤ _ := mul_le_mul_of_nonneg_right (integerPrimaryWords_support_mass admitted).2 nonneg
+
+#print axioms registered_word_owner_frequency
+
+/-- Pull two successive placements back through their own observation
+charts. Each change of chart is anchored at the actual source of a mask. -/
+private theorem registered_double_return_distance
+    {Cut : Type*} (site : Site) (origin : Cut → L)
+    (room window : Cut → Set M) (center : Cut → Model)
+    (r A δ : ℝ) (rp : 0 ≤ r) (one : 1 ≤ A)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (start : ∀ c, room c ⊆ site.window (origin c))
+    (sub : ∀ c, room c ⊆ window c)
+    (bound : ∀ c, (room c).Nonempty → ∀ p ∈ window c,
+      p ∈ (site.chart (origin c)).source ∧ dist (site.chart (origin c) p) (center c) ≤ r)
+    (collar : (site.scale:ℝ)*(A*(2*r)+2*r) ≤ δ)
+    (c : Cut) :
+    ∀ p ∈ returnSourceRegion room window (returnSourceRegion room window (room c)),
+      p ∈ (site.chart (origin c)).source ∧
+      dist (site.chart (origin c) p) (center c) ≤ r+A*(A*(2*r)+2*r) := by
+  let e := fun d => site.chart (origin d)
+  have ann := zero_le_one.trans one
+  have short : (site.scale:ℝ)*(2*r) ≤ δ :=
+    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left
+      (mul_nonneg ann (by positivity : 0 ≤ 2*r))) site.scale.property.le).trans collar
+  have move (d f : Cut) (x y : M) (hx : x ∈ room d) (hit : x ∈ window f) (hy : y ∈ room f) :
+      x ∈ (e f).source ∧ dist (e f y) (e f x) ≤ 2*r := by
+    have root := bound f ⟨y,hy⟩
+    refine ⟨(root x hit).1,(dist_triangle _ (center f) _).trans ?_⟩
+    rw [dist_comm (center f),two_mul]
+    exact add_le_add (root y (sub f hy)).2 (root x hit).2
+  have oneStep (d : Cut) (y p : M) (hy : y ∈ room d)
+      (active : p=y ∨ ∃ f, p ∈ room f ∧ y ∈ window f) :
+      p ∈ (e d).source ∧ dist (e d p) (e d y) ≤ A*(2*r) := by
+    rcases active with rfl | ⟨f,hp,hit⟩
+    · exact ⟨site.inside _ (start _ hy),by rw [dist_self]; positivity⟩
+    obtain ⟨ys,near⟩ := move d f y p hy hit hp
+    have cost := (mul_le_mul_of_nonneg_left near site.scale.property.le).trans short
+    have step := compare site.center site.scale (origin f) (origin d) y p p
+      (start d hy) (start f hp) (site.inside _ (start f hp)) ys cost cost
+    exact ⟨step.1,step.2.trans (mul_le_mul_of_nonneg_left near ann)⟩
+  intro p hp
+  obtain ⟨y,prev,active⟩ : ∃ y ∈ returnSourceRegion room window (room c),
+      p=y ∨ ∃ f, p ∈ room f ∧ y ∈ window f := by
+    rcases hp with hp | ⟨f,hp,y,hy,hit⟩
+    · exact ⟨p,hp,Or.inl rfl⟩
+    · exact ⟨y,hy,Or.inr ⟨f,hp,hit⟩⟩
+  obtain ⟨d,hy,x,hx,hit⟩ : ∃ d, y ∈ room d ∧ ∃ x ∈ room c, x ∈ window d := by
+    rcases prev with prev | prev
+    · exact ⟨c,prev,y,prev,sub _ prev⟩
+    · exact prev
+  obtain ⟨ps,dy⟩ := oneStep d y p hy active
+  obtain ⟨xs,dx⟩ := move c d x y hx hit hy
+  have far := (dist_triangle (e d p) (e d y) (e d x)).trans (add_le_add dy dx)
+  have step := compare site.center site.scale (origin d) (origin c) x y p
+    (start c hx) (start d hy) ps xs
+    ((mul_le_mul_of_nonneg_left dx site.scale.property.le).trans short)
+    ((mul_le_mul_of_nonneg_left far site.scale.property.le).trans collar)
+  refine ⟨step.1,(dist_triangle _ (e c x) _).trans ?_⟩
+  rw [add_comm r]
+  exact add_le_add (step.2.trans (mul_le_mul_of_nonneg_left far ann))
+    (bound c ⟨x,hx⟩ x (sub c hx)).2
+
+private theorem registered_grid_wide_mask (site : Site) (o : L) (z : Model) (w : Pos)
+    (p : M) (src : p ∈ (site.chart o).source) (close : dist (site.chart o p) z ≤ (w:ℝ)/4) :
+    let origins := fun _ : L => z
+    let idx := fun _ : Fin n => (0:ℤ)
+    site.chart o p ∈ nativeGridPaletteWindow site origins w o idx ∧
+      physicalGridMask site.atlas site.center site.scale origins w o idx p = site.atlas.part o p := by
+  intro origins idx
+  have center : nativeGridCenter (origins o) w idx = z := by
+    ext j
+    simp [nativeGridCenter,origins,idx]
+  let t := nativeChart (site.chart o) (nativeGridCenter (origins o) w idx) w p
+  have bound (j : Fin n) : |t j| ≤ 1/4 := by
+    have single : |(site.chart o p - z) j| ≤ (w:ℝ)/4 := by
+      rw [dist_eq_norm] at close
+      simpa only [Real.norm_eq_abs] using (PiLp.norm_apply_le (site.chart o p - z) j).trans close
+    change |(((w:ℝ)⁻¹ • (site.chart o p - nativeGridCenter (origins o) w idx)) : Model) j| ≤ 1/4
+    rw [center,PiLp.smul_apply,smul_eq_mul,abs_mul,abs_of_pos (inv_pos.mpr w.property)]
+    exact (inv_mul_le_iff₀ w.property).mpr (by linarith only [single])
+  refine ⟨⟨(site.chart o).map_source src,?_⟩,?_⟩
+  · change (site.chart o).symm (site.chart o p) ∈ nativeGridWindow (site.chart o)
+      (site.chart o).source (origins o) w idx
+    rw [(site.chart o).left_inv src]
+    exact ⟨src,fun j => (bound j).trans_lt (by norm_num)⟩
+  · have eq : gridCardinalCube t = 1 := by
+      apply Finset.prod_eq_one
+      intro j _
+      have pair := abs_le.mp (bound j)
+      rw [gridCardinalLine,Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 2*t j+3/2),
+        Real.smoothTransition.zero_of_nonpos (by linarith : 2*t j-1/2 ≤ 0),sub_zero]
+    change site.atlas.part o p * gridCardinalCube t = _
+    rw [eq,mul_one]
+
+/-- The two returned fields may use neighbouring cells. Keep the very same
+lattice center but perform the physical carrier purchase on a wider mask.
+Its activity comes from the original nonzero source, not a new density test. -/
+theorem registered_selected_word_window {Cut : Type*}
+    (site : Site) (U V Z : Weight) (cover : MixedPrimaryCover site U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (carry : ∀ o, tsupport (site.atlas.part o) ⊆ site.window o)
+    (origins : L → Model) (b : Pos) (origin : Cut → L) (idx : Cut → Fin n → ℤ)
+    (fits : 2*materialGridRadius n b ≤ site.atlas.radius)
+    (δ A : ℝ) (one : 1 ≤ A)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (w : Pos) (i : Fin 3) (c : Cut) :
+    let center := fun d => nativeGridCenter (origins (origin d)) b (idx d)
+    let room := fun d => tsupport (physicalGridMask site.atlas site.center site.scale origins b (origin d) (idx d))
+    let window := fun d => (site.chart (origin d)).symm '' (nativeGridPaletteWindow site origins b (origin d) (idx d) ∪
+      Metric.closedBall (center d) (materialGridRadius n b))
+    let r := ((n:ℝ)+1)*(b:ℝ)
+    let big := fun _ : L => center c
+    let zero := fun _ : Fin n => (0:ℤ)
+    let O := nativeGridPaletteWindow site big w (origin c) zero
+    (site.scale:ℝ)*(A*(2*r)+2*r) ≤ δ → 4*(r+A*(A*(2*r)+2*r)) ≤ (w:ℝ) →
+    (1 ≤ i.val → V.carriedByRooms window (fun d => U.occupiedLetters (room d))) →
+    (2 ≤ i.val → Z.carriedByRooms window (fun d => U.occupiedLetters (room d) ∪ V.occupiedLetters (room d))) →
+    ∀ m ∈ selectedReturnWordSet (occupiedFeedbackPalette U V Z i (room c)) (i.val+2)
+        (physicalGridSourceBody site.atlas site.center site.scale origins b (origin c) (idx c))
+        (site.forcing U V Z i (origin c)),
+      nativeGridCenter (big (origin c)) w zero = center c ∧
+      (physicalGridSourceBody site.atlas site.center site.scale big w (origin c) zero).Nonempty ∧
+      m ∈ integerPrimaryWords (fourierCellPrimaryPalette site U cover (origin c) O) (i.val+2) ∧
+      ∀ a : Fin U.weight.count, Sum.inl a.val ∈ m.support →
+        ∃ y ∈ O, (site.chart (origin c)).symm y ∈ (site.chart (cover.source a)).symm '' cover.body a := by
+  intro center room window r big zero O collar wide second third m selected
+  have rp : 0 ≤ r := mul_nonneg (by positivity) b.property.le
+  have src (d : Cut) {p : M} (hp : p ∈ room d) :
+      p ∈ (site.chart (origin d)).symm ''
+        physicalGridSourceBody site.atlas site.center site.scale origins b (origin d) (idx d) := by
+    rw [physicalGridSourceBody_inverse_image site origins b (origin d) (idx d)]
+    exact hp
+  have start (d : Cut) : room d ⊆ site.window (origin d) :=
+    fun _ hp => (registered_physical_source_point site carry origins b (origin d) (idx d) (src d hp)).1
+  have sub (d : Cut) : room d ⊆ window d := by
+    intro p hp
+    obtain ⟨z,hz,rfl⟩ := src d hp
+    exact ⟨z,Or.inl ((nativeGridPaletteWindow_spec site origins b (origin d) (idx d)).2.2 hz),rfl⟩
+  have bound (d : Cut) (active : (room d).Nonempty) :
+      ∀ p ∈ window d, p ∈ (site.chart (origin d)).source ∧ dist (site.chart (origin d) p) (center d) ≤ r := by
+    let o := origin d
+    let k := idx d
+    obtain ⟨x,hx⟩ := active
+    have live : (physicalGridSourceBody site.atlas site.center site.scale origins b o k).Nonempty := by
+      obtain ⟨z,hz,_⟩ := src d hx
+      exact ⟨z,hz⟩
+    have lower : Real.sqrt (n:ℝ) ≤ n := by
+      apply Real.sqrt_le_iff.mpr
+      refine ⟨Nat.cast_nonneg n,?_⟩
+      rcases Nat.eq_zero_or_pos n with zero|positive
+      · simp [zero]
+      have one : 1 ≤ (n:ℝ) := by exact_mod_cast positive
+      nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)) (sub_nonneg.mpr one)]
+    rintro _ ⟨z,hz,rfl⟩
+    have obs : z ∈ (site.chart o).target := by
+      rcases hz with palette | ball
+      · exact palette.1
+      · exact nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+          (physicalGrid_closedBall_observed site origins b o k live fits ball)
+    refine ⟨(site.chart o).map_target obs,?_⟩
+    rw [(site.chart o).right_inv obs]
+    rcases hz with palette | ball
+    · exact original_charged_palette_center_radius site origins b o k palette
+    · exact (Metric.mem_closedBall.mp ball).trans
+        (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) b.property.le)
+  let D := returnSourceRegion room window (room c)
+  let E₁ := returnSourceRegion room window D
+  have close : ∀ p ∈ E₁, site.chart (origin c) p ∈ O ∧
+      physicalGridMask site.atlas site.center site.scale big w (origin c) zero p = site.atlas.part (origin c) p := by
+    intro p hp
+    obtain ⟨ps,near⟩ := registered_double_return_distance site origin room window center r A δ rp one
+      compare start sub bound collar c p hp
+    exact registered_grid_wide_mask site (origin c) (center c) w p ps (by linarith only [near,wide])
+  have used : occupiedFeedbackPalette U V Z i (room c) ⊆ U.occupiedLetters E₁ := by
+    by_cases hi : 2 ≤ i.val
+    · exact occupiedFeedbackPalette_pullback U V Z room window window (second (by omega)) (third hi) (room c) i
+    unfold occupiedFeedbackPalette
+    rw [if_neg hi,Finset.union_empty]
+    have inc : room c ⊆ D := Set.subset_union_left
+    by_cases hj : 1 ≤ i.val
+    · rw [if_pos hj]
+      exact (Finset.union_subset_union (U.occupiedLetters_mono inc) (V.occupiedLetters_mono inc)).trans
+        (occupiedThirdPalette_pullback U V room window (second hj) D)
+    · rw [if_neg hj,Finset.union_empty]
+      exact U.occupiedLetters_mono (inc.trans Set.subset_union_left)
+  have word : m ∈ integerPrimaryWords (occupiedFeedbackPalette U V Z i (room c)) (i.val+2) :=
+    (Finset.mem_filter.mp (orientIntegerRows_subset _ selected)).1
+  have hits (l : ℕ⊕ℕ) (hl : l ∈ m.support) :
+      ∃ a : Fin U.weight.count, Sum.inl a.val = l ∧
+        ∃ y ∈ O, (site.chart (origin c)).symm y ∈ (site.chart (cover.source a)).symm '' cover.body a := by
+    obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp (used ((integerPrimaryWords_support_mass word).1 hl))
+    obtain ⟨_,p,hp,act⟩ := Finset.mem_filter.mp ha
+    have eqn : Sum.inl a.val = l := by
+      by_contra ne
+      have nz := Finsupp.mem_support_iff.mp letter
+      simp [named,Finsupp.single_apply,ne,Ne.symm ne] at nz
+    have ps := (registered_double_return_distance site origin room window center r A δ rp one
+      compare start sub bound collar c p hp).1
+    refine ⟨a,eqn,site.chart (origin c) p,(close p hp).1,?_⟩
+    rw [(site.chart (origin c)).left_inv ps]
+    exact act.elim (cover.realBody a) (cover.imagBody a)
+  have alphabet:∀a, cover.primary a=Sum.inl a.val:=by
+    intro a
+    by_contra different
+    rcases cover.label a with pos|neg
+    · have eqn:=congrArg (fun f:(ℕ⊕ℕ)→₀ℤ=>f (Sum.inl a.val)) ((named a).symm.trans pos)
+      simp [Finsupp.single_apply,different,Ne.symm different] at eqn
+    · have eqn:=congrArg (fun f:(ℕ⊕ℕ)→₀ℤ=>f (Sum.inl a.val)) ((named a).symm.trans neg)
+      simp [Finsupp.single_apply,different,Ne.symm different] at eqn
+  refine ⟨?_,?_,integerPrimaryWords_of_label_support word ?_,?_⟩
+  · ext j
+    simp [nativeGridCenter,big,zero]
+  · obtain ⟨z,hz,_⟩ := (selectedReturnWordSet_spec selected).2.2.2
+    obtain ⟨y,hy,_⟩ := hz
+    let mask := physicalGridMask site.atlas site.center site.scale origins b (origin c) (idx c)
+    have alive : (Function.support mask).Nonempty := by
+      by_contra none
+      have off : Function.support mask = ∅ := Set.not_nonempty_iff_eq_empty.mp none
+      have h : y ∈ closure (Function.support mask) := hy
+      simp [off] at h
+    obtain ⟨p,hp⟩ := alive
+    have old : p ∈ room c := subset_tsupport mask hp
+    refine ⟨site.chart (origin c) p,p,subset_tsupport _ ?_,rfl⟩
+    change physicalGridMask site.atlas site.center site.scale big w (origin c) zero p ≠ 0
+    rw [(close p (Or.inl (Or.inl old))).2]
+    intro off
+    apply hp
+    unfold mask physicalGridMask
+    rw [off,zero_mul]
+  · intro l hl
+    obtain ⟨a,eqn,hit⟩ := hits l hl
+    change l ∈ ((Finset.univ : Finset (Fin U.weight.count)).filter (fun a =>
+      ∃ y ∈ O, (site.chart (origin c)).symm y ∈ (site.chart (cover.source a)).symm '' cover.body a)).image cover.primary
+    exact Finset.mem_image.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hit⟩,(alphabet a).trans eqn⟩
+  · intro a ha
+    obtain ⟨d,eqn,hit⟩ := hits _ ha
+    have same : d = a := Fin.ext (Sum.inl.inj eqn)
+    exact same ▸ hit
+
+#print axioms registered_selected_word_window
+
+
+/-- Reindex the actual grid label on the original finite node type. The
+registration retains all multiplicities, the fast-band decision, the elected
+first label and the full weighted covector used by the determinant. -/
+theorem registered_mixed_word_nodes
+    {Node : Type*} [Fintype Node] [DecidableEq Node]
+    {site : Site} {U : Weight} (cover : MixedPrimaryCover site U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (ticket : Node ≃ Fin U.weight.count) (zone : Node → Finset Node)
+    (o : L) (O : Set Model) (degree : ℕ) (limit : degree ≤ 4)
+    (m : (ℕ⊕ℕ) →₀ ℤ) (mixed : 2 ≤ m.support.card)
+    (admitted : m ∈ integerPrimaryWords (fourierCellPrimaryPalette site U cover o O) degree)
+    (fine : Fin U.weight.count → Bool) (later : (ℕ⊕ℕ) → ℝ) (h e β : ℝ) :
+    let key := fun k : Node => (Sum.inl (ticket k).val : ℕ⊕ℕ)
+    let hit := fun k : Node => ∃ y ∈ O, (site.chart o).symm y ∈
+      (site.chart (cover.source (ticket k))).symm '' cover.body (ticket k)
+    let wave := fun t : Bool => if t then h^(e+2*β) else h^e
+    let waves := chargedWavelengthRegister (fun a => wave (fine a)) later
+    let x := if ∃ l ∈ m.support, chargedBandAt fine l = true then e+2*β else e
+    (∀ a k, hit a → hit k → k ∈ zone a) →
+    ∃ sg : Fin 4 → Fin 3, ∃ letters : Fin 4 → Node,
+      (some sg,letters) ∈ registeredClusterTests zone ∧
+      let word := quarticOccurrenceWord sg letters
+      let fast := decide (∃ k ∈ word.support, fine (ticket k) = true)
+      word.support.image key = m.support ∧ (∀ k ∈ word.support, hit k) ∧
+      wave fast = h^x ∧
+      ∀ ρ : (ℕ⊕ℕ) → StrongDual ℝ Model,
+        (∑ k ∈ word.support, ((word k:ℝ)*(wave fast/wave (fine (ticket k)))) • ρ (key k)) =
+        ∑ l ∈ m.support, ((m l:ℝ)*(h^x/waves l)) • ρ l := by
+  intro key hit wave waves x near
+  have alphabet:∀a, cover.primary a=Sum.inl a.val:=by
+    intro a
+    by_contra different
+    rcases cover.label a with pos|neg
+    · have eqn:=congrArg (fun f:(ℕ⊕ℕ)→₀ℤ=>f (Sum.inl a.val)) ((named a).symm.trans pos)
+      simp [Finsupp.single_apply,different,Ne.symm different] at eqn
+    · have eqn:=congrArg (fun f:(ℕ⊕ℕ)→₀ℤ=>f (Sum.inl a.val)) ((named a).symm.trans neg)
+      simp [Finsupp.single_apply,different,Ne.symm different] at eqn
+  let u : Node →₀ ℤ := ∑ k : Node, Finsupp.single k (m (key k))
+  have values (k : Node) : u k = m (key k) := by
+    simp [u,Finsupp.finsetSum_apply,Finsupp.single_apply]
+  have inj : Injective key := by
+    intro k l eqn
+    exact ticket.injective (Fin.ext (Sum.inl.inj eqn))
+  have locate (l : ℕ⊕ℕ) (hl : l ∈ m.support) : ∃ k : Node, key k = l ∧ hit k := by
+    have listed := (integerPrimaryWords_support_mass admitted).1 hl
+    change l ∈ ((Finset.univ : Finset (Fin U.weight.count)).filter (fun a =>
+      ∃ y ∈ O, (site.chart o).symm y ∈ (site.chart (cover.source a)).symm '' cover.body a)).image cover.primary at listed
+    obtain ⟨a,ha,eqn⟩ := Finset.mem_image.mp listed
+    refine ⟨ticket.symm a,?_,?_⟩
+    · simpa only [key,Equiv.apply_symm_apply] using (alphabet a).symm.trans eqn
+    · simpa only [hit,Equiv.apply_symm_apply] using (Finset.mem_filter.mp ha).2
+  have support (k : Node) : k ∈ u.support ↔ key k ∈ m.support := by
+    rw [Finsupp.mem_support_iff,Finsupp.mem_support_iff,values]
+  have same : u.support.image key = m.support := by
+    ext l
+    constructor
+    · intro hl
+      obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hl
+      exact (support k).mp hk
+    · intro hl
+      obtain ⟨k,rfl,_⟩ := locate l hl
+      exact Finset.mem_image.mpr ⟨k,(support k).mpr hl,rfl⟩
+  have allHit (k : Node) (hk : k ∈ u.support) : hit k := by
+    obtain ⟨a,eqn,ha⟩ := locate _ ((support k).mp hk)
+    exact (inj eqn) ▸ ha
+  have many : 2 ≤ u.support.card := by
+    rw [← same,Finset.card_image_of_injective _ inj] at mixed
+    exact mixed
+  have mass : (∑ k ∈ u.support, |(u k:ℝ)|) ≤ 4 := by
+    have bound := (integerPrimaryWords_support_mass admitted).2.trans
+      (show (degree:ℝ) ≤ 4 by exact_mod_cast limit)
+    rw [← same,Finset.sum_image inj.injOn] at bound
+    simpa only [values] using bound
+  obtain ⟨sg,letters,test,eqn,_⟩ := registeredClusterTests_complete zone u many mass
+    (fun a ha k hk => near a k (allHit a ha) (allHit k hk))
+  refine ⟨sg,letters,test,?_⟩
+  rw [eqn]
+  let fast := decide (∃ k ∈ u.support, fine (ticket k) = true)
+  have flag (k : Node) : chargedBandAt fine (key k) = fine (ticket k) := by
+    simp only [key,chargedBandAt,dif_pos (ticket k).isLt]
+  have equiv : (∃ l ∈ m.support, chargedBandAt fine l = true) ↔
+      (∃ k ∈ u.support, fine (ticket k) = true) := by
+    constructor
+    · rintro ⟨l,hl,hf⟩
+      obtain ⟨k,rfl,_⟩ := locate l hl
+      exact ⟨k,(support k).mpr hl,(flag k).symm.trans hf⟩
+    · rintro ⟨k,hk,hf⟩
+      exact ⟨key k,(support k).mp hk,(flag k).trans hf⟩
+  have read : wave fast = h^x := by
+    by_cases hf : ∃ k ∈ u.support, fine (ticket k) = true
+    · simp [wave,fast,x,hf,equiv.mpr hf]
+    · simp [wave,fast,x,hf,mt equiv.mp hf]
+  refine ⟨same,allHit,read,?_⟩
+  intro ρ
+  change (∑ k ∈ u.support, ((u k:ℝ)*(wave fast/wave (fine (ticket k)))) • ρ (key k)) = _
+  rw [read,← same,Finset.sum_image inj.injOn]
+  apply Finset.sum_congr rfl
+  intro k _
+  have atKey : waves (key k) = wave (fine (ticket k)) := by
+    simp only [waves,key,chargedWavelengthRegister,dif_pos (ticket k).isLt]
+  rw [values,atKey]
+
+#print axioms registered_mixed_word_nodes
+
+/-- Return the paid data to the original cell without moving the center,
+changing the elected basis or recalculating any phase. -/
+def registered_grid_source_restrict
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : Site} {tensor : S ≃ₗ[ℝ] SymmetricSquare Model}
+    {dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)} {basis : Module.Basis (Fin n) ℝ Model}
+    {rates : MixedInverseRates} {budget : MaterialGridKernelCosts} {J h : ℕ}
+    {o : L} {m : (ℕ⊕ℕ) →₀ ℤ} {center : Model} {x Δ : ℝ} {b w : Pos}
+    (src : MaterialGridCarrierSource (q:=h) site tensor dual basis rates budget J o m center
+      (materialGridRadius n w) x Δ) (smaller : (b:ℝ) ≤ (w:ℝ)) :
+    MaterialGridCarrierSource (q:=h) site tensor dual basis rates budget J o m center
+      (materialGridRadius n b) x Δ := by
+  have inc : Metric.closedBall center (materialGridRadius n b) ⊆
+      Metric.closedBall center (materialGridRadius n w) :=
+    Metric.closedBall_subset_closedBall (mul_le_mul_of_nonneg_left smaller
+      (add_nonneg (Real.sqrt_nonneg _) zero_le_one))
+  let geo := src.material
+  exact {src with
+    readingDomain := inc.trans src.readingDomain
+    phaseFirst := fun z hz => src.phaseFirst z (inc hz)
+    hessian := fun z hz => src.hessian z (inc hz)
+    phaseJets := fun k hk hJ z hz => src.phaseJets k hk hJ z (inc hz)
+    rowSlope := fun z hz => src.rowSlope z (inc hz)
+    material := {geo with
+      gram := fun z hz => geo.gram z (inc hz)
+      position := fun k hk z hz => geo.position k hk z (inc hz)
+      rows := fun k hk hJ z hz => geo.rows k hk hJ z (inc hz)
+      inverse := fun z hz => geo.inverse z (inc hz)
+      frameJets := fun k hk z hz => geo.frameJets k hk z (inc hz)}}
+
+#print axioms registered_grid_source_restrict
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
