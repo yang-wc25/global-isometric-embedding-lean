@@ -1256,9 +1256,8 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
         (materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l).toLinearMap) angle=residual :=
     congrArg (fun columns => originalFourierResidual «D» raw z sf ds x columns angle)
       (funext fun l => congrArg (fun L : FourEnergy →L[ℝ] Nrm x => L.toLinearMap) (column l))
-  apply congrArg (chartNamedShape tensor chart)
-  change completePacketOperator order basis _ _ = _
-  rw [sameHeld,sameResidual]
+  exact congrArg (chartNamedShape tensor chart)
+    (congrArg₂ (completePacketOperator order basis) sameHeld sameResidual)
 
 variable (selectedSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names)
@@ -2356,14 +2355,14 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
   refine ⟨early,earlyPos,?_⟩
   intro blocks₁ analytic₁ hα₁ guard₁ hg₁ held upper lower initPrice stages lo iniNN stNN hist
   have ph:=contMDiff_pi_module_iff.mp solved.2.1
-  obtain ⟨H,hH,r₁,hr₁,prefix⟩:=original_prefix_window_before_chart_grade U (recipe held)
+  obtain ⟨H,hH,r₁,hr₁,prefixWindow⟩:=original_prefix_window_before_chart_grade U (recipe held)
     (fun i=>ph i.castSucc) (ph (Fin.last bCount)) J upper lower initPrice stages lo iniNN stNN
   obtain ⟨r₂,hr₂,s₂,hs₂,terminal⟩:=chartPrices hist
   refine ⟨H,hH,min r₁ r₂,lt_min hr₁ hr₂,s₂,hs₂,?_⟩
   intro τ t ht under rates A fee η aSmall amp u pl
   let bank:=criticalHistoryColumns «D» h₇ (graphColumnsₚ held u pl)
   let F:=criticalF u
-  obtain ⟨bmax,hbmax,graph⟩:=prefix A τ t aSmall ht (under.trans (min_le_left _ _))
+  obtain ⟨bmax,hbmax,graph⟩:=prefixWindow A τ t aSmall ht (under.trans (min_le_left _ _))
     rates bank F pl.graph_smooth
   refine ⟨bmax,hbmax,?_⟩
   intro seeds base width p e bsmall unitBase radius L₀ α₀ axes shapeOrder G fund column oldBill fees
@@ -7332,10 +7331,10 @@ theorem jointPhysicalRightPair_continuousAt
   let p:Θ×JRaw:=(t,w)
   let pt:Θ×JRaw→JRaw×Θ:=fun x=>(x.2,cell.sectionPoint x.2+x.1)
   let ξ:=fun x:Θ×JRaw=>src.chart (1,cell.angle (pt x))
-  have section:ContDiffAt ℝ ∞ (fun x:Θ×JRaw=>cell.sectionPoint x.2) p:=
+  have sectionSmooth : ContDiffAt ℝ ∞ (fun x:Θ×JRaw=>cell.sectionPoint x.2) p:=
     bought.2.1.comp p contDiff_snd.contDiffAt
   have joint:ContDiffAt ℝ ∞ pt p:=
-    contDiff_snd.contDiffAt.prodMk (section.add contDiff_fst.contDiffAt)
+    contDiff_snd.contDiffAt.prodMk (sectionSmooth.add contDiff_fst.contDiffAt)
   have face:ContDiffAt ℝ ∞ ξ p:=
     src.chart.contDiff.contDiffAt.comp p
       (contDiffAt_const.prodMk ((rg.2.2.2.contDiffAt (og.mem_nhds within)).comp p joint))
@@ -10638,23 +10637,23 @@ theorem materialPhysicalBump_observer_prices (J:ℕ) (A:ℝ) (one:1≤A) :
       (materialPhysicalBump_support_read chart center scale buffer live).1
     let Ω:=observer.target∩observer.symm ⁻¹' chart.source
     have opened:IsOpen Ω:=observer.isOpen_inter_preimage_symm chart.open_source
-    have at:z∈Ω:=⟨inside hz,own⟩
+    have inDomain : z∈Ω :=⟨inside hz,own⟩
     let transition:Model→Model:=(chart:M→Model) ∘ observer.symm
     have smooth:ContDiffOn ℝ ∞ transition Ω:=maximalTransition_contDiffOn chartMax observerMax
     let host:=fun y:Model=>(scale:ℝ)⁻¹ • (transition y-center)
     have hostSmooth:ContDiffOn ℝ ∞ host Ω:=(smooth.sub contDiffOn_const).const_smul _
     have hostPrice:=scaled_material_transition_host_price transition opened smooth center scale
-      small J one z at (materialPhysicalBump_support_read chart center scale buffer live).2
+      small J one z inDomain (materialPhysicalBump_support_read chart center scale buffer live).2
       (transitionPrice z hz live)
     have same:field=ᶠ[𝓝 z] (materialBumpProfile ∘ host) := by
-      filter_upwards [opened.mem_nhds at] with y hy
+      filter_upwards [opened.mem_nhds inDomain] with y hy
       exact indicator_of_mem hy.2 _
     have jet:iteratedFDeriv ℝ k field z=
         iteratedFDeriv ℝ k (materialBumpProfile ∘ host) z :=
       (same.iteratedFDeriv ℝ k).eq_of_nhds
     rw [jet]
     exact weighted_spatial_operator_comp_price host (materialBumpProfile:Model→ℝ)
-      opened isOpen_univ hostSmooth materialBumpProfile.contDiff.contDiffOn z at
+      opened isOpen_univ hostSmooth materialBumpProfile.contDiff.contDiffOn z inDomain
       (by simp) (mem_univ _) scale J (max 4 (A^J)) profileFee hostPrice
       (fun l hl=>profileBound _ l hl) k hk
   · have zero:=notMem_tsupport_iff_eventuallyEq.mp live
