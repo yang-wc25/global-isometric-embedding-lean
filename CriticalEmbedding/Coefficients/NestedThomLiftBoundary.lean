@@ -95,8 +95,8 @@ private theorem interior_zero (a b : ℕ) (q : Signed τ N (a+b+1) 0) :
     ((-1:ℤ)^b) • dV b (c+a) (at₀ (a+b+1) 0 q b (c+a+1))=
       hIn b (c+a) (a+b+1) 0 q+vIn b (c+a) (a+b+1) 0 q := by
   change _=at₀ (a+b) 0 (horizontalD τ N (a+b) 0 q) b (c+a)+0
-  rw [add_zero,slot τ «G» N A (a := a) (b := b+1) (k := 0) (t := c+a) rfl rfl q,
-    slot τ «G» N A (a := a+1) (b := b) (r := a+b+1) (t := c+a+1) (by omega) (by omega) q,
+  rw [add_zero,slot τ «G» N A (r := a+b+1) (a := a) (b := b+1) (k := 0) (t := c+a) (Nat.add_assoc a b 1) rfl q,
+    slot τ «G» N A (a := a+1) (b := b) (r := a+b+1) (k := 0) (t := c+a+1) (by omega) (by omega) q,
     slot τ «G» N A (a := a) (b := b) (k := 0) (t := c+a) rfl rfl (horizontalD τ N (a+b) 0 q),
     map_zsmul,map_zsmul,split_target τ «G» N (a := a+1) (b := b) (k := 0) (m := c+a),
     A.next_zero a (c+a) rfl]
@@ -109,13 +109,14 @@ private theorem interior_succ (a b k : ℕ) (q : Signed τ N (a+b+1) (k+1)) :
   let m := c+a+(k+1)
   let h : c+(a+1)+k=m := by dsimp [m]; omega
   let U := A.value a (k+1) m rfl
-  change dH b m _+((-1:ℤ)^b) • dV b m _=
+  change dH b m (at₀ (a+b+1) (k+1) q (b+1) m)+
+    ((-1:ℤ)^b) • dV b m (at₀ (a+b+1) (k+1) q b (m+1))=
     at₀ (a+b) (k+1) (horizontalD τ N (a+b) (k+1) q) b m+
       ((-1:ℤ)^(a+b+1)) • at₀ (a+b+1) k (verticalD τ N (a+b+1) k q) b m
-  rw [slot τ «G» N A (a := a) (b := b+1) (k := k+1) (t := m) rfl rfl q,
-    slot τ «G» N A (a := a+1) (b := b) (r := a+b+1) (t := m+1) (by omega) (by dsimp [m]; omega) q,
+  rw [slot τ «G» N A (r := a+b+1) (a := a) (b := b+1) (k := k+1) (t := m) (Nat.add_assoc a b 1) rfl q,
+    slot τ «G» N A (a := a+1) (b := b) (r := a+b+1) (k := k+1) (t := m+1) (by omega) (by dsimp [m]; omega) q,
     slot τ «G» N A (a := a) (b := b) (k := k+1) (t := m) rfl rfl (horizontalD τ N (a+b) (k+1) q),
-    slot τ «G» N A (a := a+1) (b := b) (r := a+b+1) (by omega) h (verticalD τ N (a+b+1) k q),
+    slot τ «G» N A (a := a+1) (b := b) (r := a+b+1) (k := k) (t := m) (by omega) h (verticalD τ N (a+b+1) k q),
     map_zsmul,map_zsmul,split_target τ «G» N (a := a+1) (b := b) (k := k+1) (m := m),
     A.next_succ a k m h,split_add_scale,split_source,cast_vertical]
   exact combine_succ a b _ (split_horizontal τ «G» N (a := a) (b := b) U q)
@@ -136,25 +137,46 @@ private theorem no_first_at_top (b m k : ℕ) (q : Signed τ N b k) :
   | zero => rfl
   | succ b => exact liftAt_above τ «G» N A b k _ (b+1) m (by omega)
 
+-- Resolve the degree constraint before introducing a dependent system.
+private theorem top_degree (P₀ : ℕ → ℕ → ℕ → Prop)
+    (b c m k : ℕ) (deg : b+m+1=c+b+k)
+    (vertex : ∀ t, P₀ (t+1) t 0) (higher : ∀ u j, P₀ u (u+j) (j+1)) :
+    P₀ c m k := by
+  cases k with
+  | zero =>
+    have hc : c=m+1 := by omega
+    rw [hc]
+    exact vertex m
+  | succ j =>
+    have hm : m=c+j := by omega
+    rw [hm]
+    exact higher c j
+
+private theorem top_vertex (b t : ℕ) (D : NestedFlagHomotopies.System τ «G» N (t+1))
+    (q : Signed τ N b 0) :
+    ((-1:ℤ)^b) • dV b t (liftAt τ «G» N D b 0 q b (t+1)) =
+      secondInput τ «G» N D b t b 0 q := by
+  have h := (congrArg (dV b t) (liftAt_top τ «G» N D b 0 q)).trans
+    (leading_vertex_cycle τ «G» N t b D q)
+  exact (congrArg (fun z : TG b t => ((-1:ℤ)^b) • z) h).trans (smul_zero _)
+
+private theorem top_higher (b k : ℕ) (q : Signed τ N b (k+1)) :
+    ((-1:ℤ)^b) • dV b (c+k) (at₀ b (k+1) q b (c+k+1)) =
+      vIn b (c+k) b (k+1) q := by
+  have h := (congrArg (dV b (c+k)) (liftAt_top τ «G» N A b (k+1) q)).trans
+    ((leading_succ τ «G» N A b k q).trans
+      (liftAt_top τ «G» N A b k (verticalD τ N b k q)).symm)
+  exact congrArg (fun z : TG b (c+k) => ((-1:ℤ)^b) • z) h
+
 private theorem top_row (b m k : ℕ) (deg : b+m+1=c+b+k) (q : Signed τ N b k) :
     dH b m (at₀ b k q (b+1) m)+((-1:ℤ)^b) • dV b m (at₀ b k q b (m+1))=
       hIn b m b k q+vIn b m b k q := by
   rw [liftAt_above τ «G» N A b k q (b+1) m (by omega),map_zero,zero_add,
     no_first_at_top,zero_add]
-  cases k with
-  | zero =>
-    change _=0
-    have e : c=m+1 := by omega
-    subst c
-    have top : at₀ b 0 q b (m+1) = leading τ «G» N A b 0 q := liftAt_top τ «G» N A b 0 q
-    rw [top,leading_vertex_cycle,smul_zero]
-  | succ k =>
-    have e : m=c+k := by omega
-    subst m
-    change _=((-1:ℤ)^b) • at₀ b k (verticalD τ N b k q) b (c+k)
-    have top : at₀ b (k+1) q b (c+k+1) = leading τ «G» N A b (k+1) q :=
-      liftAt_top τ «G» N A b (k+1) q
-    rw [top,liftAt_top,leading_succ]
+  exact top_degree (fun u t j => ∀ (D : NestedFlagHomotopies.System τ «G» N u)
+    (p : Signed τ N b j), ((-1:ℤ)^b) • dV b t (liftAt τ «G» N D b j p b (t+1)) =
+      secondInput τ «G» N D b t b j p) b c m k deg
+    (top_vertex τ «G» N b) (fun _ j D => top_higher τ «G» N D b j) A q
 
 theorem cell_boundary (r k : ℕ) (q : Signed τ N r k) (b m : ℕ) :
     dH b m (at₀ r k q (b+1) m)+((-1:ℤ)^b) • dV b m (at₀ r k q b (m+1))=
