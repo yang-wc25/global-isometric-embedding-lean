@@ -1039,12 +1039,12 @@ theorem native_intermediate_material_jets {n₁:ℕ} {Y:Type*} [NormedAddCommGro
   have wp : 0<weight := pow_pos w.property _
   have sampler := signedSmoothing_local_derivative_gain volume sm cc ou ov smooth.continuousOn
     w.property window L hL low j hx
-  have atTop (y:E n₁) (hy:y∈Function.support K) (t:ℝ) (ht:t∈Icc 0 1) :
+  have topBound (y:E n₁) (hy:y∈Function.support K) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) :
       ‖iteratedFDeriv ℝ (m+1+j) u (x-t • ((w:ℝ) • y))‖≤B/weight := by
     apply (le_div_iff₀ wp).mpr
     simpa only [weight,mul_comm _ ((w:ℝ)^(m+1+j))] using high j hj _ (seg x hx y (subset_tsupport K hy) t ht)
   have error := signedSmoothing_derivative_error_le volume bs.1 bs.2.1 bs.2.2.1 m m j le_rfl
-    ou ov sub smooth (w:ℝ) seg hx (B/weight) atTop
+    ou ov sub smooth (w:ℝ) seg hx (B/weight) topBound
   have Ssmooth := signedSmoothing_contDiffOn volume sm cc ou ov smooth (w:ℝ) window
   change ‖iteratedFDeriv ℝ j (f₀-u) x‖≤_ at error
   rw [iteratedFDeriv_sub_apply ((Ssmooth.contDiffAt (ou.mem_nhds hx)).of_le (by simp))
@@ -1073,7 +1073,9 @@ theorem native_intermediate_material_jets {n₁:ℕ} {Y:Type*} [NormedAddCommGro
       ‖iteratedFDeriv ℝ j f₀ x‖+‖iteratedFDeriv ℝ j f₀ x-iteratedFDeriv ℝ j u x‖ := by
     simpa only [sub_sub_cancel] using
       norm_sub_le (iteratedFDeriv ℝ j f₀ x) (iteratedFDeriv ℝ j f₀ x-iteratedFDeriv ℝ j u x)
-  exact (mul_le_mul_of_nonneg_left triangle sj).trans (by rw [mul_add]; exact add_le_add price₀ price₁)
+  refine (mul_le_mul_of_nonneg_left triangle sj).trans ?_
+  rw [mul_add]
+  exact add_le_add price₀ price₁
 
 open MeasureTheory in
 /-- On either prescribed grid band, the wavelength and the interior collar
@@ -1611,7 +1613,7 @@ theorem original_ordinary_increment_normalized {n₁ N m k₀:ℕ} {X:Type*} [To
     change ContDiffAt ℝ (k+2:ℕ) (fun t => (r:ℝ)⁻¹ • (prior (x+(r:ℝ) • t)-prior x)) 0
     have oldAt:ContDiffAt ℝ (k+2:ℕ) prior (x+(r:ℝ) • (0:CriticalEmbedding.E n₁)) := by
       simpa only [smul_zero,add_zero] using hold
-    exact ((oldAt.comp 0 aff).sub contDiffAt_const).const_smul _
+    exact ((oldAt.comp 0 aff).sub contDiffAt_const).const_smul ((r:ℝ)⁻¹)
   apply added_profile_positive_jet (nativePosition prior x r) (nativePosition next x r) Z
     ((L*(r:ℝ)) • Z 0) (L*(r:ℝ)) k scaled hz
   exact Filter.Eventually.of_forall (fun t=>ordinaryStep_native data cols h i r (L*(r:ℝ)) e x t)
@@ -1661,7 +1663,7 @@ theorem original_pulse_increment_normalized {n₁ N m k₀:ℕ} {X:Type*} [Topol
     contDiffAt_const.add (contDiffAt_id.const_smul (r:ℝ))
   have hold:ContDiffAt ℝ (k+2:ℕ) old 0 := by
     change ContDiffAt ℝ _ (fun z => (r:ℝ)⁻¹ • (prior (point z)-prior x)) 0
-    exact (((p0.symm ▸ reg).comp 0 pSmooth).sub contDiffAt_const).const_smul _
+    exact (((p0.symm ▸ reg).comp 0 pSmooth).sub contDiffAt_const).const_smul ((r:ℝ)⁻¹)
   let loc:=PulsePhysicalStage.localMap prior (2*Real.pi) (fun z=>pulseK data cols h (e.symm z.1,z.2))
     (data.pulseAmplitude ∘ (e.symm:CriticalEmbedding.E n₁→X)) (data.pulsePhase ∘ (e.symm:CriticalEmbedding.E n₁→X)) x r a
   apply added_profile_positive_jet old (nativePosition next x r) profile (loc 0) a k hold
