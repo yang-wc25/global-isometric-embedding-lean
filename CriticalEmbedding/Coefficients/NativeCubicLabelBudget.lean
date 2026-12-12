@@ -9,6 +9,7 @@ separate rank bound for the common register is inherited from the
 actual basic map of the same original integer table. -/
 
 noncomputable section
+set_option quotPrecheck false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -24,6 +25,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -34,6 +37,29 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem cubicActiveOutside {J X : Type*} [Fintype J] [AddCommGroup X] [Module ℝ X]
+    {p e : ℕ} (u : J → X) (mask : J → ℝ)
+    (full : ∀ L : Finset J, L.card = p → Submodule.span ℝ (u '' (L : Set J)) = ⊤)
+    (budget : e + p ≤ (Finset.univ.filter (fun i => mask i ≠ 0)).card + 1)
+    (S : Submodule ℝ X) (proper : S ≠ ⊤) :
+    e ≤ (Finset.univ.filter (fun i => mask i ≠ 0 ∧ u i ∉ S)).card := by
+  let live := Finset.univ.filter (fun i => mask i ≠ 0)
+  let dead := live.filter (fun i => u i ∈ S)
+  have few : dead.card < p := by
+    by_contra! too
+    obtain ⟨L,hL,hcount⟩ := Finset.exists_subset_card_eq too
+    apply proper
+    apply top_unique
+    rw [← full L hcount]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,hi,rfl⟩
+    exact (Finset.mem_filter.mp (hL hi)).2
+  have cut := Finset.card_filter_add_card_filter_not (s := live) (fun i => u i ∈ S)
+  change dead.card + (live.filter (fun i => u i ∉ S)).card = live.card at cut
+  change e + p ≤ live.card + 1 at budget
+  have count : e ≤ (live.filter (fun i => u i ∉ S)).card := by omega
+  simpa only [live,Finset.filter_filter] using count
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -106,7 +132,6 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
@@ -201,18 +226,18 @@ theorem MaterialKernelPatch.cubic_dimensions {κ : ℝ} (geom : Runtime κ)
   let k := sprayMark ord (μ p.1)
   let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε k
   have a := geom.2.2 k
-  have hdim : Module.finrank ℝ L.ker=2*n-1 := (originalHeldForms_finrank k.1 L).symm.trans a.2.1
+  have hdim : Module.finrank ℝ L.ker=2*n-1 :=
+    (originalHeldForms_finrank (I := IM) k.1 L).symm.trans a.2.1
   have dom : Module.finrank ℝ P.domain=2*n-1 := (P.heldCoord p.1 hp).finrank_eq.trans hdim
   have cov : Module.finrank ℝ Cov=n := by
     simpa only [Module.finrank_pi,Fintype.card_fin] using (modelCotangentBasis b).equivFun.finrank_eq
   have norm := referenceHorizontalNormal_finrank (I := IM) f (by simp [CriticalEmbedding.E]) (μ P.center.2).1.1 imm
-  let op := P.compression P.center
-  have rn : Module.finrank ℝ op.range=n-1 := by
-    rw [LinearMap.range_eq_top.mpr P.center_onto,finrank_top]
-    exact norm
-  have rk := op.toLinearMap.finrank_range_add_finrank_ker
-  change Module.finrank ℝ op.range+Module.finrank ℝ op.ker=Module.finrank ℝ P.domain at rk
-  exact ⟨cov,by omega,norm,by omega,P.dim,materialChartSpace_finrank⟩
+  have rk := (P.compression P.center).toLinearMap.finrank_range_add_finrank_ker
+  have onto : (P.compression P.center).toLinearMap.range = ⊤ :=
+    LinearMap.range_eq_top.mpr P.center_onto
+  rw [onto,finrank_top,norm,dom] at rk
+  have ker : Module.finrank ℝ (P.compression P.center).toLinearMap.ker=n := by omega
+  exact ⟨cov,by omega,norm,ker,P.dim,materialChartSpace_finrank⟩
 
 /-- On the same mark all p-element selections of original integer
 labels span the internal common cotangent space, including its
@@ -262,27 +287,11 @@ theorem MaterialKernelPatch.cubic_active_register (tail : 6400*(2048+1)≤n)
             (P.cubicMask p i)) '' (active : Set Label))=⊤ := by
   obtain ⟨U,u,hu,dim,span,full⟩ := P.cubic_register_labels b g (by omega) hf hκ geom floor p hp
   have budget := (installed_cubic_label_budget «D» raw ρ sf θ d ds tail numeric sw K O η installed (μ p.1).1.1).2.2
-  let live := Finset.univ.filter (fun i => P.cubicMask p i≠0)
-  change (31*n+9)/10+n/20≤live.card+1 at budget
-  refine ⟨U,u,hu,dim,span,budget,full,?_⟩
+  have live : (31*n+9)/10+n/20 ≤ (Finset.univ.filter (fun i => P.cubicMask p i ≠ 0)).card+1 := budget
+  refine ⟨U,u,hu,dim,span,live,full,?_⟩
   intro S proper active
-  let dead := live.filter (fun i => u i∈S)
-  have few : dead.card<n/20 := by
-    by_contra! too
-    obtain ⟨L,hL,hcount⟩ := Finset.exists_subset_card_eq too
-    apply proper
-    apply top_unique
-    rw [←span L hcount]
-    apply Submodule.span_le.mpr
-    rintro _ ⟨i,hi,rfl⟩
-    exact (Finset.mem_filter.mp (hL hi)).2
-  have eq : live.filter (fun i => u i∉S)=active := by
-    ext i
-    simp [live,active,and_assoc]
-  have cut := Finset.card_filter_add_card_filter_not (s := live) (fun i => u i∈S)
-  change dead.card+(live.filter (fun i => u i∉S)).card=live.card at cut
-  rw [eq] at cut
-  have count : (31*n+9)/10≤active.card := by omega
+  have count : (31*n+9)/10 ≤ active.card :=
+    cubicActiveOutside u (P.cubicMask p) span live S proper
   exact ⟨count,full active count⟩
 
 /-- Complete label data read by a variable Grassmann chart. The square
