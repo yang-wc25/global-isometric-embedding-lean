@@ -466,11 +466,19 @@ end SinglePacket
 section Spectral
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
+private theorem uniform_kernel_compact_norm {A B : Type*} [TopologicalSpace A]
+    [NormedAddCommGroup B] {K : Set A} (compact : IsCompact K) (f : A → B)
+    (cont : ContinuousOn f K) : ∃ C : ℝ, ∀ p ∈ K, ‖f p‖ ≤ C :=
+  compact.exists_bound_of_continuousOn cont
+
 private theorem uniform_kernel_compact_bound {A V : Type*} [TopologicalSpace A]
     [NormedAddCommGroup V] [NormedSpace ℝ V] {K : Set A} (compact : IsCompact K)
     (f : A → V →L[ℝ] V →L[ℝ] ℂ) (cont : ContinuousOn f K) :
-    ∃ B : ℝ, ∀ p ∈ K, ‖f p‖ ≤ B :=
-  compact.exists_bound_of_continuousOn cont
+    ∃ B : ℝ, ∀ p ∈ K, ‖f p‖ ≤ B := by
+  letI : NormedAddCommGroup (V →L[ℝ] ℂ) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (V →L[ℝ] ℂ) := inferInstance
+  let outer : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℂ) := ContinuousLinearMap.toNormedAddCommGroup
+  exact @uniform_kernel_compact_norm A (V →L[ℝ] V →L[ℝ] ℂ) _ outer K compact f cont
 
 private theorem uniform_kernel_coframe_norms {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (W : V ≃L[ℝ] V) (A : V →L[ℝ] V →L[ℝ] ℂ) (u : StrongDual ℝ V)
