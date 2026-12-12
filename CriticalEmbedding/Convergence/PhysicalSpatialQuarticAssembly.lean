@@ -5216,6 +5216,160 @@ theorem solve_terminal_blocks_at_exit {m : ℕ} (w : ℝ) (hw : 0 < w) (fit : w 
 
 #print axioms solve_terminal_blocks_at_exit
 
+/-- Read the fourth normal sample as one finite sum.  We only change the two
+mean prices. The carrier table and all nonzero mode prices remain intact. -/
+theorem fourth_meanReady_of_common_normal_means
+    {r m : ℕ} {cost : NativeGridSeedCosts}
+    (receipt : CommonGridFourthNormalMeans cost site phase wave r m U V Z)
+    (data : QuarticComponentData n idx G.count) (read : ∀ a, G.reads data a) :
+    let priced := { data with
+      meanValue := fun _ _ ↦ (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ)
+      meanError := fun _ _ _ ↦ (cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ) }
+    priced.MeanReady site.chart site.obs (mixedLowerForcing site.demand U.weight V.weight Z.weight 2)
+      site.reference site.σ site.δ m (finiteNormalMean Finset.univ receipt.means) := by
+  intro priced
+  let P := finiteNormalMean Finset.univ receipt.means
+  let H := mixedLowerForcing site.demand U.weight V.weight Z.weight 2
+  let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2
+  have enough : m ≤ grade := quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) 2
+  refine QuarticComponentData.MeanReady.of_normalized_reference priced site.chart site.obs H
+    site.scale site.reference site.smooth site.slope site.δ m P ?_
+  intro b z hz
+  let e := site.chart b
+  have target : z ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz
+  have native := nativePacketBound_meanObservation P e z target grade site.δ
+    (Real.rpow_nonneg site.positive.le _)
+  have move := receipt.movement b z hz
+  refine ⟨⟨native.1.trans move,fun j hj ↦
+    (native.2 j (hj.trans (Nat.add_le_add_right enough 2))).trans move⟩,?_⟩
+  intro k hk u v
+  obtain ⟨jet⟩ := receipt.strainError b z hz k (hk.trans enough) u v
+  let O := jet.window ∩ e.target
+  have opened : IsOpen O := jet.isOpen.inter e.open_target
+  have here : z ∈ O := ⟨jet.mem,target⟩
+  let strain := quarticPacketComponent e u v (linearStrain (I:=IM) (live).slope (live).G P.field)
+  have same : EqOn (fun y ↦ quarticPacketComponent e u v H y - strain y -
+      ∑ a, (data.carrier b a y * data.principal b a u v y).re)
+      (fun y ↦ chartBilinCoefficient e (mixedFourthZeroTensor live U V Z).val u v y - strain y) O := by
+    intro y hy
+    have hzero : quarticPacketComponent e u v H y -
+        (∑ a, (data.carrier b a y * data.principal b a u v y).re) =
+        chartBilinCoefficient e (mixedFourthZeroTensor live U V Z).val u v y :=
+      by
+        let Q := mixedChartSelection (live).demand U V Z (live).phase (live).wavelength 2
+        have actual : quarticPacketComponent e u v H y = Q.observed b e y u v :=
+          Q.observed_eq b e y u v
+        rw [actual]
+        exact (principal_sum site phase wave G data read b y u v hy.2).trans
+          (mixed_fourth_zero_tensor_mean site phase wave U V Z b y u v hy.2).symm
+    change quarticPacketComponent e u v H y - strain y -
+        (∑ a, (data.carrier b a y * data.principal b a u v y).re) = _
+    rw [sub_right_comm,hzero]
+  refine ⟨⟨O,opened,here,?_,?_⟩⟩
+  · exact (jet.reg.mono (show O ⊆ jet.window from Set.inter_subset_left)).congr_of_mem
+      (fun _ hy ↦ same hy) here
+  · change site.δ^k * ‖iteratedFDerivWithin ℝ k
+        (fun y ↦ quarticPacketComponent e u v H y - strain y -
+          ∑ a, (data.carrier b a y * data.principal b a u v y).re) O z‖ ≤ _
+    rw [same.iteratedFDerivWithin (𝕜 := ℝ) k here]
+    exact jet.restrict_bound opened here
+
+/-- The common normal sample pays the entire mean bill at every smaller
+positive exit width.  No separate cross and self estimates are required. -/
+theorem solve_terminal_common_normal_at_exit
+    {r m : ℕ} {cost : NativeGridSeedCosts}
+    (receipt : CommonGridFourthNormalMeans cost site phase wave r m U V Z)
+    (movement : (cost.meanMovement 2:ℝ) ≤ 3) (comparison : (cost.meanError 2:ℝ) ≤ 3)
+    (w : ℝ) (hw : 0 < w) (fit : w ≤ site.δ)
+    (data : QuarticComponentData n idx G.count) (read : ∀ a, G.reads data a)
+    (modes : Fin G.count → QuarticModeField n M)
+    (ready : ∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes a))
+    (one : quarticModeBill (live) 3 m (data.exitPrices site.δ w)
+      (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (many : quarticModeBill (live) 3 m (data.exitPrices site.δ w)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card)) :
+    QuarticComponentSolve site.chart site.obs 3
+      (mixedLowerForcing site.demand U.weight V.weight Z.weight 2)
+      site.reference m (Real.sqrt site.amplitude) site.σ site.amplitude w 5 5
+      {QuarticWeight.fromComponents data.wavelength (finiteNormalMean Finset.univ receipt.means) modes} := by
+  let priced := { data with
+    meanValue := fun _ _ ↦ (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ)
+    meanError := fun _ _ _ ↦ (cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ) }
+  have mean := fourth_meanReady_of_common_normal_means site phase wave G receipt data read
+  refine QuarticComponentData.solveOfSplitModes_at_exit (live) 3 m w hw fit priced
+    (mixedLowerForcing site.demand U.weight V.weight Z.weight 2)
+    (finiteNormalMean Finset.univ receipt.means) modes (mixedGridLabel G.labels)
+    mean ready ?_ one many
+  intro b z hz
+  have fourth : (Real.sqrt site.amplitude)^4 = site.amplitude^2 := by
+    calc
+      _ = ((Real.sqrt site.amplitude)^2)^2 := by ring
+      _ = _ := by rw [Real.sq_sqrt site.positive.le]
+  have hδ := hw.trans_le fit
+  have hp := site.positive
+  constructor
+  · change (Real.sqrt site.amplitude)^4 *
+      ((cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ)) ≤
+      3*(site.amplitude^(((3:ℝ)+1)/2-1/40)*site.δ^(-3*(3:ℝ)/2))
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right movement (by positivity))
+    apply le_of_eq
+    rw [fourth,show ((3:ℝ)+1)/2-1/40 = 2 + (-(1/40:ℝ)) by norm_num,
+      show -3*(3:ℝ)/2 = -9/2 by norm_num,Real.rpow_add hp,Real.rpow_two]
+    ring
+  · intro k _
+    change (Real.sqrt site.amplitude)^4 * ((w/site.δ)^k *
+      ((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))) ≤ 3*site.amplitude^(2+1/8:ℝ)
+    have discount : (w/site.δ)^k ≤ 1 :=
+      pow_le_one₀ (div_nonneg hw.le hδ.le) ((div_le_one hδ).mpr fit)
+    refine le_trans (mul_le_mul_of_nonneg_left (mul_le_of_le_one_left
+      (show 0 ≤ (cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ) by positivity) discount)
+      (by positivity)) ?_
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right comparison (by positivity))
+    apply le_of_eq
+    rw [fourth,Real.rpow_add hp,Real.rpow_two]
+    ring
+
+#print axioms fourth_meanReady_of_common_normal_means
+#print axioms solve_terminal_common_normal_at_exit
+
+/-- The normal field may have been purchased only at the final width,
+as in the radial construction.  Transport the earlier nonzero modes to
+that width before inserting the mean.  Each fee is rescaled just once. -/
+theorem solve_terminal_normal_with_earlier_modes
+    {r m : ℕ} {cost : NativeGridSeedCosts}
+    (receipt : CommonGridFourthNormalMeans cost site phase wave r m U V Z)
+    (movement : (cost.meanMovement 2:ℝ) ≤ 3) (comparison : (cost.meanError 2:ℝ) ≤ 3)
+    (δ : ℝ) (fit : site.δ ≤ δ)
+    (data : QuarticComponentData n idx G.count) (read : ∀ a, G.reads data a)
+    (modes : Fin G.count → QuarticModeField n M)
+    (ready : ∀ a, data.ModeReady site.chart site.obs site.reference site.σ δ m a (modes a))
+    (one : quarticModeBill (live) 3 m (data.exitPrices δ site.δ)
+      (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (many : quarticModeBill (live) 3 m (data.exitPrices δ site.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card)) :
+    QuarticComponentSolve site.chart site.obs 3
+      (mixedLowerForcing site.demand U.weight V.weight Z.weight 2)
+      site.reference m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 5 5
+      {QuarticWeight.fromComponents data.wavelength (finiteNormalMean Finset.univ receipt.means) modes} := by
+  have hw : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  let priced := data.exitPrices δ site.δ
+  have same : priced.exitPrices site.δ site.δ = priced := by
+    simp [QuarticComponentData.exitPrices,div_self hw.ne']
+  refine solve_terminal_common_normal_at_exit site phase wave G receipt movement comparison
+    site.δ hw le_rfl priced read modes ?_ ?_ ?_
+  · intro a b z hz
+    refine ⟨exit_native hw fit (ready a b z hz).1,?_⟩
+    intro k hk u v
+    obtain ⟨g⟩ := (ready a b z hz).2 k hk u v
+    exact ⟨⟨g.transport,exit_jet hw (hw.trans_le fit) g.jet,g.nonzero,g.demodulated⟩⟩
+  · rw [same]
+    exact one
+  · rw [same]
+    exact many
+
+#print axioms solve_terminal_normal_with_earlier_modes
+
 /-- Trimming inactive cells and rescaling the derivative prices commute.
 The same observations and the same active sets pay for every order. -/
 private theorem windowBill_exit_of_bill {L : Site} {i : Fin 3}
