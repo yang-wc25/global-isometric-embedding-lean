@@ -171,7 +171,7 @@ theorem original_material_signature_window
   let angles (a l i) (mark : Mark) := publicAngle axis z.elementary a l i mark.2.1
   let pub := publicScalar axis z raw
   let orig := originalPublicHarmonic (I := IM) foot angles pub
-  let diag := paidPulse (Fin.last «D».beforePulse) (lo := lo) (hi := hi) (M := M)
+  let diag := paidPulse (n := n) (Fin.last «D».beforePulse) (lo := lo) (hi := hi) (M := M)
   have same : NativeStress.pullbackHarmonics (I := IM) b foot continuous_fst orig =
       publicHarmonic (I := IM) (n := n) (V := (NativeStress.core (I := IM) b foot continuous_fst).Fiber)
         foot σ angles pub :=

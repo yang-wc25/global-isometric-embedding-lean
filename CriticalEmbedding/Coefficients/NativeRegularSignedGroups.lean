@@ -84,8 +84,8 @@ private def sheetOnItsImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
     rightDimension := Q.rightDimension }
 
 private def forgetImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
-    {β : J → X} {mask : J → ℝ} {ι : Type u} (Q : ExactSignedProjectiveSheet W C τ sign S r)
-    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ι)
+    {β : J → X} {mask : J → ℝ} {ChartIdx : Type u} (Q : ExactSignedProjectiveSheet W C τ sign S r)
+    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ChartIdx)
     (v : SignedGroupMark W C τ sign (Z.goodPart (Q.φ '' Q.U)) β mask r) :
     SignedGroupMark W C τ sign (Z.goodPart S) β mask r :=
   { u := v.u
@@ -103,9 +103,9 @@ private def forgetImage {τ : C.ker} {sign : ℝ} {S : Set X} {r : ℕ}
 /-- Elect in the image of the chart, then retain a preimage of each
 mark. Enlarging the sheet back to S leaves both families unchanged. -/
 private theorem regularMarksOnImage {τ : C.ker} {sign : ℝ} {S : Set X} {r G : ℕ}
-    {β : J → X} {mask : J → ℝ} {ι : Type u} (hC : Surjective C)
+    {β : J → X} {mask : J → ℝ} {ChartIdx : Type u} (hC : Surjective C)
     (Q : ExactSignedProjectiveSheet W C τ sign S r)
-    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ι)
+    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ChartIdx)
     (step : SignedGroupStep W C hC τ sign (Z.goodPart (Q.φ '' Q.U)) β mask r G) :
     ∃ (v : Fin G → SignedGroupMark W C τ sign (Z.goodPart S) β mask r)
       (y : Fin G → Fin Q.d → ℝ),
@@ -138,9 +138,9 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
       (regularCubicFailures W C P (originalMaterialPivot i) 96 β mask) (n-1-96*96)) :
     ∃ («D» : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ «D»=n/9 ∧
       Nonempty (RegularSignedGroupFamily W C hC τ sign «D» P (originalMaterialPivot i) β mask n) := by
-  obtain ⟨«D»,j,dk,Q,qd,an,proj,reg,ι,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
+  obtain ⟨«D»,j,dk,Q,qd,an,proj,reg,ChartIdx,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
-  letI : Countable ι := c
+  letI : Countable ChartIdx := c
   let Q' := sheetOnItsImage Q
   have imageDim : Q'.d = n/9-1-96*96 := qd
   have stressDim : finrank ℝ W = 2*finrank ℝ X-1 := by
@@ -154,7 +154,7 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
     rw [imageDim]
     exact weak
   have step : SignedGroupStep W C hC τ sign (Z.goodPart (Q.φ '' Q.U)) β mask 96 (n/(17*96)) :=
-    signedGroupStep_outside_cubic_bad_charts (ι := ι) W C hC τ sign (Q.φ '' Q.U) β mask 96
+    signedGroupStep_outside_cubic_bad_charts («ι» := ChartIdx) W C hC τ sign (Q.φ '' Q.U) β mask 96
       (97*n/100) (n/(17*96)) (13603*(Nat.sqrt n+1)) Q' Z
       stressDim (square.trans hn.symm) symm (by decide) minrank double leftFee weakFee
   obtain ⟨v,y,hy,hit,hleft,hweak⟩ :=
@@ -166,7 +166,7 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
     analytic := an
     projective := proj
     registered := reg
-    Index := ι
+    Index := ChartIdx
     countable := c
     bad := Z
     mark := v
