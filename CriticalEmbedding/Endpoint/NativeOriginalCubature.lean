@@ -114,7 +114,12 @@ private theorem compact_moment_hull [TopologicalSpace Θ] [CompactSpace Θ]
     fun_prop
   letI : CompactSpace simplex := isCompact_iff_compactSpace.mp cl.isCompact
   let eval := fun q : simplex × (Fin N → Θ) => ∑ i,((q.1.val i:ℝ) • φ (q.2 i))
-  have ce : Continuous eval := by dsimp [eval]; fun_prop
+  have ce : Continuous eval := by
+    apply continuous_finsetSum
+    intro i _
+    have cw : Continuous (fun q : simplex × (Fin N → Θ) => (q.1.val i : ℝ)) :=
+      continuous_subtype_val.comp ((continuous_apply i).comp (continuous_subtype_val.comp continuous_fst))
+    exact cw.smul (continuous.comp ((continuous_apply i).comp continuous_snd))
   have eqRange : convexHull ℝ (range φ)=range eval := by
     ext x
     constructor
@@ -342,17 +347,17 @@ theorem exists_native_site_cubature [μ.IsAddHaarMeasure] (compact : IsCompact K
     ∃ rule : ∀ i : ↥active,PositiveMomentRule (samplingProbability (nativeCubatureLaw μ K w i.val))
       (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
         (fun θ => nativeCubatureCoordinates (mark i.val θ))) count,
-      ∀ i,OriginalFiberPolynomialReading (nativeCubatureLaw μ K w i.val) (mark i.val) (rule i) := by
+      ∀ i,OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ K w i.val) (mark i.val) (rule i) := by
   intro active count
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   have atSite (i : ↥active) :
       ∃ R : PositiveMomentRule (samplingProbability (nativeCubatureLaw μ K w i.val))
         (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
           (fun θ => nativeCubatureCoordinates (mark i.val θ))) count,
-        OriginalFiberPolynomialReading (nativeCubatureLaw μ K w i.val) (mark i.val) R := by
+        OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ K w i.val) (mark i.val) R := by
     obtain ⟨inside,occupied⟩ := (mem_nativeOccupiedSites μ K w).mp i.property
     letI := nativeCubatureLaw_finite μ K w compact i.val (cw i.val inside)
-    exact exists_original_degree_cubature _ occupied _ (nativeCubatureCoordinates_continuous.comp (cm i.val inside)) degree
+    exact exists_original_degree_cubature (nativeCubatureLaw μ K w i.val) occupied (fun θ => nativeCubatureCoordinates (mark i.val θ)) (nativeCubatureCoordinates_continuous.comp (cm i.val inside)) degree
   choose rules exactness using atSite
   exact ⟨rules,exactness⟩
 
@@ -363,7 +368,6 @@ variable {n k : ℕ} {S M : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "I₀" => Fin n
-local notation "std" => (EuclideanSpace.basisFun I₀ ℝ).toBasis
 local notation "Pos" => {t : ℝ // 0<t}
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} {«D» : NormalMeanChart S k F e σ}
 
@@ -394,7 +398,7 @@ def OrdinaryAngularSection.CubatureLatticeMetric (ck : IsCompact support) (χ : 
   ∃ rules : ∀ i : ↥active,PositiveMomentRule (samplingProbability (nativeCubatureLaw μ support weight i.val))
     (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
       (fun u => nativeCubatureCoordinates (mark i.val u))) count,
-    (∀ i,OriginalFiberPolynomialReading (nativeCubatureLaw μ support weight i.val) (mark i.val) (rules i)) ∧
+    (∀ i,OriginalFiberPolynomialReading (P:=degree) (N:=count) (nativeCubatureLaw μ support weight i.val) (mark i.val) (rules i)) ∧
     let R := originalFiberSampling μ support ck active count (fun i => weight i.val)
       (fun i => cw i.val (inSites i)) (fun _ _ => (0:ℝ)) (fun i => (rules i).scalarReadout)
     let z := fun l : Slot active count => PhysicalSiteSampling.center r l.1
@@ -442,7 +446,7 @@ and the material prices precede the space widths. The angular degree then
 fixes a common count for all occupied sites and all of their densities. -/
 theorem exists_original_ordinary_cubature (hr : 4≤r) (hx₀ : x₀∈«D».domain) (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
-    (s : NativeCubicCenter r «D».stress («D».metric x₀) std («D».row x₀) (fderiv ℝ «D».row x₀) P K κ)
+    (s : NativeCubicCenter r «D».stress («D».metric x₀) (EuclideanSpace.basisFun I₀ ℝ).toBasis («D».row x₀) (fderiv ℝ «D».row x₀) P K κ)
     (g : ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : M → Type _))
     (base : X → M) (regular : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,X) ∞ base)
     (law : ∀ d,Measure (NativeMarkSource r d)) (haar : ∀ d,(law d).IsAddHaarMeasure)
@@ -452,7 +456,7 @@ theorem exists_original_ordinary_cubature (hr : 4≤r) (hx₀ : x₀∈«D».dom
     (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X → M)) x))
     (χ : X → ℝ) (cχ : HasCompactSupport χ) (sχ : ContDiff ℝ ∞ χ) (oneχ : ∀ y,‖y‖<1 → χ y=1) :
     ∃ (A : NativeMarkedCell r X P X S (E k) I₀) (op : IsOpen A.guard) (sm : A.smoothOnGuard)
-      (hit : A.works «D».stress («D».metric x₀) std s (law A.d) (B A.d) («D».nativeChartJet x₀)),
+      (hit : A.works «D».stress («D».metric x₀) (EuclideanSpace.basisFun I₀ ℝ).toBasis s (law A.d) (B A.d) («D».nativeChartJet x₀)),
       let T := originalCellRecursionMaterial «D» hx₀ c s A op sm hit
       letI : (law A.d).IsAddHaarMeasure := haar A.d
       ∃ family : OrdinaryAngularSection T (law A.d) (B A.d),
