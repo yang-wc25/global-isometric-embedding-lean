@@ -776,6 +776,76 @@ private abbrev normalRoomBasis :=
 #print axioms normalRoomSource
 #print axioms normalRoomCenter
 
+local notation "roomTop" => (fun i : Disc =>
+  roomChartTopology (topW := Pi.topologicalSpace) (Subtype.val (At i)) Pol)
+
+private abbrev normalRoomReadLaw (op : IsOpen remaining)
+    (T : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim)) : Prop :=
+  roomChartRead (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt) (topP := roomTop)
+    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
+    (Local := fun (i : Disc) (p : ModelAt i) => ↥(costalk (good (At i)) p cDim))
+    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
+    (gLocal := fun i p => AddSubgroup.toAddCommGroup (costalk (good (At i)) p cDim))
+    T (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain)
+    (fun i p => p ∉ good (At i)) (fun i => patchRead (At i) (PolAt i) (H i))
+    (fun i p t eq => retainedChart (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At i) p t.val eq op cDim)
+
+-- The transported primitive is computed in the original atlas fiber.
+-- Keep the dependent pair in that abstract fiber until the field is used.
+private abbrev normalRoomPrimitiveLaw {B : Type} {X I : Type*}
+    [TopologicalSpace X] [TopologicalSpace B]
+    {L : X → Type*} [gL : ∀ x, AddCommGroup (L x)]
+    {N : B → Type*} [gN : ∀ t, AddCommGroup (N t)]
+    (S : Atlas (ι := I) L) (p : B → X) (T : Atlas (ι := B) N)
+    (ξ : ∀ t, L (p t) ≃+ N t) (e : Atlas.PullbackTotal S p ≃ₜ T.Total) : Prop :=
+  ∀ w : Atlas.PullbackTotal S p,
+    (⟨T.proj (e w),(T.primitive (e w)).val⟩ : Σ t : B, N t) =
+      ⟨w.val.1,ξ w.val.1 (normalPullbackPrimitive S p w)⟩
+
+set_option maxHeartbeats 1600000 in
+/-- All entries are supplied together by the original regular-energy
+generator cover. The last coordinate identity is imposed at each
+point of the chart domain. -/
+structure FullRoomOrientation where
+  atlas : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim)
+  coefficient : ∀ t : Disc,orient t ≃+ costalk trueGood t.val cDim
+  cover : Lift ≃ₜ atlas.Total
+  project : ∀ w : Lift,atlas.proj (cover w)=w.val.1
+  minus : ∀ w : Lift,cover (deckFull w)=atlas.deck (cover w)
+  primitive : normalRoomPrimitiveLaw (B := ↥Disc) (X := Mk) (I := Mk)
+    (L := fun m₀ : Mk => ↥(Orientation m₀))
+    (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
+    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
+    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
+    full μ atlas coefficient cover
+  domain : roomChartDomain (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt)
+    (topP := roomTop) (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain) atlas.domain
+  read : normalRoomReadLaw (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H keptOpen atlas
+
+local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames L
+
+set_option maxHeartbeats 1400000 in
+theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt t),Nonempty (Orients L) := by
+  have supply := retained_energy_generator_cover (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε
+    x s c b R hR hf hs metric hn inj η frames
+  refine Exists.elim supply ?_
+  intro L hT
+  refine Exists.elim hT ?_
+  intro T hξ
+  refine Exists.elim hξ ?_
+  intro ξ hE
+  refine Exists.elim hE ?_
+  intro E facts
+  have rows := facts.2.2.2.2
+  exact ⟨L,⟨⟨T,ξ,E,facts.2.1,facts.2.2.1,facts.2.2.2.1,
+    (fun i t ht hp => (rows i t ht hp).1),
+    (fun i t ht hp => (rows i t ht hp).2.2)⟩⟩⟩
+
 #print axioms normalRoomRestriction
 #print axioms normalSetAtIndex
 #print axioms normalResidualBox
@@ -797,4 +867,8 @@ private abbrev normalRoomBasis :=
 #print axioms normalRoomFoot_deck
 #print axioms normalRoomGuard
 #print axioms normalRoomCarrier
+#print axioms normalRoomReadLaw
+#print axioms normalRoomPrimitiveLaw
+#print axioms FullRoomOrientation
+#print axioms exists_fullRoomOrientation
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
