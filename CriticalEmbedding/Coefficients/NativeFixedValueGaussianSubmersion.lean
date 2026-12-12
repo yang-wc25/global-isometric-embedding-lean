@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeStructuredGaussianTarget
 import CriticalEmbedding.Coefficients.NativeDiscriminantSlice
 
 /-! Transfer of the original cubic submersion from fixed zeroth values
@@ -27,18 +26,23 @@ theorem fixed_value_cubic_section (obs : P → V×T) (p : P)
   have sm : ContDiff ℝ ∞ R := smooth.sub contDiff_const
   have hR : HasFDerivAt R (fderiv ℝ obs p) p :=
     ((smooth.differentiable (by simp) p).hasFDerivAt).sub_const _
+  have ontoR : Surjective (fderiv ℝ R p) := by rw [hR.fderiv]; exact onto
   obtain ⟨H⟩ := ClosedIncidence.residualCoordinates R p univ isOpen_univ (mem_univ p)
-    sm.contDiffOn (sub_self _) (hR.fderiv.symm ▸ onto)
-  let j (t : T) : (fderiv ℝ R p).ker × (V×T) := (0,0,t)
+    sm.contDiffOn (sub_self (obs p)) ontoR
+  let j (t : T) : (fderiv ℝ R p).toLinearMap.ker × (V×T) := (0,0,t)
   have sj : ContDiff ℝ ∞ j := contDiff_const.prodMk (contDiff_const.prodMk contDiff_id)
-  have center : j 0∈H.chart.target := H.at_center ▸ H.chart.map_source H.center
+  have center : j 0∈H.chart.target := by
+    change (0,0) ∈ H.chart.target
+    rw [← H.at_center]
+    exact H.chart.map_source H.center
   have eq : H.chart.symm (j 0)=p := by
     change H.chart.symm (0,0)=p
     rw [←H.at_center]
     exact H.chart.left_inv H.center
-  have near : ∀ᶠ t in 𝓝 0,j t∈H.chart.target := sj.continuous.continuousAt (H.chart.open_target.mem_nhds center)
+  have inside : ∀ᶠ t in 𝓝 (0:T),j t∈H.chart.target :=
+    (sj.continuous.tendsto 0).eventually (H.chart.open_target.mem_nhds center)
   refine ⟨H.chart.symm ∘ j,eq,(H.from_smooth.contDiffAt (H.chart.open_target.mem_nhds center)).comp 0 sj.contDiffAt,?_⟩
-  filter_upwards [near] with t ht
+  filter_upwards [inside] with t ht
   have read : R (H.chart.symm (j t))=(0,t) :=
     (H.normal_coordinate _).symm.trans (congrArg Prod.snd (H.chart.right_inv ht))
   change obs (H.chart.symm (j t))-obs p=(0,t) at read
@@ -77,7 +81,7 @@ theorem fixed_mark_gaussian_surjective {M : Type*} [NormedAddCommGroup M] [Norme
     (fixed : ∀ᶠ w in 𝓝 p,(obs w).1=(obs p).1 → moving (w,x)=(obs w).2) :
     Surjective (fderiv ℝ moving (p,x)) := by
   let ins : P → P×M := fun w => (w,x)
-  have di : HasFDerivAt ins (ContinuousLinearMap.inl ℝ P M) p := hasFDerivAt_prodMk_left p x
+  have di : HasFDerivAt ins (ContinuousLinearMap.inl ℝ P M) p := hasFDerivAt_prodMk_left (𝕜 := ℝ) p x
   have chain := hm.hasFDerivAt.comp p di
   have sur := fixed_value_gaussian_surjective obs p smooth onto (moving ∘ ins) chain.differentiableAt fixed
   intro t
@@ -94,5 +98,10 @@ theorem charged_full_mark_dimension (n : ℕ) (hn : 16320≤n) :
     2*n+1+n/20 < (n/(17*96))*3916 := by
   change 2*n+1+n/20 < n/1632*3916
   omega
+
+#print axioms fixed_value_cubic_section
+#print axioms fixed_value_gaussian_surjective
+#print axioms fixed_mark_gaussian_surjective
+#print axioms charged_full_mark_dimension
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
