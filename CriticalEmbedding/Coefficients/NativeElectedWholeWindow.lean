@@ -173,6 +173,8 @@ variable {«D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos}
   {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
   {fields : ReferencePulseFields (f := f) weight weak}
   {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B}
   {spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
     (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B}
   {q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n}
@@ -589,6 +591,394 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
             (hu:=hu) (hv:=hv) (hi:=hi) (door:=door) (width:=width) (p:=p) (s:=s) (slope:=slope)
             (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) o pr tr initial hist center := by
   have offer := elected_chart_component_book («D»:=«D») (seed:=seed) (B:=B) (spray:=spray) (q:=q)
+    (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) h₇ chart he U K compact opened obs into J hr inj
+    hsf hds hd outer inner layer core copies (@firsts) held hheld phase pulse upper lower price fund slot
+    positive priced pf cov
+  let hist := Exists.choose offer
+  have offer1 := Exists.choose_spec offer
+  let _fees := Exists.choose offer1
+  have buy := Exists.choose_spec offer1
+  refine ⟨hist,?_⟩
+  intro o pr tr initial u height s hu hv hi door width p e slope cap hp hs doors chartPaid bill ratio below narrow small center
+  have inst := buy o pr tr initial u height s hu hv hi door width p e slope cap hp hs
+    doors chartPaid bill ratio below narrow small center
+  let start := Exists.choose inst
+  have hinst := Exists.choose_spec inst
+  exact ⟨start,hinst.1,hinst.2.1⟩
+
+def ElectedChartBillsOfEnergy
+    {core : RetainedSite n («D».beforePulse+1) → Set M} {copies : ClosedCopyPrograms «D».name core d ds}
+    {held : ℝ} {h₇ : 7≤n} {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+    {U K : Set (CriticalEmbedding.E n)} {J : ℕ} {fund : ℝ}
+    {u : M → ReferenceAmbient n} {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)} {s : ℝ}
+    {hu : ContMDiff (IME n) 𝓘(ℝ,ReferenceAmbient n) ∞ u}
+    {hv : ContMDiff (IME n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
+    {hi : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) u x)}
+    {door : ProjectionDoor (n:=n) f u}
+    {width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale}
+    {p : Installation.FiniteInstallationFamily.Scale} {slope : ℝ}
+    {doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n)
+      ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) j).F
+      ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) (j+1)).F}
+    (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ)
+    (slot : ℝ)
+    (cov : chartEv («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) → ℝ)
+    (initial : ℝ) : Prop :=
+  let pull := (chart.symm : CriticalEmbedding.E n → M)
+  let data₀ := chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held
+  let v₀ := inventoryHeight «D» height
+  let cols₀ := actualGraphColumns data₀ f u v₀ s hi door weak (fun j x _ => fields.2.2.2.1 j x)
+  let F₀ := referenceGraph u v₀ s
+  let α₀ := fun j : Fin «D».beforePulse => slope*(width j:ℝ)
+  let up₀ := slope*(p:ℝ)
+  let run₀ := realize (n:=n) data₀ cols₀ F₀ width α₀ p up₀
+  let prior₀ := run₀ «D».beforePulse
+  let hvalid₀ := actualGraphColumns_valid data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+    (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  let carry₀ := realize_carries data₀ cols₀ F₀ width α₀ p up₀ hvalid₀ doors «D».beforePulse
+  let speed₀ := incomingPulseMark data₀ cols₀ F₀ prior₀ hvalid₀ carry₀ p
+  let time₀ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed₀ x)
+  let T₀ := terminalFourierChartData
+    (SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed
+      (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B energySpray q time₀) pull
+  let L₀ := fun y : CriticalEmbedding.E n => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+    (realizedTerminalSplit data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+      (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α₀ p up₀ doors (pull y))
+  let size₀ := fun i : Fin («D».beforePulse+1) => paidHistoryStrength «D» σ held (fun x => (speed₀ x).val) i ∘ pull
+  let pre₀ := ordinaryPrefix (n:=n) (data₀.inChart chart) (cols₀.inChart chart) (F₀ ∘ pull) width α₀ «D».beforePulse
+  let post₀ := pulseStep (n:=n) (data₀.inChart chart) (cols₀.inChart chart) pre₀ p up₀
+  let D' := terminalDebitChartData (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held) pull
+  let P' := Endpoint.nativeInvoicePlan («N»:=criticalDim n) «D» z m raw pull ε (originalPaidCopyWeight core copies) D'
+  let Φ₀ := chartPhi («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε)
+  chartBillsAt U K J p T₀ D' P' L₀ size₀ (fun i => (fun x => Φ₀ x i) ∘ pull)
+    (fun i tag y => blockIndexIsometry (inventory_target_size «D») (post₀.read (fun x => graphHorizontalReader («D».beforePulse+1)
+      (horizontalPolarReader f u door (pull x)) (if tag.1 then T₀.sinAccel i x tag.2 else T₀.cosAccel i x tag.2)) y))
+    fund slot cov initial
+
+/-- A single starting window records the price fields before alignment
+at the chosen center. Its installed version uses the true late
+Fourier table and the complete original funded invoice. -/
+def ElectedChartInstallationOfEnergy
+    {core : RetainedSite n («D».beforePulse+1) → Set M} {copies : ClosedCopyPrograms «D».name core d ds}
+    {held : ℝ} {h₇ : 7≤n} {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+    {U K : Set (CriticalEmbedding.E n)} {J : ℕ} {fund : ℝ}
+    {u : M → ReferenceAmbient n} {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)} {s : ℝ}
+    {hu : ContMDiff (IME n) 𝓘(ℝ,ReferenceAmbient n) ∞ u}
+    {hv : ContMDiff (IME n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
+    {hi : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) u x)}
+    {door : ProjectionDoor (n:=n) f u}
+    {width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale}
+    {p e : Installation.FiniteInstallationFamily.Scale} {slope cap : ℝ}
+    {doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n)
+      ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) j).F
+      ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) (j+1)).F}
+    (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ) (initial : ℝ) (hist : HistoryPrices)
+    (center : CriticalEmbedding.E n) : Prop :=
+  let pull := (chart.symm : CriticalEmbedding.E n → M)
+  let data₀ := chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held
+  let v₀ := inventoryHeight «D» height
+  let cols₀ := actualGraphColumns data₀ f u v₀ s hi door weak (fun j x _ => fields.2.2.2.1 j x)
+  let F₀ := referenceGraph u v₀ s
+  let α₀ := fun j : Fin «D».beforePulse => slope*(width j:ℝ)
+  let up₀ := slope*(p:ℝ)
+  let run₀ := realize (n:=n) data₀ cols₀ F₀ width α₀ p up₀
+  let prior₀ := run₀ «D».beforePulse
+  let hvalid₀ := actualGraphColumns_valid data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+    (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  let carry₀ := realize_carries data₀ cols₀ F₀ width α₀ p up₀ hvalid₀ doors «D».beforePulse
+  let speed₀ := incomingPulseMark data₀ cols₀ F₀ prior₀ hvalid₀ carry₀ p
+  let time₀ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed₀ x)
+  let T₀ := terminalFourierChartData
+    (SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed
+      (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B energySpray q time₀) pull
+  let L₀ := fun y : CriticalEmbedding.E n => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+    (realizedTerminalSplit data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+      (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α₀ p up₀ doors (pull y))
+  let axisPhase₀ := fun i : Fin («D».beforePulse+1) => Fin.lastCases data₀.pulsePhase data₀.phase i ∘ pull
+  let size₀ := fun i : Fin («D».beforePulse+1) => paidHistoryStrength «D» σ held (fun x => (speed₀ x).val) i ∘ pull
+  let physical₀ := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+  let paid₀ := criticalHistoryColumns «D» h₇ cols₀
+  let lastMap₀ := historyMap (n:=n) data₀ paid₀ physical₀ width α₀ p up₀ («D».beforePulse+1) ∘ pull
+  let D' := terminalDebitChartData (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held) pull
+  ∃ start : chartWin («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields),
+    let equipped := {start with t:=(e:ℝ)/(p:ℝ), eOld:=cap}
+    let aligned := alignNativeWindow equipped center e (slope*(e:ℝ)) held U K
+    let register := withRegisteredNativeInvoice («N»:=criticalDim n) «D»
+      (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held)
+      z m raw ε (originalPaidCopyWeight core copies) pull aligned (fun _ => fund) (fun _ => p)
+    let w := chartInstallWindowAt T₀ D' L₀ axisPhase₀ size₀ lastMap₀ register
+    w.Valid J K U (fun _ => initial) ∧ hist.Covers w
+
+/-- Retain the seven physical packet bounds on the same installed starting window. -/
+def ElectedShapeChartInstallationOfEnergy
+    {core : RetainedSite n («D».beforePulse+1) → Set M} {copies : ClosedCopyPrograms «D».name core d ds}
+    {held : ℝ} {h₇ : 7≤n} {chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+    {U K : Set (CriticalEmbedding.E n)} {J : ℕ} {fund : ℝ}
+    {u : M → ReferenceAmbient n} {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)} {s : ℝ}
+    {hu : ContMDiff (IME n) 𝓘(ℝ,ReferenceAmbient n) ∞ u}
+    {hv : ContMDiff (IME n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
+    {hi : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) u x)}
+    {door : ProjectionDoor (n:=n) f u}
+    {width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale}
+    {p e : Installation.FiniteInstallationFamily.Scale} {slope cap : ℝ}
+    {doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n)
+      ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) j).F
+      ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) (j+1)).F}
+    (fees : FundedShapeCaps) (o : Fin «D».beforePulse → ℝ) (pr tr : ℝ) (initial : ℝ) (hist : HistoryPrices)
+    (center : CriticalEmbedding.E n) : Prop :=
+  let pull := (chart.symm : CriticalEmbedding.E n → M)
+  let data₀ := chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held
+  let v₀ := inventoryHeight «D» height
+  let cols₀ := actualGraphColumns data₀ f u v₀ s hi door weak (fun j x _ => fields.2.2.2.1 j x)
+  let F₀ := referenceGraph u v₀ s
+  let α₀ := fun j : Fin «D».beforePulse => slope*(width j:ℝ)
+  let up₀ := slope*(p:ℝ)
+  let run₀ := realize (n:=n) data₀ cols₀ F₀ width α₀ p up₀
+  let prior₀ := run₀ «D».beforePulse
+  let hvalid₀ := actualGraphColumns_valid data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+    (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  let carry₀ := realize_carries data₀ cols₀ F₀ width α₀ p up₀ hvalid₀ doors «D».beforePulse
+  let speed₀ := incomingPulseMark data₀ cols₀ F₀ prior₀ hvalid₀ carry₀ p
+  let time₀ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed₀ x)
+  let T₀ := terminalFourierChartData
+    (SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed
+      (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B energySpray q time₀) pull
+  let L₀ := fun y : CriticalEmbedding.E n => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+    (realizedTerminalSplit data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+      (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α₀ p up₀ doors (pull y))
+  let axisPhase₀ := fun i : Fin («D».beforePulse+1) => Fin.lastCases data₀.pulsePhase data₀.phase i ∘ pull
+  let size₀ := fun i : Fin («D».beforePulse+1) => paidHistoryStrength «D» σ held (fun x => (speed₀ x).val) i ∘ pull
+  let physical₀ := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+  let paid₀ := criticalHistoryColumns «D» h₇ cols₀
+  let lastMap₀ := historyMap (n:=n) data₀ paid₀ physical₀ width α₀ p up₀ («D».beforePulse+1) ∘ pull
+  let D' := terminalDebitChartData (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held) pull
+  ∃ start : chartWin («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields),
+    let equipped := {start with t:=(e:ℝ)/(p:ℝ), eOld:=cap}
+    let aligned := alignNativeWindow equipped center e (slope*(e:ℝ)) held U K
+    let register := withRegisteredNativeInvoice («N»:=criticalDim n) «D»
+      (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held)
+      z m raw ε (originalPaidCopyWeight core copies) pull aligned (fun _ => fund) (fun _ => p)
+    let w := chartInstallWindowAt T₀ D' L₀ axisPhase₀ size₀ lastMap₀ register
+    w.Valid J K U (fun _ => initial) ∧ hist.Covers w ∧ fees.Holds w
+
+/-- Purchase the six history prices before all three frequency ratios,
+the responding graph, any chart center and all widths. The supplied
+jet estimates are for the physical functions on the original chart. -/
+theorem elected_chart_component_bookOfEnergy (h₇ : 7≤n) (chart : OpenPartialHomeomorph M (CriticalEmbedding.E n))
+    (he : chart ∈ IsManifold.maximalAtlas (IME n) ∞ M) (U K : Set (CriticalEmbedding.E n)) (compact : IsCompact K)
+    (opened : IsOpen U) (obs : K ⊆ U) (into : U ⊆ chart.target) (J : ℕ)
+    (hr : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (raw i)) (inj : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hsf : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i, tsupport (d i) ⊆ interior {x | ds i x = 1})
+    (inner : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i) ⊆ Icc 0 1)
+    (layer : ∀ i, tsupport (d i) ⊆ interior {x | σ i x = 1} ∧ tsupport (σ i) ⊆ interior {x | ds i x = 1})
+    (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight core copies) ε
+      (chartPhi («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε)))
+    (held : ℝ) (hheld : 1 ≤ held)
+    (phase : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ ((chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held).phase i))
+    (pulse : ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held).pulsePhase)
+    (upper lower price fund slot : ℝ) (positive : 0 < lower) (priced : 0 ≤ price) (pf : 0 < fund)
+    (cov : chartEv («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) → ℝ) :
+    ∃ hist : HistoryPrices, ∃ fees : FundedShapeCaps, ∀ (o : Fin «D».beforePulse → ℝ) (pr tr initial : ℝ)
+      (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+      (hu : ContMDiff (IME n) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+      (hv : ContMDiff (IME n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+      (hi : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) u x)) (door : ProjectionDoor (n:=n) f u)
+      (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale)
+      (p e : Installation.FiniteInstallationFamily.Scale) (slope cap : ℝ), (p:ℝ) ≤ 1 → 0 < slope →
+      ∀ doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n)
+        ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) j).F
+        ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) (j+1)).F,
+        PrefixChartReadings (chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held)
+          (criticalHistoryColumns «D» h₇ (actualGraphColumns (chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held) f u (inventoryHeight «D» height) s hi door weak (fun j x _ => fields.2.2.2.1 j x)))
+          (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) chart U J width p (fun j => slope*(width j:ℝ)) (slope*(p:ℝ)) slope upper lower price cap →
+        ElectedChartBillsOfEnergy («D»:=«D») (seed:=seed) (energySpray:=energySpray) (q:=q) (core:=core) (copies:=copies)
+          (held:=held) (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (h₇:=h₇)
+          (hu:=hu) (hv:=hv) (hi:=hi) (door:=door) (width:=width) (p:=p) (s:=s) (slope:=slope)
+          (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) o pr tr slot cov initial →
+        (e:ℝ)/(p:ℝ) ≤ (1+fund)⁻¹ → (e:ℝ) ≤ p → (e:ℝ) ≤ 1 → slope*(e:ℝ) ≤ 1 →
+        ∀ center : CriticalEmbedding.E n,
+          ElectedShapeChartInstallationOfEnergy («D»:=«D») (seed:=seed) (energySpray:=energySpray) (q:=q) (core:=core) (copies:=copies)
+            (held:=held) (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (e:=e) (cap:=cap) (h₇:=h₇)
+            (hu:=hu) (hv:=hv) (hi:=hi) (door:=door) (width:=width) (p:=p) (s:=s) (slope:=slope)
+            (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) fees o pr tr initial hist center := by
+  classical
+  let pull := (chart.symm : CriticalEmbedding.E n → M)
+  let room := inventory_target_size «D»
+  let H₀ := terminalDebitChartData (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (fun _ => 1) 1 1 held) pull
+  let invRate := 2^(J+1)*price*GlobalEmbedding.Continuation.slowInverseMajorant
+    ((ordinaryReserves upper lower («D».beforePulse+1)).2^2)⁻¹ (2^(J+1)*((price : ℝ)^2)) (J+1)
+  let program := ClosedCopyPrograms.partitions (I:=IME n) «D».name core d ds copies
+  have available := indexed_funded_chart_window «D» room z m raw hr ρ sf θ d ds σ
+    hsf hds hd outer inner layer program.choose (fun i => (program.choose_spec i).1) code C ε held hheld
+    weight f inj weak (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+    chart he K U compact opened obs into H₀ J upper lower price positive priced
+    (@firsts) phase pulse (fun _ => fund) (fun _ => pf)
+  let coef := Exists.choose available
+  have coefSpec := Exists.choose_spec available
+  let proj := Exists.choose coefSpec.2
+  have projSpec := Exists.choose_spec coefSpec.2
+  let mask := Exists.choose projSpec.2
+  have act := Exists.choose_spec projSpec.2
+  let slots := fun (_ : ↥H₀.residual) (_ : Bool × Fin 2) => slot
+  let hist := explicitWindowPrices H₀ J «D».beforePulse (criticalDim n) mask coef proj price invRate slots cov
+  let fees := FundedShapeCaps.ofNative H₀ J «D».beforePulse (criticalDim n) mask proj price invRate slots cov
+  refine ⟨hist,fees,?_⟩
+  intro o pr tr initial u height s hu hv hi door width p e slope cap hp hs doors chartPaid bill ratio below narrow heightSmall center
+  let data₀ := chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held
+  let v₀ := inventoryHeight «D» height
+  let cols₀ := actualGraphColumns data₀ f u v₀ s hi door weak (fun j x _ => fields.2.2.2.1 j x)
+  let F₀ := referenceGraph u v₀ s
+  let α₀ := fun j : Fin «D».beforePulse => slope*(width j:ℝ)
+  let up₀ := slope*(p:ℝ)
+  let run₀ := realize (n:=n) data₀ cols₀ F₀ width α₀ p up₀
+  let prior₀ := run₀ «D».beforePulse
+  let hvalid₀ := actualGraphColumns_valid data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+    (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+  let carry₀ := realize_carries data₀ cols₀ F₀ width α₀ p up₀ hvalid₀ doors «D».beforePulse
+  let speed₀ := incomingPulseMark data₀ cols₀ F₀ prior₀ hvalid₀ carry₀ p
+  let time₀ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed₀ x)
+  let T₀ := terminalFourierChartData
+    (SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed
+      (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B energySpray q time₀) pull
+  let L_act := fun y : CriticalEmbedding.E n => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+    (realizedTerminalSplit data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+      (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α₀ p up₀ doors (pull y))
+  let L₀ := fun y : CriticalEmbedding.E n => (blockIndexIsometry room).toLinearIsometry.comp
+    (realizedTerminalSplit data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+      (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α₀ p up₀ doors (pull y))
+  let axisPhase₀ := fun i : Fin («D».beforePulse+1) => Fin.lastCases data₀.pulsePhase data₀.phase i ∘ pull
+  let size₀ := fun i : Fin («D».beforePulse+1) => paidHistoryStrength «D» σ held (fun x => (speed₀ x).val) i ∘ pull
+  let physical₀ := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+  let paid₀ := criticalHistoryColumns «D» h₇ cols₀
+  let lastMap₀ := historyMap (n:=n) data₀ paid₀ physical₀ width α₀ p up₀ («D».beforePulse+1) ∘ pull
+  let D' := terminalDebitChartData (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held) pull
+  let P_D' := Endpoint.nativeInvoicePlan («N»:=criticalDim n) «D» z m raw pull ε (originalPaidCopyWeight core copies) D'
+  let P' := Endpoint.nativeInvoicePlan («N»:=criticalDim n) «D» z m raw pull ε (originalPaidCopyWeight core copies) H₀
+  let mainPrice := nativeMainPrices H₀ p mask slots price proj J (criticalDim n) «D».beforePulse
+  let base : chartWin («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) :=
+    fundedChartWindow (Reg:=Register n) P' center e U K
+      (slope*(e:ℝ)) ((e:ℝ)/(p:ℝ)) held cap price mainPrice
+      (nativeTangentPrices (n:=n) p cov invRate) coef (fun _ => fund) p J
+  have read := (critical_prefix_chart_readings «D» h₇ data₀ cols₀ u height s chart U J width p α₀ up₀ slope upper lower price cap).mp chartPaid
+  have hsize := inner_history_chart_fields («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ)
+    (ε:=ε) (ds:=ds) (σ:=σ) (weight:=weight) held pull cols₀ F₀ prior₀ p hvalid₀ carry₀
+  let Φ₀ := chartPhi («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε)
+  have hPhase : axisPhase₀ = terminalHistoryPhase data₀ pull := by
+    funext i y
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp only [axisPhase₀, terminalHistoryPhase, Function.comp_apply, Fin.lastCases_last]
+    · simp only [axisPhase₀, terminalHistoryPhase, Function.comp_apply, Fin.lastCases_castSucc]
+  have hPhi : (fun i : Fin («D».beforePulse+1) => (fun x => Φ₀ x i) ∘ pull) = terminalHistoryPhase data₀ pull :=
+    hsize.1
+  have hSize : size₀ = terminalHistoryStrength data₀ cols₀ prior₀ p pull := hsize.2
+  have pl : L_act = L₀ := funext fun y =>
+    congrArg (fun E => E.toLinearIsometry.comp
+      (realizedTerminalSplit data₀ f u v₀ s hu (inventoryHeight_smooth «D» hv) hi door weak
+        (fun j x _ => fields.2.2.2.1 j x) (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α₀ p up₀ doors (pull y)))
+      (inventoryGraphCoordinates_index «D» h₇)
+  have old : lastMap₀ = fun y => blockIndexIsometry room ((run₀ («D».beforePulse+1)).F (pull y)) :=
+    critical_chart_last_physical («D»:=«D») h₇ data₀ cols₀ u height s width α₀ p up₀ pull
+  have hPlan : P_D' = P' := elected_chart_plan («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
+    (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ)
+    (weight:=weight) (weak:=weak) (fields:=fields) pull (originalPaidCopyWeight core copies) o pr tr held
+  have hMain1 : carriedMainPacket T₀ D' L_act id = carriedMainPacket T₀ H₀ L_act id :=
+    carriedMainPacket_ratios T₀ H₀ o pr tr L_act
+  have hMain : carriedMainPacket T₀ D' L_act id = carriedMainPacket T₀ H₀ L₀ id :=
+    hMain1.trans (congrArg (fun Lx => carriedMainPacket T₀ H₀ Lx id) pl)
+  have hScale1 : receivingScale D' (fun i y => terminalNamedAxis (L_act y) i) size₀ =
+      receivingScale H₀ (fun i y => terminalNamedAxis (L_act y) i) size₀ :=
+    receivingScale_ratios H₀ o pr tr (fun i y => terminalNamedAxis (L_act y) i) size₀
+  have hScale : receivingScale D' (fun i y => terminalNamedAxis (L_act y) i) size₀ =
+      receivingScale H₀ (fun i y => terminalNamedAxis (L₀ y) i) (terminalHistoryStrength data₀ cols₀ prior₀ p pull) := by
+    refine hScale1.trans ?_
+    rw [pl, hSize]
+  have hFirst1 : receivingFirst D' (fun i => fderiv ℝ ((fun x => Φ₀ x i) ∘ pull)) =
+      receivingFirst H₀ (fun i => fderiv ℝ ((fun x => Φ₀ x i) ∘ pull)) :=
+    receivingFirst_ratios H₀ o pr tr (fun i => fderiv ℝ ((fun x => Φ₀ x i) ∘ pull))
+  have hFirst : receivingFirst D' (fun i => fderiv ℝ ((fun x => Φ₀ x i) ∘ pull)) =
+      receivingFirst H₀ (fun i => fderiv ℝ (terminalHistoryPhase data₀ pull i)) :=
+    hFirst1.trans (congrArg (fun g => receivingFirst H₀ (fun i => fderiv ℝ (g i))) hPhi)
+  have tbill := transport_bills hPlan hMain hScale hFirst bill.1 bill.2.1 bill.2.2.2
+  have done := act slots cov (fun _ => initial) u v₀ s hu (inventoryHeight_smooth «D» hv) hi door T₀
+    width p slope cap hp hs doors read tbill.1 tbill.2.1 center e (fun _ => ratio) below narrow heightSmall
+  let equipped := {base with t:=(e:ℝ)/(p:ℝ), eOld:=cap}
+  let aligned := alignNativeWindow equipped center e (slope*(e:ℝ)) held U K
+  let register := withRegisteredNativeInvoice («N»:=criticalDim n) «D»
+    (chartDebit («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) o pr tr held)
+    z m raw ε (originalPaidCopyWeight core copies) pull aligned (fun _ => fund) (fun _ => p)
+  have hReg : register = base := by
+    change {aligned with plan := P_D', amplitudePrice := fun _ => fund, amplitudeWidth := fun _ => p} = base
+    rw [hPlan]
+    rfl
+  let w_act := withNativeTangentLift (carriedTerminalWindow T₀ H₀ L₀ id id
+    (terminalHistoryPhase data₀ pull) (terminalHistoryStrength data₀ cols₀ prior₀ p pull)
+    (fun y => blockIndexIsometry room ((run₀ («D».beforePulse+1)).F (pull y))) base)
+  let w_res := chartInstallWindowAt T₀ D' L_act axisPhase₀ size₀ lastMap₀ register
+  have hWin : w_res = w_act :=
+    carriedTerminalWindow_congr T₀ H₀ o pr tr pl hPhase hSize old hReg
+  have obsK : ∀ y ∈ w_act.point '' w_act.observations, y ∈ K := by
+    rintro _ ⟨y,hy,rfl⟩; exact hy
+  have pairAct : w_act.Valid J K U (fun _ => initial) ∧ hist.Covers w_act := by
+    apply done
+    · intro i tag
+      exact shrink_observations obsK (bill.2.2.1 i.val tag)
+    · intro i
+      exact shrink_observations obsK (tbill.2.2 i)
+  have pair : w_res.Valid J K U (fun _ => initial) ∧ hist.Covers w_res :=
+    transport_window_props hWin pairAct
+  have covered : fees.Holds w_res :=
+    FundedShapeCaps.ofNative_holds H₀ J «D».beforePulse (criticalDim n) mask proj price invRate
+      slots cov p w_res rfl rfl (fun _ => rfl)
+  exact ⟨base,pair.1,pair.2,covered⟩
+
+/-- The metric-only form of the same chart election. -/
+theorem elected_chart_installation_bookOfEnergy (h₇ : 7≤n) (chart : OpenPartialHomeomorph M (CriticalEmbedding.E n))
+    (he : chart ∈ IsManifold.maximalAtlas (IME n) ∞ M) (U K : Set (CriticalEmbedding.E n)) (compact : IsCompact K)
+    (opened : IsOpen U) (obs : K ⊆ U) (into : U ⊆ chart.target) (J : ℕ)
+    (hr : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (raw i)) (inj : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hsf : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i, tsupport (d i) ⊆ interior {x | ds i x = 1})
+    (inner : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i) ⊆ Icc 0 1)
+    (layer : ∀ i, tsupport (d i) ⊆ interior {x | σ i x = 1} ∧ tsupport (σ i) ⊆ interior {x | ds i x = 1})
+    (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight core copies) ε
+      (chartPhi («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε)))
+    (held : ℝ) (hheld : 1 ≤ held)
+    (phase : ∀ i, ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ ((chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held).phase i))
+    (pulse : ContMDiff (IME n) 𝓘(ℝ,ℝ) ∞ (chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held).pulsePhase)
+    (upper lower price fund slot : ℝ) (positive : 0 < lower) (priced : 0 ≤ price) (pf : 0 < fund)
+    (cov : chartEv («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) → ℝ) :
+    ∃ hist : HistoryPrices, ∀ (o : Fin «D».beforePulse → ℝ) (pr tr initial : ℝ)
+      (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+      (hu : ContMDiff (IME n) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+      (hv : ContMDiff (IME n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+      (hi : ∀ x, Injective (mfderiv (IME n) 𝓘(ℝ,ReferenceAmbient n) u x)) (door : ProjectionDoor (n:=n) f u)
+      (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale)
+      (p e : Installation.FiniteInstallationFamily.Scale) (slope cap : ℝ), (p:ℝ) ≤ 1 → 0 < slope →
+      ∀ doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n:=n)
+        ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) j).F
+        ((chartRun («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) held u height s hi door width p slope) (j+1)).F,
+        PrefixChartReadings (chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held)
+          (criticalHistoryColumns «D» h₇ (actualGraphColumns (chartPaymentRecipe («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε) (σ:=σ) (weight:=weight) held) f u (inventoryHeight «D» height) s hi door weak (fun j x _ => fields.2.2.2.1 j x)))
+          (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) chart U J width p (fun j => slope*(width j:ℝ)) (slope*(p:ℝ)) slope upper lower price cap →
+        ElectedChartBillsOfEnergy («D»:=«D») (seed:=seed) (energySpray:=energySpray) (q:=q) (core:=core) (copies:=copies)
+          (held:=held) (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (h₇:=h₇)
+          (hu:=hu) (hv:=hv) (hi:=hi) (door:=door) (width:=width) (p:=p) (s:=s) (slope:=slope)
+          (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) o pr tr slot cov initial →
+        (e:ℝ)/(p:ℝ) ≤ (1+fund)⁻¹ → (e:ℝ) ≤ p → (e:ℝ) ≤ 1 → slope*(e:ℝ) ≤ 1 →
+        ∀ center : CriticalEmbedding.E n,
+          ElectedChartInstallationOfEnergy («D»:=«D») (seed:=seed) (energySpray:=energySpray) (q:=q) (core:=core) (copies:=copies)
+            (held:=held) (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (e:=e) (cap:=cap) (h₇:=h₇)
+            (hu:=hu) (hv:=hv) (hi:=hi) (door:=door) (width:=width) (p:=p) (s:=s) (slope:=slope)
+            (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (doors:=doors) o pr tr initial hist center := by
+  have offer := elected_chart_component_bookOfEnergy («D»:=«D») (seed:=seed) (B:=B) (energySpray:=energySpray) (q:=q)
     (σ:=σ) (weight:=weight) (weak:=weak) (fields:=fields) h₇ chart he U K compact opened obs into J hr inj
     hsf hds hd outer inner layer core copies (@firsts) held hheld phase pulse upper lower price fund slot
     positive priced pf cov

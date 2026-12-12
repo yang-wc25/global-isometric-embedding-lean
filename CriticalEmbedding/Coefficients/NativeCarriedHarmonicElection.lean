@@ -76,6 +76,7 @@ local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFami
 
 variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+variable (energySpray : HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
 
 local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
 open Installation.FiniteInstallationFamily Installation.PulseWindowAcceleration Installation.NativeAccelerationJets
@@ -171,6 +172,96 @@ theorem elected_carried_harmonic_slots
     · exact (harmonic a (false,h)).2.2 i
     · exact (harmonic a (true,h)).2.2 i
   exact read l all Tc S obs each ⟨j,Finset.mem_univ _⟩ tag
+
+section HistoryHarmonics
+local notation "TEnergy" => electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B energySpray
+
+include h₇ in
+/-- The same reference columns are read through the responding graph
+and every subsequent polar transport. Their value and derivative
+prices are elected before that response, all radii, and the terminal
+ratio. -/
+theorem elected_carried_harmonic_slotsOfEnergy
+    (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (ordinary : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
+    (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (ws : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight j)) (wb : ∀ j x,|data.weight j x|≤1)
+    (hl : 0<low) (hp : 0≤P) (hc : 0≤C₀) :
+    ∃ cost : «ι» → ℝ,(∀ l,0<cost l) ∧ ∀ (u : M → Amb) (height : M → CriticalEmbedding.E (bCount+1)) (s : ℝ)
+      (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (iu : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x))
+      (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (bCount+1)) ∞ height) (door : ProjectionDoor (n:=n) f u)
+      (weak : Fin 4 → M → Amb) (mem : ∀ i x,data.weight i x≠0 → weak i x∈Nrm x)
+      (unit : ∀ i x,data.weight i x≠0 → inner ℝ (weak i x) (weak i x)=1),
+      let room := hsize
+      let init := initialHeightGraph room s u height
+      let bank := actualHeightColumns room data f u height s iu door weak mem
+      let valid := actualHeightColumns_valid room data f u height s hu hh iu door weak mem wb unit
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ init → ∃ cutoff> (0:ℝ),cutoff≤1 ∧
+      ∀ (base : FiniteInstallationFamily.Scale),(base:ℝ)≤cutoff → ∀ (r : Fin bCount → FiniteInstallationFamily.Scale) (p e : FiniteInstallationFamily.Scale)
+        (t : Fin (bCount+1) → ℝ) (τ target A err : ℝ),
+      NativePrefixPayment U data bank init J t τ target A base r p e →
+      FixedPrefixChartPrices U data bank init J t τ target A base r p up low P C₀ err →
+      let L := A/(base:ℝ)
+      let μ := fun i => L*(r i:ℝ)
+      let st := realize (n:=n) data bank init r μ p (L*(p:ℝ))
+      ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (st j).F (st (j+1)).F,
+      let carry := realize_carries data bank init r μ p (L*(p:ℝ)) valid doors bCount
+      let mark := incomingPulseMark data bank init (st bCount) valid carry p
+      let table := TEnergy q (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (mark x))
+      let Q := sameHistoryTerminalWeakIsometry room data f u height s hu hh iu door weak mem wb unit
+        r μ p (L*(p:ℝ)) doors
+      ∀ (l : «ι») (S : Set Model),S⊆U.patch l →
+      let foot := ((atlas.chart l).symm : Model → M)
+      -- Registration changes only slow and the row labels. Both acceleration
+      -- projections below are definitionally those of the pulled-back table.
+      let Tc := terminalFourierChartData table foot
+      let loc := realize (n:=n) (data.inChart (atlas.chart l)) (bank.inChart (atlas.chart l))
+        (init ∘ foot) r μ p (L*(p:ℝ)) (bCount+1)
+      ∀ (j : OldLine n) (tag : Bool × Fin 2),
+      let slot := fun y => if tag.1 then Tc.sinAccel j y tag.2 else Tc.cosAccel j y tag.2
+      JetBudget (J+1) p (U.patch l) S
+        (loc.read (fun y => actualHeightWeakReader room f u door (foot y) (slot y))) (cost l) ∧
+        JetBudget (J+1) p (U.patch l) S (fun y => Q (foot y) (slot y)) (cost l) := by
+  classical
+  obtain ⟨H,hH,early⟩ := elected_incoming_harmonic_coordinatesOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed
+    ord radius B energySpray 4 (J+1) atlas.chart atlas.smoothChart ({q}:Set Raw) isCompact_singleton
+    U.pulse (fun l => U.domain l bCount) U.pulse_compact (fun l => U.domain_open l bCount)
+    U.pulse_domain (fun l => U.domain_target l bCount) data.pulsePhase hφ
+  obtain ⟨rmax,hrmax,_,coords⟩ := early data.weight ws wb
+  obtain ⟨cost,positive,transport⟩ := paid_prefix_slot_transport
+    (Reg:=Register n) (Res:=OldLabel n) (Mode:=PublicMode n)
+    U data J (hsize) f up low P C₀ H hf inj ordinary hφ ws wb hl hp hc hH.le
+  refine ⟨cost,positive,?_⟩
+  intro u height s hu iu hh door weak mem unit room init bank valid hinit
+  obtain ⟨limit,hlimit,unitLimit,carried⟩ := transport u height s hu iu hh door weak mem unit hinit
+  refine ⟨min limit rmax,lt_min hlimit hrmax,(min_le_left _ _).trans unitLimit,?_⟩
+  intro base hbase r p e t τ target A err pay fixed L μ st
+  obtain ⟨doors,read⟩ := carried base (hbase.trans (min_le_left _ _)) r p e t τ target A err pay fixed
+  refine ⟨doors,?_⟩
+  intro carry mark table Q l S obs foot Tc loc j tag slot
+  have pbase : (p:ℝ)≤base := by
+    have nest (i : ℕ) (hi : i≤bCount) : (previousWidth base r i : ℝ)≤base := by
+      induction i with
+      | zero => exact le_rfl
+      | succ i ih =>
+        let a : Fin bCount := ⟨i,by omega⟩
+        rw [show i+1=a.val+1 from rfl,previousWidth_succ]
+        exact (pay.ordinary_nesting a).trans (ih (by omega))
+    exact pay.pulse_nesting.trans (nest bCount le_rfl)
+  have harmonic := coords base p (hbase.trans (min_le_right _ _)) pbase data rfl rfl bank init
+    (st bCount) valid carry q (Set.mem_singleton q) l (U.patch l) S (U.patch_open l)
+    ((U.patch_pulse l).trans (U.pulse_domain l)) (fun y hy => ⟨obs hy,U.patch_pulse l (obs hy)⟩)
+  let all := (Finset.univ : Finset (OldLabel n))
+  have each (a : ↥all) (tag' : Bool × Fin 2) (i : Fin (2*n-1)) :
+      JetBudget (J+1) p (U.patch l) S (fun y =>
+        ((if tag'.1 then Tc.sinAccel a y tag'.2 else Tc.cosAccel a y tag'.2 : Nrm (foot y)) : Amb) i) H := by
+    rcases tag' with ⟨s,h⟩
+    cases s
+    · exact (harmonic a (false,h)).2.2 i
+    · exact (harmonic a (true,h)).2.2 i
+  exact read l all Tc S obs each ⟨j,Finset.mem_univ _⟩ tag
+
+end HistoryHarmonics
 
 #print axioms elected_carried_harmonic_slots
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
