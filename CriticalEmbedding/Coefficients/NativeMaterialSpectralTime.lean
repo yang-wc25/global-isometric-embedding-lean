@@ -550,8 +550,12 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
       ((valid.regularTangent.widths i).2.2.trans valid.t_le)⟩,
       valid.regularTangent.masks,?_,valid.regularTangent.accelerations⟩
     intro i
-    change JetBudget _ _ Ω _ (w.μ • w.lift) (w.μ*w.tangentPrices.transport i)
-    simpa only [sign] using JetBudget.const_smul opened materialSubset w.μ (valid.regularTangent.transports i)
+    have hraw : JetBudget (J+1) (w.tangentPrices.rTransport i) Ω
+        (w.point '' w.observations) w.lift (w.tangentPrices.transport i) :=
+      valid.regularTangent.transports i
+    have scaled := JetBudget.const_smul opened materialSubset w.μ hraw
+    rw [sign] at scaled
+    exact scaled
   have tangentSum:tang.total=w.μ*w.tangentPrices.total:=by
     dsimp only [tang,PacketPrices.total]
     rw [Finset.mul_sum]
@@ -594,7 +598,7 @@ theorem exists_original_divided_terminal_price {Reg Lab₁ Donor Copy : Type*}
     have strong : w.μ⁻¹*(w.μ/(2*w.C))=(2*w.C)⁻¹ := by
       rw [div_eq_mul_inv,←mul_assoc,inv_mul_cancel₀ valid.μ_pos.ne',one_mul]
     have tangentSlope : w.μ⁻¹*w.μ^2=w.μ := by field_simp [valid.μ_pos.ne']
-    simp only [inv_one,one_pow,one_smul,one_div,smul_add,smul_smul,
+    simp only [inv_one,one_pow,one_smul,one_div,one_mul,smul_add,smul_smul,
       inv_mul_cancel₀ valid.μ_pos.ne',strong,tangentSlope]
   have done:=paid aux ph pe inputs cover
   rwa [split] at done
@@ -618,9 +622,12 @@ private theorem unit_energy_fourier_values {Y : Type*} [NormedAddCommGroup Y]
   have amounts:=energy
   norm_num [Fin.sum_univ_two,TerminalFourierData.harmonicOrder] at amounts
   intro k
-  fin_cases k <;> constructor <;>
-    nlinarith [sq_nonneg ‖U 0‖,sq_nonneg ‖U 1‖,sq_nonneg ‖W 0‖,sq_nonneg ‖W 1‖,
-      norm_nonneg (U 0),norm_nonneg (U 1),norm_nonneg (W 0),norm_nonneg (W 1)]
+  have hk : ∀ j : Fin 2, j = 0 ∨ j = 1 := by decide
+  rcases hk k with rfl | rfl <;> constructor <;>
+    linarith only [amounts,
+      sq_nonneg ‖U 0‖, sq_nonneg ‖U 1‖, sq_nonneg ‖W 0‖, sq_nonneg ‖W 1‖,
+      sq_nonneg (‖U 0‖ - 3), sq_nonneg (‖U 1‖ - 3),
+      sq_nonneg (‖W 0‖ - 3), sq_nonneg (‖W 1‖ - 3)]
 
 /-- The pointwise material inputs to the complete position estimate are
 paid by the original integer masks, master code and unit residual
@@ -673,7 +680,7 @@ theorem elected_terminal_packet_value_bound
       change ‖(Q₁ x).toContinuousLinearMap.comp (Q₁ x).toContinuousLinearMap.adjoint‖≤1
       apply ((Q₁ x).toContinuousLinearMap.opNorm_comp_le _).trans
       rw [LinearIsometryEquiv.norm_map]
-      exact (mul_le_mul p p (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
+      exact (mul_le_of_le_one_right (Q₁ x).toContinuousLinearMap.opNorm_nonneg p).trans p
     have ene:(1/2:ℝ)*∑ k:Fin 2,(‖T.cosAccel a (inv x) k‖^2+‖T.sinAccel a (inv x) k‖^2)/
           (TerminalFourierData.harmonicOrder k:ℝ)^2=1:=by
       simpa only [one_pow] using SliceCoordinates.electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code
@@ -911,7 +918,7 @@ theorem exists_preterminal_pulse_increment_price {n₁ N k:ℕ} (J:ℕ) (ψ:E n�
     rw [PulsePhysicalStage.dual_coefficient_matches,exactPair]
     change nativePosition F x r u+pulseSlope₀ • npos u+pulseSlope₀^2 • tpos u=
       nativePosition F x r u+pulseSlope₀ • (npos u+pulseSlope₀ • tpos u)
-    rw [smul_add,smul_smul,pow_two,add_assoc]
+    rw [smul_add, pow_two, mul_smul pulseSlope₀ pulseSlope₀ (tpos u), add_assoc]
   have atOwn:iteratedFDeriv ℝ (j+2) (nativePosition next x r) 0-
       iteratedFDeriv ℝ (j+2) (nativePosition F x r) 0=
       pulseSlope₀ • iteratedFDeriv ℝ (j+2) profile 0:=by
@@ -923,7 +930,7 @@ theorem exists_preterminal_pulse_increment_price {n₁ N k:ℕ} (J:ℕ) (ψ:E n�
     oldReg (nextReg.of_le order) atOwn
   rw [same,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (div_nonneg s.property.le r.property.le) _)]
   by_cases first:j=0
-  · simp only [if_pos first,first,pow_zero,one_mul] at profBound ⊢
+  · simp only [if_pos first,first,if_true,pow_zero,one_mul] at profBound ⊢
     exact profBound
   · rw [if_neg first]
     exact (mul_le_mul_of_nonneg_left profBound (pow_nonneg (div_nonneg s.property.le r.property.le) _)).trans
@@ -982,7 +989,7 @@ theorem exists_preterminal_circle_increment_price {n₁ N m k:ℕ} (J:ℕ) (φ:E
     iteratedFDeriv ℝ (j+2) (nativePosition (h.F ∘ (e.symm:E n₁→E n₁)) c s) y)‖≤_
   rw [eqn,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (div_nonneg s.property.le r.property.le) _)]
   by_cases zeroOrder:j=0
-  · simpa only [if_pos zeroOrder,zeroOrder,pow_zero,one_mul] using pure
+  · simpa only [if_pos zeroOrder,zeroOrder,if_true,pow_zero,one_mul] using pure
   · rw [if_neg zeroOrder]
     exact (mul_le_mul_of_nonneg_left pure (pow_nonneg (div_nonneg s.property.le r.property.le) _)).trans
       (ratio_power_fee ratio τ₁ hH.le j (Nat.pos_of_ne_zero zeroOrder))
@@ -1180,12 +1187,12 @@ theorem exists_original_preterminal_history_price_at_payment_grade {m₀ k:ℕ} 
     exact b.trans (mul_le_mul_of_nonneg_left limit factorNN)
   have accu (d:ℕ) (dm:d≤m₀):‖qjet (old d).F-qjet init‖≤(d:ℝ)*(factor*fee):=by
     induction d with
-    | zero=>simp [old,ordinaryPrefix]
+    | zero => simp [old, ordinaryPrefix, FiniteInstallationFamily.start]
     | succ d ih=>
       let i:Fin m₀:=⟨d,by omega⟩
       calc ‖qjet (old (d+1)).F-qjet init‖≤‖qjet (old (d+1)).F-qjet (old d).F‖+
-                ‖qjet (old d).F-qjet init‖:=by simpa only [dist_eq_norm] using
-                    dist_triangle (qjet (old (d+1)).F) (qjet (old d).F) (qjet init)
+                ‖qjet (old d).F-qjet init‖ := by
+                  simpa only [dist_eq_norm] using (dist_triangle (qjet (old (d+1)).F) (qjet (old d).F) (qjet init))
            _≤factor*fee+(d:ℝ)*(factor*fee):=add_le_add (circleStep i) (ih (by omega))
            _=_:=by push_cast;ring
   have «near»:actual ∘ (e₀.symm:E n→M) =ᶠ[𝓝 x] last:=by
@@ -1263,7 +1270,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN : 0 ≤ initPrice) (stageNN : 0 ≤ stagePrice) :
     ∃ H>0,∃ ratioCap>0,∀ (A τ:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
       τ≤ratioCap → (∀ i,t i∈Ioc (0:ℝ) 1) →
       ∀ (bank:InitialColumns M (criticalDim n) m₀ degrees) (F:M→E (criticalDim n)),
@@ -1293,7 +1300,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
   refine ⟨cap,hcap,?_⟩
   intro G gJ target err column base width p s limited small ini fixed payGrade win μ pre i center Reg Lab Donor Copy _ _ _
     w K Ω invoice valid which old out offset same B bill z hz material k hk
-  let coords:=(atlas.chart i).symm:E n→M
+  let coords : E n → M := (atlas.chart i).symm
   let native:=fun g:M→E (criticalDim n)=>nativePosition (g ∘ coords) center s
   let jet:=fun g:E n→E (criticalDim n)=>μ⁻¹ • iteratedFDeriv ℝ (k+2) g z
   have μpos:0<μ:=which ▸ valid.μ_pos
@@ -1310,7 +1317,7 @@ theorem original_prefix_window_before_chart_grade {m₀ degrees:ℕ} {Idx:Type*}
       simpa only [one_div] using ratio
     nlinarith only [h,tSmall.1]
   have prefixBound : ‖jet (native pre)-jet (native F)‖≤(if k=0 then H else 1):=by
-    change ‖μ⁻¹ • _-μ⁻¹ • _‖≤_
+    dsimp only [jet]
     rw [←smul_sub]
     by_cases h:k=0
     · simpa only [if_pos h,one_mul] using move
@@ -1342,7 +1349,7 @@ theorem original_prefix_window_curvature {m₀ degrees:ℕ} {Idx:Type*} [Fintype
     (data:Recipe M m₀ degrees)
     (phase:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase i))
     (pulsePhase:ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase) (J:ℕ)
-    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN:0≤initPrice) (stageNN:0≤stagePrice) :
+    (upper lower initPrice stagePrice:ℝ) (lowerPos:0<lower) (initNN : 0 ≤ initPrice) (stageNN : 0 ≤ stagePrice) :
     ∃ H>0,∃ ratioCap>0,∀ G:ℕ,J+1≤G →
       ∀ (A τ target err column:ℝ) (t:Fin (m₀+1)→ℝ),A∈Ioc (0:ℝ) 1 → τ∈Ioc (0:ℝ) 1 →
       τ≤ratioCap → (∀ i,t i∈Ioc (0:ℝ) 1) →
