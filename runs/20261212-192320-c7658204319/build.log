@@ -1,0 +1,419 @@
+$ lake build CriticalEmbedding.CompactParametrix.PublishedChecks
+[exit=0 duration=56.13s]
+✔ [2546/2573] Built CriticalEmbedding.CompactParametrix.ExteriorHilbert (4.2s)
+✔ [2547/2573] Built CriticalEmbedding.CompactParametrix.ExteriorScalar (4.2s)
+✔ [2563/2576] Built CriticalEmbedding.CompactParametrix.Kernel (4.6s)
+✔ [2564/2576] Built CriticalEmbedding.CompactParametrix.ClosedRange (4.8s)
+✔ [2565/2577] Built CriticalEmbedding.CompactParametrix.ExteriorTrace (2.2s)
+✔ [2566/2578] Built CriticalEmbedding.CompactParametrix.ExteriorGrades (2.8s)
+✔ [2567/2578] Built CriticalEmbedding.CompactParametrix.Adjoint (3.3s)
+ℹ [2568/2578] Built CriticalEmbedding.CompactParametrix.ExteriorChecks (1.8s)
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:45:0: 'CriticalEmbedding.CompactParametrix.exteriorPower_map_smul_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:46:0: 'CriticalEmbedding.CompactParametrix.exteriorPower_map_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.alternating_trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2569/2581] Built CriticalEmbedding.CompactParametrix.ExteriorMatrix (5.5s)
+✔ [2570/2581] Built CriticalEmbedding.CompactParametrix.ExteriorHilbertProjection (2.9s)
+⚠ [2571/2581] Replayed CriticalEmbedding.SignedPencils.P02.FiniteSumTrace
+warning: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean: imports `Mathlib.LinearAlgebra.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean:28:0: 'CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2572/2583] Built CriticalEmbedding.CompactParametrix.ExteriorGradeChecks (2.3s)
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:44:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:45:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:46:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2573/2585] Built CriticalEmbedding.CompactParametrix.ExteriorHilbertProjectionChecks (1.6s)
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:51:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:52:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:54:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:55:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:56:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:57:0: 'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2574/2585] Replayed CriticalEmbedding.SignedPencils.P02.ExteriorParitySum
+warning: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean:39:0: 'CriticalEmbedding.SignedPencils.P02.trace_parityExteriorAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2575/2585] Built CriticalEmbedding.CompactParametrix.ExteriorAdjoint (2.1s)
+✔ [2576/2585] Built CriticalEmbedding.CompactParametrix.ExteriorGradingProjection (2.6s)
+ℹ [2577/2592] Built CriticalEmbedding.CompactParametrix.ExteriorHilbertChecks (2.6s)
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:75:0: 'CriticalEmbedding.CompactParametrix.ExteriorHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:76:0: 'CriticalEmbedding.CompactParametrix.exteriorBladeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:77:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:78:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:79:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:80:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:81:0: 'CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:82:0: 'CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:83:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:84:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean:85:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2631/2653] Built CriticalEmbedding.CompactParametrix.ExteriorGradingProjectionChecks (2.3s)
+info: CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean:89:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3025/3039] Built CriticalEmbedding.CompactParametrix.LpPullback (2.1s)
+✔ [3026/3039] Built CriticalEmbedding.CompactParametrix.LpMultiplierAdjoint (2.6s)
+✔ [3028/3039] Built CriticalEmbedding.CompactParametrix.ExteriorParity (9.0s)
+ℹ [3029/3039] Built CriticalEmbedding.CompactParametrix.CoreChecks (12s)
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:39:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:40:0: 'CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3030/3039] Built CriticalEmbedding.CompactParametrix.SquareZeroHilbert (3.6s)
+ℹ [3031/3041] Built CriticalEmbedding.CompactParametrix.LpPullbackChecks (3.1s)
+info: CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean:74:0: @compMeasurePreserving_holder : ∀ {α : Type u_1} {β : Type u_2} {𝕜 : Type u_3} {E : Type u_4} {F : Type u_5}
+  {G : Type u_6} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] [inst_2 : NontriviallyNormedField 𝕜]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedAddCommGroup F] [inst_5 : NormedAddCommGroup G]
+  [inst_6 : NormedSpace 𝕜 E] [inst_7 : NormedSpace 𝕜 F] [inst_8 : NormedSpace 𝕜 G] {μ : Measure α} {ν : Measure β}
+  {p q r : ℝ≥0∞} [inst_9 : p.HolderTriple q r] (φ : α → β) (hφ : MeasurePreserving φ μ ν) (B : E →L[𝕜] F →L[𝕜] G)
+  (u : ↥(Lp E p ν)) (v : ↥(Lp F q ν)),
+  (Lp.compMeasurePreserving φ hφ) (ContinuousLinearMap.holder r B u v) =
+    ContinuousLinearMap.holder r B ((Lp.compMeasurePreserving φ hφ) u) ((Lp.compMeasurePreserving φ hφ) v)
+info: CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean:75:0: 'CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3032/3045] Built CriticalEmbedding.CompactParametrix.ProjectedChecks (2.2s)
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:51:0: 'CriticalEmbedding.CompactParametrix.rangeRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:52:0: 'CriticalEmbedding.CompactParametrix.rangeRestriction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.kernelProjection' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:54:0: 'CriticalEmbedding.CompactParametrix.kernelProjection_apply' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:55:0: 'CriticalEmbedding.CompactParametrix.quotientProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:56:0: 'CriticalEmbedding.CompactParametrix.quotientProjection_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:57:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:58:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:59:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:60:0: 'CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:61:0: 'CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:62:0: 'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:63:0: 'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3036/3045] Built CriticalEmbedding.CompactParametrix.LpMultiplierAdjointChecks (3.8s)
+info: CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.adjoint_holderL_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3037/3055] Built CriticalEmbedding.NewBatch04.MatrixBlocks (2.3s)
+ℹ [3045/3061] Built CriticalEmbedding.CompactParametrix.SquareZeroHilbertChecks (2.9s)
+info: CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3047/3061] Built CriticalEmbedding.CompactParametrix.ExteriorParityTransport (3.9s)
+✔ [3048/3061] Built CriticalEmbedding.NewBatch04.WeightBounds (2.1s)
+✔ [3049/3061] Built CriticalEmbedding.CompactParametrix.TensorEuclidean (4.0s)
+✔ [3050/3061] Built CriticalEmbedding.NewBatch04.L2Operators (2.5s)
+✔ [3051/3061] Built CriticalEmbedding.CompactParametrix.ExteriorParityProjection (3.0s)
+ℹ [3052/3061] Built CriticalEmbedding.CompactParametrix.TensorEuclideanChecks (4.0s)
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3053/3061] Built CriticalEmbedding.CompactParametrix.TensorCompact (4.4s)
+⚠ [3054/3061] Built CriticalEmbedding.CompactParametrix.ExteriorParityChecks (5.4s)
+warning: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:85:0: 'CriticalEmbedding.CompactParametrix.ExteriorParityDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:86:0: 'CriticalEmbedding.CompactParametrix.ExteriorParityHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:87:0: 'CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:88:0: 'CriticalEmbedding.CompactParametrix.exteriorParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:89:0: 'CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:90:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:91:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:92:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3055/3061] Built CriticalEmbedding.NewBatch04.CompactDiagonal (3.4s)
+✔ [3056/3061] Built CriticalEmbedding.NewBatch04.HardyModel (3.1s)
+ℹ [3057/3061] Built CriticalEmbedding.CompactParametrix.ExteriorParityProjectionChecks (2.9s)
+info: CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3058/3061] Built CriticalEmbedding.NewBatch04.CompactDegree (1.4s)
+✔ [3059/3061] Built CriticalEmbedding.NewBatch04.Commutator (2.9s)
+ℹ [3060/3061] Built CriticalEmbedding.CompactParametrix.TensorCompactChecks (1.8s)
+info: CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3061/3061] Built CriticalEmbedding.CompactParametrix.PublishedChecks (2.8s)
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:37:0: 'CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:38:0: 'CriticalEmbedding.CompactParametrix.ExteriorHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:39:0: 'CriticalEmbedding.CompactParametrix.ExteriorParityDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:40:0: 'CriticalEmbedding.CompactParametrix.ExteriorParityHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.adjoint_holderL_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.alternating_trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:44:0: 'CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:45:0: 'CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:46:0: 'CriticalEmbedding.CompactParametrix.exteriorBladeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:51:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:52:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:54:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:55:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:56:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:57:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:58:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:59:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:60:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:61:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:62:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:63:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:64:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:65:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:66:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:67:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:68:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:69:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:70:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:71:0: 'CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:72:0: 'CriticalEmbedding.CompactParametrix.exteriorParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:73:0: 'CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:74:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:75:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:76:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:77:0: 'CriticalEmbedding.CompactParametrix.exteriorPower_map_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:78:0: 'CriticalEmbedding.CompactParametrix.exteriorPower_map_smul_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:79:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:80:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:81:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:82:0: 'CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:83:0: 'CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:84:0: 'CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:85:0: 'CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:86:0: 'CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:87:0: 'CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:88:0: 'CriticalEmbedding.CompactParametrix.kernelProjection' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:89:0: 'CriticalEmbedding.CompactParametrix.kernelProjection_apply' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:90:0: 'CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:91:0: 'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:92:0: 'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:93:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:94:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:95:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:96:0: 'CriticalEmbedding.CompactParametrix.quotientProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:97:0: 'CriticalEmbedding.CompactParametrix.quotientProjection_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:98:0: 'CriticalEmbedding.CompactParametrix.rangeRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:99:0: 'CriticalEmbedding.CompactParametrix.rangeRestriction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:100:0: 'CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:101:0: 'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:102:0: 'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:103:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:104:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:105:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:106:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/PublishedChecks.lean:107:0: 'CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3061 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=2.55s]
+@CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id : ∀ {K : Type u_1} {V : Type u_2} [inst : Field K]
+  [inst_1 : AddCommGroup V] [inst_2 : Module K V] [FiniteDimensional K V] (q : ℕ),
+  (LinearMap.trace K ↥(⋀[K]^q V)) (exteriorPower.map q (-LinearMap.id)) = (-1) ^ q * ↑((Module.finrank K V).choose q)
+'CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
