@@ -8,6 +8,7 @@ directions. A countable family of such projections has a single exceptional
 set in each raw fiber and can be tested by one immersed direction tuple. -/
 
 noncomputable section
+set_option quotPrecheck false
 
 open Set Function Filter MeasureTheory Module GlobalEmbedding.Paper
 open scoped Classical ContDiff Topology MeasureTheory
@@ -93,7 +94,7 @@ theorem ae_direction_outside_union {I : Type*} [Countable I]
       (φ : (Fin G → RealChartSpace d) → Fin G → Y) (z : Fin G → RealChartSpace d),
       IsOpen U → z∈U → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
         ∃ w∈U,∀ i,(q,φ w)∉S i := by
-  filter_upwards [ae_direction_outside_images (smoothImagesIn.iUnion cover)] with q hq
+  filter_upwards [ae_direction_outside_images (d := d) (smoothImagesIn.iUnion (s := S) cover)] with q hq
   intro U φ z ho hz hφ hi
   obtain ⟨w,hw,avoid⟩ := hq U φ z ho hz hφ hi
   exact ⟨w,hw,fun i h => avoid (mem_iUnion.mpr ⟨i,h⟩)⟩
@@ -114,6 +115,23 @@ private theorem matched_material_dimension {m n k b c l : ℕ} (hn : 100000 ≤ 
       _ = _ := by rw [hslots,ha]
   omega
 
+private theorem cubicProjectionOfLocal {S T : Type*} [TopologicalSpace S] [HereditarilyLindelofSpace S]
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (active : Set S) (project : Set S → Set T) (fee : ℕ → Prop)
+    (localCover : ∀ j : active, ∃ N : Set S, IsOpen N ∧ j.val ∈ N ∧ smoothImagesIn (project N) univ fee)
+    (liftPoint : ∀ z ∈ project univ, ∃ s ∈ active, ∀ V : Set S, s ∈ V → z ∈ project V) :
+    smoothImagesIn (project univ) univ fee := by
+  choose V openV inside chart using localCover
+  have covers : active ⊆ ⋃ j : active, V j := fun y hy => mem_iUnion.mpr ⟨⟨y,hy⟩,inside ⟨y,hy⟩⟩
+  obtain ⟨L,c,sub⟩ := (HereditarilyLindelofSpace.isLindelof active).elim_countable_subcover V openV covers
+  letI : Countable L := c.to_subtype
+  have total : smoothImagesIn (⋃ i : L, project (V i.val)) univ fee :=
+    smoothImagesIn.iUnion (s := fun i : L => project (V i.val)) (fun i => chart i.val)
+  refine total.mono ?_ (Subset.rfl) (fun _ h => h)
+  intro z hz
+  obtain ⟨s,hs,grab⟩ := liftPoint z hz
+  obtain ⟨j,hj,mem⟩ := mem_iUnion₂.mp (sub hs)
+  exact mem_iUnion.mpr ⟨⟨j,hj⟩,grab (V j) mem⟩
 
 open Bundle Manifold Matrix CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped BigOperators InnerProductSpace TensorProduct Bundle
@@ -126,6 +144,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -208,7 +228,6 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
@@ -236,7 +255,8 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -272,7 +292,7 @@ theorem MaterialKernelPatch.original_four_projection
     (R : (i : Fin 4) → Basis (Fin 96) ℝ (planes i)) (pick : Fin 2 ↪ Fin 96)
     (p₀ : Parameter×ChartSpace) (h₀ : p₀∈P.rawSource) (a₀ : FourCubicAxes piv planes) :
     let s₀ : Axes P piv planes := ((p₀.2,(P.rawRead p₀).2),a₀)
-    let hb := P.within_support (materialRawDecode p₀.1,p₀.2) h₀
+    let hb := P.within_support (materialRawDecode (n := n) p₀.1,p₀.2) h₀
     let W₀ := Forms b P s₀.1
     let C₀ := P.cubicCompression b p₀.1 s₀.1 hb imm
     let dirs := movingCubicDirection piv planes a₀
@@ -322,11 +342,12 @@ theorem MaterialKernelPatch.original_four_projection
     apply matched_material_dimension (by omega) hslots dimMark.le (le_refl (n/20))
     have h := (charts i).2.2
     rwa [hdim] at h
-  have joint := matchingDirections_charts m' V mark γ dir P.rawSource openΩ P.rawRead hF epi
+  have joint := matchingDirections_charts (p := RawDim) (d := D₄)
+    m' V mark γ dir P.rawSource openΩ P.rawRead hF epi
     hfee (fun i => (charts i).1) hm hγ hd
   refine ⟨N,openN,here,joint.mono ?_ (Subset.rfl) (fun _ h => h)⟩
   rintro ⟨q,y⟩ ⟨s,hs,hΩ,second,hfail,eqy⟩
-  let supp := P.within_support (materialRawDecode q,s.1.1) hΩ
+  let supp := P.within_support (materialRawDecode (n := n) q,s.1.1) hΩ
   have regs := P.cubic_active_register b g tail hf hκ geom floor numeric sw K O η installed s.1 supp
   obtain ⟨hr,hmix,hleft,hSchur,allbad⟩ := hfail
   obtain ⟨hM,hGr,hR,hI,⟨L,hL⟩,region,v,hv,hp,hσ,hgen,budget,erase,bad⟩ :=
@@ -366,15 +387,10 @@ theorem MaterialKernelPatch.all_four_projection
     obtain ⟨sp,mixed,_⟩ := fail
     exact P.original_four_projection b g tail imm hf hflag hsite hκ geom floor numeric sw K O η installed
       piv planes R pick (q,x) hq axes sp mixed
-  choose V openV inside chart using localCover
-  have covers : active⊆⋃ j : active,V j := fun y hy => mem_iUnion.mpr ⟨⟨y,hy⟩,inside ⟨y,hy⟩⟩
-  obtain ⟨L,c,sub⟩ := (HereditarilyLindelofSpace.isLindelof active).elim_countable_subcover V openV covers
-  letI : Countable L := c.to_subtype
-  have all := smoothImagesIn.iUnion (fun i : L => chart i.val)
-  apply all.mono _ (Subset.rfl) (fun _ h => h)
+  refine cubicProjectionOfLocal active (fun N => P.projectedFailures b piv planes R N imm)
+    (fun k => Fee k) localCover ?_
   rintro ⟨q,y⟩ ⟨s,_,hq,readSecond,fail,dir⟩
-  obtain ⟨j,hj,inside'⟩ := mem_iUnion₂.mp (sub (show s∈active from ⟨q,hq,readSecond,fail⟩))
-  exact mem_iUnion.mpr ⟨⟨j,hj⟩,s,inside',hq,readSecond,fail,dir⟩
+  exact ⟨s,⟨q,hq,readSecond,fail⟩,fun _ inside => ⟨s,inside,hq,readSecond,fail,dir⟩⟩
 
 end Patch
 
