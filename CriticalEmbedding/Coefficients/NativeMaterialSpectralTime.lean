@@ -244,7 +244,15 @@ theorem referenceSeedSpray
       (fun _ _ => ![Stress.fourHarmonicAccelerationColumn 0,
         Stress.fourHarmonicAccelerationVelocity 0])
       (fun _ _ => Stress.fourHarmonicAcceleration_readings.2.2.2.1 0)
-      (fun _ _ => rfl) (fun y i => by rw [hA]; exact seed₀.normal_rank y.1)
+      (fun _ _ => rfl) (fun y i => by
+        have nr (V : FourEnergy →L[ℝ] Amb) (eV : V = seed₀.columns y.1)
+            (hnV : ∀ u, V u ∈ normalSpace (I := IM) f y.1) :
+            3 ≤ Module.finrank ℝ (V.codRestrict (normalSpace (I := IM) f y.1) hnV).toLinearMap.range := by
+          subst V
+          exact seed₀.normal_rank y.1
+        exact nr (A i (id y)) (congrFun (congrFun hA i) (id y)) (by
+          rw [hA]
+          exact seed₀.normal y.1))
   exact ⟨normal, sm, initial, energy⟩
 
 variable {χ : RetainedSite n («D».beforePulse+1) → M → ℝ} {weight : Fin 4 → M → ℝ}
