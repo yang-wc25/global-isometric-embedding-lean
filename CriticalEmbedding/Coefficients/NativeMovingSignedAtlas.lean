@@ -291,17 +291,18 @@ theorem MaterialKernelPatch.moving_signed_patch_at
   let «π» := P.movingStressMarkMap b q a ha imm
   let v := P.movingStressRecovery b q a ha imm t.val (P.originalStressAnchor y.val.2.1)
   let τ := enc.symm v
-  have physical : «π» (t,enc τ)=y := by
-    change «π» (t,enc (enc.symm v))=y
-    rw [enc.apply_symm_apply]
-    exact P.movingStressMarkMap_decode b q a ha imm t y hit
+  have physical : «π» (t,enc τ)=y :=
+    (congrArg (fun u => «π» (t,u)) (enc.apply_symm_apply v)).trans
+      (P.movingStressMarkMap_decode b q a ha imm t y hit)
   have nonzero : τ≠0 := by
-    intro zero
-    have notZero : («π» (t,enc τ)).val.2.1.snd≠0 := by simpa only [physical] using nz
-    apply notZero
-    let nat := P.intrinsicStressAtMark b q a ha imm
-    change (nat (P.varyingStressEquiv b q a ha q a ha imm (enc.symm (enc τ)))).val=0
-    simp only [enc.symm_apply_apply,zero,map_zero,Submodule.coe_zero]
+    intro zτ
+    have nz' : («π» (t,enc τ)).val.2.1.snd≠0 :=
+      (congrArg (fun y' : Moving => y'.val.2.1.snd≠0) physical).mpr nz
+    let e := P.graphFrameEquiv b q a ha imm
+    let L := (e.symm.trans e).trans (P.intrinsicStressAtMark b q a ha imm)
+    have zero : L (enc.symm (enc τ)) = 0 :=
+      (congrArg L ((enc.symm_apply_apply τ).trans zτ)).trans L.map_zero
+    exact nz' (congrArg Subtype.val zero)
   obtain ⟨onto,chooseGroup⟩ := fiber
   obtain ⟨plane,pivot,dim,⟨F⟩⟩ := chooseGroup τ nonzero sign hsign
   obtain ⟨U,u,r,l,weakArray,col,op,hU,fixed,init,sm,sw,sc,fixedTables,physicalRows⟩ :=
