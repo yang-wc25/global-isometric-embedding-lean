@@ -721,7 +721,8 @@ theorem compact_observationReframe_first {X : Type*} [NormedAddCommGroup X] [Nor
     have hd : ContinuousAt diag x := continuousAt_id.prodMk continuousAt_id
     have along : ContinuousAt (fun z => fderiv ℝ joint (diag z)) x :=
       ContinuousAt.comp (f := diag) (g := fderiv ℝ joint) (x := x) h hd
-    exact along.norm.continuousWithinAt
+    have hn := ContinuousAt.norm (E := (X × X) →L[ℝ] Obs →L[ℝ] Obs) along
+    with_unfolding_all exact hn.continuousWithinAt
   obtain ⟨b,hb⟩ := compact.bddAbove_image hnorm
   let L := max 1 b
   refine ⟨L,zero_lt_one.trans_le (le_max_left _ _),?_⟩
@@ -1876,9 +1877,9 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 /-- The constant interfering covector is the third variable evaluated
 at one. The first and second variables carry the two fresh radii. -/
 def nativeRadialDetPolynomial (A B K : Matrix J J ℝ) : MvPolynomial (Fin 3) ℝ :=
-  (fun i j => MvPolynomial.C (B i j)*MvPolynomial.X 0+
+  Matrix.det (Matrix.of fun i j => MvPolynomial.C (B i j)*MvPolynomial.X (0 : Fin 3)+
     MvPolynomial.C (A i j)*MvPolynomial.X 1+
-    MvPolynomial.C (K i j)*MvPolynomial.X 2 : Matrix J J (MvPolynomial (Fin 3) ℝ)).det
+    MvPolynomial.C (K i j)*MvPolynomial.X 2)
 
 private theorem native_homogeneous_det {ι₀ : Type*} (P : Matrix J J (MvPolynomial ι₀ ℝ))
     (linear : ∀i j,(P i j).IsHomogeneous 1) : P.det.IsHomogeneous (Fintype.card J) := by
@@ -1892,6 +1893,7 @@ private theorem native_homogeneous_det {ι₀ : Type*} (P : Matrix J J (MvPolyno
 
 theorem nativeRadialDetPolynomial_homogeneous (A B K : Matrix J J ℝ) :
     (nativeRadialDetPolynomial A B K).IsHomogeneous (Fintype.card J) := by
+  unfold nativeRadialDetPolynomial
   apply native_homogeneous_det
   intro i j
   exact ((MvPolynomial.isHomogeneous_C_mul_X _ _).add
@@ -1915,7 +1917,7 @@ private theorem native_bivariate_ext {P Q : Polynomial (Polynomial ℝ)}
   simpa only [Polynomial.coeff_map,Polynomial.coe_evalRingHom] using p
 
 private def nativeRadialDetLine (A B : Matrix J J ℝ) : ℝ[X] :=
-  (fun i j=>Polynomial.C (A i j)+Polynomial.C (B i j)*Polynomial.X : Matrix J J ℝ[X]).det
+  Matrix.det (Matrix.of fun i j=>Polynomial.C (A i j)+Polynomial.C (B i j)*Polynomial.X)
 
 private theorem nativeRadialDetLine_eval (A B : Matrix J J ℝ) (t : ℝ) :
     (nativeRadialDetLine A B).eval t=(A+t • B).det := by
@@ -1925,6 +1927,11 @@ private theorem nativeRadialDetLine_eval (A B : Matrix J J ℝ) (t : ℝ) :
   ext i j
   simp [Matrix.map_apply,smul_eq_mul,mul_comm]
 
+private theorem native_second_coeff (p : ℝ[X]) :
+    p.derivative.derivative.eval 0 = 2 * p.coeff 2 := by
+  rw [← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_derivative,Polynomial.coeff_derivative]
+  norm_num <;> ring
+
 private theorem nativeRadialDetLine_second (A B : Matrix J J ℝ) :
     deriv (fun t => deriv (fun s : ℝ => (A+s • B).det) t) 0=
       2*(nativeRadialDetLine A B).coeff 2 := by
@@ -1932,7 +1939,7 @@ private theorem nativeRadialDetLine_second (A B : Matrix J J ℝ) :
   have f : (fun s : ℝ => (A+s • B).det)=(fun s => p.eval s) := funext (fun s=>(nativeRadialDetLine_eval A B s).symm)
   rw [f,show (fun t => deriv (fun s => p.eval s) t)=(fun t => p.derivative.eval t)
     from funext (fun t=>(p.hasDerivAt t).deriv),(p.derivative.hasDerivAt 0).deriv]
-  simp [Polynomial.coeff_derivative,p,mul_comm]
+  exact native_second_coeff p
 
 /-- Coefficient with the two outer exponents exhausting the determinant
 degree. Specializing the interfering variables has no effect on this
@@ -1947,13 +1954,16 @@ theorem nativeRadialDetPolynomial_top (A B K : Matrix J J ℝ) (two : 2≤Fintyp
   let Q := nativeRadialDetPolynomial A B K
   let line := nativeRadialDetLine A B
   let q : MvPolynomial (Fin 2) ℝ :=
-    (fun i j => MvPolynomial.C (B i j)*MvPolynomial.X 0+
-      MvPolynomial.C (A i j)*MvPolynomial.X 1 : Matrix J J (MvPolynomial (Fin 2) ℝ)).det
+    Matrix.det (Matrix.of fun i j => MvPolynomial.C (B i j)*MvPolynomial.X (0 : Fin 2)+
+      MvPolynomial.C (A i j)*MvPolynomial.X 1)
   have degree : Q.totalDegree≤2+(n₀-2) := by
     simpa only [show 2+(n₀-2)=n₀ by dsimp [n₀]; omega] using
       (nativeRadialDetPolynomial_homogeneous A B K).totalDegree_le
-  have homog : q.IsHomogeneous n₀ := native_homogeneous_det _ (fun i j=>
-    (MvPolynomial.isHomogeneous_C_mul_X _ _).add (MvPolynomial.isHomogeneous_C_mul_X _ _))
+  have homog : q.IsHomogeneous n₀ := by
+    dsimp only [q,n₀]
+    apply native_homogeneous_det
+    intro i j
+    exact (MvPolynomial.isHomogeneous_C_mul_X _ _).add (MvPolynomial.isHomogeneous_C_mul_X _ _)
   have dehom : MvPolynomial.aeval ![Polynomial.X,(1 : ℝ[X])] q=line := by
     dsimp only [q,line,nativeRadialDetLine]
     rw [AlgHom.map_det]
@@ -1981,7 +1991,10 @@ theorem nativeRadialDetPolynomial_top (A B K : Matrix J J ℝ) (two : 2≤Fintyp
     MvPolynomial.finSuccEquiv_coeff_coeff,←Polynomial.homogenize_eq_of_isHomogeneous homog dehom,
     Polynomial.coeff_homogenize,nativeRadialDetLine_second]
   have h : 2+(n₀-2)=n₀ := by dsimp [n₀]; omega
-  simp [h,line]
+  have second : (Finsupp.cons 2 (Finsupp.cons (n₀-2) (0 : Fin 0 →₀ ℕ))) (1 : Fin 2) = n₀-2 := by
+    change (Finsupp.cons 2 (Finsupp.cons (n₀-2) (0 : Fin 0 →₀ ℕ))) (Fin.succ (0 : Fin 1)) = n₀-2
+    simp
+  simp [second,h,line]
 
 /-- Rescaling the two surviving letters pays their actual multiplicities
 in the top determinant coefficient. The other letters only enter the
@@ -2013,7 +2026,7 @@ theorem nativeRadialDetPolynomial_weighted_top (A B K : Matrix J J ℝ)
   rw [nativeRadialDetPolynomial_top _ _ _ two]
   change deriv (fun t=>deriv f t) 0/2=_
   rw [second,nativeRadialDetLine_second]
-  have hp : p.derivative.derivative.eval 0=2*p.coeff 2 := by simp [Polynomial.coeff_derivative,mul_comm]
+  have hp := native_second_coeff p
   have power : a^n₀=a^(n₀-2)*a^2 := by rw [←pow_add,Nat.sub_add_cancel two]
   rw [hp,power]
   dsimp only [p,n₀]
@@ -2031,7 +2044,7 @@ private theorem native_line_second_fderiv {X : Type*} [NormedAddCommGroup X] [No
   rw [show (fun t=>deriv (fun s : ℝ=>F (u+s • v)) t)=(fun t=>fderiv ℝ F (path t) v) from funext df]
   have step := (((smooth.fderiv_right (m:=∞) (by simp)).differentiable (by simp) (path 0)).hasFDerivAt).comp_hasDerivAt 0 (hp 0)
   let e : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ v
-  simpa [path,e] using (e.hasFDerivAt.comp_hasDerivAt 0 step).deriv
+  simpa [path,e,Function.comp_def] using (e.hasFDerivAt.comp_hasDerivAt 0 step).deriv
 
 /-- The matrix in the registered kernel determinant, with the chart
 inclusion and the two bases already fixed. A pencil matrix entry is
@@ -2111,10 +2124,22 @@ theorem nativeRadialDetLine_corank_two (A E : Matrix J J ℝ) (F : Matrix J (Fin
       (fun i j=>Polynomial.C (G i j)) (fun i j=>Polynomial.C (V i j))
   let diag : J⊕Fin 2→ℝ[X] := Sum.elim (fun _=>1) (fun _=>Polynomial.X)
   have factor : nativeRadialDetLine center direction=Polynomial.X^2*top.det := by
-    have entry : (fun i j=>Polynomial.C (center i j)+Polynomial.C (direction i j)*Polynomial.X :
-        Matrix (J⊕Fin 2) (J⊕Fin 2) ℝ[X])=Matrix.of (fun i j=>diag i*top i j) := by
+    have entry : (Matrix.of fun i j => Polynomial.C (center i j) + Polynomial.C (direction i j) * Polynomial.X) =
+        Matrix.of (fun i j => diag i * top i j) := by
       ext i j
-      rcases i with i|i <;> rcases j with j|j <;> simp [top,diag,center,direction,mul_comm]
+      rcases i with i|i <;> rcases j with j|j
+      · change Polynomial.C (A i j) + Polynomial.C (E i j) * Polynomial.X =
+          1 * (Polynomial.C (A i j) + Polynomial.X * Polynomial.C (E i j))
+        rw [one_mul, mul_comm (Polynomial.C (E i j))]
+      · change Polynomial.C (0 : ℝ) + Polynomial.C (F i j) * Polynomial.X =
+          1 * (Polynomial.X * Polynomial.C (F i j))
+        rw [map_zero, zero_add, one_mul, mul_comm]
+      · change Polynomial.C (0 : ℝ) + Polynomial.C (G i j) * Polynomial.X =
+          Polynomial.X * Polynomial.C (G i j)
+        rw [map_zero, zero_add, mul_comm]
+      · change Polynomial.C (0 : ℝ) + Polynomial.C (V i j) * Polynomial.X =
+          Polynomial.X * Polynomial.C (V i j)
+        rw [map_zero, zero_add, mul_comm]
     rw [nativeRadialDetLine,entry,Matrix.det_mul_column,Fintype.prod_sum_type]
     simp [diag,Fin.prod_univ_two,pow_two]
   have eval : top.det.eval 0=A.det*V.det := by
@@ -2122,7 +2147,15 @@ theorem nativeRadialDetLine_corank_two (A E : Matrix J J ℝ) (F : Matrix J (Fin
     rw [RingHom.map_det]
     have atZero : (Polynomial.evalRingHom (0:ℝ)).mapMatrix top=Matrix.fromBlocks A (0 : Matrix J (Fin 2) ℝ) G V := by
       ext i j
-      rcases i with i|i <;> rcases j with j|j <;> simp [top,Matrix.map_apply]
+      rcases i with i|i <;> rcases j with j|j
+      · change Polynomial.eval 0 (Polynomial.C (A i j) + Polynomial.X * Polynomial.C (E i j)) = A i j
+        simp
+      · change Polynomial.eval 0 (Polynomial.X * Polynomial.C (F i j)) = (0 : ℝ)
+        simp
+      · change Polynomial.eval 0 (Polynomial.C (G i j)) = G i j
+        simp
+      · change Polynomial.eval 0 (Polynomial.C (V i j)) = V i j
+        simp
     rw [atZero,Matrix.det_fromBlocks_zero₁₂]
   rw [nativeRadialDetLine_second,factor,Polynomial.coeff_X_pow_mul',if_pos le_rfl,
     Nat.sub_self,Polynomial.coeff_zero_eq_eval_zero,eval]
@@ -2131,20 +2164,27 @@ open GlobalEmbedding.Upgrade in
 private def nativeSchurSourceCoordinates {X W : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
-    (B : X→L[ℝ]W) : B.range × B.ker ≃ₗ[ℝ] X where
+    (B : X→L[ℝ]W) : (B.range × B.ker) ≃ₗ[ℝ] X where
   toFun p := rankQRangeSection B p.1+(p.2:X)
   invFun x := (B.rangeRestrict x,rankQKernelProjection B x)
   map_add' p q := by simp <;> abel
   map_smul' t p := by simp [smul_add]
   right_inv x := by
     change rankQRangeSection B (B.rangeRestrict x) + (rankQKernelProjection B x : X) = x
-    simp
+    change rankQRangeSection B (B.rangeRestrict x) + (x - rankQRangeSection B (B.rangeRestrict x)) = x
+    abel
   left_inv p := by
-    apply Prod.ext
-    · apply Subtype.ext
+    have h : B.rangeRestrict (rankQRangeSection B p.1 + (p.2 : X)) = p.1 := by
+      apply Subtype.ext
       change B (rankQRangeSection B p.1+(p.2:X))=(p.1:W)
       rw [map_add,rankQRangeSection_apply,show B (p.2:X)=0 from p.2.property,add_zero]
-    · simp
+    apply Prod.ext
+    · exact h
+    · apply Subtype.ext
+      change (rankQRangeSection B p.1 + (p.2 : X)) -
+        rankQRangeSection B (B.rangeRestrict (rankQRangeSection B p.1 + (p.2 : X))) = (p.2 : X)
+      rw [h]
+      abel
 
 private theorem native_det_basis_factor {X W I K : Type*}
     [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K]
@@ -2258,7 +2298,9 @@ theorem native_pencil_hessian_of_normal_onto {X W E : Type*}
     rw [show (fun t=>deriv (fun s=>c*line.eval s) t)=fun t=>c*line.derivative.eval t
       from funext (fun t=>((line.hasDerivAt t).const_mul c).deriv),
       ((line.derivative.hasDerivAt 0).const_mul c).deriv]
-    simp [Polynomial.coeff_derivative,mul_comm]
+    rw [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_derivative,
+      Polynomial.coeff_derivative]
+    norm_num <;> ring
   rw [entire,twice,show 2*line.coeff 2=2 from f.symm.trans hh]
   exact mul_ne_zero hc (by norm_num)
 
@@ -2308,7 +2350,7 @@ theorem native_registered_hessian_quadratic_visible {V S N P : Type*}
     (ordinary : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp
       (mixedStressRieszPencil j C))) :
     let p := fun ξ => (nativeRegisteredPencilMatrix j β (fun i=>(rows i:S)) ξ).det
-    let Q := (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂.toQuadraticMap
+    let Q := LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂
     0<homogeneousCoefficientNorm (Q.comp chart.toLinearMap) := by
   intro p Q
   obtain ⟨v,hv⟩ := native_registered_hessian_direction j C β rows u kernel ordinary
@@ -2348,7 +2390,11 @@ theorem native_registered_hessian_continuous {V S : Type*}
   have slice : ContDiff ℝ ∞ (fun ξ=>F (z.1,ξ)) := smooth.comp (contDiff_const.prodMk contDiff_id)
   rw [←native_line_second_fderiv F smooth z w,
     ←native_line_second_fderiv (fun ξ=>F (z.1,ξ)) slice z.2 v]
-  have line (s:ℝ) : z+s • w=(z.1,z.2+s • v) := by ext <;> simp [w]
+  have line (s:ℝ) : z+s • w=(z.1,z.2+s • v) := by
+    apply Prod.ext
+    · change z.1 + s • (0 : J → S) = z.1
+      rw [smul_zero, add_zero]
+    · rfl
   simp only [line]
 
 open CriticalEmbedding.NewBatch01 in
@@ -2432,10 +2478,10 @@ theorem nativeRegisteredPencilMatrix_change {V S:Type*}
     let read := coordinatePencilOperator j ξ (ContinuousLinearMap.id ℝ S)
     simp only [Matrix.mul_apply]
     change read (β' l) (rows' i) = ∑ t, (∑ k, A i k * read (β t) (rows k)) * B t l
-    rw [changeCov l, map_sum, ContinuousLinearMap.sum_apply]
+    rw [changeCov l, _root_.map_sum, ContinuousLinearMap.sum_apply]
     apply Finset.sum_congr rfl
     intro t _
-    rw [map_smul, ContinuousLinearMap.smul_apply, changeRows i, map_sum]
+    rw [map_smul, ContinuousLinearMap.smul_apply, changeRows i, _root_.map_sum]
     simp only [map_smul, smul_eq_mul]
     exact mul_comm _ _
   rw [mat,Matrix.det_mul,Matrix.det_mul]
@@ -2449,7 +2495,7 @@ theorem native_registered_hessian_change_price {W V:Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     (chart:(ℝ×W)≃L[ℝ]V) (p q:V→ℝ) (sm:ContDiff ℝ ∞ p) (L:ℝ)
     (eqn:∀ξ,q ξ=L*p ξ) (u:V) :
-    let quat:=fun (f:V→ℝ)=>(fderiv ℝ (fderiv ℝ f) u).toLinearMap₁₂.toQuadraticMap
+    let quat:=fun (f:V→ℝ)=>LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ f) u).toLinearMap₁₂
     homogeneousCoefficientNorm ((quat q).comp chart.toLinearMap)=
       |L| * homogeneousCoefficientNorm ((quat p).comp chart.toLinearMap) := by
   intro quat
@@ -2890,8 +2936,8 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
     hw₀.2.2.1.continuousAt 0
   have hcenterRead : (ξ (o,t₀),realRowsOfChart (r (cut (o,t₀))) (g (o,t₀)) 0)
       = (u,(b 0 : StrongDual ℝ V)) := by
-    rw [hg₀,realRowsOfChart_zero,(hcenter t₀).2]
-    exact Prod.ext (hcenter t₀).1 rfl
+    rw [hg₀,realRowsOfChart_zero]
+    exact Prod.ext (hcenter t₀).1 (congrFun (hcenter t₀).2 0)
   have keepNear : ∀ᶠ z : Y in 𝓝 (o,t₀), (ξ z,realRowsOfChart (r (cut z)) (g z) 0) ∈ keep :=
     by
       have mem : keep ∈ 𝓝 (ξ (o,t₀),realRowsOfChart (r (cut (o,t₀))) (g (o,t₀)) 0) := by
@@ -2942,7 +2988,7 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
   have hgeo (t : ℝ) (ht : t ∈ Icc L R) := by
     have htpos : 0 < t := (hl.trans (hlL.trans hL₀)).trans_le ht.1
     have htE : t < E := (ht.2.trans_lt (hR₀.trans (hRr.trans hr))).trans_le (min_le_right _ _)
-    have hz : (y,t) ∈ Metric.ball (o,0) E := by
+    have hz : (y,t) ∈ Metric.ball (o,(0:ℝ)) E := by
       simpa only [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,sub_zero,abs_of_pos htpos] using
         max_lt (hyd.trans_lt hrE) htE
     exact hball hz
@@ -3264,7 +3310,7 @@ theorem native_pair_radial (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃
       simp [f,fullShapeJetTable,fullShapeJetTableFor,smul_smul,hc]
     · ext t k
       simp [f,fullShapeJetTable,fullShapeJetTableFor,metricRowCoefficient,mixedStressCovector,
-        ContinuousLinearMap.comp_apply,smul_smul,hc,mul_assoc,mul_left_comm,mul_comm]
+        ContinuousLinearMap.comp_apply,smul_smul,hc,mul_assoc,mul_left_comm,mul_comm] <;> rfl
   unfold nativePhysicalPair
   simp only [tab,openedRightTable_real_smul,f]
 
@@ -3320,12 +3366,12 @@ theorem native_sample_radial (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S �
       intro q hq
       have hz := (mem_mixedStressPencil_ker_iff j C u (b i)).mp (right i) q hq
       simpa [mixedStressCovector,ContinuousLinearMap.comp_apply] using
-        congrArg (fun x : ℝ => a * (c * x)) hz
+        congrArg (fun x : ℝ => c * (a * x)) hz
     · intro i
       refine ⟨C.ker.smul_mem _ (left i).1,fun v => ?_⟩
       have hz := (left i).2 v
       simpa [mixedStressCovector,ContinuousLinearMap.comp_apply] using
-        congrArg (fun x : ℝ => a * (c⁻¹ * x)) hz
+        congrArg (fun x : ℝ => c⁻¹ * (a * x)) hz
     · intro hirr
       apply native_gaussian_correction_at_irrational e (a • u) X (a • F) (a • H) sym' prod' pos'
         (gramEq.symm ▸ gram.smul ha)
@@ -3342,7 +3388,8 @@ theorem native_sample_radial (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S �
     have cross : gramCross Z' = a * gramCross Z := by
       simp [gramCross,gscale,Complex.smul_im]
     have det : gramDet Z' = a^2 * gramDet Z := by
-      simp [gramDet,gscale,Matrix.det_fin_two,Complex.real_smul,Complex.mul_re,Complex.sub_re] <;> ring
+      simp only [gramDet,gscale,Matrix.det_fin_two,Matrix.smul_apply,Complex.real_smul,
+        Complex.mul_re,Complex.mul_im,Complex.sub_re,Complex.ofReal_re,Complex.ofReal_im] <;> ring
     change spectralRatio (gramCross Z') (gramDet Z') = spectralRatio (gramCross Z) (gramDet Z)
     rw [cross,det,native_spectral_ratio_radial a _ _ ha]
 
@@ -3576,8 +3623,10 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
       change pencil (chart (1,y))=pencil (chart (1,0))+pencil (chart (0,y))
       rw [←map_add,←map_add]
       simp
+    have linearPart : HasFDerivAt (fun y => Aθ 0 + tangent y) tangent θ :=
+      tangent.hasFDerivAt.const_add (Aθ 0)
     have hd : HasFDerivAt Aθ tangent θ :=
-      (tangent.hasFDerivAt.const_add (Aθ 0)).congr_of_eventuallyEq (Eventually.of_forall affine)
+      linearPart.congr_of_eventuallyEq (Eventually.of_forall affine)
     have hschur := (rankQSchur_hasFDerivAt_self (Aθ θ)).comp θ hd
     have ontoSchur := (schurAt θ hxU.2).1
     change Function.Surjective (fderiv ℝ (fun y=>rankQSchur (Aθ θ) (Aθ y)) θ) at ontoSchur
@@ -3599,7 +3648,9 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
       ((congrArg (fun u : StrongDual ℝ V =>
         nativePhysicalRatio j metric e C₀ d₀ u (b (y t₀)) (Q (y t₀)) (H (y t₀))) hcenterAngle).trans hit)
   refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,?_,hphase,hbSmooth,hQSmooth,hHSmooth,hbaseΨ ▸ hHaar,?_⟩
-  · rw [← hbaseΨ,hb₀,hcenterAngle]
+  · rw [← hbaseΨ,hb₀]
+    change (ξ (v₀,Ψ (x t₀)),(b ∘ y) t₀ 0) ∈ keep
+    rw [hcenterAngle]
     exact keepHit
   intro p hp C hC «D» hD
   obtain ⟨hg,hreg,hq,hb,hQ,hcorrection⟩ := hmarks p hp C hC «D» hD
@@ -3660,6 +3711,12 @@ theorem NativeCellOrdinaryWindow.mono {r:ℕ} {j:S≃ₗ[ℝ]SymmetricSquare V} 
   exact ⟨measure.mono sub le,β,rows,v,κ,pos,fun w hw=>
     ⟨(price w (sub hw)).1,fun a ha small t ht=>(price w (sub hw)).2 a ha (small.trans le) t ht⟩⟩
 
+private abbrev nativeSecondChartNorm {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (other : (ℝ × X) ≃L[ℝ] Y) (Q : QuadraticForm ℝ Y) : ℝ :=
+  homogeneousCoefficientNorm (Q.comp other.toLinearMap)
+
 /-- The second fresh angle may come from another named chart. For each
 such chart a single coefficient floor works on the entire first box. -/
 theorem NativeCellOrdinaryWindow.second_chart {r:ℕ} {j:S≃ₗ[ℝ]SymmetricSquare V} {C₀:Shape}
@@ -3672,8 +3729,8 @@ theorem NativeCellOrdinaryWindow.second_chart {r:ℕ} {j:S≃ₗ[ℝ]SymmetricSq
       ∀w∈U,(rankQBlockA C₀ w.2.1).IsInvertible ∧ ∀a:ℝ,0≤a→a≤radius→∀t∈L,
         let p := fun ξ=>(nativeRegisteredPencilMatrix j β (fun i=>rankQKernelGraph C₀ w.2.1 (rows i)) ξ).det
         let u := chart (1,c.angle (w,c.sectionPoint w+a • t))
-        let Q := (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂.toQuadraticMap
-        floorValue ≤ homogeneousCoefficientNorm (Q.comp other.toLinearMap) := by
+        let Q := LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂
+        floorValue ≤ nativeSecondChartNorm other Q := by
   obtain ⟨_,β,rows,v,κ,hκ,paid⟩:=paid
   refine ⟨β,rows,?_⟩
   intro P' _ _ _ other
@@ -3702,6 +3759,7 @@ theorem NativeCellQuadraticWindow.scaled_prices {r : ℕ}
           ENNReal.ofReal ((a ^ finrank ℝ (NativeMarkSource r c.d))⁻¹) *
           ENNReal.ofReal (C*t^((m:ℝ)⁻¹)) := by
   obtain ⟨center,δ,_,_,inside,p₀,b,inRaw,prices⟩ := paid
+  letI : ProperSpace Raw := FiniteDimensional.proper ℝ _
   obtain ⟨C,ε,m,hC,hε,hm,price⟩ := prices _ (isCompact_closedBall p₀ b) Subset.rfl
   refine ⟨C,ε,m,hC,hε,hm,?_⟩
   intro v hv a ha small Q unitQ t ht hεt
@@ -3713,9 +3771,12 @@ theorem NativeCellQuadraticWindow.scaled_prices {r : ℕ}
       rintro u ⟨hul,hq⟩
       exact ⟨inside v hv a ha.le small u hul,hq⟩
     _ = ENNReal.ofReal ((a ^ finrank ℝ (NativeMarkSource r c.d))⁻¹) * μ bad := by
+      letI : MeasurableAdd (NativeMarkSource r c.d) := by
+        constructor <;> intro u <;> apply Continuous.measurable <;>
+          first | exact continuous_const.add continuous_id | exact continuous_id.add continuous_const
       rw [Measure.addHaar_preimage_smul μ ha.ne',measure_preimage_add,
         abs_of_nonneg (inv_nonneg.mpr (pow_nonneg ha.le _))]
-    _ ≤ _ := mul_le_mul_left' (price v (inRaw hv) Q unitQ t ht hεt) _
+    _ ≤ _ := mul_le_mul_right (price v (inRaw hv) Q unitQ t ht hεt) _
 
 private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
@@ -3772,7 +3833,7 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
     simpa only [H₂,cur,o,openedKernelGraph_self] using hv
   let κ₀ := |H₂ (o,z₀)|/2
   have posκ : 0<κ₀ := half_pos (abs_pos.mpr atCenter)
-  have strict : κ₀<|H₂ (o,z₀)| := half_lt_self (abs_pos.mpr atCenter)
+  have strict : κ₀ < |H₂ (o,z₀)| := half_lt_self (abs_pos.mpr atCenter)
   have pivot : (rankQBlockA C₀ C₀).IsInvertible := by
     rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
   let readShape := fun w : Raw × NativeMarkSource r d => w.1.2.1
@@ -3792,7 +3853,7 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
   have fcont : ContinuousAt freq (o,z₀) := s.chart.continuous.continuousAt.comp
     (continuousAt_const.prodMk (hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hcenter))).continuousAt)
   have nearPrice : ∀ᶠ w:Raw×NativeMarkSource r d in 𝓝 (o,z₀),
-      (rankQBlockA C₀ w.1.2.1).IsInvertible ∧ κ₀<|H₂ w| :=
+      (rankQBlockA C₀ w.1.2.1).IsInvertible ∧ κ₀ < |H₂ w| :=
     pivots.and (((native_registered_hessian_continuous j β v).continuousAt.comp
       (graph.prodMk fcont)).abs.eventually (Ioi_mem_nhds strict))
   obtain ⟨finalRadius, posRadius, small, bound, contained, inU, stays, prices⟩ :=
@@ -3880,7 +3941,7 @@ theorem weak_native_sampled_stress_window_with_quadratics {r : ℕ} (hr : 4 ≤ 
     ‖nativeWeakRightRead j metric (weak w.1) w.2.1.2.1 (ξ w.2) (c.right w.2 0)‖
   obtain ⟨on,hz,_,_,_,sg,_,_,_,_,hang,_,_,_⟩ := works o (Metric.mem_ball_self hδ)
   have centerSign : 0 < c.stressValue j s.chart o (s.stress : S) s.sign := by
-    simpa only [NativeMarkedCell.stressValue, openedKernelGraph_self] using sg
+    simpa only [NativeMarkedCell.stressValue,o,openedKernelGraph_self] using sg
   have centerNorm : 0 < readAt (x, w₀) := norm_pos_iff.mpr (show
     nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0) ≠ 0 from centerWeak)
   have hξ : ContinuousAt ξ w₀ :=
@@ -4220,8 +4281,8 @@ def RegisteredHessianPrice (k:T.centers) (β:Basis (Fin n) ℝ (StrongDual ℝ M
     (T.window k) ρ,(rankQBlockA C₀ w.2.1).IsInvertible ∧ ∀a:ℝ,0≤a→a≤ρ→∀t∈L key c.d,
       let p := fun ξ=>(nativeRegisteredPencilMatrix j β (fun l=>rankQKernelGraph C₀ w.2.1 (rows l)) ξ).det
       let u := (T.source k.val).chart (1,c.angle (w,c.sectionPoint w+a • t))
-      let Q := (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂.toQuadraticMap
-      2*κ≤homogeneousCoefficientNorm (Q.comp other.toLinearMap)
+      let Q := LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂
+      2*κ≤nativeSecondChartNorm other Q
 
 /-- The first chosen angular sheet gives a uniform Hessian coefficient
 floor in each second chart, for the determinant in its actual moving
@@ -4239,8 +4300,8 @@ theorem registered_hessian_window (paid:T.QuadraticWindows) (k:T.centers) :
         ∀a:ℝ,0≤a→a≤ρ→∀t∈L key sheet.d,
           let p := fun ξ=>(nativeRegisteredPencilMatrix j β (fun m=>rankQKernelGraph C₀ w.2.1 (rows m)) ξ).det
           let u := orig.chart (1,sheet.angle (w,sheet.sectionPoint w+a • t))
-          let Q := (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂.toQuadraticMap
-          floorValue ≤ homogeneousCoefficientNorm (Q.comp other.toLinearMap) := by
+          let Q := LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) u).toLinearMap₁₂
+          floorValue ≤ nativeSecondChartNorm other Q := by
   exact (paid k).second_chart
 
 theorem registered_hessian_prices (paid:T.QuadraticWindows) (k:T.centers) :
@@ -4250,8 +4311,8 @@ theorem registered_hessian_prices (paid:T.QuadraticWindows) (k:T.centers) :
   obtain ⟨β,rows,window⟩ := T.registered_hessian_window paid k
   refine ⟨β,rows,?_⟩
   intro W _ _ _ other
-  obtain ⟨floorValue,hλ,fit⟩:=window other
-  refine ⟨floorValue/2,half_pos hλ,?_⟩
+  obtain ⟨floorValue,floorPos,fit⟩:=window other
+  refine ⟨floorValue/2,half_pos floorPos,?_⟩
   intro w hw
   refine ⟨(fit w hw).1,?_⟩
   intro a ha small t ht
@@ -4305,7 +4366,7 @@ theorem QuadraticCellPrice.weaken {T : ReferenceOutputRoom.SamplingTemplate i j 
     T.QuadraticCellPrice k C' ε' m' := by
   intro v hv a ha small Q hQ t ht lt
   apply (paid v hv a ha small Q hQ t ht (lt.trans_le cap)).trans
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   calc
     C * t^((m:ℝ)⁻¹) ≤ C * t^((m':ℝ)⁻¹) := by
@@ -4331,7 +4392,10 @@ theorem shapePivotRadius_smaller (paid : T.QuadraticWindows)
   obtain ⟨_,_,_,_,_,_,pivot⟩ := paid k
   let jet := outputOrbitJet (i.jet angular)
   exact (pivot (z.val,(B₁,jet z.val)) ⟨z,hz,by simp [T.positive.le],
-    close,by simp [jet,T.positive.le]⟩).1
+    close,by
+      change ‖jet z.val - jet z.val‖ ≤ ρ
+      rw [sub_self, norm_zero]
+      exact T.positive.le⟩).1
 
 #print axioms ShapePivotRadius
 #print axioms shapePivotRadius_smaller
