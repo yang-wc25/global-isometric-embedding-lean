@@ -5333,6 +5333,43 @@ theorem solve_terminal_common_normal_at_exit
 #print axioms fourth_meanReady_of_common_normal_means
 #print axioms solve_terminal_common_normal_at_exit
 
+/-- The normal field may have been purchased only at the final width,
+as in the radial construction.  Transport the earlier nonzero modes to
+that width before inserting the mean.  Each fee is rescaled just once. -/
+theorem solve_terminal_normal_with_earlier_modes
+    {r m : ℕ} {cost : NativeGridSeedCosts}
+    (receipt : CommonGridFourthNormalMeans cost site phase wave r m U V Z)
+    (movement : (cost.meanMovement 2:ℝ) ≤ 3) (comparison : (cost.meanError 2:ℝ) ≤ 3)
+    (δ : ℝ) (fit : site.δ ≤ δ)
+    (data : QuarticComponentData n idx G.count) (read : ∀ a, G.reads data a)
+    (modes : Fin G.count → QuarticModeField n M)
+    (ready : ∀ a, data.ModeReady site.chart site.obs site.reference site.σ δ m a (modes a))
+    (one : quarticModeBill (live) 3 m (data.exitPrices δ site.δ)
+      (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1))
+    (many : quarticModeBill (live) 3 m (data.exitPrices δ site.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card)) :
+    QuarticComponentSolve site.chart site.obs 3
+      (mixedLowerForcing site.demand U.weight V.weight Z.weight 2)
+      site.reference m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 5 5
+      {QuarticWeight.fromComponents data.wavelength (finiteNormalMean Finset.univ receipt.means) modes} := by
+  have hw : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  let priced := data.exitPrices δ site.δ
+  have same : priced.exitPrices site.δ site.δ = priced := by
+    simp [QuarticComponentData.exitPrices,div_self hw.ne']
+  refine solve_terminal_common_normal_at_exit site phase wave G receipt movement comparison
+    site.δ hw le_rfl priced read modes ?_ ?_ ?_
+  · intro a b z hz
+    refine ⟨exit_native hw fit (ready a b z hz).1,?_⟩
+    intro k hk u v
+    obtain ⟨g⟩ := (ready a b z hz).2 k hk u v
+    exact ⟨⟨g.transport,exit_jet hw (hw.trans_le fit) g.jet,g.nonzero,g.demodulated⟩⟩
+  · rw [same]
+    exact one
+  · rw [same]
+    exact many
+
+#print axioms solve_terminal_normal_with_earlier_modes
+
 /-- Trimming inactive cells and rescaling the derivative prices commute.
 The same observations and the same active sets pay for every order. -/
 private theorem windowBill_exit_of_bill {L : Site} {i : Fin 3}
