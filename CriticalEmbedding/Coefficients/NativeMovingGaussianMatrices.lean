@@ -260,7 +260,7 @@ private theorem MaterialKernelPatch.matrixNormal_same
     (packetStratumRows names basis (Hold (sprayMark ord v)).toLinearMap R).toContinuousLinearMap L
   exact congrArg atRow (matrix_residual_eq «D» raw z sf ds ord radius B v p q same)
 
-private theorem transport_triple {A B C D : Type*} (f : A → B → C → D)
+private theorem transport_triple {A B C R : Type*} (f : A → B → C → R)
     {a a' : A} {b b' : B} {c c' : C} (ha : a=a') (hb : b=b') (hc : c=c') :
     f a b c=f a' b' c' := by
   cases ha
