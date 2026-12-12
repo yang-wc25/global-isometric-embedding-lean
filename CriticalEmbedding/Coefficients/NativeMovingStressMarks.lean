@@ -209,9 +209,9 @@ def MaterialKernelPatch.movingStressMarkMap (q : Parameter) (a : ChartSpace) (ha
   let k := NativeAt t.2
   ⟨(t.1,(TotalSpace.mk' SF (E := fun x : M => Old x) k.1 Q.val,k.2)),Q.property⟩
 
+set_option maxHeartbeats 1000000 in
 /-- Read back the numerical coordinate of every tensor in an admitted
 moving chart, and in particular that of the center itself. -/
-set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.movingStressMarkMap_recover (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (w : P.rawSource × Coords q a ha imm) :
     let y := P.movingStressMarkMap b q a ha imm w
@@ -221,14 +221,14 @@ theorem MaterialKernelPatch.movingStressMarkMap_recover (q : Parameter) (a : Cha
   let hs := P.within_support (materialRawDecode (n := n) t.1,t.2) w.1.property
   have eq : P.originalStressAnchor y.val.2.1=P.movingStressChart b q a ha imm t w.2 :=
     (P.originalStressAnchor_apply t.2 hs y.val.2.1.snd).trans (P.movingStressChart_read b q a ha imm t w.1.property w.2)
-  rw [eq]
-  exact ProbeRetraction.retract_left (NativeNormalCoefficients.coordinatePairing StressModel)
+  exact (congrArg (P.movingStressRecovery b q a ha imm t) eq).trans
+    (ProbeRetraction.retract_left (NativeNormalCoefficients.coordinatePairing StressModel)
     NativeNormalCoefficients.coordinatePairing_pos (P.movingStressChart b q a ha imm t)
-    (P.movingStressChart_injective b q a ha imm t w.1.property) w.2
+    (P.movingStressChart_injective b q a ha imm t w.1.property) w.2)
 
+set_option maxHeartbeats 1000000 in
 /-- A base lift represents the whole original kernel above that base.
 Both the tensor and its raw parameter agree, including at pulse endpoints. -/
-set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.movingStressMarkMap_decode (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) (y : Moving) (hit : Place t.val=Foot y) :
     P.movingStressMarkMap b q a ha imm (t,P.movingStressRecovery b q a ha imm t.val (P.originalStressAnchor y.val.2.1))=y := by
@@ -248,22 +248,23 @@ theorem MaterialKernelPatch.movingStressMarkMap_decode (q : Parameter) (a : Char
   let native := P.intrinsicStressAtMark b t'.1 t'.2 t.property imm
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
   let v' := enc (e.symm (native.symm Q))
-  have tensor : native (e (enc.symm v'))=Q := by simp only [v',enc.symm_apply_apply,e.apply_symm_apply,native.apply_symm_apply]
+  have tensor : native (e (enc.symm v'))=Q := by
+    exact (congrArg (fun a => native (e a)) (enc.symm_apply_apply (e.symm (native.symm Q)))).trans
+      ((congrArg native (e.apply_symm_apply (native.symm Q))).trans (native.apply_symm_apply Q))
   let «π» := P.movingStressMarkMap b q a ha imm
   let target : Moving := ⟨(t'.1,(TotalSpace.mk' SF (E := fun u : M => Old u) k.1 v,k.2)),mem⟩
   have fwd : «π» (t,v')=target := by
     apply Subtype.ext
     exact congrArg (fun S : NativeKer radius B (materialRawDecode (n := n) t'.1) k =>
       (t'.1,(TotalSpace.mk' SF (E := fun u : M => Old u) k.1 S.val,k.2))) tensor
-  have recovered := P.movingStressMarkMap_recover b q a ha imm (t,v')
-  change P.movingStressRecovery b q a ha imm t.val (P.originalStressAnchor («π» (t,v')).val.2.1)=v' at recovered
-  rw [fwd] at recovered
-  change «π» (t,P.movingStressRecovery b q a ha imm t.val (P.originalStressAnchor target.val.2.1))=target
-  rw [recovered,fwd]
+  let read := fun y : Moving => P.movingStressRecovery b q a ha imm t.val (P.originalStressAnchor y.val.2.1)
+  have recovered : read target = v' :=
+    (congrArg read fwd.symm).trans (P.movingStressMarkMap_recover b q a ha imm (t,v'))
+  exact (congrArg (fun z => «π» (t,z)) recovered).trans fwd
 
+set_option maxHeartbeats 1000000 in
 /-- A genuine continuous local right section, joint in the physical
 mark, tensor, and original raw parameter. -/
-set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.moving_stress_mark_section (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (w : P.rawSource × Coords q a ha imm) :
     LocalMarkSectionAt (P.movingStressMarkMap b q a ha imm) w := by
@@ -281,7 +282,8 @@ theorem MaterialKernelPatch.moving_stress_mark_section (q : Parameter) (a : Char
   have sectionAt := local_section_on_open (fun t : Parameter×ChartSpace => Place t)
     P.raw_submersion.1 w.1 spec
   have ca : ContinuousAt (fun y : Moving => P.originalStressAnchor y.val.2.1) y₀ :=
-    (P.originalStressAnchor_continuousAt y₀.val.2.1 (P.anchor_mem _ hs)).comp pr.continuousAt
+    ContinuousAt.comp (f := fun y : Moving => y.val.2.1) (x := y₀)
+      (P.originalStressAnchor_continuousAt y₀.val.2.1 (P.anchor_mem w.1.val.2 hs)) pr.continuousAt
   exact fixed_section_from_recovery «π» (fun t : P.rawSource => Place t.val) foot w sectionAt co rfl
     (fun t : P.rawSource => P.movingStressRecovery b q a ha imm t.val)
     ((P.movingStressRecovery_smooth b q a ha imm).continuousOn.comp_continuous
@@ -289,9 +291,9 @@ theorem MaterialKernelPatch.moving_stress_mark_section (q : Parameter) (a : Char
     (fun y : Moving => P.originalStressAnchor y.val.2.1) ca
     (P.movingStressMarkMap_recover b q a ha imm w) (P.movingStressMarkMap_decode b q a ha imm)
 
+set_option maxHeartbeats 1000000 in
 /-- Track each actual stress in the tensor bundle while moving the
 raw parameter. No differentiability of a pulse inverse is needed. -/
-set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.movingStressMarkMap_continuous (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Continuous (P.movingStressMarkMap b q a ha imm) := by
   let X := P.rawSource × Coords q a ha imm
