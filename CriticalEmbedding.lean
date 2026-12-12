@@ -27826,6 +27826,177 @@ private theorem ReachedGaussianPartition.registered_trim_at_room
   obtain ⟨y,hy,rfl⟩ := live
   rwa [e.left_inv (support hy)]
 
+section RadialGaussianSource
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+
+private theorem registered_masked_positions {site : Site} (B : FixedGaussianMaterial site)
+    (a : M → ℝ) (sm : ContDiff ℝ ∞ (materialChartPart B.chart a)) :
+    let T := B.masked (materialChartPart B.chart a) sm
+    (fun x => a x • B.onManifold B.nativeReal x) = T.onManifold T.nativeReal ∧
+    (fun x => a x • B.onManifold B.nativeImag x) = T.onManifold T.nativeImag := by
+  intro T
+  have atChart (x : M) (hx : x ∈ B.chart.source) : materialChartPart B.chart a (B.chart x) = a x := by
+    exact materialChartPart_on_source B.chart a hx
+  constructor
+  · funext x
+    change a x • B.chart.source.indicator (B.nativeReal ∘ (B.chart : M → X)) x =
+      B.chart.source.indicator (T.nativeReal ∘ (B.chart : M → X)) x
+    by_cases hx : x ∈ B.chart.source
+    · simp only [Set.indicator_of_mem hx,Function.comp_apply, T,
+        (B.masked_positions (materialChartPart B.chart a) sm (B.chart x)).1,atChart x hx]
+    · simp only [Set.indicator_of_notMem hx,smul_zero]
+  · funext x
+    change a x • B.chart.source.indicator (B.nativeImag ∘ (B.chart : M → X)) x =
+      B.chart.source.indicator (T.nativeImag ∘ (B.chart : M → X)) x
+    by_cases hx : x ∈ B.chart.source
+    · simp only [Set.indicator_of_mem hx,Function.comp_apply, T,
+        (B.masked_positions (materialChartPart B.chart a) sm (B.chart x)).2,atChart x hx]
+    · simp only [Set.indicator_of_notMem hx,smul_zero]
+
+theorem ReachedGaussianPartition.charged_grid_atomic_intensity_le (order p J:ℕ) (C:ℝ)
+    (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+    (d w:{t:ℝ//0<t}) (small:(d:ℝ)≤w)
+    (c:X) (hc:c∈(E₀.equation R i).domain) (fees:ℕ→ℝ×ℝ)
+    (source:∀j≤p,WeightedJetBound (J-j) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2)
+    (μcap sheetCap:ℝ≥0) (hm:(E₀.gaussian R order i).law₀.real univ≤μcap)
+    (hs:((R i.val).packet.density a:ℝ)≤sheetCap)
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l:Fin atoms.count) :
+    atoms.weight l*(((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)) ≤
+      (Real.sqrt μcap*Real.sqrt ((sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees))^2 := by
+  have mass : atoms.weight l≤μcap := (Finset.single_le_sum (s:=Finset.univ)
+    (fun j _=>(atoms.positive j).le) (Finset.mem_univ l)).trans (atoms.mass.le.trans hm)
+  let coef:=fun j:ℕ=>(E₀.sharedTargets R order C j).densityRead R E₀ order j C i a c
+  have one : (d:ℝ)/(w:ℝ)≤1 := (div_le_one w.property).mpr small
+  have point (j : Fin (p+1)) : (d:ℝ)^j.val*coef j.val≤|(fees j.val).2| := by
+    have h := (source j.val (Nat.le_of_lt_succ j.isLt)).2 0 (Nat.zero_le _) c hc
+    have weight : |(w:ℝ)^j.val*coef j.val|≤(fees j.val).2 := by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,smul_eq_mul,coef] using h
+    calc
+      _ ≤ |(d:ℝ)^j.val*coef j.val| := le_abs_self _
+      _ = ((d:ℝ)/(w:ℝ))^j.val*|(w:ℝ)^j.val*coef j.val| := by
+        rw [abs_mul,abs_mul,abs_pow,abs_pow,abs_of_pos d.property,abs_of_pos w.property,div_pow]
+        field_simp [pow_ne_zero j.val w.property.ne'] <;> ring
+      _ ≤ |(w:ℝ)^j.val*coef j.val| :=
+        mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ (div_nonneg d.property.le w.property.le) one)
+      _ ≤ _ := weight.trans (le_abs_self _)
+  have strength : E₀.actualStrength R order p C i a d c≤physicalDensityPolynomialFee p 0 fees := by
+    simpa only [ReachedGaussianPartition.actualStrength,physicalDensityPolynomialFee,coef,pow_zero,one_pow,one_mul]
+      using Finset.sum_le_sum (s:=Finset.univ) (fun j _=>point j)
+  have nonneg : 0≤physicalDensityPolynomialFee p 0 fees := by
+    unfold physicalDensityPolynomialFee
+    exact Finset.sum_nonneg (fun _ _=>by positivity)
+  rw [mul_pow,Real.sq_sqrt μcap.property,Real.sq_sqrt (mul_nonneg sheetCap.property nonneg)]
+  exact mul_le_mul mass (mul_le_mul hs (max_le nonneg strength) (le_max_left _ _) sheetCap.property)
+    (mul_nonneg ((R i.val).packet.density a).property (le_max_left _ _)) μcap.property
+
+
+set_option maxHeartbeats 8000000 in
+/-- Read an actual node of the charged primary. No new angular draw is made. -/
+theorem ReachedGaussianPartition.registered_source_cell
+    (order p N : ℕ) (C : ℝ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (cut : (R i.val).ground.cut = physicalGroundCutoff n)
+    (rate value : ℝ) (positive : 0 < rate) (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (small : h₀ ≤ 1) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (w : Pos) (within : Real.sqrt (h₀^x) ≤ (w:ℝ)) (bumps : E₀.PhysicalBumps R w)
+    (c : X) (hc : c ∈ (E₀.equation R i).domain) (jac : ℝ) (jp : 0 ≤ jac)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j : Fin atoms.count) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let U := atoms.positions (E₀.chargedBandPrimary R order p C par band i a d jac c)
+    let t := atoms.weight j*(((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c))
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas
+      ⟨site.window,site.closed,site.inside⟩ (N+1)*((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    ∃ B : FixedGaussianMaterial site,
+    let T := B.masked mask ((E₀.amplitude_data R).2.2.1 i).1
+    T.source = owner i.val ∧ T.center = c ∧ T.width = d ∧
+    T.frequency = ((G.menu a).mark (atoms.point j) ((d:ℝ),c)).frequency ∧
+    T.chart.symm '' T.body ⊆ tsupport (E₀.amplitude R i) ∧
+    (∀ y ∈ T.body, ∀ k, |(y-c) k| ≤ (d:ℝ)*(3/h₀^par.β)) ∧
+    U.realPosition j = (Real.sqrt jac*Real.sqrt t) • T.onManifold T.nativeReal ∧
+    U.imagPosition j = (Real.sqrt jac*Real.sqrt t) • T.onManifold T.nativeImag ∧
+    ∃ raw : SampledGaussianMaterial T.chart T.body (T.onManifold T.nativeReal) (T.onManifold T.nativeImag)
+        (T.extension.phase ∘ (T.chart.symm : X → M)) (((T.width:ℝ))^2) N,
+      (raw.profile:ℝ) = tariff ∧ ‖raw.frequency‖ ≤ value := by
+  intro G d U t mask tariff
+  let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+  let plan := Q.plan a
+  let θ := atoms.point j
+  have good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+    ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+  have active : c ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hc)
+  let B := plan.selected (d:ℝ) good c active θ
+  let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+  let T := B.masked mask sm
+  let e := site.chart (owner i.val)
+  have rad : Q.radius a d = h₀^par.β := ((physical_band_radius par band).2.2 h₀ hp).1
+  have inside : T.body ⊆ E₀.chargedGridBody R order par (x:=x) hp i a c := by
+    have support : tsupport (E₀.amplitude R i) ⊆ e.source := by
+      rw [((E₀.amplitude_data R).1 i).2.2.1]
+      exact (E₀.subordinate i).trans inter_subset_left
+    intro z hz
+    obtain ⟨hz₀,live⟩ := B.masked_body_subset mask sm hz
+    constructor
+    · change z ∈ primaryCutoffBody (fun y => (G.menu a).cutoff (Q.radius a d • y)) c d at hz₀
+      rw [rad] at hz₀
+      exact hz₀
+    · rw [show tsupport mask = e '' tsupport (E₀.amplitude R i) from
+          materialChartPart_tsupport e _ support] at live
+      obtain ⟨y,hy,rfl⟩ := live
+      change e.symm (e y) ∈ tsupport (E₀.amplitude R i)
+      rwa [e.left_inv (support hy)]
+  have bodies := E₀.charged_grid_position_body R order p C par band hp i a admitted c hc jac atoms j
+  have placed := plan.family_at (d:ℝ) good c active
+  have pair := registered_masked_positions B (E₀.amplitude R i) sm
+  let strength := ((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)
+  refine ⟨B,rfl,rfl,rfl,rfl,(Set.image_mono inside).trans bodies.2.2.2.2.1,?_,?_,?_,?_⟩
+  · intro y hy k
+    refine bodies.2.2.2.2.2 (3:ℝ≥0) ?_ y (inside hy) k
+    intro v hv l
+    have q : v ∈ Metric.closedBall (0:X) 2 := (R i.val).ground.cutSupport hv
+    exact (PiLp.norm_apply_le v l).trans ((show ‖v‖ ≤ 2 by
+      simpa only [Metric.mem_closedBall,dist_zero_right] using q).trans (by norm_num))
+  · change Real.sqrt (atoms.weight j) •
+      (Real.sqrt (jac*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)) •
+        (fun z => E₀.amplitude R i z • (plan.family (d:ℝ) c).realPosition θ z)) = _
+    rw [placed,mul_assoc jac]
+    exact (registered_primary_reweight (a:=strength) (atoms.positive j) jp _).trans
+      (congrArg (fun f => (Real.sqrt jac*Real.sqrt t) • f) pair.1)
+  · change Real.sqrt (atoms.weight j) •
+      (Real.sqrt (jac*((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)) •
+        (fun z => E₀.amplitude R i z • (plan.family (d:ℝ) c).imagPosition θ z)) = _
+    rw [placed,mul_assoc jac]
+    exact (registered_primary_reweight (a:=strength) (atoms.positive j) jp _).trans
+      (congrArg (fun f => (Real.sqrt jac*Real.sqrt t) • f) pair.2)
+  · let Z := GaussianPrimary.offset T.center T.width '' T.body
+    have scale : h₀^par.β ∈ Icc (0:ℝ) 1 :=
+      ⟨Real.rpow_nonneg hp.le _,Real.rpow_le_one hp.le small par.beta_pos.le⟩
+    have raw := E₀.charged_position_profile_price R order (N+1) i a cut rate value positive early
+      d w admitted.1 within bumps site.smallScale (h₀^par.β) scale c hc θ Z
+    have jets (im : Bool) : ForcingJet (N+1) (⟨1,one_pos⟩:Pos) univ Z
+        (fun y => GaussianPrimary.envelope y • (mask (c+(d:ℝ) • y) •
+          ((G.menu a).cutoff (Q.radius a d • y) • (G.menu a).amplitude θ ((d:ℝ),c) im y))) tariff := by
+      rw [rad]
+      exact raw.2 im
+    let data : SampledGaussianMaterial T.chart T.body (T.onManifold T.nativeReal) (T.onManifold T.nativeImag)
+        (T.extension.phase ∘ (T.chart.symm : X → M)) ((T.width:ℝ)^2) N :=
+      ⟨T.center,T.frequency,T.width,rfl,T.realShape,T.imagShape,T.extension.buffer,univ,
+        T.extension.openBuffer,isOpen_univ,T.extension.bodyIn,T.extension.domainIn,
+        (fun _ _ => mem_univ _),T.extension.agrees,
+        (fun y hy => (T.real_spec.2.2 y (T.extension.domainIn hy)).eq_of_nhds),
+        (fun y hy => (T.imag_spec.2.2 y (T.extension.domainIn hy)).eq_of_nhds),
+        ⟨tariff,(jets false).budget.2.1⟩,
+        by rw [show T.realShape = _ from (B.masked_shapes mask sm).1]; exact jets false,
+        by rw [show T.imagShape = _ from (B.masked_shapes mask sm).2]; exact jets true⟩
+    exact ⟨data,rfl,raw.1⟩
+
+#print axioms ReachedGaussianPartition.registered_source_cell
+
+end RadialGaussianSource
+
 theorem ReachedGaussianPartition.registered_primary_grid_inputs
     {stage : ℕ} (P : PhysicalFeedbackParameters n stage) (order p N m J : ℕ)
     (scalar : ℝ) (fees : ℕ → ℝ × ℝ) (w step : Pos)
@@ -33570,6 +33741,220 @@ theorem RegisteredFailedStage.radial_room_projection
     (mul_le_mul_of_nonneg_right gainBound (by positivity)))
 
 #print axioms RegisteredFailedStage.radial_room_projection
+
+set_option maxHeartbeats 14000000 in
+/-- Keep the fourth partition and its actual Gaussian fields. Only numerical tariff comparisons,
+the shared density estimates and the local Taylor calculation are needed for the secondary price. -/
+theorem RegisteredFailedStage.radial_room_sources
+    (flight : RegisteredFlightGain P failed.state.amplitude)
+    {q : ℕ} {Idx V : Type*} [Fintype Idx] [DecidableEq Idx]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ V)
+    (C sheets slots : ℕ) (det : Fin 3 → Pos) (dv : ℕ) (power : Pos)
+    (reply : RegisteredPhysicalQuote) (B K u : ℝ)
+    {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ} :
+    let stage := failed.stage
+    let m := (chosen.block (stage+1)).grade
+    let depth := nativeGridFeedbackDepth n stage
+    let count := registeredCoarseCount n C M L sheets
+    let site := roomSite
+    (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m
+      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state →
+    ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
+      (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x,
+    (∀ x, (R x).packet.count ≤ sheets) →
+    (∀ x, Metric.closedBall (R x).center (2*(R x).radius) ⊆
+      CenteredGaussianMenu.sourceInterior site (owner x)) →
+    ∀ rate value : ℝ, ∀ positive : 0 < rate,
+    (∀ x, (R x).ground.cut = physicalGroundCutoff n ∧ (R x).packet.PolynomialGaussianBounds r rate value) →
+    ∀ (T : SymmetricTensorSection (I:=IM) (M:=M))
+      (reg : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target),
+    let w : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ fit : ∀ x : M, 32*(w:ℝ) ≤ (R x).radius,
+    let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+    let exit : Site := {(site.fourthExit stage) with demand := T}
+    ∀ E₀ : ReachedGaussianPartition F, E₀.width = (fun x ↦ (F x).radius/2) → E₀.PhysicalBumps F w →
+    let s := Real.sqrt (secondaryAmplitude site.amplitude ^ blockExponent stage)
+    let step : Pos := ⟨s*site.amplitude^P.β,mul_pos (Real.sqrt_pos.mpr
+      (Real.rpow_pos_of_pos (Real.rpow_pos_of_pos site.positive (4097/4096:ℝ)) _)) (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ (order deg : ℕ) (scalar : ℝ) (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+      (layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1)
+      (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+        RadialFixedMomentPacket (arity i) deg slots),
+    let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary F order (depth-520) scalar P.secondary
+      (x:=blockExponent stage) (Or.inl rfl) i s step
+    let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+    let d : Pos := ⟨Real.sqrt exit.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos exit.positive _)⟩
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => exit.δ)
+    let roomAt := E₀.chargedGridRoom F order step atoms
+    let address := E₀.chargedGridPhaseData F order step d atoms
+    let H₀ := quarticFeedbackOrder m depth
+    let radius := reply.mass*reply.intensity
+    let tariff := (2:ℝ)^(H₀+1)*materialNativeAmplitudePrice exit.atlas
+      ⟨exit.window,exit.closed,exit.inside⟩ (H₀+1)*((groundParameterMenu n rate value positive).positionPrice (H₀+1):ℝ)
+    let mask := fun i : ↥E₀.labels => materialChartPart (exit.chart (owner i.val)) (E₀.amplitude F i)
+    let sm := fun i : ↥E₀.labels => ((E₀.amplitude_data F).2.2.1 i).1
+    ∃ originals : Fin W.weight.count → FixedGaussianMaterial exit,
+    let src := fun a => (originals a).masked (mask (roomAt a)) (sm (roomAt a))
+    ∃ t : Fin W.weight.count → ℝ,
+    (∀ a, (src a).width = d) ∧
+    (∀ a, (src a).source = (address a).1 ∧
+      (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+      ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β)) ∧
+    (∀ a, (src a).center = (address a).2.1 ∧ (src a).frequency = (address a).2.2) ∧
+    (∀ a, 0 ≤ t a) ∧
+    let ρ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*P.β))*Real.sqrt (t a)
+    (∀ a, W.weight.realField a = ρ a • (src a).onManifold (src a).nativeReal) ∧
+    (∀ a, W.weight.imagField a = ρ a • (src a).onManifold (src a).nativeImag) ∧
+    ∃ raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+        ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+        ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (((src a).width:ℝ)^2) H₀,
+    (∀ a, ((raw a).profile:ℝ) = tariff ∧ ‖(raw a).frequency‖ ≤ value) ∧
+    ∀ (J : ℕ) (fees : ℕ → ℝ × ℝ) (mass sheet : ℝ≥0),
+    (∀ i : ↥E₀.labels, (E₀.gaussian F order i).law₀.real univ ≤ (mass:ℝ)) →
+    (∀ (i : ↥E₀.labels) j, ((F i.val).packet.density j:ℝ) ≤ (sheet:ℝ)) →
+    (∀ (i : ↥E₀.labels) j k, k ≤ depth-520 →
+      WeightedJetBound (J-k) w (E₀.equation F i).domain (fun z => (w:ℝ)^k •
+        (E₀.sharedTargets F order scalar k).densityRead F E₀ order k scalar i j z) (fees k).2) →
+    Real.sqrt mass * Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee (depth-520) 0 fees) ≤ (radius:ℝ) →
+    tariff ≤ (reply.shape:ℝ) → value ≤ (reply.frequency:ℝ) →
+    (∀ i, ∀ x ∈ (src i).body, ∀ u v : X,
+      let B := originals i
+      let a := mask (roomAt i)
+      let p := depth-520+1
+      let Q := m+3*p
+      let b := (1+32:ℝ)*site.amplitude^(blockExponent stage/2-P.β-(blockExponent stage/640-P.β))/128
+      let δ : Pos := ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩
+      ∃ (outer : X → Y) (O : Set X), IsOpen O ∧ x ∈ O ∧ O ⊆ B.chart.target ∧
+      let A := materialNativeAmplitudePrice exit.atlas ⟨exit.window,exit.closed,exit.inside⟩ (m+1)
+      ∃ fee H price : ℝ, 0 ≤ fee ∧ 0 ≤ H ∧
+      let d := (B.width:ℝ)
+      let θ := d/b
+      let ell : Pos := ⟨d^2,pow_pos B.width.property _⟩
+      let gain := d^2*θ^(2*p)
+      let E := fee*(d^2*θ^(Q+1))
+      let G := (e:ℝ)⁻¹ • (site.reference ∘ (B.chart.symm : X → M))
+      let Δ := B.spatialSite.localReal-outer
+      let fee' := (2:ℝ)^(m+1)*A*fee
+      price+(2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H*fee' ≤ (reply.error:ℝ) ∧
+      ForcingJet (m+1) ell O {x} Δ E ∧
+      ForcingJet (m+1) ell O {x} (primaryLowered G Δ) (μ*((2^(Q+1)+2^Q)*H*E)) ∧
+      ForcingJet m δ O {x} (μ⁻¹ • ShapeResponse.rawHessian G) H ∧
+      ForcingJet m δ O {x} (fun y ↦ μ⁻¹ * (a y * incrementsCoordinateMetricVariation G outer y u v +
+        fderiv ℝ a y u * inner ℝ (primaryLowered G outer y) v +
+        fderiv ℝ a y v * inner ℝ (primaryLowered G outer y) u)) (gain*(price*‖u‖*‖v‖))) →
+    W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+        site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude
+          (site.fourthExit stage).δ 11 11) := by
+  intro stage m depth count site paid R counts collars rate value positive rooms T reg w fit F exit
+    E₀ kept bumps s step order deg scalar arity layout packets prim atoms d W roomAt address H₀ radius
+    tariff mask sm
+  have one : (w:ℝ) ≤ 1 := by
+    simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt
+      (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le)
+  have smaller (z : M) : Metric.closedBall (F z).center (2*(F z).radius) ⊆
+      CenteredGaussianMenu.sourceInterior exit (owner z) :=
+    (Metric.closedBall_subset_closedBall (mul_le_mul_of_nonneg_left (fit z) (by norm_num : (0:ℝ) ≤ 2))).trans
+      (collars z)
+  have ample (z : M) : 8*(w:ℝ) ≤ (F z).radius := by
+    change 8*(w:ℝ) ≤ 32*(w:ℝ)
+    linarith only [w.property]
+  obtain ⟨within,admitted⟩ := E₀.registered_band_from_flight F order P.secondary
+    (site.secondary stage).positive (site.secondary stage).small one kept
+    (fun i ↦ smaller i.val) (fun i ↦ ample i.val) (registered_fourth_flight P site.positive site.small)
+  have delta : s = (d:ℝ) := congrArg Real.sqrt (site.fourthExit_width P rfl).1
+  have rad := (secondaryAmplitude_angular site.positive P).1
+  let jac := site.amplitude^((n:ℝ)*P.β)
+  have jp : 0 < jac := Real.rpow_pos_of_pos site.positive _
+  have sp : 0 < s := lt_of_lt_of_eq d.property delta.symm
+  have measure : ((step:ℝ)/s)^n = jac := by
+    have den : (step:ℝ)/s = site.amplitude^P.β := by
+      rw [div_eq_iff sp.ne',mul_comm]
+      rfl
+    rw [den]
+    dsimp only [jac]
+    rw [mul_comm (n:ℝ),Real.rpow_mul_natCast site.positive.le]
+  let index := Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step))),
+    Fin 1 × Fin (atoms j.1 j.2).count
+  let enum := (Fintype.equivFin index).symm
+  let l := fun a : Fin W.weight.count => (enum a).1.2
+  let pick := fun a : Fin W.weight.count => (Fintype.equivFin (E₀.chargedGridIndex F (roomAt a) step)).symm (l a)
+  let center := fun a : Fin W.weight.count => physicalLatticeSite (step:ℝ) (pick a).2.val
+  let atom := fun a : Fin W.weight.count => atoms (roomAt a) (l a)
+  let angle := fun a : Fin W.weight.count => (enum a).2.2
+  have hc (a : Fin W.weight.count) : center a ∈ (E₀.equation F (roomAt a)).domain := by
+    apply ((E₀.buffer (roomAt a).val).2.trans inter_subset_left)
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
+  let t := fun a : Fin W.weight.count => (atom a).weight (angle a)*
+    (((F (roomAt a).val).packet.density (pick a).1:ℝ)*max 0
+      (E₀.actualStrength F order (depth-520) scalar (roomAt a) (pick a).1 s (center a)))
+  choose originals info using fun a : Fin W.weight.count =>
+    E₀.registered_source_cell F order (depth-520) H₀ scalar (roomAt a) (pick a).1
+      (rooms (roomAt a).val).1 rate value positive (rooms (roomAt a).val).2 P.secondary
+      (x:=blockExponent stage) (Or.inl rfl) (site.secondary stage).positive (site.secondary stage).small
+      (admitted _ _) w within bumps (center a) (hc a) (((step:ℝ)/s)^n) (le_trans jp.le measure.ge)
+      (atom a) (angle a)
+  let src := fun a => (originals a).masked (mask (roomAt a)) (sm (roomAt a))
+  have widths (a) : (src a).width = d :=
+    Subtype.ext ((congrArg Subtype.val (info a).2.2.1).trans delta)
+  have located (a) : (src a).source = (address a).1 ∧
+      (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+      ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β) := by
+    refine ⟨(info a).1,(info a).2.2.2.2.1,?_⟩
+    intro y hy j
+    have bound : |(y-center a) j| ≤ s*(3/secondaryAmplitude site.amplitude^P.secondary.β) :=
+      (info a).2.2.2.2.2.1 y hy j
+    rw [delta,rad] at bound
+    exact bound
+  have idents (a) : (src a).center = (address a).2.1 ∧ (src a).frequency = (address a).2.2 := by
+    refine ⟨(info a).2.1,?_⟩
+    have freq : (src a).frequency = (((E₀.gaussian F order (roomAt a)).menu (pick a).1).mark
+        ((atom a).point (angle a)) (s,center a)).frequency := (info a).2.2.2.1
+    rw [delta] at freq
+    exact freq
+  have re (a) : W.weight.realField a = (Real.sqrt jac*Real.sqrt (t a)) • (src a).onManifold (src a).nativeReal := by
+    rw [← measure]
+    exact (info a).2.2.2.2.2.2.1
+  have im (a) : W.weight.imagField a = (Real.sqrt jac*Real.sqrt (t a)) • (src a).onManifold (src a).nativeImag := by
+    rw [← measure]
+    exact (info a).2.2.2.2.2.2.2.1
+  choose data paidAt using fun a => (info a).2.2.2.2.2.2.2.2
+  refine ⟨originals,t,widths,located,idents,?_,re,im,data,paidAt,?_⟩
+  · intro a
+    exact mul_nonneg ((atom a).positive (angle a)).le (mul_nonneg
+      ((F (roomAt a).val).packet.density (pick a).1).property (le_max_left _ _))
+  intro J fees mass sheet lawBound sheetsBound prices bound profile frequency outer
+  have intensity (a) : t a ≤ (radius:ℝ)^2 := by
+    have cap := E₀.charged_grid_atomic_intensity_le F order (depth-520) J scalar (roomAt a)
+      (pick a).1 ⟨s,sp⟩ w within (center a) (hc a) fees (prices _ _) mass sheet
+      (lawBound _) (sheetsBound _ _) (atom a) (angle a)
+    exact cap.trans (pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) bound 2)
+  refine RegisteredFailedStage.radial_room_secondary (q:=q) (h:=h) (owner:=owner)
+    (metric:=metric) (H:=H) (r:=r) failed smooth hμ hμ₁ P geometry phase₀ wave₀ tensor dual basis
+    C sheets slots det dv power reply B K u paid R counts T reg fit E₀ bumps order deg scalar arity layout
+    packets src t widths located intensity data (fun a => by exact_mod_cast (show ((data a).profile:ℝ) ≤ (reply.shape:ℝ) from (paidAt a).1.le.trans profile)) (fun a => (paidAt a).2.trans frequency) ?_ re im
+  intro a x hx u₀ v₀
+  obtain ⟨f,O,op,hit,target,fee,H₁,price,hf,hH,budget,err,low,hess,model⟩ := outer a x hx u₀ v₀
+  let A := materialNativeAmplitudePrice exit.atlas ⟨exit.window,exit.closed,exit.inside⟩ (m+1)
+  let ell : Pos := ⟨((originals a).width:ℝ)^2,pow_pos (originals a).width.property _⟩
+  have le : (ell:ℝ) ≤ w := by
+    have same : ((originals a).width:ℝ) = s := (congrArg Subtype.val (widths a)).trans delta.symm
+    change ((originals a).width:ℝ)^2 ≤ (w:ℝ)
+    rw [same,pow_two]
+    exact (mul_le_of_le_one_right sp.le (within.trans one)).trans within
+  have maskJet := E₀.charged_source_mask_jet F (roomAt a) (m+1) w ell le bumps site.smallScale O {x}
+  exact ⟨O,op,hit,RegisteredFailedStage.radial_room_projection failed smooth hμ hμ₁ P geometry
+    phase₀ wave₀ flight T (originals a) (mask (roomAt a)) (sm (roomAt a))
+    (congrArg Subtype.val (widths a)) f x u₀ v₀ O op hit target fee A H₁ price reply.error hf hH
+    budget maskJet err low hess model⟩
+
+#print axioms RegisteredFailedStage.radial_room_sources
+
 end FailedRadialRoom
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
