@@ -169,10 +169,10 @@ theorem MaterialKernelPatch.gaussianReadInAmbient_smooth
   let C₀ (i : Label) (y : UnitSlow) := energyColumnOperator (B (y.1,(sprayPulse lo hi ord y.2).val) (ℓ i))
   let Ω := referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M) R (fun _ _ => (1:ℝ)) C₀
   have mark : ContMDiffOn 𝓘(ℝ,Parameter×ChartSpace) MarkModel ∞ (fun p => μ p.2) P.rawSource :=
-    P.mark_smooth.comp contMDiff_snd.contMDiffOn (fun p hp => P.within_support (materialRawDecode (n := n) p.1,p.2) hp)
+    P.mark_smooth.comp contDiff_snd.contMDiff.contMDiffOn (fun p hp => P.within_support (materialRawDecode (n := n) p.1,p.2) hp)
   have pars : ContMDiffOn 𝓘(ℝ,Parameter×ChartSpace) (ModelWithCorners.prod 𝓘(ℝ,Raw) UnitModel) ∞
       (fun p => (materialRawDecode (n := n) p.1,(μ p.2).1)) P.rawSource :=
-    ((materialRawDecode (n := n)).contDiff.contMDiff.comp_contMDiffOn contMDiff_fst.contMDiffOn).prodMk
+    ((materialRawDecode (n := n)).contDiff.contMDiff.comp_contMDiffOn contDiff_fst.contMDiff.contMDiffOn).prodMk
       (contMDiff_fst.comp_contMDiffOn mark)
   have family : ContDiffOn ℝ ∞ (fun (p : Parameter×ChartSpace) => Ω (materialRawDecode (n := n) p.1) (μ p.2).1) P.rawSource :=
     (smooth.comp_contMDiffOn pars).contDiffOn
@@ -204,7 +204,7 @@ theorem MaterialKernelPatch.gaussianHeldRow_spec
     P.gaussianHeldRow b x Q i=Hold (sprayMark ord (μ x)) ((originalStressCoordinates b (P.material_source x hx)).symm Q) i := by
   let sq (r : Fin (n/20) → ℤ) := (materialCharacterFunctional (n := n) r).contDiff.contMDiff.comp (masterSlowMap_smooth axis raw hf)
   have sφ (r : Fin (n/20) → ℤ) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (Slow r) := by
-    simpa only [materialCharacterFunctional_apply (n := n)] using sq r
+    simpa only [Function.comp_def,materialCharacterFunctional_apply (n := n)] using sq r
   have h := sprayHeld_natural «D» raw z m ρ θ d ds ε δ C code ord (μ x)
     ((originalStressCoordinates b (P.material_source x hx)).symm Q) ((sprayHeldIndex «D»).symm i)
   change Hold _ _ ((sprayHeldIndex «D») ((sprayHeldIndex «D»).symm i))=_ at h
@@ -225,7 +225,7 @@ theorem MaterialKernelPatch.gaussianHeldRow_smooth
     have chr := ((NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial (Fin (n/20)) ∞).1 r).2.1
     have sc := (materialCharacterFunctional (n := n) r).contDiff.contMDiff.comp (masterSlowMap_smooth axis raw hf)
     exact ((chr.comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn P.mark_smooth)).contDiffOn).mul
-      (sq _ (by simpa only [materialCharacterFunctional_apply (n := n)] using sc))
+      (sq _ (by simpa only [Function.comp_def,materialCharacterFunctional_apply (n := n)] using sc))
   have diag : ContDiffOn ℝ ∞ (fun x => pulseDiagonal (Fin.last «D».beforePulse) (sprayPulse lo hi ord (μ x).1.2).val i) P.support := by
     by_cases eq : i=Fin.last «D».beforePulse
     · simp only [pulseDiagonal,if_pos eq]
