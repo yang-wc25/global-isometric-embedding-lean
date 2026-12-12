@@ -306,13 +306,13 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_sign
       hn width spray regular hf hflag hsite hinner hsol gonto
     obtain ⟨Uₛ,openS,centerS,subS,schur⟩ := prog.regular_schur_window width spray hf hflag hsite
     let strip (w : T.rawSource × CubicKernelCoordinates cmp.ker) := (w.1.val,w.2)
-    let π := T.movingStressMarkMap b q a ha imm
+    let «π» := T.movingStressMarkMap b q a ha imm
     let x : T.rawSource := ⟨(q,a),ha⟩
     have cs : Continuous strip := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have covered := (T.moving_stress_mark_section b q a ha imm (x,c)).image_mem_nhds
       (((opened.inter openS).preimage cs).mem_nhds (show strip (x,c)∈U∩Uₛ from ⟨center,centerS⟩))
-    change π '' (strip ⁻¹' (U∩Uₛ)) ∈𝓝 (π (x,c)) at covered
-    rw [show π (x,c)=y from atCenter] at covered
+    change «π» '' (strip ⁻¹' (U∩Uₛ)) ∈𝓝 («π» (x,c)) at covered
+    rw [show «π» (x,c)=y from atCenter] at covered
     obtain ⟨O,sub,op,mem⟩ := mem_nhds_iff.mp covered
     refine ⟨O,op,mem,?_⟩
     filter_upwards [ae] with p ok
