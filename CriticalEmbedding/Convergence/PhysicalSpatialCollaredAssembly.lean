@@ -2506,6 +2506,118 @@ theorem QuarticModeGerm.of_strain_defect (V : QuarticModeField n M) (F : M → Y
 
 #print axioms QuarticModeGerm.of_strain_defect
 
+/-- Extract the paid real defect on the very same window.  No
+nonvanishing wavelength or regularity of the imaginary field is needed
+in this direction. -/
+theorem QuarticModeGerm.strain_defect {V : QuarticModeField n M} {F : M → Y}
+    {e : OpenPartialHomeomorph M X} {a d z : X} {k : ℕ} {σ δ w fee : ℝ}
+    {carrier principal : X → ℂ}
+    (g : QuarticModeGerm V F e a d z k σ δ w fee carrier principal)
+    (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hσ : σ ≠ 0) :
+    Nonempty (QuarticComponentJet (fun y ↦
+      quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y -
+        (carrier y * principal y).re) z k δ fee) := by
+  let first (U : M → Y) (y : X) := deriv (fun t : ℝ ↦ quarticPacketComponent e a d
+    (inducedMetric (I := IM) (fun x ↦ F x + t • U x)) y) 0
+  have same : EqOn (fun y ↦
+      quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y -
+        (carrier y * principal y).re)
+      (fun y ↦ w * (carrier y * g.transport y).re) g.jet.window := by
+    intro y hy
+    let Z := (first V.realField y : ℂ) + Complex.I * (first V.imagField y : ℂ)
+    have dem : (carrier y)⁻¹ * Z =
+        (σ : ℂ) * (principal y + (w : ℂ) * g.transport y) := g.demodulated y hy
+    have eq : ((σ⁻¹ : ℝ) : ℂ) * Z - carrier y * principal y =
+        (w : ℂ) * (carrier y * g.transport y) := by
+      have hs : (σ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hσ
+      have scale : (σ : ℂ)⁻¹ * ((carrier y)⁻¹ * Z) =
+          principal y + (w : ℂ) * g.transport y := by
+        rw [dem,← mul_assoc,inv_mul_cancel₀ hs,one_mul]
+      rw [Complex.ofReal_inv]
+      calc
+        _ = carrier y * ((σ : ℂ)⁻¹ * ((carrier y)⁻¹ * Z)) - carrier y * principal y := by
+          rw [mul_left_comm (carrier y),← mul_assoc (carrier y),mul_inv_cancel₀ (g.nonzero y hy),one_mul]
+        _ = _ := by rw [scale]; ring
+    have realPart : σ⁻¹ * first V.realField y =
+        quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y := by
+      dsimp only [first, quarticPacketComponent, chartBilinCoefficient, materialTensorComponent]
+      rw [deriv_actual_metric_path F V.realField hF V.realSmooth] <;> rfl
+    rw [← realPart]
+    simpa only [Z, Complex.sub_re, Complex.add_re, Complex.ofReal_re, Complex.mul_re,
+      Complex.I_re, Complex.I_im, Complex.ofReal_im, zero_mul, mul_zero,
+      sub_zero, add_zero] using congrArg Complex.re eq
+  refine ⟨⟨g.jet.window,g.jet.isOpen,g.jet.mem,?_,?_⟩⟩
+  · exact g.jet.reg.congr_of_mem (fun _ hy ↦ same hy) g.jet.mem
+  · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k g.jet.mem]
+    exact g.jet.bound
+
+/-- At any index, including a pure harmonic, the original modal contract
+is equivalent to an estimate on the real strain minus the realized
+principal.  Both sides retain exactly the same field and fees. -/
+theorem QuarticComponentData.modeReady_iff_strain_defect {«ι» : Type*} {N : ℕ}
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X)
+    (observe : «ι» → Set X) (F : M → Y) (σ δ : ℝ) (m : ℕ) (j : Fin N)
+    (V : QuarticModeField n M) (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (hσ : σ ≠ 0) (hw : «D».wavelength j ≠ 0) (hc : ∀ b y, «D».carrier b j y ≠ 0) :
+    «D».ModeReady chart observe F σ δ m j V ↔
+      ∀ b, ∀ z ∈ observe b, NativePacketBound (chart b) z (m+2) δ V.realField («D».packetValue b z j) ∧
+      ∀ k ≤ m, ∀ a d, Nonempty (QuarticComponentJet (fun y ↦
+        quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F V.realField) y -
+          («D».carrier b j y * «D».principal b j a d y).re) z k δ
+            («D».packetError b z k j * (‖a‖*‖d‖))) := by
+  constructor
+  · intro mode b z hz
+    refine ⟨(mode b z hz).1,?_⟩
+    intro k hk a d
+    obtain ⟨g⟩ := (mode b z hz).2 k hk a d
+    exact g.strain_defect hF hσ
+  · intro paid b z hz
+    refine ⟨(paid b z hz).1,?_⟩
+    intro k hk a d
+    obtain ⟨jet⟩ := (paid b z hz).2 k hk a d
+    exact QuarticModeGerm.of_strain_defect V F hF (chart b) a d z k σ δ _ _ _ _ hσ hw (hc b) jet
+
+/-- Transfer a solved local mode into a differently indexed table. Only
+the real principal product must agree near each observation. In particular
+a doubled representation can be returned to its original harmonic
+without identifying the wavelengths, phases or imaginary principals. -/
+theorem QuarticComponentData.ModeReady.of_local_real_product {«ι» : Type*} {N N' : ℕ}
+    {«D» : QuarticComponentData n «ι» N} {chart : «ι» → OpenPartialHomeomorph M X}
+    {observe : «ι» → Set X} {F : M → Y} {σ δ : ℝ} {m : ℕ} {j : Fin N}
+    {V : QuarticModeField n M} (old : «D».ModeReady chart observe F σ δ m j V)
+    (E₁ : QuarticComponentData n «ι» N') (l : Fin N') (hF : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (hσ : σ ≠ 0) (hw : E₁.wavelength l ≠ 0) (hc : ∀ b y, E₁.carrier b l y ≠ 0)
+    (value : ∀ b z, z ∈ observe b → «D».packetValue b z j ≤ E₁.packetValue b z l)
+    (error : ∀ b z, z ∈ observe b → ∀ k ≤ m, «D».packetError b z k j ≤ E₁.packetError b z k l)
+    (read : ∀ b z, z ∈ observe b → ∀ a d, ∀ᶠ y in 𝓝 z,
+      (E₁.carrier b l y * E₁.principal b l a d y).re =
+        («D».carrier b j y * «D».principal b j a d y).re) :
+    E₁.ModeReady chart observe F σ δ m l V := by
+  apply (E₁.modeReady_iff_strain_defect chart observe F σ δ m l V hF hσ hw hc).mpr
+  intro b z hz
+  obtain ⟨native,germs⟩ := old b z hz
+  refine ⟨⟨native.1.trans (value b z hz),fun i hi ↦ (native.2 i hi).trans (value b z hz)⟩,?_⟩
+  intro k hk a d
+  obtain ⟨g⟩ := germs k hk a d
+  obtain ⟨jet⟩ := g.strain_defect hF hσ
+  let f := quarticPacketComponent (chart b) a d (linearStrain (I := IM) σ F V.realField)
+  have same : (fun y ↦ f y - (E₁.carrier b l y * E₁.principal b l a d y).re) =ᶠ[𝓝 z]
+      fun y ↦ f y - («D».carrier b j y * «D».principal b j a d y).re := by
+    filter_upwards [read b z hz a d] with y hy
+    rw [hy]
+  dsimp only [f] at same
+  refine ⟨⟨jet.window,jet.isOpen,jet.mem,?_,?_⟩⟩
+  · exact ((jet.reg.contDiffAt (jet.isOpen.mem_nhds jet.mem)).congr_of_eventuallyEq same).contDiffWithinAt
+  · rw [iteratedFDerivWithin_of_isOpen k jet.isOpen jet.mem, (same.iteratedFDeriv ℝ k).eq_of_nhds]
+    have paid := jet.bound
+    rw [iteratedFDerivWithin_of_isOpen k jet.isOpen jet.mem] at paid
+    exact paid.trans (mul_le_mul_of_nonneg_right (error b z hz k hk)
+      (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
+
+#print axioms QuarticModeGerm.strain_defect
+#print axioms QuarticComponentData.modeReady_iff_strain_defect
+#print axioms QuarticComponentData.ModeReady.of_local_real_product
+
 /-- A local formula for the placed complex residual suffices at any
 observation in its region of validity. No lower bound for a pencil
 determinant is used in the passage to a mode germ. -/
