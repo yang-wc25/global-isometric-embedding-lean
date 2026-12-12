@@ -378,6 +378,31 @@ private def angleRow (v : UnitMark) (i : Label) := markedIntegerAngle (z.oldRows
 private def phaseZero (_ : Label) (a : Real.Angle) := accelerationEnergyCoordinates (fourHarmonicColumn a)
 private def phaseOne (_ : Label) (a : Real.Angle) := accelerationEnergyCoordinates (fourHarmonicVelocity a)
 
+private theorem materialVelocity_pullback (ord : lo≤hi)
+    (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) (q : Raw) (v : UnitMark) (i : Label) :
+    Vel radius B q (sprayMark ord v) (ℓ i) =
+      (Ωat B radius ord) q v.1 i (phaseOne i (angleRow z v i)) := by
+  change Ωold radius B q (spraySlow ord v.1) ((sprayLabel n).symm (ℓ i))
+    (phaseOne i (angleRow z v i)) = _
+  rw [Equiv.symm_apply_apply, materialSpray_pullback]
+
+/-- Compare the two coordinate systems before choosing a patch. Only the
+second coordinate changes, and its equality is pointwise in the label. -/
+private theorem materialGraphRead_pullback (ord : lo≤hi)
+    (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) (μ : ChartSpace → UnitMark)
+    (center : Raw × ChartSpace) (W : Submodule ℝ StressModel)
+    (op : Raw × ChartSpace → W →L[ℝ] Nrm (μ center.2).1.1) (epi : Surjective (op center)) :
+    Graph ord radius B μ center W op epi =
+      fun p : Raw × ChartSpace =>
+        (supportedRankKernelGraph (op center) epi (op p), fun i : Label =>
+          (Nrm (μ center.2).1.1).orthogonalProjectionOnto
+            ((Ωat B radius ord) p.1 (μ p.2).1 i (phaseOne i (angleRow z (μ p.2) i)))) := by
+  funext p
+  refine Prod.ext rfl ?_
+  funext i
+  exact congrArg (Nrm (μ center.2).1.1).orthogonalProjectionOnto
+    (materialVelocity_pullback z (f := f) ord radius B p.1 (μ p.2) i)
+
 private def originalHeldEquiv (ord : lo≤hi) (v : UnitMark) :
     (Held ord v).ker ≃ₗ[ℝ] Pressed ord v :=
   LinearEquiv.ofEq _ _ (sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v)
@@ -546,14 +571,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       let op (i : c) : Raw × ChartSpace → anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
         chartFunction (regular i).1
       have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
-      let read (i : c) := chartFunction (regular i).2.2.2.2.1
-      have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
-        as_aux_lemma =>
-          funext p
-          apply Prod.ext
-          · rfl
-          · funext l
-            simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply] <;> rfl
+      have readEq (i : c) := materialGraphRead_pullback z (f := f) ord radius B foot
+        i.val.val (anchorKernel i) (op i) (onto i)
       have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
         as_aux_lemma =>
           refine usePatchConditions (X := ↥(anchorKernel i)) (Y := ↥(Nrm (foot i.val.val.2).1.1))
