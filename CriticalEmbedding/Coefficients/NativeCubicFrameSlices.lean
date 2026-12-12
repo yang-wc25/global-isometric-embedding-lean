@@ -126,10 +126,25 @@ private theorem frameParamPreimage {m : ℕ} (j : Fin k) (T : FrameDomain k →L
   change solveFrame j b (T.comp (axisRead j).ker.subtypeL) (f v) = T
   rw [repr,←same,recoverFrame j T b hj]
 
-private theorem frameEquivDifferentiable {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (H : V ≃L[ℝ] W) : Differentiable ℝ H := H.differentiable
+private theorem frameInputDerivatives {Z U V R : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup R] [NormedSpace ℝ R]
+    (H : Z ≃L[ℝ] (U × V) × R) {f : U → X} {O : Set U} (df : DifferentiableOn ℝ f O)
+    (S : Set Z) (inside : ∀ t ∈ S, (H t).1.1 ∈ O) :
+    DifferentiableOn ℝ (fun t => (H t).1.2) S ∧
+    DifferentiableOn ℝ (fun t => (H t).2) S ∧
+    DifferentiableOn ℝ (fun t => f (H t).1.1) S := by
+  have dH : Differentiable ℝ H := H.differentiable
+  exact ⟨dH.fst.snd.differentiableOn, dH.snd.differentiableOn,
+    df.comp dH.fst.fst.differentiableOn inside⟩
 
+private theorem frameOutputDerivative {V W Z : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] (e : V ≃L[ℝ] W) {g : Z → V} {S : Set Z}
+    (dg : DifferentiableOn ℝ g S) : DifferentiableOn ℝ (fun t => e (g t)) S :=
+  e.differentiable.comp_differentiableOn dg
+
+set_option maxHeartbeats 1000000 in
 private theorem frameHostDiffOn {m p : ℕ} {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (j : Fin k)
     (H : Z ≃L[ℝ] FrameParamSpace X m j)
@@ -141,13 +156,12 @@ private theorem frameHostDiffOn {m p : ℕ} {Z : Type*}
     DifferentiableOn ℝ (fun v => e (solveFrame j (H v).1.2 (H v).2 (x v))) chartDomain ∧
       DifferentiableOn ℝ x chartDomain := by
   intro chartDomain x
-  have dH : Differentiable ℝ H :=
-    frameEquivDifferentiable (V := Z) (W := FrameParamSpace X m j) H
-  have dx : DifferentiableOn ℝ x chartDomain :=
-    df.comp dH.fst.fst.differentiableOn (fun _ hv => hv.1)
-  exact ⟨e.differentiable.comp_differentiableOn
-    (solveFrame_differentiable j (fun v => (H v).1.2) (fun v => (H v).2) x
-      dH.fst.snd.differentiableOn dH.snd.differentiableOn dx (fun _ hv => hv.2)), dx⟩
+  have reads := frameInputDerivatives (U := RealChartSpace m) (V := FrameDomain k)
+    (R := (axisRead j).ker →L[ℝ] X) (Z := Z) H df chartDomain (fun _ hv => hv.1)
+  have dg := solveFrame_differentiable j (fun v => (H v).1.2) (fun v => (H v).2) x
+    reads.1 reads.2.1 reads.2.2 (fun _ hv => hv.2)
+  exact ⟨frameOutputDerivative (V := FrameDomain k →L[ℝ] X) (W := RealChartSpace p)
+    (Z := Z) e dg, reads.2.2⟩
 
 private theorem ae_project_miss {I : Type*} [Countable I] {p h : ℕ}
     (m : I → ℕ) (chartDomain : ∀ i, Set (RealChartSpace (m i)))
