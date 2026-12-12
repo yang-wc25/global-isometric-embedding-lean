@@ -2578,13 +2578,14 @@ theorem successive_room_prices (L : Site) (U : Weight) (cover : MixedPrimaryCove
     (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
     (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) (A B C : ℕ) :
     let G₂ := on_rooms L U U U 0 cover.hasLetterOrder
-      (fun h ↦ by omega) (fun h ↦ by omega) chart part inside
+      (fun h ↦ False.elim ((by decide : ¬ 1 ≤ (0 : Fin 3).val) h))
+      (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (0 : Fin 3).val) h)) chart part inside
     ∀ (v : Fin G₂.count → ℝ) (P : QuarticMeanField n M)
       (p : Fin G₂.count → QuarticModeField n M),
     let V : Weight := ⟨QuarticWeight.fromComponents v P p,mixedGridLabel G₂.labels⟩
     let two : V.hasLetterOrder 2 := G₂.hasLetterOrder v P p
     let G₃ := on_rooms L U V U 1 cover.hasLetterOrder (fun _ ↦ two)
-      (fun h ↦ by omega) chart part inside
+      (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (1 : Fin 3).val) h)) chart part inside
     ∀ (w : Fin G₃.count → ℝ) (Q : QuarticMeanField n M)
       (q : Fin G₃.count → QuarticModeField n M),
     let Z : Weight := ⟨QuarticWeight.fromComponents w Q q,mixedGridLabel G₃.labels⟩
@@ -2603,9 +2604,10 @@ theorem successive_room_prices (L : Site) (U : Weight) (cover : MixedPrimaryCove
       Fintype.card Cut * ((1+2*K)^2 + (1+2*K)^3 + (1+2*K)^4) := by
   intro G₂ v P p V two G₃ w Q q Z three G₄ occupied K
   have h₂ := on_rooms_spec L U U U 0 cover.hasLetterOrder
-    (fun h ↦ by omega) (fun h ↦ by omega) chart part inside
+    (fun h ↦ False.elim ((by decide : ¬ 1 ≤ (0 : Fin 3).val) h))
+      (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (0 : Fin 3).val) h)) chart part inside
   have h₃ := on_rooms_spec L U V U 1 cover.hasLetterOrder
-    (fun _ ↦ two) (fun h ↦ by omega) chart part inside
+    (fun _ ↦ two) (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (1 : Fin 3).val) h)) chart part inside
   have h₄ := on_rooms_spec L U V Z 2 cover.hasLetterOrder
     (fun _ ↦ two) (fun _ ↦ three) chart part inside
   have caps (c : Cut) :
@@ -2739,24 +2741,841 @@ theorem RegisteredGridSpectrum.count_from_primary [Fintype Cut]
     {L : Site} {U V Z : Weight} {i : Fin 3}
     (G : RegisteredGridSpectrum L U V Z i Cut) (cover : MixedPrimaryCover L U)
     (room w₂ w₃ : Cut → Set M)
-    (second : V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
-    (third : Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
+    (second : 1 ≤ i.val → V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
+    (third : 2 ≤ i.val → Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
     (source : ∀ c, G.palette c ⊆ occupiedFeedbackPalette U V Z i (room c))
     (slots : Finset (Fin G.count)) (cells : Finset Cut)
     (used : ∀ a ∈ slots, mixedGridCell G.labels a ∈ cells)
     (K : ℕ) (cap : ∀ c ∈ cells, (U.occupiedModes
       (returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)))).card ≤ K) :
     slots.card ≤ cells.card * (1+2*K)^(i.val+2) := by
-  refine G.count_over_rooms slots cells used ?_
+  refine G.count_over_rooms (K:=K) slots cells used ?_
   intro c hc
-  have inc := occupiedFeedbackPalette_pullback U V Z room w₂ w₃ second third (room c) i
+  let B := room c
+  let C := returnSourceRegion room w₃ B
+  have incl : B ⊆ C := fun _ hx ↦ Or.inl hx
+  have inc : occupiedFeedbackPalette U V Z i B ⊆
+      U.occupiedLetters (returnSourceRegion room w₂ C) := by
+    intro l hl
+    by_cases hi : 2 ≤ i.val
+    · exact occupiedFeedbackPalette_pullback U V Z room w₂ w₃
+        (second (by omega)) (third hi) B i hl
+    unfold occupiedFeedbackPalette at hl
+    rw [if_neg hi,Finset.union_empty] at hl
+    by_cases hj : 1 ≤ i.val
+    · rw [if_pos hj] at hl
+      apply occupiedThirdPalette_pullback U V room w₂ (second hj) C
+      exact Finset.union_subset_union (U.occupiedLetters_mono incl) (V.occupiedLetters_mono incl) hl
+    · rw [if_neg hj,Finset.union_empty] at hl
+      exact U.occupiedLetters_mono (fun _ hx ↦ Or.inl (incl hx)) hl
   have small := U.occupiedLetters_bound cover.hasLetterOrder
     (returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)))
   rw [Nat.mul_one] at small
-  exact (Finset.card_le_card (fun _ h ↦ inc (source c h))).trans (small.trans (cap c hc))
+  exact (Finset.card_le_card ((source c).trans inc)).trans (small.trans (cap c hc))
 
 #print axioms RegisteredGridSpectrum.output_carried
 #print axioms occupiedFeedbackPalette_pullback
 #print axioms RegisteredGridSpectrum.count_from_primary
+end CriticalEmbedding.Convergence
+end
+
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology Classical
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Site" => MixedPhysicalSite κ idx n M
+local notation "Weight" => MixedPhysicalWeight κ n M
+
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 150000
+
+/-- Keep the same tags and lattice coordinates as the primary cover.
+Only the halo is enlarged when the observation is a set of points. -/
+theorem MixedPrimaryCover.occupied_card_on_region
+    {L : Site} {U : Weight} (cover : MixedPrimaryCover L U) {J : Type*} [Fintype J]
+    (B : Set M) (tag : Fin U.weight.count → J) (origin center : J → X)
+    (mesh : J → {s : ℝ // 0 < s}) (index : Fin U.weight.count → Fin n → ℤ)
+    (unique : Injective (fun a ↦ (tag a,index a)))
+    {R H : ℝ} (hR : 0 ≤ R) (hH : 0 ≤ H)
+    (halo : ∀ a, ∀ y ∈ cover.body a, ∀ j,
+      |(y - nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)) j| ≤
+        (mesh (tag a) : ℝ) * R)
+    (spread : ∀ a, ∀ y ∈ cover.body a, (L.chart (cover.source a)).symm y ∈ B →
+      ∀ j, |(center (tag a) - y) j| ≤ (mesh (tag a) : ℝ) * H) :
+    ((U.occupiedModes B).card:ℝ) ≤ (Fintype.card J:ℝ)*(2*(R+H)+5)^n := by
+  let coord (j : J) : Fin n → ℝ := ((mesh j:ℝ)⁻¹ • (center j - origin j))
+  refine primary_grid_card_of_real_coordinate_bounds (U.occupiedModes B) tag index unique
+    coord (add_nonneg hR hH) ?_
+  intro a ha
+  obtain ⟨_,x,hx,used⟩ := Finset.mem_filter.mp ha
+  have bodyHit : x ∈ (L.chart (cover.source a)).symm '' cover.body a :=
+    used.elim (fun h ↦ cover.realBody a h) (fun h ↦ cover.imagBody a h)
+  obtain ⟨y,hy,rfl⟩ := bodyHit
+  apply primaryGrid_coordinate_bound (origin (tag a)) (center (tag a)) (mesh (tag a)) (index a)
+  intro j
+  let site := nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)
+  have split : center (tag a) - site = (y - site) + (center (tag a) - y) := by abel
+  change |(center (tag a) - site) j| ≤ _
+  rw [split,PiLp.add_apply,mul_add]
+  exact (abs_add_le _ _).trans (add_le_add (halo a y hy j) (spread a y hy hx j))
+
+/-- The diameter estimate follows the two actual transfers from the
+observation. No global bound on the number of returning modes is used. -/
+theorem returnSourceRegion_distance (room window : Cut → Set M)
+    (d : M → M → ℝ) (triangle : ∀ x y z, d x z ≤ d x y + d y z)
+    (x : M) (B : Set M) (r D₀ : ℝ) (nonnegative : 0 ≤ D₀)
+    (initial : ∀ y ∈ B, d x y ≤ r)
+    (step : ∀ c, ∀ u ∈ window c, ∀ v ∈ room c, d u v ≤ D₀) :
+    ∀ y ∈ returnSourceRegion room window B, d x y ≤ r + D₀ := by
+  rintro y (hy | ⟨c,hc,u,hu,hit⟩)
+  · exact (initial y hy).trans (le_add_of_nonneg_right nonnegative)
+  · exact (triangle x u y).trans (add_le_add (initial u hu) (step c u hit y hc))
+
+#print axioms MixedPrimaryCover.occupied_card_on_region
+#print axioms returnSourceRegion_distance
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 160000
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+/-- At each observation charge the retained slots from the contributing
+rooms. The same slots pay the value and every error order. The room
+and palette bounds may both depend on the observation. -/
+theorem RegisteredGridSpectrum.quarticModeBill_of_room_prices
+    {L : MixedPhysicalSite κ idx n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut) (m : ℕ)
+    (data : QuarticComponentData n idx G.count)
+    (keep : Fin G.count → Prop) [DecidablePred keep]
+    (prices : ∀ b z, z ∈ L.obs b →
+      ∃ (cells : Finset Cut) (R K : ℕ) (p q : ℝ),
+        cells.card ≤ R ∧ (∀ c ∈ cells, (G.palette c).card ≤ K) ∧
+        (∀ a, keep a → mixedGridCell G.labels a ∉ cells →
+          data.packetValue b z a = 0 ∧ ∀ k ≤ m, data.packetError b z k a = 0) ∧
+        (∀ a, keep a → mixedGridCell G.labels a ∈ cells →
+          (Real.sqrt L.amplitude)^(i.succ.val+1)*data.packetValue b z a ≤ p ∧
+          ∀ k ≤ m, (Real.sqrt L.amplitude)^(i.succ.val+1)*data.packetError b z k a ≤ q) ∧
+        ((R*(1+2*K)^(i.val+2) : ℕ):ℝ)*p ≤
+          L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2) ∧
+        ((R*(1+2*K)^(i.val+2) : ℕ):ℝ)*q ≤ L.amplitude^(2+1/8:ℝ)) :
+    quarticModeBill L i.succ m data keep := by
+  refine quarticModeBill_of_active_prices L i.succ m data keep ?_
+  intro b z hz
+  obtain ⟨cells,R,K,p,q,rooms,palette,off,cap,move,last⟩ := prices b z hz
+  classical
+  let A := Finset.univ.filter fun a : Fin G.count ↦ keep a ∧ mixedGridCell G.labels a ∈ cells
+  let count := R*(1+2*K)^(i.val+2)
+  have mem (a : Fin G.count) : a ∈ A ↔ keep a ∧ mixedGridCell G.labels a ∈ cells := by
+    simp only [A,Finset.mem_filter,Finset.mem_univ,true_and]
+  have size : A.card ≤ count :=
+    (G.count_over_rooms A cells (fun a ha ↦ ((mem a).mp ha).2) palette).trans
+      (Nat.mul_le_mul_right _ rooms)
+  have charge {x y : ℝ} (ny : 0 ≤ y) (paid : (count:ℝ)*x ≤ y) :
+      (count:ℝ)*max 0 x ≤ y := by
+    rcases le_total 0 x with h | h
+    · rwa [max_eq_right h]
+    · rw [max_eq_left h,mul_zero]
+      exact ny
+  refine ⟨A,count,max 0 p,max 0 q,fun a ha ↦ ((mem a).mp ha).1,size,?_,?_,
+    le_max_left _ _,le_max_left _ _,?_,?_⟩
+  · intro a ha absent
+    exact off a ha (fun hc ↦ absent ((mem a).mpr ⟨ha,hc⟩))
+  · intro a ha
+    obtain ⟨kept,here⟩ := (mem a).mp ha
+    obtain ⟨value,err⟩ := cap a kept here
+    exact ⟨value.trans (le_max_right _ _),fun k hk ↦ (err k hk).trans (le_max_right _ _)⟩
+  · have width : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+    exact charge (mul_nonneg (Real.rpow_nonneg L.positive.le _) (Real.rpow_nonneg width _)) move
+  · exact charge (Real.rpow_nonneg L.positive.le _) last
+
+#print axioms RegisteredGridSpectrum.quarticModeBill_of_room_prices
+end CriticalEmbedding.Convergence
+end
+
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [Fintype «ι»] [DecidableEq «ι»] [T2Space M] [CompactSpace M]
+  {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 2900000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+/-- The cubic mean is identically free for the output of the actual
+quadratic solve, including signed doubles and mixed two-letter slots. -/
+theorem RegisteredSplitStage.exists_zero_cubic_mean
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {basis : Module.Basis J ℝ F} {site : MixedPhysicalSite κ «ι» n M}
+    {phase : κ → M → ℝ} {wave : κ → ℝ} {r m : ℕ} {raw : Fin 3 → MixedInverseRates}
+    {cost : NativeGridSeedCosts} {U : MixedPhysicalWeight κ n M} {Cut : Type*} [Fintype Cut]
+    (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m raw cost U U U 0 Cut)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U) (zero : U.weight.mean = 0) :
+    ∃ mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m raw cost U A.output U 1,
+      mean.count = 0 ∧ (∀ b z, mean.value b z = 0) ∧ (∀ b z k, mean.error b z k = 0) := by
+  let G := A.spectrum
+  have selected (a : Fin A.output.weight.count) :
+      ∃ (b : «ι») (palette : Finset κ) (O : Set (E n)),
+        A.output.label a ∈ selectedReturnWordSet palette 2 O
+          ((site.withMaterialPhases phase wave).forcing U U U 0 b) := by
+    let c := mixedGridCell G.labels a
+    exact ⟨G.origin c,G.palette c,G.body c,(mixedGridIndex G.labels a).2.property⟩
+  exact ⟨selectedQuadratic_cubicMeanData (q:=q) j β basis site phase wave r m raw cost
+    U A.output U cover zero selected,rfl,fun _ _ ↦ rfl,fun _ _ _ ↦ rfl⟩
+
+#print axioms RegisteredSplitStage.exists_zero_cubic_mean
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+local notation "X" => E n
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+local notation "Row" => κ →₀ ℤ
+
+/-- Only primary bodies containing the observing point meet this smaller
+open chart neighbourhood. No radius or separation input is needed. -/
+theorem exists_local_primary_palette (L : Site) (U : Weight) (P : MixedPrimaryCover L U)
+    (b : «ι») (z : X) (hz : z ∈ (L.chart b).target) :
+    ∃ O : Set X, IsOpen O ∧ O ⊆ (L.chart b).target ∧ z ∈ O ∧
+      ∀ l ∈ fourierCellPrimaryPalette L U P b O, ∃ a, P.primary a = l ∧
+        (L.chart b).symm z ∈ (L.chart (P.source a)).symm '' P.body a := by
+  classical
+  let x := (L.chart b).symm z
+  let body := fun a ↦ (L.chart (P.source a)).symm '' P.body a
+  let keep := fun a ↦ {y : M | y ∈ body a → x ∈ body a}
+  have opened (a) : IsOpen (keep a) := by
+    by_cases hit : x ∈ body a
+    · have eq : keep a = univ := Set.eq_univ_of_forall (fun _ _ ↦ hit)
+      rw [eq]
+      exact isOpen_univ
+    · have eq : keep a = (body a)ᶜ := by
+        ext y
+        exact ⟨fun h hy ↦ hit (h hy), fun h hy ↦ (h hy).elim⟩
+      rw [eq]
+      exact (P.closed a).isOpen_compl
+  let O := (L.chart b).target ∩ (L.chart b).symm ⁻¹' (⋂ a, keep a)
+  have op : IsOpen O := (L.chart b).symm.continuousOn.isOpen_inter_preimage
+    (L.chart b).open_target (isOpen_iInter_of_finite opened)
+  refine ⟨O,op,inter_subset_left,⟨hz,Set.mem_iInter.mpr fun _ h ↦ h⟩,?_⟩
+  intro l hl
+  obtain ⟨a,ha,eq⟩ := Finset.mem_image.mp hl
+  obtain ⟨y,hy,active⟩ := (Finset.mem_filter.mp ha).2
+  have all : (L.chart b).symm y ∈ ⋂ a, keep a := hy.2
+  exact ⟨a,eq,(Set.mem_iInter.mp all a) active⟩
+
+/-- Every selected nonzero word actually meets all its primary supports
+at one point. The result applies to the original closed solving cell. -/
+theorem selected_word_common_primary_point
+    (L : Site) (U V Z : Weight) (i : Fin 3) (P : MixedPrimaryCover L U)
+    (b : «ι») (alphabet : Finset κ) (K : Set X) (inside : K ⊆ (L.chart b).target)
+    (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
+    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
+    (l : Row) (selected : l ∈ selectedReturnWordSet alphabet (i.val+2) K (L.forcing U V Z i b)) :
+    ∃ z ∈ K, ∀ j ∈ l.support, ∃ a, P.primary a = j ∧
+      (L.chart b).symm z ∈ (L.chart (P.source a)).symm '' P.body a := by
+  classical
+  obtain ⟨_,_,_,z,hz,u,v,active⟩ := selectedReturnWordSet_spec selected
+  obtain ⟨O,op,valid,mem,read⟩ := exists_local_primary_palette L U P b z (inside hz)
+  have spec := physicalGrid_source_spectrum L U V Z i P (fun _ : Unit ↦ b)
+    (fun _ ↦ O) (fun _ ↦ op) (fun _ ↦ valid) priorB priorC () z mem u v
+  let pal := fourierCellPrimaryPalette L U P b O
+  have word : l ∈ integerPrimaryWords pal (i.val+2) := by
+    by_contra absent
+    have opposite : -l ∉ integerPrimaryWords pal (i.val+2) := fun yes ↦
+      absent (by simpa using integerPrimaryWords_neg yes)
+    obtain ⟨p₁,q₁⟩ := spec _ absent
+    obtain ⟨p₂,q₂⟩ := spec _ opposite
+    have present := (foldedIntegerSource_ne_zero_iff _ _).1 active
+    simp [p₁,p₂,q₁,q₂] at present
+  exact ⟨z,hz,fun j hj ↦ read j ((integerPrimaryWords_support_mass word).1 hj)⟩
+
+#print axioms exists_local_primary_palette
+#print axioms selected_word_common_primary_point
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+
+open Set Metric Function Endpoint Correction.IntegerCarriers
+open scoped BigOperators ComplexConjugate
+
+/-- Harmonics one through four are read at a doubled frequency on a
+rescaled offset. The original wavelength is not changed in the source. -/
+def registeredHarmonicScale (W : ℝ) (h : ℤ) := Real.sqrt (2*W/(h:ℝ))
+
+theorem registered_harmonic_scale {W b : ℝ} {h : ℤ}
+    (lo : 1 ≤ h) (hi : h ≤ 4) (positive : 0 < W)
+    (tiny : Real.sqrt W ≤ 1/2) (fit : Real.sqrt W ≤ b) (one : b ≤ 1) :
+    let d := registeredHarmonicScale W h
+    let B := min 1 (2*b)
+    0 < d ∧ d^2 = 2*W/(h:ℝ) ∧ W ≤ 2*d^2 ∧ d^2 ≤ 2*W ∧
+    d ≤ B ∧ b ≤ B ∧ B ≤ 1 ∧ B ≤ 2*b ∧ d/B ≤ 2*Real.sqrt W/b ∧
+    ∀ δ : ℝ, 0 ≤ δ → δ ≤ W → ∀ k : ℕ, max 1 ((δ / d^2)^k) ≤ (2:ℝ)^k := by
+  intro d B
+  have left : (1:ℝ) ≤ h := by exact_mod_cast lo
+  have right : (h:ℝ) ≤ 4 := by exact_mod_cast hi
+  have hp : (0:ℝ) < h := zero_lt_one.trans_le left
+  have rp : 0 < Real.sqrt W := Real.sqrt_pos.2 positive
+  have bp : 0 < b := rp.trans_le fit
+  have dp : 0 < d := Real.sqrt_pos.2 (by positivity)
+  have sq : d^2 = 2*W/(h:ℝ) := Real.sq_sqrt (by positivity)
+  have upper : d^2 ≤ 2*W := sq.le.trans (div_le_self (by positivity) left)
+  have lower : W ≤ 2*d^2 := by
+    rw [sq,← mul_div_assoc]
+    apply (le_div_iff₀ hp).mpr
+    exact (mul_le_mul_of_nonneg_left right positive.le).trans_eq (by ring)
+  have bound : d ≤ 2*Real.sqrt W := by
+    nlinarith only [upper,Real.sq_sqrt positive.le,rp,positive]
+  have back : b ≤ B := le_min one (by linarith only [bp])
+  refine ⟨dp,sq,lower,upper,le_min ?_ ?_,back,min_le_left _ _,min_le_right _ _,?_,?_⟩
+  · linarith only [bound,tiny]
+  · linarith only [bound,fit]
+  · exact (div_le_div_of_nonneg_left dp.le bp back).trans (div_le_div_of_nonneg_right bound bp.le)
+  · intro δ nn small k
+    exact max_le (one_le_pow₀ (by norm_num)) (pow_le_pow_left₀ (div_nonneg nn (sq_nonneg d))
+      ((div_le_iff₀ (sq_pos_of_pos dp)).2 (small.trans lower)) k)
+
+/-- The rescaled pure solve sees exactly the same complex carrier,
+including at points outside the measured support. -/
+theorem registered_harmonic_phase {n : ℕ} {κ : Type*} [DecidableEq κ]
+    (l : κ) (h : ℤ) (hp : 0 < h) (φ : κ → E n → ℝ) (wave : κ → ℝ)
+    (positive : 0 < wave l) :
+    let d := registeredHarmonicScale (wave l) h
+    materialIntegerPhase (Finsupp.single l h) φ wave =
+      materialIntegerPhase (Finsupp.single l (2 : ℤ)) φ (fun _ => d^2) := by
+  intro d
+  have pos : (0:ℝ) < h := by exact_mod_cast hp
+  have square : d^2 = 2 * wave l / (h:ℝ) := Real.sq_sqrt (by positivity)
+  funext y
+  have same : (h:ℝ) * φ l y / wave l = 2 * φ l y / d^2 := by
+    rw [square]
+    field_simp <;> ring
+  have old := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (Finsupp.single l h) φ wave) y
+  have changed := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp
+    (Finsupp.single l (2:ℤ)) φ (fun _ => d^2)) y
+  exact old.trans (Eq.trans (by simp [hp.ne',same]) changed.symm)
+
+#print axioms registered_harmonic_scale
+#print axioms registered_harmonic_phase
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1700000
+set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
+
+variable {n : ℕ} {M «ι» Cut : Type*} [Fintype Cut] [Fintype «ι»] [DecidableEq «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [T2Space M] [CompactSpace M]
+local notation "X" => E n
+local notation "Key" => (ℕ ⊕ ℕ)
+local notation "Row" => Key →₀ ℤ
+local notation "Site" => MixedPhysicalSite Key «ι» n M
+local notation "Weight" => MixedPhysicalWeight Key n M
+
+/-- A charged quadratic label fixes the original primary index. -/
+private theorem registered_primary_key {L : Site} {U : Weight}
+    (cover : MixedPrimaryCover L U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (a : Fin U.weight.count) : cover.primary a = Sum.inl a.val := by
+  by_contra ne
+  have read : U.label a (Sum.inl a.val) = 1 := by rw [named, Finsupp.single_eq_same]
+  rcases cover.label a with pos | neg
+  · rw [pos, Finsupp.single_eq_of_ne (Ne.symm ne)] at read
+    norm_num at read
+  · rw [neg, Finsupp.single_eq_of_ne (Ne.symm ne)] at read
+    norm_num at read
+
+/-- The selected pure part of the actual quadratic grid consists of
+signed doubles. The positive representative still has nonzero folded source. -/
+theorem RegisteredGridSpectrum.quadratic_double_slot
+    {L : Site} {U : Weight} (G : RegisteredGridSpectrum L U U U 0 Cut)
+    (cover : MixedPrimaryCover L U) (zero : U.weight.mean = 0)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (a : Fin G.count)
+    (small : (mixedGridLabel G.labels a).support.card ≤ 1)
+    (inside : G.body (mixedGridCell G.labels a) ⊆
+      (L.chart (G.origin (mixedGridCell G.labels a))).target) :
+    let c := mixedGridCell G.labels a
+    let m := mixedGridLabel G.labels a
+    ∃ slot : Fin U.weight.count,
+      let l := (Sum.inl slot.val : Key)
+      let s := Finsupp.single l (2 : ℤ)
+      l ∈ G.palette c ∧ (m = s ∨ m = -s) ∧
+      ∃ z ∈ G.body c, ∃ u v, foldedIntegerSource
+        (L.forcing U U U 0 (G.origin c) u v z) s ≠ 0 := by
+  intro c m
+  have selected : m ∈ selectedReturnWordSet (G.palette c) 2 (G.body c)
+      (L.forcing U U U 0 (G.origin c)) := (mixedGridIndex G.labels a).2.property
+  rcases registered_selected_quadratic_double L U cover zero
+      (G.origin c) (G.palette c) (G.body c) m selected with
+    many | ⟨l, hl, orient, active⟩
+  · exact False.elim (Nat.not_succ_le_self 1 (many.trans small))
+  have letter : l ∈ m.support := by
+    apply Finsupp.mem_support_iff.mpr
+    rcases orient with pos | neg
+    · rw [pos, Finsupp.single_eq_same]
+      norm_num
+    · rw [neg, Finsupp.neg_apply, Finsupp.single_eq_same]
+      norm_num
+  obtain ⟨_, _, here⟩ := selected_word_common_primary_point L U U U 0 cover
+    (G.origin c) (G.palette c) (G.body c) inside (by simp) (by simp) m selected
+  obtain ⟨slot, key, _⟩ := here l letter
+  have same : (Sum.inl slot.val : Key) = l :=
+    (registered_primary_key cover named slot).symm.trans key
+  refine ⟨slot, ?_⟩
+  dsimp only
+  rw [same]
+  exact ⟨hl, orient, active⟩
+
+/-- The doubled clock is exactly the spatial width for a primary wave d². -/
+theorem registered_double_clock {d : ℝ} (hd : 0 < d) :
+    registeredHarmonicScale (d^2) (2 : ℤ) = d := by
+  unfold registeredHarmonicScale
+  have eq : 2 * d^2 / ((2 : ℤ) : ℝ) = d^2 := by push_cast; ring
+  rw [eq, Real.sqrt_sq hd.le]
+
+private theorem registered_fold_sign (m s : Row) (orient : m = s ∨ m = -s)
+    (φ : Key → X → ℝ) (w : Key → ℝ) (z : X) (f : (Row →₀ ℝ) × (Row →₀ ℝ)) :
+    (materialIntegerPhase m φ w z * foldedIntegerSource f m).re =
+    (materialIntegerPhase s φ w z * foldedIntegerSource f s).re := by
+  let θ := materialIntegerAngle φ w z
+  have angle (r : Row) : Complex.exp ((θ r : ℂ)*Complex.I) = materialIntegerPhase r φ w z := by
+    change _ = ∏ l ∈ r.support, Complex.exp (Complex.I*((φ l z/w l : ℝ):ℂ))^(r l)
+    rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp r φ w) z,
+      mul_comm Complex.I] <;> rfl
+  rw [← angle m, ← angle s, ← integerRealTerm_fold, ← integerRealTerm_fold]
+  rcases orient with pos | neg
+  · rw [pos]
+  · rw [neg, neg_neg, add_comm]
+
+private theorem registered_real_average (a b c : ℂ) (t : ℝ) :
+    (a*((t:ℂ)*(b+c)/2)).re = (t*(a*b).re+t*(a*c).re)/2 := by
+  have split : a*((t:ℂ)*(b+c)/2) = ((t/2:ℝ):ℂ)*(a*b+a*c) := by push_cast; ring
+  rw [split]
+  simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,zero_mul,sub_zero]
+  ring
+
+variable (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ)
+local notation "live" => site.withMaterialPhases phase wave
+
+private theorem registered_carrier_transition (s : Row) (b d : «ι») (z : X)
+    (hit : ((live).chart b).symm z ∈ ((live).chart d).source) :
+    materialIntegerPhase s ((live).phase b) ((live).wavelength b) z =
+    materialIntegerPhase s ((live).phase d) ((live).wavelength d)
+      ((live).chart d (((live).chart b).symm z)) := by
+  change (∏ l ∈ s.support, Complex.exp (Complex.I*
+    ((phase l ((site.chart b).symm z)/wave l : ℝ):ℂ))^(s l)) =
+    ∏ l ∈ s.support, Complex.exp (Complex.I*
+    ((phase l ((site.chart d).symm ((site.chart d) ((site.chart b).symm z)))/wave l : ℝ):ℂ))^(s l)
+  rw [(site.chart d).left_inv hit]
+
+/-- One signed entry in an arbitrary observer, expressed with the chosen
+positive representative and the observer's own Fourier table. -/
+theorem RegisteredGridSpectrum.oriented_entry
+    {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum (live) U V Z i Cut) (a : Fin G.count)
+    (s : Row) (orient : mixedGridLabel G.labels a = s ∨ mixedGridLabel G.labels a = -s)
+    (b : «ι») (z u v : X) (hz : z ∈ ((live).chart b).target) :
+    G.entry a b z u v = G.partition (mixedGridCell G.labels a) (((live).chart b).symm z) *
+      (materialIntegerPhase s ((live).phase b) ((live).wavelength b) z *
+        foldedIntegerSource ((live).forcing U V Z i b u v z) s).re := by
+  let c := mixedGridCell G.labels a
+  let m := mixedGridLabel G.labels a
+  let x := ((live).chart b).symm z
+  let d := G.origin c
+  let y := (live).chart d x
+  let J := fderiv ℝ ((((live).chart d) : M → X) ∘ (((live).chart b).symm : X → M)) z
+  change G.partition c x * (materialIntegerPhase m ((live).phase d) ((live).wavelength d) y *
+    foldedIntegerSource ((live).forcing U V Z i d (J u) (J v) y) m).re =
+    G.partition c x * _
+  by_cases gone : G.partition c x = 0
+  · simp only [gone, zero_mul]
+  have hit : x ∈ ((live).chart d).source := (G.carries c x gone).1
+  have compare : (live).forcing U V Z i b u v z =
+      (live).forcing U V Z i d (J u) (J v) y :=
+    (live).forcing_chart_transition U V Z i b d z u v hz hit
+      (U.materialAgreement_of_pullback site phase wave hz hit)
+      (fun _ ↦ V.materialAgreement_of_pullback site phase wave hz hit)
+      (fun _ ↦ Z.materialAgreement_of_pullback site phase wave hz hit)
+  rw [registered_fold_sign m s orient, compare,
+    registered_carrier_transition site phase wave s b d z hit]
+
+private theorem registered_double_supported {L : Site} {U : Weight}
+    (cover : MixedPrimaryCover L U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (slot : Fin U.weight.count)
+    (b : «ι») (z u v : X) (hz : z ∈ (L.chart b).target)
+    (active : foldedIntegerSource (L.forcing U U U 0 b u v z)
+      (Finsupp.single (Sum.inl slot.val) 2) ≠ 0) :
+    (L.chart b).symm z ∈ (L.chart (cover.source slot)).symm '' cover.body slot := by
+  classical
+  let key := (Sum.inl slot.val : Key)
+  let s := Finsupp.single key (2 : ℤ)
+  obtain ⟨O, op, valid, mem, read⟩ := exists_local_primary_palette L U cover b z hz
+  have spec := physicalGrid_source_spectrum L U U U 0 cover (fun _ : Unit ↦ b)
+    (fun _ ↦ O) (fun _ ↦ op) (fun _ ↦ valid) (by simp) (by simp) () z mem u v
+  let pal := fourierCellPrimaryPalette L U cover b O
+  have word : s ∈ integerPrimaryWords pal 2 := by
+    by_contra absent
+    have opposite : -s ∉ integerPrimaryWords pal 2 := fun yes ↦
+      absent (by simpa using integerPrimaryWords_neg yes)
+    obtain ⟨p₁, q₁⟩ := spec s absent
+    obtain ⟨p₂, q₂⟩ := spec (-s) opposite
+    change foldedIntegerSource (L.forcing U U U 0 b u v z) s ≠ 0 at active
+    have present := (foldedIntegerSource_ne_zero_iff _ _).1 active
+    simp [p₁, p₂, q₁, q₂] at present
+  have member : key ∈ s.support := Finsupp.mem_support_iff.mpr (by simp [s])
+  obtain ⟨a, ha, body⟩ := read key ((integerPrimaryWords_support_mass word).1 member)
+  have eq : (Sum.inl a.val : Key) = Sum.inl slot.val :=
+    (registered_primary_key cover named a).symm.trans ha
+  have same : a = slot := Fin.ext (Sum.inl.inj eq)
+  subst a
+  exact body
+
+variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+
+/-- A pure receiver may work in its primary chart, even if the grid cell
+was selected in another chart. Its local source mask only has to match
+the cell partition on the actual primary body. No mixed word is assumed. -/
+theorem RegisteredGridSpectrum.quadratic_double_principal
+    {U : Weight} (G : RegisteredGridSpectrum (live) U U U 0 Cut)
+    (cover : MixedPrimaryCover (live) U)
+    (named : ∀ a, U.label a = Finsupp.single (Sum.inl a.val) 1)
+    (a : Fin G.count) (slot : Fin U.weight.count)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (Ω : Set X) (source : X → ℝ) :
+    let c := mixedGridCell G.labels a
+    let m := mixedGridLabel G.labels a
+    let s := Finsupp.single (Sum.inl slot.val : Key) (2 : ℤ)
+    let d := cover.source slot
+    let e := (live).chart d
+    let k := U.carriers ((live).phase d) ((live).wavelength d)
+    let rows := quarticFoldedSourceRows j k k k e e s 0 source
+    let carrier := materialIntegerPhase s ((live).phase d) ((live).wavelength d)
+    (m = s ∨ m = -s) →
+    cover.body slot ⊆ e.target ∩ Ω →
+    (∀ y ∈ cover.body slot, source y = G.partition c (e.symm y)) →
+    ∀ b z, z ∈ ((live).chart b).target → ∀ u v,
+      (observedIntegerCarrier e ((live).chart b) Ω carrier z *
+        observedIntegerPrincipal e ((live).chart b) Ω
+          (integerReturnPrincipal j rows) u v z).re =
+      (G.entry a b z u v + G.entry a b z v u)/2 := by
+  classical
+  intro c m s d e k rows carrier orient inside mask b z hz u v
+  let ob := (live).chart b
+  let x := ob.symm z
+  let y := e x
+  let J := fderiv ℝ ((e : M → X) ∘ (ob.symm : X → M)) z
+  let p := materialIntegerPhase s ((live).phase b) ((live).wavelength b) z
+  let f := fun u v ↦ foldedIntegerSource ((live).forcing U U U 0 b u v z) s
+  have entry (u v : X) : G.entry a b z u v = G.partition c x * (p * f u v).re :=
+    RegisteredGridSpectrum.oriented_entry site phase wave G a s orient b z u v hz
+  have support (u v : X) (nz : f u v ≠ 0) :
+      x ∈ e.source ∧ y ∈ Ω ∧ y ∈ cover.body slot := by
+    obtain ⟨t, ht, eq⟩ := registered_double_supported cover named slot b z u v hz nz
+    have here : t ∈ e.target ∧ t ∈ Ω := inside ht
+    have back : e.symm t = x := eq
+    have same : y = t := (congrArg e back.symm).trans (e.right_inv here.1)
+    rw [same, ← back]
+    exact ⟨e.map_target here.1, here.2, ht⟩
+  rw [entry u v, entry v u]
+  by_cases h : z ∈ integerModeSolveOverlap e ob Ω
+  · have hit : x ∈ e.source := h.1.2
+    have target : y ∈ e.target := e.map_source hit
+    have idNear : ((e : M → X) ∘ (e.symm : X → M)) =ᶠ[𝓝 y] id :=
+      (show EqOn ((e : M → X) ∘ (e.symm : X → M)) id e.target from
+        fun t ht ↦ e.right_inv ht).eventuallyEq_of_mem (e.open_target.mem_nhds target)
+    have idJ (t : X) : fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) y t = t := by
+      rw [idNear.fderiv_eq, fderiv_id] <;> rfl
+    have compare (u v : X) : (live).forcing U U U 0 b u v z =
+        (live).forcing U U U 0 d (J u) (J v) y :=
+      (live).forcing_chart_transition U U U 0 b d z u v hz hit
+        (U.materialAgreement_of_pullback site phase wave hz hit)
+        (fun _ ↦ U.materialAgreement_of_pullback site phase wave hz hit)
+        (fun _ ↦ U.materialAgreement_of_pullback site phase wave hz hit)
+    have principal : integerReturnPrincipal j rows (J u) (J v) y =
+        (source y : ℂ) * (f u v + f v u) / 2 := by
+      dsimp only [f]
+      rw [compare u v, compare v u]
+      have read := quarticFoldedSourceRows_principal j k k k e e s 0 source y (J u) (J v)
+      change integerReturnPrincipal j rows (J u) (J v) y = _ at read
+      simpa only [MixedPhysicalSite.forcing, idJ, Function.comp_apply, e.right_inv target, k] using read
+    have back : e.symm y = x := e.left_inv hit
+    have price (u v : X) : source y * (p*f u v).re = G.partition c x * (p*f u v).re := by
+      by_cases off : f u v = 0
+      · simp [off]
+      · rw [mask y (support u v off).2.2, back]
+    have eq : p = carrier y := registered_carrier_transition site phase wave s b d z hit
+    simp only [observedIntegerCarrier, observedIntegerPrincipal, if_pos h]
+    change (carrier y * integerReturnPrincipal j rows (J u) (J v) y).re = _
+    rw [← eq, principal, registered_real_average, price u v, price v u]
+  · have vanished (u v : X) : f u v = 0 := by
+      by_contra active
+      obtain ⟨here, there, _⟩ := support u v active
+      exact h ⟨⟨hz, here⟩, there⟩
+    simp [observedIntegerCarrier, observedIntegerPrincipal, h, vanished]
+
+/-- The owner phase agrees with its sampled affine covector in a
+neighbourhood of each point of the buffered primary body. -/
+theorem FixedGaussianMaterial.registered_double_affine
+    {L : Site} (mat : FixedGaussianMaterial L) {y : X} (hy : y ∈ mat.body) :
+    mat.extension.phase ∘ (mat.chart.symm : X → M) =ᶠ[𝓝 y]
+      fun z ↦ mat.frequency (z - mat.center) := by
+  have target : y ∈ mat.chart.target := mat.target hy
+  have back : mat.chart (mat.chart.symm y) ∈ mat.body := by
+    rw [mat.chart.right_inv target]
+    exact hy
+  have germ := (mat.extension.observed_germ mat.chart target (mat.chart.map_target target) back).symm
+  change mat.extension.phase ∘ (mat.chart.symm : X → M) =ᶠ[𝓝 y]
+    fun z ↦ mat.frequency (mat.chart (mat.chart.symm z) - mat.center) at germ
+  apply germ.trans
+  filter_upwards [mat.chart.open_target.mem_nhds target] with z hz
+  rw [mat.chart.right_inv hz]
+
+/-- Localize the cell weight and then put a second smooth plateau
+around the localized source. No bound on derivatives is claimed here. -/
+theorem registered_double_masks {K O : Set X} (compact : IsCompact K)
+    (opened : IsOpen O) (inside : K ⊆ O) (mask : X → ℝ)
+    (smooth : ContDiffOn ℝ ∞ mask O) :
+    ∃ source χ : X → ℝ, ContDiff ℝ ∞ source ∧ HasCompactSupport source ∧
+      tsupport source ⊆ O ∧ EqOn source mask K ∧
+      ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ O ∧
+      ∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ ↦ 1 := by
+  obtain ⟨gate, W, reg, cc, supp, _, _, sub, one⟩ :=
+    Smoothing.exists_buffer_cutoff compact opened inside
+  let source := fun z ↦ gate z * mask z
+  have small : tsupport source ⊆ tsupport gate := by
+    apply closure_mono
+    intro z active
+    change gate z ≠ 0
+    intro zero
+    exact active (by simp [source, zero])
+  have inO := small.trans supp
+  have good : ContDiff ℝ ∞ source := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro z
+    by_cases hz : z ∈ tsupport source
+    · exact reg.contDiffAt.mul (smooth.contDiffAt (opened.mem_nhds (inO hz)))
+    · exact contDiffAt_const.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.mp hz)
+  have fin : IsCompact (tsupport source) :=
+    (show IsCompact (tsupport gate) from cc).of_isClosed_subset (isClosed_tsupport _) small
+  obtain ⟨χ, V, regχ, ccχ, body, _, op, subχ, flat⟩ :=
+    Smoothing.exists_buffer_cutoff fin opened inO
+  refine ⟨source, χ, good, fin, inO, ?_, regχ, ccχ, body, ?_⟩
+  · intro z hz
+    change gate z * mask z = mask z
+    rw [show gate z = 1 from one (sub hz), one_mul]
+  · exact fun _ hz ↦ flat.eventuallyEq_of_mem (op.mem_nhds (subχ hz))
+
+#print axioms FixedGaussianMaterial.registered_double_affine
+#print axioms registered_double_masks
+
+#print axioms RegisteredGridSpectrum.quadratic_double_slot
+#print axioms registered_double_clock
+#print axioms RegisteredGridSpectrum.oriented_entry
+#print axioms RegisteredGridSpectrum.quadratic_double_principal
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open Set Function Manifold IsManifold Bundle CriticalEmbedding.Convergence
+open scoped BigOperators ContDiff Topology
+theorem registered_scalar_remainders {n k : ℕ} {δ left right fee : ℝ}
+    {z : CriticalEmbedding.E n} {O : Set (CriticalEmbedding.E n)}
+    {f g t : CriticalEmbedding.E n → ℝ}
+    (hδ : 0 ≤ δ) (op : IsOpen O) (here : z ∈ O) (same : EqOn t (f+g) O)
+    (price : left+right ≤ fee) (first : Nonempty (QuarticComponentJet f z k δ left))
+    (second : Nonempty (QuarticComponentJet g z k δ right)) :
+    Nonempty (QuarticComponentJet t z k δ fee) := by
+  obtain ⟨a⟩ := first
+  obtain ⟨b⟩ := second
+  let W := O ∩ (a.window ∩ b.window)
+  have opened : IsOpen W := op.inter (a.isOpen.inter b.isOpen)
+  have mem : z ∈ W := ⟨here,a.mem,b.mem⟩
+  have eq : EqOn t (f+g) W := same.mono inter_subset_left
+  have fa := a.reg.mono (show W ⊆ a.window from fun _ h ↦ h.2.1)
+  have fb := b.reg.mono (show W ⊆ b.window from fun _ h ↦ h.2.2)
+  refine ⟨⟨W,opened,mem,(fa.add fb).congr_of_mem (fun _ hy ↦ eq hy) mem,?_⟩⟩
+  rw [eq.iteratedFDerivWithin (𝕜:=ℝ) k mem,iteratedFDerivWithin_add_apply fa fb opened.uniqueDiffOn mem]
+  apply le_trans (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg hδ k))
+  rw [mul_add]
+  exact (add_le_add (a.restrict_bound opened mem) (b.restrict_bound opened mem)).trans price
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 160000
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
+open scoped BigOperators ContDiff Topology
+
+variable {κ idx M : Type*} {n : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ idx n M
+
+/-- The self term uses the second weight as input to the quadratic
+forcing. Its copy of the demand must be removed exactly once. -/
+theorem fourth_ofWeights_lower (L : Site) (U V Z : Weight) (Y₄ : QuarticWeight n M) :
+    let W : Fin 4 → QuarticWeight n M := ![U.weight,V.weight,Z.weight,Y₄]
+    (QuarticPacketFamily.ofWeights W).forcing L.demand 3 =
+      quarticThirdForcing U.weight Z.weight +
+        (quarticSecondForcing L.demand V.weight - L.demand.val) := by
+  intro W
+  change -(metricCrossTerm (I:=IM) U.weight.field Z.weight.field +
+    inducedMetric (I:=IM) V.weight.field) =
+      -metricCrossTerm (I:=IM) U.weight.field Z.weight.field +
+        (L.demand.val - inducedMetric (I:=IM) V.weight.field - L.demand.val)
+  abel
+
+variable [DecidableEq κ]
+def MixedPhysicalWeight.observedGram (A B : Weight) (φ : κ → X → ℝ) (wave : κ → ℝ)
+    (e : OpenPartialHomeomorph M X) (z u v : X) : ℝ :=
+  formalTrigMean (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v)
+
+
+/-- The two ordered cross terms are kept separately. This identity
+holds before symmetrizing a stress test or choosing an inverse. -/
+theorem fourth_formal_lower (L : Site) (U V Z : Weight) (b : idx) (z u v : X) :
+    (mixedChartLift L U V Z 2).formalMean b (L.chart b) u v z =
+      (mixedChartLift L U Z Z 1).formalMean b (L.chart b) u v z +
+        ((mixedChartLift L V V V 0).formalMean b (L.chart b) u v z -
+          quarticPacketComponent (L.chart b) u v L.demand.val z) := by
+  let g := fun A B : Weight ↦ A.observedGram B (L.phase b) (L.wavelength b) (L.chart b) z u v
+  let d := quarticPacketComponent (L.chart b) u v L.demand.val z
+  change -(g U Z + g Z U + g V V) = -(g U Z + g Z U) + (d - g V V - d)
+  ring
+
+namespace RegisteredGridSpectrum
+
+variable {Cut : Type*} [Fintype Cut] {U V Z : MixedPhysicalWeight κ n M}
+  (site : MixedPhysicalSite κ idx n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+local notation "live" => site.withMaterialPhases phase wave
+variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z 2 Cut)
+
+/-- Remove all the selected principal terms in the observing chart.
+The two surviving blocks use the installed fields and the same phases. -/
+theorem fourth_selected_zero (data : QuarticComponentData n idx G.count)
+    (read : ∀ a, G.reads data a) (Y₄ : QuarticWeight n M) (b : idx) (z u v : X)
+    (hz : z ∈ (site.chart b).target) :
+    let W : Fin 4 → QuarticWeight n M := ![U.weight,V.weight,Z.weight,Y₄]
+    quarticPacketComponent (site.chart b) u v ((QuarticPacketFamily.ofWeights W).forcing site.demand 3) z -
+        (∑ a, (data.carrier b a z * data.principal b a u v z).re) =
+      (mixedChartLift live U Z Z 1).formalMean b (site.chart b) u v z +
+        ((mixedChartLift live V V V 0).formalMean b (site.chart b) u v z -
+          quarticPacketComponent (site.chart b) u v site.demand.val z) := by
+  intro W
+  let Q := mixedChartSelection (live).demand U V Z (live).phase (live).wavelength 2
+  have actual : quarticPacketComponent (site.chart b) u v
+      ((QuarticPacketFamily.ofWeights W).forcing site.demand 3) z =
+      Q.observed b (site.chart b) z u v :=
+    Q.observed_eq b (site.chart b) z u v
+  rw [actual]
+  exact (principal_sum site phase wave G data read b z u v hz).trans
+    (fourth_formal_lower live U V Z b z u v)
+
+/-- Test the cross and self means independently, each on its own
+neighborhood. The two placed fields are added before the packet is read.
+No jet of the full fourth forcing is an input. -/
+theorem fourth_meanReady_of_zero_blocks {m : ℕ} (data : QuarticComponentData n idx G.count)
+    (read : ∀ a, G.reads data a) (Y₄ : QuarticWeight n M) (P : Fin 2 → QuarticMeanField n M)
+    (value : ∀ b z, z ∈ site.obs b →
+      meanObservationPrice ((finiteNormalMean Finset.univ P).field ∘ ((site.chart b).symm : X → M))
+        z m site.δ ≤ data.meanValue b z)
+    (blocks : ∀ b z, z ∈ site.obs b → ∀ k ≤ m, ∀ u v : X, ∃ cross self : ℝ,
+      cross + self ≤ data.meanError b z k * (‖u‖*‖v‖) ∧
+      Nonempty (QuarticComponentJet (fun y ↦
+        (mixedChartLift live U Z Z 1).formalMean b (site.chart b) u v y -
+          quarticPacketComponent (site.chart b) u v
+            (linearStrain (I:=IM) site.σ site.reference (P 0).field) y) z k site.δ cross) ∧
+      Nonempty (QuarticComponentJet (fun y ↦
+        (mixedChartLift live V V V 0).formalMean b (site.chart b) u v y -
+          quarticPacketComponent (site.chart b) u v site.demand.val y -
+          quarticPacketComponent (site.chart b) u v
+            (linearStrain (I:=IM) site.σ site.reference (P 1).field) y) z k site.δ self)) :
+    let W : Fin 4 → QuarticWeight n M := ![U.weight,V.weight,Z.weight,Y₄]
+    data.MeanReady site.chart site.obs ((QuarticPacketFamily.ofWeights W).forcing site.demand 3)
+      site.reference site.σ site.δ m (finiteNormalMean Finset.univ P) := by
+  intro W b z hz
+  let e := site.chart b
+  have target : z ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz
+  have hδ : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  have native := nativePacketBound_meanObservation (finiteNormalMean Finset.univ P) e z target m site.δ hδ
+  refine ⟨⟨native.1.trans (value b z hz),fun i hi ↦ (native.2 i hi).trans (value b z hz)⟩,?_⟩
+  intro k hk u v
+  obtain ⟨cross,self,paid,left,right⟩ := blocks b z hz k hk u v
+  refine CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_scalar_remainders
+    hδ e.open_target target ?_ paid left right
+  intro y hy
+  have strain : quarticPacketComponent e u v
+      (linearStrain (I:=IM) site.σ site.reference (finiteNormalMean Finset.univ P).field) y =
+      ∑ i, quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference (P i).field) y :=
+    (finite_normal_mean_strain Finset.univ P site.reference site.σ).2 (e.symm y)
+      (inverseChartTangent e y u) (inverseChartTangent e y v)
+  rw [Fin.sum_univ_two] at strain
+  have eq : quarticPacketComponent e u v ((QuarticPacketFamily.ofWeights W).forcing site.demand 3) y -
+      (∑ a, (data.carrier b a y * data.principal b a u v y).re) =
+      (mixedChartLift live U Z Z 1).formalMean b e u v y +
+        ((mixedChartLift live V V V 0).formalMean b e u v y - quarticPacketComponent e u v site.demand.val y) :=
+    fourth_selected_zero site phase wave G data read Y₄ b y u v hy
+  change quarticPacketComponent e u v ((QuarticPacketFamily.ofWeights W).forcing site.demand 3) y -
+      quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference (finiteNormalMean Finset.univ P).field) y -
+      (∑ a, (data.carrier b a y * data.principal b a u v y).re) =
+    ((mixedChartLift live U Z Z 1).formalMean b e u v y -
+      quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference (P 0).field) y) +
+    ((mixedChartLift live V V V 0).formalMean b e u v y - quarticPacketComponent e u v site.demand.val y -
+      quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference (P 1).field) y)
+  rw [strain]
+  linarith only [eq]
+
+#print axioms fourth_selected_zero
+#print axioms fourth_meanReady_of_zero_blocks
+end RegisteredGridSpectrum
 end CriticalEmbedding.Convergence
 end
