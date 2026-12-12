@@ -95,6 +95,35 @@ private theorem frameHostDifferentiable (V : Type*) [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
     Differentiable ℝ (frameHostCoordinates V) := (frameHostCoordinates V).differentiable
 
+private theorem frameParamBudget {m d h : ℕ} (j : Fin k) (small : m < d)
+    (fee : d + k ≤ finrank ℝ X + h) :
+    finrank ℝ (FrameParamSpace X m j) <
+      finrank ℝ (FrameDomain k →L[ℝ] X) + finrank ℝ (RealChartSpace h) := by
+  obtain ⟨total,off⟩ := planeFrameDimension (X := X) j
+  have vdim : finrank ℝ (FrameParamSpace X m j) = m + k + (k-1)*finrank ℝ X := by
+    unfold FrameParamSpace
+    rw [Module.finrank_prod,Module.finrank_prod,off]
+    simp [RealChartSpace,FrameDomain]
+  have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
+  rw [vdim,total,hd]
+  exact frameBudget j small fee
+
+private theorem frameParamPreimage {m : ℕ} (j : Fin k) (T : FrameDomain k →L[ℝ] X)
+    (f : RealChartSpace m → X) (O : Set (RealChartSpace m))
+    (v : RealChartSpace m) (b : FrameDomain k) (x : X)
+    (hv : v ∈ O) (hj : b j ≠ 0) (repr : f v = x) (same : T b = x) :
+    let H := frameHostCoordinates (FrameParamSpace X m j)
+    ∃ t, ((H t).1.1 ∈ O ∧ (H t).1.2 j ≠ 0) ∧ f (H t).1.1 = x ∧
+      solveFrame j (H t).1.2 (H t).2 (f (H t).1.1) = T := by
+  intro H
+  let w : FrameParamSpace X m j := ((v,b),T.comp (axisRead j).ker.subtypeL)
+  refine ⟨H.symm w, ?_⟩
+  rw [H.apply_symm_apply]
+  refine ⟨⟨hv,hj⟩,repr,?_⟩
+  change solveFrame j b (T.comp (axisRead j).ker.subtypeL) (f v) = T
+  rw [repr,←same,recoverFrame j T b hj]
+
+set_option maxHeartbeats 950000 in
 /-- Almost every original frame admits no immersed h-dimensional
 patch of exceptional nonzero directions in its range. The parameter
 is the complete frame, including all changes of basis and scale. -/
@@ -124,15 +153,8 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
     param.symm.differentiable.comp_differentiableOn (solveFrame_differentiable a.2 _ _ _
       (dhost a).fst.snd.differentiableOn (dhost a).snd.differentiableOn
       (ddir a) (fun _ hx => hx.2))
-  have budget (a : A) : dim a<finrank ℝ (FrameDomain k →L[ℝ] X)+finrank ℝ (RealChartSpace h) := by
-    obtain ⟨total,off⟩ := planeFrameDimension (X := X) a.2
-    have vdim : dim a=m a.1+k+(k-1)*finrank ℝ X := by
-      dsimp only [dim,E,FrameParamSpace]
-      rw [Module.finrank_prod,Module.finrank_prod,off]
-      simp [RealChartSpace,FrameDomain]
-    have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
-    rw [vdim,total,hd]
-    exact frameBudget a.2 (small a.1) fee
+  have budget (a : A) : dim a<finrank ℝ (FrameDomain k →L[ℝ] X)+finrank ℝ (RealChartSpace h) :=
+    frameParamBudget (X := X) a.2 (small a.1) fee
   filter_upwards [ae_joint_fibers_avoid_immersed_patches (T := RealChartSpace h) dim dom frame dir budget df ddir] with θ outside
   intro T U φ z openU hin smooth injective inRange
   obtain ⟨y,hy,miss⟩ := outside U φ z openU hin smooth injective
@@ -144,19 +166,8 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
     have zero : b=0 := funext allZero
     exact ne (same.symm.trans (by rw [zero,map_zero]))
   obtain ⟨j,hj⟩ := active
-  let a : A := (i,j)
-  let w : E a := ((v,b),T.comp (axisRead j).ker.subtypeL)
-  let data := (host a).symm w
-  have hdata : host a data=w := (host a).apply_symm_apply w
-  have fits : data∈dom a := by change (host a data).1.1∈O i ∧ (host a data).1.2 j≠0; rw [hdata]; exact ⟨hv,hj⟩
-  have dest : dir a data=φ y := by change f i (host a data).1.1=φ y; rw [hdata]; exact repr
-  have src : frame a data=θ := by
-    change param.symm (solveFrame j (host a data).1.2 (host a data).2 (dir a data))=θ
-    rw [hdata,dest,←same]
-    change param.symm (solveFrame j b (T.comp (axisRead j).ker.subtypeL) (T b))=θ
-    rw [recoverFrame j T b hj]
-    exact param.symm_apply_apply θ
-  exact miss a data fits src dest
+  obtain ⟨t,fits,dest,recov⟩ := frameParamPreimage j T (f i) (O i) v b (φ y) hv hj repr same
+  exact miss (i,j) t fits ((congrArg param.symm recov).trans (param.symm_apply_apply θ)) dest
 
 end Frame
 
