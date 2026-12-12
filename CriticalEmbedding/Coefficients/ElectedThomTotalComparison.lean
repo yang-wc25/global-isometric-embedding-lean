@@ -67,16 +67,17 @@ private theorem floor_ext {q u : T 0} (at_zero : q.val.val 0 c = u.val.val 0 c) 
     exact at_zero
   · exact (q.val.property r j deg).trans (u.val.property r j deg).symm
 
-include iso in
+-- Fix subtraction in the truncated column before inserting the lifted value.
+include sq fr edge off iso in
 private theorem represent_zero (q : T 0) :
-    ∃ a : S 0,∃ b : T 1,dT 0 b=q-F 0 a := by
+    ∃ a : S 0,∃ b : T 1,dT 0 b = @Sub.sub ↥(T 0) _ q (F 0 a) := by
   let z := q.val.val 0 c
   obtain ⟨p,_,w,hw⟩ := leading_representatives τ G N sq fr entry edge off 0 0
     (fun i => iso i 0) z (q.property.2 0)
   let a : S 0 := signedSlot τ N 0 0 rfl p
   let b : T 1 := normalSlot τ G N (c := c) 0 0 rfl w
-  have ha : BelowRow 1 a.val := signedSlot_below τ N (r := 0) (k := 0) rfl p
-  have hb : BelowRow 1 b.val.val := normalSlot_below τ G N (c := c) (r := 0) (k := 0) rfl w
+  have ha : BelowRow 1 a.val := signedSlot_below τ N (n := 0) (r := 0) (k := 0) rfl p
+  have hb : BelowRow 1 b.val.val := normalSlot_below τ G N (c := c) (n := 1) (r := 0) (k := 0) rfl w
   have hpa : a.val 0 0 = p := signedSlot_at τ N (n := 0) (r := 0) (k := 0) rfl p
   have hwb : b.val.val 0 (c+0+1) = w :=
     normalSlot_at τ G N (c := c) (n := 1) (r := 0) (k := 0) rfl w
@@ -103,8 +104,8 @@ private theorem cone_homology {K L : ChainComplex SingularChainComparison.IntMod
       exact ⟨⟨a,ca⟩,b,hb⟩
     | succ j =>
       have cq : L.d (j+1) j q.val=0 := q.property
-      obtain ⟨a,b,ha,hb⟩ := fill j 0 q.val (map_zero (K.d j (j-1)))
-        (cq.trans (map_zero (f.f j)).symm)
+      obtain ⟨a,b,ha,hb⟩ := fill j 0 q.val (map_zero (K.d j (j-1)).hom)
+        (cq.trans (map_zero (f.f j).hom).symm)
       exact ⟨⟨a,ha⟩,b,hb⟩
   · rintro p ⟨w,hw⟩
     obtain ⟨a,_,ha,_⟩ := fill n p.val w p.property hw
