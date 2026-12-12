@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48995602719",
+  "timestamp_utc": "2026-12-12T16:13:40Z",
+  "commit_sha": "994de4c4ae91d10a0f6fae77a9a21c98a4d494d2",
+  "worker_session": "gh-actions-48995602719",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativePhysicalSphereSpray"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayTwoReads",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayTwoReads_independent",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayTwoReads_continuous",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spray_compression_eq",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spray_compression_surjective_iff",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativePhysicalSprayAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_ball_of_elected_field",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_physical_spray_from_original_comparison"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativePhysicalSphereSpray.lean": {
+      "bytes": 46849,
+      "git_blob_sha": "28d00650304ad353874b0936e9d31355f9d006c1"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 115.45,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativePhysicalSphereSpray",
+      "exit_code": 0,
+      "duration_sec": 109.46,
+      "output_bytes": 1595640
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.8,
+      "output_bytes": 20871
+    }
+  ]
+}
