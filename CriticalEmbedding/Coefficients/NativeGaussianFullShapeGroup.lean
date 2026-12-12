@@ -341,7 +341,7 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
     let p := w.1.1
     let x := w.1.2
     let e := P.varyingStressEquiv b q a ha p x hw imm
-    let nat := P.nativeStressAtMark b p x hw imm
+    let nat := P.intrinsicStressAtMark b p x hw imm
     let τ₁ := e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm w.2)
     let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names frame p
     let change := (P.cotangentReindex (At w) (P.within_support (materialRawDecode (n := n) p,x) hw)).trans (originalChartCotangentEquiv chart)
@@ -368,11 +368,9 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
   have square : finrank ℝ C₁.ker=finrank ℝ Cov := e.finrank_eq.symm.trans square₀
   obtain ⟨surj,move,carried,pair⟩ :=
     P.gaussian_full_shape_pencil b width spray p x hw imm onto₁ gonto names frame j chart
-  have rep (Q : C₁.ker) : (nat Q).val=P.heldTensor b (At w) hs Q.val := by
-    apply original_polar_ext j chart
-    intro v'
-    obtain ⟨a',rfl⟩ := cot.surjective v'
-    exact (material.2.1 Q a' a').symm.trans (P.heldTensor_read b (At w) hs Q.val a' a')
+  have rep (Q : C₁.ker) :
+      (nat Q).val=(P.heldCoord x hs ((P.formEquiv b (At w) hs).symm Q.val)).val :=
+    P.nativeStressAtMark_eq_tensor b p x hw imm Q
   have same : (move τ₁).val=pencilChartEquiv j chart (nat τ₁).val :=
     (carried τ₁).trans (congrArg (pencilChartEquiv j chart) (rep τ₁).symm)
   have signed : 0<sign*kernelForm W₁ C₁ τ₁ u u := by
@@ -612,7 +610,7 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_at_core_of_jet_distance
     let p := w.1.1
     let x := w.1.2
     let e := P.varyingStressEquiv b q a ha p x hw imm
-    let nat := P.nativeStressAtMark b p x hw imm
+    let nat := P.intrinsicStressAtMark b p x hw imm
     let τ₁ := e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm w.2)
     let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names frame p
     InstalledCubicSuccess j metric coords (chartNamedShape j chart packet.toLinearMap) jet
