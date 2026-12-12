@@ -307,10 +307,23 @@ private abbrev chartReadSubmersion {A T V : Type*}
     let sliceRead := fun q => F (q,p.2)
     HasFDerivAt sliceRead (fderiv ℝ sliceRead p.1) p.1 ∧ Surjective (fderiv ℝ sliceRead p.1)
 
-private theorem usePatchConditions {A₁ A₂ A₃ A₄ A₅ A₆ A₇ P : Prop}
-    (h : A₁ ∧ A₂ ∧ A₃ ∧ A₄ ∧ A₅ ∧ A₆ ∧ A₇)
-    (make : A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → A₇ → P) : P :=
-  make h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2
+-- Specialize the operator and graph once. The continuation then sees
+-- the exact chart, domain and range used by the patch constructor.
+private theorem useOperatorChart {A T V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (base : A × T) (U : Set (A × T)) (support : Set T)
+    (op : A × T → X →L[ℝ] Y) (onto : Surjective (op base)) (read : A × T → V)
+    {kernelCondition result : Prop}
+    (regular : ContDiffOn ℝ ∞ op (univ ×ˢ support) ∧ IsOpen U ∧ base ∈ U ∧
+      (∀ p ∈ U, invertibleChartBlock (op base) onto (op p)) ∧
+      smoothChartRead read U ∧ chartReadSubmersion read U ∧ kernelCondition)
+    (build : ContDiffOn ℝ ∞ op (univ ×ˢ support) → IsOpen U → base ∈ U →
+      (∀ p ∈ U, invertibleChartBlock (op base) onto (op p)) →
+      smoothChartRead read U → chartReadSubmersion read U → kernelCondition → result) :
+    result :=
+  build regular.1 regular.2.1 regular.2.2.1 regular.2.2.2.1
+    regular.2.2.2.2.1 regular.2.2.2.2.2.1 regular.2.2.2.2.2.2
 
 private theorem transportReadCondition {α : Type*} {x y : α} (e : x = y)
     (P : α → Prop) (h : P y) : P x := e.symm ▸ h
@@ -415,7 +428,7 @@ def NativeMovingKernelAtlas (ord : lo≤hi) (radius : OldLine n → M×ℝ → �
     ∀ b : ↥atlas,∃ (L : Type) (_ : Countable L) (charts : L → Patch ord radius B (μ b)),
       (⋃ i,(charts i).source)=Metric.ball (0:Raw) a ×ˢ U b ∧ ∀ i,(charts i).support ⊆ U b
 
-set_option maxHeartbeats 720000 in
+set_option maxHeartbeats 1400000 in
 /-- Construct the finite atlas from the elected original field. This uses the
 physical mark theorem on the closed slab. Its countable charts retain the
 change of coordinates into the moving material held kernel. -/
@@ -518,7 +531,7 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       · funext l
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
-      refine usePatchConditions (regular i) ?_
+      refine useOperatorChart i.val.val (patch i) (U i) (op i) (onto i) (read i) (regular i) ?_
       intro opSmooth hopen hcenter hpivot hsmooth hder hker
       refine ⟨{
         domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
