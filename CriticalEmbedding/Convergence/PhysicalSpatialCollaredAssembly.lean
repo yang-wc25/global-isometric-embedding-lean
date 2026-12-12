@@ -2814,6 +2814,7 @@ theorem ForcingJet.harmonic_native_bound {g : ℕ} {w : Pos} {Ω Z : Set X}
     _ ≤ _ := mul_le_mul cmp (div_le_div_of_nonneg_right pay wp.le)
       (by positivity) (pow_nonneg (zero_le_one.trans one) _)
 
+set_option maxHeartbeats 5200000 in
 /-- Place a real quadrature of a harmonic return and price that very field.
 The geometry is purchased before choosing the cutoff, wavelength or input.
 The normal price uses the difference of the covector stress and half the
@@ -3201,7 +3202,8 @@ private theorem harmonicPostJet (U : Type*) [NormedAddCommGroup U] [NormedSpace 
     {N : ℕ} {d : Pos} {O Z : Set X} (op : IsOpen O) (inside : Z ⊆ O)
     {f : X → V →L[ℝ] W} {c : ℝ} (hf : ForcingJet N d O Z f c) :
     ForcingJet N d O Z (fun x => ContinuousLinearMap.compL ℝ U V W (f x)) c := by
-  have h := ForcingJet.linear op inside (ContinuousLinearMap.compL ℝ U V W) hf
+  have h := ForcingJet.linear (V := V →L[ℝ] W) (P := (U →L[ℝ] V) →L[ℝ] U →L[ℝ] W)
+    op inside (ContinuousLinearMap.compL ℝ U V W) hf
   exact h.increase (mul_le_of_le_one_left hf.budget.2.1 (ContinuousLinearMap.norm_compL_le _ _ _ _))
 
 private theorem harmonicFixedStress (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
@@ -3226,8 +3228,8 @@ private theorem harmonicFixedStress (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X
     rw [real_inner_comm (lift x a)]
     ring
   change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm G (fun _ ↦ a) x) = _
-  rw [same,map_smul,smul_smul]
-  norm_num <;> rfl
+  rw [same,map_smul,smul_smul,show (1/2:ℝ)*(-2) = -1 by norm_num,neg_one_smul]
+  <;> rfl
 
 open GlobalEmbedding.Continuation in
 /-- The same source geometry pays the fixed covectors of the connection.
