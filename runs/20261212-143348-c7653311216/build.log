@@ -1,0 +1,20 @@
+$ lake build CriticalEmbedding.NewBatch06.InnerSpectralBracket
+[exit=0 duration=6.79s]
+⚠ [2131/2131] Replayed CriticalEmbedding.NewBatch06.InnerSpectralBracket
+warning: CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean: imports `Mathlib.Topology.Order.DenselyOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2131 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=4.88s]
+@CriticalEmbedding.NewBatch06.exists_inner_closed_bracket_at_same_center : ∀ {f : ℝ → ℝ} {P : ℝ → Prop} {l t r μ : ℝ},
+  l < t →
+    t < r →
+      0 < μ →
+        (∀ s ∈ Set.Icc l r, μ ≤ deriv f s) →
+          (∀ᶠ (s : ℝ) in nhds t, P s) →
+            ∃ L R η, l < L ∧ L < t ∧ t < R ∧ R < r ∧ 0 < η ∧ f L + η < f t ∧ f t + η < f R ∧ ∀ s ∈ Set.Icc L R, P s
+'CriticalEmbedding.NewBatch06.exists_inner_closed_bracket_at_same_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
