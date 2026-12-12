@@ -29,6 +29,26 @@ open scoped AtlasParameterInstances
 open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
 open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 
+private theorem measuredAngularDerivative
+    {X A Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (F : X × A × ℝ → Y) (U : Set X) (u : X) (a : A) (t : ℝ) (H : A → Y)
+    (ho : IsOpen U) (hu : u ∈ U)
+    (hF : ContDiffOn ℝ ∞ F (U ×ˢ (univ : Set (A × ℝ))))
+    (read : ∀ v, F (u,v,t) = H v) :
+    fderiv ℝ H a = (fderiv ℝ F (u,a,t)).comp
+      ((ContinuousLinearMap.inr ℝ X (A × ℝ)).comp (ContinuousLinearMap.inl ℝ A ℝ)) := by
+  have hpt : (u,a,t) ∈ U ×ˢ (univ : Set (A × ℝ)) := ⟨hu,mem_univ _⟩
+  have h : DifferentiableAt ℝ F (u,a,t) :=
+    (hF.contDiffAt ((ho.prod isOpen_univ).mem_nhds hpt)).differentiableAt (by simp)
+  have ins := (hasFDerivAt_const (𝕜 := ℝ) u a).prodMk
+    ((hasFDerivAt_id (𝕜 := ℝ) a).prodMk (hasFDerivAt_const (𝕜 := ℝ) t a))
+  rw [← show (fun v => F (u,v,t)) = H from funext read]
+  apply ContinuousLinearMap.ext
+  intro v
+  exact DFunLike.congr_fun (h.hasFDerivAt.comp a ins).fderiv v
+
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -640,9 +660,8 @@ theorem original_polar_frozen_packet
     have exactValue := freeMaterialPacket_on_history basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun h x => (fields.2.1 h x).2) radius₁ B spray q c
       innerData columns initial prior valid carry pulseWidth rfl u₀ β
-    simpa only [at_inv] using exactValue
-  have packetFn : (fun β : Fin (n/20)→ℝ => free (u₀,β,pulse))=history u₀ :=
-    funext packetAt
+    exact (congrArg (fun v : M =>
+      free (u₀,β,(pulseWidth:ℝ)⁻¹ * Recipe.pulsePhase innerData v)) at_inv.symm).trans exactValue
   constructor
   · have original := elected_model_observation_germ_with_frame
       («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
@@ -666,33 +685,21 @@ theorem original_polar_frozen_packet
     rw [←at_center] at value
     exact value.trans (congrArg (fun Z : Fibre→L[ℝ] (Paid₀×Amb) => carrier.comp Z)
       (centered.trans (congrArg join (packetAt angle).symm)))
-  · let Ω := (extChartAt IM c).target ×ˢ
-      (univ : Set ((Fin (n/20)→ℝ)×ℝ))
-    have openΩ : IsOpen Ω := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
-    have atΩ : point∈Ω := ⟨(extChartAt IM c).map_source hx,mem_univ _⟩
-    have regular := freeMaterialPacket_smooth basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+  · have regular := freeMaterialPacket_smooth basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun h x => (fields.2.1 h x).2) radius₁ B spray q c
       smoothWeight rawSmooth hd hflag hsite solve.2.1
-    have differentiated : DifferentiableAt ℝ free point :=
-      (regular.contDiffAt (openΩ.mem_nhds atΩ)).differentiableAt (by simp)
-    have insideDerivative := (hasFDerivAt_const (𝕜:=ℝ) u₀ angle).prodMk
-      ((hasFDerivAt_id (𝕜:=ℝ) angle).prodMk (hasFDerivAt_const (𝕜:=ℝ) pulse angle))
-    have restriction : HasFDerivAt (fun β : Fin (n/20)→ℝ => free (u₀,β,pulse))
-        ((fderiv ℝ free point).comp insert) angle := by
-      convert differentiated.hasFDerivAt.comp angle insideDerivative using 1 <;>
-        ext v <;> rfl
-    have angularDerivative : fderiv ℝ (history u₀) angle=(fderiv ℝ free point).comp insert := by
-      rw [←packetFn]
-      exact restriction.fderiv
+    have angularDerivative : fderiv ℝ (history u₀) angle=(fderiv ℝ free point).comp insert :=
+      measuredAngularDerivative free (extChartAt IM c).target u₀ angle pulse (history u₀)
+        (isOpen_extChartAt_target (I := IM) c) ((extChartAt IM c).map_source hx) regular packetAt
     change (ContinuousLinearMap.compL ℝ Fibre (Paid₀×Amb) (CriticalEmbedding.E qFrame) carrier).comp
       (join.comp ((fderiv ℝ (history u₀) angle).comp chartSpeed))=_
-    rw [angularDerivative]
-    rfl
+    rw [angularDerivative] <;> rfl
 
 end FullOriginalOperator
 
 end ExactOriginalModel
 
+#print axioms measuredAngularDerivative
 #print axioms funded_measured_jet_in_room
 #print axioms funded_terminal_model_original
 #print axioms funded_terminal_model_full_jet
