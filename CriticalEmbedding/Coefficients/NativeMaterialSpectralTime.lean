@@ -176,7 +176,7 @@ open SmallEndpoint Stress NativeStress Incidence Incidence.OldRows Incidence.Old
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
-open NativeStress DirectedMasterFunding Endpoint Incidence.ActualCopies Installation.TerminalMetricBudget
+open SliceCoordinates NativeStress DirectedMasterFunding _root_.CriticalEmbedding.Endpoint Incidence.ActualCopies Installation.TerminalMetricBudget
 open Installation.TerminalShapeBudget Installation.FiniteInstallationFamily
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
