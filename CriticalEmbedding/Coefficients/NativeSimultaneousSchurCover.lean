@@ -49,12 +49,19 @@ private theorem useReindexedFailure {X K H : Type*}
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
     (T : K →ₗ[ℝ] W) (v : Fin G → X) (e : K ≃ₗ[ℝ] H)
     (bad : orderedSchurFailureTuple W P r T v)
-    (useRanks : let F := T.comp e.symm.toLinearMap
-                (∀ i, finrank ℝ (framedSchurForm W F (v i)).ker = r) →
-                (∀ i, finrank ℝ (framedSchurForm W F (v i)).flip.ker = r) →
-                (∀ i, ¬Surjective (framedSchurNormal W P F (v i))) → goal) : goal := by
+    {d : ℕ} {axis : Fin d → X} {coord : Fin G → X}
+    {col : H →ₗ[ℝ] LinearMap.BilinForm ℝ X}
+    (hit : ∀ (U : Submodule ℝ (LinearMap.BilinForm ℝ X)) (D : Submodule ℝ X)
+        (F : H →ₗ[ℝ] U) (w : Fin G → X),
+      (∀ i, w i = coord i) → U.subtype.comp F = col →
+      (∀ j, axis j ∈ D) → (∀ S : U, ∀ x y : X, S.val x y = S.val y x) →
+      (∀ i, finrank ℝ (framedSchurForm U F (w i)).ker = r) →
+      (∀ i, finrank ℝ (framedSchurForm U F (w i)).flip.ker = r) →
+      (∀ i, ¬Surjective (framedSchurNormal U D F (w i))) → goal)
+    (hv : ∀ i, v i = coord i) (hc : W.subtype.comp (T.comp e.symm.toLinearMap) = col)
+    (ha : ∀ j, axis j ∈ P) (hs : ∀ S : W, ∀ x y : X, S.val x y = S.val y x) : goal := by
   have a := orderedFailureRanks W P _ v (orderedSchurFailureTuple_reindex W P T v e bad)
-  exact useRanks a.1 a.2.1 a.2.2
+  exact hit W P (T.comp e.symm.toLinearMap) v hv hc ha hs a.1 a.2.1 a.2.2
 
 private theorem smoothSchurProjections (k : ℕ) (K A X : Type*)
     [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
@@ -74,7 +81,7 @@ private theorem augmentedDimension {X K A : Type*}
     finrank ℝ (((Fin k → ℝ) × (K →L[ℝ] K)) × (A × (Fin 64 → X))) =
       k+gaugeDim K+(n+1+n/20)+64*n := by
   simp only [Module.finrank_prod,Module.finrank_pi_fintype,Module.finrank_self,
-    Module.finrank_fin_fun, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Fintype.card_fin, ha, hx, gaugeDim] <;> omega
+    Module.finrank_fin_fun, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id, mul_one, Fintype.card_fin, ha, hx, gaugeDim] <;> omega
 
 private theorem registeredChartSize {n r k g m ell z : ℕ}
     (cost : 64*n+(n+1+n/20)<64*originalHighDimension n+originalRestrictedFee n r)
@@ -356,9 +363,10 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     let m := P.augmentedMark x
     let W' := Forms b P m
     let shape := P.augmentedGaugeFrame b x h
-    let F := shape.comp e.symm.toLinearMap
-    refine useReindexedFailure W' (Reg m) shape x.2.2 e row.2
-      (hit x hx W' (Reg m) F x.2.2 ?_ ?_ ?_ ?_)
+    refine useReindexedFailure (axis := β m)
+      (coord := fun i => (cubicKernelCoordinatesEquiv Cov).symm ((χ x).2.2 i))
+      (col := (embed m).comp ((cubicKernelCoordinatesEquiv _).symm (χ x).2.1))
+      W' (Reg m) shape x.2.2 e row.2 (hit x hx) ?_ ?_ ?_ ?_
     · intro i
       change x.2.2 i=(cubicKernelCoordinatesEquiv Cov).symm (cubicKernelCoordinatesEquiv Cov (x.2.2 i))
       exact ((cubicKernelCoordinatesEquiv Cov).symm_apply_apply _).symm
@@ -397,7 +405,7 @@ theorem MaterialKernelPatch.ae_actual_ordered_schur_escape {r : ℕ} (hn : 2≤n
   · exact failureAtActualMark (P.schurEligible b q) (fun t : Point P => (q,t.1)∈P.rawSource)
       (fun t ht => orderedSchurFailureTuple (Forms b P t) (Reg t) r
         ((P.registeredOrderedFrame b q t ht).comp (gaugeReadout Ker₀ a).toLinearMap) u)
-      hs.1 hdom.1 actual hs fail
+      (z := s) (z' := P.augmentedMark x) hs.1 hdom.1 actual hs fail
   · change joinRaw Kdim Gdim (q,(gaugeReadout Ker₀).symm (gaugeReadout Ker₀ a))=_
     rw [ContinuousLinearEquiv.symm_apply_apply]
 
