@@ -41,6 +41,31 @@ private theorem orderedFailureRanks {X K : Type*} [AddCommGroup X] [Module ℝ X
   · simpa using Module.finrank_eq_card_basis (L i)
   · simpa using Module.finrank_eq_card_basis (R i)
 
+private theorem useReindexedFailure {X K H : Type*}
+    [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
+    {G r : ℕ} {goal : Prop}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
+    (T : K →ₗ[ℝ] W) (v : Fin G → X) (e : K ≃ₗ[ℝ] H)
+    (bad : orderedSchurFailureTuple W P r T v)
+    (useRanks : let F := T.comp e.symm.toLinearMap
+                (∀ i, finrank ℝ (framedSchurForm W F (v i)).ker = r) →
+                (∀ i, finrank ℝ (framedSchurForm W F (v i)).flip.ker = r) →
+                (∀ i, ¬Surjective (framedSchurNormal W P F (v i))) → goal) : goal := by
+  have a := orderedFailureRanks W P _ v (orderedSchurFailureTuple_reindex W P T v e bad)
+  exact useRanks a.1 a.2.1 a.2.2
+
+private theorem smoothSchurProjections (k : ℕ) (K A X : Type*)
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    ContDiff ℝ ∞ (fun x : (RealChartSpace k × (K →L[ℝ] K)) × (A × (Fin 64 → X)) =>
+      joinRaw k (gaugeDim K) (x.1.1,(gaugeReadout K).symm x.1.2)) ∧
+    ContDiff ℝ ∞ (fun x : (RealChartSpace k × (K →L[ℝ] K)) × (A × (Fin 64 → X)) => x.2.2) := by
+  exact ⟨(joinRaw k (gaugeDim K)).contDiff.comp
+    (contDiff_fst.fst.prodMk ((gaugeReadout K).symm.contDiff.comp contDiff_fst.snd)),
+    contDiff_snd.comp contDiff_snd⟩
+
 private theorem augmentedDimension {X K A : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
@@ -49,7 +74,7 @@ private theorem augmentedDimension {X K A : Type*}
     finrank ℝ (((Fin k → ℝ) × (K →L[ℝ] K)) × (A × (Fin 64 → X))) =
       k+gaugeDim K+(n+1+n/20)+64*n := by
   simp only [Module.finrank_prod,Module.finrank_pi_fintype,Module.finrank_self,
-    Module.finrank_fin_fun,Fintype.card_fin,ha,hx,gaugeDim] <;> omega
+    Module.finrank_fin_fun, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Fintype.card_fin, ha, hx, gaugeDim] <;> omega
 
 private theorem registeredChartSize {n r k g m ell z : ℕ}
     (cost : 64*n+(n+1+n/20)<64*originalHighDimension n+originalRestrictedFee n r)
@@ -223,6 +248,11 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section MaterialPatchProofs
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 100000
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -243,10 +273,25 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
 
+private local instance gaugeSubspaceNorm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (U : Submodule ℝ X) : NormedSpace ℝ U := inferInstance
+
+private local instance gaugeSubspaceFinite {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] (U : Submodule ℝ X) : FiniteDimensional ℝ U := inferInstance
+
+private local instance gaugeKernelSpace : NormedSpace ℝ ↥(ModelKer P) :=
+  gaugeSubspaceNorm (X := ↥P.domain) (ModelKer P)
+
+private local instance gaugeKernelFinite : FiniteDimensional ℝ ↥(ModelKer P) :=
+  gaugeSubspaceFinite (X := ↥P.domain) (ModelKer P)
+
 local notation "Src" => P.schurAugmentedSource 64
 local notation "Ker₀" => ModelKer P
 local notation "Kdim" => finrank ℝ Raw
 local notation "Gdim" => gaugeDim Ker₀
+
+private local instance coverSourceModule : Module ℝ Src :=
+  (inferInstance : NormedSpace ℝ Src).toModule
 
 def MaterialKernelPatch.schurEligible (q : Parameter) (s : Point P) : Prop :=
   (q,s.1)∈P.rawSource ∧ s.2=(P.rawRead (q,s.1)).2 ∧
@@ -312,9 +357,8 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     let W' := Forms b P m
     let shape := P.augmentedGaugeFrame b x h
     let F := shape.comp e.symm.toLinearMap
-    have ranks := orderedFailureRanks W' (Reg m) F x.2.2
-      (orderedSchurFailureTuple_reindex W' (Reg m) shape x.2.2 e row.2)
-    apply hit x hx W' (Reg m) F x.2.2
+    refine useReindexedFailure W' (Reg m) shape x.2.2 e row.2
+      (hit x hx W' (Reg m) F x.2.2 ?_ ?_ ?_ ?_)
     · intro i
       change x.2.2 i=(cubicKernelCoordinatesEquiv Cov).symm (cubicKernelCoordinatesEquiv Cov (x.2.2 i))
       exact ((cubicKernelCoordinatesEquiv Cov).symm_apply_apply _).symm
@@ -322,9 +366,6 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     · exact axes.2.1 m
     · rintro ⟨_,a,rfl⟩ i j
       exact P.materialForm_symmetric b m a i j
-    · exact ranks.1
-    · exact ranks.2.1
-    · exact ranks.2.2
 
 /-- Almost every raw rotation escapes all eligible material marks in
 one point of any later nominated immersed direction-tuple family. -/
@@ -341,9 +382,9 @@ theorem MaterialKernelPatch.ae_actual_ordered_schur_escape {r : ℕ} (hn : 2≤n
   let S := P.actualGaugedSchurSet b r
   let par : Src → JoinedRaw Kdim Gdim := fun x => joinRaw Kdim Gdim (x.1.1,(gaugeReadout Ker₀).symm x.1.2)
   let dir : Src → Fin 64 → Cov := fun x => x.2.2
-  have pSmooth : ContDiff ℝ ∞ par := (joinRaw Kdim Gdim).contDiff.comp
-    (contDiff_fst.fst.prodMk ((gaugeReadout Ker₀).symm.contDiff.comp contDiff_fst.snd))
-  have dSmooth : ContDiff ℝ ∞ dir := contDiff_snd.comp contDiff_snd
+  have smooth := smoothSchurProjections Kdim Ker₀ ChartSpace Cov
+  have pSmooth : ContDiff ℝ ∞ par := smooth.1
+  have dSmooth : ContDiff ℝ ∞ dir := smooth.2
   refine escapeOfLocalSchurCharts (k := Kdim) (K := Ker₀) (d := Dim) (r := r)
     (fun s : Point P => Forms b P s) (fun s : Point P => Reg s)
     (P.schurEligible b) (fun q s h => P.registeredOrderedFrame b q s h.1) S par dir pSmooth dSmooth
