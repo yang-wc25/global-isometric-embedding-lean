@@ -43,6 +43,21 @@ def globalSprayCoordinatePair (ref : M → Amb) (π : T → M) (rad χ : I → T
     (q : Raw) (i : I) (k : Fin 2) : Y :=
   coord (globalSprayMarkedPair (IM:=IM) ref π rad χ cols y hn axis q i k)
 
+private theorem submersion_in_coordinates {U V W : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (f : U → V) (e : V ≃L[ℝ] W) (x : U)
+    (h : HasFDerivAt f (fderiv ℝ f x) x ∧ Function.Surjective (fderiv ℝ f x)) :
+    let g := e.toContinuousLinearMap ∘ f
+    HasFDerivAt g (fderiv ℝ g x) x ∧ Function.Surjective (fderiv ℝ g x) := by
+  have outer : HasFDerivAt (⇑e.toContinuousLinearMap) e.toContinuousLinearMap (f x) :=
+    e.toContinuousLinearMap.hasFDerivAt
+  have combined := outer.comp x h.1
+  dsimp only
+  refine ⟨combined.differentiableAt.hasFDerivAt, ?_⟩
+  rw [combined.fderiv]
+  exact e.surjective.comp h.2
+
 /-- A change to the actual residual coordinates preserves the derivative
 surjectivity of the original ambient four-column parameter. -/
 theorem globalSprayCoordinatePair_submersive
@@ -60,13 +75,9 @@ theorem globalSprayCoordinatePair_submersive
   let read : (I → Fin 2 → normalSpace (I:=IM) ref (π y)) ≃L[ℝ] (I → Fin 2 → Y) :=
     ContinuousLinearEquiv.piCongrRight fun _ : I =>
       ContinuousLinearEquiv.piCongrRight fun _ : Fin 2 => coord
-  obtain ⟨hs,ho⟩ := globalSprayMarkedPair_submersive (IM:=IM) ref π rad χ cols y hn hR hχ basisChange θ hrank
-  have hd : HasFDerivAt sample (read.toContinuousLinearMap.comp (fderiv ℝ original 0)) 0 := by
-    have hcomp := read.toContinuousLinearMap.hasFDerivAt.comp (0 : Raw) hs
-    simpa only [] using! hcomp
-  refine ⟨hd.differentiableAt.hasFDerivAt,?_⟩
-  rw [hd.fderiv]
-  exact read.surjective.comp ho
+  have sub := globalSprayMarkedPair_submersive (IM:=IM) ref π rad χ cols y hn hR hχ basisChange θ hrank
+  have transported := submersion_in_coordinates original read 0 sub
+  with_unfolding_all exact transported
 
 /-- The installed cubic uses its own residual space and its own groups.
 Only the original normal-spray readings are put in those coordinates. -/
