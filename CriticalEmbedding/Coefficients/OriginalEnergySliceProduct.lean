@@ -10,6 +10,8 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 160000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -45,6 +47,9 @@ local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
@@ -82,7 +87,7 @@ open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation Marked
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
-local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
@@ -94,7 +99,7 @@ local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (
 open IntegralOrientationCover
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
-local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
+local notation "Orientation" => markOrientation (SparseIntegerCharacters.oldRows z) K (Fin mDim) (Fin cDim)
 
 variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
@@ -114,35 +119,51 @@ local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) 
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
-local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
--- Expand the defining tests of prescribedSmallGood at the slice. The
--- comparison uses the two tests directly, independently of disk filling.
+private def sliceException : Set Sphere :=
+  {v : Sphere | (v.val,(0 : Pol)) ∈ except}
+
+private def sliceRegularAt : Set Sphere :=
+  {a | (∀ i, 3 ≤ Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range) ∧
+    ∀ angle : Angles, Surjective (compression a.val (0 : Pol) angle)}
+
+local notation "smallBad" => sliceException (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "smallGood" => sliceRegularAt (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R
+
 abbrev energySliceDiscriminant : Set ↥((smallBad)ᶜ : Set Sphere) :=
-  ((Subtype.val : ↥((smallBad)ᶜ : Set Sphere) → Sphere) ⁻¹'
-    ({a : Sphere | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range) ∧
-      ∀ angle : Torus (n/20),Surjective (compression a.val (0:Pol) angle)} : Set Sphere))ᶜ
+  ((Subtype.val : ↥((smallBad)ᶜ : Set Sphere) → Sphere) ⁻¹' smallGood)ᶜ
+
+private def sliceZeroGAt (a : Sphere) : Set (EnergyTangentProduct a.val) :=
+  {v | ∀ α : Angles, Surjective (compression (energyHemisphereFamily R a.val v) (0 : Pol) α)}
+
+private def sliceLargeGAt (a : Sphere) : Set (EnergyTangentProduct a.val × Pol) :=
+  good a
+
+private theorem positiveSliceDegree (m : ℕ) : 0 < m+1-m/20 := by omega
 
 variable (q : ↥(energySliceDiscriminant (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R))
 local notation "centerEnergy" => q.val.val
 local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
-local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
+local notation "zeroG" => sliceZeroGAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R centerEnergy
 local notation "Par" => (Tg × Pol)
-local notation "largeG" => good centerEnergy
-local notation "Eqs" basis:max pivot:max fr:max => spherePolynomialEquation (n := n) (M := M) (f := f)
+local notation "largeG" => sliceLargeGAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R centerEnergy
+local notation:max "Eqs" basis:arg pivot:arg fr:arg => spherePolynomialEquation (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
   (lo := lo) (hi := hi) «D» raw z sf ds x s c b R centerEnergy basis pivot fr
-local notation "atRow" => originalReadAt x b lo hi s
+local notation "atRow" => originalReadAt (n := n) (M := M) (lo := lo) (hi := hi) x b s
 
 -- Resolve the product instances on a free sphere point before the
 -- residual charts and their dependent discriminant proofs enter the goal.
-set_option maxHeartbeats 5000000
-set_option synthInstance.maxHeartbeats 160000
 
 private abbrev sliceMarkSmooth (a : Sphere)
     (g : (EnergyTangentProduct a.val × Pol) → Mod)
     (U : Set (EnergyTangentProduct a.val × Pol)) : Prop :=
   ContDiffOn ℝ ∞ g U
 
+set_option backward.isDefEq.respectTransparency true in
 set_option genSizeOf false in
 set_option genInjectivity false in
 /-- Both charts use the single common residual of the full sphere
@@ -162,10 +183,10 @@ structure EnergySliceProductCharts where
   dimension : Module.finrank ℝ germ.read.toLinearMap.ker=cDim
   source_good : ∀ p∈small.chart.source,p∈zeroG ↔ (small.chart p).2≠0
   target_good : ∀ p∈big.chart.source,p∈largeG ↔ (big.chart p).2≠0
-  record : chartMark z.oldRows basis idx.pivot k=mark
+  record : chartMark (SparseIntegerCharacters.oldRows z) basis idx.pivot k=mark
   mark_smooth : sliceMarkSmooth (f := f) (x := x) (R := R) centerEnergy germ.mark O
   reads : ∀ p∈O,∀ otherMark : Mk,atMark (energyHemisphereFamily R (centerEnergy).val p.1) p.2 otherMark →
-    otherMark=chartMark z.oldRows basis idx.pivot (germ.mark p)
+    otherMark=chartMark (SparseIntegerCharacters.oldRows z) basis idx.pivot (germ.mark p)
   frame : Module.Basis (Fin (2*n-1)) ℝ (K mark.val.1)
   frame_read : ∀ i,(frame i : Old x)=atRow fr k.1 i
 
@@ -184,7 +205,7 @@ theorem exists_energy_slice_product_charts : Nonempty Charts := by
   obtain ⟨basis,idx,k,fr,«G»,O,B,A,_,frameData,_,_,smooth,_,dim,rec,sections,_,bigOk,smallOk⟩ :=
     full_energy_discriminant_slice_with_frame (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R centerEnergy metric
       hn inj η frames hR hf hs 0 q.val.property m₀ hit
-  have record : chartMark z.oldRows basis idx.pivot k=m₀ := by simpa only [«G».mark_at] using rec
+  have record : chartMark (SparseIntegerCharacters.oldRows z) basis idx.pivot k=m₀ := by simpa only [«G».mark_at] using rec
   obtain ⟨U,_,loc,_,ker,_⟩ := frameData
   obtain ⟨ind,span⟩ := ker _ loc
   obtain ⟨W,read⟩ := physical_basis_at_record (M := M) (n := n) (f := f) (pos := pos) (Nmin := Nmin)
@@ -202,6 +223,7 @@ theorem exists_energy_slice_product_charts : Nonempty Charts := by
   · exact fun p hp otherMark h => (sections p hp).2 otherMark h
 
 namespace EnergySliceProductCharts
+set_option maxHeartbeats 2000000
 
 variable (H : EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R q)
@@ -225,27 +247,28 @@ def parameterCoefficient : Orientation H.mark ≃+ IncidenceOrientation.Orientat
 local notation "coefficient" => parameterCoefficient (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q H
 
 def sourceCoefficient : Orientation H.mark ≃+ costalk zeroG (0:Tg) cDim :=
-  (coefficient).trans (orientationIso A₀' zeroG H.source_good cDim (by omega) H.dimension).symm
+  (coefficient).trans (orientationIso A₀' zeroG H.source_good cDim (positiveSliceDegree n) H.dimension).symm
 
 def targetCoefficient : Orientation H.mark ≃+ costalk largeG ((0,0):Par) cDim :=
-  (coefficient).trans (orientationIso J₀ largeG H.target_good cDim (by omega) H.dimension).symm
+  (coefficient).trans (orientationIso J₀ largeG H.target_good cDim (positiveSliceDegree n) H.dimension).symm
 
 local notation "cs" => sourceCoefficient (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q H
 local notation "ct" => targetCoefficient (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q H
 
+private theorem push_common {U V L : Type*} [Add U] [Add V] [Add L]
+    (a : U ≃+ L) (b' : V ≃+ L) (g : U → V) (compatible : ∀ u, b' (g u) = a u)
+    (t : L) : g (a.symm t) = b'.symm t :=
+  b'.injective ((compatible _).trans ((a.apply_symm_apply t).trans (b'.apply_symm_apply t).symm))
+
 theorem pushed (w : Orientation H.mark) : (f₀).push cDim (cs w)=ct w := by
-  let smallOrientation := orientationIso A₀' zeroG H.source_good cDim (by omega) H.dimension
-  let bigOrientation := orientationIso J₀ largeG H.target_good cDim (by omega) H.dimension
+  let smallOrientation := orientationIso A₀' zeroG H.source_good cDim (positiveSliceDegree n) H.dimension
+  let bigOrientation := orientationIso J₀ largeG H.target_good cDim (positiveSliceDegree n) H.dimension
   have sameResidual : H.germ.residual ∘ (f₀).f =ᶠ[𝓝 (0 : Tg)]
       (fun t : Tg => H.germ.residual (t,(0 : Pol))) :=
     Eventually.of_forall fun _ => rfl
-  apply bigOrientation.injective
-  calc
-    bigOrientation ((f₀).push cDim (cs w)) = smallOrientation (cs w) :=
-      ResidualSliceCostalk.push_orientation H.small H.big H.source_good H.target_good f₀ sameResidual
-        cDim (by omega) H.dimension (cs w)
-    _ = coefficient w := smallOrientation.apply_symm_apply _
-    _ = bigOrientation (ct w) := (bigOrientation.apply_symm_apply _).symm
+  exact push_common smallOrientation bigOrientation (fun v => (f₀).push cDim v)
+    (ResidualSliceCostalk.push_orientation H.small H.big H.source_good H.target_good f₀ sameResidual
+      cDim (positiveSliceDegree n) H.dimension) (coefficient w)
 
 variable (target : RadiusPair H.big)
   (N : Neighborhood (0 : EnergyTangentProduct q.val.val.val))
@@ -253,13 +276,13 @@ local notation "Ds" => TopCat.of {v : Subtype.val (neighborhood A₀' (carrier A
 local notation "Dt" => TopCat.of {v : Subtype.val (neighborhood J₀ target) // Subtype.val v∉largeG}
 
 def markOn : C(Dt,Mk) where
-  toFun v := chartMark z.oldRows H.basis H.idx.pivot (H.germ.mark v.val.val)
+  toFun v := chartMark (SparseIntegerCharacters.oldRows z) H.basis H.idx.pivot (H.germ.mark v.val.val)
   continuous_toFun := by
     have point : Continuous (fun v : Dt => v.val.val) :=
       continuous_subtype_val.comp continuous_subtype_val
     have marked : Continuous (fun v : Dt => H.germ.mark v.val.val) :=
       H.mark_smooth.continuousOn.comp_continuous point (fun v => H.big.source_le v.val.property.1)
-    exact (chartMark_continuous z.oldRows H.basis H.idx.pivot).comp marked
+    exact (chartMark_continuous (SparseIntegerCharacters.oldRows z) H.basis H.idx.pivot).comp marked
 
 local notation "ν" => markOn (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q H target
 
@@ -275,7 +298,7 @@ local notation "ref" => (fun (v : Tg) (_ : v∈Subtype.val (neighborhood A₀' (
 local notation "arr" => locusArrow A₀' J₀ f₀ target N ref
 local notation "μ" => ContinuousMap.comp ν (TopCat.Hom.hom arr)
 local notation "S₀" => full
-variable (j : ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) z.oldRows)
+variable (j : ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (SparseIntegerCharacters.oldRows z))
 local notation "weight" => (AddEquiv.symm (IntegralOrientationCover.Atlas.read S₀ j H.mark)) 1
 
 include hf hs frames hn inj in
@@ -284,11 +307,15 @@ source roots. Its target uses independently defined signed chains on
 the large rectangle. The two products use the independently read
 common normal generator on their respective physical parameter spaces. -/
 def signed_product_square :=
-  let w : Orientation H.mark := weight
-  let same := pushed (f := f) (lo := lo) (hi := hi) (code := code)
+  let S : @IntegralOrientationCover.Atlas Mk Mk _ Orientation
+      (fun p : Mk => AddSubgroup.toAddCommGroup (Orientation p)) := full
+  let w : Orientation H.mark := (S.read j H.mark).symm (1 : ℤ)
+  let same : (f₀).push cDim (cs w) = ct w := pushed (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R q H w
-  MarkedSliceProduct.compare_chosen_arrows S₀ j A₀' J₀ H.source_good H.target_good f₀ target N
-    ref ν cDim (show 0<cDim by omega) H.dimension H.dimension (cs w) (ct w) same
+  MarkedSliceProduct.compare_chosen_arrows (B := Mk) (I := Mk) (L := Orientation)
+    (P := Tg) (Q := Par) (E := H.germ.read.toLinearMap.ker) (F := H.germ.read.toLinearMap.ker)
+    (U := zeroG) (V := largeG) S j H.small H.big H.source_good H.target_good f₀ target N
+    ref ν cDim (positiveSliceDegree n) H.dimension H.dimension (cs w) (ct w) same
 
 end EnergySliceProductCharts
 
