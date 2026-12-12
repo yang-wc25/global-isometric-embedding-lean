@@ -33067,6 +33067,116 @@ private theorem registered_solved_slot_cutoff (e : OpenPartialHomeomorph M X)
   exact ⟨image_eq_zero_of_notMem_tsupport (fun h => outside (real h)),
     image_eq_zero_of_notMem_tsupport (fun h => outside (imag h))⟩
 
+section RegisteredFoldedPrice
+
+@[reducible] private local instance registeredPriceFormNorm (n : ℕ) :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+@[reducible] private local instance registeredPriceFormSpace (n : ℕ) :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+
+/-- The native grid mask is priced once per atlas and order. Both signs of the
+same resonance are read in the source chart. Its self-transition is the identity
+on the sampling ball, so the price has no chart-change factor. -/
+theorem registered_physical_folded_source_price (site : Site) (N : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+    ∀ (origins : L → X) (mesh : Pos) (o : L) (idx : Fin n → ℤ)
+      (j : S ≃ₗ[ℝ] SymmetricSquare X)
+      {κ : Type*} [DecidableEq κ] {A₀ B₀ C₀ : QuarticWeight n M}
+      {pa : WeightCarrierTable A₀} {pb : WeightCarrierTable B₀} {pc : WeightCarrierTable C₀}
+      (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+      (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+      (label : κ →₀ ℤ) (grade : Fin 3) (d : Pos)
+      (a : Option (Fin A₀.count) → ℝ) (b : Option (Fin B₀.count) → ℝ)
+      (c : Option (Fin C₀.count) → ℝ),
+    let chart := site.chart o
+    let source := nativeGridMaskExtension site.atlas site.center site.scale origins mesh o idx
+    let ball₀ := ball (nativeGridCenter (origins o) mesh idx) (materialGridRadius n mesh)
+    let w : Pos := ⟨(d:ℝ)^2,pow_pos d.2 2⟩
+    let Q := quarticSourcePrice ka kb kc N a b c
+    let grid := (max 1 ((w:ℝ)/(mesh:ℝ)))^N*C
+    let rowFee := (2:ℝ)^N*grid*(‖integerFeedbackStressRead j‖*(Q label grade+Q (-label) grade))
+    let rows := quarticFoldedSourceRows j ka kb kc chart chart label grade source
+    (mesh:ℝ) ≤ 1 →
+    (physicalGridSourceBody site.atlas site.center site.scale origins mesh o idx).Nonempty →
+    2*materialGridRadius n mesh ≤ site.atlas.radius →
+    FullVelocityJetTable pa chart N w ball₀ ball₀ a →
+    (1 ≤ grade.val → FullVelocityJetTable pb chart N w ball₀ ball₀ b) →
+    (2 ≤ grade.val → FullVelocityJetTable pc chart N w ball₀ ball₀ c) →
+    ForcingJet N w ball₀ ball₀ rows.1 rowFee ∧ ForcingJet N w ball₀ ball₀ rows.2 rowFee := by
+  obtain ⟨C,paid⟩ := exists_physicalGridMask_prices site.atlas N
+  refine ⟨C,C.2,?_⟩
+  intro origins mesh o idx j κ inst A₀ B₀ C₀ pa pb pc ka kb kc label grade d a b c
+    chart source ball₀ w Q grid rowFee rows small live fits first second third
+  have op : IsOpen ball₀ := isOpen_ball
+  have obs : ball₀ ⊆ site.atlas.observationSet site.center site.scale o :=
+    ball_subset_closedBall.trans (physicalGrid_closedBall_observed site origins mesh o idx live fits)
+  have target : ball₀ ⊆ chart.target :=
+    obs.trans (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _)
+  have ext := nativeGridMaskExtension_spec site.atlas site.center site.scale origins mesh o idx site.smallScale
+  have mask : ForcingJet N w ball₀ ball₀ source grid :=
+    ForcingJet.congr op Subset.rfl
+      (paid site.center site.scale site.smallScale origins mesh small w o idx ball₀ ball₀ op target Subset.rfl obs)
+      (fun z hz => (ext.2.2 z (target hz)).eq_of_nhds)
+  have binary := fun t => quarticIntegerBinary_jet ka kb kc chart N w ball₀ ball₀ op Subset.rfl
+    a b c t grade first second third
+  have left := ForcingJet.product op Subset.rfl mask (ForcingJet.linear op Subset.rfl
+    (integerFeedbackStressRead j) (ForcingJet.add op Subset.rfl (binary label).1 (binary (-label)).1))
+  have right := ForcingJet.product op Subset.rfl mask (ForcingJet.linear op Subset.rfl
+    (integerFeedbackStressRead j) (ForcingJet.sub op Subset.rfl (binary (-label)).2 (binary label).2))
+  rw [add_comm (quarticSourcePrice ka kb kc N a b c (-label) grade)
+    (quarticSourcePrice ka kb kc N a b c label grade)] at right
+  let H := fun t z => quarticIntegerBinary ka kb kc chart z t grade
+  let path := (chart : M → X) ∘ (chart.symm : X → M)
+  have same (z : X) (hz : z ∈ ball₀) :
+      rows.1 z = source z • integerFeedbackStressRead j ((H label z).1 + (H (-label) z).1) ∧
+      rows.2 z = source z • integerFeedbackStressRead j ((H (-label) z).2 - (H label z).2) := by
+    have eq : path =ᶠ[𝓝 z] id := (chart.open_target.mem_nhds (target hz)).mono fun y hy => chart.right_inv hy
+    have df : fderiv ℝ path z = ContinuousLinearMap.id ℝ X := eq.fderiv_eq.trans fderiv_id
+    change source z • integerFeedbackStressRead j (((H label (path z)).1 + (H (-label) (path z)).1).bilinearComp
+      (fderiv ℝ path z) (fderiv ℝ path z)) = _ ∧
+      source z • integerFeedbackStressRead j (((H (-label) (path z)).2 - (H label (path z)).2).bilinearComp
+      (fderiv ℝ path z) (fderiv ℝ path z)) = _
+    rw [df,eq.eq_of_nhds]
+    exact ⟨rfl,rfl⟩
+  exact ⟨ForcingJet.congr op Subset.rfl left (fun z hz => (same z hz).1),
+    ForcingJet.congr op Subset.rfl right (fun z hz => (same z hz).2)⟩
+
+/-- The two folded rows also pay for the complex source in the strain
+estimate on the offset ball. The derivative and the offset weight each
+supply one factor of d per order. -/
+theorem registered_folded_offset_price {m N : ℕ} (le : m ≤ N) (c : X) (d : Pos)
+    {B : Set X} (op : IsOpen B) {p q : X → StrongDual ℝ S} {C : ℝ} :
+    let w : Pos := ⟨(d:ℝ)^2,pow_pos d.2 2⟩
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' B
+    let forcing := fun z => Complex.ofRealCLM.comp (p z) + Complex.I • (Complex.ofRealCLM.comp (q z))
+    let re := (ContinuousLinearMap.compL ℝ S ℝ ℂ) Complex.ofRealCLM
+    let im := (ContinuousLinearMap.compL ℝ S ℝ ℂ) (Complex.I • Complex.ofRealCLM)
+    ForcingJet N w B B p C → ForcingJet N w B B q C →
+    ForcingJet m d O O (forcing ∘ x) (‖re‖*C+‖im‖*C) := by
+  intro w x O forcing re im real imag
+  have paid : ForcingJet N w B B forcing (‖re‖*C+‖im‖*C) :=
+    ForcingJet.add op Subset.rfl (ForcingJet.linear op Subset.rfl re real)
+      (ForcingJet.linear op Subset.rfl im imag)
+  have affine : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+  have smooth : ContDiffOn ℝ ∞ (forcing ∘ x) O :=
+    paid.smooth.comp affine.contDiffOn (fun _ hz => hz)
+  refine ⟨smooth,smooth.of_le (by simp),paid.budget.2.1,?_⟩
+  intro k hk y hy
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+    forcing c (inv_ne_zero d.2.ne') k y
+  simp only [inv_inv] at scale
+  change (d:ℝ)^k * ‖iteratedFDeriv ℝ k (fun z => forcing (c+(d:ℝ) • z)) y‖ ≤ _
+  rw [scale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg d.2.le _),← mul_assoc,← mul_pow,← sq]
+  exact paid.budget.2.2 k (hk.trans le) (x y) hy
+
+#print axioms registered_physical_folded_source_price
+#print axioms registered_folded_offset_price
+
+end RegisteredFoldedPrice
+
 /-- Solve with the physical grid mask. The same four profiles carry the
 spectral receipts, the complementary inverse readings and the error budget.
 The final table can be chosen after the solve, with the actual observed
