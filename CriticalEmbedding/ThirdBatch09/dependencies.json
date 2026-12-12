@@ -92,7 +92,7 @@
         ],
         "body_started": true,
         "native_status": "TARGET_AND_PUBLIC_AXIOMS_PASS",
-        "candidate": "verification/same-return-assembly/ScheduledReturnAssembly.lean",
+        "candidate": "verification/same-return-assembly/ScheduledReturnAssembly.lean.snapshot",
         "colab_request": 7476480845,
         "canonical_path": "CriticalEmbedding/ThirdBatch09/ScheduledReturnAssembly.lean",
         "first_native_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/0fb08d115e2a6f215ce59e559c9c78d86361af23/runs/20261207-085500-c7476480845",
@@ -2255,7 +2255,7 @@
         "requested_type_events": 0,
         "requested_axiom_events": 0
       },
-      "phase2_candidate": "verification/native-repair-03/RefinedSmoothedComparisonHessianJets.lean",
+      "phase2_candidate": "verification/native-repair-03/RefinedSmoothedComparisonHessianJets.lean.snapshot",
       "phase2_contract_note": "The original theorem keyword, binders and conclusion are unchanged. A local priority attribute precedes the statement; old preamble-inclusive file prefix is no longer literal. No new instance premise.",
       "historical_status": "second-native-declaration-instance-timeout; local-instance-repair-awaits-Colab",
       "last_failure": "Third native run: nested CLM SeminormedAddCommGroup instance search timed out at declaration and body; generic instance priority did not fix it.",

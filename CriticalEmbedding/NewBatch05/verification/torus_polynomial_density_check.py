@@ -13,7 +13,7 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() els
 ut31src=base/'FourierAngleBridge.lean'; ut31obj=object_path.with_name('FourierAngleBridge.olean'); plan=base/'TORUS_POLYNOMIAL_DENSITY_PLAN.md'
 up={'UT31_source':sha(ut31src),'UT31_object':sha(ut31obj),'plan':sha(plan)}
 assert up=={'UT31_source':'41e556c7acdceb415cc01acd64c2069342355ad3b97d81828b8d9a23b6da8fdd','UT31_object':'61915df152f878bca89605d71c7ed4ae00d3fa22456e2adc738f32b1e2a6c3e7','plan':'33b49fc01c8c718a2506ab51ad9da205cb0eeaf321dafd53afe54b6d172b9e56'}
-tag='torus-polynomial-density-'+stage+'-'+grade;log=outdir/(tag+'.log');rec=outdir/(tag+'.json');snapshot=outdir/'attempt-sources'/('TorusPolynomialDensity'+('Reader' if stage=='reader' else '')+'-'+grade+'.lean')
+tag='torus-polynomial-density-'+stage+'-'+grade;log=outdir/(tag+'.log');rec=outdir/(tag+'.json');snapshot=outdir/'attempt-sources'/('TorusPolynomialDensity'+('Reader' if stage=='reader' else '')+'-'+grade+'.lean.snapshot')
 assert not log.exists() and not rec.exists() and not snapshot.exists();before={'producer_source':sha(source),'reader_source':sha(reader),'producer_object':sha(object_path)};snapshot.write_bytes((source if stage=='source' else reader).read_bytes())
 if stage=='source':
   assert not object_path.is_file();cmd=[str(lean),'-j1','-DwarningAsError=true','-o',str(object_path),str(source.relative_to(repo))]

@@ -33,7 +33,7 @@ def digest(path):
 stage, grade = sys.argv[1:3]
 assert stage in ('source', 'reader') and grade.isdigit()
 entry = source if stage == 'source' else reader
-snapshot = receipts / 'attempt-sources' / ('ChecksMaterialOperatorNormC1' + ('Reader' if stage == 'reader' else '') + '-' + grade + '.lean')
+snapshot = receipts / 'attempt-sources' / ('ChecksMaterialOperatorNormC1' + ('Reader' if stage == 'reader' else '') + '-' + grade + '.lean.snapshot')
 stem = receipts / ('material-operator-norm-c1-' + stage + '-' + grade)
 log = stem.with_suffix('.log')
 receipt = stem.with_suffix('.json')
