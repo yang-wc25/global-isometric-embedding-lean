@@ -3284,7 +3284,7 @@ local notation "momentCore" idx =>
 local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
 local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
 local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
-  weight (fun _ _ ↦ 1) B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
+  weight (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
 
 variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
   (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
@@ -3327,6 +3327,313 @@ theorem OriginalRadialRoomTrace.standard_sheet_jets
   exact ⟨jet.1.trans (DFunLike.congr_fun (physical.1 k) w),jet.2⟩
 
 #print axioms OriginalRadialRoomTrace.standard_sheet_jets
+
+section ChargedAngularMaterial
+
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport
+open PhysicalSiteSampling Matrix MvPolynomial
+open scoped Matrix MatrixOrder ComplexOrder ComplexConjugate
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+
+variable {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+  {body : Host → ∀ k, Set (NativeMarkSource 96 k)}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
+  {N : NormalMeanChart S q F e σ} {y : CriticalEmbedding.E n}
+  (P : MaterialHaarRoom law body N y)
+
+local notation "stdX" => (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+
+/-- Use the purchased window as the common domain of the original graph
+and the normal chart. The maps of the original graph are unchanged. -/
+private def chargedKernelGraph : KernelAtlasChart N.row (N.row y).ker y where
+  domain := P.window
+  isOpen_domain := P.openWindow
+  center_mem := P.atCenter
+  inclusion := P.graph.inclusion
+  smooth_inclusion := P.graph.smooth_inclusion.mono P.inGraph
+  coordinates := P.graph.coordinates
+  fiberEquiv := fun z hz => P.graph.fiberEquiv z (P.inGraph hz)
+  inclusion_eq := fun z hz => P.graph.inclusion_eq z (P.inGraph hz)
+  coordinates_eq := fun z hz => P.graph.coordinates_eq z (P.inGraph hz)
+
+private def chargedKernelBasis : Basis (Fin n) ℝ (N.row y).ker :=
+  (stdX).map P.coordinates.symm.toLinearEquiv
+
+private theorem chargedKernelFrame_read (c : X) (hc : c ∈ P.window) (a : Fin n) :
+    nativeGraphFrame N (chargedKernelGraph P) (chargedKernelBasis P) c hc a =
+      ((stdX).map (P.menu c hc).coordinates.symm.toLinearEquiv) a := by
+  unfold nativeGraphFrame chargedKernelBasis
+  simp only [Module.Basis.map_apply] <;> rfl
+
+include P in
+private theorem chargedKernelBalance :
+    finrank ℝ S = finrank ℝ (CriticalEmbedding.E q) + n := by
+  have rank := (N.row y).toLinearMap.finrank_range_add_finrank_ker
+  change finrank ℝ (N.row y).range + finrank ℝ (N.row y).ker = finrank ℝ S at rank
+  rw [show (N.row y).range = ⊤ from LinearMap.range_eq_top.mpr (N.onto y (P.inDomain P.atCenter)),
+    finrank_top] at rank
+  have dim : finrank ℝ (N.row y).ker = n := by
+    simpa only [finrank_euclideanSpace_fin] using P.coordinates.toLinearEquiv.finrank_eq
+  rw [← dim]
+  exact rank.symm
+
+/-- Only the fixed, already sampled angular coordinate varies with the
+spatial offset. Ordinary rank is used on this graph alone. -/
+private def chargedAngularMaterial (j : Fin P.count) (t : body (P.sheet j) (P.arity j))
+    (standard : P.basis = stdX)
+    (ordinary : ∀ z ∈ P.window,
+      let fresh := P.original j
+      let p := (z,fresh.offset z + P.samplingRadius • t.val)
+      finrank ℝ (mixedStressPencil N.stress (N.row z) (fresh.frequency p)).ker = 2) :
+    OrdinaryRecursionMaterial N (chargedKernelGraph P) X := by
+  let fresh := P.original j
+  let Φ := fun z : X => (z,fresh.offset z + P.samplingRadius • t.val)
+  have smooth : ContDiffOn ℝ ∞ Φ P.window :=
+    contDiffOn_id.prodMk (fresh.offsetSmooth.add contDiffOn_const)
+  have inside : MapsTo Φ P.window fresh.angular.guard := fun z hz => fresh.inside z hz t
+  exact {
+    domain := P.window
+    opened := P.openWindow
+    center := id
+    frequency := fresh.frequency ∘ Φ
+    rightMark := fresh.angular.right ∘ Φ
+    leftMark := fresh.angular.left ∘ Φ
+    hessian := fresh.angular.hessian ∘ Φ
+    center_inside := fun _ hz => hz
+    center_smooth := contDiffOn_id
+    frequency_smooth := fresh.angular.face.comp smooth inside
+    right_smooth := fun i => (fresh.angular.smoothRight i).comp smooth inside
+    left_smooth := fun i => (fresh.angular.smoothLeft i).comp smooth inside
+    hessian_smooth := fun i l =>
+      (contDiffOn_pi.mp (contDiffOn_pi.mp fresh.angular.smoothHessian i) l).comp smooth inside
+    sample := by
+      intro z hz
+      rw [← standard]
+      exact fresh.angular.physical (Φ z) (inside hz)
+    ordinary := ordinary }
+
+/-- A common image section, chosen before the order, supports the actual
+buffered history at all separated points of its parameter window. -/
+private def ChargedAngularHistory {graph : KernelAtlasChart N.row (N.row y).ker y}
+    (T : OrdinaryRecursionMaterial N graph X) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    (ratio : X → ℝ) (c : X) : Prop :=
+  let rank := finrank ℂ (T.symbol basis c).mulVecLin.range
+  ∃ (probe : Matrix (Fin rank) (Fin n) ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ)
+    (W : T.ImageWindow basis probe cols), c ∈ W.parameters ∧
+    ∀ z, ∀ hz : z ∈ W.parameters, ∀ ε₀ : ℝ, 0 < ε₀ → Endpoint.SpectralSeparated (ratio z) ε₀ →
+      (∀ a b : ℕ, |T.branchMinus basis z|*ε₀/((a:ℝ)+1)^2 ≤
+        |((a:ℝ)+1)*T.branchPlus basis z+((b:ℝ)+1)*T.branchMinus basis z|) ∧
+      ∀ s : ℕ, T.Divisors basis s z ∧
+        let vs := T.history basis probe cols s z (W.inside hz)
+        vs.length = s+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish (T.operator basis z (W.inside hz)) vs ∧
+          (∀ u : Fin vs.length, ∀ a, (vs.get u a).totalDegree ≤ 3*s) ∧
+          ∀ b : ℝ, (T.bufferedRows basis probe cols s).map (fun f => f (z,b)) =
+            normalizeHistory (b:ℂ) vs
+
+private theorem chargedAngularHistory_core {graph : KernelAtlasChart N.row (N.row y).ker y}
+    (T : OrdinaryRecursionMaterial N graph X) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    (sub : graph.domain ⊆ N.domain)
+    (balance : finrank ℝ S = finrank ℝ (CriticalEmbedding.E q) + n)
+    (ratio : X → ℝ) (read : ∀ z, ratio z = T.originalRate z) (c : X) (hc : c ∈ T.domain) :
+    ChargedAngularHistory T basis ratio c := by
+  obtain ⟨probe,cols,W,hit⟩ := T.exists_imageWindow basis sub balance c hc
+  refine ⟨probe,cols,W,hit,?_⟩
+  intro z hz ε₀ positive selected
+  have neg := (T.ordinary_branches basis sub).2.2 z (W.inside hz)
+  have rate := (read z).trans (T.originalRate_eq basis sub z (W.inside hz))
+  have floor := shiftedCurlFloor_of_diophantine positive neg rate selected
+  refine ⟨floor.1,?_⟩
+  intro s
+  have sep : T.Divisors basis s z := by
+    intro i _ l _
+    apply abs_pos.mp
+    exact lt_of_lt_of_le (div_pos (mul_pos (abs_pos.mpr neg.ne) positive)
+      (by positivity : (0:ℝ) < ((i:ℝ)+1)^2)) (floor.1 i l)
+  obtain ⟨len,graded,vanish⟩ := T.history_equations basis probe cols sub balance s z (W.inside hz)
+    sep (W.inverse_image z hz)
+  exact ⟨sep,len,graded,vanish,receiver_transport_cap _ graded s len.le,
+    T.bufferedRows_read basis probe cols s z (W.inside hz)⟩
+
+private theorem chargedAngularMaterial_history (j : Fin P.count) (t : body (P.sheet j) (P.arity j))
+    (standard : P.basis = stdX)
+    (ordinary : ∀ z ∈ P.window,
+      let fresh := P.original j
+      let p := (z,fresh.offset z + P.samplingRadius • t.val)
+      finrank ℝ (mixedStressPencil N.stress (N.row z) (fresh.frequency p)).ker = 2)
+    (c : X) (hc : c ∈ P.window) :
+    ChargedAngularHistory (chargedAngularMaterial P j t standard ordinary) (chargedKernelBasis P)
+      (fun z => P.fieldRatio j z t) c := by
+  let T := chargedAngularMaterial P j t standard ordinary
+  have read (z : X) : P.fieldRatio j z t = T.originalRate z := by
+    unfold OrdinaryRecursionMaterial.originalRate
+    rw [← standard] <;> rfl
+  exact chargedAngularHistory_core T (chargedKernelBasis P) P.inDomain (chargedKernelBalance P)
+    (fun z => P.fieldRatio j z t) read c hc
+
+/-- At fixed finite order the separated point has an open divisor
+neighborhood on the same pivot. Its closed inner ball can be used for
+every derivative order. -/
+private theorem chargedHistory_collar_core {graph : KernelAtlasChart N.row (N.row y).ker y}
+    (T : OrdinaryRecursionMaterial N graph X) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    {rank : ℕ} {probe : Matrix (Fin rank) (Fin n) ℂ} {cols : Matrix (Fin n) (Fin rank) ℂ}
+    (W : T.ImageWindow basis probe cols) (sub : graph.domain ⊆ N.domain)
+    (s : ℕ) (c : X) (hc : c ∈ W.parameters) (sep : T.Divisors basis s c) :
+    ∃ (O : Set X) (d : ℝ), 0 < d ∧ IsOpen O ∧ Metric.closedBall c d ⊆ O ∧
+      O ⊆ W.parameters ∧ ∀ z ∈ O, T.Divisors basis s z := by
+  let K := ({c} : Set X)
+  have ki : K ⊆ W.parameters := singleton_subset_iff.mpr hc
+  have nonzero z (hz : z ∈ K) : T.Divisors basis s z := by
+    have eq := mem_singleton_iff.mp hz
+    subst z
+    exact sep
+  obtain ⟨O,m,hm,op,inner,small,fees⟩ := T.exists_divisor_collar basis sub W.parameters K
+    W.openParameters W.inside isCompact_singleton ki s nonzero
+  obtain ⟨r,hr,near⟩ := Metric.mem_nhds_iff.mp (op.mem_nhds (inner (mem_singleton _)))
+  have inside : Metric.closedBall c (r/2) ⊆ O :=
+    (Metric.closedBall_subset_ball (half_lt_self hr)).trans near
+  refine ⟨O,r/2,half_pos hr,op,inside,small,?_⟩
+  intro z hz i hi j hj zero
+  have paid := fees z hz i hi j hj
+  rw [zero,abs_zero] at paid
+  exact lt_asymm hm paid
+
+/-- These prices are local to a single fixed angular draw and finite
+transport order. The same rows can be differentiated through zero buffer. -/
+private theorem chargedHistory_local_price {graph : KernelAtlasChart N.row (N.row y).ker y}
+    (T : OrdinaryRecursionMaterial N graph X) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    {rank : ℕ} {probe : Matrix (Fin rank) (Fin n) ℂ} {cols : Matrix (Fin n) (Fin rank) ℂ}
+    (W : T.ImageWindow basis probe cols) (sub : graph.domain ⊆ N.domain)
+    (balance : finrank ℝ S = finrank ℝ (CriticalEmbedding.E q) + n)
+    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X → M)) N.domain)
+    (imm : ∀ x ∈ N.domain, Function.Injective (fderiv ℝ (F ∘ (e.symm : X → M)) x))
+    (s : ℕ) (c : X) (hc : c ∈ W.parameters) (sep : T.Divisors basis s c) :
+    ∃ (O : Set X) (d : ℝ), 0 < d ∧ IsOpen O ∧ Metric.closedBall c d ⊆ O ∧
+      O ⊆ W.parameters ∧ (∀ z ∈ O, T.Divisors basis s z) ∧
+      (∀ f ∈ T.bufferedRows basis probe cols s, SmoothColumnOn (O ×ˢ (univ : Set ℝ)) f) ∧
+      ∀ J L : ℕ, ∃ A : ℝ, 0 ≤ A ∧ ∃ C : ℝ, 0 ≤ C ∧
+        T.BufferCoefficientPrice basis probe cols s L (Metric.closedBall c d) C ∧
+        ∀ z ∈ Metric.closedBall c d, ∀ hz : z ∈ T.domain,
+          let vs := T.history basis probe cols s z hz
+          vs.length = s+1 ∧ CoefficientsVanish (T.operator basis z hz) vs ∧
+            ∀ b ∈ Icc (0:ℝ) 1, ∀ u : X, PrimaryColumnJets J 1 (whitenedHessian (T.hessian z))
+              u b vs (A*(1+‖u‖)^(3*s+1)) := by
+  obtain ⟨O,d,hd,op,inside,ow,avoid⟩ := chargedHistory_collar_core T basis W sub s c hc sep
+  have smooth := T.bufferedRows_smooth basis probe cols sub hG imm O W.observers op W.openObservers
+    (ow.trans W.inside) (fun _ hp => W.centers (ow hp)) (fun p hp => W.rays p (ow hp))
+    (fun p hp => W.det p (ow hp)) s avoid
+  refine ⟨O,d,hd,op,inside,ow,avoid,smooth,?_⟩
+  intro J L
+  exact T.exists_buffered_history_price basis probe cols sub balance hG imm O W.observers op
+    W.openObservers (ow.trans W.inside) (fun _ hp => W.centers (ow hp)) (fun p hp => W.rays p (ow hp))
+    (fun p hp => W.det p (ow hp)) (fun p hp => W.inverse_image p (ow hp))
+    (Metric.closedBall c d) (isCompact_closedBall _ _) inside s J L avoid
+
+/-- For a fixed margin, take the closed set of bounds on the two branches.
+This gives a compact pricing set before any of the centers is drawn. -/
+private theorem charged_closed_divisor_set {E : Type*} [TopologicalSpace E]
+    (K : Set E) (ck : IsCompact K) (p m : E → ℝ)
+    (cp : ContinuousOn p K) (cm : ContinuousOn m K) (ε : ℝ) :
+    ∃ H : Set E, IsCompact H ∧ H ⊆ K ∧
+      ∀ z ∈ K, z ∈ H ↔ ∀ i l : ℕ, |m z| * ε / ((i:ℝ)+1)^2 ≤
+        |((i:ℝ)+1)*p z + ((l:ℝ)+1)*m z| := by
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp ck
+  let C (i l : ℕ) : Set K :=
+    {z | |m z| * ε / ((i:ℝ)+1)^2 ≤ |((i:ℝ)+1)*p z + ((l:ℝ)+1)*m z|}
+  have hp : Continuous (fun z : K ↦ p z) := continuousOn_iff_continuous_domRestrict.mp cp
+  have hm : Continuous (fun z : K ↦ m z) := continuousOn_iff_continuous_domRestrict.mp cm
+  have closed : IsClosed (⋂ i, ⋂ l, C i l) := by
+    refine isClosed_iInter fun i ↦ isClosed_iInter fun l ↦ ?_
+    exact isClosed_le ((hm.abs.mul continuous_const).div_const _)
+      ((continuous_const.mul hp).add (continuous_const.mul hm)).abs
+  refine ⟨Subtype.val '' (⋂ i, ⋂ l, C i l),closed.isCompact.image continuous_subtype_val,?_,?_⟩
+  · rintro _ ⟨z,_,rfl⟩
+    exact z.property
+  intro z hz
+  constructor
+  · rintro ⟨x,hx,rfl⟩ i l
+    exact mem_iInter.mp (mem_iInter.mp hx i) l
+  · intro floor
+    exact ⟨⟨z,hz⟩,mem_iInter.mpr (fun i ↦ mem_iInter.mpr (fun l ↦ floor i l)),rfl⟩
+
+/-- The price is uniform over all draws of the center on this compact
+pivot patch with the stated spectral margin. No angle is reselected. -/
+private theorem chargedHistory_compact_price {graph : KernelAtlasChart N.row (N.row y).ker y}
+    (T : OrdinaryRecursionMaterial N graph X) (basis : Basis (Fin n) ℝ (N.row y).ker)
+    {rank : ℕ} {probe : Matrix (Fin rank) (Fin n) ℂ} {cols : Matrix (Fin n) (Fin rank) ℂ}
+    (W : T.ImageWindow basis probe cols) (sub : graph.domain ⊆ N.domain)
+    (balance : finrank ℝ S = finrank ℝ (CriticalEmbedding.E q) + n)
+    (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X → M)) N.domain)
+    (imm : ∀ x ∈ N.domain, Function.Injective (fderiv ℝ (F ∘ (e.symm : X → M)) x))
+    (K : Set X) (ck : IsCompact K) (ki : K ⊆ W.parameters)
+    (ε : ℝ) (positive : 0 < ε) :
+    ∃ H : Set X, IsCompact H ∧ H ⊆ K ∧
+      (∀ z ∈ K, Endpoint.SpectralSeparated (T.originalRate z) ε → z ∈ H) ∧
+      ∀ s J L : ℕ, ∃ A : ℝ, 0 ≤ A ∧ ∃ C : ℝ, 0 ≤ C ∧
+        T.BufferCoefficientPrice basis probe cols s L H C ∧
+        ∀ z ∈ H, ∀ hz : z ∈ T.domain,
+          let vs := T.history basis probe cols s z hz
+          vs.length = s+1 ∧ CoefficientsVanish (T.operator basis z hz) vs ∧
+            ∀ b ∈ Icc (0:ℝ) 1, ∀ u : X, PrimaryColumnJets J 1 (whitenedHessian (T.hessian z))
+              u b vs (A*(1+‖u‖)^(3*s+1)) := by
+  obtain ⟨plus,minus,negative⟩ := T.ordinary_branches basis sub
+  have inD := ki.trans W.inside
+  obtain ⟨H,compact,small,read⟩ := charged_closed_divisor_set K ck _ _
+    (plus.continuousOn.mono inD) (minus.continuousOn.mono inD) ε
+  refine ⟨H,compact,small,?_,?_⟩
+  · intro z hz selected
+    exact (read z hz).mpr (shiftedCurlFloor_of_diophantine positive (negative z (inD hz))
+      (T.originalRate_eq basis sub z (inD hz)) selected).1
+  intro s J L
+  have avoid (z : X) (hz : z ∈ H) : T.Divisors basis s z := by
+    intro i _ l _
+    have neg := negative z (inD (small hz))
+    apply abs_pos.mp
+    exact lt_of_lt_of_le (div_pos (mul_pos (abs_pos.mpr neg.ne) positive)
+      (by positivity : (0:ℝ) < ((i:ℝ)+1)^2)) ((read z (small hz)).mp hz i l)
+  obtain ⟨A,hA,C,hC,coeff,history⟩ :=
+    OrdinaryRecursionMaterial.ImageWindow.exists_history_observer_price T basis W sub balance hG imm
+      s J L H compact (small.trans ki) avoid
+  refine ⟨A,hA,C,hC,coeff,?_⟩
+  intro z hz dom vs
+  have paid := history z hz dom
+  exact ⟨paid.1,paid.2.1,paid.2.2.1⟩
+
+section ChargedTrace
+
+private def chargedTraceMaterial
+    {book₀ : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met stdX (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
+  {anchors₀ : book₀.Anchors δ₁ δpos δsmall}
+  {i : L} {xm : M} {a : ℝ}
+  {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+    (nativeRadialBodies (ordinaryBody i)) a xm}
+  (trace : OriginalRadialRoomTrace (δ₁:=δ₁) anchors₀ R true)
+  (j : Fin R.packet.count)
+  (t : nativeRadialBodies (ordinaryBody i) (R.packet.sheet j) (R.packet.arity j)) :
+    OrdinaryRecursionMaterial R.normal (chargedKernelGraph R.packet) X :=
+  chargedAngularMaterial R.packet j t (trace.basis_eq (anchors:=anchors₀))
+    (fun z hz => trace.sheet_kernel_dimension (anchors:=anchors₀) j z hz t)
+
+private theorem chargedTraceMaterial_history
+    {book₀ : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met stdX (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
+  {anchors₀ : book₀.Anchors δ₁ δpos δsmall}
+  {i : L} {xm : M} {a : ℝ}
+  {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+    (nativeRadialBodies (ordinaryBody i)) a xm}
+  (trace : OriginalRadialRoomTrace (δ₁:=δ₁) anchors₀ R true)
+  (j : Fin R.packet.count)
+  (t : nativeRadialBodies (ordinaryBody i) (R.packet.sheet j) (R.packet.arity j))
+    (c : X) (hc : c ∈ R.packet.window) :
+    ChargedAngularHistory (chargedTraceMaterial trace j t) (chargedKernelBasis R.packet)
+      (fun z => R.packet.fieldRatio j z t) c :=
+  chargedAngularMaterial_history R.packet j t (trace.basis_eq (anchors:=anchors₀))
+    (fun z hz => trace.sheet_kernel_dimension (anchors:=anchors₀) j z hz t) c hc
+
+end ChargedTrace
+
+end ChargedAngularMaterial
 
 /-- Restrict the perturbation radius of the elected sheets. Their centers,
 addresses, laws, angular coordinates and original room windows are shared. -/
