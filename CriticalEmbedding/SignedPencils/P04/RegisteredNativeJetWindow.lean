@@ -29,6 +29,35 @@ open scoped ContDiff Topology BigOperators Classical AtlasParameterInstances Mat
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+private local instance registeredJetEuMapNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance registeredJetEuMapSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance registeredJetHeldShapeNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance registeredJetHeldShapeSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance registeredJetStressMapNorm {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] Eu q) := inferInstance
+private local instance registeredJetStressMapSpace {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] Eu q) := inferInstance
+private local instance registeredJetReadOpNorm {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (HeldShapeTensor n q →L[ℝ] S →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance registeredJetChangeNorm {q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup ((A →L[ℝ] Eu q) →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance registeredJetDerivativeNorm {n : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (Eu n →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance registeredJetDerivativeSpace {n : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedSpace ℝ (Eu n →L[ℝ] A →L[ℝ] B) := inferInstance
+
+
 variable {n p q v m k d s h : ℕ} {M W N U L R Reg Lab Donor Copy S Site Color F Z : Type*}
   [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
   [Fintype W] [Fintype N] [Fintype U] [Fintype L] [Fintype R] [Fintype Site]
@@ -73,7 +102,7 @@ theorem elect_registered_native_anchor {pos : 0<n}
     (mark : PhysicalRegister.Mark n s pos W) (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
     (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (T : Eu q →L[ℝ] F)
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n)
-    (ref : M → Eu a) (π : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
+    (ref : M → Eu a) («π» : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
     {uDim : ℕ} (coord : (Fin uDim → ℝ) ≃L[ℝ] Raw) (prior : Set (Fin uDim → ℝ)) (hprior : volume prior = 0)
     (ε : ℝ) (hε : 0 < ε) (count : finrank ℝ Z < installedGroupCount n * 3916)
     (g : ContMDiffRiemannianMetric IM ∞ (Eu n) (TangentSpace IM : M → Type _))
@@ -83,7 +112,7 @@ theorem elect_registered_native_anchor {pos : 0<n}
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -107,7 +136,7 @@ theorem elect_registered_smooth_native_anchor {pos : 0<n}
     (mark : PhysicalRegister.Mark n s pos W) (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
     (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (T : Eu q →L[ℝ] F)
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n)
-    (ref : M → Eu a) (π : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
+    (ref : M → Eu a) («π» : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
     {uDim : ℕ} (coord : (Fin uDim → ℝ) ≃L[ℝ] Raw) (prior : Set (Fin uDim → ℝ)) (hprior : volume prior = 0)
     (ε : ℝ) (hε : 0 < ε) (count : finrank ℝ Z < installedGroupCount n * 3916)
     (g : ContMDiffRiemannianMetric IM ∞ (Eu n) (TangentSpace IM : M → Type _))
@@ -117,7 +146,7 @@ theorem elect_registered_smooth_native_anchor {pos : 0<n}
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -141,7 +170,7 @@ theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0
     (mark : PhysicalRegister.Mark n s pos W) (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
     (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (T : Eu q →L[ℝ] F)
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n)
-    (ref : M → Eu a) (π : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
+    (ref : M → Eu a) («π» : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
     {uDim : ℕ} (coord : (Fin uDim → ℝ) ≃L[ℝ] Raw) (prior : Set (Fin uDim → ℝ)) (hprior : volume prior = 0)
     (ε : ℝ) (hε : 0 < ε) (count : finrank ℝ Z < installedGroupCount n * 3916)
     (g : ContMDiffRiemannianMetric IM ∞ (Eu n) (TangentSpace IM : M → Type _))
@@ -151,7 +180,7 @@ theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -264,7 +293,7 @@ private theorem paid_jet_price (A B ρ : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hρ
   have hδ := (div_pos hρ hd).le
   calc
     A * (B*p+ρ/d) ≤ A * ((B+1)*(ρ/d)) :=
-      mul_le_mul_of_nonneg_left (by rw [add_mul,one_mul]; exact add_le_add_right (mul_le_mul_of_nonneg_left hp hB) _) hA
+      mul_le_mul_of_nonneg_left (by rw [add_mul,one_mul]; exact add_le_add (mul_le_mul_of_nonneg_left hp hB) le_rfl) hA
     _ ≤ (A+1) * ((B+1)*(ρ/d)) :=
       mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg (by linarith) hδ)
     _ = ρ := by rw [← mul_assoc]; change d*(ρ/d) = ρ; field_simp [hd.ne']
@@ -547,7 +576,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
     (mark : PhysicalRegister.Mark n s pos W) (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
     (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (T : Eu q →L[ℝ] F)
     (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n)
-    (ref : M → Eu a) (π : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
+    (ref : M → Eu a) («π» : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
     {uDim : ℕ} (coord : (Fin uDim → ℝ) ≃L[ℝ] Raw) (prior : Set (Fin uDim → ℝ)) (hprior : volume prior = 0)
     (ε : ℝ) (hε : 0 < ε) (count : finrank ℝ Z < installedGroupCount n * 3916)
     (g : ContMDiffRiemannianMetric IM ∞ (Eu n) (TangentSpace IM : M → Type _))
@@ -557,7 +586,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -600,7 +629,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
   intro anchor C «D» center hs τ sign ht hmark
   obtain ⟨u,hu,avoid,cover⟩ := elect_registered_smooth_native_anchor_with_radial_section_bound
     j metric hm hdim w f rows slots ord numbers input A params f₀ t mark banks b e T K hK atMark
-    ref π rad χ cols coord prior hprior ε hε count g base hbase μ haar support hsupp center hs τ sign ht hmark
+    ref «π» rad χ cols coord prior hprior ε hε count g base hbase μ haar support hsupp center hs τ sign ht hmark
   obtain ⟨l,seed,hseed,centers,c,O,ρ,sectionPrice,hρ,hprice,hcov,hcell⟩ := cover
   obtain ⟨δ,hδ,terminal⟩ := paid_jet_price ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖
     (ρ/2) (norm_nonneg _) (norm_nonneg _) (half_pos hρ)
