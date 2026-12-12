@@ -41,10 +41,10 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   infer_instance
 
 private theorem cubicActiveOutside {J X : Type*} [Fintype J] [AddCommGroup X] [Module ℝ X]
-    {p e : ℕ} (u : J → X) (mask : J → ℝ)
+    (U : Submodule ℝ X) {p e : ℕ} (u : J → U) (mask : J → ℝ)
     (full : ∀ L : Finset J, L.card = p → Submodule.span ℝ (u '' (L : Set J)) = ⊤)
     (budget : e + p ≤ (Finset.univ.filter (fun i => mask i ≠ 0)).card + 1)
-    (S : Submodule ℝ X) (proper : S ≠ ⊤) :
+    (S : Submodule ℝ U) (proper : S ≠ ⊤) :
     e ≤ (Finset.univ.filter (fun i => mask i ≠ 0 ∧ u i ∉ S)).card := by
   let live := Finset.univ.filter (fun i => mask i ≠ 0)
   let dead := live.filter (fun i => u i ∈ S)
@@ -90,7 +90,9 @@ private theorem span_internal {X J : Type*} [AddCommGroup X] [Module ℝ X]
   let u (i : J) : U := ⟨r i,belongs i⟩
   let A := Submodule.span ℝ (u '' S)
   have image : U.subtype '' (u '' S)=r '' S := by rw [Set.image_image] <;> rfl
-  have full : A.map U.subtype=U := by rw [A,Submodule.map_span,image,spans]
+  have full : A.map U.subtype=U := by
+    unfold A
+    rw [Submodule.map_span,image,spans]
   apply top_unique
   intro w _
   have hw : (w : X)∈A.map U.subtype := by rw [full]; exact w.property
@@ -274,7 +276,7 @@ theorem MaterialKernelPatch.cubic_active_register (tail : 6400*(2048+1)≤n)
   refine ⟨U,u,hu,dim,span,live,full,?_⟩
   intro S proper active
   have count : (31*n+9)/10 ≤ active.card :=
-    cubicActiveOutside u (P.cubicMask p) span live S proper
+    cubicActiveOutside U u (P.cubicMask p) span live S proper
   exact ⟨count,full active count⟩
 
 /-- Complete label data read by a variable Grassmann chart. The square
