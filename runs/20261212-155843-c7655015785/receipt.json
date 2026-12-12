@@ -1,0 +1,87 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48994403496",
+  "timestamp_utc": "2026-12-12T16:38:45Z",
+  "commit_sha": "69ea39effe0a579e9808fb14c82085605daaad5c",
+  "worker_session": "gh-actions-48994403496",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.FullEnergyRelativeAugmentation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.retained_energy_generator_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.FullRoomOrientation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.exists_fullRoomOrientation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyPrimitive",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomSheet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomSheet_at",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomSheet_deck",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomNumeric",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomNumeric_value",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomTangent",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomOperator",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoom_vertex_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoom_off_degree",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoom_off",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoom_calibrated",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoom_edges",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyNormalFiltration",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyPrimitive_stable",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomBaseChart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomCoordinates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomCoordinates_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomOperator_homology_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoomOperator_chain_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRelativeRooms",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRelative_open",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRelative_lower",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRelative_augmentation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoom_homology_data",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullRoom_fills_below",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergy_cut_augmentation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/FullEnergyRelativeAugmentation.lean": {
+      "bytes": 26993,
+      "git_blob_sha": "ed95777bee20e782b8329247cd94b58c56a759db"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2402.13,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.FullEnergyRelativeAugmentation",
+      "exit_code": 124,
+      "duration_sec": 2400.1,
+      "output_bytes": 1503484
+    }
+  ]
+}
