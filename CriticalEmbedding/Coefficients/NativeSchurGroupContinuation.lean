@@ -15,6 +15,7 @@ open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTh
 set_option maxRecDepth 8192
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 100000
+set_option synthInstance.maxSize 4096
 
 section MarkedSection
 
@@ -91,6 +92,14 @@ theorem continue_at_fixed_mark (F : Z×H → N) (U : Set (Z×H)) (op : IsOpen U)
 
 end MarkedSection
 
+private theorem schurSectionChainRule {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (f : X → Y) (g : Y → Z) (x : X) (df : X →L[ℝ] Y) (dg : Y →L[ℝ] Z)
+    (hg : HasFDerivAt g dg (f x)) (hf : HasFDerivAt f df x) :
+    HasFDerivAt (fun t => g (f t)) (dg.comp df) x :=
+  hg.comp x hf
+
 section Operator
 
 variable {Z H X Y : Type*}
@@ -139,7 +148,9 @@ theorem continue_original_operator (A : Z×H → X →L[ℝ] Y) (z : Z)
     rankQSchur_hasFDerivAt_self B
   have diff : fderiv ℝ (fun h : H => F (z,h)) 0=
       (rankQNormalBlock B).comp (fderiv ℝ (fun h : H => A (z,h)) 0) :=
-    (dAt.comp (0:H) dSlice).fderiv
+    (schurSectionChainRule (X := H) (Y := X →L[ℝ] Y) (Z := B.ker →L[ℝ] B.rangeᗮ)
+      slice (rankQSchur B) (0:H) (fderiv ℝ slice 0)
+      (rankQNormalBlock B) dAt dSlice).fderiv
   have ontoF : Surjective (fderiv ℝ (fun h : H => F (z,h)) 0) := by
     rw [diff]
     exact onto
@@ -194,6 +205,66 @@ private theorem continue_operator_pair (A : Z×H → X →L[ℝ] Y) (z : Z)
   apply (rankQKernelGraph_mem_ker_iff B₀ (A (w,lift w)) piv (pair i)).mpr
   rw [zero, zero_apply]
 
+/-- Lift a normalized direction, keeping the prescribed original pair
+in the kernel. Only the restriction to the normalized plane enters the
+derivative of the Schur block. -/
+private theorem continue_normalized_pair (A : Z → X →L[ℝ] (X →L[ℝ] Y))
+    (pencil : X →L[ℝ] (X →L[ℝ] Y)) (z : Z) (U : Set Z) (openU : IsOpen U) (hz : z∈U)
+    (smooth : ContDiffOn ℝ ∞ A U) (atCenter : A z=pencil)
+    («D» : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (x : X)
+    (dx : x∈«D») (px : pivot.read x=1)
+    (R : Submodule ℝ X) (rk : (pencil x).ker=R) (pair : Fin 2 → R) (baseRank : finrank ℝ R=96)
+    (normal : Surjective ((rankQNormalBlock (pencil x)).comp
+      (pencil.comp («D»⊓pivot.read.ker).subtypeL)))
+    (guard : Set (Z×X)) (openGuard : IsOpen guard) (admitted : (z,x)∈guard) :
+    ∃ (V : Set Z) (u : Z → X) (v : Z → Fin 2 → X),IsOpen V ∧ z∈V ∧ V⊆U ∧
+      u z=x ∧ (∀ i,v z i=(pair i).val) ∧ ContDiffOn ℝ ∞ u V ∧
+      (∀ i,ContDiffOn ℝ ∞ (fun w => v w i) V) ∧
+      ∀ w∈V,(w,u w)∈guard ∧ u w∈«D» ∧ pivot.read (u w)=1 ∧ finrank ℝ (A w (u w)).ker=96 ∧
+        ∀ i,v w i∈(A w (u w)).ker := by
+  subst R
+  let H := «D»⊓pivot.read.ker
+  let shifted (h : H) := x+(h:X)
+  let coord (t : Z×H) := (t.1,shifted t.2)
+  have sx : ContDiff ℝ ∞ shifted := contDiff_const.add H.subtypeL.contDiff
+  have sc : ContDiff ℝ ∞ coord := contDiff_fst.prodMk (sx.comp contDiff_snd)
+  let O := (U×ˢ(univ:Set H))∩coord ⁻¹' guard
+  have op : IsOpen O := (openU.prod isOpen_univ).inter (openGuard.preimage sc.continuous)
+  have shiftZero : shifted 0=x := by simp only [shifted,Submodule.coe_zero,add_zero]
+  have here : (z,0)∈O := by
+    refine ⟨⟨hz,mem_univ _⟩,?_⟩
+    change (z,shifted 0) ∈ guard
+    rw [shiftZero]
+    exact admitted
+  let operator (t : Z×H) := A t.1 (shifted t.2)
+  have sa : ContDiffOn ℝ ∞ (fun t : Z×H => A t.1) O :=
+    smooth.comp contDiff_fst.contDiffOn (fun _ ht => ht.1.1)
+  have sop : ContDiffOn ℝ ∞ operator O := sa.clm_apply sc.snd.contDiffOn
+  have center : operator (z,0)=pencil x := by
+    change A z (shifted 0)=pencil x
+    rw [shiftZero,atCenter]
+  have dshift : HasFDerivAt shifted H.subtypeL (0:H) := H.subtypeL.hasFDerivAt.const_add x
+  have dA : HasFDerivAt (A z) (A z) (shifted 0) := (A z).hasFDerivAt
+  have jac : fderiv ℝ (fun h : H => operator (z,h)) 0=(A z).comp H.subtypeL :=
+    (schurSectionChainRule (X := ↥H) (Y := X) (Z := X →L[ℝ] Y)
+      shifted (A z) (0:H) H.subtypeL (A z) dA dshift).fderiv
+  have jacOp : fderiv ℝ (fun h : H => operator (z,h)) 0=pencil.comp H.subtypeL :=
+    jac.trans (congrArg (fun L : X →L[ℝ] (X →L[ℝ] Y) => L.comp H.subtypeL) atCenter)
+  let B := pencil x
+  obtain ⟨V,lift,v,ov,zV,lz,sm,vz,sv,stays⟩ :=
+    continue_operator_pair operator z O op here sop B (pencil.comp H.subtypeL) center jacOp normal pair
+  let u (w : Z) := shifted (lift w)
+  have su : ContDiffOn ℝ ∞ u V := sx.comp_contDiffOn sm
+  have sub : V⊆U := fun w hw => (stays w hw).1.1.1
+  have uz : u z=x := (congrArg shifted lz).trans shiftZero
+  refine ⟨V,u,v,ov,zV,sub,uz,vz,su,sv,?_⟩
+  intro w hw
+  refine ⟨(stays w hw).1.2,«D».add_mem dx (lift w).property.1,?_,?_,?_⟩
+  · change pivot.read (x+(lift w:X))=1
+    rw [map_add,px,show pivot.read (lift w:X)=0 from (lift w).property.2,add_zero]
+  · exact (stays w hw).2.1.trans baseRank
+  · exact (stays w hw).2.2
+
 end Operator
 
 section SignedDirections
@@ -228,58 +299,13 @@ theorem RegularSignedGroupFamily.continue_mark
       (∀ i,ContDiffOn ℝ ∞ (fun w => v w i) V) ∧
       ∀ w∈V,(w,u w)∈guard ∧ u w∈«D» ∧ pivot.read (u w)=1 ∧ finrank ℝ (A w (u w)).ker=96 ∧
         ∀ i,v w i∈(A w (u w)).ker := by
-  let H := «D»⊓pivot.read.ker
-  let x := (F.mark j).u
-  let shifted (h : H) := x+(h:X)
-  let coord (t : Z×H) := (t.1,shifted t.2)
-  have sx : ContDiff ℝ ∞ shifted := contDiff_const.add H.subtypeL.contDiff
-  have sc : ContDiff ℝ ∞ coord := contDiff_fst.prodMk (sx.comp contDiff_snd)
-  let O := (U×ˢ(univ:Set H))∩coord ⁻¹' guard
-  have op : IsOpen O := (openU.prod isOpen_univ).inter (openGuard.preimage sc.continuous)
-  have shiftZero : shifted 0=x := by simp only [shifted,Submodule.coe_zero,add_zero]
-  have here : (z,0)∈O := by
-    refine ⟨⟨hz,mem_univ _⟩,?_⟩
-    change (z,shifted 0) ∈ guard
-    rw [shiftZero]
-    exact admitted
-  let operator (t : Z×H) := A t.1 (shifted t.2)
-  have sa : ContDiffOn ℝ ∞ (fun t : Z×H => A t.1) O :=
-    smooth.comp contDiff_fst.contDiffOn (fun _ ht => ht.1.1)
-  have sop : ContDiffOn ℝ ∞ operator O := sa.clm_apply sc.snd.contDiffOn
-  have center : operator (z,0)=Op x := by
-    change A z (shifted 0)=Op x
-    rw [shiftZero,atCenter]
-  have dshift : HasFDerivAt shifted H.subtypeL (0:H) := H.subtypeL.hasFDerivAt.const_add x
-  have dA : HasFDerivAt (A z) (A z) (shifted 0) := (A z).hasFDerivAt
-  have jac : fderiv ℝ (fun h : H => operator (z,h)) 0=(A z).comp H.subtypeL :=
-    (dA.comp (0:H) dshift).fderiv
-  have jacOp : fderiv ℝ (fun h : H => operator (z,h)) 0=(Op).comp H.subtypeL :=
-    jac.trans (congrArg (fun L : X →L[ℝ] (X →L[ℝ] Y) => L.comp H.subtypeL) atCenter)
-  let B := Op x
-  have rankAndNormal := RegularSignedGroupFamily.at_mark (W := W) (C := C) F j
-  have normal : Surjective ((rankQNormalBlock B).comp ((Op).comp H.subtypeL)) :=
-    (original_schur_normal_onto_iff W C square H x).mpr rankAndNormal.2.1
-  have rk : B.ker=rightAt W C x := originalDirectionOperator_ker W C x
-  have baseRank : finrank ℝ B.ker=96 :=
-    (congrArg (fun S : Submodule ℝ X => finrank ℝ S) rk).trans rankAndNormal.1
-  let vector (i : Fin 2) : B.ker := ⟨((F.mark j).rightPair i).val, by
-    rw [rk]
-    exact ((F.mark j).rightPair i).property⟩
-  obtain ⟨V,lift,v,ov,zV,lz,sm,vz,sv,stays⟩ :=
-    continue_operator_pair operator z O op here sop B ((Op).comp H.subtypeL) center jacOp normal vector
-  let u (w : Z) := shifted (lift w)
-  have su : ContDiffOn ℝ ∞ u V := sx.comp_contDiffOn sm
-  have sub : V⊆U := fun w hw => (stays w hw).1.1.1
-  have uz : u z=x := (congrArg shifted lz).trans shiftZero
-  have dx : x∈«D» := (F.mark j).onSheet.1.1.2
-  have px : pivot.read x=1 := (F.mark j).onSheet.1.2
-  refine ⟨V,u,v,ov,zV,sub,uz,vz,su,sv,?_⟩
-  intro w hw
-  refine ⟨(stays w hw).1.2,«D».add_mem dx (lift w).property.1,?_,?_,?_⟩
-  · change pivot.read (x+(lift w:X))=1
-    rw [map_add,px,show pivot.read (lift w:X)=0 from (lift w).property.2,add_zero]
-  · exact (stays w hw).2.1.trans baseRank
-  · exact (stays w hw).2.2
+  have facts := RegularSignedGroupFamily.at_mark (W := W) (C := C) F j
+  exact continue_normalized_pair (X := X) («Y» := Y) (Z := Z) A (Op) z U openU hz smooth atCenter
+    «D» pivot (F.mark j).u (F.mark j).onSheet.1.1.2 (F.mark j).onSheet.1.2
+    (rightAt W C (F.mark j).u) (originalDirectionOperator_ker W C (F.mark j).u)
+    (F.mark j).rightPair facts.1
+    ((original_schur_normal_onto_iff W C square («D»⊓pivot.read.ker) (F.mark j).u).mpr facts.2.1)
+    guard openGuard admitted
 
 /-- Every finite group is continued on one neighborhood of the
 specified parameter. Each has its own directions inside the common

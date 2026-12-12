@@ -18,16 +18,17 @@ open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedd
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
 
+set_option synthInstance.maxSize 4096
+
+private local instance materialScalarFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
+    AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
+private local instance materialScalarFormFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
 section PackedPencil
-
-private local instance materialFrameMapGroup {X K : Type*} [AddCommGroup X] [Module ℝ X]
-    [AddCommGroup K] [Module ℝ K] : AddCommGroup (K →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
-  inferInstanceAs (AddCommGroup (K →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
-
-private local instance materialFrameMapFinite {X K : Type*} [AddCommGroup X] [Module ℝ X]
-    [FiniteDimensional ℝ X] [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] :
-    FiniteDimensional ℝ (K →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
-  inferInstanceAs (FiniteDimensional ℝ (K →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
 
 variable {X K : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
@@ -215,15 +216,6 @@ local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
-attribute [local instance] materialFrameMapGroup materialFrameMapFinite
-
-private local instance materialScalarFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
-    AddCommGroup (LinearMap.BilinForm ℝ X) :=
-  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
-
-private local instance materialScalarFormFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
-    [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
-  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -290,7 +282,8 @@ theorem MaterialKernelPatch.augmented_direction_family {d₀ : ℕ} (x₀ : P.sc
       rw [eq]
       exact hc.snd.fst
     have st : ContDiffAt ℝ ∞ (fun w => cubicKernelCoordinatesEquiv _ (T w)) x :=
-      smoothComposedCoordinates embed rep x emb rp
+      smoothComposedCoordinates (A := ↥C₀.ker) (B := ↥W₀) (E := LinearMap.BilinForm ℝ Cov)
+        embed rep x emb rp
     exact ((frameDirectionReader (X := Cov) (K := C₀.ker)).contDiff.contDiffAt.comp x st).contDiffWithinAt
   have baseRep : rep x₀ = C₀.ker.subtype := by
     have h : (χ x₀).2.1 = J C₀.ker.subtype :=
