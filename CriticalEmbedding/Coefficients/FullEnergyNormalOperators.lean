@@ -320,7 +320,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
-local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 section StressFiberNorms
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -334,7 +333,16 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+-- Some maps use the explicit symmetric square, others its bundle fiber.
+-- Keep the model instances without registering square topology for every type.
+private abbrev operatorModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev operatorModelSpace : NormedSpace ℝ (SymmetricSquare E₀) :=
+  inferInstance
+private abbrev operatorModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) :=
+  inferInstance
 end StressFiberNorms
+attribute [local instance] operatorModelNorm operatorModelSpace operatorModelFinite
 attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
@@ -347,42 +355,14 @@ variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
   (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
-local notation "Ang" => (Fin (n/20) → ℝ)
-local notation "Host" => HeldChartMark E₀ (n/20)
-local notation "Y₀" => StressCoordinateModel n
-local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
-local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos «D».name
-  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
-local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-
-
-local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
-local notation "Row" => frameOptionalRow «D» raw z sf ds b x
-local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
-local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
-local notation "Mark" => (Ang × Nrm x)
-local notation "FullMark" => (Mark × Pol)
-
-local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c
-local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
@@ -390,7 +370,6 @@ local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) 
 local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "A₀" => (SparseIntegerCharacters.oldRows z)
 local notation "compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c
 private abbrev operatorChartGood (a : Sphere) : Set (EnergyTangentProduct a.val × Pol) :=
@@ -399,9 +378,8 @@ private abbrev operatorChartGood (a : Sphere) : Set (EnergyTangentProduct a.val 
 local notation:max "good" a:max => operatorChartGood
   (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a
-local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) (P := Pol)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
+local notation "remaining" => remainingEnergyParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 private abbrev normalRoomAmbientGood : Set (Sphere × Pol) :=
   {p | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (p.1.val i)).range) ∧
     ∀ angle : Torus (n/20),Surjective (compression p.1.val p.2 angle)}
@@ -410,11 +388,11 @@ local notation "ambientGood" => normalRoomAmbientGood (n := n) (M := M) (pos := 
   «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "trueGood" => (normalRoomRestriction (X := Sphere × Pol) remaining ambientGood)
 local notation:max "hemi" a:max => operatorProductChart (topW := Pi.topologicalSpace) R hR a Pol
-local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
-local notation "Disc" => ((trueGood)ᶜ : Set remaining)
+private abbrev normalRoomDomain : Set remaining := (trueGood)ᶜ
+local notation "Disc" => normalRoomDomain (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 local notation "Orientation" => markOrientation (E := Nrm x) (V := Old x) (SparseIntegerCharacters.oldRows z) K (Fin mDim) (Fin cDim)
@@ -491,9 +469,6 @@ local notation "foot" => normalRoomFoot (n := n) (M := M) (pos := pos) (Nmin := 
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 private theorem normalRoomFoot_deck (w : Lift) : foot (deckFull w) = foot w := rfl
-
-local notation "footDeck" => normalRoomFoot_deck (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 variable (H : (t : (
     let fiberSpace := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x
