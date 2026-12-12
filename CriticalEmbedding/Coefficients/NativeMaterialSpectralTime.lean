@@ -353,7 +353,7 @@ theorem actualPolarOperator_eq_zero_of_gap
     have ev : ∀ᶠ n : ℕ in Filter.atTop, ‖«D»^n‖ < 1 :=
       hg.tendsto_atTop_zero.eventually (Iio_mem_nhds zero_lt_one)
     obtain ⟨N,hN⟩ := Filter.eventually_atTop.1 ev
-    have small := hN (2^N) (Nat.le_of_lt (Nat.lt_two_pow_self N))
+    have small := hN (2^N) (Nat.le_of_lt (Nat.lt_two_pow_self : N < 2^N))
     have ha : IsSelfAdjoint A := (isStarProjection_starProjection (U:=K)).isSelfAdjoint.sub
       (isStarProjection_starProjection (U:=L)).isSelfAdjoint
     have hD : IsSelfAdjoint «D» := ha.pow 2
@@ -1019,7 +1019,7 @@ theorem native_intermediate_material_jets {n₁:ℕ} {Y:Type*} [NormedAddCommGro
   have cc : HasCompactSupport K := ks.2.1
   have keep : tsupport K⊆Metric.ball (0:E n₁) 1 := ks.2.2.1
   have sub : U⊆V := fun x hx => collar x hx (Metric.mem_closedBall_self w.property.le)
-  have seg (x:E n₁) (hx:x∈U) (y:E n₁) (hy:y∈tsupport K) (t:ℝ) (ht:t∈Icc 0 1) :
+  have seg (x:E n₁) (hx:x∈U) (y:E n₁) (hy:y∈tsupport K) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) :
       x-t • ((w:ℝ) • y)∈V := by
     apply collar x hx
     rw [Metric.mem_closedBall,dist_eq_norm]
@@ -1121,7 +1121,7 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
   have smoothFn : ContDiffOn ℝ ∞ fn V := by
     change ContDiffOn ℝ ∞ (fun z=> (s:ℝ)⁻¹ • ((Fbar ∘ ((native.chart i).symm : E n₁→X₁)) z -
       Fbar ((A.chart i).symm (c i)))) V
-    exact contDiffOn_const.smul (smoothG.sub contDiffOn_const)
+    exact (smoothG.sub (contDiffOn_const (c:=Fbar ((A.chart i).symm (c i))))).const_smul ((s:ℝ)⁻¹)
   have smoothField : ContDiffOn ℝ ∞ field V := fun z hz =>
     ((smoothFn.contDiffAt (ov.mem_nhds hz)).iteratedFDeriv_right (by simp)).contDiffWithinAt
   have val (z:E n₁) (hz:z∈V) : ‖field z‖≤P := by
@@ -1131,12 +1131,15 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
       u^(511+1+k)*‖iteratedFDeriv ℝ (511+1+k) field z‖≤1 := by
     have nativeOrder := (package.2.2 i z (observed hz).1).2.2.1 (512+k+2) (by omega) (by omega)
     have weighted : w^(512+k+1)*‖iteratedFDeriv ℝ (512+k) field z‖≤1 := by
-      simpa only [field,norm_iteratedFDeriv_iteratedFDeriv,norm_iteratedFDeriv_fderiv] using nativeOrder
+      have hpow : (512+k+2:ℕ)-1=512+k+1 := by omega
+      have hder : (512+k+2:ℕ)+1=512+k+3 := by omega
+      simpa only [field,norm_iteratedFDeriv_iteratedFDeriv,norm_iteratedFDeriv_fderiv,hpow,hder] using nativeOrder
     have coeff : 0≤(u/w)^(512+k)/w := div_nonneg (pow_nonneg (div_nonneg hu.le hw.le) _) hw.le
     calc
       _ = ((u/w)^(512+k)/w)*(w^(512+k+1)*‖iteratedFDeriv ℝ (512+k) field z‖) := by
-        rw [div_pow,pow_succ w (512+k)]
-        field_simp [hw.ne'] <;> ring
+        have cancel : ((u/w)^(512+k)/w)*w^(512+k+1) = u^(512+k) := by
+          rw [pow_succ' w (512+k),← mul_assoc,div_mul_cancel₀ _ hw.ne',← mul_pow,div_mul_cancel₀ _ hw.ne']
+        rw [← mul_assoc ((u/w)^(512+k)/w) (w^(512+k+1)),cancel]
       _ ≤ ((u/w)^(512+k)/w)*1 := mul_le_mul_of_nonneg_left weighted coeff
       _ ≤ 1 := by rw [mul_one]; exact (div_le_one hw).mpr (absorbed k)
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
@@ -1152,7 +1155,8 @@ theorem normalized_native_curvature_on_feedback_bands {n₁:ℕ} {X₁ ι₁:Typ
       simpa only [field,norm_iteratedFDeriv_iteratedFDeriv] using paid.2 k hk y hy
     calc
       _ = (t/u)^k*(|μ⁻¹| * (u^k*‖iteratedFDeriv ℝ (k+3) fn y‖)) := by
-        rw [div_pow]; field_simp [hu.ne'] <;> ring
+        have cancel : (t/u)^k*u^k = t^k := by rw [← mul_pow,div_mul_cancel₀ _ hu.ne']
+        rw [mul_left_comm |μ⁻¹| (u^k),← mul_assoc ((t/u)^k) (u^k),cancel]
       _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left now (abs_nonneg _)) (pow_nonneg ratio₀ _)
   refine ⟨?_,?_⟩
   · intro k hk y hy
@@ -1186,7 +1190,9 @@ theorem FundedPolarChartCover.native_interpolation_collars {n₁ m₁:ℕ} {X₁
     (fun a=>div_pos (rooms.positive a) (by norm_num)) rooms.centers
   refine ⟨gap,hgap,?_⟩
   intro a ha centers s small i point outer inner native
-  have continuous : Continuous point := continuous_const.add (continuous_const.smul continuous_id)
+  have continuous : Continuous point := by
+    have hs : Continuous (fun z : E n₁ => (s:ℝ) • z) := continuous_const_smul (s:ℝ)
+    exact (show Continuous (fun _ : E n₁ => centers i) from continuous_const).add hs
   refine ⟨Metric.isOpen_ball.preimage continuous,Metric.isOpen_ball.preimage continuous,?_,?_⟩
   · intro z hz
     have rpos := rooms.positive a
@@ -1198,7 +1204,7 @@ theorem FundedPolarChartCover.native_interpolation_collars {n₁ m₁:ℕ} {X₁
     rw [nativeOuterCutoff_tsupport]
     exact subset_tsupport _ (supported.2.1.trans_ne one_ne_zero)
   · intro u bound y hy z hz
-    have movement : _root_.dist (point z) (point y)≤gap := by
+    have movement : Dist.dist (point z) (point y)≤gap := by
       have dst : ‖z-y‖≤u := by simpa only [Metric.mem_closedBall,dist_eq_norm] using hz
       calc
         _ = (s:ℝ)*‖z-y‖ := by
@@ -1206,9 +1212,9 @@ theorem FundedPolarChartCover.native_interpolation_collars {n₁ m₁:ℕ} {X₁
             norm_smul,Real.norm_eq_abs,abs_of_pos s.property]
         _ ≤ ‖z-y‖ := mul_le_of_le_one_left (norm_nonneg _) small
         _ ≤ _ := dst.trans bound
-    have close : _root_.dist (point y) (A.chart i a)<rooms.radius a/8 := hy
+    have close : Dist.dist (point y) (A.chart i a)<rooms.radius a/8 := hy
     have step := dist_triangle (point z) (point y) (A.chart i a)
-    change _root_.dist (point z) (A.chart i a)<rooms.radius a/4
+    change Dist.dist (point z) (A.chart i a)<rooms.radius a/4
     linarith only [step,movement,close,paid a ha]
 
 /-- At the unchanged state, the fixed-source entry cap pays the entire
@@ -1305,9 +1311,9 @@ theorem normal_derivative_on_feedback_ball {d:ℕ} {S Y:Type*}
   have opV : IsOpen V := Metric.isOpen_ball
   have collar (z:E d) (hz:z∈U) : Metric.closedBall z (u:ℝ)⊆V := by
     intro p hp
-    have near₀ : _root_.dist p z≤(u:ℝ) := hp
-    have old : _root_.dist z y<2*(u:ℝ) := hz
-    change _root_.dist p y<4*(u:ℝ)
+    have near₀ : Dist.dist p z≤(u:ℝ) := hp
+    have old : Dist.dist z y<2*(u:ℝ) := hz
+    change Dist.dist p y<4*(u:ℝ)
     linarith only [dist_triangle p z y,near₀,old,u.property]
   have fine (k:ℕ) (hk:k≤J) (z:E d) (hz:z∈V) :
       (u:ℝ)^(511+1+k)*‖iteratedFDeriv ℝ (511+1+k) (fderiv ℝ F) z‖≤C := by
@@ -1324,7 +1330,7 @@ theorem normal_derivative_on_feedback_ball {d:ℕ} {S Y:Type*}
   have interp := native_intermediate_material_jets 511 J (fderiv ℝ F) U V opU opV
     df u collar B C hB high.1 low fine
   have into : Metric.closedBall y (u:ℝ)⊆U := fun z hz =>
-    show _root_.dist z y<2*(u:ℝ) from lt_of_le_of_lt hz (by linarith only [u.property])
+    show Dist.dist z y<2*(u:ℝ) from lt_of_le_of_lt hz (by linarith only [u.property])
   have coarse : WeightedJetBound (max 1 J) u (Metric.closedBall y (u:ℝ)) (fderiv ℝ F) R :=
     ⟨interp.1,fun k hk z hz=>interp.2 k (hk.trans (max_le ord le_rfl)) z (into hz)⟩
   have hv (z:E d) (hz:z∈Metric.closedBall y (u:ℝ)) : z∈V :=
@@ -1520,7 +1526,7 @@ theorem funded_feedback_reference_tables {n₁:ℕ} {X₁ i₁:Type*}
       nativeReferenceMap_eq_centered_jet A c s F smooth i z hz (j+1) (by omega)]
     exact (mul_le_of_le_one_left (norm_nonneg _) factor).trans
       (rows i z hz j (by omega) (by omega))
-  · change (u*h^ε₀)^(j-1)*‖iteratedFDeriv ℝ j (fderiv ℝ (fderiv ℝ _)) z‖≤_
+  · unfold ShapeResponse.rawHessian
     rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
     exact (mul_le_of_le_one_left (norm_nonneg _) factor).trans
       (rows i z hz (j+1) (by omega) (by omega))
@@ -1577,8 +1583,8 @@ private theorem added_profile_positive_jet {X Y : Type*} [NormedAddCommGroup X] 
   have sm : ContDiffAt ℝ (k+2:ℕ) (F+a • Z) atX := f.add (z.const_smul a)
   have «near» : G=ᶠ[𝓝 atX] (F+a • Z)-fun _=>v :=eqn
   rw [(«near».iteratedFDeriv ℝ (k+2)).eq_of_nhds,iteratedFDeriv_sub_apply sm contDiffAt_const,
-    iteratedFDeriv_const_of_ne (Nat.succ_ne_zero (k+1)),sub_zero,
-    iteratedFDeriv_add_apply f (z.const_smul a),iteratedFDeriv_const_smul_apply' z]
+    iteratedFDeriv_const_of_ne (Nat.succ_ne_zero (k+1)) v,Pi.zero_apply,sub_zero,
+    iteratedFDeriv_add_apply (f:=F) (g:=a • Z) f (z.const_smul a),iteratedFDeriv_const_smul_apply (a:=a) (f:=Z) z]
   abel
 
 /-- The entire ordinary update, including tangential components in the
@@ -1600,7 +1606,7 @@ theorem original_ordinary_increment_normalized {n₁ N m k₀:ℕ} {X:Type*} [To
   intro x prior next Z hold hnext hz
   apply normalized_native_increment_at_terminal prior next c y s r L μ pos slope k _ hold hnext
   have aff : ContDiffAt ℝ (k+2:ℕ) (fun t:CriticalEmbedding.E n₁=>x+(r:ℝ) • t) 0 :=
-    contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
+    contDiffAt_const.add (contDiffAt_id.const_smul (r:ℝ))
   have scaled:ContDiffAt ℝ (k+2:ℕ) (nativePosition prior x r) 0 := by
     change ContDiffAt ℝ (k+2:ℕ) (fun t => (r:ℝ)⁻¹ • (prior (x+(r:ℝ) • t)-prior x)) 0
     have oldAt:ContDiffAt ℝ (k+2:ℕ) prior (x+(r:ℝ) • (0:CriticalEmbedding.E n₁)) := by
@@ -1644,14 +1650,15 @@ theorem original_pulse_increment_normalized {n₁ N m k₀:ℕ} {X:Type*} [Topol
   have sumEq:iteratedFDeriv ℝ (k+2) profile 0=
       iteratedFDeriv ℝ (k+2) normal 0+a • iteratedFDeriv ℝ (k+2) tangent 0 := by
     dsimp only [profile]
-    rw [iteratedFDeriv_add_apply hn (ht.const_smul a),iteratedFDeriv_const_smul_apply' ht]
+    rw [iteratedFDeriv_add_apply (f:=normal) (g:=a • tangent) hn (ht.const_smul a),
+      iteratedFDeriv_const_smul_apply (a:=a) (f:=tangent) ht]
   rw [←sumEq]
   have reg:ContDiffAt ℝ (k+2:ℕ) prior x :=
     (((hF (e.symm x)).comp x (contMDiffAt_symm_of_mem_maximalAtlas he hx)).contDiffAt).of_le (by simp)
   apply normalized_native_increment_at_terminal prior next c y s r L μ pos slope k _ reg hnext
   have p0:point 0=x := by simp [point]
   have pSmooth:ContDiffAt ℝ (k+2:ℕ) point 0 :=
-    contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
+    contDiffAt_const.add (contDiffAt_id.const_smul (r:ℝ))
   have hold:ContDiffAt ℝ (k+2:ℕ) old 0 := by
     change ContDiffAt ℝ _ (fun z => (r:ℝ)⁻¹ • (prior (point z)-prior x)) 0
     exact (((p0.symm ▸ reg).comp 0 pSmooth).sub contDiffAt_const).const_smul _
@@ -1727,7 +1734,7 @@ theorem normalized_comparison_displacement_jet {n₁ : ℕ} {X I:Type*}
     (m:ℕ) (b μ:ℝ) (hb:0<b) (pos:0<μ) (F W:X→CriticalEmbedding.E (criticalDim n₁))
     (hF:ContMDiff 𝓘(ℝ,CriticalEmbedding.E n₁) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n₁)) ∞ F)
     (hW:ContMDiff 𝓘(ℝ,CriticalEmbedding.E n₁) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n₁)) ∞ W)
-    (demand:SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n₁)) (M:=X))
+    (demand:CriticalEmbedding.Correction.Phase1.SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n₁)) (M:=X))
     (i:I) (y:CriticalEmbedding.E n₁) (seen:y∈A.observationSet c s i) (k:ℕ) :
     let U:=A.smoothMap c s m b W
     let e:=A.chart i
@@ -1779,7 +1786,7 @@ theorem exists_normalized_comparison_displacement_price {n₁:ℕ} {X I:Type*}
       ∀ (F W:X→CriticalEmbedding.E (criticalDim n₁)),
       ContMDiff 𝓘(ℝ,CriticalEmbedding.E n₁) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n₁)) ∞ F →
       ∀ hW:ContMDiff 𝓘(ℝ,CriticalEmbedding.E n₁) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n₁)) ∞ W,
-      ∀ demand:SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n₁)) (M:=X),
+      ∀ demand:CriticalEmbedding.Correction.Phase1.SymmetricTensorSection (I:=𝓘(ℝ,CriticalEmbedding.E n₁)) (M:=X),
       ∀ i y,y∈A.observationSet c s i → ∀ k≤J,
       let e:=A.chart i
       let pair:=smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff W demand
