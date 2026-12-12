@@ -162,7 +162,7 @@ private theorem completeFiber (U : Type*) [normU : NormedAddCommGroup U]
 
 set_option maxRecDepth 8192 in
 set_option synthInstance.maxHeartbeats 120000 in
-set_option maxHeartbeats 3200000 in
+set_option maxHeartbeats 6200000 in
 /-- For every sufficiently small positive coupling from the given exact held window, choose the
 frozen normal reading, extend the transported row in the prescribed stress metric, and approximate
 that extension by one angular polynomial. Its restriction surjects on the original held kernel
@@ -308,27 +308,29 @@ theorem native_exact_held_window_polynomial_half_floor
   refine ⟨T, S, Dstar, κ, ?_⟩
   intro R₀ A
   refine ⟨honto, hκ, hA, hrest, hpair, hfloor, ?_⟩
-  obtain ⟨m', τ, p, freqs, hpoly⟩ :=
-    exists_smooth_material_polynomial_with_kernel_adjoint_floor
-      («IM» := IM) («IK» := IK) («F» := F) («G» := G) («V» := V) (E := (Eν f)) («W» := (RowModel («D».beforePulse+1)))
-      AngIdx πM A hA
-      gS.toContinuousRiemannianMetric gN.toContinuousRiemannianMetric H Dstar hpair κ hκ hfloor
-  refine ⟨m', τ, p, freqs, ?_⟩
-  intro a d' Q
-  obtain ⟨hsupp, hweight, hcoeff, hQ, hsamples, r, hr, hpoint, hsup, hmark⟩ := hpoly
-  refine ⟨hsupp, hweight, hcoeff, hQ, hsamples, r, hr, hpoint, hsup, ?_⟩
-  intro u
-  have atMark := hmark u
-  have hlower := atMark.1
-  have hontoKer := atMark.2.1
-  have hontoFull := atMark.2.2
-  refine ⟨hlower, hontoKer, hontoFull, ?_⟩
-  intro y
-  obtain ⟨w, hw⟩ := hontoKer y
-  refine ⟨w.val, e.injective ?_, hw⟩
-  change H u w.val = e 0
-  have hwker : H u w.val = 0 := w.property
-  exact hwker.trans (map_zero e).symm
+  as_aux_lemma =>
+    obtain ⟨m', τ, p, freqs, hpoly⟩ :=
+      exists_smooth_material_polynomial_with_kernel_adjoint_floor
+        («IM» := IM) («IK» := IK) («F» := F) («G» := G) («V» := V) (E := (Eν f)) («W» := (RowModel («D».beforePulse+1)))
+        AngIdx πM A hA
+        gS.toContinuousRiemannianMetric gN.toContinuousRiemannianMetric H Dstar hpair κ hκ hfloor
+    refine ⟨m', τ, p, freqs, ?_⟩
+    intro a d' Q
+    refine ⟨hpoly.1, hpoly.2.1, hpoly.2.2.1, hpoly.2.2.2.1, hpoly.2.2.2.2.1, ?_⟩
+    obtain ⟨r, hr, hpoint, hsup, hmark⟩ := hpoly.2.2.2.2.2
+    refine ⟨r, hr, hpoint, hsup, ?_⟩
+    intro u
+    have atMark := hmark u
+    have hlower := atMark.1
+    have hontoKer := atMark.2.1
+    have hontoFull := atMark.2.2
+    refine ⟨hlower, hontoKer, hontoFull, ?_⟩
+    intro y
+    obtain ⟨w, hw⟩ := hontoKer y
+    refine ⟨w.val, e.injective ?_, hw⟩
+    change H u w.val = e 0
+    have hwker : H u w.val = 0 := w.property
+    exact hwker.trans (map_zero e).symm
 
 private theorem heldGramLift {X Y : Type*}
     [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
