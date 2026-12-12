@@ -11821,7 +11821,7 @@ theorem materialTrackCap_iff {r L ν d:ℝ} (hr:0<r) (hL:0<L) (hd:0<d) (small:ν
   · intro limit
     have gain:d^(1-ν)≤b:=by
       rw [identity]
-      exact (mul_le_mul_right hL).mp (limit.trans_eq scale.symm)
+      exact le_of_mul_le_mul_right (limit.trans_eq scale.symm) hL
     have raised:=Real.rpow_le_rpow (Real.rpow_nonneg hd.le _) gain (inv_nonneg.mpr tpos.le)
     rwa [Real.rpow_rpow_inv hd.le tpos.ne'] at raised
 
@@ -16650,7 +16650,7 @@ theorem ReachedGaussianPartition.unit_powered_offset_price
     size (price.2 0) price.1 d legal c y k hk
   dsimp only at bound
   rw [rad,pow_two,mul_pow,mul_assoc] at bound
-  exact (mul_le_mul_left (pow_pos dd k)).mp bound
+  exact le_of_mul_le_mul_left bound (pow_pos dd k)
 
 /-- Full original Hermitian reading with the center held fixed. Observer
 derivatives at the physical scale acquire a power of the packet width in
@@ -17623,7 +17623,7 @@ private theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
     have estimate:=slotsPaid c hc Y s k hk
     dsimp only at estimate
     rw [square,pow_two,mul_pow,mul_assoc] at estimate
-    have bound:=(mul_le_mul_left (pow_pos dd k)).mp estimate
+    have bound:=le_of_mul_le_mul_left estimate (pow_pos dd k)
     apply bound.trans
     have charge:(per s k)≤slotFee s:=(le_abs_self _).trans
       (material_fee_le_sum (fun b:Fin (N+1)=>|per s b.val|) (fun _=>abs_nonneg _) ⟨k,by omega⟩)
@@ -27440,9 +27440,9 @@ theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) [∀i,Me
   have price:(reserve:ℝ≥0∞)^Fintype.card I*(Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted:(reserve:ℝ≥0∞)^Fintype.card I ≤∏i,μ i (U i) := by
       simpa only [Finset.prod_const,Finset.card_univ] using
-        (Finset.prod_le_prod' (s:=Finset.univ) (fun i _=>floor i))
+        (Finset.prod_le_prod (s:=Finset.univ) (fun i _=>floor i))
     calc
-      _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) := mul_le_mul_right' counted _
+      _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) := mul_le_mul_of_nonneg_right counted zero_le
       _ = ((∏i,μ i (U i)) • (Measure.pi law).map read) A := by
         rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply hread ha]
       _ = ((Measure.pi μ).restrict (Set.univ.pi U)) A := congrArg (fun ν:Measure ((i:I)→X i)=>ν A) eqn
@@ -28529,12 +28529,12 @@ theorem selected_return_spectral_cases {Key:Type*} [DecidableEq Key]
     (Θ:Key→Type*) (draw:(a:Key)→Θ a) (ratio:(a:Key)→Θ a→ℝ) (ordinary mixed:ℝ) (test:QuarticStratumTest Key→ℝ)
     (ordinaryPaid:∀a∈m.support,draw a∉Endpoint.spectralFailure (ratio a) ordinary)
     (mixedPaid:2≤m.support.card→∃s:Fin 4→Fin 3,∃l:Fin 4→Key,
-      quarticOccurrenceWord s l=m ∧ mixed<|test (some s,l)|) :
+      quarticOccurrenceWord s l=m ∧ mixed < |test (some s,l)|) :
     (∃z∈body,∃u v,Convergence.foldedIntegerSource (source u v z) m≠0) ∧
       ((∃a∈palette,∃k:ℤ,k≠0 ∧ |(k:ℝ)|≤4 ∧ m=Finsupp.single a k ∧
         Endpoint.SpectralSeparated (ratio a (draw a)) ordinary) ∨
        (2≤m.support.card ∧ ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,
-         quarticOccurrenceWord s l=m ∧ mixed<|test (some s,l)|)) := by
+         quarticOccurrenceWord s l=m ∧ mixed < |test (some s,l)|)) := by
   classical
   obtain ⟨nonzero,used,mass,active⟩:=Convergence.selectedReturnWordSet_spec selected
   refine ⟨active,?_⟩
@@ -28944,13 +28944,13 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
           let e:QuarticStratumTest Key:=(some s,l)
           let m:=quarticOccurrenceWord s l
-          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
             (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
         ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
           (∀a∈m.support,∀b∈m.support,b∈zone a) →
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
-            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
   classical
   intro Sites Key Θ μ roomCap centers origin halo zero small parent zone sub cap basis rows ratio freq wave fast ordinary
@@ -28980,7 +28980,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
   have passed (s:Fin 4→Fin 3) (l:Fin 4→Key) (tested:(some s,l)∈tests) :
       let e:QuarticStratumTest Key:=(some s,l)
       let m:=quarticOccurrenceWord s l
-      mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+      mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
         (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
     intro e m
     apply lt_of_not_ge
@@ -29035,13 +29035,13 @@ theorem ReachedGaussianPartition.registered_radial_moment_grids [DecidableEq L] 
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
           let e:QuarticStratumTest Key:=(some s,l)
           let m:=quarticOccurrenceWord s l
-          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
             (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
         ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
           (∀a∈m.support,∀b∈m.support,b∈zone a) →
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
-            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
   classical
   intro Sites Key Θ μ roomCap origin halo zero small centers zone
@@ -29099,13 +29099,13 @@ theorem ReachedGaussianPartition.registered_visible_radial_moment_grids [Decidab
         (∀(s:Fin 4→Fin 3)(l:Fin 4→Key),(some s,l)∈registeredClusterTests zone →
           let e:QuarticStratumTest Key:=(some s,l)
           let m:=quarticOccurrenceWord s l
-          mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
             (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det|) ∧
         ∀m:Key→₀ℤ,2≤m.support.card→(∑a∈m.support,|(m a:ℝ)|)≤4 →
           (∀a∈m.support,∀b∈m.support,b∈zone a) →
           ∃s:Fin 4→Fin 3,∃l:Fin 4→Key,quarticOccurrenceWord s l=m ∧
             let e:QuarticStratumTest Key:=(some s,l)
-            mixed<|(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑a∈m.support,((m a:ℝ)*(fast e/wave a)) • freq e a (draw a))).det| := by
   classical
   intro Sites Key Θ μ roomCap centers halo nonnegative small zone
@@ -29196,13 +29196,13 @@ private theorem material_registered_basis_det_price
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (b : Module.Basis Idx ℝ V) (M₀ : ℝ) :
     ∃ cost : ℝ, 1 ≤ cost ∧ ∀ L : V →L[ℝ] V, ‖L‖ ≤ M₀ →
-      |(fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ).det| ≤ cost := by
+      |Matrix.det (Matrix.of fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)))| ≤ cost := by
   classical
   let val := fun L : V →L[ℝ] V ↦
-    (fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ).det
+    Matrix.det (Matrix.of fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)))
   have reg : Continuous (fun L ↦ |val L|) := by
     apply Continuous.abs
-    simp only [val,Matrix.det_apply']
+    simp only [val,Matrix.det_apply',Matrix.of_apply]
     fun_prop
   obtain ⟨B,bound⟩ := (isCompact_closedBall (0 : V →L[ℝ] V) M₀).bddAbove_image reg.continuousOn
   refine ⟨max 1 B,le_max_left _ _,?_⟩
@@ -30144,7 +30144,7 @@ private theorem material_pencil_det_at_two_rows
         (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
         D₀ * (‖L₀-L₁‖ + ‖ξ₀-ξ₁‖))
     (coordFee : ∀ L : F →L[ℝ] F, ‖L‖ ≤ 2 →
-      |(fun i j => (u.coord i).toContinuousLinearMap (L (u j)) : Matrix Idx Idx ℝ).det| ≤ V) :
+      |Matrix.det (Matrix.of fun i j => (u.coord i).toContinuousLinearMap (L (u j)))| ≤ V) :
     ∀ (B₀ B₁ : H →L[ℝ] CriticalEmbedding.E q₁) (inv : CriticalEmbedding.E q₁ →L[ℝ] H), Function.RightInverse inv B₁ →
       ∀ (e₀ : B₀.ker ≃ₗᵢ[ℝ] F) (e₁ : B₁.ker ≃ₗᵢ[ℝ] F) (ξ₀ ξ₁ : StrongDual ℝ Model),
       ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap → ‖inv‖ * ‖B₁-B₀‖ ≤ 1 →
@@ -35604,7 +35604,7 @@ theorem MaterialHaarRoom.pure_draw_curl_l2
       data.2.2.1 data.2.2.2.1 data.2.2.2.2.1.posSemidef
   have definite : (twoColumnGram U).PosDef := gram.symm ▸ data.2.2.2.2.2.2.1
   have measured:=P.pure_draw_transport j z hz t positive selected
-  have strict : 0<|minus| * ε₀ := mul_pos (abs_pos.mpr measured.1.ne) positive
+  have strict : 0 < |minus| * ε₀ := mul_pos (abs_pos.mpr measured.1.ne) positive
   intro D₀ m₀ hm f hf solution
   let H:=(((D₀+n:ℕ):ℝ)+1)^2
   have hH:0<H:=by dsimp [H]; positivity
