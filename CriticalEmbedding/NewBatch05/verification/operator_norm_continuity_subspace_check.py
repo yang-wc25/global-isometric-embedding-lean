@@ -35,7 +35,7 @@ paths.update({'subspace_source': mathlib / (subspace + '.lean'),
 frozen.update({'subspace_source': 'f8aee306655d3a872a3b7dab813611eb9658ccced082067111a7eb88285fdb8b',
                'subspace_object': '501087a9f5e71f8ae96cf640586594526e002488808032141fd263e98e145030'})
 entry = source if stage == 'source' else reader
-snapshot = receipts / 'attempt-sources' / ('OperatorNormContinuity' + ('Reader' if stage == 'reader' else '') + '-' + grade + '.lean')
+snapshot = receipts / 'attempt-sources' / ('OperatorNormContinuity' + ('Reader' if stage == 'reader' else '') + '-' + grade + '.lean.snapshot')
 stem = receipts / ('operator-norm-continuity-' + stage + '-' + grade)
 log = stem.with_suffix('.log')
 receipt = stem.with_suffix('.json')

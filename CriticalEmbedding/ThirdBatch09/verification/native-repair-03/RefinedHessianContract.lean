@@ -18,7 +18,19 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 
-attribute [local instance 2100] ContinuousLinearMap.toSeminormedAddCommGroup
+private abbrev contractHessianInnerSeminorm (d : ℕ) :
+    SeminormedAddCommGroup (E d →L[ℝ] E (criticalDim d)) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := E d) (F := E (criticalDim d))
+
+attribute [local instance 2200] contractHessianInnerSeminorm
+
+private abbrev contractHessianOuterSeminorm (d : ℕ) :
+    SeminormedAddCommGroup (E d →L[ℝ] (E d →L[ℝ] E (criticalDim d))) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := E d) (F := E d →L[ℝ] E (criticalDim d))
+
+attribute [local instance 2200] contractHessianOuterSeminorm
 
 private theorem archivedSmoothedComparisonRefinedHessianJetsType
     (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :

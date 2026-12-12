@@ -38,7 +38,7 @@ The independent process ran `lean -j1 -DwarningAsError=true` under the shared ex
 
 | First and only compiler attempt | SHA-256 |
 | --- | --- |
-| [Exact attempt source](verification/attempt-sources/ChecksTorusApproximation-01.lean) | `fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c` |
+| [Exact attempt source](verification/attempt-sources/ChecksTorusApproximation-01.lean.snapshot) | `fa641a8f27c5b6f4f0d48796594a815243962337926e36cd2f37df41f07b9d0c` |
 | [Complete raw output](verification/checks-torus-approximation-independent-01.log) | `a57d27e216fb56e698f0ef04a244f111cb5a6ff4b207167a9022c2fb814a726e` |
 | [Compiler receipt](verification/checks-torus-approximation-independent-01.json) | `4041022597e2012cdf899a214407624f8657c0d9753cf5a774d3b1ec92d6983f` |
 | Produced independent reader `.olean` | `7b358cfabff3b9fd673a559da37426b2a068398fd46011eaf2e7727f32286889` |
