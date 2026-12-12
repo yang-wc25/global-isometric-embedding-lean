@@ -28,7 +28,7 @@ private theorem join_self {m : ℕ} (a : Dom m) (t : unitInterval) : joinSimplex
 private def inverseBoundary {m : ℕ} (e : Dom (m+1) ≃ₜ Disk m)
     (edge : ∀ a,(e a).val∈sphere 0 1 ↔ ∃ i,a.weights i=0) : C(Sphere m,Rim (m+1)) :=
   ⟨fun s => ⟨e.symm (diskPoint s),(edge _).mp (by rw [e.apply_symm_apply]; exact s.property)⟩,
-    (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _ : Continuous (diskPoint (m := m)))).subtype_mk _⟩
+    (e.symm.continuous.comp (continuous_subtype_val.subtype_mk (fun s : Sphere m => (diskPoint s).property) : Continuous (diskPoint (m := m)))).subtype_mk _⟩
 
 private theorem firstTime_late {t : unitInterval} (h : 1/2≤(t:ℝ)) : firstTime t=1 :=
   Subtype.ext (min_eq_left (by linarith))
@@ -38,21 +38,21 @@ contracts the original disk, with its original boundary pointwise fixed
 throughout the deformation. -/
 theorem disk_fixed_of_face_fill (k : ℕ) (f : C(Disk (k+1),X)) (rim : ∀ s,f (diskPoint s)∈A)
     (e : Dom (k+2) ≃ₜ Disk (k+1)) (edge : ∀ a,(e a).val∈sphere 0 1 ↔ ∃ i,a.weights i=0)
-    (clean : ∀ w : Rim (k+2),(f.comp e.toContinuousMap) w.val∈A)
-    (fill : FillsSimplexRim (faceRoute A (f (origin (k+1))) (f.comp e.toContinuousMap) clean)) :
+    (clean : ∀ w : Rim (k+2),(f.comp (_root_.toContinuousMap e)) w.val∈A)
+    (fill : FillsSimplexRim (faceRoute A (f (origin (k+1))) (f.comp (_root_.toContinuousMap e)) clean)) :
     ∃ H : C(unitInterval × Disk (k+1),X),(∀ v,H (0,v)=f v) ∧ (∀ v,H (1,v)∈A) ∧
       ∀ t s,H (t,diskPoint s)=f (diskPoint s) := by
   let m := k+1
   let a := e.symm (origin m)
   let b := f (origin m)
-  let σ := f.comp e.toContinuousMap
+  let σ := f.comp (_root_.toContinuousMap e)
   let tail : Path (σ a) b :=
     ⟨ContinuousMap.const _ b,(congrArg f (e.apply_symm_apply (origin m))).symm,rfl⟩
   let route := cellRoute (joinSimplex (k+2)) join_zero join_one σ (include_rim _) clean a tail
   have filled : FillsSimplexRim route := fills_homotopic (faceRoute_change_center A b σ clean a tail) fill
-  obtain ⟨U,trace⟩ := filled
+  obtain ⟨U,traceEq⟩ := filled
   let back := inverseBoundary e edge
-  let old : C(Sphere m × unitInterval,Dom (k+2)) := e.symm.toContinuousMap.comp
+  let old : C(Sphere m × unitInterval,Dom (k+2)) := (_root_.toContinuousMap e.symm).comp
     ⟨fun p => ray p.1 p.2,ray_continuous⟩
   let chord : C(Sphere m × unitInterval,Dom (k+2)) := (joinSimplex _).comp
     ⟨fun p => (((back p.1).val,a),firstTime p.2),
@@ -69,7 +69,7 @@ theorem disk_fixed_of_face_fill (k : ℕ) (f : C(Disk (k+1),X)) (rim : ∀ s,f (
     simp only [ray,revI_zero,scalarDisk_one]
   have r1 (s : Sphere m) : old (s,1)=a := by
     change e.symm (ray s 1)=e.symm (origin m)
-    simp only [ray,revI_one,scalarDisk_zero]
+    simp only [m,ray,revI_one,scalarDisk_zero]
   let index : C((unitInterval×Sphere m)×unitInterval,Sphere m×unitInterval) :=
     ⟨fun p => (p.1.2,p.2),(continuous_snd.comp continuous_fst).prodMk continuous_snd⟩
   let interpolation : C((unitInterval×Sphere m)×unitInterval,X) :=
@@ -84,7 +84,7 @@ theorem disk_fixed_of_face_fill (k : ℕ) (f : C(Disk (k+1),X)) (rim : ∀ s,f (
     exact clean (back p.2)) (by
     intro p
     change σ (joinSimplex _ ((old (p.2,1),chord (p.2,1)),p.1))=b
-    rw [r1,c1 (by norm_num),join_self]
+    rw [r1,c1 (t := 1) (by norm_num),join_self]
     exact congrArg f (e.apply_symm_apply _))
   have paths : (diskPaths f rim).Homotopic (route.comp back) := by
     refine ⟨{toContinuousMap := vary,map_zero_left := ?_,map_one_left := ?_}⟩
@@ -105,15 +105,15 @@ theorem disk_fixed_of_face_fill (k : ℕ) (f : C(Disk (k+1),X)) (rim : ∀ s,f (
       split
       · rfl
       · rename_i late
-        rw [c1 (le_of_not_ge late)]
+        rw [c1 (lt_of_not_ge late).le]
         exact congrArg f (e.apply_symm_apply _)
   have null : (route.comp back).Homotopic (ContinuousMap.const _ (U a)) := by
-    refine ⟨{toContinuousMap := U.comp (e.symm.toContinuousMap.comp
-        ⟨fun z => ray z.2 z.1,ray_continuous.comp continuous_swap⟩),
-      map_zero_left := ?_,map_one_left := ?_}⟩
+    let swap : C(unitInterval × Sphere m,Sphere m × unitInterval) :=
+      ⟨fun z => (z.2,z.1),continuous_snd.prodMk continuous_fst⟩
+    refine ⟨{toContinuousMap := U.comp (old.comp swap),map_zero_left := ?_,map_one_left := ?_}⟩
     · intro s
       change U (e.symm (ray s 0))=route (back s)
-      exact (congrArg U (r0 s)).trans (trace (back s))
+      exact (congrArg U (r0 s)).trans (traceEq (back s))
     · intro s
       exact congrArg U (r1 s)
   exact disk_contraction_of_radial_null f rim (U a) (paths.trans null)
@@ -127,7 +127,7 @@ theorem relative_disk_step (A : Set X) (n : ℕ) (previous : RelativeDiskContrac
     ∃ H : C(unitInterval × Disk (n+3),X),(∀ v,H (0,v)=f v) ∧ (∀ v,H (1,v)∈A) ∧
       ∀ t s,H (t,diskPoint s)=f (diskPoint s) := by
   obtain ⟨e,edge,B,a,ha,bounds,ridges⟩ := normalized_bounding_chain A previous f rim vanish
-  let σ := f.comp e.toContinuousMap
+  let σ := f.comp (_root_.toContinuousMap e)
   have clean (w : Rim (n+4)) : σ w.val∈A := rim ⟨(e w.val).val,(edge _).mpr w.property⟩
   let u : Rim (n+4) := rimFace (0 : Fin (n+4)) (StdSimplex.single 0)
   let s : Sphere (n+3) := ⟨(e u.val).val,(edge _).mpr u.property⟩
