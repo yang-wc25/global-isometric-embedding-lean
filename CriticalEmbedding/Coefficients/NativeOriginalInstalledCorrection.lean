@@ -326,11 +326,15 @@ local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDeb
   χ weight weak fields (fun _ _ => 1) ratios p t cost
 local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (installedRawDecode (n := n) q) pulse
+local notation "TreadEnergy" B:arg energySpray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B energySpray (installedRawDecode (n := n) q) pulse
 
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
     (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
@@ -339,9 +343,11 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t:arg => Tread B spray q t
+local notation "ThEnergy" t:arg => TreadEnergy B energySpray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
+variable {energySpray}
 variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
@@ -383,6 +389,7 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
 local notation "table" => Th time
+local notation "tableEnergy" => ThEnergy time
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
@@ -399,12 +406,16 @@ local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.p
 local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
+local notation "invoiceEnergy" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
+  tableEnergy lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets
 local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
   (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+local notation "FoutEnergy" => terminalInstalledMap tableEnergy H₁ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoiceEnergy pre terminalWidth αt strength
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
@@ -445,6 +456,17 @@ def OriginalInstalledCorrectionAt : Prop :=
         PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
         (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
       CurrentPhysicalEllipticity g Fout ∧ (start₀).low atlas centers terminalWidth=0 ∧
+        ‖(start₀).low atlas centers terminalWidth‖<guard
+
+def OriginalInstalledCorrectionAtOfEnergy : Prop :=
+  ∀ centers : «ι» → Model,∃ narrow : (terminalWidth:ℝ)≤1,
+      (∀ i y,y∈atlas.observationSet centers terminalWidth i → ∀ j≤grade,
+        ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) FoutEnergy
+          (atlas.nativeCharts centers terminalWidth i)) y‖≤entry) ∧
+      BlockEntrance (PhysicalIterationStandard atlas centers terminalWidth narrow blocks.block g FoutEnergy ((terminalWidth:ℝ)*αt))
+        PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
+        (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
+      CurrentPhysicalEllipticity g FoutEnergy ∧ (start₀).low atlas centers terminalWidth=0 ∧
         ‖(start₀).low atlas centers terminalWidth‖<guard
 
 local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
@@ -549,6 +571,222 @@ def OriginalCorrectionFirstTableHistory (held τ : ℝ) (t : Fin (bCount+1) → 
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (blocks.block 1).grade (blocks.block 0).ε entry
+
+def OriginalCorrectionFirstTableHistoryOfEnergy (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
+  ∀ bound>(0:ℝ),∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+    RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
+    ∃ (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale),
+      let bank₀ := criticalHistoryColumns «D» h₇ (col held u pl)
+      let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
+        (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
+      NativePrefixPayment U (recipe held) bank₀ (criticalF u) grade t τ (entry/4) A base width p e ∧
+      ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+        OriginalInstalledCorrectionAtOfEnergy (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (energySpray:=energySpray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+          (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
+        OriginalInstalledHeightOfEnergy (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (energySpray:=energySpray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
+        OriginalInstalledFirstTableOfEnergy (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (energySpray:=energySpray)
+            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+            (blocks.block 1).grade (blocks.block 0).ε entry
+set_option maxHeartbeats 12000000 in
+/-- The first correction and its next reference tableEnergy use one set of chart
+prices, one responding graph and the very same terminal width. -/
+theorem elect_original_installed_first_table_direct
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (metricCap : ℝ) (geom : WeightMetricAllowance g atlas metricCap) (first : analytic 0≤metricCap) :
+    ∃ U : PrefixChartCollars atlas bCount,∃ minimum≥(1:ℝ),∀ held≥minimum,
+      ∃ τ∈Ioc (0:ℝ) 1,∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ),∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          OriginalCorrectionFirstTableHistoryOfEnergy (hh:=hh) (seed:=seed) (energySpray:=energySpray) (q:=q) (rawSmooth:=rawSmooth)
+            (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
+            (guard:=guard) (hg:=hg) U held τ t A fee η u pl := by
+  classical
+  let G := max 2 (max grade (blocks.block 1).grade)
+  have firstOrder : grade ≤ G := (le_max_left _ _).trans (le_max_right _ _)
+  have nextOrder : (blocks.block 1).grade ≤ G := (le_max_right _ _).trans (le_max_right _ _)
+  have two : 2 ≤ G := le_max_left _ _
+  let U := Classical.choice (exists_prefix_chart_collars atlas bCount)
+  have charges := elected_buffered_window_bookOfEnergy («D»:=«D») (σ:=χ) (atlas:=atlas) (seed:=seed) (energySpray:=energySpray) (q:=installedRawDecode (n:=n) q)
+    (weight:=weight) (weak:=weak) (fields:=fields) h₇ U G refSmooth refImm rawSmooth hsf hds hd outer
+    (fun j => ⟨regular j,ranged j⟩) layer core copies (@firsts) (contMDiff_pi_module_iff.mp solved.2.1)
+  let charge := charges.choose
+  have hcharge := charges.choose_spec.1
+  have invoices := charges.choose_spec.2
+  have receiptAt (order₀ : ℕ) := elected_terminal_atlas_receiptOfEnergy («D»:=«D») (σ:=χ) (atlas:=atlas) (seed:=seed) (energySpray:=energySpray)
+    (q:=installedRawDecode (n:=n) q) (weight:=weight) (weak:=weak) (fields:=fields) rawSmooth hn hz order₀ U.patch
+    U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le)
+  let lead := (receiptAt grade).choose
+  let highLead := (receiptAt G).choose
+  let startPrice := entry
+  have spec₀ := entrySpec
+  obtain ⟨minimum,one,limit⟩ := terminal_receipt_error_allowance lead startPrice spec₀.1
+  refine ⟨U,minimum,one,?_⟩
+  intro held big
+  have ge := one.trans big
+  have posHeld := zero_lt_one.trans_le ge
+  obtain ⟨_initialPrice,_,upper,_,lower,low,stages,hst,columnPrice,hcol,Kpre,Kpos,early⟩ :=
+    original_preterminal_seed_heightOfEnergy (hh:=hh) (seed:=seed) (energySpray:=energySpray) (q:=q)
+      U G refSmooth refImm regular ranged posHeld solved prices hn hz
+  obtain ⟨fund,hfund,hist,windows⟩ :=
+    invoices held ge upper lower stages columnPrice low hst.le hcol.le
+  obtain ⟨Kterm,Knn,move⟩ :=
+    elected_atlas_displacement_priceOfEnergy («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (energySpray:=energySpray) (q:=installedRawDecode (n:=n) q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      rawSmooth U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge) hist
+  obtain ⟨Bjet,hnnJet,positionJets⟩ :=
+    elected_atlas_position_jetsOfEnergy («D»:=«D») (atlas:=atlas) (seed:=seed)
+      (energySpray:=energySpray) (q:=installedRawDecode (n:=n) q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      rawSmooth G U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le) hist
+  obtain ⟨Ajet,AjetPos,jetQuarter⟩ := terminal_amplitude_reference_quarter Bjet hnnJet
+  let cb' := if 0<cb then cb else (1:ℝ)
+  let db' := if 0<db then db else (1:ℝ)
+  have cp : 0<cb' := by dsimp only [cb']; split_ifs with h <;> first | exact h | exact zero_lt_one
+  have dp : 0<db' := by dsimp only [db']; split_ifs with h <;> first | exact h | exact zero_lt_one
+  obtain ⟨αEmb,posEmb,oneEmb,buyEmb⟩ :=
+    installedResponseAmplitude (bCount+2) lower (Kpre+Kterm) cb' db' low (add_nonneg Kpos.le Knn) cp dp
+  -- Both orders use the history of this particular chart purchase.
+  have receiptFor (order₀ : ℕ) := (receiptAt order₀).choose_spec.2 held ge hist
+  let tail := (receiptFor grade).choose
+  let highTail := (receiptFor G).choose
+  have reservedRows := (receiptFor grade).choose_spec.2
+  have highReceipts := (receiptFor G).choose_spec.2
+  obtain ⟨budget,hbudget,allow⟩ := limit held big tail (receiptFor grade).choose_spec.1
+  have target : 0<startPrice/4 := div_pos spec₀.1 (by norm_num)
+  obtain ⟨τ,ht,smallτ,pulseQuarter,err⟩ := terminal_ratio_and_reference_quarter bCount
+    (startPrice/4) budget fund columnPrice target hbudget hfund hcol.le
+  have ratesOffer := early (startPrice/4) target τ ht startPrice spec₀.1
+  let t := ratesOffer.choose
+  have ratios := ratesOffer.choose_spec.1
+  have errorOffer := ratesOffer.choose_spec.2
+  let err₀ := errorOffer.choose
+  have amplitudeOffer := errorOffer.choose_spec.2
+  let amax := amplitudeOffer.choose
+  have hmax := amplitudeOffer.choose_spec.1
+  have feeOffer := amplitudeOffer.choose_spec.2
+  let fee := feeOffer.choose
+  have hfee := feeOffer.choose_spec.1
+  have response := feeOffer.choose_spec.2
+  refine ⟨τ,ht,t,ratios,min (min (min amax αEmb) Ajet) 1,
+    lt_min (lt_min (lt_min hmax posEmb) AjetPos) zero_lt_one,fee,hfee,?_⟩
+  intro A hA
+  have bounds := installedCapSplit oneEmb hA
+  have jetA := bounds.2.2.1
+  have smallA := bounds.2.2.2
+  have okA := bounds.1
+  have atA := response A okA
+  have posLast := atA.1
+  have unitLast := atA.2.1
+  have tolerance := atA.2.2
+  let η := tolerance.choose
+  have horizontal := tolerance.choose_spec.2
+  let u := horizontal.choose
+  have pl := horizontal.choose_spec.choose
+  have responseAt := horizontal.choose_spec.choose_spec
+  refine ⟨η,tolerance.choose_spec.1,u,pl,?_⟩
+  have onGraph := windows u height s pl.smooth hh pl.immersive pl.door pl.graph_smooth
+  let cut := onGraph.choose
+  have windowAt := onGraph.choose_spec.2
+  have paidEmb := buyEmb A hA.1 bounds.2.1
+  simp only [cb', db', if_pos pl.height_margin.1, if_pos pl.height_margin.2.1] at paidEmb
+  intro bound positive
+  have scaleOffer := responseAt.2.2 (min bound cut) (lt_min positive onGraph.choose_spec.1)
+  let base := scaleOffer.choose
+  have atBase := scaleOffer.choose_spec
+  have hbase := atBase.1
+  have small := atBase.2.1
+  have rawTables := atBase.2.2.1
+  have widthOffer := atBase.2.2.2
+  let width := widthOffer.choose
+  have pulseOffer := widthOffer.choose_spec
+  let p := pulseOffer.choose
+  have terminalOffer := pulseOffer.choose_spec
+  let e := terminalOffer.choose
+  have atWidths := terminalOffer.choose_spec
+  have pay := atWidths.1
+  have fixed := atWidths.2.2.1
+  have prefixMove := atWidths.2.2.2.1
+  have floor := atWidths.2.2.2.2.1
+  have doors := atWidths.2.2.2.2.2
+  have metricPayment := pay.lower_order firstOrder
+  have metricTable := original_table_lower_order rawTables firstOrder
+  refine ⟨base,hbase.trans (min_le_left _ _),small,metricTable,width,p,e,metricPayment,doors,?_⟩
+  let data' := recipe held
+  let L := A/(base:ℝ)
+  let bank := criticalHistoryColumns «D» h₇ (col held u pl)
+  let F' := criticalF u
+  have idents := paid_chart_rate_identities U data' bank F' G t τ (startPrice/4) A base width p e pay
+  have ordinaryRates := idents.1
+  have hp := idents.2.1
+  have he := idents.2.2.1
+  have hτ := idents.2.2.2
+  have chartRates := installedPrefixRates
+    (fun (i : «ι») (rates : Fin bCount → ℝ) (pulse fee₀ : ℝ) =>
+      PrefixChartReadings data' bank F' (atlas.chart i) (U.patch i) G width p
+        rates pulse L upper lower columnPrice fee₀)
+    ordinaryRates hp fixed.2
+  let cap := chartRates.choose
+  have capBound := chartRates.choose_spec.1
+  have readOld := chartRates.choose_spec.2.1
+  have readNew := chartRates.choose_spec.2.2
+  have terminalRates := installedTerminalRates he hτ smallτ unitLast ht.2 pulseQuarter
+  have installed := windowAt base (hbase.trans (min_le_right _ _)) width p e t τ (startPrice/4) A err₀ pay fixed
+  have all := paid_prefix_registered_entranceOfEnergy (hh:=hh) (place:=pl) (seed:=seed) (energySpray:=energySpray)
+    (q:=q) (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) (U:=U)
+    t τ cap budget charge lead tail base small hist metricPayment rfl rfl rfl metricTable refSmooth refImm regular ranged hsf hds hd
+    posHeld hn hz solved metricCap geom first posLast unitLast reservedRows allow (err t ratios A smallA cap capBound)
+  have byChart (i : «ι») (y : Model) := elected_chart_change_ratesOfEnergy («D»:=«D») (seed:=seed) (energySpray:=energySpray) (q:=installedRawDecode (n:=n) q)
+    (held:=held) (core:=core) (copies:=copies) (h₇:=h₇) (chart:=atlas.chart i) (K:=tsupport (atlas.cutoff i))
+    (U:=U.patch i) (J:=G) (fund:=fund) (e:=e) (cap:=cap) (hu:=pl.smooth) (hv:=hh)
+      (hi:=pl.immersive) (door:=pl.door) (width:=width) (p:=p) (s:=s) (σ:=χ)
+      (weight:=weight) (weak:=weak) (fields:=fields) (B:=B)
+    (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A*(termR τ t)) τ doors
+    L (ord t) (pulseR t) (termR τ t) charge (hist i) y ordinaryRates hp he hτ
+    (fun ds => installed ds cap readNew terminalRates.1 terminalRates.2.1 (div_pos hA.1 base.property)
+      (ord t) (pulseR t) (termR τ t) i y)
+  let heldStart (i : «ι») (y : Model) := Exists.choose (byChart i y)
+  have heldRows (i : «ι») (y : Model) := Exists.choose_spec (byChart i y)
+  constructor
+  · intro centers
+    exact all centers (fun i => heldStart i (centers i)) (fun _ _ => fund) (fun _ _ => p)
+      (fun i => original_window_lower_order (heldRows i (centers i)).1 firstOrder)
+      (fun i => (heldRows i (centers i)).2)
+  · have slope : A*(termR τ t)≤A := installedScaleBound hA.1 ht ratios
+    have geomFinal := funded_last_map_heightOfEnergy (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (energySpray:=energySpray)
+        (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
+        (core:=core) (copies:=copies) (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+        t base Kpre Kterm lower highLead highTail hist Kpos.le Knn low hA.1 small pay.terminal_below_base
+        posLast.le unitLast slope rfl rfl paidEmb.1 paidEmb.2 refSmooth refImm regular ranged hsf hds hd
+        posHeld solved responseAt.2.1 floor prefixMove move highReceipts byChart
+    have allPositive := funded_all_positive_reference_rowsOfEnergy (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (energySpray:=energySpray)
+        (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
+        (core:=core) (copies:=copies) (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+        L upper lower columnPrice Bjet highLead highTail hcol.le terminalRates.2.2.1 terminalRates.2.2.2
+        (jetQuarter A jetA _ slope) hist positionJets highReceipts readOld refSmooth refImm regular ranged posHeld solved byChart
+    refine ⟨geomFinal,?_⟩
+    exact positive_rows_to_first_tableOfEnergy (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (energySpray:=energySpray)
+      (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
+      (core:=core) (copies:=copies) (atlas:=atlas) (blocks.block 1).grade G (blocks.block 0).ε
+      startPrice spec₀.1.le spec₀.2.1.le (blocks.block 0).ε_pos.le two nextOrder geomFinal.1 allPositive
+
 
 /-- The chart costs precede the selected ratios, scalar amplitude and
 horizontal map. Its held pulse, terminal map and window starts agree
