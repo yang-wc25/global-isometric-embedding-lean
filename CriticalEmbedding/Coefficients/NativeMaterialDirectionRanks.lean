@@ -254,14 +254,17 @@ def MaterialKernelPatch.toOriginalForm (s : Point P) (hx : s.1∈P.support) :
     (nativeOriginalHeldOperator (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε (Kmark s)))
 
+private theorem readThroughEquiv {A B V : Type*} (e : A ≃ B) (read : B → V) (x : B) :
+    read x = read (e (e.symm x)) :=
+  congrArg read (e.apply_symm_apply x).symm
+
+set_option maxHeartbeats 500000 in
 theorem MaterialKernelPatch.toOriginalForm_apply (s : Point P) (hx : s.1∈P.support)
     (Q : Forms b P s) (u v : Cov) : Q.val u v=(P.toOriginalForm b s hx Q).val
       (P.cotangentReindex s hx u) (P.cotangentReindex s hx v) := by
-  obtain ⟨w,rfl⟩ := (P.formEquiv b s hx).surjective Q
-  have eq := P.materialForm_original b s hx w u v
-  erw [MaterialKernelPatch.toOriginalForm, LinearEquiv.trans_apply, LinearEquiv.trans_apply,
-    (P.formEquiv b s hx).symm_apply_apply w]
-  exact eq
+  let e := (P.formEquiv b s hx).toEquiv
+  exact (readThroughEquiv e (fun F => F.val u v) Q).trans
+    (P.materialForm_original b s hx (e.symm Q) u v)
 
 /-- The full measured compression is onto at every raw-source point.
 Its actual kernel is the mapped image of the center-kernel graph, so
