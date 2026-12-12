@@ -1,12 +1,17 @@
 import CriticalEmbedding.Coefficients.NativeElectedPulseMean
 import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
-import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
+import CriticalEmbedding.Endpoint.NativePaymentValidity
 
 /-! The ordinary donor amplitude is evaluated with its inner selector.
 The optional mask and the solved phases keep the outer selector.
 The reference pulse fields are the ones chosen before either graph. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -14,7 +19,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+open SliceCoordinates SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
@@ -24,6 +29,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -33,6 +40,14 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem innerPulseWindow {P R Q : ℝ → Prop} {upper cap : ℝ}
+    (elected : ∃ e ∈ Ioo (0:ℝ) (min upper cap), P e ∧ R e)
+    (priced : ∀ e ∈ Ioc (0:ℝ) cap, Q e) :
+    ∃ e ∈ Ioo (0:ℝ) upper, P e ∧ R e ∧ Q e := by
+  obtain ⟨e,he,chosen⟩ := elected
+  exact ⟨e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,chosen.1,chosen.2,
+    priced e ⟨he.1,he.2.le.trans (min_le_right _ _)⟩⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -59,7 +74,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "Nrm" => normalSpace (I := IM) f
 open Installation.FiniteInstallationFamily
-open Endpoint CriticalEmbedding.SignedPencils.P04
+open Endpoint
 
 local notation "Pulse" => Icc (0 : ℝ) 1
 local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
@@ -117,7 +132,7 @@ theorem reference_inner_debit_prices (metric : Reference.Draft.Metric n M)
       (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (R i)) →
       let H := electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code χ weight weak fields R o p t s
       H.Smooth (n := n) ∧ ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
-        ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
+        ∀ x v,|H.family (n := n) A x v v| ≤ L*A^2*metric.inner x v v := by
   obtain ⟨_,_,limit,hL,works⟩ := reference_pulse_debit_prices
     (b := b) (g := g) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
     (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
@@ -130,19 +145,19 @@ theorem reference_inner_debit_prices (metric : Reference.Draft.Metric n M)
   exact ⟨smooth,H.amplitude_family metric smooth⟩
 
 variable (ord : lo≤hi) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord
+  (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord
     (fun (i : OldLine n) (y : M×ℝ) => r i (Prod.fst y)) B)
   (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M → Icc (0:ℝ) 1)
 
-local notation "T₀" => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray q pulse
+local notation "T₀" => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray q pulse
 
 theorem electedInnerDebit_mean (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
     (T₀).RowSeparation H₀ ∧ (T₀).install H₀=H₀ ∧
-      ∀ A x (u v : TangentSpace IM x),(T₀).meanValue H₀ A x u v=(H₀).family A x u v := by
+      ∀ A x (u v : TangentSpace IM x),(T₀).meanValue H₀ A x u v=(H₀).family (n := n) A x u v := by
   have sep : (T₀).RowSeparation H₀ := elected_integer_row_separation hn z hz T₀ H₀
     upperSiteLabel d (fundedReceiver «D».name) C (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
   have outer : (T₀).install outer₀=outer₀ :=
-    electedSlowDebit_closed «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray
+    SliceCoordinates.electedSlowDebit_closed «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray
       ratios rp rt strength (fun _ => 1) energy₀ q pulse
   have installed : (T₀).install H₀=H₀ :=
     congrArg (fun H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1))
@@ -151,9 +166,7 @@ theorem electedInnerDebit_mean (hn : 100≤n) (hz : z.normalized (fundedTorusAxi
   intro A x u v
   rw [←(T₀).family_apply_eq_meanValue H₀ sep,installed]
 
-private local instance (j : ℕ) : Fintype (RetainedPlanePoint j) := Fintype.ofFinite _
-private local instance (j : ℕ) (hj : 0<j) : Fintype (RetainedFlag (RetainedPlanePoint j) (oldRetainedLines j hj)) :=
-  Fintype.ofFinite _
+
 
 /-- The nested plateau and its finite intersection pattern are obtained
 from the very sites of the rotation election. The coupling is then
@@ -166,7 +179,7 @@ theorem elect_inner_priced_pulse (metric : Reference.Draft.Metric n M)
     (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η)
     (main : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code)
     (mixed : TerminalMixedWindow «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code seed rad)
-    (rot : OriginalFourDirectionWindow b «D» raw z m ρ sf θ d ds δ C code seed (materialPulseInterval 4).2.1.le imm) :
+    (rot : OriginalFourDirectionWindow b «D» raw z m ρ sf θ d ds δ C code seed (le_of_lt (And.left (And.right (materialPulseInterval 4)))) imm) :
     ∃ χ : RetainedSite n («D».beforePulse+1) → M → ℝ,
       (∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1) ∧
       (∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1}) ∧
@@ -178,7 +191,7 @@ theorem elect_inner_priced_pulse (metric : Reference.Draft.Metric n M)
           (∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (R i)) →
           let H := electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code χ weight weak fields R o p t s
           H.Smooth (n := n) ∧ ∃ L>0,∀ A : ℝ,Phase1.IsSmoothSymmetricTensor (H.family (n := n) A) ∧
-            ∀ x v,|H.family A x v v|≤L*A^2*metric.inner x v v := by
+            ∀ x v,|H.family (n := n) A x v v| ≤ L*A^2*metric.inner x v v := by
   obtain ⟨χ,reg,nested,nerve⟩ := exists_inner_strength_selectors «D» raw base ρ sf θ sw K O d ds η sites
   have basic := NativeMainlineWindow.basic «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code main
   have hold := NativeBasicRankWindow.exact_held «D» raw z m ρ sf θ d ds b g lo₄ hi₄ δ C code basic
@@ -188,13 +201,19 @@ theorem elect_inner_priced_pulse (metric : Reference.Draft.Metric n M)
     hf hflag sites.layout.selector_smooth sites.layout.selector_range sites.layout.donor_smooth hold
   refine ⟨χ,reg,nested,nerve,?_⟩
   intro upper hu
-  obtain ⟨e,he,geometry,fields₄⟩ := elect_joint_pulse_rotations b «D» raw z m ρ sf θ d ds δ C code seed g
-    imm weight rad base sw K O η sites main mixed rot (min upper limit) (lt_min hu hlim)
-  refine ⟨e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,geometry,fields₄,?_⟩
-  exact works e ⟨he.1,he.2.le.trans (min_le_right _ _)⟩ χ (fun j => (reg j).1) (fun j => (reg j).2)
+  refine innerPulseWindow (upper := upper) (cap := limit)
+    (elect_joint_pulse_rotations b «D» raw z m ρ sf θ d ds δ C code seed g
+      imm weight rad base sw K O η sites main mixed rot (min upper limit) (lt_min hu hlim)) ?_
+  intro e he
+  exact works e he χ (fun j => (reg j).1) (fun j => (reg j).2)
 
+#print axioms innerPulseWindow
 #print axioms elect_inner_priced_pulse
 #print axioms reference_inner_debit_prices
 #print axioms electedInnerDebit_mean
+
+#print axioms electedInnerDebit
+#print axioms electedInnerDebit_pulse
+#print axioms electedInnerDebit_smooth
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
