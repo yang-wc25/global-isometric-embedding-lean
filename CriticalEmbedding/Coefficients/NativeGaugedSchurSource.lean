@@ -45,6 +45,13 @@ private theorem gaugeInputs_smoothAt (F : Q×B → Slope K H × V) (x : Source (
   have e := d.comp x ((contDiffAt_fst.fst).prodMk (contDiffAt_snd.fst))
   exact (contDiffAt_snd.fst.prodMk e.snd).prodMk ((e.fst.prodMk contDiffAt_fst.snd).prodMk contDiffAt_snd.snd)
 
+private theorem epiFromGaugeDerivative {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {f : X → Y} {L : X →L[ℝ] Y} {x : X} (d : HasFDerivAt f L x) (h : Surjective L) :
+    Surjective (fderiv ℝ f x) := by
+  rw [d.fderiv]
+  exact h
+
 private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) («D» := «D») (K := K))
     (d : DifferentiableAt ℝ F (x.1.1,x.2.1)) (epi : Surjective (fderiv ℝ (fun q => F (q,x.2.1)) x.1.1)) :
     Surjective (fderiv ℝ (gaugeInputs («D» := «D») F) x) := by
@@ -57,13 +64,13 @@ private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := 
     obtain ⟨q,h⟩ := epi v
     rw [rawDerivative] at h
     exact ⟨q,h⟩
-  let df := (hasFDerivAt_fst (𝕜 := ℝ) x)
-  let ds := (hasFDerivAt_snd (𝕜 := ℝ) x)
+  let A := Q × Gauge K
+  let B' := B × «D»
+  have df : HasFDerivAt (Prod.fst : A × B' → A) (ContinuousLinearMap.fst ℝ A B') x := hasFDerivAt_fst
+  have ds : HasFDerivAt (Prod.snd : A × B' → B') (ContinuousLinearMap.snd ℝ A B') x := hasFDerivAt_snd
   have g := d.hasFDerivAt.comp x (df.fst.prodMk ds.fst)
   have all := (ds.fst.prodMk g.snd).prodMk ((g.fst.prodMk df.snd).prodMk ds.snd)
-  change Surjective (fderiv ℝ (fun x : Source (Q := Q) (B := B) («D» := «D») (K := K) =>
-    ((x.2.1,(F (x.1.1,x.2.1)).2),((F (x.1.1,x.2.1)).1,x.1.2),x.2.2)) x)
-  rw [all.fderiv]
+  refine epiFromGaugeDerivative all ?_
   rintro ⟨⟨m,v⟩,⟨t,g⟩,dir⟩
   obtain ⟨q,hq⟩ := raw ((t,v)-T (0,m))
   have hit : T (q,m)=(t,v) := by
@@ -84,20 +91,22 @@ private theorem kernelGaugeLift_smooth :
 
 private theorem gaugeLift_smooth :
     ContDiff ℝ ∞ (gaugeLift (B := B) (V := V) (K := K) (H := H) («D» := «D»)) :=
-  contDiff_fst.prodMk ((kernelGaugeLift_smooth.comp (contDiff_fst.comp contDiff_snd)).prodMk
+  contDiff_fst.prodMk (((kernelGaugeLift_smooth (K := K) (H := H)).comp (contDiff_fst.comp contDiff_snd)).prodMk
     (contDiff_snd.comp contDiff_snd))
 
 private theorem gaugeLift_epi (x : SplitSource (B := B) (V := V) (K := K) (H := H) («D» := «D»))
     (hg : x.2.1.2.IsInvertible) : Surjective (fderiv ℝ gaugeLift x) := by
   let f := fun t : Slope K H×Gauge K => liftedKernelGraphFrame t.1 t.2
   have epi : Surjective (fderiv ℝ f x.2.1) :=
-    liftedKernelGraphFrame_parameter_submersion (fun t : Slope K H => t) x.2.1.1 differentiableAt_id
+    liftedKernelGraphFrame_parameter_submersion (id : Slope K H → Slope K H) x.2.1.1 differentiableAt_id
       (by rw [fderiv_id]; exact surjective_id) x.2.1.2 hg
   have d := (kernelGaugeLift_smooth (K := K) (H := H)).differentiable (by simp) x.2.1
-  have all := (hasFDerivAt_fst (𝕜 := ℝ) x).prodMk
-    ((d.hasFDerivAt.comp x (hasFDerivAt_snd (𝕜 := ℝ) x).fst).prodMk (hasFDerivAt_snd (𝕜 := ℝ) x).snd)
-  change Surjective (fderiv ℝ (fun t => (t.1,f t.2.1,t.2.2)) x)
-  rw [all.fderiv]
+  let A := B × V
+  let B' := (Slope K H × Gauge K) × «D»
+  have df : HasFDerivAt (Prod.fst : A × B' → A) (ContinuousLinearMap.fst ℝ A B') x := hasFDerivAt_fst
+  have ds : HasFDerivAt (Prod.snd : A × B' → B') (ContinuousLinearMap.snd ℝ A B') x := hasFDerivAt_snd
+  have all := df.prodMk ((d.hasFDerivAt.comp x ds.fst).prodMk ds.snd)
+  refine epiFromGaugeDerivative all ?_
   rintro ⟨m,t,dir⟩
   obtain ⟨k,hk⟩ := epi t
   exact ⟨(m,k,dir),Prod.ext rfl (Prod.ext hk rfl)⟩
@@ -284,6 +293,12 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
 
+private local instance gaugeSubspaceNorm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (U : Submodule ℝ X) : NormedSpace ℝ U := inferInstance
+
+private local instance gaugeSubspaceFinite {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] (U : Submodule ℝ X) : FiniteDimensional ℝ U := inferInstance
+
 -- Only the graph of the raw compression is used here. The high-rank
 -- exceptional-set argument for ordered tuples is independent of this chart.
 private def MaterialKernelPatch.gaugeOrderedFrame (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
@@ -304,7 +319,7 @@ private theorem MaterialKernelPatch.gaugeOrderedFrame_image (q : Parameter) (s :
     exact gaugeGraphFrameInjective j j.injective (P.rawRead (q,s.1)).1
   · let T₀ := supportedKernelParametrization (P.compression P.center) P.center_onto
       (P.compression (materialRawDecode (n := n) q,s.1))
-    refine (LinearMap.range_comp (P.formEquiv b s hs).toLinearMap T₀.toLinearMap).trans ?_
+    refine (LinearMap.range_comp T₀.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
     exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
       (P.cubicCompression_ker b q s hs imm).symm
 
