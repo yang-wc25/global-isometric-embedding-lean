@@ -11,6 +11,11 @@ requires just one more disk dimension. The construction applies to the
 actual zero-polynomial inclusion at each slow parameter.
 -/
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 open Set Function Filter Metric
 open scoped Classical Topology BigOperators
 
@@ -103,24 +108,26 @@ theorem cylinder_coordinates (m : ℕ) :
   let L : V m ≃L[ℝ] CriticalEmbedding.E (m+1) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [V,CriticalEmbedding.E,Module.finrank_prod,Nat.add_comm])
   let h := L.toHomeomorph
-  let D := h '' S
-  have comp : IsCompact D := (isCompact_closedBall _ _).image h.continuous
-  have conv : Convex ℝ D := (convex_closedBall (𝕜 := ℝ) _ _).linear_image L.toLinearMap
+  let «D» := h '' S
+  have comp : IsCompact «D» := (isCompact_closedBall _ _).image h.continuous
+  have conv : Convex ℝ «D» := (convex_closedBall (0 : V m) 1).linear_image L.toLinearMap
   have inside : (interior S).Nonempty := by
     rw [show interior S=ball 0 1 from interior_closedBall 0 one_ne_zero]
     exact ⟨0,mem_ball_self zero_lt_one⟩
-  have nonempty : (interior D).Nonempty := by
-    rw [show interior D=h '' interior S from (h.image_interior S).symm]
+  have nonempty : (interior «D»).Nonempty := by
+    rw [show interior «D»=h '' interior S from (h.image_interior S).symm]
     exact inside.image h
   obtain ⟨g,_,dg,eg⟩ := exists_homeomorph_image_interior_closure_frontier_eq_unitBall conv nonempty comp.isBounded
   rw [comp.isClosed.closure_eq] at dg
   let T := h.trans g
   have disk (z : V m) : T z∈closedBall 0 1 ↔ z∈S := by
     change g (h z)∈closedBall 0 1 ↔ z∈S
-    rw [← dg,g.injective.mem_set_image,h.injective.mem_set_image]
+    rw [← dg,g.injective.mem_set_image]
+    change h z ∈ h '' S ↔ z ∈ S
+    rw [h.injective.mem_set_image]
   have rim (z : V m) : T z∈sphere 0 1 ↔ ‖z‖=1 := by
     change g (h z)∈sphere 0 1 ↔ ‖z‖=1
-    rw [← eg,g.injective.mem_set_image,show frontier D=h '' frontier S from (h.image_frontier S).symm,
+    rw [← eg,g.injective.mem_set_image,show frontier «D»=h '' frontier S from (h.image_frontier S).symm,
       h.injective.mem_set_image,show frontier S=sphere 0 1 from frontier_closedBall 0 one_ne_zero,mem_sphere_zero_iff_norm]
   let toDisk : Cell m ≃ₜ Disk (m+1) :=
     { toFun := fun v => ⟨T v.val,(disk _).mpr v.property⟩
@@ -177,13 +184,13 @@ theorem homotopy_caps {d : ℕ} (large : DiskExtensions d X) (room : m+1≤d)
   obtain ⟨B,fixed,top⟩ := cap_map f g same
   let atRim (s : Sphere (m+1)) : CylinderRim m := ⟨e.symm (diskPoint s),(edge _).mp (by
     rw [e.apply_symm_apply]; exact s.property)⟩
-  have cont : Continuous atRim := (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
-  obtain ⟨G,extends⟩ := large (m+1) room (B.comp ⟨atRim,cont⟩)
-  let H := G.comp e.toContinuousMap
+  have cont : Continuous atRim := (e.symm.continuous.comp (continuous_subtype_val.subtype_mk (fun s : Sphere (m+1) => (diskPoint s).property) : Continuous (diskPoint (m := m+1)))).subtype_mk _
+  obtain ⟨G,traceEq⟩ := large (m+1) room (B.comp ⟨atRim,cont⟩)
+  let H := G.comp (_root_.toContinuousMap e)
   have value (p : CylinderRim m) : H p.val=B p := by
     let s : Sphere (m+1) := ⟨(e p.val).val,(edge _).mpr p.property⟩
     have e' : atRim s=p := Subtype.ext (e.symm_apply_apply p.val)
-    exact (extends s).trans (congrArg B e')
+    exact (traceEq s).trans (congrArg B e')
   refine ⟨H,fun v => (value ⟨(0,v),Or.inl rfl⟩).trans (fixed _ (Or.inl rfl)),
     fun v => (value ⟨(1,v),Or.inr (Or.inr rfl)⟩).trans (top _ rfl),?_⟩
   intro t s
@@ -195,17 +202,17 @@ then gives the relative homotopy of this same disk into the small space. -/
 theorem relative_of_disk_extensions (A : Set X) {d : ℕ} (small : DiskExtensions d A) (large : DiskExtensions (d+1) X) :
     RelativeDiskContractions d A := by
   intro m room f side
-  let rim : C(Sphere m,A) := ⟨fun s => ⟨f (diskPoint s),side s⟩,(f.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _⟩
+  let rim : C(Sphere m,A) := ⟨fun s => ⟨f (diskPoint s),side s⟩,(f.continuous.comp (continuous_subtype_val.subtype_mk (fun s : Sphere m => (diskPoint s).property) : Continuous (diskPoint (m := m)))).subtype_mk _⟩
   obtain ⟨g,boundary⟩ := small m room rim
   let cap : C(Disk m,X) := ⟨fun v => (g v).val,continuous_subtype_val.comp g.continuous⟩
-  obtain ⟨H,start,stop,trace⟩ := homotopy_caps large (by omega : m+1≤d+1) f cap
+  obtain ⟨H,start,stop,traceEq⟩ := homotopy_caps large (by omega : m+1≤d+1) f cap
     (fun s => (congrArg Subtype.val (boundary s)).symm)
   refine ⟨H,start,?_,?_⟩
   · intro v
     rw [stop v]
     exact (g v).property
   · intro t s
-    rw [trace t s]
+    rw [traceEq t s]
     exact side s
 
 /-- The polynomial-zero locus inside the enlarged space has the genuine
@@ -227,6 +234,26 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ColorCarrier
 open scoped ContDiff Topology BigOperators Classical InnerProductSpace
 
+private abbrev goodZeroRange {A P : Type*} [TopologicalSpace A] [TopologicalSpace P]
+    [Zero P] (d : ℕ) (L : Set (A × P)) : Prop :=
+  let T : Set ↥L := {q | q.val.2 = 0}
+  RelativeDiskContractions d T ∧
+    ∀ endpoint : L, SphereNullhomotopies d (PathFiber T endpoint)
+
+private theorem good_range_from_extensions {A P : Type*} [TopologicalSpace A]
+    [TopologicalSpace P] [Zero P] (n : ℕ) (hn : 100 ≤ n) (S : Set A) (L : Set (A × P))
+    (slice : ↥S ≃ₜ {q : L // q.val.2 = 0})
+    (disks : DiskExtensions (n-n/20) S ∧ DiskExtensions (n-n/20) L ∧
+      SphereNullhomotopies (n-n/20) S ∧ SphereNullhomotopies (n-n/20) L) :
+    goodZeroRange (n-n/20-1) L := by
+  let T : Set ↥L := {q | q.val.2 = 0}
+  have move : DiskExtensions (n-n/20) T := SingularCone.transport_extensions slice disks.1
+  have room : (n-n/20-1)+1 ≤ n-n/20 := by omega
+  have rel : RelativeDiskContractions (n-n/20-1) T :=
+    RelativeDisks.relative_of_disk_extensions T (fun k hk => move k (hk.trans (Nat.sub_le _ _)))
+      (fun k hk => disks.2.1 k (hk.trans room))
+  exact ⟨rel,fun ep => pathFiber_of_relative_disks ep rel⟩
+
 open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped TensorProduct Bundle BigOperators InnerProductSpace
@@ -237,6 +264,9 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
@@ -254,64 +284,33 @@ local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J]
   (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
-
-local notation "Ang" => (Fin (n/20) → ℝ)
-local notation "Host" => HeldChartMark E₀ (n/20)
-local notation "Y₀" => StressCoordinateModel n
-local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
-local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
-
-local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
-local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
-local notation "Mark" => (Ang × Nrm x)
-local notation "FullMark" => (Mark × Pol)
-
-local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
-
-
 variable (R : OldLine n → ℝ)
-local notation "SphereFamily" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
 
 local notation "Small" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "Large" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-
-local notation "ZeroPol" => ({q : Large | Prod.snd (Subtype.val q)=0})
+  (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 
 /-- At this slow point the original zero-polynomial good subspace has
 relative disk contractions through the stated initial range. This uses
@@ -321,21 +320,14 @@ theorem original_good_relative_range
       (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
+      (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
-    RelativeDiskContractions (n-n/20-1) ZeroPol ∧
-      ∀ endpoint : Large,SphereNullhomotopies (n-n/20-1) (PathFiber ZeroPol endpoint) := by
-  obtain ⟨small,large,_,_⟩ := original_good_fiber_disk_extensions (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
-    metric hn inj κ frames hR hf hsol
-  let h : Small ≃ₜ ZeroPol := RelativeDisks.zeroSlice Large
-  have move : DiskExtensions (n-n/20) ZeroPol := SingularCone.transport_extensions h small
-  have room : (n-n/20-1)+1≤n-n/20 := by omega
-  have rel : RelativeDiskContractions (n-n/20-1) ZeroPol :=
-    RelativeDisks.relative_of_disk_extensions ZeroPol (fun k hk => move k (hk.trans (Nat.sub_le _ _)))
-      (fun k hk => large k (hk.trans room))
-  exact ⟨rel,fun ep => pathFiber_of_relative_disks ep rel⟩
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols) :
+    goodZeroRange (n-n/20-1) Large := by
+  exact good_range_from_extensions n hn Small Large (RelativeDisks.zeroSlice Large)
+    (original_good_fiber_disk_extensions (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+    metric hn inj κ frames hR hf hsol)
 
 #print axioms CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.cylinder_coordinates
 #print axioms CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.homotopy_caps
