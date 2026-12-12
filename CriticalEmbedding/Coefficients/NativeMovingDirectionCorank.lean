@@ -209,6 +209,35 @@ theorem ae_material_graph_direction_bill (oU : IsOpen U)
 
 end Moving
 
+private theorem three_directions_after_charge {n : ℕ} (hn : 1000000000000≤n) :
+    13603*(Nat.sqrt n+1)+3≤n := by
+  have floor : 1000000≤Nat.sqrt n := Nat.le_sqrt'.mpr (by norm_num; omega)
+  have linear : 1000000*Nat.sqrt n≤n := by
+    apply (Nat.mul_le_mul_right (Nat.sqrt n) floor).trans
+    simpa only [pow_two] using Nat.sqrt_le' n
+  omega
+
+private theorem direction_rank_nonzero {n d k r c : ℕ}
+    (tail : 1000000000000 ≤ n) (total : d+k=2*n-1)
+    (single : k≤n-1+13603*(Nat.sqrt n+1)) (dims : r+c=n) (high : c=n)
+    (price : (d-r)*(n-r)≤n+1+n/20+n) : False := by
+  have budget := three_directions_after_charge tail
+  have three : 3≤d := by omega
+  have zero : r=0 := by omega
+  rw [zero,Nat.sub_zero,Nat.sub_zero] at price
+  have impossible := (Nat.mul_le_mul_right n three).trans price
+  omega
+
+private theorem direction_corank_bound {n r c S : ℕ}
+    (tail : 1000000000000≤n) (dims : r+c=n) (bill : (n-r)*(n-r)≤n+1+n/20+n)
+    (hS : n≤S*S) : c<2*S := by
+  by_contra! high
+  have size : 2*S≤n-r := by omega
+  have cost := (Nat.mul_le_mul size size).trans bill
+  have count : (2*S)*(2*S)=4*(S*S) := by ring
+  rw [count] at cost
+  omega
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -222,6 +251,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -304,7 +335,6 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
@@ -332,7 +362,8 @@ local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKern
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -349,7 +380,7 @@ private def directionOutput : (Cov →L[ℝ] ℝ) ≃L[ℝ] DOut :=
 /-- The full held evaluation on an ordinary moving coordinate chart. -/
 def MaterialKernelPatch.directionFull (y : Host) :
     (ModelKer P × (ModelKer P)ᗮ) →L[ℝ] DOut :=
-  directionOutput.toContinuousLinearMap.comp
+  (directionOutput (n := n)).toContinuousLinearMap.comp
     ((ContinuousLinearMap.apply ℝ (Cov →L[ℝ] ℝ) y.2).comp ((P.cubicOperator b (y.1,0)).comp (Split P).toContinuousLinearMap))
 
 private theorem read_rank_represented {A B V T : Type*}
@@ -365,7 +396,7 @@ private theorem read_rank_represented {A B V T : Type*}
 private theorem MaterialKernelPatch.direction_ranks (q : Parameter) (s : Point P)
     (hq : (q,s.1)∈P.rawSource) (u : Cov) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     let F₀ := P.directionFull b (s.1,u)
     let g₀ := (P.rawRead (q,s.1)).1
@@ -383,9 +414,9 @@ private theorem MaterialKernelPatch.direction_ranks (q : Parameter) (s : Point P
   let read := i.comp inc.toLinearMap
   have eq : read.range=C₀.ker := by
     change ((P.formEquiv b s hs).toLinearMap.comp
-      (supportedKernelParametrization (BaseOp P) P.center_onto (P.compression (materialRawDecode q,s.1))).toLinearMap).range=C₀.ker
+      (supportedKernelParametrization (BaseOp P) P.center_onto (P.compression (materialRawDecode (n := n) q,s.1))).toLinearMap).range=C₀.ker
     rw [LinearMap.range_comp,P.cubicCompression_ker]
-    exact P.form_kernel_graph b (materialRawDecode q,s.1) hq s.2
+    exact P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2
   let e := read.codRestrict C₀.ker (fun k => eq ▸ (show read k∈read.range from ⟨k,rfl⟩))
   have sur : Surjective e := by
     rintro ⟨y,hy⟩
@@ -403,7 +434,7 @@ theorem MaterialKernelPatch.ae_original_direction_bill
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     ∀ᵐ q : Parameter,∀ (s : Point P) (hq : (q,s.1)∈P.rawSource) (u : Cov),
       let W := Forms b P s
-      let hs := P.within_support (materialRawDecode q,s.1) hq
+      let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
       let C₀ := P.cubicCompression b q s hs imm
       let r := finrank ℝ ((kernelForm W C₀).flip u).range
       (finrank ℝ (W.subtype.flip u).range-r)*(n-r)≤n+1+n/20+n := by
@@ -424,7 +455,7 @@ theorem MaterialKernelPatch.ae_original_direction_bill
     exact (show Surjective fst from fun g => ⟨(g,0),rfl⟩).comp (epi (proj z) hz)
   let toPoint (z : Parameter × Host) : Point P := (z.2.1,0)
   have into : MapsTo toPoint U (P.support ×ˢ univ) := fun z hz =>
-    ⟨P.within_support (materialRawDecode z.1,z.2.1) hz,mem_univ _⟩
+    ⟨P.within_support (materialRawDecode (n := n) z.1,z.2.1) hz,mem_univ _⟩
   have smPoint : ContDiff ℝ ∞ toPoint := (contDiff_fst.comp contDiff_snd).prodMk contDiff_const
   have frame := (P.cubic_inputs b hf hflag hsite).2.1.comp smPoint.contDiffOn into
   have fullSm : ContDiffOn ℝ ∞ (fun z : Parameter × Host => P.directionFull b z.2) U := by
@@ -441,14 +472,6 @@ theorem MaterialKernelPatch.ae_original_direction_bill
   have hd : finrank ℝ Host=n+1+n/20+n := by rw [Module.finrank_prod,mark,cov]
   simpa only [all,graph,k,hd] using counts
 
-private theorem three_directions_after_charge (hn : 1000000000000≤n) :
-    13603*(Nat.sqrt n+1)+3≤n := by
-  have floor : 1000000≤Nat.sqrt n := Nat.le_sqrt'.mpr (by norm_num; omega)
-  have linear : 1000000*Nat.sqrt n≤n := by
-    apply (Nat.mul_le_mul_right (Nat.sqrt n) floor).trans
-    simpa only [pow_two] using Nat.sqrt_le' n
-  omega
-
 /-- The direction pencil is injective on the original real vector space.
 Where the full held evaluation is onto its right corank is strictly
 below twice the real square-root ceiling. These conclusions hold on
@@ -458,16 +481,16 @@ theorem MaterialKernelPatch.ae_original_large_corank_excluded
     {κ : ℝ} (geom : Runtime κ) (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     ∀ᵐ q : Parameter,∀ (s : Point P) (hq : (q,s.1)∈P.rawSource),
-      Surjective (MC radius B (materialRawDecode q) (Kmark s)) →
+      Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)) →
       let W := Forms b P s
-      let hs := P.within_support (materialRawDecode q,s.1) hq
+      let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
       let C₀ := P.cubicCompression b q s hs imm
       Injective (originalDirectionOperator W C₀) ∧ ∀ u : Cov,Surjective (W.subtype.flip u) →
         ∀ S : ℕ,n≤S*S → finrank ℝ (rightAt W C₀ u)<2*S := by
   filter_upwards [P.ae_original_direction_bill b g imm geom hf hflag hsite] with q paid
   intro s hq epi W hs C₀
   obtain ⟨dimCov,dimW,square,_,single,_,_⟩ :=
-    P.original_direction_geometry b g (by omega) imm geom q s hq epi
+    P.original_direction_geometry b g ((by decide : 2≤1000000000000).trans tail) imm geom q s hq epi
   have price := paid s hq
   have dims (u : Cov) :
       finrank ℝ ((kernelForm W C₀).flip u).range+finrank ℝ (rightAt W C₀ u)=n := by
@@ -484,28 +507,15 @@ theorem MaterialKernelPatch.ae_original_large_corank_excluded
       rw [←originalDirectionOperator_ker,show originalDirectionOperator W C₀ u=0 from hu]
       simp
     have dimr : finrank ℝ (rightAt W C₀ u)=n := by rw [eq,finrank_top,dimCov]
-    have r0 : finrank ℝ ((kernelForm W C₀).flip u).range=0 := by have := dims u; omega
-    have bound := price u
-    simp only [r0,Nat.sub_zero] at bound
-    have dW := (W.subtype.flip u).finrank_range_add_finrank_ker
-    have three : 3≤finrank ℝ (W.subtype.flip u).range := by
-      have h := single u ne
-      have budget := three_directions_after_charge tail
-      omega
-    have impossible := (Nat.mul_le_mul_right n three).trans bound
-    omega
+    exact direction_rank_nonzero tail
+      ((W.subtype.flip u).finrank_range_add_finrank_ker.trans dimW)
+      (single u ne) (dims u) dimr (price u)
   · intro u onto S hS
     have full : finrank ℝ (W.subtype.flip u).range=n := by
       rw [LinearMap.range_eq_top.mpr onto,finrank_top,Subspace.dual_finrank_eq,dimCov]
     let r := finrank ℝ ((kernelForm W C₀).flip u).range
     have bill : (n-r)*(n-r)≤n+1+n/20+n := by simpa only [full] using price u
-    have d := dims u
-    by_contra! high
-    have size : 2*S≤n-r := by dsimp [r]; omega
-    have cost := (Nat.mul_le_mul size size).trans bill
-    have count : (2*S)*(2*S)=4*(S*S) := by ring
-    rw [count] at cost
-    omega
+    exact direction_corank_bound tail (dims u) bill hS
 
 end Patch
 
