@@ -258,7 +258,7 @@ structure MaterialKernelPatch.RawSignedProgram (q : Parameter) (a : ChartSpace) 
         let weak := fun i : G×Fin 2 => P.physicalWeakReading b p s hs imm onto' (u i.1 w) ⟨_,memRight i.1 i.2⟩
         LinearIndependent ℝ weak ∧ ∀ i (t : (Hold (sprayMark ord (μ x))).ker),
           weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
-            originalPolarRow (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (right i.1 w i.2)) t.val
+            packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (right i.1 w i.2)) t.val
 
 /-- A chart program is selected once. Its entire physical open set is
 represented on one compact numerical core inside its open Schur domain. -/

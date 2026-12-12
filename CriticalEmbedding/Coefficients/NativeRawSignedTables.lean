@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
 import CriticalEmbedding.Coefficients.NativeRawSchurGroupContinuation
 import CriticalEmbedding.Coefficients.NativeWeakGroupPersistence
 import CriticalEmbedding.Coefficients.NativeCubicGroupPersistence
@@ -326,7 +327,7 @@ private theorem MaterialKernelPatch.rawWeak_from_values
       let weak := fun i : G×Fin 2 => P.physicalWeakReading b p s hs imm onto' (u i.1) ⟨_,right i.1 i.2⟩
       LinearIndependent ℝ weak ∧ ∀ i (t : (Hold (sprayMark ord (μ x))).ker),
         weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
-          originalPolarRow (μ x).1.1 (P.cotangentReindex s hs (u i.1)) (P.cotangentReindex s hs (r i.1 i.2)) t.val := by
+          packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1)) (P.cotangentReindex s hs (r i.1 i.2)) t.val := by
   intro s hs
   let C' := AtCompression p x hx imm
   let W' := Forms b P s
@@ -389,7 +390,7 @@ theorem MaterialKernelPatch.raw_signed_tables_window
             let weak := fun i : G×Fin 2 => P.physicalWeakReading b p s hs imm onto' (u i.1 w) ⟨_,right i.1 i.2⟩
             LinearIndependent ℝ weak ∧ ∀ i (t : (Hold (sprayMark ord (μ x))).ker),
               weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
-                originalPolarRow (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (r i.1 w i.2)) t.val := by
+                packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (r i.1 w i.2)) t.val := by
   intro C₀ enc W₀ onto τ sign plane pivot F center
   obtain ⟨U,u,r,l,op,point,fixed,init,smooth,rows⟩ := P.raw_signed_group_window b width spray room q a ha imm
     hf hflag hsite onto τ sign plane pivot F
