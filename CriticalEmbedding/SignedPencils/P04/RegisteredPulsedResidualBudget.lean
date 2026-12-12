@@ -16,6 +16,11 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Stress CriticalEmbedding.Incid
 open CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.SignedPencils.P03
 open scoped BigOperators ContDiff Classical
 
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n : ℕ} {J Q V Y : Type*} [Fintype J] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -51,48 +56,47 @@ theorem registered_pulsed_residual_budget (b : Basis (Fin n) ℝ (Eu n)) (φ mas
       (fun j (a : (Q × ℝ) × Eu n) => B j a.1.1 a.2 (a.1.2 : Real.Angle)) (fun a => L a.2) h U N op spatial
       hφ hm hB (hL.comp contDiff_snd.contDiffOn spatial)
     exact all.comp hshuffle.contDiffOn (fun z hz => ⟨mem_univ _,hz.1.2⟩)
-  obtain ⟨C,D,hC,hD,buy⟩ := registered_earlier_pulse_scale_budget block (fun z => ψ z.2) K O compact
+  obtain ⟨C,«D»,hC,hD,buy⟩ := registered_earlier_pulse_scale_budget block (fun z => ψ z.2) K O compact
     (fun x hx => ⟨mem_univ _,inside hx⟩) (isOpen_univ.prod op) lift
     (hψ.comp contDiff_snd.contDiffOn (fun _ ha => ha.2))
   obtain ⟨R,hR,reading⟩ := registered_acceleration_readings_bounded (J:=J)
-  refine ⟨C*R,D*R,mul_pos hC hR,mul_pos hD hR,?_⟩
+  refine ⟨C*R,«D»*R,mul_pos hC hR,mul_pos hD hR,?_⟩
   intro η hη
   obtain ⟨res,hres,small⟩ := buy (η/R) (div_pos hη hR)
   refine ⟨res,hres,?_⟩
   intro r s hr hs narrow ratio q c y hy h x A phase col fast
   have pay := small r s hr hs narrow ratio h (q,x) hy
   let W := fun a : Q × Eu n => block h a ((ψ a.2/r : ℝ) : Real.Angle)
-  let incl := ContinuousLinearMap.inr ℝ Q (Eu n)
-  have insert : HasFDerivAt (fun v : Eu n => (q,v)) incl x :=
-    (hasFDerivAt_const q x).prodMk (hasFDerivAt_id x)
-  have dh : HasFDerivAt A ((fderiv ℝ W (q,x)).comp incl) x := pay.1.hasFDerivAt.comp x insert
-  have partial : ‖fderiv ℝ A x‖≤‖fderiv ℝ W (q,x)‖ := by
-    rw [dh.fderiv]
-    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-    intro u
-    have isom : ‖incl u‖=‖u‖ := by
-      change max ‖(0:Q)‖ ‖u‖=‖u‖
-      simp
-    exact ((fderiv ℝ W (q,x)).le_opNorm (incl u)).trans_eq (congrArg (fun z => ‖fderiv ℝ W (q,x)‖*z) isom)
-  have nbh := op.mem_nhds (inside hy)
+  have hpartial : ‖fderiv ℝ A x‖ ≤ ‖fderiv ℝ W (q,x)‖ :=
+    (registered_material_slice W q x pay.1).2
+  have spatialPoint : x ∈ U := inside hy
+  have nbh := op.mem_nhds spatialPoint
+  have liftedPoint : ((q,ψ x/r),x) ∈ N := ⟨mem_univ _,spatialPoint⟩
+  have openN : IsOpen N := isOpen_univ.prod op
+  have liftedNbh := openN.mem_nhds liftedPoint
+  have hd (j : J) : ContDiffOn ℝ ∞ (fderiv ℝ (φ j)) U := (hφ j).fderiv_of_isOpen op (by simp)
+  have hspeed : DifferentiableAt ℝ (fun v => ψ v/r) x := by
+    simp only [div_eq_mul_inv]
+    exact ((hψ.contDiffAt nbh).differentiableAt (by simp)).mul_const r⁻¹
   have hangle : DifferentiableAt ℝ (fun v => ((q,ψ v/r),v)) x :=
-    (differentiableAt_const.prodMk (((hψ.contDiffAt nbh).differentiableAt (by simp)).div_const r)).prodMk differentiableAt_id
+    ((differentiableAt_const (c := q)).prodMk hspeed).prodMk differentiableAt_id
   have hj := registered_residual_scale_error b φ mask (fun j v => B j q v ((ψ v/r : ℝ) : Real.Angle)) L h c s hs y
     (fun j => ((hm j).contDiffAt nbh).differentiableAt (by simp))
-    (fun j => (((hφ j).fderiv_of_isOpen op (by simp) : ContDiffOn ℝ ∞ (fderiv ℝ (φ j)) U).contDiffAt nbh).differentiableAt (by simp))
+    (fun j => ((hd j).contDiffAt nbh).differentiableAt (by simp))
     (fun j => ((hφ j).contDiffAt nbh).differentiableAt (by simp))
-    (fun j => (((hB j).contDiffAt ((isOpen_univ.prod op).mem_nhds ⟨mem_univ _,inside hy⟩)).differentiableAt (by simp)).comp x hangle)
+    (fun j => (((hB j).contDiffAt liftedNbh).differentiableAt (by simp)).comp
+      (f := fun v => ((q,ψ v/r),v)) x hangle)
     ((hL.contDiffAt nbh).differentiableAt (by simp))
   refine ⟨hj.1,?_,?_⟩
   · calc
       _ ≤ s*(‖fderiv ℝ A x‖*‖fun j => fourHarmonicAccelerationColumn (phase y j)‖) := hj.2.2
       _ ≤ s*(‖fderiv ℝ W (q,x)‖*R) := mul_le_mul_of_nonneg_left
-        (mul_le_mul partial (reading (phase y)) (norm_nonneg _) (norm_nonneg _)) hs.le
+        (mul_le_mul hpartial (reading (phase y)) (norm_nonneg _) (norm_nonneg (fderiv ℝ W (q,x)))) hs.le
       _ = (s*‖fderiv ℝ W (q,x)‖)*R := (mul_assoc _ _ _).symm
-      _ ≤ (s*C+(s/r)*D)*R := mul_le_mul_of_nonneg_right pay.2.1 hR.le
+      _ ≤ (s*C+(s/r)*«D»)*R := mul_le_mul_of_nonneg_right pay.2.1 hR.le
       _ = _ := by ring
   · calc
-      _ = (s*C+(s/r)*D)*R := by ring
+      _ = (s*C+(s/r)*«D»)*R := by ring
       _ < η := (lt_div_iff₀ hR).mp pay.2.2
 
 end CriticalEmbedding.SignedPencils.P04

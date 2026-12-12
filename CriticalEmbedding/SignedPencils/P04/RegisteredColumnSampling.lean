@@ -29,6 +29,38 @@ open scoped ContDiff Topology BigOperators Classical AtlasParameterInstances Mat
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+private local instance columnJetEuMapNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance columnJetEuMapSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance columnJetHeldShapeNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance columnJetHeldShapeSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance columnJetStressMapNorm {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] Eu q) := inferInstance
+private local instance columnJetStressMapSpace {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] Eu q) := inferInstance
+private local instance columnJetReadOpNorm {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (HeldShapeTensor n q →L[ℝ] S →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance columnJetChangeNorm {q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup ((A →L[ℝ] Eu q) →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance columnJetDerivativeNorm {n : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (Eu n →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance columnJetDerivativeSpace {n : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedSpace ℝ (Eu n →L[ℝ] A →L[ℝ] B) := inferInstance
+private local instance columnReconstructionNorm {k q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup ((Fin k → Eu q) →L[ℝ] A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
 variable {n p q v m k d s h : ℕ} {M W N U L R Reg Lab Donor Copy S Site Color F Z : Type*}
   [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M] [IsManifold 𝓘(ℝ,Eu n) ∞ M]
   [Fintype W] [Fintype N] [Fintype U] [Fintype L] [Fintype R] [Fintype Site]
@@ -42,6 +74,55 @@ local notation "Cov" => StrongDual ℝ (Eu n)
 
 local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
 local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) := Fintype.ofFinite _
+
+private theorem samplingReconstruction_single (b : Basis (Fin n) ℝ (Eu n))
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (T : Eu q →L[ℝ] F)
+    (p : Fin ((n+1).choose 2) → Eu q) (i : Fin ((n+1).choose 2)) :
+    registeredColumnReconstruction b j T p ((registeredStressCoordinates b j).symm (Pi.single i 1)) = T (p i) := by
+  simp only [registeredColumnReconstruction,ContinuousLinearMap.sum_apply,ContinuousLinearMap.comp_apply]
+  change (∑ h, registeredStressCoordinates b j ((registeredStressCoordinates b j).symm (Pi.single i 1)) h • T (p h)) = _
+  rw [LinearEquiv.apply_symm_apply]
+  simp [Pi.single_apply]
+
+/-- Read a full leading jet on the primitive stresses of the same basis. -/
+def registeredJetPrimitiveColumns (b : Basis (Fin n) ℝ (Eu n)) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (jet : Eu n →L[ℝ] S →L[ℝ] Eu q) : Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] Eu q :=
+  fun h => jet.flip ((registeredStressCoordinates b j).symm (Pi.single h 1))
+
+/-- The named packet has identity output. Its leading jet is reproduced
+exactly by the same reconstruction used for the installation estimate. -/
+theorem registeredJetPrimitiveColumns_reconstruction
+    (b : Basis (Fin n) ℝ (Eu n)) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (jet : Eu n →L[ℝ] S →L[ℝ] Eu q) :
+    (registeredColumnReconstruction b j (ContinuousLinearMap.id ℝ (Eu q))).comp
+      (ContinuousLinearMap.pi (registeredJetPrimitiveColumns b j jet)) = jet := by
+  let src := registeredStressCoordinates b j
+  apply ContinuousLinearMap.ext
+  intro v
+  let cols := (ContinuousLinearMap.pi (registeredJetPrimitiveColumns b j jet)) v
+  let R := registeredColumnReconstruction b j (ContinuousLinearMap.id ℝ (Eu q)) cols
+  have single (h : Fin (Nat.choose (n+1) 2)) :
+      R (src.symm (Pi.single h 1)) = jet v (src.symm (Pi.single h 1)) :=
+    samplingReconstruction_single b j (ContinuousLinearMap.id ℝ (Eu q)) cols h
+  apply ContinuousLinearMap.ext
+  intro σ
+  obtain ⟨t,rfl⟩ := src.symm.surjective σ
+  have expand : (∑ i, t i • Pi.single i (1 : ℝ)) = t := by
+    funext i
+    simp [Finset.sum_apply,Pi.single_apply]
+  change R (src.symm t) = jet v (src.symm t)
+  rw [← expand]
+  simp only [_root_.map_sum,map_smul,single]
+
+/-- Shared column tolerance, also valid for the zero reconstruction map. -/
+theorem registered_column_half_tolerance (L ρ : ℝ) (hL : 0 ≤ L) (hρ : 0 < ρ) :
+    ∃ η : ℝ, 0 < η ∧ L * η ≤ ρ / 2 := by
+  have hp : 0 < L + 1 := by positivity
+  have hη := div_pos (half_pos hρ) hp
+  refine ⟨_,hη,?_⟩
+  calc
+    _ ≤ (L + 1) * ((ρ / 2) / (L + 1)) := mul_le_mul_of_nonneg_right (by linarith) hη.le
+    _ = ρ / 2 := mul_div_cancel₀ _ hp.ne'
 
 /-- The finite source, its signed stress floor, the Gaussian correction
 and its original Haar law remain those elected at the same material
@@ -80,10 +161,10 @@ theorem registered_installed_sampling_from_columns {pos : 0<n}
     ∃ centers : Finset K, ∃ c : (i : centers) → NativeMarkedCell 96 Z (l i.val).ker (Eu n) S F (Fin n),
     ∃ U : centers → Set K, ∃ ρ δ r ηcol : ℝ, 0 < ρ ∧ 0 < δ ∧ 0 < r ∧ 0 < ηcol ∧ (∀ z : K, ∃ i, z ∈ U i) ∧
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
-      ∀ z ∈ U i, ∀ D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
-      (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
+      ∀ z ∈ U i, ∀ «D» : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
+      (∀ h, HasFDerivAt (fun y => columns y h) («D» h) (atMark z)) →
       (∀ h, ‖columns (atMark z) h - a z h‖ ≤ ηcol) →
-      (∀ h, ‖D h - A₁ z h‖ ≤ ηcol) →
+      (∀ h, ‖«D» h - A₁ z h‖ ≤ ηcol) →
       ∀ ε : ℝ, |ε| ≤ r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
@@ -98,21 +179,14 @@ theorem registered_installed_sampling_from_columns {pos : 0<n}
     registered_native_installed_sampling_of_reference_error j metric w f rows base slots ord numbers input A params f₀
       hf₀ t mark banks b e chart color target assign η smoothEta K hK atMark hpos chartMarks observed
       T μ support nominal nominalJet τ sign cover
-  let ηcol := (ρ/2)/(‖L₀‖+1)
-  have hd : 0 < ‖L₀‖+1 := by positivity
-  have hη : 0 < ηcol := div_pos (half_pos hρ) hd
-  have hpay : ‖L₀‖*ηcol ≤ ρ/2 := by
-    have less : ‖L₀‖*ηcol ≤ (‖L₀‖+1)*ηcol := mul_le_mul_of_nonneg_right (by linarith) hη.le
-    apply less.trans_eq
-    dsimp only [ηcol]
-    field_simp [hd.ne']
+  obtain ⟨ηcol,hη,hpay⟩ := registered_column_half_tolerance ‖L₀‖ ρ (norm_nonneg L₀) hρ
   refine ⟨l,seed,hseed,centers,c,U,ρ,δ,r,ηcol,hρ,hδ,hr,hη,hcov,?_⟩
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,useCell⟩ := huse i
   refine ⟨ho,hi,hscale,hconstant,hguard,?_⟩
-  intro z hz D diff values derivatives
+  intro z hz «D» diff values derivatives
   apply useCell z hz
-  exact (registeredReferenceShape_column_jet_error j w f rows slots b P first (atMark z) T D diff
+  exact (registeredReferenceShape_column_jet_error j w f rows slots b P first (atMark z) T «D» diff
     (a z) (A₁ z) ηcol hη.le values derivatives).trans hpay
 
 /-- The column discrepancies pay the same original jet price. The
@@ -152,10 +226,10 @@ theorem registered_smooth_installed_sampling_from_columns {pos : 0<n}
     ∃ centers : Finset K, ∃ c : (i : centers) → NativeMarkedCell 96 Z (l i.val).ker (Eu n) S F (Fin n),
     ∃ U : centers → Set K, ∃ ρ δ r ηcol : ℝ, 0 < ρ ∧ 0 < δ ∧ 0 < r ∧ 0 < ηcol ∧ (∀ z : K, ∃ i, z ∈ U i) ∧
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
-      (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
-      (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
+      (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ «D» : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
+      (∀ h, HasFDerivAt (fun y => columns y h) («D» h) (atMark z)) →
       (∀ h, ‖columns (atMark z) h - a z h‖ ≤ ηcol) →
-      (∀ h, ‖D h - A₁ z h‖ ≤ ηcol) →
+      (∀ h, ‖«D» h - A₁ z h‖ ≤ ηcol) →
       ∀ ε : ℝ, |ε| ≤ r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
       ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1 ≤ J → ∀ price : ℝ,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price ≤ δ →
@@ -170,21 +244,14 @@ theorem registered_smooth_installed_sampling_from_columns {pos : 0<n}
     registered_smooth_native_installed_sampling_of_reference_error j metric w f rows base slots ord numbers input A params f₀
       hf₀ t mark banks b e chart color target assign η smoothEta K hK atMark hpos chartMarks observed
       T μ support nominal nominalJet τ sign cover
-  let ηcol := (ρ/2)/(‖L₀‖+1)
-  have hd : 0 < ‖L₀‖+1 := by positivity
-  have hη : 0 < ηcol := div_pos (half_pos hρ) hd
-  have hpay : ‖L₀‖*ηcol ≤ ρ/2 := by
-    have less : ‖L₀‖*ηcol ≤ (‖L₀‖+1)*ηcol := mul_le_mul_of_nonneg_right (by linarith) hη.le
-    apply less.trans_eq
-    dsimp only [ηcol]
-    field_simp [hd.ne']
+  obtain ⟨ηcol,hη,hpay⟩ := registered_column_half_tolerance ‖L₀‖ ρ (norm_nonneg L₀) hρ
   refine ⟨l,seed,hseed,centers,c,U,ρ,δ,r,ηcol,hρ,hδ,hr,hη,hcov,?_⟩
   intro i
   obtain ⟨ho,hi,hscale,hconstant,hguard,hsmooth,useCell⟩ := huse i
   refine ⟨ho,hi,hscale,hconstant,hguard,hsmooth,?_⟩
-  intro z hz D diff values derivatives
+  intro z hz «D» diff values derivatives
   apply useCell z hz
-  exact (registeredReferenceShape_column_jet_error j w f rows slots b P first (atMark z) T D diff
+  exact (registeredReferenceShape_column_jet_error j w f rows slots b P first (atMark z) T «D» diff
     (a z) (A₁ z) ηcol hη.le values derivatives).trans hpay
 
 end CriticalEmbedding.SignedPencils.P04
@@ -192,3 +259,5 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_installed_sampling_from_columns
 
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_smooth_installed_sampling_from_columns
+#print axioms CriticalEmbedding.SignedPencils.P04.registered_column_half_tolerance
+#print axioms CriticalEmbedding.SignedPencils.P04.registeredJetPrimitiveColumns_reconstruction
