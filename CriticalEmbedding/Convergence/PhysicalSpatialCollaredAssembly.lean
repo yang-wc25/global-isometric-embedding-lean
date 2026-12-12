@@ -2812,6 +2812,54 @@ theorem physicalQuarticPacketSolve_of_registered_components
 
 #print axioms physicalQuarticPacketSolve_of_registered_components
 
+/-- Assemble the three registered returns with the actual lower outputs.
+For the uniform five-unit estimate we charge a common bound directly, so
+the four equal charges are counted only once in the block inequalities. -/
+theorem physicalQuarticPacketSolve_of_split_stages
+    {M «ι» κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [Fintype «ι»] [DecidableEq «ι»] [DecidableEq κ]
+    {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis J ℝ F)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : Pos) (hs : (s : ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ)
+    (P : PhysicalFeedbackParameters n r) (p : PhysicalIterationState (n := n) (M := M))
+    (windows : FeedbackMaterialWindows A κ) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {C₂ C₃ C₄ : Type*} [Fintype C₂] [Fintype C₃] [Fintype C₄] :
+    let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r P p windows
+    let m := (B.block (r+1)).grade
+    let price : ℝ := ((5 : ℝ≥0) : ℝ)
+    4 * price ≤ (B.block r).velocityPrice →
+    4 * price + (2 : ℝ)^m * (10 * price^2) ≤ (B.block r).comparisonPrice →
+    ∀ (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m 1 1)
+      (second : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+        primary.selected primary.selected primary.selected 0 C₂)
+      (third : RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+        primary.selected second.output primary.selected 1 C₃),
+      RegisteredSplitStage (q:=q) j dual basis site phase wave r m raw cost
+        primary.selected second.output third.output 2 C₄ →
+      PhysicalQuarticPacketSolve A c s hs B.block g Fstar ((s:ℝ)*μ) r P.β p := by
+  intro site m price velocity comparison primary second third fourth
+  obtain ⟨parts,_⟩ := feedbackComponents_of_split_stages (q:=q) j dual basis site phase wave
+    r m raw cost primary second third fourth
+  let live := site.withMaterialPhases phase wave
+  refine ⟨QuarticPacketFamily.ofWeights parts.weights, ?_⟩
+  intro b z hz
+  change z ∈ live.obs b at hz
+  refine ⟨quarticPacketPrices_of_weightPrices parts.weights live.demand live.reference
+    (live.chart b) z (B.block r) m (Real.sqrt live.amplitude) live.σ live.amplitude live.δ
+    price price (5 : ℝ≥0).property velocity comparison ?_⟩
+  intro i
+  exact (parts.prices i b z hz).some
+
+#print axioms physicalQuarticPacketSolve_of_split_stages
+
 #print axioms ForcingJet.exists_open_neighborhood
 #print axioms PhysicalIterationStandard.exists_collared_spatial_mesh
 #print axioms collaredSpatialMaterialData
