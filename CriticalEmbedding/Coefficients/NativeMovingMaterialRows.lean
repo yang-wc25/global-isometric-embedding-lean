@@ -380,7 +380,10 @@ theorem MaterialKernelPatch.primitive_range (x : ChartSpace) (hx : x∈P.support
 def MaterialKernelPatch.beta (x : ChartSpace) (i : Label) : Cov :=
   materialCovectorInChart «D» raw z P.anchor i (μ x).1.1
 
-def MaterialKernelPatch.mask (x : ChartSpace) (i : Label) : ℝ := modelMaterialMask «D» sf ds μ i x
+def MaterialKernelPatch.mask
+    (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+    (x : ChartSpace) (i : Label) : ℝ :=
+  modelMaterialMask «D» sf ds μ i x
 
 theorem MaterialKernelPatch.measured_rows_smooth (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
