@@ -101,7 +101,7 @@ open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation Marked
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
-local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => (SparseIntegerCharacters.oldRows z)
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
@@ -227,6 +227,17 @@ local notation:max "coef" a:max u:max => EnergyOrientationPatch.coefficient (f :
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 
+-- Carry the two witnesses through the common chart before specializing
+-- to the homology groups, so elimination never unfolds the local models.
+private theorem descendPatchReadings {P Q : Prop} {W U V T : Type*}
+    (read₁ : P → W → U) (read₂ : Q → W → V) (push₀ : U → V)
+    (r₁ : U → T) (r₂ : V → T)
+    (compat : ∀ v, r₂ (push₀ v) = r₁ v)
+    (transport : ∃ (a : P) (b : Q), ∀ w, push₀ (read₁ a w) = read₂ b w) :
+    ∃ (a : P) (b : Q), ∀ w, r₁ (read₁ a w) = r₂ (read₂ b w) := by
+  obtain ⟨a,b,eqv⟩ := transport
+  exact ⟨a,b,fun w => (compat (read₁ a w)).symm.trans (congrArg r₂ (eqv w))⟩
+
 /-- The mark has one value in the original retained parameter costalk,
 for all sphere center, mark basis, pivot, and held frame choices. -/
 theorem retained_marked_coefficient_same (u₁ u₂ : Pol) (H : patch a₁ u₁) (J₀ : patch a₂ u₂)
@@ -235,21 +246,24 @@ theorem retained_marked_coefficient_same (u₁ u₂ : Pol) (H : patch a₁ u₁)
     (μ : Mk) (hit : atMark (energyHemisphereFamily R a₁.val y.1) y.2 μ) :
     let hit' := hemisphere_hit (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂ y hy μ hit
-    ∃ (bad : y∉good a₁) (bad' : φ y∉good a₂),∀ w : markOrientation A₀ K (Fin mDim) (Fin cDim) μ,
+    ∃ (bad : y∉good a₁) (bad' : φ y∉good a₂),∀ w : markOrientation (E := Nrm x) (V := Old x) A₀ K (Fin mDim) (Fin cDim) μ,
       rc a₁ y at₁ cDim (coef a₁ u₁ H y h₁ μ hit bad w)=
       rc a₂ (φ y) at₂ cDim (coef a₂ u₂ J₀ (φ y) h₂ μ hit' bad' w) := by
   intro hit'
-  obtain ⟨bad,bad',eqv⟩ := energy_patch_costalk_change (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
-    hf hs u₁ u₂ H J₀ y hy h₁ h₂ μ hit
-  refine ⟨bad,bad',?_⟩
-  intro w
-  let v : costalk (good a₁) y cDim := coef a₁ u₁ H y h₁ μ hit bad w
-  let v' : costalk (good a₂) (φ y) cDim := coef a₂ u₂ J₀ (φ y) h₂ μ hit' bad' w
-  have pushed : (changeG y hy).push cDim v=v' := eqv w
-  have same := retained_chart_change (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c R hR q opened a₁ a₂ y hy at₁ at₂ cDim v
-  exact same.symm.trans (congrArg (fun u : costalk (good a₂) (φ y) cDim => rc a₂ (φ y) at₂ cDim u) pushed)
+  exact descendPatchReadings
+    (P := (y ∉ good a₁)) (Q := (φ y ∉ good a₂))
+    (W := markOrientation (E := Nrm x) (V := Old x) A₀ K (Fin mDim) (Fin cDim) μ)
+    (U := costalk (good a₁) y cDim) (V := costalk (good a₂) (φ y) cDim)
+    (T := costalk trueGood q cDim)
+    (fun bad w => coef a₁ u₁ H y h₁ μ hit bad w)
+    (fun bad' w => coef a₂ u₂ J₀ (φ y) h₂ μ hit' bad' w)
+    (fun v => (changeG y hy).push cDim v)
+    (fun v => rc a₁ y at₁ cDim v)
+    (fun v => rc a₂ (φ y) at₂ cDim v)
+    (retained_chart_change (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R hR q opened a₁ a₂ y hy at₁ at₂ cDim)
+    (energy_patch_costalk_change (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂ hf hs u₁ u₂ H J₀ y hy h₁ h₂ μ hit)
 
 end Overlap
 
