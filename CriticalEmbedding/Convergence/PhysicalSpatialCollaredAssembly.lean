@@ -3858,7 +3858,9 @@ theorem exists_harmonic_grid_product_price
     · exact (bounds k z active).trans
         (Finset.single_le_sum (fun l _ ↦ hd l) (by simpa using hk : k ∈ Finset.range (N+1)))
     have eq := (notMem_tsupport_iff_eventuallyEq.mp active).iteratedFDeriv ℝ k
-    rw [eq.eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+    rw [eq.eq_of_nhds]
+    change ‖iteratedFDeriv ℝ k (fun _ : X ↦ (0:ℝ)) z‖ ≤ F
+    rw [iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
     exact nn
   obtain ⟨C,hC,buy⟩ := ForcingJet.exists_weighted_composition_price (n := n) (η : X → ℝ) N F (T^N) nn
   refine ⟨C,hC,?_⟩
@@ -3878,7 +3880,9 @@ theorem exists_harmonic_grid_product_price
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   have sg : ContDiffOn ℝ ∞ g O := maximalTransition_contDiffOn (maximal o) (maximal a)
   have opened : IsOpen O := u.isOpen_inter_preimage_symm e.open_source
-  have sr : ContDiffOn ℝ ∞ row O := (sg.sub contDiffOn_const).const_smul _
+  have sr : ContDiffOn ℝ ∞ row O := by
+    change ContDiffOn ℝ ∞ (fun z ↦ (b:ℝ)⁻¹ • (g z - c)) O
+    exact (sg.sub (contDiffOn_const (c := c))).const_smul (b:ℝ)⁻¹
   have regular : ContDiffOn ℝ ∞ gate Ω :=
     (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (maximal a))).contDiffOn.mono target
   have paid : ForcingJet N b Ω Z gate C := by
