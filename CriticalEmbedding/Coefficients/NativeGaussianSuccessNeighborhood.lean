@@ -1,4 +1,7 @@
-import CriticalEmbedding.Coefficients.NativeGaussianOriginalDirections
+import CriticalEmbedding.SignedPencils.P04.PhysicalCubicFailureCharts
+import CriticalEmbedding.Coefficients.RewrittenIntegerWindow
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.Instances.Matrix
 
 /-! Open Gaussian tests on the invariant contraction coordinates of the actual packet. -/
 
@@ -43,19 +46,17 @@ private theorem altFromTriangle_recovers (A : CubicRankMatrix) (skew : A.transpo
   linarith only [neg i i]
 
 private theorem symFromTriangle_cont : Continuous symFromTriangle := by
-  apply continuous_pi
-  intro i
-  apply continuous_pi
-  intro j
-  by_cases x : i.val≤j.val <;> simp only [symFromTriangle,x,dif_true,dif_false]
-  · exact (continuous_apply _).comp (continuous_apply _)
-  · exact (continuous_apply _).comp (continuous_apply _)
+  apply continuous_matrix
+  intro i j
+  by_cases x : i.val≤j.val
+  · simp only [symFromTriangle,dif_pos x]
+    exact (continuous_apply (⟨i.val,Nat.lt_succ_of_le x⟩ : Fin (j.val+1))).comp (continuous_apply j)
+  · simp only [symFromTriangle,dif_neg x]
+    exact (continuous_apply (⟨j.val,by omega⟩ : Fin (i.val+1))).comp (continuous_apply i)
 
 private theorem altFromTriangle_cont : Continuous altFromTriangle := by
-  apply continuous_pi
-  intro i
-  apply continuous_pi
-  intro j
+  apply continuous_matrix
+  intro i j
   by_cases x : i.val<j.val
   · simpa only [altFromTriangle,dif_pos x] using
       ((continuous_apply (⟨i.val,x⟩ : Fin j.val)).comp (continuous_apply j) :
@@ -74,17 +75,15 @@ private theorem evalDual_injective : Injective evalDual := by
   intro u v eq
   apply (Pi.basisFun ℝ Index).ext
   intro i
+  rw [Pi.basisFun_apply]
   exact congrFun eq i
 
 private def altRow (a : CubicAlternatingCoordinates) (v : Vector) : Vector :=
   (altFromTriangle a).transpose.mulVec v
 
-private theorem altRow_cont (v : Vector) : Continuous (fun a => altRow a v) := by
-  apply continuous_pi
-  intro k
-  change Continuous (fun a : CubicAlternatingCoordinates => ∑ i,altFromTriangle a i k*v i)
-  exact continuous_finset_sum _ (fun i _ =>
-    (((continuous_apply k).comp ((continuous_apply i).comp altFromTriangle_cont)).mul continuous_const))
+private theorem altRow_cont (v : Vector) : Continuous (fun a => altRow a v) :=
+  altFromTriangle_cont.matrix_transpose.matrix_mulVec
+    (continuous_const : Continuous (fun _ : CubicAlternatingCoordinates => v))
 
 private theorem altRow_physical {ι : Type*} [Fintype ι] (X F : Matrix ι Index ℂ) (i : Fin 3) (v : Vector) :
     altRow ((physicalCubicTarget X F).2 i) v=evalDual (physicalReadingForms X F i v) := by
@@ -105,8 +104,9 @@ def gaussianSuccessWindow (v : Vector) : Set CubicStructuredTarget :=
 theorem isOpen_gaussianSuccessWindow (v : Vector) : IsOpen (gaussianSuccessWindow v) := by
   have c : Continuous (fun t : CubicStructuredTarget => fun i : Fin 3 => altRow (t.2 i) v) :=
     continuous_pi (fun i => (altRow_cont v).comp ((continuous_apply i).comp continuous_snd))
-  exact (openRealLowerRank _ (symFromTriangle_cont.comp continuous_fst) 9).inter
-    (isOpen_setOfPred_linearIndependent.preimage c)
+  exact (openRealLowerRank (fun t : CubicStructuredTarget => symFromTriangle t.1)
+    (symFromTriangle_cont.comp continuous_fst) 9).inter
+    ((isOpen_setOfPred_linearIndependent (𝕜 := ℝ) (E := Vector) (ι := Fin 3)).preimage c)
 
 theorem gaussianSuccessWindow_physical {ι : Type*} [Fintype ι] (X F : Matrix ι Index ℂ) (v : Vector) :
     physicalCubicTarget X F∈gaussianSuccessWindow v ↔
@@ -133,6 +133,11 @@ theorem gaussianSuccessWindow_ball {ι : Type*} [Fintype ι] (X F : Matrix ι In
   obtain ⟨r,hr,sub⟩ := Metric.mem_nhds_iff.mp ((isOpen_gaussianSuccessWindow v).mem_nhds
     ((gaussianSuccessWindow_physical X F v).2 ⟨rank,hv⟩))
   exact ⟨v,r/2,half_pos hr,(Metric.closedBall_subset_ball (half_lt_self hr)).trans sub⟩
+
+#print axioms gaussianSuccessWindow
+#print axioms isOpen_gaussianSuccessWindow
+#print axioms gaussianSuccessWindow_physical
+#print axioms gaussianSuccessWindow_ball
 
 end Targets
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
