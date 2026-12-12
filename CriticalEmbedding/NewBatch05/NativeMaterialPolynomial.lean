@@ -122,6 +122,7 @@ private def nativeNormalMetric (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb)
     (compatibleSmoothMetric (I := IM) («F» := Amb) (E := Bundle.Trivial M Amb)) hL
 
 local notation "RowModel" q:max => EuclideanSpace ℝ (Fin q)
+set_option quotPrecheck false in
 local notation "Eν" fn:max => (fun x : M => ↥(normalSpace (I := IM) fn x))
 local notation "EZ" fn:max => (pZ : Z → M) *ᵖ (Eν fn)
 local notation "Us" fn:max => (πM : Slow → M) *ᵖ (fun x : M => V x →L[ℝ] (Eν fn) x)
