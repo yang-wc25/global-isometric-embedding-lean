@@ -170,11 +170,14 @@ theorem innerDebit_pulse (x : M) :
         (fun i y _ => fields.2.2.2.1 i y) x (2*Real.pi) := rfl
 
 variable (ord : lo≤hi) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord
+    (fun (i : OldLine n) (y : M×ℝ) => r i (Prod.fst y)) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord
     (fun (i : OldLine n) (y : M×ℝ) => r i (Prod.fst y)) B)
   (q : Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) (pulse : M → Icc (0:ℝ) 1)
 
 local notation "T₀" => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray q pulse
+local notation "T₀Energy" => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B energySpray q pulse
 
 theorem innerDebit_mean (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
     (T₀).RowSeparation H₀ ∧ (T₀).install H₀=H₀ ∧
@@ -191,6 +194,21 @@ theorem innerDebit_mean (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈
   intro A x u v
   rw [←(T₀).family_apply_eq_meanValue H₀ sep,installed]
 
+theorem innerDebit_meanOfEnergy (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
+    (T₀Energy).RowSeparation H₀ ∧ (T₀Energy).install H₀=H₀ ∧
+      ∀ A x (u v : TangentSpace IM x),(T₀Energy).meanValue H₀ A x u v=(H₀).family A x u v := by
+  have sep : (T₀Energy).RowSeparation H₀ := elected_integer_row_separation hn z hz T₀Energy H₀
+    upperSiteLabel d (fundedReceiver «D».name) C (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
+  have outer : (T₀Energy).install outer₀=outer₀ :=
+    SliceCoordinates.electedSlowDebit_closedOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B energySpray
+      ratios rp rt strength (fun _ => 1) energy₀ q pulse
+  have installed : (T₀Energy).install H₀=H₀ :=
+    congrArg (fun H : SlowDebit.FourPartData (Fin «D».beforePulse) (OldLabel n) (Fin («D».beforePulse+1))
+      (PublicMode n) (RetainedSite n («D».beforePulse+1)) M => {H with ordinaryWeight := left₀}) outer
+  refine ⟨sep,installed,?_⟩
+  intro A x u v
+  rw [←(T₀Energy).family_apply_eq_meanValue H₀ sep,installed]
+
 end HistoryCoordinates
 
 variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
@@ -203,6 +221,8 @@ local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => HistoryCoordina
   χ weight weak fields (fun _ _ => 1) ratios p t cost
 local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (historyRawDecode (n := n) q) pulse
+local notation "TreadEnergy" B:arg energySpray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B energySpray (historyRawDecode (n := n) q) pulse
 
 /-- Uniform response prices at the inner debit, before fixing a
 rotation. The response includes all height, immersion and splitting
@@ -219,6 +239,8 @@ abbrev HistoryCoordinates.GraphDebitPrices : Prop :=
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
     (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
@@ -227,9 +249,11 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t:arg => Tread B spray q t
+local notation "ThEnergy" t:arg => TreadEnergy B energySpray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
+variable {energySpray}
 variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((HistoryCoordinates.innerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
@@ -302,6 +326,54 @@ theorem placed_inner_history_reads (hμ : 0<μ) (hn : 100≤n)
     rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh]
     rw [table.2.2 A (e.symm z) (inverseChartDifferential e z v) (inverseChartDifferential e z w)] <;> rfl
 
+def PlacedHistoryReadingsOfEnergy : Prop :=
+  ∀ (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (slope : Fin «D».beforePulse → ℝ)
+    (pulseWidth : Installation.FiniteInstallationFamily.Scale) (pulseSlope : ℝ),
+    let st := realize (n := n) innerData columns initial width slope pulseWidth pulseSlope
+    ∀ doors : ∀ j≤«D».beforePulse,ProjectionDoor (n := n) (st j).F (st (j+1)).F,
+    let prior := st «D».beforePulse
+    let carry := realize_carries innerData columns initial width slope pulseWidth pulseSlope valid doors «D».beforePulse
+    let speed := incomingPulseMark innerData columns initial prior valid carry pulseWidth
+    let τ := fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x)
+    let T := ThEnergy τ
+    T.RowSeparation H₁ ∧ T.install H₁=H₁ ∧
+      (∀ x,SliceCoordinates.sprayPulse lowerₚ upperₚ orderₚ (τ x)=speed x ∧
+        (speed x).val∈Ioo lowerₚ upperₚ ∧
+        (H₁).pulseEnergy x=PulseCompanion.energy (2*Real.pi) (fun t => pulseK innerData columns prior (x,t))) ∧
+      (∀ x (v : TangentSpace IM x),v≠0 →
+        let e := (g.inner x v v-inducedMetric (I := IM) initial x v v-T.meanValue H₁ A x v v)/μ^2
+        0<e ∧ e<η*g₀.inner x v v/μ^2) ∧
+      ∀ (e : OpenPartialHomeomorph M Model) (z v w : Model),
+        let x := e.symm z
+        let L := inverseChartDifferential e z
+        initialSlowDefectCoordinates g ((H₁).family A) physical e z v w =
+          g.inner x (L v) (L w)-T.meanValue H₁ A x (L v) (L w)-inducedMetric (I := IM) initial x (L v) (L w)
+
+/-- Obtain every reading from row separation and the placement, with no
+extra hypothesis about an elected mean or an incoming speed. -/
+theorem placed_inner_history_readsOfEnergy (hμ : 0<μ) (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
+    PlacedHistoryReadingsOfEnergy (hh := hh) (B := B) (energySpray := energySpray) (q := q) (seed := seed) (μ := μ) place := by
+  intro width slope pulseWidth pulseSlope st doors prior carry speed τ T
+  have tableEnergy := innerDebit_meanOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
+    (fun _ _ => 1) ratios rp rt strength orderₚ B energySpray (historyRawDecode (n := n) q) τ hn hz
+  refine ⟨tableEnergy.1,tableEnergy.2.1,?_,?_,?_⟩
+  · intro x
+    refine ⟨sprayPulse_physicalPulseCoordinate _ _,(incomingPulseMark_interior innerData columns initial
+      prior valid carry pulseWidth x).1,?_⟩
+    rw [innerDebit_pulse]
+    exact ((pulseEnergy_from_initial innerData columns initial prior valid carry x (2*Real.pi)).trans
+      (actualGraph_pulse_energy innerData f u physicalHeight s place.immersive place.door weak member₄ x (2*Real.pi))).symm
+  · intro x v hv
+    dsimp only
+    rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh x v v,tableEnergy.2.2 A x v v]
+    have h := place.error x v hv
+    exact ⟨div_pos h.1 (sq_pos_of_pos hμ),(div_lt_div_iff_of_pos_right (sq_pos_of_pos hμ)).2 h.2⟩
+  · intro e z v w
+    dsimp only
+    rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh]
+    rw [tableEnergy.2.2 A (e.symm z) (inverseChartDifferential e z v) (inverseChartDifferential e z w)] <;> rfl
+
 end HistoryCoordinates
 
 local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
@@ -328,8 +400,11 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
 local notation "table" => Th time
+local notation "tableEnergy" => ThEnergy time
 local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean (TerminalFourierData.residualGram table H₁ A x v w) +
   ∑ i ∈ SlowDebit.FourPartData.axes H₁,formalTrigMean (TerminalFourierData.masterGram table H₁ A i x v w))
+local notation "zeroValueEnergy" x:arg v:arg w:arg => (formalTrigMean (TerminalFourierData.residualGram tableEnergy H₁ A x v w) +
+  ∑ i ∈ SlowDebit.FourPartData.axes H₁,formalTrigMean (TerminalFourierData.masterGram tableEnergy H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ State.F (st j))
 local notation "errs" => ActualMetricHistory.stageError moves rows slope
 
@@ -372,6 +447,27 @@ theorem original_elected_terminal_means (hn : 100≤n)
   have endValue := pulse_paid (hh := hh) (place := place) width pulseWidth doors x v w
   have mean := (HistoryCoordinates.innerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength orderₚ B spray (historyRawDecode (n := n) q) time hn hz).2.2 A x v w
+  rw [←mean,Finset.sum_range_succ,prefixValue,endValue]
+  have full : (H₁).ordinary=Finset.univ := rfl
+  simp only [TerminalFourierData.meanValue,full,coeff]
+  change A^2*((∑ i : Fin bCount,ratios i ^ 2 * ((H₁).ordinaryWeight i x)^2 *
+    (mvfderiv IM ((H₁).ordinaryPhase i) x v * mvfderiv IM ((H₁).ordinaryPhase i) x w)) +
+    rp^2 * ((H₁).pulseAmplitude x)^2 * (H₁).pulseEnergy x *
+    (mvfderiv IM (H₁).pulsePhase x v * mvfderiv IM (H₁).pulsePhase x w)) + _ + _ - _ = _
+  ring
+
+theorem original_elected_terminal_meansOfEnergy (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (x : M) (v w : TangentSpace IM x) :
+    (H₁).family A x v w-(∑ j∈Finset.range (bCount+1),rows j x v w)=zeroValueEnergy x v w := by
+  let coeff (i : Fin bCount) := ratios i ^ 2 * ((H₁).ordinaryWeight i x)^2 *
+    (mvfderiv IM ((H₁).ordinaryPhase i) x v * mvfderiv IM ((H₁).ordinaryPhase i) x w)
+  have prefixValue : (∑ j∈Finset.range bCount,rows j x v w)=A^2*∑ i,coeff i := by
+    rw [←Fin.sum_univ_eq_sum_range (fun j => rows j x v w) bCount,Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => ordinary_paid (place := place) width pulseWidth x v w i)
+  have endValue := pulse_paid (hh := hh) (place := place) width pulseWidth doors x v w
+  have mean := (HistoryCoordinates.innerDebit_meanOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
+    (fun _ _ => 1) ratios rp rt strength orderₚ B energySpray (historyRawDecode (n := n) q) time hn hz).2.2 A x v w
   rw [←mean,Finset.sum_range_succ,prefixValue,endValue]
   have full : (H₁).ordinary=Finset.univ := rfl
   simp only [TerminalFourierData.meanValue,full,coeff]
@@ -435,6 +531,51 @@ theorem original_terminal_balance_for_map (terminalMap : M → CriticalEmbedding
       (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
   ring
 
+theorem original_elected_prefix_balanceOfEnergy (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (hA : 0<A) (hord : ∀ i,0<ratios i) (hp : 0<rp) (ht : 0<rt)
+    (x : M) (v w : TangentSpace IM x) :
+    (originalResidual g (moves (bCount+1)) x v w-zeroValueEnergy x v w)/αt^2 =
+      (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
+        ∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w := by
+  have hs (i : ℕ) (hi : i<bCount+1) : 0<slope i := by
+    by_cases h : i<bCount
+    · simpa only [historySlope,dif_pos h] using mul_pos hA (hord ⟨i,h⟩)
+    · have e : i=bCount := by omega
+      subst i
+      simpa [historySlope] using mul_pos hA hp
+  have balance := ActualMetricHistory.normalized_original_residual g moves rows slope (bCount+1) αt
+    (mul_pos hA ht) hs x v w
+  have remaining := original_elected_terminal_meansOfEnergy (hh := hh) (place := place)
+    (seed := seed) (energySpray := energySpray) (q := q) width pulseWidth doors hn hz x v w
+  have initialValue : originalResidual g (moves 0) x v w=g₀.inner x v w-inducedMetric (I := IM) u x v w := by
+    rw [moves_zero (place := place) width pulseWidth]
+    exact place.tensor x v w
+  rw [initialValue] at balance
+  calc
+    _ = originalResidual g (moves (bCount+1)) x v w/αt^2-(zeroValueEnergy x v w)/αt^2 := sub_div _ _ _
+    _ = _ := by rw [balance,←remaining]; ring
+
+/-- The scaled error identity depends only on the Gram increment from the last map. -/
+theorem original_terminal_balance_for_mapOfEnergy (terminalMap : M → CriticalEmbedding.E (criticalDim n))
+    (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (hA : 0<A) (hord : ∀ i,0<ratios i) (hp : 0<rp) (ht : 0<rt)
+    (x : M) (v w : TangentSpace IM x) :
+    let err := (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-
+      zeroValueEnergy x v w)/αt^2
+    originalResidual g terminalMap x v w/αt^2 =
+      (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
+        (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
+  intro err
+  have h := original_elected_prefix_balanceOfEnergy (hh := hh) (place := place) (seed := seed)
+    (energySpray := energySpray) (q := q) width pulseWidth doors hn hz hA hord hp ht x v w
+  rw [←h]
+  change (g.inner x v w-inducedMetric (I := IM) terminalMap x v w)/αt^2 =
+    ((g.inner x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w)-_) / αt^2 -
+      (inducedMetric (I := IM) terminalMap x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-_) / αt^2
+  ring
+
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
   (LinearIsometryEquiv.toLinearIsometry (inventoryGraphCoordinates «D» h₇))
   (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
@@ -466,8 +607,12 @@ local notation "paidStrength" => (fun i : Fin (bCount+1) => Fin.lastCases (fun x
   (fun j : Fin bCount => physicalDonorWeight χ upperSiteLabel strength (Fin.castSucc j)) i)
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
+local notation "invoiceEnergy" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
+  tableEnergy lastLift paidPhase paidStrength
 local notation "lastFunded" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
   (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice (moves (bCount+1)) terminalWidth αt strength
+local notation "lastFundedEnergy" => terminalInstalledMap tableEnergy H₁ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoiceEnergy (moves (bCount+1)) terminalWidth αt strength
 
 /-- The physical terminal update contains the actual carried main
 columns, the installed funded copies and the tangent primitive on the
@@ -483,6 +628,18 @@ theorem original_funded_terminal_balance (hn : 100≤n)
         (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
   exact original_terminal_balance_for_map (hh := hh) (place := place) (seed := seed)
     (spray := spray) (q := q) width pulseWidth doors lastFunded hn hz hA hord hp ht x v w
+
+theorem original_funded_terminal_balanceOfEnergy (hn : 100≤n)
+    (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (hA : 0<A) (hord : ∀ i,0<ratios i) (hp : 0<rp) (ht : 0<rt)
+    (x : M) (v w : TangentSpace IM x) :
+    let err := (inducedMetric (I := IM) lastFundedEnergy x v w-inducedMetric (I := IM) (moves (bCount+1)) x v w-
+      zeroValueEnergy x v w)/αt^2
+    originalResidual g lastFundedEnergy x v w/αt^2 =
+      (g₀.inner x v w-inducedMetric (I := IM) u x v w-(H₁).family A x v w)/αt^2 -
+        (∑ i∈Finset.range (bCount+1),(slope i/αt)^2*errs i x v w)-err := by
+  exact original_terminal_balance_for_mapOfEnergy (hh := hh) (place := place) (seed := seed)
+    (energySpray := energySpray) (q := q) width pulseWidth doors lastFundedEnergy hn hz hA hord hp ht x v w
 
 #print axioms original_elected_terminal_means
 #print axioms original_elected_prefix_balance

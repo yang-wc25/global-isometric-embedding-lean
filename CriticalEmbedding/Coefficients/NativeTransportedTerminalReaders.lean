@@ -297,6 +297,8 @@ local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => innerDebit «D�
   χ weight weak fields (fun _ _ => 1) ratios p t cost
 local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (terminalRawDecode (n := n) q) pulse
+local notation "TreadEnergy" B:arg energySpray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B energySpray (terminalRawDecode (n := n) q) pulse
 
 
 abbrev solvedWindow (e : ℝ) : Prop :=
@@ -313,6 +315,8 @@ abbrev solvedWindow (e : ℝ) : Prop :=
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
     (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
@@ -321,9 +325,11 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t:arg => Tread B spray q t
+local notation "ThEnergy" t:arg => TreadEnergy B energySpray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
+variable {energySpray}
 variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((innerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
@@ -365,6 +371,7 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
 local notation "table" => Th time
+local notation "tableEnergy" => ThEnergy time
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
@@ -425,6 +432,29 @@ theorem carried_harmonics_smooth
     (terminalRawDecode (n := n) q) time ht i a
   exact ⟨transport (fun x => (table).cosAccel i x a) pair.1,
     transport (fun x => (table).sinAccel i x a) pair.2⟩
+
+theorem carried_harmonics_smoothOfEnergy
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hs : 0<strength) (solved : solvedWindow «D» raw z m ρ θ d ds δ C code ε) :
+    (∀ j : Fin (bCount+1),ContMDiff IM 𝓘(ℝ,Target) ∞ (fun x => fundedTerminalNamedAxis (lastLift x) j)) ∧
+    ∀ (i : OldLine n) (a : Fin 2),
+      ContMDiff IM 𝓘(ℝ,Target) ∞ (fun x => fundedTerminalWeakReader (lastLift x) ((tableEnergy).cosAccel i x a)) ∧
+      ContMDiff IM 𝓘(ℝ,Target) ∞ (fun x => fundedTerminalWeakReader (lastLift x) ((tableEnergy).sinAccel i x a)) := by
+  have φ := contMDiff_pi_module_iff.mp solved.2.1
+  have amp (j : Fin bCount) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((innerData).amplitude j) :=
+    physicalDonorWeight_smooth χ regular ranged upperSiteLabel hs j.castSucc
+  obtain ⟨named,transport⟩ := realized_funded_terminal_readers_smooth innerData f u physicalHeight s place.smooth
+    (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2)
+    fields.2.2.2.2.1 width α pulseWidth αp doors (inventoryGraphCoordinates «D» h₇) refSmooth refImm amp (fun i => φ i.castSucc)
+    fields.1 fields.2.2.2.2.2 contMDiff_const (φ (Fin.last bCount))
+  have ht := normalized_incoming_smooth innerData columns initial prior valid carry pulseWidth fields.1 (φ (Fin.last bCount))
+  refine ⟨named,?_⟩
+  intro i a
+  have pair := elected_slice_harmonics_smoothOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B energySpray
+    (terminalRawDecode (n := n) q) time ht i a
+  exact ⟨transport (fun x => (tableEnergy).cosAccel i x a) pair.1,
+    transport (fun x => (tableEnergy).sinAccel i x a) pair.2⟩
 
 end HistoryCoordinates
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
