@@ -121,8 +121,8 @@ local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.elect
 
 local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
-local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
-  ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
+local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lowerₚ) (hi := upperₚ) (code := code) b «D» raw z m ρ sf θ d ds δ C ε orderₚ radius₁ B imm q
 local notation "Units" B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
 local notation "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
@@ -144,11 +144,13 @@ local notation "Reads" spray:arg q:arg => OriginalGaussianReads («D» := «D»)
   (weight := weight) (weak := weak) (fields := fields) spray q
 
 def GaussianMaterialProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
-  ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
+  ∃ E : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε,
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) (lo := lowerₚ) (hi := upperₚ) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
           ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
@@ -200,10 +202,10 @@ theorem OriginalGaussianReads.terminal_history (reads : Reads spray p)
     {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M Model)
     (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set Model)
     (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target) :
-    FixedRotationGraphProgram (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (K := K)
+    FixedRotationGraphProgram (B := B) (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (K := K)
       (g := g) (g₀ := g₀) (h₇ := h₇) (s := s) (dist := dist) (cb := cb) (db := db)
       (lim := lim) (χ := χ) (weight := weight) (weak := weak) (fields := fields) :=
-  buy_fixed_rotation (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (maximal := maximal)
+  buy_fixed_rotation (B := B) (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (maximal := maximal)
     (K := K) (compact := compact) (within := within) prices reads
 
 def NamedGaussianGraphFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ)

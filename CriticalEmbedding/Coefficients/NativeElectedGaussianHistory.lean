@@ -117,21 +117,21 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
   (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set Model)
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
 
-local notation "History" spray:arg q:arg => FixedRotationGraphProgram
-  (hh := hh) (seed := seed) (spray := spray) (q := q) (chart := chart) (K := K)
+local notation:max "History" cols:arg spr:arg p₀:arg => FixedRotationGraphProgram
+  (B := cols) (hh := hh) (seed := seed) (spray := spr) (q := p₀) (chart := chart) (K := K)
   (g := g) (g₀ := g₀) (h₇ := h₇) (s := s) (dist := dist) (cb := cb) (db := db)
   (lim := lim) (χ := χ) (weight := weight) (weak := weak) (fields := fields)
 
 local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
 
-local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
-  ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
+local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lowerₚ) (hi := upperₚ) (code := code) b «D» raw z m ρ sf θ d ds δ C ε orderₚ radius₁ B imm q
 
 local notation "UnitRotation" B:arg q:arg => (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B q y i)=1)
 
 local notation "Full" B:arg spray:arg imm:arg q:arg => (Regular B q imm ∧ Rotation B q imm ∧
-  UnitRotation B q ∧ History spray q)
+  UnitRotation B q ∧ History B spray q)
 
 local notation "SignedAtlas" B:arg imm:arg q:arg sign:arg r:arg κ:arg => MovingSignedFloorAtlas b «D» raw z m
   ρ sf θ d ds ε δ C code g orderₚ radius₁ B imm q sign r κ
@@ -152,11 +152,13 @@ theorem elected_gaussian_graph_history
     {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (rotations : RotatedRegularOriginalMean b «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm)
     (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
-    ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
+    ∃ E : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε,
       ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) (lo := lowerₚ) (hi := upperₚ) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
       ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
         ∃ q∈U,∃ p∈U,extra p ∧ Full B spray imm p ∧ MaterialPairRegular z (f := f) orderₚ radius₁ B p ∧
