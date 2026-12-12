@@ -75,7 +75,9 @@ private theorem rawParameterSubmersion {A B X V : Type*}
   have native := subm (pick p) hp
   let G := fun q : B => F (q,p.2)
   change Surjective (fderiv ℝ (G ∘ e) p.1)
-  rw [(native.1.comp p.1 e.toContinuousLinearMap.hasFDerivAt).fderiv]
+  have hd : fderiv ℝ (G ∘ e) p.1 = (fderiv ℝ G (e p.1)).comp e.toContinuousLinearMap :=
+    (native.1.comp p.1 e.toContinuousLinearMap.hasFDerivAt).fderiv
+  rw [hd]
   exact native.2.comp e.surjective
 
 private theorem columnRank {X V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -113,9 +115,13 @@ private theorem mapThroughCoordinates {X V W : Type*}
     {A : Submodule ℝ X} {B : Submodule ℝ V} {C : Submodule ℝ W}
     (first : A.map e.toLinearMap=B) (second : B.map f.toLinearMap=C) :
     A.map (e.trans f).toLinearMap=C := by
-  rw [show (e.trans f).toLinearMap=f.toLinearMap.comp e.toLinearMap from rfl,
-    ←Submodule.map_map,first]
-  exact second
+  rw [← second, ← first]
+  ext y
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    exact ⟨e x,⟨x,hx,rfl⟩,rfl⟩
+  · rintro ⟨v,⟨x,hx,rfl⟩,rfl⟩
+    exact ⟨x,hx,rfl⟩
 
 private theorem pushOntoAlong {X Y Z : Type*} (e : X → Y) (F : X → Z) (G : Y → Z)
     (onto : Surjective F) (read : ∀ x,F x=G (e x)) : Surjective G := by
@@ -274,6 +280,35 @@ def materialGraphRead (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B
 
 local notation "Graph" => materialGraphRead z (f := f)
 
+section ChartConditions
+
+variable {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+
+private abbrev invertibleChartBlock (A : X →L[ℝ] Y) (hA : Surjective A) (T : X →L[ℝ] Y) : Prop :=
+  (supportedKernelRightBlock (supportedRankKernelChartOperator A hA T)).IsInvertible
+
+private abbrev chartKernelImage {Z : Type*} [AddCommGroup Z] [Module ℝ Z]
+    (A : X →L[ℝ] Y) (hA : Surjective A) (T : X →L[ℝ] Y)
+    (e : X ≃ₗ[ℝ] Z) (K : Submodule ℝ Z) : Prop :=
+  (supportedKernelParametrization A hA T).range.map e.toLinearMap = K
+
+private abbrev chartGraphDimension (A : X →L[ℝ] Y) : ℕ :=
+  Module.finrank ℝ (A.ker →L[ℝ] A.kerᗮ)
+
+private abbrev smoothChartRead {A V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (F : A → V) (U : Set A) : Prop := ContDiffOn ℝ ∞ F U
+
+private abbrev chartReadSubmersion {A T V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (F : A × T → V) (U : Set (A × T)) : Prop :=
+  ∀ p∈U, let G := fun q => F (q,p.2)
+    HasFDerivAt G (fderiv ℝ G p.1) p.1 ∧ Surjective (fderiv ℝ G p.1)
+
+end ChartConditions
+
+set_option maxHeartbeats 580000 in
 /-- One actual moving chart. Its transported kernel is the original residual
 kernel. Both the normalized and original pulse values may lie at endpoints. -/
 structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
@@ -301,15 +336,12 @@ structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ →
   compression : Raw × ChartSpace → domain →L[ℝ] Nrm (μ center.2).1.1
   center_onto : Surjective (compression center)
   compression_smooth : ContDiffOn ℝ ∞ compression (univ ×ˢ support)
-  pivot : ∀ p∈source,(supportedKernelRightBlock
-    (supportedRankKernelChartOperator (compression center) center_onto (compression p))).IsInvertible
-  kernel_eq : ∀ p (hp : p∈source),
-    ((supportedKernelParametrization (compression center) center_onto (compression p)).range).map
-      (heldCoord p.2 (within_support p hp)).toLinearMap=(MC radius B p.1 (sprayMark ord (μ p.2))).ker
-  dim : Module.finrank ℝ ((compression center).ker →L[ℝ] (compression center).kerᗮ)=n*(n-1)
-  smooth : ContDiffOn ℝ ∞ (Graph ord radius B μ center domain compression center_onto) source
-  submersive : ∀ p∈source,let F := fun q => Graph ord radius B μ center domain compression center_onto (q,p.2)
-    HasFDerivAt F (fderiv ℝ F p.1) p.1 ∧ Surjective (fderiv ℝ F p.1)
+  pivot : ∀ p∈source, invertibleChartBlock (compression center) center_onto (compression p)
+  kernel_eq : ∀ p (hp : p∈source), chartKernelImage (compression center) center_onto
+    (compression p) (heldCoord p.2 (within_support p hp)) (MC radius B p.1 (sprayMark ord (μ p.2))).ker
+  dim : chartGraphDimension (compression center) = n*(n-1)
+  smooth : smoothChartRead (Graph ord radius B μ center domain compression center_onto) source
+  submersive : chartReadSubmersion (Graph ord radius B μ center domain compression center_onto) source
 
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
@@ -339,8 +371,9 @@ private theorem materialCompressionRead (ord : lo≤hi) (radius : OldLine n → 
     Stress.Phase1.compression_apply _ _ _ _ _ _ _ _]
   have h := spray_compression_eq (f := f) «D» raw z m ρ sf θ d ds ε δ C code
     ord v ((Ωat B radius ord) q v.1) (norm q v.1) w
-  simpa only [Finset.sum_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] using h
+  simp only [Finset.sum_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.comp_apply,Submodule.subtypeL_apply] at h
+  exact h
 
 /-- The signed kernel used by the physical atlas transports to the original
 material weak kernel at the very same raw coefficient table. -/
@@ -476,7 +509,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
       obtain ⟨opSmooth,hopen,hcenter,hpivot,hsmooth,hder,hker⟩ := regular i
-      refine ⟨{ domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
+      refine ⟨{
+        domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
         mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
         within_support := fun p hp => (hDU i hp).2,
         anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
