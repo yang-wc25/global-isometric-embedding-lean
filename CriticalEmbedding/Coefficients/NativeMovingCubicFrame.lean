@@ -8,6 +8,9 @@ Transporting the graph of the compression recovers the residual kernel
 inside this very space of forms. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -23,6 +26,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -34,6 +39,78 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+private theorem kernelInFormCoordinates {E F G H : Type*}
+    [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
+    [AddCommMonoid G] [Module ℝ G] [AddCommMonoid H] [Module ℝ H]
+    (S : Submodule ℝ E) (a : E ≃ₗ[ℝ] F) (b : E ≃ₗ[ℝ] G) (L : F →ₗ[ℝ] H)
+    (kernel : S.map a.toLinearMap = L.ker) :
+    S.map b.toLinearMap = (L.comp (a.toLinearMap.comp b.symm.toLinearMap)).ker := by
+  ext Q
+  constructor
+  · rintro ⟨w,hw,rfl⟩
+    change L (a (b.symm (b w))) = 0
+    rw [b.symm_apply_apply]
+    change a w ∈ L.ker
+    rw [← kernel]
+    exact ⟨w,hw,rfl⟩
+  · intro hQ
+    have ht : a (b.symm Q) ∈ L.ker := hQ
+    rw [← kernel] at ht
+    obtain ⟨w,hw,eq⟩ := ht
+    have same : w = b.symm Q := a.injective eq
+    exact ⟨w,hw,(congrArg b same).trans (b.apply_symm_apply Q)⟩
+
+private def bilinearPull {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) :
+    OrdinaryBilinearForm X →L[ℝ] OrdinaryBilinearForm Z :=
+  let read := (ContinuousLinearMap.compL ℝ Z X ℝ).flip T
+  ((ContinuousLinearMap.compL ℝ Z X (Z →L[ℝ] ℝ)).flip T).comp
+    ((ContinuousLinearMap.compL ℝ X (X →L[ℝ] ℝ) (Z →L[ℝ] ℝ)) read)
+
+private theorem bilinearPull_apply {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) (Q : OrdinaryBilinearForm X) (u v : Z) :
+    bilinearPull T Q u v=Q (T u) (T v) := rfl
+
+private theorem dualSpan_of_frame {I U V : Type*} [AddCommMonoid U] [Module ℝ U]
+    [AddCommMonoid V] [Module ℝ V] (e : U ≃ₗ[ℝ] V)
+    (row : I → Module.Dual ℝ U) (read : I → Module.Dual ℝ V) (L : Set I)
+    (value : ∀ i u,read i (e u)=row i u) (hs : Submodule.span ℝ (row '' L)=⊤) :
+    Submodule.span ℝ (read '' L)=⊤ := by
+  let push : Module.Dual ℝ U →ₗ[ℝ] Module.Dual ℝ V := e.symm.toLinearMap.dualMap
+  have epi : Surjective push := by
+    intro h
+    refine ⟨h.comp e.toLinearMap,LinearMap.ext fun v => ?_⟩
+    have eq := congrArg h (e.apply_symm_apply v)
+    exact eq
+  have eq (i : I) : push (row i)=read i := by
+    ext v
+    obtain ⟨u,rfl⟩ := e.surjective v
+    change row i (e.symm (e u))=read i (e u)
+    rw [e.symm_apply_apply,value]
+  have image : push '' (row '' L)=read '' L := by
+    ext t
+    constructor
+    · rintro ⟨_,⟨i,hi,rfl⟩,rfl⟩
+      exact ⟨i,hi,(eq i).symm⟩
+    · rintro ⟨i,hi,rfl⟩
+      exact ⟨row i,⟨i,hi,rfl⟩,eq i⟩
+  rw [←image,←Submodule.map_span,hs,Submodule.map_top]
+  exact LinearMap.range_eq_top.mpr epi
+
+private theorem rangeAfterCoordinates {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] (coord : X ≃L[ℝ] Y)
+    (F : X →L[ℝ] Z) (param : Y →L[ℝ] Z) (atCoord : ∀ x, F x = param (coord x)) :
+    F.range = param.range := by
+  apply Submodule.ext
+  intro w
+  constructor
+  · rintro ⟨x,rfl⟩
+    exact ⟨coord x,(atCoord x).symm⟩
+  · rintro ⟨y,rfl⟩
+    refine ⟨coord.symm y,?_⟩
+    rw [atCoord,coord.apply_symm_apply]
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -41,9 +118,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
-local notation "Arr" => FourColumnFamily n Amb
+
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
@@ -60,63 +135,22 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
 
 open CategoryTheory
 open scoped Manifold
 
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
-
-local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
+
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
-private def bilinearPull {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) :
-    OrdinaryBilinearForm X →L[ℝ] OrdinaryBilinearForm Z :=
-  let read := (ContinuousLinearMap.compL ℝ Z X ℝ).flip T
-  ((ContinuousLinearMap.compL ℝ Z X (Z →L[ℝ] ℝ)).flip T).comp
-    ((ContinuousLinearMap.compL ℝ X (X →L[ℝ] ℝ) (Z →L[ℝ] ℝ)) read)
-
-private theorem bilinearPull_apply {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) (Q : OrdinaryBilinearForm X) (u v : Z) :
-    bilinearPull T Q u v=Q (T u) (T v) := rfl
 
 /-- Re-express the actual unordered stress tensor in the fixed chart dual. -/
 def materialPencilRead : Primitives →L[ℝ] OrdinaryBilinearForm Cov :=
@@ -170,7 +204,7 @@ theorem MaterialKernelPatch.cubic_inputs (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) 
   have base : MapsTo (Prod.fst : ChartSpace × Velocities P → ChartSpace) U P.support := fun _ hp => hp.1
   exact ⟨P.open_support.prod isOpen_univ,contDiffOn_const.clm_comp (frame.comp contDiff_fst.contDiffOn base),
     fun i => (hs i).comp contDiff_fst.contDiffOn base,fun i => (hm i).comp contDiff_fst.contDiffOn base,
-    fun p hp => ⟨P.within_support (materialRawDecode p.1,p.2) hp,mem_univ _⟩⟩
+    fun p hp => ⟨P.within_support (materialRawDecode (n := n) p.1,p.2) hp,mem_univ _⟩⟩
 
 def MaterialKernelPatch.materialForm (p : ChartSpace × Velocities P) :
     P.domain →ₗ[ℝ] LinearMap.BilinForm ℝ Cov where
@@ -186,7 +220,9 @@ theorem MaterialKernelPatch.materialForm_apply (p : ChartSpace × Velocities P) 
     P.materialForm b p w u v=P.cubicOperator b p w u v := rfl
 
 theorem MaterialKernelPatch.materialForm_symmetric (p : ChartSpace × Velocities P) (w : P.domain) (u v : Cov) :
-    P.materialForm b p w u v=P.materialForm b p w v u := materialStress_symm _ _ _
+    P.materialForm b p w u v=P.materialForm b p w v u :=
+  materialStress_symm (P.primitive b p.1 w)
+    ((modelCotangentBasis b).equivFun u) ((modelCotangentBasis b).equivFun v)
 
 theorem MaterialKernelPatch.materialForm_injective (p : ChartSpace × Velocities P) (hp : p.1∈P.support) :
     Injective (P.materialForm b p) := by
@@ -239,31 +275,6 @@ def maskedFormSquare {X : Type*} [AddCommGroup X] [Module ℝ X]
   map_add' Q T := by change s*(Q.val a a+T.val a a)=_; rw [mul_add]
   map_smul' c Q := by change s*(c*Q.val a a)=c*(s*Q.val a a); ring
 
-private theorem dualSpan_of_frame {I U V : Type*} [AddCommMonoid U] [Module ℝ U]
-    [AddCommMonoid V] [Module ℝ V] (e : U ≃ₗ[ℝ] V)
-    (row : I → Module.Dual ℝ U) (read : I → Module.Dual ℝ V) (L : Set I)
-    (value : ∀ i u,read i (e u)=row i u) (hs : Submodule.span ℝ (row '' L)=⊤) :
-    Submodule.span ℝ (read '' L)=⊤ := by
-  let push : Module.Dual ℝ U →ₗ[ℝ] Module.Dual ℝ V := e.symm.toLinearMap.dualMap
-  have epi : Surjective push := by
-    intro h
-    refine ⟨h.comp e.toLinearMap,LinearMap.ext fun v => ?_⟩
-    exact congrArg h (e.apply_symm_apply v)
-  have eq (i : I) : push (row i)=read i := by
-    ext v
-    obtain ⟨u,rfl⟩ := e.surjective v
-    change row i (e.symm (e u))=read i (e u)
-    rw [e.symm_apply_apply,value]
-  have image : push '' (row '' L)=read '' L := by
-    ext t
-    constructor
-    · rintro ⟨_,⟨i,hi,rfl⟩,rfl⟩
-      exact ⟨i,hi,(eq i).symm⟩
-    · rintro ⟨i,hi,rfl⟩
-      exact ⟨row i,⟨i,hi,rfl⟩,eq i⟩
-  rw [←image,←Submodule.map_span,hs,Submodule.map_top]
-  exact LinearMap.range_eq_top.mpr epi
-
 /-- In the chart form range the actual measured square is precisely the
 functional used by the optional-row floor on the original kernel. -/
 theorem MaterialKernelPatch.form_square_on_frame (p : ChartSpace × Velocities P) (hp : p.1∈P.support)
@@ -279,7 +290,7 @@ theorem MaterialKernelPatch.form_square_on_frame (p : ChartSpace × Velocities P
 /-- Every retained set of at least the prescribed size spans the complete
 dual of the actual space of stress forms on this material chart. -/
 theorem MaterialKernelPatch.forms_erased_span (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
-    {κ : ℝ} (hκ : 0<κ) (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ)
+    {κ : ℝ} (hκ : 0<κ) (floor : OriginalOptionalFloor (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ)
     (p : ChartSpace × Velocities P) (hp : p.1∈P.support) (L : Finset Label)
     (count : (31*n+9)/10≤L.card) :
     Submodule.span ℝ ((fun i => maskedFormSquare (P.materialForm b p).range
@@ -312,24 +323,8 @@ theorem MaterialKernelPatch.form_kernel_graph (p : Raw×ChartSpace) (hp : p∈P.
     let fallback := supportedKernelParametrization (P.compression P.center) P.center_onto (P.compression p)
     fallback.range.map (P.formEquiv b mark hx).toLinearMap=(P.formCompression b p.1 mark hx).ker := by
   intro mark hx graph
-  let toForms := P.formEquiv b mark hx
-  let toOld := P.heldCoord p.2 hx
-  have actual : graph.range.map toOld.toLinearMap=(MC radius B p.1 (sprayMark ord (μ p.2))).ker :=
-    P.kernel_eq p hp
-  ext Q
-  constructor
-  · rintro ⟨w,hw,rfl⟩
-    change MC radius B p.1 (sprayMark ord (μ p.2)) (toOld (toForms.symm (toForms w)))=0
-    rw [toForms.symm_apply_apply]
-    change toOld w∈(MC radius B p.1 (sprayMark ord (μ p.2))).ker
-    rw [←actual]
-    exact ⟨w,hw,rfl⟩
-  · intro hQ
-    have ht : toOld (toForms.symm Q)∈(MC radius B p.1 (sprayMark ord (μ p.2))).ker := hQ
-    rw [←actual] at ht
-    obtain ⟨w,hw,eq⟩ := ht
-    have same : w=toForms.symm Q := toOld.injective eq
-    exact ⟨w,hw,(congrArg toForms same).trans (toForms.apply_symm_apply Q)⟩
+  exact kernelInFormCoordinates graph.range (P.heldCoord p.2 hx) (P.formEquiv b mark hx)
+    (MC radius B p.1 (sprayMark ord (μ p.2))).toLinearMap (P.kernel_eq p hp)
 
 /-- Ordering a basis of the original kernel preserves its graph and the
 residual space, for every ordering of all its coordinates. The displayed
@@ -347,20 +342,19 @@ theorem MaterialKernelPatch.ordered_form_kernel_graph {I₀ : Type*} [Fintype I�
     sectionMap.range.map (P.materialForm b s).rangeRestrict=(P.formCompression b p.1 s hx).ker := by
   intro base split slope F s hx
   let param := supportedKernelParametrization base P.center_onto (P.compression p)
-  have atCoord (x : I₀ → ℝ) : F x=param (coord x) := rfl
-  have ran : F.range=param.range := by
-    ext w
-    constructor
-    · rintro ⟨x,rfl⟩
-      exact ⟨coord x,(atCoord x).symm⟩
-    · rintro ⟨y,rfl⟩
-      refine ⟨coord.symm y,?_⟩
-      rw [atCoord,coord.apply_symm_apply]
+  have ran : F.range=param.range := rangeAfterCoordinates coord F param (fun _ => rfl)
   rw [ran]
   exact P.form_kernel_graph b p hp v
 
 end ActualPencil
 
+#print axioms materialPencilRead_eval
+#print axioms materialPencilRead_injective
+#print axioms MaterialKernelPatch.materialForm_apply
+#print axioms MaterialKernelPatch.materialForm_symmetric
+#print axioms MaterialKernelPatch.materialForm_injective
+#print axioms MaterialKernelPatch.form_square_on_frame
+#print axioms MaterialKernelPatch.formCompression_onto
 #print axioms MaterialKernelPatch.cubic_inputs
 #print axioms MaterialKernelPatch.materialForm_original
 #print axioms MaterialKernelPatch.forms_erased_span
