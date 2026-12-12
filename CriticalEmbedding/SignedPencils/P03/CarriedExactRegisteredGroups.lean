@@ -120,7 +120,7 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ radius>0, ∃ elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))),
       (∀ᵐ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-        sprayPoint∈Metric.closedBall 0 radius → sprayPoint∈elected) ∧
+        sprayPoint∈Metric.closedBall (0 : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))) radius → sprayPoint∈elected) ∧
       ∀ Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1,
       ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
       let center := atlas.center i
@@ -269,7 +269,7 @@ theorem native_carried_exact_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ radius>0, ∃ elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))),
       (∀ᵐ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-        sprayPoint∈Metric.closedBall 0 radius → sprayPoint∈elected) ∧
+        sprayPoint∈Metric.closedBall (0 : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))) radius → sprayPoint∈elected) ∧
       ∀ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)), ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
       let center := atlas.center i
       let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
