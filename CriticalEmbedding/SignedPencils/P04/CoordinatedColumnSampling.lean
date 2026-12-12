@@ -84,12 +84,12 @@ theorem registered_columns_joint_shape_jet_smooth
   have hc : ContDiffAt ℝ ∞ (fun w => registeredDataColumns (data w)) z := contDiffAt_pi.mpr hcolumns
   have hl : ContDiffAt ℝ ∞ leading z := contDiffAt_pi.mpr hleading
   have hpi : ContDiffAt ℝ ∞ (fun w => ContinuousLinearMap.pi (leading w)) z :=
-    (registeredColumnJetAssembly (n := n) (q := q)).contDiffAt.comp z hl
+    (registeredColumnJetAssembly (n := n) (q := q)).contDiff.contDiffAt.comp z hl
   have hfull : (fun w => (data w).full j) = (fun w => L (registeredDataColumns (data w))) :=
     funext fun w => registeredDataColumns_full (data w) j b T (basis w) (output w)
   refine ⟨?_,contDiffAt_const.clm_comp hpi⟩
   rw [hfull]
-  exact L.contDiffAt.comp z hc
+  exact L.contDiff.contDiffAt.comp z hc
 
 /-- Elect one original raw coefficient and the complete smooth signed
 Haar source from the actual registered columns. Both signs, when included
