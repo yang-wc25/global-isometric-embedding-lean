@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMaterialDirectionRanks
+import CriticalEmbedding.SignedPencils.P03.AnalyticCubicFailureCharts
 import Mathlib.Analysis.Analytic.Uniqueness
 
 /-! # Analytic frames of the actual direction pencil
@@ -10,6 +11,9 @@ The same integer-label determinant can then be evaluated at all points
 of that patch. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
@@ -71,7 +75,10 @@ theorem analytic_kernel_basis_chart (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
       e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
   have cont : ContinuousAt z u := continuousAt_pi.mpr fun i => (raw i u base).continuousAt
   have live : ∀ᶠ v in 𝓝 u,v∈openPivot ∧ LinearIndependent ℝ (z v) :=
-    (op.mem_nhds base).and (cont.eventually (isOpen_setOfPred_linearIndependent.mem_nhds li))
+    by
+      have hi := cont.eventually (isOpen_setOfPred_linearIndependent.mem_nhds li)
+      filter_upwards [op.mem_nhds base, hi] with y hy hli
+      exact ⟨hy,hli⟩
   obtain ⟨U,sub,hU,hu⟩ := mem_nhds_iff.mp live
   refine ⟨U,z,hU,hu,recover,fun i v hv => raw i v (sub hv).1,?_⟩
   intro v hv hdim
@@ -89,7 +96,7 @@ theorem analytic_kernel_basis_chart (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
       Submodule.subtype_apply,e.apply_symm_apply] using (sub hv).2)
   have card : Fintype.card κ=finrank ℝ (M v).ker := (Module.finrank_eq_card_basis b).symm.trans hdim.symm
   let frame := Basis.mk indep (indep.span_eq_top_of_card_eq_finrank' card).ge
-  exact ⟨frame,fun i => by simp [frame,b']⟩
+  exact ⟨frame,fun i => by simp [frame,b',e]⟩
 
 end CoordinatePencil
 
@@ -100,6 +107,9 @@ variable {X E J κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDi
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
 
+private local instance minorFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance minorKernelGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+
 /-- The ordered determinant is analytic at the same point as both real
 frame readings. Its entries contain precisely the fixed physical mask and
 mixed and diagonal evaluations on the chosen original labels. -/
@@ -107,18 +117,7 @@ theorem original_masked_minor_analytic (β : J → X) (mask : J → ℝ) (σ : C
     (q : T → κ → CubicKernelCoordinates C.ker) (v : T → Fin 2 → CubicKernelCoordinates X)
     (p : T) (hq : ∀ i,AnalyticAt ℝ (fun t => q t i) p) (hv : ∀ i,AnalyticAt ℝ (fun t => v t i) p) :
     AnalyticAt ℝ (fun y => (continuedCubicMatrix W C β mask σ (q y) (v y)).det) p := by
-  have entry (i k : CubicRow κ) : ContDiffAt ℝ ω
-      (fun t => continuedCubicMatrix W C β mask σ (q t) (v t) i k) p := by
-    let F := fixedLabelReading W C (β (σ k))
-    exact contDiffAt_const.mul (((F.contDiff.contDiffAt.comp p (hq i.2.1).contDiffAt).clm_apply (hv i.1).contDiffAt).mul
-      ((F.contDiff.contDiffAt.comp p (hq i.2.2).contDiffAt).clm_apply contDiffAt_const))
-  simp_rw [Matrix.det_apply]
-  apply Finset.univ.analyticAt_fun_sum
-  intro s _
-  have product := Finset.univ.analyticAt_fun_prod (fun i _ => (entry (s i) i).analyticAt)
-  rcases Int.units_eq_one_or (Equiv.Perm.sign s) with hs | hs
-  · simpa [hs,Units.smul_def] using product
-  · simpa [hs,Units.smul_def] using product.neg
+  exact analyticAt_continuedCubicMinor W C β mask p σ q v hq hv
 
 end Determinant
 
@@ -129,6 +128,8 @@ variable {X E J κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDi
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
 private local instance formGroup {T : Type*} [AddCommGroup T] [Module ℝ T]
     (S : Submodule ℝ (LinearMap.BilinForm ℝ T)) : AddCommGroup S := Module.addCommMonoidToAddCommGroup ℝ
+
+private local instance frameKernelGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Coefficients of the two selected right vectors can remain fixed as
 both right and left bases are moved within their own kernel charts. -/
@@ -142,7 +143,7 @@ theorem decode_rightFrameCombination (u : X) (R : Basis κ ℝ (rightAt W C u))
       (cubicKernelCoordinatesEquiv X).symm (rightFrameCombination r a ν) := by
   change (rightAt W C u).subtype (∑ i,a ν i • R i)=
     (cubicKernelCoordinatesEquiv X).symm (∑ i,a ν i • r i)
-  simp only [map_sum,map_smul,Submodule.subtype_apply,realize]
+  simp only [_root_.map_sum,map_smul,Submodule.subtype_apply,realize]
 
 /-- Vanishing of all continued determinants is exactly the original
 all-pairs failure at an equal-rank point. In particular one nonzero
@@ -175,6 +176,7 @@ theorem actual_failure_iff_continued_minors (β : J → X) (mask : J → ℝ) (u
     have ev : MvPolynomial.eval (coordinatesOfRightPair (rightFrameCombination R a)) p=0 := eq.symm.trans (vanish σ a)
     have right (ν) : rightPairOfCoordinates (coordinatesOfRightPair (rightFrameCombination R a)) ν=
         rightPairOfCoordinates t ν := (rightPairOfCoordinates_repr _ ν).trans (en ν)
+    change MvPolynomial.eval t p ≠ 0 at ht
     apply ht
     simpa only [p,maskedCubicMinor_eval_real,right] using ev
 
@@ -206,6 +208,9 @@ theorem analytic_original_minor_chart (β : J → X) (mask : J → ℝ) (u : X)
 
 end PhysicalEntries
 
+private def chartBasisOfRank (V : Type*) [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] {k : ℕ} (h : finrank ℝ V = k) : Basis (Fin k) ℝ V :=
+  Module.finBasisOfFinrankEq ℝ V h
 
 section BadLocus
 
@@ -257,11 +262,16 @@ theorem actual_bad_charts_of_dense_good (β : J → X) (mask : J → ℝ)
     (leftAt_finrank_eq_rightAt_of_square W C square (φ t)).trans (exactRank t ht)
   have localCharts (x : U) : ∃ V : Set (RealChartSpace d),IsOpen V ∧ x.val∈V ∧
       smoothImagesIn (S V) univ (fun k => k<d) := by
-    let L := Module.finBasisOfFinrankEq ℝ (leftAt W C (φ x.val)) (leftRank x.val x.property)
-    let R := Module.finBasisOfFinrankEq ℝ (rightAt W C (φ x.val)) (exactRank x.val x.property)
+    letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+    letI : AddCommGroup (leftAt W C (φ x.val)) := Module.addCommMonoidToAddCommGroup ℝ
+    let L := chartBasisOfRank (leftAt W C (φ x.val)) (leftRank x.val x.property)
+    let R := chartBasisOfRank (rightAt W C (φ x.val)) (exactRank x.val x.property)
     obtain ⟨N,q,r',openN,inN,analyticMinor,reads⟩ := analytic_original_minor_chart W C β mask (φ x.val) L R
     have «near» : ∀ᶠ t in 𝓝 x.val,t∈U ∧ φ t∈N :=
-      (openU.mem_nhds x.property).and ((analytic _ x.property).continuousAt.eventually (openN.mem_nhds inN))
+      by
+        have hN := (analytic _ x.property).continuousAt.eventually (openN.mem_nhds inN)
+        filter_upwards [openU.mem_nhds x.property,hN] with t ht ht'
+        exact ⟨ht,ht'⟩
     obtain ⟨δ,hδ,sub⟩ := Metric.mem_nhds_iff.mp «near»
     let V := Metric.ball x.val δ
     have base : x.val∈V := Metric.mem_ball_self hδ
@@ -283,11 +293,11 @@ theorem actual_bad_charts_of_dense_good (β : J → X) (mask : J → ℝ)
   have all : U⊆⋃ j : U,V j := fun t h => mem_iUnion.mpr ⟨⟨t,h⟩,here ⟨t,h⟩⟩
   obtain ⟨L,count,sub⟩ := (HereditarilyLindelofSpace.isLindelof U).elim_countable_subcover V openV all
   letI : Countable L := count.to_subtype
-  have cover := smoothImagesIn.iUnion (fun j : L => covers j.val)
+  have cover := smoothImagesIn.iUnion (s := fun j : L => S (V j.val)) (fun j => covers j.val)
   obtain ⟨M,c,hM,hit⟩ := cover
-  refine ⟨M,c.to_subtype,⟨{m := fun i => i.val.1,Z := fun i => i.val.2.1,bad := fun i => i.val.2.2,
-    differentiable := fun i => (hM i.val i.property).2.2.1.differentiableOn (by simp),
-    dim_lt := fun i => (hM i.val i.property).1,covers := ?_}⟩⟩
+  refine ⟨↥M,c.to_subtype,⟨⟨fun i => i.val.1,fun i => i.val.2.1,fun i => i.val.2.2,
+    fun i => (hM i.val i.property).2.2.1.differentiableOn (by simp),
+    fun i => (hM i.val i.property).1,?_⟩⟩⟩
   intro y hy bad
   obtain ⟨j,hj,hv⟩ := mem_iUnion₂.mp (sub hy)
   have mem : φ y∈⋃ i : L,S (V i.val) := mem_iUnion.mpr ⟨⟨j,hj⟩,y,⟨hv,bad⟩,rfl⟩
@@ -306,6 +316,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -324,9 +336,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
-local notation "Arr" => FourColumnFamily n Amb
+
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
@@ -342,69 +352,31 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "EC" => EnergyColumnSpace Amb
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
 
 open CategoryTheory
 open scoped Manifold
 
-local notation "Pulse" => Icc (0:ℝ) 1
-local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
-local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
-local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver «D».name
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
-
-local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
+
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-
-local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n («D».beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
-
+local notation "Runtime" => NativeMainlineGeometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
 open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -412,28 +384,20 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKernelPatch.center P)
-local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
-local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
-local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-
-
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
-local notation "CotAt" s:arg => (TangentSpace IM (Prod.fst (Prod.fst (μ (Prod.fst s)))) →L[ℝ] ℝ)
-local notation "Original" s:arg => originalHeldForms (Prod.fst (Prod.fst (μ (Prod.fst s))))
-  (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (Kmark s))
-local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-local notation "Charge" => (13603*(Nat.sqrt n+1))
 
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- The bad charts for the actual raw, actual marked compression, and
 actual registered integer mask. Every analytic subpatch is tested again
@@ -460,15 +424,20 @@ theorem MaterialKernelPatch.original_intrinsic_cubic_bad_charts
         Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ U I) := by
   intro W hs C₀ rank schur
   obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  apply actual_bad_charts_of_dense_good W C₀ _ _ (square.trans dimX.symm) U openU φ analytic rank
+  apply actual_bad_charts_of_dense_good (r := 96) (d := Dim₄) W C₀ (P.cubicBeta s) (P.cubicMask s)
+    (square.trans dimX.symm) U openU φ analytic rank
   intro V openV nonempty inside
   exact P.good_cubic_point b g tail imm geom q s hq second onto pivot fiber V openV nonempty φ
     (fun t ht => (analytic t (inside ht)).contDiffAt.contDiffWithinAt)
     (fun t ht => immersed t (inside ht)) (fun t ht => normed t (inside ht))
     (fun t ht => rank t (inside ht)) (fun t ht => schur t (inside ht))
 
-end Patch
+end MaterialPatchProofs
 
+#print axioms analytic_kernel_basis_chart
+#print axioms original_masked_minor_analytic
+#print axioms decode_rightFrameCombination
+#print axioms actual_bad_charts_of_dense_good
 #print axioms original_kernel_graph_analytic
 #print axioms actual_failure_iff_continued_minors
 #print axioms analytic_original_minor_chart

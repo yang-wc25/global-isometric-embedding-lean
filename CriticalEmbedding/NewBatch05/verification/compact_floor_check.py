@@ -13,7 +13,7 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() els
 ut28src=base/'PrescribedMetricFloor.lean'; ut28obj=object_path.with_name('PrescribedMetricFloor.olean'); plan=base/'COMPACT_METRIC_FLOOR_PLAN.md'
 up={'UT28_source':sha(ut28src),'UT28_object':sha(ut28obj),'plan':sha(plan)}
 assert up=={'UT28_source':'4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79','UT28_object':'716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7','plan':'eef359ce349e1abf0271f2396b47f622b44b731ef6221f8ba8b2cecd0c2a67ea'}
-tag='compact-metric-floor-'+stage+'-'+grade;log=outdir/(tag+'.log');rec=outdir/(tag+'.json');snapshot=outdir/'attempt-sources'/('CompactMetricFloor'+('Reader' if stage=='reader' else '')+'-'+grade+'.lean')
+tag='compact-metric-floor-'+stage+'-'+grade;log=outdir/(tag+'.log');rec=outdir/(tag+'.json');snapshot=outdir/'attempt-sources'/('CompactMetricFloor'+('Reader' if stage=='reader' else '')+'-'+grade+'.lean.snapshot')
 assert not log.exists() and not rec.exists() and not snapshot.exists();before={'producer_source':sha(source),'reader_source':sha(reader),'producer_object':sha(object_path)};snapshot.write_bytes((source if stage=='source' else reader).read_bytes())
 if stage=='source':
   assert not object_path.is_file();cmd=[str(lean),'-j1','-DwarningAsError=true','-o',str(object_path),str(source.relative_to(repo))]

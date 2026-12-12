@@ -14,7 +14,7 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() els
 up={}
 for name in modules:
   d=repo/'.lake/build/lib/lean/CriticalEmbedding/Stress';o=d/(name+'.olean');t=d/(name+'.trace');lr=outdir/('prescribed-floor-dep-'+name.lower()+'-01.json');s=repo/('CriticalEmbedding/Stress/'+name+'.lean'); receipt=json.loads(lr.read_text());assert receipt['exit_code']==0 and receipt['target_after']['.olean']==sha(o) and receipt['target_after']['.trace']==sha(t) and not receipt['lake_trace']['synthetic'];up[name]={'source_sha256':sha(s),'olean_sha256':sha(o),'lake_trace_sha256':sha(t)}
-tag='prescribed-metric-floor-'+stage+'-'+grade;log=outdir/(tag+'.log');rec=outdir/(tag+'.json');snapshot=outdir/'attempt-sources'/('PrescribedMetricFloor'+('Reader' if stage=='reader' else '')+'-'+grade+'.lean')
+tag='prescribed-metric-floor-'+stage+'-'+grade;log=outdir/(tag+'.log');rec=outdir/(tag+'.json');snapshot=outdir/'attempt-sources'/('PrescribedMetricFloor'+('Reader' if stage=='reader' else '')+'-'+grade+'.lean.snapshot')
 assert not log.exists() and not rec.exists() and not snapshot.exists();before={'producer_source':sha(source),'reader_source':sha(reader),'producer_object':sha(object_path)};snapshot.write_bytes((source if stage=='source' else reader).read_bytes())
 if stage=='source':
   assert not object_path.is_file();cmd=[str(lean),'-j1','-DwarningAsError=true','-o',str(object_path),str(source.relative_to(repo))]

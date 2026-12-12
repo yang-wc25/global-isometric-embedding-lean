@@ -19,8 +19,12 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import uuid
 from pathlib import Path
+
+from lean_targets import lake_target, lean_name
 
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "yang-wc25/global-isometric-embedding-lean")
 BUILD_BRANCH = "colab-builds"
@@ -66,7 +70,9 @@ def verify_output(steps, queried, final=False):
         if len(rows) != out.count("depends on axioms:"):
             return "Incomplete axiom report"
         for row in set(rows):
-            extra = {a.strip() for a in row.split(",")} - STANDARD_AXIOMS
+            # pp.universes prints the universe parameter on polymorphic axioms.
+            extra = {a.strip() for a in row.split(",")} - STANDARD_AXIOMS - {
+                "Classical.choice.{u}", "Quot.sound.{u}"}
             if extra:
                 return f"Nonstandard axioms: {sorted(extra)}"
     if queried:
@@ -237,12 +243,44 @@ def find_release_by_tag_or_name(tag: str):
     return None
 
 
+def cache_asset(assets, name):
+    """An interrupted rotation can leave the canonical name temporarily absent."""
+    usable = [a for a in assets if a.get("state") == "uploaded" and a.get("size", 0) > 0]
+    exact = next((a for a in usable if a["name"] == name), None)
+    return exact or max((a for a in usable if re.fullmatch(
+        re.escape(name) + r"\.previous-\d+", a["name"])), key=lambda a: a["id"], default=None)
+
+
+def rotate_cache(assets, name, uploaded, expected_name, size):
+    """Keep the previous good asset downloadable even if promotion fails."""
+    if (uploaded.get("name") != expected_name or uploaded.get("state") != "uploaded"
+            or uploaded.get("size") != size or size <= 0 or type(uploaded.get("id")) is not int):
+        raise RuntimeError("Staged cache was not completely uploaded")
+    base = f"/repos/{REPO_SLUG}/releases/assets/"
+    old = cache_asset(assets, name)
+    moved = old and old["name"] == name
+    if moved:
+        gh_api("PATCH", base + str(old["id"]), {"name": f"{name}.previous-{old['id']}"})
+    try:
+        promoted = gh_api("PATCH", base + str(uploaded["id"]), {"name": name})
+        if (promoted.get("id") != uploaded["id"] or promoted.get("name") != name
+                or promoted.get("state") != "uploaded" or promoted.get("size") != size):
+            raise RuntimeError("Failed to confirm the new cache")
+    except Exception:
+        if moved:
+            gh_api("PATCH", base + str(old["id"]), {"name": name})
+        raise
+    for a in assets:
+        if old and a["id"] != old["id"] and a["name"] == f"{name}.previous-{a['id']}":
+            gh_api("DELETE", base + str(a["id"]))
+
+
 def cmd_download_release(args):
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     rel = find_release_by_tag_or_name(args.tag)
     if not rel:
         raise RuntimeError(f"Release '{args.tag}' not found in {REPO_SLUG}")
-    asset = next((a for a in rel.get("assets", []) if a.get("name") == args.asset), None)
+    asset = cache_asset(rel.get("assets", []), args.asset)
     if not asset:
         raise RuntimeError(f"Asset '{args.asset}' not found in release '{args.tag}'")
     aid = asset["id"]
@@ -252,10 +290,12 @@ def cmd_download_release(args):
     t0 = time.time()
     run_cmd([
         "curl", "-fSL", "--retry", "3", "--retry-delay", "2",
-        "-H", f"Authorization: Bearer {tok}",
+        "-H", "@-",
         "-H", "Accept: application/octet-stream",
         url, "-o", str(out_p),
-    ], timeout=600)
+    ], timeout=600, input_bytes=f"Authorization: Bearer {tok}\n".encode())
+    if out_p.stat().st_size != asset["size"]:
+        raise RuntimeError("Incomplete cache download")
     mb = out_p.stat().st_size / 1024 / 1024
     print(f"[gh-worker] Downloaded {args.asset} ({mb:.1f} MB) in {time.time()-t0:.1f}s -> {out_p}", flush=True)
 
@@ -263,8 +303,8 @@ def cmd_download_release(args):
 def cmd_upload_release(args):
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     src_p = Path(args.file)
-    if not src_p.exists():
-        raise RuntimeError(f"Upload file not found: {src_p}")
+    if not src_p.is_file() or not src_p.stat().st_size:
+        raise RuntimeError(f"Empty or missing upload: {src_p}")
     rel = find_release_by_tag_or_name(args.tag)
     if not rel:
         rel = gh_api("POST", f"/repos/{REPO_SLUG}/releases", {
@@ -275,21 +315,20 @@ def cmd_upload_release(args):
             "prerelease": True,
         })
     release_id = rel["id"]
-    for a in rel.get("assets", []):
-        if a.get("name") == args.asset:
-            gh_api("DELETE", f"/repos/{REPO_SLUG}/releases/assets/{a['id']}")
-            print(f"[gh-worker] Deleted previous asset {args.asset} (id={a['id']})", flush=True)
-    url = f"https://uploads.github.com/repos/{REPO_SLUG}/releases/{release_id}/assets?name={args.asset}"
+    if not rel.get("draft"):
+        raise RuntimeError("Cache rotation requires a draft release")
+    staged = args.asset + ".pending-" + uuid.uuid4().hex
+    url = f"https://uploads.github.com/repos/{REPO_SLUG}/releases/{release_id}/assets?" + urllib.parse.urlencode({"name": staged})
     t0 = time.time()
-    run_cmd([
+    _, response, _ = run_cmd([
         "curl", "-fSL", "--retry", "3", "--retry-delay", "2",
         "-X", "POST",
-        "-H", f"Authorization: Bearer {tok}",
+        "-H", "@-",
         "-H", "Content-Type: application/octet-stream",
         "-T", str(src_p),
-        "-o", "/tmp/gh_upload_resp.json",
         url,
-    ], timeout=900)
+    ], timeout=900, input_bytes=f"Authorization: Bearer {tok}\n".encode())
+    rotate_cache(rel.get("assets", []), args.asset, json.loads(response), staged, src_p.stat().st_size)
     mb = src_p.stat().st_size / 1024 / 1024
     print(f"[gh-worker] Uploaded {args.asset} ({mb:.1f} MB) in {time.time()-t0:.1f}s to release {release_id}", flush=True)
 
@@ -770,7 +809,7 @@ def cmd_build(args):
                 if p.exists():
                     data = p.read_bytes()
                     compiled_inputs[p.relative_to(repo).as_posix()] = {"bytes": len(data), "git_blob_sha": blob_sha(data)}
-            cmd = "lake build " + " ".join(safe_targets)
+            cmd = "lake build " + " ".join(map(lake_target, safe_targets))
             res = sh_budget(cmd, repo, deadline, timeout=2400)
             steps.append(res)
             if res["exit_code"] != 0:
@@ -799,9 +838,7 @@ def cmd_build(args):
             imports = {t.lstrip("+").split(":", 1)[0] for t in safe_targets}
             if not imports:
                 imports.add("CriticalEmbedding")
-            # Lake accepts path components containing hyphens. Lean imports quote them.
-            lines = ["import " + ".".join(f"«{s}»" if "-" in s else s for s in m.split("."))
-                     for m in sorted(imports)]
+            lines = [f"import {lean_name(m)}" for m in sorted(imports)]
             if final:
                 lines.insert(0, "import Lean")
             for decl in axioms:
