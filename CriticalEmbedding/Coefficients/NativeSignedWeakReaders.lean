@@ -38,9 +38,9 @@ private theorem lift_from_held {V : Type*} {W : Type*}
     ∃! e : Fin h → ℝ,(∀ Q,∑ i,e i*F Q i=L Q) ∧ weakNormalCovector names basis e=weakCov := by
   intro F
   have kill (t : F.ker) : L t.val=0 := by
-    have h := t.property
-    change t.val∈(packetStratumRows names basis G R).ker at h
-    rw [packetStratumRows_ker] at h
+    have h : t.val ∈ G.ker ⊓ R.ker :=
+      (congrArg (fun K : Submodule ℝ V => t.val ∈ K)
+        (packetStratumRows_ker names basis G R)).mp t.property
     have zero : R t.val=0 := h.2
     exact (held ⟨t.val,h.1⟩).symm.trans ((congrArg weakCov zero).trans (map_zero weakCov))
   obtain ⟨e,rep,unique⟩ := (packetNormalCoefficient_iff F (packetStratumRows_onto names basis G R gonto ronto) L).mpr kill
@@ -232,7 +232,7 @@ theorem MaterialKernelPatch.physicalWeakReading_apply (q : Parameter) (s : Chart
 independent on the original reference-normal fiber. -/
 theorem MaterialKernelPatch.physicalWeakReading_independent (q : Parameter) (s : ChartSpace × Vel)
     (hs : s.1∈P.support) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x))
-    (onto : Surjective (C₀ q s hs imm)) {ι : Type*} (u : ι → Cov)
+    (onto : Surjective (C₀ q s hs imm)) {«ι» : Type*} (u : «ι» → Cov)
     (v : ∀ i,rightAt (Forms s) (C₀ q s hs imm) (u i))
     (ind : LinearIndependent ℝ (fun i => weakReading (Forms s) (C₀ q s hs imm) onto (u i) (v i))) :
     LinearIndependent ℝ (fun i => P.physicalWeakReading b q s hs imm onto (u i) (v i)) := by
