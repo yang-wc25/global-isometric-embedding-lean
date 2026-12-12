@@ -42,6 +42,37 @@ theorem originalDirectionOperator_ker (u : X) : (op u).ker=rightAt W C u := by
   change coord (pencilAt W C u b)=0 ↔ pencilAt W C u b=0
   exact (coord).map_eq_zero_iff
 
+private theorem radial_plane_lift {F T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] (A : X →L[ℝ] F) (N : F →L[ℝ] T) (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ) (hu : piv.read u = 1)
+    (radial : N (A u) = 0) (onP : Surjective (N.comp (A.comp P.subtypeL))) :
+    Surjective (N.comp (A.comp piv.read.ker.subtypeL)) := by
+  intro y
+  obtain ⟨v,hv⟩ := onP y
+  refine ⟨⟨(v:X) - piv.read (v:X) • u, ?_⟩, ?_⟩
+  · change piv.read ((v:X) - piv.read (v:X) • u) = 0
+    simp [hu]
+  · change N (A ((v:X) - piv.read (v:X) • u)) = y
+    rw [map_sub, map_smul, map_sub, map_smul, radial, smul_zero, sub_zero]
+    exact hv
+
+set_option maxHeartbeats 1400000 in
+private theorem pencil_normal_lift {T : Type*}
+    [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
+    (V : X →L[ℝ] (X →L[ℝ] T)) (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
+    (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (V u)).comp (V.comp P.subtypeL))) :
+    Surjective ((rankQNormalBlock (V u)).comp (V.comp piv.read.ker.subtypeL)) := by
+  let B := V u
+  exact radial_plane_lift (X := X) (F := X →L[ℝ] T) (T := B.ker →L[ℝ] B.rangeᗮ)
+    V (rankQNormalBlock B) P u piv hu (rankQBlockD_self B) onP
+
+set_option maxHeartbeats 1400000 in
+private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
+    (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL))) :
+    Surjective ((rankQNormalBlock (op u)).comp ((op).comp piv.read.ker.subtypeL)) :=
+  pencil_normal_lift (X := X) (T := Y) (op) P u piv hu onP
+
+#print axioms normalized_plane_onto
+
 end Operators
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
@@ -146,6 +177,14 @@ theorem graph_evaluation_normal_surjective (F : (K × H) →L[ℝ] Y) (sur : Sur
 
 end Graph
 
+private theorem directionChainRule {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (f : X → Y) (g : Y → Z) (x : X) (df : X →L[ℝ] Y) (dg : Y →L[ℝ] Z)
+    (hg : HasFDerivAt g dg (f x)) (hf : HasFDerivAt f df x) :
+    HasFDerivAt (fun t => g (f t)) (dg.comp df) x :=
+  hg.comp x hf
+
 section Moving
 
 variable {p : ℕ} {K H Y Z : Type*}
@@ -242,7 +281,8 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
   have dSlice := dN.comp z.1 di
   have dAt : HasFDerivAt (rankQSchur B) (rankQNormalBlock B) (C (z.1,z.2)) :=
     rankQSchur_hasFDerivAt_self B
-  have dSchur := dAt.comp z.1 dc
+  have dSchur := directionChainRule (fun u : Par => C (u,z.2)) (rankQSchur B) z.1
+    (V.comp (fderiv ℝ sl z.1)) (rankQNormalBlock B) dAt dc
   change HasFDerivAt (fun u : Par => normal (u,z.2)) ((fderiv ℝ normal z).comp L) z.1 at dSlice
   change HasFDerivAt (fun u : Par => normal (u,z.2))
     ((rankQNormalBlock B).comp (V.comp (fderiv ℝ sl z.1))) z.1 at dSchur
@@ -484,6 +524,78 @@ local notation "Runtime" =>
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section DirectionPatch
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 150000
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance directionBilinearGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance directionBilinearSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance directionOperatorGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance directionOperatorSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private def directionCoordinates (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] : V ≃L[ℝ] CubicKernelCoordinates V :=
+  (cubicKernelCoordinatesEquiv V).toContinuousLinearEquiv
+
+private def directionDualEquiv (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] :
+    Module.Dual ℝ X ≃ₗ[ℝ] CubicKernelCoordinates (X →L[ℝ] ℝ) :=
+  (LinearMap.toContinuousLinearMap : Module.Dual ℝ X ≃ₗ[ℝ] (X →L[ℝ] ℝ)).trans
+    (directionCoordinates (X →L[ℝ] ℝ)).toLinearEquiv
+
+private def directionApply (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    X →L[ℝ] OrdinaryBilinearForm X →L[ℝ] (X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ)
+
+private def directionEvaluation {A W X T : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (out : (X →L[ℝ] ℝ) →L[ℝ] T) (split : A →L[ℝ] W)
+    (frame : W →L[ℝ] OrdinaryBilinearForm X) (u : X) : A →L[ℝ] T :=
+  out.comp ((directionApply X u).comp (frame.comp split))
+
+private theorem directionCompositionSmooth {Z A W V Y T : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (out : Y →L[ℝ] T) (split : A →L[ℝ] W) (U : Set Z)
+    (frame : Z → W →L[ℝ] V) (read : Z → V →L[ℝ] Y)
+    (sf : ContDiffOn ℝ ∞ frame U) (sr : ContDiffOn ℝ ∞ read U) :
+    ContDiffOn ℝ ∞ (fun z => out.comp ((read z).comp ((frame z).comp split))) U :=
+  contDiffOn_const.clm_comp (sr.clm_comp (sf.clm_comp contDiffOn_const))
+
+private theorem directionPostSmooth {Z X Y : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L : X →L[ℝ] Y) (u : Z → X) (U : Set Z) (su : ContDiffOn ℝ ∞ u U) :
+    ContDiffOn ℝ ∞ (fun z => L (u z)) U :=
+  L.contDiff.comp_contDiffOn su
+
+private theorem directionEvaluationSmooth {Z A W X T : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (out : (X →L[ℝ] ℝ) →L[ℝ] T) (split : A →L[ℝ] W) (U : Set Z)
+    (frame : Z → W →L[ℝ] OrdinaryBilinearForm X) (u : Z → X)
+    (sf : ContDiffOn ℝ ∞ frame U) (su : ContDiffOn ℝ ∞ u U) :
+    ContDiffOn ℝ ∞ (fun z => directionEvaluation out split (frame z) (u z)) U :=
+  directionCompositionSmooth (V := OrdinaryBilinearForm X) (Y := X →L[ℝ] ℝ)
+    out split U frame (fun z => directionApply X (u z)) sf
+    (directionPostSmooth (Z := Z) (X := X) (Y := OrdinaryBilinearForm X →L[ℝ] (X →L[ℝ] ℝ))
+      (directionApply X) u U su)
+
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -507,13 +619,14 @@ local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 private def directionOutput : (Cov →L[ℝ] ℝ) ≃L[ℝ] DOut :=
-  (cubicKernelCoordinatesEquiv (Cov →L[ℝ] ℝ)).toContinuousLinearEquiv
+  directionCoordinates (Cov →L[ℝ] ℝ)
 
 /-- The full held evaluation on an ordinary moving coordinate chart. -/
 def MaterialKernelPatch.directionFull (y : Host) :
     (ModelKer P × (ModelKer P)ᗮ) →L[ℝ] DOut :=
-  (directionOutput (n := n)).toContinuousLinearMap.comp
-    ((ContinuousLinearMap.apply ℝ (Cov →L[ℝ] ℝ) y.2).comp ((P.cubicOperator b (y.1,0)).comp (Split P).toContinuousLinearMap))
+  directionEvaluation (X := Cov) (W := P.domain) (T := DOut)
+    (directionOutput (n := n)).toContinuousLinearMap (Split P).toContinuousLinearMap
+    (P.cubicOperator b (y.1,0)) y.2
 
 private theorem MaterialKernelPatch.direction_ranks (q : Parameter) (s : Point P)
     (hq : (q,s.1)∈P.rawSource) (u : Cov) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
@@ -526,18 +639,18 @@ private theorem MaterialKernelPatch.direction_ranks (q : Parameter) (s : Point P
       finrank ℝ (materialGraphEvaluation F₀ g₀).range=finrank ℝ ((kernelForm W C₀).flip u).range := by
   intro W hs C₀ F₀ g₀
   let split := Split P
-  let i := (P.formEquiv b s hs).toLinearMap.comp split.toContinuousLinearMap.toLinearMap
-  let c := (LinearMap.toContinuousLinearMap : (Module.Dual ℝ Cov) ≃ₗ[ℝ] (Cov →L[ℝ] ℝ)).trans
-    (directionOutput (n := n)).toLinearEquiv
+  let i : (ModelKer P × (ModelKer P)ᗮ) →ₗ[ℝ] W :=
+    (P.formEquiv b s hs).toLinearMap.comp split.toContinuousLinearMap.toLinearMap
+  let c := directionDualEquiv Cov
   have full (x) : F₀ x=c ((W.subtype.flip u) (i x)) := rfl
   refine ⟨read_rank_represented F₀.toLinearMap (W.subtype.flip u) i
     ((P.formEquiv b s hs).surjective.comp split.surjective) c full,?_⟩
   let inc := (ContinuousLinearMap.id ℝ (ModelKer P)).prod g₀
-  let read := i.comp inc.toLinearMap
+  let read : ModelKer P →ₗ[ℝ] W := i.comp inc.toLinearMap
   have eq : read.range=C₀.ker := by
     let G := supportedKernelParametrization (BaseOp P) P.center_onto
       (P.compression (materialRawDecode (n := n) q,s.1))
-    refine (LinearMap.range_comp (P.formEquiv b s hs).toLinearMap G.toLinearMap).trans ?_
+    refine (LinearMap.range_comp G.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
     exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
       (P.cubicCompression_ker b q s hs imm).symm
   exact readRankOnKernel (S := C₀.ker) (materialGraphEvaluation F₀ g₀).toLinearMap
@@ -573,12 +686,13 @@ theorem MaterialKernelPatch.ae_original_direction_bill
   have into : MapsTo toPoint U (P.support ×ˢ univ) := fun z hz =>
     ⟨P.within_support (materialRawDecode (n := n) z.1,z.2.1) hz,mem_univ _⟩
   have smPoint : ContDiff ℝ ∞ toPoint := (contDiff_fst.comp contDiff_snd).prodMk contDiff_const
-  have frame := (P.cubic_inputs b hf hflag hsite).2.1.comp smPoint.contDiffOn into
+  have frame : ContDiffOn ℝ ∞ (fun z : Parameter × Host => P.cubicOperator b (toPoint z)) U :=
+    (P.cubic_inputs b hf hflag hsite).2.1.comp smPoint.contDiffOn into
   have fullSm : ContDiffOn ℝ ∞ (fun z : Parameter × Host => P.directionFull b z.2) U := by
     have d : ContDiff ℝ ∞ (fun z : Parameter × Host => z.2.2) := contDiff_snd.comp contDiff_snd
-    exact contDiffOn_const.clm_comp
-      ((((ContinuousLinearMap.apply ℝ (Cov →L[ℝ] ℝ)).contDiff.comp d).contDiffOn).clm_comp
-        (frame.clm_comp contDiffOn_const))
+    exact directionEvaluationSmooth (X := Cov) (W := P.domain) (T := DOut)
+      (directionOutput (n := n)).toContinuousLinearMap (Split P).toContinuousLinearMap U
+      (fun z => P.cubicOperator b (toPoint z)) (fun z => z.2.2) frame d.contDiffOn
   have good := ae_material_graph_direction_bill (p := Module.finrank ℝ Raw) U
     (P.directionFull b) slope (op.preimage projSm.continuous)
     fullSm slopeSm vertical
@@ -832,6 +946,20 @@ private theorem smoothRadialSlot {A T X Y : Type*}
   exact (ev.contDiff.comp_contDiffOn hd).clm_comp hf
 
 set_option synthInstance.maxSize 4096 in
+/-- Evaluate the two diagonal readings before specializing to the
+material chart and its chosen graph splitting. -/
+private def radialFrameEval {T W X Y : Type*}
+    [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (frame : W →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) (dir : Fin 2 → X)
+    (split : T →L[ℝ] W) (pack : (Fin 2 → ℝ) →L[ℝ] Y) : T →L[ℝ] Y :=
+  pack.comp (ContinuousLinearMap.pi (fun i : Fin 2 =>
+    (ContinuousLinearMap.apply ℝ ℝ (dir i)).comp
+      ((ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (dir i)).comp
+        (frame.comp split))))
+
+set_option synthInstance.maxSize 4096 in
 /-- Assemble the two diagonal evaluations using a fixed splitting of
 the source. Only the frame and the two directions move. -/
 private theorem radialFrameSmooth {A T W X Y : Type*}
@@ -841,10 +969,8 @@ private theorem radialFrameSmooth {A T W X Y : Type*}
     (U : Set A) (frame : A → W →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) (dir : A → Fin 2 → X)
     (split : T →L[ℝ] W) (pack : (Fin 2 → ℝ) →L[ℝ] Y)
     (hf : ContDiffOn ℝ ∞ frame U) (hd : ContDiffOn ℝ ∞ dir U) :
-    ContDiffOn ℝ ∞ (fun z => pack.comp (ContinuousLinearMap.pi (fun i : Fin 2 =>
-      (ContinuousLinearMap.apply ℝ ℝ (dir z i)).comp
-        ((ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (dir z i)).comp
-          ((frame z).comp split))))) U := by
+    ContDiffOn ℝ ∞ (fun z => radialFrameEval (T := T) (W := W) (X := X) (Y := Y)
+      (frame z) (dir z) split pack) U := by
   let first (z : A) (i : Fin 2) :=
     (ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (dir z i)).comp ((frame z).comp split)
   let rows (z : A) (i : Fin 2) :=
@@ -903,6 +1029,7 @@ private theorem radialDimensionPrice {n d m k r l : ℕ}
   omega
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace Bundle Manifold
 
 
@@ -973,13 +1100,34 @@ local notation "Host" => (ChartSpace × (Fin 2 → Cov))
 private def radialPairEquiv : (Fin 2 → ℝ) ≃L[ℝ] PairOut :=
   (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toContinuousLinearEquiv
 
-def MaterialKernelPatch.radialFull (s : Host) : (ModelKer P × (ModelKer P)ᗮ) →L[ℝ] PairOut :=
-  radialPairEquiv.toContinuousLinearMap.comp (ContinuousLinearMap.pi (fun i : Fin 2 =>
-    (ContinuousLinearMap.apply ℝ ℝ (s.2 i)).comp
-      ((ContinuousLinearMap.apply ℝ (Cov →L[ℝ] ℝ) (s.2 i)).comp
-        ((P.cubicOperator b (s.1,0)).comp (Split P).toContinuousLinearMap))))
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-set_option maxHeartbeats 800000 in
+private local instance radialFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance radialFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance radialOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance radialOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+set_option maxHeartbeats 1000000 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option synthInstance.maxSize 4096 in
+def MaterialKernelPatch.radialFull (s : Host) : (ModelKer P × (ModelKer P)ᗮ) →L[ℝ] PairOut :=
+  radialFrameEval (T := ModelKer P × (ModelKer P)ᗮ) (W := ↥P.domain) (X := Cov) (Y := PairOut)
+    (P.cubicOperator b (s.1,0)) s.2 (Split P).toContinuousLinearMap radialPairEquiv.toContinuousLinearMap
+
+set_option maxHeartbeats 1000000 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option synthInstance.maxSize 4096 in
 private theorem MaterialKernelPatch.radial_incidence_at (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (u : Fin 2 → Cov) :
     let W := Forms b P s
@@ -1051,7 +1199,9 @@ theorem MaterialKernelPatch.ae_original_radial_pairs (d₀ : ℕ) (fee : n+1+n/2
   have smPoint : ContDiff ℝ ∞ toPoint := (contDiff_fst.comp contDiff_snd).prodMk contDiff_const
   have frame := (P.cubic_inputs b hf hflag hsite).2.1.comp smPoint.contDiffOn into
   have fullSm : ContDiffOn ℝ ∞ (fun z : Parameter × Host => P.radialFull b z.2) U :=
-    radialFrameSmooth U (fun z => P.cubicOperator b (toPoint z)) (fun z => z.2.2)
+    radialFrameSmooth (A := Parameter × Host) (T := ModelKer P × (ModelKer P)ᗮ)
+      (W := ↥P.domain) (X := Cov) (Y := PairOut)
+      U (fun z => P.cubicOperator b (toPoint z)) (fun z => z.2.2)
       (Split P).toContinuousLinearMap radialPairEquiv.toContinuousLinearMap frame
       (contDiff_snd.comp contDiff_snd).contDiffOn
   have dims := P.cubic_dimensions b g geom (P.center.2,0)
