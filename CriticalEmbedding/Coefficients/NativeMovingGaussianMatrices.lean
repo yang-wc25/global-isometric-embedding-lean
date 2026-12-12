@@ -164,7 +164,7 @@ private abbrev MaterialKernelPatch.matrixGroupData {K : Type*} (U : Set ((Parame
         (c∈U ↔ c'∈U) ∧ ∀ j,u j c=u j c' ∧ r j c=r j c' ∧ l j c=l j c'
 
 
-private abbrev MaterialKernelPatch.matrixNormalRead (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+private def MaterialKernelPatch.matrixNormalRead (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1) (u w : Cov) : Fin h → ℝ :=
   let v := μ x
@@ -231,7 +231,44 @@ def MaterialKernelPatch.movingGaussianMatrices
    fun σ => covectorColumns (coords x) (fun j => physicalFastCovector «D» raw z sf d ds δ C code
      v.1.1 (Y j) v.2 (gaussianValueColumn (f := f) ord radius B v p) names (basis x) (e σ)))
 
-set_option maxHeartbeats 1400000 in
+/-- The underlying tensor depends on the raw parameter only through the graph slope. -/
+private theorem MaterialKernelPatch.gaussianLeftTensor_of_slope
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (p p' : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource) (hx' : (p',x)∈P.rawSource)
+    (slope : (P.rawRead (p,x)).1 = (P.rawRead (p',x)).1)
+    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker) :
+    P.gaussianLeftTensor b q a ha imm p x hx v = P.gaussianLeftTensor b q a ha imm p' x hx' v := by
+  let split := supportedRankKernelCoordinates (P.compression P.center)
+  let read := P.formEquiv b (MarkAt q a) (P.within_support (materialRawDecode (n := n) q,a) ha)
+  let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+  let K := (split.symm (read.symm (enc.symm v).val)).1
+  let J := P.heldCoord x (P.within_support (materialRawDecode (n := n) p,x) hx)
+  exact congrArg (fun y : ((P.compression P.center).ker)ᗮ => (J (split (K,y))).val)
+    (DFunLike.congr_fun slope K)
+
+private theorem MaterialKernelPatch.matrixNormal_same
+    (p q : Parameter) (a : ChartSpace) (hp : (p,a)∈P.rawSource) (ha : (q,a)∈P.rawSource)
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ a).1.1) (u w : Cov)
+    (same : ∀ i,matrixPair z (f := f) ord radius B (μ a) p i 0 = matrixPair z (f := f) ord radius B (μ a) q i 0) :
+    P.matrixNormalRead p a hp names basis u w = P.matrixNormalRead q a ha names basis u w := by
+  let v := μ a
+  let hs := P.within_support (materialRawDecode (n := n) p,a) hp
+  let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source a hs)).choose.toContinuousLinearMap
+  let L := (packetPolarRow v.1.1 (cot u) (cot w)).toContinuousLinearMap
+  let atRow (R : Old v.1.1 →ₗ[ℝ] Nrm v.1.1) := NativeNormalCoefficients.coefficients
+    (packetStratumRows names basis (Hold (sprayMark ord v)).toLinearMap R).toContinuousLinearMap L
+  exact congrArg atRow (matrix_residual_eq «D» raw z sf ds ord radius B v p q same)
+
+private theorem transport_triple {A B C R : Type*} (f : A → B → C → R)
+    {a a' : A} {b b' : B} {c c' : C} (ha : a=a') (hb : b=b') (hc : c=c') :
+    f a b c=f a' b' c' := by
+  cases ha
+  cases hb
+  cases hc
+  rfl
+
+set_option maxHeartbeats 2200000 in
 set_option synthInstance.maxHeartbeats 80000 in
 /-- Use the true velocity at p and the basis and coefficients fixed at
 the central mark. This is an equality of the two physical matrices,
@@ -262,17 +299,21 @@ theorem MaterialKernelPatch.movingGaussianMatrices_fixed
          (Y j) v.2 (gaussianValueColumn (f := f) ord radius B v p) names (basis a) (e σ))) := by
   intro c cp v Y cot e
   obtain ⟨hu,hr,hl⟩ := (fixed p q a hp ha same t).2 i
-  unfold MaterialKernelPatch.movingGaussianMatrices
-  rw [hu,hr,hl]
-  have ty (j : Fin 96) : P.gaussianLeftTensor b q a ha imm p a hp (left i c j)=Y j := by
-    have slope := P.matrixSlope p q a hp ha same
-    dsimp only [Y,MaterialKernelPatch.gaussianLeftTensor]
-    rw [slope]
-  have normal (σ : Fin 2) : P.matrixNormalRead p a hp names (basis a) (u i c) (right i c σ)=e σ := by
-    have eq := matrix_residual_eq «D» raw z sf ds ord radius B (μ a) p q same
-    dsimp only [e,MaterialKernelPatch.matrixNormalRead]
-    rw [eq]
-  simp only [ty,normal] <;> rfl
+  let F := P.movingGaussianMatrices b q a ha imm names basis coords p a hp
+  have atInputs : F (u i cp) (right i cp) (left i cp) = F (u i c) (right i c) (left i c) :=
+    transport_triple F hu hr hl
+  let Yp := fun j => P.gaussianLeftTensor b q a ha imm p a hp (left i c j)
+  let ep := fun σ => P.matrixNormalRead p a hp names (basis a) (u i c) (right i c σ)
+  have ty : Yp = Y := funext fun j =>
+    P.gaussianLeftTensor_of_slope b q a ha imm p q a hp ha
+      (P.matrixSlope p q a hp ha same) (left i c j)
+  have normal : ep = e := funext fun σ =>
+    P.matrixNormal_same p q a hp ha names (basis a) (u i c) (right i c σ) same
+  let assemble (T : Fin 96 → Old v.1.1) (E' : Fin 2 → Fin h → ℝ) :=
+    ((fun ν : Fin 2 => positionColumns (coords a) (fun j => gaussianPolarTangent v.1.1 (T j) (cot (right i c ν)))),
+     (fun σ : Fin 2 => covectorColumns (coords a) (fun j => physicalFastCovector «D» raw z sf d ds δ C code v.1.1
+       (T j) v.2 (gaussianValueColumn (f := f) ord radius B v p) names (basis a) (E' σ))))
+  exact atInputs.trans (congrArg₂ assemble ty normal)
 
 end MaterialPatchProofs
 
