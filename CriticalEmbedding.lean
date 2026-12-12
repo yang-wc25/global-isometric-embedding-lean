@@ -3212,6 +3212,236 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_ground_packet_zero
 
 #print axioms CriticalEmbedding.Endpoint.charged_ground_packet_zero
 
+section MovingGround
+
+/-- The first moving correction to the frozen sine column. The tangent
+coefficient is taken at the original center, with no change of angular point. -/
+def registeredGroundMotion (ξ : StrongDual ℝ X) (z : X) (D : X →L[ℝ] Y) (y : X) : Y :=
+  let A := (-1/2:ℝ) • D
+  (ξ y-ξ z) • (A y-A z)
+
+theorem registered_ground_motion_jet (ξ : StrongDual ℝ X) (z : X) (D : X →L[ℝ] Y) :
+    let C := registeredGroundMotion ξ z D
+    ContDiff ℝ ∞ C ∧ C z = 0 ∧ fderiv ℝ C z = 0 ∧
+    ∀ u : X, fderiv ℝ (fderiv ℝ C) z u u = -(ξ u) • D u := by
+  intro C
+  let A := (-1/2:ℝ) • D
+  have reg : ContDiff ℝ ∞ C :=
+    (ξ.contDiff.sub contDiff_const).smul (A.contDiff.sub contDiff_const)
+  have first (x u : X) : fderiv ℝ C x u =
+      (ξ x-ξ z) • A u + ξ u • (A x-A z) := by
+    have da := (ξ.hasFDerivAt (x:=x)).sub_const (ξ z)
+    have db := (A.hasFDerivAt (x:=x)).sub_const (A z)
+    change fderiv ℝ (fun y => (ξ y-ξ z) • (A y-A z)) x u = _
+    rw [fderiv_fun_smul da.differentiableAt db.differentiableAt,da.fderiv,db.fderiv]
+    simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.smulRight_apply,add_comm]
+  refine ⟨reg,by simp [C,registeredGroundMotion],?_,?_⟩
+  · ext u : 1
+    simp [first]
+  intro u
+  have same : (fun y => fderiv ℝ C y u) =
+      (fun y => (ξ y-ξ z) • A u + ξ u • (A y-A z)) := funext fun y => first y u
+  have h₁ := ((ξ.hasFDerivAt (x:=z)).sub_const (ξ z)).smul_const (A u)
+  have h₂ := ((A.hasFDerivAt (x:=z)).sub_const (A z)).const_smul (ξ u)
+  have dr : DifferentiableAt ℝ (fderiv ℝ C) z :=
+    (reg.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have pair : fderiv ℝ (fun y => fderiv ℝ C y u) z u = fderiv ℝ (fderiv ℝ C) z u u := by
+    rw [fderiv_clm_apply dr (differentiableAt_const u)]
+    simp
+  rw [← pair,same,(h₁.add h₂).fderiv]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply,A]
+  module
+
+/-- Test the actual position allowance at the center. The second derivative
+of the displacement is seen at the square of the observing wavelength. -/
+theorem registered_ground_motion_cost (ξ : StrongDual ℝ X) (z : X) (D : X →L[ℝ] Y)
+    (V : X → Y) (u : X) (m : ℕ) (hm : 1 ≤ m) (δ : {d:ℝ // 0<d}) (O : Set X)
+    (cost : ℝ)
+    (paid : ForcingJet (m+1) δ O {z} (V-(V+registeredGroundMotion ξ z D)) cost) :
+    (δ:ℝ)^2*(|ξ u|*‖D u‖) ≤ cost*‖u‖*‖u‖ := by
+  let C := registeredGroundMotion ξ z D
+  obtain ⟨reg,_,_,read⟩ := registered_ground_motion_jet ξ z D
+  have eq : V-(V+registeredGroundMotion ξ z D) = -C := by unfold C; abel
+  rw [eq] at paid
+  have upper : (δ:ℝ)^2*‖fderiv ℝ (fderiv ℝ C) z‖ ≤ cost := by
+    have jet := paid.budget.2.2 2 (by omega) z (mem_singleton _)
+    rw [iteratedFDeriv_neg_apply,norm_neg] at jet
+    simpa only [norm_iteratedFDeriv_zero] using
+      (show (δ:ℝ)^2*‖iteratedFDeriv ℝ 0 (fderiv ℝ (fderiv ℝ C)) z‖ ≤ cost from by
+        rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
+        exact jet)
+  let H := fderiv ℝ (fderiv ℝ C) z
+  have h : ‖H u u‖ = |ξ u|*‖D u‖ := by
+    change ‖fderiv ℝ (fderiv ℝ (registeredGroundMotion ξ z D)) z u u‖ = _
+    rw [read u,norm_smul,Real.norm_eq_abs,abs_neg]
+  rw [← h]
+  calc
+    _ ≤ (δ:ℝ)^2*(‖H‖*‖u‖*‖u‖) :=
+      mul_le_mul_of_nonneg_left (((H u).le_opNorm u).trans
+        (mul_le_mul_of_nonneg_right (H.le_opNorm u) (norm_nonneg _))) (sq_nonneg _)
+    _ = (δ:ℝ)^2*‖H‖*‖u‖*‖u‖ := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right upper (norm_nonneg _)) (norm_nonneg _)
+
+private theorem registered_single_ground_velocity (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (plateau : ∀ x : X, ‖x‖ < 1 → χ x = 1)
+    (coord : Fin n → StrongDual ℝ X) (ρ : ℝ) (d : {s:ℝ // 0<s}) (z u : X) :
+    let amp := m.chartAmplitude χ coord (fun _ ↦ 0) (fun _ _ ↦ 0) true
+    fderiv ℝ (GaussianPrimary.realPosition m.frequency (amp false ρ) (amp true ρ) z d) z u =
+      -(m.frequency u) • m.imagCoeff 0 := by
+  intro amp
+  let f := fun side (y : X) => chirpedPiece side m.damping m.chirp (m.realCoeff 0) (m.imagCoeff 0) y
+  have smooth (side) : ContDiff ℝ ∞ (f side) := by
+    let view := fun y : X => (((0:ℝ),(0:ℝ)),y)
+    have sv : ContDiff ℝ ∞ view := contDiff_const.prodMk contDiff_id
+    exact (chirpedPiece_smooth (P:=ℝ) side (fun _ => m.damping) (fun _ => m.chirp)
+      (fun _ => m.realCoeff 0) (fun _ => m.imagCoeff 0)
+      contDiff_const contDiff_const contDiff_const contDiff_const).comp sv
+  have same (side : Bool) : amp side ρ =ᶠ[𝓝 (0:X)] f side := by
+    have near : ∀ᶠ t : X in 𝓝 0, ‖ρ • t‖ < 1 :=
+      (show ContinuousAt (fun t : X => ‖ρ • t‖) 0 from (continuous_id.const_smul ρ).norm.continuousAt).eventually
+        (gt_mem_nhds (by simp : ‖ρ • (0:X)‖ < 1))
+    filter_upwards [near] with t ht
+    have poly (w : Fin 1 → Y) :
+        m.polynomial coord (fun _ ↦ 0) (fun _ _ ↦ 0) w t = w 0 := by
+      simp [PolynomialMark.polynomial,Fin.sum_univ_one]
+    have factor : relativeFactor (fun x ↦ m.damping x x) t =
+        Real.exp ((‖t‖^2-m.damping t t)/2) := by
+      unfold relativeFactor
+      congr 1
+      ring
+    simp only [amp,PolynomialMark.chartAmplitude,PolynomialMark.chirped,if_true,poly,
+      plateau t ht,one_smul,factor,f,chirpedPiece]
+  have even : (fun y => f false (-y)) = f false := by
+    funext y
+    simp [f,chirpedPiece]
+  have diff (side : Bool) : DifferentiableAt ℝ (amp side ρ) (0:X) :=
+    ((smooth side).differentiable (by simp) 0).congr_of_eventuallyEq (same side)
+  have reflected := ((smooth false).differentiable (by simp) (-(0:X))).hasFDerivAt.comp 0
+    ((hasFDerivAt_id (0:X)).neg)
+  change HasFDerivAt (fun y => f false (-y))
+    ((fderiv ℝ (f false) (-(0:X))).comp (-(ContinuousLinearMap.id ℝ X))) 0 at reflected
+  rw [even,neg_zero] at reflected
+  have point := DFunLike.congr_fun reflected.fderiv u
+  change fderiv ℝ (f false) 0 u = fderiv ℝ (f false) 0 (-u) at point
+  rw [map_neg] at point
+  have van : fderiv ℝ (amp false ρ) 0 u = 0 := by
+    rw [(same false).fderiv_eq]
+    have twice : (2:ℝ) • fderiv ℝ (f false) 0 u = 0 := by
+      rw [two_smul]
+      exact (congrArg (fun y => y+fderiv ℝ (f false) 0 u) point).trans (neg_add_cancel _)
+    exact (smul_eq_zero.mp twice).resolve_left (by norm_num)
+  have imag : amp true ρ 0 = m.imagCoeff 0 := by
+    rw [(same true).eq_of_nhds]
+    simp [f,chirpedPiece]
+  have first := (position_derivatives m.frequency (amp false ρ) (amp true ρ) d.property.ne'
+    z 0 u (diff false) (diff true)).1
+  simpa [GaussianPrimary.phase,GaussianPrimary.envelope,realRow,envelopeRow,van,imag] using first
+
+
+set_option maxHeartbeats 7500000 in
+/-- Read the very same angular point used by the ground packet. The
+quadratic correction cancels the Hessian pairing of its center velocity.
+Its price is tested on the original position, before any replacement. -/
+theorem OriginalSpatialSiteRoom.registered_ground_motion
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {L H₀ : Type*} [Fintype L] {site : MixedPhysicalSite Key L n M} {i : L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : H₀ → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H₀ → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=q) site i tensor met laws body r x)
+    (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X) (hz : z ∈ R.active)
+    (ρ : ℝ) (d : {s:ℝ // 0<s}) :
+    let field := R.packet.original j
+    let p := (z,field.offset z + R.packet.samplingRadius • (R.packet.key j θ).val)
+    let ξ := field.frequency p
+    let right := field.angular.right p 1
+    let N := fun y : X => field.angular.realGround 1 (y,p.2)
+    let G := site.reference ∘ ((site.chart i).symm : X → M)
+    let menu := R.packet.groundPacket j R.ground.gate R.ground.smoothGate R.ground.gateSupport
+      R.ground.cut R.ground.smoothCut R.ground.compactCut R.ground.unitCut
+    let m := menu.mark θ ((d:ℝ),z)
+    let amp := fun side => (fun y : X => menu.cutoff (ρ • y)) • menu.amplitude θ ((d:ℝ),z) side
+    let V := GaussianPrimary.realPosition m.frequency (amp false) (amp true) z d
+    let C := registeredGroundMotion ξ z (fderiv ℝ N z)
+    ContDiff ℝ ∞ C ∧ C z = 0 ∧ fderiv ℝ C z = 0 ∧
+    ∀ u : X,
+      fderiv ℝ V z u = -(ξ u) • N z ∧
+      site.σ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) =
+        -(ξ u)^2 * right u ∧
+      inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) +
+        inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ C) z u u) = 0 ∧
+      ∀ (grade : ℕ) (_ : 1 ≤ grade) (O : Set X) (δ : {s:ℝ // 0<s}) (cost : ℝ),
+        ForcingJet (grade+1) δ O {z} (V-(V+C)) cost →
+          (δ:ℝ)^2*|(ξ u)^2 * right u| ≤
+            |site.σ⁻¹|*‖fderiv ℝ G z u‖*(cost*‖u‖*‖u‖) := by
+  intro field p ξ right N G menu m amp V C
+  obtain ⟨reg,val,first,second⟩ := registered_ground_motion_jet ξ z (fderiv ℝ N z)
+  refine ⟨reg,val,first,?_⟩
+  intro u
+  have live : p ∈ field.angular.guard := R.packet.phasePoint_mem j θ z (R.subset hz)
+  have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have regular : ContDiffAt ℝ ∞ G z :=
+    ((site.smooth ((site.chart i).symm z)).comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas (R.normal.inside (R.packet.inDomain (R.subset hz))))).contDiffAt
+  have dr : DifferentiableAt ℝ (fderiv ℝ G) z :=
+    (regular.fderiv_right (m:=∞) (by simp)).differentiableAt (by simp)
+  have plateau : R.ground.gate z = 1 := (R.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have freq : m.frequency = ξ := by
+    change R.ground.gate z • ξ = ξ
+    rw [plateau,one_smul]
+  have imag : m.imagCoeff 0 = N z := by
+    change R.ground.gate z • N z = N z
+    rw [plateau,one_smul]
+  have velocity : fderiv ℝ V z u = -(ξ u) • N z := by
+    have read := registered_single_ground_velocity m R.ground.cut R.ground.unitCut menu.coordinate ρ d z u
+    have eq (side : Bool) : amp side =
+        m.chartAmplitude R.ground.cut menu.coordinate (fun _ => 0) (fun _ _ => 0) true side ρ := by
+      funext y
+      change R.ground.cut (ρ • y) • m.chartAmplitude R.ground.cut menu.coordinate
+        (fun _ => 0) (fun _ _ => 0) false side 0 y = _
+      simp only [PolynomialMark.chartAmplitude,Bool.false_eq_true,if_false,if_true,smul_smul]
+      rw [mul_comm]
+    change fderiv ℝ (GaussianPrimary.realPosition m.frequency (amp false) (amp true) z d) z u = _
+    rw [eq false,eq true]
+    exact read.trans (by rw [freq,imag])
+  have hp : site.σ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (N z) = ξ u * right u := by
+    refine (field.angular.realGround_hessian_pairing 1 live u u).trans ?_
+    change (1/2:ℝ)*(ξ u * right u + ξ u * right u) = _
+    ring
+  have move : site.σ⁻¹ * inner ℝ (fderiv ℝ G z u) (fderiv ℝ N z u) = -(ξ u * right u) := by
+    refine (field.angular.realGround_first_transport 1 live dr u u).trans ?_
+    change -((1/2:ℝ)*(ξ u * right u + ξ u * right u)) = _
+    ring
+  have nonzero : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have bad : site.σ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) =
+      -(ξ u)^2 * right u := by
+    rw [velocity,real_inner_smul_right,mul_left_comm,hp]
+    ring
+  have restore : site.σ⁻¹ * inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ C) z u u) =
+      (ξ u)^2 * right u := by
+    rw [show fderiv ℝ (fderiv ℝ C) z u u = _ from second u,real_inner_smul_right,mul_left_comm,move]
+    ring
+  refine ⟨velocity,bad,?_,?_⟩
+  · apply mul_left_cancel₀ (inv_ne_zero nonzero)
+    rw [mul_add,bad,restore,mul_zero,neg_mul,neg_add_cancel]
+  intro grade hg O δ cost paid
+  have measured := registered_ground_motion_cost ξ z (fderiv ℝ N z) V u grade hg δ O cost paid
+  rw [← restore,abs_mul]
+  have size : ‖fderiv ℝ (fderiv ℝ C) z u u‖ = |ξ u|*‖fderiv ℝ N z u‖ := by
+    rw [show fderiv ℝ (fderiv ℝ C) z u u = _ from second u,norm_smul,Real.norm_eq_abs,abs_neg]
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (abs_real_inner_le_norm (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ C) z u u))
+    (abs_nonneg _)) (sq_nonneg (δ:ℝ))).trans
+  rw [size]
+  exact (show _ = |site.σ⁻¹|*‖fderiv ℝ G z u‖*((δ:ℝ)^2*(|ξ u|*‖fderiv ℝ N z u‖)) by ring).le.trans
+    (mul_le_mul_of_nonneg_left measured (mul_nonneg (abs_nonneg _) (norm_nonneg _)))
+
+#print axioms OriginalSpatialSiteRoom.registered_ground_motion
+end MovingGround
+
 end ReconstructedGroundEnergy
 
 section RegisteredMixedCenterPlacement
@@ -34504,6 +34734,165 @@ theorem RegisteredFailedStage.radial_room_taylor_budget
 
 #print axioms RegisteredFailedStage.radial_comparison
 #print axioms RegisteredFailedStage.radial_room_taylor_budget
+
+/-- Any position error fitting the actual flight has very small second
+derivative, even when paired with the original tangent. This test applies to
+all proposed corrections, independently of how the outer field was chosen. -/
+theorem RegisteredFailedStage.radial_motion_limit
+    {weightL α : ℝ}
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state)
+    (flight : RegisteredFlightGain P failed.state.amplitude) :
+    let site := roomSite
+    let k := failed.stage
+    let m := (chosen.block (k+1)).grade
+    let p := nativeGridFeedbackDepth n k-520+1
+    let Q := m+3*p
+    let b := (1+32:ℝ)*site.amplitude^(blockExponent k/2-P.β-(blockExponent k/640-P.β))/128
+    let δ : Pos := ⟨(site.fourthExit k).δ,Real.rpow_pos_of_pos site.positive _⟩
+    let d := Real.sqrt (δ:ℝ)
+    ∀ (i : L) (z : X), z ∈ site.obs i →
+    let G := (e:ℝ)⁻¹ • (site.reference ∘ ((site.chart i).symm : X → M))
+    ∀ (V outer : X → Y) (O : Set X) (fee : ℝ), 0 ≤ fee →
+    ForcingJet (m+1) δ O {z} (V-outer) (μ*fee*(d^2*(d/b)^(Q+1))) →
+    ∀ u : X, |μ⁻¹ * inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ (V-outer)) z u u)| ≤
+      max 1 weightL*fee*‖u‖^3*site.amplitude := by
+  intro site k m p Q b δ d i z seen G V outer O fee nn paid u
+  obtain ⟨_,_,_,square,reserve,_⟩ := RegisteredFailedStage.radial_room_taylor
+    failed smooth hμ hμ₁ P geometry phase₀ wave₀ flight
+  have target : z ∈ (site.chart i).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff i) _ _ seen
+  have tangent := (RegisteredFailedStage.radial_comparison failed smooth hμ hμ₁ P geometry
+    phase₀ wave₀ exp source i z seen (site.chart i).target (site.chart i).open_target target Subset.rfl).1
+  have atZ : ‖fderiv ℝ G z‖ ≤ max 1 weightL := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      tangent.budget.2.2 0 (Nat.zero_le _) z (mem_singleton _)
+  have small : site.amplitude ≤ (δ:ℝ) := by
+    change site.amplitude ≤ site.amplitude^(blockExponent k+2*fourthExitSlope k)
+    simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (show blockExponent k+2*fourthExitSlope k ≤ 1 by
+        linarith only [blockExponent_le k,(fourthExitSlope_spec k).2])
+  have pay : (d/b)^(Q+1) ≤ site.amplitude*(δ:ℝ) := by
+    refine le_trans reserve ?_
+    change (d/b)^(2*p)*d^2 ≤ site.amplitude*(δ:ℝ)
+    rw [mul_comm _ (d^2)]
+    refine le_trans square ?_
+    rw [Real.rpow_two,pow_two]
+    exact mul_le_mul_of_nonneg_left small site.positive.le
+  let J := fderiv ℝ (fderiv ℝ (V-outer)) z
+  have hm : 1 ≤ m := (chosen.block (k+1)).grade_pos
+  have upper : (δ:ℝ)^2*‖J‖ ≤ μ*fee*(d^2*(d/b)^(Q+1)) := by
+    have jet := paid.budget.2.2 2 (by omega) z (mem_singleton _)
+    have same : ‖J‖ = ‖iteratedFDeriv ℝ 2 (V-outer) z‖ := by
+      calc
+        _ = ‖iteratedFDeriv ℝ 0 (fderiv ℝ (fderiv ℝ (V-outer))) z‖ := by rw [norm_iteratedFDeriv_zero]
+        _ = _ := by rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
+    rw [same]
+    exact jet
+  have norm : ‖J‖ ≤ μ*fee*site.amplitude := by
+    apply le_of_mul_le_mul_left _ (pow_pos δ.property 2)
+    apply upper.trans
+    have eq : d^2 = (δ:ℝ) := Real.sq_sqrt δ.property.le
+    rw [eq]
+    exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left pay δ.property.le)
+      (mul_nonneg hμ.le nn)).trans_eq (by ring)
+  rw [abs_mul,abs_of_pos (inv_pos.mpr hμ)]
+  have gu := ((fderiv ℝ G z).le_opNorm u).trans (mul_le_mul_of_nonneg_right atZ (norm_nonneg _))
+  have ju := ((J u).le_opNorm u).trans
+    (mul_le_mul_of_nonneg_right ((J.le_opNorm u).trans
+      (mul_le_mul_of_nonneg_right norm (norm_nonneg _))) (norm_nonneg _))
+  exact (mul_le_mul_of_nonneg_left ((abs_real_inner_le_norm (fderiv ℝ G z u) (J u)).trans
+    (mul_le_mul gu ju (norm_nonneg _) ((norm_nonneg _).trans gu))) (inv_nonneg.mpr hμ.le)).trans_eq
+      (by field_simp [hμ.ne'] <;> ring)
+
+#print axioms RegisteredFailedStage.radial_motion_limit
+
+set_option maxHeartbeats 8500000 in
+/-- On the original failed site, the early position allowance for the
+actual first correction forces a small cubic reading of the same right column. -/
+theorem RegisteredFailedStage.radial_ground_motion_cost
+    {weightL α : ℝ}
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state)
+    (flight : RegisteredFlightGain P failed.state.amplitude)
+    (T : SymmetricTensorSection (I:=IM) (M:=M))
+    {i : L} {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {H : Type*} {laws : H → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x₀ : M} :
+    let site := roomSite
+    let k := failed.stage
+    let exit : Site := {(site.fourthExit k) with demand := T}
+    let m := (chosen.block (k+1)).grade
+    let count := nativeGridFeedbackDepth n k-520+1
+    let Q := m+3*count
+    let b := (1+32:ℝ)*site.amplitude^(blockExponent k/2-P.β-(blockExponent k/640-P.β))/128
+    let δ : Pos := ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩
+    let d : Pos := ⟨Real.sqrt (δ:ℝ),Real.sqrt_pos.mpr δ.property⟩
+    ∀ (R : OriginalSpatialSiteRoom (h:=h) (Hh:=H) exit i tensor metric laws body r x₀)
+      (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X),
+    z ∈ R.active → R.active ⊆ site.obs i →
+    let field := R.packet.original j
+    let p := (z,field.offset z + R.packet.samplingRadius • (R.packet.key j θ).val)
+    let ξ := field.frequency p
+    let right := field.angular.right p 1
+    let N := fun y : X => field.angular.realGround 1 (y,p.2)
+    let menu := R.packet.groundPacket j R.ground.gate R.ground.smoothGate R.ground.gateSupport
+      R.ground.cut R.ground.smoothCut R.ground.compactCut R.ground.unitCut
+    let ρ := site.amplitude^P.β
+    let amp := fun side => (fun y : X => menu.cutoff (ρ • y)) • menu.amplitude θ ((d:ℝ),z) side
+    let V := GaussianPrimary.realPosition (menu.mark θ ((d:ℝ),z)).frequency (amp false) (amp true) z d
+    let C := registeredGroundMotion ξ z (fderiv ℝ N z)
+    ∀ (O : Set X) (fee : ℝ), 0 ≤ fee →
+    ForcingJet (m+1) δ O {z} (V-(V+C)) (μ*fee*((d:ℝ)^2*((d:ℝ)/b)^(Q+1))) →
+    ∀ u : X, |(ξ u)^2*right u| ≤ max 1 weightL*fee*‖u‖^3*site.amplitude := by
+  intro site k exit m count Q b δ d R j θ z hz obs field p ξ right N menu ρ amp V C O fee nn paid u
+  have limit := RegisteredFailedStage.radial_motion_limit failed smooth hμ hμ₁ P geometry
+    phase₀ wave₀ exp source flight i z (obs hz) V (V+C) O fee nn paid u
+  let G := site.reference ∘ ((site.chart i).symm : X → M)
+  have same : V-(V+C) = -C := by abel
+  have reg : ContDiff ℝ ∞ C := (registered_ground_motion_jet ξ z (fderiv ℝ N z)).1
+  have minus : fderiv ℝ (fderiv ℝ (V-(V+C))) z u u = -(fderiv ℝ (fderiv ℝ C) z u u) := by
+    rw [same]
+    have eq : fderiv ℝ (-C) = -fderiv ℝ C := by
+      funext y
+      exact (reg.differentiable (by simp) y).hasFDerivAt.neg.fderiv
+    have second : fderiv ℝ (-fderiv ℝ C) z = -fderiv ℝ (fderiv ℝ C) z :=
+      ((reg.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z).hasFDerivAt.neg.fderiv
+    rw [eq,second]
+    rfl
+  have normal : site.σ⁻¹ * inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ C) z u u) =
+      (ξ u)^2*right u := by
+    obtain ⟨_,_,_,read⟩ := R.registered_ground_motion j θ z hz ρ d
+    obtain ⟨_,bad,restore,_⟩ := read u
+    change site.σ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) =
+      -(ξ u)^2*right u at bad
+    change inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) +
+      inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ C) z u u) = 0 at restore
+    rw [show inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ C) z u u) =
+        -inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) from by linarith only [restore],
+      mul_neg,bad]
+    ring
+  have target : z ∈ (site.chart i).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff i) _ _ (obs hz)
+  have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have diff : DifferentiableAt ℝ G z :=
+    (((site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas atlas)).contDiffOn z target).contDiffAt
+      ((site.chart i).open_target.mem_nhds target)).differentiableAt (by simp)
+  have scale : fderiv ℝ ((e:ℝ)⁻¹ • G) z = (e:ℝ)⁻¹ • fderiv ℝ G z :=
+    (diff.hasFDerivAt.const_smul _).fderiv
+  change |μ⁻¹ * inner ℝ (fderiv ℝ ((e:ℝ)⁻¹ • G) z u) (fderiv ℝ (fderiv ℝ (V-(V+C))) z u u)| ≤ _ at limit
+  rw [scale,ContinuousLinearMap.smul_apply,real_inner_smul_left,minus,inner_neg_right,← mul_assoc,
+    show μ⁻¹*(e:ℝ)⁻¹ = site.σ⁻¹ by change _ = ((e:ℝ)*μ)⁻¹; rw [mul_inv_rev],
+    mul_neg,normal,abs_neg] at limit
+  exact limit
+
+#print axioms RegisteredFailedStage.radial_ground_motion_cost
+
 end RadialTaylor
 
 /-- A necessary first-order test for the actual frozen node. In particular,
