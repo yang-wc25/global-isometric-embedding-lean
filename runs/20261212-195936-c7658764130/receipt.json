@@ -1,0 +1,123 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49019058590",
+  "timestamp_utc": "2026-12-12T20:02:02Z",
+  "commit_sha": "2d7142ccf46c9a43fd3fcb63204b6260d41636be",
+  "worker_session": "gh-actions-49019058590",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 144,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.NativeGridSeedCosts.withSpatialGaussian",
+    "CriticalEmbedding.Convergence.spatialFeedbackPrices",
+    "CriticalEmbedding.Convergence.SpatialQuarticHistory",
+    "CriticalEmbedding.Convergence.SpatialQuarticHistory.family",
+    "CriticalEmbedding.Convergence.SpatialQuarticHistory.family_fields",
+    "CriticalEmbedding.Convergence.SpatialQuarticHistory.feedbackHistory",
+    "CriticalEmbedding.Convergence.SpatialQuarticHistory.componentWeights",
+    "CriticalEmbedding.Convergence.CommonGridFourthSourceStages.spatial_components",
+    "CriticalEmbedding.Convergence.reached_feedback_components_of_spatial_history",
+    "CriticalEmbedding.Convergence.reached_quartic_components_of_spatial_history",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_quartic_of_finite_law",
+    "CriticalEmbedding.Convergence.spatialPrimaryRegister",
+    "CriticalEmbedding.Convergence.spatialPrimaryRegister_hit",
+    "CriticalEmbedding.Convergence.spatialPrimary_atom_intensity",
+    "CriticalEmbedding.Convergence.spatialGrowingPrimaryCover",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_lattice_quartic",
+    "CriticalEmbedding.Convergence.SpatialNormalMeanSources",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.of_spatialNormalSources",
+    "CriticalEmbedding.Convergence.feedbackComponents_of_fixed_weights",
+    "CriticalEmbedding.Convergence.mixedReturnFitsFour",
+    "CriticalEmbedding.Convergence.componentSolve_of_discounted_return",
+    "CriticalEmbedding.Convergence.feedbackComponents_of_discounted_returns",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.exists_funded_row_placement",
+    "CriticalEmbedding.Convergence.secondMeanReady_of_kernel_estimates",
+    "CriticalEmbedding.Convergence.exists_funded_mean_room_bound",
+    "CriticalEmbedding.Convergence.funded_mean_value_of_room_jets",
+    "CriticalEmbedding.Convergence.exists_funded_mean_value",
+    "CriticalEmbedding.Convergence.secondMeanReady_of_funded_room_jets",
+    "CriticalEmbedding.Convergence.quarticModeBill",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.labels",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.count",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.entry",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.reads",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.principal_sum",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.physical_mean",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.solve_of_split_modes",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage.output",
+    "CriticalEmbedding.Convergence.RegisteredSplitStage.solve",
+    "CriticalEmbedding.Convergence.feedbackComponents_of_split_stages",
+    "CriticalEmbedding.Convergence.fourth_forcing_table_lower",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.fourthBlockEntry",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.fourth_entry_lower",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.fourthBlockReads",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.fourth_reads_of_blocks",
+    "CriticalEmbedding.Convergence.QuarticModeGerm.registered_change_imag",
+    "CriticalEmbedding.Convergence.QuarticModeField.registered_neg_imag",
+    "CriticalEmbedding.Convergence.QuarticComponentData.ModeReady.registered_neg_imag",
+    "CriticalEmbedding.Convergence.NativePacketBound.registered_neg",
+    "CriticalEmbedding.Convergence.registered_signed_velocity",
+    "CriticalEmbedding.Convergence.QuarticModeGerm.of_registered_real_error",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.modeReady_of_entry",
+    "CriticalEmbedding.Convergence.ForcingJet.registered_real_component",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.localSourceSet",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.uses_of_local_source",
+    "CriticalEmbedding.Convergence.registered_selected_harmonic",
+    "CriticalEmbedding.Convergence.registered_selected_quadratic_double",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.quadratic_single_count",
+    "CriticalEmbedding.Convergence.quarticModeBill_of_active_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSpatialQuarticAssembly.lean": {
+      "bytes": 130913,
+      "git_blob_sha": "5ada827792285fd8e87d2a6812c6f0ad8e34f82f"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 146.09,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly",
+      "exit_code": 0,
+      "duration_sec": 140.08,
+      "output_bytes": 2145588
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.83,
+      "output_bytes": 126007
+    }
+  ]
+}
