@@ -1,3 +1,8 @@
+import CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation
+import CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover
+import CriticalEmbedding.Coefficients.OriginalRectangleThom
+import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
+import CriticalEmbedding.Coefficients.CostalkFlagProducts
 import CriticalEmbedding.Coefficients.NormalSlicePatches
 import CriticalEmbedding.Coefficients.NormalCostalkEvaluation
 import CriticalEmbedding.Coefficients.ResidualSliceCostalk
@@ -172,3 +177,498 @@ theorem inward_bijective (openW : IsOpen W) (k : ℕ) (bij : Bijective (physical
 #print axioms inward_bijective
 end CriticalEmbedding.Coefficients.RealizedRoomReadings
 
+namespace CriticalEmbedding.Coefficients.RealizedRoomReadings
+
+open CategoryTheory CategoryTheory.Limits Set Filter Function
+open FlagStarRows.ClosedIncidence LocalRelativeHomology SingularChainComparison
+open NormalSlicePatches ResidualHomologyPatch NormalHomologyCostalk DiscriminantCostalkTransport
+open CostalkMapGerms ResidualSliceCostalk
+open scoped Classical Topology
+
+variable {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [TopologicalSpace B]
+  {F : P → Y} {a : P} {O : Set P}
+  (H : ResidualCoordinates F a O) (U : Set P)
+  (good : ∀ p ∈ H.chart.source, p ∈ U ↔ (H.chart p).2 ≠ 0)
+  (e : OpenPartialHomeomorph P B) (W : Set B) (i : RadiusPair H)
+
+/-- A homology class with a prescribed residual reading has the same
+value under the additive equivalence of the full normal patch. -/
+theorem fullIso_of_read (k : ℕ)
+    (x : (integral k).obj (originalPair H U i.s i.r))
+    {y : (integral k).obj (normalPair Y)}
+    (h : (integral k).map (ResidualHomologyPatch.read H U good i.s i.r) x = y) :
+    NormalOrientationClass.underlyingGroup
+      (fullIso H U good i.s i.r i.hs i.hr i.box k) x = y := by
+  exact (congrArg (fun f : (integral k).obj (originalPair H U i.s i.r) ⟶
+      (integral k).obj (normalPair Y) => f x)
+    (ResidualHomologyPatch.fullIso_hom H U good i.s i.r i.hs i.hr i.box k)).trans h
+
+#print axioms fullIso_of_read
+
+/-- The value of a costalk on a realized rectangle can be read by pulling
+its ambient germ back to the normal chart. Both readings use the same
+normal-disk isomorphism, including its sign. -/
+theorem rectangle_numeric
+    (src : (NormalHomologyCostalk.neighborhood H i).val ⊆ e.source)
+    (kept : MapsTo e (NormalHomologyCostalk.neighborhood H i).val W)
+    (q : W) (hq : q ∈ realized e W (NormalHomologyCostalk.neighborhood H i).val)
+    (ambient : Set B) (physical : Germ U ambient (e.symm q.val) q.val)
+    (acts : physical.f = e)
+    (agrees : ∀ p ∈ (NormalHomologyCostalk.neighborhood H i).val,
+      ∀ _ : e p ∈ W, e p ∈ ambient ↔ p ∈ U)
+    (loss : q.val ∉ ambient) (op : IsOpen W) (k : ℕ) (bij : Bijective (physical.push k))
+    (number : (integral k).obj (normalPair Y) ≃+ ℤ)
+    (v : costalk (Subtype.val ⁻¹' ambient) q k) :
+    let G : Set W := Subtype.val ⁻¹' ambient
+    let box := rectangleIso H U e W G i src kept agrees
+    let disk := fullIso H U good i.s i.r i.hs i.hr i.box k
+    let L := NormalOrientationClass.underlyingGroup ((integral k).mapIso box.symm ≪≫ disk)
+    let near := near_rectangle H U good e W G i kept agrees q hq loss
+    let atZero := zeroPoint H U good e W G i kept agrees q hq loss
+    let E := AddEquiv.ofBijective (physical.push k) bij
+    (L.trans number) (v.val ⟨_,near⟩) =
+      ((trivialization H U good atZero k).trans number)
+        (E.symm ((retainedInclusion W ambient q).push k v)) := by
+  intro G box disk L near atZero E
+  let back := inward H U good e W G i kept agrees q hq loss
+  let T := trivialization H U good atZero k
+  have invertible := inward_bijective H U good e W i kept q hq ambient physical acts
+    agrees loss op k bij
+  have eval₀ : L.symm (T (back.push k v)) = v.val ⟨_,near⟩ :=
+    evaluationIso_apply H U good e W G i src kept agrees q hq loss k invertible v
+  have maps : E (back.push k v) = (retainedInclusion W ambient q).push k v :=
+    to_ambient H U good e W i kept q hq ambient physical acts agrees loss k v
+  have recover := (congrArg L eval₀.symm).trans (L.apply_symm_apply _)
+  have inverse := (E.symm_apply_apply (back.push k v)).symm.trans (congrArg E.symm maps)
+  exact congrArg number (recover.trans (congrArg T inverse))
+
+#print axioms rectangle_numeric
+end CriticalEmbedding.Coefficients.RealizedRoomReadings
+end
+
+/-! Signed normal chains on the original retained energy rectangles.
+The chart at each vertex reads the primitive on the actual lifted
+sheet over that vertex throughout the rectangle. -/
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 260000
+set_option maxErrors 4
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 48000
+set_option backward.isDefEq.respectTransparency false
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+open Set Function Filter Manifold Module
+open scoped Topology Classical ContDiff
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+private def normalRoomRestriction {X : Type*} (W U : Set X) : Set ↥W :=
+  (Subtype.val : ↥W → X) ⁻¹' U
+
+-- The coordinate isomorphisms identify a vertex class by its signed reading.
+private theorem normalVertexByReading {A B C : Type*}
+    [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    (place₀ : A ≃+ B) (disk₀ : A ≃+ C) (number : C ≃+ ℤ)
+    (x : A) (u v : B) (j : ℤ)
+    (placed : u = place₀ x) (read₀ : disk₀ x = j • (number.symm 1))
+    (signed : j = number (disk₀ (place₀.symm v))) : u = v := by
+  apply place₀.symm.injective
+  apply disk₀.injective
+  apply number.injective
+  rw [placed,place₀.symm_apply_apply,read₀,map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
+  exact signed
+
+section RoomCoordinates
+open CategoryTheory IntegralOrientationCover NormalHomologyCostalk
+open NormalSlicePatches ResidualHomologyPatch FlagStarRows.ClosedIncidence
+
+-- Transport the chosen generator in the abstract atlas fiber. Its
+-- orientation subgroup is fixed only when the room is instantiated.
+private abbrev normalPullbackPrimitive {B X I : Type*}
+    [TopologicalSpace X] [TopologicalSpace B]
+    {L : X → Type*} [gL : ∀ x, AddCommGroup (L x)]
+    (T : Atlas (ι := I) L) (p : B → X) (w : Atlas.PullbackTotal T p) : L (p w.val.1) :=
+  Eq.ndrec (motive := L) (T.primitive w.val.2).val w.property.symm
+
+-- Restrict the actual cover chart to the lifted room.
+private def normalSheetOn {X B I : Type} [TopologicalSpace X] [TopologicalSpace B]
+    {L : B → Type} [∀ t,AddCommGroup (L t)] (T : Atlas (ι := I) L) (e : X ≃ₜ T.Total)
+    (p : X → B) (project : ∀ x,T.proj (e x)=p x) (j : I) (A : Set X)
+    (inside : ∀ w : A,p w.val∈T.domain j) : C(A,Sheet) := by
+  let tr := T.core.localTriv j
+  have cont : Continuous (fun w : A => e w.val) := e.continuous.comp continuous_subtype_val
+  have lands (w : A) : e w.val ∈ tr.source := by
+    apply tr.mem_source.mpr
+    change T.proj (e w.val) ∈ T.domain j
+    rw [project]
+    exact inside w
+  exact ⟨fun w => (tr (e w.val)).2,continuous_snd.comp
+    (tr.continuousOn.comp_continuous cont lands)⟩
+
+-- First return from the ambient chart to the rectangle, then project onto its base.
+private def normalBaseOn {X : TopCat.{0}} {B P Y : Type} [TopologicalSpace B]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    {F : P → Y} {a : P} {O : Set P} (H : ResidualCoordinates F a O)
+    (i : RadiusPair H) (e : OpenPartialHomeomorph P B) (W : Set B)
+    (p : X ⟶ TopCat.of W) (A : Set X)
+    (inside : ∀ w : A,p w.val∈realized e W (neighborhood H i).val) :
+    TopCat.of A ⟶ TopCat.of (Base (F := F) (a := a) i.s) := by
+  have onBase : Continuous (fun w : A => p w.val) :=
+    p.hom.continuous.comp continuous_subtype_val
+  have inAmbient : Continuous (fun w : A => (p w.val).val) :=
+    continuous_subtype_val.comp onBase
+  have point : Continuous (fun w : A => e.symm (p w.val).val) :=
+    e.symm.continuousOn.comp_continuous inAmbient (fun w => (inside w).1)
+  have coords : Continuous (fun w : A => H.chart (e.symm (p w.val).val)) :=
+    H.chart.continuousOn.comp_continuous point (fun w => (inside w).2.1)
+  exact TopCat.ofHom ⟨fun w : A => ⟨(H.chart (e.symm (p w.val).val)).1,
+    (inside w).2.2.1⟩,coords.fst.subtype_mk _⟩
+
+private theorem normalResidualNonzero {Y : Type} [Zero Y] {u v : Y} (e : u = v) :
+    u ≠ 0 ↔ v ≠ 0 := by rw [e]
+
+-- Specialize the box comparison to a center, forgetting the extra
+-- index equality before transporting the neighborhood to a sheet.
+open NestedCarrierResolution in
+private theorem normalResidualBox
+    {B : Type} [TopologicalSpace B] (W : Set B) («G» : Set W)
+    {J : Type} {P Z : J → Type}
+    [∀ i,NormedAddCommGroup (P i)] [∀ i,NormedSpace ℝ (P i)] [∀ i,FiniteDimensional ℝ (P i)]
+    [∀ i,NormedAddCommGroup (Z i)] [∀ i,NormedSpace ℝ (Z i)] [∀ i,FiniteDimensional ℝ (Z i)]
+    (e : (i : J) → OpenPartialHomeomorph (P i) B) {a : (i : J) → P i}
+    {res : (i : J) → P i → Z i} {env : (i : J) → Set (P i)}
+    (coords : ∀ i,ResidualCoordinates (res i) (a i) (env i)) («guard» : (i : J) → Set (P i))
+    (base : J → W) (src : ∀ i,a i∈(e i).source) (center : ∀ i,(e i) (a i)=(base i).val)
+    (op : IsOpen W) (localGuard : ∀ i,«guard» i∈𝓝 (a i))
+    (residual : ∀ i,∀ᶠ p in 𝓝 (a i),∀ h : (e i) p∈W,((⟨(e i) p,h⟩ : W)∈«G» ↔ res i p≠0))
+    (j : J) (U : Set W) (near : U∈𝓝 (base j)) :
+    ∃ i : RealizedAtlas.BoxIndex W «G» e coords «guard»,
+      base j∈interior (RealizedAtlas.room W «G» e coords «guard» i) ∧
+      RealizedAtlas.room W «G» e coords «guard» i⊆U := by
+  have sign (i : J) : ∀ᶠ p in 𝓝 (a i),∀ h : (e i) p∈W,
+      ((⟨(e i) p,h⟩ : W)∈«G» ↔ ((coords i).chart p).2≠0) :=
+    (residual i).mono fun p hp h =>
+      (hp h).trans (normalResidualNonzero ((coords i).normal_coordinate p).symm)
+  obtain ⟨i,_,hit,small⟩ := RealizedAtlas.box_in_neighborhood W «G» e coords «guard»
+    base src center op localGuard sign j U near
+  exact ⟨i,hit,small⟩
+
+-- Infer the entire atlas from the chosen box. The open-core calculation
+-- only uses its membership and the failure of the good predicate.
+open NestedCarrierResolution in
+private theorem normalNearFromIndex
+    {B : Type} [TopologicalSpace B] {W : Set B} {«G» : Set W}
+    {J : Type} {P Z : J → Type}
+    [∀ i,NormedAddCommGroup (P i)] [∀ i,NormedSpace ℝ (P i)] [∀ i,FiniteDimensional ℝ (P i)]
+    [∀ i,NormedAddCommGroup (Z i)] [∀ i,NormedSpace ℝ (Z i)] [∀ i,FiniteDimensional ℝ (Z i)]
+    {e : (i : J) → OpenPartialHomeomorph (P i) B} {a : (i : J) → P i}
+    {res : (i : J) → P i → Z i} {env : (i : J) → Set (P i)}
+    {coords : ∀ i,ResidualCoordinates (res i) (a i) (env i)} {«guard» : (i : J) → Set (P i)}
+    (i : RealizedAtlas.BoxIndex W «G» e coords «guard») (q : W)
+    (hit : q ∈ RealizedAtlas.room W «G» e coords «guard» i) (bad : q ∉ «G») :
+    RealizedAtlas.room W «G» e coords «guard» i ∈ 𝓝 q :=
+  mem_interior_iff_mem_nhds.mp (RealizedAtlas.open_core W «G» e coords «guard» i hit bad)
+
+private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k : ℕ)
+    (ν : (x : X) → costalk U (p x) k) {I : Type} (box : I → Set P)
+    (sheet : I → Set X) (covers : ∀ i, p ⁻¹' box i ⊆ sheet i)
+    (nearby : ∀ i (w : sheet i),box i∈𝓝 (p w.val))
+    (signs : ∀ i,C(sheet i,Sheet)) (number : ∀ i,localGroup U (box i) k ≃+ ℤ)
+    (reads : ∀ i (w : sheet i),number i ((ν w.val).val ⟨box i,nearby i w⟩)=(signs i w).val)
+    (basis : ∀ x W,W∈𝓝 (p x) → ∃ i,p x∈interior (box i) ∧ box i⊆W) :
+    CostalkFlagProducts.StableRead U p k ν := by
+  refine CostalkFlagProducts.stable_from_boxes U p k ν box sheet nearby ?_ ?_
+  · intro x W hW
+    obtain ⟨i,hi,small⟩ := basis x W hW
+    have h : p ⁻¹' box i ∈ 𝓝 x :=
+      p.hom.continuous.continuousAt.preimage_mem_nhds (mem_interior_iff_mem_nhds.mp hi)
+    exact ⟨i,mem_interior_iff_mem_nhds.mpr (mem_of_superset h (covers i)),small⟩
+  · intro i w
+    have single : ({signs i w} : Set Sheet)∈𝓝 (signs i w) := (isOpen_discrete _).mem_nhds rfl
+    filter_upwards [(signs i).continuous.continuousAt.preimage_mem_nhds single] with y hy
+    have eq : signs i y=signs i w := hy
+    exact (number i).injective ((reads i y).trans ((congrArg Subtype.val eq).trans (reads i w).symm))
+
+private abbrev normalBasisAt {X I : Type} [TopologicalSpace X]
+    (rooms : I → Set X) (p : X) (U : Set X) : Prop :=
+  ∃ i, p ∈ interior (rooms i) ∧ rooms i ⊆ U
+
+private abbrev operatorProductChart {I V : Type} [Fintype I]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (R : I → ℝ) (hR : ∀ i, 0 < R i) (a : EnergySphereProduct (V := V) R)
+    (W : Type) [topW : TopologicalSpace W] :
+    OpenPartialHomeomorph (EnergyTangentProduct a.val × W) (EnergySphereProduct (V := V) R × W) :=
+  (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl W)
+
+private abbrev operatorTangentNS {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev operatorProductNS {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v × W) := inferInstance
+
+-- Resolve finite dimensionality with an arbitrary inner product space.
+-- The product component W need not expose its polynomial coordinates.
+private abbrev operatorTangentFinite {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (v : ι → V) :
+    FiniteDimensional ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev operatorProductFinite {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] (v : ι → V) :
+    FiniteDimensional ℝ (EnergyTangentProduct v × W) := inferInstance
+
+section
+attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
+
+-- Resolve the finite Pi and product normed spaces while the column space
+-- and the polynomial coefficients are still arbitrary.
+private abbrev operatorNormedReading {I J V F Q Y : Type} [Fintype I] [Fintype J]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (a : I → V) {G : Set (EnergyTangentProduct a × (J → F))}
+    {c : EnergyTangentProduct a × (J → F)} {k : ℕ}
+    (H : ResidualOrientationCover.Chart Q Y G c k) (pos : 0 < k)
+    (p : EnergyTangentProduct a × (J → F))
+    (inside : p ∈ H.coordinates.chart.source) (outside : p ∉ G) :
+    NormalHomologyCostalk.costalk G p k ≃+ ℤ :=
+  H.reading pos p inside outside
+end
+
+-- Recover the same nodes used in the augmentation, before specializing to any degree.
+open NestedCarrierResolution HomologicalComplex in
+private abbrev normalNodesOfIso {X Y : TopCat.{0}} {I : Type} [Preorder I]
+    {τ : X ⟶ X} {nodes : I →o NestedNormalFlags.Carrier τ Y}
+    (_ : IsIso (homologyMap (augmentation τ nodes) 0)) := nodes
+
+private abbrev normalSetsOfNodes {X Y : TopCat.{0}} {I : Type} [Preorder I]
+    {τ : X ⟶ X} (nodes : I →o NestedNormalFlags.Carrier τ Y) : I → Set Y :=
+  fun i => (nodes i).val.2
+
+private abbrev roomChartDomain {B Y : Type} [TopologicalSpace Y]
+    {P : B → Type} [topP : ∀ i, TopologicalSpace (P i)]
+    (q : B → Y) (E : (i : B) → OpenPartialHomeomorph (P i) Y)
+    (U : (i : B) → Set (P i)) (domains : B → Set B) : Prop :=
+  ∀ i t : B, q t ∈ (E i).target → (E i).symm (q t) ∈ U i → t ∈ domains i
+
+private abbrev roomChartRead {B Y : Type} [TopologicalSpace B] [TopologicalSpace Y]
+    {P : B → Type} [topP : ∀ i, TopologicalSpace (P i)]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    {Local : (i : B) → P i → Type} [gLocal : ∀ i p, AddCommGroup (Local i p)]
+    (T : Atlas (ι := B) N)
+    (q : B → Y) (E : (i : B) → OpenPartialHomeomorph (P i) Y)
+    (U : (i : B) → Set (P i)) (Bad : (i : B) → P i → Prop)
+    (read : ∀ i p, p ∈ U i → Bad i p → Local i p ≃+ ℤ)
+    (lift₀ : ∀ i p t, E i p = q t → Local i p ≃+ N t) : Prop :=
+  ∀ i t : B,
+    let p := (E i).symm (q t)
+    ∀ (ht : q t ∈ (E i).target) (hp : p ∈ U i) (bad : Bad i p) (v : N t),
+      T.read i t v = read i p hp bad ((lift₀ i p t ((E i).right_inv ht)).symm v)
+
+private abbrev roomChartTopology {I V : Type} [Fintype I]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a : I → V) (W : Type) [topW : TopologicalSpace W] :
+    TopologicalSpace (EnergyTangentProduct a × W) :=
+  @instTopologicalSpaceProd (EnergyTangentProduct a) W Pi.topologicalSpace topW
+
+end RoomCoordinates
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Angles" => Torus (n/20)
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+-- Some maps use the explicit symmetric square, others its bundle fiber.
+-- Keep the model instances without registering square topology for every type.
+private abbrev operatorModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev operatorModelSpace : NormedSpace ℝ (SymmetricSquare E₀) :=
+  inferInstance
+private abbrev operatorModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) :=
+  inferInstance
+end StressFiberNorms
+attribute [local instance] operatorModelNorm operatorModelSpace operatorModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
+
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
+local notation "FC" => (Fin (2*n-1) → ℝ)
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+
+open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
+variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
+local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
+local notation "Mod" => ProjectorModel n (n-1)
+local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
+open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
+local notation "compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c
+private abbrev operatorChartGood (a : Sphere) : Set (EnergyTangentProduct a.val × Pol) :=
+  {p | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R a.val p.1) p.2 α)}
+
+local notation:max "good" a:max => operatorChartGood
+  (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a
+local notation "remaining" => remainingEnergyParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+private abbrev normalRoomAmbientGood : Set (Sphere × Pol) :=
+  {p | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (p.1.val i)).range) ∧
+    ∀ angle : Torus (n/20),Surjective (compression p.1.val p.2 angle)}
+
+local notation "ambientGood" => normalRoomAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "trueGood" => (normalRoomRestriction (X := Sphere × Pol) remaining ambientGood)
+local notation:max "hemi" a:max => operatorProductChart (topW := Pi.topologicalSpace) R hR a Pol
+
+open IntegralOrientationCover ResidualOrientationCover
+private abbrev normalRoomDomain : Set remaining := (trueGood)ᶜ
+local notation "Disc" => normalRoomDomain (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "cDim" => (n+1-n/20)
+local notation "mDim" => (n/20+(n-1-1))
+local notation "Orientation" => markOrientation (E := Nrm x) (V := Old x) (SparseIntegerCharacters.oldRows z) K (Fin mDim) (Fin cDim)
+local notation:max "Tangent" a:max => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
+local notation:max "Patch" a:max u:max => EnergyOrientationPatch (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation:max "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H
+
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos «D».name
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin («D».beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i point) ε))
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
+  (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
+    (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
+
+include hR hf hs frames in
+private def normalRoomFullMark (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) : C(Disc,Mk) :=
+  ⟨discriminantMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis,
+    mark_continuous (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
+      (energyMarkGraph_closed (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric η frames hR hf hs basis)⟩
+
+local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
+  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
+  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
+open CategoryTheory CategoryTheory.Limits HomologicalComplex
+open MarkedRectangleRestrictions NormalSlicePatches NestedCarrierResolution
+
+local notation "At" => (fun t : Disc => Prod.fst (Subtype.val (Subtype.val t)))
+local notation "PolAt" => (fun t : Disc => Prod.snd (Subtype.val (Subtype.val t)))
+attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
+
+section
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+-- Only the chosen normal chart uses the normed-space reading.
+private abbrev operatorPatchReading (a : Sphere) (u : Pol) (H : Patch a u)
+    (p : Tangent a) (hp : p ∈ H.domain) (bad : p ∉ good a) :
+    costalk (good a) p cDim ≃+ ℤ :=
+  operatorNormedReading (I := OldLine n) (J := J) (V := EnergyColumnSpace (Nrm x))
+    (F := Old x →L[ℝ] Nrm x) (Q := FC) (Y := Mod) a.val
+    (G := good a) (c := (0,u)) (k := cDim) (normalChart a u H)
+    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) p (H.inside hp) bad
+end
+
+local notation:max "patchRead" a:max u:max H:max =>
+  operatorPatchReading (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H
+
+local notation "ModelAt" => (fun t : Disc => EnergyTangentProduct (Subtype.val (At t)) × Pol)
+local notation "chartAtMark" => (fun t : Disc => hemi (At t))
+local notation "origin" => (fun t : Disc => ((0,PolAt t) : ModelAt t))
+local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
+  (referenceHorizontalNormal_finrank (I := I₀) (n := n) f finrank_euclideanSpace_fin x inj)
+local notation "μ" => normalRoomFullMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric η frames canonical
+private abbrev normalRoomLift := Atlas.PullbackTotal full μ
+local notation "Lift" => normalRoomLift (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+local notation "roomPrimitive" => normalPullbackPrimitive
+  (B := ↥(Disc)) (X := Mk) (I := Mk)
+  (L := fun m₀ : Mk => ↥(Orientation m₀))
+  (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀)) full μ
+private abbrev normalRoomDeck : TopCat.of Lift ⟶ TopCat.of Lift := fullFlip full μ
+local notation "deckFull" => normalRoomDeck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+private abbrev normalRoomFoot : TopCat.of Lift ⟶ TopCat.of remaining :=
+  fullEnergyCarrierFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+local notation "foot" => normalRoomFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+private theorem normalRoomFoot_deck (w : Lift) : foot (deckFull w) = foot w := rfl
+
+#print axioms normalRoomRestriction
+#print axioms normalVertexByReading
+#print axioms normalPullbackPrimitive
+#print axioms normalSheetOn
+#print axioms normalBaseOn
+#print axioms normalResidualNonzero
+#print axioms normalResidualBox
+#print axioms normalNearFromIndex
+#print axioms normalStability
+#print axioms operatorNormedReading
+#print axioms normalRoomAmbientGood
+#print axioms normalRoomDomain
+#print axioms normalRoomFullMark
+#print axioms operatorPatchReading
+#print axioms normalRoomLift
+#print axioms normalRoomDeck
+#print axioms normalRoomFoot
+#print axioms normalRoomFoot_deck
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
