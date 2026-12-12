@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeRotatedResidualDerivative
+import CriticalEmbedding.Coefficients.NativeNormalCoefficientVariation
 import CriticalEmbedding.Coefficients.NativeElectedFrameRank
 import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
 import CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
@@ -295,4 +297,343 @@ theorem electedFrame_reference_transpose (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ)
 end Complete
 
 #print axioms electedFrame_reference_transpose
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
+
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.FiniteInstallationFamily NativeStress.ElectedRows
+open CriticalEmbedding.Coefficients.NativeStress.ElectedRows.PacketColumns
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+private theorem transpose_register_speed
+    {E V P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace P] [ChartedSpace E P]
+    [T2Space P] [IsManifold 𝓘(ℝ,E) ∞ P]
+    {c x : P} (hx : x ∈ (extChartAt 𝓘(ℝ,E) c).source) (g : P → V)
+    (hg : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,V) ∞ g) (v : E) :
+    fderiv ℝ (g ∘ (extChartAt 𝓘(ℝ,E) c).symm) (extChartAt 𝓘(ℝ,E) c x) v =
+      mvfderiv 𝓘(ℝ,E) g x ((chart_tangent_equiv hx).choose.symm v) := by
+  let e := extChartAt 𝓘(ℝ,E) c
+  let T := (chart_tangent_equiv hx).choose
+  have diff : DifferentiableAt ℝ (g ∘ e.symm) (e x) :=
+    (((hg.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn).contDiffAt
+      ((isOpen_extChartAt_target (I := 𝓘(ℝ,E)) c).mem_nhds (e.map_source hx))).differentiableAt (by simp)
+  have he : MDifferentiableAt 𝓘(ℝ,E) 𝓘(ℝ,E) e x :=
+    mdifferentiableAt_extChartAt (by simpa only [extChartAt_source] using hx)
+  have repr : (g ∘ e.symm) ∘ e =ᶠ[𝓝 x] g :=
+    Filter.mem_of_superset (extChartAt_source_mem_nhds' hx) fun y hy => congrArg g (e.left_inv hy)
+  have chain : mvfderiv 𝓘(ℝ,E) g x =
+      (fderiv ℝ (g ∘ e.symm) (e x)).comp (mvfderiv 𝓘(ℝ,E) e x) := by
+    have same : mvfderiv 𝓘(ℝ,E) ((g ∘ e.symm) ∘ e) x = mvfderiv 𝓘(ℝ,E) g x := by
+      apply ContinuousLinearMap.ext
+      intro w
+      exact DFunLike.congr_fun (repr.mfderiv_eq (I := 𝓘(ℝ,E)) (I' := 𝓘(ℝ,V))) w
+    rw [←same,mvfderiv_comp x diff.mdifferentiableAt he,mvfderiv_eq_fderiv] <;> rfl
+  have tangent : mvfderiv 𝓘(ℝ,E) e x (T.symm v) = v :=
+    (DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec.symm (T.symm v)).trans (T.apply_symm_apply v)
+  rw [chain,ContinuousLinearMap.comp_apply,tangent]
+
+/-- For arbitrary material coordinates, without a rotation hypothesis,
+the complete row map is onto exactly when its paid part and its restriction
+to the original paid kernel are both onto. -/
+theorem complete_packet_surjective_iff {h m₀ r : ℕ} {V W : Type*}
+    [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup W]
+    [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m₀+1) → ℝ)) (R : V →ₗ[ℝ] W) :
+    Surjective (completePacketOperator names basis G R) ↔
+      Surjective G ∧ Surjective (R.domRestrict G.ker) := by
+  constructor
+  · intro onto
+    have solve (y : Fin (m₀+1) → ℝ) (w : W) : ∃ v, G v = y ∧ R v = w := by
+      obtain ⟨v,hv⟩ := onto (completePacketCoordinates names basis (y,w))
+      have eq : (G v,R v) = (y,w) :=
+        (completePacketCoordinates names basis).injective
+          ((completePacketCoordinates_read names basis G R v).trans hv)
+      exact ⟨v,congrArg Prod.fst eq,congrArg Prod.snd eq⟩
+    constructor
+    · intro y
+      obtain ⟨v,hv,_⟩ := solve y 0
+      exact ⟨v,hv⟩
+    · intro w
+      obtain ⟨v,hv,hw⟩ := solve 0 w
+      exact ⟨⟨v,hv⟩,hw⟩
+  · rintro ⟨paid,weak⟩
+    exact packetStratumRows_onto names basis G R paid weak
+
+private theorem transpose_packet_iff {h m r : ℕ} {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) (L : V →ₗ[ℝ] ℝ) (paid : Surjective G) :
+    let F := completePacketOperator names basis G R
+    let e := NativeNormalCoefficients.coefficients F.toContinuousLinearMap L.toContinuousLinearMap
+    (Surjective F ∧ ((∀ T : F.ker,L T.val=0) ↔
+      (∀ T,∑ j,e j*F T j=L T) ∧
+      (∀ T : G.ker,weakNormalCovector names basis e (R T.val)=L T.val) ∧
+      ∀ e' : Fin h → ℝ,(∀ T,∑ j,e' j*F T j=L T) → e'=e)) ↔ Surjective (R.domRestrict G.ker) := by
+  intro F e
+  constructor
+  · intro hsol
+    exact ((complete_packet_surjective_iff names basis G R).mp hsol.1).2
+  intro ontoR
+  have onto : Surjective F := (complete_packet_surjective_iff names basis G R).mpr ⟨paid,ontoR⟩
+  refine ⟨onto,?_,?_⟩
+  · intro kernel
+    obtain ⟨e',rep,one⟩ := (packetNormalCoefficient_iff F onto L).mpr kernel
+    have same : e=e' := NativeNormalCoefficients.coefficients_unique F.toContinuousLinearMap onto
+      L.toContinuousLinearMap e' rep
+    rw [same]
+    exact ⟨rep,(weakNormalCovector_unique names basis G R ontoR L e' rep).1,one⟩
+  · rintro ⟨rep,-,-⟩ T
+    rw [←rep T.val,show F T.val=0 from T.property]
+    simp
+
+private theorem read_estimate {X Z W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (a : Z →L[ℝ] ℝ) (b : W →L[ℝ] ℝ) (H J : X →L[ℝ] Z) (R T : X →L[ℝ] W)
+    (Q : X) (s B₁ B₂ r : ℝ) (hH : ‖s • H-J‖≤s*B₁*r) (hR : ‖s • R-T‖≤s*B₂*r) :
+    |s*(a (H Q)+b (R Q))-(a (J Q)+b (T Q))| ≤ s*(‖a‖*B₁+‖b‖*B₂)*r*‖Q‖ := by
+  have eval₁ : a ((s • H-J) Q)=s*a (H Q)-a (J Q) := by
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,map_sub,map_smul,smul_eq_mul]
+  have eval₂ : b ((s • R-T) Q)=s*b (R Q)-b (T Q) := by
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,map_sub,map_smul,smul_eq_mul]
+  have first := (a.le_opNorm ((s • H-J) Q)).trans (mul_le_mul_of_nonneg_left
+    (((s • H-J).le_opNorm Q).trans (mul_le_mul_of_nonneg_right hH (norm_nonneg Q))) (norm_nonneg a))
+  have second := (b.le_opNorm ((s • R-T) Q)).trans (mul_le_mul_of_nonneg_left
+    (((s • R-T).le_opNorm Q).trans (mul_le_mul_of_nonneg_right hR (norm_nonneg Q))) (norm_nonneg b))
+  calc
+    _ = |a ((s • H-J) Q)+b ((s • R-T) Q)| := by rw [eval₁,eval₂]; congr 1; ring
+    _ ≤ |a ((s • H-J) Q)|+|b ((s • R-T) Q)| := abs_add_le _ _
+    _ ≤ _ := (add_le_add first second).trans_eq (by ring)
+
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance packet_relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance packet_sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance packet_compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => (Fin (n/20) → Real.Angle)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance packet_oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance packet_oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance packet_oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+private local instance packet_normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
+
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "Label" => Fin (4*n)
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => SliceCoordinates.sprayLabel n
+
+local notation "lo₄" => materialPulseLower 4
+local notation "hi₄" => materialPulseUpper 4
+local notation "width" => (And.left (And.right (materialPulseInterval 4)))
+local notation "axis" => fundedTorusAxis n
+local notation "Φ" => masterSlowMap axis raw
+local notation "Hold" => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+
+/-- Chart speeds and intrinsic material speeds agree in the complete
+original register. -/
+theorem masterSpeed_in_chart (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (c x : M) (hx : x∈(extChartAt IM c).source) (v : Model) :
+    fderiv ℝ (Φ ∘ (extChartAt IM c).symm) (extChartAt IM c x) v=
+      mvfderiv IM Φ x ((chart_tangent_equiv hx).choose.symm v) := by
+  exact transpose_register_speed hx Φ (masterSlowMap_smooth axis raw hf) v
+
+variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : SliceCoordinates.NativePhysicalSprayAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) (f := f) raw z m ρ sf θ d ds ε δ C (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B)
+  (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+
+local notation "A" => frameRawDecode (n := n) q
+local notation "Col" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A
+
+/-- Without fixing an elected rotation, full recovery at this mark is
+equivalent to surjectivity of the material compression at this mark. -/
+theorem physical_transpose_solution_iff (weight : Fin 4 → M → ℝ) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (p : M → Icc lo₄ hi₄) (x : M) (a : Angles) {h r : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x)
+    (ξ η : TangentSpace IM x →L[ℝ] ℝ) :
+    let t := fun y => physicalPulseCoordinate width (p y)
+    let G := Hold (x,a,p x)
+    let R := originalFourierResidual (I := IM) «D» raw z sf ds x (fun l => (Col t l x).toLinearMap) a
+    let F := completePacketOperator names basis G R
+    let L := packetPolarRow x ξ η
+    let e := NativeNormalCoefficients.coefficients F.toContinuousLinearMap L.toContinuousLinearMap
+    (Surjective F ∧ ((∀ T : F.ker,L T.val=0) ↔
+      (∀ T,∑ j,e j*F T j=L T) ∧
+      (∀ T : G.ker,weakNormalCovector names basis e (R T.val)=L T.val) ∧
+      ∀ e' : Fin h → ℝ,(∀ T,∑ j,e' j*F T j=L T) → e'=e)) ↔
+      Surjective (frameCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+        radius B A (x,a,p x)) := by
+  intro t G R F L e
+  have held : ExactHeldMap n G := ((geom.choose_spec.2.2.1 (x,a,p x)).1).1
+  have agree : R.domRestrict G.ker =
+      (frameCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B A (x,a,p x)).toLinearMap :=
+    electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code width radius B spray A p x a
+  refine (transpose_packet_iff names basis G R L held.1).trans ?_
+  rw [agree] <;> rfl
+
+/-- Both readings act on a fixed reference space at the nominated
+point. Projecting the horizontal part there extends the physical
+covector without choosing a normal frame at any other point. -/
+def physicalPaidReader {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
+    (e : Fin h → ℝ) : EuclideanSpace ℝ (Fin (m₀+1)) →L[ℝ] ℝ :=
+  (paidNormalCovector names e).toContinuousLinearMap.comp
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (m₀+1) => ℝ)).toContinuousLinearMap
+
+def physicalWeakReader (x : M) {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) : Amb →L[ℝ] ℝ :=
+  (weakNormalCovector names basis e).toContinuousLinearMap.comp (Nrm x).orthogonalProjectionOnto
+
+theorem physicalWeakReader_on_normal (x : M) {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (v : Nrm x) :
+    physicalWeakReader (f := f) x names basis e (v:Amb) = weakNormalCovector names basis e v := by
+  change weakNormalCovector names basis e ((Nrm x).orthogonalProjectionOnto v)=_
+  rw [(Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self v]
+
+section Trace
+
+variable {N : ℕ} (data : Recipe M «D».beforePulse 4) (cols : InitialColumns M N «D».beforePulse 4)
+  (initial : M → CriticalEmbedding.E N) (st : State M N) (valid : cols.Valid (n := n) data initial)
+  (carry : Carries (n := n) initial st) (rp : Installation.FiniteInstallationFamily.Scale) (c : M)
+
+local notation "pulse" => incomingPulseMark data cols initial st valid carry rp
+local notation "time" => (fun x : M => physicalPulseCoordinate width (pulse x))
+local notation "chart" => extChartAt IM c
+local notation "p₀" => (fun u : Model => (pulse ((chart).symm u)).val)
+local notation "φ" => (Φ ∘ (chart).symm)
+local notation "H" => nativeIntegerHeldChart (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    («D» := «D») (code := code) b c raw z m ρ θ d ds δ C ε
+local notation "R" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray A time b c
+
+/-- The two slow errors in the complete elected frame, tested by the
+same physical normal coefficient e. The price is set before the terminal
+width. All normal frames and coordinate vectors occur after the point. -/
+theorem physical_transpose_slow_price
+    (hw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i)) (hp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (nativeWindowSolution «D» raw z m ρ θ ds ε))
+    (K : Set M) (hK : IsCompact K) (subK : K⊆(chart).source) :
+    ∃ B₁ B₂ : ℝ,0<B₁ ∧ 0<B₂ ∧ ∀ x∈K,∀ s : ℝ,0<s →
+      ∀ (r h : ℕ) (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+        (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ)
+        (Q : StressCoordinateModel n) (v : Model),
+      let u := chart x
+      let a := centeredMaterialAngle Φ s x
+      let J := physicalPaidReader names e
+      let T := physicalWeakReader (f := f) x names basis e
+      let dG := fderiv ℝ (scaledMaterialTrace H φ p₀ s u a) u v
+      let dR := fderiv ℝ (scaledMaterialTrace R φ (fun _ => 0) s u a) u v
+      let fastG := fderiv ℝ H (u,a,p₀ u) (0,fderiv ℝ φ u v,0)
+      let fastR := fderiv ℝ R (u,a,0) (0,fderiv ℝ φ u v,0)
+      |s*(J (dG Q)+T (dR Q))-(J (fastG Q)+T (fastR Q))| ≤
+        s*(‖J‖*B₁+‖T‖*B₂)*‖v‖*‖Q‖ := by
+  obtain ⟨B₁,p₁,est₁⟩ := incoming_held_slow_bound «D» raw z m ρ θ d ds ε δ C code b c
+    data cols initial st valid carry rp hw hp hf hd hs K hK subK
+  have ht := normalizedIncoming_smooth «D» data cols initial st valid carry rp hw hp
+  obtain ⟨B₂,p₂,est₂⟩ := rotatedResidual_slow_bound «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray
+    A time b c hf hflag hsite ht K hK subK
+  refine ⟨B₁,B₂,p₁,p₂,?_⟩
+  intro x hx s hs' r h names basis e Q v u a J T dG dR fastG fastR
+  exact read_estimate J T dG fastG dR fastR Q s B₁ B₂ ‖v‖ (est₁ x hx s hs' v) (est₂ x hx s hs' v)
+
+/-- At every point the fast part in the preceding estimate is the
+polarized cubic from the elected weak columns and the complete paid
+master packet. The stress chart and both normal reads are those used
+in the slow estimate. -/
+theorem physical_transpose_fast_value
+    (hw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i)) (hp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (nativeWindowSolution «D» raw z m ρ θ ds ε))
+    (x : M) (hx : x∈(chart).source) (s : ℝ) {r h : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (Q : StressCoordinateModel n) (v : Model) :
+    let u := chart x
+    let a := centeredMaterialAngle Φ s x
+    let angle := physicalTorusPhase Φ s x
+    let «ω» := fderiv ℝ φ u v
+    let tangent := (chart_tangent_equiv hx).choose.symm v
+    let stress := originalStressFrame (I := IM) b c x hx Q
+    let cg := fderiv ℝ H (u,a,p₀ u) (0,«ω»,0)
+    let cr := fderiv ℝ R (u,a,0) (0,«ω»,0)
+    physicalPaidReader names e (cg Q)+physicalWeakReader (f := f) x names basis e (cr Q) =
+      paidNormalCovector names e (fastHeldRows «D» raw z d δ C code x stress angle «ω») +
+      ∑ l,installedOptionalMask «D» sf ds l x * originalSquare (I := IM) x (terminalCovector «D» raw z x l) stress *
+        terminalCovector «D» raw z x l tangent *
+        weakNormalCovector names basis e (fastFourierColumn z (fun j => Col time j x) angle l) := by
+  intro u a angle «ω» tangent stress cg cr
+  have ht := normalizedIncoming_smooth «D» data cols initial st valid carry rp hw hp
+  have lift : (fun j => (a j:Real.Angle))=angle := funext fun j => Real.Angle.coe_toReal _
+  have rate : «ω»=mvfderiv IM Φ x tangent := masterSpeed_in_chart «D» raw hf c x hx v
+  have pmark : p₀ u=(pulse x).val := congrArg (fun y => (pulse y).val) ((chart).left_inv hx)
+  have paid (i : Fin («D».beforePulse+1)) : (cg Q) i=fastHeldRows «D» raw z d δ C code x stress angle «ω» i := by
+    change (fderiv ℝ H (u,a,p₀ u) (0,«ω»,0)) Q i=_
+    rw [pmark,←lift]
+    exact held_chart_angular_read «D» raw z m ρ θ d ds ε δ C code b c hf hd hs (le_of_lt (And.left (And.right (materialPulseInterval 4)))) x hx (pulse x) a «ω» Q i
+  have weak := rotatedResidual_angular_read «D» raw z m ρ sf θ d ds ε δ C code (le_of_lt (And.left (And.right (materialPulseInterval 4)))) radius B spray
+    A time b c hf hflag hsite ht x hx a tangent Q
+  simp only [←rate,lift] at weak
+  change paidNormalCovector names e (fun i => cg Q i)+physicalWeakReader (f := f) x names basis e (cr Q)=_
+  rw [funext paid]
+  congr 1
+  change physicalWeakReader (f := f) x names basis e ((fderiv ℝ R (u,a,0) (0,«ω»,0)) Q)=_
+  rw [weak,physicalWeakReader_on_normal,map_sum]
+  apply Finset.sum_congr rfl
+  intro l _
+  rw [map_smul,smul_eq_mul]
+
+end Trace
+
+#print axioms transpose_register_speed
+#print axioms transpose_packet_iff
+#print axioms read_estimate
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
