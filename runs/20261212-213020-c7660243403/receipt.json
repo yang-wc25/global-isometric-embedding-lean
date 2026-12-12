@@ -1,0 +1,81 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49028349118",
+  "timestamp_utc": "2026-12-12T21:31:24Z",
+  "commit_sha": "e18a0fa404ccc3de1eb562a864deff37d36ee240",
+  "worker_session": "gh-actions-49028349118",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.PreparationChecks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_eq_tangentHessian",
+    "CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_unit_bound",
+    "CriticalEmbedding.Installation.InitialTangentBounds.full_divided_metric_increment",
+    "CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_unit_bound",
+    "CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_of_profile_bounds",
+    "CriticalEmbedding.Installation.nativePhase_integerRowCharacter",
+    "CriticalEmbedding.Installation.physicalIntegerCharacter_eq_nativePhase",
+    "CriticalEmbedding.Installation.finiteTorusFourierProfile_physical",
+    "CriticalEmbedding.Installation.exists_native_torusFourier_jet_bound",
+    "CriticalEmbedding.Installation.exists_maximalChart_native_torusFourier_jet_bound",
+    "CriticalEmbedding.Installation.finiteTorusFourierProfile",
+    "CriticalEmbedding.Installation.TangentProfileBudget.exists_uniform_sine_position_budget",
+    "CriticalEmbedding.Installation.TangentProfileBudget.exists_physical_sine_gram_budget",
+    "CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm",
+    "CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet",
+    "CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position",
+    "CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position",
+    "CriticalEmbedding.Installation.NativeTangentConnection.exists_initial_graph_slow_tangent_strain"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/PreparationChecks.lean": {
+      "bytes": 11263,
+      "git_blob_sha": "c34f92dc4d559ade7c91e99d305001f50b1e2a2c"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 63.93,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.PreparationChecks",
+      "exit_code": 0,
+      "duration_sec": 56.55,
+      "output_bytes": 141392
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.27,
+      "output_bytes": 26543
+    }
+  ]
+}
