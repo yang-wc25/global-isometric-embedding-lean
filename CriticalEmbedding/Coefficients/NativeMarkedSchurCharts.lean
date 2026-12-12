@@ -13,6 +13,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+open scoped Matrix.Norms.Elementwise
 
 section Projection
 
@@ -115,20 +116,22 @@ private theorem pivot_region_open (U : Set Z) (op : IsOpen U)
     have sm : ContinuousOn (fun z => cubicKernelCoordinatesEquiv _ (F z i)) U := by
       intro z hz
       have d := smooth.contDiffAt (op.mem_nhds hz)
-      apply ContinuousAt.continuousWithinAt
-      apply ContDiffAt.continuousAt (n := ∞)
-      apply markedFrameSchurReading_smoothAt W C embed (fun z => (χ z).1)
+      refine (markedFrameSchurReading_smoothAt W C embed (fun z => (χ z).1)
         (fun z => (cubicKernelCoordinatesEquiv _).symm (χ z).2.1) (fun z => tupleDirection W C χ z i)
+        z ?_ ?_ ?_).continuousAt.continuousWithinAt
       · exact (se z hz).comp z d.fst
       · simpa only [LinearEquiv.apply_symm_apply] using d.snd.fst
       · simpa only [tupleDirection,LinearEquiv.apply_symm_apply] using
           (ContinuousLinearMap.proj i : Dirs X G →L[ℝ] CubicKernelCoordinates X).contDiff.contDiffAt.comp z d.snd.snd
     have q := sm.isOpen_inter_preimage op (schurFramePivot_isOpen ((kernelForm W C).flip (u i)))
-    simpa only [Set.inter_def,Set.mem_preimage,Set.mem_setOf_eq,LinearEquiv.symm_apply_apply,F,N] using q
+    change IsOpen {z : Z | z∈U ∧ schurFramePivot ((kernelForm W C).flip (u i))
+      ((cubicKernelCoordinatesEquiv (MaterialSchurReading C.ker X)).symm
+        (cubicKernelCoordinatesEquiv _ (F z i)))} at q
+    simpa only [LinearEquiv.symm_apply_apply,N] using q
   have eq : U∩chartPivots W C u embed χ=U∩⋂ i,N i := by
     ext z
     simp only [chartPivots,mem_inter_iff,mem_iInter,mem_setOf_eq,N,F]
-    tauto
+    exact ⟨fun h => ⟨h.1,fun i => ⟨h.1,h.2 i⟩⟩,fun h => ⟨h.1,fun i => (h.2 i).2⟩⟩
   rw [eq]
   exact op.inter (isOpen_iInter_of_finite hN)
 
@@ -182,8 +185,7 @@ theorem original_projected_moving_schur_charts (U : Set Z) (openU : IsOpen U) (z
       G*r*r+G*(finrank ℝ P-(J+G*r+1))≤finrank ℝ (fderiv ℝ g (z₀,Λ)).range := by
     have fixed : lift (z₀,Λ)=(s₀,jointOrigin W C u Λ) := by
       change ((χ z₀).1,(χ z₀).2.1,(χ z₀).2.2,Λ)=_
-      rw [here]
-      rfl
+      rw [here] <;> rfl
     have atF : ContDiffAt ℝ ∞ F (lift (z₀,Λ)) := markedFrameSchurEquations_smoothAt W C P u L R embed axis
       _ (se z₀ hz₀) (sa z₀ hz₀) (mem_iInter.mp center.2)
     have direct := markedFrameSchurEquations_rank W C P u L R embed axis s₀ he ha
@@ -223,6 +225,7 @@ theorem original_projected_moving_schur_charts (U : Set Z) (openU : IsOpen U) (z
 
 end Joint
 
+#print axioms materialChartSchurForm
 #print axioms original_projected_moving_schur_charts
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

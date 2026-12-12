@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeRegisteredSchurTuples
+import CriticalEmbedding.Coefficients.NativeOriginalCubicElection
+import CriticalEmbedding.SignedPencils.P03.CompactSchurWitnessCover
 import CriticalEmbedding.SignedPencils.P03.SchurMarkedDimension
 
 /-! # Restricted Schur equations with a varying material register
@@ -26,8 +27,9 @@ local notation "Reg" s:arg => Submodule.span ℝ (Set.range (β s))
 
 private theorem center_register_weights (h : Fin (finrank ℝ (Reg s₀))) :
     ∃ w : ι → ℝ,∑ i,w i • β s₀ i=(finBasis ℝ (Reg s₀) h : X) := by
-  have member := (finBasis ℝ (Reg s₀) h).property
-  rw [← Fintype.range_linearCombination] at member
+  have member : (finBasis ℝ (Reg s₀) h : X) ∈ (Fintype.linearCombination ℝ (β s₀)).range := by
+    rw [Fintype.range_linearCombination]
+    exact (finBasis ℝ (Reg s₀) h).property
   obtain ⟨w,hw⟩ := member
   exact ⟨w,by simpa only [Fintype.linearCombination_apply] using hw⟩
 
@@ -68,7 +70,7 @@ def materialJointSchurEquations (Q : Fin G → MaterialSchurReading K X)
   (fun i a t => continuedSchurFrameReading (Q i) (F i) (F i) (L i a) (R i t),
     fun i h => ∑ a,∑ t,Λ i a t * continuedSchurFrameReading (Q i) (F i) (A h) (L i a) (R i t))
 
-open scoped Matrix.Norms.Elementwise in
+open scoped Matrix.Norms.Elementwise
 theorem materialJointSchurEquations_smoothAt {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (Q : Fin G → MaterialSchurReading K X)
     (L : (i : Fin G) → Basis (Fin r) ℝ (Q i).ker)
@@ -188,6 +190,7 @@ theorem coord_map_of_basis (F : Z → A →ₗ[ℝ] B) (t : Z)
 end SmoothReadings
 
 section Frozen
+open scoped Matrix.Norms.Elementwise
 
 variable {X B E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [AddCommGroup E] [Module ℝ E]
@@ -297,6 +300,37 @@ theorem markedFrameSchurEquations_rank (s : B) (he : embed s=W.subtype) (ha : �
 
 end Frozen
 
+private theorem schur_embedding_smooth_of_entries
+    {Z A X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    (F : Z → A →ₗ[ℝ] LinearMap.BilinForm ℝ X) (z : Z)
+    (rows : ∀ a x y,ContDiffAt ℝ ∞ (fun t => F t a x y) z) :
+    ContDiffAt ℝ ∞ (fun t => cubicKernelCoordinatesEquiv _ (F t)) z := by
+  apply coord_map_of_basis
+  intro i
+  apply coord_map_of_basis
+  intro j
+  apply coord_map_of_basis
+  intro k
+  exact (cubicKernelCoordinatesEquiv ℝ).toContinuousLinearEquiv.contDiff.contDiffAt.comp z
+    (rows (finBasis ℝ A i) (finBasis ℝ X j) (finBasis ℝ X k))
+
+private theorem schur_register_span
+    {X ι : Type*} [AddCommGroup X] [Module ℝ X] [Fintype ι]
+    {n : ℕ} (hn : 1 ≤ n) (U : Submodule ℝ X) (β : ι → X)
+    (u : ι → U) (hu : ∀ i,(u i : X)=β i) (mask : ι → ℝ)
+    (proper : ∀ S : Submodule ℝ U,S≠⊤ →
+      (31*n+9)/10≤(Finset.univ.filter (fun i => mask i≠0 ∧ u i∉S)).card) :
+    Submodule.span ℝ (Set.range β)=U := by
+  have full : Submodule.span ℝ (Set.range u)=⊤ := by
+    by_contra ne
+    have count := (show 0 < (31*n+9)/10 from by omega).trans_le (proper _ ne)
+    obtain ⟨i,hi⟩ := Finset.card_pos.mp count
+    exact (Finset.mem_filter.mp hi).2.2 (Submodule.subset_span ⟨i,rfl⟩)
+  have h : U.subtype ∘ u=β := funext hu
+  rw [←h,Set.range_comp,← Submodule.map_span,full,Submodule.map_top,Submodule.range_subtype]
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -335,6 +369,12 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -350,7 +390,7 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -408,7 +448,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -420,7 +460,8 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -456,18 +497,10 @@ theorem MaterialKernelPatch.movingSchurEmbedding_smooth (s₀ : Point P) (h₀ :
     ContDiffAt ℝ ∞ (fun x => cubicKernelCoordinatesEquiv _ (P.movingSchurEmbedding b s₀ h₀ x)) s := by
   obtain ⟨op,sm,_,_,_⟩ := P.cubic_inputs b hf hflag hsite
   have d := sm.contDiffAt (op.mem_nhds (show s∈P.support ×ˢ (univ : Set (Velocities P)) from ⟨hs,mem_univ _⟩))
-  apply coord_map_of_basis
-  intro i
-  apply coord_map_of_basis
-  intro j
-  apply coord_map_of_basis
-  intro k
-  let a := (P.formEquiv b s₀ h₀).symm (finBasis ℝ (Forms b P s₀) i)
-  let x := finBasis ℝ Cov j
-  let y := finBasis ℝ Cov k
-  change ContDiffAt ℝ ∞ (fun t => cubicKernelCoordinatesEquiv ℝ ((P.cubicOperator b t) a x y)) s
-  exact (cubicKernelCoordinatesEquiv ℝ).toContinuousLinearEquiv.contDiff.contDiffAt.comp s
-    (((d.clm_apply contDiffAt_const).clm_apply contDiffAt_const).clm_apply contDiffAt_const)
+  refine schur_embedding_smooth_of_entries (P.movingSchurEmbedding b s₀ h₀) s ?_
+  intro a x y
+  exact ((d.clm_apply (contDiffAt_const (c := (P.formEquiv b s₀ h₀).symm a))).clm_apply
+    (contDiffAt_const (c := x))).clm_apply (contDiffAt_const (c := y))
 
 /-- The actual span used by the Schur reading has the register size
 from the funded count. This identifies that subspace even when a
@@ -475,26 +508,8 @@ particular nominated subfamily would lie in a smaller subspace. -/
 theorem MaterialKernelPatch.schurRegister_dimension (s : Point P) (reg : P.registerData b s) (hn : 1≤n) :
     finrank ℝ (Reg s)=n/20 ∨ finrank ℝ (Reg s)=n/20-1 := by
   obtain ⟨U,u,hu,size,_,_,_,proper⟩ := reg
-  let S := Submodule.span ℝ (Set.range u)
-  have full : S=⊤ := by
-    by_contra ne
-    have count := (proper S ne).1
-    have empty : (Finset.univ.filter (fun i => P.cubicMask s i≠0 ∧ u i∉S))=∅ := by
-      apply Finset.eq_empty_iff_forall_notMem.mpr
-      intro i hi
-      exact (Finset.mem_filter.mp hi).2.2 (Submodule.subset_span ⟨i,rfl⟩)
-    rw [empty,Finset.card_empty] at count
-    omega
-  have eq : Reg s=U := by
-    calc
-      Reg s = Submodule.span ℝ (Set.range (fun i => U.subtype (u i))) := by
-        have same : (fun i => U.subtype (u i))=P.cubicBeta s := funext hu
-        rw [same]
-      _ = S.map U.subtype := by
-        change Submodule.span ℝ (Set.range (U.subtype ∘ u))=(Submodule.span ℝ (Set.range u)).map U.subtype
-        rw [Set.range_comp,Submodule.map_span]
-      _ = U := by rw [full,Submodule.map_top,Submodule.range_subtype]
-  rwa [eq]
+  rw [schur_register_span hn U (P.cubicBeta s) u hu (P.cubicMask s) (fun S ne => (proper S ne).1)]
+  exact size
 
 include b in
 /-- Smooth register test readings at every mark. Fees use the rank at
@@ -510,7 +525,7 @@ theorem MaterialKernelPatch.registered_schur_axes (s₀ : Point P)
   obtain ⟨_,_,sm,_,_⟩ := P.cubic_inputs b hf hflag hsite
   exact ⟨materialSchurAxes_center _ _,materialSchurAxes_mem _ _,materialSchurAxes_smooth _ _ sm⟩
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_moving_schur_witness
 #print axioms markedFrameSchurEquations_rank
