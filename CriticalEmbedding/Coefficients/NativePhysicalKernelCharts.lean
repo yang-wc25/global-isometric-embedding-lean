@@ -259,9 +259,11 @@ rows separate every point of the very same held kernel. -/
 theorem spray_held_kernel_detects (ord : lo≤hi) {κ : ℝ} (hκ : 0<κ)
     (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ)
     (v : UnitMark) (w : (Held ord v).ker) (hw : ∀ i,Row v i w.val=0) : w=0 := by
+  have oldMem : w.val ∈ (Hold (sprayMark ord v)).ker :=
+    (sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v).le w.property
   exact detectsOfFloor (sprayLabel n) (fun i => originalMaskedOptional (I := IM) «D» raw z sf ds v.1.1 i w.val)
     w (fun h => mul_pos hκ (stressMetricForm_pos g v.1.1 w.val (fun eq => h (Subtype.ext eq))))
-    (fun s hs => floor (sprayMark ord v) s hs w.val ((sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v) ▸ w.property)) hw
+    (fun s hs => floor (sprayMark ord v) s hs w.val oldMem) hw
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
