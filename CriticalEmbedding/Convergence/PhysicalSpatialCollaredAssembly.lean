@@ -3686,6 +3686,214 @@ theorem RegisteredGridSpectrum.exists_harmonic_rooms [T2Space M]
 
 end HarmonicSupport
 
+section HarmonicGridDerivative
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport
+open scoped Classical
+variable {I : Type*} [Fintype I] [DecidableEq I] [T2Space M] [CompactSpace M]
+set_option synthInstance.maxSize 4096
+
+private def harmonicGridBump (n : ℕ) : ContDiffBump (0 : E n) :=
+  ⟨Real.sqrt (n:ℝ)+1/2,Real.sqrt (n:ℝ)+1,by positivity,by linarith⟩
+
+private theorem harmonicGridBump_support (c : X) (b : Pos) :
+    tsupport ((harmonicGridBump n : X → ℝ) ∘ GaussianPrimary.offset c b) ⊆
+      closedBall c (materialGridRadius n b) := by
+  refine closure_minimal ?_ isClosed_closedBall
+  intro z hz
+  have live := subset_tsupport (harmonicGridBump n : X → ℝ)
+    (show harmonicGridBump n (GaussianPrimary.offset c b z) ≠ 0 from hz)
+  rw [(harmonicGridBump n).tsupport_eq,mem_closedBall,dist_zero_right] at live
+  change ‖(b:ℝ)⁻¹ • (z-c)‖ ≤ Real.sqrt (n:ℝ)+1 at live
+  rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr b.2),inv_mul_le_iff₀ b.2] at live
+  rw [mem_closedBall,dist_eq_norm,materialGridRadius,mul_comm]
+  exact live
+
+private theorem harmonicGridBump_placement (site : MixedPhysicalSite Key I n M)
+    (origins : I → X) (b : Pos) (o : I) (idx : Fin n → ℤ)
+    (fits : 2*materialGridRadius n b ≤ site.atlas.radius) :
+    let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)
+    let c := nativeGridCenter (origins o) b idx
+    let e := site.chart o
+    ∃ θ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧
+      (∀ x ∈ body, θ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+      ∀ x ∈ tsupport θ, body.Nonempty ∧ x ∈ e.symm '' closedBall c (materialGridRadius n b) ∧
+        x ∈ site.atlas.observationBody o ∧
+        θ =ᶠ[𝓝 x] ((harmonicGridBump n : X → ℝ) ∘ GaussianPrimary.offset c b) ∘ (e : M → X) := by
+  intro body c e
+  by_cases live : body.Nonempty
+  · let D := closedBall c (materialGridRadius n b)
+    let η := harmonicGridBump n
+    let f := (η : X → ℝ) ∘ GaussianPrimary.offset c b
+    have sf : ContDiff ℝ ∞ f := η.contDiff.comp ((contDiff_id.sub contDiff_const).const_smul _)
+    have active : (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty := by
+      obtain ⟨x,hx⟩ := live
+      exact ⟨e x,x,hx,rfl⟩
+    have obs := physicalGrid_closedBall_observed site origins b o idx active fits
+    have inside : D ⊆ e.target := fun _ hz ↦
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ (obs hz)
+    have compact : IsCompact (e.symm '' D) :=
+      (isCompact_closedBall _ _).image_of_continuousOn (e.continuousOn_symm.mono inside)
+    have buffer : closure (e.symm '' D) ⊆ e.source := by
+      rw [compact.isClosed.closure_eq]
+      rintro _ ⟨z,hz,rfl⟩
+      exact e.map_target (inside hz)
+    obtain ⟨smooth,supp,source,_⟩ :=
+      CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer
+        e (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale)
+        f sf.contDiffOn (harmonicGridBump_support c b) buffer
+    rw [compact.isClosed.closure_eq] at supp
+    let θ := e.source.indicator (f ∘ (e : M → X))
+    have germ (x : M) (hx : x ∈ e.source) : θ =ᶠ[𝓝 x] f ∘ (e : M → X) := by
+      filter_upwards [e.open_source.mem_nhds hx] with y hy
+      exact Set.indicator_of_mem hy _
+    refine ⟨θ,smooth,?_,?_⟩
+    · intro x hx
+      have src : x ∈ e.source := site.atlas.subordinate o
+        (physicalGridMask_tsupport site.atlas site.center site.scale origins b o idx hx)
+      have member : e x ∈ physicalGridSourceBody site.atlas site.center site.scale origins b o idx :=
+        ⟨x,hx,rfl⟩
+      let v := e x - c
+      have each (k : Fin n) : (v k)^2 ≤ (b:ℝ)^2 := by
+        have bound := physicalGridSourceBody_coordinate site origins b o idx member k
+        exact sq_le_sq.mpr (by rw [abs_of_pos b.2]; exact bound.trans (by linarith only [b.2.le]))
+      have sum : ‖v‖^2 ≤ (n:ℝ)*(b:ℝ)^2 := by
+        rw [EuclideanSpace.real_norm_sq_eq]
+        simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+          Finset.sum_le_sum (fun k (_ : k ∈ Finset.univ) ↦ each k)
+      have radical : ‖v‖ ≤ Real.sqrt (n:ℝ)*(b:ℝ) := by
+        apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) b.2.le)).mp
+        simpa only [mul_pow,Real.sq_sqrt (Nat.cast_nonneg n)] using sum
+      have core : GaussianPrimary.offset c b (e x) ∈ ball (0:X) η.rIn := by
+        rw [mem_ball,dist_zero_right]
+        change ‖(b:ℝ)⁻¹ • v‖ < Real.sqrt (n:ℝ)+1/2
+        rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr b.2),inv_mul_lt_iff₀ b.2]
+        exact radical.trans_lt (by linarith only [b.2])
+      have sd : Continuous (GaussianPrimary.offset c b) :=
+        (show ContDiff ℝ ∞ (GaussianPrimary.offset c b) from
+          (contDiff_id.sub contDiff_const).const_smul _).continuous
+      exact (germ x src).trans ((η.eventuallyEq_one_of_mem_ball core).comp_tendsto
+        (sd.continuousAt.comp (e.continuousAt src)))
+    · intro x hx
+      refine ⟨live,supp hx,?_,germ x (source hx)⟩
+      obtain ⟨z,hz,rfl⟩ := supp hx
+      have raw : z ∈ tsupport (nativeOuterCutoff (site.atlas.cutoff o) (site.center o) site.scale) := obs hz
+      rw [nativeOuterCutoff_tsupport] at raw
+      exact ⟨_,raw,rfl⟩
+  · refine ⟨fun _ ↦ 0,contMDiff_const,fun x hx ↦ (live ⟨x,hx⟩).elim,?_⟩
+    intro x hx
+    have zero : (fun _ : M ↦ (0:ℝ)) =ᶠ[𝓝 x] fun _ ↦ 0 := by rfl
+    exact ((notMem_tsupport_iff_eventuallyEq.mpr zero) hx).elim
+
+/-- One price before the site, centers, mode labels and all lattice positions.
+At every width up to the mesh, the grid gate has a constant price. Multiply
+before changing width, so the product pays only one scale ratio. -/
+theorem exists_harmonic_grid_product_price
+    (A : BufferedScalarAtlas I n M) (window : I → Set M)
+    (closed : ∀ i, IsClosed (window i)) (inside : ∀ i, window i ⊆ (A.chart i).source)
+    (N : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+    ∀ (site : MixedPhysicalSite Key I n M), site.atlas = A → site.window = window →
+    ∀ (origins : I → X) (b : Pos) (o : I) (idx : Fin n → ℤ),
+      (b:ℝ) ≤ 1 → 2*materialGridRadius n b ≤ site.atlas.radius →
+      let body := tsupport (physicalGridMask site.atlas site.center site.scale origins b o idx)
+      ∃ θ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧
+        (∀ x ∈ body, θ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+        (∀ x ∈ tsupport θ, body.Nonempty ∧ x ∈ (site.chart o).symm ''
+          closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b)) ∧
+        ∀ (a : I) (Ω Z : Set X), IsOpen Ω → Ω ⊆ (site.chart a).target → Z ⊆ Ω →
+          (site.chart a).symm '' Z ⊆ site.window a →
+          let gate := θ ∘ ((site.chart a).symm : X → M)
+          ForcingJet N b Ω Z gate C ∧
+          ∀ (v w : Pos), (v:ℝ) ≤ b → ∀ (χ : X → ℝ) (D : ℝ), ForcingJet N v Ω Z χ D →
+            ForcingJet N w Ω Z (fun x ↦ gate x * χ x)
+              ((max 1 ((w:ℝ)/(v:ℝ)))^N*((2:ℝ)^N*C*D)) := by
+  let K (o a : I) := A.chart a '' (A.observationBody o ∩ window a)
+  have compact (o a : I) : IsCompact (K o a) :=
+    ((A.compact_observationBody o).inter_right (closed a)).image_of_continuousOn
+      ((A.chart a).continuousOn.mono (fun _ hx ↦ inside a hx.2))
+  have sub (o a : I) : K o a ⊆ (A.chart a).target ∩ (A.chart a).symm ⁻¹' (A.chart o).source := by
+    rintro _ ⟨x,⟨hx,ha⟩,rfl⟩
+    have src := inside a ha
+    exact ⟨(A.chart a).map_source src,by
+      simpa only [mem_preimage,(A.chart a).left_inv src] using A.observationBody_subset_source o hx⟩
+  obtain ⟨T,one,power⟩ := exists_finite_nativeTransition_power_bound A.chart A.smoothChart K compact sub N
+  let η := harmonicGridBump n
+  obtain ⟨d,hd,bounds⟩ := GlobalEmbedding.Initialization.exists_compact_smooth_derivative_bounds
+    η.hasCompactSupport isOpen_univ (Set.subset_univ _) (η : X → ℝ) η.contDiff.contDiffOn
+  let F := ∑ k ∈ Finset.range (N+1), d k
+  have nn : 0 ≤ F := Finset.sum_nonneg fun k _ ↦ hd k
+  have outer (z : X) (k : ℕ) (hk : k ≤ N) : ‖iteratedFDeriv ℝ k (η : X → ℝ) z‖ ≤ F := by
+    by_cases active : z ∈ tsupport (η : X → ℝ)
+    · exact (bounds k z active).trans
+        (Finset.single_le_sum (fun l _ ↦ hd l) (by simpa using hk : k ∈ Finset.range (N+1)))
+    have eq := (notMem_tsupport_iff_eventuallyEq.mp active).iteratedFDeriv ℝ k
+    rw [eq.eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+    exact nn
+  obtain ⟨C,hC,buy⟩ := ForcingJet.exists_weighted_composition_price (n := n) (η : X → ℝ) N F (T^N) nn
+  refine ⟨C,hC,?_⟩
+  intro site atlasEq windowEq origins b o idx small fits body
+  subst A
+  subst window
+  obtain ⟨θ,smooth,flat,placed⟩ := harmonicGridBump_placement site origins b o idx fits
+  refine ⟨θ,smooth,flat,fun x hx ↦ ⟨(placed x hx).1,(placed x hx).2.1⟩,?_⟩
+  intro a Ω Z op target samples held gate
+  let e := site.chart o
+  let u := site.chart a
+  let c := nativeGridCenter (origins o) b idx
+  let O := u.target ∩ (u.symm : X → M) ⁻¹' e.source
+  let g := (e : M → X) ∘ (u.symm : X → M)
+  let row : X → X := (b:ℝ)⁻¹ • (g - fun _ : X ↦ c)
+  have maximal (i : I) : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have sg : ContDiffOn ℝ ∞ g O := maximalTransition_contDiffOn (maximal o) (maximal a)
+  have opened : IsOpen O := u.isOpen_inter_preimage_symm e.open_source
+  have sr : ContDiffOn ℝ ∞ row O := (sg.sub contDiffOn_const).const_smul _
+  have regular : ContDiffOn ℝ ∞ gate Ω :=
+    (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (maximal a))).contDiffOn.mono target
+  have paid : ForcingJet N b Ω Z gate C := by
+    refine ⟨regular,regular.of_le (by simp),hC,?_⟩
+    intro k hk z hz
+    have obs : z ∈ u.target := target (samples hz)
+    by_cases live : u.symm z ∈ tsupport θ
+    · obtain ⟨_,_,inBody,germ⟩ := placed _ live
+      have here : z ∈ O := ⟨obs,site.atlas.observationBody_subset_source o inBody⟩
+      have tr (j : ℕ) (hj : 1 ≤ j) (hn : j ≤ N) : ‖iteratedFDeriv ℝ j g z‖ ≤ T^j := by
+        apply power o a (site.center o) (site.center a) site.scale site.smallScale j hj hn z
+        exact ⟨u.symm z,⟨inBody,held ⟨z,hz,rfl⟩⟩,(site.atlas.chart a).right_inv obs⟩
+      have inner (j : ℕ) (hj : 1 ≤ j) (hn : j ≤ N) :
+          ∀ x ∈ ({z} : Set X), (b:ℝ)^j * ‖iteratedFDeriv ℝ j row x‖ ≤ T^N := by
+        intro x hx
+        rw [mem_singleton_iff.mp hx]
+        have reg : ContDiffAt ℝ (j : ℕ∞ω) g z := (sg.contDiffAt (opened.mem_nhds here)).of_le (by simp)
+        unfold row
+        rw [iteratedFDeriv_const_smul_apply (a := (b:ℝ)⁻¹) (f := g - fun _ : X ↦ c)
+          (reg.sub (contDiffAt_const (c := c))),
+          iteratedFDeriv_sub_apply (f := g) (g := fun _ : X ↦ c) reg contDiffAt_const,iteratedFDeriv_const_of_ne (by omega : j ≠ 0) c,
+          Pi.zero_apply,sub_zero,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr b.2),← mul_assoc]
+        have scale : (b:ℝ)^j * (b:ℝ)⁻¹ ≤ 1 := by
+          have less := pow_le_pow_of_le_one b.2.le small hj
+          rw [pow_one] at less
+          exact (mul_le_mul_of_nonneg_right less (inv_nonneg.mpr b.2.le)).trans_eq (mul_inv_cancel₀ b.2.ne')
+        exact (mul_le_of_le_one_left (norm_nonneg _) scale).trans
+          ((tr j hj hn).trans (pow_le_pow_right₀ one hn))
+      have jet := buy b O {z} row opened (singleton_subset_iff.mpr here) sr
+        (η.contDiff.comp_contDiffOn sr) inner (fun x _ ↦ ⟨η.contDiff.contDiffAt,outer _⟩)
+      have same : gate =ᶠ[𝓝 z] (η : X → ℝ) ∘ row :=
+        germ.comp_tendsto (u.symm.continuousAt obs)
+      rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
+      exact jet.budget.2.2 k hk z (mem_singleton _)
+    · have zero : gate =ᶠ[𝓝 z] (fun _ : X ↦ (0:ℝ)) :=
+        (notMem_tsupport_iff_eventuallyEq.mp live).comp_tendsto (u.symm.continuousAt obs)
+      rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+      exact hC
+  refine ⟨paid,?_⟩
+  intro v w le χ D jet
+  exact (ForcingJet.product op samples (harmonicNarrowJet le paid) jet).change_width
+    (v := w) (le_refl N) (Subset.refl Ω) (Subset.refl Z)
+
+#print axioms exists_harmonic_grid_product_price
+end HarmonicGridDerivative
+
 end StrainResidual
 
 /-- Read the four separately priced components at the actual reached site.
