@@ -19,6 +19,11 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 4096
 
+/-- Write the finite-dimensional stress form as a continuous bilinear map. -/
+def registeredContinuousStressForm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] (Q : LinearMap.BilinForm ℝ X) : X →L[ℝ] X →L[ℝ] ℝ :=
+  ((LinearMap.toContinuousLinearMap : Module.Dual ℝ X ≃ₗ[ℝ] (X →L[ℝ] ℝ)).toLinearMap.comp Q).toContinuousLinearMap
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n : ℕ} {J V W : Type*} [Fintype J] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -98,14 +103,12 @@ theorem registered_residual_scale_error (b : Basis (Fin n) ℝ (Eu n)) (φ mask 
   refine ⟨hj.differentiableAt,eqn,?_⟩
   rw [eqn,norm_smul,Real.norm_eq_abs,abs_of_pos hs]
   apply mul_le_mul_of_nonneg_left _ hs.le
-  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  intro v
-  calc
-    ‖fderiv ℝ M x v (r y)‖ ≤ ‖fderiv ℝ M x v‖ * ‖r y‖ := (fderiv ℝ M x v).le_opNorm _
-    _ ≤ (‖fderiv ℝ M x‖ * ‖v‖) * ‖r y‖ := mul_le_mul_of_nonneg_right ((fderiv ℝ M x).le_opNorm _) (norm_nonneg _)
-    _ = _ := by ring
+  have hflip := (fderiv ℝ M x).flip.le_opNorm (r y)
+  rw [ContinuousLinearMap.opNorm_flip] at hflip
+  exact hflip
 
 open Set
+attribute [local instance] CriticalEmbedding.NewBatch05.realAngleChartedSpace
 private local instance : CompactSpace Real.Angle := by
   letI : Fact (0 < 2 * Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2 * Real.pi))
@@ -115,7 +118,7 @@ private local instance : CompactSpace Real.Angle := by
 a cut of the radian torus. -/
 theorem registered_acceleration_readings_bounded :
     ∃ R : ℝ, 0<R ∧ ∀ (θ : J → Real.Angle), ‖fun j => fourHarmonicAccelerationColumn (θ j)‖ ≤ R := by
-  obtain ⟨M,hm⟩ := isCompact_univ.exists_bound_of_continuousOn
+  obtain ⟨M,hm⟩ := isCompact_univ.exists_bound_of_continuousOn (f := fourHarmonicAccelerationColumn)
     fourHarmonicAcceleration_readings.1.continuous.continuousOn
   have positive : 0 < max 1 M := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
   refine ⟨max 1 M,positive,?_⟩
@@ -130,8 +133,7 @@ theorem registeredSlowResidualBlock_smooth (b : Basis (Fin n) ℝ (Eu n)) (φ ma
     ContDiffOn ℝ ∞ (registeredSlowResidualBlock b φ mask B L h) U := by
   let X := StrongDual ℝ (Eu n)
   let Q := pencilStressReading (terminalCovectorBasis b) (Pi.single h 1)
-  let A : X →L[ℝ] X →L[ℝ] ℝ :=
-    ((LinearMap.toContinuousLinearMap : Module.Dual ℝ X ≃ₗ[ℝ] (X →L[ℝ] ℝ)).toLinearMap.comp Q).toContinuousLinearMap
+  let A := registeredContinuousStressForm (X := X) Q
   unfold registeredSlowResidualBlock
   apply ContDiffOn.sum (s := Finset.univ)
   intro i _
@@ -158,7 +160,10 @@ theorem registered_compact_residual_scale_error (b : Basis (Fin n) ℝ (Eu n))
   let A := registeredSlowResidualBlock b φ mask B L
   have hd (h : Fin ((n+1).choose 2)) : ContDiffOn ℝ ∞ (fderiv ℝ (A h)) U :=
     (registeredSlowResidualBlock_smooth b φ mask B L h U op hφ hm hB hL).fderiv_of_isOpen op (by simp)
-  choose C hC using fun h => compact.exists_bound_of_continuousOn ((hd h).continuousOn.mono inside)
+  have bounds (h : Fin ((n+1).choose 2)) :
+      ∃ R : ℝ, ∀ x ∈ K, ‖fderiv ℝ (A h) x‖ ≤ R :=
+    compact.exists_bound_of_continuousOn (f := fderiv ℝ (A h)) ((hd h).continuousOn.mono inside)
+  choose C hC using bounds
   obtain ⟨M,hM,hθ⟩ := registered_acceleration_readings_bounded (J:=J)
   let total : ℝ := 1 + ∑ h, max 0 (C h)
   have pos : 0 < total := add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun i _ => le_max_left _ _)
