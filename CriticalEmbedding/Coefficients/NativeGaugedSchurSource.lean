@@ -153,7 +153,7 @@ private theorem jointInputInCoordinates {T : Type*} [NormedAddCommGroup T] [Norm
 private def gaugedFrameCoordinates {L W X : Type*}
     [AddCommGroup L] [Module ℝ L] [AddCommGroup W] [Module ℝ W]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    (G : ℕ) (e : K ≃ₗ[ℝ] L) (j : K × H ≃ₗ[ℝ] W) :=
+    (G : ℕ) (e : K ≃ₗ[ℝ] L) (j : (K × H) ≃ₗ[ℝ] W) :=
   letI : FiniteDimensional ℝ L := FiniteDimensional.of_surjective e.toLinearMap e.surjective
   letI : FiniteDimensional ℝ W := FiniteDimensional.of_surjective j.toLinearMap j.surjective
   let toAlg := (LinearMap.toContinuousLinearMap :
@@ -163,6 +163,13 @@ private def gaugedFrameCoordinates {L W X : Type*}
   let dirs := (LinearEquiv.piCongrRight
     (fun _ : Fin G => cubicKernelCoordinatesEquiv X)).toContinuousLinearEquiv
   (ContinuousLinearEquiv.refl ℝ B).prodCongr (frame.prodCongr dirs)
+
+private theorem gaugeCenterEq {A W : Type*} [AddCommGroup A] [Module ℝ A]
+    [AddCommGroup W] [Module ℝ W] (T : A →ₗ[ℝ] W) (U : Submodule ℝ W)
+    (e : A ≃ₗ[ℝ] U) (he : ∀ x, T x = (e x : W)) :
+    T.comp e.symm.toLinearMap = U.subtype :=
+  LinearMap.ext fun y => (he (e.symm y)).trans
+    (congrArg (fun w : U => (w : W)) (e.apply_symm_apply y))
 
 end Gauges
 
@@ -394,7 +401,7 @@ private def MaterialKernelPatch.augmentedFrameCoordinates {G : ℕ} (x₀ : P.sc
   let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let e := P.augmentedKernelEquiv b x₀ h₀ imm
   let j := (Split P).toLinearEquiv.trans (P.formEquiv b s₀ hs)
-  gaugedFrameCoordinates (B := Point P) (X := Cov) G e j
+  gaugedFrameCoordinates (B := Point P) (X := Cov) (W := ↥W) (L := ↥C₀.ker) G e j
 
 /-- Centered coordinates for the entire moving incidence. Its one
 source is physical raw, gauge, material chart point, and all directions. -/
@@ -419,12 +426,8 @@ theorem MaterialKernelPatch.augmentedSchurReadout_center {G : ℕ} (x₀ : P.sch
       fun i => cubicKernelCoordinatesEquiv Cov (x₀.2.2 i)) := by
   intro s₀ hs C₀
   let e := P.augmentedKernelEquiv b x₀ h₀ imm
-  have same : (P.augmentedGaugeFrame b x₀ h₀).comp e.symm.toLinearMap=C₀.ker.subtype := by
-    ext1 y
-    obtain ⟨x,rfl⟩ := e.surjective y
-    change P.augmentedGaugeFrame b x₀ h₀ (e.symm (e x))=(e x : Forms b P s₀)
-    rw [e.symm_apply_apply]
-    rfl
+  have same := gaugeCenterEq (W := ↥(Forms b P s₀))
+    (P.augmentedGaugeFrame b x₀ h₀) C₀.ker e (fun _ => rfl)
   exact Prod.ext rfl (Prod.ext (congrArg (cubicKernelCoordinatesEquiv _) same) rfl)
 
 /-- Express the physical gauged frame at every nearby source point in
