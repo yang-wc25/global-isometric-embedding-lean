@@ -7,9 +7,11 @@ prism give a filling of every homogeneous augmented cycle. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution.Augmented
 open CategoryTheory Function Set
 open SingularSubdivision.Realization SingularSubdivision.SmallChains SignedSingular SupportedSingular
+open TwoOpenExcision (inside)
 open scoped Classical BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
@@ -48,9 +50,12 @@ theorem vv (s k : ℕ) (x : Cell G room s (k+2)) :
     v G room s k (v G room s (k+1) x)=0 := by
   cases s with
   | zero =>
+    change RelativeSmallChains.FullGroup G (k+2) at x
     obtain ⟨z,rfl⟩ := (inside M G (k+2)).mkQ_surjective x
-    change RelativeSmallChains.fullProjection G k (differential M k (differential M (k+1) z))=0
-    rw [differential_squared,map_zero]
+    change RelativeSmallChains.fullBoundary G k (RelativeSmallChains.fullBoundary G (k+1)
+      (RelativeSmallChains.fullProjection G (k+2) z))=0
+    rw [RelativeSmallChains.fullBoundary_project,RelativeSmallChains.fullBoundary_project,
+      differential_squared,map_zero]
   | succ s => exact vertical_squared G room s k x
 
 theorem hv (s k : ℕ) (x : Cell G room (s+1) (k+1)) :
@@ -80,13 +85,16 @@ theorem v_refine (m s k : ℕ) (x : Cell G room s (k+1)) :
 theorem h_deform (m s k : ℕ) (x : Cell G room (s+1) k) :
     h G room s (k+1) (deform G room m (s+1) k x)=deform G room m s k (h G room s k x) := by
   cases s with
-  | zero => exact forget_operator G room _ _ (fun f z => push_deformation f m k z) x
+  | zero =>
+    exact forget_operator G room (fun Y => SingularSubdivision.SmallChains.deformation Y m k)
+      (fun _ _ _ hz => TwoOpenExcision.deformation_inside m hz) (fun f z => push_deformation f m k z) x
   | succ s =>
     change -(horizontal G room s (k+1) (RelativeCarrierResolution.prism G room m (s+1) k x))=
       RelativeCarrierResolution.prism G room m s k (-(horizontal G room s k x))
     rw [map_neg]
     apply congrArg Neg.neg
-    exact horizontal_operator G room _ _ (fun f z => push_deformation f m k z) s x
+    exact horizontal_operator G room (fun Y => SingularSubdivision.SmallChains.deformation Y m k)
+      (fun _ _ _ hz => TwoOpenExcision.deformation_inside m hz) (fun f z => push_deformation f m k z) s x
 
 theorem v_deform_zero (m s : ℕ) (x : Cell G room s 0) :
     v G room s 0 (deform G room m s 0 x)=x-refine G room m s 0 x := by
@@ -124,18 +132,20 @@ theorem row_fills (s k : ℕ) (x : Cell G room s k)
     (cycle : CarrierGrid.RowCycle (relativeGrid G room) s k x) :
     ∃ N : ℕ,∀ m≥N,∃ y,h G room s k y=refine G room m s k x := by
   cases s with
-  | zero => exact unlabelled_after_refining G room openG lower x
+  | zero => exact unlabelled_after_refining G room openG lower (k := k) x
   | succ s =>
     cases s with
     | zero =>
-      obtain ⟨N,fill⟩ := refined_kernel_filling G room openG lower x cycle
+      change forget G room k x = 0 at cycle
+      obtain ⟨N,fill⟩ := refined_kernel_filling G room openG lower (k := k) x cycle
       refine ⟨N,?_⟩
       intro m hm
       obtain ⟨y,hy⟩ := fill m hm
       exact ⟨-y,by change -(horizontal G room 0 k (-y))=_; rw [map_neg,neg_neg]; exact hy⟩
     | succ s =>
+      change -(horizontal G room s k x) = 0 at cycle
       have killed : horizontal G room s k x=0 := neg_eq_zero.mp cycle
-      obtain ⟨N,fill⟩ := refined_horizontal_filling G room openG lower x killed
+      obtain ⟨N,fill⟩ := refined_horizontal_filling G room openG lower (r := s) (k := k) x killed
       refine ⟨N,?_⟩
       intro m hm
       obtain ⟨y,hy⟩ := fill m hm
@@ -147,5 +157,16 @@ theorem homogeneous_cycles_bound (n : ℕ) (x : CarrierGrid.Grid (relativeGrid G
     (closed : CarrierGrid.differential (relativeGrid G room) x=0) :
     ∃ y,CarrierGrid.degree (relativeGrid G room) (n+1) y ∧ CarrierGrid.differential (relativeGrid G room) y=x :=
   CarrierGrid.cycles_bound_of_rows (relativeGrid G room) (row_fills G room openG lower) n x deg closed
+
+#print axioms hh
+#print axioms vv
+#print axioms hv
+#print axioms h_refine
+#print axioms v_refine
+#print axioms h_deform
+#print axioms v_deform_zero
+#print axioms v_deform_succ
+#print axioms row_fills
+#print axioms homogeneous_cycles_bound
 
 end CriticalEmbedding.Coefficients.RelativeCarrierResolution.Augmented
