@@ -1,0 +1,90 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49018200096",
+  "timestamp_utc": "2026-12-12T19:52:23Z",
+  "commit_sha": "5e4a7f996ca9673a697e6220d3040bfefb89694d",
+  "worker_session": "gh-actions-49018200096",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 147,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeRegularCubicPencil"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.real_bilinear_rank_reindex",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.single_direction_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.double_direction_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.cubicComplexForms",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.cubicComplexResidual",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.cubicComplexResidual_le",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.four_point_direction_fees",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.cotangentReindex",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.toOriginalForm",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.toOriginalForm_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.compression_onto_on_rawSource",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.complex_direction_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.original_direction_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.good_cubic_point",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_kernel_graph_analytic",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.analytic_kernel_basis_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_masked_minor_analytic",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.rightFrameCombination",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.decode_rightFrameCombination",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.actual_failure_iff_continued_minors",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.analytic_original_minor_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.actual_bad_charts_of_dense_good",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.original_intrinsic_cubic_bad_charts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalDirectionOperator",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalDirectionOperator_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalDirectionOperator_ker",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_schur_normal_zero_iff",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_schur_normal_onto_iff",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_regular_normalized_sheet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.normalized_sheet_immersion",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_intrinsic_regular_sheet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.original_regular_direction_bad_charts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_regular_cubic_charts_on_window"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeRegularCubicPencil.lean": {
+      "bytes": 27926,
+      "git_blob_sha": "6c0e106ae1e5e2c0b6c018a2e9a35075dd7dea04"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 131.72,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeRegularCubicPencil",
+      "exit_code": 1,
+      "duration_sec": 129.06,
+      "output_bytes": 2054951
+    }
+  ]
+}
