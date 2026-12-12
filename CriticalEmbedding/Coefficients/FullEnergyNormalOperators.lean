@@ -295,9 +295,10 @@ private abbrev normalRoomGuard (t : Disc) : Set (ModelAt t) :=
 local notation "guardAt" => normalRoomGuard (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 local notation "coordAt" => (fun t : Disc => EnergyOrientationPatch.coord (H t))
-local notation "keptOpen" => IsClosed.isOpen_compl (isClosed_energyExceptional (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R metric
-  hn inj η frames hR hf hs)
+local notation "keptOpen" => (show IsOpen remaining from
+  isOpen_remainingEnergyParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames hR hf hs)
 
 local notation "Idx" => FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
@@ -553,12 +554,15 @@ theorem fullEnergyPrimitive_stable :
         «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
   · intro w V hV
     let t : Disc := w.val.1
+    have src (q : Disc) : origin q ∈ (chartAtMark q).source :=
+      ⟨mem_univ _,mem_univ _⟩
+    have ctr (q : Disc) : chartAtMark q (origin q) = q.val.val :=
+      Prod.ext (energyChart_center R hR (At q)) rfl
     obtain ⟨i,_,atW,small⟩ := RealizedAtlas.box_in_neighborhood (B := Sphere × Pol) (J := Disc) (P := ModelAt)
       (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
       (a := origin) (res := fun t : Disc => (H t).germ.residual)
       (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
-      (fun t : Disc => t.val) (fun _ => ⟨mem_univ _,mem_univ _⟩)
-      (fun t => Prod.ext (energyChart_center R hR (At t)) rfl) keptOpen
+      (fun q : Disc => q.val) src ctr keptOpen
       (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
       (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H) t V hV
     exact ⟨i,atW,small⟩
