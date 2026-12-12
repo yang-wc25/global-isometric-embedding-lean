@@ -274,11 +274,17 @@ private theorem lift_angular_graph_rows {V : Type*} [NormedAddCommGroup V] [Norm
     have zeroS : rankQSchur B (C z) = 0 := data.2
     have nulls (i : Fin 2) := angular_graph_nulls B (C z) h.2 zeroS
       (rankQKernelProjection B (r z.1.2 i)) (B.rangeᗮ.orthogonalProjectionOnto (l z.1.2 i))
+    have smoothR (i : Fin 2) : ContDiffAt ℝ ∞ (fun w : (P×ℝ)×V => r w.1.2 i) z := by
+      have hr : ContDiffAt ℝ ∞ (fun t => r t i) z.1.2 := ref.1 i
+      exact hr.comp z st
+    have smoothL (i : Fin 2) : ContDiffAt ℝ ∞ (fun w : (P×ℝ)×V => l w.1.2 i) z := by
+      have hl : ContDiffAt ℝ ∞ (fun t => l t i) z.1.2 := ref.2.1 i
+      exact hl.comp z st
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun w : (P×ℝ)×V => B.rangeᗮ.orthogonalProjectionOnto (l w.1.2 i))
       (fun w : (P×ℝ)×V => rankQKernelProjection B (r w.1.2 i)) z sr
-      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.2.1 i).comp z st))
-      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.1 i).comp z st)) h.2
+      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z (smoothL i))
+      ((rankQKernelProjection B).contDiff.contDiffAt.comp z (smoothR i)) h.2
     exact ⟨fun i => (lifts i).1,fun i => (lifts i).2,(schur_zero_iff_ordinary B (C z) h.2 two).mp data.2,
       fun i => (nulls i).1,fun i => (nulls i).2⟩
   refine ⟨right,left,?_,?_⟩
@@ -294,6 +300,39 @@ private theorem lift_angular_graph_rows {V : Type*} [NormedAddCommGroup V] [Norm
       exact angular_left_recovery B (C₀ t) pivot₀ (l t i) (hr.2.2.2 i)
   · filter_upwards [prop,localA,all] with z h ha rows
     exact ⟨h.1.1,ha.1,rows⟩
+
+set_option maxHeartbeats 900000 in
+private theorem assemble_angular_rows {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [FiniteDimensional ℝ Z] (A : P → X →L[ℝ] X →L[ℝ] H) (U : Set P) (c : P)
+    (K : Submodule ℝ X) (ξ : ℝ → X) (r : ℝ → Fin 2 → X) (l : ℝ → Fin 2 → H) (t₀ : ℝ)
+    (N : K →L[ℝ] Z) (onto : Surjective N) (dim : finrank ℝ N.ker + 4 = finrank ℝ K)
+    (B : X →L[ℝ] H) (two : finrank ℝ B.ker=2)
+    (S : (P×ℝ)×K → Z)
+    (localS : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)),ContDiffAt ℝ ∞ S z)
+    (derivative : HasFDerivAt (fun k => S ((c,t₀),k)) N 0)
+    (zeroLine : ∀ᶠ t in 𝓝 t₀,S ((c,t),0)=0)
+    (field : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)),z.1.1 ∈ U ∧
+      ContDiffAt ℝ ∞ (fun w : (P×ℝ)×K => A w.1.1 (ξ w.1.2+(w.2:X))) z)
+    (piv : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)), (rankQBlockA B (A z.1.1 (ξ z.1.2+(z.2:X)))).IsInvertible)
+    (zero : ∀ z : (P×ℝ)×K,S z=0 ↔ rankQSchur B (A z.1.1 (ξ z.1.2+(z.2:X)))=0)
+    (oldRows : ∀ᶠ t in 𝓝 t₀,
+      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
+      (∀ i,A c (ξ t+((0:K):X)) (r t i)=0) ∧ ∀ i x,⟪l t i,A c (ξ t+((0:K):X)) x⟫_ℝ=0) :
+    angularRowChart (Z := Z) A U c K ξ r l t₀ N := by
+  let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
+  obtain ⟨R,hR,angle,anchor,recover,localA,chart⟩ :=
+    original_full_angular_zero_chart S c t₀ N onto localS derivative zeroLine
+  have curve : ∀ᶠ z in 𝓝 ((c,t₀),(0:N.ker)),ContDiffAt ℝ ∞ angle z ∧
+      rankQSchur B (operator (z.1,angle z))=0 :=
+    localA.mono fun z h => ⟨h.1,(zero (z.1,angle z)).mp h.2⟩
+  obtain ⟨right,left,along,rows⟩ :=
+    lift_angular_graph_rows (V := N.ker) K c t₀ U B two operator r l angle field piv anchor curve oldRows
+  unfold angularRowChart
+  intro V base
+  refine ⟨R,hR,angle,right,left,dim,recover,along,rows,?_⟩
+  filter_upwards [piv,chart] with z hp he
+  exact (schur_zero_iff_ordinary B (operator z) hp two).symm.trans ((zero z).symm.trans he)
 
 set_option maxHeartbeats 2400000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -311,10 +350,8 @@ theorem original_ordinary_free_angle_rows
       (∀ i,A c (ξ t) (r t i)=0) ∧ ∀ i x,⟪l t i,A c (ξ t) x⟫_ℝ=0) :
     let B := A c (ξ t₀)
     let N := (rankQNormalBlock B).comp ((A c).comp K.subtypeL)
-    angularRowChart A U c K ξ r l t₀ N := by
+    angularRowChart (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N := by
   intro B N
-  unfold angularRowChart
-  intro V base
   let center : (P×ℝ)×K := ((c,t₀),0)
   let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
   let S (z : (P×ℝ)×K) := rankQSchur B (operator z)
@@ -348,8 +385,6 @@ theorem original_ordinary_free_angle_rows
     filter_upwards [reference,pivotLine] with t ht hp
     apply (schur_zero_iff_ordinary B _ hp two).mpr
     simpa only [operator,central,Submodule.coe_zero,add_zero] using ht.2.2.2.1
-  obtain ⟨R,hR,angle,anchor,recover,localA,chart⟩ :=
-    original_full_angular_zero_chart S c t₀ N onto localS derivative zeroLine
   have oldRows : ∀ᶠ t in 𝓝 t₀,
       (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
       (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
@@ -357,11 +392,9 @@ theorem original_ordinary_free_angle_rows
     filter_upwards [reference] with t ht
     simp only [operator,Submodule.coe_zero,add_zero]
     exact ⟨ht.2.1,ht.2.2.1,ht.2.2.2.2⟩
-  obtain ⟨right,left,along,rows⟩ :=
-    lift_angular_graph_rows K c t₀ U B two operator r l angle field piv anchor localA oldRows
-  refine ⟨R,hR,angle,right,left,original_angular_free_dimension B K N onto sq two,recover,along,rows,?_⟩
-  · filter_upwards [piv,chart] with z hp he
-    exact (schur_zero_iff_ordinary B (operator z) hp two).symm.trans he
+  exact assemble_angular_rows (Z := B.ker →L[ℝ] B.rangeᗮ) A U c K ξ r l t₀ N onto
+    (original_angular_free_dimension B K N onto sq two) B two S localS derivative zeroLine
+    field piv (fun _ => Iff.rfl) oldRows
 
 end Rows
 
