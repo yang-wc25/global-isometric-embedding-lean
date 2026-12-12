@@ -23353,6 +23353,40 @@ local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Weight" => MixedPhysicalWeight (ℕ⊕ℕ) n M
 
+/-- Fix the primary price inputs before building the stage schedule. -/
+def RegisteredPhysicalQuote.withPrimaryCount (reply : RegisteredPhysicalQuote)
+    (count slots : ℕ) : RegisteredPhysicalQuote :=
+  { reply with tags := count*slots, halo := 2, radius := reply.mass*reply.intensity }
+
+/-- For the installed site both scalar purchase inequalities follow
+from the failed-state quote with the very same early grid count. -/
+theorem RegisteredPhysicalQuote.PaidFailure.primary_prices
+    (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (P : PhysicalFeedbackParameters n stage) (reply : RegisteredPhysicalQuote)
+    (B K u : ℝ) (chosen : PhysicalTransferBlocks atlas)
+    (centers : L → CriticalEmbedding.E n) (e : Pos) (small : (e:ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    (failed : (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
+      B K u chosen centers e small g Fout smooth μ μpos μone state)
+    (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ) :
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block stage) g Fout smooth
+      μ μpos μone stage P.β P.beta_pos.le P.fine_width state phase₀ wave₀
+    let H := quarticFeedbackOrder m (nativeGridFeedbackDepth n stage)
+    let A := spatialPrimaryTotalPrice n (count*slots) 1 2 (reply.mass*reply.intensity)
+    spatialPrimaryLoss n P.β P.β ≤ 1/160 ∧
+    A*(packetTransitionPrice (site.transition H) H*
+        spatialPrimaryNativePrice H reply.frequency reply.shape)*site.amplitude^(3/160:ℝ) ≤ 1 ∧
+    A*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*reply.error)*
+      site.amplitude^(3/160:ℝ) ≤ 1 := by
+  intro site H A
+  obtain ⟨_,reserve,_,_,_,_,_,_,move,last,_⟩ := failed
+  exact ⟨reserve,move,last⟩
+
+#print axioms RegisteredPhysicalQuote.withPrimaryCount
+#print axioms RegisteredPhysicalQuote.PaidFailure.primary_prices
+
 /-- At the failed state the charged mesh supplies the chart collar and
 spectral radii for all three returns. A single measured primary and its
 transported rows therefore suffice. The fourth comparison is requested
@@ -26396,16 +26430,16 @@ private theorem registered_return_refinement {A Cut : Type*} [TopologicalSpace A
       (∀ c, ∃ x, room c ⊆ V x ∧ w₂ c ⊆ V x ∧ w₃ c ⊆ V x) →
       ∀ c, ∃ x, returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)) ⊆ O x := by
   classical
-  have shrink (x : A) (D : Set A) (ho : IsOpen D) (hx : x ∈ D) :
-      ∃ C : Set A, IsOpen C ∧ x ∈ C ∧ closure C ⊆ D := by
+  have shrink (x : A) (innerRoom : Set A) (ho : IsOpen innerRoom) (hx : x ∈ innerRoom) :
+      ∃ C : Set A, IsOpen C ∧ x ∈ C ∧ closure C ⊆ innerRoom := by
     obtain ⟨C,hC,cc,sub⟩ := exists_mem_nhds_isClosed_subset (ho.mem_nhds hx)
     exact ⟨interior C,isOpen_interior,mem_interior_iff_mem_nhds.mpr hC,
       (closure_minimal interior_subset cc).trans sub⟩
   choose B ob hb sb using fun x ↦ shrink x (O x) (op x) (mem x)
-  choose D od hd sd using fun x ↦ shrink x (B x) (ob x) (hb x)
-  obtain ⟨I,hi⟩ := isCompact_univ.elim_finite_subcover D od
+  choose innerRoom od hd sd using fun x ↦ shrink x (B x) (ob x) (hb x)
+  obtain ⟨I,hi⟩ := isCompact_univ.elim_finite_subcover innerRoom od
     (fun x _ ↦ mem_iUnion.mpr ⟨x,hd x⟩)
-  have first (x : A) : ∃ i : ↥I, x ∈ D i.val := by
+  have first (x : A) : ∃ i : ↥I, x ∈ innerRoom i.val := by
     obtain ⟨i,h⟩ := mem_iUnion.mp (hi (mem_univ x))
     obtain ⟨hI,hx⟩ := mem_iUnion.mp h
     exact ⟨⟨i,hI⟩,hx⟩
@@ -26427,19 +26461,19 @@ private theorem registered_return_refinement {A Cut : Type*} [TopologicalSpace A
     · simpa only [guardSet,if_pos hx] using (Set.Subset.rfl : t ⊆ t)
     · simp only [guardSet,if_neg hx,mem_compl_iff] at hit
       exact False.elim (hit (subset_closure ys))
-  let V (x : A) := D (anchor x).val ∩ ⋂ i : ↥I,
-    guardSet (D i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x
+  let V (x : A) := innerRoom (anchor x).val ∩ ⋂ i : ↥I,
+    guardSet (innerRoom i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x
   refine ⟨V,?_,?_⟩
   · intro x
     have oi (i : ↥I) : IsOpen
-        (guardSet (D i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x) :=
+        (guardSet (innerRoom i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x) :=
       (opened _ _ (ob i.val) x).inter (opened _ _ (op i.val) x)
     exact ⟨(od (anchor x).val).inter (isOpen_iInter_of_finite oi),
       center x,mem_iInter.mpr (fun i ↦ ⟨here _ _ (sd i.val) x,here _ _ (sb i.val) x⟩)⟩
   intro room w₂ w₃ small c
   obtain ⟨x,cover,_,_⟩ := small c
   let i := anchor x
-  have initial : room c ⊆ D i.val := fun _ hz ↦ (cover hz).1
+  have initial : room c ⊆ innerRoom i.val := fun _ hz ↦ (cover hz).1
   have once : returnSourceRegion room w₃ (room c) ⊆ B i.val := by
     rintro y (hy | ⟨a,ha,z,hz,hza⟩)
     · exact sd i.val (subset_closure (initial hy))
@@ -30881,10 +30915,12 @@ private theorem harmonicProduct_spec {L : MixedPhysicalSite κ idx n M}
     norm_ne_zero_iff.mp ((materialIntegerPhase_unit s (L.phase b) (L.wavelength b) z).trans_ne one_ne_zero)
   refine ⟨?_,?_,?_⟩
   · intro b z
-    simpa only [D₀,installHarmonicProduct,if_pos rfl] using unit b z
+    simpa [D₀,installHarmonicProduct] using unit b z
   · intro b u v z
-    simp only [D₀,installHarmonicProduct,if_pos rfl]
-    rw [← mul_assoc,mul_inv_cancel₀ (unit b z),one_mul]
+    let c := materialIntegerPhase s (L.phase b) (L.wavelength b) z
+    have eq : c * (c⁻¹ * raw b u v z) = raw b u v z := by
+      rw [← mul_assoc,mul_inv_cancel₀ (show c ≠ 0 from unit b z),one_mul]
+    simpa [D₀,installHarmonicProduct,c] using eq
   · intro t ht
     constructor
     · simp only [reads,D₀,installHarmonicProduct,if_neg ht]
@@ -31897,6 +31933,115 @@ theorem ReachedGaussianPartition.registered_trimmed_centers_of_diameter
 #print axioms ReachedGaussianPartition.registered_trimmed_centers_of_diameter
 #print axioms ReachedGaussianPartition.registered_trimmed_one_mesh
 #print axioms registered_two_return_distances
+/-- Use the same trimmed positions for the primary solve, the observed
+velocity and subsequent room counts. The coefficient of the grid count
+is fixed before any observation or return window is chosen. -/
+theorem ReachedGaussianPartition.registered_primary_with_return_prices [DecidableEq L]
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (sheets angles order : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
+    (step : Pos) (spacing : (step:ℝ) = Real.sqrt site.δ*site.amplitude^P.β)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleCap : ∀ i l, (atoms i l).count ≤ angles)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (fine : site.exponent = blockExponent stage + 2*P.β)
+    (within : Real.sqrt site.δ ≤ (w:ℝ))
+    (m : ℕ) (det : Fin 3 → Pos) (dv : ℕ) (power : Pos)
+    (pre : ℝ) (mass intensity shape freq err : ℝ≥0)
+    (reserve : spatialPrimaryLoss n P.β P.β ≤ 1/160)
+    (other : Key → M → ℝ) (later : Key → ℝ) :
+    let count := registeredReturnCount n M L sheets
+    let slots := angles
+    let geometry : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let cost := registeredFirstMovement (registeredPhysicalAtoms geometry stage m count slots
+      det dv power pre mass intensity shape freq)
+    let depth := nativeGridFeedbackDepth n stage
+    let H := quarticFeedbackOrder m depth
+    let d : Pos := ⟨Real.sqrt site.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let U := registeredPrimaryLattice atoms prim d
+    let room := E₀.chargedGridRoom R order step atoms
+    let geometryAt := E₀.chargedGridPhaseData R order step d atoms
+    ∀ (src : Fin U.weight.count → FixedGaussianMaterial site)
+      (t : Fin U.weight.count → ℝ) (steps : ℕ) (buffer : Pos),
+    (∀ i, (src i).width = d) →
+    (∀ a, (src a).source = (geometryAt a).1 ∧ (src a).center = (geometryAt a).2.1 ∧
+      (src a).frequency = (geometryAt a).2.2 ∧
+      (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude R (room a)) ∧
+      ∀ y ∈ (src a).body, ∀ j, |(y-(geometryAt a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^P.β)) →
+    (∀ i, t i ≤ ((mass*intensity:ℝ≥0):ℝ)^2) →
+    ∀ raw : ∀ i, SampledGaussianMaterial (src i).chart (src i).body
+      ((src i).onManifold (src i).nativeReal) ((src i).onManifold (src i).nativeImag)
+      ((src i).extension.phase ∘ ((src i).chart.symm : X → M)) (((src i).width:ℝ)^2) H,
+    (∀ i, (raw i).profile ≤ shape) → (∀ i, ‖(raw i).frequency‖ ≤ freq) →
+    (d:ℝ)^2*((d:ℝ)/buffer)^steps ≤ site.amplitude^(2:ℝ) →
+    (∀ i, ∀ x ∈ (src i).body, ∀ u v : X,
+      ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+          ((src i).spatialSite.sourceProjection site.reference site.σ u v)
+          (((d:ℝ)^2*((d:ℝ)/buffer)^steps)*((err:ℝ)*‖u‖*‖v‖))) →
+    let ρ := fun i => Real.sqrt (site.amplitude^((n:ℝ)*P.β))*Real.sqrt (t i)
+    (∀ i, U.weight.realField i = ρ i • (src i).onManifold (src i).nativeReal) →
+    (∀ i, U.weight.imagField i = ρ i • (src i).onManifold (src i).nativeImag) →
+    let A := spatialPrimaryTotalPrice n (count*slots) 1 2 (mass*intensity)
+    A*(packetTransitionPrice (site.transition H) H*spatialPrimaryNativePrice H freq shape)*
+      site.amplitude^(3/160:ℝ) ≤ 1 →
+    A*(gaussianProjectionFactor site.atlas site.window site.closed site.inside m*err)*
+      site.amplitude^(3/160:ℝ) ≤ 1 →
+    let phase := chargedPhaseRegister src other
+    let wave := chargedWaveRegister U.weight.count d later
+    let installed := site.withMaterialPhases phase wave
+    ((∃ primary : PrimaryFeedbackComponents installed m 1 1, primary.selected = U) ∧
+    U.weight.mean = 0 ∧ (∀ i, U.label i = Finsupp.single (.inl i.val) 1) ∧
+    ∃ cover : MixedPrimaryCover installed U,
+      cover.countRate ≤ cost.primaryCount.coefficient ∧
+      (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*(P.β+P.η) ∧
+      (∀ i, cover.source i = (src i).source) ∧ (∀ i, cover.body i = (src i).body) ∧
+      ∀ j : Fin 3, ∀ y : ℝ, (y = blockExponent stage ∨ y = blockExponent stage+2*P.β) →
+      ∀ o z, z ∈ site.obs o →
+        let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        installed.observedVelocityWindow U o (quarticFeedbackSourceOrder m depth j) v
+          cost.primary (P.β+P.η) 0 z) ∧
+    ∀ B : Set M, (∀ i j : ↥E₀.labels, owner i.val = owner j.val →
+      ∀ x ∈ B, x ∈ tsupport (E₀.amplitude R i) →
+      ∀ y ∈ B, y ∈ tsupport (E₀.amplitude R j) →
+      dist (site.chart (owner i.val) x) (site.chart (owner j.val) y) ≤ (step:ℝ)) →
+      ∃ K : ℕ, (K:ℝ) ≤ (cost.primaryCount.coefficient:ℝ)*
+          site.amplitude^(-((cost.primaryCount.loss:ℝ)*(P.β+P.η))) ∧
+        (U.occupiedModes B).card ≤ K ∧ (U.occupiedLetters B).card ≤ K := by
+  intro count slots geometry cost depth H d U room geometryAt src t steps buffer width tagged
+    intensityCap raw profile frequency gain projection ρ re im A move last phase wave installed
+  constructor
+  · refine registered_primary_purchase site atoms prim P fine m count slots det dv power pre
+      mass intensity shape freq err reserve other later src src t steps buffer width
+      (fun a => ⟨rfl,rfl,rfl,Set.Subset.rfl⟩) intensityCap ?_ raw profile frequency gain projection
+      re im move last
+    exact E₀.registered_primary_charged_count R P sheets angles order w bumps sheetCap step
+      spacing atoms angleCap src (fun a => (tagged a).1) (fun a => (tagged a).2.2.2.1)
+      (fun a y hy j => by simpa only [NNReal.coe_ofNat] using (tagged a).2.2.2.2 y hy j)
+  intro B diameter
+  obtain ⟨center,spread⟩ := E₀.registered_trimmed_centers_of_diameter R B step diameter
+  obtain ⟨paid,obs,letters⟩ := E₀.registered_trimmed_one_mesh R P sheets angles order w bumps
+    sheetCap step spacing atoms angleCap prim within B center spread src ρ tagged re im
+  refine ⟨_,paid.trans ?_,obs,letters⟩
+  let base := primaryGridCountRate n (count*slots) 2 2
+  have widen : base.loss ≤ cost.primaryCount.loss := by
+    change (n:ℝ≥0)*2 ≤ (n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => dv) (fun _ => power)
+    exact le_add_of_nonneg_right (zero_le _)
+  have loss : ((base.loss*⟨P.β,P.beta_pos.le⟩ : ℝ≥0):ℝ) ≤
+      (cost.primaryCount.loss:ℝ)*(P.β+P.η) := by
+    have bound (b : ℝ≥0) : ((base.loss*b:ℝ≥0):ℝ) = (base.loss:ℝ)*(b:ℝ) := by
+      simp only [NNReal.coe_mul]
+    exact (bound ⟨P.β,P.beta_pos.le⟩).le.trans
+      (mul_le_mul (show (base.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ) from widen)
+        (le_add_of_nonneg_right P.eta_pos.le) P.beta_pos.le cost.primaryCount.loss.property)
+  exact mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg loss))
+    cost.primaryCount.coefficient.property
+
+#print axioms ReachedGaussianPartition.registered_primary_with_return_prices
+
 end SharpPrimaryJoin
 
 end RegisteredForwardGrid
