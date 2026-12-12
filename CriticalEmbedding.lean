@@ -27641,6 +27641,229 @@ private theorem registered_displacement_gain (j : Vg ≃ₗ[ℝ] SymmetricSquare
 
 end RegisteredSectionPrice
 
+section RegisteredCutoff
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+private theorem registered_smaller_width {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {d b : Pos} {U Z : Set X} {f : X → V} {C : ℝ}
+    (fit : (d:ℝ) ≤ (b:ℝ)) (jet : ForcingJet J b U Z f C) : ForcingJet J d U Z f C := by
+  refine ⟨jet.smooth,jet.budget.1,jet.budget.2.1,?_⟩
+  intro i hi x hx
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le fit i) (norm_nonneg _)).trans
+    (jet.budget.2.2 i hi x hx)
+
+-- The scalar product is priced at one point of the offset chart. Taking
+-- the maximum there avoids dividing by the weight at the origin.
+private theorem registered_weighted_product {J : ℕ} {U Z : Set X}
+    (op : IsOpen U) (sub : Z ⊆ U) (c : X) (d : Pos)
+    (g f : X → ℂ) {C M : ℝ} (jet : ForcingJet J d U Z g C) (sm : ContDiff ℝ ∞ f)
+    (p l : ℕ) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ Z)
+    (paid : ∀ i ≤ J, ‖y‖^p * ‖iteratedFDeriv ℝ i f y‖ ≤ M) :
+    ‖y‖^p * ‖iteratedFDeriv ℝ l (fun z ↦ g (c+(d:ℝ) • z)*f z) y‖ ≤ (2:ℝ)^J*C*M := by
+  let x := fun z : X ↦ c+(d:ℝ) • z
+  let O := x ⁻¹' U
+  let one : Pos := ⟨1,zero_lt_one⟩
+  have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx.continuous
+  have seen : {y} ⊆ O := Set.singleton_subset_iff.mpr (show y ∈ O from sub hy)
+  have sg : ContDiffOn ℝ ∞ (g ∘ x) O := jet.smooth.comp sx.contDiffOn (fun _ h ↦ h)
+  have live : ForcingJet J one O {y} (g ∘ x) C := by
+    refine ⟨sg,sg.of_le (by simp),jet.budget.2.1,?_⟩
+    intro i hi v hv
+    rw [Set.mem_singleton_iff.mp hv]
+    change (1:ℝ)^i*‖iteratedFDeriv ℝ i (fun z ↦ g (c+(d:ℝ) • z)) y‖ ≤ _
+    rw [one_pow,one_mul,registered_affine_jet_norm g c d i y]
+    exact jet.budget.2.2 i hi (x y) hy
+  let size := fun i ↦ ‖iteratedFDeriv ℝ i f y‖
+  obtain ⟨r,hr,big⟩ := Finset.exists_max_image (Finset.range (J+1)) size ⟨0,by simp⟩
+  have fixed : ForcingJet J one O {y} f (size r) := by
+    refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),norm_nonneg _,?_⟩
+    intro i hi v hv
+    rw [Set.mem_singleton_iff.mp hv]
+    change (1:ℝ)^i*size i ≤ size r
+    rw [one_pow,one_mul]
+    exact big i (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))
+  have total := ForcingJet.bilinear oo seen (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) live fixed
+  have bound := total.budget.2.2 l hl y (Set.mem_singleton _)
+  change (1:ℝ)^l*‖iteratedFDeriv ℝ l (fun z ↦ g (c+(d:ℝ) • z)*f z) y‖ ≤ (2:ℝ)^J*C*size r at bound
+  rw [one_pow,one_mul] at bound
+  calc
+    _ ≤ ‖y‖^p*((2:ℝ)^J*C*size r) := mul_le_mul_of_nonneg_left bound (by positivity)
+    _ = (2:ℝ)^J*C*(‖y‖^p*size r) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (paid r (Nat.le_of_lt_succ (Finset.mem_range.mp hr)))
+      (mul_nonneg (by positivity) jet.budget.2.1)
+
+private abbrev registeredCutRead (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Fin 2 → StrongDual ℝ X) (k : X → Vg) (χ : X → ℝ) (s : ℝ) (x : X) : ℂ :=
+  (mixedStressCovector j (fderiv ℝ χ x) (β 0) (k x) : ℂ) +
+    Complex.I*(s:ℂ)*(mixedStressCovector j (fderiv ℝ χ x) (β 1) (k x) : ℂ)
+
+def registeredCutCost (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Fin 2 → StrongDual ℝ X) (J : ℕ) (C T : ℝ) : ℝ :=
+  let fee := fun i ↦ ‖Complex.ofRealCLM‖*((2:ℝ)^J*C*
+    (‖contractionKernelCovectorOperator j.toLinearMap (β i)‖*T))
+  fee 0 + (2:ℝ)^J * fee 1
+
+-- The two signs share the same charge. First scale the physical gradient
+-- by the width b of this cutoff, then pass to the packet width d.
+private theorem registered_cut_read_jet (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Fin 2 → StrongDual ℝ X) (k : X → Vg) (χ : X → ℝ) (s : ℝ) (hs : |s| = 1)
+    {J : ℕ} {U Z : Set X} {d b : Pos} {C T : ℝ}
+    (op : IsOpen U) (sub : Z ⊆ U) (fit : (d:ℝ) ≤ (b:ℝ))
+    (cut : ForcingJet (J+1) b U Z χ C) (test : ForcingJet J d U Z k T) :
+    ForcingJet J d U Z (fun x ↦ ((d:ℝ):ℂ)*registeredCutRead j β k χ s x)
+      ((d:ℝ)/(b:ℝ)*registeredCutCost j β J C T) := by
+  let L := fun i ↦ contractionKernelCovectorOperator j.toLinearMap (β i)
+  let fee := fun i ↦ ‖Complex.ofRealCLM‖*((2:ℝ)^J*C*(‖L i‖*T))
+  let read := fun i x ↦ (mixedStressCovector j (fderiv ℝ χ x) (β i) (k x) : ℂ)
+  have grad := registered_smaller_width fit (registered_scaled_derivative op sub cut)
+  have bound (i : Fin 2) : ForcingJet J d U Z (fun x ↦ ((b:ℝ):ℂ)*read i x) (fee i) := by
+    have value := ForcingJet.bilinear (V := StrongDual ℝ X) (P := X) (Q := ℝ) op sub
+      (ContinuousLinearMap.id ℝ (StrongDual ℝ X))
+      (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := StrongDual ℝ X))
+      grad (ForcingJet.linear op sub (L i) test)
+    apply ForcingJet.congr op sub (ForcingJet.linear op sub Complex.ofRealCLM value)
+    intro x _
+    change ((b:ℝ):ℂ)*read i x = (((b:ℝ)*fderiv ℝ χ x (L i (k x)) : ℝ):ℂ)
+    rw [Complex.ofReal_mul] <;> rfl
+  have sum := ForcingJet.add op sub (bound 0)
+    (ForcingJet.bilinear op sub (ContinuousLinearMap.mul ℝ ℂ)
+      (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const (Complex.I*(s:ℂ))) (bound 1))
+  have total := ForcingJet.scale op sub ((d:ℝ)/(b:ℝ)) sum
+  rw [abs_of_pos (div_pos d.property b.property),norm_mul,Complex.norm_I,Complex.norm_real,
+    Real.norm_eq_abs,hs,one_mul,mul_one] at total
+  apply ForcingJet.congr op sub total
+  intro x _
+  change ((d:ℝ):ℂ)*(read 0 x + Complex.I*(s:ℂ)*read 1 x) =
+    ((d:ℝ)/(b:ℝ)) • (((b:ℝ):ℂ)*read 0 x + Complex.I*(s:ℂ)*(((b:ℝ):ℂ)*read 1 x))
+  rw [Complex.real_smul]
+  calc
+    _ = ((((d:ℝ)/(b:ℝ) : ℝ) : ℂ)*((b:ℝ):ℂ))*(read 0 x + Complex.I*(s:ℂ)*read 1 x) := by
+      rw [← Complex.ofReal_mul,div_mul_cancel₀ _ b.property.ne']
+    _ = _ := by ring
+
+/-- Both cutoff-gradient columns of the physical double kernel have a
+single d/b gain. The tested field k is allowed to move with the point. -/
+theorem registered_cut_columns_rectangle (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Fin 2 → StrongDual ℝ X) (k : X → Vg) (χ : X → ℝ) (c : X)
+    {J : ℕ} {U Z : Set X} {d b : Pos} {C T : ℝ}
+    (op : IsOpen U) (sub : Z ⊆ U) (fit : (d:ℝ) ≤ (b:ℝ))
+    (cut : ForcingJet (J+1) b U Z χ C) (test : ForcingJet J d U Z k T)
+    (A B : SchwartzMap X ℂ) {price gap size G : ℝ} (hp : 0 ≤ price) (hs : 0 ≤ size)
+    (priced : ordinarySchwartzRectangle n J A + ordinarySchwartzRectangle n J B ≤ price*(1+gap⁻¹)*size)
+    (gain : (d:ℝ)/(b:ℝ)*(1+gap⁻¹) ≤ G)
+    (p l : ℕ) (hw : p ≤ J) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ Z) :
+    let x := fun z ↦ c+(d:ℝ) • z
+    let read := fun (s : ℝ) z ↦ (mixedStressCovector j (fderiv ℝ χ (x z)) (β 0) (k (x z)) : ℂ) +
+      Complex.I*(s:ℂ)*(mixedStressCovector j (fderiv ℝ χ (x z)) (β 1) (k (x z)) : ℂ)
+    let rem := fun z ↦ ((d:ℝ):ℂ)*(A z*read 1 z+B z*read (-1) z)
+    ‖y‖^p * ‖iteratedFDeriv ℝ l rem y‖ ≤
+      size*((2:ℝ)^J*registeredCutCost j β J C T*price*G) := by
+  intro x read rem
+  let R := registeredCutCost j β J C T
+  let u := (d:ℝ)/(b:ℝ)
+  let col := fun (s : ℝ) (f : SchwartzMap X ℂ) z ↦ (((d:ℝ):ℂ)*read s z)*f z
+  have jet (s : ℝ) (signEq : |s| = 1) := registered_cut_read_jet j β k χ s signEq op sub fit cut test
+  have nn : 0 ≤ R := by
+    have c₀ := cut.budget.2.1
+    have t₀ := test.budget.2.1
+    dsimp only [R,registeredCutCost]
+    positivity
+  have nu : 0 ≤ u := div_nonneg d.property.le b.property.le
+  have regular (s : ℝ) (signEq : |s| = 1) (f : SchwartzMap X ℂ) : ContDiffAt ℝ l (col s f) y := by
+    have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+    have reg := (jet s signEq).smooth.contDiffAt (op.mem_nhds (sub hy))
+    exact ((reg.comp y sx.contDiffAt).mul f.smooth'.contDiffAt).of_le (by simp)
+  have paid (s : ℝ) (signEq : |s| = 1) (f : SchwartzMap X ℂ) :
+      ‖y‖^p * ‖iteratedFDeriv ℝ l (col s f) y‖ ≤ (2:ℝ)^J*(u*R)*ordinarySchwartzRectangle n J f := by
+    apply registered_weighted_product op sub c d _ _ (jet s signEq) f.smooth' p l hl y hy
+    intro i hi
+    apply (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (norm_nonneg y) (le_add_of_nonneg_left zero_le_one) p) (norm_nonneg _)).trans
+    exact SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℂ) (m := (J+2,J+1)) (by omega) (by omega) f y
+  have same : rem = col 1 A + col (-1) B := by
+    funext z
+    simp only [Pi.add_apply,rem,col]
+    ring
+  rw [same,iteratedFDeriv_add_apply (regular 1 (by norm_num) A) (regular (-1) (by norm_num) B)]
+  apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (norm_nonneg y) p)).trans
+  rw [mul_add]
+  apply (add_le_add (paid 1 (by norm_num) A) (paid (-1) (by norm_num) B)).trans
+  rw [← mul_add]
+  calc
+    _ ≤ (2:ℝ)^J*(u*R)*(price*(1+gap⁻¹)*size) := mul_le_mul_of_nonneg_left priced (by positivity)
+    _ = size*((2:ℝ)^J*R*price*(u*(1+gap⁻¹))) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left gain (by positivity)) hs
+
+private theorem registered_offset_smooth (d : ℝ) (c : X) (A : X → ℂ)
+    (dir : Fin n → X → ℂ) (Γ : X → ℂ) (f : SchwartzMap X ℂ)
+    (sa : ContDiff ℝ ∞ A) (sd : ∀ i, ContDiff ℝ ∞ (dir i)) (sg : ContDiff ℝ ∞ Γ) :
+    ContDiff ℝ ∞ (ordinaryOffsetRemainder d 2 c A dir Γ f) := by
+  have second : ContDiff ℝ ∞ (materialSecondDifference d c A) := by
+    unfold materialSecondDifference
+    fun_prop
+  have first (i : Fin n) : ContDiff ℝ ∞ (materialFirstDifference d c (dir i)) := by
+    unfold materialFirstDifference
+    fun_prop
+  unfold ordinaryOffsetRemainder
+  apply contDiff_const.mul
+  apply ContDiff.add
+  · apply ContDiff.add
+    · exact (contDiff_const.mul second).mul f.smooth'
+    · apply ContDiff.sum
+      intro i _
+      exact (first i).mul ((f.smooth'.fderiv_right (by simp)).clm_apply contDiff_const)
+  · exact (sg.comp (contDiff_const.add (contDiff_const.smul contDiff_id))).mul f.smooth'
+
+/-- The offset error uses only the cutoff of this step. Its width bχ
+may differ from the width b used for the two Taylor estimates. -/
+theorem registered_cut_offset_rectangle
+    (J : ℕ) (c : X) (d b bχ : Pos) (K : ℝ)
+    (fit : (d:ℝ) ≤ (b:ℝ)) (small : (b:ℝ) ≤ 1) (hk : 0 ≤ K)
+    (χ : X → ℝ) {U Z : Set X} {C : ℝ}
+    (op : IsOpen U) (sub : Z ⊆ U) (fits : (d:ℝ) ≤ (bχ:ℝ))
+    (cut : ForcingJet J bχ U Z χ C)
+    (pos neg : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ))
+    (sp : ContDiff ℝ ∞ pos.1) (dp : ∀ i, ContDiff ℝ ∞ (pos.2.1 i)) (gp : ContDiff ℝ ∞ pos.2.2)
+    (sn : ContDiff ℝ ∞ neg.1) (dn : ∀ i, ContDiff ℝ ∞ (neg.2.1 i)) (gn : ContDiff ℝ ∞ neg.2.2)
+    (cp : OrdinaryOffsetCoefficientPrice b J K pos.1 pos.2.1 pos.2.2)
+    (cn : OrdinaryOffsetCoefficientPrice b J K neg.1 neg.2.1 neg.2.2)
+    (A B : SchwartzMap X ℂ) {price gap size G : ℝ}
+    (hp : 0 ≤ price) (hs : 0 ≤ size) (pg : 0 < gap)
+    (priced : ordinarySchwartzRectangle n J A + ordinarySchwartzRectangle n J B ≤ price*(1+gap⁻¹)*size)
+    (gain : (d:ℝ)/(b:ℝ)*(1+gap⁻¹) ≤ G)
+    (p l : ℕ) (hw : p ≤ J) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ Z) :
+    let remP := ordinaryOffsetRemainder d 2 c pos.1 pos.2.1 pos.2.2 A
+    let remN := ordinaryOffsetRemainder d 2 c neg.1 neg.2.1 neg.2.2 B
+    let rem := fun z ↦ (χ (c+(d:ℝ) • z):ℂ)*(remP z+remN z)
+    ‖y‖^p * ‖iteratedFDeriv ℝ l rem y‖ ≤ (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+      (size*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*G)) := by
+  intro remP remN rem
+  have srP : ContDiff ℝ ∞ remP := registered_offset_smooth d c _ _ _ A sp dp gp
+  have srN : ContDiff ℝ ∞ remN := registered_offset_smooth d c _ _ _ B sn dn gn
+  have fixed := ForcingJet.linear op sub Complex.ofRealCLM (registered_smaller_width fits cut)
+  apply registered_weighted_product op sub c d _ (remP+remN) fixed (srP.add srN) p l hl y hy
+  intro i hi
+  have one := registered_offset_rectangle_gain J c d b K d.property fit small hk pos neg
+    sp dp gp sn dn gn cp cn A B hp hs pg priced gain hw hi y
+  have hereP : ContDiffAt ℝ i remP y := srP.contDiffAt.of_le (by simp)
+  have hereN : ContDiffAt ℝ i remN y := srN.contDiffAt.of_le (by simp)
+  rw [iteratedFDeriv_add_apply hereP hereN]
+  exact (mul_le_mul (pow_le_pow_left₀ (norm_nonneg y) (le_add_of_nonneg_left zero_le_one) p)
+    (norm_add_le _ _) (norm_nonneg _) (by positivity)).trans one
+
+#print axioms registered_smaller_width
+#print axioms registered_weighted_product
+#print axioms registeredCutRead
+#print axioms registeredCutCost
+#print axioms registered_cut_read_jet
+#print axioms registered_cut_columns_rectangle
+#print axioms registered_offset_smooth
+#print axioms registered_cut_offset_rectangle
+
+end RegisteredCutoff
+
 end RegisteredDisplacement
 end CriticalEmbedding.Convergence
 end
