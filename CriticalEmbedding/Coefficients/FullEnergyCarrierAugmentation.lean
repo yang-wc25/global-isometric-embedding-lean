@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.RealizedCarrierAtlas
-import CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover
-import CriticalEmbedding.Coefficients.NativeMatchedRectangles
+import CriticalEmbedding.Coefficients.NativeEnergyDiscriminant
+import CriticalEmbedding.Coefficients.EnergyOrientationPatches
+import CriticalEmbedding.Coefficients.NativeMarkOrientationCover
 import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
 
 /-!
@@ -13,6 +14,11 @@ chosen for two different energy centers.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 300000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -35,6 +41,56 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
+private def carrierRestriction {X : Type*} (W U : Set X) : Set ↥W :=
+  (Subtype.val : ↥W → X) ⁻¹' U
+
+-- Lift the open mark window through both subspaces, then through the chart.
+private theorem carrierGuardNear {P X Y : Type*}
+    [TopologicalSpace P] [TopologicalSpace X] [TopologicalSpace Y]
+    (e : OpenPartialHomeomorph P X) (W ambient : Set X)
+    (t : ((carrierRestriction W ambient)ᶜ : Set W)) (a : P) (U : Set P)
+    (mark : C(((carrierRestriction W ambient)ᶜ : Set W),Y)) (window : Set Y)
+    (src : a ∈ e.source) (center : e a = t.val.val) (room : U ∈ 𝓝 a)
+    (op : IsOpen window) (atMark₀ : mark t ∈ window) :
+    U ∩ {p | ∀ hr : e p ∈ W, ∀ loss : (⟨e p,hr⟩ : W) ∉ carrierRestriction W ambient,
+      mark ⟨⟨e p,hr⟩,loss⟩ ∈ window} ∈ 𝓝 a := by
+  have nb : mark ⁻¹' window ∈ 𝓝 t :=
+    (op.preimage mark.continuous).mem_nhds atMark₀
+  obtain ⟨A,hA,insideA⟩ := (mem_nhds_induced (Subtype.val : ↥((carrierRestriction W ambient)ᶜ : Set W) → W) t _).mp nb
+  obtain ⟨B,hB,insideB⟩ := (mem_nhds_induced (Subtype.val : W → X) t.val A).mp hA
+  have into : Tendsto e (𝓝 a) (𝓝 t.val.val) := center ▸ (e.continuousAt src).tendsto
+  refine inter_mem room ?_
+  filter_upwards [into hB] with p hp
+  intro hr loss
+  exact @insideA ⟨⟨e p,hr⟩,loss⟩ (@insideB ⟨e p,hr⟩ hp)
+
+-- On the retained set the rank condition is automatic. Only the local
+-- test on the coordinate domain enters the punctured-slice criterion.
+private theorem carrierRoomSignNear {P X : Type*} [TopologicalSpace P]
+    (e : P → X) (W : Set X) (a : P) (U V : Set P)
+    (rankAt : X → Prop) (test : P → Prop) (room : U ∈ 𝓝 a)
+    (rankOK : ∀ y ∈ W, rankAt y) (localTest : ∀ p ∈ U, p ∈ V ↔ test p) :
+    ∀ᶠ p in 𝓝 a, e p ∈ W → (rankAt (e p) ∧ p ∈ V ↔ test p) := by
+  filter_upwards [room] with p hp
+  intro keep
+  exact Iff.trans (show rankAt (e p) ∧ p ∈ V ↔ p ∈ V from
+    ⟨And.right,fun hv => ⟨rankOK (e p) keep,hv⟩⟩) (localTest p hp)
+
+-- Transport the ambient point before supplying the two membership proofs.
+private theorem carrierRoomMark {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    (e : OpenPartialHomeomorph P X) (W ambient : Set X)
+    (t : ((carrierRestriction W ambient)ᶜ : Set W)) (U V : Set P)
+    (mark : ((carrierRestriction W ambient)ᶜ : Set W) → Y) (window : Set Y)
+    (room : t.val.val ∈ e.target ∧ e.symm t.val.val ∈ U)
+    (inside : U ⊆ V ∩ {p | ∀ hr : e p ∈ W, ∀ loss : (⟨e p,hr⟩ : W) ∉ carrierRestriction W ambient,
+      mark ⟨⟨e p,hr⟩,loss⟩ ∈ window}) :
+    mark t ∈ window := by
+  let allowed : Set X := {x | ∀ hr : x ∈ W, ∀ loss : (⟨x,hr⟩ : W) ∉ carrierRestriction W ambient,
+    mark ⟨⟨x,hr⟩,loss⟩ ∈ window}
+  have h : e (e.symm t.val.val) ∈ allowed := (inside room.2).2
+  rw [e.right_inv room.1] at h
+  exact h t.val.property t.property
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -49,17 +105,22 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
-local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
+  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -68,18 +129,18 @@ local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
-local notation "layout" => CoupledQuint.measuring pos D.name
-  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
-local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "layout" => CoupledQuint.measuring pos «D».name
+  (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
-local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host))
+local notation "Row" => frameOptionalRow «D» raw z sf ds b x
+local notation "Read" => originalNominatedRead «D» raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
@@ -87,55 +148,89 @@ local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
 local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
-local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Mk" => ProjectiveMark (E := Nrm x) (SparseIntegerCharacters.oldRows z)
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "A₀" => z.oldRows
-local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+local notation "A₀" => (SparseIntegerCharacters.oldRows z)
+local notation "compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c
+local notation:max "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
-local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
+private abbrev carrierAmbientGood : Set (Sphere × Pol) :=
+  {p | (∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (p.1.val i)).range) ∧
+    ∀ angle : Torus (n/20),Surjective (compression p.1.val p.2 angle)}
+
+local notation "ambientGood" => carrierAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "trueGood" => (carrierRestriction (X := Sphere × Pol) remaining ambientGood)
+local notation:max "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c
+  «D» raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
-local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
-local notation "Tangent" a => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
-local notation "Patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R a u H
+local notation "Orientation" => markOrientation (E := Nrm x) (V := Old x) (SparseIntegerCharacters.oldRows z) K (Fin mDim) (Fin cDim)
+local notation:max "Tangent" a:max => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
+local notation:max "Patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation:max "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
-variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos «D».name
+      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin («D».beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i point) ε))
   (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
-  (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (η : ℝ)
-  (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε η)
+  (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
+  (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
+    (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
+
+include hR hf hs frames in
+private def carrierFullMark (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) : C(Disc,Mk) :=
+  ⟨discriminantMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis,
+    mark_continuous (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis
+      (energyMarkGraph_closed (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric η frames hR hf hs basis)⟩
 
 local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
   (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
-  x D raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
+  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
 open MarkedRectangleRestrictions NormalSlicePatches NestedCarrierResolution
+
+section CarrierProjection
+
+variable {X Y I : Type} [TopologicalSpace X] [TopologicalSpace Y]
+  {L : Y → Type} [∀ y, AddCommGroup (L y)]
+  (loss₀ : Set X) (S : Atlas (ι := I) L) (mark₀ : C(loss₀,Y))
+
+private def carrierCoverProjection : TopCat.of (Atlas.PullbackTotal S mark₀) ⟶ TopCat.of X :=
+  TopCat.ofHom ⟨fun w : Atlas.PullbackTotal S mark₀ => w.val.1.val,
+    continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)⟩
+
+local notation "proj₀" => carrierCoverProjection loss₀ S mark₀
+
+private theorem carrierCoverData :
+    (∀ w : Atlas.PullbackTotal S mark₀, proj₀ (fullFlip S mark₀ w) = proj₀ w) ∧
+    (∀ w : Atlas.PullbackTotal S mark₀, ∃ t : loss₀, t.val = proj₀ w) ∧
+    (∀ w : Atlas.PullbackTotal S mark₀, proj₀ w ∈ loss₀) :=
+  ⟨fun _ => rfl,fun w => ⟨w.val.1,rfl⟩,fun w => w.val.1.property⟩
+
+end CarrierProjection
 
 local notation "At" => (fun t : Disc => Prod.fst (Subtype.val (Subtype.val t)))
 local notation "PolAt" => (fun t : Disc => Prod.snd (Subtype.val (Subtype.val t)))
@@ -144,90 +239,113 @@ local notation "chartAtMark" => (fun t : Disc => hemi (At t))
 local notation "origin" => (fun t : Disc => ((0,PolAt t) : ModelAt t))
 local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
   (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-local notation "μ" => EnergySliceProductCharts.fullMark (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R
+local notation "μ" => carrierFullMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric η frames canonical
 local notation "Lift" => Atlas.PullbackTotal full μ
 local notation "deckFull" => fullFlip full μ
-local notation "address" t => Atlas.atPoint full ((μ) t)
-local notation "markWindow" t:max => Atlas.domain full (address t)
+local notation:max "address" t:max => Atlas.atPoint full ((μ) t)
+local notation:max "markWindow" t:max => Atlas.domain full (address t)
 
 def fullEnergyCarrierFoot : TopCat.of Lift ⟶ TopCat.of remaining :=
-  TopCat.ofHom ⟨fun w => w.val.1.val,continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)⟩
+  carrierCoverProjection (Y := Mk) (I := Mk) Disc full μ
 
-local notation "foot" => fullEnergyCarrierFoot (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+local notation "footFacts" => carrierCoverData (Y := Mk) (I := Mk) Disc full μ
 
-variable (H : (t : Disc) → Patch (At t) (PolAt t))
+local notation "foot" => fullEnergyCarrierFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+variable (H : (t : (
+    let fiberSpace := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x
+    let rowSpace := J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] fiberSpace
+    let sphereSpace := EnergySphereProduct (V := EnergyColumnSpace fiberSpace) R
+    let excluded := exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ rowSpace)
+    let visible := ({w : sphereSpace × rowSpace | (Subtype.val (Prod.fst w),Prod.snd w)∉excluded} : Set (sphereSpace × rowSpace))
+    let ambientSet := carrierAmbientGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+    ((carrierRestriction (X := sphereSpace × rowSpace) visible ambientSet)ᶜ : Set visible))) → EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R (Prod.fst (Subtype.val (Subtype.val t)))
+    (Prod.snd (Subtype.val (Subtype.val t))))
 
 def fullEnergyRoomGuard (t : Disc) : Set (ModelAt t) :=
   (H t).domain ∩ {p | ∀ hr : (chartAtMark t) p∈remaining,∀ loss : (⟨(chartAtMark t) p,hr⟩ : remaining)∉trueGood,
     (μ) ⟨⟨(chartAtMark t) p,hr⟩,loss⟩∈markWindow t}
 
 local notation "guardAt" => fullEnergyRoomGuard (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 local notation "coordAt" => (fun t : Disc => EnergyOrientationPatch.coord (H t))
 local notation "keptOpen" => IsClosed.isOpen_compl (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R metric
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R metric
   hn inj η frames hR hf hs)
 
 theorem fullEnergyRoomGuard_near (t : Disc) : guardAt t∈𝓝 (origin t) := by
-  have src : origin t∈(chartAtMark t).source := ⟨mem_univ _,mem_univ _⟩
-  have cen : (chartAtMark t) (origin t)=t.val.val := Prod.ext (energyChart_center R hR (At t)) rfl
-  have openMark : IsOpen ((μ) ⁻¹' markWindow t) := ((full).opens _).preimage (μ).continuous
-  have nb : (μ) ⁻¹' markWindow t∈𝓝 t := openMark.mem_nhds ((full).contains _)
-  obtain ⟨A,near,small⟩ := (mem_nhds_induced (Subtype.val : Disc → remaining) t _).mp nb
-  have pulled := coordinate_neighborhood (chartAtMark t) remaining src cen
-    ((keptOpen).mem_nhds t.val.property) (⟨A,near⟩ : NormalHomologyCostalk.Neighborhood t.val)
-  refine inter_mem ((H t).opens.mem_nhds (H t).contains) ?_
-  filter_upwards [pulled] with p hp
-  intro hr loss
-  exact small (hp.2.2 hr)
+  exact carrierGuardNear (P := ModelAt t) (X := Sphere × Pol) (Y := Mk)
+    (chartAtMark t) remaining ambientGood t (origin t) (H t).domain
+    (μ) (markWindow t) ⟨mem_univ _,mem_univ _⟩
+    (Prod.ext (energyChart_center R hR (At t)) rfl)
+    ((H t).opens.mem_nhds (H t).contains)
+    ((full).opens (address t)) ((full).contains ((μ) t))
 
 theorem fullEnergyRoom_sign (t : Disc) :
     ∀ᶠ p in 𝓝 (origin t),∀ h : (chartAtMark t) p∈remaining,
       ((⟨(chartAtMark t) p,h⟩ : remaining)∈trueGood ↔ ((H t).coord.chart p).2≠0) := by
-  filter_upwards [(H t).opens.mem_nhds (H t).contains] with p hp
-  intro keep
-  have rank := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
-    D raw z m ρ sf θ d ds δ C ε x s c R
-    ((chartAtMark t) p).1 ((chartAtMark t) p).2 keep).1
-  have goodPhysical : (⟨(chartAtMark t) p,keep⟩ : remaining)∈trueGood ↔ p∈good (At t) :=
-    ⟨And.right,fun onto => ⟨rank,onto⟩⟩
-  exact goodPhysical.trans ((H t).good p ((H t).inside hp))
+  exact carrierRoomSignNear (chartAtMark t) remaining (origin t) (H t).domain (good (At t))
+    (fun y : Sphere × Pol => allFourRankThree y.1.val)
+    (fun p => ((H t).coord.chart p).2 ≠ 0)
+    ((H t).opens.mem_nhds (H t).contains)
+    (fun y keep => (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R y.1 y.2 keep).1)
+    (fun p hp => (H t).good p ((H t).inside hp))
 
-abbrev FullEnergyRoomIndex := RealizedAtlas.BoxIndex remaining trueGood chartAtMark coordAt guardAt
+abbrev FullEnergyRoomIndex := RealizedAtlas.BoxIndex (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+    (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+    (a := origin) (res := fun t : Disc => (H t).germ.residual)
+    (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
 
 local notation "Idx" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code)
-  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
-local notation "carrier" => RealizedAtlas.carrierNodes remaining trueGood chartAtMark coordAt guardAt deckFull foot (fun _ => rfl)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+local notation "carrier" => RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+    (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+    (a := origin) (res := fun t : Disc => (H t).germ.residual)
+    (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt deckFull foot (footFacts).1
 
 /-- The local matrix and local marked generator supplied by the actual
 energy coefficient can therefore be used on every lifted loss point in
 its rectangle. -/
-theorem fullEnergyRoom_mark (i : Idx) (t : Disc) (inRoom : t.val∈RealizedAtlas.room remaining trueGood chartAtMark coordAt guardAt i) :
+theorem fullEnergyRoom_mark (i : Idx) (t : Disc) (inRoom : t.val∈RealizedAtlas.room (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+    (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+    (a := origin) (res := fun t : Disc => (H t).germ.residual)
+    (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt i) :
     (μ) t∈markWindow i.index := by
-  let e := chartAtMark i.index
-  let p := e.symm t.val.val
-  have hp : p∈(NormalHomologyCostalk.neighborhood (H i.index).coord i.radii).val := inRoom.2
-  have eq : e p=t.val.val := e.right_inv inRoom.1
-  have keep : e p∈remaining := eq.symm ▸ t.val.property
-  have samePoint : (⟨e p,keep⟩ : remaining)=t.val := Subtype.ext eq
-  have loss : (⟨e p,keep⟩ : remaining)∉trueGood := samePoint.symm ▸ t.property
-  have h := (i.guard_inside hp).2 keep loss
-  exact (Subtype.ext samePoint : (⟨⟨e p,keep⟩,loss⟩ : Disc)=t) ▸ h
+  exact carrierRoomMark (P := ModelAt i.index) (X := Sphere × Pol) (Y := Mk)
+    (chartAtMark i.index) remaining ambientGood t
+    (NormalHomologyCostalk.neighborhood (H i.index).coord i.radii).val
+    (H i.index).domain (μ) (markWindow i.index) inRoom i.guard_inside
 
 theorem fullEnergyRoom_augmentation (n₀ : ℕ) :
     IsIso (homologyMap (augmentation deckFull carrier) n₀) := by
-  apply RealizedAtlas.augmentation_isIso remaining trueGood chartAtMark coordAt guardAt
+  have facts := footFacts
+  exact RealizedAtlas.augmentation_isIso (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+    (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
+    (a := origin) (res := fun t : Disc => (H t).germ.residual)
+    (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
     (fun t : Disc => t.val) (fun _ => ⟨mem_univ _,mem_univ _⟩)
     (fun t => Prod.ext (energyChart_center R hR (At t)) rfl) keptOpen
     (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code)
-      D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
     (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code)
-      D raw z m ρ sf θ d ds δ C ε x s c b R hR H)
-    deckFull foot (fun _ => rfl) (fun w => ⟨w.val.1,rfl⟩) (fun w => w.val.1.property)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H)
+    deckFull foot facts.1 facts.2.1 facts.2.2 n₀
 
+#print axioms carrierRestriction
+#print axioms carrierGuardNear
+#print axioms carrierRoomSignNear
+#print axioms carrierRoomMark
+#print axioms carrierAmbientGood
+#print axioms carrierFullMark
+#print axioms carrierCoverProjection
+#print axioms carrierCoverData
 #print axioms fullEnergyCarrierFoot
 #print axioms fullEnergyRoomGuard
 #print axioms fullEnergyRoomGuard_near
