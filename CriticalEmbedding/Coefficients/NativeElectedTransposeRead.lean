@@ -11,6 +11,7 @@ coefficients recovered from this complete elected packet. -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
