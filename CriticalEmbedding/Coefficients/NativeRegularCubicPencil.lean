@@ -110,6 +110,18 @@ private theorem same_kernel_onto_iff {A B H : Type*} [AddCommGroup A] [Module �
     rw [LinearMap.range_eq_top.mpr h,finrank_top] at hG
     exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq (by omega))
 
+private theorem operatorDimension (A T : Type*) [AddCommGroup A] [Module ℝ A]
+    [FiniteDimensional ℝ A] [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T] :
+    finrank ℝ T * finrank ℝ A = finrank ℝ (A →ₗ[ℝ] T) := by
+  rw [Module.finrank_linearMap, Nat.mul_comm]
+
+private theorem operatorDualDimension (A B : Type*) [AddCommGroup A] [Module ℝ A]
+    [FiniteDimensional ℝ A] [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B] :
+    finrank ℝ B * finrank ℝ A = finrank ℝ (A →ₗ[ℝ] Module.Dual ℝ B) :=
+  (congrArg (fun k => k * finrank ℝ A)
+    (show finrank ℝ (Module.Dual ℝ B) = finrank ℝ B from Subspace.dual_finrank_eq).symm).trans
+    (operatorDimension A (Module.Dual ℝ B))
+
 private theorem operator_space_finrank : finrank ℝ Y=finrank ℝ C.ker :=
   (coord).symm.finrank_eq.trans Subspace.dual_finrank_eq
 
@@ -139,7 +151,8 @@ theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X
       _ = finrank ℝ (rightAt W C u)*finrank ℝ (leftAt W C u) := by
         rw [Module.finrank_linearMap,kernel,codim]
       _ = finrank ℝ (leftAt W C u →ₗ[ℝ] Module.Dual ℝ (rightAt W C u)) := by
-        rw [Module.finrank_linearMap,Subspace.dual_finrank_eq,Nat.mul_comm]
+        letI : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
+        exact operatorDualDimension (leftAt W C u) (rightAt W C u)
 
 private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
     (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL))) :

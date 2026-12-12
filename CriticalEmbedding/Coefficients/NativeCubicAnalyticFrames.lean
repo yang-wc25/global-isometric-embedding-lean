@@ -96,7 +96,7 @@ theorem analytic_kernel_basis_chart (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
       Submodule.subtype_apply,e.apply_symm_apply] using (sub hv).2)
   have card : Fintype.card κ=finrank ℝ (M v).ker := (Module.finrank_eq_card_basis b).symm.trans hdim.symm
   let frame := Basis.mk indep (indep.span_eq_top_of_card_eq_finrank' card).ge
-  exact ⟨frame,fun i => by simp [frame,b']⟩
+  exact ⟨frame,fun i => by simp [frame,b',e]⟩
 
 end CoordinatePencil
 
@@ -262,6 +262,8 @@ theorem actual_bad_charts_of_dense_good (β : J → X) (mask : J → ℝ)
     (leftAt_finrank_eq_rightAt_of_square W C square (φ t)).trans (exactRank t ht)
   have localCharts (x : U) : ∃ V : Set (RealChartSpace d),IsOpen V ∧ x.val∈V ∧
       smoothImagesIn (S V) univ (fun k => k<d) := by
+    letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+    letI : AddCommGroup (leftAt W C (φ x.val)) := Module.addCommMonoidToAddCommGroup ℝ
     let L := chartBasisOfRank (leftAt W C (φ x.val)) (leftRank x.val x.property)
     let R := chartBasisOfRank (rightAt W C (φ x.val)) (exactRank x.val x.property)
     obtain ⟨N,q,r',openN,inN,analyticMinor,reads⟩ := analytic_original_minor_chart W C β mask (φ x.val) L R
