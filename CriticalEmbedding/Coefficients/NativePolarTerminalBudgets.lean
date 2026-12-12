@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NativePolarAxisInstallation
 import CriticalEmbedding.Installation.FiniteStageMetricBudget
 
 /-! Terminal ratio and amplitude ceilings for a finite family of
