@@ -195,6 +195,12 @@ private theorem materialChartControl (c : (M×Angles)×M) :
   exact ⟨hm.continuousOn.isOpen_inter_preimage op (trivializationAt SF (fun x : M => Old x) c.2).open_baseSet,
     ((hm.prodMk ht).prodMk ha).mono inter_subset_left⟩
 
+private theorem localSectionAtMaterialMark (c : (M×Angles)×M)
+    (x : ChartSpace) (hx : x ∈ materialChartDomain (n := n) c) :
+    LocalMarkSectionAt (materialChartMark (n := n) c) x :=
+  inverse_charts_pulse_section (chartAt Model c.1.1)
+    (chartAt (Fin (n/20) → EuclideanSpace ℝ (Fin 1)) c.1.2) x hx.1.1 hx.1.2.2
+
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -307,23 +313,24 @@ private abbrev chartReadSubmersion {A T V : Type*}
     let sliceRead := fun q => F (q,p.2)
     HasFDerivAt sliceRead (fderiv ℝ sliceRead p.1) p.1 ∧ Surjective (fderiv ℝ sliceRead p.1)
 
--- Specialize the operator and graph once. The continuation then sees
--- the exact chart, domain and range used by the patch constructor.
-private theorem useOperatorChart {A T V : Type*}
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup T] [NormedSpace ℝ T]
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (base : A × T) (U : Set (A × T)) (support : Set T)
-    (op : A × T → X →L[ℝ] Y) (onto : Surjective (op base)) (read : A × T → V)
-    {kernelCondition result : Prop}
-    (regular : ContDiffOn ℝ ∞ op (univ ×ˢ support) ∧ IsOpen U ∧ base ∈ U ∧
-      (∀ p ∈ U, invertibleChartBlock (op base) onto (op p)) ∧
-      smoothChartRead read U ∧ chartReadSubmersion read U ∧ kernelCondition)
-    (build : ContDiffOn ℝ ∞ op (univ ×ˢ support) → IsOpen U → base ∈ U →
-      (∀ p ∈ U, invertibleChartBlock (op base) onto (op p)) →
-      smoothChartRead read U → chartReadSubmersion read U → kernelCondition → result) :
-    result :=
-  build regular.1 regular.2.1 regular.2.2.1 regular.2.2.2.1
-    regular.2.2.2.2.1 regular.2.2.2.2.2.1 regular.2.2.2.2.2.2
+private abbrev chartSourceSpace {I V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {W : Submodule ℝ V} (_ : I → W →L[ℝ] V) := W
+
+private abbrev chartFunction {A V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {F : A → V} {U : Set A} (_ : ContDiffOn ℝ ∞ F U) := F
+
+/-- Repackage the chart test before specializing either space to a physical fiber.
+The nonlinear invertibility condition is only inspected at the abstract operator. -/
+private theorem usePatchConditions {I : Type*} [NormedAddCommGroup I] [NormedSpace ℝ I]
+    {T : I → X →L[ℝ] Y} {U V : Set I} {c : I} {onto : Surjective (T c)}
+    {A₅ A₆ A₇ P : Prop}
+    (h : ContDiffOn ℝ ∞ T U ∧ IsOpen V ∧ c ∈ V ∧
+      (∀ p ∈ V, (supportedKernelRightBlock (supportedRankKernelChartOperator (T c) onto (T p))).IsInvertible) ∧
+      A₅ ∧ A₆ ∧ A₇)
+    (make : ContDiffOn ℝ ∞ T U → IsOpen V → c ∈ V →
+      (∀ p ∈ V, invertibleChartBlock (T c) onto (T p)) → A₅ → A₆ → A₇ → P) : P :=
+  make h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2
 
 private theorem transportReadCondition {α : Type*} {x y : α} (e : x = y)
     (P : α → Prop) (h : P y) : P x := e.symm ▸ h
@@ -366,7 +373,6 @@ structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ →
   submersive : chartReadSubmersion (Graph ord radius B μ center domain compression center_onto) source
 
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-
 
 -- Checking the physical witnesses against a constructor literal repeatedly
 -- unfolds the operator in the proof fields. Construct once with variables.
@@ -494,7 +500,7 @@ def NativeMovingKernelAtlas (ord : lo≤hi) (radius : OldLine n → M×ℝ → �
     ∀ b : ↥atlas,∃ (L : Type) (_ : Countable L) (charts : L → Patch ord radius B (μ b)),
       (⋃ i,(charts i).source)=Metric.ball (0:Raw) a ×ˢ U b ∧ ∀ i,(charts i).support ⊆ U b
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 1600000 in
 /-- Construct the finite atlas from the elected original field. This uses the
 physical mark theorem on the closed slab. Its countable charts retain the
 change of coordinates into the moving material held kernel. -/
@@ -557,7 +563,6 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   have μSm := materialChartControl (n := n) (M := M)
   let I₀ : SF ≃L[ℝ] StressModel := (Module.finBasis ℝ SF).equivFun.toContinuousLinearEquiv.trans
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (Module.finrank ℝ SF) => ℝ)).symm
-  let H₀ := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : HeldIndex => ℝ)).symm
   have coveredMark (v : UnitMark) : ∃ b : ↥atlas,∃ x∈O b.val,μ b.val x=v := by
     obtain ⟨b,hb,x,hx,eq⟩ := cover v
     exact ⟨⟨b,hb⟩,x,hx,eq⟩
@@ -577,34 +582,27 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   · intro b
     obtain ⟨c,hc,patch,hu,U,hU,J,eW,eS,frames,hB₀,hDU,regular,hdim,_⟩ := geom b
     let foot (x : ChartSpace) := μ b.val x
-    let undo (x : ChartSpace) := ((trivializationAt SF (fun x : M => Old x) b.val.2).symmL ℝ (foot x).1.1).comp
-      I₀.symm.toContinuousLinearMap
-    let centerHeld (x : ChartSpace) := H₀.toContinuousLinearMap.comp ((Held ord (foot x)).comp (undo x))
-    let anchorKernel (i : c) := (centerHeld i.val.val.2).ker
-    let op (i : c) (p : Raw×ChartSpace) : anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
-      ∑ l : Label,(((Row (foot p.2) l).comp (undo p.2)).comp (J i p.2)).smulRight
-        ((Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
-          ((Ωat B radius ord) p.1 (foot p.2).1 l (phaseZero l (angleRow z (foot p.2) l))))
+    let anchorKernel (i : c) : Submodule ℝ StressModel := chartSourceSpace (J i)
+    let op (i : c) : Raw × ChartSpace → anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
+      chartFunction (regular i).1
     have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
-    let read (i : c) (p : Raw×ChartSpace) :=
-      (supportedRankKernelGraph (op i i.val.val) (onto i) (op i p),fun l : Label =>
-        (Nrm (foot i.val.val.2).1.1).orthogonalProjectionOnto
-          ((Ωat B radius ord) p.1 (foot p.2).1 l (phaseOne l (angleRow z (foot p.2) l))))
+    let read (i : c) := chartFunction (regular i).2.2.2.2.1
     have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
       funext p
       apply Prod.ext
       · rfl
       · funext l
-        simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
+        simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
-      refine useOperatorChart i.val.val (patch i) (U i) (op i) (onto i) (read i) (regular i) ?_
+      refine usePatchConditions (X := ↥(anchorKernel i)) (Y := ↥(Nrm (foot i.val.val.2).1.1))
+        (I := Raw × ChartSpace) (T := op i) (V := patch i) (U := univ ×ˢ U i)
+        (c := i.val.val) (onto := onto i) (regular i) ?_
       intro opSmooth hopen hcenter hpivot hsmooth hder hker
       refine assembleKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
         ord radius B foot (anchorKernel i) i.val.val (U i) (patch i)
         hcenter hopen (frames i).1 (fun p hp => (hDU i hp).2)
         b.val.2 I₀ (fun _ hx => (hU i hx).2) (((μSm b.val).2).mono (hU i))
-        (fun x hx => inverse_charts_pulse_section (chartAt Model b.val.1.1)
-          (chartAt (Fin (n/20) → EuclideanSpace ℝ (Fin 1)) b.val.1.2) x (hU i hx).1.1 (hU i hx).1.2.2)
+        (fun x hx => localSectionAtMaterialMark (n := n) b.val x (hU i hx))
         (fun x hx => ((trivializationAt SF (fun t : M => Old t) b.val.2).continuousLinearEquivAt
           ℝ (foot x).1.1 (hU i hx).2).trans I₀)
         (fun _ _ _ => rfl) (J i) (frames i).2.2.1
@@ -702,7 +700,7 @@ theorem elect_moving_kernel_atlas_from_original_comparison (ord : lo≤hi) (hn :
   obtain ⟨_,_,Q,_,hQ⟩ := solve v w
   exact ⟨Q,hQ⟩
 
-#print axioms useOperatorChart
+#print axioms usePatchConditions
 #print axioms transportReadCondition
 #print axioms assembleKernelPatch
 #print axioms material_signed_kernel
