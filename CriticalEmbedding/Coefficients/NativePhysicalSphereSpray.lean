@@ -146,6 +146,11 @@ private theorem three_positive_windows {P : ℝ → Prop} {a b c : ℝ}
   obtain ⟨tb,tc⟩ := le_min_iff.mp tbc
   exact build t ⟨ht.1,ta⟩ ⟨ht.1,tb⟩ ⟨ht.1,tc⟩ ((abs_of_pos ht.1).le.trans tc)
 
+private theorem lift_read_on_image {X Y : Type*} (lift : X → Y) (read : Y → X)
+    (back : ∀ x, read (lift x) = x) (x : X) :
+    lift (read (lift x)) = lift x :=
+  congrArg lift (back x)
+
 private def sectionHomeomorph {A X T : Type*} [TopologicalSpace A]
     [TopologicalSpace X] [TopologicalSpace T] {S : A → Prop}
     (U : X → Prop) {V : Subtype U × T → Prop}
@@ -302,11 +307,13 @@ private def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
   · intro q
     let u := forget q
     refine ⟨fun i => ⟨?_,(normal_column_norm (Nrm y.1) (u.1 i)).trans (q.val.1.property i)⟩,?_,?_⟩
-    · change projectColumns (Nrm y.1).starProjection (changeColumns (Nrm y.1).subtypeL (u.1 i))=_
-      rw [←ambient_columns_read_back,normal_columns_read_back]
+    · have fixed := lift_read_on_image (changeColumns (Nrm y.1).subtypeL)
+        (changeColumns (Nrm y.1).orthogonalProjectionOnto) (normal_columns_read_back (Nrm y.1)) (u.1 i)
+      exact (ambient_columns_read_back (Nrm y.1) (changeColumns (Nrm y.1).subtypeL (u.1 i))).symm.trans fixed
     · funext j
-      change liftPoly «D» (f := f) y.1 (compressPoly «D» (f := f) y.1 (liftPoly «D» (f := f) y.1 (u.2 j)))=_
-      rw [compress_liftPoly]
+      have fixed := lift_read_on_image (liftPoly «D» (f := f) y.1) (compressPoly «D» (f := f) y.1)
+        (compress_liftPoly «D» (f := f) y.1) (u.2 j)
+      exact fixed
     · exact (liftedGood_iff (e := e) y u).mpr q.property
 
 local notation "Ecoord" y:max => materialGoodCoordinates (e := e) (R := R) (hR := hR) («λ₀» := «λ₀») y
