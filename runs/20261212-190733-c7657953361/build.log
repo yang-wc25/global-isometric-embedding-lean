@@ -1,0 +1,3 @@
+$ lake build +CriticalEmbedding.ThirdBatch09.verification.native-repair-03.RefinedHessianContract
+[exit=1 duration=12.65s]
+error: unknown module `[anonymous]`
