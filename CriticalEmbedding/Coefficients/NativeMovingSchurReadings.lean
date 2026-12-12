@@ -197,6 +197,25 @@ private local instance movingFrozenBilinFinite {X : Type*} [AddCommGroup X] [Mod
     [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
   inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
 
+private theorem rankAlongMap {U V Y : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (F : V → Y) (f : U → V) (z : U)
+    (outer : DifferentiableAt ℝ F (f z)) (inner : DifferentiableAt ℝ f z) :
+    finrank ℝ (fderiv ℝ (F ∘ f) z).range ≤ finrank ℝ (fderiv ℝ F (f z)).range := by
+  have chain := fderiv_comp z outer inner
+  exact (congrArg (fun L : U →L[ℝ] Y => finrank ℝ L.range) chain).le.trans
+    (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
+
+private theorem schurEvaluateAt {Z A X : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (F : Z → A →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) {z : Z} (d : ContDiffAt ℝ ∞ F z)
+    (a : A) (x y : X) : ContDiffAt ℝ ∞ (fun t => F t a x y) z :=
+  ((d.clm_apply (contDiffAt_const (c := a))).clm_apply
+    (contDiffAt_const (c := x))).clm_apply (contDiffAt_const (c := y))
+
 section Frozen
 open scoped Matrix.Norms.Elementwise
 
@@ -308,8 +327,7 @@ theorem markedFrameSchurEquations_rank (s : B) (he : embed s=W.subtype) (ha : �
   have outer : DifferentiableAt ℝ F (f z) := sm.differentiableAt (by simp)
   rw [eq] at bound
   change G*r*r+G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (fderiv ℝ (F ∘ f) z).range at bound
-  rw [fderiv_comp z outer ds] at bound
-  exact bound.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
+  exact bound.trans (rankAlongMap F f z outer ds)
 
 end Frozen
 
@@ -518,6 +536,7 @@ private local instance schurSpanFree {X : Type*} [AddCommGroup X] [Module ℝ X]
     (U : Submodule ℝ X) : Module.Free ℝ U :=
   Module.Free.of_divisionRing ℝ U
 
+set_option maxHeartbeats 900000 in
 theorem MaterialKernelPatch.movingSchurEmbedding_smooth (s₀ : Point P) (h₀ : s₀.1∈P.support)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (s : Point P) (hs : s.1∈P.support) :
@@ -526,8 +545,8 @@ theorem MaterialKernelPatch.movingSchurEmbedding_smooth (s₀ : Point P) (h₀ :
   have d := sm.contDiffAt (op.mem_nhds (show s∈P.support ×ˢ (univ : Set (Velocities P)) from ⟨hs,mem_univ _⟩))
   refine schur_embedding_smooth_of_entries (P.movingSchurEmbedding b s₀ h₀) s ?_
   intro a x y
-  exact ((d.clm_apply (contDiffAt_const (c := (P.formEquiv b s₀ h₀).symm a))).clm_apply
-    (contDiffAt_const (c := x))).clm_apply (contDiffAt_const (c := y))
+  exact schurEvaluateAt (X := Cov) (A := ↥P.domain) (P.cubicOperator b) d
+    ((P.formEquiv b s₀ h₀).symm a) x y
 
 /-- The actual span used by the Schur reading has the register size
 from the funded count. This identifies that subspace even when a
