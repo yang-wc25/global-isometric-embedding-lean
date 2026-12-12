@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48991109207",
+  "timestamp_utc": "2026-12-12T15:27:56Z",
+  "commit_sha": "8eae924976945d70167458f2a6878cf5939e07da",
+  "worker_session": "gh-actions-48991109207",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.NativeAngularGround.exists_irrational_near",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.originalRate_eq",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.ordinary_branches",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.divisors_of_irrational",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_surd_tubes",
+    "CriticalEmbedding.Endpoint.nativeFiberSampling_pull",
+    "CriticalEmbedding.Endpoint.originalCell_ordinary",
+    "CriticalEmbedding.Endpoint.exists_originalCell_recursion_section",
+    "CriticalEmbedding.Endpoint.exists_affine_section_tube",
+    "CriticalEmbedding.Endpoint.OrdinaryAngularSection.exists_affine_lattice",
+    "CriticalEmbedding.Endpoint.NativeAngularField.irrational_two_rows",
+    "CriticalEmbedding.Endpoint.NativeAngularGround.exists_ordinary_irrational_family",
+    "CriticalEmbedding.Endpoint.exists_original_ordinary_lattice",
+    "CriticalEmbedding.Endpoint.NativeAngularField.ordinaryRate",
+    "CriticalEmbedding.Endpoint.NativeAngularField.ordinaryMaterial",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.originalRate",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.branchPlus",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.branchMinus",
+    "CriticalEmbedding.Endpoint.OrdinaryAngularSection",
+    "CriticalEmbedding.Endpoint.originalCellRecursionMaterial",
+    "CriticalEmbedding.Endpoint.originalCellAngularSection",
+    "CriticalEmbedding.Endpoint.originalFiberSampling",
+    "CriticalEmbedding.Endpoint.OrdinaryAngularSection.LatticeMetric"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeOrdinaryRecursionFamily.lean": {
+      "bytes": 38909,
+      "git_blob_sha": "bc646a993c42626e7133e650020904093003b365"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 61.24,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily",
+      "exit_code": 0,
+      "duration_sec": 55.48,
+      "output_bytes": 2027586
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.78,
+      "output_bytes": 49315
+    }
+  ]
+}
