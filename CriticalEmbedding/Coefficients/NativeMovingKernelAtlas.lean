@@ -313,6 +313,9 @@ private abbrev chartReadSubmersion {A T V : Type*}
     let sliceRead := fun q => F (q,p.2)
     HasFDerivAt sliceRead (fderiv ℝ sliceRead p.1) p.1 ∧ Surjective (fderiv ℝ sliceRead p.1)
 
+private abbrev chartSourceSpace {I V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {W : Submodule ℝ V} (_ : I → W →L[ℝ] V) := W
+
 private abbrev chartFunction {A V : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
     {F : A → V} {U : Set A} (_ : ContDiffOn ℝ ∞ F U) := F
@@ -495,7 +498,6 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   have μSm := materialChartControl (n := n) (M := M)
   let I₀ : SF ≃L[ℝ] StressModel := (Module.finBasis ℝ SF).equivFun.toContinuousLinearEquiv.trans
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (Module.finrank ℝ SF) => ℝ)).symm
-  let H₀ := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : HeldIndex => ℝ)).symm
   have coveredMark (v : UnitMark) : ∃ b : ↥atlas,∃ x∈O b.val,μ b.val x=v := by
     obtain ⟨b,hb,x,hx,eq⟩ := cover v
     exact ⟨⟨b,hb⟩,x,hx,eq⟩
@@ -515,12 +517,10 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
   · intro b
     obtain ⟨c,hc,patch,hu,U,hU,J,eW,eS,frames,hB₀,hDU,regular,hdim,_⟩ := geom b
     let foot (x : ChartSpace) := μ b.val x
-    let undo (x : ChartSpace) := ((trivializationAt SF (fun x : M => Old x) b.val.2).symmL ℝ (foot x).1.1).comp
-      I₀.symm.toContinuousLinearMap
-    let centerHeld (x : ChartSpace) := H₀.toContinuousLinearMap.comp ((Held ord (foot x)).comp (undo x))
-    let anchorKernel (i : c) := (centerHeld i.val.val.2).ker
-    let op (i : c) := chartFunction (regular i).1
-    let onto := hB₀
+    let anchorKernel (i : c) : Submodule ℝ StressModel := chartSourceSpace (J i)
+    let op (i : c) : Raw × ChartSpace → anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
+      chartFunction (regular i).1
+    have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
     let read (i : c) := chartFunction (regular i).2.2.2.2.1
     have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
       funext p
@@ -529,7 +529,9 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       · funext l
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
-      refine usePatchConditions (T := op i) (c := i.val.val) (onto := hB₀ i) (regular i) ?_
+      refine usePatchConditions (X := ↥(anchorKernel i)) (Y := ↥(Nrm (foot i.val.val.2).1.1))
+        (I := Raw × ChartSpace) (T := op i) (V := patch i) (U := univ ×ˢ U i)
+        (c := i.val.val) (onto := onto i) (regular i) ?_
       intro opSmooth hopen hcenter hpivot hsmooth hder hker
       refine ⟨{
         domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
