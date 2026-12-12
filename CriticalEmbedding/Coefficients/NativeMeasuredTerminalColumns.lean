@@ -38,7 +38,8 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   infer_instance
 
 section Columns
-open Installation.FiniteInstallationFamily
+open Installation.PolarGap Installation.FiniteInstallationFamily Installation.NativeAccelerationJets
+  Installation.DonorGramJets Installation.PulseStageMetricBudget
 variable {q m k n p : ℕ} {M Rest : Type*}
   [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
@@ -60,7 +61,12 @@ private theorem terminalColumnsFrame_withColumns (names : Fin q ≃ Fin m ⊕ (U
     let st := realize (n := n) data cols F r slope rp up
     let carried := realize_carries data cols F r slope rp up valid doors (m+1)
     realizedRecipeFrame names base χ C F seed weak r slope rp up inv point
-      (by rw [same]; exact valid) (by rw [same]; exact doors) =
+      (by change (recipeInitialColumns names F seed weak).Valid (n := n) data F
+          rw [same]; exact valid)
+      (by change ∀ i ≤ m, ProjectionDoor (n := n)
+            (realize (n := n) data (recipeInitialColumns names F seed weak) F r slope rp up i).F
+            (realize (n := n) data (recipeInitialColumns names F seed weak) F r slope rp up (i+1)).F
+          rw [same]; exact doors) =
     recipeTerminalFrame names data χ inv point
       (fun y => recipeCarriedAxes F seed (st (m+1)) carried (inv (point y)))
       (fun x => pulseK data cols (st m) (x,(rp:ℝ)⁻¹*data.pulsePhase x)) := by
@@ -323,7 +329,7 @@ theorem funded_measured_columns_and_jet_with_normals (a : M) (center : Model) (s
     let w₀ := funded i center start
     let V := w₀.point ⁻¹' roomBase a
     let w := workingShapeWindow w₀ V V
-    let axis := fun (r : Fin qFrame) x =>
+    let axis := fun (r : Fin qFrame) (x : Model) =>
       (seeds.critical a (e.symm x) ((EuclideanSpace.basisFun (Fin qFrame) ℝ) r)).val
     let past := ordinaryPrefix (n:=n) cd cb (physical ∘ (e.symm : Model→M)) width α bCount
     let post := pulseStep (n:=n) cd cb past pulseWidth αp
@@ -354,7 +360,7 @@ theorem funded_measured_columns_and_jet_with_normals (a : M) (center : Model) (s
   have sub : Ω⊆U.patch i := by
     intro x hx
     exact (rooms.supported a x (Metric.ball_subset_closedBall
-      (Metric.ball_subset_ball (show rooms.radius a/4≤rooms.radius a by linarith [rooms.positive a]) hx))).1
+      (Metric.ball_subset_ball (show rooms.radius a/4≤rooms.radius a by linarith only [rooms.positive a]) hx))).1
   have domain : V⊆w₀.domain := fun _ hy => sub (H.valid.material hy)
   let F := nativePosition (Fout ∘ (pull i)) center terminalWidth
   let offset := (w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)
@@ -370,7 +376,7 @@ theorem funded_measured_columns_and_jet_with_normals (a : M) (center : Model) (s
       Filter.mem_of_superset (H.valid.openDomain.mem_nhds hy) (fun z hz=>centered hz)
     exact ⟨H.frameImage y hy,fun k hk => H.cutoff_range k y hy hk,
       germ.fderiv_eq.trans (fderiv_sub_const offset)⟩
-  refine ⟨normals,?_,funded_measured_jet_in_room (hh:=hh) (place:=place) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
+  refine ⟨normals,?_,funded_measured_jet_in_room (i:=i) (hh:=hh) (place:=place) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
     (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (U:=U) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     material a center start j cost radius tiny late shapeRoom smoothPre injPre solve size err domain ⟨H⟩⟩
@@ -431,7 +437,7 @@ theorem funded_measured_columns_and_jet (a : M) (center : Model) (start : Local)
     let w₀ := funded i center start
     let V := w₀.point ⁻¹' roomBase a
     let w := workingShapeWindow w₀ V V
-    let axis := fun (r : Fin qFrame) x =>
+    let axis := fun (r : Fin qFrame) (x : Model) =>
       (seeds.critical a (e.symm x) ((EuclideanSpace.basisFun (Fin qFrame) ℝ) r)).val
     let past := ordinaryPrefix (n:=n) cd cb (physical ∘ (e.symm : Model→M)) width α bCount
     let post := pulseStep (n:=n) cd cb past pulseWidth αp
