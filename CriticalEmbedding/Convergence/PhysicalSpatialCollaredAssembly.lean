@@ -4073,5 +4073,211 @@ theorem feedbackComponents_on_original_windows_of_split_stages
 #print axioms PhysicalIterationStandard.exists_selected_spatial_collared_history
 #print axioms PhysicalIterationStandard.spatialCollaredComponentsFromReconstruction
 #print axioms spatialCollared_primary_double_velocity_grams
+
+section MeanPair
+open CriticalEmbedding.Phase1
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold IM ∞ M]
+
+private def halfMeanField (P : QuarticMeanField n M) : QuarticMeanField n M :=
+  ⟨(1/2:ℝ) • P.field, (show ContDiff ℝ ∞ (fun v : Y => (1/2:ℝ) • v) from
+    contDiff_id.const_smul _).contMDiff.comp P.smooth⟩
+
+/-- Restrict a reading and halve its forcing on the original stress row.
+In particular no new right inverse or rank condition is required. -/
+private theorem halfMeanReading {G : M → Y} {e : OpenPartialHomeomorph M X}
+    {σ : ℝ} {P : QuarticMeanField n M} {O W : Set X} {read : X → X → X → ℝ}
+    (live : NormalMeanReading G e σ P O read) (sub : W ⊆ O) :
+    NormalMeanReading G e σ (halfMeanField P) W (fun u v z => (1/2:ℝ) * read u v z) := by
+  cases live with
+  | inactive outside =>
+    have incl : tsupport (halfMeanField P).field ⊆ tsupport P.field :=
+      tsupport_smul_subset_right (fun _ : M => (1/2:ℝ)) P.field
+    simp only [mul_zero]
+    exact .inactive (fun z hz h => outside z (sub hz) (incl h))
+  | active B inside same ann =>
+    let A := { B with
+      forcing := (1/2:ℝ) • B.forcing
+      forcingSmooth := B.forcingSmooth.const_smul (1/2:ℝ)
+      vanishes := fun z hz ho => by
+        rw [Pi.smul_apply, B.vanishes z hz ho, smul_zero] }
+    have position (z : X) : A.position z = (1/2:ℝ) • B.position z := by
+      have coef : A.coefficient z = (1/2:ℝ) • B.coefficient z := by
+        ext v
+        change (-1/2:ℝ) * ((1/2:ℝ) * B.forcing z (metricRowRightInverse (B.metric z) (B.row z) v)) =
+          (1/2:ℝ) * ((-1/2:ℝ) * B.forcing z (metricRowRightInverse (B.metric z) (B.row z) v))
+        ring
+      unfold NormalMeanChart.position
+      rw [coef,map_smul,map_smul] <;> rfl
+    refine NormalMeanReading.active A (sub.trans inside) ?_ ?_
+    · intro z hz
+      change (1/2:ℝ) • (P.field ∘ (e.symm : X → M)) z = A.position z
+      rw [same (sub hz),position]
+    · intro z hz q hq
+      change (1/2:ℝ) * B.forcing z q = 0
+      rw [ann z (sub hz) q hq,mul_zero]
+
+private theorem halfPair_derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {f g : X → V} {z : X} {k : ℕ}
+    (hf : ContDiffAt ℝ k f z) (hg : ContDiffAt ℝ k g z) :
+    ‖iteratedFDeriv ℝ k ((1/2:ℝ) • (f+g)) z‖ ≤
+      (1/2:ℝ) * (‖iteratedFDeriv ℝ k f z‖ + ‖iteratedFDeriv ℝ k g z‖) := by
+  rw [iteratedFDeriv_const_smul_apply (hf.add hg), iteratedFDeriv_add_apply hf hg,
+    norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+  exact mul_le_mul_of_nonneg_left (norm_add_le _ _) (by norm_num)
+
+/-- Each estimate is read at the same physical point. Openness allows
+different original windows, without a global extension of either germ. -/
+theorem QuarticComponentJet.average {f g : X → ℝ} {z : X} {k : ℕ} {δ c d : ℝ}
+    (F₀ : QuarticComponentJet f z k δ c) (G₀ : QuarticComponentJet g z k δ d) (hδ : 0 ≤ δ) :
+    Nonempty (QuarticComponentJet (fun y => (1/2:ℝ) * (f y + g y)) z k δ ((1/2:ℝ)*(c+d))) := by
+  have hf := F₀.reg.contDiffAt (F₀.isOpen.mem_nhds F₀.mem)
+  have hg := G₀.reg.contDiffAt (G₀.isOpen.mem_nhds G₀.mem)
+  have mem : z ∈ F₀.window ∩ G₀.window := ⟨F₀.mem,G₀.mem⟩
+  have op := F₀.isOpen.inter G₀.isOpen
+  refine ⟨⟨_,op,mem,((hf.add hg).const_smul (1/2:ℝ)).contDiffWithinAt,?_⟩⟩
+  rw [iteratedFDerivWithin_of_isOpen k op mem]
+  have a := F₀.bound
+  have b := G₀.bound
+  rw [iteratedFDerivWithin_of_isOpen k F₀.isOpen F₀.mem] at a
+  rw [iteratedFDerivWithin_of_isOpen k G₀.isOpen G₀.mem] at b
+  refine (mul_le_mul_of_nonneg_left (halfPair_derivative hf hg) (pow_nonneg hδ k)).trans ?_
+  linarith only [a,b]
+
+private theorem halfPair_movement {f g : X → Y} {z : X} (m : ℕ) {δ : ℝ} (hδ : 0 ≤ δ)
+    (hf : ContDiffAt ℝ ∞ f z) (hg : ContDiffAt ℝ ∞ g z) :
+    meanObservationPrice ((1/2:ℝ) • (f+g)) z m δ ≤
+      (1/2:ℝ) * (meanObservationPrice f z m δ + meanObservationPrice g z m δ) := by
+  unfold meanObservationPrice
+  apply max_le
+  · rw [Pi.smul_apply, Pi.add_apply, norm_smul, Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+    exact mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans
+      (add_le_add (le_max_left _ _) (le_max_left _ _))) (by norm_num)
+  · refine le_trans ?_ (mul_le_mul_of_nonneg_left (add_le_add (le_max_right _ _) (le_max_right _ _))
+      (by norm_num : (0:ℝ) ≤ 1/2))
+    rw [← Finset.sum_add_distrib, Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro j _
+    simp only [norm_iteratedFDeriv_fderiv]
+    have h := halfPair_derivative (k := j.val+1) (hf.of_le (by simp)) (hg.of_le (by simp))
+    exact (mul_le_mul_of_nonneg_left h (pow_nonneg hδ j.val)).trans_eq (by ring)
+
+variable {κ L J S F : Type*} {q : ℕ} [DecidableEq κ] [Fintype L] [DecidableEq L]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+  [T2Space M] [CompactSpace M]
+
+private theorem smoothMeanChart (site : MixedPhysicalSite κ L n M)
+    (a : L) (z : X) (hz : z ∈ site.obs a) (P : QuarticMeanField n M) :
+    ContDiffAt ℝ ∞ (P.field ∘ ((site.chart a).symm : X → M)) z := by
+  have target := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) (site.center a) site.scale hz
+  have inverse := contMDiffAt_symm_of_mem_maximalAtlas
+    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale) target
+  exact (P.smooth.contMDiffAt.comp z inverse).contDiffAt
+
+set_option maxHeartbeats 4600000 in
+/-- Combine two paid mean packets on their original charts, retaining every
+summand and charging the arithmetic mean of the two original costs.
+The identity is required on the actual formal mean of the third packet. -/
+def MaterialGridMeanData.average
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {basis : Module.Basis J ℝ F} {site : MixedPhysicalSite κ L n M}
+    {phase : κ → M → ℝ} {wave : κ → ℝ} {r m : ℕ}
+    {rates : Fin 3 → MixedInverseRates} {raw : NativeGridSeedCosts}
+    {U V Z U₀ V₀ Z₀ U₁ V₁ Z₁ : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (A : MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw U₀ V₀ Z₀ i)
+    (B : MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw U₁ V₁ Z₁ i)
+    (agree : let T := site.withMaterialPhases phase wave
+      ∀ a u v y, (mixedChartLift T U V Z i).formalMean a (T.chart a) u v y =
+        (1/2:ℝ) * ((mixedChartLift T U₀ V₀ Z₀ i).formalMean a (T.chart a) u v y +
+                    (mixedChartLift T U₁ V₁ Z₁ i).formalMean a (T.chart a) u v y)) :
+    MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw U V Z i := by
+  classical
+  let T := site.withMaterialPhases phase wave
+  let Idx := Fin A.count ⊕ Fin B.count
+  let pick : Fin (Fintype.card Idx) ≃ Idx := (Fintype.equivFin Idx).symm
+  let both : Idx → QuarticMeanField n M := Sum.elim A.summands B.summands
+  let means := fun l => halfMeanField (both (pick l))
+  let value := fun a z => (1/2:ℝ) * (A.value a z+B.value a z)
+  let error := fun a z k => (1/2:ℝ) * (A.error a z k+B.error a z k)
+  have hδ : 0 ≤ T.δ := Real.rpow_nonneg T.positive.le _
+  refine ⟨_,means,value,error,?_,?_,?_,?_,?_⟩
+  · intro a z hz
+    let P := finiteNormalMean Finset.univ A.summands
+    let Q := finiteNormalMean Finset.univ B.summands
+    have fields : (finiteNormalMean Finset.univ means).field =
+        (1/2:ℝ) • (P.field + Q.field) := by
+      change (∑ l, (1/2:ℝ) • (both (pick l)).field) = _
+      rw [← Finset.smul_sum, pick.sum_comp (fun k => (both k).field)]
+      simp only [Idx,Fintype.sum_sum_type,both,Sum.elim_inl,Sum.elim_inr,P,Q,finiteNormalMean]
+    rw [fields]
+    exact (halfPair_movement _ hδ (smoothMeanChart T a z hz P) (smoothMeanChart T a z hz Q)).trans
+      (mul_le_mul_of_nonneg_left (add_le_add (A.movement a z hz) (B.movement a z hz)) (by norm_num))
+  · intro a z hz k hk u v
+    obtain ⟨O₀,read₀,f,c₀,d₀,op₀,mem₀,act₀,pay₀,⟨left₀⟩,⟨right₀⟩⟩ := A.remaining a z hz k hk u v
+    obtain ⟨O₁,read₁,g,c₁,d₁,op₁,mem₁,act₁,pay₁,⟨left₁⟩,⟨right₁⟩⟩ := B.remaining a z hz k hk u v
+    let row : Idx → X → X → X → ℝ := Sum.elim read₀ read₁
+    let read := fun l s t y => (1/2:ℝ) * row (pick l) s t y
+    let avg := fun y => (1/2:ℝ) * (f y + g y)
+    refine ⟨O₀ ∩ O₁,read,avg,(1/2:ℝ)*(c₀+c₁),(1/2:ℝ)*(d₀+d₁),op₀.inter op₁,
+      ⟨mem₀,mem₁⟩,?_,?_,?_,?_⟩
+    · intro l _
+      have live (p : Idx) : NormalMeanReading T.G (T.chart a) T.slope (halfMeanField (both p))
+          (O₀ ∩ O₁) (fun s t y => (1/2:ℝ) * row p s t y) := by
+        cases p with
+        | inl x => exact halfMeanReading (act₀ x (Finset.mem_univ _)) Set.inter_subset_left
+        | inr x => exact halfMeanReading (act₁ x (Finset.mem_univ _)) Set.inter_subset_right
+      exact live (pick l)
+    · dsimp only [error]
+      linarith only [pay₀,pay₁]
+    · have eq : (fun y => (mixedChartLift T U V Z i).formalMean a (T.chart a) u v y - avg y) =
+          fun y => (1/2:ℝ) * (((mixedChartLift T U₀ V₀ Z₀ i).formalMean a (T.chart a) u v y - f y) +
+            ((mixedChartLift T U₁ V₁ Z₁ i).formalMean a (T.chart a) u v y - g y)) := by
+        funext y
+        rw [agree a u v y]
+        unfold avg
+        ring
+      rw [eq]
+      exact left₀.average left₁ hδ
+    · have eq : (fun y => avg y - ∑ l, read l u v y) =
+          fun y => (1/2:ℝ) * ((f y - ∑ l, read₀ l u v y) + (g y - ∑ l, read₁ l u v y)) := by
+        funext y
+        dsimp only [read,avg]
+        rw [← Finset.mul_sum, pick.sum_comp (fun p => row p u v y)]
+        simp only [Idx, Fintype.sum_sum_type, row, Sum.elim_inl, Sum.elim_inr]
+        ring
+      rw [eq]
+      exact right₀.average right₁ hδ
+  · intro a z hz
+    unfold value
+    linarith only [A.paidPosition a z hz, B.paidPosition a z hz]
+  · intro a z hz k hk
+    unfold error
+    linarith only [A.paidError a z hz k hk, B.paidError a z hz k hk]
+  · intro l hl a z hz
+    obtain ⟨f,pf,hf⟩ := A.jets l hl a z hz
+    obtain ⟨g,pg,hg⟩ := B.jets l hl a z hz
+    let cost : Idx → ℝ := Sum.elim f g
+    refine ⟨fun t => (1/2:ℝ)*cost (pick t),?_,?_⟩
+    · rw [← Finset.mul_sum, pick.sum_comp cost]
+      simp only [Idx,Fintype.sum_sum_type,cost,Sum.elim_inl,Sum.elim_inr]
+      exact ⟨mul_nonneg (by norm_num) (add_nonneg pf.nonneg pg.nonneg),
+        by linarith only [pf.bound,pg.bound]⟩
+    · intro t k hk
+      let width := Real.sqrt (site.amplitude^(blockExponent r))
+      let chart := fun p : Idx => (both p).field ∘ ((T.chart a).symm : X → M)
+      have paid (p : Idx) : width^k * ‖iteratedFDeriv ℝ (k+1) (chart p) z‖ ≤ cost p := by
+        cases p with
+        | inl x => exact hf x k hk
+        | inr x => exact hg x k hk
+      have reg : ContDiffAt ℝ (k+1:ℕ) (chart (pick t)) z :=
+        (smoothMeanChart T a z hz (both (pick t))).of_le (by simp)
+      change width^k * ‖iteratedFDeriv ℝ (k+1) ((1/2:ℝ) • chart (pick t)) z‖ ≤ _
+      rw [iteratedFDeriv_const_smul_apply reg, norm_smul, Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2),
+        mul_left_comm]
+      exact mul_le_mul_of_nonneg_left (paid (pick t)) (by norm_num)
+
+#print axioms QuarticComponentJet.average
+#print axioms MaterialGridMeanData.average
+end MeanPair
 end CriticalEmbedding.Convergence
 end
