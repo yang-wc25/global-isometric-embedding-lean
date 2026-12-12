@@ -343,7 +343,7 @@ theorem MaterialKernelPatch.ordinaryLeftPrimitive_tensor
   intro co
   rw [MaterialKernelPatch.ordinaryLeftPrimitive,P.gaussianLeftPrimitive_original b c.1 c.2 hc imm p hp,
     LinearEquiv.symm_apply_apply,P.nativeStressAtMark_eq_tensor]
-  simp only [P.gaussianLeftTensor_eq_heldTensor b c.1 c.2 hc imm p.1 p.2 hp,
+  rw [P.gaussianLeftTensor_eq_heldTensor b c.1 c.2 hc imm p.1 p.2 hp,
     LinearEquiv.symm_apply_apply]
 
 /-- Both actual tables, linearly evaluated on the same two right coefficients. -/
