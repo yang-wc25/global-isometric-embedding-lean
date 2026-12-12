@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797083271263",
+  "timestamp_utc": "2026-12-12T13:51:17Z",
+  "commit_sha": "5ac9d0a8ca71a004542fa204e017d22e75666152",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeUniformKernelPrices"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.graphRieszProjection_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.graphRieszProjection_mem",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.kernelGraphTransfer_diagonal",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.kernelGraphTransfer_joint",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.kernelGraphDual_expands",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_kernelGraph_transfer_window",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_compact_observer_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeGraphRawMatrix_joint",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_native_graph_segment_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_graph_coordinate_prices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.inverse_coframe_ray",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.graph_whitened_stress_of_raw",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.graph_uncut_metric_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.native_compact_coframe_prices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_uniform_graph_metric_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_uniform_graph_lattice_metric",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_uniform_ball_lattice_metric"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeUniformKernelPrices.lean": {
+      "bytes": 53701,
+      "git_blob_sha": "69698f1aefa9b0566a2252bb8c10cc0db52c99a9"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeUniformKernelPrices",
+      "exit_code": 1,
+      "duration_sec": 192.12,
+      "output_bytes": 2012467
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 218.51
+}
