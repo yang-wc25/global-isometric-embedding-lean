@@ -5,10 +5,11 @@ the kernel of the physical terminal-frame contraction, at the actual
 pulse time of the installed history and its actual torus phase. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open NativeStress
+open NativeStress NativeStress.ElectedRows
 
 open Bundle Manifold Set Function Matrix Module Filter MeasureTheory GlobalEmbedding.Paper
 open FlagStarRows Continuation Incidence Incidence.OldRows Incidence.FundedInventory Incidence.FundedGraph
@@ -18,6 +19,10 @@ open Installation Installation.ElectedHarmonics Installation.MasterSeparationWin
   Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle AtlasParameterInstances
+
+private theorem framePencilOfRank {X : Type*} {x y z : X} {Q : Prop}
+    (P : X → Prop) (rank : x = y ∧ Q) (ambient : y = z) (pencil : P z) : P x ∧ Q :=
+  ⟨(rank.1.trans ambient).symm ▸ pencil, rank.2⟩
 
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -67,8 +72,8 @@ local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
 local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
-open Endpoint SignedPencils.P04
-open SmallEndpoint Equatorial GlobalPolynomialEndpoint AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction
+open Endpoint SignedPencils.P04 CriticalEmbedding.Coefficients.NativeStress.ElectedRows.PacketColumns
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
 section Complete
 
@@ -88,16 +93,15 @@ local notation "mem₄" => (fun (i : Fin 4) (x : M) _ => (And.left (And.right (A
 local notation "bound₄" => (fun i x => And.right ((And.left (And.right fields)) i x))
 local notation "unit₄" => And.left (And.right (And.right (And.right (And.right fields))))
 
-local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak mem₄
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak mem₄ bound₄ unit₄
-local notation "refMap" => graphRegisteredResidual data₁ f u height h₀ hu hh hi door weak mem₄
 
 variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
 variable (gap : ∀ j ≤ «D».beforePulse,
-  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
   let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
   let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
   ProjectionDoor (n := n) (history j).F (history (j+1)).F)
@@ -112,13 +116,14 @@ local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ t
 variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) (Reference.referenceGraph u height h₀) x)
   (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (same : let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  (same : let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
     let columns := actualGraphColumns recipe f u height h₀ hi door weak (fun i x _ => fields.2.2.2.1 i x)
     recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
   (horizontal : ∀ x (j : Fin ((2*n-1)-n)), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
-    let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
-    (graphRegisteredResidual recipe f u height h₀ hu hh hi door weak (fun i x _ => fields.2.2.2.1 i x) x
-      (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
+    let recipe := strengthRecipe (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) (fun i => donorFraction σ (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) (Fin.castSucc i)) strength
+    graphSplitReader (actualGraphSlope u height h₀ hi x) (horizontalPolarReader f u door x)
+        (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),
+          basis x (EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ j))))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*FiniteInstallationFamily.Recipe.pulsePhase data₁ x)
@@ -132,15 +137,15 @@ local notation "Arr" => FourColumnFamily n Amb
 
 variable (Radii : OldLine n → M → ℝ) (baseField : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 local notation "materialRad" => (fun (i : OldLine n) (v : M×ℝ) => Radii i (Prod.fst v))
-variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
+variable (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun i (v : M×ℝ) => Radii i (Prod.fst v)) baseField)
   (parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
   (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
-local notation "rot₀" => materialRawDecode (n := n) parameter
-local notation "electedField" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+local notation "rot₀" => frameRawDecode (n := n) parameter
+local notation "electedField" => SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
   ord₄ materialRad baseField spray rot₀ time₁
-local notation "chartFourier" «π» => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
-  ord₄ materialRad baseField spray rot₀ time₁ «π»
-local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+local notation "chartFourier" chartPoint:max => electedChartFourier «D» raw z m ρ sf θ d ds ε δ C code seed
+  ord₄ materialRad baseField spray rot₀ time₁ chartPoint
+local notation "debit" => receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   Radii ord pulseRatio terminalRatio strength
 
 include same horizontal in
@@ -162,7 +167,7 @@ theorem electedFrame_pencil (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
     let T := chartFourier inv
     let H := materialChartDebit debit inv
@@ -176,7 +181,7 @@ theorem electedFrame_pencil (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
       ∃ lift : (Fin q → ℝ) →L[ℝ] Old x,∃ price>0,
         (∀ target,full (lift target)=target) ∧ ∀ target,‖lift target‖≤price*‖target‖ := by
   intro inv point r x hx mark T H L packet F full
-  obtain ⟨ker,onto,dim,inverse⟩ := electedFrame_rank («D» := «D») (raw := raw) (z := z) (seed := seed)
+  have rank := electedFrame_rank («D» := «D») (raw := raw) (z := z) (seed := seed)
     (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
     (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
     (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (fields := fields)
@@ -184,16 +189,16 @@ theorem electedFrame_pencil (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
     (Radii := Radii) (baseField := baseField) (spray := spray) (parameter := parameter)
     (ord := ord) (pulseRatio := pulseRatio) (terminalRatio := terminalRatio)
-    hf hsolved hs rangeσ marked b metric imm rad geom rot c center s y hy
-  have ambient : full.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code
-      materialRad baseField rot₀ mark := ker.trans
-    (electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+    hf hsolved hs rangeσ marked b metric imm rad geom (fun k => (rot.2.1 k).2) c center s y hy
+  exact framePencilOfRank
+    (ElectedPencilAt «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField b ord₄ imm parameter mark)
+    rank
+    (electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) materialRad baseField
       (materialPulseInterval 4).2.1 spray rot₀ pulse₁ x (angles₀ s x))
-  refine ⟨?_,onto,dim,inverse⟩
-  rw [ambient]
-  exact OriginalFourRotation.pencil_at «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField b ord₄ imm
-    parameter rot mark
+    (OriginalFourRotation.pencil_at «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField b ord₄ imm
+      parameter rot mark)
 
 end Complete
 
+#print axioms electedFrame_pencil
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
