@@ -21,6 +21,9 @@ class ReceiptTests(unittest.TestCase):
         self.assertIsNone(worker.check_build_policy(dict(axioms=[decl])))
         log = f"'{decl}' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
         self.assertIsNone(worker.verify_output([dict(output=log)], [decl]))
+        explicit = log.replace("choice", "choice.{u}").replace("sound", "sound.{u}")
+        self.assertIsNone(worker.verify_output([dict(output=explicit)], [decl]))
+        self.assertTrue(worker.verify_output([dict(output=explicit.replace("choice", "newAxiom"))], [decl]))
         for bad in ("sorryAx", "Unknown.extra"):
             self.assertTrue(worker.verify_output([dict(output=log.replace("propext", bad))], [decl]))
         self.assertTrue(worker.verify_output([dict(output=log[:-1])], [decl]))

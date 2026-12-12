@@ -22,6 +22,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from lean_targets import lake_target, lean_name
+
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "yang-wc25/global-isometric-embedding-lean")
 BUILD_BRANCH = "colab-builds"
 ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "217"))
@@ -66,7 +68,9 @@ def verify_output(steps, queried, final=False):
         if len(rows) != out.count("depends on axioms:"):
             return "Incomplete axiom report"
         for row in set(rows):
-            extra = {a.strip() for a in row.split(",")} - STANDARD_AXIOMS
+            # pp.universes prints the universe parameter on polymorphic axioms.
+            extra = {a.strip() for a in row.split(",")} - STANDARD_AXIOMS - {
+                "Classical.choice.{u}", "Quot.sound.{u}"}
             if extra:
                 return f"Nonstandard axioms: {sorted(extra)}"
     if queried:
@@ -770,7 +774,7 @@ def cmd_build(args):
                 if p.exists():
                     data = p.read_bytes()
                     compiled_inputs[p.relative_to(repo).as_posix()] = {"bytes": len(data), "git_blob_sha": blob_sha(data)}
-            cmd = "lake build " + " ".join(safe_targets)
+            cmd = "lake build " + " ".join(map(lake_target, safe_targets))
             res = sh_budget(cmd, repo, deadline, timeout=2400)
             steps.append(res)
             if res["exit_code"] != 0:
@@ -799,9 +803,7 @@ def cmd_build(args):
             imports = {t.lstrip("+").split(":", 1)[0] for t in safe_targets}
             if not imports:
                 imports.add("CriticalEmbedding")
-            # Lake accepts path components containing hyphens. Lean imports quote them.
-            lines = ["import " + ".".join(f"«{s}»" if "-" in s else s for s in m.split("."))
-                     for m in sorted(imports)]
+            lines = [f"import {lean_name(m)}" for m in sorted(imports)]
             if final:
                 lines.insert(0, "import Lean")
             for decl in axioms:
