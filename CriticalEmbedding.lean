@@ -3,6 +3,7 @@ import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
 import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily
 
 noncomputable section
 
@@ -399,6 +400,200 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   exact (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installation_with_row_price
+
+
+/-- The four weights of the iteration are charged before the transfer
+blocks and the terminal amplitude are chosen. -/
+structure SpatialGridPriceBook where
+  primaryK : ℕ → ℝ≥0
+  primaryFee : ℕ → ℝ≥0
+  inverse : ℕ → Fin 3 → MixedInverseRates
+  kernel : ℕ → Fin 3 → MaterialGridKernelCosts
+  seed : ℕ → NativeGridSeedCosts
+
+/-- The finite installation fixes its map, slope and the priced rows first.
+Only then are the chart origins selected. The observer must work at every
+state actually reached by the recorded four weights. -/
+def _root_.CriticalEmbedding.Endpoint.FundedSpatialGridHistories
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (ag : BufferedScalarAtlas idx n M) (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
+    (plan : SpatialGridPriceBook) : Prop :=
+  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
+  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)
+  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (plan.seed r)
+  let book := fun r ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r (grade r) (plan.inverse r) (plan.seed r)
+  let K := fun r ↦ Fin.cases (plan.primaryK r) (fun i ↦ (book r i).1.toNNReal)
+  let fee := fun r ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (book r i).2.toNNReal)
+  let fraction := fun r : ℕ ↦
+    let common := commonMaterialSpectralFraction (fun i ↦ (plan.kernel r i).spectralFraction j dual basis (plan.inverse r i))
+    let spectral := (⟨min 1 (common:ℝ),lt_min zero_lt_one common.2⟩ : {v : ℝ // 0 < v})
+    let collared := (⟨min (spectral:ℝ) ((collar.radius:ℝ)/2),lt_min spectral.2 (half_pos collar.radius.2)⟩ : {v : ℝ // 0 < v})
+    materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared (commonMaterialDeterminantPrice (plan.seed r).determinant)
+  let cap := fun r ↦ pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r (grade r)
+    (rates r) (plan.seed r) (fraction r)
+  let depth := nativeGridFeedbackDepth n
+  let windows : FeedbackMaterialWindows ag Key := ⟨geometry, fun _ _ _ ↦ 0, fun _ _ ↦ 0⟩
+  ∀ blocks : PhysicalTransferBlocks ag,
+    ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice (grade r) (K r) (fee r))
+      (fun r ↦ quarticBlockVelocityPrice (K r)) →
+    ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+      (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+      2 ≤ I.K → Endpoint.FundedUpdatedRoomRows ag j q Fstar s μ guard rowBound →
+      ∃ c : idx → X, ∀ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (rowPrice : ℝ),
+        (∀ r, 0 < budget r ∧ finiteExitCap ag blocks budget guard hg r ≤ cap r) →
+        EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c s hs
+          g Fstar μ L α h budget guard hg →
+        let β := fun r ↦ (sampling r).β
+        let σ := (s:ℝ)*μ
+        let limitAt := finiteExitCap ag blocks budget guard hg
+        let sys := finiteExitSystem ag c s hs blocks.block g Fstar σ β limitAt guard
+        let record := ExecutedQuarticWeights ag c s hs blocks.block g Fstar σ K fee β
+        ∀ r p, sys.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+          sys.standard r p → p.amplitude ≤ limitAt r → p.amplitude ≤ cap r → ‖p.low ag c s‖ < guard →
+          PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r (allQuarticOrders blocks depth r) p →
+          QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p →
+          IncomingReferenceRows ag blocks.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+          FirstBlockFeedbackHessianAt ag blocks (allQuarticOrders blocks depth) c s Fstar r p →
+          let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+          let m := (blocks.block (r+1)).grade
+          ∃ (phase : Key → M → ℝ) (wave : Key → ℝ) (box : Finset (Fin n → ℤ))
+            (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m (plan.primaryK r) (plan.primaryFee r))
+            (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) primary.selected),
+              cover.countRate ≤ (plan.seed r).primaryCount.coefficient ∧
+              Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m (plan.inverse r) (plan.seed r)
+                box primary.selected cover)
+
+/-- Keep the room estimate on the same installed map through the
+selection of centers and every reached state. -/
+theorem _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWithRows.exists_of_funded_histories
+    {idx S F J : Type*} [Fintype idx] [DecidableEq idx] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (ag : BufferedScalarAtlas idx n M) (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
+    (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n) (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
+    (plan : SpatialGridPriceBook)
+    (installed : Endpoint.NativeSpatialGridInstallationWithRows (q:=q) j dual basis ag geometry collar
+      g h7 heightMap chord gap L α guard hg rowBound plan.primaryK plan.primaryFee plan.inverse plan.kernel plan.seed)
+    (priced : Endpoint.FundedSpatialGridHistories (q:=q) j dual basis ag geometry collar
+      g h7 heightMap chord gap L α guard hg rowBound plan) :
+    ∃ F : M → Y, PrescribedMetricWitness g F := by
+  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
+  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)
+  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry r (grade r) (rates r) (plan.seed r)
+  let book := fun r ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r (grade r) (plan.inverse r) (plan.seed r)
+  let K := fun r ↦ Fin.cases (plan.primaryK r) (fun i ↦ (book r i).1.toNNReal)
+  let fee := fun r ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (book r i).2.toNNReal)
+  let fraction := fun r : ℕ ↦
+    let common := commonMaterialSpectralFraction (fun i ↦ (plan.kernel r i).spectralFraction j dual basis (plan.inverse r i))
+    let spectral := (⟨min 1 (common:ℝ),lt_min zero_lt_one common.2⟩ : {v : ℝ // 0 < v})
+    let collared := (⟨min (spectral:ℝ) ((collar.radius:ℝ)/2),lt_min spectral.2 (half_pos collar.radius.2)⟩ : {v : ℝ // 0 < v})
+    materialGridFraction n ⟨ag.radius,ag.radius_pos⟩ collared (commonMaterialDeterminantPrice (plan.seed r).determinant)
+  let cap := fun r ↦ pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geometry r (grade r)
+    (rates r) (plan.seed r) (fraction r)
+  obtain ⟨blocks,ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,atCenter⟩ := installed
+  obtain ⟨c,histories⟩ := priced blocks ticket h hp hsmall Fstar smooth s μ hμ hμ₁ I length rows
+  obtain ⟨hs,budget,rowPrice,bounded,reader,run⟩ := atCenter c
+  apply run
+  intro β σ limitAt sys record r p reached std small low correction pass incoming hess
+  obtain ⟨phase,wave,box,primary,cover,many,⟨hist⟩⟩ :=
+    histories hs budget rowPrice bounded reader
+      r p reached std small (small.trans (bounded r).2) low correction pass incoming hess
+  obtain ⟨actual,_,parts,_⟩ := reached_feedback_components_of_spatial_history (q:=q) j dual basis ag
+    blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) windows (plan.inverse r) (plan.seed r)
+    (plan.primaryK r) (plan.primaryFee r) p phase wave box primary cover many hist
+  let price := fun m ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry r m (plan.inverse r) (plan.seed r)
+  let kAt := fun m ↦ Fin.cases (plan.primaryK r) (fun i ↦ (price m i).1.toNNReal)
+  let feeAt := fun m ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (price m i).2.toNNReal)
+  have gradeEq : (blocks.block (r+1)).grade = grade r := (ticket.prices (r+1)).1
+  have hk : K r = kAt (blocks.block (r+1)).grade := congrArg kAt gradeEq.symm
+  have hf : fee r = feeAt (blocks.block (r+1)).grade := congrArg feeAt gradeEq.symm
+  refine ⟨actual,?_⟩
+  rw [hk,hf]
+  exact ⟨parts⟩
+
+#print axioms CriticalEmbedding.Endpoint.NativeSpatialGridInstallationWithRows.exists_of_funded_histories
+
+/-- Required uniform purchase at the particular atlas that admits the
+funded schedule. This asks for local histories on reached states, with
+the price book selected before the terminal map. -/
+def _root_.CriticalEmbedding.Endpoint.FundedSpatialPriceSelection
+    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (g : Reference.Draft.Metric n M) : Prop :=
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  ∀ (h7 : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (chord gap : ℝ)
+    (bounds : Reference.Draft.heightMargins height distance chord gap)
+    (idx : Type u) [Fintype idx] [DecidableEq idx]
+    (ag : BufferedScalarAtlas idx n M) (cut : ∀ i y, |ag.cutoff i y| ≤ 1)
+    (L α guard : ℝ) (hg : 0 < guard), 0 < L → 0 < α →
+    guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag cut).choose_spec.2
+      (criticalHeightReadout n h7) (half_pos bounds.1) (half_pos bounds.2.1)).choose →
+    let geometry := spatialObservedPriceGeometry ag
+    ∀ (collar : MaterialPhaseCollar ag geometry.window)
+      (b : Module.Basis (Fin n) ℝ X) (qFrame : ℕ) (rowBound : ℝ),
+    0 ≤ rowBound → qFrame+n = criticalDim n →
+    let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
+    (∀ plan : SpatialGridPriceBook,
+      Endpoint.NativeSpatialGridInstallationWithRows (q:=qFrame) j dual basis ag geometry collar g
+        h7 height chord gap L α guard hg rowBound plan.primaryK plan.primaryFee plan.inverse plan.kernel plan.seed) →
+    ∃ plan : SpatialGridPriceBook,
+      Endpoint.FundedSpatialGridHistories (q:=qFrame) j dual basis ag geometry collar g
+        h7 height chord gap L α guard hg rowBound plan
+
+/-- Buy the four weights on the installed atlas and run the corresponding
+iteration using that exact terminal map and the selected chart origins. -/
+theorem _root_.CriticalEmbedding.Endpoint.FundedSpatialPriceSelection.exists_prescribed_metric
+    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (buy : Endpoint.FundedSpatialPriceSelection dual basis g) :
+    ∃ f : M → Y, PrescribedMetricWitness g f := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨h7,height,scale,_,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,
+    within,collar,b,beforePulse,rowBound,nonneg,dim,install⟩ :=
+      Endpoint.absoluteEndpoint_spatial_grid_installation_with_row_price dual basis dimension g 0
+  letI := finite
+  letI := decideIdx
+  let qFrame := Fintype.card (Fin beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+  let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
+  obtain ⟨plan,prices⟩ := buy h7 (fun x ↦ scale • height x) chord gap bounds idx ag cut
+    L α guard hg hL hα within collar b qFrame rowBound nonneg dim
+    (fun plan ↦ install plan.primaryK plan.primaryFee plan.inverse plan.kernel plan.seed)
+  exact Endpoint.NativeSpatialGridInstallationWithRows.exists_of_funded_histories
+    (q:=qFrame) j dual basis ag (spatialObservedPriceGeometry ag) collar g h7 (fun x ↦ scale • height x)
+    chord gap L α guard hg rowBound plan
+    (install plan.primaryK plan.primaryFee plan.inverse plan.kernel plan.seed) prices
+
+#print axioms CriticalEmbedding.Endpoint.FundedSpatialPriceSelection.exists_prescribed_metric
+
+/-- Reduction of the public target, including disconnected and empty
+sources, to a uniform selection of funded histories on connected sources. -/
+theorem _root_.CriticalEmbedding.Endpoint.prescribedMetricTarget_of_funded_spatial_selection
+    (selection : ∀ d : ℕ, max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ d →
+      ∀ (A : Type u) [TopologicalSpace A] [T2Space A] [CompactSpace A]
+        [ChartedSpace (CriticalEmbedding.E d) A] [IsManifold 𝓘(ℝ,CriticalEmbedding.E d) ∞ A]
+        [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E d) A] [ConnectedSpace A],
+      ∀ g : Reference.Draft.Metric d A,
+        ∃ (dual : Module.Basis (Fin d) ℝ (StrongDual ℝ (CriticalEmbedding.E d)))
+          (basis : Module.Basis (Fin d) ℝ (CriticalEmbedding.E d)),
+          Endpoint.FundedSpatialPriceSelection dual basis g) :
+    CriticalEmbedding.PrescribedMetricTarget.{u} := by
+  apply Endpoint.prescribedMetricTarget_iff_connected_tail.mpr
+  refine ⟨max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold),?_⟩
+  intro d hd A top haus compact charts smooth closed connected g
+  obtain ⟨dual,basis,buy⟩ := selection d hd A g
+  exact Endpoint.FundedSpatialPriceSelection.exists_prescribed_metric dual basis g hd buy
+
+#print axioms CriticalEmbedding.Endpoint.prescribedMetricTarget_of_funded_spatial_selection
 
 end FundedGrid
 
@@ -1002,6 +1197,70 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_site_primary_selected
 
 #print axioms CriticalEmbedding.Endpoint.charged_site_primary_selected
 
+
+/-- On a fixed source chart, a different Gaussian presentation of the
+same real field has the same strain germ, including at cutoff boundaries. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_projection_germ_of_same_position
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M}
+    (B C : FixedGaussianMaterial site) (source : B.source = C.source)
+    (same : B.onManifold B.nativeReal = C.onManifold C.nativeReal)
+    (x : X) (hx : x ∈ B.chart.target) (u v : X) :
+    B.spatialSite.sourceProjection site.reference site.σ u v =ᶠ[𝓝 x]
+      C.spatialSite.sourceProjection site.reference site.σ u v := by
+  have charts : B.spatialSite.chart = C.spatialSite.chart := congrArg site.chart source
+  have fields : B.spatialSite.realPosition = C.spatialSite.realPosition := same
+  filter_upwards [B.spatialSite.chart.open_target.mem_nhds hx] with y hy
+  have hy' : y ∈ C.spatialSite.chart.target := by rw [← charts]; exact hy
+  rw [← B.spatialSite.sourceProjection_eqOn site.reference site.σ u v hy,
+    ← C.spatialSite.sourceProjection_eqOn site.reference site.σ u v hy', charts, fields]
+
+#print axioms CriticalEmbedding.Endpoint.charged_projection_germ_of_same_position
+
+/-- Normalize the local projection bounds on the very materials being
+counted. The original price, widths, body and label enumeration are retained. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_rows_of_local_projection_jets
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M} {num : ℕ}
+    (B : Fin num → FixedGaussianMaterial site) (m S : ℕ) (buffer : {w : ℝ // 0 < w}) (E : ℝ≥0)
+    (localPrice : ∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v : X,
+      ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+          ((B a).spatialSite.sourceProjection site.reference site.σ u v)
+          ((((B a).width:ℝ)^2*(((B a).width:ℝ)/buffer)^S)*((E:ℝ)*‖u‖*‖v‖))) :
+    ∃ row : Fin num → X → X → X → ℝ,
+      (∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+        site.reference site.σ u v =ᶠ[𝓝 x] ((((B a).width:ℝ)^2)*(((B a).width:ℝ)/buffer)^S) • row a u v) ∧
+      (∀ a : Fin num, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x) ∧
+      (∀ a : Fin num, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+        site.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖) := by
+  let gain := fun a : Fin num ↦ ((B a).width:ℝ)^2*(((B a).width:ℝ)/buffer)^S
+  let row := fun (a : Fin num) (u v : X) ↦
+    (gain a)⁻¹ • (B a).spatialSite.sourceProjection site.reference site.σ u v
+  have hg (a : Fin num) : 0 < gain a :=
+    mul_pos (pow_pos (B a).width.property _) (pow_pos (div_pos (B a).width.property buffer.property) _)
+  have paid (a : Fin num) (x : X) (hx : x ∈ (B a).body) (u v : X) :
+      ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x} (row a u v) ((E:ℝ)*‖u‖*‖v‖) := by
+    obtain ⟨O,op,mem,native⟩ := localPrice a x hx u v
+    change ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {x}
+      ((B a).spatialSite.sourceProjection site.reference site.σ u v) (gain a * ((E:ℝ)*‖u‖*‖v‖)) at native
+    have normalized := ForcingJet.scale op (singleton_subset_iff.mpr mem) (gain a)⁻¹ native
+    exact ⟨O,op,mem,by
+      simpa only [row,abs_of_pos (inv_pos.mpr (hg a)),← mul_assoc,inv_mul_cancel₀ (hg a).ne',one_mul]
+        using normalized⟩
+  refine ⟨row,?_,?_,?_⟩
+  · intro a x _ u v
+    have identity : (B a).spatialSite.sourceProjection site.reference site.σ u v = gain a • row a u v := by
+      simp [row,smul_smul,(hg a).ne']
+    exact Filter.Eventually.of_forall (congrFun identity)
+  · intro a x hx u v
+    obtain ⟨O,op,mem,jet⟩ := paid a x hx u v
+    exact (jet.smooth.contDiffAt (op.mem_nhds mem)).of_le (by simp)
+  · intro a x hx k hk u v
+    obtain ⟨_,_,_,jet⟩ := paid a x hx u v
+    exact jet.budget.2.2 k hk x (mem_singleton x)
+
+#print axioms CriticalEmbedding.Endpoint.charged_rows_of_local_projection_jets
+
 /-- Local counts, source projections and the two actual position fields pay
 for the primary on the original site enumeration. The selected weight
 retains its labels, so a cover and its return stages can use that weight. -/
@@ -1159,6 +1418,211 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_grid_ordinary_address
   rw [((R i.val).ground.plateau c (subset_closure hc)).eq_of_nhds,one_smul]
 
 #print axioms CriticalEmbedding.Endpoint.charged_grid_ordinary_address
+
+
+section ChargedOrdinaryTransport
+
+open Matrix MvPolynomial
+open scoped Matrix MatrixOrder ComplexOrder ComplexConjugate
+set_option backward.isDefEq.respectTransparency false
+
+/-- At the purchased angle, keep the original graph coordinates and continue
+the kernel basis by the moving material projection. A single image pivot
+works at every transport order. The denominator bound retains the actual
+spectral margin of this sample. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_ordinary_transport_coefficients
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)}
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    {N : NormalMeanChart S q F e σ} {y : X}
+    (P : MaterialHaarRoom law body N y) (j : Fin P.count) (c : X) (hc : c ∈ P.window)
+    (t : body (P.sheet j) (P.arity j))
+    (standard : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    {ε : ℝ} (positive : 0 < ε) (selected : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε) :
+    let field := P.original j
+    let pt := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let right := field.angular.right pt
+    let left := field.angular.left pt
+    let H := field.angular.hessian pt
+    let physical := field.angular.physical pt (field.inside c hc t)
+    let basis := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map (P.menu c hc).coordinates.symm.toLinearEquiv
+    let pair := nativePhysicalPair N.stress (N.metric c) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (N.row c) (fderiv ℝ N.row c) ξ right left
+    let Z := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
+    let rows := materialKernelRows N c basis
+    let L : Matrix (Fin 2) (Fin n) ℂ := fun i a ↦
+      (actualLeftCoordinates (N.row c) basis left (fun i ↦ (physical.2.1 i).1) i a : ℂ)
+    let B := nativeRightColumn right
+    let T := physicalStressArrays N.stress (F ∘ (e.symm : X → M)) rows ξ
+    let A := Complex.I • T.carrier c
+    let W := physicalCoframe H physical.2.2.1 physical.2.2.2.2.1
+    let op := (T.inCoframe W (nativeRoot H)).operators 1 (whitenedHessian H) (W c)
+    let rank := finrank ℂ A.mulVecLin.range
+    finrank ℝ (mixedStressPencil N.stress (N.row c) ξ).ker = 2 →
+      ∃ (probe : Matrix (Fin rank) (Fin n) ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ),
+        probe*A*cols = 1 ∧ rank+2 = n ∧
+        (spectralMinus (gramCross Z) (gramDet Z) < 0 ∧ ∀ a b : ℕ,
+          |spectralMinus (gramCross Z) (gramDet Z)|*ε/((a:ℝ)+1)^2 ≤
+            |((a:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
+              ((b:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)|) ∧
+        ∀ order : ℕ,
+          let vs := transportCoefficients op A L B 1 (realMatrixC (nativeRoot H)*pair.1) order
+            (pivotComplement probe cols A)
+          vs.length = order+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish op vs ∧
+            ∀ u : Fin vs.length, ∀ i, (vs.get u i).totalDegree ≤ 3*order := by
+  intro field pt ξ right left H physical basis pair Z rows L B T A W op rank ordinary
+  have sample : NativePhysicalSampleAt N.stress (N.metric c) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (N.row c) (fderiv ℝ N.row c) ξ right left H := by
+    rw [← standard]
+    exact physical
+  have dim : finrank ℝ (N.row c).ker = n := by
+    simpa only [finrank_euclideanSpace_fin] using (P.menu c hc).coordinates.toLinearEquiv.finrank_eq
+  have rk : rank+2 = n := ordinary_physical_symbol_rank N c (P.inDomain hc) ξ right left H sample basis dim ordinary
+  obtain ⟨probe,cols,pivotId⟩ := exists_fixed_image_pivot A
+  have gap : spectralMinus (gramCross Z) (gramDet Z) < 0 ∧ ∀ a b : ℕ,
+      |spectralMinus (gramCross Z) (gramDet Z)|*ε/((a:ℝ)+1)^2 ≤
+        |((a:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
+          ((b:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)| := by
+    dsimp only [Z,pair]
+    rw [← standard]
+    have h := P.pure_draw_transport j c hc t positive selected
+    exact ⟨h.1,h.2.1⟩
+  refine ⟨probe,cols,pivotId,rk,gap,?_⟩
+  intro order vs
+  have invertible : (probe*A*cols).det ≠ 0 := by rw [pivotId,Matrix.det_one]; exact one_ne_zero
+  have card : n ≤ Fintype.card (Fin rank)+2 := by rw [Fintype.card_fin]; exact rk.ge
+  have reserve (u : ℕ) (_ : u ≤ 3*order+n) (v : ℕ) (_ : v ≤ 3*order+n) :
+      ((u:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
+        ((v:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z) ≠ 0 := by
+    apply abs_pos.mp
+    have hden : 0 < ((u:ℝ)+1)^2 := by positivity
+    exact lt_of_lt_of_le (div_pos (mul_pos (abs_pos.mpr gap.1.ne) positive) hden) (gap.2 u v)
+  obtain ⟨count,graded,vanish⟩ := ordinary_pivot_transport_cancellations N order c (P.inDomain hc)
+    ξ right left H sample basis dim ordinary probe cols invertible card reserve
+  exact ⟨count,graded,vanish,receiver_transport_cap vs graded order count.le⟩
+
+#print axioms CriticalEmbedding.Endpoint.charged_ordinary_transport_coefficients
+
+end ChargedOrdinaryTransport
+
+section TaylorPivotPrice
+
+open scoped InnerProductSpace ComplexOrder Matrix
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+local notation "Wpos" => {r : ℝ // 0 < r}
+
+/-- The two physical directions are read with the already defined stress
+reader of this material. No separate bound for the basis is needed. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_pivot_slot_bound
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (u w : X) :
+    ‖j.symm (symmetricSquareProduct X u w)‖ ≤ ‖normalMeanStressReader j‖ * ‖u‖ * ‖w‖ := by
+  let t := j.symm (symmetricSquareProduct X u w)
+  let f := InnerProductSpace.toDual ℝ S t
+  let R := normalMeanStressReader j
+  change ‖t‖ ≤ ‖R‖ * ‖u‖ * ‖w‖
+  by_cases hz : t = 0
+  · rw [hz,norm_zero]
+    positivity
+  apply le_of_mul_le_mul_right _ (norm_pos_iff.mpr hz)
+  have nf : ‖f‖ = ‖t‖ := (InnerProductSpace.toDual ℝ S).norm_map t
+  calc
+    ‖t‖ * ‖t‖ = ‖inner ℝ t t‖ := by
+      rw [real_inner_self_eq_norm_sq, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), pow_two]
+    _ = ‖R f u w‖ := rfl
+    _ ≤ ‖R f u‖*‖w‖ := (R f u).le_opNorm w
+    _ ≤ ‖R f‖*‖u‖*‖w‖ := mul_le_mul_of_nonneg_right ((R f).le_opNorm u) (norm_nonneg _)
+    _ ≤ ‖R‖*‖f‖*‖u‖*‖w‖ := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (R.le_opNorm f) (norm_nonneg _)) (norm_nonneg _)
+    _ = _ := by rw [nf]; ring
+
+/-- Normalize the joint outer price of the ordinary pivot. The material
+bounds fix the price before the matrix, center, width, direction pair
+and observer are chosen. Whitening supplies the same damping floor for
+every matrix. This also applies directly to the joint projection on the
+transported physical chart. -/
+theorem _root_.CriticalEmbedding.Endpoint.exists_charged_pivot_outer_price
+    {S κ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [Fintype κ] (j : S ≃ₗ[ℝ] SymmetricSquare X) (J order N : ℕ)
+    (V Wmax : ℝ) (hV : 1 ≤ V) (Cmax C₀max Pmax amax cutmax tailmax : ℝ≥0) :
+    ∃ E₀ : ℝ≥0, ∀ (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H)
+      (hp : (CriticalEmbedding.NewBatch06.phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X),
+    let W := physicalCoframe H hs hp
+    let H' := whitenedHessian H
+    let ξ' := ξ.comp W.symm.toContinuousLinearMap
+    1 + ‖ξ'‖ + 2*‖primaryHessian H'‖ ≤ V → ‖W.toContinuousLinearMap‖ ≤ Wmax →
+    ∀ C ∈ Icc (0:ℝ) Cmax, ∀ C₀ ∈ Icc (0:ℝ) C₀max, ∀ P ∈ Icc (0:ℝ) Pmax,
+    ∀ amp ∈ Icc (0:ℝ) amax, ∀ cut ∈ Icc (0:ℝ) cutmax, ∀ tail ∈ Icc (0:ℝ) tailmax,
+    ∀ z x : X, ∀ v d b : Wpos, (d:ℝ) ≤ 1 → (v:ℝ) ≤ (d:ℝ)^2 →
+    ∀ ρ : ℝ, 0 ≤ ρ → ρ^(N+1) ≤ ((d:ℝ)/(b:ℝ))^order → ∀ u w : X,
+    let t := j.symm (symmetricSquareProduct X u w)
+    let y₀ := primaryNormalized 1 (W z) d (W x)
+    let cost := (max 1 ‖W.toContinuousLinearMap‖)^J*
+      physicalPrimaryStressPrice J order 1 H' ξ' (W z) (W x) d v b C C₀ (amp*(1+‖y₀‖)^(3*order+1))
+    (2:ℝ)^J*cut*(2*∑ _a : κ,(2:ℝ)^J*(‖t‖*P)*cost)+2*(‖t‖*(tail*((d:ℝ)^2*ρ^(N+1)))) ≤
+      ((d:ℝ)^2*((d:ℝ)/(b:ℝ))^order)*((E₀:ℝ)*‖u‖*‖w‖) := by
+  obtain ⟨U,hU,price⟩ := exists_physical_stress_gaussian_price (n:=n) J order 1 V (1/2)
+    Cmax C₀max amax hV (by norm_num) Cmax.property C₀max.property amax.property
+  let R := ‖normalMeanStressReader j‖
+  let M₀ := (max 1 Wmax)^J*U
+  let E₀ := (2:ℝ)^J*(cutmax:ℝ)*(2*(Fintype.card κ:ℝ)*((2:ℝ)^J*(R*(Pmax:ℝ))*M₀))+2*(R*(tailmax:ℝ))
+  have wm : 0 ≤ max 1 Wmax := zero_le_one.trans (le_max_left _ _)
+  have m0 : 0 ≤ M₀ := mul_nonneg (pow_nonneg wm _) hU.le
+  have r0 : 0 ≤ R := norm_nonneg _
+  refine ⟨⟨E₀,by dsimp only [E₀]; positivity⟩,?_⟩
+  intro H hs hp ξ W H' ξ' freq coframe C hC C₀ h₀ P hP amp ha cut hc tail ht
+    z x v d b d1 fast ρ hr small u w t y₀ cost
+  let gain := (d:ℝ)^2*((d:ℝ)/(b:ℝ))^order
+  have hd := d.property
+  have hb := b.property
+  have g0 : 0 ≤ gain := by dsimp only [gain]; positivity
+  have unit (y : X) : (1/2:ℝ)*‖y‖^2 ≤ primaryDamping H' y := by
+    rw [whitened_primary_damping H hs hp y]
+    linarith
+  have raw := price H' ξ' freq unit (W z) (W x) d v b d1 fast
+  have decay : Real.exp (-((1/2:ℝ)/2)*‖siteOffset d (W x) (W z)‖^2) ≤ 1 :=
+    Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (sq_nonneg _))
+  have shrink : ((d:ℝ)^2*((d:ℝ)/(b:ℝ))^order*(d:ℝ))*U*
+      Real.exp (-((1/2:ℝ)/2)*‖siteOffset d (W x) (W z)‖^2) ≤ gain*U :=
+    (mul_le_of_le_one_right (mul_nonneg (mul_nonneg g0 hd.le) hU.le) decay).trans
+      (mul_le_mul_of_nonneg_right (mul_le_of_le_one_right g0 d1) hU.le)
+  have fixed : physicalPrimaryStressPrice J order 1 H' ξ' (W z) (W x) d v b C C₀
+      (amp*(1+‖y₀‖)^(3*order+1)) ≤ gain*U := by
+    apply le_trans _ (raw.trans shrink)
+    have ac := ha.1
+    have cc := hC.1
+    have zero := h₀.1
+    unfold physicalPrimaryStressPrice observerGrowth carrierJetRadius
+    dsimp only [y₀]
+    gcongr <;> first | exact hC.2 | exact h₀.2 | exact ha.2 | positivity
+  have upper : cost ≤ M₀*gain := by
+    have wj := pow_le_pow_left₀ (le_max_of_le_left zero_le_one) (max_le_max_left 1 coframe) J
+    calc
+      _ ≤ (max 1 ‖W.toContinuousLinearMap‖)^J*(gain*U) :=
+        mul_le_mul_of_nonneg_left fixed (pow_nonneg (le_max_of_le_left zero_le_one) _)
+      _ ≤ (max 1 Wmax)^J*(gain*U) := mul_le_mul_of_nonneg_right wj (mul_nonneg g0 hU.le)
+      _ = _ := by dsimp only [M₀]; ring
+  have slot : ‖t‖ ≤ R*‖u‖*‖w‖ := Endpoint.charged_pivot_slot_bound j u w
+  have pp := hP.1
+  have cc := hc.1
+  have tt := ht.1
+  have cost0 : 0 ≤ cost := by
+    have ac := ha.1
+    have cc' := hC.1
+    have zc := h₀.1
+    dsimp only [cost,physicalPrimaryStressPrice,observerGrowth,carrierJetRadius]
+    positivity
+  simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  calc
+    _ ≤ (2:ℝ)^J*(cutmax:ℝ)*(2*((Fintype.card κ:ℝ)*((2:ℝ)^J*((R*‖u‖*‖w‖)*(Pmax:ℝ))*(M₀*gain))))+
+        2*((R*‖u‖*‖w‖)*((tailmax:ℝ)*((d:ℝ)^2*((d:ℝ)/(b:ℝ))^order))) := by
+      gcongr <;> first | exact hc.2 | exact ht.2 | exact hP.2 | exact upper | exact slot | exact small | positivity
+    _ = _ := by change _ = gain*(E₀*‖u‖*‖w‖); dsimp only [E₀,gain]; ring
+
+end TaylorPivotPrice
 
 /-- The positive doubled letter of the selected first weight is sent through the
 ordinary inverse on its own room. The projected inhomogeneous source and both
@@ -2824,6 +3288,46 @@ local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw 
 
 variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
   (fields:=fields) j₀ basis₀ chart met eb (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
+
+open CriticalEmbedding.NewBatch06 in
+/-- One registered chart gives the standard coordinates, corank and projected
+first derivatives for each actual sheet, at every draw in its own support. -/
+theorem OriginalRadialRoomTrace.standard_sheet_jets
+    {book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (fun i ↦ ordinaryLaw i) (fun i ↦ ordinaryBody i) r}
+    {anchors : book.Anchors δ₁ δpos δsmall}
+    {i : L} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {xm : M} {radius : ℝ}
+    {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+      (nativeRadialBodies (ordinaryBody i)) radius xm}
+    (trace : OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true) :
+    R.packet.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis ∧
+    ∀ (j : Fin R.packet.count) (c : X), c ∈ R.packet.window →
+    ∀ t : nativeRadialBodies (ordinaryBody i) (R.packet.sheet j) (R.packet.arity j),
+      let field := R.packet.original j
+      let p := (c,field.offset c+R.packet.samplingRadius • t.val)
+      let ξ := field.frequency p
+      let β := field.angular.right p
+      finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row c) ξ).ker = 2 ∧
+      p ∈ field.angular.guard ∧
+      NativePhysicalSampleAt R.normal.stress (R.normal.metric c) R.packet.basis
+        (R.normal.row c) (fderiv ℝ R.normal.row c) ξ β (field.angular.left p) (field.angular.hessian p) ∧
+      ∀ (k : Fin 2) (w : (R.normal.row c).ker) (v : X),
+        let sym := R.packet.projectedOrdinarySymbol c ξ (β k) w
+        sym c = 0 ∧ fderiv ℝ sym c v =
+          -metricRowCoefficient (R.normal.metric c) (R.normal.row c)
+            (mixedStressCovector R.normal.stress ξ (β k)) (fderiv ℝ R.normal.row c v w.val) := by
+  refine ⟨trace.basis_eq (anchors:=anchors),?_⟩
+  intro j c hc t field p ξ β
+  have inside := field.inside c hc t
+  have physical := field.angular.physical p inside
+  refine ⟨trace.sheet_kernel_dimension (anchors:=anchors) j c hc t,inside,physical,?_⟩
+  intro k w v sym
+  have jet := R.packet.projectedOrdinarySymbol_jet c hc ξ (β k) w v
+  exact ⟨jet.1.trans (DFunLike.congr_fun (physical.1 k) w),jet.2⟩
+
+#print axioms OriginalRadialRoomTrace.standard_sheet_jets
+
 /-- Restrict the perturbation radius of the elected sheets. Their centers,
 addresses, laws, angular coordinates and original room windows are shared. -/
 def OriginalTerminalTemplates.halfRadius
