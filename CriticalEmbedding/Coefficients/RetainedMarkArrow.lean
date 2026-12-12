@@ -80,13 +80,13 @@ private def retainedSquareData : Prop :=
 
 private theorem retainedSquareOfBase
     (a : {v : U // v.val ∈ W} ≃ₜ C) (b h : W ≃ₜ Z)
-    (over : ∀ x, b x = h x)
+    (sameBase : ∀ x, b x = h x)
     (square : ∀ x : {v : U // v.val ∈ W}, b ⟨x.val.val,x.property⟩ = j (a x))
     (read : ∀ z, p (h.symm z).val = m z) :
     retainedSquareData S p U W j cj m := by
   have mb (v : W) : p v.val = m (b v) :=
     (congrArg (fun r : W => p r.val) (h.symm_apply_apply v)).symm.trans
-      ((read (h v)).trans (congrArg m (over v).symm))
+      ((read (h v)).trans (congrArg m (sameBase v).symm))
   have ma (v : {u : U // u.val ∈ W}) : p v.val.val = (m ∘ j) (a v) :=
     (mb ⟨v.val.val,v.property⟩).trans (congrArg m (square v))
   let small := (retainRestrictedTotal S p U W).trans
