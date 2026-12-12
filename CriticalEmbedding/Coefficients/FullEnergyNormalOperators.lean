@@ -10,6 +10,9 @@ The chart at each vertex reads the primitive on the actual lifted
 sheet over that vertex throughout the rectangle. -/
 
 noncomputable section
+set_option profiler true
+set_option profiler.threshold 1000
+set_option Elab.async false
 set_option quotPrecheck false
 set_option maxHeartbeats 260000
 set_option maxErrors 8
