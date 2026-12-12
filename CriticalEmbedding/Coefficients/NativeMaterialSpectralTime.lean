@@ -2380,8 +2380,10 @@ theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
   have nativeEq:=smoothedCorrectionPair_eq_physical atlas centers s m₀ bp W demand
   have pay (l:ℕ) (ord:l≤J) (x:E n) (inK:x∈K) :
       β^(l-1)*‖μ⁻¹ • (iteratedFDeriv ℝ (l+2) fn x-iteratedFDeriv ℝ (l+2) prior x)‖≤C*low := by
-    dsimp only [fn,Fbar,pair,native]
-    rw [nativeEq]
+    have coord : pair.1 = (smoothedCorrectionPair m₀ ((s:ℝ)*β) atlas.part atlas.chart atlas.cutoff W demand).1 :=
+      congrArg Prod.fst nativeEq
+    dsimp only [fn,Fbar]
+    rw [coord]
     exact (comparison centers s small β bp bu buffer μ pos F W hF hW demand i x (observed inK) l ord).trans
       (mul_le_mul_of_nonneg_left reached hC.le)
   have sums (l:ℕ) (x:E n):
@@ -2396,10 +2398,10 @@ theorem elected_original_frozen_positive_jet_prices {Idx S:Type*} [Fintype Idx]
     have x₁:=pay 0 (Nat.zero_le _) x inK
     have x₂:=source x inK 0 (Nat.zero_le _)
     have x₃:=sums 0 x
-    simp only [Nat.zero_sub,pow_zero,one_mul,Nat.zero_add,if_pos rfl] at x₁ x₂ x₃
+    simp only [Nat.zero_sub,pow_zero,one_mul,Nat.zero_add,if_pos rfl,if_true] at x₁ x₂ x₃
     rw [←Real.norm_of_nonneg (inv_nonneg.mpr pos.le),←norm_smul]
     dsimp only [hess]
-    linarith only [x₁,x₂,x₃]
+    exact x₃.trans ((add_le_add x₁ x₂).trans_eq (add_comm _ _))
   have above (l:ℕ) (lp:0<l) (ord:l≤J) (x:E n) (inK:x∈K) :
       (v:ℝ)^l*(μ⁻¹*‖iteratedFDeriv ℝ (l+2) fn x‖)≤high := by
     let w:ℝ:=(v:ℝ)^l
