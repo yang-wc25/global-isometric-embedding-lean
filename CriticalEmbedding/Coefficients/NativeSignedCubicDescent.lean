@@ -31,23 +31,47 @@ variable (C : W →ₗ[ℝ] E)
 local notation "op" => originalDirectionOperator W C
 local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ (LinearMap.ker C))
 
+private theorem radial_difference_mem (piv : CubicWitnessPivot X ℝ) (u v : X)
+    (hu : piv.read u = 1) : v - piv.read v • u ∈ piv.read.ker := by
+  change piv.read (v - piv.read v • u) = 0
+  simp [hu]
+
+-- Keep the normal block abstract when projecting a preimage to the pivot kernel.
+private theorem normalized_plane_inter_onto {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : X →L[ℝ] (X →L[ℝ] V)) (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
+    (hu : piv.read u = 1) (inside : u ∈ P)
+    (onP : Surjective ((rankQNormalBlock (A u)).comp (A.comp P.subtypeL))) :
+    Surjective ((rankQNormalBlock (A u)).comp (A.comp (P ⊓ piv.read.ker).subtypeL)) := by
+  let B := A u
+  let F := (rankQNormalBlock B).comp A
+  have hrad : F u = 0 := rankQBlockD_self B
+  intro y
+  obtain ⟨v,hv⟩ := onP y
+  refine ⟨⟨(v:X) - piv.read (v:X) • u, P.sub_mem v.property (P.smul_mem _ inside),
+    radial_difference_mem piv u v hu⟩, ?_⟩
+  change F ((v:X) - piv.read (v:X) • u) = y
+  have vanish : piv.read (v:X) • F u = 0 :=
+    (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => piv.read (v:X) • t) hrad).trans (by
+      ext x
+      simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.zero_apply,smul_zero])
+  calc
+    F ((v:X) - piv.read (v:X) • u) = F (v:X) - piv.read (v:X) • F u := by
+      rw [map_sub,map_smul]
+    _ = F (v:X) := (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => F (v:X) - t) vanish).trans (sub_zero _)
+    _ = y := hv
+
+private theorem pullBackAtEq {A : Type*} {x y : A} (h : x = y)
+    (Q : A → Prop) (p : Q y) : Q x := (congrArg Q h).mpr p
+
+set_option maxHeartbeats 750000 in
 /-- Removing the radial variation keeps every actual normal reading.
 Here the difference remains in the original allowed plane. -/
 theorem original_plane_tangent_onto («D» : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
     (u : X) (inside : u∈«D») (normed : pivot.read u=1)
     (schur : Surjective ((rankQNormalBlock (op u)).comp ((originalDirectionOperator W C).comp «D».subtypeL))) :
     Surjective ((rankQNormalBlock (op u)).comp ((originalDirectionOperator W C).comp («D» ⊓ pivot.read.ker).subtypeL)) := by
-  let L := (rankQNormalBlock (op u)).comp op
-  have radial : L u=0 := rankQBlockD_self (op u)
-  intro z
-  obtain ⟨v,hv⟩ := schur z
-  let v' := (v:X)-pivot.read (v:X) • u
-  have kept : v'∈«D» := «D».sub_mem v.property («D».smul_mem _ inside)
-  have zero : pivot.read v'=0 := by simp [v',normed]
-  refine ⟨⟨v',kept,zero⟩,?_⟩
-  change L ((v:X)-pivot.read (v:X) • u)=z
-  rw [map_sub,map_smul,radial,smul_zero,sub_zero]
-  exact hv
+  exact normalized_plane_inter_onto (V := Y) op «D» u pivot normed inside schur
 
 private theorem square_operator (square : finrank ℝ C.ker=finrank ℝ X) :
     finrank ℝ X=finrank ℝ Y :=
@@ -62,6 +86,7 @@ private theorem eval_same_stress (τ : C.ker) (sign : ℝ) :
       map_smul' := fun a x => by ext v; exact DFunLike.congr_fun (map_smul (kernelForm W C τ) a x) v }
   exact continuous_const.mul (B.continuous.clm_apply continuous_id)
 
+set_option maxHeartbeats 1300000 in
 /-- An analytic arc through the actual signed high node, in a
 specified neighborhood of that node. Its points have exactly the
 requested smaller nullity, with both transverse normals still onto. -/
@@ -94,7 +119,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
       (by change 0<value (shift 0); rw [hs0]; exact positive))
   have normnear : ∀ᶠ h : H in 𝓝 0,Surjective ((rankQNormalBlock (op (shift h))).comp P₀) :=
     ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
-      (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
+      (pullBackAtEq hs0 (fun x => Surjective ((rankQNormalBlock (op x)).comp P₀)) hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
   have ht : Surjective ((rankQNormalBlock B).comp planeDir) := original_plane_tangent_onto W C «D» pivot u inside normed
     ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
@@ -110,6 +135,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
   exact ⟨hG',«D».add_mem inside (γ t).property.1,normalized,positive',rank',
     (original_schur_normal_onto_iff W C square H _).mp hD,(original_schur_normal_onto_iff W C square P _).mp hP⟩
 
+set_option maxHeartbeats 1300000 in
 /-- Once an exact node has been opened, an affine neighborhood inside
 the same plane yields all the nearby points of that nullity. The
 dimension lost to normalization is precisely one. -/
@@ -141,11 +167,10 @@ theorem original_signed_exact_plane_sheet (square : finrank ℝ C.ker=finrank �
       ((isOpen_surjective_angular_normal T).preimage ((originalDirectionOperator W C).continuous.comp hs)))
   have hs0 : shift 0=u := by simp [shift]
   have full := (original_schur_normal_onto_iff W C square H u).mpr onH
-  have zero : (0:H)∈guard := by
-    change 0<value (shift 0) ∧ Surjective ((rankQNormalBlock (op (shift 0))).comp F) ∧
-      Surjective ((rankQNormalBlock (op (shift 0))).comp T)
-    rw [hs0]
-    exact ⟨positive,full,(original_schur_normal_onto_iff W C square P u).mpr onP⟩
+  have zero : (0:H)∈guard :=
+    pullBackAtEq hs0 (fun x => 0<value x ∧ Surjective ((rankQNormalBlock (op x)).comp F) ∧
+      Surjective ((rankQNormalBlock (op x)).comp T))
+      ⟨positive,full,(original_schur_normal_onto_iff W C square P u).mpr onP⟩
   have center : finrank ℝ B.ker=r := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,openO,zo,good,start,analytic,bij,inv,_⟩ :=
     exists_exact_corank_sheet_coordinates B (square_operator W C square) center F full guard (openG.mem_nhds zero)
@@ -211,6 +236,9 @@ theorem original_plane_signed_projective_sheet (square : finrank ℝ C.ker=finra
     rw [map_add,add_right_comm,add_neg_cancel,zero_add]
     change read (π (ψ y:X))=y
     rw [undo,inv y hy.1]
+  have inG (y) (hy : y∈V) : φ y ∈ G := by
+    have insideG : y ∈ φ ⁻¹' G := interior_subset hy.2
+    exact insideG
   let Q : ExactSignedProjectiveSheet W C τ sign sheet r :=
     { d := d
       φ := φ
@@ -223,11 +251,14 @@ theorem original_plane_signed_projective_sheet (square : finrank ℝ C.ker=finra
       smooth := fun y hy => (analytic y hy.1).contDiffAt.contDiffWithinAt
       read_eq := readback
       normalized := fun y hy => (guard _ (bij.mapsTo hy.1).1).2.1
-      onSheet := fun y hy => ⟨⟨interior_subset hy.2,(guard _ (bij.mapsTo hy.1).1).1⟩,(guard _ (bij.mapsTo hy.1).1).2.1⟩
+      onSheet := fun y hy => ⟨⟨inG y hy,(guard _ (bij.mapsTo hy.1).1).1⟩,(guard _ (bij.mapsTo hy.1).1).2.1⟩
       signed := fun y hy => (guard _ (bij.mapsTo hy.1).1).2.2.1
       rightDimension := fun y hy => (bij.mapsTo hy.1).2 }
   exact ⟨Q,dim,fun y hy => analytic y hy.1,fun y hy => (guard _ (bij.mapsTo hy.1).1).2.2.2.1,
     fun y hy => (guard _ (bij.mapsTo hy.1).1).2.2.2.2⟩
+
+private theorem signedSheetDim {d m t r : ℕ} (h : d+1+r*r=m) (hm : m=t) : d=t-1-r*r := by
+  omega
 
 end Descent
 
@@ -321,6 +352,7 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
+set_option maxHeartbeats 1300000 in
 /-- Opening the elected material compression in the prescribed signed
 plane. The point, stress, sign, allowed plane, integer register and
 rotation parameter are those of the inputs. -/
@@ -342,10 +374,10 @@ theorem MaterialKernelPatch.original_signed_plane_descent (hn : 2≤n)
         (∀ y∈Q.U,Surjective (intrinsicTerminalSchur W (A⊓pivot.read.ker) C₀ (Q.φ y))) ∧
         ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ (Q.φ y)) := by
   intro W hs C₀ τ sign positive rank onA onP
-  obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g hn imm geom q s hq onto
-  obtain ⟨Q,dim,analytic,tangent,registered⟩ := original_plane_signed_projective_sheet (r := 96) (k := k) W C₀
-    (square.trans dimX.symm) A (RegSpace P s) pivot u inside hu τ sign positive hk rank onA onP G openG base
-  exact ⟨Q,by omega,analytic,tangent,registered⟩
+  have dims := P.original_direction_geometry b g hn imm geom q s hq onto
+  have sheets := original_plane_signed_projective_sheet (r := 96) (k := k) W C₀
+    (dims.2.2.1.trans dims.1.symm) A (RegSpace P s) pivot u inside hu τ sign positive hk rank onA onP G openG base
+  exact ⟨sheets.choose, signedSheetDim sheets.choose_spec.1 dimA, sheets.choose_spec.2⟩
 
 end CubicPatchProofs
 end Physical
