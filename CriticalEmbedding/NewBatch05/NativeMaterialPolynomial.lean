@@ -440,12 +440,14 @@ theorem native_polynomial_trial_uniform_right_inverse
       apply Finset.sum_eq_zero
       intro j _
       have hz : (p j).1 l = 0 := Finsupp.notMem_support_iff.mp fun h => hl ((hsupp j).1 h)
-      rw [hz, zero_smul]
+      rw [hz]
+      exact zero_smul ℝ (A (k, τ j))
     · unfold d'
       apply Finset.sum_eq_zero
       intro j _
       have hz : (p j).2 l = 0 := Finsupp.notMem_support_iff.mp fun h => hl ((hsupp j).2 h)
-      rw [hz, zero_smul]
+      rw [hz]
+      exact zero_smul ℝ (A (k, τ j))
   intro Q k
   have covers : Surjective mark := by
     rintro ⟨x, φ, s⟩
@@ -456,7 +458,10 @@ theorem native_polynomial_trial_uniform_right_inverse
     ∑ l ∈ freqs, ((integerRowCharacter l u.2).cos • a l u.1 +
       (integerRowCharacter l u.2).sin • d' l u.1)
   have hq : Q (mark u) = q := by
-    simp only [Q, mark, Homeomorph.apply_symm_apply, q]
+    exact congrArg (fun t : unitInterval =>
+      ∑ l ∈ freqs, ((integerRowCharacter l u.2).cos • a l (u.1.1, t) +
+        (integerRowCharacter l u.2).sin • d' l (u.1.1, t)))
+      ((iccHomeoI lo hi hseg).apply_symm_apply u.1.2)
 
   letI : RiemannianBundle V := ⟨gS.toContinuousRiemannianMetric.toRiemannianMetric⟩
   letI : ∀ x, NormedAddCommGroup (V x) := fun x =>
