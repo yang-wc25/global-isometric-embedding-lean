@@ -246,6 +246,40 @@ theorem MaterialKernelPatch.original_material_signed_indices
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 100000 in
 set_option synthInstance.maxSize 4096 in
+/-- The regular cubic failures at a single prescribed pivot are covered
+by the charts of the actual compression, with the same raw rotation,
+moving frame and mask on every regular patch. -/
+private theorem MaterialKernelPatch.regularCubicAtPivot
+    (tail : 1000000000000≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    {κ : ℝ} (geom : Runtime κ) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
+    (second : (P.rawRead (q,s.1)).2=s.2)
+    (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
+    (pivot : CubicWitnessPivot Cov ℝ)
+    (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
+      (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
+      IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
+        ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm) :
+    let W := Forms b P s
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
+    let C₀ := P.cubicCompression b q s hs imm
+    differentiableImageCover
+      (regularCubicFailures W C₀ (RegSpace P s) pivot 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
+  intro W hs C₀
+  have geo := P.original_direction_geometry b g ((by decide : 2≤1000000000000).trans tail)
+    imm geom q s hq onto
+  have square : finrank ℝ C₀.ker = finrank ℝ Cov := geo.2.2.1.trans geo.1.symm
+  have dim : Dim₄ + 1 + 96*96 = finrank ℝ Cov := cubicDimensionAtTail tail geo.1
+  refine ambient_regular_cubic_image_cover (d := Dim₄) W C₀ (RegSpace P s) pivot 96
+    (P.cubicBeta s) (P.cubicMask s) square dim ?_
+  intro U φ openU analytic immersed regular
+  exact P.original_intrinsic_cubic_bad_charts b g ((by decide : 1000000000≤1000000000000).trans tail)
+    imm geom q s hq second onto pivot fiber U openU φ analytic immersed
+    (fun y hy => (regular y hy).1) (fun y hy => (regular y hy).2.1)
+    (fun y hy => (regular y hy).2.2)
+
+set_option maxHeartbeats 1200000 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option synthInstance.maxSize 4096 in
 /-- On the original compression, the elected directions belong to the
 parametrized sheet where the restricted and registered Schur maps are
 submersions. Both incidences use the same original raw rotation. -/
@@ -275,18 +309,11 @@ theorem MaterialKernelPatch.original_material_regular_groups
   have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
     (materialRawDecode (n := n) q) s hs onto)
   have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
-      (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot (X := Cov) j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
-    refine ambient_regular_cubic_image_cover (d := Dim₄) W C₀ (RegSpace P s) (originalMaterialPivot (X := Cov) j) 96
-      (P.cubicBeta s) (P.cubicMask s) (geo.2.2.1.trans geo.1.symm) (cubicDimensionAtTail tail geo.1) ?_
-    intro U φ openU analytic immersed regular
-    have one (T : Set (Fin 4 → RealChartSpace Dim₄)) (ψ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (v : Fin 4 → RealChartSpace Dim₄)
-        (op : IsOpen T) (hv : v∈T) (smooth : ContDiffAt ℝ ∞ ψ v) (inj : Injective (fderiv ℝ ψ v)) :
-        ∃ w∈T,(q,ψ w)∉P.ambientFailures b (fun _ => originalMaterialPivot (X := Cov) j) univ imm := by
-      exact Exists.elim (fiber T ψ v op hv smooth inj) fun w hw => ⟨w,hw.1,hw.2 j⟩
-    exact P.original_intrinsic_cubic_bad_charts b g ((by decide : 1000000000≤1000000000000).trans tail)
-      imm geom q s hq second onto (originalMaterialPivot (X := Cov) j) one U openU φ
-      analytic immersed (fun y hy => (regular y hy).1) (fun y hy => (regular y hy).2.1)
-      (fun y hy => (regular y hy).2.2)
+      (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot (X := Cov) j) 96
+        (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
+    refine P.regularCubicAtPivot b g tail imm geom q s hq second onto (originalMaterialPivot (X := Cov) j) ?_
+    intro T ψ v op hv smooth inj
+    exact Exists.elim (fiber T ψ v op hv smooth inj) fun w hw => ⟨w,hw.1,hw.2 j⟩
   have dimension : finrank ℝ (Fin (n-1) → ℝ)=n-1 := by simp
   refine ⟨hC,?_⟩
   intro τ ht sign choice

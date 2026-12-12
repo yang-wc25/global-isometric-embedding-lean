@@ -118,6 +118,61 @@ private theorem regularMarksOnImage {τ : C.ker} {sign : ℝ} {S : Set X} {r G :
   choose y hy hit using param
   exact ⟨fun i => forgetImage Q Z (v i), y, hy, hit, hleft, hweak⟩
 
+/-- On an exact sheet with both regularity properties, pay the two
+independence bounds and elect all marks in the image of this sheet. -/
+private theorem regularOnExactSheet {n : ℕ} (hC : Surjective C)
+    (P : Submodule ℝ X) (β : J → X) (mask : J → ℝ) (τ : C.ker) (sign : ℝ)
+    (pivot : CubicWitnessPivot X ℝ) («D» : Submodule ℝ X)
+    (Q : ExactSignedProjectiveSheet W C τ sign (univ∩(«D»:Set X)∩{x | pivot.read x=1}) 96)
+    (qd : Q.d=n/9-1-96*96) (an : AnalyticOnNhd ℝ Q.φ Q.U)
+    (proj : ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W («D»⊓pivot.read.ker) C (Q.φ y)))
+    (reg : ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W P C (Q.φ y)))
+    (ChartIdx : Type u) (c : Countable ChartIdx)
+    (Z : IntrinsicCubicBadCharts W C β mask Q.φ Q.U ChartIdx)
+    (tail : 1000000000000≤n) (hn : finrank ℝ X=n)
+    (dimW : finrank ℝ W=2*n-1) (square : finrank ℝ C.ker=n)
+    (symm : ∀ Q : W,∀ v w : X,Q.val v w=Q.val w v)
+    (double : ∀ v w : X,LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W v w)≤13603*(Nat.sqrt n+1))
+    (minrank : ∀ Q : C.ker,Q≠0 → 97*n/100≤finrank ℝ (kernelForm W C Q).range) :
+    Nonempty (RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n) := by
+  letI : Countable ChartIdx := c
+  let Q' := sheetOnItsImage Q
+  have imageDim : Q'.d = n/9-1-96*96 := qd
+  have stressDim : finrank ℝ W = 2*finrank ℝ X-1 := by
+    rw [hn]
+    exact dimW
+  obtain ⟨left,weak⟩ := signed_material_group_fees tail
+  have leftFee : 96*(n/(17*96)) + finrank ℝ X < Q'.d + 97*n/100 := by
+    rw [imageDim, hn]
+    exact left
+  have weakFee : 2*(n/(17*96)) + 13603*(Nat.sqrt n+1) < Q'.d := by
+    rw [imageDim]
+    exact weak
+  have step : SignedGroupStep W C hC τ sign (Z.goodPart (Q.φ '' Q.U)) β mask 96 (n/(17*96)) :=
+    signedGroupStep_outside_cubic_bad_charts («ι» := ChartIdx) W C hC τ sign (Q.φ '' Q.U) β mask 96
+      (97*n/100) (n/(17*96)) (13603*(Nat.sqrt n+1)) Q' Z
+      stressDim (square.trans hn.symm) symm (by decide) minrank double leftFee weakFee
+  obtain ⟨v,y,hy,hit,hleft,hweak⟩ :=
+    regularMarksOnImage (G := n/(17*96)) hC Q Z step
+  exact ⟨{
+    sheet := Q
+    dim := qd
+    analytic := an
+    projective := proj
+    registered := reg
+    Index := ChartIdx
+    countable := c
+    bad := Z
+    mark := v
+    parameter := y
+    inside := hy
+    at_parameter := hit
+    left_independent := hleft
+    weak_independent := hweak
+  }⟩
+
+#print axioms regularOnExactSheet
+
 variable (W C)
 
 /-- Apply the two original incidence estimates to the same signed
@@ -140,42 +195,9 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
       Nonempty (RegularSignedGroupFamily W C hC τ sign «D» P (originalMaterialPivot i) β mask n) := by
   obtain ⟨«D»,j,dk,Q,qd,an,proj,reg,ChartIdx,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
-  letI : Countable ChartIdx := c
-  let Q' := sheetOnItsImage Q
-  have imageDim : Q'.d = n/9-1-96*96 := qd
-  have stressDim : finrank ℝ W = 2*finrank ℝ X-1 := by
-    rw [hn]
-    exact dimW
-  obtain ⟨left,weak⟩ := signed_material_group_fees tail
-  have leftFee : 96*(n/(17*96)) + finrank ℝ X < Q'.d + 97*n/100 := by
-    rw [imageDim, hn]
-    exact left
-  have weakFee : 2*(n/(17*96)) + 13603*(Nat.sqrt n+1) < Q'.d := by
-    rw [imageDim]
-    exact weak
-  have step : SignedGroupStep W C hC τ sign (Z.goodPart (Q.φ '' Q.U)) β mask 96 (n/(17*96)) :=
-    signedGroupStep_outside_cubic_bad_charts («ι» := ChartIdx) W C hC τ sign (Q.φ '' Q.U) β mask 96
-      (97*n/100) (n/(17*96)) (13603*(Nat.sqrt n+1)) Q' Z
-      stressDim (square.trans hn.symm) symm (by decide) minrank double leftFee weakFee
-  obtain ⟨v,y,hy,hit,hleft,hweak⟩ :=
-    regularMarksOnImage (G := n/(17*96)) hC Q Z step
-  refine ⟨«D»,j,dk,?_⟩
-  exact ⟨{
-    sheet := Q
-    dim := qd
-    analytic := an
-    projective := proj
-    registered := reg
-    Index := ChartIdx
-    countable := c
-    bad := Z
-    mark := v
-    parameter := y
-    inside := hy
-    at_parameter := hit
-    left_independent := hleft
-    weak_independent := hweak
-  }⟩
+  exact ⟨«D»,j,dk,regularOnExactSheet (W := W) (C := C) (n := n) hC P β mask τ sign
+    (originalMaterialPivot (X := X) j) «D» Q qd an proj reg ChartIdx c Z
+    tail hn dimW square symm double minrank⟩
 
 #print axioms RegularSignedGroupFamily
 #print axioms RegularSignedGroupFamily.to_signed
