@@ -139,7 +139,7 @@ private theorem anchored_graph_rank_null (oU : IsOpen U)
   let normal (t : Src) := rankQSchur B (C t)
   have sm : ContDiffOn ℝ ∞ normal N := by
     intro t ht
-    exact ((analyticAt_rankQSchur B (C t) ht.2).contDiffAt.of_le (by simp)).comp_contDiffWithinAt t
+    exact ((analyticAt_rankQSchur B (C t) ht.2).contDiffAt (n := ∞)).comp_contDiffWithinAt t
       ((diff.mono inter_subset_left) t ht)
   have nzero : normal z=0 := schur_zero_of_same_kernel_finrank B B on rfl
   let L : Par →L[ℝ] Src := (ContinuousLinearMap.id ℝ Par).prod 0
