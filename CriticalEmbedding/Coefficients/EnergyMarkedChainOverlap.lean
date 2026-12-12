@@ -20,6 +20,12 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 160000
+set_option maxRecDepth 8192
+
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
@@ -70,7 +76,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
-local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,Subtype.val s) : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
 local notation "Read" => originalNominatedRead D raw z sf ds x s b
 local notation "Offset" => originalNominatedOffset x s c b
@@ -105,12 +111,12 @@ open MarkedSplittingChange ResidualMarkedSplitting
 
 local notation "compAt" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 local notation "AtHit" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+local notation:max "good" a:arg => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
   ∀ α : Angles,Surjective (compAt (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
-local notation "patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "ch" a:max u:max => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "mat" a:max u:max => EnergyOrientationPatch.held_basis (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
-local notation "coef" a:max u:max => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
+local notation:max "patch" a:arg u:arg => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation:max "ch" a:arg u:arg => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation:max "mat" a:arg u:arg => EnergyOrientationPatch.held_basis (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
+local notation:max "coef" a:arg u:arg => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 
@@ -119,7 +125,7 @@ open CategoryTheory NormalGermChainCarriers IntegralOrientationCover ResidualHom
 open SignedNormalChainComparison OriginalNormalProductComparison
 
 local notation "changeG" => energyCostalkChange (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂
-local notation "centered" F:max p:max U:max O:max => NormalGermChainCarriers.Centered F p U O
+local notation:max "centered" F:arg p:arg U:arg O:arg => NormalGermChainCarriers.Centered F p U O
 
 /-- The two recentered charts are fixed before selecting a rectangle,
 the domain of any simplex, a sheet, or a marked coefficient. Each
