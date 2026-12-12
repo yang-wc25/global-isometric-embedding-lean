@@ -82,7 +82,8 @@ theorem registered_carried_pulsed_residual_jet
     ∃ hn : ∀ q a j v, Ω q a j v∈normalSpace (I:=IM) P a.1,
     ∃ C₂ C₃ : ℝ, 0<C₂ ∧ 0<C₃ ∧ ∀ η : ℝ, 0<η → ∃ reserve : ℝ, 0<reserve ∧
     ∀ (r : FiniteInstallationFamily.Scale) (state : State M p), Carries (n:=n) F₀ state →
-    ∀ (q₀ : Raw) (src : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) S)
+    ∀ (q₀ : Raw) (src : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n)
+      (fun x => S x))
       (base : FourPartData Ord (OldLabel n) Ax Modes Site (Eu n))
       (L : ∀ x, WithLp 2 (Eu (m+1) × S x) →ₗᵢ[ℝ] Eu p) (recv : Ax → Fin (m+1)),
       let pulse := fun x => data.pulseAmplitude (foot x)*‖pulseK data cols state (foot x,data.pulsePhase (foot x)/(r:ℝ))‖
