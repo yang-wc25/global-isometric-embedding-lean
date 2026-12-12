@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeGaussianJointPacket
+import CriticalEmbedding.Coefficients.NativePhysicalCubicCoordinates
 
 /-! The angular derivative of the original held and weak output on the polarized material tangent. -/
 
@@ -193,14 +194,27 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_normal (p : Parameter×ChartSpac
     (sprayTwoReads z v j 1)
   exact ((Nrm v.1.1).orthogonalProjectionOnto w).property
 
+section SpeedForm
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 800000
+
 private theorem speedFormEval {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (read : X →L[ℝ] Y →L[ℝ] Y →L[ℝ] ℝ) (y : Z)
     ⦃A : Z → X⦄ ⦃u v : Z → Y⦄ (sa : ContDiffAt ℝ ∞ A y)
     (su : ContDiffAt ℝ ∞ u y) (sv : ContDiffAt ℝ ∞ v y) :
-    ContDiffAt ℝ ∞ (fun t => read (A t) (u t) (v t)) y :=
-  (((read.contDiff.contDiffAt.comp y sa).clm_apply su).clm_apply sv)
+    ContDiffAt ℝ ∞ (fun t => read (A t) (u t) (v t)) y := by
+  letI : NormedAddCommGroup (Y →L[ℝ] Y →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := Y) (F := Y →L[ℝ] ℝ)
+  letI : NormedSpace ℝ (Y →L[ℝ] Y →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := Y) (F := Y →L[ℝ] ℝ)
+  have sr : ContDiffAt ℝ ∞ (fun t => read (A t)) y := read.contDiff.contDiffAt.comp y sa
+  exact (sr.clm_apply su).clm_apply sv
+
+end SpeedForm
 
 set_option synthInstance.maxSize 4096 in
 set_option maxHeartbeats 1100000 in
@@ -243,7 +257,99 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     exact ((msk.mul (smoothRead sT β β)).mul (smoothRead sA β sη)).smul
       (((P.gaussianReadInAmbient_smooth spray j 1).contDiffAt joint).comp y sp)
 
+local notation "ℓ" => sprayLabel n
+
+private theorem gaussian_speed_reorder (a b c d : ℝ) : a*b*c*d=a*c*d*b := by ring
+
+set_option maxHeartbeats 900000 in
+/-- One mode can be evaluated on any tangent that represents this polar row. -/
+theorem MaterialKernelPatch.gaussianModeSpeed_of_read
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (x : ChartSpace) (hx : x∈P.support)
+    (A T : Primitives) (η : Cov)
+    (tangent : TangentSpace IM (μ x).1.1)
+    (read : ∀ ξ : Cov, materialPencilRead b A ξ η =
+      (ξ.comp (chart_tangent_equiv (P.material_source x hx)).choose.toContinuousLinearMap) tangent) (r : Fin (n/20) → ℤ) :
+    let y := (μ x).1.1
+    let co := originalStressCoordinates b (P.material_source x hx)
+    P.gaussianModeSpeed b x A T η r=
+      physicalModeCovector «D» raw y (co.symm T) (μ x).2 r tangent := by
+  intro y co
+  have sc := (materialCharacterFunctional (n := n) r).contDiff.contMDiff.comp (masterSlowMap_smooth axis raw hf)
+  have hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (Slow r) := by simpa only [Function.comp_def,materialCharacterFunctional_apply (n := n)] using sc
+  have dir := read (P.gaussianScalarFirst (Slow r) x)
+  rw [P.gaussianScalarFirst_pull (Slow r) hφ x hx] at dir
+  simp only [MaterialKernelPatch.gaussianModeSpeed,P.gaussianScalarSquare b _ hφ x hx,
+    dir,physicalModeCovector,LinearMap.smul_apply,ContinuousLinearMap.coe_coe,smul_eq_mul,co,y] <;> rfl
+
+set_option maxHeartbeats 1800000 in
+set_option synthInstance.maxHeartbeats 80000 in
+/-- Evaluate both components of the original packet before choosing the normal lift. -/
+theorem MaterialKernelPatch.gaussianSpeedPacket_contract_of_read
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
+    (p : Parameter×ChartSpace) (hx : p.2∈P.support) (A T : Primitives) (η : Cov)
+    (tangent : TangentSpace IM (μ p.2).1.1)
+    (read : ∀ ξ : Cov, materialPencilRead b A ξ η =
+      (ξ.comp (chart_tangent_equiv (P.material_source p.2 hx)).choose.toContinuousLinearMap) tangent)
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (e : Fin h → ℝ) :
+    let v := μ p.2
+    let co := originalStressCoordinates b (P.material_source p.2 hx)
+    let col (l : OldLine n) := (Nrm v.1.1).orthogonalProjectionOnto.comp
+      (materialSpray (f := f) radius B (materialRawDecode (n := n) p.1) (spraySlow ord v.1) ((ℓ).symm l))
+    let val := P.gaussianSpeedPacket b p A T η
+    physicalFastCovector «D» raw z sf d ds δ C code v.1.1 (co.symm T) v.2
+      col names basis e tangent =
+      paidNormalCovector names e val.1 +
+        weakNormalCovector names basis e ⟨val.2,P.gaussianSpeedPacket_normal b p A T η⟩ := by
+  intro v co col val
+  let frame := (chart_tangent_equiv (P.material_source p.2 hx)).choose
+  let β := P.beta p.2
+  let coeff (j : Label) := P.mask p.2 j * materialPencilRead b T (β j) (β j) * materialPencilRead b A (β j) η
+  let speed (j : Label) := (Nrm v.1.1).orthogonalProjectionOnto
+    (materialSpray (f := f) radius B (materialRawDecode (n := n) p.1) (spraySlow ord v.1) j
+      (sprayTwoReads z v j 1))
+  let W := weakNormalCovector names basis e
+  have velocity (j : Label) : fastFourierColumn z col v.2 (ℓ j) = speed j := by
+    simp only [col,fastFourierColumn,speed,sprayTwoReads,Equiv.symm_apply_apply] <;> rfl
+  have paid : physicalHeldCovectors «D» raw z d δ C code v.1.1 (co.symm T) v.2 tangent=val.1 := by
+    funext i
+    simp only [physicalHeldCovectors,LinearMap.pi_apply,LinearMap.smul_apply,LinearMap.sum_apply,
+      LinearMap.add_apply,smul_eq_mul,val,MaterialKernelPatch.gaussianSpeedPacket,
+      P.gaussianModeSpeed_of_read b hf p.2 hx A T η tangent read,co,v] <;> rfl
+  have lifted : (⟨val.2,P.gaussianSpeedPacket_normal b p A T η⟩ : Nrm v.1.1)=∑ j,coeff j • speed j := by
+    apply Subtype.ext
+    change (∑ j,coeff j • (speed j).val)=(∑ j,coeff j • speed j).val
+    exact ((Nrm v.1.1).subtypeL.map_sum (fun j => coeff j • speed j) Finset.univ).symm
+  have cov (j : Label) : (β j).comp frame.toContinuousLinearMap=terminalCovector «D» raw z v.1.1 (ℓ j) :=
+    materialCovectorInChart_pullback «D» raw z P.anchor v.1.1 (P.material_source p.2 hx) hf j
+  have square (j : Label) : materialPencilRead b T (β j) (β j)=
+      originalSquare (I := IM) v.1.1 (terminalCovector «D» raw z v.1.1 (ℓ j)) (co.symm T) := by
+    rw [P.gaussianPrimitivePolar b p.2 hx T,cov]
+    exact HeldPencil.bilinear_diagonal (Stress.referenceNormalSprayStressQuadratic IM M v.1.1)
+      (co.symm T) (terminalCovector «D» raw z v.1.1 (ℓ j))
+  have displacement (j : Label) : materialPencilRead b A (β j) η=terminalCovector «D» raw z v.1.1 (ℓ j) tangent := by
+    rw [read (β j),cov j]
+  rw [lifted,map_sum]
+  simp only [physicalFastCovector,LinearMap.add_apply,LinearMap.comp_apply,LinearMap.sum_apply,
+    LinearMap.smul_apply,ContinuousLinearMap.coe_coe,smul_eq_mul]
+  change (paidNormalCovector names e (physicalHeldCovectors «D» raw z d δ C code v.1.1 (co.symm T) v.2 tangent))+
+    (∑ j : OldLine n,(installedOptionalMask «D» sf ds j v.1.1 * W (fastFourierColumn z col v.2 j) *
+      originalSquare (I := IM) v.1.1 (terminalCovector «D» raw z v.1.1 j) (co.symm T)) *
+      terminalCovector «D» raw z v.1.1 j tangent) =_
+  rw [paid]
+  congr 1
+  rw [←(ℓ).sum_comp]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [coeff,velocity,map_smul,smul_eq_mul,square,displacement]
+  exact gaussian_speed_reorder (installedOptionalMask «D» sf ds (ℓ j) v.1.1) (W (speed j))
+    (originalSquare (I := IM) v.1.1 (terminalCovector «D» raw z v.1.1 (ℓ j)) (co.symm T))
+    (terminalCovector «D» raw z v.1.1 (ℓ j) tangent)
+
 end MaterialPatchProofs
+
+#print axioms MaterialKernelPatch.gaussianModeSpeed_of_read
+#print axioms MaterialKernelPatch.gaussianSpeedPacket_contract_of_read
 
 #print axioms MaterialKernelPatch.gaussianLeftPrimitive_original
 #print axioms MaterialKernelPatch.gaussianLeftPrimitive_smoothAt
