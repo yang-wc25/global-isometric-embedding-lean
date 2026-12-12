@@ -26,8 +26,9 @@ local notation "Reg" s:arg => Submodule.span ℝ (Set.range (β s))
 
 private theorem center_register_weights (h : Fin (finrank ℝ (Reg s₀))) :
     ∃ w : ι → ℝ,∑ i,w i • β s₀ i=(finBasis ℝ (Reg s₀) h : X) := by
-  have member := (finBasis ℝ (Reg s₀) h).property
-  rw [← Fintype.range_linearCombination] at member
+  have member : (finBasis ℝ (Reg s₀) h : X) ∈ (Fintype.linearCombination ℝ (β s₀)).range := by
+    rw [Fintype.range_linearCombination]
+    exact (finBasis ℝ (Reg s₀) h).property
   obtain ⟨w,hw⟩ := member
   exact ⟨w,by simpa only [Fintype.linearCombination_apply] using hw⟩
 
@@ -458,7 +459,8 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
