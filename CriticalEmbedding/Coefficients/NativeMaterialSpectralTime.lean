@@ -279,7 +279,10 @@ theorem fullDemandParts_sum (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
     (F : S₁→L[ℝ] N₁) (demand : StrongDual ℝ S₁) :
     fullRowDemand metric F demand+fullKernelDemand metric F demand=demand := by
   ext Q
-  exact completeMeanReaders_decompose metric F demand Q
+  change demand (metricRowRightInverse metric F (F Q))+
+    demand (Q-metricRowRightInverse metric F (F Q))=demand Q
+  rw [map_sub]
+  abel
 
 theorem fullRowDemand_annihilator (metric : S₁≃L[ℝ] StrongDual ℝ S₁)
     (positive : ∀ v:S₁,v≠0→0<metric v v) (F : S₁→L[ℝ] N₁) (onto : Surjective F)
@@ -716,7 +719,8 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
   have point : E y (tenAt Q)=t₂ Q :=
     (congrArg (fun e : S≃L[ℝ] S₂ => e (tenAt Q)) center).trans (originalStressChartChange_original j hx j₂ hx₂ Q)
   have corr : T₂ Δ=pencilPolarRow x A V (t₂.symm Δ) := by
-    simpa only [t₂.apply_symm_apply] using originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ)
+    exact (congrArg (fun d => T₂ d) (t₂.apply_symm_apply Δ).symm).trans
+      (originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ))
   change γ (fderiv ℝ G y η (E y (tenAt Q)))=
     β (fderiv ℝ F (φ y) (fderiv ℝ φ y η) (tenAt Q))-T₂ Δ at old
   simpa only [point,corr] using old
@@ -787,7 +791,7 @@ theorem full_table_original_sample (metric : S≃L[ℝ] StrongDual ℝ S) (e : B
   apply Prod.ext
   · funext i k
     have h := originalChartTensorEquiv_position j hx e ((tenAt).symm (left k)) v i
-    rw [(tenAt).apply_symm_apply] at h
+    rw [show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] at h
     exact h
   · funext i k
     change _ = metricRowCoefficient metric rowOp (mixedStressCovector j a v)
@@ -856,7 +860,7 @@ theorem source_sample_original_signed_rows
     have mixed := originalChartTensorEquiv_mixed j hx (actual k) a w
     rw [back] at mixed
     rw [←mixed]
-    simpa only [actual,(tenAt).apply_symm_apply] using hleft.2 w
+    simpa only [actual,show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] using hleft.2 w
   · change (openedRightTable _,openedRightTable _)=_
     have each (k : Fin 2) : fullShapeJetTable j metric e (rowOp,rowJet) a (right k) left=tables k :=
       full_table_original_sample j hx metric e rowOp rowJet a (right k) left
@@ -1138,7 +1142,7 @@ theorem original_named_projection_differential
   have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
     positive onto inside u Q null
   have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
-  rw [(tenAt).apply_symm_apply] at polar
+  rw [show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] at polar
   calc
     _ = -mixedStressCovector j a v (fderiv ℝ proj y u Q) := congrArg (fun w : ℝ => -w) polar.symm
     _ = metricRowCoefficient (met y) (row y) (mixedStressCovector j a v) (fderiv ℝ row y u Q) := by
@@ -1185,7 +1189,7 @@ theorem original_normal_mean_sample_readings
       metricKernelProjection_mem (met y) (positive y inside) (row y) (onto y inside) (tenAt A)
     have killed := (mem_normedMixedStressPencil_ker_iff j (row y) a (right k)).mp (physical.1 k) Q null
     have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm Q) a (right k)
-    rw [(tenAt).apply_symm_apply] at polar
+    rw [show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] at polar
     exact polar.symm.trans killed
   · intro k f₁
     exact named_full_transpose_iff j hx (met y) (positive y inside) (row y) (onto y inside)
