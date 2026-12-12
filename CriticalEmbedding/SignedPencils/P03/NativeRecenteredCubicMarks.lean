@@ -79,7 +79,8 @@ theorem native_elected_recentered_cubic_field
           let y := nativeOpenSlowPoint (I:=I) (T.center i:M) a
           (∀ j, 3≤finrank ℝ (((A' j y).codRestrict (normalSpace (I:=I) f y.1) (hn' y j)).toLinearMap.range)) ∧
           (∀ j, 3≤finrank ℝ (((Ψ b y j).codRestrict (normalSpace (I:=I) f y.1) (hΨ b y j)).toLinearMap.range)) ∧
-          let readings := fun (b : Raw) j k => (⟨Ψ b y j (nativeFiniteAccelerationRows z a j k),hΨ b y j _⟩ :
+          let readings := fun (b : Raw) j k => (⟨Ψ b y j (nativeFiniteAccelerationRows z a j k),
+            hΨ b y j (nativeFiniteAccelerationRows z a j k)⟩ :
             normalSpace (I:=I) f y.1)
           HasFDerivAt readings (fderiv ℝ readings b) b ∧ Function.Surjective (fderiv ℝ readings b) := by
   intro Ω
@@ -90,17 +91,25 @@ theorem native_elected_recentered_cubic_field
   have hs : Continuous slow := continuous_sigma (fun i => (nativeFiniteSlowPoint_continuousOn «D» T i).restrict)
   have hv (j k) : Continuous (fun v : Z => axis v j k) :=
     continuous_sigma (fun _ => (nativeFiniteAccelerationRows_smooth z j k).continuous.comp continuous_subtype_val)
-  obtain ⟨θ,hsel,hball,hN,smooth,_,rank,hΨ,_,base,_,ens,δ,hδ,all⟩ :=
+  have chosen :=
     exists_elected_recentered_normal_spray («IM» := I) (IY := ISlow) f Prod.fst R χ A hf hi contMDiff_fst
       hR hRs hχ hA hn henergy slow axis hs hv (fun v j => nativeFiniteAccelerationRows_independent z v.2.val j)
       (fun v => hcut v.1 v.2.val v.2.property) (fun v => hrank v.1 v.2.val v.2.property)
       elected ρ hρ he
-  refine ⟨θ,hsel,hball,hN,hΨ,smooth,base,ens,δ,hδ,?_⟩
+  let θ := chosen.choose
+  have res := chosen.choose_spec
+  let hN := res.2.2.choose
+  have first := res.2.2.choose_spec
+  let hΨ := first.2.2.2.choose
+  have second := first.2.2.2.choose_spec
+  let δ := second.2.2.2.2.choose
+  have uniform := second.2.2.2.2.choose_spec
+  refine ⟨θ,res.1,res.2.1,hN,hΨ,first.1,second.2.1,second.2.2.2.1,δ,uniform.1,?_⟩
   intro b hb i a ha y
   dsimp only [y]
   rw [nativeOpenSlowPoint_on_core «D» T i a ha]
   let u : Z := ⟨i,⟨a,ha⟩⟩
-  exact ⟨rank u,(all b hb u).1,(all b hb u).2⟩
+  exact ⟨first.2.2.1 u,(uniform.2 b hb u).1,(uniform.2 b hb u).2⟩
 
 end Atlas
 
