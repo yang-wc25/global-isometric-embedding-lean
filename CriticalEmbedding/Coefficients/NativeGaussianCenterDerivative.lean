@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
+import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
+import CriticalEmbedding.Coefficients.NativeRawSchurGroupContinuation
 import CriticalEmbedding.Coefficients.NativeStructuredGaussianTarget
 import CriticalEmbedding.Coefficients.NativeFixedValueGaussianSubmersion
 import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
@@ -114,6 +116,32 @@ open scoped Matrix.Norms.Elementwise
 local notation "Gamma" => Fin (n/(17*96))
 local notation:max "Zmark" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
 
+/-- The intrinsic graph coordinate agrees with the signed frame transport. -/
+theorem MaterialKernelPatch.gaussianLeftTensor_eq_heldTensor
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker) :
+    P.gaussianLeftTensor b q a ha imm p x hx v =
+      P.heldTensor b (MarkAt p x) (P.within_support (materialRawDecode (n := n) p,x) hx)
+        (P.varyingStressEquiv b q a ha p x hx imm ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm v)).val := by
+  let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+  let e₀ := P.augmentedKernelEquiv b (P.signedMarkInput q a) (P.signedMarkInput_in q a ha) imm
+  let K := e₀.symm (enc.symm v)
+  let split := supportedRankKernelCoordinates (P.compression P.center)
+  let read := P.formEquiv b (MarkAt q a) (P.within_support (materialRawDecode (n := n) q,a) ha)
+  have lifted : read (split (K,(P.rawRead (q,a)).1 K))=(enc.symm v).val :=
+    congrArg Subtype.val (e₀.apply_symm_apply (enc.symm v))
+  have key : (split.symm (read.symm (enc.symm v).val)).1=K := by
+    rw [←lifted,read.symm_apply_apply,split.symm_apply_apply]
+  let hs := P.within_support (materialRawDecode (n := n) p,x) hx
+  let current := P.formEquiv b (MarkAt p x) hs
+  let pack (u : (P.compression P.center).ker) := split (u,(P.rawRead (p,x)).1 u)
+  change (P.heldCoord x hs (pack (split.symm (read.symm (enc.symm v).val)).1)).val =
+    (P.heldCoord x hs (current.symm (current (pack K)))).val
+  rw [key,current.symm_apply_apply]
+
+
+
 /-- The chart matrix field is totalized outside the elected open
 source only to form its ordinary Fréchet derivative. -/
 def MaterialKernelPatch.continuedGaussianTarget
@@ -175,7 +203,7 @@ theorem MaterialKernelPatch.continuedGaussianTarget_raw_onto
   intro fixedFirsts
   have eq (j : Label) : H p j 0=H q j 0 := congrFun fixedFirsts j
   funext i
-  have full := P.movingGaussianMatrices_fixed b width spray q a ha imm names basis coords u right left fixed p hp eq (enc τ) i
+  have full := P.movingGaussianMatrices_fixed b width spray q a ha imm names basis coords (U := U) u right left fixed p hp eq (enc τ) i
   have tensor (j : Fin 96) : P.gaussianLeftTensor b q a ha imm q a ha (left i center j)=Y i j := by
     rw [(init i).2.2 j,P.gaussianLeftTensor_eq_heldTensor]
     change P.heldTensor b s hs (P.varyingStressEquiv b q a ha q a ha imm
@@ -186,10 +214,20 @@ theorem MaterialKernelPatch.continuedGaussianTarget_raw_onto
     exact P.gaussianNormalRead_unique b width spray q a ha imm onto gonto names (basis a) _ _ _ (polar (i,σ))
   change P.continuedGaussianTarget b q a ha imm names basis coords u right left ((p,a),enc τ) i=frozen p i
   rw [MaterialKernelPatch.continuedGaussianTarget,dif_pos hp,full]
-  simp only [tensor,normal,(init i).2.1,frozen,pos] <;> rfl
+  simp only [tensor]
+  unfold frozen
+  apply congrArg pairStructuredReading
+  refine Prod.ext ?_ ?_
+  · funext ν
+    rw [(init i).2.1 ν] <;> rfl
+  · funext σ
+    exact congrArg (fun e' => covectorColumns (coords a) (fun j =>
+      physicalFastCovector «D» raw z sf d ds δ C code (μ a).1.1
+        (Y i j) (μ a).2 (A p) names (basis a) e')) (normal σ)
 
 end MaterialPatchProofs
 
+#print axioms MaterialKernelPatch.gaussianLeftTensor_eq_heldTensor
 #print axioms MaterialKernelPatch.continuedGaussianTarget_raw_onto
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

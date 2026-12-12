@@ -206,7 +206,8 @@ theorem MaterialKernelPatch.RawSignedProgram.product_smooth
     change (if hz : w.1∈P.rawSource then (((Pair w hz j).1 ν).transpose*(Pair w hz j).2 σ) i l else 0)=_
     rw [dif_pos hp]
     simp only [MaterialKernelPatch.movingGaussianMatrices, position_covector_matrix]
-    simpa only [realize] using trueRead
+    rw [← realize i,← realize l]
+    exact trueRead
 
 theorem MaterialKernelPatch.RawSignedProgram.structured_smooth
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)

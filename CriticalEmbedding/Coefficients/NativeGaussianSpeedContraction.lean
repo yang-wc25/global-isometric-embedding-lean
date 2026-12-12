@@ -96,20 +96,20 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 /- The following are the projected Fourier column and the tangent given by
    the double dual. Neither one requires a choice of a signed group. -/
-private abbrev speedColumn (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+abbrev gaussianValueColumn (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
     (v : (M × Icc (0:ℝ) 1) × Torus (n/20)) (q : Parameter) (l : OldLine n) :
     FourEnergy →L[ℝ] Nrm v.1.1 :=
   (Nrm v.1.1).orthogonalProjectionOnto.comp
     (materialSpray (f := f) radius B (materialRawDecode (n := n) q) (spraySlow ord v.1) ((ℓ).symm l))
 
-private abbrev speedTangent (x : M) (Q : Old x) (η : TangentSpace IM x →L[ℝ] ℝ) : TangentSpace IM x :=
+abbrev gaussianPolarTangent (x : M) (Q : Old x) (η : TangentSpace IM x →L[ℝ] ℝ) : TangentSpace IM x :=
   let read := ((HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x) Q).flip η).comp
     (LinearMap.toContinuousLinearMap : Module.Dual ℝ (TangentSpace IM x) ≃ₗ[ℝ] (TangentSpace IM x →L[ℝ] ℝ)).toLinearMap
   (Module.evalEquiv ℝ (TangentSpace IM x)).symm read
 
-private theorem speedTangent_read (x : M) (Q : Old x) (η ξ : TangentSpace IM x →L[ℝ] ℝ) :
-    ξ (speedTangent x Q η) = packetPolarRow x ξ η Q := by
+private theorem gaussianPolarTangent_read (x : M) (Q : Old x) (η ξ : TangentSpace IM x →L[ℝ] ℝ) :
+    ξ (gaussianPolarTangent x Q η) = packetPolarRow x ξ η Q := by
   let A := (LinearMap.toContinuousLinearMap : Module.Dual ℝ (TangentSpace IM x) ≃ₗ[ℝ] (TangentSpace IM x →L[ℝ] ℝ))
   let L := ((HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M x) Q).flip η).comp A.toLinearMap
   exact DFunLike.congr_fun ((Module.evalEquiv ℝ (TangentSpace IM x)).apply_symm_apply L) ξ.toLinearMap
@@ -132,14 +132,14 @@ theorem MaterialKernelPatch.gaussianModeSpeed_spec
     let y := (μ x).1.1
     let co := originalStressCoordinates b (P.material_source x hx)
     let e := (chart_tangent_equiv (P.material_source x hx)).choose
-    let tangent := speedTangent y (co.symm A) (η.comp e.toContinuousLinearMap)
+    let tangent := gaussianPolarTangent y (co.symm A) (η.comp e.toContinuousLinearMap)
     P.gaussianModeSpeed b x A T η r=
       physicalModeCovector «D» raw y (co.symm T) (μ x).2 r tangent := by
   intro y co e tangent
   refine P.gaussianModeSpeed_of_read b hf x hx A T η tangent ?_ r
   intro ξ
   rw [P.gaussianPrimitivePolar b x hx A]
-  exact (speedTangent_read y (co.symm A)
+  exact (gaussianPolarTangent_read y (co.symm A)
     (η.comp e.toContinuousLinearMap) (ξ.comp e.toContinuousLinearMap)).symm
 
 theorem MaterialKernelPatch.gaussianSpeedPacket_contract
@@ -150,17 +150,17 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_contract
     let v := μ p.2
     let co := originalStressCoordinates b (P.material_source p.2 hx)
     let frame := (chart_tangent_equiv (P.material_source p.2 hx)).choose
-    let tangent := speedTangent v.1.1 (co.symm A) (η.comp frame.toContinuousLinearMap)
+    let tangent := gaussianPolarTangent v.1.1 (co.symm A) (η.comp frame.toContinuousLinearMap)
     let val := P.gaussianSpeedPacket b p A T η
     physicalFastCovector «D» raw z sf d ds δ C code v.1.1 (co.symm T) v.2
-      (speedColumn (f := f) ord radius B v p.1) names basis e tangent =
+      (gaussianValueColumn (f := f) ord radius B v p.1) names basis e tangent =
       paidNormalCovector names e val.1 +
         weakNormalCovector names basis e ⟨val.2,P.gaussianSpeedPacket_normal b p A T η⟩ := by
   intro v co frame tangent val
   refine P.gaussianSpeedPacket_contract_of_read b hf p hx A T η tangent ?_ names basis e
   intro ξ
   rw [P.gaussianPrimitivePolar b p.2 hx A]
-  exact (speedTangent_read v.1.1 (co.symm A)
+  exact (gaussianPolarTangent_read v.1.1 (co.symm A)
     (η.comp frame.toContinuousLinearMap) (ξ.comp frame.toContinuousLinearMap)).symm
 
 set_option maxHeartbeats 1800000 in
@@ -182,20 +182,20 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_lift_reads
     let hs := P.within_support (materialRawDecode (n := n) p.1,p.2) hp
     let co := originalStressCoordinates b (P.material_source p.2 hs)
     let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source p.2 hs)).choose.toContinuousLinearMap
-    let tangent := speedTangent v.1.1 (co.symm A) (cot η)
+    let tangent := gaussianPolarTangent v.1.1 (co.symm A) (cot η)
     let e := NativeNormalCoefficients.coefficients
       (packetStratumRows names basis (Hold (sprayMark ord v)).toLinearMap
         (originalFourierResidual «D» raw z sf ds v.1.1
-          (fun l => (speedColumn (f := f) ord radius B v p.1 l).toLinearMap) v.2)).toContinuousLinearMap
+          (fun l => (gaussianValueColumn (f := f) ord radius B v p.1 l).toLinearMap) v.2)).toContinuousLinearMap
       (packetPolarRow v.1.1 (cot u) (cot w)).toContinuousLinearMap
     physicalFastCovector «D» raw z sf d ds δ C code v.1.1 (co.symm T) v.2
-      (speedColumn (f := f) ord radius B v p.1) names basis e tangent =
+      (gaussianValueColumn (f := f) ord radius B v p.1) names basis e tangent =
       materialPencilRead b Q u w := by
   intro v hs co cot tangent e
   let s := MarkAt p.1 p.2
   let k := sprayMark ord v
   let val := P.gaussianSpeedPacket b p A T η
-  let col := speedColumn (f := f) ord radius B v p.1
+  let col := gaussianValueColumn (f := f) ord radius B v p.1
   let R := originalFourierResidual «D» raw z sf ds v.1.1 (fun j => (col j).toLinearMap) v.2
   let G := (Hold k).toLinearMap
   let mc := materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
