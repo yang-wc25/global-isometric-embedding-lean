@@ -21349,6 +21349,139 @@ end CriticalEmbedding.Convergence
 end
 
 noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ «ι» M Cut : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
+
+/-- One physical partition and its complete selected spectrum, before
+deciding which inverse will solve each nonzero frequency. -/
+structure RegisteredGridSpectrum (L : Site) (U V Z : Weight) (i : Fin 3) (Cut : Type*) where
+  origin : Cut → «ι»
+  palette : Cut → Finset κ
+  body : Cut → Set X
+  partition : SmoothPartitionOfUnity Cut IM M univ
+  support : ∀ c y, y ∈ body c → ∀ u v, IntegerTableOn (palette c) (i.val+2)
+    (L.forcing U V Z i (origin c) u v y)
+  carries : ∀ c x, partition c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧
+    L.chart (origin c) x ∈ body c
+
+namespace RegisteredGridSpectrum
+variable {L : MixedPhysicalSite κ «ι» n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+  (A : RegisteredGridSpectrum L U V Z i Cut)
+
+def labels (c : Cut) : Finset (κ →₀ ℤ) :=
+  selectedReturnWordSet (A.palette c) (i.val+2) (A.body c) (L.forcing U V Z i (A.origin c))
+
+abbrev count := Fintype.card (MixedGridEntries A.labels)
+
+def entry (a : Fin A.count) (b : «ι») (z u v : X) : ℝ :=
+  let c := mixedGridCell A.labels a
+  let l := mixedGridLabel A.labels a
+  let x := (L.chart b).symm z
+  let e := L.chart (A.origin c)
+  let J := fderiv ℝ ((e : M → X) ∘ ((L.chart b).symm : X → M)) z
+  A.partition c x * (materialIntegerPhase l (L.phase (A.origin c)) (L.wavelength (A.origin c)) (e x) *
+    foldedIntegerSource (L.forcing U V Z i (A.origin c) (J u) (J v) (e x)) l).re
+
+def reads («D» : QuarticComponentData n «ι» A.count) (a : Fin A.count) : Prop :=
+  ∀ b z, z ∈ (L.chart b).target → ∀ u v,
+    («D».carrier b a z * «D».principal b a u v z).re =
+      (A.entry a b z u v + A.entry a b z v u)/2
+
+variable (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+local notation "live" => site.withMaterialPhases phase wave
+variable (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
+
+theorem principal_sum («D» : QuarticComponentData n «ι» G.count) (read : ∀ a, G.reads «D» a)
+    (b : «ι») (z u v : X) (hz : z ∈ ((live).chart b).target) :
+    let Q := mixedChartSelection (live).demand U V Z (live).phase (live).wavelength i
+    Q.observed b ((live).chart b) z u v - ∑ a, («D».carrier b a z * «D».principal b a u v z).re =
+      (mixedChartLift live U V Z i).formalMean b ((live).chart b) u v z := by
+  intro Q
+  let θ := materialIntegerAngle ((live).phase b) ((live).wavelength b) z
+  let f := (live).forcing U V Z i b
+  have each (x y : X) : trigRealize θ (f x y z) =
+      (f x y z).1 0 + ∑ a, G.entry a b z x y :=
+    mixedGrid_physical_fourier_sum site phase wave U V Z i G.origin G.palette G.body G.partition
+      G.support G.carries b z x y hz
+  have split : (∑ a, («D».carrier b a z * «D».principal b a u v z).re) =
+      ((∑ a, G.entry a b z u v) + ∑ a, G.entry a b z v u)/2 := by
+    rw [← Finset.sum_add_distrib,Finset.sum_div]
+    exact Finset.sum_congr rfl fun a _ ↦ read a b z hz u v
+  obtain ⟨same,realized⟩ := mixedForcing_zero_and_realize_symmetric live U V Z i b z u v
+  change (f u v z).1 0 = (f v u z).1 0 at same
+  change trigRealize θ (f u v z) = trigRealize θ (f v u z) at realized
+  have osc := mixedChartLift_oscillatory live U V Z i b z u v
+  change Q.observed b ((live).chart b) z u v -
+    (mixedChartLift live U V Z i).formalMean b ((live).chart b) u v z =
+      trigRealize θ (f u v z) - (f u v z).1 0 at osc
+  rw [split]
+  linarith only [each u v,each v u,same,realized,osc]
+
+variable [Fintype «ι»] [DecidableEq «ι»] [T2Space M] [CompactSpace M]
+  {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J ℝ F) (r m : ℕ)
+  (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+  (mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m raw cost U V Z i)
+local notation "grade" => quarticFeedbackBase m (nativeGridFeedbackDepth n r) i
+
+/-- Recover the full mean germ using every selected principal, preserving
+the actual summands of the original angular and spatial quadratures. -/
+theorem physical_mean («D» : QuarticComponentData n «ι» G.count)
+    (read : ∀ a, G.reads «D» a) (value : «D».meanValue = mean.value) (error : «D».meanError = mean.error) :
+    «D».MeanReady (live).chart (live).obs (mixedLowerForcing (live).demand U.weight V.weight Z.weight i)
+      (live).reference (live).σ (live).δ grade (finiteNormalMean Finset.univ mean.summands) := by
+  let Q := mixedChartSelection (live).demand U V Z (live).phase (live).wavelength i
+  let H := mixedLowerForcing (live).demand U.weight V.weight Z.weight i
+  refine QuarticComponentData.MeanReady.of_normalized_reference «D» (live).chart (live).obs H (live).scale
+    (live).reference (live).smooth (live).slope (live).δ grade _ ?_
+  dsimp only [H]
+  rw [← mixedChartSelection_tensor (live).demand U V Z (live).phase (live).wavelength i]
+  apply meanReady_of_actual_fourier_sampling Q «D» (live).chart (live).obs (live).G
+    (contMDiff_const_rescale (live).reference (live).smooth ((live).scale:ℝ)⁻¹)
+    (fun b ↦ nativeChart_mem_maximalAtlas ((live).atlas.smoothChart b) _ _)
+    (fun b ↦ nativeOuterCutoff_support_in_chart ((live).atlas.supportCutoff b) _ _)
+    (live).slope_ne (Real.rpow_nonneg (live).positive.le _) grade Finset.univ mean.summands
+  · rw [value]
+    exact mean.movement
+  intro b z hz k hk u v
+  obtain ⟨O,row,continuum,e₁,e₂,op,hit,normal,bound,⟨left⟩,right⟩ := mean.remaining b z hz k hk u v
+  rw [error]
+  refine ⟨O,row,continuum,e₁,e₂,op,hit,normal,bound,?_,right⟩
+  have target := nativeOuterCutoff_support_in_chart ((live).atlas.supportCutoff b)
+    ((live).center b) (live).scale hz
+  let T := left.window ∩ ((live).chart b).target
+  have ot : IsOpen T := left.isOpen.inter ((live).chart b).open_target
+  have there : z ∈ T := ⟨left.mem,target⟩
+  have same : EqOn (fun x ↦ Q.observed b ((live).chart b) x u v -
+      (∑ a, («D».carrier b a x * «D».principal b a u v x).re)-continuum x)
+      (fun x ↦ (mixedChartLift live U V Z i).formalMean b ((live).chart b) u v x-continuum x) T := by
+    intro x hx
+    exact congrArg (fun y ↦ y - continuum x) (principal_sum site phase wave G «D» read b x u v hx.2)
+  refine ⟨⟨T,ot,there,?_,?_⟩⟩
+  · exact (left.reg.mono Set.inter_subset_left).congr_of_eventuallyEq_of_mem
+      (same.eventuallyEq_of_mem self_mem_nhdsWithin) there
+  · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k there]
+    exact left.restrict_bound ot there
+
+#print axioms principal_sum
+#print axioms physical_mean
+end RegisteredGridSpectrum
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
 open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
@@ -24745,6 +24878,116 @@ theorem MaterialHaarRoom.registered_remainder_moving_tests
 #print axioms MaterialHaarRoom.registered_remainder_moving_tests
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+open Set Function Filter Endpoint
+open scoped BigOperators Topology
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+local notation "X" => E n
+local notation "Pos" => {s : ℝ // 0 < s}
+
+/-- Truncate the inverse on the moving projected space, keeping the
+fixed projection for the last step back to the frozen test space. -/
+def registeredProjectionSeries («D» : S →L[ℝ] S) (v : S) : ℕ → S
+  | 0 => v
+  | j+1 => v + «D» (registeredProjectionSeries «D» v j)
+
+private theorem registered_projection_difference («D» : S →L[ℝ] S) (v : S) (j : ℕ) :
+    registeredProjectionSeries «D» v (j+1) - registeredProjectionSeries «D» v j =
+      (⇑«D»)^[j+1] v := by
+  induction j with
+  | zero => simp [registeredProjectionSeries]
+  | succ j ih =>
+    rw [Function.iterate_succ_apply', ← ih, map_sub]
+    rw [registeredProjectionSeries «D» v (j+1+1)]
+    conv_lhs => rhs; rw [registeredProjectionSeries «D» v (j+1)]
+    abel
+
+theorem registered_projection_error (A B : S →L[ℝ] S)
+    (idem : ∀ x, A (A x) = A x) (v : S) (j : ℕ) :
+    A (B (registeredProjectionSeries (A-B) v j)) - A v =
+      -A ((⇑(A-B))^[j+1] v) := by
+  rw [← registered_projection_difference,registeredProjectionSeries (A-B) v (j+1),
+    ContinuousLinearMap.sub_apply,map_sub,map_add,map_sub,idem]
+  abel
+
+private theorem registered_apply_jet {J : ℕ} {d : Pos} {U Z : Set X} (op : IsOpen U)
+    (sub : Z ⊆ U) {A : X → S →L[ℝ] S} {v : X → S} {C T : ℝ}
+    (left : ForcingJet J d U Z A C) (right : ForcingJet J d U Z v T) :
+    ForcingJet J d U Z (fun y ↦ A y (v y)) ((2:ℝ)^J*C*T) :=
+  ForcingJet.bilinear (V := S →L[ℝ] S) (P := S) (Q := S) op sub
+    (ContinuousLinearMap.id ℝ (S →L[ℝ] S))
+    (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := S →L[ℝ] S)) left right
+
+/-- Each extra projection correction gains one full factor from the
+variation, without increasing the derivative order of the source. -/
+theorem ForcingJet.registered_projection_series {J : ℕ} {d : Pos} {U Z : Set X}
+    (op : IsOpen U) (sub : Z ⊆ U) (A : X → S →L[ℝ] S) (B : S →L[ℝ] S)
+    (idem : ∀ y ∈ U, ∀ v, A y (A y v) = A y v) {C Δ : ℝ}
+    (proj : ForcingJet J d U Z A C) (diff : ForcingJet J d U Z (fun y ↦ A y-B) Δ)
+    (small : (2:ℝ)^J*Δ ≤ 1/2) (v : S) (j : ℕ) :
+    let series := fun y ↦ registeredProjectionSeries (A y-B) v j
+    ForcingJet J d U Z series (2*‖v‖) ∧
+    ForcingJet J d U Z (fun y ↦ A y (B (series y))-A y v)
+      ((2:ℝ)^J*C*((2:ℝ)^J*Δ)^(j+1)*‖v‖) := by
+  intro series
+  have steps (k : ℕ) :
+      ForcingJet J d U Z (fun y ↦ (⇑(A y-B))^[k] v) (((2:ℝ)^J*Δ)^k*‖v‖) := by
+    induction k with
+    | zero => simpa using (ForcingJet.const (N := J) (ell := d) (U := U) (Z := Z) v)
+    | succ k ih =>
+      rw [pow_succ',mul_assoc]
+      simpa only [Function.iterate_succ_apply'] using registered_apply_jet op sub diff ih
+  constructor
+  · dsimp only [series]
+    induction j with
+    | zero =>
+      exact (ForcingJet.const v).increase (by linarith only [norm_nonneg v])
+    | succ j ih =>
+      apply (ForcingJet.add op sub (ForcingJet.const v)
+        (registered_apply_jet op sub diff ih)).increase
+      linarith only [mul_le_mul_of_nonneg_right small (norm_nonneg v)]
+  · rw [mul_assoc]
+    exact ForcingJet.congr op sub (ForcingJet.neg op sub
+      (registered_apply_jet op sub proj (steps (j+1)))) (fun y hy ↦
+        registered_projection_error (A y) B (idem y hy) v j)
+
+/-- Summing all pure returns leaves only the final frozen-kernel error,
+the projected source drift and the drift of the total homogeneous row.
+Each use of the complementary solve is on the same frozen test. -/
+theorem registered_harmonic_telescope {L : ℕ}
+    (A B : S →L[ℝ] S) (idem : ∀ x, A (A x) = A x) (v : S) (j : ℕ)
+    (p : ℂ) (row : S →ₗ[ℝ] ℂ) (hom : Fin (L+1) → S →ₗ[ℝ] ℂ)
+    (input rem : Fin (L+1) → S → ℂ)
+    (initial : ∀ u, input 0 u = row (A (B u)) / 2)
+    (solved : ∀ i u, hom i (A (B u)) = p * (input i u + rem i u))
+    (feedback : ∀ i : Fin L, ∀ u, input i.succ u = -rem i.castSucc u) :
+    let q := registeredProjectionSeries (A-B) v j
+    let drift := -A ((⇑(A-B))^[j+1] v)
+    p * (row v - row (A v)) + 2 * (∑ i, hom i (A v)) - p * row v =
+      2*p*rem (Fin.last L) q + p*row drift - 2*(∑ i, hom i drift) := by
+  intro q drift
+  have delta : A (B q) - A v = drift := registered_projection_error A B idem v j
+  have combined : ∑ i, hom i (A (B q)) = p * (row (A (B q))/2 + rem (Fin.last L) q) := by
+    simp_rw [solved]
+    rw [← Finset.mul_sum]
+    have eq := integerReturn_telescope 1 (fun i ↦ input i q) (fun i ↦ rem i q)
+      (fun i ↦ by simpa only [one_mul] using feedback i q)
+    simpa only [one_mul,initial] using congrArg (p * ·) eq
+  have total : ∑ i, hom i drift = p * (row (A (B q))/2 + rem (Fin.last L) q) -
+      ∑ i, hom i (A v) := by
+    rw [← delta, ← combined, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun i _ ↦ map_sub _ _ _)
+  rw [total,← delta,map_sub]
+  ring
+
+#print axioms ForcingJet.registered_projection_series
+#print axioms registered_harmonic_telescope
+end CriticalEmbedding.Convergence
 end
 
 noncomputable section
