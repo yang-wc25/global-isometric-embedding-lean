@@ -9,6 +9,9 @@ nonzero point, together with the sign of the nominated original stress.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -77,7 +80,7 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
   intro H
   let B := op u
   let shift (h : H) := u+(h:X)
-  let «D»₀ := (originalDirectionOperator W C).comp H.subtypeL
+  let planeDir := (originalDirectionOperator W C).comp H.subtypeL
   let P₀ := (originalDirectionOperator W C).comp P.subtypeL
   let value (x : X) := sign*kernelForm W C τ x x
   have hs : Continuous shift := continuous_const.add H.subtypeL.continuous
@@ -93,13 +96,13 @@ theorem original_signed_descent_in_plane (square : finrank ℝ C.ker=finrank ℝ
     ((isOpen_surjective_angular_normal P₀).preimage ((originalDirectionOperator W C).continuous.comp hs)).mem_nhds
       (by change Surjective ((rankQNormalBlock (op (shift 0))).comp P₀); rw [hs0]; exact hnormal)
   have hr : finrank ℝ B.ker=k := by rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u,rank]
-  have ht : Surjective ((rankQNormalBlock B).comp «D»₀) := original_plane_tangent_onto W C «D» pivot u inside normed
+  have ht : Surjective ((rankQNormalBlock B).comp planeDir) := original_plane_tangent_onto W C «D» pivot u inside normed
     ((original_schur_normal_onto_iff W C square «D» u).mpr onD)
-  obtain ⟨γ,start,analytic,near⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
-    «D»₀ ht guard (first.and (signnear.and normnear))
-  refine ⟨γ,start,analytic,near.mono ?_⟩
+  obtain ⟨γ,start,analytic,«near»⟩ := guarded_transverse_exact_corank_arc fee B (square_operator W C square) hr
+    planeDir ht guard (first.and (signnear.and normnear))
+  refine ⟨γ,start,analytic,«near».mono ?_⟩
   rintro t ⟨rank',⟨hG',positive',hP⟩,hD⟩
-  have he : op (shift (γ t))=B+«D»₀ (γ t) := map_add op u ((γ t):X)
+  have he : op (shift (γ t))=B+planeDir (γ t) := map_add op u ((γ t):X)
   rw [←he,originalDirectionOperator_ker] at rank'
   rw [←he] at hD
   have normalized : pivot.read (shift (γ t))=1 := by
@@ -187,9 +190,9 @@ theorem original_plane_signed_projective_sheet (square : finrank ℝ C.ker=finra
       ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W P C (Q.φ y)) := by
   intro sheet
   let H := «D»⊓pivot.read.ker
-  obtain ⟨γ,_,_,near⟩ :=
+  obtain ⟨γ,_,_,«near»⟩ :=
     original_signed_descent_in_plane W C square «D» P pivot u inside normed τ sign positive fee rank onD onP G (openG.mem_nhds base)
-  obtain ⟨t,hg,hd,hn,hpos,hr,hH,hP⟩ := near.exists
+  obtain ⟨t,hg,hd,hn,hpos,hr,hH,hP⟩ := «near».exists
   let v := u+(γ t:X)
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,_,_,ψ0,an,bij,inv,guard⟩ :=
     original_signed_exact_plane_sheet W C square «D» P pivot v hd hn τ sign hpos hr hH hP
@@ -240,6 +243,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -258,8 +263,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
-local notation "Arr" => FourColumnFamily n Amb
+
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
@@ -279,8 +283,6 @@ local notation "Nrm" => normalSpace (I := IM) f
 open CategoryTheory
 open scoped Manifold
 
-local notation "UnitSlow" => M × Icc (0 : ℝ) 1
-local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
@@ -291,9 +293,8 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "Runtime" => NativeMainlineGeometry (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -301,7 +302,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
+section CubicPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -309,7 +310,8 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
 local notation "Point" P:arg => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -317,8 +319,6 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Dim₄" => (n-1-96*96)
-local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
 local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- Opening the elected material compression in the prescribed signed
@@ -343,11 +343,11 @@ theorem MaterialKernelPatch.original_signed_plane_descent (hn : 2≤n)
         ∀ y∈Q.U,Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ (Q.φ y)) := by
   intro W hs C₀ τ sign positive rank onA onP
   obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g hn imm geom q s hq onto
-  obtain ⟨Q,dim,analytic,tangent,registered⟩ := original_plane_signed_projective_sheet W C₀
+  obtain ⟨Q,dim,analytic,tangent,registered⟩ := original_plane_signed_projective_sheet (r := 96) (k := k) W C₀
     (square.trans dimX.symm) A (RegSpace P s) pivot u inside hu τ sign positive hk rank onA onP G openG base
   exact ⟨Q,by omega,analytic,tangent,registered⟩
 
-end Patch
+end CubicPatchProofs
 end Physical
 
 #print axioms original_plane_tangent_onto
