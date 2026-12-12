@@ -120,7 +120,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (lo := lo) (hi := hi) «D» raw z m ρ θ d ds δ C code ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -392,7 +392,7 @@ theorem elect_original_buffered_gaussian_rooms
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k, 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) width.le radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ p : Parameter,extra p) →
