@@ -282,7 +282,7 @@ theorem MaterialKernelPatch.moving_signed_patch_at
     (room : 17*96≤n) (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (fiber : P.regularSignedGroupFiber b imm q (MarkAt q a) ha) (y : Moving) (hit : (q,AtMark a)=Foot y)
+    (fiber : P.windowRegularFiber b imm q (MarkAt q a) ha) (y : Moving) (hit : (q,AtMark a)=Foot y)
     (nz : y.val.2.1.snd≠0) (sign : ℝ) (hsign : sign=1 ∨ sign= -1) :
     ∃ O : Set Moving,IsOpen O ∧ y∈O ∧ P.movingSignedPatch b q a ha imm y sign O := by
   let C₀ := AtCompression q a ha imm
@@ -343,7 +343,7 @@ theorem OriginalRegularSignedGroupRotation.moving_signed_atlas
     (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (q : Parameter) (room : 17*96≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
     (sign : ℝ) (hsign : sign=1 ∨ sign= -1) :
     ∃ r : ℝ,0<r ∧ MovingSignedAtlas b «D» raw z m ρ sf θ d ds ε δ C code g width.le radius B imm q sign r := by
   classical
@@ -378,7 +378,7 @@ theorem OriginalRegularSignedGroupRotation.moving_signed_atlas_both
     (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (q : Parameter) (room : 17*96≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
+    (elected : StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
     ∃ r : ℝ,0<r ∧ ∀ sign : ℝ,sign=1 ∨ sign= -1 →
       MovingSignedAtlas b «D» raw z m ρ sf θ d ds ε δ C code g width.le radius B imm q sign r := by
   exact common_signed_radius (MovingSignedAtlas b «D» raw z m ρ sf θ d ds ε δ C code g width.le radius B imm q)
