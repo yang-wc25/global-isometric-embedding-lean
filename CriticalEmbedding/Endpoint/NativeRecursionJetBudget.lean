@@ -185,26 +185,33 @@ def operator (p : Z) (hp : p∈T.domain) :=
 
 variable {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ) (cols : Matrix I₀ τ ℂ)
 
-def sectionAt (p : Z) := pivotComplement probe cols (T.symbol basis p)
+-- Keep the chosen material and both pivot matrices in the declared
+-- telescope, independently of inference of the complement matrix.
+def sectionAt (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ) (p : Z) : Matrix (Fin n) κ ℂ :=
+  pivotComplement (κ := κ) (ν := Fin n) (τ := τ) probe cols (symbol T basis p)
 
 def history (s : ℕ) (p : Z) (hp : p∈T.domain) : List Column :=
   transportCoefficients (T.operator basis p hp) (T.symbol basis p) (T.left basis p)
-    (nativeRightColumn (T.rightMark p)) 1 (T.projected basis p) s (T.sectionAt basis probe cols p)
+    (nativeRightColumn (T.rightMark p)) 1 (T.projected basis p) s (sectionAt T basis probe cols p)
 
 /-- The buffer parameter is an independent real coordinate, so the
 polynomials and their material derivatives can be evaluated through zero. -/
 def bufferedRows (s : ℕ) : List ((Z × ℝ) → Column) :=
   let Q := fun q : Z × ℝ => nativeWhitenedOperator (T.hessian q.1) (T.center q.1)
     (T.arrays basis q.1).carrier (T.arrays basis q.1).connection (T.arrays basis q.1).direction (q.2:ℂ)
-  materialCoefficients Q (fun q => T.sectionAt basis probe cols q.1) (fun q => T.left basis q.1)
+  materialCoefficients Q (fun q => sectionAt T basis probe cols q.1) (fun q => T.left basis q.1)
     (fun q => nativeRightColumn (T.rightMark q.1)) 1 (fun q => T.projected basis q.1) (fun q => (q.2:ℂ)) s
 
 theorem bufferedRows_read (s : ℕ) (p : Z) (hp : p∈T.domain) (b : ℝ) :
     (T.bufferedRows basis probe cols s).map (fun f => f (p,b))=
       normalizeHistory (b:ℂ) (T.history basis probe cols s p hp) :=
-  native_whitened_same_physical_list (fun q : Z × ℝ => T.hessian q.1) (fun q => T.center q.1)
+  native_whitened_same_physical_list (Z := Z × ℝ) (κ := κ) (ν := Fin n)
+    (fun q : Z × ℝ => T.hessian q.1) (fun q => T.center q.1)
     (fun q => (T.arrays basis q.1).carrier) (fun q => (T.arrays basis q.1).connection)
-    (fun q => (T.arrays basis q.1).direction) (fun q => T.sectionAt basis probe cols q.1)
+    (fun q => (T.arrays basis q.1).direction) (fun q => sectionAt T basis probe cols q.1)
     (fun q => T.left basis q.1) (fun q => nativeRightColumn (T.rightMark q.1)) (fun q => (q.2:ℂ)) s (p,b)
     (T.sample p hp).2.2.1 (T.sample p hp).2.2.2.2.1
 
@@ -214,7 +221,7 @@ theorem history_equations (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
     (s : ℕ) (p : Z) (hp : p∈T.domain) (reserve : T.Divisors basis s p)
     (sec : ∀ y∈(T.symbol basis p).mulVecLin.range,
-      T.symbol basis p *ᵥ (T.sectionAt basis probe cols p *ᵥ y)=y) :
+      T.symbol basis p *ᵥ (sectionAt T basis probe cols p *ᵥ y)=y) :
     let vs := T.history basis probe cols s p hp
     vs.length=s+1 ∧ GradedCoefficients vs ∧ CoefficientsVanish (T.operator basis p hp) vs := by
   let z := T.center p
@@ -225,7 +232,7 @@ theorem history_equations (sub : c.domain⊆«D».domain)
   have eqLeft := nativeGraphLeft_same «D» c basis z hz (T.leftMark p) (fun i => (sm.2.1 i).1)
   have pair := nativeGraph_projected_pair «D» c basis sub z hz (T.frequency p) (T.rightMark p)
     (T.leftMark p) (T.hessian p) sm
-  let R := T.sectionAt basis probe cols p
+  let R := sectionAt T basis probe cols p
   have sectionEq : ∀ y∈(Complex.I • physicalKernelSymbol «D».stress (materialKernelRows «D» z frame)
     (T.frequency p) z).mulVecLin.range, (Complex.I • physicalKernelSymbol «D».stress
       (materialKernelRows «D» z frame) (T.frequency p) z) *ᵥ (R *ᵥ y)=y := by
@@ -297,7 +304,8 @@ theorem bufferedRows_smooth (sub : c.domain⊆«D».domain)
   have positive (q : Z × ℝ) (hq : q∈O) :
       (twoColumnGram (nativeProjectedColumn (H q) (z q) (A q).direction (L q) (B q))).PosDef :=
     (nativeGraph_projected_pair «D» c basis sub _ (T.center_inside (within hq.1)) _ _ _ _ (T.sample _ (within hq.1))).2.1
-  have sm := native_whitened_material_smooth O (ou.prod isOpen_univ) «D».domain V ov s H z
+  have sm := native_whitened_material_smooth (Z := Z × ℝ) (κ := κ) (ν := Fin n) (τ := τ)
+    O (ou.prod isOpen_univ) «D».domain V ov s H z
     (fun q => (A q).carrier) (fun q => (A q).connection) (fun q => (A q).direction) probe cols L B b
     (fun i j => recurse_material_fst within (T.hessian_smooth i j))
     (recurse_material_fst within T.center_smooth)
@@ -378,7 +386,7 @@ theorem exists_buffered_history_price (sub : c.domain⊆«D».domain)
     (observers : ∀ p∈U,∀ y∈V,nativeBackPoint (T.hessian p) y∈«D».domain)
     (unit : ∀ p∈U,(probe*T.symbol basis p*cols).det≠0)
     (sec : ∀ p∈U,∀ y∈(T.symbol basis p).mulVecLin.range,
-      T.symbol basis p *ᵥ (T.sectionAt basis probe cols p *ᵥ y)=y)
+      T.symbol basis p *ᵥ (sectionAt T basis probe cols p *ᵥ y)=y)
     (K : Set Z) (compact : IsCompact K) (inside : K⊆U)
     (s J N : ℕ) (reserve : ∀ p∈U,T.Divisors basis s p) :
     ∃ A : ℝ,0≤A ∧ ∃ C : ℝ,0≤C ∧ T.BufferCoefficientPrice basis probe cols s N K C ∧
@@ -496,7 +504,7 @@ structure ImageWindow {τ : Type*} [Fintype τ] [DecidableEq τ]
   rays : ∀ p∈parameters,∀ y∈observers,nativeBackPoint (T.hessian p) y∈«D».domain
   det : ∀ p∈parameters,(probe*T.symbol basis p*cols).det≠0
   inverse_image : ∀ p∈parameters,∀ y∈(T.symbol basis p).mulVecLin.range,
-    T.symbol basis p *ᵥ (T.sectionAt basis probe cols p *ᵥ y)=y
+    T.symbol basis p *ᵥ (sectionAt T basis probe cols p *ᵥ y)=y
 
 /-- Elect a single pivot and observation window using the original
 ordinary rank. Neither of them depends on the transport order or buffer. -/
