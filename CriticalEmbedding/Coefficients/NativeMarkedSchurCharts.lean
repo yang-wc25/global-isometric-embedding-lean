@@ -20,6 +20,9 @@ section Projection
 variable {Z Y : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] {G r : ℕ}
 
+private theorem cancelWitnessCost {m w c k n : ℕ}
+    (total : m+k=n+w) (rank : w+c≤k) : m+c≤n := by omega
+
 /-- Apply the actual-rank zero chart upstairs at each normalized
 witness above the center. Compact projection pays exactly for the
 matrix witness coordinates introduced upstairs. -/
@@ -39,11 +42,17 @@ private theorem project_registered_witnesses (s : Z) (V : Set Z) (openV : IsOpen
           N∩F ⁻¹' {0}⊆γ '' U := by
     obtain ⟨N,m,U,γ,op,hN,_,hU,smγ,hm,hit,_⟩ := exists_actual_rank_zero_chart
       (V ×ˢ (univ : Set H)) domain F sm (s,Λ) ⟨hs,mem_univ _⟩ zero
+    have hmtrx : finrank ℝ (Matrix (Fin r) (Fin r) ℝ) = r*r := by
+      simpa only [Fintype.card_fin,Module.finrank_self,Nat.mul_one] using
+        (Module.finrank_matrix (R := ℝ) (M := ℝ) (Fin r) (Fin r))
+    have hH : finrank ℝ H = G*r*r := by
+      calc
+        _ = ∑ _ : Fin G, finrank ℝ (Matrix (Fin r) (Fin r) ℝ) :=
+          Module.finrank_pi_fintype ℝ (M := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)
+        _ = _ := by simp [hmtrx,Nat.mul_assoc]
     have hdim : finrank ℝ (Z×H)=finrank ℝ Z+G*r*r := by
-      simp [H,SchurNormalArray,Matrix,Module.finrank_prod,Module.finrank_pi_fintype,Nat.mul_assoc]
-    rw [hdim] at hm
-    have actual := rank Λ hΛ
-    exact ⟨N,m,U,γ,op,hN,hU,smγ,by omega,hit⟩
+      rw [Module.finrank_prod,hH]
+    exact ⟨N,m,U,γ,op,hN,hU,smγ,cancelWitnessCost (hm.trans hdim) (rank Λ hΛ),hit⟩
   obtain ⟨N,A,m,U,γ,op,hN,count,rows,hit⟩ := compact_witness_projected_charts s
     (normalizedSchurWitnesses G r) (normalizedSchurWitnesses_compact G r) (V ×ˢ univ) domain
     (fun _ _ => ⟨hs,mem_univ _⟩) F sm.continuousOn cost (finrank ℝ Z) localChart
@@ -53,6 +62,13 @@ private theorem project_registered_witnesses (s : Z) (V : Set Z) (openV : IsOpen
 end Projection
 
 section Joint
+
+private local instance chartBilinGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
+    AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+private local instance chartBilinFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
 
 variable {X E B Z : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup E] [Module ℝ E] [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
@@ -83,8 +99,11 @@ private theorem withWitness_epi {z : Z} (h : DifferentiableAt ℝ χ z)
     (epi : Surjective (fderiv ℝ χ z)) (Λ : H (G := G) (r := r)) :
     Surjective (fderiv ℝ (withWitness W C χ) (z,Λ)) := by
   let x := (z,Λ)
-  let hχ := h.hasFDerivAt.comp x (hasFDerivAt_fst x)
-  have d := hχ.fst.prodMk (hχ.snd.fst.prodMk (hχ.snd.snd.prodMk (hasFDerivAt_snd x)))
+  let A := H (G := G) (r := r)
+  have fstD : HasFDerivAt (Prod.fst : Z × A → Z) (ContinuousLinearMap.fst ℝ Z A) x := hasFDerivAt_fst
+  have sndD : HasFDerivAt (Prod.snd : Z × A → A) (ContinuousLinearMap.snd ℝ Z A) x := hasFDerivAt_snd
+  have hχ := h.hasFDerivAt.comp x fstD
+  have d := hχ.fst.prodMk (hχ.snd.fst.prodMk (hχ.snd.snd.prodMk sndD))
   change Surjective (fderiv ℝ (fun w : Z × H (G := G) (r := r) =>
     ((χ w.1).1,(χ w.1).2.1,(χ w.1).2.2,w.2)) x)
   rw [d.fderiv]
@@ -116,11 +135,12 @@ private theorem pivot_region_open (U : Set Z) (op : IsOpen U)
     have sm : ContinuousOn (fun z => cubicKernelCoordinatesEquiv _ (F z i)) U := by
       intro z hz
       have d := smooth.contDiffAt (op.mem_nhds hz)
+      let e := cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] W)
       refine (markedFrameSchurReading_smoothAt W C embed (fun z => (χ z).1)
-        (fun z => (cubicKernelCoordinatesEquiv _).symm (χ z).2.1) (fun z => tupleDirection W C χ z i)
+        (fun z => e.symm (χ z).2.1) (fun z => tupleDirection W C χ z i)
         z ?_ ?_ ?_).continuousAt.continuousWithinAt
       · exact (se z hz).comp z d.fst
-      · simpa only [LinearEquiv.apply_symm_apply] using d.snd.fst
+      · simpa only [e,LinearEquiv.apply_symm_apply] using d.snd.fst
       · simpa only [tupleDirection,LinearEquiv.apply_symm_apply] using
           (ContinuousLinearMap.proj i : Dirs X G →L[ℝ] CubicKernelCoordinates X).contDiff.contDiffAt.comp z d.snd.snd
     have q := sm.isOpen_inter_preimage op (schurFramePivot_isOpen ((kernelForm W C).flip (u i)))
