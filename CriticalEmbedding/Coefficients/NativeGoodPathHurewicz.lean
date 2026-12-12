@@ -44,19 +44,23 @@ private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProdu
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
-private abbrev pathRange {X : Type} [TopologicalSpace X] (A : Set X) (d : ℕ) : Prop :=
-  RelativeDiskContractions d A ∧
-    ∀ endpoint : X, SphereNullhomotopies d (PathFiber A endpoint)
+private abbrev pathRange {X P : Type} [TopologicalSpace X] [TopologicalSpace P] [Zero P]
+    (d : ℕ) (L : Set (X × P)) : Prop :=
+  let T : Set ↥L := {q | q.val.2 = 0}
+  RelativeDiskContractions d T ∧ ∀ endpoint : L, SphereNullhomotopies d (PathFiber T endpoint)
 
-private theorem pathSpheresFromComparison {X : Type} [TopologicalSpace X] (A : Set X)
-    {n : ℕ} (hn : 100 ≤ n) {P Q : Prop} (initial : RelativeDiskContractions (n-n/20-1) A ∧ Q)
-    (connected : P ∧ SimplyConnectedSpace X) (homology : ∀ k,k≤n+1 →
-      IsZero ((LocalRelativeHomology.integral k).obj (TopPair.ofSubset (X := TopCat.of X) A))) :
-    pathRange A (n+1) := by
-  letI : SimplyConnectedSpace X := connected.2
+private theorem pathSpheresFromComparison {X P : Type} [TopologicalSpace X] [TopologicalSpace P]
+    [Zero P] (n : ℕ) (hn : 100 ≤ n) (S : Set X) (L : Set (X × P))
+    (initial : pathRange (n-n/20-1) L)
+    (connected : SimplyConnectedSpace S ∧ SimplyConnectedSpace L)
+    (homology : ∀ k,k≤n+1 → IsZero ((LocalRelativeHomology.integral k).obj
+      (TopPair.ofSubset (X := TopCat.of L) {q : L | q.val.2 = 0}))) :
+    pathRange (n+1) L := by
+  let T : Set ↥L := {q | q.val.2 = 0}
+  letI : SimplyConnectedSpace ↥L := connected.2
   have dim : 2 ≤ n-n/20-1 := by omega
-  have rel := OrderedFaces.relative_disks_of_integral_vanishing (X := TopCat.of X)
-    A (n-n/20-1) (n+1) dim initial.1 (fun k _ hk => homology k hk)
+  have rel := OrderedFaces.relative_disks_of_integral_vanishing (X := TopCat.of L)
+    T (n-n/20-1) (n+1) dim initial.1 (fun k _ hk => homology k hk)
   exact ⟨rel,fun endpoint => pathFiber_of_relative_disks endpoint rel⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -115,14 +119,14 @@ theorem original_good_path_spheres_of_comparison
     (compare : ∀ k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map Fpair)) :
     RelativeDiskContractions (n+1) ZeroG ∧
       ∀ endpoint : LargeG,SphereNullhomotopies (n+1) (PathFiber ZeroG endpoint) := by
-  exact pathSpheresFromComparison (X := ↥LargeG) (n := n) ZeroG hn
-    (original_good_relative_range (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  exact pathSpheresFromComparison n hn SmallG LargeG
+    (original_good_relative_range (J := J) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       metric hn inj κ frames hR hf hsol)
-    (original_good_fibers_simplyConnected (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (original_good_fibers_simplyConnected (J := J) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       metric hn inj κ frames hR hf hsol)
-    (original_good_pair_vanishing_of_relative_comparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (original_good_pair_vanishing_of_relative_comparison (J := J) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       metric hn inj κ frames hR hf hsol compare)
 
