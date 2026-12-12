@@ -281,6 +281,28 @@ local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (en
 local notation "Par" => (Tg × Pol)
 local notation "largeG" => good centerEnergy
 
+-- Resolve the residual coordinates before specializing to the retained
+-- subtype. These are the inherited spaces of the same sphere point.
+private abbrev realizedTangentSpace {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev realizedPairSpace {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v × W) := inferInstance
+
+private abbrev realizedTangentFinite {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (v : ι → V) :
+    FiniteDimensional ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev realizedPairFinite {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] (v : ι → V) :
+    FiniteDimensional ℝ (EnergyTangentProduct v × W) := inferInstance
+
+attribute [local instance 2200] realizedTangentSpace realizedPairSpace
+  realizedTangentFinite realizedPairFinite
+
 open NormalSlicePatches
 local notation "Charts" => EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q
 namespace EnergySliceProductCharts
