@@ -33800,6 +33800,206 @@ theorem MaterialHaarRoom.registered_kernel_jet
 
 end RegisteredKernelPrice
 
+section RegisteredKernelExtension
+
+/-- One finite rectangle covers the three different derivative orders
+in the Taylor estimate. Its price works for every width up to one. -/
+private theorem registeredOffsetSingle {c : X} {Ω V : Set X} {θ : X → ℝ} (J : ℕ)
+    (op : IsOpen Ω) (sub : V ⊆ Ω) (opened : IsOpen V) (center : c ∈ V)
+    (smooth : ContDiff ℝ ∞ θ) (compact : HasCompactSupport θ)
+    (inside : tsupport θ ⊆ Ω) (one : EqOn θ (fun _ => 1) V)
+    (r : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ))
+    (a : ContDiffOn ℝ ∞ r.1 Ω) (p : ∀ i, ContDiffOn ℝ ∞ (r.2.1 i) Ω)
+    (g : ContDiffOn ℝ ∞ r.2.2 Ω) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ K : ℝ, L ≤ K → ∀ b : Pos, (b:ℝ) ≤ 1 →
+      Nonempty (RegisteredOffsetExtension c V b J K r) := by
+  classical
+  have extend (f : X → ℂ) (reg : ContDiffOn ℝ ∞ f Ω) :
+      ∃ F : SchwartzMap X ℂ, EqOn (F : X → ℂ) f V := by
+    let u := fun z => θ z • f z
+    have su : ContDiffOn ℝ ∞ u Ω := smooth.contDiffOn.smul reg
+    obtain ⟨F,eq,_,_⟩ := registered_weighted_extension op (show IsCompact (tsupport θ) from compact) inside u su
+      (fun z _ hz => by simp only [u,image_eq_zero_of_notMem_tsupport hz,zero_smul])
+    refine ⟨F,fun z hz => (eq (sub hz)).trans ?_⟩
+    simp only [u,show θ z = 1 from one hz,one_smul]
+  obtain ⟨A,ea⟩ := extend _ a
+  choose D₁ ed using fun i => extend _ (p i)
+  obtain ⟨G,eg⟩ := extend _ g
+  let bill := fun f : SchwartzMap X ℂ => ∑ i ∈ Finset.range (J+3), SchwartzMap.seminorm ℝ 0 i f
+  have nn (f : SchwartzMap X ℂ) : 0 ≤ bill f := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have nd : 0 ≤ ∑ i, bill (D₁ i) := Finset.sum_nonneg fun _ _ => nn _
+  let L := bill A + (∑ i, bill (D₁ i)) + bill G
+  have nl : 0 ≤ L := add_nonneg (add_nonneg (nn A) nd) (nn G)
+  refine ⟨L,nl,?_⟩
+  intro K big b small
+  have paid (f : SchwartzMap X ℂ) (h : bill f ≤ L) (i k : ℕ) (hi : i ≤ J+2) (x : X) :
+      (b:ℝ)^k * ‖iteratedFDeriv ℝ i (f : X → ℂ) x‖ ≤ K := by
+    have pt : ‖iteratedFDeriv ℝ i (f : X → ℂ) x‖ ≤ SchwartzMap.seminorm ℝ 0 i f := by
+      simpa only [pow_zero,one_mul] using SchwartzMap.le_seminorm ℝ 0 i f x
+    have bound : SchwartzMap.seminorm ℝ 0 i f ≤ bill f :=
+      Finset.single_le_sum (f := fun l => SchwartzMap.seminorm ℝ 0 l f)
+        (fun _ _ => apply_nonneg _ _) (Finset.mem_range.mpr (by omega : i < J+3))
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.2.le small)).trans
+      (pt.trans (bound.trans (h.trans big)))
+  have scale : K ≤ K/(b:ℝ) := (le_div_iff₀ b.2).2 (mul_le_of_le_one_right (nl.trans big) small)
+  have la : bill A ≤ L := (le_add_of_nonneg_right nd).trans (le_add_of_nonneg_right (nn G))
+  have lg : bill G ≤ L := le_add_of_nonneg_left (add_nonneg (nn A) nd)
+  have ld (i : Fin n) : bill (D₁ i) ≤ L := by
+    have part : bill (D₁ i) ≤ ∑ u, bill (D₁ u) :=
+      Finset.single_le_sum (f := fun u => bill (D₁ u)) (fun _ _ => nn _) (Finset.mem_univ i)
+    exact part.trans ((le_add_of_nonneg_left (nn A)).trans (le_add_of_nonneg_right (nn G)))
+  refine ⟨⟨((A : X → ℂ),(fun i => (D₁ i : X → ℂ)),(G : X → ℂ)),A.smooth',fun i => (D₁ i).smooth',
+    G.smooth',?_,ea.eventuallyEq_of_mem (opened.mem_nhds center),fun i => ed i center,
+    fun x hx => ⟨ea hx,fun i => ed i hx,eg hx⟩⟩⟩
+  exact ⟨fun k hk x => (paid A la (k+2) k (by omega) x).trans scale,
+    fun i k hk x => paid (D₁ i) (ld i) (k+1) k (by omega) x,
+    fun k hk x => (paid G lg k k (by omega) x).trans scale⟩
+
+/-- The projection and the connection are smooth on the original material
+window. One buffer, chosen around the cutoff support and the centre, serves
+the entire finite family of tests and both signs at all admissible widths. -/
+theorem MaterialHaarRoom.registered_offset_extensions
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (tests : I → (N₁.row c).ker)
+    (J : ℕ) (χ : X → ℝ) (compact : HasCompactSupport χ) (held : tsupport χ ⊆ P.window)
+    {Z : Set X} {ord : ℕ} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀) :
+    ∃ (V : Set X) (K : ℝ), IsOpen V ∧ c ∈ V ∧ tsupport χ ⊆ V ∧ V ⊆ P.window ∩ chart.target ∧
+      0 ≤ K ∧ ∀ (i : I) (b : Pos), (b:ℝ) ≤ 1 →
+        Nonempty (RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t (tests i) 1)) ∧
+        Nonempty (RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t (tests i) (-1))) := by
+  classical
+  let Ω := P.window ∩ chart.target
+  have op : IsOpen Ω := P.openWindow.inter chart.open_target
+  have whole : P.window ⊆ Ω := fun _ hz => ⟨hz,N₁.inside (P.inDomain hz)⟩
+  have supp : IsCompact (tsupport χ) := compact
+  obtain ⟨θ,W,smooth,cs,inside,_,wo,core,one⟩ := Smoothing.exists_buffer_cutoff
+    ((show IsCompact ({c} : Set X) from isCompact_singleton).union supp) op
+    (union_subset (singleton_subset_iff.mpr (whole hc)) (held.trans whole))
+  let V := W ∩ Ω
+  have opened : IsOpen V := wo.inter op
+  have center : c ∈ V := ⟨core (Or.inl rfl),whole hc⟩
+  have cover : tsupport χ ⊆ V := fun _ hz => ⟨core (Or.inr hz),whole (held hz)⟩
+  let field := P.original j
+  let addr := (c,field.offset c+P.samplingRadius • t.val)
+  let ξ := field.frequency addr
+  let β := field.angular.right addr
+  let G := F₁ ∘ (chart.symm : X → M)
+  have projections := contDiffOn_metricKernelProjection N₁.metric N₁.row N₁.metricSmooth N₁.rowSmooth
+    N₁.positive N₁.onto
+  have dom : Ω ⊆ N₁.domain := fun _ hx => P.inDomain hx.1
+  have per (i : I) (s : ℝ) :
+      ∃ L : ℝ, 0 ≤ L ∧ ∀ K : ℝ, L ≤ K → ∀ b : Pos, (b:ℝ) ≤ 1 →
+        Nonempty (RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t (tests i) s)) := by
+    let k := fun z => metricKernelProjection (N₁.metric z) (N₁.row z) (tests i).val
+    have sk : ContDiffOn ℝ ∞ k Ω := (projections.mono dom).clm_apply contDiffOn_const
+    let col := fun (ζ : StrongDual ℝ X) (a : Fin 2) z =>
+      (mixedStressCovector N₁.stress ζ (β a) (k z) : ℂ)
+    have read (ζ : StrongDual ℝ X) (a : Fin 2) : ContDiffOn ℝ ∞ (col ζ a) Ω :=
+      Complex.ofRealCLM.contDiff.comp_contDiffOn
+        ((mixedStressCovector N₁.stress ζ (β a)).contDiff.comp_contDiffOn sk)
+    have sum (ζ : StrongDual ℝ X) : ContDiffOn ℝ ∞
+        (fun z => col ζ 0 z + Complex.I*(s:ℂ)*col ζ 1 z) Ω :=
+      (read ζ 0).add (contDiffOn_const.mul (read ζ 1))
+    let conn := fun (a : Fin 2) z => (homogeneousStress N₁.stress G
+      (fun _ => (InnerProductSpace.toDual ℝ X).symm (β a)) z (k z) : ℂ)
+    have reg (a : Fin 2) : ContDiffOn ℝ ∞ (conn a) Ω := by
+      have hs := homogeneousStress_smooth N₁.stress G (fun _ => (InnerProductSpace.toDual ℝ X).symm (β a))
+        op geo.smooth geo.immersion contDiffOn_const
+      exact Complex.ofRealCLM.contDiff.comp_contDiffOn (hs.clm_apply sk)
+    exact registeredOffsetSingle J op inter_subset_right opened center smooth cs inside
+      (fun _ hz => one hz.1) (P.ordinaryOffsetSymbols j c t (tests i) s) (sum ξ) (fun l => sum (EuclideanSpace.proj l))
+      ((reg 0).add (contDiffOn_const.mul (reg 1)))
+  choose L hL paid using per
+  let K := ∑ i, (L i 1 + L i (-1))
+  have nn (i : I) : 0 ≤ L i 1 + L i (-1) := add_nonneg (hL i 1) (hL i (-1))
+  refine ⟨V,K,opened,center,cover,inter_subset_right,Finset.sum_nonneg (fun i _ => nn i),?_⟩
+  intro i b small
+  have both : L i 1 + L i (-1) ≤ K :=
+    Finset.single_le_sum (f := fun u => L u 1 + L u (-1)) (fun u _ => nn u) (Finset.mem_univ i)
+  exact ⟨paid i 1 K ((le_add_of_nonneg_right (hL i (-1))).trans both) b small,
+    paid i (-1) K ((le_add_of_nonneg_left (hL i 1)).trans both) b small⟩
+
+/-- Restriction changes only the set on which the symbols are sampled.
+The centre can lie outside this smaller set. -/
+def RegisteredOffsetExtension.restrict {c : X} {U V : Set X} {b : Pos} {J : ℕ} {K : ℝ}
+    {r : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ)}
+    (e : RegisteredOffsetExtension c V b J K r) (sub : U ⊆ V) :
+    RegisteredOffsetExtension c U b J K r :=
+  ⟨e.sym,e.principal,e.direction,e.connection,e.paid,e.center,e.fixed,fun x hx => e.samples x (sub hx)⟩
+
+/-- Both extended first-order readings reproduce the action of the same
+pair of Schwartz profiles. No new first derivative is purchased. -/
+theorem MaterialHaarRoom.registered_extended_first
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (q : (N₁.row c).ker) (A B : SchwartzMap X ℂ) (y : X)
+    {V : Set X} {b : Pos} {J : ℕ} {K : ℝ}
+    (pos : RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t q 1))
+    (neg : RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t q (-1))) :
+    P.ordinaryKernelAction j c t 2 A B y q =
+      ordinaryOffsetFirst 2 c pos.sym.1 pos.sym.2.1 A y +
+      ordinaryOffsetFirst 2 c neg.sym.1 neg.sym.2.1 B y ∧
+    pos.sym.1 c = 0 ∧ neg.sym.1 c = 0 := by
+  obtain ⟨act,hp,hn⟩ := P.ordinaryKernelAction_first std j c hc t 2 A B y q
+  refine ⟨?_,pos.center.eq_of_nhds.trans hp,neg.center.eq_of_nhds.trans hn⟩
+  simp only [ordinaryOffsetFirst,pos.center.fderiv_eq,neg.center.fderiv_eq,pos.fixed,neg.fixed]
+  exact act
+
+/-- No condition on the closure of the sampling ball is needed. Off the
+support of the physical cutoff, the true remainder vanishes as a germ,
+including all its derivatives. -/
+theorem MaterialHaarRoom.registered_kernel_jet_of_buffer
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {U V : Set X} {J : ℕ} {d : Pos} {C : ℝ} (op : IsOpen V) (cover : tsupport χ ⊆ V) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let f := fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
+    ForcingJet J d (x ⁻¹' V) (x ⁻¹' V) f C → ForcingJet J d (x ⁻¹' U) (x ⁻¹' U) f C := by
+  intro x f paid
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have off (y : X) (hy : x y ∉ V) : f =ᶠ[𝓝 y] (fun _ : X => (0:ℂ)) := by
+    have away : x y ∉ tsupport χ := fun h => hy (cover h)
+    filter_upwards [(sx.continuousAt (x := y)).preimage_mem_nhds
+      ((isClosed_tsupport χ).isOpen_compl.mem_nhds (show x y ∈ (tsupport χ)ᶜ from away))] with z hz
+    exact P.registered_remainder_off j c z t q d A B a b χ hz
+  have reg : ContDiff ℝ ∞ f := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro y
+    by_cases hy : x y ∈ V
+    · exact paid.smooth.contDiffAt ((op.preimage sx).mem_nhds hy)
+    · exact contDiffAt_const.congr_of_eventuallyEq (off y hy)
+  refine ⟨reg.contDiffOn,reg.contDiffOn.of_le (by simp),paid.budget.2.1,?_⟩
+  intro l hl y _
+  by_cases hy : x y ∈ V
+  · exact paid.budget.2.2 l hl y hy
+  rw [((off y hy).iteratedFDeriv ℝ l).eq_of_nhds]
+  cases l with
+  | zero => simpa only [norm_iteratedFDeriv_zero,norm_zero,mul_zero] using paid.budget.2.1
+  | succ l =>
+    rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0:ℂ),Pi.zero_apply,norm_zero,mul_zero]
+    exact paid.budget.2.1
+
+#print axioms MaterialHaarRoom.registered_offset_extensions
+#print axioms MaterialHaarRoom.registered_extended_first
+#print axioms MaterialHaarRoom.registered_kernel_jet_of_buffer
+
+end RegisteredKernelExtension
+
 /-- Solve with the physical grid mask. The same four profiles carry the
 spectral receipts, the complementary inverse readings and the error budget.
 The final table can be chosen after the solve, with the actual observed
