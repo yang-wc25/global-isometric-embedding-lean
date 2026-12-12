@@ -418,7 +418,7 @@ theorem retained_energy_slice_read_with_frame_and_open
     (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c basis a.val (0 : Pol)).mpr miss) ?_
   intro mark hit
   refine withFrameGerms (B := Module.Basis (Fin (n-1)) ℝ (Nrm x))
-    (I := ProjectorChartIndex n (n-1) (Nrm x)) (K := Mod) (E := Fr)
+    (I := ProjectorChartIndex n (n-1) (Nrm x)) («K» := Mod) (E := Fr)
     (O := Set (EnergyTangentProduct a.val × Pol))
     (full_energy_discriminant_slice_with_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a metric
