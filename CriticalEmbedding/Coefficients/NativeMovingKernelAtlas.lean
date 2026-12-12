@@ -435,7 +435,7 @@ def NativeMovingKernelAtlas (ord : lo≤hi) (radius : OldLine n → M×ℝ → �
     ∀ b : ↥atlas,∃ (L : Type) (_ : Countable L) (charts : L → Patch ord radius B (μ b)),
       (⋃ i,(charts i).source)=Metric.ball (0:Raw) a ×ˢ U b ∧ ∀ i,(charts i).support ⊆ U b
 
-set_option maxHeartbeats 2200000 in
+set_option maxHeartbeats 1150000 in
 /-- Construct the finite atlas from the elected original field. This uses the
 physical mark theorem on the closed slab. Its countable charts retain the
 change of coordinates into the moving material held kernel. -/
@@ -512,74 +512,78 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
     exact ⟨⟨b,hb⟩,x,hx,eq⟩
   refine ⟨a,ha,?_,atlas,fun b => O b.val,fun b => μ b.val,fun b => μSm b.val,coveredMark,?_,?_⟩
   · intro q hq k
-    obtain ⟨v,rfl⟩ := sprayMark_onto (M := M) (n := n) ord k
-    have rankAt := (all q hq v).1
-    have onto := (all q hq v).2.1
-    constructor
-    · intro i
-      change 3≤Module.finrank ℝ ((Ωat B radius ord) q v.1 i).toLinearMap.range
-      rw [columnRank ((Ωat B radius ord) q v.1 i) (Nrm v.1.1) (allNormal q v.1 i)]
-      exact rankAt i
-    · exact pushOntoAlong (castHeld ord v) _ (MC radius B q (sprayMark ord v)) onto
-        (materialCompressionRead «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B allNormal q v)
+    as_aux_lemma =>
+      obtain ⟨v,rfl⟩ := sprayMark_onto (M := M) (n := n) ord k
+      have rankAt := (all q hq v).1
+      have onto := (all q hq v).2.1
+      constructor
+      · intro i
+        change 3≤Module.finrank ℝ ((Ωat B radius ord) q v.1 i).toLinearMap.range
+        rw [columnRank ((Ωat B radius ord) q v.1 i) (Nrm v.1.1) (allNormal q v.1 i)]
+        exact rankAt i
+      · exact pushOntoAlong (castHeld ord v) _ (MC radius B q (sprayMark ord v)) onto
+          (materialCompressionRead «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B allNormal q v)
   · exact coverAfterMap (sprayMark ord) (sprayMark_onto (M := M) (n := n) ord)
       (fun b : ↥atlas => O b.val) (fun b => μ b.val) coveredMark
   · intro b
-    refine (geom b).elim (fun c hcData => ?_)
-    have hc := hcData.1
-    refine hcData.2.elim (fun patch patchData => ?_)
-    have hu := patchData.1
-    refine patchData.2.elim (fun U supports => ?_)
-    refine supports.elim (fun hU inclusions => ?_)
-    refine inclusions.elim (fun J charts => ?_)
-    refine charts.elim (fun eW normalCharts => ?_)
-    refine normalCharts.elim (fun _ localData => ?_)
-    have frames := localData.1
-    refine localData.2.elim (fun hB₀ domains => ?_)
-    refine domains.elim (fun hDU chartFacts => ?_)
-    have regular := chartFacts.1
-    have hdim := chartFacts.2.1
-    let foot (x : ChartSpace) := μ b.val x
-    let anchorKernel (i : c) : Submodule ℝ StressModel := chartSourceSpace (J i)
-    let op (i : c) : Raw × ChartSpace → anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
-      chartFunction (regular i).1
-    have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
-    let read (i : c) := chartFunction (regular i).2.2.2.2.1
-    have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
-      funext p
-      apply Prod.ext
-      · rfl
-      · funext l
-        simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply] <;> rfl
-    have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
-      refine usePatchConditions (X := ↥(anchorKernel i)) (Y := ↥(Nrm (foot i.val.val.2).1.1))
-        (I := Raw × ChartSpace) (T := op i) (V := patch i) (U := univ ×ˢ U i)
-        (c := i.val.val) (onto := onto i) (regular i) ?_
-      intro opSmooth hopen hcenter hpivot hsmooth hder hker
-      refine ⟨{
-        domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
-        mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
-        within_support := fun p hp => (hDU i hp).2,
-        anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
-        mark_smooth := ((μSm b.val).2).mono (hU i),
-        mark_section := fun x hx => localSectionAtMaterialMark (n := n) b.val x (hU i hx),
-        ambient := fun x hx => ((trivializationAt SF (fun t : M => Old t) b.val.2).continuousLinearEquivAt
-          ℝ (foot x).1.1 (hU i hx).2).trans I₀,
-        ambient_eq := fun _ _ _ => rfl,inclusion := J i,inclusion_smooth := (frames i).2.2.1,
-        heldCoord := fun x hx => (eW i x hx).toLinearEquiv.trans (castHeld ord (foot x)),
-        inclusion_eq := (frames i).2.2.2.1,
-        compression := op i,center_onto := onto i,compression_smooth := opSmooth,
-        pivot := ?_,kernel_eq := ?_,dim := ?_,smooth := ?_,submersive := ?_ },rfl,rfl⟩
-      · exact hpivot
-      · intro p hp
-        exact mapThroughCoordinates (eW i p.2 (hDU i hp).2).toLinearEquiv (castHeld ord (foot p.2))
-          (hker p hp) (material_signed_kernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
-            ord radius B allNormal p.1 (foot p.2))
-      · exact hdim i
-      · exact transportReadCondition (readEq i) (fun F => smoothChartRead F (patch i)) hsmooth
-      · exact transportReadCondition (readEq i) (fun F => chartReadSubmersion F (patch i)) hder
-    exact collectPatches hc.to_subtype (fun p : Patch ord radius B foot => p.source)
-      (fun p => p.support) U patch hu hU make
+    as_aux_lemma =>
+      refine (geom b).elim (fun c hcData => ?_)
+      have hc := hcData.1
+      refine hcData.2.elim (fun patch patchData => ?_)
+      have hu := patchData.1
+      refine patchData.2.elim (fun U supports => ?_)
+      refine supports.elim (fun hU inclusions => ?_)
+      refine inclusions.elim (fun J charts => ?_)
+      refine charts.elim (fun eW normalCharts => ?_)
+      refine normalCharts.elim (fun _ localData => ?_)
+      have frames := localData.1
+      refine localData.2.elim (fun hB₀ domains => ?_)
+      refine domains.elim (fun hDU chartFacts => ?_)
+      have regular := chartFacts.1
+      have hdim := chartFacts.2.1
+      let foot (x : ChartSpace) := μ b.val x
+      let anchorKernel (i : c) : Submodule ℝ StressModel := chartSourceSpace (J i)
+      let op (i : c) : Raw × ChartSpace → anchorKernel i →L[ℝ] Nrm (foot i.val.val.2).1.1 :=
+        chartFunction (regular i).1
+      have onto (i : c) : Surjective (op i i.val.val) := hB₀ i
+      let read (i : c) := chartFunction (regular i).2.2.2.2.1
+      have readEq (i : c) : Graph ord radius B foot i.val.val (anchorKernel i) (op i) (onto i)=read i := by
+        as_aux_lemma =>
+          funext p
+          apply Prod.ext
+          · rfl
+          · funext l
+            simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply] <;> rfl
+      have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
+        as_aux_lemma =>
+          refine usePatchConditions (X := ↥(anchorKernel i)) (Y := ↥(Nrm (foot i.val.val.2).1.1))
+            (I := Raw × ChartSpace) (T := op i) (V := patch i) (U := univ ×ˢ U i)
+            (c := i.val.val) (onto := onto i) (regular i) ?_
+          intro opSmooth hopen hcenter hpivot hsmooth hder hker
+          refine ⟨{
+            domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
+            mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
+            within_support := fun p hp => (hDU i hp).2,
+            anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
+            mark_smooth := ((μSm b.val).2).mono (hU i),
+            mark_section := fun x hx => localSectionAtMaterialMark (n := n) b.val x (hU i hx),
+            ambient := fun x hx => ((trivializationAt SF (fun t : M => Old t) b.val.2).continuousLinearEquivAt
+              ℝ (foot x).1.1 (hU i hx).2).trans I₀,
+            ambient_eq := fun _ _ _ => rfl,inclusion := J i,inclusion_smooth := (frames i).2.2.1,
+            heldCoord := fun x hx => (eW i x hx).toLinearEquiv.trans (castHeld ord (foot x)),
+            inclusion_eq := (frames i).2.2.2.1,
+            compression := op i,center_onto := onto i,compression_smooth := opSmooth,
+            pivot := ?_,kernel_eq := ?_,dim := ?_,smooth := ?_,submersive := ?_ },rfl,rfl⟩
+          · exact hpivot
+          · intro p hp
+            exact mapThroughCoordinates (eW i p.2 (hDU i hp).2).toLinearEquiv (castHeld ord (foot p.2))
+              (hker p hp) (material_signed_kernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+                ord radius B allNormal p.1 (foot p.2))
+          · exact hdim i
+          · exact transportReadCondition (readEq i) (fun F => smoothChartRead F (patch i)) hsmooth
+          · exact transportReadCondition (readEq i) (fun F => chartReadSubmersion F (patch i)) hder
+      exact collectPatches hc.to_subtype (fun p : Patch ord radius B foot => p.source)
+        (fun p => p.support) U patch hu hU make
 
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
