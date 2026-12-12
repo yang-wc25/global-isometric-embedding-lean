@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
 import CriticalEmbedding.Endpoint.FundedPairInvoices
 import CriticalEmbedding.Coefficients.NativeMovingKernelAtlas
 import CriticalEmbedding.Coefficients.OriginalHeldPencil
@@ -622,5 +623,58 @@ theorem smooth_reference_transport
       (d:=d) (ds:=ds) (sf:=sf) (C:=C) (code:=code) (ε:=ε) (δ:=δ) (f:=f)
       y r t hlist hpub hread
 
+
+variable {g g₀ : CriticalEmbedding.Reference.Draft.Metric n M} {h₇ : 7≤n}
+  {height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)} {s : ℝ} {dist : M → M → ℝ} {cb db : ℝ}
+  {lim : M → ReferenceAmbient n}
+
+/-- A change of scalar encoding keeps every signed form, every history
+debit and all four harmonic columns on the original material solution. -/
+theorem regular_history_inputs
+    {ψ₀ : DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n)) → Fin 2 → M → ℝ}
+    (hds : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ₀ ε Φ)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    ∃ y : «D».Inputs → M → ℝ,
+      let r : OldLine n → M → ℝ := fun _ _ => 1
+      let t : Fin 2 → M → ℝ := fun _ _ => 1
+      let base := fun (x : M) (i : Fin (bCount+1)) => restoredScalarList pos (fundedTorusAxis n) z m «D».name r t y i x
+      (∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (y j)) ∧
+      WholePaymentFirsts.{_,0,0} «D» z m y sf d ds C code ψ₀ ε (solvedScalarFamily (nativeMeasuring «D») ds base ε) ∧
+      HistoryCoordinates.solvedWindow «D» y z m r t d ds δ C code ε ∧
+      HistoryCoordinates.GraphDebitPrices «D» y z m r sf t d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields ∧
+      ∀ B' : M×ℝ → Arr,
+        SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B' →
+        SliceCoordinates.NativePhysicalSprayAt «D» y z m r sf t d ds ε δ C code (f:=f) orderₚ radius₁ B' := by
+  classical
+  have hOld (l : OldLine n) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (installedOptionalScalar «D» raw z l) :=
+    (prices (fun _ => 0) 0 0 1 zero_lt_one).1.residualPhase l (Finset.mem_univ _)
+  obtain ⟨y,hy,firsts₂,hlist,held,receipts,carry⟩ := smooth_reference_transport
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (C:=C) (code:=code) (ε:=ε) (δ:=δ) (ψ₀:=ψ₀) (χ:=χ) (weight:=weight)
+    (weak:=weak) (fields:=fields) (f:=f) hds (@firsts) solved.2.1 solved.2.2 hOld
+  refine ⟨y,?_⟩
+  intro r t base
+  refine ⟨hy,@firsts₂,?_,?_,carry⟩
+  · refine ⟨?_,?_,?_⟩
+    · intro k
+      rw [held k]
+      exact solved.1 k
+    · dsimp only [r,t]
+      rw [hlist]
+      exact solved.2.1
+    · dsimp only [r,t]
+      rw [hlist]
+      exact solved.2.2
+  · intro ratios p t₀ cost hc
+    have hdebit : HistoryCoordinates.innerDebit «D» y z m r sf t d ds ε δ C code χ weight weak fields
+          (fun _ _ => 1) ratios p t₀ cost =
+        HistoryCoordinates.innerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
+          (fun _ _ => 1) ratios p t₀ cost :=
+      receipts ratios p t₀ cost
+    dsimp only
+    rw [hdebit]
+    exact prices ratios p t₀ cost hc
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ParameterTransport
