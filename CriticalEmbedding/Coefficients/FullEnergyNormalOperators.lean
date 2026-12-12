@@ -623,7 +623,7 @@ private abbrev orientationFieldsOfCover {B X I : Type}
   domainLaw := fun T => dom T.domain
   readingLaw := reads
 
-private abbrev normalNativeFields : NormalOrientationFields :=
+private def normalNativeFields : NormalOrientationFields :=
   orientationFieldsOfCover (B := ↥Disc) (X := Mk) (I := Mk)
     (L := fun m₀ : Mk => ↥(Orientation m₀))
     (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
@@ -639,10 +639,15 @@ local notation "roomFields" => normalNativeFields (M := M) (n := n) (pos := pos)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H
 
+-- During automatic recursor, SizeOf and injectivity generation only
+-- the eight field types are needed. Avoid expanding the energy atlas.
+section
+attribute [local irreducible] normalNativeFields
+
 /-- All entries are supplied together by the original regular-energy
 generator cover. The last coordinate identity is imposed at each
 point of the chart domain. -/
-structure FullRoomOrientation where
+structure FullRoomOrientation : Type where
   atlas : (roomFields).atlasType
   coefficient : (roomFields).coefficientType
   cover : (roomFields).coverType atlas
@@ -651,6 +656,10 @@ structure FullRoomOrientation where
   primitive : (roomFields).primitiveLaw atlas coefficient cover
   domain : (roomFields).domainLaw atlas
   read : (roomFields).readingLaw atlas
+
+end
+
+attribute [reducible] normalNativeFields
 
 local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames L

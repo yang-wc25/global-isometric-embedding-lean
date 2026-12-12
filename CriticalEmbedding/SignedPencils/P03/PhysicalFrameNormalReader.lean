@@ -15,6 +15,14 @@ def physicalFrameNormalReader (S : Submodule ℝ (Eu N)) (e : Eu L ≃ₗᵢ[ℝ
     Eu N →L[ℝ] Eu L :=
   e.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp S.orthogonalProjectionOnto
 
+/-- Reading a normal vector in the ambient space agrees with applying the
+inverse frame to that same vector in the normal fiber. -/
+theorem physicalFrameNormalReader_apply_subtype (S : Submodule ℝ (Eu N))
+    (e : Eu L ≃ₗᵢ[ℝ] S) (u : S) :
+    physicalFrameNormalReader S e (u : Eu N) = e.symm u := by
+  change e.symm (S.orthogonalProjectionOnto (u : Eu N)) = e.symm u
+  exact congrArg e.symm (S.orthogonalProjectionOnto_mem_subspace_eq_self u)
+
 theorem physicalFrameNormalReader_eq_sum (S : Submodule ℝ (Eu N)) (e : Eu L ≃ₗᵢ[ℝ] S) :
     physicalFrameNormalReader S e = ∑ i : Fin L,
       InnerProductSpace.rankOne ℝ (EuclideanSpace.basisFun (Fin L) ℝ i)
@@ -75,4 +83,5 @@ theorem physicalFrameNormalReader_differentiableAt (S : Z → Submodule ℝ (Eu 
 
 end CriticalEmbedding.SignedPencils.P03
 
+#print axioms CriticalEmbedding.SignedPencils.P03.physicalFrameNormalReader_apply_subtype
 #print axioms CriticalEmbedding.SignedPencils.P03.physicalFrameNormalReader_smooth

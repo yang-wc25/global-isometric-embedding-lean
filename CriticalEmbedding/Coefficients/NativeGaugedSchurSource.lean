@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMarkedSchurCharts
+import CriticalEmbedding.SignedPencils.P03.RawSchurGraphElection
 
 /-! # The original augmented parameter for ordered Schur incidences
 
@@ -9,6 +10,7 @@ derivatives, while retaining the same material mark and directions.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -39,23 +41,32 @@ private theorem gaugeInputs_smoothAt (F : Q×B → Slope K H × V) (x : Source (
   have e := d.comp x ((contDiffAt_fst.fst).prodMk (contDiffAt_snd.fst))
   exact (contDiffAt_snd.fst.prodMk e.snd).prodMk ((e.fst.prodMk contDiffAt_fst.snd).prodMk contDiffAt_snd.snd)
 
+private theorem epiFromGaugeDerivative {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {f : X → Y} {L : X →L[ℝ] Y} {x : X} (d : HasFDerivAt f L x) (h : Surjective L) :
+    Surjective (fderiv ℝ f x) := by
+  rw [d.fderiv]
+  exact h
+
 private theorem gaugeInputs_epi (F : Q×B → Slope K H × V) (x : Source (Q := Q) (B := B) («D» := «D») (K := K))
     (d : DifferentiableAt ℝ F (x.1.1,x.2.1)) (epi : Surjective (fderiv ℝ (fun q => F (q,x.2.1)) x.1.1)) :
     Surjective (fderiv ℝ (gaugeInputs («D» := «D») F) x) := by
   let y := (x.1.1,x.2.1)
   let T := fderiv ℝ F y
-  have partial := (d.hasFDerivAt.comp x.1.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) x.1.1 x.2.1)).fderiv
+  have rawDerivative : fderiv ℝ (fun q => F (q,x.2.1)) x.1.1 = T.comp (ContinuousLinearMap.inl ℝ Q B) :=
+    (d.hasFDerivAt.comp x.1.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) x.1.1 x.2.1)).fderiv
   have raw : ∀ v : Slope K H × V,∃ q,T (q,0)=v := by
     intro v
     obtain ⟨q,h⟩ := epi v
-    exact ⟨q,by simpa only [partial] using h⟩
-  let df := (hasFDerivAt_fst (𝕜 := ℝ) x)
-  let ds := (hasFDerivAt_snd (𝕜 := ℝ) x)
+    rw [rawDerivative] at h
+    exact ⟨q,h⟩
+  let A := Q × Gauge K
+  let B' := B × «D»
+  have df : HasFDerivAt (Prod.fst : A × B' → A) (ContinuousLinearMap.fst ℝ A B') x := hasFDerivAt_fst
+  have ds : HasFDerivAt (Prod.snd : A × B' → B') (ContinuousLinearMap.snd ℝ A B') x := hasFDerivAt_snd
   have g := d.hasFDerivAt.comp x (df.fst.prodMk ds.fst)
   have all := (ds.fst.prodMk g.snd).prodMk ((g.fst.prodMk df.snd).prodMk ds.snd)
-  change Surjective (fderiv ℝ (fun x : Source (Q := Q) (B := B) («D» := «D») (K := K) =>
-    ((x.2.1,(F (x.1.1,x.2.1)).2),((F (x.1.1,x.2.1)).1,x.1.2),x.2.2)) x)
-  rw [all.fderiv]
+  refine epiFromGaugeDerivative all ?_
   rintro ⟨⟨m,v⟩,⟨t,g⟩,dir⟩
   obtain ⟨q,hq⟩ := raw ((t,v)-T (0,m))
   have hit : T (q,m)=(t,v) := by
@@ -76,20 +87,22 @@ private theorem kernelGaugeLift_smooth :
 
 private theorem gaugeLift_smooth :
     ContDiff ℝ ∞ (gaugeLift (B := B) (V := V) (K := K) (H := H) («D» := «D»)) :=
-  contDiff_fst.prodMk ((kernelGaugeLift_smooth.comp (contDiff_fst.comp contDiff_snd)).prodMk
+  contDiff_fst.prodMk (((kernelGaugeLift_smooth (K := K) (H := H)).comp (contDiff_fst.comp contDiff_snd)).prodMk
     (contDiff_snd.comp contDiff_snd))
 
 private theorem gaugeLift_epi (x : SplitSource (B := B) (V := V) (K := K) (H := H) («D» := «D»))
     (hg : x.2.1.2.IsInvertible) : Surjective (fderiv ℝ gaugeLift x) := by
   let f := fun t : Slope K H×Gauge K => liftedKernelGraphFrame t.1 t.2
   have epi : Surjective (fderiv ℝ f x.2.1) :=
-    liftedKernelGraphFrame_parameter_submersion (fun t : Slope K H => t) x.2.1.1 differentiableAt_id
+    liftedKernelGraphFrame_parameter_submersion (id : Slope K H → Slope K H) x.2.1.1 differentiableAt_id
       (by rw [fderiv_id]; exact surjective_id) x.2.1.2 hg
   have d := (kernelGaugeLift_smooth (K := K) (H := H)).differentiable (by simp) x.2.1
-  have all := (hasFDerivAt_fst (𝕜 := ℝ) x).prodMk
-    ((d.hasFDerivAt.comp x (hasFDerivAt_snd (𝕜 := ℝ) x).fst).prodMk (hasFDerivAt_snd (𝕜 := ℝ) x).snd)
-  change Surjective (fderiv ℝ (fun t => (t.1,f t.2.1,t.2.2)) x)
-  rw [all.fderiv]
+  let A := B × V
+  let B' := (Slope K H × Gauge K) × «D»
+  have df : HasFDerivAt (Prod.fst : A × B' → A) (ContinuousLinearMap.fst ℝ A B') x := hasFDerivAt_fst
+  have ds : HasFDerivAt (Prod.snd : A × B' → B') (ContinuousLinearMap.snd ℝ A B') x := hasFDerivAt_snd
+  have all := df.prodMk ((d.hasFDerivAt.comp x ds.fst).prodMk ds.snd)
+  refine epiFromGaugeDerivative all ?_
   rintro ⟨m,t,dir⟩
   obtain ⟨k,hk⟩ := epi t
   exact ⟨(m,k,dir),Prod.ext rfl (Prod.ext hk rfl)⟩
@@ -115,6 +128,60 @@ theorem jointMaterialSchurInput_submersion (F : Q×B → Slope K H × V)
     from fderiv_comp x d₁ d₀]
   exact (gaugeLift_epi (gaugeInputs F x) hg).comp (gaugeInputs_epi F x (d.differentiableAt (by simp)) epi)
 
+private theorem jointInputInCoordinates {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (F : Q × B → Slope K H × V) (U : Set (Q × B))
+    (e : Lifted (B := B) (V := V) (K := K) (H := H) («D» := «D») ≃L[ℝ] T)
+    (op : IsOpen U) (sm : ContDiffOn ℝ ∞ F U)
+    (sub : ∀ p ∈ U, Surjective (fderiv ℝ (fun q => F (q,p.2)) p.1)) :
+    let A := {x : Source (Q := Q) (B := B) (K := K) («D» := «D») |
+      (x.1.1,x.2.1) ∈ U ∧ x.1.2.IsInvertible}
+    let χ := fun x => e (jointMaterialSchurInput («D» := «D») F x)
+    ContDiffOn ℝ ∞ χ A ∧ ∀ x ∈ A, Surjective (fderiv ℝ χ x) := by
+  intro A χ
+  have point (x : Source (Q := Q) (B := B) (K := K) («D» := «D»)) (hx : x ∈ A) :
+      ContDiffAt ℝ ∞ F (x.1.1,x.2.1) := sm.contDiffAt (op.mem_nhds hx.1)
+  constructor
+  · intro x hx
+    exact (e.contDiff.contDiffAt.comp x (jointMaterialSchurInput_smooth F x (point x hx))).contDiffWithinAt
+  · intro x hx
+    have d := (jointMaterialSchurInput_smooth F x (point x hx)).differentiableAt (by simp)
+    have df := (e.toContinuousLinearMap.hasFDerivAt.comp x d.hasFDerivAt).fderiv
+    change Surjective (fderiv ℝ (e.toContinuousLinearMap ∘ jointMaterialSchurInput («D» := «D») F) x)
+    rw [df]
+    exact e.surjective.comp (jointMaterialSchurInput_submersion F x (point x hx) (sub _ hx.1) hx.2)
+
+private def gaugedFrameCoordinates {L W X : Type*}
+    [AddCommGroup L] [Module ℝ L] [AddCommGroup W] [Module ℝ W]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (G : ℕ) (e : K ≃ₗ[ℝ] L) (j : (K × H) ≃ₗ[ℝ] W) :=
+  letI : FiniteDimensional ℝ L := FiniteDimensional.of_surjective e.toLinearMap e.surjective
+  letI : FiniteDimensional ℝ W := FiniteDimensional.of_surjective j.toLinearMap j.surjective
+  let toAlg := (LinearMap.toContinuousLinearMap :
+    (K →ₗ[ℝ] K × H) ≃ₗ[ℝ] (K →L[ℝ] K × H)).symm
+  let frame := (toAlg.trans ((e.arrowCongr j).trans
+    (cubicKernelCoordinatesEquiv (L →ₗ[ℝ] W)))).toContinuousLinearEquiv
+  let dirs := (LinearEquiv.piCongrRight
+    (fun _ : Fin G => cubicKernelCoordinatesEquiv X)).toContinuousLinearEquiv
+  (ContinuousLinearEquiv.refl ℝ B).prodCongr (frame.prodCongr dirs)
+
+private theorem gaugeCenterEq {A W : Type*} [AddCommGroup A] [Module ℝ A]
+    [AddCommGroup W] [Module ℝ W] (T : A →ₗ[ℝ] W) (U : Submodule ℝ W)
+    (e : A ≃ₗ[ℝ] U) (he : ∀ x, T x = (e x : W)) :
+    T.comp e.symm.toLinearMap = U.subtype :=
+  LinearMap.ext fun y => (he (e.symm y)).trans
+    (congrArg (fun w : U => (w : W)) (e.apply_symm_apply y))
+
+private theorem gaugeColumnOfCoordinates {A Z W Y : Type*}
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup Z] [Module ℝ Z] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
+    [AddCommMonoid Y] [Module ℝ Y]
+    (T : A →ₗ[ℝ] Z) (e : Z ≃ₗ[ℝ] W) (F : Z →ₗ[ℝ] Y)
+    (c : CubicKernelCoordinates (A →ₗ[ℝ] W))
+    (hc : c = cubicKernelCoordinatesEquiv _ (e.toLinearMap.comp T)) :
+    F.comp T = (F.comp e.symm.toLinearMap).comp ((cubicKernelCoordinatesEquiv _).symm c) := by
+  rw [hc, LinearEquiv.symm_apply_apply]
+  exact LinearMap.ext fun a => (congrArg F (e.symm_apply_apply (T a))).symm
+
 end Gauges
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -130,6 +197,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -211,7 +280,6 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
@@ -228,6 +296,11 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 100000
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -239,7 +312,8 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -251,6 +325,44 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
+
+private local instance gaugeSubspaceNorm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (U : Submodule ℝ X) : NormedSpace ℝ U := inferInstance
+
+private local instance gaugeSubspaceFinite {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] (U : Submodule ℝ X) : FiniteDimensional ℝ U := inferInstance
+
+private local instance gaugeKernelSpace : NormedSpace ℝ ↥(ModelKer P) :=
+  gaugeSubspaceNorm (X := ↥P.domain) (ModelKer P)
+
+private local instance gaugeKernelFinite : FiniteDimensional ℝ ↥(ModelKer P) :=
+  gaugeSubspaceFinite (X := ↥P.domain) (ModelKer P)
+
+-- Only the graph of the raw compression is used here. The high-rank
+-- exceptional-set argument for ordered tuples is independent of this chart.
+private def MaterialKernelPatch.gaugeOrderedFrame (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
+    ModelKer P →ₗ[ℝ] Forms b P s :=
+  let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
+  let T₀ := supportedKernelParametrization (BaseOp P) P.center_onto
+    (P.compression (materialRawDecode (n := n) q,s.1))
+  (P.formEquiv b s hs).toLinearMap.comp T₀.toLinearMap
+
+private theorem MaterialKernelPatch.gaugeOrderedFrame_image (q : Parameter) (s : Point P)
+    (hq : (q,s.1)∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
+    let C₀ := P.cubicCompression b q s hs imm
+    let T := P.gaugeOrderedFrame b q s hq
+    Injective T ∧ T.range=C₀.ker := by
+  intro hs C₀ T
+  constructor
+  · exact (P.formEquiv b s hs).injective.comp
+      (CriticalEmbedding.Phase1.kernelParametrization_leftInverse (BaseOp P) P.center_onto
+        (P.compression (materialRawDecode (n := n) q,s.1))).injective
+  · let T₀ := supportedKernelParametrization (P.compression P.center) P.center_onto
+      (P.compression (materialRawDecode (n := n) q,s.1))
+    refine (LinearMap.range_comp T₀.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
+    exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
+      (P.cubicCompression_ker b q s hs imm).symm
 
 abbrev MaterialKernelPatch.schurAugmentedSource (G : ℕ) :=
   (Parameter × (ModelKer P →L[ℝ] ModelKer P)) × (ChartSpace × (Fin G → Cov))
@@ -267,27 +379,27 @@ theorem MaterialKernelPatch.augmentedDomain_open (G : ℕ) : IsOpen (P.augmented
 
 def MaterialKernelPatch.augmentedGaugeFrame {G : ℕ} (x : P.schurAugmentedSource G)
     (h : x∈P.augmentedDomain G) : ModelKer P →ₗ[ℝ] Forms b P (P.augmentedMark x) :=
-  (P.registeredOrderedFrame b x.1.1 (P.augmentedMark x) h.1).comp x.1.2.toLinearMap
+  (P.gaugeOrderedFrame b x.1.1 (P.augmentedMark x) h.1).comp x.1.2.toLinearMap
 
 private theorem MaterialKernelPatch.augmentedGaugeFrame_image {G : ℕ} (x : P.schurAugmentedSource G)
     (h : x∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
     let m := P.augmentedMark x
-    let hs := P.within_support (materialRawDecode x.1.1,x.2.1) h.1
+    let hs := P.within_support (materialRawDecode (n := n) x.1.1,x.2.1) h.1
     let C₀ := P.cubicCompression b x.1.1 m hs imm
     let T := P.augmentedGaugeFrame b x h
     Injective T ∧ T.range=C₀.ker := by
   intro m hs C₀ T
-  obtain ⟨injective,eq⟩ := P.registeredOrderedFrame_image b x.1.1 m h.1 imm
+  obtain ⟨injective,eq⟩ := P.gaugeOrderedFrame_image b x.1.1 m h.1 imm
   obtain ⟨gauge,hg⟩ := h.2
   have sur : Surjective x.1.2 := hg ▸ gauge.surjective
   have mono : Injective x.1.2 := hg ▸ gauge.injective
   refine ⟨injective.comp mono,?_⟩
-  change ((P.registeredOrderedFrame b x.1.1 m h.1).comp x.1.2.toLinearMap).range=_
+  change ((P.gaugeOrderedFrame b x.1.1 m h.1).comp x.1.2.toLinearMap).range=_
   exact (LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr sur)).trans eq
 
 def MaterialKernelPatch.augmentedKernelEquiv {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
-    let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+    let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
     ModelKer P ≃ₗ[ℝ] (P.cubicCompression b x₀.1.1 (P.augmentedMark x₀) hs imm).ker :=
   let cert := P.augmentedGaugeFrame_image b x₀ h₀ imm
   (LinearEquiv.ofInjective (P.augmentedGaugeFrame b x₀ h₀) cert.1).trans (LinearEquiv.ofEq _ _ cert.2)
@@ -295,16 +407,12 @@ def MaterialKernelPatch.augmentedKernelEquiv {G : ℕ} (x₀ : P.schurAugmentedS
 private def MaterialKernelPatch.augmentedFrameCoordinates {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :=
   let s₀ := P.augmentedMark x₀
-  let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+  let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
   let W := Forms b P s₀
   let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let e := P.augmentedKernelEquiv b x₀ h₀ imm
   let j := (Split P).toLinearEquiv.trans (P.formEquiv b s₀ hs)
-  let toAlg := (LinearMap.toContinuousLinearMap :
-    (ModelKer P →ₗ[ℝ] ModelKer P×(ModelKer P)ᗮ) ≃ₗ[ℝ] (ModelKer P →L[ℝ] ModelKer P×(ModelKer P)ᗮ)).symm
-  let frame := (toAlg.trans ((e.arrowCongr j).trans (cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] W)))).toContinuousLinearEquiv
-  let dirs := (LinearEquiv.piCongrRight (fun _ : Fin G => cubicKernelCoordinatesEquiv Cov)).toContinuousLinearEquiv
-  (ContinuousLinearEquiv.refl ℝ (Point P)).prodCongr (frame.prodCongr dirs)
+  gaugedFrameCoordinates (B := Point P) (X := Cov) (W := ↥W) (L := ↥C₀.ker) G e j
 
 /-- Centered coordinates for the entire moving incidence. Its one
 source is physical raw, gauge, material chart point, and all directions. -/
@@ -312,40 +420,28 @@ def MaterialKernelPatch.augmentedSchurReadout {G : ℕ} (x₀ : P.schurAugmented
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) (x : P.schurAugmentedSource G) :=
   P.augmentedFrameCoordinates b x₀ h₀ imm (jointMaterialSchurInput P.rawRead x)
 
+private local instance augmentedSourceModule (G : ℕ) : Module ℝ (P.schurAugmentedSource G) :=
+  (inferInstance : NormedSpace ℝ (P.schurAugmentedSource G)).toModule
+
 theorem MaterialKernelPatch.augmentedSchurReadout_regular {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
     let F := P.augmentedSchurReadout b x₀ h₀ imm
     ContDiffOn ℝ ∞ F (P.augmentedDomain G) ∧ ∀ x∈P.augmentedDomain G,Surjective (fderiv ℝ F x) := by
   intro F
-  let e := P.augmentedFrameCoordinates b x₀ h₀ imm
-  obtain ⟨op,sm,sub⟩ := P.raw_submersion
-  have point (x : P.schurAugmentedSource G) (hx : x∈P.augmentedDomain G) :=
-    sm.contDiffAt (op.mem_nhds hx.1)
-  constructor
-  · intro x hx
-    exact (e.contDiff.contDiffAt.comp x (jointMaterialSchurInput_smooth P.rawRead x (point x hx))).contDiffWithinAt
-  · intro x hx
-    have d := (jointMaterialSchurInput_smooth P.rawRead x (point x hx)).differentiableAt (by simp)
-    have df := (e.toContinuousLinearMap.hasFDerivAt.comp x d.hasFDerivAt).fderiv
-    change Surjective (fderiv ℝ (fun t : P.schurAugmentedSource G => e (jointMaterialSchurInput P.rawRead t)) x)
-    rw [df]
-    exact e.surjective.comp (jointMaterialSchurInput_submersion P.rawRead x (point x hx) (sub _ hx.1) hx.2)
+  exact jointInputInCoordinates P.rawRead P.rawSource (P.augmentedFrameCoordinates b x₀ h₀ imm)
+    P.raw_submersion.1 P.raw_submersion.2.1 P.raw_submersion.2.2
 
 theorem MaterialKernelPatch.augmentedSchurReadout_center {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
     let s₀ := P.augmentedMark x₀
-    let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+    let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
     let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
     P.augmentedSchurReadout b x₀ h₀ imm x₀=(s₀,cubicKernelCoordinatesEquiv _ C₀.ker.subtype,
       fun i => cubicKernelCoordinatesEquiv Cov (x₀.2.2 i)) := by
   intro s₀ hs C₀
   let e := P.augmentedKernelEquiv b x₀ h₀ imm
-  have same : (P.augmentedGaugeFrame b x₀ h₀).comp e.symm.toLinearMap=C₀.ker.subtype := by
-    ext1 y
-    obtain ⟨x,rfl⟩ := e.surjective y
-    change P.augmentedGaugeFrame b x₀ h₀ (e.symm (e x))=(e x : Forms b P s₀)
-    rw [e.symm_apply_apply]
-    rfl
+  have same := gaugeCenterEq (W := ↥(Forms b P s₀))
+    (P.augmentedGaugeFrame b x₀ h₀) C₀.ker e (fun _ => rfl)
   exact Prod.ext rfl (Prod.ext (congrArg (cubicKernelCoordinatesEquiv _) same) rfl)
 
 /-- Express the physical gauged frame at every nearby source point in
@@ -356,20 +452,18 @@ theorem MaterialKernelPatch.augmentedSchurReadout_column {G : ℕ} (x₀ : P.sch
     (x : P.schurAugmentedSource G) (hx : x∈P.augmentedDomain G) :
     let s₀ := P.augmentedMark x₀
     let m := P.augmentedMark x
-    let hs := P.within_support (materialRawDecode x₀.1.1,x₀.2.1) h₀.1
+    let hs := P.within_support (materialRawDecode (n := n) x₀.1.1,x₀.2.1) h₀.1
     let e := P.augmentedKernelEquiv b x₀ h₀ imm
     let χ := P.augmentedSchurReadout b x₀ h₀ imm
     (Forms b P m).subtype.comp ((P.augmentedGaugeFrame b x hx).comp e.symm.toLinearMap)=
       (P.movingSchurEmbedding b s₀ hs m).comp ((cubicKernelCoordinatesEquiv _).symm (χ x).2.1) := by
   intro s₀ m hs e χ
-  let j := (Split P).toLinearEquiv.trans (P.formEquiv b s₀ hs)
+  let W := Forms b P s₀
+  let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
   let lifted := liftedKernelGraphFrame (P.rawRead (x.1.1,x.2.1)).1 x.1.2
-  have frame : (χ x).2.1=cubicKernelCoordinatesEquiv _ ((j.toLinearMap.comp lifted.toLinearMap).comp e.symm.toLinearMap) := rfl
-  rw [frame,LinearEquiv.symm_apply_apply]
-  ext1 a
-  let t := Split P (lifted (e.symm a))
-  change P.materialForm b m t=P.materialForm b m ((P.formEquiv b s₀ hs).symm (P.formEquiv b s₀ hs t))
-  rw [LinearEquiv.symm_apply_apply]
+  let T := ((Split P).toLinearEquiv.toLinearMap.comp lifted.toLinearMap).comp e.symm.toLinearMap
+  exact gaugeColumnOfCoordinates (A := ↥C₀.ker) (W := ↥W) (Z := ↥P.domain)
+    T (P.formEquiv b s₀ hs) (P.materialForm b m) (χ x).2.1 rfl
 
 end Patch
 
