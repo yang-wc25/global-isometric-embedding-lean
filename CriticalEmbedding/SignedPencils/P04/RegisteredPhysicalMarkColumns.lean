@@ -98,8 +98,8 @@ theorem registered_carried_optional_primitive
       change originalMaskedSquareEntry (terminalCovectorBasis b)
         (fun j : ↥four.residual => fderiv ℝ (F.read (F.residualRow j)) x)
         (fun j : ↥four.residual => mask j) l h • (basis x).symm
-          (B l x (fourHarmonicAccelerationColumn ((F.read (F.residualRow l) x / (w.scale:ℝ) : ℝ) : Real.Angle))) = term l
-      simp only [term,originalMaskedSquareEntry,β,G,angle,hφ]
+          (B l x (fourHarmonicAccelerationColumn (((w.scale:ℝ)⁻¹ • F.read (F.residualRow l) x : ℝ) : Real.Angle))) = term l
+      simp only [term,originalMaskedSquareEntry,β,G,angle,hφ,smul_eq_mul,div_eq_inv_mul]
     _ = ∑ j, term j := Finset.sum_coe_sort Finset.univ term
 
 /-- Restrict the physical column sum to the chart and torus mark in the
