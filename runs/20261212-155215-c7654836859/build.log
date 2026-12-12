@@ -1,0 +1,745 @@
+$ lake build CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum
+[exit=1 duration=61.6s]
+⚠ [2372/2563] Replayed CriticalEmbedding.NewBatch06.GramSpectrum
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2815/2910] Replayed CriticalEmbedding.NewBatch06.GramTransport
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2822/2910] Replayed CriticalEmbedding.NewBatch06.Inertia
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.Signature` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2910] Replayed CriticalEmbedding.NewBatch06.ConjugateInertia
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.BilinearForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2910] Replayed CriticalEmbedding.SignedPencils.P04.BinaryCompatibility
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:93:0: 'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:94:0: 'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2826/2910] Replayed CriticalEmbedding.NewBatch06.TransversePlane
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2829/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalLeftRestriction
+warning: CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean: imports `Mathlib.LinearAlgebra.Matrix.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2831/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalRightIndependence
+warning: CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2832/2910] Replayed CriticalEmbedding.SignedPencils.P04.PolarizationDirections
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:64:0: 'CriticalEmbedding.SignedPencils.P04.exists_common_null_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:65:0: 'CriticalEmbedding.SignedPencils.P04.exists_separating_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:66:0: 'CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2833/2910] Replayed CriticalEmbedding.SignedPencils.P04.PositiveConeElection
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:72:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:73:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2834/2910] Replayed CriticalEmbedding.SignedPencils.P04.HermitianCrossing
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:70:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:71:0: 'CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2836/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalCrossingCertificate
+warning: CriticalEmbedding/NewBatch06/PhysicalCrossingCertificate.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2837/2910] Replayed CriticalEmbedding.NewBatch06.TransversePlaneRestriction
+warning: CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2857/2910] Replayed CriticalEmbedding.NewBatch06.QuadraticRatioBracket
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.NumberTheory.Real.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2858/2910] Replayed CriticalEmbedding.NewBatch06.SpectralCenter
+warning: CriticalEmbedding/NewBatch06/SpectralCenter.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2859/2910] Replayed CriticalEmbedding.NewBatch06.CrossingSpectralInputs
+warning: CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2868/2910] Replayed CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation
+warning: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:108:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2869/2910] Replayed CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
+warning: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean:49:0: 'CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean:50:0: 'CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2870/2910] Replayed CriticalEmbedding.SignedPencils.P04.CompatibilityNeighborhood
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean:109:0: 'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean:110:0: 'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2871/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalCompatibilityContinuation
+warning: CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2872/2910] Replayed CriticalEmbedding.SignedPencils.P04.PositivePhaseGraph
+warning: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:89:0: 'CriticalEmbedding.SignedPencils.P04.positive_position_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:90:0: 'CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2873/2910] Replayed CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal
+warning: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean: imports `Mathlib.LinearAlgebra.Matrix.ConjTranspose` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:105:0: 'CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2874/2910] Replayed CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean: imports `Mathlib.Analysis.Complex.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:60:0: 'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:61:0: 'CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2875/2910] Replayed CriticalEmbedding.SignedPencils.P04.ConjugatePlane
+warning: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:21:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:50:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.conjugate_closed_double`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:103:0: 'CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:104:0: 'CriticalEmbedding.SignedPencils.P04.doubled_phase_separating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:105:0: 'CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.phaseValue_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2877/2910] Replayed CriticalEmbedding.SignedPencils.P04.LagrangianExtension
+warning: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:116:0: 'CriticalEmbedding.SignedPencils.P04.exists_larger_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:117:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_lagrangian_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:118:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_interpolating_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2878/2910] Replayed CriticalEmbedding.SignedPencils.P04.MarkedPhasePivots
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:21:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:59:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:70:0: 'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:71:0: 'CriticalEmbedding.SignedPencils.P04.exists_marked_position_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:72:0: 'CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2879/2910] Replayed CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:18:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:32:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:37:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.phase_residual_compatible`:
+  [Fintype κ]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:65:0: 'CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:66:0: 'CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2880/2910] Replayed CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:59:0: 'CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2881/2910] Replayed CriticalEmbedding.SignedPencils.P04.SmoothPhaseGraph
+warning: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:98:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2882/2910] Replayed CriticalEmbedding.SignedPencils.P04.MarkedPhaseNeighborhood
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean:15:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.marked_transpose_compatible`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean:45:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2885/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalGramPersistence
+warning: CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2889/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalSpectralSmooth
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2890/2910] Replayed CriticalEmbedding.NewBatch06.PartialDerivativeFloor
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2891/2910] Replayed CriticalEmbedding.NewBatch06.InnerSpectralBracket
+warning: CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean: imports `Mathlib.Topology.Order.DenselyOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2895/2910] Replayed CriticalEmbedding.Stress.Phase1.TopologyChecks
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2896/2910] Replayed CriticalEmbedding.Installation.UniformMargins
+warning: CriticalEmbedding/Installation/UniformMargins.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/UniformMargins.lean:113:0: 'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformMargins.lean:114:0: 'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2897/2910] Replayed CriticalEmbedding.NewBatch06.PhysicalSpectralBounds
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2899/2910] Replayed CriticalEmbedding.NewBatch06.SmoothBracketTime
+warning: CriticalEmbedding/NewBatch06/SmoothBracketTime.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2901/2910] Replayed CriticalEmbedding.Correction.Phase1.AlgebraChecks
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2905/2910] Replayed CriticalEmbedding.NewBatch06.QuadraticDiophantine
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.Algebra.Polynomial.Degree.SmallDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.NumberTheory.Transcendental.Liouville.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2907/2910] Built CriticalEmbedding.Coefficients.NativePhysicalGradeBall (8.1s)
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:68:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:68:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:123:49: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:123:53: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:123:53: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:174:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_finite_grade_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean:175:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow.moving_centers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2908/2910] Built CriticalEmbedding.Coefficients.NativeGaussianCrossingRows (10s)
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:31:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Coefficients.NativeGaussianCrossingRows.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.openingReadTable_basis`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:118:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:120:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:122:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:124:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:165:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hb
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:140:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_original_crossing_rows`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:246:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.opening_gaussian_germs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:247:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_original_crossing_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean:248:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.buy_original_opened_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2909/2910] Built CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve (4.5s)
+warning: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:23:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.simple_at_irrational_ratio`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:41:68: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:43:22: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:41:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:43:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:179:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.crossing_coefficient_gain`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:249:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.buy_original_opening_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativeOriginalOpenedReserve.lean:250:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalOpeningReserve.to_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2910/2910] Building CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum (35s)
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.setup.json --json
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:11:32: unknown namespace `MeasureTheory`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:12:5: unknown namespace `CriticalEmbedding.NewBatch01`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:13:62: unknown namespace `MeasureTheory`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:15:25: unknown namespace `Bundle`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:16:5: unknown namespace `GlobalEmbedding.Paper.SymmetricSquareNorms`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:17:85: unknown namespace `Bundle`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:20:5: unknown namespace `SmallEndpoint`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:27:12: unknown namespace `AtlasParameterInstances`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:29:27: Unknown constant `squareSemi`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:31:4: failed to synthesize instance of type class
+  TopologicalSpace (V ⊗[ℝ] V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:31:14: Function expected at
+  symmetricSquareRelations
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  V
+
+Hint: The identifier `symmetricSquareRelations` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:33:24: Function expected at
+  SymmetricSquare
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  V
+
+Hint: The identifier `SymmetricSquare` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+warning: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:35:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:40:27: unexpected token '('; expected ']'
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:42:26: Unknown identifier `CriticalEmbedding.E` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:43:23: Unknown identifier `𝓘` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:43:24: unexpected token '('; expected command
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:44:24: Unknown identifier `VectorBundleCore.Fiber` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:45:24: Unknown identifier `ReferenceAmbient` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:46:27: Unknown identifier `Torus` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:47:25: Unknown identifier `Frequency` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:48:24: Unknown identifier `FourColumnFamily` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:49:61: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termOld` has not been implemented
+  Old
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:49:108: Unknown identifier `SymmetricSquare`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:50:57: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termOld` has not been implemented
+  Old
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:50:99: Unknown identifier `SymmetricSquare`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:51:64: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termOld` has not been implemented
+  Old
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:51:112: Unknown identifier `SymmetricSquare`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:53:37: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termModel` has not been implemented
+  Model
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:58:23: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termAmb` has not been implemented
+  Amb
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:53:49: Function expected at
+  NativeInventory
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  IM
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:54:51: Function expected at
+  NativeInteger
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:55:7: Function expected at
+  MasterChoices
+but this term has type
+  ?m.5
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:55:32: Function expected at
+  OldLine
+but this term has type
+  ?m.6
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:55:32: Function expected at
+  OldLine
+but this term has type
+  ?m.6
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:56:10: Function expected at
+  RetainedSite
+but this term has type
+  ?m.7
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:56:10: Function expected at
+  RetainedSite
+but this term has type
+  ?m.7
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:57:20: Function expected at
+  count
+but this term has type
+  ?m.8
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:57:36: Function expected at
+  colors
+but this term has type
+  ?m.9
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:57:81: Function expected at
+  colors
+but this term has type
+  ?m.9
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:58:54: Invalid argument name `E` for function
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:59:7: Function expected at
+  ContMDiffRiemannianMetric
+but this term has type
+  ?m.11
+
+Note: Expected a function because this term is being applied to the argument
+  IM
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:61:24: Unknown identifier `normalSpace` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:62:23: Unknown identifier `Probe` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:63:23: Unknown identifier `EnergyColumnSpace` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:64:24: Unknown identifier `M` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:65:26: Unknown identifier `PaidMark` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:66:25: Unknown identifier `originalIntegerHeld` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:67:23: Unknown identifier `kernelProbe` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:68:25: Unknown identifier `heldProjection` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:69:24: Unknown identifier `terminalSolvedScalars` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:70:25: Unknown identifier `ambientRead` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:71:28: Unknown identifier `UniformEndpoint` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:74:5: unknown namespace `CategoryTheory`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:75:12: unknown namespace `Manifold`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:77:26: Unknown identifier `Icc` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:78:29: Unknown identifier `M` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:80:40: expected token
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:81:36: Unknown identifier `n` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:82:33: Unknown identifier `n` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:83:25: Unknown identifier `fundedTorusAxis` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:84:25: Unknown identifier `fundedReceiver` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:85:24: Unknown identifier `terminalSolvedScalars` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:86:29: Unknown identifier `restoredMasterCode` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:88:27: Unknown constant `NewBatch05.realAngleChartedSpace`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:89:49: Function expected at
+  ChartedSpace
+but this term has type
+  ?m.54
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin p → EuclideanSpace ℝ (Fin 1))
+
+Hint: The identifier `ChartedSpace` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:90:2: Unknown identifier `freeFiniteProductChartedSpace`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:92:30: Unknown identifier `UnitModel.prod` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:92:46: unexpected token '('; expected command
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:93:23: Unknown identifier `IM.prod` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:93:32: unexpected token '('; expected command
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:94:25: Unknown identifier `sprayHeld` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:95:24: Unknown identifier `sprayRow` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:96:33: Unknown identifier `FourEnergy` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:97:22: Unknown identifier `sprayLabel` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:98:23: Unknown identifier `SmallEndpoint.weak` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:100:23: Unknown identifier `SymmetricSquare` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:101:59: Unknown identifier `Bundle.Trivial` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:103:51: Unknown identifier `n` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:105:37: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (n + 1).choose
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:107:34: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (Hold (sprayMark $ord $v)).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:108:26: Unknown identifier `MaterialKernelPatch` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:111:30: Unknown identifier `AllCoordinates` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:112:25: Unknown identifier `RetainedSite` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:113:28: Unknown identifier `NativeMainlineGeometry` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:114:24: Unknown identifier `OriginalOptionalFloor` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:118:5: unknown namespace `CriticalEmbedding.SignedPencils.P03`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:119:5: unknown namespace `SignedPencilScratch`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:120:12: unknown namespace `MeasureTheory`
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:122:44: Unknown identifier `n` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:124:8: unexpected token 'Patch'; expected command
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:126:33: Function expected at
+  OldLine
+but this term has type
+  x✝⁵
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:126:65: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termArr` has not been implemented
+  Arr
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:126:75: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termChartSpace` has not been implemented
+  ChartSpace
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:127:14: elaboration function for `_private.CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum.0.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.termPatch` has not been implemented
+  Patch
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:128:46: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (μ P.center.2).1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:130:30: Unknown identifier `P.compression` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:131:35: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (BaseOp$P).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:132:28: Unknown identifier `supportedRankKernelCoordinates` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:133:26: Unknown identifier `FourCompletionSlots` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:134:44: Unknown identifier `materialCubicHeld` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean:141:32: maximum number of errors (100; from option `maxErrors`) reached, exiting
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum
+error: build failed
