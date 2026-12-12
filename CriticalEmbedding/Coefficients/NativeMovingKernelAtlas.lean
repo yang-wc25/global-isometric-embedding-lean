@@ -303,8 +303,17 @@ private abbrev smoothChartRead {A V : Type*}
 private abbrev chartReadSubmersion {A T V : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
     (F : A × T → V) (U : Set (A × T)) : Prop :=
-  ∀ p∈U, let G := fun q => F (q,p.2)
-    HasFDerivAt G (fderiv ℝ G p.1) p.1 ∧ Surjective (fderiv ℝ G p.1)
+  ∀ p∈U,
+    let sliceRead := fun q => F (q,p.2)
+    HasFDerivAt sliceRead (fderiv ℝ sliceRead p.1) p.1 ∧ Surjective (fderiv ℝ sliceRead p.1)
+
+private theorem usePatchConditions {A₁ A₂ A₃ A₄ A₅ A₆ A₇ P : Prop}
+    (h : A₁ ∧ A₂ ∧ A₃ ∧ A₄ ∧ A₅ ∧ A₆ ∧ A₇)
+    (make : A₁ → A₂ → A₃ → A₄ → A₅ → A₆ → A₇ → P) : P :=
+  make h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2
+
+private theorem transportReadCondition {α : Type*} {x y : α} (e : x = y)
+    (P : α → Prop) (h : P y) : P x := e.symm ▸ h
 
 end ChartConditions
 
@@ -406,6 +415,7 @@ def NativeMovingKernelAtlas (ord : lo≤hi) (radius : OldLine n → M×ℝ → �
     ∀ b : ↥atlas,∃ (L : Type) (_ : Countable L) (charts : L → Patch ord radius B (μ b)),
       (⋃ i,(charts i).source)=Metric.ball (0:Raw) a ×ˢ U b ∧ ∀ i,(charts i).support ⊆ U b
 
+set_option maxHeartbeats 720000 in
 /-- Construct the finite atlas from the elected original field. This uses the
 physical mark theorem on the closed slab. Its countable charts retain the
 change of coordinates into the moving material held kernel. -/
@@ -508,7 +518,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       · funext l
         simp only [materialGraphRead,materialVelocity,Equiv.symm_apply_apply,read,angleRow,phaseOne] <;> rfl
     have make (i : c) : ∃ P : Patch ord radius B foot,P.source=patch i ∧ P.support=U i := by
-      obtain ⟨opSmooth,hopen,hcenter,hpivot,hsmooth,hder,hker⟩ := regular i
+      refine usePatchConditions (regular i) ?_
+      intro opSmooth hopen hcenter hpivot hsmooth hder hker
       refine ⟨{
         domain := anchorKernel i,center := i.val.val,source := patch i,support := U i,
         mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
@@ -528,11 +539,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         exact mapThroughCoordinates (eW i p.2 (hDU i hp).2).toLinearEquiv (castHeld ord (foot p.2))
           (hker p hp) (material_signed_kernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
             ord radius B allNormal p.1 (foot p.2))
-      · rw [readEq]
-        exact hsmooth
-      · intro p hp
-        rw [readEq]
-        exact hder p hp
+      · exact transportReadCondition (readEq i) (fun F => smoothChartRead F (patch i)) hsmooth
+      · exact transportReadCondition (readEq i) (fun F => chartReadSubmersion F (patch i)) hder
     exact collectPatches hc.to_subtype (fun p : Patch ord radius B foot => p.source)
       (fun p => p.support) U patch hu hU make
 
