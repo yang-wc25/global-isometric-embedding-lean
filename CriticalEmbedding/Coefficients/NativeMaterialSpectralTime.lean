@@ -1,6 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeFourPartStressModel
 import CriticalEmbedding.Coefficients.NativeFullShapePencilReadings
-import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
 import CriticalEmbedding.Coefficients.NativeNormalizedMaterialPhase
@@ -221,7 +219,7 @@ private theorem spectral_tangent_change {a c x : M} (ha : Anchored a x) (hc : An
 private theorem spectral_stress_change {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] (j : H ≃ₗ[ℝ] SF₁) {a c x : M} (ha : Anchored a x) (hc : Anchored c x)
     (v : StressCoordinateModel n) :
-    originalChartTensorEquiv j hc (originalStressFrame b a x ha v)=
+    pencilChartEquiv j hc (originalStressFrame b a x ha v)=
       chartMaterialStressFrame j b c ((NativeStress.coordinateEquiv b)
         ((TrS a).coordChangeL ℝ (TrS c) x ((NativeStress.coordinateEquiv b).symm v))) := by
   let ta := (TrS a).continuousLinearEquivAt ℝ x (spectral_stress_base ha)
@@ -232,7 +230,7 @@ private theorem spectral_stress_change {H : Type*} [NormedAddCommGroup H] [Inner
     DFunLike.congr_fun (Trivialization.comp_continuousLinearEquivAt_eq_coord_change (R:=ℝ) (TrS a) (TrS c)
       ⟨spectral_stress_base ha,spectral_stress_base hc⟩).symm _
   rw [eq,←chartMaterialStressFrame_original j b hc]
-  apply congrArg (originalChartTensorEquiv j hc)
+  apply congrArg (pencilChartEquiv j hc)
   change ta.symm (e.symm v)=tc.symm (e.symm (e (tc (ta.symm (e.symm v)))))
   rw [e.symm_apply_apply,tc.symm_apply_apply]
 
@@ -245,7 +243,7 @@ variable {S Y : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteD
     (j : S≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) {c x : M} (hx : x∈(extChartAt 𝓘(ℝ,CriticalEmbedding.E n) c).source)
 
 local notation "tangAt" => (chart_tangent_equiv hx).choose
-local notation "tenAt" => originalChartTensorEquiv j hx
+local notation "tenAt" => pencilChartEquiv j hx
 local notation "pullAt" a:arg => (a : StrongDual ℝ Model).comp (tangAt).toContinuousLinearMap
 
 
@@ -255,8 +253,8 @@ models. -/
 def originalStressChartChange {S₂ : Type*} [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂]
     [FiniteDimensional ℝ S₂] (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M}
     (hx₂ : x∈(extChartAt IM c₂).source) : S≃L[ℝ] S₂ :=
-  let e := originalChartTensorEquiv j hx
-  let e₂ := originalChartTensorEquiv j₂ hx₂
+  let e := pencilChartEquiv j hx
+  let e₂ := pencilChartEquiv j₂ hx₂
   let f : S≃ₗ[ℝ] S₂ := {
     toFun := fun v => e₂ (e.symm v)
     invFun := fun w => e (e₂.symm w)
@@ -270,8 +268,8 @@ theorem originalStressChartChange_original {S₂ : Type*} [NormedAddCommGroup S�
     [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
     (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M}
     (hx₂ : x∈(extChartAt IM c₂).source) (Q : Old x) :
-    originalStressChartChange j hx j₂ hx₂ (tenAt Q)=originalChartTensorEquiv j₂ hx₂ Q := by
-  change originalChartTensorEquiv j₂ hx₂ ((tenAt).symm (tenAt Q))=_
+    originalStressChartChange j hx j₂ hx₂ (tenAt Q)=pencilChartEquiv j₂ hx₂ Q := by
+  change pencilChartEquiv j₂ hx₂ ((tenAt).symm (tenAt Q))=_
   rw [(tenAt).symm_apply_apply]
 
 /-- The full pairing of the prescribed stress metric in these particular
@@ -331,7 +329,7 @@ theorem originalPrescribedStressMetric_change {S₂ : Type*} [NormedAddCommGroup
     (v w : S) :
     originalPrescribedStressMetric j₂ hx₂ g (originalStressChartChange j hx j₂ hx₂ v)
         (originalStressChartChange j hx j₂ hx₂ w)=originalPrescribedStressMetric j hx g v w := by
-  let t := originalChartTensorEquiv j₂ hx₂
+  let t := pencilChartEquiv j₂ hx₂
   change stressMetricForm g x (t.symm (t ((tenAt).symm v))) (t.symm (t ((tenAt).symm w)))=_
   simpa only [t.symm_apply_apply] using (originalPrescribedStressMetric_apply j hx g v w).symm
 
@@ -391,7 +389,7 @@ theorem originalPrescribedRow_change {S₂ Y₂ : Type*} [NormedAddCommGroup S�
     (j₂ : S₂≃ₗ[ℝ] SymmetricSquare Model) {c₂ : M} (hx₂ : x∈(extChartAt IM c₂).source)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (F : S→L[ℝ] Y) (G : S₂→L[ℝ] Y₂) (output : Y≃L[ℝ] Y₂)
-    (onto : Surjective F) (rows : ∀ Q:Old x,G (originalChartTensorEquiv j₂ hx₂ Q)=output (F (tenAt Q)))
+    (onto : Surjective F) (rows : ∀ Q:Old x,G (pencilChartEquiv j₂ hx₂ Q)=output (F (tenAt Q)))
     (T : StrongDual ℝ (Old x)) :
     let source := originalStressChartChange j hx j₂ hx₂
     let m₁ := originalPrescribedStressMetric j hx g
@@ -428,7 +426,7 @@ def originalMixedChartDemand (A V : StrongDual ℝ (TangentSpace IM x)) : Strong
     (V.comp (tangAt).symm.toContinuousLinearMap)
 
 theorem originalMixedChartDemand_original (A V : StrongDual ℝ (TangentSpace IM x)) (Q : Old x) :
-    originalMixedChartDemand j hx A V (tenAt Q)=originalPolarRow x A V Q := by
+    originalMixedChartDemand j hx A V (tenAt Q)=pencilPolarRow x A V Q := by
   have pull (u : StrongDual ℝ (TangentSpace IM x)) :
       (u.comp (tangAt).symm.toContinuousLinearMap).comp (tangAt).toContinuousLinearMap=u := by
     apply ContinuousLinearMap.ext
@@ -471,13 +469,13 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
     (onto : Surjective (F (φ y))) (A V : StrongDual ℝ (TangentSpace IM x))
     (right : V.comp (tangAt).symm.toContinuousLinearMap ∈
       (normedMixedStressPencil j (F (φ y)) (A.comp (tangAt).symm.toContinuousLinearMap)).ker) :
-    let t₂ := originalChartTensorEquiv j₂ hx₂
+    let t₂ := pencilChartEquiv j₂ hx₂
     let β := metricRowCoefficient metric (F (φ y)) (originalMixedChartDemand j hx A V)
     let γ := metricRowCoefficient metric₂ (G y) (originalMixedChartDemand j₂ hx₂ A V)
     γ.comp (L y).toContinuousLinearMap=β ∧
     ∀ (Q : Old x),tenAt Q∈(F (φ y)).ker → ∀ η,
       γ (fderiv ℝ G y η (t₂ Q))=β (fderiv ℝ F (φ y) (fderiv ℝ φ y η) (tenAt Q))-
-        originalPolarRow x A V (t₂.symm (fderiv ℝ (fun z => (E z).toContinuousLinearMap) y η (tenAt Q))) := by
+        pencilPolarRow x A V (t₂.symm (fderiv ℝ (fun z => (E z).toContinuousLinearMap) y η (tenAt Q))) := by
   intro t₂ β γ
   let T := originalMixedChartDemand j hx A V
   let T₂ := originalMixedChartDemand j₂ hx₂ A V
@@ -495,7 +493,7 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
     germ onto T T₂ same ann η ⟨tenAt Q,null⟩
   have point : E y (tenAt Q)=t₂ Q :=
     (congrArg (fun e : S≃L[ℝ] S₂ => e (tenAt Q)) center).trans (originalStressChartChange_original j hx j₂ hx₂ Q)
-  have corr : T₂ Δ=originalPolarRow x A V (t₂.symm Δ) := by
+  have corr : T₂ Δ=pencilPolarRow x A V (t₂.symm Δ) := by
     simpa only [t₂.apply_symm_apply] using originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ)
   change γ (fderiv ℝ G y η (E y (tenAt Q)))=
     β (fderiv ℝ F (φ y) (fderiv ℝ φ y η) (tenAt Q))-T₂ Δ at old
@@ -555,7 +553,7 @@ def originalSampleTables (metric : S≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin 
     (rowOp : S→L[ℝ] Y) (rowJet : Model→L[ℝ] S→L[ℝ] Y)
     (a v : StrongDual ℝ Model) (Q : Fin 2→Old x) :
     Matrix (Fin n) (Fin 2) ℝ × Matrix (Fin n) (Fin 2) ℝ :=
-  (fun i k => e.coord i (tangAt (originalStressTangent x (Q k) (pullAt v))),
+  (fun i k => e.coord i (tangAt (pencilStressTangent x (Q k) (pullAt v))),
    fun i k => metricRowCoefficient metric rowOp (mixedStressCovector j a v)
      (originalSampleJetAt j hx rowJet ((tangAt).symm (e i)) (Q k)))
 
@@ -588,10 +586,10 @@ theorem source_sample_original_signed_rows
     let rights := fun k => pullAt (right k)
     let actual := fun k => (tenAt).symm (left k)
     let tables := fun k => originalSampleTables j hx metric e rowOp rowJet a (right k) actual
-    r*Real.sqrt (stressMetricForm g x Q Q)<sg*originalPolarRow x angle angle Q ∧
-    (∀ k (P : Old x),tenAt P∈rowOp.ker → originalPolarRow x angle (rights k) P=0) ∧
+    r*Real.sqrt (stressMetricForm g x Q Q)<sg*pencilPolarRow x angle angle Q ∧
+    (∀ k (P : Old x),tenAt P∈rowOp.ker → pencilPolarRow x angle (rights k) P=0) ∧
     (∀ k,tenAt (actual k)∈rowOp.ker ∧
-      ∀ v : StrongDual ℝ (TangentSpace IM x),originalPolarRow x angle v (actual k)=0) ∧
+      ∀ v : StrongDual ℝ (TangentSpace IM x),pencilPolarRow x angle v (actual k)=0) ∧
     nativePhysicalPair j metric e rowOp rowJet a right left=
       (openedRightTable (fun k => (tables k).1),openedRightTable (fun k => (tables k).2)) := by
   intro angle rights actual tables
@@ -605,14 +603,14 @@ theorem source_sample_original_signed_rows
     rw [smul_smul,mul_inv_cancel₀ hlen.ne',one_smul]
   refine ⟨?_,?_,?_,?_⟩
   · have eval : length*mixedStressCovector j a a (tenAt (prescribedStressDirection g x Q))=
-        originalPolarRow x angle angle Q := by
+        pencilPolarRow x angle angle Q := by
       calc
         _ = mixedStressCovector j a a (tenAt (length • prescribedStressDirection g x Q)) := by
           rw [map_smul,map_smul,smul_eq_mul]
         _ = _ := by
           rw [unitRep]
           exact originalChartTensorEquiv_mixed j hx Q a a
-    change r*length<sg*originalPolarRow x angle angle Q
+    change r*length<sg*pencilPolarRow x angle angle Q
     rw [← eval]
     calc
       _ < (sg*mixedStressCovector j a a (tenAt (prescribedStressDirection g x Q)))*length :=
@@ -646,7 +644,7 @@ theorem original_sample_metric_row_eq
     (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S,v≠0→0<metric v v)
     (rowOp : S→L[ℝ] Y) (onto : Surjective rowOp) (a v : StrongDual ℝ Model)
     (null : mixedStressPencil j rowOp a v=0) (reader : StrongDual ℝ Y) :
-    (∀ Q : Old x,reader (rowOp (tenAt Q))=originalPolarRow x (pullAt a) (pullAt v) Q) ↔
+    (∀ Q : Old x,reader (rowOp (tenAt Q))=pencilPolarRow x (pullAt a) (pullAt v) Q) ↔
     reader=metricRowCoefficient metric rowOp (mixedStressCovector j a v) := by
   have compare : (reader.comp rowOp=mixedStressCovector j a v) ↔
       reader=metricRowCoefficient metric rowOp (mixedStressCovector j a v) :=
@@ -691,10 +689,10 @@ theorem measured_signed_node_on_original_cone
       let left := fun k => tenAt (actual k)
       let tab := originalOpenedPair j hx metric e rowOp rowJet a right actual
       let rate := nativePhysicalRatio j metric e rowOp rowJet a right left H
-      r*Real.sqrt (stressMetricForm g x Q Q)<sg*originalPolarRow x angle angle Q ∧
-      (∀ k (P : Old x),tenAt P∈rowOp.ker → originalPolarRow x angle (pullAt (right k)) P=0) ∧
+      r*Real.sqrt (stressMetricForm g x Q Q)<sg*pencilPolarRow x angle angle Q ∧
+      (∀ k (P : Old x),tenAt P∈rowOp.ker → pencilPolarRow x angle (pullAt (right k)) P=0) ∧
       (∀ k,tenAt (actual k)∈rowOp.ker ∧
-        ∀ v : StrongDual ℝ (TangentSpace IM x),originalPolarRow x angle v (actual k)=0) ∧
+        ∀ v : StrongDual ℝ (TangentSpace IM x),pencilPolarRow x angle v (actual k)=0) ∧
       finrank ℝ (mixedStressPencil j rowOp a).ker=2 ∧ NativePhysicalSampleAt j metric e rowOp rowJet a right left H ∧
       H.transpose=H ∧ H*tab.1=tab.2 ∧ (phaseImaginaryWeight H).PosDef ∧
       (phaseRowGram tab.1 tab.2).PosDef ∧ Irrational rate ∧ OpenedScalarCorrection e a H tab.1 tab.2 := by
@@ -743,7 +741,7 @@ theorem named_full_transpose_iff
     (metric : S≃L[ℝ] StrongDual ℝ S) (positive : ∀ s : S,s≠0 → 0<metric s s)
     (C₁ : S→L[ℝ] OutAt) (onto : Surjective C₁) (a v : StrongDual ℝ Model)
     (null : mixedStressPencil j C₁ a v=0) (e : Fin h→ℝ) :
-    (∀ Q : Old x,∑ i,e i*(C₁ (tenAt Q)) i=originalPolarRow x (pullAt a) (pullAt v) Q) ↔
+    (∀ Q : Old x,∑ i,e i*(C₁ (tenAt Q)) i=pencilPolarRow x (pullAt a) (pullAt v) Q) ↔
       e=namedMixedStressRow j metric C₁ a v := by
   have row := original_sample_metric_row_eq j hx metric positive C₁ onto a v null (chartOutputCovector e)
   simp only [chartOutputCovector_apply] at row
@@ -761,7 +759,7 @@ before either high-group or two-column complex assembly. -/
 def namedOriginalJetTable {J : Type*} (coords : Basis (Fin n) ℝ Model)
     (rowJet : Model→L[ℝ] S→L[ℝ] OutAt) (v : StrongDual ℝ Model) (Q : J→Old x) (e : Fin h→ℝ) :
     Matrix (Fin n) J ℝ × Matrix (Fin n) J ℝ :=
-  (fun i k => coords.coord i (tangAt (originalStressTangent x (Q k) (pullAt v))),
+  (fun i k => coords.coord i (tangAt (pencilStressTangent x (Q k) (pullAt v))),
    fun i k => ∑ l,e l*(originalSampleJetAt j hx rowJet ((tangAt).symm (coords i)) (Q k)) l)
 
 theorem fullShapeJetTableFor_named {J : Type*} (metric : S≃L[ℝ] StrongDual ℝ S)
@@ -792,9 +790,9 @@ theorem actual_sample_named_transpose
     let t := fun k => namedOriginalJetTable j hx coords D₁ (right k) actual (e k)
     let pair := (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))
     (∀ k (P : Old x),∑ i,e k i*(C₁ (tenAt P)) i=
-        originalPolarRow x (pullAt a) (pullAt (right k)) P) ∧
+        pencilPolarRow x (pullAt a) (pullAt (right k)) P) ∧
     (∀ k (f : Fin h→ℝ),(∀ P : Old x,∑ i,f i*(C₁ (tenAt P)) i=
-        originalPolarRow x (pullAt a) (pullAt (right k)) P) → f=e k) ∧
+        pencilPolarRow x (pullAt a) (pullAt (right k)) P) → f=e k) ∧
     nativePhysicalPair j metric coords C₁ D₁ a right left=pair ∧
     H*pair.1=pair.2 := by
   intro actual e t pair
@@ -826,13 +824,13 @@ theorem installed_high_named_transpose
       let X₁ := columnsOfRealImag (t 0).1 (t 1).1
       let F₁ := columnsOfRealImag (t 0).2 (t 1).2
       let rawTables := fun k => fullShapeJetTableFor j metric coords (C₁,D₁) a (right k) left
-      (∀ k (P : Old x),∑ i,e k i*(C₁ (tenAt P)) i=originalPolarRow x (pullAt a) (pullAt (right k)) P) ∧
+      (∀ k (P : Old x),∑ i,e k i*(C₁ (tenAt P)) i=pencilPolarRow x (pullAt a) (pullAt (right k)) P) ∧
       (∀ k (r₁ : Fin h→ℝ),(∀ P : Old x,∑ i,r₁ i*(C₁ (tenAt P)) i=
-        originalPolarRow x (pullAt a) (pullAt (right k)) P) → r₁=e k) ∧
+        pencilPolarRow x (pullAt a) (pullAt (right k)) P) → r₁=e k) ∧
       (∀ k,rawTables k=t k) ∧
       pairStructuredReading (fun k => (rawTables k).1,fun k => (rawTables k).2)=
         cubicStructuredReading (fun ν σ => (t ν).1.transpose*(t σ).2) ∧
-      0<sg*originalPolarRow x (pullAt a) (pullAt a) stress ∧ finrank ℝ (mixedStressPencil j C₁ a).ker=96 ∧
+      0<sg*pencilPolarRow x (pullAt a) (pullAt a) stress ∧ finrank ℝ (mixedStressPencil j C₁ a).ker=96 ∧
       Surjective C₁ ∧ (∀ k,mixedStressPencil j C₁ a (right k)=0) ∧
       (∀ k,left k∈C₁.ker ∧ ∀ v,mixedStressCovector j a v (left k)=0) ∧
       LinearIndependent ℝ right ∧ LinearIndependent ℝ actual ∧
@@ -910,7 +908,7 @@ theorem original_named_projection_differential
     (a v : StrongDual ℝ Model) (u : Model) (Q : S) (null : Q∈(row y).ker) :
     let proj := fun z => metricKernelProjection (met z) (row z)
     let read := namedMixedStressRow j (met y) (row y) a v
-    -originalPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))=
+    -pencilPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))=
       ∑ l,read l*(fderiv ℝ row y u Q) l := by
   intro proj read
   have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
@@ -946,11 +944,11 @@ theorem original_normal_mean_sample_readings
     let pair := (openedRightTable (fun k => (t k).1),openedRightTable (fun k => (t k).2))
     (∀ A : Old x,let Q := tenAt A
       forcing Q= -2*(∑ i,means i*(row y Q) i)+forcing (proj y Q)) ∧
-    (∀ k (A : Old x),originalPolarRow x (pullAt a) (pullAt (right k)) ((tenAt).symm (proj y (tenAt A)))=0) ∧
+    (∀ k (A : Old x),pencilPolarRow x (pullAt a) (pullAt (right k)) ((tenAt).symm (proj y (tenAt A)))=0) ∧
     (∀ k (f₁ : Fin h→ℝ),
-      (∀ A : Old x,∑ i,f₁ i*(row y (tenAt A)) i=originalPolarRow x (pullAt a) (pullAt (right k)) A) ↔
+      (∀ A : Old x,∑ i,f₁ i*(row y (tenAt A)) i=pencilPolarRow x (pullAt a) (pullAt (right k)) A) ↔
         f₁=e k) ∧
-    (∀ k i l,(t k).2 i l= -originalPolarRow x (pullAt a) (pullAt (right k))
+    (∀ k i l,(t k).2 i l= -pencilPolarRow x (pullAt a) (pullAt (right k))
       ((tenAt).symm (fderiv ℝ proj y (coords i) (left l)))) ∧
     nativePhysicalPair j (met y) coords (row y) (fderiv ℝ row y) a right left=pair ∧ H*pair.1=pair.2 := by
   intro proj means actual e t pair
