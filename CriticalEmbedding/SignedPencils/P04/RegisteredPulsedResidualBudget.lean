@@ -84,13 +84,14 @@ theorem registered_pulsed_residual_budget (b : Basis (Fin n) ℝ (Eu n)) (φ mas
     (fun j => ((hm j).contDiffAt nbh).differentiableAt (by simp))
     (fun j => ((hd j).contDiffAt nbh).differentiableAt (by simp))
     (fun j => ((hφ j).contDiffAt nbh).differentiableAt (by simp))
-    (fun j => (((hB j).contDiffAt liftedNbh).differentiableAt (by simp)).comp x hangle)
+    (fun j => (((hB j).contDiffAt liftedNbh).differentiableAt (by simp)).comp
+      (f := fun v => ((q,ψ v/r),v)) x hangle)
     ((hL.contDiffAt nbh).differentiableAt (by simp))
   refine ⟨hj.1,?_,?_⟩
   · calc
       _ ≤ s*(‖fderiv ℝ A x‖*‖fun j => fourHarmonicAccelerationColumn (phase y j)‖) := hj.2.2
       _ ≤ s*(‖fderiv ℝ W (q,x)‖*R) := mul_le_mul_of_nonneg_left
-        (mul_le_mul hpartial (reading (phase y)) (norm_nonneg _) (norm_nonneg _)) hs.le
+        (mul_le_mul hpartial (reading (phase y)) (norm_nonneg _) (norm_nonneg (fderiv ℝ W (q,x)))) hs.le
       _ = (s*‖fderiv ℝ W (q,x)‖)*R := (mul_assoc _ _ _).symm
       _ ≤ (s*C+(s/r)*«D»)*R := mul_le_mul_of_nonneg_right pay.2.1 hR.le
       _ = _ := by ring
