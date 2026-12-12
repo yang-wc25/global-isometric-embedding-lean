@@ -1,4 +1,7 @@
 import CriticalEmbedding.NewBatch05.NativeMaterialHom
+import CriticalEmbedding.Coefficients.NativeEnlargedEndpoint
+import CriticalEmbedding.Foundations.Phase1.ProjectionDerivative
+import CriticalEmbedding.Installation.TangentLift
 import CriticalEmbedding.NewBatch05.MaterialPolynomialApproximation
 import CriticalEmbedding.NewBatch05.KernelRiemannianStructure
 import CriticalEmbedding.NewBatch10.StabilizedNormalColumns
@@ -326,5 +329,169 @@ theorem native_exact_held_window_polynomial_half_floor
   change H u w.val = e 0
   have hwker : H u w.val = 0 := w.property
   exact hwker.trans (map_zero e).symm
+
+private theorem heldGramLift {X Y : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    [normY : NormedAddCommGroup Y] [ipY : InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [CompleteSpace Y]
+    (B : X →L[ℝ] Y) (onto : Surjective B) {c : ℝ} (hc : 0 < c)
+    (floor : ∀ y : Y, c * Real.sqrt (inner ℝ y y) ≤
+      Real.sqrt (inner ℝ (B.adjoint y) (B.adjoint y))) :
+    ∃ L : Y →L[ℝ] X, RightInverse L B ∧ ∀ y,
+      Real.sqrt (inner ℝ (L y) (L y)) ≤ Real.sqrt (inner ℝ y y) / c := by
+  have lower (y : Y) : c * ‖y‖ ≤ ‖B.adjoint y‖ := by
+    rw [norm_eq_sqrt_real_inner y, norm_eq_sqrt_real_inner (B.adjoint y)]
+    exact floor y
+  refine ⟨freeGramRightInverse B.adjoint, ?_, ?_⟩
+  · intro y
+    exact DFunLike.congr_fun (row_gram_right_inverse B onto) y
+  · intro y
+    have hjet : B.adjoint ∈ FirstJetClass.firstJets ‖B.adjoint‖ c := ⟨le_rfl, lower⟩
+    rw [← norm_eq_sqrt_real_inner, ← norm_eq_sqrt_real_inner]
+    simpa only [dualTangentLift, LinearIsometryEquiv.symm_apply_apply, LinearIsometryEquiv.norm_map]
+      using norm_dualTangentLift_le hjet hc (InnerProductSpace.toDual ℝ Y y)
+
+set_option maxRecDepth 8192 in
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 3200000 in
+/-- A common finite frequency set on the paid interval gives a linear right inverse
+of the original probe trial on each held kernel. Its bound uses the stress and normal
+metrics and is uniform over the material point, angle and pulse. -/
+theorem native_polynomial_trial_uniform_right_inverse
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse + 1) → M → ℝ)
+    (basis : Module.Basis (Fin n) ℝ GM)
+    (g : ContMDiffRiemannianMetric IM ∞ GM (TangentSpace IM : M → Type _))
+    (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((«D».beforePulse + 1) * colors n) → ℝ) (hn : 4 ≤ n) (hseg : lo < hi)
+    (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x))
+    (hraw : ∀ i, ContMDiff IM 𝓘(ℝ, ℝ) ∞ (raw i))
+    (hd : ∀ j, ContMDiff IM 𝓘(ℝ, ℝ) ∞ (d j))
+    (win : NativeExactHeldWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z m ρ sf θ d ds basis g lo hi δ C) :
+    let Npre := immersionNormalPrebundle (I := IM) f hf hinj
+    letI := Npre.totalSpaceTopology
+    letI := Npre.toFiberBundle
+    letI := Npre.toVectorBundle
+    letI : FiberBundle FG (Us f) := FiberBundle.pullback (B' := Slow) («F» := FG)
+      (E := fun x : M => V x →L[ℝ] (Eν f) x) πM
+    let gS := stressRiemannianMetric g
+    let gN := nativeNormalMetric f hf hinj
+    ∃ η : ℝ, 0 < η ∧ ∀ ε ∈ Ioc 0 η,
+      let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+        originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+      ∃ (κ : ℝ) (freqs : Finset (AngIdx → ℤ))
+        (a b : (AngIdx → ℤ) → (k : Slow) → V k.1 →L[ℝ] (Eν f) k.1),
+        0 < κ ∧
+        (∀ l : AngIdx → ℤ,
+          ContMDiff IK (ModelWithCorners.prod IK 𝓘(ℝ, FG)) ∞
+            (fun k => TotalSpace.mk' FG (E := Us f) k (a l k)) ∧
+          ContMDiff IK (ModelWithCorners.prod IK 𝓘(ℝ, FG)) ∞
+            (fun k => TotalSpace.mk' FG (E := Us f) k (b l k))) ∧
+        (∀ l ∉ freqs, ∀ k : Slow, a l k = 0 ∧ b l k = 0) ∧
+        let Q (k : PaidMark n M lo hi) : V k.1 →L[ℝ] (Eν f) k.1 :=
+          let s := (k.1, iccHomeoI lo hi hseg k.2.2)
+          ∑ l ∈ freqs, ((integerRowCharacter l k.2.1).cos • a l s +
+            (integerRowCharacter l k.2.1).sin • b l s)
+        ∀ k : PaidMark n M lo hi, ∃ J : (Eν f) k.1 →L[ℝ] (Hold k).ker,
+          RightInverse J ((Q k).comp (Hold k).ker.subtypeL) ∧
+          RightInverse J (EnlargedEndpoint.trial (I := IM) (M := M) (n := n) (pos := pos)
+            (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε f
+            (ProbeRetraction.shadow (I := IM) (M := M) (n := n) (pos := pos)
+              (lo := lo) (hi := hi) «D» f Q) k) ∧
+          ∀ y, Real.sqrt (gS.inner k.1 (J y).val (J y).val) ≤
+            Real.sqrt (gN.inner k.1 y y) / (κ / 2) := by
+  classical
+  let Npre := immersionNormalPrebundle (I := IM) f hf hinj
+  let _ := Npre.totalSpaceTopology
+  let _ := Npre.toFiberBundle
+  let _ := Npre.toVectorBundle
+  let gS := stressRiemannianMetric g
+  let gN := nativeNormalMetric f hf hinj
+  let gZ := pullbackRiemannianMetric gS pZ
+  obtain ⟨η, hη, paid⟩ := native_exact_held_window_polynomial_half_floor
+    (M := M) (n := n) (pos := pos) (Nmin := Nmin) (code := code)
+    «D» raw z m ρ sf θ d ds basis g lo hi δ C hn hseg f hf hinj hraw hd win
+  refine ⟨η, hη, ?_⟩
+  intro ε he Hold
+  obtain ⟨hoH, T, S, _, κ, _, hκ, _, _, _, _, m', τ, p, freqs, hpoly⟩ := paid ε he
+  let mark : Z → PaidMark n M lo hi := fun u => (u.1.1, u.2, (iccHomeoI lo hi hseg).symm u.1.2)
+  let e := kernelModelEuclidean («D».beforePulse + 1)
+  let H (u : Z) : V u.1.1 →L[ℝ] (RowModel («D».beforePulse+1)) := e.toContinuousLinearMap.comp (Hold (mark u))
+  let H₀ (x : M) := H ((x, 0), 0)
+  let Pker (u : Z) := (bundleMetricProjection gZ (RowModel («D».beforePulse+1)) (D := Bundle.Trivial Z (RowModel («D».beforePulse+1))) H u).codRestrict
+    (H u).ker (bundleMetricProjection_mem gZ (RowModel («D».beforePulse+1)) (D := Bundle.Trivial Z (RowModel («D».beforePulse+1))) H u (hoH u))
+  let R (x : M) := (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL
+  let A (u : Z) : V u.1.1 →L[ℝ] (Eν f) u.1.1 := ((R u.1.1).comp (S u).toContinuousLinearMap).comp (Pker u)
+  let a (l : AngIdx → ℤ) (k : Slow) : V k.1 →L[ℝ] (Eν f) k.1 :=
+    ∑ j, (p j).1 l • A (k, τ j)
+  let d' (l : AngIdx → ℤ) (k : Slow) : V k.1 →L[ℝ] (Eν f) k.1 :=
+    ∑ j, (p j).2 l • A (k, τ j)
+  obtain ⟨hsupp, _, hcoeff, _, _, _, _, _, _, hmark⟩ := hpoly
+  refine ⟨κ, freqs, a, d', hκ, hcoeff, ?_, ?_⟩
+  · intro l hl k
+    constructor
+    · unfold a
+      apply Finset.sum_eq_zero
+      intro j _
+      have hz : (p j).1 l = 0 := Finsupp.notMem_support_iff.mp fun h => hl ((hsupp j).1 h)
+      rw [hz, zero_smul]
+    · unfold d'
+      apply Finset.sum_eq_zero
+      intro j _
+      have hz : (p j).2 l = 0 := Finsupp.notMem_support_iff.mp fun h => hl ((hsupp j).2 h)
+      rw [hz, zero_smul]
+  intro Q k
+  have covers : Surjective mark := by
+    rintro ⟨x, φ, s⟩
+    refine ⟨((x, iccHomeoI lo hi hseg s), φ), ?_⟩
+    simp only [mark, Homeomorph.symm_apply_apply]
+  obtain ⟨u, rfl⟩ := covers k
+  let q : V u.1.1 →L[ℝ] (Eν f) u.1.1 :=
+    ∑ l ∈ freqs, ((integerRowCharacter l u.2).cos • a l u.1 +
+      (integerRowCharacter l u.2).sin • d' l u.1)
+  have hq : Q (mark u) = q := by
+    simp only [Q, mark, Homeomorph.apply_symm_apply, q]
+
+  letI : RiemannianBundle V := ⟨gS.toContinuousRiemannianMetric.toRiemannianMetric⟩
+  letI : ∀ x, NormedAddCommGroup (V x) := fun x =>
+     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+       (E := V) x
+  letI : ∀ x, InnerProductSpace ℝ (V x) := fun x =>
+     Bundle.instInnerProductSpaceReal (E := V) x
+  letI : RiemannianBundle (Eν f) := ⟨gN.toContinuousRiemannianMetric.toRiemannianMetric⟩
+  letI normalNorm : ∀ x, NormedAddCommGroup ((Eν f) x) := fun x =>
+     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+       (E := (Eν f)) x
+  letI : ∀ x, SeminormedAddCommGroup ((Eν f) x) := fun x =>
+     (normalNorm x).toSeminormedAddCommGroup
+  letI normalInner : ∀ x, @InnerProductSpace ℝ ((Eν f) x) _ (normalNorm x).toSeminormedAddCommGroup := fun x =>
+     Bundle.instInnerProductSpaceReal (E := (Eν f)) x
+  letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
+  letI : ∀ x, FiniteDimensional ℝ ((Eν f) x) := fun x => VectorBundle.finiteDimensional ℝ G (Eν f) x
+  letI : ∀ x, @CompleteSpace ((Eν f) x) (@fiberUniformity _ (normalNorm x)) :=
+    fun x => completeFiber ((Eν f) x) (normU := normalNorm x) (ipU := normalInner x)
+  let B : (H u).ker →L[ℝ] (Eν f) u.1.1 := q.comp (H u).ker.subtypeL
+  have atMark := hmark u
+  obtain ⟨L, right, price⟩ := heldGramLift (X := (H u).ker) (Y := (Eν f) u.1.1)
+    (normY := normalNorm u.1.1) (ipY := normalInner u.1.1) B atMark.2.1 (half_pos hκ) atMark.1
+  have ker (y : (Eν f) u.1.1) : (L y).val ∈ (Hold (mark u)).ker := by
+    change Hold (mark u) (L y).val = 0
+    apply e.injective
+    have h : H u (L y).val = 0 := (L y).property
+    exact h.trans (map_zero e).symm
+  let J := ((H u).ker.subtypeL.comp L).codRestrict (Hold (mark u)).ker ker
+  have solve (y : (Eν f) u.1.1) : Q (mark u) (J y).val = y := by
+    rw [hq]
+    exact right y
+  refine ⟨J, solve, ?_, price⟩
+  · intro y
+    refine (EnlargedEndpoint.trial_shadow (I := IM) (M := M) (n := n) (pos := pos)
+      (Nmin := Nmin) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ θ d ds δ C ε f Q (mark u) (J y)).trans ?_
+    exact solve y
 
 end CriticalEmbedding.NewBatch05
