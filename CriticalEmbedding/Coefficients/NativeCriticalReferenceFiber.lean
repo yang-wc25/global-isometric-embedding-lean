@@ -7,6 +7,10 @@ the compact manifold and debited on every tangent pair before the
 horizontal coordinate is scaled. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function Bundle Manifold Topology Matrix MeasureTheory GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open CriticalEmbedding.Reference Stress Continuation Incidence Incidence.OldRows Incidence.MasterGroup
@@ -14,6 +18,17 @@ open CriticalEmbedding.Reference Stress Continuation Incidence Incidence.OldRows
   DenseFundedCharacters DenseRewrittenFunding FundedInertia
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped Topology ContDiff MeasureTheory BigOperators Classical AtlasParameterInstances
+
+-- The two half-reserves give the graph a quarter of the original metric.
+private theorem criticalGraphQuarter {metric reserve horizontal vertical : ℝ}
+    (balance : reserve = metric - vertical)
+    (half : (1/2:ℝ) * metric ≤ reserve)
+    (short : (1/2:ℝ) * reserve ≤ reserve - horizontal) :
+    (1/4:ℝ) * metric ≤ metric - (horizontal + vertical) := by
+  linarith only [balance, half, short]
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -121,12 +136,12 @@ theorem original_four_directions_on_critical_graph (hn : originalFourThreshold�
     rw [inducedMetric_linear_isometry J.toLinearIsometry (sm.mdifferentiableAt (by simp))]
     change (1/4:ℝ)*g.inner x v v≤g.inner x v v-inducedMetric (I := IM) (referenceGraph f b δ) x v v
     rw [inducedMetric_referenceGraph (hf.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp))]
-    have p := short x v
-    have q := half x v
-    change (1/2:ℝ)*reserve.inner x v v≤reserve.inner x v v-inducedMetric (I := IM) f x v v at p
-    rw [exactReserve x v v] at p q
-    linarith
+    exact criticalGraphQuarter (exactReserve x v v) (half x v) (short x v)
   · exact exists_native_four_directions hn f hf inj g U hU Nmin lo hi hl ord
 
+#print axioms criticalGraphQuarter
+#print axioms FourDirectionData
+#print axioms criticalHorizontalRead
+#print axioms criticalHorizontalRead_graph
 #print axioms original_four_directions_on_critical_graph
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
