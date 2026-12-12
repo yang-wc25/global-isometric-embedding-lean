@@ -126,7 +126,8 @@ theorem materialKernel_sign_planes {lo hi : ℝ}
   have hQ : Q≠0 := by
     intro zero
     have hv : v=0 := (originalHeldFormsEquiv k.1 G).map_eq_zero_iff.mp zero
-    exact nonzero (Subtype.ext (congrArg Subtype.val hv))
+    have hv₀ : v.val = 0 := congrArg (fun w : G.ker => w.val) hv
+    exact nonzero (Subtype.ext hv₀)
   obtain ⟨hp,hn⟩ := signs k Q hQ
   have size : n/9 ≤ n/8 := by omega
   have index : n/9 ≤ signedInertiaIndex Q.val.toQuadraticMap sign := by
