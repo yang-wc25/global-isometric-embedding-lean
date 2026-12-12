@@ -105,6 +105,7 @@ def fundedChartWindow {Reg Lab Donor Copy : Type*} {N : ℕ}
   amplitudePrice := fund
   amplitudeWidth := fun _ => pulse
 
+set_option cleanup.letToHave false in
 /-- The prices are fixed before the placement, pulse graph and Fourier
 table. The returned window is the original indexed packet with the
 registered scheme and the full cutoff observations. -/
