@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.TriangularColumnBounds
+import CriticalEmbedding.Coefficients.LeadingColumnComparison
 import CriticalEmbedding.Coefficients.OriginalCarrierAugmentation
 
 /-! A relative cycle in the mapping cone consists of a signed cycle
@@ -9,6 +10,7 @@ the highest horizontal column. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
 open CategoryTheory Function NestedCarrierResolution NestedNormalFlags NestedFlagHomotopies
 open SignedNormalChainComparison NormalProductHomology SignedSubspaceChains
@@ -18,10 +20,10 @@ open scoped Classical BigOperators
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
 local notation "R" => rooms τ N
 local notation "S" => diagonal τ N
-local notation "T" => RelativeCarrierResolution.cutAt G R c
+local notation "T" => columnAt G R c
 local notation "dS" => totalD τ N
-local notation "dT" => RelativeCarrierResolution.cutBoundary G R c
-variable (A : System τ G N c)
+local notation "dT" => columnBoundary G R c
+variable (A : NestedFlagHomotopies.System τ G N c)
 local notation "F" => cutValue τ G N A
 
 def ChainLaw : Prop := ∀ n (a : S (n+1)),dT n (F (n+1) a)=F n (dS n a)
@@ -32,7 +34,7 @@ def ChainLaw : Prop := ∀ n (a : S (n+1)),dT n (F (n+1) a)=F n (dS n a)
   closed : (total τ N).d n (n-1) source=0
   bound : dT n target=F n source
 
-local notation "Pair" n => CyclePair τ G N A n
+local notation:max "Pair" n:arg => CyclePair τ G N A n
 
 theorem two_cut_boundaries (n : ℕ) (w : T (n+2)) : dT n (dT (n+1) w)=0 :=
   Subtype.ext (RelativeCarrierResolution.boundary_squared G R (c+n) w.val)
@@ -115,5 +117,14 @@ theorem clear_source_column {n r : ℕ} (law : ChainLaw τ G N E) (x : CyclePair
     apply (bound.1.sub (signedD_below τ N (0 : S (n+1)) (fun _ _ _ => rfl))).tighten
     intro k
     exact (rem law x 0 0).source.property r k (by omega)
+
+#print axioms ChainLaw
+#print axioms CyclePair
+#print axioms two_cut_boundaries
+#print axioms CyclePair.remove
+#print axioms CyclePair.remove_twice
+#print axioms PairBelow
+#print axioms remove_below
+#print axioms clear_source_column
 
 end CriticalEmbedding.Coefficients.NestedThomTargetLifts
