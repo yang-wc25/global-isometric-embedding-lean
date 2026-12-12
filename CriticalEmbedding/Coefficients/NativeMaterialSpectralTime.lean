@@ -233,7 +233,10 @@ theorem referenceFirstsTransport
   have hOld :
       registeredResidualPairs «D» z G inv data.residual =
       registeredResidualPairs «D» z G₁ inv data.residual := by
-    simp only [registeredResidualPairs, residualShift, hp]
+    have shift : residualShift «D» G inv = residualShift «D» G₁ inv := by
+      funext i j x
+      simp only [residualShift, hp]
+    simp only [registeredResidualPairs, shift]
   have hPairs :
       registeredMasterPairs (four:=data) «D» m G inv
         (fun a j => ψ₀ (a,.inr j))
@@ -396,10 +399,10 @@ theorem referenceSmoothParameter
     exact (oldScalar_eq_integer_read (fundedTorusAxis n) z raw l x).symm
   have eqPoint (p : RetainedPlanePoint n) : G₂ (.inl (.inr (.inl p))) = G (.inl (.inr (.inl p))) := by
     unfold G₂ G
-    rw [physical_free_scalar,physical_free_scalar] <;> rfl
+    rw [physical_free_scalar,physical_free_scalar]
   have eqIso (i : Fin «D».ordinaryCount) : G₂ (.inl (.inr (.inr (.inl i)))) = G (.inl (.inr (.inr (.inl i)))) := by
     unfold G₂ G
-    rw [physical_free_scalar,physical_free_scalar] <;> rfl
+    rw [physical_free_scalar,physical_free_scalar]
   have eqBank (a : Fin 2) (v : Bank n) : G₂ (.inr (a,v)) = G (.inr (a,v)) := by
     funext x
     fin_cases a <;> simp [G₂,G,characterPhysicalFields,numericalScalar,linearMaterialPotential,
