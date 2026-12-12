@@ -183,8 +183,6 @@ def operator (p : Z) (hp : p∈T.domain) :=
   ((T.arrays basis p).inCoframe (T.coframe p hp) (nativeRoot (T.hessian p))).operators 1
     (whitenedHessian (T.hessian p)) (T.coframe p hp (T.center p))
 
-variable {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ) (cols : Matrix I₀ τ ℂ)
-
 -- Keep the chosen material and both pivot matrices in the declared
 -- telescope, independently of inference of the complement matrix.
 def sectionAt (T : OrdinaryRecursionMaterial «D» c Z)
@@ -193,19 +191,31 @@ def sectionAt (T : OrdinaryRecursionMaterial «D» c Z)
     (cols : Matrix (Fin n) τ ℂ) (p : Z) : Matrix (Fin n) κ ℂ :=
   pivotComplement (κ := κ) (ν := Fin n) (τ := τ) probe cols (symbol T basis p)
 
-def history (s : ℕ) (p : Z) (hp : p∈T.domain) : List Column :=
+def history (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (s : ℕ) (p : Z) (hp : p∈T.domain) : List Column :=
   transportCoefficients (T.operator basis p hp) (T.symbol basis p) (T.left basis p)
     (nativeRightColumn (T.rightMark p)) 1 (T.projected basis p) s (sectionAt T basis probe cols p)
 
 /-- The buffer parameter is an independent real coordinate, so the
 polynomials and their material derivatives can be evaluated through zero. -/
-def bufferedRows (s : ℕ) : List ((Z × ℝ) → Column) :=
+def bufferedRows (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (s : ℕ) : List ((Z × ℝ) → Column) :=
   let Q := fun q : Z × ℝ => nativeWhitenedOperator (T.hessian q.1) (T.center q.1)
     (T.arrays basis q.1).carrier (T.arrays basis q.1).connection (T.arrays basis q.1).direction (q.2:ℂ)
   materialCoefficients Q (fun q => sectionAt T basis probe cols q.1) (fun q => T.left basis q.1)
     (fun q => nativeRightColumn (T.rightMark q.1)) 1 (fun q => T.projected basis q.1) (fun q => (q.2:ℂ)) s
 
-theorem bufferedRows_read (s : ℕ) (p : Z) (hp : p∈T.domain) (b : ℝ) :
+theorem bufferedRows_read (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (s : ℕ) (p : Z) (hp : p∈T.domain) (b : ℝ) :
     (T.bufferedRows basis probe cols s).map (fun f => f (p,b))=
       normalizeHistory (b:ℂ) (T.history basis probe cols s p hp) :=
   native_whitened_same_physical_list (Z := Z × ℝ) (κ := κ) (ν := Fin n)
@@ -217,7 +227,11 @@ theorem bufferedRows_read (s : ℕ) (p : Z) (hp : p∈T.domain) (b : ℝ) :
 
 /-- Same-section physical cancellation and grading. The inverse acts
 only on the original carrier image. -/
-theorem history_equations (sub : c.domain⊆«D».domain)
+theorem history_equations (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
     (s : ℕ) (p : Z) (hp : p∈T.domain) (reserve : T.Divisors basis s p)
     (sec : ∀ y∈(T.symbol basis p).mulVecLin.range,
@@ -268,8 +282,6 @@ variable {«D» : NormalMeanChart S k F e σ} {o : E n} {c : KernelAtlasChart «
 namespace OrdinaryRecursionMaterial
 variable (T : OrdinaryRecursionMaterial «D» c Z) {κ : Type*} [Fintype κ] [DecidableEq κ]
 variable (basis : Module.Basis κ ℝ («D».row o).ker)
-variable {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ) (cols : Matrix I₀ τ ℂ)
-
 private theorem recurse_material_fst {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω O : Set Z} (inside : O⊆Ω)
     {f : Z → E} (hf : ContDiffOn ℝ ∞ f Ω) :
@@ -285,7 +297,11 @@ private theorem recurse_lift_observer {Ω O : Set Z} (inside : O⊆Ω) (V : Set 
 /-- Joint regularity in the original mark and an independent real
 buffer. The actual matrix rows are differentiated in their observation
 argument before insertion at the moving center. -/
-theorem bufferedRows_smooth (sub : c.domain⊆«D».domain)
+theorem bufferedRows_smooth (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (sub : c.domain⊆«D».domain)
     (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) «D».domain)
     (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
     (U : Set Z) (V : Set X₀) (ou : IsOpen U) (ov : IsOpen V) (within : U⊆T.domain)
@@ -293,7 +309,7 @@ theorem bufferedRows_smooth (sub : c.domain⊆«D».domain)
     (observers : ∀ p∈U,∀ y∈V,nativeBackPoint (T.hessian p) y∈«D».domain)
     (unit : ∀ p∈U,(probe*T.symbol basis p*cols).det≠0)
     (s : ℕ) (reserve : ∀ p∈U,T.Divisors basis s p) :
-    ∀ f∈T.bufferedRows basis probe cols s,SmoothColumnOn (U ×ˢ (univ : Set ℝ)) f := by
+    ∀ f : (Z × ℝ) → Column, f ∈ T.bufferedRows basis probe cols s →SmoothColumnOn (U ×ˢ (univ : Set ℝ)) f := by
   let H := fun q : Z × ℝ => T.hessian q.1
   let z := fun q : Z × ℝ => T.center q.1
   let A := fun q : Z × ℝ => T.arrays basis q.1
@@ -328,8 +344,12 @@ theorem bufferedRows_smooth (sub : c.domain⊆«D».domain)
 /-- This jet is the derivative in the joint material and buffer
 variables; in particular it covers the center directions encoded in
 the material parameter. It uses the actual finite physical list. -/
-def BufferCoefficientPrice (s N : ℕ) (K : Set Z) (C : ℝ) : Prop :=
-  ∀ f∈T.bufferedRows basis probe cols s,∀ a i,∀ h : I₀ → Fin (3*s+2),
+def BufferCoefficientPrice (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (s N : ℕ) (K : Set Z) (C : ℝ) : Prop :=
+  ∀ f : (Z × ℝ) → Column, f ∈ T.bufferedRows basis probe cols s →∀ a i,∀ h : I₀ → Fin (3*s+2),
     ∀ j≤N,∀ p∈K,∀ b∈Icc (0:ℝ) 1,
     let row := fun t : Z × ℝ => (recursionPolynomial (fun q => whitenedHessian (T.hessian q.1)) f a i t).coeff
       (boundedMomentExponent (3*s+1) h)
@@ -377,7 +397,11 @@ theorem exists_divisor_collar (sub : c.domain⊆«D».domain)
 observer estimates through independent orders N and J. The actual
 angular window must avoid the finite divisors through s. Buffer zero
 is a genuine endpoint of the purchase. -/
-theorem exists_buffered_history_price (sub : c.domain⊆«D».domain)
+theorem exists_buffered_history_price (T : OrdinaryRecursionMaterial «D» c Z)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (basis : Module.Basis κ ℝ («D».row o).ker)
+    {τ : Type*} [Fintype τ] [DecidableEq τ] (probe : Matrix τ κ ℂ)
+    (cols : Matrix (Fin n) τ ℂ)
+    (sub : c.domain⊆«D».domain)
     (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
     (hG : ContDiffOn ℝ ∞ (F ∘ (e.symm : X₀ → M)) «D».domain)
     (imm : ∀ x∈«D».domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X₀ → M)) x))
