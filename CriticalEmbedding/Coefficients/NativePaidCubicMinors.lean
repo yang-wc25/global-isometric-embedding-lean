@@ -1,3 +1,5 @@
+import CriticalEmbedding.ThirdBatch06.ContractionCoordinates
+import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
 import CriticalEmbedding.Coefficients.NativeFixedValueCubicElection
 
 /-! Successful contraction minors for the fast derivative of the
@@ -34,6 +36,16 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem recoverNormalizedPulse {l h : ℝ} (width : l < h) (t : ℝ) :
+    (l + (h - l) * t - l) / (h - l) = t := by
+  field_simp [(sub_pos.mpr width).ne'] <;> ring
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -63,7 +75,7 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -122,7 +134,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 
-open SignedPencils.P04
+open SignedPencils.P04 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
@@ -140,7 +152,7 @@ theorem materialMarkColumn_elected (width : lo<hi) (radius : OldLine n → M×�
   have time : physicalPulseCoordinate width (sprayPulse lo hi width.le v.1.2)=v.1.2 := by
     apply Subtype.ext
     change (lo+(hi-lo)*(v.1.2:ℝ)-lo)/(hi-lo)=(v.1.2:ℝ)
-    field_simp [(sub_pos.mpr width).ne'] <;> ring
+    exact recoverNormalizedPulse width _
   rw [time]
   apply ContinuousLinearMap.ext
   intro y
@@ -154,7 +166,7 @@ theorem materialMarkColumn_velocity (ord : lo≤hi) (radius : OldLine n → M×�
       materialPairRead z (f := f) ord radius B v q j 1 := by
   simp only [fastFourierColumn,materialMarkColumn,materialPairRead,sprayTwoReads,Equiv.symm_apply_apply] <;> rfl
 
-section Patch
+section MaterialPatchProofs
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -164,7 +176,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -240,5 +252,9 @@ theorem MaterialKernelPatch.paid_fast_cubic_minors (hf : ∀ j,ContMDiff IM 𝓘
     rw [sum]
     exact obs
 
-end Patch
+end MaterialPatchProofs
+#print axioms materialMarkColumn_elected
+#print axioms materialMarkColumn_velocity
+#print axioms MaterialKernelPatch.paid_fast_cubic_minors
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
