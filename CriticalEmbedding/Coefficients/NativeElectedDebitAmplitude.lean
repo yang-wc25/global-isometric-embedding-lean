@@ -66,6 +66,68 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 namespace SliceCoordinates
 
 variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+variable (spray : HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+
+local notation "ℓ" => sprayLabel n
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+  (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
+local notation "cols" => electedSliceColumnOfEnergy «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
+local notation "table" => electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
+
+theorem electedSliceColumn_energyOfEnergy (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) :
+    (1/2 : ℝ)*∑ k : Fin 2,(‖pairCos (cols q pulse i x) k‖^2+‖pairSin (cols q pulse i x) k‖^2)/
+      (TerminalFourierData.harmonicOrder k : ℝ)^2=radius i (Time ord (x,pulse x))^2 := by
+  rw [true_pair_energy]
+  change seedColumnEnergy ((Ωat B radius ord) q (x,pulse x) ((sprayLabel n).symm i))=_
+  have h := spray.choose_spec.2.2 q (x,pulse x) ((sprayLabel n).symm i)
+  simpa only [Equiv.apply_symm_apply] using h
+
+variable (ordinaryRatio : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio strength : ℝ)
+  (pulseAmp pulseEnergy : M → ℝ)
+
+local notation "debit" => electedSlowDebit «D» raw z m ρ sf θ d ds ε δ C code ord radius
+  ordinaryRatio pulseRatio terminalRatio strength pulseAmp pulseEnergy
+
+theorem electedSlowDebit_closedOfEnergy (q : Raw) (pulse : M → Pulse) :
+    (table q pulse).install (debit pulse)=debit pulse := by
+  let T := table q pulse
+  let H := debit pulse
+  have u : (fun i => T.read (T.primaryU i))=H.primaryU :=
+    funext fun i => funext fun x => nativeFourierTable_public_phase «D» raw z seed id i 0 x
+  have v : (fun i => T.read (T.primaryV i))=H.primaryV :=
+    funext fun i => funext fun x => nativeFourierTable_public_phase «D» raw z seed id i 1 x
+  have phase : (fun i => T.read (T.residualRow i))=H.residualPhase :=
+    funext fun i => funext fun x => nativeFourierTable_old_phase «D» raw z seed id i x
+  have pay : (fun i x => (1/2:ℝ)*∑ k : Fin 2,(‖T.cosAccel i x k‖^2+‖T.sinAccel i x k‖^2)/
+      (TerminalFourierData.harmonicOrder k:ℝ)^2)=H.residualEnergy :=
+    funext fun i => funext fun x => electedSliceColumn_energyOfEnergy «D» raw z m ρ sf θ d ds ε δ C code
+      ord radius B spray q pulse i x
+  change T.install H=H
+  rw [TerminalFourierData.install,u,v,phase,pay]
+
+theorem electedFourierTable_meanOfEnergy (hn : 100≤n) (separated : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (q : Raw) (pulse : M → Pulse) :
+    let T := table q pulse
+    let H := debit pulse
+    T.RowSeparation H ∧ T.install H=H ∧
+      ∀ «λ₀» x (u v : TangentSpace IM x),H.family «λ₀» x u v=T.meanValue H «λ₀» x u v := by
+  intro T H
+  have sep : T.RowSeparation H := elected_integer_row_separation hn z separated T H
+    upperSiteLabel d (fundedReceiver «D».name) C (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
+  have installed : T.install H=H := electedSlowDebit_closedOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
+    ordinaryRatio pulseRatio terminalRatio strength pulseAmp pulseEnergy q pulse
+  refine ⟨sep,installed,?_⟩
+  intro «λ₀» x u v
+  rw [← T.family_apply_eq_meanValue H sep,installed]
+
+end SliceCoordinates
+
+namespace SliceCoordinates
+
+variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
 variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
 
 local notation "ℓ" => sprayLabel n
@@ -214,6 +276,26 @@ theorem materialEnergyDebit_transfer_price (ord : lo≤hi) (B : M×ℝ → Arr)
   rw [← mean A x v v]
   exact price A x v
 
+theorem materialEnergyDebit_transfer_priceOfEnergy (ord : lo≤hi) (B : M×ℝ → Arr)
+    (spray : HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radii B)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (metric : Reference.Draft.Metric n M) (L : ℝ)
+    (price : ∀ A x v,|(H).family (n := n) A x v v|≤L*A^2*metric.inner x v v)
+    (q : Raw) (pulse : M → Pulse) :
+    let T := electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray q pulse
+    T.install H=H ∧ (∀ A x (u v : TangentSpace IM x),T.meanValue H A x u v=(H).family A x u v) ∧
+      ∀ A x v,|T.meanValue H A x v v|≤L*A^2*metric.inner x v v := by
+  intro T
+  obtain ⟨_,installed,mean⟩ := electedFourierTable_meanOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radii B spray
+    ordinaryRatio pulseRatio terminalRatio strength pulseAmp pulseEnergy hn hz q pulse
+  change T.install H=H at installed
+  change ∀ A x (u v : TangentSpace IM x),(H).family A x u v=T.meanValue H A x u v at mean
+  refine ⟨installed,fun A x u v => (mean A x u v).symm,?_⟩
+  intro A x v
+  rw [← mean A x v v]
+  exact price A x v
+
+#print axioms materialEnergyDebit_transfer_priceOfEnergy
 #print axioms materialEnergyDebit_price_window
 #print axioms materialEnergyDebit_transfer_price
 

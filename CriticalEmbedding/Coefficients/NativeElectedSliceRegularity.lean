@@ -144,7 +144,82 @@ abbrev NativePhysicalSprayAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → 
         Surjective (wk (fun i => columnCoordinates (Ω q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
         HasFDerivAt («G» v) (fderiv ℝ («G» v) q) q ∧ Surjective (fderiv ℝ («G» v) q)
 
+/-- Only these identities of the physical columns are needed for the
+installation histories.  The held rank and derivative conditions of
+`NativePhysicalSprayAt` remain part of the separate election. -/
+abbrev HistorySprayAt
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    {Nmin : Fin 2 → ℕ} (_raw : «D».Inputs → M → ℝ) (_z : NativeInteger n pos Nmin)
+    (_m : MasterChoices n) (_ρ _sf : OldLine n → M → ℝ) (_θ : Fin 2 → M → ℝ)
+    (_d _ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (_ε _δ : ℝ)
+    (_C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (_code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) : Prop :=
+  let Ω := Ωat B radius ord
+  ∃ _hnΩ : ∀ q y i t,Ω q y i t ∈ Nrm y.1,
+    ContMDiff (𝓘(ℝ,Raw).prod UnitModel) 𝓘(ℝ,Raw) ∞ (fun t : Raw×UnitSlow => Ω t.1 t.2) ∧
+    (∀ y i,Ω 0 y i=(Coeffs B ord) i y) ∧
+    (∀ q y i,seedColumnEnergy (Ω q y i)=(Rads radius ord) i y ^ 2)
+
+theorem historySpray_of_physical
+    (h : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B) :
+    HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B :=
+  ⟨h.choose,h.choose_spec.1,h.choose_spec.2.1,h.choose_spec.2.2.1⟩
+
 end SliceCoordinates
+
+section EnergyHistory
+variable (spray : HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+
+namespace SliceCoordinates
+
+abbrev electedSliceColumnOfEnergy (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) :
+    FourEnergy →L[ℝ] Nrm x :=
+  let Ω := Ωat B radius ord
+  (Ω q (x,pulse x) ((sprayLabel n).symm i)).codRestrict (Nrm x) (spray.choose q (x,pulse x) ((sprayLabel n).symm i))
+
+local notation "cols" => electedSliceColumnOfEnergy «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
+
+abbrev electedFourierTableOfEnergy (q : Raw) (pulse : M → Pulse) :
+    TerminalFourierData (Register n) (OldLabel n) (PublicMode n) M (fun x => Nrm x) :=
+  {nativeFourierTable «D» raw z seed (id : M → M) with
+   cosAccel := fun i x => pairCos (cols q pulse i x)
+   sinAccel := fun i x => pairSin (cols q pulse i x)}
+
+end SliceCoordinates
+
+local notation "IUnit" => ModelWithCorners.prod IM (𝓡∂ 1)
+local notation "Col" => electedSliceColumnOfEnergy «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
+
+/-- Evaluate the smooth global sphere spray at one fixed parameter and
+an arbitrary smooth marked time. The vectors are the actual elected
+columns, after forgetting the normal-subtype wrapper at each point. -/
+theorem elected_slice_evaluation_smoothOfEnergy (q : Raw) (τ : M → Pulse)
+    (hτ : ContMDiff IM (𝓡∂ 1) ∞ τ) (i : OldLine n) (v : FourEnergy) :
+    ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => ((Col q τ i x v : Nrm x) : Amb)) := by
+  let Ω := Ωat B radius ord
+  have joint : ContMDiff (𝓘(ℝ,Raw).prod IUnit) 𝓘(ℝ,Raw) ∞
+      (fun t : Raw × UnitSlow => Ω t.1 t.2) := spray.choose_spec.1
+  have arg : ContMDiff IM (𝓘(ℝ,Raw).prod IUnit) ∞ (fun x : M => (q,(x,τ x))) :=
+    contMDiff_const.prodMk (contMDiff_id.prodMk hτ)
+  have field := contMDiff_pi_module_iff.mp (joint.comp arg) ((sprayLabel n).symm i)
+  exact field.clm_apply (show ContMDiff IM 𝓘(ℝ,FourEnergy) ∞ (fun _ : M => v) from contMDiff_const)
+
+local notation "Table" => electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed ord radius B spray
+open Installation.FiniteInstallationFamily
+
+/-- Smoothness of all four true unmasked Fourier vectors as ambient
+sections, with the same amplitude normalization as the physical table. -/
+theorem elected_slice_harmonics_smoothOfEnergy (q : Raw) (τ : M → Pulse)
+    (hτ : ContMDiff IM (𝓡∂ 1) ∞ τ) (i : OldLine n) (a : Fin 2) :
+    ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).cosAccel i x a : Nrm x) : Amb)) ∧
+    ContMDiff IM 𝓘(ℝ,Amb) ∞ (fun x => (((Table q τ).sinAccel i x a : Nrm x) : Amb)) := by
+  have atVec := elected_slice_evaluation_smoothOfEnergy «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray q τ hτ i
+  have hscale : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun _ : M =>
+      Real.sqrt 2 * (TerminalFourierData.harmonicOrder a : ℝ)) := contMDiff_const
+  exact ⟨hscale.smul (atVec (EuclideanSpace.single (![0,2] a) 1)),
+    hscale.smul (atVec (EuclideanSpace.single (![1,3] a) 1))⟩
+end EnergyHistory
 
 variable (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
 
@@ -236,6 +311,8 @@ theorem normalized_incoming_smooth {N a k : ℕ} (data : Recipe M a k) (cols : I
     exact (hp.sub contMDiff_const).mul contMDiff_const
   exact contMDiff_iff_comp_subtypeVal_Icc.mpr ⟨continuous_induced_rng.mpr coeff.continuous,coeff⟩
 
+#print axioms SliceCoordinates.historySpray_of_physical
+#print axioms elected_slice_harmonics_smoothOfEnergy
 #print axioms elected_slice_harmonics_smooth
 #print axioms normalized_incoming_smooth
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
