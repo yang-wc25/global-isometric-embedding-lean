@@ -276,7 +276,8 @@ private theorem prior_budget_at_width {J : ℕ} {«D» S O U : Set X} (f : X →
   rw [scale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hr.le _)]
   simp only [nativeScale,one_pow,one_mul]
   apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hr.le hr₁)).trans
-  simpa only [nativeScale,one_pow,one_mul] using jet.2.2 k hk (terminalObservation d t c s y) (mapU hy)
+  simpa only [nativeScale,one_pow,one_mul,terminalObservation,v,r] using!
+    jet.2.2 k hk (terminalObservation d t c s y) (mapU hy)
 
 private theorem row_price_from_reading {J : ℕ} {O S : Set X} (hO : IsOpen O) (hS : S ⊆ O)
     {f : X → V} {L : X → V →L[ℝ] ChartForm X} {g : X → ChartForm X} {E P R : ℝ}
@@ -390,7 +391,8 @@ theorem exists_previous_shape_price (S : FourPartEntryMaterial T data) (J : ℕ)
     geo.energy geo.actual geo.receivingSize geo.receivingFirsts geo.strength geo.amplitude small
     (fun y hy i ↦ (geo.orthonormal _ ⟨y,hy,rfl⟩).norm_eq_one i) inputs).1
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [backCharts : ChartedSpace (CriticalEmbedding.E n) M]
+  [backSmooth : IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
 /-- Transfer the exact physical reading of the original chart stage when
@@ -449,7 +451,8 @@ open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site R Dn Cp L P : Type*} [Fintype R] [Fintype Dn] [Fintype Cp]
   [TopologicalSpace P]
 variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [backCharts : ChartedSpace (CriticalEmbedding.E n) M]
+  [backSmooth : IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
 /-- The forward consumer of the earlier backward choice. The shape ceilings
