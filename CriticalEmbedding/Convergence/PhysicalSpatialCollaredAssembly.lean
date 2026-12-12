@@ -166,6 +166,7 @@ theorem spatialCollaredNativeTaylorOrder_spec {n r : ℕ}
 #print axioms exists_spatialCollared_taylor_orders
 #print axioms PhysicalIterationStandard.spatialCollared_taylor_square
 
+set_option cleanup.letToHave false in
 open scoped Matrix ComplexOrder in
 open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial
   Installation.NativeAccelerationJets in
@@ -240,9 +241,12 @@ theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
   classical
   intro depth Q U cap Bx
   have orders := spatialCollaredNativeTaylorOrder_spec sampling m
-  choose A₀ hA kernel using fun t : Bx ↦ exists_primaryTaylor_cut_carrier_moment K ck H ξ
+  let purchase (t : Bx) := exists_primaryTaylor_cut_carrier_moment K ck H ξ
     (fun i l ↦ (sH i l).continuousOn.mono ko) (sξ.continuousOn.mono ko) symm pd
     χ compact smooth (fun a ↦ (t a).val) (m+1) (Q+2)
+  let A₀ : Bx → ℝ := fun t => (purchase t).choose
+  have hA (t : Bx) : 0 ≤ A₀ t := (purchase t).choose_spec.1
+  have kernel (t : Bx) := (purchase t).choose_spec.2
   refine ⟨A₀,hA,?_⟩
   intro site i μ «G» hm frame strength O op fits rows grade shift joint
   obtain ⟨T,A,mEq,params,cut,coord,gEq,pEq⟩ := exists_globalNativeTaylorMenu
@@ -254,8 +258,9 @@ theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
   have regular (u : U) (t : Bx) (a : Fin (criticalDim n)) : ContDiffOn ℝ ∞ (coefficient u t a) O :=
     (joint u a (boundedMomentExponent cap t)).comp (contDiffOn_const.prodMk contDiffOn_id)
       (fun y hy ↦ ⟨ko hp,hy⟩)
-  have expo : blockExponent r ≤ x := by
-    rcases band with eq | eq <;> rw [eq] <;> linarith only [sampling.beta_pos]
+  have two : (0:ℝ) ≤ 2 := by norm_num
+  have expo : blockExponent r ≤ x := band.elim (fun hx => hx.ge)
+    (fun hx => (le_add_of_nonneg_right (mul_nonneg two sampling.beta_pos.le)).trans_eq hx.symm)
   have db : (d:ℝ) ≤ b := (div_le_one b.property).mp
     ((std.spatialPrimary_ratio exp expo).1.trans
       (Real.rpow_le_one state.positive.le state.small.le (physicalFeedbackMargin_pos r).le))
@@ -263,30 +268,35 @@ theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
     (Real.rpow_nonneg state.positive.le _) state.width_le_one).trans
     (Real.rpow_le_one state.positive.le state.small.le (blocks r).ε_pos.le)
   have small := db.trans b1
-  have vd : (v:ℝ) ≤ d := fast.trans (by
-    rw [pow_two]
-    exact mul_le_of_le_one_right d.property.le small)
+  have vd : (v:ℝ) ≤ d := fast.trans ((pow_two (d:ℝ)).le.trans
+    (mul_le_of_le_one_right d.property.le small))
   have rowGeo := geo.lower orders.2.2.2
+  have carrier (t : Bx) (y : X) (_ : y ∈ Z₀) :
+      ForcingJet (m+1) v univ {y}
+        (fun x => primaryCarrier (H p) (ξ p) (z p) d x *
+          primaryTaylor_cutMonomial A.cutoff (fun a => (t a).val) ((ρ:ℝ),off x))
+        (A₀ t/(1+‖off y‖)^(Q+2)) := by
+    rw [cut]
+    exact kernel t p hp (z p) y d v small fast (ρ:ℝ) ⟨ρ.property.le,ρ1⟩
   have paid := nativeTaylor_material_error_jets basis j μ hm «G» frame strength H ξ fs «D» Q T z buf weight
     p hp (symm p hp) (pd p hp) b d ρ v wb db b1 vd vs same degree site i (m+1) orders.1 O Z₀ op inside
     (fits (ko hp)) rowGeo.smooth rowGeo.immersion rowGeo.normal regular A mEq coord gEq pEq target window
-    A₀ W P hA hW hP (fun t y _ ↦ by
-      simpa only [cut] using kernel t p hp (z p) y d v small fast (ρ:ℝ) ⟨ρ.property.le,ρ1⟩)
+    A₀ W P hA hW hP carrier
     (fun y hy active ↦ ⟨(live y hy active).1.trans within,(live y hy active).2⟩) im
   have ratio : h^(Q+1) ≤ h^(depth+1)*(d:ℝ)^2 := by
     dsimp only [h]; rw [wb]
     exact (std.spatialCollared_taylor_square exp sampling (depth+1) Q orders.2.2.1 band).1
   let sum := ∑ u : U, ∑ t : Bx, 2*mass u*((2:ℝ)^(m+1)*A₀ t*W u t)
   have hsum : 0 ≤ sum := by
-    have bp : 0 ≤ buf p := by rw [wb]; exact b.property.le
+    have bp : 0 ≤ buf p := b.property.le.trans_eq wb.symm
     have h0 : 0 ≤ h := div_nonneg d.property.le bp
     have hm₀ (u : U) : 0 ≤ mass u := mul_nonneg (sq_nonneg _)
       (mul_nonneg (pow_nonneg h0 _) (pow_nonneg d.property.le _))
     exact Finset.sum_nonneg (fun u _ ↦ Finset.sum_nonneg (fun t _ ↦
-      mul_nonneg (mul_nonneg (by norm_num) (hm₀ u)) (mul_nonneg (mul_nonneg (by positivity) (hA t)) (hW u t))))
+      mul_nonneg (mul_nonneg two (hm₀ u)) (mul_nonneg (mul_nonneg (pow_nonneg two _) (hA t)) (hW u t))))
   have grow : sum*h^(Q+1) ≤ price := mul_le_mul_of_nonneg_left ratio hsum
   exact ⟨paid.1.increase grow,paid.2.increase
-    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left grow (mul_nonneg (by positivity) hP)) hm.le)⟩
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left grow (mul_nonneg (add_nonneg (pow_nonneg two _) (pow_nonneg two _)) hP)) hm.le)⟩
 
 #print axioms PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
 
@@ -643,8 +653,10 @@ private theorem collared_chart_hessian {N : ℕ} {b : Pos} {μ P : ℝ}
     ForcingJet N b O O (μ⁻¹ • ShapeResponse.rawHessian «G») (max 0 P) := by
   subst measured
   have dg := smooth.fderiv_of_isOpen op (m:=∞) (by simp)
+  have hess : ContDiffOn ℝ ∞ (ShapeResponse.rawHessian «G») O :=
+    dg.fderiv_of_isOpen op (m:=∞) (by simp)
   have rr : ContDiffOn ℝ ∞ (μ⁻¹ • ShapeResponse.rawHessian «G») O :=
-    (dg.fderiv_of_isOpen op (m:=∞) (by simp)).const_smul _
+    hess.const_smul (μ⁻¹)
   refine ⟨rr,rr.of_le (by simp),le_max_left _ _,?_⟩
   exact fun k hk y hy => (raw y (observed hy) k hk).trans (le_max_right _ _)
 
@@ -864,6 +876,14 @@ private theorem collared_finite_positive_floor {L : Type*} [Fintype L] (cost : L
     exact Finset.min'_le _ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem cost (Finset.mem_univ l)))
 
 variable {Harm Channel Leaves Pulses : Type*} [Fintype Leaves] [Fintype Pulses]
+
+@[reducible] private local instance (priority := 2500) collaredRiemannianENorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
 
 /-- Fix the menus before the tolerance, and price every label before choosing the
 common amplitude. The native comparison at the first block supplies both Taylor
@@ -1394,8 +1414,8 @@ def collaredSpatialMaterialData (V Z : Fields) (s : Fin 3)
            material := ?_
            «mean» := zeroMode }
   · intro c l
-    unfold materialFastestExponent
-    split_ifs <;> simp
+    dsimp only [materialFastestExponent]
+    split <;> simp
   · intro c l seen
     let W := (observations c l seen).some
     have ge : 1 ≤ ord s := by unfold quarticFeedbackSourceOrder; omega
@@ -2043,7 +2063,8 @@ theorem PhysicalCorrectionOrderAt.spatialPrimaryReconstruction_of_position_remai
       rw [(atlas.chart i).right_inv (atlas.supportCutoff i hx),(atlas.chart i).right_inv insideChart] at pt
       change z ∈ tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) s)
       rw [nativeOuterCutoff_tsupport]
-      exact pt ▸ hx
+      change c i + (s:ℝ) • z ∈ tsupport (atlas.cutoff i)
+      rwa [← pt]
     let «G» := site.reference ∘ ((site.chart i).symm : X → M)
     let H := site.«G» ∘ ((site.chart i).symm : X → M)
     have reg : ContDiffOn ℝ ∞ «G» (site.chart i).target :=
@@ -2063,7 +2084,9 @@ theorem PhysicalCorrectionOrderAt.spatialPrimaryReconstruction_of_position_remai
           (pow_le_one₀ (Real.rpow_nonneg site.positive.le _) (width.trans wsmall))).trans
           (paid.trans (le_max_right _ _))
       · have high : w^(k-1)*‖iteratedFDeriv ℝ (k+1) H z‖ ≤ 1 := by
-          simpa only [show k+1-2 = k-1 by omega] using rows.2.2 (k+1) (by omega) (by omega)
+          have paid := rows.2.2 (k+1) (by omega) (by omega)
+          rw [show k+1-2 = k-1 by omega] at paid
+          exact paid
         have smaller := (pow_le_pow_left₀ (Real.rpow_nonneg site.positive.le _) width k).trans
           (pow_le_pow_of_le_one wpos.le wsmall (Nat.sub_le k 1))
         exact (mul_le_mul_of_nonneg_right smaller (norm_nonneg _)).trans (high.trans (le_max_left _ _))
@@ -2211,7 +2234,9 @@ def spatialPrimaryReconstruction_of_kernel_covectors {k : ℕ}
   refine ⟨fun a ↦ primaryFiniteKernelRow (coeff a) (arg a) steps (t a), fun a ↦ (rows a).1,
     fun a ↦ (rows a).2.1, ?_⟩
   intro a z hz l hl v w
-  simpa [fee] using (rows a).2.2 z hz l hl v w
+  have paid := (rows a).2.2 z hz l hl v w
+  simp [fee] at paid ⊢
+  exact paid
 
 local notation "buffer" => (⟨p.width*p.amplitude^(blocks r).ε,
   mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)⟩ : Pos)
