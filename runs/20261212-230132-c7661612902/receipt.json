@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-5-1797116492045",
+  "timestamp_utc": "2026-12-12T23:02:30Z",
+  "commit_sha": "b960a1a29bd77fede52d97a31b27c912c2c4e056",
+  "worker_session": "lean-builder-5",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab (cpus=2 ram=12Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch01.StressChartTransport.Checks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.NewBatch01.fixed_row_data_of_moving_stress_chart"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch01/StressChartTransport/Checks.lean": {
+      "bytes": 457,
+      "git_blob_sha": "d5a81acd2fc81ab3e04637c5b4c7be52989b8528"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch01.StressChartTransport.Checks",
+      "exit_code": 0,
+      "duration_sec": 46.02,
+      "output_bytes": 65434
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.12,
+      "output_bytes": 1562
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 66.66
+}
