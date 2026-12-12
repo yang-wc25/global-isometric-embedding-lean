@@ -31,6 +31,11 @@ open CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Instal
 open CriticalEmbedding.Reference CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.Stress
 open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances InnerProductSpace
 
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 4096
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
 open CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket
@@ -48,17 +53,51 @@ open Filter Topology
 variable {N : ℕ}
 local notation "Col" => (Eu 4 →L[ℝ] Eu N)
 local notation "Raw" => (OldLine n → Col)
-local notation "ISlow" => (𝓘(ℝ,Eu n)).prod 𝓘(ℝ,ℝ)
+local notation "ISlow" => ModelWithCorners.prod (𝓘(ℝ,Eu n)) (𝓘(ℝ,ℝ))
+
+/-- Every point of the globally perturbed column family remains in the
+same physical normal fiber, before choosing a pulse or an installation. -/
+theorem registered_carried_normal_spray
+    (P : M → Eu N) (R χ₀ : OldLine n → M × ℝ → ℝ) (A₀ : OldLine n → M × ℝ → Col)
+    (normal : ∀ y j v, A₀ j y v ∈ normalSpace (I := IM) P y.1) :
+    let Ω := referenceNormalSprayGlobalFamily (I := IM) P (Prod.fst : M × ℝ → M) R χ₀ A₀
+    ∀ (u : Raw) (a : M × ℝ) (j : OldLine n) (v : Eu 4), Ω u a j v ∈ normalSpace (I := IM) P a.1 := by
+  intro Ω u a j v
+  have val : Ω u a j v = referenceNormalSphereSpray (I := IM) P
+      (Prod.fst : M × ℝ → M) (R j) (χ₀ j) (A₀ j) (u j) 1 a v := by
+    with_unfolding_all exact congrFun (LinearMap.coe_toContinuousLinearMap' _) v
+  rw [val]
+  exact referenceNormalSphereSpray_normal (I := IM) P (Prod.fst : M × ℝ → M)
+    (R j) (χ₀ j) (A₀ j) (u j) 1 a (normal a j) v
+
+/-- The same ambient residual block computes the inverse-frame sum on
+the actual normal columns. The input may depend on the earlier pulse. -/
+theorem registered_normal_residual_assembly {J : Type*} [Fintype J]
+    (b : Basis (Fin n) ℝ (Eu n)) (φ mask : J → Eu n → ℝ)
+    (S : Eu n → Submodule ℝ (Eu N)) (e : ∀ x, Eu rest ≃ₗᵢ[ℝ] S x)
+    (G : J → Eu n → Col) (hn : ∀ j x u, G j x u ∈ S x)
+    (h : Fin (Nat.choose (n+1) 2)) (x : Eu n) (r : J → Eu 4) :
+    (∑ j, originalMaskedSquareEntry (terminalCovectorBasis b)
+      (fun k => fderiv ℝ (φ k) x) (fun k => mask k x) j h •
+        (e x).symm ((G j x).codRestrict (S x) (hn j x) (r j))) =
+      registeredSlowResidualBlock b φ mask G (fun a => physicalFrameNormalReader (S a) (e a)) h x r := by
+  rw [registeredSlowResidualBlock_apply]
+  refine Finset.sum_congr rfl ?_
+  intro j _
+  have readColumn := physicalFrameNormalReader_apply_subtype (S x) (e x)
+    ((G j x).codRestrict (S x) (hn j x) (r j))
+  exact congrArg (fun u : Eu rest => originalMaskedSquareEntry (terminalCovectorBasis b)
+    (fun k => fderiv ℝ (φ k) x) (fun k => mask k x) j h • u) readColumn.symm
 
 theorem registered_carried_residual_jet_width
-    (D : NativeInventory IM M n pos) (raw : D.Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
+    («D» : NativeInventory IM M n pos) (raw : «D».Inputs → M → ℝ) {Nmin : Fin 2 → ℕ}
     (z : NativeInteger n pos Nmin) (P : M → Eu N) (foot : Eu n → M) (pulse : Eu n → ℝ)
     (R χ₀ : OldLine n → M × ℝ → ℝ) (A₀ : OldLine n → M × ℝ → Col)
     (hf : ContMDiff IM 𝓘(ℝ,Eu N) ∞ P) (hi : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Eu N) P x))
     (hR : ∀ j x, 0<R j x) (hRs : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (R j))
     (hχ : ∀ j, ContMDiff ISlow 𝓘(ℝ) ∞ (χ₀ j)) (hA : ∀ j, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A₀ j))
     (normal : ∀ y j v, A₀ j y v∈normalSpace (I:=IM) P y.1)
-    (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (sf : OldLine n → M → ℝ) (ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (hsf : ∀ j, ContMDiff IM 𝓘(ℝ) ∞ (sf j)) (hds : ∀ j, ContMDiff IM 𝓘(ℝ) ∞ (ds j))
     (hr : ∀ j, ContMDiff IM 𝓘(ℝ) ∞ (raw j)) (b : Basis (Fin n) ℝ (Eu n))
     (frame : ∀ a, Eu rest ≃ₗᵢ[ℝ] normalSpace (I:=IM) P a) (W : Set M)
@@ -75,10 +114,10 @@ theorem registered_carried_residual_jet_width
     (order : Fin (verticalSlotCount n) ≃ Fin (m+1)) (data : Recipe M m k) (χ : Fin m → M → ℝ) :
     let S := fun x => normalSpace (I:=IM) P (foot x)
     let Ω := referenceNormalSprayGlobalFamily (I:=IM) P (Prod.fst : M × ℝ → M) R χ₀ A₀
-    let F := registeredElectedFourier D raw z src foot
-    let four := registeredOptionalInventory D sf ds foot base
-    let φ := fun j => installedOptionalScalar D raw z j ∘ foot
-    let mask := fun j => installedOptionalMask D sf ds j ∘ foot
+    let F := registeredElectedFourier «D» raw z src foot
+    let four := registeredOptionalInventory «D» sf ds foot base
+    let φ := fun j => installedOptionalScalar «D» raw z j ∘ foot
+    let mask := fun j => installedOptionalMask «D» sf ds j ∘ foot
     let coord := fun x => physicalFrameNormalReader (S x) (frame (foot x))
     ∃ hn : ∀ q x j v, Ω q (foot x,pulse x) j v∈S x,
     ∃ C : ℝ, 0<C ∧ ∀ η : ℝ, 0<η → ∃ width : ℝ, 0<width ∧ ∀ u : Raw,
@@ -100,10 +139,9 @@ theorem registered_carried_residual_jet_width
       DifferentiableAt ℝ col y ∧ col y=M₀ x (fun j => fourHarmonicAccelerationColumn (phase j)) ∧
         ‖fderiv ℝ col y-(M₀ x).comp fast‖≤(w.scale:ℝ)*C ∧ (w.scale:ℝ)*C<η := by
   intro S Ω F four φ mask coord
-  obtain ⟨hn,_⟩ := referenceNormalSprayGlobalFamily_installedAcceleration (I:=IM) P foot pulse F four
-    (fun x => terminalWeakReader (L x)) (fun i x => terminalNamedAxis (L x) (recv i)) R χ₀ A₀ normal
+  have hn := registered_carried_normal_spray P R χ₀ A₀ normal
   refine ⟨fun u x j v => hn u (foot x,pulse x) j v,?_⟩
-  obtain ⟨C,hC,buy⟩ := registered_graph_raw_ball_residual_budget D raw z P foot pulse R χ₀ A₀ hf hi hR hRs hχ hA
+  obtain ⟨C,hC,buy⟩ := registered_graph_raw_ball_residual_budget (I := IM) «D» raw z P foot pulse R χ₀ A₀ hf hi hR hRs hχ hA
     sf ds hsf hds hr b frame W hframe U openU hfoot range hp K compact inside
   refine ⟨C,hC,?_⟩
   intro η hη
@@ -114,28 +152,23 @@ theorem registered_carried_residual_jet_width
   let model := fun v => M₀ (w.point v) (enter v)
   have germ : col=ᶠ[𝓝 y] model := by
     filter_upwards [shared] with v hv
-    have val := registered_carried_optional_primitive D raw z sf ds foot src B base L recv names order data χ
+    have val := registered_carried_optional_primitive «D» raw z sf ds foot src B base L recv names order data χ
       (fun a => frame (foot a)) axes accel v w actual hv rows slots b H first h
-    change registeredPrimitiveResidual _ h = registeredSlowResidualBlock b φ mask G coord h (w.point v) (enter v)
-    rw [registeredSlowResidualBlock_apply]
-    refine val.trans (Finset.sum_congr rfl fun j _ => ?_)
-    let a := w.point v
-    let r := enter v j
-    have proj : (S a).orthogonalProjectionOnto (G j a r)=B j a r :=
-      (S a).orthogonalProjectionOnto_mem_subspace_eq_self (B j a r)
-    exact congrArg (fun t => originalMaskedSquareEntry (terminalCovectorBasis b)
-      (fun k => fderiv ℝ (φ k) a) (fun k => mask k a) j h • (frame (foot a)).symm t) proj.symm
+    exact val.trans (registered_normal_residual_assembly b φ mask S (fun a => frame (foot a)) G
+      (fun j a => hn u (foot a,pulse a) j) h (w.point v) (enter v))
   have hpoint : x∈U := inside hy
   have nbh := openU.mem_nhds hpoint
   have hφ j : ContDiffOn ℝ ∞ (φ j) U :=
-    ((installedOptionalScalar_smooth D raw z hr j).comp_contMDiffOn hfoot).contDiffOn
+    ((installedOptionalScalar_smooth «D» raw z hr j).comp_contMDiffOn hfoot).contDiffOn
   have hm j : ContDiffOn ℝ ∞ (mask j) U :=
-    ((installedOptionalMask_smooth D sf ds hsf hds j).comp_contMDiffOn hfoot).contDiffOn
+    ((installedOptionalMask_smooth «D» sf ds hsf hds j).comp_contMDiffOn hfoot).contDiffOn
   have hc : ContDiffOn ℝ ∞ coord U := physicalFrameNormalReader_smooth S (fun a => frame (foot a)) U
     (fun j => ((hframe j).comp hfoot range).contDiffOn)
+  have hsGraph : ContMDiffOn IM ISlow ∞ (fun a => (foot a,pulse a)) U :=
+    hfoot.prodMk hp.contMDiffOn
   have hg : ContDiffOn ℝ ∞ (fun a => Ω u (foot a,pulse a)) U :=
-    ((native_reference_spray_contMDiff P R χ₀ A₀ hf hi hR hRs hχ hA).comp_contMDiffOn
-      ((contMDiffOn_const (c:=u)).prodMk (hfoot.prodMk hp.contMDiffOn))).contDiffOn
+    ((native_reference_spray_contMDiff (I := IM) P R χ₀ A₀ hf hi hR hRs hχ hA).comp_contMDiffOn
+      ((contMDiffOn_const (c:=u)).prodMk hsGraph)).contDiffOn
   have hGj j : ContDiffOn ℝ ∞ (G j) U :=
     (contDiff_apply ℝ (fun _ : OldLine n => Col) j).comp_contDiffOn hg
   have hβ j : ContDiffOn ℝ ∞ (fderiv ℝ (φ j)) U := (hφ j).fderiv_of_isOpen openU (by simp)
@@ -151,3 +184,5 @@ theorem registered_carried_residual_jet_width
 
 end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_carried_residual_jet_width
+#print axioms CriticalEmbedding.SignedPencils.P04.registered_normal_residual_assembly
+#print axioms CriticalEmbedding.SignedPencils.P04.registered_carried_normal_spray
