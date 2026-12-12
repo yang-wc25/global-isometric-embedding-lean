@@ -3765,6 +3765,467 @@ theorem registered_moving_frozen (m : PolynomialMark (Fin 1) n (criticalDim n))
     module
 
 #print axioms registered_moving_frozen
+
+section RegisteredSlow
+
+/-- The two scalar coefficients of exp(it) (1 - i t), including
+the square of the physical wavelength. -/
+def registeredSlowPulse (ξ : StrongDual ℝ X) (z : X) (δ : ℝ) (im : Bool) (x : X) : ℝ :=
+  let t := ξ (x-z)/δ
+  δ^2 * (if im then Real.sin t - t * Real.cos t else Real.cos t + t * Real.sin t)
+
+set_option maxHeartbeats 2000000 in
+theorem registered_slow_pulse (ξ : StrongDual ℝ X) (z : X) (δ : ℝ) (hd : δ ≠ 0)
+    (im : Bool) :
+    let p := registeredSlowPulse ξ z δ im
+    ContDiff ℝ ∞ p ∧ p z = (if im then 0 else δ^2) ∧ fderiv ℝ p z = 0 ∧
+      ∀ u : X, fderiv ℝ (fderiv ℝ p) z u u = if im then 0 else (ξ u)^2 := by
+  intro p
+  let t := fun x : X => ξ (x-z)/δ
+  let f := fun a : ℝ => δ^2 * (if im then Real.sin a - a * Real.cos a else Real.cos a + a * Real.sin a)
+  let g := fun a : ℝ => δ^2 * (a * (if im then Real.sin a else Real.cos a))
+  let L := δ⁻¹ • ξ
+  have dt (x : X) : HasFDerivAt t L x := by
+    simpa [t,L,div_eq_inv_mul,Function.comp_def] using
+      (ξ.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z)).const_mul δ⁻¹
+  have tz : t z = 0 := by simp [t]
+  have df (a : ℝ) : HasDerivAt f (g a) a := by
+    cases im
+    · have h := ((Real.hasDerivAt_cos a).add
+        ((hasDerivAt_id' a).mul (Real.hasDerivAt_sin a))).const_mul (δ^2)
+      convert h using 1
+      simp [g] <;> ring
+    · have h := ((Real.hasDerivAt_sin a).sub
+        ((hasDerivAt_id' a).mul (Real.hasDerivAt_cos a))).const_mul (δ^2)
+      convert h using 1
+      simp [g] <;> ring
+  have dg : HasDerivAt g (if im then 0 else δ^2) (t z) := by
+    rw [tz]
+    cases im
+    · simpa [g] using ((hasDerivAt_id' (0:ℝ)).mul (Real.hasDerivAt_cos 0)).const_mul (δ^2)
+    · simpa [g] using ((hasDerivAt_id' (0:ℝ)).mul (Real.hasDerivAt_sin 0)).const_mul (δ^2)
+  have st : ContDiff ℝ ∞ t := (ξ.contDiff.comp (contDiff_id.sub contDiff_const)).div_const _
+  have sp : ContDiff ℝ ∞ p := by
+    change ContDiff ℝ ∞ (f ∘ t)
+    have sf : ContDiff ℝ ∞ f := by cases im <;> simp [f] <;> fun_prop
+    exact sf.comp st
+  have read (x : X) : fderiv ℝ p x = g (t x) • L :=
+    ((df (t x)).comp_hasFDerivAt x (dt x)).fderiv
+  refine ⟨sp,by cases im <;> simp [p,registeredSlowPulse],by rw [read,tz]; simp [g],?_⟩
+  intro u
+  have same : fderiv ℝ p = fun x => g (t x) • L := funext read
+  have h := (dg.comp_hasFDerivAt z (dt z)).smul_const L
+  rw [same,show fderiv ℝ (fun x => g (t x) • L) z = _ from h.fderiv]
+  cases im <;> simp [L,ContinuousLinearMap.smulRight_apply] <;> field_simp [hd] <;> ring
+
+def registeredSlowRow (a b p q χ : X → ℝ) (A B C D : Y) (x : X) : Y :=
+  a x • A + b x • B + χ x • (p x • C + q x • D)
+
+set_option maxHeartbeats 2200000 in
+theorem registered_slow_center (a b χ : X → ℝ) (A B C D : Y)
+    (ξ : StrongDual ℝ X) (z : X) (δ : ℝ) (hd : δ ≠ 0)
+    (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) (da : fderiv ℝ a z = 0)
+    (db : fderiv ℝ b z = ξ) (one : χ =ᶠ[𝓝 z] (fun _ => 1))
+    (u : X) (J K : Y) (na : inner ℝ J A = 0) (nb : inner ℝ J B = 0)
+    (pay : inner ℝ K B + ξ u * inner ℝ J C = 0) :
+    let W := registeredSlowRow a b (registeredSlowPulse ξ z δ false)
+      (registeredSlowPulse ξ z δ true) χ A B C D
+    fderiv ℝ W z u = ξ u • B ∧
+      inner ℝ K (fderiv ℝ W z u) + inner ℝ J (fderiv ℝ (fderiv ℝ W) z u u) = 0 := by
+  intro W
+  let p := registeredSlowPulse ξ z δ false
+  let q := registeredSlowPulse ξ z δ true
+  obtain ⟨sp,_,dp,d2p⟩ := registered_slow_pulse ξ z δ hd false
+  obtain ⟨sq,_,dq,d2q⟩ := registered_slow_pulse ξ z δ hd true
+  let T := fun x => a x • A + b x • B + (p x • C + q x • D)
+  have germ : W =ᶠ[𝓝 z] T := by
+    filter_upwards [one] with x hx
+    change χ x = 1 at hx
+    simp only [W,registeredSlowRow,hx,one_smul,T,p,q]
+  have first (x : X) : fderiv ℝ T x =
+      (fderiv ℝ a x).smulRight A + (fderiv ℝ b x).smulRight B +
+      ((fderiv ℝ p x).smulRight C + (fderiv ℝ q x).smulRight D) :=
+    ((((sa.differentiable (by simp) x).hasFDerivAt.smul_const A).add
+      ((sb.differentiable (by simp) x).hasFDerivAt.smul_const B)).add
+      (((sp.differentiable (by simp) x).hasFDerivAt.smul_const C).add
+       ((sq.differentiable (by simp) x).hasFDerivAt.smul_const D))).fderiv
+  have velocity : fderiv ℝ W z u = ξ u • B := by
+    rw [germ.fderiv_eq,first]
+    simp [da,db,p,q,dp,dq]
+  refine ⟨velocity,?_⟩
+  have reg : ContDiff ℝ ∞ T := ((sa.smul contDiff_const).add (sb.smul contDiff_const)).add
+    ((sp.smul contDiff_const).add (sq.smul contDiff_const))
+  have diff : DifferentiableAt ℝ (fderiv ℝ T) z :=
+    (reg.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have same : (fun x => fderiv ℝ T x u) = fun x =>
+      fderiv ℝ a x u • A + fderiv ℝ b x u • B +
+        (fderiv ℝ p x u • C + fderiv ℝ q x u • D) := by
+    funext x
+    rw [first] <;> rfl
+  have row (f : X → ℝ) (sf : ContDiff ℝ ∞ f) :
+      HasFDerivAt (fun x => fderiv ℝ f x u) (fderiv ℝ (fun x => fderiv ℝ f x u) z) z :=
+    (((sf.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z).clm_apply
+      (differentiableAt_const u)).hasFDerivAt
+  have h := (((row a sa).smul_const A).add ((row b sb).smul_const B)).add
+    (((row p sp).smul_const C).add ((row q sq).smul_const D))
+  have pair : fderiv ℝ (fun x => fderiv ℝ T x u) z u = fderiv ℝ (fderiv ℝ T) z u u := by
+    rw [fderiv_clm_apply diff (differentiableAt_const u)]
+    simp
+  have eval (f : X → ℝ) (sf : ContDiff ℝ ∞ f) :
+      fderiv ℝ (fun x => fderiv ℝ f x u) z u = fderiv ℝ (fderiv ℝ f) z u u := by
+    rw [fderiv_clm_apply ((sf.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z)
+      (differentiableAt_const u)]
+    simp
+  rw [velocity,(germ.fderiv (𝕜:=ℝ)).fderiv_eq,←pair,same,h.fderiv]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smulRight_apply,
+    inner_add_right,real_inner_smul_right,na,nb,eval p sp,eval q sq]
+  rw [show fderiv ℝ (fderiv ℝ p) z u u = (ξ u)^2 from d2p u,
+    show fderiv ℝ (fderiv ℝ q) z u u = 0 from d2q u,eq_neg_of_add_eq_zero_left pay]
+  ring
+
+/-- Recover the needed pairing directly from normal transport.  In the
+rank-one case no division by a second covector is needed. -/
+theorem registered_slow_lift (J : X →L[ℝ] Y) (K : X → Y) (A : Y)
+    (D : X →L[ℝ] Y) (ξ b : StrongDual ℝ X) (σ : ℝ) (nz : σ ≠ 0)
+    (pair : ∀ u : X, σ⁻¹ * inner ℝ (K u) A = ξ u * b u)
+    (move : ∀ u v : X, σ⁻¹ * inner ℝ (J v) (D u) =
+      -((1/2:ℝ)*(ξ u*b v+ξ v*b u))) :
+    ∃ C : Y, ∀ u : X, inner ℝ (K u) A = ξ u * inner ℝ (J u) C := by
+  classical
+  by_cases z : ∀ u, ξ u = 0
+  · refine ⟨0,fun u => ?_⟩
+    apply mul_left_cancel₀ (inv_ne_zero nz)
+    rw [pair,z,zero_mul,zero_mul,mul_zero]
+  obtain ⟨w,hw⟩ := not_forall.mp z
+  have finish (C : Y) (h : ∀ u, σ⁻¹ * inner ℝ (J u) C = b u) :
+      ∀ u : X, inner ℝ (K u) A = ξ u * inner ℝ (J u) C := by
+    intro u
+    apply mul_left_cancel₀ (inv_ne_zero nz)
+    rw [pair,mul_left_comm σ⁻¹,h]
+  by_cases second : ∃ v, ξ v = 0 ∧ b v ≠ 0
+  · obtain ⟨v,hv,nonzero⟩ := second
+    refine ⟨(-2/ξ w) • D w + (2*b w/(ξ w*b v)) • D v,finish _ ?_⟩
+    intro u
+    rw [inner_add_right,real_inner_smul_right,real_inner_smul_right,mul_add,
+      mul_left_comm σ⁻¹,mul_left_comm σ⁻¹ (2*b w/(ξ w*b v)),move,move,hv]
+    field_simp [hw,nonzero] <;> ring
+  · refine ⟨(-1/ξ w) • D w,finish _ ?_⟩
+    intro u
+    have dep : ξ w*b u-ξ u*b w = 0 := by
+      by_contra bad
+      apply second
+      refine ⟨ξ w • u - ξ u • w,?_,?_⟩
+      · rw [map_sub,map_smul,map_smul,smul_eq_mul,smul_eq_mul,mul_comm,sub_self]
+      · simpa only [map_sub,map_smul,smul_eq_mul] using bad
+    rw [real_inner_smul_right,mul_left_comm σ⁻¹,move,←sub_eq_zero.mp dep]
+    field_simp [hw] <;> ring
+
+/-- The same cut is used once on the original scale and once on the
+smaller offset ball. The latter keeps the additional profile compact. -/
+def registeredSlowMask (χ : X → ℝ) (ρ : ℝ) (z : X) (d : {a : ℝ // 0<a}) (x : X) : ℝ :=
+  let y := GaussianPrimary.offset z d x
+  χ (ρ • y) * χ ((4:ℝ) • y)
+
+theorem registered_slow_plateau (χ : X → ℝ) (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1)
+    (ρ : ℝ) (z : X) (d : {a : ℝ // 0<a}) :
+    registeredSlowMask χ ρ z d =ᶠ[𝓝 z] (fun _ => 1) := by
+  let y := GaussianPrimary.offset z d
+  have sy : Continuous y := (continuous_id.sub continuous_const).const_smul _
+  have yz : y z = 0 := by simp [y,GaussianPrimary.offset]
+  have sm : ∀ᶠ x in 𝓝 z, ‖ρ • y x‖ < 1 :=
+    (sy.const_smul ρ).norm.continuousAt.eventually
+      (gt_mem_nhds (by simp [yz] : ‖ρ • y z‖ < 1))
+  have sm' : ∀ᶠ x in 𝓝 z, ‖(4:ℝ) • y x‖ < 1 :=
+    (sy.const_smul (4:ℝ)).norm.continuousAt.eventually
+      (gt_mem_nhds (by simp [yz] : ‖(4:ℝ) • y z‖ < 1))
+  filter_upwards [sm,sm'] with x hx hx'
+  change χ (ρ • y x) * χ ((4:ℝ) • y x) = 1
+  rw [unit _ hx,unit _ hx',one_mul]
+
+set_option maxHeartbeats 5500000 in
+/-- Both center velocities and the whole two-direction diagonal are
+unchanged. The center values themselves now include a slow d⁴ shift. -/
+theorem OriginalSpatialSiteRoom.registered_slow_pair
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {L H₀ : Type*} [Fintype L] {site : MixedPhysicalSite Key L n M} {i : L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : H₀ → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H₀ → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=q) site i tensor met laws body r x)
+    (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X) (hz : z ∈ R.active)
+    (ρ : ℝ) (d : {s:ℝ // 0<s}) :
+    let field := R.packet.original j
+    let p := (z,field.offset z + R.packet.samplingRadius • (R.packet.key j θ).val)
+    let ξ := field.frequency p
+    let N := fun (k : Fin 2) (y : X) => field.angular.realGround k (y,p.2)
+    let G := site.reference ∘ ((site.chart i).symm : X → M)
+    let menu := R.packet.groundPacket j R.ground.gate R.ground.smoothGate R.ground.gateSupport
+      R.ground.cut R.ground.smoothCut R.ground.compactCut R.ground.unitCut
+    let m := menu.mark θ ((d:ℝ),z)
+    let δ := (d:ℝ)^2
+    let a := registeredGroundCarrier m R.ground.cut ρ d z false
+    let b := registeredGroundCarrier m R.ground.cut ρ d z true
+    let P := registeredSlowPulse m.frequency z δ false
+    let Q := registeredSlowPulse m.frequency z δ true
+    let mask := registeredSlowMask R.ground.cut ρ z d
+    ∃ C D : Y,
+    let V := registeredSlowRow a b P Q mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-D)
+    let W := registeredSlowRow a b P Q mask (m.imagCoeff 0) (m.realCoeff 0) D C
+    m.frequency = ξ ∧ V z = δ • N 0 z + δ^2 • C ∧ W z = δ • N 1 z + δ^2 • D ∧
+    ∀ u : X, fderiv ℝ V z u = -(ξ u) • N 1 z ∧ fderiv ℝ W z u = ξ u • N 0 z ∧
+    inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) +
+      inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ V) z u u) = 0 ∧
+    inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ W z u) +
+      inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ W) z u u) = 0 ∧
+    ∀ v : X, (1/2:ℝ) * (inner ℝ (fderiv ℝ V z u) (fderiv ℝ V z v) +
+      inner ℝ (fderiv ℝ W z u) (fderiv ℝ W z v)) =
+        (1/2:ℝ) * (‖m.realCoeff 0‖^2 + ‖m.imagCoeff 0‖^2) * ξ u * ξ v := by
+  intro field p ξ N G menu m δ a b P Q mask
+  have live : p ∈ field.angular.guard := R.packet.phasePoint_mem j θ z (R.subset hz)
+  have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have regular : ContDiffAt ℝ ∞ G z :=
+    ((site.smooth ((site.chart i).symm z)).comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas (R.normal.inside (R.packet.inDomain (R.subset hz))))).contDiffAt
+  have dr : DifferentiableAt ℝ (fderiv ℝ G) z :=
+    (regular.fderiv_right (m:=∞) (by simp)).differentiableAt (by simp)
+  have plateau : R.ground.gate z = 1 := (R.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have freq : m.frequency = ξ := by
+    change R.ground.gate z • ξ = ξ
+    rw [plateau,one_smul]
+  have real : m.realCoeff 0 = N 0 z := by
+    change R.ground.gate z • N 0 z = N 0 z
+    rw [plateau,one_smul]
+  have imag : m.imagCoeff 0 = N 1 z := by
+    change R.ground.gate z • N 1 z = N 1 z
+    rw [plateau,one_smul]
+  let J := fderiv ℝ G z
+  let K := fun u : X => fderiv ℝ (fderiv ℝ G) z u u
+  have lift (k : Fin 2) : ∃ C : Y, ∀ u, inner ℝ (K u) (N k z) = ξ u * inner ℝ (J u) C := by
+    refine registered_slow_lift J K (N k z) (fderiv ℝ (N k) z) ξ (field.angular.right p k)
+      site.σ (mul_ne_zero site.scale.property.ne' site.slope_ne) ?_ ?_
+    · intro u
+      refine (field.angular.realGround_hessian_pairing k live u u).trans ?_
+      change (1/2:ℝ)*(ξ u * field.angular.right p k u + ξ u * field.angular.right p k u) = _
+      ring
+    · exact fun u v => field.angular.realGround_first_transport k live dr u v
+  obtain ⟨C,Cr⟩ := lift 1
+  obtain ⟨F,Fi⟩ := lift 0
+  let D := -F
+  have hd : δ ≠ 0 := pow_ne_zero 2 d.property.ne'
+  have one : mask =ᶠ[𝓝 z] (fun _ => 1) :=
+    registered_slow_plateau R.ground.cut R.ground.unitCut ρ z d
+  obtain ⟨sa,sb,az,bz,da,db⟩ := registered_ground_carrier m R.ground.cut
+    R.ground.smoothCut R.ground.unitCut ρ d z
+  have normal (k : Fin 2) (u : X) : inner ℝ (J u) (N k z) = 0 :=
+    (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape k live).2 _ ⟨u,rfl⟩
+  refine ⟨C,D,?_⟩
+  intro V W
+  have first (u : X) := registered_slow_center a b mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-D)
+    m.frequency z δ hd sa sb da db one u (J u) (K u)
+    (by rw [real]; exact normal 0 u) (by rw [imag,inner_neg_right,normal,neg_zero])
+    (by rw [imag,inner_neg_right,Cr,freq,neg_add_cancel])
+  have second (u : X) := registered_slow_center a b mask (m.imagCoeff 0) (m.realCoeff 0) D C
+    m.frequency z δ hd sa sb da db one u (J u) (K u)
+    (by rw [imag]; exact normal 1 u) (by rw [real]; exact normal 0 u)
+    (by rw [real,Fi,freq,show D = -F from rfl,inner_neg_right,mul_neg,add_neg_cancel])
+  have vr (u : X) : fderiv ℝ V z u = -(ξ u) • N 1 z := by
+    rw [(first u).1,freq,imag,neg_smul,smul_neg]
+  have vi (u : X) : fderiv ℝ W z u = ξ u • N 0 z := by
+    rw [(second u).1,freq,real]
+  have Pz : P z = δ^2 := (registered_slow_pulse m.frequency z δ hd false).2.1
+  have Qz : Q z = 0 := (registered_slow_pulse m.frequency z δ hd true).2.1
+  change a z = δ at az
+  change b z = 0 at bz
+  refine ⟨freq,?_,?_,?_⟩
+  · simp only [V,registeredSlowRow,az,bz,Pz,Qz,one.eq_of_nhds,real,zero_smul,add_zero,one_smul]
+  · simp only [W,registeredSlowRow,az,bz,Pz,Qz,one.eq_of_nhds,imag,zero_smul,add_zero,one_smul]
+  intro u
+  refine ⟨vr u,vi u,(first u).2,(second u).2,?_⟩
+  intro v
+  rw [vr u,vr v,vi u,vi v,real,imag]
+  simp only [real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq]
+  ring
+
+#print axioms OriginalSpatialSiteRoom.registered_slow_pair
+
+set_option maxHeartbeats 1800000 in
+/-- Inverse rotation of the new summand has only constant and linear
+terms in offset coordinates. In particular no reciprocal width survives. -/
+theorem registered_slow_profile (ξ : StrongDual ℝ X) (z : X) (d : {a : ℝ // 0<a})
+    (C D : Y) (χ : X → ℝ) (ρ : ℝ) (y : X) :
+    let δ := (d:ℝ)^2
+    let P := registeredSlowPulse ξ z δ false
+    let Q := registeredSlowPulse ξ z δ true
+    let x := z + (d:ℝ) • y
+    let t := ξ y / (d:ℝ)
+    let V := registeredSlowMask χ ρ z d x • (P x • C + Q x • (-D))
+    let W := registeredSlowMask χ ρ z d x • (P x • D + Q x • C)
+    δ⁻¹ • (Real.cos t • V + Real.sin t • W) =
+      (χ (ρ • y) * χ ((4:ℝ) • y)) • (δ • C + ((d:ℝ)*ξ y) • D) ∧
+    δ⁻¹ • (Real.cos t • W - Real.sin t • V) =
+      (χ (ρ • y) * χ ((4:ℝ) • y)) • (δ • D + ((d:ℝ)*ξ y) • (-C)) := by
+  intro δ P Q x t V W
+  have dn : δ ≠ 0 := pow_ne_zero 2 d.property.ne'
+  have off : GaussianPrimary.offset z d x = y := GaussianPrimary.offset_centered d.property.ne' z y
+  have cut : registeredSlowMask χ ρ z d x = χ (ρ • y) * χ ((4:ℝ) • y) := by
+    unfold registeredSlowMask
+    rw [off]
+  have base : δ*t = (d:ℝ)*ξ y := by
+    dsimp only [δ,t]
+    field_simp [d.property.ne'] <;> ring
+  have ph : ξ (x-z)/δ = t := by
+    rw [show x-z = (d:ℝ) • y from add_sub_cancel_left _ _,map_smul,smul_eq_mul,←base]
+    exact mul_div_cancel_left₀ _ dn
+  have p : P x = δ^2 * (Real.cos t + t*Real.sin t) := by
+    simp only [P,registeredSlowPulse,ph,Bool.false_eq_true,if_false]
+  have q : Q x = δ^2 * (Real.sin t - t*Real.cos t) := by
+    simp only [Q,registeredSlowPulse,ph,if_true]
+  have r : δ⁻¹*(Real.cos t*P x+Real.sin t*Q x) = δ := by
+    rw [p,q]
+    calc
+      _ = δ⁻¹ * δ^2 * (Real.sin t^2 + Real.cos t^2) := by ring
+      _ = δ := by rw [Real.sin_sq_add_cos_sq,mul_one,sq,←mul_assoc,inv_mul_cancel₀ dn,one_mul]
+  have s : δ⁻¹*(Real.sin t*P x-Real.cos t*Q x) = (d:ℝ)*ξ y := by
+    rw [p,q,←base]
+    calc
+      _ = δ⁻¹ * δ^2 * t * (Real.sin t^2 + Real.cos t^2) := by ring
+      _ = δ*t := by rw [Real.sin_sq_add_cos_sq,mul_one,sq,←mul_assoc δ⁻¹,inv_mul_cancel₀ dn,one_mul]
+  constructor
+  · calc
+      _ = (χ (ρ • y) * χ ((4:ℝ) • y)) • ((δ⁻¹*(Real.cos t*P x+Real.sin t*Q x)) • C +
+          (δ⁻¹*(Real.sin t*P x-Real.cos t*Q x)) • D) := by
+        simp only [V,W,cut]
+        module
+      _ = _ := by rw [r,s]
+  · calc
+      _ = (χ (ρ • y) * χ ((4:ℝ) • y)) • ((δ⁻¹*(Real.cos t*P x+Real.sin t*Q x)) • D +
+          (δ⁻¹*(Real.sin t*P x-Real.cos t*Q x)) • (-C)) := by
+        simp only [V,W,cut]
+        module
+      _ = _ := by rw [r,s]
+
+private theorem registered_slow_fixed {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : X → V) (smooth : ContDiff ℝ ∞ f) (K : Set X) (compact : IsCompact K)
+    (support : tsupport f ⊆ K) (N : ℕ) :
+    ∃ C : ℝ, ForcingJet N ⟨1,one_pos⟩ univ univ f C := by
+  have each (j : ℕ) : ∃ C > (0:ℝ), ∀ y : X, ‖iteratedFDeriv ℝ j f y‖ ≤ C := by
+    obtain ⟨C,hC,b⟩ := (compact.image
+      (smooth.continuous_iteratedFDeriv (show (j : ℕ∞ω) ≤ ∞ by simp))).isBounded.exists_pos_norm_le
+    refine ⟨C,hC,?_⟩
+    intro y
+    by_cases hy : y ∈ K
+    · exact b _ ⟨y,hy,rfl⟩
+    have gone : f =ᶠ[𝓝 y] 0 := notMem_tsupport_iff_eventuallyEq.mp (fun h => hy (support h))
+    rw [(gone.iteratedFDeriv ℝ j).eq_of_nhds]
+    have zero : ForcingJet j ⟨1,one_pos⟩ univ univ (0 : X → V) 0 := ForcingJet.zero
+    have hz := (zero.budget.2.2 j le_rfl y (mem_univ _)).trans hC.le
+    change (1:ℝ)^j * _ ≤ _ at hz
+    simpa only [one_pow,one_mul] using hz
+  choose c hc price using each
+  refine ⟨∑ j ∈ Finset.range (N+1), c j,smooth.contDiffOn,
+    (smooth.of_le (by simp)).contDiffOn,Finset.sum_nonneg (fun j _ => (hc j).le),?_⟩
+  intro j hj y _
+  change (1:ℝ)^j * _ ≤ _
+  rw [one_pow,one_mul]
+  exact (price j y).trans (Finset.single_le_sum (fun i _ => (hc i).le)
+    (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)))
+
+/-- A uniform table at every fixed profile order. Only the original
+cutoff is used to choose the two constants, before d, ξ, C or D. -/
+theorem registered_slow_profile_price (χ : X → ℝ) (smooth : ContDiff ℝ ∞ χ)
+    (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1)
+    (supp : tsupport χ ⊆ Metric.closedBall (0:X) 2) (N : ℕ) :
+    ∃ U V : ℝ, 0 ≤ U ∧ 0 ≤ V ∧
+    ∀ (ρ : ℝ), |ρ| ≤ 1 → ∀ (ξ : StrongDual ℝ X) (d : {a : ℝ // 0<a}) (C D : Y),
+      ForcingJet N ⟨1,one_pos⟩ univ univ
+        (fun y => (χ (ρ • y)*χ ((4:ℝ) • y)) • ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • D))
+        ((d:ℝ)^2*((2:ℝ)^N*U*‖C‖)+(d:ℝ)*((2:ℝ)^N*(‖ξ‖*V)*‖D‖)) := by
+  let ψ := fun y : X => χ ((4:ℝ) • y)
+  have smoothψ : ContDiff ℝ ∞ ψ := smooth.comp (contDiff_id.const_smul (4:ℝ))
+  have suppψ : tsupport ψ ⊆ Metric.closedBall (0:X) (1/2) := by
+    apply closure_minimal _ Metric.isClosed_closedBall
+    intro y hy
+    have mem : (4:ℝ) • y ∈ tsupport χ :=
+      subset_closure (show (4:ℝ) • y ∈ Function.support χ from hy)
+    have size : ‖(4:ℝ) • y‖ ≤ 2 := by simpa [Metric.mem_closedBall] using supp mem
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<4)] at size
+    rw [Metric.mem_closedBall,dist_zero_right]
+    linarith
+  let f := fun y : X => ψ y • y
+  have sf : ContDiff ℝ ∞ f := smoothψ.smul contDiff_id
+  have sub : tsupport f ⊆ tsupport ψ := by
+    intro y hy
+    by_contra off
+    refine (show y ∉ tsupport f from notMem_tsupport_iff_eventuallyEq.mpr ?_) hy
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp off] with x hx
+    change ψ x = 0 at hx
+    change ψ x • x = 0
+    rw [hx,zero_smul]
+  obtain ⟨U,hU⟩ := registered_slow_fixed ψ smoothψ _ (isCompact_closedBall _ _) suppψ N
+  obtain ⟨V,hV⟩ := registered_slow_fixed f sf _ (isCompact_closedBall _ _) (sub.trans suppψ) N
+  refine ⟨U,V,hU.budget.2.1,hV.budget.2.1,?_⟩
+  intro ρ hr ξ d C D
+  have cut (y : X) : χ (ρ • y) * χ ((4:ℝ) • y) = ψ y := by
+    change χ (ρ • y) * ψ y = ψ y
+    by_cases hy : y ∈ tsupport ψ
+    · have size : ‖y‖ ≤ 1/2 := by simpa [Metric.mem_closedBall] using suppψ hy
+      have lt : ‖ρ • y‖ < 1 := by
+        rw [norm_smul,Real.norm_eq_abs]
+        exact (mul_le_of_le_one_left (norm_nonneg _) hr).trans_lt (size.trans_lt (by norm_num))
+      rw [unit _ lt,one_mul]
+    · rw [image_eq_zero_of_notMem_tsupport hy,mul_zero]
+  have a := ForcingJet.product isOpen_univ Subset.rfl hU (ForcingJet.const C)
+  have b := ForcingJet.product isOpen_univ Subset.rfl
+    (ForcingJet.linear isOpen_univ Subset.rfl ξ hV) (ForcingJet.const D)
+  have bill := ForcingJet.add isOpen_univ Subset.rfl
+    (ForcingJet.scale isOpen_univ Subset.rfl ((d:ℝ)^2) a)
+    (ForcingJet.scale isOpen_univ Subset.rfl (d:ℝ) b)
+  rw [abs_of_nonneg (sq_nonneg (d:ℝ)),abs_of_pos d.property] at bill
+  refine ForcingJet.congr isOpen_univ Subset.rfl bill ?_
+  intro y _
+  simp only [cut,Pi.add_apply,Pi.smul_apply,Function.comp_apply,f,map_smul,smul_eq_mul]
+  module
+
+#print axioms registered_slow_profile
+#print axioms registered_slow_profile_price
+
+/-- The immersion receipt gives one inverse at the center before either
+right column is read. A prescribed inverse can also be used below. -/
+theorem registered_slow_inverse (J : X →L[ℝ] Y) (inj : Function.Injective J) :
+    ∃ L : Y →L[ℝ] X, ∀ u, L (J u) = u := by
+  obtain ⟨L,left⟩ := J.toLinearMap.exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.mpr inj)
+  exact ⟨L.toContinuousLinearMap,fun u => DFunLike.congr_fun left u⟩
+
+/-- A quantitative choice of lift for the same center equation. This
+choice uses no division by ξ or by a component of the right column. -/
+theorem registered_slow_priced_lift (J : X →L[ℝ] Y) (L : Y →L[ℝ] X)
+    (left : ∀ u, L (J u) = u) (σ : ℝ) (nz : σ ≠ 0)
+    (b : StrongDual ℝ X) :
+    let C := (InnerProductSpace.toDual ℝ Y).symm (σ • b.comp L)
+    ‖C‖ ≤ |σ| * (‖b‖ * ‖L‖) ∧
+      (∀ u, inner ℝ (J u) C = σ * b u) ∧
+      ∀ (K : X → Y) (A : Y) (ξ : StrongDual ℝ X),
+        (∀ u : X, σ⁻¹ * inner ℝ (K u) A = ξ u * b u) →
+          ∀ u : X, inner ℝ (K u) A = ξ u * inner ℝ (J u) C := by
+  intro C
+  have read (u : X) : inner ℝ (J u) C = σ * b u := by
+    rw [real_inner_comm]
+    calc
+      _ = (σ • b.comp L) (J u) := InnerProductSpace.toDual_symm_apply
+      _ = _ := by rw [ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,left,smul_eq_mul]
+  refine ⟨?_,read,?_⟩
+  · change ‖(InnerProductSpace.toDual ℝ Y).symm (σ • b.comp L)‖ ≤ _
+    rw [LinearIsometryEquiv.norm_map,norm_smul,Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left (b.opNorm_comp_le L) (abs_nonneg σ)
+  intro K A ξ pair u
+  apply mul_left_cancel₀ (inv_ne_zero nz)
+  rw [pair,read,mul_left_comm σ⁻¹,←mul_assoc σ⁻¹,inv_mul_cancel₀ nz,one_mul]
+
+#print axioms registered_slow_priced_lift
+
+end RegisteredSlow
 end MovingGround
 
 end ReconstructedGroundEnergy
