@@ -3228,8 +3228,8 @@ private theorem harmonicFixedStress (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X
     rw [real_inner_comm (lift x a)]
     ring
   change (1/2:ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm G (fun _ ↦ a) x) = _
-  rw [same,map_smul,smul_smul,show (1/2:ℝ)*(-2) = -1 by norm_num,neg_one_smul]
-  <;> rfl
+  rw [same,map_smul,smul_smul,show (1/2:ℝ)*(-2) = -1 by norm_num]
+  exact neg_one_smul ℝ _
 
 open GlobalEmbedding.Continuation in
 /-- The same source geometry pays the fixed covectors of the connection.
