@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeGaussianCenterDerivative
+import CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
 
 /-! Smooth readings on moving full-rank normal images. The functional
 is specified by its pullback to the original stress space. -/
@@ -34,23 +34,23 @@ theorem local_image_smooth_lift (F : X → V →L[ℝ] W) (x : X) (y : X → W)
     intro u v eq
     exact Subtype.ext ((base u).symm.trans (eq.trans (base v)))
   have sA : ContDiffAt ℝ ∞ A x := sm.clm_comp contDiffAt_const
-  have near : ∀ᶠ w in 𝓝 x,Injective (A w) :=
-    sA.continuousAt (ContinuousLinearMap.isOpen_injective.mem_nhds inj)
+  have injectiveNear : ∀ᶠ w in 𝓝 x,Injective (A w) :=
+    sA.continuousAt.eventually (ContinuousLinearMap.isOpen_injective.mem_nhds inj)
   let T (w : X) := retract (coordinatePairing W) (A w)
   have sT : ContDiffAt ℝ ∞ T x := retract_smoothAt (coordinatePairing W) (fun v => coordinatePairing_pos v) A x sA inj
-  refine ⟨fun w => J (T w (y w)),J.contDiffAt.comp x (sT.clm_apply sy),?_⟩
-  filter_upwards [near,rank,hit] with w mono small inside
+  refine ⟨fun w => J (T w (y w)),J.contDiff.contDiffAt.comp x (sT.clm_apply sy),?_⟩
+  filter_upwards [injectiveNear,rank,hit] with w mono small inside
   have inclusion : (A w).range≤(F w).range := by
     rintro v ⟨s,rfl⟩
     exact ⟨J s,rfl⟩
   have dim : finrank ℝ S=finrank ℝ (A w).range :=
     (LinearEquiv.ofInjective (A w).toLinearMap mono).finrank_eq
   have im : (A w).range=(F w).range := Submodule.eq_of_le_of_finrank_le inclusion (small.trans dim.le)
-  have inImage : y w ∈ (A w).range := im.symm ▸ inside
+  have inImage : y w ∈ (A w).range := by rw [im]; exact inside
   obtain ⟨v,hv⟩ := inImage
   change A w (T w (y w))=y w
   rw [←hv]
-  exact congrArg (A w) (retract_left (coordinatePairing W) (fun u => coordinatePairing_pos u) _ mono v)
+  exact congrArg (A w) (retract_left (coordinatePairing W) coordinatePairing_pos (A w) mono v)
 
 /-- A family of observed scalar values is smooth if its lift to the
 original stress domain is the given smooth polar row. A choice of
@@ -66,5 +66,8 @@ theorem smooth_image_polar_reading (F : X → V →L[ℝ] W) (L : X → V →L[�
   apply (sL.clm_apply sv).congr_of_eventuallyEq
   filter_upwards [value,agree] with w hv same
   exact hv (v w) same
+
+#print axioms local_image_smooth_lift
+#print axioms smooth_image_polar_reading
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
