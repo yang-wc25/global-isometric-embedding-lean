@@ -1275,7 +1275,8 @@ theorem purchased_polar_nominal_value
     (ranged : ∀ h,Set.range (χ h)⊆Icc 0 1) (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1}) :
     let x := (extChartAt IM c).symm (center+(terminalWidth:ℝ) • y)
     let mark := registeredPhysicalPaidMark «D» raw x terminalWidth (pulseSpeedₚ x)
-    originalPolarTerminalModel (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+    originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=selectedSeeds) (terminalWidth:=terminalWidth) tensor i a center y =
       groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
         (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q)
@@ -1322,7 +1323,8 @@ theorem purchased_polar_grouped_value
     (groups : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q) :
     let x := (extChartAt IM c).symm (center+(terminalWidth:ℝ) • y)
     let mark := registeredPhysicalPaidMark «D» raw x terminalWidth (pulseSpeedₚ x)
-    let model := originalPolarTerminalModel (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+    let model := originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=selectedSeeds) (terminalWidth:=terminalWidth) tensor i a center y
     let nominal := fun (k : PaidMark n M lowerₚ upperₚ) (atX : k.1=x) =>
       groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
@@ -1340,6 +1342,7 @@ theorem purchased_polar_grouped_value
   have decoder : T.decode j v=mark :=
     (nativeLiftDecode_coordinates (I:=IM) (T.center j:M) j.val.2.2 seed₀ (T.source j seed₀ hK)).trans rep
   have modelEq : model=nominal mark rfl := purchased_polar_nominal_value
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed)
     (b:=b) (rawSmooth:=rawSmooth) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (selectedSeeds:=selectedSeeds) (terminalWidth:=terminalWidth) i c a preferred tensor center y
     hy solved hs ranged marked
@@ -1471,7 +1474,8 @@ theorem purchased_polar_grouped_germ
     (ranged : ∀ h,Set.range (χ h)⊆Icc 0 1) (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1}) :
     let point := fun v : Model => (extChartAt IM c).symm (center+(terminalWidth:ℝ) • v)
     let mark := fun v => registeredPhysicalPaidMark «D» raw (point v) terminalWidth (pulseSpeedₚ (point v))
-    let model := originalPolarTerminalModel (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
+    let model := originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
       (q:=q) (seeds:=fixedSeeds) (terminalWidth:=terminalWidth) tensor i a center
     ∃ (j : T.ids) (t : Model → HeldChartMark Model (n/20)),
       let nominal := groupedSectorNominal («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
@@ -1487,7 +1491,7 @@ theorem purchased_polar_grouped_germ
   have inChart : center+(terminalWidth:ℝ) • y∈(atlas.chart i).target := by
     simpa only [←preferred] using hy
   obtain ⟨j,t,inK,dec,regular,_,_,«near»⟩ := smooth_terminal_grouped_coordinates
-    (hh:=hh) (place:=place) (rawSmooth:=rawSmooth) (doors:=doors) (terminalWidth:=terminalWidth)
+    (width:=width) (pulseWidth:=pulseWidth) (hh:=hh) (place:=place) (rawSmooth:=rawSmooth) (doors:=doors) (terminalWidth:=terminalWidth)
     (atlas:=atlas) T solved i center y inChart
   refine ⟨j,t,?_⟩
   intro nominal
@@ -1500,6 +1504,7 @@ theorem purchased_polar_grouped_germ
   have same : model=ᶠ[𝓝 y] nominal ∘ t := by
     filter_upwards [nearby,inTarget] with v hv hTarget
     have read := purchased_polar_nominal_value
+      (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed)
       (b:=b) (rawSmooth:=rawSmooth) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
       (q:=q) (selectedSeeds:=fixedSeeds) (terminalWidth:=terminalWidth)
       i c a preferred tensor center v hTarget solved hs ranged marked
