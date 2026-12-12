@@ -32107,6 +32107,190 @@ local notation "Pos" => {t : ℝ // 0 < t}
 local notation "Site" => MixedPhysicalSite Key L n M
 local notation "Weight" => MixedPhysicalWeight Key n M
 
+section RegisteredSourceError
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+set_option maxHeartbeats 4800000
+set_option synthInstance.maxHeartbeats 220000
+set_option synthInstance.maxSize 4096
+
+/-- A jet bought in offsets at width d becomes a jet at width d² in the
+source chart, with exactly the same constant. -/
+theorem registered_slot_from_offsets {J : ℕ} {Ω : Set X}
+    (c : X) (d : Pos) (f : X → ℝ) (C : ℝ) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' Ω
+    ForcingJet J d O O (f ∘ x) C →
+    ForcingJet J (⟨(d:ℝ)^2,pow_pos d.2 2⟩ : Pos) Ω Ω f C := by
+  intro x O jet
+  let y := fun z : X => (d:ℝ)⁻¹ • (z-c)
+  have inverse (z : X) : x (y z) = z := by
+    dsimp only [x,y]
+    rw [smul_smul,mul_inv_cancel₀ d.2.ne',one_smul]
+    abel
+  have into : MapsTo y Ω O := fun z hz => by
+    change x (y z) ∈ Ω
+    rwa [inverse]
+  have smooth : ContDiff ℝ ∞ y := (contDiff_id.sub contDiff_const).const_smul _
+  have reg : ContDiffOn ℝ ∞ f Ω := by
+    apply (jet.smooth.comp smooth.contDiffOn into).congr
+    intro z _
+    simp only [Function.comp_apply,inverse]
+  refine ⟨reg,reg.of_le (by simp),jet.budget.2.1,?_⟩
+  intro k hk z hz
+  have h := jet.budget.2.2 k hk (y z) (into hz)
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+    f c (inv_ne_zero d.2.ne') k (y z)
+  simp only [inv_inv] at scale
+  change (d:ℝ)^k * ‖iteratedFDeriv ℝ k (fun a => f (c+(d:ℝ) • a)) (y z)‖ ≤ C at h
+  rw [scale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg d.2.le _),← mul_assoc,← mul_pow] at h
+  change ((d:ℝ)*(d:ℝ))^k * ‖iteratedFDeriv ℝ k f (x (y z))‖ ≤ C at h
+  rw [inverse] at h
+  change ((d:ℝ)^2)^k * ‖iteratedFDeriv ℝ k f z‖ ≤ C
+  rwa [pow_two]
+
+/-- The two terms from the actual ordinary solve are priced before the
+offset substitution. Only tests of the fixed central kernel are needed.
+The same real tensor supplies all derivative orders of the slot. -/
+theorem MaterialHaarRoom.registered_slot_error
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (d : {s : ℝ // 0 < s}) (A B : SchwartzMap X ℂ)
+    (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ) (hχ : ContDiff ℝ ∞ χ)
+    {κ : Type*} [DecidableEq κ] (l : κ) (φ : κ → X → ℝ)
+    (center : X) {J : ℕ} {Ω : Set X} (opened : IsOpen Ω) (domain : Ω ⊆ N₁.domain)
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (fee : I → ℝ) (C Δ G R H : ℝ)
+    (U V : M → Y) (phase : X → ℂ) (forcing hom : X → S →L[ℝ] ℂ) :
+    let field := P.original j
+    let pt := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let x := fun y ↦ c+(d:ℝ) • y
+    let O := x ⁻¹' Ω
+    let met := fun y ↦ N₁.metric (x y)
+    let row := fun y ↦ N₁.row (x y)
+    let proj := fun y ↦ metricKernelProjection (met y) (row y)
+    let p₀ := metricKernelProjection (N₁.metric c) (N₁.row c)
+    let back := p₀.codRestrict (N₁.row c).ker
+      (metricKernelProjection_mem (N₁.metric c) (N₁.positive c (P.inDomain hc))
+        (N₁.row c) (N₁.onto c (P.inDomain hc)))
+    let R₀ := metricRowRightInverse (N₁.metric c) (N₁.row c)
+    let read := fun i ↦ Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+    let price := ∑ i, (2:ℝ)^J * (‖read i‖ * (‖back‖ * C)) * fee i
+    let drift := ((2:ℝ)^J*Δ)^2 * ((2:ℝ)^J*C)
+    let slot := fun u w => N₁.stress.symm (symmetricSquareProduct X u w)
+    let delta := fun z v =>
+      let p := metricKernelProjection (N₁.metric z) (N₁.row z)
+      (p-p₀) (R₀ ((N₁.row z-N₁.row c) (p v)))
+    let rem := fun u w y => P.ordinaryDoubleKernelRemainder j c y t
+      (back (proj y (slot u w))) d A B a b χ
+    let src := fun u w z => forcing z (slot u w)
+    let shift := fun u w z => forcing z (delta z (slot u w))
+    let shiftHom := fun u w z => hom z (delta z (slot u w))
+    let principal := fun z u w => (phase z * src u w z).re
+    let bill := doubleReturnResidualFee J G price R H drift
+    let total := ‖Complex.reCLM‖ * bill * ‖normalMeanStressReader N₁.stress‖
+    let width : Pos := ⟨(d:ℝ)^2,pow_pos d.2 2⟩
+    (∀ y ∈ O, φ l =ᶠ[𝓝 (x y)] fun z ↦ ξ (z-center)) →
+    (∀ i, ForcingJet J d O O
+      (fun y ↦ P.ordinaryDoubleKernelRemainder j c y t (basis i) d A B a b χ) (fee i)) →
+    ForcingJet J d O O proj C → ForcingJet J d O O (fun y ↦ proj y-p₀) Δ →
+    ForcingJet J d O O (phase ∘ x) G →
+    ForcingJet J d O O (forcing ∘ x) R → ForcingJet J d O O (hom ∘ x) H →
+    (∀ y u w : X, x y ∈ Ω →
+      let strain := fun f => quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ f) (x y)
+      (strain U : ℂ)+Complex.I*(strain V : ℂ)-phase (x y)*src u w (x y) =
+        2*phase (x y)*rem u w y + phase (x y)*shift u w (x y) - 2*shiftHom u w (x y)) →
+    0 ≤ total ∧ ∃ err : X → ChartForm X,
+      ContDiffOn ℝ ∞ err Ω ∧
+      (∀ z ∈ Ω, ∀ u w, quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ U) z -
+        principal z u w = err z u w) ∧
+      (∀ k ≤ J, ∀ u w : X, ForcingJet k width Ω Ω (fun z => err z u w) (total * ‖u‖ * ‖w‖)) ∧
+      (∀ z ∈ Ω, ∀ u w : X, err z u w =
+        (2*phase z*rem u w ((d:ℝ)⁻¹ • (z-c)) + (phase z*shift u w z - 2*shiftHom u w z)).re) ∧
+      let kernelPart := fun u w z => 2*phase z*rem u w ((d:ℝ)⁻¹ • (z-c))
+      let driftPart := fun u w z => phase z*shift u w z - 2*shiftHom u w z
+      ContMDiff IM 𝓘(ℝ,Y) ∞ F₁ → ContMDiff IM 𝓘(ℝ,Y) ∞ U →
+      chart ∈ maximalAtlas IM ∞ M → Ω ⊆ chart.target → tsupport U ⊆ chart.symm '' Ω →
+      ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M → ∀ u w z : X, z ∈ ob.target →
+        deriv (fun r : ℝ => quarticPacketComponent ob u w
+          (inducedMetric (I:=IM) (fun p => F₁ p + r • U p)) z) 0 / σ₁ -
+          (observedIntegerCarrier chart ob Ω phase z * observedIntegerPrincipal chart ob Ω src u w z).re =
+          (observedIntegerPrincipal chart ob Ω kernelPart u w z +
+            observedIntegerPrincipal chart ob Ω driftPart u w z).re := by
+  intro field pt ξ x O met row proj p₀ back R₀ read price drift slot delta rem src shift shiftHom
+    principal bill total width affine fixed projection variation carrier load stress actual
+  have op : IsOpen O := opened.preimage
+    (show Continuous x from continuous_const.add (continuous_const.smul continuous_id))
+  have into : MapsTo x O N₁.domain := fun _ hy => domain hy
+  obtain ⟨hp,hd,kernel,slide⟩ := P.registered_remainder_moving_tests std j c hc t d A B a b χ hχ
+    l φ center op (Subset.refl O) basis fee C Δ fixed affine into projection variation
+  have nn : 0 ≤ bill := by
+    have hg := carrier.budget.2.1
+    have hr := load.budget.2.1
+    have hh := stress.budget.2.1
+    change 0 ≤ price at hp
+    change 0 ≤ drift at hd
+    dsimp only [bill,doubleReturnResidualFee]
+    positivity
+  let err := fun z => chartTensorField chart (linearStrain (I:=IM) σ₁ F₁ U) z -
+    normalMeanStressReader N₁.stress (Complex.reCLM.comp (phase z • forcing z))
+  have reading (z u w : X) :
+      quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ U) z - principal z u w =
+        err z u w := by rfl
+  have parts := registered_harmonic_offset_parts F₁ U V σ₁ chart Ω c d.2 phase src rem shift shiftHom actual
+  have formula (z : X) (hz : z ∈ Ω) (u w : X) : err z u w =
+      (2*phase z*rem u w ((d:ℝ)⁻¹ • (z-c)) + (phase z*shift u w z - 2*shiftHom u w z)).re := by
+    rw [← reading]
+    have real := congrArg Complex.re (parts z hz u w)
+    simpa only [principal,Complex.sub_re,Complex.add_re,Complex.mul_re,Complex.ofReal_re,
+      Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,mul_zero,sub_zero,add_zero] using real
+  have all (u w : X) : ForcingJet J width Ω Ω (fun z => err z u w) (total * ‖u‖ * ‖w‖) := by
+    let q := slot u w
+    have p := double_return_residual_jet op (Subset.refl O) (phase ∘ x) (rem u w)
+      (forcing ∘ x) (hom ∘ x) (fun y => delta (x y) q) G price R H drift ‖q‖
+      carrier (kernel q) load stress (slide q)
+    have test := ForcingJet.linear op (Subset.refl O) Complex.reCLM p
+    have bound : ‖Complex.reCLM‖ * (bill * ‖q‖) ≤ total * ‖u‖ * ‖w‖ := by
+      calc
+        _ ≤ ‖Complex.reCLM‖ * (bill * (‖normalMeanStressReader N₁.stress‖ * ‖u‖ * ‖w‖)) :=
+          mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left (Endpoint.charged_pivot_slot_bound N₁.stress u w) nn) (norm_nonneg _)
+        _ = _ := by dsimp only [total]; ring
+    apply registered_slot_from_offsets c d (fun z => err z u w) (total * ‖u‖ * ‖w‖)
+    apply ForcingJet.congr op (Subset.refl O) (test.increase bound)
+    intro y hy
+    change err (x y) u w = (2*phase (x y)*rem u w y +
+      phase (x y)*shift u w (x y) - 2*shiftHom u w (x y)).re
+    have inv : (d:ℝ)⁻¹ • (x y-c) = y := by
+      dsimp only [x]
+      rw [add_comm c,add_sub_cancel,smul_smul,inv_mul_cancel₀ d.2.ne',one_smul]
+    rw [formula (x y) hy,inv,add_sub_assoc]
+  refine ⟨mul_nonneg (mul_nonneg (norm_nonneg _) nn) (norm_nonneg _),err,?_,
+    fun z _ => reading z,?_,formula,?_⟩
+  · let b₀ := nativeSlotBasis n
+    let f := fun z (i : Fin n × Fin n) => err z (b₀ i.1) (b₀ i.2)
+    apply (registeredHarmonicSlot_smooth f (fun i j => (all (b₀ i) (b₀ j)).smooth)).congr
+    intro z _
+    apply registeredHarmonicSlots_ext
+    intro i j
+    rw [registeredHarmonicSlot_read] <;> rfl
+  · intro k hk u w
+    have p := all u w
+    exact ⟨p.smooth,p.smooth.of_le (by simp),p.budget.2.1,
+      fun q hq z hz => p.budget.2.2 q (hq.trans hk) z hz⟩
+  · intro kernelPart driftPart sF sU he inside placed ob ho u w z hz
+    exact registered_observed_harmonic_parts F₁ U V sF sU σ₁ chart ob he ho Ω inside placed
+      phase src kernelPart driftPart parts u w z hz
+
+#print axioms registered_slot_from_offsets
+#print axioms MaterialHaarRoom.registered_slot_error
+end RegisteredSourceError
+
 section RegisteredForwardGrid
 
 variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
