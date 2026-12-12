@@ -291,7 +291,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_weak_norm
     refine (congrFun (actual.2.2.1 i) j).trans ?_
     refine Eq.trans ?_ (polar i (P.heldCoord w.1.2 hs Q)).symm
     have h := P.heldTensor_read b s hs (read Q) (L.u i.1 w) (L.right i.1 w i.2)
-    change _ = originalPolarRow (μ w.1.2).1.1 (P.cotangentReindex s hs (L.u i.1 w))
+    change _ = packetPolarRow (n := n) (M := M) (μ w.1.2).1.1 (P.cotangentReindex s hs (L.u i.1 w))
       (P.cotangentReindex s hs (L.right i.1 w i.2)) (P.heldCoord w.1.2 hs (read.symm (read Q))).val at h
     rw [read.symm_apply_apply] at h
     exact h
