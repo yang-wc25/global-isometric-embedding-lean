@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeFourDirectionFiber
 import CriticalEmbedding.Reference.CriticalSeed
+import CriticalEmbedding.Reference.C1Realization
 
 /-! The reference graph and the rotating coefficient fields on its
 actual horizontal coordinate. The vertical height is constructed from
@@ -7,6 +8,10 @@ the compact manifold and debited on every tangent pair before the
 horizontal coordinate is scaled. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Function Bundle Manifold Topology Matrix MeasureTheory GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open CriticalEmbedding.Reference Stress Continuation Incidence Incidence.OldRows Incidence.MasterGroup
@@ -14,6 +19,18 @@ open CriticalEmbedding.Reference Stress Continuation Incidence Incidence.OldRows
   DenseFundedCharacters DenseRewrittenFunding FundedInertia
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped Topology ContDiff MeasureTheory BigOperators Classical AtlasParameterInstances
+
+-- The two half-reserves give the graph a quarter of the original metric.
+private theorem criticalGraphQuarter {metric reserve horizontal vertical total : ℝ}
+    (balance : reserve = metric - vertical)
+    (half : (1/2:ℝ) * metric ≤ reserve)
+    (short : (1/2:ℝ) * reserve ≤ reserve - horizontal)
+    (decomp : total = horizontal + vertical) :
+    (1/4:ℝ) * metric ≤ metric - total := by
+  linarith only [balance, half, short, decomp]
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -56,6 +73,9 @@ theorem criticalHorizontalRead_graph (h : 7≤n) (f : M → Amb) (b : M → Vert
   change graphHorizontal (2*n-1) Q ((criticalGraphCoordinates n h).symm
     (criticalGraphCoordinates n h (referenceGraph f b δ x)))=f x
   rw [LinearIsometryEquiv.symm_apply_apply,graphHorizontal_referenceGraph]
+
+-- Read the intrinsic distance with the same fiber norm as the height margins.
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 /-- The horizontal start is exactly the reference chapter's R02 input.
 It is shared by the differential of the short graph and every
@@ -102,7 +122,7 @@ theorem original_four_directions_on_critical_graph (hn : originalFourThreshold�
   have top : IsClosedEmbedding P := isClosedEmbedding_referenceGraph hf hb ib hδ.ne'
   have dP (x : M) : Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E ((2*n-1)+Q)) P x) :=
     injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp)) (inj x) δ
-  have smooth : ContMDiff IM 𝓘(ℝ,Final) ∞ F := J.toContinuousLinearEquiv.contDiff.contMDiff.comp sm
+  have smooth : ContMDiff IM 𝓘(ℝ,Final) ∞ F := J.toLinearIsometry.toContinuousLinearMap.contMDiff.comp sm
   obtain ⟨cb,db',height⟩ := exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) ib db
   have gheight := (heightMargins_referenceGraph f height hδ).1
   have heightF : Draft.heightMargins (criticalHeightReadout n h₇ ∘ F)
@@ -117,16 +137,16 @@ theorem original_four_directions_on_critical_graph (hn : originalFourThreshold�
   · intro x
     exact injective_mfderiv_linear_isometry J.toLinearIsometry (sm.mdifferentiableAt (by simp)) (dP x)
   · intro x v
-    change (1/4:ℝ)*g.inner x v v≤g.inner x v v-inducedMetric (I := IM) (J.toLinearIsometry ∘ P) x v v
-    rw [inducedMetric_linear_isometry J.toLinearIsometry (sm.mdifferentiableAt (by simp))]
-    change (1/4:ℝ)*g.inner x v v≤g.inner x v v-inducedMetric (I := IM) (referenceGraph f b δ) x v v
-    rw [inducedMetric_referenceGraph (hf.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp))]
-    have p := short x v
-    have q := half x v
-    change (1/2:ℝ)*reserve.inner x v v≤reserve.inner x v v-inducedMetric (I := IM) f x v v at p
-    rw [exactReserve x v v] at p q
-    linarith
+    have transport := inducedMetric_linear_isometry (x := x) J.toLinearIsometry
+      (sm.mdifferentiableAt (by simp)) v v
+    have decomp := inducedMetric_referenceGraph (x := x) (hf.mdifferentiableAt (by simp))
+      (hb.mdifferentiableAt (by simp)) δ v v
+    exact criticalGraphQuarter (exactReserve x v v) (half x v) (short x v) (transport.trans decomp)
   · exact exists_native_four_directions hn f hf inj g U hU Nmin lo hi hl ord
 
+#print axioms criticalGraphQuarter
+#print axioms FourDirectionData
+#print axioms criticalHorizontalRead
+#print axioms criticalHorizontalRead_graph
 #print axioms original_four_directions_on_critical_graph
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
