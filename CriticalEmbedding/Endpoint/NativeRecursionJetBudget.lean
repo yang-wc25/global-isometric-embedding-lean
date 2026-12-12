@@ -654,7 +654,8 @@ theorem exists_recursion_lattice_metric (sub : c.domain⊆«D».domain)
   have cancel := h.2.1
   have eq : T.operator basis (p l) (hd l)=arrays'.operators 1 H' (W' (PhysicalSiteSampling.center r l.1)) := by
     dsimp only [operator,arrays]
-    rw [same l,nativeGraphRows_same «D» c basis _ (centerWindow (hz l.1.val l.1.property))]
+    have hit : PhysicalSiteSampling.center r l.1 ∈ c.domain := centerWindow (hz l.1.val l.1.property)
+    rw [same l,nativeGraphRows_same «D» c basis (PhysicalSiteSampling.center r l.1) hit]
   rw [←eq]
   exact cancel
 
