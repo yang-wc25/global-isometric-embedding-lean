@@ -49,17 +49,17 @@ private theorem useReindexedFailure {X K H : Type*}
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
     (T : K →ₗ[ℝ] W) (v : Fin G → X) (e : K ≃ₗ[ℝ] H)
     (bad : orderedSchurFailureTuple W P r T v)
-    {d : ℕ} {axis : Fin d → X} {coord : Fin G → X}
-    {col : H →ₗ[ℝ] LinearMap.BilinForm ℝ X}
-    (hit : ∀ (U : Submodule ℝ (LinearMap.BilinForm ℝ X)) (D : Submodule ℝ X)
+    {d : ℕ} {schurAxis : Fin d → X} {schurCoord : Fin G → X}
+    {schurCol : H →ₗ[ℝ] LinearMap.BilinForm ℝ X}
+    (hit : ∀ (U : Submodule ℝ (LinearMap.BilinForm ℝ X)) (schurD : Submodule ℝ X)
         (F : H →ₗ[ℝ] U) (w : Fin G → X),
-      (∀ i, w i = coord i) → U.subtype.comp F = col →
-      (∀ j, axis j ∈ D) → (∀ S : U, ∀ x y : X, S.val x y = S.val y x) →
+      (∀ i, w i = schurCoord i) → U.subtype.comp F = schurCol →
+      (∀ j, schurAxis j ∈ schurD) → (∀ S : U, ∀ x y : X, S.val x y = S.val y x) →
       (∀ i, finrank ℝ (framedSchurForm U F (w i)).ker = r) →
       (∀ i, finrank ℝ (framedSchurForm U F (w i)).flip.ker = r) →
-      (∀ i, ¬Surjective (framedSchurNormal U D F (w i))) → goal)
+      (∀ i, ¬Surjective (framedSchurNormal U schurD F (w i))) → goal)
     (hv : ∀ i, v i = coord i) (hc : W.subtype.comp (T.comp e.symm.toLinearMap) = col)
-    (ha : ∀ j, axis j ∈ P) (hs : ∀ S : W, ∀ x y : X, S.val x y = S.val y x) : goal := by
+    (ha : ∀ j, schurAxis j ∈ P) (hs : ∀ S : W, ∀ x y : X, S.val x y = S.val y x) : goal := by
   have a := orderedFailureRanks W P _ v (orderedSchurFailureTuple_reindex W P T v e bad)
   exact hit W P (T.comp e.symm.toLinearMap) v hv hc ha hs a.1 a.2.1 a.2.2
 
@@ -363,9 +363,9 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     let m := P.augmentedMark x
     let W' := Forms b P m
     let shape := P.augmentedGaugeFrame b x h
-    refine useReindexedFailure (axis := β m)
-      (coord := fun i => (cubicKernelCoordinatesEquiv Cov).symm ((χ x).2.2 i))
-      (col := (embed m).comp ((cubicKernelCoordinatesEquiv _).symm (χ x).2.1))
+    refine useReindexedFailure (schurAxis := β m)
+      (schurCoord := fun i => (cubicKernelCoordinatesEquiv Cov).symm ((χ x).2.2 i))
+      (schurCol := (embed m).comp ((cubicKernelCoordinatesEquiv _).symm (χ x).2.1))
       W' (Reg m) shape x.2.2 e row.2 (hit x hx) ?_ ?_ ?_ ?_
     · intro i
       change x.2.2 i=(cubicKernelCoordinatesEquiv Cov).symm (cubicKernelCoordinatesEquiv Cov (x.2.2 i))
