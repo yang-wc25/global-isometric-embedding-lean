@@ -8,6 +8,9 @@ coordinate change preserves all the actual integer directions and masked
 squares. Every sufficiently large erased list spans the true held dual. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -23,6 +26,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -33,6 +38,122 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem materialSpanOfFloor {X Y W ι κ : Type*}
+    [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y] [AddCommGroup W] [Module ℝ W]
+    (T : X →ₗ[ℝ] Y) (e : W ≃ₗ[ℝ] T.ker) (labels : ι ≃ κ) (rows : κ → X →ₗ[ℝ] ℝ)
+    (energy : X → ℝ) (positive : ∀ x, x ≠ 0 → 0 < energy x)
+    {p : ℕ} (L : Finset ι) (count : p ≤ L.card)
+    (floor : ∀ S : Finset κ, S.card = p → ∀ x, T x = 0 → energy x ≤ ∑ j ∈ S, (rows j x)^2) :
+    let row := fun i => (rows (labels i)).comp (T.ker.subtype.comp e.toLinearMap)
+    Submodule.span ℝ (row '' (L : Set ι)) = ⊤ := by
+  intro row
+  obtain ⟨S,hSL,hS⟩ := Finset.exists_subset_card_eq count
+  let old := S.map labels.toEmbedding
+  have many : old.card = p := (Finset.card_map _).trans hS
+  have detect (u : W) (hu : ∀ i : ↥S, row i u = 0) : u = 0 := by
+    by_contra hn
+    have nz : (e u).val ≠ 0 := fun h => hn (e.injective ((Subtype.ext h).trans e.map_zero.symm))
+    have zeros (j : κ) (hj : j ∈ old) : rows j (e u).val = 0 := by
+      obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hj
+      exact hu ⟨i,hi⟩
+    have lower := floor old many (e u).val (e u).property
+    have sum : (∑ j ∈ old, (rows j (e u).val)^2) = 0 :=
+      Finset.sum_eq_zero fun i hi => by rw [zeros i hi]; norm_num
+    exact (positive _ nz).not_ge (lower.trans_eq sum)
+  apply top_unique
+  intro h _
+  obtain ⟨coef,hcoef⟩ := Stress.exists_tensor_sum_of_detects (fun i : ↥S => row i) detect h
+  have sum : (∑ i : ↥S, coef i • row i) = h := by
+    apply LinearMap.ext
+    intro u
+    simpa only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul,mul_comm] using hcoef u
+  rw [← sum]
+  exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _
+    (Submodule.subset_span ⟨i.val,hSL i.property,rfl⟩)
+
+private theorem primitiveRangeInFrame {X Y W V : Type*}
+    [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+    [AddCommGroup W] [Module ℝ W] [AddCommGroup V] [Module ℝ V]
+    (T : X →ₗ[ℝ] Y) (e : W ≃ₗ[ℝ] T.ker) (co : X ≃ₗ[ℝ] V)
+    (p : W →ₗ[ℝ] V) (original : ∀ w, p w = co (e w).val) :
+    Injective p ∧ p.range = (T.comp co.symm.toLinearMap).ker := by
+  constructor
+  · intro u v eq
+    rw [original u,original v] at eq
+    exact e.injective (Subtype.ext (co.injective eq))
+  · ext t
+    constructor
+    · rintro ⟨w,rfl⟩
+      change T (co.symm (p w)) = 0
+      rw [original,co.symm_apply_apply]
+      exact (e w).property
+    · intro ht
+      let Q : T.ker := ⟨co.symm t,ht⟩
+      refine ⟨e.symm Q,?_⟩
+      rw [original,e.apply_symm_apply]
+      exact co.apply_symm_apply t
+
+private theorem measuredSpanOfSquares {W ι κ : Type*}
+    [AddCommGroup W] [Module ℝ W] [Fintype κ]
+    (mask : ι → ℝ) (rows : ι → κ → ℝ) (p : W →ₗ[ℝ] (κ → ℝ))
+    {native : ι → W →ₗ[ℝ] ℝ} {L : Set ι}
+    (top : Submodule.span ℝ (native '' L) = ⊤)
+    (square : ∀ w i, native i w = mask i * dotProduct (rows i) (p w)) :
+    let measured := fun i => mask i • ((∑ j, rows i j •
+      (LinearMap.proj j : (κ → ℝ) →ₗ[ℝ] ℝ)).comp p)
+    Submodule.span ℝ (measured '' L) = ⊤ := by
+  intro measured
+  have eq : measured = native := by
+    funext i
+    apply LinearMap.ext
+    intro w
+    rw [square]
+    simp only [measured,LinearMap.smul_apply,LinearMap.comp_apply,LinearMap.sum_apply,
+      LinearMap.proj_apply,smul_eq_mul,dotProduct]
+  exact eq.symm ▸ top
+
+private theorem commonSpanInFrame {X Y F ι κ : Type*} [Fintype ι]
+    [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y] [AddCommGroup F] [Module ℝ F]
+    {p : ℕ} (labels : ι ≃ κ) (basic : Fin p → X) (term : κ → X) (beta : ι → Y)
+    (source : X ≃ₗ[ℝ] F) (target : Y ≃ₗ[ℝ] F)
+    (same : ∀ i, target (beta i) = source (term (labels i)))
+    (native : ∀ S : Finset κ, S.card = p →
+      Submodule.span ℝ (term '' (S : Set κ)) = Submodule.span ℝ (range basic))
+    (pos : 0 < p) (total : p ≤ Fintype.card ι) :
+    ∃ V : Submodule ℝ Y,
+      Module.finrank ℝ V = Module.finrank ℝ (Submodule.span ℝ (range basic)) ∧
+      Module.finrank ℝ V ≤ p ∧ (∀ i, beta i ∈ V) ∧
+      ∀ L : Finset ι, L.card = p → Submodule.span ℝ (beta '' (L : Set ι)) = V := by
+  let coords := source.trans target.symm
+  let V := (Submodule.span ℝ (range basic)).map coords.toLinearMap
+  have swapped (i : ι) : coords (term (labels i)) = beta i :=
+    (congrArg target.symm (same i).symm).trans (target.symm_apply_apply _)
+  have span (L : Finset ι) (hL : L.card = p) : Submodule.span ℝ (beta '' (L : Set ι)) = V := by
+    let S := L.map labels.toEmbedding
+    have card : S.card = p := (Finset.card_map _).trans hL
+    change _ = (Submodule.span ℝ (range basic)).map coords.toLinearMap
+    rw [← native S card,Submodule.map_span]
+    apply congrArg (Submodule.span ℝ)
+    ext u
+    constructor
+    · rintro ⟨i,hi,rfl⟩
+      exact ⟨term (labels i),⟨labels i,Finset.mem_map.mpr ⟨i,hi,rfl⟩,rfl⟩,swapped i⟩
+    · rintro ⟨_,⟨j,hj,rfl⟩,rfl⟩
+      obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hj
+      exact ⟨i,hi,(swapped i).symm⟩
+  have dim : Module.finrank ℝ V = Module.finrank ℝ (Submodule.span ℝ (range basic)) :=
+    coords.finrank_map_eq _
+  refine ⟨V,dim,?_,?_,span⟩
+  · rw [dim]
+    exact (finrank_range_le_card (R := ℝ) basic).trans_eq (Fintype.card_fin p)
+  · intro i
+    have count : ({i} : Finset ι).card ≤ p := by simpa using pos
+    have bound : p ≤ (Finset.univ : Finset ι).card := by simpa using total
+    obtain ⟨L,includes,_,hL⟩ :=
+      Finset.exists_subsuperset_card_eq (Finset.subset_univ ({i} : Finset ι)) count bound
+    rw [← span L hL]
+    exact Submodule.subset_span ⟨i,includes (Finset.mem_singleton_self i),rfl⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -63,13 +184,15 @@ local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 open CategoryTheory
 open scoped Manifold
@@ -111,8 +234,7 @@ def modelCotangentBasis (b : Module.Basis (Fin n) ℝ Model) : Module.Basis (Fin
   Module.Basis.ofEquivFun (cotangentFrameCoordinates (ContinuousLinearEquiv.refl ℝ Model) b)
 
 theorem modelCotangentBasis_apply (u : Cov) (i : Fin n) : (modelCotangentBasis b).equivFun u i=u (b i) := by
-  rw [modelCotangentBasis,Module.Basis.equivFun_ofEquivFun]
-  rfl
+  rw [modelCotangentBasis,Module.Basis.equivFun_ofEquivFun] <;> rfl
 
 /-- A fixed chart reads the actual scalar differentials of the elected
 integer characters, including any loss of rank in their common register. -/
@@ -122,7 +244,7 @@ def materialCovectorInChart (c : M) (i : Label) (x : M) : Cov :=
 theorem materialCovectorInChart_coordinates (c : M) (x : M) (hx : x∈(extChartAt IM c).source)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (i : Label) :
     (modelCotangentBasis b).equivFun (materialCovectorInChart «D» raw z c i x) =
-    (materialCoframe b hx).equivFun (terminalCovector «D» raw z x (ℓ i)) := by
+    (materialCoframe b hx).equivFun (terminalCovector (I := IM) «D» raw z x (ℓ i)) := by
   funext l
   rw [modelCotangentBasis_apply]
   change _=(materialCoframe b hx).repr _ l
@@ -134,10 +256,9 @@ physical terminal row as a covector, not just its diagonal reading. -/
 theorem materialCovectorInChart_pullback (c : M) (x : M) (hx : x∈(extChartAt IM c).source)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (i : Label) :
     (materialCovectorInChart «D» raw z c i x).comp (chart_tangent_equiv hx).choose.toContinuousLinearMap =
-      terminalCovector «D» raw z x (ℓ i) := by
+      terminalCovector (I := IM) «D» raw z x (ℓ i) := by
   rw [terminalCovector,mvfderiv_eq_chart_first hx
-    ((installedOptionalScalar_smooth «D» raw z hf (ℓ i)).mdifferentiableAt (by simp)),←(chart_tangent_equiv hx).choose_spec]
-  rfl
+    ((installedOptionalScalar_smooth «D» raw z hf (ℓ i)).mdifferentiableAt (by simp)),←(chart_tangent_equiv hx).choose_spec] <;> rfl
 
 def modelMaterialMask (μ : ChartSpace → UnitMark) (i : Label) (y : ChartSpace) : ℝ :=
   installedOptionalMask «D» sf ds (ℓ i) (μ y).1.1
@@ -154,8 +275,12 @@ theorem moving_covectors_masks_smooth (c : M) (μ : ChartSpace → UnitMark) (U 
   let e := extChartAt IM c
   have first : ContDiffOn ℝ ∞ (installedOptionalScalar «D» raw z (ℓ i) ∘ e.symm) e.target :=
     ((installedOptionalScalar_smooth «D» raw z hf (ℓ i)).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
+  have chartSource : U ⊆ (fun x => (μ x).1.1) ⁻¹' (chartAt Model c).source := by
+    intro x hx
+    change (μ x).1.1 ∈ (chartAt Model c).source
+    simpa only [extChartAt_source] using source x hx
   have coords : ContDiffOn ℝ ∞ (fun x => e (μ x).1.1) U :=
-    (contMDiffOn_extChartAt.comp base source).contDiffOn
+    ((contMDiffOn_extChartAt (I := IM) (x := c)).comp base chartSource).contDiffOn
   exact ⟨(first.fderiv_of_isOpen (isOpen_extChartAt_target (I := IM) c) (by simp)).comp coords
     (fun x hx => e.map_source (source x hx)),((installedOptionalMask_smooth «D» sf ds hflag hsite (ℓ i)).comp_contMDiffOn base).contDiffOn⟩
 
@@ -164,39 +289,19 @@ change from a model held space into the original held kernel. -/
 theorem erased_material_rows_span {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
     (k : Marks) (eW : W ≃ₗ[ℝ] (Hold k).ker) (L : Finset Label) (count : (31*n+9)/10≤L.card)
     {κ : ℝ} (hκ : 0<κ) (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ) :
-    let row := fun i : Label => (originalMaskedOptional «D» raw z sf ds k.1 (ℓ i)).toLinearMap.comp
+    let row := fun i : Label => (originalMaskedOptional (I := IM) «D» raw z sf ds k.1 (ℓ i)).toLinearMap.comp
       ((Hold k).ker.subtype.comp eW.toLinearMap)
     Submodule.span ℝ (row '' (L : Set Label))=⊤ := by
-  intro row
-  obtain ⟨S,hSL,hS⟩ := Finset.exists_subset_card_eq count
-  let old := S.map ((sprayLabel n).toEmbedding)
-  have many : old.card=(31*n+9)/10 := (Finset.card_map _).trans hS
-  have detect (u : W) (hu : ∀ i : ↥S,row i u=0) : u=0 := by
-    by_contra hn
-    have nonzero : (eW u).val≠0 := fun h => hn (eW.injective ((Subtype.ext h).trans eW.map_zero.symm))
-    have zeros (l : OldLine n) (hl : l∈old) : originalMaskedOptional «D» raw z sf ds k.1 l (eW u).val=0 := by
-      obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hl
-      exact hu ⟨i,hi⟩
-    have f₀ := floor k old many (eW u).val (eW u).property
-    have f₁ : (∑ l∈old,(originalMaskedOptional «D» raw z sf ds k.1 l (eW u).val)^2)=0 :=
-      Finset.sum_eq_zero fun i hi => by rw [zeros i hi]; norm_num
-    rw [f₁] at f₀
-    exact (mul_pos hκ (stressMetricForm_pos g k.1 (eW u).val nonzero)).not_ge f₀
-  apply top_unique
-  intro h _
-  obtain ⟨coef,hcoef⟩ := Stress.exists_tensor_sum_of_detects (fun i : ↥S => row i) detect h
-  have sum : (∑ i : ↥S,coef i • row i)=h := by
-    apply LinearMap.ext
-    intro u
-    simpa only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul,mul_comm] using hcoef u
-  rw [←sum]
-  exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,hSL i.property,rfl⟩)
+  exact materialSpanOfFloor (Hold k).toLinearMap eW (sprayLabel n)
+    (fun j => (originalMaskedOptional (I := IM) «D» raw z sf ds k.1 j).toLinearMap)
+    (fun v => κ * stressMetricForm g k.1 v v) (fun v hv => mul_pos hκ (stressMetricForm_pos g k.1 v hv))
+    L count (floor k)
 
 def materialCharacterFunctional (k : Fin (n/20) → ℤ) : (Fin (n/20) → ℝ) →L[ℝ] ℝ :=
   ∑ j,(k j : ℝ) • (ContinuousLinearMap.proj j : (Fin (n/20) → ℝ) →L[ℝ] ℝ)
 
 theorem materialCharacterFunctional_apply (k : Fin (n/20) → ℤ) (v : Fin (n/20) → ℝ) :
-    materialCharacterFunctional k v=dotProduct (fun j => (k j : ℝ)) v := by
+    materialCharacterFunctional (n := n) k v=dotProduct (fun j => (k j : ℝ)) v := by
   simp only [materialCharacterFunctional,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.proj_apply,smul_eq_mul,dotProduct]
 
@@ -205,15 +310,15 @@ covectors. Its integer matrix is precisely the one read in the angular slot. -/
 theorem materialCovectorInChart_integer (c : M) (x : M) (hx : x∈(extChartAt IM c).source)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (i : Label) :
     let e := extChartAt IM c
-    materialCovectorInChart «D» raw z c i x=(materialCharacterFunctional (z.oldRows (ℓ i))).comp
+    materialCovectorInChart «D» raw z c i x=(materialCharacterFunctional (n := n) (z.oldRows (ℓ i))).comp
       (fderiv ℝ (masterSlowMap axis raw ∘ e.symm) (e x)) := by
   intro e
-  let L := materialCharacterFunctional (z.oldRows (ℓ i))
+  let L := materialCharacterFunctional (n := n) (z.oldRows (ℓ i))
   have hfun : installedOptionalScalar «D» raw z (ℓ i) ∘ e.symm=
       L ∘ (masterSlowMap axis raw ∘ e.symm) := by
     funext u
     exact (oldScalar_eq_integer_read axis z raw (ℓ i) (e.symm u)).trans
-      (materialCharacterFunctional_apply _ _).symm
+      (materialCharacterFunctional_apply (n := n) _ _).symm
   let t := masterSlowMap axis raw ∘ e.symm
   have ht : ContDiffOn ℝ ∞ t e.target := ((masterSlowMap_smooth axis raw hf).comp_contMDiffOn
     (contMDiffOn_extChartAt_symm c)).contDiffOn
@@ -269,23 +374,8 @@ theorem MaterialKernelPatch.primitive_range (x : ChartSpace) (hx : x∈P.support
     let held := (Hold k).toLinearMap.comp co.symm.toLinearMap
     Injective (P.primitive b x) ∧ (P.primitive b x).toLinearMap.range=held.ker := by
   intro k co held
-  constructor
-  · intro u v eq
-    rw [P.primitive_original b x hx u,P.primitive_original b x hx v] at eq
-    exact (P.heldCoord x hx).injective (Subtype.ext (co.injective eq))
-  · ext t
-    constructor
-    · rintro ⟨w,rfl⟩
-      change Hold k (co.symm (P.primitive b x w))=0
-      rw [P.primitive_original b x hx,co.symm_apply_apply]
-      exact (P.heldCoord x hx w).property
-    · intro ht
-      let Q : (Hold k).ker := ⟨co.symm t,ht⟩
-      let w := (P.heldCoord x hx).symm Q
-      refine ⟨w,?_⟩
-      change P.primitive b x w=t
-      rw [P.primitive_original b x hx,show P.heldCoord x hx w=Q from (P.heldCoord x hx).apply_symm_apply _]
-      exact co.apply_symm_apply t
+  exact primitiveRangeInFrame (Hold k).toLinearMap (P.heldCoord x hx) co
+    (P.primitive b x).toLinearMap (P.primitive_original b x hx)
 
 def MaterialKernelPatch.beta (x : ChartSpace) (i : Label) : Cov :=
   materialCovectorInChart «D» raw z P.anchor i (μ x).1.1
@@ -303,15 +393,14 @@ theorem MaterialKernelPatch.measured_rows_smooth (hf : ∀ j,ContMDiff IM 𝓘(�
 
 theorem MaterialKernelPatch.measured_square (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (x : ChartSpace) (hx : x∈P.support) (w : P.domain) (i : Label) :
-    originalMaskedOptional «D» raw z sf ds (μ x).1.1 (ℓ i) (P.heldCoord x hx w).val =
+    originalMaskedOptional (I := IM) «D» raw z sf ds (μ x).1.1 (ℓ i) (P.heldCoord x hx w).val =
       P.mask x i * dotProduct (materialSquareRow ((modelCotangentBasis b).equivFun (P.beta x i))) (P.primitive b x w) := by
   let h := P.material_source x hx
   let Q := (P.heldCoord x hx w).val
   rw [MaterialKernelPatch.beta,materialCovectorInChart_coordinates b «D» raw z P.anchor _ h hf i,
     P.primitive_original b x hx]
   change _=P.mask x i * dotProduct _ (originalStressCoordinates b h Q)
-  rw [←originalStressCoordinates_square b h (terminalCovector «D» raw z _ (ℓ i)),LinearEquiv.symm_apply_apply]
-  rfl
+  rw [←originalStressCoordinates_square b h (terminalCovector (I := IM) «D» raw z _ (ℓ i)),LinearEquiv.symm_apply_apply] <;> rfl
 
 /-- The complete measured square functional on the moving model kernel. -/
 def MaterialKernelPatch.measuredRow (x : ChartSpace) (i : Label) : Module.Dual ℝ P.domain :=
@@ -327,18 +416,10 @@ theorem MaterialKernelPatch.erased_measured_span (hf : ∀ j,ContMDiff IM 𝓘(�
     (x : ChartSpace) (hx : x∈P.support) (L : Finset Label) (count : (31*n+9)/10≤L.card) :
     Submodule.span ℝ ((P.measuredRow b x) '' (L : Set Label))=⊤ := by
   let k := sprayMark ord (μ x)
-  let native := fun i : Label => (originalMaskedOptional «D» raw z sf ds k.1 (ℓ i)).toLinearMap.comp
-    ((Hold k).ker.subtype.comp (P.heldCoord x hx).toLinearMap)
-  have eq : P.measuredRow b x=native := by
-    funext i
-    apply LinearMap.ext
-    intro w
-    change P.measuredRow b x i w=originalMaskedOptional «D» raw z sf ds (μ x).1.1 (ℓ i) (P.heldCoord x hx w).val
-    rw [P.measured_square b hf x hx w i]
-    simp only [MaterialKernelPatch.measuredRow,LinearMap.smul_apply,LinearMap.comp_apply,LinearMap.sum_apply,
-      LinearMap.proj_apply,smul_eq_mul,dotProduct] <;> rfl
-  rw [eq]
-  exact erased_material_rows_span «D» raw z m ρ sf θ d ds ε δ C code g k (P.heldCoord x hx) L count hκ floor
+  exact measuredSpanOfSquares (P.mask x)
+    (fun i => materialSquareRow ((modelCotangentBasis b).equivFun (P.beta x i))) (P.primitive b x).toLinearMap
+    (erased_material_rows_span «D» raw z m ρ sf θ d ds ε δ C code g k (P.heldCoord x hx) L count hκ floor)
+    (P.measured_square b hf x hx)
 
 include b in
 /-- At a material point, every p-element subset of the angular labels spans
@@ -347,52 +428,15 @@ full register. The same subspace contains every individual terminal covector. -/
 theorem MaterialKernelPatch.common_cotangent_span (hn : 20≤n)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (x : ChartSpace) (hx : x∈P.support) :
     ∃ V : Submodule ℝ Cov,
-      Module.finrank ℝ V=Module.finrank ℝ (Submodule.span ℝ (range (originalBasicCovectors «D» raw (μ x).1.1 .full))) ∧
+      Module.finrank ℝ V=Module.finrank ℝ (Submodule.span ℝ (range (originalBasicCovectors (I := IM) «D» raw (μ x).1.1 .full))) ∧
       Module.finrank ℝ V≤n/20 ∧ (∀ i,P.beta x i∈V) ∧
       ∀ L : Finset Label,L.card=n/20 → Submodule.span ℝ ((P.beta x) '' (L : Set Label))=V := by
   let y := (μ x).1.1
   let src := P.material_source x hx
-  let basic := originalBasicCovectors «D» raw y .full
-  let realSpan := Submodule.span ℝ (range basic)
-  let coords := (materialCoframe b src).equivFun.trans (modelCotangentBasis b).equivFun.symm
-  let V := realSpan.map coords.toLinearMap
-  have swapped (i : Label) : coords (terminalCovector «D» raw z y (ℓ i)) = P.beta x i := by
-    apply (modelCotangentBasis b).equivFun.injective
-    change (modelCotangentBasis b).equivFun ((modelCotangentBasis b).equivFun.symm
-      ((materialCoframe b src).equivFun _))=_
-    rw [LinearEquiv.apply_symm_apply]
-    exact (materialCovectorInChart_coordinates b «D» raw z P.anchor y src hf i).symm
-  have span (L : Finset Label) (hL : L.card=n/20) : Submodule.span ℝ ((P.beta x) '' (L : Set Label))=V := by
-    let S := L.map ((sprayLabel n).toEmbedding)
-    have card : S.card=n/20 := (Finset.card_map _).trans hL
-    have native := terminalCovector_finset_span «D» raw z hf y S card
-    change _=realSpan.map coords.toLinearMap
-    rw [show realSpan=Submodule.span ℝ (terminalCovector «D» raw z y '' (S : Set (OldLine n))) from native.symm,
-      Submodule.map_span]
-    apply congrArg (Submodule.span ℝ)
-    ext u
-    constructor
-    · rintro ⟨i,hi,rfl⟩
-      exact ⟨terminalCovector «D» raw z y (ℓ i),⟨ℓ i,Finset.mem_map.mpr ⟨i,hi,rfl⟩,rfl⟩,swapped i⟩
-    · rintro ⟨_,⟨j,hj,rfl⟩,rfl⟩
-      obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hj
-      exact ⟨i,hi,(swapped i).symm⟩
-  have dim : Module.finrank ℝ V=Module.finrank ℝ realSpan := coords.finrank_map_eq _
-  refine ⟨V,dim,?_,?_,span⟩
-  · rw [dim]
-    let names := Finset.univ.image basic
-    have eq : realSpan=Submodule.span ℝ (names : Set _) := by simp [names,realSpan]
-    rw [eq]
-    calc
-      _ ≤ names.card := finrank_span_finset_le_card _
-      _ ≤ (Finset.univ : Finset (Fin (retainedBasicWidth n .full))).card := Finset.card_image_le
-      _ = n/20 := by simp [retainedBasicWidth]
-  · intro i
-    have count : ({i} : Finset Label).card≤n/20 := by simp <;> omega
-    have total : n/20≤(Finset.univ : Finset Label).card := by simp <;> omega
-    obtain ⟨L,includes,_,hL⟩ := Finset.exists_subsuperset_card_eq (Finset.subset_univ ({i} : Finset Label)) count total
-    rw [←span L hL]
-    exact Submodule.subset_span ⟨i,includes (Finset.mem_singleton_self i),rfl⟩
+  exact commonSpanInFrame (p := n/20) (sprayLabel n) (originalBasicCovectors (I := IM) «D» raw y .full)
+    (terminalCovector (I := IM) «D» raw z y) (P.beta x) (materialCoframe b src).equivFun (modelCotangentBasis b).equivFun
+    (materialCovectorInChart_coordinates b «D» raw z P.anchor y src hf)
+    (terminalCovector_finset_span (I := IM) «D» raw z hf y) (by omega) (by simp <;> omega)
 
 end PatchRows
 
