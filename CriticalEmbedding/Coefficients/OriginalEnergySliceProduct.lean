@@ -158,6 +158,16 @@ local notation "atRow" => originalReadAt (n := n) (M := M) (lo := lo) (hi := hi)
 -- Resolve the product instances on a free sphere point before the
 -- residual charts and their dependent discriminant proofs enter the goal.
 
+private abbrev tangentSpaceNS {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev productSpaceNS {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v × W) := inferInstance
+
+attribute [local instance 2200] tangentSpaceNS productSpaceNS
+
 private abbrev sliceProjectionGerm (a : Sphere)
     (F : ((EnergyTangentProduct a.val × Pol) × Mod) → FC) (k : Mod) :=
   RegularProjectionGerm F ((0,0) : EnergyTangentProduct a.val × Pol) k
