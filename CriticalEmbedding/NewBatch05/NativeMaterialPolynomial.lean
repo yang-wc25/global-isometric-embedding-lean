@@ -150,6 +150,13 @@ private theorem paidDimension («D» : NativeInventory 𝓘(ℝ,CriticalEmbeddin
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+private abbrev fiberUniformity (U : Type*) [NormedAddCommGroup U] : UniformSpace U :=
+  inferInstance
+
+private theorem completeFiber (U : Type*) [normU : NormedAddCommGroup U]
+    [ipU : InnerProductSpace ℝ U] [FiniteDimensional ℝ U] : CompleteSpace U :=
+  FiniteDimensional.complete ℝ U
+
 set_option maxRecDepth 8192 in
 set_option synthInstance.maxHeartbeats 120000 in
 set_option maxHeartbeats 3200000 in
@@ -233,12 +240,12 @@ theorem native_exact_held_window_polynomial_half_floor
                  (E := (Eν f)) x
              letI : ∀ x, SeminormedAddCommGroup ((Eν f) x) := fun x =>
                (normalNorm x).toSeminormedAddCommGroup
-             letI : ∀ x, @InnerProductSpace ℝ ((Eν f) x) _ (normalNorm x).toSeminormedAddCommGroup := fun x =>
+             letI normalInner : ∀ x, @InnerProductSpace ℝ ((Eν f) x) _ (normalNorm x).toSeminormedAddCommGroup := fun x =>
                Bundle.instInnerProductSpaceReal (E := (Eν f)) x
              letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
              letI : ∀ x, FiniteDimensional ℝ ((Eν f) x) := fun x => VectorBundle.finiteDimensional ℝ G (Eν f) x
-             letI : ∀ x, CompleteSpace ((Eν f) x) := fun x =>
-               FiniteDimensional.complete ℝ ((Eν f) x)
+             letI : ∀ x, @CompleteSpace ((Eν f) x) (@fiberUniformity _ (normalNorm x)) :=
+               fun x => completeFiber ((Eν f) x) (normU := normalNorm x) (ipU := normalInner x)
              let Qker (u : Z) : (H u).ker →L[ℝ] (Eν f) u.1.1 := (Q u.1 u.2).comp (H u).ker.subtypeL
              ∃ r : C(Z, ℝ), (∀ u : Z, r u = ‖Q u.1 u.2 - A u‖) ∧
                (∀ (k : Slow) (φ : Ang), ‖Q k φ - A (k, φ)‖ < κ / 2) ∧ ‖r‖ < κ / 2 ∧
