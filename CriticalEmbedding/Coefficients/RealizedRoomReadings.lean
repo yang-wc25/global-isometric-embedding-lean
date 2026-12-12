@@ -804,26 +804,61 @@ private abbrev normalRoomPrimitiveLaw {B : Type} {X I : Type*}
     (⟨T.proj (e w),(T.primitive (e w)).val⟩ : Σ t : B, N t) =
       ⟨w.val.1,ξ w.val.1 (normalPullbackPrimitive S p w)⟩
 
-set_option maxHeartbeats 1600000 in
-/-- All entries are supplied together by the original regular-energy
-generator cover. The last coordinate identity is imposed at each
-point of the chart domain. -/
-structure FullRoomOrientation where
-  atlas : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim)
-  coefficient : ∀ t : Disc,orient t ≃+ costalk trueGood t.val cDim
-  cover : Lift ≃ₜ atlas.Total
-  project : ∀ w : Lift,atlas.proj (cover w)=w.val.1
-  minus : ∀ w : Lift,cover (deckFull w)=atlas.deck (cover w)
-  primitive : normalRoomPrimitiveLaw (B := ↥Disc) (X := Mk) (I := Mk)
+-- The data and laws are assembled before generating the dependent recursor.
+private structure NormalRoomSignature.{u,v,w} where
+  atlasType : Type u
+  coeffType : Type v
+  coverType : atlasType → Type w
+  projLaw : ∀ T, coverType T → Prop
+  minusLaw : ∀ T, coverType T → Prop
+  primLaw : ∀ T, coeffType → coverType T → Prop
+  domainLaw : atlasType → Prop
+  readLaw : atlasType → Prop
+
+set_option maxHeartbeats 900000 in
+private def normalRoomSignature : NormalRoomSignature where
+  atlasType := Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim)
+  coeffType := ∀ t : Disc, orient t ≃+ costalk trueGood t.val cDim
+  coverType := fun T => Lift ≃ₜ T.Total
+  projLaw := fun T E => ∀ w : Lift, T.proj (E w) = w.val.1
+  minusLaw := fun T E => ∀ w : Lift, E (deckFull w) = T.deck (E w)
+  primLaw := normalRoomPrimitiveLaw (B := ↥Disc) (X := Mk) (I := Mk)
     (L := fun m₀ : Mk => ↥(Orientation m₀))
     (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
     (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
     (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    full μ atlas coefficient cover
-  domain : roomChartDomain (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt)
-    (topP := roomTop) (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain) atlas.domain
-  read : normalRoomReadLaw (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H keptOpen atlas
+    full μ
+  domainLaw := fun T => roomChartDomain (B := ↥Disc) (Y := Sphere × Pol) (P := ModelAt)
+    (topP := roomTop) (fun t : Disc => t.val.val) chartAtMark (fun i => (H i).domain) T.domain
+  readLaw := normalRoomReadLaw (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H keptOpen
+
+local notation "roomSig" => normalRoomSignature (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+
+-- Leave the signature abstract only during the automatic structure constructions.
+section RoomStructure
+attribute [local irreducible] normalRoomSignature
+set_option backward.isDefEq.respectTransparency true
+set_option trace.Meta.sizeOf true in
+set_option trace.Meta.injective true in
+set_option maxHeartbeats 900000 in
+/-- All entries are supplied together by the original regular-energy
+generator cover. The last coordinate identity is imposed at each
+point of the chart domain. -/
+structure FullRoomOrientation where
+  atlas : (roomSig).atlasType
+  coefficient : (roomSig).coeffType
+  cover : (roomSig).coverType atlas
+  project : (roomSig).projLaw atlas cover
+  minus : (roomSig).minusLaw atlas cover
+  primitive : (roomSig).primLaw atlas coefficient cover
+  domain : (roomSig).domainLaw atlas
+  read : (roomSig).readLaw atlas
+
+end RoomStructure
+attribute [reducible] normalRoomSignature
 
 local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames L
@@ -846,6 +881,45 @@ theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt 
     (fun i t ht hp => (rows i t ht hp).1),
     (fun i t ht hp => (rows i t ht hp).2.2)⟩⟩⟩
 
+variable (S : FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H)
+
+include S in
+def fullEnergyPrimitive (w : Lift) : costalk trueGood w.val.1.val cDim :=
+  S.coefficient w.val.1 (roomPrimitive w)
+
+local notation "prim" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H S
+-- A room on the cover is the full preimage of its base rectangle.
+-- Keep the order-homomorphism projection out of the sheet computations.
+local notation:max "liftedRoom" i:max => (Set.preimage foot (inside i))
+local notation:max "X₀" i:max => TopCat.of (liftedRoom i)
+local notation:max "π₀" i:max => (fun w : X₀ i => Prod.fst (Subtype.val (Subtype.val w)))
+local notation:max "τ₀" i:max => SignedSubspaceChains.deck deckFull (liftedRoom i) (Subtype.property (carrier i))
+
+include S in
+def fullRoomSheet (i : Idx) : C(X₀ i,Sheet) :=
+  normalSheetOn (X := Lift) (B := Disc) (I := Disc) S.atlas S.cover
+    (fun w : Lift => w.val.1) S.project i.index (liftedRoom i)
+    (fun w => S.domain i.index w.val.val.1 w.property.1 (i.guard_inside w.property.2).1)
+
+local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H S
+
+theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
+    ((χ i) w).val=S.atlas.read i.index (π₀ i w) (prim w.val) := by
+  exact (S.atlas.chart_reads i.index (S.cover w.val)).trans
+    (congrArg (fun v : Σ t : Disc,costalk trueGood t.val cDim => S.atlas.read i.index v.1 v.2)
+      (S.primitive w.val))
+
+theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) := by
+  exact (congrArg (fun v : S.atlas.Total => (S.atlas.core.localTriv i.index v).2)
+    (S.minus w.val)).trans (S.atlas.chart_deck i.index (S.cover w.val))
+
+#print axioms fullEnergyPrimitive
+#print axioms fullRoomSheet
+#print axioms fullRoomSheet_at
+#print axioms fullRoomSheet_deck
 #print axioms normalRoomRestriction
 #print axioms normalSetAtIndex
 #print axioms normalResidualBox
@@ -869,6 +943,7 @@ theorem exists_fullRoomOrientation : ∃ L : (t : Disc) → Patch (At t) (PolAt 
 #print axioms normalRoomCarrier
 #print axioms normalRoomReadLaw
 #print axioms normalRoomPrimitiveLaw
+#print axioms normalRoomSignature
 #print axioms FullRoomOrientation
 #print axioms exists_fullRoomOrientation
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
