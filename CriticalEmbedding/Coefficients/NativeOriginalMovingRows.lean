@@ -32,7 +32,7 @@ theorem original_cokernel_graph_recovers (B C : X →L[ℝ] H)
     rw [map_sub]
     change B.range.orthogonalProjectionOnto y-(rankQBlockA B C)
       ((rankQBlockA B C).inverse (B.range.orthogonalProjectionOnto y))=0
-    rw [pivot.apply_inverse_apply,sub_self]
+    rw [pivot.self_apply_inverse,sub_self]
   have mem : y-C x∈B.rangeᗮ := (B.range.orthogonalProjectionOnto_eq_zero_iff).mp zero
   have eq : (schurCokernelProjection B C y:H)=y-C x := by
     calc
