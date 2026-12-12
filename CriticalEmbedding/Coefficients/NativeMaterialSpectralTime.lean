@@ -167,9 +167,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegularParameter
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+open SliceCoordinates Stress NativeStress Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
@@ -177,6 +175,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open scoped AtlasParameterInstances
 
 open NativeStress DirectedMasterFunding Endpoint Incidence.ActualCopies Installation.TerminalMetricBudget
+open Installation.TerminalShapeBudget Installation.FiniteInstallationFamily
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
