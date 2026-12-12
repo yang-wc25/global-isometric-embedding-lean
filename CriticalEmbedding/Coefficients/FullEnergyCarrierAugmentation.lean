@@ -232,6 +232,11 @@ private theorem carrierCoverData :
 
 end CarrierProjection
 
+-- Compare the deck and its ordered family before forming homology.
+private def carrierSignedIso {X M : TopCat.{0}} {I : Type} [Preorder I]
+    (τ : X ⟶ X) (nodes : I →o NestedNormalFlags.Carrier τ M) (k : ℕ) : Prop :=
+  IsIso (homologyMap (augmentation τ nodes) k)
+
 -- Keep the chart, its center and the three projection facts at a common type
 -- before invoking the signed augmentation theorem.
 open FlagStarRows.ClosedIncidence in
@@ -249,8 +254,8 @@ private theorem carrierLiftedBoxes {B : Type} [TopologicalSpace B] [T2Space B]
     {X : TopCat.{0}} (τ : X ⟶ X) (projMap : X ⟶ TopCat.of W)
     (facts : (∀ w,projMap (τ w)=projMap w) ∧ (∀ w,∃ j,centers j=projMap w) ∧
       (∀ w,projMap w∉«G»)) (k : ℕ) :
-    IsIso (homologyMap (augmentation τ
-      (RealizedAtlas.carrierNodes W «G» e coords «guard» τ projMap facts.1)) k) :=
+    carrierSignedIso τ
+      (RealizedAtlas.carrierNodes W «G» e coords «guard» τ projMap facts.1) k :=
   RealizedAtlas.augmentation_isIso W «G» e coords «guard» centers src ctr op
     localGuard sign τ projMap facts.1 facts.2.1 facts.2.2 k
 
@@ -282,9 +287,16 @@ local notation:max "markWindow" t:max => Atlas.domain full (address t)
 def fullEnergyCarrierFoot : TopCat.of Lift ⟶ TopCat.of remaining :=
   carrierCoverProjection (Y := Mk) (I := Mk) Disc full μ
 
-local notation "footFacts" => carrierCoverData (Y := Mk) (I := Mk) Disc full μ
-
 local notation "foot" => fullEnergyCarrierFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+
+private theorem carrierFootFacts :
+    (∀ w : Lift, foot (deckFull w) = foot w) ∧
+    (∀ w : Lift, ∃ t : Disc, t.val = foot w) ∧
+    (∀ w : Lift, foot w ∉ trueGood) :=
+  carrierCoverData (Y := Mk) (I := Mk) Disc full μ
+
+local notation "footFacts" => carrierFootFacts (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 variable (H : (t : (
@@ -338,10 +350,14 @@ abbrev FullEnergyRoomIndex := RealizedAtlas.BoxIndex (B := Sphere × Pol) (J := 
 
 local notation "Idx" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
-local notation "carrier" => RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+private abbrev carrierRoomNodes : Idx →o NestedNormalFlags.Carrier deckFull (TopCat.of remaining) :=
+  RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt)
     (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
     (a := origin) (res := fun t : Disc => (H t).germ.residual)
     (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt deckFull foot (footFacts).1
+
+local notation "carrier" => carrierRoomNodes (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 
 /-- The local matrix and local marked generator supplied by the actual
 energy coefficient can therefore be used on every lifted loss point in
@@ -356,23 +372,38 @@ theorem fullEnergyRoom_mark (i : Idx) (t : Disc) (inRoom : t.val∈RealizedAtlas
     (NormalHomologyCostalk.neighborhood (H i.index).coord i.radii).val
     (H i.index).domain (μ) (markWindow i.index) inRoom i.guard_inside
 
-theorem fullEnergyRoom_augmentation (n₀ : ℕ) :
-    IsIso (homologyMap (augmentation deckFull carrier) n₀) := by
-  have src (q : Disc) : origin q ∈ (chartAtMark q).source :=
-    ⟨mem_univ _,mem_univ _⟩
-  have ctr (q : Disc) : chartAtMark q (origin q) = q.val.val :=
-    Prod.ext (energyChart_center R hR (At q)) rfl
+private theorem carrierChartData :
+    (∀ q : Disc, origin q ∈ (chartAtMark q).source) ∧
+    (∀ q : Disc, chartAtMark q (origin q) = q.val.val) :=
+  ⟨fun _ => ⟨mem_univ _,mem_univ _⟩, fun q => Prod.ext (energyChart_center R hR (At q)) rfl⟩
+
+local notation "chartData" => carrierChartData (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c R hR
+
+private theorem carrierSignedBoxes (n₀ : ℕ) :
+    carrierSignedIso (X := TopCat.of Lift) (M := TopCat.of remaining) (I := Idx)
+      deckFull carrier n₀ := by
   exact carrierLiftedBoxes (B := Sphere × Pol) (J := Disc) (P := ModelAt) (X := TopCat.of Lift)
     (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
     (a := origin) (res := fun t : Disc => (H t).germ.residual)
     (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
-    (fun t : Disc => t.val) src ctr keptOpen
+    (fun t : Disc => t.val) (chartData).1 (chartData).2 keptOpen
     (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
     (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H)
     deckFull foot footFacts n₀
 
+theorem fullEnergyRoom_augmentation (n₀ : ℕ) :
+    IsIso (homologyMap (augmentation deckFull carrier) n₀) :=
+  carrierSignedBoxes (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H n₀
+
+#print axioms carrierSignedIso
+#print axioms carrierFootFacts
+#print axioms carrierRoomNodes
+#print axioms carrierChartData
+#print axioms carrierSignedBoxes
 #print axioms carrierRestriction
 #print axioms carrierGuardNear
 #print axioms carrierRoomSignNear
