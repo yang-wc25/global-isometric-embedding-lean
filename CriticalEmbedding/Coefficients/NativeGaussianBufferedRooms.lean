@@ -69,12 +69,12 @@ private theorem selectBufferedCenter {X : Type*} [MetricSpace X] [MeasurableSpac
 
 private theorem compact_buffered_image {X Y Z T : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [MetricSpace Z] [ProperSpace Z] [MetricSpace T]
-    (strip : X → Z) (cs : Continuous strip) (π : X → Y) (x : X) (y : Y)
-    (hit : π x=y) (hs : LocalMarkSectionAt π x)
+    (strip : X → Z) (cs : Continuous strip) («π» : X → Y) (x : X) (y : Y)
+    (hit : «π» x=y) (hs : LocalMarkSectionAt «π» x)
     (R : Z → T) (cr : ContinuousAt R (strip x)) (V : Set Z) (opV : IsOpen V) (atV : strip x∈V)
     (target : Set T) (r : ℝ) (hr : 0<r) (all : Metric.closedBall (R (strip x)) r⊆target) :
     ∃ (K : Set Z) (O : Set Y),IsCompact K ∧ K⊆V ∧ IsOpen O ∧ y∈O ∧
-      (∀ y'∈O,∃ w,strip w∈K ∧ π w=y') ∧ ∀ w∈K,Metric.closedBall (R w) (r/2)⊆target := by
+      (∀ y'∈O,∃ w,strip w∈K ∧ «π» w=y') ∧ ∀ w∈K,Metric.closedBall (R w) (r/2)⊆target := by
   let c := strip x
   have nb : V∩R ⁻¹' Metric.ball (R c) (r/2) ∈𝓝 c :=
     Filter.inter_mem (opV.mem_nhds atV) (cr.preimage_mem_nhds (Metric.ball_mem_nhds _ (half_pos hr)))

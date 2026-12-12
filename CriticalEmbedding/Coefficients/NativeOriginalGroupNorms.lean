@@ -194,7 +194,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_left_energy
   letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   letI : CompactSpace sphere := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   let X := K×sphere
-  let π := P.movingStressMarkMap b q a ha imm
+  let «π» := P.movingStressMarkMap b q a ha imm
   let point (w : K) : P.rawSource := ⟨w.val.1,(L.physical w.val (sub w.property)).choose⟩
   let coeff (y : X) := ∑ i : A,y.2.val i • L.left i.1 y.1.val i.2
   have cp : Continuous point := (continuous_fst.comp continuous_subtype_val).subtype_mk _
@@ -203,7 +203,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_left_energy
       (continuous_subtype_val.comp continuous_fst) (fun y => sub y.1.property)
   have cc : Continuous coeff := continuous_finsetSum _ fun i _ =>
     ((continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)).smul (cl i)
-  let tensor (y : X) := (π (point y.1,coeff y)).val.2.1
+  let tensor (y : X) := («π» (point y.1,coeff y)).val.2.1
   have ct : Continuous tensor := continuous_fst.comp (continuous_snd.comp (continuous_subtype_val.comp
     ((P.movingStressMarkMap_continuous b q a ha imm).comp ((cp.comp continuous_fst).prodMk cc))))
   let energy (y : X) := stressMetricForm g (tensor y).proj (tensor y).snd (tensor y).snd
