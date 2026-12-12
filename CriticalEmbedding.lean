@@ -24775,6 +24775,86 @@ theorem RegisteredFailedStage.reject_paid_radial_terminal
   exact ⟨QuarticPacketFamily.ofWeights ws,pay⟩
 
 #print axioms RegisteredFailedStage.reject_paid_radial_terminal
+/-- Choose the supplementary cubic field from the mixed spectrum.
+Every admissible placement of the fourth modes would contradict the
+failure at this same state. The selection of the cubic field precedes
+the fourth partition and fixes its labels and both observation prices. -/
+theorem RegisteredFailedStage.radial_mixed_obstruction
+    {L : Type*} [Fintype L] [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    {chosen : PhysicalTransferBlocks atlas} {centers : L → CriticalEmbedding.E n}
+    {e : {v : ℝ // 0 < v}} {small : (e:ℝ) ≤ 1} {g : Reference.Draft.Metric n M}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers e small g Fout
+      ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+    (prices : ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity)
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (P : PhysicalFeedbackParameters n failed.stage)
+    {Cut : Type uEndpointCut} [Fintype Cut] (geometry : MixedPriceGeometry atlas)
+    (phase₀ : L → RKey → CriticalEmbedding.E n → ℝ) (wave₀ : L → RKey → ℝ)
+    (phase : RKey → M → ℝ) (wave : RKey → ℝ)
+    {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis J ℝ F)
+    (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    {Cut₃ : Type*} [Fintype Cut₃] :
+    let r := failed.stage
+    let m := (chosen.block (r+1)).grade
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block r) g Fout smooth
+      μ hμ hμ₁ r P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+    let installed := site.withMaterialPhases phase wave
+    ∀ U : MixedPhysicalWeight RKey n M,
+      (∃ primary : PrimaryFeedbackComponents installed m 1 1, primary.selected = U) →
+      ∀ (second : PaidQuarticStage installed (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0)
+        U U U 0 (4,4))
+      (third : PaidQuarticStage installed (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 1)
+        U second.output U 1 (4,4))
+    (W : RWeight),
+    let base := site.fourthExit r
+    let live := base.withMaterialPhases phase wave
+    let V := second.output
+    let Z := third.output
+    U.label = sampledPrimaryLabel → U.weight.mean = 0 →
+    W.label = secondaryRegisterLabel → W.weight.mean = 0 →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+      site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    let selected := fun C : RWeight ↦ ∀ a, ∃ (b : L) (palette : Finset RKey)
+      (O : Set (CriticalEmbedding.E n)),
+      C.label a ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)
+    (∀ C : RWeight, C.weight.mean = 0 → selected C →
+      RadialTerminal.{uEndpointCut,_,_} site phase wave r m U V Z W C) →
+    ∀ (H : RegisteredGridSpectrum live U W U 1 Cut₃)
+      (prices₃ : QuarticComponentData n L H.count), (∀ a, H.reads prices₃ a) →
+    ∀ responses : Fin H.count → QuarticModeField n M,
+    (∀ a, 2 ≤ (mixedGridLabel H.labels a).support.card →
+      prices₃.ModeReady site.chart site.obs site.reference site.σ site.δ m a (responses a)) →
+    quarticModeBill live 2 m (prices₃.exitPrices site.δ base.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel H.labels a).support.card) →
+    ∃ C : RWeight, C.weight.mean = 0 ∧ C.hasLetterOrder 3 ∧ selected C ∧
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2 (quarticThirdForcing U.weight W.weight)
+      C.weight site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) ∧
+    ∀ (G : RegisteredGridSpectrum live U (V.appendModes W) (Z.appendModes C) 2 Cut)
+      (data : QuarticComponentData n L G.count), (∀ a, G.reads data a) →
+    ∀ modes : Fin G.count → QuarticModeField n M,
+    (∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes a)) →
+    quarticModeBill live 3 m (data.exitPrices site.δ base.δ)
+      (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) →
+    quarticModeBill live 3 m (data.exitPrices site.δ base.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) → False := by
+  intro r m site installed U charged second third W base live V Z
+    old zu fresh zw secondary selected terminal H prices₃ reads responses ready paid
+  have fit : base.δ ≤ site.δ := (site.fourthExit_width P rfl).2
+  obtain ⟨C,zero,order,labels,price⟩ := secondary_cubic_of_mixed_exit_bill (q:=q)
+    tensor dual basis base phase wave r m raw cost U W old fresh zu zw H prices₃ reads
+    responses site.δ fit ready paid
+  refine ⟨C,zero,order,labels,price,?_⟩
+  exact RegisteredFailedStage.reject_paid_radial_terminal (Cut:=Cut) failed prices smooth
+    hμ hμ₁ P geometry phase₀ wave₀ phase wave U charged second third W C
+    (terminal C zero labels) secondary price
+
+#print axioms RegisteredFailedStage.radial_mixed_obstruction
+
 end RadialExit
 
 /-- Keep the coarse material templates and a fourth-order cap evaluated
