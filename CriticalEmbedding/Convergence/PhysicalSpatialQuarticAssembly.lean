@@ -2571,65 +2571,113 @@ theorem count_of_room_palette {L : Site} {U V Z : Weight} {i : Fin 3}
     G.count_over_rooms (K:=K) Finset.univ Finset.univ
       (fun _ _ ↦ Finset.mem_univ _) (fun c _ ↦ cap c)
 
+/-- The three room grids use the same assigned charts and partition. -/
+abbrev secondPriceGrid (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) :
+    RegisteredGridSpectrum L U U U 0 Cut :=
+  on_rooms L U U U 0 cover.hasLetterOrder
+    (fun h ↦ False.elim (Nat.not_succ_le_self 0 h))
+    (fun h ↦ False.elim (Nat.not_succ_le_self 0 ((Nat.le_succ 1).trans h))) chart part inside
+
+abbrev thirdPriceGrid (L : Site) (U V : Weight) (cover : MixedPrimaryCover L U)
+    (two : V.hasLetterOrder 2)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) :
+    RegisteredGridSpectrum L U V U 1 Cut :=
+  on_rooms L U V U 1 cover.hasLetterOrder (fun _ ↦ two)
+    (fun h ↦ False.elim (Nat.not_succ_le_self 1 h)) chart part inside
+
+abbrev fourthPriceGrid (L : Site) (U V Z : Weight) (cover : MixedPrimaryCover L U)
+    (two : V.hasLetterOrder 2) (three : Z.hasLetterOrder 3)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) :
+    RegisteredGridSpectrum L U V Z 2 Cut :=
+  on_rooms L U V Z 2 cover.hasLetterOrder (fun _ ↦ two) (fun _ ↦ three) chart part inside
+
+/-- These are the individual caps and their sum for any three grids. -/
+abbrev RoomPriceBounds {L : Site} {U V Z : Weight}
+    (G₂ : RegisteredGridSpectrum L U U U 0 Cut)
+    (G₃ : RegisteredGridSpectrum L U V U 1 Cut)
+    (G₄ : RegisteredGridSpectrum L U V Z 2 Cut) (K : ℕ) : Prop :=
+  (∀ c, (G₂.palette c).card ≤ K ∧ (G₃.palette c).card ≤ K ∧ (G₄.palette c).card ≤ K) ∧
+  G₂.count ≤ Fintype.card Cut * (1+2*K)^2 ∧
+  G₃.count ≤ Fintype.card Cut * (1+2*K)^3 ∧
+  G₄.count ≤ Fintype.card Cut * (1+2*K)^4 ∧
+  G₂.count + G₃.count + G₄.count ≤
+    Fintype.card Cut * ((1+2*K)^2 + (1+2*K)^3 + (1+2*K)^4)
+
+private theorem roomPriceBounds_of_caps {L : Site} {U V Z : Weight}
+    (G₂ : RegisteredGridSpectrum L U U U 0 Cut)
+    (G₃ : RegisteredGridSpectrum L U V U 1 Cut)
+    (G₄ : RegisteredGridSpectrum L U V Z 2 Cut) (K : ℕ)
+    (caps : ∀ c, (G₂.palette c).card ≤ K ∧ (G₃.palette c).card ≤ K ∧ (G₄.palette c).card ≤ K) :
+    RoomPriceBounds G₂ G₃ G₄ K := by
+  have a : G₂.count ≤ Fintype.card Cut * (1+2*K)^2 :=
+    count_of_room_palette G₂ (K:=K) (fun c ↦ (caps c).1)
+  have b : G₃.count ≤ Fintype.card Cut * (1+2*K)^3 :=
+    count_of_room_palette G₃ (K:=K) (fun c ↦ (caps c).2.1)
+  have d : G₄.count ≤ Fintype.card Cut * (1+2*K)^4 :=
+    count_of_room_palette G₄ (K:=K) (fun c ↦ (caps c).2.2)
+  refine ⟨caps,a,b,d,?_⟩
+  simpa only [Nat.mul_add] using Nat.add_le_add (Nat.add_le_add a b) d
+
+theorem roomPriceBounds_of_occupancy (L : Site) (U V Z : Weight) (cover : MixedPrimaryCover L U)
+    (two : V.hasLetterOrder 2) (three : Z.hasLetterOrder 3)
+    (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
+    (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) (A B C : ℕ)
+    (occupied : ∀ c, (U.occupiedModes (tsupport (part c))).card ≤ A ∧
+      (V.occupiedModes (tsupport (part c))).card ≤ B ∧
+      (Z.occupiedModes (tsupport (part c))).card ≤ C) :
+    RoomPriceBounds (secondPriceGrid L U cover chart part inside)
+      (thirdPriceGrid L U V cover two chart part inside)
+      (fourthPriceGrid L U V Z cover two three chart part inside) (A+2*B+3*C) := by
+  apply roomPriceBounds_of_caps
+  intro c
+  obtain ⟨hu,hv,hz⟩ := occupied c
+  have bound := occupiedFeedbackPalette_uniform U V Z cover.hasLetterOrder two three
+    (tsupport (part c)) hu hv hz
+  have h₂ := on_rooms_spec L U U U 0 cover.hasLetterOrder
+    (fun h ↦ False.elim (Nat.not_succ_le_self 0 h))
+    (fun h ↦ False.elim (Nat.not_succ_le_self 0 ((Nat.le_succ 1).trans h))) chart part inside
+  have h₃ := on_rooms_spec L U V U 1 cover.hasLetterOrder (fun _ ↦ two)
+    (fun h ↦ False.elim (Nat.not_succ_le_self 1 h)) chart part inside
+  have h₄ := on_rooms_spec L U V Z 2 cover.hasLetterOrder
+    (fun _ ↦ two) (fun _ ↦ three) chart part inside
+  refine ⟨(congrArg Finset.card (h₂.2.2 c).2).le.trans ?_,
+    (congrArg Finset.card (h₃.2.2 c).2).le.trans ?_,
+    (congrArg Finset.card (h₄.2.2 c).2).le.trans (bound 2)⟩
+  · simpa [occupiedFeedbackPalette] using bound 0
+  · simpa [occupiedFeedbackPalette] using bound 1
+
+abbrev pricedReturn {L : Site} {U V Z : Weight} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (v : Fin G.count → ℝ) (P : QuarticMeanField n M)
+    (p : Fin G.count → QuarticModeField n M) : Weight :=
+  ⟨QuarticWeight.fromComponents v P p,mixedGridLabel G.labels⟩
+
 /-- Each actual return fixes the letter order for the next spectrum.
-The occupancy bounds are tested after both returns, on the same rooms
-as all three grids. No cap on the global number of incoming modes is used. -/
+The same three local occupancy bounds pay all rooms of all three grids. -/
 theorem successive_room_prices (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
     (chart : Cut → idx) (part : SmoothPartitionOfUnity Cut IM M univ)
     (inside : ∀ c, tsupport (part c) ⊆ (L.chart (chart c)).source) (A B C : ℕ) :
-    let G₂ := on_rooms L U U U 0 cover.hasLetterOrder
-      (fun h ↦ False.elim ((by decide : ¬ 1 ≤ (0 : Fin 3).val) h))
-      (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (0 : Fin 3).val) h)) chart part inside
+    let G₂ := secondPriceGrid L U cover chart part inside
     ∀ (v : Fin G₂.count → ℝ) (P : QuarticMeanField n M)
       (p : Fin G₂.count → QuarticModeField n M),
-    let V : Weight := ⟨QuarticWeight.fromComponents v P p,mixedGridLabel G₂.labels⟩
-    let two : V.hasLetterOrder 2 := G₂.hasLetterOrder v P p
-    let G₃ := on_rooms L U V U 1 cover.hasLetterOrder (fun _ ↦ two)
-      (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (1 : Fin 3).val) h)) chart part inside
+    let V := pricedReturn G₂ v P p
+    let G₃ := thirdPriceGrid L U V cover (hasLetterOrder G₂ v P p) chart part inside
     ∀ (w : Fin G₃.count → ℝ) (Q : QuarticMeanField n M)
       (q : Fin G₃.count → QuarticModeField n M),
-    let Z : Weight := ⟨QuarticWeight.fromComponents w Q q,mixedGridLabel G₃.labels⟩
-    let three : Z.hasLetterOrder 3 := G₃.hasLetterOrder w Q q
-    let G₄ := on_rooms L U V Z 2 cover.hasLetterOrder (fun _ ↦ two) (fun _ ↦ three)
-      chart part inside
+    let Z := pricedReturn G₃ w Q q
+    let G₄ := fourthPriceGrid L U V Z cover (hasLetterOrder G₂ v P p)
+      (hasLetterOrder G₃ w Q q) chart part inside
     (∀ c, (U.occupiedModes (tsupport (part c))).card ≤ A ∧
       (V.occupiedModes (tsupport (part c))).card ≤ B ∧
       (Z.occupiedModes (tsupport (part c))).card ≤ C) →
-    let K := A + 2*B + 3*C
-    (∀ c, (G₂.palette c).card ≤ K ∧ (G₃.palette c).card ≤ K ∧ (G₄.palette c).card ≤ K) ∧
-    G₂.count ≤ Fintype.card Cut * (1+2*K)^2 ∧
-    G₃.count ≤ Fintype.card Cut * (1+2*K)^3 ∧
-    G₄.count ≤ Fintype.card Cut * (1+2*K)^4 ∧
-    G₂.count + G₃.count + G₄.count ≤
-      Fintype.card Cut * ((1+2*K)^2 + (1+2*K)^3 + (1+2*K)^4) := by
-  intro G₂ v P p V two G₃ w Q q Z three G₄ occupied K
-  have h₂ := on_rooms_spec L U U U 0 cover.hasLetterOrder
-    (fun h ↦ False.elim ((by decide : ¬ 1 ≤ (0 : Fin 3).val) h))
-      (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (0 : Fin 3).val) h)) chart part inside
-  have h₃ := on_rooms_spec L U V U 1 cover.hasLetterOrder
-    (fun _ ↦ two) (fun h ↦ False.elim ((by decide : ¬ 2 ≤ (1 : Fin 3).val) h)) chart part inside
-  have h₄ := on_rooms_spec L U V Z 2 cover.hasLetterOrder
-    (fun _ ↦ two) (fun _ ↦ three) chart part inside
-  have caps (c : Cut) :
-      (G₂.palette c).card ≤ K ∧ (G₃.palette c).card ≤ K ∧ (G₄.palette c).card ≤ K := by
-    obtain ⟨hu,hv,hz⟩ := occupied c
-    have bound := occupiedFeedbackPalette_uniform U V Z cover.hasLetterOrder two three
-      (tsupport (part c)) hu hv hz
-    have e₂ : G₂.palette c = occupiedFeedbackPalette U U U 0 (tsupport (part c)) := (h₂.2.2 c).2
-    have e₃ : G₃.palette c = occupiedFeedbackPalette U V U 1 (tsupport (part c)) := (h₃.2.2 c).2
-    have e₄ : G₄.palette c = occupiedFeedbackPalette U V Z 2 (tsupport (part c)) := (h₄.2.2 c).2
-    rw [e₂,e₃,e₄]
-    refine ⟨?_,?_,bound 2⟩
-    · simpa [occupiedFeedbackPalette] using bound 0
-    · simpa [occupiedFeedbackPalette] using bound 1
-  have a : G₂.count ≤ Fintype.card Cut * (1+2*K)^2 :=
-    G₂.count_of_room_palette (K:=K) (fun c ↦ (caps c).1)
-  have b : G₃.count ≤ Fintype.card Cut * (1+2*K)^3 :=
-    G₃.count_of_room_palette (K:=K) (fun c ↦ (caps c).2.1)
-  have d : G₄.count ≤ Fintype.card Cut * (1+2*K)^4 :=
-    G₄.count_of_room_palette (K:=K) (fun c ↦ (caps c).2.2)
-  refine ⟨caps,a,b,d,?_⟩
-  simpa only [Nat.mul_add] using Nat.add_le_add (Nat.add_le_add a b) d
+    RoomPriceBounds G₂ G₃ G₄ (A+2*B+3*C) := by
+  intro G₂ v P p V G₃ w Q q Z G₄ occupied
+  exact roomPriceBounds_of_occupancy L U V Z cover (hasLetterOrder G₂ v P p)
+    (hasLetterOrder G₃ w Q q) chart part inside A B C occupied
 
 #print axioms count_over_rooms
 #print axioms successive_room_prices
@@ -3206,7 +3254,9 @@ private theorem registered_carrier_transition (s : Row) (b d : «ι») (z : X)
     ((phase l ((site.chart b).symm z)/wave l : ℝ):ℂ))^(s l)) =
     ∏ l ∈ s.support, Complex.exp (Complex.I*
     ((phase l ((site.chart d).symm ((site.chart d) ((site.chart b).symm z)))/wave l : ℝ):ℂ))^(s l)
-  rw [(site.chart d).left_inv hit]
+  have back : (site.chart d).symm ((site.chart d) ((site.chart b).symm z)) =
+      (site.chart b).symm z := (site.chart d).left_inv hit
+  rw [back]
 
 /-- One signed entry in an arbitrary observer, expressed with the chosen
 positive representative and the observer's own Fourier table. -/
@@ -3317,7 +3367,7 @@ theorem RegisteredGridSpectrum.quadratic_double_principal
     rw [same, ← back]
     exact ⟨e.map_target here.1, here.2, ht⟩
   rw [entry u v, entry v u]
-  by_cases h : z ∈ integerModeSolveOverlap e ob Ω
+  by_cases h : z ∈ integerModeSolveOverlap e ((live).chart b) Ω
   · have hit : x ∈ e.source := h.1.2
     have target : y ∈ e.target := e.map_source hit
     have idNear : ((e : M → X) ∘ (e.symm : X → M)) =ᶠ[𝓝 y] id :=
@@ -3577,5 +3627,220 @@ theorem fourth_meanReady_of_zero_blocks {m : ℕ} (data : QuarticComponentData n
 #print axioms fourth_selected_zero
 #print axioms fourth_meanReady_of_zero_blocks
 end RegisteredGridSpectrum
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology Classical NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M Cut : Type*} {n : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Site" => MixedPhysicalSite κ idx n M
+local notation "Weight" => MixedPhysicalWeight κ n M
+
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 150000
+
+private theorem registered_primary_count_price {a β : ℝ} (ha : 0 < a) (bp : 0 ≤ β)
+    (tags : ℕ) :
+    let rate := primaryGridCountRate n tags 2 2
+    (tags:ℝ)*(9*a^(-(β+β)))^n =
+      (rate.coefficient:ℝ)*a^(-((rate.loss*⟨β,bp⟩:ℝ≥0):ℝ)) := by
+  intro rate
+  have price : (rate.coefficient:ℝ) = (tags:ℝ)*9^n := by norm_num [rate,primaryGridCountRate]
+  have loss : ((rate.loss*⟨β,bp⟩:ℝ≥0):ℝ) = (n:ℝ)*2*β := by
+    norm_num [rate,primaryGridCountRate]
+  rw [price,loss,mul_pow,← Real.rpow_mul_natCast ha.le,show -(β+β)*(n:ℝ) = -((n:ℝ)*2*β) by ring]
+  ring
+
+private theorem registered_primary_shift {t R : ℝ} {m : ℤ}
+    (close : |t-(m:ℝ)| ≤ R) : m-⌊t⌋ ∈ primaryGridIntegerWindow ⌊R⌋₊ := by
+  obtain ⟨lo,hi⟩ := abs_le.mp close
+  have lower : -(⌊R⌋₊:ℝ)-2 < (m:ℝ) - (⌊t⌋:ℝ) := by
+    linarith only [hi,Int.floor_le t,Nat.lt_floor_add_one R]
+  have upper : (m:ℝ) - (⌊t⌋:ℝ) < (⌊R⌋₊:ℝ)+2 := by
+    linarith only [lo,Int.lt_floor_add_one t,Nat.lt_floor_add_one R]
+  have low : -(⌊R⌋₊:ℤ)-2 < m-⌊t⌋ := by exact_mod_cast lower
+  have high : m-⌊t⌋ < (⌊R⌋₊:ℤ)+2 := by exact_mod_cast upper
+  apply Finset.mem_Icc.mpr
+  omega
+
+private theorem registered_primary_box {A J : Type*} [Fintype J]
+    (I : Finset A) (tag : A → J) (index : A → Fin n → ℤ)
+    (unique : Injective (fun a ↦ (tag a, index a)))
+    (coordinate : J → Fin n → ℝ) {R : ℝ} (hr : 0 ≤ R)
+    («near» : ∀ a ∈ I, ∀ j, |coordinate (tag a) j - (index a j : ℝ)| ≤ R) :
+    (I.card : ℝ) ≤ Fintype.card J * (2 * R + 3) ^ n := by
+  classical
+  let shift (a : A) : J × (Fin n → ℤ) :=
+    (tag a, fun j ↦ index a j - ⌊coordinate (tag a) j⌋)
+  have injective : Injective shift := by
+    intro a b equal
+    have tagEq : tag a = tag b := congrArg Prod.fst equal
+    apply unique
+    apply Prod.ext tagEq
+    funext j
+    have h := congrArg (fun p : J × (Fin n → ℤ) ↦ p.2 j) equal
+    change index a j - ⌊coordinate (tag a) j⌋ =
+      index b j - ⌊coordinate (tag b) j⌋ at h
+    rw [tagEq] at h
+    change index a j = index b j
+    omega
+  have contains : I.image shift ⊆ Finset.univ ×ˢ primaryGridIntegerBox n ⌊R⌋₊ := by
+    intro a ha
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ha
+    apply Finset.mem_product.mpr
+    refine ⟨Finset.mem_univ _, Fintype.mem_piFinset.mpr ?_⟩
+    intro j
+    exact registered_primary_shift («near» b hb j)
+  have count : I.card ≤ Fintype.card J * (2 * ⌊R⌋₊ + 3) ^ n := by
+    rw [← primaryGridIntegerBox_card,← Finset.card_univ,← Finset.card_product,
+      ← Finset.card_image_of_injective I injective]
+    exact Finset.card_le_card contains
+  have cast : (I.card:ℝ) ≤ Fintype.card J * (2*(⌊R⌋₊:ℝ)+3)^n := by exact_mod_cast count
+  exact cast.trans (mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (by positivity) (by linarith only [Nat.floor_le hr]) n) (Nat.cast_nonneg _))
+
+private theorem registered_site_count {A Room : Type*} [Fintype Room]
+    (S : Finset A) (kept : Finset Room) (room : A → Room) (sheet angle : A → ℕ)
+    (index : A → Fin n → ℤ)
+    (unique : Injective (fun a => (room a, sheet a, angle a, index a)))
+    (rooms sheets angles : ℕ) (size : kept.card ≤ rooms)
+    (active : ∀ a ∈ S, room a ∈ kept)
+    (hs : ∀ a ∈ S, sheet a < sheets) (ha : ∀ a ∈ S, angle a < angles)
+    (coord : Room → Fin n → ℝ) {radius : ℝ} (hr : 0 ≤ radius)
+    («near» : ∀ a ∈ S, ∀ k, |coord (room a) k - (index a k : ℝ)| ≤ radius) :
+    (S.card : ℝ) ≤ ((rooms * sheets * angles : ℕ) : ℝ) * (2 * radius + 3)^n := by
+  classical
+  let tag (a : ↥S) : ↥kept × Fin sheets × Fin angles :=
+    (⟨room a.val, active a.val a.property⟩, ⟨sheet a.val, hs a.val a.property⟩,
+      ⟨angle a.val, ha a.val a.property⟩)
+  have inj : Injective (fun a : ↥S => (tag a, index a.val)) := by
+    intro a b e
+    apply Subtype.ext
+    apply unique
+    exact Prod.ext (congrArg (fun p => p.1.1.val) e)
+      (Prod.ext (congrArg (fun p => p.1.2.1.val) e)
+        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) (congrArg Prod.snd e)))
+  let J := ↥kept × Fin sheets × Fin angles
+  have counted := registered_primary_box (Finset.univ : Finset ↥S)
+    tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
+    (fun a _ k => «near» a.val a.property k)
+  have cap : Fintype.card J ≤ rooms * sheets * angles := by
+    simpa [J, Nat.mul_assoc] using Nat.mul_le_mul_right angles (Nat.mul_le_mul_right sheets size)
+  rw [Finset.card_univ, Fintype.card_coe] at counted
+  exact counted.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast cap) (by positivity))
+
+/-- A one-mesh expansion fits the original coefficient 9^n. Keep only
+the contributing room, sheet and angular tags. -/
+theorem MixedPrimaryCover.occupied_price_on_tagged_region
+    {L : Site} {U : Weight} (cover : MixedPrimaryCover L U) {J : Type*} [Fintype J]
+    (B : Set M) (tag : Fin U.weight.count → J) (origin center : J → X)
+    (mesh : J → {s : ℝ // 0 < s}) (index : Fin U.weight.count → Fin n → ℤ)
+    (sheet angle : Fin U.weight.count → ℕ)
+    (unique : Injective (fun a ↦ (tag a,sheet a,angle a,index a)))
+    (kept : Finset J) (rooms sheets angles : ℕ) (size : kept.card ≤ rooms)
+    (active : ∀ a, ∀ y ∈ cover.body a, (L.chart (cover.source a)).symm y ∈ B → tag a ∈ kept)
+    (hs : ∀ a, sheet a < sheets) (ha : ∀ a, angle a < angles)
+    (β : ℝ) (hβ : 0 ≤ β)
+    (halo : ∀ a, ∀ y ∈ cover.body a, ∀ j,
+      |(y - nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)) j| ≤
+        (mesh (tag a) : ℝ) * (2*L.amplitude^(-(β+β))))
+    (spread : ∀ a, ∀ y ∈ cover.body a, (L.chart (cover.source a)).symm y ∈ B →
+      ∀ j, |(center (tag a) - y) j| ≤ (mesh (tag a) : ℝ) * 1) :
+    let rate := primaryGridCountRate n (rooms*sheets*angles) 2 2
+    ((U.occupiedModes B).card:ℝ) ≤
+      (rate.coefficient:ℝ)*L.amplitude^(-((rate.loss*⟨β,hβ⟩:ℝ≥0):ℝ)) := by
+  intro rate
+  let T := L.amplitude^(-(β+β))
+  have ht : 1 ≤ T := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge L.positive L.small
+      (show -(β+β) ≤ (0:ℝ) by linarith)
+  let coord (j : J) : Fin n → ℝ := ((mesh j:ℝ)⁻¹ • (center j - origin j))
+  have keeps (a) (ha₀ : a ∈ U.occupiedModes B) : tag a ∈ kept := by
+    obtain ⟨_,x,hx,used⟩ := Finset.mem_filter.mp ha₀
+    have incl : x ∈ (L.chart (cover.source a)).symm '' cover.body a :=
+      used.elim (fun h ↦ cover.realBody a h) (fun h ↦ cover.imagBody a h)
+    obtain ⟨y,hy,rfl⟩ := incl
+    exact active a y hy hx
+  have close (a) (ha₀ : a ∈ U.occupiedModes B) :
+      ∀ j, |coord (tag a) j - (index a j:ℝ)| ≤ 2*T+1 := by
+    obtain ⟨_,x,hx,used⟩ := Finset.mem_filter.mp ha₀
+    have bodyHit : x ∈ (L.chart (cover.source a)).symm '' cover.body a :=
+      used.elim (fun h ↦ cover.realBody a h) (fun h ↦ cover.imagBody a h)
+    obtain ⟨y,hy,rfl⟩ := bodyHit
+    apply primaryGrid_coordinate_bound (origin (tag a)) (center (tag a)) (mesh (tag a)) (index a)
+    intro j
+    let site := nativeGridCenter (origin (tag a)) (mesh (tag a)) (index a)
+    have split : center (tag a) - site = (y - site) + (center (tag a) - y) := by abel
+    change |(center (tag a) - site) j| ≤ _
+    rw [split,PiLp.add_apply,mul_add]
+    exact (abs_add_le _ _).trans (add_le_add (halo a y hy j) (spread a y hy hx j))
+  have paid := registered_site_count (U.occupiedModes B) kept tag sheet angle index unique
+    rooms sheets angles size keeps (fun a _ ↦ hs a) (fun a _ ↦ ha a)
+    coord (radius:=2*T+1) (by linarith only [ht]) close
+  calc
+    _ ≤ ((rooms*sheets*angles:ℕ):ℝ)*(2*(2*T+1)+3)^n := paid
+    _ ≤ ((rooms*sheets*angles:ℕ):ℝ)*(9*T)^n := by
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith only [ht])
+        (by linarith only [ht] : 2*(2*T+1)+3 ≤ 9*T) n) (Nat.cast_nonneg _)
+    _ = _ := registered_primary_count_price (n:=n) L.positive hβ (rooms*sheets*angles)
+
+#print axioms MixedPrimaryCover.occupied_price_on_tagged_region
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing Correction.IntegerCarriers
+
+variable {κ idx M : Type*} {n : ℕ} [DecidableEq κ]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 160000
+
+/-- Pay actual cell multiplicity on the native partition. The packet
+prices use the same support for position and all comparison orders. -/
+theorem RegisteredGridSpectrum.quarticModeBill_of_native_rooms
+    {P : Type*} [Fintype P] [DecidableEq P]
+    (base : P → OpenPartialHomeomorph M (E n)) (window : P → Set M) (origin : P → E n)
+    (spacing : {a : ℝ // 0 < a}) (I : Finset (P × (Fin n → ℤ)))
+    {L : MixedPhysicalSite κ idx n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i ↥I) (m : ℕ)
+    (sub : G.partition.IsSubordinate (fun a ↦ nativeGridWindow (base a.val.1) (window a.val.1)
+      (origin a.val.1) spacing a.val.2))
+    (data : QuarticComponentData n idx G.count)
+    (keep : Fin G.count → Prop) [DecidablePred keep]
+    (prices : ∀ b z, z ∈ L.obs b →
+      ∃ (K : ℕ) (p q : ℝ),
+        (∀ c, (L.chart b).symm z ∈ tsupport (G.partition c) → (G.palette c).card ≤ K) ∧
+        (∀ a, keep a → (L.chart b).symm z ∉ tsupport (G.partition (mixedGridCell G.labels a)) →
+          data.packetValue b z a = 0 ∧ ∀ k ≤ m, data.packetError b z k a = 0) ∧
+        (∀ a, keep a → (L.chart b).symm z ∈ tsupport (G.partition (mixedGridCell G.labels a)) →
+          (Real.sqrt L.amplitude)^(i.succ.val+1)*data.packetValue b z a ≤ p ∧
+          ∀ k ≤ m, (Real.sqrt L.amplitude)^(i.succ.val+1)*data.packetError b z k a ≤ q) ∧
+        ((Fintype.card P*2^n*(1+2*K)^(i.val+2) : ℕ):ℝ)*p ≤
+          L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2) ∧
+        ((Fintype.card P*2^n*(1+2*K)^(i.val+2) : ℕ):ℝ)*q ≤ L.amplitude^(2+1/8:ℝ)) :
+    quarticModeBill L i.succ m data keep := by
+  apply G.quarticModeBill_of_room_prices m data keep
+  intro b z hz
+  obtain ⟨K,p,q,palette,off,cap,move,last⟩ := prices b z hz
+  let x := (L.chart b).symm z
+  refine ⟨G.partition.fintsupport x,Fintype.card P * 2^n,K,p,q,
+    nativeGrid_partition_overlap base window origin spacing I G.partition sub x,
+    fun c hc ↦ palette c ((G.partition.mem_fintsupport_iff _ _).mp hc),?_,?_,move,last⟩
+  · exact fun a ha absent ↦ off a ha (fun hit ↦ absent ((G.partition.mem_fintsupport_iff _ _).mpr hit))
+  · exact fun a ha hit ↦ cap a ha ((G.partition.mem_fintsupport_iff _ _).mp hit)
+
+#print axioms RegisteredGridSpectrum.quarticModeBill_of_native_rooms
 end CriticalEmbedding.Convergence
 end
