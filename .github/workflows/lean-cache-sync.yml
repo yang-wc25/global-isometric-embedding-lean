@@ -28,7 +28,7 @@ concurrency:
 jobs:
   sync-cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 90
     steps:
       - name: Free runner disk space (~25 GB)
         run: |
@@ -127,7 +127,7 @@ jobs:
           if [ -z "$TARGETS" ]; then
             TARGETS="CriticalEmbedding.Foundations.Target"
           fi
-          lake build $TARGETS || true
+          timeout 2700 lake build $TARGETS || true
           echo "Total .olean count now: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
 
       - name: Save updated .lake/build to Actions Cache

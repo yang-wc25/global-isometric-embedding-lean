@@ -156,6 +156,55 @@ private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k 
     have eq : signs i y=signs i w := hy
     exact (number i).injective ((reads i y).trans ((congrArg Subtype.val eq).trans (reads i w).symm))
 
+private abbrev normalBasisAt {X I : Type} [TopologicalSpace X]
+    (rooms : I → Set X) (p : X) (U : Set X) : Prop :=
+  ∃ i, p ∈ interior (rooms i) ∧ rooms i ⊆ U
+
+private abbrev operatorProductChart {I V : Type} [Fintype I]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (R : I → ℝ) (hR : ∀ i, 0 < R i) (a : EnergySphereProduct (V := V) R)
+    (W : Type) [topW : TopologicalSpace W] :
+    OpenPartialHomeomorph (EnergyTangentProduct a.val × W) (EnergySphereProduct (V := V) R × W) :=
+  (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl W)
+
+private abbrev operatorTangentNS {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev operatorProductNS {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (v : ι → V) :
+    NormedSpace ℝ (EnergyTangentProduct v × W) := inferInstance
+
+-- Resolve finite dimensionality with an arbitrary inner product space.
+-- The product component W need not expose its polynomial coordinates.
+private abbrev operatorTangentFinite {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (v : ι → V) :
+    FiniteDimensional ℝ (EnergyTangentProduct v) := inferInstance
+
+private abbrev operatorProductFinite {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] (v : ι → V) :
+    FiniteDimensional ℝ (EnergyTangentProduct v × W) := inferInstance
+
+section
+attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
+
+-- Resolve the finite Pi and product normed spaces while the column space
+-- and the polynomial coefficients are still arbitrary.
+private abbrev operatorNormedReading {I J V F Q Y : Type} [Fintype I] [Fintype J]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (a : I → V) {G : Set (EnergyTangentProduct a × (J → F))}
+    {c : EnergyTangentProduct a × (J → F)} {k : ℕ}
+    (H : ResidualOrientationCover.Chart Q Y G c k) (pos : 0 < k)
+    (p : EnergyTangentProduct a × (J → F))
+    (inside : p ∈ H.coordinates.chart.source) (outside : p ∉ G) :
+    NormalHomologyCostalk.costalk G p k ≃+ ℤ :=
+  H.reading pos p inside outside
+end
+
 end RoomCoordinates
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -239,7 +288,7 @@ private abbrev normalRoomAmbientGood : Set (Sphere × Pol) :=
 local notation "ambientGood" => normalRoomAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "trueGood" => (normalRoomRestriction (X := Sphere × Pol) remaining ambientGood)
-local notation:max "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
+local notation:max "hemi" a:max => operatorProductChart (topW := Pi.topologicalSpace) R hR a Pol
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c
 
@@ -280,15 +329,24 @@ open MarkedRectangleRestrictions NormalSlicePatches NestedCarrierResolution
 
 local notation "At" => (fun t : Disc => Prod.fst (Subtype.val (Subtype.val t)))
 local notation "PolAt" => (fun t : Disc => Prod.snd (Subtype.val (Subtype.val t)))
-private abbrev operatorTangentNS {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (v : ι → V) :
-    NormedSpace ℝ (EnergyTangentProduct v) := inferInstance
+attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 
-private abbrev operatorProductNS {ι V W : Type*} [Fintype ι] [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] (v : ι → V) :
-    NormedSpace ℝ (EnergyTangentProduct v × W) := inferInstance
+section
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-attribute [local instance 2200] operatorTangentNS operatorProductNS
+-- Only the chosen normal chart uses the normed-space reading.
+private abbrev operatorPatchReading (a : Sphere) (u : Pol) (H : Patch a u)
+    (p : Tangent a) (hp : p ∈ H.domain) (bad : p ∉ good a) :
+    costalk (good a) p cDim ≃+ ℤ :=
+  operatorNormedReading (I := OldLine n) (J := J) (V := EnergyColumnSpace (Nrm x))
+    (F := Old x →L[ℝ] Nrm x) (Q := FC) (Y := Mod) a.val
+    (G := good a) (c := (0,u)) (k := cDim) (normalChart a u H)
+    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) p (H.inside hp) bad
+end
+
+local notation:max "patchRead" a:max u:max H:max =>
+  operatorPatchReading (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
 local notation "ModelAt" => (fun t : Disc => EnergyTangentProduct (Subtype.val (At t)) × Pol)
 local notation "chartAtMark" => (fun t : Disc => hemi (At t))
@@ -344,9 +402,8 @@ local notation "keptOpen" => (show IsOpen remaining from
 local notation "Idx" => FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 
-open NestedNormalFlags in
-private abbrev normalRoomCarrier : Idx →o Carrier deckFull (TopCat.of remaining) :=
-  RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+private abbrev normalRoomCarrier :=
+  RealizedAtlas.carrierNodes (B := Sphere × Pol) (J := Disc) (P := ModelAt) (X := TopCat.of Lift)
       (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
       (a := origin) (res := fun t : Disc => (H t).germ.residual)
       (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt deckFull foot footDeck
@@ -363,10 +420,15 @@ local notation:max "NChart" j:max => normalChart (At j) (PolAt j) (H j)
 local notation:max "place" i:max t:max => OpenPartialHomeomorph.symm (chartAtMark (i : Disc)) (Subtype.val (Subtype.val (t : Disc)))
 local notation:max "rc" j:max t:max ht:max => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j)
   (place j t) (Subtype.val (t : Disc)) (OpenPartialHomeomorph.right_inv (chartAtMark j) ht) keptOpen cDim
-local notation:max "inside" i:max => RealizedAtlas.room (B := Sphere × Pol) (J := Disc) (P := ModelAt)
+private abbrev normalRoomSets :=
+  RealizedAtlas.room (B := Sphere × Pol) (J := Disc) (P := ModelAt)
       (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
       (a := origin) (res := fun t : Disc => (H t).germ.residual)
-      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt i
+      (env := fun t : Disc => (H t).environment) remaining trueGood chartAtMark coordAt guardAt
+
+local notation "normalRooms" => normalRoomSets (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+local notation:max "inside" i:max => normalRooms i
 local notation:max "nearZ" i:max t:max h:max => mem_interior_iff_mem_nhds.mp
     (RealizedAtlas.open_core (B := Sphere × Pol) (J := Disc) (P := ModelAt)
       (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
@@ -383,7 +445,7 @@ private theorem normalRoomResidualNear (t : Disc) :
     (hp h).trans (normalResidualNonzero ((H t).coord.normal_coordinate p))
 
 private theorem normalRoomBasis (t : Disc) (V : Set remaining) (hV : V∈𝓝 t.val) :
-    ∃ i : Idx,t.val∈interior (inside i) ∧ inside i⊆V := by
+    normalBasisAt (X := ↥remaining) normalRooms t.val V := by
   have src (q : Disc) : origin q ∈ (chartAtMark q).source :=
     ⟨mem_univ _,mem_univ _⟩
   have ctr (q : Disc) : chartAtMark q (origin q) = q.val.val :=
@@ -410,10 +472,16 @@ structure FullRoomOrientation where
   primitive : ∀ w : Lift,
     (⟨atlas.proj (cover w),(atlas.primitive (cover w)).val⟩ : Σ t : Disc,costalk trueGood t.val cDim)=
       ⟨w.val.1,coefficient w.val.1 (roomPrimitive w)⟩
-  domain : ∀ j t : Disc,t.val.val∈(chartAtMark j).target → place j t∈(H j).domain → t∈atlas.domain j
-  read : ∀ j t : Disc,∀ (ht : t.val.val∈(chartAtMark j).target) (hp : place j t∈(H j).domain)
-    (bad : place j t∉good (At j)) (v : costalk trueGood t.val cDim),
-    atlas.read j t v=(NChart j).reading (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20))) (place j t) ((H j).inside hp) bad ((rc j t ht).symm v)
+  domain : ∀ j t : Disc,
+    let E := chartAtMark j
+    let p := E.symm t.val.val
+    t.val.val ∈ E.target → p ∈ (H j).domain → t ∈ atlas.domain j
+  read : ∀ j t : Disc,
+    let E := chartAtMark j
+    let p := E.symm t.val.val
+    ∀ (ht : t.val.val ∈ E.target) (hp : p ∈ (H j).domain)
+      (bad : p ∉ good (At j)) (v : costalk trueGood t.val cDim),
+      atlas.read j t v = patchRead (At j) (PolAt j) (H j) p hp bad ((rc j t ht).symm v)
 
 local notation:max "Orients" L:max => FullRoomOrientation (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames L
