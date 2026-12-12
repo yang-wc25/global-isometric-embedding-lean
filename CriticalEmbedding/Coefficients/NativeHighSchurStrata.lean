@@ -1,5 +1,210 @@
-import CriticalEmbedding.Coefficients.NativeMaterialSignedGroups
+import CriticalEmbedding.Coefficients.NativeMaterialDirectionRanks
+import CriticalEmbedding.SignedPencils.P03.SignedSheetCoordinates
+import CriticalEmbedding.SignedPencils.P03.FourPointFiberRecovery
+import CriticalEmbedding.SignedPencils.P03.AnalyticCubicFailureCharts
 import CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification
+import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
+import CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes
+
+/-! Isolated verification of the operator and Schur chart proofs before the physical atlas is available. -/
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 100000
+set_option maxRecDepth 8192
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical BigOperators ContDiff InnerProductSpace Topology
+
+section Operators
+
+variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+
+private local instance cubicFormAddGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+variable (C : W →ₗ[ℝ] E)
+
+local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ C.ker)
+local notation "coord" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
+
+/-- Coordinate the algebraic functional on the original kernel after both
+direction arguments have been evaluated. -/
+def originalDirectionOperator : X →L[ℝ] (X →L[ℝ] Y) :=
+  let F := (rightKernelFamily W C).compr₂ (coord).toLinearMap
+  ((LinearMap.toContinuousLinearMap : (X →ₗ[ℝ] Y) ≃ₗ[ℝ] (X →L[ℝ] Y)).toLinearMap.comp F).toContinuousLinearMap
+
+local notation "op" => originalDirectionOperator W C
+
+theorem originalDirectionOperator_apply (u b : X) : op u b=coord (pencilAt W C u b) := rfl
+
+theorem originalDirectionOperator_ker (u : X) : (op u).ker=rightAt W C u := by
+  ext b
+  change coord (pencilAt W C u b)=0 ↔ pencilAt W C u b=0
+  exact (coord).map_eq_zero_iff
+
+private theorem original_range_annihilator (u : X) :
+    (pencilAt W C u).range=(leftAt W C u).dualAnnihilator := by
+  let F := (kernelForm W C).flip u
+  change (F.dualMap.comp (Module.evalEquiv ℝ X).toLinearMap).range=F.ker.dualAnnihilator
+  rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _),
+    LinearMap.range_dualMap_eq_dualAnnihilator_ker]
+
+private theorem direction_read_in_range (u : X) (p : Module.Dual ℝ C.ker) :
+    coord p∈(op u).range ↔ ∀ l : leftAt W C u,p l=0 := by
+  have h : coord p∈(op u).range ↔ p∈(pencilAt W C u).range := by
+    constructor
+    · rintro ⟨b,hb⟩
+      exact ⟨b,(coord).injective hb⟩
+    · rintro ⟨b,rfl⟩
+      exact ⟨b,rfl⟩
+  rw [h,original_range_annihilator]
+  exact ⟨fun hp l => (Submodule.mem_dualAnnihilator p).mp hp _ l.property,
+    fun hp => (Submodule.mem_dualAnnihilator p).mpr (fun l hl => hp ⟨l,hl⟩)⟩
+
+/-- On any fixed variation plane the vanishing of the projected
+operator block is exactly the vanishing of the two original kernel
+evaluations on all pairs of vectors. -/
+theorem original_schur_normal_zero_iff (P : Submodule ℝ X) (u : X) (v : P) :
+    (rankQNormalBlock (op u)) (op (v : X))=0 ↔ intrinsicTerminalSchur W P C u v=0 := by
+  have hk := originalDirectionOperator_ker W C u
+  have normal (z : Y) : (op u).rangeᗮ.orthogonalProjectionOnto z=0 ↔ z∈(op u).range := by
+    rw [Submodule.orthogonalProjectionOnto_eq_zero_iff]
+    simp
+  constructor
+  · intro hz
+    ext l b
+    have hb : (b : X)∈(op u).ker := hk.symm ▸ b.property
+    have h := DFunLike.congr_fun hz (⟨b,hb⟩ : (op u).ker)
+    change (op u).rangeᗮ.orthogonalProjectionOnto (coord (pencilAt W C v b))=0 at h
+    exact (direction_read_in_range W C u _).mp ((normal _).mp h) l
+  · intro hz
+    apply ContinuousLinearMap.ext
+    intro b
+    change (op u).rangeᗮ.orthogonalProjectionOnto (coord (pencilAt W C v b))=0
+    apply (normal _).mpr
+    apply (direction_read_in_range W C u _).mpr
+    intro l
+    have hb : (b : X)∈rightAt W C u := hk ▸ b.property
+    exact DFunLike.congr_fun (DFunLike.congr_fun hz l) (⟨b,hb⟩ : rightAt W C u)
+
+private theorem same_kernel_onto_iff {A B H : Type*} [AddCommGroup A] [Module ℝ A]
+    [AddCommGroup B] [Module ℝ B] [AddCommGroup H] [Module ℝ H]
+    [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] [FiniteDimensional ℝ H]
+    (F : A →ₗ[ℝ] B) (G : A →ₗ[ℝ] H) (kernels : F.ker=G.ker) (target : finrank ℝ B=finrank ℝ H) :
+    Surjective F ↔ Surjective G := by
+  have hF := F.finrank_range_add_finrank_ker
+  have hG := G.finrank_range_add_finrank_ker
+  rw [kernels] at hF
+  constructor
+  · intro h
+    rw [LinearMap.range_eq_top.mpr h,finrank_top] at hF
+    exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq (by omega))
+  · intro h
+    rw [LinearMap.range_eq_top.mpr h,finrank_top] at hG
+    exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq (by omega))
+
+universe uOpB
+private theorem operatorDualDim (A : Type*) (B : Type uOpB) [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B] :
+    finrank ℝ B * finrank ℝ A = finrank ℝ (A →ₗ[ℝ] Module.Dual ℝ B) := by
+  have hom (T : Type uOpB) [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ T] :
+      finrank ℝ (A →ₗ[ℝ] T) = finrank ℝ A * finrank ℝ T := by rw [Module.finrank_linearMap]
+  exact (Nat.mul_comm _ _).trans ((congrArg (fun d => finrank ℝ A * d)
+    (show finrank ℝ (Module.Dual ℝ B) = finrank ℝ B from Subspace.dual_finrank_eq).symm).trans
+      (hom (Module.Dual ℝ B)).symm)
+
+private theorem operator_space_finrank : finrank ℝ Y=finrank ℝ C.ker :=
+  (coord).symm.finrank_eq.trans Subspace.dual_finrank_eq
+
+/-- Surjectivity on the true registered plane is equivalent to
+surjectivity of the actual Schur block on that very same plane. -/
+theorem original_schur_normal_onto_iff (square : finrank ℝ C.ker=finrank ℝ X) (P : Submodule ℝ X) (u : X) :
+    Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL)) ↔
+      Surjective (intrinsicTerminalSchur W P C u) := by
+  let B := op u
+  let F := ((rankQNormalBlock B).comp ((op).comp P.subtypeL)).toLinearMap
+  let G := intrinsicTerminalSchur W P C u
+  apply same_kernel_onto_iff F G
+  · ext v
+    exact original_schur_normal_zero_iff W C P u v
+  · have kernel : B.ker=rightAt W C u := originalDirectionOperator_ker W C u
+    have orth := B.range.finrank_add_finrank_orthogonal
+    have hB : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ X :=
+      B.toLinearMap.finrank_range_add_finrank_ker
+    have left := leftAt_finrank_eq_rightAt_of_square W C square u
+    have codim : finrank ℝ B.rangeᗮ=finrank ℝ (leftAt W C u) := by
+      have hy := operator_space_finrank W C
+      have hk := congrArg (fun S : Submodule ℝ X => finrank ℝ S) kernel
+      omega
+    let e : (B.ker →ₗ[ℝ] B.rangeᗮ) ≃ₗ[ℝ] (B.ker →L[ℝ] B.rangeᗮ) := LinearMap.toContinuousLinearMap
+    calc
+      _ = finrank ℝ (B.ker →ₗ[ℝ] B.rangeᗮ) := e.symm.finrank_eq
+      _ = finrank ℝ (rightAt W C u)*finrank ℝ (leftAt W C u) := by
+        rw [Module.finrank_linearMap,kernel,codim]
+      _ = finrank ℝ (leftAt W C u →ₗ[ℝ] Module.Dual ℝ (rightAt W C u)) := by
+        exact operatorDualDim (leftAt W C u) (rightAt W C u)
+
+end Operators
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
+
+section Slices
+
+universe u
+
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+
+def differentiableImageCover (S : Set X) (d : ℕ) : Prop :=
+  ∃ (I : Type u) (_ : Countable I) (m : I → ℕ) (O : ∀ i,Set (RealChartSpace (m i)))
+    (f : ∀ i,RealChartSpace (m i) → X),(∀ i,m i<d) ∧
+    (∀ i,DifferentiableOn ℝ (f i) (O i)) ∧ ∀ x∈S,∃ i,x∈f i '' O i
+end Slices
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
+
+section Node
+
+universe u
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+
+def originalMaterialPivot (i : Fin (finrank ℝ X)) : CubicWitnessPivot X ℝ :=
+  { read := (Module.finBasis ℝ X).coord i
+    center := Module.finBasis ℝ X i
+    normalized := by simp }
+variable (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+private local instance nodeFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+variable (C : W →ₗ[ℝ] E)
+def highRegisteredSchurFailure (P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (r : ℕ) : Set X :=
+  {x | pivot.read x=1 ∧ r≤finrank ℝ (rightAt W C x) ∧ ¬Surjective (intrinsicTerminalSchur W P C x)}
+end Node
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
 
 /-! # Real analytic strata of the original registered Schur failure
 
@@ -10,6 +215,11 @@ surjectivity in fixed vector spaces, including at a jump of the nullity.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 100000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -79,7 +289,8 @@ private theorem original_normal_surjective (A : X →L[ℝ] Y) : Surjective (ran
     (LinearMap.ker_eq_bot.mpr A.ker.subtype_injective)
   intro T
   refine ⟨A.rangeᗮ.subtypeL.comp (T.comp p.toContinuousLinearMap),?_⟩
-  ext k
+  apply ContinuousLinearMap.ext
+  intro k
   have eq : p k.val=k := LinearMap.congr_fun left k
   change A.rangeᗮ.orthogonalProjectionOnto ((T (p k.val) : A.rangeᗮ) : Y)=T k
   rw [eq,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
@@ -89,13 +300,11 @@ abbrev OriginalOrbitParameters (Z X Y : Type*) [NormedAddCommGroup X] [NormedSpa
 
 /-- Matrix of the tangent to the two frame actions, in fixed spaces. -/
 def originalFrameOrbit : (X →L[ℝ] Y) →L[ℝ] (OriginalOrbitParameters Z X Y →L[ℝ] (X →L[ℝ] Y)) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun A => LinearMap.toContinuousLinearMap
-        { toFun := fun x => x.2.1.comp A+A.comp x.2.2
-          map_add' := fun x y => by ext z; simp [add_assoc,add_left_comm,add_comm]
-          map_smul' := fun c x => by ext z; simp [smul_add] }
-      map_add' := fun A B => by ext x z; simp [add_assoc,add_left_comm,add_comm]
-      map_smul' := fun c A => by ext x z; simp [smul_add] }
+  let back := ContinuousLinearMap.snd ℝ Z ((Y →L[ℝ] Y) × (X →L[ℝ] X))
+  let left := (ContinuousLinearMap.fst ℝ (Y →L[ℝ] Y) (X →L[ℝ] X)).comp back
+  let right := (ContinuousLinearMap.snd ℝ (Y →L[ℝ] Y) (X →L[ℝ] X)).comp back
+  ((ContinuousLinearMap.compL ℝ X Y Y).comp left).flip +
+    ((ContinuousLinearMap.compL ℝ X X Y).flip.comp right).flip
 
 def originalRegisteredPresentation (V : Z →L[ℝ] (X →L[ℝ] Y)) (A : X →L[ℝ] Y) :
     OriginalOrbitParameters Z X Y →L[ℝ] (X →L[ℝ] Y) :=
@@ -137,8 +346,11 @@ private theorem zero_iff_equal_nullity (A B : X →L[ℝ] Y) (h : (rankQBlockA A
   constructor
   · intro zero
     have dim := (rankQSchurKernelEquiv A B h).finrank_eq
-    rw [zero] at dim
-    simpa using dim.symm
+    have hk0 : (0 : A.ker →L[ℝ] A.rangeᗮ).ker = ⊤ := by
+      ext v
+      exact iff_of_true rfl trivial
+    rw [zero,hk0,finrank_top] at dim
+    exact dim.symm
   · exact schur_zero_of_same_kernel_finrank A B h
 
 private theorem paired_nullity_branches {N : ℕ} (j : Fin N)
@@ -220,6 +432,50 @@ private theorem failure_by_nullity {A B : Type*} [NormedAddCommGroup A] [NormedS
     rw [LinearMap.range_eq_top.mpr epi,finrank_top] at d
     omega
 
+private theorem linearImageAnalytic {Src Mid Dest : Type*}
+    [NormedAddCommGroup Src] [NormedSpace ℝ Src]
+    [NormedAddCommGroup Mid] [NormedSpace ℝ Mid]
+    [NormedAddCommGroup Dest] [NormedSpace ℝ Dest]
+    (T : Mid →L[ℝ] Dest) (f : Src → Mid) (hf : ContDiff ℝ ω f) :
+    ContDiff ℝ ω (fun x => T (f x)) :=
+  T.contDiff.comp hf
+
+private theorem ontoAfterEquiv {A B Out : Type*} (f : A → B) (e : B → Out) (he : Bijective e) :
+    Surjective (fun a => e (f a)) ↔ Surjective f := by
+  constructor
+  · intro h b
+    obtain ⟨a,ha⟩ := h (e b)
+    exact ⟨a,he.1 ha⟩
+  · exact fun h => he.2.comp h
+
+private theorem pricedNullityUnion {N : ℕ} (j : Fin N) (k l : RealChartSpace N → ℕ)
+    (r d c : ℕ) (U : Set (RealChartSpace N))
+    (mem : ∀ x, x ∈ U ↔ x j = 1 ∧ r ≤ k x ∧ d < c + l x)
+    (charts : ∀ m n : ℕ, ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch N),
+      {x | x j=1 ∧ k x=m ∧ l x=n}=⋃ i,(b i).image) :
+    ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch N), U=⋃ i,(b i).image := by
+  let S := {p : ℕ × ℕ // r ≤ p.1 ∧ d < c + p.2}
+  choose J cJ b images using fun s : S => charts s.val.1 s.val.2
+  letI (s : S) : Countable (J s) := cJ s
+  refine ⟨(s : S) × J s,inferInstance,fun i => b i.1 i.2,?_⟩
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨hx',high,fee⟩ := (mem x).mp hx
+    let s : S := ⟨(k x,l x),high,fee⟩
+    have h : x ∈ ⋃ i,(b s i).image := by
+      rw [← images s]
+      exact ⟨hx',rfl,rfl⟩
+    obtain ⟨i,hi⟩ := mem_iUnion.mp h
+    exact mem_iUnion.mpr ⟨⟨s,i⟩,hi⟩
+  · intro hx
+    obtain ⟨⟨s,i⟩,hi⟩ := mem_iUnion.mp hx
+    have h : x ∈ ⋃ i,(b s i).image := mem_iUnion.mpr ⟨i,hi⟩
+    rw [← images s] at h
+    obtain ⟨one,hk,hl⟩ := h
+    exact (mem x).mpr ⟨one,s.property.1.trans hk.ge,
+      lt_of_lt_of_eq s.property.2 (congrArg (fun a => c+a) hl.symm)⟩
+
 /-- All and only the actual high directions where the registered reading
 fails, covered by countably many immersed analytic branches. No upper
 bound on the branch dimensions is required at this stage. -/
@@ -239,45 +495,32 @@ theorem original_high_schur_analytic_branches (square : finrank ℝ C.ker=finran
   let L (x : RealChartSpace (finrank ℝ X)) := originalRegisteredPresentation ang (A x)
   let H (x : RealChartSpace (finrank ℝ X)) := enc.toContinuousLinearMap.comp (L x)
   have a : ContDiff ℝ ω A := op.contDiff.comp e.symm.contDiff
-  have hl : ContDiff ℝ ω L := contDiff_const.add ((originalFrameOrbit (Z := P)).contDiff.comp a)
+  have orbitSm : ContDiff ℝ ω (fun x => originalFrameOrbit (Z := P) (X := X) (Y := Y) (A x)) :=
+    linearImageAnalytic (Src := RealChartSpace (finrank ℝ X)) (Mid := Hom) (Dest := Z →L[ℝ] Hom)
+      (originalFrameOrbit (Z := P) (X := X) (Y := Y)) A a
+  have hl : ContDiff ℝ ω L := contDiff_const.add orbitSm
   have h : ContDiff ℝ ω H := contDiff_const.clm_comp hl
   have normed (x : RealChartSpace (finrank ℝ X)) : (originalMaterialPivot j).read (e.symm x)=x j :=
     congrFun (e.apply_symm_apply x) j
   have same (x : RealChartSpace (finrank ℝ X)) :
       Surjective (H x) ↔ Surjective (intrinsicTerminalSchur W P C (e.symm x)) := by
-    have cancel : Surjective (H x) ↔ Surjective (L x) := by
-      constructor
-      · intro ep y
-        obtain ⟨t,eq⟩ := ep (enc y)
-        exact ⟨t,enc.injective eq⟩
-      · exact fun ep => enc.surjective.comp ep
+    have cancel : Surjective (H x) ↔ Surjective (L x) :=
+      ontoAfterEquiv (A := Z) (B := Hom) (Out := CubicKernelCoordinates Hom) (L x) enc enc.bijective
     exact cancel.trans ((originalRegisteredPresentation_onto ang (A x)).trans
       (original_schur_normal_onto_iff W C square P (e.symm x)))
-  let S := {kl : ℕ × ℕ // r≤kl.1 ∧ finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+kl.2}
-  choose J cJ b images using fun s : S => paired_nullity_branches j A H a h s.val.1 s.val.2
-  letI (s : S) : Countable (J s) := cJ s
-  refine ⟨(s : S) × J s,inferInstance,fun i => b i.1 i.2,?_⟩
-  ext x
+  refine pricedNullityUnion j (fun x => finrank ℝ (A x).ker) (fun x => finrank ℝ (H x).ker)
+    r (finrank ℝ Z) (finrank ℝ (CubicKernelCoordinates Hom))
+    (e.symm ⁻¹' highRegisteredSchurFailure W C P (originalMaterialPivot j) r) ?_
+    (paired_nullity_branches j A H a h)
+  intro x
+  have kd : finrank ℝ (A x).ker = finrank ℝ (rightAt W C (e.symm x)) :=
+    congrArg (fun R : Submodule ℝ X => finrank ℝ R) (originalDirectionOperator_ker W C (e.symm x))
+  have bill := failure_by_nullity (H x)
   constructor
   · rintro ⟨hx,high,bad⟩
-    have ker := originalDirectionOperator_ker W C (e.symm x)
-    have fee := (failure_by_nullity (H x)).mp (fun ep => bad ((same x).mp ep))
-    let s : S := ⟨(finrank ℝ (A x).ker,finrank ℝ (H x).ker),
-      (by simpa only [A,op,ker] using high),fee⟩
-    have member : x∈{z | z j=1 ∧ finrank ℝ (A z).ker=s.val.1 ∧ finrank ℝ (H z).ker=s.val.2} :=
-      ⟨(normed x).symm.trans hx,rfl,rfl⟩
-    obtain ⟨i,hi⟩ := mem_iUnion.mp ((images s) ▸ member)
-    exact mem_iUnion.mpr ⟨⟨s,i⟩,hi⟩
-  · intro hx
-    obtain ⟨⟨s,i⟩,hi⟩ := mem_iUnion.mp hx
-    have member : x∈{z | z j=1 ∧ finrank ℝ (A z).ker=s.val.1 ∧ finrank ℝ (H z).ker=s.val.2} :=
-      (images s).symm ▸ (mem_iUnion.mpr ⟨i,hi⟩)
-    have high : r≤finrank ℝ (A x).ker := member.2.1.symm ▸ s.property.1
-    have fee : finrank ℝ Z<finrank ℝ (CubicKernelCoordinates Hom)+finrank ℝ (H x).ker :=
-      member.2.2.symm ▸ s.property.2
-    exact ⟨(normed x).trans member.1,
-      (show (A x).ker=rightAt W C (e.symm x) from originalDirectionOperator_ker W C _) ▸ high,
-      fun sur => (failure_by_nullity (H x)).mpr fee ((same x).mpr sur)⟩
+    exact ⟨(normed x).symm.trans hx,high.trans kd.ge,bill.mp (fun ep => bad ((same x).mp ep))⟩
+  · rintro ⟨hx,high,fee⟩
+    exact ⟨(normed x).trans hx,high.trans kd.le,fun sur => bill.mpr fee ((same x).mpr sur)⟩
 
 /-- A forbidden immersed patch of a given dimension cuts out every
 analytic branch of that dimension or larger. A larger branch is sliced
@@ -297,8 +540,8 @@ private theorem high_branch_fee {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   let V := t ⁻¹' b.domain
   have openV : IsOpen V := b.isOpen_domain.preimage (continuous_const.add inc.continuous)
   have inside : (0 : RealChartSpace a)∈V := by simpa only [V,t,mem_preimage,map_zero,add_zero] using hx
-  have dt : HasFDerivAt t inc 0 := by simpa only [zero_add] using (hasFDerivAt_const (0 : RealChartSpace a) x).add inc.hasFDerivAt
-  have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt.of_le (by simp)
+  have dt : HasFDerivAt t inc 0 := inc.hasFDerivAt.const_add x
+  have smooth : ContDiffAt ℝ ∞ b.map (t 0) := (b.analytic _ (show t 0∈b.domain from inside)).contDiffAt (n := ∞)
   have db := (smooth.differentiableAt (by simp)).hasFDerivAt
   let φ := e ∘ b.map ∘ t
   have deriv : fderiv ℝ φ 0=e.toContinuousLinearMap.comp ((fderiv ℝ b.map (t 0)).comp inc) :=
@@ -344,6 +587,10 @@ theorem original_high_schur_cover_of_patch_escape (square : finrank ℝ C.ker=fi
 end Original
 
 #print axioms original_normal_zero_iff_frame_variation
+#print axioms OriginalOrbitParameters
+#print axioms originalFrameOrbit
+#print axioms originalRegisteredPresentation
+#print axioms originalRegisteredPresentation_apply
 #print axioms originalRegisteredPresentation_onto
 #print axioms original_high_schur_analytic_branches
 #print axioms original_high_schur_cover_of_patch_escape
