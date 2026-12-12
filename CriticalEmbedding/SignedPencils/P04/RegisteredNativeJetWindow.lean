@@ -112,7 +112,7 @@ theorem elect_registered_native_anchor {pos : 0<n}
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows («IM» := IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -146,7 +146,7 @@ theorem elect_registered_smooth_native_anchor {pos : 0<n}
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows («IM» := IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -180,7 +180,7 @@ theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows («IM» := IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
@@ -260,7 +260,9 @@ theorem registered_projected_reference_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Sy
       (by rw [phases κ])
   have ho := ordinaryJets ε hε y hy
   change DifferentiableAt ℝ (ordinary ε) y ∧ DifferentiableAt ℝ (ordinaryPhaseStress j f rows
-    (fun i x => baseline (e.symm x) (slots i)) w.point) y ∧ _ at ho
+    (fun i x => baseline (e.symm x) (slots i)) w.point) y ∧
+    dist (physicalShapeJetAt (ordinary ε) y) (physicalShapeJetAt (ordinaryPhaseStress j f rows
+      (fun i x => baseline (e.symm x) (slots i)) w.point) y) < δ at ho
   rw [← flat] at ho
   have chartNear : ∀ᶠ z in 𝓝 y, w.point z ∈ e.target :=
     (e.open_target.preimage point.continuous).mem_nhds (chartMarks hy)
@@ -586,7 +588,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
     let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref «π» rad χ cols j C «D» x,
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows («IM» := IM) n ref «π» rad χ cols j C «D» x,
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
