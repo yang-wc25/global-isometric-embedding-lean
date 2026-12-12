@@ -147,7 +147,7 @@ theorem materialMarkColumn_elected (width : lo<hi) (radius : OldLine n → M×�
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
     (v : UnitMark) (q : Parameter) (l : OldLine n) :
     materialMarkColumn (f := f) width.le radius B v q l =
-      electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray (materialRawDecode q)
+      SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray (materialRawDecode q)
         (fun _ => physicalPulseCoordinate width (sprayPulse lo hi width.le v.1.2)) l v.1.1 := by
   have time : physicalPulseCoordinate width (sprayPulse lo hi width.le v.1.2)=v.1.2 := by
     apply Subtype.ext
@@ -157,7 +157,7 @@ theorem materialMarkColumn_elected (width : lo<hi) (radius : OldLine n → M×�
   apply ContinuousLinearMap.ext
   intro y
   exact (Nrm v.1.1).orthogonalProjectionOnto_mem_subspace_eq_self
-    (electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray
+    (SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code width.le radius B spray
       (materialRawDecode q) (fun _ => v.1.2) l v.1.1 y)
 
 theorem materialMarkColumn_velocity (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
