@@ -75,8 +75,11 @@ theorem registered_pulsed_residual_budget (b : Basis (Fin n) ℝ (Eu n)) (φ mas
   have openN : IsOpen N := isOpen_univ.prod op
   have liftedNbh := openN.mem_nhds liftedPoint
   have hd (j : J) : ContDiffOn ℝ ∞ (fderiv ℝ (φ j)) U := (hφ j).fderiv_of_isOpen op (by simp)
+  have hspeed : DifferentiableAt ℝ (fun v => ψ v/r) x := by
+    simp only [div_eq_mul_inv]
+    exact ((hψ.contDiffAt nbh).differentiableAt (by simp)).mul_const r⁻¹
   have hangle : DifferentiableAt ℝ (fun v => ((q,ψ v/r),v)) x :=
-    ((differentiableAt_const (c := q)).prodMk (((hψ.contDiffAt nbh).differentiableAt (by simp)).div_const r)).prodMk differentiableAt_id
+    ((differentiableAt_const (c := q)).prodMk hspeed).prodMk differentiableAt_id
   have hj := registered_residual_scale_error b φ mask (fun j v => B j q v ((ψ v/r : ℝ) : Real.Angle)) L h c s hs y
     (fun j => ((hm j).contDiffAt nbh).differentiableAt (by simp))
     (fun j => ((hd j).contDiffAt nbh).differentiableAt (by simp))
