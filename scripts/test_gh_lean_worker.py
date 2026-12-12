@@ -2,8 +2,40 @@
 import shutil
 import subprocess
 import unittest
+from unittest.mock import patch
 
 import gh_lean_worker as worker
+
+
+class RotationTests(unittest.TestCase):
+    def setUp(self):
+        self.old = dict(name="cache", id=11, size=30, state="uploaded")
+        self.backup = dict(self.old, name="cache.previous-9", id=9)
+        self.pending = dict(self.old, name="cache.pending-abc", id=12, size=40)
+
+    @patch.object(worker, "gh_api")
+    def test_incomplete_upload_never_moves_old_cache(self, api):
+        with self.assertRaises(RuntimeError):
+            worker.rotate_cache([self.old], "cache", self.pending, self.pending["name"], 41)
+        api.assert_not_called()
+
+    @patch.object(worker, "gh_api")
+    def test_rollback(self, api):
+        api.side_effect = [{}, RuntimeError("interrupted"), {}]
+        with self.assertRaises(RuntimeError):
+            worker.rotate_cache([self.backup, self.old], "cache", self.pending, self.pending["name"], 40)
+        self.assertEqual([c.args[0] for c in api.call_args_list], ["PATCH"] * 3)
+        self.assertEqual(api.call_args.args[2], {"name": "cache"})
+        self.assertTrue(api.call_args.args[1].endswith("/11"))
+        self.assertEqual(worker.cache_asset([self.backup, self.pending], "cache"), self.backup)
+
+    @patch.object(worker, "gh_api")
+    def test_keep_last_good_after_promotion(self, api):
+        api.side_effect = [{}, dict(self.pending, name="cache"), {}]
+        worker.rotate_cache([self.old, self.backup], "cache", self.pending, self.pending["name"], 40)
+        actions = [(c.args[0], c.args[1].split("/")[-1]) for c in api.call_args_list]
+        self.assertEqual(actions, [("PATCH", "11"), ("PATCH", "12"), ("DELETE", "9")])
+        self.assertEqual(api.call_args_list[0].args[2], {"name": "cache.previous-11"})
 
 
 class ReceiptTests(unittest.TestCase):
