@@ -432,6 +432,14 @@ private theorem failure_by_nullity {A B : Type*} [NormedAddCommGroup A] [NormedS
     rw [LinearMap.range_eq_top.mpr epi,finrank_top] at d
     omega
 
+private theorem linearImageAnalytic {Src Mid Dest : Type*}
+    [NormedAddCommGroup Src] [NormedSpace ℝ Src]
+    [NormedAddCommGroup Mid] [NormedSpace ℝ Mid]
+    [NormedAddCommGroup Dest] [NormedSpace ℝ Dest]
+    (T : Mid →L[ℝ] Dest) (f : Src → Mid) (hf : ContDiff ℝ ω f) :
+    ContDiff ℝ ω (fun x => T (f x)) :=
+  T.contDiff.comp hf
+
 private theorem ontoAfterEquiv {A B Out : Type*} (f : A → B) (e : B → Out) (he : Bijective e) :
     Surjective (fun a => e (f a)) ↔ Surjective f := by
   constructor
@@ -460,7 +468,8 @@ theorem original_high_schur_analytic_branches (square : finrank ℝ C.ker=finran
   let H (x : RealChartSpace (finrank ℝ X)) := enc.toContinuousLinearMap.comp (L x)
   have a : ContDiff ℝ ω A := op.contDiff.comp e.symm.contDiff
   have orbitSm : ContDiff ℝ ω (fun x => originalFrameOrbit (Z := P) (X := X) (Y := Y) (A x)) :=
-    (originalFrameOrbit (Z := P) (X := X) (Y := Y)).contDiff.comp a
+    linearImageAnalytic (Src := RealChartSpace (finrank ℝ X)) (Mid := Hom) (Dest := Z →L[ℝ] Hom)
+      (originalFrameOrbit (Z := P) (X := X) (Y := Y)) A a
   have hl : ContDiff ℝ ω L := contDiff_const.add orbitSm
   have h : ContDiff ℝ ω H := contDiff_const.clm_comp hl
   have normed (x : RealChartSpace (finrank ℝ X)) : (originalMaterialPivot j).read (e.symm x)=x j :=
