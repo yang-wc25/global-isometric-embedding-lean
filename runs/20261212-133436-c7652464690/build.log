@@ -1,0 +1,138 @@
+$ lake build CriticalEmbedding.NewBatch08.PacketFamilyJets
+[exit=0 duration=6.61s]
+⚠ [1365/1710] Replayed CriticalEmbedding.NewBatch08.PacketWeights
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2561/2563] Replayed CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:118:0: 'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:119:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:120:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:121:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2562/2563] Replayed CriticalEmbedding.NewBatch08.PacketPairJets
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:103:0: 'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:104:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:105:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2563 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=4.82s]
+@CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {ι : Type u_2} {G : Type u_3} [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace ℝ G]
+  (S : Finset ι) {s : Set E} {x : E} {k : ℕ},
+  UniqueDiffOn ℝ s →
+    x ∈ s →
+      ∀ (f : ι → E → G),
+        (∀ i ∈ S, ContDiffWithinAt ℝ (↑k) (f i) s x) →
+          ∀ {δ : ℝ},
+            0 ≤ δ →
+              ∀ (a : ι → ℝ),
+                (∀ i ∈ S, δ ^ k * ‖iteratedFDerivWithin ℝ k (f i) s x‖ ≤ a i) →
+                  δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ∑ i ∈ S, f i y) s x‖ ≤ ∑ i ∈ S, a i
+'CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch08.inner_finset_sums_eq : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] {ι : Type u_2} {κ : Type u_3} (S : Finset ι) (T : Finset κ) (f : ι → V) (g : κ → V),
+  inner ℝ (∑ i ∈ S, f i) (∑ j ∈ T, g j) = ∑ i ∈ S, ∑ j ∈ T, inner ℝ (f i) (g j)
+'CriticalEmbedding.NewBatch08.inner_finset_sums_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch08.separated_pair_family_jet_le : ∀ {E : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {ι : Type u_3} (S : Finset ι) {s : Set E} {x : E} {k : ℕ},
+  UniqueDiffOn ℝ s →
+    x ∈ s →
+      ∀ (f g : ι → E → V),
+        (∀ i ∈ S, ContDiffOn ℝ (↑k) (f i) s) →
+          (∀ i ∈ S, ContDiffOn ℝ (↑k) (g i) s) →
+            ∀ {d δ : ℝ},
+              0 < d →
+                0 ≤ δ →
+                  ∀ (p q : ι → E) (K L : ℕ) (A B : ι → ℝ),
+                    (∀ i ∈ S,
+                        ∀ r ≤ k,
+                          CriticalEmbedding.NewBatch08.packetWeight d x (p i) ^ (K + L) *
+                              (δ ^ r * ‖iteratedFDerivWithin ℝ r (f i) s x‖) ≤
+                            A i) →
+                      (∀ i ∈ S,
+                          ∀ r ≤ k,
+                            CriticalEmbedding.NewBatch08.packetWeight d x (q i) ^ L *
+                                (δ ^ r * ‖iteratedFDerivWithin ℝ r (g i) s x‖) ≤
+                              B i) →
+                        δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ∑ i ∈ S, inner ℝ (f i y) (g i y)) s x‖ ≤
+                          2 ^ k *
+                            ∑ i ∈ S,
+                              A i * B i /
+                                (CriticalEmbedding.NewBatch08.packetWeight d (p i) (q i) ^ L *
+                                  CriticalEmbedding.NewBatch08.packetWeight d x (p i) ^ K)
+'CriticalEmbedding.NewBatch08.separated_pair_family_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch08.separated_inner_sums_jet_le : ∀ {E : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {ι : Type u_3} {κ : Type u_4} (S : Finset ι) (T : Finset κ) {s : Set E} {x : E}
+  {k : ℕ},
+  UniqueDiffOn ℝ s →
+    x ∈ s →
+      ∀ (f : ι → E → V) (g : κ → E → V),
+        (∀ i ∈ S, ContDiffOn ℝ (↑k) (f i) s) →
+          (∀ j ∈ T, ContDiffOn ℝ (↑k) (g j) s) →
+            ∀ {d δ : ℝ},
+              0 < d →
+                0 ≤ δ →
+                  ∀ (p : ι → E) (q : κ → E) (K L : ℕ) (A : ι → ℝ) (B : κ → ℝ),
+                    (∀ i ∈ S,
+                        ∀ r ≤ k,
+                          CriticalEmbedding.NewBatch08.packetWeight d x (p i) ^ (K + L) *
+                              (δ ^ r * ‖iteratedFDerivWithin ℝ r (f i) s x‖) ≤
+                            A i) →
+                      (∀ j ∈ T,
+                          ∀ r ≤ k,
+                            CriticalEmbedding.NewBatch08.packetWeight d x (q j) ^ L *
+                                (δ ^ r * ‖iteratedFDerivWithin ℝ r (g j) s x‖) ≤
+                              B j) →
+                        δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => inner ℝ (∑ i ∈ S, f i y) (∑ j ∈ T, g j y)) s x‖ ≤
+                          2 ^ k *
+                            ∑ i ∈ S,
+                              ∑ j ∈ T,
+                                A i * B j /
+                                  (CriticalEmbedding.NewBatch08.packetWeight d (p i) (q j) ^ L *
+                                    CriticalEmbedding.NewBatch08.packetWeight d x (p i) ^ K)
+'CriticalEmbedding.NewBatch08.separated_inner_sums_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch08.nativeVelocityOn_finset_sum : ∀ {E : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {ι : Type u_3} (S : Finset ι) {s : Set E},
+  IsOpen s →
+    ∀ {x : E},
+      x ∈ s →
+        ∀ (A : ι → E → V),
+          (∀ i ∈ S, DifferentiableWithinAt ℝ (A i) s x) →
+            ∀ (u : E),
+              CriticalEmbedding.Correction.Phase1.nativeVelocityOn s (fun y => ∑ i ∈ S, A i y) u x =
+                ∑ i ∈ S, CriticalEmbedding.Correction.Phase1.nativeVelocityOn s (A i) u x
+'CriticalEmbedding.NewBatch08.nativeVelocityOn_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch08.nativeMetricPairOn_finset_sums : ∀ {E : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {ι : Type u_3} {κ : Type u_4} (S : Finset ι) (T : Finset κ) {s : Set E},
+  IsOpen s →
+    ∀ {x : E},
+      x ∈ s →
+        ∀ (A : ι → E → V) (B : κ → E → V),
+          (∀ i ∈ S, DifferentiableWithinAt ℝ (A i) s x) →
+            (∀ j ∈ T, DifferentiableWithinAt ℝ (B j) s x) →
+              ∀ (u v : E),
+                CriticalEmbedding.Correction.Phase1.nativeMetricPairOn s (fun y => ∑ i ∈ S, A i y)
+                    (fun y => ∑ j ∈ T, B j y) u v x =
+                  ∑ i ∈ S, ∑ j ∈ T, CriticalEmbedding.Correction.Phase1.nativeMetricPairOn s (A i) (B j) u v x
+'CriticalEmbedding.NewBatch08.nativeMetricPairOn_finset_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
