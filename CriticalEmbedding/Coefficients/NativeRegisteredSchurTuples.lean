@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeHighSchurStrata
 import CriticalEmbedding.Coefficients.NativeRadialExceptionalSet
 import CriticalEmbedding.SignedPencils.P03.RawSchurGraphElection
 
@@ -333,7 +334,7 @@ theorem MaterialKernelPatch.registeredOrderedFrame_image (q : Parameter) (s : Po
     exact graphFrameInjective j j.injective (P.rawRead (q,s.1)).1
   · let T₀ := supportedKernelParametrization (P.compression P.center) P.center_onto
       (P.compression (materialRawDecode (n := n) q,s.1))
-    refine (LinearMap.range_comp (P.formEquiv b s hs).toLinearMap T₀.toLinearMap).trans ?_
+    refine (LinearMap.range_comp T₀.toLinearMap (P.formEquiv b s hs).toLinearMap).trans ?_
     exact (P.form_kernel_graph b (materialRawDecode (n := n) q,s.1) hq s.2).trans
       (P.cubicCompression_ker b q s hs imm).symm
 

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeRadialDirectionFibers
+import CriticalEmbedding.Coefficients.NativeCubicPlaneSlices
 
 /-! # The radial and full-evaluation exceptional directions
 
