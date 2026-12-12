@@ -27862,6 +27862,70 @@ theorem registered_cut_offset_rectangle
 #print axioms registered_offset_smooth
 #print axioms registered_cut_offset_rectangle
 
+/-- Enlarge a cutoff table by a factor of at most two. In particular the
+physical cutoff is unchanged when the harmonic clock selects a wider chart. -/
+theorem registered_double_width_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {U Z : Set X} {b B : Pos} {f : X → V} {C : ℝ}
+    (width : (B:ℝ) ≤ 2*(b:ℝ)) (jet : ForcingJet J b U Z f C) :
+    ForcingJet J B U Z f ((2:ℝ)^J*C) := by
+  apply (jet.change_width (v := B) (k := J) le_rfl Subset.rfl Subset.rfl).increase
+  have small : max 1 ((B:ℝ)/(b:ℝ)) ≤ 2 :=
+    max_le (by norm_num) ((div_le_iff₀ b.property).mpr width)
+  exact mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) small J) jet.budget.2.1
+
+-- The extra factor two pays the inverse width in the zeroth and second
+-- coefficient tables. No loss of derivative or Taylor order occurs.
+theorem registered_double_offset_width {J : ℕ} {b B : Pos} {K : ℝ}
+    {A : X → ℂ} {dir : Fin n → X → ℂ} {Γ : X → ℂ}
+    (width : (B:ℝ) ≤ 2*(b:ℝ)) (nn : 0 ≤ K)
+    (table : OrdinaryOffsetCoefficientPrice b J K A dir Γ) :
+    OrdinaryOffsetCoefficientPrice B J ((2:ℝ)^(J+1)*K) A dir Γ := by
+  have lift₀ {i : ℕ} (hi : i ≤ J) {r P : ℝ} (nr : 0 ≤ r) (paid : (b:ℝ)^i*r ≤ P) :
+      (B:ℝ)^i*r ≤ (2:ℝ)^J*P := by
+    calc
+      _ ≤ (2*(b:ℝ))^i*r :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ B.property.le width i) nr
+      _ = (2:ℝ)^i*((b:ℝ)^i*r) := by rw [mul_pow,mul_assoc]
+      _ ≤ _ := mul_le_mul (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hi) paid
+        (mul_nonneg (pow_nonneg b.property.le _) nr) (by positivity)
+  have bound : (2:ℝ)^J*(K/(b:ℝ)) ≤ (2:ℝ)^(J+1)*K/(B:ℝ) := by
+    apply (le_div_iff₀ B.property).mpr
+    calc
+      _ ≤ (2:ℝ)^J*(K/(b:ℝ))*(2*(b:ℝ)) :=
+        mul_le_mul_of_nonneg_left width (mul_nonneg (by positivity) (div_nonneg nn b.property.le))
+      _ = (2:ℝ)^(J+1)*K := by
+        rw [pow_succ,show (2:ℝ)^J*(K/(b:ℝ))*(2*(b:ℝ)) =
+          (2:ℝ)^J*2*(K/(b:ℝ)*(b:ℝ)) from by ring,div_mul_cancel₀ _ b.property.ne']
+  refine ⟨fun i hi x ↦ (lift₀ hi (norm_nonneg _) (table.1 i hi x)).trans bound,
+    fun a i hi x ↦ ?_,fun i hi x ↦ (lift₀ hi (norm_nonneg _) (table.2.2 i hi x)).trans bound⟩
+  exact (lift₀ hi (norm_nonneg _) (table.2.1 a i hi x)).trans
+    (mul_le_mul_of_nonneg_right
+      (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (Nat.le_succ J)) nn)
+
+/-- The same widened cutoff table can be used in the two angular columns
+and in the product with the Taylor error. For d ≤ 1 the chosen width is
+exactly the denominator in registered_harmonic_gap_gain. -/
+theorem registered_harmonic_cutoff_width {J : ℕ} {U Z : Set X}
+    {d b : Pos} {χ : X → ℝ} {C : ℝ}
+    (small : (d:ℝ) ≤ 1) (fit : (d:ℝ) ≤ 2*(b:ℝ))
+    (cut : ForcingJet (J+1) b U Z χ C) :
+    ∃ B : Pos, (B:ℝ) = min 1 (2*(b:ℝ)) ∧ (d:ℝ) ≤ (B:ℝ) ∧ (B:ℝ) ≤ 1 ∧
+      ForcingJet (J+1) B U Z χ ((2:ℝ)^(J+1)*C) ∧
+      ForcingJet J B U Z χ ((2:ℝ)^J*C) ∧
+      ∀ (A : X → ℂ) (dir : Fin n → X → ℂ) (Γ : X → ℂ) (K : ℝ), 0 ≤ K →
+        OrdinaryOffsetCoefficientPrice b J K A dir Γ →
+        OrdinaryOffsetCoefficientPrice B J ((2:ℝ)^(J+1)*K) A dir Γ := by
+  let B : Pos := ⟨min 1 (2*(b:ℝ)),lt_min zero_lt_one (mul_pos (by norm_num) b.property)⟩
+  have width : (B:ℝ) ≤ 2*(b:ℝ) := min_le_right _ _
+  exact ⟨B,rfl,le_min small fit,min_le_left _ _,registered_double_width_jet width cut,
+    registered_double_width_jet width (registered_lower_jet cut),
+    fun _ _ _ _ nn paid ↦ registered_double_offset_width width nn paid⟩
+
+#print axioms registered_double_width_jet
+#print axioms registered_double_offset_width
+#print axioms registered_harmonic_cutoff_width
+
 end RegisteredCutoff
 
 end RegisteredDisplacement
