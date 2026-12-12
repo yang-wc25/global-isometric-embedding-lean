@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMaterialDirectionRanks
+import CriticalEmbedding.SignedPencils.P03.AnalyticCubicFailureCharts
 import Mathlib.Analysis.Analytic.Uniqueness
 
 /-! # Analytic frames of the actual direction pencil
@@ -10,6 +11,7 @@ The same integer-label determinant can then be evaluated at all points
 of that patch. -/
 
 noncomputable section
+set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
@@ -71,7 +73,8 @@ theorem analytic_kernel_basis_chart (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
       e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
   have cont : ContinuousAt z u := continuousAt_pi.mpr fun i => (raw i u base).continuousAt
   have live : ∀ᶠ v in 𝓝 u,v∈openPivot ∧ LinearIndependent ℝ (z v) :=
-    (op.mem_nhds base).and (cont.eventually (isOpen_setOfPred_linearIndependent.mem_nhds li))
+    (op.mem_nhds base).and (cont.eventually ((isOpen_setOfPred_linearIndependent (𝕜 := ℝ) (E := CubicKernelCoordinates Y)
+      (ι := κ)).mem_nhds li))
   obtain ⟨U,sub,hU,hu⟩ := mem_nhds_iff.mp live
   refine ⟨U,z,hU,hu,recover,fun i v hv => raw i v (sub hv).1,?_⟩
   intro v hv hdim
@@ -100,6 +103,9 @@ variable {X E J κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDi
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
 
+private local instance minorFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance minorKernelGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+
 /-- The ordered determinant is analytic at the same point as both real
 frame readings. Its entries contain precisely the fixed physical mask and
 mixed and diagonal evaluations on the chosen original labels. -/
@@ -107,18 +113,7 @@ theorem original_masked_minor_analytic (β : J → X) (mask : J → ℝ) (σ : C
     (q : T → κ → CubicKernelCoordinates C.ker) (v : T → Fin 2 → CubicKernelCoordinates X)
     (p : T) (hq : ∀ i,AnalyticAt ℝ (fun t => q t i) p) (hv : ∀ i,AnalyticAt ℝ (fun t => v t i) p) :
     AnalyticAt ℝ (fun y => (continuedCubicMatrix W C β mask σ (q y) (v y)).det) p := by
-  have entry (i k : CubicRow κ) : ContDiffAt ℝ ω
-      (fun t => continuedCubicMatrix W C β mask σ (q t) (v t) i k) p := by
-    let F := fixedLabelReading W C (β (σ k))
-    exact contDiffAt_const.mul (((F.contDiff.contDiffAt.comp p (hq i.2.1).contDiffAt).clm_apply (hv i.1).contDiffAt).mul
-      ((F.contDiff.contDiffAt.comp p (hq i.2.2).contDiffAt).clm_apply contDiffAt_const))
-  simp_rw [Matrix.det_apply]
-  apply Finset.univ.analyticAt_fun_sum
-  intro s _
-  have product := Finset.univ.analyticAt_fun_prod (fun i _ => (entry (s i) i).analyticAt)
-  rcases Int.units_eq_one_or (Equiv.Perm.sign s) with hs | hs
-  · simpa [hs,Units.smul_def] using product
-  · simpa [hs,Units.smul_def] using product.neg
+  exact analyticAt_continuedCubicMinor W C β mask p σ q v hq hv
 
 end Determinant
 
@@ -129,6 +124,8 @@ variable {X E J κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDi
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
 private local instance formGroup {T : Type*} [AddCommGroup T] [Module ℝ T]
     (S : Submodule ℝ (LinearMap.BilinForm ℝ T)) : AddCommGroup S := Module.addCommMonoidToAddCommGroup ℝ
+
+private local instance frameKernelGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Coefficients of the two selected right vectors can remain fixed as
 both right and left bases are moved within their own kernel charts. -/
@@ -306,6 +303,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -404,7 +403,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -416,7 +415,8 @@ local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKern
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basis:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basis) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -433,7 +433,7 @@ local notation "Charge" => (13603*(Nat.sqrt n+1))
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta P s))
 
 /-- The bad charts for the actual raw, actual marked compression, and
 actual registered integer mask. Every analytic subpatch is tested again
@@ -460,14 +460,15 @@ theorem MaterialKernelPatch.original_intrinsic_cubic_bad_charts
         Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ U I) := by
   intro W hs C₀ rank schur
   obtain ⟨dimX,_,square,_⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  apply actual_bad_charts_of_dense_good W C₀ _ _ (square.trans dimX.symm) U openU φ analytic rank
+  apply actual_bad_charts_of_dense_good W C₀ (P.cubicBeta s) (P.cubicMask s)
+    (square.trans dimX.symm) U openU φ analytic rank
   intro V openV nonempty inside
   exact P.good_cubic_point b g tail imm geom q s hq second onto pivot fiber V openV nonempty φ
     (fun t ht => (analytic t (inside ht)).contDiffAt.contDiffWithinAt)
     (fun t ht => immersed t (inside ht)) (fun t ht => normed t (inside ht))
     (fun t ht => rank t (inside ht)) (fun t ht => schur t (inside ht))
 
-end Patch
+end MaterialPatchProofs
 
 #print axioms original_kernel_graph_analytic
 #print axioms actual_failure_iff_continued_minors
