@@ -226,25 +226,25 @@ theorem referenceSeedSpray
   have hA : A = A₀ := by
     funext i y
     exact SmallEndpoint.operator_coordinates (seed₀.columns y.1)
-  rw [hA]
   have hπ : ContMDiff (ModelWithCorners.prod IM (𝓡∂ 1)) IM ∞
       (Prod.fst : M × Icc (0:ℝ) 1 → M) := contMDiff_fst
   obtain ⟨sm, initial, energy, normal, _⟩ :=
     Stress.referenceNormalSprayGlobalFamily_spec
       (I := IM) (IY := ModelWithCorners.prod IM (𝓡∂ 1))
       f (Prod.fst : M × Icc (0:ℝ) 1 → M)
-      (fun _ _ => (1:ℝ)) (fun _ _ => (1:ℝ)) A₀ href imm hπ
+      (fun _ _ => (1:ℝ)) (fun _ _ => (1:ℝ)) A href imm hπ
       (fun _ _ => zero_lt_one) (fun _ => contMDiff_const)
-      (fun _ => contMDiff_const) (fun _ => seed₀.smooth.comp hπ)
-      (fun y _ => seed₀.normal y.1)
+      (fun _ => contMDiff_const) (fun i => by rw [hA]; exact seed₀.smooth.comp hπ)
+      (fun y i => by rw [hA]; exact seed₀.normal y.1)
       (fun y _ => by
+        rw [hA]
         change seedColumnEnergy (seed₀.columns y.1) = (1:ℝ)^2
         rw [seed₀.energy, one_pow])
       (id : M × Icc (0:ℝ) 1 → M × Icc (0:ℝ) 1)
       (fun _ _ => ![Stress.fourHarmonicAccelerationColumn 0,
         Stress.fourHarmonicAccelerationVelocity 0])
       (fun _ _ => Stress.fourHarmonicAcceleration_readings.2.2.2.1 0)
-      (fun _ _ => rfl) (fun y _ => seed₀.normal_rank y.1)
+      (fun _ _ => rfl) (fun y i => by rw [hA]; exact seed₀.normal_rank y.1)
   exact ⟨normal, sm, initial, energy⟩
 
 variable {χ : RetainedSite n («D».beforePulse+1) → M → ℝ} {weight : Fin 4 → M → ℝ}
@@ -307,11 +307,12 @@ theorem referenceSameSpray
     intro u hu v
     obtain ⟨rank, onto, deriv⟩ := ball u hu v
     refine ⟨rank, ?_, deriv⟩
-    delta SliceCoordinates.heldCompression
-    delta originalIntegerHeld originalFourierResidual
-    delta originalMaskedOptional
-    dsimp only
-    rw [hlist, hpub, hold]
-    exact onto
+    intro target
+    obtain ⟨⟨Q,hQ⟩,eq⟩ := onto target
+    refine ⟨⟨Q,?_⟩,?_⟩
+    · simpa only [originalIntegerHeld, hlist, hpub] using! hQ
+    · simpa only [SliceCoordinates.heldCompression, ContinuousLinearMap.comp_apply,
+        Submodule.subtypeL_apply,
+        originalFourierResidual, originalMaskedOptional, hold] using! eq
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ParameterTransport
