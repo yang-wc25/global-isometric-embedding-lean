@@ -26,8 +26,8 @@ private theorem liftAssignment_fixed {i : ℕ} {A : Set Y} (U : Assignment Y i) 
     (fixed : fixesIn A U) : fixesIn ((baseMap m π) ⁻¹' A) (liftAssignment m π cov U u) := by
   intro f hf t v
   let H := liftAssignment m π cov U u f
-  let stationary : C(unitInterval×Dom i,MarkFiber m π) := f.comp (ContinuousMap.snd _ _)
-  exact track_agrees m π cov H stationary v (fun s => fixed _ hf s v) (liftAssignment_start m π cov U u f v) t
+  let stationary : C(unitInterval×Dom i,MarkFiber m π) := ⟨fun q => f q.2,f.continuous.comp continuous_snd⟩
+  exact track_agrees m π cov H stationary v (fun s => fixed ((baseMap m π).comp f) hf s v) (liftAssignment_start m π cov U u f v) t
 
 private theorem liftAssignment_deck {i : ℕ} (U : Assignment Y i) (u : beginAt U) :
     tracksCommute (TopCat.ofHom (sheetAction m π δ overBase)) (liftAssignment m π cov U u) := by
@@ -64,36 +64,38 @@ def transportDeckTracks {X Z : TopCat.{0}} (e : X ≃ₜ Z) (σ : X ⟶ X) (τ :
     (eqn : ∀ x,e (σ x)=τ (e x)) (A : Set Z) {k : ℕ} (P : DeckTracks τ A k) :
     DeckTracks σ (e ⁻¹' A) k := by
   let tr {i : ℕ} (U : Assignment Z i) : Assignment X i :=
-    fun f => e.symm.toContinuousMap.comp (U (e.toContinuousMap.comp f))
+    fun f => (_root_.toContinuousMap e.symm).comp (U ((_root_.toContinuousMap e).comp f))
   have starts {i : ℕ} (U : Assignment Z i) (start : beginAt U) : beginAt (tr U) := by
     intro f v
-    exact (congrArg e.symm (start (e.toContinuousMap.comp f) v)).trans (e.symm_apply_apply _)
+    exact (congrArg e.symm (start ((_root_.toContinuousMap e).comp f) v)).trans (e.symm_apply_apply _)
   have commute {i : ℕ} (U : Assignment Z i) (hU : tracksCommute τ U) : tracksCommute σ (tr U) := by
     intro f t v
-    have same : e.toContinuousMap.comp (σ.hom.comp f)=τ.hom.comp (e.toContinuousMap.comp f) :=
+    have same : (_root_.toContinuousMap e).comp (σ.hom.comp f)=τ.hom.comp ((_root_.toContinuousMap e).comp f) :=
       ContinuousMap.ext fun x => eqn (f x)
-    change e.symm (U (e.toContinuousMap.comp (σ.hom.comp f)) (t,v))=_
+    change e.symm (U ((_root_.toContinuousMap e).comp (σ.hom.comp f)) (t,v))=_
     rw [same,hU]
-    change e.symm (τ (U (e.toContinuousMap.comp f) (t,v)))=σ (e.symm (U (e.toContinuousMap.comp f) (t,v)))
+    change e.symm (τ (U ((_root_.toContinuousMap e).comp f) (t,v)))=σ (e.symm (U ((_root_.toContinuousMap e).comp f) (t,v)))
     apply e.injective
     rw [e.apply_symm_apply,eqn,e.apply_symm_apply]
   refine ⟨⟨tr P.tracks.lower,tr P.tracks.upper,starts _ P.tracks.upper_start,?_,?_⟩,?_,
     commute _ P.lower_commute,commute _ P.upper_commute⟩
   · intro f all t v
-    exact (congrArg e.symm (P.tracks.upper_fixed (e.toContinuousMap.comp f) all t v)).trans (e.symm_apply_apply _)
+    exact (congrArg e.symm (P.tracks.upper_fixed ((_root_.toContinuousMap e).comp f) all t v)).trans (e.symm_apply_apply _)
   · intro f t i v
-    exact congrArg e.symm (P.tracks.faces (e.toContinuousMap.comp f) t i v)
+    exact congrArg e.symm (P.tracks.faces ((_root_.toContinuousMap e).comp f) t i v)
   · intro f v
-    change e (e.symm (P.tracks.upper (e.toContinuousMap.comp f) (1,v)))∈A
+    change e (e.symm (P.tracks.upper ((_root_.toContinuousMap e).comp f) (1,v)))∈A
     rw [e.apply_symm_apply]
     exact P.finish _ v
 
+include cov in
 private theorem deckTracksOfRemoval {A : Set Y} {b : ℕ} (remove : SimplexRemoval Aᶜ b) (k : ℕ) (fee : k<b) :
     Nonempty (DeckTracks (TopCat.ofHom (sheetAction m π δ overBase)) ((baseMap m π) ⁻¹' A) k) := by
   have trunc : SimplexRemoval Aᶜ (k+1) := fun j hj => remove j (by omega)
   obtain ⟨P,hP⟩ := coherent_skeleton_of_simplexRemoval A trunc k le_rfl
   exact ⟨liftedDeckTracks m π cov δ overBase P hP⟩
 
+include cov in
 /-- Signed homology after deletion on an actual pulled-back covering,
 or after any equivariant change in the order of taking the subspaces. -/
 theorem marked_deletion_isIso {X : TopCat.{0}} (e : X ≃ₜ MarkFiber m π) (σ : X ⟶ X)
@@ -102,7 +104,7 @@ theorem marked_deletion_isIso {X : TopCat.{0}} (e : X ≃ₜ MarkFiber m π) (σ
     let A := e ⁻¹' ((baseMap m π) ⁻¹' badᶜ)
     let inv : SignedExcision.Invariant σ A := fun x => by
       change (baseMap m π (e (σ x))∉bad) ↔ _
-      rw [eqn] <;> rfl
+      rw [eqn]; rfl
     IsIso (homologyMap (SignedChainComplex.mapComplex (SignedSubspaceChains.deck σ A inv) σ (embed A)
       (SignedSubspaceChains.deck_embed σ A inv)) k) := by
   intro A inv

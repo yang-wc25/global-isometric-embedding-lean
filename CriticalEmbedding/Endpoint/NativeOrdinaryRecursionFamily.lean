@@ -20,6 +20,7 @@ open PrimaryGaussianTransport PhysicalSiteSampling
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
 
 private theorem ordinary_irrational_sample {Z : Type*} [MeasurableSpace Z] (μ : Measure Z)
     (A : Set Z) (positive : μ A ≠ 0) (g : Z → ℝ) (C : ℝ≥0∞)
