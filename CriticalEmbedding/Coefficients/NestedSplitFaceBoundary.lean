@@ -39,6 +39,12 @@ private theorem hom_sum_apply {U V : SingularChainComparison.IntMod} {L : Type*}
     change f i x+(∑ j∈S,f j) x=_
     rw [ih]
 
+private def evaluateThen {U V : SingularChainComparison.IntMod} {W : Type*}
+    [AddCommGroup W] [Module ℤ W] (g : V →ₗ[ℤ] W) (x : U) : (U ⟶ V) →+ W where
+  toFun f := g (f x)
+  map_zero' := g.map_zero
+  map_add' f h := g.map_add (f x) (h x)
+
 def read (A : NestedNormalFlags.Array τ «G» N a k m) (i : I) (x : (source τ (N i)).X k)
     (p : Flag I a) (t : Flag I b) : RelativeCarrierResolution.Group «G» R b m :=
   RelativeCarrierResolution.relativeInsert «G» R t m ((readIn τ «G» N A i (t 0) p) x)
@@ -53,7 +59,10 @@ theorem read_prefix_faces (A : NestedNormalFlags.Array τ «G» N a k m) (i : I)
   rw [hom_sum_apply,map_sum]
   apply Finset.sum_congr rfl
   intro j _
-  exact (RelativeCarrierResolution.relativeInsert «G» R t m).map_smul ((-1:ℤ)^j.val) ((readIn τ «G» N A i (t 0) («omit» p j)) x)
+  let e := evaluateThen (U := (source τ (N i)).X k)
+    (V := (relative (region τ «G» (N (t 0)))).X m)
+    (RelativeCarrierResolution.relativeInsert «G» R t m) x
+  exact map_zsmul e ((-1:ℤ)^j.val) (readIn τ «G» N A i (t 0) («omit» p j))
 
 theorem readIn_right (A : NestedNormalFlags.Array τ «G» N a k m) (i d e : I) (p : Flag I a)
     (lo : i≤p 0) (hi : p (Fin.last a)≤d) (de : d≤e) (x : (source τ (N i)).X k) :
@@ -235,8 +244,12 @@ theorem split_add_scale (A B : NestedNormalFlags.Array τ «G» N a k m) (s : �
     apply agreeOnCutLabels
     intro v z
     simp only [LinearMap.add_apply,LinearMap.smul_apply,splitRaw_attach,splitAt,LinearMap.comp_apply]
-    change RelativeCarrierResolution.relativeInsert «G» R (tailFlag a b v) m (A (front a b v) _+s • B (front a b v) _)=_
-    rw [map_add,(RelativeCarrierResolution.relativeInsert «G» R (tailFlag a b v) m).map_smul] <;> rfl
+    let e := evaluateThen (U := (source τ (N (front a b v 0))).X k)
+      (V := (relative (region τ «G» (N (front a b v (Fin.last a))))).X m)
+      (RelativeCarrierResolution.relativeInsert «G» R (tailFlag a b v) m)
+      (projection (sideDeck τ N v) k z)
+    exact (map_add e (A (front a b v)) (s • B (front a b v))).trans
+      (congrArg (fun u => e (A (front a b v)) + u) (map_zsmul e s (B (front a b v))))
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact DFunLike.congr_fun eq z
 
