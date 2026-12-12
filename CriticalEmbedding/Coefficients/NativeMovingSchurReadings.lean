@@ -130,7 +130,7 @@ theorem original_moving_schur_witness (P : Submodule ℝ X) (T : K →ₗ[ℝ] W
   · ext i a t
     change continuedSchurFrameReading (Q i) (F i) (F i) (L i a) (R i t)=0
     rw [read]
-    exact DFunLike.congr_fun (L' i a).property (R' i t)
+    exact DFunLike.congr_fun (L' i a).property (R' i t : X)
   · ext i h
     let z : P := ⟨axis h,inside h⟩
     change (∑ a,∑ t,Λ' i a t * continuedSchurFrameReading (Q i) (F i)
@@ -190,6 +190,13 @@ theorem coord_map_of_basis (F : Z → A →ₗ[ℝ] B) (t : Z)
 
 end SmoothReadings
 
+private local instance movingFrozenBilinGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
+    AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+private local instance movingFrozenBilinFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
 section Frozen
 open scoped Matrix.Norms.Elementwise
 
@@ -230,8 +237,10 @@ theorem markedFrameSchurReading_smoothAt {Z : Type*} [NormedAddCommGroup Z] [Nor
   let a := finBasis ℝ C.ker i
   let b := fun y => T y a
   have sb := coord_map_apply T (fun _ => a) z st contDiffAt_const
-  have sf := coord_map_apply (fun y => embed (s y)) b z se sb
-  exact coord_map_apply (fun y => embed (s y) (b y)) v z sf sv
+  have sf := coord_map_apply (A := ↥W) (B := X →ₗ[ℝ] X →ₗ[ℝ] ℝ)
+    (fun y => embed (s y)) b z se sb
+  exact coord_map_apply (A := X) (B := X →ₗ[ℝ] ℝ)
+    (fun y => embed (s y) (b y)) v z sf sv
 
 theorem markedFrameSchurEquations_smoothAt (z : Source (B := B) (G := G) (r := r) W C)
     (se : ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv _ (embed y)) z.1)
@@ -296,7 +305,8 @@ theorem markedFrameSchurEquations_rank (s : B) (he : embed s=W.subtype) (ha : �
     funext fun t => (markedFrameSchurEquations_fixed W C P u L R embed axis s he ha t).symm
   have ds : DifferentiableAt ℝ f z := (differentiableAt_const s).prodMk differentiableAt_id
   have bound := movingJointSchur_rank W C P u L R Λ sym indL indR dimW pos radial ne J double
-  rw [eq,fderiv_comp z (sm.differentiableAt (by simp)) ds] at bound
+  have outer : DifferentiableAt ℝ F (f z) := sm.differentiableAt (by simp)
+  rw [eq, fderiv_comp z outer ds] at bound
   exact bound.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
 
 end Frozen
