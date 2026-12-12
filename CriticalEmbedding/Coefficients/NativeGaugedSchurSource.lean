@@ -171,6 +171,17 @@ private theorem gaugeCenterEq {A W : Type*} [AddCommGroup A] [Module ℝ A]
   LinearMap.ext fun y => (he (e.symm y)).trans
     (congrArg (fun w : U => (w : W)) (e.apply_symm_apply y))
 
+private theorem gaugeColumnOfCoordinates {A Z W Y : Type*}
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup Z] [Module ℝ Z] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
+    [AddCommMonoid Y] [Module ℝ Y]
+    (T : A →ₗ[ℝ] Z) (e : Z ≃ₗ[ℝ] W) (F : Z →ₗ[ℝ] Y)
+    (c : CubicKernelCoordinates (A →ₗ[ℝ] W))
+    (hc : c = cubicKernelCoordinatesEquiv _ (e.toLinearMap.comp T)) :
+    F.comp T = (F.comp e.symm.toLinearMap).comp ((cubicKernelCoordinatesEquiv _).symm c) := by
+  rw [hc, LinearEquiv.symm_apply_apply]
+  exact LinearMap.ext fun a => (congrArg F (e.symm_apply_apply (T a))).symm
+
 end Gauges
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -410,7 +421,7 @@ def MaterialKernelPatch.augmentedSchurReadout {G : ℕ} (x₀ : P.schurAugmented
   P.augmentedFrameCoordinates b x₀ h₀ imm (jointMaterialSchurInput P.rawRead x)
 
 private local instance augmentedSourceModule (G : ℕ) : Module ℝ (P.schurAugmentedSource G) :=
-  (inferInstanceAs (NormedSpace ℝ (P.schurAugmentedSource G))).toModule
+  (inferInstance : NormedSpace ℝ (P.schurAugmentedSource G)).toModule
 
 theorem MaterialKernelPatch.augmentedSchurReadout_regular {G : ℕ} (x₀ : P.schurAugmentedSource G)
     (h₀ : x₀∈P.augmentedDomain G) (imm : ∀ z,Injective (mfderiv IM 𝓘(ℝ,Amb) f z)) :
@@ -449,15 +460,10 @@ theorem MaterialKernelPatch.augmentedSchurReadout_column {G : ℕ} (x₀ : P.sch
   intro s₀ m hs e χ
   let W := Forms b P s₀
   let C₀ := P.cubicCompression b x₀.1.1 s₀ hs imm
-  let j := (Split P).toLinearEquiv.trans (P.formEquiv b s₀ hs)
   let lifted := liftedKernelGraphFrame (P.rawRead (x.1.1,x.2.1)).1 x.1.2
-  have frame : (χ x).2.1=cubicKernelCoordinatesEquiv (C₀.ker →ₗ[ℝ] W)
-      ((j.toLinearMap.comp lifted.toLinearMap).comp e.symm.toLinearMap) := rfl
-  rw [frame,LinearEquiv.symm_apply_apply]
-  ext1 a
-  let t := (Split P) (lifted (e.symm a))
-  change P.materialForm b m t=P.materialForm b m ((P.formEquiv b s₀ hs).symm (P.formEquiv b s₀ hs t))
-  exact (congrArg (P.materialForm b m) ((P.formEquiv b s₀ hs).symm_apply_apply t)).symm
+  let T := ((Split P).toLinearEquiv.toLinearMap.comp lifted.toLinearMap).comp e.symm.toLinearMap
+  exact gaugeColumnOfCoordinates (A := ↥C₀.ker) (W := ↥W) (Z := ↥P.domain)
+    T (P.formEquiv b s₀ hs) (P.materialForm b m) (χ x).2.1 rfl
 
 end Patch
 
