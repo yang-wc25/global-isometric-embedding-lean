@@ -24373,6 +24373,87 @@ theorem RegisteredFailedStage.reject_radial_terminal
   exact ⟨QuarticPacketFamily.ofWeights ws,pay⟩
 
 #print axioms RegisteredFailedStage.reject_radial_terminal
+/-- The two purchased returns also suffice when they originate from
+the material word construction. Preserve their carriers, use the
+quadratic source certificate for the cubic stage, and lower both
+observation orders before combining the additional fields. -/
+theorem RegisteredFailedStage.reject_paid_radial_terminal
+    {L : Type*} [Fintype L] [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    {chosen : PhysicalTransferBlocks atlas} {centers : L → CriticalEmbedding.E n}
+    {e : {v : ℝ // 0 < v}} {small : (e:ℝ) ≤ 1} {g : Reference.Draft.Metric n M}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers e small g Fout
+      ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+    (prices : ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity)
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (P : PhysicalFeedbackParameters n failed.stage)
+    {Cut : Type uEndpointCut} [Fintype Cut] (geometry : MixedPriceGeometry atlas)
+    (phase₀ : L → RKey → CriticalEmbedding.E n → ℝ) (wave₀ : L → RKey → ℝ)
+    (phase : RKey → M → ℝ) (wave : RKey → ℝ) :
+    let r := failed.stage
+    let m := (chosen.block (r+1)).grade
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block r) g Fout smooth
+      μ hμ hμ₁ r P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+    let installed := site.withMaterialPhases phase wave
+    ∀ U : MixedPhysicalWeight RKey n M,
+      (∃ primary : PrimaryFeedbackComponents installed m 1 1, primary.selected = U) →
+      ∀ (second : PaidQuarticStage installed (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0)
+        U U U 0 (4,4))
+      (third : PaidQuarticStage installed (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 1)
+        U second.output U 1 (4,4))
+    (W C : RWeight),
+    let base := site.fourthExit r
+    let live := base.withMaterialPhases phase wave
+    let V := second.output
+    let Z := third.output
+    RadialTerminal.{uEndpointCut,_,_} site phase wave r m U V Z W C →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+      site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2 (quarticThirdForcing U.weight W.weight)
+      C.weight site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    ∀ (G : RegisteredGridSpectrum live U (V.appendModes W) (Z.appendModes C) 2 Cut)
+      (data : QuarticComponentData n L G.count), (∀ a, G.reads data a) →
+    ∀ modes : Fin G.count → QuarticModeField n M,
+    (∀ a, data.ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes a)) →
+    quarticModeBill live 3 m (data.exitPrices site.δ base.δ)
+      (fun a ↦ (mixedGridLabel G.labels a).support.card ≤ 1) →
+    quarticModeBill live 3 m (data.exitPrices site.δ base.δ)
+      (fun a ↦ 2 ≤ (mixedGridLabel G.labels a).support.card) → False := by
+  intro r m site installed U charged
+  obtain ⟨primary,rfl⟩ := charged
+  intro second third W C base live V Z terminal secondary mixed G data read modes ready one many
+  obtain ⟨P₄,solve⟩ := terminal
+  let Y₄ := QuarticWeight.fromComponents data.wavelength P₄ modes
+  have final := solve G data read modes ready one many
+  have budget := registered_room_budgets prices.prices r
+  obtain ⟨u,hu,p₁⟩ := QuarticComponentSolve.exists_weight primary.componentSolve
+  have eu : u = primary.selected.weight := hu
+  subst u
+  have hp : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  have four_le_five : (4:ℝ) ≤ 5 := by norm_num
+  have p₂ (b : L) (z : CriticalEmbedding.E n) (hz : z ∈ site.obs b) :
+      Nonempty (QuarticWeightPrices 1 (quarticSecondForcing site.demand primary.selected.weight)
+        V.weight site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ
+        site.amplitude site.δ 5 5) := by
+    obtain ⟨v⟩ := second.weightPrices (fun bad ↦ by omega) (fun bad ↦ by omega) b z hz
+    exact ⟨(v.lower_order (quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) 0)).enlarge
+      site.positive.le hp four_le_five four_le_five⟩
+  have p₃ (b : L) (z : CriticalEmbedding.E n) (hz : z ∈ site.obs b) :
+      Nonempty (QuarticWeightPrices 2 (quarticThirdForcing primary.selected.weight V.weight)
+        Z.weight site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ
+        site.amplitude site.δ 5 5) := by
+    obtain ⟨z₃⟩ := third.weightPrices (fun _ ↦ second.usesSource) (fun bad ↦ by omega) b z hz
+    exact ⟨(z₃.lower_order (quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) 1)).enlarge
+      site.positive.le hp four_le_five four_le_five⟩
+  have pay := final.2 (chosen.block r) 16 (by norm_num) budget p₁ p₂ p₃
+    (by rw [show (16:ℝ)-5=11 by norm_num]; exact secondary)
+    (by rw [show (16:ℝ)-5=11 by norm_num]; exact mixed)
+  let ws : Fin 4 → QuarticWeight n M :=
+    ![primary.selected.weight,(V.appendModes W).weight,(Z.appendModes C).weight,Y₄]
+  apply failed.failure
+  exact ⟨QuarticPacketFamily.ofWeights ws,pay⟩
+
+#print axioms RegisteredFailedStage.reject_paid_radial_terminal
 end RadialExit
 
 /-- Keep the coarse material templates and a fourth-order cap evaluated
