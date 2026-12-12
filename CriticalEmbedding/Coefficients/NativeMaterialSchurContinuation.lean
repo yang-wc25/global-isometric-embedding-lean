@@ -1258,6 +1258,27 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+section ContinueSources
+variable {Q B V K : Type*}
+  [NormedAddCommGroup Q] [NormedSpace ℝ Q] [NormedAddCommGroup B] [NormedSpace ℝ B]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup K] [NormedSpace ℝ K]
+
+private abbrev schurContinueSourceModule (g : ℕ) :
+    Module ℝ ((Q × (K →L[ℝ] K)) × (B × (Fin g → V))) := inferInstance
+
+private theorem schurContinueInsert_smooth (q : Q) :
+    ContDiff ℝ ∞ (fun x : B => ((q,ContinuousLinearMap.id ℝ K),(x,(0 : Fin 0 → V)))) :=
+  contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
+
+private abbrev schurContinueSubspaceNorm {Y : Type*} [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] (U : Submodule ℝ Y) : NormedSpace ℝ U := inferInstance
+
+private abbrev schurContinueSubspaceFinite {Y : Type*} [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (U : Submodule ℝ Y) :
+    FiniteDimensional ℝ U := inferInstance
+
+end ContinueSources
+
 section MaterialPatchProofs
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 150000
@@ -1284,6 +1305,18 @@ private local instance schurContOperatorSpace {X W : Type*} [NormedAddCommGroup 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+
+local notation "ContinueMarkKernel" => LinearMap.ker (ContinuousLinearMap.toLinearMap
+  (MaterialKernelPatch.compression P (MaterialKernelPatch.center P)))
+
+private local instance schurContinueKernelSpace : NormedSpace ℝ ↥(ContinueMarkKernel) :=
+  schurContinueSubspaceNorm (Y := ↥P.domain) ContinueMarkKernel
+
+private local instance schurContinueKernelFinite : FiniteDimensional ℝ ↥(ContinueMarkKernel) :=
+  schurContinueSubspaceFinite (Y := ↥P.domain) ContinueMarkKernel
+
+private local instance schurContinueAugmentedModule (g : ℕ) : Module ℝ (P.schurAugmentedSource g) :=
+  schurContinueSourceModule (Q := Parameter) (K := ↥(ContinueMarkKernel)) (B := ChartSpace) (V := Cov) g
 
 local notation "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
@@ -1426,7 +1459,8 @@ theorem MaterialKernelPatch.continue_regular_groups_on_material
   intro A cert
   let U := {v : ChartSpace | (q,v)∈P.rawSource}
   have openU : IsOpen U := P.raw_submersion.1.preimage (continuous_const.prodMk continuous_id)
-  have sm : ContDiff ℝ ∞ inc := contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
+  have sm : ContDiff ℝ ∞ inc :=
+    schurContinueInsert_smooth (Q := Parameter) (B := ChartSpace) (K := ↥(ContinueMarkKernel)) (V := Cov) q
   have maps : MapsTo inc U (P.augmentedDomain 0) := fun v hv => P.fixedRotationMark_in q v hv
   have sA : ContDiffOn ℝ ∞ (A ∘ inc) U := cert.1.comp sm.contDiffOn maps
   exact continueInActualKernels W₀ C₀ F square (A ∘ inc) a U openU ha sA cert.2.1 guard op center
