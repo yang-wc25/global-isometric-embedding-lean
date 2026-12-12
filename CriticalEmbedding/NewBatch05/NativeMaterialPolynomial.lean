@@ -162,7 +162,9 @@ private theorem completeFiber (U : Type*) [normU : NormedAddCommGroup U]
 
 set_option maxRecDepth 8192 in
 set_option synthInstance.maxHeartbeats 120000 in
-set_option maxHeartbeats 6200000 in
+set_option diagnostics true in
+set_option diagnostics.threshold 1200 in
+set_option maxHeartbeats 7800000 in
 /-- For every sufficiently small positive coupling from the given exact held window, choose the
 frozen normal reading, extend the transported row in the prescribed stress metric, and approximate
 that extension by one angular polynomial. Its restriction surjects on the original held kernel
@@ -272,65 +274,67 @@ theorem native_exact_held_window_polynomial_half_floor
   obtain ⟨_, _, η, _, hη, _, _, _, _, _, works, paid⟩ := win
   refine ⟨η, hη, ?_⟩
   intro ε he
-  have hsol := (works ε (by rw [abs_of_pos he.1]; exact he.2)).1
-  let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
-    originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-  have ho (u : PaidMark n M lo hi) : Surjective (Hold u) := ((paid ε he).2.2.2 u).1.1
-  let s₀ : Icc lo hi := (iccHomeoI lo hi hseg).symm (0 : unitInterval)
-  let mark : Z → PaidMark n M lo hi := fun u => (u.1.1, u.2, (iccHomeoI lo hi hseg).symm u.1.2)
-  let e := kernelModelEuclidean («D».beforePulse + 1)
-  let H (u : Z) : V u.1.1 →L[ℝ] (RowModel («D».beforePulse+1)) := e.toContinuousLinearMap.comp (Hold (mark u))
-  let H₀ (x : M) := H ((x, 0), 0)
-  have hoH (u : Z) : Surjective (H u) := e.surjective.comp (ho (mark u))
-  refine ⟨hoH, ?_⟩
-  obtain ⟨v, hv⟩ := (FrozenNormal.ae_good (I := IM) (M := M) (n := n) (pos := pos)
-    (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) basis «D» raw z m ρ θ d ds δ C ε f hn hraw hd
-    hsol ho hf hinj s₀).exists
-  let T := FrozenNormal.parameters (I := IM) (M := M) (n := n) (pos := pos) «D» v
-  obtain ⟨hH, hR⟩ := originalIntegerHeld_and_frozenNormalRead_contMDiff
-    (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ θ d ds δ C ε
-    hseg f hf hinj T hraw hd hsol ho
-  let R (x : M) := (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL
-  have honto (x : M) : Surjective (R x) := by
-    intro y
-    obtain ⟨w, hw, hread⟩ := hv x y
-    refine ⟨⟨w, ?_⟩, hread⟩
-    change e (Hold (x, 0, s₀) w) = 0
-    exact (congrArg (fun a => e a) hw).trans (map_zero e)
-  obtain ⟨S, _, _, _, _, _, rows⟩ := ChecksMaterialFloor.original_material_extension_with_uniform_floor
-    («GM» := GM) (GT := AngIdx → AM) (Θ := Ang) (q := «D».beforePulse + 1)
-    («F» := F) («G» := G) («V» := V) (E := (Eν f))
-    H hH hoH (0 : unitInterval) (0 : Ang) gS (paidDimension «D» basis hn)
-  obtain ⟨Dstar, hpair, regular⟩ := rows R (pullbackRiemannianMetric gN pZ).toContinuousRiemannianMetric
-  obtain ⟨hA, hrest, κ, hκ, hfloor⟩ := regular hR honto
-  refine ⟨T, S, Dstar, κ, ?_⟩
-  intro R₀ A
-  refine ⟨honto, hκ, hA, hrest, hpair, hfloor, ?_⟩
   as_aux_lemma =>
-    obtain ⟨m', τ, p, freqs, hpoly⟩ :=
-      exists_smooth_material_polynomial_with_kernel_adjoint_floor
-        («IM» := IM) («IK» := IK) («F» := F) («G» := G) («V» := V) (E := (Eν f)) («W» := (RowModel («D».beforePulse+1)))
-        AngIdx πM A hA
-        gS.toContinuousRiemannianMetric gN.toContinuousRiemannianMetric H Dstar hpair κ hκ hfloor
-    refine ⟨m', τ, p, freqs, ?_⟩
-    intro a d' Q
-    refine ⟨hpoly.1, hpoly.2.1, hpoly.2.2.1, hpoly.2.2.2.1, hpoly.2.2.2.2.1, ?_⟩
-    obtain ⟨r, hr, hpoint, hsup, hmark⟩ := hpoly.2.2.2.2.2
-    refine ⟨r, hr, hpoint, hsup, ?_⟩
-    intro u
-    have atMark := hmark u
-    have hlower := atMark.1
-    have hontoKer := atMark.2.1
-    have hontoFull := atMark.2.2
-    refine ⟨hlower, hontoKer, hontoFull, ?_⟩
-    intro y
-    obtain ⟨w, hw⟩ := hontoKer y
-    refine ⟨w.val, e.injective ?_, hw⟩
-    change H u w.val = e 0
-    have hwker : H u w.val = 0 := w.property
-    exact hwker.trans (map_zero e).symm
+    have hsol := (works ε (by rw [abs_of_pos he.1]; exact he.2)).1
+    let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+      originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+    have ho (u : PaidMark n M lo hi) : Surjective (Hold u) := ((paid ε he).2.2.2 u).1.1
+    let s₀ : Icc lo hi := (iccHomeoI lo hi hseg).symm (0 : unitInterval)
+    let mark : Z → PaidMark n M lo hi := fun u => (u.1.1, u.2, (iccHomeoI lo hi hseg).symm u.1.2)
+    let e := kernelModelEuclidean («D».beforePulse + 1)
+    let H (u : Z) : V u.1.1 →L[ℝ] (RowModel («D».beforePulse+1)) := e.toContinuousLinearMap.comp (Hold (mark u))
+    let H₀ (x : M) := H ((x, 0), 0)
+    have hoH (u : Z) : Surjective (H u) := e.surjective.comp (ho (mark u))
+    refine ⟨hoH, ?_⟩
+    obtain ⟨v, hv⟩ := (FrozenNormal.ae_good (I := IM) (M := M) (n := n) (pos := pos)
+      (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) basis «D» raw z m ρ θ d ds δ C ε f hn hraw hd
+      hsol ho hf hinj s₀).exists
+    let T := FrozenNormal.parameters (I := IM) (M := M) (n := n) (pos := pos) «D» v
+    obtain ⟨hH, hR⟩ := originalIntegerHeld_and_frozenNormalRead_contMDiff
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ θ d ds δ C ε
+      hseg f hf hinj T hraw hd hsol ho
+    let R (x : M) := (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL
+    have honto (x : M) : Surjective (R x) := by
+      intro y
+      obtain ⟨w, hw, hread⟩ := hv x y
+      refine ⟨⟨w, ?_⟩, hread⟩
+      change e (Hold (x, 0, s₀) w) = 0
+      exact (congrArg (fun a => e a) hw).trans (map_zero e)
+    obtain ⟨S, extended⟩ := ChecksMaterialFloor.original_material_extension_with_uniform_floor
+      («GM» := GM) (GT := AngIdx → AM) (Θ := Ang) (q := «D».beforePulse + 1)
+      («F» := F) («G» := G) («V» := V) (E := (Eν f))
+      H hH hoH (0 : unitInterval) (0 : Ang) gS (paidDimension «D» basis hn)
+    have rows := extended.2.2.choose_spec.2.2
+    obtain ⟨Dstar, hpair, regular⟩ := rows R (pullbackRiemannianMetric gN pZ).toContinuousRiemannianMetric
+    obtain ⟨hA, hrest, κ, hκ, hfloor⟩ := regular hR honto
+    refine ⟨T, S, Dstar, κ, ?_⟩
+    intro R₀ A
+    refine ⟨honto, hκ, hA, hrest, hpair, hfloor, ?_⟩
+    as_aux_lemma =>
+      obtain ⟨m', τ, p, freqs, hpoly⟩ :=
+        exists_smooth_material_polynomial_with_kernel_adjoint_floor
+          («IM» := IM) («IK» := IK) («F» := F) («G» := G) («V» := V) (E := (Eν f)) («W» := (RowModel («D».beforePulse+1)))
+          AngIdx πM A hA
+          gS.toContinuousRiemannianMetric gN.toContinuousRiemannianMetric H Dstar hpair κ hκ hfloor
+      refine ⟨m', τ, p, freqs, ?_⟩
+      intro a d' Q
+      refine ⟨hpoly.1, hpoly.2.1, hpoly.2.2.1, hpoly.2.2.2.1, hpoly.2.2.2.2.1, ?_⟩
+      obtain ⟨r, hr, hpoint, hsup, hmark⟩ := hpoly.2.2.2.2.2
+      refine ⟨r, hr, hpoint, hsup, ?_⟩
+      intro u
+      have atMark := hmark u
+      have hlower := atMark.1
+      have hontoKer := atMark.2.1
+      have hontoFull := atMark.2.2
+      refine ⟨hlower, hontoKer, hontoFull, ?_⟩
+      intro y
+      obtain ⟨w, hw⟩ := hontoKer y
+      refine ⟨w.val, e.injective ?_, hw⟩
+      change H u w.val = e 0
+      have hwker : H u w.val = 0 := w.property
+      exact hwker.trans (map_zero e).symm
 
 private theorem heldGramLift {X Y : Type*}
     [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
@@ -458,10 +462,10 @@ theorem native_polynomial_trial_uniform_right_inverse
     ∑ l ∈ freqs, ((integerRowCharacter l u.2).cos • a l u.1 +
       (integerRowCharacter l u.2).sin • d' l u.1)
   have hq : Q (mark u) = q := by
-    exact congrArg (fun t : unitInterval =>
+    let evalAt : unitInterval → V u.1.1 →L[ℝ] (Eν f) u.1.1 := fun t =>
       ∑ l ∈ freqs, ((integerRowCharacter l u.2).cos • a l (u.1.1, t) +
-        (integerRowCharacter l u.2).sin • d' l (u.1.1, t)))
-      ((iccHomeoI lo hi hseg).apply_symm_apply u.1.2)
+        (integerRowCharacter l u.2).sin • d' l (u.1.1, t))
+    exact congrArg evalAt ((iccHomeoI lo hi hseg).apply_symm_apply u.1.2)
 
   letI : RiemannianBundle V := ⟨gS.toContinuousRiemannianMetric.toRiemannianMetric⟩
   letI : ∀ x, NormedAddCommGroup (V x) := fun x =>
