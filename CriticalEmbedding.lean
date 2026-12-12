@@ -27179,5 +27179,240 @@ private theorem registered_offset_rectangle_gain
 #print axioms registered_profile_rectangle
 #print axioms registered_offset_rectangle_gain
 end HarmonicRectangles
+
+section RegisteredDisplacement
+open GlobalEmbedding.Paper GlobalEmbedding.Offline CriticalEmbedding.Phase1
+open Endpoint.PrimaryGaussianTransport
+open scoped ContDiff Classical
+
+private theorem registered_affine_jet_norm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : X → V) (c : X) (d : Pos) (l : ℕ) (y : X) :
+    ‖iteratedFDeriv ℝ l (fun z ↦ f (c+(d:ℝ) • z)) y‖ =
+      (d:ℝ)^l * ‖iteratedFDeriv ℝ l f (c+(d:ℝ) • y)‖ := by
+  let shift := fun z : X ↦ f (c+z)
+  change ‖iteratedFDeriv ℝ l (shift ∘ GlobalEmbedding.Continuation.slowDilation (d:ℝ) d.property.ne') y‖ = _
+  have step : iteratedFDeriv ℝ l shift ((d:ℝ) • y) = iteratedFDeriv ℝ l f (c+(d:ℝ) • y) :=
+    iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := f) l c ((d:ℝ) • y)
+  rw [GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation shift (d:ℝ) d.property l y,step]
+
+private theorem registered_at_point {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {d : Pos} {U Z : Set X} {x : X} {f : X → V} {C : ℝ}
+    (jet : ForcingJet J d U Z f C) (here : x ∈ Z) :
+    ForcingJet J d U {x} f C := by
+  refine ⟨jet.smooth,jet.budget.1,jet.budget.2.1,?_⟩
+  intro l hl y hy
+  rw [Set.mem_singleton_iff.mp hy]
+  exact jet.budget.2.2 l hl x here
+
+private theorem registered_lower_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {d : Pos} {U Z : Set X} {f : X → V} {C : ℝ}
+    (jet : ForcingJet (J+1) d U Z f C) : ForcingJet J d U Z f C :=
+  ⟨jet.smooth,jet.smooth.of_le (by simp),jet.budget.2.1,
+    fun l hl ↦ jet.budget.2.2 l (hl.trans (Nat.le_succ _))⟩
+
+private theorem registered_scaled_derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {d : Pos} {U Z : Set X} {f : X → V} {C : ℝ}
+    (op : IsOpen U) (sub : Z ⊆ U) (jet : ForcingJet (J+1) d U Z f C) :
+    ForcingJet J d U Z ((d:ℝ) • fderiv ℝ f) C := by
+  have raw : ForcingJet J d U Z (fderiv ℝ f) (C/(d:ℝ)) := by
+    apply ForcingJet.derivative op jet.smooth (div_nonneg jet.budget.2.1 d.property.le)
+    intro l hl x hx
+    rw [le_div_iff₀ d.property]
+    simpa only [pow_succ,mul_assoc,mul_comm,mul_left_comm] using
+      jet.budget.2.2 (l+1) (Nat.succ_le_succ hl) x hx
+  apply (ForcingJet.scale op sub (d:ℝ) raw).increase
+  rw [abs_of_pos d.property,mul_div_cancel₀ _ d.property.ne']
+
+-- Measure the actual profile in physical coordinates at width d. Multiplication
+-- by the offset weight takes place after the jet estimate, also at y = 0.
+private theorem registered_profile_at {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J p : ℕ) (U : Set X) (c y : X) (d : Pos) (h : SchwartzMap X V) :
+    ∃ A : ℝ, ForcingJet J d U {c+(d:ℝ) • y} (fun u ↦ h ((d:ℝ)⁻¹ • (u-c))) A ∧
+      ‖y‖^p*A ≤ ∑ i ∈ Finset.range (J+1), SchwartzMap.seminorm ℝ p i h := by
+  let f := fun u : X ↦ h ((d:ℝ)⁻¹ • (u-c))
+  have sm : ContDiff ℝ ∞ f := h.smooth'.comp ((contDiff_id.sub contDiff_const).const_smul _)
+  have same : (fun z : X ↦ f (c+(d:ℝ) • z)) = (h : X → V) := by
+    funext z
+    simp only [f,add_comm c,add_sub_cancel,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
+  let cost := fun i ↦ ‖iteratedFDeriv ℝ i (h : X → V) y‖
+  refine ⟨∑ i ∈ Finset.range (J+1), cost i,?_,?_⟩
+  · refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _),?_⟩
+    intro i hi x hx
+    rw [Set.mem_singleton_iff.mp hx]
+    change (d:ℝ)^i * ‖iteratedFDeriv ℝ i f (c+(d:ℝ) • y)‖ ≤ _
+    rw [← registered_affine_jet_norm f c d i y,same]
+    exact Finset.single_le_sum (f := cost) (fun _ _ ↦ norm_nonneg _)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))
+  · rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ ↦ SchwartzMap.le_seminorm ℝ p i h y
+
+variable {Vg : Type*} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+local notation "Target₁" => E (criticalDim n)
+local notation "axes₁" => EuclideanSpace.basisFun (Fin n) ℝ
+local notation "ev₁" => (fun i : Fin n ↦ ContinuousLinearMap.apply ℝ ℝ (axes₁ i))
+local notation "dual₁" => (fun i : Fin n ↦ InnerProductSpace.toDual ℝ X (axes₁ i))
+
+-- H is the charge of d times the actual connection reading on each fixed
+-- covector. The other summands contain only the moving kernel test.
+def registeredDisplacementCost (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (J : ℕ) (cut projected : ℝ) (H : Fin n → ℝ) : ℝ :=
+  let slot := fun i ↦ (2:ℝ)^(J+1)*cut*‖ev₁ i‖
+  ∑ i, ((2:ℝ)^J*slot i*H i +
+    ∑ l, (2:ℝ)^J*(‖ev₁ l‖*slot i)*(‖mixedStressCovector j (dual₁ l) (dual₁ i)‖*projected))
+
+private theorem registered_coordinate_stress
+    (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (G : X → Target₁) (k : X → Vg)
+    {J : ℕ} {d : Pos} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
+    {C T A : ℝ} {H : Fin n → ℝ}
+    (test : ForcingJet J d U Z k T)
+    (connection : ∀ i, ForcingJet J d U Z
+      (fun x ↦ (d:ℝ)*homogeneousStress j G (fun _ ↦ axes₁ i) x (k x)) (H i))
+    (a : Fin n → X → ℝ) (paid : ∀ i, ForcingJet (J+1) d U Z (a i) ((2:ℝ)^(J+1)*C*‖ev₁ i‖*A)) :
+    ForcingJet J d U Z
+      (fun x ↦ (d:ℝ)*homogeneousStress j G (primaryRealCovector (fun u i ↦ a i u)) x (k x))
+      (registeredDisplacementCost j J C T H*A) := by
+  let fee := fun i ↦ (2:ℝ)^(J+1)*C*‖ev₁ i‖
+  let M := fun i l ↦ mixedStressCovector j (dual₁ l) (dual₁ i)
+  let price := fun i l ↦ (2:ℝ)^J*(‖ev₁ l‖*fee i)*(‖M i l‖*T)
+  let term := fun i l x ↦ ((d:ℝ)*fderiv ℝ (a i) x (axes₁ l))*M i l (k x)
+  have deriv (i l : Fin n) : ForcingJet J d U Z (term i l) (price i l*A) := by
+    have left := ForcingJet.linear op sub (ev₁ l) (registered_scaled_derivative op sub (paid i))
+    have right := ForcingJet.linear op sub (M i l) test
+    apply (ForcingJet.product op sub left right).increase
+    dsimp only [price,fee]
+    exact le_of_eq (by ring)
+  let part := fun i x ↦ a i x * ((d:ℝ)*homogeneousStress j G (fun _ ↦ axes₁ i) x (k x)) +
+    ∑ l, term i l x
+  let cost := fun i ↦ (2:ℝ)^J*fee i*H i + ∑ l, price i l
+  have per (i : Fin n) : ForcingJet J d U Z (part i) (cost i*A) := by
+    have left := ForcingJet.product op sub (registered_lower_jet (paid i)) (connection i)
+    have right := ForcingJet.sum op sub Finset.univ (term i) (fun l ↦ price i l*A) (fun l _ ↦ deriv i l)
+    apply (ForcingJet.add op sub left right).increase
+    dsimp only [cost,fee]
+    rw [add_mul,Finset.sum_mul]
+    exact le_of_eq (by ring)
+  have total := ForcingJet.sum op sub Finset.univ part (fun i ↦ cost i*A) (fun i _ ↦ per i)
+  rw [← Finset.sum_mul] at total
+  apply ForcingJet.congr op sub total
+  intro z hz
+  have regular (i : Fin n) : DifferentiableAt ℝ (a i) z :=
+    ((paid i).smooth.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)
+  rw [homogeneousStress_coordinates j G (fun u i ↦ a i u) z regular (k z),Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  dsimp only [part,term,M]
+  rw [mul_add,Finset.mul_sum]
+  congr 1
+  · ring
+  · exact Finset.sum_congr rfl fun l _ ↦ by ring
+
+private theorem registered_displacement_cost_nonneg
+    (j : Vg ≃ₗ[ℝ] SymmetricSquare X) {J : ℕ} {C T : ℝ} {H : Fin n → ℝ}
+    (hc : 0 ≤ C) (ht : 0 ≤ T) (hh : ∀ i, 0 ≤ H i) :
+    0 ≤ registeredDisplacementCost j J C T H := by
+  unfold registeredDisplacementCost
+  apply Finset.sum_nonneg
+  intro i _
+  apply add_nonneg
+  · exact mul_nonneg (by positivity) (hh i)
+  · exact Finset.sum_nonneg fun l _ ↦ by positivity
+
+-- Recombine the derivative of the cutoff with the homogeneous stress before
+-- passing to coordinates. No estimate of a derivative of the inverse row
+-- enters this calculation.
+private theorem registered_cut_stress
+    (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (G : X → Target₁) (k : X → Vg)
+    (h : X → StrongDual ℝ X) (χ : X → ℝ) (x : X)
+    (sh : DifferentiableAt ℝ h x) (sc : DifferentiableAt ℝ χ x) :
+    let a := fun z i ↦ χ z*h z (axes₁ i)
+    let e := fun z ↦ (InnerProductSpace.toDual ℝ X).symm (h z)
+    homogeneousStress j G (primaryRealCovector a) x (k x) =
+      χ x * homogeneousStress j G e x (k x) + mixedStressCovector j (fderiv ℝ χ x) (h x) (k x) := by
+  intro a e
+  have field : primaryRealCovector a = fun z ↦ χ z • e z := by
+    funext z
+    apply (InnerProductSpace.toDual ℝ X).injective
+    rw [map_smul]
+    change _ = χ z • InnerProductSpace.toDual ℝ X ((InnerProductSpace.toDual ℝ X).symm (h z))
+    rw [LinearIsometryEquiv.apply_symm_apply]
+    have hcoord := congrArg (fun g : StrongDual ℝ X ↦ χ z • g) (primaryDerivative_coordinates (h z))
+    simp only [primaryRealCovector,a,map_sum,map_smul,mul_smul,Finset.smul_sum] at hcoord ⊢
+    exact hcoord.symm
+  have se : DifferentiableAt ℝ e x :=
+    (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap.differentiableAt.comp x sh
+  rw [field,homogeneousStress_cutoff j G χ e sc se,cutoffStress_eq_mixed]
+  simp only [e,LinearIsometryEquiv.apply_symm_apply,ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply,smul_eq_mul]
+
+/-- The physical d² complementary displacement retains a factor d after
+all requested derivatives in offset coordinates. The price uses exactly
+one more derivative of the original cutoff and of the complementary profile. -/
+theorem registered_complement_displacement_rectangle
+    (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (G : X → Target₁) (k : X → Vg)
+    (c : X) (d : Pos) (χ : X → ℝ) (h : SchwartzMap X (StrongDual ℝ X))
+    {J : ℕ} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
+    {C T : ℝ} {H : Fin n → ℝ}
+    (cut : ForcingJet (J+1) d U Z χ C) (test : ForcingJet J d U Z k T)
+    (connection : ∀ i, ForcingJet J d U Z
+      (fun x ↦ (d:ℝ)*homogeneousStress j G (fun _ ↦ axes₁ i) x (k x)) (H i))
+    (p l : ℕ) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ Z) :
+    let x := fun z ↦ c+(d:ℝ) • z
+    let e := fun u ↦ (InnerProductSpace.toDual ℝ X).symm (h ((d:ℝ)⁻¹ • (u-c)))
+    let rem := fun z ↦ (d:ℝ)^2*(χ (x z)*homogeneousStress j G e (x z) (k (x z)) +
+      mixedStressCovector j (fderiv ℝ χ (x z)) (h z) (k (x z)))
+    ‖y‖^p * ‖iteratedFDeriv ℝ l rem y‖ ≤ (d:ℝ)*registeredDisplacementCost j J C T H *
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i h := by
+  intro x e rem
+  let w := fun u : X ↦ h ((d:ℝ)⁻¹ • (u-c))
+  let a := fun i u ↦ χ u*w u (axes₁ i)
+  have here : {x y} ⊆ U := Set.singleton_subset_iff.mpr (sub hy)
+  obtain ⟨A,profile,bound⟩ := registered_profile_at (J+1) p U c y d h
+  have slot (i : Fin n) : ForcingJet (J+1) d U {x y} (a i) ((2:ℝ)^(J+1)*C*‖ev₁ i‖*A) := by
+    apply (ForcingJet.product op here (registered_at_point cut hy)
+      (ForcingJet.linear op here (ev₁ i) profile)).increase
+    exact le_of_eq (by ring)
+  let form := fun u ↦ (d:ℝ)*homogeneousStress j G (primaryRealCovector (fun z i ↦ a i z)) u (k u)
+  let cost := registeredDisplacementCost j J C T H
+  have nn : 0 ≤ cost := registered_displacement_cost_nonneg j cut.budget.2.1
+    test.budget.2.1 (fun i ↦ (connection i).budget.2.1)
+  have charge : ForcingJet J d U {x y} form (cost*A) :=
+    registered_coordinate_stress j G k op here (registered_at_point test hy)
+      (fun i ↦ registered_at_point (connection i) hy) a slot
+  have total : ForcingJet J d U {x y} ((d:ℝ) • form) ((d:ℝ)*(cost*A)) := by
+    simpa only [abs_of_pos d.property] using ForcingJet.scale op here (d:ℝ) charge
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have same : rem =ᶠ[𝓝 y] (fun z ↦ ((d:ℝ) • form) (c+(d:ℝ) • z)) := by
+    filter_upwards [(sx.continuousAt (x := y)).preimage_mem_nhds (op.mem_nhds (sub hy))] with z hz
+    change x z ∈ U at hz
+    have hw : DifferentiableAt ℝ w (x z) :=
+      (profile.smooth.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)
+    have hχ := (cut.smooth.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)
+    have eq := registered_cut_stress j G k w χ (x z) hw hχ
+    change homogeneousStress j G (primaryRealCovector (fun u i ↦ a i u)) (x z) (k (x z)) =
+      χ (x z)*homogeneousStress j G e (x z) (k (x z)) +
+        mixedStressCovector j (fderiv ℝ χ (x z)) (w (x z)) (k (x z)) at eq
+    have inv : w (x z) = h z := by simp [w,x,smul_smul,d.property.ne']
+    rw [inv] at eq
+    change rem z = (d:ℝ)*((d:ℝ)*homogeneousStress j G
+      (primaryRealCovector (fun u i ↦ a i u)) (x z) (k (x z)))
+    rw [eq,← mul_assoc,← sq] <;> rfl
+  rw [(same.iteratedFDeriv ℝ l).eq_of_nhds,registered_affine_jet_norm]
+  calc
+    _ ≤ ‖y‖^p*((d:ℝ)*(cost*A)) :=
+      mul_le_mul_of_nonneg_left (total.budget.2.2 l hl (x y) (Set.mem_singleton _)) (by positivity)
+    _ = (d:ℝ)*cost*(‖y‖^p*A) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left bound (mul_nonneg d.property.le nn)
+
+#print axioms registered_affine_jet_norm
+#print axioms registered_at_point
+#print axioms registered_lower_jet
+#print axioms registered_scaled_derivative
+#print axioms registered_profile_at
+#print axioms registeredDisplacementCost
+#print axioms registered_coordinate_stress
+#print axioms registered_displacement_cost_nonneg
+#print axioms registered_cut_stress
+#print axioms registered_complement_displacement_rectangle
+end RegisteredDisplacement
 end CriticalEmbedding.Convergence
 end
