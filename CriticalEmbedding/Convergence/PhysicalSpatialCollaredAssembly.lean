@@ -2913,6 +2913,146 @@ theorem exists_priced_harmonic_quadrature [T2Space M]
 
 end HarmonicPlacement
 
+section HarmonicObservation
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport
+open scoped Classical
+
+variable {κ ι₁ : Type*} [Fintype ι₁]
+
+/-- The same atlas constant works for every carrier and every observing
+chart. Only observations in the actual support need a source sample. -/
+theorem MixedPhysicalSite.harmonic_observed_native (site : MixedPhysicalSite κ ι₁ n M)
+    (i : ι₁) {U : M → Y} (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ U)
+    (window : tsupport U ⊆ site.window i) {g : ℕ} {w : Pos} {Ω Z : Set X} {C : ℝ}
+    (small : (w:ℝ) ≤ 1)
+    (jet : ForcingJet (g+1) w Ω Z (U ∘ ((site.chart i).symm : X → M)) C)
+    (sample : ∀ b z, z ∈ site.obs b → (site.chart b).symm z ∈ tsupport U →
+      site.chart i ((site.chart b).symm z) ∈ Z) :
+    let price := packetTransitionPrice (site.transition (g-2)) g *
+      ((max 1 (site.δ/(w:ℝ)))^g * (C/(w:ℝ)))
+    ∀ b z, z ∈ site.obs b → NativePacketBound (site.chart b) z g site.δ U
+      (if (site.chart b).symm z ∈ tsupport U then price else 0) := by
+  intro price b z hz
+  have obs := nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
+  by_cases active : (site.chart b).symm z ∈ tsupport U
+  · rw [if_pos active]
+    have mem := window active
+    have src : (site.chart b).symm z ∈ (site.chart i).source := site.inside i mem
+    have he := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+    have hd := nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
+    have pos : 0 ≤ site.δ := (Real.rpow_pos_of_pos site.positive _).le
+    have tiny : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+    have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (g-2)
+    have raw := ForcingJet.harmonic_native_bound (e := site.chart i) (U := U) jet
+      (sample b z hz active) ((site.chart i).map_source src) small pos
+    exact nativePacketBound_chart_transition (site.chart i) (site.chart b) he hd U smooth z obs src
+      g site.δ pos tiny (site.transition (g-2)) _ tr.1
+      (fun p hp hpg ↦ tr.2 site.center site.scale site.smallScale i b z hz mem p hp (by omega)) raw
+  · rw [if_neg active]
+    exact nativePacketBound_off_support U (site.chart b) z obs active g site.δ
+
+/-- Use the same carrier, folded rows and pair of cut covectors for the
+complex strain and the observed velocity prices. Geometry constants precede
+the site and profiles. Both quadratures use one velocity price, with zero
+cost outside their respective supports. -/
+theorem exists_observed_harmonic_pair [T2Space M]
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {q : ℕ} (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (g : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
+    ∀ (site : MixedPhysicalSite κ ι₁ n M) (i : ι₁)
+      (F : M → Y) (_ : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (μ : ℝ) (_ : μ ≠ 0)
+      (χ : X → ℝ) (C : X → X × X) (carrier : X → ℂ) (T₁ T₂ : X → StrongDual ℝ S)
+      (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
+      (Ω Z K : Set X) (b : Pos), (b:ℝ) ≤ 1 → IsOpen Ω → Z ⊆ Ω → Ω ⊆ (site.chart i).target →
+      IsCompact K → K ⊆ Ω → tsupport χ ⊆ K → (∀ x ∈ Ω, x ∉ K → T₁ x = 0 ∧ T₂ x = 0) →
+      ContDiffOn ℝ ∞ χ Ω → ContDiffOn ℝ ∞ (fun x ↦ (C x).1) Ω →
+      ContDiffOn ℝ ∞ (fun x ↦ (C x).2) Ω → ContDiffOn ℝ ∞ carrier Ω →
+      ContDiffOn ℝ ∞ T₁ Ω → ContDiffOn ℝ ∞ T₂ Ω →
+      let e := site.chart i
+      let G := F ∘ (e.symm : X → M)
+      let B := physicalMaterialShapeRow j μ G frame strength
+      let c₁ := fun x ↦ χ x • (C x).1
+      let c₂ := fun x ↦ χ x • (C x).2
+      let H₁ := homogeneousStress j G c₁
+      let H₂ := homogeneousStress j G c₂
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z b b (g+1) cG G₀ R₀ R_B F₀ E₀ →
+      (∀ x ∈ Z, ‖B x‖ ≤ B₀) →
+      ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+        tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
+        (∀ x ∈ Ω, ∀ u v : X, let t := j.symm (symmetricSquareProduct X u v)
+          let k := metricKernelProjection met (B x) t
+          let strain := fun f ↦ quarticPacketComponent e u v (linearStrain (I := IM) μ F f) x
+          (strain P.realField : ℂ) + Complex.I * (strain P.imagField : ℂ) =
+            carrier x * (((T₁ x t - T₁ x k : ℝ) : ℂ) + Complex.I * ((T₂ x t - T₂ x k : ℝ) : ℂ)) +
+              2 * ((H₁ x k : ℂ) + Complex.I * (H₂ x k : ℂ))) ∧
+        ∀ (w : Pos) (L H R W : ℝ), (w:ℝ) ≤ b →
+          ForcingJet (g+1) w Ω Z c₁ L → ForcingJet (g+1) w Ω Z c₂ L →
+          ForcingJet (g+1) w Ω Z H₁ H → ForcingJet (g+1) w Ω Z H₂ H →
+          ForcingJet (g+1) w Ω Z T₁ R → ForcingJet (g+1) w Ω Z T₂ R →
+          ForcingJet (g+1) w Ω Z carrier W →
+          e.symm '' K ⊆ site.window i →
+          (∀ a z, z ∈ site.obs a → (site.chart a).symm z ∈ e.symm '' K →
+            e ((site.chart a).symm z) ∈ Z) →
+          let rotated := (2:ℝ)^(g+1)*((‖Complex.reCLM‖+‖Complex.imCLM‖)*W)*R
+          let cost := A * (|μ| * L) + D₀ * (H + |(1/2:ℝ)| * rotated)
+          let price := packetTransitionPrice (site.transition (g-2)) g *
+            ((max 1 (site.δ/(w:ℝ)))^g * (cost/(w:ℝ)))
+          ∀ a z, z ∈ site.obs a →
+            NativePacketBound (site.chart a) z g site.δ P.realField
+              (if (site.chart a).symm z ∈ tsupport P.realField then price else 0) ∧
+            NativePacketBound (site.chart a) z g site.δ P.imagField
+              (if (site.chart a).symm z ∈ tsupport P.imagField then price else 0) := by
+  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_priced_harmonic_quadrature (M := M) (q := q)
+    j met positive g cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
+  refine ⟨A,D₀,ha,hd,?_⟩
+  intro site i F smooth μ nonzero χ C carrier T₁ T₂ frame strength Ω Z K b hb op inside target
+    compact buffer cutoff off hχ hc₁ hc₂ wave ht₁ ht₂ e G B c₁ c₂ H₁ H₂ geo zero
+  have chart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  let realRow := fun x ↦ (carrier x).re • T₁ x - (carrier x).im • T₂ x
+  let imagRow := fun x ↦ (carrier x).im • T₁ x + (carrier x).re • T₂ x
+  have re := Complex.reCLM.contDiff.comp_contDiffOn wave
+  have im := Complex.imCLM.contDiff.comp_contDiffOn wave
+  obtain ⟨U,su,ku,ru,pu⟩ := buy F smooth e chart μ nonzero χ (fun x ↦ (C x).1) realRow
+    frame strength Ω Z K b hb op inside target compact buffer cutoff
+    (fun x hx out ↦ by simp [realRow,(off x hx out).1,(off x hx out).2])
+    hχ hc₁ ((re.smul ht₁).sub (im.smul ht₂)) geo zero
+  obtain ⟨V,sv,kv,rv,pv⟩ := buy F smooth e chart μ nonzero χ (fun x ↦ (C x).2) imagRow
+    frame strength Ω Z K b hb op inside target compact buffer cutoff
+    (fun x hx out ↦ by simp [imagRow,(off x hx out).1,(off x hx out).2])
+    hχ hc₂ ((im.smul ht₁).add (re.smul ht₂)) geo zero
+  refine ⟨⟨U,V,su⟩,sv,ku,kv,?_,?_⟩
+  · intro x hx u v t k strain
+    dsimp only [strain]
+    rw [ru x hx u v,rv x hx u v]
+    apply Complex.ext <;> simp [realRow,imagRow,t,k,H₁,H₂,c₁,c₂,B,G,Complex.mul_re,Complex.mul_im] <;> ring
+  intro w L H R W narrow cut₁ cut₂ stress₁ stress₂ row₁ row₂ osc window sample rotated cost price a z hz
+  have reJet := ForcingJet.linear op inside Complex.reCLM osc
+  have imJet := ForcingJet.linear op inside Complex.imCLM osc
+  have left : ForcingJet (g+1) w Ω Z realRow rotated := by
+    apply (ForcingJet.sub op inside (ForcingJet.product op inside reJet row₁)
+      (ForcingJet.product op inside imJet row₂)).increase
+    exact le_of_eq (by dsimp only [rotated]; ring)
+  have right : ForcingJet (g+1) w Ω Z imagRow rotated := by
+    apply (ForcingJet.add op inside (ForcingJet.product op inside imJet row₁)
+      (ForcingJet.product op inside reJet row₂)).increase
+    exact le_of_eq (by dsimp only [rotated]; ring)
+  have realJet := (pu w L _ narrow cut₁
+    (ForcingJet.sub op inside stress₁ (ForcingJet.scale op inside (1/2:ℝ) left))).1
+  have imagJet := (pv w L _ narrow cut₂
+    (ForcingJet.sub op inside stress₂ (ForcingJet.scale op inside (1/2:ℝ) right))).1
+  exact ⟨site.harmonic_observed_native i su (ku.trans window) (narrow.trans hb) realJet
+    (fun d y hy hit ↦ sample d y hy (ku hit)) a z hz,
+    site.harmonic_observed_native i sv (kv.trans window) (narrow.trans hb) imagJet
+    (fun d y hy hit ↦ sample d y hy (kv hit)) a z hz⟩
+
+#print axioms MixedPhysicalSite.harmonic_observed_native
+#print axioms exists_observed_harmonic_pair
+
+end HarmonicObservation
+
 end StrainResidual
 
 /-- Read the four separately priced components at the actual reached site.
