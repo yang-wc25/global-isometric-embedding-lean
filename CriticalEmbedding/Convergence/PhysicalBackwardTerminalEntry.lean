@@ -383,7 +383,10 @@ theorem exists_previous_shape_price (S : FourPartEntryMaterial (W := W) T data) 
       FourPartEntryWindow S (J+1) C h w a →
       ShapeInputs J S.compact S.openSet S.initial p w frame → w.μ ≤ η →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w frame) (K₀/C ^ 2+KC*(w.eOld+w.t+w.μ)) := by
-  obtain ⟨K₀,hK,price⟩ := TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget
+  -- Only the jet estimate is projected below. The unused ReadsTrueShape
+  -- conjunct has its own manifold universe, absent from this statement.
+  obtain ⟨K₀,hK,price⟩ :=
+    TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget.{_,_,_,_,_,_,_,_,_,0}
     (κ := Kp) (G := G) (q := q) J T data S.initial S.compact S.openSet S.isCompact S.isOpen
     S.included S.phases S.eventPhases S.ceiling
   refine ⟨K₀,hK,?_⟩
