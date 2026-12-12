@@ -5422,6 +5422,7 @@ section SpectralIntervals
 variable {lo hi : ℝ}
 
 section CoordinateChanges
+set_option quotPrecheck false
 
 local notation "SF₁" => SymmetricSquare Model
 local notation "TrS" c => trivializationAt SF₁ (fun x : M => Old x) c
@@ -5445,7 +5446,7 @@ private theorem spectral_tangent_trivialization {c x : M} (hx : Anchored c x) (v
   calc
     _ = mvfderiv IM (extChartAt IM c) x v := DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec v
     _ = t.continuousLinearMapAt ℝ x v := DFunLike.congr_fun eq.symm v
-    _ = _ := t.continuousLinearMapAt_apply_of_mem (spectral_tangent_base hx) v
+    _ = _ := t.continuousLinearMapAt_apply_of_mem ℝ (spectral_tangent_base hx) v
 
 private theorem spectral_tangent_change {a c x : M} (ha : Anchored a x) (hc : Anchored c x)
     (v : TangentSpace IM x) :
@@ -8845,6 +8846,7 @@ end OriginalNominalPacket
 end ReachedTime
 
 section MeasuredMaterialNodes
+set_option quotPrecheck false
 
 variable {S Y : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
@@ -8854,6 +8856,11 @@ local notation "tangAt" => (chart_tangent_equiv hx).choose
 local notation "tenAt" => originalChartTensorEquiv j hx
 local notation "pullAt" a:arg => (a : StrongDual ℝ Model).comp (tangAt).toContinuousLinearMap
 
+
+private theorem roomChartTensorMixed (Q : Old x) (a v : StrongDual ℝ Model) :
+    mixedStressCovector j a v (pencilChartEquiv j hx Q) =
+      originalPolarRow x (pullAt a) (pullAt v) Q :=
+  originalChartTensorEquiv_mixed j hx Q a v
 
 /-- The two finite coordinate models label the same original tensor at the
 overlap point. Continuity is taken between the two finite-dimensional
@@ -9041,7 +9048,7 @@ theorem originalMixedChartDemand_original (A V : StrongDual ℝ (TangentSpace IM
     intro v
     change u ((tangAt).symm (tangAt v))=u v
     rw [(tangAt).symm_apply_apply]
-  have compare := originalChartTensorEquiv_mixed j hx Q
+  have compare := roomChartTensorMixed j hx Q
     (A.comp (tangAt).symm.toContinuousLinearMap) (V.comp (tangAt).symm.toContinuousLinearMap)
   simp only [pull] at compare
   exact compare
@@ -9102,7 +9109,8 @@ theorem movingOriginalMixedRead_chart {Z X S₂ Y₂ : Type*}
   have point : E y (tenAt Q)=t₂ Q :=
     (congrArg (fun e : S≃L[ℝ] S₂ => e (tenAt Q)) center).trans (originalStressChartChange_original j hx j₂ hx₂ Q)
   have corr : T₂ Δ=originalPolarRow x A V (t₂.symm Δ) := by
-    simpa only [t₂.apply_symm_apply] using originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ)
+    exact (congrArg (fun d => T₂ d) (t₂.apply_symm_apply Δ).symm).trans
+      (originalMixedChartDemand_original j₂ hx₂ A V (t₂.symm Δ))
   change γ (fderiv ℝ G y η (E y (tenAt Q)))=
     β (fderiv ℝ F (φ y) (fderiv ℝ φ y η) (tenAt Q))-T₂ Δ at old
   simpa only [point,corr] using old
@@ -9173,11 +9181,13 @@ theorem full_table_original_sample (metric : S≃L[ℝ] StrongDual ℝ S) (e : B
   apply Prod.ext
   · funext i k
     have h := originalChartTensorEquiv_position j hx e ((tenAt).symm (left k)) v i
-    simpa only [(tenAt).apply_symm_apply] using h
+    rw [show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] at h
+    exact h
   · funext i k
     change _ = metricRowCoefficient metric rowOp (mixedStressCovector j a v)
       (rowJet (tangAt ((tangAt).symm (e i))) (tenAt ((tenAt).symm (left k))))
     rw [(tangAt).apply_symm_apply,(tenAt).apply_symm_apply]
+    rfl
 
 /-- Transport of the actual ordinary mixed equations to intrinsic cotangents
 and tensors. The signed margin scales with the norm of the input tensor in
@@ -9217,7 +9227,7 @@ theorem source_sample_original_signed_rows
           rw [map_smul,map_smul,smul_eq_mul]
         _ = _ := by
           rw [unitRep]
-          exact originalChartTensorEquiv_mixed j hx Q a a
+          exact roomChartTensorMixed j hx Q a a
     change r*length<sg*originalPolarRow x angle angle Q
     rw [← eval]
     calc
@@ -9226,7 +9236,7 @@ theorem source_sample_original_signed_rows
       _ = _ := by ring
   · intro k P member
     have killed : right k∈(normedMixedStressPencil j rowOp a).ker := physical.1 k
-    exact (originalChartTensorEquiv_mixed j hx P a (right k)).symm.trans
+    exact (roomChartTensorMixed j hx P a (right k)).symm.trans
       ((mem_normedMixedStressPencil_ker_iff j rowOp a (right k)).mp killed _ member)
   · intro k
     have hleft := physical.2.1 k
@@ -9237,10 +9247,10 @@ theorem source_sample_original_signed_rows
       ext t
       change v ((tangAt).symm (tangAt t))=v t
       rw [(tangAt).symm_apply_apply]
-    have mixed := originalChartTensorEquiv_mixed j hx (actual k) a w
+    have mixed := roomChartTensorMixed j hx (actual k) a w
     rw [back] at mixed
     rw [←mixed]
-    simpa only [actual,(tenAt).apply_symm_apply] using hleft.2 w
+    simpa only [actual,show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] using hleft.2 w
   · change (openedRightTable _,openedRightTable _)=_
     have each (k : Fin 2) : fullShapeJetTable j metric e (rowOp,rowJet) a (right k) left=tables k :=
       full_table_original_sample j hx metric e rowOp rowJet a (right k) left
@@ -9262,9 +9272,9 @@ theorem original_sample_metric_row_eq
   · intro h
     ext s
     obtain ⟨Q,rfl⟩ := (tenAt).surjective s
-    exact (h Q).trans (originalChartTensorEquiv_mixed j hx Q a v).symm
+    exact (h Q).trans (roomChartTensorMixed j hx Q a v).symm
   · intro h Q
-    exact (DFunLike.congr_fun h (tenAt Q)).trans (originalChartTensorEquiv_mixed j hx Q a v)
+    exact (DFunLike.congr_fun h (tenAt Q)).trans (roomChartTensorMixed j hx Q a v)
 
 
 /-- Both real matrices of an ordinary node expressed on original material
@@ -9466,7 +9476,7 @@ theorem installed_high_named_transpose
     rightNull,?_,rightInd,actualInd,normal,?_,?_⟩
   · rw [pairStructuredReading_prod]
     simp only [tt]
-  · rwa [←originalChartTensorEquiv_mixed j hx stress a a]
+  · rwa [←roomChartTensorMixed j hx stress a a]
   · intro k
     change tenAt ((tenAt).symm (source k))∈C₁.ker ∧
       ∀ v,mixedStressCovector j a v (tenAt ((tenAt).symm (source k)))=0
@@ -9516,13 +9526,13 @@ theorem original_named_projection_differential
     (a v : StrongDual ℝ Model) (u : Model) (Q : S) (null : Q∈(row y).ker) :
     let proj := fun z => metricKernelProjection (met z) (row z)
     let read := namedMixedStressRow j (met y) (row y) a v
-    -originalPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))=
+    (-originalPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))) =
       ∑ l,read l*(fderiv ℝ row y u Q) l := by
   intro proj read
   have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
     positive onto inside u Q null
-  have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
-  rw [(tenAt).apply_symm_apply] at polar
+  have polar := roomChartTensorMixed j hx ((tenAt).symm (fderiv ℝ proj y u Q)) a v
+  rw [show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] at polar
   calc
     _ = -mixedStressCovector j a v (fderiv ℝ proj y u Q) := congrArg (fun w : ℝ => -w) polar.symm
     _ = metricRowCoefficient (met y) (row y) (mixedStressCovector j a v) (fderiv ℝ row y u Q) := by
@@ -9568,8 +9578,8 @@ theorem original_normal_mean_sample_readings
     have null : Q∈(row y).ker :=
       metricKernelProjection_mem (met y) (positive y inside) (row y) (onto y inside) (tenAt A)
     have killed := (mem_normedMixedStressPencil_ker_iff j (row y) a (right k)).mp (physical.1 k) Q null
-    have polar := originalChartTensorEquiv_mixed j hx ((tenAt).symm Q) a (right k)
-    rw [(tenAt).apply_symm_apply] at polar
+    have polar := roomChartTensorMixed j hx ((tenAt).symm Q) a (right k)
+    rw [show pencilChartEquiv j hx = (tenAt) from rfl,(tenAt).apply_symm_apply] at polar
     exact polar.symm.trans killed
   · intro k f₁
     exact named_full_transpose_iff j hx (met y) (positive y inside) (row y) (onto y inside)
