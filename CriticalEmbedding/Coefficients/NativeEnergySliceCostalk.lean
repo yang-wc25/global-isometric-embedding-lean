@@ -97,6 +97,10 @@ private theorem residual_on_open_rank {P T X Y I : Type*}
   obtain ⟨i,stop⟩ := (eq p hp).mpr zero
   exact stop (all i)
 
+private theorem withRetainedMark {A : Type*} {P Q T : Prop} {H : A → Prop}
+    (src : P ∧ ∃ a, H a) (closed : Q) (use : P → ∀ a, H a → Q → T) : T :=
+  src.2.elim fun a hit => use src.1 a hit closed
+
 private theorem withFrameGerms {B I K E O : Type*}
     {Z : B → I → K → E → Type*}
     {U V : ∀ b i k e, Z b i k e → O → Type*}
@@ -278,6 +282,62 @@ private theorem sphereSliceBridge {Y I : Type}
     (rankOpen.preimage continuous_subtype_val) hr
     (fun x => test x.val) criterion (fun p hp => eq p hp)
 
+-- Keep the polynomial, projector and stress-frame systems opaque during
+-- the elimination of the two residual charts and their dependent proofs.
+private theorem sphereSliceReadAtMark {I Mark BasisTag Index ChartSpace FrameType Y : Type}
+    [NormedAddCommGroup ChartSpace] [NormedSpace ℝ ChartSpace] [FiniteDimensional ℝ ChartSpace]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (hR : ∀ i, 0 < R i) (closed : IsClosed badSet)
+    (G : Set SliceHost) (H : Set (SliceHost × (J → U))) (w : ↥SliceSmall)
+    (f : C(↥SliceSmall, ↥SliceLarge))
+    (pres : MapsTo f (Subtype.val ⁻¹' G) (Subtype.val ⁻¹' H))
+    (g : Germ (Subtype.val ⁻¹' G) (Subtype.val ⁻¹' H) w (f w))
+    (fg : g.f = (f : ↥SliceSmall → ↥SliceLarge)) (fp : ∀ u : ↥SliceSmall, (f u).val = (u.val,0))
+    (slice : ∀ x : SliceHost, x ∈ G ↔ (x,(0 : J → U)) ∈ H)
+    (rank : Set (L → V)) (rankOpen : IsOpen rank) (hr : w.val.val ∈ rank)
+    (test : (L → V) → (J → U) → I → Prop)
+    (criterion : ∀ (x : SliceHost) (t : J → U), (x,t) ∈ H ↔ x.val ∈ rank ∧ ∀ i, test x.val t i)
+    (hitRoot : Mark → Prop) (mark : Mark) (hit : hitRoot mark)
+    (source : BasisTag → Index → Set ChartSpace) (readMark : BasisTag → Index → ChartSpace → Mark)
+    (frame : ChartSpace → FrameType → Prop) (dimension : ℕ)
+    (equation : BasisTag → Index → FrameType →
+      ((EnergyTangentProduct w.val.val × (J → U)) × ChartSpace) → Y)
+    {extra : ∀ (b : BasisTag) (i : Index) (k : ChartSpace) (r : FrameType)
+      (Z : RegularProjectionGerm (equation b i r) (0,0) k)
+      (O : Set (EnergyTangentProduct w.val.val × (J → U)))
+      (_ : ResidualCoordinates Z.residual (0,0) O)
+      (_ : ResidualCoordinates (fun t => Z.residual (t,0)) 0
+        ((fun t => (t,(0 : J → U))) ⁻¹' O)), Prop}
+    {unique : ∀ (b : BasisTag) (i : Index) (k : ChartSpace) (r : FrameType),
+      RegularProjectionGerm (equation b i r) (0,0) k → EnergyTangentProduct w.val.val × (J → U) → Prop}
+    (charts : ∃ (b : BasisTag) (i : Index) (k : ChartSpace) (r : FrameType)
+      (Z : RegularProjectionGerm (equation b i r) (0,0) k)
+      (O : Set (EnergyTangentProduct w.val.val × (J → U)))
+      (B : ResidualCoordinates Z.residual (0,0) O)
+      (A : ResidualCoordinates (fun t => Z.residual (t,0)) 0 ((fun t => (t,(0 : J → U))) ⁻¹' O)),
+      k ∈ source b i ∧ frame k r ∧ IsOpen O ∧ (0,0) ∈ O ∧
+      ContDiffOn ℝ ∞ Z.mark O ∧ ContDiffOn ℝ ∞ Z.residual O ∧
+      Module.finrank ℝ Z.read.toLinearMap.ker = dimension ∧ readMark b i (Z.mark (0,0)) = mark ∧
+      (∀ p ∈ O, ((∃ j, ¬test (energyHemisphereFamily R w.val.val p.1) p.2 j) ↔ Z.residual p = 0) ∧
+        unique b i k r Z p) ∧ extra b i k r Z O B A) :
+    ∃ (v : Mark) (b : BasisTag) (i : Index) (k : ChartSpace) (r : FrameType)
+      (Z : RegularProjectionGerm (equation b i r) (0,0) k),
+      hitRoot v ∧ k ∈ source b i ∧ readMark b i k = v ∧ frame k r ∧
+      Module.finrank ℝ Z.read.toLinearMap.ker = dimension ∧
+      (∀ (N : Neighborhood w) (N' : Neighborhood (f w)),
+        ∃ (S : Set ↥SliceSmall) (T : Set ↥SliceLarge), IsOpen S ∧ w ∈ S ∧ S ⊆ N.val ∧
+          IsOpen T ∧ f w ∈ T ∧ T ⊆ N'.val ∧ ∃ cut : MapsTo f S T,
+          ∀ j, IsIso ((integral j).map (NormalSlicePatches.onPatch f pres cut))) ∧
+      costalkReadAt g ↥(Z.read.toLinearMap.ker) := by
+  refine withFrameGerms charts ?_
+  intro b i k r Z O B A cert
+  have tail := cert.2.2.2.2.2.2
+  have marked := (congrArg (readMark b i) Z.mark_at).symm.trans tail.2.1
+  exact ⟨mark,b,i,k,r,Z,hit,cert.1,marked,cert.2.1,tail.1,
+    sphereSliceBridge (Y := ↥(Z.read.toLinearMap.ker)) R badSet hR closed
+      G H w f pres g fg fp slice Z.residual O B A cert.2.2.1 cert.2.2.2.1 rank rankOpen hr
+      test criterion (fun p hp => (tail.2.2.1 p hp).1)⟩
+
 end SphereSliceBridge
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -446,33 +506,24 @@ private theorem retained_open_read_at_mark
     (q : ↥RetainedSmall) (rank : allFourRankThree q.val.val)
     (mark : Marks) (hit : AtMark q.val.val 0 mark) (lc : IsClosed LargeBad) :
     openReadData q := by
-  classical
-  let a : SphereFam := q.val
-  refine withFrameGerms
-    (full_energy_discriminant_slice_with_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a metric
-      hn inj κ frames hR hf hsol 0 q.property mark hit) ?_
-  intro basis₁ idx k₀ fr Z O B A cert
-  have atChart := cert.1
-  have data := cert.2.1
-  have op := cert.2.2.1
-  have ctr := cert.2.2.2.1
-  have tail := cert.2.2.2.2.2.2
-  have dim := tail.1
-  have record := tail.2.1
-  have equations := tail.2.2.1
-  let F := Z.residual
-  refine ⟨mark,basis₁,idx,k₀,fr,Z,hit,atChart,?_,data,dim,?_⟩
-  · exact (congrArg (chartMark (SparseIntegerCharacters.oldRows z) basis₁ idx.pivot) Z.mark_at).symm.trans record
-  exact sphereSliceBridge (L := OldLine n) (J := J)
+  exact sphereSliceReadAtMark (L := OldLine n) (J := J)
     (V := EnergyColumnSpace (Nrm x)) (U := Old x →L[ℝ] Nrm x)
-    (Y := ↥(Z.read.toLinearMap.ker)) (I := Angles)
+    (I := Angles) (Mark := Marks) (ChartSpace := Mod) (FrameType := Fr) (Y := Fin (2*n-1) → ℝ)
+    (BasisTag := Module.Basis (Fin (n-1)) ℝ (Nrm x))
+    (Index := ProjectorChartIndex n (n-1) (Nrm x))
     R LargeBad hR lc SmallG LargeG q (smallToBig).hom
     (fun _ hg => hg) (nativeGerm q) rfl (fun _ => rfl) (fun _ => Iff.rfl)
-    F O B A op ctr {v | allFourRankThree v}
-    (isOpen_allFourRankThree (V := Nrm x) n) rank
+    {v | allFourRankThree v} (isOpen_allFourRankThree (V := Nrm x) n) rank
     (fun v t i => Surjective (Compression v t i)) (fun _ _ => Iff.rfl)
-    (fun p hp => (equations p hp).1)
+    (fun y => AtMark q.val.val 0 y) mark hit
+    (fun basis₁ idx => (originalProjectorChart (SparseIntegerCharacters.oldRows z) basis₁ idx).source)
+    (fun basis₁ idx => chartMark (SparseIntegerCharacters.oldRows z) basis₁ idx.pivot)
+    (fun k fr => FrData k fr) (n+1-n/20)
+    (fun basis₁ idx fr => spherePolynomialEquation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) «D» raw z sf ds x s c b R q.val basis₁ idx.pivot fr)
+    (full_energy_discriminant_slice_with_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q.val metric
+      hn inj κ frames hR hf hsol 0 q.property mark hit)
 
 /-- In every degree the actual map between retained costalks is read as
 the identity in the common normal pair. The normal dimension is the one
@@ -495,14 +546,15 @@ theorem retained_energy_slice_read_with_frame_and_open
       patches q ∧ ∀ k,∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair Z.read.toLinearMap.ker))
         (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair Z.read.toLinearMap.ker)),
         ∀ v,lIso ((nativeGerm q).push k v) = sIso v := by
-  obtain ⟨rank,mark,hit⟩ := retained_missing_mark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R inj q bad
-  have lc := isClosed_energyExceptional (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric
-    hn inj κ frames hR hf hsol
-  exact retained_open_read_at_mark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-    metric hn inj κ frames hR hf hsol q rank mark hit lc
+  exact withRetainedMark (T := openReadData q)
+    (retained_missing_mark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R inj q bad)
+    (isClosed_energyExceptional (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric
+      hn inj κ frames hR hf hsol)
+    (retained_open_read_at_mark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+      metric hn inj κ frames hR hf hsol q)
 
 theorem retained_energy_slice_read_with_frame
     (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
@@ -593,4 +645,3 @@ theorem retained_energy_slice_bijective
 #print axioms retained_energy_slice_bijective
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
-
