@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeWindowPriceBook
+import CriticalEmbedding.Endpoint.NativeInstalledRowErrors
 
 /-! Terminal validity on the elected chart. Coefficient, projection
 and mask prices are fixed before the graph response, its source
@@ -7,6 +8,11 @@ initial occurrence charge stays the pointwise one chosen before
 holding the rotation. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -30,22 +36,76 @@ open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline
 open Installation.ElectedHarmonics Stress Matrix
 open scoped AtlasParameterInstances
 
-private local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-private local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
-  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
-  (D : NativeInventory (IM n) M n pos) {Ord : Type*} {Nmin : Fin 2 → ℕ}
-local notation "Ax" => Fin (D.beforePulse+1)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+private theorem explicitWindow_phase_pull {X : Type*} {m q t : ℕ}
+    (data : Recipe X m q) (inv : Eu t → X) (Φ : X → Fin (m+1) → ℝ)
+    (ordinary : ∀ j x, data.phase j x = Φ x j.castSucc)
+    (pulse : ∀ x, data.pulsePhase x = Φ x (Fin.last m)) :
+    (fun i => (fun x => Φ x i) ∘ inv) = terminalHistoryPhase data inv := by
+  funext i
+  refine Fin.lastCases (motive := fun a => (fun x => Φ x a) ∘ inv = terminalHistoryPhase data inv a)
+    ?_ (fun j => ?_) i
+  · rw [terminalHistoryPhase, Fin.lastCases_last]
+    exact funext fun x => (pulse (inv x)).symm
+  · rw [terminalHistoryPhase, Fin.lastCases_castSucc]
+    exact funext fun x => (ordinary j (inv x)).symm
+
+private theorem explicitWindow_size_pull {X : Type*} {m q t p : ℕ}
+    (data : Recipe X m q) (cols : InitialColumns X (p+(m+1)) m q)
+    (pre : State X (p+(m+1))) (rp : OldWidth) (inv : Eu t → X)
+    (unit : data.pulseAmplitude = (fun _ => 1)) :
+    let rad := fun x : X => ‖pulseK data cols pre (x,(rp:ℝ)⁻¹*data.pulsePhase x)‖
+    let paid (i : Fin (m+1)) : X → ℝ := Fin.lastCases rad data.amplitude i
+    (fun i => paid i ∘ inv) = terminalHistoryStrength data cols pre rp inv := by
+  intro rad paid
+  funext i
+  refine Fin.lastCases (motive := fun a => paid a ∘ inv = terminalHistoryStrength data cols pre rp inv a)
+    ?_ (fun j => ?_) i
+  · funext x
+    simp only [paid, Function.comp_apply, terminalHistoryStrength, Fin.lastCases_last, unit, one_mul] <;> rfl
+  · simp only [paid, terminalHistoryStrength, Fin.lastCases_castSucc] <;> rfl
+
+universe uOrd
 
 private theorem price_reserve_positive (B a : ℝ) (ha : 0<a) (j : ℕ) :
     0<(ordinaryReserves B a j).2 := by
   induction j with
   | zero => exact ha
   | succ j ih => exact half_pos ih
+
+-- A chart reads the spare and each measured column at the same index.
+private theorem explicitAxesPaid {X : Type*} {t p m q J : ℕ}
+    (post : FiniteInstallationFamily.State (Eu t) p)
+    (cols : InitialColumns X p m q) (inv : Eu t → X)
+    (bank : InitialColumns (Eu t) p m q)
+    (spare : cols.spare ∘ inv = bank.spare)
+    (measured : ∀ i, cols.measured i ∘ inv = bank.measured i)
+    (extra : Fin q → Eu t → Eu p)
+    (r : OldWidth) (U S : Set (Eu t)) (seen : S ⊆ U) (R : ℝ)
+    (rows : ∀ i, ContDiffOn ℝ ∞ (post.read (ordinaryInventory bank extra i)) U ∧
+      WeightedJetBound J r U (post.read (ordinaryInventory bank extra i)) R ∧
+      ∀ x ∈ U, post.read (ordinaryInventory bank extra i) x ∈ firstJetNormal (fderiv ℝ post.F x)) :
+    ∀ i : Fin (m+1), JetBudget J r U S (post.read (packetNamedSeed cols i ∘ inv)) R := by
+  have paid := native_named_inventory_price (J := J) post bank extra r U S seen R rows
+  intro i
+  have same : packetNamedSeed cols i ∘ inv = packetNamedSeed bank i := by
+    refine Fin.lastCases (motive := fun a => packetNamedSeed cols a ∘ inv = packetNamedSeed bank a)
+      ?_ (fun j => ?_) i
+    · simpa only [packetNamedSeed, Fin.lastCases_last] using spare
+    · simpa only [packetNamedSeed, Fin.lastCases_castSucc] using measured j
+  rw [same]
+  exact paid i
+
+-- Rescaling only needs the previous-width budget on the image of the observations.
+private theorem explicitSlowJets {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {t J : ℕ} (S U : Set (Eu t)) (f : Eu t → X) (c : Eu t)
+    (s r : OldWidth) (fit : (s:ℝ) ≤ r) (R : ℝ)
+    (paid : JetBudget (J+1) r U ((fun y : Eu t => c+(s:ℝ) • y) '' S) f R) :
+    positiveJets J S (fun y => f (c+(s:ℝ) • y)) (((s:ℝ)/(r:ℝ))*R) :=
+  previous_width_positiveJets J S f c s r fit R paid.2.1
+    (fun i hi y hy => paid.2.2 (i+1) (Nat.succ_le_succ hi) _ ⟨y,hy,rfl⟩)
 
 private theorem chart_price_congr {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {J n : ℕ} {O S : Set (Eu n)} {f g : Eu n → X} {width : OldWidth} {R : ℝ}
@@ -56,50 +116,123 @@ private theorem chart_price_congr {X : Type*} [NormedAddCommGroup X] [NormedSpac
   rw [((same.eventuallyEq_of_mem (opened.mem_nhds (seen hy))).iteratedFDeriv ℝ j).eq_of_nhds]
   exact paid.2.2 j hj y hy
 
-/-- A common price book validates every later pulse graph and material
-Fourier table. The terminal ratio pays the individual normalized
-derivative price. The zeroth-order payment uses the pre-held cap. -/
-theorem explicit_ratio_installed_window
-    (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : D.Inputs → M → ℝ)
-    (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
-    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (dcut ds σ : Site → M → ℝ)
-    (hsf : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf j)) (hds : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds s))
-    (hd : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (dcut s))
-    (outer : ∀ s, tsupport (dcut s)⊆interior {x | ds s x=1})
-    (inner : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (σ s) ∧ range (σ s)⊆Icc 0 1)
-    (layer : ∀ s, tsupport (dcut s)⊆interior {x | σ s x=1} ∧ tsupport (σ s)⊆interior {x | ds s x=1})
-    (ψ : (g : Group) → SmoothPartitionOfUnity (Fin 2) (IM n) M
-      (typeSites (fun s => tsupport (ds s)) upperSiteLabel (fundedReceiver D.name) g.1))
-    (sub : ∀ g, (ψ g).IsSubordinate (goodCopy (fun s => tsupport (ds s)) upperSiteLabel D.name g))
-    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (mix : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
-    (ε strength : ℝ) (hstrength : 1≤strength) (weights : Fin k → M → ℝ)
-    (P : M → Eu d) (hP : ∀ x,Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) P x))
-    (weak : Fin k → M → Eu d) (hn : ∀ i x, weights i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
-    (hw : ∀ i x, |weights i x|≤1) (unit : ∀ i x, weights i x≠0 → Inner.inner ℝ (weak i x) (weak i x)=1)
+private theorem explicitWindow_mask_smooth {A B : Type*} {t : ℕ}
+    (U : Set (Eu t)) (f : A → Eu t → ℝ) (g : B → Eu t → ℝ)
+    (hf : ∀ i, ContDiffOn ℝ ∞ (f i) U) (hg : ∀ i, ContDiffOn ℝ ∞ (g i) U) :
+    ∀ j, ContDiffOn ℝ ∞ (Sum.elim f g j) U := by
+  intro j
+  cases j with
+  | inl i => exact hf i
+  | inr i => exact hg i
+
+private abbrev explicitWindow_paid {Reg Lab Donor Copy : Type*}
+    [Fintype Lab] [Fintype Donor] [Fintype Copy] {t p q : ℕ}
+    (v : Window Reg Lab Donor Copy t p q) : Prop :=
+  (∀ y∈v.domain, ∀ i j, y∈tsupport (v.main.mask i ∘ v.point) → y∈tsupport (v.b j) →
+    ∀ u, Inner.inner ℝ (v.main.transport i (v.point y) u) (v.donorColumn j y)=0) ∧
+  (∀ evt y, y∈v.domain → v.main.amplitude v.receiverSize evt (v.point y)≠0 →
+    ∑ c, v.plan.partition evt c (v.point y)=1) ∧
+  (∀ evt c y, y∈v.domain → v.plan.partition evt c (v.point y)*v.main.amplitude v.receiverSize evt (v.point y)≠0 →
+    (v.plan.scheme evt c).Firsts (fun j => v.donorFirst j (v.point y))
+      (v.main.firstLeft v.receiverFirst evt (v.point y)) (v.main.firstRight v.receiverFirst evt (v.point y))
+      (v.main.angularFirst evt (v.point y)) (v.plan.shiftFirst evt c (v.point y))
+      (v.plan.baseFirst evt c (v.point y)) (v.plan.stepFirst evt c (v.point y))) ∧
+  (∀ j y, y∈v.domain → v.b j y*(v.C-v.donorStrength j y)=0)
+
+private theorem explicitWindow_transfer {X Y : Type*} (P : X → Y → Prop)
+    {x x' : X} {y y' : Y} (hx : x = x') (hy : y = y') (h : P x y) : P x' y' :=
+  (congrArg (fun a => P a y') hx).mp ((congrArg (P x) hy).mp h)
+
+-- The pre-held cap and the later derivative price pay different fields.
+private theorem explicitWindow_charge_bounds {Reg Lab Donor Copy : Type*}
+    [Fintype Lab] [Fintype Donor] [Fintype Copy] {t p q : ℕ}
+    (w : Window Reg Lab Donor Copy t p q) (J : ℕ) (K U : Set (Eu t))
+    (initial : MainPacket.Event Lab p → ℝ)
+    (inK : MapsTo w.point w.observations K)
+    (paid : ∀ e : w.plan.Entry, JetBudget (J+1) (w.amplitudeWidth e) U K
+      (w.plan.slowCharge (w.main.amplitude w.receiverSize) e) (w.amplitudePrice e))
+    (height : ∀ e : w.plan.Entry, ∀ x ∈ K,
+      |w.plan.slowCharge (w.main.amplitude w.receiverSize) e x| ≤ initial e.1) :
+    (∀ e, ContDiffOn ℝ (J+1:ℕ) (w.plan.slowCharge (w.main.amplitude w.receiverSize) e) U) ∧
+    (∀ e x, x ∈ w.point '' w.observations →
+      |w.plan.slowCharge (w.main.amplitude w.receiverSize) e x| ≤ initial e.1) ∧
+    (∀ e j, 1 ≤ j → j ≤ J+1 → ∀ x ∈ w.point '' w.observations,
+      (w.amplitudeWidth e:ℝ)^j *
+        ‖iteratedFDeriv ℝ j (w.plan.slowCharge (w.main.amplitude w.receiverSize) e) x‖ ≤ w.amplitudePrice e) :=
+  ⟨fun e => (paid e).1,
+    fun e x hx => height e x (inK.image_subset hx),
+    fun e j _ hj x hx => (paid e).2.2 j hj x (inK.image_subset hx)⟩
+
+-- Compare the two fixed insertion maps while the label type is still abstract.
+private theorem explicitWindow_native_cover {Reg Ord Res Ax Mode Site : Type*} {n m N : ℕ}
+    (H : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n)) (J : ℕ)
+    (mask coef : Label H → ℝ) (proj C inversePrice : ℝ)
+    (slots : ↥H.residual → Bool × Fin 2 → ℝ) (cov : MainPacket.Event (Label H) N → ℝ)
+    (r : OldWidth) (w : Window Reg (Label H) (Fin m) (Fin 2) n N N)
+    (hmain : w.mainPrices = nativeMainPrices H r mask slots C proj J N m)
+    (htan : w.tangentPrices = nativeTangentPrices (n:=n) r cov inversePrice)
+    (hold : w.oldPrice = C) (hcol : ∀ j, w.columnPrice j = C)
+    (hcoef : ∀ i, w.coeffPrice i = coef i.1*w.mainPrices.mask i.1*w.mainPrices.accel i.1)
+    (herr : ∀ i, w.mainError i = (2:ℝ)^J*w.mainPrices.transport i.1)
+    (hdonor : ∀ j, w.donorError j = (2:ℝ)^J*C) :
+    (explicitWindowPrices H J m N mask coef proj C inversePrice slots cov).Covers w :=
+  explicitWindowPrices_covers H J m N mask coef proj C inversePrice slots cov r w
+    hmain htan hold hcol hcoef herr hdonor
+
+-- The graph estimates need only the abstract recipe, its chart prices, and
+-- the four payment identities. The inventory is instantiated once, below.
+set_option autoImplicit false in
+set_option cleanup.letToHave false in
+set_option Elab.async false in
+private theorem explicitWindow_core
+    {n d m k : ℕ} {M Reg Ord Res Mode Site Src : Type*}
+    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [Fintype Reg]
+    (data : Recipe M m k) (strength : ℝ) (hstrength : 1≤strength)
+    (P : M → Eu d) (hP : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) P x))
+    (weak : Fin k → M → Eu d) (hn : ∀ i x, data.weight i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
+    (hw : ∀ i x, |data.weight i x| ≤ 1)
+    (unit : ∀ i x, data.weight i x≠0 → Inner.inner ℝ (weak i x) (weak i x)=1)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (K U : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen U) (seen : K⊆U) (chart : U⊆e.target)
-    (debit : SlowDebit.FourPartData Ord (OldLabel n) Ax (PublicMode n) Site (Eu n))
-    (J : ℕ) (B a C : ℝ) (ha : 0<a) (hC : 0≤C) :
+    (four : SlowDebit.FourPartData Ord Res (Fin (m+1)) Mode Site (Eu n))
+    (plan : CopyPlan (MainPacket.Event (Label four) (d+(m+1))) (Fin m) (Fin 2) n)
+    (J : ℕ) (B a C : ℝ) (ha : 0<a) (hC : 0≤C)
+    (orig : Label four → Eu n → ℝ)
+    (phasesRegular : ∀ i, ContDiffOn ℝ ∞ (orig i) U)
+    (cut : ∀ i : MasterEntry four, ContDiffOn ℝ ∞ (four.cutoff i.2.1) U)
+    (res : ∀ i : ↥four.residual, ContDiffOn ℝ ∞ (four.residualMask i) U)
+    (table : Src → TerminalFourierData Reg Res Mode (Eu n)
+      (fun x => normalSpace (I:=IM n) P (e.symm x)))
+    (phaseEq : ∀ (source : Src)
+      (L : ∀ x : Eu n, WithLp 2 (Eu (m+1) × normalSpace (I:=IM n) P (e.symm x)) →ₗᵢ[ℝ] Eu (d+(m+1))),
+      (carriedMainPacket (table source) four L id).phase = orig)
+    (Φ : M → Fin (m+1) → ℝ)
+    (ordinaryAt : ∀ j x, data.phase j x = Φ x j.castSucc)
+    (pulseAt : ∀ x, data.pulsePhase x = Φ x (Fin.last m))
+    (unitPulse : data.pulseAmplitude = (fun _ => 1))
+    (ordinary : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (data.phase j))
+    (pulse : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (fund : plan.Entry → ℝ) (positive : ∀ a, 0<fund a)
+    (paymentAt : ∀ (radial : M → ℝ) (source : Src)
+      (L : ∀ x : Eu n, WithLp 2 (Eu (m+1) × normalSpace (I:=IM n) P (e.symm x)) →ₗᵢ[ℝ] Eu (d+(m+1)))
+      (physical : Eu n → Eu (d+(m+1)))
+      (start : Window Reg (Label four) (Fin m) (Fin 2) n (d+(m+1)) (d+(m+1))) (rp : OldWidth),
+      MapsTo start.point start.domain e.target →
+      explicitWindow_paid (carriedTerminalWindow (table source) four L id id
+        (fun i => (fun x => Φ x i) ∘ (e.symm : Eu n → M))
+        (fun i => Fin.lastCases (motive := fun _ => M → ℝ) radial data.amplitude i ∘ (e.symm : Eu n → M))
+        physical {start with C:=strength, plan:=plan, amplitudePrice:=fund, amplitudeWidth:=fun _ => rp})) :
     let inv := (e.symm : Eu n → M)
-    let data := innerPulseRecipe D raw z choices ρ θ ds σ ε strength weights
-    let Φ := solvedScalarFamily (nativeMeasuring D) ds (fun x i =>
-      restoredScalarList pos (fundedTorusAxis n) z choices D.name ρ θ raw i x) ε
-    let four := nativeSiteMenu D (withNativeResidualMasks D debit sf ds inv) dcut inv mix
-      (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code))
-    let N := d+(D.beforePulse+1)
-    let plan := nativeInvoicePlan (N:=N) D z choices raw inv ε (fun g c x => ψ g c x) four
-    WholePaymentFirsts D z choices raw sf dcut ds mix code (fun g c x => ψ g c x) ε Φ →
-    (∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (data.phase j)) → ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ data.pulsePhase →
-    ∀ fund : plan.Entry → ℝ, (∀ a, 0<fund a) →
+    let N := d+(m+1)
     ∃ coef : Label four → ℝ, (∀ i,0<coef i) ∧ ∃ proj>0, ∃ mask : Label four → ℝ,
     ∀ (slots : ↥four.residual → Bool × Fin 2 → ℝ) (cov initial : MainPacket.Event (Label four) N → ℝ)
-      (u : M → Eu d) (b : M → Eu (D.beforePulse+1)) (δ : ℝ)
-      (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu (D.beforePulse+1)) ∞ b)
+      (u : M → Eu d) (b : M → Eu (m+1)) (δ : ℝ)
+      (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu (m+1)) ∞ b)
       (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) u x)) (door : ProjectionDoor (n:=n) P u)
-      (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n)
-        (fun x => normalSpace (I:=IM n) P (e.symm x))) (r : Fin D.beforePulse → OldWidth)
+      (source : Src) (r : Fin m → OldWidth)
       (rp : OldWidth) (slope cap : ℝ), (rp:ℝ)≤1 → 0<slope →
-      let T := registeredTerminalFourier D source z raw inv
+      let T := table source
       let cols := actualGraphColumns data P u b δ hi door weak hn
       let F := Reference.referenceGraph u b δ
       let heights := fun i => slope*(r i:ℝ)
@@ -107,134 +240,152 @@ theorem explicit_ratio_installed_window
       let st := realize (n:=n) data cols F r heights rp μp
       let ctr := data.inChart e
       let bank := cols.inChart e
-      let pre := ordinaryPrefix (n:=n) ctr bank (F ∘ inv) r heights D.beforePulse
+      let pre := ordinaryPrefix (n:=n) ctr bank (F ∘ inv) r heights m
       let post := pulseStep (n:=n) ctr bank pre rp μp
       let menu := ordinaryInventory bank (fun j x => ctr.weight j x • bank.weak j x)
-      ∀ doors : ∀ i≤D.beforePulse, ProjectionDoor (n:=n) (st i).F (st (i+1)).F,
-        (st D.beforePulse).InChart pre e U → (st (D.beforePulse+1)).InChart post e U →
+      ∀ doors : ∀ i≤m, ProjectionDoor (n:=n) (st i).F (st (i+1)).F,
+        (st m).InChart pre e U → (st (m+1)).InChart post e U →
         ContDiffOn ℝ ∞ pre.F U → ContDiffOn ℝ ∞ post.F U →
         JetBudget (J+1) rp U U (PulseStageMetricBudget.oldError post.F slope (pulseFittedArray ctr bank pre rp μp)) cap →
         WeightedJetBound (J+2) rp U (fderiv ℝ post.F) C →
-        (∀ x∈U, fderiv ℝ post.F x∈firstJets (ordinaryReserves B a (D.beforePulse+1)).1
-          (ordinaryReserves B a (D.beforePulse+1)).2) →
+        (∀ x∈U, fderiv ℝ post.F x∈firstJets (ordinaryReserves B a (m+1)).1
+          (ordinaryReserves B a (m+1)).2) →
         (∀ j, ContDiffOn ℝ ∞ (post.read (menu j)) U ∧ WeightedJetBound (J+1) rp U (post.read (menu j)) C ∧
           ∀ x∈U, post.read (menu j) x∈firstJetNormal (fderiv ℝ post.F x)) →
         let L := fun x => realizedTerminalSplit data P u b δ hu hb hi door weak hn hw unit r heights rp μp doors (inv x)
-        let physical := (st (D.beforePulse+1)).F ∘ inv
+        let physical := (st (m+1)).F ∘ inv
         let phase := terminalHistoryPhase data inv
-        let size := terminalHistoryStrength data cols (st D.beforePulse) rp inv
+        let size : Fin (m+1) → Eu n → ℝ := terminalHistoryStrength data cols (st m) rp inv
         let main := carriedMainPacket T four L id
         let charges := plan.slowCharge (main.amplitude (receivingScale four (fun i x => terminalNamedAxis (L x) i) size))
         (∀ i : plan.Entry, JetBudget (J+1) rp U K (charges i) (fund i)) →
-        (∀ i : plan.Entry,∀ x∈K,|charges i x|≤initial i.1) →
-          ∀ start : Window (Register n) (Label four) (Fin D.beforePulse) (Fin 2) n N N,
+        (∀ i : plan.Entry,∀ x∈K,|charges i x| ≤ initial i.1) →
+          ∀ start : Window Reg (Label four) (Fin m) (Fin 2) n N N,
             (∀ i : plan.Entry,(start.scale:ℝ)/(rp:ℝ)≤(1+fund i)⁻¹) →
             (start.scale:ℝ)≤rp → (start.scale:ℝ)≤1 → slope*(start.scale:ℝ)≤1 →
             IsOpen start.domain → start.observations⊆start.domain → MapsTo start.point start.domain U →
             MapsTo start.point start.observations K →
-            let a' := (ordinaryReserves B a (D.beforePulse+1)).2
-            let inversePrice := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a'^2)⁻¹ (2^(J+1)*C^2) (J+1)
-            let mprice := nativeMainPrices four rp mask slots C proj J N D.beforePulse
-            let base := {start with plan:=plan,amplitudePrice:=fund,amplitudeWidth:=fun _ => rp,
-              mainPrices:=mprice,tangentPrices:=nativeTangentPrices (n:=n) rp cov inversePrice,
-              C:=strength,t:=(start.scale:ℝ)/(rp:ℝ),μ:=slope*(start.scale:ℝ),eOld:=cap,oldPrice:=C,
-              columnPrice:=fun _ => C,coeffPrice:=fun i => coef i.1*mprice.mask i.1*mprice.accel i.1,
-              mainError:=fun i => (2:ℝ)^J*mprice.transport i.1,donorError:=fun _ => (2:ℝ)^J*C}
+            let a' := (ordinaryReserves B a (m+1)).2
+            let inversePrice := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a'^2)⁻¹ (2 ^ (J+1) * (C : ℝ) ^ 2) (J+1)
+            let mprice := nativeMainPrices four rp mask slots C proj J N m
+            let base : Window Reg (Label four) (Fin m) (Fin 2) n N N := {
+              main := start.main
+              plan := plan
+              receiverSize := start.receiverSize
+              receiverFirst := start.receiverFirst
+              donorPhase := start.donorPhase
+              donorColumn := start.donorColumn
+              donorStrength := start.donorStrength
+              lift := start.lift
+              old := start.old
+              center := start.center
+              scale := start.scale
+              domain := start.domain
+              observations := start.observations
+              mainPrices := mprice
+              tangentPrices := nativeTangentPrices (n:=n) rp cov inversePrice
+              C := strength
+              t := (start.scale:ℝ)/(rp:ℝ)
+              μ := slope*(start.scale:ℝ)
+              eOld := cap
+              oldPrice := C
+              columnPrice := fun _ => C
+              coeffPrice := fun i => coef i.1*mprice.mask i.1*mprice.accel i.1
+              mainError := fun i => (2:ℝ)^J*mprice.transport i.1
+              donorError := fun _ => (2:ℝ)^J*C
+              amplitudePrice := fund
+              amplitudeWidth := fun _ => rp }
             let w := withNativeTangentLift (carriedTerminalWindow T four L id id phase size physical base)
             (∀ (i : ↥four.residual) (c : Bool × Fin 2), JetBudget (J+1) rp U (w.point '' w.observations)
-              (post.read (fun x => graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door (inv x))
+              (post.read (fun x => graphHorizontalReader (m+1) (horizontalPolarReader P u door (inv x))
                 (if c.1 then T.sinAccel i x c.2 else T.cosAccel i x c.2))) (slots i c)) →
             (∀ o, JetBudget (J+1) rp U (w.point '' w.observations)
               (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o) (cov o)) →
             w.Valid J K U initial ∧
-              (explicitWindowPrices four J D.beforePulse N mask coef proj C inversePrice slots cov).Covers w := by
+              (explicitWindowPrices four J m N mask coef proj C inversePrice slots cov).Covers w := by
   classical
-  intro inv data Φ four N plan firsts ordinary pulse fund positive
-  let orig := fundedMaterialPhase D z raw inv four
-  have phasesRegular := fundedMaterialPhase_smooth D z raw hr four e he U chart
-  obtain ⟨coef,coefPos,coefficients⟩ := native_terminal_coefficient_prices (Reg:=Register n)
-    (Donor:=Fin D.beforePulse) (Copy:=Fin 2) (d:=N) (N:=N) J orig K U compact opened seen phasesRegular
-  have pull (g : M → ℝ) (reg : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) : ContDiffOn ℝ ∞ (g ∘ inv) U :=
-    ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono chart
-  have cut (i : MasterEntry four) : ContDiffOn ℝ ∞ (four.cutoff i.2.1) U := pull _ (hd i.2.1.val)
-  have res (i : ↥four.residual) : ContDiffOn ℝ ∞ (four.residualMask i) U :=
-    pull _ (installedOptionalMask_smooth D sf ds hsf hds i.val)
+  intro inv N
+  have coefficientOffer := native_terminal_coefficient_prices (Reg:=Reg)
+    (Donor:=Fin m) (Copy:=Fin 2) (d:=N) (N:=N) J orig K U compact opened seen phasesRegular
+  let coef := coefficientOffer.choose
+  have coefPos := coefficientOffer.choose_spec.1
+  have coefficients := coefficientOffer.choose_spec.2
   let Msk : Label four → Eu n → ℝ := Sum.elim (fun j : ↥four.residual => four.residualMask j)
     (fun j : MasterEntry four => four.cutoff j.2.1)
-  have smask (j : Label four) : ContDiffOn ℝ ∞ (Msk j) U := by
-    cases j with
-    | inl i => exact res i
-    | inr i => exact cut i
-  obtain ⟨mask,_,maskBill⟩ := fixed_packet_field_prices Msk K U compact opened seen smask (J+1)
-  let rr := ordinaryReserves B a (D.beforePulse+1)
-  have rpos : 0<rr.2 := price_reserve_positive B a ha (D.beforePulse+1)
-  obtain ⟨proj,positiveProj,packets⟩ := nativeMainPrices_valid (n:=n) (N:=N) (m:=D.beforePulse)
-    (W:=fun x => normalSpace (I:=IM n) P (e.symm x)) (Reg:=Register n) (Ord:=Ord) (Res:=OldLabel n)
-    (Ax:=Fin (D.beforePulse+1)) (Mode:=PublicMode n) (Site:=Site) J rr.1 rr.2 C rpos hC
-  refine ⟨coef,coefPos,proj,positiveProj,mask,?_⟩
+  have smask : ∀ j : Label four, ContDiffOn ℝ ∞ (Msk j) U :=
+    explicitWindow_mask_smooth U (fun j : ↥four.residual => four.residualMask j)
+      (fun j : MasterEntry four => four.cutoff j.2.1) res cut
+  have maskOffer := fixed_packet_field_prices Msk K U compact opened seen smask (J+1)
+  let mask := maskOffer.choose
+  have maskBill := maskOffer.choose_spec.2
+  let rr := ordinaryReserves B a (m+1)
+  have rpos : 0<rr.2 := price_reserve_positive B a ha (m+1)
+  have projectionOffer := nativeMainPrices_valid (n:=n) (N:=N) (m:=m)
+    (W:=fun x => normalSpace (I:=IM n) P (e.symm x)) (Reg:=Reg) (Ord:=Ord) (Res:=Res)
+    (Ax:=Fin (m+1)) (Mode:=Mode) (Site:=Site) J rr.1 rr.2 C rpos hC
+  let proj := projectionOffer.choose
+  have positiveProj := projectionOffer.choose_spec.1
+  have packets := projectionOffer.choose_spec.2
+  apply Exists.intro coef
+  apply And.intro coefPos
+  apply Exists.intro proj
+  apply And.intro positiveProj
+  apply Exists.intro mask
   intro slots cov initial u b δ hu hb hi door source r rp slope cap pulseWidth hL T cols F heights μp st ctr bank
     pre post menu doors before after preReg postReg old df gap inventory L physical phase size main charges paid height
     start terminal fit small μsmall domain obs points inK a' inversePrice mprice base w extra covBill
-  have equalPhase : main.phase=orig := carried_phase_fundedMaterialPhase D z raw inv source four L
-  have regular (i : Label four) : ContDiffOn ℝ ∞ (main.phase i) U := by
+  have equalPhase : main.phase=orig := phaseEq source L
+  have regular : ∀ i, ContDiffOn ℝ ∞ (main.phase i) U := by
     rw [equalPhase]
-    exact phasesRegular i
+    exact phasesRegular
   let S := w.point '' w.observations
-  have seenU : S⊆U := by rintro _ ⟨y,hy,rfl⟩; exact points (obs hy)
-  have seenK : S⊆K := by rintro _ ⟨y,hy,rfl⟩; exact inK hy
-  let horizontal := fun x => graphHorizontalReader (D.beforePulse+1) (horizontalPolarReader P u door (inv x))
+  have seenU : S⊆U :=
+    (show MapsTo w.point w.observations U from fun _ hy => points (obs hy)).image_subset
+  have seenK : S⊆K := inK.image_subset
+  let horizontal := fun x => graphHorizontalReader (m+1) (horizontalPolarReader P u door (inv x))
   have reads := realizedPacket_material_readings data P u b δ hu hb hi hP door weak hn hw unit r heights rp μp
     e he U opened chart post postReg rr.1 rr.2 rpos gap doors after
   let axes := fun i => post.read (packetNamedSeed cols i ∘ inv)
-  have axesPaid (i : Fin (D.beforePulse+1)) : JetBudget (J+1) rp U S (axes i) C := by
-    let all := native_named_inventory_price (J:=J+1) post bank (fun j x => ctr.weight j x • bank.weak j x)
+  have axesPaid : ∀ i : Fin (m+1), JetBudget (J+1) rp U S (axes i) C :=
+    explicitAxesPaid (t := n) (p := N) (m := m) (q := k) (J := J+1)
+      post cols inv bank rfl (fun _ => rfl) (fun j x => ctr.weight j x • bank.weak j x)
       rp U S seenU C inventory
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · simpa only [axes,packetNamedSeed,Fin.lastCases_last] using all (Fin.last D.beforePulse)
-    · simpa only [axes,packetNamedSeed,Fin.lastCases_castSucc] using all j.castSucc
   have mainPrice : w.mainPrices.Valid w.main J U w.observations w.center w.scale w.t :=
     packets rp U opened w.center w.scale w.observations w.t le_rfl seenU T four L id post postReg gap df
       reads.2.1 axes reads.1 axesPaid (fun x => (horizontal x).toContinuousLinearMap) reads.2.2.2 mask slots
       (maskBill rp pulseWidth U S Subset.rfl seenK) extra
   let bare := carriedTerminalWindow T four L id id phase size physical base
   have tangentPrice : w.tangentPrices.Valid w.tangent J U w.observations w.center w.scale w.t :=
-    nativeTangentPrices_valid (J:=J) bare (st (D.beforePulse+1)) post e he U opened chart after postReg
+    nativeTangentPrices_valid (J:=J) bare (st (m+1)) post e he U opened chart after postReg
       domain obs points rp fit le_rfl rr.1 rr.2 C rpos hC gap df cov covBill
   have ht : (start.scale:ℝ)/(rp:ℝ)≤1 := (div_le_one rp.property).mpr fit
-  have budget := realized_window_old_shape_rows data P u b δ hu hb hi door weak hn hw unit r rp slope hL e he U opened
+  have budget := realized_window_old_shape_rows (J:=J) data P u b δ hu hb hi door weak hn hw unit r rp slope hL e he U opened
     chart ordinary pulse T four id id base rfl fit domain obs points ht cap C doors before after preReg postReg old inventory mainPrice
   have geom := realizedTerminalWindow_geometry data P u b δ hu hb hi door weak hn hw unit r heights rp μp e he U opened
     chart post B a ha postReg gap T four id id base points doors after
-  have background := native_window_old_prices (J:=J) base (st (D.beforePulse+1)) post e he U opened chart after postReg
+  have background := native_window_old_prices (J:=J) base (st (m+1)) post e he U opened chart after postReg
     domain obs points rp fit C df.1 df
-  let radial := fun x : M => ‖pulseK data cols (st D.beforePulse) (x,(rp:ℝ)⁻¹*data.pulsePhase x)‖
-  have phases : (fun i => (fun u => Φ u i) ∘ inv)=phase := by
-    funext i
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · simp only [phase,terminalHistoryPhase,Fin.lastCases_last] <;> rfl
-    · simp only [phase,terminalHistoryPhase,Fin.lastCases_castSucc] <;> rfl
-  have sizes : (fun i => paidHistoryStrength D σ strength radial i ∘ inv)=size := by
-    funext i x
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · change radial (inv x)=1*radial (inv x)
-      rw [one_mul]
-    · simp only [paidHistoryStrength,Function.comp_apply,size,terminalHistoryStrength,Fin.lastCases_castSucc] <;> rfl
-  have payment := native_payment_validity D z choices raw sf dcut ds σ outer (fun s => (inner s).1) layer ψ sub
-    mix code ε Φ firsts strength radial source debit e he L physical base fund (fun _ => rp) (fun y hy => chart (points hy))
-  rw [phases,sizes] at payment
-  have axis (i : Fin D.beforePulse) :
+  let radial := fun x : M => ‖pulseK data cols (st m) (x,(rp:ℝ)⁻¹*data.pulsePhase x)‖
+  have phases : (fun i => (fun u => Φ u i) ∘ inv)=phase :=
+    explicitWindow_phase_pull data inv Φ ordinaryAt pulseAt
+  have sizes : (fun i => Fin.lastCases (motive := fun _ => M → ℝ) radial data.amplitude i ∘ inv)=size :=
+    explicitWindow_size_pull (p:=d) data cols (st m) rp inv unitPulse
+  have rawPayment := paymentAt radial source L physical base rp (fun y hy => chart (points hy))
+  have payment := explicitWindow_transfer
+    (fun ph sz => explicitWindow_paid (carriedTerminalWindow T four L id id ph sz physical base))
+    phases sizes rawPayment
+  have axis (i : Fin m) :
       JetBudget (J+1) rp U S (fun x => terminalNamedAxis (L x) i.castSucc) C :=
-    chart_price_congr opened seenU (reads.1 i.castSucc) (axesPaid i.castSucc)
-  have donor (j : Fin D.beforePulse) : JetBudget (J+1) nativeScale w.domain w.observations (w.donorColumn j) C :=
-    lastPhysicalBudget_native w U rp fit points _ _ (axis j)
-  have slow (j : Fin D.beforePulse) : positiveJets J w.observations (w.donorColumn j) (w.t*C) := by
-    apply previous_width_positiveJets J w.observations (fun x => terminalNamedAxis (L x) j.castSucc) w.center w.scale rp fit C df.1
-    intro i hi y hy
-    exact (axis j).2.2 (i+1) (by omega) _ ⟨y,hy,rfl⟩
-  have amplitude (i : w.plan.Entry) : ContDiffOn ℝ (J+1:ℕ)
-      (w.plan.slowCharge (w.main.amplitude w.receiverSize) i) U := (paid i).1
-  constructor
-  · exact {
+    chart_price_congr (X := Eu N) (J := J+1) (n := n) (O := U) (S := S) (width := rp) (R := C)
+      (f := fun x => terminalNamedAxis (L x) i.castSucc) (g := axes i.castSucc)
+      opened seenU (reads.1 i.castSucc) (axesPaid i.castSucc)
+  have donor (j : Fin m) : JetBudget (J+1) nativeScale w.domain w.observations (w.donorColumn j) C :=
+    lastPhysicalBudget_native (J:=J+1) w U rp fit points (fun x => terminalNamedAxis (L x) j.castSucc) C (axis j)
+  have slow (j : Fin m) : positiveJets J w.observations (w.donorColumn j) (w.t*C) :=
+    explicitSlowJets (X := Eu N) (t := n) (J := J) w.observations U
+      (fun x => terminalNamedAxis (L x) j.castSucc) w.center w.scale rp fit C (axis j)
+  have amplitude := explicitWindow_charge_bounds w J K U initial inK paid height
+  have valid : w.Valid J K U initial := {
     openDomain := domain
     observed := obs
     material := points
@@ -260,20 +411,172 @@ theorem explicit_ratio_installed_window
     actualLift := geom.1
     injectiveOld := geom.2.1
     differentiableNormal := native_terminal_normal_regular w J K U compact opened seen regular domain obs points inK
-      small ht mainPrice amplitude (fun j => (donor j).1)
+      small ht mainPrice amplitude.1 (fun j => (donor j).1)
     normality := geom.2.2.1
     supportPlateau := payment.2.2.2
-    regularAmplitude := amplitude
-    boundedAmplitude := fun i x hx => height i x (seenK hx)
+    regularAmplitude := amplitude.1
+    boundedAmplitude := amplitude.2.1
     positiveAmplitudePrice := fun i => (positive i).le
-    slowAmplitude := fun i j _ hj x hx => (paid i).2.2 j hj x (seenK hx)
+    slowAmplitude := amplitude.2.2
     amplitudeRatio := terminal
     coefficients := coefficients w equalPhase domain obs points inK small ht mainPrice
     mainRows := budget.1
     donorRows := budget.2 }
-  · exact explicitWindowPrices_covers four J D.beforePulse N mask coef proj C inversePrice slots cov rp w
-      rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+  exact ⟨valid, explicitWindow_native_cover (m:=m) (N:=N) four J mask coef proj C inversePrice slots cov rp w
+      rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)⟩
 
+set_option cleanup.letToHave false in
+set_option Elab.async false in
+/-- A common price book validates every later pulse graph and material
+Fourier table. The terminal ratio pays the individual normalized
+derivative price. The zeroth-order payment uses the pre-held cap. -/
+theorem explicit_ratio_installed_window
+    {n d k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M]
+    [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n}
+    («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos) {Ord : Type uOrd} {Nmin : Fin 2 → ℕ}
+    (z : NativeInteger n pos Nmin) (choices : MasterChoices n) (raw : «D».Inputs → M → ℝ)
+    (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (dcut ds σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+    (hsf : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf j)) (hds : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds s))
+    (hd : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (dcut s))
+    (outer : ∀ s, tsupport (dcut s)⊆interior {x | ds s x=1})
+    (inner : ∀ s, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (σ s) ∧ range (σ s)⊆Icc 0 1)
+    (layer : ∀ s, tsupport (dcut s)⊆interior {x | σ s x=1} ∧ tsupport (σ s)⊆interior {x | ds s x=1})
+    (ψ : (g : DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))) → SmoothPartitionOfUnity (Fin 2) (IM n) M
+      (typeSites (fun s => tsupport (ds s)) upperSiteLabel (fundedReceiver «D».name) g.1))
+    (sub : ∀ g, (ψ g).IsSubordinate (goodCopy (fun s => tsupport (ds s)) upperSiteLabel «D».name g))
+    (code : Fin ((«D».beforePulse+1)*colors n) → ℝ) (mix : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (ε strength : ℝ) (hstrength : 1≤strength) (weights : Fin k → M → ℝ)
+    (P : M → Eu d) (hP : ∀ x,Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) P x))
+    (weak : Fin k → M → Eu d) (hn : ∀ i x, weights i x≠0 → weak i x∈normalSpace (I:=IM n) P x)
+    (hw : ∀ i x, |weights i x| ≤ 1) (unit : ∀ i x, weights i x≠0 → Inner.inner ℝ (weak i x) (weak i x)=1)
+    (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
+    (K U : Set (Eu n)) (compact : IsCompact K) (opened : IsOpen U) (seen : K⊆U) (chart : U⊆e.target)
+    (debit : SlowDebit.FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (PublicMode n) (RetainedSite n («D».beforePulse+1)) (Eu n))
+    (J : ℕ) (B a C : ℝ) (ha : 0<a) (hC : 0≤C) :
+    let inv := (e.symm : Eu n → M)
+    let data := innerPulseRecipe «D» raw z choices ρ θ ds σ ε strength weights
+    let Φ := solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+      restoredScalarList pos (fundedTorusAxis n) z choices «D».name ρ θ raw i x) ε
+    let four := nativeSiteMenu «D» (withNativeResidualMasks «D» debit sf ds inv) dcut inv mix
+      (restoredMasterCode z «D».name (fundedReceiver «D».name) (rowCode code))
+    let N := d+(«D».beforePulse+1)
+    let plan := nativeInvoicePlan (N:=N) «D» z choices raw inv ε (fun g c x => ψ g c x) four
+    WholePaymentFirsts.{_,uOrd,0} «D» z choices raw sf dcut ds mix code (fun g c x => ψ g c x) ε Φ →
+    (∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (data.phase j)) → ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ data.pulsePhase →
+    ∀ fund : plan.Entry → ℝ, (∀ a, 0<fund a) →
+    ∃ coef : Label four → ℝ, (∀ i,0<coef i) ∧ ∃ proj>0, ∃ mask : Label four → ℝ,
+    ∀ (slots : ↥four.residual → Bool × Fin 2 → ℝ) (cov initial : MainPacket.Event (Label four) N → ℝ)
+      (u : M → Eu d) (b : M → Eu («D».beforePulse+1)) (δ : ℝ)
+      (hu : ContMDiff (IM n) 𝓘(ℝ,Eu d) ∞ u) (hb : ContMDiff (IM n) 𝓘(ℝ,Eu («D».beforePulse+1)) ∞ b)
+      (hi : ∀ x, Injective (mfderiv (IM n) 𝓘(ℝ,Eu d) u x)) (door : ProjectionDoor (n:=n) P u)
+      (source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n)
+        (fun x => normalSpace (I:=IM n) P (e.symm x))) (r : Fin «D».beforePulse → OldWidth)
+      (rp : OldWidth) (slope cap : ℝ), (rp:ℝ)≤1 → 0<slope →
+      let T := registeredTerminalFourier «D» source z raw inv
+      let cols := actualGraphColumns data P u b δ hi door weak hn
+      let F := Reference.referenceGraph u b δ
+      let heights := fun i => slope*(r i:ℝ)
+      let μp := slope*(rp:ℝ)
+      let st := realize (n:=n) data cols F r heights rp μp
+      let ctr := data.inChart e
+      let bank := cols.inChart e
+      let pre := ordinaryPrefix (n:=n) ctr bank (F ∘ inv) r heights «D».beforePulse
+      let post := pulseStep (n:=n) ctr bank pre rp μp
+      let menu := ordinaryInventory bank (fun j x => ctr.weight j x • bank.weak j x)
+      ∀ doors : ∀ i≤«D».beforePulse, ProjectionDoor (n:=n) (st i).F (st (i+1)).F,
+        (st «D».beforePulse).InChart pre e U → (st («D».beforePulse+1)).InChart post e U →
+        ContDiffOn ℝ ∞ pre.F U → ContDiffOn ℝ ∞ post.F U →
+        JetBudget (J+1) rp U U (PulseStageMetricBudget.oldError post.F slope (pulseFittedArray ctr bank pre rp μp)) cap →
+        WeightedJetBound (J+2) rp U (fderiv ℝ post.F) C →
+        (∀ x∈U, fderiv ℝ post.F x∈firstJets (ordinaryReserves B a («D».beforePulse+1)).1
+          (ordinaryReserves B a («D».beforePulse+1)).2) →
+        (∀ j, ContDiffOn ℝ ∞ (post.read (menu j)) U ∧ WeightedJetBound (J+1) rp U (post.read (menu j)) C ∧
+          ∀ x∈U, post.read (menu j) x∈firstJetNormal (fderiv ℝ post.F x)) →
+        let L := fun x => realizedTerminalSplit data P u b δ hu hb hi door weak hn hw unit r heights rp μp doors (inv x)
+        let physical := (st («D».beforePulse+1)).F ∘ inv
+        let phase := terminalHistoryPhase data inv
+        let size : Fin («D».beforePulse+1) → Eu n → ℝ := terminalHistoryStrength data cols (st «D».beforePulse) rp inv
+        let main := carriedMainPacket T four L id
+        let charges := plan.slowCharge (main.amplitude (receivingScale four (fun i x => terminalNamedAxis (L x) i) size))
+        (∀ i : plan.Entry, JetBudget (J+1) rp U K (charges i) (fund i)) →
+        (∀ i : plan.Entry,∀ x∈K,|charges i x| ≤ initial i.1) →
+          ∀ start : Window (Register n) (Label four) (Fin «D».beforePulse) (Fin 2) n N N,
+            (∀ i : plan.Entry,(start.scale:ℝ)/(rp:ℝ)≤(1+fund i)⁻¹) →
+            (start.scale:ℝ)≤rp → (start.scale:ℝ)≤1 → slope*(start.scale:ℝ)≤1 →
+            IsOpen start.domain → start.observations⊆start.domain → MapsTo start.point start.domain U →
+            MapsTo start.point start.observations K →
+            let a' := (ordinaryReserves B a («D».beforePulse+1)).2
+            let inversePrice := 2^(J+1)*C*GlobalEmbedding.Continuation.slowInverseMajorant (a'^2)⁻¹ (2 ^ (J+1) * (C : ℝ) ^ 2) (J+1)
+            let mprice := nativeMainPrices four rp mask slots C proj J N «D».beforePulse
+            let base : Window (Register n) (Label four) (Fin «D».beforePulse) (Fin 2) n N N := {
+              main := start.main
+              plan := plan
+              receiverSize := start.receiverSize
+              receiverFirst := start.receiverFirst
+              donorPhase := start.donorPhase
+              donorColumn := start.donorColumn
+              donorStrength := start.donorStrength
+              lift := start.lift
+              old := start.old
+              center := start.center
+              scale := start.scale
+              domain := start.domain
+              observations := start.observations
+              mainPrices := mprice
+              tangentPrices := nativeTangentPrices (n:=n) rp cov inversePrice
+              C := strength
+              t := (start.scale:ℝ)/(rp:ℝ)
+              μ := slope*(start.scale:ℝ)
+              eOld := cap
+              oldPrice := C
+              columnPrice := fun _ => C
+              coeffPrice := fun i => coef i.1*mprice.mask i.1*mprice.accel i.1
+              mainError := fun i => (2:ℝ)^J*mprice.transport i.1
+              donorError := fun _ => (2:ℝ)^J*C
+              amplitudePrice := fund
+              amplitudeWidth := fun _ => rp }
+            let w := withNativeTangentLift (carriedTerminalWindow T four L id id phase size physical base)
+            (∀ (i : ↥four.residual) (c : Bool × Fin 2), JetBudget (J+1) rp U (w.point '' w.observations)
+              (post.read (fun x => graphHorizontalReader («D».beforePulse+1) (horizontalPolarReader P u door (inv x))
+                (if c.1 then T.sinAccel i x c.2 else T.cosAccel i x c.2))) (slots i c)) →
+            (∀ o, JetBudget (J+1) rp U (w.point '' w.observations)
+              (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o) (cov o)) →
+            w.Valid J K U initial ∧
+              (explicitWindowPrices four J «D».beforePulse N mask coef proj C inversePrice slots cov).Covers w := by
+  classical
+  intro inv data Φ four N plan firsts ordinary pulse fund positive
+  have pull (g : M → ℝ) (reg : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ g) : ContDiffOn ℝ ∞ (g ∘ inv) U :=
+    ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono chart
+  have cut (i : MasterEntry four) : ContDiffOn ℝ ∞ (four.cutoff i.2.1) U := pull _ (hd i.2.1.val)
+  have res (i : ↥four.residual) : ContDiffOn ℝ ∞ (four.residualMask i) U :=
+    pull _ (installedOptionalMask_smooth «D» sf ds hsf hds i.val)
+  exact explicitWindow_core (n:=n) (d:=d) (m:=«D».beforePulse) (k:=k) (M:=M)
+    (Reg:=Register n) (Ord:=Ord) (Res:=OldLabel n) (Mode:=PublicMode n)
+    (Site:=RetainedSite n («D».beforePulse+1))
+    (Src:=TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n)
+      (fun x => normalSpace (I:=IM n) P (e.symm x)))
+    data strength hstrength P hP weak hn hw unit e he K U compact opened seen chart four plan J B a C ha hC
+    (fundedMaterialPhase «D» z raw inv four) (fundedMaterialPhase_smooth «D» z raw hr four e he U chart) cut res
+    (fun source => registeredTerminalFourier «D» source z raw inv)
+    (fun source L => carried_phase_fundedMaterialPhase «D» z raw inv source four L)
+    Φ (fun _ _ => rfl) (fun _ => rfl) rfl ordinary pulse fund positive
+    (fun radial source L physical base rp onChart =>
+      native_payment_validity «D» z choices raw sf dcut ds σ outer (fun s => (inner s).1) layer ψ sub
+        mix code ε Φ (@firsts) strength radial source debit e he L physical base fund (fun _ => rp) onChart)
+
+#print axioms explicitWindow_phase_pull
+#print axioms explicitWindow_size_pull
+#print axioms explicitAxesPaid
+#print axioms explicitSlowJets
+#print axioms price_reserve_positive
+#print axioms chart_price_congr
+#print axioms explicitWindow_mask_smooth
+#print axioms explicitWindow_paid
+#print axioms explicitWindow_transfer
+#print axioms explicitWindow_charge_bounds
+#print axioms explicitWindow_native_cover
+#print axioms explicitWindow_core
 #print axioms explicit_ratio_installed_window
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
