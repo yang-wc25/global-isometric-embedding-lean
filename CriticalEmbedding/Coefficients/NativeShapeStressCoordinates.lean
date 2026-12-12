@@ -2406,6 +2406,219 @@ theorem native_registered_hessian_change_price {W V:Type*}
 
 end TwoRadialDeterminant
 
+section UniformDilatedMarks
+
+private theorem sample_triple_dist_le {A X Y : Type*}
+    [PseudoMetricSpace A] [NormedAddCommGroup X] [NormedAddCommGroup Y]
+    (v o : A × X × Y) (r : ℝ) :
+    dist v o ≤ r ↔ dist v.1 o.1 ≤ r ∧ ‖v.2.1 - o.2.1‖ ≤ r ∧ ‖v.2.2 - o.2.2‖ ≤ r := by
+  change max (dist v.1 o.1) (max (dist v.2.1 o.2.1) (dist v.2.2 o.2.2)) ≤ r ↔ _
+  rw [max_le_iff, max_le_iff, dist_eq_norm v.2.1 o.2.1, dist_eq_norm v.2.2 o.2.2]
+
+private theorem sample_preimage_ball {X Z : Type*} [PseudoMetricSpace X] [TopologicalSpace Z]
+    (o : X) (z : X → Z) (ρ : ℝ) (hρ : 0 < ρ) (hc : ContinuousAt z o)
+    (U : Set X) (hu : U ∈ 𝓝 o) (W : Set Z) (hw : W ∈ 𝓝 (z o)) :
+    ∃ δ > 0, Metric.ball o δ ⊆ {v | v ∈ Metric.ball o ρ ∧ v ∈ U ∧ z v ∈ W} := by
+  have good : ∀ᶠ v in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ U ∧ z v ∈ W := by
+    filter_upwards [Metric.ball_mem_nhds o hρ, hu, hc.eventually hw] with v hv hU hW
+    exact ⟨hv, hU, hW⟩
+  exact Metric.mem_nhds_iff.mp good
+
+/-- One product neighborhood controls the entire dilated compact set. The
+first-coordinate property also holds when the set of marks is empty. -/
+private theorem uniform_dilated_marks {X Z : Type*} [PseudoMetricSpace X]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (o : X) (z : X → Z) (z₀ : Z) (hz : z o = z₀) (hc : ContinuousAt z o)
+    (U : Set X) (hu : U ∈ 𝓝 o) (L : Set Z) (hl : IsCompact L)
+    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε) (P : X → Prop) (Q : X × Z → Prop)
+    (joint : ∀ᶠ w : X × Z in 𝓝 (o, z₀), P w.1 ∧ Q w) :
+    ∃ r : ℝ, 0 < r ∧ r ≤ δ ∧ ∃ b : ℝ,
+      Metric.ball o r ⊆ Metric.closedBall o b ∧ Metric.closedBall o b ⊆ U ∧
+      (∀ v ∈ Metric.ball o r, ∀ a : ℝ, 0 ≤ a → a ≤ r → ∀ t ∈ L,
+        z v + a • t ∈ Metric.closedBall z₀ ε) ∧
+      ∀ v ∈ Metric.ball o r, P v ∧
+        ∀ a : ℝ, 0 ≤ a → a ≤ r → ∀ t ∈ L, Q (v, z v + a • t) := by
+  obtain ⟨ρ, hρ, safe⟩ := Metric.mem_nhds_iff.mp joint
+  let d := min ε (ρ / 2)
+  have hd : 0 < d := lt_min hε (half_pos hρ)
+  have small : d < ρ := (min_le_right _ _).trans_lt (half_lt_self hρ)
+  have localZ : Metric.ball z₀ (d / 2) ∈ 𝓝 (z o) := by
+    rw [hz]
+    exact Metric.ball_mem_nhds _ (half_pos hd)
+  obtain ⟨b, hb, localBall⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hu (hc localZ))
+  obtain ⟨M, hM⟩ := hl.bddAbove_image continuous_norm.continuousOn
+  let cap := max 1 M
+  have hcap : 0 < cap := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  let r := min (min δ (b / 2)) (min d ((d / 2) / cap))
+  have hr : 0 < r := lt_min (lt_min hδ (half_pos hb)) (lt_min hd (div_pos (half_pos hd) hcap))
+  have rb : r ≤ b / 2 := (min_le_left _ _).trans (min_le_right _ _)
+  have rd : r ≤ d := (min_le_right _ _).trans (min_le_left _ _)
+  have rc : r ≤ (d / 2) / cap := (min_le_right _ _).trans (min_le_right _ _)
+  have moved (v : X) (hv : v ∈ Metric.ball o r) (a : ℝ) (ha : 0 ≤ a) (har : a ≤ r)
+      (t : Z) (ht : t ∈ L) : dist (z v + a • t) z₀ ≤ d := by
+    have inside := (localBall (Metric.ball_subset_ball (rb.trans (half_le_self hb.le)) hv)).2
+    have size : ‖t‖ ≤ cap := (hM ⟨t, ht, rfl⟩).trans (le_max_right _ _)
+    have move : ‖a • t‖ ≤ d / 2 := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ha]
+      exact (mul_le_mul_of_nonneg_left size ha).trans ((le_div_iff₀ hcap).mp (har.trans rc))
+    calc
+      _ ≤ dist (z v + a • t) (z v) + dist (z v) z₀ := dist_triangle _ _ _
+      _ ≤ d / 2 + d / 2 := add_le_add (by simpa [dist_eq_norm] using move) (Metric.mem_ball.mp inside).le
+      _ = d := by ring
+  have all (v : X) (hv : v ∈ Metric.ball o r) (w : Z) (hw : dist w z₀ ≤ d) : P v ∧ Q (v, w) :=
+    safe (show (v, w) ∈ Metric.ball (o, z₀) ρ from Metric.mem_ball.mpr
+      (max_lt ((Metric.mem_ball.mp hv).trans (rd.trans_lt small)) (hw.trans_lt small)))
+  refine ⟨r, hr, (min_le_left _ _).trans (min_le_left _ _), b / 2,
+    (Metric.ball_subset_ball rb).trans Metric.ball_subset_closedBall, ?_, ?_, ?_⟩
+  · intro v hv
+    exact (localBall (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hv).trans_lt (half_lt_self hb)))).1
+  · intro v hv a ha har t ht
+    exact Metric.mem_closedBall.mpr ((moved v hv a ha har t ht).trans (min_le_left _ _))
+  · intro v hv
+    refine ⟨(all v hv z₀ (by simpa only [dist_self] using hd.le)).1, ?_⟩
+    intro a ha har t ht
+    exact (all v hv _ (moved v hv a ha har t ht)).2
+
+/-- Two continuous tests stay positive along the same source dilation.
+The second test may use a separate point in the closed parameter ball. -/
+private theorem uniform_two_sample_values {X T A Z : Type*} [PseudoMetricSpace X]
+    [PseudoMetricSpace T] [PseudoMetricSpace A] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (o : X) (τ : T) (x : A) (z : X → Z) (hz : ContinuousAt z o)
+    (L : Set Z) (hl : IsCompact L) (δ scale : ℝ) (hδ : 0 < δ) (hs : 0 < scale)
+    (signed : (X × Z) × T → ℝ) (energy : A × X × Z → ℝ)
+    (cs : ContinuousAt signed ((o, z o), τ)) (ce : ContinuousAt energy (x, o, z o))
+    (ps : 0 < signed ((o, z o), τ)) (pe : 0 < energy (x, o, z o)) :
+    ∃ η : ℝ, 0 < η ∧ η ≤ δ ∧ η ≤ scale ∧
+      ∀ y ∈ Metric.ball (o, τ) η, ∀ a : ℝ, 0 ≤ a → a ≤ η → ∀ t ∈ L,
+        η < signed ((y.1, z y.1 + a • t), y.2) ∧
+        ∀ q : A, dist q x ≤ η → η < energy (q, y.1, z y.1 + a • t) := by
+  let m := min (signed ((o, z o), τ)) (energy (x, o, z o)) / 2
+  have hm : 0 < m := half_pos (lt_min ps pe)
+  have ms : m < signed ((o, z o), τ) := (half_lt_self (lt_min ps pe)).trans_le (min_le_left _ _)
+  have me : m < energy (x, o, z o) := (half_lt_self (lt_min ps pe)).trans_le (min_le_right _ _)
+  let state := ((o, τ), x)
+  let sectionAt (w : (X × T) × A) := z w.1.1
+  have cz : ContinuousAt sectionAt state :=
+    ContinuousAt.comp (f := fun w : (X × T) × A => w.1.1) (g := z) hz
+      (continuous_fst.comp continuous_fst).continuousAt
+  let left (w : ((X × T) × A) × Z) := ((w.1.1.1, w.2), w.1.1.2)
+  let right (w : ((X × T) × A) × Z) := (w.1.2, w.1.1.1, w.2)
+  have cl : Continuous left :=
+    ((continuous_fst.comp (continuous_fst.comp continuous_fst)).prodMk continuous_snd).prodMk
+      (continuous_snd.comp (continuous_fst.comp continuous_fst))
+  have cr : Continuous right := (continuous_snd.comp continuous_fst).prodMk
+    ((continuous_fst.comp (continuous_fst.comp continuous_fst)).prodMk continuous_snd)
+  have joint : ∀ᶠ w in 𝓝 (state, z o), True ∧ m < signed (left w) ∧ m < energy (right w) := by
+    have sl : ContinuousAt (signed ∘ left) (state, z o) :=
+      ContinuousAt.comp (f := left) (g := signed) cs cl.continuousAt
+    have er : ContinuousAt (energy ∘ right) (state, z o) :=
+      ContinuousAt.comp (f := right) (g := energy) ce cr.continuousAt
+    filter_upwards [sl.eventually (Ioi_mem_nhds ms), er.eventually (Ioi_mem_nhds me)] with w h₁ h₂
+    exact ⟨trivial, h₁, h₂⟩
+  obtain ⟨r, hr, cap, _, _, _, _, keep⟩ :=
+    uniform_dilated_marks state sectionAt (z o) rfl cz univ Filter.univ_mem L hl
+      (min δ (min scale m)) 1 (lt_min hδ (lt_min hs hm)) zero_lt_one (fun _ => True)
+      (fun w => m < signed (left w) ∧ m < energy (right w)) joint
+  have small := (half_le_self hr.le).trans cap
+  have lower : r / 2 ≤ m := small.trans ((min_le_right _ _).trans (min_le_right _ _))
+  refine ⟨r / 2, half_pos hr, small.trans (min_le_left _ _),
+    small.trans ((min_le_right _ _).trans (min_le_left _ _)), ?_⟩
+  intro y hy a ha har t ht
+  have both (q : A) (hq : dist q x ≤ r / 2) :=
+    (keep (y, q) (Metric.mem_ball.mpr (max_lt ((Metric.mem_ball.mp hy).trans (half_lt_self hr))
+      (hq.trans_lt (half_lt_self hr))))).2 a ha (har.trans (half_le_self hr.le)) t ht
+  have atX := both x (by simpa only [dist_self] using (half_pos hr).le)
+  exact ⟨lower.trans_lt atX.1, fun q hq => lower.trans_lt (both q hq).2⟩
+
+end UniformDilatedMarks
+
+section SignedSampleCover
+
+/-- A product-ball cover for local samples. The two sample values may use
+different base points, provided both are close to the same covered point. -/
+private theorem finite_signed_sample_cover {A X Y T : Type*} [PseudoMetricSpace A]
+    [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedAddCommGroup T]
+    (B : Set A) (hB : IsCompact B) (f : A → X) (g : A → Y) (u : A → T) (s : A → ℝ)
+    (hf : ContinuousOn f B) (hg : ContinuousOn g B) (hu : ContinuousOn u B) (hs : ContinuousOn s B)
+    (center : B → T × ℝ) (atCenter : ∀ x : B, center x = (u x, s x))
+    (Cell : B → Type*) (Mark : ∀ x, Cell x → Type*) (L : ∀ x c, Set (Mark x c))
+    (scale cost : ∀ x, Cell x → ℝ) (opened smooth : ∀ x, Cell x → Prop)
+    (window : ∀ x, Cell x → Set (A × X × Y) → ℝ → Prop)
+    (mono : ∀ x c U W r r', window x c U r → W ⊆ U → r' ≤ r → window x c W r')
+    (works : ∀ x, Cell x → (A × X × Y) → Prop)
+    (signed : ∀ x c, (A × X × Y) → T → ℝ → ℝ → Mark x c → ℝ)
+    (energy : ∀ x c, A → (A × X × Y) → ℝ → Mark x c → ℝ)
+    (one : ∀ x : B, ∃ c : Cell x, 0 < cost x c ∧ opened x c ∧ smooth x c ∧
+      ∃ δ : ℝ, 0 < δ ∧ δ ≤ scale x c ∧ window x c (Metric.ball ((x : A), f x, g x) δ) δ ∧
+        ∀ y ∈ Metric.ball (((x : A), f x, g x), center x) δ, works x c y.1 ∧
+          ∀ b : ℝ, 0 ≤ b → b ≤ δ → ∀ t ∈ L x c,
+            δ < signed x c y.1 y.2.1 y.2.2 b t ∧
+            ∀ q : A, dist q (x : A) ≤ δ → δ < energy x c q y.1 b t) :
+    ∃ t : Finset B, ∃ c : (i : t) → Cell i.val, ∃ W : t → Set B, ∃ ρ : ℝ,
+      0 < ρ ∧ (∀ z : B, ∃ i, z ∈ W i) ∧ ∀ i, IsOpen (W i) ∧ i.val ∈ W i ∧
+      ρ ≤ scale i.val (c i) ∧ 0 < cost i.val (c i) ∧ opened i.val (c i) ∧ smooth i.val (c i) ∧
+      window i.val (c i) {v | ∃ z ∈ W i, dist v.1 (z : A) ≤ ρ ∧
+        ‖v.2.1 - f z‖ ≤ ρ ∧ ‖v.2.2 - g z‖ ≤ ρ} ρ ∧
+      ∀ z ∈ W i, ∀ p : A, dist p (z : A) ≤ ρ → ∀ C : X, ‖C - f z‖ ≤ ρ →
+      ∀ J : Y, ‖J - g z‖ ≤ ρ → ∀ σ : T, ‖σ - u z‖ ≤ ρ → ∀ a : ℝ, |a - s z| ≤ ρ →
+        works i.val (c i) (p, C, J) ∧ ∀ b : ℝ, 0 ≤ b → b ≤ ρ → ∀ t ∈ L i.val (c i),
+          ρ < signed i.val (c i) (p, C, J) σ a b t ∧
+          ∀ q : A, dist q (z : A) ≤ ρ → ρ < energy i.val (c i) q (p, C, J) b t := by
+  classical
+  letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
+  choose c hcost hop hsm δ pos cap paid localWork using one
+  let raw (z : B) := ((z : A), f z, g z)
+  let nom (z : B) := (raw z, (u z, s z))
+  have hnom : Continuous nom := (continuous_subtype_val.prodMk
+    ((continuousOn_iff_continuous_restrict.mp hf).prodMk (continuousOn_iff_continuous_restrict.mp hg))).prodMk
+    ((continuousOn_iff_continuous_restrict.mp hu).prodMk (continuousOn_iff_continuous_restrict.mp hs))
+  let W (x : B) := nom ⁻¹' Metric.ball (nom x) (δ x / 2)
+  have op (x : B) : IsOpen (W x) := Metric.isOpen_ball.preimage hnom
+  have mem (x : B) : x ∈ W x := Metric.mem_ball_self (half_pos (pos x))
+  obtain ⟨t, cov⟩ := isCompact_univ.elim_finite_subcover W op
+    (show (univ : Set B) ⊆ ⋃ x, W x from fun x _ => mem_iUnion.mpr ⟨x, mem x⟩)
+  obtain ⟨ρ, hρ, floor⟩ := positive_floor_on_finset (fun x => δ x / 2) (fun x => half_pos (pos x)) t
+  have rawDist (z : B) (p : A) (C : X) (J : Y) (hp : dist p (z : A) ≤ ρ)
+      (hC : ‖C - f z‖ ≤ ρ) (hJ : ‖J - g z‖ ≤ ρ) : dist (p, C, J) (raw z) ≤ ρ := by
+    exact (sample_triple_dist_le (p, C, J) (raw z) ρ).mpr ⟨hp, hC, hJ⟩
+  refine ⟨t, fun i => c i.val, fun i => W i.val, ρ, hρ, ?_, ?_⟩
+  · intro z
+    obtain ⟨x, h⟩ := mem_iUnion.mp (cov (mem_univ z))
+    obtain ⟨hxt, hw⟩ := mem_iUnion.mp h
+    exact ⟨⟨x, hxt⟩, hw⟩
+  · intro i
+    let x := i.val
+    have small : ρ ≤ δ x / 2 := floor x i.property
+    have le : ρ ≤ δ x := small.trans (half_le_self (pos x).le)
+    have budget {d e : ℝ} (hd : d ≤ ρ) (he : e < δ x / 2) : d + e < δ x :=
+      (add_lt_add_of_le_of_lt (hd.trans small) he).trans_eq (by ring)
+    have rawNear (z : B) (hz : z ∈ W x) : dist (raw z) (raw x) < δ x / 2 :=
+      (le_max_left _ _).trans_lt (Metric.mem_ball.mp hz)
+    refine ⟨op x, mem x, le.trans (cap x), hcost x, hop x, hsm x, mono x (c x) _ _ _ _ (paid x) ?_ le, ?_⟩
+    · rintro ⟨p, C, J⟩ ⟨z, hz, hp, hC, hJ⟩
+      exact Metric.mem_ball.mpr ((dist_triangle (p, C, J) (raw z) (raw x)).trans_lt
+        (budget (rawDist z p C J hp hC hJ) (rawNear z hz)))
+    · intro z hz p hp C hC J hJ σ hσ a ha
+      let y := ((p, C, J), (σ, a))
+      have dy : dist y (nom z) ≤ ρ := by
+        change max (dist (p, C, J) (raw z)) (max (dist σ (u z)) (dist a (s z))) ≤ ρ
+        exact max_le (rawDist z p C J hp hC hJ)
+          (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
+      have hit : y ∈ Metric.ball (raw x, center x) (δ x) := by
+        rw [atCenter x]
+        exact Metric.mem_ball.mpr ((dist_triangle y (nom z) (nom x)).trans_lt
+          (budget dy (Metric.mem_ball.mp hz)))
+      obtain ⟨ok, lower⟩ := localWork x y hit
+      refine ⟨ok, ?_⟩
+      intro b hb hbρ t ht
+      obtain ⟨sign, weak⟩ := lower b hb (hbρ.trans le) t ht
+      refine ⟨le.trans_lt sign, ?_⟩
+      intro q hq
+      have dzx : dist (z : A) (x : A) < δ x / 2 := (le_max_left _ _).trans_lt (rawNear z hz)
+      exact le.trans_lt (weak q ((dist_triangle q (z : A) (x : A)).trans_lt (budget hq dzx)).le)
+
+end SignedSampleCover
+
 section FirstWeakSources
 
 variable {V S N A P K M «ι» κ : Type*}
@@ -2940,17 +3153,8 @@ private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
       (fderiv ℝ Ψ (x t₀) (deriv x t₀)) hu hcenter hc₁ hslope hK
   · intro p hp C' hC' d' hd'
     let v : P := (p,(C',d'))
-    have hv : v ∈ Metric.ball pstar η := by
-      apply Metric.mem_ball.mpr
-      change max (dist p p₀) (max (dist C' C₀) (dist d' d₀)) < η
-      have hCdist : dist C' C₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hC'
-      have hDdist : dist d' d₀ ≤ η / 2 := by
-        with_unfolding_all
-          calc
-            dist d' d₀ = ‖d' - d₀‖ :=
-              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup d' d₀
-            _ ≤ η / 2 := hd'
-      exact (max_le hp (max_le hCdist hDdist)).trans_lt (half_lt_self hη)
+    have hv : v ∈ Metric.ball pstar η := Metric.mem_ball.mpr
+      (((sample_triple_dist_le v pstar (η / 2)).mpr ⟨hp, hC', hd'⟩).trans_lt (half_lt_self hη))
     obtain ⟨⟨hreg,hh⟩,hbelongs⟩ := hball hv
     obtain ⟨hr,hq,hsym,hmul,hpos,_,hgram,_⟩ := hws (v,z v) hbelongs.1
     have hsurd := hh.trans h₀
@@ -3460,62 +3664,13 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
   obtain ⟨Op,Wb,a₀,C,n,ho,hp,hw,hb,ha,hC,hs⟩ := hH (L d) (hL d)
   let c : NativeMarkedCell r A P V S N «ι» := ⟨d,Ψ,ψ,z,G,E,b,Q,H,q,a₀,C,n⟩
   have marks (v : Raw) (hv : v ∈ Metric.ball o ρ) :=
-    hmarks v.1 (le_of_lt ((lt_of_le_of_lt (le_max_left _ _) (Metric.mem_ball.mp hv)) :
-      dist v.1 x < ρ)) v.2.1 (by
-        have hh := lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
-        simpa only [dist_eq_norm] using hh.le) v.2.2 (by
-        have «near» : dist v.2.2 D₀ < ρ :=
-          lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
-        with_unfolding_all
-          calc
-            ‖v.2.2-D₀‖ = dist v.2.2 D₀ :=
-              (@dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup v.2.2 D₀).symm
-            _ ≤ ρ := «near».le)
+    let bounds := (sample_triple_dist_le v o ρ).mp (Metric.mem_ball.mp hv).le
+    hmarks v.1 bounds.1 v.2.1 bounds.2.1 v.2.2 bounds.2.2
   have hreg := (marks o (Metric.mem_ball_self hρ)).2.1
-  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb := by
-    have center : z o ∈ Wb := by rw [hz]; exact hb
-    filter_upwards [Metric.ball_mem_nhds o hρ, ho.mem_nhds hp,
-      hreg.continuousAt.eventually (hw.mem_nhds center)] with v hv hop hzv
-    exact ⟨hv,hop,hzv⟩
-  let good : Set Raw := {v | v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb}
-  have ball : ∃ δ > 0, Metric.ball o δ ⊆ good := by
-    apply (Metric.mem_nhds_iff (x := o) (s := good)).mp
-    with_unfolding_all exact hnb
-  obtain ⟨δ,hδ,hball⟩ := ball
+  obtain ⟨δ, hδ, hball⟩ :=
+    sample_preimage_ball o z ρ hρ hreg.continuousAt Op (ho.mem_nhds hp) Wb (by rw [hz]; exact hw.mem_nhds hb)
   have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
   obtain ⟨δsrc,hδsrc,hcompact,hinside,sublevel⟩ := rawHost
-  obtain ⟨M,hM⟩ := (hL d).bddAbove_image continuous_norm.continuousOn
-  let scaleCap := max 1 M
-  have hcap : 0 < scaleCap := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  have inside : ∀ᶠ v in 𝓝 o, v∈U ∧ z v ∈ Metric.ball z₀ (δsrc/2) :=
-    (hU.mem_nhds hoU).and (hreg.continuousAt.eventually
-      (hz.symm ▸ Metric.ball_mem_nhds z₀ (half_pos hδsrc)))
-  obtain ⟨d₂,h₂,belongs⟩ := Metric.mem_nhds_iff.mp inside
-  let shrunk := min δ (min (d₂/2) ((δsrc/2)/scaleCap))
-  have hshrunk : 0<shrunk := lt_min hδ (lt_min (half_pos h₂) (div_pos (half_pos hδsrc) hcap))
-  have into₁ : shrunk≤δ := min_le_left _ _
-  have intoHalf : shrunk≤d₂/2 := (min_le_right _ _).trans (min_le_left _ _)
-  have into₂ : shrunk≤d₂ := intoHalf.trans (half_le_self h₂.le)
-  have into₃ : shrunk≤(δsrc/2)/scaleCap := (min_le_right _ _).trans (min_le_right _ _)
-  have sourcePrice : NativeCellQuadraticWindow c s.chart (μ c.d) (L c.d) (Metric.ball o shrunk) shrunk := by
-    refine ⟨z₀,δsrc,hδsrc,hcompact,?_,?_⟩
-    · intro v hv a ha hs t ht
-      have hzv := (belongs (Metric.ball_subset_ball into₂ hv)).2
-      have size : ‖t‖≤scaleCap := (hM ⟨t,ht,rfl⟩).trans (le_max_right _ _)
-      have move : ‖a • t‖≤δsrc/2 := by
-        rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg ha]
-        exact (mul_le_mul_of_nonneg_left size ha).trans
-          ((le_div_iff₀ hcap).mp (hs.trans into₃))
-      change dist (z v+a • t) z₀ ≤ δsrc
-      calc
-        _ ≤ dist (z v+a • t) (z v) + dist (z v) z₀ := dist_triangle _ _ _
-        _ ≤ δsrc/2+δsrc/2 := add_le_add (by simpa [dist_eq_norm] using move) (Metric.mem_ball.mp hzv).le
-        _ = δsrc := by ring
-    · refine ⟨o,d₂/2,(Metric.ball_subset_ball intoHalf).trans Metric.ball_subset_closedBall,?_⟩
-      intro T hT subset
-      apply sublevel (μ d) (haar d) T hT
-      exact fun v hv => (belongs (Metric.mem_ball.mpr
-        ((Metric.mem_closedBall.mp (subset hv)).trans_lt (half_lt_self h₂)))).1
   let β : Basis «ι» ℝ Cov := e.dualBasis.map LinearMap.toContinuousLinearMap
   have rank := C₀.toLinearMap.finrank_range_add_finrank_ker
   have full : C₀.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr s.onto
@@ -3559,49 +3714,20 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
       (rankQBlockA C₀ w.1.2.1).IsInvertible ∧ κ₀<|H₂ w| :=
     pivots.and (((native_registered_hessian_continuous j β v).continuousAt.comp
       (graph.prodMk fcont)).abs.eventually (Ioi_mem_nhds strict))
-  let test := {w:(Raw×ℝ)×NativeMarkSource r d |
-    (rankQBlockA C₀ w.1.1.2.1).IsInvertible ∧ κ₀<|H₂ (w.1.1,z w.1.1+w.1.2 • w.2)|}
-  have nearTest (l:L d) : test∈𝓝 ((o,(0:ℝ)),(l:NativeMarkSource r d)) := by
-    let M₁ := fun w:(Raw×ℝ)×NativeMarkSource r d=>(w.1.1,z w.1.1+w.1.2 • w.2)
-    have live : ContinuousAt M₁ ((o,0),(l:NativeMarkSource r d)) :=
-      (continuous_fst.comp continuous_fst).continuousAt.prodMk
-        ((hreg.continuousAt.comp (continuous_fst.comp continuous_fst).continuousAt).add
-          ((continuous_snd.comp continuous_fst).continuousAt.smul continuous_snd.continuousAt))
-    have value : M₁ ((o,0),(l:NativeMarkSource r d))=(o,z₀) := by simp [M₁,hz]
-    have approach : Tendsto M₁ (𝓝 ((o,0),(l:NativeMarkSource r d))) (𝓝 (o,z₀)) := value ▸ live
-    exact approach nearPrice
-  obtain ⟨d₃,hd₃,stay⟩:=Metric.mem_nhds_iff.mp
-    (uniform_state_on_compact_marks (o,(0:ℝ)) (L d) (hL d) test nearTest)
-  have rawPivot : ∀ᶠ w:Raw in 𝓝 o,(rankQBlockA C₀ w.2.1).IsInvertible :=
-    ((rankQBlockA_contDiff C₀).continuous.continuousAt.comp (continuous_fst.comp continuous_snd).continuousAt).eventually
-      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds pivot)
-  obtain ⟨d₄,hd₄,allPivots⟩:=Metric.mem_nhds_iff.mp rawPivot
-  let finalRadius := min shrunk (min (d₃/2) d₄)
-  have posRadius : 0<finalRadius := lt_min hshrunk (lt_min (half_pos hd₃) hd₄)
-  have small₃ : finalRadius≤d₃/2 := (min_le_right _ _).trans (min_le_left _ _)
-  have small : finalRadius≤shrunk := min_le_left _ _
-  have finalPrice : NativeCellOrdinaryWindow j C₀ c s.chart (μ d) (L d)
-      (Metric.ball o finalRadius) finalRadius := by
-    refine ⟨sourcePrice.mono (Metric.ball_subset_ball small) small,β,rows,v,κ₀,posκ,?_⟩
-    intro w hw
-    have hd : dist w o<d₃ := (Metric.mem_ball.mp hw).trans
-      (small₃.trans_lt (half_lt_self hd₃))
-    have testAt (a:ℝ) (ha:0≤a) (hs:a≤finalRadius) (l) (hl:l∈L d) :
-        ((w,a),l) ∈ test := by
-      have ball : (w,a)∈Metric.ball (o,(0:ℝ)) d₃ := by
-        change max (dist w o) (dist a 0)<d₃
-        rw [Real.dist_eq,sub_zero,abs_of_nonneg ha]
-        exact max_lt hd (hs.trans_lt (small₃.trans_lt (half_lt_self hd₃)))
-      exact stay ball ⟨l,hl⟩
-    have pivotAt := allPivots (Metric.ball_subset_ball ((min_le_right _ _).trans (min_le_right _ _)) hw)
-    refine ⟨pivotAt,?_⟩
-    intro a ha hs l hl
-    exact (testAt a ha hs l hl).2.le
+  obtain ⟨finalRadius, posRadius, small, bound, contained, inU, stays, prices⟩ :=
+    uniform_dilated_marks o z z₀ hz hreg.continuousAt U (hU.mem_nhds hoU) (L d) (hL d) δ δsrc hδ hδsrc
+      (fun w => (rankQBlockA C₀ w.2.1).IsInvertible) (fun w => κ₀ < |H₂ w|) nearPrice
+  have sourcePrice : NativeCellQuadraticWindow c s.chart (μ d) (L d) (Metric.ball o finalRadius) finalRadius :=
+    ⟨z₀, δsrc, hδsrc, hcompact, stays, o, bound, contained,
+      fun T hT hsubT => sublevel (μ d) (haar d) T hT (hsubT.trans inU)⟩
+  have finalPrice : NativeCellOrdinaryWindow j C₀ c s.chart (μ d) (L d) (Metric.ball o finalRadius) finalRadius :=
+    ⟨sourcePrice, β, rows, v, κ₀, posκ, fun w hw =>
+      ⟨(prices w hw).1, fun a ha hs t ht => ((prices w hw).2 a ha hs t ht).le⟩⟩
   refine ⟨c,ha,hC,hG,hsmooth,?_,finalRadius,posRadius,finalPrice,?_⟩
   · change (s.chart (1,ψ (o,z o)),b (o,z o) 0) ∈ keep
     simpa only [hz] using keepAt
   intro v hv
-  obtain ⟨hρv,hop,hzv⟩ := hball (Metric.ball_subset_ball (small.trans into₁) hv)
+  obtain ⟨hρv,hop,hzv⟩ := hball (Metric.ball_subset_ball small hv)
   obtain ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss⟩ := marks v hρv
   exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hGv)),hsample,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
 
@@ -3665,102 +3791,48 @@ theorem weak_native_sampled_stress_window_with_quadratics {r : ℕ} (hr : 4 ≤ 
   obtain ⟨c,hscale,hc,hG,hsmooth,centerWeak,δ,hδ,sublevel,works⟩ :=
     marked_cell_in_right_neighborhood hr j metric hm e hdim C «D» s keep allowed g x base hbase μ haar L hL
   let o : Raw := (x,(C,«D»))
-  let y₀ := (o,((s.stress : S),s.sign))
-  let Y := Raw × (S × ℝ)
-  letI : PseudoMetricSpace (Shape × Jet) :=
-    @Prod.pseudoMetricSpaceMax Shape Jet ContinuousLinearMap.toPseudoMetricSpace
-      ContinuousLinearMap.toPseudoMetricSpace
-  letI : PseudoMetricSpace Raw := Prod.pseudoMetricSpaceMax
-  letI : PseudoMetricSpace Y := Prod.pseudoMetricSpaceMax
-  letI : PseudoMetricSpace (Y × ℝ) := Prod.pseudoMetricSpaceMax
-  letI : PseudoMetricSpace ((Y × ℝ) × A) := Prod.pseudoMetricSpaceMax
   let Z := NativeMarkSource r c.d
-  let Dom := ((Y × ℝ) × A) × Z
-  let v := fun z : Dom => z.1.1.1.1
-  let a := fun z : Dom => z.1.1.2
-  let take := fun z : Dom => (v z,c.sectionPoint (v z)+a z • z.2)
-  let ξ := fun z : Dom => s.chart (1,c.angle (take z))
-  let signed := fun z : Dom => c.sampledStress j s.chart (v z) z.1.1.1.2.1 z.1.1.1.2.2 (a z) z.2
-  let energy := fun z : Dom => ‖nativeSampledWeakRight c j metric (fun _ => weak z.1.2) s.chart (v z) (a z) z.2‖
-  let w₀ := (o,c.sectionPoint o)
-  let m := min (c.stressValue j s.chart o (s.stress:S) s.sign)
-    ‖nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0)‖ / 2
-  have actual := works o (Metric.mem_ball_self hδ)
-  obtain ⟨on,hz,_,_,_,sg,_,_,_,_,hang,_,_,_⟩ := actual
-  have centerSign : 0<c.stressValue j s.chart o (s.stress:S) s.sign := by
-    simpa only [NativeMarkedCell.stressValue,openedKernelGraph_self] using sg
-  have centerNorm := norm_pos_iff.mpr (show
+  let w₀ := (o, c.sectionPoint o)
+  let ξ (w : Raw × Z) := s.chart (1, c.angle w)
+  let signAt (w : (Raw × Z) × (S × ℝ)) := w.2.2 * mixedStressCovector j (ξ w.1) (ξ w.1) w.2.1
+  let readAt (w : A × Raw × Z) :=
+    ‖nativeWeakRightRead j metric (weak w.1) w.2.1.2.1 (ξ w.2) (c.right w.2 0)‖
+  obtain ⟨on,hz,_,_,_,sg,_,_,_,_,hang,_,_,_⟩ := works o (Metric.mem_ball_self hδ)
+  have centerSign : 0 < c.stressValue j s.chart o (s.stress : S) s.sign := by
+    simpa only [NativeMarkedCell.stressValue, openedKernelGraph_self] using sg
+  have centerNorm : 0 < readAt (x, w₀) := norm_pos_iff.mpr (show
     nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0) ≠ 0 from centerWeak)
-  have hm' : 0<m := half_pos (lt_min centerSign centerNorm)
-  have ms : m<c.stressValue j s.chart o (s.stress:S) s.sign :=
-    (half_lt_self (lt_min centerSign centerNorm)).trans_le (min_le_left _ _)
-  have mw : m<‖nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0)‖ :=
-    (half_lt_self (lt_min centerSign centerNorm)).trans_le (min_le_right _ _)
-  let good := {z : Dom | m<signed z ∧ m<energy z}
-  have good₀ (t : L c.d) : good ∈ 𝓝 (((y₀,(0:ℝ)),x),(t:Z)) := by
-    let k : Dom := (((y₀,0),x),(t:Z))
-    have hcst := (show Continuous (fun z : Dom => z.1.1) from continuous_fst.comp continuous_fst)
-    have hv : Continuous v := continuous_fst.comp (continuous_fst.comp hcst)
-    have he : take k=w₀ := by simp only [take,v,a,k,y₀,w₀,zero_smul,add_zero]
-    have hsection : ContinuousAt (fun z : Dom => c.sectionPoint (v z)) k :=
-      ContinuousAt.comp (f := v) (g := c.sectionPoint) hz.continuousAt (hv.continuousAt (x := k))
-    have ht : ContinuousAt take k := hv.continuousAt.prodMk
-      (hsection.add (((continuous_snd.comp hcst).continuousAt).smul continuous_snd.continuousAt))
-    have hφ : ContinuousAt c.angle (take k) := by rw [he]; exact hang.continuousAt
-    have hangle : ContinuousAt (fun z : Dom => c.angle (take z)) k :=
-      ContinuousAt.comp (f := take) (g := c.angle) hφ ht
-    have hξ : ContinuousAt ξ k :=
-      ContinuousAt.comp (f := fun z : Dom => ((1 : ℝ),c.angle (take z))) (g := ⇑s.chart)
-        s.chart.continuous.continuousAt (continuousAt_const.prodMk hangle)
-    have inside : take k ∈ c.guard := by rw [he]; exact on
-    have hb : ContinuousAt (fun z : Dom => c.right (take z) 0) k :=
-      ContinuousAt.comp (f := take) (g := fun w => c.right w 0)
-        ((hsmooth.1 0).contDiffAt (hG.mem_nhds inside)).continuousAt ht
-    have hsg : ContinuousAt (fun z : Dom => z.1.1.1.2.2) k :=
-      (continuous_snd.comp (continuous_snd.comp (continuous_fst.comp hcst))).continuousAt
-    have hσ : ContinuousAt (fun z : Dom => z.1.1.1.2.1) k :=
-      (continuous_fst.comp (continuous_snd.comp (continuous_fst.comp hcst))).continuousAt
-    have hs' : ContinuousAt signed k :=
-      hsg.mul (((ContinuousAt.comp (f := ξ) (g := ⇑(ambientMixedAngularPencil j))
-        (ambientMixedAngularPencil j).continuous.continuousAt hξ).clm_apply hξ).clm_apply hσ)
-    have hw' : ContinuousAt energy k :=
-      (weakRightRead_continuousAt (X := Dom) (x := k)
-        (weak := fun z => weak z.1.2) (C := fun z => (v z).2.1)
-        (ξ := ξ) (β := fun z => c.right (take z) 0) j metric hm s.onto
-        (ContinuousAt.comp (f := fun z : Dom => z.1.2) (g := weak) hw
-          (continuous_snd.comp continuous_fst).continuousAt)
-        (continuous_fst.comp (continuous_snd.comp hv)).continuousAt hξ hb).norm
-    apply (hs'.eventually (Ioi_mem_nhds ?_)).and (hw'.eventually (Ioi_mem_nhds ?_))
-    · simpa only [signed,v,a,k,y₀,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
-        zero_smul,add_zero] using ms
-    · simpa only [energy,v,a,k,y₀,nativeSampledWeakRight,zero_smul,add_zero] using mw
-  have hnb := uniform_state_on_compact_marks ((y₀,(0:ℝ)),x) (L c.d) (hL c.d) good good₀
-  let states : Set ((Y × ℝ) × A) := {p | ∀ t : L c.d, (p,(t:Z)) ∈ good}
-  have ball : ∃ ε > 0, Metric.ball ((y₀,(0:ℝ)),x) ε ⊆ states := by
-    apply (Metric.mem_nhds_iff (x := ((y₀,(0:ℝ)),x)) (s := states)).mp
-    with_unfolding_all exact hnb
-  obtain ⟨ε,hε,hball⟩ := ball
-  let η := min δ (min (ε/2) (min m c.scale))
-  have hη : 0<η := lt_min hδ (lt_min (half_pos hε) (lt_min hm' hscale))
-  have hd' : η≤δ := min_le_left _ _
-  have he' : η≤ε/2 := (min_le_right _ _).trans (min_le_left _ _)
-  have hm'' : η≤min m c.scale := (min_le_right _ _).trans (min_le_right _ _)
-  refine ⟨c,hc,hG,hsmooth,η,hη,hm''.trans (min_le_right _ _),sublevel.mono (Metric.ball_subset_ball hd') hd',?_⟩
+  have hξ : ContinuousAt ξ w₀ :=
+    ContinuousAt.comp (f := fun w : Raw × Z => ((1 : ℝ), c.angle w)) (g := ⇑s.chart)
+      s.chart.continuous.continuousAt (continuousAt_const.prodMk hang.continuousAt)
+  have hb : ContinuousAt (fun w : Raw × Z => c.right w 0) w₀ :=
+    ((hsmooth.1 0).contDiffAt (hG.mem_nhds on)).continuousAt
+  have hsign : ContinuousAt signAt (w₀, ((s.stress : S), s.sign)) := by
+    let pt := (w₀, ((s.stress : S), s.sign))
+    have hv : ContinuousAt (fun w : (Raw × Z) × (S × ℝ) => ξ w.1) pt :=
+      ContinuousAt.comp (f := Prod.fst) (g := ξ) hξ continuous_fst.continuousAt
+    have ht : ContinuousAt (fun w : (Raw × Z) × (S × ℝ) => w.2.1) pt :=
+      (continuous_fst.comp continuous_snd).continuousAt
+    have hs : ContinuousAt (fun w : (Raw × Z) × (S × ℝ) => w.2.2) pt :=
+      (continuous_snd.comp continuous_snd).continuousAt
+    exact hs.mul (((ContinuousAt.comp (f := fun w : (Raw × Z) × (S × ℝ) => ξ w.1)
+      (g := ⇑(ambientMixedAngularPencil j)) (ambientMixedAngularPencil j).continuous.continuousAt hv).clm_apply hv).clm_apply ht)
+  have hread : ContinuousAt readAt (x, w₀) :=
+    (weakRightRead_continuousAt (X := A × Raw × Z) (x := (x, w₀))
+      (weak := fun w => weak w.1) (C := fun w => w.2.1.2.1) (ξ := fun w => ξ w.2)
+      (β := fun w => c.right w.2 0) j metric hm s.onto
+      (ContinuousAt.comp (f := Prod.fst) (g := weak) hw continuous_fst.continuousAt)
+      (continuous_fst.comp (continuous_snd.comp (continuous_fst.comp continuous_snd))).continuousAt
+      (ContinuousAt.comp (f := Prod.snd) (g := ξ) hξ continuous_snd.continuousAt)
+      (ContinuousAt.comp (f := Prod.snd) (g := fun w => c.right w 0) hb continuous_snd.continuousAt)).norm
+  obtain ⟨η,hη,small,cap,prices⟩ :=
+    uniform_two_sample_values o ((s.stress : S), s.sign) x c.sectionPoint hz.continuousAt
+      (L c.d) (hL c.d) δ c.scale hδ hscale signAt readAt hsign hread centerSign centerNorm
+  refine ⟨c,hc,hG,hsmooth,η,hη,cap,sublevel.mono (Metric.ball_subset_ball small) small,?_⟩
   intro y hy
   have hraw : y.1 ∈ Metric.ball o δ :=
-    Metric.mem_ball.mpr ((le_max_left _ _).trans_lt ((Metric.mem_ball.mp hy).trans_le hd'))
-  refine ⟨works _ hraw,?_⟩
-  intro b hb hbη t ht
-  have dist₁ : dist (y,b) (y₀,(0:ℝ)) ≤η := by
-    change max (dist y y₀) (dist b 0)≤η
-    have hb' : dist b 0≤η := by simpa only [Real.dist_eq,sub_zero,abs_of_nonneg hb] using hbη
-    exact max_le (Metric.mem_ball.mp hy).le hb'
-  have price (q : A) (hq : dist q x≤η) := hball
-    (show ((y,b),q) ∈ Metric.ball ((y₀,(0:ℝ)),x) ε from
-      Metric.mem_ball.mpr ((max_le dist₁ hq).trans_lt (he'.trans_lt (half_lt_self hε)))) ⟨t,ht⟩
-  have atCenter := price x (by simpa only [dist_self] using hη.le)
-  exact ⟨(hm''.trans (min_le_left _ _)).trans_lt atCenter.1,
-    fun q hq => (hm''.trans (min_le_left _ _)).trans_lt (price q hq).2⟩
+    Metric.mem_ball.mpr ((le_max_left _ _).trans_lt ((Metric.mem_ball.mp hy).trans_le small))
+  exact ⟨works _ hraw, prices y hy⟩
 
 theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
@@ -3847,74 +3919,20 @@ theorem compact_weak_native_quadratic_cover
     (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
     WeakNativeSignedQuadraticCover j metric e B C₀ D₀ τ sg weak μ L := by
   classical
-  letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose l s hτ hsg kept using fun x : B => elect x.val x.property
-  choose c hconst hguard hsmooth δ hδ hscale sublevels hwork using fun x : B =>
-    weak_native_sampled_stress_window_with_quadratics (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val weak (hweak _ x.property) (kept x) base hbase (μ x) (haar x) (L x) (hL x)
-  let T := Raw × (S × ℝ)
-  let nom := fun x : B => (((x:A),(C₀ x,D₀ x)),((τ x:S),sg x))
-  have hnom : Continuous nom := (continuous_subtype_val.prodMk
-    ((continuousOn_iff_continuous_restrict.mp hc).prodMk (continuousOn_iff_continuous_restrict.mp hd))).prodMk
-    ((continuousOn_iff_continuous_restrict.mp ht).prodMk (continuousOn_iff_continuous_restrict.mp hs))
-  let W := fun x : B => nom ⁻¹' Metric.ball (nom x) (δ x/2)
-  have hopen (x : B) : IsOpen (W x) := Metric.isOpen_ball.preimage hnom
-  have hx (x : B) : x ∈ W x := Metric.mem_ball_self (half_pos (hδ x))
-  obtain ⟨t,ht'⟩ := isCompact_univ.elim_finite_subcover W hopen
-    (show (univ : Set B) ⊆ ⋃ x, W x from fun x _ => mem_iUnion.mpr ⟨x,hx x⟩)
-  obtain ⟨ρ,hρ,hfloor⟩ := positive_floor_on_finset (fun x => δ x/2) (fun x => half_pos (hδ x)) t
-  refine ⟨l,s,(fun x => ⟨hτ x,hsg x,kept x⟩),t,(fun i => c i.val),(fun i => W i.val),ρ,hρ,?_,?_⟩
-  · intro z
-    obtain ⟨x,h⟩ := mem_iUnion.mp (ht' (mem_univ z))
-    obtain ⟨hxt,hw⟩ := mem_iUnion.mp h
-    exact ⟨⟨x,hxt⟩,hw⟩
-  · intro i
-    let x := i.val
-    have hsmall : ρ ≤ δ x/2 := hfloor x i.property
-    have hδx : ρ ≤ δ x := hsmall.trans (half_le_self (hδ x).le)
-    have den : nativeRawCoverBody C₀ D₀ (W x) ρ ⊆ Metric.ball ((x:A),(C₀ x,D₀ x)) (δ x) := by
-      rintro ⟨p,C,D₁⟩ ⟨z,hz,hp,hC,hD⟩
-      have d₁ : dist (p,(C,D₁)) ((z:A),(C₀ z,D₀ z))≤ρ := by
-        change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D₁ (D₀ z))) ≤ρ
-        have jetDist : dist D₁ (D₀ z) ≤ ρ := by
-          with_unfolding_all
-            calc
-              dist D₁ (D₀ z) = ‖D₁-D₀ z‖ :=
-                @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D₁ (D₀ z)
-              _ ≤ ρ := hD
-        exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC) jetDist)
-      have d₂ : dist ((z:A),(C₀ z,D₀ z)) ((x:A),(C₀ x,D₀ x)) < δ x/2 :=
-        (le_max_left _ _).trans_lt (Metric.mem_ball.mp hz)
-      exact Metric.mem_ball.mpr ((dist_triangle _ _ _).trans_lt
-        ((add_lt_add_of_le_of_lt (d₁.trans hsmall) d₂).trans_eq (by ring)))
-    refine ⟨hopen _,hx _,hδx.trans (hscale x),hconst _,hguard _,hsmooth _,(sublevels x).mono den hδx,?_⟩
-    intro z hz p hp C hC «D» hD σ hσ a ha
-    let y : T := ((p,(C,«D»)),(σ,a))
-    have hdist : dist y (nom z) ≤ ρ := by
-      change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist «D» (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
-      have jetDist : dist «D» (D₀ z) ≤ ρ := by
-        with_unfolding_all
-          calc
-            dist «D» (D₀ z) = ‖«D»-D₀ z‖ :=
-              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup «D» (D₀ z)
-            _ ≤ ρ := hD
-      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) jetDist))
-        (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
-    have hz' : dist (nom z) (nom x) < δ x/2 := Metric.mem_ball.mp hz
-    have hy : y ∈ Metric.ball (nom x) (δ x) := Metric.mem_ball.mpr
-      ((dist_triangle y (nom z) (nom x)).trans_lt (by linarith))
-    have hcenter : nom x = (((x:A),(C₀ x,D₀ x)),(((s x).stress:S),(s x).sign)) := by
-      simp only [nom,hτ,hsg]
-    obtain ⟨hphys,hfloor'⟩ := hwork x y (hcenter ▸ hy)
-    refine ⟨hphys,?_⟩
-    intro scale nonneg small t ht
-    obtain ⟨sign,weakFloor⟩ := hfloor' scale nonneg (small.trans hδx) t ht
-    refine ⟨hδx.trans_lt sign,?_⟩
-    intro p' «near»
-    have dzx : dist (z:A) (x:A) ≤ dist (nom z) (nom x) :=
-      (le_max_left _ _).trans (le_max_left _ _)
-    have small' : dist p' (x:A) ≤ δ x :=
-      (dist_triangle p' (z:A) (x:A)).trans (by linarith)
-    exact hδx.trans_lt (weakFloor p' small')
+  refine ⟨l, s, fun x => ⟨hτ x, hsg x, kept x⟩, ?_⟩
+  exact finite_signed_sample_cover B hB C₀ D₀ (fun x => (τ x : S)) sg hc hd ht hs
+    (fun x => (((s x).stress : S), (s x).sign)) (fun x => Prod.ext (congrArg Subtype.val (hτ x)) (hsg x))
+    (fun x => NativeMarkedCell 96 A (l x).ker V S N «ι»)
+    (fun _ c => NativeMarkSource 96 c.d) (fun x c => L x c.d)
+    (fun _ c => c.scale) (fun _ c => c.constant) (fun _ c => IsOpen c.guard) (fun _ c => c.smoothOnGuard)
+    (fun x c => NativeCellOrdinaryWindow j (C₀ x) c (s x).chart (μ x c.d) (L x c.d))
+    (fun _ _ _ _ _ _ paid sub le => NativeCellOrdinaryWindow.mono paid sub le)
+    (fun x c => c.works j metric e (s x) (μ x c.d) (L x c.d))
+    (fun x c => c.sampledStress j (s x).chart)
+    (fun x c q v a t => ‖nativeSampledWeakRight c j metric (fun _ => weak q) (s x).chart v a t‖)
+    (fun x => weak_native_sampled_stress_window_with_quadratics (by decide) j metric hm e hdim (C₀ x) (D₀ x)
+      (s x) g x.val weak (hweak _ x.property) (kept x) base hbase (μ x) (haar x) (L x) (hL x))
 
 theorem compact_weak_native_sampled_stress_cover
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
