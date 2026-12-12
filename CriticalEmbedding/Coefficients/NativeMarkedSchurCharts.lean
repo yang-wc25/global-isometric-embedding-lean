@@ -13,6 +13,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+open scoped Matrix.Norms.Elementwise
 
 section Projection
 
@@ -124,11 +125,14 @@ private theorem pivot_region_open (U : Set Z) (op : IsOpen U)
       · simpa only [tupleDirection,LinearEquiv.apply_symm_apply] using
           (ContinuousLinearMap.proj i : Dirs X G →L[ℝ] CubicKernelCoordinates X).contDiff.contDiffAt.comp z d.snd.snd
     have q := sm.isOpen_inter_preimage op (schurFramePivot_isOpen ((kernelForm W C).flip (u i)))
-    simpa only [Set.inter_def,Set.mem_preimage,Set.mem_setOf_eq,LinearEquiv.symm_apply_apply,F,N] using q
+    change IsOpen {z : Z | z∈U ∧ schurFramePivot ((kernelForm W C).flip (u i))
+      ((cubicKernelCoordinatesEquiv (MaterialSchurReading C.ker X)).symm
+        (cubicKernelCoordinatesEquiv _ (F z i)))} at q
+    simpa only [LinearEquiv.symm_apply_apply,N] using q
   have eq : U∩chartPivots W C u embed χ=U∩⋂ i,N i := by
     ext z
     simp only [chartPivots,mem_inter_iff,mem_iInter,mem_setOf_eq,N,F]
-    tauto
+    exact ⟨fun h => ⟨h.1,fun i => ⟨h.1,h.2 i⟩⟩,fun h => ⟨h.1,fun i => (h.2 i).2⟩⟩
   rw [eq]
   exact op.inter (isOpen_iInter_of_finite hN)
 
