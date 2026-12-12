@@ -1,0 +1,56 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-48906610850",
+  "timestamp_utc": "2026-12-12T00:36:56Z",
+  "commit_sha": "99d9b7de751a6940aee86208cf42a41819e03c3a",
+  "worker_session": "gh-actions-48906610850",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=2 ram=7.7Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NestedSplitFaceBoundary"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NestedSplitFaceBoundary.lean": {
+      "bytes": 13650,
+      "git_blob_sha": "4f7dcc59ec673772b6e420feff5c0ba0d5ab19a7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 47.79,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NestedSplitFaceBoundary",
+      "exit_code": 1,
+      "duration_sec": 46.05,
+      "output_bytes": 1372782
+    }
+  ]
+}
