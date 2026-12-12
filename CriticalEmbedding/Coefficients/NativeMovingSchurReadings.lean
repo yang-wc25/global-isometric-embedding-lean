@@ -306,7 +306,9 @@ theorem markedFrameSchurEquations_rank (s : B) (he : embed s=W.subtype) (ha : �
   have ds : DifferentiableAt ℝ f z := (differentiableAt_const s).prodMk differentiableAt_id
   have bound := movingJointSchur_rank W C P u L R Λ sym indL indR dimW pos radial ne J double
   have outer : DifferentiableAt ℝ F (f z) := sm.differentiableAt (by simp)
-  rw [eq, fderiv_comp z outer ds] at bound
+  rw [eq] at bound
+  change G*r*r+G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (fderiv ℝ (F ∘ f) z).range at bound
+  rw [fderiv_comp z outer ds] at bound
   exact bound.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
 
 end Frozen
@@ -501,6 +503,20 @@ theorem MaterialKernelPatch.movingSchurEmbedding_range (s₀ : Point P) (h₀ : 
     (P.movingSchurEmbedding b s₀ h₀ s).range=Forms b P s := by
   change ((P.materialForm b s).comp (P.formEquiv b s₀ h₀).symm.toLinearMap).range=(P.materialForm b s).range
   exact LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)
+
+private local instance schurMapGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) :
+    AddCommGroup (W →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (W →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
+private local instance schurMapFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) :
+    FiniteDimensional ℝ (W →ₗ[ℝ] LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (W →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
+private local instance schurSpanFree {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (U : Submodule ℝ X) : Module.Free ℝ U :=
+  Module.Free.of_divisionRing ℝ U
 
 theorem MaterialKernelPatch.movingSchurEmbedding_smooth (s₀ : Point P) (h₀ : s₀.1∈P.support)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
