@@ -95,6 +95,26 @@ private theorem withWitness_smooth {z : Z} (h : ContDiffAt ℝ ∞ χ z) (Λ : H
   have hχ := h.comp (z,Λ) contDiffAt_fst
   exact hχ.fst.prodMk (hχ.snd.fst.prodMk (hχ.snd.snd.prodMk contDiffAt_snd))
 
+private theorem epiFromDerivative {A V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {f : A → V} {L : A →L[ℝ] V} {x : A} (d : HasFDerivAt f L x) (h : Surjective L) :
+    Surjective (fderiv ℝ f x) := by
+  rw [d.fderiv]
+  exact h
+
+private theorem pullbackRank {A V Y : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (F : V → Y) (f : A → V) (x : A) (y : V) (hy : f x = y)
+    (df : DifferentiableAt ℝ f x) (dF : DifferentiableAt ℝ F (f x))
+    (epi : Surjective (fderiv ℝ f x)) :
+    finrank ℝ (fderiv ℝ (F ∘ f) x).range = finrank ℝ (fderiv ℝ F y).range := by
+  subst y
+  have chain := fderiv_comp x dF df
+  have er := congrArg (fun L : A →L[ℝ] Y => L.range) chain
+  exact congrArg (fun S : Submodule ℝ Y => finrank ℝ S)
+    (er.trans (LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr epi)))
+
 private theorem withWitness_epi {z : Z} (h : DifferentiableAt ℝ χ z)
     (epi : Surjective (fderiv ℝ χ z)) (Λ : H (G := G) (r := r)) :
     Surjective (fderiv ℝ (withWitness W C χ) (z,Λ)) := by
@@ -104,9 +124,7 @@ private theorem withWitness_epi {z : Z} (h : DifferentiableAt ℝ χ z)
   have sndD : HasFDerivAt (Prod.snd : Z × A → A) (ContinuousLinearMap.snd ℝ Z A) x := hasFDerivAt_snd
   have hχ := h.hasFDerivAt.comp x fstD
   have d := hχ.fst.prodMk (hχ.snd.fst.prodMk (hχ.snd.snd.prodMk sndD))
-  change Surjective (fderiv ℝ (fun w : Z × H (G := G) (r := r) =>
-    ((χ w.1).1,(χ w.1).2.1,(χ w.1).2.2,w.2)) x)
-  rw [d.fderiv]
+  refine epiFromDerivative d ?_
   rintro ⟨a,t,v,μ⟩
   obtain ⟨k,eq⟩ := epi (a,t,v)
   refine ⟨(k,μ),?_⟩
@@ -139,10 +157,11 @@ private theorem pivot_region_open (U : Set Z) (op : IsOpen U)
       refine (markedFrameSchurReading_smoothAt W C embed (fun z => (χ z).1)
         (fun z => e.symm (χ z).2.1) (fun z => tupleDirection W C χ z i)
         z ?_ ?_ ?_).continuousAt.continuousWithinAt
-      · exact (se z hz).comp z d.fst
+      · have de := (se z hz).comp z d.fst
+        exact de
       · simpa only [e,LinearEquiv.apply_symm_apply] using d.snd.fst
-      · simpa only [tupleDirection,LinearEquiv.apply_symm_apply] using
-          (ContinuousLinearMap.proj i : Dirs X G →L[ℝ] CubicKernelCoordinates X).contDiff.contDiffAt.comp z d.snd.snd
+      · simp only [tupleDirection,LinearEquiv.apply_symm_apply]
+        exact contDiffAt_pi.mp d.snd.snd i
     have q := sm.isOpen_inter_preimage op (schurFramePivot_isOpen ((kernelForm W C).flip (u i)))
     change IsOpen {z : Z | z∈U ∧ schurFramePivot ((kernelForm W C).flip (u i))
       ((cubicKernelCoordinatesEquiv (MaterialSchurReading C.ker X)).symm
@@ -155,6 +174,7 @@ private theorem pivot_region_open (U : Set Z) (op : IsOpen U)
   rw [eq]
   exact op.inter (isOpen_iInter_of_finite hN)
 
+set_option maxHeartbeats 1500000 in
 /-- Projected ordered charts on the true input source. A source
 submersion to the mark, full frame and directions suffices; all
 rank-witness coordinates are subsequently removed. The updated
@@ -211,14 +231,11 @@ theorem original_projected_moving_schur_charts (U : Set Z) (openU : IsOpen U) (z
     have direct := markedFrameSchurEquations_rank W C P u L R embed axis s₀ he ha
       (by simpa only [here] using se z₀ hz₀) (fun h => by simpa only [here] using sa z₀ hz₀ h)
       Λ sym indL indR dimW pos radial (normalizedSchurWitnesses_ne_zero valid) J double
-    have eq : (fderiv ℝ g (z₀,Λ)).range=(fderiv ℝ F (lift (z₀,Λ))).range := by
-      rw [show fderiv ℝ g (z₀,Λ)=(fderiv ℝ F (lift (z₀,Λ))).comp (fderiv ℝ lift (z₀,Λ)) from
-        fderiv_comp (z₀,Λ) (atF.differentiableAt (by simp))
-          ((withWitness_smooth W C χ at₀ Λ).differentiableAt (by simp))]
-      exact LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr
-        (withWitness_epi W C χ (at₀.differentiableAt (by simp)) epi Λ))
-    rw [eq,fixed]
-    exact direct
+    have ranks := pullbackRank F lift (z₀,Λ) (s₀,jointOrigin W C u Λ) fixed
+      ((withWitness_smooth W C χ at₀ Λ).differentiableAt (by simp))
+      (atF.differentiableAt (by simp))
+      (withWitness_epi W C χ (at₀.differentiableAt (by simp)) epi Λ)
+    exact direct.trans_eq ranks.symm
   obtain ⟨N,I,c,m,V,γ,op,live,sub,good,proj⟩ := project_registered_witnesses z₀ dom od center g dg
     (G*(finrank ℝ P-(J+G*r+1))) price
   refine ⟨N,I,c,m,V,γ,op,live,fun _ h => (sub h).1,good,?_⟩
