@@ -130,9 +130,9 @@ private theorem nonpolar_iff_root (p : ↥((LargeBad)ᶜ : Set (SphereFam × Pol
       obtain ⟨⟨w,l⟩,eq⟩ := μ.property
       let T := (energyColumnEquiv (V := Nrm x)).symm (p.val.1.val i)
       have col : fourEnergyColumns T = p.val.1.val i := (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
-      have axis : μ.val.2.2 i = physicalAxis (l:Nrm x) (integerEnergyValue z.oldRows w i) :=
+      have hAxis : μ.val.2.2 i = physicalAxis (l:Nrm x) (integerEnergyValue z.oldRows w i) :=
         congrArg (fun v : ProjectorData n (Nrm x) => v.2.2 i) eq.symm
-      rw [axis]
+      rw [hAxis]
       simpa only [col] using
         nonpolar_of_rank (l:Nrm x) (left_ne_zero l) (integerEnergyValue z.oldRows w i) T (rank i)
     · intro Q hQ
@@ -183,6 +183,7 @@ theorem energyMarkGraph_closed
     (chartAt.prodMk poly.continuousAt).prodMk continuous_snd.continuousAt
   have ce : pull ((a,u),μ)=((0,u),μ) := by simp only [pull,back]
   have closed := fullEnergyRootGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a basis metric κ frames hR hf hsol
+  change ¬ AtMark a.val u μ at miss
   have notHit : ((0,u),μ)∉fullEnergyRootGraph (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R a := by
     simpa only [fullEnergyRootGraph,mem_setOf_eq,energyHemisphere_zero R hR] using miss
   have inv : Tendsto pull (𝓝 ((a,u),μ)) (𝓝 ((0,u),μ)) := by simpa only [ce] using cp.tendsto
@@ -226,9 +227,45 @@ theorem mark_continuous (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
     · rintro ⟨⟨p',μ⟩,⟨hit,hz⟩,heq⟩
       change p'=p at heq
       subst p
-      exact mark_unique (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p' μ hit ▸ hz
+      have hμ := mark_unique (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis p' μ hit
+      exact (congrArg (fun t : Marks => t ∈ Z) hμ).mp hz
   rw [eq]
   exact isClosedMap_fst_of_compactSpace _ (closedGraph.inter (hZ.preimage continuous_snd))
+
+private theorem closed_retained_projection {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace Y]
+    (U : Set X) (D₀ : Set U) (P : X → Y → Prop)
+    (hc : IsClosed {q : X × Y | P q.1 q.2})
+    (test : ∀ p : U, p ∈ D₀ ↔ ∃ y, P p.val y) : IsClosed D₀ := by
+  have e : D₀ = (Subtype.val : U → X) ⁻¹' (Prod.fst '' {q : X × Y | P q.1 q.2}) := by
+    apply Set.ext
+    intro p
+    refine (test p).trans ?_
+    constructor
+    · rintro ⟨y,hy⟩
+      exact ⟨(p.val,y),hy,rfl⟩
+    · rintro ⟨⟨x₀,y⟩,hy,hx⟩
+      change x₀ = p.val at hx
+      subst x₀
+      exact ⟨y,hy⟩
+  rw [e]
+  exact (isClosedMap_fst_of_compactSpace _ hc).preimage continuous_subtype_val
+
+private theorem closed_retained_section {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (S G : Set (X × Y)) (u : Y)
+    (h : IsClosed {p : {p : X × Y // p ∉ S} | p.val ∉ G}) :
+    IsClosed {x : {x : X // (x,u) ∉ S} | (x.val,u) ∉ G} := by
+  let ι₀ (x₀ : {x : X // (x,u) ∉ S}) : {p : X × Y // p ∉ S} := ⟨(x₀.val,u),x₀.property⟩
+  have cont : Continuous ι₀ := (continuous_subtype_val.prodMk continuous_const).subtype_mk _
+  exact h.preimage cont
+
+private theorem outside_pair_projections {X Y : Type*} (S : Set (X × Y)) (p : X × Y)
+    (h : p ∉ S) : (p.1,p.2) ∉ S := h
+
+private theorem outside_zero_section {X Y : Type*} [Zero Y]
+    (S : Set (X × Y)) (q : X × Y) (h : q.2 = 0) (hq : q ∉ S) : (q.1,(0 : Y)) ∉ S := by
+  rw [show (q.1,(0 : Y)) = q from Prod.ext rfl h.symm]
+  exact hq
 
 /-- The exceptional complement carries both discriminants as closed
 subspaces. Their closedness uses compact projective marks on the
@@ -244,26 +281,13 @@ theorem retained_discriminants_closed
     IsClosed SmallΔ ∧ IsClosed BigΔ := by
   let basis : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x)
     (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-  let graph : Set (↥((LargeBad)ᶜ : Set (SphereFam × Pol)) × Marks) := {p | AtMark p.1.val.1.val p.1.val.2 p.2}
-  have closed : IsClosed graph :=
-    (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric κ frames hR hf hsol basis).preimage
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
-  have eq : BigΔ=Prod.fst '' graph := by
-    ext p
-    rw [in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis]
-    constructor
-    · rintro ⟨μ,root⟩
-      exact ⟨(p,μ),root,rfl⟩
-    · rintro ⟨⟨q,μ⟩,root,heq⟩
-      change q=p at heq
-      subst p
-      exact ⟨μ,root⟩
-  have large : IsClosed BigΔ := by
-    rw [eq]
-    exact isClosedMap_fst_of_compactSpace _ closed
-  have incl : Continuous (fun a : ↥((SmallBad)ᶜ : Set SphereFam) => (⟨(a.val,0),a.property⟩ : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)))) :=
-    (continuous_subtype_val.prodMk continuous_const).subtype_mk _
-  exact ⟨large.preimage incl,large⟩
+  have large : IsClosed BigΔ :=
+    closed_retained_projection (Y := Marks) ((LargeBad)ᶜ : Set (SphereFam × Pol)) BigΔ
+      (fun p μ => AtMark p.1.val p.2 μ)
+      (energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+        metric κ frames hR hf hsol basis)
+      (in_discriminant_iff (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R basis)
+  exact ⟨closed_retained_section LargeBad LargeG (0 : Pol) large,large⟩
 
 /-- The original projection identifies the retained nonpolar incidence
 with the entire discriminant, using the same energy and polynomial. -/
@@ -275,7 +299,12 @@ def retainedEnergyDiscriminantEquiv
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) : BigJ ≃ₜ BigΔ := by
-  let pr (p : BigJ) : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)) := ⟨incidenceEnergyParameter (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p.val,p.property⟩
+  let pr (p : BigJ) : ↥((LargeBad)ᶜ : Set (SphereFam × Pol)) := by
+    let y : EnergyInc := p.val
+    let a : SphereFam := ⟨y.val.2.1,fun i => (y.property.1 i).1⟩
+    refine ⟨(a,y.val.2.2),?_⟩
+    change (y.val.2.1,y.val.2.2) ∉ Bad IdP
+    exact outside_pair_projections (Bad IdP) y.val.2 p.property
   have cpr : Continuous pr := ((incidenceEnergyParameter_continuous (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R).comp
     continuous_subtype_val).subtype_mk _
   have recorded (p : BigJ) : AtMark (pr p).val.1.val (pr p).val.2 p.val.val.1 :=
@@ -321,16 +350,9 @@ private def smallJReorder : SmallJ ≃ₜ {y : BigJ // y.val.val.2.2=0} where
 
 private def smallΔReorder : SmallΔ ≃ₜ {p : BigΔ // p.val.val.2=0} where
   toFun p := ⟨retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p,rfl⟩
-  invFun p := by
-    have keep := p.val.val.property
-    have miss := p.val.property
-    change (p.val.val.val.1.val,p.val.val.val.2)∉Bad IdP at keep
-    change p.val.val.val∉LargeG at miss
-    have eq : (p.val.val.val.1,(0:Pol))=p.val.val.val := Prod.ext rfl p.property.symm
-    refine ⟨⟨p.val.val.val.1,?_⟩,?_⟩
-    · rw [p.property] at keep
-      exact keep
-    · exact fun hg => miss (eq ▸ (show (p.val.val.val.1,(0:Pol))∈LargeG from hg))
+  invFun p :=
+    ⟨⟨p.val.val.val.1,outside_zero_section LargeBad p.val.val.val p.property p.val.val.property⟩,
+      outside_zero_section LargeG p.val.val.val p.property p.val.property⟩
   left_inv _ := rfl
   right_inv p := Subtype.ext (Subtype.ext (Subtype.ext (Prod.ext rfl p.property.symm)))
   continuous_toFun := ((((continuous_subtype_val.comp continuous_subtype_val).prodMk continuous_const).subtype_mk _).subtype_mk _).subtype_mk _
