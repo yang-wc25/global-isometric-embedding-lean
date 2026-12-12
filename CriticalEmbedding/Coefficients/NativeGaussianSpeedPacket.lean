@@ -49,8 +49,10 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance speedFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
-attribute [local instance] oldNorm oldSpace oldFinite
+attribute [local instance] oldNorm oldSpace oldFinite speedFiberNorm
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -191,6 +193,16 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_normal (p : Parameter×ChartSpac
     (sprayTwoReads z v j 1)
   exact ((Nrm v.1.1).orthogonalProjectionOnto w).property
 
+private theorem speedFormEval {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (read : X →L[ℝ] Y →L[ℝ] Y →L[ℝ] ℝ) (y : Z)
+    ⦃A : Z → X⦄ ⦃u v : Z → Y⦄ (sa : ContDiffAt ℝ ∞ A y)
+    (su : ContDiffAt ℝ ∞ u y) (sv : ContDiffAt ℝ ∞ v y) :
+    ContDiffAt ℝ ∞ (fun t => read (A t) (u t) (v t)) y :=
+  (((read.contDiff.contDiffAt.comp y sa).clm_apply su).clm_apply sv)
+
+set_option synthInstance.maxSize 4096 in
 set_option maxHeartbeats 1100000 in
 set_option synthInstance.maxHeartbeats 80000 in
 theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
@@ -204,9 +216,7 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     ContDiffAt ℝ ∞ (fun t => P.gaussianSpeedPacket b (p t) (A t) (T t) (η t)) y := by
   let base := P.open_support.mem_nhds (P.within_support (materialRawDecode (n := n) (p y).1,(p y).2) hy)
   let joint := P.raw_submersion.1.mem_nhds hy
-  let read := materialPencilRead b
-  have formA := read.contDiff.contDiffAt.comp y sA
-  have formT := read.contDiff.contDiffAt.comp y sT
+  have smoothRead := speedFormEval (X := Primitives) (Y := Cov) (materialPencilRead b) y
   have chars (r : Fin (n/20) → ℤ) := ((NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial (Fin (n/20)) ∞).1 r).2.2
   have mode (r : Fin (n/20) → ℤ) :
       ContDiffAt ℝ ∞ (fun t => P.gaussianModeSpeed b (p t).2 (A t) (T t) (η t) r) y := by
@@ -214,7 +224,7 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     have hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (Slow r) := by simpa only [Function.comp_def,materialCharacterFunctional_apply (n := n)] using sc
     have φ := ((P.gaussianScalarFirst_smooth _ hφ).contDiffAt base).comp y sp.snd
     have sin := (((chars r).comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn P.mark_smooth)).contDiffOn.contDiffAt base).comp y sp.snd
-    exact (sin.neg.mul ((formT.clm_apply φ).clm_apply φ)).mul ((formA.clm_apply φ).clm_apply sη)
+    exact (sin.neg.mul (smoothRead sT φ φ)).mul (smoothRead sA φ sη)
   obtain ⟨_,beta,mask⟩ := P.measured_rows_smooth b hf hflag hsite
   dsimp only [MaterialKernelPatch.gaussianSpeedPacket]
   apply ContDiffAt.prodMk
@@ -223,12 +233,14 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     have amp := (((siteAmplitude_contMDiff Target d hinner i).comp_contMDiffOn
       (contMDiff_fst.comp_contMDiffOn (contMDiff_fst.comp_contMDiffOn P.mark_smooth))).contDiffOn.contDiffAt base).comp y sp.snd
     exact (contDiffAt_const.mul amp).neg.mul (ContDiffAt.sum fun l _ =>
-      contDiffAt_const.mul (((mode _).add (mode _)).add (mode _)))
+      contDiffAt_const.mul
+        (((mode (Master (recv i) l 0)).add (mode (Master (recv i) l 1))).add
+          (mode (Master (recv i) l 0 + Master (recv i) l 1))))
   · apply ContDiffAt.sum
     intro j _
     have β := ((beta j).contDiffAt base).comp y sp.snd
     have msk := ((mask j).contDiffAt base).comp y sp.snd
-    exact ((msk.mul ((formT.clm_apply β).clm_apply β)).mul ((formA.clm_apply β).clm_apply sη)).smul
+    exact ((msk.mul (smoothRead sT β β)).mul (smoothRead sA β sη)).smul
       (((P.gaussianReadInAmbient_smooth spray j 1).contDiffAt joint).comp y sp)
 
 end MaterialPatchProofs
