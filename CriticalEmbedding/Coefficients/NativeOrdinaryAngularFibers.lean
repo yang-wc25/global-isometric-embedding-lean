@@ -184,7 +184,7 @@ theorem original_angular_free_dimension (B : X →L[ℝ] H) (K : Submodule ℝ X
   have equivalence : (B.ker →ₗ[ℝ] B.rangeᗮ) ≃ₗ[ℝ] (B.ker →L[ℝ] B.rangeᗮ) :=
     LinearMap.toContinuousLinearMap
   have bill : finrank ℝ (B.ker →L[ℝ] B.rangeᗮ)=4 := by
-    rw [←equivalence.finrank_eq,Module.finrank_linearMap ℝ ℝ B.ker B.rangeᗮ,two,cok] <;> norm_num
+    rw [←equivalence.finrank_eq,Module.finrank_linearMap ℝ ℝ B.ker B.rangeᗮ,two,cok]
   have full : N.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr onto
   have total : finrank ℝ N.toLinearMap.range + finrank ℝ N.ker = finrank ℝ K :=
     N.toLinearMap.finrank_range_add_finrank_ker
@@ -196,30 +196,18 @@ private theorem angular_graph_nulls (B C : X →L[ℝ] H)
     (v : B.ker) (u : B.rangeᗮ) :
     C (rankQKernelGraph B C v) = 0 ∧ ∀ x, ⟪schurCokernelGraph B C u,C x⟫_ℝ = 0 := by
   constructor
-  · exact (rankQKernelGraph_mem_ker_iff B C hp v).mpr (by simp only [hz, ContinuousLinearMap.zero_apply])
+  · exact (rankQKernelGraph_mem_ker_iff B C hp v).mpr (by rw [hz] <;> rfl)
   · intro x
     rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil B C hp,hz]
     simp
 
-set_option maxHeartbeats 2400000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- Every nearby ordinary angle in the full pivot slice has a unique free
-coordinate. At free coordinate zero the central time curve, both right
-vectors and both left vectors agree exactly with the input germ. -/
-theorem original_ordinary_free_angle_rows
-    (A : P → X →L[ℝ] X →L[ℝ] H) (U : Set P) (openU : IsOpen U) (c : P) (hc : c∈U)
-    (sA : ContDiffOn ℝ ∞ A U) (K : Submodule ℝ X) (ξ : ℝ → X) (r : ℝ → Fin 2 → X)
-    (l : ℝ → Fin 2 → H) (t₀ : ℝ) (sq : finrank ℝ X=finrank ℝ H)
-    (onto : Surjective ((rankQNormalBlock (A c (ξ t₀))).comp ((A c).comp K.subtypeL)))
-    (reference : ∀ᶠ t in 𝓝 t₀,
-      ContDiffAt ℝ ∞ ξ t ∧ (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
-      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧ finrank ℝ (A c (ξ t)).ker=2 ∧
-      (∀ i,A c (ξ t) (r t i)=0) ∧ ∀ i x,⟪l t i,A c (ξ t) x⟫_ℝ=0) :
-    let B := A c (ξ t₀)
-    let N := (rankQNormalBlock B).comp ((A c).comp K.subtypeL)
+private abbrev angularRowChart {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (A : P → X →L[ℝ] X →L[ℝ] H) (U : Set P) (c : P) (K : Submodule ℝ X)
+    (ξ : ℝ → X) (r : ℝ → Fin 2 → X) (l : ℝ → Fin 2 → H) (t₀ : ℝ)
+    (N : K →L[ℝ] Z) : Prop :=
     let V := N.ker
     let base : (P×ℝ)×V := ((c,t₀),0)
-    ∃ (R : (B.ker →L[ℝ] B.rangeᗮ) →L[ℝ] K) (hR : N.comp R=ContinuousLinearMap.id ℝ _)
+    ∃ (R : Z →L[ℝ] K) (hR : N.comp R=ContinuousLinearMap.id ℝ _)
       (angle : (P×ℝ)×V → K) (right : (P×ℝ)×V → Fin 2 → X) (left : (P×ℝ)×V → Fin 2 → H),
       finrank ℝ V+4=finrank ℝ K ∧
       (∀ z,originalAngularFreePart N R hR (angle z)=z.2) ∧
@@ -233,45 +221,40 @@ theorem original_ordinary_free_angle_rows
           ∀ i x,⟪left z i,A z.1.1 dir x⟫_ℝ=0) ∧
       ∀ᶠ z : ((P×ℝ)×K) in 𝓝 ((c,t₀),0),
         finrank ℝ (A z.1.1 (ξ z.1.2+(z.2:X))).ker=2 ↔
-          z.2=angle (z.1,originalAngularFreePart N R hR z.2) := by
-  intro B N V base
-  let center : (P×ℝ)×K := ((c,t₀),0)
-  let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
-  let S (z : (P×ℝ)×K) := rankQSchur B (operator z)
-  have zeroBase : operator center=B := by simp [operator,center,B]
-  have pi₀ : (rankQBlockA B B).IsInvertible := by
-    rw [rankQBlockA_self]
-    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
-  have field : ∀ᶠ z in 𝓝 center,z.1.1∈U ∧ ContDiffAt ℝ ∞ operator z := by
-    have c₁ : ContinuousAt (fun z : (P×ℝ)×K => z.1.1) center := continuousAt_fst.comp continuousAt_fst
-    have c₂ : ContinuousAt (fun z : (P×ℝ)×K => z.1.2) center := continuousAt_snd.comp continuousAt_fst
-    filter_upwards [c₁.tendsto.eventually (openU.mem_nhds hc),c₂.tendsto.eventually reference] with z hz ht
-    exact ⟨hz,((sA.contDiffAt (openU.mem_nhds hz)).comp z (contDiffAt_fst.comp z contDiffAt_fst)).clm_apply
-      ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))⟩
-  have piv : ∀ᶠ z in 𝓝 center,(rankQBlockA B (operator z)).IsInvertible := by
-    have cont := (rankQBlockA_contDiff B).continuous.continuousAt.comp field.self_of_nhds.2.continuousAt
-    have pivBase : (rankQBlockA B (operator center)).IsInvertible := by
-      rw [zeroBase]
-      exact pi₀
-    exact cont.eventually pivBase.eventually_nhds
-  have localS := (field.and piv).mono fun z hz => (rankQSchur_contDiffAt B _ hz.2).comp z hz.1.2
-  let inject := (A c).comp K.subtypeL
-  have op_eq (k : K) : operator ((c,t₀),k)=B+inject k := (A c).map_add _ _
-  have derivative : HasFDerivAt (fun k => S ((c,t₀),k)) N 0 := by
-    simpa only [S,op_eq] using rankQSchur_hasFDerivAt_add_packet B inject
-  have two : finrank ℝ B.ker=2 := reference.self_of_nhds.2.2.2.1
-  let central (t : ℝ) : (P×ℝ)×K := ((c,t),0)
-  have cc : Continuous central := (continuous_const.prodMk continuous_id).prodMk continuous_const
-  have pivotLine := (cc.tendsto t₀).eventually piv
-  have zeroLine : ∀ᶠ t in 𝓝 t₀,S ((c,t),0)=0 := by
-    filter_upwards [reference,pivotLine] with t ht hp
-    apply (schur_zero_iff_ordinary B _ hp two).mpr
-    simpa only [operator,central,Submodule.coe_zero,add_zero] using ht.2.2.2.1
-  obtain ⟨R,hR,angle,anchor,recover,localA,chart⟩ :=
-    original_full_angular_zero_chart S c t₀ N onto localS derivative zeroLine
+          z.2=angle (z.1,originalAngularFreePart N R hR z.2)
+
+set_option maxHeartbeats 900000 in
+private theorem lift_angular_graph_rows {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (K : Submodule ℝ X) (c : P) (t₀ : ℝ) (U : Set P)
+    (B : X →L[ℝ] H) (two : finrank ℝ B.ker = 2)
+    (operator : (P×ℝ)×K → X →L[ℝ] H)
+    (r : ℝ → Fin 2 → X) (l : ℝ → Fin 2 → H)
+    (angle : (P×ℝ)×V → K)
+    (field : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)), z.1.1 ∈ U ∧ ContDiffAt ℝ ∞ operator z)
+    (piv : ∀ᶠ z in 𝓝 ((c,t₀),(0:K)), (rankQBlockA B (operator z)).IsInvertible)
+    (anchor : ∀ᶠ t in 𝓝 t₀, angle ((c,t),0)=0)
+    (localA : ∀ᶠ z in 𝓝 ((c,t₀),(0:V)), ContDiffAt ℝ ∞ angle z ∧ rankQSchur B (operator (z.1,angle z))=0)
+    (reference : ∀ᶠ t in 𝓝 t₀,
+      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
+      (∀ i,operator ((c,t),0) (r t i)=0) ∧ ∀ i x,⟪l t i,operator ((c,t),0) x⟫_ℝ=0) :
+    ∃ (right : (P×ℝ)×V → Fin 2 → X) (left : (P×ℝ)×V → Fin 2 → H),
+      (∀ᶠ t in 𝓝 t₀,angle ((c,t),0)=0 ∧ right ((c,t),0)=r t ∧ left ((c,t),0)=l t) ∧
+      ∀ᶠ z in 𝓝 ((c,t₀),(0:V)),
+        let D := operator (z.1,angle z)
+        z.1.1∈U ∧ ContDiffAt ℝ ∞ angle z ∧
+          (∀ i,ContDiffAt ℝ ∞ (fun w => right w i) z) ∧
+          (∀ i,ContDiffAt ℝ ∞ (fun w => left w i) z) ∧
+          finrank ℝ D.ker=2 ∧ (∀ i,D (right z i)=0) ∧
+          ∀ i x,⟪left z i,D x⟫_ℝ=0 := by
+  let base := ((c,t₀),(0:V))
+  let center := ((c,t₀),(0:K))
+  have pivotLine : ∀ᶠ t in 𝓝 t₀,(rankQBlockA B (operator ((c,t),0))).IsInvertible :=
+    (show Tendsto (fun t : ℝ => ((c,t),(0:K))) (𝓝 t₀) (𝓝 center) from
+      (continuous_const.prodMk continuous_id |>.prodMk continuous_const).continuousAt).eventually piv
   let act (z : (P×ℝ)×V) : (P×ℝ)×K := (z.1,angle z)
   let C (z : (P×ℝ)×V) := operator (act z)
-  let C₀ (t : ℝ) := A c (ξ t)
+  let C₀ (t : ℝ) := operator ((c,t),0)
   let right (z : (P×ℝ)×V) (i : Fin 2) := rankQKernelGraph B (C z) (rankQKernelProjection B (r z.1.2 i))
   let left (z : (P×ℝ)×V) (i : Fin 2) := schurCokernelGraph B (C z) (B.rangeᗮ.orthogonalProjectionOnto (l z.1.2 i))
   have ab : angle base=0 := anchor.self_of_nhds
@@ -294,24 +277,89 @@ theorem original_ordinary_free_angle_rows
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun w : (P×ℝ)×V => B.rangeᗮ.orthogonalProjectionOnto (l w.1.2 i))
       (fun w : (P×ℝ)×V => rankQKernelProjection B (r w.1.2 i)) z sr
-      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.2.2.1 i).comp z st))
-      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.2.1 i).comp z st)) h.2
+      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.2.1 i).comp z st))
+      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.1 i).comp z st)) h.2
     exact ⟨fun i => (lifts i).1,fun i => (lifts i).2,(schur_zero_iff_ordinary B (C z) h.2 two).mp data.2,
       fun i => (nulls i).1,fun i => (nulls i).2⟩
-  refine ⟨R,hR,angle,right,left,original_angular_free_dimension B K N onto sq two,recover,?_,?_,?_⟩
+  refine ⟨right,left,?_,?_⟩
   · filter_upwards [anchor,pivotLine,reference] with t ha hp hr
-    have here : C ((c,t),(0:V))=C₀ t := by simp only [C,act,operator,ha,Submodule.coe_zero,add_zero,C₀]
-    have pivot₀ : (rankQBlockA B (C₀ t)).IsInvertible := by
-      simpa only [operator,central,C₀,Submodule.coe_zero,add_zero] using hp
+    have here : C ((c,t),(0:V))=C₀ t := by simp only [C,act,ha,C₀]
+    have pivot₀ : (rankQBlockA B (C₀ t)).IsInvertible := hp
     refine ⟨ha,funext (fun i => ?_),funext (fun i => ?_)⟩
     · change rankQKernelGraph B (C ((c,t),0)) (rankQKernelProjection B (r t i))=r t i
       rw [here]
-      exact rankQKernelGraph_projection_of_mem_ker B (C₀ t) pivot₀ (r t i) (hr.2.2.2.2.1 i)
+      exact rankQKernelGraph_projection_of_mem_ker B (C₀ t) pivot₀ (r t i) (hr.2.2.1 i)
     · change schurCokernelGraph B (C ((c,t),0)) (B.rangeᗮ.orthogonalProjectionOnto (l t i))=l t i
       rw [here]
-      exact angular_left_recovery B (C₀ t) pivot₀ (l t i) (hr.2.2.2.2.2 i)
+      exact angular_left_recovery B (C₀ t) pivot₀ (l t i) (hr.2.2.2 i)
   · filter_upwards [prop,localA,all] with z h ha rows
     exact ⟨h.1.1,ha.1,rows⟩
+
+set_option maxHeartbeats 2400000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- Every nearby ordinary angle in the full pivot slice has a unique free
+coordinate. At free coordinate zero the central time curve, both right
+vectors and both left vectors agree exactly with the input germ. -/
+theorem original_ordinary_free_angle_rows
+    (A : P → X →L[ℝ] X →L[ℝ] H) (U : Set P) (openU : IsOpen U) (c : P) (hc : c∈U)
+    (sA : ContDiffOn ℝ ∞ A U) (K : Submodule ℝ X) (ξ : ℝ → X) (r : ℝ → Fin 2 → X)
+    (l : ℝ → Fin 2 → H) (t₀ : ℝ) (sq : finrank ℝ X=finrank ℝ H)
+    (onto : Surjective ((rankQNormalBlock (A c (ξ t₀))).comp ((A c).comp K.subtypeL)))
+    (reference : ∀ᶠ t in 𝓝 t₀,
+      ContDiffAt ℝ ∞ ξ t ∧ (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧ finrank ℝ (A c (ξ t)).ker=2 ∧
+      (∀ i,A c (ξ t) (r t i)=0) ∧ ∀ i x,⟪l t i,A c (ξ t) x⟫_ℝ=0) :
+    let B := A c (ξ t₀)
+    let N := (rankQNormalBlock B).comp ((A c).comp K.subtypeL)
+    angularRowChart A U c K ξ r l t₀ N := by
+  intro B N
+  unfold angularRowChart
+  intro V base
+  let center : (P×ℝ)×K := ((c,t₀),0)
+  let operator (z : (P×ℝ)×K) := A z.1.1 (ξ z.1.2+(z.2:X))
+  let S (z : (P×ℝ)×K) := rankQSchur B (operator z)
+  have zeroBase : operator center=B := by simp [operator,center,B]
+  have pi₀ : (rankQBlockA B B).IsInvertible := by
+    rw [rankQBlockA_self]
+    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  have field : ∀ᶠ z in 𝓝 center,z.1.1∈U ∧ ContDiffAt ℝ ∞ operator z := by
+    have c₁ : ContinuousAt (fun z : (P×ℝ)×K => z.1.1) center := continuousAt_fst.comp continuousAt_fst
+    have c₂ : ContinuousAt (fun z : (P×ℝ)×K => z.1.2) center := continuousAt_snd.comp continuousAt_fst
+    filter_upwards [c₁.tendsto.eventually (openU.mem_nhds hc),c₂.tendsto.eventually reference] with z hz ht
+    exact ⟨hz,((sA.contDiffAt (openU.mem_nhds hz)).comp z (contDiffAt_fst.comp z contDiffAt_fst)).clm_apply
+      ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))⟩
+  have piv : ∀ᶠ z in 𝓝 center,(rankQBlockA B (operator z)).IsInvertible := by
+    have cont := (rankQBlockA_contDiff B).continuous.continuousAt.comp field.self_of_nhds.2.continuousAt
+    have pivBase : (rankQBlockA B (operator center)).IsInvertible := by
+      rw [zeroBase]
+      exact pi₀
+    exact cont.eventually pivBase.eventually_nhds
+  have localS : ∀ᶠ z in 𝓝 center, ContDiffAt ℝ ∞ S z :=
+    (field.and piv).mono fun z hz => (rankQSchur_contDiffAt B _ hz.2).comp z hz.1.2
+  let inject := (A c).comp K.subtypeL
+  have op_eq (k : K) : operator ((c,t₀),k)=B+inject k := (A c).map_add _ _
+  have derivative : HasFDerivAt (fun k => S ((c,t₀),k)) N 0 := by
+    simpa only [S,op_eq] using rankQSchur_hasFDerivAt_add_packet B inject
+  have two : finrank ℝ B.ker=2 := reference.self_of_nhds.2.2.2.1
+  let central (t : ℝ) : (P×ℝ)×K := ((c,t),0)
+  have cc : Continuous central := (continuous_const.prodMk continuous_id).prodMk continuous_const
+  have pivotLine := (cc.tendsto t₀).eventually piv
+  have zeroLine : ∀ᶠ t in 𝓝 t₀,S ((c,t),0)=0 := by
+    filter_upwards [reference,pivotLine] with t ht hp
+    apply (schur_zero_iff_ordinary B _ hp two).mpr
+    simpa only [operator,central,Submodule.coe_zero,add_zero] using ht.2.2.2.1
+  obtain ⟨R,hR,angle,anchor,recover,localA,chart⟩ :=
+    original_full_angular_zero_chart S c t₀ N onto localS derivative zeroLine
+  have oldRows : ∀ᶠ t in 𝓝 t₀,
+      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
+      (∀ i,operator ((c,t),0) (r t i)=0) ∧ ∀ i x,⟪l t i,operator ((c,t),0) x⟫_ℝ=0 := by
+    filter_upwards [reference] with t ht
+    simp only [operator,Submodule.coe_zero,add_zero]
+    exact ⟨ht.2.1,ht.2.2.1,ht.2.2.2.2⟩
+  obtain ⟨right,left,along,rows⟩ :=
+    lift_angular_graph_rows K c t₀ U B two operator r l angle field piv anchor localA oldRows
+  refine ⟨R,hR,angle,right,left,original_angular_free_dimension B K N onto sq two,recover,along,rows,?_⟩
   · filter_upwards [piv,chart] with z hp he
     exact (schur_zero_iff_ordinary B (operator z) hp two).symm.trans he
 
