@@ -23,6 +23,25 @@ open scoped BigOperators ContDiff Matrix.Norms.Elementwise Classical
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+set_option synthInstance.maxSize 4096
+private local instance tensorLineNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tensorLineSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance heldTensorNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldTensorSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance heldDerivativeNorm {n q : ℕ} :
+    NormedAddCommGroup (Eu n →L[ℝ] HeldShapeTensor n q) := ContinuousLinearMap.toNormedAddCommGroup
+private local instance heldDerivativeSpace {n q : ℕ} :
+    NormedSpace ℝ (Eu n →L[ℝ] HeldShapeTensor n q) := inferInstance
+
+private local instance (priority := 2500) carriedTensorReaderNorm {n q : ℕ} {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] :
+    NormedAddCommGroup (NativeHeldTensorJet n q →L[ℝ] ((A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))) :=
+  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
+    (E := NativeHeldTensorJet n q) (F := (A →L[ℝ] B) × (Eu n →L[ℝ] A →L[ℝ] B))
+
 variable {n m N p q s v : ℕ} {M E H Pulse Reg Res Ord Mode Ax Site Donor Copy S Y : Type*}
   [TopologicalSpace H] [NormedAddCommGroup E] [NormedSpace ℝ E] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [Fintype Reg] [Fintype Donor] [Fintype Copy]
