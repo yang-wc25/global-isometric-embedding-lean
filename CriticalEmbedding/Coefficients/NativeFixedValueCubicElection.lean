@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeOriginalCubicColumns
+import CriticalEmbedding.ThirdBatch06.ContractionCoordinates
+import CriticalEmbedding.Coefficients.NativeSignedCubicResponses
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 
 /-! Selection of successful real contraction minors in the original
@@ -35,6 +36,79 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem smoothProjectedPair {X A V W I J : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [Fintype I] [Fintype J] (L : X → I → A →L[ℝ] V)
+    (P : V →L[ℝ] W) (w : I → J → A) (smooth : ContDiff ℝ ∞ L) :
+    ContDiff ℝ ∞ (fun x i j => P (L x i (w i j))) := by
+  apply contDiff_pi.mpr
+  intro i
+  apply contDiff_pi.mpr
+  intro j
+  exact P.contDiff.comp (((contDiff_apply ℝ _ i).comp smooth).clm_apply (contDiff_const (c := w i j)))
+
+private theorem equal_weighted_columns {I J W : Type*} [Fintype I]
+    [AddCommGroup W] [Module ℝ W] (names : J ≃ I) (weight : I → ℝ)
+    (u v : I → W) (same : ∀ j, u (names j) = v (names j)) :
+    (∑ l, weight l • u l) = ∑ l, weight l • v l := by
+  apply Finset.sum_congr rfl
+  intro l _
+  obtain ⟨j,rfl⟩ := names.surjective l
+  rw [same]
+
+section PairElection
+
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.ThirdBatch06
+open scoped Matrix.Norms.Elementwise
+local notation "PairTable" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
+
+/-- Shift the joint observation to the origin and apply the fixed-value
+election there. Any quantity determined by the first values is preserved. -/
+private theorem fixed_pair_tables {X E J G R : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [Fintype J] [Fintype G]
+    (H : X → J → Fin 2 → E) (read : (J → E) →L[ℝ] (G × Fin 2 → PairTable))
+    (q : X) (smooth : ContDiff ℝ ∞ H)
+    (regular : let bare := fun p => ((fun j => H p j 0), read (fun j => H p j 1))
+      HasFDerivAt bare (fderiv ℝ bare q) q ∧ Surjective (fderiv ℝ bare q))
+    (offset : G × Fin 2 → PairTable) (U : Set X) (hU : U ∈ 𝓝 q) (residual : X → R)
+    (keep : ∀ p, (∀ j, H p j 0 = H q j 0) → residual p = residual q) :
+    ∃ p ∈ U, (∀ j, H p j 0 = H q j 0) ∧ residual p = residual q ∧
+      ∀ i : G, let target := offset + read (fun j => H p j 1)
+        let w := contractionReadings (fun ν σ => target (i,σ) ν)
+        (w.2.map Complex.re).det ≠ 0 ∧ (physicalEvaluationMinor w).det ≠ 0 := by
+  let bare := fun p => ((fun j => H p j 0), read (fun j => H p j 1))
+  have db : HasFDerivAt bare (fderiv ℝ bare q) q := regular.1
+  have smoothPart (j : Fin 2) : ContDiff ℝ ∞ (fun p i => H p i j) :=
+    contDiff_pi.mpr (fun i => (contDiff_apply ℝ _ j).comp ((contDiff_apply ℝ _ i).comp smooth))
+  have sm : ContDiff ℝ ∞ bare := (smoothPart 0).prodMk (read.contDiff.comp (smoothPart 1))
+  let obs := fun t : X => ((0 : J → E),offset) + bare (q+t)
+  have recenter : HasFDerivAt (fun t : X => q+t) (ContinuousLinearMap.id ℝ X) 0 :=
+    (hasFDerivAt_id _).const_add q
+  have d : HasFDerivAt obs (fderiv ℝ bare q) 0 := by
+    have base := db.comp_of_eq 0 recenter (add_zero q)
+    simpa only [ContinuousLinearMap.comp_id] using base.const_add ((0 : J → E),offset)
+  have onto : Surjective (fderiv ℝ obs 0) := by
+    rw [d.fderiv]
+    exact regular.2
+  have smoothObs : ContDiff ℝ ∞ obs := contDiff_const.add (sm.comp (contDiff_const.add contDiff_id))
+  have room : (fun t : X => q+t) ⁻¹' U ∈ 𝓝 0 :=
+    (show Tendsto (fun t : X => q+t) (𝓝 0) (𝓝 q) by simpa using recenter.continuousAt.tendsto) hU
+  obtain ⟨t,ht,first,tests⟩ := exists_simultaneous_physical_tables_at_fixed_values obs
+    smoothObs.contDiffAt onto room
+  have fixed (j : J) : H (q+t) j 0 = H q j 0 := by
+    simpa [obs,bare] using congrFun first j
+  exact ⟨q+t,ht,fixed,keep (q+t) fixed,tests⟩
+
+end PairElection
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -60,11 +134,13 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
+private local instance columnNormalComplete (x : M) : CompleteSpace (Nrm x) :=
+  FiniteDimensional.complete ℝ _
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
@@ -123,7 +199,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 
-open SignedPencils.P04
+open SignedPencils.P04 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
@@ -137,13 +213,8 @@ theorem materialPairRead_smooth (ord : lo≤hi) (radius : OldLine n → M×ℝ �
     (v : UnitMark) : ContDiff ℝ ∞ (materialPairRead z (f := f) ord radius B v) := by
   obtain ⟨_,smooth,_⟩ := spray
   have all : ContDiff ℝ ∞ (fun p : Parameter => (Ωat B radius ord) (materialRawDecode p) v.1) :=
-    (smooth.comp ((materialRawDecode (n := n)).contDiff.contMDiff.prodMk contMDiff_const)).contDiff
-  apply contDiff_pi.mpr
-  intro i
-  apply contDiff_pi.mpr
-  intro j
-  exact (Nrm v.1.1).orthogonalProjectionOnto.contDiff.comp
-    (((contDiff_apply ℝ _ i).comp all).clm_apply contDiff_const)
+    (smooth.comp ((materialRawDecode (n := n)).contDiff.contMDiff.prodMk (contMDiff_const (c := v.1)))).contDiff
+  exact smoothProjectedPair _ (Nrm v.1.1).orthogonalProjectionOnto (sprayTwoReads z v) all
 
 def materialMarkColumn (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (v : UnitMark) (q : Parameter) (l : OldLine n) : FourEnergy →L[ℝ] Nrm v.1.1 :=
@@ -158,15 +229,17 @@ theorem materialMarkColumn_residual_eq (ord : lo≤hi) (radius : OldLine n → M
   intro col
   apply LinearMap.ext
   intro Q
-  simp only [originalFourierResidual_apply]
-  apply Finset.sum_congr rfl
-  intro l _
-  apply congrArg (fun t : Nrm v.1.1 => _ • t)
-  obtain ⟨j,rfl⟩ := (ℓ).surjective l
+  rw [originalFourierResidual_apply,originalFourierResidual_apply]
+  refine equal_weighted_columns (ℓ)
+    (fun l => installedOptionalMask «D» sf ds l v.1.1 *
+      originalSquare (I := IM) v.1.1 (terminalCovector «D» raw z v.1.1 l) Q)
+    (terminalFourierVector z (fun l => (col p l).toLinearMap) v.2)
+    (terminalFourierVector z (fun l => (col q l).toLinearMap) v.2) ?_
+  intro j
   simpa only [col,materialMarkColumn,terminalFourierVector,materialPairRead,sprayTwoReads,
     integerEnergyValue,Equiv.symm_apply_apply] using eq j
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -175,7 +248,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation "Vel" => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd P.center)))))
 local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 local notation "Table" => (Fin 2 → Matrix (Fin 96) (Fin 96) ℝ)
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -205,27 +278,16 @@ theorem MaterialKernelPatch.fixed_value_cubic_minors
         let w := contractionReadings (fun ν σ => target (i,σ) ν)
         (w.2.map Complex.re).det≠0 ∧ (physicalEvaluationMinor w).det≠0 := by
   intro v H Λ col
-  let bare (p : Parameter) := ((fun i : Label => H p i 0),maskedCubicReadings Λ col (fun i => H p i 1))
-  have db := P.signed_cubic_raw_derivative b imm q s hs regular onto τ sign S g free
-  have hBare : HasFDerivAt bare (fderiv ℝ bare q) q := db.1
-  have smH := materialPairRead_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray v
-  have hs0 (j : Fin 2) : ContDiff ℝ ∞ (fun p : Parameter => fun i : Label => H p i j) :=
-    contDiff_pi.mpr (fun i => (contDiff_apply ℝ _ j).comp ((contDiff_apply ℝ _ i).comp smH))
-  have sm : ContDiff ℝ ∞ bare := (hs0 0).prodMk ((maskedCubicReadings Λ col).contDiff.comp (hs0 1))
-  let obs := fun t : Parameter => (0,offset)+bare (q+t)
-  have rec : HasFDerivAt (fun t : Parameter => q+t) (ContinuousLinearMap.id ℝ Parameter) 0 :=
-    (hasFDerivAt_id _).const_add q
-  have d : HasFDerivAt obs (fderiv ℝ bare q) 0 := by
-    have base := hBare.comp_of_eq 0 rec (add_zero q)
-    simpa only [ContinuousLinearMap.comp_id] using base.const_add (0,offset)
-  have smoothObs : ContDiff ℝ ∞ obs := contDiff_const.add (sm.comp (contDiff_const.add contDiff_id))
-  have room : (fun t : Parameter => q+t) ⁻¹' U∈𝓝 0 :=
-    (show Tendsto (fun t : Parameter => q+t) (𝓝 0) (𝓝 q) by simpa using rec.continuousAt.tendsto) hU
-  obtain ⟨t,ht,first,tests⟩ := exists_simultaneous_physical_tables_at_fixed_values obs smoothObs.contDiffAt
-    (d.fderiv.symm ▸ db.2) room
-  have fixed (j : Label) : H (q+t) j 0=H q j 0 := by
-    simpa [obs,bare] using congrFun first j
-  exact ⟨q+t,ht,fixed,materialMarkColumn_residual_eq «D» raw z sf ds ord radius B v _ _ fixed,tests⟩
+  let A := materialMarkColumn (f := f) ord radius B v
+  exact fixed_pair_tables H (maskedCubicReadings Λ col) q
+    (materialPairRead_smooth «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray v)
+    (P.signed_cubic_raw_derivative b imm q s hs regular onto τ sign S g free) offset U hU
+    (fun p => originalFourierResidual «D» raw z sf ds v.1.1 (fun l => (A p l).toLinearMap) v.2)
+    (fun p => materialMarkColumn_residual_eq «D» raw z sf ds ord radius B v p q)
 
-end Patch
+end MaterialPatchProofs
+#print axioms materialPairRead_smooth
+#print axioms materialMarkColumn_residual_eq
+#print axioms MaterialKernelPatch.fixed_value_cubic_minors
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
