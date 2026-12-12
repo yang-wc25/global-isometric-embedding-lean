@@ -537,7 +537,10 @@ theorem MaterialKernelPatch.gaussian_metric_weak_read
   have rep' (Q : Old (μ x).1.1) :
       ∑ i,e' i*(packet Q) i=pencilPolarRow (μ x).1.1
         (P.cotangentReindex (groupMark₀ P p x) hs u) (P.cotangentReindex (groupMark₀ P p x) hs v.val) Q := by
-    simpa only [packet,gaussianValuePacket,
+    let mark := μ x
+    have hcol : gaussianValueColumn (f := f) ord radius B mark p =
+        materialMarkColumn (f := f) ord radius B mark p := rfl
+    simpa only [packet,gaussianValuePacket,hcol,
       materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep Q
   have equal := P.gaussianNormalRead_unique b width spray p x hx imm sur gonto names frame u v.val e' rep'
   exact ⟨named,(congrArg (weakNormalCovector names frame) (named.trans equal)).trans correct⟩

@@ -278,7 +278,9 @@ theorem MaterialKernelPatch.gaussian_full_shape_tables
   obtain ⟨e',⟨rep,_⟩,_⟩ := P.signed_weak_vector b width p s hs imm onto gonto spray names basis u ⟨v,right⟩
   have exactRow (t : Old mark.1.1) :
       ∑ i,e' i*V t i=pencilPolarRow mark.1.1 (cot u) (cot v) t := by
-    simpa only [V,gaussianValuePacket,
+    have hcol : gaussianValueColumn (f := f) ord radius B mark p =
+        materialMarkColumn (f := f) ord radius B mark p := rfl
+    simpa only [V,gaussianValuePacket,hcol,
       materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep t
   have name : coeff=e' := P.gaussianNormalRead_unique b width spray p a hp imm onto gonto names basis u v e' exactRow
   let E := (chart_tangent_equiv hx).choose
