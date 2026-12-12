@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
-import CriticalEmbedding.Coefficients.NativePersistentRotationElection
+import CriticalEmbedding.Coefficients.NativeGaussianUnitElection
+import Mathlib.MeasureTheory.Measure.Support
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
 
@@ -35,6 +36,35 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+-- The second test may depend on the first draw. Restricting the measure
+-- to all the first requirements preserves them on the second draw.
+private theorem selectBufferedCenter {X : Type*} [MetricSpace X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] [TopologicalSpace.SecondCountableTopology X]
+    (ν : Measure X) {U : Set X} {keep early : X → Prop}
+    (first : ∀ test : X → Prop,(∀ᵐ p ∂ν,test p) → ∃ p∈U,test p ∧ keep p)
+    (he : ∀ᵐ p ∂ν,early p) :
+    ∃ q∈U, keep q ∧ ∀ r : ℝ, 0<r → ∀ late : X → Prop,
+      (∀ᵐ p ∂ν,p∈Metric.ball q r → late p) →
+      ∃ p∈Metric.ball q r,(p∈U ∧ early p ∧ keep p) ∧ late p := by
+  let E : Set X := {x | x∈U ∧ early x ∧ keep x}
+  have hs : ∀ᵐ x ∂ν.restrict E,x∈(ν.restrict E).support := Measure.support_mem_ae
+  obtain ⟨q,hq,hgood,hkeep⟩ := first
+    (fun x => early x ∧ (x∈E → x∈(ν.restrict E).support))
+    (he.and (ae_imp_of_ae_restrict hs))
+  have hq' : q∈(ν.restrict E).support := hgood.2 ⟨hq,hgood.1,hkeep⟩
+  refine ⟨q,hq,hkeep,?_⟩
+  intro r hr late hlate
+  have hpos := (Measure.mem_support_iff_forall q).mp hq' (Metric.ball q r) (Metric.ball_mem_nhds q hr)
+  rw [Measure.restrict_apply Metric.isOpen_ball.measurableSet] at hpos
+  by_contra empty
+  apply hpos.ne'
+  apply measure_eq_zero_iff_ae_notMem.mpr
+  filter_upwards [hlate] with p hp
+  intro h
+  exact empty ⟨p,h.1,h.2,hp h.1⟩
+
+#print axioms selectBufferedCenter
 
 private theorem compact_buffered_image {X Y Z T : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [MetricSpace Z] [ProperSpace Z] [MetricSpace T]
@@ -424,7 +454,7 @@ theorem elect_original_buffered_gaussian_rooms
     OriginalSignedComplexCharts b «D» raw z m ρ sf θ d ds δ C code e width.le radius B imm p
   have first (test : Parameter → Prop) (valid : ∀ᵐ p : Parameter,test p) :
       ∃ p∈R∩N,test p ∧ keep p := draw test valid (R∩N) (hR.inter hN) ⟨h₀,atN⟩
-  obtain ⟨q,hq,_,kept,persist⟩ := elect_persistent_material_point volume first ae
+  obtain ⟨q,hq,kept,reselect⟩ := selectBufferedCenter volume first ae
   have large := (physicalSchurThreshold_spec ((le_max_right _ _).trans hn)).1
   obtain ⟨σ,hσ,event⟩ :=
     OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_both b «D» raw z m ρ sf θ d ds
@@ -435,8 +465,7 @@ theorem elect_original_buffered_gaussian_rooms
     OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds e δ C code width.le radius B imm q sign y
   have late : ∀ᵐ p : Parameter, p∈Metric.ball q σ → passed p :=
     event.mono fun _ h hp => h (Metric.ball_subset_closedBall hp)
-  obtain ⟨p,«near»,saved,success⟩ := PersistentMaterialPoint.choose_inside volume persist (Metric.ball q σ)
-    Metric.isOpen_ball (Metric.mem_ball_self hσ) passed late
+  obtain ⟨p,«near»,saved,success⟩ := reselect σ hσ passed late
   obtain ⟨hp,test,rotation,groups,complexCharts⟩ := saved
   refine ⟨q,hq.1,σ,hσ,p,hp.1,«near»,test,rotation,groups,complexCharts,pairRegular p hp.2,success,?_⟩
   intro order
