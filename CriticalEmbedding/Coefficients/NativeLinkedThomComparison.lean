@@ -67,6 +67,48 @@ private theorem marked_degree_room {n k : ℕ} (bound : k ≤ n/20+1) :
   have := Nat.div_le_self n 20
   omega
 
+section RetainedTransfer
+
+open ColorCarrier.RelativeDisks SignedSubspaceChains
+
+-- Both inputs use the retained subsets.  Destructure the square before
+-- specializing its maps to the physical incidence and discriminant spaces.
+private theorem transferOnRetained {X Y U V : TopCat.{0}} {R : Type}
+    (d : X ⟶ X) (e : Y ⟶ Y) (f : X ⟶ Y) (hf : d ≫ f = f ≫ e)
+    (A : Set X) (B : Set Y) (iA : SignedExcision.Invariant d A) (iB : SignedExcision.Invariant e B)
+    (keep : MapsTo f A B) (τ : U ⟶ U) (υ : V ⟶ V) (g : U ⟶ V) (hg : τ ≫ g = g ≫ υ)
+    (a₀ : A → R) (b₀ : B → R) (u₀ : U → R) (v₀ : V → R) (k : ℕ)
+    (source : IsIso (signedEmbedding d A iA k) ∧ IsIso (signedEmbedding e B iB k) ∧
+      IsIso (HomologicalComplex.homologyMap (retainedSignedMap d e f hf A B iA iB keep) k))
+    (diagram : ∃ (s : A ≃ₜ U) (l : B ≃ₜ V),
+      (∀ x,s (deck d A iA x) = τ (s x)) ∧
+      (∀ y,l (deck e B iB y) = υ (l y)) ∧
+      (∀ x,u₀ (s x) = a₀ x) ∧ (∀ y,v₀ (l y) = b₀ y) ∧
+      ∀ x,l (retainedMap f A B keep x) = g (s x)) :
+    IsIso (HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ g hg) k) := by
+  obtain ⟨s,l,hs,hl,_,_,comm⟩ := diagram
+  have sourceEquiv (x : A) : retainedMap f A B keep (deck d A iA x) =
+      deck e B iB (retainedMap f A B keep x) :=
+    congrArg (fun q : TopCat.of A ⟶ TopCat.of B => q x)
+      (retainedMap_deck d e f hf A B iA iB keep)
+  have targetEquiv (x : U) : g (τ x) = υ (g x) :=
+    congrArg (fun q : U ⟶ V => q x) hg
+  exact SignedCoverArrows.transfer (X := ↥A) (Y := ↥B) (U := ↥U) (V := ↥V)
+    (deck d A iA).hom (deck e B iB).hom τ.hom υ.hom
+    (retainedMap f A B keep).hom g.hom s l sourceEquiv targetEquiv hs hl comm k source.2.2
+
+end RetainedTransfer
+
+private theorem isoOfPairMap {P Q : TopPair.{0}} (f : P ⟶ Q) (c k : ℕ)
+    (h : IsIso (HomologicalComplex.homologyMap (NormalCycleTruncation.pairMap (c := c) f) k)) :
+    IsIso ((LocalRelativeHomology.integral (c+k)).map f) := by
+  letI := h
+  exact invert_right_of_triangle (NormalCycleTruncation.homologyIso P c k).hom
+    ((LocalRelativeHomology.integral (c+k)).map f)
+    (HomologicalComplex.homologyMap (NormalCycleTruncation.pairMap (c := c) f) k ≫
+      (NormalCycleTruncation.homologyIso Q c k).hom)
+    (NormalCycleTruncation.pairMap_homology (c := c) f k).symm
+
 end MatchedEnergyRoom
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -96,9 +138,8 @@ variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
-local notation "K" => physicalHeldKernelAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (x := x) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds)
-  (lo := lo) (hi := hi) (ε := ε) (δ := δ) (C := C) (code := code) (pulse := s)
+local notation "K" => (fun α : Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
 local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) «D» raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
@@ -120,7 +161,8 @@ local notation "yAt" => (fun (v : Ang) => ((extChartAt I₀ x x,v,s.val) : Host)
 local notation "Mark" => (Ang × Nrm x)
 
 
-open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
+open MovingEquationChange MarkedDerivativeNaturality MarkedNormalFrameReading
+open IncidenceOrientation hiding pull
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
@@ -294,7 +336,8 @@ open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
 theorem linked_small_room_off_below (l : L) (k : ℕ) (below : k<cDim) :
     IsZero (Group (region τ smallGood (ls l)) k) :=
-  IsZero.of_iso (NormalHomologyDegrees.original_off (getM l).physical.germ.read.ker cDim (by omega)
+  IsZero.of_iso (NormalHomologyDegrees.original_off (getM l).physical.germ.read.toLinearMap.ker cDim
+    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
     (getM l).physical.dimension k below.ne)
     (smallRoomRead (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l) k)
 
@@ -348,7 +391,7 @@ def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushP) (tL ≫ 
     (fun i => linkedVertex (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S i)
   have smallSquare := NestedEvaluationNaturality.chain_square τ trueGood τ smallGood N ls idL id₁ comm₁ inclP pres send₁ land₁ sysS
   have largeSquare := NestedEvaluationNaturality.chain_square τ trueGood υ trueGood N fullN getF φ comm₂ id₂ pres₂ send₂ land₂ sys₂
-  have ident : NestedEvaluationNaturality.ambientPair trueGood trueGood id₂ pres₂=𝟙 (TopPair.ofSubset trueGood) := by
+  have ident : NestedEvaluationNaturality.ambientPair trueGood trueGood id₂ pres₂=𝟙 (TopPair.ofSubset (X := TopCat.of remaining) trueGood) := by
     apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro w <;> rfl
   rw [SignedNormalTotals.elected_map,actual_pair (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R] at smallSquare
   rw [SignedNormalTotals.elected_map,ident,NormalCycleTruncation.pairMap_id,Category.comp_id] at largeSquare
@@ -389,34 +432,31 @@ theorem marked_inclusion_isIso (k : ℕ) (bound : k≤n/20+1) :
   let iA : SignedExcision.Invariant d₀ A := fun _ => Iff.rfl
   let iB : SignedExcision.Invariant e₀ B := fun _ => Iff.rfl
   let keep : MapsTo inclusion A B := fun _ h => h
-  let ds₀ := (SignedSubspaceChains.deck d₀ A iA).hom
-  let dl₀ := (SignedSubspaceChains.deck e₀ B iB).hom
-  let part := (ColorCarrier.RelativeDisks.retainedMap inclusion A B keep).hom
+  let inclEquiv := pullbackDeck_forward (E := Nrm x) (V := Old x)
+    (SparseIntegerCharacters.oldRows z) K Rows c R «π» flip₀ overBase
   have fee : k+1 < n+6-cDim := marked_degree_room (n := n) bound
-  have source := (original_retained_orientation_homology
-    (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames hR hf hs k fee).2.2
-  have square := retained_mark_arrow_square
-    (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric η frames T₀ canonical
-  refine Exists.elim square ?_
-  intro s₀ rest
-  refine Exists.elim rest ?_
-  intro l₀ laws
-  exact SignedCoverArrows.transfer (X := ↥A) (Y := ↥B)
-    (U := Atlas.PullbackTotal T₀ ν) (V := Atlas.PullbackTotal T₀ μ)
-    ds₀ dl₀ (τ).hom (υ).hom part (φ).hom s₀ l₀
-    (fun _ => rfl) (fun _ => rfl) laws.1 laws.2.1 laws.2.2.2.2 k source
+  exact transferOnRetained (R := T₀.Total) d₀ e₀ inclusion inclEquiv A B iA iB keep τ υ φ comm₂
+    (fun t : A => t.val.val.val.2) (fun t : B => t.val.val.2)
+    (fun u : X₁ => u.val.2) (fun v : X₂ => v.val.2) k
+    (original_retained_orientation_homology
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames hR hf hs k fee)
+    (retained_mark_arrow_square
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric η frames T₀ canonical)
 
 theorem large_resolution_isIso (k : ℕ) (bound : k≤n/20+1) :
     IsIso (HomologicalComplex.homologyMap tL k) := by
   haveI := mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-  haveI := fullEnergyRoom_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
+  haveI : IsIso (HomologicalComplex.homologyMap (augmentation υ fullN) k) :=
+    fullEnergyRoom_augmentation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
   haveI := marked_inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames k bound
   have eq := NestedResolutionMaps.augmentation_square τ υ N fullN getF φ send₂ comm₂
-  exact invert_left_of_triangle _ _ (HomologicalComplex.homologyMap (augmentation τ N) k ≫
+  exact invert_left_of_triangle (HomologicalComplex.homologyMap tL k)
+    (HomologicalComplex.homologyMap (augmentation υ fullN) k)
+    (HomologicalComplex.homologyMap (augmentation τ N) k ≫
     HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ φ comm₂) k)
     ((HomologicalComplex.homologyMap_comp _ _ k).symm.trans
       ((congrArg (fun q => HomologicalComplex.homologyMap q k) eq).trans (HomologicalComplex.homologyMap_comp _ _ k)))
@@ -432,15 +472,12 @@ theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
   have eq := (saturated_chain_homotopy (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
     P₀ S).homologyMap_eq k
   simp only [HomologicalComplex.homologyMap_comp] at eq
-  haveI : IsIso (HomologicalComplex.homologyMap pushP k) :=
+  have cutIso : IsIso (HomologicalComplex.homologyMap pushP k) :=
     transport_total_isIso (HomologicalComplex.homologyMap tS k) (HomologicalComplex.homologyMap smMap k)
       (HomologicalComplex.homologyMap pushP k) (HomologicalComplex.homologyMap tL k)
       (HomologicalComplex.homologyMap lgMap k) hsMap smallIso hlMap largeIso
       (by simpa only [Category.assoc] using eq)
-  let smallCut := NormalCycleTruncation.homologyIso (TopPair.ofSubset smallGood) cDim k
-  let largeCut := NormalCycleTruncation.homologyIso (TopPair.ofSubset trueGood) cDim k
-  exact invert_right_of_triangle smallCut.hom _ (HomologicalComplex.homologyMap pushP k ≫ largeCut.hom)
-    (NormalCycleTruncation.pairMap_homology (c := cDim) slicePair k).symm
+  exact isoOfPairMap slicePair cDim k cutIso
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.saturated_chain_homotopy
