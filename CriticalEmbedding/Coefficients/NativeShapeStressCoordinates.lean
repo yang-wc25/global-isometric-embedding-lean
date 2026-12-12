@@ -12,6 +12,9 @@ import CriticalEmbedding.Coefficients.NativeNormalCoefficientVariation
 import CriticalEmbedding.Coefficients.OriginalPrimitiveFrames
 import CriticalEmbedding.Coefficients.NativeFullPacketSlowPrice
 import CriticalEmbedding.SignedPencils.P04.RegisteredLocalWeakFrame
+import CriticalEmbedding.Foundations.Phase1.CoordinatePencil
+import CriticalEmbedding.SignedPencils.P04.JointShapeSchurOpening
+import CriticalEmbedding.NewBatch06.InnerSpectralBracket
 
 /-! Fixed stress coordinates for the complete shape and the smooth
 paid-plus-ambient packet throughout the same material chart. -/
@@ -53,7 +56,7 @@ private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
 
-open Equatorial SmallEndpoint FrozenNormal ProbeRetraction Continuation Stress
+open Continuation Stress
 open GlobalEmbedding.Upgrade Installation Installation.FiniteInstallationFamily
 open NewBatch01 NativeStress
 
@@ -758,7 +761,7 @@ end ScaledReader
 
 section ReferenceSampling
 open MeasureTheory Measure CriticalEmbedding.NewBatch06
-open scoped ContDiff Topology NNReal Matrix.Norms.Elementwise
+open scoped ContDiff Topology NNReal Matrix.Norms.Elementwise ComplexOrder
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
 variable {N m h : ℕ} (f : M → CriticalEmbedding.E N)
@@ -1309,7 +1312,7 @@ theorem ReferenceOutputRoom.servesNear.open_patch {i : ReferenceOutputRoom f B m
   intro marks
   obtain ⟨T,orth,x,l,s,c,stress,sgn,pos,scale,amount,opened,smooth,U,openU,member,same⟩ := cell
   have image : ((p x₀,(field x₀,first x₀)),(tested x₀,polarity x₀))∈U := by rwa [sign]
-  have patch := (openO.mem_nhds inside).inter (cont (openU.mem_nhds image))
+  have patch := Filter.inter_mem (openO.mem_nhds inside) (cont (openU.mem_nhds image))
   obtain ⟨V,sub,hV,h₀⟩ := mem_nhds_iff.mp patch
   refine ⟨T,orth,x,l,s,c,stress,sgn,pos,scale,amount,opened,smooth,V,hV,h₀,fun w hw => (sub hw).1,?_⟩
   exact fun w hw => same _ (sub hw).2
@@ -1822,7 +1825,7 @@ open Set Filter Module Topology MeasureTheory Measure Manifold Bundle
 open GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
-open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder NNReal
+open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder NNReal ENNReal
 
 section TwoRadialDeterminant
 
@@ -2063,7 +2066,7 @@ theorem nativeRadialDetLine_corank_two (A E : Matrix J J ℝ) (F : Matrix J (Fin
   have eval : top.det.eval 0=A.det*V.det := by
     change Polynomial.evalRingHom 0 top.det=_
     rw [RingHom.map_det]
-    have atZero : top.map (Polynomial.evalRingHom 0)=Matrix.fromBlocks A (0 : Matrix J (Fin 2) ℝ) G V := by
+    have atZero : (Polynomial.evalRingHom (0:ℝ)).mapMatrix top=Matrix.fromBlocks A (0 : Matrix J (Fin 2) ℝ) G V := by
       ext i j
       rcases i with i|i <;> rcases j with j|j <;> simp [top,Matrix.map_apply]
     rw [atZero,Matrix.det_fromBlocks_zero₁₂]
@@ -2510,8 +2513,17 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
       have h₀ : a = 0 := by simpa [hk'] using hk.symm
       have h' : 0 < S₀ a a := ha
       simp [h₀] at h'
-  obtain ⟨p,r,Q,hcenter,hQcenter,hgeom⟩ := exists_full_shape_opening_geometry j C₀ hC hdim u «D» σ sign hsign hn
+  have opening := exists_full_shape_opening_geometry j C₀ hC hdim u «D» σ sign hsign hn
     b hb target a c₀ c₁ hlin
+  let p : G → P := opening.choose
+  have openingR := opening.choose_spec
+  let r : G → Fin 2 → StrongDual ℝ V := openingR.choose
+  have openingQ := openingR.choose_spec
+  let Q : G → Fin 2 → S := openingQ.choose
+  have openingData := openingQ.choose_spec
+  have hcenter := openingData.1
+  have hQcenter := openingData.2.1
+  have hgeom := openingData.2.2
   let ξ := fun z : Y => u + «D» (p (cut z))
   let tab := fun z : Y => fun ν => fullShapeJetTable j metric e z.1.1 (ξ z) (r (cut z) ν) (Q (cut z))
   let X := fun z : Y => Fintype.linearCombination ℝ (fun ν => (tab z ν).1)
@@ -2523,9 +2535,12 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
     (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
   have hg := (hcut.continuous.continuousAt (x := (o,0))).tendsto.eventually hgeom
   have hguard' : ∀ᶠ z in 𝓝 (o,0), ξ z ∈ guard := by
-    have hcont := (hg.self_of_nhds.2.1.comp (o,0) hcut.contDiffAt).continuousAt
+    have hcont : ContinuousAt ξ (o,0) :=
+      (hg.self_of_nhds.2.1.comp (f:=cut) (g:=fun z : G => u+«D» (p z))
+        (o,0) hcut.contDiffAt).continuousAt
     have hbase : ξ (o,0) = u := (hcenter 0).1
-    exact hcont.eventually (hbase.symm ▸ hguard)
+    have guardAt : guard ∈ 𝓝 (ξ (o,0)) := by rw [hbase]; exact hguard
+    exact hcont.eventually guardAt
   obtain ⟨E,hE,hball⟩ := Metric.mem_nhds_iff.mp (hg.and hguard')
   have htab (ν : Fin 2) := hg.mono fun z hz => fullShapeJetTable_smooth j metric hm e
     (fun z : Y => z.1.1.1) (fun z : Y => z.1.1.2) ξ (fun z => r (cut z) ν) (Q ∘ cut) z hz.1
@@ -2550,7 +2565,7 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
     rw [hx,hx,hf,hf]
     have hq : Q (cut (o,t)) = fun i => ((InnerProductSpace.toDual ℝ C₀.ker).symm (left t i) : S) :=
       funext (hQcenter t)
-    simpa only [tab,fullShapeJetTable,hq,o] using ht
+    simpa only [tab,fullShapeJetTable,fullShapeJetTableFor,hq,o,X₀,F₀,ref,materialShapeTables] using ht
   obtain ⟨q,l,t₀,r₀,μ,hl,hlt,htr,hr,hμ,hXt,hFt,hmt,hzero,hT₀,him₀,hfloor,hctr⟩ :=
     exists_spectral_inputs_of_physical_crossing X F b' o X₀ F₀ a c₀ c₁ (min δ E) (lt_min hδ hE)
       ha hc hac hread hX hF hmatch
@@ -2561,7 +2576,7 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
   let T := fun z => rightChartColumns (physicalRightColumns (F z) b') (g z)
   let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (U z)
   let ratio := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))
-  have hbase := hwin o (by simpa using hρ₀.le)
+  have hbase := hwin o ((dist_self o).le.trans hρ₀.le)
   obtain ⟨hτs,_,_,hpoint₀,_,_,_,_,_⟩ := hbase
   have hw₀ := (hpoint₀ t₀ ⟨hLt.le,htR.le⟩).1
   have hIm₀ : (phaseRowGram (U (o,t₀)) (T (o,t₀)) 0 1).im ≠ 0 := by
@@ -2578,7 +2593,8 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
     simpa only [Metric.mem_ball,Prod.dist_eq,dist_self,Real.dist_eq,sub_zero,
       abs_of_pos hpos,max_eq_right hpos.le] using hbound
   obtain ⟨_,hξ,hright,_,_,_,_,_,_,_,_,_⟩ := (hball hdist).1
-  have htξ := (hξ.comp (o,t₀) hcut.contDiffAt).continuousAt
+  have htξ : ContinuousAt ξ (o,t₀) :=
+    (hξ.comp (f:=cut) (g:=fun z : G => u+«D» (p z)) (o,t₀) hcut.contDiffAt).continuousAt
   have htrows := realRowsOfChart_continuousAt
     (fun y : Y => r (cut y)) g (o,t₀)
     (fun i => ((hright i).comp (o,t₀) hcut.contDiffAt).continuousAt)
@@ -2588,7 +2604,11 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
     rw [hg₀,realRowsOfChart_zero,(hcenter t₀).2]
     exact Prod.ext (hcenter t₀).1 rfl
   have keepNear : ∀ᶠ z : Y in 𝓝 (o,t₀), (ξ z,realRowsOfChart (r (cut z)) (g z) 0) ∈ keep :=
-    (htξ.prodMk htrows).eventually (hcenterRead.symm ▸ hkeep)
+    by
+      have mem : keep ∈ 𝓝 (ξ (o,t₀),realRowsOfChart (r (cut (o,t₀))) (g (o,t₀)) 0) := by
+        rw [hcenterRead]
+        exact hkeep
+      exact (htξ.prodMk htrows).eventually mem
   have together := hops.and keepNear
   rw [nhds_prod_eq] at together
   obtain ⟨W,hW,I,hI,hrect⟩ := Filter.eventually_prod_iff.mp together
@@ -2599,17 +2619,22 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
   have hLR := hLt'.trans htR'
   have hsub {t : ℝ} (ht : t ∈ Icc L R) : t ∈ Icc L₀ R₀ :=
     ⟨hL₀.le.trans ht.1,ht.2.trans hR₀.le⟩
-  have hLs := (hpoint₀ L (hsub (left_mem_Icc.mpr hLR.le))).1.2.1.continuousAt.comp
-    (f := fun y : J × ℝ => (y,L)) (continuousAt_id.prodMk continuousAt_const)
-  have hRs := (hpoint₀ R (hsub (right_mem_Icc.mpr hLR.le))).1.2.1.continuousAt.comp
-    (f := fun y : J × ℝ => (y,R)) (continuousAt_id.prodMk continuousAt_const)
+  have hLs : ContinuousAt (fun y : J × ℝ => ratio (y,L)) o :=
+    (hpoint₀ L (hsub (left_mem_Icc.mpr hLR.le))).1.2.1.continuousAt.comp
+      (f := fun y : J × ℝ => (y,L)) (continuousAt_id.prodMk continuousAt_const)
+  have hRs : ContinuousAt (fun y : J × ℝ => ratio (y,R)) o :=
+    (hpoint₀ R (hsub (right_mem_Icc.mpr hLR.le))).1.2.1.continuousAt.comp
+      (f := fun y : J × ℝ => (y,R)) (continuousAt_id.prodMk continuousAt_const)
   have hleft : ∀ᶠ y in 𝓝 o, ratio (y,L)+η < quadraticSurd q :=
     (hLs.add continuousAt_const).eventually (Iio_mem_nhds (hlo.trans_eq hvalue))
   have hright : ∀ᶠ y in 𝓝 o, quadraticSurd q+η < ratio (y,R) :=
-    hRs.eventually (Ioi_mem_nhds (by simpa only [← hvalue] using hhi))
+    hRs.eventually (Ioi_mem_nhds ((congrArg (fun z : ℝ => z+η) hvalue).symm.trans_lt hhi))
   have hτnear : ∀ᶠ y in 𝓝 o, τ y ∈ Ioo L R :=
     hτs.continuousAt.eventually (Ioo_mem_nhds (hτ₀.symm ▸ hLt') (hτ₀.symm ▸ htR'))
-  obtain ⟨E',hE',hsmall⟩ := Metric.mem_nhds_iff.mp (hW.and (hleft.and (hright.and hτnear)))
+  let win : Set (J × ℝ) := {y | W y ∧ ratio (y,L)+η < quadraticSurd q ∧
+    quadraticSurd q+η < ratio (y,R) ∧ τ y ∈ Ioo L R}
+  have nwin : win ∈ 𝓝 o := hW.and (hleft.and (hright.and hτnear))
+  obtain ⟨E',hE',hsmall⟩ := (Metric.mem_nhds_iff (x := o) (s := win)).mp nwin
   let ρ := min E (min ρ₀ E') / 2
   have hmin : 0 < min E (min ρ₀ E') := lt_min hE (lt_min hρ₀ hE')
   have hρ : 0 < ρ := half_pos hmin
@@ -2645,9 +2670,13 @@ private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquar
       hg,hgsize,hΩ,hroot,hrootne,hH,hHt,hX,hpos,hG,hsr,hd,hrestricted,hfull,(hgeo t ht).2,(hrect hyW (hinside t ht)).2⟩
   · let z := (y,τ y)
     obtain ⟨_,_,_,_,_,_,_,_,hsym,hXF,hpos,_,hT,hG,_⟩ := (hpoint (τ y) (hsub ⟨hyτ.1.le,hyτ.2.le⟩)).1
-    have hzG : (twoColumnGram (Z z)).PosDef := hG.symm ▸ hT
+    have hzG : (twoColumnGram (Z z)).PosDef := by rw [hG]; exact hT
     have hirr : Irrational (spectralPlus (gramCross (Z z)) (gramDet (Z z)) /
-        |spectralMinus (gramCross (Z z)) (gramDet (Z z))|) := hhit.symm ▸ quadraticSurd_irrational q
+        |spectralMinus (gramCross (Z z)) (gramDet (Z z))|) := by
+      have value : spectralRatio (gramCross (Z z)) (gramDet (Z z)) = quadraticSurd q := hhit
+      change Irrational (spectralRatio (gramCross (Z z)) (gramDet (Z z)))
+      rw [value]
+      exact quadraticSurd_irrational q
     let grad := (ξ z).comp e.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap
     obtain ⟨hsm,hgrad,hess,hdec,_⟩ := materialScalarPhase_jet_and_decay grad (H z) hsym hpos
     refine ⟨hsym,hXF,hpos,hsm,hgrad,hess,hdec,?_⟩
@@ -2721,24 +2750,40 @@ private theorem weak_physical_crossing_trace (j : S ≃ₗ[ℝ] SymmetricSquare 
   let ξ := fun z => chart (1,θ z)
   let b := fun z => realRowsOfChart (r (w z)) (g (w z))
   let T := fun z => nativePhysicalPair j metric e z.1.1 z.1.2 (ξ z) (b z) (Q (w z))
+  let windowAngle := fun z : (J × ℝ) × ℝ => chart (1,0) + affineAngularSlice chart slice (p z)
+  let table := fun (z : (J × ℝ) × ℝ) (i : Fin 2) =>
+    fullShapeJetTable j metric e z.1.1 (windowAngle z) (r z i) (Q z)
+  let leftCol := fun z => rightChartColumns (openedRightTable (fun i => (table z i).1)) (g z)
+  let rightCol := fun z => rightChartColumns (openedRightTable (fun i => (table z i).2)) (g z)
+  let weighted := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (leftCol z)
+  let windowRate := fun z => spectralRatio (gramCross (weighted z)) (gramDet (weighted z))
   have hang (z : J × ℝ) : chart (1,0) + affineAngularSlice chart slice (p (w z)) = ξ z :=
     affineAngularSlice_add chart slice _
   have col (z : J × ℝ) :=
     opened_fullShapeJetTable_chart j metric z.1.1 z.1.2 e (ξ z) (r (w z)) (Q (w z)) (g (w z))
-  have hU (z : J × ℝ) : (T z).1 = rightChartColumns (openedRightTable
-      (fun i => (fullShapeJetTable j metric e z.1 (ξ z) (r (w z) i) (Q (w z))).1)) (g (w z)) := (col z).1
-  have hF (z : J × ℝ) : (T z).2 = rightChartColumns (openedRightTable
-      (fun i => (fullShapeJetTable j metric e z.1 (ξ z) (r (w z) i) (Q (w z))).2)) (g (w z)) := (col z).2
+  have hU (z : J × ℝ) : (T z).1 = leftCol (w z) := by
+    dsimp only [leftCol, table, windowAngle]
+    rw [hang z]
+    exact (col z).1
+  have hF (z : J × ℝ) : (T z).2 = rightCol (w z) := by
+    dsimp only [rightCol, table, windowAngle]
+    rw [hang z]
+    exact (col z).2
   refine ⟨ρ,k,q,fun jet => τ (jet,s),θ,b,Q ∘ w,H ∘ w,hρ,hk,?_⟩
   intro jet hj
   let y := fun t : ℝ => (jet,t)
   let wj := w ∘ y
   let t₀ := τ (jet,s)
   have hangj (t : ℝ) : chart (1,0) + affineAngularSlice chart slice (p ((jet,s),t)) = ξ (y t) := hang (y t)
-  have hws : ContDiff ℝ ∞ wj := contDiff_const.prodMk contDiff_id
+  have hws : ContDiff ℝ ∞ wj := by
+    change ContDiff ℝ ∞ (fun t : ℝ => ((jet,s),t))
+    have fixed : ContDiff ℝ ∞ (fun _ : ℝ => (jet,s)) := contDiff_const
+    exact fixed.prodMk (contDiff_id : ContDiff ℝ ∞ (id : ℝ → ℝ))
   obtain ⟨hon,_,_,hτ,_,_,point,ht,hhit,_,_,hdiv,gauss⟩ :=
     window jet hj s (half_pos hρ) (half_le_self hρ.le)
-  have he : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L R := (isOpen_Ioo.mem_nhds ht).mono (fun _ h => ⟨h.1.le,h.2.le⟩)
+  have he : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L R := by
+    filter_upwards [isOpen_Ioo.mem_nhds ht] with t ht'
+    exact ⟨ht'.1.le,ht'.2.le⟩
   have h₀ := point t₀ ⟨ht.1.le,ht.2.le⟩
   obtain ⟨hangle,hrs,hQs,_,hsg,_,_,hgs,_,_,_,_,_,_,_,_,_,_,hslope,_,_,hguard,hkept⟩ := h₀
   have hangle' : ContDiffAt ℝ ∞ (ξ ∘ y) t₀ := by
@@ -2750,46 +2795,69 @@ private theorem weak_physical_crossing_trace (j : S ≃ₗ[ℝ] SymmetricSquare 
     change (chart.symm (chart (1,0) + affineAngularSlice chart slice (p (w (y t₀))))).2 ∈ U at hguard
     simpa only [hang,ξ,ContinuousLinearEquiv.symm_apply_apply] using hguard
   let rate := fun t => nativePhysicalRatio j metric e jet.1 jet.2 (ξ (y t)) (b (y t)) (Q (wj t)) (H (wj t))
-  let cols := fun t => rightChartColumns (openedRightTable (fun i =>
-    (fullShapeJetTable j metric e jet (ξ (y t)) (r (wj t) i) (Q (wj t))).1)) (g (wj t))
-  have hrate : rate = fun t => let z := sqrtWeightedColumns (phaseImaginaryWeight (H (wj t))) (cols t)
-      spectralRatio (gramCross z) (gramDet z) := by
+  have hrate : rate = fun t => windowRate ((jet,s),t) := by
     funext t
-    change spectralRatio (gramCross (sqrtWeightedColumns _ (T (y t)).1)) (gramDet (sqrtWeightedColumns _ (T (y t)).1)) = _
-    rw [hU]
+    exact congrArg (fun M : Matrix «ι» (Fin 2) ℂ =>
+      let Z := sqrtWeightedColumns (phaseImaginaryWeight (H ((jet,s),t))) M
+      spectralRatio (gramCross Z) (gramDet Z)) (hU (y t))
   have hslope' : 0 < deriv rate t₀ := by
     rw [hrate]
-    exact hμ.trans (by simpa only [hangj] using hslope)
-  refine ⟨hon,hτ.comp jet (contDiffAt_id.prodMk contDiffAt_const),hθ,hmem,by simpa only [hang] using hkept,?_,?_,?_,?_,?_⟩
+    exact lt_trans hμ (show μ < deriv (fun t => windowRate ((jet,s),t)) t₀ from hslope)
+  refine ⟨hon,hτ.comp jet (contDiffAt_id.prodMk contDiffAt_const),hθ,hmem,?_,?_,?_,?_,?_,?_⟩
+  · change (ξ (y t₀),b (y t₀) 0) ∈ keep
+    rw [← hangj t₀]
+    exact hkept
   · simpa only [hangj] using hsg
   · refine ⟨fun i => ⟨realRowsOfChart_continuousAt (r ∘ wj) (g ∘ wj) t₀
-      (fun k => (hrs k).continuousAt.comp hws.continuous.continuousAt) (hgs.continuousAt.comp hws.continuous.continuousAt) i,
-      (hQs i).continuousAt.comp hws.continuous.continuousAt⟩,hslope',?_⟩
+      (fun k => ContinuousAt.comp (f := wj) (g := fun z => r z k)
+        (hrs k).continuousAt hws.continuous.continuousAt)
+      (ContinuousAt.comp (f := wj) (g := g) hgs.continuousAt hws.continuous.continuousAt) i,
+      ContinuousAt.comp (f := wj) (g := fun z => Q z i)
+        (hQs i).continuousAt hws.continuous.continuousAt⟩,hslope',?_⟩
     filter_upwards [he] with t ht
     obtain ⟨_,_,_,hd,_,hr,hQ,_,_,hΩ,_,hdne,_,hH,hHU,hp,hG,_⟩ := point t ht
+    have hdim : finrank ℝ (mixedStressPencil j jet.1 (ξ (y t))).ker = 2 :=
+      (congrArg (fun u : StrongDual ℝ V => finrank ℝ (mixedStressPencil j jet.1 u).ker)
+        (hangj t)).symm.trans hd
     have hb (i) : b (y t) i ∈ (mixedStressPencil j jet.1 (ξ (y t))).ker :=
-      realRowsOfChart_mem _ _ _ (fun i => by simpa only [hangj] using hr i) i
+      realRowsOfChart_mem _ _ _ (fun i => by
+        change mixedStressPencil j jet.1 (ξ (y t)) (r ((jet,s),t) i) = 0
+        rw [← hangj t]
+        exact hr i) i
+    have hleft (i : Fin 2) : Q ((jet,s),t) i ∈ jet.1.ker ∧
+        ∀ v, mixedStressCovector j (ξ (y t)) v (Q ((jet,s),t) i) = 0 := by
+      rw [← hangj t]
+      exact hQ i
     change _ ∧ _ ∧ _ ∧ phaseCompatibilityMatrix (T (y t)).1 (T (y t)).2 = 0 ∧ _
-    refine ⟨by simpa only [hangj] using hd,hb,by simpa only [hangj] using hQ,?_,?_,?_,hH,?_,hp⟩
-    · simpa only [hU,hF,hangj] using hΩ
+    refine ⟨hdim,hb,hleft,?_,?_,?_,hH,?_,hp⟩
+    · rw [hU,hF]
+      exact hΩ
     · change (phaseRowGram (T (y t)).1 (T (y t)).2 0 1).im ≠ 0
       rw [hU,hF]
       intro hz
       apply hdne
-      simpa only [hangj,hz,mul_zero,Complex.ofReal_zero]
+      change (((-4 * (phaseRowGram (leftCol (w (y t))) (rightCol (w (y t))) 0 1).im : ℝ) : ℂ)) = 0
+      rw [hz,mul_zero,Complex.ofReal_zero]
     · change (phaseRowGram (T (y t)).1 (T (y t)).2).PosDef
-      simpa only [hU,hF,hangj] using hG
+      rw [hU,hF]
+      exact hG
     · change H (wj t) * (T (y t)).1 = (T (y t)).2
-      simpa only [hU,hF,hangj] using hHU
+      rw [hU,hF]
+      exact hHU
   · change rate t₀ = quadraticSurd q
     rw [hrate]
-    simpa only [hangj] using hhit
+    exact hhit
   · change OpenedScalarCorrection e (ξ (y t₀)) (H (wj t₀)) (T (y t₀)).1 (T (y t₀)).2
-    simpa only [hU,hF,hangj] using gauss
-  · change ∀ n m : ℕ, _ ≤ |((n:ℝ)+1)*spectralPlus (gramCross (sqrtWeightedColumns _ (T (y t₀)).1)) _ +
-        ((m:ℝ)+1)*spectralMinus (gramCross (sqrtWeightedColumns _ (T (y t₀)).1)) _|
-    rw [hU]
-    simpa only [hangj] using hdiv
+    rw [hU,hF,← hangj t₀]
+    exact gauss
+  · intro n m
+    let Z := sqrtWeightedColumns (phaseImaginaryWeight (H ((jet,s),t₀))) (T (y t₀)).1
+    change k / ((n : ℝ)+1)^2 ≤ |((n : ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z) +
+      ((m : ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)|
+    have hz : Z = weighted ((jet,s),t₀) :=
+      congrArg (sqrtWeightedColumns (phaseImaginaryWeight (H ((jet,s),t₀)))) (hU (y t₀))
+    rw [hz]
+    exact hdiv n m
 
 variable {Z E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -2835,7 +2903,9 @@ private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
   have hd : ContDiff ℝ ∞ (fun w : P × Z => «D» w.1) := (contDiff_snd.comp contDiff_snd).comp contDiff_fst
   obtain ⟨b',Q',H',W,hW,hw,hb,hQ,hH,hws,hslope,_,hbSmooth,hQSmooth,hHSmooth⟩ :=
     smooth_joint_native_haar_of_physical_crossing j metric hm e C «D» pstar hon hdim m ξ Ψ x t₀ hx hΨ
-      ((hG.mem_nhds ho).mono fun w h => ⟨hc.contDiffAt,hd.contDiffAt,(hgeom w h).1,(hgeom w h).2⟩) b Q H trace
+      (by
+        filter_upwards [hG.mem_nhds ho] with w hw
+        exact ⟨hc.contDiffAt,hd.contDiffAt,(hgeom w hw).1,(hgeom w hw).2⟩) b Q H trace
   let rate := fun w : P × Z => nativePhysicalRatio j metric e (C w.1) («D» w.1) (ξ w) (b' w) (Q' w) (H' w)
   let U := W ∩ G
   have hu : IsOpen U := hW.inter hG
@@ -2846,7 +2916,9 @@ private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
     rw [hb,hQ,hH]
     exact hit
   obtain ⟨z,hz,he⟩ := native_spectral_section rate pstar z₀ (fderiv ℝ Ψ (x t₀) (deriv x t₀))
-    ((hu.mem_nhds hcenter).mono fun w hw => hs w hw) hslope
+    (by
+      filter_upwards [hu.mem_nhds hcenter] with w hw
+      exact hs w hw) hslope
   have hpath : Tendsto (fun p : P => (p,z p)) (𝓝 pstar) (𝓝 (pstar,z₀)) := by
     rw [← hz]
     exact (continuousAt_id.prodMk he.self_of_nhds.1.continuousAt).tendsto
@@ -2862,15 +2934,22 @@ private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
     exact (hQSmooth i).mono inter_subset_left
   · exact hHSmooth.mono inter_subset_left
   · intro K hK
-    exact CriticalEmbedding.Correction.SpectralSampling.exists_local_haar_sampling_window m rate pstar z₀
-      (fderiv ℝ Ψ (x t₀) (deriv x t₀)) hu hcenter ((hs _ hcenter).of_le (by simp)) hslope hK
+    have hc₁ : ContDiffAt ℝ 1 rate (pstar,z₀) := (hs _ hcenter).of_le (by simp)
+    exact CriticalEmbedding.Correction.SpectralSampling.exists_local_haar_sampling_window
+      (P := P) (E := Z) (U := U) (K₀ := K) m rate pstar z₀
+      (fderiv ℝ Ψ (x t₀) (deriv x t₀)) hu hcenter hc₁ hslope hK
   · intro p hp C' hC' d' hd'
     let v : P := (p,(C',d'))
     have hv : v ∈ Metric.ball pstar η := by
       apply Metric.mem_ball.mpr
       change max (dist p p₀) (max (dist C' C₀) (dist d' d₀)) < η
       have hCdist : dist C' C₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hC'
-      have hDdist : dist d' d₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hd'
+      have hDdist : dist d' d₀ ≤ η / 2 := by
+        with_unfolding_all
+          calc
+            dist d' d₀ = ‖d' - d₀‖ :=
+              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup d' d₀
+            _ ≤ η / 2 := hd'
       exact (max_le hp (max_le hCdist hDdist)).trans_lt (half_lt_self hη)
     obtain ⟨⟨hreg,hh⟩,hbelongs⟩ := hball hv
     obtain ⟨hr,hq,hsym,hmul,hpos,_,hgram,_⟩ := hws (v,z v) hbelongs.1
@@ -3130,8 +3209,11 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
   have hOp : IsOpen U₀ := hBaseOp.inter hRecOp
   have h₀ : (0:P)∈U₀ := ⟨hBase₀,hRec₀⟩
   let guard := (fun v : StrongDual ℝ V => (chart.symm v).2) ⁻¹' U₀
-  have hguard : guard ∈ 𝓝 u := (hOp.preimage (continuous_snd.comp chart.symm.continuous)).mem_nhds
-    (by simpa only [guard,u,mem_preimage,ContinuousLinearEquiv.symm_apply_apply] using h₀)
+  have hguardOpen : IsOpen guard := hOp.preimage (continuous_snd.comp chart.symm.continuous)
+  have hguardMem : u ∈ guard := by
+    change (chart.symm (chart (1,0))).2 ∈ U₀
+    simpa only [ContinuousLinearEquiv.symm_apply_apply] using h₀
+  have hguard := hguardOpen.mem_nhds hguardMem
   obtain ⟨b₀,_,win⟩ := weak_spectral_time_of_readings j metric hm e C₀ d₀ hon hdim u cut
     σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard hguard keep hkeep
   obtain ⟨ρ,k,q,τ,X,b,Q,H,hρ,_,witness⟩ := weak_physical_crossing_trace
@@ -3140,12 +3222,19 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
   let t₀ := τ o
   let y := fun t : ℝ => (o,t)
   let x := X ∘ y
-  obtain ⟨_,_,hx,hxU,keepHit,hsg,trace,hit,_,_⟩ := witness o (by simp [o,hρ.le])
+  have hoDist : dist o o ≤ ρ := by
+    calc
+      dist o o = 0 := @dist_self J (@Prod.pseudoMetricSpaceMax (S →L[ℝ] N)
+        (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toPseudoMetricSpace ContinuousLinearMap.toPseudoMetricSpace) o
+      _ ≤ ρ := hρ.le
+  obtain ⟨_,_,hx,hxU,keepHit,hsg,trace,hit,_,_⟩ := witness o hoDist
   have hnode := trace.2.2.mono fun t ht => ht.1
   obtain ⟨Φ,Ψ,z₀,hzΦ,hΦ,hΨ,host⟩ := hosts (x t₀) hxU.1 hnode.self_of_nhds
   let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
   let material := fun v : Raw => base v.1
-  have hbases : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,V) ∞ material := hbase.comp contMDiff_fst
+  have hpr : ContDiff ℝ ∞ (fun v : Raw => v.1) := contDiff_fst
+  have hprM : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,A) ∞ (fun v : Raw => v.1) := hpr.contMDiff
+  have hbases : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,V) ∞ material := hbase.comp hprM
   obtain ⟨U,W,E,ψ,δsrc,hU,hvU,_,hW,hzW,hWΦ,hE,hxE,hδsrc,hKsrc,hKsub,hψ,href,hpts,hnormal,hunit,hmeasure⟩ :=
     host g material univ isOpen_univ (mem_univ _) hbases.contMDiffOn
   have hexact (v) (hv : v ∈ U) (z) (hz : z ∈ W) : rank v (ψ (v,z)) = 2 := by
@@ -3154,13 +3243,20 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
     rw [h.2.1] at hh
     exact hh
   let ξ := fun w : Raw × Z => chart (1,ψ w)
-  have hbaseΨ : Ψ (x t₀) = z₀ := ((href z₀ hzW).trans hΦ) ▸ (hpts v₀ hvU z₀ hzW).2.1
-  have hcΨ := hΨ.continuousAt.comp hx.continuousAt
+  have hchartCenter : ψ (v₀,z₀) = x t₀ := (href z₀ hzW).trans hΦ
+  have hbaseΨ : Ψ (x t₀) = z₀ := (congrArg Ψ hchartCenter).symm.trans (hpts v₀ hvU z₀ hzW).2.1
+  have hcΨ : ContinuousAt (Ψ ∘ x) t₀ :=
+    ContinuousAt.comp (f := x) (g := Ψ) hΨ.continuousAt hx.continuousAt
+  have hΨW : W ∈ 𝓝 ((Ψ ∘ x) t₀) := by
+    change W ∈ 𝓝 (Ψ (x t₀))
+    rw [hbaseΨ]
+    exact hW.mem_nhds hzW
   have hsame : (fun t => ξ (v₀,Ψ (x t))) =ᶠ[𝓝 t₀] (fun t => chart (1,x t)) := by
     filter_upwards [hnode,hx.continuousAt.eventually (hE.mem_nhds hxE),
-      hcΨ.eventually (hbaseΨ.symm ▸ hW.mem_nhds hzW)] with t ht he hw
+      hcΨ.eventually hΨW] with t ht he hw
     have hh := ((hpts v₀ hvU _ hw).2.2 _ he).mp ⟨ht,rfl⟩
     exact congrArg (fun v : P => chart (1,v)) hh
+  have hcenterAngle : ξ (v₀,Ψ (x t₀)) = chart (1,x t₀) := hsame.self_of_nhds
   have ho : (v₀,Ψ (x t₀)) ∈ U ×ˢ W := ⟨hvU,hbaseΨ.symm ▸ hzW⟩
   have hξ (w : Raw × Z) (hw : w ∈ U ×ˢ W) : ContDiffAt ℝ ∞ ξ w ∧ rank w.1 (ψ w) = 2 := by
     exact ⟨chart.contDiff.contDiffAt.comp w (contDiffAt_const.prodMk
@@ -3173,20 +3269,22 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
   have hσ : ContinuousAt stress center :=
     (((schur_graphs_smooth_at_pivot C₀ C₀ hpivot).1.comp center hCs.contDiffAt).clm_apply contDiffAt_const).continuousAt
   have hσK : ∀ᶠ w in 𝓝 center, stress w ∈ (shape w).ker := by
-    have hpi := ((rankQBlockA_contDiff C₀).continuous.continuousAt.comp (hCs.continuous.continuousAt (x:=center))).eventually
+    have hpi := (ContinuousAt.comp (f := shape) (g := rankQBlockA C₀)
+      (rankQBlockA_contDiff C₀).continuous.continuousAt (hCs.continuous.continuousAt (x := center))).eventually
       (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hpivot)
     filter_upwards [hpi] with w hw
     rw [← shape_kernel_graph_range C₀ (shape w) hon hw]
     exact ⟨σ,rfl⟩
   have hξc := (hξ center ho).1.continuousAt
   have hsigned : ContinuousAt (fun w => sign * mixedStressCovector j (ξ w) (ξ w) (stress w)) center :=
-    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξc).clm_apply hξc).clm_apply hσ)
+    continuousAt_const.mul (((ContinuousAt.comp (f := ξ) (g := ⇑(ambientMixedAngularPencil j))
+      (ambientMixedAngularPencil j).continuous.continuousAt hξc).clm_apply hξc).clm_apply hσ)
   have hp₀ : 0 < sign * mixedStressCovector j (ξ center) (ξ center) (stress center) := by
-    change 0 < sign * mixedStressCovector j (ξ (v₀,Ψ (x t₀))) (ξ (v₀,Ψ (x t₀))) (rankQKernelGraph C₀ C₀ σ)
-    rw [hsame.self_of_nhds]
-    exact hsg
+    exact (congrArg (fun u : StrongDual ℝ V =>
+      0 < sign * mixedStressCovector j u u (rankQKernelGraph C₀ C₀ σ)) hcenterAngle).mpr hsg
+  have hdomain : ∀ᶠ w in 𝓝 center, w ∈ U ×ˢ W := (hU.prod hW).mem_nhds ho
   obtain ⟨V',hV',hoV,hcenter⟩ := mem_nhds_iff.mp
-    (((hU.prod hW).mem_nhds ho).and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
+    (hdomain.and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
   refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_,?_,?_⟩
   · let pencil := mixedStressRieszPencil j C₀
     let Aθ := fun θ:P => pencil (chart (1,θ))
@@ -3218,9 +3316,10 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
     native_sampling_preserve_right μ j metric hm e C₀ d₀ hon hdim p₀ Ψ x t₀
       (hx.differentiableAt (by simp)) hΨ.differentiableAt q ξ V' hoV hcenter (fun w hw => hξ w (hV' hw).1)
       (b ∘ y) (Q ∘ y) (H ∘ y) (trace.congr_angle hsame)
-      (by rw [hsame.self_of_nhds]; exact hit)
+      ((congrArg (fun u : StrongDual ℝ V =>
+        nativePhysicalRatio j metric e C₀ d₀ u (b (y t₀)) (Q (y t₀)) (H (y t₀))) hcenterAngle).trans hit)
   refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,?_,hphase,hbSmooth,hQSmooth,hHSmooth,hbaseΨ ▸ hHaar,?_⟩
-  · rw [← hbaseΨ,hb₀,hsame.self_of_nhds]
+  · rw [← hbaseΨ,hb₀,hcenterAngle]
     exact keepHit
   intro p hp C hC «D» hD
   obtain ⟨hg,hreg,hq,hb,hQ,hcorrection⟩ := hmarks p hp C hC «D» hD
@@ -3365,12 +3464,24 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
       dist v.1 x < ρ)) v.2.1 (by
         have hh := lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
         simpa only [dist_eq_norm] using hh.le) v.2.2 (by
-        have hh := lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
-        simpa only [dist_eq_norm] using hh.le)
+        have «near» : dist v.2.2 D₀ < ρ :=
+          lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
+        with_unfolding_all
+          calc
+            ‖v.2.2-D₀‖ = dist v.2.2 D₀ :=
+              (@dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup v.2.2 D₀).symm
+            _ ≤ ρ := «near».le)
   have hreg := (marks o (Metric.mem_ball_self hρ)).2.1
-  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb :=
-    (Metric.ball_mem_nhds o hρ).and ((ho.mem_nhds hp).and (hreg.continuousAt.eventually (hw.mem_nhds (hz.symm ▸ hb))))
-  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
+  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb := by
+    have center : z o ∈ Wb := by rw [hz]; exact hb
+    filter_upwards [Metric.ball_mem_nhds o hρ, ho.mem_nhds hp,
+      hreg.continuousAt.eventually (hw.mem_nhds center)] with v hv hop hzv
+    exact ⟨hv,hop,hzv⟩
+  let good : Set Raw := {v | v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb}
+  have ball : ∃ δ > 0, Metric.ball o δ ⊆ good := by
+    apply (Metric.mem_nhds_iff (x := o) (s := good)).mp
+    with_unfolding_all exact hnb
+  obtain ⟨δ,hδ,hball⟩ := ball
   have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
   obtain ⟨δsrc,hδsrc,hcompact,hinside,sublevel⟩ := rawHost
   obtain ⟨M,hM⟩ := (hL d).bddAbove_image continuous_norm.continuousOn
@@ -3475,7 +3586,8 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
     intro w hw
     have hd : dist w o<d₃ := (Metric.mem_ball.mp hw).trans
       (small₃.trans_lt (half_lt_self hd₃))
-    have testAt (a:ℝ) (ha:0≤a) (hs:a≤finalRadius) (l) (hl:l∈L d) := by
+    have testAt (a:ℝ) (ha:0≤a) (hs:a≤finalRadius) (l) (hl:l∈L d) :
+        ((w,a),l) ∈ test := by
       have ball : (w,a)∈Metric.ball (o,(0:ℝ)) d₃ := by
         change max (dist w o) (dist a 0)<d₃
         rw [Real.dist_eq,sub_zero,abs_of_nonneg ha]
@@ -3509,8 +3621,10 @@ private theorem weakRightRead_continuousAt {X : Type*} [TopologicalSpace X]
     (sur : Function.Surjective (C x)) (hw : ContinuousAt weak x)
     (hC : ContinuousAt C x) (hξ : ContinuousAt ξ x) (hβ : ContinuousAt β x) :
     ContinuousAt (fun z => nativeWeakRightRead j metric (weak z) (C z) (ξ z) (β z)) x := by
-  have read := ((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ).clm_apply hβ
-  exact hw.clm_apply (read.clm_comp ((metricRowRightInverse_smooth metric hm _ sur).continuousAt.comp hC))
+  have read := (ContinuousAt.comp (f := ξ) (g := ⇑(ambientMixedAngularPencil j))
+    (ambientMixedAngularPencil j).continuous.continuousAt hξ).clm_apply hβ
+  exact hw.clm_apply (read.clm_comp (ContinuousAt.comp (f := C) (g := metricRowRightInverse metric)
+    (metricRowRightInverse_smooth metric hm _ sur).continuousAt hC))
 
 def nativeSampledWeakRight {r : ℕ} (c : NativeMarkedCell r A P V S N «ι»)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
@@ -3544,13 +3658,22 @@ theorem weak_native_sampled_stress_window_with_quadratics {r : ℕ} (hr : 4 ≤ 
             η<‖nativeSampledWeakRight c j metric (fun _ => weak p') s.chart y.1 a t‖ := by
   let keep := {q : Cov × Cov | nativeWeakRightRead j metric (weak x) C q.1 q.2 ≠ 0}
   have allowed : keep ∈ 𝓝 (s.chart (1,0),(s.right 0 : Cov)) :=
-    (weakRightRead_continuousAt j metric hm s.onto continuousAt_const continuousAt_const
+    (weakRightRead_continuousAt (X := Cov × Cov) (x := (s.chart (1,0),(s.right 0 : Cov)))
+      (C := fun _ => C) (weak := fun _ => weak x) (ξ := Prod.fst) (β := Prod.snd)
+      j metric hm s.onto continuousAt_const continuousAt_const
       continuous_fst.continuousAt continuous_snd.continuousAt).eventually_ne visible
   obtain ⟨c,hscale,hc,hG,hsmooth,centerWeak,δ,hδ,sublevel,works⟩ :=
     marked_cell_in_right_neighborhood hr j metric hm e hdim C «D» s keep allowed g x base hbase μ haar L hL
   let o : Raw := (x,(C,«D»))
   let y₀ := (o,((s.stress : S),s.sign))
   let Y := Raw × (S × ℝ)
+  letI : PseudoMetricSpace (Shape × Jet) :=
+    @Prod.pseudoMetricSpaceMax Shape Jet ContinuousLinearMap.toPseudoMetricSpace
+      ContinuousLinearMap.toPseudoMetricSpace
+  letI : PseudoMetricSpace Raw := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace Y := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace (Y × ℝ) := Prod.pseudoMetricSpaceMax
+  letI : PseudoMetricSpace ((Y × ℝ) × A) := Prod.pseudoMetricSpaceMax
   let Z := NativeMarkSource r c.d
   let Dom := ((Y × ℝ) × A) × Z
   let v := fun z : Dom => z.1.1.1.1
@@ -3579,29 +3702,44 @@ theorem weak_native_sampled_stress_window_with_quadratics {r : ℕ} (hr : 4 ≤ 
     have hcst := (show Continuous (fun z : Dom => z.1.1) from continuous_fst.comp continuous_fst)
     have hv : Continuous v := continuous_fst.comp (continuous_fst.comp hcst)
     have he : take k=w₀ := by simp only [take,v,a,k,y₀,w₀,zero_smul,add_zero]
+    have hsection : ContinuousAt (fun z : Dom => c.sectionPoint (v z)) k :=
+      ContinuousAt.comp (f := v) (g := c.sectionPoint) hz.continuousAt (hv.continuousAt (x := k))
     have ht : ContinuousAt take k := hv.continuousAt.prodMk
-      ((hz.continuousAt.comp hv.continuousAt).add
-        (((continuous_snd.comp hcst).continuousAt).smul continuous_snd.continuousAt))
-    have hξ : ContinuousAt ξ k := s.chart.continuous.continuousAt.comp
-      (continuousAt_const.prodMk ((he.symm ▸ hang.continuousAt).comp ht))
-    have hb : ContinuousAt (fun z => c.right (take z) 0) k :=
-      (((hsmooth.1 0).contDiffAt (hG.mem_nhds (he.symm ▸ on))).continuousAt).comp ht
+      (hsection.add (((continuous_snd.comp hcst).continuousAt).smul continuous_snd.continuousAt))
+    have hφ : ContinuousAt c.angle (take k) := by rw [he]; exact hang.continuousAt
+    have hangle : ContinuousAt (fun z : Dom => c.angle (take z)) k :=
+      ContinuousAt.comp (f := take) (g := c.angle) hφ ht
+    have hξ : ContinuousAt ξ k :=
+      ContinuousAt.comp (f := fun z : Dom => ((1 : ℝ),c.angle (take z))) (g := ⇑s.chart)
+        s.chart.continuous.continuousAt (continuousAt_const.prodMk hangle)
+    have inside : take k ∈ c.guard := by rw [he]; exact on
+    have hb : ContinuousAt (fun z : Dom => c.right (take z) 0) k :=
+      ContinuousAt.comp (f := take) (g := fun w => c.right w 0)
+        ((hsmooth.1 0).contDiffAt (hG.mem_nhds inside)).continuousAt ht
     have hsg : ContinuousAt (fun z : Dom => z.1.1.1.2.2) k :=
       (continuous_snd.comp (continuous_snd.comp (continuous_fst.comp hcst))).continuousAt
     have hσ : ContinuousAt (fun z : Dom => z.1.1.1.2.1) k :=
       (continuous_fst.comp (continuous_snd.comp (continuous_fst.comp hcst))).continuousAt
     have hs' : ContinuousAt signed k :=
-      hsg.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ).clm_apply hξ).clm_apply hσ)
+      hsg.mul (((ContinuousAt.comp (f := ξ) (g := ⇑(ambientMixedAngularPencil j))
+        (ambientMixedAngularPencil j).continuous.continuousAt hξ).clm_apply hξ).clm_apply hσ)
     have hw' : ContinuousAt energy k :=
-      (weakRightRead_continuousAt j metric hm s.onto
-        (hw.comp (continuous_snd.comp continuous_fst).continuousAt)
+      (weakRightRead_continuousAt (X := Dom) (x := k)
+        (weak := fun z => weak z.1.2) (C := fun z => (v z).2.1)
+        (ξ := ξ) (β := fun z => c.right (take z) 0) j metric hm s.onto
+        (ContinuousAt.comp (f := fun z : Dom => z.1.2) (g := weak) hw
+          (continuous_snd.comp continuous_fst).continuousAt)
         (continuous_fst.comp (continuous_snd.comp hv)).continuousAt hξ hb).norm
     apply (hs'.eventually (Ioi_mem_nhds ?_)).and (hw'.eventually (Ioi_mem_nhds ?_))
     · simpa only [signed,v,a,k,y₀,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
         zero_smul,add_zero] using ms
     · simpa only [energy,v,a,k,y₀,nativeSampledWeakRight,zero_smul,add_zero] using mw
-  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp
-    (uniform_state_on_compact_marks ((y₀,(0:ℝ)),x) (L c.d) (hL c.d) good good₀)
+  have hnb := uniform_state_on_compact_marks ((y₀,(0:ℝ)),x) (L c.d) (hL c.d) good good₀
+  let states : Set ((Y × ℝ) × A) := {p | ∀ t : L c.d, (p,(t:Z)) ∈ good}
+  have ball : ∃ ε > 0, Metric.ball ((y₀,(0:ℝ)),x) ε ⊆ states := by
+    apply (Metric.mem_nhds_iff (x := ((y₀,(0:ℝ)),x)) (s := states)).mp
+    with_unfolding_all exact hnb
+  obtain ⟨ε,hε,hball⟩ := ball
   let η := min δ (min (ε/2) (min m c.scale))
   have hη : 0<η := lt_min hδ (lt_min (half_pos hε) (lt_min hm' hscale))
   have hd' : η≤δ := min_le_left _ _
@@ -3737,8 +3875,13 @@ theorem compact_weak_native_quadratic_cover
       rintro ⟨p,C,D₁⟩ ⟨z,hz,hp,hC,hD⟩
       have d₁ : dist (p,(C,D₁)) ((z:A),(C₀ z,D₀ z))≤ρ := by
         change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D₁ (D₀ z))) ≤ρ
-        exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC)
-          (by simpa only [dist_eq_norm] using hD))
+        have jetDist : dist D₁ (D₀ z) ≤ ρ := by
+          with_unfolding_all
+            calc
+              dist D₁ (D₀ z) = ‖D₁-D₀ z‖ :=
+                @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D₁ (D₀ z)
+              _ ≤ ρ := hD
+        exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC) jetDist)
       have d₂ : dist ((z:A),(C₀ z,D₀ z)) ((x:A),(C₀ x,D₀ x)) < δ x/2 :=
         (le_max_left _ _).trans_lt (Metric.mem_ball.mp hz)
       exact Metric.mem_ball.mpr ((dist_triangle _ _ _).trans_lt
@@ -3748,7 +3891,13 @@ theorem compact_weak_native_quadratic_cover
     let y : T := ((p,(C,«D»)),(σ,a))
     have hdist : dist y (nom z) ≤ ρ := by
       change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist «D» (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
-      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)))
+      have jetDist : dist «D» (D₀ z) ≤ ρ := by
+        with_unfolding_all
+          calc
+            dist «D» (D₀ z) = ‖«D»-D₀ z‖ :=
+              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup «D» (D₀ z)
+            _ ≤ ρ := hD
+      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) jetDist))
         (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
     have hz' : dist (nom z) (nom x) < δ x/2 := Metric.mem_ball.mp hz
     have hy : y ∈ Metric.ball (nom x) (δ x) := Metric.mem_ball.mpr
