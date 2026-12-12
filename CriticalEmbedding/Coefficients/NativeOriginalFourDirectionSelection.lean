@@ -9,6 +9,10 @@ material kernel atlas. It retains all current graph derivatives as well
 as the simultaneous four-direction exclusion on every chart. -/
 
 noncomputable section
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -24,16 +28,47 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+section
+open MeasureTheory
+open scoped MeasureTheory
+
+private theorem fourSelection_ranges {a b c x : ℝ}
+    (h : x ∈ Ioc (0:ℝ) (min a (min b c))) :
+    x ∈ Ioc (0:ℝ) a ∧ |x| ≤ b ∧ x ∈ Ioc (0:ℝ) c := by
+  have right : x ≤ min b c := h.2.trans (min_le_right _ _)
+  refine ⟨⟨h.1,h.2.trans (min_le_left _ _)⟩,?_,h.1,right.trans (min_le_right _ _)⟩
+  rw [abs_of_pos h.1]
+  exact right.trans (min_le_left _ _)
+
+private theorem fourSelection_neighborhood {X : Type*} {Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (decode : X ≃L[ℝ] Y) {V : Set X} (opened : IsOpen V) (origin : 0 ∈ V)
+    {s : ℝ} (hs : 0 < s) :
+    IsOpen (V ∩ decode ⁻¹' Metric.ball (0:Y) s) ∧ (0:X) ∈ V ∩ decode ⁻¹' Metric.ball (0:Y) s := by
+  refine ⟨opened.inter (Metric.isOpen_ball.preimage decode.continuous),origin,?_⟩
+  simpa only [Set.mem_preimage,map_zero,Metric.mem_ball,dist_self] using hs
+
+private theorem fourSelection_threshold {k : ℕ} (h : nativeComplexDirectionThreshold ≤ k) :
+    1000000000 ≤ k ∧ 6400*(2048+1) ≤ k ∧ 2 ≤ k := by
+  have tail : 1000000000 ≤ k :=
+    (by decide : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans h)
+  exact ⟨tail,(by decide : 6400*(2048+1) ≤ 1000000000).trans tail,
+    (by decide : 2 ≤ 1000000000).trans tail⟩
+
+end
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -62,7 +97,8 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
 open CategoryTheory
@@ -81,7 +117,7 @@ local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
 local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
@@ -111,7 +147,7 @@ def OriginalFourRotation (e : ℝ) (ord : lo≤hi) (radius : OldLine n → M×�
   (∀ v : UnitMark,
     (∀ i,seedColumnEnergy (Ωat B radius ord (materialRawDecode (n := n) q) v.1 i)=(Rads radius ord i v.1)^2) ∧
     (∀ i,3≤Module.finrank ℝ (Ωat B radius ord (materialRawDecode (n := n) q) v.1 i).toLinearMap.range) ∧
-    Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds e δ C code f
+    Surjective (SmallEndpoint.weak (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds e δ C f
       (fun i => columnCoordinates (Ωat B radius ord (materialRawDecode (n := n) q) v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
     NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B (materialRawDecode (n := n) q) v) ∧
   (∀ k : Marks,(∀ i,3≤Module.finrank ℝ
@@ -149,7 +185,8 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow (f := f) (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+              (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
@@ -157,18 +194,18 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
               OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
   have basic := NativeMainlineWindow.basic «D» raw z m ρ sf θ d ds b g lo hi δ C code full
   have exactHeld := NativeBasicRankWindow.exact_held «D» raw z m ρ sf θ d ds b g lo hi δ C code basic
-  obtain ⟨a,ha,fields⟩ := elect_original_kernel_graphs b «D» raw z m ρ sf θ d ds δ C code seed g
-    ord (by omega) href imm hf hflag hsite hinner exactHeld
+  obtain ⟨a,ha,fields⟩ := elect_original_kernel_graphs (lo:=lo) (hi:=hi) (f:=f)
+    b «D» raw z m ρ sf θ d ds δ C code seed g ord ((by decide : 100 ≤ 6400*(2048+1)).trans tail) href imm hf hflag hsite hinner exactHeld
   obtain ⟨t₁,κ,h₁,hκ,floor⟩ :=
     NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
   obtain ⟨κf,_,paid⟩ := full
   obtain ⟨_,_,t₂,_,h₂,_,_,_,_,_,_,geometry⟩ := paid
   refine ⟨min a (min t₁ t₂),lt_min ha (lt_min h₁ h₂),?_⟩
   intro e he
-  obtain ⟨E,hE⟩ := fields e ⟨he.1,he.2.trans (min_le_left _ _)⟩
-  have bd := he.2.trans (min_le_right a (min t₁ t₂))
-  have cf := floor e (by rw [abs_of_pos he.1]; exact bd.trans (min_le_left _ _))
-  have cg := (geometry e ⟨he.1,bd.trans (min_le_right _ _)⟩).2
+  have ranges := fourSelection_ranges he
+  obtain ⟨E,hE⟩ := fields e ranges.1
+  have cf := floor e ranges.2.1
+  have cg := (geometry e ranges.2.2).2
   refine ⟨E,?_⟩
   intro radius rad hr
   obtain ⟨V,B,_,op,slab,_,smooth,norm,_,_,compare,spray,atlas,s,hs,graphs⟩ := hE radius rad hr
@@ -176,14 +213,14 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
   intro extra good openSet ho origin
   let decode := materialRawDecode (n := n)
   let W := openSet ∩ decode ⁻¹' Metric.ball (0:Raw) s
-  have hW : IsOpen W := ho.inter (Metric.isOpen_ball.preimage decode.continuous)
-  have zW : 0∈W := ⟨origin,by simpa only [Set.mem_preimage,map_zero,Metric.mem_ball,dist_self] using hs⟩
+  have nearZero := fourSelection_neighborhood decode ho origin hs
   let pick : Fin 2 ↪ Fin 96 := Fin.castLEEmb (by decide)
   obtain ⟨q,_,_,hq,hext,_,physical,rest⟩ :=
-    elect_material_four_frame_fiber (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ)
+    elect_material_four_frame_fiber (F := Pivots) (lo := lo) (hi := hi) (f := f)
+      (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ)
       (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := e) (δ := δ) (C := C) (code := code) (g := g)
       ord radius B atlas tail imm hf hflag hsite hκ cg cf numeric sw K O η installed allPivots pick
-      extra good W hW zW
+      extra good W nearZero.1 nearZero.2
   exact ⟨q,hq.1,hext,graphs (decode q) hq.2,physical,rest⟩
 
 /-- The four-direction election with its original output ordering. -/
@@ -201,7 +238,8 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow (f := f) (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+              (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
@@ -220,6 +258,9 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
 
 
 section RegularRotation
+
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+open RewrittenPrefix MaterialDirection
 
 private local instance regularRotationFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
@@ -248,7 +289,8 @@ theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshol
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k, 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow (f := f) (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+              (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter, extra q) →
@@ -289,12 +331,12 @@ theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshol
                       (∀ y∈S,Surjective (intrinsicTerminalSchur W A C₀ (φ y))) ∧
                       ∃ (J : Type) (_ : Countable J),
                         Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ S J) := by
-  have tail : 1000000000 ≤ n :=
-    (by norm_num : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans hn)
+  have dimensions := fourSelection_threshold hn
+  have tail := dimensions.1
   obtain ⟨t,ht,rotate⟩ := elect_original_four_rotations_with_spray
     («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b)
-    (g := g) ord (by omega) href imm hf hflag hsite hinner full numeric sw K O η installed
+    (g := g) ord dimensions.2.1 href imm hf hflag hsite hinner full numeric sw K O η installed
   obtain ⟨e,he,κ,hκ,geometry,atMark⟩ :=
     NativeMainlineWindow.complex_directions «D» raw hf z m ρ sf θ d ds b g lo hi δ C code full
       (min upper t) (lt_min hu ht)
@@ -314,7 +356,7 @@ theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshol
   let P := charts j l
   have onto := P.compression_onto_on_rawSource b g imm geometry q s src
   have dim : finrank ℝ C₀.ker=n :=
-    (P.original_direction_geometry b g (by omega) imm geometry q s src onto).2.2.1
+    (P.original_direction_geometry b g dimensions.2.2 imm geometry q s src onto).2.2.1
   obtain ⟨c,hx,hp,same,subspace,bounds⟩ := P.complex_direction_geometry b imm q s src
     (atMark (sprayMark ord (μ j v))).2
   obtain ⟨one,two⟩ := bounds _ subspace
@@ -332,6 +374,11 @@ theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshol
 
 end RegularRotation
 
+#print axioms OriginalFourRotation
+#print axioms fourSelection_ranges
+#print axioms fourSelection_neighborhood
+#print axioms fourSelection_threshold
+#print axioms elect_original_regular_cubic_sheets
 #print axioms elect_original_four_rotations_with_spray
 #print axioms original_four_pivots_cover
 #print axioms elect_original_four_rotations
