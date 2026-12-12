@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeCubicFrameCover
+import CriticalEmbedding.Coefficients.NativeTerminalElection
+import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Coefficients.OriginalPulseMarkedPacket
 import CriticalEmbedding.Coefficients.NativeTerminalWindow
 
@@ -426,3 +429,690 @@ theorem exists_original_pulse_packet (hn : nativeBasicRankThreshold ≤ n)
 #print axioms exists_original_pulse_packet
 
 end CriticalEmbedding.Coefficients.NativeStress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
+
+section Node
+
+universe u
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+
+def originalMaterialPivot (i : Fin (finrank ℝ X)) : CubicWitnessPivot X ℝ :=
+  { read := (Module.finBasis ℝ X).coord i
+    center := Module.finBasis ℝ X i
+    normalized := by simp }
+
+theorem originalMaterialPivot_nonzero (x : X) (hx : x≠0) :
+    ∃ i : Fin (finrank ℝ X),(originalMaterialPivot i).read x≠0 := by
+  by_contra! h
+  apply hx
+  apply (Module.finBasis ℝ X).repr.injective
+  ext i
+  exact (h i).trans (by simp)
+end Node
+
+#print axioms originalMaterialPivot
+#print axioms originalMaterialPivot_nonzero
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 240000
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+section
+open MeasureTheory
+open scoped MeasureTheory
+
+private theorem fourSelection_ranges {a b x : ℝ}
+    (h : x ∈ Ioc (0:ℝ) (min a b)) :
+    x ∈ Ioc (0:ℝ) a ∧ x ∈ Ioc (0:ℝ) b :=
+  ⟨⟨h.1,h.2.trans (min_le_left _ _)⟩,h.1,h.2.trans (min_le_right _ _)⟩
+
+private theorem fourSelection_neighborhood {X : Type*} {Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (decode : X ≃L[ℝ] Y) {V : Set X} (opened : IsOpen V) (origin : 0 ∈ V)
+    {s : ℝ} (hs : 0 < s) :
+    IsOpen (V ∩ decode ⁻¹' Metric.ball (0:Y) s) ∧ (0:X) ∈ V ∩ decode ⁻¹' Metric.ball (0:Y) s := by
+  refine ⟨opened.inter (Metric.isOpen_ball.preimage decode.continuous),origin,?_⟩
+  simpa only [Set.mem_preimage,map_zero,Metric.mem_ball,dist_self] using hs
+
+end
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "G" => (Probe «D».atlas → ℝ)
+local notation "Slo" => M × Icc lo hi
+local notation "Marks" => PaidMark n M lo hi
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
+
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => sprayLabel n
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+  (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
+
+
+open Module MeasureTheory CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped MeasureTheory
+
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "MarkModel" => ModelWithCorners.prod (ModelWithCorners.prod IM (𝓡∂ 1)) 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
+local notation "Patch" e:arg => MaterialKernelPatch «D» raw z m ρ sf θ d ds e δ C code (f := f)
+local notation "D₄" => (n-1-96*96)
+local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
+local notation "Pivots" => (Fin 4 → Fin (Module.finrank ℝ Cov))
+local notation "allPivots" => (fun (e : Pivots) (j : Fin 4) => originalMaterialPivot (X := Cov) (e j))
+
+/-- The retained parameter is a rotation of this particular field. Its
+four coordinate pivots run through the full finite menu, including
+the independently chosen coordinate on each of the four directions. -/
+def OriginalFourRotation (e : ℝ) (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) : Prop :=
+  (∀ v : UnitMark,
+    (∀ i,seedColumnEnergy ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 i)=((Rads radius ord) i v.1)^2) ∧
+    (∀ i,3≤Module.finrank ℝ ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 i).toLinearMap.range) ∧
+    Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds e δ C code f
+      (fun i => columnCoordinates ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+    NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B (materialRawDecode (n := n) q) v) ∧
+  (∀ k : Marks,(∀ i,3≤Module.finrank ℝ
+    (materialSpray (f := f) radius B (materialRawDecode (n := n) q) (k.1,k.2.2) i).toLinearMap.range) ∧
+    Surjective (materialCompression «D» raw z m ρ sf θ d ds e δ C code (f := f) radius B (materialRawDecode (n := n) q) k)) ∧
+  ∃ centers : Finset ((M×Angles)×M),∃ (U : (↥centers) → Set ChartSpace)
+    (μ : (↥centers) → ChartSpace → UnitMark) (L : (↥centers) → Type)
+    (charts : ∀ j : ↥centers,L j → (Patch e) ord radius B (μ j)),
+    (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
+    (∀ k : Marks,∃ j : ↥centers,∃ x∈U j,∃ l : L j,sprayMark ord (μ j x)=k ∧
+      (q,x)∈(charts j l).rawSource) ∧
+    ∀ (T : Set (Fin 4 → RealChartSpace D₄)) (φ : (Fin 4 → RealChartSpace D₄) → Directions)
+      (x : Fin 4 → RealChartSpace D₄),IsOpen T → x∈T → ContDiffAt ℝ ∞ φ x →
+      Injective (fderiv ℝ φ x) → ∃ w∈T,∀ j l (p : Pivots),
+        (q,φ w)∉(charts j l).ambientFailures b (allPivots p) univ imm
+
+/-- Each nonzero member of a four-tuple is in the active domain of one
+of the simultaneous tests used in the actual physical election. -/
+theorem original_four_pivots_cover (u : Fin 4 → Cov) (hu : ∀ j,u j≠0) :
+    ∃ p : Pivots,∀ j,(allPivots p j).read (u j)≠0 := by
+  choose p hp using fun j => originalMaterialPivot_nonzero (u j) (hu j)
+  exact ⟨p,hp⟩
+
+#print axioms OriginalFourRotation
+#print axioms original_four_pivots_cover
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+section
+open MeasureTheory
+open scoped MeasureTheory
+
+private theorem fourFiberKeepSites {Flag : Type*} {Switch : Type*} {Patch : Type*}
+    {Mask : Type*} {Code : Type*}
+    {old : Set Flag} {bank : Set Switch} {region : Set Code}
+    {program : Flag → Flag → Prop} {tubes : Switch → Switch → Prop}
+    {rows : Flag → Switch → Switch → Prop}
+    {sites : Flag → Flag → Switch → Switch → Patch → Patch → Mask → Mask → ℝ → Prop}
+    {copies : Patch → Mask → Mask → Prop} {detect : Flag → Switch → Mask → Code → Prop}
+    {source target : Flag → Flag → Switch → Switch → Mask → Mask → Code → Prop}
+    (given : ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+      program ρ sf ∧ tubes θ sw ∧ rows ρ θ sw ∧
+      ∃ K O d ds η, sites ρ sf θ sw K O d ds η ∧ copies K d ds ∧
+      ∃ code ∈ region, detect ρ θ d code ∧ source ρ sf θ sw d ds code)
+    (extend₀ : ∀ ρ sf θ sw, program ρ sf → ∀ K O d ds η, sites ρ sf θ sw K O d ds η →
+      ∀ code, source ρ sf θ sw d ds code → target ρ sf θ sw d ds code) :
+    ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+      program ρ sf ∧ tubes θ sw ∧ rows ρ θ sw ∧
+      ∃ K O d ds η, sites ρ sf θ sw K O d ds η ∧ copies K d ds ∧
+      ∃ code ∈ region, detect ρ θ d code ∧ target ρ sf θ sw d ds code := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,ht,hr,K,O,d,ds,η,hs,hc,code,hcode,hd,pick⟩ := given
+  exact ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,ht,hr,K,O,d,ds,η,hs,hc,code,hcode,hd,
+    extend₀ ρ sf θ sw prog K O d ds η hs code pick⟩
+
+private theorem fourFiberKeepInteger {Z : Type*} {Choices : Type*}
+    {member candidate main₀ mixed directions paid : Z → Choices → Prop}
+    (pick : ∃ z m, member z m ∧ candidate z m ∧ main₀ z m ∧ mixed z m ∧ paid z m)
+    (rotate : ∀ z m, main₀ z m → directions z m) :
+    ∃ z m, member z m ∧ candidate z m ∧ main₀ z m ∧ mixed z m ∧ directions z m ∧ paid z m := by
+  obtain ⟨z,m,hz,hc,hm,hx,hp⟩ := pick
+  exact ⟨z,m,hz,hc,hm,hx,rotate z m hm,hp⟩
+
+private theorem fourFiberMapRegions {OldSet : Type*} {BankSet : Type*} {Numbers : Type*}
+    {Jet : Type*} {Region : Type*} {oldOK : OldSet → Prop} {bankOK library₀ : BankSet → Prop}
+    {rewritten : OldSet → BankSet → Numbers → Jet → Prop} {basic₀ : Jet → Prop}
+    {positive : Region → Prop} {source target : OldSet → BankSet → Numbers → Jet → Region → Prop}
+    (given : ∃ old, oldOK old ∧ ∃ bank, bankOK bank ∧ library₀ bank ∧
+      ∃ w t, rewritten old bank w t ∧ basic₀ t ∧
+        ∀ region, positive region → source old bank w t region)
+    (liftFiber : ∀ old bank w t region, source old bank w t region → target old bank w t region) :
+    ∃ old, oldOK old ∧ ∃ bank, bankOK bank ∧ library₀ bank ∧
+      ∃ w t, rewritten old bank w t ∧ basic₀ t ∧
+        ∀ region, positive region → target old bank w t region := by
+  obtain ⟨old,ho,bank,hb,lib,w,t,hs,hr,every⟩ := given
+  exact ⟨old,ho,bank,hb,lib,w,t,hs,hr,
+    fun region hp => liftFiber old bank w t region (every region hp)⟩
+
+end
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Amb" => ReferenceAmbient n
+local notation "Arr" => FourColumnFamily n Amb
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "Slo" => M × Icc lo hi
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε'
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Label" => Fin (4*n)
+
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+open MeasureTheory
+open scoped MeasureTheory
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+def OriginalFourDirectionWindow (ord : lo≤hi) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  ∃ t : ℝ,0<t ∧ ∀ e∈Ioc 0 t,∃ E : Endp e,
+    ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
+      (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
+      ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+        ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
+        (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+        (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+          (Equatorial.nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (f := f) (lo := lo) (hi := hi) (code := code)
+            «D» raw z m ρ sf θ d ds δ C e y.1 y.2 E.fourier
+            (fun i => radius i (y.1,y.2.val))))) ∧
+        _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativePhysicalSprayAt
+          (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
+          «D» raw z m ρ sf θ d ds e δ C ord radius B ∧
+        ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
+          ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
+            OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+              (f := f) (lo := lo) (hi := hi) (code := code) b «D» raw z m ρ sf θ d ds δ C e ord radius B imm q
+
+def NativeFourDirectionFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric IM ∞ (CriticalEmbedding.E n) (TangentSpace IM : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (ord : lo≤hi) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+  let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+    MaterialFlagProgram (I := IM) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+    NestedBankTubes (intrinsicBankLoss (I := IM) pos raw) (fun _ => univ) θ sw ∧
+    rewrittenRowsGood (I := IM) (rewrittenList pos «D».name raw ρ θ base) «D».name (fun a => tsupport (sw a)) ∧
+    ∃ K O d ds η, InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η ∧
+    ClosedCopyPrograms «D».name K d ds ∧ ∃ code ∈ region,
+      DetectsScalarRows IM (rewrittenList pos «D».name raw ρ θ base) (fundedReceiver «D».name) (Fin.last «D».beforePulse)
+        (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+      ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
+        ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
+          NativeFourierCandidate (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (code := code) «D» 35 f₀ t b g ρ sf θ sw d ds lo hi C z m ∧
+          NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (code := code) «D» raw z m ρ sf θ d ds b g lo hi δ C ∧
+          TerminalMixedWindow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
+            (code := code) «D» raw z m ρ sf θ d ds b g lo hi δ C seed r ∧
+          OriginalFourDirectionWindow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (f := f) (code := code) b «D» raw z m ρ sf θ d ds δ C seed ord imm ∧
+          let held := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw
+          RewrittenPrefix.plateauInitialBound pos «D».name «D».reserve «D».atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos «D».name «D».reserve «D».atlas b held
+/-- Both bounds depend only on the dimension. The chart centers,
+manifold, metric, parameter neighborhood and Fourier radii do not enter
+either estimate. -/
+def originalFourThreshold : ℕ := max nativeBasicRankThreshold (6400*(2048+1))
+
+#print axioms OriginalFourDirectionWindow
+#print axioms NativeFourDirectionFiber
+#print axioms originalFourThreshold
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open Set Function Bundle Manifold Topology Matrix MeasureTheory GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open CriticalEmbedding.Reference Stress Continuation Incidence Incidence.OldRows Incidence.MasterGroup
+  Incidence.FundedBaseline Incidence.FundedInventory Incidence.FundedGraph Incidence.PhysicalRegister
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped Topology ContDiff MeasureTheory BigOperators Classical AtlasParameterInstances
+
+-- The two half-reserves give the graph a quarter of the original metric.
+private theorem criticalGraphQuarter {metric reserve horizontal vertical total : ℝ}
+    (balance : reserve = metric - vertical)
+    (half : (1/2:ℝ) * metric ≤ reserve)
+    (short : (1/2:ℝ) * reserve ≤ reserve - horizontal)
+    (decomp : total = horizontal + vertical) :
+    (1/4:ℝ) * metric ≤ metric - total := by
+  linarith only [balance, half, short, decomp]
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [CompactSpace M]
+
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Amb" => ReferenceAmbient n
+local notation "Q" => ((n-2)*(n-1)/2)
+local notation "Final" => CriticalEmbedding.E (criticalDim n)
+local notation "Vert" => CriticalEmbedding.E Q
+
+def FourDirectionData (f : M → Amb) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (g : Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (ord : lo≤hi) : Prop :=
+    let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
+    ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ r : ℝ, 0<r ∧
+    ∃ hpos : 0<n, ∃ «D» : NativeInventory IM M n hpos,
+      (∀ c, tsupport («D».atlas.bump c : M → ℝ) ⊆ U c) ∧
+      let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
+      let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
+      ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+        (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+      ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+      ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := IM) bank ∧
+      ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
+      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ,
+        NativeRewrittenSeed «D» 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed «D» (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ), 0<volume region →
+          NativeFourDirectionFiber «D» seed r Nmin f₀ t b g old bank w region lo hi C ord inj
+
+/-- Horizontal coordinates of the same point of the dimension-reindexed
+critical target. They take the short graph back to the exact map fed
+to the sphere spray. -/
+def criticalHorizontalRead (h : 7≤n) : Final →L[ℝ] Amb :=
+  (graphHorizontal (2*n-1) Q).comp (criticalGraphCoordinates n h).symm.toContinuousLinearEquiv.toContinuousLinearMap
+
+theorem criticalHorizontalRead_graph (h : 7≤n) (f : M → Amb) (b : M → Vert) (δ : ℝ) (x : M) :
+    criticalHorizontalRead h (criticalGraphCoordinates n h (referenceGraph f b δ x))=f x := by
+  change graphHorizontal (2*n-1) Q ((criticalGraphCoordinates n h).symm
+    (criticalGraphCoordinates n h (referenceGraph f b δ x)))=f x
+  rw [LinearIsometryEquiv.symm_apply_apply,graphHorizontal_referenceGraph]
+
+#print axioms FourDirectionData
+#print axioms criticalHorizontalRead
+#print axioms criticalHorizontalRead_graph
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+-- Pull the normalization back along any surjection onto the pulse interval.
+private theorem pulseEnergyAtImage {X Y Z : Type*} {pulse : Y → Z}
+    (onto : Surjective pulse) (energy : X × Z → ℝ) (y : X × Z)
+    (normalized : ∀ s, energy (y.1,pulse s) = (1:ℝ)^2) :
+    energy y = 1 := by
+  obtain ⟨s,hs⟩ := onto y.2
+  have same : (y.1,pulse s) = y := Prod.ext rfl hs
+  exact (congrArg energy same).symm.trans ((normalized s).trans (one_pow 2))
+
+-- Select once inside both closed upper bounds and the requested open bound.
+private theorem jointPulseCoupling {P : ℝ → Prop} {s t upper : ℝ}
+    (hs : 0 < s) (ht : 0 < t) (hu : 0 < upper)
+    (chooseAt : ∀ cap > (0:ℝ), ∃ ε ∈ Ioo 0 cap, P ε) :
+    ∃ ε ∈ Ioo 0 upper, ε ∈ Ioc 0 s ∧ ε ∈ Ioc 0 t ∧ P ε := by
+  obtain ⟨ε,he,hP⟩ := chooseAt (min upper (min s t)) (lt_min hu (lt_min hs ht))
+  have limits := he.2.le.trans (min_le_right upper (min s t))
+  exact ⟨ε,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,
+    ⟨he.1,limits.trans (min_le_left _ _)⟩,⟨he.1,limits.trans (min_le_right _ _)⟩,hP⟩
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Amb" => ReferenceAmbient n
+local notation "Arr" => FourColumnFamily n Amb
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "Label" => Fin (4*n)
+
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+open MeasureTheory
+open scoped MeasureTheory
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+open NativeStress
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation:max "accel" B:max q:max y:max i:max => materialSpray (n := n) (M := M) (lo := lowerₚ) (hi := upperₚ) (f := f) radius₁ B (materialRawDecode (n := n) q) y i
+
+/-- The material pulse value has the same prescribed primitive energy
+after the actual rotation. The identity uses the selected raw vector and
+the two original Fourier frequencies. -/
+theorem OriginalFourRotation.unit_pair_energy (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    {B : M×ℝ → Arr} {q : Parameter}
+    (rot : OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z m ρ sf θ d ds δ C ε orderₚ radius₁ B imm q)
+    (y : PhysicalSlow) (i : Label) :
+    (1/2 : ℝ)*(∑ k : Fin 2, (‖pairCos (accel B q y i) k‖^2+‖pairSin (accel B q y i) k‖^2)/
+      (TerminalFourierData.harmonicOrder k : ℝ)^2)=1 := by
+  refine (true_pair_energy (accel B q y i)).trans (pulseEnergyAtImage (sprayPulse_onto orderₚ)
+    (fun point : PhysicalSlow => seedColumnEnergy (accel B q point i)) y ?_)
+  intro s
+  let unit : UnitSlow := (y.1,s)
+  have pull := materialSpray_pullback (n := n) (M := M) (lo := lowerₚ) (hi := upperₚ) (f := f) orderₚ radius₁ B (materialRawDecode (n := n) q) unit i
+  exact (congrArg (fun col : FourEnergy →L[ℝ] Amb => seedColumnEnergy col) pull).trans
+    ((rot.1 (unit,0)).1 i)
+
+/-- Every realization of the pulse can read the chosen point of the
+closed interval. The linear rows, their coordinate atlas, and the
+residual energy use exactly the same rotation. -/
+def PhysicalFourDirectionAt (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  ∃ E : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε,
+    ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr), IsOpen V ∧
+      (univ : Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
+      (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=1) ∧
+      (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+        (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (f := f) (lo := lowerₚ) (hi := upperₚ) (code := code) «D» raw z m ρ sf θ d ds δ C ε
+          y.1 y.2 E.fourier (fun _ => 1)))) ∧
+      NativePhysicalSprayAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds ε δ C orderₚ radius₁ B ∧
+      ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter, extra q) →
+        ∀ Vᵣ : Set Parameter, IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ, extra q ∧
+          OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z m ρ sf θ d ds δ C ε orderₚ radius₁ B imm q ∧
+          ∀ (y : PhysicalSlow) (i : Label),
+            (1/2 : ℝ)*(∑ k : Fin 2,(‖pairCos (accel B q y i) k‖^2+
+              ‖pairSin (accel B q y i) k‖^2)/(TerminalFourierData.harmonicOrder k : ℝ)^2)=1
+
+theorem elect_joint_pulse_rotations (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (weight : Fin 4 → M → ℝ) (r : ℝ)
+    (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n)) (sw : Fin 2 → M → ℝ)
+    (K O : RetainedSite n («D».beforePulse+1) → Set M) (η : ℝ)
+    (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η)
+    (main : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code)
+    (mixed : TerminalMixedWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code seed r)
+    (rot : OriginalFourDirectionWindow b «D» raw z m ρ sf θ d ds δ C code seed orderₚ imm)
+    (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight r ∧
+      PhysicalFourDirectionAt b «D» raw z m ρ sf θ d ds ε δ C code seed imm := by
+  obtain ⟨s,hs,good⟩ := rot
+  obtain ⟨t,κ₀,ht,_,terminal⟩ := mixed
+  obtain ⟨ε,he,es,et,κ,hκ,geom,marks⟩ := jointPulseCoupling hs ht hu
+    (NativeMainlineWindow.choose «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code main)
+  refine ⟨ε,he,⟨κ,hκ,geom,marks,?_,?_⟩,?_⟩
+  · intro strength hs'
+    exact (InstalledRewrittenSites.physical_weights «D».name raw base ρ sf θ sw K O d ds η
+      sites (C := strength) (zero_lt_one.trans_le hs')).2.1
+  · intro a ha
+    have field := (terminal ε et).2.1 a ha
+    exact ⟨field,terminalFields_physicalPulseMeans «D» raw z seed m ρ sf θ d ds ε δ C code weight a field⟩
+  · obtain ⟨E,ready⟩ := good ε es
+    obtain ⟨V,B,opened,slab,smooth,norm,compare,spray,rotate⟩ :=
+      ready radius₁ (fun _ => contMDiff_const) (fun _ _ => zero_lt_one)
+    refine ⟨E,V,B,opened,slab,smooth,norm,compare,spray,?_⟩
+    intro extra ae U hU hz
+    obtain ⟨q,hq,hx,rotated⟩ := rotate extra ae U hU hz
+    exact ⟨q,hq,hx,rotated,OriginalFourRotation.unit_pair_energy b «D» raw z m ρ sf θ d ds ε δ C code imm rotated⟩
+
+def FourDirectionPulseFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric IM ∞ (CriticalEmbedding.E n) (TangentSpace IM : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (weight : Fin 4 → M → ℝ) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+  let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+    MaterialFlagProgram (I := IM) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+    NestedBankTubes (intrinsicBankLoss (I := IM) pos raw) (fun _ => univ) θ sw ∧
+    rewrittenRowsGood (I := IM) (rewrittenList pos «D».name raw ρ θ base) «D».name (fun a => tsupport (sw a)) ∧
+    ∃ K O d ds η, InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η ∧
+    ClosedCopyPrograms «D».name K d ds ∧ ∃ code ∈ region,
+      DetectsScalarRows IM (rewrittenList pos «D».name raw ρ θ base) (fundedReceiver «D».name) (Fin.last «D».beforePulse)
+        (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+      ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
+        ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
+          NativeFourierCandidate (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (code := code) «D» 35 f₀ t b g ρ sf θ sw d ds lowerₚ upperₚ C z m ∧
+          NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code ∧
+          TerminalMixedWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code seed r ∧
+          OriginalFourDirectionWindow b «D» raw z m ρ sf θ d ds δ C code seed orderₚ imm ∧
+          (∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
+            ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight r ∧
+            PhysicalFourDirectionAt b «D» raw z m ρ sf θ d ds ε δ C code seed imm) ∧
+          let held := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw
+          RewrittenPrefix.plateauInitialBound pos «D».name «D».reserve «D».atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos «D».name «D».reserve «D».atlas b held
+
+theorem four_direction_pulse_fiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ)) (weight : Fin 4 → M → ℝ)
+    (full : NativeFourDirectionFiber «D» seed r Nmin f₀ t b g old bank w region lowerₚ upperₚ C orderₚ imm) :
+    FourDirectionPulseFiber «D» seed r Nmin f₀ t b g old bank w region C weight imm := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,det,select⟩ := full
+  unfold FourDirectionPulseFiber
+  intro raw base
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,det,?_⟩
+  intro δ hδ J openJ mem
+  obtain ⟨z,m,inJ,cand,main,mixed,rot,initial,prefixPass⟩ := select δ hδ J openJ mem
+  exact ⟨z,m,inJ,cand,main,mixed,rot,elect_joint_pulse_rotations b «D» raw z m ρ sf θ d ds δ C code
+    seed g imm weight r base sw K O η sites main mixed rot,initial,prefixPass⟩
+
+/-- The pulse partition and both coefficient families occupy the same
+reference normal bundle and use the same raw material parameters. -/
+def FourDirectionPulseData (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (g : Reference.Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ) : Prop :=
+    let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
+    ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f,
+    ∃ (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb),ReferencePulseFields (f := f) weight weak ∧
+    ∃ r : ℝ, 0<r ∧
+    ∃ hpos : 0<n, ∃ «D» : NativeInventory IM M n hpos,
+      (∀ c, tsupport («D».atlas.bump c : M → ℝ) ⊆ U c) ∧
+      let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
+      let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
+      ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+        (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+      ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+      ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := IM) bank ∧
+      ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
+      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ,
+        NativeRewrittenSeed «D» 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed «D» (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ), 0<volume region →
+          FourDirectionPulseFiber «D» seed r Nmin f₀ t b g old bank w region C weight imm
+
+theorem FourDirectionData.with_pulse {f : M → Amb} {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+    {g : Reference.Draft.Metric n M} {U : M → Set M} {Nmin : Fin 2 → ℕ}
+    (initialData : FourDirectionData f imm g U Nmin lowerₚ upperₚ orderₚ) :
+    FourDirectionPulseData f imm g U Nmin := by
+  delta FourDirectionPulseData
+  intro hd
+  obtain ⟨seed,r,hr,hpos,«D»,support,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,every⟩ :=
+    initialData
+  obtain ⟨weight,weak,fields⟩ := referencePulse_materials seed
+  refine ⟨seed,weight,weak,fields,r,hr,hpos,«D»,support,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,?_⟩
+  intro region hreg
+  exact four_direction_pulse_fiber (pos := hpos) (f := f)
+    (b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)) («D» := «D») (C := C) (seed := seed) (g := g)
+    imm r Nmin (fun _ _ => 0) t old bank w region weight (every region hreg)
+
+#print axioms OriginalFourRotation.unit_pair_energy
+#print axioms PhysicalFourDirectionAt
+#print axioms elect_joint_pulse_rotations
+#print axioms FourDirectionPulseFiber
+#print axioms four_direction_pulse_fiber
+#print axioms FourDirectionPulseData
+#print axioms FourDirectionData.with_pulse
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
