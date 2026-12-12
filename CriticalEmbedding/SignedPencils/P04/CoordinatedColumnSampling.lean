@@ -32,8 +32,8 @@ variable {n q m s v d p : ℕ} {S F Y Z Reg Lab Donor Copy : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy]
 
 local notation "Data" => RegisteredMaterialGroupData Reg Lab Donor Copy F Y n q m s v d p
-local notation "Columns" => Fin ((n+1).choose 2) → Eu q
-local notation "ColumnJets" => Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q
+local notation "Columns" => Fin (Nat.choose (n+1) 2) → Eu q
+local notation "ColumnJets" => Fin (Nat.choose (n+1) 2) → Eu n →L[ℝ] Eu q
 
 /-- These are the original primitive columns at the recorded native
 material point, with no change to the installed window or old frame. -/
