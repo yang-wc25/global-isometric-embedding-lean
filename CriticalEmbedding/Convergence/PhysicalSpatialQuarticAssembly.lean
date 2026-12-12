@@ -5633,7 +5633,8 @@ private theorem buy_with_native_rows
       «D».exponent 0 0 «D».exponent L.slope_le L.positive L.small (Real.rpow_pos_of_pos L.positive _)
       le_rfl le_rfl (Or.inl rfl) (Or.inl rfl) (band a ha).1 (band a ha).2.1 hd (band a ha).2.2.2.1
       gain (geom a ha) (fees).1 (fees).2 paid Y₀ T t hr hi symbol
-    refine ⟨f,fr.budget.2.1,by simpa only [add_zero] using le,?_⟩
+    rw [add_zero] at le
+    refine ⟨f,fr.budget.2.1,le,?_⟩
     intro N hN v
     exact ⟨fr.change_width hN Subset.rfl Subset.rfl,fi.change_width hN Subset.rfl Subset.rfl⟩
   intro b z hz
