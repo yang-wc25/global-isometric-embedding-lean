@@ -1281,8 +1281,12 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
     simpa only [sub_self,smul_zero,add_zero] using centeredMaterialAngle_reduces Φ (s:ℝ) x x
   have cols : (fun i => electedField i x)=materialMarkColumn (f := f) ord₄ materialRad baseField ((x,t),a) parameter := by
     funext i
-    rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code (materialPulseInterval 4).2.1 materialRad baseField spray]
-    rw [te] <;> rfl
+    let colAt := fun τ : Set.Icc (0 : ℝ) 1 =>
+      SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+        ord₄ materialRad baseField spray (materialRawDecode (n := n) parameter) (fun _ => τ) i x
+    have same := congrArg (physicalPulseCoordinate (materialPulseInterval 4).2.1) te.symm
+    exact (congrArg colAt same).trans (materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code
+      (materialPulseInterval 4).2.1 materialRad baseField spray ((x,t),a) parameter i).symm
   let X := (chart_tangent_equiv source).choose v
   let A := originalChartTensorEquiv j source Q
   have amount := (read A X).2
@@ -2120,8 +2124,12 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
   have timeEq : sprayPulse lo₄ hi₄ ord₄ mark.1.2 = pulseMark x t := pulse
   have cols : cols₀ t x=materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter := by
     funext l
-    rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width₄ materialRad baseField spray]
-    rw [timeEq] <;> rfl
+    let colAt := fun τ : Set.Icc (0 : ℝ) 1 =>
+      SliceCoordinates.electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+        ord₄ materialRad baseField spray decode₀ (fun _ => τ) l x
+    have same := congrArg (physicalPulseCoordinate width₄) timeEq.symm
+    exact (congrArg colAt same).trans (materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code
+      width₄ materialRad baseField spray mark parameter l).symm
   have named : fr.comp (C₀ z₀)=shape := by
     apply ContinuousLinearMap.ext
     intro Q
