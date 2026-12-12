@@ -56,11 +56,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "GM" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,GM)
 local notation "F" => SymmetricSquare GM
-local notation "V" => (stressBundleCore IM M).Fiber
+local notation "V" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Ang" => Fin (n/20) → Real.Angle
 local notation "IT" => 𝓘(ℝ, Fin (n/20) → AM)
 local notation "Z" => (M × unitInterval) × (Fin (n/20) → Real.Angle)
-local notation "IZ" => (IM.prod (𝓡∂ 1)).prod IT
+local notation "IZ" => ModelWithCorners.prod (ModelWithCorners.prod IM (𝓡∂ 1)) IT
 
 private local instance nativeOldNorm (x : M) : NormedAddCommGroup (V x) :=
   inferInstanceAs (NormedAddCommGroup F)
@@ -83,14 +83,14 @@ open CriticalEmbedding.Installation.TerminalHaar
 
 attribute [local instance] normalCotangentModelInner
 
-private local instance : CompactSpace Real.Angle := TerminalHaar.compactAngle
+private local instance : CompactSpace Real.Angle := CriticalEmbedding.Installation.TerminalHaar.compactAngle
 private local instance : IsManifold (𝓡 1) ∞ Real.Angle := realAngle_isManifold ∞
 private local instance : IsManifold IT ∞ Ang :=
   free_finite_product_isManifold (fun _ : Fin (n/20) => AM) (fun _ : Fin (n/20) => Real.Angle) ∞
 
 local notation "AngIdx" => Fin (n/20)
 local notation "Slow" => M × unitInterval
-local notation "IK" => IM.prod (𝓡∂ 1)
+local notation "IK" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "Amb" => ReferenceAmbient n
 local notation "G" => KernelAtlasModel Amb (StrongDual ℝ GM)
 local notation "FG" => F →L[ℝ] G
@@ -98,6 +98,7 @@ local notation "FG" => F →L[ℝ] G
 private abbrev slowProjection : ContMDiffMap IK IM Slow M ∞ := ⟨Prod.fst, contMDiff_fst⟩
 local notation "πM" => slowProjection (n := n) (M := M)
 
+set_option maxHeartbeats 1600000 in
 private def nativeNormalMetric (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb) ∞ f)
     (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x)) :
     let N := immersionNormalPrebundle (I := IM) f hf hinj
@@ -114,102 +115,108 @@ private def nativeNormalMetric (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb)
   let L (x : M) := (normalSpace (I := IM) f x).subtypeL
   have hL := (contMDiff_bundleHom_iff_totalSpace («F» := G) («G» := Amb)
     (U := fun x : M => ↥(normalSpace (I := IM) f x)) («V» := Bundle.Trivial M Amb)
-    (I := IM) L).mpr (NewBatch10.contMDiff_normalTotalInclusion (n := n) f hf hinj)
-  exact smoothSubmoduleRiemannianMetric (J := G) («V» := Bundle.Trivial M Amb)
+    (I := IM) (k := ∞) L).mpr
+      (NewBatch10.contMDiff_normalTotalInclusion (n := n) (m := 2*n-1) f hf hinj)
+  exact smoothSubmoduleRiemannianMetric (IB := IM) (S := Amb) (J := G) («V» := Bundle.Trivial M Amb)
     (fun x : M => normalSpace (I := IM) f x)
     (compatibleSmoothMetric (I := IM) («F» := Amb) (E := Bundle.Trivial M Amb)) hL
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
-  (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse + 1) → M → ℝ)
-  (basis : Module.Basis (Fin n) ℝ GM)
-  (g : ContMDiffRiemannianMetric IM ∞ GM (TangentSpace IM : M → Type _))
-  (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
-  (code : Fin ((D.beforePulse + 1) * colors n) → ℝ) (hn : 4 ≤ n) (hseg : lo < hi)
-  (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb) ∞ f)
-  (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x))
+local notation "RowModel" q:max => EuclideanSpace ℝ (Fin q)
+local notation "Eν" fn:max => (fun x : M => ↥(normalSpace (I := IM) fn x))
+local notation "EZ" fn:max => (pZ : Z → M) *ᵖ (Eν fn)
+local notation "Us" fn:max => (πM : Slow → M) *ᵖ (fun x : M => V x →L[ℝ] (Eν fn) x)
 
-local notation "W" => EuclideanSpace ℝ (Fin (D.beforePulse + 1))
-local notation "Eν" => (fun x : M => ↥(normalSpace (I := IM) f x))
-local notation "EZ" => (pZ : Z → M) *ᵖ Eν
-local notation "Us" => (πM : Slow → M) *ᵖ (fun x : M => V x →L[ℝ] Eν x)
+private local instance pulledNormalNorm (f : M → Amb) (u : Z) : NormedAddCommGroup ((EZ f) u) :=
+  inferInstanceAs (NormedAddCommGroup ((Eν f) u.1.1))
+private local instance pulledNormalSpace (f : M → Amb) (u : Z) : NormedSpace ℝ ((EZ f) u) :=
+  inferInstanceAs (NormedSpace ℝ ((Eν f) u.1.1))
 
-private local instance pulledNormalNorm (u : Z) : NormedAddCommGroup (EZ u) :=
-  inferInstanceAs (NormedAddCommGroup (Eν u.1.1))
-private local instance pulledNormalSpace (u : Z) : NormedSpace ℝ (EZ u) :=
-  inferInstanceAs (NormedSpace ℝ (Eν u.1.1))
-
-private theorem paidDimension (basis : Module.Basis (Fin n) ℝ GM) (hn : 4 ≤ n) :
+private theorem paidDimension («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (basis : Module.Basis (Fin n) ℝ GM) (hn : 4 ≤ n) :
     Module.finrank ℝ GM + Module.finrank ℝ (AngIdx → AM) <
-      Module.finrank ℝ F - (D.beforePulse + 1) := by
+      Module.finrank ℝ F - («D».beforePulse + 1) := by
   have hGM : Module.finrank ℝ GM = n := finrank_euclideanSpace_fin
   have hGT : Module.finrank ℝ (AngIdx → AM) = n / 20 := by
-    rw [Module.finrank_pi_fintype ℝ]
+    rw [Module.finrank_pi_fintype ℝ (M := fun _ : AngIdx => AM)]
     simp [AM, finrank_euclideanSpace_fin]
   have hF : Module.finrank ℝ F = (n + 1).choose 2 :=
     (NativeStress.coordinateEquiv basis).toLinearEquiv.finrank_eq.trans
       (show Module.finrank ℝ (StressCoordinateModel n) = (n+1).choose 2 from finrank_euclideanSpace_fin)
-  rw [hGM, hGT, hF, D.heldCount]
+  rw [hGM, hGT, hF, «D».heldCount]
   have hcount := stressHeldCount pos
   omega
 
-include hn in
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
 set_option maxHeartbeats 3200000 in
 /-- For every sufficiently small positive coupling from the given exact held window, choose the
 frozen normal reading, extend the transported row in the prescribed stress metric, and approximate
 that extension by one angular polynomial. Its restriction surjects on the original held kernel
 and retains half the common adjoint floor throughout the compact marked space. -/
 theorem native_exact_held_window_polynomial_half_floor
+    («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse + 1) → M → ℝ)
+    (basis : Module.Basis (Fin n) ℝ GM)
+    (g : ContMDiffRiemannianMetric IM ∞ GM (TangentSpace IM : M → Type _))
+    (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((«D».beforePulse + 1) * colors n) → ℝ) (hn : 4 ≤ n) (hseg : lo < hi)
+    (f : M → Amb) (hf : ContMDiff IM 𝓘(ℝ, Amb) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x))
     (hraw : ∀ i, ContMDiff IM 𝓘(ℝ, ℝ) ∞ (raw i))
     (hd : ∀ j, ContMDiff IM 𝓘(ℝ, ℝ) ∞ (d j))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds basis g lo hi δ C code) :
+    (win : NativeExactHeldWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z m ρ sf θ d ds basis g lo hi δ C) :
     let Npre := immersionNormalPrebundle (I := IM) f hf hinj
     letI := Npre.totalSpaceTopology
     letI := Npre.toFiberBundle
     letI := Npre.toVectorBundle
-    letI : FiberBundle G EZ := FiberBundle.pullback (B' := Z) («F» := G) (E := Eν) pZ
-    letI : VectorBundle ℝ G EZ := VectorBundle.pullback (B' := Z) (𝕜 := ℝ) («F» := G) (E := Eν) pZ
-    letI : FiberBundle FG Us := FiberBundle.pullback (B' := Slow) («F» := FG)
-      (E := fun x : M => V x →L[ℝ] Eν x) πM
+    letI : FiberBundle G (EZ f) := FiberBundle.pullback (B' := Z) («F» := G) (E := (Eν f)) pZ
+    letI : VectorBundle ℝ G (EZ f) := VectorBundle.pullback (B' := Z) (𝕜 := ℝ) («F» := G) (E := (Eν f)) pZ
+    letI : FiberBundle FG (Us f) := FiberBundle.pullback (B' := Slow) («F» := FG)
+      (E := fun x : M => V x →L[ℝ] (Eν f) x) πM
     let gS := stressRiemannianMetric g
     let gN := nativeNormalMetric f hf hinj
     let gZ := pullbackRiemannianMetric gS pZ
     ∃ η : ℝ, 0 < η ∧ ∀ ε ∈ Ioc 0 η,
       let mark : Z → PaidMark n M lo hi := fun u => (u.1.1, u.2, (iccHomeoI lo hi hseg).symm u.1.2)
-      let e := kernelModelEuclidean (D.beforePulse + 1)
-      let Hold := originalIntegerHeld (lo := lo) (hi := hi) D raw z m ρ θ d ds δ C code ε
-      let H (u : Z) : V u.1.1 →L[ℝ] W := e.toContinuousLinearMap.comp (Hold (mark u))
+      let e := kernelModelEuclidean («D».beforePulse + 1)
+      let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+        originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
+      let H (u : Z) : V u.1.1 →L[ℝ] (RowModel («D».beforePulse+1)) := e.toContinuousLinearMap.comp (Hold (mark u))
       let H₀ (x : M) := H ((x, 0), 0)
       ∃ hoH : ∀ u, Surjective (H u),
-        let Pker (u : Z) := (bundleMetricProjection gZ W (D := Bundle.Trivial Z W) H u).codRestrict
-          (H u).ker (bundleMetricProjection_mem gZ W (D := Bundle.Trivial Z W) H u (hoH u))
-        ∃ (T : (Probe D.atlas → ℝ) →L[ℝ] Amb) (S : (u : Z) → (H u).ker ≃L[ℝ] (H₀ u.1.1).ker)
-          (Dstar : (u : Z) → Eν u.1.1 →L[ℝ] (H u).ker) (κ : ℝ),
-          let R (x : M) := (FrozenNormal.normalRead D f T x).comp (H₀ x).ker.subtypeL
-          let A (u : Z) : V u.1.1 →L[ℝ] Eν u.1.1 := ((R u.1.1).comp (S u).toContinuousLinearMap).comp (Pker u)
+        let Pker (u : Z) := (bundleMetricProjection gZ (RowModel («D».beforePulse+1)) (D := Bundle.Trivial Z (RowModel («D».beforePulse+1))) H u).codRestrict
+          (H u).ker (bundleMetricProjection_mem gZ (RowModel («D».beforePulse+1)) (D := Bundle.Trivial Z (RowModel («D».beforePulse+1))) H u (hoH u))
+        ∃ (T : (Probe (I := IM) (M := M) «D».atlas → ℝ) →L[ℝ] Amb) (S : (u : Z) → (H u).ker ≃L[ℝ] (H₀ u.1.1).ker)
+          (Dstar : (u : Z) → (Eν f) u.1.1 →L[ℝ] (H u).ker) (κ : ℝ),
+          let R (x : M) := (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL
+          let A (u : Z) : V u.1.1 →L[ℝ] (Eν f) u.1.1 := ((R u.1.1).comp (S u).toContinuousLinearMap).comp (Pker u)
           (∀ x, Surjective (R x)) ∧ 0 < κ ∧
-          ContMDiff IZ (IZ.prod 𝓘(ℝ, FG)) ∞ (fun u =>
-            TotalSpace.mk' FG (E := fun v => VZ v →L[ℝ] EZ v) u (A u)) ∧
+          ContMDiff IZ (ModelWithCorners.prod IZ 𝓘(ℝ, FG)) ∞ (fun u =>
+            TotalSpace.mk' FG (E := fun v => VZ v →L[ℝ] (EZ f) v) u (A u)) ∧
           (∀ (u : Z) (w : (H u).ker), A u w.val = R u.1.1 (S u w)) ∧
-          (∀ (u : Z) (y : Eν u.1.1) (w : (H u).ker),
+          (∀ (u : Z) (y : (Eν f) u.1.1) (w : (H u).ker),
             gS.inner u.1.1 (Dstar u y).val w.val = gN.inner u.1.1 y (A u w.val)) ∧
-          (∀ (u : Z) (y : Eν u.1.1), κ * Real.sqrt (gN.inner u.1.1 y y) ≤
+          (∀ (u : Z) (y : (Eν f) u.1.1), κ * Real.sqrt (gN.inner u.1.1 y y) ≤
             Real.sqrt (gS.inner u.1.1 (Dstar u y).val (Dstar u y).val)) ∧
           ∃ (m' : ℕ) (τ : Fin m' → Ang)
             (p : Fin m' → ((AngIdx → ℤ) →₀ ℝ) × ((AngIdx → ℤ) →₀ ℝ)) (freqs : Finset (AngIdx → ℤ)),
-            let a (l : AngIdx → ℤ) (k : Slow) : V k.1 →L[ℝ] Eν k.1 :=
+            let a (l : AngIdx → ℤ) (k : Slow) : V k.1 →L[ℝ] (Eν f) k.1 :=
               ∑ j, (p j).1 l • A (k, τ j)
-            let d' (l : AngIdx → ℤ) (k : Slow) : V k.1 →L[ℝ] Eν k.1 :=
+            let d' (l : AngIdx → ℤ) (k : Slow) : V k.1 →L[ℝ] (Eν f) k.1 :=
               ∑ j, (p j).2 l • A (k, τ j)
-            let Q (k : Slow) (φ : Ang) : V k.1 →L[ℝ] Eν k.1 :=
+            let Q (k : Slow) (φ : Ang) : V k.1 →L[ℝ] (Eν f) k.1 :=
               ∑ l ∈ freqs, ((integerRowCharacter l φ).cos • a l k + (integerRowCharacter l φ).sin • d' l k)
             (∀ j, (p j).1.support ⊆ freqs ∧ (p j).2.support ⊆ freqs) ∧
             (∀ j, ContMDiff IT 𝓘(ℝ, ℝ) ω (torusPolynomial (p j))) ∧
             (∀ l : AngIdx → ℤ,
-              ContMDiff IK (IK.prod 𝓘(ℝ, FG)) ∞ (fun k => TotalSpace.mk' FG (E := Us) k (a l k)) ∧
-              ContMDiff IK (IK.prod 𝓘(ℝ, FG)) ∞ (fun k => TotalSpace.mk' FG (E := Us) k (d' l k))) ∧
-            ContMDiff IZ (IZ.prod 𝓘(ℝ, FG)) ∞ (fun u : Z =>
-              TotalSpace.mk' FG (E := fun v => VZ v →L[ℝ] EZ v) u (Q u.1 u.2)) ∧
+              ContMDiff IK (ModelWithCorners.prod IK 𝓘(ℝ, FG)) ∞ (fun k => TotalSpace.mk' FG (E := (Us f)) k (a l k)) ∧
+              ContMDiff IK (ModelWithCorners.prod IK 𝓘(ℝ, FG)) ∞ (fun k => TotalSpace.mk' FG (E := (Us f)) k (d' l k))) ∧
+            ContMDiff IZ (ModelWithCorners.prod IZ 𝓘(ℝ, FG)) ∞ (fun u : Z =>
+              TotalSpace.mk' FG (E := fun v => VZ v →L[ℝ] (EZ f) v) u (Q u.1 u.2)) ∧
             (∀ (k : Slow) (φ : Ang), Q k φ = ∑ j, torusPolynomial (p j) φ • A (k, τ j)) ∧
             (letI : RiemannianBundle V := ⟨gS.toContinuousRiemannianMetric.toRiemannianMetric⟩
              letI : ∀ x, NormedAddCommGroup (V x) := fun x =>
@@ -217,21 +224,21 @@ theorem native_exact_held_window_polynomial_half_floor
                  (E := V) x
              letI : ∀ x, InnerProductSpace ℝ (V x) := fun x =>
                Bundle.instInnerProductSpaceReal (E := V) x
-             letI : RiemannianBundle Eν := ⟨gN.toContinuousRiemannianMetric.toRiemannianMetric⟩
-             letI : ∀ x, NormedAddCommGroup (Eν x) := fun x =>
+             letI : RiemannianBundle (Eν f) := ⟨gN.toContinuousRiemannianMetric.toRiemannianMetric⟩
+             letI : ∀ x, NormedAddCommGroup ((Eν f) x) := fun x =>
                Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-                 (E := Eν) x
-             letI : ∀ x, InnerProductSpace ℝ (Eν x) := fun x =>
-               Bundle.instInnerProductSpaceReal (E := Eν) x
+                 (E := (Eν f)) x
+             letI : ∀ x, InnerProductSpace ℝ ((Eν f) x) := fun x =>
+               Bundle.instInnerProductSpaceReal (E := (Eν f)) x
              letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-             letI : ∀ x, FiniteDimensional ℝ (Eν x) := fun x => VectorBundle.finiteDimensional ℝ G Eν x
-             let Qker (u : Z) : (H u).ker →L[ℝ] Eν u.1.1 := (Q u.1 u.2).comp (H u).ker.subtypeL
+             letI : ∀ x, FiniteDimensional ℝ ((Eν f) x) := fun x => VectorBundle.finiteDimensional ℝ G (Eν f) x
+             let Qker (u : Z) : (H u).ker →L[ℝ] (Eν f) u.1.1 := (Q u.1 u.2).comp (H u).ker.subtypeL
              ∃ r : C(Z, ℝ), (∀ u : Z, r u = ‖Q u.1 u.2 - A u‖) ∧
                (∀ (k : Slow) (φ : Ang), ‖Q k φ - A (k, φ)‖ < κ / 2) ∧ ‖r‖ < κ / 2 ∧
-               ∀ u : Z, (∀ y : Eν u.1.1, (κ / 2) * Real.sqrt (gN.inner u.1.1 y y) ≤
+               ∀ u : Z, (∀ y : (Eν f) u.1.1, (κ / 2) * Real.sqrt (gN.inner u.1.1 y y) ≤
                  Real.sqrt (gS.inner u.1.1 ((Qker u).adjoint y).val ((Qker u).adjoint y).val)) ∧
                  Surjective (Qker u) ∧ Surjective (Q u.1 u.2) ∧
-                 ∀ y : Eν u.1.1, ∃ w : V u.1.1, Hold (mark u) w = 0 ∧ Q u.1 u.2 w = y) := by
+                 ∀ y : (Eν f) u.1.1, ∃ w : V u.1.1, Hold (mark u) w = 0 ∧ Q u.1 u.2 w = y) := by
   classical
   let Npre := immersionNormalPrebundle (I := IM) f hf hinj
   let _ := Npre.totalSpaceTopology
@@ -239,46 +246,55 @@ theorem native_exact_held_window_polynomial_half_floor
   let _ := Npre.toVectorBundle
   let _ : Npre.IsContMDiff IM ∞ := immersionNormalPrebundle_isContMDiff f hf hinj
   let _ := Npre.contMDiffVectorBundle (n := ∞) IM
-  let _ : FiberBundle G EZ := FiberBundle.pullback (B' := Z) («F» := G) (E := Eν) pZ
-  let _ : VectorBundle ℝ G EZ := VectorBundle.pullback (B' := Z) (𝕜 := ℝ) («F» := G) (E := Eν) pZ
-  let _ : FiberBundle FG Us := FiberBundle.pullback (B' := Slow) («F» := FG)
-    (E := fun x : M => V x →L[ℝ] Eν x) πM
+  let _ : FiberBundle G (EZ f) := FiberBundle.pullback (B' := Z) («F» := G) (E := (Eν f)) pZ
+  let _ : VectorBundle ℝ G (EZ f) := VectorBundle.pullback (B' := Z) (𝕜 := ℝ) («F» := G) (E := (Eν f)) pZ
+  let _ : FiberBundle FG (Us f) := FiberBundle.pullback (B' := Slow) («F» := FG)
+    (E := fun x : M => V x →L[ℝ] (Eν f) x) πM
   let gS := stressRiemannianMetric g
   let gN := nativeNormalMetric f hf hinj
   obtain ⟨_, _, η, _, hη, _, _, _, _, _, works, paid⟩ := win
   refine ⟨η, hη, ?_⟩
   intro ε he
   have hsol := (works ε (by rw [abs_of_pos he.1]; exact he.2)).1
-  let Hold := originalIntegerHeld (lo := lo) (hi := hi) D raw z m ρ θ d ds δ C code ε
+  let Hold : (k : PaidMark n M lo hi) → V k.1 →L[ℝ] (Fin («D».beforePulse+1) → ℝ) :=
+    originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε
   have ho (u : PaidMark n M lo hi) : Surjective (Hold u) := ((paid ε he).2.2.2 u).1.1
   let s₀ : Icc lo hi := (iccHomeoI lo hi hseg).symm (0 : unitInterval)
   let mark : Z → PaidMark n M lo hi := fun u => (u.1.1, u.2, (iccHomeoI lo hi hseg).symm u.1.2)
-  let e := kernelModelEuclidean (D.beforePulse + 1)
-  let H (u : Z) : V u.1.1 →L[ℝ] W := e.toContinuousLinearMap.comp (Hold (mark u))
+  let e := kernelModelEuclidean («D».beforePulse + 1)
+  let H (u : Z) : V u.1.1 →L[ℝ] (RowModel («D».beforePulse+1)) := e.toContinuousLinearMap.comp (Hold (mark u))
   let H₀ (x : M) := H ((x, 0), 0)
   have hoH (u : Z) : Surjective (H u) := e.surjective.comp (ho (mark u))
   refine ⟨hoH, ?_⟩
-  obtain ⟨v, hv⟩ := (FrozenNormal.ae_good basis D raw z m ρ θ d ds δ C code ε f hn hraw hd
+  obtain ⟨v, hv⟩ := (FrozenNormal.ae_good (I := IM) (M := M) (n := n) (pos := pos)
+    (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) basis «D» raw z m ρ θ d ds δ C ε f hn hraw hd
     hsol ho hf hinj s₀).exists
-  let T := FrozenNormal.parameters D v
-  obtain ⟨hH, hR⟩ := originalIntegerHeld_and_frozenNormalRead_contMDiff D raw z m ρ θ d ds δ C code ε
+  let T := FrozenNormal.parameters (I := IM) (M := M) (n := n) (pos := pos) «D» v
+  obtain ⟨hH, hR⟩ := originalIntegerHeld_and_frozenNormalRead_contMDiff
+    (M := M) (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ θ d ds δ C ε
     hseg f hf hinj T hraw hd hsol ho
-  let R (x : M) := (FrozenNormal.normalRead D f T x).comp (H₀ x).ker.subtypeL
+  let R (x : M) := (FrozenNormal.normalRead (I := IM) (M := M) (n := n) (pos := pos) «D» f T x).comp (H₀ x).ker.subtypeL
   have honto (x : M) : Surjective (R x) := by
     intro y
     obtain ⟨w, hw, hread⟩ := hv x y
     refine ⟨⟨w, ?_⟩, hread⟩
     change e (Hold (x, 0, s₀) w) = 0
-    rw [hw, map_zero]
+    exact (congrArg (fun a => e a) hw).trans (map_zero e)
   obtain ⟨S, _, _, _, _, _, rows⟩ := ChecksMaterialFloor.original_material_extension_with_uniform_floor
-    («GM» := GM) (GT := AngIdx → AM) («F» := F) («G» := G) («V» := V) (E := Eν)
-    H hH hoH (0 : unitInterval) (0 : Ang) gS (paidDimension D basis hn)
+    («GM» := GM) (GT := AngIdx → AM) (Θ := Ang) (q := «D».beforePulse + 1)
+    («F» := F) («G» := G) («V» := V) (E := (Eν f))
+    H hH hoH (0 : unitInterval) (0 : Ang) gS (paidDimension «D» basis hn)
   obtain ⟨Dstar, hpair, regular⟩ := rows R (pullbackRiemannianMetric gN pZ).toContinuousRiemannianMetric
   obtain ⟨hA, hrest, κ, hκ, hfloor⟩ := regular hR honto
-  refine ⟨T, S, Dstar, κ, honto, hκ, hA, hrest, hpair, hfloor, ?_⟩
+  refine ⟨T, S, Dstar, κ, ?_⟩
+  intro R₀ A
+  refine ⟨honto, hκ, hA, hrest, hpair, hfloor, ?_⟩
   obtain ⟨m', τ, p, freqs, hpoly⟩ :=
     exists_smooth_material_polynomial_with_kernel_adjoint_floor
-      («F» := F) («G» := G) («V» := V) (E := Eν) AngIdx πM _ hA
+      («IM» := IM) («IK» := IK) («F» := F) («G» := G) («V» := V) (E := (Eν f)) («W» := (RowModel («D».beforePulse+1)))
+      AngIdx πM A hA
       gS.toContinuousRiemannianMetric gN.toContinuousRiemannianMetric H Dstar hpair κ hκ hfloor
   refine ⟨m', τ, p, freqs, ?_⟩
   intro a d' Q
@@ -290,7 +306,8 @@ theorem native_exact_held_window_polynomial_half_floor
   intro y
   obtain ⟨w, hw⟩ := hontoKer y
   refine ⟨w.val, e.injective ?_, hw⟩
-  rw [map_zero]
-  exact w.property
+  change H u w.val = e 0
+  have hwker : H u w.val = 0 := w.property
+  exact hwker.trans (map_zero e).symm
 
 end CriticalEmbedding.NewBatch05
