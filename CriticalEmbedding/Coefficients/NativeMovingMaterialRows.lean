@@ -152,7 +152,9 @@ private theorem commonSpanInFrame {X Y F Idx κ : Type*} [Fintype Idx]
   · rw [dim]
     exact (finrank_range_le_card (R := ℝ) basic).trans_eq (Fintype.card_fin p)
   · intro i
-    have count : ({i} : Finset Idx).card ≤ p := by simpa using pos
+    have count : ({i} : Finset Idx).card ≤ p := by
+      rw [Finset.card_singleton]
+      exact Nat.succ_le_of_lt pos
     have bound : p ≤ (Finset.univ : Finset Idx).card := by simpa using total
     obtain ⟨L,includes,_,hL⟩ :=
       Finset.exists_subsuperset_card_eq (Finset.subset_univ ({i} : Finset Idx)) count bound
