@@ -42,12 +42,17 @@ variable (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 private local instance nodeFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 variable (C : W →ₗ[ℝ] E)
 
+private theorem scale_kernel_family {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
+    (A : X →ₗ[ℝ] X →ₗ[ℝ] Y) (x : X) (t : ℝ) (ht : t≠0) :
+    (A (t • x)).ker = (A x).ker := by
+  rw [map_smul]
+  ext y
+  change t • A x y = 0 ↔ A x y = 0
+  simp [ht]
+
 theorem original_right_at_scale (x : X) (t : ℝ) (ht : t≠0) :
     rightAt W C (t • x)=rightAt W C x := by
-  rw [←originalDirectionOperator_ker W C,←originalDirectionOperator_ker W C,map_smul]
-  ext y
-  change t • originalDirectionOperator W C x y=0 ↔ originalDirectionOperator W C x y=0
-  simp [ht]
+  exact scale_kernel_family (rightKernelFamily W C) x t ht
 
 def highRegisteredSchurFailure (P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (r : ℕ) : Set X :=
   {x | pivot.read x=1 ∧ r≤finrank ℝ (rightAt W C x) ∧ ¬Surjective (intrinsicTerminalSchur W P C x)}
