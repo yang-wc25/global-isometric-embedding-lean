@@ -27524,6 +27524,123 @@ private theorem registered_connection_from_geometry (j : Vg ≃ₗ[ℝ] Symmetri
 
 end RegisteredConnection
 
+
+section RegisteredSectionPrice
+
+open Manifold MeasureTheory SignedPencils.P04
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+/-- One price for the actual mixed section on a compact sheet. Both the
+row and the angle vary over the product of centers and material draws. -/
+private theorem registered_section_on_sheet {V₀ : Type} [NormedAddCommGroup V₀]
+    [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F : M → Target₁}
+    {chart : OpenPartialHomeomorph M X} {σ : ℝ} {q : ℕ}
+    {N : NormalMeanChart V₀ q F chart σ} {yc : X}
+    (P : MaterialHaarRoom law body N yc) (j : Fin P.count)
+    {Z : Set X} (ck : IsCompact Z) (sub : Z ⊆ P.window)
+    (cb : IsCompact (body (P.sheet j) (P.arity j)))
+    (ordinary : ∀ c ∈ Z, ∀ t : body (P.sheet j) (P.arity j),
+      let field := P.original j
+      let ξ := field.frequency (c,field.offset c + P.samplingRadius • t.val)
+      Module.finrank ℝ (mixedStressPencil N.stress (N.row c) ξ).ker = 2) :
+    ∃ C > (0:ℝ), ∀ c ∈ Z, ∀ t : body (P.sheet j) (P.arity j),
+      let field := P.original j
+      let ξ := field.frequency (c,field.offset c + P.samplingRadius • t.val)
+      ContinuousLinearMap.opNorm (E := StrongDual ℝ (N.row c).ker)
+        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ)
+          (mixedStressRangeSection N.stress (N.row c) ξ) ≤ C := by
+  let A := NativeMarkSource 96 (P.arity j)
+  let field := P.original j
+  let Ω := Z ×ˢ body (P.sheet j) (P.arity j)
+  let Φ := fun p : X × A ↦ (p.1,field.offset p.1 + P.samplingRadius • p.2)
+  have center : MapsTo Prod.fst Ω P.window := fun _ hp ↦ sub hp.1
+  have row : ContinuousOn (fun p : X × A ↦ N.row p.1) Ω :=
+    N.rowSmooth.continuousOn.comp continuous_fst.continuousOn
+      (fun _ hp ↦ P.inDomain (sub hp.1))
+  have off : ContDiffOn ℝ ∞ (fun p : X × A ↦ field.offset p.1) Ω :=
+    field.offsetSmooth.comp contDiffOn_fst center
+  have angle : ContDiffOn ℝ ∞ Φ Ω :=
+    contDiffOn_fst.prodMk (off.add (contDiffOn_snd.const_smul P.samplingRadius))
+  have lands : MapsTo Φ Ω field.angular.guard :=
+    fun p hp ↦ field.inside p.1 (sub hp.1) ⟨p.2,hp.2⟩
+  obtain ⟨C,positive,paid⟩ := exists_uniform_mixedStressRangeSection_bound (k := 2)
+    (ck.prod cb) N.stress (fun p ↦ N.row p.1) (fun p ↦ field.frequency (Φ p))
+    row (field.angular.face.continuousOn.comp angle.continuousOn lands)
+    (fun p hp ↦ N.onto p.1 (P.inDomain (sub hp.1)))
+    (fun p hp ↦ ordinary p.1 hp.1 ⟨p.2,hp.2⟩)
+  exact ⟨C,positive,fun c hc t ↦ paid (c,t.val) ⟨hc,t.property⟩⟩
+
+-- The bounds in exists_priced_registered_feedback_profiles use opposite
+-- imaginary and real sources. Neither application increases the jet order.
+private theorem registered_section_rectangle {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    (a b : SchwartzMap X (StrongDual ℝ X)) (er ei : SchwartzMap X D)
+    {price cap : ℝ} (uniform : price ≤ cap)
+    (paid : ∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er)
+    (p J : ℕ) :
+    (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i a) +
+      (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i b) ≤
+    |(2:ℝ)|⁻¹ * cap * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i ei) +
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i er) := by
+  have h := mul_le_mul_of_nonneg_left uniform (by positivity : (0:ℝ) ≤ |(2:ℝ)|⁻¹)
+  rw [mul_add,Finset.mul_sum,Finset.mul_sum]
+  exact add_le_add (Finset.sum_le_sum fun i _ ↦
+    (paid p i).1.trans (mul_le_mul_of_nonneg_right h (apply_nonneg _ _)))
+    (Finset.sum_le_sum fun i _ ↦
+      (paid p i).2.trans (mul_le_mul_of_nonneg_right h (apply_nonneg _ _)))
+
+/-- A single cutoff and a single displacement, with the analytic gain
+shared by the offset rows. The feedback scale assumption can be supplied
+by registered_harmonic_gap_gain. -/
+private theorem registered_displacement_gain (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    {q N J : ℕ} {G : X → Target₁} {frame : X → E q →L[ℝ] Target₁}
+    {strength : X → E q →L[ℝ] E q} {U Z : Set X} {d : Pos}
+    {μ ell Δ cG G₀ R₀ R_B F₀ E₀ T C : ℝ}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength U Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (sub : Z ⊆ U) (hc : 0 < cG) (hg : 0 ≤ G₀)
+    (order : J+1 ≤ N) (width : (d:ℝ) ≤ min 1 (2*ell))
+    (k : X → Vg) (test : ForcingJet J d U Z k T) (c : X) (χ : X → ℝ)
+    (cut : ForcingJet (J+1) d U Z χ C) (h : SchwartzMap X (StrongDual ℝ X))
+    (p l : ℕ) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ Z)
+    {gap price size gain : ℝ} (pg : 0 < gap) (hp : 0 ≤ price) (hs : 0 ≤ size)
+    (paid : (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i h) ≤ price*(1+gap⁻¹)*size)
+    (small : (d:ℝ)/min 1 (2*ell)*(1+gap⁻¹) ≤ gain) :
+    let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+    let x := fun z ↦ c+(d:ℝ) • z
+    let e := fun u ↦ (InnerProductSpace.toDual ℝ X).symm (h ((d:ℝ)⁻¹ • (u-c)))
+    let rem := fun z ↦ (d:ℝ)^2*(χ (x z)*homogeneousStress j G e (x z) (k (x z)) +
+      mixedStressCovector j (fderiv ℝ χ (x z)) (h z) (k (x z)))
+    ‖y‖^p * ‖iteratedFDeriv ℝ l rem y‖ ≤
+      size*(registeredDisplacementCost j J C T H*price*gain) := by
+  intro H x e rem
+  have conn := registered_connection_from_geometry j geo op sub hc hg order
+    (width.trans (min_le_right _ _)) k test
+  let cost := registeredDisplacementCost j J C T H
+  have nn : 0 ≤ cost := registered_displacement_cost_nonneg j cut.budget.2.1
+    test.budget.2.1 (fun i ↦ (conn i).budget.2.1)
+  have clip : (d:ℝ) ≤ (d:ℝ)/min 1 (2*ell) :=
+    (le_div_iff₀ (d.property.trans_le width)).mpr
+      (mul_le_of_le_one_right d.property.le (min_le_left _ _))
+  have rate := (mul_le_mul_of_nonneg_right clip (by positivity : (0:ℝ) ≤ 1+gap⁻¹)).trans small
+  calc
+    _ ≤ (d:ℝ)*cost*(∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i h) :=
+      registered_complement_displacement_rectangle j G k c d χ h op sub cut test conn p l hl y hy
+    _ ≤ (d:ℝ)*cost*(price*(1+gap⁻¹)*size) :=
+      mul_le_mul_of_nonneg_left paid (mul_nonneg d.property.le nn)
+    _ = size*(cost*price*((d:ℝ)*(1+gap⁻¹))) := by ring
+    _ ≤ size*(cost*price*gain) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left rate (mul_nonneg nn hp)) hs
+
+#print axioms registered_section_on_sheet
+#print axioms registered_section_rectangle
+#print axioms registered_displacement_gain
+
+end RegisteredSectionPrice
+
 end RegisteredDisplacement
 end CriticalEmbedding.Convergence
 end
