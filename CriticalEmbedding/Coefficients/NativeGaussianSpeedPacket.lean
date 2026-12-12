@@ -21,11 +21,6 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -45,9 +40,17 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 
+section
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+end
+attribute [local instance] oldNorm oldSpace oldFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -165,7 +168,7 @@ theorem MaterialKernelPatch.gaussianLeftPrimitive_smoothAt
 /-- A single integer master mode evaluated with its material angular speed. -/
 def MaterialKernelPatch.gaussianModeSpeed (x : ChartSpace) (A T : Primitives) (η : Cov) (r : Fin (n/20) → ℤ) : ℝ :=
   let φ := P.gaussianScalarFirst (Slow r) x
-  -(integerRowCharacter r (μ x).2).sin * materialPencilRead b T φ φ * materialPencilRead b A φ η
+  (-(integerRowCharacter r (μ x).2).sin) * materialPencilRead b T φ φ * materialPencilRead b A φ η
 
 def MaterialKernelPatch.gaussianSpeedPacket (p : Parameter×ChartSpace) (A T : Primitives) (η : Cov) : Obs :=
   let x := p.2
@@ -179,6 +182,7 @@ def MaterialKernelPatch.gaussianSpeedPacket (p : Parameter×ChartSpace) (A T : P
 the second slot, including both closed pulse faces. -/
 theorem MaterialKernelPatch.gaussianSpeedPacket_normal (p : Parameter×ChartSpace) (A T : Primitives) (η : Cov) :
     (P.gaussianSpeedPacket b p A T η).2∈Nrm (μ p.2).1.1 := by
+  dsimp only [MaterialKernelPatch.gaussianSpeedPacket]
   apply Submodule.sum_mem
   intro j _
   apply Submodule.smul_mem
@@ -187,6 +191,8 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_normal (p : Parameter×ChartSpac
     (sprayTwoReads z v j 1)
   exact ((Nrm v.1.1).orthogonalProjectionOnto w).property
 
+set_option maxHeartbeats 1100000 in
+set_option synthInstance.maxHeartbeats 80000 in
 theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
@@ -198,7 +204,7 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     ContDiffAt ℝ ∞ (fun t => P.gaussianSpeedPacket b (p t) (A t) (T t) (η t)) y := by
   let base := P.open_support.mem_nhds (P.within_support (materialRawDecode (n := n) (p y).1,(p y).2) hy)
   let joint := P.raw_submersion.1.mem_nhds hy
-  let read : Primitives →L[ℝ] (Cov →L[ℝ] (Cov →L[ℝ] ℝ)) := materialPencilRead b
+  let read := materialPencilRead b
   have formA := read.contDiff.contDiffAt.comp y sA
   have formT := read.contDiff.contDiffAt.comp y sT
   have chars (r : Fin (n/20) → ℤ) := ((NewBatch05.contMDiff_integerRowCharacter_and_torusPolynomial (Fin (n/20)) ∞).1 r).2.2
@@ -210,6 +216,7 @@ theorem MaterialKernelPatch.gaussianSpeedPacket_smoothAt
     have sin := (((chars r).comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn P.mark_smooth)).contDiffOn.contDiffAt base).comp y sp.snd
     exact (sin.neg.mul ((formT.clm_apply φ).clm_apply φ)).mul ((formA.clm_apply φ).clm_apply sη)
   obtain ⟨_,beta,mask⟩ := P.measured_rows_smooth b hf hflag hsite
+  dsimp only [MaterialKernelPatch.gaussianSpeedPacket]
   apply ContDiffAt.prodMk
   · apply contDiffAt_pi.mpr
     intro i
