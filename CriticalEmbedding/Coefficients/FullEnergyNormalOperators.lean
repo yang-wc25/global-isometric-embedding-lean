@@ -12,8 +12,7 @@ sheet over that vertex throughout the rectangle. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxHeartbeats 260000
-set_option Elab.async false
-set_option maxErrors 1
+set_option maxErrors 8
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 48000
 set_option backward.isDefEq.respectTransparency false
@@ -643,6 +642,10 @@ local notation "roomFields" => normalNativeFields (M := M) (n := n) (pos := pos)
 -- the eight field types are needed. Avoid expanding the energy atlas.
 section
 attribute [local irreducible] normalNativeFields
+-- This structure records the original atlas and laws. It has no recursive
+-- arguments and is used only by projecting those eight fields.
+set_option genSizeOf false
+set_option genInjectivity false
 
 /-- All entries are supplied together by the original regular-energy
 generator cover. The last coordinate identity is imposed at each
