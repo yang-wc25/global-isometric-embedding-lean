@@ -30,6 +30,13 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+private theorem decode_mark_tensor {U V W K R Y : Type*}
+    (enc : U ≃ V) (e : U ≃ W) (native : W ≃ K)
+    (recover : R → V) (pack : K → Y) (Q : K) {u v : R}
+    (anchor : u = v) (read : recover v = enc (e.symm (native.symm Q))) :
+    pack (native (e (enc.symm (recover u)))) = pack Q := by
+  rw [anchor, read, enc.symm_apply_apply, e.apply_symm_apply, native.apply_symm_apply]
+
 theorem local_section_on_open {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (p : X → Y) {U : Set X} (openU : IsOpen U) (x : U) (sectionAt : LocalMarkSectionAt p x.val) :
     LocalMarkSectionAt (fun v : U => p v.val) x := by
@@ -201,33 +208,24 @@ theorem MaterialKernelPatch.originalStressMarkMap_decode
     (x : Admitted q) (y : Physical q) (mark : NativeAt x.val=MarkOf y) :
     P.originalStressMarkMap b q a ha imm
       (x,P.originalStressRecovery b q a ha imm x.val (P.originalStressAnchor y.val.1))=y := by
-  rcases y with ⟨⟨⟨p,v⟩,θ',pulse⟩,hσ⟩
-  have hp : (μ x.val).1.1=p := congrArg Prod.fst mark
-  have hθ : (μ x.val).2=θ' := congrArg (fun z : PaidMark n M lo hi => z.2.1) mark
-  have ht : sprayPulse lo hi ord (μ x.val).1.2=pulse := congrArg (fun z : PaidMark n M lo hi => z.2.2) mark
+  rcases y with ⟨⟨⟨p,v⟩,r⟩,hσ⟩
+  have hp : (μ x.val).1.1 = p := congrArg Prod.fst mark
+  have hr : (NativeAt x.val).2 = r := congrArg Prod.snd mark
   subst p
-  subst θ'
-  subst pulse
+  subst r
   let hs := P.within_support (materialRawDecode (n := n) q,x.val) x.property
-  let Q : NativeKer radius B (materialRawDecode (n := n) q) (NativeAt x.val) := ⟨v,hσ⟩
+  let K : Submodule ℝ (Old (μ x.val).1.1) := NativeKer radius B (materialRawDecode (n := n) q) (NativeAt x.val)
+  let Q : K := ⟨v,hσ⟩
+  let pack (t : K) : Physical q :=
+    ⟨(TotalSpace.mk' SF (E := fun x : M => Old x)
+        (μ x.val).1.1 t.val, (NativeAt x.val).2), t.property⟩
   let e := P.frameBetweenMarks b q a ha x.val x.property imm
   let native := P.intrinsicStressAtMark b q x.val x.property imm
   let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
-  have read := P.originalStressRecovery_read b q a ha imm x.val x.property Q
-  have anchor := P.originalStressAnchor_apply x.val hs v
-  have reading : P.originalStressRecovery b q a ha imm x.val
-      (P.originalStressAnchor (TotalSpace.mk' SF (E := fun x : M => Old x) (μ x.val).1.1 v))=enc (e.symm (native.symm Q)) :=
-    (congrArg (P.originalStressRecovery b q a ha imm x.val) anchor).trans read
-  have tensor : native (e (enc.symm (P.originalStressRecovery b q a ha imm x.val
-      (P.originalStressAnchor (TotalSpace.mk' SF (E := fun x : M => Old x) (μ x.val).1.1 v)))))=Q := by
-    have h₁ := congrArg (fun t => native (e (enc.symm t))) reading
-    have h₂ := congrArg (fun t => native (e t)) (enc.symm_apply_apply (e.symm (native.symm Q)))
-    have h₃ := congrArg native (e.apply_symm_apply (native.symm Q))
-    exact h₁.trans (h₂.trans (h₃.trans (native.apply_symm_apply Q)))
-  apply Subtype.ext
-  refine Prod.ext ?_ rfl
-  exact congrArg (fun u : NativeKer radius B (materialRawDecode (n := n) q) (NativeAt x.val) =>
-    TotalSpace.mk' SF (E := fun x : M => Old x) (μ x.val).1.1 u.val) tensor
+  exact decode_mark_tensor enc.toEquiv e.toEquiv native.toEquiv
+    (P.originalStressRecovery b q a ha imm x.val) pack Q
+    (P.originalStressAnchor_apply x.val hs v)
+    (P.originalStressRecovery_read b q a ha imm x.val x.property Q)
 
 set_option maxHeartbeats 1200000 in
 /-- Local section through the exact chosen stress, in the topology of
