@@ -4,6 +4,7 @@ import CriticalEmbedding.Coefficients.NativeSignedCubicResponses
 the tangent vector obtained by contracting the corresponding original stress. -/
 
 noncomputable section
+set_option maxRecDepth 8192
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -17,6 +18,43 @@ open Installation Installation.ElectedHarmonics Installation.MasterSeparationWin
   Installation.TerminalShapeBudget Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle AtlasParameterInstances
+
+section CubicEntries
+
+open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open scoped Matrix.Norms.Elementwise
+
+private theorem marked_column_entry {X κ : Type*} [AddCommGroup X] [Module ℝ X]
+    (Q : κ → LinearMap.BilinForm ℝ X) (right : Fin 2 → X) (β : X) (mask : ℝ)
+    (ν : Fin 2) (c a : κ) (tangent square : ℝ)
+    (off : Q c β (right ν) = tangent) (diag : Q a β β = square) :
+    (mask • markedCubicColumn Q right β) ν c a = mask * square * tangent := by
+  change mask * (Q c β (right ν) * Q a β β) = _
+  rw [off,diag,mul_comm tangent square,mul_assoc]
+
+private theorem masked_column_sum {E J G κ : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [Fintype J] [Fintype G] [Fintype κ]
+    (Λ : G × Fin 2 → Module.Dual ℝ E) (cols : G → J → Fin 2 → Matrix κ κ ℝ)
+    (velocity : J → E) (i : G × Fin 2) (ν : Fin 2) (c a : κ)
+    (mask square tangent : J → ℝ)
+    (entry : ∀ j,cols i.1 j ν c a=mask j * square j * tangent j) :
+    maskedCubicReadings Λ cols velocity i ν c a =
+      ∑ j,mask j * Λ i (velocity j) * square j * tangent j := by
+  let pieces (j : J) : (J → E) →L[ℝ] (Fin 2 → Matrix κ κ ℝ) :=
+    ((Λ i).toContinuousLinearMap.comp (ContinuousLinearMap.proj j)).smulRight (cols i.1 j)
+  change (∑ j,pieces j) velocity ν c a = _
+  rw [ContinuousLinearMap.sum_apply]
+  simp only [Finset.sum_apply,Matrix.sum_apply]
+  apply Finset.sum_congr rfl
+  intro j _
+  change Λ i (velocity j) * cols i.1 j ν c a = _
+  rw [entry j]
+  ring
+
+end CubicEntries
+
+set_option quotPrecheck false
 
 variable {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -104,7 +142,7 @@ local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
 
 
 local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
-local notation "C₀" q:arg s:arg hs:arg => P.cubicCompression b q s hs
+local notation "C₀" q:arg s:arg hs:arg inj:arg => P.cubicCompression b q s hs inj
 
 
 open scoped Matrix.Norms.Elementwise
@@ -155,14 +193,14 @@ theorem MaterialKernelPatch.actual_cubic_column (hf : ∀ i,ContMDiff IM 𝓘(�
       right (P.cubicBeta s j)) ν c a =
       installedOptionalMask «D» sf ds (sprayLabel n j) x * originalSquare (I := IM) x cov (Y a) * cov k := by
   intro x cov Y k
-  change P.cubicMask s j * ((Q c).val.val (P.cubicBeta s j) (right ν) *
-    (Q a).val.val (P.cubicBeta s j) (P.cubicBeta s j))=_
-  rw [P.heldTensor_read b s hs (Q c).val,P.heldTensor_read b s hs (Q a).val,P.cotangentReindex_beta hf s hs j]
-  rw [originalPolarRow_diagonal]
-  change installedOptionalMask «D» sf ds (sprayLabel n j) x *
-    (originalPolarRow x cov (P.cotangentReindex s hs (right ν)) (Y c) * originalSquare (I := IM) x cov (Y a))=_
-  rw [show cov k=originalPolarRow x cov (P.cotangentReindex s hs (right ν)) (Y c) from originalStressTangent_read _ _ _ _]
-  ring
+  refine marked_column_entry (fun i => kernelForm (Forms s) (C₀ q s hs imm) (Q i))
+    right (P.cubicBeta s j) (P.cubicMask s j) ν c a (cov k)
+    (originalSquare (I := IM) x cov (Y a)) ?_ ?_
+  · change (Q c).val.val (P.cubicBeta s j) (right ν)=cov k
+    rw [P.heldTensor_read b s hs (Q c).val,P.cotangentReindex_beta hf s hs j]
+    exact (originalStressTangent_read x (Y c) (P.cotangentReindex s hs (right ν)) cov).symm
+  · change (Q a).val.val (P.cubicBeta s j) (P.cubicBeta s j)=_
+    rw [P.heldTensor_read b s hs (Q a).val,P.cotangentReindex_beta hf s hs j,originalPolarRow_diagonal] <;> rfl
 
 /-- All four real components in every signed group are the original
 material contractions of these tangent stresses. The velocity list
@@ -185,17 +223,17 @@ theorem MaterialKernelPatch.physical_cubic_readings (hf : ∀ i,ContMDiff IM �
       ∑ j,installedOptionalMask «D» sf ds (sprayLabel n j) x * Λ i (velocity j) *
         originalSquare (I := IM) x (cov j) (Y a) * cov j k := by
   intro x Y k cov Λ cols
-  change (∑ j,(((Λ i).toContinuousLinearMap).comp (ContinuousLinearMap.proj j)).smulRight (cols i.1 j)) velocity ν c a=_
-  rw [ContinuousLinearMap.sum_apply]
-  simp only [Finset.sum_apply,Matrix.sum_apply,ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.proj_apply,Pi.smul_apply,Matrix.smul_apply,smul_eq_mul]
-  apply Finset.sum_congr rfl
-  intro j _
-  change (Λ i (velocity j)) * (cols i.1 j ν c a)=_
-  rw [show cols i.1 j ν c a=_ from P.actual_cubic_column b hf q s hs imm (g i.1).leftVector
-    (fun e => ((g i.1).rightPair e : Cov)) j ν c a]
-  ring
+  exact masked_column_sum Λ cols velocity i ν c a
+    (fun j => installedOptionalMask «D» sf ds (sprayLabel n j) x)
+    (fun j => originalSquare (I := IM) x (cov j) (Y a)) (fun j => cov j k)
+    (fun j => P.actual_cubic_column b hf q s hs imm (g i.1).leftVector
+      (fun e => ((g i.1).rightPair e : Cov)) j ν c a)
 
 end Registered
+#print axioms originalStressTangent_read
+#print axioms MaterialKernelPatch.cotangentReindex_beta
+#print axioms MaterialKernelPatch.heldTensor_read
+#print axioms MaterialKernelPatch.actual_cubic_column
+#print axioms MaterialKernelPatch.physical_cubic_readings
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
