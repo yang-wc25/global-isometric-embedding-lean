@@ -28,6 +28,8 @@ variable {n m N p q s v : ℕ} {M E H Pulse Reg Res Ord Mode Ax Site Donor Copy 
   [TopologicalSpace M] [ChartedSpace H M] [Fintype Reg] [Fintype Donor] [Fintype Copy]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
+set_option maxHeartbeats 1200000 in
+set_option synthInstance.maxHeartbeats 120000 in
 theorem registered_carried_tensor_jet_discrepancy (P : M → Eu N) (foot : Eu n → M) (pulse : Eu n → Pulse)
     (T : TerminalFourierData Reg Res Mode (Eu n) (fun x => normalSpace (I:=I) P (foot x)))
     (four : FourPartData Ord Res Ax Mode Site (Eu n)) (recv : Ax → Fin (m+1)) (pay : Donor → Fin m)
@@ -38,7 +40,9 @@ theorem registered_carried_tensor_jet_discrepancy (P : M → Eu N) (foot : Eu n 
     (f : OldFrame n p q) (y : Eu n) :
     let Ω := referenceNormalSprayGlobalFamily (I:=I) P (Prod.fst : M × Pulse → M) R χ A
     ∀ (hΩ : ∀ raw z i a, Ω raw z i a ∈ normalSpace (I:=I) P z.1) (raw : Res → Eu 4 →L[ℝ] Eu N),
-      let B := fun l x => (Ω raw (foot x,pulse x) l).codRestrict (normalSpace (I:=I) P (foot x)) (hΩ _ _ _)
+      let B := fun (l : Res) (x : Eu n) =>
+        (Ω raw (foot x,pulse x) l).codRestrict (normalSpace (I:=I) P (foot x))
+          (hΩ raw (foot x,pulse x) l)
       let F := registeredFourSlotData T B
       let w := carriedTerminalWindow F four transport recv pay phase strength physical initial
       let Q := fun x => terminalWeakReader (transport x)
