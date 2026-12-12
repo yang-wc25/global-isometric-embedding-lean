@@ -6350,9 +6350,9 @@ private theorem compact_joint_gaussian_raw
     (H : Set JRaw) (kH : IsCompact H) (onto : ∀ w∈H,Surjective w.2.1)
     (bought : ∀ w∈H,cell.works tensor metric basis src μ L w) :
     let raw := jointPhysicalGaussianRaw tensor metric basis src cell
-    ∃ λ>0,
+    ∃ «λ»>0,
       (∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,∀ b:JFrame,‖b‖≤frameBound →
-        ∀ u:Model,λ*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
+        ∀ u:Model,«λ»*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
       ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k raw (a • t,(w,b))‖≤price := by
@@ -6384,13 +6384,13 @@ private theorem compact_joint_gaussian_raw
     cr.snd.fst.comp continuous_fst.continuousOn (fun _ h=>h.1)
   have cont : ContinuousOn (fun q:(Θ×JHost)×Model=>(raw q.1).2.1 q.2 q.2) sphereBody :=
     (form.clm_apply continuous_snd.continuousOn).clm_apply continuous_snd.continuousOn
-  obtain ⟨λ,hλ,unit⟩ := ks.exists_forall_le' cont (a:=0) (by
+  obtain ⟨«λ»,hλ,unit⟩ := ks.exists_forall_le' cont (a:=0) (by
     intro q hq
     apply (atV q.1 hq.1).2 q.2
     intro zero
     have h := hq.2
     simpa [zero] using h)
-  have floor (p:Θ×JHost) (hp:p∈V) (y:Model) : λ*‖y‖^2≤(raw p).2.1 y y := by
+  have floor (p:Θ×JHost) (hp:p∈V) (y:Model) : «λ»*‖y‖^2≤(raw p).2.1 y y := by
     by_cases z:y=0
     · simp [z]
     have pos := norm_pos_iff.mpr z
@@ -6402,12 +6402,12 @@ private theorem compact_joint_gaussian_raw
     have scale : (raw p).2.1 y y=‖y‖^2*(raw p).2.1 u u := by
       calc _ = (raw p).2.1 (‖y‖ • u) (‖y‖ • u) := by rw [recover]
            _ = _ := by simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul];ring
-    rw [scale,mul_comm λ]
+    rw [scale,mul_comm «λ»]
     exact mul_le_mul_of_nonneg_left read (sq_nonneg _)
   have placed (a:ℝ) (ha:a∈Icc 0 ρ) (t:Θ) (ht:t∈L) (w:JRaw) (hw:w∈H)
       (b:JFrame) (hb:‖b‖≤frameBound) : (a • t,(w,b))∈V :=
     ⟨⟨(a,t),⟨ha,ht⟩,rfl⟩,hw,by simpa only [Metric.mem_closedBall,dist_zero_right] using hb⟩
-  refine ⟨λ,hλ,fun a ha t ht w hw b hb=>floor _ (placed a ha t ht w hw b hb),?_⟩
+  refine ⟨«λ»,hλ,fun a ha t ht w hw b hb=>floor _ (placed a ha t ht w hw b hb),?_⟩
   intro J
   have each (k:ℕ) : ∃ fee>0,∀ p∈V,‖iteratedFDeriv ℝ k raw p‖≤fee := by
     have continuous : ContinuousOn (iteratedFDeriv ℝ k raw) V := fun p hp=>
@@ -6435,21 +6435,21 @@ theorem jointPhysicalGaussianRaw_tube
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
     (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     let raw := jointPhysicalGaussianRaw tensor metric basis src cell
-    ∃ δ₀>0,δ₀≤ρ ∧ ∃ λ>0,
+    ∃ δ₀>0,δ₀≤ρ ∧ ∃ «λ»>0,
       (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
-        ∀ a∈Icc 0 ρ,∀ t∈L,∀ u:Model,λ*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
+        ∀ a∈Icc 0 ρ,∀ t∈L,∀ u:Model,«λ»*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
       ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ a∈Icc 0 ρ,∀ t∈L,∀ k≤J,
           ‖iteratedFDeriv ℝ k raw (a • t,(w,b))‖≤price := by
   intro raw
   obtain ⟨δ₀,hd,below,H,kH,contain,«near»⟩ :=
     compact_signed_raw_tube ρ hρ B V kB inside onto
-  obtain ⟨λ,hλ,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
+  obtain ⟨«λ»,hλ,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
     positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(«near» w hw).1) (by
       intro w hw
       obtain ⟨v,hv,close⟩ := («near» w hw).2
       exact bought v hv w close.le)
-  refine ⟨δ₀,hd,below,λ,hλ,?_,?_⟩
+  refine ⟨δ₀,hd,below,«λ»,hλ,?_,?_⟩
   · intro v hv w hw b hb a ha t ht
     exact floor a ha t ht w (contain v hv w hw) b hb
   · intro J
@@ -8256,11 +8256,11 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
       (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
     let raw := fun k:T.centers=>
       jointPhysicalGaussianRaw tensor metric basis (T.source k.val) (T.cell k)
-    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ λ>0,∃ M₀>0,
+    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ «λ»>0,∃ M₀>0,
       (∀ k:T.centers,∀ z:anchors,z∈T.window k →
         ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
-          (∀ u:Model,λ*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
+          (∀ u:Model,«λ»*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
           ‖raw k (a • θ,(w,b))‖≤M₀) ∧
       ∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
         ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
@@ -8287,10 +8287,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     exact (T.source ⟨z,hz⟩).onto
   let family (k:T.centers) := (fun z:anchors=>nominal z.val) '' T.window k
   have each (k:T.centers) :
-      ∃ d>0,d≤r₀ ∧ ∃ λ>0,
+      ∃ d>0,d≤r₀ ∧ ∃ «λ»>0,
         (∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
-            ∀ u:Model,λ*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
+            ∀ u:Model,«λ»*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
         ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
@@ -8312,7 +8312,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
       (nominal '' anchors) (family k) kb incl onto wf
   choose radius posRadius below lower posLower floor jets using each
   obtain ⟨δ₀,hδ,small⟩ := positive_floor_on_finset radius posRadius Finset.univ
-  obtain ⟨λ,hλ,lowerLe⟩ := positive_floor_on_finset lower posLower Finset.univ
+  obtain ⟨«λ»,hλ,lowerLe⟩ := positive_floor_on_finset lower posLower Finset.univ
   choose value posValue valuePrice using fun k:T.centers=>jets k 0
   let M₀ := 1+∑ k,value k
   have sumValue : 0≤∑ k,value k := Finset.sum_nonneg fun k _=>(posValue k).le
@@ -8320,7 +8320,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     have h := Finset.single_le_sum (fun j _=>(posValue j).le) (Finset.mem_univ k)
     dsimp only [M₀]
     linarith
-  refine ⟨min r₀ δ₀,lt_min T.positive hδ,min_le_left _ _,λ,hλ,M₀,
+  refine ⟨min r₀ δ₀,lt_min T.positive hδ,min_le_left _ _,«λ»,hλ,M₀,
     by dsimp only [M₀];linarith,?_,?_⟩
   · intro k z hz w hw b hb a ha θ hθ
     have close := hw.trans ((min_le_right _ _).trans (small k (Finset.mem_univ k)))
@@ -8355,7 +8355,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
     (positive : ∀ w:Fibre,w≠0→0<metric w w)
     (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
     (compact : ∀ x d,IsCompact (body x d)) (frameBound : ℝ) :
-    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ λ>0,∃ M₀>0,
+    ∃ δ₀>0,δ₀≤r₀ ∧ ∃ «λ»>0,∃ M₀>0,
       ∀ (δ:ℝ) (hδ:0<δ) (below:δ≤r₀),δ≤δ₀ →
       ∀ R:(T.smaller δ hδ below).AnchoredFamily,
         let raw := fun l:Fin R.count=>
@@ -8365,7 +8365,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
           ∀ D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁,‖D₁-outputOrbitJet (room.jet angular) z‖≤δ →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body (R.nomination l) (T.cell (R.index l)).d,
-            (∀ u:Model,λ*‖u‖^2≤(raw l (a • θ,(R.raw l C D₁,b))).2.1 u u) ∧
+            (∀ u:Model,«λ»*‖u‖^2≤(raw l (a • θ,(R.raw l C D₁,b))).2.1 u u) ∧
               ‖raw l (a • θ,(R.raw l C D₁,b))‖≤M₀) ∧
         ∀ J:ℕ,∃ price>0,∀ l:Fin R.count,∀ z:room.core ×ˢ orthogonalOutputActions Out₁,z∈R.window l →
           ∀ C:Fibre→L[ℝ]Out₁,‖C-outputOrbitShape (room.shape packet) z‖≤δ →
@@ -8373,9 +8373,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body (R.nomination l) (T.cell (R.index l)).d,∀ k≤J,
             ‖iteratedFDeriv ℝ k (raw l) (a • θ,(R.raw l C D₁,b))‖≤price := by
-  obtain ⟨δ₀,hδ₀,small,λ,hλ,M₀,hM,zero,all⟩ :=
+  obtain ⟨δ₀,hδ₀,small,«λ»,hλ,M₀,hM,zero,all⟩ :=
     T.joint_gaussian_prices_before_scale positive cp ca compact frameBound
-  refine ⟨δ₀,hδ₀,small,λ,hλ,M₀,hM,?_⟩
+  refine ⟨δ₀,hδ₀,small,«λ»,hλ,M₀,hM,?_⟩
   intro δ hδ below paid R raw
   have «near» (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
       (hz:z∈R.window l) (C:Fibre→L[ℝ]Out₁)
