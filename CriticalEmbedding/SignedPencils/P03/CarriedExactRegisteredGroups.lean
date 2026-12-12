@@ -208,6 +208,7 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
     rw [← matchReadings]
     exact primitive h)
 
+set_option maxHeartbeats 6500000 in
 /-- Apply the field formula to every raw parameter of the first spray.
 The selected parameters retain the two original signed charts. -/
 theorem native_carried_exact_group_election {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
