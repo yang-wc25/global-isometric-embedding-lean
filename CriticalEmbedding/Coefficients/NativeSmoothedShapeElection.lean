@@ -119,6 +119,11 @@ private theorem radialStageEvidence_intro (keep : Bool) {one receipts prices : P
   · exact paid
   · exact ⟨lower, witnesses, paid⟩
 
+private theorem radialStageEvidence_forget {one receipts prices : Prop}
+    (evidence : radialStageEvidence true one receipts prices) :
+    radialStageEvidence false one receipts prices := by
+  exact evidence.2.2
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -27992,7 +27997,7 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
         ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 l))⁻¹)*ENNReal.ofReal (C*t^((order:ℝ)⁻¹))) :
     let p:=fun ξ=>(nativeRegisteredPencilMatrix j basis rows ξ).det
     (∀x∈K,2*κ≤homogeneousCoefficientNorm
-      (((fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap).comp chart.toLinearMap)) →
+      ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂).comp chart.toLinearMap)) →
     let α:=fun t:ℝ=>1+a*(t+1/2)
     let law₁:=compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)
     let law₂:=compactMaterialHaar (nativeRadialBody L₁) (nativeRadialLaw ν)
@@ -28036,7 +28041,7 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
     fun_prop
   have conditioned:∀ᵐ x ∂μ.restrict K,ν.restrict L₁ (Prod.mk x ⁻¹' weak)≤angularFee:=by
     filter_upwards [ae_restrict_mem kc.measurableSet] with x hx
-    let Q:QuadraticForm ℝ (StrongDual ℝ V):=(fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap
+    let Q:QuadraticForm ℝ (StrongDual ℝ V):=LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂
     let normQ:=homogeneousCoefficientNorm (Q.comp chart.toLinearMap)
     have above:2*κ≤normQ:=normed x hx
     have normPos:0<normQ:=(mul_pos (by norm_num) floor).trans_le above
@@ -34586,7 +34591,7 @@ theorem OriginalTerminalTemplates.addressed_radial_pair_price
     rw [actual]
     exact quadratic jet₂ input₂ radius positive small (Q.comp transport.toLinearMap) normed t ht ht'
   have lower(x)(hx:x∈K):
-      2*κ≤homogeneousCoefficientNorm (((fderiv ℝ (fderiv ℝ detAt) (u x)).toLinearMap₁₂.toQuadraticMap).comp
+      2*κ≤homogeneousCoefficientNorm ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ detAt) (u x)).toLinearMap₁₂).comp
         chart₂.toLinearMap):=by rw [one x hx];exact signed.2 radius positive.le small x hx
   have bound:=charge quadraticCharge lower
   simp only [Fintype.card_fin] at bound
@@ -35920,7 +35925,7 @@ theorem physical_hermite_coordinate_point_price (j:ℕ) (x:ℝ) :
       rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
       have sq := Real.sq_sqrt (by positivity : 0≤(k:ℝ)+1)
       by_contra! h
-      have big:1<Real.sqrt ((k:ℝ)+1):=lt_of_le_of_lt (by positivity) h
+      have big:1<Real.sqrt ((k:ℝ)+1):=lt_of_le_of_lt (le_add_of_nonneg_left (Nat.cast_nonneg k)) h
       nlinarith only [sq,mul_pos (sub_pos.mpr big) (Real.sqrt_pos.mpr (by positivity : 0<(k:ℝ)+1)),h]
     have price (k a b:ℕ) : (∫y:ℝ,‖physicalGaussianPolynomial
         (C (hermiteStepCoeff k)*(normalizedHermite a*normalizedHermite b)) y‖) ≤ ((k:ℝ)+1)*Z := by
@@ -36005,7 +36010,7 @@ private theorem physicalHermiteStep_le_height (α:Fin n→ℕ) (i:Fin n) {k:ℕ}
     change ‖((Real.sqrt ((k:ℝ)+1):ℝ):ℂ)‖≤_
     rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
     by_contra! h
-    have big:1<Real.sqrt ((k:ℝ)+1):=lt_of_le_of_lt (by positivity) h
+    have big:1<Real.sqrt ((k:ℝ)+1):=lt_of_le_of_lt (le_add_of_nonneg_left (Nat.cast_nonneg k)) h
     nlinarith only [Real.sq_sqrt (by positivity : 0≤(k:ℝ)+1),h,
       mul_pos (sub_pos.mpr big) (Real.sqrt_pos.mpr (by positivity : 0<(k:ℝ)+1))]
   exact term.trans (by dsimp [physicalOccupationHeight];push_cast;exact_mod_cast (show k+1≤1+∑l,α l by omega))
@@ -43640,7 +43645,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityWindows
           quote.DensityRun (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             geometry parAt μpos μone requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
@@ -43663,11 +43668,11 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.density_windows
         (quarticFeedbackBase (blocks.block 1).grade (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3))
     (source:quote.QuarticWindows (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
     quote.DensityWindows (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   obtain ⟨chosen,last,hLast,serve⟩:=source
@@ -43758,7 +43763,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityWindowsWithOrders
           quote.DensityRunWithOrders (keepInitial:=keepInitial) (grades:=grades) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             geometry parAt lossAt μpos μone requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
@@ -43785,11 +43790,11 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.density_windows_with
         (quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3))
     (source:quote.QuarticWindowsWithOrders (grades:=grades) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) (keepInitial:Bool:=false) :
     quote.DensityWindowsWithOrders (keepInitial:=keepInitial) (grades:=grades) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt lossAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   obtain ⟨chosen,last,hLast,serve⟩:=source
@@ -43898,7 +43903,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.SpatialPrimaryWindows
           quote.SpatialPrimaryRun (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             geometry parAt angularAt tolerance μpos μone requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
@@ -43928,11 +43933,11 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_spatial_primar
         K*(Real.sqrt (h^x)/w)^(p+1)≤tolerance 0*h^(9/8:ℝ) ∧ Real.sqrt (h^x)≤w)
     (source:quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
     quote.SpatialPrimaryWindows (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt (fun j h=>r*h^(σangle j)) tolerance μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   obtain ⟨chosen,last,hLast,serve⟩:=source
@@ -44026,7 +44031,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
   quote.RadialDensityRunWithRowPricesWitnessMode (keepWitnesses:=false)
     (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
-    (charge:=charge) (fund:=fund) (chosenSeeds:=chosenSeeds) (width:=width) (pulseWidth:=pulseWidth)
+    (charge:=charge) (fund:=fund) (τ:=τ) (chosenSeeds:=chosenSeeds) (width:=width) (pulseWidth:=pulseWidth)
     (terminalWidth:=terminalWidth) (positiveCost:=positiveCost)
     geometry parAt angularAt μpos μone requestCaps initialCaps guard positive L α₀ shapeOrder paidGrade
     fixedCost history componentCaps
@@ -44043,7 +44048,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
   quote.RadialDensityRunWithRowPricesWitnessMode (keepWitnesses:=true)
     (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
-    (charge:=charge) (fund:=fund) (chosenSeeds:=chosenSeeds) (width:=width) (pulseWidth:=pulseWidth)
+    (charge:=charge) (fund:=fund) (τ:=τ) (chosenSeeds:=chosenSeeds) (width:=width) (pulseWidth:=pulseWidth)
     (terminalWidth:=terminalWidth) (positiveCost:=positiveCost)
     geometry parAt angularAt μpos μone requestCaps initialCaps guard positive L α₀ shapeOrder paidGrade
     fixedCost history componentCaps
@@ -44122,7 +44127,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
           quote.RadialDensityRunWithRowPricesWitnessMode (keepWitnesses:=keepWitnesses) (positiveCost:=positiveCost) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             geometry parAt angularAt μpos μone requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
@@ -44139,7 +44144,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
   quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=false)
     (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
-    (charge:=charge) (fund:=fund) (positiveCost:=positiveCost)
+    (charge:=charge) (fund:=fund) (τ:=τ) (positiveCost:=positiveCost)
     geometry parAt angularAt μpos μone requestCaps initialCaps guard positive L α₀ axisCost initialCost
     shapeOrder paidGrade upper lower stageCost columnCost fixedCost history componentCaps
 
@@ -44156,9 +44161,56 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
   quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=true)
     (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
-    (charge:=charge) (fund:=fund) (positiveCost:=positiveCost)
+    (charge:=charge) (fund:=fund) (τ:=τ) (positiveCost:=positiveCost)
     geometry parAt angularAt μpos μone requestCaps initialCaps guard positive L α₀ axisCost initialCost
     shapeOrder paidGrade upper lower stageCost columnCost fixedCost history componentCaps
+
+section
+variable {rawSmooth core copies blocks U names rooms anchors fund τ charge schedule pl}
+
+/-- Keep the chosen room, partition and all stage prices when discarding the extra receipts. -/
+private theorem radialDensityWindowsOriginal
+    {tol physical γ scalar:ℝ}
+    {quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade)}
+    {geometry:MixedPriceGeometry atlas} {parAt:∀stage,PhysicalFeedbackParameters n stage} {angularAt:ℕ→ℝ→ℝ}
+    {μpos:0<A*totalRatio τ schedule} {μone:A*totalRatio τ schedule≤1}
+    {requestCaps:ℕ→ℝ} {initialCaps:∀ j,0<requestCaps j}
+    {guard:ℝ} {positive:0<guard} {L α₀ axisCost initialCost:ℝ} {shapeOrder paidGrade:ℕ}
+    {upper lower stageCost columnCost fixedCost:ℝ} {history:«ι»→HistoryPrices}
+    {componentCaps:«ι»→FundedShapeCaps}
+    {positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop)}
+    (windows:quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=true)
+      (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
+      (charge:=charge) (fund:=fund) (τ:=τ) (positiveCost:=positiveCost)
+      geometry parAt angularAt μpos μone requestCaps initialCaps guard positive L α₀ axisCost initialCost
+      shapeOrder paidGrade upper lower stageCost columnCost fixedCost history componentCaps) :
+    quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=false)
+      (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
+      (charge:=charge) (fund:=fund) (τ:=τ) (positiveCost:=positiveCost)
+      geometry parAt angularAt μpos μone requestCaps initialCaps guard positive L α₀ axisCost initialCost
+      shapeOrder paidGrade upper lower stageCost columnCost fixedCost history componentCaps := by
+  obtain ⟨chosen,last,hLast,serve⟩:=windows
+  refine ⟨chosen,last,hLast,?_⟩
+  intro desired hd
+  obtain ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
+    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,firstRow,firstInverse,slow,joint,zero,stagesAt⟩:=serve desired hd
+  refine ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
+    first,cap₁,hcap,starts,valid₁,columns₁,rowCost,inverseCost,firstRow,firstInverse,slow,joint,zero,?_⟩
+  intro ceiling hceiling
+  obtain ⟨slot,member,perCenter⟩:=stagesAt ceiling hceiling
+  refine ⟨slot,member,?_⟩
+  intro centers
+  obtain ⟨one,caps,below,initial,fixed,late,table,points⟩:=perCenter centers
+  refine ⟨one,caps,below,initial,fixed,late,table,?_⟩
+  intro stage state standard entered exit low phase wave par J fee site t own
+  obtain ⟨R,E₀,kept,bumps,bands,counts,traces,hw,rest⟩:=points stage state standard entered exit low phase wave
+  refine ⟨R,E₀,kept,bumps,bands,counts,traces,hw,?_⟩
+  intro w
+  exact radialStageEvidence_forget rest
+
+end
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindows
     {tol physical γ scalar:ℝ}
@@ -44185,7 +44237,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindows
           quote.RadialDensityRun (positiveCost:=positiveCost) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             geometry parAt angularAt μpos μone requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
@@ -44205,11 +44257,11 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
     (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
     quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=keepWitnesses) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt (fun j h=>r*h^(σangle j)) μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   obtain ⟨chosen,last,hLast,serve⟩:=source
@@ -44267,17 +44319,17 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
     (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
     quote.RadialDensityWindowsWithRowPrices (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt (fun j h=>r*h^(σangle j)) μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   exact quote.fixed_radial_density_windows_with_row_prices_witness_mode (keepWitnesses:=false)
     (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
-    (charge:=charge) (fund:=fund)
+    (charge:=charge) (fund:=fund) (τ:=τ)
     charts compact isHaar geometry cover parAt σangle nonnegative μpos μone request pos guard hg L α₀ axis
     initialCost shapeOrder paidGrade upper lower stages column bill hist fees comparison velocity ordinary
     entryPaid source
@@ -44298,11 +44350,11 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
     (source:quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
     quote.RadialDensityWindows (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt (fun j h=>r*h^(σangle j)) μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   obtain ⟨chosen,last,hLast,serve⟩:=source
@@ -44353,12 +44405,12 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
     (purchase:∀k:ℕ,∀slow joint eps:ℝ,0<eps→∃entry>0,∀h:ℝ,0<h→h≤entry→pay k slow joint eps h)
     (windows:quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=keepWitnesses) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees) :
     quote.RadialDensityWindowsWithRowPricesWitnessMode (keepWitnesses:=keepWitnesses) (positiveCost:=some pay) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   classical
@@ -44397,18 +44449,18 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
     (purchase:∀k:ℕ,∀slow joint eps:ℝ,0<eps→∃entry>0,∀h:ℝ,0<h→h≤entry→pay k slow joint eps h)
     (windows:quote.RadialDensityWindowsWithRowPrices (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees) :
     quote.RadialDensityWindowsWithRowPrices (positiveCost:=some pay) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   exact quote.radial_windows_with_positive_caps_and_row_prices_witness_mode (keepWitnesses:=false)
     (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
-    (charge:=charge) (fund:=fund)
+    (charge:=charge) (fund:=fund) (τ:=τ)
     geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper
     lower stages column bill hist fees pay purchase windows
 
@@ -44425,12 +44477,12 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
     (purchase:∀k:ℕ,∀slow joint eps:ℝ,0<eps→∃entry>0,∀h:ℝ,0<h→h≤entry→pay k slow joint eps h)
     (windows:quote.RadialDensityWindows (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees) :
     quote.RadialDensityWindows (positiveCost:=some pay) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
-      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
+      (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund) (τ:=τ)
       geometry parAt angularAt μpos μone request pos guard hg L α₀ axis initialCost shapeOrder paidGrade
       upper lower stages column bill hist fees := by
   classical
@@ -45851,6 +45903,13 @@ private theorem radialChargeRequest_of_all (registered:Bool) {P:RegisteredRadial
   · exact proved trivialRadialCharges
   · exact proved
 
+private theorem radialChargeRequest_map {registered:Bool} {P Q:RegisteredRadialCharges→Prop}
+    (paid:radialChargeRequest registered P) (project:∀c,P c → Q c) :
+    radialChargeRequest registered Q := by
+  cases registered
+  · exact project trivialRadialCharges paid
+  · exact fun c => project c (paid c)
+
 def registeredReturnAt (registered:Bool) (entry h:ℝ) (P:Prop) : Prop :=
   if registered then h≤entry ∧ P else P
 
@@ -45971,6 +46030,63 @@ def OriginalRadialPrimaryInstallationAtWithWitnesses (holdPivot registered:Bool)
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (atlas:=atlas) (names:=names)
     holdPivot registered r
+
+section
+variable {rawSmooth core copies names}
+
+/-- Reuse all the choices in the installation, forgetting just the extra stage receipts. -/
+theorem OriginalRadialPrimaryInstallationAtWithWitnesses.to_original
+    {holdPivot registered:Bool} {tol r:ℝ}
+    (installed:OriginalRadialPrimaryInstallationAtWithWitnesses holdPivot registered (tol:=tol)
+      (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met) (chart:=chart) (laws:=laws) (bodies:=bodies)
+      (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (atlas:=atlas) (names:=names) r) :
+    OriginalRadialPrimaryInstallationAt holdPivot registered (tol:=tol)
+      (j₀:=j₀) (basis₀:=basis₀) (eb:=eb) (met:=met) (chart:=chart) (laws:=laws) (bodies:=bodies)
+      (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (atlas:=atlas) (names:=names) r := by
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,serve⟩:=installed
+  refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,?_⟩
+  intro shapeOrder fullOrder
+  obtain ⟨L,α,limit,hL,hα,hl,leOne,leSmooth,select⟩:=serve shapeOrder
+  refine ⟨L,α,limit,hL,hα,hl,leOne,leSmooth,?_⟩
+  intro guard hg roomFit comparison velocity
+  obtain ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,all,depthPaid,readerPaid,early,hEarly,entries⟩:=
+    select guard hg roomFit comparison velocity
+  refine ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,all,depthPaid,readerPaid,early,hEarly,?_⟩
+  intro parAt degrees par
+  obtain ⟨slots,reserves,velocities,layouts,coord,angular,inventory,charged⟩:=entries parAt degrees
+  refine ⟨slots,reserves,velocities,layouts,?_⟩
+  intro observer
+  refine ⟨coord,angular,inventory,?_⟩
+  intro K tolerance hK hTol costs detPrice
+  refine radialChargeRequest_map (charged K tolerance hK hTol costs) ?_
+  intro charges accepted entryAt accept cap capPos
+  obtain ⟨taylor,ht,observable,meshPaid,rowPaid,ratios,budget,spend⟩:=accepted cap capPos
+  refine ⟨taylor,ht,observable,meshPaid,rowPaid,ratios,budget,?_⟩
+  intro pdeEntry
+  obtain ⟨Λ,hΛ,geo,hgeo,geoOne,buffer,fieldsAt,mc,hmc,mcGeo,mcPDE,metric,respond⟩:=spend
+  refine ⟨Λ,hΛ,geo,hgeo,geoOne,buffer,fieldsAt,mc,hmc,mcGeo,mcPDE,metric,?_⟩
+  intro request hp initial paid G h₀
+  obtain ⟨numeric,minHeld,one,chooseHeld⟩:=respond request hp
+  refine ⟨numeric,minHeld,one,?_⟩
+  intro held large
+  obtain ⟨axis,hx,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,bill,
+    hb,H,hH,maxμ,hmaxμ,firstBand,chooseRatio⟩:=chooseHeld held large
+  refine ⟨axis,hx,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,bill,
+    hb,H,hH,maxμ,hmaxμ,firstBand,?_⟩
+  intro ratio hr amplitude ha
+  obtain ⟨τ,hτ,tauCap,t,ht,maxA,hA,byAmp,fee,hfee,pick⟩:=chooseRatio ratio hr amplitude ha
+  refine ⟨τ,hτ,tauCap,t,ht,maxA,hA,byAmp,fee,hfee,?_⟩
+  intro A₁ hA₁
+  obtain ⟨η,hη,u,pl,μpos,μone,μmax,windows⟩:=pick A₁ hA₁
+  exact ⟨η,hη,u,pl,μpos,μone,μmax,radialDensityWindowsOriginal windows⟩
+
+end
+
+#print axioms OriginalRadialPrimaryInstallationAtWithWitnesses.to_original
 
 #print axioms OriginalRadialPrimaryInstallationAtWithWitnesses
 
