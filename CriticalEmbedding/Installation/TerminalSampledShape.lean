@@ -1,5 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeIncomingRadialPrices
 import CriticalEmbedding.Coefficients.NativeElectedFrameRank
+import CriticalEmbedding.Coefficients.NativeElectedTransposeRead
+import CriticalEmbedding.Coefficients.NativeGaussianCenterDerivative
 import CriticalEmbedding.Coefficients.NativeRegisteredCorrectionEntrance
 import CriticalEmbedding.Coefficients.NativePrefixHeightBudget
 import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
@@ -3313,6 +3315,15 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 open DirectedMasterFunding CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+private theorem sampled_ratio_bound {m : ℕ} {τ A : ℝ} {t : Fin m → ℝ}
+    (hτ : τ ∈ Ioc (0:ℝ) 1) (ht : ∀ i, t i ∈ Ioc (0:ℝ) 1) (hA : 0 < A) :
+    0 < A * Installation.FiniteStageMetricBudget.totalRatio τ t ∧
+    A * Installation.FiniteStageMetricBudget.totalRatio τ t ≤ A := by
+  have pos : 0 < ∏ i, t i := Finset.prod_pos fun i _ => (ht i).1
+  have unit : (∏ i, t i) ≤ 1 := Finset.prod_le_one₀ (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
+  exact ⟨mul_pos hA (mul_pos hτ.1 pos),
+    mul_le_of_le_one_right hA.le ((mul_le_of_le_one_right hτ.1.le unit).trans hτ.2)⟩
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -6661,7 +6672,8 @@ theorem BufferedGaussianProgram.exists_grouped_nominal_open
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₁ V ∧
       (∀ y∈V,∀ l,(∀ v,energyColumnOperator (B₁ y l) v∈Nrm y.1) ∧ ‖B₁ y l‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (Equatorial.nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ sp : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B₁,
       ∃ (Bg : M×ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Icc lowerₚ upperₚ ⊆ O ∧
         EqOn Bg B₁ ((univ:Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
@@ -6763,7 +6775,8 @@ theorem BufferedGaussianProgram.exists_grouped_nominal
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₁ V ∧
       (∀ y∈V,∀ l,(∀ v,energyColumnOperator (B₁ y l) v∈Nrm y.1) ∧ ‖B₁ y l‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (Equatorial.nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ sp : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B₁,
       ∃ (Bg : M×ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Icc lowerₚ upperₚ ⊆ O ∧
         EqOn Bg B₁ ((univ:Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
@@ -7311,7 +7324,8 @@ private theorem native_grouped_nominal_with_frozen_success
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₁ V ∧
       (∀ y∈V,∀ l,(∀ v,energyColumnOperator (B₁ y l) v∈Nrm y.1) ∧ ‖B₁ y l‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (Equatorial.nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ sp : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B₁,
       ∃ (Bg : M×ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Icc lowerₚ upperₚ ⊆ O ∧
         EqOn Bg B₁ ((univ:Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
@@ -9211,7 +9225,7 @@ private theorem native_funded_rooms_from_tight_history
   obtain ⟨L₀,α₀,rD,hL₀,hα₀,hrD,oneD,atGuard⟩ := elect_first_feedback_polar_history
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (atlas:=ag) (names:=names) j unitCut refSmooth refImm regular ranged hsf hds hd outer layer
-    firsts hn hz solved debits
+    (@firsts) hn hz solved debits
   refine ⟨L₀,α₀,min rD r,hL₀,hα₀,lt_min hrD atLow.choose_spec.1,
     (min_le_left _ _).trans oneD,min_le_right _ _,?_⟩
   intro guard hg inside comparison velocity
@@ -9278,12 +9292,7 @@ private theorem native_funded_rooms_from_tight_history
   have Aroom := hA.2.le.trans Aunder
   have acol := Aroom.trans (min_le_left _ _)
   have Arest := Aroom.trans (min_le_right _ _)
-  have prodPos : 0<∏ k,t k := Finset.prod_pos (fun k _ => (ht k).1)
-  have prodOne : ∏ k,t k≤1 :=
-    Finset.prod_le_one₀ (fun k _ => (ht k).1.le) (fun k _ => (ht k).2)
-  have μPos : 0<A*totalRatio τ t := mul_pos hA.1 (mul_pos hτ.1 prodPos)
-  have μA : A*totalRatio τ t≤A :=
-    mul_le_of_le_one_right hA.1.le ((mul_le_of_le_one_right hτ.1.le prodOne).trans hτ.2)
+  obtain ⟨μPos, μA⟩ := sampled_ratio_bound hτ ht hA.1
   have μLate := μA.trans (Arest.trans (min_le_left _ _))
   have polar l := payPolar l _ μPos (μA.trans (Arest.trans (min_le_right _ _)))
   obtain ⟨η,hη,u,pl,strong⟩ := graph A hA
@@ -12816,7 +12825,8 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₁ V ∧
       (∀ y∈V,∀ l,(∀ v,energyColumnOperator (B₁ y l) v∈Nrm y.1) ∧ ‖B₁ y l‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (Equatorial.nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ sp : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B₁,
       ∃ (Bg : M×ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Icc lowerₚ upperₚ ⊆ O ∧
         EqOn Bg B₁ ((univ:Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
@@ -13059,7 +13069,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
     chartDesc sectors ord frame frameOn refSmooth refImm nom regNom ontoNom readK regOpen readOpen
     padM compactPad inChartPad seenPad Lbook aBook rBase haBook hrBase hrOne lowBook
     ρCell δCell hρ hδ requestedJ gain gainTol hGain unitCut regular ranged hsf hds hd outer layer
-    firsts hn hz solved debits saveNormal
+    (@firsts) hn hz solved debits saveNormal
 
 #print axioms native_grouped_cell_book_and_funded_history_with_entrance
 
@@ -13122,7 +13132,7 @@ abbrev native_grouped_cell_book_and_funded_history_for_quartic
     (requestedJ:=max requestedJ (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1))
     (gain:=gain) (gainTol:=gainTol) (hGain:=hGain) (unitCut:=unitCut)
     (regular:=regular) (ranged:=ranged) (hsf:=hsf) (hds:=hds) (hd:=hd)
-    (outer:=outer) (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved)
+    (outer:=outer) (layer:=layer) (firsts:=(@firsts)) (hn:=hn) (hz:=hz) (solved:=solved)
     (debits:=debits) (program:=program) (saveNormal:=saveNormal)
 
 #print axioms native_grouped_cell_book_and_funded_history_for_quartic
@@ -13211,7 +13221,8 @@ theorem native_grouped_cell_book_and_funded_history
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₁ V ∧
       (∀ y∈V,∀ l,(∀ v,energyColumnOperator (B₁ y l) v∈Nrm y.1) ∧ ‖B₁ y l‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (Equatorial.nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ sp : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B₁,
       ∃ (Bg : M×ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Icc lowerₚ upperₚ ⊆ O ∧
         EqOn Bg B₁ ((univ:Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
@@ -13384,7 +13395,7 @@ theorem native_grouped_cell_book_and_funded_history
     (padM:=padM) (compactPad:=compactPad) (inChartPad:=inChartPad) (seenPad:=seenPad)
     (requestedJ:=requestedJ) (gain:=gain) (gainTol:=gainTol) (hGain:=hGain) (unitCut:=unitCut)
     (regular:=regular) (ranged:=ranged) (hsf:=hsf) (hds:=hds) (hd:=hd)
-    (outer:=outer) (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved)
+    (outer:=outer) (layer:=layer) (firsts:=(@firsts)) (hn:=hn) (hz:=hz) (solved:=solved)
     (debits:=debits) (program:=program)
   revert installed
   repeat' first
