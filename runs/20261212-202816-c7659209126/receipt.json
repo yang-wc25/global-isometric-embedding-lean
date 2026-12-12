@@ -1,0 +1,117 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49022019183",
+  "timestamp_utc": "2026-12-12T20:29:39Z",
+  "commit_sha": "d7bbd041d2cbe1d90843e438efd777a4aff9418d",
+  "worker_session": "gh-actions-49022019183",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMaterialSpectralTime"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalMaterialTimeWindow",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_material_time_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_phase_material_time_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.compact_full_row_rank_radius",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.completeMeanReaders",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.completeMeanReaders_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.completeMeanReaders_decompose",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullRowDemand",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullKernelDemand",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullDemandParts_sum",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullDemandParts_exact",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullDemandParts_weighted",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullMetricRow_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullDemandParts_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullMetricRow_output_change",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullMetricRow_output_change_derivative",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullDemandParts_transport_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullRowDemand_annihilator",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.annihilatingRowCoefficient_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.movingShapeChart_derivative",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.movingAnnihilatingRead_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.completeObservation_demand_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.fullDemandParts_smoothOn",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMetricRowJetPrice",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.compact_full_metric_and_mean_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.compact_full_metric_and_mean_jets_on_paid_tube",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.compact_full_metric_row_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.fixed_demand",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.spatialRowJetScale",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.spatial_operator_comp_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.spatialMeanReaderFee",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.spatial",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.spatial_normal_mean",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.spatialNormalPositionFee",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.spatial_normal_position",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.weighted_normal_position",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.spatial_demand_parts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.spatialWeightedDemandFee",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.weighted_spatial_demand_parts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.norm_material_dilated_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.bounded_material_dilated_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.FullMeanReaderJetPrice.dilated_weighted_demand_parts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.weighted_affine_output_row",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.weighted_calibrated_row_of_measured_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.exists_weighted_frozen_projection_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.frozen_normal_shape_row_budget",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.materialRowInsertion",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.exists_frozen_material_row_budget",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.exists_calibrated_material_row_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.exists_scaled_normal_projection_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.normalized_projection_amplitude_cap",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.frozen_normal_positive_shape_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.frozen_material_positive_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.compact_kernel_sphere_approximation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.energyUnitRadial",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.compact_energy_kernel_approximation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.normalized_comparison_displacement_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.exists_normalized_comparison_displacement_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SpectralLemmas.elected_original_frozen_positive_jet_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMaterialSpectralTime.lean": {
+      "bytes": 150533,
+      "git_blob_sha": "17b00340b3d91ecdf2b869b35fb27fa710a028a1"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 82.71,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMaterialSpectralTime",
+      "exit_code": 1,
+      "duration_sec": 81.03,
+      "output_bytes": 3047240
+    }
+  ]
+}
