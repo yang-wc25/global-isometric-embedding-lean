@@ -82,16 +82,16 @@ theorem elect_registered_native_anchor {pos : 0<n}
     (support : K → ∀ d, Set (NativeMarkSource 96 d)) (hsupp : ∀ x d, IsCompact (support x d)) :
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
-    let D := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C D x,
-    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z) →
+    let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
     (∀ x : K, ContinuousAt sign (x:Z) ∧ (τ (0,(x:Z)) : S) = ((center x).stress : S) ∧ sign x = (center x).sign) →
     ∃ u ∈ Metric.ball (0:Raw) ε, coord.symm u ∉ prior ∧
-      NativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => D (u,x)) (fun x => τ (u,x)) sign μ support := by
-  intro anchor C D center hs τ sign ht hmark
-  exact elect_shared_signed_native_haar_cover j metric hm b hdim K hK C D center hs τ sign ht hmark count coord prior hprior
+      NativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => «D» (u,x)) (fun x => τ (u,x)) sign μ support := by
+  intro anchor C «D» center hs τ sign ht hmark
+  exact elect_shared_signed_native_haar_cover j metric hm b hdim K hK C «D» center hs τ sign ht hmark count coord prior hprior
     ε hε g base hbase μ haar support hsupp
 
 /-- The original coefficient election retains joint smoothness on the
@@ -116,16 +116,16 @@ theorem elect_registered_smooth_native_anchor {pos : 0<n}
     (support : K → ∀ d, Set (NativeMarkSource 96 d)) (hsupp : ∀ x d, IsCompact (support x d)) :
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
-    let D := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C D x,
-    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z) →
+    let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
     (∀ x : K, ContinuousAt sign (x:Z) ∧ (τ (0,(x:Z)) : S) = ((center x).stress : S) ∧ sign x = (center x).sign) →
     ∃ u ∈ Metric.ball (0:Raw) ε, coord.symm u ∉ prior ∧
-      SmoothNativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => D (u,x)) (fun x => τ (u,x)) sign μ support := by
-  intro anchor C D center hs τ sign ht hmark
-  exact elect_shared_smooth_signed_native_haar_cover j metric hm b hdim K hK C D center hs τ sign ht hmark count coord prior hprior
+      SmoothNativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => «D» (u,x)) (fun x => τ (u,x)) sign μ support := by
+  intro anchor C «D» center hs τ sign ht hmark
+  exact elect_shared_smooth_signed_native_haar_cover j metric hm b hdim K hK C «D» center hs τ sign ht hmark count coord prior hprior
     ε hε g base hbase μ haar support hsupp
 
 /-- Elect the registered anchor and its material derivative with one section price
@@ -150,17 +150,17 @@ theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0
     (support : K → ∀ d, Set (NativeMarkSource 96 d)) (hsupp : ∀ x d, IsCompact (support x d)) :
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
-    let D := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C D x,
-    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z) →
+    let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
     (∀ x : K, ContinuousAt sign (x:Z) ∧ (τ (0,(x:Z)) : S) = ((center x).stress : S) ∧ sign x = (center x).sign) →
     ∃ u ∈ Metric.ball (0:Raw) ε, coord.symm u ∉ prior ∧
-      PricedSmoothNativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => D (u,x)) (fun x => τ (u,x)) sign μ support := by
-  intro anchor C D center hs τ sign ht hmark
+      PricedSmoothNativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => «D» (u,x)) (fun x => τ (u,x)) sign μ support := by
+  intro anchor C «D» center hs τ sign ht hmark
   exact elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound (W := Eu n)
-    j metric hm b hdim K hK C D center hs τ sign ht hmark count coord prior hprior ε hε
+    j metric hm b hdim K hK C «D» center hs τ sign ht hmark count coord prior hprior ε hε
     g base hbase μ haar support hsupp
 
 end Elected
@@ -556,15 +556,15 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
     (support : K → ∀ d, Set (NativeMarkSource 96 d)) (hsupp : ∀ x d, IsCompact (support x d)) :
     let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
     let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
-    let D := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
-    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C D x,
-    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z) →
+    let «D» := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C «D» x,
+    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ «D» z) →
     ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
     (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
     (∀ x : K, ContinuousAt sign (x:Z) ∧ (τ (0,(x:Z)) : S) = ((center x).stress : S) ∧ sign x = (center x).sign) →
     ∃ u ∈ Metric.ball (0:Raw) ε, coord.symm u ∉ prior ∧
     ∃ l : K → StrongDual ℝ Cov, ∃ seed : ∀ x : K,
-      NativeCubicCenter 96 j metric b (C (u,x)) (D (u,x)) (l x).ker (l x).ker (Fin 96),
+      NativeCubicCenter 96 j metric b (C (u,x)) («D» (u,x)) (l x).ker (l x).ker (Fin 96),
     (∀ x : K, (seed x).stress = τ (u,x) ∧ (seed x).sign = sign x) ∧
     ∃ centers : Finset K, ∃ c : (i : centers) → NativeMarkedCell 96 Z (l i.val).ker (Eu n) S F (Fin n),
     ∃ O : centers → Set K, ∃ ρ sectionPrice δ : ℝ, 0 < ρ ∧ 0 < sectionPrice ∧ 0 < δ ∧
@@ -597,7 +597,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
             ContinuousLinearMap.opNorm (E := StrongDual ℝ (actual κ y).ker) (F := Cov) (σ₁₂ := RingHom.id ℝ)
               (mixedStressRangeSection j (actual κ y) (radius • (seed i.val).chart
                 (1,(c i).angle (point,(c i).sectionPoint point + scale • sample)))) ≤ radius⁻¹ * sectionPrice := by
-  intro anchor C D center hs τ sign ht hmark
+  intro anchor C «D» center hs τ sign ht hmark
   obtain ⟨u,hu,avoid,cover⟩ := elect_registered_smooth_native_anchor_with_radial_section_bound
     j metric hm hdim w f rows slots ord numbers input A params f₀ t mark banks b e T K hK atMark
     ref π rad χ cols coord prior hprior ε hε count g base hbase μ haar support hsupp center hs τ sign ht hmark
@@ -622,14 +622,14 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
     have physical := hreal y hy κ hκ J Ω₀ Ω₁ initial history hist hJ price hresidual (observed z.property)
     have distJet : dist (physicalShapeJetAt (actual κ) y) (physicalShapeJetAt (anchor u) y) ≤ ρ :=
       (physical.trans (terminal price small)).trans (half_le_self hρ.le)
-    change max (dist (actual κ y) (C (u,z))) (dist (fderiv ℝ (actual κ) y) (D (u,z))) ≤ ρ at distJet
+    change max (dist (actual κ y) (C (u,z))) (dist (fderiv ℝ (actual κ) y) («D» (u,z))) ≤ ρ at distJet
     have hvalue : ‖actual κ y-C (u,z)‖ ≤ ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp distJet).1
-    have hjet : ‖fderiv ℝ (actual κ) y-D (u,z)‖ ≤ ρ := by
+    have hjet : ‖fderiv ℝ (actual κ) y-«D» (u,z)‖ ≤ ρ := by
       with_unfolding_all
         calc
-          _ = dist (fderiv ℝ (actual κ) y) (D (u,z)) :=
+          _ = dist (fderiv ℝ (actual κ) y) («D» (u,z)) :=
             (@dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] F) ContinuousLinearMap.toSeminormedAddCommGroup
-              (fderiv ℝ (actual κ) y) (D (u,z))).symm
+              (fderiv ℝ (actual κ) y) («D» (u,z))).symm
           _ ≤ ρ := (max_le_iff.mp distJet).2
     obtain ⟨_,_,_,_,_,_,use⟩ := hcell i
     have raw := use z hz (z:Z) (by simpa only [dist_self] using hρ.le)
