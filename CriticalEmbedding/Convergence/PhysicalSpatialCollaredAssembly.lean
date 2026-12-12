@@ -3411,6 +3411,122 @@ theorem exists_priced_harmonic_masks {K O : Set X} (compact : IsCompact K)
 
 end HarmonicGeometry
 
+section BufferedHarmonicWindow
+
+private theorem harmonicWindow_extend {N : ℕ} {w : Pos} {O Ω Z : Set X}
+    {f : X → ℝ} {C : ℝ} (smooth : ContDiff ℝ ∞ f) (held : tsupport f ⊆ O)
+    (jet : ForcingJet N w O (Z ∩ O) f C) : ForcingJet N w Ω Z f C := by
+  refine ⟨smooth.contDiffOn,smooth.contDiffOn.of_le (by simp),jet.budget.2.1,?_⟩
+  intro k hk z hz
+  by_cases live : z ∈ O
+  · exact jet.budget.2.2 k hk z ⟨hz,live⟩
+  have zero : f =ᶠ[𝓝 z] (fun _ : X ↦ (0:ℝ)) :=
+    notMem_tsupport_iff_eventuallyEq.mp (fun mem ↦ live (held mem))
+  rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+  exact jet.budget.2.1
+
+/-- The installed closed ball and the half-radius partition support suffice
+for one pure return. Its phase center may differ from the room center.
+The source agrees with the cell weight on the original primary body K,
+while the entire registered ball pays both masks and the carrier. -/
+theorem exists_buffered_harmonic_window [T2Space M] {ι₁ : Type*} [Fintype ι₁] (N : ℕ) :
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧
+    ∀ {site : MixedPhysicalSite Key ι₁ n M} (mat : FixedGaussianMaterial site)
+      (c : X) (r : Pos) (W K : Set X) (amplitude π₀ : M → ℝ),
+      mat.body = closedBall c (r:ℝ) →
+      closedBall c (r:ℝ) ⊆ W →
+      K ⊆ mat.body →
+      mat.chart.symm '' K ⊆ tsupport amplitude →
+      tsupport amplitude ⊆ mat.chart.source ∩ (mat.chart : M → X) ⁻¹' ball c ((r:ℝ)/2) →
+      ContMDiff IM 𝓘(ℝ,ℝ) ∞ π₀ →
+      let Ω := W ∩ mat.chart.target
+      let mask := π₀ ∘ (mat.chart.symm : X → M)
+      K ⊆ mat.chart.target ∩ Ω ∧
+      ∃ source χ : X → ℝ, ContDiff ℝ ∞ source ∧ HasCompactSupport source ∧
+        tsupport source ⊆ Ω ∧ EqOn source mask K ∧
+        ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
+        (∀ x ∈ tsupport source, χ =ᶠ[𝓝 x] fun _ ↦ 1) ∧
+        tsupport χ ⊆ mat.body ∧ mat.chart.symm '' tsupport χ ⊆ site.window mat.source ∧
+        (∀ a z, z ∈ site.obs a → (site.chart a).symm z ∈ mat.chart.symm '' tsupport χ →
+          mat.chart ((site.chart a).symm z) ∈ mat.body) ∧
+        (∀ z ∈ mat.body, mat.extension.phase ∘ (mat.chart.symm : X → M) =ᶠ[𝓝 z]
+          fun x ↦ mat.frequency (x-mat.center)) ∧
+        ∀ w : Pos,
+          let changeFee := (max 1 ((w:ℝ)/(r:ℝ)))^N
+          ForcingJet N w Ω mat.body χ (changeFee*B) ∧
+          (∀ L : ℝ, ForcingJet N w Ω mat.body mask L →
+            ForcingJet N w Ω mat.body source (changeFee*((2:ℝ)^N*A*L))) ∧
+          ∀ (l : Key) (h : ℤ) (φ : Key → X → ℝ) (wave : Key → ℝ),
+            0 < h → (h:ℝ)*(w:ℝ) = 2*wave l →
+            φ l = mat.extension.phase ∘ (mat.chart.symm : X → M) →
+            let p := (max 1 ‖(2:ℝ) • mat.frequency‖)^N
+            ForcingJet N w Ω mat.body (materialIntegerPhase (Finsupp.single l h) φ wave)
+              (‖Complex.ofRealCLM‖*p + (2:ℝ)^N*p*‖Complex.I‖) := by
+  obtain ⟨A,B,ha,hb,buy⟩ := exists_priced_harmonic_masks
+    (isCompact_closedBall (0:X) (1/2:ℝ)) (show IsOpen (ball (0:X) 1) from isOpen_ball)
+    (closedBall_subset_ball (by norm_num)) N
+  refine ⟨A,B,ha,hb,?_⟩
+  intro site mat c r W K amplitude π₀ wide region small held subordinate smooth Ω mask
+  let O := ball c (r:ℝ)
+  have room : mat.body ⊆ Ω := fun _ hx ↦ ⟨region (wide ▸ hx),mat.target hx⟩
+  have outer : O ⊆ mat.body := by rw [wide]; exact ball_subset_closedBall
+  have fit : O ⊆ Ω := outer.trans room
+  have maps : MapsTo (fun y : X ↦ c + (r:ℝ) • y) (ball (0:X) 1) O := by
+    intro y hy
+    have unit : ‖y‖ < 1 := by simpa only [mem_ball,dist_zero_right] using hy
+    change dist (c + (r:ℝ) • y) c < (r:ℝ)
+    rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos r.property]
+    simpa only [mul_one] using mul_lt_mul_of_pos_left unit r.property
+  have inner : K ⊆ (fun y : X ↦ c + (r:ℝ) • y) '' closedBall (0:X) (1/2:ℝ) := by
+    intro x hx
+    have nearCenter := (subordinate (held ⟨x,hx,rfl⟩)).2
+    change mat.chart (mat.chart.symm x) ∈ ball c ((r:ℝ)/2) at nearCenter
+    rw [mat.chart.right_inv (mat.target (small hx)),mem_ball,dist_eq_norm] at nearCenter
+    refine ⟨(r:ℝ)⁻¹ • (x-c),?_,?_⟩
+    · rw [mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs,
+        abs_of_pos (inv_pos.mpr r.property),inv_mul_le_iff₀ r.property]
+      linarith
+    · rw [smul_smul,mul_inv_cancel₀ r.property.ne',one_smul]
+      abel
+  have regular : ContDiffOn ℝ ∞ mask O :=
+    (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas mat.localPhase.smoothChart)).contDiffOn.mono
+      (fit.trans inter_subset_right)
+  obtain ⟨source,χ,ss,cs,ks,equal,sc,cc,kc,flat,pay⟩ := buy c r O isOpen_ball maps mask regular
+  have bound := kc.trans outer
+  refine ⟨fun _ hx ↦ ⟨mat.target (small hx),room (small hx)⟩,source,χ,ss,cs,ks.trans fit,
+    fun _ hx ↦ equal (inner hx),sc,cc,kc.trans fit,flat,bound,(image_mono bound).trans mat.window,?_,?_,?_⟩
+  · rintro a z _ ⟨x,hx,eq⟩
+    rw [← eq,mat.chart.right_inv (mat.target (bound hx))]
+    exact bound hx
+  · exact fun _ hz ↦ (mat.extension.body_germ hz).symm
+  intro w changeFee
+  have sample : mat.body ∩ O ⊆ O := inter_subset_right
+  have atScale (v : Pos) (le : (v:ℝ) ≤ r) :
+      ForcingJet N v Ω mat.body χ B ∧
+      ∀ L : ℝ, ForcingJet N v Ω mat.body mask L →
+        ForcingJet N v Ω mat.body source ((2:ℝ)^N*A*L) := by
+    obtain ⟨cut,src⟩ := pay v le (mat.body ∩ O) sample
+    refine ⟨harmonicWindow_extend sc kc cut,?_⟩
+    intro L price
+    have localPrice : ForcingJet N v O (mat.body ∩ O) mask L :=
+      ⟨price.smooth.mono fit,price.budget.1.mono fit,price.budget.2.1,
+        fun k hk x hx ↦ price.budget.2.2 k hk x hx.1⟩
+    exact harmonicWindow_extend ss ks (src L localPrice)
+  refine ⟨?_,?_,?_⟩
+  · exact (atScale r le_rfl).1.change_width (v := w) le_rfl Subset.rfl Subset.rfl
+  · intro L price
+    by_cases narrow : (w:ℝ) ≤ r
+    · simpa only [changeFee,max_eq_left ((div_le_one r.property).mpr narrow),one_pow,one_mul] using
+        (atScale w narrow).2 L price
+    · have smallWidth := harmonicNarrowJet (le_of_not_ge narrow) price
+      exact ((atScale r le_rfl).2 L smallWidth).change_width (v := w) le_rfl Subset.rfl Subset.rfl
+  · intro l h φ wave hp clock registered
+    exact mat.harmonic_carrier_jet l h hp φ wave N w clock registered inter_subset_right mat.extension.bodyIn
+
+#print axioms exists_buffered_harmonic_window
+
+end BufferedHarmonicWindow
+
 end StrainResidual
 
 /-- Read the four separately priced components at the actual reached site.
