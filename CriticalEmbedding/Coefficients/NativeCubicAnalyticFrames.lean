@@ -75,8 +75,10 @@ theorem analytic_kernel_basis_chart (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
       e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
   have cont : ContinuousAt z u := continuousAt_pi.mpr fun i => (raw i u base).continuousAt
   have live : ∀ᶠ v in 𝓝 u,v∈openPivot ∧ LinearIndependent ℝ (z v) :=
-    (op.mem_nhds base).and (cont.eventually ((isOpen_setOfPred_linearIndependent (𝕜 := ℝ) (E := CubicKernelCoordinates Y)
-      (ι := κ)).mem_nhds li))
+    by
+      have hi := cont.eventually (isOpen_setOfPred_linearIndependent.mem_nhds li)
+      filter_upwards [op.mem_nhds base, hi] with y hy hli
+      exact ⟨hy,hli⟩
   obtain ⟨U,sub,hU,hu⟩ := mem_nhds_iff.mp live
   refine ⟨U,z,hU,hu,recover,fun i v hv => raw i v (sub hv).1,?_⟩
   intro v hv hdim
@@ -206,6 +208,10 @@ theorem analytic_original_minor_chart (β : J → X) (mask : J → ℝ) (u : X)
 
 end PhysicalEntries
 
+private def chartBasisOfRank (V : Type*) [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] {k : ℕ} (h : finrank ℝ V = k) : Basis (Fin k) ℝ V :=
+  Module.finBasisOfFinrankEq ℝ V h
+
 section BadLocus
 
 universe u
@@ -256,11 +262,14 @@ theorem actual_bad_charts_of_dense_good (β : J → X) (mask : J → ℝ)
     (leftAt_finrank_eq_rightAt_of_square W C square (φ t)).trans (exactRank t ht)
   have localCharts (x : U) : ∃ V : Set (RealChartSpace d),IsOpen V ∧ x.val∈V ∧
       smoothImagesIn (S V) univ (fun k => k<d) := by
-    let L := Module.finBasisOfFinrankEq ℝ (leftAt W C (φ x.val)) (leftRank x.val x.property)
-    let R := Module.finBasisOfFinrankEq ℝ (rightAt W C (φ x.val)) (exactRank x.val x.property)
+    let L := chartBasisOfRank (leftAt W C (φ x.val)) (leftRank x.val x.property)
+    let R := chartBasisOfRank (rightAt W C (φ x.val)) (exactRank x.val x.property)
     obtain ⟨N,q,r',openN,inN,analyticMinor,reads⟩ := analytic_original_minor_chart W C β mask (φ x.val) L R
     have «near» : ∀ᶠ t in 𝓝 x.val,t∈U ∧ φ t∈N :=
-      (openU.mem_nhds x.property).and ((analytic _ x.property).continuousAt.eventually (openN.mem_nhds inN))
+      by
+        have hN := (analytic _ x.property).continuousAt.eventually (openN.mem_nhds inN)
+        filter_upwards [openU.mem_nhds x.property,hN] with t ht ht'
+        exact ⟨ht,ht'⟩
     obtain ⟨δ,hδ,sub⟩ := Metric.mem_nhds_iff.mp «near»
     let V := Metric.ball x.val δ
     have base : x.val∈V := Metric.mem_ball_self hδ
@@ -284,9 +293,9 @@ theorem actual_bad_charts_of_dense_good (β : J → X) (mask : J → ℝ)
   letI : Countable L := count.to_subtype
   have cover := smoothImagesIn.iUnion (s := fun j : L => S (V j.val)) (fun j => covers j.val)
   obtain ⟨M,c,hM,hit⟩ := cover
-  refine ⟨M,c.to_subtype,⟨{m := fun i => i.val.1,Z := fun i => i.val.2.1,bad := fun i => i.val.2.2,
-    differentiable := fun i => (hM i.val i.property).2.2.1.differentiableOn (by simp),
-    dim_lt := fun i => (hM i.val i.property).1,covers := ?_}⟩⟩
+  refine ⟨↥M,c.to_subtype,⟨⟨fun i => i.val.1,fun i => i.val.2.1,fun i => i.val.2.2,
+    fun i => (hM i.val i.property).2.2.1.differentiableOn (by simp),
+    fun i => (hM i.val i.property).1,?_⟩⟩⟩
   intro y hy bad
   obtain ⟨j,hj,hv⟩ := mem_iUnion₂.mp (sub hy)
   have mem : φ y∈⋃ i : L,S (V i.val) := mem_iUnion.mpr ⟨⟨j,hj⟩,y,⟨hv,bad⟩,rfl⟩
