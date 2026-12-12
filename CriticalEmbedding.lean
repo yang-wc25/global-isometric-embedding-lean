@@ -33955,6 +33955,326 @@ theorem RegisteredFailedStage.radial_room_sources
 
 #print axioms RegisteredFailedStage.radial_room_sources
 
+section RadialTaylor
+
+private theorem registered_radial_reference_jets (G : X → Y) (O : Set X) (op : IsOpen O)
+    (regular : ContDiffOn ℝ ∞ G O) (x : X) (mem : x ∈ O)
+    (m N : ℕ) (enough : m+1 ≤ N) (L b : ℝ) (ell : Pos)
+    (small : (ell:ℝ) ≤ 1) (fits : (ell:ℝ) ≤ b)
+    (low : ∀ k : ℕ, 1 ≤ k → k ≤ 3 → ‖iteratedFDeriv ℝ k G x‖ ≤ L)
+    (high : ∀ k : ℕ, 3 ≤ k → k ≤ N+1 → b^(k-2)*‖iteratedFDeriv ℝ k G x‖ ≤ 1) :
+    ForcingJet (m+1) ell O {x} (fderiv ℝ G) (max 1 L) ∧
+    ForcingJet m ell O {x} (ShapeResponse.rawHessian G) (max 1 L) := by
+  have pay (j k : ℕ) (a : 1 ≤ k) (d : k ≤ N+1) (h : k-2 ≤ j) :
+      (ell:ℝ)^j*‖iteratedFDeriv ℝ k G x‖ ≤ max 1 L := by
+    by_cases near : k ≤ 3
+    · exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ell.property.le small)).trans
+        ((low k a near).trans (le_max_right _ _))
+    · have upper : (ell:ℝ)^j ≤ b^(k-2) :=
+        (pow_le_pow_of_le_one ell.property.le small h).trans (pow_le_pow_left₀ ell.property.le fits _)
+      exact (mul_le_mul_of_nonneg_right upper (norm_nonneg _)).trans
+        ((high k (by omega) d).trans (le_max_left _ _))
+  have dr := regular.fderiv_of_isOpen op (m:=∞) (by simp)
+  have dd := dr.fderiv_of_isOpen op (m:=∞) (by simp)
+  have nn : 0 ≤ max 1 L := zero_le_one.trans (le_max_left _ _)
+  constructor
+  · refine ⟨dr,dr.of_le (by simp),nn,?_⟩
+    intro j hj z hz
+    obtain rfl := Set.mem_singleton_iff.mp hz
+    rw [norm_iteratedFDeriv_fderiv]
+    exact pay j (j+1) (by omega) (by omega) (by omega)
+  · refine ⟨dd,dd.of_le (by simp),nn,?_⟩
+    intro j hj z hz
+    obtain rfl := Set.mem_singleton_iff.mp hz
+    simp only [ShapeResponse.rawHessian,norm_iteratedFDeriv_fderiv]
+    exact pay j (j+1+1) (by omega) (by omega) (by omega)
+
+private theorem registered_radial_lowered {G Δ : X → Y} {O : Set X} (op : IsOpen O)
+    {x : X} (mem : x ∈ O) {m Q : ℕ} (grade : m ≤ Q)
+    {L E μ₀ : ℝ} (positive : 0 < μ₀) {ell : Pos}
+    (tangent : ForcingJet (m+1) ell O {x} (fderiv ℝ G) L)
+    (paid : ForcingJet (m+1) ell O {x} Δ E) :
+    ForcingJet (m+1) ell O {x} (primaryLowered G Δ)
+      (μ₀*((2^(Q+1)+2^Q)*(μ₀⁻¹*L)*E)) := by
+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  let read := adj.toContinuousLinearEquiv.toContinuousLinearMap
+  have short : ‖read‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro T
+    change ‖adj T‖ ≤ 1*‖T‖
+    rw [adj.norm_map,one_mul]
+  apply (ForcingJet.bilinear op (singleton_subset_iff.mpr mem) read short tangent paid).increase
+  have scale : (2:ℝ)^(m+1) ≤ 2^(Q+1)+2^Q :=
+    (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (Nat.succ_le_succ grade)).trans
+      (le_add_of_nonneg_right (by positivity))
+  calc
+    _ = (2:ℝ)^(m+1)*L*E := by ring
+    _ ≤ (2^(Q+1)+2^Q)*L*E := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right scale tangent.budget.2.1) paid.budget.2.1
+    _ = _ := by field_simp [positive.ne'] <;> ring
+
+/-- The actual comparison map at the failed iteration, observed at the exit
+width. The loss in dividing its Hessian by the slope is kept explicit. -/
+theorem RegisteredFailedStage.radial_comparison
+    {weightL α : ℝ}
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state) :
+    let site := roomSite
+    let stage := failed.stage
+    let m := (chosen.block (stage+1)).grade
+    let ell : Pos := ⟨(site.fourthExit stage).δ,Real.rpow_pos_of_pos site.positive _⟩
+    ∀ i x, x ∈ site.obs i → ∀ O : Set X, IsOpen O → x ∈ O → O ⊆ (site.chart i).target →
+    let G := (e:ℝ)⁻¹ • (site.reference ∘ ((site.chart i).symm : X → M))
+    ForcingJet (m+1) ell O {x} (fderiv ℝ G) (max 1 weightL) ∧
+    ForcingJet m ell O {x} (μ⁻¹ • ShapeResponse.rawHessian G) (μ⁻¹ * max 1 weightL) := by
+  intro site stage m ell i x hx O op hit sub G
+  have targets : (site.chart i) ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have regular : ContDiffOn ℝ ∞ G O :=
+    ((site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas targets)).contDiffOn.mono sub).const_smul _
+  have band : blockExponent stage+2*P.β = blockExponent stage ∨
+      blockExponent stage+2*P.β = blockExponent stage+2*P.β := Or.inr rfl
+  have windows := failed.standard.feedback_windows exp P (C:=1)
+    (Δ:=failed.state.amplitude^P.detLoss) one_pos (by rw [one_mul]) band
+  have tiny : site.δ ≤ 1 := windows.2.2.2.2.2.1
+  have le : (ell:ℝ) ≤ site.δ := (site.fourthExit_width P rfl).2
+  have root : site.δ ≤ Real.sqrt site.δ := by
+    have pos : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+    have unit := (Real.sqrt_le_sqrt tiny).trans_eq Real.sqrt_one
+    exact (Real.sq_sqrt pos).symm.le.trans (by rw [pow_two]; exact
+      mul_le_of_le_one_right (Real.sqrt_nonneg _) unit)
+  have rows := source.global_comparison_jets small i x hx
+  let b := failed.state.width*failed.state.amplitude^(chosen.block stage).ε
+  let N := quarticFeedbackOrder m (nativeGridFeedbackDepth n stage)
+  have enough : m+1 ≤ N := by unfold N quarticFeedbackOrder; omega
+  obtain ⟨first,second⟩ := registered_radial_reference_jets G O op regular x hit m N enough weightL b ell
+    (le.trans tiny) (le.trans (root.trans windows.2.2.1)) rows.2.1 rows.2.2
+  have scaled := ForcingJet.scale op (singleton_subset_iff.mpr hit) μ⁻¹ second
+  rw [abs_of_pos (inv_pos.mpr hμ)] at scaled
+  exact ⟨first,scaled⟩
+
+private theorem registered_radial_outer {O : Set X} (op : IsOpen O)
+    {x : X} (mem : x ∈ O) (u v : X) {a : X → ℝ} {G f : X → Y}
+    {δ : Pos} {m : ℕ} {A gain D₀ D₁ μ₀ : ℝ}
+    (mask : ForcingJet (m+1) δ O {x} a A)
+    (strain : ForcingJet m δ O {x} (fun y => μ₀⁻¹ * incrementsCoordinateMetricVariation G f y u v)
+      (gain*(D₀*‖u‖*‖v‖)))
+    (lower : ForcingJet m δ O {x} (μ₀⁻¹ • primaryLowered G f) ((δ:ℝ)*gain*D₁)) :
+    ForcingJet m δ O {x} (fun y ↦ μ₀⁻¹ * (a y * incrementsCoordinateMetricVariation G f y u v +
+      fderiv ℝ a y u * inner ℝ (primaryLowered G f y) v +
+      fderiv ℝ a y v * inner ℝ (primaryLowered G f y) u))
+      (gain*((2^m*A*(D₀+2*D₁))*‖u‖*‖v‖)) := by
+  have sub : ({x}:Set X) ⊆ O := singleton_subset_iff.mpr mem
+  have da : ForcingJet m δ O {x} (fderiv ℝ a) (A/(δ:ℝ)) := by
+    apply ForcingJet.derivative op mask.smooth (div_nonneg mask.budget.2.1 δ.property.le)
+    intro k hk z hz
+    rw [le_div_iff₀ δ.property]
+    simpa only [pow_succ,mul_assoc,mul_comm,mul_left_comm] using
+      mask.budget.2.2 (k+1) (Nat.succ_le_succ hk) z hz
+  have along (w : X) : ForcingJet m δ O {x} (fun y ↦ fderiv ℝ a y w) (‖w‖*(A/(δ:ℝ))) := by
+    let eval : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ w
+    have bound : ‖eval‖ ≤ ‖w‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun T => (T.le_opNorm w).trans_eq (mul_comm _ _))
+    exact (ForcingJet.linear op sub eval da).increase (mul_le_mul_of_nonneg_right bound da.budget.2.1)
+  have pair (w : X) : ForcingJet m δ O {x}
+      (fun y => inner ℝ w ((μ₀⁻¹ • primaryLowered G f) y)) (‖w‖*((δ:ℝ)*gain*D₁)) := by
+    let read : X →L[ℝ] ℝ := innerSL ℝ w
+    have short : ‖read‖ ≤ ‖w‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      (fun z => norm_inner_le_norm w z)
+    exact (ForcingJet.linear op sub read lower).increase (mul_le_mul_of_nonneg_right short lower.budget.2.1)
+  have top : ForcingJet m δ O {x} a A :=
+    ⟨mask.smooth,mask.smooth.of_le (by simp),mask.budget.2.1,fun k hk => mask.budget.2.2 k (by omega)⟩
+  have sum := ForcingJet.add op sub (ForcingJet.add op sub (ForcingJet.product op sub top strain)
+    (ForcingJet.product op sub (along u) (pair v))) (ForcingJet.product op sub (along v) (pair u))
+  refine (ForcingJet.congr op sub sum ?_).increase ?_
+  · intro y _
+    simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,real_inner_smul_right,
+      real_inner_comm v (primaryLowered G f y),real_inner_comm u (primaryLowered G f y)]
+    ring
+  · apply le_of_eq
+    field_simp [δ.property.ne'] <;> ring
+
+/-- An error allowance independent of the subsequently chosen physical slope. -/
+def registeredRadialProjectionFee (m depth : ℕ) (weightL A fee D₀ D₁ : ℝ) : ℝ :=
+  let Q := m+3*(depth-520+1)
+  2^m*A*(D₀+2*D₁)+(2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*
+    max 1 weightL*((2:ℝ)^(m+1)*A*fee)
+
+set_option maxHeartbeats 10000000 in
+/-- Price a node of the actual masked lattice using the observed comparison tables.
+The order and width of the Taylor error are those of the failed state. -/
+theorem RegisteredFailedStage.radial_room_taylor_budget
+    {weightL α : ℝ}
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state)
+    (T : SymmetricTensorSection (I:=IM) (M:=M))
+    {owner : M → L} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} :
+    let stage := failed.stage
+    let m := (chosen.block (stage+1)).grade
+    let depth := nativeGridFeedbackDepth n stage
+    let site := roomSite
+    let exit : Site := {(site.fourthExit stage) with demand := T}
+    let w : Pos := ⟨Real.sqrt (site.amplitude^blockExponent stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ (F : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) exit (owner x) tensor metric
+      (laws (owner x)) (body (owner x)) r x) (E₀ : ReachedGaussianPartition F),
+    E₀.PhysicalBumps F w →
+    ∀ (i : ↥E₀.labels) (B : FixedGaussianMaterial exit),
+    (F i.val).active ⊆ site.obs (owner i.val) →
+    B.source = owner i.val → (B.width:ℝ) = Real.sqrt exit.δ →
+    let a := materialChartPart (exit.chart (owner i.val)) (E₀.amplitude F i)
+    let src := B.masked a ((E₀.amplitude_data F).2.2.1 i).1
+    src.chart.symm '' src.body ⊆ tsupport (E₀.amplitude F i) →
+    ∀ x ∈ src.body, ∀ (u v : X) (err : ℝ≥0),
+    let p := depth-520+1
+    let Q := m+3*p
+    let b := (1+32:ℝ)*site.amplitude^(blockExponent stage/2-P.β-(blockExponent stage/640-P.β))/128
+    let δ : Pos := ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩
+    ∀ (outer : X → Y) (O : Set X), IsOpen O → x ∈ O → O ⊆ B.chart.target →
+    let A := materialNativeAmplitudePrice exit.atlas ⟨exit.window,exit.closed,exit.inside⟩ (m+1)
+    ∀ fee D₀ D₁ : ℝ, 0 ≤ fee →
+    registeredRadialProjectionFee m depth weightL A fee D₀ D₁ ≤ (err:ℝ) →
+    let d := (B.width:ℝ)
+    let θ := d/b
+    let gain := d^2*θ^(2*p)
+    let G := (e:ℝ)⁻¹ • (site.reference ∘ (B.chart.symm : X → M))
+    ForcingJet (m+1) δ O {x} (B.spatialSite.localReal-outer) (μ*fee*(d^2*θ^(Q+1))) →
+    ForcingJet m δ O {x} (fun y => μ⁻¹ * incrementsCoordinateMetricVariation G outer y u v)
+      (gain*(D₀*‖u‖*‖v‖)) →
+    ForcingJet m δ O {x} (μ⁻¹ • primaryLowered G outer) ((δ:ℝ)*gain*D₁) →
+      ∃ (outer : X → Y) (O : Set X), IsOpen O ∧ x ∈ O ∧ O ⊆ B.chart.target ∧
+      let A := materialNativeAmplitudePrice exit.atlas ⟨exit.window,exit.closed,exit.inside⟩ (m+1)
+      ∃ fee H price : ℝ, 0 ≤ fee ∧ 0 ≤ H ∧
+      let d := (B.width:ℝ)
+      let θ := d/b
+      let ell : Pos := ⟨d^2,pow_pos B.width.property _⟩
+      let gain := d^2*θ^(2*p)
+      let E := fee*(d^2*θ^(Q+1))
+      let G := (e:ℝ)⁻¹ • (site.reference ∘ (B.chart.symm : X → M))
+      let Δ := B.spatialSite.localReal-outer
+      let fee' := (2:ℝ)^(m+1)*A*fee
+      price+(2*(2^(Q+1)+2^Q)+(2:ℝ)^(m+1))*H*fee' ≤ (err:ℝ) ∧
+      ForcingJet (m+1) ell O {x} Δ E ∧
+      ForcingJet (m+1) ell O {x} (primaryLowered G Δ) (μ*((2^(Q+1)+2^Q)*H*E)) ∧
+      ForcingJet m δ O {x} (μ⁻¹ • ShapeResponse.rawHessian G) H ∧
+      ForcingJet m δ O {x} (fun y ↦ μ⁻¹ * (a y * incrementsCoordinateMetricVariation G outer y u v +
+        fderiv ℝ a y u * inner ℝ (primaryLowered G outer y) v +
+        fderiv ℝ a y v * inner ℝ (primaryLowered G outer y) u)) (gain*(price*‖u‖*‖v‖)) := by
+  intro stage m depth site exit w F E₀ bumps i B active home width a src support x hx u v err
+    p Q b δ outer O op hit target A fee D₀ D₁ nn budget d θ gain G raw strain lower
+  have live := support (show src.chart.symm x ∈ src.chart.symm '' src.body from ⟨x,hx,rfl⟩)
+  rw [((E₀.amplitude_data F).1 i).2.2.1] at live
+  have mem := (E₀.subordinate i live).2
+  change (exit.chart (owner i.val)) (src.chart.symm x) ∈
+    Metric.ball (F i.val).center (E₀.width i.val/2) at mem
+  rw [← home] at mem
+  have smallBall : x ∈ Metric.ball (F i.val).center (E₀.width i.val/2) :=
+    (src.chart.right_inv (src.target hx)) ▸ mem
+  have inCell : x ∈ (F i.val).active := ((E₀.buffer i.val).2
+    (Metric.ball_subset_closedBall (Metric.ball_subset_ball (half_le_self (E₀.buffer i.val).1.le) smallBall))).1
+  have seen : x ∈ site.obs B.source := by rw [home]; exact active inCell
+  obtain ⟨first,hess⟩ := RegisteredFailedStage.radial_comparison failed smooth hμ hμ₁ P geometry
+    phase₀ wave₀ exp source B.source x seen O op hit target
+  have order : m ≤ Q := Nat.le_add_right _ _
+  have lifted := registered_radial_lowered op hit order hμ first raw
+  have fits : (δ:ℝ) ≤ w := by
+    have prior : site.δ ≤ site.amplitude^blockExponent stage :=
+      Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        (le_add_of_nonneg_right (mul_nonneg (by norm_num) P.beta_pos.le))
+    have unit : (w:ℝ) ≤ 1 :=
+      (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small
+        (blockExponent_pos stage).le)).trans_eq Real.sqrt_one
+    exact (site.fourthExit_width P rfl).2.trans (prior.trans
+      ((Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)).symm.le.trans
+        (by rw [pow_two]; exact mul_le_of_le_one_right w.property.le unit)))
+  have mask := E₀.charged_source_mask_jet F i (m+1) w δ fits bumps site.smallScale O {x}
+  have price := registered_radial_outer op hit u v mask strain lower
+  have same : (⟨d^2,pow_pos B.width.property _⟩:Pos) = δ := by
+    apply Subtype.ext
+    change (B.width:ℝ)^2 = exit.δ
+    rw [width,Real.sq_sqrt (Real.rpow_nonneg exit.positive.le _)]
+  refine ⟨outer,O,op,hit,target,μ*fee,μ⁻¹*max 1 weightL,2^m*A*(D₀+2*D₁),
+    mul_nonneg hμ.le nn,mul_nonneg (inv_nonneg.mpr hμ.le) (zero_le_one.trans (le_max_left _ _)),
+    ?_,?_,?_,hess,price⟩
+  · refine le_trans (le_of_eq ?_) budget
+    unfold registeredRadialProjectionFee
+    dsimp only [Q,p]
+    field_simp [hμ.ne'] <;> ring
+  · change ForcingJet (m+1) (⟨d^2,pow_pos B.width.property _⟩:Pos) O {x} _ _
+    rw [same]
+    exact raw
+  · change ForcingJet (m+1) (⟨d^2,pow_pos B.width.property _⟩:Pos) O {x} _ _
+    rw [same]
+    exact lifted
+
+#print axioms RegisteredFailedStage.radial_comparison
+#print axioms RegisteredFailedStage.radial_room_taylor_budget
+end RadialTaylor
+
+/-- A necessary first-order test for the actual frozen node. In particular,
+normality at the center alone does not pay the linear projection. -/
+theorem registered_radial_frozen_test {site : Site} (B : FixedGaussianMaterial site)
+    (u v x : X) (hx : x ∈ B.chart.target) (m : ℕ) (grade : 1 ≤ m)
+    (δ : Pos) (O : Set X) (K : ℝ) (paid : ForcingJet m δ O {x}
+      (B.spatialSite.sourceProjection site.reference site.σ u u) K) :
+    let G := site.reference ∘ (B.chart.symm : X → M)
+    let V := B.spatialSite.localReal
+    let hess := fderiv ℝ (fderiv ℝ G) x v u
+    let second := fderiv ℝ (fderiv ℝ V) x v u
+    (δ:ℝ)*|site.σ⁻¹ * (2*(inner ℝ hess (fderiv ℝ V x u) +
+      inner ℝ (fderiv ℝ G x u) second))| ≤ K*‖v‖ := by
+  intro G V hess second
+  have regular : ContDiffOn ℝ ∞ G B.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas B.spatialSite.maximal)).contDiffOn
+  have dr : DifferentiableAt ℝ (fderiv ℝ G) x :=
+    ((regular.fderiv_of_isOpen B.chart.open_target (m:=∞) (by simp)).contDiffAt
+      (B.chart.open_target.mem_nhds hx)).differentiableAt (by simp)
+  have dv : DifferentiableAt ℝ (fderiv ℝ V) x :=
+    (B.spatialSite.local_smooth.1.fderiv_right (m:=∞) (by simp)).differentiable (by simp) x
+  let pair := fun y => inner ℝ (fderiv ℝ G y u) (fderiv ℝ V y u)
+  have left : DifferentiableAt ℝ (fun y => fderiv ℝ G y u) x :=
+    dr.clm_apply (differentiableAt_const u)
+  have right : DifferentiableAt ℝ (fun y => fderiv ℝ V y u) x :=
+    dv.clm_apply (differentiableAt_const u)
+  have smooth : DifferentiableAt ℝ pair x := left.inner ℝ right
+  have eqn : B.spatialSite.sourceProjection site.reference site.σ u u =ᶠ[𝓝 x]
+      (fun y => (site.σ⁻¹*2) • pair y) := by
+    filter_upwards [B.chart.open_target.mem_nhds hx] with y hy
+    rw [primaryGaussianProjection_metric B.spatialSite site.reference site.smooth site.σ y u u hy]
+    have dg := (regular.contDiffAt (B.chart.open_target.mem_nhds hy)).differentiableAt (by simp)
+    have eq := (increments_inducedMetric_hasDerivAt G V y u u dg
+      (B.spatialSite.local_smooth.1.differentiable (by simp) y)).deriv
+    change incrementsCoordinateMetricVariation G V y u u = _ at eq
+    change site.σ⁻¹ * incrementsCoordinateMetricVariation G V y u u = _
+    rw [eq]
+    simp only [pair,smul_eq_mul]
+    rw [real_inner_comm (fderiv ℝ V y u) (fderiv ℝ G y u)]
+    ring
+  have read : fderiv ℝ pair x v =
+      inner ℝ hess (fderiv ℝ V x u) + inner ℝ (fderiv ℝ G x u) second := by
+    unfold pair
+    rw [fderiv_inner_apply ℝ left right,fderiv_clm_apply dr (differentiableAt_const u),
+      fderiv_clm_apply dv (differentiableAt_const u)]
+    simp [hess,second,add_comm]
+  let f := B.spatialSite.sourceProjection site.reference site.σ u u
+  have obs : (δ:ℝ)*‖fderiv ℝ f x‖ ≤ K := by
+    simpa only [pow_one,norm_iteratedFDeriv_one] using paid.budget.2.2 1 grade x (mem_singleton _)
+  have bound := (mul_le_mul_of_nonneg_left ((fderiv ℝ f x).le_opNorm v) δ.property.le).trans
+    ((mul_assoc (δ:ℝ) _ _).symm.le.trans (mul_le_mul_of_nonneg_right obs (norm_nonneg v)))
+  dsimp only [f] at bound
+  rw [eqn.fderiv_eq,(smooth.hasFDerivAt.const_smul (site.σ⁻¹*2)).fderiv,
+    ContinuousLinearMap.smul_apply,smul_eq_mul,read,Real.norm_eq_abs,mul_assoc site.σ⁻¹] at bound
+  exact bound
+
+#print axioms registered_radial_frozen_test
+
 end FailedRadialRoom
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
