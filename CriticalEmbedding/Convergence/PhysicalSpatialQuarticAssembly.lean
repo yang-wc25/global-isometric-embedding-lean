@@ -640,3 +640,276 @@ end NormalSources
 #print axioms MaterialGridMeanData.of_spatialNormalSources
 end CriticalEmbedding.Convergence
 end
+
+noncomputable section
+open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1700000
+set_option synthInstance.maxHeartbeats 140000
+
+variable {κ «ι» J S F Cut M : Type*} {n q : ℕ} [DecidableEq κ] [DecidableEq Cut]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+variable [Fintype J] [DecidableEq J] [Fintype «ι»] [T2Space M]
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
+  (basis : Module.Basis J ℝ F)
+
+/-- Singleton outputs ensure that the selected means and modes recover the
+original four weights, including those used in the forcing tensors. -/
+theorem feedbackComponents_of_fixed_weights
+    {L : MixedPhysicalSite κ «ι» n M} {m : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (W : Fin 4 → QuarticWeight n M)
+    (solved : ∀ i, QuarticComponentSolve L.chart L.obs i
+      ((QuarticPacketFamily.ofWeights W).forcing L.demand i) L.reference m
+      (Real.sqrt L.amplitude) L.σ L.amplitude L.δ (K i) (fee i) {W i}) :
+    ∃ parts : FeedbackComponentWeights L m K fee, parts.weights = W := by
+  classical
+  choose count «D» means modes singleton movement comparison first modesReady using solved
+  choose meansChosen inMean meanReady using first
+  choose modesChosen inModes modeReady using fun i ↦ modesReady i (meansChosen i) (inMean i) (meanReady i)
+  have exactWeights : (fun i ↦ QuarticWeight.fromComponents («D» i).wavelength (meansChosen i) (modesChosen i)) = W :=
+    funext fun i ↦ singleton i ⟨meansChosen i,inMean i,modesChosen i,inModes i,rfl⟩
+  refine ⟨{ count := count, data := «D», mean := meansChosen, modes := modesChosen, meanReady := ?_, modeReady := modeReady,
+            movement := movement, comparison := comparison },exactWeights⟩
+  intro i
+  change («D» i).MeanReady L.chart L.obs ((QuarticPacketFamily.ofWeights
+    (fun t ↦ QuarticWeight.fromComponents («D» t).wavelength (meansChosen t) (modesChosen t))).forcing L.demand i)
+    L.reference L.σ L.δ m (meansChosen i)
+  rw [exactWeights]
+  exact meanReady i
+
+/-- Charge the extra factor to the unused part of the seed exponent. -/
+private theorem spatial_mode_sums_at_unit_price {h A g B K E₀ S₀ velocity error loss : ℝ} {L r : ℕ}
+    (hh : 0 < h) (h1 : h ≤ 1) (hA : 0 ≤ A) (smallA : A ≤ 1/100)
+    (hr : r ≤ 2) (hB : 0 ≤ B) (hK : 0 ≤ K) (hE : 0 ≤ E₀)
+    (reserve : loss ≤ 1/160) (depth : 3 ≤ g*((L+1 : ℕ) : ℝ))
+    (move : K*B*h^(3/160:ℝ) ≤ 1) (last : E₀*B*h^(3/160:ℝ) ≤ 1) :
+    let v := h^A
+    let i := r+1
+    S₀ ≤ B*h^(-loss)*v^(-3*(r : ℝ)/2) →
+    velocity ≤ K*v^(-3/2 : ℝ)*S₀ →
+    error ≤ E₀*h^(g*((L+1 : ℕ) : ℝ))*S₀ →
+    (Real.sqrt h)^(i+1)*velocity ≤ 1 * (h^(((i : ℝ)+1)/2-1/40)*v^(-3*(i : ℝ)/2)) ∧
+    (Real.sqrt h)^(i+1)*error ≤ 1*h^(2+1/8 : ℝ) := by
+  intro v i active movement residual
+  have charged : S₀ ≤ (B*h^(3/160:ℝ))*h^(-(loss+3/160))*v^(-3*(r : ℝ)/2) := by
+    rw [mul_assoc B,←Real.rpow_add hh,show (3:ℝ)/160 + -(loss+3/160) = -loss by ring]
+    exact active
+  have entered : loss+3/160 ≤ 1/40 := by linarith only [reserve]
+  have paid := integerReturn_quartic_purchase (r:=r) (L:=L) hh h1 hA smallA hr
+    (mul_nonneg hB (Real.rpow_nonneg hh.le _)) hK hE entered depth charged movement residual
+  rw [mul_assoc] at move last
+  have vv : 0 < v := Real.rpow_pos_of_pos hh _
+  exact ⟨paid.1.trans (mul_le_mul_of_nonneg_right move
+      (mul_nonneg (Real.rpow_nonneg hh.le _) (Real.rpow_nonneg vv.le _))),
+    paid.2.trans (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg hh.le _))⟩
+
+section ReturnPrices
+
+variable {L : MixedPhysicalSite κ «ι» n M} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ}
+  {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3} {cover : MixedPrimaryCover L U}
+
+/-- The two mean charges cost at most three each. The amplitude gain
+pays for the modes at this return's own depth. -/
+def mixedReturnFitsFour (L : MixedPhysicalSite κ «ι» n M) (R : MixedInverseRates)
+    (c : MixedStageRates) (m depth : ℕ) (i : Fin 3) (rate loss : ℝ) : Prop :=
+  let bill := mixedChainPrices (q:=q) j β basis L R c m depth (i.val+2) rate
+  c.cutLoss+((i.val+2:ℕ):ℝ)*loss+c.seedLoss ≤ 1/160 ∧
+  (c.meanMovement:ℝ) ≤ 3 ∧ (c.meanError:ℝ) ≤ 3 ∧
+  bill.1*L.amplitude^(3/160:ℝ) ≤ 1 ∧ bill.2*L.amplitude^(3/160:ℝ) ≤ 1
+
+/-- Retain the chosen finite normal mean and both quadratures at price four.
+The previous outputs in the forcing are unchanged. -/
+theorem componentSolve_of_discounted_return
+    (S₀ : MixedStageInput (Cut:=Cut) (q:=q) j β basis L R c m depth U V Z i cover)
+    (paid : mixedReturnFitsFour (q:=q) j β basis L R c m depth i cover.countRate cover.loss)
+    (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
+    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) :
+    QuarticComponentSolve L.chart L.obs i.succ (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
+      L.reference m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ 4 4 {(S₀.output j β basis).weight} := by
+  obtain ⟨tight,move,last,discount⟩ := paid
+  let fees := mixedUnitFees (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis R m depth
+  let «D» := S₀.data j β basis
+  let H := mixedLowerForcing L.demand U.weight V.weight Z.weight i
+  let P := finiteNormalMean Finset.univ S₀.summands
+  let modes := fun a ↦ (S₀.piece j β basis a).paid.mode
+  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference «D» L.chart L.obs H L.scale L.reference
+    L.smooth L.slope L.δ m P (S₀.paidMean j β basis)
+  have sums (b : «ι») (z : E n) (hz : z ∈ L.obs b) (k : ℕ) (hk : k ≤ m) := by
+    have spec := mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
+    have C₀ : 0 ≤ fees.1 := zero_le_one.trans spec.1
+    have K₀ : 0 ≤ fees.2 := spec.2.1
+    have hT : 0 ≤ L.transition m := zero_le_one.trans (L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside m).1
+    have hv : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+    have nonnegM : 0 ≤ mixedMovementPrice (L.transition m) c.determinant fees.2 m depth := by
+      dsimp only [mixedMovementPrice,packetTransitionPrice]; positivity
+    have nonnegE : 0 ≤ mixedLastPrice (L.transition m) fees.1 c.determinant fees.2 m depth := by
+      dsimp only [mixedLastPrice,packetTransportPrice]; positivity
+    have bound := mixedComponentData_charges S₀.words j L.chart depth m L.positive L.slope_le hv spec.1 K₀
+      c.determinant.2 hT S₀.smallGain (fun a ↦ (S₀.geometry a).seed_pos.le) S₀.band S₀.meanValue S₀.meanError b z
+    let B := (c.cut:ℝ)*(1+2*(cover.countRate:ℝ))^(i.val+2)*c.seed
+    have discounted (a x : ℝ) (ha : 0 ≤ a) (hf : (a+x)*L.amplitude^(3/160:ℝ) ≤ 1) :
+        x*L.amplitude^(3/160:ℝ) ≤ 1 :=
+      (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left ha)
+        (Real.rpow_nonneg L.positive.le _)).trans hf
+    exact spatial_mode_sums_at_unit_price (r := i.val) (L := depth) L.positive L.small
+      L.exponent_nonneg L.exponent_small (by omega)
+      (show 0 ≤ B by dsimp only [B]; positivity)
+      nonnegM nonnegE tight S₀.depthGain
+      (discounted _ _ c.meanMovement.property discount.1)
+      (discounted _ _ c.meanError.property discount.2)
+      (S₀.seedSum j β basis b z hz priorB priorC) bound.1 (bound.2 k hk)
+  have hv : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have combined (x : ℝ) : 3*x + 1*x = 4*x := by ring
+  refine ⟨S₀.count,«D»,{P},fun _ a ↦ {modes a},?_,?_,?_,⟨P,rfl,physicalMean⟩,?_⟩
+  · rintro W ⟨P',hp,V',hv',eq⟩
+    have ep : P' = P := hp
+    have ev : V' = modes := funext fun a ↦ hv' a
+    subst P' V'
+    exact eq
+  · intro b z hz
+    have bound := (S₀.meanMovement b z hz).trans (mul_le_mul_of_nonneg_right move
+      (mul_nonneg (Real.rpow_nonneg L.positive.le _) (Real.rpow_nonneg hv.le _)))
+    rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
+    exact (add_le_add bound (sums b z hz 0 (Nat.zero_le m)).1).trans_eq
+      (combined _)
+  · intro b z hz k hk
+    have bound := (S₀.meanLast b z hz k hk).trans
+      (mul_le_mul_of_nonneg_right last (Real.rpow_nonneg L.positive.le _))
+    rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
+    exact (add_le_add bound (sums b z hz k hk).2).trans_eq
+      (combined _)
+  · intro _ _ _ a
+    exact ⟨modes a,rfl,(S₀.paidModes j β basis a).1⟩
+
+end ReturnPrices
+
+/-- The quadratic, cubic and quartic returns may have different depths.
+Restrict each solved field to the common observation grade only after
+paying for its own modes. All four mean equations then use the same family. -/
+theorem feedbackComponents_of_discounted_returns
+    {L : MixedPhysicalSite κ «ι» n M} {m d d₂ d₃ d₄ : ℕ}
+    {U : MixedPhysicalWeight κ n M} {cover : MixedPrimaryCover L U}
+    {R₂ R₃ R₄ : MixedInverseRates} {c₂ c₃ c₄ : MixedStageRates}
+    (primary : PrimaryFeedbackComponents L m 1 1) (same : primary.selected = U)
+    (second : MixedStageInput (Cut:=Cut) (q:=q) j β basis L R₂ c₂ (quarticFeedbackBase m d 0) d₂ U U U 0 cover)
+    (third : MixedStageInput (Cut:=Cut) (q:=q) j β basis L R₃ c₃ (quarticFeedbackBase m d 1) d₃
+      U (second.output j β basis) U 1 cover)
+    (fourth : MixedStageInput (Cut:=Cut) (q:=q) j β basis L R₄ c₄ (quarticFeedbackBase m d 2) d₄
+      U (second.output j β basis) (third.output j β basis) 2 cover)
+    (pay₂ : mixedReturnFitsFour (q:=q) j β basis L R₂ c₂ (quarticFeedbackBase m d 0) d₂ 0 cover.countRate cover.loss)
+    (pay₃ : mixedReturnFitsFour (q:=q) j β basis L R₃ c₃ (quarticFeedbackBase m d 1) d₃ 1 cover.countRate cover.loss)
+    (pay₄ : mixedReturnFitsFour (q:=q) j β basis L R₄ c₄ (quarticFeedbackBase m d 2) d₄ 2 cover.countRate cover.loss) :
+    ∃ parts : FeedbackComponentWeights L m (fun _ ↦ 4) (fun _ ↦ 4),
+      parts.weights = ![U.weight,(second.output j β basis).weight,(third.output j β basis).weight,
+        (fourth.output j β basis).weight] := by
+  subst U
+  have width : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+  have use₂ := second.uses_source j β basis
+  have use₃ := third.uses_source j β basis
+  have s₂ := componentSolve_of_discounted_return j β basis second pay₂ (fun h ↦ by omega) (fun h ↦ by omega)
+  have s₃ := componentSolve_of_discounted_return j β basis third pay₃ (fun _ ↦ use₂) (fun h ↦ by omega)
+  have s₄ := componentSolve_of_discounted_return j β basis fourth pay₄ (fun _ ↦ use₂) (fun _ ↦ use₃)
+  have one : ((1:ℝ≥0):ℝ) ≤ ((4:ℝ≥0):ℝ) := by norm_num
+  have four : (4:ℝ) ≤ ((4:ℝ≥0):ℝ) := by norm_num
+  apply feedbackComponents_of_fixed_weights
+  intro i
+  fin_cases i
+  · exact quarticComponentSolve_retain_field primary.componentSolve le_rfl L.positive.le width
+      one one rfl
+  · exact quarticComponentSolve_retain_field s₂ (quarticFeedbackBase_ge m d 0) L.positive.le width four four rfl
+  · exact quarticComponentSolve_retain_field s₃ (quarticFeedbackBase_ge m d 1) L.positive.le width four four rfl
+  · exact quarticComponentSolve_retain_field s₄ (quarticFeedbackBase_ge m d 2) L.positive.le width four four rfl
+
+#print axioms feedbackComponents_of_fixed_weights
+#print axioms mixedReturnFitsFour
+#print axioms componentSolve_of_discounted_return
+#print axioms feedbackComponents_of_discounted_returns
+
+end CriticalEmbedding.Convergence
+end
+
+
+noncomputable section
+namespace CriticalEmbedding.Endpoint
+
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open CriticalEmbedding.Phase1 Correction.Phase1 Convergence Convergence.Smoothing Installation
+open scoped BigOperators ContDiff Topology NNReal
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+set_option maxHeartbeats 800000
+set_option backward.isDefEq.respectTransparency false
+
+variable {n q : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "X" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+
+/-- Insert an arbitrary smooth stress covector on an already funded room.
+Only the forcing changes. Projecting it to the row space leaves the placed
+position unchanged and gives an active reading with the exact kernel remainder. -/
+theorem NormalMeanChart.exists_funded_row_placement
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (N : NormalMeanChart S q F e σ) (chart : e ∈ maximalAtlas IM ∞ M)
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hσ : σ ≠ 0)
+    (mask : M → ℝ) (reg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ mask)
+    (src : tsupport mask ⊆ e.source) (mapped : N.support = e '' tsupport mask)
+    (ψ : X → StrongDual ℝ S) (hψ : ContDiffOn ℝ ∞ ψ N.domain) :
+    let force := fun z ↦ mask (e.symm z) • ψ z
+    let read := fun u v z ↦
+      let t := N.stress.symm (symmetricSquareProduct X u v)
+      force z t - force z (N.kernelPart z t)
+    ∃ P : QuarticMeanField n M, tsupport P.field ⊆ tsupport mask ∧
+      (∀ z ∈ N.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] fun y ↦
+        N.frame y ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm
+          ((-1/2 : ℝ) • metricRowCoefficient (N.metric y) (N.row y) (force y)))) ∧
+      NormalMeanReading F e σ P N.domain read ∧
+      ∀ z ∈ N.domain, ∀ u v : X,
+        let t := N.stress.symm (symmetricSquareProduct X u v)
+        quarticPacketComponent e u v (linearStrain (I:=IM) σ F P.field) z +
+          force z (N.kernelPart z t) = force z t := by
+  intro force read
+  have cut : ContDiffOn ℝ ∞ (fun z ↦ mask (e.symm z)) N.domain :=
+    ((reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn).mono N.inside
+  let actual : NormalMeanChart S q F e σ := { N with
+    forcing := force
+    forcingSmooth := cut.smul hψ
+    vanishes := by
+      intro z hz off
+      have away : e.symm z ∉ tsupport mask := by
+        intro hit
+        apply off
+        rw [mapped]
+        exact ⟨e.symm z,hit,e.right_inv (N.inside hz)⟩
+      change mask (e.symm z) • ψ z = 0
+      rw [image_eq_zero_of_notMem_tsupport away,zero_smul] }
+  obtain ⟨P,support,germ⟩ := actual.exists_placed chart
+  have reading : NormalMeanReading F e σ P N.domain read := by
+    refine NormalMeanReading.active (RealizedNormalMean.rowPartChart actual) Subset.rfl ?_ ?_
+    · intro z hz
+      exact (germ z hz).self_of_nhds.trans (RealizedNormalMean.rowPartChart_position actual z hz).symm
+    · intro z _ t ht
+      exact RealizedNormalMean.rowPartChart_annihilates actual (z:=z) t ht
+  refine ⟨P,?_,germ,reading,?_⟩
+  · intro x hx
+    obtain ⟨y,hy,rfl⟩ := support hx
+    change y ∈ N.support at hy
+    rw [mapped] at hy
+    obtain ⟨p,hp,rfl⟩ := hy
+    rw [e.left_inv (src hp)]
+    exact hp
+  intro z hz u v t
+  rw [reading.eq_strain smooth chart hσ N.openDomain z hz u v]
+  exact sub_add_cancel _ _
+
+#print axioms CriticalEmbedding.Endpoint.NormalMeanChart.exists_funded_row_placement
+
+end CriticalEmbedding.Endpoint
+end
+
