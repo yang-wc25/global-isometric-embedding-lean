@@ -228,9 +228,10 @@ private theorem smoothDirectionTable {Z X E R S : Type*}
         ((cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] W)).symm (χ w).2.1)))) U := by
   intro x hx
   have hc := sm.contDiffAt (op.mem_nhds hx)
+  have hcomp := (he x hx).comp x hc.fst
   exact readComposedCoordinates (A := ↥C.ker) (B := ↥W) (E := LinearMap.BilinForm ℝ X)
     (frameDirectionReader (X := X) (K := C.ker))
-    (fun w => embed (χ w).1) (fun w => (χ w).2.1) x ((he x hx).comp x hc.fst) hc.snd.fst
+    (fun w => embed (χ w).1) (fun w => (χ w).2.1) x hcomp hc.snd.fst
 
 end SmoothTable
 
