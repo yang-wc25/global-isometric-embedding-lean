@@ -2828,6 +2828,144 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_priced_charged_double_normal_mo
 
 end SampledPureReturn
 
+section ReconstructedGroundEnergy
+
+open Module MeasureTheory Metric Filter IsManifold GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+  CriticalEmbedding.NewBatch06 CriticalEmbedding.Phase1 Endpoint.GaussianPrimary
+  CriticalEmbedding.NewBatch09 Correction.IntegerCarriers Endpoint.PrimaryGaussianTransport
+open scoped BigOperators Classical ComplexOrder MatrixOrder
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private theorem chargedSpatialKernelZero (ξ : StrongDual ℝ X) (a b : X → Y)
+    (y : X) (α : ℝ) (dα : StrongDual ℝ X) (u v : X) :
+    spatialAmplitudeKernel ξ a b 0 y α dα u v =
+      α^2 * GaussianPrimary.kernel ξ a b 0 y u v := by
+  simp only [spatialAmplitudeKernel,zero_pow (by decide : (3:ℕ) ≠ 0),
+    zero_pow (by decide : (4:ℕ) ≠ 0),zero_mul,add_zero]
+
+private theorem chargedSingleGroundKernel (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (coord : Fin n → StrongDual ℝ X) (ρ : ℝ) (y u v : X) :
+    let amp := m.chartAmplitude χ coord (fun _ ↦ 0) (fun _ _ ↦ 0) true
+    GaussianPrimary.kernel m.frequency (amp false ρ) (amp true ρ) 0 y u v =
+      (1/2:ℝ) * (χ (ρ • y))^2 * Real.exp (-(m.damping y y)) *
+        (‖m.realCoeff 0‖^2 + ‖m.imagCoeff 0‖^2) * m.frequency u * m.frequency v := by
+  intro amp
+  let a := fun t : X ↦ χ (ρ • t) • m.realCoeff 0
+  let b := fun t : X ↦ χ (ρ • t) • m.imagCoeff 0
+  have read (side : Bool) :
+      amp side ρ = fun t ↦ chirpedPiece side m.damping m.chirp (a t) (b t) t := by
+    funext t
+    have poly (w : Fin 1 → Y) :
+        m.polynomial coord (fun _ ↦ 0) (fun _ _ ↦ 0) w t = w 0 := by
+      simp [PolynomialMark.polynomial,Fin.sum_univ_one]
+    have factor : relativeFactor (fun x ↦ m.damping x x) t =
+        Real.exp ((‖t‖^2-m.damping t t)/2) := by
+      unfold relativeFactor
+      congr 1
+      ring
+    dsimp only [a,b]
+    rw [chirpedPiece_common_scale]
+    cases side <;> simp only [amp,PolynomialMark.chartAmplitude,PolynomialMark.chirped,
+      if_true,Bool.false_eq_true,if_false,poly,factor,chirpedPiece,smul_smul,mul_comm]
+  rw [read false,read true,chirped_zero_width m.frequency m.damping m.chirp a b y u v]
+  simp only [a,b,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]
+  ring
+
+private theorem chargedNormalGroundAgreement
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (N : NormalMeanChart S q F e σ) (z : X) (hz : z ∈ N.domain)
+    (regular : ContDiffAt ℝ ∞ (F ∘ (e.symm : X → M)) z)
+    (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H) (hp : (phaseImaginaryWeight H).PosDef)
+    (ξ : StrongDual ℝ X) (b : Fin 2 → StrongDual ℝ X)
+    (hb : ∀ i, b i ∈ (normedMixedStressPencil N.stress (N.row z) ξ).ker)
+    (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (freq : m.frequency = ξ)
+    (damp : m.damping = markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)
+    (realCol : m.realCoeff 0 = N.groundVector z m.frequency (b 0))
+    (imagCol : m.imagCoeff 0 = N.groundVector z m.frequency (b 1))
+    (pre : List (Fin n → MvPolynomial (Fin n) ℂ)) (χ : X → ℝ)
+    (coord : Fin n → StrongDual ℝ X) (ρ α : ℝ) (dα : StrongDual ℝ X) (y u v : X) :
+    let fs := pre ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
+    let AB := finitePrimaryCovectorAmplitudes H hs hp χ ρ 0 fs
+    let V := primaryReconstructedAmplitudes N.stress σ (F ∘ (e.symm : X → M))
+      N.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q)) ξ AB.1 AB.2 z 0
+    let amp := m.chartAmplitude χ coord (fun _ ↦ 0) (fun _ _ ↦ 0) true
+    let reconstructed := spatialAmplitudeKernel ξ (fun t ↦ (V t).1) (fun t ↦ (V t).2) 0 y α dα u v
+    reconstructed = spatialAmplitudeKernel m.frequency (amp false ρ) (amp true ρ) 0 y α dα u v ∧
+      reconstructed = α^2 * ((1/2:ℝ) * (χ (ρ • y))^2 * Real.exp (-(primaryHessian H y y).im) *
+        N.groundEnergy z ξ (b 0) (b 1) * ξ u * ξ v) := by
+  intro fs AB V amp reconstructed
+  have lift : reconstructed = α^2 * ((1/2:ℝ) * (χ (ρ • y))^2 * Real.exp (-(primaryHessian H y y).im) *
+      N.groundEnergy z ξ (b 0) (b 1) * ξ u * ξ v) := by
+    unfold reconstructed
+    rw [chargedSpatialKernelZero]
+    exact congrArg (fun s : ℝ ↦ α^2 * s)
+      (normalMeanChart_finitePrimary_kernel_zero N z hz regular H hs hp ξ b hb pre χ ρ y u v)
+  have decay : m.damping y y = (primaryHessian H y y).im := by rw [damp] <;> rfl
+  refine ⟨lift.trans ?_,lift⟩
+  unfold amp
+  rw [chargedSpatialKernelZero,chargedSingleGroundKernel m χ coord ρ y u v,
+    decay,realCol,imagCol,freq,NormalMeanChart.groundEnergy]
+
+/-- Compare the physical ground packet with the reconstructed packet on the
+same angular draw. The normal synthesis already rotates the columns to
+(−N₁,N₀). The statement is confined to their masked Hermitian slot at
+width zero, for arbitrary offset cutoff scale and test directions. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_ground_packet_zero
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {ι H₀ : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M} {i : ι}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : H₀ → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H₀ → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=q) site i tensor met laws body r x)
+    (j : Fin R.packet.count) (θ : R.packet.commonBody) (z : X) (hz : z ∈ R.active)
+    (pre : List (Fin n → MvPolynomial (Fin n) ℂ)) (mask : X → ℝ) (ρ : ℝ) (y u v : X) :
+    let P := R.packet
+    let field := P.original j
+    let p := (z,field.offset z + P.samplingRadius • (P.key j θ).val)
+    let data := field.angular.physical p (P.phasePoint_mem j θ z (R.subset hz))
+    let H := field.angular.hessian p
+    let b := field.angular.right p
+    let ξ := field.frequency p
+    let menu := P.groundPacket j R.ground.gate R.ground.smoothGate R.ground.gateSupport
+      R.ground.cut R.ground.smoothCut R.ground.compactCut R.ground.unitCut
+    let m := menu.mark θ (0,z)
+    let fs := pre ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
+    let AB := finitePrimaryCovectorAmplitudes H data.2.2.1 data.2.2.2.2.1 R.ground.cut ρ 0 fs
+    let V := primaryReconstructedAmplitudes R.normal.stress site.σ
+      (site.reference ∘ ((site.chart i).symm : X → M)) R.normal.frame
+      (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q)) ξ AB.1 AB.2 z 0
+    let amp := m.chartAmplitude menu.cutoff menu.coordinate menu.grade menu.multi true
+    let reconstructed := spatialAmplitudeKernel ξ (fun t ↦ (V t).1) (fun t ↦ (V t).2)
+      0 y (mask z) (fderiv ℝ mask z) u v
+    reconstructed = spatialAmplitudeKernel m.frequency (amp false ρ) (amp true ρ)
+      0 y (mask z) (fderiv ℝ mask z) u v ∧
+      reconstructed = (mask z)^2 * ((1/2:ℝ) * (R.ground.cut (ρ • y))^2 *
+        Real.exp (-(primaryHessian H y y).im) *
+        R.normal.groundEnergy z ξ (b 0) (b 1) * ξ u * ξ v) := by
+  intro P field p data H b ξ menu m fs AB V amp reconstructed
+  have inRoom : z ∈ P.window := R.subset hz
+  have inDomain : z ∈ R.normal.domain := P.inDomain inRoom
+  have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have regular : ContDiffAt ℝ ∞ (site.reference ∘ ((site.chart i).symm : X → M)) z :=
+    ((site.smooth ((site.chart i).symm z)).comp z
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas (R.normal.inside inDomain))).contDiffAt
+  have null (k : Fin 2) : b k ∈ (normedMixedStressPencil R.normal.stress (R.normal.row z) ξ).ker :=
+    (mem_normedMixedStressPencil_ker_iff _ _ _ _).mpr
+      ((mem_mixedStressPencil_ker_iff _ _ _ _).mp (data.1 k))
+  have read := P.ground_packet_at j R.ground.smoothGate R.ground.gateSupport
+    R.ground.smoothCut R.ground.compactCut R.ground.unitCut z inRoom
+    (R.ground.plateau z (subset_closure hz)).eq_of_nhds θ
+  exact chargedNormalGroundAgreement R.normal z inDomain regular H data.2.2.1 data.2.2.2.2.1
+    ξ b null m read.1 read.2.2.1 read.2.2.2.2.1 read.2.2.2.2.2.1 pre R.ground.cut
+    menu.coordinate ρ (mask z) (fderiv ℝ mask z) y u v
+
+#print axioms CriticalEmbedding.Endpoint.charged_ground_packet_zero
+
+end ReconstructedGroundEnergy
+
 section RegisteredMixedCenterPlacement
 
 open MeasureTheory Metric GaussianPrimary IsManifold CriticalEmbedding.NewBatch09
@@ -4111,3 +4249,214 @@ end RegisteredMixedCenterPlacement
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
+
+end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Module MeasureTheory Manifold Bundle
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint
+  GlobalPolynomialEndpoint.UniformEndpoint AngularPolynomial HeldHomotopy KernelTransport
+  FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline
+  Incidence.DetectorElection Incidence.ActualCopies DenseFundedCharacters
+  DenseRewrittenFunding FundedInertia Continuation DirectedMasterFunding
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+  Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.TerminalMetricBudget.InstalledPacket Installation.PulseStageMetricBudget
+  Installation.TerminalShapeBudget Installation.PolarGap Installation.NativeAccelerationJets
+open Endpoint Endpoint.InvoicePrimitives Endpoint.GaussianPrimary Reference Convergence Convergence.Smoothing Correction.Phase1
+  Correction.IntegerCarriers NewBatch01 NewBatch06 NewBatch09 SignedPencils
+  SignedPencils.P03 SignedPencils.P04 SliceCoordinates
+open scoped AtlasParameterInstances Classical ContDiff Topology BigOperators NNReal MeasureTheory Manifold
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+
+local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+private abbrev registeredRadialRawDecode :
+    (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ) ≃L[ℝ]
+      (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n) :=
+  (Module.finBasis ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)).equivFun.toContinuousLinearEquiv.symm
+
+local notation "radialOrder" => (materialPulseInterval 4).2.1.le
+local notation "radialUnitRadius" => (fun (_ : OldLine n) (_ : M × ℝ) ↦ (1 : ℝ))
+
+/-- One elected pulse on a preferred atlas. Its quadratic sampling and registered
+installation share the spray, rotation, material basis, radius and tolerance. -/
+structure RegisteredRadialData (g : Reference.Draft.Metric n M) (distance : M → M → ℝ) where
+  h7 : 7 ≤ n
+  heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2)
+  hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ heightMap
+  scale : ℝ
+  posScale : 0 < scale
+  reserved : Reference.Draft.Metric n M
+  chord : ℝ
+  gap : ℝ
+  bounds : Reference.Draft.heightMargins (fun x ↦ scale • heightMap x) distance chord gap
+  lim : M → ReferenceAmbient n
+  P : M → ReferenceAmbient n
+  refSmooth : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ P
+  refImm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) P x)
+  seed : UnitReferenceSeed (E:=CriticalEmbedding.E n) P
+  weight : Fin 4 → M → ℝ
+  weak : Fin 4 → M → ReferenceAmbient n
+  fields : ReferencePulseFields (f:=P) weight weak
+  r : ℝ
+  rpos : 0 < r
+  hpos : 0 < n
+  inventory : NativeInventory IM M n hpos
+  b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)
+  C : Matrix (Fin (count n)) (Fin (colors n)) ℝ
+  raw' : inventory.Inputs → M → ℝ
+  smoothRaw : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw' j)
+  ρ : OldLine n → M → ℝ
+  sf : OldLine n → M → ℝ
+  θ : Fin 2 → M → ℝ
+  core : RetainedSite n (inventory.beforePulse+1) → Set M
+  d : RetainedSite n (inventory.beforePulse+1) → M → ℝ
+  ds : RetainedSite n (inventory.beforePulse+1) → M → ℝ
+  copies : ClosedCopyPrograms inventory.name core d ds
+  χ : RetainedSite n (inventory.beforePulse+1) → M → ℝ
+  code : Fin ((inventory.beforePulse+1)*colors n) → ℝ
+  z : NativeInteger n hpos (fun _ : Fin 2 ↦ 0)
+  m : MasterChoices n
+  ε : ℝ
+  hε : ε ∈ Ioo (0:ℝ) 1
+  pulseGeometry : ElectedPulseGeometry inventory raw' z seed m ρ sf θ d ds ε 1 C code b g weight r
+  indices : Finset M
+  preferredAtlas : BufferedScalarAtlas (↥indices) n M
+  unitCut : ∀ i y, |preferredAtlas.cutoff i y| ≤ 1
+  charted : ∀ i : ↥indices, (preferredAtlas.chart i).toPartialEquiv = extChartAt IM (i:M)
+  B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n)
+  live : NativePhysicalSprayAt inventory raw' z m ρ sf θ d ds ε 1 C code (f:=P)
+    radialOrder radialUnitRadius B'
+  p : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ
+  inBall : p ∈ Metric.ball 0 1
+  regular : OriginalRegularSignedGroupRotation b inventory raw' z m ρ sf θ d ds ε 1 C code
+    radialOrder radialUnitRadius B' refImm p
+  rot : OriginalFourRotation b inventory raw' z m ρ sf θ d ds 1 C code ε
+    radialOrder radialUnitRadius B' refImm p
+  unit : ∀ (y : M × Icc (materialPulseLower 4) (materialPulseUpper 4)) (i : Fin (4*n)),
+    seedColumnEnergy (materialSpray (f:=P) radialUnitRadius B' (registeredRadialRawDecode (n:=n) p) y i) = 1
+  reads : OriginalGaussianReads («D»:=inventory) (raw:=raw') (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
+    (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=1) (C:=C) (code:=code) (seed:=seed) (χ:=χ)
+    (weight:=weight) (weak:=weak) (fields:=fields) live p
+  pair : MaterialPairRegular z (f:=P) radialOrder radialUnitRadius B' p
+  complex : OriginalSignedComplexCharts b inventory raw' z m ρ sf θ d ds 1 C code ε
+    radialOrder radialUnitRadius B' refImm p
+  radius : ℝ
+  posRadius : 0 < radius
+  tolerance : ℝ
+  posTol : 0 < tolerance
+  fit : tolerance ≤ radius
+  sampling : OriginalQuadraticFixedMomentSamplingAt
+    (j₀:=registeredMaterialTensor n) (basis₀:=b) (chart:=fun i : ↥indices ↦ i.val)
+    (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (laws:=fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+    (bodies:=fun _ _ k ↦ nativeSamplingUnitBall k)
+    (names:=inventoryMeasuredRowNames inventory) (atlas:=preferredAtlas) (g:=g)
+    (spray:=live) (q:=p) (fields:=fields) radius tolerance
+  installation : OriginalRadialPrimaryInstallationFor true (tol:=tolerance)
+    (j₀:=registeredMaterialTensor n) (basis₀:=b) (chart:=fun i : ↥indices ↦ i.val)
+    (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (laws:=fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+    (bodies:=fun _ _ k ↦ nativeSamplingUnitBall k)
+    (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+    (g:=g) (g₀:=reserved) (h₇:=h7) (height:=heightMap) (s:=scale) (dist:=distance)
+    (cb:=chord) (db:=gap) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+    (rawSmooth:=smoothRaw) (core:=core) (copies:=copies)
+    (atlas:=preferredAtlas) (names:=inventoryMeasuredRowNames inventory) radius
+
+/-- For the prescribed metric, elect the full charts before choosing the
+rotation and retain the registered installation of those same samples. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    Nonempty (RegisteredRadialData g distance) := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  have hg : max originalFourThreshold physicalSchurThreshold ≤ n := (le_max_right _ _).trans dimension
+  have hSchur : physicalSchurThreshold ≤ n := (le_max_right _ _).trans hg
+  have h7 : 7 ≤ n := (show 7 ≤ 6400*(2048+1) by decide).trans
+    ((le_max_right _ _).trans ((le_max_left _ _).trans hg))
+  obtain ⟨b₀,smoothHeight,embedHeight,scale,posScale,reserved,chord,gap,metricEq,half,bounds,elect⟩ :=
+    elected_buffered_gaussian_graphs_for_original_metric hg g
+      (fun _ ↦ univ) (fun _ ↦ Filter.univ_mem) (fun _ ↦ 0)
+  let inclusion := verticalHeightInclusion (Phase1Check.reference_inventory n h7).2.2.1
+  let heightMap := inclusion ∘ b₀
+  have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ heightMap :=
+    inclusion.toContinuousLinearMap.contMDiff.comp smoothHeight
+  obtain ⟨lim,exactMetric,contract⟩ := Reference.exists_c1_reference ((show 3 ≤ 7 by decide).trans h7) reserved
+  obtain ⟨P,a,apos,asmall,refSmooth,refImm,approx,derBound,material⟩ := elect lim exactMetric contract
+  obtain ⟨seed,weight,weak,fields,r,rpos,hpos,inventory,_,C,_,_,old,_,bank,_,library,w,t,_,_,atRegion⟩ :=
+    material
+  have room : 0 < volume (univ : Set (Fin ((inventory.beforePulse+1)*colors n) → ℝ)) :=
+    isOpen_univ.measure_pos volume Set.univ_nonempty
+  let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex
+    (finCongr (show Module.finrank ℝ (CriticalEmbedding.E n) = n by simp [CriticalEmbedding.E]))
+  let f₀ : inventory.Inputs → M → ℝ := fun _ _ ↦ 0
+  have hf₀ : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j) := fun _ ↦ contMDiff_const
+  let raw' := affineGlobalField inventory.atlas f₀ (inventory.jetCoordinates t)
+  have smoothRaw (j) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw' j) :=
+    (hf₀ j).add (finiteJetField_contMDiff inventory.atlas (inventory.jetCoordinates t) j)
+  let baseCoords : AllCoordinates n hpos (RemainingRegister n) (MasterRegister n) :=
+    ((w,fun _ ↦ 1),initialMasterChoices n)
+  obtain ⟨ρ,_,sf,_,θ,hθ,sw,_,prog,tubes,_,core,outerSet,d,ds,dw,sites,copies,χ,inner,layer,_,
+    code,_,_,pick⟩ := atRegion univ room
+  obtain ⟨z,m,_,candidate,_,_,_,coupled,_,_⟩ := pick 1 zero_lt_one univ isOpen_univ (mem_univ _)
+  obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
+  have buy := original_copy_firsts_and_election inventory z m 35 f₀ hf₀ t b g ρ sf θ sw core outerSet d ds
+    baseCoords dw (materialPulseLower 4) (materialPulseUpper 4) 1 sites tubes (library.1 θ hθ)
+    code C candidate copies coupled
+  obtain ⟨indices,preferredAtlas,unitCut,charted⟩ :=
+    exists_preferred_unit_bufferedScalarAtlas (n:=n) (M:=M)
+  let parent : ↥indices → M := fun i ↦ i.val
+  let rowNames := inventoryMeasuredRowNames inventory
+  let tensor := registeredMaterialTensor n
+  let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let met := registeredStressCoordinateMetric n
+  obtain ⟨ε,hε,⟨solved,pulseGeometry,rotation,prices⟩,firsts⟩ := buy 1 zero_lt_one
+  have measured := BufferedGaussianProgram.to_measured_pencil
+    (b:=b) («D»:=inventory) (raw:=raw') (hh:=hh) (seed:=seed) (rawSmooth:=smoothRaw)
+    (core:=core) (copies:=copies) (atlas:=preferredAtlas) (names:=rowNames) (material:=tensor)
+    unitCut refSmooth refImm inner prog.switch_smooth sites.layout.selector_smooth
+    sites.layout.donor_smooth sites.layout.selector_plateau layer (@firsts) hn hz solved prices
+    hSchur pulseGeometry rotation
+  have preferred := BufferedMeasuredPencilProgram.preferred_gaussian_program
+    (b:=b) («D»:=inventory) (raw:=raw') (hh:=hh) (seed:=seed) (rawSmooth:=smoothRaw)
+    (core:=core) (copies:=copies) (atlas:=preferredAtlas) (names:=rowNames)
+    tensor parent charted refSmooth refImm sites.layout.donor_smooth
+    prog.switch_smooth sites.layout.selector_smooth solved pulseGeometry measured
+  have registered := PreferredMeasuredGaussianProgram.installed_radial_registered_budgets
+    (basis₀:=b) («D»:=inventory) (raw:=raw') (hh:=hh) (seed:=seed) (rawSmooth:=smoothRaw)
+    (core:=core) (copies:=copies) (atlas:=preferredAtlas) (names:=rowNames)
+    (j₀:=tensor) (met:=met) (eb:=eb) (chart:=parent)
+    (registeredStressCoordinateMetric_positive n) refSmooth refImm solved r pulseGeometry
+    sites.layout.donor_smooth prog.switch_smooth sites.layout.selector_smooth
+    charted unitCut (fun i ↦ (inner i).1) (fun i ↦ (inner i).2) layer (@firsts) hn hz prices preferred
+  obtain ⟨B',live,p,inBall,regular,rot,unit,reads,pair,complex,
+    radius,posRadius,tolerance,posTol,fit,sampling,installation⟩ := registered
+  exact ⟨⟨h7,heightMap,hh,scale,posScale,reserved,chord,gap,bounds,lim,P,refSmooth,refImm,
+    seed,weight,weak,fields,r,rpos,hpos,inventory,b,C,raw',smoothRaw,ρ,sf,θ,core,d,ds,copies,χ,code,
+    z,m,ε,hε,pulseGeometry,indices,preferredAtlas,unitCut,charted,
+    B',live,p,inBall,regular,rot,unit,reads,pair,complex,
+    radius,posRadius,tolerance,posTol,fit,sampling,installation⟩⟩
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+end
