@@ -166,20 +166,29 @@ private theorem radial_difference_mem (piv : CubicWitnessPivot X ℝ) (u v : X)
   change piv.read (v - piv.read v • u) = 0
   simp [hu]
 
-set_option maxHeartbeats 1000000 in
-private theorem normalized_plane_onto (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
-    (hu : piv.read u=1) (onP : Surjective ((rankQNormalBlock (op u)).comp ((op).comp P.subtypeL))) :
-    Surjective ((rankQNormalBlock (op u)).comp ((op).comp piv.read.ker.subtypeL)) := by
-  let B := op u
-  let L := (rankQNormalBlock B).comp op
-  have radial : L u = 0 := rankQBlockD_self B
-  have onto : Surjective (fun v : P => L (v : X)) := onP
+-- Keep the normal block abstract when projecting a preimage to the pivot kernel.
+private theorem normalized_plane_onto {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : X →L[ℝ] (X →L[ℝ] V)) (P : Submodule ℝ X) (u : X) (piv : CubicWitnessPivot X ℝ)
+    (hu : piv.read u = 1)
+    (onP : Surjective ((rankQNormalBlock (A u)).comp (A.comp P.subtypeL))) :
+    Surjective ((rankQNormalBlock (A u)).comp (A.comp piv.read.ker.subtypeL)) := by
+  let B := A u
+  let F := (rankQNormalBlock B).comp A
+  have hrad : F u = 0 := rankQBlockD_self B
   intro y
-  obtain ⟨v,hv⟩ := onto y
+  obtain ⟨v,hv⟩ := onP y
   refine ⟨⟨(v:X) - piv.read (v:X) • u, radial_difference_mem piv u v hu⟩, ?_⟩
-  change L ((v:X) - piv.read (v:X) • u) = y
-  rw [map_sub, map_smul, radial, smul_zero, sub_zero]
-  exact hv
+  change F ((v:X) - piv.read (v:X) • u) = y
+  have vanish : piv.read (v:X) • F u = 0 :=
+    (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => piv.read (v:X) • t) hrad).trans (by
+      ext x
+      simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.zero_apply,smul_zero])
+  calc
+    F ((v:X) - piv.read (v:X) • u) = F (v:X) - piv.read (v:X) • F u := by
+      rw [map_sub,map_smul]
+    _ = F (v:X) := (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => F (v:X) - t) vanish).trans (sub_zero _)
+    _ = y := hv
 
 set_option maxHeartbeats 1400000 in
 /-- The chart retains the inverse readout on the original affine
@@ -212,7 +221,7 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
     rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u]
     exact rank
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,openO,zo,good,ψ0,an,bij,inv,_⟩ :=
-    exists_exact_corank_sheet_coordinates B opSquare hr «D» (normalized_plane_onto W C P u pivot hu onP)
+    exists_exact_corank_sheet_coordinates B opSquare hr «D» (normalized_plane_onto (V := Y) op P u pivot hu onP)
       G (openG.mem_nhds hG)
   have hdim := pivot.finrank_kernel_add_one
   have eqRank (p : pivot.read.ker) : finrank ℝ (B+«D» p).ker=finrank ℝ (rightAt W C (shift p)) := by
