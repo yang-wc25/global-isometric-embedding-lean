@@ -121,11 +121,15 @@ local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDeb
   χ weight weak fields (fun _ _ => 1) ratios p t cost
 local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (workingRawDecode (n := n) q) pulse
+local notation "TreadEnergy" B:arg energySpray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B energySpray (workingRawDecode (n := n) q) pulse
 
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
     (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
@@ -134,9 +138,11 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t:arg => Tread B spray q t
+local notation "ThEnergy" t:arg => TreadEnergy B energySpray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
+variable {energySpray}
 variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
@@ -178,6 +184,7 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
 local notation "table" => Th time
+local notation "tableEnergy" => ThEnergy time
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
@@ -208,12 +215,16 @@ local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.p
 local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
+local notation "invoiceEnergy" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
+  tableEnergy lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets
 local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
   (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+local notation "FoutEnergy" => terminalInstalledMap tableEnergy H₁ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoiceEnergy pre terminalWidth αt strength
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
@@ -229,6 +240,11 @@ local notation "fixedReceipt" J:arg U:arg init:arg hist:arg k₀:arg kc:arg =>
   ElectedTerminalReceiptAt («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := workingRawDecode (n := n) q)
+    (atlas := atlas) a J U init hist k₀ kc strength
+local notation "fixedReceiptEnergy" J:arg U:arg init:arg hist:arg k₀:arg kc:arg =>
+  ElectedTerminalReceiptAtOfEnergy («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+    (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
+    (weight := weight) (weak := weak) (fields := fields) (B := B) (energySpray := energySpray) (q := workingRawDecode (n := n) q)
     (atlas := atlas) a J U init hist k₀ kc strength
 
 set_option maxRecDepth 4096 in
@@ -277,6 +293,57 @@ theorem original_working_window_readings
     good.openDomain good.material
   have rows := registeredWindow_rows (n:=n) (m:=bCount) (N:=criticalDim n)
     (terminalFourierChartData table pull) Hchart (fun y => lastLift (pull y))
+    (fun i => paidPhase i ∘ pull) (fun i => paidStrength i ∘ pull) (pre ∘ pull) registered
+  have purchase := pricing ratios rp rt strength time A lastLift paidPhase paidStrength w
+    rows.1 rows.2.1 rows.2.2 holdEq ampEq good covered
+  exact ⟨orig.1,orig.2,position.1,position.2.1,position.2.2,purchase.1,purchase.2⟩
+
+set_option maxRecDepth 4096 in
+/-- This is the literal last registered window with its own native
+lift, all funded copies and the same ratios as the prefix. The old map
+is a proved smooth immersion, and the cash and metric equalities hold
+on the entire working domain. -/
+theorem original_working_window_readingsOfEnergy
+    (window : Local) (fund : (plan).Entry → ℝ) (paint : (plan).Entry → Installation.FiniteInstallationFamily.Scale)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1) (hs : 0<strength)
+    (solve : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (J : ℕ) (U : Set Model) (openU : IsOpen U) (target : U⊆(oldChart).target) (init : Ev → ℝ)
+    (hist : HistoryPrices) (lead late : ℝ) (pricing : fixedReceiptEnergy J U init hist lead late)
+    (widthEq : window.scale=terminalWidth) (ampEq : window.μ=αt) (holdEq : window.C=strength) :
+    let registered := withRegisteredNativeInvoice (N:=criticalDim n) «D» H₁ z m raw ε ψ pull window fund paint
+    let w := jetWithNativeTangentLift (receiptCarriedWindow (terminalFourierChartData tableEnergy pull)
+      Hchart (fun y => lastLift (pull y)) id id (fun i => paidPhase i ∘ pull) (fun i => paidStrength i ∘ pull)
+      (pre ∘ pull) registered)
+    let previous := pre
+    let installed := FoutEnergy
+    w.Valid J (tsupport (atlas.cutoff a)) U init → hist.Covers w →
+    ContMDiff IM 𝓘(ℝ,Target) ∞ previous ∧
+    (∀ x,Injective (mfderiv IM 𝓘(ℝ,Target) previous x)) ∧
+    w.old=nativePosition (previous ∘ pull) w.center w.scale ∧
+    (∀ y∈w.domain,(installed-previous) (pull (w.point y))=(w.scale:ℝ) • w.Z y) ∧
+    EqOn (nativePosition (installed ∘ pull) w.center w.scale)
+      (fun y => (w.old+w.Z) y-(w.scale:ℝ)⁻¹ • (installed-previous) (pull w.center)) w.domain ∧
+    JetBudget J nativeScale w.domain w.observations w.residual (lead/strength^2+late*(w.eOld+w.t+w.μ)) ∧
+    ∀ y∈w.domain,∀ v v',w.μ^2*w.main.mean (w.point y) v v'=
+      terminalDebit (terminalFourierChartData tableEnergy pull) Hchart A (w.point y) v v' := by
+  intro registered w previous installed good covered
+  have orig := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
+    refSmooth refImm regular ranged hs solve (bCount+1) le_rfl
+  have hΦ := contMDiff_pi_module_iff.mp solve.2.1
+  have phases (i : Fin (bCount+1)) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (paidPhase i) := by
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp only [Fin.lastCases_last]
+      exact hΦ (Fin.last bCount)
+    · simp only [Fin.lastCases_castSucc]
+      exact hΦ j.castSucc
+  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (tableEnergy).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
+  have position := funded_window_position (N := criticalDim n) (W := fun x : M => Nrm x) («D» := «D») (raw := raw) (z := z) (m := m) (ε := ε)
+    H₁ tableEnergy rawSmooth lastLift paidPhase paidStrength ψ pre oldChart window fund paint
+    (atlas.smoothChart a) U openU target orig.1 orig.2 slow phases terminalWidth αt strength widthEq ampEq holdEq
+    good.openDomain good.material
+  have rows := registeredWindow_rows (n:=n) (m:=bCount) (N:=criticalDim n)
+    (terminalFourierChartData tableEnergy pull) Hchart (fun y => lastLift (pull y))
     (fun i => paidPhase i ∘ pull) (fun i => paidStrength i ∘ pull) (pre ∘ pull) registered
   have purchase := pricing ratios rp rt strength time A lastLift paidPhase paidStrength w
     rows.1 rows.2.1 rows.2.2 holdEq ampEq good covered

@@ -385,11 +385,15 @@ local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDeb
   χ weight weak fields (fun _ _ => 1) ratios p t cost
 local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (entryRawDecode (n := n) q) pulse
+local notation "TreadEnergy" B:arg energySpray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTableOfEnergy «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B energySpray (entryRawDecode (n := n) q) pulse
 
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
   (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (energySpray : SliceCoordinates.HistorySprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (spray : SliceCoordinates.NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
     (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
   (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
@@ -398,9 +402,11 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t:arg => Tread B spray q t
+local notation "ThEnergy" t:arg => TreadEnergy B energySpray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
+variable {energySpray}
 variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
   ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
@@ -442,6 +448,7 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (And.left (And.right (materialPulseInterval 4))) (speed x))
 local notation "table" => Th time
+local notation "tableEnergy" => ThEnergy time
 local notation "paid" => criticalHistoryColumns «D» h₇ columns
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "lastLift" => (fun x : M => LinearIsometry.comp
@@ -458,12 +465,16 @@ local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (Recipe.p
 local notation "paidStrength" => fundedHistoryStrength «D» χ strength (fun x => Subtype.val (speed x))
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
+local notation "invoiceEnergy" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
+  tableEnergy lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets
 local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => fundedTerminalWeakReader (lastLift x))
   (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+local notation "FoutEnergy" => terminalInstalledMap tableEnergy H₁ (fun x => fundedTerminalWeakReader (lastLift x))
+  (fun i x => fundedTerminalNamedAxis (lastLift x) i) invoiceEnergy pre terminalWidth αt strength
 
 private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
 
@@ -479,6 +490,10 @@ local notation "startAt" i:arg win:arg fund:arg rad:arg => withRegisteredNativeI
   (pull i) win fund rad
 local notation "workAt" i:arg win:arg fund:arg rad:arg => jetWithNativeTangentLift
   (receiptCarriedWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
+    (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
+    (pre ∘ (pull i)) (startAt i win fund rad))
+local notation "workAtEnergy" i:arg win:arg fund:arg rad:arg => jetWithNativeTangentLift
+  (receiptCarriedWindow (terminalFourierChartData tableEnergy (pull i)) (terminalDebitChartData H₁ (pull i))
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
 
@@ -497,6 +512,11 @@ local notation "receipt" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:
     (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
     (weight := weight) (weak := weak) (fields := fields) (B := B) (spray := spray) (q := entryRawDecode (n:=n) q)
     (atlas := atlas) i grade U (fun _ => charge) hist c₀ c₁ held
+local notation "receiptEnergy" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:arg =>
+  ElectedTerminalReceiptAtOfEnergy («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+    (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (σ := χ)
+    (weight := weight) (weak := weak) (fields := fields) (B := B) (energySpray := energySpray) (q := entryRawDecode (n:=n) q)
+    (atlas := atlas) i grade U (fun _ => charge) hist c₀ c₁ held
 
 include hα rawSmooth core copies in
 /-- The bound on all copy charges and the lower threshold on the held
@@ -514,6 +534,31 @@ theorem original_funded_entry_allowance
         ∀ error≤budget,c₀/held^2+c₁*error≤entry/4 := by
   obtain ⟨charge,hcharge,_,c₀,_,first⟩ := elected_funded_atlas_receipt
     (atlas := atlas) (seed := seed) (B := B) (spray := spray) (q := entryRawDecode (n:=n) q)
+    (σ := χ) (weight := weight) (weak := weak) (fields := fields) (core := core) (copies := copies)
+    rawSmooth hsf hds hd marked hn hz grade U opened seen target
+  obtain ⟨minimum,one,limit⟩ := terminal_receipt_error_allowance c₀ entry (entrySpec).1
+  refine ⟨charge,hcharge,minimum,one,?_⟩
+  intro held big hist
+  obtain ⟨c₁,pos,paidAt⟩ := first held (one.trans big) hist
+  obtain ⟨budget,small,works⟩ := limit held big c₁ pos
+  exact ⟨budget,small,c₀,c₁,paidAt,works⟩
+
+include hα rawSmooth core copies in
+/-- The bound on all copy charges and the lower threshold on the held
+strength precede the history prices. The tolerance for the sum of
+the three remaining errors follows those prices. -/
+theorem original_funded_entry_allowanceOfEnergy
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | χ j x=1})
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (U : «ι» → Set Model) (opened : ∀ a,IsOpen (U a)) (seen : ∀ a,tsupport (atlas.cutoff a)⊆U a)
+    (target : ∀ a,U a⊆(atlas.chart a).target) :
+    ∃ charge>0,∃ minimum≥(1:ℝ),∀ held≥minimum,∀ hist : «ι» → HistoryPrices,
+      ∃ budget>0,∃ c₀ c₁ : ℝ,
+        (∀ a,receiptEnergy a (U a) charge (hist a) c₀ c₁ held) ∧
+        ∀ error≤budget,c₀/held^2+c₁*error≤entry/4 := by
+  obtain ⟨charge,hcharge,_,c₀,_,first⟩ := elected_funded_atlas_receiptOfEnergy
+    (atlas := atlas) (seed := seed) (B := B) (energySpray := energySpray) (q := entryRawDecode (n:=n) q)
     (σ := χ) (weight := weight) (weak := weak) (fields := fields) (core := core) (copies := copies)
     rawSmooth hsf hds hd marked hn hz grade U opened seen target
   obtain ⟨minimum,one,limit⟩ := terminal_receipt_error_allowance c₀ entry (entrySpec).1
@@ -551,10 +596,29 @@ private theorem registeredMeanBook
   rw [transfer]
   exact paidAt
 
+private theorem registeredMeanBookOfEnergy
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (x : M) (v w : TangentSpace IM x) :
+    (H₁).family (n:=n) A x v w -
+      (∑ j∈Finset.range (bCount+1),historyDebit (n:=n) innerData paid physical width α pulseWidth αp j x v w) =
+      formalTrigMean ((tableEnergy).residualGram H₁ A x v w) +
+        ∑ i∈(H₁).axes,formalTrigMean ((tableEnergy).masterGram H₁ A i x v w) := by
+  have paidAt := original_elected_terminal_meansOfEnergy (hh:=hh) (place:=place) (seed:=seed)
+    (energySpray:=energySpray) (q:=q) width pulseWidth doors hn hz x v w
+  have transfer :
+      (∑ j∈Finset.range (bCount+1),historyDebit (n:=n) innerData paid physical width α pulseWidth αp j x v w) =
+      ∑ j∈Finset.range (bCount+1),historyDebit (n:=n) innerData columns initial width α pulseWidth αp j x v w := by
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [critical_history_debit «D» h₇ innerData columns u height s width α pulseWidth αp j]
+  rw [transfer]
+  exact paidAt
+
 variable (centers : «ι» → CriticalEmbedding.E n) (U : «ι» → Set (CriticalEmbedding.E n))
 local notation "aligned" src:arg i:arg => alignNativeWindow (src i) (centers i) terminalWidth αt strength (U i)
   (tsupport (atlas.cutoff i))
 local notation "work" src:arg rates:arg radii:arg i:arg => workAt i (aligned src i) (rates i) (radii i)
+local notation "workEnergy" src:arg rates:arg radii:arg i:arg => workAtEnergy i (aligned src i) (rates i) (radii i)
 
 /-- In the native correction entrance the former smoothness,
 identification of local maps, scaled mean, center offset, residual
@@ -645,6 +709,98 @@ theorem registered_original_correction_entry
     ((finiteExitCap_le_uniform atlas blocks analytic guard hg 0).trans ((min_le_left _ _).trans first))
   have elliptic := geom centers terminalWidth small blocks.block Fout αt slopePos unit 0 start std metricBound
   have sameMap : installedPosition Fout start.position ((terminalWidth:ℝ)*αt)=Fout := by
+    funext x
+    simp only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero]
+  rw [sameMap] at elliptic
+  refine ⟨samples,⟨std,seedBound.1,seedBound.2.1,seedBound.2.2,?_⟩,elliptic,zero,?_⟩
+  · rw [zero]; simp
+  · exact registeredStrictZero hg (start.low atlas centers terminalWidth) zero
+
+theorem registered_original_correction_entryOfEnergy
+    (base : «ι» → Local) (fund : ∀ i,(chartBill i).Entry → ℝ)
+    (rad : ∀ i,(chartBill i).Entry → Installation.FiniteInstallationFamily.Scale)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hs : 0<strength)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
+    (metricCap : ℝ) (geom : WeightMetricAllowance g atlas metricCap) (first : analytic 0≤metricCap)
+    (slopePos : 0<αt) (unit : αt≤1) (down : (terminalWidth:ℝ)≤pulseWidth) (small : (terminalWidth:ℝ)≤1)
+    (slowRadius : ℝ) (within : (terminalWidth:ℝ)≤slowRadius)
+    (tables : RawHorizontalNativeTables atlas g₀ ((H₁).family A) u αt entry grade slowRadius)
+    (opened : ∀ a,IsOpen (U a)) (seen : ∀ a,tsupport (atlas.cutoff a)⊆U a) (target : ∀ a,U a⊆(atlas.chart a).target)
+    (cost : ℝ) (low : cost≤entry/4) (early : ∀ a,JetBudget grade pulseWidth (U a) (U a) (Prefix a) (cost*αt^2))
+    (hist : «ι» → HistoryPrices) (charge budget c₀ c₁ : ℝ)
+    (reserved : ∀ a,receiptEnergy a (U a) charge (hist a) c₀ c₁ strength)
+    (allowance : ∀ e≤budget,c₀/strength^2+c₁*e≤entry/4)
+    (validWindow : ∀ a,(workEnergy base fund rad a).Valid grade (tsupport (atlas.cutoff a)) (U a) (fun _ => charge))
+    (covered : ∀ a,(hist a).Covers (workEnergy base fund rad a)) (lastError : ∀ a,(workEnergy base fund rad a).eOld+(workEnergy base fund rad a).t+(workEnergy base fund rad a).μ≤budget) :
+    (∀ a y,y∈atlas.observationSet centers terminalWidth a → ∀ j≤grade,
+      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) FoutEnergy (atlas.nativeCharts centers terminalWidth a)) y‖≤entry) ∧
+    BlockEntrance (PhysicalIterationStandard atlas centers terminalWidth small blocks.block g FoutEnergy ((terminalWidth:ℝ)*αt))
+      PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
+      (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
+    CurrentPhysicalEllipticity g FoutEnergy ∧ (start₀).low atlas centers terminalWidth=0 ∧ ‖(start₀).low atlas centers terminalWidth‖<guard := by
+  have finalReg : ContMDiff IM 𝓘(ℝ,Target) ∞ FoutEnergy := (original_funded_terminal_map_smoothOfEnergy.{_, _, 0} (hh := hh) (place := place) (seed := seed) (q := q) (energySpray := energySpray)
+    (rawSmooth := rawSmooth) (core := core) (copies := copies) (width := width) (pulseWidth := pulseWidth)
+    (doors := doors) (terminalWidth := terminalWidth) (atlas := atlas)
+    refSmooth refImm regular ranged hsf hds hd hs solved slopePos.le unit U opened seen target (fun _ _ => charge)
+    (fun a => (base a).mainPrices) (fun a => (base a).tangentPrices) (fun a => (hist a).columnPositive)).2.2.2.1
+  have prefixReg := original_prefix_smooth_immersions (hh := hh) (place := place) width pulseWidth doors
+    refSmooth refImm regular ranged hs solved (bCount+1) le_rfl
+  have sep : (tableEnergy).RowSeparation H₁ :=
+    (HistoryCoordinates.innerDebit_meanOfEnergy «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
+      (fun _ _ => 1) ratios rp rt strength orderₚ B energySpray (entryRawDecode (n:=n) q) time hn hz).1
+  have timed : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (tableEnergy).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
+  have phases := contMDiff_pi_module_iff.mp solved.2.1
+  have book := registeredMeanBookOfEnergy (hh:=hh) (place:=place) (seed:=seed) (energySpray:=energySpray) (q:=q)
+    width pulseWidth doors hn hz
+  have samples (a : «ι») (y : Model) (hy : y∈atlas.observationSet centers terminalWidth a)
+      (j : ℕ) (hj : j≤grade) :
+      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((terminalWidth:ℝ)*αt) FoutEnergy
+        (atlas.nativeCharts centers terminalWidth a)) y‖≤entry := by
+    have mem : centers a+(terminalWidth:ℝ) • y ∈ tsupport (atlas.cutoff a) := by
+      change y∈tsupport (nativeOuterCutoff (atlas.cutoff a) (centers a) terminalWidth) at hy
+      rwa [nativeOuterCutoff_tsupport] at hy
+    let w := workEnergy base fund rad a
+    have good : w.Valid grade (tsupport (atlas.cutoff a)) (U a) (fun _ => charge) := validWindow a
+    have read := original_working_window_readingsOfEnergy (hh:=hh) (seed:=seed) (energySpray:=energySpray) (q:=q) (place:=place)
+      (width:=width) (pulseWidth:=pulseWidth) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core)
+      (copies:=copies) (terminalWidth:=terminalWidth) (atlas:=atlas) (a:=a)
+      (window:=aligned base a) (fund:=fund a) (paint:=rad a) refSmooth refImm regular ranged hs solved
+      grade (U a) (opened a) (target a) (fun _ => charge) (hist a) c₀ c₁ (reserved a) rfl rfl rfl good (covered a)
+    obtain ⟨_,_,old,_,offset,jets,mean⟩ := read
+    let shift := (w.scale:ℝ)⁻¹ • (FoutEnergy-pre) ((pull a) w.center)
+    have balance := RegisteredChart.windowBalance tableEnergy H₁ sep timed innerData paid physical
+      width α pulseWidth αp A (fun i => phases i.castSucc) (phases (Fin.last bCount)) book
+      g g₀ u place.graph_smooth place.tensor (atlas.chart a) (atlas.smoothChart a) w FoutEnergy shift
+      finalReg good.openDomain (fun _ hz => target a (good.material hz)) slopePos mean
+      prefixReg.1 (fun z _ => congrFun old.symm z) offset
+    let S := fun z => (αt^2)⁻¹ • initialSlowDefectCoordinates g₀ ((H₁).family A) u (atlas.chart a) z
+    let tail := c₀/strength^2+c₁*(w.eOld+w.t+w.μ)
+    have paidTail : tail≤entry/4 := allowance _ (lastError a)
+    have priceAt := RegisteredChart.priceAtCenter g FoutEnergy finalReg (atlas.chart a) (atlas.smoothChart a)
+      αt slopePos (centers a) y terminalWidth pulseWidth down (U a) w.domain w.observations
+      (opened a) good.openDomain mem good.observed (seen a mem) (target a (seen a mem)) S
+      (Prefix a) w.residual grade j hj cost tail (entry/2)
+      (tables.tensor a (centers a) terminalWidth within y mem j hj) (early a) jets balance
+    exact priceAt.trans (by linarith only [low,paidTail])
+  let h := entry
+  have seedBound := entrySpec
+  let start := start₀
+  have std : PhysicalIterationStandard atlas centers terminalWidth small blocks.block g FoutEnergy
+      ((terminalWidth:ℝ)*αt) 0 start := by
+    apply physicalIterationStandard_first atlas centers terminalWidth small blocks.block g FoutEnergy
+      ((terminalWidth:ℝ)*αt) finalReg h seedBound.1 seedBound.2.1
+    intro a y hy j hj
+    exact samples a y (atlas.native_window_subset_cutoff centers terminalWidth small a (subset_closure hy)) j hj
+  have zero : start.low atlas centers terminalWidth=0 :=
+    PhysicalIterationState.first_low atlas centers terminalWidth h seedBound.1 seedBound.2.1
+  have metricBound : start.amplitude≤metricCap := seedBound.2.2.trans
+    ((finiteExitCap_le_uniform atlas blocks analytic guard hg 0).trans ((min_le_left _ _).trans first))
+  have elliptic := geom centers terminalWidth small blocks.block FoutEnergy αt slopePos unit 0 start std metricBound
+  have sameMap : installedPosition FoutEnergy start.position ((terminalWidth:ℝ)*αt)=FoutEnergy := by
     funext x
     simp only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero]
   rw [sameMap] at elliptic
