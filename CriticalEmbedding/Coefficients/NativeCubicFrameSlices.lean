@@ -91,9 +91,10 @@ private def frameHostCoordinates (V : Type*) [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] : RealChartSpace (finrank ℝ V) ≃L[ℝ] V :=
   (realRowCoordinates V).toContinuousLinearEquiv.symm
 
-private theorem frameHostDifferentiable (V : Type*) [NormedAddCommGroup V]
-    [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
-    Differentiable ℝ (frameHostCoordinates V) := (frameHostCoordinates V).differentiable
+private theorem frameProductRank (V W : Type*) [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W] :
+    finrank ℝ (V × W) = finrank ℝ V + finrank ℝ W := by
+  rw [Module.finrank_prod]
 
 private theorem frameParamBudget {m d h : ℕ} (j : Fin k) (small : m < d)
     (fee : d + k ≤ finrank ℝ X + h) :
@@ -102,7 +103,7 @@ private theorem frameParamBudget {m d h : ℕ} (j : Fin k) (small : m < d)
   obtain ⟨total,off⟩ := planeFrameDimension (X := X) j
   have vdim : finrank ℝ (FrameParamSpace X m j) = m + k + (k-1)*finrank ℝ X := by
     unfold FrameParamSpace
-    rw [Module.finrank_prod,Module.finrank_prod,off]
+    rw [frameProductRank,frameProductRank,off]
     simp [RealChartSpace,FrameDomain]
   have hd : finrank ℝ (RealChartSpace h)=h := by simp [RealChartSpace]
   rw [vdim,total,hd]
@@ -123,6 +124,44 @@ private theorem frameParamPreimage {m : ℕ} (j : Fin k) (T : FrameDomain k →L
   change solveFrame j b (T.comp (axisRead j).ker.subtypeL) (f v) = T
   rw [repr,←same,recoverFrame j T b hj]
 
+private theorem frameHostDiffOn {m p : ℕ} {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] (j : Fin k)
+    (H : Z ≃L[ℝ] FrameParamSpace X m j)
+    (e : (FrameDomain k →L[ℝ] X) ≃L[ℝ] RealChartSpace p)
+    {O : Set (RealChartSpace m)} {f : RealChartSpace m → X}
+    (df : DifferentiableOn ℝ f O) :
+    let D := {v : Z | (H v).1.1 ∈ O ∧ (H v).1.2 j ≠ 0}
+    let x := fun v => f (H v).1.1
+    DifferentiableOn ℝ (fun v => e (solveFrame j (H v).1.2 (H v).2 (x v))) D ∧
+      DifferentiableOn ℝ x D := by
+  intro D x
+  have dH : Differentiable ℝ H := H.differentiable
+  have dx : DifferentiableOn ℝ x D :=
+    df.comp dH.fst.fst.differentiableOn (fun _ hv => hv.1)
+  exact ⟨e.differentiable.comp_differentiableOn
+    (solveFrame_differentiable j (fun v => (H v).1.2) (fun v => (H v).2) x
+      dH.fst.snd.differentiableOn dH.snd.differentiableOn dx (fun _ hv => hv.2)), dx⟩
+
+private theorem ae_project_miss {I : Type*} [Countable I] {p h : ℕ}
+    (m : I → ℕ) (D : ∀ i, Set (RealChartSpace (m i)))
+    (F : ∀ i, RealChartSpace (m i) → RealChartSpace p)
+    (G : ∀ i, RealChartSpace (m i) → X)
+    (budget : ∀ i, m i < p + finrank ℝ (RealChartSpace h))
+    (dF : ∀ i, DifferentiableOn ℝ (F i) (D i))
+    (dG : ∀ i, DifferentiableOn ℝ (G i) (D i))
+    (S : Set X) (R : RealChartSpace p → X → Prop)
+    (lift : ∀ θ x, x ∈ S → R θ x → ∃ i t, t ∈ D i ∧ F i t = θ ∧ G i t = x) :
+    ∀ᵐ θ : RealChartSpace p, ∀ (U : Set (RealChartSpace h)) (φ : RealChartSpace h → X)
+      (z : RealChartSpace h), IsOpen U → z ∈ U → ContDiffAt ℝ ∞ φ z →
+      Injective (fderiv ℝ φ z) → (∀ y ∈ U, R θ (φ y)) → ∃ y ∈ U, φ y ∉ S := by
+  filter_upwards [ae_joint_fibers_avoid_immersed_patches
+    (T := RealChartSpace h) m D F G budget dF dG] with θ outside
+  intro U φ z ho hz sm inj hr
+  obtain ⟨y,hy,miss⟩ := outside U φ z ho hz sm inj
+  refine ⟨y,hy,fun bad => ?_⟩
+  obtain ⟨i,t,ht,hF,hG⟩ := lift θ _ bad (hr y hy)
+  exact miss i t ht hF hG
+
 set_option maxHeartbeats 950000 in
 /-- Almost every original frame admits no immersed h-dimensional
 patch of exceptional nonzero directions in its range. The parameter
@@ -140,34 +179,29 @@ theorem ae_full_frame_misses_cubic_images {d h : ℕ} (S : Set X) (cover : diffe
   let E (a : A) := FrameParamSpace X (m a.1) a.2
   let dim (a : A) := finrank ℝ (E a)
   let host (a : A) := frameHostCoordinates (FrameParamSpace X (m a.1) a.2)
-  have dhost (a : A) : Differentiable ℝ (host a) :=
-    frameHostDifferentiable (FrameParamSpace X (m a.1) a.2)
   let dom (a : A) := {v : RealChartSpace (dim a) | (host a v).1.1∈O a.1 ∧ (host a v).1.2 a.2≠0}
   let param := linearFrameCoordinates (FrameDomain k) X
   let dir (a : A) (v : RealChartSpace (dim a)) := f a.1 (host a v).1.1
   let frame (a : A) (v : RealChartSpace (dim a)) :=
     param.symm (solveFrame a.2 (host a v).1.2 (host a v).2 (dir a v))
-  have ddir (a : A) : DifferentiableOn ℝ (dir a) (dom a) :=
-    (diff a.1).comp ((dhost a).fst.fst.differentiableOn) (fun _ hx => hx.1)
-  have df (a : A) : DifferentiableOn ℝ (frame a) (dom a) :=
-    param.symm.differentiable.comp_differentiableOn (solveFrame_differentiable a.2 _ _ _
-      (dhost a).fst.snd.differentiableOn (dhost a).snd.differentiableOn
-      (ddir a) (fun _ hx => hx.2))
+  have both (a : A) := frameHostDiffOn (X := X) (m := m a.1)
+    (Z := RealChartSpace (dim a)) a.2 (host a) param.symm (diff a.1)
   have budget (a : A) : dim a<finrank ℝ (FrameDomain k →L[ℝ] X)+finrank ℝ (RealChartSpace h) :=
     frameParamBudget (X := X) a.2 (small a.1) fee
-  filter_upwards [ae_joint_fibers_avoid_immersed_patches (T := RealChartSpace h) dim dom frame dir budget df ddir] with θ outside
-  intro T U φ z openU hin smooth injective inRange
-  obtain ⟨y,hy,miss⟩ := outside U φ z openU hin smooth injective
-  refine ⟨y,hy,fun fail => ?_⟩
+  refine ae_project_miss (h := h) (I := A) (p := finrank ℝ (FrameDomain k →L[ℝ] X))
+    dim dom frame dir budget (fun a => (both a).1) (fun a => (both a).2) S
+    (fun θ x => x ≠ 0 ∧ x ∈ (param θ).range) ?_
+  intro θ x fail inRange
+  let T := param θ
   obtain ⟨i,v,hv,repr⟩ := hit _ fail
-  obtain ⟨ne,b,same⟩ := inRange y hy
+  obtain ⟨ne,b,same⟩ := inRange
   have active : ∃ j,b j≠0 := by
     by_contra! allZero
     have zero : b=0 := funext allZero
     exact ne (same.symm.trans (by rw [zero,map_zero]))
   obtain ⟨j,hj⟩ := active
-  obtain ⟨t,fits,dest,recov⟩ := frameParamPreimage j T (f i) (O i) v b (φ y) hv hj repr same
-  exact miss (i,j) t fits ((congrArg param.symm recov).trans (param.symm_apply_apply θ)) dest
+  obtain ⟨t,fits,dest,recov⟩ := frameParamPreimage j T (f i) (O i) v b x hv hj repr same
+  exact ⟨(i,j),t,fits,(congrArg param.symm recov).trans (param.symm_apply_apply θ),dest⟩
 
 end Frame
 
