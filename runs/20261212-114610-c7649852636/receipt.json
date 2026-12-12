@@ -1,0 +1,37 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797075949095",
+  "timestamp_utc": "2026-12-12T11:53:13Z",
+  "commit_sha": "d804bf172f1ccd4669b75b85e866bdef93f08cf1",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeDeletedAmbientHomology"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeDeletedAmbientHomology.lean": {
+      "bytes": 14695,
+      "git_blob_sha": "01c1d0809855594640e550b315fe5c7c32573f97"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeDeletedAmbientHomology",
+      "exit_code": 0,
+      "duration_sec": 426.71,
+      "output_bytes": 1343381
+    }
+  ]
+}
