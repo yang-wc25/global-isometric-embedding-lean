@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
+import CriticalEmbedding.SignedPencils.P04.StructuredCubicSubmersion
 import CriticalEmbedding.Coefficients.NativeFullShapePencilReadings
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
@@ -181,6 +183,98 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+set_option quotPrecheck false
+open CriticalEmbedding.ThirdBatch06 CriticalEmbedding.NewBatch06
+theorem pairStructuredReading_prod {I : Type*} [Fintype I]
+    (X F : Fin 2 → Matrix I (Fin 96) ℝ) :
+    pairStructuredReading (X,F)=cubicStructuredReading (fun ν σ => (X ν).transpose * F σ) := by
+  symm
+  apply cubicStructuredReading_physical
+  have E : (fun ν σ => (X ν).transpose*F σ)=
+      ![![(X 0).transpose*F 0,(X 0).transpose*F 1],![(X 1).transpose*F 0,(X 1).transpose*F 1]] := by
+    funext ν σ
+    fin_cases ν <;> fin_cases σ <;> rfl
+  rw [E,contractionReadings_physical]
+
+section RowTransport
+variable {S₁ N₁ : Type*} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁]
+  [FiniteDimensional ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁] [FiniteDimensional ℝ N₁]
+
+def fullRowDemand (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (F : S₁→L[ℝ] N₁)
+    (demand : StrongDual ℝ S₁) : StrongDual ℝ S₁ :=
+  (metricRowCoefficient metric F demand).comp F
+
+/-- Part of that demand evaluated on the actual weighted kernel projection. -/
+def fullKernelDemand (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (F : S₁→L[ℝ] N₁)
+    (demand : StrongDual ℝ S₁) : StrongDual ℝ S₁ :=
+  demand.comp (metricKernelProjection metric F)
+theorem fullMetricRow_transport {S₂ N₂ : Type*} [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂]
+    [FiniteDimensional ℝ S₂] [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂] [FiniteDimensional ℝ N₂]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (metric₂ : S₂≃L[ℝ] StrongDual ℝ S₂)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (pos₂ : ∀ Q:S₂,Q≠0→0<metric₂ Q Q)
+    (F : S₁→L[ℝ] N₁) (G : S₂→L[ℝ] N₂) (onto : Surjective F)
+    (source : S₁≃L[ℝ] S₂) (output : N₁≃L[ℝ] N₂)
+    (energy : ∀ v w,metric₂ (source v) (source w)=metric v w)
+    (rows : ∀ v,G (source v)=output (F v)) :
+    (metricRowRightInverse metric₂ G).comp output.toContinuousLinearMap=
+        source.toContinuousLinearMap.comp (metricRowRightInverse metric F) ∧
+      (metricKernelProjection metric₂ G).comp source.toContinuousLinearMap=
+        source.toContinuousLinearMap.comp (metricKernelProjection metric F) := by
+  have full : Surjective G := by
+    intro w
+    obtain ⟨z,rfl⟩ := output.surjective w
+    obtain ⟨v,rfl⟩ := onto z
+    exact ⟨source v,rows v⟩
+  have kernel (v : S₁) := metricKernelProjection_change metric metric₂ positive pos₂
+    F G onto full source output energy rows v
+  constructor
+  · ext w
+    obtain ⟨v,rfl⟩ := onto w
+    let R := metricRowRightInverse metric F
+    let S := metricRowRightInverse metric₂ G
+    change S (output (F v))=source (R (F v))
+    calc
+      S (output (F v)) = source v-metricKernelProjection metric₂ G (source v) := by
+        rw [←rows v]
+        change S (G (source v))=source v-(source v-S (G (source v)))
+        abel
+      _ = source (v-metricKernelProjection metric F v) := by rw [map_sub,kernel v]
+      _ = source (R (F v)) := congrArg source (show v-(v-R (F v))=R (F v) by abel)
+  · ext Q
+    exact (kernel Q).symm
+
+/-- All three complete stress readings transport under the same row,
+stress identification and transported original forcing. -/
+theorem fullDemandParts_transport {S₂ N₂ : Type*}
+    [NormedAddCommGroup S₂] [InnerProductSpace ℝ S₂] [FiniteDimensional ℝ S₂]
+    [NormedAddCommGroup N₂] [InnerProductSpace ℝ N₂] [FiniteDimensional ℝ N₂]
+    (metric : S₁≃L[ℝ] StrongDual ℝ S₁) (metric₂ : S₂≃L[ℝ] StrongDual ℝ S₂)
+    (positive : ∀ Q:S₁,Q≠0→0<metric Q Q) (pos₂ : ∀ Q:S₂,Q≠0→0<metric₂ Q Q)
+    (F : S₁→L[ℝ] N₁) (G : S₂→L[ℝ] N₂) (onto : Surjective F)
+    (source : S₁≃L[ℝ] S₂) (output : N₁≃L[ℝ] N₂)
+    (energy : ∀ v w,metric₂ (source v) (source w)=metric v w)
+    (rows : ∀ v,G (source v)=output (F v))
+    (T : StrongDual ℝ S₁) (T₂ : StrongDual ℝ S₂) (same : ∀ v,T₂ (source v)=T v) :
+    (metricRowCoefficient metric₂ G T₂).comp output.toContinuousLinearMap=metricRowCoefficient metric F T ∧
+      (fullRowDemand metric₂ G T₂).comp source.toContinuousLinearMap=fullRowDemand metric F T ∧
+      (fullKernelDemand metric₂ G T₂).comp source.toContinuousLinearMap=fullKernelDemand metric F T := by
+  obtain ⟨inv,proj⟩ := fullMetricRow_transport metric metric₂ positive pos₂ F G onto source output energy rows
+  have ir (w : N₁) : metricRowRightInverse metric₂ G (output w)=source (metricRowRightInverse metric F w) :=
+    DFunLike.congr_fun inv w
+  have pr (v : S₁) : metricKernelProjection metric₂ G (source v)=source (metricKernelProjection metric F v) :=
+    DFunLike.congr_fun proj v
+  refine ⟨?_,?_,?_⟩
+  · ext w
+    change T₂ (metricRowRightInverse metric₂ G (output w))=T (metricRowRightInverse metric F w)
+    rw [ir,same]
+  · ext Q
+    change T₂ (metricRowRightInverse metric₂ G (G (source Q)))=T (metricRowRightInverse metric F (F Q))
+    rw [rows,ir,same]
+  · ext Q
+    change T₂ (metricKernelProjection metric₂ G (source Q))=T (metricKernelProjection metric F Q)
+    rw [pr,same]
+end RowTransport
 
 section CoordinateChanges
 
@@ -908,7 +1002,7 @@ theorem original_named_projection_differential
     (a v : StrongDual ℝ Model) (u : Model) (Q : S) (null : Q∈(row y).ker) :
     let proj := fun z => metricKernelProjection (met z) (row z)
     let read := namedMixedStressRow j (met y) (row y) a v
-    -pencilPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))=
+    (-pencilPolarRow x (pullAt a) (pullAt v) ((tenAt).symm (fderiv ℝ proj y u Q))) =
       ∑ l,read l*(fderiv ℝ row y u Q) l := by
   intro proj read
   have derivative := fderiv_metricKernelProjection_apply_of_mem opened met row smoothMet smoothRow
