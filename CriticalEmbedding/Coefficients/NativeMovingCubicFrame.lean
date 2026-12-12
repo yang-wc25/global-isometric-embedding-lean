@@ -8,6 +8,7 @@ Transporting the graph of the compression recovers the residual kernel
 inside this very space of forms. -/
 
 noncomputable section
+set_option quotPrecheck false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -23,6 +24,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -33,6 +36,27 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem kernelInFormCoordinates {E F G H : Type*}
+    [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
+    [AddCommMonoid G] [Module ℝ G] [AddCommMonoid H] [Module ℝ H]
+    (S : Submodule ℝ E) (a : E ≃ₗ[ℝ] F) (b : E ≃ₗ[ℝ] G) (L : F →ₗ[ℝ] H)
+    (kernel : S.map a.toLinearMap = L.ker) :
+    S.map b.toLinearMap = (L.comp (a.toLinearMap.comp b.symm.toLinearMap)).ker := by
+  ext Q
+  constructor
+  · rintro ⟨w,hw,rfl⟩
+    change L (a (b.symm (b w))) = 0
+    rw [b.symm_apply_apply]
+    change a w ∈ L.ker
+    rw [← kernel]
+    exact ⟨w,hw,rfl⟩
+  · intro hQ
+    have ht : a (b.symm Q) ∈ L.ker := hQ
+    rw [← kernel] at ht
+    obtain ⟨w,hw,eq⟩ := ht
+    have same : w = b.symm Q := a.injective eq
+    exact ⟨w,hw,(congrArg b same).trans (b.apply_symm_apply Q)⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -105,7 +129,6 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
-local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 private def bilinearPull {Z X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup X] [NormedSpace ℝ X] (T : Z →L[ℝ] X) :
@@ -186,7 +209,9 @@ theorem MaterialKernelPatch.materialForm_apply (p : ChartSpace × Velocities P) 
     P.materialForm b p w u v=P.cubicOperator b p w u v := rfl
 
 theorem MaterialKernelPatch.materialForm_symmetric (p : ChartSpace × Velocities P) (w : P.domain) (u v : Cov) :
-    P.materialForm b p w u v=P.materialForm b p w v u := materialStress_symm _ _ _
+    P.materialForm b p w u v=P.materialForm b p w v u :=
+  materialStress_symm (P.primitive b p.1 w)
+    ((modelCotangentBasis b).equivFun u) ((modelCotangentBasis b).equivFun v)
 
 theorem MaterialKernelPatch.materialForm_injective (p : ChartSpace × Velocities P) (hp : p.1∈P.support) :
     Injective (P.materialForm b p) := by
@@ -312,24 +337,8 @@ theorem MaterialKernelPatch.form_kernel_graph (p : Raw×ChartSpace) (hp : p∈P.
     let fallback := supportedKernelParametrization (P.compression P.center) P.center_onto (P.compression p)
     fallback.range.map (P.formEquiv b mark hx).toLinearMap=(P.formCompression b p.1 mark hx).ker := by
   intro mark hx graph
-  let toForms := P.formEquiv b mark hx
-  let toOld := P.heldCoord p.2 hx
-  have actual : graph.range.map toOld.toLinearMap=(MC radius B p.1 (sprayMark ord (μ p.2))).ker :=
-    P.kernel_eq p hp
-  ext Q
-  constructor
-  · rintro ⟨w,hw,rfl⟩
-    change MC radius B p.1 (sprayMark ord (μ p.2)) (toOld (toForms.symm (toForms w)))=0
-    rw [toForms.symm_apply_apply]
-    change toOld w∈(MC radius B p.1 (sprayMark ord (μ p.2))).ker
-    rw [←actual]
-    exact ⟨w,hw,rfl⟩
-  · intro hQ
-    have ht : toOld (toForms.symm Q)∈(MC radius B p.1 (sprayMark ord (μ p.2))).ker := hQ
-    rw [←actual] at ht
-    obtain ⟨w,hw,eq⟩ := ht
-    have same : w=toForms.symm Q := toOld.injective eq
-    exact ⟨w,hw,(congrArg toForms same).trans (toForms.apply_symm_apply Q)⟩
+  exact kernelInFormCoordinates graph.range (P.heldCoord p.2 hx) (P.formEquiv b mark hx)
+    (MC radius B p.1 (sprayMark ord (μ p.2))).toLinearMap (P.kernel_eq p hp)
 
 /-- Ordering a basis of the original kernel preserves its graph and the
 residual space, for every ordering of all its coordinates. The displayed
