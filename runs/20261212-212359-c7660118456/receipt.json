@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49027628849",
+  "timestamp_utc": "2026-12-12T21:29:02Z",
+  "commit_sha": "894996fd44e23303a7d5b8e6a44fc51c1a5d63e2",
+  "worker_session": "gh-actions-49027628849",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 40,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeSignedGraphElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalMaterialSigns",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_material_signature_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SignedSolvedAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeMainlineWindow.signed_solve_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NamedSignedGraphFiber",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NamedRespondingFiber.signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SignedGraphMaterialData",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RespondingMaterialData.signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.signedCubicGroups",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegularSignedGroupFamily",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegularSignedGroupFamily.to_signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.signedGroupFiber",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.regularSignedGroupFiber",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.signed_groups_of_regular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalSignedGroupRotation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRegularSignedGroupRotation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRegularSignedGroupRotation.to_signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RotatedSignedOriginalMean",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RotatedRegularOriginalMean",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RotatedRegularOriginalMean.to_signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NamedSchurGraphFiber",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NamedRegularSchurGraphFiber",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NamedRegularSchurGraphFiber.to_signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SchurGraphMaterialData",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegularSchurGraphMaterialData"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeSignedGraphElection.lean": {
+      "bytes": 61578,
+      "git_blob_sha": "b9e6ba0cdd48480df7da6680ac2b4c399f6bec04"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 302.82,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeSignedGraphElection",
+      "exit_code": 0,
+      "duration_sec": 296.16,
+      "output_bytes": 3106561
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.62,
+      "output_bytes": 69894
+    }
+  ]
+}
