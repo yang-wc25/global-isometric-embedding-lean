@@ -9,6 +9,7 @@ independence persists on a product neighborhood of the two directions.
 -/
 
 noncomputable section
+set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -78,7 +79,7 @@ theorem original_ambient_failure_image_cover {J a : ℕ} (fee : J<a)
     differentiableImageCover {u : X | ¬Surjective (W.subtype.flip u) ∧ pivot.read u=1} a := by
   obtain ⟨I,ci,m,O,γ,paid,hit⟩ := fullStressEvaluation_failure_projective_cover W dimW sym J single double
   letI : Countable I := ci
-  exact normalize_projective_cover _ pivot I m O γ
+  exact normalize_projective_cover {u : X | ¬Surjective (W.subtype.flip u)} pivot I m O γ
     (fun i => ⟨(paid i).1,(paid i).2.1,lt_of_le_of_lt (paid i).2.2 fee⟩)
     (fun u hu hn => hit u (normalized_ne_zero pivot hn) hu)
 
@@ -90,7 +91,7 @@ private theorem diagonal_image_cover {J a : ℕ} (L : Submodule ℝ (Module.Dual
     differentiableImageCover {u : X | materialDirectionReading W u u∈L ∧ pivot.read u=1} a := by
   obtain ⟨I,ci,m,O,γ,paid,hit⟩ := directionReading_projective_cover W dimW sym L J single double
   letI : Countable I := ci
-  exact normalize_projective_cover _ pivot I m O γ
+  exact normalize_projective_cover {u : X | materialDirectionReading W u u∈L} pivot I m O γ
     (fun i => ⟨(paid i).1,(paid i).2.1,lt_of_le_of_lt (paid i).2.2 fee⟩)
     (fun u hu hn => hit u (normalized_ne_zero pivot hn) ⟨u,normalized_ne_zero pivot hn,hu⟩)
 
@@ -147,7 +148,8 @@ theorem original_independent_diagonal_pair {J a : ℕ} (room : J+1<a)
   have inz : z₀∈T := by intro i _; fin_cases i <;> first | exact hu | exact hv
   have smAt (t : Fin 2 → RealChartSpace a) (ht : t∈T) (i : Fin 2) :
       ContDiffAt ℝ ∞ (fun x : Fin 2 → RealChartSpace a => φ (x i)) t :=
-    (sm.contDiffAt (op.mem_nhds (ht i (mem_univ _)))).comp t (ContinuousLinearMap.proj i).contDiff.contDiffAt
+    (sm.contDiffAt (op.mem_nhds (ht i (mem_univ _)))).comp t
+      (ContinuousLinearMap.proj i : (Fin 2 → RealChartSpace a) →L[ℝ] RealChartSpace a).contDiff.contDiffAt
   have cont : ContinuousOn coord T := fun t ht => (continuousAt_pi.mpr
     (fun i => ((diagonal_coord_smooth W (φ (t i))).comp t (smAt t ht i)).continuousAt)).continuousWithinAt
   let O := T∩coord ⁻¹' {v | LinearIndependent ℝ v}
@@ -157,7 +159,8 @@ theorem original_independent_diagonal_pair {J a : ℕ} (room : J+1<a)
       (ContinuousLinearMap.pi fun i : Fin 2 => (fderiv ℝ φ (z₀ i)).comp
         (ContinuousLinearMap.proj i : (Fin 2 → RealChartSpace a) →L[ℝ] RealChartSpace a)) z₀ :=
     hasFDerivAt_pi.mpr fun i => (((sm.contDiffAt (op.mem_nhds (inz i (mem_univ _)))).differentiableAt
-      (by simp)).hasFDerivAt).comp z₀ (ContinuousLinearMap.proj i).hasFDerivAt
+      (by simp)).hasFDerivAt).comp z₀
+        (ContinuousLinearMap.proj i : (Fin 2 → RealChartSpace a) →L[ℝ] RealChartSpace a).hasFDerivAt
   refine ⟨O,z₀,ho,zO,contDiffAt_pi.mpr (smAt z₀ inz),?_,?_⟩
   · rw [dΦ.fderiv]
     intro x y eq
@@ -214,7 +217,7 @@ theorem slice_radial_branch {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   have non : (0 : RealChartSpace a)∈V := by simpa only [V,mem_preimage,t,map_zero,add_zero] using hz
   let φ := e ∘ b.map ∘ t
   refine ⟨V,φ,b.isOpen_domain.preimage smooth.continuous,⟨0,non⟩,?_,?_,?_⟩
-  · exact e.contDiff.comp_contDiffOn ((fun y hy => ((b.analytic y hy).contDiffAt.of_le (by simp)).contDiffWithinAt :
+  · exact e.contDiff.comp_contDiffOn ((fun y hy => ((b.analytic y hy).contDiffAt (n := ∞)).contDiffWithinAt :
         ContDiffOn ℝ ∞ b.map b.domain).comp smooth.contDiffOn (fun _ hy => hy))
   · intro x hx
     have dt : HasFDerivAt t j x := by simpa only [zero_add] using (hasFDerivAt_const z x).add j.hasFDerivAt
@@ -280,7 +283,41 @@ private theorem lower_image_union (A B S : Set X) (d : ℕ)
   · obtain ⟨i,hit⟩ := hb x h
     exact ⟨.inr i,hit⟩
 
+private theorem directionCoverAtRank {n J d S : ℕ} (room : J+1<d)
+    (dimX : finrank ℝ X = n) (dimW : finrank ℝ W = 2*n-1)
+    (sym : ∀ q : W, ∀ u v : X, q.val u v = q.val v u)
+    (single : ∀ u : X, u ≠ 0 → finrank ℝ (W.subtype.flip u).ker ≤ n-1+J)
+    (double : ∀ u v : X, LinearIndependent ℝ ![u,v] → finrank ℝ (doubleStressKernel W u v) ≤ J)
+    (low : ∀ u : X, Surjective (W.subtype.flip u) → finrank ℝ (rightAt W C u) < 2*S)
+    (pairs : ∀ (V : Set (Fin 2 → RealChartSpace d)) (φ : (Fin 2 → RealChartSpace d) → Fin 2 → X)
+      (z : Fin 2 → RealChartSpace d), IsOpen V → z ∈ V → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
+      ∃ t ∈ V, LinearIndependent ℝ (fun i => materialDirectionReading W (φ t i) (φ t i)) →
+        ¬∀ i, φ t i ∈ rightAt W C (φ t i)) :
+    differentiableImageCover {u : X | pivot.read u = 1 ∧
+      (¬Surjective (W.subtype.flip u) ∨ u ∈ rightAt W C u ∨ 2*S ≤ finrank ℝ (rightAt W C u))} d := by
+  have wdim : finrank ℝ W = 2*finrank ℝ X-1 := by rwa [dimX]
+  have one (u : X) (hu : u ≠ 0) : finrank ℝ (W.subtype.flip u).ker ≤ finrank ℝ X-1+J := by
+    rw [dimX]
+    exact single u hu
+  let A := {u : X | ¬Surjective (W.subtype.flip u) ∧ pivot.read u = 1}
+  have ca : differentiableImageCover A d :=
+    original_ambient_failure_image_cover W pivot ((Nat.lt_succ_self J).trans room) wdim sym one double
+  have cb := original_radial_image_cover W C pivot room wdim sym one double pairs
+  apply lower_image_union A (originalRadialDirections W C pivot) _ d ca cb
+  rintro u ⟨hn,h⟩
+  rcases h with h | h | h
+  · exact Or.inl ⟨h,hn⟩
+  · exact Or.inr ⟨hn,h⟩
+  · exact Or.inl ⟨fun epi => (low u epi).not_ge h,hn⟩
+
 end RadialStrata
+
+private theorem radialDimensionBounds {n k : ℕ} (tail : 1000000000000 ≤ n) (small : k+1 ≤ n/9) :
+    n+1+n/20 < 2*(n-(k+1)) ∧ 13603*(Nat.sqrt n+1)+1 < n-(k+1) := by
+  have root : 1000000 ≤ Nat.sqrt n := Nat.le_sqrt.mpr tail
+  have size : 1000000*Nat.sqrt n ≤ n :=
+    (Nat.mul_le_mul_right (Nat.sqrt n) root).trans (Nat.sqrt_le n)
+  omega
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -295,6 +332,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -393,7 +432,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
-section Patch
+section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
@@ -405,7 +444,8 @@ local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKern
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -425,48 +465,38 @@ theorem MaterialKernelPatch.ae_preliminary_direction_cover
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
     let d₀ := n-(pencilTestDim 96 n+1)
     ∀ᵐ q : Parameter,∀ (s : Point P) (hq : (q,s.1)∈P.rawSource),
-      Surjective (MC radius B (materialRawDecode q) (Kmark s)) →
+      Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)) →
         let W := Forms b P s
-        let hs := P.within_support (materialRawDecode q,s.1) hq
+        let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
         let C₀ := P.cubicCompression b q s hs imm
         Injective (originalDirectionOperator W C₀) ∧ ∀ (pivot : CubicWitnessPivot Cov ℝ) (S : ℕ), n≤S*S →
           differentiableImageCover {u : Cov | pivot.read u=1 ∧
             (¬Surjective (W.subtype.flip u) ∨ u∈rightAt W C₀ u ∨ 2*S≤finrank ℝ (rightAt W C₀ u))} d₀ := by
   intro d₀
-  have space := (signedHighNodeThreshold96_spec topology).2
-  have fee : n+1+n/20<2*d₀ := by dsimp [d₀]; omega
   let J := 13603*(Nat.sqrt n+1)
-  have root : 1000000≤Nat.sqrt n := Nat.le_sqrt'.mpr (by norm_num; omega)
-  have size : 1000000*Nat.sqrt n≤n := (Nat.mul_le_mul_right (Nat.sqrt n) root).trans
-    (by simpa only [pow_two] using Nat.sqrt_le' n)
-  have room : J+1<d₀ := by dsimp [J,d₀]; omega
+  have bounds := radialDimensionBounds tail (signedHighNodeThreshold96_spec topology).2
+  have fee : n+1+n/20 < 2*d₀ := bounds.1
+  have room : J+1 < d₀ := bounds.2
   filter_upwards [P.ae_original_radial_pairs b g d₀ fee imm geom hf hflag hsite,
     P.ae_original_large_corank_excluded b g tail imm geom hf hflag hsite] with q radial cap
   intro s hq onto W hs C₀
-  obtain ⟨dimX,dimW,_,sym,single,double,_⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  have wdim : finrank ℝ W=2*finrank ℝ Cov-1 := by rwa [dimX]
-  have one (u : Cov) (hu : u≠0) : finrank ℝ (W.subtype.flip u).ker≤finrank ℝ Cov-1+J := by
-    simpa only [dimX,J] using single u hu
-  obtain ⟨faithful,low⟩ := cap s hq onto
-  refine ⟨faithful,?_⟩
+  have geo := P.original_direction_geometry b g ((by decide : 2≤1000000000000).trans tail)
+    imm geom q s hq onto
+  have control := cap s hq onto
+  refine ⟨control.1,?_⟩
   intro pivot S hS
-  let A := {u : Cov | ¬Surjective (W.subtype.flip u) ∧ pivot.read u=1}
-  have ca : differentiableImageCover A d₀ := original_ambient_failure_image_cover W pivot (by omega : J<d₀) wdim sym one double
-  have cb := original_radial_image_cover W C₀ pivot room wdim sym one double (by
-    intro V φ z hV hz an inj
-    obtain ⟨w,hw,works⟩ := radial V φ z hV hz an inj
-    exact ⟨w,hw,works s hq⟩)
-  apply lower_image_union A (originalRadialDirections W C₀ pivot) _ d₀ ca cb
-  rintro u ⟨hn,h⟩
-  rcases h with h | h | h
-  · exact Or.inl ⟨h,hn⟩
-  · exact Or.inr ⟨hn,h⟩
-  · exact Or.inl ⟨fun epi => (low u epi S hS).not_ge h,hn⟩
+  refine directionCoverAtRank W C₀ pivot (S := S) room geo.1 geo.2.1 geo.2.2.2.1
+    geo.2.2.2.2.1 geo.2.2.2.2.2.1 (fun u hu => control.2 u hu S hS) ?_
+  intro V φ z hV hz an inj
+  exact Exists.elim (radial V φ z hV hz an inj) fun w hw => ⟨w,hw.1,hw.2 s hq⟩
 
-end Patch
+end MaterialPatchProofs
 
+#print axioms cover_misses_immersed_patch
 #print axioms original_ambient_failure_image_cover
 #print axioms original_independent_diagonal_pair
+#print axioms originalRadialDirections
+#print axioms slice_radial_branch
 #print axioms original_radial_image_cover
 #print axioms MaterialKernelPatch.ae_preliminary_direction_cover
 
