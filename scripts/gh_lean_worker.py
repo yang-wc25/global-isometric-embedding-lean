@@ -204,7 +204,7 @@ def cmd_upload_release(args):
         "-X", "POST",
         "-H", f"Authorization: Bearer {tok}",
         "-H", "Content-Type: application/octet-stream",
-        "--data-binary", f"@{src_p}",
+        "-T", str(src_p),
         "-o", "/tmp/gh_upload_resp.json",
         url,
     ], timeout=900)
