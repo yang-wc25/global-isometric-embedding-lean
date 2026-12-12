@@ -8,10 +8,12 @@ selected lower room. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory Function Set
 open SingularSubdivision.Realization SingularSubdivision.SmallChains
 open NestedNormalFlags SignedSingular SupportedSingular
+open TwoOpenExcision (inside)
 open scoped Classical Simplicial BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
@@ -23,30 +25,36 @@ variable (pick : Simplex M k → Option I)
 
 private theorem cone_preserves (r : ℕ) (z : Raw room r k) (hz : z∈dropped G room r k) :
     NestedCarrierResolution.coneRaw (𝟙 M) Γ pick r z∈dropped G room (r+1) k := by
-  refine map_supported {s : Atom room r k | Good G room s} (dropped G room (r+1) k)
+  refine map_supported (Set.ofPred fun s : Atom room r k => Good G room s) (dropped G room (r+1) k)
     (NestedCarrierResolution.coneRaw (𝟙 M) Γ pick r) ?_ z hz
   intro s hs
+  change Good G room s at hs
+  change NestedCarrierResolution.coneRaw (𝟙 M) Γ pick r (gen₀ s) ∈ dropped G room (r+1) k
   rw [NestedCarrierResolution.coneRaw_gen]
   unfold NestedCarrierResolution.coneValue
   cases pick s.simplex with
   | none => exact (dropped G room (r+1) k).zero_mem
   | some i =>
     split
-    · exact gen_good G room _ hs
+    · rename_i h
+      exact gen_good G room (NestedCarrierResolution.prependAtom (𝟙 M) Γ s i h.1 h.2) hs
     · exact (dropped G room (r+1) k).zero_mem
 
 private theorem start_preserves (z : SingularChain M k) (hz : z∈inside M G k) :
     NestedCarrierResolution.startRaw (𝟙 M) Γ pick z∈dropped G room 0 k := by
-  refine map_supported {σ : Simplex M k | range (TopCat.toSSetObjEquiv M _ σ)⊆G}
+  refine map_supported (Set.ofPred fun σ : Simplex M k => range (TopCat.toSSetObjEquiv M _ σ) ⊆ G)
     (dropped G room 0 k) (NestedCarrierResolution.startRaw (𝟙 M) Γ pick) ?_ z hz
   intro σ hs
+  change range (TopCat.toSSetObjEquiv M _ σ) ⊆ G at hs
+  change NestedCarrierResolution.startRaw (𝟙 M) Γ pick (atom σ) ∈ dropped G room 0 k
   rw [NestedCarrierResolution.startRaw_atom]
   unfold NestedCarrierResolution.startValue
   cases pick σ with
   | none => exact (dropped G room 0 k).zero_mem
   | some i =>
     split
-    · exact gen_good G room _ hs
+    · rename_i h
+      exact gen_good G room (NestedCarrierResolution.vertexAtom (𝟙 M) Γ i σ h) hs
     · exact (dropped G room 0 k).zero_mem
 
 def cone (r : ℕ) : Group G room r k →ₗ[ℤ] Group G room (r+1) k :=
@@ -70,6 +78,7 @@ private theorem relative_identity (r : ℕ) (D : Group G room r k →ₗ[ℤ] Gr
         (Submodule.Quotient.mk_eq_zero _).mpr (gen_good G room _ good)
       rw [zero,map_zero,sub_self]
     · exact sub_eq_zero.mpr eq
+  change D (project G room r k z) - project G room r k z = 0 at hz
   exact sub_eq_zero.mp hz
 
 theorem cone_boundary (z : Raw room (r+1) k) (test : ∀ s∈z.support,Good G room s ∨ ready pick s) :
@@ -97,11 +106,13 @@ theorem cone_vertex (z : Raw room 0 k) (test : ∀ s∈z.support,Good G room s �
 
 theorem subdivide_horizontal (m r k : ℕ) (q : Group G room (r+1) k) :
     horizontal G room r k (subdivide G room m (r+1) k q)=subdivide G room m r k (horizontal G room r k q) :=
-  horizontal_operator G room _ _ (fun f z => push_refine f m k z) r q
+  horizontal_operator G room (fun Y => refineChain Y m k)
+    (fun _ _ _ hz => TwoOpenExcision.refine_inside m hz) (fun f z => push_refine f m k z) r q
 
 theorem subdivide_forget (m k : ℕ) (q : Group G room 0 k) :
     forget G room k (subdivide G room m 0 k q)=subdivideFull G m k (forget G room k q) :=
-  forget_operator G room _ _ (fun f z => push_refine f m k z) q
+  forget_operator G room (fun Y => refineChain Y m k)
+    (fun _ _ _ hz => TwoOpenExcision.refine_inside m hz) (fun f z => push_refine f m k z) q
 
 variable [T2Space M] (openG : IsOpen G) (lower : BadLower G room)
 
@@ -118,7 +129,7 @@ theorem refined_horizontal_filling (q : Group G room (r+1) k) (cycle : horizonta
     rw [subdivide_horizontal,cycle,map_zero]
   have eq := cone_boundary G room pick₁ _ (readyAt m hm)
   change horizontal G room (r+1) k (cone G room pick₁ (r+1) q)+cone G room pick₁ r (horizontal G room r k q)=q at eq
-  exact ⟨_,by simpa only [van,map_zero,add_zero] using eq⟩
+  exact ⟨cone G room pick₁ (r+1) q,by simpa only [van,map_zero,add_zero] using eq⟩
 
 include openG lower in
 theorem refined_kernel_filling (q : Group G room 0 k) (cycle : forget G room k q=0) :
@@ -133,6 +144,13 @@ theorem refined_kernel_filling (q : Group G room 0 k) (cycle : forget G room k q
     rw [subdivide_forget,cycle,map_zero]
   have eq := cone_vertex G room pick₁ _ (readyAt m hm)
   change horizontal G room 0 k (cone G room pick₁ 0 q)+start G room pick₁ (forget G room k q)=q at eq
-  exact ⟨_,by simpa only [van,map_zero,add_zero] using eq⟩
+  exact ⟨cone G room pick₁ 0 q,by simpa only [van,map_zero,add_zero] using eq⟩
+
+#print axioms cone_boundary
+#print axioms cone_vertex
+#print axioms subdivide_horizontal
+#print axioms subdivide_forget
+#print axioms refined_horizontal_filling
+#print axioms refined_kernel_filling
 
 end CriticalEmbedding.Coefficients.RelativeCarrierResolution
