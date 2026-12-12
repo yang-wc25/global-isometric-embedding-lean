@@ -4495,10 +4495,12 @@ private theorem harmonicProduct_spec {L : MixedPhysicalSite κ idx n M}
     norm_ne_zero_iff.mp ((materialIntegerPhase_unit s (L.phase b) (L.wavelength b) z).trans_ne one_ne_zero)
   refine ⟨?_,?_,?_⟩
   · intro b z
-    simpa only [D₀,installHarmonicProduct,if_pos rfl] using unit b z
+    simpa [D₀,installHarmonicProduct] using unit b z
   · intro b u v z
-    simp only [D₀,installHarmonicProduct,if_pos rfl]
-    rw [← mul_assoc,mul_inv_cancel₀ (unit b z),one_mul]
+    let c := materialIntegerPhase s (L.phase b) (L.wavelength b) z
+    have eq : c * (c⁻¹ * raw b u v z) = raw b u v z := by
+      rw [← mul_assoc,mul_inv_cancel₀ (show c ≠ 0 from unit b z),one_mul]
+    simpa [D₀,installHarmonicProduct,c] using eq
   · intro t ht
     constructor
     · simp only [reads,D₀,installHarmonicProduct,if_neg ht]
@@ -4713,16 +4715,16 @@ private theorem registered_return_refinement {A Cut : Type*} [TopologicalSpace A
       (∀ c, ∃ x, room c ⊆ V x ∧ w₂ c ⊆ V x ∧ w₃ c ⊆ V x) →
       ∀ c, ∃ x, returnSourceRegion room w₂ (returnSourceRegion room w₃ (room c)) ⊆ O x := by
   classical
-  have shrink (x : A) (D : Set A) (ho : IsOpen D) (hx : x ∈ D) :
-      ∃ C : Set A, IsOpen C ∧ x ∈ C ∧ closure C ⊆ D := by
+  have shrink (x : A) (innerRoom : Set A) (ho : IsOpen innerRoom) (hx : x ∈ innerRoom) :
+      ∃ C : Set A, IsOpen C ∧ x ∈ C ∧ closure C ⊆ innerRoom := by
     obtain ⟨C,hC,cc,sub⟩ := exists_mem_nhds_isClosed_subset (ho.mem_nhds hx)
     exact ⟨interior C,isOpen_interior,mem_interior_iff_mem_nhds.mpr hC,
       (closure_minimal interior_subset cc).trans sub⟩
   choose B ob hb sb using fun x ↦ shrink x (O x) (op x) (mem x)
-  choose D od hd sd using fun x ↦ shrink x (B x) (ob x) (hb x)
-  obtain ⟨I,hi⟩ := isCompact_univ.elim_finite_subcover D od
+  choose innerRoom od hd sd using fun x ↦ shrink x (B x) (ob x) (hb x)
+  obtain ⟨I,hi⟩ := isCompact_univ.elim_finite_subcover innerRoom od
     (fun x _ ↦ mem_iUnion.mpr ⟨x,hd x⟩)
-  have first (x : A) : ∃ i : ↥I, x ∈ D i.val := by
+  have first (x : A) : ∃ i : ↥I, x ∈ innerRoom i.val := by
     obtain ⟨i,h⟩ := mem_iUnion.mp (hi (mem_univ x))
     obtain ⟨hI,hx⟩ := mem_iUnion.mp h
     exact ⟨⟨i,hI⟩,hx⟩
@@ -4744,19 +4746,19 @@ private theorem registered_return_refinement {A Cut : Type*} [TopologicalSpace A
     · simpa only [guardSet,if_pos hx] using (Set.Subset.rfl : t ⊆ t)
     · simp only [guardSet,if_neg hx,mem_compl_iff] at hit
       exact False.elim (hit (subset_closure ys))
-  let V (x : A) := D (anchor x).val ∩ ⋂ i : ↥I,
-    guardSet (D i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x
+  let V (x : A) := innerRoom (anchor x).val ∩ ⋂ i : ↥I,
+    guardSet (innerRoom i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x
   refine ⟨V,?_,?_⟩
   · intro x
     have oi (i : ↥I) : IsOpen
-        (guardSet (D i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x) :=
+        (guardSet (innerRoom i.val) (B i.val) x ∩ guardSet (B i.val) (O i.val) x) :=
       (opened _ _ (ob i.val) x).inter (opened _ _ (op i.val) x)
     exact ⟨(od (anchor x).val).inter (isOpen_iInter_of_finite oi),
       center x,mem_iInter.mpr (fun i ↦ ⟨here _ _ (sd i.val) x,here _ _ (sb i.val) x⟩)⟩
   intro room w₂ w₃ small c
   obtain ⟨x,cover,_,_⟩ := small c
   let i := anchor x
-  have initial : room c ⊆ D i.val := fun _ hz ↦ (cover hz).1
+  have initial : room c ⊆ innerRoom i.val := fun _ hz ↦ (cover hz).1
   have once : returnSourceRegion room w₃ (room c) ⊆ B i.val := by
     rintro y (hy | ⟨a,ha,z,hz,hza⟩)
     · exact sd i.val (subset_closure (initial hy))
