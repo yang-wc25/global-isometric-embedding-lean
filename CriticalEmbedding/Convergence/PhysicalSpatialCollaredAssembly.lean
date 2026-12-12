@@ -2542,6 +2542,8 @@ theorem QuarticModeGerm.strain_defect {V : QuarticModeField n M} {F : M → Y}
         quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y := by
       dsimp only [first, quarticPacketComponent, chartBilinCoefficient, materialTensorComponent]
       rw [deriv_actual_metric_path F V.realField hF V.realSmooth] <;> rfl
+    change quarticPacketComponent e a d (linearStrain (I := IM) σ F V.realField) y -
+      (carrier y * principal y).re = w * (carrier y * g.transport y).re
     rw [← realPart]
     simpa only [Z, Complex.sub_re, Complex.add_re, Complex.ofReal_re, Complex.mul_re,
       Complex.I_re, Complex.I_im, Complex.ofReal_im, zero_mul, mul_zero,
