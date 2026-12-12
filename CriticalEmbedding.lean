@@ -31861,3 +31861,209 @@ theorem RegisteredGridSpectrum.modeReady_of_owner_parts
 #print axioms RegisteredGridSpectrum.modeReady_of_owner_parts
 end CriticalEmbedding.Convergence
 end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open scoped Classical ContDiff Topology BigOperators NNReal
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n h : ℕ} {M L : Type*} [Fintype L] [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M] {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S]
+
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open NewBatch01 NewBatch06 Correction.IntegerCarriers
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+local notation "Key" => (ℕ ⊕ ℕ)
+local notation "X" => CriticalEmbedding.E n
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Pos" => {t : ℝ // 0 < t}
+local notation "Site" => MixedPhysicalSite Key L n M
+local notation "Weight" => MixedPhysicalWeight Key n M
+
+section RegisteredForwardGrid
+
+variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+      (laws (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R)
+
+section SharpPrimaryJoin
+open Set Filter Function Convergence Correction.IntegerCarriers
+open scoped Topology Classical
+set_option maxHeartbeats 3400000
+set_option synthInstance.maxHeartbeats 180000
+set_option backward.isDefEq.respectTransparency false
+
+open Convergence.Smoothing
+variable [DecidableEq L]
+
+/-- Upgrade the recorded count to exactly the elected allowance. This keeps
+the same chart, body and primary letter for each field and leaves all the
+already observed velocity tables unchanged. -/
+private theorem registered_cover_at_allowance
+    (site : Site) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    (U : Weight) (old : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (rate : ForcingSeedRate) {τ : ℝ} (hτ : 0 ≤ τ)
+    (many : old.countRate ≤ rate.coefficient) (loss : (old.loss:ℝ) ≤ (rate.loss:ℝ)*τ) :
+    ∃ cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U,
+      cover.source = old.source ∧ cover.body = old.body ∧ cover.primary = old.primary ∧
+      cover.countRate = rate.coefficient ∧ (cover.loss:ℝ) = (rate.loss:ℝ)*τ := by
+  let allowance : ℝ≥0 := ⟨(rate.loss:ℝ)*τ,mul_nonneg rate.loss.2 hτ⟩
+  have exp : site.amplitude^(-(old.loss:ℝ)) ≤ site.amplitude^(-(allowance:ℝ)) :=
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg loss)
+  have scaled : (old.countRate:ℝ)*site.amplitude^(-(old.loss:ℝ)) ≤
+      (rate.coefficient:ℝ)*site.amplitude^(-(allowance:ℝ)) :=
+    mul_le_mul (show (old.countRate:ℝ) ≤ (rate.coefficient:ℝ) from many) exp (Real.rpow_nonneg site.positive.le _) rate.coefficient.2
+  let cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U :=
+    { old with
+      countRate := rate.coefficient
+      loss := allowance
+      count := fun b z hz ↦ (old.count b z hz).trans scaled }
+  exact ⟨cover,rfl,rfl,rfl,rfl,rfl⟩
+
+/-- Use one primary receipt for the union of every active cut at a point.
+The first leg goes to the common observation. Pulling the two previously
+placed fields back adds just two further legs, even on grid boundaries. -/
+theorem ReachedGaussianPartition.registered_common_mixed_palette
+    {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    {spectral detPrice : Pos}
+    (paid : OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
+      P spectral detPrice site.amplitude site.positive)
+    (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (hw : (w:ℝ) = 33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+    (wide : ∀ i : ↥E₀.labels, 16*(w:ℝ) ≤ E₀.width i.val)
+    (fine : site.exponent = blockExponent stage + 2*P.β)
+    (step : Pos) (spacing : (step:ℝ) = Real.sqrt site.δ*site.amplitude^P.β)
+    (phase : Key → M → ℝ) (wave : Key → ℝ) (cost : NativeGridSeedCosts)
+    (U : Weight) (old : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (many : old.countRate ≤ cost.primaryCount.coefficient)
+    (loss : (old.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*(P.β+P.η))
+    (chart : L → M)
+    (charted : ∀ a, (site.atlas.chart a).toPartialEquiv = extChartAt IM (chart a))
+    (covering : ∀ a, originalCutoffBody site.atlas chart a ⊆ interior (site.window a)) :
+    let C := 3 * registeredAtlasMeshPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    let b : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    (∀ (B : Set M) (center : L → X),
+      (∀ i : ↥E₀.labels, ∀ x ∈ B, x ∈ tsupport (E₀.amplitude R i) →
+        dist (center (owner i.val)) (site.chart (owner i.val) x) ≤
+          (step:ℝ)*((C:ℝ)*site.amplitude^(-(P.β+P.β)))) →
+      ∃ K : ℕ, (K:ℝ) ≤ (cost.primaryCount.coefficient:ℝ)*
+          site.amplitude^(-((cost.primaryCount.loss:ℝ)*(P.β+P.η))) ∧
+        (U.occupiedModes B).card ≤ K ∧ (U.occupiedLetters B).card ≤ K) →
+    let installed := site.withMaterialPhases phase wave
+    ∃ cover : MixedPrimaryCover installed U,
+      cover.source = old.source ∧ cover.body = old.body ∧ cover.primary = old.primary ∧
+      cover.countRate = cost.primaryCount.coefficient ∧
+      (cover.loss:ℝ) = (cost.primaryCount.loss:ℝ)*(P.β+P.η) ∧
+      (b:ℝ) ≤ 1 ∧
+      (∀ y : ℝ, y = blockExponent stage ∨ y = blockExponent stage+2*P.β →
+        Real.sqrt (site.amplitude^y) ≤ b) ∧
+      ∀ o : L → X, ∃ box : Finset (Fin n → ℤ),
+      ∃ enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (o a) b x) ⊆ box,
+      let cuts := (Finset.univ ×ˢ box : Finset (L × (Fin n → ℤ)))
+      let part := physicalGridPartition site.atlas site.center site.scale o b box enough
+      let origin := fun c : ↥cuts ↦ c.val.1
+      let idx := fun c : ↥cuts ↦ c.val.2
+      let room := fun c : ↥cuts ↦ tsupport (part c)
+      let window := fun c : ↥cuts ↦ (site.chart (origin c)).symm ''
+        (nativeGridPaletteWindow site o b (origin c) (idx c) ∪
+          Metric.closedBall (nativeGridCenter (o (origin c)) b (idx c)) (materialGridRadius n b))
+      ∃ inside : ∀ c, tsupport (part c) ⊆ (installed.chart (origin c)).source,
+        (∀ c, room c ⊆ window c) ∧
+        ∀ (V Z : Weight) (i : Fin 3)
+          (two : 1 ≤ i.val → V.hasLetterOrder 2) (three : 2 ≤ i.val → Z.hasLetterOrder 3),
+          let G := RegisteredGridSpectrum.on_rooms installed U V Z i cover.hasLetterOrder two three origin part inside
+          (∀ x, (G.partition.fintsupport x).card ≤ Fintype.card L * 2^n) ∧
+          (∀ c, G.body c = physicalGridSourceBody site.atlas site.center site.scale o b (G.origin c) (idx c)) ∧
+          (∀ c, (G.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale o b (G.origin c) (idx c)) ∧
+          (∀ c, G.palette c = occupiedFeedbackPalette U V Z i (room c)) ∧
+          ((1 ≤ i.val → V.carriedByRooms window (fun c ↦ U.occupiedLetters (room c))) →
+           (2 ≤ i.val → Z.carriedByRooms window (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c))) →
+           RegisteredGridSpectrum.roomPaletteBound site phase wave G cover) := by
+  intro C b receipt installed
+  obtain ⟨cover,src,bodyEq,letters,amount,charged⟩ :=
+    registered_cover_at_allowance site phase wave U old cost.primaryCount
+      (add_nonneg P.beta_pos.le P.eta_pos.le) many loss
+  have fits := registered_width_cover site.positive site.small (blockExponent_pos stage) P.beta_pos
+  refine ⟨cover,src,bodyEq,letters,amount,charged,fits.1,fits.2,?_⟩
+  intro o
+  obtain ⟨box,enough⟩ := exists_gridStencil_truncation site.atlas site.center site.scale o b
+  refine ⟨box,enough,?_⟩
+  intro cuts part origin idx room window
+  have carry (a : L) : tsupport (site.atlas.part a) ⊆ site.window a :=
+    (registered_part_carried site.atlas chart charted a).trans ((covering a).trans interior_subset)
+  have spec := physicalGridPartition_spec site.atlas site.center site.scale o b box enough
+  have inside (c : ↥cuts) : tsupport (part c) ⊆ (installed.chart (origin c)).source :=
+    (spec.2.2.2 c).trans ((carry (origin c)).trans (site.inside (origin c)))
+  have sub (c : ↥cuts) : room c ⊆ window c := by
+    intro p hp
+    have mem : p ∈ (site.chart (origin c)).symm ''
+        physicalGridSourceBody site.atlas site.center site.scale o b (origin c) (idx c) := by
+      rw [physicalGridSourceBody_inverse_image site o b (origin c) (idx c)]
+      exact hp
+    obtain ⟨z,hz,rfl⟩ := mem
+    exact ⟨z,Or.inl ((nativeGridPaletteWindow_spec site o b (origin c) (idx c)).2.2 hz),rfl⟩
+  refine ⟨inside,sub,?_⟩
+  intro V Z i two three G
+  have pal := RegisteredGridSpectrum.on_rooms_spec installed U V Z i cover.hasLetterOrder two three origin part inside
+  refine ⟨spec.2.2.1,fun _ ↦ rfl,fun _ ↦ rfl,fun c ↦ (pal.2.2 c).2,?_⟩
+  intro second third
+  have source (c : ↥cuts) : G.palette c ⊆ occupiedFeedbackPalette U V Z i (room c) := by
+    have eq : G.palette c = occupiedFeedbackPalette U V Z i (room c) := (pal.2.2 c).2
+    exact fun _ hl ↦ eq ▸ hl
+  refine RegisteredGridSpectrum.roomPaletteBound_of_supports site phase wave G cover room window window
+    second third source ?_
+  intro x B
+  let rad := (2*((n:ℝ)+1))*(b:ℝ)
+  have collar : 2*materialGridRadius n b ≤ site.atlas.radius := paid.2.2.2.1
+  have leg : ∀ c, ∀ p ∈ room c, ∀ y ∈ window c, RegisteredMeshLeg site rad p y := by
+    intro c p hp
+    have active : (tsupport (physicalGridMask site.atlas site.center site.scale o b (origin c) (idx c))).Nonempty :=
+      ⟨p,hp⟩
+    exact registered_harmonic_grid_leg site carry o b (origin c) (idx c) collar active p (sub c hp)
+  have anchor : ∀ p ∈ ({x} : Set M), RegisteredMeshPath site rad 0 p x := by
+    intro p hp
+    exact (Set.mem_singleton_iff.mp hp : p = x)
+  have direct : ∀ p ∈ B, RegisteredMeshPath site rad 1 p x :=
+    registered_mesh_path_pullback (room:=room) (window:=room)
+      (fun c p hp y hy ↦ leg c p hp y (sub c hy)) anchor
+  let A := returnSourceRegion room window (returnSourceRegion room window B)
+  have reach : ∀ p ∈ A, RegisteredMeshPath site rad 3 p x :=
+    registered_mesh_path_pullback leg (registered_mesh_path_pullback leg direct)
+  have spread := E₀.registered_mesh_spread R P paid w bumps hw wide fine step spacing
+    (k:=3) (by decide) reach
+  obtain ⟨K,cap,modes,_⟩ := receipt A (fun a ↦ site.chart a x)
+    (fun l p hp live ↦ (spread l p hp live).2.2)
+  rw [amount,charged]
+  exact (show ((U.occupiedModes A).card:ℝ) ≤ (K:ℝ) by exact_mod_cast modes).trans cap
+
+#print axioms ReachedGaussianPartition.registered_common_mixed_palette
+
+end SharpPrimaryJoin
+end RegisteredForwardGrid
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
