@@ -33323,6 +33323,270 @@ theorem registered_folded_offset_price {m N : ℕ} (le : m ≤ N) (c : X) (d : P
 
 end RegisteredFoldedPrice
 
+section RegisteredKernelPrice
+
+open scoped Classical
+
+/-- Extend only the three coefficient functions. The Taylor derivative at
+the centre and every sample in the source ball are the original readings. -/
+structure RegisteredOffsetExtension (c : X) (U : Set X) (b : Pos) (J : ℕ) (K : ℝ)
+    (raw : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ)) where
+  sym : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ)
+  principal : ContDiff ℝ ∞ sym.1
+  direction : ∀ i, ContDiff ℝ ∞ (sym.2.1 i)
+  connection : ContDiff ℝ ∞ sym.2.2
+  paid : OrdinaryOffsetCoefficientPrice b J K sym.1 sym.2.1 sym.2.2
+  center : sym.1 =ᶠ[𝓝 c] raw.1
+  fixed : ∀ i, sym.2.1 i c = raw.2.1 i c
+  samples : ∀ x ∈ U, sym.1 x = raw.1 x ∧ (∀ i, sym.2.1 i x = raw.2.1 i x) ∧ sym.2.2 x = raw.2.2 x
+
+private theorem RegisteredOffsetExtension.read {c : X} {U : Set X} {b : Pos} {J : ℕ} {K : ℝ}
+    {r : (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ)} (e : RegisteredOffsetExtension c U b J K r)
+    (f : SchwartzMap X ℂ) (d : Pos) (y : X) (hy : c+(d:ℝ) • y ∈ U) :
+    ordinaryOffsetRemainder d 2 c e.sym.1 e.sym.2.1 e.sym.2.2 f y =
+      ordinaryOffsetRemainder d 2 c r.1 r.2.1 r.2.2 f y := by
+  obtain ⟨a,p,g⟩ := e.samples _ hy
+  simp only [ordinaryOffsetRemainder,materialFirstDifference,materialSecondDifference,
+    a,p,g,e.center.eq_of_nhds,e.center.fderiv_eq,e.fixed]
+
+private theorem registeredKernelPull {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {d : Pos} {U : Set X} {f : X → V} {C : ℝ} (c : X) (small : (d:ℝ) ≤ 1)
+    (jet : ForcingJet J d U U f C) :
+    let x := fun y : X => c+(d:ℝ) • y
+    ForcingJet J d (x ⁻¹' U) (x ⁻¹' U) (f ∘ x) C := by
+  intro x
+  have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+  have sm : ContDiffOn ℝ ∞ (f ∘ x) (x ⁻¹' U) := jet.smooth.comp sx.contDiffOn (fun _ h => h)
+  refine ⟨sm,sm.of_le (by simp),jet.budget.2.1,?_⟩
+  intro i hi y hy
+  change (d:ℝ)^i*‖iteratedFDeriv ℝ i (fun z => f (c+(d:ℝ) • z)) y‖ ≤ C
+  rw [registered_affine_jet_norm f c d i y]
+  exact (mul_le_of_le_one_left (mul_nonneg (pow_nonneg d.2.le _) (norm_nonneg _))
+    (pow_le_one₀ d.2.le small)).trans (jet.budget.2.2 i hi (x y) hy)
+
+private theorem registeredKernelJet {J : ℕ} {d : Pos} {O : Set X} {f : X → ℂ} {R : ℝ}
+    (small : (d:ℝ) ≤ 1) (smooth : ContDiffOn ℝ ∞ f O)
+    (paid : ∀ l ≤ J, ∀ y ∈ O, ‖y‖^0 * ‖iteratedFDeriv ℝ l f y‖ ≤ R) :
+    ForcingJet J d O O f (max 0 R) := by
+  refine ⟨smooth,smooth.of_le (by simp),le_max_left _ _,?_⟩
+  intro l hl y hy
+  apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ d.2.le small)).trans
+  exact le_max_of_le_right (by simpa only [pow_zero,one_mul] using paid l hl y hy)
+
+private theorem registeredKernelColumns
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Fin 2 → StrongDual ℝ X)
+    (k : X → S) (χ : X → ℝ) (c : X) {J : ℕ} {U : Set X} {d b bχ : Pos} {C T K : ℝ}
+    (op : IsOpen U) (fit : (d:ℝ) ≤ b) (small : (b:ℝ) ≤ 1) (hk : 0 ≤ K)
+    (fits : (d:ℝ) ≤ bχ) (cut : ForcingJet (J+1) bχ U U χ C) (test : ForcingJet J d U U k T)
+    (raw : ℝ → (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ))
+    (pos : RegisteredOffsetExtension c U b J K (raw 1))
+    (neg : RegisteredOffsetExtension c U b J K (raw (-1)))
+    (A B : SchwartzMap X ℂ) {price gap size : ℝ} (hp : 0 ≤ price) (hs : 0 ≤ size) (pg : 0 < gap)
+    (priced : ordinarySchwartzRectangle n J A + ordinarySchwartzRectangle n J B ≤ price*(1+gap⁻¹)*size) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let rem := fun s => ordinaryOffsetRemainder d 2 c (raw s).1 (raw s).2.1 (raw s).2.2
+    let read := fun s y => registeredCutRead j β k χ s (x y)
+    let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+      (size*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/b*(1+gap⁻¹))))
+    let grad := size*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/bχ*(1+gap⁻¹)))
+    ForcingJet J d O O (fun y => (χ (x y):ℂ)*(rem 1 A y+rem (-1) B y) +
+      ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y)) (max 0 off + max 0 grad) := by
+  intro x O rem read off grad
+  have tiny := fit.trans small
+  have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx.continuous
+  let plus := ordinaryOffsetRemainder d 2 c pos.sym.1 pos.sym.2.1 pos.sym.2.2 A
+  let minus := ordinaryOffsetRemainder d 2 c neg.sym.1 neg.sym.2.1 neg.sym.2.2 B
+  have sp : ContDiff ℝ ∞ plus := registered_offset_smooth d c _ _ _ A pos.principal pos.direction pos.connection
+  have sn : ContDiff ℝ ∞ minus := registered_offset_smooth d c _ _ _ B neg.principal neg.direction neg.connection
+  have scalar := registeredKernelPull c tiny (ForcingJet.linear op Subset.rfl Complex.ofRealCLM
+    (registered_smaller_width fits (registered_lower_jet cut)))
+  have first : ForcingJet J d O O (fun y => (χ (x y):ℂ)*(plus y+minus y)) (max 0 off) := by
+    refine registeredKernelJet tiny (scalar.smooth.mul (sp.add sn).contDiffOn) ?_
+    intro l hl y hy
+    exact registered_cut_offset_rectangle J c d b bχ K fit small hk χ op Subset.rfl fits
+      (registered_lower_jet cut) pos.sym neg.sym pos.principal pos.direction pos.connection
+      neg.principal neg.direction neg.connection pos.paid neg.paid A B hp hs pg priced
+      le_rfl 0 l (Nat.zero_le _) hl y hy
+  let total := fun y => ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y)
+  have smooth : ContDiffOn ℝ ∞ total O := by
+    have reg (s : ℝ) (hs : |s| = 1) :
+        ContDiffOn ℝ ∞ (fun y => ((d:ℝ):ℂ)*read s y) O :=
+      (registeredKernelPull c tiny (registered_cut_read_jet j β k χ s hs op Subset.rfl fits cut test)).smooth
+    apply ((A.smooth'.contDiffOn.mul (reg 1 (by norm_num))).add
+      (B.smooth'.contDiffOn.mul (reg (-1) (by norm_num)))).congr
+    intro y _
+    dsimp only [total]
+    ring
+  have second : ForcingJet J d O O total (max 0 grad) := by
+    refine registeredKernelJet tiny smooth ?_
+    intro l hl y hy
+    exact registered_cut_columns_rectangle j β k χ c op Subset.rfl fits cut test A B hp hs priced
+      le_rfl 0 l (Nat.zero_le _) hl y hy
+  apply ForcingJet.congr oo Subset.rfl (ForcingJet.add oo Subset.rfl first second)
+  intro y hy
+  change _ = (χ (x y):ℂ)*(plus y+minus y) + total y
+  unfold plus minus
+  rw [pos.read A d y hy,neg.read B d y hy]
+  <;> rfl
+
+local notation "axisK" => EuclideanSpace.basisFun (Fin n) ℝ
+
+/-- The moving kernel contributes its difference from the central test.
+The connection term carries an additional factor d after differentiation. -/
+def registeredComplementFee (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X)
+    (J : ℕ) (d : Pos) (C T shift : ℝ) (H : Fin n → ℝ) (A : ℝ) : ℝ :=
+  let drift := ‖ξ‖*((2:ℝ)^J*(‖contractionKernelCovectorOperator j.toLinearMap‖*A)*shift)
+  (2:ℝ)^J*‖Complex.I*2‖*(‖Complex.ofRealCLM‖*((2:ℝ)^J*C*drift)) +
+    ‖Complex.ofRealCLM‖*(|(d:ℝ)|*(registeredDisplacementCost j J C T H*A))
+
+private theorem registeredKernelComplement (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
+    (ξ : StrongDual ℝ X) (k : X → S) (q : S) (χ : X → ℝ) (c : X)
+    {J : ℕ} {d : Pos} {U : Set X} {C T shift : ℝ} {H : Fin n → ℝ}
+    (op : IsOpen U) (small : (d:ℝ) ≤ 1)
+    (test : ForcingJet J d U U k T) (moving : ForcingJet J d U U (fun z => k z-q) shift)
+    (cut : ForcingJet (J+1) d U U χ C)
+    (connection : ∀ i, ForcingJet J d U U
+      (fun z => (d:ℝ)*homogeneousStress j G (fun _ => axisK i) z (k z)) (H i))
+    (h : SchwartzMap X (StrongDual ℝ X)) {A : ℝ}
+    (funded : (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i h) ≤ A) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let e := fun u => (InnerProductSpace.toDual ℝ X).symm (h ((d:ℝ)⁻¹ • (u-c)))
+    let comp := fun y => (χ (x y):ℂ)*(Complex.I*2)*(mixedStressCovector j ξ (h y) (k (x y)-q) : ℂ) +
+      ((d:ℝ):ℂ)^2*((χ (x y):ℂ)*(homogeneousStress j G e (x y) (k (x y)) : ℂ) +
+        (mixedStressCovector j (fderiv ℝ χ (x y)) (h y) (k (x y)) : ℂ))
+    ForcingJet J d O O comp (registeredComplementFee j ξ J d C T shift H A) := by
+  intro x O e comp
+  let w := fun z : X => h ((d:ℝ)⁻¹ • (z-c))
+  have profile : ForcingJet (J+1) d U U w A :=
+    (registered_schwartz_slot_jet (J+1) U c d h).increase funded
+  let ev := fun i : Fin n => ContinuousLinearMap.apply ℝ ℝ (axisK i)
+  let a := fun i z => χ z*w z (axisK i)
+  have slot (i : Fin n) : ForcingJet (J+1) d U U (a i) ((2:ℝ)^(J+1)*C*‖ev i‖*A) := by
+    apply (ForcingJet.product op Subset.rfl cut (ForcingJet.linear op Subset.rfl (ev i) profile)).increase
+    exact le_of_eq (by ring)
+  have form := registered_coordinate_stress j G k op Subset.rfl test connection a slot
+  have disp := ForcingJet.linear op Subset.rfl Complex.ofRealCLM
+    (ForcingJet.scale op Subset.rfl (d:ℝ) form)
+  have opJet := ForcingJet.linear op Subset.rfl (contractionKernelCovectorOperator j.toLinearMap)
+    (registered_lower_jet profile)
+  have value := ForcingJet.linear op Subset.rfl ξ (ForcingJet.bilinear op Subset.rfl
+    (ContinuousLinearMap.id ℝ (S →L[ℝ] X)) ContinuousLinearMap.norm_id_le opJet moving)
+  have drift := ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const (Complex.I*2))
+    (ForcingJet.linear op Subset.rfl Complex.ofRealCLM
+      (ForcingJet.product op Subset.rfl (registered_lower_jet cut) value))
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx
+  apply ForcingJet.congr oo Subset.rfl (registeredKernelPull c small
+    (ForcingJet.add op Subset.rfl drift disp))
+  intro y hy
+  have sw := (profile.smooth.contDiffAt (op.mem_nhds (show x y ∈ U from hy))).differentiableAt (by simp)
+  have sc := (cut.smooth.contDiffAt (op.mem_nhds (show x y ∈ U from hy))).differentiableAt (by simp)
+  have eq := registered_cut_stress j G k w χ (x y) sw sc
+  change homogeneousStress j G (primaryRealCovector (fun z i => a i z)) (x y) (k (x y)) =
+    χ (x y)*homogeneousStress j G e (x y) (k (x y)) +
+      mixedStressCovector j (fderiv ℝ χ (x y)) (w (x y)) (k (x y)) at eq
+  have inv : w (x y) = h y := by simp [w,x,smul_smul,d.2.ne']
+  change comp y = Complex.I*2*((χ (x y)*mixedStressCovector j ξ (w (x y)) (k (x y)-q):ℝ):ℂ) +
+    (((d:ℝ)*((d:ℝ)*homogeneousStress j G (primaryRealCovector (fun z i => a i z)) (x y) (k (x y))):ℝ):ℂ)
+  rw [eq,inv]
+  simp only [comp,Complex.ofReal_mul,Complex.ofReal_add]
+  ring
+
+/-- Price of one fixed test. The two columns use the solver's original
+rectangle, while the complementary profiles use orders 0 through J+1. -/
+def registeredKernelFee (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
+    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ : ℝ)
+    (sectionFee price gap size : ℝ) : ℝ :=
+  let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+    (size*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/width*(1+gap⁻¹))))
+  let grad := size*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/gate*(1+gap⁻¹)))
+  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
+  let comp := registeredComplementFee j ξ J d C T shift H
+  max 0 off + max 0 grad + comp sectionFee + (2:ℝ)^J*‖Complex.I‖*comp sectionFee
+
+/-- On the actual offset domain, the fixed-test bill follows from the
+coefficient prices, the physical row geometry and the very same two-row
+Schwartz receipt. No derivative of a remainder is part of the input. -/
+theorem MaterialHaarRoom.registered_kernel_jet
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {J ord : ℕ} {d width gate : Pos} {U Ω Z : Set X}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ K C T shift : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (inside : U ⊆ Ω) (sample : U ⊆ Z) (order : J+1 ≤ ord)
+    (ell : 0 < ℓ) (hc : 0 < cG) (fit : (d:ℝ) ≤ width) (small : (width:ℝ) ≤ 1)
+    (fits : (d:ℝ) ≤ gate) (cut : ForcingJet (J+1) gate U U χ C)
+    (hk : 0 ≤ K)
+    (pos : RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t q 1))
+    (neg : RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t q (-1)))
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ)
+    (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+    {invFee : ℝ}
+    (sectionPaid : ∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er)
+    {u v gap : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (pg : 0 < gap)
+    (cost : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let k := fun z => metricKernelProjection (N₁.metric z) (N₁.row z) q.val
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i ei) +
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i er)
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    ForcingJet J d U U k T → ForcingJet J d U U (fun z => k z-q.val) shift →
+    ForcingJet J d O O (fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ)
+      (registeredKernelFee N₁.stress ξ β J d width gate K C T shift cG row sectionFee price gap size) := by
+  intro field addr ξ β k x O out req size price sectionFee row test moving
+  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have hb : 0 ≤ ∑ i ∈ out, fee i.1 i.2 := Finset.sum_nonneg fun i _ => hfee _ _
+  have hp : 0 ≤ price := by unfold price; positivity
+  have paid := registered_profile_rectangle J ids fee hfee input A B hu hv pg cost
+  have columns := registeredKernelColumns N₁.stress β k χ c op fit small hk fits cut test
+    (P.ordinaryOffsetSymbols j c t q) pos neg A B hp hs pg paid
+  have localGeo := registered_slot_geometry geo inside sample order ell d
+  have hr : 0 ≤ row := by unfold row; positivity
+  have conn := registered_connection_from_geometry N₁.stress localGeo op Subset.rfl hc hr
+    (le_refl (J+1)) (by linarith only [d.2] : (d:ℝ) ≤ 2*(d:ℝ)) k test
+  have comp := registeredKernelComplement N₁.stress (F₁ ∘ (chart.symm : X → M)) ξ k q.val χ c
+    op (fit.trans small) test moving (registered_smaller_width fits cut) conn
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx
+  have fund := registered_section_rectangle a b er ei (le_refl invFee) sectionPaid 0 J
+  have nonneg (f : SchwartzMap X (StrongDual ℝ X)) :
+      0 ≤ ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i f :=
+    Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have real := comp a ((le_add_of_nonneg_right (nonneg b)).trans fund)
+  have other := comp b ((le_add_of_nonneg_left (nonneg a)).trans fund)
+  have imag := ForcingJet.bilinear oo Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const Complex.I) other
+  exact ForcingJet.add oo Subset.rfl (ForcingJet.add oo Subset.rfl columns real) imag
+
+#print axioms registeredComplementFee
+#print axioms registeredKernelFee
+#print axioms MaterialHaarRoom.registered_kernel_jet
+
+end RegisteredKernelPrice
+
 /-- Solve with the physical grid mask. The same four profiles carry the
 spectral receipts, the complementary inverse readings and the error budget.
 The final table can be chosen after the solve, with the actual observed
