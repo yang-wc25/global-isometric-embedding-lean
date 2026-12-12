@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49032977780",
+  "timestamp_utc": "2026-12-12T22:25:23Z",
+  "commit_sha": "2d097bebeacf7d1966c65d95ce7201d0575de07d",
+  "worker_session": "gh-actions-49032977780",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeCubicHighNode"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ae_frame_avoids_high_images",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.highRegisteredSchurFailure",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalMaterialPivot",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalMaterialPivot_nonzero",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_groups_of_two_incidence_covers",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_high_node_on_common_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_right_at_scale",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_signed_sheet_of_two_incidence_covers"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeCubicHighNode.lean": {
+      "bytes": 14932,
+      "git_blob_sha": "672162f3b2f496c5bce3b8b394323347ced1cd68"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 548.04,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeCubicHighNode",
+      "exit_code": 1,
+      "duration_sec": 545.94,
+      "output_bytes": 2072297
+    }
+  ]
+}
