@@ -145,7 +145,27 @@ private theorem transferNeighborhoodFamily {I X K L T : Type*}
     e N (u j) v sign (test (u j)) (r j) (l j) (actual (u j)).1 (actual (u j)).2
     (reads (u j)) pos rk hr b hb⟩
 
+-- Use the same nested operator instances as augmented_direction_family.
+-- Resolve them while the domain and range are still abstract.
+private abbrev neighborhoodFrameGroup {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
+private abbrev neighborhoodFrameSpace {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
 section SelectedDirections
+attribute [local instance 2300] neighborhoodFrameGroup neighborhoodFrameSpace
+
+private theorem neighborhoodPullback {Z B X Y : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (A : B → X →L[ℝ] X →L[ℝ] Y) (inc : Z → B) (U : Set Z) (domain : Set B)
+    (smooth : ContDiffOn ℝ ∞ A domain) (sm : ContDiff ℝ ∞ inc) (maps : MapsTo inc U domain) :
+    ContDiffOn ℝ ∞ (A ∘ inc) U :=
+  smooth.comp sm.contDiffOn maps
+
 universe u
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {E J : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [Fintype J]
@@ -162,12 +182,11 @@ local notation "DualEnc" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
 local notation "G" => Fin (n/(17*96))
 local notation "Op" => originalDirectionOperator W C
 
-private theorem selectedAlongSource {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+private theorem selectedAlongSource
     (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n)
-    (room : 17*96≤n) (A : B → X →L[ℝ] (X →L[ℝ] Y)) (inc : Z → B)
-    (z : Z) (U : Set Z) (op : IsOpen U) (hz : z∈U) (domain : Set B)
-    (smooth : ContDiffOn ℝ ∞ A domain) (sm : ContDiff ℝ ∞ inc)
-    (maps : MapsTo inc U domain) (atCenter : A (inc z)=Op) :
+    (room : 17*96≤n) (A : Z → X →L[ℝ] (X →L[ℝ] Y))
+    (z : Z) (U : Set Z) (op : IsOpen U) (hz : z∈U)
+    (smooth : ContDiffOn ℝ ∞ A U) (atCenter : A z=Op) :
     let c := (z,Kenc τ)
     ∃ (V : Set (Z×KCoord)) (u : G → Z×KCoord → X) (r : G → Z×KCoord → Fin 2 → X)
       (l : G → Z×KCoord → Fin 96 → KCoord),IsOpen V ∧ c∈V ∧ V⊆U×ˢuniv ∧
@@ -177,14 +196,14 @@ private theorem selectedAlongSource {B : Type*} [NormedAddCommGroup B] [NormedSp
         ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
       ∀ w∈V,LinearIndependent ℝ (fun i : G×Fin 96 => l i.1 w i.2) ∧
         ∀ j,u j w∈«D» ∧ pivot.read (u j w)=1 ∧
-          0<sign*((DualEnc).symm (A (inc w.1) (u j w) (u j w))) ((Kenc).symm w.2) ∧
-          finrank ℝ (A (inc w.1) (u j w)).ker=96 ∧ (∀ i,r j w i∈(A (inc w.1) (u j w)).ker) ∧
-          ∃ b : Basis (Fin 96) ℝ (signedLeftReading (A (inc w.1) (u j w))).ker,
+          0<sign*((DualEnc).symm (A w.1 (u j w) (u j w))) ((Kenc).symm w.2) ∧
+          finrank ℝ (A w.1 (u j w)).ker=96 ∧ (∀ i,r j w i∈(A w.1 (u j w)).ker) ∧
+          ∃ b : Basis (Fin 96) ℝ (signedLeftReading (A w.1 (u j w))).ker,
             ∀ i,(b i : C.ker)=(Kenc).symm (l j w i) := by
   let first : G := ⟨0,Nat.div_pos room (by decide)⟩
   have sq := RegularSignedGroupFamily.square_at_group (W := W) (C := C) F first
   exact RegularSignedGroupFamily.signed_neighborhood (W := W) (C := C) F sq
-    (A ∘ inc) z U op hz (smooth.comp sm.contDiffOn maps) atCenter
+    A z U op hz smooth atCenter
 
 end SelectedDirections
 
@@ -374,6 +393,46 @@ def MaterialKernelPatch.electedFamilyNeighborhood
             finrank ℝ (rightAt W' C' (u j w))=96 ∧ (∀ i,r j w i∈rightAt W' C' (u j w)) ∧
             ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j w)),∀ i,(basis i:C'.ker)=e (encode.symm (l j w i))
 
+section ChartOperators
+attribute [local instance 2300] neighborhoodFrameGroup neighborhoodFrameSpace
+
+/-- Perform the sole conversion from the augmented source to the chart
+before selecting any groups. The equivalence and the source membership
+here are the ones used in the final family statement. -/
+private theorem MaterialKernelPatch.signedChartOperators
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    let U := {x : ChartSpace | (q,x)∈P.rawSource}
+    let C₀ := AtCompression q a ha imm
+    let W₀ := Forms b P (MarkAt q a)
+    let Y₀ := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
+    ∃ A : ChartSpace → Cov →L[ℝ] (Cov →L[ℝ] Y₀),
+      ContDiffOn ℝ ∞ A U ∧ A a = originalDirectionOperator W₀ C₀ ∧
+      ∀ (x : ChartSpace) (hx : (q,x)∈P.rawSource),
+        let C' := AtCompression q x hx imm
+        let W' := Forms b P (MarkAt q x)
+        let e := P.stress_between_marks b q a ha x hx imm
+        ∀ u : Cov, (A x u).ker = rightAt W' C' u ∧
+          ∀ (v : Cov) (Q : C₀.ker),
+            (cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)).symm (A x u v) Q =
+              pencilAt W' C' u v (e Q) := by
+  intro U C₀ W₀ Y₀
+  let inc := P.signedMarkInput q
+  have source := P.signedMarkInput_in q a ha
+  refine Exists.elim (P.augmented_direction_family b (d₀ := 0) (inc a) source imm hf hflag hsite) ?_
+  intro A cert
+  have sm : ContDiff ℝ ∞ inc :=
+    neighborhoodInsert_smooth (Q := Parameter) (B := ChartSpace) (K := ↥(MarkKernel)) (V := Cov) q
+  have maps : MapsTo inc U (P.augmentedDomain 0) := fun x hx => P.signedMarkInput_in q x hx
+  refine ⟨A ∘ inc,neighborhoodPullback (B := P.schurAugmentedSource 0) (Z := ChartSpace) (X := Cov) (Y := Y₀)
+    A inc U (P.augmentedDomain 0) cert.1 sm maps,cert.2.1,?_⟩
+  intro x hx
+  exact cert.2.2 (inc x) (P.signedMarkInput_in q x hx)
+
+end ChartOperators
+
 set_option maxHeartbeats 1100000 in
 /-- The parameter neighborhood varies both the real material mark and
 the stress being tested. On that neighborhood the actual material
@@ -392,18 +451,13 @@ theorem MaterialKernelPatch.signed_material_neighborhood
         (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n),
       P.electedFamilyNeighborhood b q a ha imm F := by
   intro C₀ encode W₀ onto τ sign plane pivot F
-  let inc := P.signedMarkInput q
-  have source := P.signedMarkInput_in q a ha
-  refine Exists.elim (P.augmented_direction_family b (d₀ := 0) (inc a) source imm hf hflag hsite) ?_
-  intro A cert
   let U := {x : ChartSpace | (q,x)∈P.rawSource}
   have op : IsOpen U := P.raw_submersion.1.preimage (continuous_const.prodMk continuous_id)
-  have sm : ContDiff ℝ ∞ inc :=
-    neighborhoodInsert_smooth (Q := Parameter) (B := ChartSpace) (K := ↥(MarkKernel)) (V := Cov) q
-  have maps : MapsTo inc U (P.augmentedDomain 0) := fun x hx => P.signedMarkInput_in q x hx
+  refine Exists.elim (P.signedChartOperators b q a ha imm hf hflag hsite) ?_
+  intro A cert
   have allGroups := selectedAlongSource (X := Cov) (E := Fin (n-1) → ℝ)
     (J := Label) (Z := ChartSpace) (W := W₀) (C := C₀) (n := n) (hC := onto) (τ := τ)
-    F room A inc a U op ha (P.augmentedDomain 0) cert.1 sm maps cert.2.1
+    F room A a U op ha cert.1 cert.2.1
   refine Exists.elim allGroups ?_
   intro V hV
   refine Exists.elim hV ?_
@@ -423,11 +477,11 @@ theorem MaterialKernelPatch.signed_material_neighborhood
     have moved := transferNeighborhoodFamily (I := GroupIndex) (X := Cov)
       (K := ↥C₀.ker) (L := ↥C'.ker)
       (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
-      (fun x => A (inc w.1) x) (fun x => (kernelForm W' C').flip x)
+      (fun x => A w.1 x) (fun x => (kernelForm W' C').flip x)
       (rightAt W' C') e nativeMap w.2 sign
       (fun x t => originalSquare (I := IM) k.1 (cot x) t.val) plane pivot.read
       (fun j => u j w) (fun j => r j w) (fun j => l j w)
-      (cert.2.2 (inc w.1) (P.signedMarkInput_in q w.1 hx))
+      (cert.2.2 w.1 hx)
       (fun x t => readings.2.2 t x sign) here
     exact ⟨moved.1,readings.1,moved.2⟩
 
