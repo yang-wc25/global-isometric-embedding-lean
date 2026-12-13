@@ -129,8 +129,8 @@ local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ s
   (lo := lo) (hi := hi) radius B
 local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
+local notation "rawSiteₜ" P p a => (a,((P).rawRead (p,a)).2)
+local notation "Cmp" P p a ha imm => (P).cubicCompression b p (rawSiteₜ P p a) ((P).within_support (materialRawDecode p,a) ha) imm
 local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
 local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -146,12 +146,12 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
   {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
   {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+  {F : RegularSignedGroupFamily (Forms P (rawSiteₜ P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (rawSiteₜ P q a))
+    (originalMaterialPivot pivot) (P.cubicBeta (rawSiteₜ P q a)) (P.cubicMask (rawSiteₜ P q a)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
-local notation "At" w:arg => S P (w).1.1 (w).1.2
+local notation "At" w:arg => rawSiteₜ P (w).1.1 (w).1.2
 local notation "CmpAt" w:arg hx:arg => Cmp P (w).1.1 (w).1.2 hx imm
 local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
 
@@ -179,7 +179,7 @@ def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B 
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
     (order : ℕ) (O : Set (Moving radius B)) (κ price : ℝ) : Prop :=
   ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
-    let s := S P q a
+    let s := rawSiteₜ P q a
     let cmp := Cmp P q a ha imm
     ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
       finrank ℝ plane=n/9 ∧

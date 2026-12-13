@@ -118,7 +118,7 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
-local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "physicalGraphₜ" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
   (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
@@ -149,8 +149,8 @@ local notation "rows" => historyDebit (n := n) innerData columns initial width �
 local notation "slope" => historySlope α αp
 local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
 local notation "prior" => st bCount
-local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
-local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
+local notation "pulseSpeedₜ" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
+local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulseSpeedₜ x))
 local notation "table" => Th time
 local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
   ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
@@ -167,14 +167,14 @@ variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
 
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
-local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (pulseSpeedₜ x).val)
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
-local notation "paid" => criticalHistoryColumns «D» h₇ columns
-local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
+local notation "historyColumnsₜ" => criticalHistoryColumns «D» h₇ columns
+local notation "pre" => historyMap (n := n) innerData historyColumnsₜ physicalGraphₜ width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
   (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
@@ -197,7 +197,7 @@ local notation "workAt" i win fund rad => withNativeTangentLift
 variable {atlas}
 variable (U : PrefixChartCollars atlas bCount)
 local notation "Pheight" => criticalHeightReadout n h₇
-local notation "path" => nativeInstalledHistory innerData paid physical width α pulseWidth αp Fout
+local notation "path" => nativeInstalledHistory innerData historyColumnsₜ physicalGraphₜ width α pulseWidth αp Fout
 
 local notation "Receipt" i J U₀ init history lead tail =>
   ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)

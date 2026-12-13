@@ -1509,11 +1509,11 @@ theorem funded_terminal_material_row_geometry (j : S ≃ₗ[ℝ] SymmetricSquare
     ⟨full.1.mono inRoom,full.2.1,fun l hl x hx ↦ full.2.2 l hl x (inRoom (sub hx))⟩
   have component (i : Fin q) :
       JetBudget N nativeScale O Z (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) fee := by
-    let pair := normalHessianPair (X:=X) (H:=Y)
+    let pair := normalHessianPair («X»:=X) (H:=Y)
     have column : JetBudget N nativeScale O Z (physicalShapeColumns frame strength i) read :=
       ⟨(columns i).1.mono (inRoom.trans within),(columns i).2.1,
         fun l hl x hx ↦ (columns i).2.2 l hl x (inRoom (sub hx))⟩
-    have prod := JetBudget.bilinear op sub pair (norm_normalHessianPair_le_one (X:=X) (H:=Y)) column fullOn
+    have prod := JetBudget.bilinear op sub pair (norm_normalHessianPair_le_one («X»:=X) (H:=Y)) column fullOn
     have identity : normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i) =
         fun x ↦ pair (physicalShapeColumns frame strength i x) (μ⁻¹ • nativeSecondFormArray G x) := by
       funext x
