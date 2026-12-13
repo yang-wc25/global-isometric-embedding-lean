@@ -168,6 +168,25 @@ private theorem neighborhoodPullback {Z B X Y : Type*}
     ContDiffOn ℝ ∞ (A ∘ inc) U :=
   smooth.comp sm.contDiffOn maps
 
+section SelectedRows
+variable {X K J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+local notation "Out" => CubicKernelCoordinates (Module.Dual ℝ K)
+local notation "Coord" => CubicKernelCoordinates K
+local notation "decode" => (cubicKernelCoordinatesEquiv K).symm
+
+private def selectedPencilRows (sign : ℝ) (plane : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
+    (T : X →L[ℝ] X →L[ℝ] Out) (v : Coord)
+    (u : J → X) (r : J → Fin 2 → X) (l : J → Fin 96 → Coord) : Prop :=
+  LinearIndependent ℝ (fun i : J × Fin 96 => l i.1 i.2) ∧
+    ∀ j,u j ∈ plane ∧ pivot.read (u j) = 1 ∧
+      0 < sign * (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (T (u j) (u j)) (decode v) ∧
+      finrank ℝ (T (u j)).ker = 96 ∧ (∀ i,r j i ∈ (T (u j)).ker) ∧
+      ∃ b : Basis (Fin 96) ℝ (signedLeftReading (K := K) (T (u j))).ker,
+        ∀ i,(b i : K) = decode (l j i)
+
+end SelectedRows
+
 universe u
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {E J : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [Fintype J]
@@ -196,12 +215,8 @@ private theorem selectedAlongSource
         ∀ i,l j c i=Kenc ((F.mark j).leftVector i)) ∧
       (∀ j,ContDiffOn ℝ ∞ (u j) V ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) V) ∧
         ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
-      ∀ w∈V,LinearIndependent ℝ (fun i : G×Fin 96 => l i.1 w i.2) ∧
-        ∀ j,u j w∈«D» ∧ pivot.read (u j w)=1 ∧
-          0<sign*((DualEnc).symm (A w.1 (u j w) (u j w))) ((Kenc).symm w.2) ∧
-          finrank ℝ (A w.1 (u j w)).ker=96 ∧ (∀ i,r j w i∈(A w.1 (u j w)).ker) ∧
-          ∃ b : Basis (Fin 96) ℝ (signedLeftReading (A w.1 (u j w))).ker,
-            ∀ i,(b i : C.ker)=(Kenc).symm (l j w i) := by
+      ∀ w∈V,selectedPencilRows (K := ↥C.ker) sign «D» pivot (A w.1) w.2
+        (fun j => u j w) (fun j => r j w) (fun j => l j w) := by
   let first : G := ⟨0,Nat.div_pos room (by decide)⟩
   have sq := RegularSignedGroupFamily.square_at_group (W := W) (C := C) F first
   exact RegularSignedGroupFamily.signed_neighborhood (W := W) (C := C) F sq
@@ -448,6 +463,45 @@ private theorem MaterialKernelPatch.signedChartOperators
 
 end ChartOperators
 
+private theorem MaterialKernelPatch.transportSelectedRows
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) :
+    let C₀ := AtCompression q a ha imm
+    let encode := cubicKernelCoordinatesEquiv C₀.ker
+    let s := MarkAt q x
+    let k := sprayMark ord (μ x)
+    let C' := AtCompression q x hx imm
+    let W' := Forms b P (MarkAt q x)
+    let e := P.stress_between_marks b q a ha x hx imm
+    ∀ (T : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+      (v : CubicKernelCoordinates C₀.ker) (sign : ℝ) (plane : Submodule ℝ Cov)
+      (pivot : CubicWitnessPivot Cov ℝ) (u : GroupIndex → Cov) (r : GroupIndex → Fin 2 → Cov)
+      (l : GroupIndex → Fin 96 → CubicKernelCoordinates C₀.ker),
+      (∀ t,(T t).ker=rightAt W' C' t ∧
+        ∀ y Q,(cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)).symm (T t y) Q =
+          pencilAt W' C' t y (e Q)) →
+      selectedPencilRows (K := ↥C₀.ker) sign plane pivot T v u r l →
+          let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) q,x) hx)
+          let nativeMap := P.nativeStressAtMark b q x hx imm
+          LinearIndependent ℝ (fun i : GroupIndex×Fin 96 => nativeMap (e (encode.symm (l i.1 i.2)))) ∧
+          (∀ Q v₁ v₂,pencilAt W' C' v₁ v₂ Q=HeldPencil.bilinear
+            (Stress.referenceNormalSprayStressQuadratic IM M k.1) (nativeMap Q).val (cot v₁) (cot v₂)) ∧
+          ∀ j,u j∈plane ∧ pivot.read (u j)=1 ∧
+            0<sign*originalSquare (I := IM) k.1 (cot (u j)) (nativeMap (e (encode.symm v))).val ∧
+            finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
+            ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=e (encode.symm (l j i)) := by
+  intro C₀ encode s k C' W' e T v sign plane pivot u r l actual rows cot nativeMap
+  have readings := (P.compression_pencil_reads b q s hx imm).choose_spec
+  have moved := transferNeighborhoodFamily (I := GroupIndex) (X := Cov)
+    (K := ↥C₀.ker) (L := ↥C'.ker)
+    (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
+    (fun t => T t) (fun t => (kernelForm W' C').flip t)
+    (rightAt W' C') e nativeMap v sign
+    (fun t z => originalSquare (I := IM) k.1 (cot t) z.val) plane pivot.read
+    u r l actual (fun t z => readings.2.2 z t sign) rows
+  exact ⟨moved.1,readings.1,moved.2⟩
+
 set_option maxHeartbeats 1100000 in
 /-- The parameter neighborhood varies both the real material mark and
 the stress being tested. On that neighborhood the actual material
@@ -478,20 +532,8 @@ theorem MaterialKernelPatch.signed_material_neighborhood
     allGroups ?_
   intro u r l w hw here
   have hx : (q,w.1)∈P.rawSource := hw.1
-  refine ⟨hx,?_⟩
-  as_aux_lemma =>
-    intro s k C' W' e cot nativeMap
-    have readings := (P.compression_pencil_reads b q s hx imm).choose_spec
-    have moved := transferNeighborhoodFamily (I := GroupIndex) (X := Cov)
-      (K := ↥C₀.ker) (L := ↥C'.ker)
-      (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
-      (fun x => A w.1 x) (fun x => (kernelForm W' C').flip x)
-      (rightAt W' C') e nativeMap w.2 sign
-      (fun x t => originalSquare (I := IM) k.1 (cot x) t.val) plane pivot.read
-      (fun j => u j w) (fun j => r j w) (fun j => l j w)
-      (cert.2.2 w.1 hx)
-      (fun x t => readings.2.2 t x sign) here
-    exact ⟨moved.1,readings.1,moved.2⟩
+  exact ⟨hx,P.transportSelectedRows b q a ha w.1 hx imm (A w.1) w.2 sign plane pivot
+    (fun j => u j w) (fun j => r j w) (fun j => l j w) (cert.2.2 w.1 hx) here⟩
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/
