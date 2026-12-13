@@ -59490,6 +59490,200 @@ theorem MaterialHaarRoom.registered_kernel_step_input
 
 #print axioms MaterialHaarRoom.registered_kernel_step_input
 
+set_option maxHeartbeats 9500000 in
+/-- The leading packet is given independently of the forced solves. Its
+measured seminorms can enter the common two-column estimate directly. -/
+theorem registered_primary_rectangle (A B : SchwartzMap X ℂ) :
+    let ids := fun k l : ℕ => ({(k,l)} : Finset (ℕ × ℕ))
+    let input : Fin 2 → SchwartzMap X ℂ := ![A,B]
+    ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      1*1*1*(1+(1:ℝ)⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i) := by
+  intro ids input k l
+  have heq : (ids k l).sup (schwartzSeminormFamily ℂ X ℂ) = SchwartzMap.seminorm ℂ k l := by
+    rw [show ids k l = {(k,l)} from rfl,Finset.sup_singleton] <;> rfl
+  rw [heq,Fin.sum_univ_two]
+  change _ ≤ 1*1*1*(1+(1:ℝ)⁻¹)*(SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B)
+  have hA := apply_nonneg (SchwartzMap.seminorm ℂ k l) A
+  have hB := apply_nonneg (SchwartzMap.seminorm ℂ k l) B
+  rw [inv_one]
+  linarith
+
+#print axioms registered_primary_rectangle
+
+set_option maxHeartbeats 28000000 in
+/-- Compute the first feedback source from the masked primary profile.
+The negative residual, support and rectangle for the next solve refer
+to the same Schwartz function. -/
+theorem MaterialHaarRoom.registered_primary_start
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (χ : X → ℝ) (compact : HasCompactSupport χ)
+    {J ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+    (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : tsupport χ ⊆ ball y₀ r)
+    (metric : ∀ z ∈ P.window ∩ chart.target, N₁.metric z = N₁.metric c)
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (order : J+1 ≤ ord) (ell : 0 < ℓ) (hc : 0 < cG)
+    (reg : ContDiff ℝ ∞ χ) (cut : ForcingJet (J+1) mesh univ univ χ C) :
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let physical := field.angular.physical addr (field.inside c center t)
+    let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    let raw := field.angular.hessian addr
+    let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+    let B := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+    Module.finrank ℝ sym.ker = 2 →
+    ∃ K F : ℝ, 0 ≤ K ∧ 0 ≤ F ∧ ∀ (d : Pos), (d:ℝ) ≤ 1 → ∀ z ∈ ball y₀ r,
+    let U := ball y₀ r
+    let proj := fun y => metricKernelProjection (N₁.metric y) (N₁.row y)
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let clock := registeredProjectionScale J (R₀*Δ)*ℓ
+    let w := max (d:ℝ) clock
+    let total := (max 1 (w/clock))^(J+1)*F
+    let drift := max ((r+dist y₀ z)/w) ((d:ℝ)/w)*total + ‖proj z-proj c‖
+    let gate : Pos := ⟨max (d:ℝ) (mesh:ℝ),d.2.trans_le (le_max_left _ _)⟩
+    let mask := (max 1 ((gate:ℝ)/(mesh:ℝ)))^(J+1)*C
+    ForcingJet J d O O (proj ∘ x) total ∧
+    ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
+    ∀ scale : ℂ,
+    let zero : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ) := 0
+    let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+    let r₀ := SchwartzMap.postcompCLM re zero
+    let s₀ := SchwartzMap.postcompCLM im zero
+    let T := mixedStressRangeSection N₁.stress (N₁.row c) ξ
+    ∃ (A : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)),
+      (∀ y, A y = scale * (physicalSchwartzChirp 2 0 B y *
+        (Real.exp (-Q y y) : ℂ))) ∧
+      (∀ y q, P.ordinaryKernelAction j c t 2 A 0 y q +
+        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = zero y q) ∧
+      let H := P.ordinaryKernelAction j c t 2 A 0
+      let er := r₀-SchwartzMap.postcompCLM re H
+      let ei := s₀-SchwartzMap.postcompCLM im H
+      let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) T
+      a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+      b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
+      (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+      (∀ k l : ℕ,
+        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er) ∧
+      let ids := fun k l : ℕ => ({(k,l)} : Finset (ℕ × ℕ))
+      let fee := fun _ _ : ℕ => (1:ℝ)
+      let input : Fin 2 → SchwartzMap X ℂ := ![A,0]
+      let invFee := price
+      let u : ℝ := 1
+      let v : ℝ := 1
+      let gap : ℝ := 1
+      let out := Finset.Iic (J+2,J+1)
+      let req := out.biUnion fun i => ids i.1 i.2
+      let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+      let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+      let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i ei) +
+        ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i er)
+      let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+      let fixed := fun i : I =>
+        let ev := ContinuousLinearMap.apply ℝ S (basis i).val
+        (registeredKernelFee N₁.stress ξ β J d ⟨1,zero_lt_one⟩ gate K mask
+            (‖ev‖*total) (‖ev‖*drift) cG row sectionFee price gap size)
+      let rem := fun y q => P.ordinaryDoubleKernelRemainder j c y t q d A 0 a b χ
+      let attach := fun i => ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
+      let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+      let R := max 1 ((r+dist y₀ c)/(d:ℝ))
+      (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (fixed i)) ∧
+      ∃ F : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ),
+        let input := fun j => SchwartzMap.postcompCLM (evaluate j) F
+        let u := SchwartzMap.postcompCLM re F
+        let v := SchwartzMap.postcompCLM im F
+        tsupport (F : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ x ⁻¹' tsupport χ ∧
+        (∀ y q, F y q = -rem y q) ∧
+        (∀ i y, input i y = (u y (tests i) : ℂ) + Complex.I * (v y (tests i) : ℂ)) ∧
+        (∀ θ : X → ℝ, (∀ w ∈ tsupport χ, θ w = 1) → ∀ y q,
+          (θ (x y) : ℂ) * ((u y q : ℂ) + Complex.I * (v y q : ℂ)) = -rem y q) ∧
+        ∀ (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ)) (m : ℕ),
+          let rect := registeredGainRequest ids extra m
+          rect.sup Prod.snd ≤ J →
+          let price := R^(rect.sup Prod.fst)*(∑ i, ‖attach i‖ * fixed i)
+          let E := ∑ i, ‖evaluate i‖
+          let «D» := ((m+2:ℕ):ℝ)*(‖im‖+‖re‖)
+          registeredGainSize input (registeredGainSlots ids m) ≤ E*price ∧
+            registeredGainSize input (extra m) ≤ E*price ∧ registeredGainDirect m u v ≤ «D»*price := by
+
+  intro field addr ξ β sym physical tests raw Q B rank
+  obtain ⟨K,F,kp,fp,all⟩ := P.registered_kernel_on_ball_gain_unit j c center t
+    (fun i => basis i) χ compact room sample held metric geo order ell hc cut
+  refine ⟨K,F,kp,fp,?_⟩
+  intro d small z hz U proj x O clock w total drift gate mask
+  obtain ⟨first,second,buy⟩ := all d small z hz
+  refine ⟨first,second,?_⟩
+  intro scale zero re im r₀ s₀ T
+  obtain ⟨A,a,b,value,solved,af,bf,back,pricing⟩ :=
+    P.registered_primary_profile j c center t scale rank
+  refine ⟨A,a,b,value,solved,?_⟩
+  intro H er ei price
+  refine ⟨af,bf,back,pricing,?_⟩
+  intro ids fee input invFee u v gap out req size cost sectionFee row fixed rem attach evaluate R
+  have jets : ∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (fixed i) :=
+    buy A 0 a b ids fee (fun _ _ => zero_le_one) input er ei (invFee:=invFee) pricing
+      (u:=1) (v:=1) (gap:=1) zero_le_one zero_le_one one_pos (registered_primary_rectangle A 0)
+  exact ⟨jets,P.registered_kernel_step_input std j c center t d A 0 a b χ reg compact held
+    basis tests (J:=J) (fee:=fixed) jets⟩
+
+#print axioms MaterialHaarRoom.registered_primary_start
+
+set_option maxHeartbeats 6500000 in
+/-- Realize the kernel reading as the two actual covector stresses.
+This applies to the unforced profile and to every later correction. -/
+theorem MaterialHaarRoom.registered_primary_link
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc) (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c y : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (q : (N₁.row c).ker) (d : ℝ) (hd : 0 < d) (A B : SchwartzMap X ℂ)
+    (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+
+    (reg : ContDiff ℝ ∞ χ) (input next : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) :
+    let field := P.original j
+    let pt := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency pt
+    let β := field.angular.right pt
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let x := c+d • y
+    let G := F₁ ∘ (chart.symm : X → M)
+    let k := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+    let φ := fun _ : Unit => fun z => ξ (z-c)
+    let wave := fun _ : Unit => d^2
+    let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
+    let cov := ordinaryReturnCovectors c d β carrier A B a b
+    let H := (homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).1) x k : ℂ) +
+      Complex.I*(homogeneousStress N₁.stress G (fun z ↦ χ z • (cov z).2) x k : ℂ)
+    P.ordinaryKernelAction j c t 2 A B y q +
+      Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = input y q →
+    next y q = -P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ →
+    H = carrier x * ((χ x : ℂ) * input y q - next y q) := by
+  intro field pt ξ β sym x G k φ wave carrier cov H solved feedback
+  have raw := P.ordinary_double_kernel_strain_error std j c y hc t q d hd A B a b χ
+    () φ wave c rfl Filter.EventuallyEq.rfl (reg.differentiable (by simp) x)
+  change H - carrier x*(χ x : ℂ)*(P.ordinaryKernelAction j c t 2 A B y q +
+      Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ))) =
+      carrier x * P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ at raw
+  rw [solved] at raw
+  rw [feedback,sub_neg_eq_add,sub_eq_iff_eq_add.mp raw]
+  ring
+
+#print axioms MaterialHaarRoom.registered_primary_link
+
 variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
   [FiniteDimensional ℝ Kg] [Fintype Ig]
 
