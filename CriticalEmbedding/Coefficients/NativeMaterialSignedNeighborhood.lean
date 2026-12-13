@@ -191,20 +191,36 @@ private theorem selectedAlongSource
   exact RegularSignedGroupFamily.signed_neighborhood (W := W) (C := C) F sq
     A z U op hz smooth atCenter
 
-end SelectedDirections
+/-- The directions and both bases are evaluated only after selecting the
+common neighborhood. The readout may depend on the local physical chart. -/
+private def selectedFamilyWindow
+    (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n)
+    (z : Z) (test : Z → KCoord → (G → X) → (G → Fin 2 → X) →
+      (G → Fin 96 → KCoord) → Prop) : Prop :=
+    let c := (z,Kenc τ)
+    ∃ (V : Set (Z×KCoord)) (u : G → Z×KCoord → X) (r : G → Z×KCoord → Fin 2 → X)
+      (l : G → Z×KCoord → Fin 96 → KCoord),IsOpen V ∧ c∈V ∧
+      (∀ j,u j c=(F.mark j).u ∧ (∀ i,r j c i=((F.mark j).rightPair i).val) ∧
+        ∀ i,l j c i=Kenc ((F.mark j).leftVector i)) ∧
+      (∀ j,ContDiffOn ℝ ∞ (u j) V ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) V) ∧
+        ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
+      ∀ w∈V,test w.1 w.2 (fun j => u j w) (fun j => r j w) (fun j => l j w)
 
-private theorem mapSelectedWindow {Z U R L : Type*} {window : Set Z}
-    {opened live : Set Z → Prop} {init : U → R → L → Prop}
-    {smooth : Set Z → U → R → L → Prop}
-    {src dst : U → R → L → Z → Prop}
-    (sel : ∃ (V : Set Z) (u : U) (r : R) (l : L),
-      opened V ∧ live V ∧ V ⊆ window ∧ init u r l ∧ smooth V u r l ∧
-      ∀ w∈V, src u r l w)
-    (move : ∀ u r l w, w ∈ window → src u r l w → dst u r l w) :
-    ∃ (V : Set Z) (u : U) (r : R) (l : L),
-      opened V ∧ live V ∧ init u r l ∧ smooth V u r l ∧ ∀ w∈V, dst u r l w := by
-  obtain ⟨V,u,r,l,ho,hc,hsub,hi,hs,rows⟩ := sel
-  exact ⟨V,u,r,l,ho,hc,hi,hs,fun w hw => move u r l w (hsub hw) (rows w hw)⟩
+private theorem selectedFamilyPush
+    (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n)
+    (room : 17*96≤n) (A : Z → X →L[ℝ] (X →L[ℝ] Y))
+    (z : Z) (U : Set Z) (op : IsOpen U) (hz : z∈U)
+    (smooth : ContDiffOn ℝ ∞ A U) (atCenter : A z=Op)
+    {test : Z → KCoord → (G → X) → (G → Fin 2 → X) → (G → Fin 96 → KCoord) → Prop}
+    (evaluate : ∀ x∈U,∀ v u r l,selectedPencilRows (K := ↥C.ker) sign «D» pivot
+      (A x) v u r l → test x v u r l) :
+    selectedFamilyWindow W C F z test := by
+  obtain ⟨V,u,r,l,opened,center,inside,starts,regular,atRow⟩ :=
+    selectedAlongSource W C F room A z U op hz smooth atCenter
+  refine ⟨V,u,r,l,opened,center,starts,regular,?_⟩
+  exact fun w hw => evaluate w.1 (inside hw).1 w.2 _ _ _ (atRow w hw)
+
+end SelectedDirections
 
 private local instance neighborhoodScalarFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
     AddCommGroup (LinearMap.BilinForm ℝ X) :=
@@ -370,6 +386,31 @@ def MaterialKernelPatch.nativeStressAtMark (q : Parameter) (x : ChartSpace) (hx 
     (AtCompression q x hx imm).ker ≃ₗ[ℝ] NativeKer radius B (materialRawDecode (n := n) q) (sprayMark ord (μ x)) :=
   (P.compression_pencil_reads b q (MarkAt q x) hx imm).choose
 
+private def MaterialKernelPatch.selectedPhysicalTest
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ) :
+    let C₀ := AtCompression q a ha imm
+    ChartSpace → CubicKernelCoordinates C₀.ker → (GroupIndex → Cov) →
+      (GroupIndex → Fin 2 → Cov) → (GroupIndex → Fin 96 → CubicKernelCoordinates C₀.ker) → Prop :=
+  fun x v u r l => ∃ hx : (q,x)∈P.rawSource,
+    let C₀ := AtCompression q a ha imm
+    let encode := cubicKernelCoordinatesEquiv C₀.ker
+    let s := MarkAt q x
+    let k := sprayMark ord (μ x)
+    let C' := AtCompression q x hx imm
+    let W' := Forms b P (MarkAt q x)
+    let e := P.stress_between_marks b q a ha x hx imm
+    let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) q,x) hx)
+    let nativeMap := P.nativeStressAtMark b q x hx imm
+    LinearIndependent ℝ (fun i : GroupIndex×Fin 96 => nativeMap (e (encode.symm (l i.1 i.2)))) ∧
+    (∀ Q v₁ v₂,pencilAt W' C' v₁ v₂ Q=HeldPencil.bilinear
+      (Stress.referenceNormalSprayStressQuadratic IM M k.1) (nativeMap Q).val (cot v₁) (cot v₂)) ∧
+    ∀ j,u j∈plane ∧ pivot.read (u j)=1 ∧
+      0<sign*originalSquare (I := IM) k.1 (cot (u j)) (nativeMap (e (encode.symm v))).val ∧
+      finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
+      ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=e (encode.symm (l j i))
+
 def MaterialKernelPatch.electedFamilyNeighborhood
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -377,31 +418,9 @@ def MaterialKernelPatch.electedFamilyNeighborhood
     {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
     (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
       plane (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n) : Prop :=
-      let C₀ := AtCompression q a ha imm
-      let encode := cubicKernelCoordinatesEquiv C₀.ker
-      let Z := ChartSpace × CubicKernelCoordinates C₀.ker
-      let center := (a,encode τ)
-      ∃ (V : Set Z) (u : GroupIndex → Z → Cov) (r : GroupIndex → Z → Fin 2 → Cov) (l : GroupIndex → Z → Fin 96 → CubicKernelCoordinates C₀.ker),
-        IsOpen V ∧ center∈V ∧
-        (∀ j,u j center=(F.mark j).u ∧ (∀ i,r j center i=((F.mark j).rightPair i).val) ∧
-          ∀ i,l j center i=encode ((F.mark j).leftVector i)) ∧
-        (∀ j,ContDiffOn ℝ ∞ (u j) V ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) V) ∧
-          ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
-        ∀ w∈V,∃ hx : (q,w.1)∈P.rawSource,
-          let s := MarkAt q w.1
-          let k := sprayMark ord (μ w.1)
-          let C' := AtCompression q w.1 hx imm
-          let W' := Forms b P s
-          let e := P.stress_between_marks b q a ha w.1 hx imm
-          let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) q,w.1) hx)
-          let nativeMap := P.nativeStressAtMark b q w.1 hx imm
-          LinearIndependent ℝ (fun i : GroupIndex×Fin 96 => nativeMap (e (encode.symm (l i.1 w i.2)))) ∧
-          (∀ Q v₁ v₂,pencilAt W' C' v₁ v₂ Q=HeldPencil.bilinear
-            (Stress.referenceNormalSprayStressQuadratic IM M k.1) (nativeMap Q).val (cot v₁) (cot v₂)) ∧
-          ∀ j,u j w∈plane ∧ pivot.read (u j w)=1 ∧
-            0<sign*originalSquare (I := IM) k.1 (cot (u j w)) (nativeMap (e (encode.symm w.2))).val ∧
-            finrank ℝ (rightAt W' C' (u j w))=96 ∧ (∀ i,r j w i∈rightAt W' C' (u j w)) ∧
-            ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j w)),∀ i,(basis i:C'.ker)=e (encode.symm (l j w i))
+  selectedFamilyWindow (X:=Cov) (E:=Fin (n-1) → ℝ) (J:=Label)
+    (Forms b P (MarkAt q a)) (AtCompression q a ha imm) F a
+    (P.selectedPhysicalTest b q a ha imm sign plane pivot)
 
 section ChartOperators
 attribute [local instance 2300] neighborhoodFrameGroup neighborhoodFrameSpace
@@ -502,16 +521,10 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   have op : IsOpen U := P.raw_submersion.1.preimage (continuous_const.prodMk continuous_id)
   refine Exists.elim (P.signedChartOperators b q a ha imm hf hflag hsite) ?_
   intro A cert
-  have allGroups := selectedAlongSource (X := Cov) (E := Fin (n-1) → ℝ)
-    (J := Label) (Z := ChartSpace) (W := W₀) (C := C₀) (n := n) (hC := onto) (τ := τ)
-    F room A a U op ha cert.1 cert.2.1
-  unfold MaterialKernelPatch.electedFamilyNeighborhood
-  refine mapSelectedWindow (window := U ×ˢ (univ : Set (CubicKernelCoordinates C₀.ker)))
-    allGroups ?_
-  intro u r l w hw here
-  have hx : (q,w.1)∈P.rawSource := hw.1
-  exact ⟨hx,P.transportSelectedRows b q a ha w.1 hx imm (A w.1) w.2 sign plane pivot
-    (fun j => u j w) (fun j => r j w) (fun j => l j w) (cert.2.2 w.1 hx) here⟩
+  exact selectedFamilyPush (X:=Cov) (E:=Fin (n-1) → ℝ) (J:=Label) W₀ C₀
+    (test:=P.selectedPhysicalTest b q a ha imm sign plane pivot) F room A a U op ha cert.1 cert.2.1
+    (fun x hx v u r l here => ⟨hx,P.transportSelectedRows b q a ha x hx imm (A x) v sign
+      plane pivot u r l (cert.2.2 x hx) here⟩)
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/
