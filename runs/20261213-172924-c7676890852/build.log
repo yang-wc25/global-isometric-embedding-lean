@@ -1,0 +1,135 @@
+$ lake build CriticalEmbedding.Coefficients.PhysicalHermiteMoments
+[exit=0 duration=7.55s]
+⚠ [2564/2642] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2642] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2610/2642] Replayed CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:89:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:90:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:91:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:92:0: 'CriticalEmbedding.Correction.Phase1.hermitePolynomial_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:93:0: 'CriticalEmbedding.Correction.Phase1.derivative_hermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:94:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_span_degreeLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:95:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2611/2642] Replayed CriticalEmbedding.Correction.Phase1.OccupationLadderChecks
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:178:0: 'CriticalEmbedding.Correction.Phase1.lowerOccupationCoeff_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:179:0: 'CriticalEmbedding.Correction.Phase1.raiseOccupationCoeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:180:0: 'CriticalEmbedding.Correction.Phase1.raiseOccupationCoeff_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:181:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_number_operators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:182:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:183:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_degree_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:184:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2612/2642] Replayed CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:143:0: 'CriticalEmbedding.Correction.Phase1.exists_finiteHermiteSynthesis_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:144:0: 'CriticalEmbedding.Correction.Phase1.normalizedHermite_ladders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:145:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_finiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:146:0: 'CriticalEmbedding.Correction.Phase1.derivative_finiteHermiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2616/2642] Replayed CriticalEmbedding.Correction.Phase1.HermiteTensorSpan
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:174:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_span_totalDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:175:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:176:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3256/3256] Built CriticalEmbedding.Coefficients.PhysicalHermiteMoments (4.4s)
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.MeasureTheory.Integral.IntegralEqImproper` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.MeasureTheory.Integral.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Fourier.Inversion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.InnerProductSpace.l2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean:197:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_gaussian_directional_moments_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/PhysicalHermiteMoments.lean:198:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_tensor_hermite_moments_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3256 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.65s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_gaussian_moments_fourier_zero : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : MeasurableSpace V] [inst_4 : BorelSpace V] (f : V → ℂ),
+  MeasureTheory.Integrable f MeasureTheory.volume →
+    ∀ (a : ℝ),
+      0 < a →
+        (∀ (w : V) (k : ℕ), ∫ (x : V), ↑(inner ℝ x w) ^ k * (↑(Real.exp (-a * ‖x‖ ^ 2)) * f x) = 0) →
+          (FourierTransform.fourier fun x => ↑(Real.exp (-a * ‖x‖ ^ 2)) * f x) = 0
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_gaussian_moments_fourier_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_gaussian_directional_moments_unique : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : MeasurableSpace V] [inst_4 : BorelSpace V] (f : V → ℂ),
+  Continuous f →
+    MeasureTheory.Integrable f MeasureTheory.volume →
+      ∀ (a : ℝ),
+        0 < a → (∀ (w : V) (k : ℕ), ∫ (x : V), ↑(inner ℝ x w) ^ k * (↑(Real.exp (-a * ‖x‖ ^ 2)) * f x) = 0) → f = 0
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_gaussian_directional_moments_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_tensor_hermite_moments_unique : ∀ {n : ℕ}
+  (f : SchwartzMap (CriticalEmbedding.E n) ℂ) (a : ℝ),
+  0 < a →
+    (∀ (α : Fin n → ℕ),
+        ∫ (x : CriticalEmbedding.E n),
+            (MvPolynomial.eval fun i => ↑(x.ofLp i)) (CriticalEmbedding.Correction.Phase1.tensorHermiteMode α) *
+              (↑(Real.exp (-a * ‖x‖ ^ 2)) * f x) =
+          0) →
+      f = 0
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_tensor_hermite_moments_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
