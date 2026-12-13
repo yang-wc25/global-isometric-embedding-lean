@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.JointHessian
+import CriticalEmbedding.Feedback.JointProjectionBound
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -61,53 +61,76 @@ section UniformCore
 section QuarterGauge
 section SupportPrice
 
-/-- A strict failure is witnessed by an actual differentiated scalar
-projection in the interior of the chosen body. Neither direction can be
-zero, and an observation at the center must be of order at least two. -/
-def RegisteredJointExcess {site : Site} (A : FixedGaussianMaterial site)
-    (m : ℕ) (δ : Pos) (C ε : ℝ) : Prop :=
-  ∃ x ∈ interior A.body,
-    ε < min C ((max (dist x A.center) (δ:ℝ))^2 * registeredJointCurvature A m δ) ∧
-    ∃ u v : X, u ≠ 0 ∧ v ≠ 0 ∧ ∃ k ≤ m, (x = A.center → 2 ≤ k) ∧
-      ε*(‖u‖*‖v‖) < (δ:ℝ)^k * ‖iteratedFDeriv ℝ k
-        (A.spatialSite.sourceProjection site.reference site.σ u v) x‖
+set_option maxHeartbeats 14000000 in
+/-- The exact center-normality needed by the drift estimate follows
+from the original angular ground, including a zero value of the mask. -/
+theorem ReachedGaussianPartition.registered_projection_actual_gain
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain) (θ : (R i.val).packet.commonBody)
+    (T : FixedGaussianMaterial site) {m J : ℕ} (grade : m ≤ J) (δ : Pos)
+    {C ε P λ₀ b₀ : ℝ} (large : 1 ≤ λ₀) (pos : 0 < b₀)
+    (direct : ForcingJet J δ T.chart.target T.body (registeredJointForm T) P)
+    (top : P ≤ registeredProjectionBudget J λ₀ b₀ J)
+    (cost : registeredProjectionBudget J λ₀ b₀ m ≤ ε)
+    (bad : RegisteredJointExcess T m δ C ε) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let B := plan.selected (d:ℝ) good z active θ
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let U := B.masked mask sm
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let L₀ := fderiv ℝ F z
+    let A := registeredCoreProfile T false - registeredCoreProfile U false
+    let D₀ := registeredJointSlowForm A B.frequency z d
+    ∀ N K, RegisteredJointReceipt B mask sm N K T →
+      registeredCoreProfile T true = registeredCoreProfile U true →
+      ∃ y ∈ interior T.body, b₀ < |site.σ⁻¹| * (2*
+        (‖fderiv ℝ F y-L₀‖*‖fderiv ℝ T.nativeReal y‖ + ‖L₀‖*Real.sqrt (2*‖D₀ y‖))) := by
+  intro G d Q plan good active B mask sm U F L₀ A D₀ N K receipt im
+  obtain ⟨_,home,center,width,freq,_⟩ := receipt
+  refine registered_joint_excess_gain U T center width freq im grade δ large pos direct top cost bad ?_
+  let cell := R i.val
+  let field := cell.packet.original a
+  let pt := (z,field.offset z + cell.packet.samplingRadius • (cell.packet.key a θ).val)
+  let V := fun k => field.angular.realGround k pt
+  let mark := (G.menu a).mark θ ((d:ℝ),z)
+  let χ := cell.ground.cut
+  let ρ := Q.radius a d
+  have cut : B.cutoff = (fun y => χ (ρ • y)) := rfl
+  have live : pt ∈ field.angular.guard := cell.packet.phasePoint_mem a θ z (cell.subset hz)
+  have gate : cell.ground.gate z = 1 := (cell.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have rc : mark.realCoeff 0 = V 0 := by
+    change cell.ground.gate z • V 0 = V 0
+    rw [gate,one_smul]
+  have ic : mark.imagCoeff 0 = V 1 := by
+    change cell.ground.gate z • V 1 = V 1
+    rw [gate,one_smul]
+  let c := registeredGroundCarrier mark χ ρ d z false
+  let s := registeredGroundCarrier mark χ ρ d z true
+  have real : B.nativeReal = registeredMovingPosition c (-s) z (mark.realCoeff 0) (mark.imagCoeff 0) 0 := by
+    unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.realShape FixedGaussianMaterial.imagShape
+    rw [cut]
+    exact (registered_moving_frozen mark χ (G.menu a).coordinate ρ d z).1
+  have chart : T.chart = U.chart := by rw [FixedGaussianMaterial.chart,home] <;> rfl
+  let L := fderiv ℝ (site.reference ∘ (U.chart.symm : X → M)) z
+  have normal (l : X) (j : Fin 2) : inner ℝ (L l) (V j) = 0 :=
+    (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape j live).2 _ ⟨l,rfl⟩
+  intro y l
+  change inner ℝ (fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) z l) (U.nativeReal y) = 0
+  rw [chart,show U.nativeReal y = _ from (B.masked_positions mask sm y).1,real,rc,ic]
+  change inner ℝ (L l) _ = 0
+  simp [registeredMovingPosition,real_inner_smul_right,inner_add_right,normal]
 
-theorem registered_joint_test {site : Site} (A : FixedGaussianMaterial site)
-    (m : ℕ) (δ : Pos) (C ε : ℝ) (nn : 0 ≤ ε)
-    (core : ∀ u v : X, ForcingJet 1 δ A.chart.target {A.center}
-      (A.spatialSite.sourceProjection site.reference site.σ u v) 0)
-    (paid : ∀ x ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {x}
-      (A.spatialSite.sourceProjection site.reference site.σ u v)
-      (min C ((max (dist x A.center) (δ:ℝ))^2 * registeredJointCurvature A m δ) * (‖u‖*‖v‖)))
-    (no : ¬ RegisteredJointExcess A m δ C ε) :
-    ∀ x ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {x}
-      (A.spatialSite.sourceProjection site.reference site.σ u v) (ε*(‖u‖*‖v‖)) := by
-  intro x hx u v
-  have slot := paid x hx u v
-  have ok := mul_nonneg nn (mul_nonneg (norm_nonneg u) (norm_nonneg v))
-  by_cases hi : x ∈ interior A.body
-  · refine ⟨slot.smooth,slot.budget.1,ok,?_⟩
-    intro k hk y hy
-    rw [mem_singleton_iff.mp hy]
-    by_contra! bad
-    have strict := bad.trans_le (slot.budget.2.2 k hk x (mem_singleton x))
-    have nu : u ≠ 0 := by
-      intro h
-      simp [h] at strict
-    have nv : v ≠ 0 := by
-      intro h
-      simp [h] at strict
-    have costly : ε < min C ((max (dist x A.center) (δ:ℝ))^2 * registeredJointCurvature A m δ) :=
-      lt_of_not_ge fun h => strict.not_ge
-        (mul_le_mul_of_nonneg_right h (mul_nonneg (norm_nonneg u) (norm_nonneg v)))
-    refine no ⟨x,hi,costly,u,v,nu,nv,k,hk,?_,bad⟩
-    intro atCenter
-    by_contra! low
-    rw [atCenter] at bad
-    exact bad.not_ge (((core u v).budget.2.2 k (by omega) A.center (mem_singleton _)).trans ok)
-  exact (registered_joint_boundary A x (A.target hx) hi m δ u v).increase ok
-
-#print axioms registered_joint_test
+#print axioms ReachedGaussianPartition.registered_projection_actual_gain
 
 theorem registered_joint_chart_gram {site : Site} (T : FixedGaussianMaterial site)
     {Θ : Type*} (F : GlobalSamplingPrimary Θ n M) (θ : Θ) (amp : ℝ)
@@ -550,6 +573,452 @@ theorem registered_joint_column_width {site : Site} (B U : FixedGaussianMaterial
   simpa only [abs_of_nonneg hq] using ForcingJet.scale isOpen_univ (subset_univ Z) q raw
 
 #print axioms registered_joint_column_width
+
+/-- Difference of the two native Gram forms, before applying any node mass. -/
+def registeredRollGridGain {site : Site} (T U : FixedGaussianMaterial site)
+    (x : X) : ChartForm X :=
+  let pair := fun (f g : X → Y) =>
+    let A := fderiv ℝ f x
+    let B := fderiv ℝ g x
+    (1/2:ℝ) • ((innerSL ℝ (E:=Y)).bilinearComp A A +
+      (innerSL ℝ (E:=Y)).bilinearComp B B)
+  pair U.nativeReal U.nativeImag - pair T.nativeReal T.nativeImag
+
+theorem registered_roll_grid_gain_apply {site : Site} (T U : FixedGaussianMaterial site)
+    (x u v : X) :
+    registeredRollGridGain T U x u v =
+      registeredJointPairGram U.nativeReal U.nativeImag x u v -
+        registeredJointPairGram T.nativeReal T.nativeImag x u v := rfl
+
+#print axioms registered_roll_grid_gain_apply
+
+def registeredRollGramCost (N : ℕ) (V K : ℝ) : ℝ :=
+  (2:ℝ)^N * (4*K^2 + ((2:ℝ)^N*(V+V*K)*K)^2) / 2
+
+theorem registered_roll_gram_cost_nonneg (N : ℕ) (V K : ℝ) :
+    0 ≤ registeredRollGramCost N V K := by
+  unfold registeredRollGramCost
+  positivity
+
+private theorem registered_roll_deriv {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {N : ℕ} {Z : Set X} {K : ℝ} {f : X → W}
+    (jet : ForcingJet (N+1) ⟨1,one_pos⟩ univ Z f K) :
+    ForcingJet N ⟨1,one_pos⟩ univ Z (fderiv ℝ f) K := by
+  apply ForcingJet.derivative isOpen_univ jet.smooth jet.budget.2.1
+  intro k hk y hy
+  simpa only [one_pow,one_mul] using jet.budget.2.2 (k+1) (Nat.succ_le_succ hk) y hy
+
+set_option maxHeartbeats 10000000 in
+/-- At the packet width every derivative of the signed Gram difference
+retains the square of the width. No cross-orthogonality between the old
+and the new wave is assumed. -/
+theorem registered_roll_gram_jet {site : Site} (T U : FixedGaussianMaterial site)
+    (z : X) (d : Pos) (A B P Q E : X → Y) (φ : X → ℝ) (ω : StrongDual ℝ X)
+    (N : ℕ) (V K : ℝ) (fv : ‖ω‖ ≤ V) (dv : (d:ℝ) ≤ V) :
+    let Z := Metric.closedBall (0:X) 4
+    let w := GaussianPrimary.offset z d
+    let jet := fun f : X → Y => ForcingJet (N+1) ⟨1,one_pos⟩ univ Z f K
+    tsupport E ⊆ Z → (∀ x ∉ Z, P =ᶠ[𝓝 x] A ∧ Q =ᶠ[𝓝 x] B) →
+    (∀ x u v,
+      let ξ := fun j => ω j + (d:ℝ)*fderiv ℝ φ (w x) j
+      let energy := fun F : X → Y => inner ℝ (fderiv ℝ F (w x) u) (fderiv ℝ F (w x) v)
+      registeredJointPairGram U.nativeReal U.nativeImag x u v -
+        registeredJointPairGram T.nativeReal T.nativeImag x u v =
+      (d:ℝ)^2 * (energy P + energy Q - (energy A + energy B) +
+        ξ u*ξ v*inner ℝ (E (w x)) (E (w x))) / 2) →
+    jet A → jet B → jet P → jet Q → jet E → ForcingJet (N+1) ⟨1,one_pos⟩ univ Z φ K →
+    ForcingJet N d univ univ (registeredRollGridGain T U) ((d:ℝ)^2 * registeredRollGramCost N V K) ∧
+    ∀ x ∈ tsupport (registeredRollGridGain T U), ‖w x‖ ≤ 4 := by
+  intro Z w jet es off gram ja jb jp jq je jφ
+  let sub := subset_univ Z
+  let D₁ := fun F : X → Y => fun y => registeredKRead (fderiv ℝ F y) (fderiv ℝ F y)
+  let ξ := fun y => ω + (d:ℝ) • fderiv ℝ φ y
+  let row := fun y => ContinuousLinearMap.smulRightL ℝ X Y (ξ y) (E y)
+  let C := fun y => (1/2:ℝ) • ((D₁ P y + D₁ Q y - (D₁ A y + D₁ B y)) +
+    registeredKRead (row y) (row y))
+  have sq (F : X → Y) (f : jet F) :
+      ForcingJet N ⟨1,one_pos⟩ univ Z (D₁ F) ((2:ℝ)^N*K*K) := by
+    have der := registered_roll_deriv f
+    apply (ForcingJet.bilinear isOpen_univ sub registeredKRead registered_K_norm der der).increase
+    exact le_of_eq (by ring)
+  have jξ : ForcingJet N ⟨1,one_pos⟩ univ Z ξ (V+V*K) := by
+    have temp := ForcingJet.scale isOpen_univ sub (d:ℝ) (registered_roll_deriv jφ)
+    have paid : ForcingJet N ⟨1,one_pos⟩ univ Z ((d:ℝ) • fderiv ℝ φ) (V*K) := by
+      apply temp.increase
+      rw [abs_of_pos d.property]
+      exact mul_le_mul_of_nonneg_right dv jφ.budget.2.1
+    exact ForcingJet.add isOpen_univ sub ((ForcingJet.const ω).increase fv) paid
+  have jr := ForcingJet.bilinear isOpen_univ sub (ContinuousLinearMap.smulRightL ℝ X Y)
+    ContinuousLinearMap.norm_smulRightL_le jξ (registered_lower_jet je)
+  have cap : ForcingJet N ⟨1,one_pos⟩ univ Z C (registeredRollGramCost N V K) := by
+    have raw := ForcingJet.scale isOpen_univ sub (1/2:ℝ)
+      (ForcingJet.add isOpen_univ sub
+        (ForcingJet.sub isOpen_univ sub (ForcingJet.add isOpen_univ sub (sq P jp) (sq Q jq))
+          (ForcingJet.add isOpen_univ sub (sq A ja) (sq B jb)))
+        (ForcingJet.bilinear isOpen_univ sub registeredKRead registered_K_norm jr jr))
+    apply raw.increase
+    rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2)]
+    exact le_of_eq (by unfold registeredRollGramCost; ring)
+  have gone (x : X) (hx : x ∉ Z) : C =ᶠ[𝓝 x] (0 : X → ChartForm X) := by
+    filter_upwards [(off x hx).1.fderiv (𝕜:=ℝ),(off x hx).2.fderiv (𝕜:=ℝ),
+      notMem_tsupport_iff_eventuallyEq.mp (fun h => hx (es h))] with y left right empty
+    change E y = 0 at empty
+    simp [C,D₁,row,left,right,empty]
+  have whole : ForcingJet N ⟨1,one_pos⟩ univ univ C (registeredRollGramCost N V K) := by
+    refine ⟨cap.smooth,cap.budget.1,cap.budget.2.1,?_⟩
+    intro k hk y hy
+    by_cases hit : y ∈ Z
+    · exact cap.budget.2.2 k hk y hit
+    rw [((gone y hit).iteratedFDeriv ℝ k).eq_of_nhds]
+    exact ((ForcingJet.const (N:=N) (ell:=⟨1,one_pos⟩) (U:=univ) (Z:=univ)
+      (0 : ChartForm X)).increase (by rw [norm_zero]; exact cap.budget.2.1)).budget.2.2 k hk y hy
+  have read : registeredRollGridGain T U = (d:ℝ)^2 • (C ∘ w) := by
+    funext x
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    rw [registered_roll_grid_gain_apply,gram]
+    change _ = (d:ℝ)^2 * ((1/2:ℝ) *
+      (inner ℝ (fderiv ℝ P (w x) u) (fderiv ℝ P (w x) v) +
+       inner ℝ (fderiv ℝ Q (w x) u) (fderiv ℝ Q (w x) v) -
+       (inner ℝ (fderiv ℝ A (w x) u) (fderiv ℝ A (w x) v) +
+        inner ℝ (fderiv ℝ B (w x) u) (fderiv ℝ B (w x) v)) +
+       inner ℝ ((ξ (w x) u) • E (w x)) ((ξ (w x) v) • E (w x))))
+    rw [real_inner_smul_left,real_inner_smul_right]
+    simp only [ξ,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    ring
+  rw [read]
+  constructor
+  · simpa only [abs_of_nonneg (sq_nonneg _)] using
+      ForcingJet.scale isOpen_univ Subset.rfl ((d:ℝ)^2) (registered_joint_column_pull z d univ whole)
+  intro x hx
+  have sw : ContDiff ℝ ∞ w := (contDiff_id.sub contDiff_const).const_smul _
+  suffices w x ∈ Z by simpa only [Z,Metric.mem_closedBall,dist_zero_right] using this
+  by_contra outside
+  apply (notMem_tsupport_iff_eventuallyEq.mpr ?_) hx
+  filter_upwards [(sw.continuous.continuousAt (x:=x)).eventually (gone (w x) outside)] with y hy
+  change C (w y) = 0 at hy
+  simp [hy]
+
+#print axioms registered_roll_gram_jet
+
+private theorem registered_roll_round_live (a b : X → ℝ) (p z : X) (w d : Pos)
+    (round : Function.support a = Metric.ball p (4*(w:ℝ)))
+    (unit : ∀ y : X, ‖y‖ < 1 → b y = 1) :
+    let f := fun y => a (z+(d:ℝ) • y)*b y
+    interior (tsupport f) ∩ Metric.ball 0 1 ⊆ Function.support f := by
+  intro f
+  let c := (d:ℝ)⁻¹ • (p-z)
+  let r := 4*(w:ℝ)/(d:ℝ)
+  have same (x : X) : dist (z+(d:ℝ) • x) p = dist x c * (d:ℝ) := by
+    have rel : z+(d:ℝ) • x-p = (d:ℝ) • (x-c) := by
+      rw [smul_sub,show (d:ℝ) • c = p-z from smul_inv_smul₀ d.property.ne' _]
+      abel
+    rw [dist_eq_norm,rel,norm_smul,Real.norm_eq_abs,abs_of_pos d.property,dist_eq_norm,mul_comm]
+  have hit (x : X) : a (z+(d:ℝ) • x) ≠ 0 ↔ x ∈ Metric.ball c r := by
+    change z+(d:ℝ) • x ∈ Function.support a ↔ _
+    rw [round,Metric.mem_ball,same,Metric.mem_ball]
+    exact (lt_div_iff₀ d.property).symm
+  have sub : tsupport f ⊆ Metric.closedBall c r := by
+    refine closure_minimal ?_ Metric.isClosed_closedBall
+    intro x hx
+    change a (z+(d:ℝ) • x)*b x ≠ 0 at hx
+    exact Metric.ball_subset_closedBall ((hit x).mp (left_ne_zero_of_mul hx))
+  intro x hx
+  have h := interior_mono sub hx.1
+  have rp : 0 < r := div_pos (mul_pos (by norm_num) w.property) d.property
+  rw [interior_closedBall c rp.ne'] at h
+  change a (z+(d:ℝ) • x)*b x ≠ 0
+  exact mul_ne_zero ((hit x).mpr h) (by rw [unit x (by simpa [Metric.mem_ball] using hx.2)]; norm_num)
+
+private theorem registered_roll_geometry (J : X →L[ℝ] Y) (H₀ : X →L[ℝ] X →L[ℝ] Y)
+    (s : Pos) {weight α : ℝ} (ha : 0 < α)
+    (floor : (s:ℝ)⁻¹ • J ∈ Installation.FirstJetClass.firstJets weight α)
+    (hess : ‖(s:ℝ)⁻¹ • H₀‖ ≤ weight) :
+    ‖freeGramRightInverse J‖*‖H₀‖ ≤ weight/α := by
+  have inv := registered_rotation_inverse J s ha floor
+  refine (mul_le_mul_of_nonneg_right inv (norm_nonneg _)).trans ?_
+  refine le_trans (b := ‖(s:ℝ)⁻¹ • H₀‖/α) (le_of_eq ?_)
+    (div_le_div_of_nonneg_right hess ha.le)
+  rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr s.property),
+    one_div,mul_inv_rev,div_eq_mul_inv]
+  ring
+
+set_option maxHeartbeats 6000000 in
+private theorem registered_roll_frozen {site : Site} (B : FixedGaussianMaterial site)
+    (mask : X → ℝ) (sm : ContDiff ℝ ∞ mask)
+    (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (ρ : ℝ) (cut : B.cutoff = fun y => χ (ρ • y)) :
+    let T := B.masked mask sm
+    let z := B.center
+    let d := B.width
+    let c := registeredGroundCarrier m χ ρ d z false
+    let s := registeredGroundCarrier m χ ρ d z true
+    let φ := fun y => m.chirp y y / 2
+    let t := fun x => m.frequency (x-z)/(d:ℝ)^2 + φ (GaussianPrimary.offset z d x)
+    let k := fun y => T.cutoff y * Real.exp (-(m.damping y y)/2)
+    let A := fun y => k y • m.realCoeff 0
+    let D₀ := fun y => k y • m.imagCoeff 0
+    B.nativeReal = registeredMovingPosition c (-s) z (m.realCoeff 0) (m.imagCoeff 0) 0 →
+    B.nativeImag = registeredMovingPosition c s z (m.imagCoeff 0) (m.realCoeff 0) 0 →
+    T.nativeReal = registeredRollWave A D₀ t z d ∧
+    T.nativeImag = registeredRollWave D₀ (-A) t z d := by
+  intro T z d c s φ t k A D₀ re im
+  have back (x : X) : z+(d:ℝ) • GaussianPrimary.offset z d x = x := by
+    rw [show (d:ℝ) • GaussianPrimary.offset z d x = x-z from smul_inv_smul₀ d.property.ne' _]
+    abel
+  have combine (x : X) : k (GaussianPrimary.offset z d x) =
+      mask x * χ (ρ • GaussianPrimary.offset z d x) *
+        Real.exp (-(m.damping (GaussianPrimary.offset z d x) (GaussianPrimary.offset z d x))/2) := by
+    have ck (y) : T.cutoff y = mask (z+(d:ℝ) • y) * B.cutoff y := rfl
+    dsimp only [k]
+    rw [ck,cut,back]
+  constructor
+  · funext x
+    rw [show T.nativeReal x = _ from (B.masked_positions mask sm x).1,re]
+    simp only [registeredMovingPosition,c,s,registeredGroundCarrier,Bool.false_eq_true,if_false,if_true,
+      ContinuousLinearMap.zero_apply,Pi.neg_apply,registeredRollWave,A,D₀,combine,t,φ]
+    module
+  funext x
+  rw [show T.nativeImag x = _ from (B.masked_positions mask sm x).2,im]
+  simp only [registeredMovingPosition,c,s,registeredGroundCarrier,Bool.false_eq_true,if_false,if_true,
+    ContinuousLinearMap.zero_apply,Pi.neg_apply,registeredRollWave,A,D₀,combine,t,φ]
+  module
+
+set_option maxHeartbeats 51000000 in
+/-- Select each ground angle once and charge its signed difference at
+the physical packet width. A dead mask leaves the original pair fixed. -/
+theorem ReachedGaussianPartition.registered_roll_cell
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (cut : (R i.val).ground.cut = physicalGroundCutoff n)
+    (rate value : ℝ) (positive : 0 < rate) (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (small : h₀ ≤ 1) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (w : Pos) (within : Real.sqrt (h₀^x) ≤ (w:ℝ)) (bumps : E₀.PhysicalBumps R w)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (N₀ : ℕ)
+    (jac strength : ℝ) (jp : 0 ≤ jac) (sp : 0 ≤ strength)
+    {weight α : ℝ} (ha : 0 < α)
+    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
+      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α)
+    (hess : ‖(site.scale:ℝ)⁻¹ • fderiv ℝ (fderiv ℝ
+      (site.reference ∘ ((site.chart (owner i.val)).symm : X → M))) z‖ ≤ weight) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let pick := plan.selected (d:ℝ) good z active
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let tariff := fun N : ℕ => (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas
+      ⟨site.window,site.closed,site.inside⟩ (N+1)*((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let V := max 1 (max value (max (weight/α) (max (tariff N₀) (tariff (N₀+1)))))
+    let K := registeredRollReceiptPrice n N₀ V
+    0 ≤ K ∧
+    ∃ (U : Fin atoms.count → FixedGaussianMaterial site)
+        (P : GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
+      (∀ j k, atoms.point j = atoms.point k → U j = U k) ∧
+      ∀ j, let B := pick (atoms.point j)
+        let A := U j
+        let amp := Real.sqrt jac * Real.sqrt (atoms.weight j * strength)
+        (ForcingJet N₀ d univ univ (registeredRollGridGain (B.masked mask sm) A)
+            ((d:ℝ)^2 * registeredRollGramCost N₀ V (registeredRollProfilePrice n N₀ V)) ∧
+          ∀ x ∈ tsupport (registeredRollGridGain (B.masked mask sm) A),
+            ‖GaussianPrimary.offset z d x‖ ≤ 4) ∧
+        RegisteredJointReceipt B mask sm N₀ K A ∧
+        (atoms.positions P).realPosition j = amp • A.onManifold A.nativeReal ∧
+        (atoms.positions P).imagPosition j = amp • A.onManifold A.nativeImag ∧
+        (∀ u v : X, (atoms.positions P).chartMean A.chart j z u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram B mask 0 u v) ∧
+        (∀ y ∈ A.chart.target, ∀ u v : X, (atoms.positions P).chartMean A.chart j y u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram A (fun _ => 1)
+            (primaryOffset A.center A.width y) u v) ∧
+        ∀ (m : ℕ) (δ : Pos), let C := registeredJointCurvature A m δ
+          0 ≤ C ∧ ∀ y ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {y}
+            (A.spatialSite.sourceProjection site.reference site.σ u v)
+            ((max (dist y z) (δ:ℝ))^2 * C * (‖u‖*‖v‖)) := by
+  classical
+  intro G d Q plan good active pick mask sm tariff V K
+  have kp : 0 ≤ K := registered_roll_receipt_nonneg n N₀ V
+  refine ⟨kp,?_⟩
+  let fee := (d:ℝ)^2 * registeredRollGramCost N₀ V (registeredRollProfilePrice n N₀ V)
+  have nf : 0 ≤ fee := mul_nonneg (sq_nonneg _) (registered_roll_gram_cost_nonneg _ _ _)
+  let receipt := fun θ (A : FixedGaussianMaterial site) =>
+    let T := (pick θ).masked mask sm
+    (ForcingJet N₀ d univ univ (registeredRollGridGain T A) fee ∧
+      ∀ x ∈ tsupport (registeredRollGridGain T A), ‖GaussianPrimary.offset z d x‖ ≤ 4) ∧
+      RegisteredJointReceipt (pick θ) mask sm N₀ K A
+  have available (θ : (R i.val).packet.commonBody) (_hit : θ ∈ range atoms.point) :
+      ∃ U, receipt θ U := by
+    let B := pick θ
+    let T := B.masked mask sm
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let J := fderiv ℝ F z
+    let H₀ := fderiv ℝ (fderiv ℝ F) z
+    by_cases nonzero : mask z ≠ 0
+    · let A := R i.val
+      let field := A.packet.original a
+      let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
+      let N := fun k => field.angular.realGround k pt
+      let mark := (G.menu a).mark θ ((d:ℝ),z)
+      let χ := A.ground.cut
+      let ρ := Q.radius a d
+      have cutB : B.cutoff = (fun y => χ (ρ • y)) := rfl
+      have atCenter : T.cutoff 0 = mask z := by
+        change mask (z+(d:ℝ) • (0:X)) * B.cutoff 0 = mask z
+        simp only [cutB,smul_zero,add_zero,show χ 0 = 1 from A.ground.unitCut _ (by simp),mul_one]
+      have liveCut : T.cutoff 0 ≠ 0 := by rw [atCenter]; exact nonzero
+      have live : pt ∈ field.angular.guard := A.packet.phasePoint_mem a θ z (A.subset hz)
+      have gate : A.ground.gate z = 1 := (A.ground.plateau z (subset_closure hz)).eq_of_nhds
+      have rc : mark.realCoeff 0 = N 0 := by
+        change A.ground.gate z • N 0 = N 0
+        rw [gate,one_smul]
+      have ic : mark.imagCoeff 0 = N 1 := by
+        change A.ground.gate z • N 1 = N 1
+        rw [gate,one_smul]
+      let c := registeredGroundCarrier mark χ ρ d z false
+      let s := registeredGroundCarrier mark χ ρ d z true
+      have real : B.nativeReal = registeredMovingPosition c (-s) z (mark.realCoeff 0) (mark.imagCoeff 0) 0 := by
+        unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.realShape FixedGaussianMaterial.imagShape
+        rw [cutB]
+        exact (registered_moving_frozen mark χ (G.menu a).coordinate ρ d z).1
+      have imag : B.nativeImag = registeredMovingPosition c s z (mark.imagCoeff 0) (mark.realCoeff 0) 0 := by
+        unfold FixedGaussianMaterial.nativeImag FixedGaussianMaterial.realShape FixedGaussianMaterial.imagShape
+        rw [cutB]
+        exact (registered_moving_frozen mark χ (G.menu a).coordinate ρ d z).2
+      obtain ⟨priorR,priorI⟩ := registered_roll_frozen B mask sm mark χ ρ cutB real imag
+      have inj : Function.Injective J := by
+        intro u v eq
+        have bound : α * ‖u-v‖ ≤ ‖((site.scale:ℝ)⁻¹ • J) (u-v)‖ := floor.2 _
+        rw [ContinuousLinearMap.smul_apply,map_sub,eq,sub_self,smul_zero,norm_zero] at bound
+        by_contra ne
+        exact (mul_pos ha (norm_pos_iff.mpr (sub_ne_zero.mpr ne))).not_ge bound
+      have rho : ρ = h₀^par.β := ((physical_band_radius par band).2.2 h₀ hp).1
+      have unit (y : X) (hy : ‖y‖ < 1) : B.cutoff y = 1 := by
+        rw [cutB]
+        apply A.ground.unitCut
+        rw [norm_smul,Real.norm_eq_abs,rho,abs_of_pos (Real.rpow_pos_of_pos hp _)]
+        exact (mul_le_of_le_one_left (norm_nonneg y)
+          (Real.rpow_le_one hp.le small par.beta_pos.le)).trans_lt hy
+      have regular : interior (tsupport T.cutoff) ∩ Metric.ball 0 1 ⊆ Function.support T.cutoff :=
+        registered_roll_round_live mask B.cutoff A.center z w d (E₀.registered_round_mask R i w bumps) unit
+      have normal (l : X) (m : Fin 2) : inner ℝ (J l) (N m) = 0 :=
+        (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape m live).2 _ ⟨l,rfl⟩
+      obtain ⟨nz,ind⟩ := registered_native_polarizations (field.angular.physical pt live)
+      obtain ⟨u,v,_,_,kb⟩ := registered_joint_directions (field.frequency pt)
+        (field.angular.right pt) nz ind
+      have nb : mark.imagCoeff 0 ≠ 0 := by
+        rw [ic]
+        intro gone
+        have key := (field.angular.realGround_hessian_pairing 1 live v u).trans kb
+        have zero : field.angular.realGround 1 pt = 0 := gone
+        simp [zero] at key
+      have pos : 0 < inner ℝ (mark.realCoeff 0) (mark.realCoeff 0) +
+          inner ℝ (mark.imagCoeff 0) (mark.imagCoeff 0) := by
+        rw [real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq]
+        exact add_pos_of_nonneg_of_pos (sq_nonneg _) (pow_pos (norm_pos_iff.mpr nb) _)
+      have zeroR (l : X) : inner ℝ (J l) (mark.realCoeff 0) = 0 := by rw [rc]; exact normal l 0
+      have zeroI (l : X) : inner ℝ (J l) (mark.imagCoeff 0) = 0 := by rw [ic]; exact normal l 1
+      have freq : T.frequency = mark.frequency := rfl
+      obtain ⟨U,P,Q₁,E,es,far,gram,ready⟩ :=
+        registered_roll_install B mask sm mark freq liveCut regular pos inj zeroR zeroI priorR priorI
+      have size : ‖(mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))‖
+          ≤ value :=
+        ((R i.val).gaussian_mark_bounds (materialChartPart (site.chart (owner i.val)) (E₀.part i))
+          (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1 order rate value early a θ ⟨z,hz⟩ (d:ℝ)).2
+      simp only [Prod.norm_def,max_le_iff] at size
+      have caps : max 1 (max value (max (weight/α) (max (tariff N₀) (tariff (N₀+1))))) ≤ V := le_rfl
+      simp only [max_le_iff] at caps
+      obtain ⟨one,vv,gv,sv,tv⟩ := caps
+      have jhv := (registered_roll_geometry J H₀ site.scale ha floor hess).trans gv
+      have fv : ‖mark.frequency‖ ≤ V := size.1.trans vv
+      have cv : ‖mark.chirp‖ ≤ V := size.2.2.1.trans vv
+      have dv : (d:ℝ) ≤ V := admitted.1.trans one
+      have original := E₀.registered_joint_shape R order i a cut rate value positive early
+        par band hp small admitted w within bumps z hz θ
+      obtain ⟨paid,jets⟩ := ready N₀ V jhv fv cv dv
+      obtain ⟨_,aj,bj,pj,qj,ej,tj⟩ := jets ((original N₀).1.trans sv) ((original (N₀+1)).1.trans tv)
+      let k := fun y => T.cutoff y * Real.exp (-(mark.damping y y)/2)
+      let φ := fun y => mark.chirp y y / 2
+      exact ⟨U,registered_roll_gram_jet T U z d (fun y => k y • mark.realCoeff 0)
+        (fun y => k y • mark.imagCoeff 0) P Q₁ E φ mark.frequency N₀ V
+        (registeredRollProfilePrice n N₀ V) fv dv es far gram aj bj pj qj ej tj,paid⟩
+    have dead := not_not.mp nonzero
+    have boundary : z ∉ interior T.body := by
+      have round : Function.support mask = Metric.ball (R i.val).center (4*(w:ℝ)) :=
+        E₀.registered_round_mask R i w bumps
+      have held : T.body ⊆ tsupport mask := fun _ hy => (B.masked_body_subset mask sm hy).2
+      have sub : T.body ⊆ Metric.closedBall (R i.val).center (4*(w:ℝ)) := by
+        refine held.trans (closure_minimal ?_ Metric.isClosed_closedBall)
+        rw [round]
+        exact Metric.ball_subset_closedBall
+      intro hi
+      have hit := interior_mono sub hi
+      have rp : 0 < 4*(w:ℝ) := mul_pos (by norm_num) w.property
+      rw [interior_closedBall _ rp.ne',←round] at hit
+      exact (show mask z ≠ 0 from hit) dead
+    have mem : z ∈ T.chart.target := (E₀.equation R i).inside hz
+    have samePrice : registeredTransitionShape T N₀ ≤ registeredTransitionShape T N₀ +
+        K*(‖freeGramRightInverse J‖ * ((d:ℝ)+‖T.frequency‖) *
+          registeredTransitionShape T (N₀+1) * ‖H₀‖) := by
+      obtain ⟨data,_,profile⟩ := registered_transition_material T (N₀+1)
+      have nextPrice : 0 ≤ registeredTransitionShape T (N₀+1) := data.profile.2.trans_eq profile
+      exact le_add_of_nonneg_right (mul_nonneg kp (mul_nonneg
+        (mul_nonneg (mul_nonneg (norm_nonneg _) (add_nonneg d.property.le (norm_nonneg _)))
+          nextPrice) (norm_nonneg _)))
+    have zero := registered_joint_boundary T z mem boundary
+    have gone : registeredRollGridGain T T = 0 := by
+      funext x
+      unfold registeredRollGridGain
+      exact sub_self _
+    refine ⟨T,?_,fun _ => ⟨rfl,zero⟩,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,samePrice,zero 1⟩
+    rw [gone]
+    refine ⟨ForcingJet.zero.increase nf,?_⟩
+    intro x hx
+    have off : (0 : X → ChartForm X) =ᶠ[𝓝 x] 0 := Eventually.of_forall fun _ => rfl
+    exact (notMem_tsupport_iff_eventuallyEq.mpr off hx).elim
+  let one : X → ℝ := fun _ => 1
+  have sone : ContDiff ℝ ∞ one := contDiff_const
+  have id (A : FixedGaussianMaterial site) : A.masked one sone = A := by
+    have unit : (fun y : X => one (A.center + (A.width:ℝ) • y)) * A.cutoff = A.cutoff := by
+      funext y
+      exact one_mul _
+    cases A
+    unfold FixedGaussianMaterial.masked
+    congr 1
+    exact unit
+  obtain ⟨U,P,paid,same,read⟩ := registered_primary_marked_cell (site:=site) atoms one sone
+    jac strength jp sp receipt available
+  refine ⟨U,P,same,?_⟩
+  intro j B A amp
+  have place := read j
+  try dsimp only at place
+  rw [id] at place
+  have got : RegisteredJointReceipt B mask sm N₀ K A := (paid j).2
+  refine ⟨(paid j).1,got,place.1,place.2.1,?_,place.2.2,?_⟩
+  · obtain ⟨_,home,center,_,_,_,_,_,_,dr,di,_,_⟩ := got
+    have mem : z ∈ A.chart.target := by
+      rw [FixedGaussianMaterial.chart,home]
+      exact (E₀.equation R i).inside hz
+    have align : A.center = z := center
+    have equal := registered_joint_center_gram B A mask sm center dr di
+    intro u v
+    have loc : primaryOffset A.center A.width z = 0 := by simp [primaryOffset,align]
+    exact (place.2.2 z mem u v).trans (congrArg
+      (fun t : ℝ => atoms.weight j*(jac*strength)*t)
+      ((congrArg (fun y => chargedMaskedGram A one y u v) loc).trans (equal u v)))
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,core⟩ := got
+  by_cases inside : z ∈ A.body
+  · exact registered_joint_off_center A z inside core
+  have off := (registered_joint_form_data A).2.1 z inside
+  exact registered_joint_off_center_of_zero A z ⟨off.eq_of_nhds,by rw [off.fderiv_eq]; simp⟩
+
+#print axioms ReachedGaussianPartition.registered_roll_cell
 
 /-- All coefficients act on the same selected grid. The history recursion needs
 the packet width, before passage to the shorter oscillation length. -/

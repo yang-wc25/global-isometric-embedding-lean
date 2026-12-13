@@ -1,3 +1,5 @@
+import CriticalEmbedding.Feedback.FundedInitialAccuracy
+import CriticalEmbedding.Feedback.FundedInitialTailRun
 import CriticalEmbedding.Feedback.FundedRowInverse
 import CriticalEmbedding.Feedback.FundedShapeLow
 import CriticalEmbedding.Feedback.FundedFramePrice
@@ -242,16 +244,25 @@ def _root_.CriticalEmbedding.Endpoint.NativeNormalPricedComponentRun
         (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) F (chord/2) (gap/4)),
         2 ≤ I.K ∧ μ = A * ratio ∧
         Endpoint.FundedNormalInverseRows ag jg q F e μ guard B J high rooms chart fullPrice ∧
-        (∀ c : idx → Model, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
+        (∀ c : idx → Model, ∃ narrow : (e:ℝ) ≤ 1,
+          (∀ (P : PhysicalFeedbackParameters n 0) (windows : FeedbackMaterialWindows ag (ℕ ⊕ ℕ))
+            (cost : NativeGridSeedCosts), 1 ≤ (cost.meanError 0:ℝ) →
+            FundedQuietDemand (reachedMixedPhysicalSite ag blocks c e narrow g F smooth μ hμ hμ₁ 0 P
+              (PhysicalIterationState.first h spec.1 spec.2.1) windows) 0
+                (Convergence.Checks.outputGrade (blockExponent (0+1))) cost) ∧
+          ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
           (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧ budget 0 = analytic 0 ∧
           installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
           EndpointReferenceTable ag blocks c e F budget guard hg ∧
           InstalledReferenceRows ag blocks.block c e F h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
           EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c e narrow g F μ L₀ α₀ h budget guard hg ∧
           FeedbackReferenceTables ag c e F h (blocks.block 0).ε (allQuarticOrders blocks depth 0) ∧
-          (ReachedFeedbackComponents (κ:=labels) ag blocks depth g F smooth μ hμ hμ₁ c e narrow velocity errorFee budget
+          ∀ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ budget r) → tail 0 = budget 0 →
+          EndpointReferenceTable ag blocks c e F tail guard hg ∧
+          EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c e narrow g F μ L₀ α₀ h tail guard hg ∧
+          (ReachedFeedbackComponents (κ:=labels) ag blocks depth g F smooth μ hμ hμ₁ c e narrow velocity errorFee tail
             sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
-            UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee budget
+            UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee tail
               (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice))
 
 /-- Any posted cost can be paid by decreasing the graph amplitude. -/
@@ -291,7 +302,11 @@ theorem _root_.CriticalEmbedding.Endpoint.NativeNormalPricedComponentRun.toInver
   have cheap : μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1 := by
     rw [slope,mul_assoc]
     exact under
-  exact ⟨F,smooth,e,μ,hμ,hμ₁,I,length,rows.toInverse order nonneg cheap,series⟩
+  refine ⟨F,smooth,e,μ,hμ,hμ₁,I,length,rows.toInverse order nonneg cheap,?_⟩
+  intro c
+  obtain ⟨hs,_,budget,rowPrice,under,zero,same,nn,ref0,measured,reader,hessian,rerun⟩ := series c
+  exact ⟨hs,budget,rowPrice,under,zero,same,nn,ref0,measured,reader,hessian,
+    (rerun budget (fun k ↦ ⟨(under k).1,le_rfl⟩) rfl).2.2⟩
 
 #print axioms CriticalEmbedding.Endpoint.NativeNormalPricedComponentRun.toInverse
 
@@ -424,18 +439,34 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
     riesz (fun _ hu ↦ real_inner_self_pos.mpr hu) tol⁻¹
   let reserve := (exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
     (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
-  let guard := min radius reserve.choose
-  have hg : 0 < guard := lt_min hradius reserve.choose_spec.1
-  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL₀,hα₀,min_le_right _ _,
+  obtain ⟨L',α',radius',hL',hα',hr',_,reenter⟩ := fundedInitialAccuracy_schedule ag unitCut g h₇
+    (fun x ↦ s • height x) margins.1 margins.2.1
+  let guard := min radius (min radius' reserve.choose)
+  have hg : 0 < guard := lt_min hradius (lt_min hr' reserve.choose_spec.1)
+  have within : guard ≤ reserve.choose := (min_le_right _ _).trans (min_le_right _ _)
+  refine ⟨Tg,ag,unitCut,L',α',guard,hg,hL',hα',within,
     max (nominalPrice+tol) (max tol⁻¹ (projFee * (nominalPrice+tol))),
     (add_nonneg hNom hTol).trans (le_max_left _ _),high,highNonneg,?_⟩
   intro K fee schedule
-  obtain ⟨within,blocks,ticket,mc,mcPos,metric,atRequest⟩ :=
-    Endpoint.absoluteEndpoint_native_priced_guard (K:=K) (fee:=fee) (g:=g) (h₇:=h₇)
-      (hA:=unitCut) (hcb:=margins.1) (hdb:=margins.2.1) radius hradius atGuard
-  refine ⟨blocks,ticket,mc,mcPos,metric,?_⟩
+  obtain ⟨blocks,ticket,mc,mcPos,metric,atRequest⟩ := atGuard guard hg (min_le_left _ _)
+    (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
+    (fun r ↦ quarticBlockVelocityPrice (K r))
+  let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+  let jStart := max 1 preordered
+  let G := max (jStart+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+  have extra : allQuarticOrders blocks (nativeGridFeedbackDepth n) 0+1 ≤ G := by
+    change quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0)+1 ≤ G
+    rw [(ticket.1.prices 1).1]
+    change need+1 ≤ G
+    have hj : need+1 ≤ jStart := (le_max_right requestedJ (need+1)).trans (le_max_right 1 _)
+    exact (hj.trans (Nat.le_succ jStart)).trans (le_max_left _ _)
+  obtain ⟨cap,capPos,allow,enter⟩ := reenter guard hg ((min_le_right _ _).trans (min_le_left _ _))
+    K fee blocks ticket.1 ticket.2 G extra
+  refine ⟨blocks,ticket,cap,capPos,allow,?_⟩
   intro request req analytic h spec depth
-  obtain ⟨UG,RG,charge,posCharge,minimum,hMinimum,atStrength⟩ := atRequest request req
+  obtain ⟨fine,valid,_,_,ready⟩ := enter analytic (weightInitialAllowance_pos req capPos)
+    (min_le_right _ _) (Convergence.Checks.outputGrade (blockExponent (0+1))) mc mcPos request req
+  obtain ⟨UG,RG,charge,posCharge,minimum,hMinimum,atStrength⟩ := atRequest fine valid
   obtain ⟨ax,_,initialPrice,_,B₀,low,hl,stages,_,col,_,fund,_,hist,fees,bill,_,τ,_,_,t,_,maxA,maxPos,price,_,normalTicket⟩ :=
     atStrength minimum le_rfl
   obtain ⟨fullPrice,atAmplitude⟩ := normalTicket
@@ -443,15 +474,10 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
   intro A hA
   obtain ⟨η,_,u,pl,sg,atCeiling⟩ := atAmplitude A hA
   obtain ⟨base,_,_,_,widths,pulse,e,_,_,_,_,doors,oldCap,_,starts,selected⟩ := atCeiling 1 zero_lt_one
-  obtain ⟨I,length,ready⟩ := Endpoint.absoluteEndpoint_native_selected_components (κ:=κ)
-    (place:=pl) (seed:=seed) (spray:=sp) (q:=p) (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-    (u:=u) (A:=A) (η:=η) (price:=price) (strength:=minimum) (ratios:=fun k ↦ prefixRatio t k.castSucc)
-    (rp:=prefixRatio t (Fin.last bCount)) (rt:=totalRatio τ t)
-    (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
-    (atlas:=ag) (blocks:=blocks) (analytic:=analytic) (hα:=weightInitialAllowance_pos req mcPos)
-    (guard:=guard) (hg:=hg) (L₀:=L₀) (α₀:=α₀)
-    (K:=K) (fee:=fee) (requestedJ:=requestedJ) (hA:=unitCut) (hcb:=margins.1) (hdb:=margins.2.1)
-    (sampling:=schedule) (ticket:=ticket) (within:=within) selected hdist
+  have installedStart := selected.2.embedded_start hdist
+  obtain ⟨⟨I,length⟩,restored⟩ := ready _ selected.2.installedHeight.1 e _
+    selected.1.1.2.1 selected.1.1.2.2.1 installedStart
+    (fun c ↦ (selected.2.firstTable c).1) selected.2.feedback.1
   refine ⟨_,selected.2.installedHeight.1,e,_,selected.1.1.2.1,selected.1.1.2.2.1,I,length,rfl,?_,?_⟩
   · let spent := selected.1.2
     let history := spent.choose_spec.choose
@@ -586,8 +612,14 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
     exact (ContinuousLinearMap.le_opNorm _ _).trans
       (mul_le_mul_of_nonneg_right namedBound (norm_nonneg _))
   intro c
-  obtain ⟨narrow,budget,rowPrice,under,zero,same,nonneg,reference,measured,reader,hessian,_,run⟩ := ready c
-  exact ⟨narrow,budget,rowPrice,under,zero,same,nonneg,reference,measured,reader,hessian,run⟩
+  obtain ⟨narrow,quiet,entered,continuation⟩ := restored c
+  refine ⟨narrow,quiet,?_⟩
+  exact fundedInitialAccuracy_at_tail (κ:=κ) (ag:=ag) (blocks:=blocks) (g:=g)
+    (hg:=hg) (K:=K) (fee:=fee) (c:=c) (s:=e) (hs:=narrow)
+    (initial:=analytic) (paid:=weightInitialAllowance_pos req capPos)
+    unitCut h₇ margins.1 margins.2.1 within ticket.1 ticket.2
+    selected.2.installedHeight.1 selected.1.1.2.1 selected.1.1.2.2.1
+    installedStart.2.2.1 schedule (continuation schedule) entered
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_schedules_with_normal_price
 

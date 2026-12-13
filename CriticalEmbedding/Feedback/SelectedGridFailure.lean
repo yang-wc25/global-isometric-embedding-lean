@@ -33,7 +33,7 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (Stron
 /-- The same reached state pays both sampling bands, the fourth Gram
 price and the collared mesh. The determinant price for the jet estimate
 is the buffered price used by the actual selected grid words. -/
-def SelectedGridFailureWithRows (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+abbrev SelectedGridFailureWithState (later : Bool) (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
     (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
   let geometry := spatialObservedPriceGeometry ag
@@ -64,7 +64,7 @@ def SelectedGridFailureWithRows (plan : SpatialGridPriceBook) (blocks : Physical
       let sys := finiteExitSystem ag c s hs blocks.block g Fstar σ β limitAt guard
       let record := ExecutedQuarticWeights ag c s hs blocks.block g Fstar σ K fee β
       ∃ p, sys.Reached record (PhysicalIterationState.first h hp hsmall) r p ∧
-        sys.standard r p ∧ p.amplitude ≤ h ∧ p.amplitude ≤ limitAt r ∧
+        sys.standard r p ∧ FundedStartBound later plan r h hp hsmall p ∧ p.amplitude ≤ limitAt r ∧
         limitAt r ≤ t ∧ ‖p.low ag c s‖ < guard ∧
         PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r (allQuarticOrders blocks depth r) p ∧
         QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p ∧
@@ -106,6 +106,12 @@ def SelectedGridFailureWithRows (plan : SpatialGridPriceBook) (blocks : Physical
             FailedSpatialSourceReturn (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r)
               (plan.primaryK r) (plan.primaryFee r) o b box (target:ℝ)
 
+def SelectedGridFailureWithRows (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
+    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
+  SelectedGridFailureWithState (q:=q) j dual basis ag collar
+    g h7 heightMap chord gap L α guard hg rowBound origin false plan blocks r t target tag src roomRows
+
 def SelectedGridFailureWithOrigin (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
   SelectedGridFailureWithRows (q:=q) j dual basis ag collar
@@ -133,16 +139,16 @@ local notation "occursAt" => SpatialGridPriceBook.FailedOn (q:=q) j dual basis a
 
 /-- The threshold depends only on the public data and the current entry.
 It works for every transfer system meeting that threshold. -/
-theorem exists_selected_grid_limit_with_rows
+theorem exists_selected_grid_limit_with_state (later : Bool)
     (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
     (plan : SpatialGridPriceBook) (r : ℕ)
     (t : ℝ) (pos : 0 < t) (target : {v : ℝ // 0 < v}) :
     ∃ limit : ℝ, 0 < limit ∧ limit ≤ t ∧
       ∀ blocks : PhysicalTransferBlocks ag,
-        SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
-          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r limit roomRows →
-        ∃ tag src, SelectedGridFailureWithRows (q:=q) j dual basis ag collar
-          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src roomRows := by
+        SpatialGridPriceBook.FailedWithState (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
+          g h7 heightMap chord gap L α guard hg rowBound later origin plan blocks r limit roomRows →
+        ∃ tag src, SelectedGridFailureWithState (q:=q) j dual basis ag collar
+          g h7 heightMap chord gap L α guard hg rowBound origin later plan blocks r t target tag src roomRows := by
   let geom := spatialObservedPriceGeometry ag
   let m := Checks.outputGrade (blockExponent (r+1))
   let raw := fun i ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)
@@ -251,7 +257,7 @@ theorem exists_selected_grid_limit_with_rows
     budget (fun k ↦ (sampling k).β) K fee hp hsmall target
       (small.trans (tight.trans hprior)) signedSlot reached
   refine ⟨tag,src,?_⟩
-  unfold SelectedGridFailureWithRows
+  unfold SelectedGridFailureWithState
   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
     bounded,reader,p,reached,std,start,small,tight.trans ht,low,correction,pass,incoming,hess,
     gram,jet,loud,obstruction,signedSlot,charged,defect,detect,b,spacing,one,atlas,collared,bands,span,sizes,?_⟩
@@ -260,6 +266,56 @@ theorem exists_selected_grid_limit_with_rows
   refine ⟨box,stencil,overlap,blocked,?_⟩
   exact SelectedSpatialSourceObstruction.failed_return (q:=q) («ι»:=idx) (M:=M) j dual basis _ r m
     (plan.inverse r) (plan.seed r) (plan.primaryK r) (plan.primaryFee r) o b box (target:ℝ) blocked gram
+
+theorem exists_selected_grid_limit_with_rows
+    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
+    (plan : SpatialGridPriceBook) (r : ℕ)
+    (t : ℝ) (pos : 0 < t) (target : {v : ℝ // 0 < v}) :
+    ∃ limit : ℝ, 0 < limit ∧ limit ≤ t ∧
+      ∀ blocks : PhysicalTransferBlocks ag,
+        SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
+          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r limit roomRows →
+        ∃ tag src, SelectedGridFailureWithRows (q:=q) j dual basis ag collar
+          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src roomRows :=
+  exists_selected_grid_limit_with_state (q:=q) j dual basis ag collar
+    g h7 heightMap chord gap L α guard hg rowBound origin false roomRows plan r t pos target
+
+/-- The first-state exclusion rules out the initial charge. The original
+trace can be consumed unchanged with this separate origin receipt. -/
+theorem exists_selected_grid_limit_with_later_rows
+    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
+    (plan : SpatialGridPriceBook) (r : ℕ)
+    (t : ℝ) (pos : 0 < t) (target : {v : ℝ // 0 < v}) :
+    ∃ limit : ℝ, 0 < limit ∧ limit ≤ t ∧
+      ∀ blocks : PhysicalTransferBlocks ag,
+        SpatialGridPriceBook.FailedWithLaterRows (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
+          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r limit roomRows →
+        ∃ tag src, (1 ≤ ((plan.seed r).meanError 0:ℝ) → src ≠ none) ∧
+          SelectedGridFailureWithRows (q:=q) j dual basis ag collar
+          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src roomRows := by
+  obtain ⟨limit,h₀,h₁,select⟩ := exists_selected_grid_limit_with_state (q:=q)
+    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin
+    true roomRows plan r t pos target
+  refine ⟨limit,h₀,h₁,?_⟩
+  intro blocks bad
+  obtain ⟨tag,src,found⟩ := select blocks bad
+  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
+    p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
+    gram,jet,loud,obstruction,signedSlot,charged,tail⟩ := found
+  change p.amplitude ≤ h ∧ (1 ≤ ((plan.seed r).meanError 0:ℝ) →
+    r = 0 → p ≠ PhysicalIterationState.first h hp hsmall) at start
+  refine ⟨tag,src,?_,?_⟩
+  · intro unit eq
+    rcases charged with ⟨_,zero,first,_⟩ | ⟨_,_,_,_,_,nextSource,_⟩
+    · exact start.2 unit zero first
+    · rw [eq] at nextSource
+      cases nextSource
+  · exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
+      p,reached,std,start.1,small,tight,low,correction,pass,incoming,hess,
+      gram,jet,loud,obstruction,signedSlot,charged,tail⟩
+
+#print axioms exists_selected_grid_limit_with_state
+#print axioms exists_selected_grid_limit_with_later_rows
 
 #print axioms exists_selected_grid_limit_with_rows
 

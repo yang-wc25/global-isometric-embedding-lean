@@ -109,16 +109,25 @@ theorem NativeNormalPricedComponentRun.slopeWindow
         (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) F (chord/2) (gap/4)),
         2 ≤ I.K ∧
         Endpoint.FundedNormalInverseRows ag jg q F e μ guard B J high rooms chart fullPrice ∧
-        (∀ c : idx → X, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
+        (∀ c : idx → X, ∃ narrow : (e:ℝ) ≤ 1,
+          (∀ (P : PhysicalFeedbackParameters n 0) (windows : FeedbackMaterialWindows ag (ℕ ⊕ ℕ))
+            (cost : NativeGridSeedCosts), 1 ≤ (cost.meanError 0:ℝ) →
+            FundedQuietDemand (reachedMixedPhysicalSite ag blocks c e narrow g F smooth μ live.1 hμ₁ 0 P
+              (PhysicalIterationState.first h spec.1 spec.2.1) windows) 0
+                (Convergence.Checks.outputGrade (blockExponent (0+1))) cost) ∧
+          ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
           (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧ budget 0 = analytic 0 ∧
           installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
           EndpointReferenceTable ag blocks c e F budget guard hg ∧
           InstalledReferenceRows ag blocks.block c e F h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
           EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c e narrow g F μ L₀ α₀ h budget guard hg ∧
           FeedbackReferenceTables ag c e F h (blocks.block 0).ε (allQuarticOrders blocks depth 0) ∧
-          (ReachedFeedbackComponents (κ:=labels) ag blocks depth g F smooth μ live.1 hμ₁ c e narrow velocity errorFee budget
+          ∀ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ budget r) → tail 0 = budget 0 →
+          EndpointReferenceTable ag blocks c e F tail guard hg ∧
+          EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c e narrow g F μ L₀ α₀ h tail guard hg ∧
+          (ReachedFeedbackComponents (κ:=labels) ag blocks depth g F smooth μ live.1 hμ₁ c e narrow velocity errorFee tail
             sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
-            UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee budget
+            UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee tail
               (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)) := by
   obtain ⟨blocks,ticket,mc,mcPos,metric,install⟩ := run
   refine ⟨blocks,ticket,mc,mcPos,metric,?_⟩

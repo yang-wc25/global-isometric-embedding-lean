@@ -1,3 +1,6 @@
+import CriticalEmbedding.Feedback.ActualTiltTests
+import CriticalEmbedding.Feedback.ActualSplitDeterminants
+import CriticalEmbedding.Feedback.ActualMirror
 import CriticalEmbedding.Feedback.ActualDensityTests
 import CriticalEmbedding.Feedback.ActualUnionPalette
 
@@ -570,6 +573,65 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                         (baseWidth:ℝ) ≤ 1 ∧
                         (∀ y : ℝ, y = blockExponent stage ∨ y = blockExponent stage+2*par.β →
                           Real.sqrt (site.amplitude^y) ≤ baseWidth) ∧
+                        (let mirror := registeredMirrorWeight U
+                         ∃ key : Fin mirror.weight.count → Fin U.weight.count,
+                           let twinPhase := chargedPhaseRegister (site:=site) (src ∘ key) other
+                           let twinWave := chargedWaveRegister mirror.weight.count d₀ later
+                           let twinSite := site.withMaterialPhases twinPhase twinWave
+                           (∀ a : Fin mirror.weight.count,
+                             twinPhase (Sum.inl a.val) = phase (Sum.inl (key a).val) ∧
+                             twinWave (Sum.inl a.val) = wave (Sum.inl (key a).val)) ∧
+                           ∃ P : MixedPrimaryCover twinSite mirror,
+                             E₀.ChargedBufferedLayout R P (src ∘ key) (geo ∘ key) (groups ∘ key) ∧
+                             (∀ a, P.body a ⊆ Metric.closedBall (geo (key a)).2.1
+                               (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β)))) ∧
+                             P.countRate = cost.primaryCount.coefficient ∧
+                             (P.loss:ℝ) = (cost.primaryCount.loss:ℝ)*(par.β+par.η) ∧
+                             (∀ j : Fin 3, ∀ y : ℝ, y = blockExponent stage ∨ y = blockExponent stage+2*par.β →
+                               ∀ o z, z ∈ site.obs o →
+                               let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr
+                                 (Real.rpow_pos_of_pos site.positive _)⟩
+                               twinSite.observedVelocityWindow mirror o (quarticFeedbackSourceOrder grade depth j) w
+                                 cost.primary (par.β+par.η) 0 z) ∧
+                             RegisteredMirrorFirst (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+                               site twinPhase twinWave stage grade rates cost U) ∧
+                        RegisteredTiltFirst (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+                          site stage grade rates cost U ∧
+                        (∀ a b : ℝ, |a| ≤ 1 → |b| ≤ 1 →
+                         let mirror := registeredTiltWeight U a b
+                         ∃ key : Fin mirror.weight.count → Fin U.weight.count,
+                           key = registeredTiltKey U a b ∧
+                           let twinPhase := chargedPhaseRegister (site:=site) (src ∘ key) other
+                           let twinWave := chargedWaveRegister mirror.weight.count d₀ later
+                           let twinSite := site.withMaterialPhases twinPhase twinWave
+                           (∀ a : Fin mirror.weight.count,
+                             twinPhase (Sum.inl a.val) = phase (Sum.inl (key a).val) ∧
+                             twinWave (Sum.inl a.val) = wave (Sum.inl (key a).val)) ∧
+                           ∃ P : MixedPrimaryCover twinSite mirror,
+                             E₀.ChargedBufferedLayout R P (src ∘ key) (geo ∘ key) (groups ∘ key) ∧
+                             (∀ a, P.body a ⊆ Metric.closedBall (geo (key a)).2.1
+                               (Real.sqrt (n:ℝ)*((d₀:ℝ)*(2/site.amplitude^par.β)))) ∧
+                             P.countRate = cost.primaryCount.coefficient ∧
+                             (P.loss:ℝ) = (cost.primaryCount.loss:ℝ)*(par.β+par.η) ∧
+                             (∀ j : Fin 3, ∀ y : ℝ, y = blockExponent stage ∨ y = blockExponent stage+2*par.β →
+                               ∀ o z, z ∈ site.obs o →
+                               let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr
+                                 (Real.rpow_pos_of_pos site.positive _)⟩
+                               twinSite.observedVelocityWindow mirror o (quarticFeedbackSourceOrder grade depth j) w
+                                 cost.primary (par.β+par.η) 0 z) ∧
+                             (∀ o z, z ∈ site.obs o →
+                               twinSite.observedVelocityWindow mirror o (quarticFeedbackOrder grade depth) baseWidth
+                                 (registeredSplitHalf cost.primary) (par.β+par.η) 0 z) ∧
+                             (∀ direction : Fin mirror.weight.count → M → ℝ,
+                               (∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (direction j)) →
+                               ∃ rad : ℝ, 0 < rad ∧ ∀ t : ℝ, |t| ≤ rad →
+                                 let perturbed := registeredSplitPhase twinPhase direction t
+                                 let live := site.withMaterialPhases perturbed twinWave
+                                 ∀ o : (↥data.indices), ∀ z ∈ site.obs o,
+                                   ∀ m ≤ quarticFeedbackOrder grade depth, ∀ w : Pos, (w:ℝ) ≤ baseWidth →
+                                     live.observedVelocityWindow mirror o m w cost.primary (par.β+par.η) 0 z) ∧
+                             RegisteredTiltSplit site U a b src other later d₀ (quarticFeedbackOrder grade depth)
+                               baseWidth cost.primary (par.β+par.η)) ∧
                         ∀ o : (↥data.indices) → X, ∃ box : Finset (Fin n → ℤ),
                         ∃ enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
                           gridCardinalStencil (nativeChart (site.chart a) (o a) baseWidth x) ⊆ box,
@@ -1111,7 +1173,63 @@ theorem RegisteredRadialData.renewed_hermite_grid
       elected other later
     refine ⟨src,?_⟩
     intro phase₁ observed grade depth reply cost rates geo groups
-    refine ⟨means,velocity,cover,held,reach,nodes,active,amount,loss,oneBase,roots,?_⟩
+    obtain ⟨Ksupport,_,readSupport⟩ := actualFields
+    have rightSupport := (readSupport bank R E₀ (fun y => (trace y).1)).1
+    have floorSupport := RegisteredFailedStage.radial_slow_floor failed smooth slopePos slopeOne par
+      geometry phase wave sourceHere
+    have narrow : (baseWidth:ℝ) ≤ v :=
+      (charged.2.2.1.registered_width.2.2.2 (blockExponent stage) (Or.inl rfl)).1
+    obtain ⟨Q,amount₀,loss₀,prior,layout₀,reach₀,_⟩ :=
+      E₀.registered_return_native_reach R order (p stage) 0 count₀ (slots stage) scalar par band
+        site.small step rfl v ((roots x band).trans narrow) bumps widthSmall (fun i => counts i.val)
+        (fun i => (mass i.val).1) quote.«λ» value rp (fun i => (mass i.val).2.1)
+        (bands order x band) atoms prim F masked u (weight:=weightL) (K:=Ksupport) hα
+        (fun i => rightSupport i.val)
+        (fun i z hz => floorSupport (own i.val) z ((receipts i.val).2.2.1 hz))
+        (fun _ _ => le_rfl) other later
+    let top := quarticFeedbackOrder grade depth
+    have highest := velocity.2 top top (blockExponent stage) (Or.inl rfl)
+      (Or.inl (Nat.le_add_right _ (spatialLoss stage)))
+    have paired :=
+      E₀.registered_pairwise_velocity R U rfl rfl
+        (registered_mirror_lattice_smooth atoms fresh (fun _ => (d₀:ℝ)^2))
+        src prior geo groups other later d₀ cover held Q layout₀ par
+        ((by decide : 0 < 7).trans_le data.h7) grade (3 * registeredAtlasMeshPrice atlas geometry)
+        count₀ (slots stage) (costs stage) d power reply.pre reply.mass reply.intensity
+        reply.shape reply.frequency amount₀ loss₀ highest
+    refine ⟨means,velocity,cover,held,reach,nodes,active,amount,loss,oneBase,roots,?_,?_,?_,?_⟩
+    · intro mirror
+      obtain ⟨key,twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ :=
+        (paired (registeredMirrorPair U) (registered_mirror_pair_units U)).2.1
+      refine ⟨key,?_⟩
+      intro twinPhase twinWave twinSite
+      refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity,?_⟩
+      · intro a
+        rw [bodies a]
+        exact reach₀ (key a)
+      exact registered_mirror_acquire (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+        site stage grade rates cost atoms fresh (fun _ => (d₀:ℝ)^2)
+        means.2.2.2.2.1 means.2.2.2.2.2.1 means.2.2.2.2.2.2 twinPhase twinWave
+    · exact registered_tilt_acquire (q:=criticalDim n-n) (registeredMaterialTensor n) dual basis
+        site stage grade rates cost atoms fresh (fun _ => (d₀:ℝ)^2)
+        means.2.2.2.2.1 means.2.2.2.2.2.1 means.2.2.2.2.2.2
+    · intro a b ha hb twin
+      obtain ⟨key,indexed,unshifted,reserved⟩ :=
+        (paired (registeredTiltPair U a b) (registered_tilt_pair_units U a b ha hb)).2.2
+      have exactKey : key = registeredTiltKey U a b := funext fun l => Fin.ext (indexed l)
+      have halfPaid := reserved ((by decide : 2 ≤ 7).trans data.h7)
+      obtain ⟨twinLetters,P,twinLayout,bodies,twinCount,twinLoss,twinVelocity⟩ := unshifted
+      refine ⟨key,exactKey,?_⟩
+      intro twinPhase twinWave twinSite
+      refine ⟨twinLetters,P,twinLayout,?_,twinCount,twinLoss,twinVelocity,halfPaid,?_,?_⟩
+      · intro l
+        rw [bodies l]
+        exact reach₀ (key l)
+      · exact registered_split_paid site twin rfl twinPhase twinWave top baseWidth oneBase
+          cost.primary (par.β+par.η) halfPaid
+      rw [exactKey] at halfPaid
+      exact registered_tilt_split site U a b src other later d₀ top baseWidth oneBase
+        cost.primary (par.β+par.η) halfPaid
     intro origins
     obtain ⟨box,enough,inside,contained,all⟩ := grids origins
     refine ⟨box,enough,?_⟩
@@ -1142,8 +1260,6 @@ theorem RegisteredRadialData.renewed_hermite_grid
       dsimp only [order₁]
       rw [gradeEq]
       exact bought
-    have narrow : (baseWidth:ℝ) ≤ v :=
-      (charged.2.2.1.registered_width.2.2.2 (blockExponent stage) (Or.inl rfl)).1
     have vNN : 0 ≤ value := by
       have rr : 0 < r := hδ.trans_le small
       have val : 0 < quote.gaussianValue := quote.numbers.2.2.2.2.2.2.2.2.2.1
@@ -1152,10 +1268,6 @@ theorem RegisteredRadialData.renewed_hermite_grid
     have orderBound := registered_radial_order_bounds n stage grade
     have pBound : p stage ≤ J :=
       (Nat.le_add_left (p stage) (observer stage)).trans ((Nat.le_add_right _ 5).trans orderBound.1)
-    obtain ⟨Ksupport,_,readSupport⟩ := actualFields
-    have rightSupport := (readSupport bank R E₀ (fun y => (trace y).1)).1
-    have floorSupport := RegisteredFailedStage.radial_slow_floor failed smooth slopePos slopeOne par
-      geometry phase wave sourceHere
     have scale : (v:ℝ) = 33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 := by
       simpa only [show (1+32:ℝ)=33 by norm_num] using charged.2.2.1.registered_width.1
     have widths (y : M) : E₀.width y = 16*(v:ℝ) := by

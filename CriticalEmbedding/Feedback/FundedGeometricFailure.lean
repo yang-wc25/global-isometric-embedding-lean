@@ -68,8 +68,10 @@ def FundedDifferentialViolation (site : MixedPhysicalSite Key idx n M) {cnt : �
 
 /-- An actual blocked execution with both solves on the same rooms.
 The two zeroth order movement tests have been discharged. -/
-def FundedGeometricFailureAt
+def FundedGeometricChargedAt
     (booked : ℕ → (ℕ → ℕ → ℝ) → Prop)
+    (funded : ℕ → (M → Y) → {v : ℝ // 0 < v} → ℝ →
+      (rooms : Finset M) → (↥rooms → idx) → (↥rooms → ℝ) → Prop)
     (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
   let geometry := spatialObservedPriceGeometry ag
@@ -149,7 +151,7 @@ def FundedGeometricFailureAt
           (∃ J₀ : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J₀ ∧
             ∃ high : ℕ → ℕ → ℝ, (∀ m₀ d, 0 ≤ high m₀ d) ∧
             booked J₀ high ∧ ∃ fullPrice : ↥rooms → ℝ,
-            μ * (1 + ∑ l, |fullPrice l|)^(J₀+1) < 1 ∧ ∀ l,
+            funded J₀ Fstar s μ rooms chart fullPrice ∧ ∀ l,
               FundedShapeLow (N l).domain (site.obs (chart l)) μ
                 (nativeReferenceMap ag c s Fstar (chart l))
                 (nativeReferenceMap ag c s site.reference (chart l)) ∧
@@ -203,6 +205,14 @@ def FundedGeometricFailureAt
                 (FundedMetricReceipt q ag g j rowBound r m (plan.seed r) t (target:ℝ) →
                   FundedMetricEscape j site r m (plan.seed r) chart part N g rowBound (P.β+P.η) price))
 
+def FundedGeometricFailureAt
+    (booked : ℕ → (ℕ → ℕ → ℝ) → Prop)
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
+  FundedGeometricChargedAt (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
+    rowBound origin booked (fun J₀ _ _ μ _ _ fullPrice ↦ μ * (1 + ∑ l, |fullPrice l|)^(J₀+1) < 1)
+    plan blocks r t target tag src
+
 def FundedGeometricFailure
     (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
@@ -211,13 +221,18 @@ def FundedGeometricFailure
 
 /-- The first room solves the demand, the second solves the negative Gram
 of that very answer. All row data are retained, including their germs. -/
-theorem SelectedGridFailureWithRows.actual_priced_violation
+theorem SelectedGridFailureWithRows.actual_charged_violation
     (booked : ℕ → (ℕ → ℕ → ℝ) → Prop)
+    (funded : ℕ → (M → Y) → {v : ℝ // 0 < v} → ℝ →
+      (rooms : Finset M) → (↥rooms → idx) → (↥rooms → ℝ) → Prop)
     (rowsAt : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
     (readRows : ∀ Fstar s μ, rowsAt Fstar s μ guard rowBound →
       ∃ J₀ : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J₀ ∧
       ∃ high : ℕ → ℕ → ℝ, (∀ m₀ d, 0 ≤ high m₀ d) ∧ booked J₀ high ∧
-        Endpoint.FundedPowerRows ag j q J₀ high Fstar s μ guard rowBound)
+        ∃ (rooms : Finset M) (chart : ↥rooms → idx) (fullPrice : ↥rooms → ℝ),
+        funded J₀ Fstar s μ rooms chart fullPrice ∧
+        μ * (1 + ∑ l, |fullPrice l|)^(J₀+1) < 1 ∧
+        Endpoint.FundedNormalInverseRows ag j q Fstar s μ guard rowBound J₀ high rooms chart fullPrice)
     (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
     (failed : SelectedGridFailureWithRows (q:=q) j dual basis ag collar g h7 heightMap chord gap
@@ -226,9 +241,9 @@ theorem SelectedGridFailureWithRows.actual_priced_violation
     (reserve : fundedOwnerPrice ag j r rowBound ≤ (k:ℝ))
     (hk : 1 ≤ k)
     (cut : t ≤ (fundedFourthValueLimit rowBound ‖integerFeedbackStressRead j‖ (plan.seed r):ℝ)) :
-    FundedGeometricFailureAt (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
-      rowBound origin booked plan blocks r t target tag src := by
-  unfold FundedGeometricFailureAt
+    FundedGeometricChargedAt (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
+      rowBound origin booked funded plan blocks r t target tag src := by
+  unfold FundedGeometricChargedAt
   classical
   intro geometry grade rates sampling book K fee depth windows
   obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,entryRows,hs,budget,bounded,reader,
@@ -237,9 +252,9 @@ theorem SelectedGridFailureWithRows.actual_priced_violation
   let c := origin blocks h Fstar s μ
   have buffer := physicalUniformThreshold_buffer ag blocks.block budget guard hg r p.positive
     (small.trans (finiteExitCap_le_uniform ag blocks budget guard hg r)) p.width_pos p.width_le_one
-  obtain ⟨J₀,prepaid,high,nn,early,power⟩ := readRows Fstar s μ entryRows
-  have rows := power.toInverse prepaid nn
-  obtain ⟨rooms,chart,fullPrice,cheap,installed⟩ := power
+  obtain ⟨J₀,prepaid,high,nn,early,rooms,chart,fullPrice,chargedAt,cheap,installed⟩ :=
+    readRows Fstar s μ entryRows
+  have rows := installed.toInverse prepaid nn cheap
   obtain ⟨part,total,inside,atRoom⟩ :=
     installed.at_reached_priced_sites (κ:=Key) blocks g smooth hμ hμ₁ hg
   let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
@@ -333,7 +348,7 @@ theorem SelectedGridFailureWithRows.actual_priced_violation
   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
     gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,
-    ⟨J₀,prepaid,high,nn,early,fullPrice,cheap,fun l ↦
+    ⟨J₀,prepaid,high,nn,early,fullPrice,chargedAt,fun l ↦
       ⟨(saved l).1.1,(saved l).1.2,observedFirst l,
         FundedObservedFirstPrice.power_bound l (observedFirst l) hμ hμ₁ (nn _ _) cheap,stable l⟩⟩,
     fun l ↦ ⟨(info l).1,(info l).2.1,fun x hx ↦ ((info l).2.2.2 x hx).1,(first l).1⟩,
@@ -429,6 +444,33 @@ theorem SelectedGridFailureWithRows.actual_priced_violation
       (fun l ↦ (info l).1) (fun l ↦ (info l).2.2.1) (fun l ↦ (info l).2.1)
       (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) quote rfl second totalFourth
     exact Or.inr (Or.inr ⟨lost,witness,velocity,motion velocity⟩)
+
+#print axioms SelectedGridFailureWithRows.actual_charged_violation
+
+theorem SelectedGridFailureWithRows.actual_priced_violation
+    (booked : ℕ → (ℕ → ℕ → ℝ) → Prop)
+    (rowsAt : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
+    (readRows : ∀ Fstar s μ, rowsAt Fstar s μ guard rowBound →
+      ∃ J₀ : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J₀ ∧
+      ∃ high : ℕ → ℕ → ℝ, (∀ m₀ d, 0 ≤ high m₀ d) ∧ booked J₀ high ∧
+        Endpoint.FundedPowerRows ag j q J₀ high Fstar s μ guard rowBound)
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
+    (failed : SelectedGridFailureWithRows (q:=q) j dual basis ag collar g h7 heightMap chord gap
+      L α guard hg rowBound origin plan blocks r t target tag src rowsAt)
+    {k : ℕ} (bought : FundedAllMeansPaid (n:=n) r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r))
+    (reserve : fundedOwnerPrice ag j r rowBound ≤ (k:ℝ))
+    (hk : 1 ≤ k)
+    (cut : t ≤ (fundedFourthValueLimit rowBound ‖integerFeedbackStressRead j‖ (plan.seed r):ℝ)) :
+    FundedGeometricFailureAt (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
+      rowBound origin booked plan blocks r t target tag src := by
+  refine SelectedGridFailureWithRows.actual_charged_violation (q:=q) j dual basis ag collar
+    g h7 heightMap chord gap L α guard hg rowBound origin booked
+    (fun J₀ _ _ μ _ _ fullPrice ↦ μ * (1 + ∑ l, |fullPrice l|)^(J₀+1) < 1)
+    rowsAt ?_ plan blocks r t target tag src failed bought reserve hk cut
+  intro Fstar s μ entered
+  obtain ⟨J₀,prepaid,high,nn,early,rooms,chart,fullPrice,cheap,installed⟩ := readRows Fstar s μ entered
+  exact ⟨J₀,prepaid,high,nn,early,rooms,chart,fullPrice,cheap,cheap,installed⟩
 
 #print axioms SelectedGridFailureWithRows.actual_priced_violation
 

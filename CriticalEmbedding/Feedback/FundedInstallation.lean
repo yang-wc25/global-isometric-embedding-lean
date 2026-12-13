@@ -206,9 +206,16 @@ variable (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n)
   (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
   (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
 
-/-- Fix the origin rule before the budget is returned, but allow it to
-read the very map and scales of the installation. -/
-def SpatialGridPriceBook.FailedWithRows
+/-- The optional receipt concerns this exact reached state. A repeated
+step at grade zero remains possible. -/
+abbrev FundedStartBound (later : Bool) (plan : SpatialGridPriceBook) (r : ℕ)
+    (h : ℝ) (hp : 0 < h) (small : h < 1) (p : PhysicalIterationState (n:=n) (M:=M)) : Prop :=
+  match later with
+  | false => p.amplitude ≤ h
+  | true => p.amplitude ≤ h ∧
+      (1 ≤ ((plan.seed r).meanError 0:ℝ) → r = 0 → p ≠ PhysicalIterationState.first h hp small)
+
+abbrev SpatialGridPriceBook.FailedWithState (later : Bool)
     (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
     (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
     (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
@@ -239,7 +246,7 @@ def SpatialGridPriceBook.FailedWithRows
       let sys := finiteExitSystem ag c s hs blocks.block g Fstar σ β limitAt guard
       let record := ExecutedQuarticWeights ag c s hs blocks.block g Fstar σ K fee β
       ∃ p, sys.Reached record (PhysicalIterationState.first h hp hsmall) r p ∧
-        sys.standard r p ∧ p.amplitude ≤ h ∧ p.amplitude ≤ limitAt r ∧
+        sys.standard r p ∧ FundedStartBound later plan r h hp hsmall p ∧ p.amplitude ≤ limitAt r ∧
         limitAt r ≤ t ∧ ‖p.low ag c s‖ < guard ∧
         PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r (allQuarticOrders blocks depth r) p ∧
         QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p ∧
@@ -254,6 +261,22 @@ def SpatialGridPriceBook.FailedWithRows
             cover.countRate ≤ (plan.seed r).primaryCount.coefficient ∧
             Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m (plan.inverse r) (plan.seed r)
               box primary.selected cover)
+
+/-- Fix the origin rule before the budget is returned, but allow it to
+read the very map and scales of the installation. -/
+def SpatialGridPriceBook.FailedWithRows
+    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
+    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
+  SpatialGridPriceBook.FailedWithState (q:=q) j dual basis ag geometry collar
+    g h7 heightMap chord gap L α guard hg rowBound false origin plan blocks r t roomRows
+
+def SpatialGridPriceBook.FailedWithLaterRows
+    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
+    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
+  SpatialGridPriceBook.FailedWithState (q:=q) j dual basis ag geometry collar
+    g h7 heightMap chord gap L α guard hg rowBound true origin plan blocks r t roomRows
 
 def SpatialGridPriceBook.FailedOn
     (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)

@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.FundedOwnerSelection
+import CriticalEmbedding.Feedback.FundedKernelSelection
 import CriticalEmbedding.Feedback.ActualPaidPalette
 import CriticalEmbedding.Feedback.AffineReturnWindows
 import CriticalEmbedding.Feedback.DoubleWindowGrowth
