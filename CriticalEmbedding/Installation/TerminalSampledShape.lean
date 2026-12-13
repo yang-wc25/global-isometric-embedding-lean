@@ -2095,6 +2095,8 @@ theorem native_performed_full_normal_shape_recovery
 
 #print axioms native_performed_full_normal_shape_recovery
 
+open CriticalEmbedding.Installation.DonorGramJets (nativeScale)
+
 /-- The compact interval belongs to the held coefficient before any terminal
 waveform is selected.  The same price applies to every admissible gain field. -/
 theorem exists_native_held_inverse_jet_price (J : ℕ) (C B : ℝ) (large : 1 ≤ C) :
@@ -2111,8 +2113,8 @@ private theorem native_terminal_linear_jet_price {E F : Type*} [NormedAddCommGro
   intro k hk y hy
   have h := L.norm_iteratedFDeriv_comp_left (jets.1.contDiffAt (opened.mem_nhds (seen hy)))
     (by exact_mod_cast hk : (k:ℕ∞ω) ≤ J)
-  have paid : ‖iteratedFDeriv ℝ k g y‖ ≤ b := by simpa only [one_pow,one_mul] using jets.2.2 k hk y hy
-  simpa only [one_pow,one_mul] using h.trans (mul_le_mul_of_nonneg_left paid (norm_nonneg L))
+  have paid : ‖iteratedFDeriv ℝ k g y‖ ≤ b := by simpa only [DonorGramJets.nativeScale,one_pow,one_mul] using jets.2.2 k hk y hy
+  simpa only [DonorGramJets.nativeScale,one_pow,one_mul] using h.trans (mul_le_mul_of_nonneg_left paid (norm_nonneg L))
 
 /-- Post-composition reads both tangent slots of the original tensor. -/
 private theorem native_terminal_tensor_jet_price {k l J : ℕ} {O S : Set (Eu n)} (op : IsOpen O) (sub : S ⊆ O)
@@ -2136,9 +2138,9 @@ private theorem native_terminal_jet_sum {E : Type*} [NormedAddCommGroup E] [Norm
   intro k hk y hy
   have order : (k:ℕ∞ω) ≤ J := by exact_mod_cast hk
   rw [iteratedFDeriv_fun_sum_apply (fun i _ => ((jets i).1.contDiffAt (op.mem_nhds (sub hy))).of_le order)]
-  simp only [one_pow,one_mul]
+  simp only [DonorGramJets.nativeScale,one_pow,one_mul]
   exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => by
-    simpa only [one_pow,one_mul] using (jets i).2.2 k hk y hy)
+    simpa only [DonorGramJets.nativeScale,one_pow,one_mul] using (jets i).2.2 k hk y hy)
 
 /-- The synthesis bill is fixed by the order, the held strength and the two
 material ceilings. Its formula contains no realized window or label type. -/
@@ -2199,10 +2201,13 @@ theorem native_terminal_synthesis_jet_budget {n k q J : ℕ} (C cut read : ℝ)
       simpa only [col,terminalCarrierColumn,e,EuclideanSpace.basisFun_apply] using eq
     change terminalCarrierFrame w fr y (inner ℝ e v • ((fr.gain w.C i y)⁻¹ • e)) =
       v i • ((fr.gain w.C i y)⁻¹ • ((fr.gain w.C i y)⁻¹ • col i y))
-    rw [column,EuclideanSpace.basisFun_inner]
-    simp only [map_smul,smul_smul]
-    congr 1
-    field_simp [gainPos.ne']
+    have cancel (x : Eu k) :
+        (fr.gain w.C i y)⁻¹ • (fr.gain w.C i y • x) = x := by
+      rw [smul_smul,inv_mul_cancel₀ gainPos.ne',one_smul]
+    have coeff : inner ℝ e v = v i := by
+      simpa only [e] using EuclideanSpace.basisFun_inner v i
+    rw [column,coeff]
+    simp only [map_smul,cancel]
   refine ⟨total.1.congr (fun _ hy => same hy),total.2.1,?_⟩
   intro j hj y hy
   rw [((same.eventuallyEq_of_mem (op.mem_nhds (sub hy))).iteratedFDeriv ℝ j).eq_of_nhds]
@@ -2336,7 +2341,7 @@ private theorem native_terminal_phase_covector_price (J : ℕ) (K Ω : Set (Eu n
   refine ⟨diff.of_le (by simp),hP,?_⟩
   intro j hj y hy
   obtain ⟨z,hz,rfl⟩ := hy
-  simpa only [one_pow,one_mul,Nat.add_zero] using price () j hj _ (seen hz)
+  simpa only [DonorGramJets.nativeScale,one_pow,one_mul,Nat.add_zero] using price () j hj _ (seen hz)
 
 /-- The room price depends on its original compact phase data, held strength and purchased
 reader and radial ceilings. Every use of the price supplies the displayed regularity. -/
@@ -9466,29 +9471,11 @@ section FrozenFundedCells
 open scoped Matrix.Norms.Elementwise
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open GlobalEmbedding.Upgrade SignedPencilScratch CriticalEmbedding.ThirdBatch06 Module
-variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
-  [FiniteDimensional ℝ Fibre] (jg : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
-local notation:max "coreCols" Bg:arg =>
-  (fun (l : OldLine n) (s₀ : M × ℝ) => energyColumnOperator (Bg s₀ l))
 local notation "CoreMark" => HeldChartMark Model (n/20)
 
-variable {GReg GLab GDon GCopy GS GF : Type*} [Fintype GLab] [Fintype GDon] [Fintype GCopy]
-  [NormedAddCommGroup GS] [InnerProductSpace ℝ GS] [FiniteDimensional ℝ GS]
-  [NormedAddCommGroup GF] [InnerProductSpace ℝ GF] [FiniteDimensional ℝ GF]
-  {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
-local notation "GBChart" => Fin (Module.finrank ℝ (OldLine n → FourEnergy →L[ℝ] Amb)) → ℝ
-local notation:max "GBaccepted" T:arg i:arg pr:arg G₀:arg a:arg =>
-  nativeExactRegisteredAt (Reg:=GReg) (Lab:=GLab) (Donor:=GDon) (Copy:=GCopy) (S:=GS) (F:=GF)
-    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
-    «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε sf T i pr G₀ a
-local notation:max "GBunits" B₁:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
-  (f:=f) (lo:=lowerₚ) (hi:=upperₚ) g radius₁ B₁
-local notation:max "earlyRead" B₁:arg sp:arg p:arg mk:arg nm:arg fr:arg hx:arg =>
-  native_room_marked_operator («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
-    (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-    (B:=B₁) (spray:=sp) (q:=p) jg mk nm fr hx
-
 section SpentRoomHistory
+variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
+  [FiniteDimensional ℝ Fibre] (jg : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 variable {I : ∀ i:Tg.ids,Finset (↥(Tg.K i))} {W : ∀ i,↥(I i)→Set (HeldChartMark (CriticalEmbedding.E n) (n/20))}
   (subK : ∀ i l,W i l⊆Tg.K i)
   (gm : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (coords : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -10563,12 +10550,12 @@ open CriticalEmbedding.Endpoint.GaussianPrimary in
 private theorem native_single_ground_profile {c:ℕ} (size:c=1)
     {p:PolynomialMark (Fin c) n (criticalDim n)} {q:PolynomialMark (Fin 1) n (criticalDim n)}
     (coord coord':Fin n→Model→L[ℝ]ℝ) (g:Fin c→ℕ) (g':Fin 1→ℕ)
-    (m:Fin c→Fin n→ℕ) (m':Fin 1→Fin n→ℕ) {χ ψ:Model→ℝ} (cutoff:χ=ψ)
+    (m:Fin c→Fin n→ℕ) (m':Fin 1→Fin n→ℕ) {χ otherCut:Model→ℝ} (cutoff:χ=otherCut)
     (old:∀ j,g j=0 ∧ ∀ l,m j l=0) (ground:∀ j,g' j=0 ∧ ∀ l,m' j l=0)
     (damp:p.damping=q.damping) (chirp:p.chirp=q.chirp)
     (slots:∀ j,p.realCoeff j=q.realCoeff 0 ∧ p.imagCoeff j=q.imagCoeff 0)
     (im:Bool) (ρ:ℝ) :
-    growingPrimaryProfile p χ coord g m true im ρ=growingPrimaryProfile q ψ coord' g' m' true im ρ := by
+    growingPrimaryProfile p χ coord g m true im ρ=growingPrimaryProfile q otherCut coord' g' m' true im ρ := by
   subst c
   have re : p.realCoeff=q.realCoeff := by
     funext j
@@ -12836,6 +12823,27 @@ abbrev native_funded_room_prepaid_positive_span
 #print axioms native_funded_room_prepaid_positive_span
 
 end PhysicalRoomMenus
+
+variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
+  [FiniteDimensional ℝ Fibre] (jg : Fibre ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+local notation:max "coreCols" Bg:arg =>
+  (fun (l : OldLine n) (s₀ : M × ℝ) => energyColumnOperator (Bg s₀ l))
+
+variable {GReg GLab GDon GCopy GS GF : Type*} [Fintype GLab] [Fintype GDon] [Fintype GCopy]
+  [NormedAddCommGroup GS] [InnerProductSpace ℝ GS] [FiniteDimensional ℝ GS]
+  [NormedAddCommGroup GF] [InnerProductSpace ℝ GF] [FiniteDimensional ℝ GF]
+  {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
+local notation "GBChart" => Fin (Module.finrank ℝ (OldLine n → FourEnergy →L[ℝ] Amb)) → ℝ
+local notation:max "GBaccepted" T:arg i:arg pr:arg G₀:arg a:arg =>
+  nativeExactRegisteredAt (Reg:=GReg) (Lab:=GLab) (Donor:=GDon) (Copy:=GCopy) (S:=GS) (F:=GF)
+    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+    «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε sf T i pr G₀ a
+local notation:max "GBunits" B₁:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+  (f:=f) (lo:=lowerₚ) (hi:=upperₚ) g radius₁ B₁
+local notation:max "earlyRead" B₁:arg sp:arg p:arg mk:arg nm:arg fr:arg hx:arg =>
+  native_room_marked_operator («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
+    (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (B:=B₁) (spray:=sp) (q:=p) jg mk nm fr hx
 
 include b rawSmooth hh in
 /-- Elect the grouped cells and realize their funded history with the physical cutoff
