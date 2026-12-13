@@ -1,0 +1,462 @@
+diff --git a/CriticalEmbedding/Feedback/FundedKernelBound.lean b/CriticalEmbedding/Feedback/FundedKernelBound.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedKernelBound.lean
+@@ -0,0 +1,94 @@
++import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open scoped InnerProductSpace
++
++section FundedKernelBound
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 1800000
++set_option synthInstance.maxHeartbeats 150000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
++  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
++  [NormedAddCommGroup Z] [NormedSpace ℝ Z]
++
++/-- Orthogonal projection onto the raised transpose range gives a
++representative of the same constraint with a controlled norm. -/
++theorem funded_transpose_representative (a : Y →L[ℝ] StrongDual ℝ X)
++    {K : ℝ} (hK : 0 ≤ K) (lower : ∀ u, ‖u‖ ≤ K * ‖a.flip u‖) (v : Y) :
++    ∃ p : Y, a (v-p) = 0 ∧ ‖p‖ ≤ K * ‖a v‖ := by
++  let T : X →L[ℝ] Y :=
++    (InnerProductSpace.toDual ℝ Y).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp a.flip
++  have dual (u : X) (w : Y) : inner ℝ (T u) w = a w u := by
++    change inner ℝ ((InnerProductSpace.toDual ℝ Y).symm (a.flip u)) w = (a.flip u) w
++    exact InnerProductSpace.toDual_symm_apply
++  let p := T.range.starProjection v
++  have mem : p ∈ T.range := Submodule.starProjection_apply_mem _ _
++  refine ⟨p,?_,?_⟩
++  · apply ContinuousLinearMap.ext
++    intro u
++    change a (v-p) u = 0
++    rw [← dual,real_inner_comm]
++    exact Submodule.starProjection_inner_eq_zero v (T u) (show T u ∈ T.range from ⟨u,rfl⟩)
++  by_cases zero : ‖p‖ = 0
++  · rw [zero]
++    exact mul_nonneg hK (norm_nonneg _)
++  have orth : inner ℝ (v-p) p = 0 :=
++    Submodule.starProjection_inner_eq_zero v p mem
++  rw [inner_sub_left,sub_eq_zero,real_inner_self_eq_norm_sq] at orth
++  obtain ⟨u,hu⟩ := mem
++  change T u = p at hu
++  have normT : ‖a.flip u‖ = ‖p‖ := by
++    rw [← hu]
++    change _ = ‖(InnerProductSpace.toDual ℝ Y).symm (a.flip u)‖
++    rw [LinearIsometryEquiv.norm_map]
++  have square : ‖p‖ ^ 2 = a v u := by
++    calc
++      _ = inner ℝ v p := orth.symm
++      _ = inner ℝ p v := real_inner_comm _ _
++      _ = a v u := by rw [← hu,dual]
++  apply le_of_mul_le_mul_right _ (lt_of_le_of_ne' (norm_nonneg p) zero)
++  calc
++    ‖p‖ * ‖p‖ = a v u := (sq ‖p‖).symm.trans square
++    _ ≤ ‖a v u‖ := by
++      rw [Real.norm_eq_abs]
++      exact le_abs_self _
++    _ ≤ ‖a v‖ * ‖u‖ := (a v).le_opNorm u
++    _ ≤ ‖a v‖ * (K * ‖p‖) := by
++      rw [← normT]
++      exact mul_le_mul_of_nonneg_left (lower u) (norm_nonneg _)
++    _ = K * ‖a v‖ * ‖p‖ := by ring
++
++/-- A kernel lower bound and the transpose lower bound give a joint
++lower bound on the entire source. The constant is dimension-free. -/
++theorem funded_joint_kernel_bound (a : Y →L[ℝ] StrongDual ℝ X) (b : Y →L[ℝ] Z)
++    {K : ℝ} (hK : 0 ≤ K) (price : ‖b‖ ≤ K) (lower : ∀ u, ‖u‖ ≤ K * ‖a.flip u‖)
++    (kernel : ∀ v, a v = 0 → ‖v‖ ≤ K * ‖b v‖) (v : Y) :
++    ‖v‖ ≤ (1+K)^3 * (‖a v‖ + ‖b v‖) := by
++  obtain ⟨p,zero,hp⟩ := funded_transpose_representative a hK lower v
++  have small : ‖b p‖ ≤ K * (K * ‖a v‖) :=
++    (b.le_opNorm p).trans (mul_le_mul price hp (norm_nonneg _) hK)
++  have residual : ‖b (v-p)‖ ≤ ‖b v‖ + K * (K * ‖a v‖) := by
++    rw [map_sub]
++    exact (norm_sub_le _ _).trans (add_le_add le_rfl small)
++  have coeff : K + K^3 ≤ (1+K)^3 := by
++    nlinarith only [hK,sq_nonneg K]
++  have coeff' := (le_add_of_nonneg_right (pow_nonneg hK 3)).trans coeff
++  calc
++    ‖v‖ ≤ ‖v-p‖ + ‖p‖ := by simpa only [sub_add_cancel] using norm_add_le (v-p) p
++    _ ≤ K * (‖b v‖ + K * (K * ‖a v‖)) + K * ‖a v‖ :=
++      add_le_add ((kernel _ zero).trans (mul_le_mul_of_nonneg_left residual hK)) hp
++    _ = (K + K^3) * ‖a v‖ + K * ‖b v‖ := by ring
++    _ ≤ (1+K)^3 * (‖a v‖ + ‖b v‖) := by
++      rw [mul_add]
++      exact add_le_add (mul_le_mul_of_nonneg_right coeff (norm_nonneg _))
++        (mul_le_mul_of_nonneg_right coeff' (norm_nonneg _))
++
++#print axioms funded_transpose_representative
++#print axioms funded_joint_kernel_bound
++
++end FundedKernelBound
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailInverse.lean b/CriticalEmbedding/Feedback/FundedTailInverse.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailInverse.lean
+@@ -0,0 +1,113 @@
++import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter
++open scoped ContDiff Topology
++
++section FundedTailInverse
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 3000000
++set_option synthInstance.maxHeartbeats 160000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++  [FiniteDimensional ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
++local notation "X" => E n
++local notation "PosReal" => {v : ℝ // 0 < v}
++
++/-- The bounded two-sided inverse graph is compact, even if the two
++spaces have different norms. All derivatives are priced on its projection. -/
++theorem exists_funded_inverse_derivative_bound (N : ℕ) (D C : ℝ) :
++    let f := fun L : V →L[ℝ] W ↦ L.inverse
++    ∃ A : ℝ, 0 < A ∧ ∀ L : V →L[ℝ] W, L.IsInvertible → ‖L‖ ≤ D → ‖L.inverse‖ ≤ C →
++      ∀ k ≤ N, ‖iteratedFDeriv ℝ k f L‖ ≤ A := by
++  classical
++  intro f
++  let S : Set ((V →L[ℝ] W) × (W →L[ℝ] V)) :=
++    (Metric.closedBall 0 D).prod (Metric.closedBall 0 C) ∩
++      {z | z.1.comp z.2 = ContinuousLinearMap.id ℝ W ∧
++           z.2.comp z.1 = ContinuousLinearMap.id ℝ V}
++  have p : Continuous (Prod.fst : (V →L[ℝ] W) × (W →L[ℝ] V) → (V →L[ℝ] W)) := continuous_fst
++  have q : Continuous (Prod.snd : (V →L[ℝ] W) × (W →L[ℝ] V) → (W →L[ℝ] V)) := continuous_snd
++  have closed : IsCompact S :=
++    ((isCompact_closedBall _ D).prod (isCompact_closedBall _ C)).inter_right
++      ((isClosed_eq (p.clm_comp q) continuous_const).inter
++        (isClosed_eq (q.clm_comp p) continuous_const))
++  let K := Prod.fst '' S
++  have compact : IsCompact K := closed.image p
++  have each (k : ℕ) : ∃ b : ℝ, ∀ L ∈ K, ‖iteratedFDeriv ℝ k f L‖ ≤ b := by
++    have regular : ContinuousOn (iteratedFDeriv ℝ k f) K := by
++      rintro L ⟨z,hz,rfl⟩
++      have inv : z.1.IsInvertible :=
++        ContinuousLinearMap.IsInvertible.of_inverse hz.2.1 hz.2.2
++      have smooth : ContDiffAt ℝ ∞ f z.1 := inv.contDiffAt_map_inverse
++      exact (smooth.continuousAt_iteratedFDeriv (by simp)).continuousWithinAt
++    have bounded : ContinuousOn (fun L ↦ ‖iteratedFDeriv ℝ k f L‖) K := by
++      with_unfolding_all
++        exact ContinuousOn.norm (f := iteratedFDeriv ℝ k f) (s := K) regular
++    obtain ⟨b,hb⟩ := compact.bddAbove_image (f := fun L ↦ ‖iteratedFDeriv ℝ k f L‖) bounded
++    exact ⟨b,fun L hL ↦ hb ⟨L,hL,rfl⟩⟩
++  choose b hb using each
++  obtain ⟨A,hA⟩ := (Set.finite_range (fun i : Fin (N+1) ↦ b i.val)).bddAbove
++  refine ⟨max 1 A,zero_lt_one.trans_le (le_max_left _ _),?_⟩
++  intro L inv left right k hk
++  have mem : L ∈ K := by
++    refine ⟨(L,L.inverse),⟨⟨?_,?_⟩,inv.self_comp_inverse,inv.inverse_comp_self⟩,rfl⟩
++    · simpa only [Metric.mem_closedBall,dist_zero_right] using left
++    · simpa only [Metric.mem_closedBall,dist_zero_right] using right
++  have bound : b k ≤ A := hA ⟨⟨k,Nat.lt_succ_of_le hk⟩,rfl⟩
++  exact (hb k L mem).trans (bound.trans (le_max_right _ _))
++
++/-- The inverse jet costs only the coefficient jet price and the sampled
++inverse norm. Its spatial scale is the original scale. -/
++theorem ForcingJet.exists_funded_inverse_price (N : ℕ) (D C : ℝ) :
++    ∃ K : ℝ, 0 ≤ K ∧ ∀ (ell : PosReal) (Ω Z : Set X) (L : X → V →L[ℝ] W),
++      IsOpen Ω → Z ⊆ Ω → ForcingJet N ell Ω Z L D →
++      (∀ x ∈ Ω, (L x).IsInvertible) → (∀ x ∈ Z, ‖(L x).inverse‖ ≤ C) →
++      ForcingJet N ell Ω Z (fun x ↦ (L x).inverse) K := by
++  let f := fun T : V →L[ℝ] W ↦ T.inverse
++  obtain ⟨A,hA,bound⟩ := exists_funded_inverse_derivative_bound (V:=V) (W:=W) N D C
++  obtain ⟨K,hK,buy⟩ := ForcingJet.exists_weighted_composition_price (n:=n) f N A D hA.le
++  refine ⟨K,hK,?_⟩
++  intro ell Ω Z L op inside jet inv price
++  have smooth : ContDiffOn ℝ ∞ (f ∘ L) Ω := by
++    intro x hx
++    have outer : ContDiffAt ℝ ∞ f (L x) := (inv x hx).contDiffAt_map_inverse
++    exact (outer.comp x (jet.smooth.contDiffAt (op.mem_nhds hx))).contDiffWithinAt
++  refine buy ell Ω Z L op inside jet.smooth smooth (fun i _ hi ↦ jet.budget.2.2 i hi) ?_
++  intro x hx
++  have normL : ‖L x‖ ≤ D := by
++    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
++      jet.budget.2.2 0 (Nat.zero_le N) x hx
++  exact ⟨(inv x (inside hx)).contDiffAt_map_inverse,
++    bound (L x) (inv x (inside hx)) normL (price x hx)⟩
++
++/-- Invertibility on the sampling set alone suffices after restricting
++the smooth domain to its open invertible locus. -/
++theorem ForcingJet.exists_funded_sampled_inverse_price (N : ℕ) (D C : ℝ) :
++    ∃ K : ℝ, 0 ≤ K ∧ ∀ (ell : PosReal) (Ω Z : Set X) (L : X → V →L[ℝ] W),
++      IsOpen Ω → Z ⊆ Ω → ForcingJet N ell Ω Z L D →
++      (∀ x ∈ Z, (L x).IsInvertible) → (∀ x ∈ Z, ‖(L x).inverse‖ ≤ C) →
++      ∃ O : Set X, IsOpen O ∧ Z ⊆ O ∧ O ⊆ Ω ∧ (∀ x ∈ O, (L x).IsInvertible) ∧
++        ForcingJet N ell O Z (fun x ↦ (L x).inverse) K := by
++  obtain ⟨K,hK,buy⟩ := ForcingJet.exists_funded_inverse_price (n:=n) (V:=V) (W:=W) N D C
++  refine ⟨K,hK,?_⟩
++  intro ell Ω Z L op inside jet inv price
++  let O : Set X := Ω ∩ {x | (L x).IsInvertible}
++  have openO : IsOpen O := jet.smooth.continuousOn.isOpen_inter_preimage op
++    ContinuousLinearMap.isOpen_setOfPred_isInvertible
++  have left : Z ⊆ O := fun x hx ↦ ⟨inside hx,inv x hx⟩
++  have right : O ⊆ Ω := fun _ hx ↦ hx.1
++  have valid : ∀ x ∈ O, (L x).IsInvertible := fun _ hx ↦ hx.2
++  have smaller : ForcingJet N ell O Z L D :=
++    ⟨jet.smooth.mono right,(jet.smooth.mono right).of_le (by simp),jet.budget.2.1,jet.budget.2.2⟩
++  exact ⟨O,openO,left,right,valid,buy ell O Z L openO left smaller valid price⟩
++
++#print axioms exists_funded_inverse_derivative_bound
++#print axioms ForcingJet.exists_funded_inverse_price
++#print axioms ForcingJet.exists_funded_sampled_inverse_price
++
++end FundedTailInverse
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailSystem.lean b/CriticalEmbedding/Feedback/FundedTailSystem.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailSystem.lean
+@@ -0,0 +1,163 @@
++import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Metric
++open scoped ContDiff Topology InnerProductSpace
++
++section FundedTailSystem
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4700000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {Y X S : Type*}
++  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
++  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
++  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
++
++abbrev FundedTailInputs (Y X S : Type*)
++    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup X] [NormedSpace ℝ X]
++    [NormedAddCommGroup S] [NormedSpace ℝ S] :=
++  (Y →L[ℝ] StrongDual ℝ X) × (Y →L[ℝ] StrongDual ℝ S) × (S →L[ℝ] StrongDual ℝ S)
++
++local notation "Inputs" => FundedTailInputs Y X S
++local notation "Primal" => (Y × X × S)
++local notation "Duals" => (StrongDual ℝ Y × StrongDual ℝ X × StrongDual ℝ S)
++
++/-- The first column is the tangent reading and the second is the raw
++Hessian reading. The metric acts on the stress slack only. -/
++def fundedTailSystem (P : Inputs) : Primal →L[ℝ] Duals :=
++  let v := ContinuousLinearMap.fst ℝ Y (X × S)
++  let z := ContinuousLinearMap.snd ℝ Y (X × S)
++  let u := (ContinuousLinearMap.fst ℝ X S).comp z
++  let t := (ContinuousLinearMap.snd ℝ X S).comp z
++  ((P.1.flip.comp u) + (P.2.1.flip.comp t)).prod
++    ((P.1.comp v).prod (P.2.1.comp v + P.2.2.comp t))
++
++theorem fundedTailSystem_apply (P : Inputs) (v : Y) (u : X) (t : S) :
++    fundedTailSystem P (v,u,t) =
++      (P.1.flip u + P.2.1.flip t, P.1 v, P.2.1 v + P.2.2 t) := rfl
++
++/-- In particular, making the system costs a single fixed linear map
++on the three input fields at every derivative order. -/
++def fundedTailAssembly : Inputs →L[ℝ] Primal →L[ℝ] Duals :=
++  LinearMap.toContinuousLinearMap
++    { toFun := fundedTailSystem
++      map_add' := by
++        intro P Q
++        apply ContinuousLinearMap.ext
++        rintro ⟨v,u,t⟩
++        ext <;> simp [fundedTailSystem_apply] <;> abel
++      map_smul' := by
++        intro a P
++        apply ContinuousLinearMap.ext
++        rintro ⟨v,u,t⟩
++        ext <;> simp [fundedTailSystem_apply,smul_add,mul_add] }
++
++private theorem fundedTail_finrank (U : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
++    [FiniteDimensional ℝ U] : Module.finrank ℝ (StrongDual ℝ U) = Module.finrank ℝ U := by
++  calc
++    _ = Module.finrank ℝ (Module.Dual ℝ U) :=
++      (LinearMap.toContinuousLinearMap : Module.Dual ℝ U ≃ₗ[ℝ] StrongDual ℝ U).symm.finrank_eq
++    _ = _ := Subspace.dual_finrank_eq
++
++/-- Testing the equilibrium equation against v first removes the
++metric slack. The two remaining equations separately kill v and u. -/
++theorem fundedTailSystem_invertible (P : Inputs)
++    (tangent : Injective P.1.flip)
++    (separate : ∀ v : Y, P.1 v = 0 → P.2.1 v = 0 → v = 0)
++    (positive : ∀ t : S, t ≠ 0 → 0 < P.2.2 t t) :
++    (fundedTailSystem P).IsInvertible := by
++  have inj : Injective (fundedTailSystem P) := by
++    apply (injective_iff_map_eq_zero (fundedTailSystem P)).2
++    rintro ⟨v,u,t⟩ zero
++    have balance : P.1.flip u + P.2.1.flip t = 0 := congrArg Prod.fst zero
++    have normal : P.1 v = 0 := congrArg (fun x : Duals ↦ x.2.1) zero
++    have test : P.2.1 v + P.2.2 t = 0 := congrArg (fun x : Duals ↦ x.2.2) zero
++    have orth : P.1 v u + P.2.1 v t = 0 :=
++      congrArg (fun f : StrongDual ℝ Y ↦ f v) balance
++    rw [normal,ContinuousLinearMap.zero_apply,zero_add] at orth
++    have energy : P.2.1 v t + P.2.2 t t = 0 :=
++      congrArg (fun f : StrongDual ℝ S ↦ f t) test
++    rw [orth,zero_add] at energy
++    have ht : t = 0 := by
++      by_contra ne
++      exact (ne_of_gt (positive t ne)) energy
++    rw [ht,map_zero,add_zero] at balance test
++    have hu : u = 0 := tangent (balance.trans (map_zero P.1.flip).symm)
++    have hv := separate v normal test
++    rw [ht,hv,hu]
++    rfl
++  have dim : Module.finrank ℝ Primal = Module.finrank ℝ Duals := by
++    rw [Module.finrank_prod,Module.finrank_prod,Module.finrank_prod,Module.finrank_prod,
++      fundedTail_finrank Y,fundedTail_finrank X,fundedTail_finrank S]
++  let E := (fundedTailSystem P).toLinearMap.linearEquivOfInjective inj dim
++  exact ⟨E.toContinuousLinearEquiv,rfl⟩
++
++/-- The inverse is uniformly bounded on this closed set of block
++matrices. Neither the shape frame nor its gauge enters the compact set. -/
++theorem exists_fundedTailSystem_bound (D R c : ℝ) (hc : 0 < c) :
++    ∃ C : ℝ, 0 ≤ C ∧ ∀ P : Inputs, ‖P‖ ≤ D →
++      (∀ u : X, ‖u‖ ≤ R*‖P.1.flip u‖) →
++      (∀ v : Y, ‖v‖ ≤ R*(‖P.1 v‖+‖P.2.1 v‖)) →
++      (∀ t : S, c*‖t‖^2 ≤ P.2.2 t t) →
++      (fundedTailSystem P).IsInvertible ∧ ‖(fundedTailSystem P).inverse‖ ≤ C := by
++  let K := closedBall (0 : Inputs) D ∩
++    (⋂ u : X, {P : Inputs | ‖u‖ ≤ R*‖P.1.flip u‖}) ∩
++    (⋂ v : Y, {P : Inputs | ‖v‖ ≤ R*(‖P.1 v‖+‖P.2.1 v‖)}) ∩
++    (⋂ t : S, {P : Inputs | c*‖t‖^2 ≤ P.2.2 t t})
++  have a : Continuous (fun P : Inputs ↦ P.1) := continuous_fst
++  have b : Continuous (fun P : Inputs ↦ P.2.1) := continuous_fst.comp continuous_snd
++  have m : Continuous (fun P : Inputs ↦ P.2.2) := continuous_snd.comp continuous_snd
++  have compact : IsCompact K := by
++    have tan : IsClosed (⋂ u : X, {P : Inputs | ‖u‖ ≤ R*‖P.1.flip u‖}) := by
++      apply isClosed_iInter
++      intro u
++      have swap : Continuous (fun P : Inputs ↦ P.1.flip) :=
++        (ContinuousLinearMap.flipₗᵢ ℝ Y X ℝ).continuous.comp a
++      exact isClosed_le continuous_const (continuous_const.mul
++        ((ContinuousLinearMap.apply ℝ (StrongDual ℝ Y) u).continuous.comp swap).norm)
++    have sep : IsClosed (⋂ v : Y, {P : Inputs | ‖v‖ ≤ R*(‖P.1 v‖+‖P.2.1 v‖)}) := by
++      apply isClosed_iInter
++      intro v
++      exact isClosed_le continuous_const (continuous_const.mul
++        (((ContinuousLinearMap.apply ℝ (StrongDual ℝ X) v).continuous.comp a).norm.add
++         ((ContinuousLinearMap.apply ℝ (StrongDual ℝ S) v).continuous.comp b).norm))
++    have pos : IsClosed (⋂ t : S, {P : Inputs | c*‖t‖^2 ≤ P.2.2 t t}) := by
++      apply isClosed_iInter
++      intro t
++      exact isClosed_le continuous_const ((ContinuousLinearMap.apply ℝ ℝ t).continuous.comp
++        ((ContinuousLinearMap.apply ℝ (StrongDual ℝ S) t).continuous.comp m))
++    exact (((isCompact_closedBall (0 : Inputs) D).inter_right tan).inter_right sep).inter_right pos
++  have inv (P : Inputs) (hp : P ∈ K) : (fundedTailSystem P).IsInvertible := by
++    apply fundedTailSystem_invertible
++    · apply (injective_iff_map_eq_zero P.1.flip).2
++      intro u hu
++      have bound : ‖u‖ ≤ R*‖P.1.flip u‖ := Set.mem_iInter.mp hp.1.1.2 u
++      rw [hu,norm_zero,mul_zero] at bound
++      exact norm_le_zero_iff.mp bound
++    · intro v av bv
++      have bound : ‖v‖ ≤ R*(‖P.1 v‖ + ‖P.2.1 v‖) := Set.mem_iInter.mp hp.1.2 v
++      rw [av,bv,norm_zero,norm_zero,add_zero,mul_zero] at bound
++      exact norm_le_zero_iff.mp bound
++    · intro t ne
++      have bound : c*‖t‖^2 ≤ P.2.2 t t := Set.mem_iInter.mp hp.2 t
++      exact (mul_pos hc (pow_pos (norm_pos_iff.mpr ne) 2)).trans_le bound
++  have regular : ContinuousOn (fun P : Inputs ↦ (fundedTailSystem P).inverse) K := by
++    intro P hp
++    exact ((inv P hp).contDiffAt_map_inverse (n:=∞)).continuousAt.comp_continuousWithinAt
++      (fundedTailAssembly.continuous.continuousWithinAt)
++  obtain ⟨C,bound⟩ := compact.exists_bound_of_continuousOn regular
++  refine ⟨max 0 C,le_max_left _ _,?_⟩
++  intro P norm tan sep pos
++  have hp : P ∈ K :=
++    ⟨⟨⟨mem_closedBall_zero_iff.mpr norm,Set.mem_iInter.mpr tan⟩,Set.mem_iInter.mpr sep⟩,
++      Set.mem_iInter.mpr pos⟩
++  exact ⟨inv P hp,(bound P hp).trans (le_max_right _ _)⟩
++
++#print axioms fundedTailSystem_invertible
++#print axioms exists_fundedTailSystem_bound
++end FundedTailSystem
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailSystemInverse.lean b/CriticalEmbedding/Feedback/FundedTailSystemInverse.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailSystemInverse.lean
+@@ -0,0 +1,72 @@
++import CriticalEmbedding.Feedback.FundedTailSystem
++import CriticalEmbedding.Feedback.FundedKernelBound
++import CriticalEmbedding.Feedback.FundedTailInverse
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter
++open scoped ContDiff Topology InnerProductSpace
++
++section FundedTailSystemInverse
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4800000
++set_option synthInstance.maxHeartbeats 220000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {Y X S : Type*}
++  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
++  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
++  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
++local notation "Inputs" => FundedTailInputs Y X S
++local notation "Primal" => (Y × X × S)
++local notation "Duals" => (StrongDual ℝ Y × StrongDual ℝ X × StrongDual ℝ S)
++local notation "PosReal" => {v : ℝ // 0 < v}
++
++/-- The fixed tangent and kernel bounds, the coercivity of the third
++block and one common coefficient jet price suffice for a uniform
++inverse jet price. All algebraic estimates are only needed at samples. -/
++theorem exists_fundedTailSystem_inverse_price (N : ℕ) (D R c : ℝ) (hc : 0 < c) :
++    ∃ K : ℝ, 0 ≤ K ∧ ∀ (ell : PosReal) (Ω Z : Set (E n)) (P : E n → Inputs),
++      IsOpen Ω → Z ⊆ Ω → ForcingJet N ell Ω Z P D →
++      (∀ x ∈ Z, ∀ u : X, ‖u‖ ≤ R * ‖(P x).1.flip u‖) →
++      (∀ x ∈ Z, ∀ v : Y, (P x).1 v = 0 → ‖v‖ ≤ R * ‖(P x).2.1 v‖) →
++      (∀ x ∈ Z, ∀ t : S, c * ‖t‖^2 ≤ (P x).2.2 t t) →
++      ∃ O : Set (E n), IsOpen O ∧ Z ⊆ O ∧ O ⊆ Ω ∧
++        (∀ x ∈ O, (fundedTailSystem (P x)).IsInvertible) ∧
++        ForcingJet N ell O Z (fun x ↦ (fundedTailSystem (P x)).inverse) K := by
++  let B := max 0 (max D R)
++  have hB : 0 ≤ B := le_max_left _ _
++  have dB : D ≤ B := (le_max_left _ _).trans (le_max_right _ _)
++  have rB : R ≤ B := (le_max_right _ _).trans (le_max_right _ _)
++  have bigger : B ≤ (1+B)^3 := by
++    nlinarith only [hB,sq_nonneg B,pow_nonneg hB 3]
++  obtain ⟨C,_,bound⟩ := exists_fundedTailSystem_bound (Y:=Y) (X:=X) (S:=S) D ((1+B)^3) c hc
++  let assembly : Inputs →L[ℝ] Primal →L[ℝ] Duals := fundedTailAssembly
++  obtain ⟨K,hK,buy⟩ := ForcingJet.exists_funded_sampled_inverse_price
++    (n:=n) (V:=Primal) (W:=Duals) N (‖assembly‖*D) C
++  refine ⟨K,hK,?_⟩
++  intro ell Ω Z P op inside jet tangent kernel positive
++  let T := fun x ↦ fundedTailSystem (P x)
++  have samples (x : E n) (hx : x ∈ Z) : (T x).IsInvertible ∧ ‖(T x).inverse‖ ≤ C := by
++    have normP : ‖P x‖ ≤ D := by
++      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
++        jet.budget.2.2 0 (Nat.zero_le N) x hx
++    have price : ‖(P x).2.1‖ ≤ B := by
++      rw [Prod.norm_def,Prod.norm_def] at normP
++      exact (le_max_left _ _).trans ((le_max_right _ _).trans (normP.trans dB))
++    have tan (u : X) : ‖u‖ ≤ B * ‖(P x).1.flip u‖ :=
++      (tangent x hx u).trans (mul_le_mul_of_nonneg_right rB (norm_nonneg _))
++    have core (v : Y) (zero : (P x).1 v = 0) : ‖v‖ ≤ B * ‖(P x).2.1 v‖ :=
++      (kernel x hx v zero).trans (mul_le_mul_of_nonneg_right rB (norm_nonneg _))
++    exact bound (P x) normP
++      (fun u ↦ (tan u).trans (mul_le_mul_of_nonneg_right bigger (norm_nonneg _)))
++      (funded_joint_kernel_bound (P x).1 (P x).2.1 hB price tan core)
++      (positive x hx)
++  have sold : ForcingJet N ell Ω Z T (‖assembly‖*D) := ForcingJet.linear op inside assembly jet
++  exact buy ell Ω Z T op inside sold (fun x hx ↦ (samples x hx).1) (fun x hx ↦ (samples x hx).2)
++
++#print axioms exists_fundedTailSystem_inverse_price
++
++end FundedTailSystemInverse
++end CriticalEmbedding.Convergence
++end
