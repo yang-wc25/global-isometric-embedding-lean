@@ -312,20 +312,31 @@ private theorem MaterialKernelPatch.fixed_tensor_at
         (P.markTensorEquiv b q a ha q t.val t.property imm v).val := by
   rfl
 
+-- Record the zero test on the tensor total space before it depends
+-- on the kernel chart. Neither coordinate map needs to be unfolded.
+private abbrev tensorVanishing (z : UnitTensor) : Prop := z.snd = 0
+
+private theorem tensorVanishing_zero (x : M) :
+    tensorVanishing (n := n) (M := M)
+      (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) x 0) := rfl
+
+attribute [local irreducible] MaterialKernelPatch.movingStressMarkMap
+  MaterialKernelPatch.originalStressMarkMap
+
 set_option maxHeartbeats 620000 in
 /-- The zero numerical coefficient gives the zero tensor at this
 very moving mark, independently of the metric chosen for the shell. -/
 theorem MaterialKernelPatch.movingStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) :
-    (fun z : UnitTensor => z.snd = 0) (P.movingStressMarkMap b q a ha imm (t,0)).val.2.1 :=
+    (tensorVanishing (n:=n) (M:=M)) (P.movingStressMarkMap b q a ha imm (t,0)).val.2.1 :=
   unitFrame_read_zero (H:=Old (NativeAt t.val.2).1)
     (P.movingStressMarkMap b q a ha imm) t (fun y : Moving => y.val.2.1)
     (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val.2).1)
     (fun v => (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v).val)
     (P.moving_tensor_at b q a ha imm t)
     (P.markTensorEquiv_zero b q a ha t.val.1 t.val.2 t.property imm)
-    (fun z : UnitTensor => z.snd = 0) rfl
+    (tensorVanishing (n:=n) (M:=M)) (tensorVanishing_zero _)
 
 set_option maxHeartbeats 620000 in
 /-- At fixed raw parameter the same map sends zero to zero. -/
@@ -333,14 +344,14 @@ theorem MaterialKernelPatch.originalStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (t : {x : ChartSpace // (q,x)∈P.rawSource}) :
-    (fun z : UnitTensor => z.snd = 0) (P.originalStressMarkMap b q a ha imm (t,0)).val.1 :=
+    (tensorVanishing (n:=n) (M:=M)) (P.originalStressMarkMap b q a ha imm (t,0)).val.1 :=
   unitFrame_read_zero (H:=Old (NativeAt t.val).1)
     (P.originalStressMarkMap b q a ha imm) t (fun y => y.val.1)
     (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val).1)
     (fun v => (P.markTensorEquiv b q a ha q t.val t.property imm v).val)
     (P.fixed_tensor_at b q a ha imm t)
     (P.markTensorEquiv_zero b q a ha q t.val t.property imm)
-    (fun z : UnitTensor => z.snd = 0) rfl
+    (tensorVanishing (n:=n) (M:=M)) (tensorVanishing_zero _)
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
