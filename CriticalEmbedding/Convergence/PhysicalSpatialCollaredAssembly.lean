@@ -4279,5 +4279,87 @@ def MaterialGridMeanData.average
 #print axioms QuarticComponentJet.average
 #print axioms MaterialGridMeanData.average
 end MeanPair
+
+/-- The least two orders that cover every seminorm used by the two rows.
+These depend only on the solver and the requested output order. -/
+theorem registered_profile_required_orders (J : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) :
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i ↦ ids i.1 i.2
+    ∀ W N : ℕ, req.sup Prod.fst ≤ W ∧ req.sup Prod.snd ≤ N ↔
+      ∀ k l : ℕ, k ≤ J+2 → l ≤ J+1 → ∀ i ∈ ids k l, i.1 ≤ W ∧ i.2 ≤ N := by
+  classical
+  intro out req W N
+  constructor
+  · rintro ⟨hw,hn⟩ k l hk hl i hi
+    have pair : (k,l) ∈ out := Finset.mem_Iic.mpr ⟨hk,hl⟩
+    have mem : i ∈ req := Finset.mem_biUnion.mpr ⟨(k,l),pair,hi⟩
+    exact ⟨(Finset.le_sup (s:=req) Prod.fst mem).trans hw,
+      (Finset.le_sup (s:=req) Prod.snd mem).trans hn⟩
+  · intro h
+    have bounds (i : ℕ × ℕ) (hi : i ∈ req) : i.1 ≤ W ∧ i.2 ≤ N := by
+      obtain ⟨j,hj,hit⟩ := Finset.mem_biUnion.mp hi
+      have le : j ≤ (J+2,J+1) := Finset.mem_Iic.mp hj
+      exact h j.1 j.2 le.1 le.2 i hit
+    exact ⟨Finset.sup_le fun i hi ↦ (bounds i hi).1,
+      Finset.sup_le fun i hi ↦ (bounds i hi).2⟩
+
+/-- A local scaled jet on the actual support pays the whole solver input.
+Only derivative order consumes inverse width. -/
+theorem registered_scaled_schwartz_price (req : Finset (ℕ × ℕ))
+    (f : SchwartzMap X ℂ) {R d C : ℝ} (hd : 0 < d) (hc : 0 ≤ C)
+    (radius : ∀ y ∈ tsupport (f : X → ℂ), ‖y‖ ≤ R)
+    (jet : ∀ l ≤ req.sup Prod.snd, ∀ y ∈ tsupport (f : X → ℂ),
+      d^l * ‖iteratedFDeriv ℝ l (f : X → ℂ) y‖ ≤ C) :
+    (req.sup (schwartzSeminormFamily ℂ X ℂ)) f ≤
+      (max 1 R)^(req.sup Prod.fst) * (max 1 d⁻¹)^(req.sup Prod.snd) * C := by
+  have r1 : 1 ≤ max 1 R := le_max_left _ _
+  have d1 : 1 ≤ max 1 d⁻¹ := le_max_left _ _
+  have nn : 0 ≤ (max 1 R)^(req.sup Prod.fst) * (max 1 d⁻¹)^(req.sup Prod.snd) * C :=
+    mul_nonneg (mul_nonneg (pow_nonneg (zero_le_one.trans r1) _)
+      (pow_nonneg (zero_le_one.trans d1) _)) hc
+  apply Seminorm.finset_sup_apply_le nn
+  rintro ⟨k,l⟩ hi
+  have hk : k ≤ req.sup Prod.fst := Finset.le_sup (s:=req) Prod.fst hi
+  have hl : l ≤ req.sup Prod.snd := Finset.le_sup (s:=req) Prod.snd hi
+  apply SchwartzMap.seminorm_le_bound ℂ k l f nn
+  intro y
+  by_cases hy : y ∈ tsupport (f : X → ℂ)
+  · have wr := (pow_le_pow_left₀ (norm_nonneg _) ((radius y hy).trans (le_max_right 1 R)) k).trans
+        (pow_le_pow_right₀ r1 hk)
+    have wd := (pow_le_pow_left₀ (inv_nonneg.mpr hd.le) (le_max_right 1 d⁻¹) l).trans
+        (pow_le_pow_right₀ d1 hl)
+    rw [mul_assoc]
+    refine mul_le_mul wr ?_ (norm_nonneg _) (pow_nonneg (zero_le_one.trans r1) _)
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right wd hc)
+    rw [inv_pow, le_inv_mul_iff₀ (pow_pos hd l)]
+    exact jet l hl y hy
+  · have off : (f : X → ℂ) =ᶠ[𝓝 y] (fun _ : X ↦ (0:ℂ)) := notMem_tsupport_iff_eventuallyEq.mp hy
+    rw [(off.iteratedFDeriv ℝ l).eq_of_nhds]
+    cases l with
+    | zero => simpa only [norm_iteratedFDeriv_zero,norm_zero,mul_zero] using nn
+    | succ l =>
+      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0:ℂ),Pi.zero_apply,norm_zero,mul_zero]
+      exact nn
+
+/-- Charge both tests against their own scaled jets. No estimate for a
+weighted seminorm or an inverse operator is needed from the caller. -/
+theorem registered_two_row_schwartz_price (J : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (input : Fin 2 → SchwartzMap X ℂ) {R d : ℝ} (hd : 0 < d)
+    (C : Fin 2 → ℝ) (hc : ∀ i, 0 ≤ C i)
+    (radius : ∀ i, ∀ y ∈ tsupport (input i : X → ℂ), ‖y‖ ≤ R) :
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i ↦ ids i.1 i.2
+    (∀ i, ∀ l ≤ req.sup Prod.snd, ∀ y ∈ tsupport (input i : X → ℂ),
+      d^l * ‖iteratedFDeriv ℝ l (input i : X → ℂ) y‖ ≤ C i) →
+    ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i) ≤
+      (max 1 R)^(req.sup Prod.fst) * (max 1 d⁻¹)^(req.sup Prod.snd) * (C 0+C 1) := by
+  intro out req jet
+  rw [Fin.sum_univ_two,mul_add]
+  exact add_le_add (registered_scaled_schwartz_price req (input 0) hd (hc 0) (radius 0) (jet 0))
+    (registered_scaled_schwartz_price req (input 1) hd (hc 1) (radius 1) (jet 1))
+
+#print axioms registered_profile_required_orders
+#print axioms registered_scaled_schwartz_price
+#print axioms registered_two_row_schwartz_price
 end CriticalEmbedding.Convergence
 end
