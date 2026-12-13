@@ -5241,13 +5241,13 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +      C.forcing y t = 0 := by
 +    change χ y • (model.forcing y t) = 0
 +    rw [ann y hy t ht,smul_zero]
-+  obtain ⟨«D»',U,opened,mem,into,_,_,_,_,_,placed,zero,_,_⟩ :=
++  obtain ⟨observerModel,U,opened,mem,into,_,_,_,_,_,placed,zero,_,_⟩ :=
 +    C.exists_observer_active_reading he hd hF P germ kills z hz
 +      (support _ hit).1 (cover (support _ hit).2)
-+  refine ⟨U,fun u v y ↦ «D»'.forcing y («D»'.stress.symm (symmetricSquareProduct X u v)),
++  refine ⟨U,fun u v y ↦ observerModel.forcing y (observerModel.stress.symm (symmetricSquareProduct X u v)),
 +    opened,mem,?_⟩
 +  intro W hW
-+  exact NormalMeanReading.active «D»' (hW.trans into) (fun _ hy ↦ placed (hW hy))
++  exact NormalMeanReading.active observerModel (hW.trans into) (fun _ hy ↦ placed (hW hy))
 +    (fun y hy ↦ zero y (hW hy))
 +
 +private theorem funded_reobserve_mean
