@@ -122,6 +122,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
   let A := fun z : X => ContinuousLinearMap.id ℝ Y + L (z-y)
   have hΛ : 0 ≤ Λ := (mul_nonneg v.property.le (norm_nonneg L)).trans slope
   have hR := price.1
+  have vpos : 0 < (v:ℝ) := v.property
   have aSmooth : ContDiff ℝ ∞ A :=
     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
   have da : fderiv ℝ A = fun _ => L := by
@@ -179,7 +180,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
     _ = fee0+(if 1∈Finset.range (k+1) then fee1 else 0) := by
       simp [Finset.sum_add_distrib]
     _ ≤ fee0+fee1 := by
-      apply add_le_add_left
+      apply add_le_add_right
       split
       · exact le_rfl
       · dsimp [fee1]; positivity
@@ -188,7 +189,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
         mul_le_mul_of_nonneg_right (by exact_mod_cast hk) hΛ
       calc
         _ = (1+Λ+(k:ℝ)*Λ)*R := by dsimp [fee0,fee1]; ring
-        _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add_left bigger _) hR
+        _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add_right bigger _) hR
         _ = _ := by ring
 
 /-- A calibrated row determines the entire affine slope via the right inverse
