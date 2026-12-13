@@ -123,7 +123,7 @@ theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) («D�
     congrArg (fun x : ℝ => sign*x) (read_opening_pair W C τ v v)
   have center : direction (0,0)=u := by simp [direction,(startR 0).1]
   have sm := opened.self_of_nhds.1
-  have cont : ContinuousAt direction (0,0) := continuousAt_const.add («D».subtypeL.continuousAt.comp sm.continuousAt)
+  have cont : ContinuousAt direction (0,0) := continuousAt_const.add («D».subtypeL.continuous.continuousAt.comp sm.continuousAt)
   have cs : Continuous (fun v : X => sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ) :=
     continuous_const.mul (continuous_const.inner ((operator).continuous.clm_apply continuous_id))
   have nearby : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),0<sign*⟪originalOpeningRiesz W C τ,operator (direction y) (direction y)⟫_ℝ := by
@@ -251,10 +251,11 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.PhysicalRegister Incidence.FundedInventory
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
