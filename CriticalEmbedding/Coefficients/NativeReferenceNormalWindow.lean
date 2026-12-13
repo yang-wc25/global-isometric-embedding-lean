@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
+import GlobalEmbedding.Paper.FrameProjectionGap
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.H1FixedCoverTransport
 
@@ -11,13 +13,14 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Function Set Manifold Topology Bundle GlobalEmbedding.Paper CriticalEmbedding.Reference
   Installation Installation.FiniteInstallationFamily Stress
-open scoped ContDiff Topology InnerProductSpace Classical
+open scoped ContDiff Topology InnerProductSpace Classical Bundle
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 100000
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Amb" => ReferenceAmbient n
-local notation "Nrm" F x => normalSpace (I := IM) F x
 
 def referenceDerivativeBound (g : Draft.Metric n M) (f P : M → Amb) (a : ℝ) : Prop :=
   ∀ x (v : TangentSpace IM x),
@@ -30,8 +33,10 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
     (hf : Draft.c1Realizes g f) (a b : ℝ) (ha : 0≤a) (hb : 0≤b)
     (ca : a≤1/2) (cb : b≤1/2)
     (p : referenceDerivativeBound g f P a) (h : referenceDerivativeBound g f u b) (x : M) :
-    ‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤4*(a+b) := by
+    ‖(normalSpace (I := IM) u x).starProjection-(normalSpace (I := IM) P x).starProjection‖≤4*(a+b) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  letI : FiniteDimensional ℝ (TangentSpace IM x) :=
+    inferInstanceAs (FiniteDimensional ℝ (CriticalEmbedding.E n))
   let A := mvfderiv IM f x
   let B := mvfderiv IM P x
   let C := mvfderiv IM u x
@@ -58,7 +63,7 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
     have t := norm_sub_le_norm_sub_add_norm_sub (B v) (A v) (C v)
     rw [norm_sub_rev (A v) (C v)] at t
     exact t.trans ((add_le_add (dB v) (dC v)).trans_eq (add_mul _ _ _).symm))
-  have gap := frame_normal_projection_gap B C (1/2) (1/2) (by norm_num) (by norm_num)
+  have gap := GlobalEmbedding.Paper.frame_normal_projection_gap B C (1/2) (1/2) (by norm_num) (by norm_num)
     (lower B ca dB) (lower C cb dC)
   change ‖(LinearMap.range C.toLinearMap)ᗮ.starProjection-(LinearMap.range B.toLinearMap)ᗮ.starProjection‖≤_
   calc
@@ -70,10 +75,10 @@ theorem reference_projection_door (g : Draft.Metric n M) (f P u : M → Amb)
     (hf : Draft.c1Realizes g f) (a b : ℝ) (ha : 0≤a) (hb : 0≤b)
     (ca : a≤1/16) (cb : b≤1/16)
     (p : referenceDerivativeBound g f P a) (h : referenceDerivativeBound g f u b) :
-    (∀ x,‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2) ∧ ProjectionDoor (n := n) P u := by
-  have all (x : M) : ‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2 := by
-    have gap := reference_projection_estimate g f P u hf a b ha hb (by linarith) (by linarith) p h x
-    linarith
+    (∀ x,‖(normalSpace (I := IM) u x).starProjection-(normalSpace (I := IM) P x).starProjection‖≤1/2) ∧ ProjectionDoor (n := n) P u := by
+  have all (x : M) : ‖(normalSpace (I := IM) u x).starProjection-(normalSpace (I := IM) P x).starProjection‖≤1/2 := by
+    have gap := reference_projection_estimate g f P u hf a b ha hb (by linarith only [ca]) (by linarith only [cb]) p h x
+    linarith only [gap, ca, cb]
   exact ⟨all,fun x => (all x).trans_lt (by norm_num)⟩
 
 private theorem divided_amplitude {C : ℝ} (hC : 0<C) {a : ℝ} (ha : a≤1/(16*C)) :
@@ -99,7 +104,7 @@ theorem smooth_normal_reference (g : Draft.Metric n M) (f : M → Amb) (hf : Dra
   intro x v
   have h := d1 x v
   change inner ℝ (mvfderiv IM (P-f) x v) (mvfderiv IM (P-f) x v)≤_ at h
-  simpa only [mvfderiv_sub (smooth.mdifferentiableAt (by simp)) (hf.1.mdifferentiableAt (by simp)),
+  simpa only [mvfderiv_sub ((smooth x).mdifferentiableAt (by simp)) ((hf.1 x).mdifferentiableAt (by simp)),
     sub_apply,real_inner_self_eq_norm_sq] using h
 
 /-- The coefficient reference remains fixed while the debit, amplitude
@@ -115,7 +120,7 @@ def HandlesHorizontalDebits (g : Draft.Metric n M) (f P : M → Amb) : Prop :=
           let error := g.inner x v v-H A x v v-inducedMetric (I := IM) u x v v
           0<error ∧ error<η*g.inner x v v) ∧
         (∀ x,‖u x-f x‖≤C*A) ∧ referenceDerivativeBound g f u (C*A) ∧
-        (∀ x,‖(Nrm u x).starProjection-(Nrm P x).starProjection‖≤1/2) ∧ ProjectionDoor (n := n) P u
+        (∀ x,‖(normalSpace (I := IM) u x).starProjection-(normalSpace (I := IM) P x).starProjection‖≤1/2) ∧ ProjectionDoor (n := n) P u
 
 theorem handles_horizontal_debits (g : Draft.Metric n M) (f P : M → Amb) (hf : Draft.c1Realizes g f)
     (contract : Draft.approximationContract g f) (a : ℝ) (ha : 0≤a) (small : a≤1/16)
@@ -138,9 +143,10 @@ theorem four_directions_on_smooth_horizontal_reference (hn : originalFourThresho
     ∃ (P : M → Amb) (a : ℝ),0<a ∧ a≤1/16 ∧ ContMDiff IM 𝓘(ℝ,Amb) ∞ P ∧
       ∃ inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) P x),
         (∀ x,‖P x-f x‖≤a) ∧ referenceDerivativeBound g₀ f P a ∧
-        FourDirectionPulseData P inj g U Nmin ∧ HandlesHorizontalDebits g₀ f P := by
+        FourDirectionPulseData (n := n) (M := M) P inj g U Nmin ∧ HandlesHorizontalDebits g₀ f P := by
   obtain ⟨P,a,pos,bound,smooth,inj,d0,d1⟩ := smooth_normal_reference g₀ f hf contract
-  exact ⟨P,a,pos,bound,smooth,inj,d0,d1,exists_four_direction_pulse_fiber hn P smooth inj g U hU Nmin,
+  exact ⟨P,a,pos,bound,smooth,inj,d0,d1,
+    exists_four_direction_pulse_fiber (n := n) (M := M) hn P smooth inj g U hU Nmin,
     handles_horizontal_debits g₀ f P hf contract a pos.le bound d1⟩
 
 #print axioms reference_projection_estimate
