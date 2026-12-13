@@ -1,0 +1,79 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-5-1797118753972",
+  "timestamp_utc": "2026-12-13T00:21:07Z",
+  "commit_sha": "0461b45e5dbe8355d0ad6fa5995193155149ea4e",
+  "worker_session": "lean-builder-5",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab (cpus=2 ram=12Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.QuarticModeGerm.strain_defect",
+    "CriticalEmbedding.Convergence.QuarticComponentData.modeReady_iff_strain_defect",
+    "CriticalEmbedding.Convergence.QuarticComponentData.ModeReady.of_local_real_product",
+    "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_registered_components",
+    "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_split_stages",
+    "CriticalEmbedding.Convergence.feedbackComponents_on_original_windows_of_split_stages",
+    "CriticalEmbedding.Convergence.ForcingJet.harmonic_native_bound",
+    "CriticalEmbedding.Convergence.exists_priced_harmonic_quadrature",
+    "CriticalEmbedding.Convergence.MixedPhysicalSite.harmonic_observed_native",
+    "CriticalEmbedding.Convergence.exists_observed_harmonic_pair",
+    "CriticalEmbedding.Convergence.ForcingJet.harmonic_cut_profiles",
+    "CriticalEmbedding.Convergence.ForcingJet.harmonic_covector_stress",
+    "CriticalEmbedding.Convergence.PhysicalSourceRowGeometry.harmonic_connection",
+    "CriticalEmbedding.Convergence.ForcingJet.harmonic_affine_carrier",
+    "CriticalEmbedding.Convergence.FixedGaussianMaterial.harmonic_carrier_jet",
+    "CriticalEmbedding.Convergence.exists_priced_harmonic_masks",
+    "CriticalEmbedding.Convergence.exists_buffered_harmonic_window",
+    "CriticalEmbedding.Convergence.exists_supported_harmonic_pair",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.exists_harmonic_rooms",
+    "CriticalEmbedding.Convergence.exists_harmonic_grid_product_price",
+    "CriticalEmbedding.Convergence.QuarticComponentJet.average",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.average"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSpatialCollaredAssembly.lean": {
+      "bytes": 292796,
+      "git_blob_sha": "24ca0eb00a42feb8182f0c50e9fe090993b8caac"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly",
+      "exit_code": 124,
+      "duration_sec": 2500.18,
+      "output_bytes": 2283396
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2521.14
+}
