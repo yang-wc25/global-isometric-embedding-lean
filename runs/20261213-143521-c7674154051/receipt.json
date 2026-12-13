@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49122078628",
+  "timestamp_utc": "2026-12-13T14:36:06Z",
+  "commit_sha": "bbb883928beb199d87d4e0a03109d49ef656ca57",
+  "worker_session": "gh-actions-49122078628",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 112,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.weighted_calibrated_row_of_measured_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.weighted_affine_output_row",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.FullMetricRowJetPrice",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.norm_material_dilated_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.bounded_material_dilated_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.exists_weighted_frozen_projection_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/Smoothing/FrozenProjectionPrice.lean": {
+      "bytes": 15177,
+      "git_blob_sha": "67026b7dfdd5f8a86d128ae2aa1fb567aca94fb0"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 667,
+      "git_blob_sha": "926d2a41b0aded3d7dda2b3b4e32a24cb625acb7"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 45.38,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice",
+      "exit_code": 0,
+      "duration_sec": 39.48,
+      "output_bytes": 2663403
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.03,
+      "output_bytes": 5549
+    }
+  ]
+}
