@@ -1735,10 +1735,9 @@ theorem OriginalMeasuredShapeHistoryFor.select_terminal_widths {keepNormals : Bo
       hist fees held τ t A fee η u pl := by
   intro valid outputPrice early ratioSmall
   obtain ⟨seeds,chooseBase⟩ := history
-  obtain ⟨_,last,lastPos,allCenters⟩ := seeds.original_terminal_width
-    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
-    tensor basis₀ href imm rawSmooth hd hflag hsite solve.2.1 smoothWeight chart charts
-    outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
+  obtain ⟨last,lastPos,allCenters⟩ := early.choose_spec.2 rooms.centers rooms.chart
+    (seeds.framePrice href imm chart charts)
+    (fun a _ => (seeds.framePrice_pos href imm chart charts a).le)
   refine ⟨seeds,last,lastPos,?_⟩
   intro desiredBound boundPos
   obtain ⟨base,small,unit,tables,width,p,e,run⟩ :=
@@ -2015,10 +2014,9 @@ theorem OriginalTightFeedbackHistory.spend_terminal
       hist fees held τ t A fee η u pl := by
   intro valid outputPrice early ratioSmall costs chartRoom columnFit ratioSize actualFees
   obtain ⟨seeds,chooseBase⟩ := history
-  obtain ⟨_,last,lastPos,allCenters⟩ := seeds.original_terminal_width
-    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
-    tensor basis₀ href imm rawSmooth hd hflag hsite solve.2.1 smoothWeight chart charts
-    outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
+  obtain ⟨last,lastPos,allCenters⟩ := early.choose_spec.2 rooms.centers rooms.chart
+    (seeds.framePrice href imm chart charts)
+    (fun a _ => (seeds.framePrice_pos href imm chart charts a).le)
   refine ⟨seeds,last,lastPos,?_⟩
   intro desiredBound boundPos
   obtain ⟨base,small,unit,tables,width,p,e,payment,doors,entrance,heightOk,first,feedback,axisAt,
