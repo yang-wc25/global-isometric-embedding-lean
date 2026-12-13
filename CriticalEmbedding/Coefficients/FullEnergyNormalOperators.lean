@@ -1010,6 +1010,19 @@ private structure NormalRetainedRectangle {P Q Y B : Type}
       D₀.reading positive (e.symm t.val) hit.2.1 outside
         ((liftToAmbient.trans includeToAmbient.symm).symm v)
 
+-- Match whole isomorphisms. In particular the concrete inverse is never
+-- reduced at a costalk vector in order to glue the two readings.
+private structure NormalReadSquare {L N F : Type*} [Add L] [Add N] [Add F]
+    (number : F ≃+ ℤ) (extract : N → F) (chart : L ≃+ ℤ) (lift₀ : L ≃+ N) : Prop where
+  value : ∀ v, number (extract v) = chart (lift₀.symm v)
+
+private theorem normalReadSquare_to_atlas {L N F : Type*} [Add L] [Add N] [Add F]
+    {number : F ≃+ ℤ} {extract : N → F} {chart : L ≃+ ℤ} {lift₀ : L ≃+ N}
+    (square : NormalReadSquare number extract chart lift₀)
+    (atlas : N ≃+ ℤ) (law : ∀ v, atlas v = chart (lift₀.symm v)) (v : N) :
+    number (extract v) = atlas v :=
+  (square.value v).trans (law v).symm
+
 private theorem normalRetainedEvaluateAt {P Q Y B : Type}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
@@ -1023,16 +1036,15 @@ private theorem normalRetainedEvaluateAt {P Q Y B : Type}
     (loss : t.val ∉ A) (outside : e.symm t.val ∉ U)
     (hg : ∃ g : CostalkMapGerms.Germ U A (e.symm t.val) t.val,
       g.f = e ∧ ∀ m,Bijective (g.push m))
-    (v : costalk (normalRoomRestriction W A) t k)
-    (nh : realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ∈ 𝓝 t)
-    (j : ℤ)
-    (law : let liftToAmbient := AddEquiv.ofBijective (hg.choose.push k) (hg.choose_spec.2 k)
-           let includeToAmbient := AddEquiv.ofBijective ((retainedInclusion W A t).push k)
-             (retained_bijective W A t (op.mem_nhds t.property) k)
-           j = D₀.reading positive (e.symm t.val) hit.2.1 outside
-             ((liftToAmbient.trans includeToAmbient.symm).symm v)) :
-    data.rect.number (v.val ⟨_,nh⟩) = j :=
-  (data.evaluate t hit loss outside hg.choose hg.choose_spec.1 (hg.choose_spec.2 k) v nh).trans law.symm
+    (nh : realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ∈ 𝓝 t) :
+    let liftToAmbient := AddEquiv.ofBijective (hg.choose.push k) (hg.choose_spec.2 k)
+    let includeToAmbient := AddEquiv.ofBijective ((retainedInclusion W A t).push k)
+      (retained_bijective W A t (op.mem_nhds t.property) k)
+    NormalReadSquare data.rect.number
+      (fun v : costalk (normalRoomRestriction W A) t k => v.val ⟨_,nh⟩)
+      (D₀.reading positive (e.symm t.val) hit.2.1 outside)
+      (liftToAmbient.trans includeToAmbient.symm) :=
+  ⟨fun v => data.evaluate t hit loss outside hg.choose hg.choose_spec.1 (hg.choose_spec.2 k) v nh⟩
 
 private def normalRealizeRectangle {P Q Y B : Type}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -1094,6 +1106,32 @@ private theorem normalLossAtInverse {B : Type} (G : Set B) {u v : B} {P : Prop}
     (same : u = v) (loss : v ∉ G) (agrees : u ∈ G ↔ P) : ¬ P :=
   fun h => loss ((congrArg (fun y => y ∈ G) same).mp (agrees.mpr h))
 
+section
+attribute [local irreducible] normalEnergyRectangle
+attribute [local reducible] fullRoomNumeric retainedChart physicalChart
+set_option backward.isDefEq.respectTransparency true
+
+-- Fix the two exact maps used by normalNativeSource before inserting S.
+private theorem normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀)
+    (bad : place j₀ t ∉ U₀) :
+    NormalReadSquare roomNum
+      (fun v : costalk trueGood t.val cDim => v.val ⟨V₀,nearZ i t hit⟩)
+      (patchRead (At j₀) (PolAt j₀) (H j₀) (place j₀ t) (i.guard_inside hit.2).1 bad)
+      (retainedChart (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) (place j₀ t) t.val
+        ((E₀').right_inv hit.1) keptOpen cDim) :=
+  normalRetainedEvaluateAt (roomData) t.val hit t.property bad
+    (chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) (place j₀ t) t.val
+      ((E₀').right_inv hit.1)) (nearZ i t hit)
+
+end
+
+section
+attribute [local irreducible] normalEnergyRectangle fullRoomNumeric
+set_option backward.isDefEq.respectTransparency true
+
 theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueGood t.val cDim) :
     roomNum (v.val ⟨V₀,nearZ i t hit⟩)=S.atlas.read j₀ t v := by
   let p := place j₀ t
@@ -1103,9 +1141,11 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
   have keep : E₀' p∈remaining := i.keep hp
   have bad : p∉U₀ :=
     normalLossAtInverse ambientGood eq t.property (match₀ p hp keep)
-  let hg := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq
-  exact normalRetainedEvaluateAt (roomData) t.val hit t.property bad hg v (nearZ i t hit)
-    (S.atlas.read j₀ t v) (S.read j₀ t ht (i.guard_inside hp).1 bad v)
+  exact normalReadSquare_to_atlas
+    (normalEnergyReadAt (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i t hit bad)
+    (S.atlas.read j₀ t) (S.read j₀ t ht (i.guard_inside hp).1 bad) v
 
 private theorem normalRoomSheetNumber (w : X₀ i) :
     roomNum ((prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩) = ((χ i) w).val :=
@@ -1115,8 +1155,17 @@ private theorem normalRoomSheetNumber (w : X₀ i) :
     (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
 
+end
+
+section
+attribute [local irreducible] normalEnergyRectangle
+attribute [local reducible] fullRoomNumeric
+set_option backward.isDefEq.respectTransparency true
+
 def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) :=
   (roomData).tangent (X := TopCat.of Lift) foot (liftedRoom i) (fun w => w.property)
+
+attribute [local reducible] fullRoomTangent
 
 local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
@@ -1137,6 +1186,8 @@ private def normalEnergyProduct :
     NormalMovedProduct trueGood V₀ cDim roomNum (τ₀ i) (χ i) :=
   (roomData).rect.enter (X := X₀ i) (τ₀ i) base₀ (χ i) tangentDeck negχ
 
+attribute [local irreducible] normalEnergyProduct
+
 local notation "roomProduct" => normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S i
@@ -1147,6 +1198,8 @@ def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFul
 
 local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
+
+attribute [local reducible] fullRoomOperator
 
 theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     let w := CostalkFlagProducts.vertexPoint σ
@@ -1164,6 +1217,11 @@ theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
 theorem fullRoom_off (k : ℕ) (high : cDim<k) :
     IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
   fullRoom_off_degree (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i k high.ne'
+
+end
+
+local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H S
 
 local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H
