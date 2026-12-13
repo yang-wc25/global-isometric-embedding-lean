@@ -61,7 +61,7 @@ private theorem simultaneous_table_window {Z G I J V W : Type*}
   let spanning := {v : G → J → W | ∀ j, Submodule.span ℝ (range (v j)) = ⊤}
   have opened : IsOpen spanning := by
     have eq : spanning = ⋂ j, (fun v : G → J → W => v j) ⁻¹' {c | Submodule.span ℝ (range c) = ⊤} :=
-      Set.ext fun _ => mem_iInter.symm
+      Set.ext fun v => by simp only [spanning, mem_iInter, mem_preimage, mem_setOf_eq]
     rw [eq]
     exact isOpen_iInter_of_finite fun j => open_spanning_families.preimage (continuous_apply j)
   let A := U ∩ (fun w => (wk w,col w)) ⁻¹' (independent ×ˢ spanning)
@@ -119,6 +119,8 @@ private theorem smooth_table_pairs {Z X Y K : Type*}
     ContDiffOn ℝ ∞ (fun w => pair (A w (y w) (z w)) (l w)) U :=
   (pair.contDiff.comp_contDiffOn ((sm.clm_apply sy).clm_apply sz)).clm_apply sl
 
+set_option synthInstance.maxHeartbeats 120000 in
+set_option maxHeartbeats 600000 in
 private theorem smooth_table_weak {Z X Y I J : Type*} [Fintype I] [Fintype J]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {U : Set Z}
@@ -175,21 +177,56 @@ private theorem rawRows_smooth {Z X Y K G J : Type*} [Fintype G] [Fintype J]
     (fun j h k => smooth_table_pairs pair (sA.comp contDiffOn_fst adm)
       ((sb h).comp contDiffOn_fst adm) ((sb h).comp contDiffOn_fst adm) (sl j k))
 
-private theorem rawRows_fixed {X Y K J G V : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    [NormedAddCommGroup K] [NormedSpace ℝ K]
-    (pair : Y →L[ℝ] K →L[ℝ] ℝ) {A A' : X →L[ℝ] X →L[ℝ] Y} (op : A = A')
-    (weak : X → X → V) (β : J → X) (mask : J → ℝ)
-    (u u' : G → X) (r r' : G → Fin 2 → X) (l l' : G → Fin 96 → K)
-    (rows : ∀ j, u j = u' j ∧ r j = r' j ∧ l j = l' j) :
-    (fun i : G × Fin 2 => weak (u i.1) (r i.1 i.2)) =
-      (fun i : G × Fin 2 => weak (u' i.1) (r' i.1 i.2)) ∧
-    (fun j => rawRows pair A β mask (l j) (r j)) =
-      (fun j => rawRows pair A' β mask (l' j) (r' j)) := by
-  rw [op, show u = u' from funext fun j => (rows j).1,
-    show r = r' from funext fun j => (rows j).2.1,
-    show l = l' from funext fun j => (rows j).2.2]
-  exact ⟨rfl,rfl⟩
+/- Use the two actual arrays throughout. The coefficient field is only
+read back on the source, but both arrays agree at every stress coordinate
+over two admitted points with the same zeroth readings. -/
+private theorem rawRows_intro {P X K G B Op V T : Type*}
+    (O : Set (P × X)) (U : Set ((P × X) × K)) (same : P → P → X → Prop)
+    (u : G → (P × X) × K → B) (r : G → (P × X) × K → Fin 2 → B)
+    (l : G → (P × X) × K → Fin 96 → K)
+    (A : P × X → Op) (weak : P → X → B → B → V)
+    (row : P → X → Op → (Fin 96 → K) → (Fin 2 → B) → T)
+    (native : ∀ p x, (p,x) ∈ O → (Fin 96 → K) → (Fin 2 → B) → T)
+    (weakOK : (((P × X) × K) → G × Fin 2 → V) → Prop)
+    (colOK : (((P × X) × K) → G → T) → Prop)
+    (sw : weakOK (fun w i => weak w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)))
+    (sc : colOK (fun w j => row w.1.1 w.1.2 (A w.1) (l j w) (r j w)))
+    (read : ∀ p x (hx : (p,x) ∈ O), ∀ a b, row p x (A (p,x)) a b = native p x hx a b)
+    (base : ∀ p p' x, weak p x = weak p' x ∧ row p x = row p' x)
+    (keepA : ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x → A (p,x) = A (p',x))
+    (fixed : ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x →
+      ∀ v, let w := ((p,x),v); let w' := ((p',x),v); (w ∈ U ↔ w' ∈ U) ∧ ∀ j, u j w = u j w' ∧ r j w = r j w' ∧ l j w = l j w') :
+    ∃ (wk : ((P × X) × K) → G × Fin 2 → V) (col : ((P × X) × K) → G → T),
+      weakOK wk ∧ colOK col ∧
+      (∀ w ∈ U, ∀ i, wk w i = weak w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)) ∧
+      (∀ w (_hw : w ∈ U) (hx : w.1 ∈ O) j, col w j = native w.1.1 w.1.2 hx (l j w) (r j w)) ∧
+      ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x →
+        ∀ v, wk ((p,x),v) = wk ((p',x),v) ∧ col ((p,x),v) = col ((p',x),v) := by
+  let wk (w : (P × X) × K) (i : G × Fin 2) := weak w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)
+  let col (w : (P × X) × K) (j : G) := row w.1.1 w.1.2 (A w.1) (l j w) (r j w)
+  refine ⟨wk,col,sw,sc,fun _ _ _ => rfl,fun w _ hx j => read w.1.1 w.1.2 hx (l j w) (r j w),?_⟩
+  intro p p' x hp hp' h v
+  have eq := (fixed p p' x hp hp' h v).2
+  constructor
+  · funext i
+    change weak p x (u i.1 ((p,x),v)) (r i.1 ((p,x),v) i.2) =
+      weak p' x (u i.1 ((p',x),v)) (r i.1 ((p',x),v) i.2)
+    rw [(base p p' x).1,(eq i.1).1,(eq i.1).2.1]
+  · funext j
+    change row p x (A (p,x)) (l j ((p,x),v)) (r j ((p,x),v)) =
+      row p' x (A (p',x)) (l j ((p',x),v)) (r j ((p',x),v))
+    rw [(base p p' x).2,keepA p p' x hp hp' h,(eq j).2.2,(eq j).2.1]
+
+private theorem rawWindow_transport {Z V T : Type*} {U W : Set Z}
+    {wk : Z → V} {col : Z → T} {good : V → Prop} {full : T → Prop}
+    (test : ∀ w, w ∈ W ↔ w ∈ U ∧ good (wk w) ∧ full (col w))
+    {x y : Z} (ad : x ∈ U ↔ y ∈ U) (we : wk x = wk y) (ce : col x = col y) :
+    x ∈ W ↔ y ∈ W := by
+  rw [test x,test y,ad,we,ce]
+
+private theorem rawTable_span_of_eq {J V : Type*} [AddCommGroup V] [Module ℝ V]
+    {x y : J → V} (eq : x = y) (full : Submodule.span ℝ (range y) = ⊤) :
+    Submodule.span ℝ (range x) = ⊤ := eq.symm ▸ full
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -442,17 +479,20 @@ theorem MaterialKernelPatch.raw_group_arrays
     rawRows_smooth adm (coefficientPair C₀.ker) spec.1 (fun w => P.cubicBeta (s w))
       (fun w => P.cubicMask (s w)) data.2.1 data.2.2 l r
       (fun j => (smooth j).2.2) (fun j => (smooth j).2.1)
-  refine ⟨wk,col,sw,sc,fun _ _ _ => rfl,?_,?_⟩
-  · intro w _ hx j
-    exact P.raw_table_read b q a ha w.1.1 w.1.2 hx imm (A w.1)
-      (fun u => (spec.2.2.1 w.1.1 w.1.2 hx u).2) (l j w) (r j w)
-  · intro p p' x hp hp' same v
-    let w : X := ((p,x),v)
-    let w' : X := ((p',x),v)
-    exact rawRows_fixed (coefficientPair C₀.ker) (spec.2.2.2 p p' x hp hp' same)
-      (P.weakBasisValues b p x) (P.cubicBeta (s w.1)) (P.cubicMask (s w.1))
-      (fun j => u j w) (fun j => u j w') (fun j => r j w) (fun j => r j w')
-      (fun j => l j w) (fun j => l j w') (fixed p p' x hp hp' same v).2
+  exact rawRows_intro (P:=Parameter) (X:=ChartSpace) (K:=CubicKernelCoordinates C₀.ker)
+    («G»:=G) (B:=Cov) (V:=Fin (finrank ℝ P.domain) → ℝ) (T:=Label → Table)
+    (Op:=Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+    P.rawSource U
+    (fun p p' x => ∀ i, materialPairRead z (f:=f) ord radius B (μ x) p i 0 =
+      materialPairRead z (f:=f) ord radius B (μ x) p' i 0)
+    u r l A (P.weakBasisValues b)
+    (fun p x op => rawRows (coefficientPair C₀.ker) op
+      (P.cubicBeta (s (p,x))) (P.cubicMask (s (p,x))))
+    (fun p x hx => P.rawSignedCubic b q a ha p x hx imm)
+    (fun t => ContDiffOn ℝ ∞ t U) (fun t => ContDiffOn ℝ ∞ t U) sw sc
+    (fun p x hx => P.raw_table_read b q a ha p x hx imm (A (p,x))
+      (fun u => (spec.2.2.1 p x hx u).2))
+    (fun _ _ _ => ⟨rfl,rfl⟩) spec.2.2.2 fixed
 
 end InputRegularity
 
@@ -480,12 +520,12 @@ private theorem MaterialKernelPatch.rawWeak_from_values
   have onto' := onto_of_same_kernel_dimension (AtCompression q a ha imm) C'
     (ea.symm.trans ex) (P.varyingStressEquiv b q a ha p x hx imm) onto
   let vec (i : G×Fin 2) : rightAt W' C' (u i.1) := ⟨_,right i.1 i.2⟩
-  let λ' (i : G×Fin 2) := weakReading W' C' onto' (u i.1) (vec i)
+  let weakRowAt (i : G×Fin 2) := weakReading W' C' onto' (u i.1) (vec i)
   have factor (i : G×Fin 2) :
-      weakBasisRead (finBasis ℝ P.domain) (C'.comp ex.toLinearMap) (λ' i)=P.weakBasisValues b p x (u i.1) (r i.1 i.2) :=
+      weakBasisRead (finBasis ℝ P.domain) (C'.comp ex.toLinearMap) (weakRowAt i)=P.weakBasisValues b p x (u i.1) (r i.1 i.2) :=
     P.weakBasisValues_read b p x hx imm onto' (u i.1) (vec i)
   have independent := table_independent_of_values (finBasis ℝ P.domain) (C'.comp ex.toLinearMap)
-    λ' _ factor ind
+    weakRowAt _ factor ind
   exact ⟨onto',P.physicalWeakReading_independent b p s hs imm onto' (fun i : G×Fin 2 => u i.1) vec
     independent,fun i t => P.physicalWeakReading_apply b p s hs imm onto' (u i.1) (vec i) t⟩
 
@@ -566,19 +606,20 @@ theorem MaterialKernelPatch.raw_signed_tables_window
   let ex := P.formEquiv b (MarkAt q a) (P.within_support (materialRawDecode (n := n) q,a) ha)
   let R := weakBasisRead (finBasis ℝ P.domain) (C₀.comp ex.toLinearMap)
   have weakCenter (i : G×Fin 2) : R ((F.mark i.1).reading onto i.2)=wk center i := by
-    rw [weakValues center point i,(init i.1).1,(init i.1).2.1 i.2]
-    exact P.weakBasisValues_read b q a ha imm onto (F.mark i.1).u ((F.mark i.1).rightPair i.2)
+    exact (P.weakBasisValues_read b q a ha imm onto (F.mark i.1).u ((F.mark i.1).rightPair i.2)).trans
+      ((weakValues center point i).trans
+        (congrArg₂ (P.weakBasisValues b q a) (init i.1).1 ((init i.1).2.1 i.2))).symm
   have atWeak : LinearIndependent ℝ (wk center) :=
     table_independent_at_center (finBasis ℝ P.domain) (C₀.comp ex.toLinearMap)
       (onto.comp ex.surjective) (fun i : G×Fin 2 => (F.mark i.1).reading onto i.2)
       F.weak_independent (wk center) weakCenter
   have atSpan (j : G) : Submodule.span ℝ (range (col center j))=⊤ := by
-    rw [equalCol center point ha j]
+    refine rawTable_span_of_eq (equalCol center point ha j) ?_
     let s := MarkAt q a
     let e := P.varyingStressEquiv b q a ha q a ha imm
     have left (i : Fin 96) : e (enc.symm (l j center i)) = (F.mark j).leftVector i := by
-      rw [(init j).2.2 i,enc.symm_apply_apply]
-      exact P.varyingStressEquiv_self b q a ha imm _
+      exact (congrArg e ((congrArg enc.symm ((init j).2.2 i)).trans
+        (enc.symm_apply_apply _))).trans (P.varyingStressEquiv_self b q a ha imm _)
     let table (v : Fin 96 → C₀.ker) (d : Fin 2 → Cov) (h : Label) : Table :=
       P.cubicMask s h • markedCubicColumn (fun i => kernelForm W₀ C₀ (v i)) d (P.cubicBeta s h)
     exact table_span_at_center table (funext left) (funext (init j).2.1) (F.mark j).cubic
@@ -594,7 +635,9 @@ theorem MaterialKernelPatch.raw_signed_tables_window
   · intro p p' x hp hp' same v c c'
     obtain ⟨ad,eq⟩ := fixed p p' x hp hp' same v
     obtain ⟨we,ce⟩ := keep p p' x hp hp' same v
-    exact ⟨by rw [test c,test c',ad,we,ce],eq⟩
+    exact ⟨rawWindow_transport (wk:=wk) (col:=col)
+      (good:=fun v => LinearIndependent ℝ v)
+      (full:=fun t => ∀ j, Submodule.span ℝ (range (t j)) = ⊤) test ad we ce,eq⟩
   · intro w hw
     have hwU := sub hw
     let hx := admitted w hwU
