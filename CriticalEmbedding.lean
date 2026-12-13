@@ -52473,6 +52473,121 @@ theorem registered_actual_angular_degree {stage : ℕ}
     rw [mul_div_cancel_left₀ _ dp.ne',div_mul_eq_mul_div,← same,div_self dp.ne']
   exact paid a hp under ⟨w,wp⟩ ⟨d,dp⟩ ⟨step,mul_pos dp tp⟩ rfl fine n
 
+
+/-- The sign is fixed by the old-minus-new convention. At an admitted
+center the ground gate is one, including at the boundary of the buffer. -/
+theorem ReachedGaussianPartition.registered_angle_common
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (d : Pos) (τ : ℝ) (u v z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (θ : (R i.val).packet.commonBody) (y : X) :
+    E₀.registeredCommonKernel R order i a z d θ τ y u v =
+      - E₀.registeredAngleGauge R i a d τ u v z θ y := by
+  let P := (R i.val).packet
+  let pt := (z,(P.original a).offset z + P.samplingRadius • (P.key a θ).val)
+  have mark : ((E₀.gaussian R order i).menu a).mark θ ((d:ℝ),z) =
+      P.sheetPolynomial a 1 pt (d:ℝ) := by
+    change P.sheetPolynomial a ((R i.val).ground.gate z) pt (d:ℝ) = _
+    rw [((R i.val).ground.plateau z (subset_closure hz)).eq_of_nhds]
+  dsimp only [ReachedGaussianPartition.registeredCommonKernel]
+  rw [mark] <;> rfl
+
+theorem ReachedGaussianPartition.registered_angular_layout_mass
+    (order : ℕ) (i : ↥E₀.labels) (arity : Fin (R i.val).packet.count → ℕ)
+    (selected : (R i.val).packet.arity = fun j => arity j+1) :
+    (radialMomentHaar arity).real univ = (E₀.gaussian R order i).law₀.real univ := by
+  let P := (R i.val).packet
+  let point := radialMomentCommonRead P.sheet P.arity arity selected
+  have law : MeasurePreserving point (radialMomentHaar arity) (E₀.gaussian R order i).law₀ :=
+    radialMomentCommonRead_law P.sheet P.arity arity selected
+  unfold Measure.real
+  rw [← law.map_eq,Measure.map_apply law.measurable MeasurableSet.univ,preimage_univ]
+
+private theorem registered_angular_slot_cap {J : ℕ}
+    (b : Fin n × Fin n → Fin (J+1) → ℝ) (s : Fin n × Fin n)
+    {m M : ℝ} (mn : 0 ≤ m) (mm : m ≤ M) :
+    (∑ k, |m * b s k|) ≤ M * ∑ t, ∑ k, |b t k| := by
+  simp only [abs_mul,abs_of_nonneg mn,← Finset.mul_sum]
+  exact mul_le_mul mm
+    (Finset.single_le_sum (f:=fun t => ∑ k, |b t k|)
+      (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _) (Finset.mem_univ s))
+    (Finset.sum_nonneg fun _ _ => abs_nonneg _) (mn.trans mm)
+
+private theorem registered_angular_grid_total {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    {a x : ℝ} (hp : 0 < a) (small : a ≤ 1)
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*P.β)
+    {num count degree : ℕ} (counted : num ≤ count) {R₀ G B r : ℝ}
+    (hr : 0 ≤ R₀) (hR : R₀ ≤ 16) (gn : 0 ≤ G) (bn : 0 ≤ B) (rn : 0 ≤ r)
+    (center : X) :
+    let step : Pos := ⟨Real.sqrt (a^x)*a^P.β,
+      mul_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)) (Real.rpow_pos_of_pos hp _)⟩
+    let S₀ := physicalLatticeSites (closedBall center R₀) (isCompact_closedBall _ _) step
+    (∑ _l : Fin num × ↥S₀, G * (B * (r*a^P.β)^(degree+1))) ≤
+      ((count:ℝ) * (2*16+3)^n * G * B) * a^(-((blockExponent stage/2+2*P.β)*(n:ℝ))) *
+        (r*a^P.β)^(degree+1) := by
+  intro step S₀
+  have nodes := (registered_angle_grid_count center R₀ hr step).trans
+    (registered_site_count_power P hp small band R₀ 16 hr hR)
+  have amount := mul_le_mul (Nat.cast_le.mpr counted : (num:ℝ) ≤ count)
+    nodes (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  rw [Finset.sum_const,Finset.card_univ,Fintype.card_prod,Fintype.card_fin,
+    Fintype.card_coe,nsmul_eq_mul,Nat.cast_mul]
+  exact (mul_le_mul_of_nonneg_right amount (by positivity :
+    0 ≤ G * (B * (r*a^P.β)^(degree+1)))).trans_eq (by ring)
+
+
+theorem registered_angular_reweight {t m s : ℝ}
+    (nonneg : 0 ≤ s) (nearby : |t-1| ≤ 1) (same : t*s=m) :
+    |m| ≤ 2*max 0 s := by
+  rw [← same,abs_mul,abs_of_nonneg nonneg,max_eq_right nonneg]
+  exact mul_le_mul_of_nonneg_right (abs_le.mpr (by
+    obtain ⟨lo,hi⟩ := abs_le.mp nearby
+    constructor <;> linarith)) nonneg
+
+private theorem registered_angular_gain_limit {ρ M m s fee : ℝ}
+    (dp : 0 ≤ ρ) (dm : ρ ≤ M) (fp : 0 ≤ fee)
+    (bound : |-(ρ * max 0 s)| ≤ ρ * fee)
+    (small : |m| ≤ 2*max 0 s) :
+    |-(ρ*m)| ≤ 2*M*fee := by
+  rw [abs_neg,abs_of_nonneg (mul_nonneg dp (le_max_left _ _))] at bound
+  rw [abs_neg,abs_mul,abs_of_nonneg dp]
+  calc
+    _ ≤ ρ*(2*max 0 s) := mul_le_mul_of_nonneg_left small dp
+    _ = 2*(ρ*max 0 s) := by ring
+    _ ≤ 2*(M*fee) := mul_le_mul_of_nonneg_left
+      (bound.trans (mul_le_mul_of_nonneg_right dm fp)) (by norm_num)
+    _ = _ := (mul_assoc _ _ _).symm
+
+/-- On a fixed lattice the old signed convention and the common kernel
+agree both in the finite rule and under the original Haar law. -/
+theorem ReachedGaussianPartition.registered_angle_error_eq
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (d : Pos) (τ : ℝ) (u v z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (Q : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (b : ℝ) (y : X) :
+    let g := E₀.registeredAngleGauge R i a d τ u v z
+    let f := fun θ => E₀.registeredCommonKernel R order i a z d θ τ y u v
+    b * (∑ j, Q.weight j * f (Q.point j)) - b * (∫ θ, f θ ∂(E₀.gaussian R order i).law₀) =
+      (-b) * Q.read (fun θ => g θ y) - (-b) * (∫ θ, g θ y ∂(E₀.gaussian R order i).law₀) := by
+  intro g f
+  have same : f = fun θ => -g θ y :=
+    funext fun θ => E₀.registered_angle_common R order i a d τ u v z hz θ y
+  rw [same,integral_neg]
+  simp only [OriginalAngularAtoms.read,smul_eq_mul,mul_neg,Finset.sum_neg_distrib,neg_mul]
+
+
+/-- The budget is independent of the amplitude. This cap works for
+any charged spatial grid, including the empty one. -/
+def RegisteredAngularGridCap {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (J degree : ℕ) (limit radius : ℝ) : Prop :=
+  ∀ target : ℝ, (registered_actual_angular_degree P J target).choose ≤ degree →
+    ∃ cap : Pos, ∀ a : ℝ, 0 < a → a ≤ (cap:ℝ) →
+    let w := Real.sqrt (a^blockExponent stage)
+    let d := Real.sqrt (a^(blockExponent stage+2*P.β))
+    let step := d * a^P.β
+    ∀ charge : ℝ,
+      charge ≤ limit * a^(-((blockExponent stage/2+2*P.β)*(n:ℝ))) *
+        (radius*a^P.β)^(degree+1) →
+      |(step/d)^n| * ((max 1 (w/d))^J * charge) ≤ a^target
+
 end ActualAngularError
 
 section RegisteredIntegralDepth
@@ -72234,6 +72349,186 @@ theorem OriginalTerminalTemplates.registered_actual_angular [DecidableEq L]
     rw [clear]
 
 #print axioms OriginalTerminalTemplates.registered_actual_angular
+
+
+open GlobalEmbedding.Paper.SymmetricSquareNorms Installation.NativeAccelerationJets
+
+set_option maxHeartbeats 45000000 in
+/-- The bound is chosen before the flight. It pays the full spatial
+grid and all sheets, uniformly in the two observer slots. The same
+weight read at a node is used for both rules. Their common Haar
+integral cancels. The fixed rule may be any member of the selected grid. -/
+theorem OriginalTerminalTemplates.registered_angular_limits [DecidableEq L]
+    (degree J count₀ p : ℕ) (weightL α fee rate value cost coord : ℝ) (ha : 0 < α)
+    (rp : 0 < rate) (geometry : MixedPriceGeometry atlas) (M₀ : ℝ≥0)
+    (fees : ℕ → ℝ × ℝ) :
+    ∃ limit : ℝ, 0 ≤ limit ∧
+    (0 ≤ r → ∀ stage (P : PhysicalFeedbackParameters n stage), RegisteredAngularGridCap P J degree limit r) ∧
+    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+      {e : {v:ℝ // 0<v}} {widthSmall : (e:ℝ) ≤ 1}
+      {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+      (failed : RegisteredFailedStage atlas chosen centers e widthSmall g Fout
+        ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+      (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (P : PhysicalFeedbackParameters n failed.stage)
+      (phase : L → Key → X → ℝ) (wave : L → Key → ℝ),
+      ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity →
+      1 ≤ quarticFeedbackOrder (chosen.block (failed.stage+1)).grade (nativeGridFeedbackDepth n failed.stage) →
+      RegisteredFlightGain P failed.state.amplitude →
+      PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+        failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+          (nativeGridFeedbackDepth n failed.stage)) failed.state →
+      let site := physicalMixedSite atlas geometry centers e widthSmall (chosen.block failed.stage)
+        g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase wave
+      let t := (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))
+      let rad := r*failed.state.amplitude^P.β
+      ∀ {owner : M → L}
+        (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+        (part : ReachedGaussianPartition rooms),
+        (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+        (∀ y, (rooms y).active ⊆ site.obs (owner y)) →
+        ∀ (i : ↥part.labels) (order N : ℕ)
+          (v : {s:ℝ // 0<s}), (v:ℝ) = t/128 → 1 ≤ N → part.PhysicalBumps rooms v →
+        let P₀ := (rooms i.val).packet
+        (rooms i.val).ground.cut = physicalGroundCutoff n →
+        P₀.PolynomialGaussianBounds rad rate value →
+        (∀ K ⊆ P₀.window, P₀.JointCoefficientPrice N v K fee) →
+        ∀ (arity : Fin P₀.count → ℕ),
+        ∀ selected : P₀.arity = fun j => arity j+1,
+        (∀ k ≤ J, P₀.FrozenAngularJets (degree+1+k) cost) →
+        1 ≤ coord →
+        ‖(nativeMomentEuclidean (fun j=>arity j+1)).toContinuousLinearMap‖ ≤ coord →
+        ‖(nativeMomentEuclidean (fun j=>arity j+1)).symm.toContinuousLinearMap‖ ≤ coord →
+        ∀ x₀ : ℝ, (x₀ = blockExponent failed.stage ∨ x₀ = blockExponent failed.stage+2*P.β) →
+        let d₀ : {s:ℝ // 0<s} := ⟨Real.sqrt (site.amplitude^x₀),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let τ := site.amplitude^P.β
+        let step : {s:ℝ // 0<s} := ⟨(d₀:ℝ)*τ,mul_pos d₀.property (Real.rpow_pos_of_pos site.positive _)⟩
+        let K := closedBall (rooms i.val).center (part.width i.val)
+        let S₀ := physicalLatticeSites K (isCompact_closedBall _ _) step
+        let center := fun l : ↥S₀ => physicalLatticeSite (step:ℝ) l.val
+        let coords := Fintype.equivFin (part.chargedGridIndex rooms i step)
+        (P₀.count ≤ count₀) →
+        (part.gaussian rooms order i).law₀.real univ ≤ M₀ →
+        (∀ a, (P₀.density a:ℝ) ≤ M₀) →
+        part.width i.val ≤ 16 →
+        ∀ (scalar : ℝ) (T : ℕ) (w : {s:ℝ // 0<s}), (d₀:ℝ) ≤ w →
+        let O := (part.equation rooms i).domain
+        (∀ a, ∀ j ≤ p, WeightedJetBound (T-j) w O
+          (fun z => (w:ℝ)^j • (part.sharedTargets rooms order scalar j).densityRead
+            rooms part order j scalar i a z) (fees j).2) →
+        ∀ (slots : ℕ) (rules : Fin (Fintype.card (part.chargedGridIndex rooms i step)) →
+          RadialFixedMomentPacket arity degree slots),
+        ∃ eps : part.chargedGridIndex rooms i step → ℝ, (∀ l, 0 ≤ eps l) ∧
+          (∑ l, eps l) ≤ limit * site.amplitude^(-((blockExponent failed.stage/2+2*P.β)*(n:ℝ))) *
+            (r*site.amplitude^P.β)^(degree+1) ∧
+          ∀ (mass : Fin P₀.count → X → ℝ), (∀ a l, |mass a (center l)| ≤
+            2*max 0 (part.actualStrength rooms order p scalar i a d₀ (center l))) →
+          ∀ (a : Fin P₀.count) (p₀ p₁ : Fin n),
+            let u := nativeSlotBasis n p₀
+            let v₁ := nativeSlotBasis n p₁
+            let Q := fun l : ↥S₀ => part.radialSiteMomentAtoms rooms order i arity selected (rules (coords (a,l)))
+            let actual := fun (l : ↥S₀) (y : X) =>
+              (P₀.density a:ℝ) * mass a (center l) *
+                ∑ j, (Q l).weight j * part.registeredCommonKernel rooms order i a (center l) d₀
+                  ((Q l).point j) τ y u v₁
+            ∀ common : RadialFixedMomentPacket arity degree slots,
+            let Q₀ := part.radialSiteMomentAtoms rooms order i arity selected common
+            let H := fun t : X × X => (P₀.density a:ℝ) * mass a t.1 *
+              ∑ j, Q₀.weight j * part.registeredCommonKernel rooms order i a t.1 d₀ (Q₀.point j) τ t.2 u v₁
+            ∀ l, ForcingJet J d₀ O O (fun x =>
+              actual l (siteOffset d₀ x (center l)) - H (center l,siteOffset d₀ x (center l))) (eps (a,l)) := by
+  classical
+  choose tariff tariffPos buy using fun s : Fin n × Fin n =>
+    OriginalTerminalTemplates.registered_actual_angular (cbk:=cbk) (parameter:=parameter)
+      (nativeSlotBasis n s.1) (nativeSlotBasis n s.2) degree J weightL α fee rate value ha rp geometry
+  let b := fun (s : Fin n × Fin n) (k : Fin (J+1)) =>
+    let t := degree+1+k.val
+    2*(k.val.factorial:ℝ)*((t.factorial:ℝ)*tariff s k*(max 1 cost)^t*coord^t)*
+      coord^(degree+1)/(degree.factorial:ℝ)
+  let G := 2*(M₀:ℝ)*physicalDensityPolynomialFee p 0 fees
+  let B₀ := (M₀:ℝ) * ∑ s, ∑ k, |b s k|
+  have fp : 0 ≤ physicalDensityPolynomialFee p 0 fees := by
+    unfold physicalDensityPolynomialFee
+    exact Finset.sum_nonneg fun _ _ => by positivity
+  have gn : 0 ≤ G := mul_nonneg (mul_nonneg (by norm_num) M₀.property) fp
+  have bn : 0 ≤ B₀ := mul_nonneg M₀.property
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _)
+  refine ⟨(count₀:ℝ) * (2*16+3)^n * G * (B₀+B₀),by positivity,?_,?_⟩
+  · intro rn stage P target high
+    exact (registered_actual_angular_degree P J target).choose_spec degree high _ r (by positivity) rn
+  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
+    hμ hμ₁ P phase wave prices grade flight source site t rad owner rooms part
+    trace seen i order N v width first bumps P₀ cut early joint arity selected
+    paid one forward backward x₀ band d₀ τ step K S₀ center coords counted law sheet widthBound
+    scalar T w slow O density slots rules
+
+  have rn := positive.le.trans small
+  have nr : 0 ≤ rad^(degree+1) :=
+    pow_nonneg (mul_nonneg rn (Real.rpow_pos_of_pos site.positive P.β).le) _
+  let eps := fun _ : part.chargedGridIndex rooms i step => G*((B₀+B₀)*rad^(degree+1))
+  refine ⟨eps,fun _ => mul_nonneg gn (mul_nonneg bn nr),?_,?_⟩
+  · exact registered_angular_grid_total (degree:=degree) P site.positive site.small band
+      counted (part.buffer i.val).1.le widthBound gn (add_nonneg bn bn) rn (rooms i.val).center
+  intro mass bounded a p₀ p₁ u v₁ Q actual common Q₀ H l
+  let slot := (p₀,p₁)
+  let gain := fun z => -((P₀.density a:ℝ)*mass a z)
+  have mem : center l ∈ K :=
+    (mem_physicalLatticeSites K (isCompact_closedBall _ _) step l.val).mp l.property
+  have inside : center l ∈ O := (part.buffer i.val).2.trans inter_subset_left mem
+  have amount : |gain (center l)| ≤ G :=
+    registered_angular_gain_limit (P₀.density a).property (sheet a) fp
+      ((part.registered_angle_placed_gain rooms i order p T scalar a d₀ w slow fees (density a)).2
+        (center l) mem) (bounded a l)
+  have lawBound := (part.registered_angular_layout_mass rooms order i arity selected).le.trans law
+  have row : (∑ k, |(radialMomentHaar arity).real univ * b slot k|) ≤ B₀ :=
+    registered_angular_slot_cap b slot measureReal_nonneg lawBound
+
+  let g₀ := part.registeredAngleGauge rooms i a d₀ τ u v₁ (center l)
+  let response := fun (rule : RadialFixedMomentPacket arity degree slots) (x : X) =>
+    let atom := part.radialSiteMomentAtoms rooms order i arity selected rule
+    (P₀.density a:ℝ)*mass a (center l) *
+      ∑ j, atom.weight j * part.registeredCommonKernel rooms order i a (center l) d₀
+        (atom.point j) τ (siteOffset d₀ x (center l)) u v₁
+  let mean := fun x => (P₀.density a:ℝ)*mass a (center l) *
+    (∫ θ, part.registeredCommonKernel rooms order i a (center l) d₀ θ τ
+      (siteOffset d₀ x (center l)) u v₁ ∂(part.gaussian rooms order i).law₀)
+  let price := G*(B₀*rad^(degree+1))
+  have each (rule : RadialFixedMomentPacket arity degree slots) :
+      ForcingJet J d₀ O O (fun x => response rule x - mean x) price := by
+    let atom := part.radialSiteMomentAtoms rooms order i arity selected rule
+    have receipt := buy slot bank failed smooth hμ hμ₁ P phase wave prices grade flight source
+      rooms part trace seen i a order N v width first bumps cut early joint arity cost coord selected
+      paid one forward backward x₀ band slots (fun _ => rule) gain
+    have ev := receipt.2.1 O l
+    have eq : (fun x => response rule x - mean x) =
+        fun x => gain (center l) * atom.read (fun θ => g₀ θ (siteOffset d₀ x (center l))) -
+          gain (center l) * (∫ θ, g₀ θ (siteOffset d₀ x (center l)) ∂(part.gaussian rooms order i).law₀) :=
+      funext fun x => part.registered_angle_error_eq rooms order i a d₀ τ u v₁ (center l)
+        inside atom ((P₀.density a:ℝ)*mass a (center l)) (siteOffset d₀ x (center l))
+    rw [eq]
+    exact ev.increase (mul_le_mul amount (mul_le_mul_of_nonneg_right row nr)
+      (mul_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _) nr) gn)
+  let active := rules (coords (a,l))
+  have op : IsOpen O := (part.equation rooms i).openDomain
+  have diff := ForcingJet.sub op Subset.rfl (each active) (each common)
+  have priceEq : price + price = eps (a,l) := by
+    dsimp only [price,eps]
+    rw [add_mul,mul_add]
+  rw [priceEq] at diff
+  have same : (fun x => response active x - mean x) - (fun x => response common x - mean x) =
+      (fun x => response active x - response common x) := by
+    funext x
+    rw [Pi.sub_apply]
+    ring
+  rw [same] at diff
+  exact diff
+
+#print axioms OriginalTerminalTemplates.registered_angular_limits
 
 end RegisteredActualAdmission
 
