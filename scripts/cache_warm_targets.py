@@ -26,13 +26,32 @@ DECL = re.compile(r"^(?:private |protected |noncomputable )*"
                   r"(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+([^\s(:{]+)")
 
 
-def extraction_only(path, added):
-    # A cache hint only. Require pure deletion plus new import lines, and
-    # check that the removed names occur in the imported files.
-    patch = subprocess.check_output([
+def file_patch(path):
+    return subprocess.check_output([
         "git", "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0",
         "HEAD^", "HEAD", "--", str(path),
     ]).decode("utf-8")
+
+
+def import_additions(path):
+    """Collect a pure addition of simple CE imports. Keep ambiguous edits in the build."""
+    imports = set()
+    inside = False
+    for line in file_patch(path).splitlines():
+        if line.startswith("@@ "):
+            inside = True
+        elif inside and line.startswith(("+", "-")) and line[1:].strip():
+            match = re.fullmatch(r"\+import (CriticalEmbedding(?:\.\w+)+)\s*", line)
+            if not match:
+                return set()
+            imports.add(match[1])
+    return imports
+
+
+def extraction_only(path, added):
+    # A cache hint only. Require pure deletion plus new import lines, and
+    # check that the removed names occur in the imported files.
+    patch = file_patch(path)
     inside = False
     imports = set()
     removed = set()
@@ -55,18 +74,22 @@ def extraction_only(path, added):
     return removed <= moved
 
 
-def choose(files, added, cached, extracted=extraction_only):
-    """Always warm new modules, edited proofs and already cached clients."""
+def choose(files, added, cached, extracted=extraction_only, linked=import_additions):
+    """Warm new modules, edited proofs and cached clients, including the root."""
     warm = []
     deferred = {}
     for mod, path in sorted(files.items()):
-        if added and mod not in added and not cached(mod) and extracted(path, added):
-            deps = parse_header(path.read_text(encoding="utf-8"))
-            if deps and added.intersection(deps):
-                missing = sorted(d for d in set(deps) - files.keys() if not cached(d))
-                if missing:
-                    deferred[mod] = missing
-                    continue
+        if len(files) > 1 and mod != "CriticalEmbedding" and mod not in added and not cached(mod):
+            # A restored proof may already exist as a file. Only defer a consumer
+            # when this change links a different module in this same push.
+            seeds = added if added and extracted(path, added) else linked(path) & (files.keys() - {mod})
+            if seeds:
+                deps = parse_header(path.read_text(encoding="utf-8"))
+                if deps and seeds.intersection(deps):
+                    missing = sorted(d for d in set(deps) - files.keys() if not cached(d))
+                    if missing:
+                        deferred[mod] = missing
+                        continue
         warm.append("+" + mod if mod == "CriticalEmbedding" else mod)
     return warm, deferred
 

@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
-from cache_warm_targets import choose, extraction_only
+from cache_warm_targets import choose, extraction_only, import_additions
 
 
 class CacheSeedTests(unittest.TestCase):
@@ -15,7 +15,8 @@ class CacheSeedTests(unittest.TestCase):
         self.files = {self.old: self.client, self.fresh: Path("Extracted.lean")}
 
     def plan(self, cached=(), extracted=True):
-        return choose(self.files, {self.fresh}, set(cached).__contains__, lambda *_: extracted)
+        return choose(self.files, {self.fresh}, set(cached).__contains__, lambda *_: extracted,
+                      linked=lambda _: set())
 
     def test_only_uncached_extraction_with_missing_input_is_deferred(self):
         self.assertEqual(self.plan(), ([self.fresh], {self.old: [self.gap]}))
@@ -34,6 +35,34 @@ class CacheSeedTests(unittest.TestCase):
                          ([self.old], {}))
         self.assertEqual(choose({"CriticalEmbedding": Path("CriticalEmbedding.lean")},
                                 set(), lambda m: False), (["+CriticalEmbedding"], {}))
+
+    def test_link_to_edited_proof_with_pending_input(self):
+        def plan(cached=(), additions=()):
+            return choose(self.files, set(), set(cached).__contains__,
+                          linked=lambda path: set(additions) if path == self.client else set())
+
+        self.assertEqual(plan(additions=[self.fresh, self.gap]),
+                         ([self.fresh], {self.old: [self.gap]}))
+        for kept in ([self.old], [self.gap]):
+            self.assertEqual(plan(kept, [self.fresh]), ([self.fresh, self.old], {}))
+        for unrelated in ([], [self.gap], [self.old]):
+            self.assertEqual(plan(additions=unrelated), ([self.fresh, self.old], {}))
+
+    @patch("cache_warm_targets.subprocess.check_output")
+    def test_only_added_imports(self, run):
+        start = b"--- a/x\n+++ b/x\n@@ -0,0 +1 @@\n+import CriticalEmbedding.Extracted\n"
+        run.return_value = start + b"+import CriticalEmbedding.Pending\n+\n"
+        self.assertEqual(import_additions(self.client), {self.fresh, self.gap})
+        for edit in (b"-import CriticalEmbedding.Previous", b"+theorem t := w",
+                     b"-  exact old", b"+import Mathlib", b"+import CriticalEmbedding.X -- note"):
+            run.return_value = start + edit
+            self.assertFalse(import_additions(self.client))
+
+    def test_root_wiring_always_builds(self):
+        files = {"CriticalEmbedding": self.client, self.fresh: Path("Extracted.lean")}
+        self.assertEqual(choose(files, {self.fresh}, lambda _: False,
+                                linked=lambda _: {self.fresh}),
+                         (["+CriticalEmbedding", self.fresh], {}))
 
     @patch("cache_warm_targets.subprocess.check_output")
     @patch.object(Path, "read_text", return_value="theorem t := u")
