@@ -66104,6 +66104,64 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
 
 #print axioms OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
 
+/-- A uniform price on the actual radial fields. The coefficient precedes
+all anchors, amplitudes, material windows and signed feedback orders. -/
+def OriginalTerminalTemplates.registeredRightBills
+    (cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
+      (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+      (fun _ _ k ↦ nativeSamplingUnitBall k) r) : Prop :=
+    ∃ K>0, ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {i : L} {xm : M}
+      (R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+        (nativeRadialBodies (ordinaryBody i)) rad xm),
+      OriginalRadialRoomTrace (δ₁:=δ₀) bank R true → R.packet.RightPrice K
+
+theorem OriginalTerminalTemplates.originalOuterShell.pays_right (shell : cbk.originalOuterShell) :
+    OriginalTerminalTemplates.registeredRightBills (parameter:=parameter) cbk := by
+  obtain ⟨K,hK,price⟩ := OriginalTerminalTemplates.originalOuterShell.right_bounds (book:=cbk) shell (fun _ _ k => nativeSamplingUnitBall_compact k)
+  have rp : 0 < r := by
+    obtain ⟨ρ,hρ,_,eqn,_⟩ := shell
+    rw [eqn]
+    exact half_pos hρ
+  refine ⟨(1+r)^n*K,by positivity,?_⟩
+  intro δ₀ positive small bank rad site i xm R trace
+  obtain ⟨y,N,P,hx,stamp,kernel,frames,menu,receipt,labels,_,normal,readings,window,_⟩ := trace
+  subst N
+  have before : P.RightPrice K :=
+    menu.registered_right_price bank hx stamp kernel frames receipt.2.1 R.tensor_eq R.metric_eq price
+  have radius : R.packet.samplingRadius = P.samplingRadius := R.sample_eq.trans menu.radius.symm
+  exact MaterialHaarRoom.RadialGaussianReadings.right_price (P:=P) readings window radius
+    (menu.radius.le.trans menu.scale_le) before
+
+/-- Read the two columns at every charged center of the same partition. -/
+theorem OriginalTerminalTemplates.registeredRightBills.node_slope
+    (paid : OriginalTerminalTemplates.registeredRightBills (parameter:=parameter) cbk) :
+    ∃ K>0, ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+      (part : ReachedGaussianPartition rooms),
+      (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+      (∀ y, (rooms y).packet.RightPrice K) ∧
+      ∀ (α:ℝ), 0<α → ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ (part.equation rooms i).domain, ∀ θ : (rooms i.val).packet.commonBody,
+      let P := (rooms i.val).packet
+      let field := P.original j
+      let p := (c,field.offset c + P.samplingRadius • (P.key j θ).val)
+      let b := field.angular.right p
+      |site.slope| * (max ‖b 0‖ ‖b 1‖ / α) ≤ K/α := by
+  obtain ⟨K,hK,read⟩:=paid
+  refine ⟨K,hK,?_⟩
+  intro δ₀ positive small bank rad site owner rooms part trace
+  have paidField (x:M):=(read bank (rooms x) (trace x))
+  exact ⟨paidField,fun α pos i j c hc θ=>
+    part.registered_node_slope rooms i j c hc θ pos (paidField i.val)⟩
+
+#print axioms OriginalTerminalTemplates.originalOuterShell.pays_right
+#print axioms OriginalTerminalTemplates.registeredRightBills.node_slope
+
 #print axioms OriginalTerminalTemplates.originalOuterShell.pays_rows
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
@@ -66223,6 +66281,51 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_room_obstruction
     OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
       (parameter:=data.p) (cbk:=book) paid.1
   exact ⟨data,book,paid,windows,pivots,failed⟩
+
+/-- Strengthen the retained receipt before obtaining the failed state.
+All prices concern the same original book and registered rooms. -/
+theorem RegisteredRadialData.paid_node_obstruction
+    {target : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData target distance) (pivot : data.PaidRoomPivot)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨target.toRiemannianMetric⟩
+     distance = (fun x y : M => (riemannianEDist IM x y).toReal))
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness target F) :
+    ∃ book : data.RoomBook, (book.originalOuterShell ∧
+      OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+      OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      data.RoomObstructionAt book := by
+  refine RegisteredRadialData.room_obstruction_keeping data
+    (fun book => book.originalOuterShell ∧
+      OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+      OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ?_ hdist absent
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,⟨shell,rows⟩,installed⟩ := pivot
+  have right := OriginalTerminalTemplates.originalOuterShell.pays_right (parameter:=data.p) (cbk:=book) shell
+  exact ⟨book,δ₁,hδ,small,bank,fit,cash,⟨shell,rows,right⟩,installed⟩
+
+#print axioms RegisteredRadialData.paid_node_obstruction
+
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_node_obstruction
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      data.RoomObstructionAt book := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨data,pivot⟩ :=
+    CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_paid_rooms g dimension
+  obtain ⟨book,paid,failed⟩ := RegisteredRadialData.paid_node_obstruction data pivot rfl absent
+  obtain ⟨windows,pivots⟩ :=
+    OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
+      (parameter:=data.p) (cbk:=book) paid.1
+  exact ⟨data,book,paid,windows,pivots,failed⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_paid_node_obstruction
 
 #print axioms RegisteredRadialData.paid_room_obstruction
 #print axioms CriticalEmbedding.Endpoint.original_metric_paid_room_obstruction

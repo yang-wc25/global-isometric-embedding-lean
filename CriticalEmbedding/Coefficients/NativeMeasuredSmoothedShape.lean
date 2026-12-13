@@ -14300,16 +14300,18 @@ def OriginalTerminalTemplates.AngularHaarJets (δ₁ upper scale:ℝ) (J:ℕ) (p
     ∀ k≤J,‖iteratedFDeriv ℝ k (a.jointColumnAtScale (registry:=book) scale) host‖≤price)
 
 /-- The bound refers to the two covectors on the original angular guard. -/
-def OriginalTerminalTemplates.RightBounds (K:ℝ) : Prop :=
+def OriginalTerminalTemplates.RightBoundsAt (motion K:ℝ) : Prop :=
   ∀ i side (a:book.Address i side),∀ stem:HaarStem,
-    _root_.dist stem (a.mark,a.action)≤r/2 → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤r/2 →
+    _root_.dist stem (a.mark,a.action)≤motion → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.dist (row,jet) (a.nominalJetPair book)≤motion →
     let host:=(stem,(row,jet))
     let T:=book.template i side a.room
     let c:=T.cell a.center
     ∀ scale∈Icc 0 r,∀ θ∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),
       let p:=(host,c.sectionPoint host+scale • θ)
       max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard
+
+def OriginalTerminalTemplates.RightBounds (K:ℝ) : Prop := book.RightBoundsAt (r/2) K
 
 /-- One angular constant for both signs and all rooms. -/
 theorem OriginalTerminalTemplates.whole_right_before_scale
@@ -14332,6 +14334,41 @@ theorem OriginalTerminalTemplates.whole_right_before_scale
   exact ⟨paid.1.trans (single.trans (le_add_of_nonneg_left zero_le_one)),paid.2⟩
 
 #print axioms OriginalTerminalTemplates.whole_right_before_scale
+
+set_option maxHeartbeats 12000000 in
+/-- The larger shell pays the full motion allowed by the inner registration.
+The bounded domains in the quadratic windows suffice for compactness. -/
+theorem OriginalTerminalTemplates.originalOuterShell.right_bounds
+    (shell:book.originalOuterShell) (compact:∀ i l k,IsCompact (bodies i l k)) :
+    ∃ K>0,book.RightBoundsAt r K := by
+  classical
+  obtain ⟨ρ,hρ,outer,same,eqn,windows⟩:=shell
+  subst r
+  have eq:book=outer.restrictHalf hρ:=eq_of_heq eqn
+  subst book
+  let I:=Σ i:«ι»,Σ side:Bool,outer.rooms i side
+  have each (j:I):=(outer.template j.1 j.2.1 j.2.2).joint_right_of_compact (compact j.1)
+    (by
+      intro k
+      let T:=outer.template j.1 j.2.1 j.2.2
+      obtain ⟨_,_,_,_,_,p,b,raw,_⟩:=(windows j.1 j.2.1 j.2.2 k).1
+      refine (isCompact_closedBall p b).of_isClosed_subset isClosed_closure
+        (closure_minimal ?_ Metric.isClosed_closedBall)
+      rintro _ ⟨z,hz,rfl⟩
+      apply raw
+      exact ⟨z,hz,by simp [T.positive.le],by simp [T.positive.le],by simp [T.positive.le]⟩)
+  choose K pos pay using each
+  refine ⟨1+∑ j,K j,add_pos_of_pos_of_nonneg one_pos
+    (Finset.sum_nonneg fun j _=>(pos j).le),?_⟩
+  intro i side a stem move row jet close host T c scale hs θ hθ
+  let j:I:=⟨i,side,a.room⟩
+  let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
+  have range:scale∈Icc 0 ρ:=⟨hs.1,hs.2.trans (half_le_self hρ.le)⟩
+  have paid:=pay j a.center live a.selected (stem,(row,jet)) (max_le move close) scale range θ hθ
+  have single:=Finset.single_le_sum (fun l _=>(pos l).le) (Finset.mem_univ j)
+  exact ⟨paid.1.trans (single.trans (le_add_of_nonneg_left zero_le_one)),paid.2⟩
+
+#print axioms OriginalTerminalTemplates.originalOuterShell.right_bounds
 
 /-- The smallest eigenvalue is tested on every direction. The amplitude
 may vanish, and the compact angular body is the one selected by the original cell. -/
@@ -19169,30 +19206,34 @@ set_option maxHeartbeats 12000000 in
 /-- Recovery uses both the physical null condition and the ambient vectors
 of the very same Gaussian read. No identity of independently selected
 kernel bases is needed. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.right_price
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.right_price_at
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
     (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
-    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (stress:N.stress=j₀) (metric:∀ z∈P.window,N.metric z=met)
-    (close:∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r/2)
-    {K:ℝ} (paid:book.RightBounds K) :
+    {motion K:ℝ} (paid:book.RightBoundsAt motion K)
+    (raw:∀ j:Fin P.count,let l:anchors.Label i true:=(menu.index j).val
+      let frozen:=anchors.frozen l
+      ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
+        ∃ member:observer∈(anchors.family i true l.1).window l.2,
+          let live:=anchors.matched l observer member
+          ∀ z∈P.window,
+          let d:=_root_.dist (frozen_mean_jet N (frozen.mark,frozen.action) z)
+            ((live.mark,live.action),live.nominalJetPair book)
+          d<r ∧ d≤motion) :
     P.RightPrice K := by
   intro z hz j θ s p
   let l:anchors.Label i true:=(menu.index j).val
   let fixed:=anchors.frozen l
-  obtain ⟨t,ht,pair⟩:=registered j
+  obtain ⟨t,ht,fit⟩:=raw j
   let live:=anchors.matched l t ht
   let T:=book.template i true live.room
   let c:=T.cell live.center
   let src:=T.source live.center.val
   let stem:=(fixed.mark,fixed.action)
   let w:=frozen_mean_jet N stem z
-  have move:_root_.dist stem (live.mark,live.action)≤r/2:=
-    ((anchors.family i true l.1).stem_near l.2 t ht).le.trans (by linarith only [δpos,δsmall])
-  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤r/2:=by
-    rw [show live.nominalJetPair book=nominal from pair]
-    exact close z hz
+  have move:_root_.dist stem (live.mark,live.action)≤motion:=(le_max_left _ _).trans (fit z hz).2
+  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤motion:=
+    (le_max_right _ _).trans (fit z hz).2
   obtain ⟨u,_,actual⟩:=menu.sheet_gaussian anchors hx stamp kernel frames j z (metric z hz) θ
   have radius:P.samplingRadius∈Icc 0 r:=⟨P.radius_pos.le,menu.radius.le.trans menu.scale_le⟩
   have bound:=paid i true live stem move (N.row z) (fderiv ℝ N.row z) fits
@@ -19205,8 +19246,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.right_price
     have bad: (1:ℝ)=0:=congrArg Prod.fst h
     exact one_ne_zero bad
   obtain ⟨_,_,_,works,_⟩:=live.gaussian_guard_domain book
-  have active:=works w ⟨N.onto z (P.inDomain hz),
-    (max_le move fits).trans_lt (by linarith only [δpos,δsmall])⟩
+  have active:=works w ⟨N.onto z (P.inDomain hz),(fit z hz).1⟩
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,physical,_,_⟩:=active.2
   have kernel (k:Fin 2):mixedStressPencil N.stress (N.row z) ξ (c.right point k)=0:=by
     rw [stress]
@@ -19229,7 +19269,49 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.right_price
   rw [columns 0,columns 1]
   exact bound.1
 
+set_option maxHeartbeats 12000000 in
+/-- Recovery uses both the physical null condition and the ambient vectors
+of the very same Gaussian read. No identity of independently selected
+kernel bases is needed. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.right_price
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (stress:N.stress=j₀) (metric:∀ z∈P.window,N.metric z=met)
+    (close:∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r/2)
+    {K:ℝ} (paid:book.RightBounds K) :
+    P.RightPrice K := by
+  apply menu.right_price_at anchors hx stamp kernel frames stress metric (motion:=r/2) paid
+  intro j l frozen
+  obtain ⟨t,ht,pair⟩:=registered j
+  refine ⟨t,ht,?_⟩
+  intro live z hz dist₀
+  have move:_root_.dist (frozen.mark,frozen.action) (live.mark,live.action)≤r/2:=
+    ((anchors.family i true l.1).stem_near l.2 t ht).le.trans (by linarith only [δpos,δsmall])
+  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤r/2:=by
+    rw [show live.nominalJetPair book=nominal from pair]
+    exact close z hz
+  have bound:dist₀≤r/2:=max_le move fits
+  exact ⟨bound.trans_lt (by linarith only [δpos,δsmall]),bound⟩
+
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.right_price
+
+/-- The registered trace can have a different observer for each sheet.
+Its actual raw distance is sufficient on the retained outer shell. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_right_price
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (raw:menu.RegisteredRawWindow anchors hx stamp kernel frames)
+    (stress:N.stress=j₀) (metric:N.metric=fun _=>met)
+    {K:ℝ} (paid:book.RightBoundsAt r K) :
+    P.RightPrice K := by
+  apply menu.right_price_at anchors hx stamp kernel frames stress (fun z _=>congrFun metric z) paid
+  intro j l frozen
+  obtain ⟨t,ht,fit⟩:=raw j
+  exact ⟨t,ht,fun z hz=>⟨fit z hz,(fit z hz).le⟩⟩
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_right_price
 
 /-- The common damping floor and the complete zeroth-order price apply
 to the same polynomial that enters the Gaussian table. -/

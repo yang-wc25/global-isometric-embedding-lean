@@ -8270,7 +8270,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
 
 /-- Control the two actual right columns on the half-radius material tube
 before choosing an angular dilation, a frame or a reached state. -/
-theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
+theorem ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
     {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model} {metric : Fibre≃L[ℝ]StrongDual ℝ Fibre}
     {basis : Basis (Fin n) ℝ Model}
     {packet : A₁→Fibre→L[ℝ]Full₁} {angular : A₁→Model→L[ℝ]Fibre→L[ℝ]Full₁}
@@ -8278,11 +8278,11 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
     {law : B₁→∀ d,Measure (NativeMarkSource 96 d)}
     {body : B₁→∀ d,Set (NativeMarkSource 96 d)}
     (T : ReferenceOutputRoom.SamplingTemplate room tensor metric basis packet angular stress sign law body r₀)
-    (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
     (compact : ∀ x d,IsCompact (body x d)) :
     let anchors := room.core ×ˢ orthogonalOutputActions Out₁
     let nominal := fun z:Stem₁=>
       (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
+    (∀ k:T.centers,IsCompact (closure ((fun z:anchors=>nominal z.val) '' T.window k))) →
     ∃ K>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
       ∀ w:Raw₁,dist w (nominal z.val)≤r₀/2 →
       ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
@@ -8290,21 +8290,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
         let p:=(w,c.sectionPoint w+a • θ)
         max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard := by
   classical
-  intro anchors nominal
-  have ck : ContinuousOn (room.shape packet) room.core :=
-    room.continuousCarrier.clm_comp (cp.mono room.subset)
-  have cj : ContinuousOn (room.jet angular) room.core :=
-    ((ContinuousLinearMap.compL ℝ Fibre Full₁ Out₁).continuous.comp_continuousOn room.continuousCarrier).clm_comp
-      (ca.mono room.subset)
-  have lift (u:Stem₁) (hu:u∈anchors) : u.1∈room.core := hu.1
-  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
-    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn lift)
-  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
-    ((ContinuousLinearMap.compL ℝ Fibre Out₁ Out₁).continuous.comp continuous_snd).continuousOn.clm_comp
-      (cj.comp continuous_fst.continuousOn lift)
-  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
-  have kb : IsCompact (nominal '' anchors) :=
-    (room.compact.prod (isCompact_orthogonalOutputActions (N:=Out₁))).image_of_continuousOn cn
+  intro anchors nominal closures
   let family (k:T.centers) := (fun z:anchors=>nominal z.val) '' T.window k
   have each (k:T.centers) :
       ∃ K>0,∀ v∈family k,∀ w:Raw₁,dist w v≤r₀/2 →
@@ -8314,9 +8300,6 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
           max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard := by
     let x:B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
     obtain ⟨_,_,scale,_,og,rg,test⟩ := T.paid k
-    have incl : family k⊆nominal '' anchors := by
-      rintro _ ⟨z,_,rfl⟩
-      exact ⟨z.val,z.property,rfl⟩
     have wf : ∀ v∈family k,∀ w:Raw₁,dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
@@ -8337,7 +8320,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
     let H:Set Raw₁:=(fun t:Raw₁×Raw₁=>t.1+t.2) ''
       (closure (family k) ×ˢ Metric.closedBall 0 (r₀/2))
     have cpH:IsCompact H:=
-      ((kb.of_isClosed_subset isClosed_closure (closure_minimal incl kb.isClosed)).prod
+      ((closures k).prod
         (isCompact_closedBall _ _)).image (continuous_fst.add continuous_snd)
     have active (w:Raw₁) (hw:w∈H):c.works tensor metric basis (T.source k.val) (law x _) (body x _) w:=by
       obtain ⟨⟨s,u⟩,⟨hs,hu⟩,rfl⟩:=hw
@@ -8381,6 +8364,52 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
   have h:=pay k (nominal z.val) ⟨z,hz,rfl⟩ w hw a ha θ hθ
   have one:=Finset.single_le_sum (fun l _=>(pos l).le) (Finset.mem_univ k)
   exact ⟨h.1.trans (one.trans (le_add_of_nonneg_left zero_le_one)),h.2⟩
+
+#print axioms ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
+
+/-- Control the two actual right columns on the half-radius material tube
+before choosing an angular dilation, a frame or a reached state. -/
+theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
+    {tensor : Fibre ≃ₗ[ℝ] SymmetricSquare Model} {metric : Fibre≃L[ℝ]StrongDual ℝ Fibre}
+    {basis : Basis (Fin n) ℝ Model}
+    {packet : A₁→Fibre→L[ℝ]Full₁} {angular : A₁→Model→L[ℝ]Fibre→L[ℝ]Full₁}
+    {stress : A₁→Fibre} {sign : A₁→ℝ} {r₀ : ℝ}
+    {law : B₁→∀ d,Measure (NativeMarkSource 96 d)}
+    {body : B₁→∀ d,Set (NativeMarkSource 96 d)}
+    (T : ReferenceOutputRoom.SamplingTemplate room tensor metric basis packet angular stress sign law body r₀)
+    (cp : ContinuousOn packet B₁) (ca : ContinuousOn angular B₁)
+    (compact : ∀ x d,IsCompact (body x d)) :
+    let anchors := room.core ×ˢ orthogonalOutputActions Out₁
+    let nominal := fun z:Stem₁=>
+      (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
+    ∃ K>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
+      ∀ w:Raw₁,dist w (nominal z.val)≤r₀/2 →
+      ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
+        let c:=T.cell k
+        let p:=(w,c.sectionPoint w+a • θ)
+        max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard := by
+  classical
+  intro anchors nominal
+  have ck : ContinuousOn (room.shape packet) room.core :=
+    room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ Fibre Full₁ Out₁).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have lift (u:Stem₁) (hu:u∈anchors) : u.1∈room.core := hu.1
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn lift)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ Fibre Out₁ Out₁).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn lift)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have kb : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N:=Out₁))).image_of_continuousOn cn
+  apply T.joint_right_of_compact compact
+  intro k
+  apply kb.of_isClosed_subset isClosed_closure
+  refine closure_minimal ?_ kb.isClosed
+  rintro _ ⟨z,_,rfl⟩
+  exact ⟨z.val,z.property,rfl⟩
 
 #print axioms ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
 
