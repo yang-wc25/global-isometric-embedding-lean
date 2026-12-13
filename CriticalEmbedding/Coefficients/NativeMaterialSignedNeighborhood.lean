@@ -138,7 +138,9 @@ private theorem transferNeighborhoodFamily {I X K L T : Type*}
       ∃ b : Basis (Fin 96) ℝ (left (u j)).ker, ∀ i, (b i : L) = e (dec (l j i)) := by
   intro dec
   let fwd := dec.trans (e.trans N)
-  refine ⟨rows.1.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective), ?_⟩
+  have ker : LinearMap.ker fwd.toLinearMap = ⊥ := LinearMap.ker_eq_bot.mpr fwd.injective
+  have independent := rows.1.map' fwd.toLinearMap ker
+  refine ⟨independent, ?_⟩
   intro j
   obtain ⟨hp,hu,pos,rk,hr,b,hb⟩ := rows.2 j
   exact ⟨hp,hu,materialNeighborhoodTransfer (A (u j)) (left (u j)) (R (u j))
@@ -508,6 +510,7 @@ theorem MaterialKernelPatch.signedNeighborhoodAt_of_fiber
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
     (fiber : P.neighborhoodGroupFiber b imm q (MarkAt q a) ha) :
     P.signedNeighborhoodAt b q a ha imm := by
+  unfold MaterialKernelPatch.signedNeighborhoodAt
   intro s C₀ nativeMap σ hσ sign hs
   have ht : nativeMap.symm σ≠0 := fun h => hσ (nativeMap.symm.injective (h.trans (map_zero nativeMap.symm).symm))
   refine Exists.elim fiber ?_
