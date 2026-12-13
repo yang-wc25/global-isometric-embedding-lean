@@ -1,0 +1,494 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index 43c3d4c50a06fae773b6af06a2b6ed86fdc1b013..5af5494ddcd149a10730c110a48685c8d004e72b 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -95046,6 +95046,489 @@ theorem registered_fine_series_cost (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ
+ #print axioms registered_fine_fee_nonneg
+ #print axioms registered_fine_series_cost
+ 
++section RegisteredFineReadings
++open Matrix Metric
++open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
++variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++
++/-- Carry both tests and both real sections with their actual norms. -/
++def RegisteredFineReading (rect : Finset (ℕ × ℕ)) (tests : Fin 2 → V)
++    (F : SchwartzMap X (V →L[ℝ] ℂ)) (value : ℝ) : Prop :=
++    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
++    let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
++    let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
++    0 ≤ value ∧
++    (∀ j, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (SchwartzMap.postcompCLM (evaluate j) F) ≤
++      ‖evaluate j‖ * value) ∧
++    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
++      (SchwartzMap.postcompCLM re F) ≤ ‖re‖ * value ∧
++    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
++      (SchwartzMap.postcompCLM im F) ≤ ‖im‖ * value
++
++theorem RegisteredFineReading.increase {rect : Finset (ℕ × ℕ)} {tests : Fin 2 → V}
++    {F : SchwartzMap X (V →L[ℝ] ℂ)} {a b : ℝ} (read : RegisteredFineReading rect tests F a)
++    (le : a ≤ b) : RegisteredFineReading rect tests F b :=
++  ⟨read.1.trans le,fun j => (read.2.1 j).trans (mul_le_mul_of_nonneg_left le (norm_nonneg _)),
++    read.2.2.1.trans (mul_le_mul_of_nonneg_left le (norm_nonneg _)),
++    read.2.2.2.trans (mul_le_mul_of_nonneg_left le (norm_nonneg _))⟩
++#print axioms RegisteredFineReading.increase
++
++theorem registered_fine_first_input (rect : Finset (ℕ × ℕ)) (tests : Fin 2 → V)
++    (F : SchwartzMap X (V →L[ℝ] ℂ)) (A B : SchwartzMap X ℂ) (p : ℕ) {value : ℝ}
++    (read : RegisteredFineReading rect tests F value)
++    (seed : p = 0 → B = 0 ∧ (rect.sup (schwartzSeminormFamily ℂ X ℂ)) A ≤ value) :
++    let evaluate := fun i => ContinuousLinearMap.apply ℝ ℂ (tests i)
++    let input : Fin 2 → SchwartzMap X ℂ := if p = 0 then ![A,B] else
++      fun i => SchwartzMap.postcompCLM (evaluate i) F
++    ∀ i, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (input i) ≤ max 1 ‖evaluate i‖*value := by
++  intro evaluate input i
++  by_cases h : p = 0
++  · have unit : value ≤ max 1 ‖evaluate i‖*value :=
++      le_mul_of_one_le_left read.1 (le_max_left _ _)
++    apply le_trans _ unit
++    unfold input
++    rw [if_pos h]
++    fin_cases i
++    · exact (seed h).2
++    · change (rect.sup (schwartzSeminormFamily ℂ X ℂ)) B ≤ value
++      rw [(seed h).1,map_zero]
++      exact read.1
++  · unfold input
++    rw [if_neg h]
++    exact (read.2.1 i).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) read.1)
++
++#print axioms registered_fine_first_input
++
++/-- The cubic normalization gives a uniform initial value. -/
++theorem registered_fine_vacuum_entry {floor cap : ℝ} {d : Pos} {A B : SchwartzMap X ℂ}
++    (small : (d:ℝ) ≤ 1) (zero : B = 0)
++    (paid : ∀ k l, SchwartzMap.seminorm ℂ k l A ≤
++      ‖registeredPrimaryScale d‖ * registeredVacuumPrice n floor cap k l)
++    (rect : Finset (ℕ × ℕ)) :
++    let initial := ∑ r ∈ rect, registeredVacuumPrice n floor cap r.1 r.2
++    0 ≤ initial ∧ (rect.sup (schwartzSeminormFamily ℂ X ℂ)) A ≤ initial := by
++  intro initial
++  have nn : 0 ≤ initial := Finset.sum_nonneg fun _ _ => registeredVacuumPrice_nonneg _ _ _ _ _
++  have bounded : ‖registeredPrimaryScale d‖ ≤ 1 := by
++    have cube : (d:ℝ)^3 ≤ 1 := pow_le_one₀ d.property.le small
++    unfold registeredPrimaryScale
++    rw [norm_div,norm_mul,norm_neg,Complex.norm_I,one_mul,norm_pow,Complex.norm_real,
++      Real.norm_eq_abs,abs_of_pos d.property]
++    norm_num <;> linarith only [cube]
++  have first := registered_vacuum_rectangle zero paid rect
++  rw [Fin.sum_univ_two] at first
++  change (rect.sup (schwartzSeminormFamily ℂ X ℂ)) A +
++    (rect.sup (schwartzSeminormFamily ℂ X ℂ)) B ≤ ‖registeredPrimaryScale d‖*initial at first
++  exact ⟨nn,(le_add_of_nonneg_right (apply_nonneg _ _)).trans
++    (first.trans (mul_le_of_le_one_left nn bounded))⟩
++
++#print axioms registered_fine_vacuum_entry
++
++/-- Unscaled observations for the final estimate. -/
++def RegisteredFineRaw (rect : Finset (ℕ × ℕ)) (tests : Fin 2 → V)
++    (F : SchwartzMap X (V →L[ℝ] ℂ)) (value : ℝ) : Prop :=
++    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
++    let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
++    let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
++    (∀ j, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (SchwartzMap.postcompCLM (evaluate j) F) ≤ value) ∧
++    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
++      (SchwartzMap.postcompCLM re F) ≤ value ∧
++    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V)))
++      (SchwartzMap.postcompCLM im F) ≤ value
++
++/-- No maximum over realized fields enters this recurrence. -/
++def registeredFineValues {L : ℕ} (fee : Fin L → ℝ) (h η gain initial : ℝ) : ℕ → ℝ
++  | 0 => initial
++  | i+1 => if hi : i < L then (fee ⟨i,hi⟩ * h^(-η) * h^gain) *
++      registeredFineValues fee h η gain initial i else 0
++
++theorem RegisteredHermiteBudget.fine_path
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids 7 J ℓ par d power a material degree)
++    (schedule : ℓ = 2*nativeGridFeedbackDepth n k+1)
++    (fee : Fin (ℓ+1) → ℝ) (nn : ∀ i, 0 ≤ fee i)
++    (old err : Pos) (initial : ℝ) (start : 0 ≤ initial) :
++    let limit := registeredGainCut old err ((∏ i, fee i)*initial)
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++    let gain := 7*(blockExponent k/5120)
++    let slots := registeredFineSlots ids
++    let N := registeredFineMoments par
++    let grade := fun i => registeredPrimaryOrder slots (registeredPrimarySectionSlots slots) N J (ℓ+1-i)
++    let rect := registeredPrimaryRectangles slots N J (ℓ+1)
++    (limit:ℝ) ≤ old ∧
++    ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ limit →
++    ∀ (tests : Fin 2 → V) (src : ℕ → SchwartzMap X (V →L[ℝ] ℂ)) (A B : ℕ → SchwartzMap X ℂ),
++      src 0 = 0 → B 0 = 0 → ((rect 0).sup (schwartzSeminormFamily ℂ X ℂ)) (A 0) ≤ initial →
++      (∀ (i : Fin (ℓ+1)) (v : ℝ),
++        RegisteredFineReading (rect i.castSucc) tests (src i.val) v →
++        (i.val = 0 → B i.val = 0 ∧
++          ((rect i.castSucc).sup (schwartzSeminormFamily ℂ X ℂ)) (A i.val) ≤ v) →
++        (rect i.succ).sup Prod.fst+N ≤ grade i.val → (rect i.succ).sup Prod.snd ≤ grade i.val →
++        let nextValue := fee i*h^(-par.η)*h^gain*v
++        RegisteredFineReading (rect i.succ) tests (src (i.val+1)) nextValue ∧
++        RegisteredFineRaw (rect i.succ) tests (src (i.val+1)) nextValue) →
++      let vals := registeredFineValues fee h par.η gain initial
++      (∀ i : Fin (ℓ+1+1),
++        RegisteredFineReading (rect i) tests (src i.val) (vals i.val) ∧
++        RegisteredFineRaw (rect i) tests (src i.val) (vals i.val)) ∧
++      vals (ℓ+1)*h^(-(4*C*(par.β+par.η))) ≤ h^(2:ℝ)*(err:ℝ) := by
++  intro limit C gain slots N grade rect
++  have endPrice := paid.fine_terminal schedule fee nn old err initial
++  refine ⟨endPrice.1,?_⟩
++  intro h hp small entered tests src A B first zero seed step vals
++  have head : vals 0 = initial := rfl
++  have move (i : Fin (ℓ+1)) :
++      vals i.succ.val = fee i*h^(-par.η)*h^gain*vals i.castSucc.val := by
++    change registeredFineValues fee h par.η gain initial (i.val+1) = _
++    rw [registeredFineValues,dif_pos i.isLt]
++  have span := registered_primary_profile_orders slots N J (ℓ+1)
++  refine ⟨?_,endPrice.2 h hp small entered (fun i => vals i.val) start le_rfl
++    (fun i => (move i).le)⟩
++  intro i
++  induction i using Fin.induction with
++  | zero =>
++    simp only [Fin.val_zero,head,first,RegisteredFineReading,RegisteredFineRaw,map_zero]
++    exact ⟨⟨start,fun _ => mul_nonneg (norm_nonneg _) start,mul_nonneg (norm_nonneg _) start,
++      mul_nonneg (norm_nonneg _) start⟩,fun _ => start,start,start⟩
++  | succ i ih =>
++    rw [move]
++    have fit := span.2.2 i.val i.isLt
++    refine step i (vals i.castSucc.val) ih.1 ?_ fit.1 fit.2
++    intro hi
++    have iz : i = 0 := Fin.ext hi
++    subst i
++    exact ⟨zero,seed⟩
++
++#print axioms RegisteredHermiteBudget.fine_path
++
++
++set_option maxHeartbeats 12000000 in
++/-- The last rectangle contains each pair (0,i) through order J.
++Use the supremum separately at each derivative order. -/
++theorem registered_fine_terminal_unit
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ)
++    (F : SchwartzMap X (V →L[ℝ] ℂ)) (value : ℝ) :
++    let rect := registeredPrimaryRectangles ids N J (ℓ+1) (Fin.last (ℓ+1))
++    let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
++    let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
++    let family := schwartzSeminormFamily ℝ X (StrongDual ℝ V)
++    (rect.sup family) (SchwartzMap.postcompCLM re F) ≤ value →
++    (rect.sup family) (SchwartzMap.postcompCLM im F) ≤ value →
++    ForcingJet J ⟨1,one_pos⟩ univ univ (F : X → V →L[ℝ] ℂ) (2*value) := by
++  intro rect re im family realPart imagPart
++  have finalRect : rect = registeredPrimaryRequest ids (registeredPrimarySectionSlots ids) J := by
++    change registeredPrimaryRequest ids (registeredPrimarySectionSlots ids)
++      (registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1-(ℓ+1))) = _
++    rw [Nat.sub_self] <;> rfl
++  have direct (i : ℕ) (hi : i ≤ J) : (0,i) ∈ rect := by
++    rw [finalRect]
++    exact Finset.mem_union_right _ (Finset.mem_Iic.mpr
++      (show ((0,i) : ℕ × ℕ) ≤ (J,J+1) from ⟨Nat.zero_le _,hi.trans (Nat.le_succ _)⟩))
++  have paid (g : SchwartzMap X (StrongDual ℝ V)) (cap : (rect.sup family) g ≤ value) :
++      ForcingJet J ⟨1,one_pos⟩ univ univ (g : X → StrongDual ℝ V) value := by
++    have sm : ContDiff ℝ ∞ (g : X → StrongDual ℝ V) := g.smooth'
++    refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),(apply_nonneg _ _).trans cap,?_⟩
++    intro i hi y _
++    have bound : SchwartzMap.seminorm ℝ 0 i g ≤ value :=
++      (Seminorm.le_finset_sup_apply (p:=family) (x:=g) (direct i hi)).trans cap
++    change (1:ℝ)^i * ‖iteratedFDeriv ℝ i (g : X → StrongDual ℝ V) y‖ ≤ value
++    rw [one_pow,one_mul]
++    apply le_trans _ bound
++    simpa only [pow_zero,one_mul] using SchwartzMap.le_seminorm ℝ 0 i g y
++  have lift (f : ℝ →L[ℝ] ℂ) (iso : ∀ t, ‖f t‖ = ‖t‖)
++      (g : SchwartzMap X (StrongDual ℝ V)) (cap : (rect.sup family) g ≤ value) :
++      ForcingJet J ⟨1,one_pos⟩ univ univ (fun y => f.comp (g y)) value := by
++    let L := (ContinuousLinearMap.compL ℝ V ℝ ℂ) f
++    have norm : ‖L‖ ≤ 1 := by
++      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
++      intro v
++      rw [one_mul]
++      apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
++      intro q
++      change ‖f (v q)‖ ≤ ‖v‖*‖q‖
++      rw [iso]
++      exact v.le_opNorm q
++    have jet := paid g cap
++    exact (ForcingJet.linear isOpen_univ (Subset.refl univ) L jet).increase
++      (mul_le_of_le_one_left jet.budget.2.1 norm)
++  have hr := lift Complex.ofRealCLM (fun t => by
++    change ‖(t:ℂ)‖ = ‖t‖
++    rw [Complex.norm_real]) (SchwartzMap.postcompCLM re F) realPart
++  have hi := lift (Complex.I • Complex.ofRealCLM) (fun t => by
++    change ‖Complex.I*(t:ℂ)‖ = ‖t‖
++    rw [norm_mul,Complex.norm_I,one_mul,Complex.norm_real]) (SchwartzMap.postcompCLM im F) imagPart
++  rw [two_mul]
++  apply ForcingJet.congr isOpen_univ (Subset.refl univ)
++    (ForcingJet.add isOpen_univ (Subset.refl univ) hr hi)
++  intro y _
++  apply ContinuousLinearMap.ext
++  intro q
++  change F y q = ((F y q).re : ℂ) + Complex.I * ((F y q).im : ℂ)
++  rw [mul_comm Complex.I,Complex.re_add_im]
++
++#print axioms registered_fine_terminal_unit
++
++/-- Pull the full jet back by the inverse physical translation and
++dilation. The width in the jet cancels each inverse derivative power. -/
++theorem registered_fine_terminal_shift {J : ℕ} {value : ℝ} {g : X → V}
++    (jet : ForcingJet J ⟨1,one_pos⟩ univ univ g value) (c : X) (d : Pos) :
++    ForcingJet J d univ univ (fun x => g ((d:ℝ)⁻¹ • (x-c))) value := by
++  let f := fun x : X => g ((d:ℝ)⁻¹ • (x-c))
++  have sm : ContDiff ℝ ∞ f :=
++    (contDiffOn_univ.mp jet.smooth).comp ((contDiff_id.sub contDiff_const).const_smul _)
++  have same : (fun y : X => f (c+(d:ℝ) • y)) = g := by
++    funext y
++    simp only [f,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
++  refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),jet.budget.2.1,?_⟩
++  intro i hi x _
++  let y := (d:ℝ)⁻¹ • (x-c)
++  have back : c+(d:ℝ) • y = x := by
++    unfold y
++    rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
++  have b : (1:ℝ)^i * ‖iteratedFDeriv ℝ i g y‖ ≤ value := jet.budget.2.2 i hi y (mem_univ _)
++  rw [one_pow,one_mul,← same,registered_affine_jet_norm,back] at b
++  exact b
++
++#print axioms registered_fine_terminal_shift
++
++/-- Apply this to the final source in the series. All centers and
++positive physical widths have the same terminal charge. -/
++theorem RegisteredFineRaw.terminal
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {N J ℓ : ℕ} {tests : Fin 2 → V}
++    {F : SchwartzMap X (V →L[ℝ] ℂ)} {value : ℝ}
++    (read : RegisteredFineRaw
++      (registeredPrimaryRectangles ids N J (ℓ+1) (Fin.last (ℓ+1))) tests F value) :
++    ForcingJet J ⟨1,one_pos⟩ univ univ (F : X → V →L[ℝ] ℂ) (2*value) ∧
++    ∀ (c : X) (d : Pos), ForcingJet J d univ univ (fun x => F ((d:ℝ)⁻¹ • (x-c))) (2*value) := by
++  have jet := registered_fine_terminal_unit ids N J ℓ F value read.2.1 read.2.2
++  exact ⟨jet,fun c d => registered_fine_terminal_shift jet c d⟩
++
++#print axioms RegisteredFineRaw.terminal
++
++
++/-- Select the last member of the purchased path and restrict the
++translated estimate to the observation domain and its sample set. -/
++theorem registered_fine_terminal_source
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {N J ℓ : ℕ} {tests : Fin 2 → V}
++    {src : ℕ → SchwartzMap X (V →L[ℝ] ℂ)} {vals : ℕ → ℝ}
++    (path : ∀ i : Fin (ℓ+1+1),
++      RegisteredFineReading (registeredPrimaryRectangles ids N J (ℓ+1) i) tests (src i.val) (vals i.val) ∧
++      RegisteredFineRaw (registeredPrimaryRectangles ids N J (ℓ+1) i) tests (src i.val) (vals i.val)) :
++    ForcingJet J ⟨1,one_pos⟩ univ univ (src (ℓ+1) : X → V →L[ℝ] ℂ) (2*vals (ℓ+1)) ∧
++    ∀ (c : X) (d : Pos) (U Z : Set X),
++      ForcingJet J d U Z (fun x => src (ℓ+1) ((d:ℝ)⁻¹ • (x-c))) (2*vals (ℓ+1)) := by
++  have last := RegisteredFineRaw.terminal (ids:=ids) (N:=N) (J:=J) (ℓ:=ℓ)
++    (path (Fin.last (ℓ+1))).2
++  refine ⟨last.1,?_⟩
++  intro c d U Z
++  simpa only [div_self d.property.ne',max_self,one_pow,one_mul] using
++    (last.2 c d).change_width (v:=d) (le_refl J) (subset_univ U) (subset_univ Z)
++
++#print axioms registered_fine_terminal_source
++
++end RegisteredFineReadings
++
++section RegisteredFineShell
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 80000000
++set_option synthInstance.maxHeartbeats 350000
++set_option synthInstance.maxSize 4096
++set_option maxRecDepth 24000
++open Function Filter IsManifold GaussianPrimary Endpoint.PrimaryGaussianTransport
++open CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open scoped Matrix ComplexOrder Matrix.Norms.Elementwise ComplexConjugate
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++open MeasureTheory Metric GaussianPrimary IsManifold CriticalEmbedding.NewBatch09
++open scoped Classical MeasureTheory BigOperators
++
++variable {L : Type*} [Fintype L] {h : ℕ}
++  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++open Module MeasureTheory GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
++open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
++  Installation.PulseStageMetricBudget Installation.TerminalShapeBudget Incidence.ActualCopies
++open scoped AtlasParameterInstances
++
++attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
++
++variable {pos : 0<n} {inv : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos} {Nmin : Fin 2 → ℕ}
++  {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
++  {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
++  {d ds : RetainedSite n (inv.beforePulse+1) → M → ℝ} {ε δ : ℝ}
++  {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((inv.beforePulse+1)*colors n) → ℝ}
++  {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
++  {fields : ReferencePulseFields (f:=f) weight weak}
++  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
++  {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
++  {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f:=f)
++    (materialPulseInterval 4).2.1.le (fun (_:OldLine n) (_:M×ℝ) ↦ (1:ℝ)) B}
++  {parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
++  {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))}
++  {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
++  {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart : L → M} {r δ₁ : ℝ}
++  {δpos : 0 < δ₁} {δsmall : δ₁ ≤ r}
++
++local notation "momentCore" idx =>
++  nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)
++    B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
++local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
++local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
++local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
++  weight (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
++
++variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
++  (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
++  (fun _ _ k ↦ nativeSamplingUnitBall k) r}
++
++section RegisteredReadPaid
++open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
++open Installation.PolarGap Installation.NativeAccelerationJets
++open Endpoint.InvoicePrimitives SliceCoordinates DirectedMasterFunding
++open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
++open CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open scoped TensorProduct InnerProductSpace Matrix ComplexOrder Matrix.Norms.Elementwise ComplexConjugate LineDeriv
++open Matrix Metric Filter GlobalEmbedding.Paper.SymmetricSquareNorms
++attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
++set_option maxHeartbeats 180000000
++set_option maxRecDepth 36000
++set_option synthInstance.maxSize 4096
++
++/-- Pass the step record of RegisteredPrimaryFieldsPriceAt directly.
++The unused clauses of that record can be arbitrary propositions.
++The same fixed price controls iteration and the four final readings. -/
++theorem OriginalTerminalTemplates.originalOuterShell.registered_read_paid
++    (shell : cbk.originalOuterShell) (J N : ℕ) (rect : Finset (ℕ × ℕ))
++    (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ)) (fee₀ : ℕ → ℕ → ℝ)
++    (K Cχ cG G₀ upper inverse B₀ ρ₀ freq invoice : ℝ) :
++    ∃ cap : ℝ, 0 ≤ cap ∧
++    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ r} (bank : cbk.Anchors δ₀ positive tiny)
++      {radius : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
++      (rooms : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
++        (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
++      (part : ReachedGaussianPartition rooms),
++      (∀ p, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms p) true) →
++      ∀ rate : ℝ, (∀ i : ↥part.labels, (rooms i.val).packet.PolynomialGaussianBounds radius rate freq) →
++      ∀ (i : ↥part.labels) (j : Fin (rooms i.val).packet.count)
++        (c : X) (hc : c ∈ closedBall (rooms i.val).center (part.width i.val))
++        (t : nativeRadialBodies (ordinaryBody (owner i.val))
++          ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j)),
++      let P := (rooms i.val).packet
++      let N₁ := (rooms i.val).normal
++      let ob := site.chart (owner i.val)
++      let room : c ∈ P.window := (rooms i.val).subset ((part.buffer i.val).2 hc).1
++      ∀ {J₀ : ℕ} {τ R₁ : ℝ}, PurchasedNormalRowBounds N₁ met J₀ P.window τ R₁ invoice →
++      ∀ {ord : ℕ} {Z : Set X} {ℓ Δ R₀ F₀ E₀ : ℝ},
++      PhysicalSourceRowGeometry N₁.stress site.σ (site.reference ∘ (ob.symm : X → M)) N₁.frame
++        (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)) (P.window ∩ ob.target)
++        Z ℓ Δ ord cG G₀ R₀ inverse F₀ E₀ →
++      R₀*Δ ≤ upper → J+1 ≤ ord → ∀ lp : 0 < ℓ, ℓ ≤ 1 → 0 < cG →
++      let width : {s : ℝ // 0<s} := ⟨ℓ,lp⟩
++      ∀ {d₀ mesh : {s : ℝ // 0<s}} {r₁ : ℝ} {z : X},
++      (d₀:ℝ) ≤ mesh → (mesh:ℝ) ≤ r₁ → (d₀:ℝ) ≤ ℓ →
++      let U := ball z (2*r₁)
++      U ⊆ P.window → U ⊆ Z →
++      let field := P.original j
++      let addr := (c,field.offset c+P.samplingRadius • t.val)
++      let physical := field.angular.physical addr (field.inside c room t)
++      let ξ := field.frequency addr
++      let β := field.angular.right addr
++      let V := (N₁.row c).ker
++      let tests := fun i : Fin 2 => (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : V)
++      let basis := (P.registered_visit_basis c room).toBasis
++      let evaluate := fun i => ContinuousLinearMap.apply ℝ ℂ (tests i)
++      let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
++      let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
++      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c)
++        (fderiv ℝ N₁.row c) ξ β (field.angular.left addr)
++      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
++      let u := 1+ordinaryPrimitiveGramPrice 2 W
++      let v := (1+ordinaryPhysicalRowPrice 2 W)^2
++      ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (h₀ gain : ℝ),
++      0 < h₀ → h₀ ≤ 1 → 0 < ρ₀ → gain ≤ (N:ℝ)*par.β → 4*(ρ₀^N)⁻¹ ≤ B₀ →
++      r₁ ≤ 4*ℓ → r₁ ≤ B₀*ℓ*h₀^gain →
++      ∀ χ : X → ℝ, ForcingJet (J+1) mesh U U χ Cχ → 0 ≤ K →
++      (∀ i, RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t (basis i) 1)) →
++      (∀ i, RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t (basis i) (-1))) →
++      (c ∉ U → ∀ y : X, c+(d₀:ℝ) • y ∈ tsupport χ → ρ₀*h₀^(-par.β) ≤ ‖y‖) →
++      (∀ y : X, c+(d₀:ℝ) • y ∈ tsupport χ → ‖y‖ < ρ₀*h₀^(-par.β) →
++        χ =ᶠ[𝓝 (c+(d₀:ℝ) • y)] fun _ => 1) →
++      tsupport χ ⊆ U → HasCompactSupport χ →
++      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * h₀^par.η)
++      let ids := registeredFineSlots ids₀
++      let request := registeredPrimaryRequest ids (registeredPrimarySectionSlots ids) J
++      ∀ (p : ℕ) (src dst : SchwartzMap X (V →L[ℝ] ℂ))
++        (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)),
++      let input : Fin 2 → SchwartzMap X ℂ := if p = 0 then ![A,B] else
++        fun l => SchwartzMap.postcompCLM (evaluate l) src
++      let slots := if p = 0 then fun k l => ({(k,l)} : Finset (ℕ × ℕ)) else ids₀
++      let fee := if p = 0 then fun _ _ => (1:ℝ) else fee₀
++      let r₀ := SchwartzMap.postcompCLM re src
++      let s₀ := SchwartzMap.postcompCLM im src
++      let L₀ := mixedStressRangeSection N₁.stress (N₁.row c) ξ
++      let H := P.ordinaryKernelAction j c t 2 A B
++      let er := r₀-SchwartzMap.postcompCLM re H
++      let ei := s₀-SchwartzMap.postcompCLM im H
++      let invFee := ContinuousLinearMap.opNorm (E := StrongDual ℝ V)
++        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) L₀
++      ∀ {proj drift ground solve realEq imagEq sectionEq basisJet support rest : Prop},
++      (proj ∧ drift ∧ ground ∧ solve ∧
++        (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
++          fee k l*(if p = 0 then 1 else u)*(if p = 0 then 1 else v)*
++            (1+(if p = 0 then 1 else gap)⁻¹)*
++            ∑ i : Fin 2, ((slots k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) ∧
++        realEq ∧ imagEq ∧ sectionEq ∧
++        (∀ k l : ℕ,
++          SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
++          SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er) ∧
++        basisJet ∧ support ∧
++        (∀ y q, dst y q = -P.ordinaryDoubleKernelRemainder j c y t q d₀ A B a b χ) ∧ rest) →
++      ∀ {value : ℝ}, RegisteredFineReading request tests src value →
++      (p = 0 → B = 0 ∧ (request.sup (schwartzSeminormFamily ℂ X ℂ)) A ≤ value) →
++      rect.sup Prod.fst+N ≤ J → rect.sup Prod.snd ≤ J →
++      let outgoing := cap*h₀^(-par.η)*h₀^gain*value
++      let test := fun i => (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (SchwartzMap.postcompCLM (evaluate i) dst)
++      let realPart := (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V))) (SchwartzMap.postcompCLM re dst)
++      let imagPart := (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ V))) (SchwartzMap.postcompCLM im dst)
++      RegisteredFineReading rect tests dst outgoing ∧
++      (∀ i, test i ≤ outgoing) ∧ realPart ≤ outgoing ∧ imagPart ≤ outgoing := by
++  classical
++  obtain ⟨cap,nn,pay⟩ := OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
++    (parameter:=parameter) (cbk:=cbk) shell J N rect (registeredFineSlots ids₀) (registeredFineFee fee₀)
++    (registered_fine_fee_nonneg fee₀) K Cχ cG G₀ upper inverse B₀ ρ₀ freq invoice
++  refine ⟨cap,nn,?_⟩
++  intro δ₀ positive tiny bank radius site owner rooms part trace rate early i j c hc t
++    P N₁ ob room J₀ τ R₁ purchased ord Z ℓ Δ R₀ F₀ E₀ geo rows order lp small cg width
++    d₀ mesh r₁ z fits within narrow U inside sample field addr physical ξ β V tests basis
++    evaluate re im pair W u v stage par h₀ gain hp ha np buy price short fine χ cut hk
++    pos neg far flat held compact gap ids request p src dst A B a b input slots fee r₀ s₀
++    L₀ H er ei invFee proj drift ground solve realEq imagEq sectionEq basisJet support rest
++    record value read seed moments orders outgoing test realPart imagPart
++  obtain ⟨_,_,_,_,cost,_,_,_,paid,_,_,nextRead,_⟩ := record
++  have gram : twoColumnGram W = phaseRowGram pair.1 pair.2 :=
++    sqrtWeightedColumns_gram_eq_phaseRowGram (field.angular.hessian addr) pair.1 pair.2
++      physical.2.2.1 physical.2.2.2.1 physical.2.2.2.2.1.posSemidef
++  have definite : (twoColumnGram W).PosDef := gram.symm ▸ physical.2.2.2.2.2.2.1
++  have pg : 0 < gap := mul_pos (by norm_num : (0:ℝ) < 2)
++    (mul_pos (abs_pos.mpr (spectralMinus_neg (gramDet_pos_of_posDef W definite)).ne)
++      (Real.rpow_pos_of_pos hp _))
++
++  have tariff := (registered_fine_series_cost ids₀ fee₀ p A B input W pg cost).2.2
++  have inputs := registered_fine_first_input request tests src A B p read seed
++  obtain ⟨no,scalar,realPaid,imagPaid,rawScalar,rawReal,rawImag⟩ :=
++    pay bank rooms part trace rate early i j c hc t purchased geo rows order lp small cg
++      (d₀:=d₀) (mesh:=mesh) (r₁:=r₁) (z:=z) fits within narrow inside sample
++      par h₀ gain hp ha np buy price short fine χ cut hk pos neg far flat held compact
++      A B input L₀ r₀ s₀ a b tariff rfl paid value read.1 dst nextRead
++      inputs read.2.2.1 read.2.2.2 moments orders
++  exact ⟨⟨no,scalar,realPaid,imagPaid⟩,rawScalar,rawReal,rawImag⟩
++
++#print axioms OriginalTerminalTemplates.originalOuterShell.registered_read_paid
++end RegisteredReadPaid
++
++end RegisteredFineShell
++
+ /-- Preserve every clause of the ordinary payment when extra numerical
+ bounds are recorded on its witnesses. -/
+ abbrev registeredKeptDegree
