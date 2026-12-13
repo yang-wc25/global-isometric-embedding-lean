@@ -1,0 +1,197 @@
+import CriticalEmbedding.Coefficients.NativeRespondingData
+import CriticalEmbedding.Coefficients.NativeReservedGraphResponse
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulseGeometry
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3200000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Amb" => ReferenceAmbient n
+local notation "Arr" => FourColumnFamily n Amb
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+open CategoryTheory
+open scoped Manifold
+
+local notation "Label" => Fin (4*n)
+
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+open MeasureTheory
+open scoped MeasureTheory
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+open NativeStress
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation:max "accel" B:max q:max y:max i:max => materialSpray (n := n) (M := M) (lo := lowerₚ) (hi := upperₚ) (f := f) radius₁ B (materialRawDecode (n := n) q) y i
+
+open Installation.FiniteInstallationFamily
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Time" => Icc (0:ℝ) 1
+local notation "Q" => ((n-2)*(n-1)/2)
+
+variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → ReferenceAmbient n)
+  (χ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
+  (fields : ReferencePulseFields (f := f) weight weak)
+
+private theorem selected_rotated_mean (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (selected : PhysicalFourDirectionAt b «D» raw z m ρ sf θ d ds ε δ C code seed imm) :
+    RotatedOriginalMean b «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm := by
+  obtain ⟨E,V,B,opened,slab,smooth,norm,compare,spray,rotations⟩ := selected
+  refine ⟨E,V,B,opened,slab,smooth,norm,compare,spray,?_⟩
+  intro extra ae U hU zero
+  obtain ⟨q,hq,prop,rot,energy⟩ := rotations extra ae U hU zero
+  refine ⟨q,hq,prop,rot,?_,?_⟩
+  · intro y i
+    exact (true_pair_energy (accel B q y i)).symm.trans (energy y i)
+  · intro ratios p t cost pulse
+    exact electedInnerDebit_mean (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code)
+      «D» raw z m ρ sf θ d ds ε δ C seed χ weight weak fields
+      (fun _ _ => 1) ratios p t cost orderₚ B spray (materialRawDecode (n := n) q) pulse hn hz
+
+/-- The prices are paid on the original raw, with the original
+metric. One coupling lies in both paid windows. -/
+theorem elected_candidate_graph_response (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
+    (hflag : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf j))
+    (respond : OriginalMetricGraphResponse g₀ g h₇ height s dist cb db lim f)
+    (rad : ℝ) (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (floor : ℝ)
+    (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds floor)
+    (reg : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ Set.range (χ j)⊆Icc 0 1)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (main : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C)
+    (mixed : TerminalMixedWindow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
+      (code := code) «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C seed rad)
+    (rot : OriginalFourDirectionWindow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z m ρ sf θ d ds δ C seed orderₚ imm)
+    (upper : ℝ) (positive : 0<upper) :
+    ∃ e∈Ioo 0 upper,ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds e δ C code b g weight rad ∧
+      RotatedOriginalMean b «D» raw z m ρ sf θ d ds e δ C code seed χ weight weak fields imm ∧
+      GraphDebitPrices «D» raw z m ρ sf θ d ds e δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields := by
+  have basic := NativeMainlineWindow.basic (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code main
+  have held := NativeBasicRankWindow.exact_held (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code basic
+  obtain ⟨cap,capPos,buy⟩ := reference_inner_debit_prices
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (b := b) («D» := «D») (raw := raw) (z := z)
+    (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code) (g := g)
+    weight weak fields g href imm hf hflag sites.layout.selector_smooth sites.layout.selector_range
+    sites.layout.donor_smooth held
+  obtain ⟨e,he,geom,selected⟩ := elect_joint_pulse_rotations
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+    b «D» raw z m ρ sf θ d ds δ C seed g imm weight rad base sw K O floor sites main mixed rot
+    (min upper cap) (lt_min positive capPos)
+  have heCap : e ∈ Ioc 0 cap := ⟨he.1,he.2.le.trans (min_le_right _ _)⟩
+  have priced := buy e heCap χ (fun j => (reg j).1) (fun j => (reg j).2)
+  refine ⟨e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,geom,
+    selected_rotated_mean b «D» raw z m ρ sf θ d ds e δ C code seed χ weight weak fields imm hn hz selected,?_⟩
+  intro ratios p t cost hcost H
+  obtain ⟨hH,L,hL,smoothAndPrice⟩ :=
+    priced (fun _ _ => 1) ratios p t cost hcost (fun _ => contMDiff_const)
+  obtain ⟨a,c,ha,hc,placement⟩ := respond L hL.le
+  refine ⟨hH,L,a,c,hL,ha,hc,smoothAndPrice,?_⟩
+  intro A hA
+  exact placement (H.family (n := n)) A hA.1 hA.2 (smoothAndPrice A).1 (smoothAndPrice A).2
+
+theorem named_responding_fiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (respond : OriginalMetricGraphResponse g₀ g h₇ height s dist cb db lim f)
+    (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ) (h₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ))
+    (full : FourDirectionPulseFiber «D» seed r Nmin f₀ t b g old bank w region C weight imm) :
+    NamedRespondingFiber «D» seed r Nmin f₀ t b g old bank w region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,memCode,detect,choices⟩ := full
+  delta NamedRespondingFiber
+  intro raw base
+  obtain ⟨χ,reg,inside,nerve⟩ := _root_.CriticalEmbedding.Endpoint.exists_inner_strength_selectors
+    (n := n) (M := M) (pos := pos) «D» raw base ρ sf θ sw K O d ds η sites
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,χ,reg,inside,nerve,
+    code,memCode,detect,?_⟩
+  intro δ hδ J opened mem
+  obtain ⟨z,m,insideJ,cand,main,mixed,rot,_,initial,prefixPass⟩ := choices δ hδ J opened mem
+  obtain ⟨hn,hz⟩ := cand.2.2.2.2.2
+  have smoothRaw (j : «D».Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j) :=
+    (h₀ j).add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
+  refine ⟨z,m,insideJ,cand,main,mixed,rot,?_,initial,prefixPass⟩
+  exact elected_candidate_graph_response (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+    (d := d) (ds := ds) (δ := δ) (C := C) (code := code) (seed := seed) (g := g)
+    (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db)
+    (lim := lim) (χ := χ) (weight := weight) (weak := weak) (fields := fields)
+    imm href smoothRaw prog.switch_smooth respond r base sw K O η sites reg hn hz main mixed rot
+
+theorem FourDirectionPulseData.responding_material {P : M → Amb} {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) P x)}
+    (smooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ P) {U : M → Set M} {Nmin : Fin 2 → ℕ}
+    («given» : FourDirectionPulseData P imm g U Nmin) (respond : OriginalMetricGraphResponse g₀ g h₇ height s dist cb db lim P) :
+    RespondingMaterialData P imm g U Nmin g₀ h₇ height s dist cb db lim := by
+  delta RespondingMaterialData
+  intro hd
+  obtain ⟨seed,weight,weak,fields,r,hr,hpos,«D»,hD,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,every⟩ := «given»
+  refine ⟨seed,weight,weak,fields,r,hr,hpos,«D»,hD,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,?_⟩
+  intro region hreg
+  exact named_responding_fiber (n := n) (M := M) (pos := hpos) (f := P)
+    (b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd))
+    («D» := «D») (C := C) (seed := seed) (g := g) (g₀ := g₀)
+    (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim)
+    (weight := weight) (weak := weak) (fields := fields)
+    imm smooth respond r Nmin (fun _ _ => 0) (fun _ => contMDiff_const) t old bank w region (every region hreg)
+
+#print axioms selected_rotated_mean
+#print axioms elected_candidate_graph_response
+#print axioms named_responding_fiber
+#print axioms FourDirectionPulseData.responding_material
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
