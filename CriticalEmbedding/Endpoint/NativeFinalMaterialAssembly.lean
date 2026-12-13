@@ -346,8 +346,8 @@ theorem terminal_scalar_remainder_smooth
   apply (((reg part hp).mul (reg amp ha)).smul remainder).congr
   intro z hz
   change _ = (part (e.symm z)*amp (e.symm z)) •
-    fund.remain«D» («D» left z) («D» right z) («D» angle z) («D» shift z) («D» step z)
-  dsimp only [der, inv]
+    fund.remainder («D» left z) («D» right z) («D» angle z) («D» shift z) («D» step z)
+  dsimp only [«D», inv]
   rw [terminal_scalar_first_chart left hl e he hz,
     terminal_scalar_first_chart right hr e he hz,terminal_scalar_first_chart angle hw e he hz,
     terminal_scalar_first_chart shift hs e he hz,terminal_scalar_first_chart step ht e he hz]
@@ -1017,10 +1017,8 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
     preV (fun l z hz => by rcases hz with ⟨y,hy,rfl⟩; exact preD l y hy) termV
     (fun l z hz => by rcases hz with ⟨y,hy,rfl⟩; exact termD l y hy)
   have same : Fpre+(Fnew-Fpre)=Fnew := by abel
-  change (∀ x, ‖(Fpre+(Fnew-Fpre)) x-F₀ x‖≤_) ∧
-    (∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) ((Fpre+(Fnew-Fpre))-F₀) x‖≤_) ∧
-    Reference.Draft.heightMargins (Fpre+(Fnew-Fpre)) distG _ _ ∧ Topology.IsClosedEmbedding (Fpre+(Fnew-Fpre)) at result
-  simpa only [same] using result
+  rw [← same]
+  exact result
 
 end Height
 end CriticalEmbedding.Endpoint
