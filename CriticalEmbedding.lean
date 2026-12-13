@@ -41783,6 +41783,222 @@ theorem ReachedGaussianPartition.registered_gauge_atom_gram
 #print axioms registered_gauge_target
 #print axioms registered_gauge_gram_zero
 
+/-- The unit in the shared tail budget remains available even at the last
+allowed prefix. This estimate also covers the zero displacement and p=0. -/
+private theorem registered_signed_margin {p J : ℕ} (hp : p ≤ J)
+    (fee : ℕ → ℝ × ℝ) (f : ℕ → ℝ) (d w ε : ℝ) (dw : 0 ≤ d) (wp : 0 < w)
+    (price : ∀ s : Fin p, w^(s.val+1)*|f (s.val+1)| ≤ (fee (s.val+1)).2)
+    (ratio : d/w ≤ ε) (cash : ε*physicalSharedTailPrice J fee ≤ 1/2) :
+    f 0 - 1/2 + ε ≤ ∑ k : Fin (p+1), d^k.val*f k.val := by
+  let cost := ∑ s : Fin p, |(fee (s.val+1)).2|
+  have dn := div_nonneg dw wp.le
+  have pos := dn.trans ratio
+  have spent : ε*(1+cost) ≤ 1/2 :=
+    (mul_le_mul_of_nonneg_left (physicalSharedTailPrice_prefix J fee hp) pos).trans cash
+  have nn : 0 ≤ cost := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have one : d/w ≤ 1 := ratio.trans (by linarith only [spent,mul_nonneg pos nn])
+  have each (s : Fin p) : |d^(s.val+1)*f (s.val+1)| ≤ ε*|(fee (s.val+1)).2| := by
+    have power : (d/w)^(s.val+1) ≤ ε := by
+      rw [pow_succ]
+      exact (mul_le_of_le_one_left dn (pow_le_one₀ dn one)).trans ratio
+    calc
+      _ = (d/w)^(s.val+1)*(w^(s.val+1)*|f (s.val+1)|) := by
+        rw [abs_mul,abs_of_nonneg (pow_nonneg dw _),div_pow]
+        field_simp [pow_ne_zero _ wp.ne']
+      _ ≤ _ := mul_le_mul power ((price s).trans (le_abs_self _))
+        (mul_nonneg (pow_nonneg wp.le _) (abs_nonneg _)) pos
+  have total : |∑ s : Fin p, d^(s.val+1)*f (s.val+1)| ≤ ε*cost := by
+    rw [← Real.norm_eq_abs]
+    apply (norm_sum_le _ _).trans
+    dsimp only [cost]
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun s _ => by simpa only [Real.norm_eq_abs] using each s
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
+  linarith only [spent,(abs_le.mp total).1]
+
+set_option maxHeartbeats 4000000 in
+/-- The original mean table and the spent prefix give the same positive
+reserve on either band, on the actual equation domain. -/
+theorem ReachedGaussianPartition.registered_density_reserve
+    (order p J : ℕ) (fit : p ≤ J) (C : ℝ) (i : ↥E₀.labels)
+    (a : Fin (R i.val).packet.count) (w : Pos) (fee : ℕ → ℝ × ℝ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (flight : ℝ) (flightNN : 0 ≤ flight)
+    (h₀ : ℝ) (hp : 0 < h₀) (hOne : h₀ ≤ 1)
+    (length : (1+flight)*h₀^(blockExponent stage/2-par.β-par.η)/128 ≤ (w:ℝ))
+    (entry : h₀ ≤ physicalSharedDensityEntry par flight site.atlas.radius fee J)
+    (x : ℝ) (band : x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (source : ∀ k ≤ p, WeightedJetBound (J-k) w (E₀.equation R i).domain
+      (fun z => (w:ℝ)^k • (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z)
+      (fee k).2)
+    {m₀ : ℕ} (slots : Fin m₀ ≃ Fin (R i.val).packet.count) (nativeWidth : Pos) (unit : ℝ)
+    (mtj : (R i.val).packet.PhysicalMeanPrice slots site (owner i.val)
+      J nativeWidth C unit (keepFloor:=true))
+    (d : ℝ) (hd : d ∈ Icc 0 (Real.sqrt (h₀^x))) (z : (E₀.equation R i).domain)
+    (seen : z.val ∈ site.obs (owner i.val)) :
+    1/2 + 128*h₀^(par.β+par.η) ≤ E₀.actualStrength R order p C i a d z.val := by
+  let f := fun k : ℕ => (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z.val
+  have first : 1 ≤ f 0 := by
+    let part := materialChartPart (site.chart (owner i.val)) (E₀.part i)
+    have primitive := (R i.val).divided_material_price_with_floor part (E₀.charts i).1
+      (E₀.charts i).2.1 (E₀.charts i).2.2.1 slots order J nativeWidth C unit mtj
+    dsimp only [f]
+    rw [((E₀.sharedTargets R order C 0).densityRead_spec R E₀ order 0 C i a).2 z]
+    let G := E₀.gaussian R order i
+    change 1 ≤ ((E₀.cover R i) z).selected 0 C
+      ((E₀.equation R i).readGlobalMeanTensor (E₀.sharedTargets R order C 0).tensorField z.val)
+      (G.labels z a).1 (G.labels z a).2
+    rw [E₀.sharedTargets_zero R order C]
+    exact primitive.2.1 z seen a rfl
+  have price (s : Fin p) : (w:ℝ)^(s.val+1)*|f (s.val+1)| ≤ (fee (s.val+1)).2 := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
+      abs_mul,abs_of_nonneg (pow_nonneg w.property.le _),f] using
+      (source (s.val+1) (Nat.succ_le_of_lt s.isLt)).2 0 (Nat.zero_le _) z.val z.property
+  have cash : 128*h₀^(par.β+par.η)*physicalSharedTailPrice J fee ≤ 1/2 := by
+    simpa only [mul_assoc,mul_left_comm,mul_comm] using
+      ((physicalSharedDensityEntry_spec par flight site.atlas.radius fee J
+        flightNN site.atlas.radius_pos).2 h₀ hp entry).2
+  have ratio := physical_band_density_ratio_of_width_le par flight flightNN h₀ hp hOne w length band hd.2
+  apply le_trans _ (registered_signed_margin fit fee f d w _ hd.1 w.property price ratio cash)
+  linarith only [first]
+
+/-- A single scalar, constant across the center variables. No denominator
+appears in the branch in which the entire signed solve is affordable. -/
+def registeredRebalanceScale (ε bill : ℝ) : ℝ :=
+  if bill ≤ ε then 1 else ε/bill
+
+theorem registered_rebalance_scale (ε bill : ℝ) (positive : 0 < ε) :
+    let t := registeredRebalanceScale ε bill
+    0 < t ∧ t ≤ 1 ∧ t*bill ≤ ε ∧ (bill ≤ ε → t = 1) := by
+  intro t
+  by_cases fits : bill ≤ ε
+  · simp only [t,registeredRebalanceScale,if_pos fits,one_mul]
+    exact ⟨one_pos,le_rfl,fits,fun _ => rfl⟩
+  · have large := lt_of_not_ge fits
+    have bp := positive.trans large
+    have eq : t = ε/bill := if_neg fits
+    rw [eq]
+    exact ⟨div_pos positive bp,(div_le_one bp).mpr large.le,
+      (div_mul_cancel₀ ε bp.ne').le,fun bad => False.elim (fits bad)⟩
+
+set_option maxHeartbeats 4000000 in
+/-- Price the signed solve in the original elected basis. The positivity
+test uses only the order-zero price on each singleton. Higher derivatives
+can have their own, much larger, price on the entire equation domain. -/
+theorem ReachedGaussianPartition.registered_signed_sheet
+    (H₁ : ReachedGaussianTarget R E₀) (order J : ℕ) (i : ↥E₀.labels)
+    {m₀ : ℕ} (slots : Fin m₀ ≃ Fin (R i.val).packet.count) (count : ℕ) (hm : m₀ ≤ count)
+    (M₀ γ : ℝ) (positive : 0 < γ) (w : Pos) (slow : ℝ) (one : 1 ≤ slow)
+    (value : ∀ z ∈ (E₀.equation R i).domain, ‖(R i.val).packet.templateRaw slots z‖ ≤ M₀)
+    (margin : ∀ z ∈ (E₀.equation R i).domain, ∀ a : Fin m₀, ∀ u : X, ‖u‖=1 →
+      let p := (R i.val).packet.templateRaw slots z a
+      ∃ k, γ ≤ inner ℝ (p.2.1 (p.1 k)) u)
+    (raw : WeightedJetBound J w (E₀.equation R i).domain ((R i.val).packet.templateRaw slots) slow)
+    (D : ℝ) (target : ForcingJet J w (E₀.equation R i).domain (E₀.equation R i).domain
+      (H₁.chartRead i) (‖integerFeedbackStressRead (E₀.equation R i).stress‖*D)) :
+    let N := E₀.equation R i
+    let G := E₀.gaussian R order i
+    let F := fitMeanField (E₀.cover R i) 1 0 (fun z => N.readGlobalMeanTensor H₁.tensorField z.val)
+    let price := ‖integerFeedbackStressRead N.stress‖*D
+    let K := materialSheetPrice (StrongDual ℝ S) n count M₀ γ positive
+    ∀ a : Fin (R i.val).packet.count,
+      let Δ := H₁.densityRead R E₀ order 1 0 i a
+      ForcingJet J w N.domain N.domain Δ ((2:ℝ)^J*((J.factorial:ℝ)*K J*slow^J)*price) ∧
+      ∀ z : N.domain, Δ z.val = F z (G.labels z a).1 (G.labels z a).2 ∧
+        |Δ z.val| ≤ K 0 * ‖N.readGlobalMeanTensor H₁.tensorField z.val‖ ∧
+        |Δ z.val| ≤ K 0 * (‖integerFeedbackStressRead tensor‖*D) := by
+  intro N G F price K a Δ
+  have same := H₁.densityRead_spec R E₀ order 1 0 i a
+  have bought := H₁.densityRead_paid R E₀ order 1 0 i slots count hm M₀ γ positive
+    J w N.domain Subset.rfl slow price one value margin raw target.budget.2 a
+  have nn : 0 ≤ price := target.budget.2.1
+  have smooth : ContDiffOn ℝ ∞ Δ N.domain := same.1.contDiffOn
+  refine ⟨⟨smooth,smooth.of_le (by simp),?_⟩,?_⟩
+  · simp only [ite_self,norm_zero,max_eq_right nn] at bought
+    exact bought
+  intro z
+  refine ⟨same.2 z,?_⟩
+  have pt : ({z.val} : Set X) ⊆ N.domain := singleton_subset_iff.mpr z.property
+  have aux : WeightedJetBound 0 w {z.val} ((R i.val).packet.templateRaw slots) slow :=
+    ⟨raw.1,fun k hk y hy => raw.2 k (hk.trans (Nat.zero_le _)) y (pt hy)⟩
+  have val : WeightedJetBound 0 w {z.val} (H₁.chartRead i) ‖H₁.chartRead i z.val‖ := by
+    refine ⟨norm_nonneg _,?_⟩
+    intro k hk y hy
+    have eq : y = z.val := hy
+    subst y
+    simp only [Nat.eq_zero_of_le_zero hk,pow_zero,one_mul,norm_iteratedFDeriv_zero,le_rfl]
+  have point := H₁.densityRead_paid R E₀ order 1 0 i slots count hm M₀ γ positive
+    0 w {z.val} pt slow _ one value margin aux val a
+  have cost : |Δ z.val| ≤ K 0 * ‖H₁.chartRead i z.val‖ := by
+    simpa only [Δ,K,pow_zero,one_mul,mul_one,Nat.factorial_zero,Nat.cast_one,
+      norm_iteratedFDeriv_zero,Real.norm_eq_abs,ite_self,norm_zero,max_eq_right (norm_nonneg _)] using
+      point.2 0 le_rfl z.val (mem_singleton _)
+  refine ⟨?_,?_⟩
+  · rw [H₁.same i z.property] at cost
+    exact cost
+  have upper : WeightedJetBound 0 w {z.val} (H₁.chartRead i) price :=
+    ⟨nn,fun k hk y hy => target.budget.2.2 k (hk.trans (Nat.zero_le _)) y (pt hy)⟩
+  have uniform := H₁.densityRead_paid R E₀ order 1 0 i slots count hm M₀ γ positive
+    0 w {z.val} pt slow price one value margin aux upper a
+  have cap : |Δ z.val| ≤ K 0 * price := by
+    simpa only [Δ,K,pow_zero,one_mul,mul_one,Nat.factorial_zero,Nat.cast_one,
+      norm_iteratedFDeriv_zero,Real.norm_eq_abs,ite_self,norm_zero,max_eq_right nn] using
+      uniform.2 0 le_rfl z.val (mem_singleton _)
+  have stress : N.stress = tensor := (R i.val).tensor_eq
+  have eqPrice : price = ‖integerFeedbackStressRead tensor‖*D :=
+    congrArg (fun A : S ≃ₗ[ℝ] SymmetricSquare X => ‖integerFeedbackStressRead A‖*D) stress
+  rw [eqPrice] at cap
+  exact cap
+
+/-- A common fraction of the signed leading response can be folded into
+the existing square root. The residual is exactly the signed response
+times the measured difference of the two native Grams. -/
+theorem registered_same_phase_rebalance {site : Site} (T U : FixedGaussianMaterial site)
+    (z : X) (d : Pos) (u v : X) (Z : Set X) (k : ℕ) (fee : ℝ)
+    (strength Δ ε bill : ℝ) (pos : 0 < ε) (reserve : 1/2+ε ≤ strength) (paid : |Δ| ≤ bill) :
+    let e : Pos := ⟨1,one_pos⟩
+    let read := fun (B : FixedGaussianMaterial site) (w : X) =>
+      registeredNativeGram (site:=site) B (z+(d:ℝ) • w) u v
+    let t := registeredRebalanceScale ε bill
+    let root := Real.sqrt (max 0 (strength+t*Δ))
+    1/2 ≤ strength+t*Δ ∧ root^2 = strength+t*Δ ∧
+      (bill ≤ ε → root^2 = strength+Δ) ∧
+      (ForcingJet k e univ Z (read U - read T) fee →
+        ForcingJet k e univ Z
+          (fun w => root^2*read U w - strength*read U w - t*Δ*read T w) (min ε bill*fee)) := by
+  intro e read t root
+  obtain ⟨tp,tone,cash,full⟩ := registered_rebalance_scale ε bill pos
+  have cap : |t*Δ| ≤ ε := by
+    rw [abs_mul,abs_of_pos tp]
+    exact (mul_le_mul_of_nonneg_left paid tp.le).trans cash
+  have cap' : |t*Δ| ≤ min ε bill := by
+    refine le_min cap ?_
+    rw [abs_mul,abs_of_pos tp]
+    exact (mul_le_of_le_one_left (abs_nonneg _) tone).trans paid
+  have floor : 1/2 ≤ strength+t*Δ := by linarith only [reserve,(abs_le.mp cap).1]
+  have nn : 0 ≤ strength+t*Δ := le_trans (by norm_num) floor
+  have same : root^2 = strength+t*Δ := by
+    dsimp only [root]
+    rw [max_eq_right nn,Real.sq_sqrt nn]
+  refine ⟨floor,same,fun fits => ?_,?_⟩
+  · have tt : t = 1 := full fits
+    rw [same,tt,one_mul]
+  intro diff
+  have eq : (fun w => root^2*read U w - strength*read U w - t*Δ*read T w) =
+      (t*Δ) • (read U - read T) := by
+    funext w
+    rw [same,Pi.smul_apply,Pi.sub_apply,smul_eq_mul]
+    ring
+  rw [eq]
+  exact (ForcingJet.scale isOpen_univ (subset_univ Z) (t*Δ) diff).increase
+    (mul_le_mul_of_nonneg_right cap' diff.budget.2.1)
+
+#print axioms ReachedGaussianPartition.registered_density_reserve
+#print axioms ReachedGaussianPartition.registered_signed_sheet
+#print axioms registered_rebalance_scale
+#print axioms registered_same_phase_rebalance
+
+
 end GaugeDiagonal
 
 section GaugeMeanPlacement
