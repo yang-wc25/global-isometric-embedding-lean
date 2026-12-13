@@ -56477,12 +56477,12 @@ private theorem registered_small_grid {q grid : ℕ} (fits : q+1 ≤ grid)
     {τ mask factor ρ mass : ℝ} (tp : 0 ≤ τ) (one : τ ≤ 1) (fp : |factor| ≤ 1)
     (dp : 0 ≤ ρ) (dm : ρ ≤ mass) (density A B : ℝ) :
     | |factor| * (mask * (max 1 (ρ*density) * (τ^(q+4+1)*A + τ^grid*B)))| ≤
-      τ^(q+1) * (|mask| * (max 1 (mass*|density|) * (|A|+|B|))) := by
+      τ^(q+1) * (|mask| * (max 1 (mass*|density|) * (|A| + |B|))) := by
   have gain : |max 1 (ρ*density)| ≤ max 1 (mass*|density|) := by
     rw [abs_of_nonneg (zero_le_one.trans (le_max_left _ _))]
     exact max_le_max le_rfl ((mul_le_mul_of_nonneg_left (le_abs_self _) dp).trans
       (mul_le_mul_of_nonneg_right dm (abs_nonneg _)))
-  have price : |τ^(q+4+1)*A + τ^grid*B| ≤ τ^(q+1)*(|A|+|B|) := by
+  have price : |τ^(q+4+1)*A + τ^grid*B| ≤ τ^(q+1)*(|A| + |B|) := by
     refine (abs_add_le _ _).trans ?_
     rw [abs_mul,abs_mul,abs_of_nonneg (pow_nonneg tp _),abs_of_nonneg (pow_nonneg tp _),mul_add]
     exact add_le_add (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one tp one (by omega)) (abs_nonneg _))
@@ -56593,7 +56593,7 @@ def registeredAngleLimit
     let mask:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*amplitude*amplitude)
     let per:=fun (s:Fin 4)(k:ℕ)=>groundAngularSlotFee rate value positive ν (physical_band_radius par band).1
       test (maskedMomentSlot u v s) degree k mass (max 1 mass) cost coord
-    ∑s:Fin 4,|2^N*mask|*(∑k:Fin (N+1),|per s k.val|)
+    ∑s:Fin 4,|2^N*mask| * (∑k:Fin (N+1),|per s k.val|)
 
 private theorem ReachedGaussianPartition.registered_angle_small
     (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count)
@@ -56645,8 +56645,8 @@ def registeredOwnerLimit
   let v := nativeSlotBasis n p₁
   let B := |registeredAngleLimit rate value positive par band p₀ u v degree N cost coord mass amp|
   let G := |registeredSpatialLimit N q Ngrid par band rate value positive p₀ u v mass density joint amp|
-  let D := |registeredPaddingLimit N q count rate value positive p₀ p₁ mass density joint amp|
-  ((count:ℝ)*(2*16+3)^n*|density|*B)*radius^(degree+1) + ((count:ℝ)*G + D)
+  let «D» := |registeredPaddingLimit N q count rate value positive p₀ p₁ mass density joint amp|
+  ((count:ℝ)*(2*16+3)^n*|density| * B)*radius^(degree+1) + ((count:ℝ)*G + «D»)
 
 set_option maxHeartbeats 30000000 in
 theorem ReachedGaussianPartition.registered_owner_small
@@ -56682,13 +56682,13 @@ theorem ReachedGaussianPartition.registered_owner_small
   have sd : (step:ℝ)/d = τ := by rw [mesh,mul_div_cancel_left₀ _ dp.ne']
   let B := |registeredAngleLimit rate value positive par band p₀ u v degree N cost coord mass amp|
   let G := |registeredSpatialLimit N q Ngrid par band rate value positive p₀ u v mass density joint amp|
-  let D := |registeredPaddingLimit N q count rate value positive p₀ p₁ mass density joint amp|
+  let «D» := |registeredPaddingLimit N q count rate value positive p₀ p₁ mass density joint amp|
   let idx := (Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i step)).symm
   let ang := fun l => ((step:ℝ)/d)^n*density*
     Eᵣ.registeredAngleFee Rᵣ i (idx l).1 rate value positive arity par band p₀ u v degree N cost coord
   have bn : 0 ≤ B := abs_nonneg _
   have gn : 0 ≤ G := abs_nonneg _
-  have angle : |∑ l, ang l| ≤ τ^(q+1)*(((count:ℝ)*(2*16+3)^n*|density|*B)*radius^(degree+1)) := by
+  have angle : |∑ l, ang l| ≤ τ^(q+1)*(((count:ℝ)*(2*16+3)^n*|density| * B)*radius^(degree+1)) := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine le_trans (b:=∑ _l : Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i step)),
         |density| * (B * (radius*τ)^(degree+1))) (Finset.sum_le_sum ?_) ?_
@@ -56700,8 +56700,8 @@ theorem ReachedGaussianPartition.registered_owner_small
       rw [sample,abs_of_nonneg (mul_nonneg rn tp)] at price
       exact mul_le_mul (mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ tp one)) price
         (abs_nonneg _) (abs_nonneg _)
-    have grid : (∑ _l : Eᵣ.chargedGridIndex Rᵣ i step, |density|*(B*(radius*τ)^(degree+1))) ≤
-        ((count:ℝ)*(2*16+3)^n*|density|*B)*site.amplitude^(-((blockExponent stage/2+2*par.β)*(n:ℝ)))*
+    have grid : (∑ _l : Eᵣ.chargedGridIndex Rᵣ i step, |density| * (B*(radius*τ)^(degree+1))) ≤
+        ((count:ℝ)*(2*16+3)^n*|density| * B)*site.amplitude^(-((blockExponent stage/2+2*par.β)*(n:ℝ)))*
           (radius*τ)^(degree+1) := by
       have eq : step = (⟨d*τ,mul_pos dp (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) :=
         Subtype.ext mesh
@@ -56788,11 +56788,11 @@ theorem registered_return_threshold {q : ℕ} {β : ℝ}
 
 private theorem registered_weighted_row_price {m q : ℕ} (le : m ≤ q)
     {τ actual limit : ℝ} (tn : 0 ≤ τ) (an : 0 ≤ actual)
-    (paid : actual ≤ τ^(q-m+1)*limit) (A B D : ℝ) :
-    |τ^m| * (A*(B*(D*actual))) ≤ τ^(q+1)*|A*(B*(D*limit))| := by
+    (paid : actual ≤ τ^(q-m+1)*limit) (A B «D» : ℝ) :
+    |τ^m| * (A*(B*(«D»*actual))) ≤ τ^(q+1)*|A*(B*(«D»*limit))| := by
   rw [abs_of_nonneg (pow_nonneg tn m),← mul_assoc A B,← mul_assoc (A*B),
     ← mul_assoc A B,← mul_assoc (A*B),abs_mul]
-  have bill : A*B*D*actual ≤ |A*B*D|*(τ^(q-m+1)*|limit|) :=
+  have bill : A*B*«D»*actual ≤ |A*B*«D»| * (τ^(q-m+1)*|limit|) :=
     mul_le_mul (le_abs_self _) (paid.trans (mul_le_mul_of_nonneg_left (le_abs_self _)
       (pow_nonneg tn _))) an (abs_nonneg _)
   refine (mul_le_mul_of_nonneg_left bill (pow_nonneg tn m)).trans_eq ?_
