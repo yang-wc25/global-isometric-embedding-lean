@@ -4,25 +4,28 @@
 
 ## 当前分工
 
-| 席位 | 负责的证明与交接 |
-|---|---|
-| r4 #1 | JointPacket 后续、DirectionRanks → RegularCubicPencil → PlaneSlices / FrameSlices，兼接 KernelFrames → RawReadings。与 #2 对齐 SignedCubicDescent。 |
-| r4 #2 | MovingSchurReadings → MarkedSchurCharts、SignedCubicDescent 及 PaidCubicMinors 的上游。交接时标清具体可用的声明、导入和提交。 |
-| r4 #3 | 从 #509 后接块程序、TerminalSampledShape 与 Endpoint。保留 `0a716c474f` 两级 `with_row_price` 所需的行界。 |
-| r4 #4 | #501 FullEnergyNormalOperators 优先。通过后分两路推进 RoomHomology → RelativeAugmentation、MatchedCalibration → Linked → GlobalThom。向 r5 #4 交接。 |
-| 根接口与 #5 | 固定同一安装、partition 与 site。逐个可达状态构造 windows 和 FeedbackComponentWeights，四组共用 W.forcing。核查纯谐波与混合逆的适用范围，补齐 meanReady、modeReady、movement、comparison。 |
-| r5 #2 | HighNode 后续的 HighSchurStrata → MovingDirectionCorank → RadialDirectionFibers → RadialExceptionalSet → RegisteredSchurTuples。 |
-| r5 #3 | 独立验证 AngularFibers。保留 MovingRows → ReadCoordinates 的声明和数学义务。 |
-| r5 #4 | GlobalThom 与 HighNode 交汇后，接 OriginalGraphSelection → OriginalFourDirectionSelection → FourDirectionFiber → CriticalReferenceFiber → FourDirectionPulsePacket。 |
-| Codex | 负责原始谱段与 PhysicalGaussianPhase 的上游对齐、ReferenceNormalWindow 衔接、全库构建错误、双引擎及终验。 |
+以 `70981ca9` 为交接基线。先读最新主线和 #5 的后续交接。以下候选提交只供定位，不能据此宣称接口已通过。已合入的模块直接向后接力。
 
-其余已认领的工作继续。两个席位需要同一上游时，在 #5 约定由谁合入，其余人只交差分。若有新的明确交接，以 #5 的最新分工为准。
+| 席位 | 下一份可交付的证明 |
+|---|---|
+| r4 #1 | #585 材料邻域与 #590 原始 Schur 延拓由总控接手复验。准备 `NativeFullGroupNeighborhood`，参考 `c3414917`，保留同一 `StressMarkRotation` 的正负两侧。 |
+| r4 #2 | 从已核实的原始 Schur 延拓接 `NativeRawSignedTables`，再对齐 `NativeSignedGroupFloors`，核对左右基转移与同一组纤维上的下界。 |
+| r4 #3 | 接 `NativeElectedCorrectionEntry`，核对同一安装及两级 `with_row_price` 的行界。区分选图、块程序与实际终端更新各自的前提。 |
+| r4 #4 | 从 #501 的原参数准备 `FullEnergyRelativeAugmentation`。总控负责 #501、RoomHomology、MatchedCalibration 和 Linked 前置的集成。 |
+| r5 #1 | 对齐 `NativeMovingSignedFloors` 和 `NativeOriginalGroupNorms`，从同一个移动图册读出全组的统一费用。 |
+| r5 #2 | 准备 `NativeMovingGaussianPrices`，逐一保留原应力、角图和同一中心的价格。 |
+| r5 #3 | 对齐 `NativeOriginalQuadraticSpectrum` → `NativeOriginalMovingOrdinary` → `NativeOriginalMovingRows`。先核对原始谱段与移动行的类型。 |
+| r5 #4 | GlobalThom 后接 OriginalGraphSelection → OriginalFourDirectionSelection → FourDirectionFiber → CriticalReferenceFiber → FourDirectionPulsePacket，再接 SignedGraphElection。 |
+| 根接口与 #5 | 基于 `codex/return-alignment` 核算四组共用的 forcing、实际窗口和末轮出口。优先给出混合非零模式求解与同一组材料的有限均值，保持原采样宽度和实际出口宽度。 |
+| Codex | 负责双引擎、缓存、合入和终验，集成移动应力三模块、Gaussian、原始谱段、安装入口与能量算子。负责根文件中全支撑误差、Gram 对角代价和最终无条件证明。 |
+
+恢复工作的席位先查 #592 与原始回执，避免重复编译。同一文件有多个候选时，在 #5 约定唯一合入人，其余只交差分。不要把未验的上游整批带入候选。若只因 import 缺失而看似可独立编译，先补齐真实上游并按依赖顺序验证。
 
 ## 编译与合入
 
 - 唯一协调台账是 #5。每次实质交接不超过六行，写明提交、模块、原始回执和下一阻塞。只取最新留言或从上次时间增量读取，避免耗尽接口额度。请勿重读 #1、#3、#4。
 - GitHub 已将 #217 的评论数封顶在 2500。常规原生队列已续至 #592，#217 保留原始记录与正式终验。提交 `/colab-build`，另起行给出 `commit: <40 位完整提交>`、`targets: <单个模块>` 和 `axioms: <要逐一检查的声明全名>`。显式选择 `runner: github` 或 `runner: colab` 时只投一份。重型任务优先高内存 Colab。查看 `colab-builds` 原始日志，勿凭工作流颜色判断。
-- 从候选的实际 import 和首错排序。每次优先验一个模块，最多两个紧耦合目标。不得重复提交同一已知失败版本。根库、根模块、NativeSmoothedShapeElection 和 AbsoluteEndpointThreshold 等到直接前置通过后再由负责席位用 `allow-top: true` 放行。
+- 从候选的实际 import 和首错排序。每条常规请求只验一个模块。不得重复提交同一已知失败版本。根库、根模块、NativeSmoothedShapeElection 和 AbsoluteEndpointThreshold 等到直接前置通过后再由负责席位用 `allow-top: true` 放行。
 - 绿灯前不增建 Lean 文件、审计包、查询文件或旁路证明。不另算 SHA-256。保留所有生产模块和公开数学义务。禁止弱化命题、额外假设、占位符和新公理。合并前复查依赖、声明与原始回执，合并后回读主线 blob。禁止强推。
 - 只报告严格传递锥验证数。对每个文件，必须存在一份有效 PASS，使它及全部传递依赖的路径和 Git blob 同时匹配当前主线。分别注明根导入锥和全库范围。缓存、不同回执拼接、失败构建中的局部成功都不能计入。
 
