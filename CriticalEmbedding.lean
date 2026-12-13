@@ -81643,6 +81643,68 @@ theorem exists_registered_affine_window_fields
   exact ⟨price,registered_affine_native_packets l h hp hi φ wave g v (le.trans hb)
     pulse ξ base regular affine e P site.δ seed unit small nn native⟩
 
+
+/-- A native derivative costs one more physical velocity factor. The
+clock is allowed to be wider than the physical increment. Its conversion
+to the observed price does not charge another change of band. -/
+theorem registered_harmonic_native_transport
+    {h e τ extra seed unit fee transition fixed : ℝ} {i : ℕ} {d : Pos}
+    (incoming : ForcingSeedRate) (hp : 0 < h) (width : h^e ≤ 2*(d:ℝ)^2)
+    (ns : 0 ≤ seed) (paid : seed ≤ incoming.value h (h^e) τ i * h^(-extra))
+    (nn : 0 ≤ fee) (native : (d:ℝ)^3 * fee ≤ seed*unit)
+    (tr : 0 ≤ transition) (nf : 0 ≤ fixed) (cap : transition*unit ≤ fixed) :
+    let growth := (incoming.loss:ℝ)*τ + extra + ((i+1:ℕ):ℝ)*e/2
+    transition * fee ≤ 8*(incoming.coefficient:ℝ)*fixed *
+      h^(-growth - e*((i+1:ℕ):ℝ)) := by
+  intro growth
+  have dp : 0 < h^e := Real.rpow_pos_of_pos hp _
+  have pos := d.property
+  have root : Real.sqrt (h^e) ≤ 2*(d:ℝ) := by
+    nlinarith [Real.sq_sqrt dp.le]
+  have cube : (Real.sqrt (h^e))^3 ≤ 8*(d:ℝ)^3 :=
+    (pow_le_pow_left₀ (Real.sqrt_nonneg _) root 3).trans_eq (by ring)
+  have both : (d:ℝ)^3 * (transition * fee) ≤ seed*fixed := by
+    calc
+      _ = transition * ((d:ℝ)^3 * fee) := by ring
+      _ ≤ transition * (seed * unit) := mul_le_mul_of_nonneg_left native tr
+      _ = seed * (transition * unit) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left cap ns
+  have price : transition*fee ≤
+      8*(seed*fixed)*((Real.sqrt (h^e))^3)⁻¹ := by
+    rw [← div_eq_mul_inv,le_div_iff₀ (pow_pos (Real.sqrt_pos.2 dp) 3)]
+    exact (mul_le_mul_of_nonneg_left cube (mul_nonneg tr nn)).trans
+      (by nlinarith only [both])
+  apply (price.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right paid nf) (by norm_num : (0:ℝ) ≤ 8))
+    (by positivity))).trans_eq
+  dsimp only [growth,ForcingSeedRate.value]
+  rw [Real.sqrt_eq_rpow,← Real.rpow_mul_natCast dp.le,← Real.rpow_neg dp.le,
+    ← Real.rpow_mul hp.le,← Real.rpow_mul hp.le]
+  have expo : -((incoming.loss:ℝ)*τ + extra + ((i+1:ℕ):ℝ)*e/2) - e*((i+1:ℕ):ℝ) =
+      -(incoming.loss:ℝ)*τ + e*(-3*(i:ℝ)/2) + (-extra) + e*(-((1/2:ℝ)*(3:ℕ))) := by
+    push_cast
+    ring
+  rw [expo,Real.rpow_add hp,Real.rpow_add hp,Real.rpow_add hp]
+  ring
+
+/-- In the harmonic budget the extra half-power in the native price
+cancels exactly. The remaining loss only comes from the count and seed. -/
+theorem registered_harmonic_paid_slack
+    (i : Fin 3) (incoming : ForcingSeedRate) (e τ extra loss decay : ℝ)
+    (count : loss + (incoming.loss:ℝ)*τ + extra < 1/40)
+    (error : 2+1/8 + loss < ((i.succ.val:ℝ)+1)/2 + decay) :
+    0 < registeredHarmonicSlack i.succ e loss
+      ((incoming.loss:ℝ)*τ + extra + ((i.val+1:ℕ):ℝ)*e/2) decay := by
+  unfold registeredHarmonicSlack
+  apply lt_min
+  · change 0 < ((i.val+1:ℕ):ℝ)*e/2 + 1/40 - loss -
+      ((incoming.loss:ℝ)*τ + extra + ((i.val+1:ℕ):ℝ)*e/2)
+    linarith only [count]
+  · linarith only [error]
+
+#print axioms registered_harmonic_native_transport
+#print axioms registered_harmonic_paid_slack
+
 #print axioms exists_registered_affine_window_fields
 
 #print axioms exists_registered_rotating_window
