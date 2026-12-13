@@ -5438,11 +5438,11 @@ private theorem charged_track_price {P : Type*} {V : Type} [NormedAddCommGroup P
   have hr : 1 ≤ R := le_add_of_nonneg_right (norm_nonneg _)
   have rp := zero_lt_one.trans_le hr
   let T := ContinuousLinearMap.fst ℝ ℝ V
-  let Y := ContinuousLinearMap.snd ℝ ℝ V
-  let A := T.prod (R⁻¹ • Y)
+  let sndMap := ContinuousLinearMap.snd ℝ ℝ V
+  let A := T.prod (R⁻¹ • sndMap)
   let H := ContinuousLinearMap.fst ℝ (ℝ × V) V
   let K := ContinuousLinearMap.snd ℝ (ℝ × V) V
-  let L := (((T.comp H).prod (0 : (ℝ × V) × V →L[ℝ] P)).prod ((R*b) • (Y.comp H))).prod (R • K)
+  let L := (((T.comp H).prod (0 : (ℝ × V) × V →L[ℝ] P)).prod ((R*b) • (sndMap.comp H))).prod (R • K)
   let a : ((ℝ × P) × V) × V := (((0,p),z),0)
   let g := charged_unit_map (V:=V) ∘ A
   let F₀ := fun u => f (a+L u)
@@ -24510,15 +24510,15 @@ theorem secondary_cubic_exit_prices {Cut : Type*} [Fintype Cut] (U W : Weight)
         (quarticThirdForcing U.weight W.weight) C.weight site.reference (site.chart b) z m
         (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 11 11) := by
   let mean := secondaryCubicMeanData (q:=q) j β basis site phase wave r m rawRates rawCost U W old fresh zw
-  let P := finiteNormalMean Finset.univ mean.summands
+  let normalField := finiteNormalMean Finset.univ mean.summands
   let priced := {data with meanValue := fun _ _ ↦ 0, meanError := fun _ _ _ ↦ 0}
-  let C : Weight := ⟨QuarticWeight.fromComponents data.wavelength P modes,mixedGridLabel G.labels⟩
+  let C : Weight := ⟨QuarticWeight.fromComponents data.wavelength normalField modes,mixedGridLabel G.labels⟩
   have labels (a : Fin G.count) :
       ∃ (b : «ι») (palette : Finset Key) (O : Set X),
         mixedGridLabel G.labels a ∈ selectedReturnWordSet palette 3 O ((L).forcing U W U 1 b) := by
     let c := mixedGridCell G.labels a
     exact ⟨G.origin c,G.palette c,G.body c,(mixedGridIndex G.labels a).2.property⟩
-  refine ⟨C,?_,G.hasLetterOrder data.wavelength P modes,labels,?_⟩
+  refine ⟨C,?_,G.hasLetterOrder data.wavelength normalField modes,labels,?_⟩
   · let empty : Fin 0 → QuarticMeanField n M := fun i ↦ Fin.elim0 i
     change (finiteNormalMean Finset.univ empty).field = 0
     simp [finiteNormalMean]
@@ -24526,7 +24526,7 @@ theorem secondary_cubic_exit_prices {Cut : Type*} [Fintype Cut] (U W : Weight)
     r m rawRates rawCost mean priced read rfl rfl
   have enough := quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) 1
   have normal : priced.MeanReady site.chart site.obs (quarticThirdForcing U.weight W.weight)
-      site.reference site.σ site.δ m P := by
+      site.reference site.σ site.δ m normalField := by
     intro b z hz
     obtain ⟨v,jet⟩ := full b z hz
     exact ⟨⟨v.1,fun k hk ↦ v.2 k (hk.trans (Nat.add_le_add_right enough 2))⟩,
@@ -24535,7 +24535,7 @@ theorem secondary_cubic_exit_prices {Cut : Type*} [Fintype Cut] (U W : Weight)
     obtain ⟨b,p,O,selected⟩ := labels a
     exact ready a (secondary_cubic_support L U W old fresh zu zw b p O _ selected)
   intro b z hz
-  refine ⟨priced.weightPricesOfComponents (i:=2) P modes normal all ?_ b z hz⟩
+  refine ⟨priced.weightPricesOfComponents (i:=2) normalField modes normal all ?_ b z hz⟩
   intro o y hy
   simpa only [priced,zero_add,abs_of_nonneg (Real.sqrt_nonneg _)] using bill o y hy
 
@@ -48142,7 +48142,7 @@ theorem registered_center_lift_price (n J : ℕ) (weight α A : ℝ) (ha : 0 < �
       ForcingJet J w O O T (max 1 weight) → ForcingJet J w O O b A →
       ForcingJet J w O O (fun z => dualTangentLift (T z) (b z)) C := by
   obtain ⟨C,nn,buy⟩ := exists_dualTangentLift_field_jet_bound
-    («D»:=CriticalEmbedding.E n) (X:=CriticalEmbedding.E n) (Y:=CriticalEmbedding.E (criticalDim n))
+    («D»:=CriticalEmbedding.E n) («X»:=CriticalEmbedding.E n) («Y»:=CriticalEmbedding.E (criticalDim n))
     weight α (max 1 weight) (max 0 A) ha (zero_le_one.trans (le_max_left _ _)) (le_max_left _ _) J
   refine ⟨C,nn,?_⟩
   intro O op w T b floor ht hb
@@ -72233,6 +72233,63 @@ theorem registered_primary_prepaid_schedule
       (base k) d power pre mass intensity shape frequency (early k) rates
 
 #print axioms registered_primary_prepaid_schedule
+
+/-- Price the actual collared chart contact with the same parameter
+chosen before the angular nodes. The second estimate spends only the
+count growth of the selected order, thus avoiding a second charge for
+a gain that has already been used. -/
+theorem registered_elected_slot_moments
+    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M)
+    (k m N J ℓ : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (early rates : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (count slots : ℕ) (pre : ℝ) (mass intensity shape frequency : ℝ≥0)
+    (e : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (mask : M → ℝ)
+    {B : Set (CriticalEmbedding.E n)} (inside : B ⊆ e.target)
+    (contact : (tsupport mask ∩ (e.symm '' B)).Nonempty) (c z : CriticalEmbedding.E n) :
+    let rect := registeredPrimaryRectangles ids N J ℓ
+    let K := registeredPrimaryReserve ids N J ℓ
+    let base := registeredReservedSeed det K
+    let geo : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let P := registeredCalibratedStart (q:=q) tensor dual basis geo k m early base d power
+    let raw := registeredPhysicalAtomsFrom geo k m count slots base d power pre
+      mass intensity shape frequency
+    let actual := registeredFirstMovement raw
+    let costs := actual.physicalAtlasPrices site.atlas site.window site.closed site.inside k m
+    let growth := fun i : Fin 2 => ((i.val+1:ℕ):ℝ≥0)*costs.primaryCount.loss
+    let h₀ := site.amplitude
+    let A := (original_charged_chart_displacement_near site.atlas geo).choose_spec.2.choose
+    let radius := 2*(A*((2*((n:ℝ)+1))*Real.sqrt (h₀^(blockExponent k))))
+    let H := 1+8*A*((n:ℝ)+1)+2*Real.sqrt (n:ℝ)
+    ∀ x : ℝ, x = blockExponent k ∨ x = blockExponent k+2*P.β →
+      let width := Real.sqrt (h₀^x)
+      let R := max 1 ((radius+dist z c)/width)
+      B ⊆ Metric.closedBall c (Real.sqrt (n:ℝ)*(width*(2/h₀^P.β))) →
+      tsupport (e.target.indicator (mask ∘ (e.symm : CriticalEmbedding.E n → M))) ⊆
+        Metric.ball z radius →
+      ∀ s : ℕ, (∏ j, R^((rect j).sup Prod.fst))*(h₀^(-P.η))^s ≤
+        H^K*h₀^(-(((s+1:ℕ):ℝ)*P.η)) ∧
+      ∀ i, ((s+1:ℕ):ℝ) ≤ (growth i:ℝ) →
+        (∏ j, R^((rect j).sup Prod.fst))*(h₀^(-P.η))^s ≤ H^K*h₀^(-(growth i:ℝ)*(P.β+P.η)) := by
+  intro rect K base geo P raw actual costs growth h₀ A radius H x band width R reach held
+  have bound := (registered_slot_moment_price site P band e mask inside contact c z reach held).2.2
+  have elected : nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+      tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n) = P :=
+    (registered_physical_election_from (q:=q) tensor dual basis geo k m count slots
+      base d power pre mass intensity shape frequency early rates).2.1
+  have amount : ((costs.mean 1).loss:ℝ) = (K:ℝ) := by
+    change ((K:ℝ≥0):ℝ) = (K:ℝ)
+    exact NNReal.coe_natCast K
+  have pay := original_prepaid_second_mean_loss (Key₁:=ℕ⊕ℕ) (Atlas₁:=L) (codim₁:=q)
+    (Manifold₁:=M) tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n)
+  simp only [elected] at pay
+  have one : 1 ≤ A := (original_charged_chart_displacement_near site.atlas geo).choose_spec.2.choose_spec.1
+  have nonneg : 0 ≤ H := by
+    have : 0 ≤ A := zero_le_one.trans one
+    unfold H
+    positivity
+  exact pay.2 ℓ rect amount.ge h₀ R H site.positive site.small nonneg bound
+
+#print axioms registered_elected_slot_moments
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
