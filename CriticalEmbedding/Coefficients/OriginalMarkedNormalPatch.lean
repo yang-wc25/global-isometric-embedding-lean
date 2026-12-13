@@ -81,7 +81,6 @@ local notation "unique" => uniqueMark (n := n) (M := M) (pos := pos) (Nmin := Nm
 
 open ResidualMarkedGerm ResidualMarkedSplitting IncidenceOrientation DiscriminantCostalkTransport
 local notation "comp₀" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code) seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
-local notation "good₀" => setOf (fun p : Par => ∀ v : Ang, Surjective (comp₀ p v))
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 100000 in
@@ -101,16 +100,16 @@ theorem original_marked_normal_patch (hn : 100≤n)
         (O : Set Par) (H : ResidualCoordinates G.residual a.val.val O),
       let c := n+1-n/20
       ∃ (dim : Module.finrank ℝ G.read.toLinearMap.ker=c)
-        (good : ∀ p∈H.chart.source,p∈good₀ ↔ (H.chart p).2≠0) (U : Set Par),
+        (good : ∀ p∈H.chart.source,p∈{s : Par | ∀ v : Ang, Surjective (comp₀ s v)} ↔ (H.chart p).2≠0) (U : Set Par),
         IsOpen U ∧ a.val.val∈U ∧ U⊆H.chart.source ∧
         Equatorial.chartMark z.oldRows basis d₀.pivot k=unique a ∧
         ∀ p∈U,∃ inv : Bijective (G.read.comp (markD G p)),
           (∀ v : Par,trueQuotient G.read (markD G p) inv
             ((markD G p).toLinearMap.range.mkQ (parameterD G p v))=fderiv ℝ G.residual p v) ∧
           (∀ t : Marks,(p,t)∈Roots → t=Equatorial.chartMark z.oldRows basis d₀.pivot (G.mark p)) ∧
-          ∀ hp : p∉good₀, Nonempty
+          ∀ hp : p∉{s : Par | ∀ v : Ang, Surjective (comp₀ s v)}, Nonempty
             (RelativeLattice (Fin (Module.finrank ℝ Model)) (Fin c) Model Frm ≃+
-              NormalHomologyCostalk.costalk good₀ p c) := by
+              NormalHomologyCostalk.costalk {s : Par | ∀ v : Ang, Surjective (comp₀ s v)} p c) := by
   obtain ⟨basis,d₀,fr,k,G,_,name,dim,_,_,O,op,has,_,smooth,uniform⟩ :=
     original_discriminant_projector_chart_open (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
       seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse
@@ -119,7 +118,7 @@ theorem original_marked_normal_patch (hn : 100≤n)
   refine ⟨basis,d₀,fr,k,G,O,H,?_⟩
   intro c
   have posC : 0<c := by change 0<n+1-n/20; omega
-  have good (p) (hp : p∈H.chart.source) : p∈good₀ ↔ (H.chart p).2≠0 := by
+  have good (p) (hp : p∈H.chart.source) : p∈{s : Par | ∀ v : Ang, Surjective (comp₀ s v)} ↔ (H.chart p).2≠0 := by
     change (∀ v : Ang, Surjective (comp₀ p v)) ↔ (H.chart p).2 ≠ 0
     rw [H.normal_coordinate]
     simpa only [not_exists,not_not] using not_congr (uniform p (H.source_le hp)).2.2.1
