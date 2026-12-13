@@ -1,5 +1,5 @@
 diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
-index e314c8e9c0389b979e02105acc66690c0726c5cb..23ce8ab9d4aa169d831e1e87e5cae1ff0dcbffc4 100644
+index fc2332f21ecd23541c9ef9118225cbfddbf3dac0..73cbce16b502ffdf5bcc20b7b8fb2e8488b7cb6f 100644
 --- a/CriticalEmbedding.lean
 +++ b/CriticalEmbedding.lean
 @@ -40321,10 +40321,11 @@ theorem ReachedGaussianPartition.registered_joint_mask_limit
@@ -137,203 +137,101 @@ index e314c8e9c0389b979e02105acc66690c0726c5cb..23ce8ab9d4aa169d831e1e87e5cae1ff
 +
  #print axioms registered_joint_rigid_cell
  
-@@ -40548,4 +40610,149 @@ theorem registered_transition_form (F U : X → Y) (χ : X → ℝ) (σ : ℝ) (
-   exact (((along u).mul (pair v)).add ((along v).mul (pair u))).const_smul σ⁻¹
+@@ -40747,5 +40809,5 @@ set_option maxHeartbeats 9000000 in
+ placement before specifying the observation orders and widths. Keep both
+ the projected cost and its estimate in the original chart. -/
+-theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [MeasurableSpace Θ]
++theorem registered_transition_atoms_with_receipts {site : Site} {Θ : Type*} [MeasurableSpace Θ]
+     {ν : Measure Θ} (Q : OriginalAngularAtoms ν) (jac strength : ℝ)
+     (jp : 0 ≤ jac) (sp : 0 ≤ strength) (B : Θ → FixedGaussianMaterial site)
+@@ -40788,4 +40850,6 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+         ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ A.body ∧
+         0 < r ∧ (∀ y ∈ Metric.closedBall A.center r, χ =ᶠ[𝓝 y] fun _ => 1) ∧
++        ‖K‖ ≤ 2*‖fderiv ℝ A.nativeReal A.center‖*‖freeGramRightInverse J‖ ∧
++        ‖J.adjoint.comp K‖ = ‖fderiv ℝ A.nativeReal A.center‖ ∧
+         low ≤ |site.σ⁻¹|*((2:ℝ)^m*slope*(‖A.nativeReal A.center‖ + ‖K‖*travel)) ∧
+         low ≤ |site.σ⁻¹|*(‖J.adjoint (A.nativeReal A.center)‖ +
+@@ -40793,4 +40857,7 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+         (∀ b : Pos, (δ:ℝ) ≤ (b:ℝ) →
+           cost ≤ 2*((2:ℝ)^m*(registeredWindowCost (m+1) b Z χ/(b:ℝ))*low)) ∧
++        (∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
++          ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
++            (cost*(‖u‖*‖v‖))) ∧
+         ∀ (shape freq err : ℝ≥0), registeredTransitionShape (T j) N ≤ (shape:ℝ) →
+         ‖A.frequency‖ ≤ (freq:ℝ) → cost ≤ site.amplitude^(2:ℝ)*(err:ℝ) →
+@@ -40804,5 +40871,5 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+   classical
+   choose pick rots masks radii spec using fun θ : ↥(range Q.point) =>
+-    registered_joint_rigid_cell (B θ.val) (ready _ θ.property).1
++    registered_joint_rigid_cell_priced (B θ.val) (ready _ θ.property).1
+       (ready _ θ.property).2.1 (ready _ θ.property).2.2
+   let one : X → ℝ := fun _ => 1
+@@ -40830,5 +40897,5 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+   let K := rots ⟨Q.point j,h⟩
+   let χ := masks ⟨Q.point j,h⟩
+-  obtain ⟨home,center,width,frequency,_,body,sc,supp,rp,flat,re,im,valR,velocity,germ,buy⟩ := selected
++  obtain ⟨cap,bill,home,center,width,frequency,_,body,sc,supp,rp,flat,re,im,valR,velocity,germ,buy⟩ := selected
+   let F := site.reference ∘ (A.chart.symm : X → M)
+   let U := fun x => A.nativeReal A.center + K (F x - F A.center)
+@@ -40860,11 +40927,4 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+     m δ cp A.chart.open_target sub sf sc normal
+   try dsimp only at bounds
+-  refine ⟨place.1,place.2.1,place.2.2,home,center,width,frequency,body,valR,velocity,germ,
+-    re,im,sc,supp,rp,flat,bounds.1,bounds.2.1,bounds.2.2,?_⟩
+-  intro shape freq err tariff fast budget
+-  obtain ⟨raw,label,paid⟩ := registered_transition_material (T j) N
+-  refine ⟨⟨raw,?_,by rw [label,frequency]; exact fast⟩,?_⟩
+-  · change (raw.profile:ℝ) ≤ (shape:ℝ)
+-    exact paid.le.trans tariff
+   have chart : (T j).chart = A.chart := by rw [FixedGaussianMaterial.chart,home]; rfl
+   have su : ContDiffOn ℝ ∞ U (T j).chart.target := by
+@@ -40875,4 +40935,13 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+   rw [chart,body] at price
+   have all := (price (fun u v => (buy u v m δ).2)).2
++  refine ⟨place.1,place.2.1,place.2.2,home,center,width,frequency,body,valR,velocity,germ,
++    re,im,sc,supp,rp,flat,cap,bill,bounds.1,bounds.2.1,bounds.2.2,?_,?_⟩
++  · intro x hx u v
++    exact all x (body ▸ hx) u v
++  intro shape freq err tariff fast budget
++  obtain ⟨raw,label,paid⟩ := registered_transition_material (T j) N
++  refine ⟨⟨raw,?_,by rw [label,frequency]; exact fast⟩,?_⟩
++  · change (raw.profile:ℝ) ≤ (shape:ℝ)
++    exact paid.le.trans tariff
+   intro x hx u v
+   obtain ⟨O,op,mem,jet⟩ := all x (body ▸ hx) u v
+@@ -40881,4 +40950,74 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
+     (by ring)
  
-+/-- One estimate for the full symmetric form on the observation set. -/
-+theorem registered_transition_form_jet {F U : X → Y} {χ : X → ℝ} {σ : ℝ}
-+    {m : ℕ} {δ : Pos} {O Z : Set X} {A B : ℝ} (op : IsOpen O) (sub : Z ⊆ O)
-+    (cut : ForcingJet m δ O Z (fderiv ℝ χ) A)
-+    (lower : ForcingJet m δ O Z (σ⁻¹ • primaryLowered F U) B) :
-+    ForcingJet m δ O Z (registeredTransitionForm F U χ σ) (2*((2:ℝ)^m*A*B)) := by
-+  have pair := ForcingJet.bilinear op sub cutoffSymmetricProduct cutoffSymmetricProduct_norm cut lower
-+  have both := ForcingJet.scale op sub (2:ℝ) pair
-+  rw [abs_of_pos (by norm_num : (0:ℝ) < 2)] at both
-+  refine ForcingJet.congr op sub both ?_
-+  intro z _
-+  apply ContinuousLinearMap.ext
-+  intro u
-+  apply ContinuousLinearMap.ext
-+  intro v
-+  change σ⁻¹ * (fderiv ℝ χ z u * inner ℝ (primaryLowered F U z) v +
-+      fderiv ℝ χ z v * inner ℝ (primaryLowered F U z) u) =
-+    2 * ((1/2:ℝ) * (fderiv ℝ χ z u * inner ℝ (σ⁻¹ • primaryLowered F U z) v +
-+      inner ℝ (σ⁻¹ • primaryLowered F U z) u * fderiv ℝ χ z v))
-+  rw [real_inner_smul_left,real_inner_smul_left]
-+  ring
++#print axioms registered_transition_atoms_with_receipts
 +
-+/-- Only one derivative is charged at the cutoff width. All other
-+derivatives of the product are observed at the requested width. -/
-+theorem registered_transition_window_cost {F U : X → Y} {χ : X → ℝ} {σ : ℝ}
-+    {m : ℕ} {δ b : Pos} {O Z : Set X} {A B : ℝ}
-+    (compact : IsCompact Z) (op : IsOpen O) (sub : Z ⊆ O) (fine : (δ:ℝ) ≤ (b:ℝ))
-+    (mask : ForcingJet (m+1) b O Z χ A)
-+    (lower : ForcingJet m δ O Z (σ⁻¹ • primaryLowered F U) B) :
-+    registeredWindowCost m δ Z (registeredTransitionForm F U χ σ) ≤
-+      2*((2:ℝ)^m*(A/(b:ℝ))*B) := by
-+  have cut : ForcingJet m δ O Z (fderiv ℝ χ) (A/(b:ℝ)) := by
-+    apply ForcingJet.derivative op mask.smooth (div_nonneg mask.budget.2.1 b.property.le)
-+    intro k hk z hz
-+    refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ δ.property.le fine k)
-+      (norm_nonneg _)).trans ?_
-+    rw [le_div_iff₀ b.property]
-+    simpa only [pow_succ,mul_assoc,mul_comm,mul_left_comm] using
-+      mask.budget.2.2 (k+1) (Nat.succ_le_succ hk) z hz
-+  have paid := registered_transition_form_jet (F := F) (U := U) (χ := χ) (σ := σ) op sub cut lower
-+  exact (registered_window_jet m δ Z O _ compact op sub paid.smooth).2 _ paid
-+
-+/-- The central rotation has normal velocity. Charge the variation of
-+the tangent map and the Taylor remainder separately, keeping the exact
-+central tangential value. -/
-+theorem registered_transition_lowered {F : X → Y} {z : X} {b : Y}
-+    {K : Y →L[ℝ] Y} {O Z : Set X} (op : IsOpen O) (sub : Z ⊆ O)
-+    {m : ℕ} {δ : Pos} {osc size rem : ℝ} :
-+    let J := fderiv ℝ F z
-+    let U := fun y => b + K (F y - F z)
-+    (∀ u v, inner ℝ (J u) (K (J v)) = 0) →
-+    ForcingJet m δ O Z (fun y => fderiv ℝ F y - J) osc →
-+    ForcingJet m δ O Z U size →
-+    ForcingJet m δ O Z (fun y => F y - F z - J (y-z)) rem →
-+    ForcingJet m δ O Z (primaryLowered F U)
-+      (‖J.adjoint b‖ + (2:ℝ)^m*osc*size + ‖J.adjoint.comp K‖*rem) := by
-+  intro J U normal tangent motion remainder
-+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
-+  let read := adj.toContinuousLinearEquiv.toContinuousLinearMap
-+  have short : ‖read‖ ≤ 1 := by
-+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-+    intro T
-+    change ‖adj T‖ ≤ 1*‖T‖
-+    rw [adj.norm_map,one_mul]
-+  have varying := ForcingJet.bilinear op sub read short tangent motion
-+  have residual := ForcingJet.linear op sub (J.adjoint.comp K) remainder
-+  apply ForcingJet.congr op sub (ForcingJet.add op sub
-+    (ForcingJet.add op sub (ForcingJet.const (J.adjoint b)) varying) residual)
-+  intro y _
-+  have vanish (v : X) : J.adjoint (K (J v)) = 0 := by
-+    apply (inner_self_eq_zero (𝕜:=ℝ)).mp
-+    rw [J.adjoint_inner_left,real_inner_comm]
-+    exact normal _ _
-+  have cut : (fderiv ℝ F y - J).adjoint (U y) =
-+      (fderiv ℝ F y).adjoint (U y) - J.adjoint (U y) := by
-+    rw [map_sub,ContinuousLinearMap.sub_apply]
-+  have tail : J.adjoint (K (F y - F z - J (y-z))) = J.adjoint (U y) - J.adjoint b := by
-+    rw [map_sub K,map_sub J.adjoint,vanish,sub_zero]
-+    dsimp only [U]
-+    rw [map_add J.adjoint]
-+    abel
-+  change (fderiv ℝ F y).adjoint (U y) =
-+    J.adjoint b + (fderiv ℝ F y - J).adjoint (U y) +
-+      J.adjoint (K (F y - F z - J (y-z)))
-+  rw [cut,tail]
-+  abel
-+
-+#print axioms registered_transition_lowered
-+
-+/-- Keep the projected rigid displacement in the first bound. The second
-+bound computes its price using the derivative of the chart reference,
-+the central value and the displacement from that same center. -/
-+theorem registered_rigid_transition_cost (F : X → Y) (v : Y) (K : Y →L[ℝ] Y)
-+    (z : X) (χ : X → ℝ) (σ : ℝ) (m : ℕ) (δ : Pos) {O Z : Set X}
-+    (compact : IsCompact Z) (op : IsOpen O) (sub : Z ⊆ O)
-+    (sf : ContDiffOn ℝ ∞ F O) (sc : ContDiff ℝ ∞ χ)
-+    (normal : ∀ u w, inner ℝ (fderiv ℝ F z u) (K (fderiv ℝ F z w)) = 0) :
-+    let U := fun x => v + K (F x - F z)
-+    let low := registeredWindowCost m δ Z (σ⁻¹ • primaryLowered F U)
-+    let slope := registeredWindowCost m δ Z (fderiv ℝ F)
-+    let travel := registeredWindowCost m δ Z (fun x => F x - F z)
-+    let J := fderiv ℝ F z
-+    let osc := registeredWindowCost m δ Z (fun y => fderiv ℝ F y - J)
-+    let rem := registeredWindowCost m δ Z (fun y => F y - F z - J (y-z))
-+    low ≤ |σ⁻¹|*((2:ℝ)^m*slope*(‖v‖ + ‖K‖*travel)) ∧
-+    low ≤ |σ⁻¹|*(‖J.adjoint v‖ + (2:ℝ)^m*osc*(‖v‖ + ‖K‖*travel) + ‖J.adjoint.comp K‖*rem) ∧
-+    ∀ b : Pos, (δ:ℝ) ≤ (b:ℝ) →
-+      registeredWindowCost m δ Z (registeredTransitionForm F U χ σ) ≤
-+        2*((2:ℝ)^m*(registeredWindowCost (m+1) b Z χ/(b:ℝ))*low) := by
-+  intro U low slope travel J osc rem
-+  have df : ForcingJet m δ O Z (fderiv ℝ F) slope :=
-+    (registered_window_jet m δ Z O _ compact op sub
-+      (sf.fderiv_of_isOpen op (m := ∞) (by simp))).1
-+  have shift : ForcingJet m δ O Z (fun x => F x - F z) travel :=
-+    (registered_window_jet m δ Z O _ compact op sub (sf.sub contDiffOn_const)).1
-+  have vel : ForcingJet m δ O Z U (‖v‖ + ‖K‖*travel) :=
-+    ForcingJet.add op sub (ForcingJet.const v) (ForcingJet.linear op sub K shift)
-+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
-+  let read := adj.toContinuousLinearEquiv.toContinuousLinearMap
-+  have short : ‖read‖ ≤ 1 := by
-+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-+    intro T
-+    change ‖adj T‖ ≤ 1*‖T‖
-+    rw [adj.norm_map,one_mul]
-+  have cov : ForcingJet m δ O Z (primaryLowered F U) ((2:ℝ)^m*slope*(‖v‖ + ‖K‖*travel)) :=
-+    ForcingJet.bilinear op sub read short df vel
-+  have paid := ForcingJet.scale op sub σ⁻¹ cov
-+  have actual := registered_window_jet m δ Z O (σ⁻¹ • primaryLowered F U) compact op sub paid.smooth
-+  have variation : ForcingJet m δ O Z (fun y => fderiv ℝ F y - J) osc :=
-+    (registered_window_jet m δ Z O _ compact op sub (df.smooth.sub contDiffOn_const)).1
-+  have affine : ContDiffOn ℝ ∞ (fun y => J (y-z)) O :=
-+    J.contDiff.comp_contDiffOn (contDiffOn_id.sub contDiffOn_const)
-+  have tail : ForcingJet m δ O Z (fun y => F y - F z - J (y-z)) rem :=
-+    (registered_window_jet m δ Z O _ compact op sub (shift.smooth.sub affine)).1
-+  have centered := registered_transition_lowered (F := F) (z := z) (b := v) (K := K)
-+    op sub normal variation vel tail
-+  refine ⟨actual.2 _ paid,actual.2 _ (ForcingJet.scale op sub σ⁻¹ centered),?_⟩
-+  intro b fine
-+  exact registered_transition_window_cost (F := F) (U := U) (χ := χ) (σ := σ)
-+    compact op sub fine (registered_window_jet (m+1) b Z O χ compact op sub sc.contDiffOn).1 actual.1
-+
-+#print axioms registered_transition_form_jet
-+#print axioms registered_transition_window_cost
-+#print axioms registered_rigid_transition_cost
-+
- /-- The old projection receipt is free outside the derivative support.
- The norm in the price only ranges over the actual collar. -/
-@@ -40599,11 +40806,10 @@ theorem registered_transition_projection {site : Site} (T : FixedGaussianMateria
- #print axioms registered_transition_projection
- set_option maxHeartbeats 9000000 in
--/-- One placement per angle, shared by repeated atoms with the original
--weights. The two numerical comparisons are made after the placement has
--been chosen. There is no selection depending on an observer or a jet. -/
--theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace Θ]
++set_option maxHeartbeats 9000000 in
 +/-- Repeated angles have the same rigid map and cutoff. Choose the whole
 +placement before specifying the observation orders and widths. Keep both
 +the projected cost and its estimate in the original chart. -/
 +theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [MeasurableSpace Θ]
-     {ν : Measure Θ} (Q : OriginalAngularAtoms ν) (jac strength : ℝ)
-     (jp : 0 ≤ jac) (sp : 0 ≤ strength) (B : Θ → FixedGaussianMaterial site)
--    (m N : ℕ) (δ : Pos)
-     (ready : ∀ θ ∈ range Q.point,
-       let A := B θ
-@@ -40611,7 +40817,9 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace
-       A.cutoff 0 ≠ 0 ∧ Function.Injective J ∧
-       ∀ u v, inner ℝ (J u) (fderiv ℝ A.nativeReal A.center v) = 0) :
--    ∃ (T : Fin Q.count → FixedGaussianMaterial site) (P : GlobalSamplingPrimary Θ n M),
++    {ν : Measure Θ} (Q : OriginalAngularAtoms ν) (jac strength : ℝ)
++    (jp : 0 ≤ jac) (sp : 0 ≤ strength) (B : Θ → FixedGaussianMaterial site)
++    (ready : ∀ θ ∈ range Q.point,
++      let A := B θ
++      let J := fderiv ℝ (site.reference ∘ (A.chart.symm : X → M)) A.center
++      A.cutoff 0 ≠ 0 ∧ Function.Injective J ∧
++      ∀ u v, inner ℝ (J u) (fderiv ℝ A.nativeReal A.center v) = 0) :
 +    ∃ (T : Fin Q.count → FixedGaussianMaterial site) (P : GlobalSamplingPrimary Θ n M)
 +      (rots : ↥(range Q.point) → Y →L[ℝ] Y) (masks : ↥(range Q.point) → X → ℝ)
 +      (radii : ↥(range Q.point) → ℝ),
-       (∀ j k, Q.point j = Q.point k → T j = T k) ∧
--      ∀ j, let A := B (Q.point j)
++      (∀ j k, Q.point j = Q.point k → T j = T k) ∧
 +      ∀ (m N : ℕ) (δ : Pos) (j : Fin Q.count), let A := B (Q.point j)
-         let amp := Real.sqrt jac * Real.sqrt (Q.weight j * strength)
-         (Q.positions P).realPosition j = amp • (T j).onManifold (T j).nativeReal ∧
-@@ -40625,23 +40833,43 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace
-         fderiv ℝ (T j).nativeReal A.center = fderiv ℝ A.nativeReal A.center ∧
-         (T j).nativeImag =ᶠ[𝓝 A.center] A.nativeImag ∧
--        ∃ (K : Y →L[ℝ] Y) (χ : X → ℝ),
--          let F := site.reference ∘ (A.chart.symm : X → M)
--          let U := fun x => A.nativeReal A.center + K (F x - F A.center)
--          let cost := registeredWindowCost m δ (A.body ∩ tsupport (fderiv ℝ χ))
--            (registeredTransitionForm F U χ site.σ)
--          (T j).nativeReal = (fun x => χ x • U x) ∧
--          (T j).nativeImag = (fun x => χ x • A.nativeImag x) ∧
--          ∀ (shape freq err : ℝ≥0), registeredTransitionShape (T j) N ≤ (shape:ℝ) →
--          ‖A.frequency‖ ≤ (freq:ℝ) → cost ≤ site.amplitude^(2:ℝ)*(err:ℝ) →
--          (∃ data : SampledGaussianMaterial (T j).chart (T j).body
--            ((T j).onManifold (T j).nativeReal) ((T j).onManifold (T j).nativeImag)
--            ((T j).extension.phase ∘ ((T j).chart.symm : X → M)) (((T j).width:ℝ)^2) N,
--            data.profile ≤ shape ∧ ‖data.frequency‖ ≤ (freq:ℝ)) ∧
--          ∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
--            ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
--              (site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
++        let amp := Real.sqrt jac * Real.sqrt (Q.weight j * strength)
++        (Q.positions P).realPosition j = amp • (T j).onManifold (T j).nativeReal ∧
++        (Q.positions P).imagPosition j = amp • (T j).onManifold (T j).nativeImag ∧
++        (∀ y ∈ (T j).chart.target, ∀ u v : X, (Q.positions P).chartMean (T j).chart j y u v =
++          (Q.weight j*(jac*strength))*chargedMaskedGram (T j) (fun _ => 1)
++            (primaryOffset (T j).center (T j).width y) u v) ∧
++        (T j).source = A.source ∧ (T j).center = A.center ∧
++        (T j).width = A.width ∧ (T j).frequency = A.frequency ∧ (T j).body = A.body ∧
++        (T j).nativeReal A.center = A.nativeReal A.center ∧
++        fderiv ℝ (T j).nativeReal A.center = fderiv ℝ A.nativeReal A.center ∧
++        (T j).nativeImag =ᶠ[𝓝 A.center] A.nativeImag ∧
 +        let K := rots ⟨Q.point j,mem_range_self j⟩
 +        let χ := masks ⟨Q.point j,mem_range_self j⟩
 +        let r := radii ⟨Q.point j,mem_range_self j⟩
@@ -351,16 +249,11 @@ index e314c8e9c0389b979e02105acc66690c0726c5cb..23ce8ab9d4aa169d831e1e87e5cae1ff
 +        (T j).nativeImag = (fun x => χ x • A.nativeImag x) ∧
 +        ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ A.body ∧
 +        0 < r ∧ (∀ y ∈ Metric.closedBall A.center r, χ =ᶠ[𝓝 y] fun _ => 1) ∧
-+        ‖K‖ ≤ 2*‖fderiv ℝ A.nativeReal A.center‖*‖freeGramRightInverse J‖ ∧
-+        ‖J.adjoint.comp K‖ = ‖fderiv ℝ A.nativeReal A.center‖ ∧
 +        low ≤ |site.σ⁻¹|*((2:ℝ)^m*slope*(‖A.nativeReal A.center‖ + ‖K‖*travel)) ∧
 +        low ≤ |site.σ⁻¹|*(‖J.adjoint (A.nativeReal A.center)‖ +
 +          (2:ℝ)^m*osc*(‖A.nativeReal A.center‖ + ‖K‖*travel) + ‖J.adjoint.comp K‖*rem) ∧
 +        (∀ b : Pos, (δ:ℝ) ≤ (b:ℝ) →
 +          cost ≤ 2*((2:ℝ)^m*(registeredWindowCost (m+1) b Z χ/(b:ℝ))*low)) ∧
-+        (∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
-+          ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
-+            (cost*(‖u‖*‖v‖))) ∧
 +        ∀ (shape freq err : ℝ≥0), registeredTransitionShape (T j) N ≤ (shape:ℝ) →
 +        ‖A.frequency‖ ≤ (freq:ℝ) → cost ≤ site.amplitude^(2:ℝ)*(err:ℝ) →
 +        (∃ data : SampledGaussianMaterial (T j).chart (T j).body
@@ -370,142 +263,18 @@ index e314c8e9c0389b979e02105acc66690c0726c5cb..23ce8ab9d4aa169d831e1e87e5cae1ff
 +        ∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
 +          ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
 +            (site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
-   classical
--  choose pick spec using fun θ : ↥(range Q.point) =>
--    registered_joint_rigid_cell (B θ.val) (ready _ θ.property).1
-+  choose pick rots masks radii spec using fun θ : ↥(range Q.point) =>
-+    registered_joint_rigid_cell_priced (B θ.val) (ready _ θ.property).1
-       (ready _ θ.property).2.1 (ready _ θ.property).2.2
-   let one : X → ℝ := fun _ => 1
-@@ -40659,6 +40887,6 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace
-   obtain ⟨T,P,used,same,read⟩ := registered_primary_marked_cell Q one sm jac strength jp sp
-     relation (fun θ h => ⟨_,h,rfl⟩)
--  refine ⟨T,P,same,?_⟩
--  intro j A amp
-+  refine ⟨T,P,rots,masks,radii,same,?_⟩
-+  intro m N δ j A amp
-   have place := read j
-   try dsimp only at place
-@@ -40667,16 +40895,37 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace
-   have selected := spec ⟨Q.point j,h⟩
-   rw [←eq] at selected
--  obtain ⟨K,χ,r,home,center,width,frequency,_,body,sc,_,_,_,re,im,valR,velocity,germ,buy⟩ := selected
--  refine ⟨place.1,place.2.1,place.2.2,home,center,width,frequency,body,valR,velocity,germ,K,χ,re,im,?_⟩
--  intro shape freq err tariff fast budget
--  obtain ⟨raw,label,paid⟩ := registered_transition_material (T j) N
--  refine ⟨⟨raw,?_,by rw [label,frequency]; exact fast⟩,?_⟩
--  · change (raw.profile:ℝ) ≤ (shape:ℝ)
--    exact paid.le.trans tariff
-+  let K := rots ⟨Q.point j,h⟩
-+  let χ := masks ⟨Q.point j,h⟩
-+  obtain ⟨cap,bill,home,center,width,frequency,_,body,sc,supp,rp,flat,re,im,valR,velocity,germ,buy⟩ := selected
-   let F := site.reference ∘ (A.chart.symm : X → M)
-   let U := fun x => A.nativeReal A.center + K (F x - F A.center)
--  have chart : (T j).chart = A.chart := by rw [FixedGaussianMaterial.chart,home]; rfl
-+  let Z := A.body ∩ tsupport (fderiv ℝ χ)
-   have sf : ContDiffOn ℝ ∞ F A.chart.target :=
-     (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas A.spatialSite.maximal)).contDiffOn
-+  have cp : IsCompact Z :=
-+    (primaryCutoffBody_compact A.cutoff A.compact A.center A.width).inter_right (isClosed_tsupport _)
-+  have sub : Z ⊆ A.chart.target := inter_subset_left.trans A.target
-+  have hit : A.center ∈ A.chart.target := by
-+    apply A.target
-+    refine ⟨0,subset_tsupport _ (ready _ h).1,?_⟩
-+    change A.center + (A.width:ℝ) • (0 : X) = A.center
-+    rw [smul_zero,add_zero]
-+  have sameU : (T j).nativeReal =ᶠ[𝓝 A.center] U := by
-+    rw [re]
-+    filter_upwards [flat A.center (Metric.mem_closedBall_self rp.le)] with y hy
-+    exact (congrArg (fun t : ℝ => t • U y) hy).trans (one_smul _ _)
-+  have du : fderiv ℝ U A.center = K.comp (fderiv ℝ F A.center) := by
-+    have df := (sf.contDiffAt (A.chart.open_target.mem_nhds hit)).differentiableAt (by simp)
-+    exact ((K.hasFDerivAt.comp A.center (df.hasFDerivAt.sub_const (F A.center))).const_add _).fderiv
-+  have recover : K.comp (fderiv ℝ F A.center) = fderiv ℝ A.nativeReal A.center :=
-+    du.symm.trans (sameU.fderiv_eq.symm.trans velocity)
-+  have normal (u w : X) : inner ℝ (fderiv ℝ F A.center u) (K (fderiv ℝ F A.center w)) = 0 := by
-+    rw [show K (fderiv ℝ F A.center w) = fderiv ℝ A.nativeReal A.center w from
-+      DFunLike.congr_fun recover w]
-+    exact (ready _ h).2.2 u w
-+  have bounds := registered_rigid_transition_cost F (A.nativeReal A.center) K A.center χ site.σ
-+    m δ cp A.chart.open_target sub sf sc normal
-+  try dsimp only at bounds
-+  have chart : (T j).chart = A.chart := by rw [FixedGaussianMaterial.chart,home]; rfl
-   have su : ContDiffOn ℝ ∞ U (T j).chart.target := by
-     rw [chart]
-@@ -40686,4 +40935,13 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace
-   rw [chart,body] at price
-   have all := (price (fun u v => (buy u v m δ).2)).2
-+  refine ⟨place.1,place.2.1,place.2.2,home,center,width,frequency,body,valR,velocity,germ,
-+    re,im,sc,supp,rp,flat,cap,bill,bounds.1,bounds.2.1,bounds.2.2,?_,?_⟩
-+  · intro x hx u v
-+    exact all x (body ▸ hx) u v
-+  intro shape freq err tariff fast budget
-+  obtain ⟨raw,label,paid⟩ := registered_transition_material (T j) N
-+  refine ⟨⟨raw,?_,by rw [label,frequency]; exact fast⟩,?_⟩
-+  · change (raw.profile:ℝ) ≤ (shape:ℝ)
-+    exact paid.le.trans tariff
-   intro x hx u v
-   obtain ⟨O,op,mem,jet⟩ := all x (body ▸ hx) u v
-@@ -40692,4 +40950,58 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace
-     (by ring)
- 
-+#print axioms registered_transition_atoms_with_prices
-+
-+set_option maxHeartbeats 9000000 in
-+/-- One placement per angle, shared by repeated atoms with the original
-+weights. The two numerical comparisons are made after the placement has
-+been chosen. There is no selection depending on an observer or a jet. -/
-+theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace Θ]
-+    {ν : Measure Θ} (Q : OriginalAngularAtoms ν) (jac strength : ℝ)
-+    (jp : 0 ≤ jac) (sp : 0 ≤ strength) (B : Θ → FixedGaussianMaterial site)
-+    (m N : ℕ) (δ : Pos)
-+    (ready : ∀ θ ∈ range Q.point,
-+      let A := B θ
-+      let J := fderiv ℝ (site.reference ∘ (A.chart.symm : X → M)) A.center
-+      A.cutoff 0 ≠ 0 ∧ Function.Injective J ∧
-+      ∀ u v, inner ℝ (J u) (fderiv ℝ A.nativeReal A.center v) = 0) :
-+    ∃ (T : Fin Q.count → FixedGaussianMaterial site) (P : GlobalSamplingPrimary Θ n M),
-+      (∀ j k, Q.point j = Q.point k → T j = T k) ∧
-+      ∀ j, let A := B (Q.point j)
-+        let amp := Real.sqrt jac * Real.sqrt (Q.weight j * strength)
-+        (Q.positions P).realPosition j = amp • (T j).onManifold (T j).nativeReal ∧
-+        (Q.positions P).imagPosition j = amp • (T j).onManifold (T j).nativeImag ∧
-+        (∀ y ∈ (T j).chart.target, ∀ u v : X, (Q.positions P).chartMean (T j).chart j y u v =
-+          (Q.weight j*(jac*strength))*chargedMaskedGram (T j) (fun _ => 1)
-+            (primaryOffset (T j).center (T j).width y) u v) ∧
-+        (T j).source = A.source ∧ (T j).center = A.center ∧
-+        (T j).width = A.width ∧ (T j).frequency = A.frequency ∧ (T j).body = A.body ∧
-+        (T j).nativeReal A.center = A.nativeReal A.center ∧
-+        fderiv ℝ (T j).nativeReal A.center = fderiv ℝ A.nativeReal A.center ∧
-+        (T j).nativeImag =ᶠ[𝓝 A.center] A.nativeImag ∧
-+        ∃ (K : Y →L[ℝ] Y) (χ : X → ℝ),
-+          let F := site.reference ∘ (A.chart.symm : X → M)
-+          let U := fun x => A.nativeReal A.center + K (F x - F A.center)
-+          let cost := registeredWindowCost m δ (A.body ∩ tsupport (fderiv ℝ χ))
-+            (registeredTransitionForm F U χ site.σ)
-+          (T j).nativeReal = (fun x => χ x • U x) ∧
-+          (T j).nativeImag = (fun x => χ x • A.nativeImag x) ∧
-+          ∀ (shape freq err : ℝ≥0), registeredTransitionShape (T j) N ≤ (shape:ℝ) →
-+          ‖A.frequency‖ ≤ (freq:ℝ) → cost ≤ site.amplitude^(2:ℝ)*(err:ℝ) →
-+          (∃ data : SampledGaussianMaterial (T j).chart (T j).body
-+            ((T j).onManifold (T j).nativeReal) ((T j).onManifold (T j).nativeImag)
-+            ((T j).extension.phase ∘ ((T j).chart.symm : X → M)) (((T j).width:ℝ)^2) N,
-+            data.profile ≤ shape ∧ ‖data.frequency‖ ≤ (freq:ℝ)) ∧
-+          ∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
-+            ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
-+              (site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
 +  obtain ⟨T,P,rots,masks,radii,same,read⟩ :=
-+    registered_transition_atoms_with_prices Q jac strength jp sp B ready
-+  refine ⟨T,P,same,?_⟩
-+  intro j A amp
-+  obtain ⟨pr,pi₀,mean,home,center,width,freq,body,valR,velocity,germ,re,im,_,_,_,_,_,_,_,_,_,_,buy⟩ :=
-+    read m N δ j
-+  exact ⟨pr,pi₀,mean,home,center,width,freq,body,valR,velocity,germ,
-+    rots ⟨Q.point j,mem_range_self j⟩,masks ⟨Q.point j,mem_range_self j⟩,re,im,buy⟩
++    registered_transition_atoms_with_receipts Q jac strength jp sp B ready
++  refine ⟨T,P,rots,masks,radii,same,?_⟩
++  intro m N δ j
++  obtain ⟨pr,pi₀,mean,home,center,width,frequency,body,valR,velocity,germ,re,im,sc,supp,rp,flat,
++    _,_,slope,centered,outer,_,buy⟩ := read m N δ j
++  exact ⟨pr,pi₀,mean,home,center,width,frequency,body,valR,velocity,germ,
++    re,im,sc,supp,rp,flat,slope,centered,outer,buy⟩
 +
- #print axioms registered_transition_atoms
+ #print axioms registered_transition_atoms_with_prices
  
-@@ -43934,4 +44246,362 @@ theorem registered_gauge_reference_cost {V : Type} [NormedAddCommGroup V] [Norme
+@@ -44177,4 +44316,362 @@ theorem registered_gauge_reference_cost {V : Type} [NormedAddCommGroup V] [Norme
  #print axioms registered_gauge_reference_cost
  
 +/-- The floor is for the normalized derivative.  The right inverse here
@@ -831,7 +600,7 @@ index e314c8e9c0389b979e02105acc66690c0726c5cb..23ce8ab9d4aa169d831e1e87e5cae1ff
 +    by_contra ne
 +    exact (mul_pos ha (norm_pos_iff.mpr (sub_ne_zero.mpr ne))).not_ge bound
 +  obtain ⟨T,P,rots,masks,radii,same,read⟩ :=
-+    registered_transition_atoms_with_prices atoms jac strength jp sp B ready
++    registered_transition_atoms_with_receipts atoms jac strength jp sp B ready
 +  refine ⟨b,T,P,rots,masks,radii,rfl,widthFits,squareFits,same,?_⟩
 +  intro m N δ j wide A amp
 +  obtain ⟨pr,pi₀,mean,home,center,width,freq,body,valR,velocity,germ,re,im,sc,supp,rp,flat,
