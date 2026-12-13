@@ -370,14 +370,15 @@ private local instance countedFinMetric (N : ℕ) : MetricSpace (Fin N) :=
   (MetricSpace.induced (fun i : Fin N => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
     (by ext s; simp [isOpen_discrete])
 
-private theorem counted_atom_sum {K : ℕ} (active : Finset (Fin K)) (tags : ℕ)
+/-- Total cost of the active labels, independently of the size of the ambient index type. -/
+theorem spatialPrimary_counted_atom_sum {I : Type*} (active : Finset I) (tags : ℕ)
     (h δ ν : ℝ) (hh : 0 < h) (small : h ≤ 1) (hδ : 0 ≤ δ) (hν : 0 ≤ ν)
-    (halo radius : ℝ≥0) (t : Fin K → ℝ) (v : ℝ) (vn : 0 ≤ v)
+    (halo radius : ℝ≥0) (t : I → ℝ) (v : ℝ) (vn : 0 ≤ v)
     (intensity : ∀ a, t a ≤ (radius:ℝ)^2)
     (count : (active.card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*h^(-(δ+ν))+5)^n) :
     (∑ a ∈ active, Real.sqrt (h^((n:ℝ)*δ))*Real.sqrt (t a)*v) ≤
       spatialPrimaryTotalPrice n tags 1 halo radius*v*h^(-spatialPrimaryLoss n δ ν) := by
-  have bound (a : Fin K) : Real.sqrt (t a) ≤ (radius:ℝ) :=
+  have bound (a : I) : Real.sqrt (t a) ≤ (radius:ℝ) :=
     (Real.sqrt_le_sqrt (intensity a)).trans_eq (Real.sqrt_sq radius.property)
   have big : 1 ≤ h^(-(δ+ν)) := by
     simpa using Real.rpow_le_rpow_of_exponent_ge hh small (show -(δ+ν) ≤ 0 by linarith)
@@ -416,11 +417,9 @@ local notation "activeAt" => (fun b z ↦ activeIntegerPacketModes L.chart
   (fun a : Fin N ↦ (B a).source) (fun a ↦ (B a).body) b z)
 local notation "readings" => (fixedLabelCells N).positions law id G
 
-/-- The real and imaginary packets retain their source labels even when the
-total number of charts grows. Only the number meeting the current observation
-enters either of the two summation estimates. -/
-def spatialPrimaryCosts_of_counted_atoms (m depth r S : ℕ)
-    (depthPaid : nativeGridFeedbackDepth n r+1 ≤ S)
+/-- Use the measured gain of each reconstructed row directly. Both packet
+components retain their original label, support and wavelength. -/
+def spatialPrimaryCosts_of_counted_atoms_direct (m depth S : ℕ)
     (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
     (tags : ℕ) (halo radius freq shape E : ℝ≥0)
     (intensity : ∀ a : Fin N, t a ≤ (radius:ℝ)^2)
@@ -431,7 +430,8 @@ def spatialPrimaryCosts_of_counted_atoms (m depth r S : ℕ)
       ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (waveAt a) (quarticFeedbackOrder m depth))
     (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
     (small : ∀ a : Fin N, ((B a).width:ℝ) ≤ 1) (band : ∀ a, L.δ ≤ waveAt a)
-    (buffer : Pos) (bufferRatio : ∀ a : Fin N, ((B a).width:ℝ)/buffer ≤ L.amplitude^(physicalFeedbackMargin r))
+    (buffer : Pos)
+    (sourceGain : ∀ a : Fin N, (waveAt a)*(((B a).width:ℝ)/buffer)^S ≤ L.amplitude^(2:ℝ))
     (row : Fin N → X → X → X → ℝ)
     (reconstructed : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
       L.reference L.σ u v =ᶠ[𝓝 x] ((waveAt a)*(((B a).width:ℝ)/buffer)^S) • row a u v)
@@ -468,19 +468,11 @@ def spatialPrimaryCosts_of_counted_atoms (m depth r S : ℕ)
     ⟨(realEq a).trans (mul_smul _ _ _).symm,(imagEq a).trans (mul_smul _ _ _).symm⟩
   have paid (b : «ι») (z : X) (hz : z ∈ L.obs b) (v : ℝ) (vn : 0 ≤ v) :
       ∑ a, charge b z v a ≤ A*v*h^(-spatialPrimaryLoss n δ ν) := by
-    have grid := counted_atom_sum (n := n) (activeAt b z) tags h δ ν hpos L.small hδ hν
+    have grid := spatialPrimary_counted_atom_sum (n := n) (activeAt b z) tags h δ ν hpos L.small hδ hν
       halo radius t v vn intensity (count b z hz)
     have equal : (∑ a, charge b z v a) = ∑ a ∈ activeAt b z, coef a*v := by
       simp only [charge,mul_ite,mul_zero,activeIntegerPacketModes,Finset.sum_filter,Finset.mem_filter,Finset.mem_univ,true_and]
     exact equal.trans_le grid
-  have sourceGain (a : Fin N) : (waveAt a)*(((B a).width:ℝ)/buffer)^S ≤ h^(2:ℝ) := by
-    have bought : 2 ≤ physicalFeedbackMargin r*(S:ℝ) := by
-      have low := (nativeGridFeedbackDepth_spec n r).1
-      have high := mul_le_mul_of_nonneg_left (show ((nativeGridFeedbackDepth n r+1:ℕ):ℝ) ≤ S by exact_mod_cast depthPaid)
-        (physicalFeedbackMargin_pos r).le
-      linarith only [low,high]
-    exact (spatialPrimary_depth_ratio hpos L.small (sq_nonneg _) (pow_le_one₀ (B a).width.property.le (small a))
-      (B a).width.property.le buffer.property (bufferRatio a) S bought).2
   have realFee0 : 0 ≤ Q*h^(2:ℝ) := mul_nonneg Q0 (Real.rpow_nonneg hpos.le _)
   have totals (b : «ι») (z : X) (hz : z ∈ L.obs b) := spatialPrimary_two_charges hpos L.small A0 P0 Q0 reserve
     (paid b z hz P P0) (paid b z hz (Q*h^(2:ℝ)) realFee0)
@@ -533,6 +525,53 @@ def spatialPrimaryCosts_of_counted_atoms (m depth r S : ℕ)
     simp only [pow_one]
     exact (totals b z hz).2
 
+/-- The real and imaginary packets retain their source labels even when the
+total number of charts grows. Only the number meeting the current observation
+enters either of the two summation estimates. -/
+def spatialPrimaryCosts_of_counted_atoms (m depth r S : ℕ)
+    (depthPaid : nativeGridFeedbackDepth n r+1 ≤ S)
+    (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : 0 ≤ ν) (reserve : spatialPrimaryLoss n δ ν ≤ 1/40)
+    (tags : ℕ) (halo radius freq shape E : ℝ≥0)
+    (intensity : ∀ a : Fin N, t a ≤ (radius:ℝ)^2)
+    (count : ∀ b z, z ∈ L.obs b →
+      ((activeAt b z).card:ℝ) ≤ (tags:ℝ)*(2*(halo:ℝ)*L.amplitude^(-(δ+ν))+5)^n)
+    (raw : ∀ a : Fin N, SampledGaussianMaterial (B a).chart (B a).body
+      ((B a).onManifold (B a).nativeReal) ((B a).onManifold (B a).nativeImag)
+      ((B a).extension.phase ∘ ((B a).chart.symm : X → M)) (waveAt a) (quarticFeedbackOrder m depth))
+    (profile : ∀ a, (raw a).profile ≤ shape) (frequency : ∀ a, ‖(raw a).frequency‖ ≤ freq)
+    (small : ∀ a : Fin N, ((B a).width:ℝ) ≤ 1) (band : ∀ a, L.δ ≤ waveAt a)
+    (buffer : Pos) (bufferRatio : ∀ a : Fin N, ((B a).width:ℝ)/buffer ≤ L.amplitude^(physicalFeedbackMargin r))
+    (row : Fin N → X → X → X → ℝ)
+    (reconstructed : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, (B a).spatialSite.sourceProjection
+      L.reference L.σ u v =ᶠ[𝓝 x] ((waveAt a)*(((B a).width:ℝ)/buffer)^S) • row a u v)
+    (regular : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ u v, ContDiffAt ℝ m (row a u v) x)
+    (jet : ∀ a : Fin N, ∀ x ∈ (B a).body, ∀ k ≤ m, ∀ u v,
+      L.δ^k*‖iteratedFDeriv ℝ k (row a u v) x‖ ≤ (E:ℝ)*‖u‖*‖v‖)
+    (realEq : ∀ a, (readings).realPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeReal))
+    (imagEq : ∀ a, (readings).imagPosition a = Real.sqrt (L.amplitude^((n:ℝ)*δ)) •
+      (Real.sqrt (t a) • (B a).onManifold (B a).nativeImag)) :
+    let A := spatialPrimaryTotalPrice n tags 1 halo radius
+    let g := quarticFeedbackOrder m depth
+    let P := packetTransitionPrice (L.transition g) g*spatialPrimaryNativePrice g freq shape
+    let Q := gaussianProjectionFactor L.atlas L.window L.closed L.inside m*E
+    SampledPrimaryCosts (fixedLabelCells N) law id G waveAt L m depth (A*P) (A*Q) := by
+  let h := L.amplitude
+  have hpos := L.positive
+  have sourceGain (a : Fin N) : (waveAt a)*(((B a).width:ℝ)/buffer)^S ≤ h^(2:ℝ) := by
+    have bought : 2 ≤ physicalFeedbackMargin r*(S:ℝ) := by
+      have low := (nativeGridFeedbackDepth_spec n r).1
+      have high := mul_le_mul_of_nonneg_left (show ((nativeGridFeedbackDepth n r+1:ℕ):ℝ) ≤ S by exact_mod_cast depthPaid)
+        (physicalFeedbackMargin_pos r).le
+      linarith only [low,high]
+    exact (spatialPrimary_depth_ratio hpos L.small (sq_nonneg _) (pow_le_one₀ (B a).width.property.le (small a))
+      (B a).width.property.le buffer.property (bufferRatio a) S bought).2
+  exact spatialPrimaryCosts_of_counted_atoms_direct L B t law G m depth S δ ν hδ hν reserve
+    tags halo radius freq shape E intensity count raw profile frequency small band buffer
+    sourceGain row reconstructed regular jet realEq imagEq
+
+#print axioms spatialPrimary_counted_atom_sum
+#print axioms spatialPrimaryCosts_of_counted_atoms_direct
 #print axioms spatialPrimaryCosts_of_counted_atoms
 end CountedAtoms
 
