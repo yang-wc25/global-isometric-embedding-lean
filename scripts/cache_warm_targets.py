@@ -1,0 +1,87 @@
+"""Choose incremental seeds for the cache-only workflow on main pushes.
+
+Explicit requests, native builds and acceptance never call this planner.
+"""
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from strict_cones import parse_header
+
+
+def git_diff(*args):
+    return subprocess.check_output([
+        "git", "diff", "--no-renames", "--no-ext-diff", "--no-color",
+        *args, "HEAD^", "HEAD", "--", "CriticalEmbedding.lean", "CriticalEmbedding/*.lean",
+    ]).decode("utf-8")
+
+
+def changed(kinds):
+    paths = git_diff("--name-only", "-z", "--diff-filter=" + kinds)
+    return {path[:-5].replace("/", "."): Path(path) for path in paths.split("\0") if path}
+
+
+DECL = re.compile(r"^(?:private |protected |noncomputable )*"
+                  r"(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+([^\s(:{]+)")
+
+
+def extraction_only(path, added):
+    # A cache hint only. Require pure deletion plus new import lines, and
+    # check that the removed names occur in the imported files.
+    patch = subprocess.check_output([
+        "git", "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0",
+        "HEAD^", "HEAD", "--", str(path),
+    ]).decode("utf-8")
+    inside = False
+    imports = set()
+    removed = set()
+    for line in patch.splitlines():
+        if line.startswith("@@ "):
+            inside = True
+        elif inside and line.startswith("-") and line[1:].strip():
+            if match := DECL.match(line[1:]):
+                removed.add(match[1])
+        elif inside and line.startswith("+") and line[1:].strip():
+            if not line.startswith("+import "):
+                return False
+            imports.add(line[8:].strip().replace("«", "").replace("»", ""))
+    if not removed or not imports or not imports <= added:
+        return False
+    moved = set()
+    for mod in imports:
+        src = Path(mod.replace(".", "/") + ".lean").read_text(encoding="utf-8")
+        moved.update(match[1] for line in src.splitlines() if (match := DECL.match(line)))
+    return removed <= moved
+
+
+def choose(files, added, cached, extracted=extraction_only):
+    """Always warm new modules, edited proofs and already cached clients."""
+    warm = []
+    deferred = {}
+    for mod, path in sorted(files.items()):
+        if added and mod not in added and not cached(mod) and extracted(path, added):
+            deps = parse_header(path.read_text(encoding="utf-8"))
+            if deps and added.intersection(deps):
+                missing = sorted(d for d in set(deps) - files.keys() if not cached(d))
+                if missing:
+                    deferred[mod] = missing
+                    continue
+        warm.append("+" + mod if mod == "CriticalEmbedding" else mod)
+    return warm, deferred
+
+
+def main():
+    base = Path(".lake/build/lib/lean")
+    warm, deferred = choose(
+        changed("AM"), set(changed("A")),
+        lambda mod: (base / (mod.replace(".", "/") + ".olean")).is_file(),
+    )
+    for mod, missing in deferred.items():
+        print(f"::warning::Cache only. {mod} still requires its own native build. "
+              f"Missing cached inputs include {', '.join(missing[:4])}.", file=sys.stderr)
+    print(*warm)
+
+
+if __name__ == "__main__":
+    main()
