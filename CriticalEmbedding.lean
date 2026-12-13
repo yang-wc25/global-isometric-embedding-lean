@@ -44389,14 +44389,14 @@ def ReachedGaussianPartition.registeredFeedbackLive (step d : Pos) (β : ℝ) (p
     ∀ k, |(site.chart (owner j.1.val) point-c) k| ≤ (d:ℝ)*(3/site.amplitude^β)
 
 set_option maxHeartbeats 4500000 in
-theorem ReachedGaussianPartition.registered_feedback_count
+theorem ReachedGaussianPartition.registered_feedback_box
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
     (sheets : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
     (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
     (step d : Pos) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β) (point : M) :
     let live := Finset.univ.filter (E₀.registeredFeedbackLive R step d par.β point)
     (live.card:ℝ) ≤ (registeredReturnCount n M L sheets:ℝ) *
-      (9^n*site.amplitude^(-(blockExponent stage/1024))) := by
+      (2*((2:ℝ≥0):ℝ)*site.amplitude^(-(par.β+par.β))+5)^n := by
   classical
   intro live
   let I₀ := E₀.registeredSheetIndex R step
@@ -44446,10 +44446,72 @@ theorem ReachedGaussianPartition.registered_feedback_count
   have box := registered_radius_three_payment (n:=n) (slots:=1) tp
     (registeredReturnCount_bounds n M L sheets).1
   simp only [Nat.mul_one,NNReal.coe_ofNat,mul_assoc] at card box
-  refine (card.trans box).trans ?_
+  simpa only [T,NNReal.coe_ofNat,mul_assoc] using card.trans box
+
+set_option maxHeartbeats 4500000 in
+theorem ReachedGaussianPartition.registered_feedback_count
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (sheets : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
+    (step d : Pos) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β) (point : M) :
+    let live := Finset.univ.filter (E₀.registeredFeedbackLive R step d par.β point)
+    (live.card:ℝ) ≤ (registeredReturnCount n M L sheets:ℝ) *
+      (9^n*site.amplitude^(-(blockExponent stage/1024))) := by
+  classical
+  intro live
+  let T := site.amplitude^(-(par.β+par.β))
+  have exactBox := E₀.registered_feedback_box R par sheets w bumps sheetCap step d spacing point
+  refine exactBox.trans ?_
   simpa only [T,NNReal.coe_ofNat,mul_assoc] using mul_le_mul_of_nonneg_left
     (registered_active_reserve_count par site.positive site.small)
     (Nat.cast_nonneg (α:=ℝ) (registeredReturnCount n M L sheets))
+
+/-- The direct absolute sum over the occupied fine lattice boxes. This
+bounds the majorant, and makes no assertion of a lower bound on the error. -/
+theorem ReachedGaussianPartition.registered_fine_live_budget
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (sheets : ℕ) (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (sheetCap : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
+    (step d : Pos) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
+    (fine : (d:ℝ)^2 = site.amplitude^(blockExponent stage+2*par.β))
+    (dim : 2 ≤ n) (point : M) :
+    let live := Finset.univ.filter (E₀.registeredFeedbackLive R step d par.β point)
+    let τ := site.amplitude^par.β
+    let e := blockExponent stage - (n:ℝ)*par.β
+    (live.card:ℝ)*((d:ℝ)^2*τ^(n-2)) ≤
+      (registeredReturnCount n M L sheets:ℝ)*9^n*site.amplitude^e ∧
+      par.β+par.η < e ∧ e < 9/8 := by
+  classical
+  intro live τ e
+  have hp := site.positive
+  have hs := site.small
+  let T := site.amplitude^(-(par.β+par.β))
+  have large : 1 ≤ T := by
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp hs
+      (show -(par.β+par.β) ≤ (0:ℝ) by linarith only [par.beta_pos])
+  have box : (2*((2:ℝ≥0):ℝ)*T+5)^n ≤ 9^n*site.amplitude^(-(par.β+par.β)*(n:ℝ)) := by
+    rw [Real.rpow_mul_natCast hp.le,← mul_pow,NNReal.coe_ofNat]
+    exact pow_le_pow_left₀ (by linarith only [large]) (by dsimp only [T] at large; linarith only [large]) n
+  have det := par.determinant_loss
+  unfold physicalFeedbackMargin at det
+  have b := blockExponent_pos stage
+  refine ⟨?_,by dsimp only [e]; linarith only [det,b,par.fine_width,mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) par.beta_pos.le],
+    by dsimp only [e]; linarith only [blockExponent_le stage,
+      mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) par.beta_pos.le]⟩
+  have count := E₀.registered_feedback_box R par sheets w bumps sheetCap step d spacing point
+  have price := count.trans (mul_le_mul_of_nonneg_left box (Nat.cast_nonneg _))
+  have tp : 0 < τ := Real.rpow_pos_of_pos hp _
+  refine (mul_le_mul_of_nonneg_right price
+    (mul_nonneg (sq_nonneg (d:ℝ)) (pow_nonneg tp.le (n-2)))).trans_eq ?_
+  have paid : (d:ℝ)^2*τ^(n-2) = site.amplitude^(blockExponent stage+par.β*(n:ℝ)) := by
+    rw [fine,Real.rpow_add hp,show 2*par.β = par.β*((2:ℕ):ℝ) by norm_num <;> ring,
+      Real.rpow_mul_natCast hp.le,mul_assoc,← pow_add,show 2+(n-2) = n by omega,
+      Real.rpow_add hp,Real.rpow_mul_natCast hp.le]
+  rw [paid,← mul_assoc, mul_assoc _ (site.amplitude^(-(par.β+par.β)*(n:ℝ))),
+    ← Real.rpow_add hp,show -(par.β+par.β)*(n:ℝ)+(blockExponent stage+par.β*(n:ℝ)) = e by
+      dsimp only [e]; ring]
+
+#print axioms ReachedGaussianPartition.registered_fine_live_budget
 
 private theorem registered_feedback_mass_budget {I : Type*} [Fintype I]
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -45444,6 +45506,25 @@ theorem ReachedGaussianPartition.registered_actual_grid_spacing
       (registeredGaugeNodePrice_nonneg _ _ _ _ _)
 
 #print axioms ReachedGaussianPartition.registered_actual_grid_spacing
+
+/-- The same selected partition is used for every order and for both
+wavelengths. The lattice and the corrected table are chosen before any
+of their derivative indices. -/
+def ReachedGaussianPartition.RegisteredAdmittedGrids
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (scalar rate value α K : ℝ) (positive : 0 < rate) : Prop :=
+  ∀ (x : ℝ) (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β),
+    let d : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let τ := site.amplitude^par.β
+    let step : Pos := ⟨(d:ℝ)*τ,mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
+    let F := fun k => registeredGaugeNodePrice k τ
+      (registeredNodeSignalPrice site rate value positive (k+1)) value (K/α)
+    (∀ k, 0 ≤ F k) ∧ ∀ (order p : ℕ)
+      (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+        OriginalAngularAtoms (E₀.gaussian R order i).law₀),
+      ∃ (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+        GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
+        E₀.RegisteredActualGrid R order p scalar step atoms par band prim F
 
 end GaugeNodeBudget
 
@@ -67259,6 +67340,77 @@ theorem OriginalTerminalTemplates.registeredRightBills.actual_grid
   exact ⟨paidField,part.registered_gauge_actual_grid rooms (fun i => paidField i.val)⟩
 
 #print axioms OriginalTerminalTemplates.registeredRightBills.actual_grid
+
+section RegisteredActualAdmission
+open Installation.PolarGap
+
+/-- Read the actual failed stage. No further lower singular value,
+Gaussian cap, admitted bandwidth or cutoff radius has to be chosen. -/
+theorem OriginalTerminalTemplates.registeredActualFields.admission [DecidableEq L]
+    (paid : OriginalTerminalTemplates.registeredActualFields (parameter:=parameter) cbk) :
+    ∃ K > 0, ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {tol physical γ scalar : ℝ} {firstGrade : ℕ}
+      (quote : bank.WeakMaterialQuote tol physical γ scalar firstGrade)
+      {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+      {e : {v:ℝ // 0<v}} {widthSmall : (e:ℝ) ≤ 1}
+      {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+      (failed : RegisteredFailedStage atlas chosen centers e widthSmall g Fout
+        ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+      (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (P : PhysicalFeedbackParameters n failed.stage) (geometry : MixedPriceGeometry atlas)
+      (phase : L → Key → X → ℝ) (wave : L → Key → ℝ) {weightL α : ℝ}, 0 < α →
+      RegisteredFlightGain P failed.state.amplitude →
+      PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+        failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+          (nativeGridFeedbackDepth n failed.stage)) failed.state →
+      let site := physicalMixedSite atlas geometry centers e widthSmall (chosen.block failed.stage)
+        g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase wave
+      let t := (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))
+      let rad := r*failed.state.amplitude^P.β
+      let value := radialMaterialValueFee n r quote.gaussianValue
+      ∀ {owner : M → L}
+        (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+        (part : ReachedGaussianPartition rooms),
+        part.PhysicalBumps rooms (t/128) →
+        (∀ order x, (x = blockExponent failed.stage ∨ x = blockExponent failed.stage+2*P.β) →
+          ∀ i a, part.admitsBand rooms order P x failed.state.amplitude i a) →
+        (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+        (∀ y, (rooms y).active ⊆ site.obs (owner y)) →
+        (∀ y, (rooms y).ground.cut = physicalGroundCutoff n ∧
+          (rooms y).packet.PolynomialGaussianBounds rad quote.λ value) →
+        (∀ y, (rooms y).packet.RightPrice K) ∧
+        ∃ hp : 0 < quote.λ, part.RegisteredAdmittedGrids rooms P scalar quote.λ value α K hp := by
+  obtain ⟨K,hK,buy⟩ := paid
+  refine ⟨K,hK,?_⟩
+  intro δ₀ positive small bank tol physical γ scalar firstGrade quote chosen centers e widthSmall
+    Fout μ h₀ room cap failed smooth hμ hμ₁ P geometry phase wave weightL α hα flight source
+    site t rad value owner rooms part bumps admitted trace seen material
+  obtain ⟨right,grid⟩ := buy bank rooms part trace
+  obtain ⟨_,_,_,_,_,_,_,_,hp,_⟩ := quote.numbers
+  refine ⟨right,hp,?_⟩
+  intro x band d₀ τ step F
+  refine ⟨fun k => registeredGaugeNodePrice_nonneg _ _ _ _ _,?_⟩
+  intro order p atoms
+  let w : {v:ℝ // 0<v} := ⟨t/128,bumps.choose⟩
+  have width : (d₀:ℝ) ≤ w := by
+    change Real.sqrt (failed.state.amplitude^x) ≤
+      (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))/128
+    rw [show blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β) =
+      blockExponent failed.stage/2-blockExponent failed.stage/640 by ring]
+    exact (flight.2.2 x band).2.1
+  have floor := RegisteredFailedStage.radial_slow_floor failed smooth hμ hμ₁ P geometry
+    phase wave source
+  exact (grid order p scalar step atoms P band w width bumps (fun i => (material i.val).1)
+    quote.λ value hp (fun i => (material i.val).2) weightL α hα (admitted order x band)
+    (fun i z hz => floor (owner i.val) z (seen i.val hz))).2
+
+#print axioms OriginalTerminalTemplates.registeredActualFields.admission
+
+end RegisteredActualAdmission
 
 #print axioms OriginalTerminalTemplates.registeredRightBills.node_slope
 
