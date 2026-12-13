@@ -42548,6 +42548,130 @@ theorem registered_gain_physical_return {site : Site} (T : FixedGaussianMaterial
 #print axioms registered_gain_phase_jet
 #print axioms registered_gain_physical_return
 
+section RegisteredHarmonicDilation
+
+/-- Input and complement prices are transferred using the derivative
+index of the requested rectangle. Increasing the argument creates no
+additional polynomial-weight loss. -/
+theorem registered_gain_dilation_rect {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (a : ℝ) (one : 1 ≤ a) (f g : SchwartzMap X V) (eq : ∀ y, g y = f (a • y))
+    (ids : Finset (ℕ × ℕ)) :
+    let p := schwartzSeminormFamily ℝ X V
+    (ids.sup p) g ≤ a^(ids.sup Prod.snd)*(ids.sup p) f := by
+  intro p
+  have pos := zero_lt_one.trans_le one
+  have nn : 0 ≤ (ids.sup p) f := apply_nonneg _ _
+  apply Seminorm.finset_sup_apply_le (mul_nonneg (pow_nonneg pos.le _) nn)
+  rintro ⟨k,l⟩ hi
+  have hl : l ≤ ids.sup Prod.snd := Finset.le_sup (f:=Prod.snd) hi
+  have fee : SchwartzMap.seminorm ℝ k l f ≤ (ids.sup p) f :=
+    Seminorm.le_finset_sup_apply (p:=p) (x:=f) hi
+  apply SchwartzMap.seminorm_le_bound ℝ k l g (mul_nonneg (pow_nonneg pos.le _) nn)
+  intro y
+  have form : (g : X → V) = fun z : X => f (0+a • z) := by
+    funext z
+    rw [zero_add,eq]
+  have weight : ‖y‖ ≤ ‖a • y‖ := by
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos pos]
+    exact le_mul_of_one_le_left (norm_nonneg _) one
+  change ‖y‖^k * ‖iteratedFDeriv ℝ l (g : X → V) y‖ ≤ _
+  rw [form,registered_affine_jet_norm (f : X → V) 0 ⟨a,pos⟩ l y,zero_add,mul_left_comm]
+  exact mul_le_mul (pow_le_pow_right₀ one hl)
+    ((mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) weight k) (norm_nonneg _)).trans
+      ((SchwartzMap.le_seminorm ℝ k l f (a • y)).trans fee)) (by positivity) (pow_nonneg pos.le _)
+
+theorem registered_gain_dilation_complex (a : ℝ) (one : 1 ≤ a)
+    (f g : SchwartzMap X ℂ) (eq : ∀ y, g y = f (a • y)) (ids : Finset (ℕ × ℕ)) :
+    let p := schwartzSeminormFamily ℂ X ℂ
+    (ids.sup p) g ≤ a^(ids.sup Prod.snd)*(ids.sup p) f := by
+  intro p
+  have same (h : SchwartzMap X ℂ) :
+      (ids.sup (schwartzSeminormFamily ℝ X ℂ)) h = (ids.sup p) h := by
+    rw [Seminorm.finset_sup_apply,Seminorm.finset_sup_apply]
+    rfl
+  rw [← same,← same]
+  exact registered_gain_dilation_rect a one f g eq ids
+
+set_option maxHeartbeats 3300000 in
+/-- The first harmonic is solved in the ordinary double-carrier
+coordinates. Its scale is √2 times the original one. This pullback
+retains the physical support, the original phase and the moving test. -/
+theorem registered_gain_harmonic_input {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (A : X → S₀ →L[ℝ] S₀)
+    (incl : K₀ →L[ℝ] S₀) (F : SchwartzMap X (K₀ →L[ℝ] ℂ))
+    (supp : tsupport (F : X → K₀ →L[ℝ] ℂ) ⊆ registeredGainWindow T)
+    (Ω : Set X)
+    (input : ∀ w ∈ registeredGainChart T ⁻¹' Ω, ∀ q,
+      F w q = registeredGainRow T j w (A (registeredGainChart T w) (incl q))/2) :
+    let a := Real.sqrt 2
+    let d := (T.width:ℝ)
+    let D := registeredHarmonicScale (d^2) 1
+    let x := fun y : X => T.center+D • y
+    let off := GaussianPrimary.offset T.center T.width
+    1 ≤ a ∧ D = a*d ∧
+    (∀ y, off (x y) = a • y ∧
+      registeredGainPhase T (off (x y)) = Complex.exp (Complex.I *
+        ((2*T.frequency (x y-T.center)/D^2:ℝ):ℂ))) ∧
+    ∃ G : SchwartzMap X (K₀ →L[ℝ] ℂ),
+      (∀ y, G y = F (a • y)) ∧
+      tsupport (G : X → K₀ →L[ℝ] ℂ) ⊆ x ⁻¹' T.body ∧
+      (∀ y ∈ x ⁻¹' Ω, ∀ q,
+        G y q = registeredGainRow T j (off (x y)) (A (x y) (incl q))/2) ∧
+      ∀ {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+        (L : (K₀ →L[ℝ] ℂ) →L[ℝ] V) (ids : Finset (ℕ × ℕ)),
+        let p := schwartzSeminormFamily ℝ X V
+        (ids.sup p) (SchwartzMap.postcompCLM L G) ≤
+          a^(ids.sup Prod.snd)*(ids.sup p) (SchwartzMap.postcompCLM L F) := by
+  intro a d D x off
+  have dp : 0 < d := T.width.property
+  have one : 1 ≤ a := by
+    change 1 ≤ Real.sqrt 2
+    simpa using Real.sqrt_le_sqrt (show (1:ℝ) ≤ 2 by norm_num)
+  have ap := zero_lt_one.trans_le one
+  have sq : a^2 = 2 := Real.sq_sqrt (by norm_num)
+  have scale : D = a*d := by
+    simp only [D,registeredHarmonicScale,Int.cast_one,div_one,Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2),
+      Real.sqrt_sq dp.le,a]
+  have chart (y : X) : registeredGainChart T (a • y) = x y := by
+    change T.center+d • (a • y) = T.center+D • y
+    rw [smul_smul,scale,mul_comm d]
+  have back (y : X) : off (x y) = a • y := by
+    rw [← chart]
+    exact GaussianPrimary.offset_centered dp.ne' _ _
+  refine ⟨one,scale,fun y => ⟨back y,?_⟩,?_⟩
+  · have vel : T.frequency (off (x y))/(T.width:ℝ) =
+        2*T.frequency (x y-T.center)/D^2 := by
+      change T.frequency (d⁻¹ • (x y-T.center))/d = _
+      rw [map_smul,smul_eq_mul,scale,mul_pow,sq]
+      field_simp [dp.ne'] <;> ring
+    unfold registeredGainPhase
+    rw [vel]
+  let dil : X ≃L[ℝ] X := (LinearEquiv.smulOfNeZero ℝ X a ap.ne').toContinuousLinearEquiv
+  let G := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ dil F
+  have same (y : X) : G y = F (a • y) := rfl
+  refine ⟨G,same,?_,?_,?_⟩
+  · have continuous : Continuous x := continuous_const.add (continuous_id.const_smul D)
+    apply closure_minimal _ ((primaryCutoffBody_compact T.cutoff T.compact T.center T.width).isClosed.preimage continuous)
+    intro y hy
+    have live : a • y ∈ Function.support (F : X → K₀ →L[ℝ] ℂ) :=
+      show F (a • y) ≠ 0 from fun h => hy ((same y).trans h)
+    obtain ⟨z,hz,eq⟩ := supp (subset_tsupport _ live)
+    change x y ∈ T.body
+    rw [← chart,← eq]
+    change T.center + d • (d⁻¹ • (z-T.center)) ∈ T.body
+    rwa [smul_inv_smul₀ dp.ne',add_comm,sub_add_cancel]
+  · intro y hy q
+    have hit : registeredGainChart T (a • y) ∈ Ω := by rw [chart]; exact hy
+    rw [same,input (a • y) hit,chart,back]
+  intro V _ _ L ids
+  exact registered_gain_dilation_rect a one _ _ (fun y => congrArg L (same y)) ids
+
+#print axioms registered_gain_dilation_rect
+#print axioms registered_gain_dilation_complex
+#print axioms registered_gain_harmonic_input
+
+end RegisteredHarmonicDilation
+
 end RegisteredGain
 
 end GaugeDiagonal
