@@ -315,6 +315,153 @@ set_option maxHeartbeats 9000000 in
 /-- Repeated angles have the same rigid map and cutoff. Choose the whole
 placement before specifying the observation orders and widths. Keep both
 the projected cost and its estimate in the original chart. -/
+theorem registered_transition_atoms_with_receipts {site : Site} {Θ : Type*} [MeasurableSpace Θ]
+    {ν : Measure Θ} (Q : OriginalAngularAtoms ν) (jac strength : ℝ)
+    (jp : 0 ≤ jac) (sp : 0 ≤ strength) (B : Θ → FixedGaussianMaterial site)
+    (ready : ∀ θ ∈ range Q.point,
+      let A := B θ
+      let J := fderiv ℝ (site.reference ∘ (A.chart.symm : X → M)) A.center
+      A.cutoff 0 ≠ 0 ∧ Function.Injective J ∧
+      ∀ u v, inner ℝ (J u) (fderiv ℝ A.nativeReal A.center v) = 0) :
+    ∃ (T : Fin Q.count → FixedGaussianMaterial site) (P : GlobalSamplingPrimary Θ n M)
+      (rots : ↥(range Q.point) → Y →L[ℝ] Y) (masks : ↥(range Q.point) → X → ℝ)
+      (radii : ↥(range Q.point) → ℝ),
+      (∀ j k, Q.point j = Q.point k → T j = T k) ∧
+      ∀ (m N : ℕ) (δ : Pos) (j : Fin Q.count), let A := B (Q.point j)
+        let amp := Real.sqrt jac * Real.sqrt (Q.weight j * strength)
+        (Q.positions P).realPosition j = amp • (T j).onManifold (T j).nativeReal ∧
+        (Q.positions P).imagPosition j = amp • (T j).onManifold (T j).nativeImag ∧
+        (∀ y ∈ (T j).chart.target, ∀ u v : X, (Q.positions P).chartMean (T j).chart j y u v =
+          (Q.weight j*(jac*strength))*chargedMaskedGram (T j) (fun _ => 1)
+            (primaryOffset (T j).center (T j).width y) u v) ∧
+        (T j).source = A.source ∧ (T j).center = A.center ∧
+        (T j).width = A.width ∧ (T j).frequency = A.frequency ∧ (T j).body = A.body ∧
+        (T j).nativeReal A.center = A.nativeReal A.center ∧
+        fderiv ℝ (T j).nativeReal A.center = fderiv ℝ A.nativeReal A.center ∧
+        (T j).nativeImag =ᶠ[𝓝 A.center] A.nativeImag ∧
+        let K := rots ⟨Q.point j,mem_range_self j⟩
+        let χ := masks ⟨Q.point j,mem_range_self j⟩
+        let r := radii ⟨Q.point j,mem_range_self j⟩
+        let F := site.reference ∘ (A.chart.symm : X → M)
+        let U := fun x => A.nativeReal A.center + K (F x - F A.center)
+        let Z := A.body ∩ tsupport (fderiv ℝ χ)
+        let cost := registeredWindowCost m δ Z (registeredTransitionForm F U χ site.σ)
+        let low := registeredWindowCost m δ Z (site.σ⁻¹ • primaryLowered F U)
+        let slope := registeredWindowCost m δ Z (fderiv ℝ F)
+        let travel := registeredWindowCost m δ Z (fun x => F x - F A.center)
+        let J := fderiv ℝ F A.center
+        let osc := registeredWindowCost m δ Z (fun x => fderiv ℝ F x - J)
+        let rem := registeredWindowCost m δ Z (fun x => F x - F A.center - J (x-A.center))
+        (T j).nativeReal = (fun x => χ x • U x) ∧
+        (T j).nativeImag = (fun x => χ x • A.nativeImag x) ∧
+        ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ A.body ∧
+        0 < r ∧ (∀ y ∈ Metric.closedBall A.center r, χ =ᶠ[𝓝 y] fun _ => 1) ∧
+        ‖K‖ ≤ 2*‖fderiv ℝ A.nativeReal A.center‖*‖freeGramRightInverse J‖ ∧
+        ‖J.adjoint.comp K‖ = ‖fderiv ℝ A.nativeReal A.center‖ ∧
+        low ≤ |site.σ⁻¹|*((2:ℝ)^m*slope*(‖A.nativeReal A.center‖ + ‖K‖*travel)) ∧
+        low ≤ |site.σ⁻¹|*(‖J.adjoint (A.nativeReal A.center)‖ +
+          (2:ℝ)^m*osc*(‖A.nativeReal A.center‖ + ‖K‖*travel) + ‖J.adjoint.comp K‖*rem) ∧
+        (∀ b : Pos, (δ:ℝ) ≤ (b:ℝ) →
+          cost ≤ 2*((2:ℝ)^m*(registeredWindowCost (m+1) b Z χ/(b:ℝ))*low)) ∧
+        (∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
+            (cost*(‖u‖*‖v‖))) ∧
+        ∀ (shape freq err : ℝ≥0), registeredTransitionShape (T j) N ≤ (shape:ℝ) →
+        ‖A.frequency‖ ≤ (freq:ℝ) → cost ≤ site.amplitude^(2:ℝ)*(err:ℝ) →
+        (∃ data : SampledGaussianMaterial (T j).chart (T j).body
+          ((T j).onManifold (T j).nativeReal) ((T j).onManifold (T j).nativeImag)
+          ((T j).extension.phase ∘ ((T j).chart.symm : X → M)) (((T j).width:ℝ)^2) N,
+          data.profile ≤ shape ∧ ‖data.frequency‖ ≤ (freq:ℝ)) ∧
+        ∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
+            (site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
+  classical
+  choose pick rots masks radii spec using fun θ : ↥(range Q.point) =>
+    registered_joint_rigid_cell_priced (B θ.val) (ready _ θ.property).1
+      (ready _ θ.property).2.1 (ready _ θ.property).2.2
+  let one : X → ℝ := fun _ => 1
+  have sm : ContDiff ℝ ∞ one := contDiff_const
+  have id (A : FixedGaussianMaterial site) : A.masked one sm = A := by
+    have unit : (fun y : X => one (A.center + (A.width:ℝ) • y)) * A.cutoff = A.cutoff := by
+      funext y
+      exact one_mul _
+    cases A
+    unfold FixedGaussianMaterial.masked
+    congr 1
+    exact unit
+  let relation := fun θ (A : FixedGaussianMaterial site) =>
+    ∃ h : θ ∈ range Q.point, A = pick ⟨θ,h⟩
+  obtain ⟨T,P,used,same,read⟩ := registered_primary_marked_cell Q one sm jac strength jp sp
+    relation (fun θ h => ⟨_,h,rfl⟩)
+  refine ⟨T,P,rots,masks,radii,same,?_⟩
+  intro m N δ j A amp
+  have place := read j
+  try dsimp only at place
+  rw [id] at place
+  obtain ⟨h,eq⟩ := used j
+  have selected := spec ⟨Q.point j,h⟩
+  rw [←eq] at selected
+  let K := rots ⟨Q.point j,h⟩
+  let χ := masks ⟨Q.point j,h⟩
+  obtain ⟨cap,bill,home,center,width,frequency,_,body,sc,supp,rp,flat,re,im,valR,velocity,germ,buy⟩ := selected
+  let F := site.reference ∘ (A.chart.symm : X → M)
+  let U := fun x => A.nativeReal A.center + K (F x - F A.center)
+  let Z := A.body ∩ tsupport (fderiv ℝ χ)
+  have sf : ContDiffOn ℝ ∞ F A.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas A.spatialSite.maximal)).contDiffOn
+  have cp : IsCompact Z :=
+    (primaryCutoffBody_compact A.cutoff A.compact A.center A.width).inter_right (isClosed_tsupport _)
+  have sub : Z ⊆ A.chart.target := inter_subset_left.trans A.target
+  have hit : A.center ∈ A.chart.target := by
+    apply A.target
+    refine ⟨0,subset_tsupport _ (ready _ h).1,?_⟩
+    change A.center + (A.width:ℝ) • (0 : X) = A.center
+    rw [smul_zero,add_zero]
+  have sameU : (T j).nativeReal =ᶠ[𝓝 A.center] U := by
+    rw [re]
+    filter_upwards [flat A.center (Metric.mem_closedBall_self rp.le)] with y hy
+    exact (congrArg (fun t : ℝ => t • U y) hy).trans (one_smul _ _)
+  have du : fderiv ℝ U A.center = K.comp (fderiv ℝ F A.center) := by
+    have df := (sf.contDiffAt (A.chart.open_target.mem_nhds hit)).differentiableAt (by simp)
+    exact ((K.hasFDerivAt.comp A.center (df.hasFDerivAt.sub_const (F A.center))).const_add _).fderiv
+  have recover : K.comp (fderiv ℝ F A.center) = fderiv ℝ A.nativeReal A.center :=
+    du.symm.trans (sameU.fderiv_eq.symm.trans velocity)
+  have normal (u w : X) : inner ℝ (fderiv ℝ F A.center u) (K (fderiv ℝ F A.center w)) = 0 := by
+    rw [show K (fderiv ℝ F A.center w) = fderiv ℝ A.nativeReal A.center w from
+      DFunLike.congr_fun recover w]
+    exact (ready _ h).2.2 u w
+  have bounds := registered_rigid_transition_cost F (A.nativeReal A.center) K A.center χ site.σ
+    m δ cp A.chart.open_target sub sf sc normal
+  try dsimp only at bounds
+  have chart : (T j).chart = A.chart := by rw [FixedGaussianMaterial.chart,home]; rfl
+  have su : ContDiffOn ℝ ∞ U (T j).chart.target := by
+    rw [chart]
+    exact contDiffOn_const.add (K.contDiff.comp_contDiffOn (sf.sub contDiffOn_const))
+  have price := registered_transition_projection (T j) U χ sc su m δ
+  dsimp only at price
+  rw [chart,body] at price
+  have all := (price (fun u v => (buy u v m δ).2)).2
+  refine ⟨place.1,place.2.1,place.2.2,home,center,width,frequency,body,valR,velocity,germ,
+    re,im,sc,supp,rp,flat,cap,bill,bounds.1,bounds.2.1,bounds.2.2,?_,?_⟩
+  · intro x hx u v
+    exact all x (body ▸ hx) u v
+  intro shape freq err tariff fast budget
+  obtain ⟨raw,label,paid⟩ := registered_transition_material (T j) N
+  refine ⟨⟨raw,?_,by rw [label,frequency]; exact fast⟩,?_⟩
+  · change (raw.profile:ℝ) ≤ (shape:ℝ)
+    exact paid.le.trans tariff
+  intro x hx u v
+  obtain ⟨O,op,mem,jet⟩ := all x (body ▸ hx) u v
+  refine ⟨O,op,mem,jet.increase ?_⟩
+  exact (mul_le_mul_of_nonneg_right budget (mul_nonneg (norm_nonneg u) (norm_nonneg v))).trans_eq
+    (by ring)
+
+#print axioms registered_transition_atoms_with_receipts
+
+set_option maxHeartbeats 9000000 in
+/-- Repeated angles have the same rigid map and cutoff. Choose the whole
+placement before specifying the observation orders and widths. Keep both
+the projected cost and its estimate in the original chart. -/
 theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [MeasurableSpace Θ]
     {ν : Measure Θ} (Q : OriginalAngularAtoms ν) (jac strength : ℝ)
     (jp : 0 ≤ jac) (sp : 0 ≤ strength) (B : Θ → FixedGaussianMaterial site)
@@ -370,84 +517,14 @@ theorem registered_transition_atoms_with_prices {site : Site} {Θ : Type*} [Meas
         ∀ x ∈ (T j).body, ∀ u v : X, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
           ForcingJet m δ O {x} ((T j).spatialSite.sourceProjection site.reference site.σ u v)
             (site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
-  classical
-  choose pick rots masks radii spec using fun θ : ↥(range Q.point) =>
-    registered_joint_rigid_cell (B θ.val) (ready _ θ.property).1
-      (ready _ θ.property).2.1 (ready _ θ.property).2.2
-  let one : X → ℝ := fun _ => 1
-  have sm : ContDiff ℝ ∞ one := contDiff_const
-  have id (A : FixedGaussianMaterial site) : A.masked one sm = A := by
-    have unit : (fun y : X => one (A.center + (A.width:ℝ) • y)) * A.cutoff = A.cutoff := by
-      funext y
-      exact one_mul _
-    cases A
-    unfold FixedGaussianMaterial.masked
-    congr 1
-    exact unit
-  let relation := fun θ (A : FixedGaussianMaterial site) =>
-    ∃ h : θ ∈ range Q.point, A = pick ⟨θ,h⟩
-  obtain ⟨T,P,used,same,read⟩ := registered_primary_marked_cell Q one sm jac strength jp sp
-    relation (fun θ h => ⟨_,h,rfl⟩)
+  obtain ⟨T,P,rots,masks,radii,same,read⟩ :=
+    registered_transition_atoms_with_receipts Q jac strength jp sp B ready
   refine ⟨T,P,rots,masks,radii,same,?_⟩
-  intro m N δ j A amp
-  have place := read j
-  try dsimp only at place
-  rw [id] at place
-  obtain ⟨h,eq⟩ := used j
-  have selected := spec ⟨Q.point j,h⟩
-  rw [←eq] at selected
-  let K := rots ⟨Q.point j,h⟩
-  let χ := masks ⟨Q.point j,h⟩
-  obtain ⟨home,center,width,frequency,_,body,sc,supp,rp,flat,re,im,valR,velocity,germ,buy⟩ := selected
-  let F := site.reference ∘ (A.chart.symm : X → M)
-  let U := fun x => A.nativeReal A.center + K (F x - F A.center)
-  let Z := A.body ∩ tsupport (fderiv ℝ χ)
-  have sf : ContDiffOn ℝ ∞ F A.chart.target :=
-    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas A.spatialSite.maximal)).contDiffOn
-  have cp : IsCompact Z :=
-    (primaryCutoffBody_compact A.cutoff A.compact A.center A.width).inter_right (isClosed_tsupport _)
-  have sub : Z ⊆ A.chart.target := inter_subset_left.trans A.target
-  have hit : A.center ∈ A.chart.target := by
-    apply A.target
-    refine ⟨0,subset_tsupport _ (ready _ h).1,?_⟩
-    change A.center + (A.width:ℝ) • (0 : X) = A.center
-    rw [smul_zero,add_zero]
-  have sameU : (T j).nativeReal =ᶠ[𝓝 A.center] U := by
-    rw [re]
-    filter_upwards [flat A.center (Metric.mem_closedBall_self rp.le)] with y hy
-    exact (congrArg (fun t : ℝ => t • U y) hy).trans (one_smul _ _)
-  have du : fderiv ℝ U A.center = K.comp (fderiv ℝ F A.center) := by
-    have df := (sf.contDiffAt (A.chart.open_target.mem_nhds hit)).differentiableAt (by simp)
-    exact ((K.hasFDerivAt.comp A.center (df.hasFDerivAt.sub_const (F A.center))).const_add _).fderiv
-  have recover : K.comp (fderiv ℝ F A.center) = fderiv ℝ A.nativeReal A.center :=
-    du.symm.trans (sameU.fderiv_eq.symm.trans velocity)
-  have normal (u w : X) : inner ℝ (fderiv ℝ F A.center u) (K (fderiv ℝ F A.center w)) = 0 := by
-    rw [show K (fderiv ℝ F A.center w) = fderiv ℝ A.nativeReal A.center w from
-      DFunLike.congr_fun recover w]
-    exact (ready _ h).2.2 u w
-  have bounds := registered_rigid_transition_cost F (A.nativeReal A.center) K A.center χ site.σ
-    m δ cp A.chart.open_target sub sf sc normal
-  try dsimp only at bounds
-  refine ⟨place.1,place.2.1,place.2.2,home,center,width,frequency,body,valR,velocity,germ,
-    re,im,sc,supp,rp,flat,bounds.1,bounds.2.1,bounds.2.2,?_⟩
-  intro shape freq err tariff fast budget
-  obtain ⟨raw,label,paid⟩ := registered_transition_material (T j) N
-  refine ⟨⟨raw,?_,by rw [label,frequency]; exact fast⟩,?_⟩
-  · change (raw.profile:ℝ) ≤ (shape:ℝ)
-    exact paid.le.trans tariff
-  have chart : (T j).chart = A.chart := by rw [FixedGaussianMaterial.chart,home]; rfl
-  have su : ContDiffOn ℝ ∞ U (T j).chart.target := by
-    rw [chart]
-    exact contDiffOn_const.add (K.contDiff.comp_contDiffOn (sf.sub contDiffOn_const))
-  have price := registered_transition_projection (T j) U χ sc su m δ
-  dsimp only at price
-  rw [chart,body] at price
-  have all := (price (fun u v => (buy u v m δ).2)).2
-  intro x hx u v
-  obtain ⟨O,op,mem,jet⟩ := all x (body ▸ hx) u v
-  refine ⟨O,op,mem,jet.increase ?_⟩
-  exact (mul_le_mul_of_nonneg_right budget (mul_nonneg (norm_nonneg u) (norm_nonneg v))).trans_eq
-    (by ring)
+  intro m N δ j
+  obtain ⟨pr,pi₀,mean,home,center,width,frequency,body,valR,velocity,germ,re,im,sc,supp,rp,flat,
+    _,_,slope,centered,outer,_,buy⟩ := read m N δ j
+  exact ⟨pr,pi₀,mean,home,center,width,frequency,body,valR,velocity,germ,
+    re,im,sc,supp,rp,flat,slope,centered,outer,buy⟩
 
 #print axioms registered_transition_atoms_with_prices
 

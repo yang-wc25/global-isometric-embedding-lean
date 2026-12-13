@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.GramGrade
+import CriticalEmbedding.Feedback.UniformFineGrid
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

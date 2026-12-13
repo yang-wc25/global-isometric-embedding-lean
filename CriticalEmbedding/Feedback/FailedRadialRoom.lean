@@ -1417,12 +1417,13 @@ theorem ReachedGaussianPartition.registered_joint_mask_limit
 #print axioms ReachedGaussianPartition.registered_joint_mask_limit
 end JointMaskedCheck
 
-/-- Extend any normal velocity by a skew map in the ambient space.
-Its affine restriction to the reference chart has zero linear strain. -/
-theorem registered_joint_rotation (J «D» : X →L[ℝ] Y) (inj : Function.Injective J)
+/-- The skew extension costs at most twice the one-sided lift.
+Its contraction against the reference tangent has exactly the original norm. -/
+theorem registered_joint_rotation_with_prices (J «D» : X →L[ℝ] Y) (inj : Function.Injective J)
     (normal : ∀ u v, inner ℝ (J u) («D» v) = 0) :
     ∃ K : Y →L[ℝ] Y, (∀ u, K (J u) = «D» u) ∧
-      ∀ a b, inner ℝ a (K b) + inner ℝ (K a) b = 0 := by
+      (∀ a b, inner ℝ a (K b) + inner ℝ (K a) b = 0) ∧
+      ‖K‖ ≤ 2*‖«D»‖*‖freeGramRightInverse J‖ ∧ ‖J.adjoint.comp K‖ = ‖«D»‖ := by
   let R := freeGramRightInverse J
   have right : J.adjoint.comp R = ContinuousLinearMap.id ℝ X :=
     freeGramRightInverse_spec J inj
@@ -1431,21 +1432,44 @@ theorem registered_joint_rotation (J «D» : X →L[ℝ] Y) (inj : Function.Inje
     simpa only [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,
       ContinuousLinearMap.adjoint_id] using h
   let A := «D».comp R.adjoint
-  refine ⟨A - A.adjoint,?_,?_⟩
-  · intro u
+  let K := A - A.adjoint
+  have recover (u : X) : K (J u) = «D» u := by
     have null : A.adjoint (J u) = 0 := by
       apply (inner_self_eq_zero (𝕜:=ℝ)).mp
       rw [A.adjoint_inner_left]
       exact normal u _
     have inv : R.adjoint (J u) = u := DFunLike.congr_fun left u
+    unfold K
     rw [ContinuousLinearMap.sub_apply,null,sub_zero]
     change «D» (R.adjoint (J u)) = «D» u
     rw [inv]
-  intro a b
-  rw [ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply,inner_sub_right,
-    inner_sub_left,A.adjoint_inner_left,real_inner_comm a (A.adjoint b),
-    A.adjoint_inner_left,real_inner_comm b (A a)]
-  ring
+  have anti : K.adjoint = -K := by
+    unfold K
+    rw [map_sub,ContinuousLinearMap.adjoint_adjoint,neg_sub]
+  refine ⟨K,recover,?_,?_,?_⟩
+  · intro a b
+    rw [← K.adjoint_inner_left,anti,ContinuousLinearMap.neg_apply,inner_neg_left,neg_add_cancel]
+  · have cap := «D».opNorm_comp_le R.adjoint
+    rw [ContinuousLinearMap.adjoint.norm_map] at cap
+    refine (norm_sub_le A A.adjoint).trans ?_
+    rw [ContinuousLinearMap.adjoint.norm_map,mul_assoc,two_mul]
+    exact add_le_add cap cap
+  · have key : K.adjoint.comp J = -«D» := by
+      rw [anti]
+      exact ContinuousLinearMap.ext (fun u => congrArg Neg.neg (recover u))
+    rw [← ContinuousLinearMap.adjoint.norm_map (J.adjoint.comp K),
+      ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,key,norm_neg]
+
+#print axioms registered_joint_rotation_with_prices
+
+/-- Extend any normal velocity by a skew map in the ambient space.
+Its affine restriction to the reference chart has zero linear strain. -/
+theorem registered_joint_rotation (J «D» : X →L[ℝ] Y) (inj : Function.Injective J)
+    (normal : ∀ u v, inner ℝ (J u) («D» v) = 0) :
+    ∃ K : Y →L[ℝ] Y, (∀ u, K (J u) = «D» u) ∧
+      ∀ a b, inner ℝ a (K b) + inner ℝ (K a) b = 0 := by
+  obtain ⟨K,recover,skew,_,_⟩ := registered_joint_rotation_with_prices J «D» inj normal
+  exact ⟨K,recover,skew⟩
 
 #print axioms registered_joint_rotation
 
@@ -1453,7 +1477,7 @@ set_option maxHeartbeats 7400000 in
 /-- Keep the old carrier, cutoff and both central jets. Localize a rigid
 motion inside the live part of the mask. On the collar the complete
 projection equals the two cutoff terms, at every derivative order. -/
-theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial site)
+theorem registered_joint_rigid_cell_priced {site : Site} (B : FixedGaussianMaterial site)
     (live : B.cutoff 0 ≠ 0) :
     let z := B.center
     let F := site.reference ∘ (B.chart.symm : X → M)
@@ -1461,6 +1485,8 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
     Function.Injective (fderiv ℝ F z) →
     (∀ u v, inner ℝ (fderiv ℝ F z u) («D» v) = 0) →
     ∃ (T : FixedGaussianMaterial site) (K : Y →L[ℝ] Y) (χ : X → ℝ) (r : ℝ),
+      ‖K‖ ≤ 2*‖«D»‖*‖freeGramRightInverse (fderiv ℝ F z)‖ ∧
+      ‖(fderiv ℝ F z).adjoint.comp K‖ = ‖«D»‖ ∧
       T.source = B.source ∧ T.center = z ∧ T.width = B.width ∧
       T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
       ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ B.body ∧ 0 < r ∧
@@ -1479,7 +1505,8 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
             fderiv ℝ χ y v * inner ℝ (primaryLowered F U y) u)) price →
           ForcingJet m δ O {x} (T.spatialSite.sourceProjection site.reference site.σ u v) price := by
   intro z F «D» inj normal
-  obtain ⟨K,recover,skew⟩ := registered_joint_rotation (fderiv ℝ F z) «D» inj normal
+  obtain ⟨K,recover,skew,cap,bill⟩ := registered_joint_rotation_with_prices
+    (fderiv ℝ F z) «D» inj normal
   let U := fun x => B.nativeReal z + K (F x - F z)
   let d := (B.width:ℝ)
   let c := fun x => B.cutoff (GaussianPrimary.offset z d x)
@@ -1526,7 +1553,7 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
     rw [re']
     filter_upwards [germ] with y hy
     exact (congrArg (fun t : ℝ => t • U y) hy).trans (one_smul _ _)
-  refine ⟨T,K,χ,r,home,center,width,freq,cut,?_,sχ,supp.trans body,rp,flat,re',im',?_,?_,?_,?_⟩
+  refine ⟨T,K,χ,r,cap,bill,home,center,width,freq,cut,?_,sχ,supp.trans body,rp,flat,re',im',?_,?_,?_,?_⟩
   · unfold FixedGaussianMaterial.body
     rw [cut,width,center]
   · rw [same.eq_of_nhds]
@@ -1572,6 +1599,41 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
       (fun _ hy => subO hy)⟩
   intro O x openO inO subO price paid
   exact ForcingJet.congr openO (singleton_subset_iff.mpr inO) paid (eq.mono subO)
+
+#print axioms registered_joint_rigid_cell_priced
+
+set_option maxHeartbeats 7400000 in
+/-- Keep the old carrier, cutoff and both central jets. Localize a rigid
+motion inside the live part of the mask. On the collar the complete
+projection equals the two cutoff terms, at every derivative order. -/
+theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial site)
+    (live : B.cutoff 0 ≠ 0) :
+    let z := B.center
+    let F := site.reference ∘ (B.chart.symm : X → M)
+    let «D» := fderiv ℝ B.nativeReal z
+    Function.Injective (fderiv ℝ F z) →
+    (∀ u v, inner ℝ (fderiv ℝ F z u) («D» v) = 0) →
+    ∃ (T : FixedGaussianMaterial site) (K : Y →L[ℝ] Y) (χ : X → ℝ) (r : ℝ),
+      T.source = B.source ∧ T.center = z ∧ T.width = B.width ∧
+      T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
+      ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ B.body ∧ 0 < r ∧
+      (∀ y ∈ Metric.closedBall z r, χ =ᶠ[𝓝 y] fun _ => 1) ∧
+      let U := fun x => B.nativeReal z + K (F x - F z)
+      T.nativeReal = (fun x => χ x • U x) ∧
+      T.nativeImag = (fun x => χ x • B.nativeImag x) ∧
+      T.nativeReal z = B.nativeReal z ∧ fderiv ℝ T.nativeReal z = «D» ∧
+      T.nativeImag =ᶠ[𝓝 z] B.nativeImag ∧
+      ∀ (u v : X) (m : ℕ) (δ : Pos),
+        (∀ x ∈ Metric.closedBall z r, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m δ O {x} (T.spatialSite.sourceProjection site.reference site.σ u v) 0) ∧
+        ∀ (O : Set X) (x : X), IsOpen O → x ∈ O → O ⊆ B.chart.target → ∀ price : ℝ,
+          ForcingJet m δ O {x} (fun y => site.σ⁻¹ * (
+            fderiv ℝ χ y u * inner ℝ (primaryLowered F U y) v +
+            fderiv ℝ χ y v * inner ℝ (primaryLowered F U y) u)) price →
+          ForcingJet m δ O {x} (T.spatialSite.sourceProjection site.reference site.σ u v) price := by
+  intro z F «D» inj normal
+  obtain ⟨T,K,χ,r,_,_,actual⟩ := registered_joint_rigid_cell_priced B live inj normal
+  exact ⟨T,K,χ,r,actual⟩
 
 #print axioms registered_joint_rigid_cell
 

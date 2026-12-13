@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.DemandTests
+import CriticalEmbedding.Feedback.FundedPredecessor
 import CriticalEmbedding.Feedback.PrimaryGeneration
 
 noncomputable section
@@ -32,8 +32,8 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (Stron
 /-- The same reached state pays both sampling bands, the fourth Gram
 price and the collared mesh. The determinant price for the jet estimate
 is the buffered price used by the actual selected grid words. -/
-def SelectedGridFailureAtSlot (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
-    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) : Prop :=
+def SelectedGridFailureWithOrigin (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
   let geometry := spatialObservedPriceGeometry ag
   let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
   let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
@@ -78,6 +78,8 @@ def SelectedGridFailureAtSlot (plan : SpatialGridPriceBook) (blocks : PhysicalTr
         FundedBandRows ag P (plan.seed r).buffered (allQuarticOrders blocks depth r) L target site ∧
         ¬ FundedQuietDemand site r m (plan.seed r) ∧
         FundedSlotViolation ag g (installedPosition Fstar p.position σ) μ p.amplitude r m (plan.seed r) tag ∧
+        FundedEntrySource ag I c s hs blocks μ guard hg budget β K fee h hp hsmall r p tag
+          (((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / fundedSlotPrice n) target src ∧
         FundedPhysicalDefect ag g (installedPosition Fstar p.position σ) μ p.amplitude r m (plan.seed r) ∧
         (1 ≤ ((plan.seed r).meanError 0:ℝ) → FundedDemandTest site r m (plan.seed r)) ∧
         ∃ b : {t : ℝ // 0 < t},
@@ -99,6 +101,13 @@ def SelectedGridFailureAtSlot (plan : SpatialGridPriceBook) (blocks : PhysicalTr
               (plan.primaryK r) (plan.primaryFee r) o b box ∧
             FailedSpatialSourceReturn (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r)
               (plan.primaryK r) (plan.primaryFee r) o b box (target:ℝ)
+
+local notation "traceAt" => SelectedGridFailureWithOrigin (q:=q) j dual basis ag collar
+  g h7 heightMap chord gap L α guard hg rowBound origin
+
+def SelectedGridFailureAtSlot (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) : Prop :=
+  ∃ src, traceAt plan blocks r t target tag src
 
 local notation "markedAt" => SelectedGridFailureAtSlot (q:=q) j dual basis ag collar
   g h7 heightMap chord gap L α guard hg rowBound origin
@@ -128,10 +137,13 @@ theorem exists_selected_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
   let fit := installedSpatialCollarLimit P (plan.seed r)
   let band := fundedBandLimit r (plan.seed r).buffered target
   let test := fundedTestLimit ag r m
-  let limit := min (min t (test:ℝ)) (min (cost:ℝ) (min (fit:ℝ) (band:ℝ)))
+  let prior := fundedEarlierLimit ag r target
+  let limit := min (min t (min (test:ℝ) (prior:ℝ))) (min (cost:ℝ) (min (fit:ℝ) (band:ℝ)))
   have ht : limit ≤ t := (min_le_left _ _).trans (min_le_left _ _)
-  have htest : limit ≤ (test:ℝ) := (min_le_left _ _).trans (min_le_right _ _)
-  refine ⟨limit,lt_min (lt_min pos test.2) (lt_min cost.2 (lt_min fit.2 band.2)),ht,?_⟩
+  have near : limit ≤ min (test:ℝ) (prior:ℝ) := (min_le_left _ _).trans (min_le_right _ _)
+  have htest : limit ≤ (test:ℝ) := near.trans (min_le_left _ _)
+  have hprior : limit ≤ (prior:ℝ) := near.trans (min_le_right _ _)
+  refine ⟨limit,lt_min (lt_min pos (lt_min test.2 prior.2)) (lt_min cost.2 (lt_min fit.2 band.2)),ht,?_⟩
   intro blocks bad
   obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,missing⟩ := bad
@@ -179,11 +191,22 @@ theorem exists_selected_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
       ticket hs smooth hμ hμ₁ hg std small P windows m (plan.seed r) unit (small.trans (tight.trans htest))).resolve_right loud
   obtain ⟨tag,signedSlot⟩ := PhysicalIterationStandard.funded_signed_violation
     (g:=g) (c:=c) (s:=s) (p:=p) (budget:=budget) ticket hs smooth hμ hμ₁ hg std small P windows m (plan.seed r) loud
-  refine ⟨tag,?_⟩
-  unfold SelectedGridFailureAtSlot
+  let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
+  let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
+  let sampling := fun k ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geom k
+    (grade k) (rates k) (plan.seed k)
+  let book := fun k ↦ spatialFeedbackPrices (q:=q) j dual basis ag geom k
+    (grade k) (plan.inverse k) (plan.seed k)
+  let K : ℕ → Fin 4 → ℝ≥0 := fun k ↦ Fin.cases (plan.primaryK k) (fun i ↦ (book k i).1.toNNReal)
+  let fee : ℕ → Fin 4 → ℝ≥0 := fun k ↦ Fin.cases (plan.primaryFee k) (fun i ↦ (book k i).2.toNNReal)
+  obtain ⟨src,charged⟩ := funded_entry_source (r:=r) (p:=p) ticket I smooth c s hs hμ hg
+    budget (fun k ↦ (sampling k).β) K fee hp hsmall target
+      (small.trans (tight.trans hprior)) signedSlot reached
+  refine ⟨tag,src,?_⟩
+  unfold SelectedGridFailureWithOrigin
   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
     bounded,reader,p,reached,std,start,small,tight.trans ht,low,correction,pass,incoming,hess,
-    gram,jet,loud,signedSlot,defect,detect,b,spacing,one,atlas,collared,bands,span,sizes,?_⟩
+    gram,jet,loud,signedSlot,charged,defect,detect,b,spacing,one,atlas,collared,bands,span,sizes,?_⟩
   intro o
   obtain ⟨box,stencil,overlap,blocked⟩ := grids o
   refine ⟨box,stencil,overlap,blocked,?_⟩
@@ -242,10 +265,10 @@ theorem blocked_selected_grid_of_installed
 /-- Freeze a physical chart, two Euclidean basis indices and one sign.
 An arbitrarily large comparison price is still exceeded in this same
 slot. The blocks precede the accuracy in the original metric case. -/
-def FundedFixedSlot (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
-    (hard : SpatialGridPriceBook → ℕ → FundedSlot idx n → Prop) : Prop :=
+def FundedFixedObservation {T : Type*} (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (hard : SpatialGridPriceBook → ℕ → T → Prop) : Prop :=
   ∃ r : ℕ, ∃ past : SpatialGridPriceBook, ∀ offer : SpatialGridPriceBook,
-    ∃ tag : FundedSlot idx n, ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧
+    ∃ tag : T, ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧
     let m := Checks.outputGrade (blockExponent (r+1))
     let R := (k:ℝ) * fundedSlotPrice n / (fundedOriginalMetricPrice ag g)^2
     ∃ plan : SpatialGridPriceBook, (∀ t < r, plan.AgreesAt past t) ∧
@@ -256,14 +279,14 @@ def FundedFixedSlot (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metr
       (k:ℝ) ≤ ((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / fundedSlotPrice n ∧
       hard plan r tag
 
-theorem funded_fixed_slot (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
-    (hard : SpatialGridPriceBook → ℕ → FundedSlot idx n → Prop)
+theorem funded_fixed_observation {T : Type*} [Fintype T] (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (hard : SpatialGridPriceBook → ℕ → T → Prop)
     (blocked : SpatialGridPriceBook.BlockedPrefix (fun plan r ↦ ∃ tag, hard plan r tag)) :
-    FundedFixedSlot ag g hard := by
+    FundedFixedObservation ag g hard := by
   obtain ⟨r,past,offers⟩ := funded_blocked_metric ag g blocked
   refine ⟨r,past,?_⟩
   intro offer
-  apply funded_frequent_colour (T:=FundedSlot idx n)
+  apply funded_frequent_colour (T:=T)
   intro k
   let m := Checks.outputGrade (blockExponent (r+1))
   let R := (k:ℝ) * fundedSlotPrice n / (fundedOriginalMetricPrice ag g)^2
@@ -274,6 +297,17 @@ theorem funded_fixed_slot (ag : BufferedScalarAtlas idx n M) (g : Reference.Draf
   dsimp only [R] at due
   rw [div_mul_cancel₀ _ hb.ne'] at due
   exact (le_div_iff₀ (fundedSlotPrice_pos n)).mpr due
+
+#print axioms funded_fixed_observation
+
+def FundedFixedSlot (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (hard : SpatialGridPriceBook → ℕ → FundedSlot idx n → Prop) : Prop :=
+  FundedFixedObservation ag g hard
+
+theorem funded_fixed_slot (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (hard : SpatialGridPriceBook → ℕ → FundedSlot idx n → Prop)
+    (blocked : SpatialGridPriceBook.BlockedPrefix (fun plan r ↦ ∃ tag, hard plan r tag)) :
+    FundedFixedSlot ag g hard := funded_fixed_observation ag g hard blocked
 
 #print axioms funded_fixed_slot
 
@@ -317,6 +351,51 @@ theorem fixed_slot_of_installed
 
 #print axioms fixed_slot_of_no_funding
 #print axioms fixed_slot_of_installed
+
+
+theorem fixed_source_of_no_funding
+    (nonePaid : ¬ ∃ plan : SpatialGridPriceBook,
+      Endpoint.FundedSpatialGridHistories (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
+        g h7 heightMap chord gap L α guard hg rowBound plan) :
+    FundedFixedObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
+      ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧
+        ∃ blocks : PhysicalTransferBlocks ag, traceAt plan blocks r (t:ℝ) t tag.1 tag.2) := by
+  apply funded_fixed_observation
+  obtain ⟨r,past,offers⟩ := blocked_selected_grid_of_no_funding (q:=q)
+    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin nonePaid
+  refine ⟨r,past,?_⟩
+  intro offer
+  obtain ⟨plan,prior,agree,persist⟩ := offers offer
+  refine ⟨plan,prior,agree,?_⟩
+  apply funded_small_colour (fun (tag : FundedSlot idx n × FundedOrigin) t ↦ ∃ blocks : PhysicalTransferBlocks ag, traceAt plan blocks r (t:ℝ) t tag.1 tag.2)
+  intro t
+  obtain ⟨blocks,tag,source,found⟩ := persist (t:ℝ) t.2 t
+  exact ⟨(tag,source),blocks,found⟩
+
+theorem fixed_source_of_installed
+    (failed : ∀ plan : SpatialGridPriceBook,
+      Endpoint.InstalledSpatialBookFailure (q:=q) j dual basis ag (spatialObservedPriceGeometry ag)
+        g h7 heightMap chord gap L α guard hg rowBound plan) :
+    FundedFixedObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
+      ∃ blocks : PhysicalTransferBlocks ag,
+        (∀ k, CorrectionSourceObservation ag (blocks.block k)
+          (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
+        ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧ traceAt plan blocks r (t:ℝ) t tag.1 tag.2) := by
+  apply funded_fixed_observation
+  obtain ⟨r,past,offers⟩ := blocked_selected_grid_of_installed (q:=q)
+    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin failed
+  refine ⟨r,past,?_⟩
+  intro offer
+  obtain ⟨plan,prior,agree,blocks,observed,persist⟩ := offers offer
+  obtain ⟨tag,uniform⟩ := funded_small_colour
+    (fun (tag : FundedSlot idx n × FundedOrigin) t ↦ traceAt plan blocks r (t:ℝ) t tag.1 tag.2) (by
+      intro t
+      obtain ⟨slot,src,found⟩ := persist (t:ℝ) t.2 t
+      exact ⟨(slot,src),found⟩)
+  exact ⟨plan,prior,agree,tag,blocks,observed,uniform⟩
+
+#print axioms fixed_source_of_no_funding
+#print axioms fixed_source_of_installed
 
 end InstalledGridConsumer
 

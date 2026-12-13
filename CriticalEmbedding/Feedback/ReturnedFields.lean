@@ -1677,6 +1677,159 @@ theorem ReachedGaussianPartition.exists_registered_owner_grid_price (N : ℕ) :
 #print axioms ReachedGaussianPartition.registered_owner_grid_window
 #print axioms ReachedGaussianPartition.exists_registered_owner_grid_price
 
+/-- This price sees only the fixed atlas and observation windows,
+together with the requested derivative order. -/
+noncomputable def registeredOldCellJetPrice (atlas : BufferedScalarAtlas L n M)
+    (geometry : MixedPriceGeometry atlas) (N : ℕ) : ℝ :=
+  let cores := fun i => atlas.observationBody i ∪ geometry.window i
+  let compact : ∀ i, IsCompact (cores i) := fun i =>
+    (atlas.compact_observationBody i).union (geometry.closed i).isCompact
+  let inside : ∀ i, cores i ⊆ (atlas.chart i).source := fun i =>
+    union_subset (atlas.observationBody_subset_source i) (geometry.inside i)
+  let T := (compact_material_native_transition_price atlas.chart
+    atlas.smoothChart cores compact inside N).choose
+  let A := (exists_registered_grid_gate_chart_prices (n:=n) (M:=M) (L:=L) N).choose
+  let «D» := (exists_physicalGridMask_prices atlas N).choose
+  ((N.factorial:ℝ)*T^N)*max (A:ℝ) («D»:ℝ)
+
+#print axioms registeredOldCellJetPrice
+
+/-- The original cutoff with its precomputed jet price exposed. -/
+theorem ReachedGaussianPartition.exists_registered_owner_grid_price_fixed (N : ℕ) :
+    ∃ C : ℝ, C = registeredOldCellJetPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N ∧
+    0 ≤ C ∧
+    ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {spectral detPrice : Pos},
+    OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
+      par spectral detPrice site.amplitude site.positive →
+    (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
+    ∀ (origins : L → X) (o : L) (idx : Fin n → ℤ),
+    let b : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent stage)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let e := site.chart o
+    let B := ball (nativeGridCenter (origins o) b idx) (materialGridRadius n b)
+    let W := e.symm '' B
+    let mask := physicalGridMask site.atlas site.center site.scale origins b o idx
+    ∃ θ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧ (∀ x ∈ tsupport mask, θ =ᶠ[𝓝 x] fun _ => 1) ∧
+    ∀ i : ↥E₀.labels, 16*(33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+      ≤ E₀.width i.val →
+    (tsupport mask ∩ tsupport (E₀.amplitude R i)).Nonempty →
+    let u := site.chart (owner i.val)
+    let O := u '' W
+    let F := u.target.indicator (mask ∘ (u.symm : X → M))
+    let χ := u.target.indicator (θ ∘ (u.symm : X → M))
+    IsOpen O ∧ O ⊆ closedBall (R i.val).center (E₀.width i.val) ∧
+    O ⊆ (R i.val).packet.window ∩ u.target ∧ u.symm '' O ⊆ W ∧
+    tsupport F ⊆ u '' tsupport mask ∧ tsupport F ⊆ O ∧ tsupport χ ⊆ O ∧
+    HasCompactSupport F ∧ HasCompactSupport χ ∧
+    (∀ z ∈ u.target, F =ᶠ[𝓝 z] mask ∘ (u.symm : X → M) ∧ χ =ᶠ[𝓝 z] θ ∘ (u.symm : X → M)) ∧
+    (∀ z ∈ u '' tsupport mask, χ =ᶠ[𝓝 z] fun _ => 1) ∧
+    (fun z => χ z * F z) = F ∧
+    ForcingJet N b univ univ F C ∧ ForcingJet N b univ univ χ C ∧
+    ∀ («D» : ℝ) (f : X → ℝ), ForcingJet N b O O f «D» →
+      ForcingJet N b O O (fun z => χ z * f z) ((2:ℝ)^N*C*«D») := by
+  classical
+  let cores := fun i => site.atlas.observationBody i ∪ site.window i
+  have compact (i : L) : IsCompact (cores i) :=
+    (site.atlas.compact_observationBody i).union (site.closed i).isCompact
+  have inside (i : L) : cores i ⊆ (site.atlas.chart i).source :=
+    union_subset (site.atlas.observationBody_subset_source i) (site.inside i)
+  let estimate := compact_material_native_transition_price site.atlas.chart
+    site.atlas.smoothChart cores compact inside N
+  let T := estimate.choose
+  have one : 1 ≤ T := estimate.choose_spec.1
+  have tr := estimate.choose_spec.2
+  let gates := exists_registered_grid_gate_chart_prices (n:=n) (M:=M) (L:=L) N
+  let A := gates.choose
+  have gate := gates.choose_spec
+  let masks := exists_physicalGridMask_prices site.atlas N
+  let «D» := masks.choose
+  have native := masks.choose_spec
+  let K := max (A:ℝ) («D»:ℝ)
+  have nonneg : 0 ≤ K := A.2.trans (le_max_left _ _)
+  have tn : 0 ≤ T := zero_le_one.trans one
+  refine ⟨((N.factorial:ℝ)*T^N)*K,rfl,by positivity,?_⟩
+  intro stage par spectral detPrice paid carry origins o idx b e B W mask
+  have fits : 2*materialGridRadius n b ≤ site.atlas.radius := paid.2.2.2.1
+  obtain ⟨θ,profile,sθ,flat,_,_,jet⟩ := gate site origins b o idx fits
+  refine ⟨θ,sθ,flat,?_⟩
+  intro i wide contact u O F χ
+  obtain ⟨win,src,closed,subset⟩ :=
+    E₀.registered_owner_grid_window R par paid carry origins o idx i wide contact
+  obtain ⟨p,hp,_⟩ := contact
+  have active : (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty :=
+    ⟨e p,p,hp,rfl⟩
+  have obs : B ⊆ site.obs o := ball_subset_closedBall.trans
+    (physicalGrid_closedBall_observed site origins b o idx active fits)
+  have visible : site.obs o ⊆ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+  have target : B ⊆ e.target := obs.trans visible
+  have openW : IsOpen W := e.symm.isOpen_image_of_subset_source isOpen_ball target
+  have openO : IsOpen O := u.isOpen_image_of_subset_source openW src
+  have back : u.symm '' O ⊆ W := by
+    rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
+    rwa [u.left_inv (src hx)]
+  have body : tsupport mask ⊆ W := by
+    unfold mask
+    rw [← physicalGridSourceBody_inverse_image site origins b o idx]
+    exact image_mono (physicalGridSourceBody_ball site origins b o idx)
+  have placed : tsupport θ ⊆ W := by
+    obtain ⟨η,_,cc,held,atE,_,eq⟩ := profile ⟨p,hp⟩
+    have ck : IsCompact (e.symm '' tsupport η) := (show IsCompact (tsupport η) from cc).image_of_continuousOn
+      (e.symm.continuousOn.mono atE)
+    refine Subset.trans (closure_minimal ?_ ck.isClosed) (image_mono held)
+    intro x hx
+    by_cases hit : x ∈ e.source
+    · refine ⟨e x,subset_tsupport η ?_,e.left_inv hit⟩
+      change η (e x) ≠ 0
+      change θ x ≠ 0 at hx
+      rwa [eq,Set.indicator_of_mem hit,Function.comp_apply] at hx
+    exact (hx ((congrFun eq x).trans (Set.indicator_of_notMem hit _))).elim
+  have origin (x : M) (hx : x ∈ W) :
+      x ∈ e.source ∧ e x ∈ site.obs o ∧ x ∈ site.atlas.observationBody o := by
+    obtain ⟨z,hz,rfl⟩ := hx
+    refine ⟨e.map_target (target hz),by rw [e.right_inv (target hz)]; exact obs hz,?_⟩
+    have raw : z ∈ tsupport (nativeOuterCutoff (site.atlas.cutoff o) (site.center o) site.scale) := obs hz
+    rw [nativeOuterCutoff_tsupport] at raw
+    exact ⟨_,raw,rfl⟩
+  have maximal (l : L) : site.chart l ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart l) _ _
+  have buy (f : M → ℝ) (sf : ContMDiff IM 𝓘(ℝ,ℝ) ∞ f) (hf : tsupport f ⊆ W)
+      (bill : ForcingJet N b e.target (site.obs o) (f ∘ (e.symm : X → M)) K) :=
+    registered_owner_scalar e u (maximal o) (maximal (owner i.val)) f sf (site.obs o)
+      (fun x hx => ⟨(origin x (hf hx)).1,(origin x (hf hx)).2.1⟩) (hf.trans src)
+      paid.1 one bill (fun z hz hz' k h1 hk =>
+        tr o (owner i.val) (site.center o) (site.center (owner i.val)) site.scale site.smallScale
+          k h1 hk z hz ⟨Or.inl (origin _ (hf hz')).2.2,Or.inr (win (hf hz'))⟩)
+  have maskJet : ForcingJet N b e.target (site.obs o) (mask ∘ (e.symm : X → M)) «D» := by
+    simpa only [div_self b.2.ne',max_self,one_pow,one_mul] using
+      native site.center site.scale site.smallScale origins b paid.1 b o idx e.target (site.obs o)
+        e.open_target (Subset.refl _) visible (Subset.refl _)
+  have gateJet : ForcingJet N b e.target (site.obs o) (θ ∘ (e.symm : X → M)) A :=
+    ⟨jet.smooth,jet.smooth.of_le (by simp),jet.budget.2.1,fun k hk z hz => jet.budget.2.2 k hk z (visible hz)⟩
+  obtain ⟨suppF,ccF,gF,jF⟩ := buy mask (physicalGridMask_smooth site.atlas site.center site.scale origins b o idx)
+    body (maskJet.increase (le_max_right _ _))
+  obtain ⟨suppχ,ccχ,gχ,jχ⟩ := buy θ sθ placed (gateJet.increase (le_max_left _ _))
+  have plateau (z : X) (hz : z ∈ u '' tsupport mask) : χ =ᶠ[𝓝 z] fun _ => 1 := by
+    obtain ⟨x,hx,rfl⟩ := hz
+    have here := src (body hx)
+    have seen := u.map_source here
+    have member : u.symm (u x) ∈ tsupport mask := by rwa [u.left_inv here]
+    exact (gχ _ seen).trans ((flat _ member).comp_tendsto (u.symm.continuousAt seen))
+  refine ⟨openO,closed,subset,back,suppF,suppF.trans (image_mono body),suppχ.trans (image_mono placed),
+    ccF,ccχ,fun z hz => ⟨gF z hz,gχ z hz⟩,plateau,?_,jF,jχ,?_⟩
+  · funext z
+    by_cases live : z ∈ tsupport F
+    · have oneχ : χ z = 1 := (plateau z (suppF live)).eq_of_nhds
+      simp only [oneχ,one_mul]
+    simp only [image_eq_zero_of_notMem_tsupport live,mul_zero]
+  intro price f hf
+  have localJet : ForcingJet N b O O χ (((N.factorial:ℝ)*T^N)*K) := by
+    simpa only [div_self b.2.ne',max_self,one_pow,one_mul] using
+      jχ.change_width (v:=b) (le_refl N) (subset_univ O) (subset_univ O)
+  exact ForcingJet.product openO (Subset.refl O) localJet hf
+
+#print axioms ReachedGaussianPartition.exists_registered_owner_grid_price_fixed
+
 end RegisteredHarmonicGrid
 
 

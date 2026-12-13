@@ -77,7 +77,7 @@ def registeredProfileColumns
   let combine:=fun (a b:StrongDual ℝ C.ker)↦Complex.ofRealCLM.comp a+Complex.I • Complex.ofRealCLM.comp b
   (fun i↦combine (x 0 i) (x 1 i),fun i↦combine (f 0 i) (f 1 i))
 
-private theorem registeredProfileColumns_read
+theorem registeredProfileColumns_read
     {S W:Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
     (stress:S≃ₗ[ℝ]SymmetricSquare Model) (metric:S≃L[ℝ]StrongDual ℝ S)
@@ -1209,6 +1209,154 @@ theorem MaterialHaarRoom.registered_primary_profile
   · exact ⟨rfl,rfl,back,estimates.2⟩
 
 #print axioms MaterialHaarRoom.registered_primary_profile
+
+/-- One transport radius for the positive frequency vacuum at every
+center and draw of the elected Gaussian family. -/
+def registeredVacuumRadius (floor cap : ℝ) : ℝ :=
+  max 2 (max cap (max (Real.sqrt (2*2*cap)) (Real.sqrt (2*2*floor))⁻¹))
+
+theorem registeredVacuumRadius_one (floor cap : ℝ) : 1 ≤ registeredVacuumRadius floor cap :=
+  (by norm_num : (1:ℝ) ≤ 2).trans (le_max_left _ _)
+
+/-- The input is fixed. No cutoff radius, mesh, spectral gap or center
+enters this price, even at arbitrarily large spatial weights. -/
+def registeredVacuumPrice (n : ℕ) (floor cap : ℝ) (k l : ℕ) : ℝ :=
+  let buy := physicalSchwartzTransport_uniform_prices (X:=CriticalEmbedding.E n)
+    (registeredVacuumRadius floor cap) (registeredVacuumRadius_one floor cap) k l
+  buy.choose_spec.choose * ((Finset.Iic (buy.choose+k,l)).sup
+    (schwartzSeminormFamily ℝ (CriticalEmbedding.E n) ℂ)) (registeredVacuum (n:=n))
+
+theorem registeredVacuumPrice_nonneg (n : ℕ) (floor cap : ℝ) (k l : ℕ) :
+    0 ≤ registeredVacuumPrice n floor cap k l := by
+  let buy := physicalSchwartzTransport_uniform_prices (X:=CriticalEmbedding.E n)
+    (registeredVacuumRadius floor cap) (registeredVacuumRadius_one floor cap) k l
+  exact mul_nonneg buy.choose_spec.choose_spec.1 (apply_nonneg _ _)
+
+set_option maxHeartbeats 3500000 in
+/-- The whitening identity gives both operator bounds directly. The
+scale is complex and need not be bounded away from zero. -/
+theorem registered_vacuum_transport_price {floor cap : ℝ} (lower : 0 < floor)
+    (Q B : Model →L[ℝ] Model →L[ℝ] ℝ)
+    (lo : ∀ x, floor*‖x‖^2 ≤ Q x x) (hq : ‖Q‖ ≤ cap) (hb : ‖B‖ ≤ cap)
+    (e : Model ≃L[ℝ] Model) (energy : ∀ x, ‖e x‖^2 = (2*2)*Q x x)
+    (scale : ℂ) (A : SchwartzMap Model ℂ)
+    (value : ∀ y, A y = scale * (physicalSchwartzChirp 2 0 B y * (Real.exp (-Q y y) : ℂ))) :
+    ∀ k l, SchwartzMap.seminorm ℂ k l A ≤ ‖scale‖ * registeredVacuumPrice n floor cap k l := by
+  let R := registeredVacuumRadius floor cap
+  have big : 2 ≤ R := le_max_left _ _
+  have room : max (Real.sqrt (2*2*cap)) (Real.sqrt (2*2*floor))⁻¹ ≤ R :=
+    (le_max_right _ _).trans (le_max_right _ _)
+  have upper := (norm_nonneg Q).trans hq
+  have data : ‖((2:ℝ),(0:StrongDual ℝ Model),B,(0:Model))‖ ≤ R := by
+    have bound : ‖B‖ ≤ R := hb.trans ((le_max_left _ _).trans (le_max_right _ _))
+    have nn : 0 ≤ R := zero_le_one.trans (registeredVacuumRadius_one floor cap)
+    simp only [Prod.norm_def,norm_zero,Real.norm_eq_abs,
+      abs_of_nonneg (show (0:ℝ) ≤ 2 by norm_num),max_le_iff]
+    exact ⟨big,nn,bound,nn⟩
+  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := by
+    apply le_trans _ ((le_max_left _ _).trans room)
+    apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+    intro x
+    change ‖e x‖ ≤ _
+    apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp
+    rw [energy,mul_pow,Real.sq_sqrt (by positivity),mul_assoc (2*2:ℝ) cap]
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    calc
+      Q x x ≤ ‖Q x x‖ := le_abs_self _
+      _ ≤ ‖Q x‖*‖x‖ := (Q x).le_opNorm x
+      _ ≤ (cap*‖x‖)*‖x‖ := mul_le_mul_of_nonneg_right ((Q.le_opNorm x).trans
+        (mul_le_mul_of_nonneg_right hq (norm_nonneg x))) (norm_nonneg x)
+      _ = _ := by ring
+  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := by
+    let r := Real.sqrt (2*2*floor)
+    have hr : 0 < r := Real.sqrt_pos.mpr (by positivity)
+    apply le_trans _ ((le_max_right _ _).trans room)
+    apply ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr hr.le)
+    intro x
+    change ‖e.symm x‖ ≤ r⁻¹*‖x‖
+    rw [inv_mul_eq_div,le_div_iff₀ hr]
+    apply (sq_le_sq₀ (mul_nonneg (norm_nonneg _) hr.le) (norm_nonneg _)).mp
+    rw [mul_pow,show r^2 = 2*2*floor from Real.sq_sqrt (by positivity)]
+    have mass := energy (e.symm x)
+    rw [e.apply_symm_apply] at mass
+    linarith only [mass,lo (e.symm x)]
+  let tr := physicalSchwartzTransport 2 0 B e (0:Model)
+  have rep : A = scale • tr (registeredVacuum (n:=n)) := by
+    apply DFunLike.ext
+    intro y
+    have eq : -‖e y‖^2/4 = -Q y y := by rw [energy]; ring
+    rw [value,SchwartzMap.smul_apply]
+    simp only [tr,smul_eq_mul,physicalSchwartzTransport_apply,sub_zero,registeredVacuum_apply,eq]
+  intro k l
+  let buy := physicalSchwartzTransport_uniform_prices (X:=Model) R
+    (registeredVacuumRadius_one floor cap) k l
+  have bound : SchwartzMap.seminorm ℂ k l (tr (registeredVacuum (n:=n))) ≤
+      registeredVacuumPrice n floor cap k l :=
+    buy.choose_spec.choose_spec.2 2 0 B e 0 data fwd bwd (registeredVacuum (n:=n))
+  rw [rep,map_smul_eq_mul]
+  exact mul_le_mul_of_nonneg_left bound (norm_nonneg scale)
+
+#print axioms registeredVacuumRadius_one
+#print axioms registeredVacuumPrice_nonneg
+#print axioms registered_vacuum_transport_price
+
+set_option maxHeartbeats 4500000 in
+/-- Read the actual initial profile from its defining formula. This
+uses the paid Gaussian bounds at the chosen radius and no inverse solve. -/
+theorem MaterialHaarRoom.registered_primary_vacuum
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {floor cap : ℝ} (lower : 0 < floor)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    (scale : ℂ) (A : SchwartzMap Model ℂ) :
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let raw := field.angular.hessian addr
+    let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+    let B := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+    (∀ y, A y = scale * (physicalSchwartzChirp 2 0 B y * (Real.exp (-Q y y) : ℂ))) →
+    ∀ k l, SchwartzMap.seminorm ℂ k l A ≤ ‖scale‖ * registeredVacuumPrice n floor cap k l := by
+  intro field addr raw Q B value
+  have data := field.angular.physical addr (field.inside c hc t)
+  obtain ⟨e,_,energy,_,_⟩ := physical_packet_whitening raw data.2.2.1 data.2.2.2.2.1 2 (by norm_num)
+  let mark := P.sheetPolynomial j 1 addr 0
+  have eqB : mark.chirp = B := by simp [mark,MaterialHaarRoom.sheetPolynomial,B,raw,field,addr]
+  have eqQ : mark.damping = Q := by simp [mark,MaterialHaarRoom.sheetPolynomial,Q,raw,field,addr]
+  have mat := paid c hc j P.samplingRadius ⟨P.radius_pos.le,le_rfl⟩ t 0
+  have capQ : ‖mark.damping‖ ≤ cap := ((le_max_left _ _).trans (le_max_right _ _)).trans mat.2
+  have capB : ‖mark.chirp‖ ≤ cap :=
+    ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))).trans mat.2
+  exact registered_vacuum_transport_price lower Q B (by rw [← eqQ]; exact mat.1)
+    (by rw [← eqQ]; exact capQ) (by rw [← eqB]; exact capB) e energy scale A value
+
+#print axioms MaterialHaarRoom.registered_primary_vacuum
+
+/-- This is the exact two-column input used at step zero. A sum over
+the requested indices works also for the empty rectangle. -/
+theorem registered_vacuum_rectangle {floor cap : ℝ} {scale : ℂ} {A B : SchwartzMap Model ℂ}
+    (zero : B = 0)
+    (paid : ∀ k l, SchwartzMap.seminorm ℂ k l A ≤ ‖scale‖ * registeredVacuumPrice n floor cap k l)
+    (rect : Finset (ℕ × ℕ)) :
+    let input : Fin 2 → SchwartzMap Model ℂ := ![A,B]
+    (∑ i, (rect.sup (schwartzSeminormFamily ℂ Model ℂ)) (input i)) ≤
+      ‖scale‖ * ∑ r ∈ rect, registeredVacuumPrice n floor cap r.1 r.2 := by
+  intro input
+  let p := schwartzSeminormFamily ℂ Model ℂ
+  rw [Fin.sum_univ_two]
+  change (rect.sup p) A + (rect.sup p) B ≤ _
+  rw [zero,map_zero,add_zero]
+  apply Seminorm.finset_sup_apply_le (p:=p) (s:=rect) (x:=A)
+    (mul_nonneg (norm_nonneg scale) (Finset.sum_nonneg fun r _ =>
+      registeredVacuumPrice_nonneg n floor cap r.1 r.2))
+  intro r hr
+  exact (paid r.1 r.2).trans (mul_le_mul_of_nonneg_left (Finset.single_le_sum
+    (f:=fun i : ℕ × ℕ => registeredVacuumPrice n floor cap i.1 i.2)
+    (fun i _ => registeredVacuumPrice_nonneg n floor cap i.1 i.2) hr) (norm_nonneg scale))
+
+#print axioms registered_vacuum_rectangle
 
 /-- Both the scalar cutoff and its differential vanish outside the
 same closed support. This applies to the complementary columns as well. -/

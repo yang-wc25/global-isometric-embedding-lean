@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.BandCardinality
-import CriticalEmbedding.Feedback.OriginalRegisterReading
+import CriticalEmbedding.Feedback.PrimaryWeightedVisit
 
 noncomputable section
 

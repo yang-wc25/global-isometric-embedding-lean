@@ -876,6 +876,135 @@ theorem registered_connection_from_geometry (j : Vg ≃ₗ[ℝ] SymmetricSquare 
 #print axioms registeredConnectionCost
 #print axioms registered_connection_from_geometry
 
+section RegisteredOffsetRead
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+set_option maxHeartbeats 6400000
+set_option synthInstance.maxSize 4096
+
+private theorem registered_offset_sign {J : ℕ} {b : Pos} {O : Set X}
+    {C : ℝ} (op : IsOpen O) (s : ℝ) (hs : |s| = 1) (f : Fin 2 → X → ℂ)
+    (paid : ∀ i, ForcingJet J b O O (f i) C) :
+    ForcingJet J b O O (fun z => f 0 z + Complex.I*(s:ℂ)*f 1 z) (C+(2:ℝ)^J*C) := by
+  have sum := ForcingJet.add op Subset.rfl (paid 0)
+    (ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
+      (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const (Complex.I*(s:ℂ))) (paid 1))
+  rw [norm_mul,Complex.norm_I,Complex.norm_real,Real.norm_eq_abs,hs,one_mul,mul_one] at sum
+  exact sum
+
+/-- The full principal and directional differences use the same
+coefficient for the two signs and every allowed covector. -/
+theorem registered_offset_columns (j : Vg ≃ₗ[ℝ] SymmetricSquare X) (J : ℕ)
+    (cap P : ℝ) (nc : 0 ≤ cap) (np : 0 ≤ P) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (b : Pos) (O : Set X) (u : X) (k : X → Vg), IsOpen O →
+    ForcingJet J b O O (fun z => k z - k u) ((b:ℝ)*P) →
+    ∀ (ζ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X) (s : ℝ),
+    ‖ζ‖ ≤ cap → ‖β‖ ≤ cap → |s| = 1 →
+    let f := fun z => (mixedStressCovector j ζ (β 0) (k z) : ℂ) +
+      Complex.I*(s:ℂ)*(mixedStressCovector j ζ (β 1) (k z) : ℂ)
+    ForcingJet J b O O (fun z => f z - f u) ((b:ℝ)*A) := by
+  let L := contractionKernelCovectorOperator j.toLinearMap
+  let C := ‖Complex.ofRealCLM‖*(cap*((‖L‖*cap)*P))
+  have nn : 0 ≤ C := by unfold C; positivity
+  refine ⟨C+(2:ℝ)^J*C,by positivity,?_⟩
+  intro b O u k op jet ζ β s freq right hs f
+  let v := fun i : Fin 2 => fun z => (mixedStressCovector j ζ (β i) (k z - k u) : ℂ)
+  have each (i : Fin 2) : ForcingJet J b O O (v i) ((b:ℝ)*C) := by
+    have hi : ‖β i‖ ≤ cap := (norm_le_pi_norm β i).trans right
+    have bound := (L.le_opNorm (β i)).trans (mul_le_mul_of_nonneg_left hi (norm_nonneg _))
+    have r := ForcingJet.linear op Subset.rfl Complex.ofRealCLM
+      (ForcingJet.linear op Subset.rfl ζ (ForcingJet.linear op Subset.rfl (L (β i)) jet))
+    apply r.increase
+    apply (mul_le_mul_of_nonneg_left
+      (mul_le_mul freq (mul_le_mul_of_nonneg_right bound jet.budget.2.1)
+        (mul_nonneg (norm_nonneg _) jet.budget.2.1) nc) (norm_nonneg _)).trans_eq
+    unfold C
+    ring
+  have both := registered_offset_sign op s hs v each
+  rw [show (b:ℝ)*C + (2:ℝ)^J*((b:ℝ)*C) = (b:ℝ)*(C+(2:ℝ)^J*C) by ring] at both
+  apply ForcingJet.congr op Subset.rfl both
+  intro z _
+  let g := fun i z => (ζ (L (β i) (k z)) : ℂ)
+  change (g 0 z + Complex.I*(s:ℂ)*g 1 z) - (g 0 u + Complex.I*(s:ℂ)*g 1 u) =
+    (ζ (L (β 0) (k z-k u)) : ℂ) + Complex.I*(s:ℂ)*(ζ (L (β 1) (k z-k u)) : ℂ)
+  simp only [g,map_sub,Complex.ofReal_sub]
+  ring
+
+private theorem registered_offset_reader_norm (a : X) : ‖registeredGramReader a‖ ≤ ‖a‖ := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+  intro L
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro M₁
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro v
+  change ‖inner ℝ (L a) (M₁ v)‖ ≤ ‖a‖*‖L‖*‖M₁‖*‖v‖
+  exact (norm_inner_le_norm (L a) (M₁ v)).trans
+    ((mul_le_mul (L.le_opNorm a) (M₁.le_opNorm v) (norm_nonneg _) (by positivity)).trans_eq (by ring))
+
+set_option maxHeartbeats 7000000 in
+/-- The connection reading uses only the position jets and Gram lower
+bound on the same ball. The Hessian carries its material width. -/
+theorem registered_offset_connection (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
+    (J : ℕ) (cG G₀ cap T : ℝ) (hc : 0 < cG) (hg : 0 ≤ G₀) (nc : 0 ≤ cap) (nt : 0 ≤ T) :
+    ∃ G₁ : ℝ, 0 ≤ G₁ ∧ ∀ (b : Pos) (O : Set X) (G : X → Target₁) (k : X → Vg), IsOpen O →
+    ContDiffOn ℝ ∞ G O → (∀ z ∈ O, Injective (fderiv ℝ G z)) →
+    (∀ z ∈ O, ∀ w : X, cG*‖w‖^2 ≤ ‖fderiv ℝ G z w‖^2) →
+    (∀ l ≤ J+1, ∀ z ∈ O, (b:ℝ)^l*‖iteratedFDeriv ℝ (l+1) G z‖ ≤ G₀) →
+    ForcingJet J b O O k T → ∀ (β : Fin 2 → StrongDual ℝ X) (s : ℝ), ‖β‖ ≤ cap → |s| = 1 →
+    let f := fun i z => (homogeneousStress j G
+      (fun _ => (InnerProductSpace.toDual ℝ X).symm (β i)) z (k z) : ℂ)
+    ForcingJet J b O O ((b:ℝ) • (fun z => f 0 z + Complex.I*(s:ℂ)*f 1 z)) G₁ := by
+  let R := registeredTangentCost J cG G₀
+  have nr : 0 ≤ R := mul_nonneg (mul_nonneg (by positivity) hg)
+    (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) _)
+  let E₀ := ‖integerFeedbackStressRead j‖*((2:ℝ)^J*(cap*R)*G₀)
+  let C := ‖Complex.ofRealCLM‖*((2:ℝ)^J*E₀*T)
+  have ne : 0 ≤ E₀ := by unfold E₀; positivity
+  have nn : 0 ≤ C := by unfold C; positivity
+  refine ⟨C+(2:ℝ)^J*C,by positivity,?_⟩
+  intro b O G k op smooth imm gram paid test β s right hs f
+  have reg : ContDiffOn ℝ ∞ (fderiv ℝ G) O := smooth.fderiv_of_isOpen op (by simp)
+  have position : ForcingJet (J+1) b O O (fderiv ℝ G) G₀ := by
+    refine ⟨reg,reg.of_le (by simp),hg,?_⟩
+    intro l hl z hz
+    rw [norm_iteratedFDeriv_fderiv]
+    exact paid l hl z hz
+  have hess := registered_scaled_derivative op Subset.rfl position
+  obtain ⟨regular,bound⟩ := GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets_on_samples
+    (fderiv ℝ G) O O op Subset.rfl reg imm J b cG G₀ b.2 hc hg gram
+    (registered_lower_jet position).budget.2.2
+  have tangent : ForcingJet J b O O (fun z => freeGramRightInverse (fderiv ℝ G z)) R :=
+    ⟨regular,regular.of_le (by simp),nr,bound⟩
+  let v := fun i : Fin 2 => fun z => ((b:ℝ):ℂ)*f i z
+  have each (i : Fin 2) : ForcingJet J b O O (v i) C := by
+    let a := (InnerProductSpace.toDual ℝ X).symm (β i)
+    have ha : ‖registeredGramReader a‖ ≤ cap :=
+      (registered_offset_reader_norm a).trans
+        (((InnerProductSpace.toDual ℝ X).symm.norm_map (β i)).le.trans
+          ((norm_le_pi_norm β i).trans right))
+    have axis : ForcingJet J b O O ((b:ℝ) • homogeneousStress j G (fun _ => a)) E₀ := by
+      apply (registered_scaled_connection j G op Subset.rfl imm tangent hess a).increase
+      exact mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right ha nr) (by positivity : (0:ℝ) ≤ 2^J)) hg) (norm_nonneg _)
+    have value := ForcingJet.bilinear (V:=Vg →L[ℝ] ℝ) (P:=Vg) (Q:=ℝ) op Subset.rfl
+      (ContinuousLinearMap.id ℝ (Vg →L[ℝ] ℝ))
+      (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=Vg →L[ℝ] ℝ)) axis test
+    apply ForcingJet.congr op Subset.rfl (ForcingJet.linear op Subset.rfl Complex.ofRealCLM value)
+    intro z _
+    change ((b:ℝ):ℂ)*f i z = (((b:ℝ)*homogeneousStress j G (fun _ => a) z (k z) : ℝ):ℂ)
+    rw [Complex.ofReal_mul] <;> rfl
+  apply ForcingJet.congr op Subset.rfl (registered_offset_sign op s hs v each)
+  intro z _
+  change (b:ℝ) • (f 0 z + Complex.I*(s:ℂ)*f 1 z) =
+    ((b:ℝ):ℂ)*f 0 z + Complex.I*(s:ℂ)*(((b:ℝ):ℂ)*f 1 z)
+  rw [Complex.real_smul]
+  ring
+
+#print axioms registered_offset_columns
+#print axioms registered_offset_connection
+
+end RegisteredOffsetRead
+
 end RegisteredConnection
 
 section RegisteredSectionPrice

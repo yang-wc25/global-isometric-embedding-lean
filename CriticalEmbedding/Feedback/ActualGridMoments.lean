@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.ActualAdmission
+import CriticalEmbedding.Feedback.PaidVisit
 
 noncomputable section
 open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline

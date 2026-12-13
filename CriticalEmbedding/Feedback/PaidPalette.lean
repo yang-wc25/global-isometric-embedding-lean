@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.ActualAdmission
+import CriticalEmbedding.Feedback.PaidVisit
 import CriticalEmbedding.Feedback.PrimaryMomentSchedule
 
 noncomputable section

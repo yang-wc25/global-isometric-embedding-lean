@@ -1,5 +1,5 @@
-import CriticalEmbedding.Feedback.QuadraticTotals
-import CriticalEmbedding.Feedback.RegisteredTickets
+import CriticalEmbedding.Feedback.GainTables
+import CriticalEmbedding.Feedback.GramGrade
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -565,6 +565,76 @@ private theorem registered_weighted_signed_profiles (J : ℕ) :
 
 #print axioms registered_weighted_signed_profiles
 
+/-- Only fixed scalar bounds for the angular coefficients, row
+derivative and metric right inverse enter the price of the action. -/
+theorem registered_prepaid_columns (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Module.Basis (Fin n) ℝ X)
+    (dim J : ℕ) (freq right geom : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (row : S →L[ℝ] CriticalEmbedding.E dim) (jet : X →L[ℝ] S →L[ℝ] CriticalEmbedding.E dim)
+        (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X),
+      ‖ξ‖ ≤ freq → ‖β‖ ≤ right → ‖jet‖ ≤ geom → ‖metricRowRightInverse metric row‖ ≤ geom →
+      let cols := registeredProfileColumns tensor metric e row jet ξ β
+      let star₀ := fun q : row.ker →L[ℝ] ℂ => Complex.conjCLE.toContinuousLinearMap.comp q
+      ∀ A B : SchwartzMap X ℂ, ∀ r ≤ J, ∀ l ∈ Finset.range (J+2),
+      let p := (Finset.Iic (J+1,J+2)).sup (schwartzSeminormFamily ℂ X ℂ)
+      SchwartzMap.seminorm ℝ r l (registeredProfileRow 2 cols.1 cols.2 A +
+        registeredProfileRow 2 (fun i => star₀ (cols.1 i)) (fun i => star₀ (cols.2 i)) B) ≤
+        C*(p A+p B) := by
+  classical
+  obtain ⟨D₀,dn,read⟩ := registered_weighted_signed_profiles (n:=n) J
+  let op := contractionKernelCovectorOperator tensor.toLinearMap
+  let H := ‖op‖*|right|
+  let L := ∑ i, ‖(e.coord i).toContinuousLinearMap‖
+  let B₀ := ∑ i, ‖e i‖
+  have hn : 0 ≤ H := mul_nonneg (norm_nonneg _) (abs_nonneg _)
+  have ln : 0 ≤ L := Finset.sum_nonneg fun _ _ => norm_nonneg _
+  have bn : 0 ≤ B₀ := Finset.sum_nonneg fun _ _ => norm_nonneg _
+  let M₀ := max (L*H) (|freq|*H*|geom|*(|geom|*B₀))
+  have mn : 0 ≤ M₀ := (mul_nonneg ln hn).trans (le_max_left _ _)
+  let K := ‖Complex.ofRealCLM‖*M₀ + ‖Complex.I‖*(‖Complex.ofRealCLM‖*M₀)
+  have nk : 0 ≤ K := by unfold K; positivity
+  refine ⟨((1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*K)*D₀,by positivity,?_⟩
+  intro row jet ξ β hf hb hj hi cols star₀ A B r hr l hl p
+  let rin := metricRowRightInverse metric row
+  let x := fun u i => (e.coord i).toContinuousLinearMap.comp (op (β u))
+  let y := fun u i => (((ξ.comp (op (β u))).comp rin).comp (jet (e i)))
+  let combine := fun (a b : StrongDual ℝ S) => Complex.ofRealCLM.comp a+Complex.I • Complex.ofRealCLM.comp b
+  have comb (a b : StrongDual ℝ S) (ha : ‖a‖ ≤ M₀) (hb : ‖b‖ ≤ M₀) :
+      ‖(combine a b).comp row.ker.subtypeL‖ ≤ K := by
+    have each (f : StrongDual ℝ S) (h : ‖f‖ ≤ M₀) :
+        ‖Complex.ofRealCLM.comp f‖ ≤ ‖Complex.ofRealCLM‖*M₀ :=
+      (Complex.ofRealCLM.opNorm_comp_le f).trans (mul_le_mul_of_nonneg_left h (norm_nonneg _))
+    have c : ‖combine a b‖ ≤ K := by
+      apply (norm_add_le _ _).trans
+      rw [norm_smul]
+      exact add_le_add (each a ha) (mul_le_mul_of_nonneg_left (each b hb) (norm_nonneg _))
+    apply ContinuousLinearMap.opNorm_le_bound _ nk
+    intro v
+    exact ((combine a b).le_opNorm v.val).trans (mul_le_mul_of_nonneg_right c (norm_nonneg _))
+  have col (u : Fin 2) : ‖op (β u)‖ ≤ H := (op.le_opNorm _).trans
+    (mul_le_mul_of_nonneg_left ((norm_le_pi_norm β u).trans (hb.trans (le_abs_self _))) (norm_nonneg _))
+  have left (u : Fin 2) (i : Fin n) : ‖x u i‖ ≤ M₀ := by
+    have c : ‖(e.coord i).toContinuousLinearMap‖ ≤ L :=
+      Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
+    exact ((e.coord i).toContinuousLinearMap.opNorm_comp_le _).trans
+      ((mul_le_mul c (col u) (norm_nonneg _) ln).trans (le_max_left _ _))
+  have last (u : Fin 2) (i : Fin n) : ‖y u i‖ ≤ M₀ := by
+    have c : ‖e i‖ ≤ B₀ := Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
+    have first := (ξ.opNorm_comp_le (op (β u))).trans
+      (mul_le_mul (hf.trans (le_abs_self _)) (col u) (norm_nonneg _) (abs_nonneg _))
+    have middle := ((ξ.comp (op (β u))).opNorm_comp_le rin).trans
+      (mul_le_mul first (hi.trans (le_abs_self _)) (norm_nonneg _) (mul_nonneg (abs_nonneg _) hn))
+    have finalJet := (jet.le_opNorm (e i)).trans
+      (mul_le_mul (hj.trans (le_abs_self _)) c (norm_nonneg _) (abs_nonneg _))
+    exact (((ξ.comp (op (β u))).comp rin).opNorm_comp_le _).trans
+      ((mul_le_mul middle finalJet (norm_nonneg _) (by positivity)).trans (le_max_right _ _))
+  exact read cols.1 cols.2 nk
+    (fun i => comb _ _ (left 0 i) (left 1 i))
+    (fun i => comb _ _ (last 0 i) (last 1 i)) A B r hr l hl
+
+#print axioms registered_prepaid_columns
+
 /-- Uniform seminorm estimate for the whole frozen kernel action on
 the varying kernels. The input rectangle depends on the derivative
 order alone. -/
@@ -633,7 +703,7 @@ theorem registered_weighted_signed_action_price (J : ℕ) :
 
 #print axioms registered_weighted_signed_action_price
 
-private theorem registered_weighted_signed_residual_sum
+theorem registered_weighted_signed_residual_sum
     {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (w J : ℕ) (T : ℂ →L[ℝ] ℝ) (r : SchwartzMap X (StrongDual ℝ K))
     (H : SchwartzMap X (K →L[ℝ] ℂ))
@@ -1170,236 +1240,7 @@ theorem registered_primary_weighted_rectangle {K : Type*} [NormedAddCommGroup K]
 
 #print axioms registered_primary_weighted_rectangle
 
-open CriticalEmbedding.NewBatch08
-
-private theorem registered_signed_packet_sum (J : ℕ) (f : SchwartzMap X (StrongDual ℝ X)) :
-    schwartzPacketPrice 0 (J+1) f ≤
-      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i f := by
-  unfold schwartzPacketPrice
-  rw [pow_zero,one_mul]
-  apply Seminorm.finset_sup_apply_le (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)
-  rintro ⟨p,l⟩ hi
-  have low : p ≤ 0 := (Finset.mem_Iic.mp hi).1
-  have high : l ≤ J+1 := (Finset.mem_Iic.mp hi).2
-  have eq := Nat.eq_zero_of_le_zero low
-  subst p
-  exact Finset.single_le_sum (fun _ _ => apply_nonneg _ _)
-    (Finset.mem_range.mpr (Nat.lt_succ_of_le high))
-
-/-- The two tail inputs of the slow profile estimate. Multiplying
-the exact inverse bill by the original width restores the power
-y/2 on the direct term and y/2 - η on the angular term. -/
-theorem registered_signed_packet_tail (J : ℕ) (a b : SchwartzMap X (StrongDual ℝ X))
-    (h₀ y η direct Ksec Kact size sectionFee : ℝ) (hp : 0 < h₀)
-    (paid : (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l a) +
-        (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l b) ≤ sectionFee)
-    (bound : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec*(direct +
-      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*size))) :
-    let width := Real.sqrt (h₀^y)
-    let price := |(2:ℝ)|⁻¹*Ksec*(h₀^(y/2)*direct +
-      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*Kact*h₀^(y/2-η)*size)
-    width*schwartzPacketPrice 0 (J+1) a ≤ price ∧ width*schwartzPacketPrice 0 (J+1) b ≤ price := by
-  intro width price
-  have scale : width = h₀^(y/2) := by
-    unfold width
-    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le]
-    congr 1
-    ring
-  have upper : width*sectionFee ≤ price := by
-    apply (mul_le_mul_of_nonneg_left bound (Real.sqrt_nonneg _)).trans_eq
-    unfold price
-    rw [scale,sub_eq_add_neg,Real.rpow_add hp]
-    ring
-  have first := (registered_signed_packet_sum J a).trans
-    ((le_add_of_nonneg_right (Finset.sum_nonneg fun i _ =>
-      apply_nonneg (SchwartzMap.seminorm ℝ 0 i) b)).trans paid)
-  have second := (registered_signed_packet_sum J b).trans
-    ((le_add_of_nonneg_left (Finset.sum_nonneg fun i _ =>
-      apply_nonneg (SchwartzMap.seminorm ℝ 0 i) a)).trans paid)
-  exact ⟨(mul_le_mul_of_nonneg_left first (Real.sqrt_nonneg _)).trans upper,
-    (mul_le_mul_of_nonneg_left second (Real.sqrt_nonneg _)).trans upper⟩
-
-#print axioms registered_signed_packet_tail
-
 end RegisteredSignedSectionPrices
-
-/-- A single globally indexed primary. The matrix election uses exactly
-the same keys as the two original radial packets and both phase tables. -/
-theorem registered_joined_radial_window [DecidableEq L]
-    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {radius : ℝ}
-    (Rᵣ : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
-      (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
-    (Eᵣ : ReachedGaussianPartition Rᵣ)
-    (trace : ∀ p, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (Rᵣ p) true)
-    (order p N sheets degree slots:ℕ) (C₀:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (x:Fin 2→ℝ) (band:∀t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
-    (step:Fin 2→{s:ℝ//0<s})
-    (spacing:∀t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
-    (w:{s:ℝ//0<s})
-    (widthEq:(w:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
-    (within:∀t,Real.sqrt (site.amplitude^(x t))≤(w:ℝ))
-    (bumps:Eᵣ.PhysicalBumps Rᵣ w) (wide:∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val)
-    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
-    (cut:∀i:↥Eᵣ.labels,(Rᵣ i.val).ground.cut=physicalGroundCutoff n)
-    (rate value:ℝ) (positive:0<rate)
-    (early:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.PolynomialGaussianBounds radius rate value)
-    (admitted:∀t i a,Eᵣ.admitsBand Rᵣ order par (x t) site.amplitude i a)
-    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
-    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1)
-    (A δ₀ fee : ℝ) (hA : 1 ≤ A) (hδ : 0 < δ₀) (feeNN : 0 ≤ fee) (vNN : 0 ≤ value)
-    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ₀ A)
-    (carried : ∀ o:L, tsupport (site.atlas.part o) ⊆ site.window o)
-    (hJ : 1 ≤ N)
-    (joint : ∀ i : ↥Eᵣ.labels, ∀ T ⊆ (Rᵣ i.val).packet.window,
-      (Rᵣ i.val).packet.JointCoefficientPrice N w T fee) :
-    let price := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
-    let bill := fee*price + value*price^3
-    let priceOne : 1 ≤ price := (compact_material_native_transition_price site.atlas.chart
-      site.atlas.smoothChart site.window (fun k => (site.closed k).isCompact) site.inside 2).choose_spec.1.trans
-        (le_max_right _ _)
-    let priceNN := zero_le_one.trans priceOne
-    let billNN : 0 ≤ bill := add_nonneg (mul_nonneg feeNN priceNN) (mul_nonneg vNN (pow_nonneg priceNN 3))
-    let entry := (registered_wide_word_entry par A δ₀ site.atlas.radius bill hA hδ
-      site.atlas.radius_pos billNN).2.2.choose
-    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
-    let C₁ := A*factor
-    let e := blockExponent stage
-    let h₀ := site.amplitude
-    let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
-    let halo := span*h₀^(e/2-par.β)
-    let big := factor*Real.sqrt (h₀^e)
-    let d:=fun t:Fin 2=>(⟨Real.sqrt (h₀^(x t)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩:{s:ℝ//0<s})
-    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
-    let Key:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
-    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
-    let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val) center
-      (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
-    let own := fun a : Key => owner a.2.1.val
-    let ref := fun (a k : Key) => site.chart (own k) ((site.chart (own a)).symm (center a))
-    let baseRadius := ((n:ℝ)+1)*Real.sqrt (h₀^e)
-    let sheet := fun a : Key => (trace a.2.1.val).registered_sheet (anchors:=fullBank) a.2.2.1.1
-    1 ≤ price ∧ 0 < entry ∧ entry ≤ 1 ∧ (h₀ ≤ entry →
-    0 ≤ halo ∧ halo ≤ (w:ℝ) ∧ ∃ b : Pos, (b:ℝ) = big ∧
-    (site.scale:ℝ)*(A*(2*baseRadius)+2*baseRadius) ≤ δ₀ ∧
-    2*materialGridRadius n b ≤ site.atlas.radius ∧
-    (site.scale:ℝ)*((2*(n+1:ℝ))*(b:ℝ)) ≤ δ₀ ∧ A*((2*(n+1:ℝ))*(b:ℝ)) ≤ 4*(w:ℝ) ∧
-    ∃ coord : Key → Key → StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
-    let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)
-    let chartRead := fun a k => if a=k then idv else
-      if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ price then coord a k else idv
-    let rf := fun a k => if ref a k ∈ (Rᵣ k.2.1.val).packet.window then
-      fun t : radialMomentBody (arity k.2.1) =>
-        chartRead a k ((sheet k).momentFrequency (ref a k) (arity k.2.1) (selected k.2.1) t)
-      else fun _ => 0
-    ∀ (packets:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots)
-      (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ),
-      let index:=fun (t:Fin 2) (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm
-      let atoms:=fun t i l=>Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i) (packets t ⟨i,index t i l⟩)
-      let prim:=fun t i=>Eᵣ.chargedGridPrimary Rᵣ order p C₀ par (band t) i (d t) (step t)
-      let U:=fun t:Fin 2=>(⟨originalSiteLatticeWeight (atoms t) (prim t) (fun _=>(d t:ℝ)^2),
-        sampledPrimaryLabel⟩:MixedPhysicalWeight (ℕ⊕ℕ) n M)
-      let lay:=fun t:Fin 2=>Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),
-        Fin 1×Fin slots
-      let room:=fun (t:Fin 2) (l:Fin (U t).weight.count)=>((Fintype.equivFin (lay t)).symm l).1.1
-      let ticket:=fun a:Key=>Fintype.equivFin (lay a.1)
-        ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩
-      let geometry := fun t => Eᵣ.chargedGridPhaseData Rᵣ order (step t) (d t) (atoms t)
-      let draw := fun a : Key => (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
-      let reach := fun t : Fin 2 => Real.sqrt (n:ℝ)*((d t:ℝ)*(2/h₀^par.β))
-      let W := registered_band_weight U
-      let I := Σ t : Fin 2, Fin (U t).weight.count
-      let decode : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
-      let picked := fun l : Fin W.weight.count => geometry (decode l).1 (decode l).2
-      let rooms := fun l : Fin W.weight.count => room (decode l).1 (decode l).2
-      let fine := fun l : Fin W.weight.count => decide (x (decode l).1 ≠ e)
-      let waves := chargedWavelengthRegister (fun l => if fine l then h₀^(e+2*par.β) else h₀^e) later
-      let rate₀ := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2
-      W.weight.field = (U 0).weight.field + (U 1).weight.field ∧
-      (∀ l, W.label l = Finsupp.single (Sum.inl l.val) 1) ∧
-      (∀ l : Fin W.weight.count, W.weight.wavelength l = waves (Sum.inl l.val)) ∧
-      ∃ number : Key ≃ Fin W.weight.count,
-        (∀ a, decode (number a) = ⟨a.1,ticket a⟩) ∧
-      ∃ (src : Fin W.weight.count → FixedGaussianMaterial site)
-        (P : MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister src other) waves) W),
-        P.countRate = 2*rate₀.coefficient ∧ P.loss = rate₀.loss*⟨par.β,par.beta_pos.le⟩ ∧
-        Eᵣ.ChargedBufferedLayout Rᵣ P src picked rooms ∧
-        (∀ l, ‖(picked l).2.2‖ ≤ value) ∧
-        (∀ a : Key, rooms (number a) = a.2.1 ∧ (src (number a)).center = center a ∧
-          P.body (number a) ⊆ Metric.closedBall (center a) (reach a.1) ∧
-          center a ∈ Metric.closedBall (Rᵣ a.2.1.val).center (Eᵣ.width a.2.1.val) ∧
-          (picked (number a)).1 = own a) ∧
-        ∀ (origins:L→Model) (o:L) (idx:Fin n→ℤ),
-          (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
-          let z₀ := nativeGridCenter (origins o) b idx
-          let hit := fun a : Key => ∃ y ∈ nativeGridPaletteWindow site origins b o idx,
-            (site.chart o).symm y ∈ (site.chart (P.source (number a))).symm '' P.body (number a)
-          let J := fun a : Key => fderiv ℝ ((site.chart (own a):M→Model) ∘ ((site.chart o).symm:Model→M)) z₀
-          ∀ a k, hit a → hit k →
-            k ∈ zone a ∧ ref a a = center a ∧
-            ‖(picked (number k)).2.2.comp (J k) - (rf a k (draw k)).comp (J a)‖ ≤ h₀^par.detLoss/4) := by
-  intro price bill priceOne priceNN billNN entry factor C₁ e h₀ span halo big d Sites Key center zone own ref baseRadius sheet
-  obtain ⟨one,posEntry,entryOne,all⟩ := registered_radial_ticket_window (fullBank:=fullBank)
-    Rᵣ Eᵣ trace order p N sheets degree slots C₀ par x band step spacing w widthEq within bumps wide
-    siteSmall sheetBound cut rate value positive early admitted arity selected A δ₀ fee hA hδ feeNN vNN
-    compare carried hJ joint
-  refine ⟨one,posEntry,entryOne,?_⟩
-  intro low
-  obtain ⟨hp,hw,b,bigEq,path,fits,collar,mesh,coord,read⟩ := all low
-  refine ⟨hp,hw,b,bigEq,path,fits,collar,mesh,coord,?_⟩
-  intro idv chartRead rf packets other later index atoms prim U lay room ticket geometry draw reach
-    W I decode picked rooms fine waves rate₀
-  obtain ⟨enumerate,encoded,src,cover,layout,baseData,pair⟩ :=
-    read packets (fun _ => other) (fun _ => later)
-  let number : Key ≃ Fin W.weight.count := enumerate.trans decode.symm
-  have decodeNumber (a : Key) : decode (number a) = ⟨a.1,ticket a⟩ :=
-    (decode.apply_symm_apply (enumerate a)).trans (encoded a)
-  refine ⟨registered_band_weight_field U,fun _ => rfl,?_,number,decodeNumber,?_⟩
-  · intro l
-    have expEq : (if fine l then h₀^(e+2*par.β) else h₀^e) = h₀^(x (decode l).1) := by
-      by_cases h : x (decode l).1 = e
-      · simp [fine,h]
-      · have second := (band (decode l).1).resolve_left h
-        have hf : fine l = true := decide_eq_true h
-        rw [if_pos hf,second]
-    have sq : (d (decode l).1:ℝ)^2 = h₀^(x (decode l).1) :=
-      Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)
-    change (d (decode l).1:ℝ)^2 = _
-    simp only [sq,waves,chargedWavelengthRegister,dif_pos l.isLt,expEq]
-  let joined := fun l : Fin W.weight.count => src (decode l).1 (decode l).2
-  obtain ⟨P,sourceEq,bodyEq,rateEq,lossEq,buffered⟩ :=
-    registered_band_cover Rᵣ Eᵣ U src geometry room
-      (fun t => chargedPhaseRegister (src t) other)
-      (fun t => chargedWaveRegister (U t).weight.count (d t) later) cover
-      rate₀.coefficient (rate₀.loss*⟨par.β,par.beta_pos.le⟩) layout
-      (chargedPhaseRegister joined other) waves
-  have geomEq (a : Key) : picked (number a) = geometry a.1 (ticket a) := by
-    exact congrArg (fun p : I => geometry p.1 p.2) (decodeNumber a)
-  have labelEq (a : Key) : P.source (number a) = (cover a.1).source (ticket a) := by
-    rw [sourceEq]
-    exact congrArg (fun p : I => (cover p.1).source p.2) (decodeNumber a)
-  have supportEq (a : Key) : P.body (number a) = (cover a.1).body (ticket a) := by
-    rw [bodyEq]
-    exact congrArg (fun p : I => (cover p.1).body p.2) (decodeNumber a)
-  refine ⟨joined,P,rateEq,lossEq,buffered,?_,?_,?_⟩
-  · intro l
-    obtain ⟨a,rfl⟩ := number.surjective l
-    rw [geomEq]
-    exact (baseData a).2.2.2.2.2
-  · intro a
-    have roomEq : rooms (number a) = room a.1 (ticket a) := by
-      exact congrArg (fun p : I => room p.1 p.2) (decodeNumber a)
-    have srcEq : joined (number a) = src a.1 (ticket a) := by
-      exact congrArg (fun p : I => src p.1 p.2) (decodeNumber a)
-    rw [roomEq,srcEq,supportEq,geomEq]
-    obtain ⟨p₁,p₂,p₃,p₄,p₅,_⟩ := baseData a
-    exact ⟨p₁,p₂,p₃,p₄,p₅⟩
-  intro origins o idx active z₀ hit J a k ha hk
-  simp only [hit,labelEq,supportEq] at ha hk
-  rw [geomEq]
-  exact pair origins o idx active a k ha hk
-
-#print axioms registered_joined_radial_window
 end OriginalRegisterReading
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
 end

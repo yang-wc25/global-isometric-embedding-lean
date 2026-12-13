@@ -1431,6 +1431,364 @@ theorem registered_gauge_reference_cost {V : Type} [NormedAddCommGroup V] [Norme
 
 #print axioms registered_gauge_reference_cost
 
+/-- The floor is for the normalized derivative.  The right inverse here
+belongs to the original derivative in the chart. -/
+theorem registered_rotation_inverse (J : X →L[ℝ] Y) (s : Pos) {weight α : ℝ}
+    (ha : 0 < α)
+    (floor : (s:ℝ)⁻¹ • J ∈ Installation.FirstJetClass.firstJets weight α) :
+    ‖freeGramRightInverse J‖ ≤ 1 / ((s:ℝ)*α) := by
+  have pos := mul_pos s.property ha
+  have lower (u : X) : (s:ℝ)*α*‖u‖ ≤ ‖J u‖ := by
+    have h : α*‖u‖ ≤ ‖((s:ℝ)⁻¹ • J) u‖ := floor.2 u
+    rw [ContinuousLinearMap.smul_apply,norm_smul,Real.norm_eq_abs,
+      abs_of_pos (inv_pos.mpr s.property),← div_eq_inv_mul,le_div_iff₀ s.property] at h
+    rw [mul_assoc,mul_comm (s:ℝ)]
+    exact h
+  have inj : Function.Injective J := by
+    intro u w eq
+    have bound := lower (u-w)
+    rw [map_sub,eq,sub_self,norm_zero] at bound
+    by_contra ne
+    exact (mul_pos pos (norm_pos_iff.mpr (sub_ne_zero.mpr ne))).not_ge bound
+  apply ContinuousLinearMap.opNorm_le_bound _ (div_nonneg zero_le_one pos.le)
+  intro x
+  let e := InnerProductSpace.toDual ℝ X
+  obtain ⟨u,hu⟩ := Installation.dualTangentLift_mem_range J (e x)
+  change J u = freeGramRightInverse J (e.symm (e x)) at hu
+  rw [e.symm_apply_apply] at hu
+  have hit : J.adjoint (J u) = x := by
+    rw [hu]
+    exact DFunLike.congr_fun (freeGramRightInverse_spec J inj) x
+  rw [← hu,one_div,← div_eq_inv_mul,le_div_iff₀ pos]
+  by_cases zero : u = 0
+  · simp [zero]
+  apply le_of_mul_le_mul_right _ (norm_pos_iff.mpr zero)
+  calc
+    ‖J u‖ * ((s:ℝ)*α) * ‖u‖ = ‖J u‖ * ((s:ℝ)*α*‖u‖) := mul_assoc _ _ _
+    _ ≤ ‖J u‖ * ‖J u‖ := mul_le_mul_of_nonneg_left (lower u) (norm_nonneg _)
+    _ = inner ℝ (J u) (J u) := by rw [real_inner_self_eq_norm_sq,pow_two]
+    _ = inner ℝ x u := by rw [← J.adjoint_inner_left,hit]
+    _ ≤ ‖x‖ * ‖u‖ := (le_abs_self _).trans (abs_real_inner_le_norm _ _)
+
+#print axioms registered_rotation_inverse
+
+/-- The reference is sampled on the chart ball. Only the derivative
+support of the chosen cutoff is used in its own price. -/
+def registeredTransitionBallPrice (F : X → Y) (v : Y) («D» : X →L[ℝ] Y)
+    (z : X) (χ : X → ℝ) (σ L : ℝ) (m : ℕ) (δ b : Pos) (Z : Set X) : ℝ :=
+  let B := Metric.closedBall z (b:ℝ)
+  let K₁ := registeredWindowCost m δ B (fderiv ℝ F)
+  let K₂ := registeredWindowCost m δ B (fderiv ℝ (fderiv ℝ F))
+  let c := registeredWindowCost (m+1) b Z χ
+  2*((2:ℝ)^m*c*|σ⁻¹|*((2:ℝ)^m*K₂*(‖v‖ + 2*‖«D»‖*L*((b:ℝ)*K₁)) + ‖«D»‖*((b:ℝ)*K₂)))
+
+set_option maxHeartbeats 5000000 in
+/-- Pay one cutoff derivative by the radius gained from a normal central
+value. The remaining terms use the original velocity and inverse floor. -/
+theorem registered_transition_ball_price (F : X → Y) (v : Y) («D» : X →L[ℝ] Y)
+    (z : X) (χ : X → ℝ) (σ L : ℝ) (m : ℕ) (δ b : Pos) {Z O : Set X}
+    (compact : IsCompact Z) (op : IsOpen O) (cover : Z ⊆ Metric.closedBall z (b:ℝ))
+    (inside : Metric.closedBall z (b:ℝ) ⊆ O) (wide : (δ:ℝ) ≤ (b:ℝ))
+    (sf : ContDiffOn ℝ ∞ F O) (sc : ContDiff ℝ ∞ χ) (K : Y →L[ℝ] Y)
+    (low cost : ℝ) :
+    let J := fderiv ℝ F z
+    let osc := registeredWindowCost m δ Z (fun y => fderiv ℝ F y - J)
+    let travel := registeredWindowCost m δ Z (fun x => F x - F z)
+    let rem := registeredWindowCost m δ Z (fun y => F y - F z - J (y-z))
+    J.adjoint v = 0 → ‖freeGramRightInverse J‖ ≤ L →
+    ‖K‖ ≤ 2*‖«D»‖*‖freeGramRightInverse J‖ → ‖J.adjoint.comp K‖ = ‖«D»‖ →
+    low ≤ |σ⁻¹|*(‖J.adjoint v‖ + (2:ℝ)^m*osc*(‖v‖ + ‖K‖*travel) + ‖J.adjoint.comp K‖*rem) →
+    cost ≤ 2*((2:ℝ)^m*(registeredWindowCost (m+1) b Z χ/(b:ℝ))*low) →
+    cost ≤ registeredTransitionBallPrice F v «D» z χ σ L m δ b Z := by
+  intro J osc travel rem zero inv cap bill paid outer
+  let B := Metric.closedBall z (b:ℝ)
+  let K₁ := registeredWindowCost m δ B (fderiv ℝ F)
+  let K₂ := registeredWindowCost m δ B (fderiv ℝ (fderiv ℝ F))
+  let c := registeredWindowCost (m+1) b Z χ
+  have sub := cover.trans inside
+  have tc := registered_gauge_reference_cost m δ z (b:ℝ) wide O Z op compact cover inside F sf
+  have slope : osc ≤ (b:ℝ)*K₂ := (registered_gauge_reference_cost m δ z (b:ℝ) wide O Z
+    op compact cover inside (fderiv ℝ F) (sf.fderiv_of_isOpen op (m:=∞) (by simp))).1
+  have cn : 0 ≤ c := (registered_window_jet (m+1) b Z O χ compact op sub sc.contDiffOn).1.budget.2.1
+  have tn : 0 ≤ travel := (registered_window_jet m δ Z O (fun x => F x-F z) compact op sub
+    (sf.sub contDiffOn_const)).1.budget.2.1
+  have kn : 0 ≤ K₂ := (registered_window_jet m δ B O _ (isCompact_closedBall _ _) op inside
+    ((sf.fderiv_of_isOpen op (m:=∞) (by simp)).fderiv_of_isOpen op (m:=∞) (by simp))).1.budget.2.1
+  have kp := cap.trans (mul_le_mul_of_nonneg_left inv (show 0 ≤ 2*‖«D»‖ by positivity))
+  have move : ‖v‖ + ‖K‖*travel ≤ ‖v‖ + 2*‖«D»‖*L*((b:ℝ)*K₁) :=
+    add_le_add le_rfl (mul_le_mul kp tc.1 tn ((norm_nonneg K).trans kp))
+  have bp := b.property
+  rw [zero,norm_zero,zero_add,bill] at paid
+  have innerBound := paid.trans (mul_le_mul_of_nonneg_left
+    (add_le_add (mul_le_mul (mul_le_mul_of_nonneg_left slope (show 0 ≤ (2:ℝ)^m by positivity))
+      move (by positivity) (by positivity)) (mul_le_mul_of_nonneg_left tc.2 (norm_nonneg «D»)))
+    (abs_nonneg _))
+  refine (outer.trans (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left innerBound (show 0 ≤ (2:ℝ)^m*(c/(b:ℝ)) by positivity))
+    (by norm_num))).trans_eq ?_
+  simp only [registeredTransitionBallPrice,c,K₁,K₂,B]
+  field_simp [bp.ne'] <;> ring
+
+#print axioms registered_transition_ball_price
+
+set_option maxHeartbeats 12000000 in
+/-- Every original masked angle has zero central tangential displacement and velocity. -/
+theorem ReachedGaussianPartition.registered_transition_ground
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (θ : (R i.val).packet.commonBody) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let B := plan.selected (d:ℝ) good z active θ
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let T := B.masked mask sm
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let J := fderiv ℝ F z
+    let «D» := fderiv ℝ T.nativeReal z
+    let r₀ := (d:ℝ)/(h₀^par.β) * materialCutoffBound G a
+    T.cutoff 0 = mask z ∧ J.adjoint (T.nativeReal z) = 0 ∧
+    (∀ l k : X, inner ℝ (J l) («D» k) = 0) ∧
+    (mask z ≠ 0 → T.body ⊆ Metric.closedBall z r₀ ∧ Metric.closedBall z r₀ ⊆ T.chart.target) := by
+  intro G d Q plan good active B mask sm T F J «D» r₀
+  let A := R i.val
+  let field := A.packet.original a
+  let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
+  let N := fun k => field.angular.realGround k pt
+  let mark := (G.menu a).mark θ ((d:ℝ),z)
+  let χ := A.ground.cut
+  let ρ := Q.radius a d
+  have cut : B.cutoff = (fun y => χ (ρ • y)) := rfl
+  have atCenter : T.cutoff 0 = mask z := by
+    change mask (z+(d:ℝ) • (0:X)) * B.cutoff 0 = mask z
+    simp only [cut,smul_zero,add_zero,show χ 0 = 1 from A.ground.unitCut _ (by simp),mul_one]
+  have live : pt ∈ field.angular.guard := A.packet.phasePoint_mem a θ z (A.subset hz)
+  have gate : A.ground.gate z = 1 := (A.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have rc : mark.realCoeff 0 = N 0 := by
+    change A.ground.gate z • N 0 = N 0
+    rw [gate,one_smul]
+  have ic : mark.imagCoeff 0 = N 1 := by
+    change A.ground.gate z • N 1 = N 1
+    rw [gate,one_smul]
+  let c := registeredGroundCarrier mark χ ρ d z false
+  let s := registeredGroundCarrier mark χ ρ d z true
+  have real : B.nativeReal = registeredMovingPosition c (-s) z (mark.realCoeff 0) (mark.imagCoeff 0) 0 := by
+    unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.realShape FixedGaussianMaterial.imagShape
+    rw [cut]
+    exact (registered_moving_frozen mark χ (G.menu a).coordinate ρ d z).1
+  have pos : T.spatialSite.localReal = (fun y => mask y • (c y • N 0 + (-s y) • N 1)) := by
+    funext y
+    change T.nativeReal y = _
+    rw [show T.nativeReal y = _ from (B.masked_positions mask sm y).1,real,rc,ic]
+    simp [registeredMovingPosition]
+  have sv : ContDiff ℝ ∞ T.nativeReal := T.spatialSite.local_smooth.1
+  have off (l : X) : (fun y => inner ℝ (J l) (T.nativeReal y)) = (fun _ => (0:ℝ)) := by
+    have orth (m : Fin 2) : inner ℝ (J l) (N m) = 0 :=
+      (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape m live).2 _ ⟨l,rfl⟩
+    funext y
+    change inner ℝ (J l) (T.spatialSite.localReal y) = 0
+    rw [pos]
+    simp [real_inner_smul_right,inner_add_right,orth]
+  have central : J.adjoint (T.nativeReal z) = 0 := by
+    apply (inner_self_eq_zero (𝕜:=ℝ)).mp
+    rw [J.adjoint_inner_left,real_inner_comm]
+    exact congrFun (off (J.adjoint (T.nativeReal z))) z
+  have orthogonal (l k y : X) : inner ℝ (J l) (fderiv ℝ T.nativeReal y k) = 0 := by
+    have diff := sv.differentiable (by simp) y
+    have null : fderiv ℝ (fun t => inner ℝ (J l) (T.nativeReal t)) y k = 0 := by
+      rw [off l]; simp
+    rw [fderiv_inner_apply ℝ (differentiableAt_const (J l)) diff] at null
+    simpa using null
+  refine ⟨atCenter,central,fun l k => orthogonal l k z,?_⟩
+  intro nonzero
+  let τ := h₀^par.β
+  have tp : 0 < τ := Real.rpow_pos_of_pos hp _
+  have rad : Q.radius a d = τ := ((physical_band_radius par band).2.2 h₀ hp).1
+  have flight : r₀ ≤ E₀.width i.val/2 := by
+    have native : (d:ℝ)/τ = h₀^(x/2-par.β) := par.growing_radius_identity hp
+    change (d:ℝ)/τ * materialCutoffBound G a ≤ E₀.width i.val/2
+    rw [native]
+    exact admitted.2.2.2
+  have centered : z ∈ Metric.ball (R i.val).center (E₀.width i.val/2) := by
+    let e := site.chart (owner i.val)
+    have same := ((E₀.amplitude_data R).1 i).2.2.1
+    have src : tsupport (E₀.amplitude R i) ⊆ e.source := by
+      rw [same]
+      exact (E₀.subordinate i).trans inter_subset_left
+    have live : z ∈ tsupport mask := subset_tsupport _ nonzero
+    rw [show tsupport mask = e '' tsupport (E₀.amplitude R i) from
+      materialChartPart_tsupport e _ src,same] at live
+    obtain ⟨p,hp₀,eq⟩ := live
+    rw [←eq]
+    exact (E₀.subordinate i hp₀).2
+  have inside : Metric.closedBall z r₀ ⊆ T.chart.target := by
+    intro y hy
+    apply (E₀.buffer i.val).2.trans inter_subset_right
+    apply Metric.mem_closedBall.mpr
+    exact (dist_triangle y z _).trans ((add_le_add
+      ((Metric.mem_closedBall.mp hy).trans flight) (Metric.mem_ball.mp centered).le).trans
+      (by rw [add_halves]))
+  have cover : T.body ⊆ Metric.closedBall z r₀ := by
+    intro y hy
+    have base := (B.masked_body_subset mask sm hy).1
+    change y ∈ primaryCutoffBody (fun v => (G.menu a).cutoff (Q.radius a d • v)) z d at base
+    rw [rad] at base
+    obtain ⟨w,hw,rfl⟩ := base
+    have onCut : τ • w ∈ tsupport (G.menu a).cutoff :=
+      (tsupport_comp_subset_preimage _ (continuous_const_smul τ)) hw
+    have size : ‖τ • w‖ ≤ materialCutoffBound G a := materialCutoffBound_support G a _ onCut
+    apply Metric.mem_closedBall.mpr
+    change dist (z + (d:ℝ) • w) z ≤ r₀
+    have move : dist (z + (d:ℝ) • w) z = (d:ℝ)/τ * ‖τ • w‖ := by
+      rw [dist_eq_norm,add_sub_cancel_left,norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,
+        abs_of_pos d.property,abs_of_pos tp,←mul_assoc,div_mul_cancel₀ _ tp.ne']
+    rw [move]
+    exact mul_le_mul_of_nonneg_left size (div_pos d.property tp).le
+  exact ⟨cover,inside⟩
+
+#print axioms ReachedGaussianPartition.registered_transition_ground
+
+set_option maxHeartbeats 18000000 in
+/-- A single angular placement of the actual masked packet. Both original
+widths fit the observation ball. Neither a cutoff price nor an error budget
+is assumed, and both profile and projection are read on this placement. -/
+theorem ReachedGaussianPartition.registered_transition_on_packet
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (jac strength : ℝ) (jp : 0 ≤ jac) (sp : 0 ≤ strength)
+    {weight α : ℝ} (ha : 0 < α)
+    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
+      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let B := fun θ => (plan.selected (d:ℝ) good z active θ).masked mask sm
+    let r₀ := (d:ℝ)/(h₀^par.β) * materialCutoffBound G a
+    mask z ≠ 0 →
+    ∃ (b : Pos) (T : Fin atoms.count → FixedGaussianMaterial site) (P : GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+      (rots : ↥(range atoms.point) → Y →L[ℝ] Y) (masks : ↥(range atoms.point) → X → ℝ)
+      (radii : ↥(range atoms.point) → ℝ),
+      (b:ℝ) = r₀ ∧ (d:ℝ) ≤ (b:ℝ) ∧ (d:ℝ)^2 ≤ (b:ℝ) ∧
+      (∀ j k, atoms.point j = atoms.point k → T j = T k) ∧
+      ∀ (m N : ℕ) (δ : Pos) (j : Fin atoms.count), (δ:ℝ) ≤ (b:ℝ) →
+        let A := B (atoms.point j)
+        let amp := Real.sqrt jac * Real.sqrt (atoms.weight j * strength)
+        (atoms.positions P).realPosition j = amp • (T j).onManifold (T j).nativeReal ∧
+        (atoms.positions P).imagPosition j = amp • (T j).onManifold (T j).nativeImag ∧
+        (∀ y ∈ (T j).chart.target, ∀ u v : X, (atoms.positions P).chartMean (T j).chart j y u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram (T j) (fun _ => 1)
+            (primaryOffset (T j).center (T j).width y) u v) ∧
+        (T j).source = A.source ∧ (T j).center = z ∧
+        (T j).width = d ∧ (T j).frequency = A.frequency ∧ (T j).body = A.body ∧
+        (T j).nativeReal z = A.nativeReal z ∧
+        fderiv ℝ (T j).nativeReal z = fderiv ℝ A.nativeReal z ∧
+        (T j).nativeImag =ᶠ[𝓝 z] A.nativeImag ∧
+        let K := rots ⟨atoms.point j,mem_range_self j⟩
+        let χ := masks ⟨atoms.point j,mem_range_self j⟩
+        let r₁ := radii ⟨atoms.point j,mem_range_self j⟩
+        let F := site.reference ∘ (A.chart.symm : X → M)
+        let v := A.nativeReal z
+        let «D» := fderiv ℝ A.nativeReal z
+        let Z := A.body ∩ tsupport (fderiv ℝ χ)
+        let price := registeredTransitionBallPrice F v «D» z χ site.σ
+          (1/((site.scale:ℝ)*α)) m δ b Z
+        (T j).nativeReal = (fun y => χ y • (v + K (F y - F z))) ∧
+        (T j).nativeImag = (fun y => χ y • A.nativeImag y) ∧
+        ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ A.body ∧
+        0 < r₁ ∧ (∀ y ∈ Metric.closedBall z r₁, χ =ᶠ[𝓝 y] fun _ => 1) ∧
+        (∃ data : SampledGaussianMaterial (T j).chart (T j).body
+          ((T j).onManifold (T j).nativeReal) ((T j).onManifold (T j).nativeImag)
+          ((T j).extension.phase ∘ ((T j).chart.symm : X → M)) (((T j).width:ℝ)^2) N,
+          data.frequency = A.frequency ∧ (data.profile:ℝ) = registeredTransitionShape (T j) N) ∧
+        ∀ y ∈ (T j).body, ∀ u w : X, ∃ O : Set X, IsOpen O ∧ y ∈ O ∧
+          ForcingJet m δ O {y} ((T j).spatialSite.sourceProjection site.reference site.σ u w)
+            (price*(‖u‖*‖w‖)) := by
+  classical
+  intro G d Q plan good active mask sm B r₀ nonzero
+  let τ := h₀^par.β
+  have tp : 0 < τ := Real.rpow_pos_of_pos hp _
+  have rad : Q.radius a d = τ := ((physical_band_radius par band).2.2 h₀ hp).1
+  have tone : τ ≤ 1 := by
+    have dx : 0 < x := by
+      rcases band with h | h <;> rw [h] <;> linarith only [par.beta_pos,blockExponent_pos stage]
+    rw [←rad]
+    change (d:ℝ)^(2*par.β/x) ≤ 1
+    exact Real.rpow_le_one d.property.le admitted.1
+      (div_nonneg (mul_nonneg (by norm_num) par.beta_pos.le) dx.le)
+  have widthFits : (d:ℝ) ≤ r₀ :=
+    ((le_div_iff₀ tp).mpr (mul_le_of_le_one_right d.property.le tone)).trans
+      (le_mul_of_one_le_right (div_pos d.property tp).le (materialCutoffBound_one G a))
+  have squareFits : (d:ℝ)^2 ≤ r₀ := by
+    rw [pow_two]
+    exact (mul_le_of_le_one_right d.property.le admitted.1).trans widthFits
+  let b : Pos := ⟨r₀,d.property.trans_le widthFits⟩
+  have ready (θ : (R i.val).packet.commonBody) (_h : θ ∈ range atoms.point) :
+      let A := B θ
+      let J := fderiv ℝ (site.reference ∘ (A.chart.symm : X → M)) A.center
+      A.cutoff 0 ≠ 0 ∧ Function.Injective J ∧
+      ∀ u w, inner ℝ (J u) (fderiv ℝ A.nativeReal A.center w) = 0 := by
+    intro A J
+    have ground := E₀.registered_transition_ground R order i a par band hp admitted z hz θ
+    refine ⟨(show A.cutoff 0 ≠ 0 from fun h => nonzero (ground.1.symm.trans h)),?_,ground.2.2.1⟩
+    intro u w eq
+    have bound : α * ‖u-w‖ ≤ ‖((site.scale:ℝ)⁻¹ • J) (u-w)‖ := floor.2 _
+    rw [ContinuousLinearMap.smul_apply,map_sub,eq,sub_self,smul_zero,norm_zero] at bound
+    by_contra ne
+    exact (mul_pos ha (norm_pos_iff.mpr (sub_ne_zero.mpr ne))).not_ge bound
+  obtain ⟨T,P,rots,masks,radii,same,read⟩ :=
+    registered_transition_atoms_with_receipts atoms jac strength jp sp B ready
+  refine ⟨b,T,P,rots,masks,radii,rfl,widthFits,squareFits,same,?_⟩
+  intro m N δ j wide A amp
+  obtain ⟨pr,pi₀,mean,home,center,width,freq,body,valR,velocity,germ,re,im,sc,supp,rp,flat,
+    cap,bill,_,paid,outer,all,_⟩ := read m N δ j
+  obtain ⟨data,label,profile⟩ := registered_transition_material (T j) N
+  refine ⟨pr,pi₀,mean,home,center,width,freq,body,valR,velocity,germ,re,im,sc,supp,rp,flat,
+    ⟨data,label.trans freq,profile⟩,?_⟩
+  let K := rots ⟨atoms.point j,mem_range_self j⟩
+  let χ := masks ⟨atoms.point j,mem_range_self j⟩
+  let F := site.reference ∘ (A.chart.symm : X → M)
+  let v := A.nativeReal z
+  let «D» := fderiv ℝ A.nativeReal z
+  let Z := A.body ∩ tsupport (fderiv ℝ χ)
+  let U := fun y => v + K (F y - F z)
+  let low := registeredWindowCost m δ Z (site.σ⁻¹ • primaryLowered F U)
+  let cost := registeredWindowCost m δ Z (registeredTransitionForm F U χ site.σ)
+  have sf : ContDiffOn ℝ ∞ F A.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas A.spatialSite.maximal)).contDiffOn
+  have cp : IsCompact Z :=
+    (primaryCutoffBody_compact A.cutoff A.compact A.center A.width).inter_right (isClosed_tsupport _)
+  have ground := E₀.registered_transition_ground R order i a par band hp admitted z hz (atoms.point j)
+  obtain ⟨cover,inside⟩ := ground.2.2.2 nonzero
+  have held : Z ⊆ Metric.closedBall z (b:ℝ) := inter_subset_left.trans cover
+  have inv := registered_rotation_inverse (fderiv ℝ F z) site.scale ha floor
+  have fee := registered_transition_ball_price F v «D» z χ site.σ (1/((site.scale:ℝ)*α))
+    m δ b cp A.chart.open_target held inside wide sf sc K low cost ground.2.1 inv cap bill
+    paid (outer b wide)
+  intro y hy u w
+  obtain ⟨O,op,mem,jet⟩ := all y hy u w
+  exact ⟨O,op,mem,jet.increase
+    (mul_le_mul_of_nonneg_right fee (mul_nonneg (norm_nonneg u) (norm_nonneg w)))⟩
+
+#print axioms ReachedGaussianPartition.registered_transition_on_packet
+
 theorem registered_gauge_coordinate_cost (N : ℕ) (δ : Pos) (z : X) (r : ℝ)
     (wide : (δ:ℝ) ≤ r) (Z : Set X) (compact : IsCompact Z)
     (cover : Z ⊆ Metric.closedBall z r) :
