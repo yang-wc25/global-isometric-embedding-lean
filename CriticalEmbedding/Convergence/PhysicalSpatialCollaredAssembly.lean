@@ -4359,6 +4359,69 @@ theorem registered_two_row_schwartz_price (J : ℕ) (ids : ℕ → ℕ → Finse
   exact add_le_add (registered_scaled_schwartz_price req (input 0) hd (hc 0) (radius 0) (jet 0))
     (registered_scaled_schwartz_price req (input 1) hd (hc 1) (radius 1) (jet 1))
 
+/-- Pay the two output rows on a fixed finite collection of seminorms.
+The input orders are pooled before taking the two suprema. -/
+theorem registered_signed_schwartz_cap
+    (out : Finset (ℕ × ℕ)) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (fee : ℕ → ℕ → ℝ) (nn : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ) (A B : SchwartzMap X ℂ)
+    {v w : ℝ} (nw : 0 ≤ w) (cost : v ≤ w)
+    (pay : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l * v * ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
+    let p := schwartzSeminormFamily ℂ X ℂ
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup p) (input i)
+    (out.sup p) A + (out.sup p) B ≤ (2*∑ i ∈ out, fee i.1 i.2)*w*size := by
+  intro p req size
+  let charge := ∑ i ∈ out, fee i.1 i.2
+  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have nc : 0 ≤ charge := Finset.sum_nonneg fun i _ => nn i.1 i.2
+  have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ charge*w*size := by
+    have cap : fee i.1 i.2 ≤ charge := Finset.single_le_sum (fun j _ => nn j.1 j.2) hi
+    have incl : (ids i.1 i.2).sup p ≤ req.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+    have h₁ := mul_le_mul_of_nonneg_left cost (nn i.1 i.2)
+    exact (pay i.1 i.2).trans (mul_le_mul (h₁.trans (mul_le_mul_of_nonneg_right cap nw))
+      (Finset.sum_le_sum fun j _ => incl (input j))
+      (Finset.sum_nonneg fun _ _ => apply_nonneg _ _) (mul_nonneg nc nw))
+  have pos : 0 ≤ charge*w*size := mul_nonneg (mul_nonneg nc nw) hs
+  have left := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=A) pos
+    (fun i hi => (le_add_of_nonneg_right (apply_nonneg (p i) B)).trans (each i hi))
+  have right := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=B) pos
+    (fun i hi => (le_add_of_nonneg_left (apply_nonneg (p i) A)).trans (each i hi))
+  exact (add_le_add left right).trans_eq (by unfold charge; ring)
+
+/-- Forcing jets in the normalized coordinates pay the two signed
+Schwartz outputs without any additional inverse-width factor. Only the
+orders actually requested on each input support are used. -/
+theorem registered_unit_schwartz_solver
+    (J : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (fee : ℕ → ℕ → ℝ) (nn : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ) (A B : SchwartzMap X ℂ)
+    {R v w : ℝ} (nw : 0 ≤ w) (cost : v ≤ w)
+    (C : Fin 2 → ℝ) (U : Fin 2 → Set X)
+    (radius : ∀ i, ∀ y ∈ tsupport (input i : X → ℂ), ‖y‖ ≤ R)
+    (pay : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l * v * ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i ↦ ids i.1 i.2
+    let p := schwartzSeminormFamily ℂ X ℂ
+    (∀ i, ForcingJet (req.sup Prod.snd) ⟨1,zero_lt_one⟩ (U i)
+      (tsupport (input i : X → ℂ)) (input i : X → ℂ) (C i)) →
+    (out.sup p) A + (out.sup p) B ≤
+      (2*∑ i ∈ out, fee i.1 i.2)*w*((max 1 R)^(req.sup Prod.fst)*(C 0+C 1)) := by
+  intro out req p jet
+  have paid := registered_signed_schwartz_cap out ids fee nn input A B nw cost pay
+  have bound : ∑ i : Fin 2, (req.sup p) (input i) ≤
+      (max 1 R)^(req.sup Prod.fst)*(C 0+C 1) := by
+    have h := registered_two_row_schwartz_price J ids input (d:=1) zero_lt_one C
+      (fun i => (jet i).budget.2.1) radius (fun i l hl x hx => (jet i).budget.2.2 l hl x hx)
+    simpa only [inv_one, max_self, one_pow, mul_one] using h
+  have fee0 : 0 ≤ ∑ i ∈ out, fee i.1 i.2 := Finset.sum_nonneg fun i _ => nn i.1 i.2
+  exact paid.trans (mul_le_mul_of_nonneg_left bound (mul_nonneg (mul_nonneg (by norm_num) fee0) nw))
+
+#print axioms registered_signed_schwartz_cap
+#print axioms registered_unit_schwartz_solver
+
 #print axioms registered_profile_required_orders
 #print axioms registered_scaled_schwartz_price
 #print axioms registered_two_row_schwartz_price
