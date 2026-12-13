@@ -625,6 +625,38 @@ private abbrev normalRoomPrimitiveLaw {B : Type} {X I : Type*}
     (⟨T.proj (e w),(T.primitive (e w)).val⟩ : Σ t : B, N t) =
       ⟨w.val.1,ξ w.val.1 (normalPullbackPrimitive S p w)⟩
 
+-- Keep the sheet application on the two sides of the specialization.
+-- Reducing a trivialization after inserting the analytic model would
+-- force the kernel to compare the underlying costalk chain complexes.
+private theorem normalSheetPullbackAt {B X I : Type}
+    [TopologicalSpace X] [TopologicalSpace B]
+    {L : X → Type} [gL : ∀ x, AddCommGroup (L x)]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (S₀ : Atlas (ι := I) L) (p : B → X) (T : Atlas (ι := B) N)
+    (ξ : ∀ t, L (p t) ≃+ N t) (e : Atlas.PullbackTotal S₀ p ≃ₜ T.Total)
+    (project : ∀ w, T.proj (e w) = w.val.1)
+    (law : normalRoomPrimitiveLaw S₀ p T ξ e)
+    (j : B) (A : Set (Atlas.PullbackTotal S₀ p))
+    (inside : ∀ w : A, w.val.val.1 ∈ T.domain j) (w : A) :
+    (normalSheetOn T e (fun v => v.val.1) project j A inside w).val =
+      T.read j w.val.val.1 (ξ w.val.val.1 (normalPullbackPrimitive S₀ p w.val)) :=
+  normalAtlasNumber T j (e w.val) w.val.val.1 _ (law w.val)
+
+private theorem normalSheetPullbackFlip {B X I : Type}
+    [TopologicalSpace X] [TopologicalSpace B]
+    {L : X → Type} [gL : ∀ x, AddCommGroup (L x)]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (S₀ : Atlas (ι := I) L) (p : B → X) (T : Atlas (ι := B) N)
+    (e : Atlas.PullbackTotal S₀ p ≃ₜ T.Total)
+    (project : ∀ w, T.proj (e w) = w.val.1)
+    (law : ∀ w, e (Atlas.pullbackNeg S₀ p w) = T.deck (e w))
+    (j : B) (A : Set (Atlas.PullbackTotal S₀ p))
+    (inside : ∀ w : A, w.val.val.1 ∈ T.domain j) (w w' : A)
+    (move : w'.val = Atlas.pullbackNeg S₀ p w.val) :
+    normalSheetOn T e (fun v => v.val.1) project j A inside w' =
+      IntegralOrientationCover.flip (normalSheetOn T e (fun v => v.val.1) project j A inside w) :=
+  normalAtlasFlip T j (e w.val) (e w'.val) ((congrArg e move).trans (law w.val))
+
 -- Build the field types in the abstract cover before inserting the energy
 -- spaces. The public constructor still takes all eight original entries.
 private structure NormalOrientationFields where
@@ -829,18 +861,30 @@ def fullRoomSheet (i : Idx) : C(X₀ i,Sheet) :=
 local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
 
+section
+attribute [local reducible] fullRoomSheet fullEnergyPrimitive
+set_option backward.isDefEq.respectTransparency true
+
 theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
     ((χ i) w).val=S.atlas.read i.index (π₀ i w) (prim w.val) := by
-  exact normalAtlasNumber (B := ↥Disc) (I := ↥Disc)
+  exact normalSheetPullbackAt (B := ↥Disc) (X := Mk) (I := Mk)
+    (L := fun m₀ : Mk => ↥(Orientation m₀))
+    (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
     (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
     (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    S.atlas i.index (S.cover w.val) (π₀ i w) (prim w.val) (S.primitive w.val)
+    full μ S.atlas S.coefficient S.cover S.project S.primitive i.index (liftedRoom i)
+    (fun v => S.domain i.index v.val.val.1 v.property.1 (i.guard_inside v.property.2).1) w
 
 theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) := by
-  exact normalAtlasFlip (B := ↥Disc) (I := ↥Disc)
+  exact normalSheetPullbackFlip (B := ↥Disc) (X := Mk) (I := Mk)
+    (L := fun m₀ : Mk => ↥(Orientation m₀))
+    (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
     (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
     (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    S.atlas i.index (S.cover w.val) (S.cover (Atlas.pullbackNeg full μ w.val)) (S.minus w.val)
+    full μ S.atlas S.cover S.project S.minus i.index (liftedRoom i)
+    (fun v => S.domain i.index v.val.val.1 v.property.1 (i.guard_inside v.property.2).1) w (τ₀ i w) rfl
+
+end
 
 -- Compare the moved vertex with a prescribed local class before
 -- specializing the rectangle to the energy chart and its coefficient group.
