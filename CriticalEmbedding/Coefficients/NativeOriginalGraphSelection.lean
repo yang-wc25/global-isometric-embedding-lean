@@ -69,7 +69,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
@@ -104,6 +104,42 @@ local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => ener
 local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
+
+-- The scale and the floor are uniform in the Fourier data. In particular
+-- neither depends on the endpoint later chosen by the spray election.
+private theorem kernelGraphWindow (a : ℝ) (ha : 0 < a) (hn : 100 ≤ n)
+    (imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
+    ∃ η κ : ℝ, 0 < η ∧ 0 < κ ∧ ∀ e ∈ Ioc (0 : ℝ) η,
+      e ∈ Ioc (0 : ℝ) a ∧
+      OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code e κ ∧
+      ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
+        (terminalSolvedScalars «D» raw z m ρ θ ds e) ∧
+      (∀ k : Marks, Surjective (originalIntegerHeld (I := IM) (M := M) (n := n)
+        (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ θ d ds δ C e k)) ∧
+      ∀ (y : Slo) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
+        (R : OldLine n → ℝ), (∀ i, 0 < R i) → ∀ k : ℕ, 2 ≤ k → k ≤ n+2 →
+        IsIso ((LocalRelativeHomology.integral k).map
+          (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (f := f) (code := code)
+            «D» raw z m ρ sf θ d ds δ C e y.1 y.2 c R)) := by
+  obtain ⟨a₁,κ₁,ha₁,_,frames⟩ :=
+    NativeExactHeldWindow.optional_frames (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code hn hf hflag hsite hinner win
+  obtain ⟨a₂,κ₂,ha₂,hκ₂,cost⟩ :=
+    NativeExactHeldWindow.original_optional_floor (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code win
+  obtain ⟨_,_,a₃,_,ha₃,_,_,_,_,_,works,paid⟩ := win
+  refine ⟨min (min a a₁) (min a₂ a₃),κ₂,lt_min (lt_min ha ha₁) (lt_min ha₂ ha₃),hκ₂,?_⟩
+  intro e he
+  obtain ⟨ea,ef,ec,es,ep⟩ := kernelGraphBudget he
+  have hsol := (works e es).1
+  refine ⟨ea,cost e ec,hsol,fun k => ((paid e ep).2.2.2 k).1.1,?_⟩
+  intro y J inst c R hR k low high
+  exact original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 c b R
+    g hn (imm y.1) κ₁ (frames e ef) hR hf hsol k low high
 
 /-- Every prescribed radius uses the same elected endpoint and all
 material and pulse marks. Each raw parameter in the certified ball
@@ -142,29 +178,16 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
     (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
     (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
     ord hn href imm hf hflag hsite hinner win
-  obtain ⟨a₁,κ₁,ha₁,_,frames⟩ :=
-    NativeExactHeldWindow.optional_frames (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code hn hf hflag hsite hinner win
-  obtain ⟨a₂,κ₂,ha₂,hκ₂,cost⟩ :=
-    NativeExactHeldWindow.original_optional_floor (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code win
-  obtain ⟨_,_,a₃,_,ha₃,_,_,_,_,_,works,paid⟩ := win
-  refine ⟨min (min a a₁) (min a₂ a₃),lt_min (lt_min ha ha₁) (lt_min ha₂ ha₃),?_⟩
+  obtain ⟨η,κ₂,hη,hκ₂,window⟩ := kernelGraphWindow (lo := lo) (hi := hi) (f := f)
+    b «D» raw z m ρ sf θ d ds δ C code g a ha hn imm hf hflag hsite hinner win
+  refine ⟨η,hη,?_⟩
   intro ε' he
-  obtain ⟨ea,ef,ec,es,ep⟩ := kernelGraphBudget he
-  have h₁ := frames ε' ef
-  have h₂ := cost ε' ec
-  have hsol := (works ε' es).1
-  have hh (k : Marks) := ((paid ε' ep).2.2.2 k).1.1
+  obtain ⟨ea,h₂,hsol,hh,allPairs⟩ := window ε' he
   obtain ⟨E,fields⟩ := elect ε' ea
   refine ⟨E,?_⟩
   intro radius rad hr
-  have compare (y : Slo) (k : ℕ) (low : 2≤k) (high : k≤n+2) :
-      IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-            (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier
-          (fun i => radius i (y.1,y.2.val)))) :=
-    original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-            (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier b
-      (fun i => radius i (y.1,y.2.val)) g hn (imm y.1) κ₁ h₁ (fun i => hr i y) hf hsol k low high
+  have compare (y : Slo) :=
+    allPairs y E.fourier (fun i => radius i (y.1,y.2.val)) (fun i => hr i y)
   refine Exists.elim (fields radius rad hr compare) ?_
   intro V hV
   refine Exists.elim hV ?_
@@ -179,15 +202,17 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
   have rank := data.2.2.2.2.2.1
   have solve := data.2.2.2.2.2.2.1
   have ball := data.2.2.2.2.2.2.2
+  have hn₂ : 2 ≤ n := (by decide : 2 ≤ 100).trans hn
   refine ⟨V,B,L,op,slab,price,sm,norm,rank,solve,compare,ball,?_,?_⟩
-  · refine moving_atlas_of_elected_field (f := f) (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds ε' δ C code g ord ((by decide : 2 ≤ 100).trans hn)
+  · refine moving_atlas_of_elected_field (f := f) (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds ε' δ C code g ord hn₂
       radius B V slab sm norm rank ?_ hr rad href imm hf hflag hsite hinner hsol hh hκ₂ h₂
     intro v w
     obtain ⟨_,_,Q,_,hQ⟩ := solve v w
     exact ⟨Q,hQ⟩
   · exact physical_spray_current_graphs (f := f) (lo := lo) (hi := hi) «D» raw z m ρ sf θ d ds ε' δ C code g
-      ord ((by decide : 2 ≤ 100).trans hn) radius B imm hh hκ₂ h₂ ball
+      ord hn₂ radius B imm hh hκ₂ h₂ ball
 
 #print axioms kernelGraphBudget
+#print axioms kernelGraphWindow
 #print axioms elect_original_kernel_graphs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
