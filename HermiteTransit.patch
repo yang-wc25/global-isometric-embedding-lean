@@ -1,0 +1,283 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index e1c93ca1fde814fbd9ea735c894fcce7dd4201c7..28fce07766de9cc4c356eb51ecf2fa8bf85062fa 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -73678,6 +73678,86 @@ theorem registered_guarded_table_loss
+ 
+ #print axioms registered_guarded_table_loss
+ 
++/-- The scheduled terminal order includes three additional derivatives.
++They also fit at the other band, before changing any parameters. -/
++theorem registered_primary_transit_guard (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N g ℓ : ℕ) :
++    let J := g+3
++    let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
++    let reserve := registeredPrimaryReserve ids N J (ℓ+1)
++    need+3 ≤ reserve ∧ ℓ+1+6 ≤ reserve := by
++  intro J need reserve
++  have first (L : ℕ) : J ≤ registeredPrimaryReserve ids N J L := by
++    cases L with
++    | zero =>
++      let rect := registeredPrimaryRectangles ids N J 0
++      have mem : (J,J+1) ∈ rect 0 := Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++      change J ≤ ∑ i, (rect i).sup Prod.fst
++      rw [Fin.sum_univ_one]
++      exact Finset.le_sup (f:=Prod.fst) mem
++    | succ L =>
++      obtain ⟨lo,hi⟩ := registered_primary_guard ids N J L
++      exact (Nat.le_add_right J (L+1)).trans (lo.trans ((Nat.le_add_right _ _).trans hi))
++  obtain ⟨depth,pad⟩ := registered_primary_guard ids N J ℓ
++  change J + (ℓ+1) ≤ need at depth
++  change need + registeredPrimaryReserve ids N J ℓ ≤ reserve at pad
++  have base : 3 ≤ J := Nat.le_add_left 3 g
++  have top := (Nat.add_le_add_left (base.trans (first ℓ)) need).trans pad
++  exact ⟨top,by omega⟩
++
++#print axioms registered_primary_transit_guard
++
++/-- The actual second mean has enough room even if all four count
++factors have already been priced at beta plus eta. Charge four further
++crossings up to the full reserve without a second purchase. -/
++theorem registered_guarded_table_transit
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N g ℓ k m : ℕ)
++    (early rates : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
++    (count slots : ℕ) (pre : ℝ) (mass intensity shape frequency : ℝ≥0) :
++    let J := g+3
++    let K := registeredPrimaryReserve ids N J ℓ
++    let reserve := registeredPrimaryReserve ids N J (ℓ+1)
++    let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
++    let base := registeredReservedSeed det reserve
++    let P := registeredCalibratedStart (q:=q) tensor dual basis geometry k m early base d power
++    let raw := registeredPhysicalAtomsFrom geometry k m count slots base d power pre
++      mass intensity shape frequency
++    let actual := registeredFirstMovement raw
++    let costs := actual.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside k m
++    let C := (costs.primaryCount.loss:ℝ)
++    need+3 ≤ reserve ∧
++    ∀ r s : ℕ, r ≤ reserve → s ≤ ℓ+1 →
++      (K:ℝ)*P.β + (s:ℝ)*P.η + 4*(C*(P.β+P.η)+(r:ℝ)*P.β) ≤ 1/160 := by
++  intro J K reserve need base P raw actual costs C
++  have pad := (registered_primary_guard ids N J ℓ).2
++  change need + K ≤ reserve at pad
++  have elected : nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++      tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n) = P :=
++    (registered_physical_election_from (q:=q) tensor dual basis geometry k m count slots
++      base d power pre mass intensity shape frequency early rates).2.1
++  have amount : ((costs.mean 1).loss:ℝ) = (reserve:ℝ) :=
++    (congrArg (fun x : ℝ≥0 => (x:ℝ)) (registered_reserved_seed_loss det reserve)).trans
++      (NNReal.coe_natCast reserve)
++  have paid := registered_second_mean_four_counts (q:=q) (L:=L) (M:=M)
++    tensor dual basis k m (fun i => (rates i).buffered) costs
++  simp only [elected,amount] at paid
++  change (4*C+(reserve:ℝ))*(P.β+P.η) ≤ 1/160 at paid
++  have strict := (registered_reserved_spatial_loss (q:=q) tensor dual basis geometry k m
++    early det d power reserve).1
++  change (reserve:ℝ)*P.β < P.η at strict
++  have kfit : (K:ℝ) ≤ (reserve:ℝ) := Nat.cast_le.mpr ((Nat.le_add_left _ _).trans pad)
++  obtain ⟨room,depth⟩ := registered_primary_transit_guard ids N g ℓ
++  change need+3 ≤ reserve at room
++  change ℓ+1+6 ≤ reserve at depth
++  refine ⟨room,?_⟩
++  intro r s hr hs
++  have rfit : (r:ℝ) ≤ (reserve:ℝ) := Nat.cast_le.mpr hr
++  have sfit : (s:ℝ)+4 ≤ (reserve:ℝ) := by
++    exact_mod_cast (show s+4 ≤ reserve by omega)
++  linarith only [paid,strict,mul_le_mul_of_nonneg_right kfit P.beta_pos.le,
++    mul_le_mul_of_nonneg_right rfit P.beta_pos.le,mul_le_mul_of_nonneg_right sfit P.eta_pos.le]
++
++#print axioms registered_guarded_table_transit
++
+ /-- Combine the observed moments, the successive spectral losses and
+ the count loss in a single exponent, without bounding the length of
+ the chain by the count. -/
+@@ -74525,6 +74605,62 @@ theorem registered_primary_velocity_raise
+ 
+ #print axioms registered_primary_velocity_raise
+ 
++/-- The primary count has loss at least two. One copy of eta absorbs
++the whole extra transit and a second remains available to sum both bands. -/
++theorem registered_primary_transit_loss {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    (hn : 0 < n) (reserve : ℕ) (funded : (reserve:ℝ)*par.β < par.η)
++    (tags : ℕ) (sample shape freq chart : ℝ≥0) (N transit : ℕ) :
++    let count := primaryGridCountRate n tags 2 2
++    let high := registeredPrimaryWidthRate count sample shape freq chart N (transit+reserve)
++    let low := registeredPrimaryWidthRate count sample shape freq chart N transit
++    (high.loss:ℝ)*par.β + par.η ≤ (low.loss:ℝ)*(par.β+par.η) := by
++  intro count high low
++  have two : 2 ≤ (low.loss:ℝ) := by
++    change 2 ≤ (((n:ℝ≥0)*2 + transit : ℝ≥0):ℝ)
++    push_cast
++    have np : (1:ℝ) ≤ n := by exact_mod_cast Nat.succ_le_of_lt hn
++    linarith only [np,Nat.cast_nonneg transit (α:=ℝ)]
++  have lossEq : (high.loss:ℝ) = (low.loss:ℝ)+(reserve:ℝ) := by
++    change ((count.loss+((transit+reserve:ℕ):ℝ≥0):ℝ≥0):ℝ) =
++      ((count.loss+(transit:ℝ≥0):ℝ≥0):ℝ) + (reserve:ℝ)
++    simp only [Nat.cast_add,NNReal.coe_add,NNReal.coe_natCast,add_assoc]
++  rw [lossEq]
++  linarith only [funded,mul_le_mul_of_nonneg_right two par.eta_pos.le]
++
++#print axioms registered_primary_transit_loss
++
++/-- Transfer a raw physical observation across either band at the
++original count exponent. The coefficient still quotes the full order. -/
++theorem registered_primary_velocity_reserved
++    (site : Site) (U : Weight) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    (hn : 0 < n) (reserve : ℕ) (funded : (reserve:ℝ)*par.β < par.η)
++    {tags : ℕ} {sample shape freq chart : ℝ≥0} {N transit : ℕ}
++    {o : L} {z : Model} {ell : Pos}
++    (observed : site.observedVelocityWindow U o N ell
++      (registeredPrimaryWidthRate (primaryGridCountRate n tags 2 2)
++        sample shape freq chart N (transit+reserve)) par.β 0 z) :
++    site.observedVelocityWindow U o N ell
++      (registeredPrimaryWidthRate (primaryGridCountRate n tags 2 2)
++        sample shape freq chart N transit) (par.β+par.η) 0 z := by
++  let count := primaryGridCountRate n tags 2 2
++  let high := registeredPrimaryWidthRate count sample shape freq chart N (transit+reserve)
++  let low := registeredPrimaryWidthRate count sample shape freq chart N transit
++  have eq : high.coefficient = low.coefficient := rfl
++  have bound : (high.loss:ℝ)*par.β + par.η ≤ (low.loss:ℝ)*(par.β+par.η) :=
++    registered_primary_transit_loss par hn reserve funded tags sample shape freq chart N transit
++  obtain ⟨O,fee,op,here,inside,table,paid⟩ := observed
++  refine ⟨O,fee,op,here,inside,table,paid.nonneg,paid.bound.trans ?_⟩
++  change high.value site.amplitude site.δ par.β 0 ≤
++    low.value site.amplitude site.δ (par.β+par.η) 0
++  simp only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
++  rw [eq]
++  apply mul_le_mul_of_nonneg_left _ low.coefficient.property
++  apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
++  rw [neg_mul,neg_mul]
++  exact neg_le_neg ((le_add_of_nonneg_right par.eta_pos.le).trans bound)
++
++#print axioms registered_primary_velocity_reserved
++
+ end TwoBandPrices
+ 
+ section RegisteredGridSingle
+@@ -75625,6 +75761,53 @@ theorem registered_native_count_factor (nPos : 0<n) (C sheets slots : ℕ) :
+   rw [← mul_assoc]
+   exact mul_le_mul_of_nonneg_right (by exact_mod_cast tags) (zero_le _)
+ 
++/-- After transferring both source observations to the requested
++width, use the actual coarse tag allowance to join them. No further
++increase of the velocity exponent is needed. -/
++theorem registered_joined_reserved_width
++    (site : Site) (U : Fin 2 → Weight)
++    (other : Letter → M → ℝ) (wv : Fin 2 → Letter → ℝ)
++    (prior : ∀ t, Fin (U t).weight.count → FixedGaussianMaterial site)
++    (geom : ∀ t, Fin (U t).weight.count → L × Model × StrongDual ℝ Model)
++    (Q : ∀ t, MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister (prior t) other) (wv t)) (U t))
++    (older : ∀ t, ChargedPhaseLayout (Q t) (prior t) (geom t))
++    (named : ∀ t, (U t).label = sampledPrimaryLabel)
++    (zero : ∀ t, (U t).weight.mean = 0)
++    (o : L) (z : Model) (N : ℕ) (ell : Pos) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    (hn : 0 < n) (C sheets slots : ℕ) (sample shape freq chart : ℝ≥0) :
++    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2
++    let large := primaryGridCountRate n (registeredCoarseCount n C M L sheets*slots) 2 2
++    let raw := registeredPrimaryWidthRate count sample shape freq chart N 0
++    let total := registeredPrimaryWidthRate large sample shape freq chart N 0
++    (∀ t, (site.withMaterialPhases (chargedPhaseRegister (prior t) other) (wv t)).observedVelocityWindow
++      (U t) o N ell raw (par.β+par.η) 0 z) →
++    let W := registered_band_weight U
++    let I := Σ t : Fin 2, Fin (U t).weight.count
++    let read : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
++    let picked := fun a => geom (read a).1 (read a).2
++    ∀ (src : Fin W.weight.count → FixedGaussianMaterial site) (wave : Letter → ℝ),
++      let A := site.withMaterialPhases (chargedPhaseRegister src other) wave
++      ∀ P : MixedPrimaryCover A W, ChargedPhaseLayout P src picked →
++        (∀ a, wave (Sum.inl a.val) = wv (read a).1 (Sum.inl (read a).2.val)) →
++        A.observedVelocityWindow W o N ell total (par.β+par.η) 0 z := by
++  intro count large raw total observed
++  have factor : 2*count.coefficient ≤ large.coefficient :=
++    registered_native_count_factor (M:=M) (L:=L) hn C sheets slots
++  have coeff : 2*raw.coefficient ≤ total.coefficient := by
++    let unit := chart*(sample*shape*(1+(2:ℝ≥0)^N*freq))
++    change 2*(count.coefficient*unit) ≤ large.coefficient*unit
++    rw [← mul_assoc]
++    exact mul_le_mul_of_nonneg_right factor (zero_le _)
++  have loss : raw.loss ≤ total.loss := le_rfl
++  intro W I read picked src wave A P layout waves
++  have joined := registered_joined_at_rate site U other wv prior geom Q older named zero o z N ell
++    raw (par.β+par.η) 0 total (add_nonneg par.beta_pos.le par.eta_pos.le) le_rfl coeff loss
++    observed src wave P layout waves
++  rw [add_zero] at joined
++  exact joined
++
++#print axioms registered_joined_reserved_width
++
+ variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M→L}
+   {tensor : S≃ₗ[ℝ] SymmetricSquare Model} {metric : S≃L[ℝ] StrongDual ℝ S} {H : L→Type*}
+   {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
+@@ -91000,6 +91183,37 @@ theorem RegisteredHermiteBudget.primary_width
+ 
+ #print axioms RegisteredHermiteBudget.primary_width
+ 
++/-- At either receiving width the full velocity coefficient stays in
++the constant, while all four velocity powers, moments and spectral
++losses fit within the same purchased exponent. -/
++theorem RegisteredHermiteBudget.velocity_product
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {N J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids N J ℓ par d power a material degree)
++    (tags : ℕ) (sample shape freq chart : ℝ≥0) (r s : ℕ) (hs : s ≤ ℓ+1)
++    (R : Fin (ℓ+1) → ℝ) (p : Fin (ℓ+1) → ℕ) (h H δ : ℝ)
++    (hp : 0 < h) (small : h ≤ 1) (hn : 0 ≤ H) (one : ∀ i, 1 ≤ R i)
++    (orders : ∀ i, p i ≤ (registeredPrimaryRectangles ids N J ℓ i).sup Prod.fst)
++    (step : ∀ i, ∀ b : ℕ, (R i)^b ≤ H^b*h^(-((b:ℝ)*par.β))) :
++    let rate := registeredPrimaryWidthRate (primaryGridCountRate n tags 2 2)
++      sample shape freq chart r 0
++    (∏ i, (R i)^(p i))*(h^(-par.η))^s*(rate.value h δ (par.β+par.η) 0)^4 ≤
++      H^(registeredPrimaryReserve ids N J ℓ)*h^(-(1:ℝ)/160)*(rate.coefficient:ℝ)^4 := by
++  intro rate
++  have moments := registered_slot_product_joint (registeredPrimaryRectangles ids N J ℓ) R p h H
++    par.β par.η (rate.loss:ℝ) s hp small hn one orders step
++    (paid.primary_width tags sample shape freq chart r s hs)
++  have vel : (rate.value h δ (par.β+par.η) 0)^4 =
++      (rate.coefficient:ℝ)^4*h^(-(4*(rate.loss:ℝ)*(par.β+par.η))) := by
++    simp only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
++    rw [mul_pow,← Real.rpow_mul_natCast hp.le]
++    rw [show -(rate.loss:ℝ)*(par.β+par.η)*((4:ℕ):ℝ) =
++      -(4*(rate.loss:ℝ)*(par.β+par.η)) by push_cast; ring]
++  rw [vel,mul_comm ((rate.coefficient:ℝ)^4),← mul_assoc]
++  exact mul_le_mul_of_nonneg_right moments (pow_nonneg rate.coefficient.property 4)
++
++#print axioms RegisteredHermiteBudget.velocity_product
++
+ /-- The integral observation for the auxiliary block covers the Hermite
+ request and the spare derivative, with the whole original margin. -/
+ theorem RegisteredHermiteBudget.integral_observation
+@@ -91458,7 +91672,7 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionRows
+                         observed.observedVelocityWindow U o (quarticFeedbackSourceOrder grade depth j) v cost.primary (par.β+par.η) 0 z)
+                       (∀ a transit : ℕ, ∀ y : ℝ,
+                         (y = blockExponent stage ∨ y = blockExponent stage+2*par.β) →
+-                        (a ≤ transit ∨ (transit = 0 ∧ y = x)) →
++                        (a ≤ transit + spatialLoss stage ∨ (transit = 0 ∧ y = x)) →
+                         let chartFee := returnedVelocityChartPrice
+                           (atlas.returnedVelocityTransition geometry.window geometry.closed geometry.inside a) a
+                         let tariff := registeredReturnTariff a (signal (a+1)) value (Kright/α)
+@@ -92003,10 +92217,23 @@ theorem RegisteredRadialData.actual_kept_palette_room_row_orders (retainRows : B
+         newCover,newLayout,newReach,nodes,active,paidCount,budgetLoss,oneBase,roots,?_⟩
+       · intro a transit y bandY mode chartFee tariff rawCost o z hz v₁
+         obtain ⟨prior,Q,_,_,oldLayout,_,highVelocity⟩ := allOrders a
+-        exact registered_primary_velocity_raise observed U par.eta_pos.le
+-          (registered_same_primary_velocity site U other wave₁ src prior geo
+-            newCover Q newLayout.1 oldLayout.1 rfl rfl
+-            (highVelocity a le_rfl chartFee le_rfl y bandY transit mode o z hz))
++        rcases mode with fits | same
++        · have reserved : (spatialLoss stage:ℝ)*par.β < par.η :=
++            (registered_reserved_spatial_loss (q:=criticalDim n-n)
++              (registeredMaterialTensor n) dual basis geometry stage
++              (Checks.outputGrade (blockExponent (stage+1))) (early stage)
++              (det stage) d power (spatialLoss stage)).1
++          exact registered_primary_velocity_reserved observed U par
++            ((by decide : 0 < 7).trans_le data.h7) (spatialLoss stage) reserved
++            (transit:=transit)
++            (registered_same_primary_velocity site U other wave₁ src prior geo
++              newCover Q newLayout.1 oldLayout.1 rfl rfl
++              (highVelocity a le_rfl chartFee le_rfl y bandY
++                (transit+spatialLoss stage) (Or.inl fits) o z hz))
++        · exact registered_primary_velocity_raise observed U par.eta_pos.le
++            (registered_same_primary_velocity site U other wave₁ src prior geo
++              newCover Q newLayout.1 oldLayout.1 rfl rfl
++              (highVelocity a le_rfl chartFee le_rfl y bandY transit (Or.inr same) o z hz))
+       intro o
+       obtain ⟨box,enough,inside,contained,grids⟩ := origins o
+       refine ⟨box,enough,?_⟩
