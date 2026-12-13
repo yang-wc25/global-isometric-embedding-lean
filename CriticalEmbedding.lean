@@ -81930,6 +81930,116 @@ theorem registered_harmonic_paid_slack
 #print axioms registered_harmonic_native_transport
 #print axioms registered_harmonic_paid_slack
 
+
+/-- The affine clock compares every derivative width with the squared
+profile width. The sum over the requested orders is fixed by the atlas. -/
+private theorem registered_transport_squared_window {T δ d C B a : ℝ} {m : ℕ}
+    (tr : 0 ≤ T) (pos : 0 < d) (width : δ ≤ 2*d) (nn : 0 ≤ C)
+    (small : C ≤ B*a) {k : ℕ} (le : k ≤ m) :
+    packetTransportPrice T k * ((max 1 (δ/d))^k*C) ≤
+      (forcingTransitionPrice T m * (2:ℝ)^m * B) * a := by
+  have nonneg (q : ℕ) : 0 ≤ packetTransportPrice T q := by
+    unfold packetTransportPrice
+    positivity
+  have trans : packetTransportPrice T k ≤ forcingTransitionPrice T m :=
+    Finset.single_le_sum (f:=packetTransportPrice T) (fun i _ => nonneg i)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le le))
+  have up : max 1 (δ/d) ≤ 2 := max_le (by norm_num) ((div_le_iff₀ pos).2 width)
+  have change := (pow_le_pow_left₀ (zero_le_one.trans (le_max_left (1:ℝ) (δ/d))) up k).trans
+    (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) le)
+  apply (mul_le_mul trans (mul_le_mul change small nn (by positivity))
+    (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) nn)
+    ((nonneg k).trans trans)).trans_eq
+  ring
+
+/-- Combine the ordinary slot error with the two estimates on the same
+placed fields. The output is the positive harmonic used by the grid.
+The seed charge for the pair is common to all cells at this order. -/
+theorem registered_affine_slot_bounds
+    (site : MixedPhysicalSite κ «ι» n M) (r : «ι») (m : ℕ) (i : Fin 3)
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (l : κ) (h : ℤ) (lo : 1 ≤ h) (hi : h ≤ 4)
+    (rows : (X → StrongDual ℝ S) × (X → StrongDual ℝ S))
+    (Ω Z K sample : Set X) (W : Set M) (χ : X → ℝ) (U V : M → Y) (v : Pos)
+    (incoming : ForcingSeedRate) (τ extra seed unit nativeUnit fixed pairCap errCap : ℝ)
+    (low high bound decay C : ℝ) (err : X → ChartForm X) :
+    let e := site.chart r
+    let T := site.transition m
+    let s := Finsupp.single l h
+    let wave := site.wavelength r
+    let phase := materialIntegerPhase s (site.phase r) wave
+    let limit := incoming.value site.amplitude site.δ τ i.val * site.amplitude^(-extra)
+    let growth := (incoming.loss:ℝ)*τ + extra + (i.succ.val:ℝ)*site.exponent/2
+    let width : Pos := ⟨(v:ℝ)^2,pow_pos v.property 2⟩
+    IsOpen Ω → sample ⊆ Ω → Ω ⊆ e.target → K ∩ sample ⊆ Z →
+    e.symm '' tsupport χ ⊆ W → W ⊆ e.symm '' sample → W ⊆ site.window r →
+    site.δ ≤ wave l → (v:ℝ) = registeredHarmonicScale (wave l) h →
+    0 ≤ seed → seed ≤ limit → 0 ≤ pairCap → unit ≤ pairCap →
+    0 ≤ fixed → packetTransitionPrice T (m+2)*nativeUnit ≤ fixed →
+    8*(incoming.coefficient:ℝ)*fixed ≤ bound →
+    forcingTransitionPrice T m * (2:ℝ)^m * errCap ≤ bound →
+    0 ≤ C → C ≤ errCap * site.amplitude^decay →
+    ContDiffOn ℝ ∞ err Ω →
+    (∀ x ∈ Ω, ∀ u w : X, quarticPacketComponent e u w
+      (linearStrain (I:=IM) site.σ site.reference U) x -
+      (phase x * integerReturnPrincipal j rows u w x).re = err x u w) →
+    (∀ q ≤ m, ∀ u w : X, ForcingJet q width Ω Ω (fun x => err x u w) (C*‖u‖*‖w‖)) →
+    (∃ P : QuarticModeField n M, P.realField = U ∧ P.imagField = V ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ e.symm '' tsupport χ ∧
+      ∀ window₀ ⊆ Ω, K ∩ window₀ ⊆ Z →
+        RegisteredHarmonicPairJet site m low high (seed*unit) r Ω window₀ s P ∧
+        ∃ fee : ℝ, 0 ≤ fee ∧ (v:ℝ)^3*fee ≤ seed*nativeUnit ∧
+        ∀ z ∈ window₀, NativePacketBound e z (m+2) site.δ P.realField fee ∧
+          NativePacketBound e z (m+2) site.δ P.imagField fee) →
+    ∃ (P : QuarticModeField n M) (freq : ℝ), freq ≠ 0 ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ W ∧
+      RegisteredHarmonicPairJet site m low high (limit*pairCap) r Ω sample s P ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+      IsOpen Ω ∧ sample ⊆ Ω ∧ Ω ⊆ e.target ∧ W ⊆ e.symm '' sample ∧ W ⊆ site.window r ∧
+      ∃ (d : Pos) (C D₀ : ℝ) (err : X → ChartForm X), 0 ≤ C ∧
+        ContDiffOn ℝ ∞ err Ω ∧
+        (∀ x ∈ Ω, ∀ u w : X, quarticPacketComponent e u w
+          (linearStrain (I:=IM) site.σ site.reference P.realField) x -
+          (phase x * integerReturnPrincipal j rows u w x).re = err x u w) ∧
+        (∀ q ≤ m, ∀ u w : X, ForcingJet q d Ω sample (fun x => err x u w) (C*‖u‖*‖w‖)) ∧
+        (∀ x ∈ sample, NativePacketBound e x (m+2) site.δ P.realField D₀ ∧
+          NativePacketBound e x (m+2) site.δ P.imagField D₀) ∧
+        packetTransitionPrice T (m+2)*D₀ ≤ bound*site.amplitude^(-growth-site.exponent*(i.succ.val:ℝ)) ∧
+        ∀ k ≤ m, packetTransportPrice T k * ((max 1 (site.δ/(d:ℝ)))^k*C) ≤ bound*site.amplitude^decay := by
+  intro e T s wave phase limit growth width op sub target held inside cover window
+    increment scale ns paid hp pairBound nf cap move travel nn price reg actual jets fields
+  obtain ⟨P,real,_,smooth,placed,get⟩ := fields
+  obtain ⟨home,D₀,nd,native,packet⟩ := get sample sub held
+  have pos : 0 < wave l :=
+    (Real.rpow_pos_of_pos site.positive site.exponent).trans_le increment
+  have hr : (0:ℝ) < (h:ℝ) := by exact_mod_cast (show 0 < h by omega)
+  have narrow : site.δ ≤ 2*(v:ℝ)^2 := by
+    have four : (h:ℝ) ≤ 4 := by exact_mod_cast hi
+    rw [scale,registeredHarmonicScale,Real.sq_sqrt (by positivity),← mul_div_assoc]
+    exact increment.trans ((le_div_iff₀ hr).mpr
+      ((mul_le_mul_of_nonneg_left four pos.le).trans_eq (by ring)))
+  have tr : 0 ≤ T := zero_le_one.trans
+    (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside m).1
+  refine ⟨P,wave l,pos.ne',placed.trans inside,?_,smooth,op,sub,target,cover,window,
+    width,C,D₀,err,nn,reg,?_,?_,packet,?_,?_⟩
+  · obtain ⟨x,d,p,band,span,left,right,cost⟩ := home
+    exact ⟨x,d,p,band,span,left,right,cost.trans ((mul_le_mul_of_nonneg_left pairBound ns).trans
+      (mul_le_mul_of_nonneg_right paid hp))⟩
+  · rw [real]
+    exact actual
+  · intro q hq u w
+    have jet := jets q hq u w
+    exact ⟨jet.smooth,jet.budget.1,jet.budget.2.1,fun k hk z hz => jet.budget.2.2 k hk z (sub hz)⟩
+  · have nt : 0 ≤ packetTransitionPrice T (m+2) := by unfold packetTransitionPrice; positivity
+    exact (registered_harmonic_native_transport (e:=site.exponent) (τ:=τ) (extra:=extra)
+      (i:=i.val) (d:=v) incoming site.positive narrow ns paid nd native nt nf cap).trans
+        (mul_le_mul_of_nonneg_right move (Real.rpow_nonneg site.positive.le _))
+  · intro k hk
+    exact (registered_transport_squared_window tr width.property narrow nn price hk).trans
+      (mul_le_mul_of_nonneg_right travel (Real.rpow_nonneg site.positive.le _))
+
+#print axioms registered_affine_slot_bounds
+
 #print axioms exists_registered_affine_window_fields
 
 #print axioms exists_registered_rotating_window
