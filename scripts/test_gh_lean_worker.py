@@ -2,6 +2,7 @@
 import shutil
 import subprocess
 import unittest
+from copy import deepcopy
 from unittest.mock import patch
 
 import gh_lean_worker as worker
@@ -36,6 +37,69 @@ class RotationTests(unittest.TestCase):
         actions = [(c.args[0], c.args[1].split("/")[-1]) for c in api.call_args_list]
         self.assertEqual(actions, [("PATCH", "11"), ("PATCH", "12"), ("DELETE", "9")])
         self.assertEqual(api.call_args_list[0].args[2], {"name": "cache.previous-11"})
+
+
+class QueueTests(unittest.TestCase):
+    def setUp(self):
+        self.sha = "a" * 40
+        self.command = f"/lean-final {self.sha} CriticalEmbedding.finalProof"
+        self.event = dict(action="edited", sender=dict(id=7), repository=dict(owner=dict(id=7)),
+                          issue=dict(number=217, body="Header\n" + self.command),
+                          changes={"body": {"from": "Header"}})
+
+    def test_owner_body_only(self):
+        req = worker.final_request(self.event)
+        self.assertEqual(req["targets"], ["CriticalEmbedding"])
+        self.assertEqual(req["ref"], self.sha)
+        self.assertEqual(req["axioms"], ["CriticalEmbedding.finalProof"])
+        worker.event_request(self.event, req, "issues")
+        for key, value in [("sender", dict(id=42)), ("action", "opened"),
+                           ("issue", dict(number=592, body=self.command)),
+                           ("changes", {}), ("changes", {"body": {"from": self.command}}),
+                           ("issue", dict(number=217, body=self.command + "\n" + self.command))]:
+            self.assertIsNone(worker.final_request(dict(self.event, **{key: value})))
+
+    def test_reject_invalid_or_replaced_proof(self):
+        for text in [self.command.replace(self.sha, "main"),
+                     self.command.replace("finalProof", "PrescribedMetricTarget"),
+                     self.command + " Other", self.command + "#"]:
+            ev = deepcopy(self.event)
+            ev["issue"]["body"] = text
+            with self.assertRaises(ValueError):
+                worker.final_request(ev)
+        req = worker.final_request(self.event)
+        with self.assertRaises(ValueError):
+            worker.event_request(self.event, dict(req, axioms=["Other"]), "issues")
+        for kind in ("issue_comment", "workflow_dispatch"):
+            with self.assertRaises(ValueError):
+                worker.event_request({}, req, kind)
+            worker.event_request({}, {"targets": ["CriticalEmbedding.A"]}, kind)
+
+    @patch.object(worker, "run_cmd")
+    @patch.object(worker, "resolve_commit")
+    def test_matching_checkout_and_main(self, resolve, run):
+        resolve.return_value = self.sha
+        run.return_value = (0, self.sha + "\n", "")
+        self.assertEqual(worker.require_current_main(".", self.sha), self.sha)
+        resolve.assert_called_once_with(".", "origin/main")
+        for remote, local in [("b"*40, self.sha), (self.sha, "c"*40)]:
+            resolve.return_value = remote
+            run.return_value = (0, local, "")
+            with self.assertRaises(RuntimeError):
+                worker.require_current_main(".", self.sha)
+
+    def test_final_log_shape(self):
+        decl = "CriticalEmbedding.finalProof"
+        log = f"'{decl}' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        steps = [dict(cmd="lake build CriticalEmbedding", output="Build completed successfully"),
+                 dict(cmd="lake env lean /tmp/gh_axiom_query.lean",
+                      output=log + "verified unconditional PrescribedMetricTarget")]
+        self.assertIsNone(worker.verify_output(steps, [decl], True))
+        for key, value in [("cmd", "lake build +CriticalEmbedding"), ("output", "partial"),
+                           ("output", "uses `sorry`\nBuild completed successfully")]:
+            bad = deepcopy(steps)
+            bad[0][key] = value
+            self.assertTrue(worker.verify_output(bad, [decl], True))
 
 
 class ReceiptTests(unittest.TestCase):
