@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianReadTable
 import CriticalEmbedding.Coefficients.NativeElectedGaussianHistory
 import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 
@@ -116,17 +117,6 @@ local notation "Units" B => movingUnitStressMarks D raw z m ρ sf θ d ds ε δ 
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
 local notation "Gaussian" B imm q sign y => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
-
-/-- The original installed table may be read at any incoming pulse, without changing the
-rotation when terminal derivatives are subsequently requested. -/
-def OriginalGaussianReads {B : M×ℝ → Arr}
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
-    (q : Parameter) : Prop :=
-  ∀ (ratios : Fin D.beforePulse → ℝ) (p t cost : ℝ) (pulse : M → Time),
-    let H := Hdebit ε ratios p t cost
-    let T := Tread B spray q pulse
-    T.RowSeparation H ∧ T.install H=H ∧
-      ∀ A x (v w : TangentSpace IM x),T.meanValue H A x v w=H.family A x v w
 
 local notation "Reads" spray q => OriginalGaussianReads (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
   (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (χ := χ)
