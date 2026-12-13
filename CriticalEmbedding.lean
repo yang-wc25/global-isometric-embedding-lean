@@ -69835,6 +69835,113 @@ end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
 noncomputable section
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence CriticalEmbedding.Correction.IntegerCarriers
+
+/-- The excess power needed to absorb both the number of occupied
+harmonics and the common coefficient of their transported jets. The
+index is the output order, so a quadratic return uses index one. -/
+def registeredHarmonicSlack (i : Fin 4) (e loss growth decay : ℝ) : ℝ :=
+  min (((i.val:ℝ)*e)/2+1/40-loss-growth)
+    (((i.val:ℝ)+1)/2+decay-loss-(2+1/8))
+
+private theorem registered_harmonic_discount
+    {a coeff bound loss gap rate goal : ℝ} {count k : ℕ}
+    (positive : 0 < a) (small : a ≤ 1) (nonneg : 0 ≤ bound)
+    (card : (count:ℝ) ≤ coeff*a^(-loss))
+    (strict : 0 < gap)
+    (tiny : a ≤ registeredQuadraticCeiling (coeff*bound) gap)
+    (margin : goal+gap ≤ ((k:ℝ)+1)/2+rate-loss) :
+    (count:ℝ)*((Real.sqrt a)^(k+1)*(bound*a^rate)) ≤ a^goal := by
+  have root : (Real.sqrt a)^(k+1) = a^(((k:ℝ)+1)/2) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast positive.le]
+    push_cast
+    congr 1
+    ring
+  rw [root]
+  calc
+    _ ≤ coeff*a^(-loss)*(a^(((k:ℝ)+1)/2)*(bound*a^rate)) :=
+      mul_le_mul_of_nonneg_right card (by positivity)
+    _ = (coeff*bound)*a^(((k:ℝ)+1)/2+rate-loss) := by
+      rw [sub_eq_add_neg, Real.rpow_add positive, Real.rpow_add positive]
+      ring
+    _ ≤ a^goal := registered_quadratic_discount positive small strict tiny margin
+
+/-- Only cells meeting the observation enter the bill. The same price
+works for both signs of every retained one-letter harmonic. -/
+theorem registered_harmonic_mode_bill
+    {κ idx Cut M : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    {L : MixedPhysicalSite κ idx n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum L U V Z i Cut)
+    (data : QuarticComponentData n idx G.count) (m : ℕ)
+    (cells : idx → CriticalEmbedding.E n → Finset Cut)
+    (mult : ℕ) (palette bound loss growth decay : ℝ)
+    (hpal : 0 ≤ palette) (hb : 0 ≤ bound)
+    (strict : 0 < registeredHarmonicSlack i.succ L.exponent loss growth decay)
+    (tiny : L.amplitude ≤ registeredQuadraticCeiling ((mult*8*palette)*bound)
+      (registeredHarmonicSlack i.succ L.exponent loss growth decay))
+    (geometry : ∀ b z, z ∈ L.obs b → (cells b z).card ≤ mult ∧
+      ∀ c ∈ cells b z, ((G.palette c).card:ℝ) ≤ palette*L.amplitude^(-loss))
+    (outside : ∀ b z, z ∈ L.obs b → ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      mixedGridCell G.labels a ∉ cells b z →
+      data.packetValue b z a = 0 ∧ ∀ k ≤ m, data.packetError b z k a = 0)
+    (inside : ∀ b z, z ∈ L.obs b → ∀ a, (mixedGridLabel G.labels a).support.card ≤ 1 →
+      mixedGridCell G.labels a ∈ cells b z →
+      data.packetValue b z a ≤ bound*L.amplitude^(-growth-L.exponent*(i.succ.val:ℝ)) ∧
+      ∀ k ≤ m, data.packetError b z k a ≤ bound*L.amplitude^decay) :
+    quarticModeBill L i.succ m data (fun a => (mixedGridLabel G.labels a).support.card ≤ 1) := by
+  classical
+  apply quarticModeBill_of_active_prices
+  intro b z hz
+  let keep := fun a => (mixedGridLabel G.labels a).support.card ≤ 1
+  let A := Finset.univ.filter (fun a => keep a ∧ mixedGridCell G.labels a ∈ cells b z)
+  have sub : ∀ a ∈ A, keep a := fun _ ha => (Finset.mem_filter.mp ha).2.1
+  have placed : ∀ a ∈ A, mixedGridCell G.labels a ∈ cells b z :=
+    fun _ ha => (Finset.mem_filter.mp ha).2.2
+  have pos := L.positive
+  have count : (A.card:ℝ) ≤ (mult*8*palette)*L.amplitude^(-loss) := by
+    have c := G.harmonic_count A (cells b z) sub placed
+    have card : ((cells b z).card:ℝ) ≤ (mult:ℝ) := by exact_mod_cast (geometry b z hz).1
+    calc
+      _ ≤ ((∑ t ∈ cells b z, 8 * (G.palette t).card : ℕ):ℝ) := by exact_mod_cast c
+      _ ≤ ∑ _t ∈ cells b z, 8 * (palette*L.amplitude^(-loss)) := by
+        push_cast
+        exact Finset.sum_le_sum fun t ht =>
+          mul_le_mul_of_nonneg_left ((geometry b z hz).2 t ht) (by norm_num)
+      _ = ((cells b z).card:ℝ) * (8*(palette*L.amplitude^(-loss))) := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ (mult:ℝ) * (8*(palette*L.amplitude^(-loss))) := by gcongr
+      _ = _ := by ring
+  let scale := (Real.sqrt L.amplitude)^(i.succ.val+1)
+  have sp : 0 ≤ scale := by unfold scale; positivity
+  refine ⟨A,A.card,scale*(bound*L.amplitude^(-growth-L.exponent*(i.succ.val:ℝ))),
+    scale*(bound*L.amplitude^decay),sub,le_rfl,?_,?_,by positivity,by positivity,?_,?_⟩
+  · intro a ha na
+    exact outside b z hz a ha (fun h => na (Finset.mem_filter.mpr ⟨Finset.mem_univ _,ha,h⟩))
+  · intro a ha
+    have h := inside b z hz a (sub a ha) (placed a ha)
+    exact ⟨mul_le_mul_of_nonneg_left h.1 sp,fun k hk => mul_le_mul_of_nonneg_left (h.2 k hk) sp⟩
+  · unfold MixedPhysicalSite.δ
+    rw [← Real.rpow_mul pos.le, ← Real.rpow_add pos]
+    refine registered_harmonic_discount pos L.small hb count strict tiny ?_
+    unfold registeredHarmonicSlack
+    linarith only [min_le_left ((i.succ.val:ℝ)*L.exponent/2+1/40-loss-growth)
+      (((i.succ.val:ℝ)+1)/2+decay-loss-(2+1/8))]
+  · refine registered_harmonic_discount pos L.small hb count strict tiny ?_
+    unfold registeredHarmonicSlack
+    linarith only [min_le_right ((i.succ.val:ℝ)*L.exponent/2+1/40-loss-growth)
+      (((i.succ.val:ℝ)+1)/2+decay-loss-(2+1/8))]
+
+#print axioms registered_harmonic_mode_bill
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
