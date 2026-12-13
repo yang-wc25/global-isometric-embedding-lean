@@ -1,0 +1,948 @@
+diff --git a/CriticalEmbedding/Feedback/FundedSlopeComparison.lean b/CriticalEmbedding/Feedback/FundedSlopeComparison.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedSlopeComparison.lean
+@@ -0,0 +1,95 @@
++import CriticalEmbedding.Feedback.FundedShapeComparison
++import CriticalEmbedding.Feedback.FundedShapeMotion
++import CriticalEmbedding.Feedback.FundedSlopeWindow
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open CriticalEmbedding.Phase1
++open Endpoint NewBatch09 Smoothing Installation Installation.FirstJetClass
++open Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open Correction.Phase1 Correction.IntegerCarriers
++open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
++
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 3200000
++
++variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++  {I : Type*} [Fintype I] {P : I → ℝ} {J : ℕ} {U Z : Set (CriticalEmbedding.E n)}
++  {μ β H : ℝ}
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "Slots" => (Fin n × Fin n)
++variable {f g : X → Y} {x : X}
++
++/-- Pay the old normal term without changing the domain of the updated map.
++The remaining high price is the one attached to the actual smoothing order. -/
++theorem FundedShapeComparison.undivided
++    (l : I) (paid : FundedShapeComparison J U μ β f g (P l) H)
++    (low : FundedShapeLow U Z μ f g) (op : IsOpen U) (hx : x ∈ U) (hz : x ∈ Z)
++    (hp : 0 < μ) (one : 1 ≤ J) (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1) :
++    ‖nativeSecondFormArray g x‖ ≤ Real.sqrt μ + μ * (H + 1/96) := by
++  have val := paid.divided low op hx hz
++  calc
++    _ = ‖μ • (μ⁻¹ • nativeSecondFormArray g x)‖ := by
++      rw [smul_smul,mul_inv_cancel₀ hp.ne',one_smul]
++    _ = μ * ‖μ⁻¹ • nativeSecondFormArray g x‖ := by
++      rw [norm_smul,Real.norm_eq_abs,abs_of_pos hp]
++    _ ≤ μ * (P l + H + 1/96) := mul_le_mul_of_nonneg_left val hp.le
++    _ = μ * P l + μ * (H + 1/96) := by rw [add_assoc,mul_add]
++    _ ≤ _ := add_le_add (funded_room_sqrt_price hp one cheap l) le_rfl
++
++/-- A frozen scalar shape test uses exactly the corresponding two basis vectors. -/
++theorem funded_slope_slot_norm (μ : ℝ) (g : X → Y) (x : X) (b : Slots) :
++    ‖fundedShapeSlot μ g x b‖ ≤
++      ‖μ⁻¹ • nativeSecondFormArray g x‖ * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖ := by
++  let B := μ⁻¹ • nativeSecondFormArray g x
++  let u := nativeSlotBasis n b.1
++  let v := nativeSlotBasis n b.2
++  change ‖innerSL ℝ (B u v)‖ ≤ ‖B‖ * ‖u‖ * ‖v‖
++  rw [innerSL_apply_norm]
++  exact ((B u).le_opNorm v).trans
++    (mul_le_mul_of_nonneg_right (B.le_opNorm u) (norm_nonneg _))
++
++/-- No smoothness of the slot field is required because it is frozen at x.
++The evaluation point z of the aggregate operator may be in another chart. -/
++theorem funded_slope_shape_jet (μ : ℝ) (g : X → Y) (x : X) (b : Slots)
++    (A : X → V →L[ℝ] Y) (z : X) (i : ℕ) :
++    fundedShapeJet (fundedShapeSlot μ g x b) A z i ≤
++      ‖μ⁻¹ • nativeSecondFormArray g x‖ * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖ *
++        ‖iteratedFDeriv ℝ i A z‖ := by
++  let slot := fundedShapeSlot μ g x b
++  let L := (ContinuousLinearMap.compL ℝ V Y ℝ) slot
++  have bound : ‖L‖ ≤ ‖slot‖ :=
++    ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun v ↦ slot.opNorm_comp_le v)
++  exact (L.norm_compContinuousMultilinearMap_le (iteratedFDeriv ℝ i A z)).trans
++    (mul_le_mul_of_nonneg_right (bound.trans (funded_slope_slot_norm μ g x b)) (norm_nonneg _))
++
++/-- A single posted power bound charges all orders of the frozen test.
++The factor still owed by the high update is linear in the actual slope. -/
++theorem FundedShapeComparison.slope_jet
++    (l : I) (paid : FundedShapeComparison J U μ β f g (P l) H)
++    (low : FundedShapeLow U Z μ f g) (op : IsOpen U) (hx : x ∈ U) (hz : x ∈ Z)
++    (hp : 0 < μ) (one : 1 ≤ J) (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1)
++    (b : Slots) (A : X → V →L[ℝ] Y) (z : X) (i : ℕ) :
++    μ * fundedShapeJet (fundedShapeSlot μ g x b) A z i ≤
++      (Real.sqrt μ + μ * (H + 1/96)) * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖ *
++        ‖iteratedFDeriv ℝ i A z‖ := by
++  have base : μ * ‖μ⁻¹ • nativeSecondFormArray g x‖ ≤ Real.sqrt μ + μ * (H + 1/96) := by
++    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hp),← mul_assoc,
++      mul_inv_cancel₀ hp.ne',one_mul]
++    exact FundedShapeComparison.undivided l paid low op hx hz hp one cheap
++  refine (mul_le_mul_of_nonneg_left (funded_slope_shape_jet μ g x b A z i) hp.le).trans ?_
++  rw [← mul_assoc,← mul_assoc,← mul_assoc]
++  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
++    (mul_le_mul_of_nonneg_right base (norm_nonneg _)) (norm_nonneg _)) (norm_nonneg _)
++
++#print axioms FundedShapeComparison.undivided
++#print axioms funded_slope_slot_norm
++#print axioms funded_slope_shape_jet
++#print axioms FundedShapeComparison.slope_jet
++
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedShapeProjection.lean b/CriticalEmbedding/Feedback/FundedShapeProjection.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedShapeProjection.lean
+@@ -0,0 +1,117 @@
++import CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge
++import CriticalEmbedding.Feedback.FundedShapeComparison
++import CriticalEmbedding.Feedback.FundedNormalTangent
++import CriticalEmbedding.Feedback.FundedSumNormal
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Filter Function Manifold IsManifold Bundle
++open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Endpoint NewBatch09 Smoothing Installation Installation.FirstJetClass
++open Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.Phase1
++open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
++
++section FundedShapeProjection
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4400000
++set_option synthInstance.maxHeartbeats 200000
++
++variable {n J : ℕ}
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "IY" => 𝓘(ℝ,Y)
++
++def fundedShapeProjection (f : X → Y) (y : X) : Y →L[ℝ] Y :=
++  (firstJetNormal (fderiv ℝ f y)).starProjection
++
++/-- The two genuine projectors are measured at the same point, with
++the same slope. Their prices involve no negative power of that slope. -/
++theorem FundedShapeComparison.projection
++    {U Z : Set X} {μ β P H α : ℝ} {f g : X → Y}
++    (paid : FundedShapeComparison J U μ β f g P H)
++    (low : FundedShapeLow U Z μ f g) (op : IsOpen U)
++    (fi : ∀ y ∈ U, Injective (fderiv ℝ f y))
++    (gi : ∀ y ∈ U, Injective (fderiv ℝ g y))
++    {x : X} (hx : x ∈ U) (hz : x ∈ Z) (ha : 0 < α)
++    (old : ∀ v, α * ‖v‖ ≤ ‖fderiv ℝ f x v‖)
++    (new : ∀ v, α * ‖v‖ ≤ ‖fderiv ℝ g x v‖) :
++    ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x‖ ≤ (2/α)*P ∧
++    ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection g) x‖ ≤ (2/α)*(P+H+1/96) := by
++  have base : ‖μ⁻¹ • nativeSecondFormArray f x‖ ≤ P := by
++    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
++      paid.2.2.1.2.2 0 (Nat.zero_le J) x hx
++  have factor : 0 ≤ 2/α := by positivity
++  exact ⟨(norm_divided_native_normal_projection_derivative_le f op low.original fi x hx α μ ha old).trans
++    (mul_le_mul_of_nonneg_left base factor),
++    (norm_divided_native_normal_projection_derivative_le g op low.comparison gi x hx α μ ha new).trans
++    (mul_le_mul_of_nonneg_left (paid.divided low op hx hz) factor)⟩
++
++variable {κ idx M : Type*} [TopologicalSpace M] [ChartedSpace X M]
++  [IsManifold IM ∞ M] [Fintype idx] [DecidableEq κ] [T2Space M] [CompactSpace M]
++
++/-- The first-array data used on both sides of the projection estimate
++are already present on the original correction order, with the chart
++and iteration state fixed. -/
++theorem PhysicalCorrectionOrderAt.funded_shape_geometry
++    {ag : BufferedScalarAtlas idx n M} (blocks : PhysicalTransferBlocks ag)
++    {metric : Reference.Draft.Metric n M} {F : M → Y} (smooth : ContMDiff IM IY ∞ F)
++    {μ L α guard : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
++    {c : idx → X} {s : {v : ℝ // 0 < v}} (hs : (s:ℝ) ≤ 1)
++    {r order : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
++    (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag κ)
++    (source : PhysicalCorrectionOrderAt ag c s blocks.block metric F μ L α guard r order p)
++    (a : idx) {U : Set X} (inside : U ⊆ (ag.nativeCharts c s a).target)
++    {x : X} (hz : x ∈ ag.observationSet c s a) :
++    let site := reachedMixedPhysicalSite ag blocks c s hs metric F smooth μ hμ hμ₁ r sampling p windows
++    let f := nativeReferenceMap ag c s F a
++    let g := nativeReferenceMap ag c s site.reference a
++    (∀ y ∈ U, Injective (fderiv ℝ f y)) ∧
++    (∀ y ∈ U, Injective (fderiv ℝ g y)) ∧
++    (∀ v, α * ‖v‖ ≤ ‖fderiv ℝ f x v‖) ∧
++    (∀ v, α * ‖v‖ ≤ ‖fderiv ℝ g x v‖) ∧ ‖ShapeResponse.rawHessian g x‖ ≤ L := by
++  intro site f g
++  let e := ag.nativeCharts c s a
++  have he : e ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (ag.smoothChart a) (c a) s
++  have old : ∀ y ∈ U, Injective (fderiv ℝ f y) := by
++    intro y hy
++    have hit : y ∈ e.target := inside hy
++    have back : Injective (inverseChartTangent e y) := by
++      have inv : Injective (mfderiv IM IM (e.symm : X → M) y) :=
++        ((maximalChart_mdifferentiable he).symm.mfderiv_bijective (x:=y) hit).1
++      exact inv.comp (tangentSpaceCastModel IM y).symm.injective
++    let G := F ∘ (e.symm : X → M)
++    have reg : ContDiffAt ℝ ∞ G y :=
++      ((smooth (e.symm y)).comp y (contMDiffAt_symm_of_mem_maximalAtlas he hit)).contDiffAt
++    have scaled : fderiv ℝ f y = (s:ℝ)⁻¹ • fderiv ℝ G y :=
++      ((reg.differentiableAt (by simp)).hasFDerivAt.const_smul ((s:ℝ)⁻¹)).fderiv
++    rw [scaled]
++    intro v w eq
++    change (s:ℝ)⁻¹ • fderiv ℝ G y v = (s:ℝ)⁻¹ • fderiv ℝ G y w at eq
++    have same := (smul_right_inj (inv_ne_zero s.property.ne')).mp eq
++    dsimp only [G] at same
++    rw [fderiv_chart_repr_apply F e he hit ((smooth _).mdifferentiableAt (by simp)) v,
++      fderiv_chart_repr_apply F e he hit ((smooth _).mdifferentiableAt (by simp)) w] at same
++    exact back (source.1.2.1.referenceImmersion (e.symm y)
++      ((tangentSpaceCastModel IY (F (e.symm y))).injective same))
++  have new : ∀ y ∈ U, Injective (fderiv ℝ g y) :=
++    fun y hy ↦ funded_divided_chart_injective site (source.native_source hs).2.1 a y (inside hy)
++  have data := source.funded_native_tangent_data blocks smooth hμ hμ₁ hs sampling windows a x hz
++  refine ⟨old,new,?_,data.1,data.2.1⟩
++  let fc := nativePosition (F ∘ ((ag.chart a).symm : X → M)) (c a) s
++  have centered : fc = fun y ↦ f y - (s:ℝ)⁻¹ • F ((ag.chart a).symm (c a)) := by
++    funext y
++    exact smul_sub (s:ℝ)⁻¹ _ _
++  have df : fderiv ℝ fc x = fderiv ℝ f x := by rw [centered,fderiv_sub_const]
++  rw [← df]
++  exact (source.1.2.1.referenceFirst a x hz).2
++
++#print axioms FundedShapeComparison.projection
++#print axioms PhysicalCorrectionOrderAt.funded_shape_geometry
++end FundedShapeProjection
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedShapeDerivative.lean b/CriticalEmbedding/Feedback/FundedShapeDerivative.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedShapeDerivative.lean
+@@ -0,0 +1,271 @@
++import CriticalEmbedding.Feedback.FundedShapeProjection
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Filter Function Manifold IsManifold Bundle
++open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Endpoint NewBatch09 Smoothing Installation Installation.FirstJetClass
++open Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.Phase1
++open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
++
++section FundedShapeDerivative
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5200000
++set_option synthInstance.maxHeartbeats 200000
++
++variable {n J : ℕ}
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "Hess" => (X →L[ℝ] X →L[ℝ] Y)
++local notation "Op" => (Y →L[ℝ] Y)
++variable {U Z : Set X} {f g : X → Y} {μ β P H α L : ℝ} {x : X}
++
++theorem fundedShapeProjection_smooth (op : IsOpen U) (sf : ContDiffOn ℝ ∞ f U)
++    (imm : ∀ y ∈ U, Injective (fderiv ℝ f y)) :
++    ContDiffOn ℝ ∞ (fundedShapeProjection f) U := by
++  let A := fderiv ℝ f
++  let R := fun z ↦ freeGramRightInverse (A z)
++  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
++  have sa : ContDiffOn ℝ ∞ A U := sf.fderiv_of_isOpen op (m:=∞) (by simp)
++  have sr : ContDiffOn ℝ ∞ R U := (freeGramRightInverse_contMDiffOn A sa.contMDiffOn imm).contDiffOn
++  have sadj : ContDiffOn ℝ ∞ (fun z ↦ (A z).adjoint) U := adj.contDiff.comp_contDiffOn sa
++  have smooth : ContDiffOn ℝ ∞ (fun z ↦ ContinuousLinearMap.id ℝ Y - (R z).comp (A z).adjoint) U :=
++    contDiffOn_const.sub (sr.clm_comp sadj)
++  apply smooth.congr
++  intro z hz
++  apply ContinuousLinearMap.ext
++  intro b
++  let t := R z ((A z).adjoint b)
++  have mem : t ∈ LinearMap.range (A z).toLinearMap := ⟨_,rfl⟩
++  have perp : b-t ∈ (LinearMap.range (A z).toLinearMap)ᗮ :=
++    primaryNormal_orthogonal f (fun _ ↦ b) z (imm z hz)
++  have fixed : fundedShapeProjection f z (b-t) = b-t := Submodule.starProjection_eq_self_iff.mpr perp
++  have killed : fundedShapeProjection f z t = 0 :=
++    Submodule.starProjection_orthogonal_apply_eq_zero mem
++  rw [map_sub,killed,sub_zero] at fixed
++  exact fixed
++
++private theorem funded_raw_smooth (op : IsOpen U) (sf : ContDiffOn ℝ ∞ f U) :
++    ContDiffOn ℝ ∞ (ShapeResponse.rawHessian f) U :=
++  (sf.fderiv_of_isOpen op (m:=∞) (by simp)).fderiv_of_isOpen op (m:=∞) (by simp)
++
++/-- Separate the projector derivative from the third derivative of the
++map. Only the normal component of the third derivative is needed. -/
++private theorem funded_shape_product (op : IsOpen U) (sf : ContDiffOn ℝ ∞ f U)
++    (imm : ∀ y ∈ U, Injective (fderiv ℝ f y)) (hx : x ∈ U) (μ : ℝ) (h u v : X) :
++    fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray f y) x h u v =
++      fundedShapeProjection f x (μ⁻¹ • fderiv ℝ (ShapeResponse.rawHessian f) x h u v) +
++      (μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x) h (ShapeResponse.rawHessian f x u v) := by
++  let B : Op →L[ℝ] Hess →L[ℝ] Hess :=
++    (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] Y)).comp
++      (ContinuousLinearMap.compL ℝ X Y Y)
++  let A := fundedShapeProjection f
++  let R := ShapeResponse.rawHessian f
++  have same : (fun y ↦ μ⁻¹ • nativeSecondFormArray f y) =
++      μ⁻¹ • (fun y ↦ B (A y) (R y)) := by
++    funext y
++    apply ContinuousLinearMap.ext
++    intro a
++    apply ContinuousLinearMap.ext
++    intro b
++    rfl
++  have da : DifferentiableAt ℝ A x :=
++    ((fundedShapeProjection_smooth op sf imm).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
++  have db : HasFDerivAt (fun y ↦ B (A y)) (B.comp (fderiv ℝ A x)) x :=
++    B.hasFDerivAt.comp x da.hasFDerivAt
++  have dr : DifferentiableAt ℝ R x :=
++    ((funded_raw_smooth op sf).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
++  rw [same,fderiv_const_smul_field,fderiv_clm_apply db.differentiableAt dr,db.fderiv]
++  change μ⁻¹ • (A x (fderiv ℝ R x h u v) + fderiv ℝ A x h (R x u v)) =
++    A x (μ⁻¹ • fderiv ℝ R x h u v) + μ⁻¹ • fderiv ℝ A x h (R x u v)
++  rw [smul_add,map_smul]
++
++private theorem funded_third_change (op : IsOpen U) (hx : x ∈ U)
++    (sf : ContDiffOn ℝ ∞ f U) (sg : ContDiffOn ℝ ∞ g U) (μ : ℝ) (h u v : X) :
++    μ⁻¹ • fderiv ℝ (ShapeResponse.rawHessian g) x h u v =
++      μ⁻¹ • fderiv ℝ (ShapeResponse.rawHessian f) x h u v +
++        fderiv ℝ (ShapeResponse.rawHessian (μ⁻¹ • (g-f))) x h u v := by
++  have df := sf.fderiv_of_isOpen op (m:=∞) (by simp)
++  have dg := sg.fderiv_of_isOpen op (m:=∞) (by simp)
++  have sub : fderiv ℝ (g-f) =ᶠ[𝓝 x] fderiv ℝ g - fderiv ℝ f := by
++    filter_upwards [op.mem_nhds hx] with y hy
++    exact fderiv_sub ((sg.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp))
++      ((sf.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp))
++  have second : ShapeResponse.rawHessian (g-f) =ᶠ[𝓝 x]
++      ShapeResponse.rawHessian g - ShapeResponse.rawHessian f := by
++    filter_upwards [sub.fderiv (𝕜:=ℝ),op.mem_nhds hx] with y eq hy
++    unfold ShapeResponse.rawHessian
++    rw [eq]
++    exact fderiv_sub ((dg.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp))
++      ((df.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp))
++  have third : fderiv ℝ (ShapeResponse.rawHessian (g-f)) x =
++      fderiv ℝ (ShapeResponse.rawHessian g) x - fderiv ℝ (ShapeResponse.rawHessian f) x := by
++    rw [second.fderiv_eq]
++    exact fderiv_sub (((funded_raw_smooth op sg).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
++      (((funded_raw_smooth op sf).contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
++  have scaled : fderiv ℝ (ShapeResponse.rawHessian (μ⁻¹ • (g-f))) x =
++      μ⁻¹ • fderiv ℝ (ShapeResponse.rawHessian (g-f)) x := by
++    unfold ShapeResponse.rawHessian
++    rw [fderiv_const_smul_field,fderiv_const_smul_field,fderiv_const_smul_field]
++  rw [scaled,third]
++  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.sub_apply,smul_sub]
++  abel
++
++/-- Remove the tangent component of an arbitrary ambient input before
++dividing it by the slope. In particular this applies to the old third
++derivative without differentiating a choice of tangent coordinates. -/
++theorem FundedShapeLow.remove_tangent (low : FundedShapeLow U Z μ f g)
++    (op : IsOpen U) (hx : x ∈ U) (hz : x ∈ Z) (w : Y) :
++    ∃ e : Y, 48 * ‖e‖ ≤ ‖w‖ ∧
++      fundedShapeProjection g x (μ⁻¹ • w) =
++        fundedShapeProjection g x (fundedShapeProjection f x (μ⁻¹ • w) - e) := by
++  let T := LinearMap.range (fderiv ℝ f x).toLinearMap
++  obtain ⟨t,ht⟩ := (show T.starProjection w ∈ T from Submodule.starProjection_apply_mem T w)
++  change fderiv ℝ f x t = T.starProjection w at ht
++  let inc := μ⁻¹ • (g-f)
++  refine ⟨fderiv ℝ inc x t,?_,?_⟩
++  · calc
++      _ ≤ 48 * (‖fderiv ℝ inc x‖ * ‖t‖) :=
++        mul_le_mul_of_nonneg_left ((fderiv ℝ inc x).le_opNorm t) (by norm_num)
++      _ ≤ ‖fderiv ℝ f x t‖ := low.velocity x hz t
++      _ ≤ ‖w‖ := by rw [ht]; exact T.norm_starProjection_apply_le w
++  · have old : fundedShapeProjection f x w = w - fderiv ℝ f x t := by
++      change Tᗮ.starProjection w = _
++      rw [ht,Submodule.starProjection_orthogonal_val]
++    have ds : fderiv ℝ inc x t = μ⁻¹ • (fderiv ℝ g x t - fderiv ℝ f x t) := by
++      unfold inc
++      rw [fderiv_const_smul_field,fderiv_sub
++        ((low.comparison.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))
++        ((low.original.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp))]
++      rfl
++    have kill : fundedShapeProjection g x (fderiv ℝ g x t) = 0 :=
++      Submodule.starProjection_orthogonal_apply_eq_zero
++        (show fderiv ℝ g x t ∈ LinearMap.range (fderiv ℝ g x).toLinearMap from ⟨t,rfl⟩)
++    have reduce : fundedShapeProjection f x (μ⁻¹ • w) - fderiv ℝ inc x t =
++        μ⁻¹ • (w - fderiv ℝ g x t) := by
++      rw [map_smul,old,ds,← smul_sub]
++      congr 1
++      abel
++    rw [reduce,smul_sub,map_sub,(fundedShapeProjection g x).map_smul μ⁻¹ (fderiv ℝ g x t),
++      kill,smul_zero,sub_zero]
++
++private theorem funded_shape_first_split
++    (low : FundedShapeLow U Z μ f g) (op : IsOpen U)
++    (fi : ∀ y ∈ U, Injective (fderiv ℝ f y))
++    (gi : ∀ y ∈ U, Injective (fderiv ℝ g y))
++    (hx : x ∈ U) (hz : x ∈ Z) (h u v : X) :
++    let A := fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray f y) x
++    let B := fderiv ℝ (ShapeResponse.rawHessian (μ⁻¹ • (g-f))) x
++    let Df := μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x
++    let Dg := μ⁻¹ • fderiv ℝ (fundedShapeProjection g) x
++    ∃ e : Y, ‖e‖ ≤ (1/96:ℝ)*‖h‖*‖u‖*‖v‖ ∧
++      fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x h u v =
++        fundedShapeProjection g x
++          (A h u v - Df h (ShapeResponse.rawHessian f x u v) - e + B h u v) +
++        Dg h (ShapeResponse.rawHessian g x u v) := by
++  intro A B Df Dg
++  let W := fderiv ℝ (ShapeResponse.rawHessian f) x
++  obtain ⟨e,small,erase⟩ := low.remove_tangent op hx hz (W h u v)
++  refine ⟨e,?_,?_⟩
++  · apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 48)
++    calc
++      _ ≤ ‖W h u v‖ := small
++      _ ≤ ‖W‖ * ‖h‖ * ‖u‖ * ‖v‖ := ((W h u).le_opNorm v).trans
++        (mul_le_mul_of_nonneg_right (W.le_opNorm₂ h u) (norm_nonneg v))
++      _ ≤ (1/2:ℝ) * ‖h‖ * ‖u‖ * ‖v‖ := mul_le_mul_of_nonneg_right
++        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (low.third x hz)
++          (norm_nonneg _)) (norm_nonneg _)) (norm_nonneg _)
++      _ = _ := by ring
++  · have old : A h u v - Df h (ShapeResponse.rawHessian f x u v) =
++        fundedShapeProjection f x (μ⁻¹ • W h u v) :=
++      sub_eq_iff_eq_add.mpr (funded_shape_product op low.original fi hx μ h u v)
++    rw [funded_shape_product op low.comparison gi hx μ h u v,
++      funded_third_change op hx low.original low.comparison μ h u v,old]
++    rw [map_add,erase,map_add]
++
++def fundedShapeDerivativePrice (α L P H : ℝ) : ℝ :=
++  P+H + (2/α)*P*(1/2) + 1/96 + (2/α)*(P+H+1/96)*L
++
++/-- First derivative of the updated normalized second fundamental form.
++The old third derivative is projected before division. Its remaining
++tangent term costs at most 1/96. Both projection derivatives use the
++curvature price of their own map. -/
++theorem FundedShapeComparison.derivative
++    (paid : FundedShapeComparison J U μ β f g P H)
++    (low : FundedShapeLow U Z μ f g) (op : IsOpen U)
++    (fi : ∀ y ∈ U, Injective (fderiv ℝ f y))
++    (gi : ∀ y ∈ U, Injective (fderiv ℝ g y))
++    (hx : x ∈ U) (hz : x ∈ Z) (ha : 0 < α) (one : 1 ≤ J)
++    (old : ∀ v, α * ‖v‖ ≤ ‖fderiv ℝ f x v‖)
++    (new : ∀ v, α * ‖v‖ ≤ ‖fderiv ℝ g x v‖)
++    (top : ‖ShapeResponse.rawHessian g x‖ ≤ L) :
++    ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤
++      fundedShapeDerivativePrice α L P H := by
++  let A := fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray f y) x
++  let B := fderiv ℝ (ShapeResponse.rawHessian (μ⁻¹ • (g-f))) x
++  let Df := μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x
++  let Dg := μ⁻¹ • fderiv ℝ (fundedShapeProjection g) x
++  let Kf := (2/α)*P
++  let Kg := (2/α)*(P+H+1/96)
++  have total : ‖A‖ + ‖B‖ ≤ P+H := by
++    simpa only [A,B,Nat.sub_self,pow_zero,one_mul,norm_iteratedFDeriv_one] using paid.principal hx one
++  obtain ⟨df,dg⟩ := paid.projection low op fi gi hx hz ha old new
++  have kf : 0 ≤ Kf := (norm_nonneg Df).trans df
++  have kg : 0 ≤ Kg := (norm_nonneg Dg).trans dg
++  have ph : 0 ≤ P+H := (add_nonneg (norm_nonneg _) (norm_nonneg _)).trans total
++  have nl := (norm_nonneg _).trans top
++  have nn : 0 ≤ fundedShapeDerivativePrice α L P H := by
++    change 0 ≤ P+H + Kf*(1/2) + 1/96 + Kg*L
++    exact add_nonneg (add_nonneg (add_nonneg ph (mul_nonneg kf (by norm_num))) (by norm_num))
++      (mul_nonneg kg nl)
++  apply ContinuousLinearMap.opNorm_le_bound _ nn
++  intro h
++  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg nn (norm_nonneg h))
++  intro u
++  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (mul_nonneg nn (norm_nonneg h)) (norm_nonneg u))
++  intro v
++  let s := ‖h‖ * ‖u‖ * ‖v‖
++  have ns : 0 ≤ s := by unfold s; positivity
++  have line (F : X →L[ℝ] Hess) : ‖F h u v‖ ≤ ‖F‖*s :=
++    (((F h u).le_opNorm v).trans (mul_le_mul_of_nonneg_right (F.le_opNorm₂ h u)
++      (norm_nonneg v))).trans_eq (by unfold s; ring)
++  have prod (D : X →L[ℝ] Op) (F : Hess) {K R : ℝ} (kd : ‖D‖ ≤ K) (kr : ‖F‖ ≤ R) :
++      ‖D h (F u v)‖ ≤ K*R*s := by
++    calc
++      _ ≤ ‖D‖ * ‖h‖ * ‖F u v‖ := D.le_opNorm₂ h (F u v)
++      _ ≤ (K*‖h‖)*(R*‖u‖*‖v‖) :=
++        mul_le_mul (mul_le_mul_of_nonneg_right kd (norm_nonneg _))
++          ((F.le_opNorm₂ u v).trans (mul_le_mul_of_nonneg_right
++            (mul_le_mul_of_nonneg_right kr (norm_nonneg _)) (norm_nonneg _)))
++          (norm_nonneg _) (mul_nonneg ((norm_nonneg _).trans kd) (norm_nonneg _))
++      _ = _ := by unfold s; ring
++  obtain ⟨e,he,eq⟩ := funded_shape_first_split low op fi gi hx hz h u v
++  have ep : ‖e‖ ≤ (1/96:ℝ) * s := he.trans_eq (by unfold s; ring)
++  let c := Df h (ShapeResponse.rawHessian f x u v)
++  have pc : ‖c‖ ≤ Kf*(1/2)*s := prod Df (ShapeResponse.rawHessian f x) df (low.second x hz)
++  have pd : ‖Dg h (ShapeResponse.rawHessian g x u v)‖ ≤ Kg*L*s :=
++    prod Dg (ShapeResponse.rawHessian g x) dg top
++  let offset := A h u v - c - e + B h u v
++  have inside : ‖fundedShapeProjection g x offset‖ ≤
++      ‖A‖*s + Kf*(1/2)*s + (1/96)*s + ‖B‖*s := by
++    refine ((firstJetNormal (fderiv ℝ g x)).norm_starProjection_apply_le offset).trans ?_
++    exact (norm_add_le _ _).trans (add_le_add
++      ((norm_sub_le _ _).trans (add_le_add ((norm_sub_le _ _).trans
++        (add_le_add (line A) pc)) ep)) (line B))
++  rw [eq]
++  refine ((norm_add_le _ _).trans (add_le_add inside pd)).trans ?_
++  calc
++    _ = (‖A‖+‖B‖)*s + (Kf*(1/2)+1/96+Kg*L)*s := by ring
++    _ ≤ (P+H)*s + (Kf*(1/2)+1/96+Kg*L)*s :=
++      add_le_add (mul_le_mul_of_nonneg_right total ns) le_rfl
++    _ = _ := by unfold fundedShapeDerivativePrice s Kf Kg; ring
++
++#print axioms fundedShapeProjection_smooth
++#print axioms FundedShapeLow.remove_tangent
++#print axioms FundedShapeComparison.derivative
++end FundedShapeDerivative
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedObservedShape.lean b/CriticalEmbedding/Feedback/FundedObservedShape.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedObservedShape.lean
+@@ -0,0 +1,122 @@
++import CriticalEmbedding.Feedback.FundedShapeDerivative
++import CriticalEmbedding.Feedback.FundedShapeSlots
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Filter Function Manifold IsManifold Bundle
++open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Endpoint NewBatch09 Smoothing Installation Installation.FirstJetClass
++open Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.Phase1
++open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
++
++section FundedObservedShape
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4600000
++set_option synthInstance.maxHeartbeats 200000
++
++variable {n J : ℕ}
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "IY" => 𝓘(ℝ,Y)
++local notation "Hess" => (X →L[ℝ] X →L[ℝ] Y)
++
++/-- The observation slot may also vary. Its derivative costs a single
++tensor derivative at the same point and the two fixed coordinate norms. -/
++theorem fundedShapeSlot_derivative {U : Set X} {g : X → Y} (μ : ℝ)
++    (op : IsOpen U) (sg : ContDiffOn ℝ ∞ g U) (gi : ∀ y ∈ U, Injective (fderiv ℝ g y))
++    {x : X} (hx : x ∈ U) (b : Fin n × Fin n) {K : ℝ}
++    (price : ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤ K) :
++    ‖fderiv ℝ (fun y ↦ fundedShapeSlot μ g y b) x‖ ≤
++      K * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖ := by
++  let u := nativeSlotBasis n b.1
++  let v := nativeSlotBasis n b.2
++  let A := fun y ↦ μ⁻¹ • nativeSecondFormArray g y
++  let B := fundedShapeProjection g
++  let R := ShapeResponse.rawHessian g
++  let post : (Y →L[ℝ] Y) →L[ℝ] Hess →L[ℝ] Hess :=
++    (ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] Y)).comp
++      (ContinuousLinearMap.compL ℝ X Y Y)
++  have reg : ContDiffOn ℝ ∞ A U := by
++    have d := sg.fderiv_of_isOpen op (m:=∞) (by simp)
++    have r : ContDiffOn ℝ ∞ R U := d.fderiv_of_isOpen op (m:=∞) (by simp)
++    have dp : ContDiffOn ℝ ∞ B U := fundedShapeProjection_smooth op sg gi
++    have same : A = fun y ↦ μ⁻¹ • post (B y) (R y) := by
++      funext y
++      apply ContinuousLinearMap.ext
++      intro w
++      apply ContinuousLinearMap.ext
++      intro z
++      rfl
++    rw [same]
++    exact ((post.contDiff.comp_contDiffOn dp).clm_apply r).const_smul μ⁻¹
++  let read : Hess →L[ℝ] StrongDual ℝ Y := (innerSL ℝ (E:=Y)).comp
++    ((ContinuousLinearMap.apply ℝ Y v).comp (ContinuousLinearMap.apply ℝ (X →L[ℝ] Y) u))
++  have same : (fun y ↦ fundedShapeSlot μ g y b) = read ∘ A := by
++    funext y
++    apply ContinuousLinearMap.ext
++    intro w
++    rfl
++  have da := (reg.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)
++  rw [same,(read.hasFDerivAt.comp x da.hasFDerivAt).fderiv]
++  have nn : 0 ≤ K := (norm_nonneg _).trans price
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro h
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro w
++  let D := fderiv ℝ A x
++  change ‖inner ℝ (D h u v) w‖ ≤ _
++  rw [Real.norm_eq_abs]
++  calc
++    _ ≤ ‖D h u v‖ * ‖w‖ := abs_real_inner_le_norm _ _
++    _ ≤ (K * ‖h‖ * ‖u‖ * ‖v‖) * ‖w‖ :=
++      mul_le_mul_of_nonneg_right (((D h u).le_opNorm v).trans
++        (mul_le_mul_of_nonneg_right ((D.le_opNorm₂ h u).trans
++          (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right price
++            (norm_nonneg _)) (norm_nonneg _))) (norm_nonneg _))) (norm_nonneg _)
++    _ = K * ‖u‖ * ‖v‖ * ‖h‖ * ‖w‖ := by ring
++
++variable {κ idx M : Type*} [TopologicalSpace M] [ChartedSpace X M]
++  [IsManifold IM ∞ M] [Fintype idx] [DecidableEq κ] [T2Space M] [CompactSpace M]
++
++/-- The reached correction supplies both immersions, both lower bounds
++and the Hessian bound of the new reference. No auxiliary coordinate
++bound or immersion estimate remains to be supplied by the caller. -/
++theorem PhysicalCorrectionOrderAt.funded_observed_shape
++    {ag : BufferedScalarAtlas idx n M} (blocks : PhysicalTransferBlocks ag)
++    {metric : Reference.Draft.Metric n M} {F : M → Y} (smooth : ContMDiff IM IY ∞ F)
++    {μ L α guard : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
++    {c : idx → X} {s : {v : ℝ // 0 < v}} (hs : (s:ℝ) ≤ 1)
++    {r order : ℕ} {p : PhysicalIterationState (n:=n) (M:=M)}
++    (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag κ)
++    (source : PhysicalCorrectionOrderAt ag c s blocks.block metric F μ L α guard r order p)
++    (a : idx) {U : Set X} (op : IsOpen U) (inside : U ⊆ (ag.nativeCharts c s a).target)
++    (ha : 0 < α) (one : 1 ≤ J) {β P H : ℝ} :
++    let site := reachedMixedPhysicalSite ag blocks c s hs metric F smooth μ hμ hμ₁ r sampling p windows
++    let f := nativeReferenceMap ag c s F a
++    let g := nativeReferenceMap ag c s site.reference a
++    FundedShapeLow U (site.obs a) μ f g → FundedShapeComparison J U μ β f g P H →
++    ∀ x ∈ U, x ∈ site.obs a →
++      ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x‖ ≤ (2/α)*P ∧
++      ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection g) x‖ ≤ (2/α)*(P+H+1/96) ∧
++      ‖μ⁻¹ • nativeSecondFormArray g x‖ ≤ P+H+1/96 ∧
++      ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤
++        fundedShapeDerivativePrice α L P H ∧
++      ∀ b : Fin n × Fin n, ‖fderiv ℝ (fun y ↦ fundedShapeSlot μ g y b) x‖ ≤
++        fundedShapeDerivativePrice α L P H * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖ := by
++  intro site f g low paid x hx hz
++  obtain ⟨fi,gi,fo,go,top⟩ :=
++    source.funded_shape_geometry blocks smooth hμ hμ₁ hs sampling windows a inside hz
++  obtain ⟨df,dg⟩ := paid.projection low op fi gi hx hz ha fo go
++  have curvature := paid.derivative low op fi gi hx hz ha one fo go top
++  exact ⟨df,dg,paid.divided low op hx hz,curvature,
++    fun b ↦ fundedShapeSlot_derivative μ op low.comparison gi hx b curvature⟩
++
++#print axioms fundedShapeSlot_derivative
++#print axioms PhysicalCorrectionOrderAt.funded_observed_shape
++end FundedObservedShape
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedSlopeObserved.lean b/CriticalEmbedding/Feedback/FundedSlopeObserved.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedSlopeObserved.lean
+@@ -0,0 +1,78 @@
++import CriticalEmbedding.Feedback.FundedFirstPrices
++import CriticalEmbedding.Feedback.FundedSlopePower
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Endpoint NewBatch09 Smoothing Installation Installation.FirstJetClass
++open Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.Phase1
++open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 3400000
++
++variable {I : Type*} [Fintype I] {P : I → ℝ} {J n : ℕ} {μ η α L t a σ H fee ε : ℝ}
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++
++/-- The selected cap pays for the offer at the actual amplitude. -/
++theorem funded_slope_actual_loss (hs : 0 < σ) (ap : 0 < a) (cap : a ≤ t) (he : ε ≤ 1)
++    (hn : 0 ≤ H) (offer : t^σ * (1 + |fee| + H) < ε) :
++    a^σ ≤ 1 ∧ a^σ * H ≤ 1 ∧ a^σ * |fee| < ε := by
++  have nonneg := Real.rpow_nonneg ap.le σ
++  have total : a^σ * (1 + |fee| + H) < ε :=
++    (mul_le_mul_of_nonneg_right (Real.rpow_le_rpow ap.le cap hs.le)
++      (show 0 ≤ 1 + |fee| + H by positivity)).trans_lt offer
++  have one : 1 ≤ 1 + |fee| + H :=
++    (le_add_of_nonneg_right (abs_nonneg _)).trans (le_add_of_nonneg_right hn)
++  have high : H ≤ 1 + |fee| + H := le_add_of_nonneg_left (by positivity)
++  have own : |fee| ≤ 1 + |fee| + H :=
++    (le_add_of_nonneg_left zero_le_one).trans (le_add_of_nonneg_right hn)
++  exact ⟨(le_mul_of_one_le_right nonneg one).trans (total.le.trans he),
++    (mul_le_mul_of_nonneg_left high nonneg).trans (total.le.trans he),
++    (mul_le_mul_of_nonneg_left own nonneg).trans_lt total⟩
++
++/-- The selected first prices now have a fixed bound at every support point.
++There are no room, slope or smoothing table parameters in the constants. -/
++theorem FundedObservedFirstPrice.weighted
++    {U Z : Set X} {f g : X → Y} (l : I)
++    (paid : FundedObservedFirstPrice Z U α L μ (P l) H f g)
++    (ha : 0 < α) (hL : 0 ≤ L) (hp : 0 < μ) (hu : μ ≤ 1)
++    (order : 1 / ((J+1 : ℕ) : ℝ) ≤ η)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1)
++    (hs : 0 < σ) (ap : 0 < a) (cap : a ≤ t) (he : ε ≤ 1)
++    (hn : 0 ≤ H) (offer : t^σ * (1 + |fee| + H) < ε)
++    {x : X} (hx : x ∈ U) (hz : x ∈ Z) :
++    let w := a^σ * μ^η
++    w * ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x‖ ≤ 2/α ∧
++    w * ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection g) x‖ ≤ (2/α)*(1+1+1/96) ∧
++    w * ‖μ⁻¹ • nativeSecondFormArray g x‖ ≤ 1+1+1/96 ∧
++    w * ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤ fundedShapeDerivativePrice α L 1 1 ∧
++    ∀ b : Fin n × Fin n, w * ‖fderiv ℝ (fun y ↦ fundedShapeSlot μ g y b) x‖ ≤
++      fundedShapeDerivativePrice α L 1 1 * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖ := by
++  intro w
++  obtain ⟨unit,high,_⟩ := funded_slope_actual_loss hs ap cap he hn offer
++  obtain ⟨old,full,first⟩ := funded_slope_derivative_price ha hL hp hu order cheap
++    (Real.rpow_nonneg ap.le σ) unit high l
++  obtain ⟨df,dg,value,_,jet,_,slot⟩ := paid ha x hx hz
++  have nw : 0 ≤ w := mul_nonneg (Real.rpow_nonneg ap.le _) (Real.rpow_nonneg hp.le _)
++  have c : 0 ≤ 2/α := by positivity
++  refine ⟨(mul_le_mul_of_nonneg_left df nw).trans ?_,
++    (mul_le_mul_of_nonneg_left dg nw).trans ?_,
++    (mul_le_mul_of_nonneg_left value nw).trans full,
++    (mul_le_mul_of_nonneg_left jet nw).trans first,?_⟩
++  · rw [mul_left_comm]
++    exact mul_le_of_le_one_right c old
++  · rw [mul_left_comm]
++    exact mul_le_mul_of_nonneg_left full c
++  intro b
++  refine (mul_le_mul_of_nonneg_left (slot b) nw).trans ?_
++  rw [← mul_assoc,← mul_assoc]
++  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right first (norm_nonneg _)) (norm_nonneg _)
++
++#print axioms funded_slope_actual_loss
++#print axioms FundedObservedFirstPrice.weighted
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedSlopePower.lean b/CriticalEmbedding/Feedback/FundedSlopePower.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedSlopePower.lean
+@@ -0,0 +1,109 @@
++import CriticalEmbedding.Feedback.FundedSlopeWindow
++import CriticalEmbedding.Feedback.FundedShapeDerivative
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Endpoint
++open scoped BigOperators
++
++/-- Any prescribed positive exponent is attainable by choosing the requested
++order before the atlas. The order also covers the entrance requirement. -/
++theorem funded_slope_degree {η : ℝ} (hη : 0 < η) :
++    ∃ requested : ℕ, ∀ n : ℕ,
++      1 / ((fundedNormalOrder n requested + 1 : ℕ) : ℝ) ≤ η := by
++  obtain ⟨requested,buy⟩ := exists_nat_ge (1 / η)
++  refine ⟨requested,?_⟩
++  intro n
++  have order : requested ≤ fundedNormalOrder n requested + 1 :=
++    (le_max_left _ _).trans (Nat.le_succ _)
++  apply (div_le_iff₀ (by positivity)).mpr
++  rw [mul_comm]
++  exact (div_le_iff₀ hη).mp (buy.trans (Nat.cast_le.mpr order))
++
++variable {I : Type*} [Fintype I] {P : I → ℝ} {J : ℕ} {μ η : ℝ}
++
++/-- A single power of the installed slope bounds the sum of all room
++prices, including the harmless constant added for an empty family. -/
++theorem funded_slope_price_sum (hp : 0 < μ) (hu : μ ≤ 1)
++    (order : 1 / ((J+1 : ℕ) : ℝ) ≤ η)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1) :
++    μ^η * (1 + ∑ i, |P i|) < 1 := by
++  let S := 1 + ∑ i, |P i|
++  have nn : 0 ≤ ∑ i, |P i| := Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
++  have hs : 0 ≤ S := add_nonneg zero_le_one nn
++  have count : 0 < ((J+1 : ℕ) : ℝ) := by positivity
++  have raised : (μ^(1 / ((J+1 : ℕ) : ℝ)) * S)^(J+1) < 1 := by
++    rw [mul_pow,← Real.rpow_mul_natCast hp.le,div_mul_cancel₀ _ count.ne',Real.rpow_one]
++    exact cheap
++  refine (mul_le_mul_of_nonneg_right
++    (Real.rpow_le_rpow_of_exponent_ge hp hu order) hs).trans_lt ?_
++  exact lt_of_not_ge fun high ↦ (not_le_of_gt raised) (one_le_pow₀ high)
++
++/-- The same loss also bounds each fixed room separately. -/
++theorem funded_slope_price (hp : 0 < μ) (hu : μ ≤ 1)
++    (order : 1 / ((J+1 : ℕ) : ℝ) ≤ η)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1) (l : I) :
++    μ^η * |P l| < 1 := by
++  have single : |P l| ≤ ∑ i, |P i| :=
++    Finset.single_le_sum (f:=fun i ↦ |P i|) (fun _ _ ↦ abs_nonneg _) (Finset.mem_univ l)
++  exact (mul_le_mul_of_nonneg_left (single.trans (le_add_of_nonneg_left zero_le_one))
++    (Real.rpow_nonneg hp.le η)).trans_lt (funded_slope_price_sum hp hu order cheap)
++
++/-- For a product of d copies the loss in the exponent is additive. -/
++theorem funded_slope_price_power (hp : 0 < μ) (hu : μ ≤ 1)
++    (order : 1 / ((J+1 : ℕ) : ℝ) ≤ η)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1) (l : I) (d : ℕ) :
++    μ^(η*(d:ℝ)) * |P l|^d ≤ 1 := by
++  rw [Real.rpow_mul_natCast hp.le,← mul_pow]
++  exact pow_le_one₀ (mul_nonneg (Real.rpow_nonneg hp.le _) (abs_nonneg _))
++    (funded_slope_price hp hu order cheap l).le
++
++/-- Divide the payment between the old preordered price and the independently
++purchased high table. All quantities on the right are fixed before the rooms. -/
++theorem funded_slope_derivative_price {α L H v : ℝ} (ha : 0 < α) (hL : 0 ≤ L)
++    (hp : 0 < μ) (hu : μ ≤ 1) (order : 1 / ((J+1 : ℕ) : ℝ) ≤ η)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1)
++    (hv : 0 ≤ v) (unit : v ≤ 1) (high : v * H ≤ 1) (l : I) :
++    let w := v * μ^η
++    w * P l ≤ 1 ∧ w * (P l + H + 1/96) ≤ 1 + 1 + 1/96 ∧
++      w * fundedShapeDerivativePrice α L (P l) H ≤ fundedShapeDerivativePrice α L 1 1 := by
++  intro w
++  have pos : 0 ≤ η := (show 0 ≤ 1 / ((J+1 : ℕ) : ℝ) by positivity).trans order
++  have nn := Real.rpow_nonneg hp.le η
++  have tiny := Real.rpow_le_one hp.le hu pos
++  have small : w ≤ 1 := (mul_le_of_le_one_right hv tiny).trans unit
++  have old : w * P l ≤ 1 := by
++    dsimp only [w]
++    rw [mul_assoc]
++    have base : μ^η * P l ≤ 1 :=
++      (mul_le_mul_of_nonneg_left (le_abs_self _) nn).trans (funded_slope_price hp hu order cheap l).le
++    exact (mul_le_of_le_one_right hv base).trans unit
++  have fresh : w * H ≤ 1 := by
++    dsimp only [w]
++    rw [mul_comm v,mul_assoc]
++    exact (mul_le_of_le_one_right nn high).trans tiny
++  have extra : w * (1/96) ≤ 1/96 := mul_le_of_le_one_left (by norm_num) small
++  have total : w * (P l + H + 1/96) ≤ 1 + 1 + 1/96 := by
++    rw [mul_add,mul_add]
++    exact add_le_add (add_le_add old fresh) extra
++  refine ⟨old,total,?_⟩
++  have c₁ : 0 ≤ 1 + (2/α)*(1/2) + (2/α)*L := by positivity
++  have c₂ : 0 ≤ 1 + (2/α)*L := by positivity
++  unfold fundedShapeDerivativePrice
++  calc
++    _ = (w * P l) * (1 + (2/α)*(1/2) + (2/α)*L) +
++        (w * H + w * (1/96)) * (1 + (2/α)*L) := by ring
++    _ ≤ 1 * (1 + (2/α)*(1/2) + (2/α)*L) +
++        (1 + 1/96) * (1 + (2/α)*L) :=
++      add_le_add (mul_le_mul_of_nonneg_right old c₁)
++        (mul_le_mul_of_nonneg_right (add_le_add fresh extra) c₂)
++    _ = _ := by ring
++
++#print axioms funded_slope_degree
++#print axioms funded_slope_price_sum
++#print axioms funded_slope_price
++#print axioms funded_slope_price_power
++#print axioms funded_slope_derivative_price
++
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFirstPrices.lean b/CriticalEmbedding/Feedback/FundedFirstPrices.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFirstPrices.lean
+@@ -0,0 +1,121 @@
++import CriticalEmbedding.Feedback.FundedSlopePower
++
++import CriticalEmbedding.Feedback.FundedObservedShape
++import CriticalEmbedding.Feedback.FundedSlopeComparison
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Filter Function Manifold IsManifold Bundle
++open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Endpoint NewBatch09 Smoothing Installation Installation.FirstJetClass
++open Installation.PolarGap Installation.NativeAccelerationJets Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.Phase1
++open scoped Classical ContDiff Topology BigOperators NNReal InnerProductSpace
++
++section FundedFirstPrices
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4600000
++set_option synthInstance.maxHeartbeats 200000
++
++variable {n J : ℕ}
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++
++/-- A first jet price in the original target units. The finite room
++price disappears after multiplying by the installation slope. -/
++def fundedUnscaledFirstPrice (α L μ H : ℝ) : ℝ :=
++  Real.sqrt μ * (1 + (2/α)*(1/2) + (2/α)*L) +
++    μ * (H+1/96) * (1 + (2/α)*L)
++
++theorem funded_first_price_cancel {α L μ P H : ℝ} (ha : 0 < α) (hL : 0 ≤ L)
++    (old : μ * P ≤ Real.sqrt μ) :
++    μ * fundedShapeDerivativePrice α L P H ≤ fundedUnscaledFirstPrice α L μ H := by
++  have pos : 0 ≤ 1 + (2/α)*(1/2) + (2/α)*L := by positivity
++  unfold fundedShapeDerivativePrice fundedUnscaledFirstPrice
++  apply le_trans _ (add_le_add (mul_le_mul_of_nonneg_right old pos) le_rfl)
++  exact le_of_eq (by ring)
++
++def FundedObservedFirstPrice (Z U : Set X) (α L μ P H : ℝ) (f g : X → Y) : Prop :=
++  0 < α → ∀ x ∈ U, x ∈ Z →
++    ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection f) x‖ ≤ (2/α)*P ∧
++    ‖μ⁻¹ • fderiv ℝ (fundedShapeProjection g) x‖ ≤ (2/α)*(P+H+1/96) ∧
++    ‖μ⁻¹ • nativeSecondFormArray g x‖ ≤ P+H+1/96 ∧
++    ‖nativeSecondFormArray g x‖ ≤ Real.sqrt μ + μ*(H+1/96) ∧
++    ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤ fundedShapeDerivativePrice α L P H ∧
++    (0 ≤ L → ‖fderiv ℝ (nativeSecondFormArray g) x‖ ≤ fundedUnscaledFirstPrice α L μ H) ∧
++    ∀ b : Fin n × Fin n, ‖fderiv ℝ (fun y ↦ fundedShapeSlot μ g y b) x‖ ≤
++      fundedShapeDerivativePrice α L P H * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖
++
++theorem funded_first_price_unscale {α L μ P H : ℝ} (hm : 0 < μ) (ha : 0 < α) (hL : 0 ≤ L)
++    (old : μ * P ≤ Real.sqrt μ) (g : X → Y) (x : X)
++    (value : ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤
++      fundedShapeDerivativePrice α L P H) :
++    ‖fderiv ℝ (nativeSecondFormArray g) x‖ ≤ fundedUnscaledFirstPrice α L μ H := by
++  let B := nativeSecondFormArray g
++  change ‖fderiv ℝ (μ⁻¹ • B) x‖ ≤ _ at value
++  rw [fderiv_const_smul_field,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hm)] at value
++  exact ((inv_mul_le_iff₀ hm).mp value).trans (funded_first_price_cancel ha hL old)
++
++#print axioms funded_first_price_cancel
++#print axioms funded_first_price_unscale
++
++/-- A room-independent price in divided units. -/
++def FundedWeightedShape (J : ℕ) (Z U : Set X) (α L μ H : ℝ) (g : X → Y) : Prop :=
++  0 < α → 0 ≤ L → ∀ η : ℝ, 1 / ((J+1 : ℕ) : ℝ) ≤ η →
++  ∀ x ∈ U, x ∈ Z →
++    μ^η * ‖μ⁻¹ • nativeSecondFormArray g x‖ ≤ (1+H) * (1+1+1/96) ∧
++    μ^η * ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ ≤
++      (1+H) * fundedShapeDerivativePrice α L 1 1
++
++theorem FundedObservedFirstPrice.power_bound {I : Type*} [Fintype I]
++    {J : ℕ} {P : I → ℝ} {α L μ H : ℝ} {Z U : Set X} {f g : X → Y}
++    (l : I) (paid : FundedObservedFirstPrice Z U α L μ (P l) H f g)
++    (hm : 0 < μ) (unit : μ ≤ 1) (hH : 0 ≤ H)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1) :
++    FundedWeightedShape J Z U α L μ H g := by
++  intro ha hL η order x hx hz
++  obtain ⟨_,_,size,_,first,_⟩ := paid ha x hx hz
++  have h : 0 < 1+H := by positivity
++  let v := (1+H)⁻¹
++  have vpos : 0 ≤ v := (inv_pos.mpr h).le
++  have small : v ≤ 1 := (inv_le_one₀ h).mpr (by linarith)
++  have high : v*H ≤ 1 := (inv_mul_le_iff₀ h).mpr (by linarith)
++  obtain ⟨_,pv,pd⟩ := funded_slope_derivative_price ha hL hm unit order cheap vpos small high l
++  have positive := mul_nonneg vpos (Real.rpow_nonneg hm.le η)
++  constructor
++  · apply (inv_mul_le_iff₀ h).mp
++    rw [← mul_assoc]
++    exact (mul_le_mul_of_nonneg_left size positive).trans pv
++  · apply (inv_mul_le_iff₀ h).mp
++    rw [← mul_assoc]
++    exact (mul_le_mul_of_nonneg_left first positive).trans pd
++
++theorem FundedWeightedShape.decay {J : ℕ} {α L μ H t h : ℝ} {Z U : Set X} {g : X → Y}
++    (paid : FundedWeightedShape J Z U α L μ H g) (ha : 0 < α) (hL : 0 ≤ L)
++    {η σ fee ε : ℝ} (order : 1 / ((J+1 : ℕ) : ℝ) ≤ η)
++    (pos : 0 ≤ σ) (hp : 0 ≤ h) (small : h ≤ t) (nn : 0 ≤ H)
++    (receipt : t^σ * (1+|fee|+H) < ε) {x : X} (hx : x ∈ U) (hz : x ∈ Z) :
++    h^σ * μ^η * ‖μ⁻¹ • nativeSecondFormArray g x‖ < ε * (1+1+1/96) ∧
++    h^σ * μ^η * ‖fderiv ℝ (fun y ↦ μ⁻¹ • nativeSecondFormArray g y) x‖ <
++      ε * fundedShapeDerivativePrice α L 1 1 := by
++  obtain ⟨size,first⟩ := paid ha hL η order x hx hz
++  have drop : h^σ * (1+H) < ε :=
++    (mul_le_mul (Real.rpow_le_rpow hp small pos)
++      (show 1+H ≤ 1+|fee|+H by linarith [abs_nonneg fee])
++      (by positivity) (Real.rpow_nonneg (hp.trans small) _)).trans_lt receipt
++  have finish {u v : ℝ} (hu : μ^η * u ≤ (1+H) * v) (hv : 0 < v) :
++      h^σ * μ^η * u < ε * v := by
++    rw [mul_assoc]
++    apply (mul_le_mul_of_nonneg_left hu (Real.rpow_nonneg hp σ)).trans_lt
++    rw [← mul_assoc]
++    exact mul_lt_mul_of_pos_right drop hv
++  exact ⟨finish size (by norm_num),finish first (by unfold fundedShapeDerivativePrice; positivity)⟩
++
++#print axioms FundedObservedFirstPrice.power_bound
++#print axioms FundedWeightedShape.decay
++
++end FundedFirstPrices
++end CriticalEmbedding.Convergence
++end
