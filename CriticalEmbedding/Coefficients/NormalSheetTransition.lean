@@ -11,7 +11,10 @@ element with its chosen weight. -/
 noncomputable section
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option Elab.async false
 
 namespace CriticalEmbedding.Coefficients.NormalSheetTransition
 
@@ -142,24 +145,28 @@ local notation "π'" => rootMap ≫ targetBase H J f target N
 local notation "πfix" => (fun y : Sheets sheets i => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
 local notation "πfix'" => (fun y : Sheets sheets i => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
 
+private theorem generator_push (naturality : ∀ w,f.push c (ξ w)=ξ' w) (v : Sheets sheets i) :
+    (χ₀ v).val • f.push c (ξ ((A.read i b).symm 1)) =
+      (ψ₀ v).val • ξ' ((A.read j b).symm 1) := by
+  rw [naturality]
+  have h := congrArg ξ' (signed_generator A i j b onBoth μ₀ v)
+  simpa only [map_zsmul] using h
+
 /-- Actual pullback sheets and original discriminant coordinates replace
 all freely supplied source cover, sign and base readings. The only
 chart equality used is the one on the named costalk class itself. -/
 def originalComparison (naturality : ∀ w,f.push c (ξ w)=ξ' w) :
     Comparison (move (actualMap H J f target N)
       (fromClass H good d₀ χ₀ (flip_chart sheets i) c pos dY src π πfix (ξ ((A.read i b).symm 1))))
-      (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1))) := by
-  refine NormalGermChainCarriers.compare H J good other f d₀ (square A i j b onBoth μ₀) (free A i j b onBoth μ₀)
+      (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1))) :=
+  NormalGermChainCarriers.compare H J good other f d₀ (square A i j b onBoth μ₀) (free A i j b onBoth μ₀)
     χ₀ ψ₀ (flip_chart sheets i) (right_anti A i j b onBoth μ₀) c pos dY dZ target N π π' πfix πfix'
-    (ξ ((A.read i b).symm 1)) (ξ' ((A.read j b).symm 1)) ?_
-  intro v
-  rw [naturality]
-  have h := congrArg ξ' (signed_generator A i j b onBoth μ₀ v)
-  simpa only [map_zsmul] using h
+    (ξ ((A.read i b).symm 1)) (ξ' ((A.read j b).symm 1))
+    (generator_push A i j b onBoth H J f c target N μ₀ ξ ξ' naturality)
 
 end Original
 
 #print axioms signed_generator
-#print axioms originalComparison
+#print axioms CriticalEmbedding.Coefficients.NormalSheetTransition.originalComparison
 
 end CriticalEmbedding.Coefficients.NormalSheetTransition
