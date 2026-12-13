@@ -118,34 +118,25 @@ private theorem unitFrame_linear {V A B K : Type*}
       enc.toEquiv.symm.trans (e.toEquiv.trans native.toEquiv) = L.toEquiv :=
   ⟨enc.symm.trans (e.trans native),rfl⟩
 
-private theorem unitFrame_zero {V M F : Type*} {E : M → Type*}
-    [AddCommGroup V] [Module ℝ V] [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℝ (E x)]
-    (p : M) (S : Submodule ℝ (E p)) (frame : V ≃ S)
-    (linear : ∃ L : V ≃ₗ[ℝ] S, frame = L.toEquiv)
-    (tensor : V → TotalSpace F E)
-    (same : ∀ v, tensor v = TotalSpace.mk' F (E:=E) p (frame v).val) :
-    (tensor 0).snd = 0 := by
+-- Work in the fiber over the given mark before inserting its tensor
+-- into the total space. The two concrete maps use this same frame.
+private theorem unitFrame_zero {V H : Type*}
+    [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (S : Submodule ℝ H) (frame : V ≃ S)
+    (linear : ∃ L : V ≃ₗ[ℝ] S, frame = L.toEquiv) :
+    (frame 0).val = 0 := by
   obtain ⟨L,rfl⟩ := linear
-  exact Eq.mpr (congrArg (fun y : TotalSpace F E => y.snd = 0) (same 0))
-    (congrArg Subtype.val (map_zero L))
+  exact congrArg Subtype.val (map_zero L)
 
-private theorem unitFrame_energy {V M F : Type*} {E : M → Type*}
-    [AddCommGroup V] [Module ℝ V] [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℝ (E x)]
-    (p : M) (S : Submodule ℝ (E p)) (frame : V ≃ S)
+private theorem unitFrame_energy {V H : Type*}
+    [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (S : Submodule ℝ H) (frame : V ≃ S)
     (linear : ∃ L : V ≃ₗ[ℝ] S, frame = L.toEquiv)
-    (tensor : V → TotalSpace F E)
-    (same : ∀ v, tensor v = TotalSpace.mk' F (E:=E) p (frame v).val)
-    (pair : ∀ x, E x →L[ℝ] E x →L[ℝ] ℝ)
-    (pos : ∀ u, u ≠ 0 → 0 < pair p u u) :
-    let energy := fun v => pair (tensor v).proj (tensor v).snd (tensor v).snd
+    (pair : H →L[ℝ] H →L[ℝ] ℝ) (pos : ∀ u, u ≠ 0 → 0 < pair u u) :
+    let energy := fun v => pair (frame v).val (frame v).val
     (∀ v, v ≠ 0 → 0 < energy v) ∧ ∀ v (r : ℝ), energy (r • v) = r*r*energy v := by
   obtain ⟨L,rfl⟩ := linear
-  intro energy
-  have eq : energy = fun v => pair p (L v).val (L v).val := by
-    funext v
-    exact congrArg (fun y : TotalSpace F E => pair y.proj y.snd y.snd) (same v)
-  rw [eq]
-  exact stress_energy_reindex L (pair p) pos
+  exact stress_energy_reindex L pair pos
 
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
@@ -238,7 +229,6 @@ local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds
 local notation:max "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation:max "Place" t:arg => ((t).1,sprayMark ord (μ ((t).2)))
 
-local notation "UnitFiber" => SymmetricSquare Model
 local notation:max "KernelAt" p:arg x:arg =>
   chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius B
     (materialRawDecode (n:=n) p) (NativeAt x)
@@ -254,29 +244,33 @@ theorem MaterialKernelPatch.markTensorEquiv_linear
   unitFrame_linear (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker)
     (MoveEquivAt q a ha p x hx imm) (P.intrinsicStressAtMark b p x hx imm)
 
+set_option maxHeartbeats 620000 in
+private theorem MaterialKernelPatch.markTensorEquiv_zero
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    (P.markTensorEquiv b q a ha p x hx imm 0).val = 0 :=
+  unitFrame_zero (V:=Coords q a ha imm) (H:=Old (NativeAt x).1)
+    (KernelAt p x) (P.markTensorEquiv b q a ha p x hx imm)
+    (P.markTensorEquiv_linear b q a ha p x hx imm)
+
+set_option maxHeartbeats 620000 in
 /-- The zero numerical coefficient gives the zero tensor at this
 very moving mark, independently of the metric chosen for the shell. -/
 theorem MaterialKernelPatch.movingStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) :
     (P.movingStressMarkMap b q a ha imm (t,0)).val.2.1.snd = 0 :=
-  unitFrame_zero (V:=Coords q a ha imm) (F:=UnitFiber) (E:=fun u : M => Old u)
-    (NativeAt t.val.2).1 (KernelAt t.val.1 t.val.2)
-    (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm)
-    (P.markTensorEquiv_linear b q a ha t.val.1 t.val.2 t.property imm)
-    (fun v => (P.movingStressMarkMap b q a ha imm (t,v)).val.2.1) (fun _ => rfl)
+  P.markTensorEquiv_zero b q a ha t.val.1 t.val.2 t.property imm
 
+set_option maxHeartbeats 620000 in
 /-- At fixed raw parameter the same map sends zero to zero. -/
 theorem MaterialKernelPatch.originalStressMarkMap_zero
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (t : {x : ChartSpace // (q,x)∈P.rawSource}) :
     (P.originalStressMarkMap b q a ha imm (t,0)).val.1.snd = 0 :=
-  unitFrame_zero (V:=Coords q a ha imm) (F:=UnitFiber) (E:=fun u : M => Old u)
-    (NativeAt t.val).1 (KernelAt q t.val)
-    (P.markTensorEquiv b q a ha q t.val t.property imm)
-    (P.markTensorEquiv_linear b q a ha q t.val t.property imm)
-    (fun v => (P.originalStressMarkMap b q a ha imm (t,v)).val.1) (fun _ => rfl)
+  P.markTensorEquiv_zero b q a ha q t.val t.property imm
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
@@ -284,12 +278,11 @@ private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Paramete
     let energy (v : Coords q a ha imm) := (fun y : Moving =>
       stressMetricForm g y.val.2.1.proj y.val.2.1.snd y.val.2.1.snd) (P.movingStressMarkMap b q a ha imm (t,v))
     (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v := by
-  exact unitFrame_energy (V:=Coords q a ha imm) (F:=UnitFiber) (E:=fun u : M => Old u)
-    (NativeAt t.val.2).1 (KernelAt t.val.1 t.val.2)
+  exact unitFrame_energy (V:=Coords q a ha imm) (H:=Old (NativeAt t.val.2).1)
+    (KernelAt t.val.1 t.val.2)
     (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm)
     (P.markTensorEquiv_linear b q a ha t.val.1 t.val.2 t.property imm)
-    (fun v => (P.movingStressMarkMap b q a ha imm (t,v)).val.2.1)
-    (fun _ => rfl) (stressMetricCLM g) (stressMetricForm_pos g (NativeAt t.val.2).1)
+    (stressMetricCLM g (NativeAt t.val.2).1) (stressMetricForm_pos g (NativeAt t.val.2).1)
 
 include b in
 set_option maxHeartbeats 900000 in
