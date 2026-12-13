@@ -49,67 +49,77 @@ private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
 private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
-local instance : CompactSpace Real.Angle := by
+private local instance originalMarkedNormalCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
 variable (x : M) (pulse : Icc lo hi)
-local notation "Root" => fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+local notation "Root" => fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
 local notation "Model" => Equatorial.ProjectorModel n (n-1)
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
-local notation "Roots" => rootSet seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Reg" => Regular seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Disc" => discriminant seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "unique" => uniqueMark seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-
+local notation "Roots" => rootSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Reg" => Regular (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Disc" => discriminant (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "unique" => uniqueMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
 
 open ResidualMarkedGerm ResidualMarkedSplitting IncidenceOrientation DiscriminantCostalkTransport
-local notation "comp₀" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
-local notation "good₀" => ({p : Par | ∀ v : Ang,Surjective (comp₀ p v)} : Set Par)
+local notation "comp₀" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code) seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
 
+set_option maxHeartbeats 1600000 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxRecDepth 4096 in
 theorem original_marked_normal_patch (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
     (a : Disc) (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a.val.val i x).toLinearMap.range) :
     ∃ (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (d₀ : Equatorial.ProjectorChartIndex n (n-1) (Nrm x))
         (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (k : Model)
-        (G : RegularProjectionGerm (fun v : Par×Model => markedFrameSection seed D raw z sf ds b lo hi x pulse
+        (G : RegularProjectionGerm (fun v : Par×Model => markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
+          seed D raw z sf ds b lo hi x pulse
           v.1 fr (Equatorial.normalizedMarkLift basis d₀.pivot v.2)) a.val.val k)
         (O : Set Par) (H : ResidualCoordinates G.residual a.val.val O),
       let c := n+1-n/20
-      ∃ (dim : Module.finrank ℝ G.read.ker=c)
-        (good : ∀ p∈H.chart.source,p∈good₀ ↔ (H.chart p).2≠0) (U : Set Par),
+      ∃ (dim : Module.finrank ℝ G.read.toLinearMap.ker=c)
+        (good : ∀ p∈H.chart.source,p∈{s : Par | ∀ v : Ang, Surjective (comp₀ s v)} ↔ (H.chart p).2≠0) (U : Set Par),
         IsOpen U ∧ a.val.val∈U ∧ U⊆H.chart.source ∧
         Equatorial.chartMark z.oldRows basis d₀.pivot k=unique a ∧
         ∀ p∈U,∃ inv : Bijective (G.read.comp (markD G p)),
           (∀ v : Par,trueQuotient G.read (markD G p) inv
             ((markD G p).toLinearMap.range.mkQ (parameterD G p v))=fderiv ℝ G.residual p v) ∧
           (∀ t : Marks,(p,t)∈Roots → t=Equatorial.chartMark z.oldRows basis d₀.pivot (G.mark p)) ∧
-          ∀ hp : p∉good₀, Nonempty
+          ∀ hp : p∉{s : Par | ∀ v : Ang, Surjective (comp₀ s v)}, Nonempty
             (RelativeLattice (Fin (Module.finrank ℝ Model)) (Fin c) Model Frm ≃+
-              NormalHomologyCostalk.costalk good₀ p c) := by
+              NormalHomologyCostalk.costalk {s : Par | ∀ v : Ang, Surjective (comp₀ s v)} p c) := by
   obtain ⟨basis,d₀,fr,k,G,_,name,dim,_,_,O,op,has,_,smooth,uniform⟩ :=
-    original_discriminant_projector_chart_open seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse
+    original_discriminant_projector_chart_open (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse
       hn hiRef κ frames hf hs a rank
   obtain ⟨H⟩ := residualCoordinates G.residual a.val.val O op has smooth G.residual_at (uniform _ has).1
   refine ⟨basis,d₀,fr,k,G,O,H,?_⟩
   intro c
   have posC : 0<c := by change 0<n+1-n/20; omega
-  have good (p) (hp : p∈H.chart.source) : p∈good₀ ↔ (H.chart p).2≠0 := by
+  have good (p) (hp : p∈H.chart.source) : p∈{s : Par | ∀ v : Ang, Surjective (comp₀ s v)} ↔ (H.chart p).2≠0 := by
+    change (∀ v : Ang, Surjective (comp₀ p v)) ↔ (H.chart p).2 ≠ 0
     rw [H.normal_coordinate]
     simpa only [not_exists,not_not] using not_congr (uniform p (H.source_le hp)).2.2.1
   obtain ⟨U,openU,center,inH,all⟩ := local_normal_quotient G H
