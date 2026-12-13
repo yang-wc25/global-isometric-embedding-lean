@@ -4528,6 +4528,172 @@ theorem initial_elected_affine_row_frame_prices
     initial_affine_jet_bound_of_eqOn opened sub frameOn fr₁,
     initial_affine_jet_bound_of_eqOn opened sub frameOn frJ⟩
 
+set_option maxHeartbeats 8000000 in
+/-- After the terminal scale is fixed the full normalized curvature is
+available. Only the order-one inverse is used for the affine change. -/
+theorem integral_affine_row_frame_prices
+    (J:ℕ) (μ a₀ L₀ U₀ firstCost K:ℝ) (hα₀:0<a₀)
+    (hu:0≤U₀) (hf:0≤firstCost) (hk:0≤K) :
+    let I:=max 1 J
+    ∃ rowLow>0,∃ rowHigh>0,∃ frameLow>0,∃ frameHigh>0,∃ Λ≥0,
+    ∀ (block:ℕ→TransferBlock) (stage order:ℕ), I+1≤order →
+    ∀ (centers:«ι»→Model) (s₀:Installation.FiniteInstallationFamily.Scale) (small:(s₀:ℝ)≤1),
+    ∀ (g₁:Reference.Draft.Metric n M) (F:M→Target),
+    ∀ (state:State) (lowCheck:ℝ),
+    PhysicalCorrectionOrderAt atlas centers s₀ block g₁ F μ L₀ a₀ lowCheck stage order state →
+    let β:=state.width*state.amplitude^(block stage).ε
+    ∀ (bp:0<β), β≤1 →
+    let native:=TransferAtlas.ofBufferedScalarAtlas atlas centers s₀ small
+    let σ:=(s₀:ℝ)*μ
+    let current:=installedPosition F state.position σ
+    let demand:=originalTransferDemand g₁ current σ state.amplitude
+    let pair:=smoothedCorrectionPair (block stage).grade β native.part native.chart native.cutoff
+      state.position demand
+    let Fbar:=installedPosition F pair.1 σ
+    ∀ (i:«ι») (Ω B₁:Set Model), IsOpen Ω → B₁⊆Ω → Convex ℝ B₁ →
+    let e:=native.chart i
+    Ω⊆atlas.observationSet centers s₀ i∩e.target →
+    ∀ y∈B₁,B₁⊆Metric.closedBall y β → ∀ actual:Model→ObsOut→L[ℝ]Target,‖actual y‖≤U₀ →
+    ∀ N:NormalMeanChart Fibre qFrame Fbar e σ,
+    AffineMeasuredShapeChart tensor Fbar e σ y actual N →
+    ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre,FullMetricRowJetPrice metric 1 K (N.row y) →
+    ‖fderiv ℝ N.row y‖≤firstCost →
+    let G₁:=Fbar ∘ (e.symm:Model→M)
+    let ref:=fun z=>(firstJetNormal (fderiv ℝ G₁ z)).starProjection.comp (actual y)
+    let rawRow:=physicalMaterialShapeRow tensor σ G₁ ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
+    (∃ change:Model→L[ℝ](ObsOut→L[ℝ]ObsOut),‖change‖≤Λ ∧
+      N.row=(fun z=>(ContinuousLinearMap.id ℝ ObsOut+change (z-y)).comp (rawRow z)) ∧
+      N.frame=(fun z=>(ref z).comp (ContinuousLinearMap.id ℝ ObsOut+change (z-y)).adjoint)) ∧
+    WeightedJetBound 1 ⟨1,zero_lt_one⟩ B₁ N.row rowLow ∧
+    WeightedJetBound I ⟨β,bp⟩ B₁ N.row rowHigh ∧
+    WeightedJetBound 1 ⟨1,zero_lt_one⟩ B₁ N.frame frameLow ∧
+    WeightedJetBound I ⟨β,bp⟩ B₁ N.frame frameHigh := by
+  classical
+  intro I
+  let P:=max L₀ 1
+  have hP:0≤P:=zero_le_one.trans (le_max_right _ _)
+  obtain ⟨c₁,hc₁,frame₁⟩:=exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame 1 a₀ P hα₀ hP
+  obtain ⟨cJ,hcJ,frameJ⟩:=exists_weighted_frozen_affine_frame_price n (criticalDim n) qFrame I a₀ P hα₀ hP
+  obtain ⟨d₁,hd₁,raw₁⟩:=exists_frozen_material_row_budget (p₁:=criticalDim n) (q₁:=qFrame) tensor 1 a₀ P hα₀ hP
+  obtain ⟨dJ,hdJ,rawJ⟩:=exists_frozen_material_row_budget (p₁:=criticalDim n) (q₁:=qFrame) tensor I a₀ P hα₀ hP
+  let H:=|μ⁻¹| * P
+  have hH:0≤H:=mul_nonneg (abs_nonneg _) hP
+  let r₁:=∑ i:Fin qFrame,‖materialRowInsertion tensor i‖*(2^(1:ℕ)*(U₀*d₁)*H)
+  let rJ:=∑ i:Fin qFrame,‖materialRowInsertion tensor i‖*(2^I*(U₀*dJ)*H)
+  have hr₁:0≤r₁:=Finset.sum_nonneg (fun i _=>by positivity)
+  have hrJ:0≤rJ:=Finset.sum_nonneg (fun i _=>by positivity)
+  let Λ:=(firstCost+r₁)*K
+  have hΛ:0≤Λ:=mul_nonneg (add_nonneg hf hr₁) hk
+  let rate (d:ℕ):ℝ:=1+((d:ℝ)+1)*Λ
+  have rateNN (d:ℕ):0≤rate d:=by dsimp only [rate]; positivity
+  let rowFee (d:ℕ) (r:ℝ):ℝ:=1+rate d*r
+  have feePos (d:ℕ) {r:ℝ} (hr:0≤r):0<rowFee d r:=
+    add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (rateNN d) hr)
+  refine ⟨rowFee 1 r₁,feePos _ hr₁,rowFee I rJ,feePos _ hrJ,
+    rowFee 1 (U₀*c₁),feePos _ (mul_nonneg hu hc₁.le),
+    rowFee I (U₀*cJ),feePos _ (mul_nonneg hu hcJ.le),Λ,hΛ,?_⟩
+  intro block stage order grade centers s₀ small g₁ F state lowCheck
+    source β bp bu native σ current demand pair Fbar i Ω B₁ opened sub convex e
+    obs y hy window actual column N affine metric inverse firstAt G₁ ref rawRow
+  let one:Installation.FiniteInstallationFamily.Scale:=⟨1,zero_lt_one⟩
+  let scale:Installation.FiniteInstallationFamily.Scale:=⟨β,bp⟩
+  let target₁:=Fbar ∘ (e.symm:Model→M)
+  let offset:=(s₀:ℝ)⁻¹ • Fbar ((atlas.chart i).symm (centers i))
+  let fn:=nativePosition (Fbar ∘ ((atlas.chart i).symm:Model→M)) (centers i) s₀
+  have centered:(fun z=>(s₀:ℝ)⁻¹ • target₁ z-offset)=fn:=by
+    funext z
+    exact (smul_sub (s₀:ℝ)⁻¹ _ _).symm
+  have obsAll:Ω⊆atlas.observationSet centers s₀ i:=fun _ hx=>(obs hx).1
+  have obsB:B₁⊆atlas.observationSet centers s₀ i:=sub.trans obsAll
+  have obsTarget:Ω⊆e.target:=fun _ hx=>(obs hx).2
+  have Ipos:1≤I:=le_max_left _ _
+  have lowSource:=normalized_native_shape_budget_at_source_order atlas centers s₀ small block g₁ F μ L₀ a₀
+    lowCheck stage state order source 1 (by omega) one le_rfl (Or.inl le_rfl) i Ω obsAll
+  have highSource:=normalized_native_shape_budget_at_source_order atlas centers s₀ small block g₁ F μ L₀ a₀
+    lowCheck stage state order source I grade scale bu (Or.inr le_rfl) i Ω obsAll
+  have cls:∀ z∈Ω,fderiv ℝ fn z∈FirstJetClass.firstJets L₀ a₀:=lowSource.1
+  have clsB:∀ z∈B₁,fderiv ℝ fn z∈FirstJetClass.firstJets L₀ a₀:=fun z hz=>cls z (sub hz)
+  have slopes₁:WeightedJetBound 1 one B₁ (fderiv ℝ fn) P:=
+    ⟨lowSource.2.1.1,fun k kh z hz=>lowSource.2.1.2 k kh z (sub hz)⟩
+  have slopesJ:WeightedJetBound I scale B₁ (fderiv ℝ fn) P:=
+    ⟨highSource.2.1.1,fun k kh z hz=>highSource.2.1.2 k kh z (sub hz)⟩
+  have nativeFacts:=source.native_source small
+  have reg:ContDiffOn ℝ ∞ target₁ Ω:=
+    (physical_chart_immersion Fbar nativeFacts.1 nativeFacts.2.1 e (native.maximal i)).1.mono obsTarget
+  have normReg:ContDiffOn ℝ ∞ fn Ω:=by
+    rw [←centered]
+    exact (reg.const_smul _).sub contDiffOn_const
+  have inj:∀z∈Ω,Injective (fderiv ℝ fn z):=by
+    intro z hz u v heq
+    by_contra hne
+    have h: a₀*‖u-v‖≤‖fderiv ℝ fn z (u-v)‖:=(cls z hz).2 _
+    rw [map_sub,heq,sub_self,norm_zero] at h
+    exact (not_lt_of_ge h) (mul_pos hα₀ (norm_pos_iff.mpr (sub_ne_zero.mpr hne)))
+  let normRef:=fun z=>(firstJetNormal (fderiv ℝ fn z)).starProjection.comp (actual y)
+  let id₀:=fun _:Model=>ContinuousLinearMap.id ℝ ObsOut
+  let normRow:=physicalMaterialShapeRow tensor μ fn normRef id₀
+  have smoothRef:ContDiffOn ℝ ∞ normRef Ω:=
+    (smooth_normal_projector fn opened normReg inj).clm_comp contDiffOn_const
+  have smoothNorm:ContDiffOn ℝ ∞ normRow Ω:=smooth_physical_shape_row tensor μ fn opened normReg normRef
+    smoothRef (fun z _ v=>(firstJetNormal (fderiv ℝ fn z)).starProjection_apply_mem _)
+  have aligned:=scaled_terminal_shape_reading tensor opened target₁ fn reg s₀ s₀.property μ offset
+    (fun z=>congrFun centered.symm z) normRef id₀
+  have sameRow:EqOn normRow rawRow Ω:=by
+    intro z hz
+    obtain ⟨same,read⟩:=aligned z hz
+    have here:PhysicalRowReading tensor σ target₁ ref id₀ normRow z:=by
+      intro u w
+      have h:=read u w
+      change normRow z (tensor.symm (symmetricSquareProduct Model u w))=
+        σ⁻¹ • (((normRef z).comp (id₀ z)).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
+          (nativeSecondFormArray target₁ z u w) at h
+      change normRow z (tensor.symm (symmetricSquareProduct Model u w))=
+        σ⁻¹ • ((ref z).comp (id₀ z)).adjoint (nativeSecondFormArray target₁ z u w)
+      simpa only [normRef,ref,G₁,target₁,id₀,ContinuousLinearMap.comp_id,same] using h
+    exact here.eq_material (reg.contDiffAt (opened.mem_nhds hz))
+  obtain ⟨change,field,frameEq⟩:=affine
+  let mat:=fun z:Model=>ContinuousLinearMap.id ℝ ObsOut+change (z-y)
+  have rowEq:EqOn N.row (fun z=>(mat z).comp (normRow z)) Ω:=by
+    intro z hz
+    rw [field]
+    change (mat z).comp (rawRow z)=(mat z).comp (normRow z)
+    rw [sameRow hz]
+  have frameOn:EqOn N.frame (fun z=>(normRef z).comp (mat z).adjoint) Ω:=by
+    intro z hz
+    rw [frameEq]
+    change (ref z).comp (mat z).adjoint=(normRef z).comp (mat z).adjoint
+    have plane:firstJetNormal (fderiv ℝ fn z)=firstJetNormal (fderiv ℝ target₁ z):=(aligned z hz).1
+    simp only [normRef,ref,G₁,target₁,plane]
+  have N0:N.row y=normRow y:=by
+    simpa only [mat,sub_self,map_zero,add_zero,ContinuousLinearMap.id_comp] using rowEq (sub hy)
+  have lower (z:Model) (hz:z∈B₁) (v:Model):a₀*‖v‖≤‖fderiv ℝ fn z v‖:=(clsB z hz).2 v
+  have bounds₁:WeightedJetBound 1 one B₁ normRow r₁:=
+    (raw₁ one Ω B₁ opened sub fn normReg inj lower slopes₁ μ H hH
+      (fun k hk z hz=>lowSource.2.2 k hk z (sub hz)) (actual y) U₀ column).2
+  have boundsJ:WeightedJetBound I scale B₁ normRow rJ:=
+    (rawJ scale Ω B₁ opened sub fn normReg inj lower slopesJ μ H hH
+      (fun k hk z hz=>highSource.2.2 k hk z (sub hz)) (actual y) U₀ column).2
+  have ball₁:B₁⊆Metric.closedBall y 1:=window.trans (Metric.closedBall_subset_closedBall bu)
+  have calibrated:‖change‖≤Λ:=by
+    have jets: fderiv ℝ (fun z=>(mat z).comp (normRow z)) y=fderiv ℝ N.row y:=
+      (rowEq.eventuallyEq_of_mem (opened.mem_nhds (sub hy))).fderiv_eq.symm
+    have p:=weighted_affine_slope_from_measured_jet metric normRow N.row y change opened smoothNorm
+      one 1 hy sub ball₁ bounds₁ (N0 ▸ inverse) (by simpa only [one,one_mul] using firstAt) jets
+    simpa only [one,one_mul,Λ] using p
+  have slopeJ:(scale:ℝ)*‖change‖≤Λ:=(mul_le_of_le_one_left (norm_nonneg _) bu).trans calibrated
+  have slope₁:(one:ℝ)*‖change‖≤Λ:=by simpa only [one,one_mul] using calibrated
+  have fr₁:=frame₁ one Ω B₁ opened sub fn normReg inj lower slopes₁ (actual y) U₀ column y ball₁ change Λ slope₁
+  have frJ:=frameJ scale Ω B₁ opened sub fn normReg inj lower slopesJ (actual y) U₀ column y window change Λ slopeJ
+  have ro₁:=weighted_affine_output_row normRow y change opened smoothNorm one 1 sub ball₁ bounds₁ slope₁
+  have roJ:=weighted_affine_output_row normRow y change opened smoothNorm scale I sub window boundsJ slopeJ
+  exact ⟨⟨change,calibrated,field,frameEq⟩,
+    initial_affine_jet_bound_of_eqOn opened sub rowEq ro₁,
+    initial_affine_jet_bound_of_eqOn opened sub rowEq roJ,
+    initial_affine_jet_bound_of_eqOn opened sub frameOn fr₁,
+    initial_affine_jet_bound_of_eqOn opened sub frameOn frJ⟩
+
+#print axioms integral_affine_row_frame_prices
+
 include hh in
 /-- The charged original columns give an upper bound for the frame of
 the actual reached normal chart at its center, independent of its later
@@ -16934,6 +17100,122 @@ theorem FundedPolarChartCover.initial_gaussian_flight_threshold
   exact ⟨full (4*u) room y hy,(full (4*u) room y hy).trans observations⟩
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+theorem FundedPolarChartCover.integral_gaussian_flight_threshold (stage:ℕ)
+    (J:ℕ) (rowLow rowHigh frameFirst frameHigh K limit η b:ℝ)
+    (frameFirstNonneg:0≤frameFirst) (frameHighNonneg:0≤frameHigh)
+    (limitPos:0<limit) (etaPos:0<η) (bPos:0<b) :
+    let κ:=fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511
+    let fee:=1+|rowLow*kernelGainConstant volume κ J+rowHigh*kernelTailConstant volume κ 512| + |rowHigh|
+    let motion:=min η (min limit ((1/8)/(1+|K|)))
+    ∃ entry>0,entry≤1 ∧ ∀ (blocks:PhysicalTransferBlocks atlas)
+      (centers:«ι»→Model) (width:Installation.FiniteInstallationFamily.Scale) (small:(width:ℝ)≤1)
+      (F₀:M→Target) (μ:ℝ) (state:State),
+      PhysicalIterationStandard atlas centers width small blocks.block g F₀ ((width:ℝ)*μ) stage state →
+      (blocks.block stage).ε=blockExponent stage/2048 → state.amplitude≤entry →
+      let β:=state.width*state.amplitude^(blocks.block stage).ε
+      let u:=β*state.amplitude^(blockExponent stage/1024)
+      0<u ∧ 4*u≤β ∧ 2*β≤atlas.radius ∧
+      ∀ (par:PhysicalFeedbackParameters n stage) (z:ℝ),sampledFeedbackBand true par z →
+        let d:=b*Real.sqrt (state.amplitude^z)
+        0<d ∧ 2*d≤u ∧ 2*d≤1 ∧
+        fee*((2*d)/u)≤motion ∧ frameFirst*(2*d)≤η ∧ (1+frameHigh)*((2*d)/u)≤min 1 η ∧
+        ∀ a∈rooms.centers,let i:=rooms.chart a
+          let point:=fun v:Model => centers i+(width:ℝ) • v
+          let native:=TransferAtlas.ofBufferedScalarAtlas atlas centers width small
+          ∀ y:Model,point y∈Metric.ball (atlas.chart i a) (rooms.radius a/8) →
+            Metric.closedBall y (4*u)⊆point ⁻¹' Metric.ball (atlas.chart i a) (rooms.radius a/4) ∧
+            Metric.closedBall y (4*u)⊆atlas.observationSet centers width i∩(native.chart i).target := by
+  classical
+  intro κ fee motion
+  obtain ⟨gap,gapPos,geometry⟩:=rooms.native_interpolation_collars
+  let α:ℝ:=blockExponent stage/1024
+  let gain:=physicalFeedbackMargin stage-α-blockExponent stage/512
+  let roomFee:=min (gap/4) ((1:ℝ)/4)
+  have alphaPos:0<α:=div_pos (blockExponent_pos stage) (by norm_num)
+  have gainPos:0<gain:=by
+    dsimp only [gain,α,physicalFeedbackMargin]
+    linarith only [blockExponent_pos stage]
+  have roomPos:0<roomFee:=lt_min (div_pos gapPos (by norm_num)) (by norm_num)
+  have motionPos:0<motion:=lt_min etaPos (lt_min limitPos
+    (div_pos (by norm_num) (add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg K))))
+  have feeOne:1≤fee:=by
+    dsimp only [fee]
+    linarith only [abs_nonneg (rowLow*kernelGainConstant volume κ J+rowHigh*kernelTailConstant volume κ 512),
+      abs_nonneg rowHigh]
+  have doublePos:0<2*b:=mul_pos (by norm_num) bPos
+  have rowNonneg:0≤(2*b)*fee:=mul_nonneg doublePos.le (zero_le_one.trans feeOne)
+  have frameNonneg:0≤(2*b)*(1+frameHigh):=
+    mul_nonneg doublePos.le (add_nonneg zero_le_one frameHighNonneg)
+  obtain ⟨atlasCap,atlasPos,atlasOne,taylor⟩:=atlasTaylorWidth_threshold atlas.radius_pos
+    (div_pos (blockExponent_pos stage) (by norm_num : 0<(2048:ℝ)))
+  obtain ⟨frameCap,framePos,radii⟩:=feedback_flight_radius_cap stage (2*b) frameFirst gap
+    (min 1 η) doublePos frameFirstNonneg gapPos (lt_min zero_lt_one etaPos)
+  let collarCap:=fixedSourceThreshold 1 α roomFee
+  let rowCap:=fixedSourceThreshold ((2*b)*fee) gain (min motion 1)
+  let highCap:=fixedSourceThreshold ((2*b)*(1+frameHigh)) gain (min 1 η)
+  have pC:0<collarCap:=(fixedSourceThreshold_spec (by norm_num : 0≤(1:ℝ)) alphaPos roomPos).1
+  have pR:0<rowCap:=(fixedSourceThreshold_spec rowNonneg gainPos (lt_min motionPos zero_lt_one)).1
+  have pH:0<highCap:=(fixedSourceThreshold_spec frameNonneg gainPos (lt_min zero_lt_one etaPos)).1
+  let entry:=min atlasCap (min collarCap (min rowCap (min frameCap highCap)))
+  refine ⟨entry,lt_min atlasPos (lt_min pC (lt_min pR (lt_min framePos pH))),
+    (min_le_left _ _).trans atlasOne,?_⟩
+  intro blocks centers width small F₀ μ state standard exponent under β u
+  have hAtlas:=under.trans (min_le_left _ _)
+  have afterAtlas:=under.trans (min_le_right _ _)
+  have hCollar:=afterAtlas.trans (min_le_left _ _)
+  have afterCollar:=afterAtlas.trans (min_le_right _ _)
+  have hRow:=afterCollar.trans (min_le_left _ _)
+  have bothFrame:=afterCollar.trans (min_le_right _ _)
+  have hFrame:=bothFrame.trans (min_le_left _ _)
+  have hHigh:=bothFrame.trans (min_le_right _ _)
+  have betaPos:0<β:=mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)
+  have betaOne:β≤1:=by
+    dsimp only [β]
+    apply (mul_le_of_le_one_right state.width_pos.le _).trans state.width_le_one
+    rw [exponent]
+    exact Real.rpow_le_one state.positive.le state.small.le (div_nonneg (blockExponent_pos stage).le (by norm_num))
+  have uPos:0<u:=mul_pos betaPos (Real.rpow_pos_of_pos state.positive _)
+  have fraction:state.amplitude^α≤roomFee:=by
+    simpa only [one_mul] using native_interpolation_buffer_fee (w:=1) state.positive le_rfl
+      (blockExponent_pos stage) roomPos hCollar
+  have internal:4*u≤β:=by
+    have q:=mul_le_mul_of_nonneg_left (fraction.trans (min_le_right _ _)) betaPos.le
+    change 4*(β*state.amplitude^α)≤β
+    linarith only [q]
+  have room:4*u≤gap:=by
+    have q:β*state.amplitude^α≤gap/4:=
+      (mul_le_of_le_one_left (Real.rpow_nonneg state.positive.le _) betaOne).trans
+        (fraction.trans (min_le_left _ _))
+    change 4*(β*state.amplitude^α)≤gap
+    linarith only [q]
+  have atlasWidth:2*β≤atlas.radius:=by
+    dsimp only [β]
+    rw [exponent]
+    exact (taylor state.amplitude state.width state.positive hAtlas state.width_pos state.width_le_one).2.2
+  refine ⟨uPos,internal,atlasWidth,?_⟩
+  intro par z band d
+  obtain ⟨_,_,_,_,rootPos,_,_,_,_,pay⟩:=native_flight_interpolation_window standard exponent par z band.floor
+  have dPos:0<d:=mul_pos bPos rootPos
+  have frame:=radii state.positive state.small.le hFrame band.floor
+  have eqD:(2*b)*Real.sqrt (state.amplitude^z)=2*d:=by dsimp only [d];ring
+  have rowFee:fee*((2*d)/u)≤min motion 1:=by
+    calc fee*((2*d)/u)=((2*b)*fee)*(Real.sqrt (state.amplitude^z)/u):=by dsimp only [d];ring
+         _≤min motion 1:=pay _ rowNonneg _ (lt_min motionPos zero_lt_one) hRow
+  have highFee:(1+frameHigh)*((2*d)/u)≤min 1 η:=by
+    calc (1+frameHigh)*((2*d)/u)=((2*b)*(1+frameHigh))*(Real.sqrt (state.amplitude^z)/u):=by dsimp only [d];ring
+         _≤min 1 η:=pay _ frameNonneg _ (lt_min zero_lt_one etaPos) hHigh
+  have inside:2*d≤u:=(div_le_one uPos).mp
+    ((le_mul_of_one_le_left (div_nonneg (by positivity) uPos.le) feeOne).trans
+      (rowFee.trans (min_le_right _ _)))
+  refine ⟨dPos,inside,eqD ▸ frame.2.1,rowFee.trans (min_le_left _ _),
+    eqD ▸ frame.2.2.2.trans (min_le_right _ _),highFee,?_⟩
+  intro a ha i point native y hy
+  obtain ⟨_,_,observations,full⟩:=geometry a ha centers width small
+  exact ⟨full (4*u) room y hy,(full (4*u) room y hy).trans observations⟩
+
+#print axioms FundedPolarChartCover.integral_gaussian_flight_threshold
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 /-- The tests on a first state are made on the purchased atlas. Both feedback
 bands use the same interpolation and observation collars. -/
 def FundedPolarChartCover.InitialFlightAt
@@ -24087,6 +24369,109 @@ theorem FundedPolarChartCover.integral_first_normal_prices
     cut frames (by linarith only [min_le_left (1:ℝ) η])⟩
 
 #print axioms FundedPolarChartCover.integral_first_normal_prices
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+set_option maxHeartbeats 10000000 in
+theorem FundedPolarChartCover.integral_stage_normal_prices
+    (stage J:ℕ) (ord:1≤J) (L₀ a₀ μ R K limit η b:ℝ)
+    (hα:0<a₀)
+    (limitPos:0<limit) (etaPos:0<η) (bPos:0<b) :
+    ∃ entry>0, entry≤1 ∧
+    ∀ (blocks:PhysicalTransferBlocks atlas) (aux:ℕ→TransferBlock) (order:ℕ),
+    max 1 (J+513)+1≤order →
+    ∀ (centers:«ι»→Model) (width:Installation.FiniteInstallationFamily.Scale) (small:(width:ℝ)≤1),
+    ∀ F:M→Target,ContMDiff IM 𝓘(ℝ,Target) ∞ F → ∀ (state:State) (lowCheck:ℝ),
+    PhysicalCorrectionOrderAt atlas centers width (materialObservationBlocks blocks.block aux) g F μ L₀ a₀ lowCheck stage order state →
+    PhysicalIterationStandard atlas centers width small blocks.block g F ((width:ℝ)*μ) stage state →
+    (blocks.block stage).ε=blockExponent stage/2048 → state.amplitude≤entry →
+    let β:=state.width*state.amplitude^(blocks.block stage).ε
+    let u:=β*state.amplitude^(blockExponent stage/1024)
+    let native:=TransferAtlas.ofBufferedScalarAtlas atlas centers width small
+    let σ:=(width:ℝ)*μ
+    let current:=installedPosition F state.position σ
+    let demand:=originalTransferDemand g current σ state.amplitude
+    let pair:=smoothedCorrectionPair (blocks.block stage).grade β native.part native.chart native.cutoff
+      state.position demand
+    let Fbar:=installedPosition F pair.1 σ
+    ∀ (a:M),a∈rooms.centers → let i:=rooms.chart a
+      let e:=native.chart i
+      let point:=fun v:Model=>centers i+(width:ℝ) • v
+      ∀ y:Model,point y∈Metric.ball (atlas.chart i a) (rooms.radius a/8) →
+      ∀ (N:NormalMeanChart Vg qFrame Fbar e σ),
+      (∃ actual:Model→ObsOut→L[ℝ]Target,
+        AffineMeasuredShapeChart j₀ Fbar e σ y actual N ∧
+        N.frame y=actual y ∧ ‖N.frame y‖≤1) →
+      ∀ (par:PhysicalFeedbackParameters n stage) (z₀:ℝ), sampledFeedbackBand true par z₀ →
+      let t:=b*Real.sqrt (state.amplitude^z₀)
+      ∀ (metric:Vg≃L[ℝ]StrongDual ℝ Vg) (base:ℕ) (Z:Set Model),
+      Z=Metric.ball y t → PurchasedNormalRowBounds N metric base Z t R K →
+      ∀ (v:{s:ℝ // 0<s}), (v:ℝ) ≤ 2*t → ∀ T ⊆ Z,
+      WeightedJetBound J v T N.row (R+η) ∧
+      WeightedJetBound J v T (fderiv ℝ N.row) (R+η) ∧ WeightedJetBound J v T N.frame 2 := by
+  obtain ⟨r₁,_,r₂,_,f₁,hf₁,f₂,hf₂,Λ,_,pay⟩ :=
+    integral_affine_row_frame_prices (atlas:=atlas) (tensor:=j₀) (qFrame:=qFrame)
+      (J+513) μ a₀ L₀ 1 (max R 0) (max K 0) hα zero_le_one (le_max_right _ _) (le_max_right _ _)
+  obtain ⟨entry,ep,eu,flight⟩ := rooms.integral_gaussian_flight_threshold (g:=g)
+    stage J r₁ r₂ f₁ f₂ K limit η b hf₁.le hf₂.le limitPos etaPos bPos
+  refine ⟨entry,ep,eu,?_⟩
+  intro blocks aux order enough centers width small F smoothF state lowCheck
+    source standard exponent used β u native σ current demand pair Fbar a ha i e point
+    y inner N affine par z₀ sampled t metric base Z window paid v fit T sub
+  obtain ⟨actual,aff,eq,upper⟩ := affine
+  have positive : 0 < t := mul_pos bPos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _))
+  have atY : y ∈ Z := by rw [window]; exact Metric.mem_ball_self positive
+  have inv : FullMetricRowJetPrice metric 1 (max K 0) (N.row y) := by
+    have old := paid.1 y atY
+    exact ⟨old.1,old.2.1,old.2.2.1.trans (le_max_left _ _),fun k hk => (old.2.2.2 k (by omega)).trans (le_max_left _ _)⟩
+  obtain ⟨r₀,d₀,_⟩ := paid.2 v fit Z Subset.rfl
+  have row : ‖N.row y‖ ≤ R := by simpa using r₀.2 0 (Nat.zero_le _) y atY
+  have derivative : ‖fderiv ℝ N.row y‖ ≤ R := by simpa using d₀.2 0 (Nat.zero_le _) y atY
+  obtain ⟨βpos,βone,upos,uβ,_,_,_,_,moments,_⟩:=
+    native_flight_interpolation_window standard exponent par z₀ sampled.floor
+  obtain ⟨_,four,betaAtlas,test⟩:=flight blocks centers width small F μ state standard exponent used
+  obtain ⟨tpos,du,_,rowCost,_,frameCost,charts⟩:=test par z₀ sampled
+  have hd:0<2*t:=mul_pos (by norm_num : 0<(2:ℝ)) tpos
+  obtain ⟨collar,obs⟩:=charts a ha y inner
+  let O:=Metric.ball y (4*u)
+  have target:O⊆atlas.observationSet centers width i∩e.target:=Metric.ball_subset_closedBall.trans obs
+  have atO:y∈O:=Metric.mem_ball_self (by linarith only [upos])
+  have box:O⊆Metric.closedBall y β:=
+    Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall four)
+  obtain ⟨l,lowFee,highFee,_,frameFee⟩:=pay (materialObservationBlocks blocks.block aux) stage order enough centers width small
+    g F state lowCheck source βpos βone i O O Metric.isOpen_ball Subset.rfl
+    (convex_ball y (4*u)) target
+    y atO box actual (eq ▸ upper) N aff metric inv (derivative.trans (le_max_left _ _))
+  obtain ⟨smooth,imm⟩:=physical_chart_immersion Fbar (source.native_source small).1
+    (source.native_source small).2.1 e (native.maximal i)
+  have rowSmooth:ContDiffOn ℝ ∞ N.row O:=
+    (AffineMeasuredShapeChart.row_smooth_of_immersion j₀ Fbar e σ y actual N aff smooth imm).mono
+      (fun z hz=>(target hz).2)
+  have frameSmooth:ContDiffOn ℝ ∞ N.frame O:=
+    (AffineMeasuredShapeChart.frame_smooth_of_immersion j₀ Fbar e σ y actual N aff smooth imm).mono
+      (fun z hz=>(target hz).2)
+  let motion:=min η (min limit ((1/8)/(1+|K|)))
+  have positiveMotion:0<motion:=lt_min etaPos (lt_min limitPos
+    (div_pos (by norm_num) (add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg K))))
+  obtain ⟨_,_,_,rows,jets,frames⟩ :=
+    first_flight_spatial_fields N.row N.frame y J ord ⟨β,βpos⟩ ⟨u,upos⟩ ⟨2*t,hd⟩
+      du uβ moments r₁ r₂ f₂ R R motion (min 1 η) positiveMotion (lt_min zero_lt_one etaPos)
+      rowSmooth frameSmooth lowFee ⟨highFee.1,fun k hk=>highFee.2 k (by omega)⟩
+      ⟨frameFee.1,fun k hk=>frameFee.2 k (by omega)⟩ row derivative upper rowCost frameCost
+  have inside : T ⊆ Metric.closedBall y (2*t) :=
+    sub.trans (by rw [window]; exact Metric.ball_subset_closedBall.trans
+      (Metric.closedBall_subset_closedBall (by linarith only [positive])))
+  have cut {V:Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {f:Model → V} {B C:ℝ}
+      (h:WeightedJetBound J ⟨2*t,hd⟩ (Metric.closedBall y (2*t)) f B) (le:B≤C) :
+      WeightedJetBound J v T f C := by
+    refine ⟨h.1.trans le,?_⟩
+    intro k hk x hx
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le fit k)
+      (norm_nonneg _)).trans ((h.2 k hk x (inside hx)).trans le)
+  exact ⟨cut rows (add_le_add le_rfl (min_le_left _ _)),
+    cut jets (add_le_add le_rfl (min_le_left _ _)),
+    cut frames (by linarith only [min_le_left (1:ℝ) η])⟩
+
+#print axioms FundedPolarChartCover.integral_stage_normal_prices
 
 theorem PurchasedNormalRowBounds.section_at {F : M → Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
     {N : NormalMeanChart Vg qFrame F e σ} {metric : Vg ≃L[ℝ] StrongDual ℝ Vg}
