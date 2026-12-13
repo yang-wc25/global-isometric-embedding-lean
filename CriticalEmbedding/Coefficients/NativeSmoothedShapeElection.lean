@@ -4899,7 +4899,7 @@ def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M)
 
 variable (H₁:ReachedGaussianTarget R E₀)
 
-private theorem ReachedGaussianTarget.chart_regular (i:↥E₀.labels) :
+theorem ReachedGaussianTarget.chart_regular (i:↥E₀.labels) :
     ContDiffOn ℝ ∞ (chartTensorField (chartOf i.val) H₁.tensorField.val) (E₀.equation R i).domain := by
   let N := E₀.equation R i
   have smooth := ((covectorChartForm N.stress).contDiff.comp (H₁.smooth i)).contDiffOn
@@ -5090,7 +5090,7 @@ def ReachedGaussianTarget.totalCoefficient (order k grade:ℕ) (C:ℝ) :
     SymmetricTensorSection (I:=IM) (M:=M) :=
   materialTensorSum 1 (H₁.contribution R E₀ order k grade C)
 
-private theorem ReachedGaussianTarget.total_regular (order k grade:ℕ) (C:ℝ)
+theorem ReachedGaussianTarget.total_regular (order k grade:ℕ) (C:ℝ)
     (ob:OpenPartialHomeomorph M Model) (atlas:ob∈IsManifold.maximalAtlas IM ∞ M) :
     ContDiffOn ℝ ∞ (chartTensorField ob (H₁.totalCoefficient R E₀ order k grade C).val) ob.target :=
   materialTensorSum_regular 1 _ ob (fun i=>H₁.contribution_regular R E₀ order k grade C i ob atlas)
@@ -13251,7 +13251,7 @@ private theorem ReachedGaussianTarget.active_pullback_price (order j k:ℕ) (C:�
   exact pulled.2 l hl z (mem_singleton z)
 
 
-private theorem ReachedGaussianTarget.degree_zero_in_observer (order j:ℕ) (C:ℝ)
+theorem ReachedGaussianTarget.degree_zero_in_observer (order j:ℕ) (C:ℝ)
     (i:↥E₀.labels) (o:L) {z:Model} (hz:z∈(site.chart o).target) :
     let N:=E₀.equation R i
     let T:=H₁.contribution R E₀ order j 0 C i
@@ -13382,7 +13382,7 @@ theorem ReachedGaussianPartition.physical_diagonal_placement (order:ℕ) (C:ℝ)
   obtain ⟨P,support,_,paid⟩ := E₀.physical_diagonal_placement_with_germs R order C
   exact ⟨P,support,paid⟩
 
-private theorem material_triangle_by_degree {Y:Type*} [AddCommMonoid Y]
+theorem material_triangle_by_degree {Y:Type*} [AddCommMonoid Y]
     (p:ℕ) (f:ℕ→ℕ→Y) :
     (∑j:Fin (p+1),∑l:Fin (p-j.val+1),f j.val l.val)=
       ∑k:Fin (p+1),∑l:Fin (k.val+1),f (k.val-l.val) l.val := by
