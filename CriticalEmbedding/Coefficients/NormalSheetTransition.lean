@@ -10,6 +10,11 @@ element with its chosen weight. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option Elab.async false
 
 namespace CriticalEmbedding.Coefficients.NormalSheetTransition
 
@@ -46,7 +51,7 @@ def marked : C(BaseOn A i j b onBoth mark,B) :=
 local notation "K" => BaseOn A i j b onBoth mark
 local notation "μ" => marked A i j b onBoth mark
 
-def atlas := A.pulled μ μ.continuous
+def atlas := A.pulled μ (μ).continuous
 
 local notation "T" => atlas A i j b onBoth mark
 local notation "Dom" => Sheets T i
@@ -114,18 +119,22 @@ local notation "sourceBox" => (neighborhood H src).val
 local notation "targetBox" => (neighborhood J target).val
 local notation "Disc" => TopCat.of {v : sourceBox // v.val∉U}
 
+private def baseCoordinate {X Y Z W₀ : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] [TopologicalSpace W₀] (e : X ≃ₜ Y × Z) (g : C(W₀,X)) :
+    C(W₀,Y) := ⟨fun x => (e (g x)).1,continuous_fst.comp (e.continuous.comp g.continuous)⟩
+
 def sourceBase : Disc ⟶ TopCat.of (Base (F := F) (a := p) (src).s) :=
-  TopCat.ofHom ((ContinuousMap.fst _ _).comp
-    ((productCoordinates H (src).s (src).r (src).box).toContinuousMap.comp ⟨Subtype.val,continuous_subtype_val⟩))
+  TopCat.ofHom (baseCoordinate (productCoordinates H (src).s (src).r (src).box)
+    ⟨Subtype.val,continuous_subtype_val⟩)
 
 def targetBase : Disc ⟶ TopCat.of (Base (F := G) (a := q) target.s) := by
   let into : MapsTo f.f sourceBox targetBox := fun _ h => (carrier_bounds H J f target N h).2.2
   let v := f.subsetMap (fun _ h => (carrier_bounds H J f target N h).2.1) into
-  exact TopCat.ofHom ((ContinuousMap.fst _ _).comp
-    ((productCoordinates J target.s target.r target.box).toContinuousMap.comp
-      (v.comp ⟨Subtype.val,continuous_subtype_val⟩)))
+  exact TopCat.ofHom (baseCoordinate (productCoordinates J target.s target.r target.box)
+    (v.comp ⟨Subtype.val,continuous_subtype_val⟩))
 
-variable (μ₀ : C(Disc,B)) (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
+variable (μ₀ : C(TopCat.of {v : (neighborhood H (carrier H J f target N)).val // v.val∉U},B))
+  (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
 
 local notation "sheets" => atlas A i j b onBoth μ₀
 local notation "d₀" => deck sheets i
@@ -134,8 +143,15 @@ local notation "ψ₀" => rightSheet A i j b onBoth μ₀
 local notation "rootMap" => baseMap A i j b onBoth μ₀
 local notation "π" => rootMap ≫ sourceBase H J f target N
 local notation "π'" => rootMap ≫ targetBase H J f target N
-local notation "πfix" => (fun y => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
-local notation "πfix'" => (fun y => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
+local notation "πfix" => (fun y : Sheets sheets i => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
+local notation "πfix'" => (fun y : Sheets sheets i => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
+
+private theorem generator_push (naturality : ∀ w,f.push c (ξ w)=ξ' w) (v : Sheets sheets i) :
+    (χ₀ v).val • f.push c (ξ ((A.read i b).symm 1)) =
+      (ψ₀ v).val • ξ' ((A.read j b).symm 1) := by
+  rw [naturality]
+  have h := congrArg ξ' (signed_generator A i j b onBoth μ₀ v)
+  simpa only [map_zsmul] using h
 
 /-- Actual pullback sheets and original discriminant coordinates replace
 all freely supplied source cover, sign and base readings. The only
@@ -143,17 +159,15 @@ chart equality used is the one on the named costalk class itself. -/
 def originalComparison (naturality : ∀ w,f.push c (ξ w)=ξ' w) :
     Comparison (move (actualMap H J f target N)
       (fromClass H good d₀ χ₀ (flip_chart sheets i) c pos dY src π πfix (ξ ((A.read i b).symm 1))))
-      (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1))) := by
-  apply compare H J good other f d₀ (square A i j b onBoth μ₀) (free A i j b onBoth μ₀)
+      (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1))) :=
+  NormalGermChainCarriers.compare H J good other f d₀ (square A i j b onBoth μ₀) (free A i j b onBoth μ₀)
     χ₀ ψ₀ (flip_chart sheets i) (right_anti A i j b onBoth μ₀) c pos dY dZ target N π π' πfix πfix'
-  intro v
-  rw [naturality]
-  have h := congrArg ξ' (signed_generator A i j b onBoth μ₀ v)
-  simpa only [map_zsmul] using h
+    (ξ ((A.read i b).symm 1)) (ξ' ((A.read j b).symm 1))
+    (generator_push A i j b onBoth H J f c target N μ₀ ξ ξ' naturality)
 
 end Original
 
 #print axioms signed_generator
-#print axioms originalComparison
+#print axioms CriticalEmbedding.Coefficients.NormalSheetTransition.originalComparison
 
 end CriticalEmbedding.Coefficients.NormalSheetTransition

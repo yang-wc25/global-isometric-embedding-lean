@@ -1,10 +1,15 @@
-import CriticalEmbedding.Coefficients.NativeMaterialSchurContinuation
+import CriticalEmbedding.Coefficients.NativeRegularSignedGroups
 
 /-! The transpose of each elected directional pencil continues all of
 its previously chosen left stresses. The common neighborhood preserves
 the full simultaneous independence of all groups in one kernel frame. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -19,14 +24,14 @@ local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ K)
 local notation "enc" => cubicKernelCoordinatesEquiv (Module.Dual ℝ K)
 
 def signedLeftReading : (X →L[ℝ] Y) →ₗ[ℝ] K →ₗ[ℝ] Module.Dual ℝ X :=
-  { toFun := fun A => (enc.symm.toLinearMap.comp A.toLinearMap).flip
+  { toFun := fun A => ((enc).symm.toLinearMap.comp A.toLinearMap).flip
     map_add' := fun A B => by
       ext t v
-      change enc.symm (A v+B v) t=enc.symm (A v) t+enc.symm (B v) t
+      change (enc).symm (A v+B v) t=(enc).symm (A v) t+(enc).symm (B v) t
       rw [map_add] <;> rfl
     map_smul' := fun c A => by
       ext t v
-      change enc.symm (c • A v) t=c*enc.symm (A v) t
+      change (enc).symm (c • A v) t=c*(enc).symm (A v) t
       rw [map_smul] <;> rfl }
 
 /-- The original right and left nullities agree for every member of a
@@ -36,8 +41,8 @@ theorem signedLeftReading_nullity (square : finrank ℝ K=finrank ℝ X) (A : X 
   let L := signedLeftReading A
   have kerR : L.flip.ker=A.ker := by
     ext v
-    change enc.symm (A v)=0 ↔ A v=0
-    exact enc.symm.map_eq_zero_iff
+    change (enc).symm (A v)=0 ↔ A v=0
+    exact (enc).symm.map_eq_zero_iff
   have rank : finrank ℝ L.flip.range=finrank ℝ L.range := by
     change finrank ℝ (L.dualMap.comp (Module.evalEquiv ℝ X).toLinearMap).range=_
     rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _),LinearMap.finrank_range_dualMap_eq_finrank_range]
@@ -81,7 +86,7 @@ variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensio
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 private local instance leftFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 variable (C : W →ₗ[ℝ] E)
-variable {hC : Surjective C} {τ : C.ker} {sign : ℝ} {D P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ}
+variable {hC : Surjective C} {τ : C.ker} {sign : ℝ} {«D» P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ}
   {β : J → X} {mask : J → ℝ} {n : ℕ}
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
 local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ C.ker)
@@ -98,7 +103,7 @@ the selected directions. The independent objects live in one fixed
 coordinate space for the original kernel, so independence is open on
 the common material neighborhood. -/
 theorem RegularSignedGroupFamily.continue_left_frames
-    (F : RegularSignedGroupFamily W C hC τ sign D P pivot β mask n)
+    (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n)
     (square : finrank ℝ C.ker=finrank ℝ X) (A : G n → Z → X →L[ℝ] Y)
     (z : Z) (U : Set Z) (op : IsOpen U) (hz : z∈U) (sm : ∀ j,ContDiffOn ℝ ∞ (A j) U)
     (center : ∀ j,A j z=Op (F.mark j).u) (rank : ∀ j w,w∈U → finrank ℝ (A j w).ker=96) :
@@ -113,8 +118,7 @@ theorem RegularSignedGroupFamily.continue_left_frames
     rw [center,signedLeftReading_original] <;> rfl
   let b (j : G n) := (F.mark j).leftBasis.map (LinearEquiv.ofEq _ _ (base j).symm)
   have init (j : G n) (i : Fin 96) : (b j i:C.ker)=(F.mark j).leftVector i := by
-    change (((F.mark j).leftBasis.map _) i:C.ker)=_
-    rw [Basis.map_apply] <;> rfl
+    simp only [b, Module.Basis.map_apply] <;> rfl
   choose V l hV zV sub atZ smooth basis using fun j : G n =>
     continue_left_reader_basis square (A j) U op z hz (sm j)
       (fun w hw => (rank j w hw).trans (rank j z hz).symm) (b j)
