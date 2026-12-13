@@ -58,7 +58,7 @@ private theorem useReindexedFailure {X K H : Type*}
       (∀ i, finrank ℝ (framedSchurForm U F (w i)).ker = r) →
       (∀ i, finrank ℝ (framedSchurForm U F (w i)).flip.ker = r) →
       (∀ i, ¬Surjective (framedSchurNormal U schurD F (w i))) → goal)
-    (hv : ∀ i, v i = coord i) (hc : W.subtype.comp (T.comp e.symm.toLinearMap) = col)
+    (hv : ∀ i, v i = schurCoord i) (hc : W.subtype.comp (T.comp e.symm.toLinearMap) = schurCol)
     (ha : ∀ j, schurAxis j ∈ P) (hs : ∀ S : W, ∀ x y : X, S.val x y = S.val y x) : goal := by
   have a := orderedFailureRanks W P _ v (orderedSchurFailureTuple_reindex W P T v e bad)
   exact hit W P (T.comp e.symm.toLinearMap) v hv hc ha hs a.1 a.2.1 a.2.2
