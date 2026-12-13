@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
 import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
-import CriticalEmbedding.Coefficients.NativeLinkedRectangles
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
 import CriticalEmbedding.Coefficients.NestedEvaluationNaturality
 import CriticalEmbedding.Coefficients.NativeRetainedPairPresentation
 

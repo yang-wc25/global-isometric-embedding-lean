@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeLinkedRectangles
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
 import CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
 import CriticalEmbedding.Coefficients.CalibratedRectangleHomology
