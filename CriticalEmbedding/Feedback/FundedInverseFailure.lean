@@ -55,7 +55,10 @@ theorem FundedRightInverseRows.at_reached_sites
               upd.row = physicalMaterialShapeRow j μ fbar moved gainF ∧
               upd.support ⊆ site.obs i ∧
               ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ rowBound ∧
-                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 := by
+                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 ∧
+                ‖fderiv ℝ (fun y ↦ metricKernelProjection
+                  (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ rowBound ∧
+                ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖ := by
   obtain ⟨rooms,chart,part,total,inside,updates⟩ := funded
   refine ⟨rooms,chart,part,total,inside,?_⟩
   intro c r l i ep f₀

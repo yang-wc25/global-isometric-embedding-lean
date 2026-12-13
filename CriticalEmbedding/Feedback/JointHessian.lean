@@ -779,6 +779,175 @@ set_option maxHeartbeats 22000000 in
 /-- The secondary packet at the actual fourth-exit width. The two
 profile orders and the normalized Hessian are paid before any choice
 of center or angle. The new material retains the old central mean. -/
+theorem RegisteredFailedStage.radial_joint_packet_compact
+    {weightL α : ℝ} (ha : 0 < α)
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state)
+    (T : SymmetricTensorSection (I:=IM) (M:=M))
+    (rate value : ℝ) (positive : 0 < rate)
+    {owner : M → L} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} :
+    let stage := failed.stage
+    let m := (chosen.block (stage+1)).grade
+    let depth := nativeGridFeedbackDepth n stage
+    let site := roomSite
+    let exit : Site := {(site.fourthExit stage) with demand := T}
+    let δ : Pos := ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩
+    let N₀ := quarticFeedbackOrder m depth
+    let h₁ := secondaryAmplitude site.amplitude
+    let hp : 0 < h₁ := (site.secondary stage).positive
+    let d : Pos := ⟨Real.sqrt (h₁^blockExponent stage),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let band : blockExponent stage = blockExponent stage ∨
+        blockExponent stage = blockExponent stage+2*P.secondary.β := Or.inl rfl
+    let K := registeredJointConstant (M:=M) (n:=n) (L:=L) N₀
+    let tariff := fun N : ℕ => (2:ℝ)^(N+1)*materialNativeAmplitudePrice exit.atlas
+      ⟨exit.window,exit.closed,exit.inside⟩ (N+1)*((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let shape := tariff N₀ + K*((1+value)*tariff (N₀+1)*weightL/α)
+    let C := registeredKPrice (max m 2) shape value (max 1 weightL) μ
+    ∀ (F : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) exit (owner x) tensor metric
+      (laws (owner x)) (body (owner x)) r x) (E₀ : ReachedGaussianPartition F),
+    ∀ (w : Pos), E₀.PhysicalBumps F w → (d:ℝ) ≤ (w:ℝ) →
+    ∀ (order : ℕ) (scalar : ℝ) (i : ↥E₀.labels) (a : Fin (F i.val).packet.count),
+    (F i.val).active ⊆ site.obs (owner i.val) →
+    (F i.val).ground.cut = physicalGroundCutoff n →
+    (F i.val).packet.PolynomialGaussianBounds r rate value →
+    ∀ admitted : E₀.admitsBand F order P.secondary (blockExponent stage) h₁ i a,
+    ∀ (z : X) (hz : z ∈ (E₀.equation F i).domain)
+      (atoms : OriginalAngularAtoms (E₀.gaussian F order i).law₀),
+    let G := E₀.gaussian F order i
+    let Q := powerGaussianFamily G (2*P.secondary.β/blockExponent stage)
+      (physical_band_radius P.secondary band).1 (physical_band_radius P.secondary band).2.1
+    let plan := Q.plan a
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff F order P.secondary band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let pick := plan.selected (d:ℝ) good z active
+    let mask := materialChartPart (exit.chart (owner i.val)) (E₀.amplitude F i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data F).2.2.1 i).1
+    let jac := site.amplitude^((n:ℝ)*P.β)
+    let strength := ((F i.val).packet.density a:ℝ) * max 0 (E₀.actualStrength F order (depth-520) scalar i a d z)
+    0 ≤ K ∧
+    ∃ (U : Fin atoms.count → FixedGaussianMaterial exit)
+        (P₀ : GlobalSamplingPrimary ((F i.val).packet.commonBody) n M),
+      (∀ j k, atoms.point j = atoms.point k → U j = U k) ∧
+      ∀ j, let B := pick (atoms.point j)
+        let A := U j
+        let amp := Real.sqrt jac * Real.sqrt (atoms.weight j * strength)
+        ((registeredCoreProfile A true = registeredCoreProfile (B.masked mask sm) true ∧
+          RegisteredJointCross (B.masked mask sm) A) ∧
+          tsupport (registeredCoreProfile A false - registeredCoreProfile (B.masked mask sm) false) ⊆
+            Metric.closedBall (0:X) 4) ∧
+        RegisteredJointReceipt B mask sm N₀ K A ∧
+        (atoms.positions P₀).realPosition j = amp • A.onManifold A.nativeReal ∧
+        (atoms.positions P₀).imagPosition j = amp • A.onManifold A.nativeImag ∧
+        (∀ u v : X, (atoms.positions P₀).chartMean A.chart j z u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram B mask 0 u v) ∧
+        (∀ y ∈ A.chart.target, ∀ u v : X, (atoms.positions P₀).chartMean A.chart j y u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram A (fun _ => 1)
+            (primaryOffset A.center A.width y) u v) ∧
+        A.source = owner i.val ∧ (A.width:ℝ) = Real.sqrt exit.δ ∧
+        A.chart.symm '' A.body ⊆ tsupport (E₀.amplitude F i) ∧
+        (∃ data : SampledGaussianMaterial A.chart A.body (A.onManifold A.nativeReal)
+            (A.onManifold A.nativeImag) (A.extension.phase ∘ (A.chart.symm : X → M)) ((A.width:ℝ)^2) N₀,
+          data.frequency = B.frequency ∧ (data.profile:ℝ) ≤ shape ∧ ‖data.frequency‖ ≤ value) ∧
+        (δ:ℝ)^2 * registeredJointCurvature A m δ ≤ C ∧
+        ∀ y ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {y}
+          (A.spatialSite.sourceProjection exit.reference exit.σ u v)
+          (min C ((max (dist y z) (δ:ℝ))^2 * registeredJointCurvature A m δ) * (‖u‖*‖v‖)) := by
+  classical
+  intro stage m depth site exit δ N₀ h₁ hp d band K tariff shape C F E₀ w bumps within
+  intro order scalar i a observed cut early admitted z hz atoms
+  intro G Q plan good active pick mask sm jac strength
+  have seenZ : z ∈ site.obs (owner i.val) := observed hz
+  have floor := RegisteredFailedStage.radial_slow_floor failed smooth hμ hμ₁ P geometry
+    phase₀ wave₀ source (owner i.val) z seenZ
+  have hess := RegisteredFailedStage.radial_joint_hessian_at_order failed smooth hμ hμ₁ P
+    geometry phase₀ wave₀ source (owner i.val) z seenZ
+  have jp : 0 ≤ jac := Real.rpow_nonneg site.positive.le _
+  have sp : 0 ≤ strength := mul_nonneg ((F i.val).packet.density a).property (le_max_left _ _)
+  obtain ⟨kp,buy⟩ := E₀.registered_uniform_joint_packet_compact F N₀ w bumps
+  obtain ⟨U,P₀,same,read⟩ := buy order i a P.secondary band hp admitted z hz atoms jac strength
+    jp sp ha floor
+  refine ⟨kp,U,P₀,same,?_⟩
+  intro j B A amp
+  obtain ⟨split,receipt,re,im,centerMean,allMean,offCenter⟩ := read j
+  obtain ⟨data,label,fast,profile⟩ := E₀.registered_joint_material F order i a cut rate value
+    positive early P.secondary band hp (site.secondary stage).small admitted w within bumps z hz
+    (atoms.point j) A N₀ kp ha floor hess receipt
+  have receipt' := receipt
+  obtain ⟨_,home,_,wide,_,_,sameBody,_⟩ := receipt'
+  have location (U : FixedGaussianMaterial exit)
+      (home : U.source = (B.masked mask sm).source)
+      (sameBody : U.body = (B.masked mask sm).body) :
+      U.source = owner i.val ∧
+      U.chart.symm '' U.body ⊆ tsupport (E₀.amplitude F i) ∧
+      ∀ y ∈ U.body, y ∈ site.obs U.source := by
+    let chart₀ := exit.chart (owner i.val)
+    have atOwner : U.source = owner i.val := home
+    have align : U.chart = chart₀ := by rw [FixedGaussianMaterial.chart,atOwner] <;> rfl
+    have support : tsupport (E₀.amplitude F i) ⊆ chart₀.source := by
+      rw [((E₀.amplitude_data F).1 i).2.2.1]
+      exact (E₀.subordinate i).trans inter_subset_left
+    have held : U.body ⊆ chart₀ '' tsupport (E₀.amplitude F i) := by
+      have image : tsupport mask = chart₀ '' tsupport (E₀.amplitude F i) :=
+        materialChartPart_tsupport chart₀ _ support
+      rw [sameBody,← image]
+      exact fun _ hy => (B.masked_body_subset mask sm hy).2
+    refine ⟨atOwner,?_,?_⟩
+    · rintro _ ⟨y,hy,rfl⟩
+      obtain ⟨p,hp,rfl⟩ := held hy
+      rw [align,chart₀.left_inv (support hp)]
+      exact hp
+    intro y hy
+    obtain ⟨p,hp,rfl⟩ := held hy
+    rw [((E₀.amplitude_data F).1 i).2.2.1] at hp
+    have mem := (E₀.subordinate i hp).2
+    change chart₀ p ∈ Metric.ball (F i.val).center (E₀.width i.val/2) at mem
+    have inCell : chart₀ p ∈ (F i.val).active := ((E₀.buffer i.val).2
+      (Metric.ball_subset_closedBall (Metric.ball_subset_ball
+        (half_le_self (E₀.buffer i.val).1.le) mem))).1
+    rw [atOwner]
+    exact observed inCell
+  obtain ⟨atOwner,support,seen⟩ := location A home sameBody
+  have width : (A.width:ℝ) = Real.sqrt exit.δ :=
+    (congrArg Subtype.val (show A.width = d from wide)).trans
+      (congrArg Real.sqrt (site.fourthExit_width P rfl).1)
+  refine ⟨split,receipt,re,im,centerMean,allMean,atOwner,width,support,⟨data,label,profile,fast⟩,?_⟩
+  have fit : (A.width:ℝ)^2 = (δ:ℝ) := by
+    rw [width]
+    exact Real.sq_sqrt δ.property.le
+  have unit : (δ:ℝ) ≤ 1 := Real.rpow_le_one exit.positive.le exit.small exit.exponent_nonneg
+  have grade : max m 2 ≤ N₀ := by unfold N₀ quarticFeedbackOrder; omega
+  have one : 1 ≤ m := (chosen.block (stage+1)).grade_pos
+  let G₀ := (e:ℝ)⁻¹ • (site.reference ∘ (A.chart.symm : X → M))
+  have sm₀ : ContDiffOn ℝ ∞ G₀ A.chart.target :=
+    ((site.smooth.comp_contMDiffOn
+      (contMDiffOn_symm_of_mem_maximalAtlas A.spatialSite.maximal)).contDiffOn).const_smul _
+  have reg := sm₀.fderiv_of_isOpen A.chart.open_target (m:=∞) (by simp)
+  have ref : ForcingJet (max m 2) δ A.chart.target A.body (fderiv ℝ G₀) (max 1 weightL) := by
+    refine ⟨reg,reg.of_le (by simp),zero_le_one.trans (le_max_left _ _),?_⟩
+    intro k hk x hx
+    have first := (RegisteredFailedStage.radial_comparison failed smooth hμ hμ₁ P geometry
+      phase₀ wave₀ exp source A.source x (seen x hx) A.chart.target A.chart.open_target (A.target hx) Subset.rfl).1
+    exact first.budget.2.2 k (by change k ≤ m+1; omega) x (mem_singleton x)
+  have direct := registered_K_direct A (max m 2) δ e (max 1 weightL) μ grade data
+    shape value profile fast fit unit rfl ref
+  obtain ⟨upper,slots⟩ := registered_K_of_joint A m δ C direct
+  refine ⟨upper,?_⟩
+  intro y hy u v
+  rcases le_total C ((max (dist y z) (δ:ℝ))^2 * registeredJointCurvature A m δ) with le | le
+  · rw [min_eq_left le]
+    exact slots y hy u v
+  · rw [min_eq_right le]
+    exact (offCenter m δ).2 y hy u v
+
+#print axioms RegisteredFailedStage.radial_joint_packet_compact
+
+set_option maxHeartbeats 8500000 in
 theorem RegisteredFailedStage.radial_joint_packet_diagonal
     {weightL α : ℝ} (ha : 0 < α)
     (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
@@ -856,92 +1025,14 @@ theorem RegisteredFailedStage.radial_joint_packet_diagonal
         ∀ y ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {y}
           (A.spatialSite.sourceProjection exit.reference exit.σ u v)
           (min C ((max (dist y z) (δ:ℝ))^2 * registeredJointCurvature A m δ) * (‖u‖*‖v‖)) := by
-  classical
   intro stage m depth site exit δ N₀ h₁ hp d band K tariff shape C F E₀ w bumps within
   intro order scalar i a observed cut early admitted z hz atoms
   intro G Q plan good active pick mask sm jac strength
-  have seenZ : z ∈ site.obs (owner i.val) := observed hz
-  have floor := RegisteredFailedStage.radial_slow_floor failed smooth hμ hμ₁ P geometry
-    phase₀ wave₀ source (owner i.val) z seenZ
-  have hess := RegisteredFailedStage.radial_joint_hessian_at_order failed smooth hμ hμ₁ P
-    geometry phase₀ wave₀ source (owner i.val) z seenZ
-  have jp : 0 ≤ jac := Real.rpow_nonneg site.positive.le _
-  have sp : 0 ≤ strength := mul_nonneg ((F i.val).packet.density a).property (le_max_left _ _)
-  obtain ⟨kp,buy⟩ := E₀.registered_uniform_joint_packet_diagonal F N₀ w bumps
-  obtain ⟨U,P₀,same,read⟩ := buy order i a P.secondary band hp admitted z hz atoms jac strength
-    jp sp ha floor
-  refine ⟨kp,U,P₀,same,?_⟩
-  intro j B A amp
-  obtain ⟨split,receipt,re,im,centerMean,allMean,offCenter⟩ := read j
-  obtain ⟨data,label,fast,profile⟩ := E₀.registered_joint_material F order i a cut rate value
-    positive early P.secondary band hp (site.secondary stage).small admitted w within bumps z hz
-    (atoms.point j) A N₀ kp ha floor hess receipt
-  have receipt' := receipt
-  obtain ⟨_,home,_,wide,_,_,sameBody,_⟩ := receipt'
-  have location (U : FixedGaussianMaterial exit)
-      (home : U.source = (B.masked mask sm).source)
-      (sameBody : U.body = (B.masked mask sm).body) :
-      U.source = owner i.val ∧
-      U.chart.symm '' U.body ⊆ tsupport (E₀.amplitude F i) ∧
-      ∀ y ∈ U.body, y ∈ site.obs U.source := by
-    let chart₀ := exit.chart (owner i.val)
-    have atOwner : U.source = owner i.val := home
-    have align : U.chart = chart₀ := by rw [FixedGaussianMaterial.chart,atOwner] <;> rfl
-    have support : tsupport (E₀.amplitude F i) ⊆ chart₀.source := by
-      rw [((E₀.amplitude_data F).1 i).2.2.1]
-      exact (E₀.subordinate i).trans inter_subset_left
-    have held : U.body ⊆ chart₀ '' tsupport (E₀.amplitude F i) := by
-      have image : tsupport mask = chart₀ '' tsupport (E₀.amplitude F i) :=
-        materialChartPart_tsupport chart₀ _ support
-      rw [sameBody,← image]
-      exact fun _ hy => (B.masked_body_subset mask sm hy).2
-    refine ⟨atOwner,?_,?_⟩
-    · rintro _ ⟨y,hy,rfl⟩
-      obtain ⟨p,hp,rfl⟩ := held hy
-      rw [align,chart₀.left_inv (support hp)]
-      exact hp
-    intro y hy
-    obtain ⟨p,hp,rfl⟩ := held hy
-    rw [((E₀.amplitude_data F).1 i).2.2.1] at hp
-    have mem := (E₀.subordinate i hp).2
-    change chart₀ p ∈ Metric.ball (F i.val).center (E₀.width i.val/2) at mem
-    have inCell : chart₀ p ∈ (F i.val).active := ((E₀.buffer i.val).2
-      (Metric.ball_subset_closedBall (Metric.ball_subset_ball
-        (half_le_self (E₀.buffer i.val).1.le) mem))).1
-    rw [atOwner]
-    exact observed inCell
-  obtain ⟨atOwner,support,seen⟩ := location A home sameBody
-  have width : (A.width:ℝ) = Real.sqrt exit.δ :=
-    (congrArg Subtype.val (show A.width = d from wide)).trans
-      (congrArg Real.sqrt (site.fourthExit_width P rfl).1)
-  refine ⟨split,receipt,re,im,centerMean,allMean,atOwner,width,support,⟨data,label,profile,fast⟩,?_⟩
-  have fit : (A.width:ℝ)^2 = (δ:ℝ) := by
-    rw [width]
-    exact Real.sq_sqrt δ.property.le
-  have unit : (δ:ℝ) ≤ 1 := Real.rpow_le_one exit.positive.le exit.small exit.exponent_nonneg
-  have grade : max m 2 ≤ N₀ := by unfold N₀ quarticFeedbackOrder; omega
-  have one : 1 ≤ m := (chosen.block (stage+1)).grade_pos
-  let G₀ := (e:ℝ)⁻¹ • (site.reference ∘ (A.chart.symm : X → M))
-  have sm₀ : ContDiffOn ℝ ∞ G₀ A.chart.target :=
-    ((site.smooth.comp_contMDiffOn
-      (contMDiffOn_symm_of_mem_maximalAtlas A.spatialSite.maximal)).contDiffOn).const_smul _
-  have reg := sm₀.fderiv_of_isOpen A.chart.open_target (m:=∞) (by simp)
-  have ref : ForcingJet (max m 2) δ A.chart.target A.body (fderiv ℝ G₀) (max 1 weightL) := by
-    refine ⟨reg,reg.of_le (by simp),zero_le_one.trans (le_max_left _ _),?_⟩
-    intro k hk x hx
-    have first := (RegisteredFailedStage.radial_comparison failed smooth hμ hμ₁ P geometry
-      phase₀ wave₀ exp source A.source x (seen x hx) A.chart.target A.chart.open_target (A.target hx) Subset.rfl).1
-    exact first.budget.2.2 k (by change k ≤ m+1; omega) x (mem_singleton x)
-  have direct := registered_K_direct A (max m 2) δ e (max 1 weightL) μ grade data
-    shape value profile fast fit unit rfl ref
-  obtain ⟨upper,slots⟩ := registered_K_of_joint A m δ C direct
-  refine ⟨upper,?_⟩
-  intro y hy u v
-  rcases le_total C ((max (dist y z) (δ:ℝ))^2 * registeredJointCurvature A m δ) with le | le
-  · rw [min_eq_left le]
-    exact slots y hy u v
-  · rw [min_eq_right le]
-    exact (offCenter m δ).2 y hy u v
+  obtain ⟨kp,U,P₀,same,read⟩ := RegisteredFailedStage.radial_joint_packet_compact (h:=h)
+    (owner:=owner) (tensor:=tensor) (metric:=metric) (H:=H) (r:=r) (laws:=laws) (body:=body)
+    failed smooth hμ hμ₁ P geometry phase₀ wave₀ ha exp source T rate value positive
+    F E₀ w bumps within order scalar i a observed cut early admitted z hz atoms
+  exact ⟨kp,U,P₀,same,fun j => ⟨(read j).1.1,(read j).2⟩⟩
 
 #print axioms RegisteredFailedStage.radial_joint_packet_diagonal
 

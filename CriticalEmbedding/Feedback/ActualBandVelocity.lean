@@ -770,6 +770,343 @@ theorem registered_primary_velocity_reserved
 
 #print axioms registered_primary_velocity_reserved
 
+section RegisteredMeanWindows
+
+/-- A new neutral field preserves the installed phase geometry and each
+cell's list of oscillating keys. -/
+theorem registered_with_mean_layout {site live : Site} {A : Weight}
+    (c : MixedPrimaryCover live A) (P : QuarticMeanField n M)
+    (src : Fin A.weight.count → FixedGaussianMaterial site)
+    (geom : Fin A.weight.count → L × X × StrongDual ℝ X) :
+    (ChargedPhaseLayout (MixedPrimaryCover.registeredWithNormal c P) src geom ↔
+      ChargedPhaseLayout c src geom) ∧
+    ∀ o O, fourierCellPrimaryPalette live (registeredWithMean A P)
+      (MixedPrimaryCover.registeredWithNormal c P) o O =
+        fourierCellPrimaryPalette live A c o O :=
+  ⟨Iff.rfl,fun _ _ => rfl⟩
+
+/-- The neutral slot pays only positive derivatives of the physical
+mean. Its width is the actual observation width. -/
+def registeredMeanWindowPrice (site : Site) (P : QuarticMeanField n M)
+    (N : ℕ) (v : Pos) (o : L) (z : X) : ℝ :=
+  let e := site.chart o
+  (Finset.range (N+1)).sup' Finset.nonempty_range_add_one (fun j =>
+    (v:ℝ)^j * ‖iteratedFDerivWithin ℝ (j+1) (P.field ∘ (e.symm : X → M)) e.target z‖)
+
+theorem registered_mean_window_price_le (site : Site) (P : QuarticMeanField n M)
+    (N : ℕ) (v : Pos) (o : L) (z : X) (C : ℝ) :
+    registeredMeanWindowPrice site P N v o z ≤ C ↔
+      ∀ j ≤ N, (v:ℝ)^j * ‖iteratedFDerivWithin ℝ (j+1)
+        (P.field ∘ ((site.chart o).symm : X → M)) (site.chart o).target z‖ ≤ C := by
+  dsimp only [registeredMeanWindowPrice]
+  rw [Finset.sup'_le_iff]
+  exact ⟨fun h j hj => h j (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)),
+    fun h j hj => h j (Nat.le_of_lt_succ (Finset.mem_range.mp hj))⟩
+
+theorem registered_mean_window_price_mono (site : Site) (P : QuarticMeanField n M)
+    {N k : ℕ} {v w : Pos} (o : L) (z : X) (order : k ≤ N) (width : (v:ℝ) ≤ w) :
+    registeredMeanWindowPrice site P k v o z ≤ registeredMeanWindowPrice site P N w o z := by
+  apply (registered_mean_window_price_le site P k v o z _).mpr
+  intro j hj
+  have high := (registered_mean_window_price_le site P N w o z _).mp le_rfl j (hj.trans order)
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le width j) (norm_nonneg _)).trans high
+
+/-- Use the old native purchase through order m+2. A wider observer
+pays a width ratio only for the derivatives actually read. -/
+theorem registered_mean_window_native (site : Site) (A : Weight) (P : QuarticMeanField n M)
+    (m N : ℕ) (v : Pos) (o : L) (z : X) (order : N ≤ m+2) :
+    registeredMeanWindowPrice site P N v o z ≤
+      (max 1 ((v:ℝ)/site.δ))^N * registeredPrimaryMeanPrice site (registeredWithMean A P) m o z := by
+  let C := registeredPrimaryMeanPrice site (registeredWithMean A P) m o z
+  let B := max 1 ((v:ℝ)/site.δ)
+  have pos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have one : 1 ≤ B := le_max_left _ _
+  have wide : (v:ℝ) ≤ B*site.δ := (div_le_iff₀ pos).mp (le_max_right _ _)
+  have paid : NativePacketBound (site.chart o) z (m+2) site.δ P.field C :=
+    (registered_primary_mean_price_le site (registeredWithMean A P) m o z C).mp le_rfl
+  apply (registered_mean_window_price_le site P N v o z _).mpr
+  intro j hj
+  have bound : (v:ℝ)^j ≤ B^j*site.δ^j := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ v.property.le wide j
+  refine (mul_le_mul_of_nonneg_right bound (norm_nonneg _)).trans ?_
+  rw [mul_assoc]
+  exact (mul_le_mul_of_nonneg_left (paid.2 j (hj.trans order))
+    (pow_nonneg (zero_le_one.trans one) j)).trans
+      (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one hj) ((norm_nonneg _).trans paid.1))
+
+set_option maxHeartbeats 14000000 in
+/-- Discard the old neutral fee. Transfer both quadratures of every
+remaining slot with their actual scalar and pay the new neutral slot once. -/
+private theorem registered_reinstall_velocity_window
+    (site : Site) (A W : Weight) (read : Fin W.weight.count ≃ Fin A.weight.count)
+    (b : ℝ) {o : L} {N : ℕ} {v : Pos} {z : X}
+    {old rate : ForcingSeedRate} {τ τ' : ℝ} {prior : ℕ}
+    (observed : site.observedVelocityWindow A o N v old τ prior z)
+    (slot : ∀ y i, fullIntegerVelocityOperators
+      (WeightCarrierTable.integer W.weight W.label (site.phase o) (site.wavelength o))
+      (site.chart o) y (some i) =
+      b • fullIntegerVelocityOperators
+        (WeightCarrierTable.integer A.weight A.label (site.phase o) (site.wavelength o))
+        (site.chart o) y (some (read i)))
+    (C : ℝ)
+    (jets : ∀ j ≤ N, (v:ℝ)^j * ‖iteratedFDerivWithin ℝ (j+1)
+      (W.weight.mean ∘ ((site.chart o).symm : X → M)) (site.chart o).target z‖ ≤ C)
+    (cap : C + |b| * old.value site.amplitude site.δ τ prior ≤
+      rate.value site.amplitude site.δ τ' prior) :
+    site.observedVelocityWindow W o N v rate τ' prior z := by
+  obtain ⟨O,fees,op,hit,sub,table,bill⟩ := observed
+  let e := site.chart o
+  let tab := WeightCarrierTable.integer W.weight W.label (site.phase o) (site.wavelength o)
+  let raw := fun i : Fin A.weight.count => fees (some i)
+  let cost := fun i : Fin W.weight.count => |b| * raw (read i)
+  have inside : ({z} : Set X) ⊆ O := Set.singleton_subset_iff.mpr hit
+  have nonneg : 0 ≤ C :=
+    (mul_nonneg (pow_nonneg v.property.le 0) (norm_nonneg _)).trans (jets 0 (Nat.zero_le N))
+  refine ⟨O,Option.elim' C cost,op,hit,sub,?_,?_⟩
+  · refine fullVelocityJetTable_of_slots tab e N v O {z} C cost ?_ ?_
+    · apply fullIntegerVelocityOperators_mean tab e
+        (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale)
+        N v O {z} op inside sub C nonneg
+      intro j hj y hy
+      have eq : y = z := Set.mem_singleton_iff.mp hy
+      subst y
+      have paid := jets j hj
+      rw [iteratedFDerivWithin_of_isOpen (j+1) e.open_target (sub hit)] at paid
+      exact paid
+    · intro i
+      have both := table (some (read i))
+      exact ⟨ForcingJet.congr op inside (ForcingJet.scale op inside b both.1)
+          (fun y _ => congrArg Prod.fst (slot y i)),
+        ForcingJet.congr op inside (ForcingJet.scale op inside b both.2)
+          (fun y _ => congrArg Prod.snd (slot y i))⟩
+  · have keep : old.Pays site.amplitude site.δ τ prior (∑ i, raw i) := by
+      refine bill.down (Finset.sum_nonneg (fun i _ => (table (some i)).1.budget.2.1)) ?_
+      rw [Fintype.sum_option]
+      exact le_add_of_nonneg_left (table none).1.budget.2.1
+    rw [Fintype.sum_option]
+    change rate.Pays site.amplitude site.δ τ' prior (C + ∑ i, |b| * raw (read i))
+    rw [← Finset.mul_sum,read.sum_comp raw]
+    exact ⟨add_nonneg nonneg (mul_nonneg (abs_nonneg b) keep.nonneg),
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left keep.bound (abs_nonneg b))).trans cap⟩
+
+/-- Replace an arbitrary old mean on an already installed table.
+All old labels, phases, wavelengths and individual mode prices survive. -/
+theorem registered_with_mean_window (site : Site) (A : Weight) (P : QuarticMeanField n M)
+    {o : L} {N : ℕ} {v : Pos} {z : X} {old rate : ForcingSeedRate} {τ τ' : ℝ} {prior : ℕ}
+    (observed : site.observedVelocityWindow A o N v old τ prior z)
+    (cap : registeredMeanWindowPrice site P N v o z + old.value site.amplitude site.δ τ prior ≤
+      rate.value site.amplitude site.δ τ' prior) :
+    site.observedVelocityWindow (registeredWithMean A P) o N v rate τ' prior z := by
+  refine registered_reinstall_velocity_window site A (registeredWithMean A P)
+    (Equiv.refl _) 1 observed ?_ (registeredMeanWindowPrice site P N v o z)
+    ((registered_mean_window_price_le site P N v o z _).mp le_rfl) ?_
+  · intro y i
+    rw [one_smul] <;> rfl
+  · simpa only [abs_one,one_mul] using cap
+
+theorem registered_mean_window_nonneg (site : Site) (P : QuarticMeanField n M)
+    (N : ℕ) (v : Pos) (o : L) (z : X) : 0 ≤ registeredMeanWindowPrice site P N v o z := by
+  have base := (registered_mean_window_price_le site P N v o z _).mp le_rfl 0 (Nat.zero_le N)
+  exact (mul_nonneg (pow_nonneg v.property.le 0) (norm_nonneg _)).trans base
+
+/-- An independent neutral allowance is added once, at the same exponent. -/
+theorem registered_with_mean_window_plus (site : Site) (A : Weight) (P : QuarticMeanField n M)
+    {o : L} {N : ℕ} {v : Pos} {z : X} {old extra : ForcingSeedRate} {τ : ℝ} (pos : 0 ≤ τ)
+    (observed : site.observedVelocityWindow A o N v old τ 0 z)
+    (cap : registeredMeanWindowPrice site P N v o z ≤ extra.value site.amplitude site.δ τ 0) :
+    site.observedVelocityWindow (registeredWithMean A P) o N v (old.plus extra) τ 0 z := by
+  have hd : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have left : old.Pays site.amplitude site.δ τ 0 (old.value site.amplitude site.δ τ 0) :=
+    ⟨old.value_nonneg site.positive.le hd.le τ 0,le_rfl⟩
+  have right : extra.Pays site.amplitude site.δ τ 0 (registeredMeanWindowPrice site P N v o z) :=
+    ⟨registered_mean_window_nonneg site P N v o z,cap⟩
+  apply registered_with_mean_window site A P observed
+  rw [add_comm]
+  exact (left.add site.positive site.small hd pos right).bound
+
+/-- The eta entry applies only to an unraised receipt at beta. -/
+theorem registered_with_mean_window_eta (site : Site) (A : Weight) (P : QuarticMeanField n M)
+    {o : L} {N : ℕ} {v : Pos} {z : X} {rate : ForcingSeedRate} {β η : ℝ}
+    (pos : 0 < η) (low : site.amplitude ≤ fixedSourceThreshold 2 η 1)
+    (loss : 1 ≤ (rate.loss:ℝ))
+    (observed : site.observedVelocityWindow A o N v rate β 0 z)
+    (cap : registeredMeanWindowPrice site P N v o z ≤ rate.value site.amplitude site.δ β 0) :
+    site.observedVelocityWindow (registeredWithMean A P) o N v rate (β+η) 0 z := by
+  have hd : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have left : rate.Pays site.amplitude site.δ β 0 (registeredMeanWindowPrice site P N v o z) :=
+    ⟨registered_mean_window_nonneg site P N v o z,cap⟩
+  have right : rate.Pays site.amplitude site.δ β 0 (rate.value site.amplitude site.δ β 0) :=
+    ⟨rate.value_nonneg site.positive.le hd.le β 0,le_rfl⟩
+  exact registered_with_mean_window site A P observed
+    (registered_double_paid pos site.positive low loss left right).bound
+
+set_option maxHeartbeats 16000000 in
+/-- The real and imaginary parts of each demodulated velocity receive
+the same scalar. Only the oscillating part of the bill is scaled. -/
+theorem registered_half_with_mean_window (site : Site) (A : Weight) (P : QuarticMeanField n M)
+    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (A.weight.imagField i))
+    {o : L} {N : ℕ} {v : Pos} {z : X} {old rate : ForcingSeedRate} {τ : ℝ}
+    (observed : site.observedVelocityWindow A o N v old τ 0 z)
+    (cap : registeredMeanWindowPrice site P N v o z +
+      Real.sqrt (1/2:ℝ) * old.value site.amplitude site.δ τ 0 ≤
+        rate.value site.amplitude site.δ τ 0) :
+    site.observedVelocityWindow
+      (registeredWithMean (A.rescaledModes (fun _ => Real.sqrt (1/2:ℝ))) P) o N v rate τ 0 z := by
+  let b := Real.sqrt (1/2:ℝ)
+  let W := registeredWithMean (A.rescaledModes (fun _ => b)) P
+  let e := site.chart o
+  let T := WeightCarrierTable.integer A.weight A.label (site.phase o) (site.wavelength o)
+  let S₀ := WeightCarrierTable.integer W.weight W.label (site.phase o) (site.wavelength o)
+  refine registered_reinstall_velocity_window site A W (Equiv.refl _) b observed ?_
+    (registeredMeanWindowPrice site P N v o z)
+    ((registered_mean_window_price_le site P N v o z _).mp le_rfl) ?_
+  · intro y i
+    have act (u : X) := (fullIntegerVelocityOperators_apply S₀ e y u (some i)).trans
+      ((A.rescaledModes_slot (fun _ => b) smooth (site.phase o) (site.wavelength o) e y u i).trans
+        (congrArg (fun t => b • t) (fullIntegerVelocityOperators_apply T e y u (some i)).symm))
+    exact Prod.ext (ContinuousLinearMap.ext fun u => congrArg Prod.fst (act u))
+      (ContinuousLinearMap.ext fun u => congrArg Prod.snd (act u))
+  · rw [abs_of_nonneg (show 0 ≤ b from Real.sqrt_nonneg _)]
+    exact cap
+
+/-- Restrict a paid table to a lower order and a smaller observation
+width without changing a single fee. -/
+theorem registered_velocity_window_lower (site : Site) (W : Weight)
+    {o : L} {N k : ℕ} {v w : Pos} {z : X} {rate : ForcingSeedRate} {τ : ℝ} {prior : ℕ}
+    (observed : site.observedVelocityWindow W o N w rate τ prior z)
+    (order : k ≤ N) (width : (v:ℝ) ≤ w) :
+    site.observedVelocityWindow W o k v rate τ prior z := by
+  obtain ⟨O,fees,op,hit,sub,table,bill⟩ := observed
+  refine ⟨O,fees,op,hit,sub,?_,bill⟩
+  have rat : max 1 ((v:ℝ)/(w:ℝ)) = 1 := max_eq_left ((div_le_one w.property).mpr width)
+  intro i
+  have a := (table i).1.change_width (v:=v) (U':=O) (Z':={z}) order Subset.rfl Subset.rfl
+  have b := (table i).2.change_width (v:=v) (U':=O) (Z':={z}) order Subset.rfl Subset.rfl
+  simpa only [rat,one_pow,one_mul] using And.intro a b
+
+set_option maxHeartbeats 16000000 in
+/-- One coarse observation at the highest source order funds all six
+requests of the selected grid. The joint receipt already includes eta.
+The mean may use the space freed by the two equal square-root weights. -/
+theorem registered_half_with_mean_stages (site : Site) (U : Fin 2 → Weight)
+    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
+    (P : QuarticMeanField n M) (r m D : ℕ) (β η : ℝ) (beta : 0 ≤ β)
+    (old rate : ForcingSeedRate) :
+    let A := registered_band_weight U
+    let W := registeredWithMean (A.rescaledModes (fun _ => Real.sqrt (1/2:ℝ))) P
+    let N := quarticFeedbackOrder m D
+    let w : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    (∀ o z, z ∈ site.obs o → site.observedVelocityWindow A o N w old (β+η) 0 z) →
+    (∀ o z, z ∈ site.obs o → registeredMeanWindowPrice site P N w o z +
+      Real.sqrt (1/2:ℝ) * old.value site.amplitude site.δ (β+η) 0 ≤
+        rate.value site.amplitude site.δ (β+η) 0) →
+    ∀ i : Fin 3, ∀ y : ℝ, (y = blockExponent r ∨ y = blockExponent r+2*β) →
+      ∀ o z, z ∈ site.obs o →
+      let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      site.observedVelocityWindow W o (quarticFeedbackSourceOrder m D i) v rate (β+η) 0 z := by
+  intro A W N w observed cap i y hy o z hz v
+  let I := Σ t : Fin 2, Fin (U t).weight.count
+  let read : Fin A.weight.count ≃ I := (Fintype.equivFin I).symm
+  have high : site.observedVelocityWindow W o N w rate (β+η) 0 z :=
+    registered_half_with_mean_window site A P (fun j => smooth (read j).1 (read j).2)
+      (observed o z hz) (cap o z hz)
+  have le : blockExponent r ≤ y := by rcases hy with eq | eq <;> linarith
+  exact registered_velocity_window_lower site W high (quarticFeedbackSourceOrder_le m D i)
+    (Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small le))
+
+/-- A quarter of the old allowance suffices after the actual rescaling.
+No new eta and no lower bound on the old coefficient are used. -/
+theorem registered_half_window_reserve {C R : ℝ} (price : 0 ≤ R) (mean : C ≤ R/4) :
+    C + Real.sqrt (1/2:ℝ)*R ≤ R := by
+  have root : Real.sqrt (1/2:ℝ) ≤ 3/4 := by
+    nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 1/2 by norm_num),sq_nonneg (Real.sqrt (1/2:ℝ) - 3/4)]
+  linarith only [mean,mul_le_mul_of_nonneg_right root price]
+
+/-- A scalar test using the first comparison's existing square bound.
+The width surcharge is explicit, even when the coarse radius exceeds
+the native position width. -/
+theorem registered_half_window_square_reserve {N : ℕ} {C B R h : ℝ}
+    (price : 0 ≤ R) (square : (2:ℝ)^N*C^2 ≤ h^(9/8:ℝ))
+    (fit : 16*(B^N)^2*h^(9/8:ℝ) ≤ (2:ℝ)^N*R^2) :
+    B^N*C ≤ R/4 := by
+  have charged : (2:ℝ)^N*(4*(B^N*C))^2 ≤ (2:ℝ)^N*R^2 := by
+    calc
+      _ = 16*(B^N)^2*((2:ℝ)^N*C^2) := by ring
+      _ ≤ 16*(B^N)^2*h^(9/8:ℝ) := mul_le_mul_of_nonneg_left square (by positivity)
+      _ ≤ _ := fit
+  have bound := (mul_le_mul_iff_right₀ (show (0:ℝ) < 2^N by positivity)).mp charged
+  have upper : 4*(B^N*C) ≤ R := le_of_sq_le_sq bound price
+  linarith only [upper]
+
+/-- The already purchased mean at m+2D covers velocity orders up to
+m+2D+2. The only remaining entries run through m+3D+5. -/
+theorem registered_half_window_from_first_mean (site : Site) (A : Weight)
+    (P : QuarticMeanField n M) (m D : ℕ) (v : Pos) (o : L) (z : X) {R : ℝ}
+    (price : 0 ≤ R)
+    (low : (max 1 ((v:ℝ)/site.δ))^(m+2*D+2) *
+      registeredPrimaryMeanPrice site (registeredWithMean A P) (m+2*D) o z ≤ R/4)
+    (tail : ∀ j : ℕ, m+2*D+2 < j → j ≤ m+3*D+5 →
+      (v:ℝ)^j * ‖iteratedFDerivWithin ℝ (j+1) (P.field ∘ ((site.chart o).symm : X → M))
+        (site.chart o).target z‖ ≤ R/4) :
+    registeredMeanWindowPrice site P (quarticFeedbackOrder m D) v o z +
+      Real.sqrt (1/2:ℝ)*R ≤ R := by
+  apply registered_half_window_reserve price
+  apply (registered_mean_window_price_le site P _ v o z _).mpr
+  intro j hj
+  by_cases known : j ≤ m+2*D+2
+  · have paid := (registered_mean_window_native site A P (m+2*D) (m+2*D+2) v o z le_rfl).trans low
+    exact (registered_mean_window_price_le site P (m+2*D+2) v o z _).mp paid j known
+  · unfold quarticFeedbackOrder at hj
+    exact tail j (lt_of_not_ge known) (by omega)
+
+#print axioms registered_half_window_square_reserve
+#print axioms registered_half_window_from_first_mean
+#print axioms registered_with_mean_layout
+#print axioms registered_mean_window_native
+#print axioms registered_with_mean_window
+#print axioms registered_with_mean_window_plus
+#print axioms registered_with_mean_window_eta
+#print axioms registered_half_with_mean_window
+#print axioms registered_velocity_window_lower
+#print axioms registered_half_with_mean_stages
+#print axioms registered_half_window_reserve
+
+/-- Reinstall the same physical table on a different extension of the
+same charged phases. The neutral operator is independent of that extension. -/
+theorem registered_same_primary_velocity_any_mean
+    (site : Site) (U : Weight) (other : Letter → M → ℝ) (wave : Letter → ℝ)
+    (src prior : Fin U.weight.count → FixedGaussianMaterial site)
+    (geom : Fin U.weight.count → L × X × StrongDual ℝ X)
+    (P : MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister src other) wave) U)
+    (Q : MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister prior other) wave) U)
+    (current : ChargedPhaseLayout P src geom) (previous : ChargedPhaseLayout Q prior geom)
+    (named : U.label = sampledPrimaryLabel)
+    {o : L} {z : X} {N : ℕ} {ell : Pos} {rate : ForcingSeedRate} {τ : ℝ} {d : ℕ}
+    (observed : (site.withMaterialPhases (chargedPhaseRegister prior other) wave).observedVelocityWindow
+      U o N ell rate τ d z) :
+    (site.withMaterialPhases (chargedPhaseRegister src other) wave).observedVelocityWindow
+      U o N ell rate τ d z := by
+  obtain ⟨O,fee,opened,here,chart,table,paid⟩ := observed
+  have inside : ({z} : Set X) ⊆ O := Set.singleton_subset_iff.mpr here
+  refine ⟨O,fee,opened,here,chart,?_,paid⟩
+  intro i
+  cases i with
+  | none => exact table none
+  | some a =>
+    have label : U.label a = Finsupp.single (Sum.inl a.val) 1 := by rw [named] <;> rfl
+    have eq (y : X) (hy : y ∈ O) :=
+      registered_velocity_slot P Q current previous other wave wave a a label label
+        rfl rfl rfl rfl o y (chart hy) rfl rfl
+    have modes := table (some a)
+    exact ⟨ForcingJet.congr opened inside modes.1 (fun y hy => congrArg Prod.fst (eq y hy)),
+      ForcingJet.congr opened inside modes.2 (fun y hy => congrArg Prod.snd (eq y hy))⟩
+
+#print axioms registered_same_primary_velocity_any_mean
+
+end RegisteredMeanWindows
+
 end TwoBandPrices
 
 section RegisteredGridSingle

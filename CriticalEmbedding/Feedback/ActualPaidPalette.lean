@@ -1,5 +1,4 @@
-import CriticalEmbedding.Feedback.ElectedMeanSources
-import CriticalEmbedding.Feedback.FineAngularElection
+import CriticalEmbedding.Feedback.ActualNormalCharges
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -35,17 +34,140 @@ set_option maxRecDepth 24000
 section ActualTableFailure
 open Endpoint.PrimaryGaussianTransport IsManifold
 open CriticalEmbedding.ThirdBatch07.TerminalMixedGram Installation.FirstJetClass
-
 section ActualPaidPalette
 open CriticalEmbedding.NewBatch01 Correction.IntegerCarriers
 local notation "X" => CriticalEmbedding.E n
 local notation "Model" => CriticalEmbedding.E n
 local notation "Pos" => {s:ℝ//0<s}
 
+section RegisteredJointCharges
+
+variable {L : Type*} [Fintype L] {h : ℕ}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "JointSite" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
+local notation "JointWeight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
+local notation "JointLetter" => (ℕ ⊕ ℕ)
+
+/-- Measure the actual tensor after summing all owners, before
+taking the supremum over points and charts. -/
+def registeredNormalKernelCharge (site : JointSite) (U : JointWeight)
+    (P : QuarticMeanField n M) (m : ℕ) : ℝ :=
+  sSup (insert 0 {c : ℝ | ∃ a z, z ∈ site.obs a ∧
+    c = registeredExactNormalKernel site U P m a z})
+
+set_option maxHeartbeats 20000000 in
+theorem registered_normal_kernel_charge_le (site : JointSite) (U : JointWeight)
+    (P : QuarticMeanField n M) (m : ℕ) (price : ℝ) :
+    registeredNormalKernelCharge site U P m ≤ price ↔
+      0 ≤ price ∧ ∀ a z, z ∈ site.obs a →
+        registeredExactNormalKernel site U P m a z ≤ price := by
+  classical
+  let D := insert 0 {c : ℝ | ∃ a z, z ∈ site.obs a ∧
+    c = registeredExactNormalKernel site U P m a z}
+  let T := registeredPrimaryOpposite site (registeredWithMean U P)
+  let d : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+  let quote := fun a => registeredWindowCost m d (site.obs a)
+    (chartTensorField (site.chart a) T.val)
+  have received (a : L) : ForcingJet m d (site.chart a).target (site.obs a)
+      (chartTensorField (site.chart a) T.val) (quote a) := by
+    have he := nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
+    have compact : IsCompact (site.obs a) :=
+      nativeOuterCutoff_hasCompactSupport (site.atlas.compactCutoff a) _ _
+    have sub : site.obs a ⊆ (site.chart a).target :=
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _
+    exact (registered_window_jet m d _ _ _ compact (site.chart a).open_target sub
+      (registered_primary_opposite_smooth site (registeredWithMean U P) _ he)).1
+  have nn (a : L) : 0 ≤ quote a := (received a).budget.2.1
+  have bounded : BddAbove D := by
+    refine ⟨∑ a, quote a,?_⟩
+    intro c hc
+    rcases hc with rfl | ⟨a,z,hz,rfl⟩
+    · exact Finset.sum_nonneg (fun a _ => nn a)
+    have hit : z ∈ (site.chart a).target :=
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
+    apply le_trans _ (Finset.single_le_sum (fun a _ => nn a) (Finset.mem_univ a))
+    apply (registered_window_jet m d {z} (site.chart a).target
+      (chartTensorField (site.chart a) T.val) isCompact_singleton (site.chart a).open_target
+      (singleton_subset_iff.mpr hit) (received a).smooth).2
+    refine ⟨(received a).smooth,(received a).budget.1,nn a,?_⟩
+    intro k hk y hy
+    rw [mem_singleton_iff.mp hy]
+    exact (received a).budget.2.2 k hk z hz
+  have zero : (0:ℝ) ∈ D := Set.mem_insert _ _
+  constructor
+  · intro upper
+    refine ⟨(le_csSup bounded zero).trans upper,?_⟩
+    intro a z hz
+    exact (le_csSup bounded (show registeredExactNormalKernel site U P m a z ∈ D from
+      Or.inr ⟨a,z,hz,rfl⟩)).trans upper
+  · rintro ⟨nonneg,paid⟩
+    change sSup D ≤ price
+    apply csSup_le ⟨0,zero⟩
+    intro c hc
+    rcases hc with rfl | ⟨a,z,hz,rfl⟩
+    · exact nonneg
+    exact paid a z hz
+
+#print axioms registered_normal_kernel_charge_le
+
+variable {site : JointSite} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {radius : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
+      (law (owner x)) (body (owner x)) radius x)
+    (E₀ : ReachedGaussianPartition R)
+
+set_option maxHeartbeats 20000000 in
+/-- Install the actual mean and build the primary. At fixed position
+budget the displayed nonnegative comparison price is the least one. -/
+theorem ReachedGaussianPartition.registered_normal_primary_charged
+    (hn : 0 < n) (U : JointWeight) (zero : U.weight.mean = 0) (P : QuarticMeanField n M)
+    (placed : P.field = ∑ i, normalTensorPosition (registeredOwnerChart R E₀ i)
+      (registeredPrimaryOpposite site U) (E₀.part i))
+    (m : ℕ) (cap : ℝ)
+    (normal : ∀ a z, z ∈ site.obs a →
+      registeredPrimaryMeanPrice site (registeredWithMean U P) m a z ≤ cap)
+    (movement : ∀ a z, z ∈ site.obs a →
+      (∑ j, registeredPrimaryPositionPrice site U m a z j) ≤
+        (Real.sqrt (1/2:ℝ)/2)*site.amplitude^(-1/40:ℝ)) :
+    let K := Real.sqrt (1/2:ℝ)/2 + cap/site.amplitude^(-1/40:ℝ)
+    let price := registeredNormalKernelCharge site U P m/site.amplitude^(13/8:ℝ)
+    ∀ (phase : JointLetter → M → ℝ) (wave : JointLetter → ℝ),
+    let installed := site.withMaterialPhases phase wave
+    let purchase := fun (budget fee : ℝ) =>
+      ∃ p : PrimaryFeedbackComponents installed m budget fee, p.selected = registeredWithMean U P ∧
+        ∀ a, p.data.carrier a = (registeredPrimaryCarrierTable installed p.selected a).phase
+    0 ≤ price ∧ purchase K price ∧ ∀ budget fee, 0 ≤ fee → purchase budget fee → price ≤ fee := by
+  intro K price phase wave installed purchase
+  have hp := Real.rpow_pos_of_pos site.positive (13/8:ℝ)
+  have pm := Real.rpow_pos_of_pos site.positive (-1/40:ℝ)
+  have bounds := (registered_normal_kernel_charge_le site U P m _).mp le_rfl
+  refine ⟨div_nonneg bounds.1 hp.le,?_,?_⟩
+  · apply (E₀.registered_exact_primary_iff R hn U zero P placed phase wave m K price).mpr
+    constructor
+    · intro a z hz
+      apply le_trans (add_le_add (normal a z hz) (movement a z hz))
+      dsimp only [K]
+      rw [add_mul,div_mul_cancel₀ _ pm.ne',add_comm] <;> exact le_rfl
+    · intro a z hz
+      dsimp only [price]
+      rw [div_mul_cancel₀ _ hp.ne']
+      exact bounds.2 a z hz
+  · intro amount fee nn paid
+    have seen := ((E₀.registered_exact_primary_iff R hn U zero P placed
+      phase wave m amount fee).mp paid).2
+    exact (div_le_iff₀ hp).mpr ((registered_normal_kernel_charge_le site U P m _).mpr
+      ⟨mul_nonneg nn hp.le,seen⟩)
+
+#print axioms ReachedGaussianPartition.registered_normal_primary_charged
+
+end RegisteredJointCharges
+
 set_option maxHeartbeats 210000000 in
 /-- A single paid failure buys both the signed material mean and the
 three native velocity windows on the actual selected angular grid. -/
-abbrev RegisteredRadialData.PaletteRoomObstructionWithMean (reserveMean : Bool)
+abbrev RegisteredRadialData.PaletteRoomObstructionWithMeanRows (reserveMean retainNormal : Bool)
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
     (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
     let atlas := data.preferredAtlas
@@ -421,10 +543,40 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMean (reserveMean : Bool)
                       (∀ o z, z ∈ site.obs o →
                         (∑ a, registeredPrimaryPositionPrice site U grade o z a) ≤
                           (Real.sqrt (1/2:ℝ)/2)*site.amplitude^(-1/40:ℝ)) ∧
-                      ∀ (installedPhase : (ℕ⊕ℕ) → M → ℝ) (installedWave : (ℕ⊕ℕ) → ℝ),
-                        Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
-                          dual basis site installedPhase installedWave stage grade rates
-                          (registeredFirstMeanShare cost 2) U U U (0:Fin 2).castSucc)
+                      RegisteredSourceFields retainNormal
+                        (∀ (installedPhase : (ℕ⊕ℕ) → M → ℝ) (installedWave : (ℕ⊕ℕ) → ℝ),
+                          Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
+                            dual basis site installedPhase installedWave stage grade rates
+                            (registeredFirstMeanShare cost 2) U U U (0:Fin 2).castSucc))
+                        (let live := physicalMaterialOverlap (n:=n) M (↥data.indices)*count₀*slots stage
+                         let price := registeredWindowStrainBill site par (N stage+1) live x
+                           weightL quote.«λ» value Kright α rp (registeredStrainRadius M₀ M₀ (p stage) fee)
+                         let lifted := registeredFourthFieldPrice (criticalDim n-n) (N stage+1)
+                           (registeredMaterialTensor n) atlas geometry (rowCost stage+1)
+                           (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)) price
+                         ∃ P : QuarticMeanField n M,
+                           P.field = ∑ i, normalTensorPosition (registeredOwnerChart R E₀ i)
+                             (registeredPrimaryOpposite site U) (E₀.part i) ∧
+                           let cap := lifted/site.δ
+                           let W := registeredWithMean U P
+                           let move := Real.sqrt (1/2:ℝ)/2 + cap/site.amplitude^(-1/40:ℝ)
+                           let charge := registeredNormalKernelCharge site U P grade/site.amplitude^(13/8:ℝ)
+                           RegisteredActualWindowRead observed U P (N stage) baseWidth cost.primary (par.β+par.η)
+                             (((baseWidth:ℝ)/site.δ)^(N stage) * cap) ∧
+                           ∀ (φ : (ℕ⊕ℕ) → M → ℝ) (wave₉ : (ℕ⊕ℕ) → ℝ),
+                             let install := site.withMaterialPhases φ wave₉
+                             (∃ p : PrimaryFeedbackComponents install grade move charge, p.selected = W ∧
+                               ∀ a, p.data.carrier a = (registeredPrimaryCarrierTable install p.selected a).phase) ∧
+                             ∀ V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M,
+                               let J₀ := quarticFeedbackBase grade depth (0:Fin 2).castSucc
+                               ∃ allowance : ℝ≥0,
+                                 (allowance:ℝ) ≤ 2 + ((2:ℝ)^J₀*cap^2)/site.amplitude^(9/8:ℝ) ∧
+                                 Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
+                                   dual basis site φ wave₉ stage grade rates
+                                   (registeredFirstMeanShare cost allowance) W V Z (0:Fin 2).castSucc) ∧
+                                 (allowance ≤ cost.meanError 0 →
+                                   Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
+                                     dual basis site φ wave₉ stage grade rates cost W V Z (0:Fin 2).castSucc)))
                     else Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
                       dual basis site phase wave stage grade rates cost U U U (0:Fin 2).castSucc)) ∧
                       (∀ j : Fin 3,
@@ -529,6 +681,11 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMean (reserveMean : Bool)
           (1/2:ℝ)≤∑ k : Fin (p+1), d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
+abbrev RegisteredRadialData.PaletteRoomObstructionWithMean (reserveMean : Bool)
+    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
+  RegisteredRadialData.PaletteRoomObstructionWithMeanRows reserveMean false data book
+
 set_option maxHeartbeats 210000000 in
 /-- A single paid failure buys both the signed material mean and the
 three native velocity windows on the actual selected angular grid. -/
@@ -538,16 +695,16 @@ abbrev RegisteredRadialData.PaletteRoomObstructionAt
   RegisteredRadialData.PaletteRoomObstructionWithMean false data book
 
 set_option maxHeartbeats 650000000 in
-theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
+theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean retainNormal : Bool)
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
     (data : RegisteredRadialData metric distance) (book : data.RoomBook)
     (quad : ∀ i side room,(book.template i side room).QuadraticWindows)
     (pivots : ∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius))
     (actual : OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book)
-    (paid : data.ActualTableRoomObstructionAt book) :
-    RegisteredRadialData.PaletteRoomObstructionWithMean reserveMean data book := by
+    (paid : data.ActualTableRoomObstructionRows book retainNormal) :
+    RegisteredRadialData.PaletteRoomObstructionWithMeanRows reserveMean retainNormal data book := by
   classical
-  unfold RegisteredRadialData.PaletteRoomObstructionWithMean
+  unfold RegisteredRadialData.PaletteRoomObstructionWithMeanRows
   intro atlas chart r tol
   obtain ⟨Kright,kpos,readRight⟩:=actual
   refine ⟨Kright,kpos,?_⟩
@@ -565,14 +722,16 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
   intro p N parAt costs
 
   obtain ⟨q,trunc,material,budget,select⟩:=serve dual basis early det d power p N required
-  refine ⟨q,trunc,material,budget,?_⟩
+  refine ⟨q,trunc,material,fun k => ⟨(budget k).1,
+    RegisteredSourceFields.original (budget k).2.1,(budget k).2.2⟩,?_⟩
   intro wanted
   obtain ⟨weightL,α,radius,hL,hα,hr,one,below,roomsAt⟩:=select
   refine ⟨weightL,α,radius,hL,hα,hr,one,below,?_⟩
   intro room positive within
   obtain ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,
     degrees,gap,slots,reserve,speeds,layout,rest⟩:=roomsAt room positive within
-  refine ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,
+  refine ⟨chosen,prices,source,aux,collar,rooms,quote,RegisteredSourceFields.original law,
+    initialFee,highSlow,highOne,calibrated,
     degrees,gap,slots,reserve,speeds,layout,?_⟩
   intro observer orders
   obtain ⟨coord,angular,inventory,bigCoord,bigAngular,large,plans⟩:=rest
@@ -642,7 +801,13 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
   intro phase wave par J fee site t own baseWidth
   obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
     ⟨vMean,uMean,receipts⟩,mass,actualGrids,targets⟩:=fields phase wave
-  refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
+  have ball (y : M) : (R y).packet.window = Metric.ball (R y).center t := by
+    have known := (trace y).2.2.1
+    cases retainNormal with
+    | false => exact known
+    | true => exact known.1
+  refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,
+    fun y => ⟨(trace y).1,(trace y).2.1,ball y,(trace y).2.2.2⟩,hw,?_⟩
   intro v
   refine ⟨oneSlow,⟨vMean,uMean,receipts⟩,mass,?_,targets⟩
   intro order picked x band d₀ τ step
@@ -882,14 +1047,13 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
             data.z data.m data.ρ data.sf data.θ data.d data.ds data.ε 1 data.C data.code
             data.weight (fun _ _=>1) data.B' data.p (fun i x=>(data.fields.2.1 i x).2)
             (chart o) (registeredMaterialTensor n) metric (originalCutoffBody atlas chart o))
-        have enough : 0+1 ≤ max (chosen.block (stage+1)).grade (wanted stage) := by
-          change 1 ≤ max (chosen.block (stage+1)).grade (max 1 (material stage)+514)
-          exact ((le_max_left 1 (material stage)).trans
-            (Nat.le_add_right _ 514)).trans (le_max_right _ _)
+        have enough : N stage+2+1 ≤ max (chosen.block (stage+1)).grade (wanted stage) := by
+          change N stage+2+1 ≤ max (chosen.block (stage+1)).grade (max 1 (material stage)+514)
+          omega
         have pBound : p stage ≤ J :=
           (Nat.le_add_left (p stage) (observer stage)).trans
             ((Nat.le_add_right _ 5).trans fitStage)
-        have rawMove := (RegisteredFailedStage.registered_grid_strain
+        have gridRead := RegisteredFailedStage.registered_grid_strain
           (aux:=aux) (h:=criticalDim n-n) (tensor:=registeredMaterialTensor n)
           (metric:=registeredStressCoordinateMetric n)
           (H:=liveCore)
@@ -900,13 +1064,13 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
           (r:=r*state.amplitude^par.β)
           (weightL:=weightL) (α:=α) (orderCap:=max (chosen.block (stage+1)).grade (wanted stage))
           failed smooth slopePos slopeOne par geometry phase wave (prices.prices stage).2.1
-          integral 0 enough (x:=x) band (own:=own) R E₀ (fun y => (receipts y).2.2.1) eq
+          integral (N stage+2) enough (x:=x) band (own:=own) R E₀ (fun y => (receipts y).2.2.1) eq
           order (p stage) scalar step atoms v (fine.trans narrow) bumps (fun i => (mass i.val).1)
           quote.«λ» value rp (fun i => (mass i.val).2.1) Kright hα (fun i => right i.val)
           (bands order x band) prim F masked rfl count₀ (slots stage)
           (fun i => counts i.val) (fun _ _ => le_rfl) J fee M₀ M₀
           (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
-          (fun i a j hj => ((targets order).1 j (hj.trans pBound) i).2 a) u η es close).1
+          (fun i a j hj => ((targets order).1 j (hj.trans pBound) i).2 a) u η es close
         have purchased :
             spatialPrimaryTotalPrice n (tags*slots stage) 1 2
               (massCap*intensity stage (slow stage) (joint stage)) *
@@ -918,8 +1082,90 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
         have position := registered_grid_position_half_band site U par
           ((by decide : 0 < 7).trans_le data.h7) grade (3 * registeredAtlasMeshPrice atlas geometry)
           count₀ (slots stage) (p stage) M₀ M₀ fee quote.«λ» value Kright α
-          rp vNN kpos hα reserveLoss purchased rawMove
-        exact ⟨errPaid,position,tight⟩
+          rp vNN kpos hα reserveLoss purchased gridRead.1
+        cases retainNormal with
+        | false => exact ⟨errPaid,position,tight⟩
+        | true =>
+          refine ⟨errPaid,position,tight,?_⟩
+          intro live price₁ lifted
+          have hn : 0 < n := (by decide : 0 < 7).trans_le data.h7
+          have hd : site.δ ≤ (baseWidth:ℝ) := by
+            have sq : site.δ ≤ (d₀:ℝ)^2 := (registered_strain_band_scale site par rfl band).1
+            have smallD : (d₀:ℝ) ≤ 1 := fine.trans (narrow.trans oneV)
+            apply sq.trans
+            rw [pow_two]
+            exact (mul_le_of_le_one_right d₀.property.le smallD).trans fine
+          let inv₁ := registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)
+          have rowReceipt (y : M) : PurchasedNormalRowBounds (R y).normal
+              (registeredStressCoordinateMetric n) (N stage+1) (R y).packet.window t
+              (rowCost stage+1) inv₁ :=
+            (trace y).2.2.1.2.2.2 (N stage+1) (by omega)
+          have inside (o : ↥data.indices) : site.obs o ⊆ CenteredGaussianMenu.sourceInterior site o :=
+            observed_inside_physical_source site chart data.charted covering o
+          obtain ⟨P,placed,_,_,_,_⟩ := E₀.registered_primary_normal R U rfl
+          have actualNormal := E₀.registered_actual_window_normal R U hn (N stage)
+            baseWidth v hd (narrow.trans oneV) narrow bumps (rowCost stage+1) inv₁ t price₁
+            pair rowReceipt inside (fun a z hz =>
+              (gridRead.2.1 (N stage+1) (Nat.lt_succ_self _) a z hz).2) P placed
+          refine ⟨P,placed,?_⟩
+          intro normalCap newWeight moving comparisonFee
+          have highRank : quarticFeedbackOrder grade depth = N stage := by
+            dsimp only [grade,depth]
+            rw [(prices.prices (stage+1)).1] <;> rfl
+          have enoughMean : grade+2 ≤ N stage := by
+            rw [← highRank]
+            unfold quarticFeedbackOrder
+            omega
+          refine ⟨?_,?_⟩
+          swap
+          · intro φ wave₉ install
+            have primary := E₀.registered_normal_primary_charged R hn U rfl P placed grade normalCap
+              (fun a z hz => (actualNormal a z hz).1 grade enoughMean) position φ wave₉
+            refine ⟨primary.2.1,?_⟩
+            intro V Z J₀
+            obtain ⟨saved⟩ := tight φ wave₉
+            obtain ⟨allowance,_,limit,meanData,covered⟩ := registered_narrow_exact_first
+              (q:=criticalDim n-n) (raw:=cost) (site:=site) (P:=P) (cap:=normalCap)
+              (fun a z hz k hk => (actualNormal a z hz).2.1 k (hk.trans highRank.le))
+              rfl rfl V Z saved
+            exact ⟨allowance,limit,meanData,covered⟩
+          intro o z hz mean
+          refine ⟨(actualNormal o z hz).2.2,?_⟩
+          let ledger := returnedVelocityAtlasBudget site.atlas site.window site.closed site.inside grade depth
+          let singleRate := primaryGridCountRate n live 2 2
+          let rawRate := fun k => sampledPrimarySeedRate singleRate (reply.mass*reply.intensity)
+            (registeredReturnTariff k (registeredNodeSignalPrice site quote.«λ» value rp (k+1))
+              value (Kright/α)).toNNReal value.toNNReal ledger k
+          have rank : quarticFeedbackOrder grade depth = N stage := by
+            dsimp only [grade,depth]
+            rw [(prices.prices (stage+1)).1] <;> rfl
+          have first : quarticFeedbackSourceOrder grade depth 0 = N stage :=
+            (quarticFeedbackSourceOrder_values grade depth).1.trans rank
+          have fits : returnedVelocityChartPrice
+              (site.atlas.returnedVelocityTransition site.window site.closed site.inside (N stage)) (N stage)
+              ≤ ledger := by
+            rw [← first]
+            exact returnedVelocityAtlasBudget_covers site grade depth 0
+          have old : observed.observedVelocityWindow U o (N stage) baseWidth (rawRate (N stage)) par.β 0 z :=
+            velocity (N stage) le_rfl ledger fits (blockExponent stage) (Or.inl rfl) o z hz
+          rw [congrArg rawRate rank.symm] at old
+          have factor : (2:ℝ≥0)^n*singleRate.coefficient ≤ cost.primaryCount.coefficient :=
+            registered_window_actual_count (n:=n) (M:=M) (L:=↥data.indices)
+              (3*registeredAtlasMeshPrice atlas geometry) count₀ (slots stage)
+          have loss₀ : singleRate.loss ≤ cost.primaryCount.loss := by
+            change (n:ℝ≥0)*2 ≤ (n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)
+            exact le_add_of_nonneg_right (zero_le _)
+          have spare : (2:ℝ≥0)^n*(rawRate (quarticFeedbackOrder grade depth)).coefficient ≤
+              cost.primary.coefficient := by
+            let unit := ledger*((reply.mass*reply.intensity)*reply.shape*
+              (1+(2:ℝ≥0)^(quarticFeedbackOrder grade depth)*reply.frequency))
+            change (2:ℝ≥0)^n*(singleRate.coefficient*unit) ≤ cost.primaryCount.coefficient*unit
+            rw [← mul_assoc]
+            exact mul_le_mul_of_nonneg_right factor (zero_le _)
+          have slack : (rawRate (quarticFeedbackOrder grade depth)).loss ≤ cost.primary.loss :=
+            add_le_add loss₀ (le_refl (quarticFeedbackOrder grade depth : ℝ≥0))
+          exact registered_actual_window_receipt observed U P rfl par.beta_pos.le par.eta_pos.le
+            spare slack old
     · have rank : quarticFeedbackOrder grade depth = N stage := by
         dsimp only [grade,depth]
         rw [(prices.prices (stage+1)).1] <;> rfl
@@ -950,6 +1196,19 @@ theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
         exact reach
       have nodes := read packets other later 0 fresh src newCover newLayout newReach
       exact ⟨speeds,newCover,newLayout,newReach,nodes,active,paidCount,rest⟩
+
+#print axioms RegisteredRadialData.actual_palette_room_with_mean_rows
+
+set_option maxHeartbeats 650000000 in
+theorem RegisteredRadialData.actual_palette_room_with_mean (reserveMean : Bool)
+    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+    (quad : ∀ i side room,(book.template i side room).QuadraticWindows)
+    (pivots : ∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius))
+    (actual : OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book)
+    (paid : data.ActualTableRoomObstructionAt book) :
+    RegisteredRadialData.PaletteRoomObstructionWithMean reserveMean data book := by
+  exact RegisteredRadialData.actual_palette_room_with_mean_rows reserveMean false data book quad pivots actual paid
 
 #print axioms RegisteredRadialData.actual_palette_room_with_mean
 
@@ -1007,6 +1266,29 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_reserved_first_mean_fi
   exact ⟨data,book,bills,windows,pivots,actual,RegisteredRadialData.actual_palette_room_with_mean true data book windows pivots actual paid⟩
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_reserved_first_mean_fields
+
+set_option maxHeartbeats 650000000 in
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_charged_normal_fields
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      RegisteredRadialData.PaletteRoomObstructionWithMeanRows true true data book := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+
+  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩:=
+    CriticalEmbedding.Endpoint.original_metric_actual_table_fields_reserved_row_orders true
+      g dimension absent (fun _ => 0)
+  exact ⟨data,book,bills,windows,pivots,actual,RegisteredRadialData.actual_palette_room_with_mean_rows true true data book windows pivots actual paid⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_charged_normal_fields
 
 end ActualPaidPalette
 

@@ -1,6 +1,6 @@
 import CriticalEmbedding.Feedback.ElectionCosts
 import CriticalEmbedding.Feedback.FundedOwnerPositions
-import CriticalEmbedding.Feedback.FundedFourthValue
+import CriticalEmbedding.Feedback.FundedFirstMotion
 import CriticalEmbedding.Feedback.FundedInverseSelection
 
 noncomputable section
@@ -157,13 +157,23 @@ def FundedGeometricFailure
           FundedPlacementTest site summands kernelCheck ∧
           FundedDifferentialViolation site summands kernelCheck r m (P.β+P.η) (plan.seed r) ∧
           (∀ l z, (N l).metric z = (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) ∧
+          (∀ l, ∀ x ∈ (N l).domain, ‖fderiv ℝ (fun y ↦
+            metricKernelProjection ((N l).metric y) ((N l).row y)) x‖ ≤ rowBound ∧
+            ∀ h v, v ∈ ((N l).row x).ker → ‖fderiv ℝ (N l).row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖) ∧
           FundedOwnerFormula site part owner N site.demand means ∧
           let placed := finiteNormalMean Finset.univ summands
           ∃ returned : ↥rooms → QuarticMeanField n M,
             FundedOwnerFormula site part owner N (fundedNegativeGram placed) returned ∧
             (¬ Nonempty (FundedFourthPlacement site r m (plan.seed r) placed.field) →
               FundedFourthDifferential j dual basis site r m (plan.inverse r) (plan.seed r) chart part N means returned) ∧
-            FundedInverseContact site part owner N j rowBound (plan.seed r) means returned
+            FundedInverseContact site part owner N j rowBound (plan.seed r) means returned ∧
+            (q+n = criticalDim n →
+              FundedPlacementTest site (fun _ : Fin 1 ↦ placed) kernelCheck ∧
+              FundedTotalExcess site placed kernelCheck r m (P.β+P.η) (plan.seed r)) ∧
+            (¬ Nonempty (FundedFourthPlacement site r m (plan.seed r) placed.field) →
+              FundedFourthTotal j dual basis site r m (plan.inverse r) (plan.seed r) chart part N means returned) ∧
+            (q+n = criticalDim n → FundedMotionReceipt ag j rowBound r m (plan.seed r) t (target:ℝ) →
+              FundedMeasuredMotion site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r))
 
 /-- The first room solves the demand, the second solves the negative Gram
 of that very answer. All row data are retained, including their germs. -/
@@ -194,7 +204,10 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
       model.support ⊆ site.obs (chart l) ∧
       (∀ x ∈ model.domain, ‖model.row x‖ ≤ rowBound ∧
         ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
-          (model.row x)‖ ≤ rowBound ∧ ‖model.frame x‖ ≤ 1) := by
+          (model.row x)‖ ≤ rowBound ∧ ‖model.frame x‖ ≤ 1 ∧
+        ‖fderiv ℝ (fun y ↦ metricKernelProjection
+          (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (model.row y)) x‖ ≤ rowBound ∧
+        ∀ h v, v ∈ (model.row x).ker → ‖fderiv ℝ model.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖) := by
     obtain ⟨old,_,_,mapped,stress,_,_,move⟩ := atRoom c r l
     obtain ⟨model,_,supp,_,stress',_,_,seen,price⟩ := move hs budget p small low.le (sampling r) windows
     exact ⟨model,supp.trans mapped,stress'.trans stress,seen,price⟩
@@ -226,33 +239,79 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
   let wave : Key → ℝ := fun _ ↦ 0
   have violation := FundedPlacementTest.failed (q:=q) test j dual basis phase wave r (grade r)
     (plan.inverse r) (plan.seed r) rfl bought.2.2.1 bought.1 (obstruction phase wave)
+  let P := finiteNormalMean Finset.univ (fun i ↦ means ((Fintype.equivFin ↥rooms).symm i))
+  have paid : ∀ a z, z ∈ site.obs a →
+      (Real.sqrt site.amplitude)^2 * ‖P.field ((site.chart a).symm z)‖ ≤
+        ((plan.seed r).meanMovement 0:ℝ)*(site.amplitude^(1-1/40:ℝ)*site.δ^(-3/2:ℝ)) := by
+    intro a z hz
+    apply le_of_not_gt
+    intro high
+    obtain ⟨l,_,_,_,support,domain,_,amount⟩ := contact.demand a z hz high
+    have supportSeen := (info l).2.2.1 support
+    have price := (info l).2.2.2 _ domain
+    have nonnegative : 0 ≤ rowBound := (norm_nonneg _).trans price.1
+    exact (not_le_of_gt amount)
+      (fundedOwnerPrice_covers jet bought reserve (chart l) _ supportSeen nonnegative price.2.2.1)
+  have cap : site.amplitude ≤ (fundedFourthValueLimit rowBound
+      ‖integerFeedbackStressRead j‖ (plan.seed r):ℝ) := small.trans (tight.trans cut)
+  have excess (lost : ¬ Nonempty (FundedFourthPlacement site r (grade r) (plan.seed r) P.field)) :
+      FundedFourthRoomExcess site part owner N P r (grade r) (plan.seed r) returned := by
+    by_contra quiet
+    obtain ⟨last,_⟩ := supply quiet
+    exact lost ⟨last⟩
   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
     gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,
     fun l ↦ ⟨(info l).1,(info l).2.1,fun x hx ↦ ((info l).2.2.2 x hx).1,(first l).1⟩,
-    test,?_,fun _ _ ↦ rfl,first,returned,second,?_,contact⟩
+    test,?_,fun _ _ ↦ rfl,fun l x hx ↦ ((info l).2.2.2 x hx).2.2.2,
+    first,returned,second,?_,contact,?_,?_,?_⟩
   · rcases violation with ⟨a,z,hz,high⟩ | differential
-    · obtain ⟨l,_,_,_,support,domain,_,amount⟩ := contact.demand a z hz high
-      have supportSeen := (info l).2.2.1 support
-      have price := (info l).2.2.2 _ domain
-      have nonnegative : 0 ≤ rowBound := (norm_nonneg _).trans price.1
-      exact ((not_le_of_gt amount)
-        (fundedOwnerPrice_covers jet bought reserve (chart l) _ supportSeen nonnegative price.2.2)).elim
+    · exact ((not_le_of_gt high) (paid a z hz)).elim
     · exact differential
-  intro lost
-  have excess : FundedFourthRoomExcess site part owner N
-      (finiteNormalMean Finset.univ (fun i ↦ means ((Fintype.equivFin ↥rooms).symm i)))
-      r (grade r) (plan.seed r) returned := by
-    by_contra quiet
-    obtain ⟨last,_⟩ := supply quiet
-    exact lost ⟨last⟩
-  have cap : site.amplitude ≤ (fundedFourthValueLimit rowBound
-      ‖integerFeedbackStressRead j‖ (plan.seed r):ℝ) := small.trans (tight.trans cut)
-  unfold FundedFourthDifferential
-  intro cnt name summands P Q d L₂ V K noVelocity
-  exact funded_fourth_without_value j dual basis site r (grade r) (plan.inverse r) (plan.seed r)
-    chart part N means returned contact (fun l ↦ (info l).2.2.1)
-    (fun l y hy ↦ ((info l).2.2.2 y hy).2.2) (bought.fourth_unit hk) cap noVelocity excess
+  · intro lost
+    unfold FundedFourthDifferential
+    intro cnt name summands P₀ Q d L₂ V K noVelocity
+    exact funded_fourth_without_value j dual basis site r (grade r) (plan.inverse r) (plan.seed r)
+      chart part N means returned contact (fun l ↦ (info l).2.2.1)
+      (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) cap noVelocity (excess lost)
+  · intro dim
+    have single := test.combine dim (correction.native_source hs).2.1 part owner N total inside valid
+      (fun l ↦ (info l).1)
+    have reduced := FundedPlacementTest.failed (q:=q) single j dual basis phase wave r (grade r)
+      (plan.inverse r) (plan.seed r) rfl bought.2.2.1 bought.1 (obstruction phase wave)
+    exact ⟨single,funded_single_excess reduced paid⟩
+  · intro lost
+    exact funded_fourth_after_total j dual basis site r (grade r) (plan.inverse r) (plan.seed r)
+      chart part N means returned contact (fun l ↦ (info l).2.2.1)
+      (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) cap (excess lost)
+  · intro dim receipt
+    have single := test.combine dim (correction.native_source hs).2.1 part owner N total inside valid
+      (fun l ↦ (info l).1)
+    have reduced := FundedPlacementTest.failed (q:=q) single j dual basis phase wave r (grade r)
+      (plan.inverse r) (plan.seed r) rfl bought.2.2.1 bought.1 (obstruction phase wave)
+    have one := funded_single_excess reduced paid
+    by_cases velocity : FundedTotalVelocity site P r (grade r) ((sampling r).β+(sampling r).η) (plan.seed r)
+    · right
+      left
+      exact funded_quadratic_motion_of_total site chart part N jet receipt.2.1 rfl j
+        (grade r) rowBound receipt.1 inside (fun l ↦ (info l).1)
+        (fun l ↦ (info l).2.2.1) (fun l ↦ (info l).2.1)
+        (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) inverse
+        (fun a ↦ regular (site.chart a)
+          (nativeChart_mem_maximalAtlas (ag.smoothChart a) (c a) s)) means first velocity
+    rcases one with kernel | speed | ⟨lost,witness⟩
+    · exact Or.inl kernel
+    · exact (velocity speed).elim
+    have totalFourth := funded_fourth_after_total j dual basis site r (grade r)
+      (plan.inverse r) (plan.seed r) chart part N means returned contact (fun l ↦ (info l).2.2.1)
+      (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) cap (excess lost)
+    have quote : site.amplitude ≤ (fundedFourthMotionLimit site.atlas j r (grade r) (plan.seed r) rowBound:ℝ) :=
+      small.trans (tight.trans receipt.2.2)
+    have motion := funded_fourth_motion_of_total j dual basis site r (grade r)
+      (plan.inverse r) (plan.seed r) chart part N means returned contact inside
+      (fun l ↦ (info l).1) (fun l ↦ (info l).2.2.1) (fun l ↦ (info l).2.1)
+      (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) quote rfl second totalFourth
+    exact Or.inr (Or.inr ⟨lost,witness,velocity,motion velocity⟩)
 
 #print axioms SelectedGridFailureWithInverse.actual_differential_violation
 

@@ -459,6 +459,7 @@ abbrev OriginalTerminalTemplates.registeredFineGridFieldsWith [DecidableEq L]
           let amount := positionPrice*(d₀:ℝ)^2*(solution p*h₀^(-par.η)*vals p.val)
           ForcingJet J δₚ ob.target ob.target (U p.val ∘ (ob.symm : X → M)) amount ∧
           ForcingJet J δₚ ob.target ob.target (V p.val ∘ (ob.symm : X → M)) amount) ∧
+        tsupport guard ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
         RegisteredFineSlowMotion ob J d₀ carrier (∑ p ∈ I, U p) (∑ p ∈ I, V p)
           (tsupport guard) h₀ (h₀^(-(4*C₀*(par.β+par.η)))) ∧
         ∃ speed : ℝ, RegisteredFineGridMotion site (owner i.val) J d₀ fineWidth
@@ -689,7 +690,7 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_fine_grid_positi
   have heldOwner : ob.symm '' tsupport (χ L₀) ⊆ site.window (owner i.val) := by
     rintro _ ⟨y,hy,rfl⟩
     exact (interior_subset (interior (held L₀ hy))).2
-  refine ⟨fun p => (jets p).2.2,slowMotion,speed,?_⟩
+  refine ⟨fun p => (jets p).2.2,heldGuard.trans home,slowMotion,speed,?_⟩
   exact registered_fine_grid_motion geometry site (owner i.val) same windows J fineWidth
     _ _ smoothU smoothV (lastU.trans heldOwner) (lastV.trans heldOwner)
     (count:=h₀^(-(4*C₀*(par.β+par.η)))) (Real.rpow_nonneg site.positive.le _)
@@ -1392,7 +1393,8 @@ theorem registered_fine_group_anchor
         anchor ∈ tsupport mask₀ ∩ tsupport (part.amplitude rooms k.2.1) := by
   intro Node Keys node key mask₀
   obtain ⟨anchor,hp,hq,hit⟩ := registered_fine_charged_contact
-    (site:=site) (phase:=phase) (wave:=wave) (owner:=owner)
+    (site:=site) (phase:=phase) (wave:=wave) (owner:=owner) (tensor:=tensor) (met:=met)
+    (Host:=Host) (law:=law) (bodies:=bodies) (radius:=radius) (h:=h)
     rooms part G cover layout named origins mesh idx body mask c t used
   have slot : number node = t := number.apply_symm_apply t
   have roomEq : groups t = node.1 := (congrArg groups slot.symm).trans (read node)

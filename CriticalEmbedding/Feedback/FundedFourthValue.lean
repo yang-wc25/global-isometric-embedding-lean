@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FundedAggregateMean
 import CriticalEmbedding.Feedback.FundedOwnerPositions
 import CriticalEmbedding.Feedback.FundedBandValue
 
@@ -215,6 +216,50 @@ theorem funded_fourth_without_value
   exact Or.inr strain
 
 #print axioms funded_fourth_without_value
+def FundedFourthTotal : Prop :=
+    let cnt := Fintype.card Room
+    let name : Fin cnt ≃ Room := (Fintype.equivFin Room).symm
+    let summands := fun i : Fin cnt ↦ means (name i)
+    let P := finiteNormalMean Finset.univ summands
+    let Q := finiteNormalMean Finset.univ returned
+    let d := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2
+    let L₂ := (cost.meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ)
+    let V := (cost.mean 0).value site.amplitude site.δ ((params).β+(params).η) 1
+    let K := fundedRoomResidual site part (fun l ↦ site.chart (chart l)) N (fundedNegativeGram P)
+    (¬ FundedTotalVelocity site P r m ((params).β+(params).η) cost) →
+    (∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d+2,
+      L₂ < ((d+3:ℕ):ℝ) * (site.δ^k * ‖iteratedFDeriv ℝ (k+1)
+        (Q.field ∘ ((site.chart a).symm : X → M)) z‖)) ∨
+    (∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d, ∃ u v : X,
+      ((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))*(‖u‖*‖v‖) <
+        site.δ^k * ‖iteratedFDeriv ℝ k (K a u v) z‖)
+
+theorem funded_fourth_after_total
+    (contact : FundedInverseContact site part (fun l ↦ site.chart (chart l)) N j B cost means returned)
+    (covered : ∀ l, (N l).support ⊆ site.obs (chart l))
+    (frame : ∀ l, ∀ y ∈ (N l).domain, ‖(N l).frame y‖ ≤ 1)
+    (unit : 1 ≤ (cost.meanMovement 2:ℝ))
+    (cap : site.amplitude ≤ (fundedFourthValueLimit B ‖integerFeedbackStressRead j‖ cost:ℝ))
+    (bad :
+      let name := (Fintype.equivFin Room).symm
+      let P := finiteNormalMean Finset.univ (fun i ↦ means (name i))
+      FundedFourthRoomExcess site part (fun l ↦ site.chart (chart l)) N P r m cost returned) :
+    FundedFourthTotal j dual basis site r m inverse cost chart part N means returned := by
+  unfold FundedFourthTotal
+  intro cnt name summands P Q d L₂ V K noVelocity
+  rcases bad with ⟨a,z,hz,price⟩ | strain
+  · rcases price with high | velocity
+    · obtain ⟨l,_,_,_,hit,strict,_⟩ := funded_fourth_value_excess j dual basis site r m
+        inverse cost chart part N means returned contact covered frame unit cap a z hz high
+      exfalso
+      apply noVelocity
+      refine ⟨chart l,_,hit,0,Nat.zero_le _,?_⟩
+      rw [pow_zero,one_mul,← norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_zero]
+      exact strict
+    exact Or.inl ⟨a,z,hz,velocity⟩
+  exact Or.inr strain
+
+#print axioms funded_fourth_after_total
 end FundedFourthValue
 end CriticalEmbedding.Convergence
 end

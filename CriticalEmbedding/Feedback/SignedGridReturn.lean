@@ -1012,6 +1012,99 @@ set_option maxHeartbeats 30000000 in
 charges every retained degree of every column. After adding the physical
 normal mean the only remaining terms are signed differences against
 the matching truncated polynomials, with depth q-m at stage m. -/
+theorem ReachedGaussianPartition.registered_signed_upgrade_at (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p q : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    (d₀ : ℝ) {η : ℝ} (small : η < 1/2) :
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d₀ step
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d₀ (c i)
+    let seed := fun j : I₀ => E₀.registeredSignedColumn R (atoms j.1 j.2)
+      (frozen j.1 j.2) (prim j.1 j.2)
+    let Hⱼ := fun j => (seed j).registeredSignedStage R E₀ order
+    let density := fun j m (i : I₀) => (Hⱼ j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
+    let response := registeredSignedResponse q d₀ density
+    (∀ i a (z : (E₀.equation R i).domain), 0 < E₀.actualStrength R order p C i a d₀ z.val) →
+    (∀ i, ∑ j, |response i j| ≤ η * B i) →
+    ∃ u : I₀ → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - 1| ≤ η/(1-η)) ∧
+      (∀ i, u i ≤ 2) ∧
+      (∀ i, u i * B i = B i + ∑ j, u j * (∑ m : Fin (q+1), d₀^m.val * density j m.val i)) ∧
+      ∃ P : I₀ → Fin (q+1) → ↥E₀.labels → QuarticMeanField n M,
+        (∀ j m i, tsupport (P j m i).field ⊆ tsupport (E₀.amplitude R i)) ∧
+        (∀ j m, E₀.PlacedMaterialGerms R order 1 0 (Hⱼ j m.val).tensorField (P j m)) ∧
+        let normal := fun j => finiteNormalMean Finset.univ (fun m : Fin (q+1) =>
+          registeredSignedMeanScale (d₀^m.val) (finiteNormalMean Finset.univ (P j m)))
+        let combined := finiteNormalMean Finset.univ (fun j => registeredSignedMeanScale (u j) (normal j))
+        let fresh := fun i l => (prim i l).reweight (fun _ => u ⟨i,l⟩)
+        ∀ o : L,
+          let ob := site.chart o
+          let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+          let base := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
+          let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference combined.field)
+          let prior := fun y (i : I₀) => (atoms i.1 i.2).diagonal (frozen i.1 i.2) ob y
+          let signed := fun j m y => ∑ i : I₀, (density j m i / B i) • prior y i
+          let poly := fun j m y => ∑ l ∈ Finset.range (q-m+1), d₀^l •
+            ∑ i : ↥E₀.labels, chartTensorField ob ((Hⱼ j m).contribution R E₀ order 1 l 0 i).val y
+          let residual := fun y => ∑ j, u j • ∑ m : Fin (q+1), d₀^m.val •
+            (signed j m.val y - poly j m.val y)
+          EqOn (changed - base + strain) residual ob.target ∧
+          ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - base + strain) ob.target)
+            (iteratedFDerivWithin ℝ k residual ob.target) ob.target := by
+  classical
+  intro frozen I₀ loc c B seed Hⱼ density response floor rows
+  have hp (i : I₀) : 0 < B i := by
+    have hit : c i ∈ (E₀.equation R i.1).domain :=
+      (E₀.buffer i.1.val).2.trans inter_subset_left
+        ((mem_physicalLatticeSites (Metric.closedBall (R i.1.val).center (E₀.width i.1.val))
+          (isCompact_closedBall _ _) step _).mp (loc i).2.property)
+    exact floor i.1 (loc i).1 ⟨c i,hit⟩
+  obtain ⟨u,pos,close,solve,balance⟩ := registered_slot_feedback B hp response small rows
+  choose P support germs placed using fun j : I₀ => (seed j).registered_signed_triangle R E₀ order q
+  have limit : η/(1-η) ≤ 1 :=
+    (div_le_one (by linarith only [small] : 0 < 1-η)).mpr (by linarith only [small])
+  have upper (i) : u i ≤ 2 := by linarith only [(abs_le.mp (close i)).2,limit]
+  refine ⟨u,pos,close,upper,?_,P,support,germs,?_⟩
+  · intro i
+    simpa only [response,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,sub_neg_eq_add]
+      using solve i
+  intro normal combined fresh o ob changed base strain prior signed poly residual
+  have eq : EqOn (changed - base + strain) residual ob.target := by
+    intro y hy
+    let measured := fun j : I₀ => (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y
+    let column := fun j => chartTensorField ob
+      (linearStrain (I:=IM) site.σ site.reference (normal j).field) y
+    have target (j : I₀) : prior y j - measured j - column j =
+        ∑ m : Fin (q+1), d₀^m.val • poly j m.val y := by
+      have h : chartTensorField ob (seed j).tensorField.val y - column j =
+          ∑ m : Fin (q+1), d₀^m.val • poly j m.val y := (placed j d₀ o).1 hy
+      have read : chartTensorField ob (seed j).tensorField.val y = prior y j - measured j :=
+        congrFun (E₀.registered_signed_column_read R (atoms j.1 j.2) (frozen j.1 j.2)
+          (prim j.1 j.2) ob) y
+      rw [read] at h
+      exact h
+    have actual : changed y = ∑ j, u j • measured j :=
+      E₀.registered_sheet_read R order step atoms prim u pos ob y
+    have original : base y = ∑ i : I₀, prior y i := by
+      dsimp only [base]
+      rw [E₀.registered_grid_tensor_chart R order step atoms frozen ob, Fintype.sum_sigma]
+    have sum : strain y = ∑ j, u j • column j :=
+      signedNormalRead (site:=site) u normal ob y
+    change changed y - base y + strain y = _
+    rw [actual,original,sum]
+    exact signedFeedbackIdentity q d₀ density B u (prior y) measured column
+      (fun j m => poly j m y) (balance (ChartForm X) (prior y) measured) target
+  exact ⟨eq,fun k => eq.iteratedFDerivWithin (𝕜:=ℝ) k⟩
+
+#print axioms ReachedGaussianPartition.registered_signed_upgrade_at
+
+set_option maxHeartbeats 30000000 in
+/-- Recover the original width and the original result. -/
 theorem ReachedGaussianPartition.registered_signed_upgrade (order : ℕ) (step : Pos)
     (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
       OriginalAngularAtoms (E₀.gaussian R order i).law₀)
@@ -1056,47 +1149,10 @@ theorem ReachedGaussianPartition.registered_signed_upgrade (order : ℕ) (step :
           EqOn (changed - base + strain) residual ob.target ∧
           ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - base + strain) ob.target)
             (iteratedFDerivWithin ℝ k residual ob.target) ob.target := by
-  classical
   intro d frozen I₀ loc c B seed Hⱼ density response floor rows
-  have hp (i : I₀) : 0 < B i := by
-    have hit : c i ∈ (E₀.equation R i.1).domain :=
-      (E₀.buffer i.1.val).2.trans inter_subset_left
-        ((mem_physicalLatticeSites (Metric.closedBall (R i.1.val).center (E₀.width i.1.val))
-          (isCompact_closedBall _ _) step _).mp (loc i).2.property)
-    exact floor i.1 (loc i).1 ⟨c i,hit⟩
-  obtain ⟨u,pos,close,solve,balance⟩ := registered_slot_feedback B hp response small rows
-  choose P support germs placed using fun j : I₀ => (seed j).registered_signed_triangle R E₀ order q
-  refine ⟨u,pos,close,?_,P,support,germs,?_⟩
-  · intro i
-    simpa only [response,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,sub_neg_eq_add]
-      using solve i
-  intro normal combined fresh o ob changed base strain prior signed poly residual
-  have eq : EqOn (changed - base + strain) residual ob.target := by
-    intro y hy
-    let measured := fun j : I₀ => (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y
-    let column := fun j => chartTensorField ob
-      (linearStrain (I:=IM) site.σ site.reference (normal j).field) y
-    have target (j : I₀) : prior y j - measured j - column j =
-        ∑ m : Fin (q+1), d^m.val • poly j m.val y := by
-      have h : chartTensorField ob (seed j).tensorField.val y - column j =
-          ∑ m : Fin (q+1), d^m.val • poly j m.val y := (placed j d o).1 hy
-      have read : chartTensorField ob (seed j).tensorField.val y = prior y j - measured j :=
-        congrFun (E₀.registered_signed_column_read R (atoms j.1 j.2) (frozen j.1 j.2)
-          (prim j.1 j.2) ob) y
-      rw [read] at h
-      exact h
-    have actual : changed y = ∑ j, u j • measured j :=
-      E₀.registered_sheet_read R order step atoms prim u pos ob y
-    have original : base y = ∑ i : I₀, prior y i := by
-      dsimp only [base]
-      rw [E₀.registered_grid_tensor_chart R order step atoms frozen ob, Fintype.sum_sigma]
-    have sum : strain y = ∑ j, u j • column j :=
-      signedNormalRead (site:=site) u normal ob y
-    change changed y - base y + strain y = _
-    rw [actual,original,sum]
-    exact signedFeedbackIdentity q d density B u (prior y) measured column
-      (fun j m => poly j m y) (balance (ChartForm X) (prior y) measured) target
-  exact ⟨eq,fun k => eq.iteratedFDerivWithin (𝕜:=ℝ) k⟩
+  obtain ⟨u,pos,close,_,rest⟩ := E₀.registered_signed_upgrade_at R order step atoms prim
+    p q C par band d small floor rows
+  exact ⟨u,pos,close,rest⟩
 
 #print axioms ReachedGaussianTarget.registered_signed_triangle
 #print axioms ReachedGaussianPartition.registered_signed_upgrade

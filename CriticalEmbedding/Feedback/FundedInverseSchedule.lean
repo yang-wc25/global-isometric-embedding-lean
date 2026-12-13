@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.FundedRowInverse
 import CriticalEmbedding.Feedback.FundedFramePrice
+import CriticalEmbedding.Feedback.FundedKernelDifferential
 
 noncomputable section
 
@@ -150,7 +151,10 @@ def _root_.CriticalEmbedding.Endpoint.FundedRightInverseRows
           upd.row = physicalMaterialShapeRow jg μ fbar moved gainF ∧
           upd.support ⊆ ag.observationSet c e i ∧
           ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ B ∧
-            ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ B ∧ ‖upd.frame x‖ ≤ 1
+            ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ B ∧ ‖upd.frame x‖ ≤ 1 ∧
+            ‖fderiv ℝ (fun y ↦ metricKernelProjection
+              (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ B ∧
+            ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ B * ‖h‖ * ‖v‖
 
 /-- Forget the inverse estimate without changing the partition or the
 charts on either side of the smoothing step. -/
@@ -251,26 +255,36 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
     (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved) (debits:=debits) (program:=program)
   obtain ⟨_,_,kernelGap,_,Lbook,aBook,rBase,_,haBook,hrBase,hrOne,lowBook,_,elect⟩ := installed
   obtain ⟨ep,V,B₁,_,_,_,_,_,sp,Bg,O,_,_,_,_,_,_,hΩ,equiv,_,r₀,_,pick⟩ := elect
-  obtain ⟨q₀,_,p,_,_,_,_,_,nom,regOpen,ontoNom,_,_,_,_,_,_,_,_,_,atOrder⟩ :=
+  obtain ⟨q₀,_,p,_,_,_,_,_,nom,regOpen,ontoNom,_,fastContinuous,_,_,_,_,_,_,_,atOrder⟩ :=
     pick (fun _ ↦ True) (Filter.Eventually.of_forall (fun _ ↦ trivial)) Set.univ isOpen_univ (Set.mem_univ _)
   obtain ⟨r₁,κ₁,cap₁,_,_,_,_,ids,patch,baseAt,subsetAt,_,covers,bought,atCell⟩ := atOrder preordered
   obtain ⟨L₀,α₀,radius,hL₀,hα₀,hradius,_,radiusLow,atGuard⟩ := atCell
   choose per nominalBound using fun i ↦ (Tg.compactK i).exists_bound_of_continuousOn
     ((regOpen i).continuousOn.mono (Tg.K_subset_smoothDomain i))
-  let nominalPrice : ℝ := ∑ i : Tg.ids, max 0 (per i)
-  have hNom : 0 ≤ nominalPrice := Finset.sum_nonneg (fun i _ ↦ le_max_left 0 (per i))
+  choose speed speedBound using fun i ↦ (Tg.compactK i).exists_bound_of_continuousOn
+    ((fastContinuous i).mono (Tg.K_subset_smoothDomain i))
+  let both := fun i : Tg.ids ↦ max (per i) (speed i)
+  let nominalPrice : ℝ := ∑ i : Tg.ids, max 0 (both i)
+  have hNom : 0 ≤ nominalPrice := Finset.sum_nonneg (fun i _ ↦ le_max_left 0 (both i))
+  have perBound (i : Tg.ids) : both i ≤ nominalPrice :=
+    (le_max_right 0 (both i)).trans
+      (Finset.single_le_sum (fun a _ ↦ le_max_left 0 (both a)) (Finset.mem_univ i))
   have normNom (i : Tg.ids) (key) (hk : key ∈ Tg.K i) : ‖nom i key‖ ≤ nominalPrice :=
-    (nominalBound i key hk).trans ((le_max_right 0 (per i)).trans
-      (Finset.single_le_sum (fun a _ ↦ le_max_left 0 (per a)) (Finset.mem_univ i)))
+    (nominalBound i key hk).trans ((le_max_left _ _).trans (perBound i))
   let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
   let tol := min radii.choose radii.choose_spec.2.choose / 2
   have tolPos : 0 < tol := half_pos (lt_min radii.choose_spec.1 radii.choose_spec.2.choose_spec.1)
   have hTol := tolPos.le
+  let riesz := (InnerProductSpace.toDual ℝ (StressCoordinateModel n)).toContinuousLinearEquiv
+  obtain ⟨projFee,hProjFee,project⟩ := exists_funded_kernel_differential_price
+    (X:=Model) (W:=CriticalEmbedding.E (Fintype.card (Fin bCount ⊕ (Unit ⊕ Rnormal))))
+    riesz (fun _ hu ↦ real_inner_self_pos.mpr hu) tol⁻¹
   let reserve := (exists_uniform_waveform_priced_evaluator g g ag unitCut).choose_spec.2
     (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
   let guard := min radius reserve.choose
   have hg : 0 < guard := lt_min hradius reserve.choose_spec.1
-  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL₀,hα₀,min_le_right _ _,max (nominalPrice+tol) tol⁻¹,
+  refine ⟨Tg,ag,unitCut,L₀,α₀,guard,hg,hL₀,hα₀,min_le_right _ _,
+    max (nominalPrice+tol) (max tol⁻¹ (projFee * (nominalPrice+tol))),
     (add_nonneg hNom hTol).trans (le_max_left _ _),?_⟩
   intro K fee schedule
   obtain ⟨within,blocks,ticket,mc,mcPos,metric,atRequest⟩ :=
@@ -324,9 +338,10 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
       rw [Homeomorph.symm_apply_apply]
       exact subset_tsupport _ (hc.2.1.trans_ne one_ne_zero)
     intro x hx
-    obtain ⟨gi,key,lift,_,_,_,_,_,inK,_,_,_,_,_,_,fit,_,whole⟩ :=
+    obtain ⟨gi,key,lift,_,_,_,_,_,inK,_,_,_,_,diffTest,_,fit,_,whole⟩ :=
       ((atX x (inV (toOld hx))).2.2 (le_max_left 1 preordered)).2
-    have close := (fit tol tol (by simpa only [min_self] using spent.choose)).1.le
+    have nearJet := fit tol tol (by simpa only [min_self] using spent.choose)
+    have close := nearJet.1.le
     simp only [min_self] at close
     have bound {U : Type*} [NormedAddCommGroup U] {a b : U}
         (withinTol : ‖a-b‖ ≤ tol) (model : ‖b‖ ≤ nominalPrice) : ‖a‖ ≤ nominalPrice+tol := by
@@ -387,7 +402,19 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_grouped_native_atlas_
         (by simpa only [dist_self] using nn) candidate (small.trans (ready.1 ix).2)
         _ (same _) _ (same _) _ (sameSign _)).1
       exact funded_sample_onto ((paid.2.2.2.2.2.2.2.2.2.2.2.1 _ paid.1).1)
-    refine ⟨le_trans ?_ (le_max_left _ _),inverse.trans (le_max_right _ _),frameBound⟩
+    have speedHere := (speedBound gi key inK).trans ((le_max_right _ _).trans (perBound gi))
+    have costHere := bound nearJet.2.le speedHere
+    have rowPaid := funded_kernel_row_differential_price (row:=upd.row) (x:=x)
+      (whole x (inV (toOld hx))).2.1 (whole x (inV (toOld hx))).2.2 costHere
+    have differential := project upd.row _ upd.domain x upd.openDomain hx diffTest
+      (fun y hy ↦ ⟨upd.onto y hy,(whole y (inV (toOld hy))).1,
+        _,(whole y (inV (toOld hy))).2.1⟩) inverse
+    have paid := differential.trans (mul_le_mul_of_nonneg_left costHere hProjFee)
+    refine ⟨le_trans ?_ (le_max_left _ _),
+      inverse.trans ((le_max_left _ _).trans (le_max_right _ _)),frameBound,
+      paid.trans ((le_max_right _ _).trans (le_max_right _ _)),
+      fun h v hv ↦ (rowPaid h v hv).trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)) (norm_nonneg _))⟩
     apply ContinuousLinearMap.opNorm_le_bound _ (add_nonneg hNom hTol)
     intro v
     rw [(whole x (inV (toOld hx))).2.1 v, LinearIsometryEquiv.norm_map]

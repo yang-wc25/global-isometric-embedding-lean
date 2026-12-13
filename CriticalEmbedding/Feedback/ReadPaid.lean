@@ -1063,8 +1063,19 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionGridWith
                     let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
                     let geo := E₀.chargedGridPhaseData R order step d₀ atoms
                     let groups := E₀.chargedGridRoom R order step atoms
-                    Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
-                      dual basis site phase wave stage grade rates cost U U U (0:Fin 2).castSucc) ∧
+                    RegisteredSourceFields retainRows
+                      (Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
+                      dual basis site phase wave stage grade rates cost U U U (0:Fin 2).castSucc))
+                      (E₀.RegisteredReplacementWindow R order step atoms prim (p stage) (q stage)
+                        scalar par band η u ∧
+                       3 ≤ (cost.meanError 0:ℝ) ∧
+                       (∀ o z, z ∈ site.obs o →
+                         (∑ a, registeredPrimaryPositionPrice site U grade o z a) ≤
+                           (Real.sqrt (1/2:ℝ)/2)*site.amplitude^(-1/40:ℝ)) ∧
+                       ∀ (installedPhase : (ℕ⊕ℕ) → M → ℝ) (installedWave : (ℕ⊕ℕ) → ℝ),
+                         Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
+                           dual basis site installedPhase installedWave stage grade rates
+                           (registeredFirstMeanShare cost 2) U U U (0:Fin 2).castSucc)) ∧
                       RegisteredSourceFields retainRows
                       (∀ j : Fin 3,
                       ∀y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→∀o:(↥data.indices),∀z∈site.obs o,
