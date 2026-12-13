@@ -52020,28 +52020,6 @@ theorem ReachedGaussianPartition.registered_room_masked_off
     registered_slot_off (U a) (Q.positions G) a (amp a) gr gi ob atlas z hz gone,
     sub_zero,norm_zero,zero_div,mul_zero]
 
-/-- First choose the degree independently of the angular price constant.
-The same amplitude cap then works for every room, including empty tables. -/
-theorem registered_fine_room_degree {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (J : ℕ) (loss target : ℝ) :
-    ∃ first : ℕ, ∀ degree : ℕ, first ≤ degree → ∀ B radius : ℝ, 0 ≤ B → 0 ≤ radius →
-    ∃ cap : Pos, ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ (cap:ℝ) →
-      ∀ w d step : Pos, (w:ℝ) = Real.sqrt (h^blockExponent stage) →
-        (d:ℝ) = Real.sqrt (h^(blockExponent stage+2*par.β)) → (step:ℝ) = (d:ℝ) * h^par.β →
-        (step:ℝ) ≤ d ∧ (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 ∧
-          ∀ charge : ℝ, charge ≤ B * h^(-loss) * (radius * h^par.β)^(degree+1) →
-            |((step:ℝ)/(d:ℝ))^n| * ((max 1 ((w:ℝ)/(d:ℝ)))^J * charge) ≤ h^target := by
-  obtain ⟨first,selectDegree⟩ := registered_angular_degree par.beta_pos J loss target
-  refine ⟨first,?_⟩
-  intro degree enough B radius nn nr
-  obtain ⟨cap,buy⟩ := selectDegree degree enough B radius nn nr
-  refine ⟨cap,?_⟩
-  intro h hp small entered w d step hw hd hs
-  have mesh : (step:ℝ) ≤ d ∧ (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 := by
-    rw [hs,hd,hw]
-    exact registered_fine_lattice_ratio par hp small
-  exact ⟨mesh.1,mesh.2,buy h hp entered w d step hs mesh.2 n⟩
-
 set_option maxHeartbeats 18000000 in
 /-- Charge the sum of all angular errors only once. The input is a
 per-label continuum estimate and an angular discrepancy at each original
@@ -54954,43 +54932,6 @@ private theorem registered_iterate_half
 
 open Filter
 
-private theorem registered_tail_sum {I V : Type*} [Fintype I]
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : I → X → V) (smooth : ∀ j, ContDiff ℝ ∞ (f j))
-    (live : X → I → Prop) [∀ z, DecidablePred (live z)]
-    (J : ℕ) (d : Pos) (O : Set X) (a cost active : ℝ)
-    (ap : 0 < a) (nn : 0 ≤ cost) (an : 0 ≤ active)
-    (each : ∀ j, WeightedJetBound J d O (a • f j) cost)
-    (count : ∀ z ∈ O, ((Finset.univ.filter (live z)).card:ℝ) ≤ active)
-    (off : ∀ z ∈ O, ∀ j, ¬ live z j → f j =ᶠ[𝓝 z] (fun _ => (0 : V)))
-    (b : I → ℝ) (cap : ℝ) (cp : 0 ≤ cap) (small : ∀ j, |b j| ≤ cap) :
-    WeightedJetBound J d O (fun z => ∑ j, b j • f j z) (cap * (active * (cost/a))) := by
-  refine ⟨by positivity,?_⟩
-  intro k hk z hz
-  have reg (j) : ContDiffAt ℝ k (f j) z := (smooth j).contDiffAt.of_le (by simp)
-  have eq : (fun y => ∑ j, b j • f j y) = ∑ j, b j • f j := by
-    funext y
-    simp only [Finset.sum_apply,Pi.smul_apply]
-  rw [eq,iteratedFDeriv_sum_apply (fun j _ => (reg j).const_smul (b j))]
-  refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg d.property.le _)).trans ?_
-  rw [Finset.mul_sum]
-  let fee := cap*(cost/a)
-  have per (j : I) : (d:ℝ)^k * ‖iteratedFDeriv ℝ k (b j • f j) z‖ ≤
-      if live z j then fee else 0 := by
-    rw [iteratedFDeriv_const_smul_apply' (reg j),norm_smul,Real.norm_eq_abs,mul_left_comm]
-    by_cases hit : live z j
-    · rw [if_pos hit]
-      have pay := (each j).2 k hk z hz
-      rw [iteratedFDeriv_const_smul_apply' (reg j),norm_smul,Real.norm_eq_abs,abs_of_pos ap,
-        mul_left_comm] at pay
-      exact mul_le_mul (small j) ((le_div_iff₀ ap).mpr (by rw [mul_comm _ a]; exact pay))
-        (mul_nonneg (pow_nonneg d.property.le _) (norm_nonneg _)) cp
-    · rw [if_neg hit,((off z hz j hit).iteratedFDeriv ℝ k).eq_of_nhds]
-      simp only [iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero,le_refl]
-  refine (Finset.sum_le_sum (fun j _ => per j)).trans ?_
-  rw [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_left_comm cap]
-  exact mul_le_mul_of_nonneg_right (count z hz) (by dsimp only [fee]; positivity)
-
 set_option maxHeartbeats 30000000 in
 theorem ReachedGaussianPartition.registered_tail_row
     (order q : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -55369,57 +55310,6 @@ theorem ReachedGaussianPartition.registered_tail_read
   change WeightedJetBound J v (O i) (fun z => ∑ j, u j • f j z) _
   rw [eq]
   exact total.budget.2
-
-def registeredTailLoss (stage J : ℕ) (β : ℝ) :=
-  blockExponent stage/1024 + ((J:ℝ)+2)*β + 1
-
-theorem registered_tail_threshold (stage J : ℕ) (β C K cost : ℝ)
-    (cn : 0 ≤ C) (kn : 0 ≤ K) (nn : 0 ≤ cost) :
-    ∃ cap : {s:ℝ // 0<s}, ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ (cap:ℝ) →
-      let e := blockExponent stage
-      let η := h^(e/2)
-      let τ := h^β
-      let active := C*h^(-(e/1024))
-      0 < η ∧ η < 1/2 ∧
-      (∀ B : ℝ, 1/2 ≤ B → active*((Real.sqrt (h^e))^2*K) ≤ η*B) ∧
-      (1/τ)^J*(active*(cost/τ^2)) ≤ h^(-registeredTailLoss stage J β) := by
-  obtain ⟨cap,pay⟩ := registered_live_contraction_cap stage C K cn kn
-  have spend := fixedSourceThreshold_spec (mul_nonneg cn nn) one_pos one_pos
-  refine ⟨⟨min (cap:ℝ) _,lt_min cap.property spend.1⟩,?_⟩
-  intro h hp small under e η τ active
-  obtain ⟨pos,low,buy⟩ := pay h hp small (under.trans (min_le_left _ _))
-  refine ⟨pos,low,?_,?_⟩
-  · intro B floor
-    have ep : 0 < e := blockExponent_pos _
-    have room : 1 ≤ h^(-(e/4096)) :=
-      by
-        simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp small
-          (show -(e/4096) ≤ 0 by linarith)
-    simpa only [one_mul] using buy e le_rfl B 1 K floor
-      (by rw [one_mul]; exact le_mul_of_one_le_right kn room)
-  · have fee : C*cost*h ≤ 1 := by
-      simpa only [one_mul,mul_one,pow_one,Real.rpow_one,mul_comm] using
-        spend.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
-          (C*cost) (mul_nonneg cn nn) le_rfl
-    have raw : C*cost ≤ h^(-(1:ℝ)) := by
-      rw [Real.rpow_neg hp.le,Real.rpow_one,← one_div]
-      exact (le_div_iff₀ hp).mpr fee
-    let z := -(e/1024) + -(β*(J:ℝ)) + -(β*2)
-    calc
-      _ = (C*cost)*h^z := by
-        dsimp only [z,active,τ]
-        rw [Real.rpow_add hp,Real.rpow_add hp,Real.rpow_neg hp.le (β*(J:ℝ)),
-          Real.rpow_neg hp.le (β*2),Real.rpow_mul_natCast hp.le,
-          show h^(β*2) = (h^β)^2 by rw [Real.rpow_mul hp.le,Real.rpow_two]]
-        rw [one_div,inv_pow]
-        simp only [div_eq_mul_inv]
-        ring
-      _ ≤ h^(-(1:ℝ))*h^z := mul_le_mul_of_nonneg_right raw (Real.rpow_nonneg hp.le _)
-      _ = _ := by
-        rw [← Real.rpow_add hp]
-        dsimp only [z,e,registeredTailLoss]
-        congr 1
-        ring
 
 #print axioms ReachedGaussianPartition.registered_tail_history
 #print axioms ReachedGaussianPartition.registered_tail_read
@@ -77116,79 +77006,6 @@ theorem OriginalTerminalTemplates.registered_mass_initial_jet [DecidableEq L]
 #print axioms OriginalTerminalTemplates.registered_mass_initial_jet
 
 
-/-- One degree suffices for the full decreasing order schedule. -/
-def registeredIterateDegree {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
-    (budget : ℕ) (target : ℝ) : ℕ :=
-  (Finset.range (budget+1)).sup fun J =>
-    (registered_fine_room_degree P J ((blockExponent stage/2+2*P.β)*(n:ℝ)) target).choose
-
-theorem registered_iterate_threshold {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
-    (budget : ℕ) (target : ℝ) (degree : ℕ)
-    (high : registeredIterateDegree P budget target ≤ degree)
-    (limit : ℕ → ℝ) (nn : ∀ J, 0 ≤ limit J) {r : ℝ} (nr : 0 ≤ r) :
-    let loss := (blockExponent stage/2+2*P.β)*(n:ℝ)
-    ∃ cap : {s:ℝ // 0<s}, ∀ J ≤ budget,
-      ∃ fit : (registered_fine_room_degree P J loss target).choose ≤ degree,
-        (cap:ℝ) ≤ (((registered_fine_room_degree P J loss target).choose_spec
-          degree fit (limit J) r (nn J) nr).choose:ℝ) := by
-  intro loss
-  have fit (J : Fin (budget+1)) :
-      (registered_fine_room_degree P J.val loss target).choose ≤ degree :=
-    (Finset.le_sup (s:=Finset.range (budget+1))
-      (f:=fun k => (registered_fine_room_degree P k loss target).choose)
-      (Finset.mem_range.mpr J.isLt)).trans high
-  let cap := fun J : Fin (budget+1) =>
-    ((registered_fine_room_degree P J.val loss target).choose_spec
-      degree (fit J) (limit J.val) r (nn J.val) nr).choose
-  obtain ⟨j,_,least⟩ := Finset.exists_min_image Finset.univ (fun J => (cap J:ℝ)) Finset.univ_nonempty
-  exact ⟨cap j,fun J hj => ⟨fit ⟨J,Nat.lt_succ_of_le hj⟩,
-    least ⟨J,Nat.lt_succ_of_le hj⟩ (Finset.mem_univ _)⟩⟩
-
-theorem registered_iterate_density_threshold {β : ℝ} (bp : 0 < β) (p : ℕ) (fees : ℕ → ℝ × ℝ) :
-    ∃ cap : {s:ℝ // 0<s}, ∀ h : ℝ, 0 < h → h ≤ (cap:ℝ) →
-      h^β * physicalSharedTailPrice p fees ≤ 1/2 := by
-  have nn : 0 ≤ physicalSharedTailPrice p fees := by
-    have one : 1 ≤ physicalSharedTailPrice p fees := by
-      simpa using physicalSharedTailPrice_prefix p fees (p:=0) (Nat.zero_le _)
-    exact zero_le_one.trans one
-  have spend := fixedSourceThreshold_spec nn bp (by norm_num : (0:ℝ) < 1/2)
-  refine ⟨⟨_,spend.1⟩,?_⟩
-  intro h hp under
-  simpa only [one_mul,mul_one,pow_one] using
-    spend.2.2 h 1 hp under one_pos le_rfl 1 le_rfl (physicalSharedTailPrice p fees) nn le_rfl
-
-
-/-- Pick the truncation, rectangular derivative budget and the least
-admissible rule degree before measuring any constants. -/
-theorem registered_actual_iterate_orders {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
-    (p q last : ℕ) {γ : ℝ} (gp : 0 < γ) (tailLoss target : ℝ) :
-    ∃ trunc budget first : ℕ, 0 < trunc ∧
-      registeredIntegralDepth n q last trunc + p ≤ budget ∧
-      registeredIntegralDepth n q last trunc + 1 ≤ budget ∧
-      ∀ degree ≥ first, ∃ high : registeredIterateDegree P budget target ≤ degree,
-        ∀ (limit : ℕ → ℝ) (nn : ∀ J, 0 ≤ limit J) (r : ℝ) (nr : 0 ≤ r)
-          (fees : ℕ → ℝ × ℝ),
-        ∃ cap : {s:ℝ // 0<s}, ∀ h : ℝ, 0 < h → h ≤ (cap:ℝ) →
-          h ≤ min ((registered_iterate_threshold P budget target degree high limit nn nr).choose:ℝ)
-            ((registered_iterate_density_threshold P.beta_pos p fees).choose:ℝ) ∧
-          ∀ η price : ℝ, 0 ≤ η → η ≤ h^γ → price ≤ h^(-tailLoss) →
-            (η^trunc * 2) * price ≤ h^(9/8:ℝ) := by
-  obtain ⟨trunc,budget,first,hp,fit,extra,_,_,material⟩ :=
-    registered_integral_orders n p q last P.beta_pos gp tailLoss
-      ((blockExponent stage/2+2*P.β)*(n:ℝ)) target
-  refine ⟨trunc,budget,max first (registeredIterateDegree P budget target),hp,fit,extra,?_⟩
-  intro degree hd
-  obtain ⟨deep,high⟩ := max_le_iff.mp hd
-  refine ⟨high,?_⟩
-  intro limit nn r nr fees
-  obtain ⟨small,tail⟩ := material degree deep 0 r le_rfl nr
-  let grid := (registered_iterate_threshold P budget target degree high limit nn nr).choose
-  let reserve := (registered_iterate_density_threshold P.beta_pos p fees).choose
-  refine ⟨⟨min (min (grid:ℝ) (reserve:ℝ)) (small:ℝ),
-    lt_min (lt_min grid.property reserve.property) small.property⟩,?_⟩
-  intro h pos entered
-  exact ⟨entered.trans (min_le_left _ _),(tail h pos (entered.trans (min_le_right _ _))).1⟩
-
 
 set_option maxHeartbeats 140000000 in
 /-- The Neumann iteration uses one installed family, one angular rule at
@@ -77388,42 +77205,6 @@ theorem OriginalTerminalTemplates.registered_actual_iterates [DecidableEq L]
   exact ⟨unitJet.1.trans enlarge,fun j hj y hy => (unitJet.2 j hj y hy).trans enlarge⟩
 
 #print axioms OriginalTerminalTemplates.registered_actual_iterates
-
-private theorem registered_tail_depth (n q last t : ℕ) :
-    last ≤ registeredIntegralDepth n q last t := by
-  induction t with
-  | zero => rw [registeredIntegralDepth]; omega
-  | succ t ih => simp only [registeredIntegralDepth]; omega
-
-theorem registered_actual_tail_orders {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
-    (p q last : ℕ) (target : ℝ) :
-    ∃ trunc budget first : ℕ, 0 < trunc ∧
-      registeredIntegralDepth n q last trunc + p ≤ budget ∧
-      registeredIntegralDepth n q last trunc + 1 ≤ budget ∧
-      ∀ degree ≥ first, ∃ high : registeredIterateDegree P budget target ≤ degree,
-        ∀ (limit : ℕ → ℝ) (nn : ∀ J, 0 ≤ limit J) (r : ℝ) (nr : 0 ≤ r)
-          (fees : ℕ → ℝ × ℝ) (C K cost : ℝ) (cn : 0 ≤ C) (kn : 0 ≤ K) (cp : 0 ≤ cost),
-        ∃ cap : {s:ℝ // 0<s}, ∀ h : ℝ, 0 < h → h ≤ (cap:ℝ) →
-          h ≤ min ((registered_iterate_threshold P budget target degree high limit nn nr).choose:ℝ)
-            ((registered_iterate_density_threshold P.beta_pos p fees).choose:ℝ) ∧
-          h ≤ ((registered_tail_threshold stage last P.β C K cost cn kn cp).choose:ℝ) ∧
-          ∀ price : ℝ, price ≤ h^(-registeredTailLoss stage last P.β) →
-            ((h^(blockExponent stage/2))^trunc * 2) * price ≤ h^(9/8:ℝ) := by
-  obtain ⟨t,b,f,hp,fit,more,buy⟩ :=
-    registered_actual_iterate_orders P p q last (half_pos (blockExponent_pos stage))
-      (registeredTailLoss stage last P.β) target
-  refine ⟨t,b,f,hp,fit,more,?_⟩
-  intro degree hd
-  obtain ⟨high,useCap⟩ := buy degree hd
-  refine ⟨high,?_⟩
-  intro limit nn r nr fees C K cost cn kn cp
-  obtain ⟨cap,paidCap⟩ := useCap limit nn r nr fees
-  let top := (registered_tail_threshold stage last P.β C K cost cn kn cp).choose
-  refine ⟨⟨min (cap:ℝ) (top:ℝ),lt_min cap.property top.property⟩,?_⟩
-  intro h pos entered
-  obtain ⟨old,tail⟩ := paidCap h pos (entered.trans (min_le_left _ _))
-  exact ⟨old,entered.trans (min_le_right _ _),fun price =>
-    tail _ price (Real.rpow_nonneg pos.le _) le_rfl⟩
 
 set_option maxHeartbeats 180000000 in
 theorem OriginalTerminalTemplates.registered_actual_tail [DecidableEq L]
