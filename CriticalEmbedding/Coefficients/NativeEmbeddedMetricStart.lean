@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeEmbeddedInitialMetric
 import CriticalEmbedding.Coefficients.NativeGaussianInstalledBlocks
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 
@@ -5,6 +6,11 @@ import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 block, with its projected height and actual finite-order tensor bound. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3300000
+set_option synthInstance.maxHeartbeats 200000
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -44,13 +50,13 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
@@ -71,7 +77,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -89,52 +95,52 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
-open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)
 
 variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
-  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
-  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse+1) → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
-variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
   (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
-  (B : M×ℝ → Arr)
-  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
-  (q : Parameter) (u : M → Amb)
+  (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : NativePhysicalSprayAt (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := materialPulseLower 4) (hi := materialPulseUpper 4) «D» raw z m ρ sf θ d ds ε δ C code (f := f) (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B)
+  (q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ) (u : M → ReferenceAmbient n)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
 local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t => Tread B spray q t
+local notation:max "Th" t:arg => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
   (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
     ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
-variable (rawSmooth : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
-  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
+variable (rawSmooth : ∀ j,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw j))
+  (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
 local notation "ψ" => originalPaidCopyWeight core copies
 
-open Convergence Convergence.Smoothing
+open Convergence Convergence.Smoothing Installation.FiniteStageMetricBudget
 variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas)
 local notation "bCount" => «D».beforePulse
-local notation "ord" t => (fun i : Fin bCount => prefixRatio t i.castSucc)
-local notation "pulseR" t => prefixRatio t (Fin.last bCount)
-local notation "termR" τ t => totalRatio τ t
-local notation "debit" held τ t => Hdebit ε (ord t) (pulseR t) (termR τ t) held
+local notation:max "ord" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
+local notation:max "pulseR" t:arg => prefixRatio t (Fin.last bCount)
+local notation:max "termR" τ:arg t:arg => totalRatio τ t
+local notation:max "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
 local notation "Φ" => solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
 
@@ -146,52 +152,14 @@ variable (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j) (guard : ℝ) (hg :
 local notation "entry" => installedQuarticAmplitude atlas blocks analytic guard hg
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
 local notation "grade" => (blocks.block 0).grade
-local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry entrySpec.1 entrySpec.2.1
-variable (U : PrefixChartCollars atlas bCount)
-/-- The original chart tensor, the initial state of block zero and the
-vertical margins of the very same smooth closed embedding. -/
-def EmbeddedMetricStart (height₀ : M → CriticalEmbedding.E Q) (cb₀ db₀ : ℝ)
-    (last : M → Target) (r₀ : Scale) (slope₀ : ℝ) : Prop :=
-  ContMDiff IM 𝓘(ℝ,Target) ∞ last ∧ IsClosedEmbedding last ∧
-  (letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-   Draft.heightMargins (criticalHeightReadout n h₇ ∘ last)
-     (fun x y : M => (riemannianEDist IM x y).toReal) (cb₀/2) (db₀/2)) ∧
-  (∃ I : FiniteInstallationTo g height₀ (criticalHeightReadout n h₇) last (cb₀/2) (db₀/4),2≤I.K) ∧
-  ∀ centers : «ι» → Model,∃ narrow : (r₀:ℝ)≤1,
-    (∀ i y,y∈atlas.observationSet centers r₀ i → ∀ j≤grade,
-      ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((r₀:ℝ)*slope₀) last
-        (atlas.nativeCharts centers r₀ i)) y‖≤entry) ∧
-    BlockEntrance (PhysicalIterationStandard atlas centers r₀ narrow blocks.block g last ((r₀:ℝ)*slope₀))
-      PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers r₀) 0
-      (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
-    CurrentPhysicalEllipticity g last ∧ start₀.low atlas centers r₀=0 ∧ ‖start₀.low atlas centers r₀‖<guard
-
-local notation "StartAt" F r μ =>
-  EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
-    (guard:=guard) (hg:=hg) (fun x => s • height x) cb db F r μ
-
-/-- The stored prefix and terminal maps in the priced history already
-supply the immersed and separated representative of the metric class. -/
-theorem OriginalCorrectionHeightHistory.embedded_start {held τ : ℝ} {t : Fin (bCount+1) → ℝ}
-    {A fee η : ℝ} {u : M → Amb}
-    {pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u}
-    (hist : OriginalCorrectionHeightHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
-      (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
-      U held τ t A fee η u pl)
-    (bound : ℝ) (positive : 0<bound) :
-    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-    dist=(fun x y : M => (riemannianEDist IM x y).toReal) →
-    ∃ (last : M → Target) (r₀ : Scale),(r₀:ℝ)≤bound ∧ StartAt last r₀ (A*(termR τ t)) := by
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro hd
-  obtain ⟨base,within,small,rawTable,width,p,e,paid,doors,metric,geometry⟩ := hist bound positive
-  obtain ⟨smooth,⟨installed,len,maps,steps⟩,heightAt⟩ := geometry
-  obtain ⟨margin,closed⟩ := heightAt hd
-  have exactHeight : criticalHeightReadout n h₇ ∘ (criticalF u)=(fun x => s • height x) :=
-    funext (criticalHeightReadout_graph h₇ u height s)
-  refine ⟨_,e,paid.terminal_below_base.trans within,smooth,closed,margin,?_,metric⟩
-  rw [← exactHeight]
-  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry (entrySpec).1 (entrySpec).2.1
+variable (U : PrefixChartCollars atlas «D».beforePulse)
+/-- Use the fiber norm of the prescribed metric, just as in OriginalInstalledHeight. -/
+private local instance (priority := 2100) embeddedRiemannianTangentNorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [h : Bundle.RiemannianBundle (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) :=
+  (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
 
 /-- All requested absolute bounds are imposed after the initial
 amplitude and graph have been selected. -/
@@ -201,7 +169,7 @@ def EmbeddedBlockStarts {ι₀ : Type*} [Fintype ι₀] {atlas₀ : BufferedScal
   ∃ cap>(0:ℝ), WeightMetricAllowance g' atlas₀ cap ∧
     ∀ (request : ℕ → ℝ), (∀ j,0<request j) → ∀ (room : ℝ) (positive : 0<room),
       let allow := weightInitialAllowance request cap
-      ∃ hp : ∀ j,0<allow j,∀ bound>(0:ℝ),∃ (F : M → Target) (r : Scale) (μ : ℝ),
+      ∃ hp : ∀ j,0<allow j,∀ bound>(0:ℝ),∃ (F : M → Target) (r : Installation.FiniteInstallationFamily.Scale) (μ : ℝ),
         (r:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
         EmbeddedMetricStart (g:=g') (h₇:=h) (blocks:=B₀) (analytic:=allow) (hα:=hp)
           (guard:=room) (hg:=positive) height₀ cb₀ db₀ F r μ
@@ -232,7 +200,7 @@ def InstalledRotationHistories : Prop :=
         OriginalCorrectionHeightHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=allow) (hα:=hp) (guard:=room) (hg:=positive) collar held τ t A fee η u pl ∧
-        ∀ bound>(0:ℝ),∃ (F : M → Target) (r : Scale),(r:ℝ)≤bound ∧
+        ∀ bound>(0:ℝ),∃ (F : M → Target) (r : Installation.FiniteInstallationFamily.Scale),(r:ℝ)≤bound ∧
           EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=blocks) (analytic:=allow) (hα:=hp)
             (guard:=room) (hg:=positive) (fun x => s • height x) cb db F r (A*(termR τ t))
 
