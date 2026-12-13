@@ -1,3 +1,4 @@
+import CriticalEmbedding.Endpoint.RegisteredReturnCovectors
 import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
 import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
 import CriticalEmbedding.Convergence.PhysicalNormalMeanJets
@@ -39428,100 +39429,6 @@ theorem MaterialHaarRoom.two_column_offset_residual
   obtain ⟨paid,pz,nz⟩:=P.ordinaryKernelAction_first std j c hc t m A B Y q
   rw [ordinaryOffsetOperator_eq d m hd.ne',ordinaryOffsetOperator_eq d m hd.ne',paid,pz,nz]
   ring
-
-/-- The real and imaginary covectors of the ordinary return in the original
-chart. The two right-null profiles have amplitude d and the complementary
-profile has amplitude d² at the registered wavelength. -/
-def ordinaryReturnCovectors (c : Model) (d : ℝ) (β : Fin 2 → StrongDual ℝ Model)
-    (carrier : Model → ℂ) (A B : SchwartzMap Model ℂ)
-    (a b : SchwartzMap Model (StrongDual ℝ Model)) (x : Model) : Model × Model :=
-  let y := d⁻¹ • (x-c)
-  let sharp := (InnerProductSpace.toDual ℝ Model).symm
-  let plus := carrier x * (A y + B y)
-  let minus := carrier x * Complex.I * (A y - B y)
-  let smallR := (carrier x).re • a y - (carrier x).im • b y
-  let smallI := (carrier x).re • b y + (carrier x).im • a y
-  (d • (plus.re • sharp (β 0) + minus.re • sharp (β 1)) + d^2 • sharp smallR,
-   d • (plus.im • sharp (β 0) + minus.im • sharp (β 1)) + d^2 • sharp smallI)
-
-private theorem ordinaryReturnCovectors_smooth (c : Model) (d : ℝ)
-    (β : Fin 2 → StrongDual ℝ Model) (carrier : Model → ℂ) (A B : SchwartzMap Model ℂ)
-    (a b : SchwartzMap Model (StrongDual ℝ Model)) {Ω : Set Model}
-    (phase : ContDiffOn ℝ ∞ carrier Ω) :
-    ContDiffOn ℝ ∞ (fun x ↦ (ordinaryReturnCovectors c d β carrier A B a b x).1) Ω ∧
-    ContDiffOn ℝ ∞ (fun x ↦ (ordinaryReturnCovectors c d β carrier A B a b x).2) Ω := by
-  let y := fun x : Model ↦ d⁻¹ • (x-c)
-  have sy : ContDiff ℝ ∞ y := (contDiff_id.sub contDiff_const).const_smul _
-  have sA := (A.smooth'.comp sy).contDiffOn (s := Ω)
-  have sB := (B.smooth'.comp sy).contDiffOn (s := Ω)
-  have sa := (a.smooth'.comp sy).contDiffOn (s := Ω)
-  have sb := (b.smooth'.comp sy).contDiffOn (s := Ω)
-  have re := Complex.reCLM.contDiff.comp_contDiffOn phase
-  have im := Complex.imCLM.contDiff.comp_contDiffOn phase
-  have plus := phase.mul (sA.add sB)
-  have minus := (phase.mul (contDiffOn_const (c := Complex.I))).mul (sA.sub sB)
-  let sharp := (InnerProductSpace.toDual ℝ Model).symm.toContinuousLinearEquiv.toContinuousLinearMap
-  constructor
-  · exact ((((Complex.reCLM.contDiff.comp_contDiffOn plus).smul contDiffOn_const).add
-      ((Complex.reCLM.contDiff.comp_contDiffOn minus).smul contDiffOn_const)).const_smul d).add
-      ((sharp.contDiff.comp_contDiffOn ((re.smul sa).sub (im.smul sb))).const_smul (d^2))
-  · exact ((((Complex.imCLM.contDiff.comp_contDiffOn plus).smul contDiffOn_const).add
-      ((Complex.imCLM.contDiff.comp_contDiffOn minus).smul contDiffOn_const)).const_smul d).add
-      ((sharp.contDiff.comp_contDiffOn ((re.smul sb).add (im.smul sa))).const_smul (d^2))
-
-/-- The four Schwartz profiles determine two globally smooth displacements
-in the same chart. Their support lies inside the purchased cutoff buffer,
-and both strain readings include its product-rule contribution. -/
-theorem ordinaryReturnCovectors_placed
-    (F : M → Target) (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
-    (chart : OpenPartialHomeomorph M Model) (good : chart ∈ IsManifold.maximalAtlas IM ∞ M)
-    (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model) (met : Vg ≃L[ℝ] StrongDual ℝ Vg)
-    (positive : ∀ u : Vg, u ≠ 0 → 0 < met u u) {μ : ℝ} (nonzero : μ ≠ 0)
-    (c : Model) (d : ℝ) (β : Fin 2 → StrongDual ℝ Model) (carrier : Model → ℂ)
-    (A B : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model))
-    (χ : Model → ℝ) (T₁ T₂ : Model → StrongDual ℝ Vg)
-    (frame : Model → CriticalEmbedding.E qFrame →L[ℝ] Target)
-    (strength : Model → CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame)
-    {Ω Z K : Set Model} (op : IsOpen Ω) (inside : Ω ⊆ chart.target) (compact : IsCompact K)
-    (buffer : K ⊆ Ω) (cutoff : tsupport χ ⊆ K)
-    (off : ∀ x ∈ Ω, x ∉ K → T₁ x = 0 ∧ T₂ x = 0)
-    (phase : ContDiffOn ℝ ∞ carrier Ω) (hχ : ContDiffOn ℝ ∞ χ Ω)
-    (h₁ : ContDiffOn ℝ ∞ T₁ Ω) (h₂ : ContDiffOn ℝ ∞ T₂ Ω)
-    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {p : ℕ} :
-    let G := F ∘ (chart.symm : Model → M)
-    let B₀ := physicalMaterialShapeRow stress μ G frame strength
-    let cov := ordinaryReturnCovectors c d β carrier A B a b
-    let Tᵣ := fun x ↦ (carrier x).re • T₁ x - (carrier x).im • T₂ x
-    let Tᵢ := fun x ↦ (carrier x).im • T₁ x + (carrier x).re • T₂ x
-    PhysicalSourceRowGeometry stress μ G frame strength Ω Z ℓ Δ p cG G₀ R₀ R_B F₀ E₀ →
-    ∃ U V : M → Target, ContMDiff IM 𝓘(ℝ,Target) ∞ U ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ V ∧
-      tsupport U ⊆ chart.symm '' K ∧ tsupport V ⊆ chart.symm '' K ∧
-      ∀ x ∈ Ω, ∀ u v : Model,
-        let t := stress.symm (symmetricSquareProduct Model u v)
-        let k := metricKernelProjection met (B₀ x) t
-        let strain := fun f ↦ quarticPacketComponent chart u v (linearStrain (I := IM) μ F f) x
-        ((strain U : ℝ) : ℂ) + Complex.I * ((strain V : ℝ) : ℂ) =
-          carrier x * (((T₁ x t - T₁ x k : ℝ) : ℂ) + Complex.I * ((T₂ x t - T₂ x k : ℝ) : ℂ)) +
-          2 * (((homogeneousStress stress G (fun y ↦ χ y • (cov y).1) x k : ℝ) : ℂ) +
-            Complex.I * ((homogeneousStress stress G (fun y ↦ χ y • (cov y).2) x k : ℝ) : ℂ)) := by
-  intro G B₀ cov Tᵣ Tᵢ geo
-  have re := Complex.reCLM.contDiff.comp_contDiffOn phase
-  have im := Complex.imCLM.contDiff.comp_contDiffOn phase
-  have sc := ordinaryReturnCovectors_smooth c d β carrier A B a b phase
-  obtain ⟨U,su,ku,_,ru⟩ := exists_placed_material_forcing_covector F smooth chart good stress met
-    positive nonzero χ (fun x ↦ (cov x).1) Tᵣ frame strength op inside compact buffer cutoff
-    (fun x hx out ↦ by simp [Tᵣ,(off x hx out).1,(off x hx out).2]) hχ sc.1
-    ((re.smul h₁).sub (im.smul h₂)) geo
-  obtain ⟨V,sv,kv,_,rv⟩ := exists_placed_material_forcing_covector F smooth chart good stress met
-    positive nonzero χ (fun x ↦ (cov x).2) Tᵢ frame strength op inside compact buffer cutoff
-    (fun x hx out ↦ by simp [Tᵢ,(off x hx out).1,(off x hx out).2]) hχ sc.2
-    ((im.smul h₁).add (re.smul h₂)) geo
-  refine ⟨U,V,su,sv,ku,kv,?_⟩
-  intro x hx u v t k strain
-  dsimp only [strain]
-  rw [ru x hx u v,rv x hx u v]
-  apply Complex.ext <;>
-    simp [Tᵣ,Tᵢ,t,k,Complex.mul_re,Complex.mul_im] <;> ring
 
 /-- Read one complex scalar times a fixed real right covector through the
 two real Levi-Civita stresses of the original map. -/
