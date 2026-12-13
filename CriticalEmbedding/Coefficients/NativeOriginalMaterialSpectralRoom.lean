@@ -7366,12 +7366,12 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   have pt : sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ (μ u).1.2=pulseMark x t := pulse.symm
   let lift := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv _).symm ξ)
   let σ₀ := (P.nativeStressAtMark b parameter u hp imm lift).val
+  let σᵢ := (P.intrinsicStressAtMark b parameter u hp imm lift).val
+  have readback : σᵢ = σ₀ := P.spectral_stress_agrees b parameter u hp imm lift
   have ans := L.nominal_core_weak_installed_and_kernel
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
     (Radii:=Radii) (baseField:=baseField) (parameter:=parameter) (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
-  have readback : σᵢ = σ₀ := P.spectral_stress_agrees b parameter u hp imm lift
-  have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
     g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
     labels (frame x) metric positive coords
   let z₀ : Host₀ := ((extChartAt IM c) x,a,t)
