@@ -41487,7 +41487,7 @@ theorem ordinaryOffsetRemainder_local_jet (c : Model) (d b m : ℝ) (hd : 0 < d)
     ForcingJet J width U Z (ordinaryOffsetRemainder d m c A dir Γ f)
       ((d/b)*((n+2:ℕ):ℝ)*(1+|m|)*(2:ℝ)^J*K*ordinarySchwartzRectangle n J f) := by
   have diff : ContDiffOn ℝ ∞ (fun z : Model ↦ c+d • z) U :=
-    (contDiff_const.add (contDiff_const.smul contDiff_id)).contDiffOn
+    (contDiff_const.add (contDiff_id.const_smul d)).contDiffOn
   have first (i : Fin n) : ContDiffOn ℝ ∞ (materialFirstDifference d c (dir i)) U :=
     contDiffOn_const.smul (((sd i).comp diff maps).sub contDiffOn_const)
   have second : ContDiffOn ℝ ∞ (materialSecondDifference d c A) U :=
