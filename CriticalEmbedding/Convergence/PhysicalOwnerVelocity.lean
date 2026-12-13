@@ -1,5 +1,5 @@
 import CriticalEmbedding.Convergence.Smoothing.CompactNativeTransitions
-import CriticalEmbedding.Convergence.PhysicalReturnedVelocityTables
+import CriticalEmbedding.Convergence.PhysicalCarrierObservationWindows
 
 /-! Transport the sum of the actual observed velocity costs to an owner
 chart and use it to pay for both masked dual rows at each occupied grade. -/
