@@ -100,7 +100,10 @@ private theorem finite_window_of_compact_near {T Y J : Type*}
     have hb : p y∈Metric.closedBall q distance := by rw [eq]; exact Metric.mem_closedBall_self hd.le
     exact win ⟨⟨hk,hb⟩,eq⟩
   obtain ⟨r,hr,_,small⟩ := smaller_ball_for_open_shell p cp K q distance hd compact W openW center
-  exact ⟨s,r,hr,fun y hy hq => mem_iUnion₂.mp (small ⟨hy,hq⟩)⟩
+  refine ⟨s,r,hr,?_⟩
+  intro y hy hq
+  obtain ⟨i,hi,hit⟩ := mem_iUnion₂.mp (small ⟨hy,hq⟩)
+  exact ⟨i,hi,hit⟩
 
 end FiniteWindow
 
@@ -288,6 +291,7 @@ private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Paramete
     (fun v => (P.movingStressMarkMap b q a ha imm (t,v)).val.2.1)
     (fun _ => rfl) (stressMetricCLM g) (stressMetricForm_pos g (NativeAt t.val.2).1)
 
+include b in
 set_option maxHeartbeats 900000 in
 /-- One compact subset of the moving shell contains every original unit
 stress above a neighborhood of the selected pair of rotation and mark. -/
