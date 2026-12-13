@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
+import CriticalEmbedding.Convergence.Smoothing.FixedMomentParameterOrder
 import CriticalEmbedding.Feedback.HarmonicSourceJets
 
 noncomputable section
