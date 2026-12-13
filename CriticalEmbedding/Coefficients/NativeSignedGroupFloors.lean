@@ -576,28 +576,45 @@ theorem MaterialKernelPatch.compact_full_group_floors
           P.groupChartFloor b q a ha w.1 hx imm w.2 sign κ (fun j => u j w) (fun j => r j w)
             (fun j => l j w) (col w) := by
   intro C₀ Z onto τ sign plane pivot F
-  obtain ⟨V,u,r,l,col,op,center,initial,sm,«on»⟩ :=
-    P.full_group_neighborhood b room q a ha imm hf hflag hsite onto τ sign plane pivot F
-  refine ⟨V,u,r,l,col,op,center,initial,sm,«on»,?_⟩
+  have nh := P.full_group_neighborhood b room q a ha imm hf hflag hsite onto τ sign plane pivot F
+  unfold MaterialKernelPatch.fullGroupNeighborhood at nh
+  refine Exists.elim nh ?_
+  intro V dirs
+  refine Exists.elim dirs ?_
+  intro u rights
+  refine Exists.elim rights ?_
+  intro r lefts
+  refine Exists.elim lefts ?_
+  intro l tables
+  refine Exists.elim tables ?_
+  intro col info
+  have sm := info.2.2.2.1
+  have groups := info.2.2.2.2
+  refine ⟨V,u,r,l,col,info.1,info.2.1,info.2.2.1,sm,groups,?_⟩
   refine Exists.elim (P.floorChartValues b q a ha imm hf hflag hsite sign) ?_
   intro value cert K compact sub
-  let hx (w : Z) (hw : w∈K) := («on» w (sub hw)).choose
+  let hx (w : Z) (hw : w∈K) := (groups w (sub hw)).choose
   have tests (w : Z) (hw : w∈K) :=
     P.floorPoint b q a ha w.1 (hx w hw) imm w.2 sign plane pivot
-      (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) («on» w (sub hw)).choose_spec
+      (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) (groups w (sub hw)).choose_spec
   let val (w : Z) (j : G) := value w (u j w)
   let left (w : Z) (i : G×Fin 96) := l i.1 w i.2
   let weak (w : Z) (i : G×Fin 2) := P.weakBasisValues b q w.1 (u i.1 w) (r i.1 w i.2)
   have same (w : Z) (hw : w∈K) (j : G) :
       val w j=P.signedRoomValue b q a ha w.1 (hx w hw) imm w.2 sign (u j w) :=
     cert.2 w (hx w hw) (u j w)
-  obtain ⟨κ,hκ,low⟩ := compact_joint_floor K compact val left weak col
+  have lower := compact_joint_floor (Z := Z) (G := G) (I := Label) (V := Table)
+    (A := CubicKernelCoordinates C₀.ker) (B := Fin (Module.finrank ℝ P.domain) → ℝ)
+    K compact val left weak col
     (fun j => cert.1 K hx (u j) (((sm j).1).mono sub))
     (fun w hw j => lt_of_lt_of_eq ((tests w hw).1 j) (same w hw j).symm)
     (fun i => ((sm i.1).2.2.1 i.2).continuousOn.mono sub) (fun w hw => (tests w hw).2.1)
     (fun i => ((sm i.1).2.2.2.1 i.2).continuousOn.mono sub) (fun w hw => (tests w hw).2.2.1)
     (fun j h => ((sm j).2.2.2.2 h).continuousOn.mono sub) (fun w hw => (tests w hw).2.2.2)
-  refine ⟨κ,hκ,?_⟩
+  refine Exists.elim lower ?_
+  intro κ bound
+  have low := bound.2
+  refine ⟨κ,bound.1,?_⟩
   intro w hw
   exact ⟨hx w hw,fun j => ((low w hw).1 j).trans (le_of_eq (same w hw j)),(low w hw).2⟩
 
