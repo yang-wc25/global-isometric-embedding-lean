@@ -41785,6 +41785,201 @@ theorem ReachedGaussianPartition.registered_gauge_atom_gram
 
 end GaugeDiagonal
 
+section GaugeMeanPlacement
+
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+
+private theorem gaugeTensorSumChart {I : Type*} [Fintype I] (c:ℝ)
+    (fields:I→SymmetricTensorSection (I:=IM) (M:=M)) (ob:OpenPartialHomeomorph M X) (y:X) :
+    chartTensorField ob (materialTensorSum c fields).val y = c • ∑ i,chartTensorField ob (fields i).val y := by
+  classical
+  ext u v
+  change (c • ∑ i,(fields i).val (ob.symm y)) (inverseChartTangent ob y u) (inverseChartTangent ob y v) = _
+  simp only [LinearMap.smul_apply, LinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.sum_apply,smul_eq_mul]
+  all_goals rfl
+
+
+def registeredGaugeDelta (F G : SymmetricTensorSection (I:=IM) (M:=M)) :
+    SymmetricTensorSection (I:=IM) (M:=M) := by
+  refine ⟨F.val - G.val, ?_⟩
+  intro x
+  constructor
+  intro u v
+  change F.val x u v - G.val x u v = F.val x v u - G.val x v u
+  rw [(F.property x).eq u v, (G.property x).eq u v]
+
+private theorem gaugeStressSlot (T : SymmetricTensorSection (I:=IM) (M:=M))
+    (ob : OpenPartialHomeomorph M X) (j : S ≃ₗ[ℝ] SymmetricSquare X) (y u v : X) :
+    integerFeedbackStressRead j (chartTensorField ob T.val y)
+      (j.symm (symmetricSquareProduct X u v)) = chartTensorField ob T.val y u v := by
+  have symm : chartTensorField ob T.val y u v = chartTensorField ob T.val y v u :=
+    (T.property (ob.symm y)).eq (inverseChartTangent ob y u) (inverseChartTangent ob y v)
+  rw [integerFeedbackStressRead_product, symm]
+  ring
+
+/-- The original angular masses act on both global positions prior to differentiation. -/
+def ReachedGaussianPartition.registeredGridTensor (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M) :
+    SymmetricTensorSection (I:=IM) (M:=M) :=
+  materialTensorSum 1 (fun i : ↥E₀.labels =>
+    materialTensorSum 1 (fun l : Fin (Fintype.card (E₀.chargedGridIndex R i step)) =>
+      let G := (atoms i l).positions (prim i l)
+      materialTensorSum 1 (fun a : Fin (atoms i l).count =>
+        physicalHermitianMeanTensor (G.realPosition a) (G.imagPosition a))))
+
+theorem ReachedGaussianPartition.registered_grid_tensor_chart (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (ob : OpenPartialHomeomorph M X) :
+    chartTensorField ob (E₀.registeredGridTensor R order step atoms prim).val =
+      fun y => ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (prim i l) ob y := by
+  funext y
+  simp only [ReachedGaussianPartition.registeredGridTensor, gaugeTensorSumChart, one_smul,
+    OriginalAngularAtoms.diagonal, GlobalSamplingPrimary.chartMean]
+
+private theorem gaugeJetCongr {f g : X → ℝ} {k : ℕ} {δ B : ℝ} {z : X}
+    {O : Set X} (opened : IsOpen O) (inside : z ∈ O) (same : EqOn f g O)
+    (old : Nonempty (QuarticComponentJet g z k δ B)) :
+    Nonempty (QuarticComponentJet f z k δ B) := by
+  obtain ⟨J⟩ := old
+  let V := J.window ∩ O
+  have vo : IsOpen V := J.isOpen.inter opened
+  have here : z ∈ V := ⟨J.mem,inside⟩
+  have eq : EqOn f g V := fun _ hy => same hy.2
+  refine ⟨⟨V,vo,here,?_,?_⟩⟩
+  · exact (J.reg.mono (show V ⊆ J.window from inter_subset_left)).congr_of_mem (fun _ hy => eq hy) here
+  · rw [eq.iteratedFDerivWithin (𝕜:=ℝ) k here]
+    exact J.restrict_bound vo here
+
+set_option maxHeartbeats 12000000 in
+/-- Exact signed placement of the full change of sampled diagonals. The
+original component jet is transported on its own window. The remaining
+material liability is the explicit signed leading field below. -/
+theorem ReachedGaussianPartition.registered_gauge_placed_mean (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β) :
+    let d := Real.sqrt (site.amplitude^x)
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d step
+    let T₀ := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms frozen)
+      (E₀.registeredGridTensor R order step atoms prim)
+    let N := E₀.equation R
+    let A := E₀.cover R
+    let table := E₀.table R order
+    let selected := fun i:↥E₀.labels => fitMeanField (A i) 1 0
+      (fun z:(N i).domain => (N i).readGlobalMeanTensor T₀ z.val)
+    let leading := fun (i:↥E₀.labels) (z:X) =>
+      if hz:z∈(N i).domain then (table i).operator 0 (selected i) ⟨z,hz⟩ else 0
+    ∃ P:↥E₀.labels→QuarticMeanField n M,(∀ i,tsupport (P i).field⊆tsupport (E₀.amplitude R i)) ∧
+      E₀.PlacedMaterialGerms R order 1 0 T₀ P ∧
+      ∀ (j:S≃ₗ[ℝ] SymmetricSquare X) (obs:OpenPartialHomeomorph M X),
+        obs∈IsManifold.maximalAtlas IM ∞ M →
+        let back := fun i:↥E₀.labels => (site.chart (owner i.val):M→X) ∘ (obs.symm:X→M)
+        let strain := fun y =>
+          integerFeedbackStressRead j (chartTensorField obs (linearStrain (I:=IM) site.σ
+            site.reference (finiteNormalMean Finset.univ P).field) y)
+        let right := fun y => ∑ i,(E₀.amplitude R i (obs.symm y))^2 •
+          ((leading i (back i y)).comp (meanObserverStressMap j (N i).stress (fderiv ℝ (back i) y)))
+        let priorGrid := fun y => ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (frozen i l) obs y
+        let nextGrid := fun y => ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (prim i l) obs y
+        ∀ (continuum : X → ChartForm X) (z : X), z ∈ obs.target →
+        ∀ (u v : X) (k : ℕ) (eps : ℝ),
+          let slot := j.symm (symmetricSquareProduct X u v)
+          let fee := (2*eps*site.amplitude^(9/8:ℝ))*(‖u‖*‖v‖)
+          Nonempty (QuarticComponentJet (fun y => (continuum y-priorGrid y) u v) z k site.δ fee) →
+          Nonempty (QuarticComponentJet (fun y =>
+            (continuum y-nextGrid y) u v - strain y slot - right y slot) z k site.δ fee) := by
+  classical
+  intro d frozen T₀ N A table selected leading
+  have delta (obs : OpenPartialHomeomorph M X) :
+      chartTensorField obs T₀.val =
+        (fun y => ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (frozen i l) obs y) -
+        (fun y => ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (prim i l) obs y) := by
+    change chartTensorField obs ((E₀.registeredGridTensor R order step atoms frozen).val -
+      (E₀.registeredGridTensor R order step atoms prim).val) = _
+    rw [chartTensorField_sub, E₀.registered_grid_tensor_chart R order step atoms frozen obs,
+      E₀.registered_grid_tensor_chart R order step atoms prim obs]
+  have reg (i : ↥E₀.labels) : ContDiffOn ℝ ∞ (chartTensorField (site.chart (owner i.val)) T₀.val)
+      (N i).domain := by
+    let e := site.chart (owner i.val)
+    have maxe : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val))
+        (site.center (owner i.val)) site.scale
+    rw [delta]
+    apply ContDiffOn.mono _ (N i).inside
+    exact (ContDiffOn.sum (s:=Finset.univ) (fun a _ => ContDiffOn.sum (s:=Finset.univ)
+      (fun l _ => (atoms a l).diagonal_smooth (frozen a l) e maxe))).sub
+      (ContDiffOn.sum (s:=Finset.univ) (fun a _ => ContDiffOn.sum (s:=Finset.univ)
+        (fun l _ => (atoms a l).diagonal_smooth (prim a l) e maxe)))
+  obtain ⟨P, support, germs, reads⟩ := E₀.place_common_tensor_with_germs R order 1 0 T₀ reg
+  refine ⟨P,support,germs,?_⟩
+  intro j obs maximal back strain right priorGrid nextGrid continuum z hz u v k eps slot fee old
+  refine gaugeJetCongr obs.open_target hz ?_ old
+  intro y hy
+  have read : integerFeedbackStressRead j (chartTensorField obs T₀.val y) - strain y = right y :=
+    (reads j obs maximal).1 hy
+  have slotEq : integerFeedbackStressRead j (chartTensorField obs T₀.val y)
+      (j.symm (symmetricSquareProduct X u v)) - strain y slot = right y slot :=
+    congrArg (fun f : StrongDual ℝ S => f slot) read
+  rw [gaugeStressSlot] at slotEq
+  have atY : chartTensorField obs T₀.val y = priorGrid y - nextGrid y := congrFun (delta obs) y
+  rw [atY] at slotEq
+  simp only [ContinuousLinearMap.sub_apply] at slotEq ⊢
+  linarith only [slotEq]
+
+#print axioms ReachedGaussianPartition.registered_gauge_placed_mean
+
+/-- A positive diagonal remainder at either registered width exceeds
+the entire extra mean allowance as soon as its coefficient reaches eps. -/
+theorem registered_gauge_scale_shortfall {a x eps K : ℝ} (pos : 0 < a) (small : a < 1)
+    (narrow : x ≤ 1/100) (paid : 0 < eps) (mass : eps ≤ K) :
+    eps * a^(9/8:ℝ) < K * (Real.sqrt (a^x))^2 := by
+  rw [Real.sq_sqrt (Real.rpow_nonneg pos.le x)]
+  exact (mul_lt_mul_of_pos_left
+    (Real.rpow_lt_rpow_of_exponent_gt pos small (show x < 9/8 by linarith)) paid).trans_le
+      (mul_le_mul_of_nonneg_right mass (Real.rpow_nonneg pos.le x))
+
+#print axioms registered_gauge_scale_shortfall
+
+/-- Necessary raw coefficient decay on both bands together, prior to signed
+placement. Indices may repeat across the bands and use different chart
+directions and displacements. Positivity is proved for each actual profile. -/
+theorem registered_gauge_two_band_necessary {I : Type*} [Fintype I]
+    {a : ℝ} (pos : 0 < a) (small : a < 1)
+    (x : Fin 2 → ℝ) (narrow : ∀ b, x b ≤ 1/100)
+    (band : I → Fin 2) (d : I → Pos) (width : ∀ i, (d i:ℝ)^2 = a^(x (band i)))
+    (P Q : I → X → Y) (ξ : I → StrongDual ℝ X) (w u : I → X)
+    (weight : I → ℝ) (nn : ∀ i, 0 ≤ weight i) (eps : ℝ) :
+    let c := fun i => weight i * registeredGaugeCorrection (P i) (Q i) (ξ i) (d i) (w i) (u i) (u i)
+    (∑ i, c i * (d i:ℝ)^2) ≤ eps * a^(9/8:ℝ) →
+    (∑ i, c i) ≤ eps * a^(223/200:ℝ) := by
+  intro c paid
+  apply le_of_mul_le_mul_right _ (Real.rpow_pos_of_pos pos (1/100:ℝ))
+  rw [Finset.sum_mul, mul_assoc eps, ← Real.rpow_add pos,
+    show (223/200:ℝ)+1/100=9/8 by norm_num]
+  refine le_trans (Finset.sum_le_sum ?_) paid
+  intro i _
+  have hc : 0 ≤ c i := mul_nonneg (nn i)
+    (registered_gauge_gram_zero (P i) (Q i) (ξ i) (d i) (w i) (u i)).1
+  rw [width i]
+  apply mul_le_mul_of_nonneg_left _ hc
+  rcases (narrow (band i)).eq_or_lt with eq | lt
+  · rw [eq]
+  · exact (Real.rpow_lt_rpow_of_exponent_gt pos small lt).le
+
+#print axioms registered_gauge_two_band_necessary
+
+end GaugeMeanPlacement
+
 end UniformCore
 
 
