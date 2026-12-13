@@ -67226,7 +67226,7 @@ theorem registered_owner_velocity_at_sample
   obtain ⟨U,cost,opened,member,_,jets,paid⟩ := observed _ sample
   let A := (returnedVelocityChartPrice T N:ℝ)
   let costs := fun i => A * cost i
-  have reduce {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  have reduce {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
       {f : X → V} {C : ℝ} (jet : ForcingJet J b U {R z} f C) : ForcingJet N v U {R z} f C := by
     simpa only [max_eq_left ((div_le_one b.2).mpr fit),one_pow,one_mul] using
       jet.change_width (v:=v) lower (Subset.refl U) (Subset.refl {R z})
@@ -67271,6 +67271,7 @@ theorem registered_owner_velocity_window
   have active : x ∈ tsupport (site.atlas.part o) := subset_tsupport _ pos.ne'
   have sample : site.chart o x ∈ site.obs o := by
     apply site.atlas.native_window_subset_cutoff site.center site.scale site.smallScale o
+    apply subset_closure
     exact Metric.mem_thickening_iff.mpr ⟨_,⟨x,active,rfl⟩,by simpa using site.atlas.radius_pos⟩
   exact registered_owner_velocity_at_sample (rate:=rate) (τ:=τ) (prior:=prior)
     site phase wave W a z target own o (carry o active) sample lower fit small (observed o)
@@ -82037,6 +82038,135 @@ theorem registered_affine_slot_bounds
   · intro k hk
     exact (registered_transport_squared_window tr width.property narrow nn price hk).trans
       (mul_le_mul_of_nonneg_right travel (Real.rpow_nonneg site.positive.le _))
+
+/-- The velocity cost is summed within the chart of a single observation.
+The neighborhood and the cost table may vary with the point. -/
+def RegisteredVelocityAt {A : QuarticWeight n M} (pa : WeightCarrierTable A)
+    (e : OpenPartialHomeomorph M X) (N : ℕ) (w : Pos) (z : X) (R : ForcingSeedRate)
+    (h δ τ : ℝ) (grade : ℕ) : Prop :=
+  ∃ (O : Set X) (a : Option (Fin A.count) → ℝ),
+    IsOpen O ∧ z ∈ O ∧ FullVelocityJetTable pa e N w O {z} a ∧ R.Pays h δ τ grade (∑ i,a i)
+
+/-- Bind the pointwise mass to the actual transported velocities.
+The change of charts is charged once, independent of the number of modes. -/
+theorem RegisteredVelocityAt.of_observations
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
+    (wave : (ℕ ⊕ ℕ) → ℝ) (W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
+    (carry : ∀ o, tsupport (site.atlas.part o) ⊆ site.window o)
+    (a : «ι») {N J : ℕ} (lower : N ≤ J) {v b : Pos} (fit : (v:ℝ) ≤ b) (small : (v:ℝ) ≤ 1)
+    {rate : ForcingSeedRate} {τ : ℝ} {prior : ℕ} :
+    let actual := site.withMaterialPhases phase wave
+    let tab := WeightCarrierTable.integer W.weight W.label (actual.phase a) (actual.wavelength a)
+    let tr := registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N
+    (∀ o, ∀ y ∈ site.obs o, actual.observedVelocityWindow W o J b rate τ prior y) →
+    ∀ z ∈ (site.chart a).target, (site.chart a).symm z ∈ site.window a →
+      RegisteredVelocityAt tab (site.chart a) N v z ((ForcingSeedRate.fixed tr).times rate)
+        site.amplitude site.δ τ prior := by
+  intro actual tab tr observed z target own
+  obtain ⟨P,cost,op,hz,_,vel,mass⟩ := registered_owner_velocity_window
+    (rate:=rate) (τ:=τ) (prior:=prior) site phase wave W carry a z target own lower fit small observed
+  refine ⟨P,cost,op,hz,vel,?_⟩
+  have shift := ForcingSeedRate.value_times (ForcingSeedRate.fixed tr) rate
+    site.positive (show 0 < site.δ from Real.rpow_pos_of_pos site.positive _) τ 0 prior
+  rw [Nat.zero_add] at shift
+  refine ⟨Finset.sum_nonneg (fun i _ => (vel i).1.budget.2.1),mass.trans_eq ?_⟩
+  rw [shift]
+  simp only [ForcingSeedRate.value,ForcingSeedRate.fixed,NNReal.coe_zero,neg_zero,zero_mul,
+    Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
+  <;> rfl
+
+#print axioms RegisteredVelocityAt.of_observations
+
+private theorem registered_velocity_if_needed {A : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {e : OpenPartialHomeomorph M X} {N : ℕ} {w : Pos} {z : X} {R : ForcingSeedRate}
+    {h δ τ : ℝ} {grade : ℕ} {need : Prop}
+    (load : need → RegisteredVelocityAt pa e N w z R h δ τ grade) :
+    ∃ (O : Set X) (a : Option (Fin A.count) → ℝ),
+      IsOpen O ∧ z ∈ O ∧ ∀ V ⊆ O, need →
+        FullVelocityJetTable pa e N w V {z} a ∧ R.Pays h δ τ grade (∑ i,a i) := by
+  by_cases yes : need
+  · obtain ⟨O,a,op,mem,vel,total⟩ := load yes
+    refine ⟨O,a,op,mem,fun _ sub _ => ⟨fun i => ?_,total⟩⟩
+    exact ⟨(vel i).1.restrict_domain sub,(vel i).2.restrict_domain sub⟩
+  · exact ⟨univ,0,isOpen_univ,mem_univ _,fun _ _ h' => False.elim (yes h')⟩
+
+/-- A single price for the actual masked pair of dual rows. Intersect
+the observation neighborhoods at each point before applying the signed
+Gram estimate. This avoids paying the cardinalities of the mode sets. -/
+theorem registered_prepaid_owner_rows
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M}
+    {pa : WeightCarrierTable A} {pb : WeightCarrierTable B} {pc : WeightCarrierTable C}
+    (ka : LiftedWeightCarriers pa (κ →₀ ℤ)) (kb : LiftedWeightCarriers pb (κ →₀ ℤ))
+    (kc : LiftedWeightCarriers pc (κ →₀ ℤ))
+    (e : OpenPartialHomeomorph M X) (m : κ →₀ ℤ) (i : Fin 3) (mask χ : X → ℝ)
+    {N : ℕ} {w : Pos} (one : (w:ℝ) ≤ 1) {Ω : Set X} (op : IsOpen Ω) (target : Ω ⊆ e.target)
+    {P : ℝ} (cutoff : ForcingJet N w Ω Ω mask P)
+    (flat : ∀ y ∈ Ω, mask y ≠ 0 → χ y = 1)
+    (cut R₁ R₂ R₃ : ForcingSeedRate) {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1)
+    (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
+    (oneAt : ∀ z ∈ Ω, RegisteredVelocityAt pa e N w z R₁ h δ τ 0)
+    (twoAt : 1 ≤ i.val → ∀ z ∈ Ω, RegisteredVelocityAt pb e N w z R₂ h δ τ 1)
+    (threeAt : 2 ≤ i.val → ∀ z ∈ Ω, RegisteredVelocityAt pc e N w z R₃ h δ τ 2) :
+    let T := quarticFoldedSourceRows j ka kb kc e e m i mask
+    let R := foldedPhysicalSeedRate j N 1 cut R₁ R₂ R₃ i
+    let seed := R.value h δ τ i.val
+    0 ≤ seed ∧ ForcingJet N w Ω Ω T.1 seed ∧ ForcingJet N w Ω Ω T.2 seed ∧
+      ∀ z ∈ Ω, χ z ≠ 1 → T.1 z = 0 ∧ T.2 z = 0 := by
+  intro T R seed
+  have nn : 0 ≤ seed := R.value_nonneg hh.le hδ.le τ i.val
+  have each (z : X) (hz : z ∈ Ω) : ∃ V : Set X, IsOpen V ∧ z ∈ V ∧
+      ForcingJet N w V {z} T.1 seed ∧ ForcingJet N w V {z} T.2 seed := by
+    obtain ⟨U,a,ou,xu,first⟩ := registered_velocity_if_needed (need:=True) (fun _ => oneAt z hz)
+    obtain ⟨V,b,ov,xv,second⟩ := registered_velocity_if_needed (fun h => twoAt h z hz)
+    obtain ⟨W,c,ow,xw,third⟩ := registered_velocity_if_needed (fun h => threeAt h z hz)
+    let D₁ := Ω ∩ (U ∩ (V ∩ W))
+    have opened : IsOpen D₁ := op.inter (ou.inter (ov.inter ow))
+    have inside : D₁ ⊆ Ω := inter_subset_left
+    have mem : z ∈ D₁ := ⟨hz,xu,xv,xw⟩
+    have sub : ({z} : Set X) ⊆ D₁ := singleton_subset_iff.mpr mem
+    let path := (e : M → X) ∘ (e.symm : X → M)
+    have same : EqOn path id D₁ := fun x hx => e.right_inv (target (inside hx))
+    have maps : MapsTo path D₁ D₁ := fun x hx => by rw [same hx]; exact hx
+    have img : path '' {z} = {z} := by rw [image_singleton,same mem]; rfl
+    have tr (x : X) (hx : x ∈ ({z} : Set X)) (k : ℕ) (h₁ : 1 ≤ k) (_ : k ≤ N+1) :
+        ‖iteratedFDeriv ℝ k path x‖ ≤ ((1:ℝ≥0):ℝ)^k := by
+      have germ := same.eventuallyEq_of_mem (opened.mem_nhds (sub hx))
+      rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds,NNReal.coe_one,one_pow]
+      rcases eq_or_lt_of_le h₁ with rfl | hlt
+      · rw [norm_iteratedFDeriv_one,fderiv_id]
+        exact ContinuousLinearMap.norm_id_le
+      · have df : fderiv ℝ (id : X → X) = fun _ ↦ ContinuousLinearMap.id ℝ X := funext fun _ ↦ fderiv_id
+        rw [←show k-1+1 = k by omega,←norm_iteratedFDeriv_fderiv,df,
+          iteratedFDeriv_const_of_ne (by omega : k-1 ≠ 0) _,Pi.zero_apply,norm_zero]
+        exact zero_le_one
+    have localCut : ForcingJet N w D₁ {z} mask P :=
+      ⟨cutoff.smooth.mono inside,cutoff.budget.1.mono inside,maskPaid.nonneg,
+        fun k hk y hy => cutoff.budget.2.2 k hk y (inside (sub hy))⟩
+    have raw := quarticFoldedSourceRows_prepaid_seed j ka kb kc e e m i mask N w one D₁ D₁ {z} D₁
+      opened opened sub a b c 1 P localCut (fun _ hy hy' => False.elim (hy' hy))
+      cut R₁ R₂ R₃ hh small hδ hτ maskPaid (contDiffOn_id.congr same) maps tr
+    have A₁ := first D₁ (fun _ hy => hy.2.1) trivial
+    have B₁ := second D₁ (fun _ hy => hy.2.2.1)
+    have C₁ := third D₁ (fun _ hy => hy.2.2.2)
+    change path '' {z} = {z} at img
+    dsimp only [path] at img
+    rw [img] at raw
+    obtain ⟨rows,paid⟩ := raw A₁.1 A₁.2 B₁ C₁
+    exact ⟨D₁,opened,mem,
+      ⟨rows.1,rows.1.of_le (by simp),nn,fun k hk y hy => (rows.2.2.2 k hk y hy).1.trans paid.bound⟩,
+      ⟨rows.2.1,rows.2.1.of_le (by simp),nn,fun k hk y hy => (rows.2.2.2 k hk y hy).2.trans paid.bound⟩⟩
+  refine ⟨nn,registered_owner_glue nn ?_,registered_owner_glue nn ?_,?_⟩
+  · intro z hz
+    obtain ⟨V,o,hv,jet,_⟩ := each z hz
+    exact ⟨V,o,hv,jet⟩
+  · intro z hz
+    obtain ⟨V,o,hv,_,jet⟩ := each z hz
+    exact ⟨V,o,hv,jet⟩
+  · intro z hz no
+    have van : mask z = 0 := Classical.byContradiction fun nz => no (flat z hz nz)
+    simp [T,quarticFoldedSourceRows,van]
+
+#print axioms registered_prepaid_owner_rows
 
 /-- Work on the open physical ball with the actual two fields of the
 ordinary solve. Only the representatives need a larger chart. The affine

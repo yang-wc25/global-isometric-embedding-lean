@@ -10694,7 +10694,9 @@ theorem compact_material_native_transition_price {L₀:Type*} [Fintype L₀]
       (charts l).target∩(charts l).symm ⁻¹' (charts i).source := by
     rintro _ ⟨x,hx,rfl⟩
     refine ⟨(charts l).map_source (inside l hx.2),?_⟩
-    simpa only [(charts l).left_inv (inside l hx.2)] using inside i hx.1
+    change (charts l).symm (charts l x) ∈ (charts i).source
+    rw [(charts l).left_inv (inside l hx.2)]
+    exact inside i hx.1
   obtain ⟨A,one,paid⟩ := exists_finite_nativeTransition_power_bound
     charts maximal windows compactWindows domain J
   refine ⟨A,one,?_⟩
