@@ -14,6 +14,10 @@ or shrinking the last width does not increase these constants.
 -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Endpoint
 
 open Set Filter Function Bundle Manifold GlobalEmbedding.Paper
@@ -79,7 +83,7 @@ theorem terminal_profile_slot_bill (φ : Lab → Eu n → ℝ) (K U : Set (Eu n)
       (finalOrderOne (valid.masks i)) (finalOrderOne (valid.transports i))
       (finalOrderOne (valid.accelerations i)) 0
     apply JetBudget.le _ (le_abs_self _)
-    simpa only [term,phases,zero_add,TerminalFourierData.harmonicOrder] using paid
+    simpa only [term,phases,zero_add,TerminalFourierData.harmonicOrder] using! paid
   exact nativeJetBudget_finset_sum domain seen Finset.univ term _ (fun i _ => each i)
 
 /-- The contribution of one signed occurrence, priced before its
@@ -118,7 +122,7 @@ private theorem chargedAngles (ψ : MainPacket.Event Lab d → Eu n → ℝ)
      else Real.cos (nativePhase (w.main.eventPhase a.1) w.center w.scale y))) _
   rw [phases]
   cases ht : tag <;> simpa [off, ht, add_comm (-(Real.pi/2)), ← sub_eq_add_neg,
-    Real.cos_sub_pi_div_two] using bill
+    Real.cos_sub_pi_div_two] using! bill
 
 /-- Each actual funding recipe writes at most five charged occurrences
 per group. The same estimate covers the zero-length diagonal, whose
@@ -162,7 +166,7 @@ theorem terminal_strong_position_occurrences (w : Window Reg Lab Donor Copy n d 
     _ = val a • w.donorColumn (w.plan.payName a) y := by simp
 
 def terminalStrongBill (H : MainPacket.Event Lab d → ℝ) (C : ℝ) (G : Type*) [Fintype G] : ℝ :=
-  ∑ o : MainPacket.Event Lab d, ∑ _g : G, (5:ℝ)*(2*|H o|*(1+|C|))
+  ∑ o : MainPacket.Event Lab d, ∑ _g : G, (5:ℝ)*(2*|H o| *(1+|C|))
 
 /-- Use the actual column's unit height and positive jets. The strong
 price now precedes every width and is shared by all admissible plans,
@@ -194,7 +198,7 @@ theorem terminal_profile_strong_bill (ψ : MainPacket.Event Lab d → Eu n → �
   let f (a : w.plan.Entry) (y : Eu n) :=
     (w.plan.slowCharge (w.main.amplitude w.receiverSize) a (w.point y) *
       w.main.carrier a.1 w.center w.scale y) • w.donorColumn (w.plan.payName a) y
-  let price (o : MainPacket.Event Lab d) := 2*|H o|*(1+|C|)
+  let price (o : MainPacket.Event Lab d) := 2*|H o| *(1+|C|)
   have each (a : w.plan.Entry) : JetBudget 1 nativeScale w.domain w.observations (f a) (price a.1) := by
     have both := JetBudget.smul h.openDomain h.observed (buy w grade phase h a) (col (w.plan.payName a))
     simpa only [f,price,pow_one,abs_of_pos (hH a.1)] using both
@@ -223,11 +227,11 @@ identical slow scalar costs at every old and terminal radius. This
 includes all horizontal acceleration slots and the signed tangent
 remainder of every diagonal. -/
 theorem native_invoice_prices_change_width
-    {Ord Res Ax Mode Site : Type*} (D : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
-    (r r' : FinalScale) (mask : Label D → ℝ) (slots : ↥D.residual → Bool × Fin 2 → ℝ)
-    (C proj : ℝ) (J m : ℕ) (cov : MainPacket.Event (Label D) N → ℝ) (inversePrice : ℝ) :
-    sameTerminalSlotPrices (nativeMainPrices D r mask slots C proj J N m)
-      (nativeMainPrices D r' mask slots C proj J N m) ∧
+    {Ord Res Ax Mode Site : Type*} («D» : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (r r' : FinalScale) (mask : Label «D» → ℝ) (slots : ↥«D».residual → Bool × Fin 2 → ℝ)
+    (C proj : ℝ) (J m : ℕ) (cov : MainPacket.Event (Label «D») N → ℝ) (inversePrice : ℝ) :
+    sameTerminalSlotPrices (nativeMainPrices «D» r mask slots C proj J N m)
+      (nativeMainPrices «D» r' mask slots C proj J N m) ∧
     sameTerminalSlotPrices (nativeTangentPrices (n:=n) r cov inversePrice)
       (nativeTangentPrices (n:=n) r' cov inversePrice) :=
   ⟨⟨rfl,rfl,rfl⟩,⟨rfl,rfl,rfl⟩⟩
@@ -285,7 +289,7 @@ section PhysicalMaterials
 
 variable {n d N : ℕ} {Reg Lab Donor Copy M : Type*}
   [Fintype Lab] [Fintype Donor] [Fintype Copy]
-  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
 
 /-- The four first rows of an invoice are actual first derivatives of
 their material phases. This construction keeps a diagonal's left row
@@ -331,17 +335,20 @@ theorem terminal_scalar_remainder_smooth
         ((mvfderiv (IM n) right x).comp Iₓ) ((mvfderiv (IM n) angle x).comp Iₓ)
         ((mvfderiv (IM n) shift x).comp Iₓ) ((mvfderiv (IM n) step x).comp Iₓ)) e.target := by
   let inv := (e.symm : Eu n → M)
-  let D := fun (f : M → ℝ) => fderiv ℝ (f ∘ inv)
+  let «D» := fun (f : M → ℝ) => fderiv ℝ (f ∘ inv)
   have reg (f : M → ℝ) (hf : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ f) :
       ContDiffOn ℝ ∞ (f ∘ inv) e.target :=
     (hf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
   have df (f : M → ℝ) (hf : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ f) :
-      ContDiffOn ℝ ∞ (D f) e.target := (reg f hf).fderiv_of_isOpen (m:=∞) e.open_target (by simp)
-  have remainder := packet_funding_remainder_smooth fund (D left) (D right) (D angle) (D shift) (D step)
+      ContDiffOn ℝ ∞ («D» f) e.target := (reg f hf).fderiv_of_isOpen (m:=∞) e.open_target (by simp)
+  have remainder := packet_funding_remainder_smooth fund («D» left) («D» right) («D» angle) («D» shift) («D» step)
     e.target (df left hl) (df right hr) (df angle hw) (df shift hs) (df step ht)
   apply (((reg part hp).mul (reg amp ha)).smul remainder).congr
   intro z hz
-  simp only [D,inv,Function.comp_apply,terminal_scalar_first_chart left hl e he hz,
+  change _ = (part (e.symm z)*amp (e.symm z)) •
+    fund.remainder («D» left z) («D» right z) («D» angle z) («D» shift z) («D» step z)
+  dsimp only [«D», inv]
+  rw [terminal_scalar_first_chart left hl e he hz,
     terminal_scalar_first_chart right hr e he hz,terminal_scalar_first_chart angle hw e he hz,
     terminal_scalar_first_chart shift hs e he hz,terminal_scalar_first_chart step ht e he hz]
 
@@ -378,60 +385,72 @@ end PhysicalMaterials
 section PhysicalPacket
 
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M : Type*} [Fintype Reg]
-  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
-abbrev physicalTerminalLabels (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) :=
-  ↥D.residual ⊕ (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)
+abbrev physicalTerminalLabels («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) :=
+  ↥«D».residual ⊕ (Σ i : ↥«D».axes, ↥(«D».sites i.1) × ↥«D».modes × Fin 3)
 
 /-- Pointwise restriction of the original split and all four parts of
 the same debit. This includes its fixed integer rows. -/
 def terminalCarriedChart (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (pull : Eu n → M) : MainPacket Reg (physicalTerminalLabels D) n N N :=
-  carriedMainPacket (terminalFourierChartData T pull) (terminalDebitChartData D pull)
+    (pull : Eu n → M) : MainPacket Reg (physicalTerminalLabels «D») n N N :=
+  carriedMainPacket (terminalFourierChartData T pull) (terminalDebitChartData «D» pull)
     (fun z => L (pull z)) receive
+
+private theorem invoice_rows_same (T : TerminalFourierData Reg Res Mode M W)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
+    (pull pin : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    (terminalCarriedChart T «D» L receive pull).eventRow o =
+      (terminalCarriedChart T «D» L receive pin).eventRow o := by
+  have same (i : physicalTerminalLabels «D») :
+      (terminalCarriedChart T «D» L receive pull).row i =
+        (terminalCarriedChart T «D» L receive pin).row i := by cases i <;> rfl
+  cases o <;> simp only [MainPacket.eventRow,MainPacket.atomRow,same]
 
 /-- The actual global scalar amplitude of an event. It uses only
 point evaluations of the split, the four debit components and the
 receiver's strength. The constant map is used only for evaluating
 these zeroth-order slots. All firsts are taken in actual charts. -/
 def terminalEventAmount (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (strength : Ax → M → ℝ) (o : MainPacket.Event (physicalTerminalLabels D) N) (x : M) : ℝ :=
+    (strength : Ax → M → ℝ) (o : MainPacket.Event (physicalTerminalLabels «D») N) (x : M) : ℝ :=
   let pin := fun _ : Eu n => x
-  let size := receivingScale (terminalDebitChartData D pin)
+  let size := receivingScale (terminalDebitChartData «D» pin)
     (fun i z => terminalNamedAxis (L (pin z)) (receive i)) (fun i z => strength i (pin z))
-  (terminalCarriedChart T D L receive pin).amplitude size o 0
+  (terminalCarriedChart T «D» L receive pin).amplitude size o 0
 
 /-- Restriction to every actual chart commutes with the full event
 invoice, both for signed pairs and for receivers. There is no new
 choice of a common amplitude on chart overlaps. -/
 theorem terminalEventAmount_chart (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (strength : Ax → M → ℝ) (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels D) N) (z : Eu n) :
-    let size := receivingScale (terminalDebitChartData D pull)
+    (strength : Ax → M → ℝ) (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) (z : Eu n) :
+    let size := receivingScale (terminalDebitChartData «D» pull)
       (fun i y => terminalNamedAxis (L (pull y)) (receive i)) (fun i y => strength i (pull y))
-    (terminalCarriedChart T D L receive pull).amplitude size o z=
-      terminalEventAmount (n:=n) T D L receive strength o (pull z) := by
+    (terminalCarriedChart T «D» L receive pull).amplitude size o z=
+      terminalEventAmount (n:=n) T «D» L receive strength o (pull z) := by
   intro size
   let pin := fun _ : Eu n => pull z
-  let p := terminalCarriedChart T D L receive pull
-  let q := terminalCarriedChart T D L receive pin
-  let other := receivingScale (terminalDebitChartData D pin)
+  let p := terminalCarriedChart T «D» L receive pull
+  let q := terminalCarriedChart T «D» L receive pin
+  let other := receivingScale (terminalDebitChartData «D» pin)
     (fun i y => terminalNamedAxis (L (pin y)) (receive i)) (fun i y => strength i (pin y))
-  have mask (i : physicalTerminalLabels D) : p.mask i z=q.mask i 0 := by cases i <;> rfl
-  have transport (i : physicalTerminalLabels D) : p.transport i z=q.transport i 0 := by cases i <;> rfl
-  have coef (i : physicalTerminalLabels D) : p.accel i z=q.accel i 0 := by cases i <;> rfl
-  have receiver (i : physicalTerminalLabels D × Fin N) : size i z=other i 0 := by
+  have mask (i : physicalTerminalLabels «D») : p.mask i z=q.mask i 0 := by cases i <;> rfl
+  have transport (i : physicalTerminalLabels «D») : p.transport i z=q.transport i 0 := by cases i <;> rfl
+  have coef (i : physicalTerminalLabels «D») : p.accel i z=q.accel i 0 := by cases i <;> rfl
+  have receiver (i : physicalTerminalLabels «D» × Fin N) : size i z=other i 0 := by
     rcases i with ⟨i,k⟩; cases i <;> rfl
   change p.amplitude size o z=q.amplitude other o 0
   cases o with
   | inl e =>
-    have rows : p.eventRow (.inl e)=q.eventRow (.inl e) := rfl
+    have rows : p.eventRow (.inl e)=q.eventRow (.inl e) :=
+      invoice_rows_same T «D» L receive pull pin (.inl e)
     simp only [MainPacket.amplitude,rows,MainPacket.quadCoeff,MainPacket.atomCos,MainPacket.atomSin,
       mask,transport,coef]
   | inr e =>
@@ -443,31 +462,31 @@ strength. The split itself can change with the pulse history. In
 particular, no global smoothness of that history-dependent operator
 or of the individual unmasked weak columns is needed here. -/
 theorem terminalEventAmount_smooth {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
-    (T : TerminalFourierData Reg Res Mode M W) (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (ref : ∀ x, W x →ₗᵢ[ℝ] Y) (strength : Ax → M → ℝ)
     (material : ∀ x : M, ∃ e : OpenPartialHomeomorph M (Eu n), ∃ U : Set (Eu n),
       e∈IsManifold.maximalAtlas (IM n) ∞ M ∧ x∈e.source ∧ IsOpen U ∧ e x∈U ∧
       let pull := (e.symm : Eu n → M)
-      let H := terminalDebitChartData D pull
+      let H := terminalDebitChartData «D» pull
       (∀ i h tag, ContDiffOn ℝ ∞ (weakInvoiceAtom (terminalFourierChartData T pull) H
         (fun z => ref (pull z)) i h tag) U) ∧
       (∀ i : MasterEntry H, ContDiffOn ℝ ∞ (H.cutoff i.2.1) U) ∧
       (∀ i : MasterEntry H, ContDiffOn ℝ ∞ (fun z => H.cutoff i.2.1 z*strength i.1 (pull z)) U)) :
-    ∀ o, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAmount (n:=n) T D L receive strength o) := by
+    ∀ o, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAmount (n:=n) T «D» L receive strength o) := by
   intro o x
   obtain ⟨e,U,he,hx,openU,seen,weak,cut,held⟩ := material x
   let pull := (e.symm : Eu n → M)
-  let H := terminalDebitChartData D pull
+  let H := terminalDebitChartData «D» pull
   let size := receivingScale H (fun i z => terminalNamedAxis (L (pull z)) (receive i)) (fun i z => strength i (pull z))
-  let localAmt := (terminalCarriedChart T D L receive pull).amplitude size o
+  let localAmt := (terminalCarriedChart T «D» L receive pull).amplitude size o
   have smooth : ContDiffOn ℝ ∞ localAmt U := amplitude_smooth_from_material
     (terminalFourierChartData T pull) H (fun z => L (pull z)) receive (fun z => ref (pull z))
     (fun i z => strength i (pull z)) U weak cut held o
-  have charted : ContDiffOn ℝ ∞ (terminalEventAmount (n:=n) T D L receive strength o ∘ pull) U := by
+  have charted : ContDiffOn ℝ ∞ (terminalEventAmount (n:=n) T «D» L receive strength o ∘ pull) U := by
     apply smooth.congr
     intro z _
-    exact (terminalEventAmount_chart T D L receive strength pull o z).symm
+    exact (terminalEventAmount_chart T «D» L receive strength pull o z).symm
   apply (((charted.contDiffAt (openU.mem_nhds seen)).contMDiffAt).comp x
     (contMDiffAt_of_mem_maximalAtlas he hx)).congr_of_eventuallyEq
   filter_upwards [e.open_source.mem_nhds hx] with y hy
@@ -477,24 +496,32 @@ theorem terminalEventAmount_smooth {Y : Type*} [NormedAddCommGroup Y] [InnerProd
 registered scalar rows. The constant-point evaluation agrees with
 every coordinate presentation even at a zero phase or an empty mask. -/
 def terminalEventAngle (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (o : MainPacket.Event (physicalTerminalLabels D) N) (x : M) : ℝ :=
-  (terminalCarriedChart T D L receive (fun _ : Eu n => x)).eventPhase o 0
+    (o : MainPacket.Event (physicalTerminalLabels «D») N) (x : M) : ℝ :=
+  (terminalCarriedChart T «D» L receive (fun _ : Eu n => x)).eventPhase o 0
 
 theorem terminalEventAngle_chart (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels D) N) :
-    (terminalCarriedChart T D L receive pull).eventPhase o=
-      terminalEventAngle (n:=n) T D L receive o ∘ pull := by rfl
+    (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    (terminalCarriedChart T «D» L receive pull).eventPhase o=
+      terminalEventAngle (n:=n) T «D» L receive o ∘ pull := by
+  funext z
+  let pin := fun _ : Eu n => pull z
+  let p := terminalCarriedChart T «D» L receive pull
+  let q := terminalCarriedChart T «D» L receive pin
+  change p.slow z (p.eventRow o) = q.slow 0 (q.eventRow o)
+  have rows : p.eventRow o = q.eventRow o := invoice_rows_same T «D» L receive pull pin o
+  rw [rows]
+  rfl
 
 end PhysicalPacket
 
 section OriginalWindow
 
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M : Type*} [Fintype Reg]
-  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private theorem registeredReadSmooth (T : TerminalFourierData Reg Res Mode M W)
@@ -505,27 +532,36 @@ private theorem registeredReadSmooth (T : TerminalFourierData Reg Res Mode M W)
   exact contMDiff_const.mul ((ContinuousLinearMap.proj (R:=ℝ) (φ:=fun _ : Reg => ℝ) i).contDiff.comp_contMDiff slow)
 
 def terminalLabelAngle (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (i : physicalTerminalLabels D) : M → ℝ :=
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (i : physicalTerminalLabels «D») : M → ℝ :=
   T.read (match i with | .inl j => T.residualRow j | .inr j => T.masterRow (j.2.2.1,j.2.2.2))
 
 theorem terminalLabelAngle_chart (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (pull : Eu n → M) (i : physicalTerminalLabels D) :
-    (terminalCarriedChart T D L receive pull).phase i=terminalLabelAngle T D i ∘ pull := by
+    (pull : Eu n → M) (i : physicalTerminalLabels «D») :
+    (terminalCarriedChart T «D» L receive pull).phase i=terminalLabelAngle T «D» i ∘ pull := by
   funext z
   cases i with
   | inl j => exact div_one _
   | inr j => exact div_one _
 
 theorem terminalEventAngle_smooth (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (o : MainPacket.Event (physicalTerminalLabels D) N) :
-    ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAngle (n:=n) T D L receive o) := by
+    (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAngle (n:=n) T «D» L receive o) := by
   intro x
-  let row := (terminalCarriedChart T D L receive (fun _ : Eu n => x)).eventRow o
-  have f : terminalEventAngle (n:=n) T D L receive o=T.read row := by funext y; exact div_one _
+  let pin := fun _ : Eu n => x
+  let p := terminalCarriedChart T «D» L receive pin
+  let row := p.eventRow o
+  have f : terminalEventAngle (n:=n) T «D» L receive o=T.read row := by
+    funext y
+    let q := terminalCarriedChart T «D» L receive (fun _ : Eu n => y)
+    have eq : q.eventRow o=p.eventRow o :=
+      invoice_rows_same T «D» L receive (fun _ : Eu n => y) pin o
+    change q.slow 0 (q.eventRow o) = T.read row y
+    rw [eq]
+    exact div_one (T.read row y)
   rw [f]
   exact registeredReadSmooth T slow row x
 
@@ -533,18 +569,18 @@ theorem terminalEventAngle_smooth (T : TerminalFourierData Reg Res Mode M W)
 receiver reads the phase of its ordinary (or last pulse) axis, with
 the zero covector on residual receivers. -/
 def terminalInvoiceSide (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (receive : Ax → Fin (m+1))
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (receive : Ax → Fin (m+1))
     (phase : Fin (m+1) → M → ℝ) (right : Bool) :
-    MainPacket.Event (physicalTerminalLabels D) N → M → ℝ
-  | .inl p => terminalLabelAngle T D (if right then p.1.2.1 else p.1.1.1)
+    MainPacket.Event (physicalTerminalLabels «D») N → M → ℝ
+  | .inl p => terminalLabelAngle T «D» (if right then p.1.2.1 else p.1.1.1)
   | .inr p => match p.1.1 with | .inl _ => fun _ => 0 | .inr a => phase (receive a.1)
 
 theorem terminalInvoiceSide_smooth (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (receive : Ax → Fin (m+1))
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (receive : Ax → Fin (m+1))
     (phase : Fin (m+1) → M → ℝ) (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
     (hp : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (phase i)) (right : Bool)
-    (o : MainPacket.Event (physicalTerminalLabels D) N) :
-    ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalInvoiceSide T D receive phase right o) := by
+    (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalInvoiceSide T «D» receive phase right o) := by
   cases o with
   | inl p => exact registeredReadSmooth T slow _
   | inr p =>
@@ -554,47 +590,47 @@ theorem terminalInvoiceSide_smooth (T : TerminalFourierData Reg Res Mode M W)
     | inr j => exact hp _
 
 def terminalCarriedMaterials (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1)) (pay : Donor → Fin m)
     (phase strength : Fin (m+1) → M → ℝ)
-    (scheme : MainPacket.Event (physicalTerminalLabels D) N → Copy → Funding Donor)
-    (part shift step : MainPacket.Event (physicalTerminalLabels D) N → Copy → M → ℝ) :
-    TerminalReceiverMaterials (physicalTerminalLabels D) Donor Copy M n N N :=
-  terminalScalarMaterials scheme part (terminalEventAmount (n:=n) T D L receive (fun i => strength (receive i)))
-    (terminalEventAngle (n:=n) T D L receive) (terminalInvoiceSide T D receive phase false)
-    (terminalInvoiceSide T D receive phase true) shift step (fun j x => terminalNamedAxis (L x) (pay j).castSucc)
+    (scheme : MainPacket.Event (physicalTerminalLabels «D») N → Copy → Funding Donor)
+    (part shift step : MainPacket.Event (physicalTerminalLabels «D») N → Copy → M → ℝ) :
+    TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n N N :=
+  terminalScalarMaterials scheme part (terminalEventAmount (n:=n) T «D» L receive (fun i => strength (receive i)))
+    (terminalEventAngle (n:=n) T «D» L receive) (terminalInvoiceSide T «D» receive phase false)
+    (terminalInvoiceSide T «D» receive phase true) shift step (fun j x => terminalNamedAxis (L x) (pay j).castSucc)
 
 /-- The same lifted, installed and funded window reads the global
 material table. Only the plan's raw copy functions remain as inputs.
 Its old map, paying column, event amplitude, angle and left/right
 firsts are read from the original installation constructors. -/
 theorem terminal_carried_material_reads (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1)) (pay : Donor → Fin m)
     (phase strength : Fin (m+1) → M → ℝ)
-    (scheme : MainPacket.Event (physicalTerminalLabels D) N → Copy → Funding Donor)
-    (part shift step : MainPacket.Event (physicalTerminalLabels D) N → Copy → M → ℝ)
+    (scheme : MainPacket.Event (physicalTerminalLabels «D») N → Copy → Funding Donor)
+    (part shift step : MainPacket.Event (physicalTerminalLabels «D») N → Copy → M → ℝ)
     (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) (ph : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (phase i))
     (hs : ∀ o g, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (shift o g)) (ht : ∀ o g, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (step o g))
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M) (U : Set (Eu n)) (inside : U⊆e.target)
-    (F : M → Eu N) (start : Window Reg (physicalTerminalLabels D) Donor Copy n N N) :
+    (F : M → Eu N) (start : Window Reg (physicalTerminalLabels «D») Donor Copy n N N) :
     let pull := (e.symm : Eu n → M)
-    let w := withNativeTangentLift (carriedTerminalWindow (terminalFourierChartData T pull) (terminalDebitChartData D pull)
+    let w := withNativeTangentLift (carriedTerminalWindow (terminalFourierChartData T pull) (terminalDebitChartData «D» pull)
       (fun z => L (pull z)) receive pay (fun i => phase i ∘ pull) (fun i => strength i ∘ pull) (F ∘ pull) start)
     start.plan.scheme=scheme →
     (∀ o g z, z∈U → start.plan.partition o g z=part o g (pull z)) →
     (∀ o g, EqOn (start.plan.shiftFirst o g) (fderiv ℝ (shift o g ∘ pull)) U) →
     (∀ o g, EqOn (start.plan.stepFirst o g) (fderiv ℝ (step o g ∘ pull)) U) →
-    (terminalCarriedMaterials (n:=n) T D L receive pay phase strength scheme part shift step).Reads w e U := by
+    (terminalCarriedMaterials (n:=n) T «D» L receive pay phase strength scheme part shift step).Reads w e U := by
   intro pull w sc partRead sh st
   apply terminal_scalar_material_reads scheme part _ _ _ _ shift step _
-    (terminalInvoiceSide_smooth T D receive phase slow ph false)
-    (terminalInvoiceSide_smooth T D receive phase slow ph true) hs ht w e he U inside sc partRead
-    (fun o z _ => terminalEventAmount_chart T D L receive (fun i => strength (receive i)) pull o z)
-    (fun o z _ => congrFun (terminalEventAngle_chart T D L receive pull o) z)
+    (terminalInvoiceSide_smooth T «D» receive phase slow ph false)
+    (terminalInvoiceSide_smooth T «D» receive phase slow ph true) hs ht w e he U inside sc partRead
+    (fun o z _ => terminalEventAmount_chart T «D» L receive (fun i => strength (receive i)) pull o z)
+    (fun o z _ => congrFun (terminalEventAngle_chart T «D» L receive pull o) z)
   · intro o z _
     cases o with
-    | inl p => exact congrArg (fun f => fderiv ℝ f z) (terminalLabelAngle_chart T D L receive pull p.1.1.1)
+    | inl p => exact congrArg (fun f => fderiv ℝ f z) (terminalLabelAngle_chart T «D» L receive pull p.1.1.1)
     | inr p =>
       rcases p with ⟨⟨i,h⟩,b⟩
       cases i with
@@ -604,7 +640,7 @@ theorem terminal_carried_material_reads (T : TerminalFourierData Reg Res Mode M 
       | inr j => rfl
   · intro o z _
     cases o with
-    | inl p => exact congrArg (fun f => fderiv ℝ f z) (terminalLabelAngle_chart T D L receive pull p.1.2.1)
+    | inl p => exact congrArg (fun f => fderiv ℝ f z) (terminalLabelAngle_chart T «D» L receive pull p.1.2.1)
     | inr p =>
       rcases p with ⟨⟨i,h⟩,b⟩
       cases i with
@@ -623,14 +659,14 @@ section FinalInstallation
 
 variable {n N m : ℕ} {Reg Ord Res Ax Mode Site Donor Copy M Patch : Type*} [Fintype Reg]
   [Fintype Donor] [Fintype Copy] [Fintype Patch] [TopologicalSpace M] [ChartedSpace (Eu n) M]
-  [IsManifold (IM n) ∞ M] {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private def physicalAngleRow (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (o : MainPacket.Event (physicalTerminalLabels D) N) : Reg → ℤ :=
-  let base : physicalTerminalLabels D → Reg → ℤ :=
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (o : MainPacket.Event (physicalTerminalLabels «D») N) : Reg → ℤ :=
+  let base : physicalTerminalLabels «D» → Reg → ℤ :=
     fun i => match i with | .inl j => T.residualRow j | .inr j => T.masterRow (j.2.2.1,j.2.2.2)
-  let atom (i : MainPacket.Atom (physicalTerminalLabels D)) := TerminalFourierData.harmonicOrder i.2 • base i.1
+  let atom (i : MainPacket.Atom (physicalTerminalLabels «D»)) := TerminalFourierData.harmonicOrder i.2 • base i.1
   match o with
   | .inr r => atom r.1
   | .inl r =>
@@ -639,26 +675,34 @@ private def physicalAngleRow (T : TerminalFourierData Reg Res Mode M W)
     ![a-b,a+b,a-b,a+b] r.2
 
 private theorem terminalEventRead_data (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
-    (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels D) N) :
-    (terminalCarriedChart T D L receive pull).eventPhase o=T.read (physicalAngleRow T D o) ∘ pull := by
+    (pull : Eu n → M) (o : MainPacket.Event (physicalTerminalLabels «D») N) :
+    (terminalCarriedChart T «D» L receive pull).eventPhase o=T.read (physicalAngleRow T «D» o) ∘ pull := by
   funext z
-  cases o <;> exact div_one _
+  let p := terminalCarriedChart T «D» L receive pull
+  let base : physicalTerminalLabels «D» → Reg → ℤ :=
+    fun i => match i with | .inl j => T.residualRow j | .inr j => T.masterRow (j.2.2.1,j.2.2.2)
+  have rows (i : physicalTerminalLabels «D») : p.row i = base i := by cases i <;> rfl
+  have fixed : p.eventRow o = physicalAngleRow T «D» o := by
+    cases o <;> simp only [MainPacket.eventRow, MainPacket.atomRow, rows] <;> rfl
+  change p.slow z (p.eventRow o) = T.read (physicalAngleRow T «D» o) (pull z)
+  rw [fixed]
+  exact div_one (T.read (physicalAngleRow T «D» o) (pull z))
 
 private theorem terminal_payment_event_smooth (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N) (receive : Ax → Fin (m+1))
     (strength : Fin (m+1) → M → ℝ)
-    (cosine : ∀ j∈D.residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
-      (fun x => D.residualMask j x • terminalWeakReader (L x) (T.cosAccel j x h)))
-    (sine : ∀ j∈D.residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
-      (fun x => D.residualMask j x • terminalWeakReader (L x) (T.sinAccel j x h)))
-    (cut : ∀ i∈D.axes, ∀ σ∈D.sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (D.cutoff σ))
-    (cutStrength : ∀ i∈D.axes, ∀ σ∈D.sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞
-      (fun x => D.cutoff σ x*strength (receive i) x)) :
-    ∀ o, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAmount (n:=n) T D L receive (fun i => strength (receive i)) o) := by
-  apply terminalEventAmount_smooth T D L receive (fun x => terminalWeakReader (L x))
+    (cosine : ∀ j∈«D».residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
+      (fun x => «D».residualMask j x • terminalWeakReader (L x) (T.cosAccel j x h)))
+    (sine : ∀ j∈«D».residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
+      (fun x => «D».residualMask j x • terminalWeakReader (L x) (T.sinAccel j x h)))
+    (cut : ∀ i∈«D».axes, ∀ σ∈«D».sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ («D».cutoff σ))
+    (cutStrength : ∀ i∈«D».axes, ∀ σ∈«D».sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞
+      (fun x => «D».cutoff σ x*strength (receive i) x)) :
+    ∀ o, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (terminalEventAmount (n:=n) T «D» L receive (fun i => strength (receive i)) o) := by
+  apply terminalEventAmount_smooth T «D» L receive (fun x => terminalWeakReader (L x))
   intro x
   let e := chartAt (Eu n) x
   have he : e∈IsManifold.maximalAtlas (IM n) ∞ M := IsManifold.chart_mem_maximalAtlas (I:=IM n) _
@@ -670,12 +714,12 @@ private theorem terminal_payment_event_smooth (T : TerminalFourierData Reg Res M
     have c := ((cosine i i.property k).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
     have s := ((sine i i.property k).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
     cases tag
-    · change ContDiffOn ℝ ∞ (fun z => D.residualMask i (pull z) •
+    · change ContDiffOn ℝ ∞ (fun z => «D».residualMask i (pull z) •
         ((-freq) • terminalWeakReader (L (pull z)) (T.sinAccel i (pull z) k))) e.target
       apply (s.const_smul (-freq)).congr
       intro z _
       exact smul_comm _ _ _
-    · change ContDiffOn ℝ ∞ (fun z => D.residualMask i (pull z) •
+    · change ContDiffOn ℝ ∞ (fun z => «D».residualMask i (pull z) •
         (freq • terminalWeakReader (L (pull z)) (T.cosAccel i (pull z) k))) e.target
       apply (c.const_smul freq).congr
       intro z _
@@ -693,47 +737,47 @@ three globally smooth constituent maps, their actual sum and the
 physical derivative at the original chart point are outputs. A late
 cover can use any number of windows in each of the fixed charts. -/
 theorem terminal_installed_map_on_priced_atlas (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
     (e : Patch → OpenPartialHomeomorph M (Eu n)) (he : ∀ l, e l∈IsManifold.maximalAtlas (IM n) ∞ M)
     (K U : Patch → Set (Eu n)) (compact : ∀ l, IsCompact (K l)) (opened : ∀ l, IsOpen (U l))
     (seen : ∀ l, K l⊆U l) (target : ∀ l, U l⊆(e l).target)
-    (initial : Patch → MainPacket.Event (physicalTerminalLabels D) N → ℝ)
-    (p : Patch → PacketPrices (physicalTerminalLabels D))
-    (q : Patch → PacketPrices (MainPacket.Event (physicalTerminalLabels D) N)) (columnPrice : Patch → ℝ)
+    (initial : Patch → MainPacket.Event (physicalTerminalLabels «D») N → ℝ)
+    (p : Patch → PacketPrices (physicalTerminalLabels «D»))
+    (q : Patch → PacketPrices (MainPacket.Event (physicalTerminalLabels «D») N)) (columnPrice : Patch → ℝ)
     (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow) :
     ∃ Kterm≥(0:ℝ), ∀ (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu N)
       (receive : Ax → Fin (m+1)) (pay : Donor → Fin m) (phase strength : Fin (m+1) → M → ℝ)
-      (scheme : MainPacket.Event (physicalTerminalLabels D) N → Copy → Funding Donor)
-      (part shift step : MainPacket.Event (physicalTerminalLabels D) N → Copy → M → ℝ)
+      (scheme : MainPacket.Event (physicalTerminalLabels «D») N → Copy → Funding Donor)
+      (part shift step : MainPacket.Event (physicalTerminalLabels «D») N → Copy → M → ℝ)
       (Fpre : M → Eu N) (s : FinalScale) (μ C : ℝ),
       (∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (phase i)) →
       (∀ o g, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (part o g)) →
       (∀ o g, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (shift o g)) →
       (∀ o g, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (step o g)) →
       ContMDiff (IM n) (IM N) ∞ Fpre → (∀ x, Injective (mfderiv (IM n) (IM N) Fpre x)) →
-      (∀ j∈D.residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
-        (fun x => D.residualMask j x • terminalWeakReader (L x) (T.cosAccel j x h))) →
-      (∀ j∈D.residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
-        (fun x => D.residualMask j x • terminalWeakReader (L x) (T.sinAccel j x h))) →
+      (∀ j∈«D».residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
+        (fun x => «D».residualMask j x • terminalWeakReader (L x) (T.cosAccel j x h))) →
+      (∀ j∈«D».residual, ∀ h : Fin 2, ContMDiff (IM n) (IM N) ∞
+        (fun x => «D».residualMask j x • terminalWeakReader (L x) (T.sinAccel j x h))) →
       (∀ i : Fin (m+1), ContMDiff (IM n) (IM N) ∞ (fun x => terminalNamedAxis (L x) i)) →
-      (∀ i∈D.axes, ∀ σ∈D.sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (D.cutoff σ)) →
-      (∀ i∈D.axes, ∀ σ∈D.sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun x => D.cutoff σ x*strength (receive i) x)) →
+      (∀ i∈«D».axes, ∀ σ∈«D».sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ («D».cutoff σ)) →
+      (∀ i∈«D».axes, ∀ σ∈«D».sites i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun x => «D».cutoff σ x*strength (receive i) x)) →
       0≤μ → μ≤1 →
       let ref := fun x => terminalWeakReader (L x)
       let axis := fun i x => terminalNamedAxis (L x) (receive i)
-      let mat := terminalCarriedMaterials (n:=n) T D L receive pay phase strength scheme part shift step
-      let main := terminalMainPhysical T D ref axis s μ
+      let mat := terminalCarriedMaterials (n:=n) T «D» L receive pay phase strength scheme part shift step
+      let main := terminalMainPhysical T «D» ref axis s μ
       let strong := terminalStrongPosition mat s μ C
       let tangent := terminalTangentPosition mat Fpre s μ
-      let Fnew := terminalInstalledMap T D ref axis mat Fpre s μ C
+      let Fnew := terminalInstalledMap T «D» ref axis mat Fpre s μ C
       ContMDiff (IM n) (IM N) ∞ main ∧ ContMDiff (IM n) (IM N) ∞ strong ∧
       ContMDiff (IM n) (IM N) ∞ tangent ∧ ContMDiff (IM n) (IM N) ∞ Fnew ∧
       Fnew-Fpre=main+strong+tangent ∧
       ∀ (Idx : Type*) (patch : Idx → Patch)
-        (start : Idx → Window Reg (physicalTerminalLabels D) Donor Copy n N N) (grade : Idx → ℕ),
+        (start : Idx → Window Reg (physicalTerminalLabels «D») Donor Copy n N N) (grade : Idx → ℕ),
         let inv := fun a => ((e (patch a)).symm : Eu n → M)
         let w := fun a => withNativeTangentLift (carriedTerminalWindow (terminalFourierChartData T (inv a))
-          (terminalDebitChartData D (inv a)) (fun z => L (inv a z)) receive pay
+          (terminalDebitChartData «D» (inv a)) (fun z => L (inv a z)) receive pay
           (fun i => phase i ∘ inv a) (fun i => strength i ∘ inv a) (Fpre ∘ inv a) (start a))
         (∀ a, (w a).Valid (grade a) (K (patch a)) (U (patch a)) (initial (patch a))) →
         (∀ a, (start a).scale=s ∧ (start a).μ=μ ∧ (start a).C=C) →
@@ -748,23 +792,23 @@ theorem terminal_installed_map_on_priced_atlas (T : TerminalFourierData Reg Res 
         (∀ x, ‖(Fnew-Fpre) x‖≤(s:ℝ)*μ*Kterm) ∧
         ∀ a y, y∈(w a).observations → ‖fderiv ℝ ((Fnew-Fpre) ∘ inv a) ((w a).point y)‖≤μ*Kterm := by
   classical
-  let form := fun l (i : physicalTerminalLabels D) => terminalLabelAngle T D i ∘ ((e l).symm : Eu n → M)
-  let event := fun l (i : MainPacket.Event (physicalTerminalLabels D) N) => T.read (physicalAngleRow T D i) ∘ ((e l).symm : Eu n → M)
-  have phi (l : Patch) (i : physicalTerminalLabels D) : ContDiffOn ℝ ∞ (form l i) (U l) :=
+  let form := fun l (i : physicalTerminalLabels «D») => terminalLabelAngle T «D» i ∘ ((e l).symm : Eu n → M)
+  let event := fun l (i : MainPacket.Event (physicalTerminalLabels «D») N) => T.read (physicalAngleRow T «D» i) ∘ ((e l).symm : Eu n → M)
+  have phi (l : Patch) (i : physicalTerminalLabels «D») : ContDiffOn ℝ ∞ (form l i) (U l) :=
     ((registeredReadSmooth T slow _).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (target l)
-  have psi (l : Patch) (i : MainPacket.Event (physicalTerminalLabels D) N) : ContDiffOn ℝ ∞ (event l i) (U l) :=
+  have psi (l : Patch) (i : MainPacket.Event (physicalTerminalLabels «D») N) : ContDiffOn ℝ ∞ (event l i) (U l) :=
     ((registeredReadSmooth T slow _).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (target l)
   obtain ⟨M₁,M₂,M₃,h₁,h₂,h₃,buy⟩ := terminal_atlas_profile_prices (d:=N) (Reg:=Reg) (Donor:=Donor) (Copy:=Copy) (N:=N)
     form event initial K U compact opened seen phi psi p q columnPrice
   refine ⟨M₁+M₂+M₃,by positivity,?_⟩
   intro L receive pay phase strength scheme part shift step Fpre s μ C phaseReg partReg shiftReg stepReg
     Freg Finj cosReg sinReg columns cut cutStrength μnn μshort ref axis mat main strong tangent Fnew
-  have ampReg := terminal_payment_event_smooth T D L receive strength cosReg sinReg cut cutStrength
-  have angReg := terminalEventAngle_smooth T D L receive slow
-  have leftReg := terminalInvoiceSide_smooth (N:=N) T D receive phase slow phaseReg false
-  have rightReg := terminalInvoiceSide_smooth (N:=N) T D receive phase slow phaseReg true
-  have master (i : Ax) (hi : i∈D.axes) (σ : Site) (hσ : σ∈D.sites i) :
-      ContMDiff (IM n) (IM N) ∞ (fun x => D.cutoff σ x • axis i x) :=
+  have ampReg := terminal_payment_event_smooth T «D» L receive strength cosReg sinReg cut cutStrength
+  have angReg := terminalEventAngle_smooth T «D» L receive slow
+  have leftReg := terminalInvoiceSide_smooth (N:=N) T «D» receive phase slow phaseReg false
+  have rightReg := terminalInvoiceSide_smooth (N:=N) T «D» receive phase slow phaseReg true
+  have master (i : Ax) (hi : i∈«D».axes) (σ : Site) (hσ : σ∈«D».sites i) :
+      ContMDiff (IM n) (IM N) ∞ (fun x => «D».cutoff σ x • axis i x) :=
     (cut i hi σ hσ).smul (columns (receive i))
   have charge (o) (g) (i : Fin (scheme o g).count) :
       ContMDiff (IM n) (IM N) ∞ (fun x => ((mat.partition o g x*mat.amplitude o x)*(mat.scheme o g).weight i) •
@@ -785,10 +829,10 @@ theorem terminal_installed_map_on_priced_atlas (T : TerminalFourierData Reg Res 
     exact (terminal_scalar_remainder_smooth (scheme o g) _ _ _ _ _ _ _
       (partReg o g) (ampReg o) (leftReg o) (rightReg o) (angReg o) (shiftReg o g) (stepReg o g)
       a ha).contDiffAt (a.open_target.mem_nhds (a.map_source loc))
-  obtain ⟨hU,hNew,eqU,read⟩ := terminal_installation_of_physical_materials T D ref axis mat Fpre s μ C Freg Finj
+  obtain ⟨hU,hNew,eqU,read⟩ := terminal_installation_of_physical_materials T «D» ref axis mat Fpre s μ C Freg Finj
     slow cosReg sinReg master angReg charge copies
   obtain ⟨hStrong,hTangent⟩ := terminalReceiverPositions_contMDiff mat Fpre s μ C Freg Finj angReg charge copies
-  refine ⟨terminalMainPhysical_contMDiff T D ref axis s μ slow cosReg sinReg master,hStrong,hTangent,hNew,eqU,?_⟩
+  refine ⟨terminalMainPhysical_contMDiff T «D» ref axis s μ slow cosReg sinReg master,hStrong,hTangent,hNew,eqU,?_⟩
   intro Idx patch start grade inv w valid scales oldBills plans partition sh st cover
   have localRead (a : Idx) : ∀ y∈(w a).domain,
       (Fnew-Fpre) (inv a ((w a).point y))=((w a).scale:ℝ) • (w a).Z y := by
@@ -796,12 +840,12 @@ theorem terminal_installed_map_on_priced_atlas (T : TerminalFourierData Reg Res 
     exact (read (w a) (e (patch a)) (U (patch a)) (he _) (opened _) (target _)
       (valid a).openDomain (valid a).material (scales a).1 (scales a).2.1 (scales a).2.2 rfl
       (fun _ _ i _ => terminalNamedAxis_norm _ _) (fun _ _ => rfl) (valid a).actualLift
-      (terminal_carried_material_reads T D L receive pay phase strength scheme part shift step slow phaseReg
+      (terminal_carried_material_reads T «D» L receive pay phase strength scheme part shift step slow phaseReg
         shiftReg stepReg (e (patch a)) (he _) (U (patch a)) (target _) Fpre (start a)
         (plans a) (partition a) (sh a) (st a))).1
   have profiles (a : Idx) := buy (patch a) (w a) (grade a)
-    (funext (terminalLabelAngle_chart T D L receive (inv a)))
-    (funext (terminalEventRead_data T D L receive (inv a)))
+    (funext (terminalLabelAngle_chart T «D» L receive (inv a)))
+    (funext (terminalEventRead_data T «D» L receive (inv a)))
     (oldBills a).1 (oldBills a).2.1 (oldBills a).2.2 (valid a)
   have estimates := terminalDisplacement_low_order_on_cover M₁ M₂ M₃ (Fnew-Fpre) s μ μnn μshort w
     (fun a => e (patch a)) (fun a => (scales a).1) (fun a => (scales a).2.1)
@@ -822,15 +866,14 @@ open Incidence.PhysicalRegister Incidence.FundedBaseline Incidence.SharpBaseline
 open Installation.ElectedHarmonics Stress
 open scoped AtlasParameterInstances
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M]
-  [IsManifold (IM n) ∞ M] [CompactSpace M] {pos : 0<n} (D : NativeInventory (IM n) M n pos)
+  [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M] [CompactSpace M] {pos : 0<n} («D» : NativeInventory 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) M n pos)
   {Ord : Type*} {Nmin : Fin 2 → ℕ}
-local notation "PayAxis" => Fin (D.beforePulse+1)
-local notation "PaySite" => RetainedSite n (D.beforePulse+1)
+local notation "PayAxis" => Fin («D».beforePulse+1)
+local notation "PaySite" => RetainedSite n («D».beforePulse+1)
 local notation "PayGroup" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- In the original two-copy registration the same global private
@@ -838,17 +881,17 @@ potentials work in *all* charts. The nontrivial choices are the
 directed old pair, the unordered primary triple, and the receiver's
 private step. Changing the chart or center never reelects these fields. -/
 theorem native_registered_copy_potentials (z : NativeInteger n pos Nmin) (choices : MasterChoices n)
-    (raw : D.Inputs → M → ℝ) (smooth : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (raw : «D».Inputs → M → ℝ) (smooth : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
     (H : SlowDebit.FourPartData Ord (OldLabel n) PayAxis (PublicMode n) PaySite (Eu n))
     (ε : ℝ) (pieces : PayGroup → Fin 2 → M → ℝ) :
     ∀ (o : MainPacket.Event (Label H) N) (c : Fin 2), ∃ step₀ step₁ : M → ℝ,
       ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ step₀ ∧ ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ step₁ ∧
       ∀ (pull : Eu n → M) (x : Eu n),
-        let plan := nativeInvoicePlan (N:=N) D z choices raw pull ε pieces H
+        let plan := nativeInvoicePlan (N:=N) «D» z choices raw pull ε pieces H
         plan.shiftFirst o c x=fderiv ℝ (step₀ ∘ pull) x ∧ plan.stepFirst o c x=fderiv ℝ (step₁ ∘ pull) x := by
   classical
-  let G := characterPhysicalFields (Iso:=Fin D.ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
-  have hg (i : PhysicalVertices n (Fin D.ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
+  let G := characterPhysicalFields (Iso:=Fin «D».ordinaryCount) (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j))
+  have hg (i : PhysicalVertices n (Fin «D».ordinaryCount)) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (G i) :=
     linearMaterialPotential_smooth _ _ (fun j => smooth (.inl j))
   let nul := fun _ : M => (0:ℝ)
   have zn : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ nul := contMDiff_const
@@ -861,8 +904,8 @@ theorem native_registered_copy_potentials (z : NativeInteger n pos Nmin) (choice
     rcases o with ⟨⟨a,h⟩,tag⟩
     cases a with
     | inl i => exact ⟨nul,nul,zn,zn,fun pull x => ⟨dz pull x,dz pull x⟩⟩
-    | inr a => exact ⟨nul,invoicePrivate D G a c 1,zn,
-        linearMaterialPotential_smooth _ _ (fun j => hg (.inr ((invoiceCopyGroup D a).1,j))),
+    | inr a => exact ⟨nul,invoicePrivate «D» G a c 1,zn,
+        linearMaterialPotential_smooth _ _ (fun j => hg (.inr ((invoiceCopyGroup «D» a).1,j))),
         fun pull x => ⟨dz pull x,rfl⟩⟩
   | inl o =>
     rcases o with ⟨⟨⟨a,h⟩,⟨b,k⟩⟩,tag⟩
@@ -873,42 +916,46 @@ theorem native_registered_copy_potentials (z : NativeInteger n pos Nmin) (choice
       | inl b =>
         by_cases eqn : a.val=b.val
         · refine ⟨nul,nul,zn,zn,fun pull x => ⟨?_,dz pull x⟩⟩
-          change residualShift D G pull a.val b.val x=_
+          change residualShift «D» G pull a.val b.val x=_
           simpa only [residualShift,dif_pos eqn] using dz pull x
         · let pair : DistinctOldPair (OldLine n) := ⟨(a.val,b.val),eqn⟩
           let id := retainedPairPoint (oldRetainedLines n pos) pair
           refine ⟨G (.inl (.inr (.inl id))),nul,hg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
-          change residualShift D G pull a.val b.val x=_
+          change residualShift «D» G pull a.val b.val x=_
           simp only [residualShift,dif_neg eqn,id,pair]
     | inr a =>
       cases b with
       | inl b => exact ⟨nul,nul,zn,zn,fun pull x => ⟨dz pull x,dz pull x⟩⟩
       | inr b =>
         let bank := a.2.2.1.val.1
-        let i := invoicePrimary D a
-        let j := invoicePrimary D b
+        let i := invoicePrimary «D» a
+        let j := invoicePrimary «D» b
         let priv (t : Triples n) := CoupledQuint.bankPotential G bank (DirectedMasterFunding.donor t)
         have reg (t : Triples n) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (priv t) :=
           linearMaterialPotential_smooth _ _ (fun s => hg (.inr (bank,s)))
-        by_cases lt : i<j
+        by_cases lt : i < j
         · refine ⟨priv (⟨(i,j),lt⟩,c),nul,reg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
-          change primaryPairShift bank i j c (fun b t => registeredPrivate D G pull b t x)=_
+          change primaryPairShift bank i j c (fun b t => registeredPrivate «D» G pull b t x)=_
           simp only [primaryPairShift,dif_pos lt,registeredPrivate,priv]
-        by_cases gt : j<i
+        by_cases gt : j < i
         · refine ⟨priv (⟨(j,i),gt⟩,c),nul,reg _,zn,fun pull x => ⟨?_,dz pull x⟩⟩
-          change primaryPairShift bank i j c (fun b t => registeredPrivate D G pull b t x)=_
+          change primaryPairShift bank i j c (fun b t => registeredPrivate «D» G pull b t x)=_
           simp only [primaryPairShift,dif_neg lt,dif_pos gt,registeredPrivate,priv]
         · refine ⟨nul,nul,zn,zn,fun pull x => ⟨?_,dz pull x⟩⟩
-          change primaryPairShift bank i j c (fun b t => registeredPrivate D G pull b t x)=_
+          change primaryPairShift bank i j c (fun b t => registeredPrivate «D» G pull b t x)=_
           simpa only [primaryPairShift,dif_neg lt,dif_neg gt] using dz pull x
 
 end RegisteredCopies
 
 section Height
 
+open scoped Bundle
+-- The history estimate measures the source tangent norm in the prescribed metric.
+attribute [local instance 2200] finiteInstallationRiemannianTangentNorm
+
 variable {n m k : ℕ} {Reg Res Ord Ax Mode Site Donor Copy M : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [T2Space M] [CompactSpace M]
-  [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- Apply the height margin to the literal installed map. Physical
@@ -924,16 +971,16 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
     let distG := fun x y : M => (riemannianEDist (IM n) x y).toReal
     ∃ cb>0, ∃ db>0, ∀ a Kpre Kterm : ℝ, 0<a → 0≤Kpre → 0≤Kterm →
     ∃ AEmb>0, ∀ {Idx : Type*} (e : Idx → OpenPartialHomeomorph M (Eu n))
-      (T : TerminalFourierData Reg Res Mode M W) (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+      (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M)
       (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
-      (mat : TerminalReceiverMaterials (physicalTerminalLabels D) Donor Copy M n (criticalDim n) (criticalDim n))
-      (w : Idx → Window Reg (physicalTerminalLabels D) Donor Copy n (criticalDim n) (criticalDim n))
+      (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n))
+      (w : Idx → Window Reg (physicalTerminalLabels «D») Donor Copy n (criticalDim n) (criticalDim n))
       (u : M → Eu (2*n-1)) (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k)
       (r : Fin m → FinalScale) (slope : Fin m → ℝ) (rp : FinalScale) (up A C : ℝ)
       (r₀ s : FinalScale) (μ : ℝ), 0<A → A<AEmb → (r₀:ℝ)≤1 → (s:ℝ)≤r₀ → 0≤μ → μ≤A →
       let F₀ := initialCriticalGraph hn δ u b
       let Fpre := (realize (n:=n) data cols F₀ r slope rp up (m+1)).F
-      let Fnew := terminalInstalledMap T D (fun x => terminalWeakReader (L x))
+      let Fnew := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
         (fun i x => terminalNamedAxis (L x) (receive i)) mat Fpre s μ C
       (∀ l, e l∈IsManifold.maximalAtlas (IM n) ∞ M) →
       (∀ l, MapsTo (w l).point (w l).observations (e l).target) →
@@ -951,7 +998,7 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
         ‖fderiv ℝ ((Fnew-Fpre) ∘ ((e l).symm : Eu n → M)) ((w l).point y)‖≤μ*Kterm) →
       (∀ x, ‖Fnew x-F₀ x‖≤(Kpre+Kterm)*A*(r₀:ℝ)) ∧
       (∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) (Fnew-F₀) x‖≤(2/a)*(Kpre+Kterm)*A) ∧
-      Reference.Draft.heightMargins Fnew distG (cb/2) (db/2) ∧ IsClosedEmbedding Fnew := by
+      Reference.Draft.heightMargins Fnew distG (cb/2) (db/2) ∧ Topology.IsClosedEmbedding Fnew := by
   letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distG
   obtain ⟨cb,hcb,db,hdb,pay⟩ := exists_uniform_global_terminal_embedding (m:=m) (k:=k) hn g b hb hinj hder δ hδ
@@ -959,7 +1006,7 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
   intro a Kpre Kterm ha hpre hterm
   obtain ⟨AEmb,hAEmb,accept⟩ := pay a Kpre Kterm ha hpre hterm
   refine ⟨AEmb,hAEmb,?_⟩
-  intro Idx e T D L receive mat w u data cols r slope rp up A C r₀ s μ hA low R S hnμ hμ
+  intro Idx e T «D» L receive mat w u data cols r slope rp up A C r₀ s μ hA low R S hnμ hμ
     F₀ Fpre Fnew charts targets cover hF₀ hFpre hFnew half lower preV preD termV termD
   let patch := fun l => (w l).point '' (w l).observations
   have inside (l : Idx) : patch l⊆(e l).target := by
@@ -974,10 +1021,8 @@ theorem terminal_installed_map_height (hn : 7≤n) (g : Reference.Draft.Metric n
     preV (fun l z hz => by rcases hz with ⟨y,hy,rfl⟩; exact preD l y hy) termV
     (fun l z hz => by rcases hz with ⟨y,hy,rfl⟩; exact termD l y hy)
   have same : Fpre+(Fnew-Fpre)=Fnew := by abel
-  change (∀ x, ‖(Fpre+(Fnew-Fpre)) x-F₀ x‖≤_) ∧
-    (∀ x, ‖mfderiv (IM n) (IM (criticalDim n)) ((Fpre+(Fnew-Fpre))-F₀) x‖≤_) ∧
-    Reference.Draft.heightMargins (Fpre+(Fnew-Fpre)) distG _ _ ∧ IsClosedEmbedding (Fpre+(Fnew-Fpre)) at result
-  simpa only [same] using result
+  rw [← same]
+  exact result
 
 end Height
 end CriticalEmbedding.Endpoint
