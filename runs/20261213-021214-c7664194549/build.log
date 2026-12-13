@@ -1,0 +1,96 @@
+$ lake build CriticalEmbedding.ThirdBatch06.FrozenChecks
+[exit=0 duration=15.56s]
+⚠ [1709/1711] Built CriticalEmbedding.ThirdBatch06.CubicWitness (3.3s)
+warning: CriticalEmbedding/ThirdBatch06/CubicWitness.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/CubicWitness.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/CubicWitness.lean: imports `Mathlib.LinearAlgebra.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch06/CubicWitness.lean:87:8: Try this:
+  [apply] abel_nf
+✔ [1710/1711] Built CriticalEmbedding.ThirdBatch06.FrozenWitness (3.5s)
+⚠ [1711/1711] Built CriticalEmbedding.ThirdBatch06.FrozenChecks (5.3s)
+warning: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:7:0: CriticalEmbedding.ThirdBatch06.frozenWeightedWitness.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) : J → K
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:8:0: CriticalEmbedding.ThirdBatch06.frozenWitnessDirection.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) : Submodule K (ρ → S)
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:9:0: CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) :
+  have T := weightedReadings (fun j => q j ∘ₗ F.ker.subtype) fun j => w j ((F.compLeft ρ) A);
+  (∀ (d : ρ → ↥F.ker),
+      frozenWeightedWitness F q w (A + (F.ker.subtype.compLeft ρ) d) = frozenWeightedWitness F q w A + T d) ∧
+    {B | (F.compLeft ρ) B = (F.compLeft ρ) A ∧ frozenWeightedWitness F q w B = frozenWeightedWitness F q w A} =
+      (fun h => A + h) '' ↑(frozenWitnessDirection F q w A)
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:10:0: CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {S : Type u_2}
+  {Y : Type u_3} {ρ : Type u_4} {J : Type u_5} [Field K] [AddCommGroup S] [Module K S] [AddCommGroup Y] [Module K Y]
+  [Fintype ρ] [FiniteDimensional K S] (F : S →ₗ[K] Y) (q : J → Module.Dual K S)
+  (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S) :
+  have T := weightedReadings (fun j => q j ∘ₗ F.ker.subtype) fun j => w j ((F.compLeft ρ) A);
+  Module.finrank K ↥(frozenWitnessDirection F q w A) + Module.finrank K ↥T.range +
+      Fintype.card ρ * Module.finrank K ↥F.range =
+    Fintype.card ρ * Module.finrank K S
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:12:0: 'CriticalEmbedding.ThirdBatch06.frozenWeightedWitness' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:13:0: 'CriticalEmbedding.ThirdBatch06.frozenWitnessDirection' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:14:0: 'CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/ThirdBatch06/FrozenChecks.lean:15:0: 'CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1711 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.29s]
+@CriticalEmbedding.ThirdBatch06.frozenWeightedWitness : {K : Type u_1} →
+  {S : Type u_2} →
+    {Y : Type u_3} →
+      {ρ : Type u_4} →
+        {J : Type u_5} →
+          [inst : Field K] →
+            [inst_1 : AddCommGroup S] →
+              [inst_2 : Module K S] →
+                [inst_3 : AddCommGroup Y] →
+                  [inst_4 : Module K Y] →
+                    (S →ₗ[K] Y) → (J → Module.Dual K S) → (J → (ρ → Y) → Module.Dual K (ρ → K)) → (ρ → S) → J → K
+'CriticalEmbedding.ThirdBatch06.frozenWeightedWitness' depends on axioms: [propext, Quot.sound]
+@CriticalEmbedding.ThirdBatch06.frozenWitnessDirection : {K : Type u_1} →
+  {S : Type u_2} →
+    {Y : Type u_3} →
+      {ρ : Type u_4} →
+        {J : Type u_5} →
+          [inst : Field K] →
+            [inst_1 : AddCommGroup S] →
+              [inst_2 : Module K S] →
+                [inst_3 : AddCommGroup Y] →
+                  [inst_4 : Module K Y] →
+                    (S →ₗ[K] Y) →
+                      (J → Module.Dual K S) → (J → (ρ → Y) → Module.Dual K (ρ → K)) → (ρ → S) → Submodule K (ρ → S)
+'CriticalEmbedding.ThirdBatch06.frozenWitnessDirection' depends on axioms: [propext, Quot.sound]
+@CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber : ∀ {K : Type u_1} {S : Type u_2} {Y : Type u_3} {ρ : Type u_4}
+  {J : Type u_5} [inst : Field K] [inst_1 : AddCommGroup S] [inst_2 : Module K S] [inst_3 : AddCommGroup Y]
+  [inst_4 : Module K Y] (F : S →ₗ[K] Y) (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S),
+  have T :=
+    CriticalEmbedding.ThirdBatch06.weightedReadings (fun j => q j ∘ₗ F.ker.subtype) fun j => w j ((F.compLeft ρ) A);
+  (∀ (d : ρ → ↥F.ker),
+      CriticalEmbedding.ThirdBatch06.frozenWeightedWitness F q w (A + (F.ker.subtype.compLeft ρ) d) =
+        CriticalEmbedding.ThirdBatch06.frozenWeightedWitness F q w A + T d) ∧
+    {B |
+        (F.compLeft ρ) B = (F.compLeft ρ) A ∧
+          CriticalEmbedding.ThirdBatch06.frozenWeightedWitness F q w B =
+            CriticalEmbedding.ThirdBatch06.frozenWeightedWitness F q w A} =
+      (fun h => A + h) '' ↑(CriticalEmbedding.ThirdBatch06.frozenWitnessDirection F q w A)
+'CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank : ∀ {K : Type u_1} {S : Type u_2} {Y : Type u_3}
+  {ρ : Type u_4} {J : Type u_5} [inst : Field K] [inst_1 : AddCommGroup S] [inst_2 : Module K S]
+  [inst_3 : AddCommGroup Y] [inst_4 : Module K Y] [inst_5 : Fintype ρ] [FiniteDimensional K S] (F : S →ₗ[K] Y)
+  (q : J → Module.Dual K S) (w : J → (ρ → Y) → Module.Dual K (ρ → K)) (A : ρ → S),
+  have T :=
+    CriticalEmbedding.ThirdBatch06.weightedReadings (fun j => q j ∘ₗ F.ker.subtype) fun j => w j ((F.compLeft ρ) A);
+  Module.finrank K ↥(CriticalEmbedding.ThirdBatch06.frozenWitnessDirection F q w A) + Module.finrank K ↥T.range +
+      Fintype.card ρ * Module.finrank K ↥F.range =
+    Fintype.card ρ * Module.finrank K S
+'CriticalEmbedding.ThirdBatch06.frozenWitnessJointFiber_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
