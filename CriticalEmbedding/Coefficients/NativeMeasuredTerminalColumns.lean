@@ -88,7 +88,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -101,9 +101,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -149,7 +149,7 @@ local notation "prior" => st bCount
 local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
-local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
+local notation:max "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
   ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (st j).F)
 local notation "errs" => ActualMetricHistory.stageError moves rows slope
@@ -183,9 +183,9 @@ local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (crit
 local notation "pull" i => ((atlas.chart i).symm : Model → M)
 local notation "chartBill" i => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
   (terminalDebitChartData H₁ (pull i))
-local notation "startAt" i win fund rad => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
+local notation:max "startAt" i:arg win:arg fund:arg rad:arg => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
   (pull i) win fund rad
-local notation "workAt" i win fund rad => withNativeTangentLift
+local notation:max "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
   (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
@@ -196,16 +196,16 @@ variable (U : PrefixChartCollars atlas bCount)
 local notation "Pheight" => criticalHeightReadout n h₇
 local notation "path" => nativeInstalledHistory innerData paid physical width α pulseWidth αp Fout
 
-local notation "Receipt" i J U₀ init history lead tail =>
+local notation:max "Receipt" i:arg J:arg U₀:arg init:arg history:arg lead:arg tail:arg =>
   ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=materialRawDecode q)
     (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
 
 variable (J : ℕ) (charge fund cap τ : ℝ)
-local notation "prepared" i y start => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
+local notation:max "prepared" i:arg y:arg start:arg => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
   y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
-local notation "funded" i y start => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
+local notation:max "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
 
 
 open SignedPencils.P04 Installation.TerminalShapeBudget
@@ -220,7 +220,7 @@ local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.
 local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+local notation:max "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 local notation "critValid" => (critical_history_valid «D» h₇ innerData columns u height s).mpr valid
 local notation "critDoors" => (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp).mpr doors
@@ -260,12 +260,12 @@ def OriginalPolarInitialNormalsAt (i : «ι») (a : M) (center : Model) (start :
     (∀ k,frame.kind k=.ordinary → 0≤frame.cutoff k y ∧ frame.cutoff k y≤1) ∧
     fderiv ℝ F y=fderiv ℝ (w.old+w.Z) y
 
-local notation "shapeFit" i a j charge tol price η late => ElectedShapeChartRoom
+local notation:max "shapeFit" i:arg a:arg j:arg charge:arg tol:arg price:arg η:arg late:arg => ElectedShapeChartRoom
   («D»:=«D») (seed:=seed) (spray:=spray) (q:=materialRawDecode q)
   (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (h:=qFrame)
   material (atlas.chart i) rawSmooth j (coreAt a) (roomAt a) charge tol strength price η late
 
-local notation "lowFit" prices threshold reader => TwoColumnRoom (n:=n) (d:=criticalDim n)
+local notation:max "lowFit" prices:arg threshold:arg reader:arg => TwoColumnRoom (n:=n) (d:=criticalDim n)
   (p:=criticalDim n) (q:=qFrame) (Reg:=Register n) (Lab:=Cells)
   (Donor:=Fin bCount) (Copy:=Fin 2) prices threshold reader
 

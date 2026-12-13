@@ -69,7 +69,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
 local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
-local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation:max "angles₀" s:arg x:arg => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
 open Endpoint SignedPencils.P04
@@ -117,7 +117,7 @@ variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
 local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
-local notation "fullFrame" inv point => recipeTerminalFrame names data₁ fraction inv point
+local notation:max "fullFrame" inv:arg point:arg => recipeTerminalFrame names data₁ fraction inv point
   (fun y => carried (inv (point y))) pulseVector
 
 local notation "ord₄" => (materialPulseInterval 4).2.1.le
@@ -141,7 +141,7 @@ local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C 
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 local notation "decode₀" => materialRawDecode (n := n) parameter
 local notation "preCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse
-local notation "obs" b c j s anchor =>
+local notation:max "obs" b:arg c:arg j:arg s:arg anchor:arg =>
   centeredShapeObservation b «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField spray parameter c
     data₁ graphCols graph₀ prior graphValid preCarry rp j s anchor
 
@@ -266,9 +266,9 @@ theorem elected_model_observation_germ (j : Fibre ≃ₗ[ℝ] SymmetricSquare Mo
 local notation "Y" => StressCoordinateModel n
 local notation "Paid" => CriticalEmbedding.E («D».beforePulse+1)
 local notation "Φ" => masterSlowMap (fundedTorusAxis n) raw
-local notation "O₀" b c => originalHistoryPacket b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "O₀" b:arg c:arg => originalHistoryPacket b «D» raw z m ρ sf θ d ds ε δ C code
   materialRad baseField spray parameter c data₁ graphCols graph₀ prior graphValid preCarry rp
-local notation "join₀" j b c =>
+local notation:max "join₀" j:arg b:arg c:arg =>
   joinPacketOperators (P₀ := Paid) (W₀ := Amb) (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
 
 /-- Exact angular read and error estimate on the kernel of the physical
@@ -1000,7 +1000,7 @@ local notation "MovingMark" => MovingOriginalStressMarks «D» raw z m ρ sf θ 
   (f:=f) (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) materialRad baseField
 local notation "CoreMark" => PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)
 
-local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation:max "fullAt" j:arg b:arg c:arg pt:arg s:arg y:arg hy:arg P:arg A:arg L:arg => ElectedFullJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -1008,7 +1008,7 @@ local notation "fullAt" j b c pt s y hy P A L => ElectedFullJetReadAt («D»:=«
       (names:=names) (S:=S) (basis:=basis)
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) j b c pt s y hy P A L
-local notation "paidAt" j b c pt s y hy e k => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+local notation:max "paidAt" j:arg b:arg c:arg pt:arg s:arg y:arg hy:arg e:arg k:arg => ElectedPricedJetReadAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)

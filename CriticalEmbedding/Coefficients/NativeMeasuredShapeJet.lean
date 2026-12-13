@@ -91,7 +91,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -104,9 +104,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -118,7 +118,7 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
 
 local notation "H₁" => Hdebit ε ratios rp rt strength
 local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
-local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "physicalGraphₜ" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Th" t => Tread B spray q t
 local notation "priceRead" => (∀ τ : M → Time,
   (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
@@ -149,10 +149,10 @@ local notation "rows" => historyDebit (n := n) innerData columns initial width �
 local notation "slope" => historySlope α αp
 local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
 local notation "prior" => st bCount
-local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
-local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
+local notation "pulseSpeedₜ" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
+local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulseSpeedₜ x))
 local notation "table" => Th time
-local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
+local notation:max "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
   ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (st j).F)
 local notation "errs" => ActualMetricHistory.stageError moves rows slope
@@ -167,14 +167,14 @@ variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
 
 local notation "ψ" => originalPaidCopyWeight core copies
 local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
-local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (pulseSpeedₜ x).val)
 local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
   table lastLift paidPhase paidStrength
 
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
-local notation "paid" => criticalHistoryColumns «D» h₇ columns
-local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
+local notation "historyColumnsₜ" => criticalHistoryColumns «D» h₇ columns
+local notation "pre" => historyMap (n := n) innerData historyColumnsₜ physicalGraphₜ width α pulseWidth αp (bCount+1)
 local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
   (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
@@ -186,9 +186,9 @@ local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (crit
 local notation "pull" i => ((atlas.chart i).symm : Model → M)
 local notation "chartBill" i => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
   (terminalDebitChartData H₁ (pull i))
-local notation "startAt" i win fund rad => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
+local notation:max "startAt" i:arg win:arg fund:arg rad:arg => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
   (pull i) win fund rad
-local notation "workAt" i win fund rad => withNativeTangentLift
+local notation:max "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
   (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
@@ -197,18 +197,18 @@ local notation "workAt" i win fund rad => withNativeTangentLift
 variable {atlas}
 variable (U : PrefixChartCollars atlas bCount)
 local notation "Pheight" => criticalHeightReadout n h₇
-local notation "path" => nativeInstalledHistory innerData paid physical width α pulseWidth αp Fout
+local notation "path" => nativeInstalledHistory innerData historyColumnsₜ physicalGraphₜ width α pulseWidth αp Fout
 
-local notation "Receipt" i J U₀ init history lead tail =>
+local notation:max "Receipt" i:arg J:arg U₀:arg init:arg history:arg lead:arg tail:arg =>
   ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
     (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=materialRawDecode q)
     (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
 
 variable (J : ℕ) (charge fund cap τ : ℝ)
-local notation "prepared" i y start => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
+local notation:max "prepared" i:arg y:arg start:arg => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
   y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
-local notation "funded" i y start => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
+local notation:max "funded" i:arg y:arg start:arg => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
 
 
 open SignedPencils.P04 Installation.TerminalShapeBudget
@@ -223,7 +223,7 @@ local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.
 local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+local notation:max "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 local notation "critValid" => (critical_history_valid «D» h₇ innerData columns u height s).mpr valid
 local notation "critDoors" => (critical_history_doors «D» h₇ innerData columns u height s width α pulseWidth αp).mpr doors
@@ -247,9 +247,9 @@ def OriginalPolarShapeJetAt (i : «ι») (a : M) (center : Model) (start : Local
     (terminalHeldStrength frame w.C)
   let model := terminalModelShape material w frame
   ∀ y∈V,DifferentiableAt ℝ shape y ∧ DifferentiableAt ℝ model y ∧
-    _root_.dist (physicalShapeJetAt shape y) (physicalShapeJetAt model y)<radius/2 ∧
-    ∀ target : Shape × (Model →L[ℝ] Shape),_root_.dist (physicalShapeJetAt model y) target≤radius/4 →
-      _root_.dist (physicalShapeJetAt shape y) target<3*radius/4
+    _root_.Dist.dist (physicalShapeJetAt shape y) (physicalShapeJetAt model y)<radius/2 ∧
+    ∀ target : Shape × (Model →L[ℝ] Shape),_root_.Dist.dist (physicalShapeJetAt model y) target≤radius/4 →
+      _root_.Dist.dist (physicalShapeJetAt shape y) target<3*radius/4
 
 include hh in
 /-- Spend the elected room of the original numerical table, using
@@ -340,7 +340,7 @@ def originalPolarTerminalModel (i : «ι») (a : M) (center : Model) : Model→S
     (frame.model strength point y+readTensor (frame.reader strength y)
       (packetAcceleration packet center terminalWidth y))
 
-local notation "originalModel" i a center =>
+local notation:max "originalModel" i:arg a:arg center:arg =>
   originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (terminalWidth:=terminalWidth) material i a center
 
@@ -401,7 +401,7 @@ variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre
 local notation "Shape₀" => Fibre→L[ℝ] CriticalEmbedding.E qFrame
 local notation "Paid₀" => CriticalEmbedding.E (bCount+1)
 local notation "Phi₀" => masterSlowMap (fundedTorusAxis n) raw
-local notation "model₀" i a center =>
+local notation:max "model₀" i:arg a:arg center:arg =>
   originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (terminalWidth:=terminalWidth) tensor i a center
 
@@ -422,11 +422,11 @@ def originalPolarFastOperator (basis₀ : Module.Basis (Fin n) ℝ Model) (c a :
   let angular := join.comp ((fderiv ℝ (packet u₀) angle).comp (fderiv ℝ phase u₀))
   (ContinuousLinearMap.compL ℝ Fibre (Paid₀×Amb) (CriticalEmbedding.E qFrame) carrier).comp angular
 
-local notation "fast₀" basis₀ c a center y =>
+local notation:max "fast₀" basis₀:arg c:arg a:arg center:arg y:arg =>
   originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (terminalWidth:=terminalWidth) tensor basis₀ c a center y
 
-local notation "fullAt₀" basis₀ c a center y hy P V L =>
+local notation:max "fullAt₀" basis₀:arg c:arg a:arg center:arg y:arg hy:arg P:arg V:arg L:arg =>
   ElectedFullOperatorAt («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
     (σ:=χ) (strength:=strength) (weight:=weight) (u:=u) (height:=physicalHeight) (h₀:=s)
@@ -446,7 +446,7 @@ theorem funded_terminal_model_operator_distance (basis₀ : Module.Basis (Fin n)
     (hy : center+(terminalWidth:ℝ) • y∈(extChartAt IM c).target) (P valuePrice framePrice : ℝ)
     (full : fullAt₀ basis₀ c a center y hy P valuePrice framePrice) :
     let w := workingShapeWindow (funded i center start) V K
-    _root_.dist (physicalShapeJetAt (terminalModelShape tensor w (actualFrame a i w)) y)
+    _root_.Dist.dist (physicalShapeJetAt (terminalModelShape tensor w (actualFrame a i w)) y)
       (model₀ i a center y,fast₀ basis₀ c a center y) ≤
       completePacketOutputBound bCount ((2*n-1)-n) *
         (P*((terminalWidth:ℝ)+(terminalWidth:ℝ)/(pulseWidth:ℝ))+
@@ -464,8 +464,8 @@ theorem funded_terminal_model_operator_distance (basis₀ : Module.Basis (Fin n)
         (P*((terminalWidth:ℝ)+(terminalWidth:ℝ)/(pulseWidth:ℝ))+
           (terminalWidth:ℝ)*framePrice*valuePrice) := by
     simpa only [ElectedFullOperatorAt,originalPolarTerminalModel,originalPolarFastOperator,inv_eq] using full
-  change max (_root_.dist (model₀ i a center y) (model₀ i a center y))
-    (_root_.dist (fderiv ℝ (model₀ i a center) y) (fast₀ basis₀ c a center y)) ≤ _
+  change max (_root_.Dist.dist (model₀ i a center y) (model₀ i a center y))
+    (_root_.Dist.dist (fderiv ℝ (model₀ i a center) y) (fast₀ basis₀ c a center y)) ≤ _
   rw [dist_self,dist_eq_norm,max_eq_right (norm_nonneg _)]
   exact bound
 
@@ -496,7 +496,7 @@ theorem OriginalPolarShapeJetAt.frozen_target
       (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
     y∈V →
       DifferentiableAt ℝ shape y ∧
-      _root_.dist (physicalShapeJetAt shape y) (model₀ i a center y,fast₀ basis₀ c a center y)<3*radius/4 := by
+      _root_.Dist.dist (physicalShapeJetAt shape y) (model₀ i a center y,fast₀ basis₀ c a center y)<3*radius/4 := by
   intro w₀ V w frame shape inside
   have actual := real y inside
   have model_distance := funded_terminal_model_operator_distance (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors)
@@ -549,7 +549,7 @@ theorem funded_polar_complete_target
           let shape := physicalMaterialShapeRow tensor w.μ
             (nativePosition (Fout ∘ (pull i)) (center i) terminalWidth)
             (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
-          _root_.dist (physicalShapeJetAt (terminalModelShape tensor w frame) y)
+          _root_.Dist.dist (physicalShapeJetAt (terminalModelShape tensor w frame) y)
             (model₀ i a (center i) y,fast₀ basis₀ (chart i) a (center i) y)≤fee ∧
           ∀ radius : ℝ,
             OriginalPolarShapeJetAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
@@ -558,7 +558,7 @@ theorem funded_polar_complete_target
               tensor i a (center i) start radius →
             fee≤radius/4 →
             DifferentiableAt ℝ shape y ∧
-              _root_.dist (physicalShapeJetAt shape y)
+              _root_.Dist.dist (physicalShapeJetAt shape y)
                 (model₀ i a (center i) y,fast₀ basis₀ (chart i) a (center i) y)<3*radius/4 := by
   obtain ⟨a,member,supply⟩ := funded_polar_material_operator_price
     («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
