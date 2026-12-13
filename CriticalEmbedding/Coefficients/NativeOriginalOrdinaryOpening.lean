@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeRightPairIndependence
 import CriticalEmbedding.Coefficients.NativeMovingGroupSchur
 import CriticalEmbedding.Coefficients.NativePencilOpening
 
@@ -187,18 +188,6 @@ local notation "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (w).1.1 
 local notation "Native" w:arg hx:arg => P.nativeStressAtMark b (w).1.1 (w).1.2 hx imm
 local notation "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
 local notation "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (w).1.1,(w).1.2) hx)
-
-theorem MaterialKernelPatch.RawSignedProgram.rightPair_independent
-    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (j : G) :
-    LinearIndependent ℝ (L.right j w) := by
-  let A : Cov →ₗ[ℝ] (Fin (finrank ℝ P.domain) → ℝ) :=
-    LinearMap.pi fun h => (P.cubicOperator b (mark₀ w) (finBasis ℝ P.domain h) (L.u j w)).toLinearMap
-  let idx (i : Fin 2) : G×Fin 2 := (j,i)
-  have inj : Injective idx := fun _ _ eq => congrArg Prod.snd eq
-  have rows := (L.physical w hw).choose_spec
-  have ind := rows.2.1.comp idx inj
-  have same : L.weakValues w ∘ idx=A ∘ L.right j w := funext fun i => rows.2.2.1 (j,i)
-  exact LinearIndependent.of_comp A (same ▸ ind)
 
 /-- The full physical meaning of an ordinary opening of one specified
 group and the two elected rows of left coefficients. -/
