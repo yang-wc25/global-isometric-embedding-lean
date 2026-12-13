@@ -927,6 +927,34 @@ private structure NormalMovedProduct {B : Type} [TopologicalSpace B]
     number v = (signs (CostalkFlagProducts.vertexPoint σ)).val →
     classOf _ k (atVertex mapOp σ) = v
 
+-- Convert the neighborhood pair to the flag region on an arbitrary
+-- carrier. The conversion needs neither the residual chart nor its inverse.
+section CarrierReadings
+variable {X P : TopCat.{0}} (τ : X ⟶ X) (G : Set P)
+  (N : NestedNormalFlags.Carrier τ P) (k : ℕ)
+
+private theorem normalCarrierAway
+    (away : ∀ m : ℕ, m ≠ k → IsZero (NormalChains.Group (neighborhoodPair G N.val.2) m)) :
+    ∀ m : ℕ, m ≠ k → IsZero (NormalChains.Group (NestedNormalFlags.region τ G N) m) :=
+  away
+
+local notation "τN" => SignedSubspaceChains.deck τ N.val.1 N.property
+variable (number : localGroup G N.val.2 k ≃+ ℤ) (signs : C(TopCat.of N.val.1,Sheet))
+  (prod₀ : NormalMovedProduct G N.val.2 k number τN signs)
+
+private def normalCarrierOperator :
+    Operator τN k (NestedNormalFlags.region τ G N) :=
+  prod₀.mapOp
+
+private theorem normalCarrierVertex
+    (v : TopCat.of N.val.1 → localGroup G N.val.2 k)
+    (read : ∀ w, number (v w) = (signs w).val)
+    (σ : Simplex (TopCat.of N.val.1) 0) :
+    classOf _ k (atVertex (normalCarrierOperator τ G N k number signs prod₀) σ) =
+      v (CostalkFlagProducts.vertexPoint σ) :=
+  prod₀.vertex σ (v (CostalkFlagProducts.vertexPoint σ)) (read (CostalkFlagProducts.vertexPoint σ))
+end CarrierReadings
+
 -- First compute the number and off-degree laws without a sheet.
 -- The sheet and its base map enter only through the final constructor.
 private structure NormalRectangleData {B : Type} [TopologicalSpace B]
@@ -1194,9 +1222,12 @@ local notation "roomProduct" => normalEnergyProduct (M := M) (n := n) (pos := po
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S i
 
+attribute [local reducible] AmbientBasis.nodes NestedNormalFlags.region neighborhoodPair
+
 include S in
 def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFull trueGood (carrier i)) :=
-  (roomProduct).mapOp
+  normalCarrierOperator (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct
 
 local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
@@ -1205,16 +1236,17 @@ attribute [local reducible] fullRoomOperator
 
 theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     let w := CostalkFlagProducts.vertexPoint σ
-    classOf _ cDim (atVertex (entry i) σ)=(prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩ := by
-  intro w
-  exact (roomProduct).vertex σ
-    ((prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩)
+    classOf _ cDim (atVertex (entry i) σ)=(prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩ :=
+  normalCarrierVertex (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct
+    (fun w : X₀ i => (prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩)
     (normalRoomSheetNumber (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i) σ
 
 theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
     IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  (roomData).rect.away k neq
+  normalCarrierAway (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull trueGood (carrier i) cDim (roomData).rect.away k neq
 
 theorem fullRoom_off (k : ℕ) (high : cDim<k) :
     IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
@@ -1229,20 +1261,30 @@ local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := cod
   hR hf hs metric hn inj η frames H
 local notation "nr" => (fun (j : Idx) (w : liftedRoom j) => nearZ j (π₀ j w) (Subtype.property w))
 
+section
+attribute [local reducible] AmbientBasis.nodes NestedNormalFlags.region neighborhoodPair
+attribute [local reducible] CostalkFlagProducts.Calibrated CostalkFlagProducts.value
+attribute [local irreducible] fullRoomOperator
+set_option backward.isDefEq.respectTransparency true
+
 theorem fullRoom_calibrated :
     CostalkFlagProducts.Calibrated deckFull trueGood foot cDim prim carrier nr entry :=
   fun i => fullEnergyRoom_vertex_read (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
 
 def fullRoom_edges (j : Idx) (ij : i≤j) : Comparison
     (upperEdge deckFull trueGood carrier entry ij) (lowerEdge deckFull trueGood carrier entry ij) :=
-  CostalkFlagProducts.edge deckFull trueGood foot cDim prim carrier nr entry
+  CostalkFlagProducts.edge (X := TopCat.of Lift) (P := TopCat.of remaining) (I := Idx)
+    deckFull trueGood foot cDim prim carrier nr entry
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S)
     (fullFlip_squared full μ) (fullFlip_free full μ) off i j ij
 
 include S in
 def fullEnergyNormalFiltration : (r : ℕ) → Stage deckFull trueGood carrier r (cDim+r) (parity r) :=
-  filtration deckFull trueGood carrier (fullFlip_squared full μ) (fullFlip_free full μ) entry
+  filtration (X := TopCat.of Lift) (M := TopCat.of remaining) (I := Idx) (c := cDim)
+    deckFull trueGood carrier (fullFlip_squared full μ) (fullFlip_free full μ) entry
     (fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S) off
+
+end
 
 /-- The actual sheet has a locally constant value in every containing
 relative neighborhood, including neighborhoods specified independently
