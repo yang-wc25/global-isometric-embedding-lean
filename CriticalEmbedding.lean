@@ -37158,6 +37158,363 @@ theorem registered_radial_frozen_test {site : Site} (B : FixedGaussianMaterial s
 
 #print axioms registered_radial_frozen_test
 
+section JointMaskedCheck
+open GlobalEmbedding.Upgrade
+
+/-- Pick a differentiation direction separately from the metric test.
+The symmetric product with the frequency kills exactly the first
+polarization and gives unit pairing with the second. -/
+theorem registered_joint_directions (ξ : StrongDual ℝ X) (b : Fin 2 → StrongDual ℝ X)
+    (nz : ξ ≠ 0) (ind : ∀ r s : ℝ, r • b 0 + s • b 1 = 0 → r = 0 ∧ s = 0) :
+    ∃ u v : X, ξ u = 1 ∧
+      (1/2:ℝ)*(ξ v * b 0 u + ξ u * b 0 v) = 0 ∧
+      (1/2:ℝ)*(ξ v * b 1 u + ξ u * b 1 v) = 1 := by
+  have unit (f : StrongDual ℝ X) (hf : f ≠ 0) : ∃ u, f u = 1 := by
+    have ex : ∃ u, f u ≠ 0 := by
+      by_contra! h
+      exact hf (ContinuousLinearMap.ext fun u => h u)
+    obtain ⟨u,hu⟩ := ex
+    exact ⟨(f u)⁻¹ • u,by rw [map_smul,smul_eq_mul,inv_mul_cancel₀ hu]⟩
+  obtain ⟨u,hu⟩ := unit ξ nz
+  obtain ⟨a,ha⟩ := unit (b 0) (by
+    intro h
+    exact one_ne_zero (ind 1 0 (by rw [one_smul,zero_smul,add_zero,h])).1)
+  obtain ⟨c,hc⟩ := unit ((-(b 1 a)) • b 0 + (1:ℝ) • b 1)
+    (fun h => one_ne_zero (ind _ _ h).2)
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul] at hc
+  let w := c - b 0 c • a
+  have wa : b 0 w = 0 := by simp [w,ha]
+  have wb : b 1 w = 1 := by
+    simp only [w,map_sub,map_smul,smul_eq_mul]
+    linear_combination hc
+  refine ⟨u,(2:ℝ) • w - ξ w • u,hu,?_,?_⟩ <;>
+    simp only [map_sub,map_smul,smul_eq_mul,hu,wa,wb] <;> ring
+
+#print axioms registered_joint_directions
+
+/-- Differentiating any frozen two-column field twice stays in its
+fixed span, even after the physical mask has been applied. -/
+private theorem registered_joint_frozen_pair (A B J K : Y) (a c s : X → ℝ)
+    (z u v : X) (sa : ContDiff ℝ ∞ a) (sc : ContDiff ℝ ∞ c) (ss : ContDiff ℝ ∞ s)
+    (sz : s z = 0) (su : fderiv ℝ s z u = 1)
+    (ja : inner ℝ J A = 0) (jb : inner ℝ J B = 0)
+    (σ : ℝ) (ka : σ⁻¹ * inner ℝ K A = 0) (kb : σ⁻¹ * inner ℝ K B = 1) :
+    let V := fun y => a y • (c y • A + (-s y) • B)
+    σ⁻¹ * (2*(inner ℝ K (fderiv ℝ V z u) +
+      inner ℝ J (fderiv ℝ (fderiv ℝ V) z v u))) = -(2*a z) := by
+  intro V
+  let p := fun y => a y * c y
+  let q := fun y => -(a y * s y)
+  have sp : ContDiff ℝ ∞ p := sa.mul sc
+  have sq : ContDiff ℝ ∞ q := (sa.mul ss).neg
+  have repr : V = registeredMovingPosition p q z A B 0 := by
+    funext y
+    simp only [V,p,q,registeredMovingPosition,ContinuousLinearMap.zero_apply,smul_zero,
+      add_zero,smul_add,smul_smul,mul_neg]
+  have sv : ContDiff ℝ ∞ V := sa.smul ((sc.smul contDiff_const).add (ss.neg.smul contDiff_const))
+  have dv (y : X) : fderiv ℝ V y u = fderiv ℝ p y u • A + fderiv ℝ q y u • B := by
+    rw [repr,(registered_moving_velocity p q z A B 0 sp sq).2]
+    simp
+  have dq : fderiv ℝ q z u = -a z := by
+    have d := (((sa.differentiable (by simp) z).hasFDerivAt.mul
+      (ss.differentiable (by simp) z).hasFDerivAt).neg).fderiv
+    rw [show fderiv ℝ q z = _ from d]
+    simp [sz,su]
+  have off : (fun y => inner ℝ J (fderiv ℝ V y u)) = (fun _ => (0:ℝ)) := by
+    funext y
+    rw [dv,inner_add_right,real_inner_smul_right,real_inner_smul_right,ja,jb]
+    ring
+  have dr := (sv.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have h : fderiv ℝ (fun y => inner ℝ J (fderiv ℝ V y u)) z v = 0 := by rw [off]; simp
+  rw [fderiv_inner_apply ℝ (differentiableAt_const J) (dr.clm_apply (differentiableAt_const u)),
+    fderiv_clm_apply dr (differentiableAt_const u)] at h
+  have second : inner ℝ J (fderiv ℝ (fderiv ℝ V) z v u) = 0 := by simpa using h
+  rw [second,dv,dq,inner_add_right,real_inner_smul_right,real_inner_smul_right]
+  linear_combination 2 * fderiv ℝ p z u * ka - 2 * a z * kb
+
+variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+      (laws (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R)
+
+set_option maxHeartbeats 12000000 in
+/-- Direct test of the actual projection required by radial_room_secondary
+at the selected node of registered_source_cell. The mask may vary arbitrarily.
+No Taylor approximation or separate bound on the lowered field occurs. -/
+theorem ReachedGaussianPartition.registered_joint_mask_limit
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j : Fin atoms.count) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let θ := atoms.point j
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let B := plan.selected (d:ℝ) good z active θ
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let T := B.masked mask sm
+    mask z ≠ 0 →
+    z ∈ T.body ∧ T.cutoff 0 ≠ 0 ∧
+    (∀ l k, inner ℝ (fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) z l)
+      (fderiv ℝ T.nativeReal z k) = 0) ∧
+    ∃ u v : X, T.frequency u = 1 ∧
+      ∀ (m : ℕ), 1 ≤ m → ∀ (δ : Pos) (err : ℝ≥0),
+      (∀ y ∈ T.body, ∀ l k : X, ∃ O : Set X, IsOpen O ∧ y ∈ O ∧
+        ForcingJet m δ O {y} (T.spatialSite.sourceProjection site.reference site.σ l k)
+          ((site.amplitude^(2:ℝ))*((err:ℝ)*‖l‖*‖k‖))) →
+      (δ:ℝ)*|2*mask z| ≤ ((site.amplitude^(2:ℝ))*((err:ℝ)*‖u‖*‖u‖))*‖v‖ := by
+  intro G d Q plan θ good active B mask sm T nonzero
+  let A := R i.val
+  let field := A.packet.original a
+  let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
+  let ξ := field.frequency pt
+  let N := fun k => field.angular.realGround k pt
+  let mark := (G.menu a).mark θ ((d:ℝ),z)
+  let χ := A.ground.cut
+  let ρ := Q.radius a d
+  have cut : B.cutoff = (fun y => χ (ρ • y)) := rfl
+  have liveCut : T.cutoff 0 ≠ 0 := by
+    change mask (z+(d:ℝ) • (0:X)) * B.cutoff 0 ≠ 0
+    simp only [cut,smul_zero,add_zero,show χ 0 = 1 from A.ground.unitCut _ (by simp),
+      mul_one]
+    exact nonzero
+  have inside : z ∈ T.body := by
+    refine ⟨0,subset_tsupport _ liveCut,?_⟩
+    change z + (d:ℝ) • (0:X) = z
+    simp
+  have live : pt ∈ field.angular.guard := A.packet.phasePoint_mem a θ z (A.subset hz)
+  obtain ⟨nz,ind⟩ := registered_native_polarizations (field.angular.physical pt live)
+  obtain ⟨u,v,hu,ka,kb⟩ := registered_joint_directions ξ (field.angular.right pt) nz ind
+  have gate : A.ground.gate z = 1 := (A.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have freq : mark.frequency = ξ := by
+    change A.ground.gate z • ξ = ξ
+    rw [gate,one_smul]
+  have rc : mark.realCoeff 0 = N 0 := by
+    change A.ground.gate z • N 0 = N 0
+    rw [gate,one_smul]
+  have ic : mark.imagCoeff 0 = N 1 := by
+    change A.ground.gate z • N 1 = N 1
+    rw [gate,one_smul]
+  let F := site.reference ∘ (T.chart.symm : X → M)
+  let J := fderiv ℝ F z u
+  let K := fderiv ℝ (fderiv ℝ F) z v u
+  have normal (k : Fin 2) : inner ℝ J (N k) = 0 :=
+    (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape k live).2 _ ⟨u,rfl⟩
+  have zero : site.σ⁻¹ * inner ℝ K (N 0) = 0 :=
+    (field.angular.realGround_hessian_pairing 0 live v u).trans ka
+  have one : site.σ⁻¹ * inner ℝ K (N 1) = 1 :=
+    (field.angular.realGround_hessian_pairing 1 live v u).trans kb
+  let c := registeredGroundCarrier mark χ ρ d z false
+  let s := registeredGroundCarrier mark χ ρ d z true
+  have real : B.nativeReal = registeredMovingPosition c (-s) z (mark.realCoeff 0) (mark.imagCoeff 0) 0 := by
+    unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.realShape FixedGaussianMaterial.imagShape
+    rw [cut]
+    exact (registered_moving_frozen mark χ (G.menu a).coordinate ρ d z).1
+  have pos : T.spatialSite.localReal = (fun y => mask y • (c y • N 0 + (-s y) • N 1)) := by
+    funext y
+    change T.nativeReal y = _
+    rw [show T.nativeReal y = _ from (B.masked_positions mask sm y).1,real,rc,ic]
+    simp [registeredMovingPosition]
+  obtain ⟨sc,ss,_,sz,_,ds⟩ := registered_ground_carrier mark χ A.ground.smoothCut A.ground.unitCut ρ d z
+  refine ⟨inside,liveCut,?_,u,v,show mark.frequency u = 1 by rw [freq,hu],?_⟩
+  · intro l k
+    let L := fderiv ℝ F z l
+    have orth (m : Fin 2) : inner ℝ L (N m) = 0 :=
+      (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape m live).2 _ ⟨l,rfl⟩
+    have off : (fun y => inner ℝ L (T.nativeReal y)) = (fun _ => (0:ℝ)) := by
+      funext y
+      change inner ℝ L (T.spatialSite.localReal y) = 0
+      rw [pos]
+      simp [real_inner_smul_right,inner_add_right,orth]
+    have diff : DifferentiableAt ℝ T.nativeReal z :=
+      T.spatialSite.local_smooth.1.differentiable (by simp) z
+    have null : fderiv ℝ (fun y => inner ℝ L (T.nativeReal y)) z k = 0 := by rw [off]; simp
+    rw [fderiv_inner_apply ℝ (differentiableAt_const L) diff] at null
+    simpa using null
+  intro m grade δ err paid
+  obtain ⟨O,_,_,jet⟩ := paid z inside u u
+  have test := registered_radial_frozen_test T u v z (T.target inside) m grade δ O _ jet
+  have su : fderiv ℝ s z u = 1 := by rw [show fderiv ℝ s z = _ from ds,freq,hu]
+  have eq := registered_joint_frozen_pair (N 0) (N 1) J K mask c s z u v sm sc ss sz su
+    (normal 0) (normal 1) site.σ zero one
+  change (δ:ℝ)*|site.σ⁻¹ * (2*(inner ℝ K (fderiv ℝ T.spatialSite.localReal z u) +
+    inner ℝ J (fderiv ℝ (fderiv ℝ T.spatialSite.localReal) z v u)))| ≤ _ at test
+  try dsimp only at eq
+  rw [pos,eq,abs_neg] at test
+  exact test
+
+#print axioms ReachedGaussianPartition.registered_joint_mask_limit
+end JointMaskedCheck
+
+/-- Extend any normal velocity by a skew map in the ambient space.
+Its affine restriction to the reference chart has zero linear strain. -/
+theorem registered_joint_rotation (J D : X →L[ℝ] Y) (inj : Function.Injective J)
+    (normal : ∀ u v, inner ℝ (J u) (D v) = 0) :
+    ∃ K : Y →L[ℝ] Y, (∀ u, K (J u) = D u) ∧
+      ∀ a b, inner ℝ a (K b) + inner ℝ (K a) b = 0 := by
+  let R := freeGramRightInverse J
+  have right : J.adjoint.comp R = ContinuousLinearMap.id ℝ X :=
+    freeGramRightInverse_spec J inj
+  have left : R.adjoint.comp J = ContinuousLinearMap.id ℝ X := by
+    have h := congrArg (fun f : X →L[ℝ] X => f.adjoint) right
+    simpa only [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,
+      ContinuousLinearMap.adjoint_id] using h
+  let A := D.comp R.adjoint
+  refine ⟨A - A.adjoint,?_,?_⟩
+  · intro u
+    have null : A.adjoint (J u) = 0 := by
+      apply (inner_self_eq_zero (𝕜:=ℝ)).mp
+      rw [A.adjoint_inner_left]
+      exact normal u _
+    have inv : R.adjoint (J u) = u := DFunLike.congr_fun left u
+    rw [ContinuousLinearMap.sub_apply,null,sub_zero]
+    change D (R.adjoint (J u)) = D u
+    rw [inv]
+  intro a b
+  rw [ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply,inner_sub_right,
+    inner_sub_left,A.adjoint_inner_left,real_inner_comm a (A.adjoint b),
+    A.adjoint_inner_left,real_inner_comm b (A a)]
+  ring
+
+#print axioms registered_joint_rotation
+
+set_option maxHeartbeats 7400000 in
+/-- Keep the old carrier, cutoff and both central jets. Localize a rigid
+motion inside the live part of the mask. On the collar the complete
+projection equals the two cutoff terms, at every derivative order. -/
+theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial site)
+    (live : B.cutoff 0 ≠ 0) :
+    let z := B.center
+    let F := site.reference ∘ (B.chart.symm : X → M)
+    let D := fderiv ℝ B.nativeReal z
+    Function.Injective (fderiv ℝ F z) →
+    (∀ u v, inner ℝ (fderiv ℝ F z u) (D v) = 0) →
+    ∃ (T : FixedGaussianMaterial site) (K : Y →L[ℝ] Y) (χ : X → ℝ) (r : ℝ),
+      T.source = B.source ∧ T.center = z ∧ T.width = B.width ∧
+      T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
+      ContDiff ℝ ∞ χ ∧ tsupport χ ⊆ B.body ∧ 0 < r ∧
+      (∀ y ∈ Metric.closedBall z r, χ =ᶠ[𝓝 y] fun _ => 1) ∧
+      let U := fun x => B.nativeReal z + K (F x - F z)
+      T.nativeReal = (fun x => χ x • U x) ∧
+      T.nativeImag = (fun x => χ x • B.nativeImag x) ∧
+      T.nativeReal z = B.nativeReal z ∧ fderiv ℝ T.nativeReal z = D ∧
+      T.nativeImag =ᶠ[𝓝 z] B.nativeImag ∧
+      ∀ (u v : X) (m : ℕ) (δ : Pos),
+        (∀ x ∈ Metric.closedBall z r, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet m δ O {x} (T.spatialSite.sourceProjection site.reference site.σ u v) 0) ∧
+        ∀ (O : Set X) (x : X), IsOpen O → x ∈ O → O ⊆ B.chart.target → ∀ price : ℝ,
+          ForcingJet m δ O {x} (fun y => site.σ⁻¹ * (
+            fderiv ℝ χ y u * inner ℝ (primaryLowered F U y) v +
+            fderiv ℝ χ y v * inner ℝ (primaryLowered F U y) u)) price →
+          ForcingJet m δ O {x} (T.spatialSite.sourceProjection site.reference site.σ u v) price := by
+  intro z F D inj normal
+  obtain ⟨K,recover,skew⟩ := registered_joint_rotation (fderiv ℝ F z) D inj normal
+  let U := fun x => B.nativeReal z + K (F x - F z)
+  let d := (B.width:ℝ)
+  let c := fun x => B.cutoff (GaussianPrimary.offset z d x)
+  have sc : ContDiff ℝ ∞ c := B.regular.comp ((contDiff_id.sub contDiff_const).const_smul d⁻¹)
+  let Ω := {y | c y ≠ 0}
+  have op : IsOpen Ω := isOpen_ne_fun sc.continuous continuous_const
+  have hit : z ∈ Ω := by simpa [Ω,c,GaussianPrimary.offset] using live
+  have body : Ω ⊆ B.body := by
+    intro y hy
+    refine ⟨GaussianPrimary.offset z d y,subset_tsupport _ hy,?_⟩
+    change z + d • (d⁻¹ • (y-z)) = y
+    rw [smul_smul,mul_inv_cancel₀ (show d ≠ 0 from B.width.property.ne'),one_smul]
+    abel
+  have sub : Ω ⊆ B.chart.target := body.trans B.target
+  obtain ⟨r,rp,χ,sχ,supp,flat⟩ := Endpoint.exists_ground_cut op hit
+  have reg : ContDiffOn ℝ ∞ F B.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas B.spatialSite.maximal)).contDiffOn
+  have su : ContDiffOn ℝ ∞ U B.chart.target :=
+    contDiffOn_const.add (K.contDiff.comp_contDiffOn (reg.sub contDiffOn_const))
+  have inv : ContDiffOn ℝ ∞ (fun y => (c y)⁻¹) Ω :=
+    sc.contDiffOn.inv (fun _ hy => hy)
+  let patch := fun (f : X → Y) (x : X) => χ x • ((c x)⁻¹ • f x)
+  have extend (f : X → Y) (sf : ContDiffOn ℝ ∞ f B.chart.target) :
+      ContDiff ℝ ∞ (patch f) :=
+    Endpoint.ground_cut_extension Ω op _ (inv.smul (sf.mono sub)) χ sχ supp
+  have undo (f : X → Y) : (fun x => c x • patch f x) = (fun x => χ x • f x) := by
+    funext x
+    by_cases h : χ x = 0
+    · simp [patch,h]
+    have hx : c x ≠ 0 := supp (subset_tsupport _ h)
+    unfold patch
+    rw [smul_comm (c x) (χ x),smul_inv_smul₀ hx]
+  obtain ⟨T,home,center,width,freq,cut,_,re,im⟩ :=
+    registered_inverse_material B (patch U) (patch B.nativeImag) (extend _ su)
+      (extend _ B.spatialSite.local_smooth.2.contDiffOn)
+  have re' := re.trans (undo U)
+  have im' := im.trans (undo B.nativeImag)
+  have germ := flat z (Metric.mem_closedBall_self rp.le)
+  have du (x : X) (hx : x ∈ B.chart.target) :
+      fderiv ℝ U x = K.comp (fderiv ℝ F x) := by
+    have df := (reg.contDiffAt (B.chart.open_target.mem_nhds hx)).differentiableAt (by simp)
+    exact ((K.hasFDerivAt.comp x (df.hasFDerivAt.sub_const (F z))).const_add _).fderiv
+  have same : T.nativeReal =ᶠ[𝓝 z] U := by
+    rw [re']
+    filter_upwards [germ] with y hy
+    exact (congrArg (fun t : ℝ => t • U y) hy).trans (one_smul _ _)
+  refine ⟨T,K,χ,r,home,center,width,freq,cut,?_,sχ,supp.trans body,rp,flat,re',im',?_,?_,?_,?_⟩
+  · unfold FixedGaussianMaterial.body
+    rw [cut,width,center]
+  · rw [same.eq_of_nhds]
+    simp [U]
+  · rw [same.fderiv_eq,du z (sub hit)]
+    exact ContinuousLinearMap.ext recover
+  · rw [im']
+    filter_upwards [germ] with y hy
+    exact (congrArg (fun t : ℝ => t • B.nativeImag y) hy).trans (one_smul _ _)
+  intro u v m δ
+  let f := T.spatialSite.sourceProjection site.reference site.σ u v
+  let g := fun y => site.σ⁻¹ * (fderiv ℝ χ y u * inner ℝ (primaryLowered F U y) v +
+    fderiv ℝ χ y v * inner ℝ (primaryLowered F U y) u)
+  have eq : EqOn f g B.chart.target := by
+    intro y hy
+    have target : y ∈ T.chart.target := by rw [FixedGaussianMaterial.chart,home]; exact hy
+    have chart : T.chart = B.chart := by rw [FixedGaussianMaterial.chart,home]; rfl
+    have df := (reg.contDiffAt (B.chart.open_target.mem_nhds hy)).differentiableAt (by simp)
+    have dw := (su.contDiffAt (B.chart.open_target.mem_nhds hy)).differentiableAt (by simp)
+    have zero : incrementsCoordinateMetricVariation F U y u v = 0 := by
+      have h := (increments_inducedMetric_hasDerivAt F U y u v df dw).deriv
+      change incrementsCoordinateMetricVariation F U y u v = _ at h
+      rw [h,du y hy]
+      exact skew _ _
+    unfold f g
+    rw [primaryGaussianProjection_metric T.spatialSite site.reference site.smooth site.σ y u v target]
+    change site.σ⁻¹ * incrementsCoordinateMetricVariation (site.reference ∘
+      (T.chart.symm : X → M)) T.nativeReal y u v = _
+    rw [chart,re',Endpoint.charged_mask_metric_variation F U χ y u v df dw
+      (sχ.differentiable (by simp) y),zero,mul_zero,zero_add]
+  constructor
+  · intro x hx
+    have neighborhood := flat x hx
+    have cx : χ x ≠ 0 := by rw [neighborhood.eq_of_nhds]; exact one_ne_zero
+    have atX : x ∈ B.chart.target := sub (supp (subset_tsupport _ cx))
+    have null : f =ᶠ[𝓝 x] 0 := by
+      filter_upwards [B.chart.open_target.mem_nhds atX,neighborhood.fderiv (𝕜:=ℝ)] with y hy dy
+      rw [eq hy]
+      simp [g,dy]
+    have nh : {y | f y = 0} ∈ 𝓝 x := null
+    obtain ⟨O,subO,openO,inO⟩ := mem_nhds_iff.mp nh
+    exact ⟨O,openO,inO,ForcingJet.congr openO (singleton_subset_iff.mpr inO) ForcingJet.zero
+      (fun _ hy => subO hy)⟩
+  intro O x openO inO subO price paid
+  exact ForcingJet.congr openO (singleton_subset_iff.mpr inO) paid (eq.mono subO)
+
+#print axioms registered_joint_rigid_cell
+
 end FailedRadialRoom
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
