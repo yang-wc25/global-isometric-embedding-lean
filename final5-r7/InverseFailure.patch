@@ -1,0 +1,706 @@
+diff --git a/CriticalEmbedding/Feedback/FundedInstallation.lean b/CriticalEmbedding/Feedback/FundedInstallation.lean
+--- a/CriticalEmbedding/Feedback/FundedInstallation.lean
++++ b/CriticalEmbedding/Feedback/FundedInstallation.lean
+@@ -155,11 +155,11 @@
+ def SpatialGridPriceBook.BlockedPrefix (bad : SpatialGridPriceBook → ℕ → Prop) : Prop :=
+   ∃ r : ℕ, ∃ past : SpatialGridPriceBook, ∀ offer : SpatialGridPriceBook,
+     ∃ plan : SpatialGridPriceBook, (∀ k < r, plan.AgreesAt past k) ∧
+       plan.AgreesAt offer r ∧ bad plan r
+ 
+-private theorem funded_blocked_prefix (bad : SpatialGridPriceBook → ℕ → Prop)
++theorem funded_blocked_prefix (bad : SpatialGridPriceBook → ℕ → Prop)
+     (every : ∀ plan : SpatialGridPriceBook, ∃ r, bad plan r) :
+     SpatialGridPriceBook.BlockedPrefix bad := by
+   classical
+   by_contra no
+   have step (r : ℕ) (past : SpatialGridPriceBook) :
+@@ -184,11 +184,11 @@
+   obtain ⟨r,witness⟩ := every plan
+   exact reject r (chain r) ⟨plan,before r,⟨rfl,rfl,rfl,rfl,rfl⟩,witness⟩
+ 
+ /-- A fixed schedule admitting failures for every threshold vector
+ has one stage that fails at arbitrarily small positive thresholds. -/
+-private theorem funded_recurs (bad : ℕ → ℝ → Prop)
++theorem funded_recurs (bad : ℕ → ℝ → Prop)
+     (every : ∀ limit : ℕ → ℝ, (∀ r, 0 < limit r) → ∃ r, bad r (limit r)) :
+     ∃ r, ∀ t : ℝ, 0 < t → bad r t := by
+   classical
+   by_contra no
+   have avoidStage (r : ℕ) : ∃ t : ℝ, 0 < t ∧ ¬ bad r t := by
+@@ -206,13 +206,14 @@
+   (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
+   (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
+ 
+ /-- Fix the origin rule before the budget is returned, but allow it to
+ read the very map and scales of the installation. -/
+-def SpatialGridPriceBook.FailedOn
+-    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
+-    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ) : Prop :=
++def SpatialGridPriceBook.FailedWithRows
++    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
++    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
++    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
+   let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
+   let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
+   let sampling := fun k ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry k
+     (grade k) (rates k) (plan.seed k)
+   let book := fun k ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry k
+@@ -224,11 +225,11 @@
+   ObservedQuarticBlockPrices blocks (fun k ↦ quarticBlockComparisonPrice (grade k) (K k) (fee k))
+     (fun k ↦ quarticBlockVelocityPrice (K k)) ∧
+   ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+     (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+     (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+-    2 ≤ I.K ∧ Endpoint.FundedUpdatedRoomRows ag j q Fstar s μ guard rowBound ∧
++    2 ≤ I.K ∧ roomRows Fstar s μ guard rowBound ∧
+     let c := origin blocks h Fstar s μ
+     ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ),
+       (∀ k, 0 < budget k ∧ finiteExitCap ag blocks budget guard hg k ≤ capAt plan k) ∧
+       EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c s hs
+         g Fstar μ L α h budget guard hg ∧
+@@ -251,10 +252,17 @@
+           (primary : PrimaryFeedbackComponents (site.withMaterialPhases phase wave) m (plan.primaryK r) (plan.primaryFee r))
+           (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) primary.selected),
+             cover.countRate ≤ (plan.seed r).primaryCount.coefficient ∧
+             Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m (plan.inverse r) (plan.seed r)
+               box primary.selected cover)
++
++def SpatialGridPriceBook.FailedOn
++    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
++    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ) : Prop :=
++  SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag geometry collar
++    g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t
++    (Endpoint.FundedUpdatedRoomRows ag j q)
+ 
+ def SpatialGridPriceBook.FailedAt
+     (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
+     (plan : SpatialGridPriceBook) (r : ℕ) (t : ℝ) : Prop :=
+   ∃ blocks : PhysicalTransferBlocks ag,
+@@ -303,11 +311,11 @@
+     (bounded k).2.trans (below k)
+   have uniform := funded_reference_price_uniform (blocks:=blocks) (budget:=budget) (depth:=depth)
+     hs smooth hμ hμ₁ hg small low.le correction incoming hess
+   refine ⟨r,?_⟩
+   refine ⟨blocks,?_⟩
+-  unfold SpatialGridPriceBook.FailedOn
++  unfold SpatialGridPriceBook.FailedOn SpatialGridPriceBook.FailedWithRows
+   exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
+     fun k ↦ ⟨(bounded k).1,(cut k).trans (min_le_left _ _)⟩,reader,
+     p,reached,std,start,small,(cut r).trans (min_le_right _ _),low,correction,pass,uniform,hess,missing⟩
+ 
+ #print axioms SpatialGridPriceBook.blocked_prefix_of_no_funding
+@@ -355,11 +363,11 @@
+   obtain ⟨hs,budget,rowPrice,under,_,_,_,_,_,reader,_,bounded,r,p,reached,std,start,small,_,low,
+     correction,pass,incoming,hess,_,missing⟩ := atCenter c
+   have uniform := funded_reference_price_uniform (blocks:=blocks) (budget:=budget)
+     (depth:=nativeGridFeedbackDepth n) hs smooth hμ hμ₁ hg small low.le correction incoming hess
+   refine ⟨r,?_⟩
+-  unfold SpatialGridPriceBook.FailedOn
++  unfold SpatialGridPriceBook.FailedOn SpatialGridPriceBook.FailedWithRows
+   exact ⟨ticket,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
+     fun k ↦ ⟨(under k).1,(bounded k).trans (min_le_left _ _)⟩,reader,p,reached,std,start,small,
+     (bounded r).trans (min_le_right _ _),low,correction,pass,uniform,hess,missing⟩
+ 
+ theorem SpatialGridPriceBook.exists_failed_at_of_installed
+diff --git a/CriticalEmbedding/Feedback/FundedInverseFailure.lean b/CriticalEmbedding/Feedback/FundedInverseFailure.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedInverseFailure.lean
+@@ -0,0 +1,275 @@
++import CriticalEmbedding.Feedback.FundedInstallation
++import CriticalEmbedding.Feedback.FundedInverseSchedule
++
++noncomputable section
++namespace CriticalEmbedding.Endpoint
++
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
++  Installation.NativeAccelerationJets Installation.TerminalMetricBudget Installation.TerminalShapeBudget
++  Installation.TerminalMetricBudget.InstalledPacket CriticalEmbedding.Phase1
++  Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.NewBatch09
++open scoped BigOperators ContDiff Topology NNReal Classical
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n q : ℕ} {M idx S : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++
++/-- The funded partition is fixed before the centers and the old chart
++before the state. The block cap pays the width of the actual smoothing
++pair, so the comparison in every material window has the original row bound. -/
++theorem FundedRightInverseRows.at_reached_sites
++    {ag : BufferedScalarAtlas idx n M} {j : S ≃ₗ[ℝ] SymmetricSquare X}
++    {F : M → Y} {s : {v : ℝ // 0 < v}} {μ guard rowBound : ℝ}
++    (funded : FundedRightInverseRows ag j q F s μ guard rowBound)
++    (blocks : PhysicalTransferBlocks ag) (g : Reference.Draft.Metric n M)
++    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (hg : 0 < guard)
++    {κ : Type*} [DecidableEq κ] :
++    ∃ (rooms : Finset M) (chart : ↥rooms → idx)
++      (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)), (∀ x : M, ∑ l, part l x = 1) ∧
++      (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
++      ∀ (c : idx → X) (r : ℕ) (l : ↥rooms),
++        let i := chart l
++        let ep := ag.nativeCharts c s i
++        let f₀ := nativeReferenceMap ag c s F i
++        ∃ (old : NormalMeanChart S q F ep ((s:ℝ)*μ))
++          (ef : X → CriticalEmbedding.E q →L[ℝ] Y)
++          (gainF : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q),
++          old.support = ep '' tsupport (part l) ∧ old.stress = j ∧
++          old.frame = (fun z ↦ (ef z).comp (gainF z)) ∧
++          old.row = physicalMaterialShapeRow j μ f₀ ef gainF ∧
++          ∀ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (p : PhysicalIterationState (n:=n) (M:=M)),
++            p.amplitude ≤ finiteExitCap ag blocks budget guard hg r → ‖p.low ag c s‖ ≤ guard →
++            ∀ (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag κ),
++            let site := reachedMixedPhysicalSite ag blocks c s hs g F smooth μ hμ hμ₁ r sampling p windows
++            let fbar := nativeReferenceMap ag c s site.reference i
++            let moved := carrierTransportedFrame f₀ fbar ef
++            ∃ upd : NormalMeanChart S q site.reference ep ((s:ℝ)*μ),
++              upd.domain = old.domain ∧ upd.support = old.support ∧ upd.metric = old.metric ∧
++              upd.stress = old.stress ∧ upd.frame = (fun z ↦ (moved z).comp (gainF z)) ∧
++              upd.row = physicalMaterialShapeRow j μ fbar moved gainF ∧ ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ rowBound ∧
++                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound := by
++  obtain ⟨rooms,chart,part,total,inside,updates⟩ := funded
++  refine ⟨rooms,chart,part,total,inside,?_⟩
++  intro c r l i ep f₀
++  obtain ⟨old,ef,gainF,support,stress,frame,row,move⟩ := updates (blocks.block r).grade c l
++  refine ⟨old,ef,gainF,support,stress,frame,row,?_⟩
++  intro hs budget p entry low sampling windows site
++  let b := p.width*p.amplitude^(blocks.block r).ε
++  have width := physicalUniformThreshold_buffer ag blocks.block budget guard hg r p.positive
++    (entry.trans (finiteExitCap_le_uniform ag blocks budget guard hg r)) p.width_pos p.width_le_one
++  let σ := (s:ℝ)*μ
++  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
++  have placement : site.reference = physicalSourceComparison ag s (blocks.block r) g F μ p :=
++    (physicalMixedSite_sourceComparison ag windows.geometry c s hs (blocks.block r) g F smooth μ hμ hμ₁
++      r sampling.β sampling.beta_pos.le sampling.fine_width p windows.phase windows.wavelength).1
++  rw [placement]
++  exact move p low b width.1 width.2.1 width.2.2 demand
++
++#print axioms CriticalEmbedding.Endpoint.FundedRightInverseRows.at_reached_sites
++
++end CriticalEmbedding.Endpoint
++end
++
++noncomputable section
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open scoped ContDiff Topology NNReal
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++open Endpoint Reference Convergence Convergence.Smoothing Installation
++open SignedPencils SignedPencils.P03 SignedPencils.P04
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open Correction.Phase1
++
++@[reducible] private local instance (priority := 2500) fundedFailureRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++
++universe u
++variable {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "Key" => (ℕ ⊕ ℕ)
++section FundedGrid
++set_option backward.isDefEq.respectTransparency false
++
++section FundedEntry
++set_option maxHeartbeats 1800000
++set_option synthInstance.maxHeartbeats 120000
++
++variable {idx S F J : Type*} [Fintype idx] [DecidableEq idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++  (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++  (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
++  (geometry : MixedPriceGeometry ag) (collar : MaterialPhaseCollar ag geometry.window)
++
++local notation "capAt" => SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar
++
++variable (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n)
++  (heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2))
++  (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
++
++/-- The right inverse belongs to the same installed map, scale and slope as
++the failed execution. -/
++def SpatialGridPriceBook.FailedWithInverse
++    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
++    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ) : Prop :=
++  SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag geometry collar
++    g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t
++    (Endpoint.FundedRightInverseRows ag j q)
++
++theorem SpatialGridPriceBook.FailedWithInverse.toFailedOn
++    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
++    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
++    (bad : SpatialGridPriceBook.FailedWithInverse (q:=q) j dual basis ag geometry collar
++      g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t) :
++    SpatialGridPriceBook.FailedOn (q:=q) j dual basis ag geometry collar
++      g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t := by
++  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,tail⟩ := bad
++  unfold SpatialGridPriceBook.FailedOn SpatialGridPriceBook.FailedWithRows
++  exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,
++    Endpoint.FundedRightInverseRows.toRows rows,tail⟩
++
++#print axioms SpatialGridPriceBook.FailedWithInverse.toFailedOn
++
++end FundedEntry
++
++set_option maxHeartbeats 8800000 in
++/-- The atlas and both operator bounds are fixed before the centre rule.
++For every offer at the blocked slot one plan and one observed family of
++blocks suffice for all positive failure thresholds. -/
++theorem _root_.CriticalEmbedding.Endpoint.original_metric_inverse_blocked
++    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
++    (g : Reference.Draft.Metric n M) (requestedJ : ℕ)
++    (absent : ¬ ∃ f : M → Y, PrescribedMetricWitness g f) :
++    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
++    ∃ (h7 : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (scale : ℝ), 0 < scale ∧
++    ∃ (chord gap : ℝ) (bounds : Reference.Draft.heightMargins (fun x ↦ scale • height x) distance chord gap),
++    ∃ (idx : Type u) (finite : Fintype idx) (decideIdx : DecidableEq idx),
++      letI := finite
++      letI := decideIdx
++      ∃ (ag : BufferedScalarAtlas idx n M) (cut : ∀ i y, |ag.cutoff i y| ≤ 1),
++      ∃ (L α guard : ℝ) (hg : 0 < guard), 0 < L ∧ 0 < α ∧
++        guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag cut).choose_spec.2
++          (criticalHeightReadout n h7) (half_pos bounds.1) (half_pos bounds.2.1)).choose ∧
++      let geometry := spatialObservedPriceGeometry ag
++      ∃ collar : MaterialPhaseCollar ag geometry.window,
++      ∃ (b : Module.Basis (Fin n) ℝ X) (beforePulse : ℕ) (rowBound : ℝ), 0 ≤ rowBound ∧
++      let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
++      let qFrame := Fintype.card (Fin beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
++      qFrame+n = criticalDim n ∧
++      ∀ origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X,
++        SpatialGridPriceBook.BlockedPrefix (fun plan r ↦
++          ∃ blocks : PhysicalTransferBlocks ag,
++            (∀ k, CorrectionSourceObservation ag (blocks.block k)
++              (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++            ∀ t : ℝ, 0 < t → SpatialGridPriceBook.FailedWithInverse (q:=qFrame) j dual basis ag geometry collar
++              g h7 (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks r t) := by
++  classical
++  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++  obtain ⟨h7,height,scale,posScale,chord,gap,bounds,hpos,inventory,b,Tg,ag,cut,L,α,guard,hg,hL,hα,
++    within,rowBound,nonneg,buy⟩ :=
++    Endpoint.absoluteEndpoint_original_metric_atlas_schedules_with_inverse_price
++      (κ:=Key) (g:=g) (requestedJ:=requestedJ) dimension
++  refine ⟨h7,height,scale,posScale,chord,gap,bounds,Tg.ids,inferInstance,inferInstance,ag,cut,L,α,guard,hg,hL,hα,within,?_⟩
++  intro geometry
++  obtain ⟨collar⟩ := exists_materialPhaseCollar ag geometry.window geometry.closed geometry.inside
++  refine ⟨collar,b,inventory.beforePulse,rowBound,nonneg,?_⟩
++  intro j qFrame
++  constructor
++  · have slots : qFrame = inventory.beforePulse+(1+((2*n-1)-n)) := by simp [qFrame]
++    have held := inventory.heldCount
++    have total := CriticalEmbedding.Coefficients.stressHeldCount hpos
++    have count := CriticalEmbedding.Coefficients.stressCoordinateCount n
++    omega
++  intro origin
++  apply funded_blocked_prefix
++  intro plan
++  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
++  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)
++  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=qFrame) j dual basis ag geometry r (grade r) (rates r) (plan.seed r)
++  let book := fun r ↦ spatialFeedbackPrices (q:=qFrame) j dual basis ag geometry r (grade r) (plan.inverse r) (plan.seed r)
++  let K : ℕ → Fin 4 → ℝ≥0 := fun r ↦ Fin.cases (plan.primaryK r) (fun i ↦ (book r i).1.toNNReal)
++  let fee : ℕ → Fin 4 → ℝ≥0 := fun r ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (book r i).2.toNNReal)
++  let depth := nativeGridFeedbackDepth n
++  let windows : FeedbackMaterialWindows ag Key := ⟨geometry, fun _ _ _ ↦ 0, fun _ _ ↦ 0⟩
++  obtain ⟨blocks,⟨ticket,observed⟩,mc,mcPos,allowance,install⟩ := buy K fee sampling
++  let bad := SpatialGridPriceBook.FailedWithInverse (q:=qFrame) j dual basis ag geometry collar
++    g h7 (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks
++  suffices ∃ r, ∀ t : ℝ, 0 < t → bad r t by
++    obtain ⟨r,persist⟩ := this
++    exact ⟨r,blocks,observed,persist⟩
++  apply funded_recurs bad
++  intro limit pos
++  let request := fun r ↦ min (SpatialGridPriceBook.fundedCap (q:=qFrame) j dual basis ag geometry collar plan r)
++    (limit r)
++  have positive (r : ℕ) : 0 < request r := lt_min
++    (SpatialGridPriceBook.fundedCap_pos (q:=qFrame) j dual basis ag geometry collar plan r) (pos r)
++  let initial := weightInitialAllowance request mc
++  let h := installedQuarticAmplitude ag blocks initial guard hg
++  have spec := installedQuarticAmplitude_spec ag blocks initial (weightInitialAllowance_pos positive mcPos) guard hg
++  obtain ⟨Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,atCenter⟩ := install request positive
++  let c := origin blocks h Fstar s μ
++  obtain ⟨hs,budget,rowPrice,under,atZero,same,rowPos,reference,measured,reader,hessian,run⟩ := atCenter c
++  have bounded (r : ℕ) : finiteExitCap ag blocks budget guard hg r ≤ request r :=
++    ((CriticalEmbedding.Endpoint.finiteExitCap_le_uniform ag blocks budget guard hg r).trans
++      (min_le_left _ _)).trans ((under r).2.trans (min_le_left _ _))
++  by_contra noFailure
++  apply absent
++  refine (run ?_).exists_prescribed_metric
++  unfold ReachedFeedbackComponents
++  intro β σ limitAt sys record r p reached std small low correction pass incoming hess
++  by_contra missing
++  apply noFailure
++  have startBound : p.amplitude ≤ h := reached_weight_amplitude_le_initial (A:=ag) (B:=blocks)
++    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=guard) (hρ:=hg)
++    (h:=h) (hp:=spec.1) (hsmall:=spec.2.1) (analytic:=budget) (β:=β)
++    (record:=record) (r:=r) (p:=p) reached
++  have uniform := funded_reference_price_uniform (blocks:=blocks) (budget:=budget)
++    (depth:=nativeGridFeedbackDepth n) hs smooth hμ hμ₁ hg small low.le correction incoming hess
++  refine ⟨r,?_⟩
++  unfold bad SpatialGridPriceBook.FailedWithInverse SpatialGridPriceBook.FailedWithRows
++  refine ⟨ticket,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
++    fun k ↦ ⟨(under k).1,(bounded k).trans (min_le_left _ _)⟩,reader,p,reached,std,startBound,small,
++    (bounded r).trans (min_le_right _ _),low,correction,pass,uniform,hess,?_⟩
++  intro site m possible
++  obtain ⟨phase,wave,box,primary,cover,many,⟨hist⟩⟩ := possible
++  apply missing
++  obtain ⟨actual,_,parts,_⟩ := reached_feedback_components_of_spatial_history (q:=qFrame) j dual basis ag
++    blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) windows (plan.inverse r) (plan.seed r)
++    (plan.primaryK r) (plan.primaryFee r) p phase wave box primary cover many hist
++  let price := fun m ↦ spatialFeedbackPrices (q:=qFrame) j dual basis ag geometry r m (plan.inverse r) (plan.seed r)
++  let kAt : ℕ → Fin 4 → ℝ≥0 := fun m ↦ Fin.cases (plan.primaryK r) (fun i ↦ (price m i).1.toNNReal)
++  let feeAt : ℕ → Fin 4 → ℝ≥0 := fun m ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (price m i).2.toNNReal)
++  have gradeEq : (blocks.block (r+1)).grade = grade r := (ticket.prices (r+1)).1
++  have hk : K r = kAt (blocks.block (r+1)).grade := congrArg kAt gradeEq.symm
++  have hf : fee r = feeAt (blocks.block (r+1)).grade := congrArg feeAt gradeEq.symm
++  refine ⟨actual,?_⟩
++  rw [hk,hf]
++  exact ⟨parts⟩
++
++#print axioms CriticalEmbedding.Endpoint.original_metric_inverse_blocked
++
++end FundedGrid
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
+diff --git a/CriticalEmbedding/Feedback/SelectedGridFailure.lean b/CriticalEmbedding/Feedback/SelectedGridFailure.lean
+--- a/CriticalEmbedding/Feedback/SelectedGridFailure.lean
++++ b/CriticalEmbedding/Feedback/SelectedGridFailure.lean
+@@ -31,12 +31,13 @@
+   (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
+ 
+ /-- The same reached state pays both sampling bands, the fourth Gram
+ price and the collared mesh. The determinant price for the jet estimate
+ is the buffered price used by the actual selected grid words. -/
+-def SelectedGridFailureWithOrigin (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+-    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
++def SelectedGridFailureWithRows (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
++    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
++    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
+   let geometry := spatialObservedPriceGeometry ag
+   let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
+   let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
+   let sampling := fun k ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry k
+     (grade k) (rates k) (plan.seed k)
+@@ -49,11 +50,11 @@
+   ObservedQuarticBlockPrices blocks (fun k ↦ quarticBlockComparisonPrice (grade k) (K k) (fee k))
+     (fun k ↦ quarticBlockVelocityPrice (K k)) ∧
+   ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+     (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+     (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+-    2 ≤ I.K ∧ Endpoint.FundedUpdatedRoomRows ag j q Fstar s μ guard rowBound ∧
++    2 ≤ I.K ∧ roomRows Fstar s μ guard rowBound ∧
+     let c := origin blocks h Fstar s μ
+     ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ),
+       (∀ k, 0 < budget k ∧ finiteExitCap ag blocks budget guard hg k ≤ SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan k) ∧
+       EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c s hs
+         g Fstar μ L α h budget guard hg ∧
+@@ -103,10 +104,16 @@
+             SelectedSpatialSourceObstruction (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r)
+               (plan.primaryK r) (plan.primaryFee r) o b box ∧
+             FailedSpatialSourceReturn (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r)
+               (plan.primaryK r) (plan.primaryFee r) o b box (target:ℝ)
+ 
++def SelectedGridFailureWithOrigin (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
++    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
++  SelectedGridFailureWithRows (q:=q) j dual basis ag collar
++    g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src
++    (Endpoint.FundedUpdatedRoomRows ag j q)
++
+ local notation "traceAt" => SelectedGridFailureWithOrigin (q:=q) j dual basis ag collar
+   g h7 heightMap chord gap L α guard hg rowBound origin
+ 
+ def SelectedGridFailureAtSlot (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) : Prop :=
+@@ -124,15 +131,20 @@
+ local notation "occursAt" => SpatialGridPriceBook.FailedOn (q:=q) j dual basis ag
+   (spatialObservedPriceGeometry ag) collar g h7 heightMap chord gap L α guard hg rowBound origin
+ 
+ /-- The threshold depends only on the public data and the current entry.
+ It works for every transfer system meeting that threshold. -/
+-theorem exists_selected_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
++theorem exists_selected_grid_limit_with_rows
++    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
++    (plan : SpatialGridPriceBook) (r : ℕ)
+     (t : ℝ) (pos : 0 < t) (target : {v : ℝ // 0 < v}) :
+     ∃ limit : ℝ, 0 < limit ∧ limit ≤ t ∧
+-      ∀ blocks : PhysicalTransferBlocks ag, occursAt plan blocks r limit →
+-        selectedAt plan blocks r t target := by
++      ∀ blocks : PhysicalTransferBlocks ag,
++        SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
++          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r limit roomRows →
++        ∃ tag src, SelectedGridFailureWithRows (q:=q) j dual basis ag collar
++          g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src roomRows := by
+   let geom := spatialObservedPriceGeometry ag
+   let m := Checks.outputGrade (blockExponent (r+1))
+   let raw := fun i ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)
+   let P := pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geom r m raw (plan.seed r)
+   let fourth := installedSpatialGramRate (q:=q) j dual basis ag geom r m (plan.inverse r) (plan.seed r)
+@@ -237,19 +249,30 @@
+   let fee : ℕ → Fin 4 → ℝ≥0 := fun k ↦ Fin.cases (plan.primaryFee k) (fun i ↦ (book k i).2.toNNReal)
+   obtain ⟨src,charged⟩ := funded_entry_source (r:=r) (p:=p) ticket I smooth c s hs hμ hg
+     budget (fun k ↦ (sampling k).β) K fee hp hsmall target
+       (small.trans (tight.trans hprior)) signedSlot reached
+   refine ⟨tag,src,?_⟩
+-  unfold SelectedGridFailureWithOrigin
++  unfold SelectedGridFailureWithRows
+   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
+     bounded,reader,p,reached,std,start,small,tight.trans ht,low,correction,pass,incoming,hess,
+     gram,jet,loud,obstruction,signedSlot,charged,defect,detect,b,spacing,one,atlas,collared,bands,span,sizes,?_⟩
+   intro o
+   obtain ⟨box,stencil,overlap,blocked⟩ := grids o
+   refine ⟨box,stencil,overlap,blocked,?_⟩
+   exact SelectedSpatialSourceObstruction.failed_return (q:=q) («ι»:=idx) (M:=M) j dual basis _ r m
+     (plan.inverse r) (plan.seed r) (plan.primaryK r) (plan.primaryFee r) o b box (target:ℝ) blocked gram
++
++#print axioms exists_selected_grid_limit_with_rows
++
++theorem exists_selected_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
++    (t : ℝ) (pos : 0 < t) (target : {v : ℝ // 0 < v}) :
++    ∃ limit : ℝ, 0 < limit ∧ limit ≤ t ∧
++      ∀ blocks : PhysicalTransferBlocks ag, occursAt plan blocks r limit →
++        selectedAt plan blocks r t target :=
++  exists_selected_grid_limit_with_rows (q:=q) j dual basis ag collar
++    g h7 heightMap chord gap L α guard hg rowBound origin
++    (Endpoint.FundedUpdatedRoomRows ag j q) plan r t pos target
+ 
+ #print axioms exists_selected_grid_limit
+ 
+ /-- The complete book precedes all tolerances. Under failure of blanket
+ selection the transfer blocks may still depend on the tolerances. -/
+diff --git a/CriticalEmbedding/Feedback/FundedInverseSelection.lean b/CriticalEmbedding/Feedback/FundedInverseSelection.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedInverseSelection.lean
+@@ -0,0 +1,212 @@
++import CriticalEmbedding.Feedback.FundedInverseFailure
++import CriticalEmbedding.Feedback.SelectedGridFailure
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
++open Endpoint Installation Correction.Phase1 Smoothing
++open scoped BigOperators ContDiff Topology NNReal
++
++section InverseGridConsumer
++open CriticalEmbedding.Reference CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4000000
++set_option synthInstance.maxHeartbeats 150000
++
++variable {idx J S F M : Type*} {n q : ℕ} [Fintype idx] [DecidableEq idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
++  [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => E (criticalDim n)
++local notation "Key" => (ℕ ⊕ ℕ)
++variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++  (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
++  (collar : MaterialPhaseCollar ag (spatialObservedPriceGeometry ag).window)
++  (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n)
++  (heightMap : M → E ((n-2)*(n-1)/2)) (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
++  (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
++
++/-- Keep the inverse receipt inside the selected execution. Its map, scale,
++slope and atlas are exactly those used by the reached state. -/
++def SelectedGridFailureWithInverse (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag)
++    (r : ℕ) (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
++  SelectedGridFailureWithRows (q:=q) j dual basis ag collar
++    g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src
++    (Endpoint.FundedRightInverseRows ag j q)
++
++local notation "inverseTrace" => SelectedGridFailureWithInverse (q:=q) j dual basis ag collar
++  g h7 heightMap chord gap L α guard hg rowBound origin
++local notation "inverseFailure" => SpatialGridPriceBook.FailedWithInverse (q:=q) j dual basis ag
++  (spatialObservedPriceGeometry ag) collar g h7 heightMap chord gap L α guard hg rowBound origin
++
++theorem SelectedGridFailureWithInverse.toOrigin
++    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
++    (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
++    (bad : inverseTrace plan blocks r t target tag src) :
++    SelectedGridFailureWithOrigin (q:=q) j dual basis ag collar
++      g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src := by
++  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,tail⟩ := bad
++  unfold SelectedGridFailureWithOrigin SelectedGridFailureWithRows
++  exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,
++    Endpoint.FundedRightInverseRows.toRows rows,tail⟩
++
++/-- The limit is chosen before the blocks and the installation. -/
++theorem exists_selected_inverse_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
++    (t : ℝ) (pos : 0 < t) (target : {v : ℝ // 0 < v}) :
++    ∃ limit : ℝ, 0 < limit ∧ limit ≤ t ∧
++      ∀ blocks : PhysicalTransferBlocks ag, inverseFailure plan blocks r limit →
++        ∃ tag src, inverseTrace plan blocks r t target tag src :=
++  exists_selected_grid_limit_with_rows (q:=q) j dual basis ag collar
++    g h7 heightMap chord gap L α guard hg rowBound origin
++    (Endpoint.FundedRightInverseRows ag j q) plan r t pos target
++
++/-- The same prefix, offer, plan and observed blocks survive selection.
++The threshold and the target are still chosen independently. -/
++theorem blocked_selected_grid_with_inverse
++    (blocked : SpatialGridPriceBook.BlockedPrefix (fun plan r ↦
++      ∃ blocks : PhysicalTransferBlocks ag,
++        (∀ k, CorrectionSourceObservation ag (blocks.block k)
++          (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++        ∀ t : ℝ, 0 < t → inverseFailure plan blocks r t)) :
++    SpatialGridPriceBook.BlockedPrefix (fun plan r ↦
++      ∃ blocks : PhysicalTransferBlocks ag,
++        (∀ k, CorrectionSourceObservation ag (blocks.block k)
++          (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++        ∀ t : ℝ, 0 < t → ∀ target : {v : ℝ // 0 < v},
++          ∃ tag src, inverseTrace plan blocks r t target tag src) := by
++  obtain ⟨r,past,offers⟩ := blocked
++  refine ⟨r,past,?_⟩
++  intro offer
++  obtain ⟨plan,earlier,agree,blocks,observed,persist⟩ := offers offer
++  refine ⟨plan,earlier,agree,blocks,observed,?_⟩
++  intro t ht target
++  obtain ⟨limit,pos,_,selectAt⟩ := exists_selected_inverse_grid_limit (q:=q)
++    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin plan r t ht target
++  exact selectAt blocks (persist limit pos)
++
++/-- The same finite observation recurs as all three mean allowances grow.
++Every selected state carries the two prices from its own installation. -/
++theorem fixed_mean_source_with_inverse
++    (blocked : SpatialGridPriceBook.BlockedPrefix (fun plan r ↦
++      ∃ blocks : PhysicalTransferBlocks ag,
++        (∀ k, CorrectionSourceObservation ag (blocks.block k)
++          (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++        ∀ t : ℝ, 0 < t → inverseFailure plan blocks r t)) :
++    FundedMeanObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
++      ∃ blocks : PhysicalTransferBlocks ag,
++        (∀ k, CorrectionSourceObservation ag (blocks.block k)
++          (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++        ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧
++          inverseTrace plan blocks r (t:ℝ) t tag.1 tag.2) := by
++  apply funded_mean_observation
++  obtain ⟨r,past,offers⟩ := blocked_selected_grid_with_inverse (q:=q)
++    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin blocked
++  refine ⟨r,past,?_⟩
++  intro offer
++  obtain ⟨plan,prior,agree,blocks,observed,persist⟩ := offers offer
++  obtain ⟨tag,uniform⟩ := funded_small_colour
++    (fun (tag : FundedSlot idx n × FundedOrigin) t ↦ inverseTrace plan blocks r (t:ℝ) t tag.1 tag.2) (by
++      intro t
++      obtain ⟨slot,src,found⟩ := persist (t:ℝ) t.2 t
++      exact ⟨(slot,src),found⟩)
++  exact ⟨plan,prior,agree,tag,blocks,observed,uniform⟩
++
++#print axioms SelectedGridFailureWithInverse.toOrigin
++#print axioms exists_selected_inverse_grid_limit
++#print axioms blocked_selected_grid_with_inverse
++#print axioms fixed_mean_source_with_inverse
++
++end InverseGridConsumer
++end CriticalEmbedding.Convergence
++end
++
++noncomputable section
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open scoped ContDiff Topology NNReal
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++open Endpoint Reference Convergence Convergence.Smoothing Installation
++open SignedPencils SignedPencils.P03 SignedPencils.P04
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open Correction.Phase1
++
++@[reducible] private local instance (priority := 2500) fundedSelectionRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++
++universe u
++variable {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "Key" => (ℕ ⊕ ℕ)
++section FundedGrid
++set_option backward.isDefEq.respectTransparency false
++
++set_option maxHeartbeats 8800000 in
++
++theorem _root_.CriticalEmbedding.Endpoint.original_metric_inverse_selected
++    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
++    (g : Reference.Draft.Metric n M) (requestedJ : ℕ)
++    (absent : ¬ ∃ f : M → Y, PrescribedMetricWitness g f) :
++    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
++    ∃ (h7 : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (scale : ℝ), 0 < scale ∧
++    ∃ (chord gap : ℝ) (bounds : Reference.Draft.heightMargins (fun x ↦ scale • height x) distance chord gap),
++    ∃ (idx : Type u) (finite : Fintype idx) (decideIdx : DecidableEq idx),
++      letI := finite
++      letI := decideIdx
++      ∃ (ag : BufferedScalarAtlas idx n M) (cut : ∀ i y, |ag.cutoff i y| ≤ 1),
++      ∃ (L α guard : ℝ) (hg : 0 < guard), 0 < L ∧ 0 < α ∧
++        guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag cut).choose_spec.2
++          (criticalHeightReadout n h7) (half_pos bounds.1) (half_pos bounds.2.1)).choose ∧
++      let geometry := spatialObservedPriceGeometry ag
++      ∃ collar : MaterialPhaseCollar ag geometry.window,
++      ∃ (b : Module.Basis (Fin n) ℝ X) (beforePulse : ℕ) (rowBound : ℝ), 0 ≤ rowBound ∧
++      let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
++      let qFrame := Fintype.card (Fin beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
++      qFrame+n = criticalDim n ∧
++      ∀ origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X,
++        FundedMeanObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
++          ∃ blocks : PhysicalTransferBlocks ag,
++            (∀ k, CorrectionSourceObservation ag (blocks.block k)
++              (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++            ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧
++              SelectedGridFailureWithInverse (q:=qFrame) j dual basis ag collar g h7
++                (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks r
++                (t:ℝ) t tag.1 tag.2) := by
++  classical
++  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++  obtain ⟨h7,height,scale,posScale,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,
++    within,collar,b,beforePulse,rowBound,nonneg,dim,blocked⟩ :=
++      Endpoint.original_metric_inverse_blocked dual basis dimension g requestedJ absent
++  letI := finite
++  letI := decideIdx
++  refine ⟨h7,height,scale,posScale,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,
++    within,collar,b,beforePulse,rowBound,nonneg,?_⟩
++  intro j qFrame
++  refine ⟨dim,?_⟩
++  intro origin
++  exact fixed_mean_source_with_inverse (q:=qFrame) j dual basis ag collar g h7
++    (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin (blocked origin)
++
++#print axioms CriticalEmbedding.Endpoint.original_metric_inverse_selected
++
++end FundedGrid
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
