@@ -44275,11 +44275,11 @@ set_option maxHeartbeats 8000000 in
 /-- Projection from the compact set of bounded row/right inverse pairs
 keeps surjectivity, including at its boundary. Thus the order used for
 an earlier inverse does not limit the order of the later reader. -/
-theorem registered_integral_reader (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+theorem registered_integral_metric_and_reader (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [FiniteDimensional ℝ X] (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
     (positive : ∀ u:Vg,u≠0→0<metric u u) (d₁:ℕ) (B I:ℝ) :
     ∃ K>0, ∀ C:Vg→L[ℝ]X, ‖C‖≤B → ∀ base:ℕ, FullMetricRowJetPrice metric base I C →
-      FullMeanReaderJetPrice metric d₁ K C := by
+      FullMetricRowJetPrice metric d₁ K C ∧ FullMeanReaderJetPrice metric d₁ K C := by
   let H := (Vg→L[ℝ]X) × (X→L[ℝ]Vg)
   let pairs : Set H := (Metric.closedBall 0 B ×ˢ Metric.closedBall 0 I) ∩
     ⋂ y : X, {p : H | p.1 (p.2 y) = y}
@@ -44301,7 +44301,54 @@ theorem registered_integral_reader (X : Type) [NormedAddCommGroup X] [InnerProdu
     refine ⟨(C,metricRowRightInverse metric C),⟨⟨?_,?_⟩,Set.mem_iInter.mpr (fun y=>inverse.2.1 y)⟩,rfl⟩
     · simpa only [Metric.mem_closedBall,dist_zero_right] using bound
     · simpa only [Metric.mem_closedBall,dist_zero_right] using inverse.2.2.1
-  exact (buy C inside C (by simpa only [sub_self,norm_zero] using hδ.le)).2
+  exact buy C inside C (by simpa only [sub_self,norm_zero] using hδ.le)
+
+#print axioms registered_integral_metric_and_reader
+
+theorem registered_integral_reader (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [FiniteDimensional ℝ X] (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (positive : ∀ u:Vg,u≠0→0<metric u u) (d₁:ℕ) (B I:ℝ) :
+    ∃ K>0, ∀ C:Vg→L[ℝ]X, ‖C‖≤B → ∀ base:ℕ, FullMetricRowJetPrice metric base I C →
+      FullMeanReaderJetPrice metric d₁ K C := by
+  obtain ⟨K,hK,buy⟩ := registered_integral_metric_and_reader X metric positive d₁ B I
+  exact ⟨K,hK,fun C hC base h ↦ (buy C hC base h).2⟩
+
+/-- The higher order inverse holds on the original spatial set. We
+restrict only the observation widths to those supplied by the integral
+bounds. The constant precedes the choice of chart and state. -/
+theorem registered_integral_purchased_rows
+    (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (positive : ∀ x : Vg, x ≠ 0 → 0 < metric x x)
+    (d₁ : ℕ) (B I : ℝ) :
+    ∃ K > 0, ∀ {F : M → Target} {e : OpenPartialHomeomorph M Model}
+      {σ : ℝ} (N : NormalMeanChart Vg qFrame F e σ)
+      (J : ℕ) (Z : Set Model) (t : ℝ), 0 < t →
+      PurchasedNormalRowBounds N metric J Z t B I →
+      ∀ m : ℕ, d₁ ≤ m →
+      (∀ (v : {s : ℝ // 0 < s}), (v : ℝ) ≤ 1 → (v : ℝ) ≤ 2*t → ∀ T ⊆ Z,
+        WeightedJetBound m v T N.row (B+1) ∧
+        WeightedJetBound m v T (fderiv ℝ N.row) (B+1) ∧
+        WeightedJetBound m v T N.frame 2) →
+      PurchasedNormalRowBounds N metric d₁ Z (min t (1/2)) (B+1) K := by
+  obtain ⟨K,hK,buy⟩ := registered_integral_metric_and_reader
+    (CriticalEmbedding.E qFrame) metric positive (d₁+513) B I
+  refine ⟨K,hK,?_⟩
+  intro F e σ N J Z t ht paid m enough rows
+  constructor
+  · intro z hz
+    have first := (paid.2 ⟨2*t,by positivity⟩ le_rfl Z Subset.rfl).1
+    have bound : ‖N.row z‖ ≤ B := by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using first.2 0 (Nat.zero_le _) z hz
+    exact (buy (N.row z) bound (J+513) (paid.1 z hz)).1
+  · intro v fits T inside
+    have one : (v:ℝ) ≤ 1 := by linarith only [fits,min_le_right t (1/2:ℝ)]
+    have twice : (v:ℝ) ≤ 2*t := by linarith only [fits,min_le_left t (1/2:ℝ)]
+    obtain ⟨row,jet,frame⟩ := rows v one twice T inside
+    exact ⟨⟨row.1,fun l hl ↦ row.2 l (hl.trans enough)⟩,
+      ⟨jet.1,fun l hl ↦ jet.2 l (hl.trans enough)⟩,
+      ⟨frame.1,fun l hl ↦ frame.2 l (hl.trans enough)⟩⟩
+
+#print axioms registered_integral_purchased_rows
 
 def registeredIntegralRawFee (d₁:ℕ) (stem B K price normRead:ℝ) : ℝ :=
   let host:=max (max stem (max B B)) 2
