@@ -209,6 +209,19 @@ private theorem selectedAlongSource
 
 end SelectedDirections
 
+private theorem mapSelectedWindow {Z U R L : Type*} {window : Set Z}
+    {opened live : Set Z → Prop} {init : U → R → L → Prop}
+    {smooth : Set Z → U → R → L → Prop}
+    {src dst : U → R → L → Z → Prop}
+    (sel : ∃ (V : Set Z) (u : U) (r : R) (l : L),
+      opened V ∧ live V ∧ V ⊆ window ∧ init u r l ∧ smooth V u r l ∧
+      ∀ w∈V, src u r l w)
+    (move : ∀ u r l w, w ∈ window → src u r l w → dst u r l w) :
+    ∃ (V : Set Z) (u : U) (r : R) (l : L),
+      opened V ∧ live V ∧ init u r l ∧ smooth V u r l ∧ ∀ w∈V, dst u r l w := by
+  obtain ⟨V,u,r,l,ho,hc,hsub,hi,hs,rows⟩ := sel
+  exact ⟨V,u,r,l,ho,hc,hi,hs,fun w hw => move u r l w (hsub hw) (rows w hw)⟩
+
 private local instance neighborhoodScalarFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
     AddCommGroup (LinearMap.BilinForm ℝ X) :=
   inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
@@ -460,22 +473,15 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   have allGroups := selectedAlongSource (X := Cov) (E := Fin (n-1) → ℝ)
     (J := Label) (Z := ChartSpace) (W := W₀) (C := C₀) (n := n) (hC := onto) (τ := τ)
     F room A a U op ha cert.1 cert.2.1
-  refine Exists.elim allGroups ?_
-  intro V hV
-  refine Exists.elim hV ?_
-  intro u hu
-  refine Exists.elim hu ?_
-  intro r hr
-  refine Exists.elim hr ?_
-  intro l certV
-  refine ⟨V,u,r,l,certV.1,certV.2.1,certV.2.2.2.1,certV.2.2.2.2.1,?_⟩
-  intro w hw
-  have hx : (q,w.1)∈P.rawSource := (certV.2.2.1 hw).1
+  unfold MaterialKernelPatch.electedFamilyNeighborhood
+  refine mapSelectedWindow (window := U ×ˢ (univ : Set (CubicKernelCoordinates C₀.ker)))
+    allGroups ?_
+  intro u r l w hw here
+  have hx : (q,w.1)∈P.rawSource := hw.1
   refine ⟨hx,?_⟩
   as_aux_lemma =>
     intro s k C' W' e cot nativeMap
     have readings := (P.compression_pencil_reads b q s hx imm).choose_spec
-    have here := certV.2.2.2.2.2 w hw
     have moved := transferNeighborhoodFamily (I := GroupIndex) (X := Cov)
       (K := ↥C₀.ker) (L := ↥C'.ker)
       (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
