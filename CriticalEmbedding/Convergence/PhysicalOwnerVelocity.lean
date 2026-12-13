@@ -92,8 +92,6 @@ theorem registered_owner_velocity_at_sample
     rw [← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left paid.bound (NNReal.coe_nonneg _)
 
-variable [DecidableEq L]
-
 /-- At a point of the owner window take a single observing chart for
 all letters. Transport the paid pair with the full Jacobian, retaining
 the sum of the pointwise costs on a common open neighborhood. -/
@@ -184,7 +182,7 @@ theorem RegisteredVelocityAt.of_observations
   rw [Nat.zero_add] at shift
   refine ⟨Finset.sum_nonneg (fun i _ => (vel i).1.budget.2.1),mass.trans_eq ?_⟩
   rw [shift]
-  simp [ForcingSeedRate.value,ForcingSeedRate.fixed]
+  simp [tr,ForcingSeedRate.value,ForcingSeedRate.fixed]
 
 #print axioms RegisteredVelocityAt.of_observations
 
