@@ -964,6 +964,18 @@ private abbrev normalAssembleRectangle
           (OriginalNormalProductComparison.read_vertex D₀ U ok τ p signs overBase opp
             k positive dimension generator r.hr r.box σ) eqn }
 
+private theorem normalBaseOn_congr {X : TopCat.{0}} {B P Y : Type} [TopologicalSpace B]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    {F : P → Y} {a : P} {O : Set P} (H : ResidualCoordinates F a O)
+    (i : RadiusPair H) (e : OpenPartialHomeomorph P B) (W : Set B)
+    (p : X ⟶ TopCat.of W) (A : Set X)
+    (inside : ∀ w : A,p w.val∈realized e W (NormalHomologyCostalk.neighborhood H i).val)
+    (w w' : A) (eq : p w.val = p w'.val) :
+    normalBaseOn H i e W p A inside w = normalBaseOn H i e W p A inside w' := by
+  apply Subtype.ext
+  exact congrArg (fun t : W => (H.chart (e.symm t.val)).1) eq
+
 -- Keep the chart reading next to the product from which its integer
 -- is computed.  In particular the inverse below uses the same germ and
 -- the same inclusion as the retained coefficient, in that order.
@@ -978,6 +990,13 @@ private structure NormalRetainedRectangle {P Q Y B : Type}
   rect : NormalRectangleData (normalRoomRestriction W A)
     (realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val) k
     (TopCat.of (ResidualHomologyPatch.Base (F := D₀.residual) (a := a) r.s))
+  -- Keep the base map with its congruence law, before specifying the cover.
+  tangent : ∀ {X : TopCat.{0}} (p : X ⟶ TopCat.of W) (L : Set X),
+    (∀ w : L,p w.val ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val) →
+    (TopCat.of L ⟶ TopCat.of (ResidualHomologyPatch.Base (F := D₀.residual) (a := a) r.s))
+  tangent_eq : ∀ {X : TopCat.{0}} (p : X ⟶ TopCat.of W) (L : Set X)
+    (inside : ∀ w : L,p w.val ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
+    (w w' : L), p w.val = p w'.val → tangent p L inside w = tangent p L inside w'
   evaluate : ∀ (t : W)
     (hit : t ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
     (loss : t.val ∉ A) (outside : e.symm t.val ∉ U)
@@ -990,6 +1009,30 @@ private structure NormalRetainedRectangle {P Q Y B : Type}
     rect.number (v.val ⟨_,nh⟩) =
       D₀.reading positive (e.symm t.val) hit.2.1 outside
         ((liftToAmbient.trans includeToAmbient.symm).symm v)
+
+private theorem normalRetainedEvaluateAt {P Q Y B : Type}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [TopologicalSpace B] {a : P} {U : Set P} {k : ℕ}
+    {D₀ : ResidualOrientationCover.Chart Q Y U a k} {positive : 0 < k}
+    {e : OpenPartialHomeomorph P B} {W A : Set B} {op : IsOpen W}
+    {r : RadiusPair D₀.coordinates}
+    (data : NormalRetainedRectangle D₀ positive e W A op r)
+    (t : W) (hit : t ∈ realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val)
+    (loss : t.val ∉ A) (outside : e.symm t.val ∉ U)
+    (hg : ∃ g : CostalkMapGerms.Germ U A (e.symm t.val) t.val,
+      g.f = e ∧ ∀ m,Bijective (g.push m))
+    (v : costalk (normalRoomRestriction W A) t k)
+    (nh : realized e W (NormalHomologyCostalk.neighborhood D₀.coordinates r).val ∈ 𝓝 t)
+    (j : ℤ)
+    (law : let liftToAmbient := AddEquiv.ofBijective (hg.choose.push k) (hg.choose_spec.2 k)
+           let includeToAmbient := AddEquiv.ofBijective ((retainedInclusion W A t).push k)
+             (retained_bijective W A t (op.mem_nhds t.property) k)
+           j = D₀.reading positive (e.symm t.val) hit.2.1 outside
+             ((liftToAmbient.trans includeToAmbient.symm).symm v)) :
+    data.rect.number (v.val ⟨_,nh⟩) = j :=
+  (data.evaluate t hit loss outside hg.choose hg.choose_spec.1 (hg.choose_spec.2 k) v nh).trans law.symm
 
 private def normalRealizeRectangle {P Q Y B : Type}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -1007,6 +1050,8 @@ private def normalRealizeRectangle {P Q Y B : Type}
   rect := normalAssembleRectangle D₀.coordinates U D₀.good r k
     (RealizedRoomReadings.rectangleIso D₀.coordinates U e W
       (normalRoomRestriction W A) r src kept agrees) (D₀.numeric positive) positive D₀.dim
+  tangent := fun {X} p L inside => normalBaseOn (X := X) D₀.coordinates r e W p L inside
+  tangent_eq := fun {X} p L inside => normalBaseOn_congr (X := X) D₀.coordinates r e W p L inside
   evaluate := fun t hit loss _ g acts bij v _ =>
     RealizedRoomReadings.rectangle_numeric D₀.coordinates U D₀.good e W r src kept
       t hit A g acts agrees loss op k bij (D₀.numeric positive) v
@@ -1059,9 +1104,8 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
   have bad : p∉U₀ :=
     normalLossAtInverse ambientGood eq t.property (match₀ p hp keep)
   let hg := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) p t.val eq
-  exact ((roomData).evaluate t.val hit t.property bad hg.choose hg.choose_spec.1
-    (hg.choose_spec.2 cDim) v (nearZ i t hit)).trans
-    (S.read j₀ t ht (i.guard_inside hp).1 bad v).symm
+  exact normalRetainedEvaluateAt (roomData) t.val hit t.property bad hg v (nearZ i t hit)
+    (S.atlas.read j₀ t v) (S.read j₀ t ht (i.guard_inside hp).1 bad v)
 
 private theorem normalRoomSheetNumber (w : X₀ i) :
     roomNum ((prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩) = ((χ i) w).val :=
@@ -1072,13 +1116,15 @@ private theorem normalRoomSheetNumber (w : X₀ i) :
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
 
 def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) :=
-  normalBaseOn (X := TopCat.of Lift) (B := Sphere × Pol) (P := ModelAt j₀)
-    (Y := ↥((H j₀).germ.read.toLinearMap.ker)) H₀' i.radii E₀' remaining foot
-    (liftedRoom i) (fun w => w.property)
+  (roomData).tangent (X := TopCat.of Lift) foot (liftedRoom i) (fun w => w.property)
 
 local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
-private theorem normalRoomTangent_deck (w : X₀ i) : base₀ (τ₀ i w) = base₀ w := rfl
+private theorem normalRoomTangent_deck (w : X₀ i) : base₀ (τ₀ i w) = base₀ w :=
+  (roomData).tangent_eq (X := TopCat.of Lift) foot (liftedRoom i) (fun v => v.property)
+    (τ₀ i w) w (normalRoomFoot_deck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames w.val)
 
 local notation "tangentDeck" => normalRoomTangent_deck (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i
