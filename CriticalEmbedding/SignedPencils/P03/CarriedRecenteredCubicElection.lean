@@ -285,11 +285,13 @@ private abbrev carriedCenteredRows {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type
       (masterSlowMap axis raw (slow t).1 j - masterSlowMap axis raw (slow y).1 j)/(initial.scale:ℝ),
       (slow t).2)
     ∀ heldJet : Eu n → Eu n →L[ℝ] Tensor →L[ℝ] Eu q,
-    let jet := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
+    let assemble := fun (read : Eu n → OldLine n → Fin 2 → Eu 4)
+        (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
       let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
         (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
       heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
-        (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (marks v.2) l 1)))
+        (fun l => reader v.2 (field v.1 (slow v.2) l (read v.2 l 1)))
+    let jet := assemble (fun t => nativeFiniteAccelerationRows z (marks t))
     ∀ stress : ((actual (0,y)).full square).ker, stress≠0 →
     ∃ plus minus : CoordinatedReferenceCubicMarkRows (Y:=Eu (d-n)) («IM» := IM n) n
       P Prod.fst R cutoff A' square (fun v => (actual v).full square) jet y,
@@ -377,7 +379,7 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       elected radius hrad hae
   refine ⟨frame,seed,same,sprayPoint,hN,hS,zero,energy,?_⟩
   intro i doors center inv pulse source src fourM four valid carr L fields strength initial
-    w axes f order packet square slow reader β mask field actual y x hx hs mark lift hlift a marks heldJet jet stress nonzero
+    w axes f order packet square slow reader β mask field actual y x hx hs mark lift hlift a marks heldJet assemble jet stress nonzero
   have ha : a∈T.K i := ⟨lift,hlift,rfl⟩
   have coord : x=a.1 := by
     have hl : lift.1=inv x := congrArg Prod.fst (Exists.choose_spec (nativeClosedAngleMark_onto mark))
@@ -397,7 +399,9 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
   let ref := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
   have hk (j : OldLine n) : 3≤finrank ℝ (((ref j (slow y)).codRestrict
       (normalSpace (I:=IM n) P (slow y).1) (hN (slow y) j)).toLinearMap.range) := by
-    simpa only [← fromAtlas] using fixedRank j
+    let rankAt (t : M × ℝ) : Prop := 3≤finrank ℝ (((ref j t).codRestrict
+      (normalSpace (I:=IM n) P t.1) (hN t j)).toLinearMap.range)
+    exact (congrArg rankAt fromAtlas).mp (fixedRank j)
   let held := nativeAtlasHeld «D» raw z bM mc ρ θ donor sw δ C code lo hi ε T i a
   let split := registeredNamedOutputSplit (registeredFundedOrder names order)
   have hlocal := native_recentered_registered_cubic_at (I := IM n) z P R cutoff ref hN hS zero packet y slow marks reader
@@ -417,7 +421,13 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
     change registeredPrimitiveResidual (packet Φ y) h=∑ j, originalMaskedSquareEntry
       (terminalCovectorBasis bM) (β y) (mask y) j h • reader y (Φ (slow y) j (nativeFiniteAccelerationRows z (marks y) j 0))
     rw [marked]
-    simpa only [hb,hm,fromAtlas] using primitive h
+    have eq : registeredPrimitiveResidual (packet Φ y) h=∑ j, originalMaskedSquareEntry
+        (terminalCovectorBasis bM)
+        (nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) a.1)
+        (nativeChartTerminalMask «D» (center:M) sf sw a.1) j h •
+        readΦ (nativeOpenSlowPoint (I:=IM n) (center:M) a) j := primitive h
+    rw [hb,hm,fromAtlas] at eq
+    exact eq
   · intro sameReading
     rw [← hb,← hm]
     apply group sprayPoint selected
@@ -543,11 +553,13 @@ private abbrev carriedCenteredCover {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Typ
     let phase := fun t => masterSlowMap axis raw (slow t).1
     let direct := fun t : Eu n => (initial.point t,fun j => phase t j / (initial.scale:ℝ),(slow t).2)
     ∀ heldJet : Eu n → Eu n →L[ℝ] Tensor →L[ℝ] Eu q,
-    let jet := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
+    let assemble := fun (read : Eu n → OldLine n → Fin 2 → Eu 4)
+        (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
       let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
         (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
       heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
-        (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (direct v.2) l 1)))
+        (fun l => reader v.2 (field v.1 (slow v.2) l (read v.2 l 1)))
+    let jet := assemble (fun t => nativeFiniteAccelerationRows z (direct t))
     let shape := fun v => (actual v).full square
     ∀ (obs : Set (Eu n)), IsCompact obs → ∀ p₀ : obs,
     (∀ y : obs, initial.point y ∈ (extChartAt (IM n) (center:M)).target) →
@@ -573,7 +585,7 @@ private abbrev carriedCenteredCover {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Typ
         PricedSmoothNativeSignedSamplingCover square stressMetric bM core
           (fun x => shape (b,x)) (fun x => jet (b,x)) (fun x => τ (b,x)) (fun _ => sign) meas supp
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 6500000 in
 /-- A carried election supplies its own unit stress and both marked signs.
 The compact window contains the prescribed material observation. Its leading
 jet uses the physical phase, independently of any chosen angle lift. -/
@@ -658,7 +670,7 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
   obtain ⟨frame,seed,same,sprayPoint,hN,hS,zero,energy,rows⟩ := graphs epi
   refine ⟨frame,seed,same,sprayPoint,hN,hS,zero,energy,?_⟩
   intro i doors center inv pulse source src fourM four valid carr L fields strength initial
-    w axes f order packet square slow reader β mask field actual phase direct heldJet jet shape
+    w axes f order packet square slow reader β mask field actual phase direct heldJet assemble jet shape
     obs compact p₀ chart admissible lifted smooth stressMetric positive samplingBase hsamplingBase prior nullPrior
   let ref := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
   have pair (y : obs) (σ : (shape (0,(y:Eu n))).ker) (hσ : σ ≠ 0) :
@@ -674,12 +686,6 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       (fun t => (slow t).2) (y:Eu n) a angle
     let shifted := fun t : Eu n => (initial.point t,fun j => a.2.1 j +
       (phase t j - phase y j)/(initial.scale:ℝ),(slow t).2)
-    let assemble := fun (read : Eu n → OldLine n → Fin 2 → Eu 4)
-        (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
-      let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
-        (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
-      heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
-        (fun l => reader v.2 (field v.1 (slow v.2) l (read v.2 l 1)))
     have readings : (fun t => nativeFiniteAccelerationRows z (shifted t)) =
         (fun t => nativeFiniteAccelerationRows z (direct t)) := funext sameRows
     have equalJet : jet = assemble (fun t => nativeFiniteAccelerationRows z (shifted t)) :=
