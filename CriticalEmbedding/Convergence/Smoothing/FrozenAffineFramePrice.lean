@@ -18,7 +18,8 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 section FrozenAffineFramePrice
 
-open CriticalEmbedding.Installation
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.PolarGap
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation.FirstJetClass GlobalEmbedding.NormalPolar

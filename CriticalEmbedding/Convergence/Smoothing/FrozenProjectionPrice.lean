@@ -3,6 +3,10 @@ import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
 /-! Uniform derivative prices for actual right inverses and normal projections. -/
 
 noncomputable section
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 1600000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 open Set Function Bundle Manifold GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open scoped Classical ContDiff Topology InnerProductSpace
 
@@ -187,6 +191,70 @@ theorem weighted_affine_output_row {X E Y : Type*}
         _ ≤ (1+Λ+(J:ℝ)*Λ)*R := mul_le_mul_of_nonneg_right (add_le_add_left bigger _) hR
         _ = _ := by ring
 
+/-- A calibrated row determines the entire affine slope via the right inverse
+of the reference row. Only first derivatives of the measured row at the
+center occur here. The higher spatial jets are those of the actual reference. -/
+theorem weighted_calibrated_row_of_measured_jet {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
+    (ref measured : X → S₁ →L[ℝ] N₁) (y : X) (L : X →L[ℝ] N₁ →L[ℝ] N₁)
+    {Ω B : Set X} (opened : IsOpen Ω) (smooth : ContDiffOn ℝ ∞ ref Ω)
+    (v : {s : ℝ // 0<s}) (J : ℕ) {K R M : ℝ} (hy : y∈B)
+    (inside : B⊆Ω) (ball : B⊆Metric.closedBall y (v:ℝ))
+    (price : WeightedJetBound (max 1 J) v B ref R)
+    (early : FullMetricRowJetPrice metric J K (ref y))
+    (first : (v:ℝ)*‖fderiv ℝ measured y‖ ≤ M)
+    (jets : fderiv ℝ (fun z => (ContinuousLinearMap.id ℝ N₁ + L (z-y)).comp (ref z)) y =
+      fderiv ℝ measured y) :
+    let inv := metricRowRightInverse metric (ref y)
+    (∀ ξ, L ξ = ((fderiv ℝ measured y - fderiv ℝ ref y) ξ).comp inv) ∧
+    WeightedJetBound J v B (fun z => (ContinuousLinearMap.id ℝ N₁ + L (z-y)).comp (ref z))
+      ((1+((J:ℝ)+1)*((M+R)*K))*R) := by
+  intro inv
+  let A := fun z : X => ContinuousLinearMap.id ℝ N₁ + L (z-y)
+  let D₁ := fderiv ℝ measured y - fderiv ℝ ref y
+  have idy : A y = ContinuousLinearMap.id ℝ N₁ := by simp [A]
+  have dy : HasFDerivAt (fun z : X => z-y) (ContinuousLinearMap.id ℝ X) y :=
+    (hasFDerivAt_id y).sub_const y
+  have aJet : HasFDerivAt A L y := by
+    simpa only [A,Function.comp_def,ContinuousLinearMap.comp_id] using
+      (L.hasFDerivAt.comp y dy).const_add (ContinuousLinearMap.id ℝ N₁)
+  have refJet := (smooth.contDiffAt (opened.mem_nhds (inside hy))).differentiableAt (by simp)
+  have deriv := (aJet.clm_comp refJet.hasFDerivAt).fderiv
+  have exactSlope (ξ : X) : L ξ = (D₁ ξ).comp inv := by
+    ext w
+    have atVector := congrArg (fun m : X →L[ℝ] S₁ →L[ℝ] N₁ => m ξ (inv w))
+      (jets.symm.trans deriv)
+    change fderiv ℝ measured y ξ (inv w) =
+      A y (fderiv ℝ ref y ξ (inv w)) + L ξ (ref y (inv w)) at atVector
+    rw [idy,ContinuousLinearMap.id_apply,early.2.1 w] at atVector
+    change L ξ w=fderiv ℝ measured y ξ (inv w)-fderiv ℝ ref y ξ (inv w)
+    rw [atVector]
+    abel
+  refine ⟨exactSlope,?_⟩
+  have bound : ‖L‖ ≤ ‖D₁‖ * ‖inv‖ := by
+    apply L.opNorm_le_bound (by positivity)
+    intro ξ
+    calc
+      ‖L ξ‖ = ‖(D₁ ξ).comp inv‖ := congrArg norm (exactSlope ξ)
+      _ ≤ ‖D₁ ξ‖*‖inv‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ (‖D₁‖*‖ξ‖)*‖inv‖ := mul_le_mul_of_nonneg_right (D₁.le_opNorm _) (norm_nonneg _)
+      _ = _ := by ring
+  have refFirst : (v:ℝ)*‖fderiv ℝ ref y‖ ≤ R := by
+    simpa only [pow_one, norm_iteratedFDeriv_one] using price.2 1 (le_max_left _ J) y hy
+  have ds : (v:ℝ)*‖D₁‖ ≤ M+R := by
+    calc
+      _ ≤ (v:ℝ)*(‖fderiv ℝ measured y‖+‖fderiv ℝ ref y‖) :=
+        mul_le_mul_of_nonneg_left (norm_sub_le _ _) v.property.le
+      _ ≤ _ := by rw [mul_add]; exact add_le_add first refFirst
+  apply weighted_affine_output_row ref y L opened smooth v J inside ball
+    ⟨price.1,fun k hk => price.2 k (hk.trans (le_max_right 1 J))⟩
+  calc
+    _ ≤ (v:ℝ)*(‖D₁‖*‖inv‖) := mul_le_mul_of_nonneg_left bound v.property.le
+    _ = ((v:ℝ)*‖D₁‖)*‖inv‖ := (mul_assoc _ _ _).symm
+    _ ≤ (M+R)*K := mul_le_mul ds early.2.2.1 (norm_nonneg _) ((mul_nonneg v.property.le (norm_nonneg _)).trans ds)
+
+#print axioms weighted_calibrated_row_of_measured_jet
 #print axioms weighted_affine_output_row
 #print axioms FullMetricRowJetPrice
 #print axioms norm_material_dilated_jet
