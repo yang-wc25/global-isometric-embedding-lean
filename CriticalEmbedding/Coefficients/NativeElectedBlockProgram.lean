@@ -32,7 +32,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open scoped AtlasParameterInstances
 
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
+open Incidence.ActualCopies DirectedMasterFunding CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.InvoicePrimitives
 open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 open Convergence Convergence.Smoothing Installation.TerminalMetricBudget.InstalledPacket
 open Installation.FiniteInstallationFamily Installation.NativeAccelerationJets Installation.DonorGramJets
@@ -155,7 +155,8 @@ variable (rawSmooth : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,�
   (core : RetainedSite n («D».beforePulse+1) → Set M) (copies : ClosedCopyPrograms «D».name core d ds)
 
 local notation "ψ" => originalPaidCopyWeight core copies
-variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas)
+open CriticalEmbedding.Endpoint
+variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : CriticalEmbedding.Endpoint.PhysicalTransferBlocks atlas)
 local notation "bCount" => «D».beforePulse
 local notation "ord" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
 local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
@@ -172,7 +173,7 @@ def OriginalPaidBlockProgram : Prop :=
   ∃ metricCap>(0:ℝ),WeightMetricAllowance g atlas metricCap ∧
     ∀ (request : ℕ → ℝ) (requestPos : ∀ j,0<request j) (guard : ℝ) (hg : 0<guard),
     let analytic := weightInitialAllowance request metricCap
-    ∃ hpos : ∀ j,0<analytic j,∃ U : PrefixChartCollars atlas bCount,∃ minimum≥(1:ℝ),
+    ∃ hpos : ∀ j,0<analytic j,∃ U : PrefixChartCollars atlas «D».beforePulse,∃ minimum≥(1:ℝ),
       ∀ held≥minimum,∃ τ∈Ioc (0:ℝ) 1,∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧
       ∃ maxA>(0:ℝ),∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -191,7 +192,7 @@ theorem elect_original_block_program
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : CriticalEmbedding.Endpoint.WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) :
@@ -232,7 +233,7 @@ theorem RotatedOriginalMean.to_block_program (href : ContMDiff IM 𝓘(ℝ,Amb) 
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
-    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
+    (firsts : CriticalEmbedding.Endpoint.WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε Φ)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
     (solved : HistoryCoordinates.solvedWindow «D» raw z m ρ θ d ds δ C code ε)
     (prices : HistoryCoordinates.GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
