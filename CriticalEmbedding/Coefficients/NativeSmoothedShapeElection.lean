@@ -10728,7 +10728,7 @@ private theorem actual_normal_entry_lower {S : Type} [NormedAddCommGroup S] [Nor
   rw [←div_eq_inv_mul,div_le_iff₀ pos]
   exact h.trans (by nlinarith only [norm_nonneg (E b)])
 
-private def physicalNormalColumnRead {S:Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
+def physicalNormalColumnRead {S:Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
     [FiniteDimensional ℝ S] {h:ℕ} (tensor:S≃ₗ[ℝ] SymmetricSquare Model) (i:Fin h) :
     (S→L[ℝ] CriticalEmbedding.E h) →L[ℝ] ChartForm Model :=
   (normalMeanStressReader tensor).comp ((ContinuousLinearMap.compL ℝ S (CriticalEmbedding.E h) ℝ)

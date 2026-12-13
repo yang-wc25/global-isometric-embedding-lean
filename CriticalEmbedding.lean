@@ -278,7 +278,8 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   intro c
   obtain ⟨hs,budget,rowPrice,bounded,_,_,_,_,_,reader,_,run⟩ := atCenter c
   refine ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,?_⟩,reader,fun parts ↦ (run parts).exists_prescribed_metric⟩
-  exact (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
+  exact ((CriticalEmbedding.Endpoint.finiteExitCap_le_uniform ag blocks budget guard hg r).trans
+    (min_le_left _ _)).trans ((bounded r).2.trans (min_le_left _ _))
 
 section FundedGrid
 set_option backward.isDefEq.respectTransparency false
@@ -402,7 +403,8 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installa
   intro c
   obtain ⟨hs,budget,rowPrice,bounded,_,_,_,_,_,reader,_,run⟩ := atCenter c
   refine ⟨hs,budget,rowPrice,fun r ↦ ⟨(bounded r).1,?_⟩,reader,fun parts ↦ (run parts).exists_prescribed_metric⟩
-  exact (finiteExitCap_le_weight_allowance ag blocks budget guard hg r).trans ((bounded r).2.trans (min_le_left _ _))
+  exact ((CriticalEmbedding.Endpoint.finiteExitCap_le_uniform ag blocks budget guard hg r).trans
+    (min_le_left _ _)).trans ((bounded r).2.trans (min_le_left _ _))
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installation_with_row_price
 
@@ -29130,44 +29132,6 @@ private theorem registered_masked_positions {site : Site} (B : FixedGaussianMate
     · simp only [Set.indicator_of_mem hx,Function.comp_apply, T,
         (B.masked_positions (materialChartPart B.chart a) sm (B.chart x)).2,atChart x hx]
     · simp only [Set.indicator_of_notMem hx,smul_zero]
-
-theorem ReachedGaussianPartition.charged_grid_atomic_intensity_le (order p J:ℕ) (C:ℝ)
-    (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
-    (d w:{t:ℝ//0<t}) (small:(d:ℝ)≤w)
-    (c:X) (hc:c∈(E₀.equation R i).domain) (fees:ℕ→ℝ×ℝ)
-    (source:∀j≤p,WeightedJetBound (J-j) w (E₀.equation R i).domain
-      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2)
-    (μcap sheetCap:ℝ≥0) (hm:(E₀.gaussian R order i).law₀.real univ≤μcap)
-    (hs:((R i.val).packet.density a:ℝ)≤sheetCap)
-    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀) (l:Fin atoms.count) :
-    atoms.weight l*(((R i.val).packet.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)) ≤
-      (Real.sqrt μcap*Real.sqrt ((sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees))^2 := by
-  have mass : atoms.weight l≤μcap := (Finset.single_le_sum (s:=Finset.univ)
-    (fun j _=>(atoms.positive j).le) (Finset.mem_univ l)).trans (atoms.mass.le.trans hm)
-  let coef:=fun j:ℕ=>(E₀.sharedTargets R order C j).densityRead R E₀ order j C i a c
-  have one : (d:ℝ)/(w:ℝ)≤1 := (div_le_one w.property).mpr small
-  have point (j : Fin (p+1)) : (d:ℝ)^j.val*coef j.val≤|(fees j.val).2| := by
-    have h := (source j.val (Nat.le_of_lt_succ j.isLt)).2 0 (Nat.zero_le _) c hc
-    have weight : |(w:ℝ)^j.val*coef j.val|≤(fees j.val).2 := by
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,smul_eq_mul,coef] using h
-    calc
-      _ ≤ |(d:ℝ)^j.val*coef j.val| := le_abs_self _
-      _ = ((d:ℝ)/(w:ℝ))^j.val*|(w:ℝ)^j.val*coef j.val| := by
-        rw [abs_mul,abs_mul,abs_pow,abs_pow,abs_of_pos d.property,abs_of_pos w.property,div_pow]
-        field_simp [pow_ne_zero j.val w.property.ne'] <;> ring
-      _ ≤ |(w:ℝ)^j.val*coef j.val| :=
-        mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ (div_nonneg d.property.le w.property.le) one)
-      _ ≤ _ := weight.trans (le_abs_self _)
-  have strength : E₀.actualStrength R order p C i a d c≤physicalDensityPolynomialFee p 0 fees := by
-    simpa only [ReachedGaussianPartition.actualStrength,physicalDensityPolynomialFee,coef,pow_zero,one_pow,one_mul]
-      using Finset.sum_le_sum (s:=Finset.univ) (fun j _=>point j)
-  have nonneg : 0≤physicalDensityPolynomialFee p 0 fees := by
-    unfold physicalDensityPolynomialFee
-    exact Finset.sum_nonneg (fun _ _=>by positivity)
-  rw [mul_pow,Real.sq_sqrt μcap.property,Real.sq_sqrt (mul_nonneg sheetCap.property nonneg)]
-  exact mul_le_mul mass (mul_le_mul hs (max_le nonneg strength) (le_max_left _ _) sheetCap.property)
-    (mul_nonneg ((R i.val).packet.density a).property (le_max_left _ _)) μcap.property
-
 
 section RegisteredSinePlacement
 
