@@ -15773,11 +15773,11 @@ theorem registered_calibrated_seed_paid (base : NativeGridSeedCosts) :
     ∀ eps : ℝ, eps ≤ 1 → 2*eps+eps ≤ (cost.meanError 0 : ℝ) := by
   intro cost
   refine ⟨?_,?_,rfl,?_⟩
-  · simp only [cost,registeredCalibratedSeed,if_pos rfl]
+  · simp only [cost,registeredCalibratedSeed,ite_true]
   · simp only [cost,registeredCalibratedSeed,if_neg (by decide : (1 : Fin 2) ≠ 0)]
   · intro eps small
     have fee : (⟨3,by norm_num⟩ : ℝ≥0) ≤ cost.meanError 0 := by
-      simp only [cost,registeredCalibratedSeed,if_pos rfl]
+      simp only [cost,registeredCalibratedSeed,ite_true]
       exact le_max_right _ _
     have price : (3:ℝ) ≤ (cost.meanError 0 : ℝ) := fee
     exact (show 2*eps+eps ≤ (3:ℝ) by linarith only [small]).trans price
@@ -24911,13 +24911,18 @@ theorem registered_physical_atoms_paid
     samplingGridCountRate_spatial n (count*slots) 2 (fun _ : Unit => d) (fun _ => power),?_,?_⟩
   · intro i
     by_cases hi : i = 0
-    · simp only [actual,registeredFirstMovement,if_pos hi] <;> norm_num
+    · subst i
+      rfl
     · simp only [actual,registeredFirstMovement,if_neg hi,raw,registeredPhysicalAtoms,
         calibratedSpatialMomentGaussianSeedCosts,NativeGridSeedCosts.withSampledPrimary,
         originalFirstMeanSeedCosts,registeredCalibratedSeed,registeredPhysicalSeed] <;> norm_num
   · intro i
-    change ((if i = 0 then max (3:ℝ≥0) 3 else (3:ℝ≥0)) : ℝ) = _
-    simp
+    change (↑(if i = 0 then max (3:ℝ≥0) ⟨3,by norm_num⟩ else (3:ℝ≥0)) : ℝ) = 3
+    split
+    · rw [NNReal.coe_max]
+      change max ((↑(3:ℝ≥0)):ℝ) 3 = 3
+      norm_num
+    · norm_num
 
 variable [DecidableEq L]
 
