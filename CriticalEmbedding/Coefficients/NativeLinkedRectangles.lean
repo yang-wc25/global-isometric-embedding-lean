@@ -294,8 +294,12 @@ theorem linkedRefine (w : X₁) (sg : Neighborhood w.val.1.val)
       fullRoom (getF l) ⊆ U.val := by
   let v : smallDisc := w.val.1
   let t : Disc := fDisc v
-  obtain ⟨j,openJ,subJ,marked⟩ := linkedFullBox (f := f) (lo := lo) (hi := hi) (code := code)
+  have selected := linkedFullBox (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ t U
+  let j := selected.choose
+  have openJ := selected.choose_spec.1
+  have subJ := selected.choose_spec.2.1
+  have marked := selected.choose_spec.2.2
   let lg : Neighborhood (inclP v.val) := ⟨fullRoom j,mem_interior_iff_mem_nhds.mp openJ⟩
   let i : Idx := atRoot (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames v sg lg
   have atW := supports_at_center (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
@@ -327,9 +331,10 @@ private theorem linkedOrder (l k : L)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k y.val.1 (incS hy.1)⟩,incS⟩,
     ⟨fun y hy => ⟨incL hy.1,k.property.2 y.val.1 (incL hy.1)⟩,incL⟩⟩
 
-theorem linked_finite_lower : AmbientBasis.FiniteLower πD (fun w : L => feet (getM w)) := by
-  exact linkedLower (X := ↥retainedZeroSet) (Y := ↥remaining) (W := smallDisc) (I := L)
-    πD (fun v : smallDisc => inclP v.val) (fun l : L => feet (getM l))
+theorem linked_finite_lower : AmbientBasis.FiniteLower (X := TopCat.of X₁) (B := TopCat.of ↥smallDisc)
+    (linkedSheet (D₁ := ↥smallDisc) full ν) (fun w : L => feet (getM w)) := by
+  exact linkedLower (E := TopCat.of X₁) (X := ↥retainedZeroSet) (Y := ↥remaining) (W := smallDisc) (I := L)
+    (linkedSheet (D₁ := ↥smallDisc) full ν) (fun v : smallDisc => inclP v.val) (fun l : L => feet (getM l))
     (fun l : L => (F (getM l)).small.val.2) (fun l : L => (F (getM l)).large.val.2)
     (fun l : L => fullRoom (getF l)) (fun _ _ h => h.1)
     (fun l => regions_near (f := f) (lo := lo) (hi := hi) (code := code)
