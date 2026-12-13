@@ -1,0 +1,720 @@
+diff --git a/CriticalEmbedding/Feedback/FundedTailPaidRoom.lean b/CriticalEmbedding/Feedback/FundedTailPaidRoom.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailPaidRoom.lean
+@@ -0,0 +1,73 @@
++import CriticalEmbedding.Feedback.FundedTailRoom
++import CriticalEmbedding.Feedback.FundedTailPurchase
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailPaidRoom
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedPaidRoomFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedPaidRoomFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Pos" => {v : ℝ // 0 < v}
++
++theorem FundedTailPaid.room
++    {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
++    {g : Reference.Draft.Metric n M} {F : M → Y} {μ L α guard : ℝ} {hg : 0 < guard}
++    {center : idx → X} {s u t : Pos} {r order d : ℕ} {price σ ε : ℝ}
++    (paid : FundedTailPaid ag blocks r d center s F L hg u t price σ ε)
++    (hs : (s:ℝ) ≤ 1) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hm : 0 < μ) (hu : μ ≤ 1)
++    {p : PhysicalIterationState (n:=n) (M:=M)}
++    (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag (ℕ ⊕ ℕ))
++    (source : PhysicalCorrectionOrderAt ag center s blocks.block g F μ L α guard r order p)
++    (dim : q+n = criticalDim n) (ha : 0 < α)
++    (low : ‖p.low ag center s‖ ≤ guard) (small : p.amplitude ≤ (u:ℝ)) :
++    let site := reachedMixedPhysicalSite ag blocks center s hs g F smooth μ hm hu r sampling p windows
++    let b := fundedTailWidth p (blocks.block r)
++    ∀ (i : idx) (N D₀ : NormalMeanChart S q site.reference (site.chart i) site.σ)
++      {j : S ≃ₗ[ℝ] SymmetricSquare X} {B : ℝ},
++      N.stress = j → FundedStableRoom site g j B i N →
++      D₀.support = N.support → D₀.stress = N.stress →
++      ∃ O : Set X, IsOpen O ∧ D₀.support ⊆ O ∧ O ⊆ D₀.domain ∧
++        ForcingJet d b O D₀.support (fundedMetricOne site g i D₀)
++          (fundedTailRoomPrice q ag g j μ B L α ha d) := by
++  have cap := small.trans paid.2
++  unfold fundedTailCut at cap
++  rw [dif_pos (show (s:ℝ) ≤ 1 ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ 0 < (t:ℝ)
++    from ⟨hs,smooth,t.2⟩)] at cap
++  exact source.funded_tail_room blocks smooth hm hu hg hs sampling windows dim ha low d
++    (cap.trans (min_le_left _ _))
++
++#print axioms FundedTailPaid.room
++end FundedTailPaidRoom
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailPaidJets.lean b/CriticalEmbedding/Feedback/FundedTailPaidJets.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailPaidJets.lean
+@@ -0,0 +1,89 @@
++import CriticalEmbedding.Feedback.FundedTailPurchase
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailPaidJets
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5200000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++variable {n : ℕ} {M idx κ : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M] [Fintype idx] [DecidableEq κ]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IY" => 𝓘(ℝ,Y)
++local notation "State" => PhysicalIterationState (n:=n) (M:=M)
++local notation "Pos" => {v : ℝ // 0 < v}
++
++variable {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
++  {c : idx → X} {s : Pos} {g : Reference.Draft.Metric n M} {F : M → Y}
++  {μ L α guard : ℝ} {r Q : ℕ} {u t : Pos}
++  {hg : 0 < guard} {hs : (s:ℝ) ≤ 1} {price σ ε K d : ℝ} {p : State}
++  {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++  {U Z : Set X} {f : X → V}
++
++/-- The purchase may include other charges. Only the actual jet cost
++has to fit inside the posted bill. The first width gain pays that bill
++and each derivative beyond the first retains a further width gain. -/
++theorem FundedTailPaid.jet_gain
++    (paid : FundedTailPaid ag blocks r Q c s F L hg u t price σ ε)
++    (std : PhysicalIterationStandard ag c s hs blocks.block g F ((s:ℝ)*μ) r p)
++    (exp : (blocks.block r).ε = blockExponent r/2048)
++    (small : p.amplitude ≤ (u:ℝ)) (σ₀ : 0 ≤ σ) (σmargin : σ ≤ physicalFeedbackMargin r)
++    (cost : K ≤ |price|) (jet : ForcingJet Q (fundedTailWidth p (blocks.block r)) U Z f K)
++    (hd : 0 ≤ d) (band : d ≤ Real.sqrt (p.amplitude^(blockExponent r)))
++    (k : ℕ) (hk : 1 ≤ k) (kn : k ≤ Q) (x : X) (hx : x ∈ Z) :
++    d^k * ‖iteratedFDeriv ℝ k f x‖ <
++      (p.amplitude^(physicalFeedbackMargin r))^(k-1) * ε := by
++  let b := fundedTailWidth p (blocks.block r)
++  let R := p.amplitude^(physicalFeedbackMargin r)
++  have rp : 0 < R := Real.rpow_pos_of_pos p.positive _
++  have ratio : d/(b:ℝ) ≤ R :=
++    (div_le_div_of_nonneg_right band b.property.le).trans
++      (std.funded_tail_width (blocks:=blocks) exp).2
++  have cap : R ≤ (u:ℝ)^σ :=
++    (Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le σmargin).trans
++      (Real.rpow_le_rpow p.positive.le small σ₀)
++  have first : R*K < ε :=
++    (mul_le_mul cap cost jet.budget.2.1 (Real.rpow_nonneg u.property.le _)).trans_lt paid.1
++  calc
++    _ = (d/(b:ℝ))^k * ((b:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖) := by
++      rw [div_pow]; field_simp [b.property.ne'] <;> ring
++    _ ≤ R^k * K :=
++      mul_le_mul (pow_le_pow_left₀ (div_nonneg hd b.property.le) ratio k)
++        (jet.budget.2.2 k kn x hx)
++        (mul_nonneg (pow_nonneg b.property.le _) (norm_nonneg _)) (pow_nonneg rp.le k)
++    _ = R^(k-1) * (R*K) := by rw [← mul_assoc,← pow_succ,Nat.sub_add_cancel hk]
++    _ < _ := mul_lt_mul_of_pos_left first (pow_pos rp _)
++
++/-- Strict uniform estimate for all paid positive orders and for
++every observation band no wider than the coarse one. -/
++theorem FundedTailPaid.jet
++    (paid : FundedTailPaid ag blocks r Q c s F L hg u t price σ ε)
++    (std : PhysicalIterationStandard ag c s hs blocks.block g F ((s:ℝ)*μ) r p)
++    (exp : (blocks.block r).ε = blockExponent r/2048)
++    (small : p.amplitude ≤ (u:ℝ)) (σ₀ : 0 ≤ σ) (σmargin : σ ≤ physicalFeedbackMargin r)
++    (cost : K ≤ |price|) (jet : ForcingJet Q (fundedTailWidth p (blocks.block r)) U Z f K)
++    (hd : 0 ≤ d) (band : d ≤ Real.sqrt (p.amplitude^(blockExponent r)))
++    (k : ℕ) (hk : 1 ≤ k) (kn : k ≤ Q) (x : X) (hx : x ∈ Z) :
++    d^k * ‖iteratedFDeriv ℝ k f x‖ < ε := by
++  have ep : 0 ≤ ε :=
++    (mul_nonneg (Real.rpow_nonneg u.property.le σ) (abs_nonneg price)).trans paid.1.le
++  refine (paid.jet_gain std exp small σ₀ σmargin cost jet hd band k hk kn x hx).trans_le ?_
++  exact mul_le_of_le_one_left ep (pow_le_one₀ (Real.rpow_nonneg p.positive.le _)
++    (Real.rpow_le_one p.positive.le p.small.le (physicalFeedbackMargin_pos r).le))
++
++#print axioms FundedTailPaid.jet_gain
++#print axioms FundedTailPaid.jet
++end FundedTailPaidJets
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailOverlap.lean b/CriticalEmbedding/Feedback/FundedTailOverlap.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailOverlap.lean
+@@ -0,0 +1,214 @@
++import CriticalEmbedding.Feedback.FundedTailPurchase
++import CriticalEmbedding.Feedback.FundedMetricPull
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailOverlap
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailOverlapFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailOverlapFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Pos" => {x : ℝ // 0 < x}
++
++def fundedTailChain (T : ℝ) (N : ℕ) : ℝ :=
++  ∑ k ∈ Finset.range (N+1), (k.factorial:ℝ)*T^k
++
++/-- Pull an arbitrary operator field to a single observation. Only
++positive derivatives of the transition are needed, in either chart. -/
++theorem ForcingJet.funded_tail_comp {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {N : ℕ} {v : Pos} (hv : (v:ℝ) ≤ 1) {U O Z : Set X} {z : X}
++    (openU : IsOpen U) (openO : IsOpen O) (center : z ∈ U) (R : X → X)
++    (reg : ContDiffOn ℝ ∞ R U) (maps : MapsTo R U O) (sample : R z ∈ Z)
++    (T : ℝ) (one : 1 ≤ T) (tr : ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ T^k)
++    {f : X → W} {C : ℝ} (src : ForcingJet N v O Z f C) :
++    ForcingJet N v U {z} (f ∘ R) (fundedTailChain T N*C) := by
++  let A := ∑ k ∈ Finset.range (N+1), (k.factorial:ℝ)*T^k
++  have a0 : 0 ≤ A := Finset.sum_nonneg fun k _ ↦ mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (zero_le_one.trans one) _)
++  have comp : ForcingJet N v U {z} (f ∘ R) (A*C) := by
++    have smooth := src.smooth.comp reg maps
++    refine ⟨smooth,smooth.of_le (by simp),mul_nonneg a0 src.budget.2.1,?_⟩
++    intro k hk y hy
++    have yz : y = z := Set.mem_singleton_iff.mp hy
++    subst y
++    let B := C/(v:ℝ)^k
++    have pos := pow_pos v.property k
++    have outer (p : ℕ) (hp : p ≤ k) : ‖iteratedFDerivWithin ℝ p f O (R z)‖ ≤ B := by
++      rw [iteratedFDerivWithin_of_isOpen p openO (maps center)]
++      apply (le_div_iff₀ pos).2
++      rw [mul_comm]
++      exact (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one v.property.le hv hp) (norm_nonneg _)).trans
++        (src.budget.2.2 p (hp.trans hk) _ sample)
++    have bound := norm_iteratedFDerivWithin_comp_le src.smooth reg (n := k) (by simp) openO.uniqueDiffOn
++      openU.uniqueDiffOn maps center (C := B) («D» := T) outer (fun p h1 hp ↦ by
++        rw [iteratedFDerivWithin_of_isOpen p openU center]
++        exact tr p h1 (by omega))
++    have price : (k.factorial:ℝ)*T^k ≤ A := Finset.single_le_sum
++      (f := fun p : ℕ ↦ (p.factorial:ℝ)*T^p)
++      (fun p _ ↦ mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (zero_le_one.trans one) p)) (Finset.mem_range.mpr (by omega))
++    calc
++      _ = (v:ℝ)^k*‖iteratedFDerivWithin ℝ k (f ∘ R) U z‖ := by rw [iteratedFDerivWithin_of_isOpen k openU center]
++      _ ≤ (v:ℝ)^k*((k.factorial:ℝ)*B*T^k) := mul_le_mul_of_nonneg_left bound pos.le
++      _ = ((k.factorial:ℝ)*T^k)*C := by
++        dsimp only [B]
++        field_simp [pos.ne'] <;> ring
++      _ ≤ _ := mul_le_mul_of_nonneg_right price src.budget.2.1
++
++  exact comp
++
++private theorem funded_tail_flip_comp {U₁ U₂ U₃ : Type*}
++    [NormedAddCommGroup U₁] [NormedSpace ℝ U₁] [NormedAddCommGroup U₂] [NormedSpace ℝ U₂]
++    [NormedAddCommGroup U₃] [NormedSpace ℝ U₃] :
++    ‖(ContinuousLinearMap.compL ℝ U₁ U₂ U₃).flip‖ ≤ 1 := by
++  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
++  intro v
++  rw [one_mul]
++  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
++  intro w
++  rw [mul_comm]
++  exact ContinuousLinearMap.opNorm_comp_le w v
++
++theorem ForcingJet.funded_tail_slots {N : ℕ} {b : Pos} {U Z : Set X}
++    (op : IsOpen U) (inside : Z ⊆ U) {R : X → X →L[ℝ] X} {K : ℝ}
++    (jet : ForcingJet N b U Z R K) :
++    ForcingJet N b U Z (fun x ↦ fundedMetricPullSlots (R x)) ((2:ℝ)^N*K*K) := by
++  let L := (ContinuousLinearMap.compL ℝ X X ℝ).flip
++  let H := ContinuousLinearMap.compL ℝ X (StrongDual ℝ X) (StrongDual ℝ X)
++  let J := (ContinuousLinearMap.compL ℝ X X (StrongDual ℝ X)).flip
++  have first := (ForcingJet.linear op inside L jet).increase
++    (mul_le_of_le_one_left jet.budget.2.1 (funded_tail_flip_comp (U₁:=X) (U₂:=X) (U₃:=ℝ)))
++  have second := (ForcingJet.linear op inside H first).increase
++    (mul_le_of_le_one_left jet.budget.2.1 (ContinuousLinearMap.norm_compL_le _ _ _ _))
++  have third := (ForcingJet.linear op inside J jet).increase
++    (mul_le_of_le_one_left jet.budget.2.1
++      (funded_tail_flip_comp (U₁:=X) (U₂:=X) (U₃:=StrongDual ℝ X)))
++  exact ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ Form Form Form)
++    (ContinuousLinearMap.norm_compL_le _ _ _ _) second third
++
++def fundedTailTransition (ag : BufferedScalarAtlas idx n M) (Q : ℕ) : ℝ :=
++  ag.integerPacketTransitionCost ag.observationBody
++    (fun i ↦ (ag.compact_observationBody i).isClosed) ag.observationBody_subset_source Q
++
++def fundedTailPullPrice (ag : BufferedScalarAtlas idx n M) (Q : ℕ) (K : ℝ) : ℝ :=
++  let T := fundedTailTransition ag Q
++  let A := fundedTailChain T Q
++  let C := A*T^(Q+1)
++  (2:ℝ)^Q*(A*K)*((2:ℝ)^Q*C*C)
++
++variable (site : Site) (g : MetricG)
++
++/-- An observed operator transports two covariant slots by the inverse
++transition. Its estimate uses only the room jet on its actual support. -/
++theorem fundedMetricOwnerPull_tail (a i : idx)
++    (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    {Q : ℕ} {b : Pos} (hb : (b:ℝ) ≤ 1) {K : ℝ}
++    {Ω : Set X} (opened : IsOpen Ω) (covers : N.support ⊆ Ω)
++    (jet : ForcingJet Q b Ω N.support (fundedMetricOne site g i N) K)
++    (z : X) (hz : z ∈ site.obs a)
++    (live : (site.chart a).symm z ∈ (site.chart i).source)
++    (hit : site.chart i ((site.chart a).symm z) ∈ N.support)
++    (observed : site.chart i ((site.chart a).symm z) ∈ site.obs i) :
++    ∃ chartU : Set X, IsOpen chartU ∧ z ∈ chartU ∧
++      ForcingJet Q b chartU {z} (fundedMetricOwnerPull site g a i N)
++        (fundedTailPullPrice site.atlas Q K) := by
++  let d := site.chart a
++  let e := site.chart i
++  let R := (e : M → X) ∘ (d.symm : X → M)
++  let x := d.symm z
++  let p := R z
++  let W := (d : M → X) ∘ (e.symm : X → M)
++  let U := d.target ∩ (d.symm : X → M) ⁻¹' e.source
++  let O := e.target ∩ (e.symm : X → M) ⁻¹' d.source
++  have target : z ∈ d.target :=
++    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  have back : e.symm p = x := e.left_inv live
++  have atU : z ∈ U := ⟨target,live⟩
++  have atO : p ∈ O := by
++    refine ⟨e.map_source live,?_⟩
++    change e.symm p ∈ d.source
++    rw [back]
++    exact d.map_target target
++  have maximal (k : idx) : site.chart k ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart k) (site.center k) site.scale
++  have op : IsOpen U := d.isOpen_inter_preimage_symm e.open_source
++  have oq : IsOpen O := e.isOpen_inter_preimage_symm d.open_source
++  have sr : ContDiffOn ℝ ∞ R U := maximalTransition_contDiffOn (maximal i) (maximal a)
++  have sw : ContDiffOn ℝ ∞ W O := maximalTransition_contDiffOn (maximal a) (maximal i)
++  let ag := site.atlas
++  have tr := ag.integerPacketTransitionCost_spec ag.observationBody
++    (fun j ↦ (ag.compact_observationBody j).isClosed) ag.observationBody_subset_source Q
++  have inI : x ∈ ag.observationBody i := by
++    refine ⟨site.center i + (site.scale:ℝ) • p,?_,back⟩
++    change p ∈ tsupport (nativeOuterCutoff (ag.cutoff i) (site.center i) site.scale) at observed
++    rwa [nativeOuterCutoff_tsupport] at observed
++  have inA : e.symm p ∈ ag.observationBody a := by
++    rw [back]
++    refine ⟨site.center a + (site.scale:ℝ) • z,?_,rfl⟩
++    change z ∈ tsupport (nativeOuterCutoff (ag.cutoff a) (site.center a) site.scale) at hz
++    rwa [nativeOuterCutoff_tsupport] at hz
++  let T := fundedTailTransition ag Q
++  have hT : 1 ≤ T := tr.1
++  have forward : ∀ k, 1 ≤ k → k ≤ Q+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ T^k :=
++    fun k hk kn ↦ tr.2 site.center site.scale site.smallScale i a z hz inI k hk (by omega)
++  have backward : ∀ k, 1 ≤ k → k ≤ Q+1 → ‖iteratedFDeriv ℝ k W p‖ ≤ T^k :=
++    fun k hk kn ↦ tr.2 site.center site.scale site.smallScale a i p observed inA k hk (by omega)
++  have neighborhood : U ∩ R ⁻¹' (O ∩ Ω) ∈ 𝓝 z :=
++    inter_mem (op.mem_nhds atU)
++      ((sr.continuousOn.continuousAt (op.mem_nhds atU)).preimage_mem_nhds
++        ((oq.inter opened).mem_nhds (show R z ∈ O ∩ Ω from ⟨atO,covers hit⟩)))
++  obtain ⟨H,subH,oh,zh⟩ := _root_.mem_nhds_iff.mp neighborhood
++  have one : ({z} : Set X) ⊆ H := Set.singleton_subset_iff.2 zh
++  have restr := sr.mono (show H ⊆ U from fun _ h ↦ (subH h).1)
++  have toO : MapsTo R H O := fun _ h ↦ (subH h).2.1
++  have toΩ : MapsTo R H Ω := fun _ h ↦ (subH h).2.2
++  have jac : ForcingJet Q b O {p} (fderiv ℝ W) (T^(Q+1)) := by
++    apply ForcingJet.derivative oq sw (pow_nonneg (zero_le_one.trans hT) _)
++    intro k hk y hy
++    have yp : y = p := Set.mem_singleton_iff.mp hy
++    subst y
++    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ b.2.le hb)).trans
++      ((backward _ (by omega) (by omega)).trans (pow_le_pow_right₀ hT (by omega)))
++  have onRoom := ForcingJet.funded_tail_comp hb oh opened zh R restr toΩ hit T hT forward jet
++  have inverse := ForcingJet.funded_tail_comp hb oh oq zh R restr toO
++    (show R z ∈ ({p} : Set X) from Set.mem_singleton p) T hT forward jac
++  have both := ForcingJet.funded_tail_slots oh one inverse
++  refine ⟨H,oh,zh,?_⟩
++  exact ForcingJet.bilinear oh one (ContinuousLinearMap.compL ℝ Form Form Y)
++    (ContinuousLinearMap.norm_compL_le _ _ _ _) onRoom both
++
++#print axioms ForcingJet.funded_tail_comp
++#print axioms ForcingJet.funded_tail_slots
++#print axioms fundedMetricOwnerPull_tail
++
++end FundedTailOverlap
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailEscape.lean b/CriticalEmbedding/Feedback/FundedTailEscape.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailEscape.lean
+@@ -0,0 +1,189 @@
++import CriticalEmbedding.Feedback.FundedMetricEscape
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical
++
++section FundedTailEscape
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 9600000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailEscapeFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailEscapeFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++
++
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++local notation "AType" => idx → X → Form →L[ℝ] Y
++
++/-- Only the endpoint width is needed to exclude motion. The bound
++does not include the extra gain from the determinant scale. -/
++def FundedTailOperatorPaid (site : Site) (A : AType) (r Q : ℕ) (price : ℝ≥0) : Prop :=
++  ∀ a z, z ∈ site.obs a → ∀ i : ℕ, 1 ≤ i → i ≤ Q →
++    Real.sqrt (site.amplitude^(blockExponent r)) ^ i *
++      ‖iteratedFDeriv ℝ i (A a) z‖ ≤ (price:ℝ)
++
++variable {site : Site} {chart : Room → idx}
++  {part : SmoothPartitionOfUnity Room IM M (univ : Set M)}
++  {N : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ}
++  {A : AType} {C s fee τ : ℝ} {price : ℝ≥0} {r m d Q : ℕ}
++
++theorem fundedTailOperatorPaid_of_small {t : ℝ} (le : t ≤ (price:ℝ))
++    (small : ∀ a z, z ∈ site.obs a → ∀ h : ℝ,
++      0 ≤ h → h ≤ Real.sqrt (site.amplitude^(blockExponent r)) →
++      ∀ i : ℕ, 1 ≤ i → i ≤ Q → h^i * ‖iteratedFDeriv ℝ i (A a) z‖ ≤ t) :
++    FundedTailOperatorPaid site A r Q price :=
++  fun a z hz i hi iq ↦ (small a z hz _ (Real.sqrt_nonneg _) le_rfl i hi iq).trans le
++
++theorem FundedShapeNormalJet.false_of_paid {T : RoomTensor}
++    (bad : FundedShapeNormalJet site chart part N C A T r d s fee price)
++    (order : d+3 ≤ Q) (paid : FundedTailOperatorPaid site A r Q price) : False := by
++  obtain ⟨a,z,hz,k,hk,_,⟨i,hi,ik,excess⟩,_,_⟩ := bad
++  have unit : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
++  have bound := paid a z hz i hi (by omega)
++  exact (not_lt_of_ge ((mul_le_of_le_one_left
++    (mul_nonneg (pow_nonneg (Real.sqrt_nonneg (site.amplitude^(blockExponent r))) i)
++      (norm_nonneg (iteratedFDeriv ℝ i (A a) z))) unit).trans bound)) excess
++
++/-- The same degree budget also covers the negative Gram branch. -/
++theorem fundedTailEscape_order (n r m : ℕ) :
++    quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 3 ≤
++      quarticFeedbackOrder m (nativeGridFeedbackDepth n r) := by
++  rw [(quarticFeedbackBase_values m _).1]
++  unfold quarticFeedbackOrder
++  omega
++
++/-- The two original residual tests, with the original observation point,
++derivative order, pair of vectors and strict inequality. -/
++def FundedTailKernelEscape (site : Site) (K R : idx → X → X → X → ℝ)
++    (P : QuarticMeanField n M) (r m : ℕ) (τ : ℝ) (cost : NativeGridSeedCosts) : Prop :=
++  (∃ a z, z ∈ site.obs a ∧ ∃ k ≤ quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0,
++    ∃ u v : X, ((cost.meanError 0:ℝ)*site.amplitude^(9/8:ℝ))*(‖u‖*‖v‖) <
++      site.δ^k * ‖iteratedFDeriv ℝ k (K a u v) z‖) ∨
++  (¬ FundedTotalVelocity site P r m τ cost ∧
++    ∃ a z, z ∈ site.obs a ∧ ∃ k ≤ quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2,
++      ∃ u v : X, ((cost.meanError 2:ℝ)*site.amplitude^(1/8:ℝ))*(‖u‖*‖v‖) <
++        site.δ^k * ‖iteratedFDeriv ℝ k (R a u v) z‖)
++
++theorem FundedShapeEscape.kernels_of_paid
++    {K : idx → X → X → X → ℝ} {P : QuarticMeanField n M} {cost : NativeGridSeedCosts}
++    (bad : FundedShapeEscape C site chart part N P K r m τ cost price)
++    (order : quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 3 ≤ Q)
++    (paid : FundedTailOperatorPaid site (fundedReturnOperator site chart part N) r Q price) :
++    FundedTailKernelEscape site K
++      (fundedRoomResidual site part (fun l ↦ site.chart (chart l)) N (fundedNegativeGram P))
++      P r m τ cost := by
++  rcases bad with kernel | motion | ⟨lost,motion | kernel⟩
++  · exact Or.inl kernel
++  · exact (motion.false_of_paid order paid).elim
++  · have fourth : quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2 + 3 ≤ Q := by
++      rw [(quarticFeedbackBase_values m _).2.2]
++      exact le_trans (Nat.add_le_add_right (quarticFeedbackBase_ge m _ 0) 3) order
++    exact (motion.false_of_paid fourth paid).elim
++  · exact Or.inr ⟨lost,kernel⟩
++
++#print axioms FundedShapeNormalJet.false_of_paid
++#print axioms FundedShapeEscape.kernels_of_paid
++
++/-- The charged global derivative is witnessed, without changing either
++argument, in every room meeting the support at the original point. -/
++def FundedTailKernelHit (site : Site)
++    (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++    (K : idx → X → X → X → ℝ) (L : Room → idx → X → X → X → ℝ)
++    (d : ℕ) (b : ℝ) : Prop :=
++  ∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d, ∃ u v : X,
++    b * (‖u‖ * ‖v‖) < site.δ^k * ‖iteratedFDeriv ℝ k (K a u v) z‖ ∧
++    (∃ l, 0 < part l ((site.chart a).symm z)) ∧
++    ∀ l, (site.chart a).symm z ∈ tsupport (part l) →
++      b * (‖u‖ * ‖v‖) < site.δ^k * ‖iteratedFDeriv ℝ k (L l a u v) z‖
++
++/-- A single active room suffices for the upper bound. A surviving
++kernel test holds on all active rooms, including mask boundaries. -/
++theorem FundedMetricEscape.kernels_of_owner
++    {g : Reference.Draft.Metric n M} {j : S ≃ₗ[ℝ] SymmetricSquare X}
++    {B : ℝ} {cost : NativeGridSeedCosts}
++    (bad : FundedMetricEscape j site r m cost chart part N g B τ price)
++    (order : quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 3 ≤ Q)
++    (paid : ∀ l, ∀ D : NormalMeanChart S q site.reference (site.chart (chart l)) site.σ,
++      D.support = (N l).support → D.stress = (N l).stress →
++      ∀ a z, z ∈ site.obs a → (site.chart a).symm z ∈ tsupport (part l) →
++      ∀ i : ℕ, 1 ≤ i → i ≤ Q →
++        Real.sqrt (site.amplitude^(blockExponent r)) ^ i *
++          ‖iteratedFDeriv ℝ i (fundedMetricOwnerPull site g a (chart l) D) z‖ ≤ (price:ℝ)) :
++    ∃ D₀ : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ,
++      (∀ l, (D₀ l).domain ⊆ (N l).domain ∧ (D₀ l).support = (N l).support ∧
++        (D₀ l).stress = (N l).stress ∧ (D₀ l).row = (N l).row ∧ (D₀ l).frame = (N l).frame) ∧
++      let W := fun l ↦ fundedMetricChart site g (chart l) (D₀ l)
++      let owner := fun l ↦ site.chart (chart l)
++      let K := fundedRoomResidual site part owner W
++      let L := fun (T : RoomTensor) l a ↦ fundedMetricKernelPull site g a (chart l) (D₀ l) T
++      ∃ means returned : Room → QuarticMeanField n M,
++        let name := (Fintype.equivFin Room).symm
++        let P := finiteNormalMean Finset.univ (fun i ↦ means (name i))
++        let R := fundedNegativeGram P
++        FundedOwnerFormula site part owner W site.demand means ∧
++        FundedOwnerFormula site part owner W R returned ∧
++        FundedInverseContact site part owner W j (fundedMetricFee q site.atlas g j B) cost means returned ∧
++        FundedTailOperatorPaid site (fundedReturnOperator site chart part W) r Q price ∧
++        (FundedTailKernelHit site part (K site.demand) (L site.demand)
++          (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0)
++          ((cost.meanError 0:ℝ) * site.amplitude^(9/8:ℝ)) ∨
++        (¬ FundedTotalVelocity site P r m τ cost ∧
++          FundedTailKernelHit site part (K R) (L R)
++            (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2)
++            ((cost.meanError 2:ℝ) * site.amplitude^(1/8:ℝ)))) := by
++  obtain ⟨D₀,keep,means,returned,first,second,contact,shape,germs⟩ := bad
++  let W := fun l ↦ fundedMetricChart site g (chart l) (D₀ l)
++  let A₀ := fundedReturnOperator site chart part W
++  have buy : FundedTailOperatorPaid site A₀ r Q price := by
++    intro a z hz i hi iq
++    obtain ⟨l,live⟩ := (germs a z hz).1
++    have hit : (site.chart a).symm z ∈ tsupport (part l) := subset_tsupport _ live.ne'
++    have same : iteratedFDeriv ℝ i (A₀ a) z =
++        iteratedFDeriv ℝ i (fundedMetricOwnerPull site g a (chart l) (D₀ l)) z :=
++      ((germs a z hz).2 l hit).1.2 i
++    rw [same]
++    exact paid l (D₀ l) (keep l).2.1 (keep l).2.2.1 a z hz hit i hi iq
++  refine ⟨D₀,keep,means,returned,first,second,contact,buy,?_⟩
++  let K := fundedRoomResidual site part (fun l ↦ site.chart (chart l)) W
++  let L := fun (T : RoomTensor) l a ↦ fundedMetricKernelPull site g a (chart l) (D₀ l) T
++  have localize (T : RoomTensor) (d : ℕ) (b : ℝ)
++      (high : ∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d, ∃ u v : X,
++        b * (‖u‖ * ‖v‖) < site.δ^k * ‖iteratedFDeriv ℝ k (K T a u v) z‖) :
++      FundedTailKernelHit site part (K T) (L T) d b := by
++    obtain ⟨a,z,hz,k,hk,u,v,test⟩ := high
++    refine ⟨a,z,hz,k,hk,u,v,test,(germs a z hz).1,?_⟩
++    intro l hit
++    have same : iteratedFDeriv ℝ k (K T a u v) z = iteratedFDeriv ℝ k (L T l a u v) z :=
++      (((germs a z hz).2 l hit).2 T u v).2 k
++    rw [← same]
++    exact test
++  rcases shape.kernels_of_paid order buy with kernel | ⟨lost,kernel⟩
++  · exact Or.inl (localize site.demand _ _ kernel)
++  · exact Or.inr ⟨lost,localize _ _ _ kernel⟩
++
++#print axioms FundedMetricEscape.kernels_of_owner
++end FundedTailEscape
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedTailAggregate.lean b/CriticalEmbedding/Feedback/FundedTailAggregate.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedTailAggregate.lean
+@@ -0,0 +1,130 @@
++import CriticalEmbedding.Feedback.FundedTailPaidRoom
++import CriticalEmbedding.Feedback.FundedTailPaidJets
++import CriticalEmbedding.Feedback.FundedTailOverlap
++import CriticalEmbedding.Feedback.FundedTailEscape
++import CriticalEmbedding.Feedback.FundedMetricEscape
++import CriticalEmbedding.Feedback.FundedTailPurchase
++import CriticalEmbedding.Feedback.FundedMetricPull
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedTailAggregate
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedTailAggregateFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedTailAggregateFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Pos" => {x : ℝ // 0 < x}
++
++
++def fundedTailAggregatePrice (q : ℕ) (ag : BufferedScalarAtlas idx n M)
++    (g : Reference.Draft.Metric n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (μ B L α : ℝ) (ha : 0 < α) (Q : ℕ) : ℝ :=
++  fundedTailPullPrice ag Q (fundedTailRoomPrice q ag g j μ B L α ha Q)
++
++def FundedTailKernels (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site) (r m Q : ℕ) (price : ℝ≥0)
++    (cost : NativeGridSeedCosts) (chart : Room → idx)
++    (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++    (N : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ)
++    (g : Reference.Draft.Metric n M) (B τ : ℝ) : Prop :=
++    ∃ D₀ : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ,
++      (∀ l, (D₀ l).domain ⊆ (N l).domain ∧ (D₀ l).support = (N l).support ∧
++        (D₀ l).stress = (N l).stress ∧ (D₀ l).row = (N l).row ∧ (D₀ l).frame = (N l).frame) ∧
++      let W := fun l ↦ fundedMetricChart site g (chart l) (D₀ l)
++      let owner := fun l ↦ site.chart (chart l)
++      let K := fundedRoomResidual site part owner W
++      let L := fun (T : RoomTensor) l a ↦ fundedMetricKernelPull site g a (chart l) (D₀ l) T
++      ∃ means returned : Room → QuarticMeanField n M,
++        let name := (Fintype.equivFin Room).symm
++        let P := finiteNormalMean Finset.univ (fun i ↦ means (name i))
++        let R := fundedNegativeGram P
++        FundedOwnerFormula site part owner W site.demand means ∧
++        FundedOwnerFormula site part owner W R returned ∧
++        FundedInverseContact site part owner W j (fundedMetricFee q site.atlas g j B) cost means returned ∧
++        FundedTailOperatorPaid site (fundedReturnOperator site chart part W) r Q price ∧
++        (FundedTailKernelHit site part (K site.demand) (L site.demand)
++          (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0)
++          ((cost.meanError 0:ℝ) * site.amplitude^(9/8:ℝ)) ∨
++        (¬ FundedTotalVelocity site P r m τ cost ∧
++          FundedTailKernelHit site part (K R) (L R)
++            (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2)
++            ((cost.meanError 2:ℝ) * site.amplitude^(1/8:ℝ))))
++
++theorem FundedTailPaid.kernels
++    {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
++    {g : Reference.Draft.Metric n M} {F : M → Y} {μ L α guard : ℝ} {hg : 0 < guard}
++    {center : idx → X} {s u t : Pos} {r order d : ℕ} {B σ ε : ℝ} {ha : 0 < α}
++    {j : S ≃ₗ[ℝ] SymmetricSquare X} {quote : ℝ}
++    (paid : FundedTailPaid ag blocks r d center s F L hg u t quote σ ε)
++    (allow : fundedTailAggregatePrice q ag g j μ B L α ha d ≤ |quote|)
++    (hs : (s:ℝ) ≤ 1) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hm : 0 < μ) (hu : μ ≤ 1)
++    {p : PhysicalIterationState (n:=n) (M:=M)}
++    (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag (ℕ ⊕ ℕ))
++    (source : PhysicalCorrectionOrderAt ag center s blocks.block g F μ L α guard r order p)
++    (dim : q+n = criticalDim n)
++    (std : PhysicalIterationStandard ag center s hs blocks.block g F ((s:ℝ)*μ) r p)
++    (exp : (blocks.block r).ε = blockExponent r/2048)
++    (low : ‖p.low ag center s‖ ≤ guard) (small : p.amplitude ≤ (u:ℝ))
++    (hσ : 0 ≤ σ) (gain : σ ≤ physicalFeedbackMargin r)
++    {price : ℝ≥0} (lim : ε ≤ (price:ℝ)) {m : ℕ}
++    (enough : quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 3 ≤ d) :
++    let site := reachedMixedPhysicalSite ag blocks center s hs g F smooth μ hm hu r sampling p windows
++    ∀ (cost : NativeGridSeedCosts) (τ : ℝ) (chart : Room → idx)
++      (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++      (N : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ),
++      (∀ l, tsupport (part l) ⊆ (site.chart (chart l)).source) →
++      (∀ l, (N l).support = site.chart (chart l) '' tsupport (part l)) →
++      (∀ l, (N l).stress = j) →
++      (∀ l, FundedStableRoom site g j B (chart l) (N l)) →
++      FundedMetricEscape j site r m cost chart part N g B τ price →
++      FundedTailKernels j site r m d price cost chart part N g B τ := by
++  intro site cost τ chart part N src mapped stress stable escape
++  refine escape.kernels_of_owner enough ?_
++  intro l D₀ keep read a z hz live i hi iq
++  obtain ⟨O,op,cover,_,jet⟩ := paid.room hs smooth hm hu sampling windows source dim ha low small
++    (chart l) (N l) D₀ (stress l) (stable l) keep read
++  have hit : site.chart (chart l) ((site.chart a).symm z) ∈ (N l).support := by
++    rw [mapped l]
++    exact ⟨_,live,rfl⟩
++  have hb := (std.funded_tail_width (blocks:=blocks) exp).1
++  obtain ⟨U,_,_,pull⟩ := fundedMetricOwnerPull_tail site g a (chart l) D₀ hb op cover jet z hz
++    (src l live) (by rw [keep]; exact hit) ((stable l).1 hit)
++  have strict := paid.jet std exp small hσ gain allow pull (Real.sqrt_nonneg _)
++    le_rfl i hi iq z (Set.mem_singleton z)
++  exact strict.le.trans lim
++
++#print axioms FundedTailPaid.kernels
++
++end FundedTailAggregate
++end CriticalEmbedding.Convergence
++end
