@@ -55300,7 +55300,7 @@ variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (
 
 /-- The old field and the frozen address use the same vector. Only the
 dependent type of the vector changes when its arity equality is used. -/
-private theorem registered_pair_read {V : Type*} {k₁ k₂ : ℕ} (arity : k₁=k₂)
+private theorem registered_shifted_arity_pair_read {V : Type*} {k₁ k₂ : ℕ} (arity : k₁=k₂)
     {f₁ : NativeMarkSource 96 k₁ → V} {f₂ : NativeMarkSource 96 k₂ → V}
     (field : HEq f₁ f₂) (scale : ℝ) (t : NativeMarkSource 96 k₁)
     (member : t ∈ nativeSamplingUnitBall k₁) :
@@ -55368,7 +55368,7 @@ theorem OriginalTerminalTemplates.registered_half_radius_gram_price
     simpa only [old,α,draw,map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using
       (formula c (P.samplingRadius • t.val) gate).2
   have metric : R.normal.metric c = met := by rw [R.metric_eq]
-  obtain ⟨u,hu,eqn⟩ := registered_pair_read (menu.arity_eq j) (menu.pair_eq j c metric)
+  obtain ⟨u,hu,eqn⟩ := registered_shifted_arity_pair_read (menu.arity_eq j) (menu.pair_eq j c metric)
     P.samplingRadius draw.1 (bodyMap t).1
   let pos : J := ⟨i,live.room⟩
   have marked : old = frozen.physicalPairAtShift (registry:=book) (N:=R.normal) c
