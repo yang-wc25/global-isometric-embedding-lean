@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMovingKernelAtlas
+import CriticalEmbedding.Coefficients.NativeKernelGraphComparison
 import CriticalEmbedding.Coefficients.NativeGlobalThom
 
 /-! Election of a single family of original coefficient tables on the
@@ -8,6 +8,13 @@ coupling. The moving kernel atlas and the current graph readings are
 both constructed on this elected table. -/
 
 noncomputable section
+
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -23,12 +30,14 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
 private local instance compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -51,7 +60,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
@@ -61,7 +70,8 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':max => UniformEndpoint (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
 open CategoryTheory
@@ -86,6 +96,8 @@ local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => r
 local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 
+-- The scale and the floor are uniform in the Fourier data. In particular
+-- neither depends on the endpoint later chosen by the spray election.
 /-- Every prescribed radius uses the same elected endpoint and all
 material and pulse marks. Each raw parameter in the certified ball
 uses the same smooth coefficient field and actual weak kernel. -/
@@ -102,56 +114,32 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ y : Slo,allFourRankThree (B (y.1,y.2.val))) ∧
           (∀ (k : Marks) (v : Nrm k.1),∃ t : G,‖t‖≤L*‖v‖ ∧
-            ∃ Q : (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε' k).ker,
-            (Q : Old k.1)=heldProjection «D» raw z m ρ θ d ds δ C code ε' g k (ProbeRetraction.original «D» k.1 t) ∧
+            ∃ Q : (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε' k).ker,
+            (Q : Old k.1)=heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) «D» raw z m ρ θ d ds δ C ε' g k (ProbeRetraction.original «D» k.1 t) ∧
             SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε' δ C code f (B (k.1,k.2.2.val)) k Q=v) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier
+            (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
           NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
           ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
-            (∀ i,seedColumnEnergy (Ωat B radius ord q v.1 i)=(Rads radius ord i v.1)^2) ∧
-            (∀ i,3≤Module.finrank ℝ (Ωat B radius ord q v.1 i).toLinearMap.range) ∧
+            (∀ i,seedColumnEnergy ((Ωat B radius ord) q v.1 i)=((Rads radius ord) i v.1)^2) ∧
+            (∀ i,3≤Module.finrank ℝ ((Ωat B radius ord) q v.1 i).toLinearMap.range) ∧
             Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε' δ C code f
-              (fun i => columnCoordinates (Ωat B radius ord q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+              (fun i => columnCoordinates ((Ωat B radius ord) q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
             NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B q v := by
-  obtain ⟨a,ha,elect⟩ := elect_physical_spray_from_original_comparison (b := b) («D» := «D»)
-    (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
-    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
-    ord hn href imm hf hflag hsite hinner win
-  obtain ⟨a₁,κ₁,ha₁,_,frames⟩ :=
-    NativeExactHeldWindow.optional_frames «D» raw z sf ds b m ρ θ d g lo hi δ C code hn hf hflag hsite hinner win
-  obtain ⟨a₂,κ₂,ha₂,hκ₂,cost⟩ :=
-    NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code win
-  obtain ⟨_,_,a₃,_,ha₃,_,_,_,_,_,works,paid⟩ := win
-  refine ⟨min (min a a₁) (min a₂ a₃),lt_min (lt_min ha ha₁) (lt_min ha₂ ha₃),?_⟩
-  intro ε' he
-  have left : ε'≤min a a₁ := he.2.trans (min_le_left _ _)
-  have right : ε'≤min a₂ a₃ := he.2.trans (min_le_right _ _)
-  have h₁ := frames ε' ⟨he.1,left.trans (min_le_right _ _)⟩
-  have h₂ := cost ε' (by rw [abs_of_pos he.1]; exact right.trans (min_le_left _ _))
-  have h₃ : ε'∈Ioc 0 a₃ := ⟨he.1,right.trans (min_le_right _ _)⟩
-  have hsol := (works ε' (by rw [abs_of_pos he.1]; exact h₃.2)).1
-  have hh (k : Marks) := ((paid ε' h₃).2.2.2 k).1.1
-  obtain ⟨E,fields⟩ := elect ε' ⟨he.1,left.trans (min_le_left _ _)⟩
-  refine ⟨E,?_⟩
-  intro radius rad hr
-  have compare (y : Slo) (k : ℕ) (low : 2≤k) (high : k≤n+2) :
-      IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier
-          (fun i => radius i (y.1,y.2.val)))) :=
-    original_native_good_pair_isIso (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier b
-      (fun i => radius i (y.1,y.2.val)) g hn (imm y.1) κ₁ h₁ (fun i => hr i y) hf hsol k low high
-  obtain ⟨V,B,L,op,slab,price,sm,norm,rank,solve,ball⟩ := fields radius rad hr compare
-  refine ⟨V,B,L,op,slab,price,sm,norm,rank,solve,compare,ball,?_,?_⟩
-  · refine moving_atlas_of_elected_field «D» raw z m ρ sf θ d ds ε' δ C code g ord (by omega)
-      radius B V slab sm norm rank ?_ hr rad href imm hf hflag hsite hinner hsol hh hκ₂ h₂
-    intro v w
-    obtain ⟨_,_,Q,_,hQ⟩ := solve v w
-    exact ⟨Q,hQ⟩
-  · exact physical_spray_current_graphs «D» raw z m ρ sf θ d ds ε' δ C code g
-      ord (by omega) radius B imm hh hκ₂ h₂ ball
+  refine elect_original_kernel_graphs_of_comparison
+    (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+    (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
+    ord hn href imm hf hflag hsite hinner ?_ win
+  intro e κ frames hsol y J inst c R hR k low high
+  exact original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 c b R
+    g hn (imm y.1) κ frames hR hf hsol k low high
 
 #print axioms elect_original_kernel_graphs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
