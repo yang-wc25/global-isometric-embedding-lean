@@ -481,7 +481,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
         recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, ell i x ∈ Icc (0:ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -521,7 +521,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
               (∀ x z, z ≠ 0 →
                 (originalResidual g initial x z z-H A x z z)/μStar^2 ≤
                   (η/((m:ℝ)+2))*g'.inner x z z) ∧
-              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial ∧ IsEmbedding initial ∧
+              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial ∧ Topology.IsEmbedding initial ∧
               (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) initial x)) ∧
               (∀ x z w, originalResidual g initial x z w =
                 g'.inner x z w - inducedMetric (I:=𝓘(ℝ,E n)) u x z w) ∧
