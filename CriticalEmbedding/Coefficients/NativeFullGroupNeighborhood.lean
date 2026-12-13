@@ -439,7 +439,8 @@ private theorem MaterialKernelPatch.fullPointPack
       finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
       ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=Q j i)) →
   ∀ (onto : Surjective C') (right : ∀ j i,r j i∈rightAt W' C' (u j)),
-      let weak := fun i : G × Fin 2 => P.physicalWeakReading b q s hs imm onto (u i.1) ⟨r i.1 i.2,right i.1 i.2⟩
+      let weak := fun i : G × Fin 2 =>
+        (weakReading W' C' onto (u i.1) ⟨r i.1 i.2,right i.1 i.2⟩).comp (P.normalCoord s imm).toLinearMap
       LinearIndependent ℝ weak →
         (∀ i j,weak i (MC radius B (materialRawDecode (n := n) q) k (P.heldCoord x hs (finBasis ℝ P.domain j)))=
           P.weakBasisValues b q x (u i.1) (r i.1 i.2) j) →
@@ -454,6 +455,9 @@ private theorem MaterialKernelPatch.fullPointPack
     fun i t => P.physicalWeakReading_apply b q s hs imm onto (u i.1) ⟨r i.1 i.2,right i.1 i.2⟩ t,
     fun j => ⟨(same j).2,(same j).1,
       P.fullEntryRead b q a ha x hx imm hf (l j) (r j) (col j) (same j).1⟩⟩
+
+private theorem fullProofWitness {A : Prop} {B : A → Prop} (h : ∃ a, B a) : A ∧ ∀ a, B a :=
+  Exists.elim h fun a b => ⟨a, fun _ => b⟩
 
 set_option maxHeartbeats 2000000 in
 set_option synthInstance.maxHeartbeats 100000 in
@@ -489,10 +493,12 @@ theorem MaterialKernelPatch.full_group_neighborhood
   have init := data.2.2.1
   have smooth := data.2.2.2.1
   have «on» := data.2.2.2.2
-  let admitted (w : E) (hw : w∈U) := («on» w hw).choose
+  have selected (w : E) (hw : w∈U) := fullProofWitness («on» w hw)
+  have admitted (w : E) (hw : w∈U) : (q,w.1)∈P.rawSource := (selected w hw).1
+  have signed (w : E) (hw : w∈U) := (selected w hw).2 (admitted w hw)
   have rr (w : E) (hw : w∈U) (j : G) (i : Fin 2) :
       r j w i∈rightAt (Forms b P (MarkAt q w.1)) (AtCompression q w.1 (admitted w hw) imm) (u j w) :=
-    (((«on» w hw).choose_spec.2.2 j).2.2.2.2.1 i)
+    (((signed w hw).2.2 j).2.2.2.2.1 i)
   have weakAt := fullWeakCenter (I:=G) (X:=Cov) (E:=Fin (n-1) → ℝ) W₀ C₀ onto
     (fun j => u j c) (fun j => (F.mark j).u) (fun j i => ⟨r j c i,rr c zU j i⟩)
     (fun j => (F.mark j).rightPair) (fun j => (init j).1) (fun j => (init j).2.1) F.weak_independent
@@ -529,7 +535,7 @@ theorem MaterialKernelPatch.full_group_neighborhood
     intro hV' same
     exact ⟨hx,P.fullPointPack b q a ha w.1 hx imm w.2 sign plane pivot
       (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) hf
-      («on» w hU).choose_spec onto' (rr w hU) valid.1 valid.2 same⟩
+      (signed w hU) onto' (rr w hU) valid.1 valid.2 same⟩
   have assembled := fullWindowIntro (I:=G) (J:=Label) (Z:=E) (X:=Cov)
     (K:=CubicKernelCoordinates C₀.ker) (W:=Fin (finrank ℝ P.domain) → ℝ) (T:=Table)
     c U V A subV subA cubic.1 cubic.2.1 u r l col
