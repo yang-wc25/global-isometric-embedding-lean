@@ -1,0 +1,38 @@
+$ lake build CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidenceChecks
+[exit=0 duration=31.44s]
+✔ [1978/1981] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemma (15s)
+✔ [1979/1981] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaExp (2.5s)
+✔ [1980/1981] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence (3.5s)
+ℹ [1981/1981] Built CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidenceChecks (2.6s)
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:117:0: @finite_local_lemma_avoidance_of_coordinate_incidence : ∀ {Ω : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (m : κ → MeasurableSpace Ω),
+  (∀ (a : κ), m a ≤ mΩ) →
+    iIndep m μ →
+      ∀ (S : Finset ι) (A : ι → Set Ω) (L : ι → Finset κ) (H : κ → Finset ι) (k c : ℕ) (p : ℝ),
+        (∀ i ∈ S, MeasurableSet (A i)) →
+          (∀ i ∈ S, (L i).card ≤ k) →
+            (∀ i ∈ S, ∀ a ∈ L i, i ∈ H a ∧ (H a).card ≤ c + 1) →
+              (∀ i ∈ S, μ.real (A i) ≤ p) →
+                Real.exp 1 * p * (↑(k * c) + 1) < 1 → Real.exp (-↑S.card / (↑(k * c) + 1)) ≤ μ.real (⋂ i ∈ S, (A i)ᶜ)
+info: CriticalEmbedding/CompactParametrix/FiniteLocalLemmaIncidenceChecks.lean:118:0: 'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1981 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=18.4s]
+@CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence : ∀ {Ω : Type u_1}
+  {ι : Type u_2} {κ : Type u_3} [mΩ : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (m : κ → MeasurableSpace Ω),
+  (∀ (a : κ), m a ≤ mΩ) →
+    ProbabilityTheory.iIndep m μ →
+      ∀ (S : Finset ι) (A : ι → Set Ω) (L : ι → Finset κ) (H : κ → Finset ι) (k c : ℕ) (p : ℝ),
+        (∀ i ∈ S, MeasurableSet (A i)) →
+          (∀ i ∈ S, (L i).card ≤ k) →
+            (∀ i ∈ S, ∀ a ∈ L i, i ∈ H a ∧ (H a).card ≤ c + 1) →
+              (∀ i ∈ S, μ.real (A i) ≤ p) →
+                Real.exp 1 * p * (↑(k * c) + 1) < 1 → Real.exp (-↑S.card / (↑(k * c) + 1)) ≤ μ.real (⋂ i ∈ S, (A i)ᶜ)
+'CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
