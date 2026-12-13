@@ -48575,6 +48575,131 @@ end FailedRadialRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open Set MeasureTheory CriticalEmbedding.Endpoint CriticalEmbedding.Installation CriticalEmbedding.Convergence
+open scoped ContDiff BigOperators
+set_option maxHeartbeats 4000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Sum the fine lattice before taking the coarse observer norm.
+In the center integral the offset stays fixed under a simultaneous
+translation. Only the quadrature remainder pays the change of scale. -/
+theorem registered_fine_lattice_coarse_price (n J N : ℕ) (enough : J ≤ N) :
+    ∃ C : ℝ, 0 < C ∧
+    ∀ (K Z : Set (E n)) (compact : IsCompact K) (_ : IsCompact Z)
+      (step d w : {s : ℝ // 0 < s}), (step:ℝ) ≤ d →
+      (w:ℝ)/(d:ℝ)*((step:ℝ)/(d:ℝ)) ≤ 1 →
+    ∀ (B : Type) [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B],
+    ∀ H : E n × E n → B, ContDiff ℝ ∞ H →
+    (∀ z ∉ K, ∀ y, H (z,y) = 0) → (∀ y ∉ Z, ∀ z, H (z,y) = 0) →
+    ∀ (O : Set (E n)) (center mixed : ℝ), 0 ≤ center → 0 ≤ mixed →
+    (∀ k ≤ J, ∀ x ∈ O, (w:ℝ)^k *
+      (∫ y : E n, ‖iteratedFDeriv ℝ k (fun t => H (t-(d:ℝ) • y,y)) x‖) ≤ center) →
+    (∀ k ≤ J, ∀ x ∈ O, (∑ j ∈ Finset.range (N+n+1+1),
+      ∫ y, ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖) ≤ mixed) →
+    let S := physicalLatticeSites K compact step
+    WeightedJetBound J w O (fun x => ((step:ℝ)/(d:ℝ))^n •
+      (∑ m ∈ S, H (physicalLatticeSite step m,siteOffset d x (physicalLatticeSite step m))))
+      (center+C*mixed) := by
+  obtain ⟨C,hC,buy⟩ := exists_physicalLattice_fullJet_price.{0} n N
+  refine ⟨C,hC,?_⟩
+  intro K Z compact smallZ step d w narrow fit B _ _ _ H smooth off tail O center mixed hc hm slow fast S
+  let F := fun p : E n × E n => H (p.2-(d:ℝ) • p.1,p.1)
+  have sf : ContDiff ℝ ∞ F := smooth.comp
+    ((contDiff_snd.sub (contDiff_fst.const_smul (d:ℝ))).prodMk contDiff_fst)
+  obtain ⟨si,jet⟩ := compact_center_integral_jet Z smallZ F sf (fun y hy x => tail y hy _)
+  let G := fun x => ∫ y : E n, F (y,x)
+  let T := fun x => ((step:ℝ)/(d:ℝ))^n •
+    (∑ m ∈ S, H (physicalLatticeSite step m,siteOffset d x (physicalLatticeSite step m)))
+  have st : ContDiff ℝ ∞ T := by
+    apply ContDiff.const_smul
+    apply ContDiff.sum
+    intro m _
+    exact smooth.comp (contDiff_const.prodMk ((contDiff_id.sub contDiff_const).const_smul (d:ℝ)⁻¹))
+  have diff : T - G = physicalLatticeError S step d H := by
+    funext x
+    exact congrArg (fun v => T x - v) (shiftedBanachSource_original_volume H d.property x)
+  refine ⟨add_nonneg hc (mul_nonneg hC.le hm),?_⟩
+  intro k hk x hx
+  have mid : (w:ℝ)^k * ‖iteratedFDeriv ℝ k G x‖ ≤ center := by
+    unfold G
+    rw [jet k x]
+    exact (mul_le_mul_of_nonneg_left (norm_integral_le_integral_norm _)
+      (pow_nonneg w.property.le k)).trans (slow k hk x hx)
+  have ratio : ((step:ℝ)/(d:ℝ))^N ≤ ((step:ℝ)/(d:ℝ))^k :=
+    pow_le_pow_of_le_one (div_nonneg step.property.le d.property.le)
+      ((div_le_one d.property).mpr narrow) (hk.trans enough)
+  have charge : ((w:ℝ)/(d:ℝ))^k * (C*((step:ℝ)/(d:ℝ))^N) ≤ C := by
+    rw [mul_left_comm]
+    refine mul_le_of_le_one_right hC.le ?_
+    apply (mul_le_mul_of_nonneg_left ratio (pow_nonneg (div_nonneg w.property.le d.property.le) k)).trans
+    rw [← mul_pow]
+    exact pow_le_one₀ (mul_nonneg (div_nonneg w.property.le d.property.le)
+      (div_nonneg step.property.le d.property.le)) fit
+  have err : (w:ℝ)^k * ‖iteratedFDeriv ℝ k (T - G) x‖ ≤ C*mixed := by
+    rw [diff]
+    refine (buy K compact step B H smooth off d narrow w w.property.le k x).trans ?_
+    exact (mul_le_mul_of_nonneg_left (fast k hk x hx)
+      (mul_nonneg (pow_nonneg (div_nonneg w.property.le d.property.le) _)
+        (mul_nonneg hC.le (pow_nonneg (div_nonneg step.property.le d.property.le) _)))).trans
+      (mul_le_mul_of_nonneg_right charge hm)
+  have sg : ContDiff ℝ ∞ G := si
+  rw [iteratedFDeriv_sub_apply (st.contDiffAt.of_le (by simp)) (sg.contDiffAt.of_le (by simp))] at err
+  change (w:ℝ)^k * ‖iteratedFDeriv ℝ k T x‖ ≤ _
+  have tri := norm_add_le (iteratedFDeriv ℝ k G x)
+    (iteratedFDeriv ℝ k T x - iteratedFDeriv ℝ k G x)
+  rw [add_comm,sub_add_cancel] at tri
+  apply (mul_le_mul_of_nonneg_left tri (pow_nonneg w.property.le k)).trans
+  rw [mul_add]
+  exact add_le_add mid err
+
+/-- The actual fine mesh pays the lattice loss exactly, with no change
+of either wavelength or the lattice spacing. -/
+theorem registered_fine_lattice_ratio {n stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {h : ℝ} (hp : 0 < h) (small : h ≤ 1) :
+    let w := Real.sqrt (h^blockExponent stage)
+    let d := Real.sqrt (h^(blockExponent stage+2*par.β))
+    let step := d*h^par.β
+    step ≤ d ∧ w/d*(step/d) = 1 := by
+  intro w d step
+  have dp : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have wp : 0 < w := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have eq : d/w = h^par.β := by
+    dsimp only [d,w]
+    rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul hp.le,
+      ← Real.rpow_sub hp]
+    congr 1
+    ring
+  refine ⟨mul_le_of_le_one_right dp.le (Real.rpow_le_one hp.le small par.beta_pos.le),?_⟩
+  dsimp only [step]
+  rw [← eq]
+  field_simp [dp.ne',wp.ne']
+
+/-- Apply the signed read to the assembled coarse jet, keeping the
+fine target and the original integration width. -/
+theorem registered_fine_assembled_gain {n stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (loss : ℝ) :
+    ∃ q : ℕ, ∀ h : ℝ, 0 < h → h ≤ 1 →
+      ∀ w d : {s : ℝ // 0 < s}, (w:ℝ) = Real.sqrt (h^blockExponent stage) →
+      (d:ℝ) = Real.sqrt (h^(blockExponent stage+2*par.β)) →
+      ∀ m N : ℕ, ∀ D : ℝ, D ≤ h^(-loss) →
+        (d:ℝ)^m * (((d:ℝ)/(w:ℝ))^(q+5) *
+          (((w:ℝ)/(w:ℝ))^(N+(q+5)) * (D/(w:ℝ)^m))) ≤ h^(9/8:ℝ) := by
+  obtain ⟨q,depth⟩ := registered_narrow_return_depth par loss
+  refine ⟨q,?_⟩
+  intro h hp small w d first second m N D bound
+  rw [registered_signed_width_balance,div_self w.property.ne',one_pow,mul_one]
+  apply (mul_le_mul_of_nonneg_left bound (pow_nonneg (div_nonneg d.property.le w.property.le) _)).trans
+  rw [first,second]
+  exact depth h hp small m
+
+#print axioms registered_fine_assembled_gain
+#print axioms registered_fine_lattice_coarse_price
+#print axioms registered_fine_lattice_ratio
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
 
 noncomputable section
 open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
