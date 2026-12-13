@@ -58,6 +58,39 @@ private theorem span_of_center_frames {J Y A B I : Type*} [AddCommGroup Y] [Modu
   rw [funext hl,funext hr]
   exact full
 
+/- Form the common window without exposing the compressed operator
+or the dependent right and left kernels to the existential constructors.
+The three sources are nested. Only their smoothness fields need restriction. -/
+private theorem fullWindowIntro {I J Z X K W T : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (c : Z) (U V A : Set Z) (subV : V ⊆ U) (subA : A ⊆ V)
+    (op : IsOpen A) (atA : c ∈ A)
+    (u : I → Z → X) (r : I → Z → Fin 2 → X) (l : I → Z → Fin 96 → K)
+    (col : Z → I → J → T) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
+    (read : Z → X → X → W)
+    (point : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → (I → J → T) → Prop)
+    (initial : ∀ j,u j c = u₀ j ∧ (∀ i,r j c i = r₀ j i) ∧ ∀ i,l j c i = l₀ j i)
+    (smooth : ∀ j,ContDiffOn ℝ ∞ (u j) U ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) U) ∧
+      ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) U)
+    (ws : ∀ i : I × Fin 2,ContDiffOn ℝ ∞ (fun w => read w (u i.1 w) (r i.1 w i.2)) V)
+    (cs : ∀ j h,ContDiffOn ℝ ∞ (fun w => col w j h) A)
+    (all : ∀ w∈A,point w (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w)) :
+    ∃ (D : Set Z) (v : I → Z → X) (s : I → Z → Fin 2 → X)
+      (t : I → Z → Fin 96 → K) (p : Z → I → J → T),
+      IsOpen D ∧ c∈D ∧
+      (∀ j,v j c = u₀ j ∧ (∀ i,s j c i = r₀ j i) ∧ ∀ i,t j c i = l₀ j i) ∧
+      (∀ j,ContDiffOn ℝ ∞ (v j) D ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => s j w i) D) ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => t j w i) D) ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => read w (v j w) (s j w i)) D) ∧
+        ∀ h,ContDiffOn ℝ ∞ (fun w => p w j h) D) ∧
+      ∀ w∈D,point w (fun j => v j w) (fun j => s j w) (fun j => t j w) (p w) := by
+  have sub := subA.trans subV
+  exact ⟨A,u,r,l,col,op,atA,initial,fun j =>
+    ⟨((smooth j).1).mono sub,fun i => ((smooth j).2.1 i).mono sub,
+      fun i => ((smooth j).2.2 i).mono sub,fun i => (ws (j,i)).mono subA,cs j⟩,all⟩
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -479,17 +512,31 @@ theorem MaterialKernelPatch.full_group_neighborhood
   intro col cubic
   have subA := cubic.2.2.1
   have sub := subA.trans subV
-  refine ⟨A,u,r,l,col,cubic.1,cubic.2.1,init,fun j => ⟨((smooth j).1).mono sub,
-    fun i => ((smooth j).2.1 i).mono sub,fun i => ((smooth j).2.2 i).mono sub,
-    fun i => (weak.2.2.2.1 (j,i)).mono subA,cubic.2.2.2.1 j⟩,?_⟩
-  intro w hw
-  let hx := admitted w (sub hw)
-  have valid := (weak.2.2.2.2 w (subA hw)).choose_spec
-  have same := (cubic.2.2.2.2 w hw).choose_spec
-  exact ⟨hx,P.fullPointPack b q a ha w.1 hx imm w.2 sign plane pivot
-    (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) hf
-    («on» w (sub hw)).choose_spec valid.choose (rr w (sub hw))
-    valid.choose_spec.1 valid.choose_spec.2 same⟩
+  let point := fun (w : E) (v : G → Cov) (s : G → Fin 2 → Cov)
+      (t : G → Fin 96 → CubicKernelCoordinates C₀.ker) (p : G → Label → Table) =>
+    ∃ hx : (q,w.1)∈P.rawSource,
+      P.fullGroupAt b q a ha w.1 hx imm w.2 sign plane pivot v s t p
+  have cert (w : E) (hw : w∈A) :
+      point w (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) := by
+    have hV := subA hw
+    have hU := sub hw
+    let hx := admitted w hU
+    refine Exists.elim (weak.2.2.2.2 w hV) ?_
+    intro hU' regular
+    refine Exists.elim regular ?_
+    intro onto' valid
+    refine Exists.elim (cubic.2.2.2.2 w hw) ?_
+    intro hV' same
+    exact ⟨hx,P.fullPointPack b q a ha w.1 hx imm w.2 sign plane pivot
+      (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) hf
+      («on» w hU).choose_spec onto' (rr w hU) valid.1 valid.2 same⟩
+  have assembled := fullWindowIntro (I:=G) (J:=Label) (Z:=E) (X:=Cov)
+    (K:=CubicKernelCoordinates C₀.ker) (W:=Fin (finrank ℝ P.domain) → ℝ) (T:=Table)
+    c U V A subV subA cubic.1 cubic.2.1 u r l col
+    (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
+    (fun j i => encode ((F.mark j).leftVector i))
+    (fun w => P.weakBasisValues b q w.1) point init smooth weak.2.2.2.1 cubic.2.2.2.1 cert
+  exact assembled
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/
@@ -544,10 +591,28 @@ theorem OriginalRegularSignedGroupRotation.full_physical_groups_at
     (k : PaidMark n M lo hi) :
     ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
       sprayMark ord (μ a)=k ∧ P.physicalGroupNeighborhoodAt b q a ha imm := by
-  obtain ⟨centers,U,μ,L,count,chart,_,cover,fibers⟩ := elected
-  obtain ⟨j,a,_,i,hit,ha⟩ := cover k
-  exact ⟨μ j,chart j i,a,ha,hit,(chart j i).physicalGroupNeighborhoodAt_of_fiber b room q a ha imm hf hflag hsite
-    (fibers j i a ha)⟩
+  refine Exists.elim elected ?_
+  intro centers data
+  refine Exists.elim data ?_
+  intro U dataU
+  refine Exists.elim dataU ?_
+  intro μ dataμ
+  refine Exists.elim dataμ ?_
+  intro L dataL
+  refine Exists.elim dataL ?_
+  intro count tables
+  refine Exists.elim tables ?_
+  intro chart info
+  refine Exists.elim (info.2.1 k) ?_
+  intro j covered
+  refine Exists.elim covered ?_
+  intro a inside
+  refine Exists.elim inside.2 ?_
+  intro i hit
+  have ha := hit.2
+  have fiber := info.2.2 j i a ha
+  have group := (chart j i).physicalGroupNeighborhoodAt_of_fiber b room q a ha imm hf hflag hsite fiber
+  exact ⟨μ j,chart j i,a,ha,hit.1,group⟩
 
 #print axioms MaterialKernelPatch.fullGroupAt
 #print axioms MaterialKernelPatch.fullGroupNeighborhood
