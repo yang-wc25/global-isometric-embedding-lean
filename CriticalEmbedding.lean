@@ -48981,10 +48981,10 @@ theorem registered_joint_reader {F : M → Y} {e : OpenPartialHomeomorph M X} {�
     exact (jointFrequencyMass_pos (show ξ ≠ 0 from fun h => nz (h ▸ hξ))).ne' bad.symm
   obtain ⟨inv,reg,back⟩ := jointSmoothInverse (compact.image smooth.continuous) gone
   let E := nativeSlotBasis n
-  let D := registeredGroundDiagonal N z
+  let «D» := registeredGroundDiagonal N z
   let val := fun (p : StrongDual ℝ X × Y) (v : X) =>
     inv (jointFrequencyMass p.1) * ∑ i : Fin n,
-      (p.1 (E i) * (D (E i+v) p.2 - D (E i) p.2 - D v p.2) - p.1 v * D (E i) p.2)
+      (p.1 (E i) * («D» (E i+v) p.2 - «D» (E i) p.2 - «D» v p.2) - p.1 v * «D» (E i) p.2)
   let read := fun p => ∑ j : Fin n, val p (E j) • (E.coord j).toContinuousLinearMap
   refine ⟨read,?_,?_⟩
   · unfold read
@@ -48996,16 +48996,16 @@ theorem registered_joint_reader {F : M → Y} {e : OpenPartialHomeomorph M X} {�
     apply ContDiff.sum
     intro i _
     exact ((contDiff_fst.clm_apply contDiff_const).mul
-      ((((D (E i+E j)).contDiff.comp contDiff_snd).sub ((D (E i)).contDiff.comp contDiff_snd)).sub
-        ((D (E j)).contDiff.comp contDiff_snd))).sub
-      ((contDiff_fst.clm_apply contDiff_const).mul ((D (E i)).contDiff.comp contDiff_snd))
+      ((((«D» (E i+E j)).contDiff.comp contDiff_snd).sub ((«D» (E i)).contDiff.comp contDiff_snd)).sub
+        ((«D» (E j)).contDiff.comp contDiff_snd))).sub
+      ((contDiff_fst.clm_apply contDiff_const).mul ((«D» (E i)).contDiff.comp contDiff_snd))
   · intro ξ hξ b null
     let ground := N.groundVector z ξ b
     have value (v : X) : val (ξ,ground) v = b v := by
       have term (i : Fin n) :
-          ξ (E i) * (D (E i+v) ground - D (E i) ground - D v ground) - ξ v * D (E i) ground =
+          ξ (E i) * («D» (E i+v) ground - «D» (E i) ground - «D» v ground) - ξ v * «D» (E i) ground =
             (ξ (E i))^2 * b v := by
-        have eq (u) : D u ground = ξ u * b u := registered_ground_diagonal N z hz null u
+        have eq (u) : «D» u ground = ξ u * b u := registered_ground_diagonal N z hz null u
         rw [eq,eq,eq,map_add,map_add]
         ring
       dsimp only [val]
