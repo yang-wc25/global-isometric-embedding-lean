@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-5-1797130486909",
+  "timestamp_utc": "2026-12-13T02:55:43Z",
+  "commit_sha": "0cd6bee64f7aee7f3cebfc398d7f5bda2c871839",
+  "worker_session": "lean-builder-5",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab (cpus=2 ram=12Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch09.Normal.MaterialMetricChecks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn",
+    "CriticalEmbedding.Phase1.compactMetric_quadratic_bounds",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn",
+    "CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply",
+    "CriticalEmbedding.NewBatch09.cutoffChartMetricForm_smooth_positive",
+    "CriticalEmbedding.NewBatch09.exists_materialMetric_cutoffChart",
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_eq_of_cutoffMetric_germ",
+    "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch09/Normal/MaterialMetricChecks.lean": {
+      "bytes": 4321,
+      "git_blob_sha": "bc965d4d6eff5b9e01db10ecd9442467eddbfa1a"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch09.Normal.MaterialMetricChecks",
+      "exit_code": 0,
+      "duration_sec": 44.02,
+      "output_bytes": 77126
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.48,
+      "output_bytes": 12954
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 63.78
+}
