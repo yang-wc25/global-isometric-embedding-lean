@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
 import CriticalEmbedding.Coefficients.NativePersistentRotationElection
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
@@ -140,40 +141,6 @@ local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
 
-
-section Program
-variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-  {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
-  {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
-local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-local notation "Groups" => Fin (n/(17*96))
-local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
-local notation "At" w:arg => S P (w).1.1 (w).1.2
-local notation "CmpAt" w:arg hx:arg => Cmp P (w).1.1 (w).1.2 hx imm
-local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
-
-variable {b} in
-def MaterialKernelPatch.RawSignedProgram.gaussianCoreReadings (L : P.RawSignedProgram b q a ha imm F)
-    (j : Groups) (v : Fin 96 → ℝ) (K : Set Z) (κ : ℝ) : Prop :=
-  ∀ w∈K,∃ hx : w.1∈P.rawSource,
-    let C' := CmpAt w hx
-    let W' := Forms P (At w)
-    let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-    let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
-    let frame := fun i : Groups×Fin 96 => (nat (e ((cubicKernelCoordinatesEquiv _).symm (L.left i.1 w i.2)))).val
-    let hs := P.within_support (materialRawDecode w.1.1,w.1.2) hx
-    Metric.closedBall (Target L w j) κ ⊆ gaussianSuccessWindow v ∧
-      Surjective (intrinsicTerminalSchur W' (plane⊓(originalMaterialPivot pivot).read.ker) C' (L.u j w)) ∧
-      Surjective (intrinsicTerminalSchur W' (Register P (At w)) C' (L.u j w)) ∧ L.floorAt w hx κ ∧
-      (∀ t : Groups×Fin 96 → ℝ,‖t‖=1 → κ≤stressMetricForm g (Mark w).1 (∑ i,t i • frame i) (∑ i,t i • frame i)) ∧
-      ∃ (onto' : Surjective C') (right : ∀ j i,L.right j w i∈rightAt W' C' (L.u j w)),
-        let weak := fun i : Groups×Fin 2 => P.physicalWeakReading b w.1.1 (At w) hs imm onto' (L.u i.1 w) ⟨_,right i.1 i.2⟩
-        ∀ t : Groups×Fin 2 → ℝ,‖t‖=1 → κ≤‖(∑ i,t i • weak i).toContinuousLinearMap‖
-
-end Program
 
 def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
