@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.FullEnergySheetEvaluation
+import CriticalEmbedding.Coefficients.FullEnergyRoomOperators
 
 noncomputable section
 set_option quotPrecheck false
@@ -179,23 +179,12 @@ open FlagStarRows.ClosedIncidence
 set_option autoImplicit false
 set_option genSizeOf false
 set_option genInjectivity false
--- Convert the neighborhood pair to the flag region on an arbitrary
--- carrier. The conversion needs neither the residual chart nor its inverse.
 section CarrierReadings
 variable {X P : TopCat.{0}} (τ : X ⟶ X) (G : Set P)
   (N : NestedNormalFlags.Carrier τ P) (k : ℕ)
 
-private theorem normalCarrierAway
-    (away : ∀ m : ℕ, m ≠ k → IsZero (NormalChains.Group (neighborhoodPair G N.val.2) m)) :
-    ∀ m : ℕ, m ≠ k → IsZero (NormalChains.Group (NestedNormalFlags.region τ G N) m) :=
-  away
-
 variable (number : localGroup G N.val.2 k ≃+ ℤ) (signs : C(TopCat.of N.val.1,Sheet))
   (prod₀ : NormalMovedProduct G N.val.2 k number (SignedSubspaceChains.deck τ N.val.1 N.property) signs)
-
-private def normalCarrierOperator :
-    Operator (SignedSubspaceChains.deck τ N.val.1 N.property) k (NestedNormalFlags.region τ G N) :=
-  prod₀.mapOp
 
 -- Keep the pointwise reading as a single law until the residual chart
 -- and its ambient pair have been fixed.
@@ -223,18 +212,6 @@ private theorem normalCarrierVertex
   let w := CostalkFlagProducts.vertexPoint σ
   prod₀.vertex σ ((ν w.val).val ⟨N.val.2,nh w⟩) (read.atPoint w)
 end CarrierReadings
-
-private abbrev normalFixedTangent {X Y : TopCat.{0}} (τ : X ⟶ X) (t : X ⟶ Y) : Prop :=
-  ∀ w, t (τ w) = t w
-
--- Restrict the deck identity before inserting the residual coordinates.
-private theorem normalBaseDeck {X P Y : TopCat.{0}}
-    (τ : X ⟶ X) (p : X ⟶ P) (same : ∀ x, p (τ x) = p x)
-    (A : Set X) (inv : SignedExcision.Invariant τ A)
-    (tangent : TopCat.of A ⟶ Y)
-    (respects : ∀ u v : A, p u.val = p v.val → tangent u = tangent v) :
-    normalFixedTangent (SignedSubspaceChains.deck τ A inv) tangent :=
-  fun w => respects (SignedSubspaceChains.deck τ A inv w) w (same w.val)
 
 -- Build the edge comparisons once and use these exact comparisons in
 -- every stage, before specializing the carrier to the energy rectangles.
@@ -293,64 +270,23 @@ local notation "point₀" => (fun u : Lift => u.val.1.val)
 
 section
 attribute [local irreducible] normalEnergyRectangle
-
-def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) :=
-  (roomData).tangent (X := TopCat.of Lift) foot (liftedRoom i) (fun w => w.property)
-
-
-local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames H i
-private theorem normalRoomTangent_deck : normalFixedTangent (τ₀ i) base₀ := by
-  unfold fullRoomTangent
-  exact normalBaseDeck (X := TopCat.of Lift) (P := TopCat.of remaining)
-    deckFull foot
-    (normalRoomFoot_deck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
-    (liftedRoom i) (carrier i).property _
-    ((roomData).tangent_eq (X := TopCat.of Lift) foot (liftedRoom i) (fun v => v.property))
-
-local notation "tangentDeck" => normalRoomTangent_deck (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i
-
-local notation "negχ" => fullRoomSheet_deck (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames H S i
-
-include S in
-private def normalEnergyProduct :
-    NormalMovedProduct trueGood V₀ cDim roomNum (τ₀ i) (χ i) := by
-  unfold fullRoomNumeric fullRoomSheet
-  exact (roomData).rect.enter (X := X₀ i) (τ₀ i) base₀ (chartData i).sheet tangentDeck (chartData i).deck
-
 attribute [local irreducible] normalEnergyProduct
 
 local notation "roomProduct" => normalEnergyProduct (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S i
 
-
-include S in
-def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFull trueGood (carrier i)) :=
-  normalCarrierOperator (X := TopCat.of Lift) (P := TopCat.of remaining)
-    deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct
-
 local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
 
 
 set_option backward.isDefEq.respectTransparency true in
-private theorem normalRoomVertexLaw :
-    normalVertexLaw (X := TopCat.of Lift) (P := TopCat.of remaining)
-      deckFull trueGood (carrier i) cDim (fun x => foot x) prim (nr i) (entry i) :=
-  by
-    have start := normalCarrierVertex (X := TopCat.of Lift) (P := TopCat.of remaining)
-      deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct
-    have forPoint := start (fun x => foot x) prim (nr i)
-    have counted := (normalRoomSheetNumber (f := f) (lo := lo) (hi := hi) (code := code)
+private def normalRoomVertexLaw :=
+  normalCarrierVertex (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct
+    (fun x => foot x) prim (nr i)
+    (normalRoomSheetNumber (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i)
-    have law := forPoint counted
-    unfold fullRoomOperator
-    exact law
 
 set_option backward.isDefEq.respectTransparency true in
 theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
@@ -358,15 +294,6 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
       deckFull trueGood (carrier i) cDim point₀ prim (nr i) (entry i) σ :=
   normalRoomVertexLaw (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i σ
-
-theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
-    IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  normalCarrierAway (X := TopCat.of Lift) (P := TopCat.of remaining)
-    deckFull trueGood (carrier i) cDim (roomData).rect.away k neq
-
-theorem fullRoom_off (k : ℕ) (high : cDim<k) :
-    IsZero (NormalChains.Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  fullRoom_off_degree (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i k high.ne'
 
 end
 
@@ -400,8 +327,7 @@ local notation "flagData" => normalRoomFlags (M := M) (n := n) (pos := pos) (Nmi
   (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S
 
-def fullRoom_edges (j : Idx) (ij : i≤j) : Comparison
-    (upperEdge deckFull trueGood carrier entry ij) (lowerEdge deckFull trueGood carrier entry ij) :=
+def fullRoom_edges (j : Idx) (ij : i≤j) :=
   (flagData).edges i j ij
 
 include S in
@@ -410,12 +336,7 @@ def fullEnergyNormalFiltration : (r : ℕ) → Stage deckFull trueGood carrier r
 
 end
 
-#print axioms normalRoomTangent_deck
-#print axioms fullRoomTangent
-#print axioms fullRoomOperator
 #print axioms fullEnergyRoom_vertex_read
-#print axioms fullRoom_off_degree
-#print axioms fullRoom_off
 #print axioms fullRoom_calibrated
 #print axioms fullRoom_edges
 #print axioms fullEnergyNormalFiltration
