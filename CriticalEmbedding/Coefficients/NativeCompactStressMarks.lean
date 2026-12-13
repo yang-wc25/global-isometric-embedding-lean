@@ -204,14 +204,18 @@ private theorem compact_chart_eval {X V H : Type*} [NormedAddCommGroup X] [Norme
     have cx : Continuous (fun w : U × V => w.1.val) := continuous_subtype_val.comp continuous_fst
     exact (sm.continuousOn.comp_continuous cx (fun w => w.1.property)).clm_apply continuous_snd
 
-private theorem compact_chart_value {V A B K H : Type*}
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommMonoid K] [Module ℝ K]
+private structure CompactChartRead {V K H : Type*} (frame : V ≃ K)
+    (coord : K → H) (chart : V → H) : Prop where
+  value : ∀ v, coord (frame v) = chart v
+
+private theorem compactChartRead_linear {V A B K H : Type*}
+    [AddCommMonoid V] [Module ℝ V] [AddCommMonoid A] [Module ℝ A]
+    [AddCommMonoid B] [Module ℝ B] [AddCommMonoid K] [Module ℝ K]
     (enc : A ≃ₗ[ℝ] V) (e : A ≃ₗ[ℝ] B) (native : B ≃ₗ[ℝ] K)
-    (read : K → H) (chart : V → H)
-    (eq : ∀ v, read (native (e (enc.symm v))) = chart v) :
-    ∀ v, read ((enc.toEquiv.symm.trans (e.toEquiv.trans native.toEquiv)) v) = chart v :=
-  eq
+    (coord : K → H) (chart : V → H)
+    (law : ∀ v, coord (native (e (enc.symm v))) = chart v) :
+    CompactChartRead (enc.toEquiv.symm.trans (e.toEquiv.trans native.toEquiv)) coord chart :=
+  ⟨law⟩
 
 /- All equivalence reductions are performed on abstract spaces. The
 specialized map keeps the actual kernel and its own fiber metric. -/
@@ -220,15 +224,30 @@ private structure CompactFrameLaw {V K : Type*} [AddCommGroup V] [Module ℝ V]
   positive : ∀ v, v ≠ 0 → 0 < energy (frame v)
   scale : ∀ v (r : ℝ), energy (frame (r • v)) = r*r*energy (frame v)
 
-private theorem compactFrameLaw_linear {V A B H : Type*}
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [NormedAddCommGroup H] [NormedSpace ℝ H]
-    {S : Submodule ℝ H} (enc : A ≃ₗ[ℝ] V) (e : A ≃ₗ[ℝ] B) (native : B ≃ₗ[ℝ] S)
+private theorem compactFrameLaw_of_chart {V K H Z : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (frame : V ≃ K) (project : K → H)
+    (ambient : H ≃L[ℝ] Z) (chart : V →L[ℝ] Z)
+    (mono : Injective chart)
+    (read : CompactChartRead frame (fun z => ambient (project z)) chart)
     (pair : H →L[ℝ] H →L[ℝ] ℝ) (pos : ∀ u, u ≠ 0 → 0 < pair u u) :
-    CompactFrameLaw (enc.toEquiv.symm.trans (e.toEquiv.trans native.toEquiv))
-      (fun z => pair z.val z.val) := by
-  obtain ⟨positive,scale⟩ := stress_energy_reindex (enc.symm.trans (e.trans native)) pair pos
-  exact ⟨positive,scale⟩
+    CompactFrameLaw frame (fun z => pair (project z) (project z)) := by
+  have eq (v : V) : ambient (project (frame v)) = chart v := read.value v
+  constructor
+  · intro v hv
+    apply pos
+    intro h
+    have h0 := eq v
+    rw [h, map_zero] at h0
+    exact hv (mono (h0.symm.trans (map_zero chart).symm))
+  · intro v r
+    have scaled : project (frame (r • v)) = r • project (frame v) := by
+      apply ambient.injective
+      rw [eq, map_smul, map_smul, eq]
+    rw [scaled]
+    simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    ring
 
 private theorem compactFrameLaw_pack {V M F : Type*} {E : M → Type*}
     [AddCommGroup V] [Module ℝ V] (p : M) (Q : E p → Prop)
@@ -404,20 +423,21 @@ private theorem MaterialKernelPatch.compact_place_continuous (q : Parameter) :
     exact continuous_const.add (continuous_const.mul continuous_subtype_val)
   exact cm.fst.fst.prodMk (cm.snd.prodMk (pulse.comp cm.fst.snd))
 
-set_option maxHeartbeats 800000 in
-private theorem MaterialKernelPatch.compact_frame_read (q : Parameter) (a : ChartSpace)
-    (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    (x : Admitted q) :
-    let hs := P.within_support (materialRawDecode (n:=n) q,x.val) x.property
-    ∀ v, P.ambient x.val hs (P.markTensorEquiv b q a ha q x.val x.property imm v).val =
-      P.originalStressChart b q a ha imm x.val v :=
-  compact_chart_value
+set_option maxHeartbeats 900000 in
+private theorem MaterialKernelPatch.compact_frame_read
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource) :
+    CompactChartRead (P.markTensorEquiv b q a ha q x hx imm)
+      (fun Q => P.ambient x (P.within_support (materialRawDecode (n := n) q,x) hx) Q.val)
+      (P.originalStressChart b q a ha imm x) :=
+  compactChartRead_linear
     (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker)
-    (P.frameBetweenMarks b q a ha x.val x.property imm)
-    (P.intrinsicStressAtMark b q x.val x.property imm)
-    (fun t => P.ambient x.val (P.within_support (materialRawDecode (n:=n) q,x.val) x.property) t.val)
-    (fun v => P.originalStressChart b q a ha imm x.val v)
-    (P.originalStressChart_realizes b q a ha imm x.val x.property)
+    (P.frameBetweenMarks b q a ha x hx imm)
+    (P.intrinsicStressAtMark b q x hx imm)
+    (fun Q => P.ambient x (P.within_support (materialRawDecode (n := n) q,x) hx) Q.val)
+    (P.originalStressChart b q a ha imm x)
+    (P.originalStressChart_realizes b q a ha imm x hx)
 
 /- Unpack once, without comparing any topology instances or expanding
 the equivalences inside the frame. This projection also supplies the
@@ -450,7 +470,7 @@ private theorem MaterialKernelPatch.compact_pack_anchor (q : Parameter) (a : Cha
   exact (P.originalStressAnchor_apply x.val
     (P.within_support (materialRawDecode (n:=n) q,x.val) x.property)
     (P.markTensorEquiv b q a ha q x.val x.property imm v).val).trans
-    (P.compact_frame_read b q a ha imm x v)
+    ((P.compact_frame_read b q a ha imm x.val x.property).value v)
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.compact_chart_continuous (q : Parameter) (a : ChartSpace)
@@ -480,6 +500,21 @@ theorem MaterialKernelPatch.originalStressMarkMap_continuous (q : Parameter) (a 
     (P.compact_pack_anchor b q a ha imm)
 
 set_option maxHeartbeats 800000 in
+private theorem MaterialKernelPatch.compact_frame_energy
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource) :
+    CompactFrameLaw (P.markTensorEquiv b q a ha q x hx imm)
+      (fun Q => stressMetricCLM g (NativeAt x).1 Q.val Q.val) :=
+  compactFrameLaw_of_chart
+    (P.markTensorEquiv b q a ha q x hx imm) (fun Q => Q.val)
+    (P.ambient x (P.within_support (materialRawDecode (n := n) q,x) hx))
+    (P.originalStressChart b q a ha imm x)
+    (P.originalStressChart_injective b q a ha imm x hx)
+    (P.compact_frame_read b q a ha imm x hx)
+    (stressMetricCLM g (NativeAt x).1) (stressMetricForm_pos g (NativeAt x).1)
+
+set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : Admitted q) :
     let energy (v : Coords q a ha imm) := (fun y : Physical q =>
@@ -492,13 +527,7 @@ private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a :
     (P.markTensorEquiv b q a ha q x.val x.property imm)
     (fun v => (P.originalStressMarkMap b q a ha imm (x,v)).val.1)
     (fun y v w => stressMetricCLM g y v w)
-    (compactFrameLaw_linear (H:=Old (NativeAt x.val).1)
-      (S:=chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-        radius B (materialRawDecode (n:=n) q) (NativeAt x.val))
-      (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker)
-      (P.frameBetweenMarks b q a ha x.val x.property imm)
-      (P.intrinsicStressAtMark b q x.val x.property imm)
-      (stressMetricCLM g (NativeAt x.val).1) (stressMetricForm_pos g (NativeAt x.val).1))
+    (P.compact_frame_energy b g q a ha imm x.val x.property)
     (fun v => congrArg Prod.fst (P.compact_pack_val b q a ha imm x v))
 
 set_option maxHeartbeats 900000 in
