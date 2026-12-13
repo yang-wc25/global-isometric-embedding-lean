@@ -1,30 +1,30 @@
-# ChatPro 主线调度令 · 2026-12-13
+# ChatPro 主线调度令 · 2026-12-14
 
-仓库所有者已指定 Codex 接替 Antigravity，统一调度证明、编译队列和缓存。各窗口同步 `origin/main` 后先读本文件，再看 Issue #5 的最新交接。已合入的节点直接向后接力。旧版分工与早期阶段的队列编号已失效。
+仓库所有者已指定 Codex 接替 Antigravity，统一调度证明、编译队列和缓存。各窗口同步 `origin/main` 后先读本文件，再看 Issue #625 的最新交接。#5 已满 2500 条，历史交付和认领继续有效。已合入的节点直接向后接力。旧版分工与早期阶段的队列编号已失效。
 
 ## 当前五窗交接
 
-本轮协调仓库所有者已开的 final5-r7 五窗，勿再扩编。主线从 `d1a74f1d` 接续。根差分以 `codex/feedback-integration` 的 `560e754d` 定位声明。保留精确基线和独立分支，勿整枝替换根文件。先在 #5 交付提交、声明全名、实质推导和未消条件。总控按声明接入，统一送编与合入。
+仓库所有者已开的 final5-r7 五窗继续接力，本轮不扩编。以 `codex/modular-final-five-20261213` 的 `3c3de2b0` 为已集成基线。若 #625 发布更新提交，按最新交接走。按声明名查找 `CriticalEmbedding/Feedback` 下的实现，提交独立补丁，给出所用基线和前一增量。不要恢复旧根文件或整枝替换。候选尚待验证，不计入主线。
 
-| 窗口 | 交付边界 | 保持不变的对象 |
+| 窗口 | 已集成至 | 下一步与接口约束 |
 |---|---|---|
-| 1 | `FundedSpatialPriceSelection` 到 `FundedSpatialGridHistories` | 先选统一计划再代入反例，保留安装、原点与预算 |
-| 2 | `registered_elected_degree_covers` 到 `original_metric_prepaid_palette_fields` | Hermite 双盒的实购阶数、累计矩及半径损失 |
-| 3 | `NativeOriginalGroupNorms` 候选 `0a73830c6` | 对齐已合入的图册和 Floors 候选 `1905344f`，保留 `compact_original_group_norms` 原签名及同一物理场 |
-| 4 | `FullEnergyRoomHomology` 取 `93edcf4c` 的单文件，复核 `51846c2f` 读数与翻面 | 同一矩形、链映射及 `fullRoomOperator_homology_isIso` |
-| 5 | `RegisteredFailedStage.radial_sequential_return` 到 `reject_paid_radial_terminal` | 同状态、同一表的分级见证及交叉三次项 |
+| 1 | `782beeaef` | 消除原度量微分反证中的实际费用前提。先选共同计划再代入反例，使用同一标架、安装与预算 |
+| 2 | `e4460d9da` | 从实购 Hermite 阶数和累计矩导出同一格点表的实际费用。保留双盒、放大半径与重访的读数 |
+| 3 | `bfe35e720` | 在同一实测主场上补足一次均值、应变和增益替换。涉及 2 号的公共接口请先在 #625 标明精确声明 |
+| 4 | `74807258f` | 闭合实际网格上第四出口的带符号扣费与同步更新，两组场保持同一选择 |
+| 5 | `595dc209b` | 将逐级径向回返的实际支付接到 `reject_paid_radial_terminal`，保持同状态、同一表及交叉三次项 |
 
-`PhysicalOwnerVelocity` 和 `RegisteredReturnCovectors` 已分别抽出。旋转窗口的六组声明在 `CriticalEmbedding/Feedback`，由 `AffineReturnWindows` 汇合。后续根重构按导入和声明名追踪，勿恢复旧副本。`NativePurchasedShapeHistory` 保留 #615 的 `CompactNativeTransitions` 导入。总控处理能量算子、图册三分支、余下根重构和最终无条件证明。以下旧快照仅供按路径查阅，以上安排及 #5 新回执优先。
+总控接管全能量算子、Schur 窗口、紧致下界、选举分支、根重构与最终无条件证明。新版已分出 `ActualNormalCharges`、`ObserverSheetPrices`、`ObserverAggregatePrice`、`JointGridWeight`。原始前置包仅供定位声明，不要覆盖已合入的提取结果。只有真正消除前提、给出具体构造或证明需要的界才能向后接力。
 
 ## 根依赖树并行分工
 
 只处理 `CriticalEmbedding` 的真实依赖。此表取代旧席位表，记录可独立取用的工作和验收界面。本轮不增开代理。Codex 统一协调编译、冲突处理与合入。
 
-基线为 `e0be8468`。草稿分支 `codex/parallel-root-20261213` 的快照是 `4bb9ddb8`，含根草稿 `93d0da04` 及候选上游。每个提交只带本组和必需的前置改动，均已核对导入可达性。快照未经整体验证，禁止整枝合入、整枝送编或凭快照计数。后续修正按 #5 和主线最新 blob 接续。
+基线为 `e0be8468`。草稿分支 `codex/parallel-root-20261213` 的快照是 `4bb9ddb8`，含根草稿 `93d0da04` 及候选上游。每个提交只带本组和必需的前置改动，均已核对导入可达性。快照未经整体验证，禁止整枝合入、整枝送编或凭快照计数。后续修正按 #625 和主线最新 blob 接续。
 
 ### 取用方法
 
-1. 先查同一目标在 #5、#592 的最新候选和原始回执。按下表的提交运行 `git show -s --format=%B <提交>`，`Scope` 给出本组文件，`Direct preceding packages` 给出去掉传递冗余后的前置。需要复查真实 import 时以文件为准。已合入的前置按当前主线复核。
+1. 先查同一目标在 #625、#592 的最新候选和原始回执。按下表的提交运行 `git show -s --format=%B <提交>`，`Scope` 给出本组文件，`Direct preceding packages` 给出去掉传递冗余后的前置。需要复查真实 import 时以文件为准。已合入的前置按当前主线复核。
 2. 各组可以同步核对类型、写局部证明。正式验证按各自前置放行，**无需等同层其他组收工**。在自己的干净候选分支只取本组路径，保留上游后来修复。遇到同路径有新改动先比较差分。不要在共享工作目录覆盖他人的文件。
 3. 同一组内有多个模块时，逐模块编译和查询。变更导入方向的文件一起合入，确保原根锥没有被切断。组装提交与原候选提交不同，锥内 blob 相同且已有有效回执时复用原回执。
 4. 已有修订改变了表面依赖。ReferenceNormalWindow 依赖 FourDirectionPulsePacket，InstalledBlockElection 依赖 SignedGraphElection，OriginalOrdinarySpectrum 需要 OrdinaryGaussianReadings 和 GaussianUnitElection。勿从主线暂缺的 import 推断它们已可直接编译。
@@ -88,7 +88,7 @@
 
 ## 编译与合入
 
-- 唯一协调台账是 #5。每次实质交接不超过六行，写明提交、模块、原始回执和下一阻塞。只取最新留言或从上次时间增量读取，避免耗尽接口额度。请勿重读 #1、#3、#4。
+- 交接请写在 #625。每次实质交接不超过六行，写明提交、模块、原始回执和下一阻塞。只取最新留言或从上次时间增量读取，避免耗尽接口额度。请勿重读 #1、#3、#4。
 - GitHub 已将 #217 的评论数封顶在 2500。常规原生队列已续至 #592，#217 保留原始记录与正式终验。提交 `/colab-build`，另起行给出 `commit: <40 位完整提交>`、`targets: <单个模块>` 和 `axioms: <要逐一检查的声明全名>`。显式选择 `runner: github` 或 `runner: colab` 时只投一份。重型任务优先高内存 Colab。查看 `colab-builds` 原始日志，勿凭工作流颜色判断。
 - 从候选的实际 import 和首错排序。每条常规请求只验一个模块。不得重复提交同一已知失败版本。根库、根模块、NativeSmoothedShapeElection 和 AbsoluteEndpointThreshold 等到直接前置通过后再由负责席位用 `allow-top: true` 放行。
 - 所有者授权按真实依赖拆分生产 Lean 模块，须保留导入可达性、接口语义与原定理强度。禁止增建审计包、查询文件或旁路证明。不另算 SHA-256。保留所有生产模块和公开数学义务。禁止弱化命题、额外假设、占位符和新公理。合并前复查依赖、声明与原始回执，合并后回读主线 blob。禁止强推。
