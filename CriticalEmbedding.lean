@@ -79045,6 +79045,11 @@ set_option maxRecDepth 13000
 open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation
 open Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
 
+private abbrev registeredShapeAssemblyNorm (j : S ≃ₗ[ℝ] SymmetricSquare X) (q : ℕ) : ℝ :=
+  @Norm.norm _ (ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ)
+    (E := Fin q → X →L[ℝ] X →L[ℝ] ℝ) (F := S →L[ℝ] E q))
+    (Coefficients.ReachedShape.assembleShapeRows q j)
+
 def registeredHarmonicSynthesis (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (met : S ≃L[ℝ] StrongDual ℝ S) (μ : ℝ) (G : X → Y)
     (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q)
@@ -79060,6 +79065,25 @@ private theorem registeredEnvelopeNarrow {V : Type*} [NormedAddCommGroup V] [Nor
     ForcingJet N w Ω Z f C := by
   simpa only [max_eq_left ((div_le_one b.property).2 le),one_pow,one_mul] using
     jet.change_width (v := w) (le_refl N) (Subset.refl Ω) (Subset.refl Z)
+
+private theorem registeredEnvelopeApply
+    {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] {N : ℕ} {w : Pos}
+    {Ω Z : Set X} (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    {T : X → A →L[ℝ] B} {u : X → A} {p q : ℝ}
+    (hT : ForcingJet N w Ω Z T p) (hu : ForcingJet N w Ω Z u q) :
+    ForcingJet N w Ω Z (fun x ↦ T x (u x)) ((2:ℝ)^N*p*q) :=
+  ForcingJet.bilinear op sub (ContinuousLinearMap.id ℝ (A →L[ℝ] B))
+    ContinuousLinearMap.norm_id_le hT hu
+
+private theorem registeredEnvelopeRestrict
+    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] {N : ℕ} {w : Pos}
+    {Ω Z : Set X} (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    {r : X → StrongDual ℝ A} {P : X → A →L[ℝ] A} {p q : ℝ}
+    (hr : ForcingJet N w Ω Z r p) (hP : ForcingJet N w Ω Z P q) :
+    ForcingJet N w Ω Z (fun x ↦ (r x).comp (P x)) ((2:ℝ)^N*p*q) :=
+  ForcingJet.bilinear op sub (ContinuousLinearMap.compL ℝ A A ℝ)
+    (ContinuousLinearMap.norm_compL_le ℝ A A ℝ) hr hP
 
 theorem exists_registered_harmonic_synthesis_price
     {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -79085,7 +79109,7 @@ theorem exists_registered_harmonic_synthesis_price
     (slowInverseMajorant_nonneg (inv_nonneg.mpr hcG.le) (mul_nonneg ha (sq_nonneg _)) N)
   obtain ⟨s,hs,normal⟩ := PhysicalSourceRowGeometry.normalSynthesisMap_jet
     (k := q) j N B₀ R₀ R_B F₀ E₀ hB hR hright hF hE
-  let Mrow := B₀ + ‖Coefficients.ReachedShape.assembleShapeRows q j‖ * R₀
+  let Mrow := B₀ + registeredShapeAssemblyNorm j q * R₀
   obtain ⟨p,hp,projection⟩ := exists_metricKernelProjection_field_jet_price
     (n := n) (W := E q) met positive R_B Mrow N
   let I := ContinuousLinearMap.id ℝ S
@@ -79112,12 +79136,10 @@ theorem exists_registered_harmonic_synthesis_price
   have synth := normal b hb μ cG G₀ G frame strength Ω Z op inside geo zero
   intro w L R cut errVal narrow cov err
   let cost := a*tangent*(|μ| * L) + a*s*(a*(‖I‖+p))*R
-  have tang := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (X →L[ℝ] Y))
-    ContinuousLinearMap.norm_id_le (registeredEnvelopeNarrow narrow lift) (ForcingJet.scale op inside μ cov)
-  have reduced := ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ S S ℝ)
-    (ContinuousLinearMap.norm_compL_le ℝ S S ℝ) err (registeredEnvelopeNarrow narrow complement)
-  have corrected := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (StrongDual ℝ S →L[ℝ] Y))
-    ContinuousLinearMap.norm_id_le (registeredEnvelopeNarrow narrow synth) reduced
+  have tang := registeredEnvelopeApply op inside (registeredEnvelopeNarrow narrow lift)
+    (ForcingJet.scale op inside μ cov)
+  have reduced := registeredEnvelopeRestrict op inside err (registeredEnvelopeNarrow narrow complement)
+  have corrected := registeredEnvelopeApply op inside (registeredEnvelopeNarrow narrow synth) reduced
   have total := ForcingJet.add op inside tang corrected
   have jet : ForcingJet N w Ω Z (registeredHarmonicSynthesis j met μ G frame strength cut errVal) cost := by
     have fee : a*tangent*(|μ| *L) + a*s*(a*R*(‖I‖+p)) ≤ cost := by
