@@ -12689,19 +12689,19 @@ theorem original_prepaid_grid_book_losses
     ∀ i : Fin 3, (left.1 i).loss = (right.1 i).loss ∧
       (left.2 i).loss = (right.2 i).loss := by
   classical
-  have word (i : Fin 2) :
+  have word (i : Fin 3) :
       (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
-        stress₁ dual₁ normal₁ (rates i.castSucc) (quarticFeedbackBase m depth i.castSucc)
-          depth (costs.det i.castSucc)).2.loss =
+        stress₁ dual₁ normal₁ (rates i) (quarticFeedbackBase m depth i)
+          depth (costs.det i)).2.loss =
       (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
-        stress₁ dual₁ normal₁ (rates' i.castSucc) (quarticFeedbackBase m depth i.castSucc)
-          depth (costs'.det i.castSucc)).2.loss := by
+        stress₁ dual₁ normal₁ (rates' i) (quarticFeedbackBase m depth i)
+          depth (costs'.det i)).2.loss := by
     exact (prepaidGridReturn_spec (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
-      stress₁ dual₁ normal₁ (rates i.castSucc) (quarticFeedbackBase m depth i.castSucc)
-        depth (costs.det i.castSucc)).2.trans
+      stress₁ dual₁ normal₁ (rates i) (quarticFeedbackBase m depth i)
+        depth (costs.det i)).2.trans
       (prepaidGridReturn_spec (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
-        stress₁ dual₁ normal₁ (rates' i.castSucc) (quarticFeedbackBase m depth i.castSucc)
-          depth (costs'.det i.castSucc)).2.symm
+        stress₁ dual₁ normal₁ (rates' i) (quarticFeedbackBase m depth i)
+          depth (costs'.det i)).2.symm
   intro left right i
   fin_cases i <;> constructor <;>
     simp [left,right,prepaidGridBook,quarticSuccessiveSeedRates,
