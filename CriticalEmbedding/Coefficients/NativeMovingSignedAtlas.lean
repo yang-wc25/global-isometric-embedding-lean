@@ -197,66 +197,83 @@ local notation "Moving" => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds
 local notation:max "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
 local notation:max "AtMark" t:arg => sprayMark ord (μ t)
 
--- Describe the entire physical fiber before forming the structure.
--- All table entries in this predicate refer to the very same point.
-set_option maxHeartbeats 3600000 in
-private abbrev MaterialKernelPatch.rawPhysicalTable (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
-    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
-    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
-    (region : Set (Zraw (AtCompression q a ha imm)))
-    (u : G → Zraw (AtCompression q a ha imm) → Cov)
-    (right : G → Zraw (AtCompression q a ha imm) → Fin 2 → Cov)
-    (left : G → Zraw (AtCompression q a ha imm) → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
-    (weakValues : Zraw (AtCompression q a ha imm) → G×Fin 2 → Fin (finrank ℝ P.domain) → ℝ)
-    (columns : Zraw (AtCompression q a ha imm) → G → Label → Table) : Prop :=
-  ∀ w∈region,∃ hx : w.1∈P.rawSource,
-    let p := w.1.1
-    let x := w.1.2
-    let s := MarkAt p x
-    let W' := Forms b P s
-    let C' := AtCompression p x hx imm
-    let hs := P.within_support (materialRawDecode (n := n) p,x) hx
-    P.rawSchurGroupAt b q a ha p x hx imm w.2 sign plane pivot (fun j => u j w) (fun j => right j w) (fun j => left j w) ∧
-      LinearIndependent ℝ (weakValues w) ∧ (∀ i,weakValues w i=P.weakBasisValues b p x (u i.1 w) (right i.1 w i.2)) ∧
-      (∀ j,Submodule.span ℝ (range (columns w j))=⊤ ∧
-        columns w j=P.rawSignedCubic b q a ha p x hx imm (left j w) (right j w)) ∧
-      ∃ (onto' : Surjective C') (memRight : ∀ j i,right j w i∈rightAt W' C' (u j w)),
-        let weak := fun i : G×Fin 2 => P.physicalWeakReading b p s hs imm onto' (u i.1 w) ⟨_,memRight i.1 i.2⟩
-        LinearIndependent ℝ weak ∧ ∀ i (t : (Hold (sprayMark ord (μ x))).ker),
-          weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
-            packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (right i.1 w i.2)) t.val
-
+-- Generate the projections on the fixed tuple of table types. None of
+-- these projections needs to unfold the cubic compression, the local
+-- metric or the symmetric-square instances of a particular patch.
 set_option genInjectivity false in
 set_option genSizeOf false in
-set_option maxHeartbeats 5000000 in
+structure SignedProgramData (Z U R L V A : Type)
+    (centerPoint : Z)
+    (openSet : Set Z → Prop)
+    (fiber : Set Z → U → R → L → Prop)
+    (starts : U → R → L → Prop)
+    (regular : Set Z → U → R → L → Prop)
+    (regularWeak : Set Z → V → Prop)
+    (regularColumns : Set Z → A → Prop)
+    (equalTables : V → A → Prop)
+    (reads : Set Z → U → R → L → V → A → Prop) where
+  region : Set Z
+  u : U
+  right : R
+  left : L
+  weakValues : V
+  columns : A
+  opened : openSet region
+  center : centerPoint ∈ region
+  fixed : fiber region u right left
+  initial : starts u right left
+  smooth : regular region u right left
+  smoothWeak : regularWeak region weakValues
+  smoothColumns : regularColumns region columns
+  fixedTables : equalTables weakValues columns
+  physical : reads region u right left weakValues columns
+
+set_option maxHeartbeats 4000000 in
 /-- One continued table, including its equality on every fixed
 zeroth-value fiber. Each original group keeps its own center data. -/
-structure MaterialKernelPatch.RawSignedProgram (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+abbrev MaterialKernelPatch.RawSignedProgram (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) {onto : Surjective (AtCompression q a ha imm)}
     {τ : (AtCompression q a ha imm).ker} {sign : ℝ} {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
     (F : RegularSignedGroupFamily (X:=Cov) (E:=Fin (n-1) → ℝ) (J:=Label)
       (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign plane
-      (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n) where
-  region : Set (Zraw (AtCompression q a ha imm))
-  u : G → Zraw (AtCompression q a ha imm) → Cov
-  right : G → Zraw (AtCompression q a ha imm) → Fin 2 → Cov
-  left : G → Zraw (AtCompression q a ha imm) → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker
-  weakValues : Zraw (AtCompression q a ha imm) → G×Fin 2 → Fin (finrank ℝ P.domain) → ℝ
-  columns : Zraw (AtCompression q a ha imm) → G → Label → Table
-  opened : IsOpen region
-  center : ((q,a),cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker τ)∈region
-  fixed : P.fixedValueGroupData region u right left
-  initial : let c := ((q,a),cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker τ)
-    ∀ j,u j c=(F.mark j).u ∧ (∀ i,right j c i=((F.mark j).rightPair i).val) ∧
-      ∀ i,left j c i=cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker ((F.mark j).leftVector i)
-  smooth : ∀ j,ContDiffOn ℝ ∞ (u j) region ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => right j w i) region) ∧
-    ∀ i,ContDiffOn ℝ ∞ (fun w => left j w i) region
-  smoothWeak : ContDiffOn ℝ ∞ weakValues region
-  smoothColumns : ContDiffOn ℝ ∞ columns region
-  fixedTables : ∀ p p' x,(p,x)∈P.rawSource → (p',x)∈P.rawSource →
-    (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0=materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
-    ∀ v,weakValues ((p,x),v)=weakValues ((p',x),v) ∧ columns ((p,x),v)=columns ((p',x),v)
-  physical : P.rawPhysicalTable b q a ha imm sign plane pivot region u right left weakValues columns
+      (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n) :=
+  let C₀ := AtCompression q a ha imm
+  let Z := Zraw C₀
+  SignedProgramData Z (G → Z → Cov) (G → Z → Fin 2 → Cov)
+    (G → Z → Fin 96 → CubicKernelCoordinates C₀.ker)
+    (Z → G×Fin 2 → Fin (finrank ℝ P.domain) → ℝ) (Z → G → Label → Table)
+    ((q,a),cubicKernelCoordinatesEquiv C₀.ker τ) IsOpen
+    (fun region u right left => P.fixedValueGroupData region u right left)
+    (fun u right left =>
+      let c := ((q,a),cubicKernelCoordinatesEquiv C₀.ker τ)
+      ∀ j,u j c=(F.mark j).u ∧ (∀ i,right j c i=((F.mark j).rightPair i).val) ∧
+          ∀ i,left j c i=cubicKernelCoordinatesEquiv C₀.ker ((F.mark j).leftVector i))
+    (fun region u right left =>
+      ∀ j,ContDiffOn ℝ ∞ (u j) region ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => right j w i) region) ∧
+          ∀ i,ContDiffOn ℝ ∞ (fun w => left j w i) region)
+    (fun region weakValues => ContDiffOn ℝ ∞ weakValues region)
+    (fun region columns => ContDiffOn ℝ ∞ columns region)
+    (fun weakValues columns =>
+      ∀ p p' x,(p,x)∈P.rawSource → (p',x)∈P.rawSource →
+          (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0=materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
+          ∀ v,weakValues ((p,x),v)=weakValues ((p',x),v) ∧ columns ((p,x),v)=columns ((p',x),v))
+    (fun region u right left weakValues columns =>
+      ∀ w∈region,∃ hx : w.1∈P.rawSource,
+          let p := w.1.1
+          let x := w.1.2
+          let s := MarkAt p x
+          let W' := Forms b P s
+          let C' := AtCompression p x hx imm
+          let hs := P.within_support (materialRawDecode (n := n) p,x) hx
+          P.rawSchurGroupAt b q a ha p x hx imm w.2 sign plane pivot (fun j => u j w) (fun j => right j w) (fun j => left j w) ∧
+            LinearIndependent ℝ (weakValues w) ∧ (∀ i,weakValues w i=P.weakBasisValues b p x (u i.1 w) (right i.1 w i.2)) ∧
+            (∀ j,Submodule.span ℝ (range (columns w j))=⊤ ∧
+              columns w j=P.rawSignedCubic b q a ha p x hx imm (left j w) (right j w)) ∧
+            ∃ (onto' : Surjective C') (memRight : ∀ j i,right j w i∈rightAt W' C' (u j w)),
+              let weak := fun i : G×Fin 2 => P.physicalWeakReading b p s hs imm onto' (u i.1 w) ⟨_,memRight i.1 i.2⟩
+              LinearIndependent ℝ weak ∧ ∀ i (t : (Hold (sprayMark ord (μ x))).ker),
+                weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
+                  packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (right i.1 w i.2)) t.val)
 
 set_option maxHeartbeats 4000000 in
 private theorem MaterialKernelPatch.atlasProgramOfTables
@@ -406,6 +423,7 @@ theorem OriginalRegularSignedGroupRotation.moving_signed_atlas_both
       g width radius B spray imm q room hf hflag hsite elected)
     (MovingSignedAtlas.mono b «D» raw z m ρ sf θ d ds ε δ C code g width.le radius B imm q)
 
+#print axioms SignedProgramData
 #print axioms MaterialKernelPatch.RawSignedProgram
 #print axioms MaterialKernelPatch.movingSignedPatch
 #print axioms MaterialKernelPatch.moving_signed_patch_at
