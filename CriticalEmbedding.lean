@@ -29944,6 +29944,176 @@ theorem exists_priced_registered_feedback_profiles
 
 #print axioms exists_priced_registered_feedback_profiles
 
+/-- The positive-frequency vacuum decays at one quarter in the
+whitened coordinate. The negative-frequency branch is not used. -/
+def registeredVacuum : SchwartzMap Model ℂ :=
+  let vacuum:SchwartzMap Model ℝ := polynomialGaussian (fun _:Model ↦ (1:ℝ))
+    (fun x ↦ (1/4:ℝ)*‖x‖^2) (by fun_prop) (by fun_prop) (by norm_num : 0<(1/4:ℝ)) (fun _ ↦ le_rfl)
+  vacuum.postcompCLM Complex.ofRealCLM
+
+theorem registeredVacuum_apply (x : Model) :
+    registeredVacuum (n:=n) x = (Real.exp (-‖x‖^2/4) : ℂ) := by
+  change ((1*Real.exp (-((1/4:ℝ)*‖x‖^2)):ℝ):ℂ)=_
+  rw [one_mul,show -((1/4:ℝ)*‖x‖^2) = -‖x‖^2/4 by ring]
+
+set_option maxHeartbeats 3500000 in
+theorem registeredVacuum_row (m : ℝ) (a : Fin n → ℂ) :
+    physicalSchwartzRow m a false (registeredVacuum (n:=n)) = 0 := by
+  have down (i : Fin n) :
+      SchwartzMap.smulLeftCLM ℂ (fun x : Model ↦ (x i:ℂ)/2) (registeredVacuum (n:=n)) +
+      ∂_{EuclideanSpace.single i (1:ℝ)} (registeredVacuum (n:=n)) = 0 := by
+    ext x : 1
+    have hg:(fun y:Model ↦ (y i:ℂ)/2).HasTemperateGrowth := by
+      simp only [div_eq_mul_inv]
+      exact (Complex.ofRealCLM.comp (EuclideanSpace.proj i)).hasTemperateGrowth.mul (.const _)
+    let v:=EuclideanSpace.single i (1:ℝ)
+    let scalar:=fun y:Model ↦ (Real.exp (-‖y‖^2/4):ℂ)
+    have gDeriv:fderiv ℝ scalar x v=(-(x i:ℂ)/2)*scalar x := by
+      let t:=fun y:Model ↦ ((-(1/4:ℝ))*‖y‖^2)
+      have dg:=((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (-(1/4:ℝ))).exp
+      have composed:=Complex.ofRealCLM.hasFDerivAt.comp x dg
+      have represented:scalar=Complex.ofRealCLM ∘ (fun y:Model ↦ Real.exp (t y)) := by
+        funext y; change (Real.exp (-‖y‖^2/4):ℂ)=(Real.exp ((-(1/4:ℝ))*‖y‖^2):ℂ)
+        rw [show -‖y‖^2/4=(-(1/4:ℝ))*‖y‖^2 by ring]
+      rw [represented,composed.fderiv]
+      simp [t,v,ContinuousLinearMap.comp_apply,EuclideanSpace.inner_single_right]
+      <;> push_cast <;> ring
+    have repr : (registeredVacuum (n:=n) : Model → ℂ) = scalar := funext registeredVacuum_apply
+    rw [SchwartzMap.add_apply,SchwartzMap.smulLeftCLM_apply_apply hg,
+      SchwartzMap.lineDerivOp_apply_eq_fderiv]
+    change (x i:ℂ)/2 * registeredVacuum (n:=n) x + fderiv ℝ (registeredVacuum (n:=n) : Model → ℂ) x v = 0
+    rw [repr,gDeriv]
+    ring
+  simp only [physicalSchwartzRow,ite_false,Bool.false_eq_true,ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply]
+  have vanishes : (∑ i : Fin n, a i • (SchwartzMap.smulLeftCLM ℂ (fun x : Model ↦ (x i:ℂ)/2)
+      (registeredVacuum (n:=n)) + ∂_{EuclideanSpace.single i (1:ℝ)} (registeredVacuum (n:=n)))) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i _
+    rw [down,smul_zero]
+  exact congrArg ((Real.sqrt (2*m):ℂ) • ·) vanishes |>.trans (smul_zero _)
+
+#print axioms registeredVacuum_row
+
+set_option maxHeartbeats 8000000 in
+/-- A prescribed nonzero homogeneous leading profile, including its
+complementary columns. The same range section as the iterated inverse
+pays for those columns. No small divisor is charged for this first step. -/
+theorem MaterialHaarRoom.registered_primary_profile
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+    {yc : Model} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (c : Model) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (scale : ℂ) :
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let physical := field.angular.physical addr (field.inside c hc t)
+    let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr)
+    let raw := field.angular.hessian addr
+    let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+    let B := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+    Module.finrank ℝ sym.ker = 2 →
+    let F : SchwartzMap Model ((N₁.row c).ker →L[ℝ] ℂ) := 0
+    let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+    let r := SchwartzMap.postcompCLM re F
+    let s := SchwartzMap.postcompCLM im F
+    let T := mixedStressRangeSection N₁.stress (N₁.row c) ξ
+    ∃ (A : SchwartzMap Model ℂ) (a b : SchwartzMap Model (StrongDual ℝ Model)),
+      (∀ y, A y = scale * (physicalSchwartzChirp 2 0 B y *
+        (Real.exp (-Q y y) : ℂ))) ∧
+      (∀ y q, P.ordinaryKernelAction j c t 2 A 0 y q +
+        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = F y q) ∧
+      let H := P.ordinaryKernelAction j c t 2 A 0
+      let er := r-SchwartzMap.postcompCLM re H
+      let ei := s-SchwartzMap.postcompCLM im H
+      let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+        (F := StrongDual ℝ Model) (σ₁₂ := RingHom.id ℝ) T
+      a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+      b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
+      (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+      ∀ k l : ℕ,
+        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er := by
+  classical
+  intro field addr ξ β sym physical tests pair raw Q B rank F re im r s T
+  obtain ⟨e,read,energy,_,mass⟩ := physical_packet_whitening raw physical.2.2.1
+    physical.2.2.2.2.1 2 (by norm_num)
+  let S := CFC.sqrt (raw.map Complex.im)
+  let W := S.map Complex.ofRealHom * pair.1
+  let f := scale • (registeredVacuum (n:=n))
+  let transport := physicalSchwartzTransport 2 0 B e (0:Model)
+  let A := transport f
+  have value (y : Model) : A y = scale * (physicalSchwartzChirp 2 0 B y *
+      (Real.exp (-Q y y) : ℂ)) := by
+    have mass' : Real.exp (-‖e y‖^2/4) = Real.exp (-Q y y) := by
+      rw [mass]
+      norm_num [Q]
+    rw [show A = transport f from rfl]
+    simp only [transport,physicalSchwartzTransport_apply,sub_zero,f,SchwartzMap.smul_apply,
+      smul_eq_mul,registeredVacuum_apply,mass']
+    ring
+  have left (i : Fin 2) (y : Model) :
+      physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y = 0 := by
+    have first := (physical_ordinary_whitened_rows raw physical.2.2.1 pair.1 pair.2
+      physical.2.2.2.1 2 e S read energy i f y).1
+    have down : physicalSchwartzRow 2 (W.col i) false f = 0 := by
+      rw [show f = scale • (registeredVacuum (n:=n)) from rfl,map_smul,registeredVacuum_row,smul_zero]
+    change transport (physicalSchwartzRow 2 (W.col i) false f) y =
+      physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y at first
+    rw [← first,down,map_zero] <;> rfl
+  let H := P.ordinaryKernelAction j c t 2 A 0
+  let er := r-SchwartzMap.postcompCLM re H
+  let ei := s-SchwartzMap.postcompCLM im H
+  have readings (i : Fin 2) (y : Model) : H y (tests i) = F y (tests i) := by
+    have col := registeredProfileColumns_read N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr) (fun k ↦ (physical.2.1 k).1)
+    change P.registeredProfileAction j c t 2 A 0 y (tests i) = _
+    simp only [MaterialHaarRoom.registeredProfileAction, SchwartzMap.add_apply, ContinuousLinearMap.add_apply,
+      registeredProfileRow_read, ContinuousLinearMap.comp_apply, (show ∀ v : ℂ, Complex.conjCLE v = conj v from fun _ ↦ rfl),
+      fun k ↦ (col k i).1, fun k ↦ (col k i).2]
+    have zero (x z : Fin n → ℂ) : physicalOrdinaryStressRow 2 x z 0 y = 0 := by
+      unfold physicalOrdinaryStressRow
+      rw [show ((0 : SchwartzMap Model ℂ) : Model → ℂ) = fun _ => 0 from rfl]
+      simp
+    rw [zero,add_zero]
+    exact left i y
+  obtain ⟨T₀,hit,_⟩ := P.pure_draw_complementary_section j c hc t rank
+  have compatible (f : StrongDual ℝ (N₁.row c).ker) (h : ∀ i, f (tests i) = 0) :
+      f ∈ sym.range := ⟨T₀ f,(hit f).mp h⟩
+  have eR (y : Model) (i : Fin 2) : er y (tests i) = 0 := by
+    change (F y (tests i)).re - (H y (tests i)).re = 0
+    rw [readings, sub_self]
+  have eI (y : Model) (i : Fin 2) : ei y (tests i) = 0 := by
+    change (F y (tests i)).im - (H y (tests i)).im = 0
+    rw [readings, sub_self]
+  let a := (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei
+  let b := (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er
+  let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+    (F := StrongDual ℝ Model) (σ₁₂ := RingHom.id ℝ) T
+  have estimates := mixedStressPencil_schwartz_section_estimates N₁.stress (N₁.row c) ξ T
+    (apply_mixedStressRangeSection N₁.stress (N₁.row c) ξ) (price := price) le_rfl
+    (m := 2) (by norm_num) er ei (fun y ↦ compatible (er y) (eR y)) (fun y ↦ compatible (ei y) (eI y))
+  have back (y : Model) : (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y :=
+    estimates.1 y
+  refine ⟨A,a,b,value,?_,?_⟩
+  · intro y q
+    have br := DFunLike.congr_fun (back y).1 q
+    have bi := DFunLike.congr_fun (back y).2 q
+    change (-2:ℝ)*(sym (b y) q) = (F y q).re - (H y q).re at br
+    change (2:ℝ)*(sym (a y) q) = (F y q).im - (H y q).im at bi
+    change H y q + Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = F y q
+    apply Complex.ext <;> simp <;> linarith only [br,bi]
+  · exact ⟨rfl,rfl,back,estimates.2⟩
+
+#print axioms MaterialHaarRoom.registered_primary_profile
+
 /-- Both the scalar cutoff and its differential vanish outside the
 same closed support. This applies to the complementary columns as well. -/
 theorem MaterialHaarRoom.registered_remainder_off
