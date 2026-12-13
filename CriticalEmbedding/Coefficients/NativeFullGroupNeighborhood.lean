@@ -41,6 +41,15 @@ private theorem groupWeakReading_congr {X E : Type*} [AddCommGroup X] [Module �
   subst v
   exact congrArg (weakReading W C onto u) (Subtype.ext ha)
 
+private theorem between_congr {U X Y : Type*}
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup Y] [Module ℝ Y]
+    {L L' : U ≃ₗ[ℝ] X} {R R' : U ≃ₗ[ℝ] Y} (hL : L = L') (hR : R = R') :
+    L.symm.trans R = L'.symm.trans R' := by
+  cases hL
+  cases hR
+  rfl
+
 private theorem span_of_center_frames {J Y A B I : Type*} [AddCommGroup Y] [Module ℝ Y]
     (table : (I → A) → (Fin 2 → B) → J → Y) (l l₀ : I → A) (r r₀ : Fin 2 → B)
     (hl : ∀ i, l i = l₀ i) (hr : ∀ i, r i = r₀ i)
@@ -274,6 +283,14 @@ private theorem MaterialKernelPatch.fullGraphFrame
   apply Subtype.ext
   rfl
 
+-- Identify the entire transition map before applying it to any column.
+set_option maxHeartbeats 900000 in
+private theorem MaterialKernelPatch.fullTransition
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    P.frameBetweenMarks b q a ha x hx imm = P.stress_between_marks b q a ha x hx imm :=
+  between_congr (P.fullGraphFrame b q a ha imm) (P.fullGraphFrame b q x hx imm)
+
 set_option maxHeartbeats 900000 in
 private theorem MaterialKernelPatch.fullColumnFrame
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
@@ -287,11 +304,123 @@ private theorem MaterialKernelPatch.fullColumnFrame
       fun h => P.cubicMask s h • markedCubicColumn
         (fun i => kernelForm (Forms b P s) C' (e (dec (l i)))) r (P.cubicBeta s h) := by
   intro s C' e dec
-  let comparison (L : (ModelKer P) ≃ₗ[ℝ] (AtCompression q a ha imm).ker)
-      (R : (ModelKer P) ≃ₗ[ℝ] C'.ker) (h : Label) : Table :=
+  let readColumn (t : (AtCompression q a ha imm).ker ≃ₗ[ℝ] C'.ker) (h : Label) : Table :=
     P.cubicMask s h • markedCubicColumn
-      (fun i => kernelForm (Forms b P s) C' (R (L.symm (dec (l i))))) r (P.cubicBeta s h)
-  exact congrArg₂ comparison (P.fullGraphFrame b q a ha imm) (P.fullGraphFrame b q x hx imm)
+      (fun i => kernelForm (Forms b P s) C' (t (dec (l i)))) r (P.cubicBeta s h)
+  exact congrArg readColumn (P.fullTransition b q a ha x hx imm)
+
+-- Keep the graph inverse out of the center computation. Read the column
+-- in the signed frame and cancel that frame at its own center.
+private theorem fullSpanRead {J Y : Type*} [AddCommGroup Y] [Module ℝ Y]
+    {c d : J → Y} (eq : c = d) (full : Submodule.span ℝ (range d) = ⊤) :
+    Submodule.span ℝ (range c) = ⊤ := eq.symm ▸ full
+
+private theorem fullDecodedAtCenter {X Y : Type*} (enc : X ≃ Y)
+    (e : X → X) (id₀ : ∀ x, e x = x) {y : Y} {x : X} (h : y = enc x) :
+    e (enc.symm y) = x :=
+  (id₀ _).trans ((congrArg enc.symm h).trans (enc.symm_apply_apply x))
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullCenterSpan
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    let C₀ := AtCompression q a ha imm
+    let s := MarkAt q a
+    let enc := cubicKernelCoordinatesEquiv C₀.ker
+    let table := fun (v : Fin 96 → C₀.ker) (d : Fin 2 → Cov) (h : Label) =>
+      P.cubicMask s h • markedCubicColumn (fun i => kernelForm (Forms b P s) C₀ (v i)) d (P.cubicBeta s h)
+    ∀ (l : Fin 96 → CubicKernelCoordinates C₀.ker) (r : Fin 2 → Cov)
+      (v : Fin 96 → C₀.ker) (d : Fin 2 → Cov),
+      (∀ i, l i = enc (v i)) → (∀ i, r i = d i) →
+      Submodule.span ℝ (range (table v d)) = ⊤ →
+      Submodule.span ℝ (range (P.signedMaterialCubic b q a ha a ha imm l r)) = ⊤ := by
+  intro C₀ s enc table l r v d hl hr full
+  let e := P.stress_between_marks b q a ha a ha imm
+  exact fullSpanRead (P.fullColumnFrame b q a ha a ha imm l r)
+    (span_of_center_frames table (fun i => e (enc.symm (l i))) v r d
+      (fun i => fullDecodedAtCenter enc.toEquiv e (P.stress_between_marks_refl b q a ha imm) (hl i))
+      hr full)
+
+-- Compare whole weak families on the abstract compression.
+private theorem fullWeakCenter {X E I : Type*} [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup E] [Module ℝ E] (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+    (C : W →ₗ[ℝ] E) (onto : Surjective C) (u v : I → X)
+    (a : ∀ j, Fin 2 → rightAt W C (u j)) (d : ∀ j, Fin 2 → rightAt W C (v j))
+    (hu : ∀ j, u j = v j) (hr : ∀ j i, (a j i).val = (d j i).val)
+    (ind : LinearIndependent ℝ (fun i : I × Fin 2 => weakReading W C onto (v i.1) (d i.1 i.2))) :
+    LinearIndependent ℝ (fun i : I × Fin 2 => weakReading W C onto (u i.1) (a i.1 i.2)) := by
+  have eq : (fun i : I × Fin 2 => weakReading W C onto (u i.1) (a i.1 i.2)) =
+      (fun i : I × Fin 2 => weakReading W C onto (v i.1) (d i.1 i.2)) :=
+    funext fun i => groupWeakReading_congr W C onto _ _ _ _ (hu i.1) (hr i.1 i.2)
+  exact eq.symm ▸ ind
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullEntryRead
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
+    (l : Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker) (r : Fin 2 → Cov)
+    (col : Label → Table) (eq : col = P.signedMaterialCubic b q a ha x hx imm l r) :
+    let s := MarkAt q x
+    let k := sprayMark ord (μ x)
+    let hs := P.within_support (materialRawDecode (n := n) q,x) hx
+    let e := P.stress_between_marks b q a ha x hx imm
+    let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+    ∀ h ν d₀ d₁,
+      let cov := terminalCovector (I := IM) «D» raw z k.1 (sprayLabel n h)
+      let Y := fun i => P.heldTensor b s hs (e (enc.symm (l i))).val
+      col h ν d₀ d₁=installedOptionalMask «D» sf ds (sprayLabel n h) k.1 *
+        originalSquare (I := IM) k.1 cov (Y d₁) *
+          cov (originalStressTangent k.1 (Y d₀) (P.cotangentReindex s hs (r ν))) := by
+  intro s k hs e enc h ν i j
+  have row := eq.trans (P.fullColumnFrame b q a ha x hx imm l r)
+  exact (congrArg (fun t : Label → Table => t h ν i j) row).trans
+    (P.actual_cubic_column b hf q s hs imm (fun d => e (enc.symm (l d))) r h ν i j)
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullPointPack
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (tested : CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
+    (u : G → Cov) (r : G → Fin 2 → Cov) (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (col : G → Label → Table) (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) :
+  let C' := AtCompression q x hx imm
+  let s := MarkAt q x
+  let W' := Forms b P s
+  let k := sprayMark ord (μ x)
+  let hs := P.within_support (materialRawDecode (n := n) q,x) hx
+  let cot := P.cotangentReindex s hs
+  let e := P.stress_between_marks b q a ha x hx imm
+  let encode := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+  let native := P.nativeStressAtMark b q x hx imm
+  let Q := fun j i => e (encode.symm (l j i))
+  (LinearIndependent ℝ (fun i : G×Fin 96 => native (Q i.1 i.2)) ∧
+    (∀ T v₁ v₂,pencilAt W' C' v₁ v₂ T=HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1)
+      (native T).val (cot v₁) (cot v₂)) ∧
+    (∀ j,u j∈plane ∧ pivot.read (u j)=1 ∧
+      0<sign*originalSquare (I := IM) k.1 (cot (u j)) (native (e (encode.symm tested))).val ∧
+      finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
+      ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=Q j i)) →
+  ∀ (onto : Surjective C') (right : ∀ j i,r j i∈rightAt W' C' (u j)),
+      let weak := fun i : G × Fin 2 => P.physicalWeakReading b q s hs imm onto (u i.1) ⟨r i.1 i.2,right i.1 i.2⟩
+      LinearIndependent ℝ weak →
+        (∀ i j,weak i (MC radius B (materialRawDecode (n := n) q) k (P.heldCoord x hs (finBasis ℝ P.domain j)))=
+          P.weakBasisValues b q x (u i.1) (r i.1 i.2) j) →
+      (∀ j, col j = P.signedMaterialCubic b q a ha x hx imm (l j) (r j) ∧
+        Submodule.span ℝ (range (col j)) = ⊤) →
+      P.fullGroupAt b q a ha x hx imm tested sign plane pivot u r l col := by
+  intro C' s W' k hs cot e encode native Q source onto right weak ind values same
+  exact ⟨source.1,source.2.1,fun j =>
+    let h := source.2.2 j
+    ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.2⟩,
+    onto,right,ind,values,
+    fun i t => P.physicalWeakReading_apply b q s hs imm onto (u i.1) ⟨r i.1 i.2,right i.1 i.2⟩ t,
+    fun j => ⟨(same j).2,(same j).1,
+      P.fullEntryRead b q a ha x hx imm hf (l j) (r j) (col j) (same j).1⟩⟩
 
 set_option maxHeartbeats 2000000 in
 set_option synthInstance.maxHeartbeats 100000 in
@@ -313,65 +442,54 @@ theorem MaterialKernelPatch.full_group_neighborhood
   intro C₀ encode W₀ onto τ sign plane pivot F
   let E := ChartSpace × CubicKernelCoordinates C₀.ker
   let c : E := (a,encode τ)
-  obtain ⟨U,u,r,l,op,zU,init,smooth,«on»⟩ :=
-    P.signed_material_neighborhood b room q a ha imm hf hflag hsite onto τ sign plane pivot F
+  refine Exists.elim (P.signed_material_neighborhood b room q a ha imm hf hflag hsite
+    onto τ sign plane pivot F) ?_
+  intro U hU
+  refine Exists.elim hU ?_
+  intro u hu
+  refine Exists.elim hu ?_
+  intro r hr
+  refine Exists.elim hr ?_
+  intro l data
+  have op := data.1
+  have zU := data.2.1
+  have init := data.2.2.1
+  have smooth := data.2.2.2.1
+  have «on» := data.2.2.2.2
   let admitted (w : E) (hw : w∈U) := («on» w hw).choose
   have rr (w : E) (hw : w∈U) (j : G) (i : Fin 2) :
       r j w i∈rightAt (Forms b P (MarkAt q w.1)) (AtCompression q w.1 (admitted w hw) imm) (u j w) :=
     (((«on» w hw).choose_spec.2.2 j).2.2.2.2.1 i)
-  have leftCenter (j : G) (i : Fin 96) :
-      P.frameBetweenMarks b q a ha a ha imm (encode.symm (l j c i))=(F.mark j).leftVector i := by
-    let Q := (F.mark j).leftVector i
-    let T := P.graphFrameEquiv b q a ha imm
-    exact (congrArg (P.frameBetweenMarks b q a ha a ha imm)
-      ((congrArg encode.symm ((init j).2.2 i)).trans (encode.symm_apply_apply Q))).trans
-      (T.apply_symm_apply Q)
-  have weakAt (i : G × Fin 2) :
-      weakReading W₀ C₀ onto (u i.1 c) ⟨r i.1 c i.2,rr c zU i.1 i.2⟩=(F.mark i.1).reading onto i.2 :=
-    groupWeakReading_congr W₀ C₀ onto (u i.1 c) (F.mark i.1).u
-      ⟨r i.1 c i.2,rr c zU i.1 i.2⟩ ((F.mark i.1).rightPair i.2)
-      (init i.1).1 ((init i.1).2.1 i.2)
-  have weak := P.weak_group_window b q c U op zU Prod.fst admitted contDiffOn_fst imm hf hflag hsite u r
-    (fun j => (smooth j).1) (fun j => (smooth j).2.1) rr onto
-    ((congrArg (fun v => LinearIndependent ℝ v) (funext weakAt)).mpr F.weak_independent)
-  obtain ⟨V,oV,zV,subV,sweak,validWeak⟩ := weak
+  have weakAt := fullWeakCenter (I:=G) (X:=Cov) (E:=Fin (n-1) → ℝ) W₀ C₀ onto
+    (fun j => u j c) (fun j => (F.mark j).u) (fun j i => ⟨r j c i,rr c zU j i⟩)
+    (fun j => (F.mark j).rightPair) (fun j => (init j).1) (fun j => (init j).2.1) F.weak_independent
+  refine Exists.elim (P.weak_group_window (Z:=E) b q c U op zU Prod.fst admitted contDiffOn_fst
+    imm hf hflag hsite u r (fun j => (smooth j).1) (fun j => (smooth j).2.1) rr onto weakAt) ?_
+  intro V weak
+  have subV := weak.2.2.1
   let src (w : E) (hw : w∈V) := admitted w (subV hw)
-  have full (j : G) : Submodule.span ℝ (range (P.signedMaterialCubic b q a (src c zV) a (src c zV) imm (l j c) (r j c)))=⊤ := by
-    let s := MarkAt q a
-    let table (v : Fin 96 → C₀.ker) (d : Fin 2 → Cov) (h : Label) : Table :=
-      P.cubicMask s h • markedCubicColumn (fun i => kernelForm W₀ C₀ (v i)) d (P.cubicBeta s h)
-    exact span_of_center_frames table
-      (fun i => P.frameBetweenMarks b q a ha a ha imm (encode.symm (l j c i)))
-      (F.mark j).leftVector (r j c) (fun i => ((F.mark j).rightPair i).val)
-      (leftCenter j) (init j).2.1 (F.mark j).cubic
-  obtain ⟨A,col,oA,zA,subA,scol,validCubic⟩ := P.cubic_group_window b q c V oV zV Prod.fst src contDiffOn_fst
+  have full (j : G) := P.fullCenterSpan b q a ha imm (l j c) (r j c)
+    (F.mark j).leftVector (fun i => ((F.mark j).rightPair i).val)
+    (init j).2.2 (init j).2.1 (F.mark j).cubic
+  refine Exists.elim (P.cubic_group_window (Z:=E) b q c V weak.1 weak.2.1 Prod.fst src contDiffOn_fst
     imm hf hflag hsite l r (fun j i => ((smooth j).2.2 i).mono subV)
-    (fun j i => ((smooth j).2.1 i).mono subV) full
+    (fun j i => ((smooth j).2.1 i).mono subV) full) ?_
+  intro A hA
+  refine Exists.elim hA ?_
+  intro col cubic
+  have subA := cubic.2.2.1
   have sub := subA.trans subV
-  refine ⟨A,u,r,l,col,oA,zA,init,fun j => ⟨((smooth j).1).mono sub,fun i => ((smooth j).2.1 i).mono sub,
-    fun i => ((smooth j).2.2 i).mono sub,fun i => (sweak (j,i)).mono subA,scol j⟩,?_⟩
+  refine ⟨A,u,r,l,col,cubic.1,cubic.2.1,init,fun j => ⟨((smooth j).1).mono sub,
+    fun i => ((smooth j).2.1 i).mono sub,fun i => ((smooth j).2.2 i).mono sub,
+    fun i => (weak.2.2.2.1 (j,i)).mono subA,cubic.2.2.2.1 j⟩,?_⟩
   intro w hw
   let hx := admitted w (sub hw)
-  refine ⟨hx,?_⟩
-  obtain ⟨ind,polar,groups⟩ := («on» w (sub hw)).choose_spec
-  obtain ⟨hwU,onto',indWeak,basisValues⟩ := validWeak w (subA hw)
-  obtain ⟨hwV,same⟩ := validCubic w hw
-  refine ⟨ind,polar,?_,onto',rr w (sub hw),indWeak,basisValues,?_,?_⟩
-  · intro j
-    obtain ⟨plane',norm,pos,rank,_,basis⟩ := groups j
-    exact ⟨plane',norm,pos,rank,basis⟩
-  · intro i t
-    exact P.physicalWeakReading_apply b q (MarkAt q w.1) (P.within_support (materialRawDecode (n := n) q,w.1) hx)
-      imm onto' (u i.1 w) ⟨r i.1 w i.2,rr w (sub hw) i.1 i.2⟩ t
-  · intro j
-    refine ⟨(same j).2,(same j).1,?_⟩
-    have row := (same j).1.trans (P.fullColumnFrame b q a ha w.1 hx imm (l j w) (r j w))
-    intro h ν i k
-    exact (congrArg (fun t : Label → Table => t h ν i k) row).trans
-      (P.actual_cubic_column b hf q (MarkAt q w.1)
-        (P.within_support (materialRawDecode (n := n) q,w.1) hx) imm
-        (fun d₀ => P.stress_between_marks b q a ha w.1 hx imm (encode.symm (l j w d₀)))
-        (r j w) h ν i k)
+  have valid := (weak.2.2.2.2 w (subA hw)).choose_spec
+  have same := (cubic.2.2.2.2 w hw).choose_spec
+  exact ⟨hx,P.fullPointPack b q a ha w.1 hx imm w.2 sign plane pivot
+    (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) hf
+    («on» w (sub hw)).choose_spec valid.choose (rr w (sub hw))
+    valid.choose_spec.1 valid.choose_spec.2 same⟩
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/
