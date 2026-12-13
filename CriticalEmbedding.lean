@@ -78225,6 +78225,100 @@ theorem RegisteredSplitStage.mixed_gaussian_book
 #print axioms RegisteredSplitStage.mixed_gaussian_book
 end MixedGridChargedReturn
 
+section SequentialReturn
+
+set_option maxHeartbeats 18000000 in
+/-- The quadratic observer can increase only the coefficient of the first
+mean. A cubic return therefore keeps its own mean account, including the
+whole table of coarse jets. -/
+theorem RegisteredSplitStage.restore_cubic
+    (extra : ℝ≥0)
+    (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates
+      (rawCost.registeredSplitReserve 0 extra) U V Z 1 Cut) :
+    ∃ original : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost U V Z 1 Cut,
+      original.output = third.output ∧ original.spectrum = third.spectrum := by
+  let K := rawCost.registeredSplitReserve 0 extra
+  let bought := K.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+  let par := nativeGridFeedbackParameters (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m R bought (nativeGridCountRate «ι» n)
+  have eq : par = P := by
+    apply Coefficients.FlagStarRows.SmallPaths.original_native_grid_parameters_of_losses
+      (Key₁:=κ) (Atlas₁:=«ι») (codim₁:=q) (Manifold₁:=M) j β basis r m
+    · intro a
+      rfl
+    · rfl
+    · rfl
+    · intro a
+      fin_cases a <;> rfl
+  have jets : MaterialGridMeanJets (q:=q) j β basis site phase wave r m rawRates rawCost 1
+      third.mean.summands := by
+    intro t ht a z hz
+    have one : t = 1 := by
+      have hv := congrArg Fin.val ht
+      exact Fin.ext hv
+    subst t
+    obtain ⟨f,paid,derivatives⟩ := third.mean.jets 1 ht a z hz
+    refine ⟨f,?_,derivatives⟩
+    rw [← eq]
+    exact paid
+  let mean : MaterialGridMeanData (q:=q) j β basis site phase wave r m rawRates rawCost U V Z 1 :=
+    ⟨third.mean.count,third.mean.summands,third.mean.value,third.mean.error,
+      third.mean.movement,third.mean.remaining,third.mean.paidPosition,third.mean.paidError,jets⟩
+  let original : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost U V Z 1 Cut :=
+    ⟨third.spectrum,mean,third.data,third.modes,third.read,third.value,third.error,
+     third.movement,third.comparison,third.singleMode,third.mixedMode,third.singlePrice,third.mixedPrice⟩
+  exact ⟨original,rfl,rfl⟩
+
+#print axioms RegisteredSplitStage.restore_cubic
+
+/-- The second quote uses the updated first-mean coefficient. This is
+computed from prices, before choosing a state or observing a field. -/
+def registeredSequentialSplitPrice (prices : NativeGridSeedCosts) (fixed : Fin 2 → ℝ≥0) :
+    Fin 2 → ForcingSeedRate :=
+  let start := prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis m d R prices (nativeGridCountRate «ι» n)
+  let fee := registeredCoarseSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m rawRates rawCost prices fixed 0
+  let extra := ((fee.coefficient:ℝ)-((start.2 1).coefficient:ℝ)).toNNReal
+  let updated := rawCost.registeredSplitReserve 0 extra
+  let bought := prices.registeredSplitReserve 0 extra
+  fun t => if t = 0 then fee else
+    registeredCoarseSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rawRates updated bought fixed t
+
+
+set_option maxHeartbeats 18000000 in
+include phase wave in
+theorem registered_sequential_split_loss (fixed : Fin 2 → ℝ≥0) :
+    let fee := registeredSequentialSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rawRates rawCost Q fixed
+    let extra := (((coarseFees fixed 0).coefficient:ℝ)-(((book).2 1).coefficient:ℝ)).toNNReal
+    let updated := rawCost.registeredSplitReserve 0 extra
+    let bought := updated.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+    fee 0 = coarseFees fixed 0 ∧
+    fee 1 = registeredCoarseSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rawRates updated bought fixed 1 ∧
+    ∀ t : Fin 2, (fee t).loss ≤ ((book).2 t.succ).loss := by
+  intro fee extra updated bought
+  have later : fee 1 = registeredCoarseSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rawRates updated bought fixed 1 := by rfl
+  have same := Coefficients.FlagStarRows.SmallPaths.original_prepaid_grid_book_losses
+    (Key₁:=κ) (Atlas₁:=«ι») (codim₁:=q) (Manifold₁:=M) j β basis m d R R
+    bought Q (nativeGridCountRate «ι» n) (nativeGridCountRate «ι» n) (fun _ => rfl)
+    rfl rfl (fun a => by fin_cases a <;> rfl)
+  refine ⟨rfl,later,?_⟩
+  intro t
+  fin_cases t
+  · exact registered_coarse_split_loss (q:=q) j β basis site phase wave r m rawRates rawCost fixed 0
+  · change (fee 1).loss ≤ ((book).2 (1 : Fin 2).succ).loss
+    rw [later]
+    exact (registered_coarse_split_loss (q:=q) j β basis site phase wave r m rawRates updated fixed 1).trans_eq
+      (same (1 : Fin 2).succ).2
+
+#print axioms registered_sequential_split_loss
+end SequentialReturn
+
+
 end CriticalEmbedding.Convergence
 end
 
