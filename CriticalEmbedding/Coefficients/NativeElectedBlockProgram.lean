@@ -174,8 +174,8 @@ def OriginalPaidBlockProgram : Prop :=
     ∀ (request : ℕ → ℝ) (requestPos : ∀ j,0<request j) (guard : ℝ) (hg : 0<guard),
     let analytic := weightInitialAllowance request metricCap
     ∃ hpos : ∀ j,0<analytic j,∃ U : PrefixChartCollars atlas «D».beforePulse,∃ minimum≥(1:ℝ),
-      ∀ held≥minimum,∃ τ∈Ioc (0:ℝ) 1,∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧
-      ∃ maxA>(0:ℝ),∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+      ∀ held≥minimum,∃ τ∈Ioc (0:ℝ) 1,∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
+      ∃ maxA>(0:ℝ),∃ fee>(0:ℝ),∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
           OriginalCorrectionHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
             (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic) (hα:=hpos)
@@ -224,6 +224,7 @@ def RotatedBlockProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
           (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B q y i)=1) ∧ Program spray q
 
 local notation "Rot" => RotatedBlockProgram (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth)
+  (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
   (core:=core) (copies:=copies) (blocks:=blocks) (b:=b) (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height)
   (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
 
