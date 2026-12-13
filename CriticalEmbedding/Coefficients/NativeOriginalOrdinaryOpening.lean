@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMovingGroupSchur
-import CriticalEmbedding.SignedPencils.P04.OpenedPhysicalCrossing
+import CriticalEmbedding.Coefficients.NativePencilOpening
 
 /-! The corank-two opening of a continued signed group on the elected
 original compression. The transverse coordinates stay inside the
@@ -13,129 +13,6 @@ open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03
   CriticalEmbedding.SignedPencils.P04 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace Topology
-
-section Pencil
-
-variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
-private local instance openingFormsGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-variable (C : W →ₗ[ℝ] E)
-
-local notation "Target" => CubicKernelCoordinates (Module.Dual ℝ C.ker)
-local notation "encode" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
-local notation "operator" => originalDirectionOperator W C
-
-/-- The Riesz representative of evaluation at an original stress
-in the Euclidean coordinates of the *dual* stress kernel. -/
-def originalOpeningRiesz : C.ker ≃ₗ[ℝ] Target :=
-  (Module.evalEquiv ℝ C.ker).trans
-    ((encode.arrowCongr (LinearEquiv.refl ℝ ℝ)).trans
-      (LinearMap.toContinuousLinearMap.trans
-        (InnerProductSpace.toDual ℝ Target).symm.toContinuousLinearEquiv.toLinearEquiv))
-
-theorem originalOpeningRiesz_pair (l : C.ker) (v : Target) :
-    ⟪originalOpeningRiesz W C l,v⟫_ℝ=encode.symm v l := by
-  let dual := ((encode.arrowCongr (LinearEquiv.refl ℝ ℝ)) ((Module.evalEquiv ℝ C.ker) l)).toContinuousLinearMap
-  calc
-    _ = dual v := InnerProductSpace.toDual_symm_apply
-    _ = _ := rfl
-
-private theorem read_opening_pair (l : C.ker) (u v : X) :
-    ⟪originalOpeningRiesz W C l,operator u v⟫_ℝ=kernelForm W C l u v := by
-  rw [originalOpeningRiesz_pair,originalDirectionOperator_apply,LinearEquiv.symm_apply_apply] <;> rfl
-
-private def originalLeftCokernel (u : X) : leftAt W C u →ₗ[ℝ] (operator u).rangeᗮ :=
-  ((originalOpeningRiesz W C).toLinearMap.comp (leftAt W C u).subtype).codRestrict _ (by
-    intro t
-    apply ((operator u).range.mem_orthogonal' _).mpr
-    rintro y ⟨v,rfl⟩
-    change ⟪originalOpeningRiesz W C (t:C.ker),operator u v⟫_ℝ=0
-    rw [read_opening_pair]
-    exact DFunLike.congr_fun t.property v)
-
-private theorem openingCokernel_injective (u : X) : Injective (originalLeftCokernel W C u) :=
-  fun _ _ h => Subtype.ext ((originalOpeningRiesz W C).injective (congrArg Subtype.val h))
-
-private theorem opening_dual_nullity (square : finrank ℝ C.ker=finrank ℝ X) (u : X) :
-    finrank ℝ (operator u).ker=finrank ℝ (operator u).rangeᗮ := by
-  have codim := (operator u).range.finrank_add_finrank_orthogonal
-  have nullity := (operator u).toLinearMap.finrank_range_add_finrank_ker
-  have dim : finrank ℝ Target=finrank ℝ X := (originalOpeningRiesz W C).symm.finrank_eq.trans square
-  omega
-
-/-- Open the true directional pencil with a prescribed pair of right
-vectors and prescribed central path of left stresses. All the nearby
-operators use the original compression. -/
-theorem original_pencil_opening (square : finrank ℝ C.ker=finrank ℝ X) (D : Submodule ℝ X)
-    (u : X) (τ : C.ker) (sign : ℝ) (positive : 0<sign*kernelForm W C τ u u)
-    (onto : Surjective (intrinsicTerminalSchur W D C u))
-    (r₀ : Fin 2 → rightAt W C u) (indR : LinearIndependent ℝ r₀)
-    (a c₀ c₁ : leftAt W C u) (indL : LinearIndependent ℝ ![a,c₀]) :
-    ∃ (ψ : ℝ×ℝ → D) (r : ℝ×ℝ → Fin 2 → X) (l : ℝ×ℝ → Fin 2 → Target),
-      let direction (y : ℝ×ℝ) := u+(ψ y : X)
-      (∀ t,ψ (0,t)=0 ∧ r (0,t)=fun i => (r₀ i : X)) ∧
-      (∀ t,l (0,t)=![originalOpeningRiesz W C a.val,
-        originalOpeningRiesz W C (c₀+t • c₁ : leftAt W C u).val]) ∧
-      ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),ContDiffAt ℝ ∞ ψ y ∧
-        (∀ i,ContDiffAt ℝ ∞ (fun z => r z i) y) ∧ (∀ i,ContDiffAt ℝ ∞ (fun z => l z i) y) ∧
-        0<sign*kernelForm W C τ (direction y) (direction y) ∧
-        (∀ i,r y i∈rightAt W C (direction y)) ∧
-        (∀ i,(originalOpeningRiesz W C).symm (l y i)∈leftAt W C (direction y)) ∧
-        Surjective (intrinsicTerminalSchur W D C (direction y)) ∧
-        (y.1≠0 → finrank ℝ (rightAt W C (direction y))=2) := by
-  let B₀ := operator u
-  let move := operator.comp D.subtypeL
-  let r' (i : Fin 2) : B₀.ker := ⟨(r₀ i:X),by
-    change (r₀ i:X)∈(operator u).ker
-    simpa only [originalDirectionOperator_ker] using (r₀ i).property⟩
-  have ri : LinearIndependent ℝ r' := LinearIndependent.of_comp B₀.ker.subtype
-    (indR.map' (rightAt W C u).subtype (LinearMap.ker_eq_bot.mpr (rightAt W C u).subtype_injective))
-  let φ := originalLeftCokernel W C u
-  have li : LinearIndependent ℝ ![φ a,φ c₀] := by
-    have independent := indL.map' φ (LinearMap.ker_eq_bot.mpr (openingCokernel_injective W C u))
-    have eq : φ ∘ ![a,c₀]=![φ a,φ c₀] := funext fun i => by fin_cases i <;> rfl
-    exact eq ▸ independent
-  obtain ⟨ψ,r,l,startR,startL,opened⟩ := exists_opened_physical_crossing_frames B₀ move
-    ((original_schur_normal_onto_iff W C square D u).mpr onto) (opening_dual_nullity W C square u)
-    r' ri (φ a) (φ c₀) (φ c₁) li
-  let direction (y : ℝ×ℝ) := u+(ψ y:X)
-  have identity (y : ℝ×ℝ) : B₀+move (ψ y)=operator (direction y) :=
-    (operator.map_add u (ψ y:X)).symm
-  have read (v : X) : sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ=sign*kernelForm W C τ v v :=
-    congrArg (fun x : ℝ => sign*x) (read_opening_pair W C τ v v)
-  have center : direction (0,0)=u := by simp [direction,(startR 0).1]
-  have sm := opened.self_of_nhds.1
-  have cont : ContinuousAt direction (0,0) := continuousAt_const.add (D.subtypeL.continuousAt.comp sm.continuousAt)
-  have cs : Continuous (fun v : X => sign*⟪originalOpeningRiesz W C τ,operator v v⟫_ℝ) :=
-    continuous_const.mul (continuous_const.inner (operator.continuous.clm_apply continuous_id))
-  have nearby : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),0<sign*⟪originalOpeningRiesz W C τ,operator (direction y) (direction y)⟫_ℝ := by
-    have h₀ : 0<sign*⟪originalOpeningRiesz W C τ,operator (direction (0,0)) (direction (0,0))⟫_ℝ := by
-      rwa [center,read]
-    exact (cs.continuousAt.comp cont) (Ioi_mem_nhds h₀)
-  refine ⟨ψ,r,l,startR,?_,?_⟩
-  · intro t
-    rw [startL]
-    change ![(φ a).val,(φ c₀+t • φ c₁).val]=![(φ a).val,(φ (c₀+t • c₁)).val]
-    rw [φ.map_add,φ.map_smul]
-  · filter_upwards [opened,nearby] with y hy hsign
-    obtain ⟨smooth,rs,ls,norm,kr,kl,two⟩ := hy
-    rw [identity] at norm kr kl two
-    refine ⟨smooth,rs,ls,(read _ ▸ hsign),?_,?_,(original_schur_normal_onto_iff W C square D _).mp norm,?_⟩
-    · intro i
-      rw [←originalDirectionOperator_ker W C]
-      exact kr i
-    · intro i
-      apply LinearMap.ext
-      intro v
-      change kernelForm W C ((originalOpeningRiesz W C).symm (l y i)) (direction y) v=0
-      rw [←read_opening_pair,(originalOpeningRiesz W C).apply_symm_apply]
-      exact kl i v
-    · intro hn
-      rw [←originalDirectionOperator_ker W C]
-      exact two hn
-
-end Pencil
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -453,7 +330,6 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
 end Program
 end Patch
 
-#print axioms original_pencil_opening
 #print axioms MaterialKernelPatch.RawSignedProgram.ordinary_opening_of_schur
 #print axioms MaterialKernelPatch.RawSignedProgram.ordinary_opening_window
 
