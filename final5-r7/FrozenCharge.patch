@@ -1,0 +1,1239 @@
+diff --git a/CriticalEmbedding/Feedback/FundedMetricCharge.lean b/CriticalEmbedding/Feedback/FundedMetricCharge.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedMetricCharge.lean
+@@ -0,0 +1,265 @@
++import CriticalEmbedding.Feedback.FundedMetricProjection
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedMetricCharge
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedMetricChargeFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedMetricChargeFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++
++section LocalKernel
++variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
++  (C : NormalMeanChart S q F e σ)
++
++/-- Freeze the row coefficient at p. Only the row itself is evaluated at y.
++This is a representative of exactly the same covector on every moving kernel. -/
++def fundedMetricAdjustedRead (T : RoomTensor) (p y : X) : StrongDual ℝ S :=
++  C.readGlobalMeanTensor T y -
++    (metricRowCoefficient (C.metric p) (C.row p) (C.readGlobalMeanTensor T p)).comp (C.row y)
++
++theorem fundedMetricAdjustedRead_kernel (T : RoomTensor) (p y : X)
++    (w : S) (hw : w ∈ (C.row y).ker) :
++    fundedMetricAdjustedRead C T p y w = C.readGlobalMeanTensor T y w := by
++  change C.row y w = 0 at hw
++  rw [fundedMetricAdjustedRead,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply,
++    hw,map_zero,sub_zero]
++
++theorem fundedMetricAdjustedRead_first (T : RoomTensor) {p : X}
++    (hp : p ∈ C.domain)
++    (smooth : ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target)
++    (h : X) (w : S) :
++    fderiv ℝ (fundedMetricAdjustedRead C T p) p h w = fundedMetricKernelFirst C T p h w := by
++  let ψ := C.readGlobalMeanTensor T
++  let A := metricRowCoefficient (C.metric p) (C.row p) (ψ p)
++  let L := ContinuousLinearMap.compL ℝ S V ℝ A
++  have dψ : DifferentiableAt ℝ ψ p := by
++    unfold ψ
++    rw [C.readGlobalMeanTensor_eq_fixedStressRead T]
++    exact (((integerFeedbackStressRead C.stress).contDiff.comp_contDiffOn
++      (smooth.mono C.inside)).contDiffAt (C.openDomain.mem_nhds hp)).differentiableAt (by simp)
++  have drow : DifferentiableAt ℝ C.row p :=
++    (C.rowSmooth.contDiffAt (C.openDomain.mem_nhds hp)).differentiableAt (by simp)
++  have d : HasFDerivAt (fundedMetricAdjustedRead C T p)
++      (fderiv ℝ ψ p - L.comp (fderiv ℝ C.row p)) p :=
++    dψ.hasFDerivAt.sub (L.hasFDerivAt.comp p drow.hasFDerivAt)
++  rw [d.fderiv] <;> rfl
++
++/-- Recovery from all two-slot readings. In particular this estimates
++the value on a true kernel vector without pricing the full demand. -/
++theorem fundedMetricReader_reverse {φ : StrongDual ℝ S} {fee : ℝ}
++    (nn : 0 ≤ fee)
++    (paid : ∀ u v : X, ‖normalMeanStressReader C.stress φ u v‖ ≤ fee * (‖u‖*‖v‖)) :
++    ‖φ‖ ≤ ‖integerFeedbackStressRead C.stress‖ * fee := by
++  let A := normalMeanStressReader C.stress φ
++  have same : integerFeedbackStressRead C.stress A = φ := by
++    apply C.nativeSlotMap_injective
++    funext i
++    let u := nativeSlotBasis n i.1
++    let v := nativeSlotBasis n i.2
++    change integerFeedbackStressRead C.stress A (C.stress.symm (symmetricSquareProduct X u v)) =
++      φ (C.stress.symm (symmetricSquareProduct X u v))
++    rw [integerFeedbackStressRead_product]
++    change (φ (C.stress.symm (symmetricSquareProduct X u v)) +
++      φ (C.stress.symm (symmetricSquareProduct X v u))) / 2 = _
++    rw [symmetricSquareProduct_comm X v u]
++    ring
++  have price : ‖A‖ ≤ fee := by
++    apply ContinuousLinearMap.opNorm_le_bound _ nn
++    intro u
++    apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg nn (norm_nonneg u))
++    intro v
++    exact (paid u v).trans_eq (mul_assoc _ _ _).symm
++  calc
++    ‖φ‖ = ‖integerFeedbackStressRead C.stress A‖ := congrArg norm same.symm
++    _ ≤ _ := ((integerFeedbackStressRead C.stress).le_opNorm A).trans
++      (mul_le_mul_of_nonneg_left price (norm_nonneg _))
++
++theorem fundedMetricTrace_zero_charge (T : RoomTensor) {p : X} {fee : ℝ}
++    (nn : 0 ≤ fee)
++    (paid : ∀ u v : X, ‖normalMeanStressReader C.stress (fundedMetricTrace C T p) u v‖ ≤
++      fee * (‖u‖*‖v‖))
++    (w : S) (hw : w ∈ (C.row p).ker) :
++    ‖C.readGlobalMeanTensor T p w‖ ≤ (‖integerFeedbackStressRead C.stress‖ * fee) * ‖w‖ := by
++  let φ := fundedMetricTrace C T p
++  have same : φ w = C.readGlobalMeanTensor T p w := by
++    change C.readGlobalMeanTensor T p (metricKernelProjection (C.metric p) (C.row p) w) = _
++    rw [metricKernelProjection_of_mem _ _ _ hw]
++  rw [← same]
++  exact (φ.le_opNorm w).trans
++    (mul_le_mul_of_nonneg_right (fundedMetricReader_reverse C nn paid) (norm_nonneg _))
++
++/-- Exact interpretation of the adjusted derivative with the original
++readout. The second term remains even for spatially constant demand. -/
++theorem fundedMetricKernelFirst_split (T : RoomTensor) (p h : X) (w : S) {b : ℝ}
++    (large : b < ‖fundedMetricKernelFirst C T p h w‖) :
++    b/2 < ‖fderiv ℝ (C.readGlobalMeanTensor T) p h w‖ ∨
++    b/2 < ‖C.readGlobalMeanTensor T p (metricRowRightInverse (C.metric p) (C.row p)
++      (fderiv ℝ C.row p h w))‖ := by
++  unfold fundedMetricKernelFirst at large
++  have total := large.trans_le (norm_sub_le _ _)
++  by_contra! small
++  linarith only [small.1,small.2,total]
++
++end LocalKernel
++
++/-- One scale works for either tensor and any nonnegative terminal fee. -/
++def fundedMetricReadScale (ag : BufferedScalarAtlas idx n M)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (K : ℝ) : ℝ :=
++  let b := ‖normalMeanStressReader j‖ * (fundedReturnOverlap ag)^3
++  max 1 (max (b*K) (b*‖integerFeedbackStressRead j‖*(K*K+2*K)))
++
++theorem fundedMetricReadScale_pos (ag : BufferedScalarAtlas idx n M)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (K : ℝ) : 0 < fundedMetricReadScale ag j K :=
++  zero_lt_one.trans_le (le_max_left _ _)
++
++def fundedMetricReadLimit (ag : BufferedScalarAtlas idx n M)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (K : ℝ) (r : ℕ) : {t : ℝ // 0 < t} :=
++  ⟨fixedSourceThreshold (fundedMetricReadScale ag j K) (blockExponent r) (1/2),
++    (fixedSourceThreshold_spec (fundedMetricReadScale_pos ag j K).le
++      (blockExponent_pos r) (by norm_num)).1⟩
++
++variable (site : Site)
++
++theorem fundedMetricReadLimit_spec (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    {r : ℕ} {K fee : ℝ} (nn : 0 ≤ fee)
++    (width : blockExponent r ≤ site.exponent)
++    (cap : site.amplitude ≤ (fundedMetricReadLimit site.atlas j K r : ℝ)) :
++    let R := fundedMetricReadScale site.atlas j K
++    let E₀ := ‖integerFeedbackStressRead j‖*fee
++    let E₁ := fee / (2*site.δ*R)
++    site.δ * (‖normalMeanStressReader j‖ * (fundedReturnOverlap site.atlas)^3 *
++      (E₁*K+E₀*K*K+2*(E₀*K))) ≤ fee := by
++  intro R E₀ E₁
++  let b := ‖normalMeanStressReader j‖ * (fundedReturnOverlap site.atlas)^3
++  have hR : 0 < R := fundedMetricReadScale_pos site.atlas j K
++  have hd : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
++  have prepaid := (fixedSourceThreshold_spec hR.le (blockExponent_pos r)
++    (show 0 < (1/2:ℝ) by norm_num)).2.2 site.amplitude 1 site.positive cap zero_lt_one
++      le_rfl 1 le_rfl R hR.le le_rfl
++  rw [one_mul,pow_one] at prepaid
++  have small : site.δ*R ≤ 1/2 :=
++    (mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_ge site.positive
++      site.small width) hR.le).trans prepaid
++  have lo : b*‖integerFeedbackStressRead j‖*(K*K+2*K) ≤ R :=
++    (le_max_right _ _).trans (le_max_right _ _)
++  have hi : b*K ≤ R := (le_max_left _ _).trans (le_max_right _ _)
++  have he : 0 ≤ E₁ := div_nonneg nn (by positivity)
++  calc
++    _ = site.δ*E₁*(b*K) + site.δ*fee*(b*‖integerFeedbackStressRead j‖*(K*K+2*K)) := by
++      dsimp only [b,E₀]
++      ring
++    _ ≤ site.δ*E₁*R + site.δ*fee*R :=
++      add_le_add (mul_le_mul_of_nonneg_left hi (by positivity))
++        (mul_le_mul_of_nonneg_left lo (by positivity))
++    _ = fee/2 + fee*(site.δ*R) := by
++      dsimp only [E₁]
++      field_simp <;> ring
++    _ ≤ fee/2 + fee*(1/2) := add_le_add le_rfl (mul_le_mul_of_nonneg_left small nn)
++    _ = _ := by ring
++
++variable (g : MetricG) (chart : Room → idx)
++  (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++  (N : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ)
++local notation "owner" => (fun l ↦ site.chart (chart l))
++local notation "selected" => (fun l ↦ fundedMetricChart site g (chart l) (N l))
++
++/-- Use the zeroth reading only in the chosen owner's own coordinates.
++No derivative on the partition, the metric projection or the transition
++remains in the second alternative. This applies to both orders of demand. -/
++theorem fundedRoomResidual_first_charge
++    (dim : q+n = criticalDim n)
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
++    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
++    (covered : ∀ l, (N l).support ⊆ site.obs (chart l))
++    (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (l : Room) (live : (site.chart a).symm z ∈ tsupport (part l))
++    (T : RoomTensor)
++    (smooth : ContDiffOn ℝ ∞ (chartTensorField (owner l) T.val) (owner l).target)
++    (u v : X) {r : ℕ} {K fee : ℝ} (nn : 0 ≤ fee)
++    (width : blockExponent r ≤ site.exponent)
++    (cap : site.amplitude ≤ (fundedMetricReadLimit site.atlas (N l).stress K r : ℝ)) :
++    let p := owner l ((site.chart a).symm z)
++    let C := selected l
++    let P := fun y ↦ metricKernelProjection (C.metric y) (C.row y)
++    let R := fundedMetricReadScale site.atlas (N l).stress K
++    let whole := fundedRoomResidual site part owner selected T
++    (‖P p‖ ≤ K ∧ ‖fderiv ℝ P p‖ ≤ K) →
++    fee * (‖u‖*‖v‖) < site.δ^1 * ‖iteratedFDeriv ℝ 1 (whole a u v) z‖ →
++    p ∈ site.obs (chart l) ∧
++    ((∃ s t : X, fee * (‖s‖*‖t‖) < ‖whole (chart l) s t p‖) ∨
++      ∃ (h : X) (w : S), w ∈ (C.row p).ker ∧
++        fee/(2*site.δ*R)*‖h‖*‖w‖ < ‖fderiv ℝ (fundedMetricAdjustedRead C T p) p h w‖) := by
++  intro p C P R whole paid high
++  have supp : p ∈ (N l).support := by
++    rw [mapped l]
++    exact ⟨_,live,rfl⟩
++  have inside : p ∈ C.domain := (N l).buffered supp
++  refine ⟨covered l supp,?_⟩
++  let E₀ := ‖integerFeedbackStressRead (N l).stress‖*fee
++  let E₁ := fee / (2*site.δ*R)
++  have d : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
++  have hR : 0 < R := fundedMetricReadScale_pos _ _ _
++  have h₀ : 0 ≤ E₀ := mul_nonneg (norm_nonneg _) nn
++  have h₁ : 0 ≤ E₁ := div_nonneg nn (by positivity)
++  have tested := fundedRoomResidual_first_excess site g chart part N dim imm src mapped covered
++    a z hz l live T smooth u v h₀ h₁ paid
++  have debit := mul_le_mul_of_nonneg_right
++    (fundedMetricReadLimit_spec site (N l).stress nn width cap) (mul_nonneg (norm_nonneg u) (norm_nonneg v))
++  rw [mul_assoc site.δ] at debit
++  rcases tested (debit.trans_lt high) with ⟨w,mem,over⟩ | ⟨h,w,mem,over⟩
++  · left
++    by_contra! quiet
++    have zero (s t : X) : ‖normalMeanStressReader C.stress (fundedMetricTrace C T p) s t‖ ≤
++        fee * (‖s‖*‖t‖) := by
++      have equal : whole (chart l) s t p =
++          normalMeanStressReader C.stress (fundedMetricTrace C T p) s t :=
++        fundedRoomResidual_metric_one site g chart part N dim imm src mapped (chart l)
++          (N l) ((N l).buffered supp) T s t
++      exact equal ▸ quiet s t
++    exact over.not_ge (fundedMetricTrace_zero_charge C T nn zero w mem)
++  · right
++    refine ⟨h,w,mem,?_⟩
++    rw [fundedMetricAdjustedRead_first C T inside smooth h w]
++    exact over
++
++#print axioms fundedMetricAdjustedRead_kernel
++#print axioms fundedMetricAdjustedRead_first
++#print axioms fundedMetricKernelFirst_split
++#print axioms fundedMetricReadLimit_spec
++#print axioms fundedRoomResidual_first_charge
++end FundedMetricCharge
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFrozenMetric.lean b/CriticalEmbedding/Feedback/FundedFrozenMetric.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFrozenMetric.lean
+@@ -0,0 +1,257 @@
++import CriticalEmbedding.Feedback.FundedMetricPull
++import CriticalEmbedding.Feedback.FundedShapeMotion
++import CriticalEmbedding.Feedback.FundedFirstPrices
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedFrozenMetric
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedFrozenFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedFrozenFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Slot" => (Fin n × Fin n)
++
++/-- Only the fixed stress coordinate and the two basis vectors occur. -/
++def fundedFrozenTest (j : S ≃ₗ[ℝ] SymmetricSquare X) (b : Slot) : S :=
++  j.symm (symmetricSquareProduct X (nativeSlotBasis n b.1) (nativeSlotBasis n b.2))
++
++/-- Pointwise cancellation before taking derivatives.  No symmetry
++of the test form, immersion hypothesis or choice of a dual frame is used. -/
++theorem fundedMetricOne_slot (site : Site) (g : MetricG) (i : idx)
++    (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    {p : X} (hp : p ∈ N.domain) (b : Slot) (f : Form) :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let C := fundedMetricChart site g i N
++    let t := fundedFrozenTest N.stress b
++    let P := metricKernelProjection (C.metric p) (C.row p)
++    fundedShapeSlot site.slope G p b (fundedMetricOne site g i N p f) =
++      (-1/2:ℝ) * integerFeedbackStressRead N.stress f (t - P t) := by
++  intro G C t P
++  let D := NormalMeanChart.fundedDivided site i C
++  let R := metricRowRightInverse (D.metric p) (D.row p)
++  let φ := integerFeedbackStressRead N.stress f
++  let d := (InnerProductSpace.toDual ℝ V).symm ((-1/2:ℝ) • φ.comp R)
++  let u := nativeSlotBasis n b.1
++  let v := nativeSlotBasis n b.2
++  let H := (firstJetNormal (fderiv ℝ G p)).starProjection (fderiv ℝ (fderiv ℝ G) p u v)
++  have shape : D.row p t = site.slope⁻¹ • (D.frame p).adjoint H := D.shape p hp u v
++  have read : inner ℝ d (D.row p t) = (-1/2:ℝ) * φ (R (D.row p t)) := by
++    change (InnerProductSpace.toDual ℝ V d) (D.row p t) = _
++    dsimp only [d]
++    rw [LinearIsometryEquiv.apply_symm_apply]
++    rfl
++  have recover : t - P t = R (D.row p t) := sub_sub_cancel t (R (D.row p t))
++  change inner ℝ (site.slope⁻¹ • H) (D.frame p d) = (-1/2:ℝ) * φ (t - P t)
++  rw [recover,← read,shape,real_inner_smul_left,real_inner_smul_right,
++    (D.frame p).adjoint_inner_right]
++  exact congrArg (fun r : ℝ ↦ site.slope⁻¹ * r) (real_inner_comm _ _)
++
++/-- The only cost for freezing the slot is the norm of its derivative
++times the undifferentiated operator. The reader may itself vary. -/
++theorem fundedFrozen_derivative (A : X → Form →L[ℝ] Y) (s : X → StrongDual ℝ Y)
++    (P : X → S →L[ℝ] S) (ψ : Form → X → StrongDual ℝ S) (t : S) (z : X)
++    (sm : ContDiffAt ℝ ∞ A z) (ds : DifferentiableAt ℝ s z)
++    (dp : DifferentiableAt ℝ P z) (dψ : ∀ f, DifferentiableAt ℝ (ψ f) z)
++    (read : ∀ᶠ y in 𝓝 z, ∀ f, s y (A y f) = (-1/2:ℝ) * ψ f y (t - P y t))
++    {K₀ K₁ I₀ I₁ L B : ℝ} (h₀ : 0 ≤ I₀) (h₁ : 0 ≤ I₁)
++    (p₀ : ‖P z‖ ≤ K₀) (p₁ : ‖fderiv ℝ P z‖ ≤ K₁)
++    (i₀ : ∀ f, ‖ψ f z‖ ≤ I₀ * ‖f‖) (i₁ : ∀ f, ‖fderiv ℝ (ψ f) z‖ ≤ I₁ * ‖f‖)
++    (slot : ‖fderiv ℝ s z‖ ≤ L) (base : ‖A z‖ ≤ B) :
++    fundedShapeJet (s z) A z 1 ≤
++      (1/2:ℝ) * (I₀*K₁ + I₁*(1+K₀)) * ‖t‖ + L*B := by
++  let F := (ContinuousLinearMap.compL ℝ Form Y ℝ) (s z)
++  have one : ContDiffAt ℝ (1 : ℕ) A z := sm.of_le (by simp)
++  have da := sm.differentiableAt (by simp)
++  change ‖F.compContinuousMultilinearMap (iteratedFDeriv ℝ 1 A z)‖ ≤ _
++  rw [← F.iteratedFDeriv_comp_left one le_rfl,norm_iteratedFDeriv_one,
++    (F.hasFDerivAt.comp z da.hasFDerivAt).fderiv]
++  have nk₀ := (norm_nonneg _).trans p₀
++  have nk₁ := (norm_nonneg _).trans p₁
++  have nl := (norm_nonneg _).trans slot
++  have nb := (norm_nonneg _).trans base
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro h
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro f
++  let a := fderiv ℝ A z h f
++  let b := fderiv ℝ s z h (A z f)
++  let r := fderiv ℝ P z h t
++  let w := t - P z t
++  let m := ψ f z (-r) + fderiv ℝ (ψ f) z h w
++  have same : (fun y ↦ s y (A y f)) =ᶠ[𝓝 z]
++      (fun y ↦ (-1/2:ℝ) • ψ f y (t - P y t)) := by
++    filter_upwards [read] with y eq
++    exact eq f
++  have left : fderiv ℝ (fun y ↦ s y (A y f)) z h = s z a + b :=
++    congrArg (fun D : X →L[ℝ] ℝ ↦ D h) (ds.hasFDerivAt.clm_apply
++      ((ContinuousLinearMap.apply ℝ Y f).hasFDerivAt.comp z da.hasFDerivAt)).fderiv
++  have right : fderiv ℝ (fun y ↦ (-1/2:ℝ) • ψ f y (t - P y t)) z h = (-1/2:ℝ)*m := by
++    have dt := (hasFDerivAt_const (𝕜:=ℝ) t z).sub
++      ((ContinuousLinearMap.apply ℝ S t).hasFDerivAt.comp z dp.hasFDerivAt)
++    have eq := (((dψ f).hasFDerivAt.clm_apply dt).const_smul (-1/2:ℝ)).fderiv
++    have test := congrArg (fun D : X →L[ℝ] ℝ ↦ D h) eq
++    rw [zero_sub] at test
++    exact test
++  have sign : s z a = (-1/2:ℝ)*m - b := by
++    rw [same.fderiv_eq,right] at left
++    exact eq_sub_of_add_eq left.symm
++  have low : ‖w‖ ≤ (1+K₀)*‖t‖ := by
++    rw [add_mul,one_mul]
++    exact (norm_sub_le _ _).trans (add_le_add le_rfl
++      (((P z).le_opNorm t).trans (mul_le_mul_of_nonneg_right p₀ (norm_nonneg _))))
++  have high : ‖-r‖ ≤ K₁ * ‖h‖ * ‖t‖ := by
++    rw [norm_neg]
++    exact ((fderiv ℝ P z).le_opNorm₂ h t).trans (mul_le_mul_of_nonneg_right
++      (mul_le_mul_of_nonneg_right p₁ (norm_nonneg _)) (norm_nonneg _))
++  have mprice : ‖m‖ ≤ (I₀*K₁ + I₁*(1+K₀)) * ‖t‖ * ‖h‖ * ‖f‖ := by
++    refine (norm_add_le _ _).trans ?_
++    refine (add_le_add (((ψ f z).le_opNorm (-r)).trans
++      (mul_le_mul (i₀ f) high (norm_nonneg _) (by positivity)))
++      (((fderiv ℝ (ψ f) z).le_opNorm₂ h w).trans
++        (mul_le_mul (mul_le_mul_of_nonneg_right (i₁ f) (norm_nonneg _))
++          low (norm_nonneg _) (by positivity)))).trans_eq ?_
++    ring
++  have bprice : ‖b‖ ≤ L*B * ‖h‖ * ‖f‖ := by
++    refine ((fderiv ℝ s z).le_opNorm₂ h (A z f)).trans ?_
++    refine (mul_le_mul (mul_le_mul_of_nonneg_right slot (norm_nonneg _))
++      (((A z).le_opNorm f).trans (mul_le_mul_of_nonneg_right base (norm_nonneg _)))
++      (norm_nonneg _) (by positivity)).trans_eq ?_
++    ring
++  change ‖s z a‖ ≤ _
++  rw [sign]
++  refine (norm_sub_le _ _).trans ?_
++  rw [norm_mul,show ‖(-1/2:ℝ)‖ = 1/2 by norm_num [Real.norm_eq_abs]]
++  refine (add_le_add (mul_le_mul_of_nonneg_left mprice (by norm_num : (0:ℝ) ≤ 1/2))
++    bprice).trans_eq ?_
++  ring
++
++variable (site : Site) (g : MetricG)
++
++theorem fundedShapeSlot_site_differentiable
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (i : idx) {p : X} (hp : p ∈ (site.chart i).target) (b : Slot) :
++    DifferentiableAt ℝ (fun y ↦ fundedShapeSlot site.slope
++      (site.G ∘ ((site.chart i).symm : X → M)) y b) p := by
++  let G := site.G ∘ ((site.chart i).symm : X → M)
++  let U := (site.chart i).target
++  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
++    (show ContDiff ℝ ∞ (fun w : Y ↦ (site.scale:ℝ)⁻¹ • w) from
++      contDiff_id.const_smul ((site.scale:ℝ)⁻¹)).contMDiff.comp site.smooth
++  have maximal : site.chart i ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
++  have sg : ContDiffOn ℝ ∞ G U :=
++    (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas maximal)).contDiffOn
++  have op : IsOpen U := (site.chart i).open_target
++  have reg := fundedShapeProjection_smooth op sg (funded_divided_chart_injective site imm i)
++  have dd := (sg.fderiv_of_isOpen op (m:=∞) (by simp)).fderiv_of_isOpen op (m:=∞) (by simp)
++  have raw := (dd.clm_apply (contDiffOn_const (c:=nativeSlotBasis n b.1))).clm_apply
++    (contDiffOn_const (c:=nativeSlotBasis n b.2))
++  have post := (innerSL ℝ (E:=Y)).contDiff.comp_contDiffOn
++    ((reg.clm_apply raw).const_smul site.slope⁻¹)
++  exact (post.contDiffAt (op.mem_nhds hp)).differentiableAt (by simp)
++
++theorem fundedMetricOne_smooth (i : idx)
++    (N : NormalMeanChart S q site.reference (site.chart i) site.σ) :
++    ContDiffOn ℝ ∞ (fundedMetricOne site g i N) N.domain := by
++  let C := fundedMetricChart site g i N
++  let R := fun p ↦ metricRowRightInverse (C.metric p) (C.row p)
++  have inv : ContDiffOn ℝ ∞ R C.domain :=
++    (contMDiffOn_metricRowRightInverse C.metric C.row C.metricSmooth.contMDiffOn
++      C.rowSmooth.contMDiffOn C.positive C.onto).contDiffOn
++  have post := (ContinuousLinearMap.compL ℝ V S ℝ).flip.contDiff.comp_contDiffOn inv
++  let J := (InnerProductSpace.toDual ℝ V).symm.toContinuousLinearEquiv.toContinuousLinearMap
++  have read := post.clm_comp (contDiffOn_const (c:=integerFeedbackStressRead N.stress))
++  exact C.frameSmooth.clm_comp ((contDiffOn_const (c:=J)).clm_comp
++    (read.const_smul (-1/2:ℝ)))
++
++theorem fundedMetricOne_bound (i : idx)
++    (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    {p : X} {B : ℝ} (frame : ‖N.frame p‖ ≤ 1)
++    (inv : ‖metricRowRightInverse ((fundedMetricChart site g i N).metric p) (N.row p)‖ ≤ B) :
++    ‖fundedMetricOne site g i N p‖ ≤ (1/2:ℝ)*B*‖integerFeedbackStressRead N.stress‖ := by
++  let C := fundedMetricChart site g i N
++  let R := metricRowRightInverse (C.metric p) (N.row p)
++  let J := (InnerProductSpace.toDual ℝ V).symm
++  let I := integerFeedbackStressRead N.stress
++  have nn := (norm_nonneg _).trans inv
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro f
++  change ‖N.frame p (J ((-1/2:ℝ) • (I f).comp R))‖ ≤ _
++  refine ((N.frame p).le_opNorm _).trans ?_
++  refine (mul_le_mul_of_nonneg_right frame (norm_nonneg _)).trans ?_
++  rw [one_mul,J.norm_map,norm_smul,show ‖(-1/2:ℝ)‖ = 1/2 by norm_num [Real.norm_eq_abs]]
++  refine (mul_le_mul_of_nonneg_left ((ContinuousLinearMap.opNorm_comp_le _ _).trans
++    (mul_le_mul (I.le_opNorm f) inv (norm_nonneg _) (by positivity)))
++    (by norm_num : (0:ℝ) ≤ 1/2)).trans_eq ?_
++  dsimp only [I]
++  ring
++
++/-- First-order price in the owner's own chart.  Here only the
++derivative (not the value) of the kernel projection is charged. -/
++theorem fundedMetricOne_frozen_first
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (i : idx) (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    {p : X} (hp : p ∈ N.domain) (b : Slot) {B K L : ℝ} (frame : ‖N.frame p‖ ≤ 1) :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let s := fun y ↦ fundedShapeSlot site.slope G y b
++    let C := fundedMetricChart site g i N
++    let P := fun y ↦ metricKernelProjection (C.metric y) (C.row y)
++    ‖metricRowRightInverse (C.metric p) (C.row p)‖ ≤ B →
++    ‖fderiv ℝ P p‖ ≤ K → ‖fderiv ℝ s p‖ ≤ L →
++    fundedShapeJet (s p) (fundedMetricOne site g i N) p 1 ≤
++      (1/2:ℝ)*‖integerFeedbackStressRead N.stress‖*
++        (K*‖fundedFrozenTest N.stress b‖ + B*L) := by
++  intro G s C P inv paid slot
++  let I := integerFeedbackStressRead N.stress
++  have sm := (fundedMetricOne_smooth site g i N).contDiffAt (N.openDomain.mem_nhds hp)
++  have ds := fundedShapeSlot_site_differentiable site imm i (N.inside hp) b
++  have dp : DifferentiableAt ℝ P p :=
++    ((contDiffOn_metricKernelProjection C.metric C.row C.metricSmooth C.rowSmooth
++      C.positive C.onto).contDiffAt (C.openDomain.mem_nhds hp)).differentiableAt (by simp)
++  have base := fundedMetricOne_bound site g i N frame inv
++  refine (fundedFrozen_derivative (fundedMetricOne site g i N) s P
++    (fun f _ ↦ I f) (fundedFrozenTest N.stress b) p sm ds dp
++    (fun f ↦ differentiableAt_const (I f)) ?_ (norm_nonneg I) (le_refl (0:ℝ))
++    le_rfl paid (fun f ↦ I.le_opNorm f) (by intro f; simp) slot base).trans_eq ?_
++  · filter_upwards [N.openDomain.mem_nhds hp] with y hy
++    exact fun f ↦ fundedMetricOne_slot site g i N hy b f
++  · dsimp only [I]
++    ring
++
++#print axioms fundedMetricOne_slot
++#print axioms fundedFrozen_derivative
++#print axioms fundedMetricOne_frozen_first
++end FundedFrozenMetric
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFrozenPull.lean b/CriticalEmbedding/Feedback/FundedFrozenPull.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFrozenPull.lean
+@@ -0,0 +1,265 @@
++import CriticalEmbedding.Feedback.FundedFrozenMetric
++import CriticalEmbedding.Feedback.FundedMetricProjection
++import CriticalEmbedding.Feedback.FundedShapeEscape
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedFrozenPull
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedPulledFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedPulledFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Slot" => (Fin n × Fin n)
++
++/-- Pulling a fixed form through two moving slots differentiates
++exactly one slot at a time. -/
++theorem fundedMetricPullSlots_first (D : X → X →L[ℝ] X) (f : Form)
++    {z : X} (reg : DifferentiableAt ℝ D z) {τ : ℝ}
++    (one : ‖D z‖ ≤ τ) (two : ‖fderiv ℝ D z‖ ≤ τ^3) :
++    let F := fun y ↦ fundedMetricPullSlots (D y) f
++    DifferentiableAt ℝ F z ∧ ‖F z‖ ≤ τ^2 * ‖f‖ ∧
++      ‖fderiv ℝ F z‖ ≤ 2 * τ^4 * ‖f‖ := by
++  intro F
++  have nn := (norm_nonneg _).trans one
++  have regF : DifferentiableAt ℝ F z := by
++    let L := ContinuousLinearMap.compL ℝ X (StrongDual ℝ X) (StrongDual ℝ X)
++    have left := L.differentiableAt.comp z
++      ((ContinuousLinearMap.compL ℝ X X ℝ).flip.differentiableAt.comp z reg)
++    have right := (ContinuousLinearMap.compL ℝ X X (StrongDual ℝ X)).flip.differentiableAt.comp z reg
++    exact (left.clm_comp right).clm_apply (differentiableAt_const f)
++  have single (u : X) : ‖D z u‖ ≤ τ * ‖u‖ :=
++    ((D z).le_opNorm u).trans (mul_le_mul_of_nonneg_right one (norm_nonneg _))
++  have pay (x y : X) {b c : ℝ} (h : ‖x‖ ≤ b) (g : ‖y‖ ≤ c) :
++      ‖f x y‖ ≤ ‖f‖ * b * c := by
++    have := (norm_nonneg _).trans h
++    exact (f.le_opNorm₂ x y).trans
++      (mul_le_mul (mul_le_mul_of_nonneg_left h (norm_nonneg _)) g (norm_nonneg _)
++        (by positivity))
++  refine ⟨regF,?_,?_⟩
++  · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++    intro u
++    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++    intro v
++    exact (pay _ _ (single u) (single v)).trans_eq (by ring)
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro h
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro u
++  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
++  intro v
++  let H := fderiv ℝ D z h
++  have twice (x : X) : ‖H x‖ ≤ τ^3 * ‖h‖ * ‖x‖ :=
++    ((fderiv ℝ D z).le_opNorm₂ h x).trans (mul_le_mul_of_nonneg_right
++      (mul_le_mul_of_nonneg_right two (norm_nonneg _)) (norm_nonneg _))
++  have slot (x : X) := (ContinuousLinearMap.apply ℝ X x).hasFDerivAt.comp z reg.hasFDerivAt
++  have moved : fderiv ℝ (fun y ↦ F y u v) z h =
++      f (D z u) (H v) + f (H u) (D z v) :=
++    congrArg (fun L : X →L[ℝ] ℝ ↦ L h)
++      (((f.hasFDerivAt.comp z (slot u)).clm_apply (slot v)).fderiv)
++  have fixed : fderiv ℝ (fun y ↦ F y u v) z h = fderiv ℝ F z h u v :=
++    congrArg (fun L : X →L[ℝ] ℝ ↦ L h)
++      ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp z
++        ((ContinuousLinearMap.apply ℝ (StrongDual ℝ X) u).hasFDerivAt.comp z
++          regF.hasFDerivAt)).fderiv
++  rw [← fixed,moved]
++  refine (norm_add_le _ _).trans ?_
++  refine (add_le_add (pay _ _ (single u) (twice v))
++    (pay _ _ (twice u) (single v))).trans_eq ?_
++  ring
++
++theorem fundedFrozen_reader_first (D : X → X →L[ℝ] X) (I : Form →L[ℝ] StrongDual ℝ S)
++    {z : X} (reg : DifferentiableAt ℝ D z) {τ : ℝ}
++    (one : ‖D z‖ ≤ τ) (two : ‖fderiv ℝ D z‖ ≤ τ^3) (f : Form) :
++    let ψ := fun y ↦ I (fundedMetricPullSlots (D y) f)
++    DifferentiableAt ℝ ψ z ∧ ‖ψ z‖ ≤ ‖I‖ * τ^2 * ‖f‖ ∧
++      ‖fderiv ℝ ψ z‖ ≤ ‖I‖ * (2 * τ^4) * ‖f‖ := by
++  intro ψ
++  let F := fun y ↦ fundedMetricPullSlots (D y) f
++  obtain ⟨df,low,high⟩ := fundedMetricPullSlots_first D f reg one two
++  have jet := I.hasFDerivAt.comp z df.hasFDerivAt
++  refine ⟨jet.differentiableAt,?_,?_⟩
++  · rw [mul_assoc]
++    exact (I.le_opNorm (F z)).trans (mul_le_mul_of_nonneg_left low (norm_nonneg _))
++  · change ‖fderiv ℝ (I ∘ F) z‖ ≤ _
++    rw [jet.fderiv,mul_assoc ‖I‖]
++    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
++      (mul_le_mul_of_nonneg_left high (norm_nonneg _))
++
++variable (site : Site) (g : MetricG)
++
++/-- The only atlas quantities are those for the two transition maps
++on observation bodies, at exactly the same pair of points. -/
++theorem fundedFrozen_transitions (a i : idx) (z : X) (hz : z ∈ site.obs a)
++    (live : (site.chart a).symm z ∈ (site.chart i).source)
++    (observed : site.chart i ((site.chart a).symm z) ∈ site.obs i) :
++    let d := site.chart a
++    let e := site.chart i
++    let R := (e : M → X) ∘ (d.symm : X → M)
++    let D := (fderiv ℝ ((d : M → X) ∘ (e.symm : X → M))) ∘ R
++    let τ := fundedReturnOverlap site.atlas
++    DifferentiableAt ℝ R z ∧ ‖fderiv ℝ R z‖ ≤ τ ∧
++    DifferentiableAt ℝ D z ∧ ‖D z‖ ≤ τ ∧ ‖fderiv ℝ D z‖ ≤ τ^3 := by
++  intro d e R D τ
++  let x := d.symm z
++  let p := R z
++  let W := (d : M → X) ∘ (e.symm : X → M)
++  let U := d.target ∩ (d.symm : X → M) ⁻¹' e.source
++  let O := e.target ∩ (e.symm : X → M) ⁻¹' d.source
++  have target : z ∈ d.target :=
++    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
++  have back : e.symm p = x := e.left_inv live
++  have atU : z ∈ U := ⟨target,live⟩
++  have atO : p ∈ O := by
++    refine ⟨e.map_source live,?_⟩
++    change e.symm p ∈ d.source
++    rw [back]
++    exact d.map_target target
++  have maximal (k : idx) : site.chart k ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart k) (site.center k) site.scale
++  have op : IsOpen U := d.isOpen_inter_preimage_symm e.open_source
++  have oq : IsOpen O := e.isOpen_inter_preimage_symm d.open_source
++  have sr : ContDiffOn ℝ ∞ R U := maximalTransition_contDiffOn (maximal i) (maximal a)
++  have sw : ContDiffOn ℝ ∞ W O := maximalTransition_contDiffOn (maximal a) (maximal i)
++  have dr := (sr.contDiffAt (op.mem_nhds atU)).differentiableAt (by simp)
++  have dw := ((sw.fderiv_of_isOpen oq (m:=∞) (by simp)).contDiffAt
++    (oq.mem_nhds atO)).differentiableAt (by simp)
++  let ag := site.atlas
++  have tr := ag.integerPacketTransitionCost_spec ag.observationBody
++    (fun j ↦ (ag.compact_observationBody j).isClosed) ag.observationBody_subset_source 0
++  have inI : x ∈ ag.observationBody i := by
++    refine ⟨site.center i + (site.scale:ℝ) • p,?_,back⟩
++    change p ∈ tsupport (nativeOuterCutoff (ag.cutoff i) (site.center i) site.scale) at observed
++    rwa [nativeOuterCutoff_tsupport] at observed
++  have inA : e.symm p ∈ ag.observationBody a := by
++    rw [back]
++    refine ⟨site.center a + (site.scale:ℝ) • z,?_,rfl⟩
++    change z ∈ tsupport (nativeOuterCutoff (ag.cutoff a) (site.center a) site.scale) at hz
++    rwa [nativeOuterCutoff_tsupport] at hz
++  have d1 : ‖fderiv ℝ R z‖ ≤ τ := by
++    simpa only [norm_iteratedFDeriv_one,pow_one] using
++      tr.2 site.center site.scale site.smallScale i a z hz inI 1 le_rfl (by norm_num)
++  have w1 : ‖fderiv ℝ W p‖ ≤ τ := by
++    simpa only [norm_iteratedFDeriv_one,pow_one] using
++      tr.2 site.center site.scale site.smallScale a i p observed inA 1 le_rfl (by norm_num)
++  have w2 : ‖fderiv ℝ (fderiv ℝ W) p‖ ≤ τ^2 := by
++    rw [← norm_iteratedFDeriv_one,norm_iteratedFDeriv_fderiv]
++    exact tr.2 site.center site.scale site.smallScale a i p observed inA 2 (by norm_num) (by norm_num)
++  have jet := dw.hasFDerivAt.comp z dr.hasFDerivAt
++  refine ⟨dr,d1,jet.differentiableAt,w1,?_⟩
++  change ‖fderiv ℝ ((fderiv ℝ W) ∘ R) z‖ ≤ _
++  rw [jet.fderiv]
++  exact ((ContinuousLinearMap.opNorm_comp_le _ _).trans
++    (mul_le_mul w2 d1 (norm_nonneg _) (sq_nonneg _))).trans_eq (by ring)
++
++/-- K is the common kernel price, B the inverse price, L the moving
++slot price. The basis cost is included in L. -/
++def fundedFrozenFirstPrice (j : S ≃ₗ[ℝ] SymmetricSquare X) (τ K B L : ℝ) (b : Slot) : ℝ :=
++  (1/2:ℝ)*‖integerFeedbackStressRead j‖*
++    ((τ^3*K + 2*τ^4*(1+K))*‖fundedFrozenTest j b‖ + τ^3*B*L)
++
++/-- Estimate the actual operator in the observing chart, using the
++germ of this support room only. No estimates on other rooms enter. -/
++theorem fundedMetricOwnerPull_frozen_first
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (a i : idx) (N : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    (z : X) (hz : z ∈ site.obs a) (b : Slot)
++    (live : (site.chart a).symm z ∈ (site.chart i).source)
++    (A : X → Form →L[ℝ] Y) (sm : ContDiffAt ℝ ∞ A z)
++    (germ : A =ᶠ[𝓝 z] fundedMetricOwnerPull site g a i N)
++    {K B L : ℝ} :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let p := site.chart i ((site.chart a).symm z)
++    let s := fun y ↦ fundedShapeSlot site.slope G y b
++    let C := fundedMetricChart site g i N
++    let P := fun y ↦ metricKernelProjection (C.metric y) (C.row y)
++    p ∈ N.domain → p ∈ site.obs i → ‖N.frame p‖ ≤ 1 →
++    ‖metricRowRightInverse (C.metric p) (C.row p)‖ ≤ B →
++    (‖P p‖ ≤ K ∧ ‖fderiv ℝ P p‖ ≤ K) → ‖fderiv ℝ s p‖ ≤ L →
++    fundedShapeJet (s p) A z 1 ≤
++      fundedFrozenFirstPrice N.stress (fundedReturnOverlap site.atlas) K B L b := by
++  intro G p s C P hp obs frame inv paid slot
++  let R := (site.chart i : M → X) ∘ ((site.chart a).symm : X → M)
++  let D := (fderiv ℝ ((site.chart a : M → X) ∘ ((site.chart i).symm : X → M))) ∘ R
++  let τ := fundedReturnOverlap site.atlas
++  let I := integerFeedbackStressRead N.stress
++  let ψ := fun (f : Form) (y : X) ↦ I (fundedMetricPullSlots (D y) f)
++  let t := fundedFrozenTest N.stress b
++  obtain ⟨dr,dr₁,dd,dd₀,dd₁⟩ := fundedFrozen_transitions site a i z hz live obs
++  have nn := (norm_nonneg _).trans dr₁
++  have ds := fundedShapeSlot_site_differentiable site imm i (N.inside hp) b
++  have dp : DifferentiableAt ℝ P p :=
++    ((contDiffOn_metricKernelProjection C.metric C.row C.metricSmooth C.rowSmooth
++      C.positive C.onto).contDiffAt (C.openDomain.mem_nhds hp)).differentiableAt (by simp)
++  have s1 : ‖fderiv ℝ (s ∘ R) z‖ ≤ L * τ := by
++    have nl := (norm_nonneg _).trans slot
++    rw [(ds.hasFDerivAt.comp z dr.hasFDerivAt).fderiv]
++    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
++      (mul_le_mul slot dr₁ (norm_nonneg _) nl)
++  have p1 : ‖fderiv ℝ (P ∘ R) z‖ ≤ K * τ := by
++    have nk := (norm_nonneg _).trans paid.2
++    rw [(dp.hasFDerivAt.comp z dr.hasFDerivAt).fderiv]
++    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
++      (mul_le_mul paid.2 dr₁ (norm_nonneg _) nk)
++  have base : ‖A z‖ ≤ (1/2:ℝ)*B*‖I‖*τ^2 := by
++    have nb := (norm_nonneg _).trans inv
++    rw [germ.eq_of_nhds]
++    change ‖(fundedMetricOne site g i N p).comp (fundedMetricPullSlots (D z))‖ ≤ _
++    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans
++      (mul_le_mul (fundedMetricOne_bound site g i N frame inv) ?_ (norm_nonneg _) (by positivity))
++    apply ContinuousLinearMap.opNorm_le_bound _ (sq_nonneg _)
++    intro f
++    exact (fundedMetricPullSlots_first D f dd dd₀ dd₁).2.1
++  have read : ∀ᶠ y in 𝓝 z, ∀ f, (s ∘ R) y (A y f) =
++      (-1/2:ℝ) * ψ f y (t - (P ∘ R) y t) := by
++    have near : R ⁻¹' N.domain ∈ 𝓝 z :=
++      dr.continuousAt.preimage_mem_nhds (N.openDomain.mem_nhds hp)
++    filter_upwards [germ,near] with y eq hy
++    intro f
++    rw [eq]
++    exact fundedMetricOne_slot site g i N (p:=R y) hy b (fundedMetricPullSlots (D y) f)
++  have cost := fundedFrozen_reader_first D I dd dd₀ dd₁
++  refine (fundedFrozen_derivative A (s ∘ R) (P ∘ R) ψ t z sm
++    (ds.comp z dr) (dp.comp z dr) (fun f ↦ (cost f).1) read
++    (show 0 ≤ ‖I‖ * τ^2 by positivity) (show 0 ≤ ‖I‖ * (2 * τ^4) by positivity)
++    paid.1 p1 (fun f ↦ (cost f).2.1) (fun f ↦ (cost f).2.2) s1 base).trans_eq ?_
++  dsimp only [fundedFrozenFirstPrice,I,τ,t]
++  ring
++
++#print axioms fundedMetricPullSlots_first
++#print axioms fundedFrozen_transitions
++#print axioms fundedMetricOwnerPull_frozen_first
++
++end FundedFrozenPull
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFrozenExcess.lean b/CriticalEmbedding/Feedback/FundedFrozenExcess.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFrozenExcess.lean
+@@ -0,0 +1,182 @@
++import CriticalEmbedding.Feedback.FundedFrozenPull
++import CriticalEmbedding.Feedback.FundedMetricEscape
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open GlobalEmbedding.NormalPolar Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedFrozenExcess
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedFrozenExcessFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedFrozenExcessFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Slot" => (Fin n × Fin n)
++
++/-- A price on the original atlas, with only the supplied normalized
++curvature derivative bound D left as an argument. -/
++def fundedFrozenRoomPrice (q : ℕ) (ag : BufferedScalarAtlas idx n M)
++    (g : Reference.Draft.Metric n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (B D : ℝ) (b : Slot) : ℝ :=
++  let K := (fundedMetricChart_projection_at_support (q:=q) ag g j B).choose
++  let C := fundedMetricFee q ag g j B
++  fundedFrozenFirstPrice j (fundedReturnOverlap ag) K C
++    (D * ‖nativeSlotBasis n b.1‖ * ‖nativeSlotBasis n b.2‖) b
++
++variable (site : Site) (g : Reference.Draft.Metric n M)
++  (j : S ≃ₗ[ℝ] SymmetricSquare X) (B : ℝ)
++
++/-- In a stable owner, weighting the frozen derivative by λ ≤ 1
++charges only λ times the normalized shape derivative, with the same
++kernel and inverse prices fixed on the original atlas. -/
++theorem fundedStable_frozen_first
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (a i : idx) (N D₀ : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    (stable : FundedStableRoom site g j B i N) (stress : N.stress = j)
++    (keep : D₀.domain ⊆ N.domain ∧ D₀.support = N.support ∧
++      D₀.stress = N.stress ∧ D₀.row = N.row ∧ D₀.frame = N.frame)
++    (z : X) (hz : z ∈ site.obs a) (b : Slot)
++    (live : (site.chart a).symm z ∈ (site.chart i).source)
++    (A : X → Form →L[ℝ] Y) (sm : ContDiffAt ℝ ∞ A z)
++    (germ : A =ᶠ[𝓝 z] fundedMetricOwnerPull site g a i D₀)
++    {D w : ℝ} (hw : 0 ≤ w) (cap : w ≤ 1) :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let p := site.chart i ((site.chart a).symm z)
++    let s := fun y ↦ fundedShapeSlot site.slope G y b
++    let C := fundedMetricChart site g i D₀
++    p ∈ D₀.support →
++    ‖metricRowRightInverse (C.metric p) (C.row p)‖ ≤ fundedMetricFee q site.atlas g j B →
++    w * ‖fderiv ℝ (fun y ↦ site.slope⁻¹ • nativeSecondFormArray G y) p‖ ≤ D →
++    w * fundedShapeJet (s p) A z 1 ≤ fundedFrozenRoomPrice q site.atlas g j B D b := by
++  intro G p s C hp inv paid
++  let K := (fundedMetricChart_projection_at_support (q:=q) site.atlas g j B).choose
++  let U := fundedMetricFee q site.atlas g j B
++  let τ := fundedReturnOverlap site.atlas
++  let H := ‖fderiv ℝ (fun y ↦ site.slope⁻¹ • nativeSecondFormArray G y) p‖
++  let u := ‖nativeSlotBasis n b.1‖
++  let v := ‖nativeSlotBasis n b.2‖
++  have obs := stable.1 (show p ∈ N.support by rw [← keep.2.1]; exact hp)
++  have domain := D₀.buffered hp
++  have frame : ‖D₀.frame p‖ ≤ 1 := by
++    rw [keep.2.2.2.2]
++    exact (stable.2.1 p (keep.1 domain)).1
++  have kernel := stable.2.2.2 D₀ keep.1 keep.2.1 keep.2.2.1 keep.2.2.2.1 p hp
++  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
++    (show ContDiff ℝ ∞ (fun w : Y ↦ (site.scale:ℝ)⁻¹ • w) from
++      contDiff_id.const_smul ((site.scale:ℝ)⁻¹)).contMDiff.comp site.smooth
++  have maximal : site.chart i ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
++  have sg : ContDiffOn ℝ ∞ G (site.chart i).target :=
++    (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas maximal)).contDiffOn
++  have slot : ‖fderiv ℝ s p‖ ≤ H*u*v :=
++    fundedShapeSlot_derivative site.slope (site.chart i).open_target sg
++      (funded_divided_chart_injective site imm i) (D₀.inside domain) b le_rfl
++  have bound := fundedMetricOwnerPull_frozen_first site g imm a i D₀ z hz b live
++    A sm germ domain obs frame inv kernel slot
++  rw [keep.2.2.1,stress] at bound
++  refine (mul_le_mul_of_nonneg_left bound hw).trans ?_
++  have nk : 0 ≤ K := stable.2.2.1
++  have nu : 0 ≤ U := (norm_nonneg _).trans inv
++  have nt : 0 ≤ τ := (norm_nonneg _).trans
++    (fundedFrozen_transitions site a i z hz live obs).2.1
++  have slots : w*H*u*v ≤ D*u*v := mul_le_mul_of_nonneg_right
++    (mul_le_mul_of_nonneg_right paid (norm_nonneg _)) (norm_nonneg _)
++  let E := (τ^3*K + 2*τ^4*(1+K))*‖fundedFrozenTest j b‖
++  let F := (1/2:ℝ)*‖integerFeedbackStressRead j‖
++  have epos : 0 ≤ E := by dsimp only [E]; positivity
++  have fpos : 0 ≤ F := by dsimp only [F]; positivity
++  change w * (F * (E + τ^3*U*(H*u*v))) ≤ F * (E + τ^3*U*(D*u*v))
++  calc
++    _ = F * (w*E + τ^3*U*(w*H*u*v)) := by ring
++    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add (mul_le_of_le_one_left epos cap)
++      (mul_le_mul_of_nonneg_left slots (by positivity))) fpos
++
++/-- A first-order overrun in the changed metric cannot be hidden
++by a price chosen after the owner. For each permitted exponent the
++only remaining scalar obstruction uses the preassigned K and H. -/
++theorem fundedStable_frozen_excess
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (a i : idx) (N D₀ : NormalMeanChart S q site.reference (site.chart i) site.σ)
++    (stable : FundedStableRoom site g j B i N) (stress : N.stress = j)
++    (keep : D₀.domain ⊆ N.domain ∧ D₀.support = N.support ∧
++      D₀.stress = N.stress ∧ D₀.row = N.row ∧ D₀.frame = N.frame)
++    (z : X) (hz : z ∈ site.obs a) (b : Slot)
++    (live : (site.chart a).symm z ∈ (site.chart i).source)
++    (A : X → Form →L[ℝ] Y) (sm : ContDiffAt ℝ ∞ A z)
++    (germ : A =ᶠ[𝓝 z] fundedMetricOwnerPull site g a i D₀)
++    {J r d : ℕ} {α L H : ℝ} (ha : 0 < α) (hl : 0 ≤ L)
++    (hm : 0 < site.slope)
++    (price : ℝ≥0) (positive : 1 ≤ d) :
++    let G := site.G ∘ ((site.chart i).symm : X → M)
++    let p := site.chart i ((site.chart a).symm z)
++    let slot := fundedShapeSlot site.slope G p b
++    let C := fundedMetricChart site g i D₀
++    let U := fundedMetricFee q site.atlas g j B
++    let cost := 2 * fundedShapePrice j U
++    let w := Real.sqrt (site.amplitude^(blockExponent r))
++    p ∈ D₀.support →
++    ‖metricRowRightInverse (C.metric p) (C.row p)‖ ≤ U →
++    FundedWeightedShape J (site.obs i) N.domain α L site.slope H G →
++    (price:ℝ) < site.δ * (w^d * (cost * fundedShapeJet slot A z d)) →
++    2 ≤ d ∨ (d = 1 ∧ ∀ η : ℝ, 1 / ((J+1 : ℕ) : ℝ) ≤ η →
++      site.slope^η * (price:ℝ) < site.δ * (w * (cost *
++        fundedFrozenRoomPrice q site.atlas g j B ((1+H)*fundedShapeDerivativePrice α L 1 1) b))) := by
++  intro G p slot C U cost w hp inv paid high
++  by_cases large : 2 ≤ d
++  · exact Or.inl large
++  have one : d = 1 := by omega
++  refine Or.inr ⟨one,?_⟩
++  intro η order
++  have hn : 0 ≤ η := le_trans (by positivity) order
++  have hpw := Real.rpow_pos_of_pos hm η
++  have cap := Real.rpow_le_one hm.le ((le_abs_self _).trans site.slope_le) hn
++  have obs := stable.1 (show p ∈ N.support by rw [← keep.2.1]; exact hp)
++  have first := (paid ha hl η order p (keep.1 (D₀.buffered hp)) obs).2
++  have bound := fundedStable_frozen_first site g j B imm a i N D₀ stable stress keep z hz b
++    live A sm germ hpw.le cap hp inv first
++  have nu : 0 ≤ U := (norm_nonneg _).trans inv
++  have nc : 0 ≤ cost := by dsimp only [cost,fundedShapePrice]; positivity
++  have nw : 0 ≤ w := Real.sqrt_nonneg _
++  have nd : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
++  rw [one,pow_one] at high
++  refine (mul_lt_mul_of_pos_left high hpw).trans_le ?_
++  rw [mul_left_comm (site.slope^η) site.δ,mul_left_comm (site.slope^η) w,
++    mul_left_comm (site.slope^η) cost]
++  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
++    (mul_le_mul_of_nonneg_left bound nc) nw) nd.le
++
++#print axioms fundedStable_frozen_first
++#print axioms fundedStable_frozen_excess
++end FundedFrozenExcess
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFrozenEscape.lean b/CriticalEmbedding/Feedback/FundedFrozenEscape.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFrozenEscape.lean
+@@ -0,0 +1,113 @@
++import CriticalEmbedding.Feedback.FundedFrozenExcess
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open GlobalEmbedding.NormalPolar Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedFrozenEscape
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedFrozenEscapeFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedFrozenEscapeFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Slot" => (Fin n × Fin n)
++
++/-- One argument for both velocity branches of the metric escape. The
++observer, point, degree, ordinary jet and all support owners are retained.
++Each owner keeps the actual witnessing slot and derivative order. -/
++theorem fundedFrozen_metric_split
++    (site : Site) (g : Reference.Draft.Metric n M)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (B : ℝ)
++    (chart : Room → idx) (part : SmoothPartitionOfUnity Room IM M (univ : Set M))
++    (N D₀ : ∀ l, NormalMeanChart S q site.reference (site.chart (chart l)) site.σ)
++    {J r d : ℕ} {α L H s fee : ℝ} {price : ℝ≥0} {P : RoomTensor}
++    (imm : ∀ x : M, Injective (mfderiv IM 𝓘(ℝ,Y) site.reference x))
++    (hm : 0 < site.slope) (ha : 0 < α) (hl : 0 ≤ L)
++    (src : ∀ l, tsupport (part l) ⊆ (site.chart (chart l)).source)
++    (mapped : ∀ l, (N l).support = site.chart (chart l) '' tsupport (part l))
++    (stress : ∀ l, (N l).stress = j)
++    (stable : ∀ l, FundedStableRoom site g j B (chart l) (N l))
++    (paid : ∀ l, FundedWeightedShape J (site.obs (chart l)) (N l).domain α L site.slope H
++      (site.G ∘ ((site.chart (chart l)).symm : X → M)))
++    (keep : ∀ l, (D₀ l).domain ⊆ (N l).domain ∧ (D₀ l).support = (N l).support ∧
++      (D₀ l).stress = (N l).stress ∧ (D₀ l).row = (N l).row ∧ (D₀ l).frame = (N l).frame) :
++    let U := fundedMetricFee q site.atlas g j B
++    let C := fundedShapePrice j U
++    let W := fun l ↦ fundedMetricChart site g (chart l) (D₀ l)
++    let A := fundedReturnOperator site chart part W
++    (∀ l, ∀ p ∈ (W l).domain, ‖metricRowRightInverse ((W l).metric p) ((W l).row p)‖ ≤ U) →
++    (∀ a z, z ∈ site.obs a → ∀ l, (site.chart a).symm z ∈ tsupport (part l) →
++      A a =ᶠ[𝓝 z] fundedMetricOwnerPull site g a (chart l) (D₀ l)) →
++    FundedShapeNormalJet site chart part W C A P r d s fee price →
++    ∃ a z, z ∈ site.obs a ∧ ∃ k ≤ d+2,
++      let e := site.chart a
++      let f := chartTensorField e P.val
++      let T := fderiv ℝ (site.G ∘ (e.symm : X → M)) z
++      let J₀ := iteratedFDeriv ℝ (k+1) (fun y ↦ (A a y - A a z) (f y)) z
++      let x := e.symm z
++      let w := Real.sqrt (site.amplitude^(blockExponent r))
++      fee < s^k * ‖(firstJetNormal T).starProjection.compContinuousMultilinearMap J₀‖ ∧
++      (∃ i : ℕ, 1 ≤ i ∧ i ≤ k+1 ∧ (price:ℝ) < site.δ * (w^i * ‖iteratedFDeriv ℝ i (A a) z‖)) ∧
++      (∃ l, part l x ≠ 0) ∧
++      ∀ l, x ∈ tsupport (part l) →
++        let owner := site.chart (chart l)
++        let p := owner x
++        let slot := fundedShapeSlot site.slope (site.G ∘ (owner.symm : X → M)) p
++        p ∈ (W l).domain ∧ ∃ b, ∃ i : ℕ, 1 ≤ i ∧ i ≤ k+1 ∧
++          (price:ℝ) < site.δ * (w^i * (2*C*fundedShapeJet (slot b) (A a) z i)) ∧
++          ((2 ≤ i ∧ 1 ≤ k) ∨ (i = 1 ∧ ∀ η : ℝ, 1 / ((J+1 : ℕ) : ℝ) ≤ η →
++            site.slope^η * (price:ℝ) < site.δ * (w * (2*C*
++              fundedFrozenRoomPrice q site.atlas g j B ((1+H)*fundedShapeDerivativePrice α L 1 1) b)))) := by
++  intro U C W A inv germ bad
++  obtain ⟨a,z,hz,k,hk,normal,ordinary,active,owners⟩ := bad
++  refine ⟨a,z,hz,k,hk,normal,ordinary,active,?_⟩
++  intro l live
++  obtain ⟨domain,b,i,ip,ik,high⟩ := owners l live
++  refine ⟨domain,b,i,ip,ik,high,?_⟩
++  have same (m : Room) : (W m).support = site.chart (chart m) '' tsupport (part m) :=
++    (keep m).2.1.trans (mapped m)
++  have sm := fundedReturnOperator_smooth site chart part W src same a z
++    (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz)
++  let p := site.chart (chart l) ((site.chart a).symm z)
++  have supp : p ∈ (D₀ l).support := by
++    rw [(keep l).2.1,mapped l]
++    exact ⟨(site.chart a).symm z,live,rfl⟩
++  have split := fundedStable_frozen_excess site g j B imm a (chart l) (N l) (D₀ l)
++    (stable l) (stress l) (keep l) z hz b (src l live) (A a) sm (germ a z hz l live)
++    (J:=J) (r:=r) (H:=H) ha hl hm price ip supp (inv l p domain) (paid l) high
++  exact split.imp_left fun large ↦ ⟨large,by omega⟩
++
++#print axioms fundedFrozen_metric_split
++end FundedFrozenEscape
++end CriticalEmbedding.Convergence
++end
+diff --git a/CriticalEmbedding/Feedback/FundedFrozenLimit.lean b/CriticalEmbedding/Feedback/FundedFrozenLimit.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedFrozenLimit.lean
+@@ -0,0 +1,127 @@
++import CriticalEmbedding.Feedback.FundedFrozenExcess
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open Endpoint Installation Installation.FirstJetClass Correction.Phase1 Correction.IntegerCarriers Smoothing
++open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths CriticalEmbedding.Phase1
++open CriticalEmbedding.NewBatch09 Installation.PolarGap Installation.NativeAccelerationJets
++open GlobalEmbedding.NormalPolar Installation.TerminalMetricBudget
++open Installation.TerminalMetricBudget.InstalledPacket Installation.TerminalShapeBudget
++open scoped BigOperators ContDiff Topology NNReal Classical InnerProductSpace
++
++section FundedFrozenLimit
++set_option quotPrecheck false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 5000000
++set_option synthInstance.maxHeartbeats 210000
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++@[reducible] private local instance fundedFrozenLimitFormNorm (n : ℕ) :
++    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++@[reducible] private local instance fundedFrozenLimitFormSpace (n : ℕ) :
++    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
++  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
++
++variable {idx Room M : Type*} {S : Type} {n q : ℕ}
++  [Fintype idx] [DecidableEq idx] [Fintype Room]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [TopologicalSpace M] [ChartedSpace (E n) M]
++  [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
++  [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) idx n M
++local notation "V" => CriticalEmbedding.E q
++local notation "Form" => ChartForm X
++local notation "RoomTensor" => SymmetricTensorSection (I:=IM) (M:=M)
++
++open GlobalEmbedding.Continuation
++local notation "MetricG" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
++
++local notation "Slot" => (Fin n × Fin n)
++
++/-- The full finite slot table is fixed as soon as H has been booked.
++It contains neither a support family nor a slope. -/
++def fundedFrozenTable (q : ℕ) (ag : BufferedScalarAtlas idx n M)
++    (g : Reference.Draft.Metric n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (B α L H : ℝ) (b : Slot) : ℝ :=
++  2 * fundedShapePrice j (fundedMetricFee q ag g j B) *
++    fundedFrozenRoomPrice q ag g j B ((1+H)*fundedShapeDerivativePrice α L 1 1) b
++
++/-- The small amplitude cutoff is chosen before the support room,
++the observing chart, the bad point and the slot. -/
++def fundedFrozenLimit (Q : Slot → ℝ) (σ ε : ℝ) (hs : 0 < σ) (he : 0 < ε) :
++    {v : ℝ // 0 < v} :=
++  let K := ∑ b, |Q b|
++  ⟨fixedSourceThreshold K σ ε,
++    (fixedSourceThreshold_spec (show 0 ≤ K from
++      Finset.sum_nonneg (fun b _ ↦ abs_nonneg _)) hs he).1⟩
++
++theorem fundedFrozenLimit_spec (Q : Slot → ℝ) (r : ℕ) {σ ε : ℝ}
++    (hs : 0 < σ) (he : 0 < ε) {a : ℝ} (ap : 0 < a)
++    (cap : a ≤ (fundedFrozenLimit Q σ ε hs he : ℝ)) (b : Slot) :
++    Real.sqrt (a^(blockExponent r)) * Q b ≤ a^(blockExponent r/2 - σ) * ε := by
++  let K := ∑ b, |Q b|
++  have kn : 0 ≤ K := Finset.sum_nonneg (fun b _ ↦ abs_nonneg _)
++  have single : |Q b| ≤ K := Finset.single_le_sum (f:=fun i ↦ |Q i|)
++    (fun i _ ↦ abs_nonneg _) (Finset.mem_univ b)
++  have pay := (fixedSourceThreshold_spec kn hs he).2.2 a 1 ap cap zero_lt_one
++    le_rfl 1 le_rfl |Q b| (abs_nonneg _) single
++  simp only [one_mul,pow_one] at pay
++  have split : Real.sqrt (a^(blockExponent r)) = a^(blockExponent r/2 - σ) * a^σ := by
++    rw [Real.sqrt_eq_rpow,← Real.rpow_mul ap.le,← Real.rpow_add ap]
++    congr 1
++    ring
++  rw [split,mul_assoc]
++  exact mul_le_mul_of_nonneg_left
++    ((mul_le_mul_of_nonneg_left (le_abs_self _) (Real.rpow_nonneg ap.le σ)).trans pay)
++    (Real.rpow_nonneg ap.le _)
++
++/-- Exact exclusion threshold for order one. No lower bound relating
++the free installation slope to the amplitude is assumed. -/
++theorem fundedFrozen_slope_loss (site : Site) (Q : Slot → ℝ) (b : Slot)
++    {J r : ℕ} {σ ε : ℝ} (hs : 0 < σ) (he : 0 < ε)
++    (hm : 0 < site.slope) (price : ℝ≥0)
++    (cap : site.amplitude ≤ (fundedFrozenLimit Q σ ε hs he : ℝ))
++    (one : ∀ η : ℝ, 1 / ((J+1 : ℕ) : ℝ) ≤ η →
++      site.slope^η * (price:ℝ) < site.δ *
++        (Real.sqrt (site.amplitude^(blockExponent r)) * Q b)) :
++    site.slope * (price:ℝ)^(J+1) <
++      (site.δ * (site.amplitude^(blockExponent r/2 - σ) * ε))^(J+1) := by
++  let η := 1 / ((J+1 : ℕ) : ℝ)
++  have nd : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
++  have high := (one η le_rfl).trans_le (mul_le_mul_of_nonneg_left
++    (fundedFrozenLimit_spec Q r hs he site.positive cap b) nd)
++  have hh : 0 ≤ site.slope^η * (price:ℝ) :=
++    mul_nonneg (Real.rpow_nonneg hm.le η) price.property
++  have loss := pow_lt_pow_left₀ high hh (Nat.succ_ne_zero J)
++  have count : 0 < ((J+1 : ℕ) : ℝ) := by positivity
++  change (site.slope^(1 / ((J+1 : ℕ) : ℝ)) * (price:ℝ))^(J+1) <
++    (site.δ * (site.amplitude^(blockExponent r/2 - σ) * ε))^(J+1) at loss
++  rw [mul_pow (site.slope^(1 / ((J+1 : ℕ) : ℝ))),← Real.rpow_mul_natCast hm.le,
++    div_mul_cancel₀ _ count.ne',Real.rpow_one] at loss
++  exact loss
++
++/-- Feed the retained alternative of fundedFrozen_metric_split directly
++into the preselected amplitude cutoff. -/
++theorem fundedFrozen_order_or_loss (site : Site) (Q : Slot → ℝ) (b : Slot)
++    {J r i k : ℕ} {σ ε : ℝ} (hs : 0 < σ) (he : 0 < ε)
++    (hm : 0 < site.slope) (price : ℝ≥0)
++    (cap : site.amplitude ≤ (fundedFrozenLimit Q σ ε hs he : ℝ))
++    (split : (2 ≤ i ∧ 1 ≤ k) ∨ (i = 1 ∧
++      ∀ η : ℝ, 1 / ((J+1 : ℕ) : ℝ) ≤ η → site.slope^η * (price:ℝ) <
++        site.δ * (Real.sqrt (site.amplitude^(blockExponent r)) * Q b))) :
++    (2 ≤ i ∧ 1 ≤ k) ∨ (i = 1 ∧ site.slope * (price:ℝ)^(J+1) <
++      (site.δ * (site.amplitude^(blockExponent r/2 - σ) * ε))^(J+1)) := by
++  rcases split with high | ⟨low,one⟩
++  · exact Or.inl high
++  exact Or.inr ⟨low,fundedFrozen_slope_loss site Q b (J:=J) (r:=r) hs he hm price cap one⟩
++
++#print axioms fundedFrozenLimit_spec
++#print axioms fundedFrozen_slope_loss
++#print axioms fundedFrozen_order_or_loss
++end FundedFrozenLimit
++end CriticalEmbedding.Convergence
++end
