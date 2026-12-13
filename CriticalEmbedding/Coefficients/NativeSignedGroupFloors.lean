@@ -603,7 +603,7 @@ theorem MaterialKernelPatch.compact_full_group_floors
   have same (w : Z) (hw : w∈K) (j : G) :
       val w j=P.signedRoomValue b q a ha w.1 (hx w hw) imm w.2 sign (u j w) :=
     cert.2 w (hx w hw) (u j w)
-  have lower := compact_joint_floor (Z := Z) (G := G) (I := Label) (V := Table)
+  have lower := compact_joint_floor (Z := Z) («G» := G) (I := Label) (V := Table)
     (A := CubicKernelCoordinates C₀.ker) (B := Fin (Module.finrank ℝ P.domain) → ℝ)
     K compact val left weak col
     (fun j => cert.1 K hx (u j) (((sm j).1).mono sub))
