@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
+import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 import CriticalEmbedding.Coefficients.NativeInstalledAnalyticTail
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Reference.C1Realization
