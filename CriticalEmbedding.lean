@@ -79773,6 +79773,123 @@ end CriticalEmbedding.Convergence
 end
 
 noncomputable section
+open Set Function Manifold IsManifold Bundle GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence CriticalEmbedding.Correction.IntegerCarriers
+open scoped Classical
+open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Convergence.Smoothing
+
+section HarmonicPairWindows
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
+variable {κ idx Cut M : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut]
+  [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  {L : MixedPhysicalSite κ idx n M} {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+  (G : RegisteredGridSpectrum L U V Z i Cut)
+
+local notation "X" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation:max "singleₕ" a:arg => ((mixedGridLabel G.labels a).support.card ≤ 1)
+local notation:max "cellₕ" a:arg => mixedGridCell G.labels a
+
+open CriticalEmbedding.Phase1
+set_option maxHeartbeats 16000000
+set_option synthInstance.maxHeartbeats 350000
+set_option maxRecDepth 13000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+local notation "Pos" => {v : ℝ // 0 < v}
+
+/-- Read a single demodulated pair before assembling the modes into
+a weight. The mean and the other letters are absent from this formula. -/
+def registeredHarmonicPair (site : MixedPhysicalSite κ idx n M) (o : idx)
+    (letter : κ →₀ ℤ) (p : QuarticModeField n M) (x : X) :=
+  let e := site.chart o
+  let re := (actualVelocity (I:=IM) p.realField (e.symm x)).comp (inverseChartTangent e x)
+  let im := (actualVelocity (I:=IM) p.imagField (e.symm x)).comp (inverseChartTangent e x)
+  let a := (materialIntegerPhase letter (site.phase o) (site.wavelength o) x)⁻¹
+  (a.re • re-a.im • im,(-a.im) • re-a.re • im)
+
+/-- A single home width at the highest needed order suffices. -/
+def RegisteredHarmonicPairJet (site : MixedPhysicalSite κ idx n M)
+    (m : ℕ) (low high allowance : ℝ) (o : idx) (domain samples : Set X)
+    (letter : κ →₀ ℤ) (p : QuarticModeField n M) : Prop :=
+  ∃ (x : ℝ) (u : Pos) (f : ℝ), (x = low ∨ x = high) ∧
+    site.amplitude^x ≤ 2*(u:ℝ)^2 ∧
+    ForcingJet (m+2) u domain samples (fun y => (registeredHarmonicPair site o letter p y).1) f ∧
+    ForcingJet (m+2) u domain samples (fun y => (registeredHarmonicPair site o letter p y).2) f ∧
+    (u:ℝ)^3*f ≤ allowance
+
+
+/-- Transport the supported packet and its demodulated pair along the
+actual single-letter correspondence supplied by both split constructors. -/
+theorem registered_harmonic_paired_slots
+    (p : Fin G.count → QuarticModeField n M)
+    (wave : Fin G.count → ℝ) (m : ℕ) (W : Cut → Set M)
+    (mult : ℕ) (palette bound loss growth decay : ℝ)
+    (hpal : 0 ≤ palette) (hb : 0 ≤ bound)
+    (strict : 0 < registeredHarmonicSlack i.succ L.exponent loss growth decay)
+    (tiny : L.amplitude ≤ registeredQuadraticCeiling ((mult*8*palette)*bound)
+      (registeredHarmonicSlack i.succ L.exponent loss growth decay))
+    (closed : ∀ c, IsClosed (W c))
+    (covers : ∀ c, tsupport (G.partition c) ⊆ W c)
+    (geometry : ∀ b z, z ∈ L.obs b →
+      (Finset.univ.filter (fun c => (L.chart b).symm z ∈ W c)).card ≤ mult ∧
+      ∀ c, (L.chart b).symm z ∈ W c → ((G.palette c).card:ℝ) ≤ palette*L.amplitude^(-loss))
+    (placed : ∀ a, singleₕ a →
+      tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ W (cellₕ a))
+    (nonzero : ∀ a, singleₕ a → wave a ≠ 0)
+    (localCost : ∀ a, singleₕ a → ∀ b z, z ∈ L.obs b → (L.chart b).symm z ∈ W (cellₕ a) →
+      let fee := bound * L.amplitude^(-growth - L.exponent*(i.succ.val:ℝ))
+      NativePacketBound (L.chart b) z (m+2) L.δ (p a).realField fee ∧
+      NativePacketBound (L.chart b) z (m+2) L.δ (p a).imagField fee ∧
+      ∀ k ≤ m, ∀ u v : X, Nonempty (QuarticComponentJet (fun y =>
+        deriv (fun t : ℝ => quarticPacketComponent (L.chart b) u v
+          (inducedMetric (I:=IM) (fun x => L.reference x + t • (p a).realField x)) y) 0 / L.σ -
+        (G.entry a b y u v + G.entry a b y v u)/2)
+          z k L.δ ((bound * L.amplitude^decay) * (‖u‖*‖v‖))))
+    (low high allowance : ℝ) (domain samples : Cut → Set X)
+    (home : ∀ a, singleₕ a → RegisteredHarmonicPairJet L m low high allowance
+      (G.origin (cellₕ a)) (domain (cellₕ a)) (samples (cellₕ a)) (mixedGridLabel G.labels a) (p a)) :
+    ∃ harm : QuarticComponentData n idx G.count,
+      harm.wavelength = wave ∧
+      (∀ a, singleₕ a → G.reads harm a ∧
+        harm.ModeReady L.chart L.obs L.reference L.σ L.δ m a (p a)) ∧
+      quarticModeBill L i.succ m harm (fun a => singleₕ a) ∧
+      (∀ a, singleₕ a → ∀ b z, z ∈ L.obs b →
+        NativePacketBound (L.chart b) z (m+2) L.δ (p a).imagField (harm.packetValue b z a)) ∧
+      ∀ (paidGrid : RegisteredGridSpectrum L U V Z i Cut), paidGrid = G →
+        ∀ (modes : Fin paidGrid.count → QuarticModeField n M) (freq : Fin paidGrid.count → ℝ),
+        (∀ a, (mixedGridLabel paidGrid.labels a).support.card ≤ 1 →
+          ∃ t : Fin G.count, mixedGridCell paidGrid.labels a = cellₕ t ∧
+            mixedGridLabel paidGrid.labels a = mixedGridLabel G.labels t ∧
+            modes a = p t ∧ freq a = harm.wavelength t) →
+        ∀ a, (mixedGridLabel paidGrid.labels a).support.card ≤ 1 →
+          let c := mixedGridCell paidGrid.labels a
+          tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆ W c ∧
+          RegisteredHarmonicPairJet L m low high allowance (paidGrid.origin c) (domain c) (samples c)
+            (mixedGridLabel paidGrid.labels a) (modes a) := by
+  obtain ⟨harm,wavelength,read,bill,native⟩ := registered_harmonic_observed_slots G
+    p wave m W mult palette bound loss growth decay hpal hb strict tiny closed covers geometry
+    placed nonzero localCost
+  refine ⟨harm,wavelength,read,bill,native,?_⟩
+  intro paidGrid equal modes freq selected a ha c
+  obtain ⟨t,cellEq,labelEq,modeEq,_⟩ := selected a ha
+  have ht : singleₕ t := by rw [← labelEq]; exact ha
+  have same : c = cellₕ t := cellEq
+  have origins : paidGrid.origin = G.origin := congrArg (fun g => g.origin) equal
+  rw [same,labelEq,modeEq,origins]
+  exact ⟨placed t ht,home t ht⟩
+
+#print axioms registered_harmonic_paired_slots
+
+end HarmonicPairWindows
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
 open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
 open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
@@ -80200,6 +80317,109 @@ theorem RegisteredSplitStage.mixed_gaussian_book
         first.budget.2.1 bound⟩
 
 #print axioms RegisteredSplitStage.mixed_gaussian_book
+
+open Coefficients.FlagStarRows.SmallPaths in
+set_option maxHeartbeats 32000000 in
+/-- Transport the home-cell pair through a split at either feedback
+stage. The same two rows pay for every later order and both widths. -/
+theorem RegisteredSplitStage.mixed_harmonic_book
+    (shape : Cut → Row → Word)
+    (blank : ∀ a, many a → (R i.castSucc).words j β basis
+      ({(baseAt shape a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
+      site.G site.slope site.amplitude entryOrder)
+    (outer : ∀ a, many a → (baseAt shape a).domain ∩ tsupport (maskAt a) ⊆ (baseAt shape a).outerBody)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt shape a).outerBody ⊆
+      site.window ((G).origin (cell a)))
+    (bands : ∀ a, many a → (baseAt shape a).exponent = coarse ∨ (baseAt shape a).exponent = fine)
+    (rows : ∀ a, many a →
+      let D₀ := entryAt shape a
+      let e := site.chart D₀.source
+      let T := tab D₀.source
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
+      ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed*(slot).value site.amplitude site.δ 0 1 ∧
+        ∀ N ≤ grade i.castSucc+2, ∀ v : Pos,
+          let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)))^N*f
+          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
+          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee)
+    (fixed : Fin 2 → ℝ≥0) (width : site.exponent = fine)
+    (cover : MixedPrimaryCover L U)
+    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave G cover)
+    (overlap : ∀ x, ((G).partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n)
+    (charged : cover.countRate ≤ (Q).primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ ((Q).primaryCount.loss:ℝ)*τ)
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (unique : Injective (fun c => ((G).origin c,idx c)))
+    (sourceBody : ∀ c, (G).body c =
+      site.chart ((G).origin c) '' tsupport ((G).partition c))
+    (W : Cut → Set M) (domain samples : Cut → Set X)
+    (geometry : ∀ c, (tsupport ((G).partition c)).Nonempty →
+      let e := site.chart ((G).origin c)
+      IsOpen (domain c) ∧ samples c ⊆ domain c ∧ domain c ⊆ e.target ∧
+      e.symm '' samples c ⊆ site.window ((G).origin c) ∧
+      W c ⊆ e.symm '' samples c ∧ samples c ⊆ Metric.closedBall
+        (nativeGridCenter (origin ((G).origin c)) mesh (idx c)) (materialGridRadius n mesh))
+    (home : ∀ a, single a →
+      let c := cell a
+      let growth := ((i.val+1:ℕ):ℝ≥0)*(Q).primaryCount.loss
+      let seed := (sourceFee).value site.amplitude site.δ τ i.val
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ W c ∧
+      RegisteredHarmonicPairJet L (grade i.castSucc) coarse fine
+        (seed*site.amplitude^(-(growth:ℝ)*τ)*(fixed i:ℝ))
+        ((G).origin c) (domain c) (samples c) (label a) (A.modes a)) :
+    let fee := coarseFees fixed i
+    let old := (book).2 i.succ
+    let extra := ((fee.coefficient:ℝ) - (old.coefficient:ℝ)).toNNReal
+    let K := rawCost.registeredSplitReserve i extra
+    let bought := K.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+    let later := prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m d R bought
+      (nativeGridCountRate «ι» n)
+    nativeGridFeedbackParameters (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m R bought (nativeGridCountRate «ι» n) = P ∧
+    (∀ a : Fin 3, a < i.succ → later.2 a = (book).2 a) ∧
+    (later.2 i.succ).coefficient = old.coefficient+extra ∧
+    (later.2 i.succ).loss = old.loss ∧
+    ∀ k : Fin 3, i.castSucc < k →
+    let N := order k
+    ∀ y : ℝ, (y = coarse ∨ y = fine) →
+    let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ b z, z ∈ site.obs b →
+      (L).observedVelocityWindow Out b N v (later.2 i.succ) τ (i.val+1) z := by
+  intro fee old extra K bought later
+  have active (a : Index) : (tsupport ((G).partition (cell a))).Nonempty := by
+    have selected : label a ∈ (G).labels (cell a) := (mixedGridIndex (G).labels a).2.property
+    unfold RegisteredGridSpectrum.labels at selected
+    obtain ⟨_,_,_,z,hz,_⟩ := selectedReturnWordSet_spec selected
+    rw [sourceBody] at hz
+    obtain ⟨x,hx,_⟩ := hz
+    exact ⟨x,hx⟩
+  obtain ⟨par,prior,coeff,power,read⟩ :=
+    RegisteredSplitStage.mixed_gaussian_book j β basis site phase wave r m rawRates rawCost
+      A shape blank outer inside bands rows fixed width cover rooms overlap charged loss origin mesh idx unique
+      (fun a => (G).origin (cell a)) (fun a => domain (cell a))
+      (fun a => samples (cell a)) (fun a => samples (cell a))
+      (fun a _ => by
+        obtain ⟨op,sub,target,contained,_,_⟩ := geometry _ (active a)
+        exact ⟨op,Subset.rfl,sub,target,contained⟩)
+      (fun a ha => (home a ha).1.trans (geometry _ (active a)).2.2.2.2.1)
+      (fun a _ => by
+        obtain ⟨_,sub,target,_,_,ball⟩ := geometry _ (active a)
+        refine ⟨active a,?_⟩
+        rintro _ ⟨y,hy,rfl⟩
+        rw [(site.chart ((G).origin (cell a))).right_inv (target (sub hy))]
+        exact ball hy)
+  refine ⟨par,prior,coeff,power,?_⟩
+  intro k laterK N
+  have below : N ≤ grade i.castSucc+2 := quarticFeedback_earlier_order m d i.castSucc k laterK
+  refine read k laterK ?_
+  intro a ha
+  obtain ⟨x,u,f,band,span,first,second,paid⟩ := (home a ha).2
+  refine ⟨x,u,f,band,span,⟨?_,?_⟩,paid⟩
+  · exact ⟨first.smooth,first.smooth.of_le (by simp),first.budget.2.1,
+      fun t ht z hz => first.budget.2.2 t (ht.trans below) z hz⟩
+  · exact ⟨second.smooth,second.smooth.of_le (by simp),second.budget.2.1,
+      fun t ht z hz => second.budget.2.2 t (ht.trans below) z hz⟩
+
+#print axioms RegisteredSplitStage.mixed_harmonic_book
 end MixedGridChargedReturn
 
 section SequentialReturn
