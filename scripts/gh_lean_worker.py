@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Actions Lean 4.35.0 Native Build Worker for Issue #217.
+"""GitHub Actions Lean 4.35.0 Native Build Worker for queue #592 and final acceptance #217.
 
 Produces the exact same receipt schema (`colab.lean.build.receipt.v3`),
 `colab-builds` branch commits (`runs/<run_id>/receipt.json` & `build.log`),
@@ -28,7 +28,8 @@ from lean_targets import lake_target, lean_name
 
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "yang-wc25/global-isometric-embedding-lean")
 BUILD_BRANCH = "colab-builds"
-ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "217"))
+ISSUE_NUM = int(os.environ.get("BUILD_ISSUE", "592"))
+ACCEPTANCE_ISSUE = 217
 
 TOP_LEVEL_GUARDED_TARGETS = {
     "CriticalEmbedding",
@@ -64,7 +65,7 @@ def verify_output(steps, queried, final=False):
     """Lean can exit zero for sorry. Inspect multiline reports and the separate query."""
     for step in steps:
         out = step["output"]
-        if "sorryAx" in out or "uses 'sorry'" in out:
+        if "sorryAx" in out or "uses 'sorry'" in out or "uses `sorry`" in out:
             return "Lean reported a placeholder proof"
         rows = AXIOM_LIST.findall(out)
         if len(rows) != out.count("depends on axioms:"):
@@ -75,6 +76,11 @@ def verify_output(steps, queried, final=False):
                 "Classical.choice.{u}", "Quot.sound.{u}"}
             if extra:
                 return f"Nonstandard axioms: {sorted(extra)}"
+    if final:
+        if (len(steps) != 2 or steps[0].get("cmd") != "lake build CriticalEmbedding"
+                or steps[1].get("cmd") != "lake env lean /tmp/gh_axiom_query.lean"
+                or "Build completed successfully" not in steps[0]["output"] or len(queried) != 1):
+            return "Incomplete final build or query"
     if queried:
         output = steps[-1]["output"]
         for decl in queried:
@@ -625,6 +631,8 @@ def post_issue_comment(issue_num: int, body: str):
 def format_issue_comment(run_id: str, receipt: dict, log_url: str, reply_to_comment_id: int) -> str:
     badge = "✅ PASS" if receipt["overall_ok"] else "❌ FAIL"
     req_line = f"- **Request comment**: `#issuecomment-{reply_to_comment_id}`" if reply_to_comment_id else "- **Trigger**: `workflow_dispatch`"
+    if receipt.get("source_issue") == ACCEPTANCE_ISSUE:
+        req_line = f"- **Trigger**: owner edit of #{ACCEPTANCE_ISSUE} on the exact main commit"
     lines = [
         f"### {badge} — Colab Lean 4.35.0 Native Build Receipt (`{run_id}`)",
         "",
@@ -672,10 +680,60 @@ def _write_outputs(kv: dict):
             f.write(f"{k}={v}\n")
 
 
+def final_request(event: dict) -> dict | None:
+    """Only a new, single, owner-authored command in the full queue's body."""
+    issue = event.get("issue") or {}
+    owner = ((event.get("repository") or {}).get("owner") or {}).get("id")
+    old = ((event.get("changes") or {}).get("body") or {}).get("from")
+    if (event.get("action") != "edited" or issue.get("number") != ACCEPTANCE_ISSUE
+            or not owner or (event.get("sender") or {}).get("id") != owner
+            or not isinstance(old, str) or issue.get("pull_request")):
+        return None
+    def commands(body):
+        return [line.split() for line in body.splitlines() if line.strip().startswith("/lean-final")]
+    lines = commands(issue.get("body") or "")
+    if len(lines) != 1 or lines[0] in commands(old):
+        return None
+    if len(lines[0]) != 3 or lines[0][0] != "/lean-final":
+        raise ValueError("Use one /lean-final line with the main SHA and theorem name")
+    _, sha, theorem = lines[0]
+    req = dict(ref=sha, targets=["CriticalEmbedding"], files=[], overlays=[], axioms=[theorem],
+               allow_top=True, runner="github")
+    if not re.fullmatch(r"[0-9a-f]{40}", sha) or check_build_policy(req):
+        raise ValueError("Expected the full main SHA and one unconditional theorem")
+    return req
+
+
+def require_current_main(repo, sha):
+    current = resolve_commit(repo, "origin/main")
+    _, head, _ = run_cmd(["git", "rev-parse", "HEAD"], cwd=repo, timeout=30)
+    if current != sha or head.strip() != sha:
+        raise RuntimeError("Final request, worker checkout and current origin/main must match")
+    return current
+
+
+def event_request(event, req, kind):
+    if kind == "issues":
+        if req != final_request(event) or req is None:
+            raise ValueError("Invalid acceptance request")
+    elif "CriticalEmbedding" in req["targets"]:
+        raise ValueError("Request final library acceptance through the owner edit of #217")
+
+
 def cmd_route(args):
     repo = Path(args.repo).resolve()
     cfg = load_config(repo)
-    if args.mode == "dispatch":
+    kind = os.environ.get("GITHUB_EVENT_NAME", "")
+    ev = {}
+    if kind == "issues":
+        ev = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+        req = final_request(ev)
+        if not req:
+            _write_outputs({"run": "false", "reason": "no new owner command"})
+            return
+        cid = 0
+        require_current_main(repo, req["ref"])
+    elif args.mode == "dispatch":
         req = {
             "ref": args.commit or "origin/main",
             "targets": [t.strip() for t in re.split(r"[\s,]+", args.targets or "") if t.strip()],
@@ -702,10 +760,13 @@ def cmd_route(args):
             _write_outputs({"run": "false", "reason": "not a build request"})
             return
 
+    event_request(ev, req, kind)
     try:
         resolved_sha = resolve_commit(repo, req["ref"])
         max_lines = max_target_lines(repo, resolved_sha, req)
     except Exception as e:
+        if kind == "issues":
+            raise
         if req.get("runner") == "github":
             if cid:
                 post_issue_comment(ISSUE_NUM, f"### ❌ FAIL — GitHub Actions Commit Resolution Error (`#issuecomment-{cid}`)\n\nCould not resolve ref `{req['ref']}`:\n```\n{str(e)[:800]}\n```")
@@ -749,13 +810,20 @@ def cmd_build(args):
     gh_run_id = os.environ.get("GITHUB_RUN_ID", "local")
     run_id = time.strftime("%Y%m%d-%H%M%S", time.gmtime()) + (f"-c{cid}" if cid else f"-gh{gh_run_id}")
     deadline = t0 + int(os.environ.get("GH_BUDGET_SEC", "2700"))
+    kind = os.environ.get("GITHUB_EVENT_NAME", "")
+    ev = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")) if kind == "issues" else {}
+    event_request(ev, req, kind)
+    final = kind == "issues"
+    if final:
+        if cid or req["ref"] != commit_sha:
+            raise ValueError("Final build spec differs from the original #217 request")
+        require_current_main(repo, commit_sha)
 
     policy_err = check_build_policy(req)
     if policy_err:
         if cid:
             post_issue_comment(ISSUE_NUM, f"### ⛔ REJECTED (Build Policy) — `#issuecomment-{cid}`\n\n{policy_err}")
-        print(f"REJECTED by policy: {policy_err}")
-        return
+        raise SystemExit(f"REJECTED by policy: {policy_err}")
 
     extra_paths = list(req.get("files") or []) + [ov["src"] for ov in (req.get("overlays") or [])]
     written, removed, root_prov = checkout_source_preserving_lake(repo, commit_sha, extra_paths=extra_paths)
@@ -767,7 +835,6 @@ def cmd_build(args):
 
     steps = []
     overall_ok = True
-    final = req.get("targets") == ["CriticalEmbedding"]
     compiled_inputs = {}
     temp_backups = []
     temp_created = []
@@ -810,7 +877,7 @@ def cmd_build(args):
                     data = p.read_bytes()
                     compiled_inputs[p.relative_to(repo).as_posix()] = {"bytes": len(data), "git_blob_sha": blob_sha(data)}
             cmd = "lake build " + " ".join(map(lake_target, safe_targets))
-            res = sh_budget(cmd, repo, deadline, timeout=2400)
+            res = sh_budget(cmd, repo, deadline, timeout=11100 if final else 2400)
             steps.append(res)
             if res["exit_code"] != 0:
                 overall_ok = False
@@ -848,7 +915,7 @@ def cmd_build(args):
                 lines.append(final_query(axioms[0]))
             qfile = Path("/tmp/gh_axiom_query.lean")
             qfile.write_text("\n".join(lines) + "\n", encoding="utf-8")
-            res = sh_budget("lake env lean /tmp/gh_axiom_query.lean", repo, deadline, timeout=300)
+            res = sh_budget("lake env lean /tmp/gh_axiom_query.lean", repo, deadline, timeout=900 if final else 300)
             steps.append(res)
             if res["exit_code"] != 0:
                 overall_ok = False
@@ -883,6 +950,11 @@ def cmd_build(args):
                 problem = "Expected the pinned Lean 4.35.0 release"
             elif sorry_hits:
                 problem = "Source scan failed"
+            if final and not problem:
+                try:
+                    require_current_main(repo, commit_sha)
+                except RuntimeError as exc:
+                    problem = str(exc)
             if problem:
                 steps.append({"cmd": "verify Lean evidence", "exit_code": 1,
                               "duration_sec": 0.0, "output": problem})
@@ -928,6 +1000,10 @@ def cmd_build(args):
         ),
     }
 
+    if final:
+        receipt.update(source_issue=ACCEPTANCE_ISSUE, reply_issue=ISSUE_NUM,
+                       sender_id=ev["sender"]["id"], trigger="issues.edited",
+                       run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"))
     log_url = publish_receipt_plumbing(repo, run_id, receipt)
     comment_body = format_issue_comment(run_id, receipt, log_url, cid)
     post_issue_comment(ISSUE_NUM, comment_body)
