@@ -51158,6 +51158,499 @@ theorem registered_axis_moment_price (u v : X) (degree m : ℕ)
 
 end JointAxisPrice
 
+section CommonKernelIntegral
+open Installation.NativeAccelerationJets Metric
+
+def registeredKernelChart (w : Pos) (z y : X) (t : X × X) : X × X :=
+  (z+(w:ℝ) • t.1,y+t.2)
+
+private theorem registered_kernel_chart_smooth (w : Pos) (z y : X) :
+    ContDiff ℝ ∞ (registeredKernelChart w z y) :=
+  (contDiff_const.add (contDiff_fst.const_smul (w:ℝ))).prodMk (contDiff_const.add contDiff_snd)
+
+private theorem registered_kernel_chart_zero (w : Pos) (z y : X) :
+    registeredKernelChart w z y 0 = (z,y) := by simp [registeredKernelChart]
+
+private theorem registered_kernel_unscale (w : Pos) (H : X × X → ℝ)
+    (reg : ∀ z y, ContDiffAt ℝ ∞ (H ∘ registeredKernelChart w z y) 0) : ContDiff ℝ ∞ H := by
+  apply contDiff_iff_contDiffAt.mpr
+  rintro ⟨z,y⟩
+  let T := fun p : X × X => ((w:ℝ)⁻¹ • (p.1-z),p.2-y)
+  have sm : ContDiff ℝ ∞ T :=
+    ((contDiff_fst.sub contDiff_const).const_smul _).prodMk (contDiff_snd.sub contDiff_const)
+  have atPoint : ContDiffAt ℝ ∞ (H ∘ registeredKernelChart w z y) (T (z,y)) := by
+    simpa [T] using reg z y
+  have same : (H ∘ registeredKernelChart w z y) ∘ T = H := by
+    funext p
+    simp [T,registeredKernelChart,smul_smul,w.property.ne'] <;> congr 2 <;> abel
+  have h : ContDiffAt ℝ ∞ ((H ∘ registeredKernelChart w z y) ∘ T) (z,y) :=
+    atPoint.comp (z,y) sm.contDiffAt
+  rwa [same] at h
+
+private theorem registered_kernel_slice (H : X × X → ℝ) (smooth : ContDiff ℝ ∞ H)
+    (w d : Pos) (fine : (d:ℝ) ≤ w) (k j : ℕ) (x y : X) :
+    let F := H ∘ registeredKernelChart w (x-(d:ℝ) • y) y
+    (w:ℝ)^k * ‖iteratedFDeriv ℝ k (fun t => H (t-(d:ℝ) • y,y)) x‖ ≤ ‖iteratedFDeriv ℝ k F 0‖ ∧
+    ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖ ≤
+      ‖iteratedFDeriv ℝ (j+k) F 0‖ := by
+  intro F
+  have sf : ContDiff ℝ ∞ F := smooth.comp (registered_kernel_chart_smooth _ _ _)
+  constructor
+  · let L₀ := ContinuousLinearMap.inl ℝ X X
+    have short : ‖L₀‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t => by simp [L₀])
+    let g := fun t : X => H (t-(d:ℝ) • y,y)
+    let f := fun t : X => g (x+t)
+    have shift : iteratedFDeriv ℝ k f 0 = iteratedFDeriv ℝ k g x := by
+      simpa only [add_zero] using iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=g) k x 0
+    have eq : (fun t => F (0+L₀ t)) =
+        f ∘ GlobalEmbedding.Continuation.slowDilation (w:ℝ) w.property.ne' := by
+      funext t
+      change _ = H ((x+(w:ℝ) • t)-(d:ℝ) • y,y)
+      simp only [zero_add]
+      change H (x-(d:ℝ) • y+(w:ℝ) • t,y+0) = _
+      rw [add_zero]
+      congr 2
+      abel
+    have bound := jointLinearPrice L₀ short F sf 0 0 k
+    rw [eq,GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation f (w:ℝ) w.property,
+      smul_zero,shift,map_zero,zero_add] at bound
+    exact bound
+  · let r₀ : Pos := ⟨(d:ℝ)/(w:ℝ),div_pos d.property w.property⟩
+    have small : (r₀:ℝ) ≤ 1 := (div_le_one w.property).mpr fine
+    let g := shiftedBanachSource (frozenSiteTensor H k) d x
+    have eq : shiftedBanachSource (frozenSiteTensor F k) r₀ 0 = fun t => g (y+t) := by
+      funext t
+      let b := x-(d:ℝ) • (y+t)
+      have same : (fun s : X => F (0-(r₀:ℝ) • t,s)) = fun s => H (b,y+s) := by
+        funext s
+        change H (x-(d:ℝ) • y+(w:ℝ) • (0-((d:ℝ)/(w:ℝ)) • t),y+s) = _
+        rw [zero_sub,smul_neg,smul_smul,mul_div_cancel₀ _ w.property.ne']
+        dsimp only [b]
+        rw [smul_add]
+        congr 2
+        abel
+      change iteratedFDeriv ℝ k (fun s => F (0-(r₀:ℝ) • t,s)) t =
+        iteratedFDeriv ℝ k (fun s => H (b,s)) (y+t)
+      rw [same]
+      exact iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=fun s => H (b,s)) k y t
+    have bound := movingSiteTensor_raw_bound F sf r₀ 0 0 k j
+    rw [eq,iteratedFDeriv_comp_add_left,add_zero,max_eq_left small,one_pow,one_mul,smul_zero,sub_zero] at bound
+    exact bound
+
+def registeredKernelIntegral (n : ℕ) (rate price : ℝ) : ℝ :=
+  ∫ y : CriticalEmbedding.E n, price * Real.exp (-(rate/2)*‖y‖^2)
+
+theorem registered_kernel_integrals (J N : ℕ) (d w : Pos) (fine : (d:ℝ) ≤ w)
+    (rate price : ℝ) (positive : 0 < rate) (nn : 0 ≤ price)
+    (H : X × X → ℝ) (paid : ∀ z y, RegisteredKernelJet (J+(N+n+1))
+      (H ∘ registeredKernelChart w z y) (price * Real.exp (-(rate/2)*‖y‖^2))) :
+    let center := registeredKernelIntegral n rate price
+    let mixed := ((N+n+1+1:ℕ):ℝ)*center
+    ContDiff ℝ ∞ H ∧ 0 ≤ center ∧ 0 ≤ mixed ∧
+    (∀ k ≤ J, ∀ x : X, (w:ℝ)^k *
+      (∫ y : X, ‖iteratedFDeriv ℝ k (fun t => H (t-(d:ℝ) • y,y)) x‖) ≤ center) ∧
+    ∀ k ≤ J, ∀ x : X, (∑ j ∈ Finset.range (N+n+1+1),
+      ∫ y, ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖) ≤ mixed := by
+  intro center mixed
+  have smooth := registered_kernel_unscale w H (fun z y => (paid z y).1)
+  have hc : 0 ≤ center := integral_nonneg (fun y => mul_nonneg nn (Real.exp_pos _).le)
+  have major := (integrable_floor_gaussian n (half_pos positive)).const_mul price
+  refine ⟨smooth,hc,mul_nonneg (Nat.cast_nonneg _) hc,?_,?_⟩
+  · intro k hk x
+    rw [← integral_const_mul]
+    refine integral_mono_of_nonneg (.of_forall (fun y => mul_nonneg
+      (pow_nonneg w.property.le _) (norm_nonneg _))) major (.of_forall ?_)
+    intro y
+    exact (registered_kernel_slice H smooth w d fine k 0 x y).1.trans
+      ((paid _ y).2 k (by omega))
+  · intro k hk x
+    have bound (j : ℕ) (hj : j ∈ Finset.range (N+n+1+1)) :
+        (∫ y, ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖) ≤ center := by
+      have low := Finset.mem_range.mp hj
+      refine integral_mono_of_nonneg (.of_forall (fun y => norm_nonneg _)) major (.of_forall ?_)
+      intro y
+      exact (registered_kernel_slice H smooth w d fine k j x y).2.trans
+        ((paid _ y).2 (j+k) (by omega))
+    exact (Finset.sum_le_sum bound).trans (by simp [mixed,nsmul_eq_mul])
+
+#print axioms registered_kernel_integrals
+
+set_option maxHeartbeats 12000000 in
+private theorem ReachedGaussianPartition.registered_common_profile
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (d : Pos) (θ : (R i.val).packet.commonBody) (τ : ℝ) (u v z y : X)
+    (hz : z ∈ (E₀.equation R i).domain) :
+    let χ := E₀.registeredKernelMask R i d τ z
+    let p := E₀.registeredCenterParameters R i a θ d z
+    let m := ((E₀.gaussian R order i).menu a).mark θ ((d:ℝ),z)
+    p.2.2.1 = m.damping ∧
+    -E₀.registeredCommonKernel R order i a z d θ τ y u v =
+      registeredJointProfile u v ((p,χ y,fderiv ℝ χ y),y) := by
+  intro χ p m
+  let P := (R i.val).packet
+  let field := P.original a
+  let shift := P.samplingRadius • (P.key a θ).val
+  let pt := (z,field.offset z+shift)
+  let ξ := m.frequency
+  let b := field.angular.right pt
+  let lift := registeredSlowColumn (site:=site) (owner i.val) z
+  let s := fun k => registeredGaugeSlope ξ (b k) (lift (b k)) (lift ξ)
+  have eq : m = P.sheetPolynomial a 1 pt (d:ℝ) := by
+    change P.sheetPolynomial a ((R i.val).ground.gate z) pt (d:ℝ) = _
+    rw [((R i.val).ground.plateau z (subset_closure hz)).eq_of_nhds]
+  have tuple : (m.frequency,m.damping,m.chirp,m.realCoeff 0,m.imagCoeff 0) =
+      field.gaussianParameters z shift := by
+    rw [eq]
+    exact P.sheetPolynomial_parameters a z shift (d:ℝ)
+  have same : p = ((d:ℝ),ξ,m.damping,m.chirp,lift (b 0),lift (b 1),s 0,s 1) := by
+    have freq : field.frequency pt = ξ := congrArg Prod.fst tuple.symm
+    change ((d:ℝ),field.frequency pt,(field.gaussianParameters z shift).2.1,
+      (field.gaussianParameters z shift).2.2.1,lift (b 0),lift (b 1),
+      registeredGaugeSlope (field.frequency pt) (b 0) (lift (b 0)) (lift (field.frequency pt)),
+      registeredGaugeSlope (field.frequency pt) (b 1) (lift (b 1)) (lift (field.frequency pt))) = _
+    rw [freq,← tuple]
+  have amp : ContDiff ℝ ∞ (materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)) :=
+    ((E₀.amplitude_data R).2.2.1 i).1
+  have sc : ContDiff ℝ ∞ χ := (amp.comp (contDiff_const.add (contDiff_id.const_smul (d:ℝ)))).mul
+    ((R i.val).ground.smoothCut.comp (contDiff_id.const_smul τ))
+  rw [same]
+  refine ⟨rfl,?_⟩
+  unfold ReachedGaussianPartition.registeredCommonKernel
+  rw [neg_neg]
+  exact registered_joint_profile_eq d ξ m.damping m.chirp (lift (b 0)) (lift (b 1))
+    (s 0) (s 1) χ sc u v y
+
+/-- The tail price uses only the order, observation pair, damping
+floor and prepaid parameter and mask bounds. -/
+def registeredCommonFee (J : ℕ) (u v : X) (rate A amp : ℝ) (positive : 0 < rate) : ℝ :=
+  let K := (registered_physical_cut_bound n (J+1)).choose
+  let B := registeredKernelMaskPrice (J+1) amp K
+  let C := max A (max B B)
+  let fee := (registered_joint_profile_tail u v rate C positive J).2.choose
+  (J.factorial:ℝ)*fee*(max C 1)^J
+
+set_option maxHeartbeats 15000000 in
+theorem ReachedGaussianPartition.registered_common_kernel_price
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (J : ℕ) (d w b : Pos) (fine : (d:ℝ) ≤ w) (coarse : (w:ℝ) ≤ b)
+    (bumps : E₀.PhysicalBumps R b) (cut : (R i.val).ground.cut = physicalGroundCutoff n)
+    (τ rate value A : ℝ) (width : τ ∈ Icc (0:ℝ) 1) (positive : 0 < rate)
+    (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
+    (u v : X) (paid : ∀ θ, ForcingJet J w (E₀.equation R i).domain (E₀.equation R i).domain
+      (E₀.registeredCenterParameters R i a θ d) A) :
+    let price := registeredCommonFee J u v rate A
+      (materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)) positive
+    0 < price ∧ ∀ θ, ∀ z ∈ (E₀.equation R i).domain, ∀ y : X,
+      RegisteredKernelJet J (fun t : X × X => -E₀.registeredCommonKernel R order i a
+        (z+(w:ℝ) • t.1) d θ τ (y+t.2) u v) (price * Real.exp (-(rate/2)*‖y‖^2)) := by
+  intro price
+  let K := (registered_physical_cut_bound n (J+1)).choose
+  have nn := (registered_physical_cut_bound n (J+1)).choose_spec.1
+  have cap := (registered_physical_cut_bound n (J+1)).choose_spec.2
+  let B := registeredKernelMaskPrice (J+1)
+    (materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)) K
+  let C := max A (max B B)
+  have smooth := (registered_joint_profile_tail u v rate C positive J).1
+  let fee := (registered_joint_profile_tail u v rate C positive J).2.choose
+  have fp : 0 < fee := (registered_joint_profile_tail u v rate C positive J).2.choose_spec.1
+  have tail := (registered_joint_profile_tail u v rate C positive J).2.choose_spec.2
+  have one : 0 < max C 1 := zero_lt_one.trans_le (le_max_right _ _)
+  refine ⟨show 0 < (J.factorial:ℝ)*fee*(max C 1)^J by positivity,?_⟩
+  intro θ z hz y
+  let χ := E₀.registeredKernelMask R i d τ
+  let P := E₀.registeredCenterParameters R i a θ d
+  let p := fun t : X × X =>
+    let x := z+(w:ℝ) • t.1
+    let s := y+t.2
+    (P x,χ x s,fderiv ℝ (χ x) s)
+  have hp : RegisteredKernelJet J p C :=
+    (E₀.registered_scaled_parameters R i a θ J d w b fine coarse bumps cut nn cap width z y hz (paid θ)).1
+  have damping : ∀ t : X, rate*‖t‖^2 ≤ (p 0).1.2.2.1 t t := by
+    have floor := ((R i.val).gaussian_mark_bounds
+      (materialChartPart (site.chart (owner i.val)) (E₀.part i))
+      (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1 order rate value early
+      a θ ⟨z,hz⟩ (d:ℝ)).1
+    change ∀ t : X, rate*‖t‖^2 ≤ (P (z+(w:ℝ) • (0:X))).2.2.1 t t
+    rw [smul_zero,add_zero]
+    dsimp only [P]
+    rw [(E₀.registered_common_profile R order i a d θ τ u v z y hz).1]
+    exact floor
+  have estimate := hp.profile y (registeredJointProfile u v) smooth fp.le
+    (fun bound => tail (p 0) bound damping y)
+  have «near» : ∀ᶠ t : X × X in 𝓝 0, z+(w:ℝ) • t.1 ∈ (E₀.equation R i).domain := by
+    have enter := (E₀.equation R i).openDomain.mem_nhds hz
+    have cont : Continuous (fun t : X × X => z+(w:ℝ) • t.1) :=
+      continuous_const.add (continuous_fst.const_smul _)
+    have enter' : ∀ᶠ t in 𝓝 (z+(w:ℝ) • (0:X)), t ∈ (E₀.equation R i).domain := by
+      rw [smul_zero,add_zero]
+      exact enter
+    exact (cont.continuousAt (x:=0)).eventually enter'
+  have same : (fun t : X × X => -E₀.registeredCommonKernel R order i a
+      (z+(w:ℝ) • t.1) d θ τ (y+t.2) u v) =ᶠ[𝓝 0]
+      (fun t => registeredJointProfile u v (p t,y+t.2)) := by
+    filter_upwards [«near»] with t ht
+    exact (E₀.registered_common_profile R order i a d θ τ u v _ _ ht).2
+  refine ⟨estimate.1.congr_of_eventuallyEq same,?_⟩
+  intro k hk
+  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
+  exact estimate.2 k hk
+
+#print axioms ReachedGaussianPartition.registered_common_kernel_price
+
+private theorem registered_kernel_vanish (c s : X → ℝ) (d : Pos) (A B : Y)
+    (L K : X →L[ℝ] Y) (ξ : StrongDual ℝ X) (y u v : X)
+    (hc : c =ᶠ[𝓝 y] (fun _ => 0)) (hs : s =ᶠ[𝓝 y] (fun _ => 0)) :
+    registeredGaugeCorrection (registeredGaugeProfile c s d A B L K)
+      (registeredGaugeProfile s (-c) d A B L K) ξ d y u v = 0 := by
+  have p : registeredGaugeProfile c s d A B L K =ᶠ[𝓝 y] (fun _ => 0) := by
+    filter_upwards [hc,hs] with w a b
+    simp [registeredGaugeProfile,a,b]
+  have q : registeredGaugeProfile s (-c) d A B L K =ᶠ[𝓝 y] (fun _ => 0) := by
+    filter_upwards [hc,hs] with w a b
+    simp [registeredGaugeProfile,a,b]
+  simp [registeredGaugeCorrection,registeredGaugeRow,p.fderiv_eq (𝕜:=ℝ),q.fderiv_eq (𝕜:=ℝ),
+    p.eq_of_nhds,q.eq_of_nhds]
+
+theorem ReachedGaussianPartition.registered_common_kernel_support
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (d : Pos) (τ : ℝ) (tp : 0 < τ) (flight : 2*(d:ℝ) ≤ τ*(E₀.width i.val/2))
+    (u v : X) (θ : (R i.val).packet.commonBody) (z y : X)
+    (live : E₀.registeredCommonKernel R order i a z d θ τ y u v ≠ 0) :
+    z ∈ closedBall (R i.val).center (E₀.width i.val) ∧ y ∈ closedBall (0:X) (2/τ) := by
+  let P := R i.val
+  let e := site.chart (owner i.val)
+  let m := ((E₀.gaussian R order i).menu a).mark θ ((d:ℝ),z)
+  let χ := E₀.registeredKernelMask R i d τ z
+  have hit : y ∈ tsupport χ := by
+    by_contra away
+    have zero : χ =ᶠ[𝓝 y] (fun _ => 0) := notMem_tsupport_iff_eventuallyEq.mp away
+    have dead (b : Bool) : registeredGaugeSignal m χ b =ᶠ[𝓝 y] (fun _ => 0) := by
+      filter_upwards [zero] with w hw
+      simp [registeredGaugeSignal,hw]
+    apply live
+    unfold ReachedGaussianPartition.registeredCommonKernel
+    exact neg_eq_zero.mpr (registered_kernel_vanish _ _ d _ _ _ _ _ y u v (dead false) (dead true))
+  let f := materialChartPart e (E₀.amplitude R i)
+  have mask : z+(d:ℝ) • y ∈ tsupport f := by
+    by_contra no
+    refine (notMem_tsupport_iff_eventuallyEq.mpr (show χ =ᶠ[𝓝 y] (fun _ => 0) from ?_)) hit
+    have sm : Continuous (fun t : X => z+(d:ℝ) • t) := continuous_const.add (continuous_const_smul _)
+    filter_upwards [(sm.continuousAt (x:=y)).eventually
+      (notMem_tsupport_iff_eventuallyEq.mp no)] with t ht
+    change f (z+(d:ℝ) • t) = 0 at ht
+    change f (z+(d:ℝ) • t) * _ = 0
+    rw [ht,zero_mul]
+  have cut : τ • y ∈ tsupport P.ground.cut := by
+    by_contra no
+    refine (notMem_tsupport_iff_eventuallyEq.mpr (show χ =ᶠ[𝓝 y] (fun _ => 0) from ?_)) hit
+    have sm : Continuous (fun t : X => τ • t) := continuous_const_smul _
+    filter_upwards [(sm.continuousAt (x:=y)).eventually
+      (notMem_tsupport_iff_eventuallyEq.mp no)] with t ht
+    change P.ground.cut (τ • t) = 0 at ht
+    change _ * P.ground.cut (τ • t) = 0
+    rw [ht,mul_zero]
+  have bound : ‖τ • y‖ ≤ 2 := by
+    simpa only [mem_closedBall,dist_zero_right] using P.ground.cutSupport cut
+  rw [norm_smul,Real.norm_eq_abs,abs_of_pos tp] at bound
+  have sz : ‖y‖ ≤ 2/τ := (le_div_iff₀ tp).mpr (by rwa [mul_comm])
+  have half : z+(d:ℝ) • y ∈ ball P.center (E₀.width i.val/2) := by
+    have same := ((E₀.amplitude_data R).1 i).2.2.1
+    have sub : tsupport (E₀.amplitude R i) ⊆ e.source := by
+      rw [same]
+      exact (E₀.subordinate i).trans inter_subset_left
+    rw [show tsupport f = e '' tsupport (E₀.amplitude R i) from materialChartPart_tsupport e _ sub,
+      same] at mask
+    obtain ⟨p,hp,eq⟩ := mask
+    rw [← eq]
+    exact (E₀.subordinate i hp).2
+  have reach : dist z (z+(d:ℝ) • y) ≤ E₀.width i.val/2 := by
+    rw [dist_comm,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos d.property]
+    apply (mul_le_mul_of_nonneg_left sz d.property.le).trans
+    rw [← mul_div_assoc,div_le_iff₀ tp,mul_comm (d:ℝ),mul_comm _ τ]
+    exact flight
+  refine ⟨mem_closedBall.mpr ?_,mem_closedBall.mpr (by rwa [dist_zero_right])⟩
+  exact (dist_triangle _ (z+(d:ℝ) • y) _).trans
+    ((add_le_add reach (mem_ball.mp half).le).trans (by rw [add_halves]))
+
+#print axioms ReachedGaussianPartition.registered_common_kernel_support
+
+theorem RegisteredKernelJet.mul {J : ℕ} {f g : X × X → ℝ} {A B : ℝ}
+    (hf : RegisteredKernelJet J f A) (hg : RegisteredKernelJet J g B) :
+    RegisteredKernelJet J (fun t => f t * g t) ((2:ℝ)^J*A*B) := by
+  have localJet {h : X × X → ℝ} {C : ℝ} (paid : RegisteredKernelJet J h C) :
+      ∃ U ∈ 𝓝 (0:X × X), JetBudget J ⟨1,one_pos⟩ U {0} h C := by
+    obtain ⟨U,nh,sm⟩ := paid.1.contDiffOn (m:=(J:ℕ∞ω)) (by simp) (by simp)
+    refine ⟨U,nh,sm,(norm_nonneg _).trans (paid.2 0 (Nat.zero_le _)),?_⟩
+    intro j hj t ht
+    obtain rfl := mem_singleton_iff.mp ht
+    change (1:ℝ)^j * _ ≤ _
+    rw [one_pow,one_mul]
+    exact paid.2 j hj
+  obtain ⟨U,hu,pu⟩ := localJet hf
+  obtain ⟨V,hv,pv⟩ := localJet hg
+  obtain ⟨O,sub,op,hit⟩ := mem_nhds_iff.mp (inter_mem hu hv)
+  have left : JetBudget J ⟨1,one_pos⟩ O {0} f A := ⟨pu.1.mono (sub.trans inter_subset_left),pu.2⟩
+  have right : JetBudget J ⟨1,one_pos⟩ O {0} g B := ⟨pv.1.mono (sub.trans inter_subset_right),pv.2⟩
+  have bound := JetBudget.smul op (singleton_subset_iff.mpr hit) left right
+  refine ⟨hf.1.mul hg.1,?_⟩
+  intro k hk
+  have t := bound.2.2 k hk 0 (mem_singleton _)
+  change (1:ℝ)^k * _ ≤ _ at t
+  rwa [one_pow,one_mul] at t
+
+theorem RegisteredKernelJet.sum {I : Type*} [Fintype I] {J : ℕ} (f : I → X × X → ℝ)
+    (weight : I → ℝ) (positive : ∀ j, 0 ≤ weight j) {A : ℝ}
+    (paid : ∀ j, RegisteredKernelJet J (f j) A) :
+    RegisteredKernelJet J (fun t => ∑ j, weight j * f j t) ((∑ j, weight j)*A) := by
+  let g := fun j => fun t => weight j • f j t
+  have smooth (j) : ContDiffAt ℝ ∞ (g j) 0 := (paid j).1.const_smul _
+  change RegisteredKernelJet J (fun t => ∑ j, g j t) _
+  refine ⟨ContDiffAt.sum (fun j _ => smooth j),?_⟩
+  intro k hk
+  have reg (j) : ContDiffAt ℝ k (f j) 0 := (paid j).1.of_le (by simp)
+  have eq : (fun t => ∑ j, g j t) = ∑ j, g j := by funext t; rw [Finset.sum_apply]
+  rw [eq,iteratedFDeriv_sum_apply (fun j _ => (smooth j).of_le (by simp)),Finset.sum_mul]
+  apply (norm_sum_le _ _).trans
+  apply Finset.sum_le_sum
+  intro j _
+  dsimp only [g]
+  rw [iteratedFDeriv_const_smul_apply' (reg j),norm_smul,Real.norm_eq_abs,abs_of_nonneg (positive j)]
+  exact mul_le_mul_of_nonneg_left ((paid j).2 k hk) (positive j)
+
+private theorem registered_mass_jet {J : ℕ} {w : Pos} {z : X} {mass : X → ℝ} {A : ℝ}
+    {O : Set X} (op : IsOpen O) (hz : z ∈ O) (paid : ForcingJet J w O O mass A)
+    (ρ : ℝ) (nn : 0 ≤ ρ) :
+    RegisteredKernelJet J (fun t : X × X => (-ρ) * mass (z+(w:ℝ) • t.1)) (ρ*A) := by
+  let f := fun t : X × X => mass (z+(w:ℝ) • t.1)
+  have initial : RegisteredKernelJet J f A := registered_scaled_center op hz paid
+  change RegisteredKernelJet J (fun t => (-ρ) • f t) _
+  refine ⟨initial.1.const_smul _,?_⟩
+  intro k hk
+  have reg : ContDiffAt ℝ k f 0 := initial.1.of_le (by simp)
+  rw [iteratedFDeriv_const_smul_apply' reg,norm_smul,Real.norm_eq_abs,abs_neg,abs_of_nonneg nn]
+  exact mul_le_mul_of_nonneg_left (initial.2 k hk) nn
+
+/-- The common angular rule has a single total weight, even with
+repeated atoms. The lattice Jacobian remains outside this continuum
+source, exactly as in registered_common_sheet. -/
+def ReachedGaussianPartition.registeredCommonSource
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (Q : OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (mass : X → ℝ) (d : Pos) (τ : ℝ) (u v : X) (p : X × X) : ℝ :=
+  ((R i.val).packet.density a:ℝ) * mass p.1 *
+    ∑ j, Q.weight j * E₀.registeredCommonKernel R order i a p.1 d (Q.point j) τ p.2 u v
+
+set_option maxHeartbeats 22000000 in
+theorem ReachedGaussianPartition.registered_common_integrals
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (J N : ℕ) (d w b : Pos) (fine : (d:ℝ) ≤ w) (coarse : (w:ℝ) ≤ b)
+    (bumps : E₀.PhysicalBumps R b) (cut : (R i.val).ground.cut = physicalGroundCutoff n)
+    (τ rate value A : ℝ) (tp : 0 < τ) (small : τ ≤ 1) (positive : 0 < rate)
+    (flight : 2*(d:ℝ) ≤ τ*(E₀.width i.val/2))
+    (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
+    (u v : X) (paid : ∀ θ, ForcingJet (J+(N+n+1)) w (E₀.equation R i).domain (E₀.equation R i).domain
+      (E₀.registeredCenterParameters R i a θ d) A) :
+    let fee := registeredCommonFee (J+(N+n+1)) u v rate A
+      (materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+(N+n+1)+1)) positive
+    0 < fee ∧ ∀ (Q : OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+      (mass : X → ℝ) (B : ℝ), ForcingJet (J+(N+n+1)) w (E₀.equation R i).domain
+        (E₀.equation R i).domain mass B →
+      let H₀ := E₀.registeredCommonSource R order i a Q mass d τ u v
+      let price := (2:ℝ)^(J+(N+n+1))*(((R i.val).packet.density a:ℝ)*B)*
+        ((E₀.gaussian R order i).law₀.real univ * fee)
+      let center := registeredKernelIntegral n rate price
+      let mixed := ((N+n+1+1:ℕ):ℝ)*center
+      ContDiff ℝ ∞ H₀ ∧
+      (∀ z ∉ closedBall (R i.val).center (E₀.width i.val), ∀ y, H₀ (z,y) = 0) ∧
+      (∀ y ∉ closedBall (0:X) (2/τ), ∀ z, H₀ (z,y) = 0) ∧
+      0 ≤ center ∧ 0 ≤ mixed ∧
+      (∀ k ≤ J, ∀ x : X, (w:ℝ)^k *
+        (∫ y : X, ‖iteratedFDeriv ℝ k (fun t => H₀ (t-(d:ℝ) • y,y)) x‖) ≤ center) ∧
+      ∀ k ≤ J, ∀ x : X, (∑ j ∈ Finset.range (N+n+1+1),
+        ∫ y, ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H₀ k) d x) y‖) ≤ mixed := by
+  let depth := J+(N+n+1)
+  intro fee
+  obtain ⟨fp,all⟩ := E₀.registered_common_kernel_price R order i a depth d w b fine coarse
+    bumps cut τ rate value A ⟨tp.le,small⟩ positive early u v paid
+  refine ⟨fp,?_⟩
+  intro Q mass B mp H₀ price center mixed
+  let ρ := ((R i.val).packet.density a:ℝ)
+  have nn : 0 ≤ ρ := ((R i.val).packet.density a).property
+  have pn : 0 ≤ price := mul_nonneg (mul_nonneg (by positivity) (mul_nonneg nn mp.budget.2.1))
+    (mul_nonneg measureReal_nonneg fp.le)
+  let K := closedBall (R i.val).center (E₀.width i.val)
+  let Z := closedBall (0:X) (2/τ)
+  have off (z y : X) (outside : ¬(z ∈ K ∧ y ∈ Z)) : H₀ (z,y) = 0 := by
+    dsimp only [H₀,ReachedGaussianPartition.registeredCommonSource]
+    apply mul_eq_zero_of_right
+    apply Finset.sum_eq_zero
+    intro j _
+    apply mul_eq_zero_of_right
+    by_contra live
+    exact outside (E₀.registered_common_kernel_support R order i a d τ tp flight u v (Q.point j) z y live)
+  have full (z y : X) : RegisteredKernelJet depth (H₀ ∘ registeredKernelChart w z y)
+      (price * Real.exp (-(rate/2)*‖y‖^2)) := by
+    by_cases hz : z ∈ K
+    · have entered : z ∈ (E₀.equation R i).domain := ((E₀.buffer i.val).2 hz).1
+      let f := fun j : Fin Q.count => fun t : X × X =>
+        -E₀.registeredCommonKernel R order i a (z+(w:ℝ) • t.1) d (Q.point j) τ (y+t.2) u v
+      have sum := RegisteredKernelJet.sum f Q.weight (fun j => (Q.positive j).le)
+        (fun j => all (Q.point j) z entered y)
+      have product := (registered_mass_jet (E₀.equation R i).openDomain entered mp ρ nn).mul sum
+      have eq : H₀ ∘ registeredKernelChart w z y = fun t : X × X =>
+          ((-ρ)*mass (z+(w:ℝ) • t.1)) * ∑ j, Q.weight j * f j t := by
+        funext t
+        simp only [H₀,ReachedGaussianPartition.registeredCommonSource,Function.comp_apply,
+          registeredKernelChart,f,ρ,mul_neg,Finset.sum_neg_distrib,neg_mul,neg_neg]
+      rw [eq]
+      rw [Q.mass] at product
+      simpa only [price,depth,ρ,mul_assoc] using product
+    · have zero : H₀ ∘ registeredKernelChart w z y =ᶠ[𝓝 0] (fun _ => 0) := by
+        have sm := (registered_kernel_chart_smooth w z y).continuous.fst
+        have here : (registeredKernelChart w z y 0).1 ∈ Kᶜ := by
+          rw [registered_kernel_chart_zero]
+          exact hz
+        filter_upwards [(sm.continuousAt (x:=0)).eventually
+          (isClosed_closedBall.isOpen_compl.mem_nhds here)] with t ht
+        exact off _ _ (fun h => ht h.1)
+      refine ⟨contDiffAt_const.congr_of_eventuallyEq zero,?_⟩
+      intro k hk
+      rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+      exact mul_nonneg pn (Real.exp_pos _).le
+  obtain ⟨smooth,hc,hm,slow,fast⟩ := registered_kernel_integrals J N d w fine rate price positive pn H₀ full
+  exact ⟨smooth,fun z hz y => off z y (fun h => hz h.1),fun y hy z => off z y (fun h => hy h.2),
+    hc,hm,slow,fast⟩
+
+#print axioms ReachedGaussianPartition.registered_common_integrals
+
+theorem ReachedGaussianPartition.registered_common_fine_flight
+    (i : ↥E₀.labels) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (b : Pos) (wide : 16*(b:ℝ) ≤ E₀.width i.val)
+    (coarse : Real.sqrt (site.amplitude^blockExponent stage) ≤ (b:ℝ)) :
+    let τ := site.amplitude^par.β
+    let d := Real.sqrt (site.amplitude^(blockExponent stage+2*par.β))
+    let w := Real.sqrt (site.amplitude^blockExponent stage)
+    0 < τ ∧ τ ≤ 1 ∧ d = w*τ ∧ d ≤ w ∧ 2*d ≤ τ*(E₀.width i.val/2) := by
+  intro τ d w
+  have tp : 0 < τ := Real.rpow_pos_of_pos site.positive _
+  have small : τ ≤ 1 := Real.rpow_le_one site.positive.le site.small par.beta_pos.le
+  have sq : site.amplitude^(2*par.β) = τ^2 := by
+    rw [show 2*par.β = par.β*(↑(2:ℕ):ℝ) by push_cast; ring,
+      Real.rpow_mul_natCast site.positive.le]
+  have eq : d = w*τ := by
+    dsimp only [d,w]
+    rw [Real.rpow_add site.positive,sq,Real.sqrt_mul (Real.rpow_nonneg site.positive.le _),
+      Real.sqrt_sq tp.le]
+  have bound : 2*w ≤ E₀.width i.val/2 := by dsimp only [w]; linarith [b.property]
+  refine ⟨tp,small,eq,?_,?_⟩
+  · rw [eq]
+    exact mul_le_of_le_one_right (Real.sqrt_nonneg _) small
+  · rw [eq,← mul_assoc,mul_comm (2*w)]
+    exact mul_le_mul_of_nonneg_left bound tp.le
+
+#print axioms ReachedGaussianPartition.registered_common_fine_flight
+end CommonKernelIntegral
+
 section ActualAngularError
 
 open Metric Installation.FirstJetClass
