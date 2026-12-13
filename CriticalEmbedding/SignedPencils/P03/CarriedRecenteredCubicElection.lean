@@ -36,6 +36,7 @@ open scoped InnerProductSpace BigOperators Classical ContDiff Topology TensorPro
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
+set_option Elab.async false
 set_option maxHeartbeats 6500000
 set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 4096
@@ -97,7 +98,7 @@ private theorem exists_local_unit_stress_of_surjective
       simp only [τ,dif_pos hy]
     exact (continuousAt_congr he).2
       ((normalizedStressGraph_smooth B (C x) hpiv σ hσ).continuousAt.comp
-        (hx.prodMk (continuousAt_const (y := σ))))
+        (f := fun y => (C y,σ)) (x := x) (hx.prodMk (continuousAt_const (y := σ))))
 
 set_option maxHeartbeats 1200000 in
 /-- With both original signed rows available at every nonzero stress, either
@@ -265,8 +266,8 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-      let A' := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
-      let Ψ := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
+      let A' : OldLine n → M × ℝ → Eu 4 →L[ℝ] Eu d := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
+      let Ψ : (OldLine n → Eu 4 →L[ℝ] Eu d) → M × ℝ → OldLine n → Eu 4 →L[ℝ] Eu d := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
       ∃ hn' : ∀ t j v, A' j t v∈normalSpace (I:=IM n) P t.1,
       ∃ hΨ : ∀ b t j v, Ψ b t j v∈normalSpace (I:=IM n) P t.1,
       (∀ t j, Ψ 0 t j=A' j t) ∧
@@ -304,7 +305,7 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
       ∀ y : Eu n, let x := initial.point y
       x∈(extChartAt (IM n) (center:M)).target → ∀ hs : pulse x∈Icc lo hi,
-      let mark := registeredPhysicalPaidMark «D» raw (inv x) (initial.scale:ℝ) ⟨pulse x,hs⟩
+      let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (inv x) (initial.scale:ℝ) (⟨pulse x,hs⟩ : Icc lo hi)
       let lift := Exists.choose (nativeClosedAngleMark_onto mark)
       lift∈atlas.core i →
       let a := nativeLiftCoordinates (I:=IM n) (center:M) lift
@@ -499,8 +500,8 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-      let A' := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
-      let Ψ := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
+      let A' : OldLine n → M × ℝ → Eu 4 →L[ℝ] Eu d := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
+      let Ψ : (OldLine n → Eu 4 →L[ℝ] Eu d) → M × ℝ → OldLine n → Eu 4 →L[ℝ] Eu d := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
       ∃ hn' : ∀ t j v, A' j t v∈normalSpace (I:=IM n) P t.1,
       ∃ hΨ : ∀ b t j v, Ψ b t j v∈normalSpace (I:=IM n) P t.1,
       (∀ t j, Ψ 0 t j=A' j t) ∧
@@ -548,8 +549,8 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       ∀ (obs : Set (Eu n)), IsCompact obs → ∀ p₀ : obs,
       (∀ y : obs, initial.point y ∈ (extChartAt (IM n) (center:M)).target) →
       ∀ admissible : ∀ y : obs, pulse (initial.point y) ∈ Icc lo hi,
-      (∀ y : obs, let mark := registeredPhysicalPaidMark «D» raw (slow y).1 (initial.scale:ℝ)
-          ⟨pulse (initial.point y),admissible y⟩
+      (∀ y : obs, let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (slow y).1 (initial.scale:ℝ)
+          (⟨pulse (initial.point y),admissible y⟩ : Icc lo hi)
         Exists.choose (nativeClosedAngleMark_onto mark) ∈ atlas.core i) →
       (∀ y : obs, ∀ᶠ v in 𝓝 (0,(y:Eu n)), ContDiffAt ℝ ∞ shape v ∧ ContDiffAt ℝ ∞ jet v) →
       ∀ (stressMetric : Tensor ≃L[ℝ] StrongDual ℝ Tensor),
@@ -595,8 +596,8 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       ∃ plus minus : CoordinatedReferenceCubicMarkRows (Y := Eu (d-n)) («IM» := IM n) n
         P Prod.fst R cutoff ref square shape jet y,
         plus.stress = σ ∧ minus.stress = σ ∧ plus.sign = 1 ∧ minus.sign = -1 := by
-    let mark := registeredPhysicalPaidMark «D» raw (slow y).1 (initial.scale:ℝ)
-      ⟨pulse (initial.point y),admissible y⟩
+    let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (slow y).1 (initial.scale:ℝ)
+      (⟨pulse (initial.point y),admissible y⟩ : Icc lo hi)
     let a := nativeLiftCoordinates (I := IM n) (center:M) (Exists.choose (nativeClosedAngleMark_onto mark))
     have angle : nativeFiniteTorusAngles a = physicalTorusPhase phase (initial.scale:ℝ) (y:Eu n) :=
       congrArg (fun t : PaidMark n M lo hi => t.2.1) (Exists.choose_spec (nativeClosedAngleMark_onto mark))
