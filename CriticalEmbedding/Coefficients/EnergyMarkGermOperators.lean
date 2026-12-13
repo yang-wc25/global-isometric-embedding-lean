@@ -29,6 +29,114 @@ set_option Elab.async false
 set_option synthInstance.maxHeartbeats 160000
 set_option maxRecDepth 8192
 
+section GermBoxes
+
+open NormalGermChainCarriers ResidualHomologyPatch NormalHomologyCostalk
+  FlagStarRows.ClosedIncidence
+
+variable {P Y : Type}
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+  {F : P → Y} {a : P} {U O : Set P}
+
+private def boxAtFailure {D₀ : Set P} {p : P} (H : ResidualCoordinates F p D₀)
+    (good : ∀ q∈H.chart.source,q∈U ↔ (H.chart q).2≠0)
+    (op : IsOpen O) (sub : O ⊆ H.chart.source) (ha : a ∈ O) (bad : a ∉ U) :
+    Centered F a U O := by
+  have zero : (H.chart a).2 = 0 := by
+    by_contra ne
+    exact bad ((good a (sub ha)).mpr ne)
+  exact centeredIn H good O op sub ⟨a,sub ha,zero⟩ ha
+
+variable {B W : Type} [TopologicalSpace B] [TopologicalSpace W]
+  (S : Centered F a U O) (r : RadiusPair S.coord)
+
+/-- The two subtype projections forget the failure and then the rectangle. -/
+private abbrev boxFailures := {v : (neighborhood S.coord r).val // v.val ∉ U}
+
+private def readFailureBox (read : W → B) (record : P → W)
+    (cr : Continuous read) (cm : ContinuousOn record O) : C(boxFailures S r,B) where
+  toFun v := read (record v.val.val)
+  continuous_toFun := cr.comp (cm.comp_continuous
+    (continuous_subtype_val.comp continuous_subtype_val)
+    (fun v => S.coord.source_le v.val.property.1))
+
+private def boxFailureCenter (bad : a ∉ U) : boxFailures S r :=
+  ⟨⟨a,mem_of_mem_nhds (neighborhood S.coord r).property⟩,bad⟩
+
+private theorem readFailureBox_hit {I : Type} (read : W → B) (record : P → W)
+    (cr : Continuous read) (cm : ContinuousOn record O)
+    (hit : P → B → Prop)
+    (records : ∀ p ∈ O, ∀ t, hit p t → read (record p) = t)
+    (v : boxFailures S r) (test : I → Prop) (bad : ¬ ∀ i, test i)
+    (failure : (∃ t, hit v.val.val t) ↔ ∃ i, ¬ test i) :
+    hit v.val.val (readFailureBox S r read record cr cm v) := by
+  obtain ⟨t,ht⟩ := failure.mpr (not_forall.mp bad)
+  exact Eq.mpr (congrArg (hit v.val.val) (records v.val.val (S.coord.source_le v.val.property.1) t ht)) ht
+
+private theorem readFailureBox_center (read : W → B) (record : P → W)
+    (cr : Continuous read) (cm : ContinuousOn record O) (bad : a ∉ U)
+    (t : B) (eq : read (record a) = t) :
+    readFailureBox S r read record cr cm (boxFailureCenter S r bad) = t := eq
+
+private theorem preimage_at_record {X : Type} [TopologicalSpace X]
+    (record : C(X,B)) (x : X) (t : B) (region : Set B)
+    (eq : record x = t) (member : t ∈ region) : x ∈ record ⁻¹' region :=
+  show record x ∈ region from eq.symm ▸ member
+
+end GermBoxes
+
+section GermSheet
+
+open CategoryTheory IntegralOrientationCover SignedNormalCharts NormalHomologyCostalk CostalkMapGerms
+open ResidualHomologyPatch LocalRelativeHomology OriginalNormalProductComparison
+open SignedNormalChainComparison NormalGermChainCarriers FlagStarRows.ClosedIncidence
+open NormalSheetTransition
+
+variable {B : Type} [TopologicalSpace B] {I : Type} {L : B → Type} [∀ b,AddCommGroup (L b)]
+  (A : IntegralOrientationCover.Atlas (ι := I) L) (i j : I) (b : B) (onBoth : b∈A.domain i∩A.domain j)
+
+variable {P Q Y Z : Type}
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  {F : P → Y} {G : Q → Z} {p : P} {q : Q} {O : Set P} {O' : Set Q}
+  (H : ResidualCoordinates F p O) (J : ResidualCoordinates G q O') {U : Set P} {V : Set Q}
+  (good : ∀ v∈H.chart.source,v∈U ↔ (H.chart v).2≠0)
+  (other : ∀ v∈J.chart.source,v∈V ↔ (J.chart v).2≠0) (f : CostalkMapGerms.Germ U V p q)
+  (c : ℕ) (pos : 0<c) (dY : Module.finrank ℝ Y=c) (dZ : Module.finrank ℝ Z=c)
+  (target : RadiusPair J) (N : Neighborhood p)
+
+local notation "src" => carrier H J f target N
+
+variable (μ₀ : C(TopCat.of {v : (neighborhood H (carrier H J f target N)).val // v.val∉U},B))
+  (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
+
+local notation "sheets" => NormalSheetTransition.atlas A i j b onBoth μ₀
+local notation "d₀" => deck sheets i
+local notation "χ₀" => NormalSheetTransition.leftSheet A i j b onBoth μ₀
+local notation "ψ₀" => NormalSheetTransition.rightSheet A i j b onBoth μ₀
+local notation "rootMap" => NormalSheetTransition.baseMap A i j b onBoth μ₀
+local notation "π" => rootMap ≫ sourceBase H J f target N
+local notation "π'" => rootMap ≫ targetBase H J f target N
+local notation "πfix" => (fun y : Sheets sheets i => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
+local notation "πfix'" => (fun y : Sheets sheets i => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
+
+/-- The result type keeps both projections of the actual pullback cover.
+Its parameters are residual charts, before selecting a material model. -/
+private abbrev sheetComparisonType :=
+    Comparison (move (actualMap H J f target N)
+      (fromClass H good d₀ χ₀ (flip_chart sheets i) c pos dY src π πfix (ξ ((A.read i b).symm 1))))
+      (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1)))
+
+private def compareOnSheet (naturality : ∀ w,f.push c (ξ w)=ξ' w) :
+    sheetComparisonType A i j b onBoth H J good other f c pos dY dZ target N μ₀ ξ ξ' :=
+  NormalSheetTransition.originalComparison A i j b onBoth H J good other f
+    c pos dY dZ target N μ₀ ξ ξ' naturality
+
+end GermSheet
+
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -141,47 +249,54 @@ variable (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := �
     normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (H : patch a u)
 local notation "Par" => (EnergyTangentProduct (Subtype.val a) × Pol)
 
-def atParameter (p : Par) (inH : p∈H.domain) (bad : p∉good a) :=
-  centeredIn H.coord H.good H.domain H.opens H.inside ((ch a u H).point p (H.inside inH) bad) inH
+def atParameter (p : Par) (inH : p∈H.domain) (bad : p∉good a) :
+    Centered H.germ.residual p (good a) H.domain :=
+  boxAtFailure H.coord H.good H.opens H.inside inH bad
 
 local notation "atP" => atParameter (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
 def markOnBox (p : Par) (inH : p∈H.domain) (bad : p∉good a) (i : RadiusPair (atP p inH bad).coord) :
-    C({v : (neighborhood (atP p inH bad).coord i).val // v.val∉good a},Mk) where
-  toFun v := chartMark A₀ H.basis H.idx.pivot (H.germ.mark v.val.val)
-  continuous_toFun := (chartMark_continuous A₀ H.basis H.idx.pivot).comp
-    (H.mark_smooth.continuousOn.comp_continuous (continuous_subtype_val.comp continuous_subtype_val)
-      (fun v => (atP p inH bad).coord.source_le v.val.property.1))
+    C({v : (neighborhood (atP p inH bad).coord i).val // v.val∉good a},Mk) :=
+  readFailureBox (atP p inH bad) i (chartMark A₀ H.basis H.idx.pivot) H.germ.mark
+    (chartMark_continuous A₀ H.basis H.idx.pivot) H.mark_smooth.continuousOn
 
 /-- Each mark in the source cover is a root for the original matrix
 there. The local section is defined on the full original zero locus. -/
 theorem markOnBox_hit (p : Par) (inH : p∈H.domain) (bad : p∉good a) (i : RadiusPair (atP p inH bad).coord)
     (v : {v : (neighborhood (atP p inH bad).coord i).val // v.val∉good a}) :
     AtHit (energyHemisphereFamily R a.val v.val.val.1) v.val.val.2
-      (markOnBox (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H p inH bad i v) := by
-  have someRoot : ∃ α : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val v.val.val.1) v.val.val.2 α) := by
-    by_contra! none
-    exact v.property none
-  obtain ⟨t,ht⟩ := (fullEnergy_failure_iff (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c H.basis
-    (energyHemisphereFamily R a.val v.val.val.1) v.val.val.2).mpr someRoot
-  have eq := H.records v.val.val ((atP p inH bad).coord.source_le v.val.property.1) t ht
-  change AtHit _ _ (chartMark A₀ H.basis H.idx.pivot (H.germ.mark v.val.val))
-  rw [eq]
-  exact ht
+      (markOnBox (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H p inH bad i v) :=
+  readFailureBox_hit (atP p inH bad) i (chartMark A₀ H.basis H.idx.pivot) H.germ.mark
+    (chartMark_continuous A₀ H.basis H.idx.pivot) H.mark_smooth.continuousOn
+    (fun q t => AtHit (energyHemisphereFamily R a.val q.1) q.2 t) H.records v
+    (fun α : Angles => Surjective (compAt (energyHemisphereFamily R a.val v.val.val.1) v.val.val.2 α))
+    v.property
+    (fullEnergy_failure_iff (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c H.basis
+      (energyHemisphereFamily R a.val v.val.val.1) v.val.val.2)
 
 def centerInBox (p : Par) (inH : p∈H.domain) (bad : p∉good a) (i : RadiusPair (atP p inH bad).coord) :
     {v : (neighborhood (atP p inH bad).coord i).val // v.val∉good a} :=
-  ⟨⟨p,mem_of_mem_nhds (neighborhood (atP p inH bad).coord i).property⟩,bad⟩
+  boxFailureCenter (atP p inH bad) i bad
 
 theorem markOnBox_center (p : Par) (inH : p∈H.domain) (bad : p∉good a) (i : RadiusPair (atP p inH bad).coord)
     (μ : Mk) (hit : AtHit (energyHemisphereFamily R a.val p.1) p.2 μ) :
     markOnBox (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H p inH bad i
       (centerInBox (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u H p inH bad i)=μ :=
-  H.records p inH μ hit
+  readFailureBox_center (atP p inH bad) i (chartMark A₀ H.basis H.idx.pivot) H.germ.mark
+    (chartMark_continuous A₀ H.basis H.idx.pivot) H.mark_smooth.continuousOn bad μ (H.records p inH μ hit)
 
 end EnergyOrientationPatch
 
 open NormalSheetTransition SignedNormalCharts
+
+include hR hf hs in
+private theorem marked_energy_failures (u₁ u₂ : Pol) (H : patch a₁ u₁) (J₀ : patch a₂ u₂)
+    (p : P₁) (hp : p∈dom) (h₁ : p∈H.domain) (h₂ : φ p∈J₀.domain)
+    (μ : Mk) (hit : AtHit (energyHemisphereFamily R a₁.val p.1) p.2 μ) :
+    p∉good a₁ ∧ φ p∉good a₂ := by
+  obtain ⟨bad,bad',_⟩ := energy_patch_costalk_change (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
+    hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit
+  exact ⟨bad,bad'⟩
 
 variable (u₁ u₂ : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
     normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
@@ -190,8 +305,10 @@ variable (u₁ u₂ : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,Cr
 
 local notation "compatible" => energy_patch_costalk_change (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
   hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit
-local notation "bad₁" => Exists.choose compatible
-local notation "bad₂" => Exists.choose (Exists.choose_spec compatible)
+local notation "failed" => marked_energy_failures (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
+  hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit
+local notation "bad₁" => And.left failed
+local notation "bad₂" => And.right failed
 local notation "hit₂" => hemisphere_hit (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂ p hp μ hit
 local notation "S" => EnergyOrientationPatch.atParameter (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₁ u₁ H p h₁ bad₁
 local notation "T" => EnergyOrientationPatch.atParameter (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₂ u₂ J₀ (φ p) h₂ bad₂
@@ -218,17 +335,17 @@ variable (i j : Mk) (inside : μ∈(orient).domain i∩(orient).domain j)
 domain is the actual double cover pulled back by the physical root map.
 Both transitions act before passing to homology. -/
 def energy_marked_sheet_comparison :=
-  NormalSheetTransition.originalComparison orient i j μ inside (S).coord (T).coord (S).good (T).good φ₀
+  compareOnSheet orient i j μ inside (S).coord (T).coord (S).good (T).good φ₀
     cDim (marked_operator_codimension n) H.dim J₀.dim target N μ₀ ξ₁ ξ₂ (compatible).choose_spec.choose_spec
 
 /-- The open sign domain used by the chain comparison contains the
 specified original parameter, including when the two readings have
 opposite signs there. -/
-theorem energy_sheet_domain_center : ctr ∈ μ₀ ⁻¹' window orient i j μ inside := by
-  change μ₀ ctr ∈ window orient i j μ inside
-  rw [EnergyOrientationPatch.markOnBox_center (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₁ u₁
-    H p h₁ bad₁ idx μ hit]
-  exact window_center orient i j μ inside
+theorem energy_sheet_domain_center : ctr ∈ μ₀ ⁻¹' window orient i j μ inside :=
+  preimage_at_record μ₀ ctr μ (window orient i j μ inside)
+    (EnergyOrientationPatch.markOnBox_center (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₁ u₁
+      H p h₁ bad₁ idx μ hit)
+    (window_center orient i j μ inside)
 
 #print axioms EnergyOrientationPatch.markOnBox_hit
 #print axioms energy_marked_sheet_comparison
