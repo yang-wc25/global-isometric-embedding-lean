@@ -81487,6 +81487,63 @@ theorem exists_registered_rotating_window
   · exact registered_pair_extend result.2 sample
       (fun z hz out => (vanish z hz out).mono fun _ eq => congrArg Prod.snd eq)
 
+/-- Read the native estimate at the square of the Gaussian width.
+An affine phase in a neighborhood of each measured point suffices,
+and both physical fields have the same cubic charge. -/
+theorem registered_affine_native_packets
+    {κ : Type*} [DecidableEq κ] (l : κ) (h : ℤ) (hp : 0 < h) (hi : h ≤ 4)
+    (φ : κ → X → ℝ) (wave : κ → ℝ) (g : ℕ) (v : Pos) (small : (v:ℝ) ≤ 1)
+    (clock : (h:ℝ)*(v:ℝ)^2 = 2*wave l)
+    (ξ : StrongDual ℝ X) (center : X) {Ω Z sample : Set X}
+    (regular : ContDiffOn ℝ ∞ (φ l) Ω)
+    (affine : ∀ z ∈ Z, φ l =ᶠ[𝓝 z] fun x ↦ ξ (x-center))
+    (e : OpenPartialHomeomorph M X) (P : QuarticModeField n M)
+    (δ seed unit : ℝ) (inside : δ ≤ wave l) (nn : 0 ≤ seed*unit)
+    (native : ∀ (d₀ : Pos) (C₀ : ℝ), (d₀:ℝ) ≤ v →
+      ForcingJet (g+1) d₀ Ω Z (materialIntegerPhase (Finsupp.single l h) φ wave) C₀ →
+      let cost := registeredRotationFee g C₀ (seed*unit/(v:ℝ))
+      let fee := (max 1 (δ/(d₀:ℝ)))^g * (cost/(d₀:ℝ))
+      ∀ z ∈ sample, NativePacketBound e z g δ P.realField fee ∧
+        NativePacketBound e z g δ P.imagField fee) :
+    let p := (max 1 ‖(2:ℝ) • ξ‖)^(g+1)
+    let osc := ‖Complex.ofRealCLM‖*p + (2:ℝ)^(g+1)*p*‖Complex.I‖
+    ∃ fee : ℝ, 0 ≤ fee ∧ (v:ℝ)^3*fee ≤ seed*((2:ℝ)^g * registeredRotationFee g osc unit) ∧
+      ∀ z ∈ sample, NativePacketBound e z g δ P.realField fee ∧
+        NativePacketBound e z g δ P.imagField fee := by
+  intro p osc
+  let d₀ : Pos := ⟨(v:ℝ)^2,pow_pos v.property 2⟩
+  have narrow : (d₀:ℝ) ≤ v := by
+    change (v:ℝ)^2 ≤ v
+    rw [sq]
+    exact mul_le_of_le_one_right v.property.le small
+  have h₄ : (h:ℝ) ≤ 4 := by exact_mod_cast hi
+  have width : δ ≤ 2*(d₀:ℝ) := by
+    change δ ≤ 2*(v:ℝ)^2
+    linarith only [inside,clock,mul_le_mul_of_nonneg_right h₄ (sq_nonneg (v:ℝ))]
+  have oscJet := ForcingJet.harmonic_affine_carrier l h hp φ wave (g+1) d₀ clock ξ center
+    regular affine
+  have nop : 0 ≤ osc := oscJet.budget.2.1
+  let charge := registeredRotationFee g osc (seed*unit/(v:ℝ))
+  have nc : 0 ≤ charge := by
+    have env := div_nonneg nn v.property.le
+    unfold charge registeredRotationFee
+    positivity
+  have left : 0 ≤ max 1 (δ/(d₀:ℝ)) := zero_le_one.trans (le_max_left _ _)
+  have right : max 1 (δ/(d₀:ℝ)) ≤ 2 :=
+    max_le (by norm_num) ((div_le_iff₀ d₀.property).2 width)
+  refine ⟨(max 1 (δ/(d₀:ℝ)))^g * (charge/(d₀:ℝ)),
+    mul_nonneg (pow_nonneg left _) (div_nonneg nc d₀.property.le),?_,
+    native d₀ osc narrow oscJet⟩
+  apply (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ left right g) (div_nonneg nc d₀.property.le))
+    (pow_nonneg v.property.le 3)).trans
+  apply le_of_eq
+  dsimp only [charge,d₀,registeredRotationFee]
+  field_simp [v.property.ne']
+  <;> ring
+
+#print axioms registered_affine_native_packets
+
 #print axioms exists_registered_rotating_window
 
 end CriticalEmbedding.Convergence
