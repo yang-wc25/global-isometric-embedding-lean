@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSchurPersistence
-import CriticalEmbedding.Coefficients.NativeMaterialSchurRows
+import CriticalEmbedding.Coefficients.NativeSingleGroupSchur
 
 /-! The same continued high direction remains Schur-regular for both the normalized direction plane and the varying register. -/
 
@@ -141,74 +140,11 @@ variable {b P}
 set_option maxHeartbeats 4200000 in
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 120000 in
-/-- Continue a finite collection of tangent axes spanning the requested
-plane at the center. At a later point membership of the axes in the
-allowed plane suffices, including at jumps of the register dimension. -/
-private theorem one_group_schur_window (L : P.RawSignedProgram b q a ha imm F) (j : G)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
-    {J : Type*} (T : Z → Submodule ℝ Cov) (axes : Z → J → Cov)
-    (belongs : ∀ w i,axes w i∈T w) (sm : ∀ i,ContDiffOn ℝ ∞ (fun w => axes w i) L.region)
-    (full : Submodule.span ℝ (range (fun i => (⟨axes center₀ i,belongs center₀ i⟩ : T center₀)))=⊤)
-    (atCenter : Surjective (intrinsicTerminalSchur (Forms b P (MarkAt q a)) (T center₀) C₀ (L.u j center₀))) :
-    ∃ O : Set Z,IsOpen O ∧ center₀∈O ∧ O⊆L.region ∧ ∀ w∈O,∃ hx : w.1∈P.rawSource,
-      Surjective (intrinsicTerminalSchur (W_at w) (T w) (C_at w hx) (L.u j w)) := by
-  classical
-  let c : Z := center₀
-  let ux := L.u j
-  have hx (w : Z) (hw : w∈L.region) : w.1∈P.rawSource := (L.physical w hw).choose
-  have group (w : Z) (hw : w∈L.region) := (L.physical w hw).choose_spec.1.2.2 j
-  refine Exists.elim (P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite) ?_
-  intro A cert
-  have read := cert.2.2.1
-  let op (w : Z) := A (w.1.1,w.1.2) (ux w)
-  have opKer (w : Z) (hw : w∈L.region) :=
-    (read w.1.1 w.1.2 (hx w hw) (ux w)).1
-  have sop := schurAxisSmooth (U := L.region) (u := ux) A cert.1 hx (L.smooth j).1
-  have rank (w : Z) (hw : w∈L.region) :=
-    (congrArg (fun K : Submodule ℝ Cov => finrank ℝ K) (opKer w hw)).trans (group w hw).2.2.2.1
-  let κ := Fin (finrank ℝ (op c).ker)
-  let axisOp (w : Z) (h : J) := A (w.1.1,w.1.2) (axes w h)
-  let pairing := coefficientPair (C₀).ker
-  have rows (w : Z) (hw : w∈L.region) (r : Module.Basis κ ℝ (op w).ker) :=
-    P.movingSchurRows b q a ha w.1.1 w.1.2 (hx w hw) imm w.2 sign plane pivot
-      (fun i => L.u i w) (fun i => L.right i w) (fun i => L.left i w)
-      (L.physical w hw).choose_spec.1 j (T w) (axes w) (belongs w)
-      (A (w.1.1,w.1.2)) (read w.1.1 w.1.2 (hx w hw)) r
-  have central (r : Module.Basis κ ℝ (op c).ker) :=
-    (rows c L.center r).1 atCenter full
-  have constDim (w : Z) (hw : w ∈ L.region) :=
-    (rank w hw).trans (rank c L.center).symm
-  have along := fun h : J => schurAxisSmooth (U := L.region) (u := fun w => axes w h) A cert.1 hx (sm h)
-  have frameSmooth := (L.smooth j).2.2
-  have nearSpace := schur_columns_near («ι» := Fin 96) (J := J)
-    (K := CubicKernelCoordinates (C₀).ker) op L.region L.opened c L.center
-  have nearSmooth := nearSpace sop
-  have nearRank := nearSmooth constDim
-  have nearAxes := nearRank axisOp along
-  have nearFrame := nearAxes (L.left j) frameSmooth
-  have nearPair := nearFrame pairing
-  have window := nearPair central
-  let M₁ := fun w : Z => ∃ hw : w.1∈P.rawSource,
-    Surjective (intrinsicTerminalSchur (W_at w) (T w) (C_at w hw) (L.u j w))
-  have pass (w : Z) (hw : w∈L.region) (r : Module.Basis κ ℝ (op w).ker)
-      (top : Submodule.span ℝ (range (fun h i k =>
-        pairing (axisOp w h (r k : Cov)) (L.left j w i)))=⊤) : M₁ w := by
-    have law := rows w hw r
-    have surj := law.2 top
-    exact Exists.intro (hx w hw) surj
-  have result := schurWindow_map window M₁ pass
-  exact result
-
-set_option maxHeartbeats 4200000 in
-set_option synthInstance.maxSize 4096 in
-set_option synthInstance.maxHeartbeats 120000 in
 /-- On one open set about the original tested stress the complete
 projective and registered Schur differentials at every previously
 chosen direction are onto for the actual varying compression. -/
 theorem MaterialKernelPatch.RawSignedProgram.regular_schur_window
-    (L : P.RawSignedProgram b q a ha imm F)
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) :
