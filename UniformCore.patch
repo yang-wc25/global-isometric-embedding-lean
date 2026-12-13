@@ -1,0 +1,262 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index e314c8e9c0389b979e02105acc66690c0726c5cb..6b96a1267d31b6e5cbcd2a4d53bb23e43995c34d 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -42049,8 +42049,6 @@ def registeredJointCurvature {site : Site} (T : FixedGaussianMaterial site)
+ 
+ set_option maxHeartbeats 5800000 in
+-theorem registered_joint_off_center {site : Site} (T : FixedGaussianMaterial site)
+-    (z : X) (inside : z ∈ T.body)
+-    (core : ∀ δ u v, ForcingJet 1 δ T.chart.target {z}
+-      (T.spatialSite.sourceProjection site.reference site.σ u v) 0)
++theorem registered_joint_off_center_of_zero {site : Site} (T : FixedGaussianMaterial site)
++    (z : X) (zero : registeredJointForm T z = 0 ∧ fderiv ℝ (registeredJointForm T) z = 0)
+     (m : ℕ) (δ : Pos) :
+     let K := registeredJointCurvature T m δ
+@@ -42061,5 +42059,5 @@ theorem registered_joint_off_center {site : Site} (T : FixedGaussianMaterial sit
+   let A := registeredJointForm T
+   obtain ⟨sa,off,read⟩ := registered_joint_form_data T
+-  obtain ⟨a₀,a₁⟩ := registered_joint_zero T z inside core
++  obtain ⟨a₀,a₁⟩ := zero
+   have sd : ContDiff ℝ ∞ (fderiv ℝ A) := sa.fderiv_right (m:=∞) (by simp)
+   have se := sd.fderiv_right (m:=∞) (by simp)
+@@ -42113,6 +42111,239 @@ theorem registered_joint_off_center {site : Site} (T : FixedGaussianMaterial sit
+     (ForcingJet.bilinear_component T.chart.open_target sub paid u v) (read u v)
+ 
++#print axioms registered_joint_off_center_of_zero
++
++set_option maxHeartbeats 5800000 in
++theorem registered_joint_off_center {site : Site} (T : FixedGaussianMaterial site)
++    (z : X) (inside : z ∈ T.body)
++    (core : ∀ δ u v, ForcingJet 1 δ T.chart.target {z}
++      (T.spatialSite.sourceProjection site.reference site.σ u v) 0)
++    (m : ℕ) (δ : Pos) :
++    let K := registeredJointCurvature T m δ
++    0 ≤ K ∧ ∀ x ∈ T.body, ∀ u v : X, ForcingJet m δ T.chart.target {x}
++      (T.spatialSite.sourceProjection site.reference site.σ u v)
++      ((max (dist x z) (δ:ℝ))^2 * K * (‖u‖*‖v‖)) := by
++  exact registered_joint_off_center_of_zero T z (registered_joint_zero T z inside core) m δ
++
+ #print axioms registered_joint_off_center
+ 
++/-- Every order of the joint form vanishes on the closure of the
++complement of the body, including its boundary in the chart. -/
++theorem registered_joint_boundary {site : Site} (T : FixedGaussianMaterial site)
++    (z : X) (hz : z ∈ T.chart.target) (edge : z ∉ interior T.body) :
++    ∀ (m : ℕ) (δ : Pos) (u v : X), ForcingJet m δ T.chart.target {z}
++      (T.spatialSite.sourceProjection site.reference site.σ u v) 0 := by
++  let A := registeredJointForm T
++  obtain ⟨sa,off,read⟩ := registered_joint_form_data T
++  have adherent : z ∈ closure ((T.body)ᶜ) := by rw [closure_compl]; exact edge
++  have sub := singleton_subset_iff.mpr hz
++  intro m δ u v
++  have jet : ForcingJet m δ T.chart.target {z} A 0 := by
++    refine ⟨sa.contDiffOn,sa.contDiffOn.of_le (by simp),le_rfl,?_⟩
++    intro k _ x hx
++    rw [mem_singleton_iff.mp hx]
++    have outside : EqOn (iteratedFDeriv ℝ k A) (fun _ => 0) ((T.body)ᶜ) := by
++      intro y hy
++      simpa only [iteratedFDeriv_zero,Pi.zero_apply] using
++        ((off y hy).iteratedFDeriv ℝ k).eq_of_nhds
++    have gone : iteratedFDeriv ℝ k A z = 0 :=
++      outside.closure (sa.continuous_iteratedFDeriv (m:=k) (by simp)) continuous_const adherent
++    rw [gone,norm_zero,mul_zero] <;> exact le_rfl
++  have pair := ForcingJet.bilinear_component T.chart.open_target sub jet u v
++  rw [zero_mul] at pair
++  exact ForcingJet.congr T.chart.open_target sub pair (read u v)
++
++#print axioms registered_joint_boundary
++
++/-- Equality of the two actual velocities preserves the original charged
++mean at the center, even when that center is on the edge of a mask. -/
++theorem registered_joint_center_gram {site : Site} (B U : FixedGaussianMaterial site)
++    (mask : X → ℝ) (sm : ContDiff ℝ ∞ mask) (home : U.center = B.center)
++    (dr : fderiv ℝ U.nativeReal B.center = fderiv ℝ (B.masked mask sm).nativeReal B.center)
++    (di : fderiv ℝ U.nativeImag B.center = fderiv ℝ (B.masked mask sm).nativeImag B.center)
++    (u v : X) :
++    chargedMaskedGram U (fun _ => 1) 0 u v = chargedMaskedGram B mask 0 u v := by
++  let gram := fun (A : FixedGaussianMaterial site) (y : X) =>
++    (1/2:ℝ)*(inner ℝ (fderiv ℝ A.nativeReal y u) (fderiv ℝ A.nativeReal y v) +
++      inner ℝ (fderiv ℝ A.nativeImag y u) (fderiv ℝ A.nativeImag y v))
++  have evalAt (A : FixedGaussianMaterial site) (g : X → ℝ) (sg : ContDiff ℝ ∞ g) :
++      gram (A.masked g sg) A.center = chargedMaskedGram A g 0 u v := by
++    have hit : gram (A.masked g sg) (A.center + (A.width:ℝ) • (0:X)) =
++        chargedMaskedGram A g 0 u v := (Endpoint.charged_masked_native_estimate A g sg 0 u v).1
++    rwa [smul_zero,add_zero] at hit
++  let one : X → ℝ := fun _ => 1
++  have sone : ContDiff ℝ ∞ one := contDiff_const
++  have id (A : FixedGaussianMaterial site) : A.masked one sone = A := by
++    have unit : (fun y : X => one (A.center + (A.width:ℝ) • y)) * A.cutoff = A.cutoff := by
++      funext y
++      exact one_mul _
++    cases A
++    unfold FixedGaussianMaterial.masked
++    congr 1
++    exact unit
++  change chargedMaskedGram U one 0 u v = _
++  rw [←evalAt U one sone,←evalAt B mask sm,id U,home]
++  unfold gram
++  rw [dr,di]
++
++#print axioms registered_joint_center_gram
++
++/-- Uniform material receipt for the masked packet before and after the
++core correction. A zero value of the mask retains the complete old field. -/
++def RegisteredJointReceipt {site : Site} (B : FixedGaussianMaterial site)
++    (mask : X → ℝ) (sm : ContDiff ℝ ∞ mask) (N₀ : ℕ) (K : ℝ)
++    (U : FixedGaussianMaterial site) : Prop :=
++  let z := B.center
++  let d := B.width
++  let T := B.masked mask sm
++  let F := site.reference ∘ (T.chart.symm : X → M)
++  let J := fderiv ℝ F z
++  let «D» := fderiv ℝ T.nativeReal z
++  let H₀ := fderiv ℝ (fderiv ℝ F) z
++  (mask z = 0 → U = T ∧ ∀ (m : ℕ) (δ : Pos) (u v : X), ForcingJet m δ U.chart.target {z}
++    (U.spatialSite.sourceProjection site.reference site.σ u v) 0) ∧
++  U.source = T.source ∧ U.center = z ∧ U.width = d ∧
++  U.frequency = T.frequency ∧ U.cutoff = T.cutoff ∧ U.body = T.body ∧
++  U.nativeReal z = T.nativeReal z ∧ U.nativeImag z = T.nativeImag z ∧
++  fderiv ℝ U.nativeReal z = «D» ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
++  registeredTransitionShape U N₀ ≤ registeredTransitionShape T N₀ +
++    K*(‖freeGramRightInverse J‖ * ((d:ℝ)+‖T.frequency‖) *
++      registeredTransitionShape T (N₀+1) * ‖H₀‖) ∧
++  ∀ (δ : Pos) (u v : X), ForcingJet 1 δ U.chart.target {z}
++    (U.spatialSite.sourceProjection site.reference site.σ u v) 0
++
++set_option maxHeartbeats 19000000 in
++/-- Choose the repair constant before any active packet, and one field
++per repeated angle before evaluating any derivative. The original mean
++is preserved at the center. On the whole body we retain the actual
++curvature cost of that same field. -/
++theorem ReachedGaussianPartition.registered_uniform_joint_packet (N₀ : ℕ) (w : Pos)
++    (bumps : E₀.PhysicalBumps R w) :
++    ∃ K : ℝ, 0 ≤ K ∧ ∀
++    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
++    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
++    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
++    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
++    (z : X) (hz : z ∈ (E₀.equation R i).domain)
++    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀)
++    (jac strength : ℝ) (jp : 0 ≤ jac) (sp : 0 ≤ strength)
++    {weight α : ℝ} (ha : 0 < α)
++    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
++      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α),
++    let G := E₀.gaussian R order i
++    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
++    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
++    let plan := Q.plan a
++    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
++      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
++    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
++    let pick := plan.selected (d:ℝ) good z active
++    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
++    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
++    ∃ (U : Fin atoms.count → FixedGaussianMaterial site)
++        (P : GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
++      (∀ j k, atoms.point j = atoms.point k → U j = U k) ∧
++      ∀ j, let B := pick (atoms.point j)
++        let A := U j
++        let amp := Real.sqrt jac * Real.sqrt (atoms.weight j * strength)
++        RegisteredJointReceipt B mask sm N₀ K A ∧
++        (atoms.positions P).realPosition j = amp • A.onManifold A.nativeReal ∧
++        (atoms.positions P).imagPosition j = amp • A.onManifold A.nativeImag ∧
++        (∀ u v : X, (atoms.positions P).chartMean A.chart j z u v =
++          (atoms.weight j*(jac*strength))*chargedMaskedGram B mask 0 u v) ∧
++        (∀ y ∈ A.chart.target, ∀ u v : X, (atoms.positions P).chartMean A.chart j y u v =
++          (atoms.weight j*(jac*strength))*chargedMaskedGram A (fun _ => 1)
++            (primaryOffset A.center A.width y) u v) ∧
++        ∀ (m : ℕ) (δ : Pos), let C := registeredJointCurvature A m δ
++          0 ≤ C ∧ ∀ y ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {y}
++            (A.spatialSite.sourceProjection site.reference site.σ u v)
++            ((max (dist y z) (δ:ℝ))^2 * C * (‖u‖*‖v‖)) := by
++  classical
++  obtain ⟨K,kp,repair⟩ := E₀.registered_uniform_atom R N₀ w bumps
++  refine ⟨K,kp,?_⟩
++  intro order i a stage par x h₀ band hp admitted z hz atoms jac strength jp sp weight α ha floor
++  intro G d Q plan good active pick mask sm
++  have small : h₀ ≤ 1 := by
++    have dx : 0 < x := by
++      rcases band with h | h <;> rw [h] <;> linarith only [par.beta_pos,blockExponent_pos stage]
++    exact le_of_not_gt fun h =>
++      (Real.one_lt_rpow h dx).not_ge (Real.sqrt_le_one.mp admitted.1)
++  let receipt := fun θ => RegisteredJointReceipt (pick θ) mask sm N₀ K
++  have available (θ : (R i.val).packet.commonBody) (hit : θ ∈ range atoms.point) :
++      ∃ U, receipt θ U := by
++    obtain ⟨j,rfl⟩ := hit
++    by_cases live : mask z ≠ 0
++    · obtain ⟨U,price⟩ := repair order i a par band hp admitted z hz atoms j small ha floor live
++      exact ⟨U,fun dead => (live dead).elim,price⟩
++    have dead := not_not.mp live
++    let B := pick (atoms.point j)
++    let T := B.masked mask sm
++    let F := site.reference ∘ (T.chart.symm : X → M)
++    let J := fderiv ℝ F z
++    let «D» := fderiv ℝ T.nativeReal z
++    let H₀ := fderiv ℝ (fderiv ℝ F) z
++    have boundary : z ∉ interior T.body := by
++      have round : Function.support mask = Metric.ball (R i.val).center (4*(w:ℝ)) :=
++        E₀.registered_round_mask R i w bumps
++      have held : T.body ⊆ tsupport mask := fun _ hy => (B.masked_body_subset mask sm hy).2
++      have sub : T.body ⊆ Metric.closedBall (R i.val).center (4*(w:ℝ)) := by
++        refine held.trans (closure_minimal ?_ Metric.isClosed_closedBall)
++        rw [round]
++        exact Metric.ball_subset_closedBall
++      intro hi
++      have hit := interior_mono sub hi
++      have rp : 0 < 4*(w:ℝ) := mul_pos (by norm_num) w.property
++      rw [interior_closedBall _ rp.ne',←round] at hit
++      exact (show mask z ≠ 0 from hit) dead
++    have mem : z ∈ T.chart.target := (E₀.equation R i).inside hz
++    have samePrice : registeredTransitionShape T N₀ ≤ registeredTransitionShape T N₀ +
++        K*(‖freeGramRightInverse J‖ * ((d:ℝ)+‖T.frequency‖) *
++          registeredTransitionShape T (N₀+1) * ‖H₀‖) := by
++      obtain ⟨data,_,profile⟩ := registered_transition_material T (N₀+1)
++      have nextPrice : 0 ≤ registeredTransitionShape T (N₀+1) := data.profile.2.trans_eq profile
++      exact le_add_of_nonneg_right (mul_nonneg kp (mul_nonneg
++        (mul_nonneg (mul_nonneg (norm_nonneg _) (add_nonneg d.property.le (norm_nonneg _)))
++          nextPrice) (norm_nonneg _)))
++    have zero := registered_joint_boundary T z mem boundary
++    exact ⟨T,fun _ => ⟨rfl,zero⟩,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,samePrice,zero 1⟩
++  let one : X → ℝ := fun _ => 1
++  have sone : ContDiff ℝ ∞ one := contDiff_const
++  have id (A : FixedGaussianMaterial site) : A.masked one sone = A := by
++    have unit : (fun y : X => one (A.center + (A.width:ℝ) • y)) * A.cutoff = A.cutoff := by
++      funext y
++      exact one_mul _
++    cases A
++    unfold FixedGaussianMaterial.masked
++    congr 1
++    exact unit
++  obtain ⟨U,P,paid,same,read⟩ := registered_primary_marked_cell (site:=site) atoms one sone
++    jac strength jp sp receipt available
++  refine ⟨U,P,same,?_⟩
++  intro j B A amp
++  have place := read j
++  try dsimp only at place
++  rw [id] at place
++  have got : RegisteredJointReceipt B mask sm N₀ K A := paid j
++  refine ⟨got,place.1,place.2.1,?_,place.2.2,?_⟩
++  · obtain ⟨_,home,center,_,_,_,_,_,_,dr,di,_,_⟩ := got
++    have mem : z ∈ A.chart.target := by
++      rw [FixedGaussianMaterial.chart,home]
++      exact (E₀.equation R i).inside hz
++    have align : A.center = z := center
++    have equal := registered_joint_center_gram B A mask sm center dr di
++    intro u v
++    have loc : primaryOffset A.center A.width z = 0 := by simp [primaryOffset,align]
++    exact (place.2.2 z mem u v).trans (congrArg
++      (fun t : ℝ => atoms.weight j*(jac*strength)*t)
++      ((congrArg (fun y => chargedMaskedGram A one y u v) loc).trans (equal u v)))
++  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,core⟩ := got
++  have zeros : registeredJointForm A z = 0 ∧ fderiv ℝ (registeredJointForm A) z = 0 := by
++    by_cases inside : z ∈ A.body
++    · exact registered_joint_zero A z inside core
++    have off := (registered_joint_form_data A).2.1 z inside
++    exact ⟨off.eq_of_nhds,by rw [off.fderiv_eq]; simp⟩
++  exact registered_joint_off_center_of_zero A z zeros
++
++#print axioms ReachedGaussianPartition.registered_uniform_joint_packet
++
+ section KCost
+ 
