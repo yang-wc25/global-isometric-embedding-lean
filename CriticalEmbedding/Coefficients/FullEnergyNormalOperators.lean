@@ -12,7 +12,7 @@ sheet over that vertex throughout the rectangle. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxHeartbeats 260000
-set_option maxErrors 8
+set_option maxErrors 20
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 48000
 set_option backward.isDefEq.respectTransparency false
@@ -569,7 +569,6 @@ private abbrev normalRoomSets : Idx → Set remaining :=
 
 local notation "normalRooms" => normalRoomSets (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
-local notation:max "inside" i:max => normalRooms i
 
 -- RealizedAtlas.carrierNodes uses exactly these preimages with this order.
 -- Construct them from the rooms without extracting the diagram from homology.
@@ -603,6 +602,7 @@ private theorem normalRoomResidual (t : Disc) :
   exact near.mono fun p hp h =>
     (hp h).trans (normalResidualTest ((H t).coord.normal_coordinate p))
 
+set_option maxHeartbeats 780000 in
 private theorem normalRoomFilters :
     NormalRoomFilters normalRooms (fun t : Disc => t.val) :=
   normalResidualBox (B := Sphere × Pol) (W := remaining) («G» := trueGood)
@@ -622,8 +622,8 @@ local notation "roomFilters" => normalRoomFilters (M := M) (n := n) (pos := pos)
   (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
 
-private theorem normalRoomNear (i : Idx) (t : Disc) (hit : t.val ∈ inside i) :
-    inside i ∈ 𝓝 t.val :=
+private theorem normalRoomNear (i : Idx) (t : Disc) (hit : t.val ∈ normalRooms i) :
+    normalRooms i ∈ 𝓝 t.val :=
   (roomFilters).near i t hit
 
 local notation:max "nearZ" i:max t:max h:max => normalRoomNear (M := M) (n := n) (pos := pos) (Nmin := Nmin)
@@ -722,7 +722,6 @@ private structure NormalAtlasSource where
        fields.projectionLaw T e → fields.minusLaw T e → fields.primitiveLaw T ξ e →
        fields.domainLaw T → fields.readingLaw T → Result) →
     supply → Nonempty Result
-
 
 section
 set_option autoImplicit false
@@ -873,10 +872,20 @@ local notation "prim" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (cod
   hR hf hs metric hn inj η frames H S
 -- A room on the cover is the full preimage of its base rectangle.
 -- Keep the order-homomorphism projection out of the sheet computations.
-local notation:max "liftedRoom" i:max => (Set.preimage foot (inside i))
+local notation:max "liftedRoom" i:max => (Set.preimage foot (normalRooms i))
 local notation:max "X₀" i:max => TopCat.of (liftedRoom i)
 local notation:max "π₀" i:max => (fun w : X₀ i => Prod.fst (Subtype.val (Subtype.val w)))
 local notation:max "τ₀" i:max => SignedSubspaceChains.deck deckFull (liftedRoom i) (Subtype.property (carrier i))
+
+-- The room index projects to an actual base point. Supply the
+-- four-column inner product before elaborating that projection.
+private abbrev operatorColumnInner (y : M) :
+    InnerProductSpace ℝ (EnergyColumnSpace (Nrm y)) :=
+  PiLp.innerProductSpace (𝕜 := ℝ) (fun _ : Fin 4 => Nrm y)
+
+attribute [local instance 2300] operatorColumnInner
+set_option synthInstance.maxHeartbeats 165000
+set_option maxHeartbeats 830000
 
 include S in
 def fullRoomSheet (i : Idx) : C(X₀ i,Sheet) :=
@@ -888,8 +897,6 @@ local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := cod
   hR hf hs metric hn inj η frames H S
 
 section
-attribute [local reducible] fullRoomSheet fullEnergyPrimitive
-set_option backward.isDefEq.respectTransparency true
 
 theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
     ((χ i) w).val=S.atlas.read i.index (π₀ i w) (prim w.val) := by
@@ -964,12 +971,11 @@ private theorem normalCarrierAway
     ∀ m : ℕ, m ≠ k → IsZero (NormalChains.Group (NestedNormalFlags.region τ G N) m) :=
   away
 
-local notation "τN" => SignedSubspaceChains.deck τ N.val.1 N.property
 variable (number : localGroup G N.val.2 k ≃+ ℤ) (signs : C(TopCat.of N.val.1,Sheet))
-  (prod₀ : NormalMovedProduct G N.val.2 k number τN signs)
+  (prod₀ : NormalMovedProduct G N.val.2 k number (SignedSubspaceChains.deck τ N.val.1 N.property) signs)
 
 private def normalCarrierOperator :
-    Operator τN k (NestedNormalFlags.region τ G N) :=
+    Operator (SignedSubspaceChains.deck τ N.val.1 N.property) k (NestedNormalFlags.region τ G N) :=
   prod₀.mapOp
 
 private theorem normalCarrierVertex
@@ -1179,7 +1185,7 @@ local notation "j₀" => i.index
 local notation "E₀'" => chartAtMark j₀
 local notation "H₀'" => EnergyOrientationPatch.coord (H j₀)
 local notation "U₀" => good (At j₀)
-local notation "V₀" => inside i
+local notation "V₀" => normalRooms i
 local notation "A₀'" => Subtype.val (NormalHomologyCostalk.neighborhood H₀' i.radii)
 
 private theorem models_match (p : ModelAt j₀) (hp : p∈A₀') (h : E₀' p∈remaining) :
@@ -1207,8 +1213,6 @@ local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code
 
 section
 attribute [local irreducible] normalEnergyRectangle
-attribute [local reducible] fullRoomNumeric retainedChart physicalChart
-set_option backward.isDefEq.respectTransparency true
 
 -- Fix the two exact maps used by normalNativeSource before inserting S.
 private theorem normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀) :
@@ -1231,7 +1235,6 @@ local notation "point₀" => (fun u : Lift => u.val.1.val)
 
 section
 attribute [local irreducible] normalEnergyRectangle fullRoomNumeric
-set_option backward.isDefEq.respectTransparency true
 
 theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueGood t.val cDim) :
     roomNum (v.val ⟨V₀,nearZ i t hit⟩)=S.atlas.read j₀ t v := by
@@ -1259,13 +1262,10 @@ end
 
 section
 attribute [local irreducible] normalEnergyRectangle
-attribute [local reducible] fullRoomNumeric
-set_option backward.isDefEq.respectTransparency true
 
 def fullRoomTangent : X₀ i ⟶ TopCat.of (ResidualHomologyPatch.Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) :=
   (roomData).tangent (X := TopCat.of Lift) foot (liftedRoom i) (fun w => w.property)
 
-attribute [local reducible] fullRoomTangent
 
 local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
@@ -1295,7 +1295,6 @@ local notation "roomProduct" => normalEnergyProduct (M := M) (n := n) (pos := po
   (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S i
 
-attribute [local reducible] AmbientBasis.nodes NestedNormalFlags.region neighborhoodPair
 
 include S in
 def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFull trueGood (carrier i)) :=
@@ -1305,7 +1304,6 @@ def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFul
 local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
 
-attribute [local reducible] fullRoomOperator
 
 theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     let w := CostalkFlagProducts.vertexPoint σ
@@ -1334,10 +1332,7 @@ local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := cod
   hR hf hs metric hn inj η frames H
 
 section
-attribute [local reducible] AmbientBasis.nodes NestedNormalFlags.region neighborhoodPair
-attribute [local reducible] CostalkFlagProducts.Calibrated CostalkFlagProducts.value
 attribute [local irreducible] fullRoomOperator
-set_option backward.isDefEq.respectTransparency true
 
 theorem fullRoom_calibrated :
     CostalkFlagProducts.Calibrated deckFull trueGood foot cDim prim carrier nr entry :=
