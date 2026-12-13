@@ -116,16 +116,19 @@ local notation "sourceBox" => (neighborhood H src).val
 local notation "targetBox" => (neighborhood J target).val
 local notation "Disc" => TopCat.of {v : sourceBox // v.val∉U}
 
+private def baseCoordinate {X Y Z W₀ : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] [TopologicalSpace W₀] (e : X ≃ₜ Y × Z) (g : C(W₀,X)) :
+    C(W₀,Y) := ⟨fun x => (e (g x)).1,continuous_fst.comp (e.continuous.comp g.continuous)⟩
+
 def sourceBase : Disc ⟶ TopCat.of (Base (F := F) (a := p) (src).s) :=
-  TopCat.ofHom (ContinuousMap.fst.comp
-    ((productCoordinates H (src).s (src).r (src).box).toContinuousMap.comp ⟨Subtype.val,continuous_subtype_val⟩))
+  TopCat.ofHom (baseCoordinate (productCoordinates H (src).s (src).r (src).box)
+    ⟨Subtype.val,continuous_subtype_val⟩)
 
 def targetBase : Disc ⟶ TopCat.of (Base (F := G) (a := q) target.s) := by
   let into : MapsTo f.f sourceBox targetBox := fun _ h => (carrier_bounds H J f target N h).2.2
   let v := f.subsetMap (fun _ h => (carrier_bounds H J f target N h).2.1) into
-  exact TopCat.ofHom (ContinuousMap.fst.comp
-    ((productCoordinates J target.s target.r target.box).toContinuousMap.comp
-      (v.comp ⟨Subtype.val,continuous_subtype_val⟩)))
+  exact TopCat.ofHom (baseCoordinate (productCoordinates J target.s target.r target.box)
+    (v.comp ⟨Subtype.val,continuous_subtype_val⟩))
 
 variable (μ₀ : C(Disc,B)) (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
 
