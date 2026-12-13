@@ -65523,7 +65523,199 @@ theorem registered_gaussian_growth_reserve (factor fixed growth : ℝ≥0)
 
 #print axioms registered_gaussian_growth_reserve
 #print axioms registered_gaussian_split_reserve
+
+/-- The count uses the actual expanded grid balls. The harmonic growth
+uses exactly the loss left after paying a single primary count. No state
+or chosen grid enters the two quoted coefficients. -/
+def registeredCoarseSplitPrice (prices : NativeGridSeedCosts) (fixed : Fin 2 → ℝ≥0)
+    (t : Fin 2) : ForcingSeedRate :=
+  let prior := prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis m d R prices (nativeGridCountRate «ι» n)
+  let source := (prior.1 t.castSucc).positiveRate
+  let depth₀ := if t = 0 then d-520 else d
+  let word := (prepaidGridReturn (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis (R t.castSucc) (grade t.castSucc) depth₀ (prices.det t.castSucc)).2
+  let mixed := mixedActiveSeedRate (t.val+2) prices.primaryCount cuts (source.times word)
+  let factor : ℝ≥0 := ⟨8*((Fintype.card «ι»:ℝ)*(2*(Real.sqrt (n:ℝ)+1)+5)^n),by positivity⟩
+  let count := (ForcingSeedRate.fixed factor).times prices.primaryCount
+  let growth := ((t.val+1:ℕ):ℝ≥0)*prices.primaryCount.loss
+  let rate := (source.times ⟨1,growth⟩).times (registeredGaussianSlot (grade t.castSucc) (fixed t))
+  let combined := (count.times rate).plus mixed
+  (rawCost.mean t).plus ((ForcingSeedRate.fixed (prices.chart t)).times combined)
+
+local notation "coarseFees" => registeredCoarseSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+  j β basis r m rawRates rawCost Q
+
+include phase wave in
+theorem registered_coarse_split_loss (fixed : Fin 2 → ℝ≥0) :
+    ∀ t : Fin 2, (coarseFees fixed t).loss ≤ ((book).2 t.succ).loss := by
+  intro t
+  let factor : ℝ≥0 := ⟨8*((Fintype.card «ι»:ℝ)*(2*(Real.sqrt (n:ℝ)+1)+5)^n),by positivity⟩
+  exact (registered_gaussian_growth_reserve (q:=q) (j:=j) (β:=β) (basis:=basis)
+    (site:=site) (phase:=phase) (wave:=wave) (r:=r) (m:=m) (rawRates:=rawRates) (rawCost:=rawCost)
+    (i:=t) factor (fixed t) (((t.val+1:ℕ):ℝ≥0)*(Q).primaryCount.loss) le_rfl).2.2.2.2.1
+
+variable {U V Z : Weight}
+  (A : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates rawCost U V Z i.castSucc Cut)
+
+local notation "Out" => A.output
+local notation "G" => A.spectrum
+local notation "Index" => Fin (G).count
+local notation "cell" => mixedGridCell (G).labels
+local notation "label" => mixedGridLabel (G).labels
+local notation "many" => (fun a : Index => 2 ≤ (label a).support.card)
+local notation "single" => (fun a : Index => (label a).support.card ≤ 1)
+local notation "tab" => (fun o => WeightCarrierTable.integer (Out).weight (Out).label ((L).phase o) ((L).wavelength o))
+
+/-- Place each single mode in the expanded ball of its selected cell.
+Use the true width of each returned row and change to the coarse
+observation width only after charging the row. -/
+theorem RegisteredSplitStage.coarse_gaussian_observation
+    (fixed : Fin 2 → ℝ≥0) (width : site.exponent = fine)
+    (cover : MixedPrimaryCover L U)
+    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave G cover)
+    (overlap : ∀ x, ((G).partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n)
+    (charged : cover.countRate ≤ (Q).primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ ((Q).primaryCount.loss:ℝ)*τ)
+    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (unique : Injective (fun c => ((G).origin c,idx c)))
+    (source : Index → «ι») (domain samples body : Index → Set X)
+    (geometry : ∀ a, IsOpen (domain a) ∧ body a ⊆ samples a ∧ samples a ⊆ domain a ∧
+      domain a ⊆ (site.chart (source a)).target ∧ (site.chart (source a)).symm '' body a ⊆ site.window (source a))
+    (support : ∀ a, tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆
+      (site.chart (source a)).symm '' body a)
+    (mask : ∀ a, many a → (site.chart (source a)).symm '' body a ⊆ tsupport ((G).partition (cell a)))
+    (located : ∀ a, single a → (tsupport ((G).partition (cell a))).Nonempty ∧
+      ∀ p ∈ (site.chart (source a)).symm '' body a,
+        site.chart ((G).origin (cell a)) p ∈ Metric.closedBall
+          (nativeGridCenter (origin ((G).origin (cell a))) mesh (idx (cell a))) (materialGridRadius n mesh)) :
+    let N := order 2
+    let v : Pos := ⟨coarseRadius,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let jets := fun (a : Index) (u : Pos) (amount : ℝ) =>
+      let e := site.chart (source a)
+      ForcingJet N u (domain a) (samples a)
+        (fun x => (fullIntegerVelocityOperators (tab (source a)) e x (some a)).1) amount ∧
+      ForcingJet N u (domain a) (samples a)
+        (fun x => (fullIntegerVelocityOperators (tab (source a)) e x (some a)).2) amount
+    let growth := ((i.val+1:ℕ):ℝ≥0)*(Q).primaryCount.loss
+    let seed := (sourceFee).value site.amplitude site.δ τ i.val
+    (∀ a, single a → ∃ (x : ℝ) (u : Pos) (f : ℝ), (x = coarse ∨ x = fine) ∧
+      site.amplitude^x ≤ 2*(u:ℝ)^2 ∧ jets a u f ∧
+      (u:ℝ)^3*f ≤ seed*site.amplitude^(-(growth:ℝ)*τ)*(fixed i:ℝ)) →
+    (∀ a, many a → ∃ x : ℝ, ∃ f : ℝ, (x = coarse ∨ x = fine) ∧
+      f ≤ seed*(slot).value site.amplitude site.δ 0 1 ∧
+      jets a ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ f) →
+    ∀ b z, z ∈ site.obs b →
+      (L).observedVelocityWindow Out b N v (coarseFees fixed i) τ (i.val+1) z := by
+  intro N v jets growth seed harmonic mixed b z hz
+  let p := (site.chart b).symm z
+  let cells := Finset.univ.filter (fun c : Cut => (tsupport ((G).partition c)).Nonempty ∧
+    site.chart ((G).origin c) p ∈ Metric.closedBall
+      (nativeGridCenter (origin ((G).origin c)) mesh (idx c)) (materialGridRadius n mesh))
+  have placed (a : Index) (ha : single a)
+      (hit : p ∈ (site.chart (source a)).symm '' body a) : cell a ∈ cells :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _,(located a ha).1,(located a ha).2 p hit⟩
+  have cellPrice := RegisteredSplitStage.harmonic_return_cells j β basis site phase wave r m rawRates rawCost
+    A cover rooms charged loss origin mesh idx unique p cells (fun _ hc => (Finset.mem_filter.mp hc).2)
+  let factor : ℝ≥0 := ⟨8*((Fintype.card «ι»:ℝ)*(2*(Real.sqrt (n:ℝ)+1)+5)^n),by positivity⟩
+  let count := (ForcingSeedRate.fixed factor).times (Q).primaryCount
+  let rate := ((sourceFee).times ⟨1,growth⟩).times (registeredGaussianSlot (grade i.castSucc) (fixed i))
+  have later : i.castSucc < (2:Fin 3) := by fin_cases i <;> decide
+  have below : N ≤ grade i.castSucc+2 := quarticFeedback_earlier_order m d i.castSucc 2 later
+  refine RegisteredSplitStage.observed_split_return j β basis site phase wave r m rawRates rawCost
+    A cover rooms overlap charged loss 2 later coarse (Or.inl rfl) b z hz source domain samples body
+    geometry support mask count rate cells placed cellPrice ?_ ?_
+  · intro a ha
+    obtain ⟨x,u,f,band,span,⟨first,second⟩,bound⟩ := harmonic a ha
+    have inside : site.δ ≤ site.amplitude^x := by
+      change site.amplitude^site.exponent ≤ site.amplitude^x
+      apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      rw [width]
+      rcases band with h | h
+      · rw [h]
+        linarith only [(P).beta_pos]
+      · exact h.le
+    have dp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+    have paid : (sourceFee).Pays site.amplitude site.δ τ i.val seed :=
+      ⟨(sourceFee).value_nonneg site.positive.le dp.le _ _,le_rfl⟩
+    exact ⟨_,⟨first.change_width (v:=v) le_rfl Subset.rfl Subset.rfl,
+      second.change_width (v:=v) le_rfl Subset.rfl Subset.rfl⟩,
+      registered_gaussian_across_bands (e:=coarse) (x:=x) (y:=coarse) (β:=(P).β) (η:=(P).η)
+        site.positive site.small dp (P).beta_pos.le (P).eta_pos.le band (Or.inl rfl)
+        inside u.property span _ (fixed i) below (paid.registered_growth site.positive dp growth)
+        first.budget.2.1 bound⟩
+  · intro a ha
+    obtain ⟨x,f,band,upper,first,second⟩ := mixed a ha
+    exact ⟨x,f,band,first.budget.2.1,upper,
+      first.change_width (v:=v) le_rfl Subset.rfl Subset.rfl,
+      second.change_width (v:=v) le_rfl Subset.rfl Subset.rfl⟩
+
+#print axioms registered_coarse_split_loss
+#print axioms RegisteredSplitStage.coarse_gaussian_observation
 end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
+open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open scoped Classical ContDiff Topology BigOperators NNReal
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n h : ℕ} {M L : Type*} [Fintype L] [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M] {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S]
+
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open NewBatch01 NewBatch06 Correction.IntegerCarriers
+
+variable {q : ℕ} {Idx F : Type*} [Fintype Idx] [DecidableEq Idx]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {atlas : BufferedScalarAtlas L n M}
+  (tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+  (dual : Module.Basis Idx ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis Idx ℝ F)
+  (geometry : MixedPriceGeometry atlas)
+
+local notation "Pos" => {s : ℝ // 0 < s}
+
+variable [DecidableEq L]
+
+/-- The two rates supplied to the radial cap. The sheet count, slot count,
+grade, physical atoms and inverse schedules coincide with those used by
+the failed stage. Only the uniform native harmonic constants remain as
+numerical input. -/
+def registeredCoarseSplitFeeAt
+    (chosen : PhysicalTransferBlocks atlas) (sheets : ℕ) (slots sector : ℕ → ℕ)
+    (det : ℕ → Fin 3 → Pos) (dv : ℕ) (power : Pos)
+    (replyAt : ℕ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
+    (fixedAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ℝ≥0)
+    (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Fin 2 → ForcingSeedRate :=
+  let reply := replyAt stage rowCost invCost slow jointCost
+  let slotCount := slots stage
+  let total := registeredCoarseCount n (sector stage) M L sheets
+  let N := (chosen.block (stage+1)).grade
+  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+    reply.pre reply.mass reply.intensity reply.shape reply.frequency
+  let cost := registeredFirstMovement initialCost
+  let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
+  let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
+  registeredCoarseSplitPrice (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis stage N rates cost Q (fixedAt stage rowCost invCost slow jointCost)
+
+#print axioms registeredCoarseSplitFeeAt
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
 noncomputable section
