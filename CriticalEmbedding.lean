@@ -41142,6 +41142,160 @@ theorem ReachedGaussianPartition.registered_gauge_signal (order N : ℕ)
 
 #print axioms ReachedGaussianPartition.registered_gauge_signal
 
+set_option maxHeartbeats 3600000 in
+/-- The two physical carrier fees in the Taylor estimate are each
+quadratic in width before the single velocity division. -/
+theorem registered_gauge_carrier_cost (m : PolynomialMark (Fin 1) n (criticalDim n))
+    (χ : X → ℝ) (sc : ContDiff ℝ ∞ χ) (d : Pos) (small : (d:ℝ) ≤ 1)
+    (z : X) (Z : Set X) (compact : IsCompact Z) (N : ℕ) :
+    let δ : Pos := ⟨(d:ℝ)^2,pow_pos d.property _⟩
+    let y := GaussianPrimary.offset z d
+    let K := fun i => registeredWindowCost N ⟨1,one_pos⟩ (y '' Z)
+      (registeredGaugeSignal m χ i)
+    let C := 2^N*(max 1 ‖m.frequency‖)^N*(K false+K true)
+    ∀ i, registeredWindowCost N δ Z (registeredGroundCarrier m χ 1 d z i) ≤ (δ:ℝ)*C := by
+  intro δ y K C i
+  have off : ContDiff ℝ ∞ y := (contDiff_id.sub contDiff_const).const_smul _
+  have fit : (δ:ℝ) ≤ d := by
+    change (d:ℝ)^2 ≤ d
+    rw [pow_two]
+    exact mul_le_of_le_one_right d.property.le small
+  have paid (j : Bool) : ForcingJet N δ univ Z
+      (registeredGaugeSignal m χ j ∘ y) (K j) := by
+    have jet := (registered_window_jet N ⟨1,one_pos⟩ (y '' Z) univ _
+      (compact.image off.continuous) isOpen_univ (subset_univ _)
+      (registered_gauge_signal_smooth m χ j sc).contDiffOn).1
+    have raw := registered_gauge_pull d z Z _ _ jet
+    simpa only [max_eq_left ((div_le_one d.property).mpr fit),one_pow,one_mul] using
+      raw.change_width (v:=δ) (le_refl N) (Subset.refl univ) (Subset.refl Z)
+  obtain ⟨r,t⟩ := registered_K_trig m.frequency z δ N
+  have a := registered_trim_jet r (Subset.refl univ) (subset_univ Z)
+  have b := registered_trim_jet t (Subset.refl univ) (subset_univ Z)
+  have price : ForcingJet N δ univ Z (registeredGroundCarrier m χ 1 d z i) ((δ:ℝ)*C) := by
+    cases i
+    · have left := ForcingJet.scale isOpen_univ (subset_univ Z) (δ:ℝ)
+        (ForcingJet.sub isOpen_univ (subset_univ Z)
+          (ForcingJet.product isOpen_univ (subset_univ Z) a (paid false))
+          (ForcingJet.product isOpen_univ (subset_univ Z) b (paid true)))
+      apply ForcingJet.congr isOpen_univ (subset_univ Z) (left.increase (D:=(δ:ℝ)*C) (by
+        rw [abs_of_pos δ.property]
+        unfold C
+        exact le_of_eq (by ring)))
+      intro x _
+      simp only [registeredGroundCarrier,one_smul,Bool.false_eq_true,if_false,if_true,
+        Pi.smul_apply,Pi.sub_apply,Function.comp_apply,registeredGaugeSignal,GaussianPrimary.phase,
+        Real.cos_add,smul_eq_mul,δ,y]
+      ring
+    have right := ForcingJet.scale isOpen_univ (subset_univ Z) (δ:ℝ)
+      (ForcingJet.add isOpen_univ (subset_univ Z)
+        (ForcingJet.product isOpen_univ (subset_univ Z) b (paid false))
+        (ForcingJet.product isOpen_univ (subset_univ Z) a (paid true)))
+    apply ForcingJet.congr isOpen_univ (subset_univ Z) (right.increase (D:=(δ:ℝ)*C) (by
+      rw [abs_of_pos δ.property]
+      unfold C
+      exact le_of_eq (by ring)))
+    intro x _
+    simp only [registeredGroundCarrier,one_smul,Bool.false_eq_true,if_false,if_true,
+      Pi.smul_apply,Pi.add_apply,Function.comp_apply,registeredGaugeSignal,GaussianPrimary.phase,
+      Real.sin_add,smul_eq_mul,δ,y]
+    ring
+  exact (registered_window_jet N δ Z univ _ compact isOpen_univ (subset_univ _) price.smooth).2 _ price
+
+#print axioms registered_gauge_carrier_cost
+
+private theorem registered_gauge_primitive {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (N : ℕ) (δ : Pos) (z : X) (r : ℝ) (wide : (δ:ℝ) ≤ r) (O : Set X)
+    (op : IsOpen O) (inside : Metric.closedBall z r ⊆ O)
+    (f : X → V) (sf : ContDiffOn ℝ ∞ f O) (zero : f z = 0) {K : ℝ}
+    (paid : ForcingJet N δ O (Metric.closedBall z r) (fderiv ℝ f) K) :
+    ForcingJet N δ O (Metric.closedBall z r) f (r*K) := by
+  have rp := δ.property.le.trans wide
+  have kp := paid.budget.2.1
+  have top (x : X) (hx : x ∈ Metric.closedBall z r) : ‖fderiv ℝ f x‖ ≤ K := by
+    simpa only [norm_iteratedFDeriv_zero,pow_zero,one_mul] using paid.budget.2.2 0 (by omega) x hx
+  refine ⟨sf,sf.of_le (by simp),mul_nonneg rp kp,?_⟩
+  intro k hk x hx
+  cases k with
+  | zero =>
+    have h := (convex_closedBall z r).norm_image_sub_le_of_norm_fderiv_le
+      (fun y hy => (sf.contDiffAt (op.mem_nhds (inside hy))).differentiableAt (by simp))
+      top (Metric.mem_closedBall_self rp) hx
+    rw [zero,sub_zero,← dist_eq_norm] at h
+    rw [norm_iteratedFDeriv_zero,pow_zero,one_mul,mul_comm r]
+    exact h.trans (mul_le_mul_of_nonneg_left (Metric.mem_closedBall.mp hx) kp)
+  | succ k =>
+    rw [← norm_iteratedFDeriv_fderiv,pow_succ,mul_comm ((δ:ℝ)^k),mul_assoc]
+    exact mul_le_mul wide (paid.budget.2.2 k (by omega) x hx)
+      (mul_nonneg (pow_nonneg δ.property.le _) (norm_nonneg _)) rp
+
+set_option maxHeartbeats 3400000 in
+/-- Quantitative reference costs on a chart ball. Only the unmodified
+reference derivatives on the ball enter their prices. -/
+theorem registered_gauge_reference_cost {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (N : ℕ) (δ : Pos) (z : X) (r : ℝ) (wide : (δ:ℝ) ≤ r)
+    (O Z : Set X) (op : IsOpen O) (compact : IsCompact Z)
+    (cover : Z ⊆ Metric.closedBall z r) (inside : Metric.closedBall z r ⊆ O)
+    (F : X → V) (sf : ContDiffOn ℝ ∞ F O) :
+    let B := Metric.closedBall z r
+    let K₁ := registeredWindowCost N δ B (fderiv ℝ F)
+    let K₂ := registeredWindowCost N δ B (fderiv ℝ (fderiv ℝ F))
+    registeredWindowCost N δ Z (fun x => F x-F z) ≤ r*K₁ ∧
+    registeredWindowCost N δ Z (fun x => F x-F z-fderiv ℝ F z (x-z)) ≤ r^2*K₂ := by
+  intro B K₁ K₂
+  have cb : IsCompact B := isCompact_closedBall _ _
+  have sub := cover.trans inside
+  have one {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+      (g : X → W) (sg : ContDiffOn ℝ ∞ g O) :
+      ForcingJet N δ O B (fun x => g x-g z)
+        (r*registeredWindowCost N δ B (fderiv ℝ g)) := by
+    have smooth := sg.fderiv_of_isOpen op (m:=∞) (by simp)
+    have raw := (registered_window_jet N δ B O _ cb op inside smooth).1
+    apply registered_gauge_primitive N δ z r wide O op inside _ (sg.sub contDiffOn_const) (sub_self _)
+    apply ForcingJet.congr op inside raw
+    intro x hx
+    exact (((sg.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt.sub_const (g z)).fderiv
+  have a := one F sf
+  have b := one (fderiv ℝ F) (sf.fderiv_of_isOpen op (m:=∞) (by simp))
+  constructor
+  · exact (registered_window_jet N δ Z O _ compact op sub a.smooth).2 _
+      (registered_trim_jet a (Subset.refl O) cover)
+  let L := fderiv ℝ F z
+  let f := fun x => F x-F z-L (x-z)
+  have sm : ContDiffOn ℝ ∞ f O :=
+    (sf.sub contDiffOn_const).sub (L.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
+  have zero : f z = 0 := by simp [f]
+  have paid : ForcingJet N δ O B f (r*(r*K₂)) := by
+    apply registered_gauge_primitive N δ z r wide O op inside f sm zero
+    apply ForcingJet.congr op inside b
+    intro x hx
+    have df := ((sf.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+    have dl : HasFDerivAt (fun y => L (y-z)) L x := by
+      simpa only [ContinuousLinearMap.comp_id] using
+        (L.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z))
+    exact ((df.sub_const (F z)).sub dl).fderiv
+  rw [pow_two,mul_assoc]
+  exact (registered_window_jet N δ Z O f compact op sub sm).2 _
+    (registered_trim_jet paid (Subset.refl O) cover)
+
+#print axioms registered_gauge_reference_cost
+
+theorem registered_gauge_coordinate_cost (N : ℕ) (δ : Pos) (z : X) (r : ℝ)
+    (wide : (δ:ℝ) ≤ r) (Z : Set X) (compact : IsCompact Z)
+    (cover : Z ⊆ Metric.closedBall z r) :
+    registeredWindowCost N δ Z (fun x => x-z) ≤ r := by
+  let B := Metric.closedBall z r
+  have h : ForcingJet N δ univ B (fun x => x-z) (r*1) := by
+    apply registered_gauge_primitive N δ z r wide univ isOpen_univ (subset_univ B)
+      _ (contDiff_id.sub contDiff_const).contDiffOn (sub_self _)
+    apply ForcingJet.congr isOpen_univ (subset_univ B)
+      ((ForcingJet.const (ContinuousLinearMap.id ℝ X)).increase ContinuousLinearMap.norm_id_le)
+    exact fun x _ => ((hasFDerivAt_id x).sub_const z).fderiv
+  rw [mul_one] at h
+  exact (registered_window_jet N δ Z univ _ compact isOpen_univ (subset_univ _) h.smooth).2 _
+    (registered_trim_jet h (Subset.refl univ) cover)
+
+#print axioms registered_gauge_coordinate_cost
+
 end SupportPrice
 
 end QuarterGauge
