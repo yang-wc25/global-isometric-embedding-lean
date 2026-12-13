@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGaussianOriginalDirections
 import CriticalEmbedding.Coefficients.NativeGaussianUnitElection
+import CriticalEmbedding.Coefficients.NativeSignedSchurElection
 import CriticalEmbedding.Coefficients.NativeGaussianBufferedRooms
 import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 import CriticalEmbedding.Coefficients.NativeGaussianReadTable

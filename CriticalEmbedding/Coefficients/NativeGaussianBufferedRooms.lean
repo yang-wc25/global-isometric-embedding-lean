@@ -1,7 +1,9 @@
 import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
-import CriticalEmbedding.Coefficients.NativePersistentRotationElection
+import CriticalEmbedding.Coefficients.NativePersistentMaterialPoint
+import CriticalEmbedding.Coefficients.NativeGaussianUnitElection
+import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
-import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
+import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 
 /-! Finite compact neighborhoods for the actual selected Gaussian groups, with lower and upper bounds on the same programs. -/
 
