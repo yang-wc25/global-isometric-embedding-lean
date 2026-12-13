@@ -59925,6 +59925,159 @@ theorem MaterialHaarRoom.registered_primary_series
 
 #print axioms MaterialHaarRoom.registered_primary_series
 
+set_option maxHeartbeats 7500000 in
+/-- Place a primary slot with zero inhomogeneous forcing. The amplitude
+and complementary columns are the ones in the kernel calculation. -/
+theorem MaterialHaarRoom.registered_primary_place
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc) (j : Fin P.count)
+    (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    (χ : X → ℝ) (regularχ : ContDiff ℝ ∞ χ) (compactχ : HasCompactSupport χ)
+    (insideχ : tsupport χ ⊆ P.window ∩ chart.target)
+    (d : ℝ) (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    {Z : Set X} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ} :
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let φ := fun _ : Unit => fun w => ξ (w-c)
+    let wave := fun _ : Unit => d^2
+    let label := Finsupp.single () (2 : ℤ)
+    let carrier := materialIntegerPhase label φ wave
+    let G := F₁ ∘ (chart.symm : X → M)
+    let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    ∃ (U V : M → Y),
+      ContMDiff IM 𝓘(ℝ,Y) ∞ U ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ V ∧
+      tsupport U ⊆ chart.symm '' tsupport χ ∧ tsupport V ⊆ chart.symm '' tsupport χ ∧
+      RegisteredSlotRepresentatives N₁.stress (N₁.metric c) σ₁ G N₁.frame str chart Ω χ
+        (ordinaryReturnCovectors c d β carrier A B a b) carrier 0 0 U V ∧
+      ∀ z ∈ Ω, ∀ u w : X,
+        let v := N₁.stress.symm (symmetricSquareProduct X u w)
+        let k := metricKernelProjection (N₁.metric z) (N₁.row z) v
+        let cov := ordinaryReturnCovectors c d β carrier A B a b
+        let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I := IM) σ₁ F₁ f) z
+        ((strain U : ℝ) : ℂ) + Complex.I*((strain V : ℝ) : ℂ) =
+          2 * ((homogeneousStress N₁.stress G (fun y ↦ χ y • (cov y).1) z k : ℂ) +
+            Complex.I * (homogeneousStress N₁.stress G (fun y ↦ χ y • (cov y).2) z k : ℂ)) := by
+  classical
+  intro Ω field addr ξ β φ wave label carrier G str metric geo
+  have op : IsOpen Ω := P.openWindow.inter chart.open_target
+  have regφ : ContDiffOn ℝ ∞ (φ ()) Ω :=
+    (ξ.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn
+  have angle : carrier = fun z ↦ Complex.exp (Complex.I*((((2:ℤ):ℝ) * φ () z / wave () : ℝ) : ℂ)) := by
+    funext z
+    have value := congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp label φ wave) z
+    simpa [carrier,materialIntegerPhase,label,Finsupp.prod] using value
+  have frequency : ContDiffOn ℝ ∞ carrier Ω := by
+    rw [angle]
+    exact (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
+      ((contDiffOn_const.mul regφ).div_const _))).cexp
+  have positive := N₁.positive c (P.inDomain hc)
+  obtain ⟨U,V,su,sv,ku,kv,germs,read⟩ := registeredSlotCovectors_placed F₁ sF chart he
+    N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ 0 0 N₁.frame str
+    op inter_subset_right compactχ insideχ Subset.rfl (fun _ _ _ => ⟨rfl,rfl⟩)
+    frequency regularχ.contDiffOn contDiffOn_const contDiffOn_const geo
+  refine ⟨U,V,su,sv,ku,kv,germs,?_⟩
+  intro z hz u w v k cov strain
+  have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
+    (geo.smooth.contDiffAt (op.mem_nhds hz))
+  simpa [k,metric z hz,row] using read z hz u w
+
+#print axioms MaterialHaarRoom.registered_primary_place
+
+set_option maxHeartbeats 12000000 in
+/-- Compare the strain of the actual finite sum to its last projected
+source. The remaining projection drift has an independent order. -/
+theorem MaterialHaarRoom.registered_primary_lift
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+    (χ : ℕ → X → ℝ) (reg : ∀ i, ContDiff ℝ ∞ (χ i)) (compact : ∀ i, HasCompactSupport (χ i))
+    (held : ∀ i, tsupport (χ i) ⊆ P.window ∩ chart.target) (d : ℝ)
+    (A B : ℕ → SchwartzMap X ℂ) (a b : ℕ → SchwartzMap X (StrongDual ℝ X))
+    {Z : Set X} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {ord : ℕ} :
+    let Ω := P.window ∩ chart.target
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let φ := fun _ : Unit => fun w => ξ (w-c)
+    let wave := fun _ : Unit => d^2
+    let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
+    let cov := fun i => ordinaryReturnCovectors c d β carrier (A i) (B i) (a i) (b i)
+    let G := F₁ ∘ (chart.symm : X → M)
+    let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+    (∀ z ∈ Ω, N₁.metric z = N₁.metric c) →
+    PhysicalSourceRowGeometry N₁.stress σ₁ G N₁.frame str Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ →
+    ∃ U V : ℕ → M → Y,
+      (∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (U i)) ∧ (∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (V i)) ∧
+      (∀ i, tsupport (U i) ⊆ chart.symm '' tsupport (χ i)) ∧
+      (∀ i, tsupport (V i) ⊆ chart.symm '' tsupport (χ i)) ∧
+      (∀ i, RegisteredSlotRepresentatives N₁.stress (N₁.metric c) σ₁ G N₁.frame str chart Ω (χ i)
+        (cov i) carrier 0 0 (U i) (V i)) ∧
+      ∀ I : Finset ℕ,
+      ContMDiff IM 𝓘(ℝ,Y) ∞ (∑ i ∈ I, U i) ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ (∑ i ∈ I, V i) ∧
+      ∀ x ∈ Ω, ∀ u w : X,
+        let v := N₁.stress.symm (symmetricSquareProduct X u w)
+        let proj := fun z => metricKernelProjection (N₁.metric z) (N₁.row z)
+        let hom := fun i t => (homogeneousStress N₁.stress G (fun y ↦ χ i y • (cov i y).1) x t : ℂ) +
+          Complex.I * (homogeneousStress N₁.stress G (fun y ↦ χ i y • (cov i y).2) x t : ℂ)
+        let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I := IM) σ₁ F₁ f) x
+        let back := (proj c).codRestrict (N₁.row c).ker
+          (metricKernelProjection_mem (N₁.metric c) (N₁.positive c (P.inDomain center))
+            (N₁.row c) (N₁.onto c (P.inDomain center)))
+        ∀ source : (N₁.row c).ker → ℂ,
+        (∀ q : (N₁.row c).ker, (∑ i ∈ I, hom i (proj x q.val)) = -(carrier x * source q)) →
+        ∀ m : ℕ,
+        let q := back (registeredProjectionSeries (proj x - proj c) v m)
+        let drift := -proj x ((⇑(proj x-proj c))^[m+1] v)
+        (strain (∑ i ∈ I, U i) : ℂ) + Complex.I*(strain (∑ i ∈ I, V i) : ℂ) =
+          2 * (-(carrier x * source q) - ∑ i ∈ I, hom i drift) := by
+
+  classical
+  intro Ω field addr ξ β φ wave carrier cov G str metric geo
+  choose U V su sv ku kv rep read using fun i =>
+    P.registered_primary_place j c center t he sF nonzero (χ i) (reg i) (compact i) (held i)
+      d (A i) (B i) (a i) (b i) metric geo
+  refine ⟨U,V,su,sv,ku,kv,rep,?_⟩
+  intro I
+  have ur := finite_normal_mean_strain I (fun i => ⟨U i,su i⟩) F₁ σ₁
+  have vr := finite_normal_mean_strain I (fun i => ⟨V i,sv i⟩) F₁ σ₁
+  refine ⟨ur.1,vr.1,?_⟩
+  intro x hx u w v proj hom strain back source close m q drift
+  have sumU : strain (∑ i ∈ I, U i) = ∑ i ∈ I, strain (U i) :=
+    ur.2 (chart.symm x) (inverseChartTangent chart x u) (inverseChartTangent chart x w)
+  have sumV : strain (∑ i ∈ I, V i) = ∑ i ∈ I, strain (V i) :=
+    vr.2 (chart.symm x) (inverseChartTangent chart x u) (inverseChartTangent chart x w)
+  have sum : (strain (∑ i ∈ I, U i) : ℂ) + Complex.I*(strain (∑ i ∈ I, V i) : ℂ) =
+      2 * (∑ i ∈ I, hom i (proj x v)) := by
+    rw [sumU,sumV,Complex.ofReal_sum,Complex.ofReal_sum,Finset.mul_sum,← Finset.sum_add_distrib,
+      Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => read i x hx u w)
+  have idem (v₀ : S) : proj x (proj x v₀) = proj x v₀ :=
+    metricKernelProjection_of_mem (N₁.metric x) (N₁.row x) _ (metricKernelProjection_mem
+      (N₁.metric x) (N₁.positive x (P.inDomain hx.1)) (N₁.row x) (N₁.onto x (P.inDomain hx.1)) v₀)
+  have delta : proj x q.val - proj x v = drift := registered_projection_error (proj x) (proj c) idem v m
+  rw [sum,← close q,← delta,← Finset.sum_sub_distrib]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [hom,map_sub,Complex.ofReal_sub]
+  ring
+
+#print axioms MaterialHaarRoom.registered_primary_lift
+
 variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
   [FiniteDimensional ℝ Kg] [Fintype Ig]
 
