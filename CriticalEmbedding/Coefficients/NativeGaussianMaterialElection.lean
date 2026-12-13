@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeElectedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 
 /-! Gaussian election in the original inventory, before the finite charts for the terminal history are requested. -/
 

@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeSignedSolveWindow
 import CriticalEmbedding.Coefficients.NativeElectedSignedFrames
-import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
+import CriticalEmbedding.Coefficients.NativeRespondingData
 import CriticalEmbedding.Coefficients.NativeMaterialSignedGroups
 
 /-! Joint election of the signed physical kernel and its named graph

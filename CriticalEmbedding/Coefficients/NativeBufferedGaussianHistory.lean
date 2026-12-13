@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeGaussianBufferedRooms
+import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 
 /-! A common original rotation for the prescribed-metric history, the signed phase, and finite Gaussian rooms. -/
 
