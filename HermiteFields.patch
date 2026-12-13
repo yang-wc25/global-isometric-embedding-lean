@@ -1,0 +1,902 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index 2cc35c6a2db979edc36e9970b2858a4e61f37e32..a43e378fd9464e93dc4e89d87ed48eb4923e3d4e 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -95723,11 +95723,16 @@ theorem registered_fine_vacuum_entry {floor cap : ℝ} {d : Pos} {A B : Schwartz
+   have nn : 0 ≤ initial := Finset.sum_nonneg fun _ _ => registeredVacuumPrice_nonneg _ _ _ _ _
+   have bounded : ‖registeredPrimaryScale d‖ ≤ 1 := by
+     have cube : (d:ℝ)^3 ≤ 1 := pow_le_one₀ d.property.le small
++    have four : ‖(4:ℂ)‖ = (4:ℝ) := by
++      rw [show (4:ℂ) = ((4:ℝ):ℂ) by norm_num,Complex.norm_real,Real.norm_eq_abs]
++      norm_num
+     unfold registeredPrimaryScale
+     rw [norm_div,norm_mul,norm_neg,Complex.norm_I,one_mul,norm_pow,Complex.norm_real,
+-      Real.norm_eq_abs,abs_of_pos d.property]
+-    norm_num <;> linarith only [cube]
+-  have first := registered_vacuum_rectangle zero paid rect
++      Real.norm_eq_abs,abs_of_pos d.property,four]
++    linarith only [cube]
++  have first : (∑ i : Fin 2, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (![A,B] i)) ≤
++      ‖registeredPrimaryScale d‖*initial :=
++    registered_vacuum_rectangle (scale:=registeredPrimaryScale d) zero paid rect
+   rw [Fin.sum_univ_two] at first
+   change (rect.sup (schwartzSeminormFamily ℂ X ℂ)) A +
+     (rect.sup (schwartzSeminormFamily ℂ X ℂ)) B ≤ ‖registeredPrimaryScale d‖*initial at first
+@@ -95804,7 +95809,7 @@ theorem RegisteredHermiteBudget.fine_path
+     exact ⟨⟨start,fun _ => mul_nonneg (norm_nonneg _) start,mul_nonneg (norm_nonneg _) start,
+       mul_nonneg (norm_nonneg _) start⟩,fun _ => start,start,start⟩
+   | succ i ih =>
+-    rw [move]
++    rw [move i]
+     have fit := span.2.2 i.val i.isLt
+     refine step i (vals i.castSucc.val) ih.1 ?_ fit.1 fit.2
+     intro hi
+@@ -95939,6 +95944,378 @@ theorem registered_fine_terminal_source
+ 
+ #print axioms registered_fine_terminal_source
+ 
++
++section RegisteredTerminalProjection
++open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
++open Installation.PolarGap Installation.NativeAccelerationJets
++open Endpoint.InvoicePrimitives SliceCoordinates DirectedMasterFunding
++set_option synthInstance.maxSize 4096
++set_option maxHeartbeats 24000000
++
++variable {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
++
++/-- The centre need not belong to the cell. Apply the projection estimate
++at order zero to a constant row with the purchased window inverse. -/
++theorem registered_fine_projection_centers
++    (dim : ℕ) (metric : W ≃L[ℝ] StrongDual ℝ W) (invoice : ℝ) :
++    ∃ B : ℝ, 0 ≤ B ∧
++    ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
++      {body : Host → ∀ i, Set (NativeMarkSource 96 i)}
++      {F₁ : M → CriticalEmbedding.E (criticalDim n)}
++      {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart W dim F₁ chart σ₁}
++      {yc : X} (P : MaterialHaarRoom law body N₁ yc) (c : X), c ∈ P.window →
++    ∀ {ord : ℕ} {t rows : ℝ},
++      N₁.metric = (fun _ => metric) →
++      PurchasedNormalRowBounds N₁ metric ord P.window t rows invoice →
++      ‖metricKernelProjection (N₁.metric c) (N₁.row c)‖ ≤ B := by
++  by_cases positive : ∀ v : W, v ≠ 0 → 0 < metric v v
++  · obtain ⟨inverse,_,win⟩ := registered_visit_window_inverse (n:=n) (M:=M) dim metric invoice
++    obtain ⟨B,bn,pay⟩ := Endpoint.exists_physical_projection_positive_jet_price
++      (n:=n) (q:=dim) metric positive 0 inverse 0
++    refine ⟨B,bn,?_⟩
++    intro Host law body F₁ chart σ₁ N₁ yc P c hc ord t rows same purchased
++    have paid := pay ⟨1,one_pos⟩ univ univ (fun _ : X => N₁.row c) isOpen_univ Subset.rfl
++      (fun _ _ => N₁.onto c (P.inDomain hc)) contDiffOn_const
++      (fun k lo hi => by omega) (fun _ _ => win N₁ purchased c hc)
++    simpa only [same,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
++      paid.budget.2.2 0 le_rfl c (mem_univ _)
++  refine ⟨0,le_rfl,?_⟩
++  intro Host law body F₁ chart σ₁ N₁ yc P c hc ord t rows same purchased
++  exact (positive (by simpa only [same] using N₁.positive c (P.inDomain hc))).elim
++
++#print axioms registered_fine_projection_centers
++
++/-- Finite projection sums have a polynomial price at arbitrary drift.
++The terminal power is kept separate for the sum of homogeneous stresses. -/
++theorem registered_fine_projection_truncation
++    {J : ℕ} {d : Pos} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
++    (proj : X → W →L[ℝ] W) (c : X) {C Δ : ℝ}
++    (paid : ForcingJet J d U Z proj C)
++    (diff : ForcingJet J d U Z (fun x => proj x - proj c) Δ)
++    (v : W) (m : ℕ) :
++    let rate := (2:ℝ)^J*Δ
++    ForcingJet J d U Z (fun x => registeredProjectionSeries (proj x - proj c) v m)
++      ((1+rate)^m*‖v‖) ∧
++    ForcingJet J d U Z (fun x => -proj x ((⇑(proj x-proj c))^[m+1] v))
++      ((2:ℝ)^J*C*(rate^(m+1)*‖v‖)) := by
++  intro rate
++  have applyJet {A : X → W →L[ℝ] W} {t : X → W} {K T : ℝ}
++      (a : ForcingJet J d U Z A K) (b : ForcingJet J d U Z t T) :
++      ForcingJet J d U Z (fun x => A x (t x)) ((2:ℝ)^J*K*T) :=
++    ForcingJet.bilinear (V:=W →L[ℝ] W) (P:=W) (Q:=W) op sub
++      (ContinuousLinearMap.id ℝ (W →L[ℝ] W))
++      (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=W →L[ℝ] W)) a b
++  have nn : 0 ≤ rate := mul_nonneg (by positivity) diff.budget.2.1
++  have powers (k : ℕ) : ForcingJet J d U Z
++      (fun x => (⇑(proj x-proj c))^[k] v) (rate^k*‖v‖) := by
++    induction k with
++    | zero => simpa using (ForcingJet.const (N:=J) (ell:=d) (U:=U) (Z:=Z) v)
++    | succ k ih =>
++      rw [pow_succ',mul_assoc]
++      simpa only [Function.iterate_succ_apply'] using applyJet diff ih
++  refine ⟨?_,ForcingJet.neg op sub (applyJet paid (powers (m+1)))⟩
++  induction m with
++  | zero =>
++    rw [pow_zero,one_mul]
++    exact ForcingJet.const v
++  | succ m ih =>
++    apply (ForcingJet.add op sub (ForcingJet.const v) (applyJet diff ih)).increase
++    change ‖v‖+rate*((1+rate)^m*‖v‖) ≤ (1+rate)^(m+1)*‖v‖
++    rw [pow_succ']
++    have bound : ‖v‖ ≤ (1+rate)^m*‖v‖ :=
++      le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ (le_add_of_nonneg_right nn))
++    linarith only [bound]
++
++#print axioms registered_fine_projection_truncation
++
++/-- Evaluate the translated terminal source on precisely the test of the
++lifted identity. A bound at c suffices even outside the active window. -/
++theorem RegisteredFineRaw.terminal_projection
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {N J ℓ : ℕ} {K : Submodule ℝ W}
++    {tests : Fin 2 → K} {src : ℕ → SchwartzMap X (K →L[ℝ] ℂ)} {value : ℝ}
++    (read : RegisteredFineRaw
++      (registeredPrimaryRectangles ids N J (ℓ+1) (Fin.last (ℓ+1))) tests (src (ℓ+1)) value)
++    {d : Pos} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
++    (proj : X → W →L[ℝ] W) (c : X) (onKer : ∀ v, proj c v ∈ K) {C B : ℝ}
++    (paid : ForcingJet J d U Z proj C) (frozen : ‖proj c‖ ≤ B)
++    (v : W) (m : ℕ) :
++    let back := (proj c).codRestrict K onKer
++    let q := fun x => back (registeredProjectionSeries (proj x - proj c) v m)
++    let rate := (2:ℝ)^J*(C+B)
++    let testPrice := B*((1+rate)^m*‖v‖)
++    ForcingJet J d U Z q testPrice ∧
++    ForcingJet J d U Z (fun x => src (ℓ+1) ((d:ℝ)⁻¹ • (x-c)) (q x))
++      ((2:ℝ)^J*(2*value)*testPrice) ∧
++    ForcingJet J d U Z (fun x => -proj x ((⇑(proj x-proj c))^[m+1] v))
++      ((2:ℝ)^J*C*(rate^(m+1)*‖v‖)) := by
++  intro back q rate testPrice
++  have bn := (norm_nonneg _).trans frozen
++  have fixed : ForcingJet J d U Z (fun _ => proj c) B := (ForcingJet.const _).increase frozen
++  have moving := registered_fine_projection_truncation op sub proj c paid
++    (ForcingJet.sub op sub paid fixed) v m
++  have hb : ‖back‖ ≤ B := by
++    apply ContinuousLinearMap.opNorm_le_bound _ bn
++    intro t
++    change ‖proj c t‖ ≤ B*‖t‖
++    exact ((proj c).le_opNorm t).trans (mul_le_mul_of_nonneg_right frozen (norm_nonneg _))
++  have test : ForcingJet J d U Z q testPrice :=
++    (ForcingJet.linear op sub back moving.1).increase
++      (mul_le_mul_of_nonneg_right hb moving.1.budget.2.1)
++  have globalJet := (RegisteredFineRaw.terminal (ids:=ids) (N:=N) (J:=J) (ℓ:=ℓ) read).2 c d
++  have localJet : ForcingJet J d U Z (fun x => src (ℓ+1) ((d:ℝ)⁻¹ • (x-c))) (2*value) := by
++    simpa only [div_self d.property.ne',max_self,one_pow,one_mul] using
++      globalJet.change_width (v:=d) (le_refl J) (subset_univ U) (subset_univ Z)
++  exact ⟨test,ForcingJet.bilinear (V:=K →L[ℝ] ℂ) (P:=K) (Q:=ℂ) op sub
++    (ContinuousLinearMap.id ℝ (K →L[ℝ] ℂ))
++    (ContinuousLinearMap.norm_id_le (𝕜:=ℝ) (E:=K →L[ℝ] ℂ)) localJet test,moving.2⟩
++
++#print axioms RegisteredFineRaw.terminal_projection
++
++/-- At visit i every remaining transition contributes N available
++spatial moments. The lower bound also covers i = 0. -/
++theorem registered_fine_remaining_moments
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ)) (N J k : ℕ) :
++    J + k*N ≤ registeredPrimaryOrder ids extra N J k := by
++  induction k with
++  | zero => simp [registeredPrimaryOrder]
++  | succ k ih =>
++    let prev := registeredPrimaryOrder ids extra N J k
++    let rect := registeredPrimaryRequest ids extra prev
++    have mem : (prev,prev+1) ∈ rect := Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++    have below : prev ≤ rect.sup Prod.fst := Finset.le_sup (f:=Prod.fst) mem
++    rw [Nat.succ_mul,← Nat.add_assoc,registeredPrimaryOrder]
++    exact (Nat.add_le_add_right (ih.trans below) N).trans (le_max_left _ _)
++
++#print axioms registered_fine_remaining_moments
++
++/-- Turn the remaining moments into the missing powers, uniformly
++over the position in the list of homogeneous stresses. -/
++theorem registered_fine_far_compensation
++    {a ρ β gain : ℝ} (hp : 0 < a) (small : a ≤ 1) (rp : 0 < ρ)
++    (N L i : ℕ) (hi : i ≤ L) (buy : gain ≤ (N:ℝ)*β) :
++    let p := (L-i)*N
++    let R := ρ*a^(-β)
++    (a^gain)^i ≤ (ρ^p)⁻¹*(a^gain)^L*R^p := by
++  intro p R
++  have pos : 0 < R := mul_pos rp (Real.rpow_pos_of_pos hp _)
++  have norm : (ρ^p)⁻¹*a^((p:ℝ)*β)*R^p = 1 := by
++    unfold R
++    rw [mul_pow,← Real.rpow_mul_natCast hp.le,
++      show -β*(p:ℝ) = -((p:ℝ)*β) by ring,Real.rpow_neg hp.le]
++    have pp := Real.rpow_pos_of_pos hp ((p:ℝ)*β)
++    field_simp <;> ring
++  have axes : gain*((L-i:ℕ):ℝ) ≤ (p:ℝ)*β := by
++    unfold p
++    rw [Nat.cast_mul,mul_assoc,mul_comm gain]
++    exact mul_le_mul_of_nonneg_left buy (Nat.cast_nonneg _)
++  have tail : a^((p:ℝ)*β) ≤ (a^gain)^(L-i) := by
++    rw [← Real.rpow_mul_natCast hp.le]
++    exact Real.rpow_le_rpow_of_exponent_ge hp small axes
++  have eq : (a^gain)^L = (a^gain)^i * (a^gain)^(L-i) := by
++    rw [← pow_add,show i+(L-i) = L by omega]
++  calc
++    _ = (a^gain)^i * ((ρ^p)⁻¹*a^((p:ℝ)*β)*R^p) := by rw [norm,mul_one]
++    _ ≤ (a^gain)^i * ((ρ^p)⁻¹*(a^gain)^(L-i)*R^p) :=
++      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
++        (mul_le_mul_of_nonneg_left tail (inv_nonneg.mpr (pow_nonneg rp.le _)))
++        (pow_nonneg pos.le _)) (pow_nonneg (Real.rpow_nonneg hp.le _) _)
++    _ = _ := by rw [eq]; ring
++
++#print axioms registered_fine_far_compensation
++
++/-- Apply to f i x = hom i x (drift x). The physical jet width may
++differ from the profile width used in the distance to the centre. -/
++theorem registered_fine_far_drift_sum
++    {a ρ β gain : ℝ} (hp : 0 < a) (small : a ≤ 1) (rp : 0 < ρ)
++    (N L J : ℕ) (buy : gain ≤ (N:ℝ)*β)
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ))
++    {d : Pos} {U Z : Set X} (op : IsOpen U) (sub : Z ⊆ U)
++    (c : X) (w : Pos) (f : ℕ → X → ℂ) (fee : ℕ → ℝ)
++    (nn : ∀ i < L, 0 ≤ fee i) (sm : ∀ i < L, ContDiffOn ℝ ∞ (f i) U) :
++    let p := fun i => (L-i)*N
++    let profile := fun i => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (L-i)
++    let R := ρ*a^(-β)
++    let y := fun x : X => (w:ℝ)⁻¹ • (x-c)
++    (∀ i < L, ∀ x ∈ Z, x ∈ tsupport (f i) → R ≤ ‖y x‖) →
++    (∀ i < L, J+p i ≤ profile i → ∀ k ≤ J, ∀ x ∈ Z, x ∈ tsupport (f i) →
++      ‖y x‖^(p i) * ((d:ℝ)^k * ‖iteratedFDeriv ℝ k (f i) x‖) ≤ fee i*(a^gain)^i) →
++    ForcingJet J d U Z (fun x => ∑ i ∈ Finset.range L, f i x)
++      ((∑ i ∈ Finset.range L, fee i*(ρ^(p i))⁻¹)*(a^gain)^L) := by
++  intro p profile R y far charge
++  have pos : 0 < R := mul_pos rp (Real.rpow_pos_of_pos hp _)
++  let bill := fun i => fee i*(ρ^(p i))⁻¹*(a^gain)^L
++  have each (i : ℕ) (hi : i ∈ Finset.range L) : ForcingJet J d U Z (f i) (bill i) := by
++    have lt := Finset.mem_range.mp hi
++    have reg := sm i lt
++    have cap : 0 ≤ bill i := mul_nonneg
++      (mul_nonneg (nn i lt) (inv_nonneg.mpr (pow_nonneg rp.le _)))
++      (pow_nonneg (Real.rpow_nonneg hp.le _) _)
++    refine ⟨reg,reg.of_le (by simp),cap,?_⟩
++    intro k hk x hx
++    by_cases live : x ∈ tsupport (f i)
++    · have depth : J+p i ≤ profile i :=
++        registered_fine_remaining_moments ids (registeredPrimarySectionSlots ids) N J (L-i)
++      have total := charge i lt depth k hk x hx live
++      have enough := registered_fine_far_compensation hp small rp N L i lt.le buy
++      apply le_of_mul_le_mul_right _ (pow_pos pos (p i))
++      rw [mul_comm _ (R^(p i))]
++      apply (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ pos.le (far i lt x hx live) (p i))
++        (mul_nonneg (pow_nonneg d.property.le k) (norm_nonneg _))).trans
++      refine total.trans ((mul_le_mul_of_nonneg_left enough (nn i lt)).trans_eq ?_)
++      change fee i * ((ρ^(p i))⁻¹*(a^gain)^L*R^(p i)) = bill i*R^(p i)
++      unfold bill
++      ring
++    have off : f i =ᶠ[𝓝 x] (fun _ : X => (0:ℂ)) := notMem_tsupport_iff_eventuallyEq.mp live
++    rw [(off.iteratedFDeriv ℝ k).eq_of_nhds]
++    cases k with
++    | zero => simpa only [norm_iteratedFDeriv_zero,norm_zero,mul_zero] using cap
++    | succ k =>
++      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:ℂ),Pi.zero_apply,norm_zero,mul_zero]
++      exact cap
++  rw [Finset.sum_mul]
++  apply ForcingJet.congr op sub (ForcingJet.sum op sub (Finset.range L) f bill each)
++  intro x _
++  first | rfl | simp only [Finset.sum_apply]
++
++#print axioms registered_fine_far_drift_sum
++
++/-- Read one of the purchased profiles on any set of exterior samples.
++The physical derivative weight is cancelled exactly at every order. -/
++theorem registered_fine_far_profile {D₁ : Type*} [NormedAddCommGroup D₁] [NormedSpace ℝ D₁]
++    {J p : ℕ} {U Z : Set X} (c : X) (d : Pos) {R value : ℝ} (rp : 0 < R)
++    (far : ∀ x ∈ Z, R ≤ ‖(d:ℝ)⁻¹ • (x-c)‖)
++    (h : SchwartzMap X D₁) (bound : ∀ l ≤ J, SchwartzMap.seminorm ℝ p l h ≤ value) :
++    ForcingJet J d U Z (fun x => h ((d:ℝ)⁻¹ • (x-c))) (value/R^p) := by
++  let f := fun x : X => h ((d:ℝ)⁻¹ • (x-c))
++  have sm : ContDiff ℝ ∞ f := h.smooth'.comp ((contDiff_id.sub contDiff_const).const_smul _)
++  have same : (fun y => f (c+(d:ℝ) • y)) = (h : X → D₁) := by
++    funext y
++    simp only [f,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
++  have nn : 0 ≤ value := (apply_nonneg _ _).trans (bound 0 (Nat.zero_le _))
++  refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),div_nonneg nn (pow_nonneg rp.le p),?_⟩
++  intro k hk x hx
++  let y := (d:ℝ)⁻¹ • (x-c)
++  have back : c+(d:ℝ) • y = x := by
++    unfold y
++    rw [smul_inv_smul₀ d.property.ne',add_comm,sub_add_cancel]
++  have cost : (d:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ = ‖iteratedFDeriv ℝ k (h : X → D₁) y‖ := by
++    rw [← same,registered_affine_jet_norm,back]
++  apply (le_div_iff₀ (pow_pos rp p)).mpr
++  change (d:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ * R^p ≤ value
++  rw [cost,mul_comm]
++  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ rp.le (far x hx) p)
++    (norm_nonneg _)).trans ((SchwartzMap.le_seminorm ℝ p k h y).trans (bound k hk))
++
++#print axioms registered_fine_far_profile
++
++end RegisteredTerminalProjection
++
++
++/-- Preserve the full cubic factor during the induction. In particular
++the constant chosen in the cut still uses only the unit vacuum price. -/
++theorem registered_fine_vacuum_cubic {floor cap : ℝ} {d : Pos} {A B : SchwartzMap X ℂ}
++    (zero : B = 0)
++    (paid : ∀ k l, SchwartzMap.seminorm ℂ k l A ≤
++      ‖registeredPrimaryScale d‖ * registeredVacuumPrice n floor cap k l)
++    (rect : Finset (ℕ × ℕ)) :
++    let initial := ∑ r ∈ rect, registeredVacuumPrice n floor cap r.1 r.2
++    0 ≤ initial ∧ (rect.sup (schwartzSeminormFamily ℂ X ℂ)) A ≤ (d:ℝ)^3*initial := by
++  intro initial
++  have nn : 0 ≤ initial :=
++    Finset.sum_nonneg fun r _ => registeredVacuumPrice_nonneg n floor cap r.1 r.2
++  have bound : ‖registeredPrimaryScale d‖ ≤ (d:ℝ)^3 := by
++    have four : ‖(4:ℂ)‖ = (4:ℝ) := by
++      rw [show (4:ℂ) = ((4:ℝ):ℂ) by norm_num,Complex.norm_real,Real.norm_eq_abs]
++      norm_num
++    unfold registeredPrimaryScale
++    rw [norm_div,norm_mul,norm_neg,Complex.norm_I,one_mul,norm_pow,Complex.norm_real,
++      Real.norm_eq_abs,abs_of_pos d.property,four]
++    apply div_le_self (pow_nonneg d.property.le _)
++    norm_num
++  have first : (∑ i : Fin 2, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (![A,B] i)) ≤
++      ‖registeredPrimaryScale d‖*initial :=
++    registered_vacuum_rectangle (scale:=registeredPrimaryScale d) zero paid rect
++  rw [Fin.sum_univ_two] at first
++  change (rect.sup (schwartzSeminormFamily ℂ X ℂ)) A +
++    (rect.sup (schwartzSeminormFamily ℂ X ℂ)) B ≤ ‖registeredPrimaryScale d‖*initial at first
++  exact ⟨nn,(le_add_of_nonneg_right (apply_nonneg _ _)).trans
++    (first.trans (mul_le_mul_of_nonneg_right bound nn))⟩
++
++#print axioms registered_fine_vacuum_cubic
++
++theorem registered_fine_values_succ {L : ℕ} (fee : Fin L → ℝ)
++    (h η gain initial : ℝ) (i : Fin L) :
++    registeredFineValues fee h η gain initial i.succ.val =
++      fee i*h^(-η)*h^gain*registeredFineValues fee h η gain initial i.castSucc.val := by
++  change registeredFineValues fee h η gain initial (i.val+1) = _
++  rw [registeredFineValues,dif_pos i.isLt]
++
++#print axioms registered_fine_values_succ
++
++theorem RegisteredHermiteBudget.fine_path_scaled
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids 7 J ℓ par d power a material degree)
++    (schedule : ℓ = 2*nativeGridFeedbackDepth n k+1)
++    (fee : Fin (ℓ+1) → ℝ) (nn : ∀ i, 0 ≤ fee i)
++    (old err : Pos) (initial : ℝ) (start : 0 ≤ initial) :
++    let limit := registeredGainCut old err ((∏ i, fee i)*initial)
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++    let gain := 7*(blockExponent k/5120)
++    let slots := registeredFineSlots ids
++    let N := registeredFineMoments par
++    let grade := fun i => registeredPrimaryOrder slots (registeredPrimarySectionSlots slots) N J (ℓ+1-i)
++    let rect := registeredPrimaryRectangles slots N J (ℓ+1)
++    (limit:ℝ) ≤ old ∧
++    ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ limit →
++    ∀ (scale : ℝ), 0 ≤ scale → ∀ (tests : Fin 2 → V) (src : ℕ → SchwartzMap X (V →L[ℝ] ℂ)) (A B : ℕ → SchwartzMap X ℂ),
++      src 0 = 0 → B 0 = 0 → ((rect 0).sup (schwartzSeminormFamily ℂ X ℂ)) (A 0) ≤ scale*initial →
++      (∀ (i : Fin (ℓ+1)) (v : ℝ),
++        RegisteredFineReading (rect i.castSucc) tests (src i.val) v →
++        (i.val = 0 → B i.val = 0 ∧
++          ((rect i.castSucc).sup (schwartzSeminormFamily ℂ X ℂ)) (A i.val) ≤ v) →
++        (rect i.succ).sup Prod.fst+N ≤ grade i.val → (rect i.succ).sup Prod.snd ≤ grade i.val →
++        let nextValue := fee i*h^(-par.η)*h^gain*v
++        RegisteredFineReading (rect i.succ) tests (src (i.val+1)) nextValue ∧
++        RegisteredFineRaw (rect i.succ) tests (src (i.val+1)) nextValue) →
++      let vals := registeredFineValues fee h par.η gain initial
++      (∀ i : Fin (ℓ+1+1),
++        RegisteredFineReading (rect i) tests (src i.val) (scale*vals i.val) ∧
++        RegisteredFineRaw (rect i) tests (src i.val) (scale*vals i.val)) ∧
++      vals (ℓ+1)*h^(-(4*C*(par.β+par.η))) ≤ h^(2:ℝ)*(err:ℝ) := by
++  intro limit C gain slots N grade rect
++  have endPrice := paid.fine_terminal schedule fee nn old err initial
++  refine ⟨endPrice.1,?_⟩
++  intro h hp small entered scale ns tests src A B first zero seed step vals
++  have head : vals 0 = initial := rfl
++  have move (i : Fin (ℓ+1)) :
++      vals i.succ.val = fee i*h^(-par.η)*h^gain*vals i.castSucc.val := by
++    change registeredFineValues fee h par.η gain initial (i.val+1) = _
++    rw [registeredFineValues,dif_pos i.isLt]
++  have span := registered_primary_profile_orders slots N J (ℓ+1)
++  refine ⟨?_,endPrice.2 h hp small entered (fun i => vals i.val) start le_rfl
++    (fun i => (move i).le)⟩
++  have base := mul_nonneg ns start
++  intro i
++  induction i using Fin.induction with
++  | zero =>
++    simp only [Fin.val_zero,head,first,RegisteredFineReading,RegisteredFineRaw,map_zero]
++    exact ⟨⟨base,fun _ => mul_nonneg (norm_nonneg _) base,mul_nonneg (norm_nonneg _) base,
++      mul_nonneg (norm_nonneg _) base⟩,fun _ => base,base,base⟩
++  | succ i ih =>
++    have nextCharge : scale*vals i.succ.val =
++        fee i*h^(-par.η)*h^gain*(scale*vals i.castSucc.val) := by
++      rw [move i,mul_left_comm scale]
++    rw [nextCharge]
++    have fit := span.2.2 i.val i.isLt
++    refine step i (scale*vals i.castSucc.val) ih.1 ?_ fit.1 fit.2
++    intro hi
++    have iz : i = 0 := Fin.ext hi
++    subst i
++    exact ⟨zero,seed⟩
++
++#print axioms RegisteredHermiteBudget.fine_path_scaled
++
+ end RegisteredFineReadings
+ 
+ section RegisteredFineShell
+@@ -95994,6 +96371,250 @@ variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (
+   (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+   (fun _ _ k ↦ nativeSamplingUnitBall k) r}
+ 
++
++section RegisteredProfilesCost
++open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
++open Installation.PolarGap Installation.NativeAccelerationJets
++open Endpoint.InvoicePrimitives SliceCoordinates DirectedMasterFunding
++open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
++open CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
++open scoped TensorProduct InnerProductSpace Matrix ComplexOrder Matrix.Norms.Elementwise ComplexConjugate LineDeriv
++open Matrix Metric Filter GlobalEmbedding.Paper.SymmetricSquareNorms
++attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
++set_option maxHeartbeats 180000000
++set_option maxRecDepth 36000
++set_option synthInstance.maxSize 4096
++
++
++/-- The four solved profiles at a single spatial weight. The total
++includes all derivatives from zero through the last extra derivative. -/
++def RegisteredProfileCosts (J w : ℕ) (A B : SchwartzMap X ℂ)
++    (a b : SchwartzMap X (StrongDual ℝ X)) (bill : ℝ) : Prop :=
++  let amount := fun l => (SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B) +
++    (SchwartzMap.seminorm ℝ w l a + SchwartzMap.seminorm ℝ w l b)
++  (∑ l ∈ Finset.range (J+2), amount l) ≤ bill ∧
++    ∀ l ≤ J+1, amount l ≤ bill ∧
++      SchwartzMap.seminorm ℂ w l A ≤ bill ∧ SchwartzMap.seminorm ℂ w l B ≤ bill ∧
++      SchwartzMap.seminorm ℝ w l a ≤ bill ∧ SchwartzMap.seminorm ℝ w l b ≤ bill
++
++theorem RegisteredProfileCosts.mono {J w : ℕ} {A B : SchwartzMap X ℂ}
++    {a b : SchwartzMap X (StrongDual ℝ X)} {bill cap : ℝ}
++    (paid : RegisteredProfileCosts J w A B a b bill) (le : bill ≤ cap) :
++    RegisteredProfileCosts J w A B a b cap := by
++  refine ⟨paid.1.trans le,?_⟩
++  intro l hl
++  obtain ⟨row,hA,hB,ha,hb⟩ := paid.2 l hl
++  exact ⟨row.trans le,hA.trans le,hB.trans le,ha.trans le,hb.trans le⟩
++
++private theorem registered_profiles_tally (J w : ℕ) (A B : SchwartzMap X ℂ)
++    (a b : SchwartzMap X (StrongDual ℝ X)) (direct extra bill : ℝ)
++    (main : ∀ l ∈ Finset.range (J+2),
++      SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B ≤ direct)
++    (comp : (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l a) +
++      (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l b) ≤ extra)
++    (paid : ((J+2:ℕ):ℝ)*direct + extra ≤ bill) :
++    RegisteredProfileCosts J w A B a b bill := by
++  let amount := fun l => (SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B) +
++    (SchwartzMap.seminorm ℝ w l a + SchwartzMap.seminorm ℝ w l b)
++  have rows : (∑ l ∈ Finset.range (J+2),
++      (SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B)) ≤ ((J+2:ℕ):ℝ)*direct :=
++    (Finset.sum_le_sum main).trans_eq (by rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul])
++  have total : (∑ l ∈ Finset.range (J+2), amount l) ≤ bill := by
++    simp only [Finset.sum_add_distrib] at rows
++    simp only [amount,Finset.sum_add_distrib]
++    exact (add_le_add rows comp).trans paid
++  refine ⟨total,?_⟩
++  intro l hl
++  have hA (k : ℕ) := apply_nonneg (SchwartzMap.seminorm ℂ w k) A
++  have hB (k : ℕ) := apply_nonneg (SchwartzMap.seminorm ℂ w k) B
++  have ha (k : ℕ) := apply_nonneg (SchwartzMap.seminorm ℝ w k) a
++  have hb (k : ℕ) := apply_nonneg (SchwartzMap.seminorm ℝ w k) b
++  have nonneg (k : ℕ) : 0 ≤ amount k := add_nonneg
++    (add_nonneg (hA k) (hB k)) (add_nonneg (ha k) (hb k))
++  have one : amount l ≤ bill := (Finset.single_le_sum (f:=amount) (fun k _ => nonneg k)
++    (Finset.mem_range.mpr (Nat.lt_succ_of_le hl))).trans total
++  have complexPart : SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B ≤ bill :=
++    (le_add_of_nonneg_right (add_nonneg (ha l) (hb l))).trans one
++  have realPart : SchwartzMap.seminorm ℝ w l a + SchwartzMap.seminorm ℝ w l b ≤ bill :=
++    (le_add_of_nonneg_left (add_nonneg (hA l) (hB l))).trans one
++  exact ⟨one,(le_add_of_nonneg_right (hB l)).trans complexPart,
++    (le_add_of_nonneg_left (hA l)).trans complexPart,
++    (le_add_of_nonneg_right (hb l)).trans realPart,
++    (le_add_of_nonneg_left (ha l)).trans realPart⟩
++
++#print axioms RegisteredProfileCosts
++#print axioms RegisteredProfileCosts.mono
++#print axioms registered_profiles_tally
++
++/-- The original row window pays the complementary section, and the
++shell pays the Gram inverse on the same draw. The two bills occur in
++a sum, with a single power of the spectral loss for all four profiles. -/
++theorem OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
++    (shell : cbk.originalOuterShell) (J : ℕ)
++    (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ)) (fee₀ : ℕ → ℕ → ℝ)
++    (freq invoice : ℝ) :
++    ∃ cap : ℝ, 0 ≤ cap ∧
++    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ r} (bank : cbk.Anchors δ₀ positive tiny)
++      {radius : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
++      (rooms : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
++        (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
++      (part : ReachedGaussianPartition rooms),
++      (∀ p, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms p) true) →
++      ∀ rate : ℝ, (∀ i : ↥part.labels, (rooms i.val).packet.PolynomialGaussianBounds radius rate freq) →
++      ∀ (i : ↥part.labels) (j : Fin (rooms i.val).packet.count)
++        (c : X) (hc : c ∈ closedBall (rooms i.val).center (part.width i.val))
++        (t : nativeRadialBodies (ordinaryBody (owner i.val))
++          ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j)),
++      let P := (rooms i.val).packet
++      let N₁ := (rooms i.val).normal
++      let room : c ∈ P.window := (rooms i.val).subset ((part.buffer i.val).2 hc).1
++      ∀ {J₀ : ℕ} {τ R₁ : ℝ}, PurchasedNormalRowBounds N₁ met J₀ P.window τ R₁ invoice →
++      let field := P.original j
++      let addr := (c,field.offset c+P.samplingRadius • t.val)
++      let physical := field.angular.physical addr (field.inside c room t)
++      let ξ := field.frequency addr
++      let β := field.angular.right addr
++      let V := (N₁.row c).ker
++      let tests := fun i : Fin 2 => (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : V)
++      let evaluate := fun i => ContinuousLinearMap.apply ℝ ℂ (tests i)
++      let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
++      let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
++      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c)
++        (fderiv ℝ N₁.row c) ξ β (field.angular.left addr)
++      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
++      let u := 1+ordinaryPrimitiveGramPrice 2 W
++      let v := (1+ordinaryPhysicalRowPrice 2 W)^2
++      ∀ {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (h₀ : ℝ), 0 < h₀ → h₀ ≤ 1 →
++      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * h₀^par.η)
++      let ids := registeredFineSlots ids₀
++      let request := registeredPrimaryRequest ids (registeredPrimarySectionSlots ids) J
++      ∀ (p : ℕ) (src : SchwartzMap X (V →L[ℝ] ℂ))
++        (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)),
++      let input : Fin 2 → SchwartzMap X ℂ := if p = 0 then ![A,B] else
++        fun l => SchwartzMap.postcompCLM (evaluate l) src
++      let slots := if p = 0 then fun k l => ({(k,l)} : Finset (ℕ × ℕ)) else ids₀
++      let fee := if p = 0 then fun _ _ => (1:ℝ) else fee₀
++      let r₀ := SchwartzMap.postcompCLM re src
++      let s₀ := SchwartzMap.postcompCLM im src
++      let L₀ := mixedStressRangeSection N₁.stress (N₁.row c) ξ
++      let H := P.ordinaryKernelAction j c t 2 A B
++      let er := r₀-SchwartzMap.postcompCLM re H
++      let ei := s₀-SchwartzMap.postcompCLM im H
++      let invFee := ContinuousLinearMap.opNorm (E := StrongDual ℝ V)
++        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) L₀
++      ∀ {proj drift ground solve realEq imagEq sectionEq rest : Prop},
++      (proj ∧ drift ∧ ground ∧ solve ∧
++        (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
++          fee k l*(if p = 0 then 1 else u)*(if p = 0 then 1 else v)*
++            (1+(if p = 0 then 1 else gap)⁻¹)*
++            ∑ i : Fin 2, ((slots k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) ∧
++        realEq ∧ imagEq ∧ sectionEq ∧
++        (∀ k l : ℕ,
++          SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
++          SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er) ∧
++        rest) →
++      ∀ {value : ℝ}, RegisteredFineReading request tests src value →
++      (p = 0 → B = 0 ∧ (request.sup (schwartzSeminormFamily ℂ X ℂ)) A ≤ value) →
++
++      ∀ w ≤ J, RegisteredProfileCosts J w A B a b (cap*h₀^(-par.η)*value) := by
++  classical
++  let full := registeredFineSlots ids₀
++  let fee₁ := registeredFineFee fee₀
++  let out := Finset.Iic (J+1,J+2)
++  have nn : ∀ k l, 0 ≤ fee₁ k l := registered_fine_fee_nonneg fee₀
++  obtain ⟨win,_,winPaid⟩ := registered_visit_window_inverse (n:=n) (M:=M) qFrame met invoice
++  obtain ⟨Ksec,Kact,ns,nk,sectionPaid⟩ :=
++    OriginalTerminalTemplates.originalOuterShell.registered_prepaid_section_fee
++      (parameter:=parameter) (cbk:=cbk) shell win freq J full fee₁ nn
++  obtain ⟨Kang,ng,angular⟩ := OriginalTerminalTemplates.registered_outer_shell_partition_price
++    (parameter:=parameter) (cbk:=cbk) shell
++  obtain ⟨left,nl,leftPaid⟩ := OriginalTerminalTemplates.originalOuterShell.registered_left_price
++    (parameter:=parameter) (cbk:=cbk) shell
++  let E := 2*max 1 left
++  let D₀ := ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)
++  let F₀ := 2*∑ z ∈ out, fee₁ z.1 z.2
++  let scalar := F₀*Kang*E
++  let extra := |(2:ℝ)|⁻¹*Ksec*(D₀+D₀*(Kact*E))
++  let cap := ((J+2:ℕ):ℝ)*scalar+extra
++  have ne : 0 ≤ E := mul_nonneg (by norm_num) (zero_le_one.trans (le_max_left _ _))
++  have nd : 0 ≤ D₀ := by unfold D₀; positivity
++  have nf : 0 ≤ F₀ := mul_nonneg (by norm_num) (Finset.sum_nonneg fun z _ => nn z.1 z.2)
++  have nc : 0 ≤ cap := by unfold cap scalar extra; positivity
++  refine ⟨cap,nc,?_⟩
++  intro δ₀ positive tiny bank radius site owner rooms part trace rate early i j c hc t
++    P N₁ room J₀ τ R₁ purchased field addr physical ξ β V tests evaluate re im pair W u v
++    stage par h₀ hp ha gap ids request p src A B a b input slots fee r₀ s₀ L₀ H er ei invFee
++    proj drift ground solve realEq imagEq sectionEq rest record value read seed w hw
++  obtain ⟨_,_,_,_,cost,_,_,_,paid,_⟩ := record
++  have gram : twoColumnGram W = phaseRowGram pair.1 pair.2 :=
++    sqrtWeightedColumns_gram_eq_phaseRowGram (field.angular.hessian addr) pair.1 pair.2
++      physical.2.2.1 physical.2.2.2.1 physical.2.2.2.2.1.posSemidef
++  have definite : (twoColumnGram W).PosDef := gram.symm ▸ physical.2.2.2.2.2.2.1
++  have pg : 0 < gap := mul_pos (by norm_num : (0:ℝ) < 2)
++    (mul_pos (abs_pos.mpr (spectralMinus_neg (gramDet_pos_of_posDef W definite)).ne)
++      (Real.rpow_pos_of_pos hp _))
++
++  have tariff := (registered_fine_series_cost ids₀ fee₀ p A B input W pg cost).2.2
++  have inputs := registered_fine_first_input request tests src A B p read seed
++
++  have start := read.1
++  have tested (l : Fin 2) : ‖evaluate l‖ ≤ left := by
++    have up : ‖evaluate l‖ ≤ ‖tests l‖ := by
++      apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
++      intro g
++      exact (g.le_opNorm (tests l)).trans_eq (mul_comm _ _)
++    exact up.trans (leftPaid bank (rooms i.val) (trace i.val) j c room t l)
++  have comp (g : ℂ →L[ℝ] ℝ) : ‖(ContinuousLinearMap.compL ℝ V ℂ ℝ) g‖ ≤ ‖g‖ := by
++    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
++    intro f
++    exact g.opNorm_comp_le f
++  have pulled := registered_primary_rect_inputs full (registeredPrimarySectionSlots full) J
++    input r₀ s₀ (fun _ => max 1 left) ‖Complex.reCLM‖ ‖Complex.imCLM‖ value
++    (fun l => (inputs l).trans (mul_le_mul_of_nonneg_right (max_le_max le_rfl (tested l)) start))
++    (read.2.2.1.trans (mul_le_mul_of_nonneg_right (comp Complex.reCLM) start))
++    (read.2.2.2.trans (mul_le_mul_of_nonneg_right (comp Complex.imCLM) start))
++  have size : registeredGainSize input (registeredPrimarySectionSlots full J) ≤ E*value := by
++    simpa only [Fin.sum_univ_two,E,two_mul] using pulled.2.1
++  have ang : u*v*(1+gap⁻¹) ≤ Kang*h₀^(-par.η) := by
++    simpa only [zero_add,neg_mul,one_mul] using
++      angular bank rooms part trace i j c hc t h₀ 0 par.η hp ha le_rfl par.eta_pos.le
++  have loss : 1 ≤ h₀^(-par.η) := by
++    rw [Real.rpow_neg hp.le]
++    exact (one_le_inv₀ (Real.rpow_pos_of_pos hp _)).mpr (Real.rpow_le_one hp.le ha par.eta_pos.le)
++  have pairBound := CriticalEmbedding.Convergence.registered_signed_schwartz_cap out full fee₁ nn
++    input A B (mul_nonneg ng (Real.rpow_nonneg hp.le _)) ang (fun k l => by
++      simpa only [mul_assoc] using tariff k l)
++  have sumBound : (out.sup (schwartzSeminormFamily ℂ X ℂ)) A +
++      (out.sup (schwartzSeminormFamily ℂ X ℂ)) B ≤ scalar*h₀^(-par.η)*value := by
++    apply pairBound.trans
++    apply (mul_le_mul_of_nonneg_left size (show 0 ≤ F₀*(Kang*h₀^(-par.η)) by positivity)).trans_eq
++    unfold scalar
++    ring
++  have main (l : ℕ) (hl : l ∈ Finset.range (J+2)) :
++      SchwartzMap.seminorm ℂ w l A + SchwartzMap.seminorm ℂ w l B ≤ scalar*h₀^(-par.η)*value := by
++    have mem : (w,l) ∈ out := Finset.mem_Iic.mpr
++      ⟨Nat.le_succ_of_le hw,(Finset.mem_range.mp hl).le⟩
++    exact (add_le_add
++      (Seminorm.le_finset_sup_apply (p:=schwartzSeminormFamily ℂ X ℂ) (x:=A) mem)
++      (Seminorm.le_finset_sup_apply (p:=schwartzSeminormFamily ℂ X ℂ) (x:=B) mem)).trans sumBound
++  have sec := sectionPaid bank rooms part trace rate early i j c hc t (winPaid N₁ purchased c room)
++    h₀ par.η hp ha par.eta_pos.le A B input L₀ r₀ s₀ a b tariff rfl paid w hw
++  have tail : (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l a) +
++      (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l b) ≤ extra*h₀^(-par.η)*value := by
++    have lift := (pulled.2.2 w hw).trans (le_mul_of_one_le_right (mul_nonneg nd start) loss)
++    have act := mul_le_mul_of_nonneg_left size (show 0 ≤ Kact*h₀^(-par.η) by positivity)
++    apply (sec.2.2.1.trans sec.2.2.2).trans
++    apply (mul_le_mul_of_nonneg_left
++      (add_le_add lift (mul_le_mul_of_nonneg_left act nd))
++      (show 0 ≤ |(2:ℝ)|⁻¹*Ksec by positivity)).trans_eq
++    unfold extra D₀
++    ring
++  exact registered_profiles_tally J w A B a b (scalar*h₀^(-par.η)*value) (extra*h₀^(-par.η)*value)
++    (cap*h₀^(-par.η)*value) main tail (by unfold cap; apply le_of_eq; ring)
++
++#print axioms OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
++end RegisteredProfilesCost
++
+ section RegisteredReadPaid
+ open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
+ open Installation.PolarGap Installation.NativeAccelerationJets
+@@ -96137,6 +96758,238 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_read_paid
+   exact ⟨⟨no,scalar,realPaid,imagPaid⟩,rawScalar,rawReal,rawImag⟩
+ 
+ #print axioms OriginalTerminalTemplates.originalOuterShell.registered_read_paid
++
++/-- The schedule is fixed before the bank and every site. The same
++sequence supplies the four observations and the exact lifted identity. -/
++theorem OriginalTerminalTemplates.originalOuterShell.registered_fine_fields
++    (shell : cbk.originalOuterShell) (std : eb = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
++    {stage J L₀ dim a₀ material degree : ℕ} {pow₀ : Pos}
++    (par : PhysicalFeedbackParameters n stage)
++    (schedule : L₀ = 2*nativeGridFeedbackDepth n stage+1)
++    (floor freq Cχ cG G₀ B₀ ρ₀ B₁ invoice : ℝ)
++    (lower : 0 < floor) (high : 0 ≤ freq) (cg : 0 < cG) (hg : 0 ≤ G₀)
++    (np : 0 < ρ₀) (price : 4*(ρ₀^(registeredFineMoments par))⁻¹ ≤ B₀)
++    (old err : Pos) :
++    let upper := (∑ l : Fin qFrame, ‖physicalNormalColumnRead j₀ l‖)*B₁
++    let inverse := 1+invoice
++    let ids₀ := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=qFrame)).choose
++    let fee₀ := (exists_priced_registered_feedback_profiles_uniform
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=qFrame) floor freq lower high).choose
++    let slots := registeredFineSlots ids₀
++    let N := registeredFineMoments par
++    let grade := fun p => registeredPrimaryOrder slots (registeredPrimarySectionSlots slots) N J (L₀+1-p)
++    let need := registeredPrimaryOrder slots (registeredPrimarySectionSlots slots) N J (L₀+1+1)
++    let rect := registeredPrimaryRectangles slots N J (L₀+1)
++    let gain := 7*(blockExponent stage/5120)
++    let C₀ := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => dim) (fun _ => pow₀)) : ℝ)
++    let initial := ∑ q ∈ rect 0, registeredVacuumPrice n floor freq q.1 q.2
++    RegisteredHermiteBudget ids₀ 7 J L₀ par dim pow₀ a₀ material degree →
++    need+1 ≤ material →
++    ∃ fee solution : Fin (L₀+1) → ℝ, (∀ p, 0 ≤ fee p) ∧ (∀ p, 0 ≤ solution p) ∧
++    let limit := registeredGainCut old err ((∏ p, fee p)*initial)
++    (limit:ℝ) ≤ old ∧
++    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {tiny : δ₀ ≤ r} (bank : cbk.Anchors δ₀ positive tiny)
++      {radius : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
++      (rooms : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
++        (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
++      (part : ReachedGaussianPartition rooms),
++      (∀ p, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms p) true) →
++      (∀ i : ↥part.labels, (rooms i.val).packet.PolynomialGaussianBounds radius floor freq) →
++      site.amplitude ≤ limit →
++      ∀ (i : ↥part.labels) (j : Fin (rooms i.val).packet.count)
++        (c : X) (hc : c ∈ closedBall (rooms i.val).center (part.width i.val))
++        (t : nativeRadialBodies (ordinaryBody (owner i.val))
++          ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j)),
++      let P := (rooms i.val).packet
++      let N₁ := (rooms i.val).normal
++      let ob := site.chart (owner i.val)
++      let room : c ∈ P.window := (rooms i.val).subset ((part.buffer i.val).2 hc).1
++      let field := P.original j
++      let addr := (c,field.offset c+P.samplingRadius • t.val)
++      let physical := field.angular.physical addr (field.inside c room t)
++      let ξ := field.frequency addr
++      let β := field.angular.right addr
++      let V₀ := (N₁.row c).ker
++      let tests := fun i : Fin 2 => (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : V₀)
++      let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
++      let h₀ := site.amplitude
++      let vals := registeredFineValues fee h₀ par.η gain initial
++      let Ω := P.window ∩ ob.target
++      let G := site.reference ∘ (ob.symm : X → M)
++      let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)
++      Endpoint.SpectralSeparated (P.fieldRatio j c t) (h₀^par.η) →
++      Module.finrank ℝ sym.ker = 2 →
++      ∀ {τ : ℝ} (w : Pos), (w:ℝ) = τ/128 → (w:ℝ) ≤ 1 →
++      (rooms i.val).radius = τ/4 → part.width i.val = (rooms i.val).radius/2 →
++      (∀ l ≤ material, PurchasedNormalRowBounds N₁ met l P.window τ B₁ invoice) →
++      RegisteredOffsetMap (site.G ∘ (ob.symm : X → M)) need w (rooms i.val).active cG G₀ →
++      (∀ x ∈ ob.target, Injective (fderiv ℝ G x)) →
++      ∀ {d₀ mesh : Pos} {r₁ : ℝ} {z : X},
++      (d₀:ℝ) ≤ mesh → (mesh:ℝ) ≤ r₁ → (d₀:ℝ) ≤ w →
++      let U₀ := ball z (2*r₁)
++      U₀ ⊆ closedBall (rooms i.val).center (part.width i.val) →
++      r₁ ≤ 4*(w:ℝ) → r₁ ≤ B₀*(w:ℝ)*h₀^gain →
++      ∀ χ : ℕ → X → ℝ, (∀ p, HasCompactSupport (χ p)) → (∀ p, tsupport (χ p) ⊆ U₀) →
++      (∀ p, ContDiff ℝ ∞ (χ p)) →
++      (∀ p, ForcingJet (grade p+1) mesh univ univ (χ p) Cχ ∧
++        ForcingJet (grade p+1) mesh U₀ U₀ (χ p) Cχ) →
++      (∀ p < L₀, ∀ x ∈ tsupport (χ p), χ (p+1) x = 1) →
++      (c ∉ U₀ → ∀ (p : ℕ) (y : X), c+(d₀:ℝ) • y ∈ tsupport (χ p) → ρ₀*h₀^(-par.β) ≤ ‖y‖) →
++      (∀ (p : ℕ) (y : X), c+(d₀:ℝ) • y ∈ tsupport (χ p) → ‖y‖ < ρ₀*h₀^(-par.β) →
++        χ p =ᶠ[𝓝 (c+(d₀:ℝ) • y)] fun _ => 1) →
++      ∃ (src : ℕ → SchwartzMap X (V₀ →L[ℝ] ℂ))
++        (A B : ℕ → SchwartzMap X ℂ) (a b : ℕ → SchwartzMap X (StrongDual ℝ X)),
++      src 0 = 0 ∧ B 0 = 0 ∧
++      let raw := field.angular.hessian addr
++      let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
++      let chirp := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
++      (∀ y, A 0 y = registeredPrimaryScale d₀ * (physicalSchwartzChirp 2 0 chirp y *
++        (Real.exp (-Q y y) : ℂ))) ∧
++      (∀ p y q, P.ordinaryKernelAction j c t 2 (A p) (B p) y q +
++        Complex.I*2*((sym (a p y) q : ℂ)+Complex.I*(sym (b p y) q : ℂ)) = src p y q) ∧
++      (∀ p y q, src (p+1) y q =
++        -P.ordinaryDoubleKernelRemainder j c y t q d₀ (A p) (B p) (a p) (b p) (χ p)) ∧
++      (∀ p : Fin (L₀+1+1),
++        RegisteredFineReading (rect p) tests (src p.val) ((d₀:ℝ)^3*vals p.val) ∧
++        RegisteredFineRaw (rect p) tests (src p.val) ((d₀:ℝ)^3*vals p.val)) ∧
++      (∀ p : Fin (L₀+1), ∀ k ≤ grade p.val, RegisteredProfileCosts (grade p.val) k
++        (A p.val) (B p.val) (a p.val) (b p.val) (solution p*h₀^(-par.η)*((d₀:ℝ)^3*vals p.val))) ∧
++      vals (L₀+1)*h₀^(-(4*C₀*(par.β+par.η))) ≤ h₀^(2:ℝ)*(err:ℝ) ∧
++      ForcingJet J d₀ U₀ U₀ (fun x => src (L₀+1) ((d₀:ℝ)⁻¹ • (x-c))) (2*((d₀:ℝ)^3*vals (L₀+1))) ∧
++      let φ := fun _ : Unit => fun w => ξ (w-c)
++      let wave := fun _ : Unit => (d₀:ℝ)^2
++      let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
++      let cov := fun i => ordinaryReturnCovectors c d₀ β carrier (A i) (B i) (a i) (b i)
++      ∃ U V : ℕ → M → Y,
++        (∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (U i)) ∧ (∀ i, ContMDiff IM 𝓘(ℝ,Y) ∞ (V i)) ∧
++        (∀ i, tsupport (U i) ⊆ ob.symm '' tsupport (χ i)) ∧
++        (∀ i, tsupport (V i) ⊆ ob.symm '' tsupport (χ i)) ∧
++        (∀ i, RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ G N₁.frame str ob Ω (χ i)
++          (cov i) carrier 0 0 (U i) (V i)) ∧
++        let I := Finset.range (L₀+1)
++        tsupport (∑ i ∈ I, U i) ⊆ ob.symm '' tsupport (χ L₀) ∧
++        tsupport (∑ i ∈ I, V i) ⊆ ob.symm '' tsupport (χ L₀) ∧
++        ContMDiff IM 𝓘(ℝ,Y) ∞ (∑ i ∈ I, U i) ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ (∑ i ∈ I, V i) ∧
++        ∀ x ∈ Ω, ∀ u w : X,
++          let v := N₁.stress.symm (symmetricSquareProduct X u w)
++          let proj := fun z => metricKernelProjection (N₁.metric z) (N₁.row z)
++          let hom := fun i t => (homogeneousStress N₁.stress G (fun y ↦ χ i y • (cov i y).1) x t : ℂ) +
++            Complex.I * (homogeneousStress N₁.stress G (fun y ↦ χ i y • (cov i y).2) x t : ℂ)
++          let strain := fun f ↦ quarticPacketComponent ob u w (linearStrain (I := IM) site.σ site.reference f) x
++          let back := (proj c).codRestrict (N₁.row c).ker
++            (metricKernelProjection_mem (N₁.metric c) (N₁.positive c (P.inDomain room))
++              (N₁.row c) (N₁.onto c (P.inDomain room)))
++          ∀ m : ℕ,
++          let q := back (registeredProjectionSeries (proj x - proj c) v m)
++          let drift := -proj x ((⇑(proj x-proj c))^[m+1] v)
++          (strain (∑ i ∈ I, U i) : ℂ) + Complex.I*(strain (∑ i ∈ I, V i) : ℂ) =
++            2 * (-(carrier x * src (L₀+1) ((d₀:ℝ)⁻¹ • (x-c)) q) - ∑ i ∈ I, hom i drift) := by
++  classical
++  intro upper inverse ids₀ fee₀ slots N grade need rect gain C₀ initial budget bought
++  let offsets := fun p : Fin (L₀+1) =>
++    OriginalTerminalTemplates.originalOuterShell.registered_visit_offsets
++      (parameter:=parameter) (cbk:=cbk) shell (grade p.val) B₁ invoice freq cG G₀ cg hg
++  let visit := fun p : Fin (L₀+1) =>
++    OriginalTerminalTemplates.originalOuterShell.registered_read_paid
++      (parameter:=parameter) (cbk:=cbk) shell (grade p.val) N (rect p.succ)
++      ids₀ fee₀ (offsets p).choose Cχ cG G₀ upper inverse B₀ ρ₀ freq invoice
++  let profiles := fun p : Fin (L₀+1) =>
++    OriginalTerminalTemplates.originalOuterShell.registered_profiles_cost
++      (parameter:=parameter) (cbk:=cbk) shell (grade p.val) ids₀ fee₀ freq invoice
++  let solution := fun p => (profiles p).choose
++  let fee := fun p => (visit p).choose
++  have nn : ∀ p, 0 ≤ fee p := fun p => (visit p).choose_spec.1
++  refine ⟨fee,solution,nn,fun p => (profiles p).choose_spec.1,?_⟩
++  intro limit
++  refine ⟨(budget.fine_terminal schedule fee nn old err initial).1,?_⟩
++  intro δ₀ positive tiny bank radius site owner rooms part trace early entered i j c hc t
++    P N₁ ob room field addr physical ξ β V₀ tests sym h₀ vals Ω G str sel rank τ w width small
++    rad kept purchased position immersion d₀ mesh r₁ z fits within
++    narrow U₀ home short fine χ compact held reg cut nested far flat
++  have inside : U₀ ⊆ P.window := fun _ hx =>
++    (rooms i.val).subset ((part.buffer i.val).2 (home hx)).1
++  have order (p : ℕ) : grade p+1 ≤ need :=
++    ((registered_primary_profile_orders slots N J (L₀+1)).2.1 p).2
++  have metric : ∀ x ∈ Ω, N₁.metric x = N₁.metric c := by
++    intro x _
++    have eq : N₁.metric = fun _ => met := (rooms i.val).metric_eq
++    rw [eq]
++  have atlas₀ : ob ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val)) (site.center (owner i.val)) site.scale
++  have nz : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
++  have basisEq : P.basis = eb := (trace i.val).basis_eq (anchors:=bank) (q:=parameter)
++  have gaussian : P.PolynomialGaussianBounds P.samplingRadius floor freq := by
++    change (rooms i.val).packet.PolynomialGaussianBounds (rooms i.val).packet.samplingRadius floor freq
++    rw [(rooms i.val).sample_eq]
++    exact early i
++  let basis := (P.registered_visit_basis c room).toBasis
++  have allFields := P.registered_primary_fields_prepaid (basisEq.trans std) j c room t basis
++    atlas₀ site.smooth nz lower high (Real.rpow_pos_of_pos site.positive par.η) sel gaussian
++  have fit : (w:ℝ) ≤ 2*τ := by linarith only [width,w.2]
++  obtain ⟨domain,geo⟩ := registered_offset_owner_geometry (J:=need) (w:=w) (rooms i.val) fit
++    (fun y hy => immersion y (N₁.inside hy)) (purchased (need+1) bought) position
++  have sample : U₀ ⊆ (rooms i.val).active := fun _ hx => ((part.buffer i.val).2 (home hx)).1
++  have unscaled := registered_visit_unscale_geometry (site:=site) (o:=owner i.val)
++    (P.openWindow.inter ob.open_target) domain geo
++  have actualCG : 0 < (site.scale:ℝ)^2*cG := mul_pos (pow_pos site.scale.property _) cg
++  have each (p : ℕ) : grade p+1 ≤ need+1 := (order p).trans (Nat.le_succ _)
++  obtain ⟨K₀,F₀',_,_,solve⟩ := allFields.2 χ compact grade
++    (ord:=need+1) (Z:=(rooms i.val).active) (mesh:=mesh) (y₀:=z) (r:=2*r₁) (C:=Cχ)
++    inside sample held metric unscaled each w.2 actualCG reg (fun p => (cut p).1) rank
++  have smallD : (d₀:ℝ) ≤ 1 := narrow.trans small
++  have center : z ∈ U₀ := mem_ball_self (by linarith only [mesh.2,within])
++  obtain ⟨src,A,B,a,b,init,record,lifted⟩ := solve d₀ smallD z center (registeredPrimaryScale d₀)
++  have seed := (record 0).2.2.1 rfl
++  have vacuum := P.registered_primary_vacuum j c room t lower gaussian (registeredPrimaryScale d₀)
++    (A 0) seed.2
++  have start := registered_fine_vacuum_cubic seed.1 vacuum (rect 0)
++  have path := (RegisteredHermiteBudget.fine_path_scaled (V:=V₀) budget schedule fee nn old err initial
++    start.1).2 h₀ site.positive site.small entered ((d₀:ℝ)^3) (pow_nonneg d₀.2.le _) tests src A B init seed.1 start.2
++  have paid :
++      (∀ p : Fin (L₀+1+1),
++        RegisteredFineReading (rect p) tests (src p.val) ((d₀:ℝ)^3*vals p.val) ∧
++        RegisteredFineRaw (rect p) tests (src p.val) ((d₀:ℝ)^3*vals p.val)) ∧
++      vals (L₀+1)*h₀^(-(4*C₀*(par.β+par.η))) ≤ h₀^(2:ℝ)*(err:ℝ) := by
++    apply path
++    intro p v prior first moments orders
++    have localRows := purchased (grade p.val+1) ((order p.val).trans
++      ((Nat.le_succ need).trans bought))
++    have localMap : RegisteredOffsetMap (site.G ∘ (ob.symm : X → M)) (grade p.val) w
++        (rooms i.val).active cG G₀ :=
++      ⟨position.1,position.2.1,position.2.2.1,fun l hl =>
++        position.2.2.2 l (hl.trans ((order p.val).trans (Nat.le_succ need)))⟩
++    have ext := (offsets p).choose_spec.2 bank rooms part trace floor early i j c hc t
++      w width small rad kept localRows localMap U₀ home
++    exact (visit p).choose_spec.2 bank rooms part trace floor early i j c hc t
++      localRows geo (le_of_eq (mul_one upper)) (each p.val) w.2 small cg
++      (d₀:=d₀) (mesh:=mesh) (r₁:=r₁) (z:=z) fits within narrow inside sample
++      par h₀ gain site.positive site.small np (registered_fine_moments par).le price short fine
++      (χ p.val) (cut p.val).2 (offsets p).choose_spec.1
++      (fun l => Classical.choice (ext l).1) (fun l => Classical.choice (ext l).2)
++      (fun h => far h p.val) (flat p.val) (held p.val) (compact p.val)
++      p.val (src p.val) (src (p.val+1)) (A p.val) (B p.val) (a p.val) (b p.val)
++      (record p.val) prior first moments orders
++  have last := registered_fine_terminal_source (ids:=slots) (N:=N) (J:=J) (ℓ:=L₀)
++    (tests:=tests) (src:=src) (vals:=fun i => (d₀:ℝ)^3*vals i) paid.1
++  refine ⟨src,A,B,a,b,init,seed.1,seed.2,fun p => (record p).2.2.2.1,?_,paid.1,?_,paid.2,
++    last.2 c d₀ U₀ U₀,?_⟩
++  · intro p
++    exact (record p).2.2.2.2.2.2.2.2.2.2.2.1
++  · intro p k hk
++    refine (profiles p).choose_spec.2 bank rooms part trace floor early i j c hc t
++      (purchased (need+1) bought) par h₀ site.positive site.small p.val
++      (src p.val) (A p.val) (B p.val) (a p.val) (b p.val)
++      (record p.val) (paid.1 p.castSucc).1 ?_ k hk
++    intro h
++    have zero : p = 0 := Fin.ext h
++    subst p
++    exact ⟨seed.1,start.2⟩
++  · obtain ⟨U,V,sU,sV,kU,kV,reps,finish⟩ := lifted
++    exact ⟨U,V,sU,sV,kU,kV,reps,finish L₀ nested⟩
++
++#print axioms OriginalTerminalTemplates.originalOuterShell.registered_fine_fields
++
+ end RegisteredReadPaid
+ 
+ end RegisteredFineShell
