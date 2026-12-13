@@ -1368,6 +1368,108 @@ theorem registered_live_truncation (stage : ℕ) (C K loss : ℝ) (cn : 0 ≤ C)
   intro V _ _ f budget
   exact (err t V f).trans (deep h η hp hs pos.le le_rfl _ budget)
 
+/-- Number of center derivatives needed on the mass, counted backwards
+from the last retained Neumann term. At a step with output order j we
+use the lattice rule N=j. -/
+def registeredIntegralDepth (n q L : ℕ) : ℕ → ℕ
+  | 0 => L+(L+n+1)
+  | k+1 => let j := registeredIntegralDepth n q L k + q
+           j+(j+n+1)
+
+theorem registered_integral_depth_cost (n q L k : ℕ) :
+    registeredIntegralDepth n q L k + (2*q+n+1) =
+      2^k * (L+(L+n+1)+(2*q+n+1)) := by
+  induction k with
+  | zero => simp [registeredIntegralDepth]
+  | succ k ih =>
+    rw [pow_succ',mul_assoc,← ih,registeredIntegralDepth]
+    omega
+
+theorem registered_integral_depth_schedule (n q L t : ℕ) :
+    let output := fun k : ℕ => if k = t then L else registeredIntegralDepth n q L (t-(k+1)) + q
+    let need := fun k => registeredIntegralDepth n q L (t-k)
+    (∀ k ≤ t, need k = output k + (output k+n+1)) ∧
+    (∀ k < t, output k = need (k+1) + q) ∧
+    ∀ k ≤ t, need k ≤ registeredIntegralDepth n q L t := by
+  intro output need
+  have mono : Monotone (registeredIntegralDepth n q L) := by
+    apply monotone_nat_of_le_succ
+    intro k
+    simp only [registeredIntegralDepth]
+    omega
+  refine ⟨?_,?_,fun k _ => mono (Nat.sub_le _ _)⟩
+  · intro k hk
+    by_cases same : k = t
+    · simp [same,need,output,registeredIntegralDepth]
+    · dsimp only [need,output]
+      rw [ite_eq_right same,show t-k = (t-(k+1))+1 by omega,registeredIntegralDepth]
+  · intro k hk
+    exact ite_eq_right (Nat.ne_of_lt hk)
+
+theorem registered_integral_budget (n p q L t : ℕ) :
+    let budget := registeredIntegralDepth n q L t + p
+    registeredIntegralDepth n q L t + p ≤ budget ∧
+    (∀ k ≤ t, registeredIntegralDepth n q L (t-k) ≤ budget) ∧
+    ∀ k < t, registeredIntegralDepth n q L (t-(k+1)) + q ≤ budget := by
+  intro budget
+  obtain ⟨step,previous,small⟩ := registered_integral_depth_schedule n q L t
+  have all (k) (hk : k ≤ t) : registeredIntegralDepth n q L (t-k) ≤ budget :=
+    (small k hk).trans (Nat.le_add_right _ p)
+  refine ⟨le_rfl,all,?_⟩
+  intro k hk
+  have fit := all k hk.le
+  have first := step k hk.le
+  have second := previous k hk
+  dsimp only at first second
+  rw [first,second] at fit
+  exact (Nat.le_add_right _ _).trans fit
+
+
+/-- A single choice of truncation, derivative budget and moment degree works
+on every grid. The finite rule and the material budget can both enter the
+constant C. Only the amplitude bound is chosen after that constant. -/
+theorem registered_integral_orders (n p q L : ℕ) {β γ : ℝ}
+    (bp : 0 < β) (gp : 0 < γ) (tailLoss angularLoss target : ℝ) :
+    ∃ (t budget first : ℕ), 0 < t ∧
+      registeredIntegralDepth n q L t + p ≤ budget ∧
+      registeredIntegralDepth n q L t + 1 ≤ budget ∧
+      (∀ k ≤ t, registeredIntegralDepth n q L (t-k) ≤ budget) ∧
+      (∀ k < t, registeredIntegralDepth n q L (t-(k+1)) + q ≤ budget) ∧
+      ∀ degree ≥ first, ∀ C radius : ℝ, 0 ≤ C → 0 ≤ radius →
+      ∃ cap : {s : ℝ // 0 < s}, ∀ h : ℝ, 0 < h → h ≤ (cap:ℝ) →
+        (∀ η price : ℝ, 0 ≤ η → η ≤ h^γ → price ≤ h^(-tailLoss) →
+          (η^t * 2) * price ≤ h^(9/8:ℝ)) ∧
+        ∀ w d step : {s : ℝ // 0 < s}, (step:ℝ) = (d:ℝ) * h^β →
+          (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 →
+        ∀ J ≤ budget, ∀ charge : ℝ, 0 ≤ charge →
+          charge ≤ C * h^(-angularLoss) * (radius * h^β)^(degree+1) →
+          |((step:ℝ)/(d:ℝ))^n| * ((max 1 ((w:ℝ)/(d:ℝ)))^J * charge) ≤ h^target := by
+  obtain ⟨k,deep⟩ := registered_neumann_depth gp tailLoss
+  let t := k+1
+  let budget := registeredIntegralDepth n q L t + max p 1
+  obtain ⟨initial,stages,prior⟩ := registered_integral_budget n (max p 1) q L t
+  obtain ⟨first,order⟩ := registered_angular_degree bp budget angularLoss target
+  refine ⟨t,budget,first,Nat.succ_pos k,Nat.add_le_add_left (le_max_left p 1) _,
+    Nat.add_le_add_left (le_max_right p 1) _,stages,prior,?_⟩
+  intro degree high C radius nc nr
+  obtain ⟨limit,paid⟩ := order degree high C radius nc nr
+  refine ⟨⟨min (limit:ℝ) (1/2),lt_min limit.property (by norm_num)⟩,?_⟩
+  intro h hp entered
+  obtain ⟨hc,small⟩ := le_min_iff.mp entered
+  constructor
+  · intro η price nn upper size
+    have one : η ≤ 1 := upper.trans (Real.rpow_le_one hp.le (by linarith) gp.le)
+    have less : η^t ≤ η^k := pow_le_pow_of_le_one nn one (Nat.le_succ _)
+    calc
+      _ ≤ (η^t * 2) * h^(-tailLoss) := mul_le_mul_of_nonneg_left size (by positivity)
+      _ ≤ (η^k * 2) * h^(-tailLoss) := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right less (by norm_num)) (by positivity)
+      _ ≤ _ := deep h η hp small nn upper _ le_rfl
+  · intro w d step spacing fit J hj charge nonneg cost
+    exact (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (le_max_left 1 ((w:ℝ)/(d:ℝ))) hj) nonneg)
+        (abs_nonneg _)).trans (paid h hp hc w d step spacing fit n charge cost)
+
 end FineNeumann
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
