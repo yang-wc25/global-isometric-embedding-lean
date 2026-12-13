@@ -213,7 +213,8 @@ private theorem normalResidualBox
     (op : IsOpen W) (localGuard : ∀ t, «guard» t ∈ 𝓝 (a t))
     (sign : ∀ t, ∀ᶠ p in 𝓝 (a t), ∀ h : (e t) p ∈ W,
       ((⟨(e t) p,h⟩ : W) ∈ «G» ↔ res t p ≠ 0)) :
-    NormalRoomFilters (RealizedAtlas.room W «G» e coords «guard») base where
+    NormalRoomFilters
+      (normalSetAtIndex (W := W) («G» := «G») (e := e) (coords := coords) («guard» := «guard»)) base where
   near := fun i t hit => mem_interior_iff_mem_nhds.mp
     (RealizedAtlas.open_core W «G» e coords «guard» i hit (loss t))
   basis := by
@@ -602,21 +603,18 @@ private theorem normalRoomResidual (t : Disc) :
   exact near.mono fun p hp h =>
     (hp h).trans (normalResidualTest ((H t).coord.normal_coordinate p))
 
-set_option maxHeartbeats 780000 in
+set_option maxHeartbeats 960000 in
 private theorem normalRoomFilters :
-    NormalRoomFilters normalRooms (fun t : Disc => t.val) :=
-  normalResidualBox (B := Sphere × Pol) (W := remaining) («G» := trueGood)
-    (J := ↥Disc) (P := ModelAt) (Z := fun t : Disc => ↥((H t).germ.read.toLinearMap.ker))
-    (e := chartAtMark) (a := origin) (res := fun t : Disc => (H t).germ.residual)
-    (env := fun t : Disc => (H t).environment) (coords := coordAt) («guard» := guardAt)
-    (fun t : Disc => t.val) (fun t => t.property)
-    (fun t => (operatorProductCenter (topW := Pi.topologicalSpace) R hR Pol t.val.val).1)
-    (fun t => (operatorProductCenter (topW := Pi.topologicalSpace) R hR Pol t.val.val).2)
-    keptOpen
-    (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
-    (normalRoomResidual (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H)
+    NormalRoomFilters (I := Idx) (X := ↥remaining) normalRooms (fun t : Disc => t.val) := by
+  refine normalResidualBox (base := fun t : Disc => t.val) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact fun t => t.property
+  · exact fun t => (operatorProductCenter (topW := Pi.topologicalSpace) R hR Pol t.val.val).1
+  · exact fun t => (operatorProductCenter (topW := Pi.topologicalSpace) R hR Pol t.val.val).2
+  · exact keptOpen
+  · exact fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
+  · exact normalRoomResidual (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR H
 
 local notation "roomFilters" => normalRoomFilters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code)
