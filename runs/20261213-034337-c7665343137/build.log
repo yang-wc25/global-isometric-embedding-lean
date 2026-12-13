@@ -1,0 +1,218 @@
+$ lake build CriticalEmbedding.NewBatch08.Checks
+[exit=0 duration=7.15s]
+⚠ [1365/1401] Replayed CriticalEmbedding.NewBatch08.PacketWeights
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1718/1819] Replayed CriticalEmbedding.NewBatch08.PacketShellSum
+warning: CriticalEmbedding/NewBatch08/PacketShellSum.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketShellSum.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1719/1819] Replayed CriticalEmbedding.NewBatch08.PacketShellPairSum
+warning: CriticalEmbedding/NewBatch08/PacketShellPairSum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2562/2660] Replayed CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:118:0: 'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:119:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:120:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:121:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2563/2660] Replayed CriticalEmbedding.NewBatch08.PacketPairJets
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:103:0: 'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:104:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:105:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2565/2660] Replayed CriticalEmbedding.NewBatch08.NativePacketFamily
+info: CriticalEmbedding/NewBatch08/NativePacketFamily.lean:72:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2566/2660] Replayed CriticalEmbedding.Correction.Phase1.AffineMaterialJets
+warning: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:134:0: 'CriticalEmbedding.Correction.Phase1.affine_material_source_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:135:0: 'CriticalEmbedding.Correction.Phase1.centered_material_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:136:0: 'CriticalEmbedding.Correction.Phase1.centered_material_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:137:0: 'CriticalEmbedding.Correction.Phase1.norm_centered_material_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:138:0: 'CriticalEmbedding.Correction.Phase1.physical_increment_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:139:0: 'CriticalEmbedding.Correction.Phase1.physical_increment_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:140:0: 'CriticalEmbedding.Correction.Phase1.weighted_physical_increment_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3140/3144] Replayed CriticalEmbedding.NewBatch08.SchwartzPacketJets
+warning: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:147:0: 'CriticalEmbedding.NewBatch08.centeredPosition_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:148:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_pair_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:149:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:150:0: 'CriticalEmbedding.NewBatch08.centeredProfile_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:151:0: 'CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:152:0: 'CriticalEmbedding.NewBatch08.centeredProfile_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:153:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3141/3144] Replayed CriticalEmbedding.NewBatch08.ComplexNeutralPair
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Basic.Complex.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean:75:0: 'CriticalEmbedding.NewBatch08.realCarrier_pair_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean:76:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean:77:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_jet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3142/3144] Replayed CriticalEmbedding.NewBatch08.NeutralPacketJets
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:83:0: 'CriticalEmbedding.NewBatch08.hermitianReal_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:84:0: 'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:85:0: 'CriticalEmbedding.NewBatch08.separated_hermitian_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/NeutralPacketJets.lean:86:0: 'CriticalEmbedding.NewBatch08.separated_neutral_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3143/3144] Replayed CriticalEmbedding.NewBatch08.FiniteSchwartzOverlap
+info: CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean:84:0: 'CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3144/3144] Built CriticalEmbedding.NewBatch08.Checks (4.2s)
+warning: CriticalEmbedding/NewBatch08/Checks.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/Checks.lean: imports `Mathlib.Analysis.Normed.Group.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/Checks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch08/Checks.lean:103:0: 'CriticalEmbedding.NewBatch08.one_le_packetWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:104:0: 'CriticalEmbedding.NewBatch08.packetWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:105:0: 'CriticalEmbedding.NewBatch08.packetWeight_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:106:0: 'CriticalEmbedding.NewBatch08.packetWeight_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:107:0: 'CriticalEmbedding.NewBatch08.packetWeight_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:108:0: 'CriticalEmbedding.NewBatch08.packetWeight_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:109:0: 'CriticalEmbedding.NewBatch08.packetWeight_graph_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:110:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:111:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:112:0: 'CriticalEmbedding.NewBatch08.packetWeight_shell_pair_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:113:0: 'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:114:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:115:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:116:0: 'CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:117:0: 'CriticalEmbedding.NewBatch08.inner_finset_sums_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:118:0: 'CriticalEmbedding.NewBatch08.separated_pair_family_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:119:0: 'CriticalEmbedding.NewBatch08.separated_inner_sums_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:120:0: 'CriticalEmbedding.NewBatch08.nativeVelocityOn_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:121:0: 'CriticalEmbedding.NewBatch08.nativeMetricPairOn_finset_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:122:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:123:0: 'CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:124:0: 'CriticalEmbedding.NewBatch08.centeredProfile_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:125:0: 'CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:126:0: 'CriticalEmbedding.NewBatch08.centeredProfile_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:127:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:128:0: 'CriticalEmbedding.NewBatch08.centeredPosition_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:129:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_pair_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:130:0: 'CriticalEmbedding.NewBatch08.separated_schwartz_metric_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:131:0: 'CriticalEmbedding.NewBatch08.realCarrier_pair_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:132:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:133:0: 'CriticalEmbedding.NewBatch08.realCarrier_inner_jet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:134:0: 'CriticalEmbedding.NewBatch08.hermitianReal_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:135:0: 'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:136:0: 'CriticalEmbedding.NewBatch08.separated_hermitian_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:137:0: 'CriticalEmbedding.NewBatch08.separated_neutral_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:140:0: 'CriticalEmbedding.NewBatch08.packetWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:141:0: 'CriticalEmbedding.NewBatch08.packetEndpointLoad' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:142:0: 'CriticalEmbedding.NewBatch08.schwartzPacketPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:143:0: 'CriticalEmbedding.NewBatch08.centeredProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:144:0: 'CriticalEmbedding.NewBatch08.centeredPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:145:0: 'CriticalEmbedding.NewBatch08.realCarrierSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:146:0: 'CriticalEmbedding.NewBatch08.hermitianReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/Checks.lean:147:0: 'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3144 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.03s]
+@CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts : ∀ {E : Type u_1} {V : Type u_2}
+  {ι : Type u_3} {κ : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] {d : ℝ},
+  0 < d →
+    ∀ (x u v : E) (p : ι → E) (q : κ → E) (S : Finset ι) (T : Finset κ) (f : ι → SchwartzMap E V)
+      (g : κ → SchwartzMap E V) (shellA : ι → ℕ) (shellB : ι → κ → ℕ) (n K L k : ℕ),
+      n < K →
+        n < L →
+          ∀ {α β M_A M_B A B : ℝ},
+            0 ≤ α →
+              0 ≤ β →
+                0 ≤ M_A →
+                  0 ≤ M_B →
+                    0 ≤ A →
+                      0 ≤ B →
+                        (∀ i ∈ S, CriticalEmbedding.NewBatch08.schwartzPacketPrice (K + L) (k + 1) (f i) ≤ A) →
+                          (∀ j ∈ T, CriticalEmbedding.NewBatch08.schwartzPacketPrice L (k + 1) (g j) ≤ B) →
+                            (∀ i ∈ S, 2 ^ shellA i ≤ CriticalEmbedding.NewBatch08.packetWeight d x (p i)) →
+                              (∀ (j : ℕ), α * ↑{i ∈ S | shellA i = j}.card ≤ M_A * (2 ^ n) ^ j) →
+                                (∀ i ∈ S,
+                                    ∀ j ∈ T, 2 ^ shellB i j ≤ CriticalEmbedding.NewBatch08.packetWeight d (p i) (q j)) →
+                                  (∀ i ∈ S, ∀ (j : ℕ), β * ↑{a ∈ T | shellB i a = j}.card ≤ M_B * (2 ^ n) ^ j) →
+                                    α * β *
+                                        (d ^ k *
+                                          ‖iteratedFDeriv ℝ k
+                                              (CriticalEmbedding.Correction.Phase1.nativeMetricPairOn Set.univ
+                                                (fun y =>
+                                                  ∑ i ∈ S,
+                                                    CriticalEmbedding.NewBatch08.centeredPosition d (p i) (f i) y)
+                                                (fun y =>
+                                                  ∑ j ∈ T,
+                                                    CriticalEmbedding.NewBatch08.centeredPosition d (q j) (g j) y)
+                                                u v)
+                                              x‖) ≤
+                                      4 * 2 ^ k * (A * B) * (‖u‖ * ‖v‖) * M_A * M_B
+'CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
