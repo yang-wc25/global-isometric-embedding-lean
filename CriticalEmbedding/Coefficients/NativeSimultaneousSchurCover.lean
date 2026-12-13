@@ -81,21 +81,32 @@ private theorem projectedReindexedCharts {K : Type*} [AddCommGroup K] [Module �
       (γ : ∀ i,RealChartSpace (m i) → Z), IsOpen N ∧ z₀∈N ∧ N⊆U ∧
       (∀ i,IsOpen (V i) ∧ ContDiffOn ℝ ∞ (γ i) (V i) ∧ m i+G*(finrank ℝ P-(J+G*r+1))≤finrank ℝ Z) ∧
       ∀ z∈N,∀ (W' : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P' : Submodule ℝ X)
-        (T' : K →ₗ[ℝ] W') (v : Fin G → X) (e : K ≃ₗ[ℝ] C.ker),
+        (T' : K →ₗ[ℝ] W') (v : Fin G → X) (e : K ≃ₗ[ℝ] C.ker) (baseMark : B), (χ z).1 = baseMark →
         orderedSchurFailureTuple W' P' r T' v →
-        (∀ i,v i=(cubicKernelCoordinatesEquiv X).symm ((χ z).2.2 i)) →
+        (χ z).2.2 = (fun i => cubicKernelCoordinatesEquiv X (v i)) →
         W'.subtype.comp (T'.comp e.symm.toLinearMap) =
-          (embed (χ z).1).comp ((cubicKernelCoordinatesEquiv _).symm (χ z).2.1) →
-        (∀ h,fiberAxes (χ z).1 h∈P') → (∀ S : W',∀ x y : X,S.val x y=S.val y x) →
+          (embed baseMark).comp ((cubicKernelCoordinatesEquiv _).symm (χ z).2.1) →
+        (∀ h,fiberAxes baseMark h∈P') → (∀ S : W',∀ x y : X,S.val x y=S.val y x) →
         z∈⋃ i,γ i '' V i := by
   obtain ⟨N,I,c,d,V,γ,op,live,sub,rows,hit⟩ := original_projected_moving_schur_charts
     W C P u L R embed fiberAxes χ U openU z₀ hz₀ s₀ here epi smooth he ha se sa sym indL indR dimW pos radial J double
   refine ⟨N,I,c,d,V,γ,op,live,sub,rows,?_⟩
-  intro z hz W' P' T' v e bad hv hc ha' hs
+  intro z hz W' P' T' v e baseMark markEq bad hcoords hc ha' hs
+  subst baseMark
+  have hv (i) : v i = (cubicKernelCoordinatesEquiv X).symm ((χ z).2.2 i) := by
+    rw [hcoords]
+    exact ((cubicKernelCoordinatesEquiv X).symm_apply_apply _).symm
   have a := orderedFailureRanks W' P' _ v (orderedSchurFailureTuple_reindex W' P' T' v e bad)
   exact hit z hz W' P' (T'.comp e.symm.toLinearMap) v hv hc ha' hs a.1 a.2.1 a.2.2
 
 end ChartReindex
+
+private theorem rangeSchurSymmetry {X V : Type*} [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup V] [Module ℝ V] (F : V →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+    (symm : ∀ v i j, F v i j = F v j i) :
+    ∀ S : F.range, ∀ i j, S.val i j = S.val j i := by
+  rintro ⟨_,v,rfl⟩ i j
+  exact symm v i j
 
 private theorem smoothSchurProjections (k : ℕ) (K A X : Type*)
     [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
@@ -397,18 +408,9 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     let m := P.augmentedMark x
     let W' := Forms b P m
     let shape := P.augmentedGaugeFrame b x h
-    refine hit x hx W' (Reg m) shape x.2.2 e row.2 ?_ ?_ ?_ ?_
-    · intro i
-      change x.2.2 i=(cubicKernelCoordinatesEquiv Cov).symm (cubicKernelCoordinatesEquiv Cov (x.2.2 i))
-      exact ((cubicKernelCoordinatesEquiv Cov).symm_apply_apply _).symm
-    · have markEq : (χ x).1 = m := rfl
-      rw [markEq]
-      exact P.augmentedSchurReadout_column b x₀ h₀ imm x h
-    · have markEq : (χ x).1 = m := rfl
-      rw [markEq]
-      exact axes.2.1 m
-    · rintro ⟨_,a,rfl⟩ i j
-      exact P.materialForm_symmetric b m a i j
+    refine hit x hx W' (Reg m) shape x.2.2 e m rfl row.2 rfl ?_ (axes.2.1 m) ?_
+    · exact P.augmentedSchurReadout_column b x₀ h₀ imm x h
+    · exact rangeSchurSymmetry (materialCubicForm (P.cubicOperator b m)) (P.materialForm_symmetric b m)
 
 /-- Almost every raw rotation escapes all eligible material marks in
 one point of any later nominated immersed direction-tuple family. -/
