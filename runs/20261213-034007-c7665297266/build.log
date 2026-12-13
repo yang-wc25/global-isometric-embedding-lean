@@ -1,0 +1,38 @@
+$ lake build CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupportChecks
+[exit=0 duration=6.81s]
+⚠ [2977/2978] Replayed GlobalEmbedding.Paper.FinitePositiveSpanStability
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.Convex.Topology` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.LocallyConvex.Separation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FinitePositiveSpanStability.lean: imports `Mathlib.Topology.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2978/2978] Built CriticalEmbedding.CompactParametrix.PositiveMeanFiniteSupportChecks (3.8s)
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.MeasureTheory.MeasurableSpace.Instances` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.Probability.UniformOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean:88:0: @exists_finset_positive_inner_of_integral_eq_zero : ∀ {Ω : Type u_1} {E : Type u_2} [inst : TopologicalSpace Ω]
+  [inst_1 : MeasurableSpace Ω] [inst_2 : NormedAddCommGroup E] [inst_3 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (μ : Measure Ω) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] (b : Ω → E),
+  Continuous b →
+    Integrable b μ →
+      ∫ (ω : Ω), b ω ∂μ = 0 →
+        Submodule.span ℝ (Set.range b) = ⊤ → ∃ s, s.Nonempty ∧ ∀ (ξ : E), ξ ≠ 0 → ∃ ω ∈ s, 0 < inner ℝ ξ (b ω)
+info: CriticalEmbedding/CompactParametrix/PositiveMeanFiniteSupportChecks.lean:89:0: 'CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2978 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.22s]
+@CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : TopologicalSpace Ω] [inst_1 : MeasurableSpace Ω] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] (b : Ω → E),
+  Continuous b →
+    MeasureTheory.Integrable b μ →
+      ∫ (ω : Ω), b ω ∂μ = 0 →
+        Submodule.span ℝ (Set.range b) = ⊤ → ∃ s, s.Nonempty ∧ ∀ (ξ : E), ξ ≠ 0 → ∃ ω ∈ s, 0 < inner ℝ ξ (b ω)
+'CriticalEmbedding.CompactParametrix.exists_finset_positive_inner_of_integral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
