@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGaussianFullPencil
 import CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer
-import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
+import CriticalEmbedding.Coefficients.NativeRightPairIndependence
 import CriticalEmbedding.Coefficients.NativeGaussianBufferedRooms
 import CriticalEmbedding.SignedPencils.P04.GlobalInstalledMarkElection
 
