@@ -10123,6 +10123,132 @@ structure RegisteredFailedStage
     (fun _ _ => C) (fun _ _ => C) stage state
   failure : ¬ PhysicalQuarticPacketSolve atlas centers e small chosen.block g Fout σ stage (β stage) state
 
+/-- Only the three atlas prices change. The smoothing pair, grade and
+width are unchanged. -/
+def registeredIntegralBlocks (B aux : ℕ → TransferBlock) (k : ℕ) : TransferBlock :=
+  { (B k) with overlap := (aux k).overlap, partitionPrice := (aux k).partitionPrice,
+    transitionPrice := (aux k).transitionPrice }
+
+set_option maxHeartbeats 12000000 in
+/-- Book the integral orders before requesting the first amplitude. The
+unweighted rows of the elected map are used only at stage zero. Later
+thresholds can be intersected with the material schedule after election. -/
+theorem exists_registered_integral_purchase
+    (atlas : BufferedScalarAtlas L n M) (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (chosen : PhysicalTransferBlocks atlas) {comparison velocity : ℕ → ℝ≥0}
+    (prices : ObservedQuarticBlockPrices chosen comparison velocity)
+    (room : ℝ) (pos : 0 < room) (wanted : ℕ → ℕ) :
+    let orders := fun k => max (chosen.block (k+1)).grade (wanted k)
+    ∃ (aux : ℕ → TransferBlock) (firstCap : ℝ), 0 < firstCap ∧
+    ∀ {initial : ℕ → ℝ}, initial 0 ≤ firstCap →
+    ∀ (g : Reference.Draft.Metric n M) (F : M → CriticalEmbedding.E (criticalDim n))
+      (c : L → CriticalEmbedding.E n) (e : {v : ℝ // 0 < v}) (small : (e:ℝ) ≤ 1)
+      (μ weightL α : ℝ), 0 < μ → μ ≤ 1 →
+      ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F →
+    ∀ G : ℕ, orders 0 ≤ G →
+    (∀ i y, y ∈ atlas.observationSet c e i → ∀ j : ℕ, 1 ≤ j → j ≤ G →
+      ‖iteratedFDeriv ℝ (j+1) (nativePosition (F ∘ ((atlas.chart i).symm :
+        CriticalEmbedding.E n → M)) (c i) e) y‖ ≤ 1/2) →
+    OriginalFeedbackRefinement atlas chosen g F c e small μ weightL α room pos initial G →
+    let h₀ := installedQuarticAmplitude atlas chosen initial room pos
+    ∃ tail : ℕ → ℝ, (∀ r, 0 < tail r ∧ tail r ≤ initial r) ∧ tail 0 = initial 0 ∧
+      installedQuarticAmplitude atlas chosen tail room pos = h₀ ∧
+      EndpointReferenceTable atlas chosen c e F tail room pos ∧
+      ∀ r (p : PhysicalIterationState (n:=n) (M:=M)),
+      PhysicalIterationStandard atlas c e small chosen.block g F ((e:ℝ)*μ) r p →
+      p.amplitude ≤ h₀ → p.amplitude ≤ finiteExitCap atlas chosen tail room pos r →
+      ‖p.low atlas c e‖ ≤ room →
+      PhysicalCorrectionOrderAt atlas c e chosen.block g F μ weightL α room r
+        (firstMeasuredFeedbackOrder chosen G r) p ∧
+      PhysicalCorrectionOrderAt atlas c e (registeredIntegralBlocks chosen.block aux)
+        g F μ weightL α room r (orders r) p := by
+  intro orders
+  have enough (r : ℕ) : (chosen.block (r+1)).grade ≤ orders r := le_max_left _ _
+  have increasing (r : ℕ) : (chosen.block r).grade ≤ (chosen.block (r+1)).grade := by
+    rw [(prices.prices r).1,(prices.prices (r+1)).1]
+    exact physicalOutputGrade_mono r
+  have book (r : ℕ) : ∃ Q : TransferBlock, CorrectionSourceObservation atlas
+      (registeredIntegralBlocks chosen.block (fun _ => Q) r) (orders r) := by
+    obtain ⟨P,T,hP,hT,price⟩ := atlas.exists_native_observation_prices (orders r+1)
+    refine ⟨{ (chosen.block r) with overlap := Fintype.card L, partitionPrice := ⟨P,hP⟩,
+      transitionPrice := ⟨T,zero_le_one.trans hT⟩ },?_⟩
+    intro c s hs i z hz
+    have atPoint := price c s hs i z hz
+    exact ⟨Finset.card_le_univ _,fun t ht => (atPoint t ht).1,fun t ht => (atPoint t ht).2⟩
+  choose aux obs using book
+  let B := registeredIntegralBlocks chosen.block aux
+  let exitCap := physicalUniformThreshold atlas B (fun _ => 1) room pos
+  have exitPos (r : ℕ) : 0 < exitCap r :=
+    (physicalUniformThreshold_spec atlas B (fun _ => 1) room pos (fun _ => zero_lt_one) r).1
+  obtain ⟨_,first,_,firstPos,_,perturb⟩ := exists_physicalComparisonFirstArray_perturbation_cap
+    atlas (B 0).grade (orders 0) (B 0).ε_pos pos.le
+  refine ⟨aux,min first (exitCap 0),lt_min firstPos (exitPos 0),?_⟩
+  intro initial entry g F c e small μ weightL α hμ hμ1 smooth G wide rows paid h₀
+  obtain ⟨old,fees,zero,_,table,read⟩ := paid
+  choose later laterPos laterBelow laterRows using fun k : ℕ => exists_physicalComparisonFirstArray_cap
+    atlas c e small F smooth (B (k+1)).grade (orders (k+1)) (B (k+1)).ε_pos pos.le
+  let tail : ℕ → ℝ
+    | 0 => old 0
+    | k+1 => min (old (k+1)) (min (later k) (exitCap (k+1)))
+  have below (r : ℕ) : tail r ≤ old r := by
+    cases r with
+    | zero => exact le_rfl
+    | succ k => exact min_le_left _ _
+  have unchanged : tail 0 = initial 0 := zero
+  have bounds (r : ℕ) : 0 < tail r ∧ tail r ≤ initial r := by
+    refine ⟨?_,(below r).trans (fees r).2⟩
+    cases r with
+    | zero => exact (fees 0).1
+    | succ k => exact lt_min (fees (k+1)).1 (lt_min (laterPos k) (exitPos (k+1)))
+  have mono := finiteExitCap_mono atlas chosen tail old room pos below
+  refine ⟨tail,bounds,unchanged,
+    installedQuarticAmplitude_initial_congr atlas chosen tail initial room pos unchanged,?_,?_⟩
+  · intro r amp u ha inside hu hu1 i j hj hJ y hy
+    exact table r amp u ha (inside.trans (mono (r+1))) hu hu1 i j hj hJ y hy
+  intro r p st smallAmp atSlot lowPaid
+  have raw := read r p st smallAmp (atSlot.trans (mono r)) lowPaid
+  have slot : p.amplitude ≤ tail r :=
+    (atSlot.trans (finiteExitCap_le_uniform atlas chosen tail room pos r)).trans (min_le_left _ _)
+  have atExit : p.amplitude ≤ exitCap r := by
+    cases r with
+    | zero => exact slot.trans ((bounds 0).2.trans (entry.trans (min_le_right _ _)))
+    | succ k => exact slot.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have nativeCap := atExit.trans
+    (physicalUniformThreshold_native atlas B (fun _ => 1) room pos c e small r).2
+  have demandAt (N : ℕ) (lo : (B r).grade ≤ N) (hi : N ≤ orders r)
+      (i : L) (y : CriticalEmbedding.E n) (hy : y ∈ atlas.observationSet c e i) :=
+    nativeComparisonDemand_high_jets atlas unit c e small (B r) N lo g F p.position smooth
+      p.smooth μ p.amplitude p.width room p.positive p.width_pos p.width_le_one pos.le nativeCap
+      ⟨st.1.tensor,st.1.position⟩ lowPaid i y hy ((obs r c e small i y hy).lower_grade hi)
+  refine ⟨raw,⟨raw.1.1,raw.1.2.1,?_⟩,?_⟩
+  · intro i y hy
+    exact ⟨demandAt _ (increasing r) (enough r) i y hy,(raw.1.2.2 i y hy).2⟩
+  intro i y hy
+  refine ⟨?_,demandAt _ ((increasing r).trans (enough r)) le_rfl i y hy⟩
+  intro j hj hJ
+  let σ := (e:ℝ)*μ
+  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  cases r with
+  | zero =>
+    obtain ⟨_,_,_,test⟩ := perturb p.amplitude p.width p.positive
+      (slot.trans ((bounds 0).2.trans (entry.trans (min_le_left _ _)))) p.width_pos p.width_le_one
+    have atRef : ‖iteratedFDeriv ℝ j (fderiv ℝ (nativeReferenceMap atlas c e F i)) y‖ ≤ 1/2 := by
+      rw [norm_iteratedFDeriv_fderiv,
+        nativeReferenceMap_eq_centered_jet atlas c e _ smooth i y hy (j+1) (by omega)]
+      exact rows i y hy j (by omega) (hJ.trans wide)
+    have w1 : p.width*p.amplitude^(B 0).ε ≤ 1 :=
+      mul_le_one₀ p.width_le_one (Real.rpow_nonneg p.positive.le _)
+        (Real.rpow_le_one p.positive.le p.small.le (B 0).ε_pos.le)
+    have factor : (p.width*p.amplitude^(B 0).ε)^(j-1) ≤ 1 := pow_le_one₀
+      (mul_nonneg p.width_pos.le (Real.rpow_nonneg p.positive.le _)) w1
+    have scaled := (mul_le_of_le_one_left (norm_nonneg _) factor).trans atRef
+    exact (test c e small μ hμ.le hμ1 p.position p.smooth lowPaid).2 F smooth demand i j hj hJ y hy scaled
+  | succ k =>
+    exact laterRows k p.amplitude p.width p.positive (slot.trans ((min_le_right _ _).trans (min_le_left _ _)))
+      p.width_pos p.width_le_one μ hμ.le hμ1 p.position p.smooth lowPaid demand j hj hJ i y hy
+
+#print axioms exists_registered_integral_purchase
+
 theorem RegisteredFailedStage.payment
     {atlas : BufferedScalarAtlas L n M} {chosen : PhysicalTransferBlocks atlas}
     {centers : L → CriticalEmbedding.E n} {e : {v : ℝ // 0 < v}} {small : (e:ℝ) ≤ 1}
@@ -11217,6 +11343,337 @@ theorem OriginalRadialPrimaryInstallationAt.registered_stage_receipts_with_sourc
     exact (grade stage) ▸ high
 
 #print axioms OriginalRadialPrimaryInstallationAt.registered_stage_receipts_with_source_at
+
+set_option maxHeartbeats 50000000 in
+/-- The integral and original material thresholds are paid on the very same installation. -/
+theorem OriginalRadialPrimaryInstallationAt.registered_stage_integral_receipts
+    {keepPivot : Bool}
+    {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {atlas : BufferedScalarAtlas L n M} {chart : L → M}
+    {hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height}
+    {rawSmooth : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i)}
+    {B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
+    {live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1:ℝ)) B'}
+    {p : Fin (finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+    {r tol : ℝ}
+    (unit : ∀ i w, |atlas.cutoff i w| ≤ 1)
+    (installed : OriginalRadialPrimaryInstallationAt keepPivot true (tol:=tol)
+      (j₀:=registeredMaterialTensor n) (basis₀:=basis₀) (chart:=chart)
+      (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+      (laws:=fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
+      (bodies:=fun _ _ k => nativeSamplingUnitBall k)
+      (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+      (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») r) :
+    ∃ book : OriginalTerminalTemplates (names:=inventoryMeasuredRowNames «D») (atlas:=atlas)
+      (g:=g) (spray:=live) (q:=p) (fields:=fields) (registeredMaterialTensor n) basis₀ chart
+      (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k => nativeSamplingUnitBall k) r,
+    ∃ δ₁ : ℝ, ∃ hδ : 0 < δ₁, ∃ small : δ₁ ≤ r, ∃ bank : book.Anchors δ₁ hδ small,
+    tol ≤ δ₁/8 ∧ bank.sampledBookPricesAt true keepPivot ∧
+    ∃ physical > 0, ∃ γ > 0, ∃ scalar > 0, ∃ geometry : MixedPriceGeometry atlas,
+    (∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i)) ∧
+    ∃ cap₂ > (0:ℝ), cap₂ ≤ 1 ∧
+    OriginalTwoColumnSmoothing (q:=criticalDim n-n) g atlas (registeredMaterialTensor n) tol cap₂ ∧
+    ∀ wanted : ℕ → ℕ, ∃ weightL α radius : ℝ, 0 < weightL ∧ 0 < α ∧ 0 < radius ∧
+    radius ≤ 1 ∧ radius ≤ cap₂ ∧
+    ∀ room : ℝ, ∀ positive : 0 < room, room ≤ radius → ∀ comparison velocity : ℕ → ℝ≥0,
+    ∃ chosen : PhysicalTransferBlocks atlas, ObservedQuarticBlockPrices chosen comparison velocity ∧
+    (∀ k, CorrectionSourceObservation atlas (chosen.block k)
+      (quarticFeedbackOrder (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k))) ∧
+    ∃ aux : ℕ → TransferBlock,
+    ∃ collar : PrefixChartCollars atlas «D».beforePulse,
+    ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),
+    ∃ quote : bank.WeakMaterialQuote tol physical γ scalar
+      ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+    quote.AngularStageLaw (anchors:=bank) true ∧
+    ∀ (parAt : ∀ k, PhysicalFeedbackParameters n k) (required : ℕ → ℝ),
+    ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
+      required k < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
+      (9/8:ℝ) < ((degrees k+1:ℕ):ℝ)*(parAt k).β) ∧
+    ∃ slots : ℕ → ℕ, ∃ reserve speeds : ℕ → ℝ,
+    (∀ k, 0 < slots k ∧ 0 < reserve k ∧ 0 < speeds k ∧
+      ∀ c ≤ ∑ i : L, Fintype.card (bank.Label i true), ∀ arity : Fin c → ℕ,
+        (∀ j, arity j ≤ bank.momentArityBound) →
+        RadialMomentStrata arity (degrees k) (slots k) (reserve k) ∧
+        Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt (slots k) ≤ speeds k) ∧
+    let observer := fun k => quarticFeedbackBase (chosen.block (k+1)).grade
+      (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc
+    let orders := fun k => quarticFeedbackBase
+      ((PaidMaterialGrades.fixedFlight n).grade k (chosen.block (k+1)).grade)
+      (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc+3
+    ∃ coord : ℝ, ∃ angular : ℕ → ℝ, bank.RadialAngularInventory degrees observer coord angular ∧
+    ∀ K tolerance : ℝ, 0 ≤ K → 0 < tolerance →
+    ∀ (costs : ℕ → NativeGridSeedCosts) (charges : RegisteredRadialCharges),
+    ∀ upperBound > (0:ℝ), ∃ mc : ℝ, ∃ hmc : 0 < mc, WeightMetricAllowance g atlas mc ∧
+    ∀ request : ℕ → ℝ, ∀ req : (∀ k, 0 < request k),
+    let initial := weightInitialAllowance request mc
+    let h₀ := installedQuarticAmplitude atlas chosen initial room positive
+    0 < h₀ ∧ h₀ < 1 ∧ h₀ ≤ request 0 ∧ h₀ ≤ upperBound ∧
+    ∃ held τ : ℝ, ∃ t : Fin («D».beforePulse+1) → ℝ,
+    ∃ A price η : ℝ, ∃ u : M → ReferenceAmbient n,
+    let rat := fun k : Fin «D».beforePulse => prefixRatio t k.castSucc
+    let rp₀ := prefixRatio t (Fin.last «D».beforePulse)
+    let rt₀ := totalRatio τ t
+    let debit := electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields
+      (fun _ _ => 1) rat rp₀ rt₀ held
+    ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f (debit.family (n:=n) A) A price η u,
+    let slope := A*rt₀
+    ∃ slopePos : 0 < slope, ∃ slopeOne : slope ≤ 1,
+    ∃ (widths : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale)
+      (pulse e : Installation.FiniteInstallationFamily.Scale),
+    ∃ widthSmall : (e:ℝ) ≤ 1,
+    let data₀ := innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
+    let cols₀ := actualGraphColumns data₀ f u (inventoryHeight «D» height) s
+      pl.immersive pl.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+    let trajectory := realize (n:=n) data₀ cols₀ (referenceGraph u (inventoryHeight «D» height) s)
+      widths (fun k => A*rat k) pulse (A*rp₀)
+    ∃ doors : ∀ k ≤ «D».beforePulse, ProjectionDoor (n:=n) (trajectory k).F (trajectory (k+1)).F,
+    let Fout := originalMeasuredTerminalMap (hh:=hh) (place:=pl) (seed:=seed) (q:=p) (spray:=live)
+      (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+      (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=p) (spray:=live)
+      (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+      (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (blocks:=chosen) (analytic:=initial) (hα:=weightInitialAllowance_pos req hmc)
+      (guard:=room) (hg:=positive) ∧
+    ∃ installedHeight : OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=p) (spray:=live)
+      (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+      (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies),
+    (∀ (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+        ⟨g.toRiemannianMetric⟩
+      dist = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal)),
+     EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=chosen) (analytic:=initial)
+      (hα:=weightInitialAllowance_pos req hmc) (guard:=room) (hg:=positive)
+      (fun x => s • height x) cb db Fout e slope) ∧
+    (∃ I : FiniteInstallationTo g (fun x => s • height x)
+      (criticalHeightReadout n h₇) Fout (cb/2) (db/4), I.K = «D».beforePulse+2 ∧ 2 ≤ I.K) ∧
+    OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=p) (spray:=live)
+      (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+      (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (chosen.block 1).grade (chosen.block 0).ε h₀ ∧
+    ∃ rowCost inverseCost : ℕ → ℝ,
+      rowCost 0 = max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0 = quote.K ∧
+    ∃ slow joint : ℕ → ℝ, (joint 0 = quote.initialJointFee ∧ slow 0 = quote.initialSlowFee) ∧
+    ∀ ceiling : ℕ → ℝ, (∀ k, 0 < ceiling k) → ceiling 0 = tolerance →
+    ∃ slot : M → M, (∀ xm, slot xm ∈ rooms.centers) ∧
+    ∀ centers : L → CriticalEmbedding.E n,
+    ∃ caps : ℕ → ℝ, (∀ k, 0 < caps k ∧ caps k ≤ initial k) ∧ caps 0 = initial 0 ∧
+    installedQuarticAmplitude atlas chosen caps room positive = h₀ ∧
+    (∀ k, k ≠ 0 → caps k ≤ ceiling k) ∧
+    EndpointReferenceTable atlas chosen centers e Fout caps room positive ∧
+    (let spec := installedQuarticAmplitude_spec atlas chosen initial
+        (weightInitialAllowance_pos req hmc) room positive
+     let start := PhysicalIterationState.first (n:=n) (M:=M) h₀ spec.1 spec.2.1
+     PhysicalIterationStandard atlas centers e widthSmall chosen.block g Fout ((e:ℝ)*slope) 0 start ∧
+       h₀ ≤ finiteExitCap atlas chosen caps room positive 0 ∧
+       CurrentPhysicalEllipticity g Fout ∧ start.low atlas centers e = 0 ∧
+       ‖start.low atlas centers e‖ < room) ∧
+    (∀ k, finiteExitCap atlas chosen caps room positive k ≤ initial k) ∧
+    (∀ k : ℕ, let entry := if k = 0 then h₀ else finiteExitCap atlas chosen caps room positive k
+    0 < entry ∧ ∀ h : ℝ, 0 < h → h ≤ entry →
+      h ≤ (charges.cap atlas geometry (parAt k) (slow k) (joint k) (ceiling k):ℝ) ∧
+      RegisteredFlightGain (parAt k) h ∧
+      OriginalChargedRowReturnAt (parAt k) (commonMaterialDeterminantPrice (costs k).determinant) h ∧
+      quote.RadialPrimaryBudget geometry (parAt k) (nativeGridFeedbackDepth n k-520) (observer k)
+        (orders k) (degrees k) (slow k) (joint k) (angular k) coord (ceiling k) h) ∧
+      ∀(stage:ℕ) (state:PhysicalIterationState (n:=n) (M:=M)),
+      PhysicalIterationStandard atlas centers e widthSmall chosen.block g Fout ((e:ℝ)*slope) stage state →
+      state.amplitude≤h₀ →
+      state.amplitude≤finiteExitCap atlas chosen caps room positive stage →
+      ‖state.low atlas centers e‖≤room →
+      PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout slope weightL α room stage
+        (quarticFeedbackOrder (chosen.block (stage+1)).grade (nativeGridFeedbackDepth n stage)) state ∧
+      PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) g Fout
+        slope weightL α room stage (max (chosen.block (stage+1)).grade (wanted stage)) state ∧
+      ∀ (phase:L→(ℕ⊕ℕ)→CriticalEmbedding.E n→ℝ) (wave:L→(ℕ⊕ℕ)→ℝ),
+      let par:=parAt stage
+      let J:=orders stage
+      let fee:=quote.radialStageSourceFees geometry stage J (slow stage) (joint stage)
+      let site:=physicalMixedSite atlas geometry centers e widthSmall (chosen.block stage) g Fout
+        installedHeight.1 slope slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-(blockExponent stage/640-par.β))
+      let own:=fun xm:M=>rooms.chart (slot xm)
+      ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h:=criticalDim n-n)
+        (Hh:=nominalUnitChartCore (f:=f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+          B' p (fun i x=>(fields.2.1 i x).2) (chart (own xm)) (registeredMaterialTensor n)
+          g (originalCutoffBody atlas chart (own xm)))
+        site (own xm) (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
+        (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*state.amplitude^par.β) xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (∀xm:M,(R xm).packet.count≤∑o:L,Fintype.card (bank.Label o true)) ∧
+        (∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm) true ∧
+          (PurchasedNormalRowBounds (R xm).normal (registeredStressCoordinateMetric n) J (R xm).packet.window t (rowCost stage) (inverseCost stage))) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds (r*state.amplitude^par.β) quote.λ (radialMaterialValueFee n r quote.gaussianValue) ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤bank.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤bank.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (joint stage))) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑ k : Fin (p+1), d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+            ((G i).labels z a).1 ((G i).labels z a).2 := by
+  classical
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,serve⟩ := installed
+  refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
+    cap₂,hcap,capOne,smoothed,?_⟩
+  intro wanted
+  let shapeOrder := wanted 0
+  obtain ⟨weightL,α,radius,hL,hα,hr,one,below,select⟩ := serve shapeOrder
+  refine ⟨weightL,α,radius,hL,hα,hr,one,below,?_⟩
+  intro room positive within comparison velocity
+  obtain ⟨chosen,prices,source,grade,collar,rooms,charge,hc,quote,law,depthPaid,readerPaid,
+    early,hEarly,entries⟩ := select room positive within comparison velocity
+  obtain ⟨aux,firstCap,firstPos,purchase⟩ :=
+    exists_registered_integral_purchase atlas unit chosen prices room positive wanted
+  refine ⟨chosen,prices,source,aux,collar,rooms,quote,law,?_⟩
+  intro parAt required
+  obtain ⟨degrees,gap⟩ := registered_degree_schedule parAt required
+  obtain ⟨slots,reserve,speeds,layout,coord,angular,inventory,ask⟩ := entries parAt degrees
+  refine ⟨degrees,gap,slots,reserve,speeds,layout,?_⟩
+  intro observer orders
+  refine ⟨coord,angular,inventory,?_⟩
+  intro K tolerance hK ht costs charges upperBound hUpper
+  obtain ⟨refined,back⟩ : ∃ refined : RegisteredRadialCharges,
+      ∀ (k : ℕ) (slow joint eps h : ℝ), 0 < h →
+        h ≤ (refined.cap atlas geometry (parAt k) slow joint eps : ℝ) →
+        h ≤ (charges.cap atlas geometry (parAt k) slow joint eps : ℝ) ∧ RegisteredFlightGain (parAt k) h := by
+    exact (charges.with_flight_gain parAt).imp fun _ parts => parts.2.2 atlas geometry
+  have order := registered_charge_at (ask K tolerance hK ht costs) refined
+  obtain ⟨taylor,hT,belowT,mesh,grid,ratio,budget,Λ,hΛ,geo,hgeo,geoOne,buffer,fieldsAt,
+    mc,hmc,mcGeo,mcPDE,metric,respond⟩ := order (min upperBound firstCap) (lt_min hUpper firstPos)
+  refine ⟨mc,hmc,metric,?_⟩
+  intro request req initial h₀
+  obtain ⟨⟨numeric,firstRows,firstBudget⟩,minHeld,heldOne,chooseHeld⟩ := respond request req
+  have firstSmall : h₀ ≤ taylor :=
+    numeric.2.2.2.1.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have spec := installedQuarticAmplitude_spec atlas chosen initial
+    (weightInitialAllowance_pos req hmc) room positive
+  refine ⟨numeric.1,spec.2.1,numeric.2.1,firstSmall.trans (belowT.trans ((min_le_right _ _).trans (min_le_left _ _))),?_⟩
+  obtain ⟨axis,hx,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,
+    bill,hb,H,hH,maxμ,hmaxμ,firstBand,chooseRatio⟩ := chooseHeld minHeld le_rfl
+  obtain ⟨τ,hτ,tauCap,t,htime,maxA,hA,byAmp,fee,hfee,pick⟩ :=
+    chooseRatio 1 zero_lt_one 1 zero_lt_one
+  obtain ⟨η,hη,u,pl,μpos,μone,μmax,windows⟩ := pick (maxA/2) ⟨half_pos hA,half_lt_self hA⟩
+  obtain ⟨seeds,last,hlast,narrow⟩ := windows
+  obtain ⟨base,_,baseOne,_,horizontal,widths,pulse,e,_,pulseBase,ePulse,_,_,measured,run⟩ := narrow 1 zero_lt_one
+  obtain ⟨doors,correction,installedHeight,firstTable,savedCap,_,starts,_,_,
+    rowCost,inverseCost,rowZero,inverseZero,density⟩ := run
+  obtain ⟨slow,joint,feesAtZero,schedule⟩ := density
+  refine ⟨minHeld,τ,t,maxA/2,fee,η,u,?_⟩
+  intro rat rp₀ rt₀ debit
+  refine ⟨pl,?_⟩
+  intro slope
+  refine ⟨μpos,μone,widths,pulse,e,ePulse.trans (pulseBase.trans baseOne),?_⟩
+  intro data₀ cols₀ trajectory
+  refine ⟨doors,?_⟩
+  intro Fout
+  have finite : ∃ I : FiniteInstallationTo g (fun x => s • height x)
+      (criticalHeightReadout n h₇) Fout (cb/2) (db/4), I.K = «D».beforePulse+2 ∧ 2 ≤ I.K := by
+    obtain ⟨I,len,_,_⟩ := installedHeight.2.1
+    have projected : criticalHeightReadout n h₇ ∘
+        (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) = (fun x => s • height x) :=
+      funext (criticalHeightReadout_graph h₇ u height s)
+    rw [← projected]
+    exact ⟨I,len,(show 2 ≤ «D».beforePulse+2 by omega).trans_eq len.symm⟩
+  obtain ⟨I,lengthI,many⟩ := finite
+  have embedded (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+        ⟨g.toRiemannianMetric⟩
+      dist = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal)) : EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=chosen) (analytic:=initial)
+      (hα:=weightInitialAllowance_pos req hmc) (guard:=room) (hg:=positive)
+      (fun x => s • height x) cb db Fout e slope := by
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+      ⟨g.toRiemannianMetric⟩
+    obtain ⟨margin,closed⟩ := installedHeight.2.2 hdist
+    exact ⟨installedHeight.1,closed,margin,⟨I,many⟩,correction⟩
+  refine ⟨correction,installedHeight,embedded,⟨I,lengthI,many⟩,firstTable,
+    rowCost,inverseCost,rowZero,inverseZero,
+    slow,joint,feesAtZero,?_⟩
+  intro ceiling ceilingPos zero
+  obtain ⟨slot,inRooms,atCenters⟩ := schedule ceiling ceilingPos
+  refine ⟨slot,inRooms,?_⟩
+  intro centers
+  obtain ⟨widthSmall,old,oldBounds,oldZero,_,successor,reference,states⟩ := atCenters centers
+  obtain ⟨_,feedback⟩ := measured.2
+  obtain ⟨_,baseRead⟩ := feedback.2 centers
+  have paidCap : initial 0 ≤ firstCap :=
+    (min_le_right _ _).trans (mcPDE.trans ((min_le_right _ _).trans
+      ((min_le_left _ _).trans (belowT.trans ((min_le_right _ _).trans (min_le_right _ _))))))
+  let full := max shapeOrder (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1)
+  let G := max (full+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+  have covers : max (chosen.block 1).grade (wanted 0) ≤ G := by
+    exact max_le ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+      ((show wanted 0 ≤ full from le_max_left _ _).trans
+        ((Nat.le_succ _).trans (le_max_left _ _)))
+  obtain ⟨extra,extraBounds,extraZero,_,_,read⟩ :=
+    purchase (initial:=initial) paidCap g Fout centers e widthSmall slope weightL α μpos μone
+      installedHeight.1 G covers (feedback.1 centers) baseRead
+  let caps := fun k => min (old k) (extra k)
+  have left (k : ℕ) : caps k ≤ old k := min_le_left _ _
+  have right (k : ℕ) : caps k ≤ extra k := min_le_right _ _
+  have capBounds (k : ℕ) : 0 < caps k ∧ caps k ≤ initial k :=
+    ⟨lt_min (oldBounds k).1 (extraBounds k).1,(left k).trans (oldBounds k).2⟩
+  have atZero : caps 0 = initial 0 := by simp only [caps,oldZero,extraZero,min_self]
+  have same := installedQuarticAmplitude_initial_congr atlas chosen caps initial room positive atZero
+  have oldExit := finiteExitCap_mono atlas chosen caps old room positive left
+  have extraExit := finiteExitCap_mono atlas chosen caps extra room positive right
+  have table : EndpointReferenceTable atlas chosen centers e Fout caps room positive := by
+    intro stage amp w pos paid wp wone i k hk high y hy
+    exact reference stage amp w pos (paid.trans (oldExit (stage+1))) wp wone i k hk high y hy
+  obtain ⟨_,_,entered,elliptic,lowZero,lowSmall⟩ := correction centers
+  have startPaid : h₀ ≤ finiteExitCap atlas chosen caps room positive 0 := by
+    rw [finiteExitCap_congr_at atlas chosen caps initial room positive 0 atZero]
+    exact entered.2.2.2.1
+  have exits : ∀ k, finiteExitCap atlas chosen caps room positive k ≤ initial k :=
+    fun k => (finiteExitCap_le_uniform atlas chosen caps room positive k).trans
+      ((min_le_left _ _).trans (capBounds k).2)
+  refine ⟨caps,capBounds,atZero,same,fun k hk => (left k).trans (successor k hk).1,
+    table,⟨entered.1,startPaid,elliptic,lowZero,lowSmall⟩,exits,?_,?_⟩
+  · intro k entry
+    by_cases hk : k = 0
+    · subst k
+      have eq : entry = h₀ := if_pos rfl
+      refine ⟨numeric.1.trans_eq eq.symm,?_⟩
+      intro h hp hle
+      have smallH : h ≤ h₀ := hle.trans_eq eq
+      have paid := registered_row_at (firstRows h hp smallH)
+      rw [feesAtZero.1,feesAtZero.2,zero]
+      have actual := back 0 quote.initialSlowFee quote.initialJointFee tolerance h hp paid.1
+      exact ⟨actual.1,actual.2,paid.2,firstBudget (gap 0).2.2 h hp smallH⟩
+    · have eq : entry = finiteExitCap atlas chosen caps room positive k := if_neg hk
+      have pos := (finiteExitCap_spec atlas chosen (fun _ => 0) ⟨1,zero_lt_one⟩ le_rfl
+        caps (fun j => (capBounds j).1) room positive k).1
+      refine ⟨pos.trans_eq eq.symm,?_⟩
+      intro h hp hle
+      have spend := (successor k hk).2 h hp ((hle.trans_eq eq).trans (oldExit k))
+      have paid := registered_row_at spend.1
+      have actual := back k (slow k) (joint k) (ceiling k) h hp paid.1
+      exact ⟨actual.1,actual.2,paid.2,spend.2 (gap k).2.2⟩
+  · intro stage state std initialPaid exit low
+    obtain ⟨high,integral⟩ := read stage state std initialPaid (exit.trans (extraExit stage)) low
+    refine ⟨?_,integral,states stage state std initialPaid (exit.trans (oldExit stage)) low⟩
+    exact (grade stage) ▸ high
+
+#print axioms OriginalRadialPrimaryInstallationAt.registered_stage_integral_receipts
 
 /-- If a prescribed embedding were missing, every sufficiently small
 admissible room would contain a specific unsuccessful state. It comes with
@@ -36845,9 +37302,9 @@ theorem RegisteredFailedStage.radial_room_geometry
 /-- The same installation used by the failed state gives the normalized
 first jet on its original observation set, also after changing the demand
 or passing to the fourth width. -/
-theorem RegisteredFailedStage.radial_slow_floor_at_order
-    {weightL α : ℝ} {orderCap : ℕ}
-    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+theorem RegisteredFailedStage.radial_slow_floor_with_prices
+    {weightL α : ℝ} {orderCap : ℕ} {aux : ℕ → TransferBlock}
+    (source : PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) g Fout μ weightL α room
       failed.stage orderCap failed.state) :
     let site := roomSite
     ∀ i z, z ∈ site.obs i →
@@ -36880,6 +37337,16 @@ theorem RegisteredFailedStage.radial_slow_floor_at_order
   change (e:ℝ)⁻¹ • fderiv ℝ G z ∈ _
   rw [du,smul_smul,inv_mul_cancel₀ e.property.ne',one_smul,←eq]
   exact ht
+
+theorem RegisteredFailedStage.radial_slow_floor_at_order
+    {weightL α : ℝ} {orderCap : ℕ}
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage orderCap failed.state) :
+    let site := roomSite
+    ∀ i z, z ∈ site.obs i →
+      (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘ ((site.chart i).symm : X → M)) z ∈
+        Installation.FirstJetClass.firstJets weightL α := by
+  exact RegisteredFailedStage.radial_slow_floor_with_prices (aux:=chosen.block) failed smooth hμ hμ₁ P geometry phase₀ wave₀ source
 
 theorem RegisteredFailedStage.radial_slow_floor
     {weightL α : ℝ}
@@ -45746,10 +46213,10 @@ variable [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
     (phase₀ : L → Key → X → ℝ) (wave₀ : L → Key → ℝ)
 
 set_option maxHeartbeats 8000000 in
-theorem RegisteredFailedStage.registered_center_jets_at_order
-    {weightL α : ℝ} {orderCap : ℕ}
+theorem RegisteredFailedStage.registered_center_jets_with_prices
+    {weightL α : ℝ} {orderCap : ℕ} {aux : ℕ → TransferBlock}
     (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
-    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+    (source : PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) g Fout μ weightL α room
       failed.stage orderCap failed.state)
     (J : ℕ) (order : J+1 ≤ orderCap) :
     let site := physicalMixedSite atlas geometry centers e small (chosen.block failed.stage)
@@ -45790,13 +46257,32 @@ theorem RegisteredFailedStage.registered_center_jets_at_order
   have rg := regular.fderiv_of_isOpen op (m:=∞) (by simp)
   have rh := rg.fderiv_of_isOpen op (m:=∞) (by simp)
   have nn : 0 ≤ max 1 weightL := zero_le_one.trans (le_max_left _ _)
-  refine ⟨fun z hz => RegisteredFailedStage.radial_slow_floor_at_order failed smooth hμ hμ₁ P geometry
+  refine ⟨fun z hz => RegisteredFailedStage.radial_slow_floor_with_prices (aux:=aux) failed smooth hμ hμ₁ P geometry
     phase₀ wave₀ source i z (seen hz),ForcingJet.congr op Subset.rfl ?_ equal,
     ForcingJet.congr op Subset.rfl ?_ equal₂⟩
   · exact ⟨rg,rg.of_le (by simp),nn,fun k hk z hz =>
       (atPoint z hz).1.budget.2.2 k (Nat.le_succ_of_le hk) z (mem_singleton z)⟩
   · exact ⟨rh,rh.of_le (by simp),nn,fun k hk z hz =>
       (atPoint z hz).2.budget.2.2 k hk z (mem_singleton z)⟩
+
+set_option maxHeartbeats 8000000 in
+theorem RegisteredFailedStage.registered_center_jets_at_order
+    {weightL α : ℝ} {orderCap : ℕ}
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage orderCap failed.state)
+    (J : ℕ) (order : J+1 ≤ orderCap) :
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block failed.stage)
+      g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+    let w : Pos := ⟨Real.sqrt (site.amplitude^blockExponent failed.stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ i (O : Set X), IsOpen O → O ⊆ (site.chart i).target → O ⊆ site.obs i →
+    let F := site.reference ∘ ((site.chart i).symm : X → M)
+    let T := (site.scale:ℝ)⁻¹ • fderiv ℝ F
+    (∀ z ∈ O, T z ∈ firstJets weightL α) ∧
+      ForcingJet J w O O T (max 1 weightL) ∧
+      ForcingJet J w O O ((site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F) (max 1 weightL) := by
+  exact RegisteredFailedStage.registered_center_jets_with_prices (aux:=chosen.block) failed smooth hμ hμ₁ P geometry phase₀ wave₀ exp source J order
 
 set_option maxHeartbeats 8000000 in
 theorem RegisteredFailedStage.registered_center_jets
@@ -71817,6 +72303,74 @@ set_option maxHeartbeats 50000000 in
 /-- The constants depend on the elected book, first jet floor, order
 and the prepaid joint Gaussian fee. The failed state and its frames
 are quantified only afterwards. -/
+theorem OriginalTerminalTemplates.registered_paid_center_columns_with_prices [DecidableEq L]
+    (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
+    ∃ B₀ D₀ D₁ : ℝ, 0 ≤ B₀ ∧ 0 ≤ D₀ ∧ 0 ≤ D₁ ∧
+    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+      {e : {v:ℝ // 0<v}} {widthSmall : (e:ℝ) ≤ 1}
+      {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+      (failed : RegisteredFailedStage atlas chosen centers e widthSmall g Fout
+        ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+      (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (P : PhysicalFeedbackParameters n failed.stage) (geometry : MixedPriceGeometry atlas)
+      (phase : L → Key → X → ℝ) (wave : L → Key → ℝ),
+      ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity →
+      ∀ {orderCap : ℕ} {aux : ℕ → TransferBlock}, J+1 ≤ orderCap →
+      RegisteredFlightGain P failed.state.amplitude →
+      PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) g Fout μ weightL α room
+        failed.stage orderCap failed.state →
+      let site := physicalMixedSite atlas geometry centers e widthSmall (chosen.block failed.stage)
+        g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase wave
+      let t := (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))
+      let rad := r*failed.state.amplitude^P.β
+      ∀ {owner : M → L}
+        (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+        (part : ReachedGaussianPartition rooms),
+        (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+        (∀ y, (rooms y).active ⊆ site.obs (owner y)) →
+        ∀ (i : ↥part.labels) (a : Fin (rooms i.val).packet.count)
+          (θ : (rooms i.val).packet.commonBody) (N : ℕ) (rate value : ℝ)
+          (v : {s:ℝ // 0<s}), (v:ℝ) = t/128 → 1 ≤ N → J ≤ N →
+        let P₀ := (rooms i.val).packet
+        P₀.PolynomialGaussianBounds rad rate value →
+        (∀ K ⊆ P₀.window, P₀.JointCoefficientPrice N v K fee) →
+        let w : {s:ℝ // 0<s} := ⟨Real.sqrt (site.amplitude^blockExponent failed.stage),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let O := (part.equation rooms i).domain
+        let field := P₀.original a
+        let p := fun z => (z,field.offset z + P₀.samplingRadius • (P₀.key a θ).val)
+        let ξ := fun z => field.frequency (p z)
+        let b := fun k z => field.angular.right (p z) k
+        let F := site.reference ∘ ((site.chart (owner i.val)).symm : X → M)
+        let T := (site.scale:ℝ)⁻¹ • fderiv ℝ F
+        ForcingJet J w O O ξ fee ∧
+        ForcingJet J w O O (fun z => dualTangentLift (T z) (ξ z)) D₀ ∧
+        ∀ k, ForcingJet J w O O (site.slope • b k)
+          (registeredRightJetPrice n J B₀ (max 1 weightL) fee) ∧
+          ForcingJet J w O O (fun z => registeredSlowColumn (site:=site) (owner i.val) z (b k z)) D₁ := by
+  obtain ⟨B₀,nn,axes⟩ := OriginalTerminalTemplates.registered_center_axis (cbk:=cbk) (parameter:=parameter)
+  obtain ⟨D₀,D₁,h₀,h₁,buy⟩ := registered_center_columns (h:=qFrame) (tensor:=j₀)
+    (metric:=met) (M:=M) (L:=L) J weightL α B₀ fee ha
+  refine ⟨B₀,D₀,D₁,nn,h₀,h₁,?_⟩
+  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
+    hμ hμ₁ P geometry phase wave prices orderCap aux grade flight source site t rad owner rooms part
+    trace seen i a θ N rate value v width first enough P₀ early joint w O field p ξ b F T
+  have axis := axes bank rooms part i (trace i.val) a θ N first v rate value fee early joint
+  have within : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
+  have target : O ⊆ (site.chart (owner i.val)).target :=
+    fun z hz => (rooms i.val).normal.inside (P₀.inDomain ((rooms i.val).subset hz))
+  obtain ⟨floor,tangent,hess⟩ := RegisteredFailedStage.registered_center_jets_with_prices (aux:=aux) failed smooth hμ hμ₁
+    P geometry phase wave (prices.prices failed.stage).2.1 source J grade (owner i.val) O
+    (part.equation rooms i).openDomain target (seen i.val)
+  exact buy (site:=site) (owner:=owner) (rad:=rad) (hosts:=fun o => momentCore o) (law:=fun o => nativeRadialLaws (ordinaryLaw o))
+    (bodies:=fun o => nativeRadialBodies (ordinaryBody o)) rooms part i a θ N v w enough within
+    joint axis floor tangent hess
+
+set_option maxHeartbeats 50000000 in
 theorem OriginalTerminalTemplates.registered_paid_center_columns_at_order [DecidableEq L]
     (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
     ∃ B₀ D₀ D₁ : ℝ, 0 ≤ B₀ ∧ 0 ≤ D₀ ∧ 0 ≤ D₁ ∧
@@ -71866,23 +72420,12 @@ theorem OriginalTerminalTemplates.registered_paid_center_columns_at_order [Decid
         ∀ k, ForcingJet J w O O (site.slope • b k)
           (registeredRightJetPrice n J B₀ (max 1 weightL) fee) ∧
           ForcingJet J w O O (fun z => registeredSlowColumn (site:=site) (owner i.val) z (b k z)) D₁ := by
-  obtain ⟨B₀,nn,axes⟩ := OriginalTerminalTemplates.registered_center_axis (cbk:=cbk) (parameter:=parameter)
-  obtain ⟨D₀,D₁,h₀,h₁,buy⟩ := registered_center_columns (h:=qFrame) (tensor:=j₀)
-    (metric:=met) (M:=M) (L:=L) J weightL α B₀ fee ha
+  obtain ⟨B₀,D₀,D₁,nn,h₀,h₁,buy⟩ := OriginalTerminalTemplates.registered_paid_center_columns_with_prices
+    (cbk:=cbk) (parameter:=parameter) J weightL α fee ha
   refine ⟨B₀,D₀,D₁,nn,h₀,h₁,?_⟩
   intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
-    hμ hμ₁ P geometry phase wave prices orderCap grade flight source site t rad owner rooms part
-    trace seen i a θ N rate value v width first enough P₀ early joint w O field p ξ b F T
-  have axis := axes bank rooms part i (trace i.val) a θ N first v rate value fee early joint
-  have within : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
-  have target : O ⊆ (site.chart (owner i.val)).target :=
-    fun z hz => (rooms i.val).normal.inside (P₀.inDomain ((rooms i.val).subset hz))
-  obtain ⟨floor,tangent,hess⟩ := RegisteredFailedStage.registered_center_jets_at_order failed smooth hμ hμ₁
-    P geometry phase wave (prices.prices failed.stage).2.1 source J grade (owner i.val) O
-    (part.equation rooms i).openDomain target (seen i.val)
-  exact buy (site:=site) (owner:=owner) (rad:=rad) (hosts:=fun o => momentCore o) (law:=fun o => nativeRadialLaws (ordinaryLaw o))
-    (bodies:=fun o => nativeRadialBodies (ordinaryBody o)) rooms part i a θ N v w enough within
-    joint axis floor tangent hess
+    hμ hμ₁ P geometry phase wave prices orderCap grade
+  exact buy bank failed smooth hμ hμ₁ P geometry phase wave prices (orderCap:=orderCap) (aux:=chosen.block) grade
 
 set_option maxHeartbeats 50000000 in
 theorem OriginalTerminalTemplates.registered_paid_center_columns [DecidableEq L]
@@ -71948,6 +72491,58 @@ set_option maxHeartbeats 50000000 in
 /-- The constants depend on the elected book, first jet floor, order
 and the prepaid joint Gaussian fee. The failed state and its frames
 are quantified only afterwards. -/
+theorem OriginalTerminalTemplates.registered_paid_center_parameters_with_prices [DecidableEq L]
+    (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
+    ∃ A : ℝ, 1 ≤ A ∧
+    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+      {e : {v:ℝ // 0<v}} {widthSmall : (e:ℝ) ≤ 1}
+      {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+      (failed : RegisteredFailedStage atlas chosen centers e widthSmall g Fout
+        ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+      (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (P : PhysicalFeedbackParameters n failed.stage) (geometry : MixedPriceGeometry atlas)
+      (phase : L → Key → X → ℝ) (wave : L → Key → ℝ),
+      ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity →
+      ∀ {orderCap : ℕ} {aux : ℕ → TransferBlock}, J+1 ≤ orderCap →
+      RegisteredFlightGain P failed.state.amplitude →
+      PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) g Fout μ weightL α room
+        failed.stage orderCap failed.state →
+      let site := physicalMixedSite atlas geometry centers e widthSmall (chosen.block failed.stage)
+        g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase wave
+      let t := (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))
+      let rad := r*failed.state.amplitude^P.β
+      ∀ {owner : M → L}
+        (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+        (part : ReachedGaussianPartition rooms),
+        (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+        (∀ y, (rooms y).active ⊆ site.obs (owner y)) →
+        ∀ (i : ↥part.labels) (a : Fin (rooms i.val).packet.count)
+          (θ : (rooms i.val).packet.commonBody) (N : ℕ) (rate value : ℝ)
+          (v : {s:ℝ // 0<s}), (v:ℝ) = t/128 → 1 ≤ N → J ≤ N →
+        let P₀ := (rooms i.val).packet
+        P₀.PolynomialGaussianBounds rad rate value →
+        (∀ K ⊆ P₀.window, P₀.JointCoefficientPrice N v K fee) →
+        let w : {s:ℝ // 0<s} := ⟨Real.sqrt (site.amplitude^blockExponent failed.stage),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let O := (part.equation rooms i).domain
+        ∀ d : ℝ, |d| ≤ 1 → ForcingJet J w O O (part.registeredCenterParameters rooms i a θ d) A := by
+  obtain ⟨B₀,D₀,D₁,_,_,_,buy⟩ := OriginalTerminalTemplates.registered_paid_center_columns_with_prices
+    (cbk:=cbk) (parameter:=parameter) J weightL α fee ha
+  let C := registeredRightJetPrice n J B₀ (max 1 weightL) fee
+  refine ⟨registeredCenterParameterPrice J fee C D₀ D₁,le_max_left _ _,?_⟩
+  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
+    hμ hμ₁ P geometry phase wave prices orderCap aux grade flight source site t rad owner rooms part
+    trace seen i a θ N rate value v width first enough P₀ early joint w O
+  have input := buy bank failed smooth hμ hμ₁ P geometry phase wave prices (aux:=aux) grade flight source
+    rooms part trace seen i a θ N rate value v width first enough early joint
+  have within : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
+  exact part.registered_center_parameters rooms i a θ enough within joint input
+
+set_option maxHeartbeats 50000000 in
 theorem OriginalTerminalTemplates.registered_paid_center_parameters_at_order [DecidableEq L]
     (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
     ∃ A : ℝ, 1 ≤ A ∧
@@ -71987,17 +72582,12 @@ theorem OriginalTerminalTemplates.registered_paid_center_parameters_at_order [De
           Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
         let O := (part.equation rooms i).domain
         ∀ d : ℝ, |d| ≤ 1 → ForcingJet J w O O (part.registeredCenterParameters rooms i a θ d) A := by
-  obtain ⟨B₀,D₀,D₁,_,_,_,buy⟩ := OriginalTerminalTemplates.registered_paid_center_columns_at_order
+  obtain ⟨A,ha₀,buy⟩ := OriginalTerminalTemplates.registered_paid_center_parameters_with_prices
     (cbk:=cbk) (parameter:=parameter) J weightL α fee ha
-  let C := registeredRightJetPrice n J B₀ (max 1 weightL) fee
-  refine ⟨registeredCenterParameterPrice J fee C D₀ D₁,le_max_left _ _,?_⟩
+  refine ⟨A,ha₀,?_⟩
   intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
-    hμ hμ₁ P geometry phase wave prices orderCap grade flight source site t rad owner rooms part
-    trace seen i a θ N rate value v width first enough P₀ early joint w O
-  have input := buy bank failed smooth hμ hμ₁ P geometry phase wave prices grade flight source
-    rooms part trace seen i a θ N rate value v width first enough early joint
-  have within : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
-  exact part.registered_center_parameters rooms i a θ enough within joint input
+    hμ hμ₁ P geometry phase wave prices orderCap grade
+  exact buy bank failed smooth hμ hμ₁ P geometry phase wave prices (orderCap:=orderCap) (aux:=chosen.block) grade
 
 set_option maxHeartbeats 50000000 in
 theorem OriginalTerminalTemplates.registered_paid_center_parameters [DecidableEq L]
@@ -72052,6 +72642,103 @@ theorem OriginalTerminalTemplates.registered_paid_center_parameters [DecidableEq
 set_option maxHeartbeats 70000000 in
 /-- One center table bought at the largest order serves every lower
 integral order. The same angular rule and mass are used in all slots. -/
+theorem OriginalTerminalTemplates.registered_paid_fine_integrals_with_prices [DecidableEq L]
+    (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
+    ∃ A : ℝ, 1 ≤ A ∧
+    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+      {e : {v:ℝ // 0<v}} {widthSmall : (e:ℝ) ≤ 1}
+      {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+      (failed : RegisteredFailedStage atlas chosen centers e widthSmall g Fout
+        ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+      (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (P : PhysicalFeedbackParameters n failed.stage) (geometry : MixedPriceGeometry atlas)
+      (phase : L → Key → X → ℝ) (wave : L → Key → ℝ),
+      ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity →
+      ∀ {orderCap : ℕ} {aux : ℕ → TransferBlock}, J+1 ≤ orderCap →
+      RegisteredFlightGain P failed.state.amplitude →
+      PhysicalCorrectionOrderAt atlas centers e (registeredIntegralBlocks chosen.block aux) g Fout μ weightL α room
+        failed.stage orderCap failed.state →
+      let site := physicalMixedSite atlas geometry centers e widthSmall (chosen.block failed.stage)
+        g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase wave
+      let t := (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))
+      let rad := r*failed.state.amplitude^P.β
+      ∀ {owner : M → L}
+        (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+        (part : ReachedGaussianPartition rooms),
+        (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+        (∀ y, (rooms y).active ⊆ site.obs (owner y)) →
+        ∀ (i : ↥part.labels) (a : Fin (rooms i.val).packet.count)
+          (N : ℕ) (rate value : ℝ)
+          (v : {s:ℝ // 0<s}), (v:ℝ) = t/128 → 1 ≤ N → J ≤ N →
+        let P₀ := (rooms i.val).packet
+        P₀.PolynomialGaussianBounds rad rate value →
+        (∀ K ⊆ P₀.window, P₀.JointCoefficientPrice N v K fee) →
+        let w : {s:ℝ // 0<s} := ⟨Real.sqrt (site.amplitude^blockExponent failed.stage),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let O := (part.equation rooms i).domain
+        let d : {s:ℝ // 0<s} :=
+          ⟨Real.sqrt (site.amplitude^(blockExponent failed.stage+2*P.β)),
+            Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let τ := site.amplitude^P.β
+        part.PhysicalBumps rooms v → 16*(v:ℝ) ≤ part.width i.val →
+        (rooms i.val).ground.cut = physicalGroundCutoff n →
+        ∀ (rp : 0 < rate) (order j l : ℕ), j+(l+n+1) ≤ J →
+        ∀ (Q : OriginalAngularAtoms (part.gaussian rooms order i).law₀)
+          (mass : X → ℝ) (B : ℝ), ForcingJet (j+(l+n+1)) w O O mass B →
+        let depth := j+(l+n+1)
+        let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (depth+1)
+        let cap := fun s : Fin n × Fin n =>
+          let cost := registeredCommonFee depth (nativeSlotBasis n s.1) (nativeSlotBasis n s.2)
+            rate A amp rp
+          registeredKernelIntegral n rate
+            ((2:ℝ)^depth * ((P₀.density a:ℝ)*B) * ((part.gaussian rooms order i).law₀.real univ * cost))
+        let center := ∑ s, cap s
+        let mixed := ((l+n+1+1:ℕ):ℝ)*center
+        let K := closedBall (rooms i.val).center (part.width i.val)
+        let Z := closedBall (0:X) (2/τ)
+        0 ≤ center ∧ 0 ≤ mixed ∧ IsCompact Z ∧ ∀ p₀ p₁ : Fin n,
+          let H₀ := part.registeredCommonSource rooms order i a Q mass d τ
+            (nativeSlotBasis n p₀) (nativeSlotBasis n p₁)
+          ContDiff ℝ ∞ H₀ ∧
+          (∀ z ∉ K, ∀ y, H₀ (z,y) = 0) ∧ (∀ y ∉ Z, ∀ z, H₀ (z,y) = 0) ∧
+          (∀ k ≤ j, ∀ x : X, (w:ℝ)^k *
+            (∫ y : X, ‖iteratedFDeriv ℝ k (fun t => H₀ (t-(d:ℝ) • y,y)) x‖) ≤ center) ∧
+          ∀ k ≤ j, ∀ x : X, (∑ m ∈ Finset.range (l+n+1+1),
+            ∫ y, ‖iteratedFDeriv ℝ m (shiftedBanachSource (frozenSiteTensor H₀ k) d x) y‖) ≤ mixed := by
+  obtain ⟨A,one,table⟩ := OriginalTerminalTemplates.registered_paid_center_parameters_with_prices
+    (cbk:=cbk) (parameter:=parameter) J weightL α fee ha
+  refine ⟨A,one,?_⟩
+  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cutoff failed smooth
+    hμ hμ₁ P geometry phase wave prices orderCap aux grade flight source site t rad owner rooms part
+    trace seen i a N rate value v width first enough P₀ early joint w O d τ bumps wide cut
+    rp order j l low Q mass B mp depth amp cap center mixed K Z
+  have coarse : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
+  obtain ⟨tp,smallτ,_,fine,reach⟩ := part.registered_common_fine_flight rooms i P v wide coarse
+  have narrow : |(d:ℝ)| ≤ 1 := by
+    rw [abs_of_pos d.property]
+    exact fine.trans (coarse.trans bumps.choose_spec.1)
+  have data (θ : P₀.commonBody) : ForcingJet depth w O O
+      (part.registeredCenterParameters rooms i a θ d) A :=
+    registered_integral_lower low (table bank failed smooth hμ hμ₁ P geometry phase wave prices (aux:=aux) grade
+      flight source rooms part trace seen i a θ N rate value v width first enough early joint d narrow)
+  have each (s : Fin n × Fin n) :=
+    (part.registered_common_integrals rooms order i a j l d w v fine coarse bumps cut τ rate value A
+      tp smallτ rp reach early (nativeSlotBasis n s.1) (nativeSlotBasis n s.2) data).2 Q mass B mp
+  have nn (s : Fin n × Fin n) : 0 ≤ cap s := (each s).2.2.2.1
+  have cn : 0 ≤ center := Finset.sum_nonneg (fun s _ => nn s)
+  refine ⟨cn,mul_nonneg (Nat.cast_nonneg _) cn,isCompact_closedBall _ _,?_⟩
+  intro p₀ p₁ H₀
+  have bound : cap (p₀,p₁) ≤ center :=
+    Finset.single_le_sum (fun s _ => nn s) (Finset.mem_univ (p₀,p₁))
+  obtain ⟨reg,off,dead,_,_,slow,fast⟩ := each (p₀,p₁)
+  exact ⟨reg,off,dead,fun k hk x => (slow k hk x).trans bound,
+    fun k hk x => (fast k hk x).trans (mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg _))⟩
+
+set_option maxHeartbeats 50000000 in
 theorem OriginalTerminalTemplates.registered_paid_fine_integrals [DecidableEq L]
     (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
     ∃ A : ℝ, 1 ≤ A ∧
@@ -72119,34 +72806,12 @@ theorem OriginalTerminalTemplates.registered_paid_fine_integrals [DecidableEq L]
             (∫ y : X, ‖iteratedFDeriv ℝ k (fun t => H₀ (t-(d:ℝ) • y,y)) x‖) ≤ center) ∧
           ∀ k ≤ j, ∀ x : X, (∑ m ∈ Finset.range (l+n+1+1),
             ∫ y, ‖iteratedFDeriv ℝ m (shiftedBanachSource (frozenSiteTensor H₀ k) d x) y‖) ≤ mixed := by
-  obtain ⟨A,one,table⟩ := OriginalTerminalTemplates.registered_paid_center_parameters_at_order
+  obtain ⟨A,ha₀,buy⟩ := OriginalTerminalTemplates.registered_paid_fine_integrals_with_prices
     (cbk:=cbk) (parameter:=parameter) J weightL α fee ha
-  refine ⟨A,one,?_⟩
-  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cutoff failed smooth
-    hμ hμ₁ P geometry phase wave prices orderCap grade flight source site t rad owner rooms part
-    trace seen i a N rate value v width first enough P₀ early joint w O d τ bumps wide cut
-    rp order j l low Q mass B mp depth amp cap center mixed K Z
-  have coarse : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
-  obtain ⟨tp,smallτ,_,fine,reach⟩ := part.registered_common_fine_flight rooms i P v wide coarse
-  have narrow : |(d:ℝ)| ≤ 1 := by
-    rw [abs_of_pos d.property]
-    exact fine.trans (coarse.trans bumps.choose_spec.1)
-  have data (θ : P₀.commonBody) : ForcingJet depth w O O
-      (part.registeredCenterParameters rooms i a θ d) A :=
-    registered_integral_lower low (table bank failed smooth hμ hμ₁ P geometry phase wave prices grade
-      flight source rooms part trace seen i a θ N rate value v width first enough early joint d narrow)
-  have each (s : Fin n × Fin n) :=
-    (part.registered_common_integrals rooms order i a j l d w v fine coarse bumps cut τ rate value A
-      tp smallτ rp reach early (nativeSlotBasis n s.1) (nativeSlotBasis n s.2) data).2 Q mass B mp
-  have nn (s : Fin n × Fin n) : 0 ≤ cap s := (each s).2.2.2.1
-  have cn : 0 ≤ center := Finset.sum_nonneg (fun s _ => nn s)
-  refine ⟨cn,mul_nonneg (Nat.cast_nonneg _) cn,isCompact_closedBall _ _,?_⟩
-  intro p₀ p₁ H₀
-  have bound : cap (p₀,p₁) ≤ center :=
-    Finset.single_le_sum (fun s _ => nn s) (Finset.mem_univ (p₀,p₁))
-  obtain ⟨reg,off,dead,_,_,slow,fast⟩ := each (p₀,p₁)
-  exact ⟨reg,off,dead,fun k hk x => (slow k hk x).trans bound,
-    fun k hk x => (fast k hk x).trans (mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg _))⟩
+  refine ⟨A,ha₀,?_⟩
+  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
+    hμ hμ₁ P geometry phase wave prices orderCap grade
+  exact buy bank failed smooth hμ hμ₁ P geometry phase wave prices (orderCap:=orderCap) (aux:=chosen.block) grade
 
 #print axioms OriginalTerminalTemplates.registered_paid_center_parameters_at_order
 #print axioms OriginalTerminalTemplates.registered_paid_fine_integrals
