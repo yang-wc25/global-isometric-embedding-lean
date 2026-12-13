@@ -1,0 +1,45 @@
+$ lake build CriticalEmbedding.Correction.Phase1.OccupationPrimitive
+[exit=0 duration=7.77s]
+ℹ [1581/1581] Built CriticalEmbedding.Correction.Phase1.OccupationPrimitive (4.5s)
+info: CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:257:0: 'CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:258:0: 'CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:259:0: 'CriticalEmbedding.Correction.Phase1.occupationPrimitive_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:260:0: 'CriticalEmbedding.Correction.Phase1.gaussianOccupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1581 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.94s]
+@CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec : ∀ {ι : Type u_1} (a b : ℕ → ℕ → ι → ℂ),
+  CriticalEmbedding.Correction.Phase1.secondOccupationAnnihilation a =
+      CriticalEmbedding.Correction.Phase1.firstOccupationAnnihilation b →
+    CriticalEmbedding.Correction.Phase1.firstOccupationAnnihilation
+          (CriticalEmbedding.Correction.Phase1.occupationPrimitive (a, b)) =
+        a ∧
+      CriticalEmbedding.Correction.Phase1.secondOccupationAnnihilation
+            (CriticalEmbedding.Correction.Phase1.occupationPrimitive (a, b)) =
+          b ∧
+        ∀ (r : ι), CriticalEmbedding.Correction.Phase1.occupationPrimitive (a, b) 0 0 r = 0
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound : ∀ {ι : Type u_1} (a b : ℕ → ℕ → ι → ℂ)
+  (spectatorDegree : ι → ℕ) (k : ℕ) (C : ℝ),
+  0 ≤ C →
+    (∀ (p q : ℕ) (r : ι), (↑(p + q + spectatorDegree r) + 1) ^ k * ‖a p q r‖ ≤ C) →
+      (∀ (p q : ℕ) (r : ι), (↑(p + q + spectatorDegree r) + 1) ^ k * ‖b p q r‖ ≤ C) →
+        ∀ (p q : ℕ) (r : ι),
+          (↑(p + q + spectatorDegree r) + 1) ^ k *
+              ‖CriticalEmbedding.Correction.Phase1.occupationPrimitive (a, b) p q r‖ ≤
+            2 ^ k * C
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
