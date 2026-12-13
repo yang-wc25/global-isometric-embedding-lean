@@ -128,16 +128,68 @@ private theorem smooth_table_weak {Z X Y I J : Type*} [Fintype I] [Fintype J]
   contDiffOn_pi.mpr fun j => contDiffOn_pi.mpr fun h =>
     ((sm.clm_apply (contDiffOn_const (c := basis h))).clm_apply (su j)).clm_apply (sv j)
 
-private theorem table_fixed_values {G X K Y W : Type*} (pair : Y → K → ℝ)
-    (A A' : X → X → Y) (eq : ∀ x y, A x y = A' x y)
+/- Keep the table in coefficient space until the single readback below.
+No topology on the algebraic kernel is required. -/
+private def rawRows {X Y K J : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (pair : Y →L[ℝ] K →L[ℝ] ℝ) (A : X →L[ℝ] X →L[ℝ] Y)
+    (β : J → X) (mask : J → ℝ) (l : Fin 96 → K) (r : Fin 2 → X) :
+    J → Fin 2 → Fin 96 → Fin 96 → ℝ :=
+  fun h ν c k => mask h * (pair (A (β h) (r ν)) (l c) * pair (A (β h) (β h)) (l k))
+
+private theorem rawRows_read {X E J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [AddCommGroup E] [Module ℝ E] (S : Type*) [AddCommGroup S] [Module ℝ S]
+    [FiniteDimensional ℝ S] (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (T : W →ₗ[ℝ] E)
+    (e : S → T.ker) (A : X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ S))
+    (read : ∀ u v Q, (cubicKernelCoordinatesEquiv (Module.Dual ℝ S)).symm (A u v) Q =
+      pencilAt W T u v (e Q))
+    (β : J → X) (mask : J → ℝ) (l : Fin 96 → CubicKernelCoordinates S) (r : Fin 2 → X) :
+    rawRows (coefficientPair S) A β mask l r =
+      fun h => mask h • markedCubicColumn
+        (fun i => kernelForm W T (e ((cubicKernelCoordinatesEquiv S).symm (l i)))) r (β h) := by
+  have value (u v : X) (i : Fin 96) : coefficientPair S (A u v) (l i) =
+      kernelForm W T (e ((cubicKernelCoordinatesEquiv S).symm (l i))) u v :=
+    (coefficientPair_apply S (A u v) (l i)).trans (read u v ((cubicKernelCoordinatesEquiv S).symm (l i)))
+  funext h ν c k
+  exact congrArg (fun t : ℝ => mask h * t)
+    (congrArg₂ (fun x y : ℝ => x*y) (value (β h) (r ν) c) (value (β h) (β h) k))
+
+private theorem rawRows_smooth {Z X Y K G J : Type*} [Fintype G] [Fintype J]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    {O : Set Z} {U : Set (Z × K)} (adm : ∀ w ∈ U, w.1 ∈ O)
+    (pair : Y →L[ℝ] K →L[ℝ] ℝ) {A : Z → X →L[ℝ] X →L[ℝ] Y}
+    (sA : ContDiffOn ℝ ∞ A O) (β : Z → J → X) (mask : Z → J → ℝ)
+    (sb : ∀ h, ContDiffOn ℝ ∞ (fun w => β w h) O)
+    (sm : ∀ h, ContDiffOn ℝ ∞ (fun w => mask w h) O)
+    (l : G → Z × K → Fin 96 → K) (r : G → Z × K → Fin 2 → X)
+    (sl : ∀ j i, ContDiffOn ℝ ∞ (fun w => l j w i) U)
+    (sr : ∀ j i, ContDiffOn ℝ ∞ (fun w => r j w i) U) :
+    ContDiffOn ℝ ∞ (fun (w : Z × K) j => rawRows pair (A w.1) (β w.1) (mask w.1) (l j w) (r j w)) U :=
+  smooth_raw_group_tables (Z := Z × K) (U := U) (fun w => mask w.1) (fun w => β w.1) r
+    (fun w j x y i => pair (A w.1 x y) (l j w i))
+    (fun h => (sm h).comp contDiffOn_fst adm)
+    (fun j h ν c => smooth_table_pairs pair (sA.comp contDiffOn_fst adm)
+      ((sb h).comp contDiffOn_fst adm) (sr j ν) (sl j c))
+    (fun j h k => smooth_table_pairs pair (sA.comp contDiffOn_fst adm)
+      ((sb h).comp contDiffOn_fst adm) ((sb h).comp contDiffOn_fst adm) (sl j k))
+
+private theorem rawRows_fixed {X Y K J G V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (pair : Y →L[ℝ] K →L[ℝ] ℝ) {A A' : X →L[ℝ] X →L[ℝ] Y} (op : A = A')
+    (weak : X → X → V) (β : J → X) (mask : J → ℝ)
     (u u' : G → X) (r r' : G → Fin 2 → X) (l l' : G → Fin 96 → K)
-    (rows : ∀ j, u j = u' j ∧ r j = r' j ∧ l j = l' j)
-    (weak : X → X → W) (β : X) (mask : ℝ) (j : G) :
-    (∀ i, weak (u j) (r j i) = weak (u' j) (r' j i)) ∧
-    ∀ ν c k, mask * (pair (A β (r j ν)) (l j c) * pair (A β β) (l j k)) =
-      mask * (pair (A' β (r' j ν)) (l' j c) * pair (A' β β) (l' j k)) := by
-  rw [(rows j).1,(rows j).2.1,(rows j).2.2]
-  exact ⟨fun _ => rfl,fun _ _ _ => by rw [eq,eq]⟩
+    (rows : ∀ j, u j = u' j ∧ r j = r' j ∧ l j = l' j) :
+    (fun i : G × Fin 2 => weak (u i.1) (r i.1 i.2)) =
+      (fun i : G × Fin 2 => weak (u' i.1) (r' i.1 i.2)) ∧
+    (fun j => rawRows pair A β mask (l j) (r j)) =
+      (fun j => rawRows pair A' β mask (l' j) (r' j)) := by
+  rw [op, show u = u' from funext fun j => (rows j).1,
+    show r = r' from funext fun j => (rows j).2.1,
+    show l = l' from funext fun j => (rows j).2.2]
+  exact ⟨rfl,rfl⟩
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -314,6 +366,43 @@ private local instance cubicOpSpace {X W : Type*} [NormedAddCommGroup X] [Normed
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 900000 in
+private theorem MaterialKernelPatch.raw_table_inputs
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    let s := fun w : Parameter × ChartSpace => MarkAt w.1 w.2
+    ContDiffOn ℝ ∞ (fun w => P.cubicOperator b (s w)) P.rawSource ∧
+      (∀ h,ContDiffOn ℝ ∞ (fun w => P.cubicBeta (s w) h) P.rawSource) ∧
+      ∀ h,ContDiffOn ℝ ∞ (fun w => P.cubicMask (s w) h) P.rawSource := by
+  intro s
+  have ms : ContDiffOn ℝ ∞ s P.rawSource :=
+    contDiffOn_snd.prodMk P.raw_submersion.2.1.snd
+  have ci := P.cubic_inputs b hf hflag hsite
+  exact ⟨ci.2.1.comp ms (fun w hw => ci.2.2.2.2 w hw),
+    fun h => (ci.2.2.1 h).comp ms (fun w hw => ci.2.2.2.2 w hw),
+    fun h => (ci.2.2.2.1 h).comp ms (fun w hw => ci.2.2.2.2 w hw)⟩
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 900000 in
+private theorem MaterialKernelPatch.raw_table_read
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) :
+    let C₀ := AtCompression q a ha imm
+    let s := MarkAt p x
+    let T := AtCompression p x hx imm
+    ∀ (A : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker)),
+      (∀ u v Q, (cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)).symm (A u v) Q =
+        pencilAt (Forms b P s) T u v (P.varyingStressEquiv b q a ha p x hx imm Q)) →
+      ∀ l r, rawRows (coefficientPair C₀.ker) A (P.cubicBeta s) (P.cubicMask s) l r =
+        P.rawSignedCubic b q a ha p x hx imm l r := by
+  intro C₀ s T A read l r
+  exact rawRows_read C₀.ker (Forms b P s) T (P.varyingStressEquiv b q a ha p x hx imm)
+    A read (P.cubicBeta s) (P.cubicMask s) l r
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
 set_option maxHeartbeats 2500000 in
 /-- View the full weak and cubic tables as functions on a single
 open rotation, mark and stress neighborhood. All the values are
@@ -339,68 +428,31 @@ theorem MaterialKernelPatch.raw_group_arrays
   intro C₀ U u r l adm fixed smooth
   refine Exists.elim (P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite) ?_
   intro A spec
-  have sA := spec.1
-  have read := spec.2.2.1
-  have keep := spec.2.2.2
   let X := Zraw C₀
-  let s (w : X) := MarkAt w.1.1 w.1.2
-  have rs : ContDiffOn ℝ ∞ (fun w : X => P.rawRead w.1) U := P.raw_submersion.2.1.comp contDiffOn_fst adm
-  have ss : ContDiffOn ℝ ∞ s U := contDiff_fst.snd.contDiffOn.prodMk rs.snd
-  have inputs := P.cubic_inputs b hf hflag hsite
-  have cub := inputs.2.1
-  have beta := inputs.2.2.1
-  have mask := inputs.2.2.2.1
-  have inChart := inputs.2.2.2.2
-  have mapU (w : X) (hw : w∈U) := inChart w.1 (adm w hw)
+  let s := fun w : Parameter × ChartSpace => MarkAt w.1 w.2
   let wk (w : X) (i : G×Fin 2) := P.weakBasisValues b w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)
+  let col (w : X) (j : G) := rawRows (coefficientPair C₀.ker) (A w.1)
+    (P.cubicBeta (s w.1)) (P.cubicMask (s w.1)) (l j w) (r j w)
+  have data := P.raw_table_inputs b hf hflag hsite
   have sw : ContDiffOn ℝ ∞ wk U :=
-    smooth_table_weak (fun h => finBasis ℝ P.domain h) (cub.comp ss mapU)
+    smooth_table_weak (fun h => finBasis ℝ P.domain h) (data.1.comp contDiffOn_fst adm)
       (fun i : G×Fin 2 => u i.1) (fun i w => r i.1 w i.2)
       (fun i => (smooth i.1).1) (fun i => (smooth i.1).2.1 i.2)
-  let β (w : X) (j : Label) := P.cubicBeta (s w) j
-  let value (w : X) (j : G) (b₁ b₂ : Cov) (i : Fin 96) :=
-    coefficientPair C₀.ker (A w.1 b₁ b₂) (l j w i)
-  let col (w : X) (j : G) (h : Label) : Table := fun ν c k =>
-    P.cubicMask (s w) h * (value w j (β w h) (r j w ν) c * value w j (β w h) (β w h) k)
-  have cb (h : Label) : ContDiffOn ℝ ∞ (fun w => β w h) U := (beta h).comp ss mapU
-  have sv (j : G) (i : Fin 96) (y z' : X → Cov) (sy : ContDiffOn ℝ ∞ y U) (sz : ContDiffOn ℝ ∞ z' U) :
-      ContDiffOn ℝ ∞ (fun w => value w j (y w) (z' w) i) U :=
-    smooth_table_pairs (coefficientPair C₀.ker) (sA.comp contDiffOn_fst adm) sy sz ((smooth j).2.2 i)
   have sc : ContDiffOn ℝ ∞ col U :=
-    smooth_raw_group_tables (fun w => P.cubicMask (s w)) β r value
-      (fun h => (mask h).comp ss mapU)
-      (fun j h ν c => sv j c _ _ (cb h) ((smooth j).2.1 ν))
-      (fun j h k => sv j k _ _ (cb h) (cb h))
+    rawRows_smooth adm (coefficientPair C₀.ker) spec.1 (fun w => P.cubicBeta (s w))
+      (fun w => P.cubicMask (s w)) data.2.1 data.2.2 l r
+      (fun j => (smooth j).2.2) (fun j => (smooth j).2.1)
   refine ⟨wk,col,sw,sc,fun _ _ _ => rfl,?_,?_⟩
-  · intro w hw hx j
-    let C' := AtCompression w.1.1 w.1.2 hx imm
-    let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-    let Q := fun i => e ((cubicKernelCoordinatesEquiv C₀.ker).symm (l j w i))
-    funext h ν c k
-    have val (η : Cov) (i : Fin 96) : value w j (β w h) η i=kernelForm (Forms b P (s w)) C' (Q i) (β w h) η :=
-      (coefficientPair_apply C₀.ker (A w.1 (β w h) η) (l j w i)).trans
-        ((read w.1.1 w.1.2 hx (β w h)).2 η ((cubicKernelCoordinatesEquiv C₀.ker).symm (l j w i)))
-    change P.cubicMask (s w) h * (value w j (β w h) (r j w ν) c * value w j (β w h) (β w h) k)=
-      P.cubicMask (s w) h * (kernelForm (Forms b P (s w)) C' (Q c) (β w h) (r j w ν) *
-        kernelForm (Forms b P (s w)) C' (Q k) (β w h) (β w h))
-    rw [val,val]
+  · intro w _ hx j
+    exact P.raw_table_read b q a ha w.1.1 w.1.2 hx imm (A w.1)
+      (fun u => (spec.2.2.1 w.1.1 w.1.2 hx u).2) (l j w) (r j w)
   · intro p p' x hp hp' same v
     let w : X := ((p,x),v)
     let w' : X := ((p',x),v)
-    have rows := (fixed p p' x hp hp' same v).2
-    have opEq := keep p p' x hp hp' same
-    have eq (x₁ x₂ : Cov) : A w.1 x₁ x₂ = A w'.1 x₁ x₂ :=
-      congrArg (fun op : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker) =>
-        op x₁ x₂) opEq
-    constructor
-    · funext i
-      exact congrArg₂ (P.weakBasisValues b p x) (rows i.1).1 (congrFun (rows i.1).2.1 i.2)
-    · funext j h ν c k
-      exact (table_fixed_values (fun y v => coefficientPair C₀.ker y v)
-        (fun x y => A w.1 x y) (fun x y => A w'.1 x y) eq
-        (fun j => u j w) (fun j => u j w') (fun j => r j w) (fun j => r j w')
-        (fun j => l j w) (fun j => l j w') rows (P.weakBasisValues b p x)
-        (β w h) (P.cubicMask (s w) h) j).2 ν c k
+    exact rawRows_fixed (coefficientPair C₀.ker) (spec.2.2.2 p p' x hp hp' same)
+      (P.weakBasisValues b p x) (P.cubicBeta (s w.1)) (P.cubicMask (s w.1))
+      (fun j => u j w) (fun j => u j w') (fun j => r j w) (fun j => r j w')
+      (fun j => l j w) (fun j => l j w') (fixed p p' x hp hp' same v).2
 
 end InputRegularity
 
