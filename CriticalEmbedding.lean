@@ -25220,6 +25220,93 @@ theorem registered_paid_failure
 
 #print axioms registered_paid_failure
 
+/-- Buy the two announced observation coefficients before choosing the state.
+The elected losses and the first entry of the book do not change. -/
+def registeredRepricedCosts (cost : NativeGridSeedCosts) (fee : Fin 2 → ForcingSeedRate) :
+    NativeGridSeedCosts :=
+  {cost with mean := fun i => ⟨(cost.mean i).coefficient+(fee i).coefficient,(cost.mean i).loss⟩}
+
+def registeredRepricedFourth
+    (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (reply : RegisteredPhysicalQuote) (fee : Fin 2 → ForcingSeedRate) : ForcingSeedRate :=
+  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+    reply.mass reply.intensity reply.shape reply.frequency
+  let cost := registeredFirstMovement raw
+  let depth := nativeGridFeedbackDepth n stage
+  let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
+  let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage m
+  let R := fun i : Fin 3 => (rates i).buffered
+  let full := registeredRepricedCosts cost fee
+  let later := full.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage m
+  let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis m depth R later (nativeGridCountRate L n)
+  let fourth := quarticGramSeedRate (quarticFeedbackSourceOrder m depth 2)
+    (book.2 0) (book.2 1) (book.2 2) 2
+  fourth
+
+/-- This cap is selected with the quote, independently of the primary, the
+chosen state and its two return spectra. -/
+def registeredRepricedCap (stage : ℕ) (fourth : ForcingSeedRate) (old : Pos) : Pos :=
+  let scale := fixedSourceThreshold (fourth.coefficient:ℝ) (blockExponent stage/64) 1
+  have buy := fixedSourceThreshold_spec fourth.coefficient.2
+    (show 0 < blockExponent stage/64 from div_pos (blockExponent_pos stage) (by norm_num))
+    zero_lt_one
+  ⟨min (old:ℝ) scale,lt_min old.property buy.1⟩
+
+theorem registered_repriced_cap_paid (stage : ℕ) (fourth : ForcingSeedRate) (old : Pos)
+    {a : ℝ} (hp : 0 < a) (below : a ≤ (registeredRepricedCap stage fourth old:ℝ)) :
+    a ≤ (old:ℝ) ∧ (fourth.coefficient:ℝ)*a^(blockExponent stage/64) ≤ 1 := by
+  let scale := fixedSourceThreshold (fourth.coefficient:ℝ) (blockExponent stage/64) 1
+  have buy := fixedSourceThreshold_spec fourth.coefficient.2
+    (show 0 < blockExponent stage/64 from div_pos (blockExponent_pos stage) (by norm_num))
+    zero_lt_one
+  change a ≤ min (old:ℝ) scale at below
+  have fine := below.trans (min_le_right _ _)
+  refine ⟨below.trans (min_le_left _ _),?_⟩
+  simpa only [one_mul,pow_one,mul_comm] using
+      buy.2.2 a 1 hp fine zero_lt_one le_rfl 1 le_rfl
+        (fourth.coefficient:ℝ) fourth.coefficient.2 le_rfl
+
+/-- Keep the original failure and pay the new seed on the same state.
+The smaller positive threshold is fixed before the state is quantified. -/
+theorem registered_repriced_failure_budget
+    (comparison velocityFee : ℕ → ℝ≥0)
+    (budgets : ∀ B : PhysicalTransferBlocks atlas, QuarticBlockPrices B comparison velocityFee →
+      ∀ r : ℕ, 4*(4:ℝ) ≤ (B.block r).velocityPrice ∧
+        4*4+(2:ℝ)^(B.block (r+1)).grade*(10*4^2) ≤ (B.block r).comparisonPrice)
+    (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (early : Fin 3 → MixedInverseRates) (reply : RegisteredPhysicalQuote) (B K : ℝ)
+    (fee : Fin 2 → ForcingSeedRate) :
+    let P := registeredCalibratedStart (q:=q) tensor dual basis geometry stage m early
+      (registeredPhysicalSeed det) d power
+    let fourth := registeredRepricedFourth (q:=q) tensor dual basis geometry stage m count slots det d power reply fee
+    ∃ W : ℝ, ∃ limit : Pos, ∀ u : ℝ, u ≤ 1 → u ≤ (limit:ℝ) →
+    ∀ (chosen : PhysicalTransferBlocks atlas)
+      (prices : QuarticBlockPrices chosen comparison velocityFee)
+      (_ : (chosen.block (stage+1)).grade = m)
+      (centers : L → CriticalEmbedding.E n) (e : Pos) (small : (e:ℝ) ≤ 1)
+      (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
+      (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+      (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M)),
+      state.amplitude ≤ u →
+      (∀ c v : ℝ, c ≤ max 1 |W| → 1/40 ≤ v → c*state.amplitude^v ≤ u) →
+      (¬ PhysicalQuarticPacketSolve atlas centers e small chosen.block g Fout ((e:ℝ)*μ)
+        stage (fourthExitSlope stage) state) →
+      reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
+        B K u chosen centers e small g Fout smooth μ μpos μone state ∧
+      (fourth.coefficient:ℝ)*state.amplitude^(blockExponent stage/64) ≤ 1 := by
+  intro P fourth
+  obtain ⟨W,old,buy⟩ := registered_paid_failure_budget (q:=q) tensor dual basis geometry
+    comparison velocityFee budgets stage m count slots det d power early reply B K
+  refine ⟨W,registeredRepricedCap stage fourth old,?_⟩
+  intro u one small chosen prices grade centers e eone g Fout smooth μ μpos μone state below paid failed
+  have bounds := registered_repriced_cap_paid stage fourth old state.positive (below.trans small)
+  have cap : u ≤ (old:ℝ) := small.trans (show (registeredRepricedCap stage fourth old:ℝ) ≤ (old:ℝ) from min_le_left _ _)
+  exact ⟨buy u one cap chosen prices grade centers e eone g Fout smooth μ μpos μone state below paid failed,
+    bounds.2⟩
+
+#print axioms registered_repriced_failure_budget
+
 local notation "X" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Weight" => MixedPhysicalWeight (ℕ⊕ℕ) n M
@@ -25488,6 +25575,104 @@ theorem RegisteredPhysicalQuote.PaidFailure.radial_split_jet
   exact ⟨O,opened,hit,target,jet.increase cheap⟩
 
 #print axioms RegisteredPhysicalQuote.PaidFailure.radial_split_jet
+
+set_option maxHeartbeats 8000000 in
+/-- Read the three actual fields against the repriced book. The original
+failure supplies the election, while the new cap pays the seed. -/
+theorem RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet
+    (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
+    (P : PhysicalFeedbackParameters n stage) (reply : RegisteredPhysicalQuote)
+    (B K u : ℝ) (chosen : PhysicalTransferBlocks atlas)
+    (centers : L → CriticalEmbedding.E n) (e : Pos) (small : (e:ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    (failed : reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
+      B K u chosen centers e small g Fout smooth μ μpos μone state)
+    (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ)
+    (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (U V Z : Weight)
+    (fee : Fin 2 → ForcingSeedRate) (old : Pos)
+    (entered : state.amplitude ≤ (registeredRepricedCap stage
+      (registeredRepricedFourth (q:=q) tensor dual basis geometry stage m count slots det d power reply fee) old:ℝ)) :
+  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+    reply.mass reply.intensity reply.shape reply.frequency
+  let cost := registeredFirstMovement raw
+  let depth := nativeGridFeedbackDepth n stage
+  let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
+  let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage m
+  let R := fun i : Fin 3 => (rates i).buffered
+  let full := registeredRepricedCosts cost fee
+  let later := full.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage m
+  let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis m depth R later (nativeGridCountRate L n)
+  let fourth := quarticGramSeedRate (quarticFeedbackSourceOrder m depth 2)
+    (book.2 0) (book.2 1) (book.2 2) 2
+  let start := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+    tensor dual basis m depth R Q (nativeGridCountRate L n)
+  let site := physicalMixedSite atlas geometry centers e small (chosen.block stage) g Fout smooth
+    μ μpos μone stage P.β P.beta_pos.le P.fine_width state phase₀ wave₀
+  let installed := site.withMaterialPhases phase wave
+  let coarse := blockExponent stage
+  let b : Pos := ⟨Real.sqrt (site.amplitude^coarse),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+  let N := quarticFeedbackSourceOrder m depth
+  (∀ i : Fin 2, (fee i).loss ≤ (start.2 i.succ).loss) →
+  (∀ a z, z ∈ site.obs a → installed.observedVelocityWindow U a (N 2) b (start.2 0) (P.β+P.η) 0 z) →
+  (∀ a z, z ∈ site.obs a → installed.observedVelocityWindow V a (N 2) b (fee 0) (P.β+P.η) 1 z) →
+  (∀ a z, z ∈ site.obs a → installed.observedVelocityWindow Z a (N 2) b (fee 1) (P.β+P.η) 2 z) →
+    let live := (site.fourthExit stage).withMaterialPhases phase wave
+    let gain := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+      ∀ a z, z ∈ site.obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart a).target ∧
+        ForcingJet (N 2) b O {z}
+          (gain⁻¹ • chartTensorField (site.chart a) (mixedFourthZeroTensor live U V Z).val) 1 := by
+  have election := failed.1
+  subst P
+  intro raw cost depth rates Q R full later book fourth start site installed coarse b N
+    loss primary readV readZ live gain a z hz
+  have cheap := (registered_repriced_cap_paid stage fourth old state.positive entered).2
+  have same : nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+      tensor dual basis stage m R later (nativeGridCountRate L n) =
+      nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
+      tensor dual basis stage m R Q (nativeGridCountRate L n) := by
+    apply original_native_grid_parameters_of_losses
+      (Key₁:=ℕ⊕ℕ) (Atlas₁:=L) (codim₁:=q) (Manifold₁:=M) tensor dual basis stage m
+    · intro i
+      rfl
+    · rfl
+    · rfl
+    · intro i
+      fin_cases i <;> rfl
+  let par := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geometry stage m rates cost
+  have move (i : Fin 2) (W : Weight) (o : L) (x : X)
+      (available : installed.observedVelocityWindow W o (N 2) b (fee i) (par.β+par.η) (i.val+1) x) :
+      installed.observedVelocityWindow W o (N 2) b (book.2 i.succ) (par.β+par.η) (i.val+1) x := by
+    have coeff : (fee i).coefficient ≤ (book.2 i.succ).coefficient := by
+      have algebra (a b c : ℝ≥0) : c ≤ a+c+b :=
+        (le_add_of_nonneg_left (show 0 ≤ a from bot_le)).trans
+          (le_add_of_nonneg_right (show 0 ≤ b from bot_le))
+      fin_cases i <;> exact algebra _ _ _
+    have powerEq : (book.2 i.succ).loss = (start.2 i.succ).loss := by fin_cases i <;> rfl
+    obtain ⟨O,prices,op,hit,target,rows,charge⟩ := available
+    refine ⟨O,prices,op,hit,target,rows,charge.nonneg,charge.bound.trans ?_⟩
+    have larger : ((fee i).coefficient:ℝ) ≤ ((book.2 i.succ).coefficient:ℝ) := by
+      exact_mod_cast coeff
+    have lossLe : ((fee i).loss:ℝ) ≤ ((book.2 i.succ).loss:ℝ) := by
+      rw [powerEq]
+      exact_mod_cast loss i
+    have hτ : 0 ≤ par.β+par.η := add_nonneg par.beta_pos.le par.eta_pos.le
+    unfold ForcingSeedRate.value
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul larger (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        (mul_le_mul_of_nonneg_right (neg_le_neg lossLe) hτ)) (Real.rpow_nonneg site.positive.le _)
+        (book.2 i.succ).coefficient.property) (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _)
+  obtain ⟨O,opened,hit,target,jet⟩ := registered_fourth_from_coarse_windows (q:=q)
+    tensor dual basis site phase wave stage m rates full U V Z
+    (by rw [same] <;> rfl)
+    (by intro i x hx; rw [same]; exact primary i x hx)
+    (by intro i x hx; rw [same]; exact move 0 V i x (readV i x hx))
+    (by intro i x hx; rw [same]; exact move 1 Z i x (readZ i x hx)) a z hz
+  exact ⟨O,opened,hit,target,jet.increase cheap⟩
+
+#print axioms RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -54004,6 +54189,237 @@ theorem RegisteredFailedStage.radial_split_return
     (mixedFourthZeroTensor ((site.fourthExit stage).withMaterialPhases phase wave) U second.output third.output) reg fit E₀ bumps order deg scalar arity layout packets
 
 #print axioms RegisteredFailedStage.radial_split_return
+
+/-- Input for the fourth cap of the room obstruction. Both observer fees
+are chosen from the same four prices as the physical quote. -/
+def registeredRadialRepricedCap (feeAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ForcingSeedRate)
+    (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Pos :=
+  let reply := replyAt stage rowCost invCost slow jointCost
+  let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
+  let slotCount := slots stage
+  let total := registeredCoarseCount n (sector stage) M L sheets
+  let N := (chosen.block (stage+1)).grade
+  let old := registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
+    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost
+  let fee := feeAt stage rowCost invCost slow jointCost
+  let fourth := registeredRepricedFourth (q:=qFrame) j₀ dual basis geometry stage N total slotCount
+    (det stage) dv power reply fee
+  registeredRepricedCap stage fourth old
+
+set_option maxHeartbeats 24000000 in
+/-- Use the new cap for the seed and the original cap for the material.
+The mode fields keep their original costs and their actual observed rates. -/
+theorem RegisteredFailedStage.radial_repriced_return
+    {centers : L → Model} {eScale : Pos} {small : (eScale:ℝ) ≤ 1}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)} {μ h₀ room : ℝ} {exitCap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers eScale small g Fout
+      ((eScale:ℝ)*μ) fourthExitSlope h₀ room exitCap)
+    (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (rowAt invAt slowAt jointAt ceiling : ℕ → ℝ)
+    (feeAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ForcingSeedRate)
+    (limit : ℕ → ℝ → ℝ → ℝ → ℝ → Pos)
+    (leLimit : ∀ k b i s j, (limit k b i s j:ℝ) ≤
+      (registeredRadialRepricedCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
+        degrees slots sector coord angular det dv power replyAt feeAt k b i s j:ℝ))
+    (belowLimit : ∀ k, ceiling k ≤ (limit k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
+    (entered : failed.state.amplitude ≤ ceiling failed.stage)
+    (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
+    (covering : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
+    (inventory : fullBank.RadialAngularInventory degrees
+      (fun k => quarticFeedbackBase (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc)
+      coord angular)
+    (reserve speed : ℝ) (positive : 0 < reserve)
+    (layouts : ∀ c ≤ ∑ o : L, Fintype.card (fullBank.Label o true), ∀ ar : Fin c → ℕ,
+      (∀ j, ar j ≤ fullBank.momentArityBound) →
+        RadialMomentStrata ar (degrees failed.stage) (slots failed.stage) reserve ∧
+        Real.sqrt ((radialMomentHaar ar).real univ)*Real.sqrt (slots failed.stage) ≤ speed)
+    (phase₀ : L → (ℕ⊕ℕ) → Model → ℝ) (wave₀ : L → (ℕ⊕ℕ) → ℝ)
+    (phase : (ℕ⊕ℕ) → M → ℝ) (wave : (ℕ⊕ℕ) → ℝ)
+    (U : MaterialWeight) (uLabel : U.label = sampledPrimaryLabel)
+    {Cut₂ Cut₃ : Type*} [Fintype Cut₂] [Fintype Cut₃]
+    {owner : M → L} :
+  let stage := failed.stage
+  let rowCost := rowAt stage
+  let invCost := invAt stage
+  let slow := slowAt stage
+  let jointCost := jointAt stage
+  let reply := replyAt stage rowCost invCost slow jointCost
+  let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
+  let slotCount := slots stage
+  let total := registeredCoarseCount n (sector stage) M L sheets
+  let par := parAt stage
+  let N := (chosen.block (stage+1)).grade
+  let deg := degrees stage
+  let mass := fullBank.productMassFee
+  let depth := nativeGridFeedbackDepth n stage
+  let J₀ := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage N)
+    depth (0:Fin 2).castSucc+3
+  let joint := radialMaterialJointFee n J₀ r quote.gaussianValue jointCost
+  let rate := quote.λ
+  let value := radialMaterialValueFee n r quote.gaussianValue
+  let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+  let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
+  let hγ : 0 < γ := quote.margin_pos
+  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+    reply.pre reply.mass reply.intensity reply.shape reply.frequency
+  let cost := registeredFirstMovement initialCost
+  let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
+  let materials := registeredRadialMaterialCap qFrame j₀ atlas geometry N deg sheets par mass joint
+    rate value cap γ slow r (angular stage) coord hr hγ rowCost invCost
+  let returns := registeredRadialReturnCap (κ:=ℕ⊕ℕ) (q:=qFrame) atlas geometry stage N rates cost j₀ dual basis
+  let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
+  let buffered := fun i : Fin 3 => (rates i).buffered
+  let start := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=qFrame) (M:=M)
+    j₀ dual basis N depth buffered Q (nativeGridCountRate L n)
+  let site := physicalMixedSite atlas geometry centers eScale small (chosen.block stage) g Fout smooth
+    μ hμ hμ₁ stage par.β par.beta_pos.le par.fine_width failed.state phase₀ wave₀
+  let installed := site.withMaterialPhases phase wave
+  let a := site.amplitude
+  let e := blockExponent stage
+  let p := depth-520
+  (reply.withPrimaryCount total slotCount).PaidFailure (q:=qFrame) j₀ dual basis geometry stage N
+    total slotCount (det stage) dv power par rowCost invCost (ceiling stage) chosen centers eScale small
+    g Fout smooth μ hμ hμ₁ failed.state →
+  RegisteredFlightGain par a → 1 ≤ slow →
+  ∀ degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β,
+  ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+      (r*a^par.β) x,
+    let t := (1+32:ℝ)*a^(e/2-par.β-(e/640-par.β))
+    ∀ ht : 0 < t/128,
+    (∀ x : M, (R x).packet.count ≤ sheets) →
+    (∀ x : M, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (R x) true ∧
+      PurchasedNormalRowBounds (R x).normal met J₀ (R x).packet.window t rowCost invCost) →
+    (∀ x : M, (R x).FourthReceipt J₀ sheets ⟨t/128,ht⟩ t cap γ slow) →
+    (∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
+      ∀ D ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ D joint) →
+    let J := N+p+5
+    let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
+    let d₀ := Real.sqrt (secondaryAmplitude a^e)
+    let prices := registeredFourthPrices j₀ site.atlas geometry J sheets mass joint rate value
+      cap (γ/2) slow hr (half_pos hγ)
+    let scalar := gain*prices.1
+    let step : Pos := ⟨d₀*a^par.β,(registered_fourth_charges par site.positive site.small degree).2.2.1⟩
+    let fee := feeAt stage rowCost invCost slow jointCost
+    (∀ i : Fin 2, (fee i).loss ≤ (start.2 i.succ).loss) →
+    ∀ (second : RegisteredSplitStage (q:=qFrame) j₀ dual basis site phase wave stage N rates cost U U U 0 Cut₂)
+      (third : RegisteredSplitStage (q:=qFrame) j₀ dual basis site phase wave stage N rates cost U second.output U 1 Cut₃),
+    let V := second.output
+    let Z := third.output
+    let base := site.fourthExit stage
+    let live := base.withMaterialPhases phase wave
+    let T := mixedFourthZeroTensor live U V Z
+    let H := quarticFeedbackSourceOrder N depth 2
+    (∀ o z, z ∈ site.obs o → installed.observedVelocityWindow U o H w (start.2 0) (par.β+par.η) 0 z) →
+    (∀ o z, z ∈ site.obs o → installed.observedVelocityWindow V o H w (fee 0) (par.β+par.η) 1 z) →
+    (∀ o z, z ∈ site.obs o → installed.observedVelocityWindow Z o H w (fee 1) (par.β+par.η) 2 z) →
+    Z.hasLetterOrder 3 ∧
+      (∀ i, ∃ (o : L) (palette : Finset (ℕ⊕ℕ)) (O : Set Model),
+        V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 o)) ∧
+      (∀ i, ∃ (o : L) (palette : Finset (ℕ⊕ℕ)) (O : Set Model),
+        Z.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U V U 1 o)) ∧
+    ∃ reg : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target,
+    ∃ fit : ∀ x : M, 32*(w:ℝ) ≤ (R x).radius,
+    let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+    ∃ E₀ : ReachedGaussianPartition F, E₀.width = (fun x ↦ (F x).radius/2) ∧
+      E₀.PhysicalBumps F w ∧
+    (∀ i : ↥E₀.labels, ∀ j : ℕ, ∀ ell : Pos, (ell:ℝ) ≤ base.δ → ∀ O Z₀ : Set X,
+      ForcingJet j ell O Z₀ (materialChartPart (site.chart (owner i.val)) (E₀.amplitude F i))
+        (materialNativeAmplitudePrice site.atlas geometry j)) ∧
+    ∃ arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ,
+    ∃ layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1,
+    (∀ i, RadialMomentStrata (arity i) deg slotCount reserve ∧
+      Real.sqrt ((radialMomentHaar (arity i)).real univ)*Real.sqrt slotCount ≤ speed) ∧
+    Nonempty (∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+      RadialFixedMomentPacket (arity i) deg slotCount) ∧
+    ∀ (order : ℕ) (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+      RadialFixedMomentPacket (arity i) deg slotCount),
+    let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary F order p scalar par.secondary
+      (x:=e) (Or.inl rfl) i d₀ step
+    let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+    let W := secondarySiteLatticeWeight atoms prim (fun _ => base.δ)
+    W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+    (let exit := {(site.fourthExit stage) with demand := T}
+     let d : Pos := ⟨Real.sqrt exit.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos exit.positive _)⟩
+     let roomAt := E₀.chargedGridRoom F order step atoms
+     let address := E₀.chargedGridPhaseData F order step d atoms
+     let H₀ := quarticFeedbackOrder N depth
+     let radius := reply.mass*reply.intensity
+     ∀ (src : Fin W.weight.count → FixedGaussianMaterial exit) (t : Fin W.weight.count → ℝ),
+      (∀ a, (src a).width = d) →
+      (∀ a, (src a).source = (address a).1 ∧
+        (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+        ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d:ℝ)*(3/site.amplitude^par.β)) →
+      (∀ a, t a ≤ (radius:ℝ)^2) →
+      ∀ raw : ∀ a, SampledGaussianMaterial (src a).chart (src a).body
+        ((src a).onManifold (src a).nativeReal) ((src a).onManifold (src a).nativeImag)
+        ((src a).extension.phase ∘ ((src a).chart.symm : X → M)) (((src a).width:ℝ)^2) H₀,
+      (∀ a, (raw a).profile ≤ reply.shape) → (∀ a, ‖(raw a).frequency‖ ≤ reply.frequency) →
+      (∀ a, ∀ x ∈ (src a).body, ∀ u v : X,
+        ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet N ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩ O {x}
+            ((src a).spatialSite.sourceProjection site.reference site.σ u v)
+            ((site.amplitude^(2:ℝ))*((reply.error:ℝ)*‖u‖*‖v‖))) →
+      let ρ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*par.β))*Real.sqrt (t a)
+      (∀ a, W.weight.realField a = ρ a • (src a).onManifold (src a).nativeReal) →
+      (∀ a, W.weight.imagField a = ρ a • (src a).onManifold (src a).nativeImag) →
+      W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+        site.reference (site.chart b) z N (Real.sqrt site.amplitude) site.σ site.amplitude
+          (site.fourthExit stage).δ 11 11)) ∧
+    ∀ C₀ : MaterialWeight, C₀.weight.mean = 0 →
+    (∀ i, ∃ (b : L) (palette : Finset (ℕ⊕ℕ)) (O : Set X),
+      C₀.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)) →
+    RadialTerminal site phase wave stage N U V Z W C₀ := by
+  intro stage rowCost invCost slow jointCost reply sheets slotCount total par N deg mass depth J₀
+    joint rate value cap hr hγ initialCost cost rates materials returns Q buffered start site installed
+    a e p paid flight oneSlow degree R t ht counts traced receipts rooms J w gain d₀ prices scalar step
+    fee loss second third V Z base live T H primary readV readZ
+  let old := registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
+    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost
+  let fourth := registeredRepricedFourth (q:=qFrame) j₀ dual basis geometry stage N total slotCount
+    (det stage) dv power reply fee
+  have paidNew : a ≤ (registeredRepricedCap stage fourth old:ℝ) :=
+    entered.trans ((belowLimit stage).trans (leLimit stage rowCost invCost slow jointCost))
+  have reached : a ≤ min (returns:ℝ) (materials:ℝ) :=
+    (registered_repriced_cap_paid stage fourth old site.positive paidNew).1
+  have jets := RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet (q:=qFrame) j₀ dual basis geometry
+      stage N total slotCount (det stage) dv power par (reply.withPrimaryCount total slotCount)
+      rowCost invCost (ceiling stage) chosen centers eScale small g Fout smooth μ hμ hμ₁
+      failed.state paid phase₀ wave₀ phase wave U V Z fee old paidNew loss primary readV readZ
+  have quadratic (i : Fin V.weight.count) : ∃ (o : L) (palette : Finset (ℕ⊕ℕ)) (O : Set Model),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 o) := by
+    let c := mixedGridCell second.spectrum.labels i
+    exact ⟨second.spectrum.origin c,second.spectrum.palette c,second.spectrum.body c,
+      (mixedGridIndex second.spectrum.labels i).2.property⟩
+  refine ⟨third.spectrum.hasLetterOrder third.data.wavelength
+    (finiteNormalMean Finset.univ third.mean.summands) third.modes,quadratic,?_,?_⟩
+  · intro i
+    let c := mixedGridCell third.spectrum.labels i
+    exact ⟨third.spectrum.origin c,third.spectrum.palette c,third.spectrum.body c,
+      (mixedGridIndex third.spectrum.labels i).2.property⟩
+  obtain ⟨reg,fit,E₀,kept,bumps,masks,arity,layout,strata,nonempty,solve⟩ :=
+    registered_radial_terminal_from_inventory (fullBank:=fullBank) (site:=site) (owner:=owner)
+      par R (fun k => (chosen.block (k+1)).grade) degrees coord angular inventory degree
+      slotCount reserve speed positive layouts joint rate value cap γ slow hr hγ rowCost invCost
+      oneSlow charted covering rfl flight (det stage) phase wave U second.output third.output
+      uLabel ht counts traced receipts rooms (reached.trans (min_le_right _ _)) 1 le_rfl jets quadratic
+  refine ⟨reg,fit,E₀,kept,bumps,masks,arity,layout,strata,nonempty,?_⟩
+  intro order packets prim atoms W
+  refine ⟨rfl,rfl,?_,solve order packets⟩
+  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame)
+    (owner:=owner) (metric:=met) (H:=fun i => momentCore i) (r:=r*a^par.β)
+    failed smooth hμ hμ₁ par geometry phase₀ wave₀ j₀ dual basis (sector stage)
+    sheets slotCount (det stage) dv power reply rowCost invCost (ceiling stage) paid R counts
+    (mixedFourthZeroTensor ((site.fourthExit stage).withMaterialPhases phase wave) U second.output third.output) reg fit E₀ bumps order deg scalar arity layout packets
+
+#print axioms RegisteredFailedStage.radial_repriced_return
 end RegisteredFourthReturn
 end RegisteredFourthMaterial
 
