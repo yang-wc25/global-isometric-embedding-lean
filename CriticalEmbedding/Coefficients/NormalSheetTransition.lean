@@ -133,7 +133,8 @@ def targetBase : Disc ⟶ TopCat.of (Base (F := G) (a := q) target.s) := by
   exact TopCat.ofHom (baseCoordinate (productCoordinates J target.s target.r target.box)
     (v.comp ⟨Subtype.val,continuous_subtype_val⟩))
 
-variable (μ₀ : C(Disc,B)) (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
+variable (μ₀ : C(TopCat.of {v : (neighborhood H (carrier H J f target N)).val // v.val∉U},B))
+  (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
 
 local notation "sheets" => atlas A i j b onBoth μ₀
 local notation "d₀" => deck sheets i
