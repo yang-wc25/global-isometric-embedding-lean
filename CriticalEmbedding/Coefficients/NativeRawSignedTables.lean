@@ -81,6 +81,64 @@ private theorem smooth_raw_group_tables {Z G J X : Type*} [Fintype G] [Fintype J
   contDiffOn_pi.mpr fun j => contDiffOn_pi.mpr fun h => contDiffOn_pi.mpr fun ν =>
     contDiffOn_pi.mpr fun c => contDiffOn_pi.mpr fun k => (sm h).mul ((s₁ j h ν c).mul (s₂ j h k))
 
+
+private theorem table_independent_of_values {I U V J : Type*}
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+    (d : Module.Basis I ℝ U) (T : U →ₗ[ℝ] V) (r : J → Module.Dual ℝ V)
+    (vals : J → I → ℝ) (eq : ∀ j, weakBasisRead d T (r j) = vals j)
+    (ind : LinearIndependent ℝ vals) : LinearIndependent ℝ r := by
+  have rows : weakBasisRead d T ∘ r = vals := funext eq
+  exact LinearIndependent.of_comp (weakBasisRead d T) (rows.symm ▸ ind)
+
+private theorem table_independent_at_center {I U V J : Type*}
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+    (d : Module.Basis I ℝ U) (T : U →ₗ[ℝ] V) (onto : Surjective T)
+    (r : J → Module.Dual ℝ V) (ind : LinearIndependent ℝ r)
+    (vals : J → I → ℝ) (eq : ∀ j, weakBasisRead d T (r j) = vals j) :
+    LinearIndependent ℝ vals := by
+  let R := weakBasisRead d T
+  have ker : LinearMap.ker R = ⊥ := LinearMap.ker_eq_bot.mpr (weakBasisRead_injective d T onto)
+  have independent := ind.map' R ker
+  have rows : R ∘ r = vals := funext eq
+  rw [← rows]
+  exact independent
+
+private theorem table_span_at_center {L R J V : Type*} [AddCommGroup V] [Module ℝ V]
+    (table : L → R → J → V) {l l' : L} {r r' : R} (hl : l = l') (hr : r = r')
+    (full : Submodule.span ℝ (range (table l' r')) = ⊤) :
+    Submodule.span ℝ (range (table l r)) = ⊤ := by
+  rw [hl,hr]
+  exact full
+
+private theorem smooth_table_pairs {Z X Y K : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    {U : Set Z} (pair : Y →L[ℝ] K →L[ℝ] ℝ) {A : Z → X →L[ℝ] X →L[ℝ] Y}
+    (sm : ContDiffOn ℝ ∞ A U) {y z : Z → X} {l : Z → K}
+    (sy : ContDiffOn ℝ ∞ y U) (sz : ContDiffOn ℝ ∞ z U) (sl : ContDiffOn ℝ ∞ l U) :
+    ContDiffOn ℝ ∞ (fun w => pair (A w (y w) (z w)) (l w)) U :=
+  (pair.contDiff.comp_contDiffOn ((sm.clm_apply sy).clm_apply sz)).clm_apply sl
+
+private theorem smooth_table_weak {Z X Y I J : Type*} [Fintype I] [Fintype J]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] {U : Set Z}
+    (basis : I → Y) {A : Z → Y →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ} (sm : ContDiffOn ℝ ∞ A U)
+    (u v : J → Z → X) (su : ∀ j, ContDiffOn ℝ ∞ (u j) U) (sv : ∀ j, ContDiffOn ℝ ∞ (v j) U) :
+    ContDiffOn ℝ ∞ (fun w j h => A w (basis h) (u j w) (v j w)) U :=
+  contDiffOn_pi.mpr fun j => contDiffOn_pi.mpr fun h =>
+    ((sm.clm_apply (contDiffOn_const (c := basis h))).clm_apply (su j)).clm_apply (sv j)
+
+private theorem table_fixed_values {G X K Y W : Type*} (pair : Y → K → ℝ)
+    (A A' : X → X → Y) (eq : ∀ x y, A x y = A' x y)
+    (u u' : G → X) (r r' : G → Fin 2 → X) (l l' : G → Fin 96 → K)
+    (rows : ∀ j, u j = u' j ∧ r j = r' j ∧ l j = l' j)
+    (weak : X → X → W) (β : X) (mask : ℝ) (j : G) :
+    (∀ i, weak (u j) (r j i) = weak (u' j) (r' j i)) ∧
+    ∀ ν c k, mask * (pair (A β (r j ν)) (l j c) * pair (A β β) (l j k)) =
+      mask * (pair (A' β (r' j ν)) (l' j c) * pair (A' β β) (l' j k)) := by
+  rw [(rows j).1,(rows j).2.1,(rows j).2.2]
+  exact ⟨fun _ => rfl,fun _ _ _ => by rw [eq,eq]⟩
+
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -183,7 +241,7 @@ local notation "BaseOp" P:arg => (MaterialKernelPatch.compression P (MaterialKer
 local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
 local notation:max "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
+local notation:max "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance tableGroupFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
@@ -196,12 +254,12 @@ local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C c
 local notation:max "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
 
-local notation "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
-local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
+local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
 
-local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
+local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
 
 local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
 
@@ -228,13 +286,35 @@ theorem MaterialKernelPatch.rawSignedCubic_entry (hf : ∀ i,ContMDiff IM 𝓘(�
     let e := P.varyingStressEquiv b q a ha p x hx imm
     let Q := fun i => e ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm (left i))
     let Y := fun i => P.heldTensor b s hs (Q i).val
-    let cov := terminalCovector «D» raw z (μ x).1.1 (sprayLabel n j)
+    let cov := terminalCovector (I := IM) «D» raw z (μ x).1.1 (sprayLabel n j)
     P.rawSignedCubic b q a ha p x hx imm left right j ν c h=
       installedOptionalMask «D» sf ds (sprayLabel n j) (μ x).1.1 * originalSquare (I := IM) (μ x).1.1 cov (Y h) *
         cov (originalStressTangent (μ x).1.1 (Y c) (P.cotangentReindex s hs (right ν))) := by
   intro s hs e Q Y cov
   exact P.actual_cubic_column b hf p s hs imm Q right j ν c h
 
+section InputRegularity
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance cubicFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance cubicOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedAddCommGroup (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+private local instance cubicOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] : NormedSpace ℝ (W →L[ℝ] OrdinaryBilinearForm X) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := OrdinaryBilinearForm X)
+
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 2500000 in
 /-- View the full weak and cubic tables as functions on a single
 open rotation, mark and stress neighborhood. All the values are
 unchanged when only the remaining raw observations change. -/
@@ -257,17 +337,26 @@ theorem MaterialKernelPatch.raw_group_arrays
           (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0=materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
           ∀ v,wk ((p,x),v)=wk ((p',x),v) ∧ col ((p,x),v)=col ((p',x),v) := by
   intro C₀ U u r l adm fixed smooth
-  obtain ⟨A,sA,_,read,keep⟩ := P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite
+  refine Exists.elim (P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite) ?_
+  intro A spec
+  have sA := spec.1
+  have read := spec.2.2.1
+  have keep := spec.2.2.2
   let X := Zraw C₀
   let s (w : X) := MarkAt w.1.1 w.1.2
   have rs : ContDiffOn ℝ ∞ (fun w : X => P.rawRead w.1) U := P.raw_submersion.2.1.comp contDiffOn_fst adm
   have ss : ContDiffOn ℝ ∞ s U := contDiff_fst.snd.contDiffOn.prodMk rs.snd
-  obtain ⟨_,cub,beta,mask,inChart⟩ := P.cubic_inputs b hf hflag hsite
+  have inputs := P.cubic_inputs b hf hflag hsite
+  have cub := inputs.2.1
+  have beta := inputs.2.2.1
+  have mask := inputs.2.2.2.1
+  have inChart := inputs.2.2.2.2
   have mapU (w : X) (hw : w∈U) := inChart w.1 (adm w hw)
   let wk (w : X) (i : G×Fin 2) := P.weakBasisValues b w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)
-  have sw : ContDiffOn ℝ ∞ wk U := contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun h =>
-    (((cub.comp ss mapU).clm_apply (contDiffOn_const (c := finBasis ℝ P.domain h))).clm_apply
-      (smooth i.1).1).clm_apply ((smooth i.1).2.1 i.2)
+  have sw : ContDiffOn ℝ ∞ wk U :=
+    smooth_table_weak (fun h => finBasis ℝ P.domain h) (cub.comp ss mapU)
+      (fun i : G×Fin 2 => u i.1) (fun i w => r i.1 w i.2)
+      (fun i => (smooth i.1).1) (fun i => (smooth i.1).2.1 i.2)
   let β (w : X) (j : Label) := P.cubicBeta (s w) j
   let value (w : X) (j : G) (b₁ b₂ : Cov) (i : Fin 96) :=
     coefficientPair C₀.ker (A w.1 b₁ b₂) (l j w i)
@@ -276,8 +365,7 @@ theorem MaterialKernelPatch.raw_group_arrays
   have cb (h : Label) : ContDiffOn ℝ ∞ (fun w => β w h) U := (beta h).comp ss mapU
   have sv (j : G) (i : Fin 96) (y z' : X → Cov) (sy : ContDiffOn ℝ ∞ y U) (sz : ContDiffOn ℝ ∞ z' U) :
       ContDiffOn ℝ ∞ (fun w => value w j (y w) (z' w) i) U :=
-    ((coefficientPair C₀.ker).contDiff.comp_contDiffOn (((sA.comp contDiffOn_fst adm).clm_apply sy).clm_apply sz)).clm_apply
-      ((smooth j).2.2 i)
+    smooth_table_pairs (coefficientPair C₀.ker) (sA.comp contDiffOn_fst adm) sy sz ((smooth j).2.2 i)
   have sc : ContDiffOn ℝ ∞ col U :=
     smooth_raw_group_tables (fun w => P.cubicMask (s w)) β r value
       (fun h => (mask h).comp ss mapU)
@@ -290,7 +378,8 @@ theorem MaterialKernelPatch.raw_group_arrays
     let Q := fun i => e ((cubicKernelCoordinatesEquiv C₀.ker).symm (l j w i))
     funext h ν c k
     have val (η : Cov) (i : Fin 96) : value w j (β w h) η i=kernelForm (Forms b P (s w)) C' (Q i) (β w h) η :=
-      (read w.1.1 w.1.2 hx (β w h)).2 η ((cubicKernelCoordinatesEquiv C₀.ker).symm (l j w i))
+      (coefficientPair_apply C₀.ker (A w.1 (β w h) η) (l j w i)).trans
+        ((read w.1.1 w.1.2 hx (β w h)).2 η ((cubicKernelCoordinatesEquiv C₀.ker).symm (l j w i)))
     change P.cubicMask (s w) h * (value w j (β w h) (r j w ν) c * value w j (β w h) (β w h) k)=
       P.cubicMask (s w) h * (kernelForm (Forms b P (s w)) C' (Q c) (β w h) (r j w ν) *
         kernelForm (Forms b P (s w)) C' (Q k) (β w h) (β w h))
@@ -300,18 +389,22 @@ theorem MaterialKernelPatch.raw_group_arrays
     let w' : X := ((p',x),v)
     have rows := (fixed p p' x hp hp' same v).2
     have opEq := keep p p' x hp hp' same
+    have eq (x₁ x₂ : Cov) : A w.1 x₁ x₂ = A w'.1 x₁ x₂ :=
+      congrArg (fun op : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker) =>
+        op x₁ x₂) opEq
     constructor
     · funext i
-      change P.weakBasisValues b p x (u i.1 w) (r i.1 w i.2)=P.weakBasisValues b p' x (u i.1 w') (r i.1 w' i.2)
-      rw [(rows i.1).1,(rows i.1).2.1] <;> rfl
+      exact congrArg₂ (P.weakBasisValues b p x) (rows i.1).1 (congrFun (rows i.1).2.1 i.2)
     · funext j h ν c k
-      have cp (y₁ y₂ : Cov) (i : Fin 96) : value w j y₁ y₂ i=value w' j y₁ y₂ i :=
-        congrArg₂ (fun (op : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker)) v' =>
-          coefficientPair C₀.ker (op y₁ y₂) v') opEq (congrFun (rows j).2.2 i)
-      change P.cubicMask (s w) h*(value w j (β w h) (r j w ν) c*value w j (β w h) (β w h) k)=
-        P.cubicMask (s w') h*(value w' j (β w' h) (r j w' ν) c*value w' j (β w' h) (β w' h) k)
-      rw [(rows j).2.1,cp,cp]
+      exact (table_fixed_values (fun y v => coefficientPair C₀.ker y v)
+        (fun x y => A w.1 x y) (fun x y => A w'.1 x y) eq
+        (fun j => u j w) (fun j => u j w') (fun j => r j w) (fun j => r j w')
+        (fun j => l j w) (fun j => l j w') rows (P.weakBasisValues b p x)
+        (β w h) (P.cubicMask (s w) h) j).2 ν c k
 
+end InputRegularity
+
+set_option maxHeartbeats 1500000 in
 /-- Recover physical independence of the right weak covectors from
 their actual values on the full material held basis. -/
 private theorem MaterialKernelPatch.rawWeak_from_values
@@ -334,19 +427,17 @@ private theorem MaterialKernelPatch.rawWeak_from_values
   let ex := P.formEquiv b s hs
   have onto' := onto_of_same_kernel_dimension (AtCompression q a ha imm) C'
     (ea.symm.trans ex) (P.varyingStressEquiv b q a ha p x hx imm) onto
-  let R := weakBasisRead (finBasis ℝ P.domain) (C'.comp ex.toLinearMap)
   let vec (i : G×Fin 2) : rightAt W' C' (u i.1) := ⟨_,right i.1 i.2⟩
   let λ' (i : G×Fin 2) := weakReading W' C' onto' (u i.1) (vec i)
-  have factor (i : G×Fin 2) : R (λ' i)=P.weakBasisValues b p x (u i.1) (r i.1 i.2) :=
+  have factor (i : G×Fin 2) :
+      weakBasisRead (finBasis ℝ P.domain) (C'.comp ex.toLinearMap) (λ' i)=P.weakBasisValues b p x (u i.1) (r i.1 i.2) :=
     P.weakBasisValues_read b p x hx imm onto' (u i.1) (vec i)
-  have ind' : LinearIndependent ℝ (R ∘ λ') := by
-    have eq : R ∘ λ' = (fun i : G×Fin 2 => P.weakBasisValues b p x (u i.1) (r i.1 i.2)) :=
-      funext factor
-    rw [eq]
-    exact ind
+  have independent := table_independent_of_values (finBasis ℝ P.domain) (C'.comp ex.toLinearMap)
+    λ' _ factor ind
   exact ⟨onto',P.physicalWeakReading_independent b p s hs imm onto' (fun i : G×Fin 2 => u i.1) vec
-    (LinearIndependent.of_comp R ind'),fun i t => P.physicalWeakReading_apply b p s hs imm onto' (u i.1) (vec i) t⟩
+    independent,fun i t => P.physicalWeakReading_apply b p s hs imm onto' (u i.1) (vec i) t⟩
 
+set_option maxHeartbeats 2500000 in
 /-- The successful family supplies one open parameter, material and stress
 window for all rows. Both numerical arrays, all group frames, and the
 window membership are invariant under changes of first readings with
@@ -391,11 +482,32 @@ theorem MaterialKernelPatch.raw_signed_tables_window
               weak i (MC radius B (materialRawDecode (n := n) p) (sprayMark ord (μ x)) t)=
                 packetPolarRow (n := n) (M := M) (μ x).1.1 (P.cotangentReindex s hs (u i.1 w)) (P.cotangentReindex s hs (r i.1 w i.2)) t.val := by
   intro C₀ enc W₀ onto τ sign plane pivot F center
-  obtain ⟨U,u,r,l,op,point,fixed,init,smooth,rows⟩ := P.raw_signed_group_window b width spray room q a ha imm
-    hf hflag hsite onto τ sign plane pivot F
+  refine Exists.elim (P.raw_signed_group_window b width spray room q a ha imm hf hflag hsite
+    onto τ sign plane pivot F) ?_
+  intro U hU
+  refine Exists.elim hU ?_
+  intro u hu
+  refine Exists.elim hu ?_
+  intro r hr
+  refine Exists.elim hr ?_
+  intro l data
+  have op := data.1
+  have point := data.2.1
+  have fixed := data.2.2.1
+  have init := data.2.2.2.1
+  have smooth := data.2.2.2.2.1
+  have rows := data.2.2.2.2.2
   have admitted (w : Zraw C₀) (hw : w∈U) : w.1∈P.rawSource := (rows w hw).choose
-  obtain ⟨wk,col,sw,sc,weakValues,equalCol,keep⟩ := P.raw_group_arrays b width spray q a ha imm hf hflag hsite
-    U u r l admitted fixed smooth
+  refine Exists.elim (P.raw_group_arrays b width spray q a ha imm hf hflag hsite
+    U u r l admitted fixed smooth) ?_
+  intro wk hW
+  refine Exists.elim hW ?_
+  intro col arrays
+  have sw := arrays.1
+  have sc := arrays.2.1
+  have weakValues := arrays.2.2.1
+  have equalCol := arrays.2.2.2.1
+  have keep := arrays.2.2.2.2
   have right (w : Zraw C₀) (hw : w∈U) (j : G) (i : Fin 2) :
       r j w i∈rightAt (Forms b P (MarkAt w.1.1 w.1.2)) (AtCompression w.1.1 w.1.2 (admitted w hw) imm) (u j w) :=
     ((rows w hw).choose_spec.2.2 j).2.2.2.2.1 i
@@ -404,10 +516,10 @@ theorem MaterialKernelPatch.raw_signed_tables_window
   have weakCenter (i : G×Fin 2) : R ((F.mark i.1).reading onto i.2)=wk center i := by
     rw [weakValues center point i,(init i.1).1,(init i.1).2.1 i.2]
     exact P.weakBasisValues_read b q a ha imm onto (F.mark i.1).u ((F.mark i.1).rightPair i.2)
-  have atWeak : LinearIndependent ℝ (wk center) := by
-    rw [← funext weakCenter]
-    exact F.weak_independent.map' R (LinearMap.ker_eq_bot.mpr
-      (weakBasisRead_injective (finBasis ℝ P.domain) (C₀.comp ex.toLinearMap) (onto.comp ex.surjective)))
+  have atWeak : LinearIndependent ℝ (wk center) :=
+    table_independent_at_center (finBasis ℝ P.domain) (C₀.comp ex.toLinearMap)
+      (onto.comp ex.surjective) (fun i : G×Fin 2 => (F.mark i.1).reading onto i.2)
+      F.weak_independent (wk center) weakCenter
   have atSpan (j : G) : Submodule.span ℝ (range (col center j))=⊤ := by
     rw [equalCol center point ha j]
     let s := MarkAt q a
@@ -417,12 +529,14 @@ theorem MaterialKernelPatch.raw_signed_tables_window
       exact P.varyingStressEquiv_self b q a ha imm _
     let table (v : Fin 96 → C₀.ker) (d : Fin 2 → Cov) (h : Label) : Table :=
       P.cubicMask s h • markedCubicColumn (fun i => kernelForm W₀ C₀ (v i)) d (P.cubicBeta s h)
-    have eq := congrArg₂ table (funext left) (funext (init j).2.1)
-    change Submodule.span ℝ (range (table (fun i => e (enc.symm (l j center i))) (r j center)))=⊤
-    rw [eq]
-    exact (F.mark j).cubic
-  obtain ⟨V,vo,centerV,sub,test⟩ := simultaneous_table_window wk col op point
-    sw.continuousOn sc.continuousOn atWeak atSpan
+    exact table_span_at_center table (funext left) (funext (init j).2.1) (F.mark j).cubic
+  refine Exists.elim (simultaneous_table_window wk col op point
+    sw.continuousOn sc.continuousOn atWeak atSpan) ?_
+  intro V window
+  have vo := window.1
+  have centerV := window.2.1
+  have sub := window.2.2.1
+  have test := window.2.2.2
   refine ⟨V,u,r,l,wk,col,vo,centerV,?_,init,fun j => ⟨((smooth j).1).mono sub,
     fun i => ((smooth j).2.1 i).mono sub,fun i => ((smooth j).2.2 i).mono sub⟩,sw.mono sub,sc.mono sub,keep,?_⟩
   · intro p p' x hp hp' same v c c'
@@ -439,8 +553,9 @@ theorem MaterialKernelPatch.raw_signed_tables_window
     have ih : LinearIndependent ℝ (wk w) := facts.2.1
     have toWeak : wk w=(fun i : G×Fin 2 => P.weakBasisValues b p x (u i.1 w) (r i.1 w i.2)) :=
       funext (weakValues w hwU)
-    obtain ⟨onto',proof⟩ := P.rawWeak_from_values b q a ha p x hx imm onto (fun j => u j w) (fun j => r j w)
-      (right w hwU) (toWeak ▸ ih)
+    refine Exists.elim (P.rawWeak_from_values b q a ha p x hx imm onto (fun j => u j w) (fun j => r j w)
+      (right w hwU) (toWeak ▸ ih)) ?_
+    intro onto' proof
     exact ⟨source,ih,weakValues w hwU,fun j => ⟨facts.2.2 j,equalCol w hwU hx j⟩,onto',right w hwU,proof⟩
 
 end MaterialPatchProofs
