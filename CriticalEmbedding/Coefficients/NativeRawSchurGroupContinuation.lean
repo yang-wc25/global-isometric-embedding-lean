@@ -49,21 +49,21 @@ private theorem pullOperatorSelection {Z O K X J : Type*}
   let N := domain ∩ read ⁻¹' V
   have openN : IsOpen N := smRead.continuousOn.isOpen_inter_preimage openD openV
   have middle : read c = (o,k) := Prod.ext atCenter rfl
-  have hcenter : c∈N := ⟨⟨hz,mem_univ _⟩,middle.symm ▸ base⟩
-  have pull {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] (h : O × K → H)
-      (smooth : ContDiffOn ℝ ∞ h V) : ContDiffOn ℝ ∞ (h ∘ read) N :=
-    smooth.comp (smRead.mono inter_subset_left) (fun _ hw => hw.2)
+  have hcenter : c∈N := ⟨⟨hz,mem_univ _⟩,(congrArg (fun p => p ∈ V) middle).mpr base⟩
   refine ⟨N, fun j => u j ∘ read, fun j => r j ∘ read, fun j => l j ∘ read,
     openN,hcenter,inter_subset_left,?_,?_,?_,?_⟩
   · intro y hy y' hy' eq v
     have same : read (y,v)=read (y',v) := Prod.ext eq rfl
-    exact ⟨⟨fun h => ⟨⟨hy',mem_univ _⟩,same ▸ (show read (y,v) ∈ V from h.2)⟩,
-      fun h => ⟨⟨hy,mem_univ _⟩,same.symm ▸ (show read (y',v) ∈ V from h.2)⟩⟩,
+    exact ⟨⟨fun h => ⟨⟨hy',mem_univ _⟩,(congrArg (fun p => p ∈ V) same).mp h.2⟩,
+      fun h => ⟨⟨hy,mem_univ _⟩,(congrArg (fun p => p ∈ V) same).mpr h.2⟩⟩,
       fun j => ⟨congrArg (u j) same,congrArg (r j) same,congrArg (l j) same⟩⟩
   · intro j
     simpa only [Function.comp_apply,middle] using init j
   · intro j
-    exact ⟨pull _ (ss j).1,fun i => pull _ ((ss j).2.1 i),fun i => pull _ ((ss j).2.2 i)⟩
+    have smN := smRead.mono (show N ⊆ domain from inter_subset_left)
+    have maps : MapsTo read N V := fun _ hw => hw.2
+    exact ⟨(ss j).1.comp smN maps,fun i => ((ss j).2.1 i).comp smN maps,
+      fun i => ((ss j).2.2 i).comp smN maps⟩
   · exact fun w hw => groups (read w) hw.2
 
 
@@ -338,6 +338,7 @@ theorem MaterialKernelPatch.raw_signed_group_window
     have hx : w.1∈P.rawSource := (hsub hw).1
     refine ⟨hx,?_⟩
     as_aux_lemma =>
+      unfold MaterialKernelPatch.rawSchurGroupAt
       intro s k C' W' e enc' native cot
       let σ := Stress.referenceNormalSprayStressQuadratic IM M k.1
       have polar (Q : C'.ker) (u v : Cov) :
