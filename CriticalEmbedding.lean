@@ -63428,12 +63428,12 @@ theorem registered_actual_restrict
       obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hj
       rw [Finsupp.mem_support_iff,value]
       exact Finsupp.mem_support_iff.mp ha
-  have near : ∀ i j, letters j ∈ registeredActualZone emb zone (letters i) :=
+  have «near» : ∀ i j, letters j ∈ registeredActualZone emb zone (letters i) :=
     (Finset.mem_filter.mp test).2.1
   have many : 2 ≤ word.support.card := (Finset.mem_filter.mp test).2.2
   have active : (some sg,emb ∘ letters) ∈ registeredClusterTests zone := by
     apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _,fun i j => (Finset.mem_filter.mp (near i j)).2,?_⟩
+    refine ⟨Finset.mem_univ _,fun i j => (Finset.mem_filter.mp («near» i j)).2,?_⟩
     change 2 ≤ big.support.card
     rw [support,Finset.card_image_of_injective _ inj]
     exact many
@@ -73283,7 +73283,7 @@ theorem registered_joined_mixed_inverse
               o word z (materialGridRadius n b) x Δ,
             data.nominal = η ∧
             2*Δ ≤ |(materialGridCenterMatrix tensor dual basis
-              (physicalMaterialShapeRow tensor installed.slope (installed.G ∘ ((installed.chart o).symm:M→Model))
+              (physicalMaterialShapeRow tensor installed.slope (installed.G ∘ ((installed.chart o).symm:Model→M))
                 data.frame data.strength z) data.referenceBasis η).det| ∧
             ∃ «D», MaterialGridWordReceipt installed tensor dual basis rates budget J
               origins b o idx word x Δ data «D» := by
@@ -82023,7 +82023,7 @@ abbrev RegisteredRadialData.ElectedTableRoomObstructionAt
     let cutoff := fun k B I z => (registered_return_threshold (higher k) (table k B I z).remainder).choose
     let normalFee := fun k B I z => registeredNormalMotionPrice geometry count₀ (N k+q k+5) (q k)
       (observer k+2) quote.λ value M₀ z rawBound (γ/2) (highSlow k B I) (table k B I z).total B I rp (half_pos hγ)
-    ∀ gain : ℕ → ℝ, (∀ k, 0 ≤ gain k) →
+    ∀ gain : ℕ → ℝ → ℝ → ℝ, (∀ k B I, 0 ≤ gain k B I) →
     ∀ K : ℝ, 0 ≤ K →
     ∀ (charges : RegisteredRadialCharges) (count : ℕ → ℕ)
       (quoteAt : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
@@ -82210,7 +82210,7 @@ abbrev RegisteredRadialData.ElectedTableRoomObstructionAt
               let fast := decide (∃ l∈word.support,fine l=true)
               ∃ a∈word.support, ∃ visible : ref a a ∈ (R a.2.1.val).packet.window,
                 let frame := (R a.2.1.val).packet.actualKernelCoordinates (ref a a) visible
-                (gain stage)*h₀^par.detLoss < |(materialGridCenterMatrix (registeredMaterialTensor n) dual basis ((R a.2.1.val).normal.row (ref a a))
+                (gain stage (rowCost stage) (inverseCost stage))*h₀^par.detLoss < |(materialGridCenterMatrix (registeredMaterialTensor n) dual basis ((R a.2.1.val).normal.row (ref a a))
                   frame (∑ k∈word.support,((word k:ℝ)*(waveAt fast/waveAt (fine k))) • rf a k (draw k))).det| ) ∧
             let rules := fun (i:↥E₀.labels) (l:Fin (Fintype.card (E₀.chargedGridIndex R i step))) =>
               packets 0 ⟨i,(Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l⟩
@@ -82391,21 +82391,21 @@ theorem RegisteredRadialData.actual_elected_room
     have val : 0 < quote.gaussianValue := quote.numbers.2.2.2.2.2.2.2.2.2.1
     dsimp only [value,radialMaterialValueFee]
     positivity
-  choose single pair elect using fun k:ℕ => buy count₀ bank.momentArityBound inv (gain k) invOne (gainNN k)
+  choose single pair elect using fun (k:ℕ) (B I:ℝ) => buy count₀ bank.momentArityBound inv (gain k B I) invOne (gainNN k B I)
   let hold := fun k => (⟨reserve k,(layout k).2.1.le⟩:ℝ≥0)
-  have trials (k:ℕ) := (registered_fine_reference_entry (registeredMaterialTensor n) dual basis geometry
+  have trials (k:ℕ) (B I:ℝ) := (registered_fine_reference_entry (registeredMaterialTensor n) dual basis geometry
     k (Checks.outputGrade (blockExponent (k+1))) count₀ (slots k) (early k) (det k) d power ε₀ thin
-    (single k) (pair k) (hold k) (show (0:ℝ)<reserve k from (layout k).2.1) A hA (criticalDim n-n)).2
-  let bill := fun z:ℝ => |z|*inv + value*inv^3
+    (single k B I) (pair k B I) (hold k) (show (0:ℝ)<reserve k from (layout k).2.1) A hA (criticalDim n-n)).2
+  let bill := fun z:ℝ => |z| * inv + value*inv^3
   have billNN (z:ℝ) : 0 ≤ bill z := add_nonneg (mul_nonneg (abs_nonneg _) invNN)
     (mul_nonneg vNN (pow_nonneg invNN 3))
   have window (k:ℕ) (z:ℝ) := (registered_wide_word_entry (parAt k) A δ₀ atlas.radius (bill z)
     hA hδ₀ atlas.radius_pos (billNN z)).2.2
   let entry (k:ℕ) (B I s j z:ℝ) : Pos :=
     ⟨min (fourthCap k B I s j z:ℝ) (min (barrier k B I z:ℝ)
-      (min (1/2) (min (trials k).choose (window k z).choose))),
+      (min (1/2) (min (trials k B I).choose (window k z).choose))),
       lt_min (fourthCap k B I s j z).property (lt_min (barrier k B I z).property
-        (lt_min (by norm_num) (lt_min (trials k).choose_spec.1 (window k z).choose_spec.1)))⟩
+        (lt_min (by norm_num) (lt_min (trials k B I).choose_spec.1 (window k z).choose_spec.1)))⟩
   obtain ⟨W,limit,limited,dominates,accepted⟩:=ask K hK charges count quoteAt budgetAt entry
   refine ⟨W,limit,fun k B I s j z=>(limited k B I s j z).trans (min_le_left _ _),dominates,?_⟩
   intro upperBound hUpper
@@ -82426,7 +82426,7 @@ theorem RegisteredRadialData.actual_elected_room
   have capBound := (bound k).2.2.1.trans (limited k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))
   have half : ceiling stage ≤ 1/2 := (le_min_iff.mp (le_min_iff.mp (le_min_iff.mp capBound).2).2).1
   have extra := (le_min_iff.mp (le_min_iff.mp (le_min_iff.mp cap).2).2).2
-  obtain ⟨smallTest,_,dependency⟩ := (trials k).choose_spec.2.2 h state.positive (le_min_iff.mp extra).1
+  obtain ⟨smallTest,_,dependency⟩ := (trials k (rowCost k) (inverseCost k)).choose_spec.2.2 h state.positive (le_min_iff.mp extra).1
   have paidWindow := (le_min_iff.mp extra).2
   obtain ⟨comparison,normalPrice⟩:=settle k (rowCost k) (inverseCost k) (integralPrice k)
     h state.positive (le_min_iff.mp (le_min_iff.mp cap).2).1
@@ -82477,7 +82477,7 @@ theorem RegisteredRadialData.actual_elected_room
   obtain ⟨nnHalo,smallHalo,b,bigEq,path,fits,collar₁,mesh,coords,read⟩ := observe paidWindow
   refine ⟨nnHalo,smallHalo,b,bigEq,path,fits,collar₁,mesh,coords,?_⟩
   intro idv chartRead rf ticket ratio fineTrial waveAt
-  obtain ⟨packets,ordinary,passed⟩ := elect stage stage par (site:=site) smallTest own R E₀ traces
+  obtain ⟨packets,ordinary,passed⟩ := elect stage (rowCost stage) (inverseCost stage) stage par (site:=site) smallTest own R E₀ traces
     v bumps (fun y=>(widths y).le) stepAt (degrees stage) (slots stage) (hold stage)
     (show (0:ℝ)<reserve stage from (layout stage).2.1) (fun i=>counts i.val) arity selected
     arityBound (fun i=>(strata i).1) halo nnHalo smallHalo dependency coords fineTrial
