@@ -251,15 +251,15 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
       ∀ A : ℝ, 0<A → A<α → ∀ (u : M → Eu (2*n-1)) (data : Recipe M m k)
         (bank : InitialColumns M (criticalDim n) m k) (r : Fin m → EntryScale) (σ : Fin m → ℝ)
         (pulse r₀ term : EntryScale) (μp μ C : ℝ), (r₀:ℝ)≤1 → (term:ℝ)≤r₀ → 0≤μ → μ≤A →
-        let raw := initialCriticalGraph hn δ u b
-        let maps := historyMap (n:=n) data bank raw r σ pulse μp
-        let pre := maps (m+1)
+        let raw : M → Eu (criticalDim n) := initialCriticalGraph hn δ u b
+        let maps : ℕ → M → Eu (criticalDim n) := historyMap (n:=n) data bank raw r σ pulse μp
+        let pre : M → Eu (criticalDim n) := maps (m+1)
         ∀ (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
           (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
           (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)),
-        let last := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
+        let last : M → Eu (criticalDim n) := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
           (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C
-        let F := nativeInstalledHistory (n:=n) data bank raw r σ pulse μp last
+        let F : ℕ → M → Eu (criticalDim n) := nativeInstalledHistory (n:=n) data bank raw r σ pulse μp last
         ∀ (e : Patch → OpenPartialHomeomorph M (Eu n)) (U : Patch → Set (Eu n)),
         (∀ i, e i∈IsManifold.maximalAtlas (IM n) ∞ M) → (∀ i,U i⊆(e i).target) →
         (∀ x, ∃ i, ∃ z∈U i,(e i).symm z=x) →
@@ -278,8 +278,8 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
           Reference.Draft.heightMargins (P ∘ last) distG (cb/2) (db/2) ∧
           Topology.IsClosedEmbedding last := by
   classical
-  intro bundle distG P
-  letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := bundle
+  letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro distG P
   obtain ⟨c,d,hb₀⟩ := Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) binj bimm
   have height : Reference.Draft.heightMargins (fun x => δ • b x) distG (δ*c) (δ*d) :=
     Reference.heightMargins_scaled_isometry hb₀ δpos (LinearIsometry.id : Eu (2*n+1) →ₗᵢ[ℝ] Eu (2*n+1))
@@ -922,7 +922,8 @@ theorem native_four_part_entry_receipt (J : ℕ) (T : TerminalFourierData Reg Re
           let cost := K₀/C ^ 2 + KC*(w.eOld+w.t+w.μ)
           JetBudget J nativeScale w.domain w.observations w.residual cost ∧
             ∀ y∈w.domain, ∀ p q, w.μ^2*w.main.mean (w.point y) p q=terminalDebit T data A (w.point y) p q := by
-  obtain ⟨K₀,pos,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios (κ:=Donor) (G:=Copy)
+  obtain ⟨K₀,pos,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios.{_,_,_,_,_,_,_,_,_,0}
+    (κ:=Donor) (G:=Copy)
     J T base sep initial K U compact opened inside ph event nn
   refine ⟨K₀,pos,?_⟩
   intro C hC history
