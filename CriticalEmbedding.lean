@@ -80949,7 +80949,7 @@ theorem RegisteredHarmonicPairJet.registered_neg
 /-- Read the positive harmonic in the actual owner chart even if
 the selected grid index retained its negative representative. Both
 terms use the same cutoff and the same ordered pair of directions. -/
-theorem RegisteredGridSpectrum.registered_signed_owner
+theorem _root_.CriticalEmbedding.Convergence.RegisteredGridSpectrum.registered_signed_owner
     {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (a : Fin G.count) (s : κ →₀ ℤ)
     (orientation : mixedGridLabel G.labels a = s ∨ mixedGridLabel G.labels a = -s)
@@ -80982,7 +80982,7 @@ theorem RegisteredGridSpectrum.registered_signed_owner
     simp [integerReturnPrincipal] <;> ring
   rw [eq,ph,row,← map_mul,Complex.conj_re]
 
-#print axioms RegisteredGridSpectrum.registered_signed_owner
+#print axioms CriticalEmbedding.Convergence.RegisteredGridSpectrum.registered_signed_owner
 
 /-- Transport the supported packet and its demodulated pair along the
 actual single-letter correspondence supplied by both split constructors. -/
@@ -81123,6 +81123,144 @@ theorem registered_harmonic_paired_slots_of_owner [Fintype idx]
   exact actual x hx u v
 
 #print axioms registered_harmonic_paired_slots_of_owner
+
+/-- The only harmonic calls required are at positive frequencies with
+a nonzero folded value in the selected cell. Return fields indexed by
+the original grid, with its actual signs, and pay each observing atlas. -/
+theorem registered_harmonic_paired_slots_of_positive [Fintype idx]
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (m : ℕ) (W : Cut → Set M)
+    (mult : ℕ) (palette bound loss growth decay : ℝ)
+    (hpal : 0 ≤ palette) (hb : 0 ≤ bound)
+    (strict : 0 < registeredHarmonicSlack i.succ L.exponent loss growth decay)
+    (tiny : L.amplitude ≤ registeredQuadraticCeiling ((mult*8*palette)*bound)
+      (registeredHarmonicSlack i.succ L.exponent loss growth decay))
+    (closed : ∀ c, IsClosed (W c))
+    (covers : ∀ c, tsupport (G.partition c) ⊆ W c)
+    (geometry : ∀ b z, z ∈ L.obs b →
+      (Finset.univ.filter (fun c => (L.chart b).symm z ∈ W c)).card ≤ mult ∧
+      ∀ c, (L.chart b).symm z ∈ W c → ((G.palette c).card:ℝ) ≤ palette*L.amplitude^(-loss))
+    (low high allowance : ℝ) (domain samples : Cut → Set X)
+    (solve : ∀ c, ∀ l ∈ G.palette c, ∀ h : ℤ, 1 ≤ h → h ≤ (i.val:ℤ)+2 → h ≤ 4 →
+      let s := Finsupp.single l h
+      let r := G.origin c
+      let e := L.chart r
+      let T := L.transition m
+      let φ := L.phase r
+      let freqs := L.wavelength r
+      let phase := materialIntegerPhase s φ freqs
+      let rows := quarticFoldedSourceRows j (U.carriers φ freqs) (V.carriers φ freqs)
+        (Z.carriers φ freqs) e e s i (fun x => G.partition c (e.symm x))
+      (∃ z ∈ G.body c, ∃ u v, foldedIntegerSource (L.forcing U V Z i r u v z) s ≠ 0) →
+      ∃ (P : QuarticModeField n M) (freq : ℝ), freq ≠ 0 ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ W c ∧
+      RegisteredHarmonicPairJet L m low high allowance r (domain c) (samples c) s P ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ P.imagField ∧
+      IsOpen (domain c) ∧ samples c ⊆ domain c ∧ domain c ⊆ e.target ∧
+      W c ⊆ e.symm '' samples c ∧ W c ⊆ L.window (G.origin c) ∧
+      ∃ (d : Pos) (C D₀ : ℝ) (err : X → ChartForm X), 0 ≤ C ∧
+        ContDiffOn ℝ ∞ err (domain c) ∧
+        (∀ x ∈ domain c, ∀ u v : X,
+          quarticPacketComponent e u v
+            (linearStrain (I:=IM) L.σ L.reference P.realField) x -
+            (phase x * integerReturnPrincipal j rows u v x).re = err x u v) ∧
+        (∀ q ≤ m, ∀ u v : X, ForcingJet q d (domain c) (samples c) (fun x => err x u v) (C*‖u‖*‖v‖)) ∧
+        (∀ x ∈ samples c, NativePacketBound e x (m+2) L.δ P.realField D₀ ∧
+          NativePacketBound e x (m+2) L.δ P.imagField D₀) ∧
+        packetTransitionPrice T (m+2)*D₀ ≤ bound*L.amplitude^(-growth-L.exponent*(i.succ.val:ℝ)) ∧
+        ∀ k ≤ m, packetTransportPrice T k * ((max 1 (L.δ/(d:ℝ)))^k*C) ≤ bound*L.amplitude^decay) :
+    ∃ (p : Fin G.count → QuarticModeField n M) (wave : Fin G.count → ℝ), ∃ harm : QuarticComponentData n idx G.count,
+      harm.wavelength = wave ∧
+      (∀ a, singleₕ a → G.reads harm a ∧
+        harm.ModeReady L.chart L.obs L.reference L.σ L.δ m a (p a)) ∧
+      quarticModeBill L i.succ m harm (fun a => singleₕ a) ∧
+      (∀ a, singleₕ a → ∀ b z, z ∈ L.obs b →
+        NativePacketBound (L.chart b) z (m+2) L.δ (p a).imagField (harm.packetValue b z a)) ∧
+      ∀ (paidGrid : RegisteredGridSpectrum L U V Z i Cut), paidGrid = G →
+        ∀ (modes : Fin paidGrid.count → QuarticModeField n M) (freq : Fin paidGrid.count → ℝ),
+        (∀ a, (mixedGridLabel paidGrid.labels a).support.card ≤ 1 →
+          ∃ t : Fin G.count, mixedGridCell paidGrid.labels a = cellₕ t ∧
+            mixedGridLabel paidGrid.labels a = mixedGridLabel G.labels t ∧
+            modes a = p t ∧ freq a = harm.wavelength t) →
+        ∀ a, (mixedGridLabel paidGrid.labels a).support.card ≤ 1 →
+          let c := mixedGridCell paidGrid.labels a
+          tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆ W c ∧
+          RegisteredHarmonicPairJet L m low high allowance (paidGrid.origin c) (domain c) (samples c)
+            (mixedGridLabel paidGrid.labels a) (modes a) := by
+  classical
+  have assigned : ∀ a, singleₕ a →
+      let c := cellₕ a
+      let r := G.origin c
+      let e := L.chart r
+      let T := L.transition m
+      let phase := materialIntegerPhase (mixedGridLabel G.labels a) (L.phase r) (L.wavelength r)
+      ∃ (P : QuarticModeField n M) (freq : ℝ), freq ≠ 0 ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ W c ∧
+      RegisteredHarmonicPairJet L m low high allowance r (domain c) (samples c)
+        (mixedGridLabel G.labels a) P ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ P.imagField ∧
+      IsOpen (domain c) ∧ samples c ⊆ domain c ∧ domain c ⊆ e.target ∧
+      W c ⊆ e.symm '' samples c ∧ W c ⊆ L.window (G.origin c) ∧
+      ∃ (d : Pos) (C D₀ : ℝ) (err : X → ChartForm X), 0 ≤ C ∧
+        ContDiffOn ℝ ∞ err (domain c) ∧
+        (∀ x ∈ domain c, ∀ u v : X,
+          quarticPacketComponent e u v
+            (linearStrain (I:=IM) L.σ L.reference P.realField) x -
+            (phase x * integerReturnPrincipal j (G.registeredOwnerRows j a) u v x).re = err x u v) ∧
+        (∀ q ≤ m, ∀ u v : X, ForcingJet q d (domain c) (samples c) (fun x => err x u v) (C*‖u‖*‖v‖)) ∧
+        (∀ x ∈ samples c, NativePacketBound e x (m+2) L.δ P.realField D₀ ∧
+          NativePacketBound e x (m+2) L.δ P.imagField D₀) ∧
+        packetTransitionPrice T (m+2)*D₀ ≤ bound*L.amplitude^(-growth-L.exponent*(i.succ.val:ℝ)) ∧
+        ∀ k ≤ m, packetTransportPrice T k * ((max 1 (L.δ/(d:ℝ)))^k*C) ≤ bound*L.amplitude^decay := by
+    intro a single c r e T phase
+    let word := mixedGridLabel G.labels a
+    have selected : word ∈ selectedReturnWordSet (G.palette c) (i.val+2) (G.body c)
+        (L.forcing U V Z i r) := (mixedGridIndex G.labels a).2.property
+    rcases registered_selected_harmonic (grade:=i) selected with
+      many | ⟨l,hl,h,lo,order,hi,sign,live⟩
+    · exact False.elim (Nat.not_succ_le_self 1 (many.trans single))
+    let s := Finsupp.single l h
+    obtain ⟨P,w,nw,inside,home,smooth,op,sub,target,cover,window,
+      d,C,D₀,err,nn,regular,actual,jets,fields,move,pay⟩ := solve c l hl h lo order hi live
+    have oriented : ∃ Q : QuarticModeField n M,
+        Q.realField = P.realField ∧
+        tsupport Q.realField ∪ tsupport Q.imagField ⊆ W c ∧
+        RegisteredHarmonicPairJet L m low high allowance r (domain c) (samples c) word Q ∧
+        ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Q.imagField ∧
+        ∀ x ∈ samples c, NativePacketBound e x (m+2) L.δ Q.realField D₀ ∧
+          NativePacketBound e x (m+2) L.δ Q.imagField D₀ := by
+      rcases sign with hp | hn
+      · rw [hp]
+        exact ⟨P,rfl,inside,home,smooth,fields⟩
+      rw [hn]
+      refine ⟨P.registered_neg_imag,rfl,?_,home.registered_neg smooth op sub,smooth.neg,?_⟩
+      · have same : tsupport (-P.imagField) = tsupport P.imagField := by
+          unfold tsupport
+          congr 1
+          ext x
+          simp [Function.mem_support]
+        change tsupport P.realField ∪ tsupport (-P.imagField) ⊆ W c
+        rwa [same]
+      · intro x hx
+        exact ⟨(fields x hx).1,(fields x hx).2.registered_neg (target (sub hx))⟩
+    obtain ⟨Q,real,placed,book,good,native⟩ := oriented
+    refine ⟨Q,w,nw,placed,book,good,op,sub,target,cover,window,
+      d,C,D₀,err,nn,regular,?_,jets,native,move,pay⟩
+    intro x hx u v
+    rw [real]
+    unfold phase
+    rw [G.registered_signed_owner j a s sign u v x]
+    exact actual x hx u v
+  letI : Nonempty (QuarticModeField n M) := ⟨⟨0,0,contMDiff_const⟩⟩
+  choose! p wave paid using assigned
+  refine ⟨p,wave,?_⟩
+  exact registered_harmonic_paired_slots_of_owner G j p wave m W mult palette bound loss growth decay
+    hpal hb strict tiny closed covers geometry (fun a ha => (paid a ha).2.1)
+    (fun a ha => (paid a ha).1) low high allowance domain samples
+    (fun a ha => (paid a ha).2.2.2) (fun a ha => (paid a ha).2.2.1)
+
+#print axioms registered_harmonic_paired_slots_of_positive
 
 end HarmonicPairWindows
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
