@@ -1,0 +1,68 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49119526887",
+  "timestamp_utc": "2026-12-13T14:13:25Z",
+  "commit_sha": "560e754df4fb04a06fcab1fc2690ae02067d0bd7",
+  "worker_session": "gh-actions-49119526887",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 21,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.SignedHarmonicSlots"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegisteredHarmonicPairJet.registered_neg",
+    "CriticalEmbedding.Convergence.RegisteredGridSpectrum.registered_signed_owner",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_harmonic_paired_slots",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_harmonic_paired_slots_of_owner",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registered_harmonic_paired_slots_of_positive"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/SignedHarmonicSlots.lean": {
+      "bytes": 25278,
+      "git_blob_sha": "f259cb962bb3bafc7ec694a181531f834e03fe7c"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 5559702,
+      "git_blob_sha": "e314c8e9c0389b979e02105acc66690c0726c5cb"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 46.66,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.SignedHarmonicSlots",
+      "exit_code": 0,
+      "duration_sec": 42.01,
+      "output_bytes": 2667732
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.09,
+      "output_bytes": 24858
+    }
+  ]
+}
