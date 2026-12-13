@@ -40,6 +40,20 @@ theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R
   intro i
   rw [Module.Basis.map_apply] <;> rfl
 
+private theorem materialNeighborhoodTransfer {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (e : A ≃ₗ[ℝ] B) (L : A →ₗ[ℝ] Module.Dual ℝ X) (R : B →ₗ[ℝ] Module.Dual ℝ X)
+    (u : X) (q : A) (s t : ℝ) (l : Fin 96 → A)
+    (ev : ∀ v Q, L Q v = R (e Q) v) (sq : R (e q) u = t)
+    (positive : 0 < s * L q u) (b : Basis (Fin 96) ℝ L.ker)
+    (repr : ∀ i, (b i : A) = l i) :
+    0 < s * t ∧ ∃ c : Basis (Fin 96) ℝ R.ker, ∀ i, (c i : B) = e (l i) := by
+  have mem (Q : A) : Q ∈ L.ker ↔ e Q ∈ R.ker := by
+    change L Q = 0 ↔ R (e Q) = 0
+    rw [show L Q = R (e Q) from LinearMap.ext fun v => ev v Q]
+  obtain ⟨c,hc⟩ := basis_of_left_equivalence e L.ker R.ker b mem
+  exact ⟨(congrArg (fun a : ℝ => 0 < s * a) ((ev u q).trans sq)).mp positive,
+    c,fun i => (hc i).trans (congrArg e (repr i))⟩
+
 end BasisTransfer
 
 section NeighborhoodSources
@@ -63,89 +77,6 @@ private abbrev neighborhoodSubspaceFinite {Y : Type*} [NormedAddCommGroup Y]
 
 end NeighborhoodSources
 
-/-- A left equation on the new kernel is the evaluation of the old
-dual coordinates after the change of basis.  Transport the entire
-basis and the sign together with the right kernel. -/
-private theorem materialNeighborhoodTransfer {X K L T : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
-    [AddCommGroup L] [Module ℝ L] [AddCommMonoid T] [Module ℝ T]
-    (A : X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K))
-    (left : L →ₗ[ℝ] Module.Dual ℝ X) (R : Submodule ℝ X)
-    (e : K ≃ₗ[ℝ] L) (nativeMap : L ≃ₗ[ℝ] T)
-    (u : X) (v : CubicKernelCoordinates K) (sign : ℝ) (test : T → ℝ)
-    (r : Fin 2 → X) (l : Fin 96 → CubicKernelCoordinates K)
-    (same : A.ker = R)
-    (pair : ∀ x Q, (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A x) Q = left (e Q) x)
-    (reads : ∀ t, 0 < sign * left (nativeMap.symm t) u ↔ 0 < sign * test t)
-    (positive : 0 < sign * (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A u)
-      ((cubicKernelCoordinatesEquiv K).symm v))
-    (rank : finrank ℝ A.ker = 96) (right : ∀ i, r i ∈ A.ker)
-    (basis : Basis (Fin 96) ℝ (signedLeftReading (K := K) A).ker)
-    (repr : ∀ i, (basis i : K) = (cubicKernelCoordinatesEquiv K).symm (l i)) :
-    0 < sign * test (nativeMap (e ((cubicKernelCoordinatesEquiv K).symm v))) ∧
-      finrank ℝ R = 96 ∧ (∀ i, r i ∈ R) ∧
-      ∃ out : Basis (Fin 96) ℝ left.ker, ∀ i, (out i : L) =
-        e ((cubicKernelCoordinatesEquiv K).symm (l i)) := by
-  let Q := (cubicKernelCoordinatesEquiv K).symm v
-  have value : 0 < sign * left (e Q) u :=
-    positive.trans_eq (congrArg (fun z : ℝ => sign * z) (pair u Q))
-  have rel (t : K) :
-      t ∈ (signedLeftReading (K := K) A).ker ↔ e t ∈ left.ker := by
-    change signedLeftReading (K := K) A t = 0 ↔ left (e t) = 0
-    constructor
-    · intro h
-      apply LinearMap.ext
-      intro x
-      exact (pair x t).symm.trans (DFunLike.congr_fun h x)
-    · intro h
-      apply LinearMap.ext
-      intro x
-      exact (pair x t).trans (DFunLike.congr_fun h x)
-  obtain ⟨out,rows⟩ := basis_of_left_equivalence e (signedLeftReading (K := K) A).ker
-    left.ker basis rel
-  refine ⟨(reads (nativeMap (e Q))).mp ?_,?_,?_,out,fun i => (rows i).trans (congrArg e (repr i))⟩
-  · rw [nativeMap.symm_apply_apply]
-    exact value
-  · rw [← same]
-    exact rank
-  · rw [← same]
-    exact right
-
-private theorem transferNeighborhoodFamily {I X K L T : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
-    [AddCommGroup L] [Module ℝ L] [AddCommMonoid T] [Module ℝ T]
-    (A : X → X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K))
-    (left : X → L →ₗ[ℝ] Module.Dual ℝ X) (R : X → Submodule ℝ X)
-    (e : K ≃ₗ[ℝ] L) (N : L ≃ₗ[ℝ] T) (v : CubicKernelCoordinates K) (sign : ℝ)
-    (test : X → T → ℝ) (plane : Submodule ℝ X) (read : X → ℝ)
-    (u : I → X) (r : I → Fin 2 → X) (l : I → Fin 96 → CubicKernelCoordinates K)
-    (actual : ∀ a, (A a).ker = R a ∧ ∀ x Q,
-      (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A a x) Q = left a (e Q) x)
-    (reads : ∀ a t, 0 < sign * left a (N.symm t) a ↔ 0 < sign * test a t)
-    (rows : LinearIndependent ℝ (fun i : I × Fin 96 => l i.1 i.2) ∧
-      ∀ j, u j ∈ plane ∧ read (u j) = 1 ∧
-        0 < sign * (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm
-          (A (u j) (u j)) ((cubicKernelCoordinatesEquiv K).symm v) ∧
-        finrank ℝ (A (u j)).ker = 96 ∧ (∀ i, r j i ∈ (A (u j)).ker) ∧
-        ∃ b : Basis (Fin 96) ℝ (signedLeftReading (K := K) (A (u j))).ker,
-          ∀ i, (b i : K) = (cubicKernelCoordinatesEquiv K).symm (l j i)) :
-    let dec := (cubicKernelCoordinatesEquiv K).symm
-    LinearIndependent ℝ (fun i : I × Fin 96 => N (e (dec (l i.1 i.2)))) ∧
-    ∀ j, u j ∈ plane ∧ read (u j) = 1 ∧ 0 < sign * test (u j) (N (e (dec v))) ∧
-      finrank ℝ (R (u j)) = 96 ∧ (∀ i, r j i ∈ R (u j)) ∧
-      ∃ b : Basis (Fin 96) ℝ (left (u j)).ker, ∀ i, (b i : L) = e (dec (l j i)) := by
-  intro dec
-  let fwd := dec.trans (e.trans N)
-  have ker : LinearMap.ker fwd.toLinearMap = ⊥ := LinearMap.ker_eq_bot.mpr fwd.injective
-  have independent := rows.1.map' fwd.toLinearMap ker
-  refine ⟨independent, ?_⟩
-  intro j
-  obtain ⟨hp,hu,pos,rk,hr,b,hb⟩ := rows.2 j
-  exact ⟨hp,hu,materialNeighborhoodTransfer (A (u j)) (left (u j)) (R (u j))
-    e N (u j) v sign (test (u j)) (r j) (l j) (actual (u j)).1 (actual (u j)).2
-    (reads (u j)) pos rk hr b hb⟩
 
 -- Use the same nested operator instances as augmented_direction_family.
 -- Resolve them while the domain and range are still abstract.
@@ -186,6 +117,44 @@ private def selectedPencilRows (sign : ℝ) (plane : Submodule ℝ X) (pivot : C
         ∀ i,(b i : K) = decode (l j i)
 
 end SelectedRows
+
+section SelectedTransport
+variable {X K J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+local notation "Out" => CubicKernelCoordinates (Module.Dual ℝ K)
+local notation "Coord" => CubicKernelCoordinates K
+local notation "decode" => (cubicKernelCoordinatesEquiv K).symm
+
+-- Transfer all rows before specializing either stress space to a bundle fiber.
+private theorem transferNeighborhoodFamily {B N : Type*} [AddCommGroup B] [Module ℝ B]
+    [AddCommGroup N] [Module ℝ N] (e : K ≃ₗ[ℝ] B) (native : B ≃ₗ[ℝ] N)
+    (left : X → B →ₗ[ℝ] Module.Dual ℝ X) (right : X → Submodule ℝ X)
+    (sq : X → ℝ) (T : X →L[ℝ] X →L[ℝ] Out) (v : Coord)
+    (sign : ℝ) (plane : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
+    (u : J → X) (r : J → Fin 2 → X) (l : J → Fin 96 → Coord)
+    (actual : ∀ x, (T x).ker = right x ∧
+      ∀ y Q,(cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (T x y) Q = left x (e Q) y)
+    (diag : ∀ x,left x (e (decode v)) x = sq x)
+    (rows : selectedPencilRows (K := K) sign plane pivot T v u r l) :
+    LinearIndependent ℝ (fun i : J × Fin 96 => native (e (decode (l i.1 i.2)))) ∧
+      ∀ j,u j ∈ plane ∧ pivot.read (u j) = 1 ∧ 0 < sign * sq (u j) ∧
+        finrank ℝ (right (u j)) = 96 ∧ (∀ i,r j i ∈ right (u j)) ∧
+        ∃ b : Basis (Fin 96) ℝ (left (u j)).ker,∀ i,(b i : B) = e (decode (l j i)) := by
+  obtain ⟨ind,allRows⟩ := rows
+  let fwd := (decode).trans (e.trans native)
+  refine ⟨ind.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective),?_⟩
+  intro j
+  obtain ⟨inPlane,unit,positive,corank,mem,basis,repr⟩ := allRows j
+  obtain ⟨kerEq,eval⟩ := actual (u j)
+  have tr := materialNeighborhoodTransfer e (signedLeftReading (K := K) (T (u j))) (left (u j))
+    (u j) (decode v) sign (sq (u j)) (fun i => decode (l j i)) eval (diag (u j)) positive basis repr
+  refine ⟨inPlane,unit,tr.1,?_,?_,tr.2⟩
+  · rw [←kerEq]
+    exact corank
+  · rw [←kerEq]
+    exact mem
+
+end SelectedTransport
 
 universe u
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -275,6 +244,17 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Amb" => ReferenceAmbient n
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance selectedRelClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance selectedSqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+private local instance selectedOldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance selectedOldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance selectedOldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -493,13 +473,11 @@ private theorem MaterialKernelPatch.transportSelectedRows
             ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=e (encode.symm (l j i)) := by
   intro C₀ encode s k C' W' e T v sign plane pivot u r l actual rows cot nativeMap
   have readings := (P.compression_pencil_reads b q s hx imm).choose_spec
-  have moved := transferNeighborhoodFamily (I := GroupIndex) (X := Cov)
-    (K := ↥C₀.ker) (L := ↥C'.ker)
-    (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
-    (fun t => T t) (fun t => (kernelForm W' C').flip t)
-    (rightAt W' C') e nativeMap v sign
-    (fun t z => originalSquare (I := IM) k.1 (cot t) z.val) plane pivot.read
-    u r l actual (fun t z => readings.2.2 z t sign) rows
+  let σ := Stress.referenceNormalSprayStressQuadratic IM M k.1
+  let Q := e (encode.symm v)
+  have moved := transferNeighborhoodFamily e nativeMap (fun t => (kernelForm W' C').flip t)
+    (rightAt W' C') (fun t => σ (nativeMap Q).val (cot t)) T v sign plane pivot u r l actual
+    (fun t => (readings.1 Q t t).trans (HeldPencil.bilinear_diagonal σ (nativeMap Q).val (cot t))) rows
   exact ⟨moved.1,readings.1,moved.2⟩
 
 set_option maxHeartbeats 1100000 in
