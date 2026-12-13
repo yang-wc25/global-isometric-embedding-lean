@@ -1,9 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMatchedRefinements
-import CriticalEmbedding.Coefficients.NativeMatchedRoomIso
-import CriticalEmbedding.Coefficients.FullEnergySheetEvaluation
-import CriticalEmbedding.Coefficients.CostalkVertexOperators
-import CriticalEmbedding.Coefficients.NativeEnergySliceCostalk
-
+import CriticalEmbedding.Coefficients.NativeMatchedSlicePrimitives
 /-! The zero-polynomial slice carries the unique original costalk class
 whose image is the full parameter orientation of the same sheet. These
 classes calibrate both sides of every matched rectangle, point by point. -/
@@ -13,7 +8,8 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2200000
-set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxHeartbeats 300000
+set_option synthInstance.maxSize 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -253,9 +249,6 @@ open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
 local notation "inclP" => rectangleZeroInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "fDisc" => retainedDiscriminantInclusion (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-private abbrev calibrationInclusion : C(smallDisc,Disc) :=
-  ⟨fDisc,Continuous.subtype_mk (Continuous.subtype_mk
-  (Continuous.prodMk (Continuous.comp continuous_subtype_val continuous_subtype_val) continuous_const) _) _⟩
 local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation:max "Charts" q:max => EnergySliceProductCharts (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R q
@@ -265,10 +258,6 @@ local notation:max "Real" q:max B:max U:max V:max => EnergySliceProductCharts.Re
 local notation "Z" => MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
   (referenceHorizontalNormal_finrank (I := I₀) f finrank_euclideanSpace_fin x inj)
-private abbrev calibrationMark : C(Disc,Mk) :=
-  EnergySliceProductCharts.fullMark (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric η frames canonical
 local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
 local notation "ν" => ContinuousMap.comp μ inclD
@@ -277,6 +266,7 @@ local notation "τ" => fullFlip full ν
 local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
+set_option backward.isDefEq.respectTransparency true
 
 variable (T : MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
@@ -313,30 +303,15 @@ local notation "largeN" => largeNodes τ υ φ inclP F
 local notation "X₁" => (Atlas.PullbackTotal full ν)
 local notation "X₂" => (Atlas.PullbackTotal full μ)
 
-private abbrev calibrationSmallFoot : TopCat.of X₁ ⟶ TopCat.of ↥retainedZeroSet :=
-  TopCat.ofHom ⟨fun w : X₁ => w.val.1.val,
-    continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)⟩
-
-private abbrev calibrationLargeFoot : TopCat.of X₂ ⟶ TopCat.of remaining :=
-  fullEnergyCarrierFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
 local notation "π₁" => calibrationSmallFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation "π₂" => calibrationLargeFoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 local notation:max "Patch" t:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   (Prod.fst (Subtype.val (Subtype.val (t : Disc)))) (Prod.snd (Subtype.val (Subtype.val (t : Disc))))
-private abbrev calibrationPatches : Type _ := (t : Disc) → Patch t
-
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
   (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-
-include S in
-private abbrev calibrationLargeClass (w : X₂) : costalk trueGood (π₂ w) cDim :=
-  fullEnergyPrimitive (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S w
 
 local notation "prim₂" => calibrationLargeClass (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
@@ -351,27 +326,15 @@ local notation "stable₂" => calibrationLargeStable (n := n) (M := M) (pos := p
 local notation "sliceAt" => energySliceGerm (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "pres" => ((fun _ h => h) : MapsTo inclP smallGood trueGood)
 
-def sliceOrientation (w : X₁) :
-    costalk smallGood (π₁ w) cDim ≃+ costalk trueGood (π₂ (φ w)) cDim := by
-  let push : costalk smallGood (π₁ w) cDim →+ costalk trueGood (π₂ (φ w)) cDim :=
-    (sliceAt (π₁ w)).push cDim
-  have bij : Bijective push :=
-    retained_energy_slice_bijective (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj η frames
-      hR hf hs w.val.1.val w.val.1.property cDim
-  exact AddEquiv.ofBijective push bij
+local notation "sliceB" => sliceBijective (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 local notation "slice" => sliceOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
-include S in
-def smallEnergyPrimitive (w : X₁) : costalk smallGood (π₁ w) cDim :=
-  (slice w).symm (prim₂ (φ w))
 
 local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
 
 theorem slice_pushes (w : X₁) : (sliceAt (π₁ w)).push cDim (prim₁ w)=prim₂ (φ w) := by
-  change (slice w) ((slice w).symm (prim₂ (φ w))) = prim₂ (φ w)
-  exact (slice w).apply_symm_apply _
+  exact germPushes (sliceAt (π₁ w)) cDim (sliceB w) (prim₂ (φ w))
 
 local notation "pushesAt" => slice_pushes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
@@ -388,8 +351,7 @@ local notation "negativeLarge" => fullPrimitive_flip (f := f) (lo := lo) (hi := 
   hR hf hs metric hn inj η frames P₀ S
 
 theorem smallPrimitive_flip (w : X₁) : prim₁ (τ w)= -prim₁ w := by
-  exact negativeOfImages (slice w) (prim₁ (τ w)) (prim₁ w) (prim₂ (φ (τ w))) (prim₂ (φ w))
-    (pushesAt (τ w)) (pushesAt w) (negativeLarge (φ w))
+  exact germNegative (sliceAt (π₁ w)) cDim (sliceB w) (prim₂ (φ (τ w))) (prim₂ (φ w)) (negativeLarge (φ w))
 
 local notation "negativeSmall" => smallPrimitive_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames P₀ S
@@ -528,8 +490,6 @@ theorem calibratedMixed_at_zero (v : Flag Idx 0) (k : ℕ) :
     (TopCat.ext fun _ => rfl) ent₁ ent₂ sys₁ sys₂ smallStart largeStart round₁ free₁ above₂ vert v k
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.sliceOrientation
-#print axioms MatchedEnergyRoom.smallEnergyPrimitive
 #print axioms MatchedEnergyRoom.slice_pushes
 #print axioms MatchedEnergyRoom.fullPrimitive_flip
 #print axioms MatchedEnergyRoom.smallPrimitive_flip
