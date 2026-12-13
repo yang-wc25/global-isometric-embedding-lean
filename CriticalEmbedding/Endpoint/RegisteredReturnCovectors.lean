@@ -11,7 +11,7 @@ open scoped BigOperators ContDiff Topology Classical
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence CriticalEmbedding.Correction.IntegerCarriers
-open CriticalEmbedding.Phase1 CriticalEmbedding.Installation GlobalEmbedding.Continuation
+open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Phase1 CriticalEmbedding.Installation GlobalEmbedding.Continuation
 open CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.NewBatch08
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -131,8 +131,8 @@ private theorem registeredSlotCovectors_smooth (c : Model) (d : ℝ)
 
 /-- The four Schwartz profiles determine two globally smooth displacements
 in the same chart. Their support lies inside the purchased cutoff buffer,
-and both strain readings include its product-rule contribution. -/
-/-- The placement also retains the two chart germs needed to bound
+and both strain readings include its product-rule contribution.
+The placement also retains the two chart germs needed to bound
 the velocity of these very same fields. -/
 theorem registeredSlotCovectors_placed
     (F : M → Target) (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
