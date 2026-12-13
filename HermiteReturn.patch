@@ -1,0 +1,466 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index 6c6880d4e7b76fce83893a658a1378a3f1cf5f86..72679ec6232a0a8a20cca73b2d0053933c2e4165 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -73821,6 +73821,177 @@ theorem registered_home_unit_growth
+ 
+ #print axioms registered_home_unit_growth
+ 
++/-- Combine the count growth and the unused spectral part of the
++band conversion. The step bound is the first conclusion for the
++product in registered_varying_slot_moments. -/
++theorem registered_home_spectral_charge
++    {a H prod β η growth : ℝ} {s grade : ℕ}
++    (hp : 0 < a) (small : a ≤ 1) (hn : 0 ≤ H)
++    (bp : 0 ≤ β) (ep : 0 ≤ η) (ng : 0 ≤ growth)
++    (within : ((s+1:ℕ):ℝ) ≤ growth+((grade+2:ℕ):ℝ))
++    (paid : prod*(a^(-η))^s ≤ H*a^(-(((s+1:ℕ):ℝ)*η))) :
++    prod*(a^(-η))^s ≤ H*(a^(-growth*(β+η))*a^(-((grade+2:ℕ):ℝ)*η)) := by
++  apply paid.trans
++  rw [← Real.rpow_add hp]
++  apply mul_le_mul_of_nonneg_left _ hn
++  exact Real.rpow_le_rpow_of_exponent_ge hp small
++    (by linarith only [mul_le_mul_of_nonneg_right within ep,mul_nonneg ng bp])
++
++/-- The original count and the entire set of input moments are kept.
++The band estimate uses beta alone, so the spectral factor of the same
++Gaussian slot remains available to the demodulated home jet. -/
++theorem registered_gaussian_across_bands_spectral
++    {h δ e x y β η f seed d : ℝ} {g grade i : ℕ}
++    (hp : 0 < h) (small : h ≤ 1) (dp : 0 < δ) (bp : 0 ≤ β) (ep : 0 ≤ η)
++    (old : x = e ∨ x = e+2*β) (next : y = e ∨ y = e+2*β)
++    (inside : δ ≤ h^x) (pos : 0 < d) (width : h^x ≤ 2*d^2)
++    (incoming : ForcingSeedRate) (fixed : ℝ≥0) (le : g ≤ grade+2)
++    (paid : incoming.Pays h δ (β+η) i seed) (nn : 0 ≤ f)
++    (bound : d^3*f ≤ seed*h^(-((grade+2:ℕ):ℝ)*η)*(fixed:ℝ)) :
++    (incoming.times (registeredGaussianSlot grade fixed)).Pays h δ (β+η) (i+1)
++      ((max 1 (Real.sqrt (h^y)/d))^g*f) := by
++  let weight := seed*h^(-((grade+2:ℕ):ℝ)*η)
++  have nw : 0 ≤ weight := mul_nonneg paid.nonneg (Real.rpow_nonneg hp.le _)
++  let unit := ForcingSeedRate.fixed (⟨weight,nw⟩ : ℝ≥0)
++  have eq : unit.value h δ (β+0) 0 = weight := by
++    simp [unit,ForcingSeedRate.fixed,ForcingSeedRate.value]
++  have localPaid : unit.Pays h δ (β+0) 0 weight := ⟨nw,eq.ge⟩
++  have narrow := registered_gaussian_across_bands hp small dp bp (le_refl (0:ℝ))
++    old next inside pos width unit fixed le localPaid nn bound
++  apply paid.mul_slot hp dp narrow.nonneg
++  apply narrow.bound.trans_eq
++  rw [ForcingSeedRate.value_times unit (registeredGaussianSlot grade fixed) hp dp (β+0) 0 1,eq]
++  have loss : ((registeredGaussianSlot grade fixed).loss:ℝ) = ((grade+2:ℕ):ℝ) :=
++    NNReal.coe_natCast _
++  unfold weight
++  simp only [ForcingSeedRate.value,loss,add_zero]
++  rw [show -((grade+2:ℕ):ℝ)*(β+η) = -((grade+2:ℕ):ℝ)*β + -((grade+2:ℕ):ℝ)*η by ring,
++    Real.rpow_add hp]
++  ring
++
++#print axioms registered_home_spectral_charge
++#print axioms registered_gaussian_across_bands_spectral
++
++/-- Each charged rectangle contains the direct section at order at
++least J. In the double-depth schedule this pays at least eight J. -/
++theorem registered_home_double_reserve (n r m N : ℕ)
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) :
++    let depth := nativeGridFeedbackDepth n r
++    let J := quarticFeedbackBase m depth 0+3
++    let ℓ := 2*depth+1
++    8*J ≤ registeredPrimaryReserve ids N J (ℓ+1) := by
++  intro depth J ℓ
++  have large : 3 ≤ depth := by
++    by_contra h
++    have bound : ((nativeGridFeedbackDepth n r+1:ℕ):ℝ) ≤ 3 := by
++      change ((depth+1:ℕ):ℝ) ≤ 3
++      exact_mod_cast (show depth + 1 ≤ 3 by omega)
++    have tiny : physicalFeedbackMargin r ≤ (32/10000)*(1/32768:ℝ) :=
++      mul_le_mul_of_nonneg_left (blockExponent_le r) (by norm_num)
++    have upper := mul_le_mul bound tiny (physicalFeedbackMargin_pos r).le (by norm_num)
++    linarith only [upper,(nativeGridFeedbackDepth_spec n r).1]
++  let rect := registeredPrimaryRectangles ids N J (ℓ+1)
++  have each (i : Fin (ℓ+1+1)) : J ≤ (rect i).sup Prod.fst := by
++    let rem := ℓ+1-i.val
++    let t := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J rem
++    have lo : J ≤ t := by
++      have data := registered_primary_orders ids (registeredPrimarySectionSlots ids) N J rem
++      simpa only [Nat.sub_zero,t] using data.1.ge.trans (data.2.1 rem)
++    have mem : (t,t+1) ∈ rect i :=
++      Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++    exact lo.trans (Finset.le_sup (f:=Prod.fst) mem)
++  calc
++    _ ≤ (ℓ+1+1)*J := Nat.mul_le_mul_right J (by unfold ℓ; omega)
++    _ = ∑ _i : Fin (ℓ+1+1), J := by simp [nsmul_eq_mul]
++    _ ≤ _ := Finset.sum_le_sum fun i _ => each i
++
++/-- If the unused second mean can carry the singleton charge, spend
++one depth there. Otherwise keep exactly the original count growth. -/
++def registeredHomeGrowth (i : Fin 2) (depth grade : ℕ) (count source mean : ℝ≥0) : ℝ≥0 :=
++  if count + (source+(depth:ℝ≥0)+((grade+2:ℕ):ℝ≥0)) ≤ mean then
++    (depth:ℝ≥0)
++  else ((i.val+1:ℕ):ℝ≥0)*count
++
++/-- Either the spare two counts suffice or the second mean does.
++The source formula comes from the two ordered Gram products. -/
++theorem registered_home_double_grade (m depth : ℕ) (i : Fin 2) (C src mean : ℝ≥0)
++    (bill : i = 1 →
++      src = C+((m+5+3*depth:ℕ):ℝ≥0) +
++        (2*C+((C+((m+5+3*depth:ℕ):ℝ≥0)+(C+((m+5+3*depth:ℕ):ℝ≥0))) +
++          ((quarticFeedbackBase m depth 0+2:ℕ):ℝ≥0))))
++    (reserve : i = 1 → ((8*(quarticFeedbackBase m depth 0+3):ℕ):ℝ≥0) ≤ mean)
++    {s : ℕ} (steps : s ≤ 2*depth+2) :
++    let g := quarticFeedbackBase m depth i.castSucc
++    let growth := registeredHomeGrowth i depth g C src mean
++    ((s+1:ℕ):ℝ) ≤ (growth:ℝ)+((g+2:ℕ):ℝ) := by
++  intro g growth
++  rcases (show i = 0 ∨ i = 1 by fin_cases i <;> decide) with hi | hi
++  · have enough : s+1 ≤ g+2 := by
++      simp only [g,hi]
++      change s+1 ≤ quarticFeedbackBase m depth 0 + 2
++      rw [(quarticFeedbackBase_values m depth).1]
++      omega
++    exact (Nat.cast_le.mpr enough).trans (le_add_of_nonneg_left growth.property)
++  have gEq : g = m+(depth+1) := by
++    unfold g
++    rw [hi]
++    exact (quarticFeedbackBase_values m depth).2.1
++  have amount := reserve hi
++  have receipt := bill hi
++  have full : (depth:ℝ≥0) ≤ growth := by
++    unfold growth registeredHomeGrowth
++    split
++    · exact le_rfl
++    · rename_i no
++      have short : mean < C+(src+(depth:ℝ≥0)+((g+2:ℕ):ℝ≥0)) := lt_of_not_ge no
++      rw [hi]
++      change (depth:ℝ≥0) ≤ ((2:ℕ):ℝ≥0)*C
++      rw [receipt,gEq,(quarticFeedbackBase_values m depth).1] at short
++      rw [(quarticFeedbackBase_values m depth).1] at amount
++      have high : ((8*(m+2*(depth+1)+3):ℕ):ℝ) ≤ (mean:ℝ) := by exact_mod_cast amount
++      have low := NNReal.coe_le_coe.mpr short.le
++      apply NNReal.coe_le_coe.mp
++      push_cast at low high ⊢
++      linarith only [low,high,Nat.cast_nonneg (α:=ℝ) m]
++  have enough : s+1 ≤ depth+(g+2) := by omega
++  have order : ((s+1:ℕ):ℝ) ≤ (depth:ℝ)+((g+2:ℕ):ℝ) := by exact_mod_cast enough
++  have lifted : (depth:ℝ) ≤ (growth:ℝ) := by exact_mod_cast full
++  exact order.trans (add_le_add lifted le_rfl)
++
++#print axioms registered_home_double_reserve
++#print axioms registered_home_double_grade
++
++theorem registered_home_double_allowance
++    {k : ℕ} (par : PhysicalFeedbackParameters n k) (grade : ℕ)
++    (growth : ℝ≥0) (s : ℕ)
++    (room : ((s+1:ℕ):ℝ) ≤ (growth:ℝ)+((grade+2:ℕ):ℝ))
++    (a H₀ prod C : ℝ) (hp : 0 < a) (small : a ≤ 1) (hn : 0 ≤ H₀) (hc : 0 ≤ C)
++    (paid : prod*(a^(-par.η))^s ≤ H₀*a^(-(((s+1:ℕ):ℝ)*par.η)))
++    (A D₀ μ H axis p profile source seed fixed : ℝ)
++    (ha : 0 ≤ A) (hd : 0 ≤ D₀) (hh : 0 ≤ H) (hx : 0 ≤ axis) (hf : 0 ≤ p)
++    (nn : 0 ≤ source) (hs : 0 ≤ seed)
++    (cost : profile ≤ C*(prod*(a^(-par.η))^s)) :
++    registeredGaussianUnit (grade+2) A D₀ μ H axis p (C*H₀) source ≤ fixed →
++    seed*registeredGaussianUnit (grade+2) A D₀ μ H axis p profile source ≤
++      seed*a^(-(growth:ℝ)*(par.β+par.η))*a^(-((grade+2:ℕ):ℝ)*par.η)*fixed := by
++  intro quote
++  let factor := a^(-(growth:ℝ)*(par.β+par.η))*a^(-((grade+2:ℕ):ℝ)*par.η)
++  have wide : 1 ≤ factor := by
++    unfold factor
++    rw [← Real.rpow_add hp,← Real.rpow_zero a]
++    apply Real.rpow_le_rpow_of_exponent_ge hp small
++    exact add_nonpos (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr growth.property)
++      (add_nonneg par.beta_pos.le par.eta_pos.le))
++      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Nat.cast_nonneg _)) par.eta_pos.le)
++  have charged := registered_home_spectral_charge (grade:=grade) (s:=s) hp small hn par.beta_pos.le par.eta_pos.le
++    growth.property room paid
++  have priced : profile ≤ factor*(C*H₀) :=
++    (cost.trans (mul_le_mul_of_nonneg_left charged hc)).trans_eq (by unfold factor; ring)
++  exact (registered_home_unit_growth (grade+2) A D₀ μ H axis p profile source (C*H₀)
++    seed factor fixed ha hd hh hx hf nn hs wide priced quote).trans_eq (by unfold factor; ring)
++
++#print axioms registered_home_double_allowance
++
+ end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+ end
+ 
+@@ -81512,6 +81683,283 @@ theorem RegisteredSplitStage.mixed_harmonic_book
+       fun t ht z hz => second.budget.2.2 t (ht.trans below) z hz⟩
+ 
+ #print axioms RegisteredSplitStage.mixed_harmonic_book
++
++set_option maxHeartbeats 18000000 in
++/-- Compute the cubic incoming loss by retaining both ordered terms
++of the folded Gram rate and the full returned quadratic rate. -/
++theorem registered_cubic_incoming_loss
++    (zero : (rawCost.mean 0).loss = 0) :
++    let C := (Q).primaryCount.loss
++    let p := (Q).primary.loss
++    ((book).1 1).positiveRate.loss =
++      p+(2*C+((p+p)+((grade 0+2:ℕ):ℝ≥0))) := by
++  intro C p
++  let w := (prepaidGridReturn (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
++    j β basis (R 0) (grade 0) d ((Q).det 0)).2
++  have cost : w.loss = ((grade 0+2:ℕ):ℝ≥0) :=
++    (prepaidGridReturn_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
++      j β basis (R 0) (grade 0) d ((Q).det 0)).2
++  have quadratic : ((book).2 1).loss = 2*C+((p+p)+((grade 0+2:ℕ):ℝ≥0)) := by
++    change max (rawCost.mean 0).loss
++      ((0+((2:ℕ):ℝ≥0)*C) + (0 + ((0+0+max (0+p+p) (0+p+p))+w.loss))) = _
++    have nn (x : ℝ≥0) : max 0 x = x := max_eq_right bot_le
++    simp only [zero,cost,max_self,zero_add,nn,show ((2:ℕ):ℝ≥0) = (2:ℝ≥0) by norm_num]
++  rw [← quadratic]
++  let t := ((book).2 1).loss
++  change 0+0+max (max (0+p+t) (0+t+p)) (max (0+p+t) (0+t+p)) = p+t
++  simp only [zero_add,add_comm t p,max_self]
++
++open Coefficients.FlagStarRows.SmallPaths in
++set_option maxHeartbeats 18000000 in
++theorem registered_double_window_growth
++    (zero : (rawCost.mean 0).loss = 0)
++    (primary : rawCost.primary.loss = rawCost.primaryCount.loss +
++      ((quarticFeedbackOrder m d:ℕ):ℝ≥0))
++    (reserve : ((8*(grade 0+3):ℕ):ℝ≥0) ≤ (rawCost.mean 1).loss)
++    (t : Fin 2) {s : ℕ} (steps : s ≤ 2*d+2) :
++    let g := grade t.castSucc
++    let growth := registeredHomeGrowth t d g (Q).primaryCount.loss
++      ((book).1 t.castSucc).positiveRate.loss (rawCost.mean t).loss
++    ((s+1:ℕ):ℝ) ≤ (growth:ℝ)+((g+2:ℕ):ℝ) := by
++  refine registered_home_double_grade m d t (Q).primaryCount.loss
++    ((book).1 t.castSucc).positiveRate.loss (rawCost.mean t).loss ?_ ?_ steps
++  · intro h
++    subst t
++    have read := registered_cubic_incoming_loss (q:=q) j β basis site r m rawRates rawCost zero
++    change (Q).primary.loss = (Q).primaryCount.loss + ((m+5+3*d:ℕ):ℝ≥0) at primary
++    rw [← primary]
++    exact read
++  · intro h
++    subst t
++    exact reserve
++
++open Coefficients.FlagStarRows.SmallPaths in
++set_option maxHeartbeats 18000000 in
++/-- This alternative growth uses only the maximum already in the
++cubic velocity loss. The coefficient remains unchanged. -/
++theorem registered_home_double_fee (factor fixed : ℝ≥0) :
++    let growth := registeredHomeGrowth i d (grade i.castSucc) (Q).primaryCount.loss
++      (sourceFee).loss (rawCost.mean i).loss
++    let count := (ForcingSeedRate.fixed factor).times (Q).primaryCount
++    let rate := ((sourceFee).times ⟨1,growth⟩).times (registeredGaussianSlot (grade i.castSucc) fixed)
++    let combined := (count.times rate).plus mixedFee
++    let fee := (rawCost.mean i).plus ((ForcingSeedRate.fixed ((Q).chart i)).times combined)
++    fee.loss ≤ ((book).2 i.succ).loss := by
++  intro growth count rate combined fee
++  let full := (prepaidGridReturn (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
++    j β basis (R i.castSucc) (grade i.castSucc) d ((Q).det i.castSucc)).2
++  let chart := ForcingSeedRate.fixed ((Q).chart i)
++  let before := mixedActiveSeedRate (i.val+2) (Q).primaryCount cuts (chart.times ((sourceFee).times full))
++  have old : (book).2 i.succ = (rawCost.mean i).plus before := by fin_cases i <;> rfl
++  have priced := (prepaidGridReturn_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
++    j β basis (R i.castSucc) (grade i.castSucc) indexDepth ((Q).det i.castSucc)).2
++  have eq : (slot).loss = full.loss := priced.trans
++    (prepaidGridReturn_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
++      j β basis (R i.castSucc) (grade i.castSucc) d ((Q).det i.castSucc)).2.symm
++  let head := (cuts).loss+((i.val+2:ℕ):ℝ≥0)*(Q).primaryCount.loss
++  have prior : (mixedFee).loss = before.loss := by
++    change head + ((sourceFee).loss + (slot).loss) =
++      head + (0 + ((sourceFee).loss + full.loss))
++    simp only [eq,zero_add]
++  rw [old]
++  change max (rawCost.mean i).loss (0+max (count.times rate).loss (mixedFee).loss) ≤
++    max (rawCost.mean i).loss before.loss
++  rw [zero_add,← prior]
++  refine max_le (le_max_left _ _) (max_le ?_ (le_max_right _ _))
++  by_cases h : (Q).primaryCount.loss +
++      ((sourceFee).loss + (d:ℝ≥0) + ((grade i.castSucc+2:ℕ):ℝ≥0)) ≤ (rawCost.mean i).loss
++  · apply le_trans _ (le_max_left _ _)
++    change 0+(Q).primaryCount.loss +
++      ((sourceFee).loss+growth+((grade i.castSucc+2:ℕ):ℝ≥0)) ≤ (rawCost.mean i).loss
++    unfold growth registeredHomeGrowth
++    rw [zero_add,if_pos h]
++    exact h
++  · apply le_trans _ (le_max_right _ _)
++    apply (registered_gaussian_loss_iff (q:=q) (j:=j) (β:=β) (basis:=basis)
++      (site:=site) (r:=r) (m:=m) (rawRates:=rawRates) (rawCost:=rawCost) (i:=i) factor rate).2
++    change (sourceFee).loss+growth+((grade i.castSucc+2:ℕ):ℝ≥0) ≤ _
++    unfold growth registeredHomeGrowth
++    rw [if_neg h,add_right_comm]
++
++#print axioms registered_cubic_incoming_loss
++#print axioms registered_double_window_growth
++#print axioms registered_home_double_fee
++
++open Coefficients.FlagStarRows.SmallPaths in
++set_option maxHeartbeats 25000000 in
++/-- The two actual schedules, before and after the first coefficient
++increase. The reserve is fixed before either price table is read. -/
++theorem registered_actual_double_window_growth
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N : ℕ)
++    (det : Fin 3 → Pos) (dim : ℕ) (power : Pos)
++    (count slots : ℕ) (pre : ℝ) (mass intensity shape frequency bump : ℝ≥0) :
++    let geo : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
++    let reserve := registeredPrimaryReserve ids N (grade 0+3) (2*d+1+1)
++    let base := registeredReservedSeed det reserve
++    let raw := registeredPhysicalAtomsFrom geo r m count slots base dim power pre
++      mass intensity shape frequency
++    let actual := registeredFirstMovement raw
++    ∀ late : Bool,
++      let K := if late then actual.registeredSplitReserve 0 bump else actual
++      let prices := K.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
++      let prior := prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m d R prices
++        (nativeGridCountRate «ι» n)
++      ∀ t : Fin 2, ∀ s ≤ 2*d+2,
++        let g := grade t.castSucc
++        let growth := registeredHomeGrowth t d g prices.primaryCount.loss
++          (prior.1 t.castSucc).positiveRate.loss (K.mean t).loss
++        ((s+1:ℕ):ℝ) ≤ (growth:ℝ)+((g+2:ℕ):ℝ) := by
++  intro geo reserve base raw actual late K prices prior t s hs
++  have cap : ((8*(grade 0+3):ℕ):ℝ≥0) ≤ (base.mean 1).loss := by
++    unfold base
++    rw [registered_reserved_seed_loss]
++    exact Nat.cast_le.mpr (registered_home_double_reserve n r m N ids)
++  refine registered_double_window_growth (q:=q) j β basis site r m rawRates K ?_ ?_ ?_ t hs
++  · cases late <;> rfl
++  · cases late <;> rfl
++  · cases late <;> exact cap
++
++#print axioms registered_actual_double_window_growth
++
++open Coefficients.FlagStarRows.SmallPaths in
++set_option maxHeartbeats 72000000 in
++/-- Use the unused spectral component of the band price at the two
++actual home widths. All coefficients, losses, earlier velocities and
++the final observation are those of the original split purchase. -/
++theorem RegisteredSplitStage.mixed_harmonic_book_double
++    (shape : Cut → Row → Word)
++    (blank : ∀ a, many a → (R i.castSucc).words j β basis
++      ({(baseAt shape a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
++      site.G site.slope site.amplitude entryOrder)
++    (outer : ∀ a, many a → (baseAt shape a).domain ∩ tsupport (maskAt a) ⊆ (baseAt shape a).outerBody)
++    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt shape a).outerBody ⊆
++      site.window ((G).origin (cell a)))
++    (bands : ∀ a, many a → (baseAt shape a).exponent = coarse ∨ (baseAt shape a).exponent = fine)
++    (rows : ∀ a, many a →
++      let D₀ := entryAt shape a
++      let e := site.chart D₀.source
++      let T := tab D₀.source
++      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
++      ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed*(slot).value site.amplitude site.δ 0 1 ∧
++        ∀ N ≤ grade i.castSucc+2, ∀ v : Pos,
++          let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)))^N*f
++          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
++          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee)
++    (fixed : Fin 2 → ℝ≥0) (width : site.exponent = fine)
++    (cover : MixedPrimaryCover L U)
++    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave G cover)
++    (overlap : ∀ x, ((G).partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n)
++    (charged : cover.countRate ≤ (Q).primaryCount.coefficient)
++    (loss : (cover.loss:ℝ) ≤ ((Q).primaryCount.loss:ℝ)*τ)
++    (origin : «ι» → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
++    (unique : Injective (fun c => ((G).origin c,idx c)))
++    (sourceBody : ∀ c, (G).body c =
++      site.chart ((G).origin c) '' tsupport ((G).partition c))
++    (W : Cut → Set M) (domain samples : Cut → Set X)
++    (geometry : ∀ c, (tsupport ((G).partition c)).Nonempty →
++      let e := site.chart ((G).origin c)
++      IsOpen (domain c) ∧ samples c ⊆ domain c ∧ domain c ⊆ e.target ∧
++      e.symm '' samples c ⊆ site.window ((G).origin c) ∧
++      W c ⊆ e.symm '' samples c ∧ samples c ⊆ Metric.closedBall
++        (nativeGridCenter (origin ((G).origin c)) mesh (idx c)) (materialGridRadius n mesh))
++    (home : ∀ a, single a →
++      let c := cell a
++      let growth := registeredHomeGrowth i d (grade i.castSucc) (Q).primaryCount.loss (sourceFee).loss (rawCost.mean i).loss
++      let seed := (sourceFee).value site.amplitude site.δ τ i.val
++      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ W c ∧
++      RegisteredHarmonicPairJet L (grade i.castSucc) coarse fine
++        (seed*site.amplitude^(-(growth:ℝ)*τ)*
++          site.amplitude^(-((grade i.castSucc+2:ℕ):ℝ)*(P).η)*(fixed i:ℝ))
++        ((G).origin c) (domain c) (samples c) (label a) (A.modes a)) :
++    let fee := coarseFees fixed i
++    let old := (book).2 i.succ
++    let extra := ((fee.coefficient:ℝ) - (old.coefficient:ℝ)).toNNReal
++    let K := rawCost.registeredSplitReserve i extra
++    let bought := K.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
++    let later := prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j β basis m d R bought
++      (nativeGridCountRate «ι» n)
++    nativeGridFeedbackParameters (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
++      j β basis r m R bought (nativeGridCountRate «ι» n) = P ∧
++    (∀ a : Fin 3, a < i.succ → later.2 a = (book).2 a) ∧
++    (later.2 i.succ).coefficient = old.coefficient+extra ∧
++    (later.2 i.succ).loss = old.loss ∧
++    ∀ k : Fin 3, i.castSucc < k →
++    let N := order k
++    ∀ y : ℝ, (y = coarse ∨ y = fine) →
++    let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
++    ∀ b z, z ∈ site.obs b →
++      (L).observedVelocityWindow Out b N v (later.2 i.succ) τ (i.val+1) z := by
++  intro fee old extra K bought later
++  have active (a : Index) : (tsupport ((G).partition (cell a))).Nonempty := by
++    have selected : label a ∈ (G).labels (cell a) := (mixedGridIndex (G).labels a).2.property
++    unfold RegisteredGridSpectrum.labels at selected
++    obtain ⟨_,_,_,z,hz,_⟩ := selectedReturnWordSet_spec selected
++    rw [sourceBody] at hz
++    obtain ⟨x,hx,_⟩ := hz
++    exact ⟨x,hx⟩
++  let growth := registeredHomeGrowth i d (grade i.castSucc) (Q).primaryCount.loss (sourceFee).loss (rawCost.mean i).loss
++  let factor : ℝ≥0 := ⟨8*((Fintype.card «ι»:ℝ)*(2*(Real.sqrt (n:ℝ)+1)+5)^n),by positivity⟩
++  let count := (ForcingSeedRate.fixed factor).times (Q).primaryCount
++  let rate := ((sourceFee).times ⟨1,growth⟩).times (registeredGaussianSlot (grade i.castSucc) (fixed i))
++  let combined := (count.times rate).plus mixedFee
++  let joint := (rawCost.mean i).plus ((ForcingSeedRate.fixed ((Q).chart i)).times combined)
++  have purchased := registered_split_observer_reserve (q:=q) j β basis site phase wave r m
++    rawRates rawCost i joint
++  refine ⟨purchased.1,purchased.2.1,purchased.2.2.1,purchased.2.2.2.1,?_⟩
++  intro k laterK N y kind v b z hz
++  let seed := (sourceFee).value site.amplitude site.δ τ i.val
++  let source := fun a : Index => (G).origin (cell a)
++  let body := fun a : Index => samples (cell a)
++  have leFee : joint.loss ≤ ((book).2 i.succ).loss :=
++    registered_home_double_fee (q:=q) (i:=i) j β basis site r m rawRates rawCost factor (fixed i)
++  apply purchased.2.2.2.2 leFee Out b N v (i.val+1) z
++  let p := (site.chart b).symm z
++  let cells := Finset.univ.filter (fun c : Cut => (tsupport ((G).partition c)).Nonempty ∧
++    site.chart ((G).origin c) p ∈ Metric.closedBall
++      (nativeGridCenter (origin ((G).origin c)) mesh (idx c)) (materialGridRadius n mesh))
++  have placed (a : Index) (_ : single a)
++      (hit : p ∈ (site.chart (source a)).symm '' body a) : cell a ∈ cells :=
++    Finset.mem_filter.mpr ⟨Finset.mem_univ _,active a,by
++      obtain ⟨_,sub,target,_,_,ball⟩ := geometry _ (active a)
++      obtain ⟨t,ht,eq⟩ := hit
++      have he : site.chart ((G).origin (cell a)) p = t :=
++        (congrArg (fun u => site.chart ((G).origin (cell a)) u) eq.symm).trans
++          ((site.chart ((G).origin (cell a))).right_inv (target (sub ht)))
++      rw [he]
++      exact ball ht⟩
++  have cellPrice := RegisteredSplitStage.harmonic_return_cells j β basis site phase wave r m rawRates rawCost
++    A cover rooms charged loss origin mesh idx unique p cells (fun _ hc => (Finset.mem_filter.mp hc).2)
++  have below : N ≤ grade i.castSucc+2 := quarticFeedback_earlier_order m d i.castSucc k laterK
++  refine RegisteredSplitStage.observed_from_mixed_slots j β basis site phase wave r m rawRates rawCost
++    A shape blank outer inside bands rows cover rooms overlap charged loss k laterK y kind b z hz
++      (fun a => (G).origin (cell a)) (fun a => domain (cell a))
++      (fun a => samples (cell a)) (fun a => samples (cell a))
++      (fun a _ => by
++        obtain ⟨op,sub,target,contained,_,_⟩ := geometry _ (active a)
++        exact ⟨op,Subset.rfl,sub,target,contained⟩)
++      (fun a ha => (home a ha).1.trans (geometry _ (active a)).2.2.2.2.1)
++      count rate cells placed cellPrice ?_
++  · intro a ha
++    obtain ⟨x,u,f,band,span,first,second,bound⟩ := (home a ha).2
++    have inside : site.δ ≤ site.amplitude^x := by
++      change site.amplitude^site.exponent ≤ site.amplitude^x
++      apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
++      rw [width]
++      rcases band with h | h
++      · rw [h]
++        linarith only [(P).beta_pos]
++      · exact h.le
++    have dp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
++    have paid : (sourceFee).Pays site.amplitude site.δ τ i.val seed :=
++      ⟨(sourceFee).value_nonneg site.positive.le dp.le _ _,le_rfl⟩
++    exact ⟨_,⟨first.change_width (v:=v) below Subset.rfl Subset.rfl,
++      second.change_width (v:=v) below Subset.rfl Subset.rfl⟩,
++      registered_gaussian_across_bands_spectral (e:=coarse) (x:=x) (y:=y) (β:=(P).β) (η:=(P).η)
++        site.positive site.small dp (P).beta_pos.le (P).eta_pos.le band kind
++        inside u.property span _ (fixed i) below (paid.registered_growth site.positive dp growth)
++        first.budget.2.1 bound⟩
++
++#print axioms RegisteredSplitStage.mixed_harmonic_book_double
+ end MixedGridChargedReturn
+ 
+ section SequentialReturn
