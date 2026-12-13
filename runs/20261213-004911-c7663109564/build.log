@@ -1,0 +1,79 @@
+$ lake build CriticalEmbedding.NewBatch01.SchurScaling.Checks
+[exit=0 duration=9.75s]
+⚠ [2495/2498] Replayed Upgrade.RankQSchur
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean:34:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQRangeSection_spec`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:68:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:76:4: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: src/Upgrade/Upgrade/RankQSchur.lean:80:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:88:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockA_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:91:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:94:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockM_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:97:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2496/2498] Built CriticalEmbedding.NewBatch01.SchurScaling.Basic (3.2s)
+✔ [2497/2498] Built CriticalEmbedding.NewBatch01.SchurScaling.All (1.9s)
+ℹ [2498/2498] Built CriticalEmbedding.NewBatch01.SchurScaling.Checks (2.1s)
+info: CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean:7:0: @rankQSchur_smul_and_pivot_iff : ∀ {S : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] (B₀ C : S →L[ℝ] W) {a : ℝ},
+  a ≠ 0 →
+    ((GlobalEmbedding.Upgrade.rankQBlockA B₀ (a • C)).IsInvertible ↔
+        (GlobalEmbedding.Upgrade.rankQBlockA B₀ C).IsInvertible) ∧
+      GlobalEmbedding.Upgrade.rankQSchur B₀ (a • C) = a • GlobalEmbedding.Upgrade.rankQSchur B₀ C
+info: CriticalEmbedding/NewBatch01/SchurScaling/Checks.lean:8:0: 'CriticalEmbedding.NewBatch01.rankQSchur_smul_and_pivot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2498 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.53s]
+@CriticalEmbedding.NewBatch01.rankQSchur_smul_and_pivot_iff : ∀ {S : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] (B₀ C : S →L[ℝ] W) {a : ℝ},
+  a ≠ 0 →
+    ((GlobalEmbedding.Upgrade.rankQBlockA B₀ (a • C)).IsInvertible ↔
+        (GlobalEmbedding.Upgrade.rankQBlockA B₀ C).IsInvertible) ∧
+      GlobalEmbedding.Upgrade.rankQSchur B₀ (a • C) = a • GlobalEmbedding.Upgrade.rankQSchur B₀ C
+'CriticalEmbedding.NewBatch01.rankQSchur_smul_and_pivot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
