@@ -41980,6 +41980,277 @@ theorem registered_gauge_two_band_necessary {I : Type*} [Fintype I]
 
 end GaugeMeanPlacement
 
+section GaugeGridJets
+
+/-- Restrict a fee to active points of the actual signed difference. -/
+private theorem gaugeLiveJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (m : ℕ) (v : Pos) (Z O : Set X) (f : X → V)
+    (cp : IsCompact Z) (op : IsOpen O) (sub : Z ⊆ O) (smooth : ContDiffOn ℝ ∞ f O) :
+    ForcingJet m v O Z f (registeredWindowCost m v (Z ∩ tsupport f) f) := by
+  have h := (registered_window_jet m v (Z ∩ tsupport f) O f
+    (cp.inter_right (isClosed_tsupport _)) op (inter_subset_left.trans sub) smooth).1
+  refine ⟨smooth,h.budget.1,h.budget.2.1,?_⟩
+  intro k hk z hz
+  by_cases live : z ∈ tsupport f
+  · exact h.budget.2.2 k hk z ⟨hz,live⟩
+  have dead : f =ᶠ[𝓝 z] fun _ => (0:V) := notMem_tsupport_iff_eventuallyEq.mp live
+  rw [(dead.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+  exact h.budget.2.1
+
+/-- One angular list is charged against differences at its own nodes,
+with the same positive masses. No absolute value is taken on either
+uncorrected tensor separately. -/
+theorem registered_gauge_angular_jet {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ}
+    (Q : OriginalAngularAtoms ν) (F G : GlobalSamplingPrimary Θ n M)
+    (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
+    (m : ℕ) (v : Pos) (Z : Set X) (cp : IsCompact Z) (sub : Z ⊆ ob.target) :
+    let diff := fun a => F.chartMean ob (Q.point a) - G.chartMean ob (Q.point a)
+    ForcingJet m v ob.target Z (Q.diagonal F ob - Q.diagonal G ob)
+      (∑ a, Q.weight a * registeredWindowCost m v (Z ∩ tsupport (diff a)) (diff a)) := by
+  intro diff
+  have h (a : Fin Q.count) := gaugeLiveJet m v Z ob.target (diff a) cp ob.open_target sub
+    ((F.chartMean_smooth ob maximal (Q.point a)).sub (G.chartMean_smooth ob maximal (Q.point a)))
+  have each (a : Fin Q.count) : ForcingJet m v ob.target Z (Q.weight a • diff a)
+      (Q.weight a * registeredWindowCost m v (Z ∩ tsupport (diff a)) (diff a)) := by
+    simpa only [abs_of_pos (Q.positive a)] using ForcingJet.scale ob.open_target sub (Q.weight a) (h a)
+  refine ForcingJet.congr ob.open_target sub (ForcingJet.sum ob.open_target sub Finset.univ
+    (fun a => Q.weight a • diff a)
+    (fun a => Q.weight a * registeredWindowCost m v (Z ∩ tsupport (diff a)) (diff a))
+    (fun a _ => each a)) ?_
+  intro y _
+  simp only [Pi.sub_apply, OriginalAngularAtoms.diagonal_eq_read, OriginalAngularAtoms.read,
+    Pi.smul_apply, diff, smul_sub, Finset.sum_sub_distrib]
+
+set_option maxHeartbeats 8000000 in
+theorem ReachedGaussianPartition.registered_gauge_grid_jet (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (frozen prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
+    (m : ℕ) (v : Pos) (Z : Set X) (cp : IsCompact Z) (sub : Z ⊆ ob.target) :
+    let T := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms frozen)
+      (E₀.registeredGridTensor R order step atoms prim)
+    let diff := fun i l a => (frozen i l).chartMean ob ((atoms i l).point a) -
+      (prim i l).chartMean ob ((atoms i l).point a)
+    ForcingJet m v ob.target Z (chartTensorField ob T.val)
+      (∑ i : ↥E₀.labels, ∑ l, ∑ a, (atoms i l).weight a *
+        registeredWindowCost m v (Z ∩ tsupport (diff i l a)) (diff i l a)) := by
+  intro T diff
+  let fee := fun i l => ∑ a, (atoms i l).weight a *
+    registeredWindowCost m v (Z ∩ tsupport (diff i l a)) (diff i l a)
+  let term := fun i l => (atoms i l).diagonal (frozen i l) ob - (atoms i l).diagonal (prim i l) ob
+  have each (i : ↥E₀.labels) := ForcingJet.sum ob.open_target sub Finset.univ (term i) (fee i)
+    (fun l _ => registered_gauge_angular_jet (atoms i l) (frozen i l) (prim i l) ob maximal m v Z cp sub)
+  refine ForcingJet.congr ob.open_target sub (ForcingJet.sum ob.open_target sub Finset.univ
+    (fun i y => ∑ l, term i l y) (fun i => ∑ l, fee i l) (fun i _ => each i)) ?_
+  intro y _
+  change chartTensorField ob ((E₀.registeredGridTensor R order step atoms frozen).val -
+    (E₀.registeredGridTensor R order step atoms prim).val) y = _
+  rw [chartTensorField_sub, E₀.registered_grid_tensor_chart R order step atoms frozen ob,
+    E₀.registered_grid_tensor_chart R order step atoms prim ob]
+  simp only [term, Pi.sub_apply, Finset.sum_sub_distrib]
+
+
+private theorem gaugeSingleFee {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (m : ℕ) (v : Pos) (z : X) (f : X → V) :
+    registeredWindowCost m v ({z} ∩ tsupport f) f =
+      if z ∈ tsupport f then registeredWindowCost m v {z} f else 0 := by
+  by_cases live : z ∈ tsupport f
+  · rw [if_pos live,inter_eq_left.mpr (singleton_subset_iff.mpr live)]
+  have disjoint : ({z} : Set X) ∩ tsupport f = ∅ := by
+    refine Set.Subset.antisymm ?_ (Set.empty_subset _)
+    intro y hy
+    have eq : y = z := Set.mem_singleton_iff.mp hy.1
+    exact (live (eq ▸ hy.2)).elim
+  rw [if_neg live,disjoint]
+  simp [registeredWindowCost]
+
+set_option maxHeartbeats 10000000 in
+/-- A pointwise alternative to summing all suprema over a room. Every
+inactive angular node contributes exactly zero, for every derivative. -/
+theorem ReachedGaussianPartition.registered_gauge_grid_live (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (frozen prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
+    (m : ℕ) (v : Pos) (z : X) (hz : z ∈ ob.target) :
+    let T := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms frozen)
+      (E₀.registeredGridTensor R order step atoms prim)
+    let diff := fun i l a => (frozen i l).chartMean ob ((atoms i l).point a) -
+      (prim i l).chartMean ob ((atoms i l).point a)
+    ∀ k ≤ m, (v:ℝ)^k * ‖iteratedFDeriv ℝ k (chartTensorField ob T.val) z‖ ≤
+      ∑ i : ↥E₀.labels, ∑ l, ∑ a, (atoms i l).weight a *
+        (if z ∈ tsupport (diff i l a) then registeredWindowCost m v {z} (diff i l a) else 0) := by
+  intro T diff k hk
+  have h := E₀.registered_gauge_grid_jet R order step atoms frozen prim ob maximal m v
+    {z} isCompact_singleton (singleton_subset_iff.mpr hz)
+  simpa only [gaugeSingleFee] using h.budget.2.2 k hk z (mem_singleton z)
+
+set_option maxHeartbeats 10000000 in
+/-- The same signed tensor is read on all original rooms, including their
+full active domains. Each room charges only its own closed set. -/
+theorem ReachedGaussianPartition.registered_gauge_read_jet (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (frozen prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M) (m : ℕ) (v : Pos) :
+    let T := registeredGaugeDelta (E₀.registeredGridTensor R order step atoms frozen)
+      (E₀.registeredGridTensor R order step atoms prim)
+    let fee := fun i : ↥E₀.labels =>
+      let ob := site.chart (owner i.val)
+      let Z := closure (E₀.equation R i).domain
+      let diff := fun j l a => (frozen j l).chartMean ob ((atoms j l).point a) -
+        (prim j l).chartMean ob ((atoms j l).point a)
+      ∑ j : ↥E₀.labels, ∑ l, ∑ a, (atoms j l).weight a *
+        registeredWindowCost m v (Z ∩ tsupport (diff j l a)) (diff j l a)
+    ∃ H₁ : ReachedGaussianTarget R E₀, H₁.tensorField = T ∧
+      ∀ i : ↥E₀.labels, let N := E₀.equation R i
+      ForcingJet m v N.domain N.domain (H₁.chartRead i)
+        (‖integerFeedbackStressRead N.stress‖ * fee i) := by
+  intro T fee
+  have smooth (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M) :
+      ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target :=
+    (E₀.registered_gauge_grid_jet R order step atoms frozen prim ob maximal m v ∅
+      isCompact_empty (empty_subset _)).smooth
+  let H₁ := E₀.readTarget R T smooth
+  refine ⟨H₁,rfl,?_⟩
+  intro i N
+  let e := site.chart (owner i.val)
+  have valid : closure N.domain ⊆ e.target := by
+    intro z hz
+    have live : z ∈ tsupport (R i.val).ground.gate :=
+      subset_tsupport _ (((R i.val).ground.plateau z hz).eq_of_nhds.trans_ne one_ne_zero)
+    exact (R i.val).normal.inside ((R i.val).packet.inDomain ((R i.val).ground.gateSupport live))
+  have maxe : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val))
+      (site.center (owner i.val)) site.scale
+  have base := E₀.registered_gauge_grid_jet R order step atoms frozen prim e maxe m v
+    (closure N.domain) (R i.val).ground.compactCenter valid
+  have raw : ForcingJet m v N.domain N.domain (chartTensorField e T.val) (fee i) :=
+    ⟨base.smooth.mono N.inside, (base.smooth.mono N.inside).of_le (by simp), base.budget.2.1,
+      fun k hk z hz => base.budget.2.2 k hk z (subset_closure hz)⟩
+  refine ForcingJet.congr N.openDomain Subset.rfl
+    (ForcingJet.linear N.openDomain Subset.rfl (integerFeedbackStressRead N.stress) raw) ?_
+  intro z hz
+  rw [H₁.same i hz, N.readGlobalMeanTensor_eq_fixedStressRead] <;> rfl
+
+#print axioms ReachedGaussianPartition.registered_gauge_read_jet
+
+/-- Use the actual buffered operator of this installation at grade zero
+on the signed grade-one selected intensities. -/
+def ReachedGaussianTarget.registeredGaugeLeading (H₁ : ReachedGaussianTarget R E₀)
+    (order : ℕ) (i : ↥E₀.labels) : X → StrongDual ℝ S :=
+  (buffered_spatial_operator (E₀.gaussian R order i) (E₀.energy R order i)
+    (H₁.intensities R E₀ 1 0 i) 0 (R i.val).ground.compactCenter
+    (H₁.coefficient R E₀ order 1 0 i) (H₁.thick R E₀ order 1 0 i)).choose
+
+def ReachedGaussianTarget.registeredGaugeForcePrice (H₁ : ReachedGaussianTarget R E₀)
+    (order m : ℕ) (i : ↥E₀.labels) (v : Pos) (D : ℝ) : ℝ :=
+  let Z := closure (E₀.equation R i).domain
+  let mask := materialChartPart (site.chart (owner i.val)) (E₀.part i)
+  let lead := H₁.registeredGaugeLeading R E₀ order i
+  (2:ℝ)^m * registeredWindowCost m v Z mask *
+    (D + registeredWindowCost m v Z lead)
+
+set_option maxHeartbeats 10000000 in
+theorem ReachedGaussianTarget.registered_gauge_forcing (H₁ : ReachedGaussianTarget R E₀)
+    (order m : ℕ) (i : ↥E₀.labels) (v : Pos) (D : ℝ) :
+    let N := E₀.equation R i
+    let e := site.chart (owner i.val)
+    let δ₀ := N.materialMeanDifference (E₀.cover R i) (E₀.table R order i) H₁.tensorField 0 0
+    ForcingJet m v N.domain N.domain (H₁.chartRead i) D →
+    ForcingJet m v N.domain N.domain (fun z => -(E₀.part i (e.symm z) • δ₀ z))
+      (H₁.registeredGaugeForcePrice R E₀ order m i v D) := by
+  intro N e δ₀ read
+  let A := E₀.cover R i
+  let tab := E₀.table R order i
+  let H := fun p : N.domain => N.readGlobalMeanTensor H₁.tensorField p.val
+  let lead := H₁.registeredGaugeLeading R E₀ order i
+  let mask := materialChartPart e (E₀.part i)
+  have buffered : ContDiff ℝ ∞ lead ∧ ∀ z : N.domain, lead z.val =
+      tab.operator 0 (H₁.intensities R E₀ 1 0 i) z :=
+    (buffered_spatial_operator (E₀.gaussian R order i) (E₀.energy R order i)
+      (H₁.intensities R E₀ 1 0 i) 0 (R i.val).ground.compactCenter
+      (H₁.coefficient R E₀ order 1 0 i) (H₁.thick R E₀ order 1 0 i)).choose_spec
+  have pay {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (f : X → V)
+      (reg : ContDiff ℝ ∞ f) :
+      ForcingJet m v N.domain N.domain f (registeredWindowCost m v (closure N.domain) f) := by
+    have bought := (registered_window_jet m v (closure N.domain) univ f
+      (R i.val).ground.compactCenter isOpen_univ (subset_univ _) reg.contDiffOn).1
+    exact ⟨reg.contDiffOn,reg.contDiffOn.of_le (by simp),bought.budget.2.1,
+      fun k hk z hz => bought.budget.2.2 k hk z (subset_closure hz)⟩
+  have middle := ForcingJet.sub N.openDomain Subset.rfl read (pay lead buffered.1)
+  refine ForcingJet.congr N.openDomain Subset.rfl
+    (ForcingJet.product N.openDomain Subset.rfl (pay mask (E₀.charts i).1) middle) ?_
+  intro z hz
+  let p : N.domain := ⟨z,hz⟩
+  have selected : H₁.intensities R E₀ 1 0 i = fitMeanField A 0 0 H := by
+    funext x u j
+    change (A x).selected 1 0 _ u j = (A x).selected 0 0 _ u j
+    simp [PhysicalMeanCover.selected]
+  have difference : δ₀ z = lead z - H₁.chartRead i z := by
+    rw [H₁.same i hz, show lead z = tab.operator 0 (H₁.intensities R E₀ 1 0 i) p from buffered.2 p]
+    change N.materialMeanDifference A tab H₁.tensorField 0 0 z = _
+    rw [NormalMeanChart.materialMeanDifference,dif_pos hz]
+    change tab.operator 0 (constructedMeanGrade A H 0 tab.operator 0).2 p -
+      (constructedMeanGrade A H 0 tab.operator 0).1 p =
+        tab.operator 0 (H₁.intensities R E₀ 1 0 i) p - H p
+    have init := constructedMeanGrade_initial A H 0 tab.operator
+    rw [init.1,init.2,selected]
+  change -(E₀.part i (e.symm z) • δ₀ z) = mask z • (H₁.chartRead i z - lead z)
+  have sq : mask z = E₀.part i (e.symm z) := materialChartPart_on_target e _ (N.inside hz)
+  rw [sq,difference,← smul_neg,neg_sub] <;> rfl
+
+set_option maxHeartbeats 12000000 in
+/-- Price the actual grade-one normal field of the signed placement at
+unit gain. The source is charged once, with the original row and frame
+bounds and the very same amplitude support. -/
+theorem ReachedGaussianTarget.registered_gauge_source (H₁ : ReachedGaussianTarget R E₀)
+    (order J : ℕ) (i : ↥E₀.labels) (v : Pos) (t B K : ℝ) (thin : (v:ℝ) ≤ 2*t)
+    (rows : PurchasedNormalRowBounds (R i.val).normal metric (J+1) (R i.val).packet.window t B K)
+    (P : ↥E₀.labels → QuarticMeanField n M)
+    (germs : E₀.PlacedMaterialGerms R order 1 0 H₁.tensorField P)
+    (support : tsupport (P i).field ⊆ tsupport (E₀.amplitude R i))
+    (D : ℝ) (read : ForcingJet (J+1) v (E₀.equation R i).domain (E₀.equation R i).domain
+      (H₁.chartRead i) D) :
+    let e := site.chart (owner i.val)
+    let N := E₀.equation R i
+    ∃ Q : NormalMeanChart S h site.G e site.slope, ∃ cost : RealizedNormalMean.SourcePrices Q J v,
+      e.symm '' Q.support = tsupport (E₀.amplitude R i) ∧
+      e.symm '' Q.support ⊆ site.window (owner i.val) ∧
+      tsupport (P i).field ⊆ e.symm '' Q.support ∧
+      (∀ z ∈ Q.domain, ∀ b ∈ (Q.row z).ker, Q.forcing z b = 0) ∧
+      (∀ z ∈ Q.domain, (P i).field ∘ (e.symm : X → M) =ᶠ[𝓝 z] Q.position) ∧
+      cost.positionPrice Q = originalMeanGeometryFee (h:=h) N.stress J B 2 |K| *
+        H₁.registeredGaugeForcePrice R E₀ order (J+1) i v D := by
+  intro e N
+  let fee := H₁.registeredGaugeForcePrice R E₀ order (J+1) i v D
+  have geo := rows.2 v thin (R i.val).active (R i.val).subset
+  have inv (z : X) (hz : z ∈ N.domain) : FullMetricRowJetPrice (N.metric z) 0 |K| (N.row z) := by
+    have eq : N.metric z = metric := congrFun (R i.val).metric_eq z
+    rw [eq]
+    obtain ⟨onto,right,bound,jets⟩ := rows.1 z ((R i.val).subset hz)
+    exact ⟨onto,right,bound.trans (le_abs_self _),fun k hk =>
+      (jets k (hk.trans (Nat.zero_le _))).trans (le_abs_self _)⟩
+  have force := H₁.registered_gauge_forcing R E₀ order (J+1) i v D read
+  obtain ⟨Q,cost,body,window,_,kernel,germ,price⟩ :=
+    H₁.scaled_room_normal_source R E₀ order 1 J 0 0 1 1 one_pos zero_le_one i v P germs
+      support B 2 |K| fee (abs_nonneg _) geo.1 geo.2.2 inv (by simpa only [one_smul] using force)
+  refine ⟨Q,cost,body,window,by rw [body]; exact support,kernel,?_,?_⟩
+  · intro z hz
+    have same := germ z hz
+    change ((1:ℝ) • (P i).field) ∘ (e.symm : X → M) =ᶠ[𝓝 z] Q.position at same
+    rw [one_smul] at same
+    exact same
+  · rw [price,div_one,one_mul] <;> rfl
+
+#print axioms ReachedGaussianTarget.registered_gauge_forcing
+#print axioms ReachedGaussianTarget.registered_gauge_source
+
+end GaugeGridJets
+
 end UniformCore
 
 
