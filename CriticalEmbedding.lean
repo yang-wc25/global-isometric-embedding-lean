@@ -21048,6 +21048,42 @@ theorem MixedPhysicalSite.fourthExit_width {n stage : ℕ} {κ «ι» M : Type*}
   exact fourthExitSlope_width par site.positive site.small
 
 #print axioms MixedPhysicalSite.fourthExit_width
+
+open scoped BigOperators
+
+/-- Transport the very same filtered list to the last observation.
+At derivative order zero the error sum is unchanged. At positive orders
+scale the entire inequality, so no sign assumption on individual fees
+or on their sum is needed. -/
+theorem quarticModeBill.radial_exit {n stage m g N : ℕ} {κ idx M : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    {site : MixedPhysicalSite κ idx n M} {i : Fin 4}
+    {data : QuarticComponentData n idx N} {keep : Fin N → Prop} [DecidablePred keep]
+    (paid : quarticModeBill site i g data keep)
+    (fit : (site.fourthExit stage).δ ≤ site.δ) (grade : m ≤ g) :
+    quarticModeBill (site.fourthExit stage) i m
+      (data.exitPrices site.δ (site.fourthExit stage).δ) keep := by
+  let w := (site.fourthExit stage).δ
+  have hw : 0 < w := Real.rpow_pos_of_pos site.positive _
+  have hd : 0 < site.δ := hw.trans_le fit
+  have move : site.δ ^ (-3*(i.val:ℝ)/2) ≤ w ^ (-3*(i.val:ℝ)/2) := by
+    rw [neg_mul,neg_div,Real.rpow_neg hw.le,Real.rpow_neg hd.le]
+    exact inv_anti₀ (Real.rpow_pos_of_pos hw _) (Real.rpow_le_rpow hw.le fit (by positivity))
+  intro b z hz
+  obtain ⟨value,errors⟩ := paid b z hz
+  refine ⟨value.trans (mul_le_mul_of_nonneg_left move (Real.rpow_nonneg site.positive.le _)),?_⟩
+  intro k hk
+  have ratio : 0 ≤ w / site.δ := div_nonneg hw.le hd.le
+  have small : (w / site.δ)^k ≤ 1 :=
+    pow_le_one₀ ratio ((div_le_one hd).mpr fit)
+  change (Real.sqrt site.amplitude)^(i.val+1) *
+    (∑ a with keep a, (w/site.δ)^k * data.packetError b z k a) ≤ site.amplitude^(2+1/8:ℝ)
+  rw [← Finset.mul_sum,mul_left_comm]
+  exact (mul_le_mul_of_nonneg_left (errors k (hk.trans grade)) (pow_nonneg ratio k)).trans
+    (mul_le_of_le_one_left (Real.rpow_nonneg site.positive.le _) small)
+
+#print axioms quarticModeBill.radial_exit
+
 end CriticalEmbedding.Convergence
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -24308,6 +24344,564 @@ def radialFourthGrid (live : Site) (U V Z W C : Weight)
     (fun c ↦ live.atlas.subordinate c)
 
 #print axioms radialFourthGrid
+
+private theorem radial_transfer_mode_bill
+    (live : Site) {N m : ℕ} (δ : ℝ)
+    {A B : QuarticComponentData n L N} {keep : Fin N → Prop} [DecidablePred keep]
+    (bill : quarticModeBill live 3 m (A.exitPrices δ live.δ) keep)
+    (values : ∀ b z a, keep a → B.packetValue b z a = A.packetValue b z a)
+    (errors : ∀ b z k a, keep a → B.packetError b z k a = A.packetError b z k a) :
+    quarticModeBill live 3 m (B.exitPrices δ live.δ) keep := by
+  intro b z hz
+  constructor
+  · refine le_trans (le_of_eq (congrArg (fun s : ℝ ↦
+      (Real.sqrt live.amplitude)^((3:Fin 4).val+1)*s) ?_)) (bill b z hz).1
+    exact Finset.sum_congr rfl fun a ha ↦ values b z a (Finset.mem_filter.mp ha).2
+  · intro k hk
+    refine le_trans (le_of_eq (congrArg (fun s : ℝ ↦
+      (Real.sqrt live.amplitude)^((3:Fin 4).val+1)*s) ?_)) ((bill b z hz).2 k hk)
+    exact Finset.sum_congr rfl fun a ha ↦
+      congrArg (fun t : ℝ ↦ (live.δ/δ)^k*t) (errors b z k a (Finset.mem_filter.mp ha).2)
+
+set_option maxHeartbeats 8000000 in
+/-- Join the two independently solved parts of the fourth spectrum. Each
+field, phase and price is read from the table for its actual support. The
+exit changes the derivative prices but preserves the installed partition. -/
+theorem radialFourthGrid_of_paid_modes (live : Site) (stage m : ℕ) (U V Z W C : Weight)
+    (primary : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (quadratic : ∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b))
+    (cubic : Z.hasLetterOrder 3)
+    (mixed : ∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      C.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)) :
+    let G := radialFourthGrid live U V Z W C primary fresh quadratic cubic mixed
+    let exitSite := live.fourthExit stage
+    let single := fun a : Fin G.count ↦ (mixedGridLabel G.labels a).support.card ≤ 1
+    let many := fun a : Fin G.count ↦ 2 ≤ (mixedGridLabel G.labels a).support.card
+    ∀ harm mix : QuarticComponentData n L G.count,
+    (∀ a, single a → G.reads harm a ∧ ∃ P : QuarticModeField n M,
+      harm.ModeReady live.chart live.obs live.reference live.σ live.δ m a P) →
+    (∀ a, many a → G.reads mix a ∧ ∃ P : QuarticModeField n M,
+      mix.ModeReady live.chart live.obs live.reference live.σ live.δ m a P) →
+    quarticModeBill exitSite 3 m (harm.exitPrices live.δ exitSite.δ) single →
+    quarticModeBill exitSite 3 m (mix.exitPrices live.δ exitSite.δ) many →
+    ∃ G₄ : RegisteredGridSpectrum exitSite U (V.appendModes W) (Z.appendModes C) 2 L,
+    ∃ data : QuarticComponentData n L G₄.count, (∀ a, G₄.reads data a) ∧
+    ∃ modes : Fin G₄.count → QuarticModeField n M,
+      (∀ a, data.ModeReady live.chart live.obs live.reference live.σ live.δ m a (modes a)) ∧
+      quarticModeBill exitSite 3 m (data.exitPrices live.δ exitSite.δ)
+        (fun a ↦ (mixedGridLabel G₄.labels a).support.card ≤ 1) ∧
+      quarticModeBill exitSite 3 m (data.exitPrices live.δ exitSite.δ)
+        (fun a ↦ 2 ≤ (mixedGridLabel G₄.labels a).support.card) := by
+  intro G exitSite single many harm mix small large one rest
+  let G₄ : RegisteredGridSpectrum exitSite U (V.appendModes W) (Z.appendModes C) 2 L :=
+    ⟨G.origin,G.palette,G.body,G.partition,G.support,G.carries⟩
+  let data : QuarticComponentData n L G.count := {
+    wavelength := fun a ↦ if many a then mix.wavelength a else harm.wavelength a
+    carrier := fun b a ↦ if many a then mix.carrier b a else harm.carrier b a
+    principal := fun b a ↦ if many a then mix.principal b a else harm.principal b a
+    meanValue := harm.meanValue
+    meanError := harm.meanError
+    packetValue := fun b z a ↦ if many a then mix.packetValue b z a else harm.packetValue b z a
+    packetError := fun b z k a ↦ if many a then mix.packetError b z k a else harm.packetError b z k a }
+  have short (a : Fin G.count) (h : ¬ many a) : single a := by
+    change ¬ 2 ≤ (mixedGridLabel G.labels a).support.card at h
+    change (mixedGridLabel G.labels a).support.card ≤ 1
+    omega
+  have apart (a : Fin G.count) (h : single a) : ¬ many a :=
+    Nat.not_le.mpr (Nat.lt_succ_of_le h)
+  have point (a : Fin G.count) :
+      G.reads data a ∧ ∃ P : QuarticModeField n M,
+        data.ModeReady live.chart live.obs live.reference live.σ live.δ m a P := by
+    by_cases h : many a
+    · simpa only [RegisteredGridSpectrum.reads,QuarticComponentData.ModeReady,data,if_pos h]
+        using large a h
+    · simpa only [RegisteredGridSpectrum.reads,QuarticComponentData.ModeReady,data,if_neg h]
+        using small a (short a h)
+  refine ⟨G₄,data,fun a ↦ (point a).1,fun a ↦ (point a).2.choose,
+    fun a ↦ (point a).2.choose_spec,?_,?_⟩
+  · exact radial_transfer_mode_bill exitSite (B:=data) live.δ one
+      (fun _ _ a h ↦ if_neg (apart a h)) (fun _ _ _ a h ↦ if_neg (apart a h))
+  · exact radial_transfer_mode_bill exitSite (B:=data) live.δ rest
+      (fun _ _ _ h ↦ if_pos h) (fun _ _ _ _ h ↦ if_pos h)
+
+#print axioms radialFourthGrid_of_paid_modes
+
+set_option maxHeartbeats 8000000 in
+/-- Earlier mode bills suffice for the same assembled fourth grid. -/
+theorem radialFourthGrid_of_earlier_modes (live : Site) (stage m : ℕ) (U V Z W C : Weight)
+    (primary : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (quadratic : ∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b))
+    (cubic : Z.hasLetterOrder 3)
+    (mixed : ∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      C.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)) :
+    let G := radialFourthGrid live U V Z W C primary fresh quadratic cubic mixed
+    let exitSite := live.fourthExit stage
+    let single := fun a : Fin G.count ↦ (mixedGridLabel G.labels a).support.card ≤ 1
+    let many := fun a : Fin G.count ↦ 2 ≤ (mixedGridLabel G.labels a).support.card
+    ∀ harm mix : QuarticComponentData n L G.count,
+    (∀ a, single a → G.reads harm a ∧ ∃ P : QuarticModeField n M,
+      harm.ModeReady live.chart live.obs live.reference live.σ live.δ m a P) →
+    (∀ a, many a → G.reads mix a ∧ ∃ P : QuarticModeField n M,
+      mix.ModeReady live.chart live.obs live.reference live.σ live.δ m a P) →
+    quarticModeBill live 3 m harm single →
+    quarticModeBill live 3 m mix many →
+    exitSite.δ ≤ live.δ →
+    ∃ G₄ : RegisteredGridSpectrum exitSite U (V.appendModes W) (Z.appendModes C) 2 L,
+    ∃ data : QuarticComponentData n L G₄.count, (∀ a, G₄.reads data a) ∧
+    ∃ modes : Fin G₄.count → QuarticModeField n M,
+      (∀ a, data.ModeReady live.chart live.obs live.reference live.σ live.δ m a (modes a)) ∧
+      quarticModeBill exitSite 3 m (data.exitPrices live.δ exitSite.δ)
+        (fun a ↦ (mixedGridLabel G₄.labels a).support.card ≤ 1) ∧
+      quarticModeBill exitSite 3 m (data.exitPrices live.δ exitSite.δ)
+        (fun a ↦ 2 ≤ (mixedGridLabel G₄.labels a).support.card) := by
+  intro G exitSite single many harm mix small large one rest fit
+  exact radialFourthGrid_of_paid_modes live stage m U V Z W C primary fresh quadratic cubic mixed
+    harm mix small large (one.radial_exit (stage:=stage) fit le_rfl)
+    (rest.radial_exit (stage:=stage) fit le_rfl)
+
+#print axioms radialFourthGrid_of_earlier_modes
+
+/-- A finite list of closed supports cannot introduce a new letter
+arbitrarily near a set that misses every carrier of that letter. -/
+private theorem radial_occupied_near (A : Weight) (B : Set M) :
+    ∃ O : Set M, IsOpen O ∧ B ⊆ O ∧ A.occupiedLetters O ⊆ A.occupiedLetters B := by
+  let body := fun a ↦ tsupport (A.weight.realField a) ∪ tsupport (A.weight.imagField a)
+  let keep := fun a ↦ {y : M | y ∈ body a → ∃ x ∈ B, x ∈ body a}
+  have opened (a : Fin A.weight.count) : IsOpen (keep a) := by
+    by_cases hit : ∃ x ∈ B, x ∈ body a
+    · have eq : keep a = univ := Set.eq_univ_of_forall (fun _ _ ↦ hit)
+      rw [eq]
+      exact isOpen_univ
+    · have eq : keep a = (body a)ᶜ := by
+        ext y
+        exact ⟨fun h hy ↦ hit (h hy),fun h hy ↦ (h hy).elim⟩
+      rw [eq]
+      exact ((isClosed_tsupport _).union (isClosed_tsupport _)).isOpen_compl
+  refine ⟨⋂ a, keep a,isOpen_iInter_of_finite opened,?_,?_⟩
+  · intro x hx
+    exact Set.mem_iInter.mpr fun _ hit ↦ ⟨x,hx,hit⟩
+  · intro l hl
+    obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp hl
+    obtain ⟨_,y,hy,active⟩ := Finset.mem_filter.mp ha
+    exact Finset.mem_biUnion.mpr ⟨a,Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _,(Set.mem_iInter.mp hy a) active⟩,letter⟩
+
+/-- The cross term uses exactly the two inputs at the point of observation.
+Shrink the chart to exclude all missing carriers before reading the actual
+folded source. This also covers a zero source value on the boundary. -/
+theorem radial_cross_occupied_letters (live : Site) (U W C : Weight)
+    (primary : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (uses : live.uses C (live.forcing U W U 1)) (B : Set M) :
+    C.occupiedLetters B ⊆ U.occupiedLetters B ∪ W.occupiedLetters B := by
+  have first : U.hasLetterOrder 1 := by
+    intro i
+    rw [primary]
+    let a : Key := .inl i.val
+    exact ⟨{a},integerPrimaryWords_of_letter ((mem_integerPrimaryLetters _ _).2
+      (Or.inr ⟨a,Finset.mem_singleton_self a,Or.inl rfl⟩))⟩
+  have second : W.hasLetterOrder 2 := by
+    intro i
+    rw [fresh]
+    let a : Key := .inr i.val
+    have one : secondaryRegisterLabel i ∈ integerPrimaryWords {a} 1 :=
+      integerPrimaryWords_of_letter ((mem_integerPrimaryLetters _ _).2
+        (Or.inr ⟨a,Finset.mem_singleton_self a,Or.inl rfl⟩))
+    refine ⟨{a},?_⟩
+    simpa only [add_zero] using integerPrimaryWords_add one (integerPrimaryWords_zero_mem {a} 1)
+  obtain ⟨R,opR,subR,old⟩ := radial_occupied_near U B
+  obtain ⟨T,opT,subT,freshLetters⟩ := radial_occupied_near W B
+  let p := U.occupiedLetters B ∪ W.occupiedLetters B
+  have left : U.occupiedLetters R ⊆ p := fun _ h ↦ Finset.mem_union.mpr (Or.inl (old h))
+  have right : W.occupiedLetters T ⊆ p := fun _ h ↦ Finset.mem_union.mpr (Or.inr (freshLetters h))
+  intro l hl
+  obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp hl
+  obtain ⟨_,x,hx,active⟩ := Finset.mem_filter.mp ha
+  obtain ⟨b,pos⟩ := live.atlas.part.exists_pos_of_mem (mem_univ x)
+  let e := live.chart b
+  have hit : x ∈ e.source := live.atlas.subordinate b (subset_tsupport (live.atlas.part b) pos.ne')
+  let O := e.target ∩ (e.symm : X → M) ⁻¹' (R ∩ T)
+  have op : IsOpen O := e.isOpen_inter_preimage_symm (opR.inter opT)
+  have here : e x ∈ O := ⟨e.map_source hit,by
+    change e.symm (e x) ∈ R ∩ T
+    rw [e.left_inv hit]
+    exact ⟨subR hx,subT hx⟩⟩
+  have word := grid_returned_label live C U W U 1 p b O (uses b O op inter_subset_left)
+    (fun y hy u ↦ U.velocity_of_occupiedLetters first live b y u R hy.2.1 left)
+    (fun _ y hy u ↦ W.velocity_of_occupiedLetters second live b y u T hy.2.2 right)
+    (fun bad ↦ by omega) (e x) here a (by
+      change e.symm (e x) ∈ _
+      rw [e.left_inv hit]
+      exact active)
+  exact (integerPrimaryWords_support_mass word).1 letter
+
+#print axioms radial_cross_occupied_letters
+
+private theorem radial_append_letters (A D : Weight) (B : Set M) :
+    (A.appendModes D).occupiedLetters B ⊆ A.occupiedLetters B ∪ D.occupiedLetters B := by
+  intro l hl
+  obtain ⟨a,ha,letter⟩ := Finset.mem_biUnion.mp hl
+  obtain ⟨_,x,hx,active⟩ := Finset.mem_filter.mp ha
+  refine Convergence.appended_label_at A D x
+    (fun row ↦ l ∈ row.support → l ∈ A.occupiedLetters B ∪ D.occupiedLetters B) ?_ ?_ a active letter
+  · intro t h ht
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_biUnion.mpr
+      ⟨t,Finset.mem_filter.mpr ⟨Finset.mem_univ _,x,hx,h⟩,ht⟩))
+  · intro t h ht
+    exact Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr
+      ⟨t,Finset.mem_filter.mpr ⟨Finset.mem_univ _,x,hx,h⟩,ht⟩))
+
+/-- Follow the already placed quadratic and cubic fields through their
+original two windows. The fresh letters of the mixed cubic use the
+unexpanded observation region, even if the cubic grid was different. -/
+theorem radial_fourth_palette_pullback {I : Type*} (live : Site) (U V Z W C : Weight)
+    (primary : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (room w₂ w₃ : I → Set M)
+    (second : V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
+    (third : Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
+    (uses : live.uses C (live.forcing U W U 1)) (B : Set M) :
+    occupiedFeedbackPalette U (V.appendModes W) (Z.appendModes C) 2 B ⊆
+      U.occupiedLetters (returnSourceRegion room w₂ (returnSourceRegion room w₃ B)) ∪
+        W.occupiedLetters B := by
+  have old := occupiedFeedbackPalette_pullback U V Z room w₂ w₃ second third B 2
+  have cross := radial_cross_occupied_letters live U W C primary fresh uses B
+  change U.occupiedLetters B ∪ (if 1 ≤ (2:ℕ) then V.occupiedLetters B else ∅) ∪
+    (if 2 ≤ (2:ℕ) then Z.occupiedLetters B else ∅) ⊆ _ at old
+  change U.occupiedLetters B ∪ (if 1 ≤ (2:ℕ) then (V.appendModes W).occupiedLetters B else ∅) ∪
+    (if 2 ≤ (2:ℕ) then (Z.appendModes C).occupiedLetters B else ∅) ⊆ _
+  rw [if_pos (by decide : 1 ≤ (2:ℕ)),if_pos le_rfl] at old ⊢
+  intro l hl
+  apply Finset.mem_union.mpr
+  rcases Finset.mem_union.mp hl with first | last
+  · rcases Finset.mem_union.mp first with hu | hv
+    · exact Or.inl (old (Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl hu)))))
+    · rcases Finset.mem_union.mp (radial_append_letters V W B hv) with h | h
+      · exact Or.inl (old (Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr h)))))
+      · exact Or.inr h
+  · rcases Finset.mem_union.mp (radial_append_letters Z C B last) with h | h
+    · exact Or.inl (old (Finset.mem_union.mpr (Or.inr h)))
+    · rcases Finset.mem_union.mp (cross h) with hu | hw
+      · exact Or.inl (old (Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inl hu)))))
+      · exact Or.inr hw
+
+#print axioms radial_fourth_palette_pullback
+
+set_option maxHeartbeats 8000000 in
+/-- Count the installed fourth slots from the two actual alphabets.
+The old price pays for two changes of support, the fresh price for the
+current cell. Repeated labels in distinct cells still count separately. -/
+theorem radialFourthGrid_slot_count {I : Type*} (live : Site) (U V Z W C : Weight)
+    (primary : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (quadratic : ∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b))
+    (cubic : Z.hasLetterOrder 3)
+    (mixed : ∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      C.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b))
+    (room w₂ w₃ : I → Set M)
+    (second : V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
+    (third : Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
+    (uses : live.uses C (live.forcing U W U 1))
+    (cells : Finset L) (a b u v : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    let G := radialFourthGrid live U V Z W C primary fresh quadratic cubic mixed
+    let B := fun c ↦ tsupport (live.atlas.part c)
+    let price := (a+b)*live.amplitude^(-max u v)
+    (∀ c ∈ cells, ((U.occupiedLetters
+      (returnSourceRegion room w₂ (returnSourceRegion room w₃ (B c)))).card:ℝ) ≤
+      a*live.amplitude^(-u)) →
+    (∀ c ∈ cells, ((W.occupiedLetters (B c)).card:ℝ) ≤ b*live.amplitude^(-v)) →
+    (∀ c ∈ cells, ((G.palette c).card:ℝ) ≤ price) ∧
+    ∀ slots : Finset (Fin G.count), (∀ t ∈ slots, mixedGridCell G.labels t ∈ cells) →
+      slots.card ≤ cells.card * (1+2*⌊price⌋₊)^4 ∧
+      ((∀ t ∈ slots, (mixedGridLabel G.labels t).support.card ≤ 1) →
+        slots.card ≤ cells.card * (8*⌊price⌋₊)) := by
+  intro G B price old extra
+  have alphabet (c : L) :
+      G.palette c = occupiedFeedbackPalette U (V.appendModes W) (Z.appendModes C) 2 (B c) := by
+    let e := live.chart c
+    have back : e.symm '' (e '' B c) = B c := by
+      ext x
+      constructor
+      · rintro ⟨y,⟨z,hz,rfl⟩,rfl⟩
+        rw [e.left_inv (live.atlas.subordinate c hz)]
+        exact hz
+      · exact fun hx ↦ ⟨e x,⟨x,hx,rfl⟩,e.left_inv (live.atlas.subordinate c hx)⟩
+    exact congrArg (occupiedFeedbackPalette U (V.appendModes W) (Z.appendModes C) 2) back
+  have cap (c : L) (hc : c ∈ cells) : ((G.palette c).card:ℝ) ≤ price := by
+    rw [alphabet c]
+    have sub := radial_fourth_palette_pullback live U V Z W C primary fresh room w₂ w₃
+      second third uses (B c)
+    exact (Nat.cast_le.mpr (Finset.card_le_card sub)).trans
+      (Convergence.marked_union_count _ _ live.positive live.small ha hb (old c hc) (extra c hc))
+  have floorCap (c : L) (hc : c ∈ cells) : (G.palette c).card ≤ ⌊price⌋₊ :=
+    Nat.le_floor (cap c hc)
+  refine ⟨cap,?_⟩
+  intro slots used
+  refine ⟨G.count_over_rooms slots cells used floorCap,?_⟩
+  intro one
+  calc
+    _ ≤ ∑ c ∈ cells, 8*(G.palette c).card := G.harmonic_count slots cells one used
+    _ ≤ ∑ _c ∈ cells, 8*⌊price⌋₊ :=
+      Finset.sum_le_sum fun c hc ↦ Nat.mul_le_mul_left _ (floorCap c hc)
+    _ = _ := by simp [Finset.sum_const]
+
+#print axioms radialFourthGrid_slot_count
+
+section RadialFourthMixedCells
+
+set_option maxHeartbeats 14000000
+set_option synthInstance.maxHeartbeats 300000
+set_option maxRecDepth 11000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+variable {q : ℕ} {J F S₄ : Type*} [Fintype J] [DecidableEq J]
+  [NormedAddCommGroup S₄] [InnerProductSpace ℝ S₄] [FiniteDimensional ℝ S₄]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  (live : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (m : ℕ) (U V Z W C : MixedPhysicalWeight (ℕ ⊕ ℕ) n M)
+  (primary : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+  (quadratic : ∀ i, ∃ (b : L) (palette : Finset (ℕ ⊕ ℕ)) (O : Set (CriticalEmbedding.E n)),
+    V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b))
+  (cubic : Z.hasLetterOrder 3)
+  (mixed : ∀ i, ∃ (b : L) (palette : Finset (ℕ ⊕ ℕ)) (O : Set (CriticalEmbedding.E n)),
+    C.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b))
+  (j : S₄ ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+  (basis : Module.Basis J ℝ F) (shape : L → ((ℕ ⊕ ℕ) →₀ ℤ) → MixedIntegerWord (ℕ ⊕ ℕ) L S₄ F n q)
+  (inverse : MixedInverseRates) (depth : ℕ)
+
+local notation "grid₄" => (radialFourthGrid live U V Z W C primary fresh quadratic cubic mixed)
+local notation "cell₄" => (mixedGridCell (grid₄).labels)
+local notation "many₄" => (fun a : Fin (grid₄).count ↦ 2 ≤ (mixedGridLabel (grid₄).labels a).support.card)
+local notation "single₄" => (fun a : Fin (grid₄).count ↦ (mixedGridLabel (grid₄).labels a).support.card ≤ 1)
+local notation "raw₄" => (mixedGridWord live (grid₄).labels (grid₄).origin shape)
+local notation "mask₄" => (fun (a : Fin (grid₄).count) (y : X) ↦
+  (grid₄).partition (cell₄ a) ((live.chart (raw₄ a).source).symm y))
+local notation "words₄" => (fun a : Fin (grid₄).count ↦
+  (raw₄ a).withFoldedSource j live U (V.appendModes W) (Z.appendModes C) 2 (mask₄ a))
+local notation "fees₄" => (mixedUnitFees (κ:=Key) («ι»:=L) (q:=q) (M:=M) j dual basis inverse m depth)
+local notation "data₄" => (mixedComponentData words₄ j live.chart depth m live.slope live.amplitude
+  (fees₄).1 (fees₄).2 (live.transition m) live.δ (fun _ _ ↦ 0) (fun _ _ _ ↦ 0))
+
+/-- Purchase only the mixed labels on the installed fourth grid. Both
+quadratures are supported in the actual partition cell, with the same
+native price. The forcing includes the two appended lists. -/
+theorem radialFourthGrid_mixed_entries
+    (geom : ∀ a, many₄ a → inverse.words j dual basis (words₄ a) (live.chart (words₄ a).source)
+      live.G live.slope live.amplitude (m+3+depth))
+    (inside : ∀ a, many₄ a → (grid₄).body (cell₄ a) ⊆ (words₄ a).domain)
+    (inWindow : ∀ a, many₄ a → (live.chart (words₄ a).source).symm '' (words₄ a).outerBody ⊆
+      live.window (words₄ a).source)
+    (band : ∀ a, many₄ a → 0 < (words₄ a).determinant ∧ live.amplitude^(words₄ a).exponent ≤ 1) :
+    ∀ a, many₄ a → (grid₄).reads data₄ a ∧ ∃ P : QuarticModeField n M,
+      (data₄).ModeReady live.chart live.obs live.reference live.σ live.δ m a P ∧
+      (∀ b z, z ∈ live.obs b → NativePacketBound (live.chart b) z (m+2) live.δ P.imagField
+        ((data₄).packetValue b z a)) ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ tsupport ((grid₄).partition (cell₄ a)) := by
+  intro a ha
+  let G := grid₄
+  let words := words₄
+  let D₀ := words a
+  let fees := fees₄
+  have geo := geom a ha
+  constructor
+  · intro b z hz u v
+    refine mixedGrid_observed_principal live j U (V.appendModes W) (Z.appendModes C) 2
+      G.partition G.labels G.origin shape a ?_ b z u v hz
+    intro x hx
+    obtain ⟨target,body⟩ := G.carries (cell₄ a) x hx
+    exact ⟨target,inside a ha body⟩
+  have outer : D₀.body ⊆ D₀.outerBody :=
+    mixedWordBody_subset D₀.forcing geo.compact.isClosed geo.input.2.2.1
+  have target : D₀.body ⊆ (live.chart D₀.source).target :=
+    outer.trans (geo.sampledBody.trans (geo.sample.trans geo.inChart))
+  have carried : (live.chart D₀.source).symm '' D₀.body ⊆ tsupport (G.partition (cell₄ a)) :=
+    mixedFoldedBody_subset_partition (raw₄ a) j live U (V.appendModes W) (Z.appendModes C) 2
+      G.partition (cell₄ a) (mask₄ a) (fun _ _ h ↦ h) target
+  have buy := mixedUnitFees_spec (κ:=Key) («ι»:=L) (q:=q) (M:=M) j dual basis inverse m depth
+  have cc : 0 ≤ fees.1 := zero_le_one.trans buy.1
+  have kk : 0 ≤ fees.2 := buy.2.1
+  have hw : 0 < live.amplitude^D₀.exponent := Real.rpow_pos_of_pos live.positive _
+  have hd : 0 < D₀.determinant := (band a ha).1
+  have hs : 0 ≤ D₀.seed := geo.seed_pos.le
+  have hv : 0 ≤ D₀.velocity depth live.slope live.amplitude fees.1 fees.2 := by
+    dsimp [MixedIntegerWord.velocity,integerReturnRawVelocity]
+    positivity
+  have he : 0 ≤ D₀.error depth live.amplitude fees.1 fees.2 := by
+    dsimp [MixedIntegerWord.error,integerReturnRawError]
+    positivity
+  have paid := buy.2.2 D₀ (live.chart D₀.source)
+    (nativeChart_mem_maximalAtlas (live.atlas.smoothChart _) _ _) live.G
+    (contMDiff_const_rescale live.reference live.smooth (live.scale:ℝ)⁻¹) live.slope live.amplitude
+    live.slope_ne live.positive hd (band a ha).2 geo
+  have ready := mixedPurchasedPiece_ready words j live.atlas live.window live.closed live.inside
+    live.center live.scale live.smallScale live.reference live.smooth m depth live.slope live.amplitude
+    fees.1 fees.2 live.δ (Real.rpow_pos_of_pos live.positive _)
+    (Real.rpow_le_one live.positive.le live.small live.exponent_nonneg)
+    (fun _ _ ↦ 0) (fun _ _ _ ↦ 0) a geo.openDomain geo.inChart
+    (geo.compact.of_isClosed_subset isClosed_closure outer) (outer.trans geo.sampledBody) geo.sample
+    ((Set.image_mono outer).trans (inWindow a ha)) hv he paid
+  exact ⟨paid.some.mode,ready.1,fun b z hz ↦ (ready.2 b z hz).2,
+    (union_subset paid.some.realSupport paid.some.imagSupport).trans carried⟩
+
+#print axioms radialFourthGrid_mixed_entries
+
+/-- Keep the harmonic data on their own slots and obtain all of the
+mixed fields from the fourth source. The terminal mean remains the one
+already selected by the radial return. -/
+theorem radialFourthGrid_of_purchased_mixed (stage : ℕ)
+    (geom : ∀ a, many₄ a → inverse.words j dual basis (words₄ a) (live.chart (words₄ a).source)
+      live.G live.slope live.amplitude (m+3+depth))
+    (inside : ∀ a, many₄ a → (grid₄).body (cell₄ a) ⊆ (words₄ a).domain)
+    (inWindow : ∀ a, many₄ a → (live.chart (words₄ a).source).symm '' (words₄ a).outerBody ⊆
+      live.window (words₄ a).source)
+    (band : ∀ a, many₄ a → 0 < (words₄ a).determinant ∧ live.amplitude^(words₄ a).exponent ≤ 1)
+    (harm : QuarticComponentData n L (grid₄).count)
+    (one : ∀ a, single₄ a → (grid₄).reads harm a ∧ ∃ P : QuarticModeField n M,
+      harm.ModeReady live.chart live.obs live.reference live.σ live.δ m a P) :
+    let exitSite := live.fourthExit stage
+    quarticModeBill exitSite 3 m (harm.exitPrices live.δ exitSite.δ) single₄ →
+    quarticModeBill exitSite 3 m ((data₄).exitPrices live.δ exitSite.δ) many₄ →
+    ∃ G₄ : RegisteredGridSpectrum exitSite U (V.appendModes W) (Z.appendModes C) 2 L,
+    ∃ data : QuarticComponentData n L G₄.count, (∀ a, G₄.reads data a) ∧
+    ∃ modes : Fin G₄.count → QuarticModeField n M,
+      (∀ a, data.ModeReady live.chart live.obs live.reference live.σ live.δ m a (modes a)) ∧
+      quarticModeBill exitSite 3 m (data.exitPrices live.δ exitSite.δ)
+        (fun a ↦ (mixedGridLabel G₄.labels a).support.card ≤ 1) ∧
+      quarticModeBill exitSite 3 m (data.exitPrices live.δ exitSite.δ)
+        (fun a ↦ 2 ≤ (mixedGridLabel G₄.labels a).support.card) := by
+  intro exitSite small large
+  have purchase := radialFourthGrid_mixed_entries live m U V Z W C primary fresh quadratic cubic
+    mixed j dual basis shape inverse depth geom inside inWindow band
+  refine radialFourthGrid_of_paid_modes live stage m U V Z W C primary fresh quadratic cubic mixed
+    harm data₄ one ?_ small large
+  intro a ha
+  obtain ⟨read,P,ready,_,_⟩ := purchase a ha
+  exact ⟨read,P,ready⟩
+
+#print axioms radialFourthGrid_of_purchased_mixed
+
+private theorem radial_fourth_active_count {h A B p t : ℝ} {N R : ℕ}
+    (hh : 0 < h) (one : h ≤ 1) (ha : 0 ≤ A) (hb : 0 ≤ B) (hp : 0 ≤ p)
+    (cuts : (R:ℝ) ≤ B*h^(-t)) (size : N ≤ R*(1+2*⌊A*h^(-p)⌋₊)^4) :
+    (N:ℝ) ≤ B*(1+2*A)^4*h^(-(t+((4:ℕ):ℝ)*p)) := by
+  let K := ⌊A*h^(-p)⌋₊
+  have floor : (K:ℝ) ≤ A*h^(-p) := Nat.floor_le (mul_nonneg ha (Real.rpow_nonneg hh.le _))
+  have enlarge : 1 ≤ h^(-p) := by
+    simpa using Real.rpow_le_rpow_of_exponent_ge hh one (show -p ≤ (0:ℝ) by linarith)
+  have linear : 1+2*(K:ℝ) ≤ (1+2*A)*h^(-p) := by linarith only [floor,enlarge]
+  have fourth : (1+2*(K:ℝ))^4 ≤ (1+2*A)^4*h^(-(((4:ℕ):ℝ)*p)) := by
+    apply (pow_le_pow_left₀ (by positivity) linear 4).trans_eq
+    rw [mul_pow,← Real.rpow_natCast (h^(-p)) 4,← Real.rpow_mul hh.le]
+    congr 2 <;> ring
+  have base : (N:ℝ) ≤ (R:ℝ)*(1+2*(K:ℝ))^4 := by exact_mod_cast size
+  apply (base.trans (mul_le_mul cuts fourth (by positivity)
+    (mul_nonneg hb (Real.rpow_nonneg hh.le _)))).trans_eq
+  rw [show -(t+((4:ℕ):ℝ)*p) = -t + -(((4:ℕ):ℝ)*p) by ring,Real.rpow_add hh]
+  ring
+
+/-- Price the fourth mixed sum using exactly the nonsingleton slots.
+Reindexing both ledgers by this finite set allows the ordinary mixed
+inverse estimates to be used without requiring a determinant or a
+velocity estimate for any discarded slot. -/
+theorem radialFourthGrid_mixed_bill_of_rates {I : Type*}
+    (room w₂ w₃ : I → Set M)
+    (second : V.carriedByRooms w₂ (fun c ↦ U.occupiedLetters (room c)))
+    (third : Z.carriedByRooms w₃ (fun c ↦ U.occupiedLetters (room c) ∪ V.occupiedLetters (room c)))
+    (uses : live.uses C (live.forcing U W U 1))
+    (a b u v : ℝ≥0) (c : MixedStageRates)
+    (old : ∀ t, ((U.occupiedLetters (returnSourceRegion room w₂
+      (returnSourceRegion room w₃ (tsupport (live.atlas.part t))))).card:ℝ) ≤
+        (a:ℝ)*live.amplitude^(-(u:ℝ)))
+    (extra : ∀ t, ((W.occupiedLetters (tsupport (live.atlas.part t))).card:ℝ) ≤
+      (b:ℝ)*live.amplitude^(-(v:ℝ)))
+    (cuts : ∀ x, (((grid₄).partition.fintsupport x).card:ℝ) ≤
+      (c.cut:ℝ)*live.amplitude^(-c.cutLoss))
+    (geom : ∀ t, many₄ t → inverse.words j dual basis (words₄ t) (live.chart (words₄ t).source)
+      live.G live.slope live.amplitude (m+3+depth))
+    (band : ∀ t, many₄ t → let w := live.amplitude^(words₄ t).exponent
+      live.δ ≤ w ∧ w ≤ 1 ∧ 0 < (words₄ t).determinant ∧
+      live.δ^(1/2:ℝ) ≤ c.determinant*(words₄ t).determinant ∧
+      w/(Real.sqrt w*(words₄ t).determinant) ≤ c.determinant*live.amplitude^c.gap)
+    (seed : ∀ t, many₄ t → (words₄ t).seed ≤
+      (c.seed:ℝ)*live.amplitude^(-c.seedLoss)*live.δ^(-3*((2:Fin 3).val:ℝ)/2))
+    (long : 3 ≤ c.gap*((depth+1:ℕ):ℝ))
+    (small : (fees₄).1*((c.determinant:ℝ)*live.amplitude^c.gap) ≤ 1)
+    (price : mixedReturnFitsFour (q:=q) j dual basis live inverse c m depth 2
+      ((a:ℝ)+b) (max (u:ℝ) (v:ℝ))) :
+    quarticModeBill live 3 m data₄ many₄ := by
+  classical
+  let G := grid₄
+  let kept := Finset.univ.filter many₄
+  let e := (Fintype.equivFin ↥kept).symm
+  let pick := fun t ↦ (e t).val
+  let family := fun t ↦ words₄ (pick t)
+  let fees := fees₄
+  have injective : Function.Injective pick := fun _ _ h ↦ e.injective (Subtype.ext h)
+  have valid (t) : many₄ (pick t) := (Finset.mem_filter.mp (e t).property).2
+  have reindex (f : Fin G.count → ℝ) : (∑ t ∈ kept, f t) = ∑ t, f (pick t) := by
+    rw [← Finset.sum_attach kept f]
+    exact (e.sum_comp (fun t : ↥kept ↦ f t.val)).symm
+  have supports (t) :
+      (live.chart (family t).source).symm '' (family t).body ⊆
+        tsupport (G.partition (cell₄ (pick t))) := by
+    have geo := geom _ (valid t)
+    have outer : (family t).body ⊆ (family t).outerBody :=
+      mixedWordBody_subset (family t).forcing geo.compact.isClosed geo.input.2.2.1
+    exact mixedFoldedBody_subset_partition (raw₄ (pick t)) j live U (V.appendModes W)
+      (Z.appendModes C) 2 G.partition (cell₄ (pick t)) (mask₄ (pick t)) (fun _ _ h ↦ h)
+      (outer.trans (geo.sampledBody.trans (geo.sample.trans geo.inChart)))
+  have unit := mixedUnitFees_spec (κ:=Key) («ι»:=L) (q:=q) (M:=M) j dual basis inverse m depth
+  have cc : 0 ≤ fees.1 := zero_le_one.trans unit.1
+  have kk : 0 ≤ fees.2 := unit.2.1
+  have hT : 0 ≤ live.transition m :=
+    zero_le_one.trans (live.atlas.integerPacketTransitionCost_spec live.window live.closed live.inside m).1
+  have hv : 0 < live.δ := Real.rpow_pos_of_pos live.positive _
+  have nonnegM : 0 ≤ mixedMovementPrice (live.transition m) c.determinant fees.2 m depth := by
+    dsimp [mixedMovementPrice,packetTransitionPrice]
+    positivity
+  have nonnegE : 0 ≤ mixedLastPrice (live.transition m) fees.1 c.determinant fees.2 m depth := by
+    dsimp [mixedLastPrice,packetTransportPrice]
+    positivity
+  let B := (c.cut:ℝ)*(1+2*((a:ℝ)+b))^4*c.seed
+  obtain ⟨tight,_,_,discount⟩ := price
+  have discounted (x y : ℝ) (hx : 0 ≤ x) (hf : (x+y)*live.amplitude^(3/160:ℝ) ≤ 1) :
+      y*live.amplitude^(3/160:ℝ) ≤ 1 :=
+    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hx) (Real.rpow_nonneg live.positive.le _)).trans hf
+  intro o z hz
+  let active := activeIntegerPacketModes live.chart (fun t ↦ (family t).source)
+    (fun t ↦ (family t).body) o z
+  let cells := G.partition.fintsupport ((live.chart o).symm z)
+  have used : ∀ t ∈ active.image pick, cell₄ t ∈ cells := by
+    intro t ht
+    obtain ⟨s,hs,rfl⟩ := Finset.mem_image.mp ht
+    exact (G.partition.mem_fintsupport_iff _ _).mpr (supports s (Finset.mem_filter.mp hs).2)
+  have size := ((radialFourthGrid_slot_count live U V Z W C primary fresh quadratic cubic mixed
+    room w₂ w₃ second third uses cells a b u v a.2 b.2
+    (fun t _ ↦ old t) (fun t _ ↦ extra t)).2 (active.image pick) used).1
+  rw [Finset.card_image_of_injective _ injective] at size
+  have count := radial_fourth_active_count live.positive live.small (add_nonneg a.2 b.2) c.cut.2
+    (le_max_of_le_left u.2) (cuts ((live.chart o).symm z)) size
+  have total := integerReturn_active_forcing active (fun t ↦ (family t).seed)
+    live.positive hv c.seed.2 (2:Fin 3).val count (fun t _ ↦ seed _ (valid t))
+  have bound := mixedComponentData_charges family j live.chart depth m live.positive live.slope_le hv
+    unit.1 kk c.determinant.2 hT small (fun t ↦ (geom _ (valid t)).seed_pos.le)
+    (fun t ↦ band _ (valid t)) (fun _ _ ↦ 0) (fun _ _ _ ↦ 0) o z
+  have pay (k : ℕ) (hk : k ≤ m) := Convergence.registered_mode_sums (r:=2) (L:=depth)
+    live.positive live.small live.exponent_nonneg live.exponent_small (by decide)
+    (show 0 ≤ B by dsimp only [B]; positivity) nonnegM nonnegE tight long
+    (discounted _ _ c.meanMovement.property discount.1) (discounted _ _ c.meanError.property discount.2)
+    total bound.1 (bound.2 k hk)
+  constructor
+  · rw [reindex ((data₄).packetValue o z)]
+    exact (pay 0 (Nat.zero_le m)).1.trans_eq (one_mul _)
+  · intro k hk
+    rw [reindex ((data₄).packetError o z k)]
+    exact (pay k hk).2.trans_eq (one_mul _)
+
+#print axioms radialFourthGrid_mixed_bill_of_rates
+
+end RadialFourthMixedCells
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -24637,6 +25231,436 @@ theorem RegisteredSplitStage.secondary_at_fourth_exit {Cut : Type*} [Fintype Cut
       site.positive.le pos.le (by norm_num) (by norm_num)⟩
 
 #print axioms RegisteredSplitStage.secondary_at_fourth_exit
+
+/-- The cubic cross term is read on the installed partition.  The new
+letter is padded by zero, so no ancestry in the old quadratic solve is
+needed. -/
+def secondaryCubicGrid (live : Site) (U W : Weight)
+    (old : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel) :
+    RegisteredGridSpectrum live U W U 1 «ι» := by
+  have first : U.hasLetterOrder 1 := by
+    intro i
+    rw [old]
+    let a : Key := .inl i.val
+    exact ⟨{a},integerPrimaryWords_of_letter ((mem_integerPrimaryLetters _ _).2
+      (Or.inr ⟨a,Finset.mem_singleton_self a,Or.inl rfl⟩))⟩
+  have second : W.hasLetterOrder 2 := by
+    intro i
+    rw [fresh]
+    let a : Key := .inr i.val
+    have one : secondaryRegisterLabel i ∈ integerPrimaryWords {a} 1 :=
+      integerPrimaryWords_of_letter ((mem_integerPrimaryLetters _ _).2
+        (Or.inr ⟨a,Finset.mem_singleton_self a,Or.inl rfl⟩))
+    refine ⟨{a},?_⟩
+    simpa only [add_zero] using integerPrimaryWords_add one (integerPrimaryWords_zero_mem {a} 1)
+  exact RegisteredGridSpectrum.on_rooms live U W U 1 first (fun _ ↦ second)
+    (fun bad ↦ by omega) id live.atlas.part (fun c ↦ live.atlas.subordinate c)
+
+theorem secondaryCubicGrid_support (live : Site) (U W : Weight)
+    (old : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+    (zu : U.weight.mean = 0) (zw : W.weight.mean = 0) :
+    let H := secondaryCubicGrid live U W old fresh
+    ∀ a : Fin H.count, 2 ≤ (mixedGridLabel H.labels a).support.card := by
+  intro H a
+  let c := mixedGridCell H.labels a
+  exact secondary_cubic_support live U W old fresh zu zw (H.origin c) (H.palette c) (H.body c)
+    _ (mixedGridIndex H.labels a).2.property
+
+#print axioms secondaryCubicGrid
+#print axioms secondaryCubicGrid_support
+
+section SecondaryCrossCells
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 12000000
+set_option synthInstance.maxHeartbeats 280000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
+variable (U W : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) (old : U.label = sampledPrimaryLabel)
+  (fresh : W.label = secondaryRegisterLabel)
+  (shape : «ι» → ((ℕ ⊕ ℕ) →₀ ℤ) → MixedIntegerWord (ℕ ⊕ ℕ) «ι» S F n q)
+  (inverse : MixedInverseRates) (depth : ℕ)
+local notation "crossExit" => ((site.fourthExit r).withMaterialPhases phase wave)
+local notation "crossGrid" => (secondaryCubicGrid crossExit U W old fresh)
+local notation "crossCell" => (mixedGridCell (crossGrid).labels)
+local notation "crossBase" => (mixedGridWord crossExit (crossGrid).labels (crossGrid).origin shape)
+local notation "crossMask" => (fun (a : Fin (crossGrid).count) (y : X) ↦
+  (crossGrid).partition (crossCell a) ((site.chart (crossBase a).source).symm y))
+local notation "crossWords" => (fun a : Fin (crossGrid).count ↦
+  (crossBase a).withFoldedSource j crossExit U W U 1 (crossMask a))
+local notation "crossFees" => (mixedUnitFees (κ:=Key) («ι»:=«ι») (q:=q) (M:=M) j β basis inverse m depth)
+local notation "crossData" => (mixedComponentData crossWords j site.chart depth m site.slope site.amplitude
+  (crossFees).1 (crossFees).2 (site.transition m) site.δ (fun _ _ ↦ 0) (fun _ _ _ ↦ 0))
+local notation "crossKeep" => (fun a : Fin (crossGrid).count ↦ 2 ≤ (mixedGridLabel (crossGrid).labels a).support.card)
+
+include rawRates rawCost in
+/-- Assemble the response on the actual atlas of the cross term. The
+old observation width is used for the modes and only the discounted
+exit bill is consumed. Both quadratures come from the same purchase. -/
+theorem secondaryCubicGrid_of_exit_bill
+    (zu : U.weight.mean = 0) (zw : W.weight.mean = 0)
+    (fit : (site.fourthExit r).δ ≤ site.δ)
+    (geom : ∀ a, inverse.words j β basis (crossWords a) (site.chart (crossWords a).source)
+      site.G site.slope site.amplitude (m+3+depth))
+    (inside : ∀ a, (crossGrid).body (crossCell a) ⊆ (crossWords a).domain)
+    (inWindow : ∀ a, (site.chart (crossWords a).source).symm '' (crossWords a).outerBody ⊆
+      site.window (crossWords a).source)
+    (band : ∀ a, 0 < (crossWords a).determinant ∧ site.amplitude^(crossWords a).exponent ≤ 1)
+    (bill : quarticModeBill crossExit 2 m ((crossData).exitPrices site.δ (site.fourthExit r).δ) crossKeep) :
+    ∃ C : Weight, C.weight.mean = 0 ∧ C.hasLetterOrder 3 ∧
+      (∀ a, ∃ (b : «ι») (palette : Finset Key) (O : Set X),
+        C.label a ∈ selectedReturnWordSet palette 3 O ((crossExit).forcing U W U 1 b)) ∧
+      (crossExit).uses C ((crossExit).forcing U W U 1) ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2
+        (quarticThirdForcing U.weight W.weight) C.weight site.reference (site.chart b) z m
+        (Real.sqrt site.amplitude) site.σ site.amplitude (site.fourthExit r).δ 11 11) := by
+  classical
+  let H := crossGrid
+  let cells := crossWords
+  let fees := crossFees
+  let data := crossData
+  have reads (a : Fin H.count) : H.reads data a := by
+    intro b z hz u v
+    refine mixedGrid_observed_principal crossExit j U W U 1 H.partition H.labels H.origin
+      shape a ?_ b z u v hz
+    intro x hx
+    obtain ⟨target,body⟩ := H.carries (mixedGridCell H.labels a) x hx
+    exact ⟨target,inside a body⟩
+  have buy := mixedUnitFees_spec (κ:=Key) («ι»:=«ι») (q:=q) (M:=M) j β basis inverse m depth
+  have supply (a : Fin H.count) : ∃ mode : QuarticModeField n M,
+      data.ModeReady site.chart site.obs site.reference site.σ site.δ m a mode ∧
+      tsupport mode.realField ⊆ (site.chart (cells a).source).symm '' (cells a).body ∧
+      tsupport mode.imagField ⊆ (site.chart (cells a).source).symm '' (cells a).body := by
+    let word := cells a
+    have outer : word.body ⊆ word.outerBody :=
+      mixedWordBody_subset word.forcing (geom a).compact.isClosed (geom a).input.2.2.1
+    have cc : 0 ≤ fees.1 := zero_le_one.trans buy.1
+    have kk : 0 ≤ fees.2 := buy.2.1
+    have hw : 0 < site.amplitude^word.exponent := Real.rpow_pos_of_pos site.positive _
+    have hd : 0 < word.determinant := (band a).1
+    have hs : 0 ≤ word.seed := (geom a).seed_pos.le
+    have hv : 0 ≤ word.velocity depth site.slope site.amplitude fees.1 fees.2 := by
+      dsimp [MixedIntegerWord.velocity,integerReturnRawVelocity]
+      positivity
+    have he : 0 ≤ word.error depth site.amplitude fees.1 fees.2 := by
+      dsimp [MixedIntegerWord.error,integerReturnRawError]
+      positivity
+    have paid := buy.2.2 word (site.chart word.source)
+      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) _ _) site.G
+      (contMDiff_const_rescale site.reference site.smooth (site.scale:ℝ)⁻¹) site.slope site.amplitude
+      site.slope_ne site.positive hd (band a).2 (geom a)
+    have ready := mixedPurchasedPiece_ready cells j site.atlas site.window site.closed site.inside
+      site.center site.scale site.smallScale site.reference site.smooth m depth site.slope site.amplitude
+      fees.1 fees.2 site.δ (Real.rpow_pos_of_pos site.positive _)
+      (Real.rpow_le_one site.positive.le site.small site.exponent_nonneg)
+      (fun _ _ ↦ 0) (fun _ _ _ ↦ 0) a (geom a).openDomain (geom a).inChart
+      ((geom a).compact.of_isClosed_subset isClosed_closure outer)
+      (outer.trans (geom a).sampledBody) (geom a).sample
+      ((Set.image_mono outer).trans (inWindow a)) hv he paid
+    exact ⟨paid.some.mode,ready.1,paid.some.realSupport,paid.some.imagSupport⟩
+  choose responses ready realBody imagBody using supply
+  let base := site.fourthExit r
+  let live := crossExit
+  let mean := secondaryCubicMeanData (q:=q) j β basis base phase wave r m rawRates rawCost U W old fresh zw
+  let normalField := finiteNormalMean Finset.univ mean.summands
+  let C : Weight := ⟨QuarticWeight.fromComponents data.wavelength normalField responses,mixedGridLabel H.labels⟩
+  refine ⟨C,?_,H.hasLetterOrder data.wavelength normalField responses,?_,?_,?_⟩
+  · let empty : Fin 0 → QuarticMeanField n M := fun i ↦ Fin.elim0 i
+    change (finiteNormalMean Finset.univ empty).field = 0
+    simp [finiteNormalMean]
+  · intro a
+    let c := mixedGridCell H.labels a
+    exact ⟨H.origin c,H.palette c,H.body c,(mixedGridIndex H.labels a).2.property⟩
+  · intro b O op within
+    have body (a : Fin H.count) : (cells a).body ⊆ (site.chart (cells a).source).target :=
+      (mixedWordBody_subset (cells a).forcing (geom a).compact.isClosed (geom a).input.2.2.1).trans
+        ((geom a).sampledBody.trans ((geom a).sample.trans (geom a).inChart))
+    exact mixedReturn_uses_forcing j cells live.chart b (live.phase b) (live.wavelength b)
+      normalField responses live.amplitude (live.forcing U W U 1 b) crossMask
+      (fun a ↦ (geom a).inChart) body realBody imagBody
+      (fun a ↦ (crossBase a).withFoldedSource_reads j base phase wave U W U 1
+        (crossMask a) (geom a).inChart b) O op within
+  let exit := data.exitPrices site.δ base.δ
+  let priced := {exit with meanValue := fun _ _ ↦ 0, meanError := fun _ _ _ ↦ 0}
+  have full := RegisteredGridSpectrum.physical_mean (q:=q) base phase wave H j β basis
+    r m rawRates rawCost mean priced reads rfl rfl
+  have enough := quarticFeedbackBase_ge m (nativeGridFeedbackDepth n r) 1
+  have normal : priced.MeanReady site.chart site.obs (quarticThirdForcing U.weight W.weight)
+      site.reference site.σ base.δ m normalField := by
+    intro b z hz
+    obtain ⟨v,jet⟩ := full b z hz
+    exact ⟨⟨v.1,fun k hk ↦ v.2 k (hk.trans (Nat.add_le_add_right enough 2))⟩,
+      fun k hk ↦ jet k (hk.trans enough)⟩
+  have hp : 0 < base.δ := Real.rpow_pos_of_pos site.positive _
+  have hδ := hp.trans_le fit
+  have narrowed (a : Fin H.count) :
+      priced.ModeReady site.chart site.obs site.reference site.σ base.δ m a (responses a) := by
+    intro b z hz
+    obtain ⟨native,terms⟩ := ready a b z hz
+    refine ⟨⟨native.1,fun i hi ↦
+      (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hp.le fit i) (norm_nonneg _)).trans
+        (native.2 i hi)⟩,?_⟩
+    intro k hk u v
+    obtain ⟨g⟩ := terms k hk u v
+    refine ⟨⟨g.transport,⟨g.jet.window,g.jet.isOpen,g.jet.mem,g.jet.reg,?_⟩,
+      g.nonzero,g.demodulated⟩⟩
+    have bound := mul_le_mul_of_nonneg_left g.jet.bound (pow_nonneg (div_nonneg hp.le hδ.le) k)
+    rw [← mul_assoc,← mul_pow,div_mul_cancel₀ _ hδ.ne',← mul_assoc] at bound
+    exact bound
+  have kept : (Finset.univ.filter crossKeep) = (Finset.univ : Finset (Fin H.count)) := by
+    ext a
+    exact ⟨fun _ ↦ Finset.mem_univ _,fun ha ↦ Finset.mem_filter.mpr
+      ⟨ha,secondaryCubicGrid_support live U W old fresh zu zw a⟩⟩
+  intro b z hz
+  refine ⟨priced.weightPricesOfComponents (i:=2) normalField responses normal narrowed ?_ b z hz⟩
+  intro o y hy
+  have paid := bill o y hy
+  rw [kept] at paid
+  have large (x : ℝ) (hx : 0 ≤ x) : x ≤ 11*x :=
+    le_mul_of_one_le_left hx (by norm_num)
+  simp only [priced,zero_add,abs_of_nonneg (Real.sqrt_nonneg _)]
+  exact ⟨paid.1.trans (large _ (mul_nonneg (Real.rpow_nonneg site.positive.le _)
+    (Real.rpow_nonneg hp.le _))),fun k hk ↦ (paid.2 k hk).trans
+      (large _ (Real.rpow_nonneg site.positive.le _))⟩
+
+#print axioms secondaryCubicGrid_of_exit_bill
+
+/-- At the crossing, the active palette is the union of the old and
+fresh letters. Both inputs are single letters. Counting the two
+Gram factors before padding keeps the palette price quadratic. -/
+private theorem secondaryCubicGrid_seed_sum
+    (first : MixedPrimaryCover (L) U) (second : MixedPrimaryCover (L) W)
+    (tariff : MixedStageRates)
+    (geom : ∀ a, inverse.words j β basis (crossWords a) (site.chart (crossWords a).source)
+      site.G site.slope site.amplitude (m+3+depth))
+    (seed : ∀ a, (crossWords a).seed ≤ (tariff.seed:ℝ)*site.amplitude^(-tariff.seedLoss)*
+      site.δ^(-3*((1:Fin 3).val:ℝ)/2))
+    (cuts : (Fintype.card «ι»:ℝ) ≤ (tariff.cut:ℝ)*site.amplitude^(-tariff.cutLoss))
+    (b : «ι») (z : X) (hz : z ∈ site.obs b) :
+    let active := activeIntegerPacketModes site.chart (fun a ↦ (crossWords a).source)
+      (fun a ↦ (crossWords a).body) b z
+    (∑ a ∈ active, (crossWords a).seed) ≤
+      ((tariff.cut:ℝ)*(1+2*((first.countRate:ℝ)+second.countRate))^(2:ℕ)*tariff.seed)*
+      site.amplitude^(-(tariff.cutLoss+((2:ℕ):ℝ)*max (first.loss:ℝ) (second.loss:ℝ)+tariff.seedLoss))*
+      site.δ^(-3*((1:Fin 3).val:ℝ)/2) := by
+  classical
+  intro active
+  let observed := L
+  let H := crossGrid
+  let cells := crossWords
+  have ht : z ∈ (observed.chart b).target :=
+    nativeOuterCutoff_support_in_chart (observed.atlas.supportCutoff b) _ _ hz
+  let alphabet := secondaryObservedPalette observed first second b z
+  obtain ⟨O,op,inside,zo,left,right⟩ := secondary_palette_at observed first second b z ht
+  have one := palette_letter_at observed U first b O alphabet left
+  have two := palette_letter_at observed W second b O alphabet right
+  have count {A : Weight} (cover : MixedPrimaryCover observed A) :
+      ((integerObservedPrimaries observed.chart cover.source cover.body cover.primary b z).card:ℝ) ≤
+        (cover.countRate:ℝ)*site.amplitude^(-(cover.loss:ℝ)) := by
+    apply le_trans _ (cover.count b z hz)
+    exact_mod_cast integerObservedPrimaries_card observed.chart cover.source cover.body cover.primary b z
+  have many : (alphabet.card:ℝ) ≤ ((first.countRate:ℝ)+second.countRate)*
+      site.amplitude^(-max (first.loss:ℝ) (second.loss:ℝ)) :=
+    marked_union_count _ _ site.positive site.small first.countRate.2 second.countRate.2 (count first) (count second)
+  have pieces : ((Finset.univ : Finset «ι»).card:ℝ) ≤ (tariff.cut:ℝ)*site.amplitude^(-tariff.cutLoss) := by
+    simpa only [Finset.card_univ] using cuts
+  refine mixedWord_active_source_price active Finset.univ crossCell (fun a ↦ (cells a).label)
+    alphabet (2:ℕ) (1:Fin 3).val (fun a ↦ (cells a).seed) site.positive site.small
+    (Real.rpow_pos_of_pos site.positive _) (add_nonneg first.countRate.2 second.countRate.2)
+    tariff.seed.2 tariff.cut.2 (le_max_of_le_left first.loss.2) many pieces
+    (fun _ _ ↦ Finset.mem_univ _) ?_ (mixedGridCell_label_injective H.labels).injOn (fun a _ ↦ seed a)
+  intro a ha
+  have outer : (cells a).body ⊆ (cells a).outerBody :=
+    mixedWordBody_subset (cells a).forcing (geom a).compact.isClosed (geom a).input.2.2.1
+  have body := outer.trans ((geom a).sampledBody.trans ((geom a).sample.trans (geom a).inChart))
+  let e := observed.chart (cells a).source
+  let ob := observed.chart b
+  have read : (cells a).reads j e ob (crossMask a) (observed.forcing U W U 1 b) :=
+    (crossBase a).withFoldedSource_reads j site phase wave U W U 1 (crossMask a) (geom a).inChart b
+  obtain ⟨y,hy,hit,near,nz⟩ := mixedWordBody_overlap e ob op ht zo (geom a).inChart
+    (cells a).forcing body (Finset.mem_filter.mp ha).2
+  refine Classical.byContradiction ?_
+  intro outside
+  have opp : -(cells a).label ∉ integerPrimaryWords alphabet 2 :=
+    fun yes ↦ outside (by simpa using integerPrimaryWords_neg yes)
+  let x := ob (e.symm y)
+  have vanish (u v : X) :
+      foldedIntegerSource (observed.forcing U W U 1 b u v x) (cells a).label = 0 := by
+    let k := fun T : Weight ↦ T.carriers (observed.phase b) (observed.wavelength b)
+    have lo := grid_velocities observed U alphabet 1 b x (one x near)
+    have hi := grid_velocities observed W alphabet 1 b x (two x near)
+    have table : IntegerTableOn alphabet 2 (observed.forcing U W U 1 b u v x) :=
+      ((physicalGram_integerTableOn (k U) (k W) alphabet 1 1 ob x u v (lo u) (hi v)).add
+       (physicalGram_integerTableOn (k W) (k U) alphabet 1 1 ob x u v (hi u) (lo v))).neg
+    obtain ⟨p₁,p₂⟩ := table _ outside
+    obtain ⟨q₁,q₂⟩ := table _ opp
+    refine Classical.byContradiction ?_
+    intro present
+    have nonzero := (foldedIntegerSource_ne_zero_iff _ _).1 present
+    exact nonzero.elim (fun re ↦ re (by rw [p₁,q₁,add_zero]))
+      (fun im ↦ im (by rw [p₂,q₂,sub_zero]))
+  dsimp only [x] at vanish
+  have zero := integerReturnPrincipal_zero_at j (cells a).forcing y (fun u v ↦ by
+    rw [read y hy hit u v]
+    simp only [Function.comp_apply,vanish,add_zero,mul_zero,zero_div])
+  exact nz.elim (fun bad ↦ bad zero.1) (fun bad ↦ bad zero.2)
+
+/-- A uniform square allowance for the two chain prices suffices to
+purchase the whole crossing. The price depends on the two covers and
+the unit inverse, without any assumed sum over returned modes. -/
+theorem secondaryCubicGrid_exit_bill_of_rates
+    (zu : U.weight.mean = 0) (zw : W.weight.mean = 0)
+    (fit : (site.fourthExit r).δ ≤ site.δ)
+    (first : MixedPrimaryCover (L) U) (second : MixedPrimaryCover (L) W)
+    (tariff : MixedStageRates)
+    (geom : ∀ a, inverse.words j β basis (crossWords a) (site.chart (crossWords a).source)
+      site.G site.slope site.amplitude (m+3+depth))
+    (seed : ∀ a, (crossWords a).seed ≤ (tariff.seed:ℝ)*site.amplitude^(-tariff.seedLoss)*
+      site.δ^(-3*((1:Fin 3).val:ℝ)/2))
+    (cuts : (Fintype.card «ι»:ℝ) ≤ (tariff.cut:ℝ)*site.amplitude^(-tariff.cutLoss))
+    (band : ∀ a, let w := site.amplitude^(crossWords a).exponent
+      site.δ ≤ w ∧ w ≤ 1 ∧ 0 < (crossWords a).determinant ∧
+      site.δ^(1/2:ℝ) ≤ tariff.determinant*(crossWords a).determinant ∧
+      w/(Real.sqrt w*(crossWords a).determinant) ≤ tariff.determinant*site.amplitude^tariff.gap)
+    (tight : tariff.cutLoss+((2:ℕ):ℝ)*max (first.loss:ℝ) (second.loss:ℝ)+tariff.seedLoss ≤ 1/160)
+    (long : 3 ≤ tariff.gap*((depth+1:ℕ):ℝ))
+    (small : (crossFees).1*((tariff.determinant:ℝ)*site.amplitude^tariff.gap) ≤ 1)
+    {cap u : ℝ} (hu : u ≤ 1)
+    (schedule : ∀ coeff gain : ℝ, coeff ≤ cap → 1/40 ≤ gain → coeff*site.amplitude^gain ≤ u)
+    (fits : let quote := mixedChainPrices (q:=q) j β basis (L) inverse tariff m depth
+        (2:ℕ) ((first.countRate:ℝ)+second.countRate)
+      quote.1^2 ≤ cap ∧ quote.2^2 ≤ cap) :
+    quarticModeBill crossExit 2 m ((crossData).exitPrices site.δ (site.fourthExit r).δ) crossKeep := by
+  classical
+  let cells := crossWords
+  let fees := crossFees
+  have unit := mixedUnitFees_spec (κ:=Key) («ι»:=«ι») (q:=q) (M:=M) j β basis inverse m depth
+  have cc : 0 ≤ fees.1 := zero_le_one.trans unit.1
+  have kk : 0 ≤ fees.2 := unit.2.1
+  have hT : 0 ≤ site.transition m :=
+    zero_le_one.trans (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside m).1
+  have hv : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have nonnegM : 0 ≤ mixedMovementPrice (site.transition m) tariff.determinant fees.2 m depth := by
+    dsimp [mixedMovementPrice,packetTransitionPrice]
+    positivity
+  have nonnegE : 0 ≤ mixedLastPrice (site.transition m) fees.1 tariff.determinant fees.2 m depth := by
+    dsimp [mixedLastPrice,packetTransportPrice]
+    positivity
+  let B := (tariff.cut:ℝ)*(1+2*((first.countRate:ℝ)+second.countRate))^(2:ℕ)*tariff.seed
+  have discounted (a x : ℝ) (ha : 0 ≤ a) (hf : (a+x)^2 ≤ cap) :
+      x*site.amplitude^(3/160:ℝ) ≤ 1 := by
+    have sq := (schedule ((a+x)^2) (3/160+3/160) hf (by norm_num)).trans hu
+    rw [Real.rpow_add site.positive,← pow_two,← mul_pow] at sq
+    refine (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left ha)
+      (Real.rpow_nonneg site.positive.le _)).trans ?_
+    nlinarith only [sq,sq_nonneg ((a+x)*site.amplitude^(3/160:ℝ)-1)]
+  have kept : (Finset.univ.filter crossKeep) = (Finset.univ : Finset (Fin (crossGrid).count)) := by
+    ext a
+    exact ⟨fun _ ↦ Finset.mem_univ _,fun ha ↦ Finset.mem_filter.mpr
+      ⟨ha,secondaryCubicGrid_support crossExit U W old fresh zu zw a⟩⟩
+  have paid : quarticModeBill (L) 2 m crossData crossKeep := by
+    intro b z hz
+    rw [kept]
+    have total := secondaryCubicGrid_seed_sum (q:=q) j β basis site phase wave r m U W old fresh
+      shape inverse depth first second tariff geom seed cuts b z hz
+    have bound := mixedComponentData_charges cells j site.chart depth m site.positive site.slope_le hv unit.1 kk
+      tariff.determinant.2 hT small (fun a ↦ (geom a).seed_pos.le) band (fun _ _ ↦ 0) (fun _ _ _ ↦ 0) b z
+    have pay (k : ℕ) (hk : k ≤ m) := registered_mode_sums (r:=1) («L»:=depth) site.positive site.small
+      site.exponent_nonneg site.exponent_small (by decide)
+      (show 0 ≤ B by dsimp only [B]; positivity) nonnegM nonnegE tight long
+      (discounted _ _ tariff.meanMovement.property fits.1)
+      (discounted _ _ tariff.meanError.property fits.2) total bound.1 (bound.2 k hk)
+    exact ⟨(pay 0 (Nat.zero_le m)).1.trans_eq (one_mul _),
+      fun k hk ↦ (pay k hk).2.trans_eq (one_mul _)⟩
+  exact paid.radial_exit (stage:=r) fit le_rfl
+
+#print axioms secondaryCubicGrid_exit_bill_of_rates
+
+include rawRates rawCost in
+/-- Pay the crossing at the wavelength of the fresh register. The
+position and error use the same depth and determinant floor. The
+inverse is read at the fresh width throughout. -/
+theorem secondaryCubicGrid_at_exit
+    (zu : U.weight.mean = 0) (zw : W.weight.mean = 0)
+    (first : MixedPrimaryCover crossExit U) (second : MixedPrimaryCover crossExit W)
+    (source det : ℝ≥0) (loss : ℝ) (pos : 0 < (det:ℝ))
+    (blank : ∀ a, inverse.words j β basis (crossBase a).blank (site.chart (crossBase a).source)
+      site.G site.slope site.amplitude (m+3+d))
+    (slow : ∀ a, MixedWordNativeSource j (crossBase a) crossExit U W U 1 (m+3+d) (crossMask a))
+    (inside : ∀ a, (crossGrid).body (crossCell a) ⊆ (crossBase a).domain)
+    (inWindow : ∀ a, (site.chart (crossBase a).source).symm '' (crossBase a).outerBody ⊆
+      site.window (crossBase a).source)
+    (kind : ∀ a, (crossBase a).exponent = (site.fourthExit r).exponent)
+    (floor : ∀ a, site.amplitude^(physicalFeedbackMargin r/4) ≤ (det:ℝ)*(crossBase a).determinant)
+    (seed : ∀ a, (crossBase a).seed ≤ (source:ℝ)*site.amplitude^(-loss)*
+      (site.fourthExit r).δ^(-3*((1:Fin 3).val:ℝ)/2))
+    (tight : ((2:ℕ):ℝ)*max (first.loss:ℝ) (second.loss:ℝ)+loss ≤ 1/160)
+    (entered : site.amplitude ≤ physicalFeedbackEntryCap r det
+      (mixedUnitFees (κ:=Key) («ι»:=«ι») (q:=q) (M:=M) j β basis inverse m d).1)
+    {cap u : ℝ} (hu : u ≤ 1)
+    (schedule : ∀ coeff gain : ℝ, coeff ≤ cap → 1/40 ≤ gain → coeff*site.amplitude^gain ≤ u)
+    (fits :
+      let tariff : MixedStageRates := ⟨Fintype.card «ι»,source,det,0,loss,physicalFeedbackGain r,0,0⟩
+      let quote := mixedChainPrices (q:=q) j β basis crossExit inverse tariff m d
+        (2:ℕ) ((first.countRate:ℝ)+second.countRate)
+      quote.1^2 ≤ cap ∧ quote.2^2 ≤ cap) :
+    ∃ C : Weight, C.weight.mean = 0 ∧ C.hasLetterOrder 3 ∧
+      (∀ a, ∃ (b : «ι») (palette : Finset Key) (O : Set X),
+        C.label a ∈ selectedReturnWordSet palette 3 O ((crossExit).forcing U W U 1 b)) ∧
+      (crossExit).uses C ((crossExit).forcing U W U 1) ∧
+      ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2
+        (quarticThirdForcing U.weight W.weight) C.weight site.reference (site.chart b) z m
+        (Real.sqrt site.amplitude) site.σ site.amplitude (site.fourthExit r).δ 11 11) := by
+  let base := site.fourthExit r
+  let tariff : MixedStageRates := ⟨Fintype.card «ι»,source,det,0,loss,physicalFeedbackGain r,0,0⟩
+  have margin : physicalFeedbackMargin r ≤ blockExponent r/2 := by
+    unfold physicalFeedbackMargin
+    linarith only [blockExponent_pos r]
+  have gap : physicalFeedbackGain r ≤ blockExponent r/2-physicalFeedbackMargin r/4 := by
+    unfold physicalFeedbackGain
+    linarith only [margin]
+  have half : physicalFeedbackMargin r/4 ≤ (blockExponent r+2*fourthExitSlope r)/2 := by
+    linarith only [margin,physicalFeedbackMargin_pos r,(fourthExitSlope_spec r).1]
+  have band (a : Fin (crossGrid).count) :
+      let w := site.amplitude^(crossBase a).exponent
+      base.δ ≤ w ∧ w ≤ 1 ∧ 0 < (crossBase a).determinant ∧
+      base.δ^(1/2:ℝ) ≤ (det:ℝ)*(crossBase a).determinant ∧
+      w/(Real.sqrt w*(crossBase a).determinant) ≤ (det:ℝ)*site.amplitude^(physicalFeedbackGain r) := by
+    intro w
+    have hd : 0 < (crossBase a).determinant :=
+      pos_of_mul_pos_right ((Real.rpow_pos_of_pos site.positive _).trans_le (floor a)) pos.le
+    have windows := integerReturn_paper_windows site.positive site.small (blockExponent_pos r).le
+      (fourthExitSlope_spec r).1.le hd (floor a) gap half (Or.inr (kind a))
+    have root : Real.sqrt w = site.amplitude^((crossBase a).exponent/2) := by
+      dsimp only [w]
+      rw [Real.sqrt_eq_rpow,← Real.rpow_mul site.positive.le]
+      congr 1 <;> ring
+    exact ⟨windows.1,windows.2.1,hd,windows.2.2.1,by rw [root]; exact windows.2.2.2⟩
+  have geom (a : Fin (crossGrid).count) :
+      inverse.words j β basis (crossWords a) (site.chart (crossWords a).source)
+        site.G site.slope site.amplitude (m+3+d) := by
+    obtain ⟨cutoff,off,one,two,three,paid⟩ := (slow a).bounds
+    exact (crossBase a).withFoldedSource_geometry j β basis crossExit U W U 1 inverse (m+3+d)
+      (crossMask a) (slow a).cutoffPrice (band a).2.1 (blank a)
+      (slow a).first (slow a).second (slow a).third cutoff off one two three paid
+  have cuts : (Fintype.card «ι»:ℝ) ≤ (tariff.cut:ℝ)*site.amplitude^(-tariff.cutLoss) := by
+    simp [tariff]
+  have held : tariff.cutLoss+((2:ℕ):ℝ)*max (first.loss:ℝ) (second.loss:ℝ)+tariff.seedLoss ≤ 1/160 := by
+    simpa only [tariff,zero_add] using tight
+  have unit := mixedUnitFees_spec (κ:=Key) («ι»:=«ι») (q:=q) (M:=M) j β basis inverse m d
+  have small := ((physicalFeedbackEntryCap_spec (r:=r) pos unit.1).2.2 site.amplitude site.positive entered).1
+  have bill := secondaryCubicGrid_exit_bill_of_rates (q:=q) j β basis base phase wave r m U W old fresh
+    shape inverse d zu zw le_rfl first second tariff geom seed cuts band held (nativeGridFeedbackDepth_spec n r).2
+    small hu schedule fits
+  exact secondaryCubicGrid_of_exit_bill (q:=q) j β basis base phase wave r m rawRates rawCost U W old fresh
+    shape inverse d zu zw le_rfl geom inside inWindow (fun a ↦ ⟨(band a).2.2.1,(band a).2.1⟩) bill
+
+#print axioms secondaryCubicGrid_at_exit
+
+end SecondaryCrossCells
+
 end SecondaryExit
 end CriticalEmbedding.Convergence
 end
@@ -79620,6 +80644,109 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
 open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 open NewBatch01 NewBatch06 Correction.IntegerCarriers
 
+section SequentialRadialRejection
+universe uReturnAtlas
+open Correction.IntegerCarriers
+local notation "RKey" => (ℕ ⊕ ℕ)
+local notation "RWeight" => MixedPhysicalWeight RKey n M
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 24000000
+set_option synthInstance.maxHeartbeats 350000
+set_option maxRecDepth 16000
+
+/-- Use the actual cubic solve at the updated first-mean price. Only the
+three already solved weights are moved to the narrower width. In particular
+a mode containing a new secondary letter never has to oscillate at a
+wavelength greater than that of its fastest letter. -/
+theorem RegisteredFailedStage.reject_sequential_radial_modes
+    {L : Type uReturnAtlas} [Fintype L] [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    {chosen : PhysicalTransferBlocks atlas} {centers : L → CriticalEmbedding.E n}
+    {e : {v : ℝ // 0 < v}} {small : (e:ℝ) ≤ 1} {g : Reference.Draft.Metric n M}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers e small g Fout
+      ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+    (prices : ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity)
+    (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (P : PhysicalFeedbackParameters n failed.stage)
+    (geometry : MixedPriceGeometry atlas)
+    (phase₀ : L → RKey → CriticalEmbedding.E n → ℝ) (wave₀ : L → RKey → ℝ)
+    (phase : RKey → M → ℝ) (wave : RKey → ℝ)
+    {J S F : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis J ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis J ℝ F)
+    (raw : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts) (extra : ℝ≥0)
+    {C₂ C₃ : Type*} [Fintype C₂] [Fintype C₃] :
+    let r := failed.stage
+    let m := (chosen.block (r+1)).grade
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block r) g Fout smooth
+      μ hμ hμ₁ r P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+    let installed := site.withMaterialPhases phase wave
+    ∀ U : RWeight, (∃ primary : PrimaryFeedbackComponents installed m 1 1, primary.selected = U) →
+    ∀ (second : RegisteredSplitStage (q:=q) tensor dual basis site phase wave r m raw cost
+        U U U 0 C₂)
+      (third : RegisteredSplitStage (q:=q) tensor dual basis site phase wave r m raw
+        (cost.registeredSplitReserve 0 extra) U second.output U 1 C₃)
+      (W C : RWeight),
+    let base := site.fourthExit r
+    let live := base.withMaterialPhases phase wave
+    let V := second.output
+    let Z := third.output
+    RadialTerminal.{uReturnAtlas,_,_} base phase wave r m U V Z W C →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+      site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    (∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 2 (quarticThirdForcing U.weight W.weight)
+      C.weight site.reference (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11)) →
+    ∀ (old : U.label = sampledPrimaryLabel) (fresh : W.label = secondaryRegisterLabel)
+      (quadratic : ∀ i, ∃ (b : L) (palette : Finset RKey) (O : Set (CriticalEmbedding.E n)),
+        V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b))
+      (cubic : Z.hasLetterOrder 3)
+      (mixed : ∀ i, ∃ (b : L) (palette : Finset RKey) (O : Set (CriticalEmbedding.E n)),
+        C.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)),
+    let G := radialFourthGrid live U V Z W C old fresh quadratic cubic mixed
+    let single := fun a : Fin G.count ↦ (mixedGridLabel G.labels a).support.card ≤ 1
+    let many := fun a : Fin G.count ↦ 2 ≤ (mixedGridLabel G.labels a).support.card
+    ∀ harm mix : QuarticComponentData n L G.count,
+    (∀ a, single a → G.reads harm a ∧ ∃ out : QuarticModeField n M,
+      harm.ModeReady site.chart site.obs site.reference site.σ base.δ m a out) →
+    (∀ a, many a → G.reads mix a ∧ ∃ out : QuarticModeField n M,
+      mix.ModeReady site.chart site.obs site.reference site.σ base.δ m a out) →
+    quarticModeBill live 3 m harm single → quarticModeBill live 3 m mix many → False := by
+  intro r m site installed U charged
+  obtain ⟨primary,rfl⟩ := charged
+  intro second third W C base live V Z terminal secondary cross old fresh quadratic cubic mixed
+    G single many harm mix oneMode manyMode oneBill manyBill
+  obtain ⟨grid,data,read,modes,ready,one,manyPaid⟩ :=
+    radialFourthGrid_of_earlier_modes live r m primary.selected V Z W C old fresh quadratic cubic
+      mixed harm mix oneMode manyMode oneBill manyBill le_rfl
+  obtain ⟨P₄,solve⟩ := terminal
+  have final := solve grid data read modes ready one manyPaid
+  have budget := registered_room_budgets prices.prices r
+  obtain ⟨u,hu,p₁⟩ := QuarticComponentSolve.exists_weight primary.componentSolve
+  obtain ⟨v,hv,p₂⟩ := QuarticComponentSolve.exists_weight second.solve
+  obtain ⟨z,hz,p₃⟩ := QuarticComponentSolve.exists_weight third.solve
+  have eu : u = primary.selected.weight := hu
+  have ev : v = V.weight := hv
+  have ez : z = Z.weight := hz
+  subst u v z
+  have hw : 0 < base.δ := Real.rpow_pos_of_pos site.positive _
+  have fit : base.δ ≤ site.δ := (site.fourthExit_width P rfl).2
+  have pay := final.2 (chosen.block r) 16 (by norm_num) budget
+    (fun b x hx ↦ ⟨(p₁ b x hx).some.atNarrowerWidth site.positive hw fit (by norm_num)⟩)
+    (fun b x hx ↦ ⟨(p₂ b x hx).some.atNarrowerWidth site.positive hw fit (by norm_num)⟩)
+    (fun b x hx ↦ ⟨(p₃ b x hx).some.atNarrowerWidth site.positive hw fit (by norm_num)⟩)
+    (by rw [show (16:ℝ)-5=11 by norm_num]; exact secondary)
+    (by rw [show (16:ℝ)-5=11 by norm_num]; exact cross)
+  let Y₄ := QuarticWeight.fromComponents data.wavelength P₄ modes
+  let ws : Fin 4 → QuarticWeight n M :=
+    ![primary.selected.weight,(V.appendModes W).weight,(Z.appendModes C).weight,Y₄]
+  exact failed.failure ⟨QuarticPacketFamily.ofWeights ws,pay⟩
+
+#print axioms RegisteredFailedStage.reject_sequential_radial_modes
+end SequentialRadialRejection
+
+
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
@@ -80047,6 +81174,513 @@ theorem RegisteredFailedStage.radial_sequential_return
   exact returned primary readV readZ
 
 #print axioms RegisteredFailedStage.radial_sequential_return
+
+section SequentialSecondary
+
+/-- Charge the actual secondary intensity at the fourth scale. The threshold
+is chosen before the amplitude, while the physical radius is evaluated at
+that amplitude. Both tariffs use this same radius. -/
+theorem exists_registered_secondary_exit_gate (stage dim tags p : ℕ)
+    (mass sheet : ℝ≥0) (fee : ℕ → ℝ × ℝ) (native projection : ℝ) :
+    ∃ gate : Pos, ∀ a : ℝ, 0 < a → a ≤ (gate:ℝ) →
+      let e := blockExponent stage
+      let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
+      let fees := fun k ↦ (gain*(fee k).1,gain*(fee k).2)
+      ∃ radius : ℝ≥0,
+        Real.sqrt (mass:ℝ)*Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 fees) ≤ (radius:ℝ) ∧
+        let A := spatialPrimaryTotalPrice dim tags 1 2 radius
+        A*native*a^(3/160:ℝ) ≤ 11 ∧ A*projection*a^(3/160:ℝ) ≤ 11 := by
+  let base : ℝ≥0 := ⟨Real.sqrt (mass:ℝ)*Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 fee),
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)⟩
+  let Z := spatialPrimaryTotalPrice dim tags 1 2 base
+  let K := max |Z*native| |Z*projection|
+  have kn : 0 ≤ K := (abs_nonneg _).trans (le_max_left _ _)
+  have buy := fixedSourceThreshold_spec kn (by norm_num : (0:ℝ) < 1/80)
+    (by norm_num : (0:ℝ) < 11)
+  refine ⟨⟨fixedSourceThreshold K (1/80) 11,buy.1⟩,?_⟩
+  intro a hp entered e gain fees
+  have small : a ≤ 1 := entered.trans buy.2.1.le
+  have gn : 0 ≤ gain := mul_nonneg (Real.rpow_nonneg (Real.rpow_nonneg hp.le _) _)
+    (Real.rpow_nonneg hp.le _)
+  have density : physicalDensityPolynomialFee p 0 fees = gain * physicalDensityPolynomialFee p 0 fee := by
+    unfold physicalDensityPolynomialFee
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp only [fees]
+    rw [abs_mul,abs_of_nonneg gn]
+    ring
+  let radius : ℝ≥0 := ⟨Real.sqrt gain * (base:ℝ),mul_nonneg (Real.sqrt_nonneg _) base.2⟩
+  refine ⟨radius,?_,?_⟩
+  · rw [density,mul_left_comm (sheet:ℝ) gain,Real.sqrt_mul gn,mul_left_comm] <;> exact le_rfl
+  intro A
+  have scale : A = Real.sqrt gain * Z := by
+    dsimp only [A,Z,spatialPrimaryTotalPrice]
+    rw [show (radius:ℝ) = Real.sqrt gain * (base:ℝ) by rfl]
+    ring
+  have discount : Real.sqrt gain * a^(3/160:ℝ) ≤ a^(1/80:ℝ) := by
+    dsimp only [gain]
+    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_add hp,← Real.rpow_mul hp.le,
+      ← Real.rpow_add hp]
+    apply Real.rpow_le_rpow_of_exponent_ge hp small
+    have bound : e ≤ 1/32768 := blockExponent_le stage
+    linarith only [bound]
+  have pre : a^(1/80:ℝ)*K ≤ 11 := by
+    simpa only [one_mul,pow_one] using buy.2.2 a 1 hp entered one_pos le_rfl 1 le_rfl K kn le_rfl
+  have pay (c : ℝ) (cost : |Z*c| ≤ K) : A*c*a^(3/160:ℝ) ≤ 11 := by
+    rw [scale,show Real.sqrt gain * Z * c * a^(3/160:ℝ) =
+      Real.sqrt gain * a^(3/160:ℝ) * (Z*c) by ring]
+    have nn := mul_nonneg (Real.sqrt_nonneg gain) (Real.rpow_nonneg hp.le (3/160:ℝ))
+    exact (mul_le_mul_of_nonneg_left ((le_abs_self _).trans cost) nn).trans
+      ((mul_le_mul_of_nonneg_right discount kn).trans pre)
+  exact ⟨pay native (le_max_left _ _),pay projection (le_max_right _ _)⟩
+
+#print axioms exists_registered_secondary_exit_gate
+
+/-- Reserve both costs for the supplementary field using the installed
+atlas and the table for one unit of fourth forcing. -/
+def registeredSequentialSecondaryGate (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Pos :=
+  let reply := replyAt stage rowCost invCost slow jointCost
+  let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
+  let slotCount := slots stage
+  let N := (chosen.block (stage+1)).grade
+  let mass := fullBank.productMassFee
+  let depth := nativeGridFeedbackDepth n stage
+  let J₀ := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage N)
+    depth (0:Fin 2).castSucc+3
+  let joint := radialMaterialJointFee n J₀ r quote.gaussianValue jointCost
+  let rate := quote.«λ»
+  let value := radialMaterialValueFee n r quote.gaussianValue
+  let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+  let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
+  let hγ : 0 < γ := quote.margin_pos
+
+  let p := depth-520
+  let H := quarticFeedbackOrder N depth
+  let prices := registeredFourthPrices j₀ atlas geometry (N+p+5) sheets mass joint rate value
+    cap (γ/2) slow hr (half_pos hγ)
+  let tariff := (2:ℝ)^(H+1)*materialNativeAmplitudePrice atlas geometry (H+1)*
+    ((groundParameterMenu n rate value hr).positionPrice (H+1):ℝ)
+  let transition := atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside H
+  let move := packetTransitionPrice transition H * spatialPrimaryNativePrice H value.toNNReal tariff.toNNReal
+  let comparison := gaussianProjectionFactor atlas geometry.window geometry.closed geometry.inside N * reply.error
+  (exists_registered_secondary_exit_gate stage n (registeredReturnCount n M L sheets*slotCount) p
+    mass.toNNReal mass.toNNReal (fun k ↦ (prices.2.1 k,prices.2.2 k)) move comparison).choose
+
+universe uSequentialSecondaryCut
+
+set_option maxHeartbeats 60000000 in
+/-- Realize the same radial packets as masked material fields at their true
+density. The terminal return is available for every admissible packet
+table, including the one supplied by the strata. The only outstanding
+source estimate is the local projection on those very fields. -/
+theorem RegisteredFailedStage.radial_sequential_secondary
+    {centers : L → Model} {eScale : Pos} {small : (eScale:ℝ) ≤ 1}
+    {Fout : M → CriticalEmbedding.E (criticalDim n)} {μ h₀ room : ℝ} {exitCap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers eScale small g Fout
+      ((eScale:ℝ)*μ) fourthExitSlope h₀ room exitCap)
+    (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (rowAt invAt slowAt jointAt ceiling : ℕ → ℝ)
+    {spatialLoss : ℕ → ℕ}
+    (below : ∀ k, ceiling k ≤ min (splitGate spatialLoss k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ)
+      (registeredSequentialSecondaryGate (fullBank:=fullBank) quote geometry chosen slots replyAt
+        k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
+    (entered : failed.state.amplitude ≤ ceiling failed.stage)
+    (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
+    (covering : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
+    (inventory : fullBank.RadialAngularInventory degrees
+      (fun k => quarticFeedbackBase (chosen.block (k+1)).grade (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc)
+      coord angular)
+    (reserve speed : ℝ) (positive : 0 < reserve)
+    (layouts : ∀ c ≤ ∑ o : L, Fintype.card (fullBank.Label o true), ∀ ar : Fin c → ℕ,
+      (∀ j, ar j ≤ fullBank.momentArityBound) →
+        RadialMomentStrata ar (degrees failed.stage) (slots failed.stage) reserve ∧
+        Real.sqrt ((radialMomentHaar ar).real univ)*Real.sqrt (slots failed.stage) ≤ speed)
+    (phase₀ : L → (ℕ⊕ℕ) → Model → ℝ) (wave₀ : L → (ℕ⊕ℕ) → ℝ)
+    (phase : (ℕ⊕ℕ) → M → ℝ) (wave : (ℕ⊕ℕ) → ℝ)
+    (U : MaterialWeight) (uLabel : U.label = sampledPrimaryLabel)
+    {Cut₂ Cut₃ : Type*} [Fintype Cut₂] [Fintype Cut₃]
+    {owner : M → L} :
+  let stage := failed.stage
+  let rowCost := rowAt stage
+  let invCost := invAt stage
+  let slow := slowAt stage
+  let jointCost := jointAt stage
+  let reply := replyAt stage rowCost invCost slow jointCost
+  let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
+  let slotCount := slots stage
+  let total := registeredCoarseCount n (sector stage) M L sheets
+  let par := parAt stage
+  let N := (chosen.block (stage+1)).grade
+  let deg := degrees stage
+  let mass := fullBank.productMassFee
+  let depth := nativeGridFeedbackDepth n stage
+  let J₀ := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage N)
+    depth (0:Fin 2).castSucc+3
+  let joint := radialMaterialJointFee n J₀ r quote.gaussianValue jointCost
+  let rate := quote.«λ»
+  let value := radialMaterialValueFee n r quote.gaussianValue
+  let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+  let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
+  let hγ : 0 < γ := quote.margin_pos
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
+    reply.pre reply.mass reply.intensity reply.shape reply.frequency
+  let cost := registeredFirstMovement initialCost
+  let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
+  let materials := registeredRadialMaterialCap qFrame j₀ atlas geometry N deg sheets par mass joint
+    rate value cap γ slow r (angular stage) coord hr hγ rowCost invCost
+  let returns := registeredRadialReturnCap (κ:=ℕ⊕ℕ) (q:=qFrame) atlas geometry stage N rates cost j₀ dual basis
+  let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
+  let buffered := fun i : Fin 3 => (rates i).buffered
+  let start := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=qFrame) (M:=M)
+    j₀ dual basis N depth buffered Q (nativeGridCountRate L n)
+  let site := physicalMixedSite atlas geometry centers eScale small (chosen.block stage) g Fout smooth
+    μ hμ hμ₁ stage par.β par.beta_pos.le par.fine_width failed.state phase₀ wave₀
+  let installed := site.withMaterialPhases phase wave
+  let a := site.amplitude
+  let e := blockExponent stage
+  let p := depth-520
+  (reply.withPrimaryCount total slotCount).PaidFailure (q:=qFrame) j₀ dual basis geometry stage N
+    total slotCount (det stage) dv power par rowCost invCost (ceiling stage) chosen centers eScale small
+    g Fout smooth μ hμ hμ₁ failed.state (spatialLoss stage) →
+  RegisteredFlightGain par a → 1 ≤ slow →
+  ∀ degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β,
+  ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner x))) (nativeRadialBodies (ordinaryBody (owner x)))
+      (r*a^par.β) x,
+    let t := (1+32:ℝ)*a^(e/2-par.β-(e/640-par.β))
+    ∀ ht : 0 < t/128,
+    (∀ x : M, (R x).packet.count ≤ sheets) →
+    (∀ x : M, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (R x) true ∧
+      PurchasedNormalRowBounds (R x).normal met J₀ (R x).packet.window t rowCost invCost) →
+    (∀ x : M, (R x).FourthReceipt J₀ sheets ⟨t/128,ht⟩ t cap γ slow) →
+    (∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
+      ∀ «D» ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ «D» joint) →
+    let J := N+p+5
+    let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
+    let d₀ := Real.sqrt (secondaryAmplitude a^e)
+    let prices := registeredFourthPrices j₀ site.atlas geometry J sheets mass joint rate value
+      cap (γ/2) slow hr (half_pos hγ)
+    let scalar := gain*prices.1
+    let step : Pos := ⟨d₀*a^par.β,(registered_fourth_charges par site.positive site.small degree).2.2.1⟩
+    let fixed := fixedAt stage rowCost invCost slow jointCost
+    let fee := registeredCoarseSplitPrice (κ:=ℕ⊕ℕ) («ι»:=L) (q:=qFrame) (M:=M)
+      j₀ dual basis stage N rates cost Q fixed 0
+    let extra := ((fee.coefficient:ℝ)-((start.2 1).coefficient:ℝ)).toNNReal
+    let updated := cost.registeredSplitReserve 0 extra
+    let bought := updated.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
+    let secondBook := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=qFrame) (M:=M)
+      j₀ dual basis N depth buffered bought (nativeGridCountRate L n)
+    let fee₃ := registeredCoarseSplitPrice (κ:=ℕ⊕ℕ) («ι»:=L) (q:=qFrame) (M:=M)
+      j₀ dual basis stage N rates updated bought fixed 1
+    let increment := ((fee₃.coefficient:ℝ)-((secondBook.2 2).coefficient:ℝ)).toNNReal
+    let finalCost := updated.registeredSplitReserve 1 increment
+    let last := finalCost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
+    let thirdBook := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=qFrame) (M:=M)
+      j₀ dual basis N depth buffered last (nativeGridCountRate L n)
+    ∀ (second : RegisteredSplitStage (q:=qFrame) j₀ dual basis site phase wave stage N rates cost U U U 0 Cut₂)
+      (third : RegisteredSplitStage (q:=qFrame) j₀ dual basis site phase wave stage N rates updated U second.output U 1 Cut₃),
+    let V := second.output
+    let Z := third.output
+    let base := site.fourthExit stage
+    let live := base.withMaterialPhases phase wave
+    let T := mixedFourthZeroTensor live U V Z
+    let H := quarticFeedbackSourceOrder N depth 2
+    (∀ o z, z ∈ site.obs o → installed.observedVelocityWindow U o H w (start.2 0) (par.β+par.η) 0 z) →
+    (∀ o z, z ∈ site.obs o → installed.observedVelocityWindow V o H w (secondBook.2 1) (par.β+par.η) 1 z) →
+    (∀ o z, z ∈ site.obs o → installed.observedVelocityWindow Z o H w (thirdBook.2 2) (par.β+par.η) 2 z) →
+    Z.hasLetterOrder 3 ∧
+      (∀ i, ∃ (o : L) (palette : Finset (ℕ⊕ℕ)) (O : Set Model),
+        V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 o)) ∧
+      (∀ i, ∃ (o : L) (palette : Finset (ℕ⊕ℕ)) (O : Set Model),
+        Z.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U V U 1 o)) ∧
+    ∃ reg : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target,
+    ∃ fit : ∀ x : M, 32*(w:ℝ) ≤ (R x).radius,
+    let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+    ∃ E₀ : ReachedGaussianPartition F, E₀.width = (fun x ↦ (F x).radius/2) ∧
+      E₀.PhysicalBumps F w ∧
+    (∀ i : ↥E₀.labels, ∀ j : ℕ, ∀ ell : Pos, (ell:ℝ) ≤ base.δ → ∀ O Z₀ : Set X,
+      ForcingJet j ell O Z₀ (materialChartPart (site.chart (owner i.val)) (E₀.amplitude F i))
+        (materialNativeAmplitudePrice site.atlas geometry j)) ∧
+    ∃ arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ,
+    ∃ layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1,
+    (∀ i, RadialMomentStrata (arity i) deg slotCount reserve ∧
+      Real.sqrt ((radialMomentHaar (arity i)).real univ)*Real.sqrt slotCount ≤ speed) ∧
+
+    let exit := {(site.fourthExit stage) with demand := T}
+    let d₁ : Pos := ⟨Real.sqrt exit.δ,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos exit.positive _)⟩
+    let mask := fun i : ↥E₀.labels => materialChartPart (exit.chart (owner i.val)) (E₀.amplitude F i)
+    let sm := fun i : ↥E₀.labels => ((E₀.amplitude_data F).2.2.1 i).1
+    let Tables := ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step)) →
+      RadialFixedMomentPacket (arity i) deg slotCount
+    let ready := fun (order : ℕ) (packets : Tables) =>
+      let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary F order p scalar par.secondary
+        (x:=e) (Or.inl rfl) i d₀ step
+      let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+      let W := secondarySiteLatticeWeight atoms prim (fun _ => base.δ)
+      W.weight.mean = 0 ∧ W.label = secondaryRegisterLabel ∧
+
+      (∀ C₀ : MaterialWeight, C₀.weight.mean = 0 →
+        (∀ i, ∃ (b : L) (palette : Finset (ℕ⊕ℕ)) (O : Set X),
+          C₀.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)) →
+        RadialTerminal.{uSequentialSecondaryCut,_,_} site phase wave stage N U V Z W C₀ ∧
+        RadialTerminal.{uSequentialSecondaryCut,_,_} base phase wave stage N U V Z W C₀) ∧
+      let roomAt := E₀.chargedGridRoom F order step atoms
+      let address := E₀.chargedGridPhaseData F order step d₁ atoms
+      ∃ originals : Fin W.weight.count → FixedGaussianMaterial exit,
+      let src := fun a => (originals a).masked (mask (roomAt a)) (sm (roomAt a))
+      (∀ a, (src a).width = d₁) ∧
+      (∀ a, (src a).source = (address a).1 ∧
+        (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+        ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d₁:ℝ)*(3/site.amplitude^par.β)) ∧
+      (∀ a, (src a).center = (address a).2.1 ∧ (src a).frequency = (address a).2.2) ∧
+      ∃ t₁ : Fin W.weight.count → ℝ, (∀ a, 0 ≤ t₁ a) ∧
+      let ρ₁ := fun a => Real.sqrt (site.amplitude^((n:ℝ)*par.β))*Real.sqrt (t₁ a)
+      (∀ a, W.weight.realField a = ρ₁ a • (src a).onManifold (src a).nativeReal) ∧
+      (∀ a, W.weight.imagField a = ρ₁ a • (src a).onManifold (src a).nativeImag) ∧
+      ((∀ a, ∀ x ∈ (src a).body, ∀ u v : X,
+        ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
+          ForcingJet N ⟨exit.δ,Real.rpow_pos_of_pos exit.positive _⟩ O {x}
+            ((src a).spatialSite.sourceProjection site.reference site.σ u v)
+            ((site.amplitude^(2:ℝ))*((reply.error:ℝ)*‖u‖*‖v‖))) →
+        ∀ b z, z ∈ site.obs b → Nonempty (QuarticWeightPrices 0 0 W.weight
+          site.reference (site.chart b) z N (Real.sqrt site.amplitude) site.σ site.amplitude base.δ 11 11))
+    ∃ packets : Tables, (∀ order, ready order packets) ∧ ∀ order qs, ready order qs := by
+  intro stage rowCost invCost slow jointCost reply sheets slotCount total par N deg mass depth J₀
+    joint rate value cap hr hγ initialCost cost rates materials returns Q buffered start site installed
+    a e p paid flight oneSlow degree R t ht counts traced receipts rooms J w gain d₀ prices scalar step
+    fixed fee extra updated bought secondBook fee₃ increment finalCost last thirdBook second third
+    V Z base live T H primary readV readZ
+  have retained := registered_split_exit_prices (q:=qFrame) j₀ dual basis site stage N rates cost fixed
+
+  have prior (k : ℕ) : ceiling k ≤
+      (splitGate spatialLoss k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ) :=
+    (below k).trans (min_le_left _ _)
+  let old := registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
+    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost spatialLoss
+  let paidFee := exitFees spatialLoss stage rowCost invCost slow jointCost
+  have paidNew : a ≤ (exitLimit spatialLoss stage rowCost invCost slow jointCost:ℝ) :=
+    entered.trans ((prior stage).trans (min_le_left _ _))
+  have normalized := RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet
+    (q:=qFrame) (spatialLoss:=spatialLoss stage) j₀ dual basis geometry
+    stage N total slotCount (det stage) dv power par (reply.withPrimaryCount total slotCount)
+    rowCost invCost (ceiling stage) chosen centers eScale small g Fout smooth μ hμ hμ₁
+    failed.state paid phase₀ wave₀ phase wave U V Z paidFee old paidNew retained.2.2 primary readV readZ
+  have smoothT (ob : OpenPartialHomeomorph M X) (ho : ob ∈ maximalAtlas IM ∞ M) :
+      ContDiffOn ℝ ∞ (gain⁻¹ • chartTensorField ob T.val) ob.target := by
+    refine mixed_fourth_zero_tensor_regular live U V Z gain⁻¹ ?_ ob ho
+    intro o z hz
+    obtain ⟨O,opened,hit,_,jet⟩ := normalized o z hz
+    exact ⟨O,opened,hit,jet.smooth⟩
+  have enough : J ≤ J₀ := by
+    change N+p+5 ≤ N+p+3+2*(depth+1)+3
+    omega
+  let v : Pos := ⟨t/128,ht⟩
+  have thin : (w:ℝ) ≤ v := (registered_flight_grid_gain par site rfl v rfl flight).2.1
+  have le : 128*(w:ℝ) ≤ t := by
+    have h : (w:ℝ) ≤ t/128 := thin
+    linarith only [h]
+  have quadratic (i : Fin V.weight.count) : ∃ (o : L) (palette : Finset (ℕ⊕ℕ)) (O : Set Model),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 o) := by
+    let c := mixedGridCell second.spectrum.labels i
+    exact ⟨second.spectrum.origin c,second.spectrum.palette c,second.spectrum.body c,
+      (mixedGridIndex second.spectrum.labels i).2.property⟩
+  refine ⟨third.spectrum.hasLetterOrder third.data.wavelength
+    (finiteNormalMean Finset.univ third.mean.summands) third.modes,quadratic,?_,?_⟩
+  · intro i
+    let c := mixedGridCell third.spectrum.labels i
+    exact ⟨third.spectrum.origin c,third.spectrum.palette c,third.spectrum.body c,
+      (mixedGridIndex third.spectrum.labels i).2.property⟩
+  have material (x : M) := registered_room_angular_material (fullBank:=fullBank)
+    (traced x).1 inventory stage slotCount reserve speed positive (counts x) layouts
+  have frozen (x : M) (k : ℕ) (hk : k ≤ N) :=
+    (material x).1 k (hk.trans (quarticFeedbackBase_ge N depth (0:Fin 2).castSucc))
+  have nn : 0 ≤ r*a^par.β :=
+    mul_nonneg (δpos.le.trans δsmall) (Real.rpow_nonneg site.positive.le _)
+  have inside (o : L) : site.obs o ⊆ CenteredGaussianMenu.sourceInterior site o :=
+    observed_inside_physical_source site chart charted covering o
+  let fourth := registeredRepricedFourth (q:=qFrame) j₀ dual basis geometry stage N total slotCount
+    (det stage) dv power reply paidFee (spatialLoss stage)
+  have reached : a ≤ min (returns:ℝ) (materials:ℝ) :=
+    (registered_repriced_cap_paid stage fourth old site.positive paidNew).1
+  let xPrice := exists_registered_fourth_threshold qFrame j₀ site.atlas geometry p N (deg+1) sheets
+    par mass joint rate value cap γ slow hr hγ rowCost invCost
+  let yPrice := exists_registered_fourth_angular_threshold j₀ site.atlas geometry p N deg sheets
+    par mass joint rate value cap γ slow r (angular stage) coord hr hγ
+  have arrive : a ≤ min xPrice.choose yPrice.choose := reached.trans (min_le_right _ _)
+  let seed := registeredPhysicalSeed (det stage)
+  have err : (seed.meanError 2:ℝ) = 3 := by norm_num [seed,registeredPhysicalSeed]
+  have mov : (seed.meanMovement 2:ℝ) = 3 := by norm_num [seed,registeredPhysicalSeed]
+  -- Keep the mean receipt until both observation widths have been fixed.
+  obtain ⟨reg,fit,E₀,kept,bumps,normal⟩ := registered_fourth_from_radial_cells R par N deg sheets J₀
+    degree enough mass joint rate value cap γ slow hr hγ rowCost invCost fullBank.productMassFee_one
+    oneSlow r (angular stage) coord nn rfl inventory.1 inside t ht thin counts (fun x => (traced x).2)
+    receipts rooms frozen seed err mov phase wave U V Z uLabel (arrive.trans (min_le_left _ _))
+    (arrive.trans (min_le_right _ _)) 1 le_rfl normalized smoothT quadratic
+  let F := fun x ↦ (R x).fourthCell stage T reg w (fit x)
+  refine ⟨reg,fit,E₀,kept,bumps,?_,?_⟩
+  · intro i j ell bound O Z₀
+    have width : site.δ ≤ a^e :=
+      Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        (le_add_of_nonneg_right (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) par.beta_pos.le))
+    have smallWidth : (w:ℝ) ≤ 1 :=
+      (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le)).trans_eq Real.sqrt_one
+    have lastWidth : a^e ≤ (w:ℝ) := (Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)).symm.le.trans
+      (by rw [pow_two]; exact mul_le_of_le_one_right w.property.le smallWidth)
+    exact E₀.charged_source_mask_jet F i j w ell
+      (bound.trans ((site.fourthExit_width par rfl).2.trans (width.trans lastWidth))) bumps site.smallScale O Z₀
+  let arity := fun i : ↥E₀.labels => (material i.val).2.choose
+  have selected (i : ↥E₀.labels) := (material i.val).2.choose_spec
+  let layout := fun i : ↥E₀.labels => (selected i).1
+  refine ⟨arity,layout,fun i => ⟨(selected i).2.2.1,(selected i).2.2.2.1⟩,?_⟩
+  intro exit d₁ mask sm Tables ready
+  let first : Tables := fun i _ => Classical.choice (selected i).2.2.2.2
+  have pricesAt (x : M) := (R x).fourth_cell_restrict T reg stage enough
+    (w:=w) (v:=v) thin (fit x) le (traced x).2 (rooms x)
+  have template (x : M) := (R x).fourth_cell_template T reg stage enough
+    (w:=w) (v:=v) thin (receipts x) (fit x)
+  choose num keys specs using fun i : ↥E₀.labels ↦ (template i.val).2
+  have plen : p ≤ J := by dsimp only [J]; omega
+  let H₀ := quarticFeedbackOrder N depth
+  let tariff := (2:ℝ)^(H₀+1)*materialNativeAmplitudePrice atlas geometry (H₀+1)*
+    ((groundParameterMenu n rate value hr).positionPrice (H₀+1):ℝ)
+  let move := packetTransitionPrice (site.transition H₀) H₀ * spatialPrimaryNativePrice H₀ value.toNNReal tariff.toNNReal
+  let comparison := gaussianProjectionFactor atlas geometry.window geometry.closed geometry.inside N * reply.error
+  let gate := exists_registered_secondary_exit_gate stage n (registeredReturnCount n M L sheets*slotCount) p
+    mass.toNNReal mass.toNNReal (fun k ↦ (prices.2.1 k,prices.2.2 k)) move comparison
+  have gateEntry : a ≤ (gate.choose:ℝ) := entered.trans ((below stage).trans (min_le_right _ _))
+  obtain ⟨radius,bound,movement,compare⟩ := gate.choose_spec a site.positive gateEntry
+  let fees := fun k ↦ (gain*prices.2.1 k,gain*prices.2.2 k)
+  suffices all : ∀ order qs, ready order qs from ⟨first,fun order => all order first,all⟩
+  intro order packets
+  let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary F order p scalar par.secondary
+    (x:=e) (Or.inl rfl) i d₀ step
+  let atoms := fun i l ↦ E₀.radialSiteMomentAtoms F order i (arity i) (layout i) (packets i l)
+  let W := secondarySiteLatticeWeight atoms prim (fun _ => base.δ)
+  refine ⟨rfl,rfl,?_,?_⟩
+  · intro C₀ zero mixed
+    obtain ⟨receipt⟩ := normal order arity layout (fun i => (selected i).2.1) slotCount packets
+      (fun _ => base.δ) C₀ zero mixed
+    exact ⟨radialTerminal_of_exit_mean site phase wave stage N U V Z W C₀ rfl zero
+      (site.fourthExit_width par rfl).2 seed err.le mov.le receipt,
+      radialTerminal_of_exit_mean base phase wave stage N U V Z W C₀ rfl zero
+        le_rfl seed err.le mov.le receipt⟩
+  let roomAt := E₀.chargedGridRoom F order step atoms
+  let address := E₀.chargedGridPhaseData F order step d₁ atoms
+  have jets := E₀.registered_fourth_shared_jets F order p J _ sheets plen
+    (fourthExitSlope_order n stage N).1 w bumps rate value mass joint cap (γ/2) slow gain 1 hr
+    fullBank.productMassFee_one (half_pos hγ) oneSlow
+    (registered_fourth_charges par site.positive site.small degree).1 zero_le_one
+    num keys (fun i ↦ (specs i).1) (fun i ↦ (template i.val).1)
+    normalized smoothT (fun x => (pricesAt x).2) (fun i ↦ (specs i).2.1)
+    (fun i ↦ (specs i).2.2.1) (fun i ↦ (specs i).2.2.2)
+  have one : (w:ℝ) ≤ 1 := by
+    simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt
+      (Real.rpow_le_one site.positive.le site.small (blockExponent_pos stage).le)
+  have smaller (z : M) : Metric.closedBall (F z).center (2*(F z).radius) ⊆
+      CenteredGaussianMenu.sourceInterior exit (owner z) :=
+    (Metric.closedBall_subset_closedBall (mul_le_mul_of_nonneg_left (fit z) (by norm_num : (0:ℝ) ≤ 2))).trans
+      (receipts z).2.1
+  have ample (z : M) : 8*(w:ℝ) ≤ (F z).radius := by
+    change 8*(w:ℝ) ≤ 32*(w:ℝ)
+    linarith only [w.property]
+  obtain ⟨within,admitted⟩ := E₀.registered_band_from_flight F order par.secondary
+    (site.secondary stage).positive (site.secondary stage).small one kept
+    (fun i ↦ smaller i.val) (fun i ↦ ample i.val) (registered_fourth_flight par site.positive site.small)
+  have delta : d₀ = (d₁:ℝ) := congrArg Real.sqrt (site.fourthExit_width par rfl).1
+  have rad := (secondaryAmplitude_angular site.positive par).1
+  let jac := site.amplitude^((n:ℝ)*par.β)
+  have jp : 0 < jac := Real.rpow_pos_of_pos site.positive _
+  have sp : 0 < d₀ := lt_of_lt_of_eq d₁.property delta.symm
+  have measure : ((step:ℝ)/d₀)^n = jac := by
+    have den : (step:ℝ)/d₀ = site.amplitude^par.β := by
+      rw [div_eq_iff sp.ne',mul_comm]
+      rfl
+    rw [den]
+    dsimp only [jac]
+    rw [mul_comm (n:ℝ),Real.rpow_mul_natCast site.positive.le]
+  let index := Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex F i step))),
+    Fin 1 × Fin (atoms j.1 j.2).count
+  let enum := (Fintype.equivFin index).symm
+  let l := fun a : Fin W.weight.count => (enum a).1.2
+  let pick := fun a : Fin W.weight.count => (Fintype.equivFin (E₀.chargedGridIndex F (roomAt a) step)).symm (l a)
+  let center := fun a : Fin W.weight.count => physicalLatticeSite (step:ℝ) (pick a).2.val
+  let atom := fun a : Fin W.weight.count => atoms (roomAt a) (l a)
+  let angle := fun a : Fin W.weight.count => (enum a).2.2
+  have hc (a : Fin W.weight.count) : center a ∈ (E₀.equation F (roomAt a)).domain := by
+    apply ((E₀.buffer (roomAt a).val).2.trans inter_subset_left)
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
+  let t₁ := fun a : Fin W.weight.count => (atom a).weight (angle a)*
+    (((F (roomAt a).val).packet.density (pick a).1:ℝ)*max 0
+      (E₀.actualStrength F order (depth-520) scalar (roomAt a) (pick a).1 d₀ (center a)))
+  choose originals info using fun a : Fin W.weight.count =>
+    E₀.registered_source_cell F order (depth-520) H₀ scalar (roomAt a) (pick a).1
+      (rooms (roomAt a).val).1 rate value hr (rooms (roomAt a).val).2.1 par.secondary
+      (x:=blockExponent stage) (Or.inl rfl) (site.secondary stage).positive (site.secondary stage).small
+      (admitted _ _) w within bumps (center a) (hc a) (((step:ℝ)/d₀)^n) (le_trans jp.le measure.ge)
+      (atom a) (angle a)
+  let src := fun a => (originals a).masked (mask (roomAt a)) (sm (roomAt a))
+  have widths (a) : (src a).width = d₁ :=
+    Subtype.ext ((congrArg Subtype.val (info a).2.2.1).trans delta)
+  have located (a) : (src a).source = (address a).1 ∧
+      (src a).chart.symm '' (src a).body ⊆ tsupport (E₀.amplitude F (roomAt a)) ∧
+      ∀ y ∈ (src a).body, ∀ j, |(y-(address a).2.1) j| ≤ (d₁:ℝ)*(3/site.amplitude^par.β) := by
+    refine ⟨(info a).1,(info a).2.2.2.2.1,?_⟩
+    intro y hy j
+    have bound : |(y-center a) j| ≤ d₀*(3/secondaryAmplitude site.amplitude^par.secondary.β) :=
+      (info a).2.2.2.2.2.1 y hy j
+    rw [delta,rad] at bound
+    exact bound
+  have idents (a) : (src a).center = (address a).2.1 ∧ (src a).frequency = (address a).2.2 := by
+    refine ⟨(info a).2.1,?_⟩
+    have freq : (src a).frequency = (((E₀.gaussian F order (roomAt a)).menu (pick a).1).mark
+        ((atom a).point (angle a)) (d₀,center a)).frequency := (info a).2.2.2.1
+    rw [delta] at freq
+    exact freq
+  have re (a) : W.weight.realField a = (Real.sqrt jac*Real.sqrt (t₁ a)) • (src a).onManifold (src a).nativeReal := by
+    rw [← measure]
+    exact (info a).2.2.2.2.2.2.1
+  have im (a) : W.weight.imagField a = (Real.sqrt jac*Real.sqrt (t₁ a)) • (src a).onManifold (src a).nativeImag := by
+    rw [← measure]
+    exact (info a).2.2.2.2.2.2.2.1
+  choose data paidAt using fun a => (info a).2.2.2.2.2.2.2.2
+
+  refine ⟨originals,widths,located,idents,t₁,?_,re,im,?_⟩
+  · intro j
+    exact mul_nonneg ((atom j).positive (angle j)).le (mul_nonneg
+      ((F (roomAt j).val).packet.density (pick j).1).property (le_max_left _ _))
+  intro projection
+  have intensity (j) : t₁ j ≤ (radius:ℝ)^2 := by
+    let i := roomAt j
+    have paidMass := (rooms i.val).2.2.1
+    have upper := E₀.charged_grid_atomic_intensity_le F order p J scalar i
+      (pick j).1 ⟨d₀,sp⟩ w within (center j) (hc j) fees
+      (fun k hk => (jets.1 k (hk.trans plen) i).2 (pick j).1)
+      mass.toNNReal mass.toNNReal (paidMass.1.trans (Real.le_coe_toNNReal _))
+      ((paidMass.2 _).trans (Real.le_coe_toNNReal _)) (atom j) (angle j)
+    exact upper.trans (pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) bound 2)
+  have spacing : (step:ℝ) = Real.sqrt exit.δ*exit.amplitude^par.β :=
+    congrArg (fun d : ℝ => d*site.amplitude^par.β) delta
+  have profile (j) : (data j).profile ≤ tariff.toNNReal := by
+    have h : ((data j).profile:ℝ) ≤ (tariff.toNNReal:ℝ) := (paidAt j).1.le.trans (Real.le_coe_toNNReal _)
+    exact_mod_cast h
+  have result := E₀.registered_secondary_exit_at_square F par sheets slotCount order w bumps
+    (fun i => counts i.val) step spacing atoms (fun _ _ => le_rfl) prim N depth radius
+    value.toNNReal tariff.toNNReal reply.error src t₁ widths located intensity data profile
+    (fun j => (paidAt j).2.trans (Real.le_coe_toNNReal _)) projection re im movement compare
+  exact result.2.2
+
+#print axioms registeredSequentialSecondaryGate
+#print axioms RegisteredFailedStage.radial_sequential_secondary
+end SequentialSecondary
+
 
 /-- The final price coordinate is supplied by the integral observer. It
 can be abstracted at purchase time, then specialized simultaneously in
