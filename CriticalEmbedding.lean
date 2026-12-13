@@ -2636,7 +2636,7 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_physical_projection_positive_je
   obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp «near»
   have nearU : Ω ∩ row ⁻¹' O ∈ 𝓝 x := inter_mem (op.mem_nhds (inside hx))
     ((regRow.continuousOn.continuousAt (op.mem_nhds (inside hx))).preimage_mem_nhds (openO.mem_nhds pointO))
-  obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
+  obtain ⟨U,hU,openU,pointU⟩ := _root_.mem_nhds_iff.mp nearU
   have smoothU : ContDiffOn ℝ (k : ℕ∞ω) row U := (regRow.mono (fun _ hz ↦ (hU hz).1)).of_le (by simp)
   have maps : MapsTo row U O := fun _ hy ↦ (hU hy).2
   have chain := norm_iteratedFDerivWithin_comp_le (reg.mono hO) smoothU (n := k) le_rfl
@@ -5177,7 +5177,7 @@ private theorem charged_affine_jet {A V B : Type*}
   let g := fun y => f (p+y)
   have sg : ContDiffAt ℝ ∞ g (L x) := reg.comp _ (contDiffAt_const.add contDiffAt_id)
   obtain ⟨U,nearU,regU⟩ := sg.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
-  obtain ⟨O,sub,op,hit⟩ := mem_nhds_iff.mp nearU
+  obtain ⟨O,sub,op,hit⟩ := _root_.mem_nhds_iff.mp nearU
   have eq := L.iteratedFDerivWithin_comp_right (regU.mono sub) op.uniqueDiffOn
     (op.preimage L.continuous).uniqueDiffOn hit (i:=k) le_rfl
   rw [iteratedFDerivWithin_of_isOpen k (op.preimage L.continuous) hit,
@@ -19040,7 +19040,7 @@ private theorem registered_composition
     WeightedJetBound N v {z} (g ∘ f) (registeredCompFee N A B) := by
   have nearU : O ∩ f ⁻¹' U ∈ 𝓝 z := inter_mem (opened.mem_nhds inside)
     ((left.continuousOn.continuousAt (opened.mem_nhds inside)).preimage_mem_nhds (op.mem_nhds point))
-  obtain ⟨P,sub,good,hit⟩ := mem_nhds_iff.mp nearU
+  obtain ⟨P,sub,good,hit⟩ := _root_.mem_nhds_iff.mp nearU
   have maps : MapsTo f P U := fun _ hy => (sub hy).2
   refine ⟨registered_comp_nn _ _ _,?_⟩
   intro k hk y hy
@@ -33768,7 +33768,7 @@ private theorem registered_profile_at {V : Type*} [NormedAddCommGroup V] [Normed
   have sm : ContDiff ℝ ∞ f := h.smooth'.comp ((contDiff_id.sub contDiff_const).const_smul _)
   have same : (fun z : X ↦ f (c+(d:ℝ) • z)) = (h : X → V) := by
     funext z
-    simp only [f,add_comm c,add_sub_cancel,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
+    simp only [f,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ d.property.ne',one_smul]
   let cost := fun i ↦ ‖iteratedFDeriv ℝ i (h : X → V) y‖
   refine ⟨∑ i ∈ Finset.range (J+1), cost i,?_,?_⟩
   · refine ⟨sm.contDiffOn,sm.contDiffOn.of_le (by simp),Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _),?_⟩
@@ -33832,6 +33832,7 @@ private theorem registered_coordinate_stress
   intro z hz
   have regular (i : Fin n) : DifferentiableAt ℝ (a i) z :=
     ((paid i).smooth.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)
+  dsimp only
   rw [homogeneousStress_coordinates j G (fun u i ↦ a i u) z regular (k z),Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -71013,7 +71014,7 @@ private theorem registered_first_order_slots (J : ℕ) :
   have hp : Continuous p := Seminorm.continuous_finsetSup fun i _ =>
     (schwartz_withSeminorms ℂ X ℂ).continuous_seminorm i
   let op := fun (b : Bool) (i : Fin n) =>
-    if b then lineDerivOpCLM ℂ (SchwartzMap X ℂ) (EuclideanSpace.single i (1:ℝ))
+    if b then LineDeriv.lineDerivOpCLM ℂ (SchwartzMap X ℂ) (EuclideanSpace.single i (1:ℝ))
     else SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ))
   let q := (Finset.univ : Finset (Bool × Fin n)).sup
     (fun a => p.comp (op a.1 a.2).toLinearMap)
@@ -71029,7 +71030,9 @@ private theorem registered_first_order_slots (J : ℕ) :
         (i:=(b,i)) (Finset.mem_univ _)
     exact (Seminorm.le_finset_sup_apply (p:=schwartzSeminormFamily ℂ X ℂ)
       (x:=op b i A) hi).trans (step.trans (bound A))
-  exact ⟨each true,each false⟩
+  constructor
+  · simpa [op,LineDeriv.lineDerivOpCLM] using each true
+  · simpa [op] using each false
 
 private theorem registered_frozen_row_fee {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (x f : Fin n → K →L[ℝ] ℂ) (A : SchwartzMap X ℂ) (l : ℕ) {C cost : ℝ}
@@ -71039,8 +71042,8 @@ private theorem registered_frozen_row_fee {K : Type*} [NormedAddCommGroup K] [No
       SchwartzMap.seminorm ℂ 0 l (SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A) ≤ cost) :
     SchwartzMap.seminorm ℝ 0 l (registeredProfileRow 2 x f A) ≤
       ((1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*C)*cost := by
-  let attach := fun (L : K →L[ℝ] ℂ) =>
-    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L)
+  let attach := fun (L : K →L[ℝ] ℂ) (u : SchwartzMap X ℂ) =>
+    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L) u
   let p : Seminorm ℂ (SchwartzMap X (K →L[ℝ] ℂ)) := SchwartzMap.seminorm ℂ 0 l
   have sum (g : Fin n → K →L[ℝ] ℂ) (hg : ∀ i, ‖g i‖ ≤ C)
       (u : Fin n → SchwartzMap X ℂ) (hu : ∀ i, SchwartzMap.seminorm ℂ 0 l (u i) ≤ cost) :
@@ -71342,7 +71345,7 @@ private theorem registered_weighted_first_order_slots (J : ℕ) :
   have hp : Continuous p := Seminorm.continuous_finsetSup fun i _ =>
     (schwartz_withSeminorms ℂ X ℂ).continuous_seminorm i
   let op := fun (b : Bool) (i : Fin n) =>
-    if b then lineDerivOpCLM ℂ (SchwartzMap X ℂ) (EuclideanSpace.single i (1:ℝ))
+    if b then LineDeriv.lineDerivOpCLM ℂ (SchwartzMap X ℂ) (EuclideanSpace.single i (1:ℝ))
     else SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ))
   let q := (Finset.univ : Finset (Bool × Fin n)).sup
     (fun a => p.comp (op a.1 a.2).toLinearMap)
@@ -71358,7 +71361,9 @@ private theorem registered_weighted_first_order_slots (J : ℕ) :
         (i:=(b,i)) (Finset.mem_univ _)
     exact (Seminorm.le_finset_sup_apply (p:=schwartzSeminormFamily ℂ X ℂ)
       (x:=op b i A) hi).trans (step.trans (bound A))
-  exact ⟨each true,each false⟩
+  constructor
+  · simpa [op,LineDeriv.lineDerivOpCLM] using each true
+  · simpa [op] using each false
 
 private theorem registered_weighted_frozen_row_fee {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     (x f : Fin n → K →L[ℝ] ℂ) (A : SchwartzMap X ℂ) (r l : ℕ) {C cost : ℝ}
@@ -71368,8 +71373,8 @@ private theorem registered_weighted_frozen_row_fee {K : Type*} [NormedAddCommGro
       SchwartzMap.seminorm ℂ r l (SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A) ≤ cost) :
     SchwartzMap.seminorm ℝ r l (registeredProfileRow 2 x f A) ≤
       ((1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*C)*cost := by
-  let attach := fun (L : K →L[ℝ] ℂ) =>
-    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L)
+  let attach := fun (L : K →L[ℝ] ℂ) (u : SchwartzMap X ℂ) =>
+    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L) u
   let p : Seminorm ℂ (SchwartzMap X (K →L[ℝ] ℂ)) := SchwartzMap.seminorm ℂ r l
   have sum (g : Fin n → K →L[ℝ] ℂ) (hg : ∀ i, ‖g i‖ ≤ C)
       (u : Fin n → SchwartzMap X ℂ) (hu : ∀ i, SchwartzMap.seminorm ℂ r l (u i) ≤ cost) :
