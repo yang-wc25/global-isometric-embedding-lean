@@ -40097,6 +40097,228 @@ theorem MaterialHaarRoom.registered_kernel_next_source
 
 #print axioms MaterialHaarRoom.registered_kernel_next_source
 
+/-- Nested gates in the value variable.  All gates stay inside the original
+owner mask, hence inside its original ball and observation cells. The common
+derivative price is fixed before the choice of scale, chart or slot. -/
+theorem registered_nested_slot_masks (N depth : ℕ) (C : ℝ) :
+    ∃ D₀ : ℝ, 0 ≤ D₀ ∧ ∀ (mesh : Pos) (source χ : X → ℝ),
+      ForcingJet N mesh univ univ χ C → ∀ {z : X} {r : ℝ}, tsupport χ ⊆ ball z r →
+      (∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ => 1) →
+      ∃ θ : Fin (depth+1) → X → ℝ,
+        (∀ i, ForcingJet N mesh univ univ (θ i) D₀ ∧ tsupport (θ i) ⊆ tsupport χ ∧
+          HasCompactSupport (θ i) ∧ ∀ z ∈ tsupport source, θ i =ᶠ[𝓝 z] fun _ => 1) ∧
+        ∀ i : Fin depth, ∀ z ∈ tsupport (θ i.castSucc), θ i.succ =ᶠ[𝓝 z] fun _ => 1 := by
+  classical
+  let b : Fin (depth+1) → ContDiffBump (1:ℝ) := fun i =>
+    ⟨(2*(i.val:ℝ)+1)/(2*(depth:ℝ)+3),(2*(i.val:ℝ)+2)/(2*(depth:ℝ)+3),
+      by positivity, by apply (div_lt_div_iff_of_pos_right (by positivity)).mpr; linarith⟩
+  have edge (i : Fin (depth+1)) : (b i).rOut < 1 := by
+    change (2*(i.val:ℝ)+2)/(2*(depth:ℝ)+3) < 1
+    rw [div_lt_one (by positivity)]
+    have le : (i.val : ℝ) ≤ depth := by exact_mod_cast Nat.le_of_lt_succ i.isLt
+    linarith only [le]
+  have step (i : Fin depth) : (b i.castSucc).rOut < (b i.succ).rIn := by
+    change (2*(i.val:ℝ)+2)/(2*(depth:ℝ)+3) < (2*((i.val+1:ℕ):ℝ)+1)/(2*(depth:ℝ)+3)
+    apply (div_lt_div_iff_of_pos_right (by positivity)).mpr
+    push_cast
+    linarith
+  have existsPrice (i : Fin (depth+1)) :
+      ∃ fee₀ : ℝ, 0 ≤ fee₀ ∧ ∀ (mesh : Pos) (χ : X → ℝ), ForcingJet N mesh univ univ χ C →
+        ForcingJet N mesh univ univ ((b i : ℝ → ℝ) ∘ χ) fee₀ := by
+    let η := b i
+    have compact : IsCompact (tsupport (η : ℝ → ℝ)) := η.hasCompactSupport
+    have each (j : ℕ) : ∃ C₀ : ℝ, 0 ≤ C₀ ∧
+        ∀ y ∈ tsupport (η : ℝ → ℝ), ‖iteratedFDeriv ℝ j (η : ℝ → ℝ) y‖ ≤ C₀ := by
+      obtain ⟨K,hK,bound⟩ := (compact.image
+        (η.contDiff.continuous_iteratedFDeriv (show (j : ℕ∞ω) ≤ ∞ by simp))).isBounded.exists_pos_norm_le
+      exact ⟨K,hK.le,fun y hy => bound _ ⟨y,hy,rfl⟩⟩
+    choose d hd bounds using each
+    let F := ∑ k ∈ Finset.range (N+1), d k
+    have nn : 0 ≤ F := Finset.sum_nonneg fun k _ => hd k
+    have outer (z : ℝ) (k : ℕ) (hk : k ≤ N) : ‖iteratedFDeriv ℝ k (η : ℝ → ℝ) z‖ ≤ F := by
+      by_cases active : z ∈ tsupport (η : ℝ → ℝ)
+      · exact (bounds k z active).trans
+          (Finset.single_le_sum (fun l _ => hd l) (by simpa using hk : k ∈ Finset.range (N+1)))
+      have eq := (notMem_tsupport_iff_eventuallyEq.mp active).iteratedFDeriv ℝ k
+      rw [eq.eq_of_nhds]
+      change ‖iteratedFDeriv ℝ k (fun _ : ℝ => (0:ℝ)) z‖ ≤ F
+      rw [iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+      exact nn
+    obtain ⟨fee₀,nnD,buy⟩ := ForcingJet.exists_weighted_composition_price (n:=n) (η : ℝ → ℝ) N F C nn
+    refine ⟨fee₀,nnD,?_⟩
+    intro mesh χ cut
+    exact buy mesh univ univ χ isOpen_univ Subset.rfl cut.smooth
+      (η.contDiff.comp_contDiffOn cut.smooth) (fun j _ hj => cut.budget.2.2 j hj)
+      (fun z _ => ⟨η.contDiff.contDiffAt,outer _⟩)
+  choose price nn buy using existsPrice
+  refine ⟨∑ i, price i,Finset.sum_nonneg fun i _ => nn i,?_⟩
+  intro mesh source χ cut z₀ r buffered flat
+  have compact : IsCompact (tsupport χ) := (isCompact_closedBall z₀ r).of_isClosed_subset
+    (isClosed_tsupport _) (buffered.trans ball_subset_closedBall)
+  let θ := fun i => (b i : ℝ → ℝ) ∘ χ
+  have cont : Continuous χ := (contDiffOn_univ.mp cut.smooth).continuous
+  have held (i : Fin (depth+1)) : tsupport (θ i) ⊆ χ ⁻¹' closedBall 1 (b i).rOut := by
+    apply closure_minimal _ (isClosed_closedBall.preimage cont)
+    intro z hz
+    have hit := subset_tsupport (b i : ℝ → ℝ) (show b i (χ z) ≠ 0 from hz)
+    rw [(b i).tsupport_eq] at hit
+    exact hit
+  have sub (i : Fin (depth+1)) : tsupport (θ i) ⊆ tsupport χ := by
+    intro z hz
+    by_contra away
+    have hit : dist (χ z) 1 ≤ (b i).rOut := mem_closedBall.mp (held i hz)
+    rw [image_eq_zero_of_notMem_tsupport away,dist_zero_left,norm_one] at hit
+    exact (edge i).not_ge hit
+  refine ⟨θ,?_,?_⟩
+  · intro i
+    refine ⟨(buy i mesh χ cut).increase
+      (Finset.single_le_sum (f:=price) (fun a _ => nn a) (Finset.mem_univ i)),sub i,
+      compact.of_isClosed_subset (isClosed_tsupport _) (sub i),?_⟩
+    intro z hz
+    exact ((b i).eventuallyEq_one_of_mem_ball (show χ z ∈ ball 1 (b i).rIn by
+      rw [(flat z hz).eq_of_nhds]
+      exact mem_ball_self (b i).rIn_pos)).comp_tendsto cont.continuousAt
+  · intro i z hz
+    have hit : χ z ∈ ball 1 (b i.succ).rIn :=
+      mem_ball.mpr ((mem_closedBall.mp (held i.castSucc hz)).trans_lt (step i))
+    exact ((b i.succ).eventuallyEq_one_of_mem_ball hit).comp_tendsto cont.continuousAt
+
+#print axioms registered_nested_slot_masks
+
+/-- Contact is measured at the primary, even if the anchor chosen for
+the solve is a different point of the cell.  A grid change of chart
+introduces no extra support radius. -/
+private theorem registeredOwnerContact (e : OpenPartialHomeomorph M X) (mask : M → ℝ)
+    {B : Set X} {z c : X} {r ρ : ℝ} (inside : B ⊆ e.target) (reach : B ⊆ closedBall c ρ)
+    (contact : (tsupport mask ∩ (e.symm '' B)).Nonempty)
+    (held : tsupport (e.target.indicator (mask ∘ (e.symm : X → M))) ⊆ ball z r) :
+    dist z c ≤ r + ρ := by
+  obtain ⟨p,active,y,hy,rfl⟩ := contact
+  have target := inside hy
+  let f := e.target.indicator (mask ∘ (e.symm : X → M))
+  have hit : y ∈ tsupport f := by
+    by_contra off
+    have vanish : f =ᶠ[𝓝 y] (fun _ : X => 0) := notMem_tsupport_iff_eventuallyEq.mp off
+    have src := e.map_target target
+    have tend : Tendsto e (𝓝 (e.symm y)) (𝓝 y) := by
+      simpa only [e.right_inv target] using (e.continuousAt src).tendsto
+    refine (notMem_tsupport_iff_eventuallyEq.mpr ?_ : e.symm y ∉ tsupport mask) active
+    filter_upwards [e.open_source.mem_nhds src,vanish.comp_tendsto tend] with p hp hz
+    change f (e p) = 0 at hz
+    simpa only [f,Set.indicator_of_mem (e.map_source hp),Function.comp_apply,e.left_inv hp] using hz
+  exact (dist_triangle _ y _).trans (add_le_add
+    ((dist_comm z y).trans_le (mem_ball.mp (held hit)).le) (mem_closedBall.mp (reach hy)))
+
+/-- The anchor and the frozen lattice center are within the primary
+reach plus one paid grid radius. The resulting k-th Schwartz weight
+loses kβ, for either band, including the empty rectangle k = 0. -/
+theorem registered_slot_moment_price
+    (site : Site) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (e : OpenPartialHomeomorph M X) (mask : M → ℝ)
+    {B : Set X} (inside : B ⊆ e.target) (contact : (tsupport mask ∩ (e.symm '' B)).Nonempty)
+    (c z : X) :
+    let h₀ := site.amplitude
+    let mesh := Real.sqrt (h₀^(blockExponent stage))
+    let d := Real.sqrt (h₀^x)
+    let A := (original_charged_chart_displacement_near site.atlas
+      ⟨site.window,site.closed,site.inside⟩).choose_spec.2.choose
+    let radius := 2*(A*((2*((n:ℝ)+1))*mesh))
+    let R := max 1 ((radius+dist z c)/d)
+    let H := 1+8*A*((n:ℝ)+1)+2*Real.sqrt (n:ℝ)
+    B ⊆ closedBall c (Real.sqrt (n:ℝ)*(d*(2/h₀^par.β))) →
+    tsupport (e.target.indicator (mask ∘ (e.symm : X → M))) ⊆ ball z radius →
+    dist z c ≤ radius+Real.sqrt (n:ℝ)*(d*(2/h₀^par.β)) ∧
+    radius+dist z c ≤ H*d*h₀^(-par.β) ∧
+    ∀ k : ℕ, R^k ≤ H^k*h₀^(-((k:ℝ)*par.β)) := by
+  intro h₀ mesh d A radius R H reach held
+  have near := registeredOwnerContact e mask inside reach contact held
+  have hp : 0 < h₀ := site.positive
+  have hd : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have ha : 1 ≤ A := (original_charged_chart_displacement_near site.atlas
+    ⟨site.window,site.closed,site.inside⟩).choose_spec.2.choose_spec.1
+  have na := zero_le_one.trans ha
+  have small : h₀^par.β ≤ 1 := Real.rpow_le_one hp.le site.small par.beta_pos.le
+  have branch : mesh ≤ d*h₀^(-par.β) := by
+    rw [Real.rpow_neg hp.le,← div_eq_mul_inv,le_div_iff₀ (Real.rpow_pos_of_pos hp _)]
+    rcases band with lo|hi
+    · have eq : d = mesh := by unfold d mesh; rw [lo]
+      rw [eq]
+      exact mul_le_of_le_one_right (Real.sqrt_nonneg _) small
+    · unfold d mesh
+      rw [hi,Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,
+        ← Real.rpow_mul hp.le,← Real.rpow_add hp]
+      exact le_of_eq (by congr 1; ring)
+  have sub : radius+dist z c ≤ H*d*h₀^(-par.β) := by
+    have pos := Real.rpow_pos_of_pos hp (-par.β)
+    calc
+      _ ≤ radius+(radius+Real.sqrt (n:ℝ)*(d*(2/h₀^par.β))) := add_le_add le_rfl near
+      _ = 8*A*((n:ℝ)+1)*mesh + 2*Real.sqrt (n:ℝ)*(d*h₀^(-par.β)) := by
+        unfold radius
+        rw [Real.rpow_neg hp.le,div_eq_mul_inv]
+        ring
+      _ ≤ 8*A*((n:ℝ)+1)*(d*h₀^(-par.β)) + 2*Real.sqrt (n:ℝ)*(d*h₀^(-par.β)) :=
+        add_le_add (mul_le_mul_of_nonneg_left branch (by positivity)) le_rfl
+      _ ≤ H*d*h₀^(-par.β) := by
+        unfold H
+        linarith only [mul_pos hd pos]
+  refine ⟨near,sub,?_⟩
+  have large : 1 ≤ H := by
+    unfold H
+    exact le_add_of_le_of_nonneg (le_add_of_nonneg_right (by positivity)) (by positivity)
+  have loss : 1 ≤ h₀^(-par.β) := by
+    rw [Real.rpow_neg hp.le]
+    exact (one_le_inv₀ (Real.rpow_pos_of_pos hp _)).mpr small
+  have cap : R ≤ H*h₀^(-par.β) := by
+    unfold R
+    apply max_le (one_le_mul_of_one_le_of_one_le large loss)
+    rw [div_le_iff₀ hd]
+    exact sub.trans_eq (by ring)
+  intro k
+  apply (pow_le_pow_left₀ (le_max_of_le_left zero_le_one) cap k).trans_eq
+  rw [mul_pow,← Real.rpow_mul_natCast hp.le,show -par.β*(k:ℝ) = -((k:ℝ)*par.β) by ring]
+
+#print axioms registered_slot_moment_price
+
+/-- Pay the moments of the entire finite chain at parameter election.
+All of the older finite losses still fit their original allowance. -/
+theorem registered_slot_moment_election (n stage : ℕ) :
+    ∃ L : ℕ, 4 < ((L+1:ℕ):ℝ)*physicalFeedbackMargin stage ∧
+      3 ≤ physicalFeedbackGain stage*((L+1:ℕ):ℝ) ∧
+      ∀ {ι : Type*} (I : Finset ι) (loss : ι → ℝ)
+        (rect : Fin (L+1) → Finset (ℕ × ℕ)),
+      let degree := fun j => (rect j).sup Prod.fst
+      let K := ∑ j, degree j
+      ∃ par : PhysicalFeedbackParameters n stage, ∀ i ∈ I,
+        loss i*(par.β+par.η) ≤ 1/160 ∧
+        loss i*(par.β+par.η)+(K:ℝ)*par.β ≤ 1/160 ∧
+        ∀ h₀ R H : ℝ, 0 < h₀ → h₀ ≤ 1 → 0 ≤ H →
+          (∀ k : ℕ, R^k ≤ H^k*h₀^(-((k:ℝ)*par.β))) →
+          (∏ j, R^(degree j))*h₀^(-(loss i*(par.β+par.η))) ≤ H^K*h₀^(-(1:ℝ)/160) := by
+  obtain ⟨L,depth,gain,elect⟩ := exists_physicalFeedback_parameters n stage
+  refine ⟨L,depth,gain,?_⟩
+  intro ι I loss rect degree K
+  obtain ⟨par,paid⟩ := elect I (fun i => loss i+(K:ℝ))
+  refine ⟨par,?_⟩
+  intro i hi
+  have price : (loss i+(K:ℝ))*(par.β+par.η) ≤ 1/160 := paid i hi
+  have bound : loss i*(par.β+par.η)+(K:ℝ)*par.β ≤ 1/160 := by
+    linarith only [price,mul_nonneg (Nat.cast_nonneg K : 0 ≤ (K:ℝ)) par.eta_pos.le]
+  refine ⟨(le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) par.beta_pos.le)).trans bound,
+    bound,?_⟩
+  intro h₀ R H hp small pos moment
+  have chain (s : Finset (Fin (L+1))) : (∏ j ∈ s, R^(degree j)) = R^(∑ j ∈ s, degree j) := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih => rw [Finset.prod_insert ha,Finset.sum_insert ha,pow_add,ih]
+  rw [chain]
+  apply (mul_le_mul_of_nonneg_right (moment K) (Real.rpow_nonneg hp.le _)).trans
+  rw [mul_assoc,← Real.rpow_add hp]
+  exact mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [bound])) (pow_nonneg pos _)
+
+#print axioms registered_slot_moment_election
+
 end RegisteredKernelProjection
 
 /-- Solve with the physical grid mask. The same four profiles carry the
