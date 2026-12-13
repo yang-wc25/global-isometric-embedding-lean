@@ -40,6 +40,16 @@ private abbrev registeredRadialRawDecode :
 local notation "radialOrder" => (materialPulseInterval 4).2.1.le
 local notation "radialUnitRadius" => (fun (_ : OldLine n) (_ : M × ℝ) ↦ (1 : ℝ))
 
+/-- The norm from the given Riemannian bundle. Importers enable
+this definition locally at their existing priorities. -/
+@[reducible] def registeredRootRiemannianENorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 attribute [local instance 2500] registeredRootRiemannianENorm
 
 /-- One elected pulse on a preferred atlas. Its quadratic sampling and registered

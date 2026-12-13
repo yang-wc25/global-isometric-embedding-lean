@@ -264,6 +264,84 @@ theorem registered_with_mean_metric_jet (W : Weight) (P : QuarticMeanField n M)
 
 #print axioms registered_with_mean_metric_jet
 
+section RegisteredPhysicalSlotGram
+
+/-- A full table of actual velocities. The sum is taken before measuring
+any derivative of a change of tables. No angle or frequency is frozen. -/
+def registeredRealFieldGram {d : ℕ} (F H : Fin d → M → Y)
+    (e : OpenPartialHomeomorph M X) : X → ChartForm X :=
+  fun z => ∑ i, chartTensorField e (physicalHermitianMeanTensor (F i) (H i)).val z
+
+private theorem registered_slot_real_pair (W : QuarticWeight n M) (T : WeightCarrierTable W)
+    (e : OpenPartialHomeomorph M X) (z u v : X) (i : Fin W.count) :
+    let a := realVelocityCoefficients T e z u (some i)
+    let b := realVelocityCoefficients T e z v (some i)
+    (inner ℝ a.1 b.1 + inner ℝ a.2 b.2)/2 =
+      chartTensorField e (physicalHermitianMeanTensor (W.realField i) (W.imagField i)).val z u v := by
+  intro a b
+  let L := weightFourierVelocity W T.phase e (some i) z u
+  let R := weightFourierVelocity W T.phase e (some i) z v
+  calc
+    _ = fourierHermitianPair L R := by
+      simp only [PiLp.inner_apply,Real.inner_apply,← Finset.sum_add_distrib,Finset.sum_div,
+        fourierHermitianPair]
+      apply Finset.sum_congr rfl
+      intro t _
+      have a₁ : a.1 t = (L t).re := rfl
+      have a₂ : a.2 t = -(L t).im := rfl
+      have b₁ : b.1 t = (R t).re := rfl
+      have b₂ : b.2 t = -(R t).im := rfl
+      simp only [a₁,a₂,b₁,b₂,Complex.mul_re,Complex.conj_re,Complex.conj_im] <;> ring
+    _ = _ := hermitianPair_demodulated (T.phase i z) (T.unit i z)
+      (weightChartVelocity e (W.realField i) z u) (weightChartVelocity e (W.imagField i) z u)
+      (weightChartVelocity e (W.realField i) z v) (weightChartVelocity e (W.imagField i) z v)
+
+set_option maxHeartbeats 13000000 in
+/-- The angular rule may repeat physical points. The registered letters,
+which are indexed by occurrence, still contribute exactly once each.
+The zero slot is retained for weights with an arbitrary common mean. -/
+theorem registered_observed_real_fields (W : Weight) (named : W.label = sampledPrimaryLabel)
+    (φ : Key → X → ℝ) (wave : Key → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X) :
+    W.observedGram W φ wave e z u v =
+      chartTensorField e (inducedMetric (I:=IM) W.weight.mean) z u v +
+        registeredRealFieldGram W.weight.realField W.weight.imagField e z u v := by
+  have oriented (i : Fin W.weight.count) : primaryIntegerCharacter (W.label i) = 1 := by
+    rw [named]
+    exact primaryIntegerCharacter_single (Sum.inl i.val : Key) 1
+  have nz (i : Fin W.weight.count) : W.label i ≠ 0 := by
+    intro eq
+    have h := oriented i
+    rw [eq,map_zero] at h
+    exact zero_ne_one h
+  have separated (i j : Fin W.weight.count) : W.label i + W.label j ≠ 0 := by
+    intro eq
+    have h := congrArg (primaryIntegerCharacter (κ:=Key)) eq
+    rw [map_add,oriented,oriented,map_zero] at h
+    norm_num at h
+  have distinct (i j : Fin W.weight.count) (ne : j ≠ i) : W.label i ≠ W.label j := by
+    intro eq
+    have h := DFunLike.congr_fun eq (Sum.inl i.val)
+    have different : j.val ≠ i.val := fun bad => ne (Fin.ext bad)
+    simp [named,sampledPrimaryLabel,Finsupp.single_apply,different,Ne.symm different] at h
+  have read := registered_gram_neutral_pair W nz φ wave e z u v
+  dsimp only at read
+  rw [read]
+  simp only [registeredRealFieldGram,ContinuousLinearMap.sum_apply]
+  apply congrArg (fun b : ℝ => chartTensorField e (inducedMetric (I:=IM) W.weight.mean) z u v + b)
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_eq_single i]
+  · rw [if_pos rfl,if_neg (separated i i),add_zero]
+    exact registered_slot_real_pair W.weight (WeightCarrierTable.integer W.weight W.label φ wave)
+      e z u v i
+  · intro j _ ne
+    simp only [if_neg (distinct i j ne),if_neg (separated i j),zero_add]
+  · exact fun absent => (absent (Finset.mem_univ i)).elim
+
+#print axioms registered_observed_real_fields
+
+end RegisteredPhysicalSlotGram
+
 end RegisteredMeanGram
 
 set_option maxHeartbeats 9000000 in

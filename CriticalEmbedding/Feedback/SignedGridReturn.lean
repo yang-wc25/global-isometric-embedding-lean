@@ -1007,6 +1007,335 @@ theorem signedNormalRead {I : Type*} [Fintype I]
   intro j _
   exact congrArg (fun f : ChartForm X => f a b) (signed_scaled_strain (site:=site) (u j) (V j) ob z)
 
+private theorem registered_signed_variation {I : Type*} [Fintype I] (y w : I → ℝ)
+    (minimizes : ∀ t : ℝ, t ∈ Icc (0:ℝ) 1 →
+      (∑ i, (y i)^2) ≤ ∑ i, (y i - t*w i)^2) :
+    ∑ i, y i * w i ≤ 0 := by
+  by_contra! pos
+  let c := ∑ i, y i * w i
+  let «D» := ∑ i, (w i)^2
+  have hp : 0 < c := pos
+  have nD : 0 ≤ «D» := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  let t := min 1 (c/(«D»+1))
+  have p : 0 < t := lt_min one_pos (div_pos hp (by linarith only [nD]))
+  have bound : t * «D» ≤ c := by
+    refine (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) p.le).trans ?_
+    exact (le_div_iff₀ (by linarith only [nD] : 0 < «D»+1)).mp (min_le_right _ _)
+  have strict : t^2 * «D» < 2 * t * c := by
+    have u : t * «D» < 2*c := by linarith only [hp,bound]
+    exact (show t^2 * «D» = t*(t*«D») by ring).trans_lt
+      ((mul_lt_mul_of_pos_left u p).trans_eq (by ring))
+  have eq : (∑ i, (y i - t*w i)^2) =
+      (∑ i, (y i)^2) - 2*t*c + t^2*«D» := by
+    dsimp only [c,«D»]
+    rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have low := minimizes t ⟨p.le,min_le_left _ _⟩
+  rw [eq] at low
+  linarith only [low,strict]
+
+/-- On the actual finite sheet space we can test the transpose on just
+one vector if the simultaneous bounded balance fails. -/
+def RegisteredSignedSeparator {I : Type*} [Fintype I]
+    (A : I → I → ℝ) (b : I → ℝ) (radius : ℝ) : Prop :=
+  ∃ y : I → ℝ, radius * ∑ j, |∑ i, y i * A i j| < ∑ i, y i * b i
+
+private theorem registered_signed_adjoint {I : Type*} [Fintype I] (A : I → I → ℝ)
+    (x y : I → ℝ) :
+    (∑ i, y i * (∑ j, A i j * x j)) = ∑ j, (∑ i, y i * A i j) * x j := by
+  simp only [Finset.mul_sum,Finset.sum_mul,mul_assoc]
+  rw [Finset.sum_comm]
+
+set_option maxHeartbeats 4000000 in
+/-- Minimize the squared residual on the closed cube. At a nonzero
+minimum its own residual strictly separates the right hand side from
+every allowed update. No invertibility condition on the matrix is used. -/
+theorem registered_signed_box {I : Type*} [Fintype I] (A : I → I → ℝ)
+    (b : I → ℝ) {radius : ℝ} (nn : 0 ≤ radius) :
+    (∃ x : I → ℝ, (∀ j, |x j| ≤ radius) ∧ (∀ i, ∑ j, A i j * x j = b i)) ∨
+      RegisteredSignedSeparator A b radius := by
+  classical
+  let «D» := Icc (fun _ : I => -radius) (fun _ : I => radius)
+  let L := fun (v : I → ℝ) i => ∑ j, A i j * v j
+  let f := fun v : I → ℝ => ∑ i, (b i - L v i)^2
+  have cp : IsCompact «D» := isCompact_Icc
+  have ne : «D».Nonempty := ⟨0,fun _ => neg_nonpos.mpr nn,fun _ => nn⟩
+  have cont : Continuous f := by
+    exact continuous_finset_sum _ fun i _ => (continuous_const.sub
+      (continuous_finset_sum _ fun j _ => continuous_const.mul (continuous_apply j))).pow 2
+  obtain ⟨x,hx,low⟩ := cp.exists_isMinOn ne cont.continuousOn
+  by_cases ok : ∀ i, L x i = b i
+  · exact Or.inl ⟨x,fun j => abs_le.mpr ⟨hx.1 j,hx.2 j⟩,ok⟩
+  right
+  let y := fun i => b i - L x i
+  let c := fun j => ∑ i, y i * A i j
+  let v := fun j => if c j < 0 then -radius else radius
+  have hv : v ∈ «D» := by
+    have h := neg_le_self nn
+    constructor <;> intro j <;> dsimp only [v] <;> split <;> first | exact le_rfl | exact h
+  let w := fun i => L v i - L x i
+  have descent : (∑ i, y i * w i) ≤ 0 := by
+    apply registered_signed_variation
+    intro t ht
+    let u := fun j => (1-t)*x j + t*v j
+    have stay : u ∈ «D» := by
+      have left := sub_nonneg.mpr ht.2
+      constructor
+      · intro j
+        exact (show -radius = (1-t)*(-radius)+t*(-radius) by ring).trans_le
+          (add_le_add (mul_le_mul_of_nonneg_left (hx.1 j) left)
+            (mul_le_mul_of_nonneg_left (hv.1 j) ht.1))
+      · intro j
+        exact (add_le_add (mul_le_mul_of_nonneg_left (hx.2 j) left)
+          (mul_le_mul_of_nonneg_left (hv.2 j) ht.1)).trans_eq (by ring)
+    refine (show f x ≤ f u from low stay).trans_eq ?_
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    have line : L u i = (1-t)*L x i + t*L v i := by
+      dsimp only [L,u]
+      rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    change (b i-L u i)^2 = _
+    rw [line]
+    dsimp only [y,w]
+    ring
+  have maxEq : (∑ i, y i * L v i) = radius * ∑ j, |c j| := by
+    rw [show (∑ i, y i * L v i) = _ from registered_signed_adjoint A v y,Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    change c j * v j = _
+    dsimp only [v]
+    split
+    · rename_i h
+      rw [abs_of_neg h]
+      ring
+    · rename_i h
+      rw [abs_of_nonneg (not_lt.mp h),mul_comm]
+  have smaller : (∑ i, y i * L v i) ≤ ∑ i, y i * L x i := by
+    simp only [w,mul_sub,Finset.sum_sub_distrib] at descent
+    exact sub_nonpos.mp descent
+  have strict : 0 < ∑ i, (y i)^2 := by
+    obtain ⟨i,hi⟩ := not_forall.mp ok
+    exact Finset.sum_pos' (fun _ _ => sq_nonneg _)
+      ⟨i,Finset.mem_univ _,sq_pos_of_ne_zero (sub_ne_zero.mpr (Ne.symm hi))⟩
+  refine ⟨y,maxEq.symm.trans_lt (smaller.trans_lt ?_)⟩
+  apply sub_pos.mp
+  rw [← Finset.sum_sub_distrib]
+  refine strict.trans_eq (Finset.sum_congr rfl ?_)
+  intro i _
+  dsimp only [y]
+  ring
+
+/-- The two outputs cannot both occur. -/
+theorem registered_signed_box_exclusive {I : Type*} [Fintype I] (A : I → I → ℝ)
+    (b : I → ℝ) {radius : ℝ} (x : I → ℝ) (small : ∀ j, |x j| ≤ radius)
+    (solves : ∀ i, ∑ j, A i j * x j = b i) : ¬ RegisteredSignedSeparator A b radius := by
+  rintro ⟨y,hy⟩
+  refine hy.not_ge ?_
+  simp_rw [← solves]
+  rw [registered_signed_adjoint,Finset.mul_sum]
+  refine Finset.sum_le_sum ?_
+  intro j _
+  refine (le_abs_self _).trans ?_
+  rw [abs_mul,mul_comm]
+  exact mul_le_mul_of_nonneg_right (small j) (abs_nonneg _)
+
+#print axioms registered_signed_box
+#print axioms registered_signed_box_exclusive
+
+set_option maxHeartbeats 4000000 in
+/-- Keep the signed diagonal and the signed row sum. Only the other
+entries are charged separately in the estimate for the transpose. -/
+theorem registered_signed_dominance {I : Type*} [Fintype I] [DecidableEq I]
+    (B : I → ℝ) (R : I → I → ℝ) {ρ : ℝ} (nn : 0 ≤ ρ)
+    (rows : ∀ i, |∑ j, R i j| + ρ * (∑ j ∈ Finset.univ.erase i, |R i j|) ≤
+      ρ * |B i + R i i|) :
+    ¬ RegisteredSignedSeparator (fun i j => (if j = i then B i else 0) + R i j)
+      (fun i => -(∑ j, R i j)) ρ := by
+  rintro ⟨y,sep⟩
+  refine sep.not_ge ?_
+  let A := fun i j => (if j = i then B i else 0) + R i j
+  let off := fun i j => if j = i then (0:ℝ) else y i * R i j
+  have cost (i : I) : (∑ j, |off i j|) =
+      |y i| * ∑ j ∈ Finset.univ.erase i, |R i j| := by
+    rw [← Finset.add_sum_erase Finset.univ (fun j => |off i j|) (Finset.mem_univ i),
+      show |off i i| = 0 by simp [off],zero_add,Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro j hj
+    rw [show off i j = y i * R i j from if_neg (Finset.mem_erase.mp hj).1,abs_mul]
+  have col (j : I) : |y j| * |B j + R j j| ≤
+      |∑ i, y i * A i j| + ∑ i, |off i j| := by
+    have entry (i : I) : y i * A i j =
+        (if i = j then y i * (B i + R i i) else 0) + off i j := by
+      by_cases h : i = j
+      · subst i
+        simp [A,off]
+      · simp [A,off,h,Ne.symm h]
+    have splitCol : (∑ i, y i * A i j) = y j * (B j + R j j) + ∑ i, off i j := by
+      simp_rw [entry]
+      rw [Finset.sum_add_distrib,Fintype.sum_ite_eq']
+    have read : y j * (B j + R j j) = (∑ i, y i * A i j) - ∑ i, off i j := by
+      rw [splitCol,add_sub_cancel_right]
+    rw [← abs_mul,read]
+    exact (abs_sub _ _).trans (add_le_add le_rfl (Finset.abs_sum_le_sum_abs _ _))
+  have row (i : I) : y i * (-(∑ j, R i j)) + ρ * (∑ j, |off i j|) ≤
+      ρ * |∑ k, y k * A k i| + ρ * (∑ k, |off k i|) := by
+    rw [← mul_add]
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (col i) nn)
+    refine le_trans (add_le_add (le_abs_self _) le_rfl) ?_
+    rw [abs_mul,abs_neg,cost]
+    calc
+      _ = |y i| * (|∑ j, R i j| + ρ * ∑ j ∈ Finset.univ.erase i, |R i j|) := by ring
+      _ ≤ _ := (mul_le_mul_of_nonneg_left (rows i) (abs_nonneg (y i))).trans_eq
+        (mul_left_comm _ _ _)
+  have total := Finset.sum_le_sum (s := Finset.univ) fun i _ => row i
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum] at total
+  rw [Finset.sum_comm (f := fun i j => |off i j|)] at total
+  exact le_of_add_le_add_right total
+
+#print axioms registered_signed_dominance
+
+/-- The matrix acts on the deviations of the weights from one. The right
+hand side retains the sign of each total sheet response. -/
+theorem registered_signed_bounded_balance {I : Type*} [Fintype I] [DecidableEq I]
+    (B : I → ℝ) (R : I → I → ℝ) {η : ℝ} (nn : 0 ≤ η) (small : η < 1/2) :
+    let ρ := η/(1-η)
+    (∃ u : I → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - 1| ≤ ρ) ∧ (∀ i, u i ≤ 2) ∧
+      ∀ i, u i * B i = B i - ∑ j, u j * R i j) ∨
+    RegisteredSignedSeparator (fun i j => (if j = i then B i else 0) + R i j)
+      (fun i => -(∑ j, R i j)) ρ := by
+  intro ρ
+  have den : 0 < 1-η := by linarith only [small]
+  have lt : ρ < 1 := (div_lt_one den).mpr (by linarith only [small])
+  let A := fun i j => (if j = i then B i else 0) + R i j
+  let b := fun i => -(∑ j, R i j)
+  rcases registered_signed_box A b (div_nonneg nn den.le) with ⟨x,box,solve⟩ | sep
+  · left
+    let u := fun i => 1 + x i
+    have close (i : I) : |u i - 1| ≤ ρ := by simpa only [u,add_sub_cancel_left] using box i
+    refine ⟨u,fun i => ?_,close,fun i => ?_,?_⟩
+    · linarith only [(abs_le.mp (close i)).1,lt]
+    · linarith only [(abs_le.mp (close i)).2,lt]
+    intro i
+    have diag : (∑ j, A i j * x j) = B i*x i + ∑ j, R i j*x j := by
+      simp only [A,add_mul,ite_mul,zero_mul,Finset.sum_add_distrib,Fintype.sum_ite_eq']
+    have shift : (∑ j, u j * R i j) = (∑ j, R i j) + ∑ j, R i j*x j := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by dsimp only [u]; ring
+    have eq : B i*x i + ∑ j, R i j*x j = -(∑ j, R i j) := diag.symm.trans (solve i)
+    rw [shift]
+    dsimp only [u]
+    linarith only [eq]
+  · exact Or.inr sep
+
+#print axioms registered_signed_bounded_balance
+
+private theorem signedSheetStrength (order p : ℕ) (C d₀ : ℝ) (step : Pos)
+    (floor : ∀ i a (z : (E₀.equation R i).domain),
+      0 < E₀.actualStrength R order p C i a d₀ z.val) :
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d₀ (c i)
+    ∀ i : I₀, 0 < B i := by
+  intro I₀ loc c B i
+  have hit : c i ∈ (E₀.equation R i.1).domain :=
+    (E₀.buffer i.1.val).2.trans inter_subset_left
+      ((mem_physicalLatticeSites (Metric.closedBall (R i.1.val).center (E₀.width i.1.val))
+        (isCompact_closedBall _ _) step _).mp (loc i).2.property)
+  exact floor i.1 (loc i).1 ⟨c i,hit⟩
+
+set_option maxHeartbeats 30000000 in
+/-- A positive solution on the given sheets determines the compensating normal
+mean and all chart derivatives of the signed residual. -/
+theorem ReachedGaussianPartition.registered_signed_upgrade_of_balance_at (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p q : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    (d₀ : ℝ) (u : E₀.registeredSheetIndex R step → ℝ) (pos : ∀ i, 0 < u i) :
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d₀ step
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d₀ (c i)
+    let seed := fun j : I₀ => E₀.registeredSignedColumn R (atoms j.1 j.2)
+      (frozen j.1 j.2) (prim j.1 j.2)
+    let Hⱼ := fun j => (seed j).registeredSignedStage R E₀ order
+    let density := fun j m (i : I₀) => (Hⱼ j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
+    let response := registeredSignedResponse q d₀ density
+    (∀ i, u i * B i = B i - ∑ j, u j * response i j) →
+    (∀ i a (z : (E₀.equation R i).domain), 0 < E₀.actualStrength R order p C i a d₀ z.val) →
+    ∃ P : I₀ → Fin (q+1) → ↥E₀.labels → QuarticMeanField n M,
+      (∀ j m i, tsupport (P j m i).field ⊆ tsupport (E₀.amplitude R i)) ∧
+      (∀ j m, E₀.PlacedMaterialGerms R order 1 0 (Hⱼ j m.val).tensorField (P j m)) ∧
+      let normal := fun j => finiteNormalMean Finset.univ (fun m : Fin (q+1) =>
+        registeredSignedMeanScale (d₀^m.val) (finiteNormalMean Finset.univ (P j m)))
+      let combined := finiteNormalMean Finset.univ (fun j => registeredSignedMeanScale (u j) (normal j))
+      let fresh := fun i l => (prim i l).reweight (fun _ => u ⟨i,l⟩)
+      ∀ o : L,
+        let ob := site.chart o
+        let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+        let base := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
+        let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference combined.field)
+        let prior := fun y (i : I₀) => (atoms i.1 i.2).diagonal (frozen i.1 i.2) ob y
+        let signed := fun j m y => ∑ i : I₀, (density j m i / B i) • prior y i
+        let poly := fun j m y => ∑ l ∈ Finset.range (q-m+1), d₀^l •
+          ∑ i : ↥E₀.labels, chartTensorField ob ((Hⱼ j m).contribution R E₀ order 1 l 0 i).val y
+        let residual := fun y => ∑ j, u j • ∑ m : Fin (q+1), d₀^m.val •
+          (signed j m.val y - poly j m.val y)
+        EqOn (changed - base + strain) residual ob.target ∧
+        ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - base + strain) ob.target)
+          (iteratedFDerivWithin ℝ k residual ob.target) ob.target := by
+  classical
+  intro frozen I₀ loc c B seed Hⱼ density response solve floor
+  have hp : ∀ i : I₀, 0 < B i := signedSheetStrength R E₀ order p C d₀ step floor
+  let T := fun i j => response i j / B i
+  have balance (i : I₀) : u i + ∑ j, T i j * u j = 1 := by
+    apply mul_right_cancel₀ (hp i).ne'
+    rw [add_mul,Finset.sum_mul,one_mul]
+    refine Eq.trans ?_ (eq_sub_iff_add_eq.mp (solve i))
+    apply congrArg (u i * B i + ·)
+    apply Finset.sum_congr rfl
+    intro j _
+    change response i j / B i * u j * B i = u j * response i j
+    rw [mul_right_comm,div_mul_cancel₀ _ (hp i).ne',mul_comm]
+  choose P support germs placed using fun j : I₀ => (seed j).registered_signed_triangle R E₀ order q
+  refine ⟨P,support,germs,?_⟩
+  intro normal combined fresh o ob changed base strain prior signed poly residual
+  have eq : EqOn (changed - base + strain) residual ob.target := by
+    intro y hy
+    let measured := fun j : I₀ => (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y
+    let column := fun j => chartTensorField ob
+      (linearStrain (I:=IM) site.σ site.reference (normal j).field) y
+    have target (j : I₀) : prior y j - measured j - column j =
+        ∑ m : Fin (q+1), d₀^m.val • poly j m.val y := by
+      have h : chartTensorField ob (seed j).tensorField.val y - column j =
+          ∑ m : Fin (q+1), d₀^m.val • poly j m.val y := (placed j d₀ o).1 hy
+      have read : chartTensorField ob (seed j).tensorField.val y = prior y j - measured j :=
+        congrFun (E₀.registered_signed_column_read R (atoms j.1 j.2) (frozen j.1 j.2)
+          (prim j.1 j.2) ob) y
+      rw [read] at h
+      exact h
+    have actual : changed y = ∑ j, u j • measured j :=
+      E₀.registered_sheet_read R order step atoms prim u pos ob y
+    have original : base y = ∑ i : I₀, prior y i := by
+      dsimp only [base]
+      rw [E₀.registered_grid_tensor_chart R order step atoms frozen ob, Fintype.sum_sigma]
+    have sum : strain y = ∑ j, u j • column j :=
+      signedNormalRead (site:=site) u normal ob y
+    change changed y - base y + strain y = _
+    rw [actual,original,sum]
+    refine signedFeedbackIdentity q d₀ density B u (prior y) measured column
+      (fun j m => poly j m y) ?_ target
+    simpa only [T,response,one_smul] using
+      corrected_cubature_readout T (fun _ => 1) u balance (prior y) measured
+  exact ⟨eq,fun k => eq.iteratedFDerivWithin (𝕜:=ℝ) k⟩
+
+#print axioms ReachedGaussianPartition.registered_signed_upgrade_of_balance_at
+
 set_option maxHeartbeats 30000000 in
 /-- Solve simultaneously on the original finite sheet set. The matrix
 charges every retained degree of every column. After adding the physical
@@ -1058,50 +1387,81 @@ theorem ReachedGaussianPartition.registered_signed_upgrade_at (order : ℕ) (ste
             (iteratedFDerivWithin ℝ k residual ob.target) ob.target := by
   classical
   intro frozen I₀ loc c B seed Hⱼ density response floor rows
-  have hp (i : I₀) : 0 < B i := by
-    have hit : c i ∈ (E₀.equation R i.1).domain :=
-      (E₀.buffer i.1.val).2.trans inter_subset_left
-        ((mem_physicalLatticeSites (Metric.closedBall (R i.1.val).center (E₀.width i.1.val))
-          (isCompact_closedBall _ _) step _).mp (loc i).2.property)
-    exact floor i.1 (loc i).1 ⟨c i,hit⟩
-  obtain ⟨u,pos,close,solve,balance⟩ := registered_slot_feedback B hp response small rows
-  choose P support germs placed using fun j : I₀ => (seed j).registered_signed_triangle R E₀ order q
+  have hp : ∀ i : I₀, 0 < B i := signedSheetStrength R E₀ order p C d₀ step floor
+  obtain ⟨u,pos,close,solve,_⟩ := registered_slot_feedback B hp response small rows
   have limit : η/(1-η) ≤ 1 :=
     (div_le_one (by linarith only [small] : 0 < 1-η)).mpr (by linarith only [small])
   have upper (i) : u i ≤ 2 := by linarith only [(abs_le.mp (close i)).2,limit]
-  refine ⟨u,pos,close,upper,?_,P,support,germs,?_⟩
-  · intro i
-    simpa only [response,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,sub_neg_eq_add]
-      using solve i
-  intro normal combined fresh o ob changed base strain prior signed poly residual
-  have eq : EqOn (changed - base + strain) residual ob.target := by
-    intro y hy
-    let measured := fun j : I₀ => (atoms j.1 j.2).diagonal (prim j.1 j.2) ob y
-    let column := fun j => chartTensorField ob
-      (linearStrain (I:=IM) site.σ site.reference (normal j).field) y
-    have target (j : I₀) : prior y j - measured j - column j =
-        ∑ m : Fin (q+1), d₀^m.val • poly j m.val y := by
-      have h : chartTensorField ob (seed j).tensorField.val y - column j =
-          ∑ m : Fin (q+1), d₀^m.val • poly j m.val y := (placed j d₀ o).1 hy
-      have read : chartTensorField ob (seed j).tensorField.val y = prior y j - measured j :=
-        congrFun (E₀.registered_signed_column_read R (atoms j.1 j.2) (frozen j.1 j.2)
-          (prim j.1 j.2) ob) y
-      rw [read] at h
-      exact h
-    have actual : changed y = ∑ j, u j • measured j :=
-      E₀.registered_sheet_read R order step atoms prim u pos ob y
-    have original : base y = ∑ i : I₀, prior y i := by
-      dsimp only [base]
-      rw [E₀.registered_grid_tensor_chart R order step atoms frozen ob, Fintype.sum_sigma]
-    have sum : strain y = ∑ j, u j • column j :=
-      signedNormalRead (site:=site) u normal ob y
-    change changed y - base y + strain y = _
-    rw [actual,original,sum]
-    exact signedFeedbackIdentity q d₀ density B u (prior y) measured column
-      (fun j m => poly j m y) (balance (ChartForm X) (prior y) measured) target
-  exact ⟨eq,fun k => eq.iteratedFDerivWithin (𝕜:=ℝ) k⟩
+  refine ⟨u,pos,close,upper,?_,E₀.registered_signed_upgrade_of_balance_at R order step
+    atoms prim p q C par band d₀ u pos solve floor⟩
+  intro i
+  simpa only [response,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,sub_neg_eq_add]
+    using solve i
 
 #print axioms ReachedGaussianPartition.registered_signed_upgrade_at
+
+set_option maxHeartbeats 30000000 in
+/-- On these same packets, a positive simultaneous reweighting with all
+its normal fields, or a separating functional on the actual finite signed
+response. No absolute row budget is an input to this alternative. -/
+theorem ReachedGaussianPartition.registered_signed_box_upgrade_at (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (p q : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    {x : ℝ} (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
+    (d₀ : ℝ) {η : ℝ} (nn : 0 ≤ η) (small : η < 1/2) :
+    let frozen := fun i : ↥E₀.labels => E₀.chargedGridPrimary R order p C par band i d₀ step
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let B := fun i : I₀ => E₀.actualStrength R order p C i.1 (loc i).1 d₀ (c i)
+    let seed := fun j : I₀ => E₀.registeredSignedColumn R (atoms j.1 j.2)
+      (frozen j.1 j.2) (prim j.1 j.2)
+    let Hⱼ := fun j => (seed j).registeredSignedStage R E₀ order
+    let density := fun j m (i : I₀) => (Hⱼ j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
+    let response := registeredSignedResponse q d₀ density
+    (∀ i a (z : (E₀.equation R i).domain), 0 < E₀.actualStrength R order p C i a d₀ z.val) →
+    (∃ u : I₀ → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - 1| ≤ η/(1-η)) ∧
+      (∀ i, u i ≤ 2) ∧
+      (∀ i, u i * B i = B i + ∑ j, u j * (∑ m : Fin (q+1), d₀^m.val * density j m.val i)) ∧
+      ∃ P : I₀ → Fin (q+1) → ↥E₀.labels → QuarticMeanField n M,
+        (∀ j m i, tsupport (P j m i).field ⊆ tsupport (E₀.amplitude R i)) ∧
+        (∀ j m, E₀.PlacedMaterialGerms R order 1 0 (Hⱼ j m.val).tensorField (P j m)) ∧
+        let normal := fun j => finiteNormalMean Finset.univ (fun m : Fin (q+1) =>
+          registeredSignedMeanScale (d₀^m.val) (finiteNormalMean Finset.univ (P j m)))
+        let combined := finiteNormalMean Finset.univ (fun j => registeredSignedMeanScale (u j) (normal j))
+        let fresh := fun i l => (prim i l).reweight (fun _ => u ⟨i,l⟩)
+        ∀ o : L,
+          let ob := site.chart o
+          let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+          let base := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
+          let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference combined.field)
+          let prior := fun y (i : I₀) => (atoms i.1 i.2).diagonal (frozen i.1 i.2) ob y
+          let signed := fun j m y => ∑ i : I₀, (density j m i / B i) • prior y i
+          let poly := fun j m y => ∑ l ∈ Finset.range (q-m+1), d₀^l •
+            ∑ i : ↥E₀.labels, chartTensorField ob ((Hⱼ j m).contribution R E₀ order 1 l 0 i).val y
+          let residual := fun y => ∑ j, u j • ∑ m : Fin (q+1), d₀^m.val •
+            (signed j m.val y - poly j m.val y)
+          EqOn (changed - base + strain) residual ob.target ∧
+          ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - base + strain) ob.target)
+            (iteratedFDerivWithin ℝ k residual ob.target) ob.target) ∨
+    RegisteredSignedSeparator (fun i j => (if j = i then B i else 0) + response i j)
+      (fun i => -(∑ j, response i j)) (η/(1-η)) := by
+  classical
+  intro frozen I₀ loc c B seed Hⱼ density response floor
+  rcases registered_signed_bounded_balance B response nn small with
+    ⟨u,pos,close,upper,solve⟩ | sep
+  · left
+    refine ⟨u,pos,close,upper,?_,E₀.registered_signed_upgrade_of_balance_at R order step
+      atoms prim p q C par band d₀ u pos solve floor⟩
+    intro i
+    simpa only [response,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,sub_neg_eq_add]
+      using solve i
+  · exact Or.inr sep
+
+#print axioms ReachedGaussianPartition.registered_signed_box_upgrade_at
 
 set_option maxHeartbeats 30000000 in
 /-- Recover the original width and the original result. -/

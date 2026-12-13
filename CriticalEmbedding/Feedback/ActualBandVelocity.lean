@@ -1332,5 +1332,370 @@ theorem ReachedGaussianPartition.registered_one_band_velocity [DecidableEq L]
 #print axioms ReachedGaussianPartition.registered_one_band_velocity
 
 end RegisteredGridSingle
+
+section RegisteredFineFirstComparison
+
+open Filter IsManifold GaussianPrimary GlobalEmbedding.Upgrade
+open scoped Classical ContDiff BigOperators NNReal
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 68000000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 350000
+set_option maxRecDepth 36000
+@[reducible] private local instance registeredFirstGramFormNorm (n : ℕ) :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+@[reducible] private local instance registeredFirstGramFormSpace (n : ℕ) :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+
+section RegisteredReplacedMean
+
+open GlobalEmbedding.Upgrade
+
+variable [DecidableEq L] {q : ℕ} {J F : Type*} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {β : Module.Basis J ℝ (StrongDual ℝ X)}
+    {basis : Module.Basis J ℝ F} {site : Site} {phase : Letter → M → ℝ} {wave : Letter → ℝ}
+    {r m : ℕ} {rates : Fin 3 → MixedInverseRates} {raw : NativeGridSeedCosts}
+    {A B C : Weight}
+
+set_option maxHeartbeats 34000000 in
+/-- Reuse the exact list of means and every right comparison. The additional
+left comparison is the old observed Gram minus the new one. The first
+receiver ignores both later weights. -/
+def registeredReplacedFirstMean
+    (W V Z : Weight) (budget : 3 ≤ (raw.meanError 0:ℝ))
+    (old : MaterialGridMeanData (q:=q) j β basis site phase wave r m rates
+      (registeredFirstMeanShare raw 2) A B C (0:Fin 2).castSucc)
+    (changeGram : let T := site.withMaterialPhases phase wave
+      let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0:Fin 2).castSucc
+      ∀ o z, z ∈ site.obs o → ∀ k ≤ N, ∀ u v : X,
+      Nonempty (QuarticComponentJet (fun y =>
+        A.observedGram A (T.phase o) (T.wavelength o) (T.chart o) y u v -
+        W.observedGram W (T.phase o) (T.wavelength o) (T.chart o) y u v)
+        z k site.δ (site.amplitude^(9/8:ℝ)*(‖u‖*‖v‖)))) :
+    MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw W V Z (0:Fin 2).castSucc := by
+  let T := site.withMaterialPhases phase wave
+  let err := fun o z k => old.error o z k + site.amplitude^(9/8:ℝ)
+  refine ⟨old.count,old.summands,old.value,err,old.movement,?_,old.paidPosition,?_,?_⟩
+  · intro o z hz k hk u v
+    obtain ⟨O,read,f,c,d,op,mem,active,price,left,right⟩ := old.remaining o z hz k hk u v
+    refine ⟨O,read,f,c+site.amplitude^(9/8:ℝ)*(‖u‖*‖v‖),d,op,mem,active,?_,?_,right⟩
+    · dsimp only [err]
+      rw [add_mul,add_right_comm c]
+      exact add_le_add price le_rfl
+    · let before := fun y =>
+        (mixedChartLift T A B C (0:Fin 2).castSucc).formalMean o (T.chart o) u v y - f y
+      let gram := fun U : Weight =>
+        fun y => U.observedGram U (T.phase o) (T.wavelength o) (T.chart o) y u v
+      have eq : (fun y =>
+          (mixedChartLift T W V Z (0:Fin 2).castSucc).formalMean o (T.chart o) u v y - f y) =
+          before + (fun y => gram A y - gram W y) := by
+        funext y
+        let demand := quarticPacketComponent (T.chart o) u v T.demand.val y
+        change demand - gram W y - f y = (demand - gram A y - f y) + (gram A y - gram W y)
+        abel
+      change Nonempty (QuarticComponentJet (fun y =>
+        (mixedChartLift T W V Z (0:Fin 2).castSucc).formalMean o (T.chart o) u v y - f y)
+        z k site.δ (c+site.amplitude^(9/8:ℝ)*(‖u‖*‖v‖)))
+      rw [eq]
+      have δp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+      exact registered_two_components δp.le left (changeGram o z hz k hk u v) le_rfl
+  · intro o z hz k hk
+    have hp := site.positive
+    have paid := old.paidError o z hz k hk
+    change (Real.sqrt site.amplitude)^2 * old.error o z k ≤
+      ((registeredFirstMeanShare raw 2).meanError 0:ℝ) * site.amplitude^(2+1/8:ℝ) at paid
+    have share : ((registeredFirstMeanShare raw 2).meanError 0:ℝ) = 2 := by
+      simp [registeredFirstMeanShare]
+    rw [share] at paid
+    change (Real.sqrt site.amplitude)^2 * (old.error o z k + site.amplitude^(9/8:ℝ)) ≤
+      (raw.meanError 0:ℝ) * site.amplitude^(2+1/8:ℝ)
+    have one : (Real.sqrt site.amplitude)^2 * site.amplitude^(9/8:ℝ) =
+        site.amplitude^(2+1/8:ℝ) := by
+      rw [Real.sq_sqrt hp.le,show (2+1/8:ℝ) = 1+9/8 by norm_num,Real.rpow_add hp,Real.rpow_one]
+    rw [mul_add,one]
+    calc
+      _ ≤ 2*site.amplitude^(2+1/8:ℝ) + site.amplitude^(2+1/8:ℝ) := add_le_add paid le_rfl
+      _ = 3*site.amplitude^(2+1/8:ℝ) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right budget (Real.rpow_nonneg hp.le _)
+  · intro l hl o z hz
+    obtain ⟨fees,pay,reg⟩ := old.jets l hl o z hz
+    refine ⟨fees,?_,reg⟩
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := fun K => pricedGridParameters (κ:=Letter) (q:=q) j β basis site.atlas win r m rates K
+    have fixed : par (registeredFirstMeanShare raw 2) = par raw :=
+      registered_first_share_parameters (q:=q) j β basis site r m rates raw 2
+    change (raw.mean l).Pays site.amplitude site.δ ((par raw).β+(par raw).η) (l.val+1) (∑ i,fees i)
+    rw [← fixed]
+    exact pay
+
+#print axioms registeredReplacedFirstMean
+
+set_option maxHeartbeats 22000000 in
+/-- Apply the two-unit receipt to any new table at the installed phases.
+The measured increment is new minus old, with one unit available. -/
+theorem registered_first_mean_replace
+    (W V Z : Weight) (budget : 3 ≤ (raw.meanError 0:ℝ))
+    (paid : Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates
+      (registeredFirstMeanShare raw 2) A B C (0:Fin 2).castSucc))
+    (increment : let T := site.withMaterialPhases phase wave
+      let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0:Fin 2).castSucc
+      let δ : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+      ∀ o z, z ∈ site.obs o → ∀ u v : X,
+      ForcingJet N δ (site.chart o).target {z} (fun y =>
+        W.observedGram W (T.phase o) (T.wavelength o) (T.chart o) y u v -
+        A.observedGram A (T.phase o) (T.wavelength o) (T.chart o) y u v)
+        (site.amplitude^(9/8:ℝ)*(‖u‖*‖v‖))) :
+    Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw
+      W V Z (0:Fin 2).castSucc) := by
+  obtain ⟨old⟩ := paid
+  refine ⟨registeredReplacedFirstMean (q:=q) (raw:=raw) W V Z budget old ?_⟩
+  intro T N o z hz k hk u v
+  let e := site.chart o
+  have hit : z ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale hz
+  have sub : ({z} : Set X) ⊆ e.target := singleton_subset_iff.mpr hit
+  let gram := fun U : Weight =>
+    fun y => U.observedGram U (T.phase o) (T.wavelength o) (T.chart o) y u v
+  have eq : (fun y => gram A y - gram W y) = -(fun y => gram W y - gram A y) :=
+    funext fun _ => (neg_sub _ _).symm
+  have jet := ForcingJet.neg e.open_target sub (increment o z hz u v)
+  change Nonempty (QuarticComponentJet (fun y => gram A y - gram W y)
+    z k site.δ (site.amplitude^(9/8:ℝ)*(‖u‖*‖v‖)))
+  rw [eq]
+  refine ⟨⟨e.target,e.open_target,hit,(jet.smooth z hit).of_le (by simp),?_⟩⟩
+  rw [iteratedFDerivWithin_of_isOpen k e.open_target hit]
+  exact jet.budget.2.2 k hk z (mem_singleton z)
+
+#print axioms registered_first_mean_replace
+
+end RegisteredReplacedMean
+
+
+/-- One unit of the first comparison, on the signed sum of real metric
+changes. This is the full chart tensor at the original observing width. -/
+def RegisteredFineRealChange (site : Site) (r m : ℕ) (A : Weight) {d : ℕ}
+    (F H : Fin d → M → PacketTarget) : Prop :=
+  let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0:Fin 2).castSucc
+  let δ : Pos := ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩
+  ∀ o z, z ∈ site.obs o →
+    let e := site.chart o
+    ForcingJet N δ e.target {z}
+      (registeredRealFieldGram F H e -
+        registeredRealFieldGram A.weight.realField A.weight.imagField e)
+      (site.amplitude^(9/8:ℝ))
+
+variable [DecidableEq L] {q : ℕ} {J F₀ : Type*} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {β : Module.Basis J ℝ (StrongDual ℝ X)}
+    {basis : Module.Basis J ℝ F₀} {site : Site} {phase : Letter → M → ℝ} {wave : Letter → ℝ}
+    {r m : ℕ} {rates : Fin 3 → MixedInverseRates} {raw : NativeGridSeedCosts}
+
+/-- A common neutral slot cancels. The two actual registers need not have
+the same size. All subsequent weights are chosen after this comparison. -/
+theorem registered_fine_real_first (A W : Weight)
+    (prior : A.label = sampledPrimaryLabel) (named : W.label = sampledPrimaryLabel)
+    (same : W.weight.mean = A.weight.mean) (budget : 3 ≤ (raw.meanError 0:ℝ))
+    (paid : Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates
+      (registeredFirstMeanShare raw 2) A A A (0:Fin 2).castSucc))
+    (changeGram : RegisteredFineRealChange site r m A W.weight.realField W.weight.imagField) :
+    ∀ V Z : Weight, Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m
+      rates raw W V Z (0:Fin 2).castSucc) := by
+  intro V Z
+  refine registered_first_mean_replace (q:=q) (raw:=raw) W V Z budget paid ?_
+  intro T N δ o z hz u v
+  let e := site.chart o
+  have hit : z ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale hz
+  have sub : ({z} : Set X) ⊆ e.target := singleton_subset_iff.mpr hit
+  apply ForcingJet.congr e.open_target sub
+    (ForcingJet.bilinear_component e.open_target sub (changeGram o z hz) u v)
+  intro y _
+  change W.observedGram W (T.phase o) (T.wavelength o) e y u v -
+    A.observedGram A (T.phase o) (T.wavelength o) e y u v = _
+  rw [registered_observed_real_fields W named,registered_observed_real_fields A prior,same,
+    add_sub_add_left_eq_sub] <;> rfl
+
+#print axioms registered_fine_real_first
+
+variable {I : Type*} [Fintype I] {angle : I → Type*} [∀ i, MeasurableSpace (angle i)]
+    {law : ∀ i, Measure (angle i)} {points : I → ℕ}
+
+/-- Both sets of angular weights have already been applied to the physical
+positions. In particular the fresh family may use any sheet gain and any
+angle-dependent reweighting. Each repeated angular occurrence is counted. -/
+theorem registered_fine_primary_first
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law i))
+    (old fresh : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (v : Pos) (budget : 3 ≤ (raw.meanError 0:ℝ)) :
+    let A : Weight := ⟨originalSiteLatticeWeight atoms old (fun _ => (v:ℝ)^2),sampledPrimaryLabel⟩
+    let W : Weight := ⟨originalSiteLatticeWeight atoms fresh (fun _ => (v:ℝ)^2),sampledPrimaryLabel⟩
+    Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates
+      (registeredFirstMeanShare raw 2) A A A (0:Fin 2).castSucc) →
+    RegisteredFineRealChange site r m A W.weight.realField W.weight.imagField →
+    ∀ V Z : Weight, Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m
+      rates raw W V Z (0:Fin 2).castSucc) := by
+  intro A W paid
+  exact registered_fine_real_first (q:=q) (raw:=raw) A W rfl rfl rfl budget paid
+
+#print axioms registered_fine_primary_first
+
+/-- The flat register reads the same tensor as the angular rule at each
+lattice point, with the weights already applied to both positions. -/
+theorem registered_fine_lattice_real
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law i))
+    (P : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (v : Pos) (e : OpenPartialHomeomorph M X) :
+    let A := originalSiteLatticeWeight atoms P (fun _ => (v:ℝ)^2)
+    registeredRealFieldGram A.realField A.imagField e =
+      fun z => ∑ i : I, ∑ l, (atoms i l).diagonal (P i l) e z := by
+  intro A
+  let layout := Σ a : (Σ i : I, Fin (points i)), Fin 1 × Fin (atoms a.1 a.2).count
+  let read : Fin A.count ≃ layout := (Fintype.equivFin layout).symm
+  funext z
+  let ground := fun a : layout =>
+    ((atoms a.1.1 a.1.2).positions (P a.1.1 a.1.2)).chartMean e a.2.2 z
+  calc
+    _ = ∑ i : Fin A.count, ground (read i) := rfl
+    _ = ∑ a : layout, ground a := read.sum_comp ground
+    _ = ∑ i : I, ∑ l, (atoms i l).diagonal (P i l) e z := by
+      rw [Fintype.sum_sigma,Fintype.sum_sigma]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro l _
+      rw [Fintype.sum_prod_type,Fin.sum_univ_one] <;> rfl
+
+#print axioms registered_fine_lattice_real
+
+/-- For the actual grouped fields, their two smoothness witnesses suffice
+to reduce the entire comparison to numerical derivatives. All old
+imaginary smoothness is obtained directly from the lattice. -/
+theorem registered_fine_lattice_change
+    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law i))
+    (old : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
+    (v : Pos) (site : Site) (r m : ℕ) {d : ℕ} (F H : Fin d → M → PacketTarget)
+    (sf : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (F i))
+    (sh : ∀ i, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (H i)) :
+    let A : Weight := ⟨originalSiteLatticeWeight atoms old (fun _ => (v:ℝ)^2),sampledPrimaryLabel⟩
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0:Fin 2).castSucc
+    RegisteredFineRealChange site r m A F H ↔
+      ∀ o : L, let e := site.chart o
+        let delta := registeredRealFieldGram F H e -
+          (fun y => ∑ i : I, ∑ l, (atoms i l).diagonal (old i l) e y)
+        ∀ z ∈ site.obs o, ∀ k ≤ N,
+          site.δ^k * ‖iteratedFDeriv ℝ k delta z‖ ≤ site.amplitude^(9/8:ℝ) := by
+  intro A N
+  let G : GlobalSamplingPrimary (Fin d) n M := ⟨F,H,sf,sh⟩
+  have read (e : OpenPartialHomeomorph M X) :
+      registeredRealFieldGram A.weight.realField A.weight.imagField e =
+      fun y => ∑ i : I, ∑ l, (atoms i l).diagonal (old i l) e y :=
+    registered_fine_lattice_real atoms old v e
+  constructor
+  · intro paid o e delta z hz k hk
+    have jet : ForcingJet N ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ e.target {z}
+        (registeredRealFieldGram F H e -
+          registeredRealFieldGram A.weight.realField A.weight.imagField e)
+        (site.amplitude^(9/8:ℝ)) := paid o z hz
+    rw [read e] at jet
+    exact jet.budget.2.2 k hk z (mem_singleton z)
+  intro paid
+  unfold RegisteredFineRealChange
+  intro N₀ δ o z hz e
+  rw [read e]
+  have he : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  have newReg : ContDiffOn ℝ ∞ (registeredRealFieldGram F H e) e.target :=
+    ContDiffOn.sum (s:=Finset.univ) fun i _ => G.chartMean_smooth e he i
+  have oldReg : ContDiffOn ℝ ∞
+      (fun y => ∑ i : I, ∑ l, (atoms i l).diagonal (old i l) e y) e.target :=
+    ContDiffOn.sum (s:=Finset.univ) fun i _ => ContDiffOn.sum (s:=Finset.univ)
+      fun l _ => (atoms i l).diagonal_smooth (old i l) e he
+  have reg := newReg.sub oldReg
+  refine ⟨reg,reg.of_le (by simp),Real.rpow_nonneg site.positive.le _,?_⟩
+  intro k hk y hy
+  have eq : y = z := mem_singleton_iff.mp hy
+  subst y
+  exact paid o z hz k hk
+
+#print axioms registered_fine_lattice_change
+
+/-- Test the actual signed grid increment without any angular, spatial
+or derivative multiplicity loss. The new gains may vary by sheet,
+lattice point and angle. All table smoothness follows from the primary
+fields. The old allowance is available at every installed phase. -/
+theorem ReachedGaussianPartition.registered_fine_grid_first
+    {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+    {laws : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {radius : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=Host (owner x)) site (owner x) j metric
+      (laws (owner x)) (body (owner x)) radius x)
+    (E₀ : ReachedGaussianPartition R)
+    (order : ℕ) (step v : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (old base : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (gain : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      (R i.val).packet.commonBody → ℝ)
+    (budget : 3 ≤ (raw.meanError 0:ℝ)) :
+    let fresh := fun i l => (base i l).reweight (gain i l)
+    let A : Weight := ⟨originalSiteLatticeWeight atoms old (fun _ => (v:ℝ)^2),sampledPrimaryLabel⟩
+    let W : Weight := ⟨originalSiteLatticeWeight atoms fresh (fun _ => (v:ℝ)^2),sampledPrimaryLabel⟩
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0:Fin 2).castSucc
+    (∀ (φ : Letter → M → ℝ) (wave₀ : Letter → ℝ),
+      Nonempty (MaterialGridMeanData (q:=q) j β basis site φ wave₀ r m rates
+        (registeredFirstMeanShare raw 2) A A A (0:Fin 2).castSucc)) →
+    (∀ o : L, let e := site.chart o
+      let delta := chartTensorField e (E₀.registeredGridTensor R order step atoms fresh).val -
+        chartTensorField e (E₀.registeredGridTensor R order step atoms old).val
+      ∀ z ∈ site.obs o, ∀ k ≤ N,
+        site.δ^k * ‖iteratedFDeriv ℝ k delta z‖ ≤ site.amplitude^(9/8:ℝ)) →
+    ∀ (φ : Letter → M → ℝ) (wave₀ : Letter → ℝ) (V Z : Weight),
+      Nonempty (MaterialGridMeanData (q:=q) j β basis site φ wave₀ r m rates raw
+        W V Z (0:Fin 2).castSucc) := by
+  intro fresh A W N paid changeGram φ wave₀
+  refine registered_fine_primary_first (q:=q) (raw:=raw) atoms old fresh v budget (paid φ wave₀) ?_
+  unfold RegisteredFineRealChange
+  intro N₀ δ o z hz e
+  have he : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  let T := fun (P : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M) =>
+      chartTensorField e (E₀.registeredGridTensor R order step atoms P).val
+  have read (P : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M) :
+      let U := originalSiteLatticeWeight atoms P (fun _ => (v:ℝ)^2)
+      registeredRealFieldGram U.realField U.imagField e = T P := by
+    intro U
+    exact (registered_fine_lattice_real atoms P v e).trans
+      (E₀.registered_grid_tensor_chart R order step atoms P e).symm
+  have smooth (P : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M) :
+      ContDiffOn ℝ ∞ (T P) e.target := by
+    dsimp only [T]
+    rw [E₀.registered_grid_tensor_chart R order step atoms P e]
+    exact ContDiffOn.sum (s:=Finset.univ) fun i _ => ContDiffOn.sum (s:=Finset.univ)
+      fun l _ => (atoms i l).diagonal_smooth (P i l) e he
+  have reg := (smooth fresh).sub (smooth old)
+  have newer : registeredRealFieldGram W.weight.realField W.weight.imagField e = T fresh := read fresh
+  have prior : registeredRealFieldGram A.weight.realField A.weight.imagField e = T old := read old
+  change ForcingJet N₀ δ e.target {z} (registeredRealFieldGram W.weight.realField
+    W.weight.imagField e - registeredRealFieldGram A.weight.realField A.weight.imagField e)
+    (site.amplitude^(9/8:ℝ))
+  rw [newer,prior]
+  refine ⟨reg,reg.of_le (by simp),Real.rpow_nonneg site.positive.le _,?_⟩
+  intro k hk y hy
+  have eq : y = z := mem_singleton_iff.mp hy
+  subst y
+  exact changeGram o z hz k hk
+
+#print axioms ReachedGaussianPartition.registered_fine_grid_first
+
+end RegisteredFineFirstComparison
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end

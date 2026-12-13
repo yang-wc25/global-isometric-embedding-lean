@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FundedTangentJets
 import CriticalEmbedding.Feedback.FundedOwnerPositions
 
 noncomputable section
@@ -314,6 +315,128 @@ theorem fundedReturnOperator_germ {T : SymmetricTensorSection (I:=IM) (M:=M)}
   exact fundedReturnOperator_apply site chart part N formula src mapped a y hy
 
 #print axioms fundedReturnOperator_germ
+/-- At every observer point the entire frozen operator is normal,
+even on chart forms which need not arise from any global tensor. -/
+theorem fundedReturnOperator_normal
+    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
+    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
+    (a : idx) (z : X) (hz : z ∈ (site.chart a).target) (b : Form) :
+    fundedReturnOperator site chart part N a z b ∈
+      firstJetNormal (fderiv ℝ (site.G ∘ ((site.chart a).symm : X → M)) z) := by
+  let ob := site.chart a
+  let x := ob.symm z
+  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
+    (show ContDiff ℝ ∞ (fun w : Y ↦ (site.scale:ℝ)⁻¹ • w) from
+      contDiff_id.const_smul ((site.scale:ℝ)⁻¹)).contMDiff.comp site.smooth
+  have maximal (i : idx) : site.chart i ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have obs := Installation.chart_firstJetNormal_eq site.G ob (maximal a) z hz
+    ((smooth x).mdifferentiableAt (by simp))
+  rw [obs,fundedReturnOperator,ContinuousLinearMap.sum_apply]
+  apply Submodule.sum_mem
+  intro l _
+  let e := owner l
+  let p := e x
+  let D := fderiv ℝ ((ob : M → X) ∘ (e.symm : X → M)) p
+  let R := metricRowRightInverse ((N l).metric p) ((N l).row p)
+  let J := (InnerProductSpace.toDual ℝ V).symm
+  change (N l).frame p (J ((-1/2:ℝ) • (part l x • integerFeedbackStressRead
+    (N l).stress (fundedRoomPull D b)).comp R)) ∈ _
+  by_cases off : part l x = 0
+  · simp [off]
+  have live : x ∈ tsupport (part l) := subset_tsupport _ off
+  have hp : p ∈ (N l).domain := (N l).buffered (by
+    rw [mapped l]
+    exact ⟨x,live,rfl⟩)
+  have back : e.symm p = x := e.left_inv (src l live)
+  have own := Installation.chart_firstJetNormal_eq site.G e (maximal (chart l)) p ((N l).inside hp)
+    ((smooth (e.symm p)).mdifferentiableAt (by simp))
+  have range (t : V) : (N l).frame p t ∈ firstJetNormal (fderiv ℝ (site.G ∘ (e.symm : X → M)) p) :=
+    (NormalMeanChart.fundedDivided site (chart l) (N l)).normal p hp t
+  rw [own,back] at range
+  exact range _
+
+/-- Charge only the motion of the normal block. The tangent block
+needs no inverse derivative, no mask derivative and no row derivative.
+Take the geometry from PhysicalCorrectionOrderAt.funded_native_tangent_data. -/
+theorem fundedReturnOperator_tangent
+    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
+    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
+    (a : idx) (z : X) (hz : z ∈ site.obs a) {α L : ℝ} (ha : 0 < α)
+    (geometry :
+      let G := site.G ∘ ((site.chart a).symm : X → M)
+      (∀ v, α * ‖v‖ ≤ ‖fderiv ℝ G z v‖) ∧ ‖fderiv ℝ (fderiv ℝ G) z‖ ≤ L ∧
+        DifferentiableAt ℝ (fderiv ℝ G) z) (b : Form) :
+    let A := fundedReturnOperator site chart part N a
+    let T := fderiv ℝ (site.G ∘ ((site.chart a).symm : X → M)) z
+    let J := (fderiv ℝ A z).flip b
+    ‖T.range.starProjection.comp J‖ ≤ L / α * ‖A z b‖ ∧
+    ‖J‖^2 ≤ (L / α * ‖A z b‖)^2 + ‖(firstJetNormal T).starProjection.comp J‖^2 := by
+  intro A T J
+  have inside : z ∈ (site.chart a).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
+  have da : DifferentiableAt ℝ A z :=
+    (fundedReturnOperator_smooth site chart part N src mapped a z inside).differentiableAt (by simp)
+  refine funded_frozen_tangent (site.G ∘ ((site.chart a).symm : X → M)) A z
+    ha geometry.1 geometry.2.1 geometry.2.2 da ?_ b
+  filter_upwards [(site.chart a).open_target.mem_nhds inside] with y hy
+  exact fundedReturnOperator_normal site chart part N src mapped a y hy
+
+#print axioms fundedReturnOperator_normal
+#print axioms fundedReturnOperator_tangent
+
+/-- For every derivative order the moving term in the return formula
+has tangential price controlled only by lower jets of the actual total
+field and positive jets of the immersion's first array. The top tensor
+jet and all derivatives of the partition and inverse have disappeared. -/
+theorem fundedReturnOperator_motion_jets {T : SymmetricTensorSection (I:=IM) (M:=M)}
+    {returned : Room → QuarticMeanField n M}
+    (formula : FundedOwnerFormula site part owner N T returned)
+    (src : ∀ l, tsupport (part l) ⊆ (owner l).source)
+    (mapped : ∀ l, (N l).support = owner l '' tsupport (part l))
+    (a : idx) (z : X) (hz : z ∈ site.obs a) {α : ℝ} (ha : 0 < α)
+    (lower : ∀ v, α * ‖v‖ ≤ ‖fderiv ℝ (site.G ∘ ((site.chart a).symm : X → M)) z v‖)
+    (k : ℕ) (regular : ContDiffAt ℝ k (chartTensorField (site.chart a) T.val) z) :
+    let e := site.chart a
+    let A := fundedReturnOperator site chart part N a
+    let f := chartTensorField e T.val
+    let B := fderiv ℝ (site.G ∘ (e.symm : X → M))
+    let Q := finiteNormalMean Finset.univ returned
+    let J := iteratedFDeriv ℝ k (fun y ↦ (A y - A z) (f y)) z
+    let C := fundedTangentJetSum B (Q.field ∘ (e.symm : X → M)) z k / α
+    ‖(B z).range.starProjection.compContinuousMultilinearMap J‖ ≤ C ∧
+    ‖J‖^2 ≤ C^2 + ‖(firstJetNormal (B z)).starProjection.compContinuousMultilinearMap J‖^2 := by
+  intro e A f B Q J C
+  let Z := Q.field ∘ (e.symm : X → M)
+  let R := fun y ↦ (A y - A z) (f y)
+  have he : e ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
+  have target : z ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a) _ _ hz
+  have smoothG : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
+    (show ContDiff ℝ ∞ (fun w : Y ↦ (site.scale:ℝ)⁻¹ • w) from
+      contDiff_id.const_smul ((site.scale:ℝ)⁻¹)).contMDiff.comp site.smooth
+  have regG : ContDiffOn ℝ ∞ (site.G ∘ (e.symm : X → M)) e.target :=
+    (smoothG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
+  have db : ContDiffOn ℝ ∞ B e.target :=
+    regG.fderiv_of_isOpen e.open_target (m:=∞) (by simp)
+  have dz : ContDiffOn ℝ ∞ Z e.target :=
+    (Q.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
+  obtain ⟨smooth,germ⟩ := fundedReturnOperator_germ site chart part N formula src mapped a z hz
+  have da : ContDiffAt ℝ k A z := smooth.of_le (by simp)
+  have dr : ContDiffAt ℝ k R z := (da.sub (contDiffAt_const (c:=A z))).clm_apply regular
+  refine funded_tangent_motion_jet B Z R e.open_target target db dz k dr ha lower ?_ ?_
+  · filter_upwards [germ,e.open_target.mem_nhds target] with y hy hit
+    change Z y = A y (f y) at hy
+    rw [hy]
+    exact fundedReturnOperator_normal site chart part N src mapped a y hit (f y)
+  · filter_upwards [germ] with y hy
+    change Z y = A y (f y) at hy
+    change Z y - (A y - A z) (f y) ∈ _
+    rw [hy,ContinuousLinearMap.sub_apply,sub_sub_cancel]
+    exact fundedReturnOperator_normal site chart part N src mapped a z target (f y)
+
+#print axioms fundedReturnOperator_motion_jets
 end FundedFourthOperator
 end CriticalEmbedding.Convergence
 end

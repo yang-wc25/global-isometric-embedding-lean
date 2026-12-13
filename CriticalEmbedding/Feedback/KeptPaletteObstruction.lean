@@ -3,6 +3,9 @@ import CriticalEmbedding.Feedback.FineAngularElection
 import CriticalEmbedding.Feedback.ReadPaid
 import CriticalEmbedding.Feedback.FineChosenSlots
 import CriticalEmbedding.Feedback.FinePrimarySlots
+import CriticalEmbedding.Feedback.FineAngularCells
+import CriticalEmbedding.Feedback.FineAngularTable
+import CriticalEmbedding.Feedback.FinePrimaryPayment
 import CriticalEmbedding.Feedback.WavelengthSelection
 
 noncomputable section
@@ -412,9 +415,46 @@ theorem RegisteredRadialData.actual_kept_palette_room_row_orders (retainRows : B
       refine RegisteredSourceFields.mk retainRows ?_ ?_
       · exact registered_first_mean_forget_share (q:=criticalDim n-n) (raw:=cost) (portion:=2)
           (by norm_num <;> exact (by norm_num : (2:ℝ) ≤ 3).trans errPaid) (tight phase₁ wave₁)
-      · refine ⟨E₀.registered_replacement_window R order step atoms prim (p stage) (q stage)
+      · obtain ⟨_,_,tailEntry,collectTail⟩ := paidHere
+        have reservedAggregate := E₀.registered_masked_old_reserve R order (p stage)
+          (N stage+q stage+5) (q stage) (trunc stage) scalar step atoms par prim
+          (registeredNodeSignalPrice site quote.«λ» value rp) value (rightFee stage (integralPrice stage)/α)
+          M₀ picked.entry picked.ticket picked.charge M₀.property
+          (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
+          v bumps count₀ (fun i => counts i.val) picked.charges.K picked.charges.kn
+          masked rfl (narrow.trans oneV) tailEntry collectTail es bounds response u rows solve iters
+        have shiftWindow : E₀.RegisteredPaidShiftWindow R order step atoms prim (p stage) (q stage)
+          scalar par band u (N stage+q stage+5) baseWidth
+          (registeredNodeSignalPrice site quote.«λ» value rp) value
+          (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total := by
+          intro purchase
+          have qDepth : q stage ≤ material stage :=
+            le_trans (by omega : q stage ≤ N stage+q stage+5) depthOK
+          have fineWidth : (d₀:ℝ) = (baseWidth:ℝ)*site.amplitude^par.β := by
+            change Real.sqrt (site.amplitude^(blockExponent stage+2*par.β)) =
+              Real.sqrt (site.amplitude^blockExponent stage)*site.amplitude^par.β
+            rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul site.positive.le,
+              ← Real.rpow_mul site.positive.le,← Real.rpow_add site.positive]
+            congr 1
+            ring
+          exact E₀.registered_paid_shift R order step atoms prim (p stage) (q stage) scalar par band
+            u purchase (N stage+q stage+5) count₀ v baseWidth narrow rfl bumps (fun i => counts i.val)
+            quote.«λ» value M₀ (integralPrice stage) rawBound (γ/2)
+            (highSlow stage (rowCost stage) (inverseCost stage)) rp bank.productMassFee_one
+            (half_pos hγ) (highOne _ _ _) m₀ name (fun i => (template i).1)
+            (fun i => (mass i.val).1) (fun i => (mass i.val).2.1)
+            (rightFee stage (integralPrice stage)/α) picked.entry picked.total rfl fineWidth tailEntry
+            (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
+            (fun i => (template i).2.1) (fun i => (template i).2.2.1) (by
+              intro i
+              have jets := (template i).2.2.2.2.2
+              exact ⟨jets.1,fun l hl => jets.2 l (hl.trans qDepth)⟩) (by
+              intro i Z sub a c₁ coeff agrees l
+              have jets := (trace i.val).2.2.2.1 hw Z sub a c₁ coeff agrees l
+              exact ⟨jets.1,fun m hm => jets.2 m (hm.trans qDepth)⟩) bounds solve reservedAggregate
+        refine ⟨E₀.registered_replacement_window R order step atoms prim (p stage) (q stage)
           scalar par band η u (fun j => lt_of_lt_of_le (by norm_num : (0:ℝ)<1/2) (bounds j).1)
-          rows solve,errPaid,?_,tight⟩
+          rows solve,reservedAggregate,shiftWindow,errPaid,?_,tight⟩
         let liveCore (o : ↥data.indices) : Type _ :=
           ↥(nominalUnitChartCore (f:=data.P) data.b data.inventory data.raw'
             data.z data.m data.ρ data.sf data.θ data.d data.ds data.ε 1 data.C data.code

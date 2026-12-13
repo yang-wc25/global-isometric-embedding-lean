@@ -867,7 +867,8 @@ theorem OriginalTerminalTemplates.registered_fine_actual_tables [DecidableEq L]
     obtain ⟨hit,piece,_⟩ := spec p
     obtain ⟨_,_,ku,kv,_,placed,_⟩ := piece
     exact ⟨hit,(placed.2 x (union_subset ku kv hx)).2⟩
-  intro i
+  unfold RegisteredFineReplacementRows
+  intro installed i e f
   refine ⟨(held i).trans (image_mono inter_subset_right),?_⟩
   intro k hk
   exact ⟨(paid i k hk).1,(paid i k hk).2.1⟩

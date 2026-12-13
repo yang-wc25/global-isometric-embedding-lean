@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.FineFlight
+import CriticalEmbedding.Feedback.ActualGridShift
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -807,7 +808,9 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionGridWith
     ∃ rowCost inverseCost : ℕ → ℝ,
       rowCost 0 = max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0 = quote.K ∧
     ∃ slow joint : ℕ → ℝ, (joint 0 = quote.initialJointFee ∧ slow 0 = quote.initialSlowFee) ∧
-    ∃ integralPrice : ℕ → ℝ, integralPrice 0=initialFee ∧
+    ∃ integralPrice : ℕ → ℝ,
+    RegisteredSourceFields retainRows (integralPrice 0 = initialFee)
+      (RegisteredTerminalHighJets atlas e Fout slope material integralPrice) ∧
     ∃ ceiling : ℕ → ℝ, (∀ k, 0 < ceiling k ∧ ceiling k ≤ 1 ∧
       ceiling k ≤ (limit k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k) : ℝ) ∧
       |W k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)| * ceiling k ≤ 1) ∧
@@ -1068,6 +1071,12 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionGridWith
                       dual basis site phase wave stage grade rates cost U U U (0:Fin 2).castSucc))
                       (E₀.RegisteredReplacementWindow R order step atoms prim (p stage) (q stage)
                         scalar par band η u ∧
+                       (∀ i, WeightedJetBound (N stage+q stage+5) baseWidth (O i)
+                         (T.chartRead i) (picked.total - 3/4)) ∧
+                       E₀.RegisteredPaidShiftWindow R order step atoms prim (p stage) (q stage)
+                         scalar par band u (N stage+q stage+5) baseWidth
+                         (registeredNodeSignalPrice site quote.«λ» value rp) value
+                         (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total ∧
                        3 ≤ (cost.meanError 0:ℝ) ∧
                        (∀ o z, z ∈ site.obs o →
                          (∑ a, registeredPrimaryPositionPrice site U grade o z a) ≤

@@ -1,6 +1,6 @@
 import CriticalEmbedding.Feedback.ElectionCosts
 import CriticalEmbedding.Feedback.FundedOwnerPositions
-import CriticalEmbedding.Feedback.FundedFirstMotion
+import CriticalEmbedding.Feedback.FundedNormalEscape
 import CriticalEmbedding.Feedback.FundedInverseSelection
 
 noncomputable section
@@ -173,7 +173,10 @@ def FundedGeometricFailure
             (¬ Nonempty (FundedFourthPlacement site r m (plan.seed r) placed.field) →
               FundedFourthTotal j dual basis site r m (plan.inverse r) (plan.seed r) chart part N means returned) ∧
             (q+n = criticalDim n → FundedMotionReceipt ag j rowBound r m (plan.seed r) t (target:ℝ) →
-              FundedMeasuredMotion site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r))
+              FundedMeasuredMotion site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r) ∧
+              ∀ (hα : 0 < α) (price : ℝ≥0),
+                t ≤ (fundedEscapeLimit ag m P (plan.seed r) L α hα price:ℝ) →
+                FundedNormalEscape site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r) price)
 
 /-- The first room solves the demand, the second solves the negative Gram
 of that very answer. All row data are retained, including their germs. -/
@@ -285,6 +288,30 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
       chart part N means returned contact (fun l ↦ (info l).2.2.1)
       (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) cap (excess lost)
   · intro dim receipt
+    let residual := fundedRoomResidual site part owner N site.demand
+    suffices measured : FundedMeasuredMotion site chart part N P residual r (grade r)
+        ((sampling r).β+(sampling r).η) (plan.seed r) by
+      refine ⟨measured,?_⟩
+      intro hα price cutoff
+      have gradeEq : (blocks.block (r+1)).grade = grade r := (ticket.prices (r+1)).1
+      have enough : quarticFeedbackBase (grade r) (depth r) 0 + 3 ≤
+          allQuarticOrders blocks depth r := by
+        unfold allQuarticOrders
+        rw [gradeEq,(quarticFeedbackBase_values (grade r) (depth r)).1]
+        unfold quarticFeedbackOrder
+        omega
+      have seed : 1 ≤ ((plan.seed r).mean 0).coefficient := by
+        exact (show (1:ℝ≥0) ≤ (k:ℝ≥0) by exact_mod_cast hk).trans (bought.2.2.2 0)
+      have unit : 1 ≤ (((plan.seed r).mean 0).coefficient:ℝ) := by exact_mod_cast seed
+      exact funded_normal_escape_of_measured j dual basis site r (grade r) (plan.inverse r)
+        (plan.seed r) chart part N means returned hα jet receipt.2.1 receipt.1 rfl inside
+        (fun l ↦ (info l).1) (fun l ↦ (info l).2.2.1) (fun l ↦ (info l).2.1)
+        (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) inverse (bought.fourth_unit hk)
+        (small.trans (tight.trans receipt.2.2)) unit price (small.trans (tight.trans cutoff))
+        (fun a z hz ↦ (correction.funded_native_tangent_data blocks smooth hμ hμ₁ hs
+          (sampling r) windows a z hz).1)
+        enough (fun a ↦ regular (site.chart a) (nativeChart_mem_maximalAtlas
+          (ag.smoothChart a) (c a) s)) P first second residual measured
     have single := test.combine dim (correction.native_source hs).2.1 part owner N total inside valid
       (fun l ↦ (info l).1)
     have reduced := FundedPlacementTest.failed (q:=q) single j dual basis phase wave r (grade r)

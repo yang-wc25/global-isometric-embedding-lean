@@ -462,6 +462,8 @@ abbrev OriginalTerminalTemplates.registeredFineGridFieldsWith [DecidableEq L]
         tsupport guard ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
         RegisteredFineSlowMotion ob J d₀ carrier (∑ p ∈ I, U p) (∑ p ∈ I, V p)
           (tsupport guard) h₀ (h₀^(-(4*C₀*(par.β+par.η)))) ∧
+        RegisteredFineSharpClock ob (J+N) d₀ carrier (∑ p ∈ I, U p) (∑ p ∈ I, V p)
+          (tsupport guard) (positionPrice*h₀^(-par.η)) ∧
         ∃ speed : ℝ, RegisteredFineGridMotion site (owner i.val) J d₀ fineWidth
           (∑ p ∈ I, U p) (∑ p ∈ I, V p) (h₀^(-(4*C₀*(par.β+par.η)))) speed
 
@@ -564,14 +566,20 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_fine_grid_positi
   have nt : 0 ≤ transport := zero_le_one.trans (registered_fine_grid_transport_one geometry J)
   obtain ⟨capSpeed,speedPaid⟩ := budget.fine_velocity_pair (M:=M)
     fee solution nf ns initial start positionPrice npos transport nt
-  let slowPrice := registeredFineSlowLiftPrice j₀ qFrame J cG G₀ Cχ freq Bβ B₁ invoice
+  let full := J+N
+  let slowPrice := registeredFineSlowLiftPrice j₀ qFrame full cG G₀ Cχ freq Bβ B₁ invoice
   have slowNN : 0 ≤ slowPrice := abs_nonneg _
-  obtain ⟨capSlow,slowPaid⟩ := budget.fine_slow_velocity (M:=M)
-    fee solution nf ns initial start slowPrice freq slowNN high
+  let unit₁ := registeredFineValues fee 1 par.η gain initial
+  let base₁ := ∑ p : Fin (L₀+1), solution p*unit₁ p.val
+  let K₁ := (1+(2:ℝ)^full*(2*freq))*(slowPrice*base₁)
+  have sharpGate := budget.fine_sharp_count K₁
+  let capSlow : Pos := ⟨fixedSourceThreshold |K₁| ((3:ℝ)/160) 1,sharpGate.1⟩
   let limit : Pos := ⟨min (stressLimit:ℝ) (min (capSpeed:ℝ) (capSlow:ℝ)),
     lt_min stressLimit.property (lt_min capSpeed.property capSlow.property)⟩
   have belowStress : (limit:ℝ) ≤ stressLimit := min_le_left _ _
-  refine ⟨limit,fee,solution,positionPrice,nf,ns,npos,
+  let quoted := max positionPrice K₁
+  have quotedNN : 0 ≤ quoted := npos.trans (le_max_left _ _)
+  refine ⟨limit,fee,solution,quoted,nf,ns,quotedNN,
     belowStress.trans (under.trans (min_le_left _ _)),?_⟩
   intro detailed δ₀ positive tiny bank radius site owner rooms part trace early entered
     spectral detPrice same windows funded carry τ w width size receipt
@@ -673,24 +681,52 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_fine_grid_positi
   have ownerAtlas : ob ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i.val))
       (site.center (owner i.val)) site.scale
+  have visits (p : Fin (L₀+1)) : full ≤ grade p.val :=
+    (registered_fine_visit_order slots N J L₀ p).1
+  have fullOrder : full+1 ≤ need+1 :=
+    (Nat.succ_le_succ (visits 0)).trans ((grades 0).trans (Nat.le_succ need))
   have envelopes (p : Fin (L₀+1)) :=
     registered_fine_slow_fields (site:=site) (o:=owner i.val)
-      (J:=J) (d₀:=d₀) (h₀:=h₀) (η:=par.η)
+      (J:=full) (d₀:=d₀) (h₀:=h₀) (η:=par.η)
       N₁ j₀ met c (P.inDomain room) (rooms i.val).tensor_eq (congrFun (rooms i.val).metric_eq c)
-      geo (U₀:=U₀) isOpen_ball inside sample dom (inside.trans inter_subset_left) order
+      geo (U₀:=U₀) isOpen_ball inside sample dom (inside.trans inter_subset_left) fullOrder
       fits close (close.trans sized) fit cg hg rows (field.angular.right addr) ξ rightPaid frequency
-      A B a b χ grade solution vals p (profileOrder.2.1 p.val).1
+      A B a b χ grade solution vals p (visits p)
       (cut p.val (grade p.val) (grades p.val)).2
       (profiles p) (U p.val) (V p.val) (reps p.val)
-  have slowMotion := slowPaid h₀ site.positive site.small slowEntry ob ownerAtlas U V d₀
-    (close.trans sized) c ξ frequency (O:=U₀) (guard:=tsupport guard) isOpen_ball
-    heldGuard (inside.trans inter_subset_right) envelopes
   obtain ⟨speed,speedNN,speedCount,uJet,vJet⟩ :=
     speedPaid h₀ site.positive site.small speedEntry ob U V d₀ (fun p => (jets p).2.2)
   have heldOwner : ob.symm '' tsupport (χ L₀) ⊆ site.window (owner i.val) := by
     rintro _ ⟨y,hy,rfl⟩
     exact (interior_subset (interior (held L₀ hy))).2
-  refine ⟨fun p => (jets p).2.2,heldGuard.trans home,slowMotion,speed,?_⟩
+  have sharp := registered_fine_slow_velocity_sharp (M:=M) (J:=full) (ℓ:=L₀) par
+    fee solution nf ns initial start slowPrice freq slowNN h₀ site.positive site.small
+    ob ownerAtlas U V d₀ (close.trans sized) c ξ frequency (O:=U₀)
+    isOpen_ball (inside.trans inter_subset_right) envelopes
+  have sharpPaid := sharpGate.2 h₀ site.positive slowEntry
+  have slowMotion : RegisteredFineSlowMotion ob J d₀ carrier
+      (∑ p ∈ Finset.range (L₀+1), U p) (∑ p ∈ Finset.range (L₀+1), V p)
+      (tsupport guard) h₀ (h₀^(-(4*C₀*(par.β+par.η)))) := by
+    refine ⟨U₀,K₁*h₀^(-par.η),isOpen_ball,heldGuard,inside.trans inter_subset_right,
+      sharp.2.1,sharpPaid,?_⟩
+    intro W tab l u₁ v₁ B₂ opened sub eq k hk
+    exact sharp.2.2 tab l u₁ v₁ opened sub eq k (hk.trans (Nat.le_add_right J N))
+  have sharpLe : K₁*h₀^(-par.η) ≤ quoted*h₀^(-par.η) :=
+    mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg site.positive.le _)
+  refine ⟨?_,heldGuard.trans home,slowMotion,?_,speed,?_⟩
+  · intro p amount₁
+    obtain ⟨re,im⟩ := (jets p).2.2
+    have positive := (registered_fine_values_sharp par fee solution nf ns h₀ initial
+      site.positive site.small start).1 p.val
+    have cost : positionPrice*(d₀:ℝ)^2*(solution p*h₀^(-par.η)*vals p.val) ≤ amount₁ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (le_max_left positionPrice K₁) (sq_nonneg _))
+        (mul_nonneg (mul_nonneg (ns p) (Real.rpow_nonneg site.positive.le _)) positive.1)
+    exact ⟨re.increase cost,im.increase cost⟩
+  · refine ⟨U₀,isOpen_ball,heldGuard,inside.trans inter_subset_right,sharp.2.1.trans sharpLe,?_⟩
+    intro W tab l eqU eqV B₀ opened sub eq k hk
+    have pair := sharp.2.2 tab l eqU eqV opened sub eq k hk
+    exact ⟨pair.1.increase sharpLe,pair.2.increase sharpLe⟩
   exact registered_fine_grid_motion geometry site (owner i.val) same windows J fineWidth
     _ _ smoothU smoothV (lastU.trans heldOwner) (lastV.trans heldOwner)
     (count:=h₀^(-(4*C₀*(par.β+par.η)))) (Real.rpow_nonneg site.positive.le _)

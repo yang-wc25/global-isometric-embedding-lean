@@ -1313,7 +1313,9 @@ abbrev RegisteredRadialData.MaterialRoomObstructionRows
     ∃ rowCost inverseCost : ℕ → ℝ,
       rowCost 0 = max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0 = quote.K ∧
     ∃ slow joint : ℕ → ℝ, (joint 0 = quote.initialJointFee ∧ slow 0 = quote.initialSlowFee) ∧
-    ∃ integralPrice : ℕ → ℝ, integralPrice 0=initialFee ∧
+    ∃ integralPrice : ℕ → ℝ,
+    RegisteredSourceFields retainRows (integralPrice 0 = initialFee)
+      (RegisteredTerminalHighJets atlas e Fout slope material integralPrice) ∧
     ∃ ceiling : ℕ → ℝ, (∀ k, 0 < ceiling k ∧ ceiling k ≤ 1 ∧
       ceiling k ≤ (limit k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k) : ℝ) ∧
       |W k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)| * ceiling k ≤ 1) ∧
@@ -1490,7 +1492,8 @@ theorem RegisteredRadialData.material_room_obstruction_row_orders (retainRows : 
   refine ⟨hp,h1,first,upper,Fout,e,widthSmall,slope,slopePos,slopeOne,start.1,
     rowCost,inverseCost,rowZero,inverseZero,slow,joint,feesAtZero,integralPrice,feeAtZero,?_⟩
   obtain ⟨ceiling,ceilingPos,zero,bound⟩ :=
-    cut rowCost inverseCost slow joint integralPrice rowZero inverseZero feesAtZero.2 feesAtZero.1 feeAtZero
+    cut rowCost inverseCost slow joint integralPrice rowZero inverseZero feesAtZero.2 feesAtZero.1
+      (RegisteredSourceFields.original feeAtZero)
   obtain ⟨slot,inRooms,atCenters⟩:=schedule ceiling ceilingPos zero
   refine ⟨ceiling,fun k => ⟨ceilingPos k,bound k⟩,slot,inRooms,?_⟩
   intro centers

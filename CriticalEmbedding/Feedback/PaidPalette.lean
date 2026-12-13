@@ -317,12 +317,6 @@ def registeredFineNeed {k : ℕ} (P : PhysicalFeedbackParameters n k) : ℕ :=
   let ℓ := 2*«D»+1
   registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) (registeredFineMoments P) J (ℓ+1+1)
 
-theorem RegisteredSourceFields.original {retain : Bool} {ordinary extra : Prop}
-    (p : RegisteredSourceFields retain ordinary extra) : ordinary := by
-  cases retain with
-  | false => exact p
-  | true => exact p.1
-
 /-- Read the late moments against the same q, material order and angular
 degree. In particular the derivative of the last rotating cutoff and
 the extra jet of the projection are included. -/
@@ -466,7 +460,9 @@ abbrev RegisteredRadialData.CappedMaterialRoomObstructionRows
     ∃ rowCost inverseCost : ℕ → ℝ,
       rowCost 0 = max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0 = quote.K ∧
     ∃ slow joint : ℕ → ℝ, (joint 0 = quote.initialJointFee ∧ slow 0 = quote.initialSlowFee) ∧
-    ∃ integralPrice : ℕ → ℝ, integralPrice 0=initialFee ∧
+    ∃ integralPrice : ℕ → ℝ,
+    RegisteredSourceFields retainRows (integralPrice 0 = initialFee)
+      (RegisteredTerminalHighJets atlas e Fout slope material integralPrice) ∧
     ∃ ceiling : ℕ → ℝ, (∀ k, 0 < ceiling k ∧ ceiling k ≤ 1 ∧
       ceiling k ≤ (limit k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k) : ℝ) ∧
       |W k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)| * ceiling k ≤ 1) ∧

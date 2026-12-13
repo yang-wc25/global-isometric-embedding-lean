@@ -678,7 +678,7 @@ theorem OriginalTerminalTemplates.registered_fine_actual_family [DecidableEq L]
     let guard := ob.target.indicator (ψ ∘ (ob.symm : X → M))
     obtain ⟨_,χ,below,_,identity,_,nested,_,guardInside,placed,
         _,A,B,a,b,_,zero,_,_,_,_,_,U,V,_,_,_,_,reps,lastU,lastV,smoothU,smoothV,
-        stress,leading,cell,_,home,slow,motion⟩ :=
+        stress,leading,cell,_,home,slow,_,motion⟩ :=
       offer (fun _ => step) arity selected packets haloNN tested key anchor (both 0)
     let F := ∑ k ∈ Finset.range (L₀+1), U k
     let H := ∑ k ∈ Finset.range (L₀+1), V k

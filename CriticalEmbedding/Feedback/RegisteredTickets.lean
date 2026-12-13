@@ -637,7 +637,7 @@ theorem registered_actual_ticket_window [DecidableEq L]
     src cover receipt smallBody
   let lay := Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),Fin 1×Fin slots
   have numberEq (a : Node) : number a = Fintype.equivFin lay
-      ⟨⟨a.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.1 (step t)) a.1⟩,0,a.2⟩ := rfl
+      ⟨⟨a.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.1 (step t)) a.2.1⟩,0,a.2.2⟩ := rfl
   have read (a : Node) :
       let j := a.1
       let P := (Rᵣ j.val).packet

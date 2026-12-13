@@ -1,4 +1,6 @@
-import CriticalEmbedding.Feedback.ActualNormalCharges
+import CriticalEmbedding.Feedback.ActualGroupedPrimary
+import CriticalEmbedding.Feedback.ActualSlopePrice
+import CriticalEmbedding.Feedback.ActualGridShift
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -302,7 +304,9 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMeanRows (reserveMean reta
     ∃ rowCost inverseCost : ℕ → ℝ,
       rowCost 0 = max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0 = quote.K ∧
     ∃ slow joint : ℕ → ℝ, (joint 0 = quote.initialJointFee ∧ slow 0 = quote.initialSlowFee) ∧
-    ∃ integralPrice : ℕ → ℝ, integralPrice 0=initialFee ∧
+    ∃ integralPrice : ℕ → ℝ,
+    RegisteredSourceFields retainNormal (integralPrice 0 = initialFee)
+      (RegisteredTerminalHighJets atlas e Fout slope material integralPrice) ∧
     ∃ ceiling : ℕ → ℝ, (∀ k, 0 < ceiling k ∧ ceiling k ≤ 1 ∧
       ceiling k ≤ (limit k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k) : ℝ) ∧
       |W k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k)| * ceiling k ≤ 1) ∧
@@ -548,9 +552,18 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMeanRows (reserveMean reta
                           Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
                             dual basis site installedPhase installedWave stage grade rates
                             (registeredFirstMeanShare cost 2) U U U (0:Fin 2).castSucc))
-                        (let live := physicalMaterialOverlap (n:=n) M (↥data.indices)*count₀*slots stage
-                         let price := registeredWindowStrainBill site par (N stage+1) live x
-                           weightL quote.«λ» value Kright α rp (registeredStrainRadius M₀ M₀ (p stage) fee)
+                        ((∀ i, WeightedJetBound (N stage+q stage+5) baseWidth (O i)
+                          (T.chartRead i) (picked.total - 3/4)) ∧
+                        E₀.RegisteredPaidShiftWindow R order step atoms prim (p stage) (q stage)
+                          scalar par band u (N stage+q stage+5) baseWidth
+                          (registeredNodeSignalPrice site quote.«λ» value rp) value
+                          (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total ∧
+                         let live := physicalMaterialOverlap (n:=n) M (↥data.indices)*count₀*slots stage
+                         let slopeCost := registeredSlopePrice atlas (chosen.block stage).grade (N stage+2)
+                           weightL (integralPrice stage) room
+                         let coeff := registeredSlopeCoefficient atlas geometry (N stage+1) live
+                           slopeCost quote.«λ» value Kright α rp (registeredStrainRadius M₀ M₀ (p stage) fee)
+                         let price := coeff * site.amplitude^(x-2*par.β-spatialPrimaryLoss n par.β par.β)
                          let lifted := registeredFourthFieldPrice (criticalDim n-n) (N stage+1)
                            (registeredMaterialTensor n) atlas geometry (rowCost stage+1)
                            (registeredMaterialInversePrice n (material stage) (rowCost stage) (inverseCost stage)) price
@@ -559,8 +572,11 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMeanRows (reserveMean reta
                              (registeredPrimaryOpposite site U) (E₀.part i) ∧
                            let cap := lifted/site.δ
                            let W := registeredWithMean U P
-                           let move := Real.sqrt (1/2:ℝ)/2 + cap/site.amplitude^(-1/40:ℝ)
+                           let move := (1:ℝ)
                            let charge := registeredNormalKernelCharge site U P grade/site.amplitude^(13/8:ℝ)
+                           cap ≤ (1/2:ℝ)*site.amplitude^(-1/40:ℝ) ∧
+                           (∀ o z, z ∈ site.obs o →
+                             registeredPrimaryMeanPrice site W grade o z ≤ (1/2:ℝ)*site.amplitude^(-1/40:ℝ)) ∧
                            RegisteredActualWindowRead observed U P (N stage) baseWidth cost.primary (par.β+par.η)
                              (((baseWidth:ℝ)/site.δ)^(N stage) * cap) ∧
                            ∀ (φ : (ℕ⊕ℕ) → M → ℝ) (wave₉ : (ℕ⊕ℕ) → ℝ),
@@ -766,7 +782,20 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
       (min (1/2) (min (trials k B I).choose (window k z).choose))),
       lt_min (fourthCap k B I s j z).property (lt_min (barrier k B I z).property
         (lt_min (by norm_num) (lt_min (trials k B I).choose_spec.1 (window k z).choose_spec.1)))⟩
-  obtain ⟨W,limit,limited,dominates,accepted⟩:=ask K hK charges count quoteAt budgetAt entry
+  let slopeEntry (k : ℕ) (B I s j z : ℝ) : Pos :=
+    let live := physicalMaterialOverlap (n:=n) M (↥data.indices)*count₀*slots k
+    let slopeCost := registeredSlopePrice atlas (chosen.block k).grade (N k+2) weightL z room
+    let coeff := registeredSlopeCoefficient atlas geometry (N k+1) live slopeCost quote.«λ» value Kright α rp
+      (registeredStrainRadius M₀ M₀ (p k) (quote.radialStageSourceFees geometry k (orders k) s j))
+    registeredNormalMoveEntry (registeredFourthFieldPrice (criticalDim n-n) (N k+1)
+      (registeredMaterialTensor n) atlas geometry (B+1)
+      (registeredMaterialInversePrice n (material k) B I) coeff)
+  let combinedEntry (k : ℕ) (B I s j z : ℝ) : Pos :=
+    ⟨min (entry k B I s j z:ℝ) (slopeEntry k B I s j z:ℝ),
+      lt_min (entry k B I s j z).property (slopeEntry k B I s j z).property⟩
+  obtain ⟨W,limit,combinedLimited,dominates,accepted⟩:=ask K hK charges count quoteAt budgetAt combinedEntry
+  have limited (k : ℕ) (B I s j z : ℝ) : (limit k B I s j z:ℝ) ≤ (entry k B I s j z:ℝ) :=
+    (combinedLimited k B I s j z).trans (min_le_left _ _)
   refine ⟨W,limit,fun k B I s j z=>(limited k B I s j z).trans (min_le_left _ _),dominates,?_⟩
   intro upperBound hUpper
   obtain ⟨mc,hmc,allow,respond⟩:=accepted upperBound hUpper
@@ -782,7 +811,11 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
   refine ⟨caps,capBounds,atZero,same,successor,reference,failed,?_⟩
   intro stage state k h
 
-  obtain ⟨cap,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩:=actual
+  obtain ⟨combinedCap,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩:=actual
+  have cap : h ≤ (entry k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ) :=
+    combinedCap.trans (min_le_left _ _)
+  have slopeLow : h ≤ (slopeEntry k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ) :=
+    combinedCap.trans (min_le_right _ _)
   have capBound := (bound k).2.2.1.trans (limited k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k))
   have quarter : ceiling stage ≤ 1/4 :=
     registered_frozen_ceiling_reserve (bound k).1 (bound k).2.1
@@ -1086,8 +1119,70 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
         cases retainNormal with
         | false => exact ⟨errPaid,position,tight⟩
         | true =>
-          refine ⟨errPaid,position,tight,?_⟩
-          intro live price₁ lifted
+          obtain ⟨_,_,tailEntry,collectTail⟩ := paidHere
+          have reservedAggregate := E₀.registered_masked_old_reserve R order (p stage)
+            (N stage+q stage+5) (q stage) (trunc stage) scalar step atoms par prim
+            (registeredNodeSignalPrice site quote.«λ» value rp) value (rightFee stage (integralPrice stage)/α)
+            M₀ picked.entry picked.ticket picked.charge M₀.property
+            (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
+            v bumps count₀ (fun i => counts i.val) picked.charges.K picked.charges.kn
+            masked rfl (narrow.trans oneV) tailEntry collectTail es bounds response u rows solve iters
+          have shiftWindow : E₀.RegisteredPaidShiftWindow R order step atoms prim (p stage) (q stage)
+            scalar par band u (N stage+q stage+5) baseWidth
+            (registeredNodeSignalPrice site quote.«λ» value rp) value
+            (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total := by
+            intro purchase
+            have qDepth : q stage ≤ material stage :=
+              le_trans (by omega : q stage ≤ N stage+q stage+5) depthOK
+            have fineWidth : (d₀:ℝ) = (baseWidth:ℝ)*site.amplitude^par.β := by
+              change Real.sqrt (site.amplitude^(blockExponent stage+2*par.β)) =
+                Real.sqrt (site.amplitude^blockExponent stage)*site.amplitude^par.β
+              rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul site.positive.le,
+                ← Real.rpow_mul site.positive.le,← Real.rpow_add site.positive]
+              congr 1
+              ring
+            exact E₀.registered_paid_shift R order step atoms prim (p stage) (q stage) scalar par band
+              u purchase (N stage+q stage+5) count₀ v baseWidth narrow rfl bumps (fun i => counts i.val)
+              quote.«λ» value M₀ (integralPrice stage) rawBound (γ/2)
+              (highSlow stage (rowCost stage) (inverseCost stage)) rp bank.productMassFee_one
+              (half_pos hγ) (highOne _ _ _) m₀ name (fun i => (template i).1)
+              (fun i => (mass i.val).1) (fun i => (mass i.val).2.1)
+              (rightFee stage (integralPrice stage)/α) picked.entry picked.total rfl fineWidth tailEntry
+              (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
+              (fun i => (template i).2.1) (fun i => (template i).2.2.1) (by
+                intro i
+                have jets := (template i).2.2.2.2.2
+                exact ⟨jets.1,fun l hl => jets.2 l (hl.trans qDepth)⟩) (by
+                intro i Z sub a c₁ coeff agrees l
+                have jets := (trace i.val).2.2.2.1 hw Z sub a c₁ coeff agrees l
+                exact ⟨jets.1,fun m hm => jets.2 m (hm.trans qDepth)⟩) bounds solve reservedAggregate
+          refine ⟨errPaid,position,tight,reservedAggregate,shiftWindow,?_⟩
+          intro live slopeCost coeff price₁ lifted
+          have buffer := (physicalUniformThreshold_buffer atlas chosen.block caps room positive stage
+            state.positive (failed.exit.trans (finiteExitCap_le_uniform atlas chosen caps room positive stage))
+            state.width_pos state.width_le_one).2.2
+          have support : RegisteredSlopeRows site (N stage+2) x slopeCost :=
+            RegisteredFailedStage.registered_slope_rows (aux:=aux) failed smooth slopePos slopeOne par geometry
+              phase wave (prices.prices stage).2.1 integral (N stage+2) enough (material stage+1)
+              (by omega) (integralPrice stage) (feeAtZero.2.2 stage centers) buffer band
+          have slopeRead := RegisteredFailedStage.registered_grid_strain_divided
+            (aux:=aux) (h:=criticalDim n-n) (tensor:=registeredMaterialTensor n)
+            (metric:=registeredStressCoordinateMetric n)
+            (H:=liveCore)
+            (laws:=fun o => nativeRadialLaws (H:=liveCore o)
+              (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
+            (body:=fun o => nativeRadialBodies (H:=liveCore o)
+              (fun _ k=>nativeSamplingUnitBall k))
+            (r:=r*state.amplitude^par.β)
+            (weightL:=weightL) (α:=α) (orderCap:=max (chosen.block (stage+1)).grade (wanted stage))
+            failed smooth slopePos slopeOne par geometry phase wave (prices.prices stage).2.1
+            integral (N stage+2) enough (x:=x) band slopeCost support (own:=own) R E₀ (fun y => (receipts y).2.2.1) eq
+            order (p stage) scalar step atoms v (fine.trans narrow) bumps (fun i => (mass i.val).1)
+            quote.«λ» value rp (fun i => (mass i.val).2.1) Kright hα (fun i => right i.val)
+            (bands order x band) prim F masked rfl count₀ (slots stage)
+            (fun i => counts i.val) (fun _ _ => le_rfl) J fee M₀ M₀
+            (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
+            (fun i a j hj => ((targets order).1 j (hj.trans pBound) i).2 a) u η es close
           have hn : 0 < n := (by decide : 0 < 7).trans_le data.h7
           have hd : site.δ ≤ (baseWidth:ℝ) := by
             have sq : site.δ ≤ (d₀:ℝ)^2 := (registered_strain_band_scale site par rfl band).1
@@ -1106,7 +1201,7 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
           have actualNormal := E₀.registered_actual_window_normal R U hn (N stage)
             baseWidth v hd (narrow.trans oneV) narrow bumps (rowCost stage+1) inv₁ t price₁
             pair rowReceipt inside (fun a z hz =>
-              (gridRead.2.1 (N stage+1) (Nat.lt_succ_self _) a z hz).2) P placed
+              (slopeRead.2.1 (N stage+1) (Nat.lt_succ_self _) a z hz).2) P placed
           refine ⟨P,placed,?_⟩
           intro normalCap newWeight moving comparisonFee
           have highRank : quarticFeedbackOrder grade depth = N stage := by
@@ -1116,12 +1211,27 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
             rw [← highRank]
             unfold quarticFeedbackOrder
             omega
-          refine ⟨?_,?_⟩
+          have normalHalf : normalCap ≤ (1/2:ℝ)*site.amplitude^(-1/40:ℝ) :=
+            registered_slope_normal_half site par x rfl band reserveLoss (criticalDim n-n)
+              (N stage+1) (registeredMaterialTensor n) atlas geometry (rowCost stage+1) inv₁ coeff slopeLow
+          refine ⟨normalHalf,fun o z hz =>
+            ((actualNormal o z hz).1 grade enoughMean).trans normalHalf,?_,?_⟩
           swap
           · intro φ wave₉ install
             have primary := E₀.registered_normal_primary_charged R hn U rfl P placed grade normalCap
               (fun a z hz => (actualNormal a z hz).1 grade enoughMean) position φ wave₉
-            refine ⟨primary.2.1,?_⟩
+            refine ⟨?_,?_⟩
+            · apply (E₀.registered_exact_primary_iff R hn U rfl P placed φ wave₉ grade 1 comparisonFee).mpr
+              have oldTests := (E₀.registered_exact_primary_iff R hn U rfl P placed φ wave₉ grade
+                (Real.sqrt (1/2:ℝ)/2+normalCap/site.amplitude^(-1/40:ℝ)) comparisonFee).mp primary.2.1
+              refine ⟨?_,oldTests.2⟩
+              intro a z hz
+              have sq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 1/2)
+              have root : Real.sqrt (1/2:ℝ) ≤ 1 := by nlinarith only [sq]
+              have ratio := (div_le_iff₀ (Real.rpow_pos_of_pos site.positive (-1/40:ℝ))).mpr normalHalf
+              exact (oldTests.1 a z hz).trans
+                (mul_le_mul_of_nonneg_right (by linarith only [root,ratio])
+                  (Real.rpow_nonneg site.positive.le _))
             intro V Z J₀
             obtain ⟨saved⟩ := tight φ wave₉
             obtain ⟨allowance,_,limit,meanData,covered⟩ := registered_narrow_exact_first

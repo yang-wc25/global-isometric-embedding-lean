@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.ObserverSheetPrices
+import CriticalEmbedding.Feedback.ObserverJointHistory
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -60,827 +60,10 @@ variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
 section UniformCore
 section ObserverNodePrices
 open Metric GlobalEmbedding.Paper.SymmetricSquareNorms Installation.NativeAccelerationJets
-
 section AggregateSignedHistory
-
 open Metric GlobalEmbedding.Paper.SymmetricSquareNorms Installation.NativeAccelerationJets
-
-private theorem history_deriv_sum {I : Type*} [Fintype I] (coeff : I → ℝ) (k : ℕ)
-    (f : I → ℝ → ℝ) (g : ℝ → ℝ) (sm : ∀ i, ContDiff ℝ ∞ (f i))
-    (eq : g =ᶠ[𝓝 0] (fun d => ∑ i, coeff i * f i d)) :
-    iteratedDeriv k g 0 = ∑ i, coeff i * iteratedDeriv k (f i) 0 := by
-  have reg (i) : ContDiffAt ℝ k (f i) 0 := (sm i).contDiffAt.of_le (by simp)
-  have h : g =ᶠ[𝓝 0] (∑ i, coeff i • f i) := by
-    filter_upwards [eq] with x hx
-    simpa only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul] using hx
-  rw [iteratedDeriv_eq_iteratedFDeriv,(h.iteratedFDeriv ℝ k).eq_of_nhds,
-    iteratedFDeriv_sum_apply (fun i _ => (reg i).const_smul (coeff i))]
-  let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin k => ℝ) ℝ (fun _ => 1)
-  change ev (∑ i, iteratedFDeriv ℝ k (coeff i • f i) 0) = _
-  rw [map_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [iteratedFDeriv_const_smul_apply' (reg i),map_smul,iteratedDeriv_eq_iteratedFDeriv]
-  rfl
-
-set_option maxHeartbeats 10000000 in
-/-- Pull out the exact signed density at the displaced center, retaining
-the original angular law, packet and both mass correction slots. -/
-theorem ReachedGaussianTarget.registered_moving_factor (H₁ : ReachedGaussianTarget R E₀)
-    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (test : Fin n)
-    (slot : (X × X) ⊕ Option X) (z y : X) (d : ℝ) :
-    let G := E₀.gaussian R order i
-    movingAngularSlot G a (H₁.coefficient R E₀ order 1 0 i a) slot z y d =
-      H₁.densityRead R E₀ order 1 0 i a (z-d • y) *
-        movingAngularSlot G a (E₀.unitPacket R order i a) slot z y d := by
-  intro G
-  let c := E₀.unitPacket R order i a
-  let U := GaussianSourcePlan.angularMenu (G.menu a) c.raw c.smooth c.density c.smoothDensity
-    ((R i.val).packet.commonBody ×ˢ ({(0:ℝ)} ×ˢ c.compactCenters))
-    (G.compactAngle.prod (isCompact_singleton.prod c.compact))
-    c.floor.choose c.floor.choose_spec.1 c.floor.choose_spec.2
-  let T := H₁.registeredSignedMenu R E₀ order i a
-  let ρ := H₁.densityRead R E₀ order 1 0 i a (z-d • y)
-  change (∫ θ : (R i.val).packet.commonBody,
-    translatedPacketSlot T slot ((θ.val,(d,z-d • y)),y) ∂G.law₀) =
-    ρ * ∫ θ : (R i.val).packet.commonBody,
-      translatedPacketSlot U slot ((θ.val,(d,z-d • y)),y) ∂G.law₀
-  rw [← integral_const_mul]
-  apply integral_congr_ae
-  filter_upwards with θ
-  let p := (θ.val,(d,z-d • y))
-  have weight : (T.mark p).weight = ρ * (U.mark p).weight := by
-    change ((H₁.coefficient R E₀ order 1 0 i a).density p * (c.raw p).weight) =
-      ρ * (c.density p * (c.raw p).weight)
-    exact mul_assoc _ _ _
-  change translatedPacketSlot T slot (p,y) = ρ * translatedPacketSlot U slot (p,y)
-  cases slot with
-  | inl pair =>
-    simp only [translatedPacketSlot,GrowingPrimaryMenu.fullSlot,PolynomialMark.cutSlot,weight,mul_assoc]
-    <;> rfl
-  | inr dir =>
-    cases dir with
-    | none =>
-      simp only [translatedPacketSlot,positionMassRead,positionMassDensity,weight,mul_assoc]
-      <;> rfl
-    | some v =>
-      change positionMassRead T (some v) (p,y) = ρ * positionMassRead U (some v) (p,y)
-      rw [positionMassRead_some T (G.menu a).plateau test,positionMassRead_some U (G.menu a).plateau test]
-      simp only [weight,mul_assoc]
-      <;> rfl
-
-private theorem ReachedGaussianTarget.history_moving_smooth (H₁ : ReachedGaussianTarget R E₀)
-    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (test : Fin n)
-    (slot : (X × X) ⊕ Option X) (z y : X) :
-    ContDiff ℝ ∞ (movingAngularSlot (E₀.gaussian R order i) a
-      (H₁.coefficient R E₀ order 1 0 i a) slot z y) := by
-  let G := E₀.gaussian R order i
-  letI := G.law₀_finite
-  letI : CompactSpace (R i.val).packet.commonBody := isCompact_iff_compactSpace.mp G.compactAngle
-  let menu := H₁.registeredSignedMenu R E₀ order i a
-  have regular : ContDiff ℝ ∞ (translatedPacketSlot menu slot) := by
-    cases slot with
-    | inl uv => exact menu.fullSlot_smooth _ _
-    | inr v => exact (positionMassRead_price menu (G.menu a).plateau test v 0).1
-  exact (angularIntegral_smooth G.law₀ (fun θ : (R i.val).packet.commonBody => θ.val) continuous_subtype_val
-    _ regular).comp (show ContDiff ℝ ∞ (fun d : ℝ => ((d,z-d • y),y)) by fun_prop)
-
 variable {I : Type*} [Fintype I] (targets : I → ReachedGaussianTarget R E₀)
   (coeff : I → ℝ) (H₁ : ReachedGaussianTarget R E₀)
-
-set_option maxHeartbeats 13000000 in
-theorem ReachedGaussianPartition.registered_moving_sum (order : ℕ) (i : ↥E₀.labels)
-    (a : Fin (R i.val).packet.count) (test : Fin n) (slot : (X × X) ⊕ Option X) (k : ℕ)
-    (agree : ∀ z ∈ (E₀.equation R i).domain, H₁.chartRead i z = ∑ j, coeff j • (targets j).chartRead i z)
-    {z : X} (hz : z ∈ (E₀.equation R i).domain) :
-    let G := E₀.gaussian R order i
-    originalMovingSlotCoefficient G a (H₁.coefficient R E₀ order 1 0 i a) slot k z =
-      ∑ j, coeff j * originalMovingSlotCoefficient G a ((targets j).coefficient R E₀ order 1 0 i a) slot k z := by
-  intro G
-  let F := fun T : ReachedGaussianTarget R E₀ =>
-    movingAngularSlot G a (T.coefficient R E₀ order 1 0 i a) slot z
-  have eq (y : X) : F H₁ y =ᶠ[𝓝 0] (fun d => ∑ j, coeff j * F (targets j) y d) := by
-    have atZero : Tendsto (fun d : ℝ => z-d • y) (𝓝 0) (𝓝 z) := by
-      simpa using ((show Continuous (fun d : ℝ => z-d • y) by fun_prop).tendsto 0)
-    filter_upwards [atZero.eventually ((E₀.equation R i).openDomain.mem_nhds hz)] with d hd
-    have den : H₁.densityRead R E₀ order 1 0 i a (z-d • y) =
-        ∑ j, coeff j * (targets j).densityRead R E₀ order 1 0 i a (z-d • y) := by
-      simp [ReachedGaussianTarget.densityRead,SpatialGaussianFamily.SelectedLabelGeometry.extendedSelected,
-        agree _ hd,map_sum,map_smul,smul_eq_mul]
-    have factor (T : ReachedGaussianTarget R E₀) : F T y d =
-        T.densityRead R E₀ order 1 0 i a (z-d • y) * movingAngularSlot G a (E₀.unitPacket R order i a) slot z y d :=
-      T.registered_moving_factor R E₀ order i a test slot z y d
-    simp only [factor,den,Finset.sum_mul,mul_assoc]
-  have der (y : X) := history_deriv_sum coeff k (fun j => F (targets j) y) (F H₁ y)
-    (fun j => (targets j).history_moving_smooth R E₀ order i a test slot z y) (eq y)
-  obtain ⟨r₀,hr,inside⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
-    ((E₀.equation R i).openDomain.mem_nhds hz)
-  have int (j : I) : Integrable (fun y => iteratedDeriv k (F (targets j) y) 0) := by
-    obtain ⟨η,hη,_,_,get⟩ := original_integrated_spatial_remainder G a
-      ((targets j).coefficient R E₀ order 1 0 i a) z hr inside
-    obtain ⟨_,_,jet⟩ := get test slot k
-    exact (jet η ⟨hη,le_rfl⟩ z (mem_closedBall_self (half_pos hr).le)).2.1 k le_rfl
-  change (k.factorial:ℝ)⁻¹ * (∫ y, iteratedDeriv k (F H₁ y) 0) =
-    ∑ j, coeff j * ((k.factorial:ℝ)⁻¹ * ∫ y, iteratedDeriv k (F (targets j) y) 0)
-  simp_rw [der]
-  rw [integral_finsetSum _ (fun j _ => (int j).const_mul (coeff j)),Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by rw [integral_const_mul,mul_left_comm]
-
-set_option maxHeartbeats 15000000 in
-/-- On the support the chart transition transports both slots through
-the same tangent map. Outside the support every contribution is zero. -/
-theorem ReachedGaussianPartition.registered_contribution_sum (order k : ℕ) (i : ↥E₀.labels)
-    (agree : ∀ z ∈ (E₀.equation R i).domain, H₁.chartRead i z = ∑ j, coeff j • (targets j).chartRead i z)
-    (o : L) (z : X) (hz : z ∈ (site.chart o).target) :
-    let field := fun T : ReachedGaussianTarget R E₀ =>
-      chartTensorField (site.chart o) (T.contribution R E₀ order 1 k 0 i).val z
-    field H₁ = ∑ j, coeff j • field (targets j) := by
-  intro field
-  let x := (site.chart o).symm z
-  by_cases live : x ∈ tsupport (E₀.amplitude R i)
-  · let e := site.chart (owner i.val)
-    let back := (e : M → X) ∘ ((site.chart o).symm : X → M)
-    have hp : x ∈ tsupport (E₀.part i : M → ℝ) := by
-      rwa [← ((E₀.amplitude_data R).1 i).2.2.1]
-    have loc := E₀.subordinate i hp
-    have same : e.symm (back z) = x := e.left_inv loc.1
-    have room : back z ∈ (E₀.equation R i).domain := ((E₀.buffer i.val).2
-      (closedBall_subset_closedBall (half_le_self (E₀.buffer i.val).1.le)
-        (ball_subset_closedBall loc.2))).1
-    let localForm := fun T : ReachedGaussianTarget R E₀ => T.localPrimary R E₀ order 1 k 0 i (back z)
-    have native : localForm H₁ = ∑ j, coeff j • localForm (targets j) := by
-      apply signedChartSlots
-      intro a b
-      let G := E₀.gaussian R order i
-      let α := materialChartPart e (E₀.amplitude R i)
-      let u := nativeSlotBasis n a
-      let v := nativeSlotBasis n b
-      let term := fun (T : ReachedGaussianTarget R E₀) (l : Fin (R i.val).packet.count) =>
-        originalMaskedCoefficient G l (T.coefficient R E₀ order 1 0 i l) α u v k (back z)
-      have key (T : ReachedGaussianTarget R E₀) : localForm T u v = ∑ l, term T l := by
-        dsimp only [localForm]
-        rw [← T.own_tensor_chart R E₀ order 1 k 0 i (e.map_source loc.1)]
-        exact ((material_table_masked_coefficient G (E₀.energy R order i)
-          (T.coefficient R E₀ order 1 0 i) α a b (T.thick R E₀ order 1 0 i) k ⟨back z,room⟩).trans
-          (T.contribution_slot R E₀ order 1 k 0 i ⟨back z,room⟩ a b).symm).symm
-      change localForm H₁ u v = (∑ j, coeff j • localForm (targets j)) u v
-      simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,key,Finset.mul_sum]
-      rw [Finset.sum_comm (s:=(Finset.univ : Finset I)) (t:=Finset.univ)]
-      apply Finset.sum_congr rfl
-      intro l _
-      dsimp only [term,originalMaskedCoefficient]
-      simp only [Finset.mul_sum]
-      rw [Finset.sum_comm (s:=(Finset.univ : Finset I)) (t:=Finset.univ)]
-      apply Finset.sum_congr rfl
-      intro m _
-      by_cases h : maskedMomentDegree m ≤ k
-      · simp only [if_pos h]
-        rw [E₀.registered_moving_sum R targets coeff H₁ order i l a _ _ agree room,Finset.mul_sum]
-        exact Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
-      · simp only [if_neg h,mul_zero,Finset.sum_const_zero]
-    have pull (T : ReachedGaussianTarget R E₀) :
-        field T = (localForm T).bilinearComp (fderiv ℝ back z) (fderiv ℝ back z) :=
-      materialPatchTensor_observed e (site.chart o) (signedObserverAtlas (site:=site) _)
-        (signedObserverAtlas (site:=site) _) (T.localPrimary R E₀ order 1 k 0 i)
-        (T.localPrimary_symmetric R E₀ order 1 k 0 i) hz loc.1
-    simp only [pull,native]
-    ext u v
-    change (∑ j, coeff j • localForm (targets j)) (fderiv ℝ back z u) (fderiv ℝ back z v) = _
-    simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply]
-    <;> rfl
-  · have off (T : ReachedGaussianTarget R E₀) : field T = 0 :=
-      (T.observer_off_amplitude R E₀ order 1 k 0 i o z hz live).eq_of_nhds
-    simp only [off,smul_zero,Finset.sum_const_zero]
-
-set_option maxHeartbeats 12000000 in
-/-- Pass a linear identity through every signed history stage. Equality
-is asserted on the actual open rooms, so no arbitrary extension is compared. -/
-theorem ReachedGaussianPartition.registered_history_linear (order : ℕ)
-    (sumSeed : ReachedGaussianTarget R E₀)
-    (initial : ∀ (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
-      sumSeed.chartRead i z = ∑ j, coeff j • (targets j).chartRead i z) :
-    let row := fun k j => (targets j).registeredSignedStage R E₀ order k
-    ∀ (k : ℕ) (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
-      (sumSeed.registeredSignedStage R E₀ order k).chartRead i z =
-        ∑ j, coeff j • (row k j).chartRead i z := by
-  intro row k
-  induction k using Nat.strong_induction_on with
-  | h k ih =>
-    intro i z hz
-    cases k with
-    | zero =>
-      simp only [row,ReachedGaussianTarget.registered_signed_zero]
-      exact initial i z hz
-    | succ k =>
-      let prev := fun b : Fin (k+1) => k+1-(b.val+1)
-      let obs := site.chart (owner i.val)
-      let read := integerFeedbackStressRead (E₀.equation R i).stress
-      let cell := fun (T : ReachedGaussianTarget R E₀) (b : Fin (k+1)) (l : ↥E₀.labels) =>
-        read (chartTensorField obs ((T.registeredSignedStage R E₀ order (prev b)).contribution
-          R E₀ order 1 (b.val+1) 0 l).val z)
-      have unfoldRow (T : ReachedGaussianTarget R E₀) :
-          (T.registeredSignedStage R E₀ order (k+1)).chartRead i z = -∑ b, ∑ l, cell T b l :=
-        T.registered_signed_previous R E₀ order k i hz
-      have cells (b : Fin (k+1)) (l : ↥E₀.labels) :
-          cell sumSeed b l = ∑ j, coeff j • cell (targets j) b l := by
-        have earlier : prev b < k+1 := by dsimp only [prev]; omega
-        have eq := E₀.registered_contribution_sum R (row (prev b)) coeff
-          (sumSeed.registeredSignedStage R E₀ order (prev b)) order (b.val+1) l
-          (ih (prev b) earlier l) (owner i.val) z ((E₀.equation R i).inside hz)
-        simpa only [map_sum,map_smul] using congrArg read eq
-      dsimp only [row]
-      simp only [unfoldRow,cells,smul_neg,Finset.sum_neg_distrib,Finset.smul_sum]
-      congr 1
-      rw [Finset.sum_comm (s:=(Finset.univ : Finset I))]
-      exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-
-set_option maxHeartbeats 12000000 in
-/-- Aggregate first, then run the registered signed history once. Equality
-is asserted on the actual open rooms, so no arbitrary extension is compared. -/
-theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
-    let sumSeed := E₀.registeredAggregateTarget R targets coeff
-    let row := fun k j => (targets j).registeredSignedStage R E₀ order k
-    ∀ (k : ℕ) (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
-      (sumSeed.registeredSignedStage R E₀ order k).chartRead i z =
-        ∑ j, coeff j • (row k j).chartRead i z := by
-  intro sumSeed row
-  exact E₀.registered_history_linear R targets coeff order sumSeed (fun _ _ _ => rfl)
-
-#print axioms ReachedGaussianPartition.registered_history_linear
-#print axioms ReachedGaussianPartition.registered_history_sum
-
-set_option maxHeartbeats 12000000 in
-/-- Charge the two covariant slots after summing all centers of one room.
-The transition derivatives are sampled only where the amplitude is live. -/
-theorem ReachedGaussianTarget.registered_history_transport (i observer : ↥E₀.labels)
-    (off : H₁.registeredVanish R E₀ (tsupport (E₀.amplitude R i))ᶜ)
-    (J : ℕ) (v : Pos) (one : (v:ℝ) ≤ 1) (fee : ℝ) :
-    let e := site.chart (owner i.val)
-    let ob := site.chart (owner observer.val)
-    let O := (E₀.equation R observer).domain
-    WeightedJetBound J v (E₀.equation R i).domain (chartTensorField e H₁.tensorField.val) fee →
-    ForcingJet J v O O (chartTensorField ob H₁.tensorField.val)
-      (materialTensorPullbackPrice J (registeredNodeTransition site J) * fee) := by
-  intro e ob O paid
-  let o := owner observer.val
-  let g := (e : M → X) ∘ (ob.symm : X → M)
-  let Ω := ob.target ∩ (ob.symm : X → M) ⁻¹' e.source
-  let V := chartTensorField e H₁.tensorField.val
-  let W := chartTensorField ob H₁.tensorField.val
-  let tr := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
-    (fun l => (site.closed l).isCompact) site.inside (J+1)
-  have he := signedObserverAtlas (site:=site) (owner i.val)
-  have ho := signedObserverAtlas (site:=site) o
-  have domain : O ⊆ ob.target := (E₀.equation R observer).inside
-  have sw : ContDiffOn ℝ ∞ W O := H₁.chart_regular R E₀ observer
-  have sv : ContDiffOn ℝ ∞ V (E₀.equation R i).domain := H₁.chart_regular R E₀ i
-  have cap : 0 ≤ materialTensorPullbackPrice J (registeredNodeTransition site J) * fee := by
-    have nn : 0 ≤ registeredNodeTransition site J := zero_le_one.trans tr.choose_spec.1
-    apply mul_nonneg _ paid.1
-    dsimp only [materialTensorPullbackPrice]
-    positivity
-  refine ⟨sw,sw.of_le (by simp),cap,?_⟩
-  intro k hk z hz
-  by_cases live : ob.symm z ∈ tsupport (E₀.amplitude R i)
-  · have hp : ob.symm z ∈ tsupport (E₀.part i : M → ℝ) := by
-      rwa [← ((E₀.amplitude_data R).1 i).2.2.1]
-    have loc := E₀.subordinate i hp
-    have room : g z ∈ (E₀.equation R i).domain := ((E₀.buffer i.val).2
-      (closedBall_subset_closedBall (half_le_self (E₀.buffer i.val).1.le)
-        (ball_subset_closedBall loc.2))).1
-    have source : e.symm (g z) ∈ site.window (owner i.val) :=
-      (interior_subset ((R i.val).source (subset_closure room))).2
-    have here : z ∈ Ω := ⟨domain hz,loc.1⟩
-    have opened : IsOpen Ω := ob.isOpen_inter_preimage_symm e.open_source
-    have sg : ContDiffOn ℝ ∞ g Ω := maximalTransition_contDiffOn he ho
-    have bounds (l : ℕ) (lo : 1 ≤ l) (hi : l ≤ J+1) :
-        ‖iteratedFDeriv ℝ l g z‖ ≤ (registeredNodeTransition site J)^l :=
-      tr.choose_spec.2 (owner i.val) o (site.center (owner i.val)) (site.center o) site.scale site.smallScale
-        l lo hi z here.1 ⟨(e.left_inv loc.1 : e.symm (g z) = ob.symm z) ▸ source,
-          (interior_subset ((R observer.val).source (subset_closure hz))).2⟩
-    have atSource : WeightedJetBound J v {g z} V fee := by
-      refine ⟨paid.1,?_⟩
-      intro l hl y hy
-      rw [mem_singleton_iff.mp hy]
-      exact paid.2 l hl (g z) room
-    have pulled := material_tensor_pullback_point_price g V opened (E₀.equation R i).openDomain
-      sg sv z here room v one J tr.choose_spec.1 atSource bounds
-    have «near» : W =ᶠ[𝓝 z] (fun y => (V (g y)).bilinearComp (fderiv ℝ g y) (fderiv ℝ g y)) := by
-      filter_upwards [opened.mem_nhds here] with y hy
-      dsimp only [W,V]
-      rw [chartTensorField_eq_maximalCoordinates,chartTensorField_eq_maximalCoordinates]
-      exact maximalTensorCoordinates_transition he ho _ hy.1 hy.2
-    rw [(«near».iteratedFDeriv ℝ k).eq_of_nhds]
-    exact pulled.2 k hk z (mem_singleton _)
-  · have dead : W =ᶠ[𝓝 z] (fun _ => (0 : ChartForm X)) := by
-      have outside : ∀ᶠ y in 𝓝 z, ob.symm y ∉ tsupport (E₀.amplitude R i) :=
-        (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds (domain hz))).preimage_mem_nhds
-          ((isClosed_tsupport _).isOpen_compl.mem_nhds live)
-      filter_upwards [outside,ob.open_target.mem_nhds (domain hz)] with y hy hv
-      exact off o y hv hy
-    rw [(dead.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
-    exact cap
-
-/-- Only an explicitly separated residual changes width. -/
-theorem ReachedGaussianPartition.registered_history_split (i : ↥E₀.labels)
-    (J : ℕ) (v d : Pos) (main remainder : X → ChartForm X) (fee error : ℝ) :
-    let O := (E₀.equation R i).domain
-    let e := site.chart (owner i.val)
-    ForcingJet J v O O main fee → ForcingJet J d O O remainder error →
-    (∀ x ∈ O, (∑ j, coeff j • chartTensorField e (targets j).tensorField.val x) = main x + remainder x) →
-    ForcingJet J v O O (chartTensorField e (E₀.registeredAggregateTarget R targets coeff).tensorField.val)
-      (fee + (max 1 ((v:ℝ)/(d:ℝ)))^J * error) := by
-  intro O e base fine eq
-  have op := (E₀.equation R i).openDomain
-  refine ForcingJet.congr op Subset.rfl (ForcingJet.add op Subset.rfl base
-    (fine.change_width (v:=v) le_rfl Subset.rfl Subset.rfl)) ?_
-  intro x hx
-  simpa only [ReachedGaussianPartition.registeredAggregateTarget,gaugeTensorSumChart,Fin.sum_univ_one,
-    one_smul,Pi.add_apply] using eq x hx
-
-set_option maxHeartbeats 13000000 in
-theorem ReachedGaussianPartition.registered_history_initial
-    (rooms : ↥E₀.labels → ReachedGaussianTarget R E₀)
-    (off : ∀ i, (rooms i).registeredVanish R E₀ (tsupport (E₀.amplitude R i))ᶜ)
-    (w v : Pos) (bumps : E₀.PhysicalBumps R w) (one : (v:ℝ) ≤ 1) (J : ℕ)
-    (fee : ℝ) (nn : 0 ≤ fee)
-    (paid : ∀ i, WeightedJetBound J v (E₀.equation R i).domain
-      (chartTensorField (site.chart (owner i.val)) (rooms i).tensorField.val) fee)
-    (observer : ↥E₀.labels) :
-    let O := (E₀.equation R observer).domain
-    WeightedJetBound J v O (fun x => ∑ i, (rooms i).chartRead observer x)
-      (‖integerFeedbackStressRead tensor‖*((physicalMaterialOverlap (n:=n) M L:ℝ)*
-        (materialTensorPullbackPrice J (registeredNodeTransition site J)*fee))) := by
-  classical
-  intro O
-  let ob := site.chart (owner observer.val)
-  let field := fun i => chartTensorField ob (rooms i).tensorField.val
-  let cost := materialTensorPullbackPrice J (registeredNodeTransition site J)*fee
-  have each (i) : ForcingJet J v O O (field i) cost :=
-    (rooms i).registered_history_transport R E₀ i observer (off i) J v one fee (paid i)
-  have openO := (E₀.equation R observer).openDomain
-  have smooth : ContDiffOn ℝ ∞ (fun x => ∑ i, field i x) O :=
-    ContDiffOn.sum (s:=Finset.univ) fun i _ => (each i).smooth
-  have total : WeightedJetBound J v O (fun x => ∑ i, field i x)
-      ((physicalMaterialOverlap (n:=n) M L:ℝ)*cost) := by
-    have vanishes (i:↥E₀.labels) (x:X) (hx:x∈O) (gone:ob.symm x∉tsupport (E₀.amplitude R i)) :
-        field i=ᶠ[𝓝 x] 0:=by
-      have h : x ∈ ob.target := (E₀.equation R observer).inside hx
-      have outside : ∀ᶠ y in 𝓝 x, ob.symm y ∉ tsupport (E₀.amplitude R i) :=
-        (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds h)).preimage_mem_nhds
-          ((isClosed_tsupport _).isOpen_compl.mem_nhds gone)
-      filter_upwards [outside,ob.open_target.mem_nhds h] with y hy hv
-      exact off i _ y hv hy
-    obtain ⟨hw,small,inner,covered,overlap,support,form⟩:=bumps
-    apply weighted_jet_sum_overlap field openO (fun i => (each i).smooth) Subset.rfl v J
-      (physicalMaterialOverlap (n:=n) M L) (fun i => (each i).budget.2) (each observer).budget.2.1
-    intro x hx
-    let patches:=fun i:↥E₀.labels=>materialPhysicalBump (site.chart (owner i.val)) (R i.val).center
-      (⟨(w:ℝ),hw⟩:{s:ℝ//0<s})
-    have subset:Finset.univ.filter (fun i:↥E₀.labels=>x∈tsupport (field i))⊆
-        Finset.univ.filter (fun i:↥E₀.labels=>ob.symm x∈tsupport (patches i)):=by
-      intro i hi
-      have trueSupport:ob.symm x∈tsupport (E₀.amplitude R i):=by
-        by_contra off
-        exact (notMem_tsupport_iff_eventuallyEq.mpr (vanishes i x hx off)) (Finset.mem_filter.mp hi).2
-      have names:tsupport (E₀.amplitude R i)=tsupport (patches i):=
-        (materialSquareAmplitude_tsupport E₀.amplitudeBase i).trans (support i)
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ i,names ▸ trueSupport⟩
-    exact (Finset.card_le_card subset).trans (overlap (ob.symm x))
-  let read := integerFeedbackStressRead (E₀.equation R observer).stress
-  have all : ForcingJet J v O O (fun x => ∑ i, field i x)
-      ((physicalMaterialOverlap (n:=n) M L:ℝ)*cost) := ⟨smooth,smooth.of_le (by simp),total⟩
-  have eq : (E₀.equation R observer).stress = tensor := (R observer.val).tensor_eq
-  have source : ForcingJet J v O O (fun x => ∑ i, (rooms i).chartRead observer x)
-      (‖read‖*((physicalMaterialOverlap (n:=n) M L:ℝ)*cost)) := by
-    refine ForcingJet.congr openO Subset.rfl (ForcingJet.linear openO Subset.rfl read all) ?_
-    intro x hx
-    rw [Function.comp_apply,map_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [(rooms i).same observer hx,(E₀.equation R observer).readGlobalMeanTensor_eq_fixedStressRead]
-    <;> rfl
-  simpa only [read,eq] using source.budget.2
-
-set_option maxHeartbeats 12000000 in
-/-- Feed the actual sigma-indexed grid to the aggregate recursion. Each
-owner assembles one scalar table per slot before transporting to observers. -/
-theorem ReachedGaussianPartition.registered_history_grid (step d : Pos) (β : ℝ)
-    (seed : E₀.registeredSheetIndex R step → ReachedGaussianTarget R E₀)
-    (t : E₀.registeredSheetIndex R step → ℝ)
-    (off : ∀ j, (seed j).registeredVanish R E₀ {x | ¬ E₀.registeredFeedbackLive R step d β x j})
-    (w v : Pos) (bumps : E₀.PhysicalBumps R w) (one : (v:ℝ) ≤ 1) (J : ℕ)
-    (fee : ℝ) (nn : 0 ≤ fee)
-    (paid : ∀ i : ↥E₀.labels, ∀ u u' : X,
-      let O := (E₀.equation R i).domain
-      ForcingJet J v O O (fun y => ∑ l, t ⟨i,l⟩ *
-        chartTensorField (site.chart (owner i.val)) (seed ⟨i,l⟩).tensorField.val y u u')
-        (fee * (‖u‖ * ‖u'‖))) (observer : ↥E₀.labels) :
-    WeightedJetBound J v (E₀.equation R observer).domain
-      (fun x => ∑ j, t j • (seed j).chartRead observer x)
-      (‖integerFeedbackStressRead tensor‖*((physicalMaterialOverlap (n:=n) M L:ℝ)*
-        (materialTensorPullbackPrice J (registeredNodeTransition site J)*(fee*registeredNodeAssemblyPrice n)))) := by
-  let room := fun i : ↥E₀.labels => E₀.registeredAggregateTarget R
-    (fun l : Fin (Fintype.card (E₀.chargedGridIndex R i step)) => seed ⟨i,l⟩) (fun l => t ⟨i,l⟩)
-  have gone (i : ↥E₀.labels) : (room i).registeredVanish R E₀ (tsupport (E₀.amplitude R i))ᶜ := by
-    intro o z hz hx
-    simp only [room,ReachedGaussianPartition.registeredAggregateTarget,gaugeTensorSumChart,
-      Fin.sum_univ_one,one_smul]
-    apply Finset.sum_eq_zero
-    intro l _
-    rw [off ⟨i,l⟩ o z hz (fun h => hx h.1),smul_zero]
-  have mat (i) : WeightedJetBound J v (E₀.equation R i).domain
-      (chartTensorField (site.chart (owner i.val)) (room i).tensorField.val)
-      (fee*registeredNodeAssemblyPrice n) := by
-    let N := E₀.equation R i
-    let field := fun l : Fin (Fintype.card (E₀.chargedGridIndex R i step)) =>
-      chartTensorField (site.chart (owner i.val)) (seed ⟨i,l⟩).tensorField.val
-    have h := registered_aggregate_matrix field (fun l => t ⟨i,l⟩) N.domain N.openDomain J v fee nn (paid i)
-    have eq : chartTensorField (site.chart (owner i.val)) (room i).tensorField.val =
-        fun z => ∑ l, t ⟨i,l⟩ • field l z := by
-      funext z
-      simp only [room,ReachedGaussianPartition.registeredAggregateTarget,gaugeTensorSumChart,
-        Fin.sum_univ_one,one_smul,field]
-    rw [eq]
-    exact h.budget.2
-  simp only [Fintype.sum_sigma]
-  exact E₀.registered_history_initial R room gone w v bumps one J _
-    (mul_nonneg nn (registered_node_assembly_nonneg _)) mat observer
-
-set_option maxHeartbeats 18000000 in
-/-- All positive history degrees inherit the price of the single aggregated seed.
-There is no factor counting the lattice sites in the feedback recurrence. -/
-theorem ReachedGaussianPartition.registered_history_price (order depth:ℕ) (initial:ℝ)
-    (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1) (bumps:E₀.PhysicalBumps R w)
-    (small:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint M₀ γ slow:ℝ)
-    (positive:0<rate) (mpos:1≤mass) (hγ:0<γ) (oneSlow:1≤slow)
-    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
-    (number:∀i,m₀ i≤count)
-    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
-    (damping:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value) :
-    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
-    let rows := fun k j => (targets j).registeredSignedStage R E₀ order k
-    let A:=fun k=>(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
-      (fun l=>(site.closed l).isCompact) site.inside (k+1)).choose
-    let ampFee:=fun k=>materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
-    let sheet:=fun k:ℕ=>(2:ℝ)^k*((k.factorial:ℝ)*materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
-    let tensorFee:=fun k b=>materialTensorPullbackPrice k (A k)*
-      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
-    let reader:=‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
-    let price:=materialFeedbackPrice initial mass reader sheet tensorFee 0 depth
-    (∀i,(E₀.gaussian R order i).law₀.real univ≤mass) →
-    (∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤mass) →
-    (∀(i:↥E₀.labels) z,z∈O i→‖(R i.val).packet.templateRaw (slots i) z‖≤M₀) →
-    (∀(i:↥E₀.labels) z,z∈O i→∀a:Fin (m₀ i),∀u:X,‖u‖=1→
-      let p:=(R i.val).packet.templateRaw (slots i) z a
-      ∃q,γ≤inner ℝ (p.2.1 (p.1 q)) u) →
-    (∀i,WeightedJetBound depth v (O i) ((R i.val).packet.templateRaw (slots i)) slow) →
-    (∀(i:↥E₀.labels) K,K⊆(R i.val).packet.window→(R i.val).packet.JointCoefficientPrice depth v K joint) →
-    (∀i,WeightedJetBound depth v (O i) (fun z => ∑ j, coeff j • (targets j).chartRead i z) initial) →
-    ∀k≤depth,∀i:↥E₀.labels,
-      ForcingJet (depth-k) v (O i) (O i)
-        (fun z => (v:ℝ)^k • ∑ j, coeff j • (rows k j).chartRead i z) (price k) ∧
-      ∀a,ForcingJet (depth-k) v (O i) (O i)
-        (fun z => (v:ℝ)^k * ∑ j, coeff j * (rows k j).densityRead R E₀ order 1 0 i a z)
-        (sheet (depth-k)*max ‖(0:ℝ)‖ (price k)) := by
-  intro O rows A ampFee sheet tensorFee reader price angular masses full «hull» ordinary gaussian initialJet
-  let T := E₀.registeredAggregateTarget R targets coeff
-  let stages := T.registeredSignedStage R E₀ order
-  have start (i) : WeightedJetBound depth v (O i) ((stages 0).chartRead i) initial := by
-    dsimp only [stages]
-    rw [T.registered_signed_zero R E₀ order]
-    exact initialJet i
-  have all := T.registered_signed_source_jets R E₀ order depth initial w v within one bumps small
-    count rate value mass joint M₀ γ slow positive mpos hγ oneSlow m₀ slots number cut damping
-    angular masses full «hull» ordinary gaussian start
-  intro k hk i
-  have regular : ContDiffOn ℝ ∞ (fun z => (v:ℝ)^k • (stages k).chartRead i z) (O i) :=
-    (((stages k).smooth i).const_smul _).contDiffOn
-  have agg : ForcingJet (depth-k) v (O i) (O i)
-      (fun z => (v:ℝ)^k • (stages k).chartRead i z) (price k) :=
-    ⟨regular,regular.of_le (by simp),(all k hk i).1⟩
-  have source : ForcingJet (depth-k) v (O i) (O i)
-      (fun z => (v:ℝ)^k • ∑ j, coeff j • (rows k j).chartRead i z) (price k) := by
-    refine ForcingJet.congr (E₀.equation R i).openDomain Subset.rfl agg ?_
-    intro z hz
-    exact congrArg ((v:ℝ)^k • ·) (E₀.registered_history_sum R targets coeff order k i z hz).symm
-  have raw : WeightedJetBound (depth-k) v (O i) ((R i.val).packet.templateRaw (slots i)) slow :=
-    ⟨(ordinary i).1,fun l hl => (ordinary i).2 l (hl.trans (Nat.sub_le _ _))⟩
-  exact ⟨source,E₀.registered_aggregate_density_price R (rows k) coeff order k i (slots i)
-    count (number i) M₀ γ hγ (depth-k) v one slow (price k) oneSlow (full i) («hull» i) raw source.budget.2⟩
-
-#print axioms ReachedGaussianPartition.registered_history_sum
-#print axioms ReachedGaussianPartition.registered_history_initial
-#print axioms ReachedGaussianPartition.registered_history_price
-
-private theorem registered_joint_polynomial_floor {p : ℕ} {gain w d : ℝ}
-    (hg : 1 ≤ gain) (hw : 0 < w) (hd : 0 ≤ d) (within : d ≤ w)
-    (early : Fin p → ℝ) (cost : d/w*(∑ s, |early s|) ≤ 1/2)
-    (q : ℕ → ℝ) (head : gain ≤ q 0)
-    (rows : ∀ s : Fin p, w^(s.val+1)*|q (s.val+1)| ≤ gain*early s) :
-    gain/2 ≤ ∑ j : Fin (p+1), d^j.val * q j.val := by
-  let ratio := d/w
-  have one : ratio ≤ 1 := (div_le_one hw).mpr within
-  have nn : 0 ≤ ratio := div_nonneg hd hw.le
-  have gn := zero_le_one.trans hg
-  have bound (s : Fin p) : |d^(s.val+1)*q (s.val+1)| ≤ ratio*(gain*|early s|) := by
-    have power : ratio^(s.val+1) ≤ ratio := by
-      rw [pow_succ]
-      exact mul_le_of_le_one_left nn (pow_le_one₀ nn one)
-    calc
-      _ = ratio^(s.val+1)*(w^(s.val+1)*|q (s.val+1)|) := by
-        rw [abs_mul,abs_of_nonneg (pow_nonneg hd _)]
-        dsimp only [ratio]
-        rw [div_pow]
-        field_simp [pow_ne_zero _ hw.ne']
-      _ ≤ _ := mul_le_mul power ((rows s).trans (mul_le_mul_of_nonneg_left (le_abs_self _) gn))
-        (by positivity) nn
-  have total : |∑ s : Fin p, d^(s.val+1)*q (s.val+1)| ≤ gain/2 := by
-    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-    refine (Finset.sum_le_sum (fun s _ ↦ bound s)).trans ?_
-    rw [←Finset.mul_sum,←Finset.mul_sum,mul_left_comm]
-    exact (mul_le_mul_of_nonneg_left cost gn).trans_eq (by ring)
-  rw [Fin.sum_univ_succ]
-  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
-  linarith only [head,(abs_le.mp total).1]
-
-set_option maxHeartbeats 15000000 in
-/-- The charged scalar is gain times the reserve in prices.1. Only the
-normalized higher-degree tail is spent against the leading gain. -/
-theorem ReachedGaussianPartition.registered_joint_fourth_floor {stage : ℕ}
-    (par : PhysicalFeedbackParameters n stage) (order N deg count : ℕ)
-    (degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β)
-    (mass joint rate value cap γ slow : ℝ) (hr : 0 < rate) (hγ : 0 < γ) (B K : ℝ)
-    (mpos : 1 ≤ mass) (oneSlow : 1 ≤ slow) :
-    let a := site.amplitude
-    let e := blockExponent stage
-    let p := nativeGridFeedbackDepth n stage-520
-    let J := N+p+5
-    let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
-    let h₀ := secondaryAmplitude a
-    let d := Real.sqrt (h₀^e)
-    let geometry : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
-    let prices := registeredFourthPrices tensor site.atlas geometry J count mass joint rate value
-      cap (γ/2) slow hr (half_pos hγ)
-    let scalar := gain*prices.1
-    a ≤ (exists_registered_fourth_threshold h tensor site.atlas geometry p N (deg+1) count par mass joint
-      rate value cap γ slow hr hγ B K).choose →
-    E₀.PhysicalBumps R w → d ≤ w →
-    (∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
-      (R x).packet.PolynomialGaussianBounds r rate value ∧
-      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
-        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
-      ∀ Z ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J w Z joint) →
-    (∀ x : M, (R x).active ⊆ site.obs (owner x) ∧
-      ∃ m : ℕ, ∃ f : Fin m ≃ Fin (R x).packet.count, m ≤ count ∧
-        (∀ z ∈ (R x).active, ‖(R x).packet.templateRaw f z‖ ≤ cap) ∧
-        (∀ z ∈ (R x).active, ∀ l : Fin m, ∀ u : X, ‖u‖ = 1 →
-          let q := (R x).packet.templateRaw f z l
-          ∃ j, γ/2 ≤ inner ℝ (q.2.1 (q.1 j)) u) ∧
-        WeightedJetBound J w (R x).active ((R x).packet.templateRaw f) slow) →
-    ∀ bill : ℝ, bill ≤ 1 →
-    (∀ o z, z ∈ site.obs o → ∃ O, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart o).target ∧
-      ForcingJet (quarticFeedbackSourceOrder N (nativeGridFeedbackDepth n stage) 2) w O {z}
-        (gain⁻¹ • chartTensorField (site.chart o) site.demand.val) bill) →
-    (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
-      ContDiffOn ℝ ∞ (gain⁻¹ • chartTensorField ob site.demand.val) ob.target) →
-    ∀ i l (z : (E₀.equation R i).domain), gain/2 ≤
-      E₀.actualStrength R order p scalar i l d z.val := by
-  intro a e p J w gain h₀ d geometry prices scalar entry bumps within rooms raw bill cheap paid smooth
-  have charge := registered_fourth_charges par site.positive site.small degree
-  obtain ⟨tail,_⟩ := (exists_registered_fourth_threshold h tensor site.atlas geometry
-    p N (deg+1) count par mass joint rate value cap γ slow hr hγ B K).choose_spec.2 a site.positive entry
-  have fresh (o : L) (z : X) (hz : z ∈ site.obs o) :
-      ∃ O, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart o).target ∧
-        ForcingJet (quarticFeedbackSourceOrder N (nativeGridFeedbackDepth n stage) 2) w O {z}
-          (gain⁻¹ • chartTensorField (site.chart o) site.demand.val) 1 := by
-    obtain ⟨O,op,hit,sub,jet⟩ := paid o z hz
-    exact ⟨O,op,hit,sub,jet.increase cheap⟩
-  choose m keys data using fun i : ↥E₀.labels ↦ (raw i.val).2
-  have plen : p ≤ J := by dsimp only [J]; omega
-  have jets := E₀.registered_fourth_shared_jets R order p J _ count plen
-    (fourthExitSlope_order n stage N).1 w bumps rate value mass joint cap (γ/2) slow gain 1 hr
-    mpos (half_pos hγ) oneSlow charge.1 zero_le_one m keys (fun i ↦ (data i).1)
-    (fun i ↦ (raw i.val).1) fresh smooth rooms (fun i ↦ (data i).2.1)
-    (fun i ↦ (data i).2.2.1) (fun i ↦ (data i).2.2.2)
-  have tail' : d/(w:ℝ)*(∑ s : Fin p, |prices.2.2 (s.val+1)|) ≤ 1/2 := by
-    have eq : d/(w:ℝ) = a^(fourthExitSlope stage) := charge.2.1
-    rw [eq]
-    exact tail
-  have gp : 0 < gain := one_pos.trans_le charge.1
-  have first := E₀.registered_fourth_initial R order J _ scalar gain 1 gp zero_le_one
-    (fourthExitSlope_order n stage N).1 w (fun i => (raw i.val).1) fresh smooth
-  have leading := E₀.registered_fourth_initial_floor R order J count w cap (γ/2) gain
-    (‖integerFeedbackStressRead tensor‖ * 1) (half_pos hγ) gp
-    (mul_nonneg (norm_nonneg _) zero_le_one) m keys (fun i => (data i).1)
-    (fun i => (data i).2.1) (fun i => (data i).2.2.1) first
-  intro i l z
-  rw [E₀.actualStrength_eq R order p scalar i l d z]
-  let G := E₀.gaussian R order
-  let stages := E₀.sharedTargets R order scalar
-  let q := fun k => (stages k).intensities R E₀ k scalar i z
-    ((G i).labels z l).1 ((G i).labels z l).2
-  refine registered_joint_polynomial_floor charge.1 w.property (Real.sqrt_nonneg _) within
-    (fun s : Fin p => prices.2.2 (s.val+1)) tail' q (leading i l z) ?_
-  intro s
-  have val := ((stages (s.val+1)).densityRead_spec R E₀ order (s.val+1) scalar i l).2 z
-  have row : WeightedJetBound (J-(s.val+1)) w (E₀.equation R i).domain
-      (fun y => (w:ℝ)^(s.val+1) •
-        (stages (s.val+1)).densityRead R E₀ order (s.val+1) scalar i l y)
-      (gain*prices.2.2 (s.val+1)) :=
-    (jets.1 (s.val+1) ((Nat.succ_le_of_lt s.isLt).trans plen) i).2 l
-  simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,smul_eq_mul,Real.norm_eq_abs,
-    abs_mul,abs_of_nonneg (pow_nonneg w.property.le _),val,q] using
-    row.2 0 (Nat.zero_le _) z.val z.property
-
-#print axioms ReachedGaussianPartition.registered_joint_fourth_floor
-
-/-- A single strict inequality suffices for all rows, even for zero fee. -/
-theorem ReachedGaussianPartition.registered_joint_floor_budget
-    (order p : ℕ) (scalar : ℝ) (d step : Pos) {gain : ℝ} (gp : 0 < gain)
-    (lower : ∀ i a (z : (E₀.equation R i).domain),
-      gain/2 ≤ E₀.actualStrength R order p scalar i a (d:ℝ) z.val) :
-    let I₀ := E₀.registeredSheetIndex R step
-    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
-    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
-    let B := fun i : I₀ => E₀.actualStrength R order p scalar i.1 (loc i).1 (d:ℝ) (c i)
-    (∀ i a (z : (E₀.equation R i).domain), 0 < E₀.actualStrength R order p scalar i a (d:ℝ) z.val) ∧
-    ∀ fee : ℝ, fee < gain/4 → ∃ η : ℝ, 0 ≤ η ∧ η < 1/2 ∧ ∀ i : I₀, fee ≤ η * B i := by
-  intro I₀ loc c B
-  have pos := half_pos gp
-  refine ⟨fun i a z => pos.trans_le (lower i a z),?_⟩
-  intro fee cheap
-  let η := max fee 0 / (gain/2)
-  have nn : 0 ≤ η := div_nonneg (le_max_right _ _) pos.le
-  have small : η < 1/2 := by
-    apply (div_lt_iff₀ pos).mpr
-    exact max_lt_iff.mpr ⟨by linarith only [cheap],by linarith only [gp]⟩
-  refine ⟨η,nn,small,?_⟩
-  intro i
-  have mem : c i ∈ (E₀.equation R i.1).domain :=
-    (E₀.buffer i.1.val).2.trans inter_subset_left
-      ((mem_physicalLatticeSites (closedBall (R i.1.val).center (E₀.width i.1.val))
-        (isCompact_closedBall _ _) step _).mp (loc i).2.property)
-  have bound : gain/2 ≤ B i := lower i.1 (loc i).1 ⟨c i,mem⟩
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left bound nn)
-  rw [show η = max fee 0 / (gain/2) from rfl,div_mul_cancel₀ _ pos.ne']
-  exact le_max_left _ _
-
-#print axioms ReachedGaussianPartition.registered_joint_floor_budget
-
-set_option maxHeartbeats 13000000 in
-/-- Test the actual signed columns with arbitrary bounded coefficients.
-The room price already controls the entire chart tensor. -/
-theorem ReachedGaussianPartition.registered_joint_history_initial
-    (order : ℕ) (step : Pos)
-    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
-    (old fresh : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
-    (J : ℕ) (w d : Pos) (bumps : E₀.PhysicalBumps R w) (one : (d:ℝ) ≤ 1)
-    (C : ℝ) (start : E₀.RegisteredJointStart R order step atoms old fresh J d C) :
-    let seed := fun j : E₀.registeredSheetIndex R step =>
-      E₀.registeredSignedColumn R (atoms j.1 j.2) (old j.1 j.2) (fresh j.1 j.2)
-    let initial := ‖integerFeedbackStressRead tensor‖*((physicalMaterialOverlap (n:=n) M L:ℝ)*
-      (materialTensorPullbackPrice J (registeredNodeTransition site J)*C))
-    ∀ t : E₀.registeredSheetIndex R step → ℝ, (∀ j, |t j| ≤ 1) →
-    ∀ i : ↥E₀.labels, WeightedJetBound J d (E₀.equation R i).domain
-      (fun z => ∑ j, t j • (seed j).chartRead i z) initial := by
-  intro seed initial t ht observer
-  let room := fun i : ↥E₀.labels => E₀.registeredAggregateTarget R
-    (fun l : Fin (Fintype.card (E₀.chargedGridIndex R i step)) => seed ⟨i,l⟩) (fun l => t ⟨i,l⟩)
-  have read (i : ↥E₀.labels) (o : L) :
-      chartTensorField (site.chart o) (room i).tensorField.val = fun z =>
-        ∑ l, t ⟨i,l⟩ • ((atoms i l).diagonal (old i l) (site.chart o) z -
-          (atoms i l).diagonal (fresh i l) (site.chart o) z) := by
-    funext z
-    simp only [room,ReachedGaussianPartition.registeredAggregateTarget,gaugeTensorSumChart,
-      Fin.sum_univ_one,one_smul,seed,E₀.registered_signed_column_read R,Pi.sub_apply]
-  have gone (i : ↥E₀.labels) : (room i).registeredVanish R E₀ (tsupport (E₀.amplitude R i))ᶜ := by
-    intro o z hz hx
-    rw [read i o]
-    apply Finset.sum_eq_zero
-    intro l _
-    rw [start.2.1 i l o z hz hx,smul_zero]
-  have paid (i : ↥E₀.labels) : WeightedJetBound J d (E₀.equation R i).domain
-      (chartTensorField (site.chart (owner i.val)) (room i).tensorField.val) C := by
-    rw [read i (owner i.val)]
-    exact start.2.2 i (fun l => t ⟨i,l⟩) (fun l => ht ⟨i,l⟩)
-  simp only [Fintype.sum_sigma]
-  exact E₀.registered_history_initial R room gone w d bumps one J C start.1 paid observer
-
-#print axioms ReachedGaussianPartition.registered_joint_history_initial
-
-private theorem registered_joint_sign_test {J : Type*} [Fintype J] (f : J → ℝ) {B : ℝ}
-    (test : ∀ t : J → ℝ, (∀ j, |t j| ≤ 1) → |∑ j, t j * f j| ≤ B) :
-    ∑ j, |f j| ≤ B := by
-  let t := fun j => if 0 ≤ f j then (1:ℝ) else -1
-  have paid := test t (by intro j; dsimp only [t]; split <;> simp)
-  refine le_trans (le_of_eq ?_) ((le_abs_self _).trans paid)
-  apply Finset.sum_congr rfl
-  intro j _
-  dsimp only [t]
-  split_ifs with h
-  · rw [abs_of_nonneg h,one_mul]
-  · rw [abs_of_neg (lt_of_not_ge h),neg_one_mul]
-
-set_option maxHeartbeats 20000000 in
-/-- Normalize the aggregate before the history recursion. All degrees use the
-unit price. Closedness restores the exact initial factor even at zero. -/
-theorem ReachedGaussianPartition.registered_joint_response_price
-    (order depth q : ℕ) (enough : q ≤ depth) (initial : ℝ) (step : Pos)
-    (seed : E₀.registeredSheetIndex R step → ReachedGaussianTarget R E₀)
-    (w d:{s:ℝ//0<s}) (within:(d:ℝ)≤w) (one:(d:ℝ)≤1) (bumps:E₀.PhysicalBumps R w)
-    (small:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint M₀ γ slow:ℝ)
-    (positive:0<rate) (mpos:1≤mass) (hγ:0<γ) (oneSlow:1≤slow)
-    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
-    (number:∀i,m₀ i≤count)
-    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
-    (damping:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value) :
-    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
-    let A:=fun k=>(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
-      (fun l=>(site.closed l).isCompact) site.inside (k+1)).choose
-    let ampFee:=fun k=>materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
-    let sheet:=fun k:ℕ=>(2:ℝ)^k*((k.factorial:ℝ)*materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
-    let tensorFee:=fun k b=>materialTensorPullbackPrice k (A k)*
-      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
-    let reader:=‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
-    let price:=materialFeedbackPrice 1 mass reader sheet tensorFee 0 depth
-    let I₀ := E₀.registeredSheetIndex R step
-    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
-    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
-    let density := fun j m (i : I₀) =>
-      ((seed j).registeredSignedStage R E₀ order m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i)
-    (∀i,(E₀.gaussian R order i).law₀.real univ≤mass) →
-    (∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤mass) →
-    (∀(i:↥E₀.labels) z,z∈O i→‖(R i.val).packet.templateRaw (slots i) z‖≤M₀) →
-    (∀(i:↥E₀.labels) z,z∈O i→∀a:Fin (m₀ i),∀u:X,‖u‖=1→
-      let p:=(R i.val).packet.templateRaw (slots i) z a
-      ∃q,γ≤inner ℝ (p.2.1 (p.1 q)) u) →
-    (∀i,WeightedJetBound depth d (O i) ((R i.val).packet.templateRaw (slots i)) slow) →
-    (∀(i:↥E₀.labels) K,K⊆(R i.val).packet.window→(R i.val).packet.JointCoefficientPrice depth d K joint) →
-    (∀ t : I₀ → ℝ, (∀ j, |t j| ≤ 1) → ∀ i, WeightedJetBound depth d (O i)
-      (fun z => ∑ j, t j • (seed j).chartRead i z) initial) →
-    ∀ i : I₀, ∑ j, |registeredSignedResponse q d density i j| ≤
-      initial * (∑ m : Fin (q+1), sheet (depth-m.val) * max ‖(0:ℝ)‖ (price m.val)) := by
-  intro O A ampFee sheet tensorFee reader price I₀ loc c density
-  intro angular masses full «hull» ordinary gaussian tested i
-  let bill := ∑ m : Fin (q+1), sheet (depth-m.val) * max ‖(0:ℝ)‖ (price m.val)
-  let massRow := ∑ j, |registeredSignedResponse q d density i j|
-  have nn : 0 ≤ initial := (tested (fun _ => 0) (by intro j; simp) i.1).1
-  have closed : IsClosed {x : ℝ | massRow ≤ x * bill} :=
-    isClosed_le continuous_const (continuous_id.mul continuous_const)
-  have mem₀ : initial ∈ closure (Ioi initial) := by rw [closure_Ioi]; exact le_rfl
-  change initial ∈ {x : ℝ | massRow ≤ x * bill}
-  refine closure_minimal ?_ closed mem₀
-  intro ε hε₀
-  have fit : initial ≤ ε := (show initial < ε from hε₀).le
-  have hε : 0 < ε := nn.trans_lt (show initial < ε from hε₀)
-  change massRow ≤ ε * bill
-  unfold massRow bill
-  refine registered_joint_sign_test (registeredSignedResponse q d density i) ?_
-  intro t ht
-  let a := fun j => ε⁻¹ * t j
-  have scaled (o : ↥E₀.labels) : WeightedJetBound depth d (O o)
-      (fun z => ∑ j, a j • (seed j).chartRead o z) 1 := by
-    let f := fun z => ∑ j, t j • (seed j).chartRead o z
-    have sm : ContDiffOn ℝ ∞ f (O o) :=
-      ((E₀.registeredAggregateTarget R seed t).smooth o).contDiffOn
-    have base : ForcingJet depth d (O o) (O o) f initial :=
-      ⟨sm,sm.of_le (by simp),tested t ht o⟩
-    have amount : |ε⁻¹| * initial ≤ 1 := by
-      rw [abs_of_pos (inv_pos.mpr hε),inv_mul_le_iff₀ hε,mul_one]
-      exact fit
-    have eq : (fun z => ∑ j, a j • (seed j).chartRead o z) = ε⁻¹ • f := by
-      funext z
-      simp only [a,f,Pi.smul_apply,Finset.smul_sum,mul_smul]
-    rw [eq]
-    exact ((ForcingJet.scale (E₀.equation R o).openDomain Subset.rfl ε⁻¹ base).increase amount).budget.2
-  have jets := E₀.registered_history_price R seed a order depth 1 w d within one bumps small
-    count rate value mass joint M₀ γ slow positive mpos hγ oneSlow m₀ slots number cut damping
-    angular masses full «hull» ordinary gaussian scaled
-  have rescale (f : I₀ → ℝ) : ε⁻¹ * |∑ j, t j * f j| = |∑ j, a j * f j| := by
-    rw [← abs_of_pos (inv_pos.mpr hε),← abs_mul,Finset.mul_sum]
-    simp only [a,mul_assoc]
-  rw [← inv_mul_le_iff₀ hε,rescale (registeredSignedResponse q d density i)]
-  have mem : c i ∈ O i.1 :=
-    (E₀.buffer i.1.val).2.trans inter_subset_left
-      ((mem_physicalLatticeSites (closedBall (R i.1.val).center (E₀.width i.1.val))
-        (isCompact_closedBall _ _) step _).mp (loc i).2.property)
-  simp only [registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,abs_neg,Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum ?_)
-  intro m _
-  have h := ((jets m.val ((Nat.le_of_lt_succ m.isLt).trans enough) i.1).2 (loc i).1).budget.2.2
-    0 (Nat.zero_le _) (c i) mem
-  rw [show (∑ j, a j * ((d:ℝ)^m.val * density j m.val i)) =
-      (d:ℝ)^m.val * ∑ j, a j * density j m.val i by
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _]
-  simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs] using h
-
-#print axioms ReachedGaussianPartition.registered_joint_response_price
 
 set_option maxHeartbeats 30000000 in
 /-- The uniform price of the signed histories pays for the simultaneous
@@ -969,6 +152,836 @@ theorem ReachedGaussianPartition.registered_joint_signed_upgrade (order : ℕ) (
     floor (fun i => (row i).trans (budget i))
 
 #print axioms ReachedGaussianPartition.registered_joint_signed_upgrade
+
+/-- The retained fourth-cell grades fit inside the order paid by the packet.
+The same depth also pays the normal velocity through grade N+2. -/
+theorem registered_joint_signed_orders (n stage N : ℕ) :
+    let depth := nativeGridFeedbackDepth n stage
+    let p := depth-520
+    let J := N+p+5
+    p+N+3 ≤ J ∧ J ≤ quarticFeedbackOrder N depth := by
+  intro depth p J
+  obtain ⟨lo,hi⟩ := registered_radial_order_bounds n stage N
+  change N+2*(depth+1)+p+5 ≤ _ at lo
+  dsimp only [J]
+  omega
+
+theorem ReachedGaussianPartition.registered_joint_start_lower
+    (order : ℕ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (old fresh : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    {J H₀ : ℕ} {d : Pos} {C : ℝ} (rank : J ≤ H₀)
+    (start : E₀.RegisteredJointStart R order step atoms old fresh H₀ d C) :
+    E₀.RegisteredJointStart R order step atoms old fresh J d C := by
+  refine ⟨start.1,start.2.1,?_⟩
+  intro i t ht e₀
+  have paid := start.2.2 i t ht
+  exact ⟨paid.1,fun k hk => paid.2 k (hk.trans rank)⟩
+
+set_option maxHeartbeats 8000000 in
+/-- Choose a single list of keys for the old floor and the signed history.
+Only the weighted bounds see the change in width. -/
+theorem ReachedGaussianPartition.registered_joint_signed_inputs
+    (order J depth count : ℕ) (rank : depth ≤ J) (w s : Pos) (within : (s:ℝ) ≤ w)
+    (mass joint rate value cap γ slow : ℝ)
+    (rooms : ∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds r rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
+      ∀ Z ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J w Z joint)
+    (raw : ∀ x : M, (R x).active ⊆ site.obs (owner x) ∧
+      ∃ m : ℕ, ∃ f : Fin m ≃ Fin (R x).packet.count, m ≤ count ∧
+        (∀ z ∈ (R x).active, ‖(R x).packet.templateRaw f z‖ ≤ cap) ∧
+        (∀ z ∈ (R x).active, ∀ l : Fin m, ∀ u : X, ‖u‖ = 1 →
+          let q := (R x).packet.templateRaw f z l
+          ∃ j, γ/2 ≤ inner ℝ (q.2.1 (q.1 j)) u) ∧
+        WeightedJetBound J w (R x).active ((R x).packet.templateRaw f) slow) :
+    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
+    ∃ (m : ↥E₀.labels → ℕ) (keys : ∀ i, Fin (m i) ≃ Fin (R i.val).packet.count),
+      (∀ i, m i ≤ count) ∧
+      (∀ i : ↥E₀.labels, (R i.val).ground.cut = physicalGroundCutoff n) ∧
+      (∀ i : ↥E₀.labels, (R i.val).packet.PolynomialGaussianBounds r rate value) ∧
+      (∀ i, (E₀.gaussian R order i).law₀.real univ ≤ mass) ∧
+      (∀ (i : ↥E₀.labels) a, ((R i.val).packet.density a:ℝ) ≤ mass) ∧
+      (∀ (i : ↥E₀.labels) z, z ∈ O i → ‖(R i.val).packet.templateRaw (keys i) z‖ ≤ cap) ∧
+      (∀ (i : ↥E₀.labels) z, z ∈ O i → ∀ a : Fin (m i), ∀ u : X, ‖u‖ = 1 →
+        let q := (R i.val).packet.templateRaw (keys i) z a
+        ∃ j, γ/2 ≤ inner ℝ (q.2.1 (q.1 j)) u) ∧
+      (∀ i, WeightedJetBound depth s (O i) ((R i.val).packet.templateRaw (keys i)) slow) ∧
+      (∀ (i : ↥E₀.labels) Z, Z ⊆ (R i.val).packet.window →
+        (R i.val).packet.JointCoefficientPrice depth s Z joint) ∧
+      (∀ i, WeightedJetBound J w (O i) ((R i.val).packet.templateRaw (keys i)) slow) := by
+  intro O
+  choose m keys data using fun i : ↥E₀.labels => (raw i.val).2
+  refine ⟨m,keys,fun i => (data i).1,fun i => (rooms i.val).1,
+    fun i => (rooms i.val).2.1,fun i => (rooms i.val).2.2.1.1,fun i => (rooms i.val).2.2.1.2,
+    fun i => (data i).2.1,fun i => (data i).2.2.1,?_,?_,fun i => (data i).2.2.2⟩
+  · intro i
+    have paid := fourth_shorten_weight (w:=s) (v:=w) within (data i).2.2.2
+    exact ⟨paid.1,fun k hk => paid.2 k (hk.trans rank)⟩
+  · intro i Z hZ
+    unfold MaterialHaarRoom.JointCoefficientPrice
+    intro Θ body j len field agrees l
+    have paid := fourth_shorten_weight (w:=s) (v:=w) within
+      ((rooms i.val).2.2.2 Z hZ j len field agrees l)
+    exact ⟨paid.1,fun k hk => paid.2 k (hk.trans rank)⟩
+
+#print axioms registered_joint_signed_orders
+#print axioms ReachedGaussianPartition.registered_joint_start_lower
+#print axioms ReachedGaussianPartition.registered_joint_signed_inputs
+
+/-- Fees on the original fourth grid, before the signed feedback. -/
+def registeredJointSignedFees (gain : ℝ) (prices : ℝ × (ℕ → ℝ) × (ℕ → ℝ)) :
+    ℕ → ℝ × ℝ := fun k => (gain*prices.2.1 k,gain*prices.2.2 k)
+
+/-- Minimum quoted radius for the two common mass bounds. -/
+def registeredJointSignedRadius (p : ℕ) (mass gain : ℝ)
+    (prices : ℝ × (ℕ → ℝ) × (ℕ → ℝ)) : ℝ :=
+  Real.sqrt mass * Real.sqrt (mass*physicalDensityPolynomialFee p 0
+    (registeredJointSignedFees gain prices))
+
+theorem registered_joint_signed_radius_le (p : ℕ) (mass gain : ℝ)
+    (prices : ℝ × (ℕ → ℝ) × (ℕ → ℝ)) (amplify : ℝ) (ha : 1 ≤ amplify) :
+    registeredJointSignedRadius p mass gain prices ≤
+      amplify * registeredJointSignedRadius p mass gain prices :=
+  le_mul_of_one_le_left (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) ha
+
+set_option maxHeartbeats 9000000 in
+/-- Reuse the same keys and the wide template bound for the original density.
+The fixed fee table works for every later purchase on this grid. -/
+theorem ReachedGaussianPartition.registered_joint_signed_density
+    (order p J K count : ℕ) (plen : p ≤ J) (enough : J ≤ K)
+    (w : Pos) (bumps : E₀.PhysicalBumps R w)
+    (rate value mass joint cap γ slow gain : ℝ) (hr : 0 < rate)
+    (mpos : 1 ≤ mass) (hγ : 0 < γ) (oneSlow : 1 ≤ slow) (hg : 1 ≤ gain)
+    (m : ↥E₀.labels → ℕ) (keys : ∀ i, Fin (m i) ≃ Fin (R i.val).packet.count)
+    (number : ∀ i, m i ≤ count)
+    (seen : ∀ i : ↥E₀.labels, (R i.val).active ⊆ site.obs (owner i.val))
+    (rooms : ∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds r rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
+      ∀ Z ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J w Z joint)
+    (full : ∀ (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
+      ‖(R i.val).packet.templateRaw (keys i) z‖ ≤ cap)
+    («hull» : ∀ (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
+      ∀ a : Fin (m i), ∀ u : X, ‖u‖ = 1 →
+        let q := (R i.val).packet.templateRaw (keys i) z a
+        ∃ j, γ/2 ≤ inner ℝ (q.2.1 (q.1 j)) u)
+    (wide : ∀ i, WeightedJetBound J w (E₀.equation R i).domain
+      ((R i.val).packet.templateRaw (keys i)) slow)
+    (bill : ℝ) (cheap : bill ≤ 1)
+    (paid : ∀ o z, z ∈ site.obs o → ∃ O, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart o).target ∧
+      ForcingJet K w O {z} (gain⁻¹ • chartTensorField (site.chart o) site.demand.val) bill)
+    (smooth : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (gain⁻¹ • chartTensorField ob site.demand.val) ob.target) :
+    let geometry : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let prices := registeredFourthPrices tensor site.atlas geometry J count mass joint rate value
+      cap (γ/2) slow hr (half_pos hγ)
+    let scalar := gain * prices.1
+    let fees := registeredJointSignedFees gain prices
+    ∀ (i : ↥E₀.labels) j k, k ≤ p →
+      WeightedJetBound (J-k) w (E₀.equation R i).domain (fun z => (w:ℝ)^k •
+        (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i j z) (fees k).2 := by
+  intro geometry prices scalar fees
+  have fresh (o : L) (z : X) (hz : z ∈ site.obs o) :
+      ∃ O, IsOpen O ∧ z ∈ O ∧ O ⊆ (site.chart o).target ∧
+        ForcingJet K w O {z} (gain⁻¹ • chartTensorField (site.chart o) site.demand.val) 1 := by
+    obtain ⟨O,op,hit,sub,jet⟩ := paid o z hz
+    exact ⟨O,op,hit,sub,jet.increase cheap⟩
+  have jets := E₀.registered_fourth_shared_jets R order p J K count plen enough w bumps
+    rate value mass joint cap (γ/2) slow gain 1 hr mpos (half_pos hγ) oneSlow hg zero_le_one
+    m keys number seen fresh smooth rooms full «hull» wide
+  exact fun i j k hk => (jets.1 k (hk.trans plen) i).2 j
+
+#print axioms registered_joint_signed_radius_le
+#print axioms ReachedGaussianPartition.registered_joint_signed_density
+
+set_option maxHeartbeats 8000000 in
+/-- Read the first purchase of radial_joint_grid_weighted at a chosen radius.
+The two masses and all degree fees are fixed by the physical room prices. -/
+theorem ReachedGaussianPartition.registered_joint_signed_start_at
+    (order p J H₀ sheets : ℕ) (rank : J ≤ H₀) (step w s : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (old fresh : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (mass gain budget : ℝ) (mpos : 1 ≤ mass)
+    (prices : ℝ × (ℕ → ℝ) × (ℕ → ℝ)) (radius : ℝ)
+    (fit : registeredJointSignedRadius p mass gain prices ≤ radius) :
+    let scalar := gain * prices.1
+    let fees := registeredJointSignedFees gain prices
+    (∀ i, (E₀.gaussian R order i).law₀.real univ ≤ mass) →
+    (∀ (i : ↥E₀.labels) j, ((R i.val).packet.density j:ℝ) ≤ mass) →
+    (∀ (i : ↥E₀.labels) j k, k ≤ p →
+      WeightedJetBound (J-k) w (E₀.equation R i).domain (fun z => (w:ℝ)^k •
+        (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i j z) (fees k).2) →
+    (∀ (r₀ : ℝ) (K : ℕ) (table : ℕ → ℝ × ℝ) (law sheet : ℝ≥0),
+      (∀ i, (E₀.gaussian R order i).law₀.real univ ≤ (law:ℝ)) →
+      (∀ (i : ↥E₀.labels) j, ((R i.val).packet.density j:ℝ) ≤ (sheet:ℝ)) →
+      (∀ (i : ↥E₀.labels) j k, k ≤ p →
+        WeightedJetBound (K-k) w (E₀.equation R i).domain (fun z => (w:ℝ)^k •
+          (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i j z) (table k).2) →
+      Real.sqrt law * Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 table) ≤ r₀ →
+      E₀.RegisteredJointStart R order step atoms old fresh H₀ s
+        ((sheets:ℝ) * 11^n * r₀^2 * budget)) →
+    E₀.RegisteredJointStart R order step atoms old fresh J s
+      ((sheets:ℝ) * 11^n * radius^2 * budget) := by
+  intro scalar fees angular masses density buy
+  let b : ℝ≥0 := ⟨mass,zero_le_one.trans mpos⟩
+  exact E₀.registered_joint_start_lower R order step atoms old fresh rank
+    (buy radius J fees b b angular masses density fit)
+
+#print axioms ReachedGaussianPartition.registered_joint_signed_start_at
+
+/-- The polynomial quote at the real exit and the two common masses are
+homogeneous in the initial gain. No mesh factor enters this equality. -/
+theorem registered_joint_signed_radius_sq (p : ℕ) (mass gain : ℝ)
+    (prices : ℝ × (ℕ → ℝ) × (ℕ → ℝ)) (hm : 0 ≤ mass) (hg : 0 ≤ gain) :
+    registeredJointSignedRadius p mass gain prices ^ 2 =
+      gain * (registeredJointSignedRadius p mass 1 prices ^ 2) := by
+  have nn (g : ℝ) : 0 ≤ physicalDensityPolynomialFee p 0 (registeredJointSignedFees g prices) := by
+    unfold physicalDensityPolynomialFee
+    exact Finset.sum_nonneg fun _ _ => by positivity
+  have lin : physicalDensityPolynomialFee p 0 (registeredJointSignedFees gain prices) =
+      gain * physicalDensityPolynomialFee p 0 (registeredJointSignedFees 1 prices) := by
+    unfold physicalDensityPolynomialFee
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    simp only [registeredJointSignedFees,abs_mul,abs_of_nonneg hg,abs_one,one_mul]
+    <;> ring
+  unfold registeredJointSignedRadius
+  rw [mul_pow,mul_pow,Real.sq_sqrt hm,Real.sq_sqrt (mul_nonneg hm (nn gain)),
+    Real.sq_sqrt (mul_nonneg hm (nn 1)),lin]
+  ring
+
+/-- The actual purchase at the minimal radius can be used for both the
+history and the movement. The optional √2 reserve need only be spent by
+the final physical positions. -/
+theorem registered_joint_signed_unit (p sheets : ℕ) (mass gain budget : ℝ)
+    (prices : ℝ × (ℕ → ℝ) × (ℕ → ℝ)) (hm : 0 ≤ mass) (hg : 0 ≤ gain)
+    (stress overlap pull bill : ℝ) :
+    let room := fun g => (sheets:ℝ) * 11^n * registeredJointSignedRadius p mass g prices ^ 2 * budget
+    let initial := fun g => stress * (overlap * (pull * room g))
+    initial gain = gain * initial 1 ∧
+    (initial 1 * bill < 1/4 → 0 < gain → initial gain * bill < gain/4) := by
+  intro room initial
+  have scale : initial gain = gain * initial 1 := by
+    dsimp only [initial,room]
+    rw [registered_joint_signed_radius_sq p mass gain prices hm hg]
+    ring
+  refine ⟨scale,?_⟩
+  intro cheap pos
+  rw [scale,mul_assoc]
+  exact (mul_lt_mul_of_pos_left cheap pos).trans_eq (by ring)
+
+#print axioms registered_joint_signed_radius_sq
+#print axioms registered_joint_signed_unit
+
+set_option maxHeartbeats 35000000 in
+/-- A single-cell indicator extracts one column at the packet width. The
+purchased normal rows and the same placed germs give both motion bounds. -/
+theorem ReachedGaussianPartition.registered_joint_motion_native
+    (order depth q N : ℕ) (deep : q+N+3 ≤ depth) (initial : ℝ) (step : Pos)
+    (seed : E₀.registeredSheetIndex R step → ReachedGaussianTarget R E₀)
+    (w d : Pos) (within : (d:ℝ) ≤ w) (bumps : E₀.PhysicalBumps R w)
+    (count : ℕ) (rate value mass joint M₀ γ slow : ℝ)
+    (positive : 0 < rate) (mpos : 1 ≤ mass) (hγ : 0 < γ) (oneSlow : 1 ≤ slow)
+    (m₀ : ↥E₀.labels → ℕ) (slots : ∀ i, Fin (m₀ i) ≃ Fin (R i.val).packet.count)
+    (number : ∀ i, m₀ i ≤ count)
+    (cut : ∀ i : ↥E₀.labels, (R i.val).ground.cut = physicalGroundCutoff n)
+    (damping : ∀ i : ↥E₀.labels, (R i.val).packet.PolynomialGaussianBounds r rate value)
+    (P : E₀.registeredSheetIndex R step → Fin (q+1) → ↥E₀.labels → QuarticMeanField n M)
+    (germs : ∀ j m, E₀.PlacedMaterialGerms R order 1 0
+      ((seed j).registeredSignedStage R E₀ order m.val).tensorField (P j m))
+    (J₀ : ℕ) (rank : N+3 ≤ J₀) (B κ : ℝ)
+    (rows : ∀ x : M, PurchasedNormalRowBounds (R x).normal metric J₀
+      (R x).packet.window (128*(w:ℝ)) B κ) :
+    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
+    let transition := fun k => (compact_material_native_transition_price site.atlas.chart
+      site.atlas.smoothChart site.window (fun l => (site.closed l).isCompact) site.inside (k+1)).choose
+    let ampFee := fun k => materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
+    let sheet := fun k : ℕ => (2:ℝ)^k*((k.factorial:ℝ)*
+      materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
+    let tensorFee := fun k b => materialTensorPullbackPrice k (transition k)*
+      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
+    let reader := ‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
+    let price := materialFeedbackPrice initial mass reader sheet tensorFee 0 depth
+    let J := N+2
+    let Dₜ := fun m : Fin (q+1) => price m.val
+    let density := fun m : Fin (q+1) => sheet (depth-m.val)*max ‖(0:ℝ)‖ (price m.val)
+    let Dₙ := fun m => (1+mass*|density m|)*nativeMaterialCoefficientPrice n count (J+1) 0
+      (ampFee (J+1)) mass joint rate value positive
+    let amp := ampFee (J+1)
+    let force := fun m => (2:ℝ)^(J+1)*(2^(J+1)*amp*amp)*Dₜ m + ‖integerFeedbackStressRead tensor‖*Dₙ m
+    let A := fun m => |κ * force m|
+    let K := fun m => |originalMeanGeometryFee (h:=h) tensor J B 2 κ * force m|
+    (∀ i, (E₀.gaussian R order i).law₀.real univ ≤ mass) →
+    (∀ (i : ↥E₀.labels) a, ((R i.val).packet.density a:ℝ) ≤ mass) →
+    (∀ (i : ↥E₀.labels) z, z ∈ O i → ‖(R i.val).packet.templateRaw (slots i) z‖ ≤ M₀) →
+    (∀ (i : ↥E₀.labels) z, z ∈ O i → ∀ a : Fin (m₀ i), ∀ u : X, ‖u‖ = 1 →
+      let p := (R i.val).packet.templateRaw (slots i) z a
+      ∃ k, γ ≤ inner ℝ (p.2.1 (p.1 k)) u) →
+    (∀ i, WeightedJetBound depth d (O i) ((R i.val).packet.templateRaw (slots i)) slow) →
+    (∀ (i : ↥E₀.labels) U, U ⊆ (R i.val).packet.window →
+      (R i.val).packet.JointCoefficientPrice depth d U joint) →
+    (∀ t : E₀.registeredSheetIndex R step → ℝ, (∀ j, |t j| ≤ 1) → ∀ i,
+      WeightedJetBound depth d (O i) (fun z => ∑ j, t j • (seed j).chartRead i z) initial) →
+    (∀ m, 0 ≤ A m) ∧ (∀ m, 0 ≤ K m) ∧
+    ∀ j m i, (∀ y ∈ O i,
+        ‖(P j m i).field ((site.chart (owner i.val)).symm y)‖ ≤ A m / (d:ℝ)^m.val) ∧
+      ForcingJet (N+2) d (O i) (O i)
+        (fderiv ℝ ((P j m i).field ∘ ((site.chart (owner i.val)).symm : X → M)))
+        (K m / (d:ℝ)^(m.val+1)) := by
+  classical
+  intro O transition ampFee sheet tensorFee reader price J Dₜ density Dₙ amp force A K
+  intro angular masses full «hull» ordinary gaussian tested
+  refine ⟨fun _ => abs_nonneg _,fun _ => abs_nonneg _,?_⟩
+  intro j m i
+  have one : (d:ℝ) ≤ 1 := within.trans bumps.choose_spec.1
+  have start (o : ↥E₀.labels) : WeightedJetBound depth d (O o)
+      (((seed j).registeredSignedStage R E₀ order 0).chartRead o) initial := by
+    rw [(seed j).registered_signed_zero R E₀ order]
+    let t := fun l : E₀.registeredSheetIndex R step => if l = j then (1:ℝ) else 0
+    have ht : ∀ l, |t l| ≤ 1 := by intro l; dsimp only [t]; split <;> simp
+    have eq : (fun z => ∑ l, t l • (seed l).chartRead o z) = (seed j).chartRead o := by
+      funext z
+      rw [Finset.sum_eq_single j]
+      · simp [t]
+      · intro l _ hlj
+        simp [t,hlj]
+      · intro hj
+        exact (hj (Finset.mem_univ j)).elim
+    rw [← eq]
+    exact tested t ht o
+  have jets := (seed j).registered_signed_source_jets R E₀ order depth initial w d within one
+    bumps site.smallScale count rate value mass joint M₀ γ slow positive mpos hγ oneSlow
+    m₀ slots number cut damping angular masses full «hull» ordinary gaussian start
+  have size : (R i.val).packet.count ≤ count := by
+    have eq := Fintype.card_congr (slots i)
+    rw [Fintype.card_fin,Fintype.card_fin] at eq
+    exact eq.ge.trans (number i)
+  have le : J+1 ≤ depth-m.val := by dsimp only [J]; omega
+  obtain ⟨source,ds⟩ := jets m.val (by omega) i
+  have primary := (seed j).registered_signed_primary R E₀ order m.val (J+1) i count size
+    (cut i) rate value positive (damping i) w d within one bumps mass |density m| joint mpos
+    (abs_nonneg _) (angular i) (masses i) (by
+      intro a
+      have paid := ds a
+      exact ⟨abs_nonneg _,fun k hk z hz =>
+        (paid.2 k (hk.trans le) z hz).trans (le_abs_self _)⟩) (by
+      intro U sub
+      unfold MaterialHaarRoom.JointCoefficientPrice
+      intro Θ B₀ k l coeff germ b
+      have paid := gaussian i U sub k l coeff germ b
+      exact ⟨paid.1,fun r hr => paid.2 r (hr.trans (le.trans (Nat.sub_le _ _)))⟩)
+  have thin : (d:ℝ) ≤ 2*(128*(w:ℝ)) := by linarith only [within,w.property]
+  have inv : 0 ≤ κ := (norm_nonneg _).trans ((rows i.val).section_at
+    ((R i.val).subset (Metric.mem_ball_self (R i.val).positive))).2
+  obtain ⟨row,_,frame⟩ := (rows i.val).2 d thin (R i.val).active (R i.val).subset
+  have metricPrice (z) (hz : z ∈ (R i.val).active) :
+      FullMetricRowJetPrice metric 0 κ ((R i.val).normal.row z) := by
+    obtain ⟨onto,right,bound,all⟩ := (rows i.val).1 z ((R i.val).subset hz)
+    exact ⟨onto,right,bound,fun k hk => all k (hk.trans (Nat.zero_le _))⟩
+  obtain ⟨valueAt,speed⟩ := ((seed j).registeredSignedStage R E₀ order m.val).registered_signed_native
+    R E₀ order q J (P j m) (germs j m) i m d w within bumps site.smallScale B κ (Dₜ m) (Dₙ m)
+    inv ⟨row.1,fun k hk => row.2 k (hk.trans rank)⟩
+    ⟨frame.1,fun k hk => frame.2 k (hk.trans rank)⟩ metricPrice
+    ⟨source.1,fun k hk => source.2 k (hk.trans le)⟩ primary
+  constructor
+  · intro y hy
+    exact (valueAt y hy).trans (div_le_div_of_nonneg_right (le_abs_self _) (pow_nonneg d.property.le _))
+  · apply speed.increase
+    apply div_le_div_of_nonneg_right _ (pow_nonneg d.property.le _)
+    dsimp only [K,force,originalMeanGeometryFee]
+    rw [← mul_assoc]
+    exact le_abs_self _
+
+#print axioms ReachedGaussianPartition.registered_joint_motion_native
+
+-- The three coefficients load, stress, primary are
+--   (2:ℝ)^(J+1)*(2^(J+1)*amp*amp), ‖integerFeedbackStressRead tensor‖,
+--   nativeMaterialCoefficientPrice n count (J+1) 0 (ampFee (J+1)) mass joint rate value positive.
+-- The two readers are κ and originalMeanGeometryFee (h:=h) tensor J B 2 κ.
+private theorem registered_motion_factor {scale x bound : ℝ} (mass slot : ℝ)
+    (hs : 1 ≤ scale) (hx : |x| ≤ scale*bound) :
+    |slot*(1+mass*x)| ≤ scale * (|slot| * (1+|mass|*bound)) := by
+  rw [abs_mul,mul_left_comm scale]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg slot)
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_one,abs_mul,mul_add scale,mul_one,mul_left_comm scale]
+  exact add_le_add hs (mul_le_mul_of_nonneg_left hx (abs_nonneg _))
+
+/-- The unit price bounds the actual history and its density simultaneously.
+No lower bound on the initial price beyond nonnegativity is needed. -/
+theorem registered_joint_motion_history (depth : ℕ) (mass reader : ℝ)
+    (sheet : ℕ → ℝ) (slot : ℕ → ℕ → ℝ) {scale initial : ℝ}
+    (hs : 1 ≤ scale) (nn : 0 ≤ initial) (fit : initial ≤ scale) :
+    let actual := materialFeedbackPrice initial mass reader sheet slot 0 depth
+    let unit := materialFeedbackPrice 1 |mass| |reader| (fun k => |sheet k|)
+      (fun k b => |slot k b|) 0 depth
+    ∀ k, |actual k| ≤ scale * unit k ∧
+      |sheet (depth-k) * max ‖(0:ℝ)‖ (actual k)| ≤
+        scale * (|sheet (depth-k)| * max ‖(0:ℝ)‖ (unit k)) := by
+  intro actual unit
+  have dens (k : ℕ) (h : |actual k| ≤ scale * unit k) :
+      |sheet (depth-k) * max ‖(0:ℝ)‖ (actual k)| ≤
+        scale * (|sheet (depth-k)| * max ‖(0:ℝ)‖ (unit k)) := by
+    have non : 0 ≤ max ‖(0:ℝ)‖ (actual k) := (norm_nonneg _).trans (le_max_left _ _)
+    rw [abs_mul,abs_of_nonneg non,mul_left_comm scale]
+    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+    rw [mul_max_of_nonneg _ _ (zero_le_one.trans hs),norm_zero,mul_zero]
+    exact max_le_max le_rfl ((le_abs_self _).trans h)
+  have paid (k : ℕ) : |actual k| ≤ scale * unit k := by
+    induction k using Nat.strong_induction_on with
+    | h k ih =>
+      cases k with
+      | zero =>
+        simpa only [actual,unit,materialFeedbackPrice_zero,abs_of_nonneg nn,mul_one] using fit
+      | succ j =>
+        dsimp only [actual,unit]
+        rw [materialFeedbackPrice_succ,materialFeedbackPrice_succ,abs_mul,mul_left_comm scale]
+        apply mul_le_mul_of_nonneg_left _ (abs_nonneg reader)
+        rw [Finset.mul_sum]
+        refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum ?_)
+        intro b _
+        have earlier : j+1-(b.val+1) < j+1 := by omega
+        exact registered_motion_factor mass (slot (depth-(j+1)) (b.val+1)) hs
+          (dens _ (ih _ earlier))
+  exact fun k => ⟨paid k,dens k (paid k)⟩
+
+#print axioms registered_joint_motion_history
+
+/-- A finite common cap depending only on the fixed price data.
+The packet width and the selected grid do not enter this expression. -/
+def registeredJointMotionCap (depth q : ℕ) (mass reader : ℝ)
+    (sheet : ℕ → ℝ) (slot : ℕ → ℕ → ℝ) (load stress primary κ geometry C₀ : ℝ) : ℝ :=
+  let unit := materialFeedbackPrice 1 |mass| |reader| (fun k => |sheet k|)
+    (fun k b => |slot k b|) 0 depth
+  let dens := fun m : Fin (q+1) => |sheet (depth-m.val)| * max ‖(0:ℝ)‖ (unit m.val)
+  let force := fun m : Fin (q+1) => |load| * unit m.val +
+    |stress| * (|primary| * (1+|mass| * dens m))
+  max 1 C₀ * ∑ m : Fin (q+1), max |κ| |geometry| * |force m|
+
+theorem registered_joint_motion_cap_nonneg (depth q : ℕ) (mass reader : ℝ)
+    (sheet : ℕ → ℝ) (slot : ℕ → ℕ → ℝ) (load stress primary κ geometry C₀ : ℝ) :
+    0 ≤ registeredJointMotionCap depth q mass reader sheet slot load stress primary κ geometry C₀ := by
+  unfold registeredJointMotionCap
+  exact mul_nonneg (zero_le_one.trans (le_max_left _ _))
+    (Finset.sum_nonneg fun _ _ => mul_nonneg ((abs_nonneg _).trans (le_max_left _ _)) (abs_nonneg _))
+
+/-- Sum the original displacement and speed prices with one overall gain.
+The additive one in the local primary price is absorbed at the same scale. -/
+theorem registered_joint_motion_gain (depth q : ℕ) (mass reader : ℝ)
+    (sheet : ℕ → ℝ) (slot : ℕ → ℕ → ℝ) (load stress primary κ geometry C₀ : ℝ)
+    {gain initial : ℝ} (hg : 1 ≤ gain) (nn : 0 ≤ initial) (fit : initial ≤ gain*C₀) :
+    let price := materialFeedbackPrice initial mass reader sheet slot 0 depth
+    let density := fun m : Fin (q+1) => sheet (depth-m.val)*max ‖(0:ℝ)‖ (price m.val)
+    let force := fun m : Fin (q+1) =>
+      load*price m.val + stress*((1+mass*|density m|)*primary)
+    let A := fun m => |κ * force m|
+    let K := fun m => |geometry * force m|
+    let C := registeredJointMotionCap depth q mass reader sheet slot load stress primary κ geometry C₀
+    (∑ m, A m) ≤ gain*C ∧ (∑ m, K m) ≤ gain*C := by
+  intro price density force A K C
+  let scale := gain * max 1 C₀
+  have hs : 1 ≤ scale := one_le_mul_of_one_le_of_one_le hg (le_max_left _ _)
+  have fit' : initial ≤ scale :=
+    fit.trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (zero_le_one.trans hg))
+  let unit := materialFeedbackPrice 1 |mass| |reader| (fun k => |sheet k|)
+    (fun k b => |slot k b|) 0 depth
+  let dens := fun m : Fin (q+1) => |sheet (depth-m.val)| * max ‖(0:ℝ)‖ (unit m.val)
+  let fixed := fun m : Fin (q+1) => |load| * unit m.val +
+    |stress| * (|primary| * (1+|mass| * dens m))
+  have history := registered_joint_motion_history depth mass reader sheet slot hs nn fit'
+  have bound (m : Fin (q+1)) : |force m| ≤ scale * fixed m := by
+    have base : |primary * (1 + mass*|density m|)| ≤
+        scale * (|primary| * (1+|mass| * dens m)) := by
+      apply registered_motion_factor mass primary hs
+      rw [abs_abs]
+      exact (history m.val).2
+    dsimp only [force,fixed]
+    rw [mul_add scale]
+    refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+    · rw [abs_mul,mul_left_comm scale]
+      exact mul_le_mul_of_nonneg_left (history m.val).1 (abs_nonneg _)
+    · rw [abs_mul,mul_comm _ primary,mul_left_comm scale]
+      exact mul_le_mul_of_nonneg_left base (abs_nonneg _)
+  let W := max |κ| |geometry|
+  have wn : 0 ≤ W := (abs_nonneg _).trans (le_max_left _ _)
+  have total (z : ℝ) (hz : |z| ≤ W) : (∑ m, |z * force m|) ≤ gain*C := by
+    change _ ≤ gain * (max 1 C₀ * ∑ m, W * |fixed m|)
+    rw [← mul_assoc gain,Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro m _
+    change |z * force m| ≤ scale * (W * |fixed m|)
+    rw [abs_mul,mul_left_comm scale]
+    exact mul_le_mul hz ((bound m).trans
+      (mul_le_mul_of_nonneg_left (le_abs_self _) (zero_le_one.trans hs))) (abs_nonneg _) wn
+  exact ⟨total κ (le_max_left _ _),total geometry (le_max_right _ _)⟩
+
+#print axioms registered_joint_motion_cap_nonneg
+#print axioms registered_joint_motion_gain
+
+/-- The common displacement and speed price is fixed by the atlas, the
+purchased material and the unit initial estimate, before choosing the state. -/
+def registeredJointMotionPrice (h : ℕ) (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
+    (depth q N count : ℕ) (rate value mass joint M₀ γ slow : ℝ)
+    (positive : 0 < rate) (hγ : 0 < γ) (B κ C₀ : ℝ) : ℝ :=
+  let transition := fun k => (compact_material_native_transition_price atlas.chart
+      atlas.smoothChart geometry.window (fun l => (geometry.closed l).isCompact) geometry.inside (k+1)).choose
+  let ampFee := fun k => materialNativeAmplitudePrice atlas geometry (k+1)
+  let sheet := fun k : ℕ => (2:ℝ)^k*((k.factorial:ℝ)*
+      materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
+  let tensorFee := fun k b => materialTensorPullbackPrice k (transition k)*
+      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
+  let reader := ‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
+  let J := N+2
+  let amp := ampFee (J+1)
+  registeredJointMotionCap depth q mass reader sheet tensorFee
+    ((2:ℝ)^(J+1)*(2^(J+1)*amp*amp)) ‖integerFeedbackStressRead tensor‖
+    (nativeMaterialCoefficientPrice n count (J+1) 0 amp mass joint rate value positive)
+    κ (originalMeanGeometryFee (h:=h) tensor J B 2 κ) (max C₀ 0)
+
+/-- The normal chart price uses the very windows entering the native prices. -/
+def registeredJointMotionThreshold (h : ℕ) (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
+    (stage depth q N count : ℕ) (rate value mass joint M₀ γ slow : ℝ)
+    (positive : 0 < rate) (hγ : 0 < γ) (B κ C₀ : ℝ) : Pos :=
+  let chart := returnedVelocityChartPrice
+    (atlas.returnedVelocityTransition geometry.window geometry.closed geometry.inside (N+2)) (N+2)
+  let C := registeredJointMotionPrice h tensor atlas geometry depth q N count
+    rate value mass joint M₀ γ slow positive hγ B κ C₀
+  let buy := exists_registered_fourth_signed_motion_sums (n:=n) (M:=M) (L:=L)
+    stage N count chart C C
+  ⟨buy.choose,buy.choose_spec.1⟩
+
+#print axioms registeredJointMotionPrice
+#print axioms registeredJointMotionThreshold
+
+set_option maxHeartbeats 35000000 in
+/-- Price the simultaneous fourth correction directly from the test on the
+actual signed sources. The threshold has no dependence on the selected grid,
+the partition, the placements or the amplitude. -/
+theorem ReachedGaussianPartition.registered_joint_motion_paid
+    (order depth q N : ℕ) (deep : q+N+3 ≤ depth) (initial : ℝ) (step : Pos)
+    (seed : E₀.registeredSheetIndex R step → ReachedGaussianTarget R E₀)
+    (w d : Pos) (within : (d:ℝ) ≤ w) (bumps : E₀.PhysicalBumps R w)
+    (count : ℕ) (rate value mass joint M₀ γ slow : ℝ)
+    (positive : 0 < rate) (mpos : 1 ≤ mass) (hγ : 0 < γ) (oneSlow : 1 ≤ slow)
+    (m₀ : ↥E₀.labels → ℕ) (slots : ∀ i, Fin (m₀ i) ≃ Fin (R i.val).packet.count)
+    (number : ∀ i, m₀ i ≤ count)
+    (cut : ∀ i : ↥E₀.labels, (R i.val).ground.cut = physicalGroundCutoff n)
+    (damping : ∀ i : ↥E₀.labels, (R i.val).packet.PolynomialGaussianBounds r rate value)
+    (P : E₀.registeredSheetIndex R step → Fin (q+1) → ↥E₀.labels → QuarticMeanField n M)
+    (germs : ∀ j m, E₀.PlacedMaterialGerms R order 1 0
+      ((seed j).registeredSignedStage R E₀ order m.val).tensorField (P j m))
+    (J₀ : ℕ) (rank : N+3 ≤ J₀) (B κ : ℝ)
+    (rows : ∀ x : M, PurchasedNormalRowBounds (R x).normal metric J₀
+      (R x).packet.window (128*(w:ℝ)) B κ)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
+    (off : ∀ j, (seed j).registeredVanish R E₀ {x | ¬ E₀.registeredFeedbackLive R step d par.β x j})
+    (supp : ∀ j m i, tsupport (P j m i).field ⊆ tsupport (E₀.amplitude R i))
+    (u : E₀.registeredSheetIndex R step → ℝ) {η : ℝ} (small : η < 1/2)
+    (pos : ∀ i, 0 < u i) (close : ∀ i, |u i - 1| ≤ η/(1-η))
+    (C₀ : ℝ) (entry : site.amplitude ≤
+      (registeredJointMotionThreshold h tensor site.atlas ⟨site.window,site.closed,site.inside⟩
+        stage depth q N count rate value mass joint M₀ γ slow positive hγ B κ C₀ : ℝ))
+    (width : secondaryAmplitude site.amplitude ^ blockExponent stage = site.δ)
+    (packet : (d:ℝ) = Real.sqrt site.δ)
+    (fit : initial ≤ (site.amplitude^blockExponent stage)^(-3:ℝ)*
+      site.amplitude^(-(blockExponent stage/32))*C₀) :
+    let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
+    let normal := fun j => finiteNormalMean Finset.univ (fun m : Fin (q+1) =>
+      registeredSignedMeanScale ((d:ℝ)^m.val) (finiteNormalMean Finset.univ (P j m)))
+    let combined := finiteNormalMean Finset.univ (fun j => registeredSignedMeanScale (u j) (normal j))
+    (∀ i, (E₀.gaussian R order i).law₀.real univ ≤ mass) →
+    (∀ (i : ↥E₀.labels) a, ((R i.val).packet.density a:ℝ) ≤ mass) →
+    (∀ (i : ↥E₀.labels) z, z ∈ O i → ‖(R i.val).packet.templateRaw (slots i) z‖ ≤ M₀) →
+    (∀ (i : ↥E₀.labels) z, z ∈ O i → ∀ a : Fin (m₀ i), ∀ u : X, ‖u‖ = 1 →
+      let p := (R i.val).packet.templateRaw (slots i) z a
+      ∃ k, γ ≤ inner ℝ (p.2.1 (p.1 k)) u) →
+    (∀ i, WeightedJetBound depth d (O i) ((R i.val).packet.templateRaw (slots i)) slow) →
+    (∀ (i : ↥E₀.labels) U, U ⊆ (R i.val).packet.window →
+      (R i.val).packet.JointCoefficientPrice depth d U joint) →
+    (∀ t : E₀.registeredSheetIndex R step → ℝ, (∀ j, |t j| ≤ 1) → ∀ i,
+      WeightedJetBound depth d (O i) (fun z => ∑ j, t j • (seed j).chartRead i z) initial) →
+    ∀ o z, z ∈ site.obs o → ∀ old : X → Y,
+      meanObservationPrice old z N site.δ ≤
+        (1/2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ) →
+      meanObservationPrice old z N site.δ +
+        meanObservationPrice (combined.field ∘ ((site.chart o).symm : X → M)) z N site.δ ≤
+        3*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ) := by
+  classical
+  intro O normal combined angular masses full «hull» ordinary gaussian tested o z hz old bought
+  let gain := (site.amplitude^blockExponent stage)^(-3:ℝ)*site.amplitude^(-(blockExponent stage/32))
+  have hg : 1 ≤ gain := by
+    have he := blockExponent_pos stage
+    dsimp only [gain]
+    rw [←Real.rpow_mul site.positive.le,←Real.rpow_add site.positive]
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+      (show blockExponent stage*(-3:ℝ) + -(blockExponent stage/32) ≤ 0 by linarith only [he])
+  let invoice := max initial 0
+  have nn : 0 ≤ invoice := le_max_right _ _
+  have fit' : invoice ≤ gain * max C₀ 0 :=
+    max_le (fit.trans (mul_le_mul_of_nonneg_left (le_max_left _ _) (zero_le_one.trans hg)))
+      (mul_nonneg (zero_le_one.trans hg) (le_max_right _ _))
+  have start (t : E₀.registeredSheetIndex R step → ℝ) (ht : ∀ j, |t j| ≤ 1) (i : ↥E₀.labels) :
+      WeightedJetBound depth d (O i) (fun y => ∑ j, t j • (seed j).chartRead i y) invoice :=
+    ⟨nn,fun k hk y hy => ((tested t ht i).2 k hk y hy).trans (le_max_left _ _)⟩
+  obtain ⟨nnA,nnK,native⟩ := E₀.registered_joint_motion_native R order depth q N deep invoice
+    step seed w d within bumps count rate value mass joint M₀ γ slow positive mpos hγ oneSlow
+    m₀ slots number cut damping P germs J₀ rank B κ rows angular masses full «hull» ordinary gaussian start
+  let transition := fun k => (compact_material_native_transition_price site.atlas.chart
+      site.atlas.smoothChart site.window (fun l => (site.closed l).isCompact) site.inside (k+1)).choose
+  let ampFee := fun k => materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
+  let sheet := fun k : ℕ => (2:ℝ)^k*((k.factorial:ℝ)*
+      materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
+  let tensorFee := fun k b => materialTensorPullbackPrice k (transition k)*
+      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
+  let reader := ‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
+  let price := materialFeedbackPrice invoice mass reader sheet tensorFee 0 depth
+  let J := N+2
+  let Dₜ := fun m : Fin (q+1) => price m.val
+  let density := fun m : Fin (q+1) => sheet (depth-m.val)*max ‖(0:ℝ)‖ (price m.val)
+  let Dₙ := fun m => (1+mass*|density m|)*nativeMaterialCoefficientPrice n count (J+1) 0
+      (ampFee (J+1)) mass joint rate value positive
+  let amp := ampFee (J+1)
+  let force := fun m => (2:ℝ)^(J+1)*(2^(J+1)*amp*amp)*Dₜ m + ‖integerFeedbackStressRead tensor‖*Dₙ m
+  let A := fun m => |κ * force m|
+  let K := fun m => |originalMeanGeometryFee (h:=h) tensor J B 2 κ * force m|
+  let C := registeredJointMotionPrice h tensor site.atlas ⟨site.window,site.closed,site.inside⟩
+    depth q N count rate value mass joint M₀ γ slow positive hγ B κ C₀
+  have sums : (∑ m, A m) ≤ gain*C ∧ (∑ m, K m) ≤ gain*C :=
+    registered_joint_motion_gain depth q mass reader sheet tensorFee
+      ((2:ℝ)^(J+1)*(2^(J+1)*amp*amp)) ‖integerFeedbackStressRead tensor‖
+      (nativeMaterialCoefficientPrice n count (J+1) 0 amp mass joint rate value positive)
+      κ (originalMeanGeometryFee (h:=h) tensor J B 2 κ) (max C₀ 0) hg nn fit'
+  have paid := (exists_registered_fourth_signed_motion_sums (n:=n) (M:=M) (L:=L)
+    stage N count (normalMeanChartPrice site (N+2)) C C).choose_spec.2 site entry width
+      q A K η small sums.1 sums.2
+  have size (i : ↥E₀.labels) : (R i.val).packet.count ≤ count := by
+    have eq := Fintype.card_congr (slots i)
+    rw [Fintype.card_fin,Fintype.card_fin] at eq
+    exact eq.ge.trans (number i)
+  have one : (d:ℝ) ≤ 1 := within.trans bumps.choose_spec.1
+  have wide : site.δ ≤ (d:ℝ) := by
+    have sq : (d:ℝ)^2 = site.δ := by
+      rw [packet]
+      exact Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)
+    rw [←sq,pow_two]
+    exact mul_le_of_le_one_right d.property.le one
+  refine E₀.registered_fourth_signed_motion_total R order q N par step d w spacing one bumps
+    count size seed off P supp germs A K nnA nnK native u small pos close o z hz old
+    ((1/2:ℝ)*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ))
+    (3*site.amplitude^(-(1/40:ℝ))*site.δ^(-9/2:ℝ)) wide bought ?_
+  rw [←packet] at paid
+  exact paid
+
+#print axioms ReachedGaussianPartition.registered_joint_motion_paid
+
+set_option maxHeartbeats 54000000 in
+/-- Use the original angular packets and the purchased joint grid on the
+fourth exit. The signed correction and its motion use the same placements
+for every subsequent choice of waves. -/
+theorem ReachedGaussianPartition.registered_joint_fourth_mean
+    (base : Site) (phase : Key → M → ℝ) (wave : Key → ℝ) (U V Z : Weight)
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x))
+      (fourthSamplingSite base phase wave U V Z) (owner x) tensor metric
+      (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
+    (E₀ : ReachedGaussianPartition R) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (order N deg count : ℕ)
+    (degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β)
+    (mass joint rate value cap γ slow : ℝ) (hr : 0 < rate) (hγ : 0 < γ) (B K : ℝ)
+    (mpos : 1 ≤ mass) (oneSlow : 1 ≤ slow)
+    (radius cost coord : ℝ) (nn : 0 ≤ r) (radius_eq : r = radius*base.amplitude^par.β)
+    (oneCoord : 1 ≤ coord)
+    (seed : NativeGridSeedCosts) (err : (seed.meanError 2:ℝ) = 3)
+    (mov : (seed.meanMovement 2:ℝ) = 3) (uLabel : U.label = sampledPrimaryLabel)
+    (sheets : ℕ) (budget : ℝ)
+    (width : secondaryAmplitude base.amplitude ^ blockExponent stage = base.δ)
+    (inside : ∀ o, base.obs o ⊆ CenteredGaussianMenu.sourceInterior base o) :
+    let a := base.amplitude
+    let e := blockExponent stage
+    let p := nativeGridFeedbackDepth n stage-520
+    let J := N+p+5
+    let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos base.positive _)⟩
+    let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
+    let h₀ := secondaryAmplitude a
+    let d := Real.sqrt (h₀^e)
+    let geometry : MixedPriceGeometry base.atlas := ⟨base.window,base.closed,base.inside⟩
+    let prices := registeredFourthPrices tensor base.atlas geometry J count mass joint rate value
+      cap (γ/2) slow hr (half_pos hγ)
+    let scalar := gain*prices.1
+    let step : Pos := ⟨d*a^par.β,(registered_fourth_charges par base.positive base.small degree).2.2.1⟩
+    let s : Pos := ⟨d,Real.sqrt_pos.mpr (Real.rpow_pos_of_pos (base.secondary stage).positive _)⟩
+    let room := fun g => (sheets:ℝ) * 11^n * registeredJointSignedRadius p mass g prices ^ 2 * budget
+    let pull := materialTensorPullbackPrice J (registeredNodeTransition base J)
+    let initial := fun g => ‖integerFeedbackStressRead tensor‖ *
+      ((physicalMaterialOverlap (n:=n) M L:ℝ) * (pull * room g))
+    a ≤ (registeredJointMotionThreshold h tensor base.atlas geometry stage J p N count
+      rate value mass joint cap (γ/2) slow hr (half_pos hγ) B K (initial 1) : ℝ) →
+    a ≤ (exists_registered_fourth_threshold h tensor base.atlas geometry p N (deg+1) count par mass joint
+      rate value cap γ slow hr hγ B K).choose →
+    a ≤ (exists_registered_fourth_angular_threshold tensor base.atlas geometry p N deg count par
+      mass joint rate value cap γ slow radius cost coord hr hγ).choose →
+    E₀.PhysicalBumps R w → d ≤ w → (∀ i a', E₀.admitsBand R order par.secondary e h₀ i a') →
+    (∀ x : M, (R x).packet.count ≤ count) →
+    (∀ x : M, PurchasedNormalRowBounds (R x).normal metric J (R x).packet.window (128*(w:ℝ)) B K) →
+    (∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds r rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
+      ∀ Z ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J w Z joint) →
+    (∀ x : M, (R x).active ⊆ base.obs (owner x) ∧
+      ∃ m : ℕ, ∃ f : Fin m ≃ Fin (R x).packet.count, m ≤ count ∧
+        (∀ z ∈ (R x).active, ‖(R x).packet.templateRaw f z‖ ≤ cap) ∧
+        (∀ z ∈ (R x).active, ∀ l : Fin m, ∀ u : X, ‖u‖ = 1 →
+          let q := (R x).packet.templateRaw f z l
+          ∃ j, γ/2 ≤ inner ℝ (q.2.1 (q.1 j)) u) ∧
+        WeightedJetBound J w (R x).active ((R x).packet.templateRaw f) slow) →
+    ∀ bill : ℝ, bill ≤ 1 →
+    (∀ o z, z ∈ base.obs o → ∃ O, IsOpen O ∧ z ∈ O ∧ O ⊆ (base.chart o).target ∧
+      ForcingJet (quarticFeedbackSourceOrder N (nativeGridFeedbackDepth n stage) 2) w O {z}
+        (gain⁻¹ • chartTensorField (base.chart o) (fourthSamplingSite base phase wave U V Z).demand.val) bill) →
+    (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (gain⁻¹ • chartTensorField ob (fourthSamplingSite base phase wave U V Z).demand.val) ob.target) →
+    let live := base.withMaterialPhases phase wave
+    (∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      V.label i ∈ selectedReturnWordSet palette 2 O (live.forcing U U U 0 b)) →
+    ∀ (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+      (layout : ∀ i, (R i.val).packet.arity = fun j ↦ arity i j+1),
+    (∀ i : ↥E₀.labels, ∀ k ≤ N, (R i.val).packet.FrozenAngularJets (deg+1+k) cost) →
+    (∀ i, ‖(nativeMomentEuclidean (fun j ↦ arity i j+1)).toContinuousLinearMap‖ ≤ coord ∧
+      ‖(nativeMomentEuclidean (fun j ↦ arity i j+1)).symm.toContinuousLinearMap‖ ≤ coord) →
+    ∀ (slots : ℕ) (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      RadialFixedMomentPacket (arity i) deg slots),
+    let prim := fun i : ↥E₀.labels ↦ E₀.chargedGridPrimary R order p scalar par.secondary
+      (x:=e) (Or.inl rfl) i d step
+    let atoms := fun i l ↦ E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
+    ∀ repaired : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M,
+    let H₀ := quarticFeedbackOrder N (nativeGridFeedbackDepth n stage)
+    (∀ (r₀ : ℝ) (K : ℕ) (table : ℕ → ℝ × ℝ) (law sheet : ℝ≥0),
+      (∀ i, (E₀.gaussian R order i).law₀.real univ ≤ (law:ℝ)) →
+      (∀ (i : ↥E₀.labels) j, ((R i.val).packet.density j:ℝ) ≤ (sheet:ℝ)) →
+      (∀ (i : ↥E₀.labels) j k, k ≤ p →
+        WeightedJetBound (K-k) w (E₀.equation R i).domain (fun z => (w:ℝ)^k •
+          (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i j z) (table k).2) →
+      Real.sqrt law * Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 table) ≤ r₀ →
+      E₀.RegisteredJointStart R order step atoms prim repaired H₀ s
+        ((sheets:ℝ) * 11^n * r₀^2 * budget)) →
+    let W₀ := secondarySiteLatticeWeight atoms repaired (fun _ => base.δ)
+    let roomAt := E₀.chargedGridRoom R order step atoms
+    ∀ (src : Fin W₀.weight.count → FixedGaussianMaterial (fourthSamplingSite base phase wave U V Z))
+      (ρ : Fin W₀.weight.count → ℝ),
+    let locatedAt := fun v : ℝ =>
+      let address := E₀.chargedGridPhaseData R order step v atoms
+      ∀ b, (src b).source = (address b).1 ∧
+        (src b).chart.symm '' (src b).body ⊆ tsupport (E₀.amplitude R (roomAt b)) ∧
+        ∀ y ∈ (src b).body, ∀ k, |(y-(address b).2.1) k| ≤ v*(3/a^par.β)
+    locatedAt (Real.sqrt base.δ) →
+    (∀ b, W₀.weight.realField b = ρ b • (src b).onManifold (src b).nativeReal) →
+    (∀ b, W₀.weight.imagField b = ρ b • (src b).onManifold (src b).nativeImag) →
+    ∀ (u : E₀.registeredSheetIndex R step → ℝ) (η : ℝ), η < 1/2 →
+    (∀ i, 0 < u i) → (∀ i, |u i - 1| ≤ η/(1-η)) →
+    ∀ fields : E₀.registeredSheetIndex R step → Fin (p+1) → ↥E₀.labels → QuarticMeanField n M,
+    let I₀ := E₀.registeredSheetIndex R step
+    let loc := fun i : I₀ => (Fintype.equivFin (E₀.chargedGridIndex R i.1 step)).symm i.2
+    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
+    let strength := fun i : I₀ => E₀.actualStrength R order p scalar i.1 (loc i).1 d (c i)
+    let column := fun j : I₀ => E₀.registeredSignedColumn R (atoms j.1 j.2)
+      (prim j.1 j.2) (repaired j.1 j.2)
+    let history := fun j => (column j).registeredSignedStage R E₀ order
+    let weight := fun j m (i : I₀) =>
+      (history j m).densityRead R E₀ order 1 0 i.1 (loc i).1 (c i) / strength i
+    let normal := fun j => finiteNormalMean Finset.univ (fun m : Fin (p+1) =>
+      registeredSignedMeanScale (d^m.val) (finiteNormalMean Finset.univ (fields j m)))
+    let Q := finiteNormalMean Finset.univ (fun j => registeredSignedMeanScale (u j) (normal j))
+    let fresh := fun i l => (repaired i l).reweight (fun _ => u ⟨i,l⟩)
+    let residual := fun (o : L) (y : X) =>
+      let ob := base.chart o
+      ∑ j, u j • ∑ m : Fin (p+1), d^m.val •
+        ((∑ i : I₀, weight j m.val i • (atoms i.1 i.2).diagonal (prim i.1 i.2) ob y) -
+          ∑ l ∈ Finset.range (p-m.val+1), d^l • ∑ i : ↥E₀.labels,
+            chartTensorField ob ((history j m.val).contribution R E₀ order 1 l 0 i).val y)
+    (∀ j m i, tsupport (fields j m i).field ⊆ tsupport (E₀.amplitude R i)) →
+    (∀ j (m : Fin (p+1)), E₀.PlacedMaterialGerms R order 1 0 (history j m.val).tensorField (fields j m)) →
+    (∀ o : L, let ob := base.chart o
+      let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+      let original := chartTensorField ob (E₀.registeredGridTensor R order step atoms prim).val
+      let strain := chartTensorField ob (linearStrain (I:=IM) base.σ base.reference Q.field)
+      EqOn (changed - original + strain) (residual o) ob.target) →
+    (∀ o, registeredWindowCost N ⟨base.δ,Real.rpow_pos_of_pos base.positive _⟩
+      (base.obs o) (residual o) ≤ a^(1/8:ℝ)) →
+    ∀ waves : (Σ j : I₀, Fin (atoms j.1 j.2).count) → ℝ,
+    let W := secondarySiteLatticeWeight atoms fresh waves
+    ∀ (B : Weight), B.weight.mean = 0 →
+    (∀ i, ∃ (b : L) (palette : Finset Key) (O : Set X),
+      B.label i ∈ selectedReturnWordSet palette 3 O (live.forcing U W U 1 b)) →
+    Nonempty (CommonGridFourthNormalMeans seed base phase wave stage N U (V.appendModes W) (Z.appendModes B)) := by
+  classical
+  intro a e p J w gain h₀ d geometry prices scalar step s room pull initial gate entry early
+  intro bumps within admitted counts rows rooms raw bill cheap paid smooth live prior
+  intro arity layout frozen coordinates slots packets prim atoms repaired H₀ gridBuy
+  intro W₀ roomAt src ρ locatedAt located re im u η tiny upos close fields
+  intro I₀ loc c strength column history weight normal Q fresh residual supp germs identity window
+  have hg : 1 ≤ gain := (registered_fourth_charges par base.positive base.small degree).1
+  have plen : p ≤ J := by dsimp only [J]; omega
+  obtain ⟨deep,rank⟩ := registered_joint_signed_orders n stage N
+  obtain ⟨m,keys,number,cut,damping,lawBound,masses,full,«hull»,ordinary,gaussian,wide⟩ :=
+    E₀.registered_joint_signed_inputs R order J J count le_rfl w s within
+      mass joint rate value cap γ slow rooms raw
+  have density := E₀.registered_joint_signed_density R order p J _ count plen
+    (fourthExitSlope_order n stage N).1 w bumps rate value mass joint cap γ slow gain
+    hr mpos hγ oneSlow hg m keys number (fun i => (raw i.val).1) rooms full «hull» wide
+    bill cheap paid smooth
+  have start := E₀.registered_joint_signed_start_at R order p J H₀ sheets rank step w s
+    atoms prim repaired mass gain budget mpos prices (registeredJointSignedRadius p mass gain prices)
+    le_rfl lawBound masses density gridBuy
+  have tested := E₀.registered_joint_history_initial R order step atoms prim repaired J w s
+    bumps (within.trans bumps.choose_spec.1) (room gain) start
+  have packet : d = Real.sqrt base.δ := congrArg Real.sqrt width
+  have held : locatedAt d := by rw [packet]; exact located
+  have off := E₀.registered_joint_column_off R order p scalar par step atoms repaired admitted
+    src ρ held re im
+  have scale : initial gain = gain * initial 1 :=
+    (registered_joint_signed_unit (n:=n) p sheets mass gain budget prices
+      (zero_le_one.trans mpos) (zero_le_one.trans hg) ‖integerFeedbackStressRead tensor‖
+      (physicalMaterialOverlap (n:=n) M L:ℝ) pull 0).1
+  have motion := E₀.registered_joint_motion_paid R order J p N deep (initial gain) step
+    column w s within bumps count rate value mass joint cap (γ/2) slow hr mpos (half_pos hγ) oneSlow
+    m keys number cut damping fields germs J (by dsimp only [J]; omega) B K rows par rfl off supp
+    u tiny upos close (initial 1) gate width packet scale.le lawBound masses full «hull» ordinary gaussian tested
+  let angular := (1/2:ℝ)*a^(1/8:ℝ)
+  have angle := E₀.registered_fourth_paid_angle R par order N deg count degree mass joint rate
+    value cap γ slow hr hγ B K mpos oneSlow radius cost coord nn radius_eq oneCoord inside
+    entry early bumps within admitted counts rooms raw bill cheap paid smooth arity layout
+    frozen coordinates slots packets
+  have small : angular+a^(1/8:ℝ) ≤ (3/2:ℝ)*a^(1/8:ℝ) := by
+    unfold angular
+    exact le_of_eq (by ring)
+  obtain ⟨left,right,total,grid,travel⟩ := E₀.registered_fourth_paid_grid_reserve_half R par order N
+    (deg+1) count degree mass joint rate value cap γ slow hr hγ B K mpos oneSlow width inside
+    entry bumps within admitted counts rows rooms raw bill cheap paid smooth angular (a^(1/8:ℝ)) small
+  have pay : left+a^(1/8:ℝ)+right ≤ (seed.meanError 2:ℝ)*a^(1/8:ℝ) := by
+    rw [err]
+    exact total
+  refine ReachedGaussianPartition.registered_secondary_fourth_mean_from_upgrade
+    base phase wave U V Z R E₀ stage N order p p seed scalar par.secondary (x:=e) (h₀:=h₀)
+    (Or.inl rfl) width step angular left right (a^(1/8:ℝ)) pay uLabel atoms repaired u fields
+    grid prior angle supp germs identity window ?_
+  intro o z hz
+  rw [mov]
+  exact motion o z hz _ (travel o z hz)
+
+#print axioms ReachedGaussianPartition.registered_joint_fourth_mean
 
 end AggregateSignedHistory
 
