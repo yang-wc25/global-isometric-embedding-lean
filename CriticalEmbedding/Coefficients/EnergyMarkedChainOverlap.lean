@@ -84,6 +84,22 @@ private theorem marked_rectangles_of_push (law : ∀ w, f₀.push k (left w) = r
     anti anti k positive dim dim' j N «π» π' fixed fixed' (left w) (right w)
     (fun y => congrArg (fun t : costalk V b k => (χ y).val • t) (law w))⟩
 
+/-- Choose the residual charts after both failures are established. -/
+private abbrev markedComparisonAt {O : Set P} {O' : Set Q} (F : P → Y) (G : Q → Z)
+    (hitL : a ∉ U → W → costalk U a k) (hitR : b ∉ V → W → costalk V b k) : Prop :=
+  ∃ (bad : a ∉ U) (bad' : b ∉ V),
+  ∃ (s₁ : Centered F a U O) (s₂ : Centered G b V O'),
+    markedRectangles s₁ s₂ f₀ k positive dim dim' (hitL bad) (hitR bad')
+
+private theorem marked_comparison_at
+    (s₁ : a ∉ U → Centered F a U O) (s₂ : b ∉ V → Centered G b V O')
+    (hitL : a ∉ U → W → costalk U a k) (hitR : b ∉ V → W → costalk V b k)
+    (law : ∃ (bad : a ∉ U) (bad' : b ∉ V), ∀ w, f₀.push k (hitL bad w) = hitR bad' w) :
+    markedComparisonAt (O:=O) (O':=O') f₀ k positive dim dim' F G hitL hitR := by
+  obtain ⟨bad,bad',push⟩ := law
+  exact ⟨bad,bad',s₁ bad,s₂ bad',
+    marked_rectangles_of_push (s₁ bad) (s₂ bad') f₀ k positive dim dim' (hitL bad) (hitR bad') push⟩
+
 end ChainComparison
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
@@ -199,23 +215,20 @@ theorem energy_marked_chain_overlap (u₁ u₂ : Pol) (H : patch a₁ u₁) (J�
     (μ : Mk) (hit : AtHit (energyHemisphereFamily R a₁.val p.1) p.2 μ) :
     let f₀ := changeG p hp
     let hit' := hemisphere_hit (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂ p hp μ hit
-    ∃ (bad : p∉good a₁) (bad' : φ p∉good a₂),
-    ∃ (S : centered H.germ.residual p (good a₁) H.domain)
-      (T : centered J₀.germ.residual (φ p) (good a₂) J₀.domain),
-      markedRectangles (W := markOrientation A₀ K (Fin mDim) (Fin cDim) μ)
-        S T f₀ cDim (overlap_codimension_pos n) H.dim J₀.dim
-        (fun w => coef a₁ u₁ H p h₁ μ hit bad w)
-        (fun w => coef a₂ u₂ J₀ (φ p) h₂ μ hit' bad' w) := by
+    markedComparisonAt (O:=H.domain) (O':=J₀.domain)
+      (W:=markOrientation A₀ K (Fin mDim) (Fin cDim) μ)
+      f₀ cDim (overlap_codimension_pos n) H.dim J₀.dim H.germ.residual J₀.germ.residual
+      (fun bad w => coef a₁ u₁ H p h₁ μ hit bad w)
+      (fun bad' w => coef a₂ u₂ J₀ (φ p) h₂ μ hit' bad' w) := by
   intro f₀ hit'
-  obtain ⟨bad,bad',law⟩ := energy_patch_costalk_change (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
-    hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit
-  let S := centerAtFailure H.coord H.good H.opens H.inside h₁ bad
-  let T := centerAtFailure J₀.coord J₀.good J₀.opens J₀.inside h₂ bad'
-  exact ⟨bad,bad',S,T,marked_rectangles_of_push
-    (W := markOrientation A₀ K (Fin mDim) (Fin cDim) μ)
-    S T f₀ cDim (overlap_codimension_pos n) H.dim J₀.dim
-    (fun w => coef a₁ u₁ H p h₁ μ hit bad w)
-    (fun w => coef a₂ u₂ J₀ (φ p) h₂ μ hit' bad' w) law⟩
+  exact marked_comparison_at (W:=markOrientation A₀ K (Fin mDim) (Fin cDim) μ)
+    f₀ cDim (overlap_codimension_pos n) H.dim J₀.dim
+    (fun bad => centerAtFailure H.coord H.good H.opens H.inside h₁ bad)
+    (fun bad' => centerAtFailure J₀.coord J₀.good J₀.opens J₀.inside h₂ bad')
+    (fun bad w => coef a₁ u₁ H p h₁ μ hit bad w)
+    (fun bad' w => coef a₂ u₂ J₀ (φ p) h₂ μ hit' bad' w)
+    (energy_patch_costalk_change (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂ hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit)
 
 #print axioms energy_marked_chain_overlap
 
