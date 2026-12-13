@@ -229,12 +229,38 @@ private theorem normalResidualBox
     exact ⟨i,hit,small⟩
 end IndexedRooms
 
+-- One reading on the lifted room. Keep the projection and the section
+-- as whole maps while passing between the atlas, vertices and stability.
+private structure NormalSignedValue {X P : Type} [TopologicalSpace X] [TopologicalSpace P]
+    (G : Set P) (p : X → P) (k : ℕ) (ν : ∀ x, costalk G (p x) k)
+    (V : Set P) (A : Set X) (nh : ∀ w : A, V ∈ 𝓝 (p w.val))
+    (number : localGroup G V k ≃+ ℤ) (signs : C(A,Sheet)) : Prop where
+  atPoint : ∀ w : A, number ((ν w.val).val ⟨V,nh w⟩) = (signs w).val
+
+-- Compose the two equalities before specializing to a pullback point.
+-- The middle integer uses the very same atlas map on the very same fiber.
+private theorem normalSignedValueOfAtlas {X P T : Type}
+    [TopologicalSpace X] [TopologicalSpace P]
+    (G : Set P) (base : T → P) (coord : X → T) (k : ℕ)
+    (ν : ∀ x, costalk G (base (coord x)) k) (V : Set P) (A : Set X)
+    (hit : ∀ w : A, base (coord w.val) ∈ V)
+    (nh : ∀ t, base t ∈ V → V ∈ 𝓝 (base t))
+    (number : localGroup G V k ≃+ ℤ) (signs : C(A,Sheet))
+    (read : ∀ t, costalk G (base t) k ≃+ ℤ)
+    (room : ∀ t (h : base t ∈ V) (v : costalk G (base t) k),
+      number (v.val ⟨V,nh t h⟩) = read t v)
+    (sheet : ∀ w : A, (signs w).val = read (coord w.val) (ν w.val)) :
+    NormalSignedValue G (fun x => base (coord x)) k ν V A
+      (fun w => nh (coord w.val) (hit w)) number signs :=
+  ⟨fun w => (room (coord w.val) (hit w) (ν w.val)).trans (sheet w).symm⟩
+
 private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k : ℕ)
     (ν : (x : X) → costalk U (p x) k) {I : Type} (box : I → Set P)
     (sheet : I → Set X) (covers : ∀ i, p ⁻¹' box i ⊆ sheet i)
     (nearby : ∀ i (w : sheet i),box i∈𝓝 (p w.val))
     (signs : ∀ i,C(sheet i,Sheet)) (number : ∀ i,localGroup U (box i) k ≃+ ℤ)
-    (reads : ∀ i (w : sheet i),number i ((ν w.val).val ⟨box i,nearby i w⟩)=(signs i w).val)
+    (reads : ∀ i, NormalSignedValue (X := X) (P := P) U p k ν (box i) (sheet i)
+      (nearby i) (number i) (signs i))
     (basis : ∀ x W,W∈𝓝 (p x) → ∃ i,p x∈interior (box i) ∧ box i⊆W) :
     CostalkFlagProducts.StableRead U p k ν := by
   refine CostalkFlagProducts.stable_from_boxes U p k ν box sheet nearby ?_ ?_
@@ -247,7 +273,7 @@ private theorem normalStability {X P : TopCat.{0}} (U : Set P) (p : X ⟶ P) (k 
     have single : ({signs i w} : Set Sheet)∈𝓝 (signs i w) := (isOpen_discrete _).mem_nhds rfl
     filter_upwards [(signs i).continuous.continuousAt.preimage_mem_nhds single] with y hy
     have eq : signs i y=signs i w := hy
-    exact (number i).injective ((reads i y).trans ((congrArg Subtype.val eq).trans (reads i w).symm))
+    exact (number i).injective (((reads i).atPoint y).trans ((congrArg Subtype.val eq).trans ((reads i).atPoint w).symm))
 
 private abbrev operatorProductChart {I V : Type} [Fintype I]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -947,13 +973,48 @@ private def normalCarrierOperator :
   prod₀.mapOp
 
 private theorem normalCarrierVertex
-    (v : TopCat.of N.val.1 → localGroup G N.val.2 k)
-    (read : ∀ w, number (v w) = (signs w).val)
+    (p : X → P) (ν : ∀ x, costalk G (p x) k)
+    (nh : ∀ w : N.val.1, N.val.2 ∈ 𝓝 (p w.val))
+    (read : NormalSignedValue (X := X) (P := P) G p k ν N.val.2 N.val.1 nh number signs)
     (σ : Simplex (TopCat.of N.val.1) 0) :
+    let w := CostalkFlagProducts.vertexPoint σ
     classOf _ k (atVertex (normalCarrierOperator τ G N k number signs prod₀) σ) =
-      v (CostalkFlagProducts.vertexPoint σ) :=
-  prod₀.vertex σ (v (CostalkFlagProducts.vertexPoint σ)) (read (CostalkFlagProducts.vertexPoint σ))
+      (ν w.val).val ⟨N.val.2,nh w⟩ :=
+  let w := CostalkFlagProducts.vertexPoint σ
+  prod₀.vertex σ ((ν w.val).val ⟨N.val.2,nh w⟩) (read.atPoint w)
 end CarrierReadings
+
+-- Restrict the deck identity before inserting the residual coordinates.
+private theorem normalBaseDeck {X P Y : TopCat.{0}}
+    (τ : X ⟶ X) (p : X ⟶ P) (same : ∀ x, p (τ x) = p x)
+    (A : Set X) (inv : SignedExcision.Invariant τ A)
+    (tangent : TopCat.of A ⟶ Y)
+    (respects : ∀ u v : A, p u.val = p v.val → tangent u = tangent v) :
+    ∀ w : A, tangent (SignedSubspaceChains.deck τ A inv w) = tangent w :=
+  fun w => respects (SignedSubspaceChains.deck τ A inv w) w (same w.val)
+
+-- Build the edge comparisons once and use these exact comparisons in
+-- every stage, before specializing the carrier to the energy rectangles.
+private structure NormalFlagExtension {X P : TopCat.{0}} {I : Type} [Preorder I]
+    (τ : X ⟶ X) (G : Set P) (N : I →o NestedNormalFlags.Carrier τ P) (k : ℕ)
+    (op : ∀ j : I, Operator (SignedSubspaceChains.deck τ (N j).val.1 (N j).property)
+      k (NestedNormalFlags.region τ G (N j))) where
+  edges : ∀ i j : I, ∀ h : i ≤ j,
+    Comparison (upperEdge τ G N op h) (lowerEdge τ G N op h)
+  stages : ∀ r : ℕ, Stage τ G N r (k+r) (parity r)
+
+private def normalExtendFlags {X P : TopCat.{0}} {I : Type} [Preorder I]
+    (τ : X ⟶ X) (G : Set P) (p : X ⟶ P) (k : ℕ) (ν : ∀ x, costalk G (p x) k)
+    (N : I →o NestedNormalFlags.Carrier τ P)
+    (nh : ∀ j (w : (N j).val.1), (N j).val.2 ∈ 𝓝 (p w.val))
+    (op : ∀ j : I, Operator (SignedSubspaceChains.deck τ (N j).val.1 (N j).property)
+      k (NestedNormalFlags.region τ G (N j)))
+    (actual : CostalkFlagProducts.Calibrated τ G p k ν N nh op)
+    (sq : ∀ w, τ (τ w) = w) (free : ∀ w, τ w ≠ w)
+    (away : ∀ j : I, ∀ m : ℕ, k < m → IsZero (NormalChains.Group (NestedNormalFlags.region τ G (N j)) m)) :
+    NormalFlagExtension τ G N k op :=
+  let edge₀ := CostalkFlagProducts.edge τ G p k ν N nh op actual sq free away
+  ⟨edge₀, filtration τ G N sq free op edge₀ away⟩
 
 -- First compute the number and off-degree laws without a sheet.
 -- The sheet and its base map enter only through the final constructor.
@@ -1165,6 +1226,9 @@ private theorem normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀) :
 
 end
 
+local notation "nr" => (fun (j : Idx) (w : liftedRoom j) => nearZ j (π₀ j w) (Subtype.property w))
+local notation "point₀" => (fun u : Lift => u.val.1.val)
+
 section
 attribute [local irreducible] normalEnergyRectangle fullRoomNumeric
 set_option backward.isDefEq.respectTransparency true
@@ -1177,13 +1241,19 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i t hit)
     (S.atlas.read j₀ t) (S.read j₀ t hit.1 (i.guard_inside hit.2).1 ((roomData).lossAt t hit)) v
 
-private theorem normalRoomSheetNumber (w : X₀ i) :
-    roomNum ((prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩) = ((χ i) w).val :=
-  (fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
-    (π₀ i w) w.property (prim w.val)).trans
-    (fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w).symm
+private theorem normalRoomSheetNumber :
+    NormalSignedValue (X := Lift) (P := ↥remaining) trueGood point₀ cDim prim
+      V₀ (liftedRoom i) (nr i) roomNum (χ i) :=
+  normalSignedValueOfAtlas (X := Lift) (P := ↥remaining) (T := ↥Disc)
+    trueGood (fun t : Disc => t.val) (fun u : Lift => u.val.1) cDim prim
+    V₀ (liftedRoom i) (fun w => w.property) (fun t h => nearZ i t h)
+    roomNum (χ i) (S.atlas.read j₀)
+    (fullRoomNumeric_value (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i)
+    (fullRoomSheet_at (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i)
 
 end
 
@@ -1199,11 +1269,14 @@ attribute [local reducible] fullRoomTangent
 
 local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
-private theorem normalRoomTangent_deck (w : X₀ i) : base₀ (τ₀ i w) = base₀ w :=
-  (roomData).tangent_eq (X := TopCat.of Lift) foot (liftedRoom i) (fun v => v.property)
-    (τ₀ i w) w (normalRoomFoot_deck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+private theorem normalRoomTangent_deck : ∀ w : X₀ i, base₀ (τ₀ i w) = base₀ w :=
+  normalBaseDeck (X := TopCat.of Lift) (P := TopCat.of remaining)
+    deckFull foot
+    (normalRoomFoot_deck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames w.val)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
+    (liftedRoom i) (carrier i).property base₀
+    ((roomData).tangent_eq (X := TopCat.of Lift) foot (liftedRoom i) (fun v => v.property))
 
 local notation "tangentDeck" => normalRoomTangent_deck (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H i
@@ -1239,7 +1312,7 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     classOf _ cDim (atVertex (entry i) σ)=(prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩ :=
   normalCarrierVertex (X := TopCat.of Lift) (P := TopCat.of remaining)
     deckFull trueGood (carrier i) cDim roomNum (χ i) roomProduct
-    (fun w : X₀ i => (prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩)
+    point₀ prim (nr i)
     (normalRoomSheetNumber (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i) σ
 
@@ -1259,7 +1332,6 @@ local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code 
 
 local notation "off" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H
-local notation "nr" => (fun (j : Idx) (w : liftedRoom j) => nearZ j (π₀ j w) (Subtype.property w))
 
 section
 attribute [local reducible] AmbientBasis.nodes NestedNormalFlags.region neighborhoodPair
@@ -1271,18 +1343,27 @@ theorem fullRoom_calibrated :
     CostalkFlagProducts.Calibrated deckFull trueGood foot cDim prim carrier nr entry :=
   fun i => fullEnergyRoom_vertex_read (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
 
+private def normalRoomFlags :
+    NormalFlagExtension (X := TopCat.of Lift) (P := TopCat.of remaining) (I := Idx)
+      deckFull trueGood carrier cDim entry :=
+  normalExtendFlags (X := TopCat.of Lift) (P := TopCat.of remaining) (I := Idx)
+    deckFull trueGood foot cDim prim carrier nr entry
+    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S)
+    (fullFlip_squared full μ) (fullFlip_free full μ) off
+
+attribute [local irreducible] normalRoomFlags
+local notation "flagData" => normalRoomFlags (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S
+
 def fullRoom_edges (j : Idx) (ij : i≤j) : Comparison
     (upperEdge deckFull trueGood carrier entry ij) (lowerEdge deckFull trueGood carrier entry ij) :=
-  CostalkFlagProducts.edge (X := TopCat.of Lift) (P := TopCat.of remaining) (I := Idx)
-    deckFull trueGood foot cDim prim carrier nr entry
-    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S)
-    (fullFlip_squared full μ) (fullFlip_free full μ) off i j ij
+  (flagData).edges i j ij
 
 include S in
 def fullEnergyNormalFiltration : (r : ℕ) → Stage deckFull trueGood carrier r (cDim+r) (parity r) :=
-  filtration (X := TopCat.of Lift) (M := TopCat.of remaining) (I := Idx) (c := cDim)
-    deckFull trueGood carrier (fullFlip_squared full μ) (fullFlip_free full μ) entry
-    (fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S) off
+  (flagData).stages
 
 end
 
