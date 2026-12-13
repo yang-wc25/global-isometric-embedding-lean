@@ -78545,7 +78545,7 @@ theorem exists_registered_rotating_home
     mat.registered_slow_residuals j l h hp φ wave pos registered g v op target sub scale
       geo hcG hg le paid.1 paid.2.1 (registeredPaidLower rows.1) (registeredPaidLower rows.2)
   let J₀ := H*(L/(v:ℝ)) + 2/(v:ℝ)^2*(‖axis‖*L) + |(1/2:ℝ)| * (t*seed)
-  let cost := A*(|μ|*L) + D₀*J₀
+  let cost := A*(|μ| * L) + D₀*J₀
   let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
     (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * ‖mat.frequency‖)*((wave l)⁻¹*cost)
   have same : fee = (v:ℝ)⁻¹*cost + (2:ℝ)^g*(2/(v:ℝ)^2)*‖mat.frequency‖*cost := by
@@ -78735,12 +78735,12 @@ theorem exists_registered_rotating_window
     simp [freq,m,Finsupp.support_single l hp.ne',hp.ne',div_self pos.ne',abs_of_pos hp',
       abs_of_pos hp,abs_of_pos (inv_pos.mpr pos)]
       <;> field_simp [pos.ne',hp'.ne'] <;> ring
-  have charge : H*(L/(v:ℝ)) + (2:ℝ)^(g+1)*freq*(‖read‖*L) + |(1/2:ℝ)|*(t*seed) ≤ J₀ := by
+  have charge : H*(L/(v:ℝ)) + (2:ℝ)^(g+1)*freq*(‖read‖*L) + |(1/2:ℝ)| * (t*seed) ≤ J₀ := by
     rw [frequency]
     exact le_of_eq (by dsimp only [J₀,axis]; ring)
   have error₁ := residual.1.increase charge
   have error₂ := residual.2.increase charge
-  let cost := A*(|μ|*L) + D₀*J₀
+  let cost := A*(|μ| * L) + D₀*J₀
   let fee := (v:ℝ)⁻¹*cost + (2:ℝ)^g*
     (∑ k ∈ m.support, |(m k:ℝ)*(wave l/wave k)| * p)*((wave l)⁻¹*cost)
   have same : fee = (v:ℝ)⁻¹*cost + (2:ℝ)^g*(2/(v:ℝ)^2)*p*cost := by
