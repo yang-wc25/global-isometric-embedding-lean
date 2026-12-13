@@ -76515,6 +76515,162 @@ theorem RegisteredSplitStage.observed_split_return
 
 #print axioms RegisteredSplitStage.observed_split_return
 
+section MixedSlotWindows
+
+variable (shape : Cut → Row → Word)
+local notation "baseAt" => mixedGridWord L (G).labels (G).origin shape
+local notation "maskAt" => (fun a : Index => fun y : X =>
+  (G).partition (cell a) ((site.chart (baseAt a).source).symm y))
+local notation "entryAt" => (fun a : Index =>
+  (baseAt a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
+    ((Q).mask i.castSucc) ((book).2 0) ((book).2 1) ((book).2 2) τ)
+local notation "entryOrder" => (grade i.castSucc+3+indexDepth)
+
+set_option maxHeartbeats 32000000 in
+/-- Read a mixed mode on its own actual folded body. The mask supplies
+both exterior vanishing and the physical return to its partition support.
+The whole velocity pair is purchased with the preselected slot rate. -/
+theorem RegisteredSplitStage.mixed_window_rows
+    (blank : ∀ a, many a → (R i.castSucc).words j β basis
+      ({(baseAt a).blank with seed := 1} : Word) (site.chart (baseAt a).source)
+      site.G site.slope site.amplitude entryOrder)
+    (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
+    (inside : ∀ a, many a → (site.chart (baseAt a).source).symm '' (baseAt a).outerBody ⊆
+      site.window (baseAt a).source)
+    (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
+    (rows : ∀ a, many a →
+      let D₀ := entryAt a
+      let e := site.chart D₀.source
+      let T := tab D₀.source
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
+      ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed*(slot).value site.amplitude site.δ 0 1 ∧
+        ∀ N ≤ grade i.castSucc+2, ∀ v : Pos,
+          let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)))^N*f
+          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
+          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee) :
+    ∀ a, many a →
+      let D₀ := entryAt a
+      let e := site.chart D₀.source
+      let T := tab D₀.source
+      (IsOpen D₀.domain ∧ D₀.body ⊆ D₀.samples ∧ D₀.samples ⊆ D₀.domain ∧
+       D₀.domain ⊆ e.target ∧ e.symm '' D₀.body ⊆ site.window D₀.source) ∧
+      (tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body) ∧
+      (e.symm '' D₀.body ⊆ tsupport ((G).partition (cell a))) ∧
+      ∃ x f, (x = coarse ∨ x = fine) ∧ 0 ≤ f ∧
+       f ≤ (sourceFee).value site.amplitude site.δ τ i.val*(slot).value site.amplitude site.δ 0 1 ∧
+       ∀ N ≤ grade i.castSucc+2, ∀ v : Pos,
+          let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^x)))^N*f
+          ForcingJet N v D₀.domain D₀.samples (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).1) fee ∧
+          ForcingJet N v D₀.domain D₀.samples (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).2) fee := by
+  intro a ha D₀ e T
+  have geom := blank a ha
+  have placed : D₀.body ⊆ D₀.outerBody := by
+    apply mixedWordBody_subset D₀.forcing geom.compact.isClosed
+    intro y hy outside
+    have dead : maskAt a y = 0 :=
+      (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (outer a ha ⟨hy,h⟩))).eq_of_nhds
+    change ((baseAt a).withFoldedSource j L U V Z i.castSucc (maskAt a)).forcing.1 y = 0 ∧
+      ((baseAt a).withFoldedSource j L U V Z i.castSucc (maskAt a)).forcing.2 y = 0
+    simp only [MixedIntegerWord.withFoldedSource,quarticFoldedSourceRows,dead,zero_smul,and_self]
+  have target : D₀.body ⊆ e.target :=
+    placed.trans (geom.sampledBody.trans (geom.sample.trans geom.inChart))
+  obtain ⟨carried,f,nn,bound,read⟩ := rows a ha
+  refine ⟨⟨geom.openDomain,placed.trans geom.sampledBody,geom.sample,geom.inChart,
+    (Set.image_mono placed).trans (inside a ha)⟩,carried,?_,D₀.exponent,f,bands a ha,nn,?_,read⟩
+  · exact mixedFoldedBody_subset_partition (baseAt a) j L U V Z i.castSucc
+      (G).partition (cell a) (maskAt a) (fun _ _ h => h) target
+  · rw [prepaidGridBook_stage (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+        j β basis m d R Q (nativeGridCountRate «ι» n) i.castSucc]
+    exact bound
+
+#print axioms RegisteredSplitStage.mixed_window_rows
+
+
+set_option maxHeartbeats 54000000 in
+/-- Join local singleton readings to the purchased mixed modes. Only
+the singleton slots require an additional choice of observing windows. -/
+theorem RegisteredSplitStage.observed_from_mixed_slots
+    (blank : ∀ a, many a → (R i.castSucc).words j β basis
+      ({(baseAt a).blank with seed := 1} : Word) (site.chart (baseAt a).source)
+      site.G site.slope site.amplitude entryOrder)
+    (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
+    (inside : ∀ a, many a → (site.chart (baseAt a).source).symm '' (baseAt a).outerBody ⊆
+      site.window (baseAt a).source)
+    (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
+    (rows : ∀ a, many a →
+      let D₀ := entryAt a
+      let e := site.chart D₀.source
+      let T := tab D₀.source
+      tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
+      ∃ f : ℝ, 0 ≤ f ∧ f ≤ D₀.seed*(slot).value site.amplitude site.δ 0 1 ∧
+        ∀ N ≤ grade i.castSucc+2, ∀ v : Pos,
+          let fee := (max 1 ((v:ℝ)/Real.sqrt (site.amplitude^D₀.exponent)))^N*f
+          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
+          ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee)
+    (cover : MixedPrimaryCover L U)
+    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave G cover)
+    (overlap : ∀ x, ((G).partition.fintsupport x).card ≤ Fintype.card «ι» * 2^n)
+    (charged : cover.countRate ≤ (Q).primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ ((Q).primaryCount.loss:ℝ)*τ)
+    (k : Fin 3) (later : i.castSucc < k) (y : ℝ) (kind : y = coarse ∨ y = fine)
+    (b : «ι») (z : X) (hz : z ∈ site.obs b)
+    (source : Index → «ι») (domain samples body : Index → Set X)
+    (geometry : ∀ a, single a → IsOpen (domain a) ∧ body a ⊆ samples a ∧ samples a ⊆ domain a ∧
+      domain a ⊆ (site.chart (source a)).target ∧ (site.chart (source a)).symm '' body a ⊆ site.window (source a))
+    (support : ∀ a, single a → tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆
+      (site.chart (source a)).symm '' body a)
+    (count rate : ForcingSeedRate) (cells : Finset Cut)
+    (placed : ∀ a, single a → (site.chart b).symm z ∈ (site.chart (source a)).symm '' body a → cell a ∈ cells)
+    (cellPrice : count.Pays site.amplitude site.δ τ 0 ((∑ c ∈ cells, 8*((G).palette c).card:ℕ):ℝ)) :
+    let N := order k
+    let v : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let jets := fun (a : Index) (amount : ℝ) =>
+      let e := site.chart (source a)
+      ForcingJet N v (domain a) (samples a)
+        (fun x => (fullIntegerVelocityOperators (tab (source a)) e x (some a)).1) amount ∧
+      ForcingJet N v (domain a) (samples a)
+        (fun x => (fullIntegerVelocityOperators (tab (source a)) e x (some a)).2) amount
+    (∀ a, single a → ∃ f, jets a f ∧ rate.Pays site.amplitude site.δ τ (i.val+1) f) →
+    let combined := (count.times rate).plus mixedFee
+    (L).observedVelocityWindow Out b N v
+      ((rawCost.mean i).plus ((ForcingSeedRate.fixed ((Q).chart i)).times combined)) τ (i.val+1) z := by
+
+  intro N v jets singleRows
+  have purchased := RegisteredSplitStage.mixed_window_rows j β basis site phase wave r m rawRates rawCost
+    A shape blank outer inside bands rows
+  let origin := fun a : Index => if single a then source a else (entryAt a).source
+  let region := fun a : Index => if single a then domain a else (entryAt a).domain
+  let seen := fun a : Index => if single a then samples a else (entryAt a).samples
+  let body₀ := fun a : Index => if single a then body a else (entryAt a).body
+  have split (a : Index) : ¬ single a ↔ many a := by
+    change ¬ (label a).support.card ≤ 1 ↔ 2 ≤ (label a).support.card
+    omega
+  refine RegisteredSplitStage.observed_split_return j β basis site phase wave r m rawRates rawCost
+    A cover rooms overlap charged loss k later y kind b z hz origin region seen body₀
+    ?_ ?_ ?_ count rate cells ?_ cellPrice ?_ ?_
+  · intro a
+    by_cases h : single a
+    · simpa only [origin,region,seen,body₀,if_pos h] using geometry a h
+    · simpa only [origin,region,seen,body₀,if_neg h] using (purchased a ((split a).mp h)).1
+  · intro a
+    by_cases h : single a
+    · simpa only [origin,body₀,if_pos h] using support a h
+    · simpa only [origin,body₀,if_neg h] using (purchased a ((split a).mp h)).2.1
+  · intro a h
+    simpa only [origin,body₀,if_neg ((split a).mpr h)] using (purchased a h).2.2.1
+  · intro a h
+    simpa only [origin,body₀,if_pos h] using placed a h
+  · intro a h
+    simpa only [jets,origin,region,seen,if_pos h] using singleRows a h
+  · intro a h
+    obtain ⟨x,f,band,nn,paid,read⟩ := (purchased a h).2.2.2
+    refine ⟨x,f,band,nn,paid,?_⟩
+    simpa only [origin,region,seen,if_neg ((split a).mpr h)] using
+      read N (quarticFeedback_earlier_order m d i.castSucc k later) v
+
+#print axioms RegisteredSplitStage.observed_from_mixed_slots
+end MixedSlotWindows
+
 
 
 /-- The harmonic count has just one primary loss. If a slow harmonic row
