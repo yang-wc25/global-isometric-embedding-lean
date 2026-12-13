@@ -7,6 +7,8 @@ mark and tested stress. Choosing the lifts on operator space makes every
 group coordinate constant along each fixed zeroth-reading fiber. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxHeartbeats 120000
@@ -67,13 +69,36 @@ private theorem pullOperatorSelection {Z O K X J : Type*}
   · exact fun w hw => groups (read w) hw.2
 
 
-private local instance rawOperatorGroup {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] : NormedAddCommGroup (X →L[ℝ] (X →L[ℝ] Y)) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] Y)
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance rawOperatorSpace {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] : NormedSpace ℝ (X →L[ℝ] (X →L[ℝ] Y)) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] Y)
+private abbrev rawOperatorGroup {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
+private abbrev rawOperatorSpace {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
+attribute [local instance 2300] rawOperatorGroup rawOperatorSpace
+
+section RawTransfer
+variable {X K J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+local notation "Out" => CubicKernelCoordinates (Module.Dual ℝ K)
+local notation "Coord" => CubicKernelCoordinates K
+local notation "decode" => (cubicKernelCoordinatesEquiv K).symm
+
+private def rawPencilRows (sign : ℝ) (plane : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
+    (T : X →L[ℝ] X →L[ℝ] Out) (v : Coord)
+    (u : J → X) (r : J → Fin 2 → X) (l : J → Fin 96 → Coord) : Prop :=
+  LinearIndependent ℝ (fun i : J × Fin 96 => l i.1 i.2) ∧
+    ∀ j,u j ∈ plane ∧ pivot.read (u j) = 1 ∧
+      0 < sign * (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (T (u j) (u j)) (decode v) ∧
+      finrank ℝ (T (u j)).ker = 96 ∧ (∀ i,r j i ∈ (T (u j)).ker) ∧
+      ∃ b : Basis (Fin 96) ℝ (signedLeftReading (K := K) (T (u j))).ker,
+        ∀ i,(b i : K) = decode (l j i)
+
+end RawTransfer
 
 section RawSelection
 universe u
@@ -106,24 +131,15 @@ private theorem selectOnRawPencil
         ∀ i,l j c i=Kenc ((F.mark j).leftVector i)) ∧
       (∀ j,ContDiffOn ℝ ∞ (u j) V ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) V) ∧
         ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
-      ∀ w∈V,LinearIndependent ℝ (fun i : G×Fin 96 => l i.1 w i.2) ∧
-        ∀ j,u j w∈«D» ∧ pivot.read (u j w)=1 ∧
-          0<sign*((DualEnc).symm (A w.1 (u j w) (u j w))) ((Kenc).symm w.2) ∧
-          finrank ℝ (A w.1 (u j w)).ker=96 ∧ (∀ i,r j w i∈(A w.1 (u j w)).ker) ∧
-          ∃ b : Basis (Fin 96) ℝ (signedLeftReading (A w.1 (u j w))).ker,
-            ∀ i,(b i : C.ker)=(Kenc).symm (l j w i) := by
+      ∀ w∈V,rawPencilRows (K := ↥C.ker) sign «D» pivot (A w.1) w.2
+        (fun j => u j w) (fun j => r j w) (fun j => l j w) := by
   let OpSpace := X →L[ℝ] (X →L[ℝ] Y)
   have data := RegularSignedGroupFamily.signed_neighborhood (W := W) (C := C)
     (Z := OpSpace) F square id Op univ isOpen_univ (mem_univ _) contDiffOn_id rfl
   exact pullOperatorSelection (J := G) A z U op hz sm atCenter (Kenc τ)
     (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
     (fun j i => Kenc ((F.mark j).leftVector i))
-    (fun T v u r l => LinearIndependent ℝ (fun i : G×Fin 96 => l i.1 i.2) ∧
-      ∀ j,u j∈«D» ∧ pivot.read (u j)=1 ∧
-        0<sign*((DualEnc).symm (T (u j) (u j))) ((Kenc).symm v) ∧
-        finrank ℝ (T (u j)).ker=96 ∧ (∀ i,r j i∈(T (u j)).ker) ∧
-        ∃ b : Basis (Fin 96) ℝ (signedLeftReading (K := ↥C.ker) (T (u j))).ker,
-          ∀ i,(b i : C.ker)=(Kenc).symm (l j i)) data
+    (rawPencilRows (K := ↥C.ker) sign «D» pivot) data
 
 end RawSelection
 
@@ -162,6 +178,44 @@ private theorem rawRowTransfer {X : Type*} [AddCommGroup X] [Module ℝ X]
     c,fun i => (hc i).trans (congrArg e (repr i))⟩
 
 end RawLeft
+
+section RawTransport
+variable {X K J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+local notation "Out" => CubicKernelCoordinates (Module.Dual ℝ K)
+local notation "Coord" => CubicKernelCoordinates K
+local notation "decode" => (cubicKernelCoordinatesEquiv K).symm
+
+-- Transfer all rows before specializing either stress space to a bundle fiber.
+private theorem rawTransportRows {B N : Type*} [AddCommGroup B] [Module ℝ B]
+    [AddCommGroup N] [Module ℝ N] (e : K ≃ₗ[ℝ] B) (native : B ≃ₗ[ℝ] N)
+    (left : X → B →ₗ[ℝ] Module.Dual ℝ X) (right : X → Submodule ℝ X)
+    (sq : X → ℝ) (T : X →L[ℝ] X →L[ℝ] Out) (v : Coord)
+    (sign : ℝ) (plane : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ)
+    (u : J → X) (r : J → Fin 2 → X) (l : J → Fin 96 → Coord)
+    (actual : ∀ x, (T x).ker = right x ∧
+      ∀ y Q,(cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (T x y) Q = left x (e Q) y)
+    (diag : ∀ x,left x (e (decode v)) x = sq x)
+    (rows : rawPencilRows (K := K) sign plane pivot T v u r l) :
+    LinearIndependent ℝ (fun i : J × Fin 96 => native (e (decode (l i.1 i.2)))) ∧
+      ∀ j,u j ∈ plane ∧ pivot.read (u j) = 1 ∧ 0 < sign * sq (u j) ∧
+        finrank ℝ (right (u j)) = 96 ∧ (∀ i,r j i ∈ right (u j)) ∧
+        ∃ b : Basis (Fin 96) ℝ (left (u j)).ker,∀ i,(b i : B) = e (decode (l j i)) := by
+  obtain ⟨ind,allRows⟩ := rows
+  let fwd := (decode).trans (e.trans native)
+  refine ⟨ind.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective),?_⟩
+  intro j
+  obtain ⟨inPlane,unit,positive,corank,mem,basis,repr⟩ := allRows j
+  obtain ⟨kerEq,eval⟩ := actual (u j)
+  have tr := rawRowTransfer e (signedLeftReading (K := K) (T (u j))) (left (u j))
+    (u j) (decode v) sign (sq (u j)) (fun i => decode (l j i)) eval (diag (u j)) positive basis repr
+  refine ⟨inPlane,unit,tr.1,?_,?_,tr.2⟩
+  · rw [←kerEq]
+    exact corank
+  · rw [←kerEq]
+    exact mem
+
+end RawTransport
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -286,6 +340,53 @@ def MaterialKernelPatch.rawSchurGroupAt (q : Parameter) (a : ChartSpace) (ha : (
       finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
       ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=e (enc.symm (l j i))
 
+-- Only the polarization identity involves the physical tensor and the chart.
+private theorem MaterialKernelPatch.rawIntrinsicPolar
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) :
+    let s := MarkAt p x
+    let k := sprayMark ord (μ x)
+    let C' := AtCompression p x hx imm
+    let W' := Forms b P s
+    let native := P.intrinsicStressAtMark b p x hx imm
+    let cot := P.cotangentReindex s (P.within_support (materialRawDecode (n := n) p,x) hx)
+    ∀ Q u v,pencilAt W' C' u v Q=HeldPencil.bilinear
+      (Stress.referenceNormalSprayStressQuadratic IM M k.1) (native Q).val (cot u) (cot v) := by
+  intro s k C' W' native cot Q u v
+  let σ := Stress.referenceNormalSprayStressQuadratic IM M k.1
+  exact (P.toOriginalForm_apply b s
+    (P.within_support (materialRawDecode (n := n) p,x) hx) Q.val u v).trans
+    (congrArg (fun t => HeldPencil.bilinear σ t (cot u) (cot v))
+      (P.nativeStressAtMark_eq_tensor b p x hx imm Q).symm)
+
+private theorem MaterialKernelPatch.rawSchurFromRows
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) :
+    let C₀ := AtCompression q a ha imm
+    let C' := AtCompression p x hx imm
+    let W' := Forms b P (MarkAt p x)
+    let e := P.varyingStressEquiv b q a ha p x hx imm
+    ∀ (T : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
+      (v : CubicKernelCoordinates C₀.ker) (sign : ℝ) (plane : Submodule ℝ Cov)
+      (pivot : CubicWitnessPivot Cov ℝ) (u : G → Cov) (r : G → Fin 2 → Cov)
+      (l : G → Fin 96 → CubicKernelCoordinates C₀.ker),
+      (∀ t,(T t).ker=rightAt W' C' t ∧
+        ∀ y Q,(cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)).symm (T t y) Q =
+          pencilAt W' C' t y (e Q)) →
+      rawPencilRows (K := ↥C₀.ker) sign plane pivot T v u r l →
+      P.rawSchurGroupAt b q a ha p x hx imm v sign plane pivot u r l := by
+  intro C₀ C' W' e T v sign plane pivot u r l actual rows
+  unfold MaterialKernelPatch.rawSchurGroupAt
+  intro s k _ _ _ enc native cot
+  let σ := Stress.referenceNormalSprayStressQuadratic IM M k.1
+  let Q := e (enc.symm v)
+  have polar := P.rawIntrinsicPolar b p x hx imm
+  have tr := rawTransportRows e native (fun t => (kernelForm W' C').flip t)
+    (rightAt W' C') (fun t => σ (native Q).val (cot t)) T v sign plane pivot u r l actual
+    (fun t => (polar Q t t).trans (HeldPencil.bilinear_diagonal σ (native Q).val (cot t))) rows
+  exact ⟨tr.1,polar,tr.2⟩
+
 /-- The implicit-function selection is made on the space of pencil
 operators before composition with the actual raw and material map.
 This gives equality along zeroth-value fibers of every continued row,
@@ -336,33 +437,9 @@ theorem MaterialKernelPatch.raw_signed_group_window
   · exact fun p p' x hp hp' same v => fiber (p,x) hp (p',x) hp' (fixed p p' x hp hp' same) v
   · intro w hw
     have hx : w.1∈P.rawSource := (hsub hw).1
-    refine ⟨hx,?_⟩
-    as_aux_lemma =>
-      unfold MaterialKernelPatch.rawSchurGroupAt
-      intro s k C' W' e enc' native cot
-      let σ := Stress.referenceNormalSprayStressQuadratic IM M k.1
-      have polar (Q : C'.ker) (u v : Cov) :
-          pencilAt W' C' u v Q = HeldPencil.bilinear σ (native Q).val (cot u) (cot v) :=
-        (P.toOriginalForm_apply b s
-          (P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hx) Q.val u v).trans
-          (congrArg (fun t => HeldPencil.bilinear σ t (cot u) (cot v))
-            (P.nativeStressAtMark_eq_tensor b w.1.1 w.1.2 hx imm Q).symm)
-      obtain ⟨ind,rows⟩ := groups w hw
-      let fwd := enc.symm.trans (e.trans native)
-      have indNative := ind.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective)
-      refine ⟨indNative,polar,?_⟩
-      intro j
-      obtain ⟨inPlane,unit,positive,corank,right,basis,repr⟩ := rows j
-      let u' := u j w
-      let T := A w.1 u'
-      obtain ⟨kerEq,eval⟩ := actual w.1.1 w.1.2 hx u'
-      let Q := e (enc.symm w.2)
-      have sq := (polar Q u' u').trans (HeldPencil.bilinear_diagonal σ (native Q).val (cot u'))
-      have tr := rawRowTransfer e (signedLeftReading (K := ↥C₀.ker) T)
-        ((kernelForm W' C').flip u') u' (enc.symm w.2) sign
-        (σ (native Q).val (cot u')) (fun i => enc.symm (l j w i))
-        eval sq positive basis repr
-      exact ⟨inPlane,unit,tr.1,kerEq ▸ corank,fun i => kerEq ▸ right i,tr.2⟩
+    exact ⟨hx,P.rawSchurFromRows b q a ha w.1.1 w.1.2 hx imm (A w.1) w.2 sign plane pivot
+      (fun j => u j w) (fun j => r j w) (fun j => l j w)
+      (actual w.1.1 w.1.2 hx) (groups w hw)⟩
 
 end MaterialPatchProofs
 
