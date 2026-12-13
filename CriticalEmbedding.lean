@@ -48114,6 +48114,483 @@ set_option maxHeartbeats 12000000
 set_option synthInstance.maxHeartbeats 420000
 set_option maxRecDepth 18000
 
+section RegisteredSignedSectionPrices
+open scoped TensorProduct InnerProductSpace Matrix ComplexOrder Matrix.Norms.Elementwise ComplexConjugate LineDeriv
+open Matrix Filter GlobalEmbedding.Paper.SymmetricSquareNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+/-- The signed bank supplies rank on the entire sheet. The inverse
+therefore costs no power of the amplitude. The solve on that same
+sheet loses just η, independently of the derivative order. -/
+theorem registered_signed_section_prices
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {radius : ℝ}
+    (rooms : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
+    (part : ReachedGaussianPartition rooms)
+    (trace : ∀ p, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (rooms p) true) :
+    ∃ Ksec Kang : ℝ, 0 ≤ Ksec ∧ 0 ≤ Kang ∧
+    ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : nativeRadialBodies (ordinaryBody (owner i.val)) ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      let field := P.original j
+      let addr := (c,field.offset c + P.samplingRadius • t.val)
+      let ξ := field.frequency addr
+      let β := field.angular.right addr
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        ξ β (field.angular.left addr)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+      (∀ T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ X,
+        T = mixedStressRangeSection N₁.stress (N₁.row c) ξ →
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+          (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) T ≤ Ksec) ∧
+      ∀ a η : ℝ, 0 < a → a ≤ 1 → 0 ≤ η →
+      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * a^η)
+      (1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹) ≤
+        Kang*a^(-η) := by
+  classical
+  have select (i : ↥part.labels) (j : Fin (rooms i.val).packet.count) :=
+    registered_section_on_sheet (rooms i.val).packet j
+      (isCompact_closedBall (rooms i.val).center (part.width i.val))
+      (fun _ hz => (rooms i.val).subset ((part.buffer i.val).2 hz).1)
+      ((rooms i.val).compact j)
+      (fun c hc t => (trace i.val).sheet_kernel_dimension (anchors:=fullBank) (q:=parameter) j c
+        ((rooms i.val).subset ((part.buffer i.val).2 hc).1) t)
+  choose cap positive uniform using select
+  obtain ⟨Kang,nK,angular⟩ := ReachedGaussianPartition.registered_leading_gap_price
+    (site:=site) (owner:=owner) (tensor:=j₀) (met:=met) (Host:=fun i => momentCore i)
+    (law:=fun i => nativeRadialLaws (ordinaryLaw i))
+    (body:=fun i => nativeRadialBodies (ordinaryBody i)) (rad:=radius) rooms part
+  have nn (i : ↥part.labels) : 0 ≤ ∑ j, cap i j :=
+    Finset.sum_nonneg fun j _ => (positive i j).le
+  refine ⟨∑ i, ∑ j, cap i j,Kang,Finset.sum_nonneg (fun i _ => nn i),nK,?_⟩
+  intro i j c hc t P N₁ field addr ξ β pair W
+  constructor
+  · intro T hT
+    rw [hT]
+    have row : cap i j ≤ ∑ k, cap i k :=
+      Finset.single_le_sum (fun k _ => (positive i k).le) (Finset.mem_univ j)
+    have all : (∑ k, cap i k) ≤ ∑ l, ∑ k, cap l k :=
+      Finset.single_le_sum (fun l _ => nn l) (Finset.mem_univ i)
+    exact (uniform i j c hc t).trans (row.trans all)
+  intro a η ha small ep gap
+  simpa only [zero_add,neg_mul,one_mul] using angular i j c hc t a 0 η ha small le_rfl ep
+
+#print axioms registered_signed_section_prices
+
+private theorem registered_first_order_slots (J : ℕ) :
+    ∃ out : Finset (ℕ × ℕ), ∃ C : ℝ, 0 ≤ C ∧
+    ∀ A : SchwartzMap X ℂ, ∀ l ∈ Finset.range (J+2), ∀ i : Fin n,
+      let cost := C*(out.sup (schwartzSeminormFamily ℂ X ℂ)) A
+      SchwartzMap.seminorm ℂ 0 l (∂_{EuclideanSpace.single i (1:ℝ)} A) ≤ cost ∧
+      SchwartzMap.seminorm ℂ 0 l (SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A) ≤ cost := by
+  classical
+  let p := (Finset.Iic (0,J+1)).sup (schwartzSeminormFamily ℂ X ℂ)
+  have hp : Continuous p := Seminorm.continuous_finsetSup fun i _ =>
+    (schwartz_withSeminorms ℂ X ℂ).continuous_seminorm i
+  let op := fun (b : Bool) (i : Fin n) =>
+    if b then lineDerivOpCLM ℂ (SchwartzMap X ℂ) (EuclideanSpace.single i (1:ℝ))
+    else SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ))
+  let q := (Finset.univ : Finset (Bool × Fin n)).sup
+    (fun a => p.comp (op a.1 a.2).toLinearMap)
+  have hq : Continuous q := Seminorm.continuous_finsetSup fun a _ => hp.comp (op a.1 a.2).continuous
+  obtain ⟨out,C,_,bound⟩ := Seminorm.bound_of_continuous (schwartz_withSeminorms ℂ X ℂ) q hq
+  refine ⟨out,C,C.property,?_⟩
+  intro A l hl i cost
+  have hi : (0,l) ∈ Finset.Iic (0,J+1) := Finset.mem_Iic.mpr
+    ⟨le_rfl,Nat.le_of_lt_succ (Finset.mem_range.mp hl)⟩
+  have each (b : Bool) : SchwartzMap.seminorm ℂ 0 l (op b i A) ≤ cost := by
+    have step : p (op b i A) ≤ q A :=
+      Seminorm.le_finset_sup_apply (p:=fun a : Bool × Fin n => p.comp (op a.1 a.2).toLinearMap)
+        (i:=(b,i)) (Finset.mem_univ _)
+    exact (Seminorm.le_finset_sup_apply (p:=schwartzSeminormFamily ℂ X ℂ)
+      (x:=op b i A) hi).trans (step.trans (bound A))
+  exact ⟨each true,each false⟩
+
+private theorem registered_frozen_row_fee {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (x f : Fin n → K →L[ℝ] ℂ) (A : SchwartzMap X ℂ) (l : ℕ) {C cost : ℝ}
+    (nc : 0 ≤ C) (hx : ∀ i, ‖x i‖ ≤ C) (hf : ∀ i, ‖f i‖ ≤ C)
+    (bounds : ∀ i : Fin n,
+      SchwartzMap.seminorm ℂ 0 l (∂_{EuclideanSpace.single i (1:ℝ)} A) ≤ cost ∧
+      SchwartzMap.seminorm ℂ 0 l (SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A) ≤ cost) :
+    SchwartzMap.seminorm ℝ 0 l (registeredProfileRow 2 x f A) ≤
+      ((1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*C)*cost := by
+  let attach := fun (L : K →L[ℝ] ℂ) =>
+    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L)
+  let p : Seminorm ℂ (SchwartzMap X (K →L[ℝ] ℂ)) := SchwartzMap.seminorm ℂ 0 l
+  have sum (g : Fin n → K →L[ℝ] ℂ) (hg : ∀ i, ‖g i‖ ≤ C)
+      (u : Fin n → SchwartzMap X ℂ) (hu : ∀ i, SchwartzMap.seminorm ℂ 0 l (u i) ≤ cost) :
+      p (∑ i, attach (g i) (u i)) ≤ (n:ℝ)*(C*cost) := by
+    apply (Finset.map_sum_le_sum p _ _).trans
+    calc
+      _ ≤ ∑ _i : Fin n, C*cost := by
+        apply Finset.sum_le_sum
+        intro i _
+        let L := ((ContinuousLinearMap.id ℂ ℂ).smulRight (g i)).restrictScalars ℝ
+        have op : ‖L‖ ≤ C := by
+          apply ContinuousLinearMap.opNorm_le_bound _ nc
+          intro z
+          change ‖z • g i‖ ≤ C*‖z‖
+          rw [norm_smul,mul_comm]
+          exact mul_le_mul_of_nonneg_right (hg i) (norm_nonneg _)
+        exact (schwartz_seminorm_postcompCLM_le L (u i) 0 l).trans
+          (mul_le_mul op (hu i) (apply_nonneg _ _) nc)
+      _ = _ := by rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have dx := sum x hx (fun i => ∂_{EuclideanSpace.single i (1:ℝ)} A) (fun i => (bounds i).1)
+  have pos := sum f hf (fun i => SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A)
+    (fun i => (bounds i).2)
+  change p (registeredProfileRow 2 x f A) ≤ _
+  unfold registeredProfileRow
+  apply (map_sub_le_add p _ _).trans
+  rw [map_smul_eq_mul]
+  exact (add_le_add dx (mul_le_mul_of_nonneg_left pos (norm_nonneg _))).trans_eq (by ring)
+
+/-- Bound the whole ambient covector rows before restricting their
+domains. This avoids transporting norms between varying kernel spaces. -/
+private theorem registered_sheet_columns
+    {site : Site} {o : L} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {Host : Type*}
+    {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=h) site o tensor metric law body rad x)
+    (j : Fin R.packet.count) {Z : Set X} (compact : IsCompact Z) (inside : Z ⊆ R.packet.window) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ c ∈ Z, ∀ t : body (R.packet.sheet j) (R.packet.arity j),
+      let P := R.packet
+      let N₁ := R.normal
+      let field := P.original j
+      let addr := (c,field.offset c + P.samplingRadius • t.val)
+      let ξ := field.frequency addr
+      let β := field.angular.right addr
+      let cols := registeredProfileColumns N₁.stress (N₁.metric c) P.basis (N₁.row c)
+        (fderiv ℝ N₁.row c) ξ β
+      (∀ i, ‖cols.1 i‖ ≤ C) ∧ (∀ i, ‖cols.2 i‖ ≤ C) := by
+  classical
+  let N₁ := R.normal
+  let P := R.packet
+  let field := P.original j
+  let Ω := Z ×ˢ body (P.sheet j) (P.arity j)
+  let A := X × NativeMarkSource 96 (P.arity j)
+  let point := fun p : A => (p.1,field.offset p.1 + P.samplingRadius • p.2)
+  have center : MapsTo Prod.fst Ω P.window := fun _ hp => inside hp.1
+  have domain : MapsTo Prod.fst Ω N₁.domain := fun _ hp => P.inDomain (inside hp.1)
+  have off : ContDiffOn ℝ ∞ (fun p : A => field.offset p.1) Ω :=
+    field.offsetSmooth.comp contDiffOn_fst center
+  have angle : ContDiffOn ℝ ∞ point Ω :=
+    contDiffOn_fst.prodMk (off.add (contDiffOn_snd.const_smul P.samplingRadius))
+  have lands : MapsTo point Ω field.angular.guard :=
+    fun p hp => field.inside p.1 (inside hp.1) ⟨p.2,hp.2⟩
+  let op := contractionKernelCovectorOperator N₁.stress.toLinearMap
+  let B := fun (u : Fin 2) (p : A) => op (field.angular.right (point p) u)
+  have reg (u) : ContDiffOn ℝ ∞ (B u) Ω :=
+    op.contDiff.comp_contDiffOn ((field.angular.smoothRight u).comp angle lands)
+  let rin := fun p : A => metricRowRightInverse (N₁.metric p.1) (N₁.row p.1)
+  have inv : ContDiffOn ℝ ∞ rin Ω :=
+    (contMDiffOn_metricRowRightInverse N₁.metric N₁.row N₁.metricSmooth.contMDiffOn
+      N₁.rowSmooth.contMDiffOn N₁.positive N₁.onto).contDiffOn.comp contDiffOn_fst domain
+  have jet : ContDiffOn ℝ ∞ (fun p : A => fderiv ℝ N₁.row p.1) Ω :=
+    (N₁.rowSmooth.fderiv_of_isOpen N₁.openDomain (by simp)).comp contDiffOn_fst domain
+  let xx := fun (u : Fin 2) (i : Fin n) (p : A) =>
+    (P.basis.coord i).toContinuousLinearMap.comp (B u p)
+  let ff := fun (u : Fin 2) (i : Fin n) (p : A) =>
+    (((field.frequency (point p)).comp (B u p)).comp (rin p)).comp
+      (fderiv ℝ N₁.row p.1 (P.basis i))
+  have sx (u i) : ContDiffOn ℝ ∞ (xx u i) Ω :=
+    (contDiffOn_const (c:=(P.basis.coord i).toContinuousLinearMap)).clm_comp (reg u)
+  have sf₀ (u i) : ContDiffOn ℝ ∞ (ff u i) Ω :=
+    ((((field.angular.face.comp angle lands).clm_comp (reg u)).clm_comp inv).clm_comp
+      (jet.clm_apply (contDiffOn_const (c:=P.basis i))))
+  let combine := fun (a b : StrongDual ℝ S) => Complex.ofRealCLM.comp a+Complex.I • Complex.ofRealCLM.comp b
+  let left := fun (p : A) (i : Fin n) => combine (xx 0 i p) (xx 1 i p)
+  let right := fun (p : A) (i : Fin n) => combine (ff 0 i p) (ff 1 i p)
+  have rl : ContDiffOn ℝ ∞ left Ω := by
+    apply contDiffOn_pi.mpr
+    intro i
+    exact ((contDiffOn_const (c:=Complex.ofRealCLM)).clm_comp (sx 0 i)).add (((contDiffOn_const (c:=Complex.ofRealCLM)).clm_comp (sx 1 i)).const_smul Complex.I)
+  have rr : ContDiffOn ℝ ∞ right Ω := by
+    apply contDiffOn_pi.mpr
+    intro i
+    exact ((contDiffOn_const (c:=Complex.ofRealCLM)).clm_comp (sf₀ 0 i)).add (((contDiffOn_const (c:=Complex.ofRealCLM)).clm_comp (sf₀ 1 i)).const_smul Complex.I)
+  have cp : IsCompact Ω := compact.prod (R.compact j)
+  obtain ⟨U,hU⟩ := cp.exists_bound_of_continuousOn rl.continuousOn
+  obtain ⟨V,hV⟩ := cp.exists_bound_of_continuousOn rr.continuousOn
+  let C := max |U| |V|
+  have nn : 0 ≤ C := (abs_nonneg U).trans (le_max_left _ _)
+  refine ⟨C,nn,?_⟩
+  intro c hc t P₀ N₀ field₀ addr ξ β cols
+  let p : A := (c,t.val)
+  have hp : p ∈ Ω := ⟨hc,t.property⟩
+  have sub (g : S →L[ℝ] ℂ) (hg : ‖g‖ ≤ C) :
+      ‖g.comp (N₁.row c).ker.subtypeL‖ ≤ C := by
+    apply ContinuousLinearMap.opNorm_le_bound _ nn
+    intro u
+    exact (g.le_opNorm u.val).trans (mul_le_mul_of_nonneg_right hg (norm_nonneg _))
+  constructor
+  · intro i
+    exact sub (left p i) ((norm_le_pi_norm (left p) i).trans
+      ((hU p hp).trans ((le_abs_self U).trans (le_max_left _ _))))
+  · intro i
+    exact sub (right p i) ((norm_le_pi_norm (right p) i).trans
+      ((hV p hp).trans ((le_abs_self V).trans (le_max_right _ _))))
+
+/-- Uniform seminorm estimate for the whole frozen kernel action on
+the varying kernels. The input rectangle depends on the derivative
+order and dimension alone. -/
+theorem registered_signed_action_price (J : ℕ) :
+    ∃ out : Finset (ℕ × ℕ),
+    ∀ {site : Site} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+    {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
+    (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
+    (part : ReachedGaussianPartition rooms),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : body (owner i.val) ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      ∀ A B : SchwartzMap X ℂ, ∀ l ∈ Finset.range (J+2),
+      let p := out.sup (schwartzSeminormFamily ℂ X ℂ)
+      SchwartzMap.seminorm ℝ 0 l (P.ordinaryKernelAction j c t 2 A B) ≤ C*(p A+p B) := by
+  classical
+  obtain ⟨out,D₀,dn,read⟩ := registered_first_order_slots (n:=n) J
+  refine ⟨out,?_⟩
+  intro site owner tensor met Host law body rad rooms part
+  have select (i : ↥part.labels) (j : Fin (rooms i.val).packet.count) :=
+    registered_sheet_columns (rooms i.val) j
+      (isCompact_closedBall (rooms i.val).center (part.width i.val))
+      (fun _ hz => (rooms i.val).subset ((part.buffer i.val).2 hz).1)
+  choose k nk bound using select
+  let K := ∑ i, ∑ j, k i j
+  have nn (i : ↥part.labels) : 0 ≤ ∑ j, k i j := Finset.sum_nonneg fun j _ => nk i j
+  have nK : 0 ≤ K := Finset.sum_nonneg fun i _ => nn i
+  let C := (1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*K
+  have nC : 0 ≤ C := by unfold C; positivity
+  refine ⟨C*D₀,mul_nonneg nC dn,?_⟩
+  intro i j c hc t P N₁ A B l hl p
+  have cost : k i j ≤ K := by
+    have first : k i j ≤ ∑ l, k i l := Finset.single_le_sum (fun l _ => nk i l) (Finset.mem_univ j)
+    exact first.trans (Finset.single_le_sum (fun m _ => nn m) (Finset.mem_univ i))
+  let field := P.original j
+  let addr := (c,field.offset c + P.samplingRadius • t.val)
+  let cols := registeredProfileColumns N₁.stress (N₁.metric c) P.basis (N₁.row c)
+    (fderiv ℝ N₁.row c) (field.frequency addr) (field.angular.right addr)
+  have left (u) : ‖cols.1 u‖ ≤ K := ((bound i j c hc t).1 u).trans cost
+  have right (u) : ‖cols.2 u‖ ≤ K := ((bound i j c hc t).2 u).trans cost
+  let star₀ := fun q : (N₁.row c).ker →L[ℝ] ℂ => Complex.conjCLE.toContinuousLinearMap.comp q
+  have same (q : (N₁.row c).ker →L[ℝ] ℂ) (hq : ‖q‖ ≤ K) : ‖star₀ q‖ ≤ K := by
+    apply ContinuousLinearMap.opNorm_le_bound _ nK
+    intro u
+    change ‖Complex.conjCLE (q u)‖ ≤ _
+    rw [show Complex.conjCLE (q u) = conj (q u) from rfl,Complex.norm_conj]
+    exact (q.le_opNorm u).trans (mul_le_mul_of_nonneg_right hq (norm_nonneg _))
+  have first := registered_frozen_row_fee cols.1 cols.2 A l nK left right (read A l hl)
+  have second := registered_frozen_row_fee (fun i => star₀ (cols.1 i)) (fun i => star₀ (cols.2 i))
+    B l nK (fun i => same _ (left i)) (fun i => same _ (right i)) (read B l hl)
+  change SchwartzMap.seminorm ℝ 0 l (registeredProfileRow 2 cols.1 cols.2 A +
+    registeredProfileRow 2 (fun i => star₀ (cols.1 i)) (fun i => star₀ (cols.2 i)) B) ≤ _
+  apply (map_add_le_add (SchwartzMap.seminorm ℝ 0 l) _ _).trans
+  apply (add_le_add first second).trans_eq
+  change C*(D₀*p A)+C*(D₀*p B) = _
+  ring
+
+#print axioms registered_signed_action_price
+
+private theorem registered_signed_schwartz_cap
+    (out : Finset (ℕ × ℕ)) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (fee : ℕ → ℕ → ℝ) (nn : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ) (A B : SchwartzMap X ℂ)
+    {v w : ℝ} (nw : 0 ≤ w) (cost : v ≤ w)
+    (pay : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l * v * ∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
+    let p := schwartzSeminormFamily ℂ X ℂ
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup p) (input i)
+    (out.sup p) A + (out.sup p) B ≤ (2*∑ i ∈ out, fee i.1 i.2)*w*size := by
+  intro p req size
+  let charge := ∑ i ∈ out, fee i.1 i.2
+  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have nc : 0 ≤ charge := Finset.sum_nonneg fun i _ => nn i.1 i.2
+  have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ charge*w*size := by
+    have cap : fee i.1 i.2 ≤ charge := Finset.single_le_sum (fun j _ => nn j.1 j.2) hi
+    have incl : (ids i.1 i.2).sup p ≤ req.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+    have h₁ := mul_le_mul_of_nonneg_left cost (nn i.1 i.2)
+    exact (pay i.1 i.2).trans (mul_le_mul (h₁.trans (mul_le_mul_of_nonneg_right cap nw))
+      (Finset.sum_le_sum fun j _ => incl (input j))
+      (Finset.sum_nonneg fun _ _ => apply_nonneg _ _) (mul_nonneg nc nw))
+  have pos : 0 ≤ charge*w*size := mul_nonneg (mul_nonneg nc nw) hs
+  have left := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=A) pos
+    (fun i hi => (le_add_of_nonneg_right (apply_nonneg (p i) B)).trans (each i hi))
+  have right := Seminorm.finset_sup_apply_le (p:=p) (s:=out) (x:=B) pos
+    (fun i hi => (le_add_of_nonneg_left (apply_nonneg (p i) A)).trans (each i hi))
+  exact (add_le_add left right).trans_eq (by unfold charge; ring)
+
+private theorem registered_signed_residual_sum
+    {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (J : ℕ) (T : ℂ →L[ℝ] ℝ) (r : SchwartzMap X (StrongDual ℝ K))
+    (H : SchwartzMap X (K →L[ℝ] ℂ))
+    {price : ℝ} (bound : ∀ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l H ≤ price) :
+    let read := (ContinuousLinearMap.compL ℝ K ℂ ℝ) T
+    (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i (r-SchwartzMap.postcompCLM read H)) ≤
+      (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i r) + ((J+2:ℕ):ℝ)*(‖T‖*price) := by
+  intro read
+  have op : ‖read‖ ≤ ‖T‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun v => T.opNorm_comp_le v)
+  have constant : ((J+2:ℕ):ℝ)*(‖T‖*price) =
+      ∑ _i ∈ Finset.range (J+2), ‖T‖*price := by
+    rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+  rw [constant,← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro i hi
+  apply (map_sub_le_add (SchwartzMap.seminorm ℝ 0 i) _ _).trans
+  exact add_le_add le_rfl ((schwartz_seminorm_postcompCLM_le read H 0 i).trans
+    (mul_le_mul op (bound i hi) (apply_nonneg _ _) (norm_nonneg _)))
+
+/-- Price both complementary quadratures, the exact section term used
+by the offset estimate and the full kernel action. Only the scalar
+two-row inputs incur the angular loss. Both direct kernel sources are
+charged without that factor. -/
+theorem registered_signed_section_fee
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {radius : ℝ}
+    (rooms : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
+    (part : ReachedGaussianPartition rooms)
+    (trace : ∀ p, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (rooms p) true)
+    (J : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ)
+    (nn : ∀ k l, 0 ≤ fee k l) :
+    ∃ req : Finset (ℕ × ℕ), ∃ Ksec Kact : ℝ, 0 ≤ Ksec ∧ 0 ≤ Kact ∧
+    ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : nativeRadialBodies (ordinaryBody (owner i.val)) ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      let field := P.original j
+      let addr := (c,field.offset c + P.samplingRadius • t.val)
+      let ξ := field.frequency addr
+      let β := field.angular.right addr
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        ξ β (field.angular.left addr)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+      ∀ h₀ η : ℝ, 0 < h₀ → h₀ ≤ 1 → 0 ≤ η →
+      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * h₀^η)
+      ∀ (A B : SchwartzMap X ℂ) (input : Fin 2 → SchwartzMap X ℂ)
+        (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ X)
+        (r₀ s₀ : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+        (a b : SchwartzMap X (StrongDual ℝ X)),
+      (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+        fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
+          ∑ u : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input u)) →
+      T = mixedStressRangeSection N₁.stress (N₁.row c) ξ →
+      let H := P.ordinaryKernelAction j c t 2 A B
+      let er := r₀-SchwartzMap.postcompCLM ((ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM) H
+      let ei := s₀-SchwartzMap.postcompCLM ((ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM) H
+      let invFee := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) T
+      (∀ k l : ℕ,
+        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er) →
+      let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l ei) +
+        ∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l er)
+      let size := ∑ u : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input u)
+      let action := Kact*h₀^(-η)*size
+      let direct := (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l s₀) +
+        ∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l r₀
+      invFee ≤ Ksec ∧ (∀ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l H ≤ action) ∧
+      ((∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l a) +
+        (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l b) ≤ sectionFee) ∧
+      sectionFee ≤ |(2:ℝ)|⁻¹ * Ksec * (direct +
+        ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action) := by
+  classical
+  obtain ⟨Ksec,Kang,ns,ng,uniform⟩ := registered_signed_section_prices (fullBank:=fullBank) (owner:=owner) (site:=site) (radius:=radius) rooms part trace
+  obtain ⟨out,chooseAct⟩ := registered_signed_action_price (n:=n) (h:=qFrame) (L:=L) (S:=S) (M:=M) J
+  obtain ⟨C,nc,control⟩ := chooseAct (site:=site) (owner:=owner) (tensor:=j₀) (met:=met)
+    (Host:=fun i => momentCore i) (law:=fun i => nativeRadialLaws (ordinaryLaw i))
+    (body:=fun i => nativeRadialBodies (ordinaryBody i)) (rad:=radius) rooms part
+  let charge := 2*∑ z ∈ out, fee z.1 z.2
+  have pos : 0 ≤ charge := mul_nonneg (by norm_num) (Finset.sum_nonneg fun z _ => nn z.1 z.2)
+  refine ⟨out.biUnion (fun i => ids i.1 i.2),Ksec,C*charge*Kang,ns,mul_nonneg (mul_nonneg nc pos) ng,?_⟩
+  intro i j c hc t P N₁ field addr ξ β pair W h₀ η hp small ep gap A B input T r₀ s₀ a b
+    pay sectionEq H er ei invFee paid sectionFee size action direct
+  obtain ⟨sec,spec⟩ := uniform i j c hc t
+  have inv : invFee ≤ Ksec := sec T sectionEq
+  have ang := spec h₀ η hp small ep
+  have bound := registered_signed_schwartz_cap out ids fee nn input A B
+    (mul_nonneg ng (Real.rpow_nonneg hp.le _)) ang (fun k l => by
+      apply (pay k l).trans_eq
+      dsimp only [gap]
+      ring)
+  have kernel (l) (hl : l ∈ Finset.range (J+2)) : SchwartzMap.seminorm ℝ 0 l H ≤ action := by
+    apply (control i j c hc t A B l hl).trans
+    apply (mul_le_mul_of_nonneg_left bound nc).trans_eq
+    change C*(charge*(Kang*h₀^(-η))*size) = C*charge*Kang*h₀^(-η)*size
+    ring
+  refine ⟨inv,kernel,registered_section_rectangle a b er ei (le_refl invFee) paid 0 J,?_⟩
+  have im := registered_signed_residual_sum J Complex.imCLM s₀ H kernel
+  have re := registered_signed_residual_sum J Complex.reCLM r₀ H kernel
+  unfold sectionFee
+  refine mul_le_mul (mul_le_mul_of_nonneg_left inv (by positivity)) ?_
+    (add_nonneg (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)
+      (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)) (by positivity)
+  apply (add_le_add im re).trans_eq
+  unfold direct
+  ring
+
+#print axioms registered_signed_section_fee
+
+open CriticalEmbedding.NewBatch08
+
+private theorem registered_signed_packet_sum (J : ℕ) (f : SchwartzMap X (StrongDual ℝ X)) :
+    schwartzPacketPrice 0 (J+1) f ≤
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i f := by
+  unfold schwartzPacketPrice
+  rw [pow_zero,one_mul]
+  apply Seminorm.finset_sup_apply_le (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)
+  rintro ⟨p,l⟩ hi
+  have low : p ≤ 0 := (Finset.mem_Iic.mp hi).1
+  have high : l ≤ J+1 := (Finset.mem_Iic.mp hi).2
+  have eq := Nat.eq_zero_of_le_zero low
+  subst p
+  exact Finset.single_le_sum (fun _ _ => apply_nonneg _ _)
+    (Finset.mem_range.mpr (Nat.lt_succ_of_le high))
+
+/-- The two tail inputs of the slow profile estimate. Multiplying
+the exact inverse bill by the original width restores the power
+y/2 on the direct term and y/2 - η on the angular term. -/
+theorem registered_signed_packet_tail (J : ℕ) (a b : SchwartzMap X (StrongDual ℝ X))
+    (h₀ y η direct Ksec Kact size sectionFee : ℝ) (hp : 0 < h₀)
+    (paid : (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l a) +
+        (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l b) ≤ sectionFee)
+    (bound : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec*(direct +
+      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*size))) :
+    let width := Real.sqrt (h₀^y)
+    let price := |(2:ℝ)|⁻¹*Ksec*(h₀^(y/2)*direct +
+      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*Kact*h₀^(y/2-η)*size)
+    width*schwartzPacketPrice 0 (J+1) a ≤ price ∧ width*schwartzPacketPrice 0 (J+1) b ≤ price := by
+  intro width price
+  have scale : width = h₀^(y/2) := by
+    unfold width
+    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le]
+    congr 1
+    ring
+  have upper : width*sectionFee ≤ price := by
+    apply (mul_le_mul_of_nonneg_left bound (Real.sqrt_nonneg _)).trans_eq
+    unfold price
+    rw [scale,sub_eq_add_neg,Real.rpow_add hp]
+    ring
+  have first := (registered_signed_packet_sum J a).trans
+    ((le_add_of_nonneg_right (Finset.sum_nonneg fun i _ =>
+      apply_nonneg (SchwartzMap.seminorm ℝ 0 i) b)).trans paid)
+  have second := (registered_signed_packet_sum J b).trans
+    ((le_add_of_nonneg_left (Finset.sum_nonneg fun i _ =>
+      apply_nonneg (SchwartzMap.seminorm ℝ 0 i) a)).trans paid)
+  exact ⟨(mul_le_mul_of_nonneg_left first (Real.sqrt_nonneg _)).trans upper,
+    (mul_le_mul_of_nonneg_left second (Real.sqrt_nonneg _)).trans upper⟩
+
+#print axioms registered_signed_packet_tail
+
+end RegisteredSignedSectionPrices
+
 /-- A single globally indexed primary. The matrix election uses exactly
 the same keys as the two original radial packets and both phase tables. -/
 theorem registered_joined_radial_window [DecidableEq L]
