@@ -33656,7 +33656,7 @@ private theorem registered_profile_rectangle (J : ℕ)
   have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ bill*U*V*(1+gap⁻¹)*size := by
     have one : fee i.1 i.2 ≤ bill := Finset.single_le_sum (fun j _ ↦ hfee j.1 j.2) hi
     have inc : (ids i.1 i.2).sup p ≤ req.sup p :=
-      Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+      Finset.sup_mono (Finset.subset_biUnion_of_mem (fun i : ℕ × ℕ ↦ ids i.1 i.2) hi)
     exact (cost i.1 i.2).trans (mul_le_mul
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right one hu) hv) (by positivity))
@@ -34309,7 +34309,11 @@ theorem registered_cut_columns_rectangle (j : Vg ≃ₗ[ℝ] SymmetricSquare X)
   have regular (s : ℝ) (signEq : |s| = 1) (f : SchwartzMap X ℂ) : ContDiffAt ℝ l (col s f) y := by
     have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
     have reg := (jet s signEq).smooth.contDiffAt (op.mem_nhds (sub hy))
-    exact ((reg.comp y sx.contDiffAt).mul f.smooth'.contDiffAt).of_le (by simp)
+    have pull : ContDiffAt ℝ ∞ (fun z ↦ ((d:ℝ):ℂ)*registeredCutRead j β k χ s (x z)) y := by
+      exact ContDiffAt.comp y (g := fun t => ((d:ℝ):ℂ)*registeredCutRead j β k χ s t)
+        (f := x) reg sx.contDiffAt
+    have aux : ContDiffAt ℝ ∞ (col s f) y := pull.mul f.smooth'.contDiffAt
+    exact aux.of_le (by simp)
   have paid (s : ℝ) (signEq : |s| = 1) (f : SchwartzMap X ℂ) :
       ‖y‖^p * ‖iteratedFDeriv ℝ l (col s f) y‖ ≤ (2:ℝ)^J*(u*R)*ordinarySchwartzRectangle n J f := by
     apply registered_weighted_product op sub c d _ _ (jet s signEq) f.smooth' p l hl y hy
@@ -34349,7 +34353,7 @@ private theorem registered_offset_smooth (d : ℝ) (c : X) (A : X → ℂ)
     · apply ContDiff.sum
       intro i _
       exact (first i).mul ((f.smooth'.fderiv_right (by simp)).clm_apply contDiff_const)
-  · exact (sg.comp (contDiff_const.add (contDiff_const.smul contDiff_id))).mul f.smooth'
+  · exact (sg.comp (contDiff_const.add (contDiff_id.const_smul d))).mul f.smooth'
 
 /-- The offset error uses only the cutoff of this step. Its width bχ
 may differ from the width b used for the two Taylor estimates. -/
@@ -60497,6 +60501,7 @@ theorem registered_primary_weighted_columns
       (B.smooth'.contDiffOn.mul (reg (-1) (by norm_num)))).congr
     intro y _
     dsimp only [total]
+    change ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y) = A y*(((d:ℝ):ℂ)*read 1 y) + B y*(((d:ℝ):ℂ)*read (-1) y)
     ring
   have second : ‖y‖^p * ‖iteratedFDeriv ℝ l total y‖ ≤ max 0 grad / R^N := by
     by_cases «near» : ‖y‖ < R
@@ -80350,7 +80355,7 @@ theorem registered_harmonic_leading_table (J : ℕ)
   have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ bill*U*V*(1+gap⁻¹)*size := by
     have one : fee i.1 i.2 ≤ bill := Finset.single_le_sum (fun j _ ↦ hfee j.1 j.2) hi
     have inc : (ids i.1 i.2).sup p ≤ req.sup p :=
-      Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+      Finset.sup_mono (Finset.subset_biUnion_of_mem (fun i : ℕ × ℕ ↦ ids i.1 i.2) hi)
     exact (cost i.1 i.2).trans (mul_le_mul
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right one hu) hv) (by positivity))

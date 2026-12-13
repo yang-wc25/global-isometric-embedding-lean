@@ -41133,17 +41133,23 @@ private theorem ordinary_difference_fderiv {F:Type*} [NormedAddCommGroup F] [Nor
     scale.hasFDerivAt.const_add c
   have deriv (y:Model):HasFDerivAt (fun z↦g (c+d • z)) (d • fderiv ℝ g (c+d • y)) y:=by
     have original:=(regular.differentiable (by simp) (c+d • y)).hasFDerivAt.comp y (affine y)
-    convert original using 1
-    ext v;simp [scale]
+    have eq : (fderiv ℝ g (c+d • y)).comp scale = d • fderiv ℝ g (c+d • y) := by
+      ext v
+      simp [scale]
+    rw [← eq]
+    exact original
   constructor
   · funext y
     have he:=(((deriv y).sub_const (g c)).const_smul d⁻¹).fderiv
-    simpa [materialFirstDifference,smul_smul,hd.ne'] using he
+    refine he.trans ?_
+    rw [smul_smul,inv_mul_cancel₀ hd.ne',one_smul]
   · funext y
     have he:=((((deriv y).sub_const (g c)).sub ((fderiv ℝ g c).hasFDerivAt.const_smul d)).const_smul
       ((d⁻¹)^2)).fderiv
     have scaled:(d⁻¹)^2*d=d⁻¹:=by field_simp
-    simpa [materialFirstDifference,materialSecondDifference,smul_sub,smul_smul,scaled] using he
+    refine he.trans ?_
+    unfold materialFirstDifference
+    rw [smul_sub,smul_smul,smul_smul,scaled,smul_sub]
 
 private theorem ordinary_mean_lipschitz {F:Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g:Model→F) (regular:ContDiff ℝ ∞ g) (atZero:g 0=0) (Y:Model) (M₀:ℝ)
@@ -41173,14 +41179,16 @@ theorem material_divided_difference_prices_on {F:Type*} [NormedAddCommGroup F] [
   let diff:=materialFirstDifference d c g
   let diff₂:=materialSecondDifference d c g
   have first (g':Model→F) (reg':ContDiff ℝ ∞ g'):ContDiff ℝ ∞ (materialFirstDifference d c g'):=by
-    dsimp only [materialFirstDifference];fun_prop
-  have s₂:ContDiff ℝ ∞ diff₂:=by dsimp only [diff₂,materialSecondDifference];fun_prop
+    unfold materialFirstDifference
+    fun_prop
+  have s₂:ContDiff ℝ ∞ diff₂:=by unfold diff₂ materialSecondDifference; fun_prop
   have dr:=ordinary_difference_fderiv g regular c d hd
   have dgSmooth:ContDiff ℝ ∞ (fderiv ℝ g):=regular.fderiv_right (by simp)
   have ddr:=ordinary_difference_fderiv (fderiv ℝ g) dgSmooth c d hd
   have dclip (k:ℕ) (a:ℝ) (ha:0≤a):d^k*a≤b^k*a:=by gcongr
   have smoothGrad:ContDiff ℝ ∞ (materialFirstDifference d c (fderiv ℝ g)):=by
-    dsimp only [materialFirstDifference];fun_prop
+    unfold materialFirstDifference
+    fun_prop
   refine ⟨?_,?_,?_⟩
   · intro pay k hk Y atY
     rw [ordinary_dilatedJet g regular c d hd.le]
@@ -41190,7 +41198,10 @@ theorem material_divided_difference_prices_on {F:Type*} [NormedAddCommGroup F] [
     · rw [norm_iteratedFDeriv_zero]
       have grad (z : Model) (hz : z ∈ Z) : ‖fderiv ℝ diff z‖≤K:=by
         rw [show fderiv ℝ diff=fderiv ℝ (materialFirstDifference d c g) from rfl,dr.1]
-        simpa only [zero_add,pow_zero,one_mul,norm_iteratedFDeriv_one] using pay 0 (Nat.zero_le _) z hz
+        have p₀ : ‖iteratedFDeriv ℝ 1 g (c+d • z)‖ ≤ K := by
+          simpa only [pow_zero,one_mul] using pay 0 (Nat.zero_le _) z hz
+        rw [norm_iteratedFDeriv_one] at p₀
+        exact p₀
       have m:=ordinary_mean_lipschitz diff (first g regular) (by simp [diff,materialFirstDifference]) Y K cv base atY
         (fun z hz _ ↦ grad z hz)
       exact m.trans (by nlinarith only [nn])
@@ -41263,7 +41274,7 @@ private theorem ordinary_rectangle_read (J:ℕ) (f:SchwartzMap Model ℂ) (Y:Mod
   refine ⟨cost s (by omega),?_⟩
   intro v hv
   have h:=norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=v) (n:=s)
-    (x:=Y) ((f.smooth'.fderiv_right (by simp)).contDiffAt) (by simp)
+    (x:=Y) (N:=∞) ((f.smooth'.fderiv_right (by simp)).contDiffAt) (by simp)
   rw [norm_iteratedFDeriv_fderiv] at h
   exact (mul_le_mul_of_nonneg_left
     (h.trans (mul_le_of_le_one_left (norm_nonneg _) hv)) (by positivity)).trans (cost (s+1) (by omega))
@@ -41338,15 +41349,15 @@ theorem ordinaryOffsetRemainder_rectangle_on (c:Model) (d b m:ℝ) (hd:0<d) (hb:
     rcases a with u|i
     · dsimp only [g,h,Sum.elim,materialSecondDifference];exact ⟨by fun_prop, f.smooth'⟩
     · rcases i with i|u
-      · dsimp only [g,h,Sum.elim,materialFirstDifference]
-        exact ⟨by fun_prop,(f.smooth'.fderiv_right (by simp)).clm_apply contDiff_const⟩
-      · exact ⟨sg.comp (contDiff_const.add (contDiff_const.smul contDiff_id)),f.smooth'⟩
+      · dsimp only [g,h,Sum.elim]
+        exact ⟨by unfold materialFirstDifference; fun_prop,(f.smooth'.fderiv_right (by simp)).clm_apply contDiff_const⟩
+      · exact ⟨sg.comp (contDiff_const.add (contDiff_id.const_smul d)),f.smooth'⟩
   have gp (a:Index) (i:ℕ) (hi:i≤j):‖iteratedFDeriv ℝ i (g a) Y‖≤C*W^2 := by
     have ij:=hi.trans hj
     rcases a with u|s
     · let L:=materialSecondDifference d c A
       change ‖iteratedFDeriv ℝ i (fun y↦(Complex.I*(m:ℂ))*L y) Y‖≤_
-      have ls:ContDiff ℝ ∞ L:=by dsimp [L,materialSecondDifference];fun_prop
+      have ls:ContDiff ℝ ∞ L:=by unfold L materialSecondDifference; fun_prop
       change ‖iteratedFDeriv ℝ i (fun y↦(Complex.I*(m:ℂ)) • L y) Y‖≤_
       rw [iteratedFDeriv_const_smul_apply' (ls.contDiffAt.of_le (by simp)),norm_smul,norm_mul,
         Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
@@ -41366,7 +41377,7 @@ theorem ordinaryOffsetRemainder_rectangle_on (c:Model) (d b m:ℝ) (hd:0<d) (hb:
     have both:=ordinary_rectangle_read J f Y hk (hs.trans hj)
     rcases a with u|(i|u)
     · exact both.1
-    · exact both.2 (axisₛ i) (by simp [EuclideanSpace.norm_single])
+    · exact both.2 (axisₛ i) (by simp [EuclideanSpace.single,PiLp.norm_single])
     · exact both.1
   have terms (a:Index): W^k*‖iteratedFDeriv ℝ j (fun y↦g a y*h a y) Y‖≤
       (2:ℝ)^j*C*ordinarySchwartzRectangle n J f :=
@@ -41376,7 +41387,7 @@ theorem ordinaryOffsetRemainder_rectangle_on (c:Model) (d b m:ℝ) (hd:0<d) (hb:
   have regular:ContDiff ℝ ∞ total := ContDiff.sum (s:=Finset.univ) (fun i _↦(product i).1.mul (product i).2)
   have eq:ordinaryOffsetRemainder d m c A dir Γ f=fun y↦d • total y := by
     funext y
-    simp [ordinaryOffsetRemainder,total,Index,Fintype.sum_sum_type,g,h,Complex.real_smul,add_assoc]
+    simp [ordinaryOffsetRemainder,total,Index,Fintype.sum_sum_type,g,h,Complex.real_smul,add_assoc,mul_add]
   rw [eq,iteratedFDeriv_const_smul_apply' (regular.contDiffAt.of_le (by simp)),norm_smul,Real.norm_of_nonneg hd.le]
   have sumj:iteratedFDeriv ℝ j total Y=∑a:Index,iteratedFDeriv ℝ j (fun y↦g a y*h a y) Y:=by
     exact iteratedFDeriv_fun_sum_apply (fun a _↦((product a).1.mul (product a).2).contDiffAt.of_le (by simp))
