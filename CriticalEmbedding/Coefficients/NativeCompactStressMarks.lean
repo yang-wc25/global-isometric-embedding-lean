@@ -166,51 +166,51 @@ theorem stress_energy_reindex {X V : Type*} [AddCommGroup X] [Module ℝ X]
     simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
     ring
 
-/- A constant raw parameter gives an actual slice of the moving chart.
-Forget the parameter only after taking the continuous projection. -/
-private theorem fixed_slice_continuous {T X V Y : Type*}
-    [TopologicalSpace T] [TopologicalSpace X] [TopologicalSpace V] [TopologicalSpace Y]
-    (S : Set (T × X)) (Q : T × Y → Prop) (q : T)
-    (moving : S × V → Subtype Q) (cm : Continuous moving)
-    (fixed : {x : X // (q,x) ∈ S} × V → {y : Y // Q (q,y)})
-    (same : ∀ w, (fixed w).val = (moving (⟨(q,w.1.val),w.1.property⟩,w.2)).val.2) :
-    Continuous fixed := by
-  let U := {x : X // (q,x) ∈ S}
-  let lift := fun x : U => (⟨(q,x.val),x.property⟩ : S)
-  have cl : Continuous lift :=
-    ((continuous_const (y:=q)).prodMk continuous_subtype_val).subtype_mk (fun x : U => x.property)
-  have c : Continuous (fun w : U × V => (fixed w).val) := by
-    rw [funext same]
-    exact (continuous_subtype_val.comp
-      (cm.comp ((cl.comp continuous_fst).prodMk continuous_snd))).snd
-  exact c.subtype_mk (fun w => (fixed w).property)
+/- Work in the fixed chart.  The frame, the trivialization and the
+coefficient map are still abstract when the total space is unpacked. -/
+private theorem compact_anchor_continuous {X V M R F H : Type*} {E : M → Type*}
+    [TopologicalSpace X] [TopologicalSpace V] [TopologicalSpace M] [TopologicalSpace R]
+    [TopologicalSpace H] [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)]
+    (U : ∀ k : M × R, E k.1 → Prop) (place : X → M × R) (cp : Continuous place)
+    (frame : ∀ x, V ≃ {u : E (place x).1 // U (place x) u})
+    (tr : Bundle.Trivialization F (TotalSpace.proj (F:=F) (E:=E))) (a : F ≃ₜ H)
+    (inside : ∀ x, (place x).1 ∈ tr.baseSet)
+    (ambient : ∀ x, E (place x).1 → H)
+    (read : ∀ x u, a (tr (TotalSpace.mk' F (E:=E) (place x).1 u)).2 = ambient x u)
+    (chart : X × V → H) (cc : Continuous chart)
+    (realize : ∀ x v, ambient x (frame x v).val = chart (x,v)) :
+    Continuous (fun w : X × V =>
+      let k := place w.1
+      let z := frame w.1 w.2
+      (⟨(TotalSpace.mk' F (E:=E) k.1 z.val,k.2),z.property⟩ :
+        {y : TotalSpace F E × R // U (y.1.proj,y.2) y.1.snd})) := by
+  let tensor (w : X × V) := TotalSpace.mk' F (E:=E) (place w.1).1 (frame w.1 w.2).val
+  have src (w : X × V) : tensor w ∈ tr.source := tr.mem_source.mpr (inside w.1)
+  have rep (w : X × V) : tr (tensor w) = ((place w.1).1,a.symm (chart w)) := by
+    refine Prod.ext (tr.coe_fst (src w)) (a.injective ?_)
+    exact (read w.1 (frame w.1 w.2).val).trans
+      ((realize w.1 w.2).trans (a.apply_symm_apply (chart w)).symm)
+  have ct : Continuous tensor := continuous_in_fixed_chart tr.toOpenPartialHomeomorph tensor src
+    (fun w => ((place w.1).1,a.symm (chart w)))
+    ((cp.fst.comp continuous_fst).prodMk (a.symm.continuous.comp cc)) rep
+  exact (ct.prodMk (cp.snd.comp continuous_fst)).subtype_mk (fun w => (frame w.1 w.2).property)
 
-/- The two charts have the same tensor in the same fiber. Prove the
-slice identity while the frame is just a parameter. Both specializations
-below are constructor expressions, so comparing the concrete maps never
-requires comparing the actions of two composite linear equivalences. -/
-private theorem fixed_slice_of_frame {T X V M R F : Type*} {E : M → Type*}
-    [TopologicalSpace T] [TopologicalSpace X] [TopologicalSpace V]
-    [TopologicalSpace (TotalSpace F E)] [TopologicalSpace R]
-    (S : Set (T × X)) (U : ∀ (_ : T) (k : M × R), E k.1 → Prop)
-    (q : T) (place : X → M × R)
-    (frame : ∀ p x, (p,x) ∈ S → V ≃ {u : E (place x).1 // U p (place x) u})
-    (cm : Continuous (fun w : S × V =>
-      let t := w.1.val
-      let k := place t.2
-      let u := frame t.1 t.2 w.1.property w.2
-      (⟨(t.1, TotalSpace.mk' F (E:=E) k.1 u.val, k.2), u.property⟩ :
-        {y : T × TotalSpace F E × R // U y.1 (y.2.1.proj,y.2.2) y.2.1.snd}))) :
-    Continuous (fun w : {x : X // (q,x) ∈ S} × V =>
-      let k := place w.1.val
-      let u := frame q w.1.val w.1.property w.2
-      (⟨(TotalSpace.mk' F (E:=E) k.1 u.val, k.2), u.property⟩ :
-        {y : TotalSpace F E × R // U q (y.1.proj,y.2) y.1.snd})) :=
+private theorem compact_chart_eval {X V H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (U : Set X) (A : X → V →L[ℝ] H) (sm : ContDiffOn ℝ ∞ A U) :
+    Continuous (fun w : U × V => A w.1.val w.2) :=
   by
-    refine fixed_slice_continuous (V:=V) (Y:=TotalSpace F E × R)
-      S (fun y => U y.1 (y.2.1.proj,y.2.2) y.2.1.snd) q _ cm _ ?_
-    intro w
-    rfl
+    have cx : Continuous (fun w : U × V => w.1.val) := continuous_subtype_val.comp continuous_fst
+    exact (sm.continuousOn.comp_continuous cx (fun w => w.1.property)).clm_apply continuous_snd
+
+private theorem compact_chart_value {V A B K H : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup A] [Module ℝ A]
+    [AddCommGroup B] [Module ℝ B] [AddCommMonoid K] [Module ℝ K]
+    (enc : A ≃ₗ[ℝ] V) (e : A ≃ₗ[ℝ] B) (native : B ≃ₗ[ℝ] K)
+    (read : K → H) (chart : V → H)
+    (eq : ∀ v, read (native (e (enc.symm v))) = chart v) :
+    ∀ v, read ((enc.toEquiv.symm.trans (e.toEquiv.trans native.toEquiv)) v) = chart v :=
+  eq
 
 /- All equivalence reductions are performed on abstract spaces. The
 specialized map keeps the actual kernel and its own fiber metric. -/
@@ -403,20 +403,55 @@ local notation:max "MarkOf" y:arg => ((y).val.1.proj,(y).val.2)
 local notation:max "NativeAt" x:arg => sprayMark ord (μ x)
 local notation:max "Coords" q:arg a:arg ha:arg imm:arg => CubicKernelCoordinates (AtCompression q a ha imm).ker
 
+set_option maxHeartbeats 800000 in
+private theorem MaterialKernelPatch.compact_place_continuous (q : Parameter) :
+    Continuous (fun x : Admitted q => NativeAt x.val) := by
+  have cx : Continuous (fun x : Admitted q => x.val) := continuous_subtype_val
+  have cm : Continuous (fun x : Admitted q => μ x.val) :=
+    P.mark_smooth.continuousOn.comp_continuous cx
+      (fun x => P.within_support (materialRawDecode (n:=n) q,x.val) x.property)
+  have pulse : Continuous (sprayPulse lo hi ord) := by
+    apply Continuous.subtype_mk
+    exact continuous_const.add (continuous_const.mul continuous_subtype_val)
+  exact cm.fst.fst.prodMk (cm.snd.prodMk (pulse.comp cm.fst.snd))
+
+set_option maxHeartbeats 800000 in
+private theorem MaterialKernelPatch.compact_frame_read (q : Parameter) (a : ChartSpace)
+    (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (x : Admitted q) :
+    let hs := P.within_support (materialRawDecode (n:=n) q,x.val) x.property
+    ∀ v, P.ambient x.val hs (P.markTensorEquiv b q a ha q x.val x.property imm v).val =
+      P.originalStressChart b q a ha imm x.val v :=
+  compact_chart_value
+    (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker)
+    (P.frameBetweenMarks b q a ha x.val x.property imm)
+    (P.intrinsicStressAtMark b q x.val x.property imm)
+    (fun t => P.ambient x.val (P.within_support (materialRawDecode (n:=n) q,x.val) x.property) t.val)
+    (fun v => P.originalStressChart b q a ha imm x.val v)
+    (P.originalStressChart_realizes b q a ha imm x.val x.property)
+
 set_option maxHeartbeats 1200000 in
 /-- Forward continuity is in the topology of the original tensor bundle.
 The stress value is read in the fixed trivialization of this patch. -/
 theorem MaterialKernelPatch.originalStressMarkMap_continuous (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
     Continuous (P.originalStressMarkMap b q a ha imm) :=
-  fixed_slice_of_frame (T:=Parameter) (X:=ChartSpace) (V:=Coords q a ha imm)
+  compact_anchor_continuous (X:=Admitted q) (V:=Coords q a ha imm)
     (M:=M) (F:=SF) (E:=fun x : M => Old x) (R:=Torus (n/20) × Icc lo hi)
-    P.rawSource
-    (fun p k v => v ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-      radius B (materialRawDecode (n:=n) p) k)
-    q (fun x => NativeAt x)
-    (fun p x hx => P.markTensorEquiv b q a ha p x hx imm)
-    (P.movingStressMarkMap_continuous b q a ha imm)
+    (H:=EuclideanSpace ℝ (Fin (Module.finrank ℝ SF)))
+    (fun k v => v ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      radius B (materialRawDecode (n:=n) q) k)
+    (fun x => NativeAt x.val) (P.compact_place_continuous q)
+    (fun x => P.markTensorEquiv b q a ha q x.val x.property imm)
+    (trivializationAt SF (fun x : M => Old x) P.anchor) P.anchor_model.toHomeomorph
+    (fun x => P.anchor_mem x.val (P.within_support (materialRawDecode (n:=n) q,x.val) x.property))
+    (fun x => P.ambient x.val (P.within_support (materialRawDecode (n:=n) q,x.val) x.property))
+    (fun x => P.originalStressAnchor_apply x.val
+      (P.within_support (materialRawDecode (n:=n) q,x.val) x.property))
+    (fun w => P.originalStressChart b q a ha imm w.1.val w.2)
+    (compact_chart_eval {x | (q,x)∈P.rawSource} (P.originalStressChart b q a ha imm)
+      (P.originalStressChart_smooth b q a ha imm))
+    (P.compact_frame_read b q a ha imm)
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
