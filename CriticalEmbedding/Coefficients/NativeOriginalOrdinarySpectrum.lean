@@ -1,3 +1,9 @@
+import CriticalEmbedding.Coefficients.NativeGaussianCenterDerivative
+import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
+import CriticalEmbedding.Coefficients.NativeGaussianUnitWitness
+import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
+import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
+import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
 import CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve
 
 /-! Ordinary Gaussian spectra at an elected physical high group. The two
