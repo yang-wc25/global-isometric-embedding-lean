@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-7-1797188577245",
+  "timestamp_utc": "2026-12-13T19:07:07Z",
+  "commit_sha": "1913a35a9e76b37923a880168bd2a50bdc98d922",
+  "worker_session": "lean-builder-7",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeRegularGroupGeometry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_spray_base_rank_onto",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_original_signed_groups_on_same_spray",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_original_regular_groups_on_same_spray",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ae_original_signed_group_rotation_near",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.signed_groups_of_regular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRegularSignedGroupRotation.to_signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ae_original_regular_group_rotation_near",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRegularSignedGroupRotation.complex_charts_at_rotation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeRegularGroupGeometry.lean": {
+      "bytes": 36463,
+      "git_blob_sha": "ab7c53c782fa92f1d3aef2a62e98502893b67073"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeRegularGroupGeometry",
+      "exit_code": 0,
+      "duration_sec": 229.97,
+      "output_bytes": 2148782
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 7.35,
+      "output_bytes": 32989
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 262.35
+}
