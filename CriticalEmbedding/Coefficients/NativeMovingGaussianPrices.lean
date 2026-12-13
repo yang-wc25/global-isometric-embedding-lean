@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianPriceFloors
 import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
 import CriticalEmbedding.Coefficients.NativeMovingSignedFloors
@@ -134,22 +135,6 @@ local notation:max "Pair" w:arg hx:arg j:arg => P.movingGaussianMatrices b q a h
 
 variable {b P}
 local notation "Entry" => Gamma × Fin 2 × Fin 2 × Fin 96 × Fin 96
-
-/-- The lower bounds and derivative prices are obtained from one program on
-one core. Their witnesses are retained together for later finite covers. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_prices_and_floors
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
-    (order : ℕ) (K : Set Z) (compact : IsCompact K) (within : K⊆prog.region) :
-    ∃ κ price : ℝ,0<κ ∧ 0<price ∧
-      (∀ w∈K,∃ hx : w.1∈P.rawSource,prog.floorAt w hx κ) ∧
-      prog.gaussianJetBounds names basis coords order K price := by
-  obtain ⟨κ,hκ,low⟩ := prog.compact_floors width spray hf hflag hsite K compact within
-  obtain ⟨price,pos,high⟩ := prog.compact_gaussian_jets names basis coords width spray hf hflag hsite hinner
-    hsol gonto order K compact within
-  exact ⟨κ,price,hκ,pos,low,high⟩
 
 /-- Reparameterizing a real program before pricing gives bounds for the
 actual pullbacks. This applies to the chart and pulse changes in a later
@@ -309,7 +294,6 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
   exact ⟨κ,price,hκ,hp,high,low⟩
 
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_prices_and_floors
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
