@@ -2,6 +2,20 @@
 
 仓库所有者已指定 Codex 接替 Antigravity，统一调度证明、编译队列和缓存。各窗口同步 `origin/main` 后先读本文件，再看 Issue #5 的最新交接。已合入的节点直接向后接力。旧版分工与早期阶段的队列编号已失效。
 
+## 当前五窗交接
+
+本轮协调仓库所有者已开的 final5-r7 五窗，勿再扩编。主线从 `d1a74f1d` 接续。根差分以 `codex/feedback-integration` 的 `560e754d` 定位声明。保留精确基线和独立分支，勿整枝替换根文件。先在 #5 交付提交、声明全名、实质推导和未消条件。总控按声明接入，统一送编与合入。
+
+| 窗口 | 交付边界 | 保持不变的对象 |
+|---|---|---|
+| 1 | `FundedSpatialPriceSelection` 到 `FundedSpatialGridHistories` | 先选统一计划再代入反例，保留安装、原点与预算 |
+| 2 | `registered_elected_degree_covers` 到 `original_metric_prepaid_palette_fields` | Hermite 双盒的实购阶数、累计矩及半径损失 |
+| 3 | `NativeOriginalGroupNorms` 候选 `0a73830c6` | 对齐已合入的图册和 Floors 候选 `1905344f`，保留 `compact_original_group_norms` 原签名及同一物理场 |
+| 4 | `FullEnergyRoomHomology` 取 `93edcf4c` 的单文件，复核 `51846c2f` 读数与翻面 | 同一矩形、链映射及 `fullRoomOperator_homology_isIso` |
+| 5 | `RegisteredFailedStage.radial_sequential_return` 到 `reject_paid_radial_terminal` | 同状态、同一表的分级见证及交叉三次项 |
+
+`PhysicalOwnerVelocity` 和 `RegisteredReturnCovectors` 已分别抽出。旋转窗口的六组声明在 `CriticalEmbedding/Feedback`，由 `AffineReturnWindows` 汇合。后续根重构按导入和声明名追踪，勿恢复旧副本。`NativePurchasedShapeHistory` 保留 #615 的 `CompactNativeTransitions` 导入。总控处理能量算子、图册三分支、余下根重构和最终无条件证明。以下旧快照仅供按路径查阅，以上安排及 #5 新回执优先。
+
 ## 根依赖树并行分工
 
 只处理 `CriticalEmbedding` 的真实依赖。此表取代旧席位表，记录可独立取用的工作和验收界面。本轮不增开代理。Codex 统一协调编译、冲突处理与合入。
@@ -21,11 +35,11 @@
 - **移动应力与高斯估计**。MovingStressMarks 和 CompactStressMarks 保持同一纤维与零点。MovingUnitStressWindow 通过后接 MovingSignedAtlas，随即分出 MovingSignedFloors、GaussianGroupRegularity 和 MovingGroupSchur。原始谱段沿这条线先走到 OriginalMovingRows，无需等 GlobalThom。
 - **两条线会合**。PersistentRotationElection 要求 SignedSchurHistory 和 MovingSignedFloors 同时就绪。其后分别做 GaussianBufferedRooms 和 ElectedGaussianHistory。最后拆开 TerminalSampledShape 的阈值分支和 PurchasedShapeHistory 的平滑分支。根证明使用同一个安装和物理状态。
 
-两个在途模块也可以拆开查错。能量侧分别检查覆盖图读数与翻面、矩形数值与切向映射、算子顶点读数与滤过稳定性。移动侧分别检查纤维线性和零点、单位能量的正性和齐次律、紧窗以及有限子覆盖。各片段完成后仍须回到原模块编译。
+移动图册已通过 #616，移动下游与能量侧按各自前置独立查错。能量侧分别检查覆盖图读数与翻面、矩形数值与切向映射、算子顶点读数与滤过稳定性。移动侧分别检查纤维线性和零点、单位能量的正性和齐次律、紧窗以及有限子覆盖。各片段完成后仍须回到原模块编译。
 
 ### 可并行的根证明
 
-根草稿以 `codex/feedback-integration` 为准。以下六项现在都可以做局部推导，交付按声明名定位的独立差分，由总控合入同一根文件。不可将待证费用变成最终定理的假设。
+根草稿以 `codex/feedback-integration` 为准。以下六项现在都可以做局部推导，交付按声明名定位的独立差分，由总控合入对应的根依赖模块。不可将待证费用变成最终定理的假设。
 
 | 任务 | 接入点 | 必须交付 |
 |---|---|---|
@@ -77,7 +91,7 @@
 - 唯一协调台账是 #5。每次实质交接不超过六行，写明提交、模块、原始回执和下一阻塞。只取最新留言或从上次时间增量读取，避免耗尽接口额度。请勿重读 #1、#3、#4。
 - GitHub 已将 #217 的评论数封顶在 2500。常规原生队列已续至 #592，#217 保留原始记录与正式终验。提交 `/colab-build`，另起行给出 `commit: <40 位完整提交>`、`targets: <单个模块>` 和 `axioms: <要逐一检查的声明全名>`。显式选择 `runner: github` 或 `runner: colab` 时只投一份。重型任务优先高内存 Colab。查看 `colab-builds` 原始日志，勿凭工作流颜色判断。
 - 从候选的实际 import 和首错排序。每条常规请求只验一个模块。不得重复提交同一已知失败版本。根库、根模块、NativeSmoothedShapeElection 和 AbsoluteEndpointThreshold 等到直接前置通过后再由负责席位用 `allow-top: true` 放行。
-- 绿灯前不增建 Lean 文件、审计包、查询文件或旁路证明。不另算 SHA-256。保留所有生产模块和公开数学义务。禁止弱化命题、额外假设、占位符和新公理。合并前复查依赖、声明与原始回执，合并后回读主线 blob。禁止强推。
+- 所有者授权按真实依赖拆分生产 Lean 模块，须保留导入可达性、接口语义与原定理强度。禁止增建审计包、查询文件或旁路证明。不另算 SHA-256。保留所有生产模块和公开数学义务。禁止弱化命题、额外假设、占位符和新公理。合并前复查依赖、声明与原始回执，合并后回读主线 blob。禁止强推。
 - 只报告严格传递锥验证数。对每个文件，必须存在一份有效 PASS，使它及全部传递依赖的路径和 Git blob 同时匹配当前主线。只报根锥，注明主线提交与分母。缓存、不同回执拼接、失败构建中的局部成功都不能计入。
 
 ## 唯一终验
