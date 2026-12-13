@@ -17,7 +17,7 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 100000
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 4800000
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence
 
@@ -135,12 +135,41 @@ theorem original_intrinsic_marked_normal_patch (hn : 100≤n)
                     (trivialization H {s : Par | ∀ v : Ang, Surjective (comp₀ s v)} good point (NormalDegree n) (e z₀))=
                   determinant G.read (markD G p) inv bZ bR
                     (Equatorial.chartDeterminant z.oldRows basis d₀.pivot v K₀ wb z₀) := by
-  obtain ⟨basis,d₀,fr,k,G,⟨W,wOpen,wAt,_,wKer⟩,_,_,dim,_,_,O,op,has,_,smooth,uniform⟩ :=
-    original_discriminant_projector_with_frame (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
-      seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse
-      hn hiRef κ frames hf hs a rank
-  obtain ⟨H⟩ := residualCoordinates G.residual a.val.val O op has smooth G.residual_at (uniform _ has).1
-  obtain ⟨U,openU,atU,subU,alpha⟩ := local_normal_quotient G H
+  -- Keep the motive independent of the frame certificate. Only the frame
+  -- and the open chart are needed from the two long conjunctions.
+  refine Exists.elim (original_discriminant_projector_with_frame
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse
+    hn hiRef κ frames hf hs a rank) ?_
+  intro basis hb
+  refine Exists.elim hb ?_
+  intro d₀ hd₀
+  refine Exists.elim hd₀ ?_
+  intro fr hfr
+  refine Exists.elim hfr ?_
+  intro k hk
+  refine Exists.elim hk ?_
+  intro G hgerm
+  refine Exists.elim hgerm.1 ?_
+  intro W frame
+  have wOpen := frame.1
+  have wAt := frame.2.1
+  have wKer := frame.2.2.2
+  have dim := hgerm.2.2.2.1
+  refine Exists.elim hgerm.2.2.2.2.2.2 ?_
+  intro O chart
+  have op := chart.1
+  have has := chart.2.1
+  have smooth := chart.2.2.2.1
+  have uniform := chart.2.2.2.2
+  refine Nonempty.elim (residualCoordinates G.residual a.val.val O op has smooth G.residual_at (uniform _ has).1) ?_
+  intro H
+  refine Exists.elim (local_normal_quotient G H) ?_
+  intro U patchU
+  have openU := patchU.1
+  have atU := patchU.2.1
+  have subU := patchU.2.2.1
+  have alpha := patchU.2.2.2
   let foot (p : Par) : Host := ((extChartAt Iₘ x x,(G.mark p).1,pulse.val) : Host)
   have cont : ContinuousAt foot a.val.val := continuousAt_const.prodMk (G.mark_smooth.continuousAt.fst.prodMk continuousAt_const)
   have inW : foot a.val.val ∈ W := by
@@ -149,7 +178,11 @@ theorem original_intrinsic_marked_normal_patch (hn : 100≤n)
     exact wAt
   have nearFoot : ∀ᶠ p in 𝓝 a.val.val, foot p ∈ W :=
     cont.preimage_mem_nhds (wOpen.mem_nhds inW)
-  obtain ⟨V,subV,openV,atV⟩ := mem_nhds_iff.mp nearFoot
+  refine Exists.elim (mem_nhds_iff.mp nearFoot) ?_
+  intro V patchV
+  have subV := patchV.1
+  have openV := patchV.2.1
+  have atV := patchV.2.2
   have good (p) (hp : p∈H.chart.source) : p∈{s : Par | ∀ v : Ang, Surjective (comp₀ s v)} ↔ (H.chart p).2≠0 := by
     change (∀ v : Ang, Surjective (comp₀ p v)) ↔ (H.chart p).2 ≠ 0
     rw [H.normal_coordinate]
@@ -160,7 +193,9 @@ theorem original_intrinsic_marked_normal_patch (hn : 100≤n)
   let sp := (wKer (foot p) (subV hp.2)).2
   let wb := physicalHeldBasis (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
       x D raw z m ρ θ d ds b lo hi ε δ C pulse hf hs fr v.1 ind sp
-  obtain ⟨inv,deriv,_,_⟩ := alpha p hp.1
+  refine Exists.elim (alpha p hp.1) ?_
+  intro inv hinv
+  have deriv := hinv.1
   refine ⟨wb,fun r => original_marked_section_coordinates (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
       seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
       hf hs fr basis d₀.pivot v ind sp r,(uniform p (H.source_le (subU hp.1))).2.2.2,inv,deriv,?_⟩
