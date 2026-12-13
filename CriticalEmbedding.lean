@@ -77802,21 +77802,22 @@ theorem RegisteredSplitStage.mixed_window_rows
           ForcingJet N v D₀.domain D₀.samples (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).2) fee := by
   intro a ha D₀ e T
   have geom := blank a ha
+  have killed (y : X) (dead : maskAt a y = 0) :
+      D₀.forcing.1 y = 0 ∧ D₀.forcing.2 y = 0 := by
+    simp only [D₀,MixedIntegerWord.prepaidMaterialCell,MixedIntegerWord.withFoldedSource,
+      quarticFoldedSourceRows,dead,zero_smul,and_self]
   have placed : D₀.body ⊆ D₀.outerBody := by
     apply mixedWordBody_subset D₀.forcing geom.compact.isClosed
     intro y hy outside
-    have dead : maskAt a y = 0 :=
+    exact killed y
       (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (outer a ha ⟨hy,h⟩))).eq_of_nhds
-    change ((baseAt a).withFoldedSource j L U V Z i.castSucc (maskAt a)).forcing.1 y = 0 ∧
-      ((baseAt a).withFoldedSource j L U V Z i.castSucc (maskAt a)).forcing.2 y = 0
-    simp only [MixedIntegerWord.withFoldedSource,quarticFoldedSourceRows,dead,zero_smul,and_self]
   have target : D₀.body ⊆ e.target :=
     placed.trans (geom.sampledBody.trans (geom.sample.trans geom.inChart))
   obtain ⟨carried,f,nn,bound,read⟩ := rows a ha
   refine ⟨⟨geom.openDomain,placed.trans geom.sampledBody,geom.sample,geom.inChart,
     (Set.image_mono placed).trans (inside a ha)⟩,carried,?_,D₀.exponent,f,bands a ha,nn,?_,read⟩
-  · exact mixedFoldedBody_subset_partition (baseAt a) j L U V Z i.castSucc
-      (G).partition (cell a) (maskAt a) (fun _ _ h => h) target
+  · exact mixedWordBody_subset_material_support e D₀ ((G).partition (cell a)) target
+      (fun y _ zero => killed y zero)
   · rw [prepaidGridBook_stage (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
         j β basis m d R Q (nativeGridCountRate «ι» n) i.castSucc]
     exact bound
