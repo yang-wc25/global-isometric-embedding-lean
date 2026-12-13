@@ -28924,8 +28924,13 @@ private theorem registeredProfileColumns_read
     let columns:=registeredProfileColumns stress metric basis C dC ξ b
     let pair:=nativePhysicalPair stress metric basis C dC ξ b l
     columns.1 i ⟨_,keep k⟩=pair.1 i k ∧ columns.2 i ⟨_,keep k⟩=pair.2 i k := by
-  simp only [registeredProfileColumns,nativePhysicalPair,openedRightTable,physicalRightColumns,
-    Fintype.linearCombination_apply_single,one_smul,columnsOfRealImag,fullShapeJetTable,fullShapeJetTableFor]
+  have opened (w : Fin 2 → Matrix (Fin n) (Fin 2) ℝ) :
+      openedRightTable w = columnsOfRealImag (w 0) (w 1) := by
+    unfold openedRightTable physicalRightColumns
+    rw [Fintype.linearCombination_apply_single, Fintype.linearCombination_apply_single, one_smul, one_smul]
+  dsimp only [nativePhysicalPair]
+  rw [opened,opened]
+  simp only [registeredProfileColumns,columnsOfRealImag,fullShapeJetTable,fullShapeJetTableFor]
   constructor <;> apply Complex.ext <;> simp
 
 /-- First-order image of the two solved kernel columns, evaluated on the
