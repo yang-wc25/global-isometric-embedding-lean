@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeGaussianChartElection
+import CriticalEmbedding.Coefficients.NativeGaussianUnitWitness
 import CriticalEmbedding.Coefficients.NativeMovingGroupSchur
 
 /-! A common raw parameter for all original unit stresses, both signs, and the whole closed marked slab. -/
@@ -134,89 +134,15 @@ local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-def originalGaussianBasis (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : M) :
-    CriticalEmbedding.E (n-1) ≃ₗᵢ[ℝ] Nrm x :=
-  ((stdOrthonormalBasis ℝ (Nrm x)).reindex (finCongr
-    (referenceHorizontalNormal_finrank (I := IM) f (by simp [CriticalEmbedding.E]) x (imm x)))).repr.symm
-
-def originalGaussianTangent (x : M) : Basis (Fin n) ℝ (TangentSpace IM x) :=
-  b.map (chart_tangent_equiv (mem_extChartAt_source (I := IM) x)).choose.symm.toLinearEquiv
-
 local notation "Names" => completeOutputOrder D.beforePulse (n-1)
 local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
-
-/-- A full signed program, one of its original stress coordinates, and
-one successful group at the stated physical parameter and mark. -/
-def OriginalGaussianUnitAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (base : Parameter) (sign : ℝ) (y : Moving radius B) : Prop :=
-  ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (base,a)∈P.rawSource),
-    let s := S P base a
-    let cmp := Cmp P base a ha imm
-    ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
-      finrank ℝ plane=n/9 ∧
-      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot pivot)
-        (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b base a ha imm F)
-        (w : P.rawSource × CubicKernelCoordinates cmp.ker),
-        let t := (w.1.val,w.2)
-        t∈prog.region ∧ P.movingStressMarkMap b base a ha imm w=y ∧ ∃ j : Fin (n/(17*96)),
-          let pair := prog.gaussianMatrices b P Names (NB imm μ) (TC μ) t j
-          let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-          let A := columnsOfRealImag (pair.2 0) (pair.2 1)
-          let s' := S P w.1.val.1 w.1.val.2
-          let W' := Forms P s'
-          let C' := Cmp P w.1.val.1 w.1.val.2 w.1.property imm
-          Surjective (intrinsicTerminalSchur W' (plane ⊓ (originalMaterialPivot pivot).read.ker) C' (prog.u j t)) ∧
-            Surjective (intrinsicTerminalSchur W' (Register P s') C' (prog.u j t)) ∧
-            9≤((phaseRowGram X A).map Complex.re).rank ∧
-            (∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun k => physicalReadingForms X A k v)) ∧
-            ∀ ξ : (Fin n → ℝ) →L[ℝ] ℝ,HasMarkedPhysicalPhase (physicalPairMap pair.1) (physicalPairMap pair.2)
-              (Pi.single 0 1) (Pi.single 1 1) ξ
-
-def OriginalGaussianNeighborhoodAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (base : Parameter) (sign : ℝ) (y : Moving radius B) : Prop :=
-  ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (base,a)∈P.rawSource),
-    let s := S P base a
-    let cmp := Cmp P base a ha imm
-    ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
-      finrank ℝ plane=n/9 ∧
-      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot pivot)
-        (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b base a ha imm F)
-        (w : P.rawSource × CubicKernelCoordinates cmp.ker),
-        let t := (w.1.val,w.2)
-        t∈prog.region ∧ P.movingStressMarkMap b base a ha imm w=y ∧ ∃ j : Fin (n/(17*96)),
-          let pair := prog.gaussianMatrices b P Names (NB imm μ) (TC μ) t j
-          let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-          let A := columnsOfRealImag (pair.2 0) (pair.2 1)
-          let s' := S P w.1.val.1 w.1.val.2
-          let W' := Forms P s'
-          let C' := Cmp P w.1.val.1 w.1.val.2 w.1.property imm
-          Surjective (intrinsicTerminalSchur W' (plane ⊓ (originalMaterialPivot pivot).read.ker) C' (prog.u j t)) ∧
-            Surjective (intrinsicTerminalSchur W' (Register P s') C' (prog.u j t)) ∧
-            9≤((phaseRowGram X A).map Complex.re).rank ∧
-            (∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun k => physicalReadingForms X A k v)) ∧
-            (∃ V : Set ((Parameter × ChartSpace) × CubicKernelCoordinates cmp.ker),IsOpen V ∧ t∈V ∧
-              V⊆prog.region ∧ ∀ t'∈V,∃ hx : t'.1∈P.rawSource,
-                let s'' := S P t'.1.1 t'.1.2
-                let W'' := Forms P s''
-                let C'' := Cmp P t'.1.1 t'.1.2 hx imm
-                Surjective (intrinsicTerminalSchur W'' (plane⊓(originalMaterialPivot pivot).read.ker) C'' (prog.u j t')) ∧
-                  Surjective (intrinsicTerminalSchur W'' (Register P s'') C'' (prog.u j t'))) ∧
-            ∀ ξ : (Fin n → ℝ) →L[ℝ] ℝ,HasMarkedPhysicalPhase (physicalPairMap pair.1) (physicalPairMap pair.2)
-              (Pi.single 0 1) (Pi.single 1 1) ξ
 
 local notation "Success" ord radius B imm q sign y => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
 local notation "Stable" ord radius B imm q sign y => OriginalGaussianNeighborhoodAt b D raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
-
-variable {D raw z m ρ sf θ d ds ε δ C code} in
-theorem OriginalGaussianNeighborhoodAt.to_point {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-    {imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)} {q : Parameter} {sign : ℝ} {y : Moving radius B}
-    (stable : Stable ord radius B imm q sign y) : Success ord radius B imm q sign y := by
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,prog,w,mem,hit,j,schur,reg,rank,ind,_,phase⟩ := stable
-  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,prog,w,mem,hit,j,schur,reg,rank,ind,phase⟩
 
 theorem OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_sign
     (hn : 16320≤n) (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
