@@ -81544,6 +81544,107 @@ theorem registered_affine_native_packets
 
 #print axioms registered_affine_native_packets
 
+/-- Use the exact fields supplied by the ordinary double-kernel construction.
+The affine wave pays the native cost at the squared width, while the
+demodulated pair is still paid at the Gaussian width itself. -/
+theorem exists_registered_affine_window_fields
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (grade : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    let g := grade+2
+    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
+    ∀ (site : MixedPhysicalSite κ «ι» n M) (src : «ι»)
+      (l : κ) (h : ℤ) (_ : 1 ≤ h) (_ : h ≤ 4)
+      (low high x : ℝ) (_ : x = low ∨ x = high),
+    let e := site.chart src
+    let φ := site.phase src
+    let wave := site.wavelength src
+    let m := Finsupp.single l h
+    let carrier := materialIntegerPhase m φ wave
+    let G := site.reference ∘ (e.symm : X → M)
+    let μ := site.σ
+    wave l = site.amplitude^x →
+    ∀ (Ω Z K : Set X) (b v w : Pos) (p : ℝ), (b:ℝ) ≤ 1 → (v:ℝ) ≤ b →
+      (v:ℝ) = registeredHarmonicScale (wave l) h → (w:ℝ)^2 = wave l →
+      IsOpen Ω → Z ⊆ Ω → Ω ⊆ e.target → IsCompact K → K ⊆ Ω →
+    ContDiffOn ℝ ∞ (φ l) Ω → ForcingJet (g+1) v Ω Z (fderiv ℝ (φ l)) p →
+    ∀ (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q),
+    let B := physicalMaterialShapeRow j μ G frame strength
+    PhysicalSourceRowGeometry j μ G frame strength Ω Z b b (g+2) cG G₀ R₀ R_B F₀ E₀ →
+    (∀ z ∈ Z, ‖B z‖ ≤ B₀) →
+    ∀ (χ : X → ℝ) (mask seed : ℝ) (N : ℕ) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)),
+    tsupport χ ⊆ K → ForcingJet (g+2) v Ω Z χ mask → 0 ≤ seed →
+    g+2 ≤ N → IntegerReturnInput Ω Z K (w:ℝ) N seed T →
+    ∀ (center : X) (β : Fin 2 → StrongDual ℝ X) (u₁ u₂ : SchwartzMap X ℂ)
+      (a₁ a₂ : SchwartzMap X (StrongDual ℝ X)) (lead tail : ℝ), 0 ≤ lead →
+    schwartzPacketPrice 0 (g+2) u₁ + schwartzPacketPrice 0 (g+2) u₂ ≤ lead*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₁ ≤ tail*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₂ ≤ tail*seed →
+    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    let t := (2:ℝ)^(g+2)
+    let W := ‖(1:ℂ)‖
+    let r := ‖Complex.reCLM‖+‖Complex.imCLM‖
+    let leading := t*(r*(t*W*lead))*‖sharp (β 0)‖ +
+      t*(r*(t*(t*W*‖Complex.I‖)*lead))*‖sharp (β 1)‖
+    let correction := ‖sharp‖*(t*(‖Complex.reCLM‖*W)*tail+t*(‖Complex.imCLM‖*W)*tail)
+    let profile := t*mask*(leading+correction)
+    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
+      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
+    let axis := (2:ℝ)^(g+1)*p*‖read‖
+    let H := registeredSlowStressPrice j (g+1) cG G₀
+    let unit := registeredGaussianUnit g A D₀ μ H axis p profile t
+    let pair := ordinaryReturnCovectors center (v:ℝ) β carrier u₁ u₂ a₁ a₂
+    ∀ (U V : M → Y), tsupport U ⊆ e.symm '' tsupport χ →
+      tsupport V ⊆ e.symm '' tsupport χ →
+      RegisteredSlotRepresentatives j met μ G frame strength e Ω χ pair carrier T.1 T.2 U V →
+    ∀ (ξ : StrongDual ℝ X) (base : X), site.δ ≤ wave l →
+      (∀ z ∈ Z, φ l =ᶠ[𝓝 z] fun y ↦ ξ (y-base)) →
+    let p₀ := (max 1 ‖(2:ℝ) • ξ‖)^(g+1)
+    let osc := ‖Complex.ofRealCLM‖*p₀ + (2:ℝ)^(g+1)*p₀*‖Complex.I‖
+    ∃ P : QuarticModeField n M, P.realField = U ∧ P.imagField = V ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ e.symm '' tsupport χ ∧
+      ∀ sample ⊆ Ω, K ∩ sample ⊆ Z →
+        RegisteredHarmonicPairJet site grade low high (seed*unit) src Ω sample m P ∧
+        ∃ fee : ℝ, 0 ≤ fee ∧ (v:ℝ)^3*fee ≤ seed*((2:ℝ)^g * registeredRotationFee g osc unit) ∧
+        ∀ z ∈ sample, NativePacketBound e z g site.δ P.realField fee ∧
+          NativePacketBound e z g site.δ P.imagField fee := by
+  intro g
+  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_rotating_window (M:=M) (κ:=κ) («ι»:=«ι») (q:=q)
+    j met positive grade cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
+  refine ⟨A,D₀,ha,hd,?_⟩
+  intro site src l h lo hi low high x band e φ wave m carrier G μ clock Ω Z K b v w p
+    hb le scale width op sub target compact buffer regular phaseFee frame strength B geo zero χ mask seed N T
+    cutoff cut ns order input center β u₁ u₂ a₁ a₂ lead tail hl main first second
+    sharp t W r leading correction profile read axis H unit pair U V left right rows ξ base small affine p₀ osc
+  obtain ⟨P,smooth,real,imag,placed,_,get⟩ := buy site src l h lo hi low high x band
+    clock Ω Z K b v w p hb le scale width op sub target compact buffer regular phaseFee
+    frame strength geo zero χ mask seed N T cutoff cut ns order input center β u₁ u₂ a₁ a₂
+    lead tail hl main first second
+  have inside := Set.image_mono (f:=(e.symm : X → M)) buffer
+  have support := Set.image_mono (f:=(e.symm : X → M)) (cutoff.trans buffer)
+  obtain ⟨hu,hv⟩ := RegisteredSlotRepresentatives.unique_fields placed rows
+    (real.trans inside) (imag.trans inside) (left.trans support) (right.trans support)
+  refine ⟨P,hu,hv,smooth,?_,?_⟩
+  · rw [hu,hv]
+    exact union_subset left right
+  intro sample within₀ covered
+  obtain ⟨native,home⟩ := get sample within₀ covered
+  have price := home (seed*unit) le_rfl
+  have nn : 0 ≤ seed*unit := by
+    obtain ⟨_,u,fee,_,_,one,_,cost⟩ := price
+    exact (mul_nonneg (pow_nonneg u.property.le 3) one.budget.2.1).trans cost
+  have hp : 0 < h := by omega
+  have pos : 0 < wave l := by rw [clock]; exact Real.rpow_pos_of_pos site.positive _
+  have hr : (0:ℝ) < (h:ℝ) := by exact_mod_cast hp
+  have pulse : (h:ℝ)*(v:ℝ)^2 = 2*wave l := by
+    rw [scale,registeredHarmonicScale,Real.sq_sqrt (by positivity),mul_div_cancel₀ _ hr.ne']
+  exact ⟨price,registered_affine_native_packets l h hp hi φ wave g v (le.trans hb)
+    pulse ξ base regular affine e P site.δ seed unit small nn native⟩
+
+#print axioms exists_registered_affine_window_fields
+
 #print axioms exists_registered_rotating_window
 
 end CriticalEmbedding.Convergence
