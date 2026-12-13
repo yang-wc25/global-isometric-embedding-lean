@@ -1,0 +1,54 @@
+$ lake build CriticalEmbedding.Correction.Phase1.OccupationConjugation
+[exit=0 duration=7.54s]
+ℹ [1081/1203] Replayed CriticalEmbedding.Correction.Phase1.AlgebraChecks
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1583/1584] Built CriticalEmbedding.Correction.Phase1.OccupationDivisionChecks (2.6s)
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:155:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:156:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:157:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:158:0: 'CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:159:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1584/1584] Built CriticalEmbedding.Correction.Phase1.OccupationConjugation (1.0s)
+info: CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:61:0: 'CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:62:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_conjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:63:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_neg_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:64:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_neg_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1584 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=5.03s]
+CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_neg : ∀ (m lp lm : ℝ) (p q : ℕ),
+  CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier (-m) lp lm p q =
+    (starRingEnd ℂ) (CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier m lp lm p q)
+'CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Correction.Phase1.occupationDivision_conjugate : ∀ {ι : Type u_1} (z f : ι → ℂ),
+  ((CriticalEmbedding.Correction.Phase1.occupationDivision fun i => (starRingEnd ℂ) (z i)) fun i =>
+      (starRingEnd ℂ) (f i)) =
+    fun i => (starRingEnd ℂ) ((CriticalEmbedding.Correction.Phase1.occupationDivision z) f i)
+'CriticalEmbedding.Correction.Phase1.occupationDivision_conjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
