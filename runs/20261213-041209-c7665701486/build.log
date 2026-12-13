@@ -1,0 +1,23 @@
+$ lake build CriticalEmbedding.NewBatch04.NormalizationAll
+[exit=0 duration=49.66s]
+✔ [2536/2542] Built CriticalEmbedding.NewBatch04.L2Operators (10s)
+✔ [2538/2553] Built CriticalEmbedding.NewBatch04.ExteriorNumber (11s)
+✔ [2549/2559] Built CriticalEmbedding.NewBatch04.PolynomialKoszul (7.9s)
+✔ [2567/2571] Built CriticalEmbedding.NewBatch04.HardyModel (9.5s)
+✔ [2568/2571] Built CriticalEmbedding.NewBatch04.HardyNormalization (2.8s)
+✔ [2569/2571] Built CriticalEmbedding.NewBatch04.PolynomialHardy (3.5s)
+✔ [2570/2571] Built CriticalEmbedding.NewBatch04.PolynomialHardyTensor (4.3s)
+✔ [2571/2571] Built CriticalEmbedding.NewBatch04.NormalizationAll (2.4s)
+Build completed successfully (2571 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=10.36s]
+@CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos : ∀ {m : ℕ} (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  0 < CriticalEmbedding.NewBatch04.hardyMonomialNorm a
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise : ∀ {m : ℕ} (j : Fin m)
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  CriticalEmbedding.NewBatch04.hardyMonomialNorm (CriticalEmbedding.NewBatch04.raise j a) =
+    CriticalEmbedding.NewBatch04.shiftWeight j a * CriticalEmbedding.NewBatch04.hardyMonomialNorm a
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
