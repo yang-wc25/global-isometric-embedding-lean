@@ -138,9 +138,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => receiptInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (purchasedRawDecode (n := n) q) pulse
 
 
@@ -154,7 +154,7 @@ variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedd
 
 local notation "innerDebitₚ" => Hdebit ε ratios rp rt strength
 local notation "referenceGraphMapₚ" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
-local notation "Th" t:arg => Tread B spray q t
+local notation:max "Th" t:arg => Tread B spray q t
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
 variable {hh ratios rp rt strength A price η μ B spray q u}
@@ -227,7 +227,7 @@ private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteD
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 local notation "Cells" => physicalTerminalLabels innerDebitₚ
 private abbrev purchasedChartPull (i : «ι») : Model → M := (atlas.chart i).symm
-local notation "chartPullₚ" i:arg => purchasedChartPull atlas i
+local notation:max "chartPullₚ" i:arg => purchasedChartPull atlas i
 open Installation.PolarGap Installation.FiniteStageMetricBudget GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
 open scoped NNReal
 variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα : ∀ j,0<analytic j)
@@ -239,15 +239,15 @@ local notation "firstGradeₚ" => purchasedFirstOrder atlas blocks
 local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) firstEntryₚ (entrySpec).1 (entrySpec).2.1
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-local notation "axisRatioₚ" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
-local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
-local notation "termR" τ:arg t:arg => totalRatio τ t
+local notation:max "axisRatioₚ" t:arg => (fun i : Fin «D».beforePulse => prefixRatio t (Fin.castSucc i))
+local notation:max "pulseR" t:arg => prefixRatio t (Fin.last bCount)
+local notation:max "termR" τ:arg t:arg => totalRatio τ t
 
-local notation "debit" held:arg τ:arg t:arg => Hdebit ε (axisRatioₚ t) (pulseR t) (termR τ t) held
-local notation "recipe" held:arg => purchasedWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+local notation:max "debit" held:arg τ:arg t:arg => Hdebit ε (axisRatioₚ t) (pulseR t) (termR τ t) held
+local notation:max "recipe" held:arg => purchasedWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
   (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := held) (weight := weight) (χ := χ)
-local notation "graphColumnsₚ" held:arg v:arg pl:arg => actualGraphColumns (recipe held) f v physicalHeight s (OriginalGraphAt.immersive pl) (OriginalGraphAt.door pl) weak member₄
-local notation "criticalF" v:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph v height s)
+local notation:max "graphColumnsₚ" held:arg v:arg pl:arg => actualGraphColumns (recipe held) f v physicalHeight s (OriginalGraphAt.immersive pl) (OriginalGraphAt.door pl) weak member₄
+local notation:max "criticalF" v:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph v height s)
 local notation "solvedPhasesₚ" => solvedScalarFamily (CoupledQuint.measuring pos «D».name
   (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
@@ -256,12 +256,12 @@ open Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
 
 variable {qFrame : ℕ} (names : Fin qFrame≃Fin «D».beforePulse⊕(Unit⊕Fin ((2*n-1)-n)))
 variable (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
-local notation "seedBank" held:arg u:arg smoothPl:arg immersivePl:arg doorPl:arg =>
+local notation:max "seedBank" held:arg u:arg smoothPl:arg immersivePl:arg doorPl:arg =>
   OriginalPolarSeeds «D» raw z m ρ θ ds χ ε held weight weak fields u height s h₇
     smoothPl hh immersivePl doorPl rooms names
 local notation "donorFractionₚ" => (fun j : Fin bCount => donorFraction χ (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc j))
-local notation "ballAt" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
-local notation "initialBall" a:arg => Metric.ball (atlas.chart (rooms.chart a) a)
+local notation:max "ballAt" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
+local notation:max "initialBall" a:arg => Metric.ball (atlas.chart (rooms.chart a) a)
   (FundedPolarChartCover.collarRadius (rooms.radius a) 0)
 
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
@@ -277,21 +277,21 @@ local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (purchasedRawDecode (n := n) q) y i
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (purchasedRawDecode (n := n) q) y i
 
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
   (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
-local notation "shapeRoom" roomIndex:arg roomRadius:arg a:arg order:arg charge:arg radius:arg held:arg h:arg η:arg late:arg => ElectedShapeChartRoom
+local notation:max "shapeRoom" roomIndex:arg roomRadius:arg a:arg order:arg charge:arg radius:arg held:arg h:arg η:arg late:arg => ElectedShapeChartRoom
   («D»:=«D») (seed:=seed) (spray:=spray) (q:=purchasedRawDecode (n:=n) q) (σ:=χ) (weight:=weight)
   (weak:=weak) (fields:=fields) (h:=qFrame) material (atlas.chart roomIndex) rawSmooth order
   (Metric.closedBall (atlas.chart roomIndex a) (roomRadius/8))
   (Metric.ball (atlas.chart roomIndex a) (roomRadius/4)) charge radius held h η late
 
 local notation "fullMenu" => physicalTerminalLabels (Hdebit ε (fun _ => 1) 1 1 1)
-local notation "columnRoom" h:arg η:arg cost:arg => TwoColumnRoom (n:=n) (d:=criticalDim n) (p:=criticalDim n)
+local notation:max "columnRoom" h:arg η:arg cost:arg => TwoColumnRoom (n:=n) (d:=criticalDim n) (p:=criticalDim n)
   (q:=qFrame) (Reg:=Register n) (Lab:=fullMenu) (Donor:=Fin bCount) (Copy:=Fin 2) h η cost
 
 /-- The strengthened branch records the initial normal frame for these same column readings. -/
@@ -3675,8 +3675,8 @@ theorem originalCompleteMatrixRows_kernel_frame
 end FullMatrixRows
 
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
-local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
-local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+local notation:max "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
+local notation:max "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
   radius₁ B spray (purchasedRawDecode (n:=n) q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
 
 /-- The explicit matrix of the full original held and Fourier packet in the
@@ -5004,11 +5004,11 @@ theorem signed_physical_cover (P : PhysicalMeanMenu N y hy Ω) (signed : P.Signe
     obtain ⟨i,h⟩ := signed v hv
     exact ⟨i,by rw [real_inner_comm]; exact h⟩
   obtain ⟨ε,r,he,hr,stable⟩ := finite_positive_span_stable P.vector sign
-  have hull := (stable P.vector (fun j => by simpa using he.le)).2
+  have «hull» := (stable P.vector (fun j => by simpa using he.le)).2
   let A : PhysicalMeanCover N y hy Ω :=
     { count := 1, menu := fun _ => P, signed := fun _ => signed, mask := fun _ => 1,
       guard := fun _ => 1, partition := by simp }
-  refine ⟨r,hr,hull,A,fun _ => rfl,?_⟩
+  refine ⟨r,hr,«hull»,A,fun _ => rfl,?_⟩
   intro a C H v
   exact sub_eq_zero.mp (A.selected_kills_kernel a C H v v.property)
 
@@ -5985,9 +5985,9 @@ theorem compact_joint_signed_weight
     (ρ strength frameBound : ℝ) (hs : 0<strength) (small : ρ≤cell.scale)
     (H : Set JRaw) (kH : IsCompact H) (onto : ∀ w∈H,Surjective w.2.1)
     (bought : ∀ w∈H,cell.works tensor metric basis src μ L w) :
-    ∃ λ₀>0,∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,∀ b:JFrame,‖b‖≤frameBound →
+    ∃ «λ₀»>0,∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,∀ b:JFrame,‖b‖≤frameBound →
       (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
-      λ₀≤jointHaarWeight tensor metric basis src cell a (t,(w,b)) := by
+      «λ₀»≤jointHaarWeight tensor metric basis src cell a (t,(w,b)) := by
   classical
   let Θ := NativeMarkSource r cell.d
   let offsets : Set Θ := (fun p:ℝ×Θ => p.1 • p.2) '' (Icc 0 ρ ×ˢ L)
@@ -6016,12 +6016,12 @@ theorem compact_joint_signed_weight
     have price := jointHaarWeight_paid tensor metric basis src cell positive 1 L μ og rg
       z.1 hit (onto _ hz.2.1) work z.2.2
     exact ⟨price.1,price.2.2 inj⟩
-  obtain ⟨λ₀,hλ,low⟩ : ∃ λ₀>0,∀ z∈V,λ₀≤weight z := by
+  obtain ⟨«λ₀»,«hλ»,low⟩ : ∃ «λ₀»>0,∀ z∈V,«λ₀»≤weight z := by
     by_cases ne : V.Nonempty
     · obtain ⟨p,hp,minimal⟩ := kv.exists_isMinOn ne (fun z hz => (atV z hz).1.continuousWithinAt)
       exact ⟨weight p,(atV p hp).2,fun _ hz => minimal hz⟩
     · exact ⟨1,zero_lt_one,fun z hz => False.elim (ne ⟨z,hz⟩)⟩
-  refine ⟨λ₀,hλ,?_⟩
+  refine ⟨«λ₀»,«hλ»,?_⟩
   intro a ha t ht w hw b hb coercive
   have mem : (a • t,(w,b))∈V := ⟨⟨(a,t),⟨ha,ht⟩,rfl⟩,hw,hb,coercive⟩
   simpa only [weight,jointHaarWeight,one_smul] using low _ mem
@@ -6041,7 +6041,8 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
     ∃ δ₀>0,δ₀≤ρ ∧ ∀ strength:ℝ,0<strength → ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤δ₀ →
       ∀ b:JFrame,‖b‖≤frameBound → (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
       ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
-        (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
+        (∀ t∈L,
+                let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
                 ρ≤sg*mixedStressCovector tensor ξ ξ q) →
         floor≤sg*jointPhysicalHaarColumn tensor metric basis src cell a L μ (w,b) q := by
   classical
@@ -6051,14 +6052,14 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
     exact bought v hv w close.le
   refine ⟨δ₀,hd,lδ,?_⟩
   intro strength hs
-  obtain ⟨λ₀,hλ,paid⟩ := compact_joint_signed_weight tensor metric basis src cell positive
+  obtain ⟨«λ₀»,«hλ»,paid⟩ := compact_joint_signed_weight tensor metric basis src cell positive
     L compact μ og rg ρ strength frameBound hs small H kH (fun w hw => (raw w hw).1) works
   let ν := compactMaterialHaar L μ
   letI : CompactSpace L := isCompact_iff_compactSpace.mp compact
   letI : IsFiniteMeasure ν := (compactMaterialHaar_spec L μ compact).1
   have nz : 0<ν univ := original_body_mass μ L compact mass
   have positiveMass : 0<ν.real univ := ENNReal.toReal_pos nz.ne' (measure_ne_top ν univ)
-  refine ⟨λ₀*ρ*ν.real univ,mul_pos (mul_pos hλ hρ) positiveMass,?_⟩
+  refine ⟨«λ₀»*ρ*ν.real univ,mul_pos (mul_pos «hλ» hρ) positiveMass,?_⟩
   intro v hv w close b hb lower a ha haρ q sg signed
   have hw := inc v hv w close
   have work := works w hw
@@ -6075,20 +6076,20 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
   have ih : Integrable f₁ ν := by
     rw [←integrableOn_univ]
     exact ct.continuousOn.integrableOn_compact isCompact_univ
-  have compare (t:L) : λ₀*ρ≤sg*f₁ t q := by
+  have compare (t:L) : «λ₀»*ρ≤sg*f₁ t q := by
     let ξ := src.chart (1,cell.angle (w,cell.sectionPoint w+a • t.val))
     let weight := jointHaarWeight tensor metric basis src cell a (t.val,(w,b))
-    have lw : λ₀≤weight := paid a ⟨ha.le,haρ⟩ t t.property w hw b hb lower
+    have lw : «λ₀»≤weight := paid a ⟨ha.le,haρ⟩ t t.property w hw b hb lower
     have ltq : ρ≤sg*mixedStressCovector tensor ξ ξ q := signed t t.property
     calc
-      λ₀*ρ ≤ weight*(sg*mixedStressCovector tensor ξ ξ q) :=
-        mul_le_mul lw ltq hρ.le (hλ.le.trans lw)
+      «λ₀»*ρ ≤ weight*(sg*mixedStressCovector tensor ξ ξ q) :=
+        mul_le_mul lw ltq hρ.le («hλ».le.trans lw)
       _ = sg*f₁ t q := by change _=sg*(weight*mixedStressCovector tensor ξ ξ q); ring
-  have hi := integral_mono (integrable_const (λ₀*ρ))
+  have hi := integral_mono (integrable_const («λ₀»*ρ))
     (((ContinuousLinearMap.apply ℝ ℝ q).integrable_comp ih).const_mul sg) compare
-  change λ₀*ρ*ν.real univ≤sg*(∫ t,f₁ t ∂ν) q
+  change «λ₀»*ρ*ν.real univ≤sg*(∫ t,f₁ t ∂ν) q
   rw [ContinuousLinearMap.integral_apply ih,←integral_const_mul]
-  simpa only [integral_const,smul_eq_mul,mul_comm (ν.real univ) (λ₀*ρ)] using hi
+  simpa only [integral_const,smul_eq_mul,mul_comm (ν.real univ) («λ₀»*ρ)] using hi
 
 theorem jointPhysicalHaarColumn_signed_tube
     (positive : ∀ v:Fibre,v≠0→0<metric v v)
@@ -6101,7 +6102,8 @@ theorem jointPhysicalHaarColumn_signed_tube
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤δ₀ →
       ∀ b:JFrame,‖b‖≤frameBound → (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
       ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
-        (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
+        (∀ t∈L,
+                let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
                 ρ≤sg*mixedStressCovector tensor ξ ξ q) →
         floor≤sg*jointPhysicalHaarColumn tensor metric basis src cell a L μ (w,b) q := by
   obtain ⟨δ₀,hδ,small,purchase⟩:=
@@ -6400,7 +6402,7 @@ private theorem compact_joint_gaussian_raw
     cr.snd.fst.comp continuous_fst.continuousOn (fun _ h=>h.1)
   have cont : ContinuousOn (fun q:(Θ×JHost)×Model=>(raw q.1).2.1 q.2 q.2) sphereBody :=
     (form.clm_apply continuous_snd.continuousOn).clm_apply continuous_snd.continuousOn
-  obtain ⟨«λ»,hλ,unit⟩ := ks.exists_forall_le' cont (a:=0) (by
+  obtain ⟨«λ»,«hλ»,unit⟩ := ks.exists_forall_le' cont (a:=0) (by
     intro q hq
     apply (atV q.1 hq.1).2 q.2
     intro zero
@@ -6423,7 +6425,7 @@ private theorem compact_joint_gaussian_raw
   have placed (a:ℝ) (ha:a∈Icc 0 ρ) (t:Θ) (ht:t∈L) (w:JRaw) (hw:w∈H)
       (b:JFrame) (hb:‖b‖≤frameBound) : (a • t,(w,b))∈V :=
     ⟨⟨(a,t),⟨ha,ht⟩,rfl⟩,hw,by simpa only [Metric.mem_closedBall,dist_zero_right] using hb⟩
-  refine ⟨«λ»,hλ,fun a ha t ht w hw b hb=>floor _ (placed a ha t ht w hw b hb),?_⟩
+  refine ⟨«λ»,«hλ»,fun a ha t ht w hw b hb=>floor _ (placed a ha t ht w hw b hb),?_⟩
   intro J
   have each (k:ℕ) : ∃ fee>0,∀ p∈V,‖iteratedFDeriv ℝ k raw p‖≤fee := by
     have continuous : ContinuousOn (iteratedFDeriv ℝ k raw) V := fun p hp=>
@@ -6460,12 +6462,12 @@ theorem jointPhysicalGaussianRaw_tube
   intro raw
   obtain ⟨δ₀,hd,below,H,kH,contain,«near»⟩ :=
     compact_signed_raw_tube ρ hρ B V kB inside onto
-  obtain ⟨«λ»,hλ,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
+  obtain ⟨«λ»,«hλ»,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
     positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(«near» w hw).1) (by
       intro w hw
       obtain ⟨v,hv,close⟩ := («near» w hw).2
       exact bought v hv w close.le)
-  refine ⟨δ₀,hd,below,«λ»,hλ,?_,?_⟩
+  refine ⟨δ₀,hd,below,«λ»,«hλ»,?_,?_⟩
   · intro v hv w hw b hb a ha t ht
     exact floor a ha t ht w (contain v hv w hw) b hb
   · intro J
@@ -7213,9 +7215,9 @@ theorem compact_joint_signed_weight_of_projected_right {WeakSpace:Type*}
       let pt:=(w,cell.sectionPoint w+a • t)
       let ξ:=src.chart (1,cell.angle pt)
       W (jointPhysicalRightLift tensor metric w.2.1 ξ (cell.right pt i))≠0) :
-    ∃ λ₀>0,∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,∀ frame:JFrame,‖frame‖≤frameBound →
+    ∃ «λ₀»>0,∀ a∈Icc 0 ρ,∀ t∈L,∀ w∈H,∀ frame:JFrame,‖frame‖≤frameBound →
       (∀ v:JOut,‖W v‖≤‖frame v‖) →
-      λ₀≤jointHaarWeight tensor metric basis src cell a (t,(w,frame)) := by
+      «λ₀»≤jointHaarWeight tensor metric basis src cell a (t,(w,frame)) := by
   classical
   let Θ:=NativeMarkSource r cell.d
   let offsets:Set Θ:=(fun p:ℝ×Θ=>p.1 • p.2) '' (Icc 0 ρ×ˢL)
@@ -7245,13 +7247,13 @@ theorem compact_joint_signed_weight_of_projected_right {WeakSpace:Type*}
       simpa only [one_smul,←off] using seen z.2.1 hz.2.1 a ha t ht
     exact ⟨continuous,jointHaarWeight_pos_of_projected_right tensor metric basis src cell
       1 L μ work z.1 hit W z.2.2 hz.2.2.2 visible⟩
-  obtain ⟨λ₀,hλ,lower⟩:∃ λ₀>0,∀ z∈V,λ₀≤weight z:=by
+  obtain ⟨«λ₀»,«hλ»,lower⟩:∃ «λ₀»>0,∀ z∈V,«λ₀»≤weight z:=by
     by_cases nonempty:V.Nonempty
     · obtain ⟨z,hz,minimal⟩:=kv.exists_isMinOn nonempty
         (fun p hp=>(atV p hp).1.continuousWithinAt)
       exact ⟨weight z,(atV z hz).2,fun _ hp=>minimal hp⟩
     · exact ⟨1,zero_lt_one,fun z hz=>False.elim (nonempty ⟨z,hz⟩)⟩
-  refine ⟨λ₀,hλ,?_⟩
+  refine ⟨«λ₀»,«hλ»,?_⟩
   intro a ha t ht w hw frame bound preserved
   have member:(a • t,(w,frame))∈V:=⟨⟨(a,t),⟨ha,ht⟩,rfl⟩,hw,bound,preserved⟩
   simpa only [weight,jointHaarWeight,one_smul] using lower _ member
@@ -7293,7 +7295,7 @@ theorem jointPhysicalHaarColumn_signed_tube_of_projected_right {WeakSpace:Type*}
       W (jointPhysicalRightLift tensor metric w.2.1 ξ (cell.right pt i))≠0:=by
     obtain ⟨v,hv,close⟩:=(raw w hw).2
     exact seen v hv w close.le
-  obtain ⟨λ₀,hλ,priced⟩:=compact_joint_signed_weight_of_projected_right
+  obtain ⟨«λ₀»,«hλ»,priced⟩:=compact_joint_signed_weight_of_projected_right
     tensor metric basis src cell positive L compact μ og rg ρ frameBound small H kH
       (fun w hw=>(raw w hw).1) works W visibility
   let ν:=compactMaterialHaar L μ
@@ -7301,29 +7303,29 @@ theorem jointPhysicalHaarColumn_signed_tube_of_projected_right {WeakSpace:Type*}
   letI : IsFiniteMeasure ν:=(compactMaterialHaar_spec L μ compact).1
   have nonzero:0<ν univ:=original_body_mass μ L compact mass
   have massPositive:0<ν.real univ:=ENNReal.toReal_pos nonzero.ne' (measure_ne_top ν univ)
-  refine ⟨δ₀,hd,below,λ₀*ρ*ν.real univ,mul_pos (mul_pos hλ hρ) massPositive,?_⟩
+  refine ⟨δ₀,hd,below,«λ₀»*ρ*ν.real univ,mul_pos (mul_pos «hλ» hρ) massPositive,?_⟩
   intro v hv w close frame upper preserved a ha smallScale q sg signed
   have member:=contained v hv w close
   let field:=fun t:L=>jointPhysicalHaarIntegrand tensor metric basis src cell a (t.val,(w,frame))
   have integrable:Integrable field ν:=
     jointPhysicalHaarColumn_integrable tensor metric basis src cell positive a ha
       (smallScale.trans small) L compact μ og rg (raw w member).1 (works w member) frame
-  have compare (t:L) : λ₀*ρ≤sg*field t q:=by
+  have compare (t:L) : «λ₀»*ρ≤sg*field t q:=by
     let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t.val))
     let weight:=jointHaarWeight tensor metric basis src cell a (t.val,(w,frame))
-    have lower:λ₀≤weight:=priced a ⟨ha.le,smallScale⟩ t t.property w member frame upper preserved
+    have lower:«λ₀»≤weight:=priced a ⟨ha.le,smallScale⟩ t t.property w member frame upper preserved
     have test:ρ≤sg*mixedStressCovector tensor ξ ξ q:=signed t t.property
     calc
-      λ₀*ρ≤weight*(sg*mixedStressCovector tensor ξ ξ q):=
-        mul_le_mul lower test hρ.le (hλ.le.trans lower)
+      «λ₀»*ρ≤weight*(sg*mixedStressCovector tensor ξ ξ q):=
+        mul_le_mul lower test hρ.le («hλ».le.trans lower)
       _=sg*field t q:=by
         change _=sg*(weight*mixedStressCovector tensor ξ ξ q)
         ring
-  have integral:=integral_mono (integrable_const (λ₀*ρ))
+  have integral:=integral_mono (integrable_const («λ₀»*ρ))
     (((ContinuousLinearMap.apply ℝ ℝ q).integrable_comp integrable).const_mul sg) compare
-  change λ₀*ρ*ν.real univ≤sg*(∫ t,field t ∂ν) q
+  change «λ₀»*ρ*ν.real univ≤sg*(∫ t,field t ∂ν) q
   rw [ContinuousLinearMap.integral_apply integrable,←integral_const_mul]
-  simpa only [integral_const,smul_eq_mul,mul_comm (ν.real univ) (λ₀*ρ)] using integral
+  simpa only [integral_const,smul_eq_mul,mul_comm (ν.real univ) («λ₀»*ρ)] using integral
 
 
 /-- Both original right lifts, read at the actual displaced angular
@@ -8465,7 +8467,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
       (nominal '' anchors) (family k) kb incl onto wf
   choose radius posRadius below lower posLower floor jets using each
   obtain ⟨δ₀,hδ,small⟩ := positive_floor_on_finset radius posRadius Finset.univ
-  obtain ⟨«λ»,hλ,lowerLe⟩ := positive_floor_on_finset lower posLower Finset.univ
+  obtain ⟨«λ»,«hλ»,lowerLe⟩ := positive_floor_on_finset lower posLower Finset.univ
   choose value posValue valuePrice using fun k:T.centers=>jets k 0
   let M₀ := 1+∑ k,value k
   have sumValue : 0≤∑ k,value k := Finset.sum_nonneg fun k _=>(posValue k).le
@@ -8473,7 +8475,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     have h := Finset.single_le_sum (fun j _=>(posValue j).le) (Finset.mem_univ k)
     dsimp only [M₀]
     linarith
-  refine ⟨min r₀ δ₀,lt_min T.positive hδ,min_le_left _ _,«λ»,hλ,M₀,
+  refine ⟨min r₀ δ₀,lt_min T.positive hδ,min_le_left _ _,«λ»,«hλ»,M₀,
     by dsimp only [M₀];linarith,?_,?_⟩
   · intro k z hz w hw b hb a ha θ hθ
     have close := hw.trans ((min_le_right _ _).trans (small k (Finset.mem_univ k)))
@@ -8526,9 +8528,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body (R.nomination l) (T.cell (R.index l)).d,∀ k≤J,
             ‖iteratedFDeriv ℝ k (raw l) (a • θ,(R.raw l C D₁,b))‖≤price := by
-  obtain ⟨δ₀,hδ₀,small,«λ»,hλ,M₀,hM,zero,all⟩ :=
+  obtain ⟨δ₀,hδ₀,small,«λ»,«hλ»,M₀,hM,zero,all⟩ :=
     T.joint_gaussian_prices_before_scale positive cp ca compact frameBound
-  refine ⟨δ₀,hδ₀,small,«λ»,hλ,M₀,hM,?_⟩
+  refine ⟨δ₀,hδ₀,small,«λ»,«hλ»,M₀,hM,?_⟩
   intro δ hδ below paid R raw
   have «near» (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
       (hz:z∈R.window l) (C:Fibre→L[ℝ]Out₁)
@@ -8587,7 +8589,8 @@ theorem exists_normalized_mean_kernel_graph (N₀ : NormalMeanChart Fibre h F e 
   have openW : IsOpen W :=
     (reg.continuousOn.norm).isOpen_inter_preimage op (isOpen_Iio (a:=(2:ℝ)))
   have yw : y₀∈W := ⟨here,bound.trans_lt (by norm_num)⟩
-  exact ⟨{domain:=W,isOpen_domain:=openW,center_mem:=yw,inclusion:=A₀,
+  exact ⟨{
+      domain:=W,isOpen_domain:=openW,center_mem:=yw,inclusion:=A₀,
       smooth_inclusion:=reg.mono inter_subset_left,coordinates:=K.orthogonalProjectionOnto,
       fiberEquiv:=fun z hz => eqv z hz.1,
       inclusion_eq:=fun z hz v => (forward z hz.1 v).symm,
@@ -9178,7 +9181,8 @@ theorem exists_quantitative_normalized_kernel_graph
     intro z hz
     obtain ⟨e₀,same⟩ := (blocks z hz).1
     exact (supportedKernelParametrization_contDiffAt (B₀ y₀) onto (B₀ z) e₀ same.symm).comp_contDiffWithinAt z ((regular.mono (show U₀⊆O₀ from inter_subset_left)) z hz)
-  exact ⟨{domain:=U₀,isOpen_domain:=openU,center_mem:=centerU,
+  exact ⟨{
+      domain:=U₀,isOpen_domain:=openU,center_mem:=centerU,
       inclusion:=inclusion,smooth_inclusion:=smoothInclusion,
       coordinates:=(B₀ y₀).ker.orthogonalProjectionOnto,
       fiberEquiv:=eqv,inclusion_eq:=fun z hz u => (forward z hz u).symm,
@@ -10276,7 +10280,7 @@ theorem normalized_material_amplitude_price (J K : ℕ) (R:ℝ) (nonneg:0≤R) :
       (bump:κ→X₀→ℝ) (Ω B:Set X₀),IsOpen Ω →
       (∀ i,ContDiffOn ℝ ∞ (bump i) Ω) → B⊆Ω →
       (∀ x∈Ω,∃ i,bump i x=1) →
-      (∀ i x∈B,bump i x∈Icc (0:ℝ) 1) →
+      (∀ i, ∀ x∈B,bump i x∈Icc (0:ℝ) 1) →
       (∀ x∈B,(Finset.univ.filter (fun i:κ=>x∈tsupport (bump i))).card≤K) →
       ∀ v:{s:ℝ // 0<s},(∀ i,WeightedJetBound J v B (bump i) R) →
       ∀ i,WeightedJetBound J v B
