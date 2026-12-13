@@ -100,8 +100,8 @@ private theorem election_grid_jac (k : ℕ) {h t d β : ℝ} (hh : 0 < h) (hd : 
   have hq : t / d = h^β := (div_eq_iff hd.ne').2 (stepEq.trans (mul_comm _ _))
   rw [hq, ← Real.rpow_natCast (h^β) k, ← Real.rpow_mul hh.le, mul_comm β (k:ℝ)]
 
-private theorem registeredTracePart {b : Bool} {A B C D : Prop}
-    (h : MaterialEstimateWithRows b A (B ∧ C)) (n : D) : MaterialEstimateWithRows b D B := by
+private theorem registeredTracePart {b : Bool} {A B C «D» : Prop}
+    (h : MaterialEstimateWithRows b A (B ∧ C)) (n : «D») : MaterialEstimateWithRows b «D» B := by
   cases b
   · exact n
   · exact ⟨n,h.2.1⟩

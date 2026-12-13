@@ -3034,16 +3034,16 @@ section MovingGround
 
 /-- The first moving correction to the frozen sine column. The tangent
 coefficient is taken at the original center, with no change of angular point. -/
-def registeredGroundMotion (ξ : StrongDual ℝ X) (z : X) (D : X →L[ℝ] Y) (y : X) : Y :=
-  let A := (-1/2:ℝ) • D
+def registeredGroundMotion (ξ : StrongDual ℝ X) (z : X) («D» : X →L[ℝ] Y) (y : X) : Y :=
+  let A := (-1/2:ℝ) • «D»
   (ξ y-ξ z) • (A y-A z)
 
-theorem registered_ground_motion_jet (ξ : StrongDual ℝ X) (z : X) (D : X →L[ℝ] Y) :
-    let C := registeredGroundMotion ξ z D
+theorem registered_ground_motion_jet (ξ : StrongDual ℝ X) (z : X) («D» : X →L[ℝ] Y) :
+    let C := registeredGroundMotion ξ z «D»
     ContDiff ℝ ∞ C ∧ C z = 0 ∧ fderiv ℝ C z = 0 ∧
-    ∀ u : X, fderiv ℝ (fderiv ℝ C) z u u = -(ξ u) • D u := by
+    ∀ u : X, fderiv ℝ (fderiv ℝ C) z u u = -(ξ u) • «D» u := by
   intro C
-  let A := (-1/2:ℝ) • D
+  let A := (-1/2:ℝ) • «D»
   have reg : ContDiff ℝ ∞ C :=
     (ξ.contDiff.sub contDiff_const).smul (A.contDiff.sub contDiff_const)
   have first (x u : X) : fderiv ℝ C x u =
@@ -3074,14 +3074,14 @@ theorem registered_ground_motion_jet (ξ : StrongDual ℝ X) (z : X) (D : X →L
 
 /-- Test the actual position allowance at the center. The second derivative
 of the displacement is seen at the square of the observing wavelength. -/
-theorem registered_ground_motion_cost (ξ : StrongDual ℝ X) (z : X) (D : X →L[ℝ] Y)
+theorem registered_ground_motion_cost (ξ : StrongDual ℝ X) (z : X) («D» : X →L[ℝ] Y)
     (V : X → Y) (u : X) (m : ℕ) (hm : 1 ≤ m) (δ : {d:ℝ // 0<d}) (O : Set X)
     (cost : ℝ)
-    (paid : ForcingJet (m+1) δ O {z} (V-(V+registeredGroundMotion ξ z D)) cost) :
-    (δ:ℝ)^2*(|ξ u|*‖D u‖) ≤ cost*‖u‖*‖u‖ := by
-  let C := registeredGroundMotion ξ z D
-  obtain ⟨reg,_,_,read⟩ := registered_ground_motion_jet ξ z D
-  have eq : V-(V+registeredGroundMotion ξ z D) = -C := by unfold C; abel
+    (paid : ForcingJet (m+1) δ O {z} (V-(V+registeredGroundMotion ξ z «D»)) cost) :
+    (δ:ℝ)^2*(|ξ u|*‖«D» u‖) ≤ cost*‖u‖*‖u‖ := by
+  let C := registeredGroundMotion ξ z «D»
+  obtain ⟨reg,_,_,read⟩ := registered_ground_motion_jet ξ z «D»
+  have eq : V-(V+registeredGroundMotion ξ z «D») = -C := by unfold C; abel
   rw [eq] at paid
   have upper : (δ:ℝ)^2*‖fderiv ℝ (fderiv ℝ C) z‖ ≤ cost := by
     have jet := paid.budget.2.2 2 (by omega) z (mem_singleton _)
@@ -3091,8 +3091,8 @@ theorem registered_ground_motion_cost (ξ : StrongDual ℝ X) (z : X) (D : X →
         rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
         exact jet)
   let H := fderiv ℝ (fderiv ℝ C) z
-  have h : ‖H u u‖ = |ξ u|*‖D u‖ := by
-    change ‖fderiv ℝ (fderiv ℝ (registeredGroundMotion ξ z D)) z u u‖ = _
+  have h : ‖H u u‖ = |ξ u|*‖«D» u‖ := by
+    change ‖fderiv ℝ (fderiv ℝ (registeredGroundMotion ξ z «D»)) z u u‖ = _
     rw [read u,norm_smul,Real.norm_eq_abs,abs_neg]
   rw [← h]
   calc
@@ -3332,24 +3332,24 @@ theorem registered_ground_carrier (m : PolynomialMark (Fin 1) n (criticalDim n))
 /-- Moving the sine column at half its tangent speed preserves *both*
 central velocities. -/
 def registeredMovingPosition (a b : X → ℝ) (z : X) (A B : Y)
-    (D : X →L[ℝ] Y) (x : X) : Y :=
-  a x • A + b x • (B + (1/2:ℝ) • D (x-z))
+    («D» : X →L[ℝ] Y) (x : X) : Y :=
+  a x • A + b x • (B + (1/2:ℝ) • «D» (x-z))
 
 theorem registered_moving_velocity (a b : X → ℝ) (z : X) (A B : Y)
-    (D : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) :
-    let W := registeredMovingPosition a b z A B D
+    («D» : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) :
+    let W := registeredMovingPosition a b z A B «D»
     ContDiff ℝ ∞ W ∧ ∀ x u : X, fderiv ℝ W x u =
-      fderiv ℝ a x u • A + fderiv ℝ b x u • (B + (1/2:ℝ) • D (x-z)) +
-      b x • ((1/2:ℝ) • D u) := by
+      fderiv ℝ a x u • A + fderiv ℝ b x u • (B + (1/2:ℝ) • «D» (x-z)) +
+      b x • ((1/2:ℝ) • «D» u) := by
   intro W
-  let L := fun x => B + (1/2:ℝ) • D (x-z)
+  let L := fun x => B + (1/2:ℝ) • «D» (x-z)
   have sl : ContDiff ℝ ∞ L :=
-    contDiff_const.add ((D.contDiff.comp (contDiff_id.sub contDiff_const)).const_smul _)
+    contDiff_const.add ((«D».contDiff.comp (contDiff_id.sub contDiff_const)).const_smul _)
   refine ⟨(sa.smul contDiff_const).add (sb.smul sl),?_⟩
   intro x u
-  have dl : HasFDerivAt L ((1/2:ℝ) • D) x := by
+  have dl : HasFDerivAt L ((1/2:ℝ) • «D») x := by
     simpa [L,Function.comp_def] using
-      (((D.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z)).const_smul (1/2:ℝ)).const_add B)
+      (((«D».hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const z)).const_smul (1/2:ℝ)).const_add B)
   have h := (((sa.differentiable (by simp) x).hasFDerivAt.smul_const A).add
     ((sb.differentiable (by simp) x).hasFDerivAt.smul dl))
   rw [show fderiv ℝ W x = _ from h.fderiv]
@@ -3359,38 +3359,38 @@ theorem registered_moving_velocity (a b : X → ℝ) (z : X) (A B : Y)
 
 set_option maxHeartbeats 1800000 in
 theorem registered_moving_center (a b : X → ℝ) (z : X) (A B : Y)
-    (D : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b)
+    («D» : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b)
     (da : fderiv ℝ a z = 0) (bz : b z = 0) (u : X)
     (G : X →L[ℝ] Y) (K : Y)
     (na : inner ℝ (G u) A = 0) (nb : inner ℝ (G u) B = 0)
-    (transport : inner ℝ (G u) (D u) + inner ℝ K B = 0) :
-    let W := registeredMovingPosition a b z A B D
+    (transport : inner ℝ (G u) («D» u) + inner ℝ K B = 0) :
+    let W := registeredMovingPosition a b z A B «D»
     W z = a z • A ∧ fderiv ℝ W z u = fderiv ℝ b z u • B ∧
     inner ℝ K (fderiv ℝ W z u) + inner ℝ (G u) (fderiv ℝ (fderiv ℝ W) z u u) = 0 := by
   intro W
-  obtain ⟨sw,read⟩ := registered_moving_velocity a b z A B D sa sb
+  obtain ⟨sw,read⟩ := registered_moving_velocity a b z A B «D» sa sb
   have first : fderiv ℝ W z u = fderiv ℝ b z u • B := by
     rw [read]
     simp [da,bz]
   refine ⟨by simp [W,registeredMovingPosition,bz],first,?_⟩
-  let L := fun x => B + (1/2:ℝ) • D (x-z)
-  have dl : HasFDerivAt L ((1/2:ℝ) • D) z := by
+  let L := fun x => B + (1/2:ℝ) • «D» (x-z)
+  have dl : HasFDerivAt L ((1/2:ℝ) • «D») z := by
     simpa [L,Function.comp_def] using
-      (((D.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_smul (1/2:ℝ)).const_add B)
+      (((«D».hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_smul (1/2:ℝ)).const_add B)
   have row (f : X → ℝ) (sf : ContDiff ℝ ∞ f) :
       DifferentiableAt ℝ (fun x => fderiv ℝ f x u) z :=
     ((sf.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z).clm_apply
       (differentiableAt_const u)
   have h := (((row a sa).hasFDerivAt.smul_const A).add
     ((row b sb).hasFDerivAt.smul dl)).add
-      ((sb.differentiable (by simp) z).hasFDerivAt.smul_const ((1/2:ℝ) • D u))
+      ((sb.differentiable (by simp) z).hasFDerivAt.smul_const ((1/2:ℝ) • «D» u))
   have diff : DifferentiableAt ℝ (fderiv ℝ W) z :=
     (sw.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
   have pair : fderiv ℝ (fun x => fderiv ℝ W x u) z u = fderiv ℝ (fderiv ℝ W) z u u := by
     rw [fderiv_clm_apply diff (differentiableAt_const u)]
     simp
   have same : (fun x => fderiv ℝ W x u) =
-      (fun x => fderiv ℝ a x u • A + fderiv ℝ b x u • L x + b x • ((1/2:ℝ) • D u)) :=
+      (fun x => fderiv ℝ a x u • A + fderiv ℝ b x u • L x + b x • ((1/2:ℝ) • «D» u)) :=
     funext fun x => read x u
   rw [first,← pair,same,h.fderiv]
   simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
@@ -3503,18 +3503,18 @@ theorem OriginalSpatialSiteRoom.registered_unfrozen_pair
 /-- Away from the center both new velocity terms enter the diagonal
 invoice.  At x = z the two increments vanish since the sine is zero. -/
 theorem registered_moving_diagonal (a b : X → ℝ) (z : X) (A B : Y)
-    (D : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) (x u v : X) :
-    let W := registeredMovingPosition a b z A B D
+    («D» : X →L[ℝ] Y) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) (x u v : X) :
+    let W := registeredMovingPosition a b z A B «D»
     let V := registeredMovingPosition a b z A B 0
-    let E := fun h : X => fderiv ℝ b x h • ((1/2:ℝ) • D (x-z)) +
-      b x • ((1/2:ℝ) • D h)
+    let E := fun h : X => fderiv ℝ b x h • ((1/2:ℝ) • «D» (x-z)) +
+      b x • ((1/2:ℝ) • «D» h)
     (∀ h, fderiv ℝ W x h = fderiv ℝ V x h + E h) ∧
     |inner ℝ (fderiv ℝ W x u) (fderiv ℝ W x v) -
       inner ℝ (fderiv ℝ V x u) (fderiv ℝ V x v)| ≤
       ‖E u‖ * ‖fderiv ℝ W x v‖ + ‖fderiv ℝ V x u‖ * ‖E v‖ := by
   intro W V E
   have changeRow (h : X) : fderiv ℝ W x h = fderiv ℝ V x h + E h := by
-    rw [(registered_moving_velocity a b z A B D sa sb).2,
+    rw [(registered_moving_velocity a b z A B «D» sa sb).2,
       (registered_moving_velocity a b z A B 0 sa sb).2]
     simp only [E,ContinuousLinearMap.zero_apply,smul_zero,add_zero,smul_add]
     abel
@@ -3636,18 +3636,18 @@ theorem registered_slow_pulse (ξ : StrongDual ℝ X) (z : X) (δ : ℝ) (hd : �
   rw [same,show fderiv ℝ (fun x => g (t x) • L) z = _ from h.fderiv]
   cases im <;> simp [L,ContinuousLinearMap.smulRight_apply] <;> field_simp [hd] <;> ring
 
-def registeredSlowRow (a b p q χ : X → ℝ) (A B C D : Y) (x : X) : Y :=
-  a x • A + b x • B + χ x • (p x • C + q x • D)
+def registeredSlowRow (a b p q χ : X → ℝ) (A B C «D» : Y) (x : X) : Y :=
+  a x • A + b x • B + χ x • (p x • C + q x • «D»)
 
 set_option maxHeartbeats 2200000 in
-theorem registered_slow_center (a b χ : X → ℝ) (A B C D : Y)
+theorem registered_slow_center (a b χ : X → ℝ) (A B C «D» : Y)
     (ξ : StrongDual ℝ X) (z : X) (δ : ℝ) (hd : δ ≠ 0)
     (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) (da : fderiv ℝ a z = 0)
     (db : fderiv ℝ b z = ξ) (one : χ =ᶠ[𝓝 z] (fun _ => 1))
     (u : X) (J K : Y) (na : inner ℝ J A = 0) (nb : inner ℝ J B = 0)
     (pay : inner ℝ K B + ξ u * inner ℝ J C = 0) :
     let W := registeredSlowRow a b (registeredSlowPulse ξ z δ false)
-      (registeredSlowPulse ξ z δ true) χ A B C D
+      (registeredSlowPulse ξ z δ true) χ A B C «D»
     fderiv ℝ W z u = ξ u • B ∧
       inner ℝ K (fderiv ℝ W z u) + inner ℝ J (fderiv ℝ (fderiv ℝ W) z u u) = 0 := by
   intro W
@@ -3655,18 +3655,18 @@ theorem registered_slow_center (a b χ : X → ℝ) (A B C D : Y)
   let q := registeredSlowPulse ξ z δ true
   obtain ⟨sp,_,dp,d2p⟩ := registered_slow_pulse ξ z δ hd false
   obtain ⟨sq,_,dq,d2q⟩ := registered_slow_pulse ξ z δ hd true
-  let T := fun x => a x • A + b x • B + (p x • C + q x • D)
+  let T := fun x => a x • A + b x • B + (p x • C + q x • «D»)
   have germ : W =ᶠ[𝓝 z] T := by
     filter_upwards [one] with x hx
     change χ x = 1 at hx
     simp only [W,registeredSlowRow,hx,one_smul,T,p,q]
   have first (x : X) : fderiv ℝ T x =
       (fderiv ℝ a x).smulRight A + (fderiv ℝ b x).smulRight B +
-      ((fderiv ℝ p x).smulRight C + (fderiv ℝ q x).smulRight D) :=
+      ((fderiv ℝ p x).smulRight C + (fderiv ℝ q x).smulRight «D») :=
     ((((sa.differentiable (by simp) x).hasFDerivAt.smul_const A).add
       ((sb.differentiable (by simp) x).hasFDerivAt.smul_const B)).add
       (((sp.differentiable (by simp) x).hasFDerivAt.smul_const C).add
-       ((sq.differentiable (by simp) x).hasFDerivAt.smul_const D))).fderiv
+       ((sq.differentiable (by simp) x).hasFDerivAt.smul_const «D»))).fderiv
   have velocity : fderiv ℝ W z u = ξ u • B := by
     rw [germ.fderiv_eq,first]
     simp [da,db,p,q,dp,dq]
@@ -3677,7 +3677,7 @@ theorem registered_slow_center (a b χ : X → ℝ) (A B C D : Y)
     (reg.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
   have same : (fun x => fderiv ℝ T x u) = fun x =>
       fderiv ℝ a x u • A + fderiv ℝ b x u • B +
-        (fderiv ℝ p x u • C + fderiv ℝ q x u • D) := by
+        (fderiv ℝ p x u • C + fderiv ℝ q x u • «D») := by
     funext x
     rw [first] <;> rfl
   have row (f : X → ℝ) (sf : ContDiff ℝ ∞ f) :
@@ -3685,7 +3685,7 @@ theorem registered_slow_center (a b χ : X → ℝ) (A B C D : Y)
     (((sf.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z).clm_apply
       (differentiableAt_const u)).hasFDerivAt
   have h := (((row a sa).smul_const A).add ((row b sb).smul_const B)).add
-    (((row p sp).smul_const C).add ((row q sq).smul_const D))
+    (((row p sp).smul_const C).add ((row q sq).smul_const «D»))
   have pair : fderiv ℝ (fun x => fderiv ℝ T x u) z u = fderiv ℝ (fderiv ℝ T) z u u := by
     rw [fderiv_clm_apply diff (differentiableAt_const u)]
     simp
@@ -3704,9 +3704,9 @@ theorem registered_slow_center (a b χ : X → ℝ) (A B C D : Y)
 /-- Recover the needed pairing directly from normal transport.  In the
 rank-one case no division by a second covector is needed. -/
 theorem registered_slow_lift (J : X →L[ℝ] Y) (K : X → Y) (A : Y)
-    (D : X →L[ℝ] Y) (ξ b : StrongDual ℝ X) (σ : ℝ) (nz : σ ≠ 0)
+    («D» : X →L[ℝ] Y) (ξ b : StrongDual ℝ X) (σ : ℝ) (nz : σ ≠ 0)
     (pair : ∀ u : X, σ⁻¹ * inner ℝ (K u) A = ξ u * b u)
-    (move : ∀ u v : X, σ⁻¹ * inner ℝ (J v) (D u) =
+    (move : ∀ u v : X, σ⁻¹ * inner ℝ (J v) («D» u) =
       -((1/2:ℝ)*(ξ u*b v+ξ v*b u))) :
     ∃ C : Y, ∀ u : X, inner ℝ (K u) A = ξ u * inner ℝ (J u) C := by
   classical
@@ -3722,12 +3722,12 @@ theorem registered_slow_lift (J : X →L[ℝ] Y) (K : X → Y) (A : Y)
     rw [pair,mul_left_comm σ⁻¹,h]
   by_cases second : ∃ v, ξ v = 0 ∧ b v ≠ 0
   · obtain ⟨v,hv,nonzero⟩ := second
-    refine ⟨(-2/ξ w) • D w + (2*b w/(ξ w*b v)) • D v,finish _ ?_⟩
+    refine ⟨(-2/ξ w) • «D» w + (2*b w/(ξ w*b v)) • «D» v,finish _ ?_⟩
     intro u
     rw [inner_add_right,real_inner_smul_right,real_inner_smul_right,mul_add,
       mul_left_comm σ⁻¹,mul_left_comm σ⁻¹ (2*b w/(ξ w*b v)),move,move,hv]
     field_simp [hw,nonzero] <;> ring
-  · refine ⟨(-1/ξ w) • D w,finish _ ?_⟩
+  · refine ⟨(-1/ξ w) • «D» w,finish _ ?_⟩
     intro u
     have dep : ξ w*b u-ξ u*b w = 0 := by
       by_contra bad
@@ -3786,10 +3786,10 @@ theorem OriginalSpatialSiteRoom.registered_slow_pair
     let P := registeredSlowPulse m.frequency z δ false
     let Q := registeredSlowPulse m.frequency z δ true
     let mask := registeredSlowMask R.ground.cut ρ z d
-    ∃ C D : Y,
-    let V := registeredSlowRow a b P Q mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-D)
-    let W := registeredSlowRow a b P Q mask (m.imagCoeff 0) (m.realCoeff 0) D C
-    m.frequency = ξ ∧ V z = δ • N 0 z + δ^2 • C ∧ W z = δ • N 1 z + δ^2 • D ∧
+    ∃ C «D» : Y,
+    let V := registeredSlowRow a b P Q mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-«D»)
+    let W := registeredSlowRow a b P Q mask (m.imagCoeff 0) (m.realCoeff 0) «D» C
+    m.frequency = ξ ∧ V z = δ • N 0 z + δ^2 • C ∧ W z = δ • N 1 z + δ^2 • «D» ∧
     ∀ u : X, fderiv ℝ V z u = -(ξ u) • N 1 z ∧ fderiv ℝ W z u = ξ u • N 0 z ∧
     inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) +
       inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ V) z u u) = 0 ∧
@@ -3829,7 +3829,7 @@ theorem OriginalSpatialSiteRoom.registered_slow_pair
     · exact fun u v => field.angular.realGround_first_transport k live dr u v
   obtain ⟨C,Cr⟩ := lift 1
   obtain ⟨F,Fi⟩ := lift 0
-  let D := -F
+  let «D» := -F
   have hd : δ ≠ 0 := pow_ne_zero 2 d.property.ne'
   have one : mask =ᶠ[𝓝 z] (fun _ => 1) :=
     registered_slow_plateau R.ground.cut R.ground.unitCut ρ z d
@@ -3837,16 +3837,16 @@ theorem OriginalSpatialSiteRoom.registered_slow_pair
     R.ground.smoothCut R.ground.unitCut ρ d z
   have normal (k : Fin 2) (u : X) : inner ℝ (J u) (N k z) = 0 :=
     (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape k live).2 _ ⟨u,rfl⟩
-  refine ⟨C,D,?_⟩
+  refine ⟨C,«D»,?_⟩
   intro V W
-  have first (u : X) := registered_slow_center a b mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-D)
+  have first (u : X) := registered_slow_center a b mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-«D»)
     m.frequency z δ hd sa sb da db one u (J u) (K u)
     (by rw [real]; exact normal 0 u) (by rw [imag,inner_neg_right,normal,neg_zero])
     (by rw [imag,inner_neg_right,Cr,freq,neg_add_cancel])
-  have second (u : X) := registered_slow_center a b mask (m.imagCoeff 0) (m.realCoeff 0) D C
+  have second (u : X) := registered_slow_center a b mask (m.imagCoeff 0) (m.realCoeff 0) «D» C
     m.frequency z δ hd sa sb da db one u (J u) (K u)
     (by rw [imag]; exact normal 1 u) (by rw [real]; exact normal 0 u)
-    (by rw [real,Fi,freq,show D = -F from rfl,inner_neg_right,mul_neg,add_neg_cancel])
+    (by rw [real,Fi,freq,show «D» = -F from rfl,inner_neg_right,mul_neg,add_neg_cancel])
   have vr (u : X) : fderiv ℝ V z u = -(ξ u) • N 1 z := by
     rw [(first u).1,freq,imag,neg_smul,smul_neg]
   have vi (u : X) : fderiv ℝ W z u = ξ u • N 0 z := by
@@ -3871,18 +3871,18 @@ set_option maxHeartbeats 1800000 in
 /-- Inverse rotation of the new summand has only constant and linear
 terms in offset coordinates. In particular no reciprocal width survives. -/
 theorem registered_slow_profile (ξ : StrongDual ℝ X) (z : X) (d : {a : ℝ // 0<a})
-    (C D : Y) (χ : X → ℝ) (ρ : ℝ) (y : X) :
+    (C «D» : Y) (χ : X → ℝ) (ρ : ℝ) (y : X) :
     let δ := (d:ℝ)^2
     let P := registeredSlowPulse ξ z δ false
     let Q := registeredSlowPulse ξ z δ true
     let x := z + (d:ℝ) • y
     let t := ξ y / (d:ℝ)
-    let V := registeredSlowMask χ ρ z d x • (P x • C + Q x • (-D))
-    let W := registeredSlowMask χ ρ z d x • (P x • D + Q x • C)
+    let V := registeredSlowMask χ ρ z d x • (P x • C + Q x • (-«D»))
+    let W := registeredSlowMask χ ρ z d x • (P x • «D» + Q x • C)
     δ⁻¹ • (Real.cos t • V + Real.sin t • W) =
-      (χ (ρ • y) * χ ((4:ℝ) • y)) • (δ • C + ((d:ℝ)*ξ y) • D) ∧
+      (χ (ρ • y) * χ ((4:ℝ) • y)) • (δ • C + ((d:ℝ)*ξ y) • «D») ∧
     δ⁻¹ • (Real.cos t • W - Real.sin t • V) =
-      (χ (ρ • y) * χ ((4:ℝ) • y)) • (δ • D + ((d:ℝ)*ξ y) • (-C)) := by
+      (χ (ρ • y) * χ ((4:ℝ) • y)) • (δ • «D» + ((d:ℝ)*ξ y) • (-C)) := by
   intro δ P Q x t V W
   have dn : δ ≠ 0 := pow_ne_zero 2 d.property.ne'
   have off : GaussianPrimary.offset z d x = y := GaussianPrimary.offset_centered d.property.ne' z y
@@ -3912,12 +3912,12 @@ theorem registered_slow_profile (ξ : StrongDual ℝ X) (z : X) (d : {a : ℝ //
   constructor
   · calc
       _ = (χ (ρ • y) * χ ((4:ℝ) • y)) • ((δ⁻¹*(Real.cos t*P x+Real.sin t*Q x)) • C +
-          (δ⁻¹*(Real.sin t*P x-Real.cos t*Q x)) • D) := by
+          (δ⁻¹*(Real.sin t*P x-Real.cos t*Q x)) • «D») := by
         simp only [V,W,cut]
         module
       _ = _ := by rw [r,s]
   · calc
-      _ = (χ (ρ • y) * χ ((4:ℝ) • y)) • ((δ⁻¹*(Real.cos t*P x+Real.sin t*Q x)) • D +
+      _ = (χ (ρ • y) * χ ((4:ℝ) • y)) • ((δ⁻¹*(Real.cos t*P x+Real.sin t*Q x)) • «D» +
           (δ⁻¹*(Real.sin t*P x-Real.cos t*Q x)) • (-C)) := by
         simp only [V,W,cut]
         module
@@ -3950,15 +3950,15 @@ private theorem registered_slow_fixed {V : Type*} [NormedAddCommGroup V] [Normed
     (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)))
 
 /-- A uniform table at every fixed profile order. Only the original
-cutoff is used to choose the two constants, before d, ξ, C or D. -/
+cutoff is used to choose the two constants, before d, ξ, C or «D». -/
 theorem registered_slow_profile_price (χ : X → ℝ) (smooth : ContDiff ℝ ∞ χ)
     (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1)
     (supp : tsupport χ ⊆ Metric.closedBall (0:X) 2) (N : ℕ) :
     ∃ U V : ℝ, 0 ≤ U ∧ 0 ≤ V ∧
-    ∀ (ρ : ℝ), |ρ| ≤ 1 → ∀ (ξ : StrongDual ℝ X) (d : {a : ℝ // 0<a}) (C D : Y),
+    ∀ (ρ : ℝ), |ρ| ≤ 1 → ∀ (ξ : StrongDual ℝ X) (d : {a : ℝ // 0<a}) (C «D» : Y),
       ForcingJet N ⟨1,one_pos⟩ univ univ
-        (fun y => (χ (ρ • y)*χ ((4:ℝ) • y)) • ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • D))
-        ((d:ℝ)^2*((2:ℝ)^N*U*‖C‖)+(d:ℝ)*((2:ℝ)^N*(‖ξ‖*V)*‖D‖)) := by
+        (fun y => (χ (ρ • y)*χ ((4:ℝ) • y)) • ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • «D»))
+        ((d:ℝ)^2*((2:ℝ)^N*U*‖C‖)+(d:ℝ)*((2:ℝ)^N*(‖ξ‖*V)*‖«D»‖)) := by
   let ψ := fun y : X => χ ((4:ℝ) • y)
   have smoothψ : ContDiff ℝ ∞ ψ := smooth.comp (contDiff_id.const_smul (4:ℝ))
   have suppψ : tsupport ψ ⊆ Metric.closedBall (0:X) (1/2) := by
@@ -3983,7 +3983,7 @@ theorem registered_slow_profile_price (χ : X → ℝ) (smooth : ContDiff ℝ �
   obtain ⟨U,hU⟩ := registered_slow_fixed ψ smoothψ _ (isCompact_closedBall _ _) suppψ N
   obtain ⟨V,hV⟩ := registered_slow_fixed f sf _ (isCompact_closedBall _ _) (sub.trans suppψ) N
   refine ⟨U,V,hU.budget.2.1,hV.budget.2.1,?_⟩
-  intro ρ hr ξ d C D
+  intro ρ hr ξ d C «D»
   have cut (y : X) : χ (ρ • y) * χ ((4:ℝ) • y) = ψ y := by
     change χ (ρ • y) * ψ y = ψ y
     by_cases hy : y ∈ tsupport ψ
@@ -3995,7 +3995,7 @@ theorem registered_slow_profile_price (χ : X → ℝ) (smooth : ContDiff ℝ �
     · rw [image_eq_zero_of_notMem_tsupport hy,mul_zero]
   have a := ForcingJet.product isOpen_univ Subset.rfl hU (ForcingJet.const C)
   have b := ForcingJet.product isOpen_univ Subset.rfl
-    (ForcingJet.linear isOpen_univ Subset.rfl ξ hV) (ForcingJet.const D)
+    (ForcingJet.linear isOpen_univ Subset.rfl ξ hV) (ForcingJet.const «D»)
   have bill := ForcingJet.add isOpen_univ Subset.rfl
     (ForcingJet.scale isOpen_univ Subset.rfl ((d:ℝ)^2) a)
     (ForcingJet.scale isOpen_univ Subset.rfl (d:ℝ) b)
@@ -8267,7 +8267,7 @@ theorem ReachedGaussianPartition.charged_registered_angles_tensor_jets
     D₀.ground.cut D₀.ground.smoothCut D₀.ground.compactCut D₀.ground.unitCut
     A (materialCutoffBound_one G j) (materialCutoffBound_support G j) ε₀ pos₀ s m J depth
   refine ⟨c,hc,fee,nn,?_⟩
-  intro c₁ h₁ fee₁ hf₁ D' T' stage par h hp hs x band admission det row d ρ₀ b step k z θ₀ t S₀ p separated
+  intro c₁ h₁ fee₁ hf₁ «D»' T' stage par h hp hs x band admission det row d ρ₀ b step k z θ₀ t S₀ p separated
   have native : (d:ℝ)/ρ₀ = h^(x/2-par.β) := par.growing_radius_identity hp
   have width : E₀.width i.val = D₀.radius/2 := congrFun kept i.val
   have flight : (d:ℝ)/ρ₀*A ≤ D₀.radius/4 := by
@@ -21506,11 +21506,11 @@ theorem registered_window_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace �
 /-- The comparison is a single tensor on each actual observation set,
 formed after summing the counted angles and the lattice sites. -/
 theorem registered_changed_component {site : Site} (o : L) (m : ℕ)
-    (D : X → ChartForm X) (sm : ContDiffOn ℝ ∞ D (site.chart o).target)
+    («D» : X → ChartForm X) (sm : ContDiffOn ℝ ∞ «D» (site.chart o).target)
     (K : ℝ) (bound : registeredWindowCost m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
-      (site.obs o) D ≤ K) :
+      (site.obs o) «D» ≤ K) :
     ∀ z ∈ site.obs o, ∀ k ≤ m, ∀ u v : X,
-      Nonempty (QuarticComponentJet (fun y => D y u v) z k site.δ (K*(‖u‖*‖v‖))) := by
+      Nonempty (QuarticComponentJet (fun y => «D» y u v) z k site.δ (K*(‖u‖*‖v‖))) := by
   intro z hz k hk u v
   have cp : IsCompact (site.obs o) :=
     nativeOuterCutoff_hasCompactSupport (site.atlas.compactCutoff o) (site.center o) site.scale
@@ -21518,7 +21518,7 @@ theorem registered_changed_component {site : Site} (o : L) (m : ℕ)
     nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale
   have op := (site.chart o).open_target
   have jet := ((registered_window_jet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ _ _
-    D cp op sub sm).1).increase bound
+    «D» cp op sub sm).1).increase bound
   have component := ForcingJet.bilinear_component op sub jet u v
   refine ⟨⟨_,op,sub hz,(component.smooth _ (sub hz)).of_le (by simp),?_⟩⟩
   rw [iteratedFDerivWithin_of_isOpen k op (sub hz)]
@@ -29642,10 +29642,10 @@ end RegisteredSinePlacement
 set_option maxHeartbeats 2200000 in
 theorem registered_moving_cut (m : PolynomialMark (Fin 1) n (criticalDim n))
     (χ : X → ℝ) (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1) (ρ : ℝ) (d : Pos) (z : X)
-    (D E : X →L[ℝ] Y) :
+    («D» E : X →L[ℝ] Y) :
     let c := fun r => registeredGroundCarrier m χ r d z false
     let s := fun r => registeredGroundCarrier m χ r d z true
-    let V := fun r => registeredMovingPosition (c r) (-s r) z (m.realCoeff 0) (m.imagCoeff 0) D
+    let V := fun r => registeredMovingPosition (c r) (-s r) z (m.realCoeff 0) (m.imagCoeff 0) «D»
     let W := fun r => registeredMovingPosition (c r) (s r) z (m.imagCoeff 0) (m.realCoeff 0) E
     V ρ = (fun x => χ (ρ • GaussianPrimary.offset z d x) • V 0 x) ∧
       W ρ = (fun x => χ (ρ • GaussianPrimary.offset z d x) • W 0 x) := by
@@ -29757,15 +29757,15 @@ theorem ReachedGaussianPartition.registered_moving_source_cell
 
 /-- Envelope jets are priced *after* demodulating. In these coordinates
 the moving coefficient has a reflected component at twice the carrier. -/
-private theorem registered_reflected_trig (t q : ℝ) (A B C D : Y) :
-    let a := Real.cos (t+q) • A - Real.sin (t+q) • (B + (1/2:ℝ) • D)
+private theorem registered_reflected_trig (t q : ℝ) (A B C «D» : Y) :
+    let a := Real.cos (t+q) • A - Real.sin (t+q) • (B + (1/2:ℝ) • «D»)
     let b := Real.cos (t+q) • B + Real.sin (t+q) • (A + (1/2:ℝ) • C)
     let r := Real.cos q - Real.cos (2*t+q)
     let s := Real.sin (2*t+q) + Real.sin q
     Real.cos t • a + Real.sin t • b =
-      Real.cos q • A - Real.sin q • B + (1/4:ℝ) • (r • C - s • D) ∧
+      Real.cos q • A - Real.sin q • B + (1/4:ℝ) • (r • C - s • «D») ∧
     Real.cos t • b - Real.sin t • a =
-      Real.sin q • A + Real.cos q • B + (1/4:ℝ) • (s • C + r • D) := by
+      Real.sin q • A + Real.cos q • B + (1/4:ℝ) • (s • C + r • «D») := by
   intro a b r s
   have ci : Real.cos t * Real.cos (t+q) + Real.sin t * Real.sin (t+q) = Real.cos q := by
     rw [mul_comm (Real.cos t),mul_comm (Real.sin t),← Real.cos_sub,add_sub_cancel_left]
@@ -30063,13 +30063,13 @@ theorem registered_slow_product (ξ b : StrongDual ℝ X) (H : X →L[ℝ] X →
   linarith only [hu,extra,triangle]
 
 def registeredSlowAddition (χ : X → ℝ) (ξ : StrongDual ℝ X) (d : Pos)
-    (C D : Y) (y : X) : Y :=
+    (C «D» : Y) (y : X) : Y :=
   ((GaussianPrimary.envelope y)⁻¹ * χ ((4:ℝ) • y)) •
-    ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • D)
+    ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • «D»)
 
 theorem registered_slow_addition_smooth (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ)
-    (ξ : StrongDual ℝ X) (d : Pos) (C D : Y) :
-    ContDiff ℝ ∞ (registeredSlowAddition χ ξ d C D) := by
+    (ξ : StrongDual ℝ X) (d : Pos) (C «D» : Y) :
+    ContDiff ℝ ∞ (registeredSlowAddition χ ξ d C «D») := by
   have si : ContDiff ℝ ∞ (fun y : X => (GaussianPrimary.envelope y)⁻¹) :=
     contDiffOn_univ.mp (GaussianPrimary.envelope_smooth.contDiffOn.inv
       (fun _ _ => (Real.exp_pos _).ne'))
@@ -30077,19 +30077,19 @@ theorem registered_slow_addition_smooth (χ : X → ℝ) (reg : ContDiff ℝ ∞
     (contDiff_const.add ((contDiff_const.mul ξ.contDiff).smul contDiff_const))
 
 def registeredSlowMaterial {site : Site} (B : FixedGaussianMaterial site)
-    (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ) (C D : Y) : FixedGaussianMaterial site :=
+    (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ) (C «D» : Y) : FixedGaussianMaterial site :=
   {B with
-    cosine := B.cosine + registeredSlowAddition χ B.frequency B.width C D
-    sine := B.sine + registeredSlowAddition χ B.frequency B.width D (-C)
+    cosine := B.cosine + registeredSlowAddition χ B.frequency B.width C «D»
+    sine := B.sine + registeredSlowAddition χ B.frequency B.width «D» (-C)
     cosine_regular := B.cosine_regular.add (registered_slow_addition_smooth χ reg _ _ _ _)
     sine_regular := B.sine_regular.add (registered_slow_addition_smooth χ reg _ _ _ _)}
 
 theorem registered_slow_split (χ cut mask : X → ℝ) (ξ : StrongDual ℝ X) (d : Pos)
-    (C D : Y) (f : X → Y) (y : X) :
+    (C «D» : Y) (f : X → Y) (y : X) :
     GaussianPrimary.envelope y • (mask y •
-      (cut y • (f y + registeredSlowAddition χ ξ d C D y))) =
+      (cut y • (f y + registeredSlowAddition χ ξ d C «D» y))) =
     GaussianPrimary.envelope y • (mask y • (cut y • f y)) +
-      mask y • ((cut y * χ ((4:ℝ) • y)) • ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • D)) := by
+      mask y • ((cut y * χ ((4:ℝ) • y)) • ((d:ℝ)^2 • C + ((d:ℝ)*ξ y) • «D»)) := by
   have nz : GaussianPrimary.envelope y ≠ 0 := (Real.exp_pos _).ne'
   rw [smul_add,smul_add,smul_add]
   congr 1
@@ -30102,22 +30102,22 @@ set_option maxHeartbeats 2100000 in
 The carrier and the compact support stay in the original placement. -/
 theorem registered_slow_material_positions {site : Site} (B : FixedGaussianMaterial site)
     (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ) (ρ : ℝ)
-    (cut : B.cutoff = (fun y => χ (ρ • y))) (C D : Y) :
-    let T := registeredSlowMaterial B χ reg C D
+    (cut : B.cutoff = (fun y => χ (ρ • y))) (C «D» : Y) :
+    let T := registeredSlowMaterial B χ reg C «D»
     let δ := (B.width:ℝ)^2
     let P := registeredSlowPulse B.frequency B.center δ false
     let Q := registeredSlowPulse B.frequency B.center δ true
     let h := registeredSlowMask χ ρ B.center B.width
-    T.nativeReal = (fun x => B.nativeReal x + h x • (P x • C + Q x • (-D))) ∧
-    T.nativeImag = (fun x => B.nativeImag x + h x • (P x • D + Q x • C)) := by
+    T.nativeReal = (fun x => B.nativeReal x + h x • (P x • C + Q x • (-«D»))) ∧
+    T.nativeImag = (fun x => B.nativeImag x + h x • (P x • «D» + Q x • C)) := by
   intro T δ P Q h
   have pair (x : X) :
-      T.nativeReal x = B.nativeReal x + h x • (P x • C + Q x • (-D)) ∧
-      T.nativeImag x = B.nativeImag x + h x • (P x • D + Q x • C) := by
+      T.nativeReal x = B.nativeReal x + h x • (P x • C + Q x • (-«D»)) ∧
+      T.nativeImag x = B.nativeImag x + h x • (P x • «D» + Q x • C) := by
     let y := GaussianPrimary.offset B.center B.width x
     let t := GaussianPrimary.phase B.frequency B.center x / δ
-    let V := h x • (P x • C + Q x • (-D))
-    let W := h x • (P x • D + Q x • C)
+    let V := h x • (P x • C + Q x • (-«D»))
+    let W := h x • (P x • «D» + Q x • C)
     have dn : δ ≠ 0 := pow_ne_zero 2 B.width.property.ne'
     have back : B.center + (B.width:ℝ) • y = x := by
       dsimp only [y,GaussianPrimary.offset]
@@ -30127,26 +30127,26 @@ theorem registered_slow_material_positions {site : Site} (B : FixedGaussianMater
       dsimp only [y,t,δ,GaussianPrimary.phase,GaussianPrimary.offset]
       rw [map_smul,smul_eq_mul]
       field_simp [B.width.property.ne'] <;> ring
-    have lift := registered_slow_profile B.frequency B.center B.width C D χ ρ y
+    have lift := registered_slow_profile B.frequency B.center B.width C «D» χ ρ y
     dsimp only at lift
     rw [back,ang] at lift
     have re : GaussianPrimary.envelope y • T.realShape y =
         GaussianPrimary.envelope y • B.realShape y + δ⁻¹ • (Real.cos t • V + Real.sin t • W) := by
       rw [lift.1]
-      have eq := registered_slow_split χ B.cutoff (fun _ => 1) B.frequency B.width C D B.cosine y
+      have eq := registered_slow_split χ B.cutoff (fun _ => 1) B.frequency B.width C «D» B.cosine y
       rw [cut] at eq
       change GaussianPrimary.envelope y • (B.cutoff y •
-        (B.cosine y + registeredSlowAddition χ B.frequency B.width C D y)) =
+        (B.cosine y + registeredSlowAddition χ B.frequency B.width C «D» y)) =
         GaussianPrimary.envelope y • (B.cutoff y • B.cosine y) + _
       rw [cut]
       simpa only [one_smul] using eq
     have im : GaussianPrimary.envelope y • T.imagShape y =
         GaussianPrimary.envelope y • B.imagShape y + δ⁻¹ • (Real.cos t • W - Real.sin t • V) := by
       rw [lift.2]
-      have eq := registered_slow_split χ B.cutoff (fun _ => 1) B.frequency B.width D (-C) B.sine y
+      have eq := registered_slow_split χ B.cutoff (fun _ => 1) B.frequency B.width «D» (-C) B.sine y
       rw [cut] at eq
       change GaussianPrimary.envelope y • (B.cutoff y •
-        (B.sine y + registeredSlowAddition χ B.frequency B.width D (-C) y)) =
+        (B.sine y + registeredSlowAddition χ B.frequency B.width «D» (-C) y)) =
         GaussianPrimary.envelope y • (B.cutoff y • B.sine y) + _
       rw [cut]
       simpa only [one_smul] using eq
@@ -30177,28 +30177,28 @@ theorem registered_slow_material_positions {site : Site} (B : FixedGaussianMater
           (Real.sin t^2 + Real.cos t^2) • W := by module
         _ = _ := by rw [Real.sin_sq_add_cos_sq,one_smul]
   exact ⟨funext fun x => (pair x).1,funext fun x => (pair x).2⟩
-def registeredSlowFee (N : ℕ) (U V : ℝ) (ξ : StrongDual ℝ X) (d : Pos) (C D : Y) :=
-  (d:ℝ)^2*((2:ℝ)^N*U*‖C‖)+(d:ℝ)*((2:ℝ)^N*(‖ξ‖*V)*‖D‖)
+def registeredSlowFee (N : ℕ) (U V : ℝ) (ξ : StrongDual ℝ X) (d : Pos) (C «D» : Y) :=
+  (d:ℝ)^2*((2:ℝ)^N*U*‖C‖)+(d:ℝ)*((2:ℝ)^N*(‖ξ‖*V)*‖«D»‖)
 
 theorem registered_slow_billed (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ)
     (unit : ∀ y : X, ‖y‖ < 1 → χ y = 1)
     (supp : tsupport χ ⊆ Metric.closedBall (0:X) 2) (N : ℕ) :
     ∃ U V : ℝ, 0 ≤ U ∧ 0 ≤ V ∧
-      ∀ ρ : ℝ, |ρ| ≤ 1 → ∀ (ξ : StrongDual ℝ X) (d : Pos) (C D : Y)
+      ∀ ρ : ℝ, |ρ| ≤ 1 → ∀ (ξ : StrongDual ℝ X) (d : Pos) (C «D» : Y)
         (mask : X → ℝ) (f : X → Y) (fee old : ℝ),
       ForcingJet N ⟨1,one_pos⟩ univ univ mask fee →
       ForcingJet N ⟨1,one_pos⟩ univ univ
         (fun y => GaussianPrimary.envelope y • (mask y • (χ (ρ • y) • f y))) old →
       ForcingJet N ⟨1,one_pos⟩ univ univ
         (fun y => GaussianPrimary.envelope y • (mask y • (χ (ρ • y) •
-          (f y + registeredSlowAddition χ ξ d C D y))))
-        (old+(2:ℝ)^N*fee*registeredSlowFee N U V ξ d C D) := by
+          (f y + registeredSlowAddition χ ξ d C «D» y))))
+        (old+(2:ℝ)^N*fee*registeredSlowFee N U V ξ d C «D») := by
   obtain ⟨U,V,up,vp,buy⟩ := registered_slow_profile_price χ reg unit supp N
   refine ⟨U,V,up,vp,?_⟩
-  intro ρ hr ξ d C D mask f fee old hm hf
-  have extra := ForcingJet.product isOpen_univ Subset.rfl hm (buy ρ hr ξ d C D)
+  intro ρ hr ξ d C «D» mask f fee old hm hf
+  have extra := ForcingJet.product isOpen_univ Subset.rfl hm (buy ρ hr ξ d C «D»)
   apply ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hf extra)
-  exact fun y _ => registered_slow_split χ (fun w => χ (ρ • w)) mask ξ d C D f y
+  exact fun y _ => registered_slow_split χ (fun w => χ (ρ • w)) mask ξ d C «D» f y
 
 set_option maxHeartbeats 5800000 in
 theorem OriginalSpatialSiteRoom.registered_paid_slow_pair {q : ℕ}
@@ -30227,12 +30227,12 @@ theorem OriginalSpatialSiteRoom.registered_paid_slow_pair {q : ℕ}
     let Q := registeredSlowPulse m.frequency z δ true
     let mask := registeredSlowMask R.ground.cut ρ z d
     let C := registeredSlowColumn (site:=site) i z (field.angular.right p 1)
-    let D := -registeredSlowColumn (site:=site) i z (field.angular.right p 0)
-    let V := registeredSlowRow a b P Q mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-D)
-    let W := registeredSlowRow a b P Q mask (m.imagCoeff 0) (m.realCoeff 0) D C
+    let «D» := -registeredSlowColumn (site:=site) i z (field.angular.right p 0)
+    let V := registeredSlowRow a b P Q mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-«D»)
+    let W := registeredSlowRow a b P Q mask (m.imagCoeff 0) (m.realCoeff 0) «D» C
     ‖C‖ ≤ |site.slope| * (‖field.angular.right p 1‖/α) ∧
-    ‖D‖ ≤ |site.slope| * (‖field.angular.right p 0‖/α) ∧
-    m.frequency = ξ ∧ V z = δ • N 0 z + δ^2 • C ∧ W z = δ • N 1 z + δ^2 • D ∧
+    ‖«D»‖ ≤ |site.slope| * (‖field.angular.right p 0‖/α) ∧
+    m.frequency = ξ ∧ V z = δ • N 0 z + δ^2 • C ∧ W z = δ • N 1 z + δ^2 • «D» ∧
     ∀ u : X, fderiv ℝ V z u = -(ξ u) • N 1 z ∧ fderiv ℝ W z u = ξ u • N 0 z ∧
     inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) (fderiv ℝ V z u) +
       inner ℝ (fderiv ℝ G z u) (fderiv ℝ (fderiv ℝ V) z u u) = 0 ∧
@@ -30241,7 +30241,7 @@ theorem OriginalSpatialSiteRoom.registered_paid_slow_pair {q : ℕ}
     ∀ v : X, (1/2:ℝ) * (inner ℝ (fderiv ℝ V z u) (fderiv ℝ V z v) +
       inner ℝ (fderiv ℝ W z u) (fderiv ℝ W z v)) =
         (1/2:ℝ) * (‖m.realCoeff 0‖^2 + ‖m.imagCoeff 0‖^2) * ξ u * ξ v := by
-  intro field p ξ N G menu m δ a b P Q mask C D V W
+  intro field p ξ N G menu m δ a b P Q mask C «D» V W
   have live : p ∈ field.angular.guard := R.packet.phasePoint_mem j θ z (R.subset hz)
   have atlas : site.chart i ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
@@ -30287,14 +30287,14 @@ theorem OriginalSpatialSiteRoom.registered_paid_slow_pair {q : ℕ}
   · change ‖-F‖ ≤ _
     rw [norm_neg]
     exact (registered_slow_column (site:=site) i z (field.angular.right p 0) ha floor).1
-  have first (u : X) := registered_slow_center a b mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-D)
+  have first (u : X) := registered_slow_center a b mask (m.realCoeff 0) (-(m.imagCoeff 0)) C (-«D»)
     m.frequency z δ hd sa sb da db one u (J u) (K u)
     (by rw [real]; exact normal 0 u) (by rw [imag,inner_neg_right,normal,neg_zero])
     (by rw [imag,inner_neg_right,Cr,freq,neg_add_cancel])
-  have second (u : X) := registered_slow_center a b mask (m.imagCoeff 0) (m.realCoeff 0) D C
+  have second (u : X) := registered_slow_center a b mask (m.imagCoeff 0) (m.realCoeff 0) «D» C
     m.frequency z δ hd sa sb da db one u (J u) (K u)
     (by rw [imag]; exact normal 1 u) (by rw [real]; exact normal 0 u)
-    (by rw [real,Fi,freq,show D = -F from rfl,inner_neg_right,mul_neg,add_neg_cancel])
+    (by rw [real,Fi,freq,show «D» = -F from rfl,inner_neg_right,mul_neg,add_neg_cancel])
   have vr (u : X) : fderiv ℝ V z u = -(ξ u) • N 1 z := by
     rw [(first u).1,freq,imag,neg_smul,smul_neg]
   have vi (u : X) : fderiv ℝ W z u = ξ u • N 0 z := by
@@ -30508,15 +30508,15 @@ theorem ReachedGaussianPartition.registered_paid_slow_source_cell
 allowance forces smallness of the original right covector. The Taylor
 reserve is the one used by the failed-stage calculation. -/
 theorem registered_paid_slow_necessary (G V outer : X → Y) (z : X)
-    (b : StrongDual ℝ X) (μ L fee D θ : ℝ) (d δ : Pos) (p Q m : ℕ) (O : Set X)
+    (b : StrongDual ℝ X) (μ L fee «D» θ : ℝ) (d δ : Pos) (p Q m : ℕ) (O : Set X)
     (positive : 0 < μ) (nn : 0 ≤ fee) (read : ∀ u : X,
       μ⁻¹ * inner ℝ (fderiv ℝ G z u) (V z) = ((d:ℝ)^2)^2 * b u)
     (floor : ‖fderiv ℝ G z‖ ≤ L)
     (reserve : θ^(Q+1) ≤ θ^(2*p)*(d:ℝ)^2)
     (paid : ForcingJet (m+1) δ O {z} (V-outer) (μ*fee*((d:ℝ)^2*θ^(Q+1))))
     (lower : ForcingJet m δ O {z} (μ⁻¹ • primaryLowered G outer)
-      ((d:ℝ)^2*((d:ℝ)^2*θ^(2*p))*D)) :
-    ∀ u : X, |b u| ≤ θ^(2*p)*(D+L*fee)*‖u‖ := by
+      ((d:ℝ)^2*((d:ℝ)^2*θ^(2*p))*«D»)) :
+    ∀ u : X, |b u| ≤ θ^(2*p)*(«D»+L*fee)*‖u‖ := by
   intro u
   let J := fderiv ℝ G z
   let Δ := (V-outer) z
@@ -30528,7 +30528,7 @@ theorem registered_paid_slow_necessary (G V outer : X → Y) (z : X)
         paid.budget.2.2 0 (Nat.zero_le _) z (mem_singleton _)
     exact first.trans (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left reserve (sq_nonneg _)) (mul_nonneg positive.le nn))
-  have low : ‖μ⁻¹ • primaryLowered G outer z‖ ≤ (d:ℝ)^2*((d:ℝ)^2*θ^(2*p))*D := by
+  have low : ‖μ⁻¹ • primaryLowered G outer z‖ ≤ (d:ℝ)^2*((d:ℝ)^2*θ^(2*p))*«D» := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Pi.smul_apply] using
       lower.budget.2.2 0 (Nat.zero_le _) z (mem_singleton _)
   have split : ((d:ℝ)^2)^2 * b u = inner ℝ (μ⁻¹ • primaryLowered G outer z) u +
@@ -30545,7 +30545,7 @@ theorem registered_paid_slow_necessary (G V outer : X → Y) (z : X)
     _ = |((d:ℝ)^2)^2 * b u| := by rw [abs_mul,abs_of_nonneg (sq_nonneg _)]
     _ ≤ |inner ℝ (μ⁻¹ • primaryLowered G outer z) u| + |μ⁻¹ * inner ℝ (J u) Δ| :=
       by rw [split]; exact abs_add_le _ _
-    _ ≤ (d:ℝ)^2*((d:ℝ)^2*θ^(2*p))*D*‖u‖ +
+    _ ≤ (d:ℝ)^2*((d:ℝ)^2*θ^(2*p))*«D»*‖u‖ +
           μ⁻¹*(L*‖u‖*(μ*fee*((d:ℝ)^2*(θ^(2*p)*(d:ℝ)^2)))) := by
       rw [abs_mul,abs_of_pos (inv_pos.mpr positive)]
       exact add_le_add ((abs_real_inner_le_norm _ _).trans
@@ -30634,13 +30634,13 @@ theorem registered_recenter_test (G V W : X → Y) (z u : X) (μ ξ b : ℝ)
     (reg : ContDiffOn ℝ ∞ G O) (smooth : ContDiffOn ℝ ∞ V O)
     (velocity : fderiv ℝ V z u = -ξ • N)
     (pair : μ⁻¹ * inner ℝ (fderiv ℝ (fderiv ℝ G) z u u) N = ξ*b)
-    (R S D : ℝ) (rem : ForcingJet (m+1) δ O {z} (V-W) R)
+    (R S «D» : ℝ) (rem : ForcingJet (m+1) δ O {z} (V-W) R)
     (strain : ForcingJet m δ O {z} (fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u) S)
-    (low : ForcingJet m δ O {z} (μ⁻¹ • primaryLowered G W) D) :
+    (low : ForcingJet m δ O {z} (μ⁻¹ • primaryLowered G W) «D») :
     let H := fun y => fderiv ℝ (fderiv ℝ G) y u u
     |ξ^2*b| ≤ |μ⁻¹| * (‖fderiv ℝ H z u‖ * (‖V z‖ + R) +
         ‖H z‖ * (R / (δ:ℝ) * ‖u‖)) +
-        1/2 * (S / (δ:ℝ) * ‖u‖) + D / (δ:ℝ)^2 * ‖u‖ * ‖u‖ * ‖u‖ := by
+        1/2 * (S / (δ:ℝ) * ‖u‖) + «D» / (δ:ℝ)^2 * ‖u‖ * ‖u‖ * ‖u‖ := by
   intro H
   let L := μ⁻¹ • primaryLowered G W
   let E := fun y => μ⁻¹ * incrementsCoordinateMetricVariation G W y u u
@@ -30681,7 +30681,7 @@ theorem registered_recenter_test (G V W : X → Y) (z u : X) (μ ξ b : ℝ)
     rw [mul_comm]
     simpa only [pow_one,norm_iteratedFDeriv_one] using
       strain.budget.2.2 1 (by omega) z (mem_singleton _)
-  have ld : ‖fderiv ℝ (fderiv ℝ L) z‖ ≤ D / (δ:ℝ)^2 := by
+  have ld : ‖fderiv ℝ (fderiv ℝ L) z‖ ≤ «D» / (δ:ℝ)^2 := by
     apply (le_div_iff₀ (pow_pos δ.property 2)).mpr
     rw [mul_comm]
     have h := low.budget.2.2 2 grade z (mem_singleton _)
@@ -30771,16 +30771,16 @@ theorem registered_native_polarizations
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {k : ℕ} {j : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
     {e : Module.Basis (Fin n) ℝ X} {C : S →L[ℝ] CriticalEmbedding.E k}
-    {D : X →L[ℝ] S →L[ℝ] CriticalEmbedding.E k}
+    {«D» : X →L[ℝ] S →L[ℝ] CriticalEmbedding.E k}
     {ξ : StrongDual ℝ X} {b : Fin 2 → StrongDual ℝ X} {Q : Fin 2 → S}
     {H : Matrix (Fin n) (Fin n) ℂ}
-    (physical : NativePhysicalSampleAt j metric e C D ξ b Q H) :
+    (physical : NativePhysicalSampleAt j metric e C «D» ξ b Q H) :
     ξ ≠ 0 ∧ ∀ r s : ℝ, r • b 0 + s • b 1 = 0 → r = 0 ∧ s = 0 := by
-  let T := nativePhysicalPair j metric e C D ξ b Q
+  let T := nativePhysicalPair j metric e C «D» ξ b Q
   let A := fun (i : Fin n) (w : StrongDual ℝ X) =>
     e.coord i (contractionKernelCovectorEval (j (Q 0)) w)
   let B := fun (i : Fin n) (w : StrongDual ℝ X) =>
-    ξ (contractionKernelCovectorEval (j (metricRowRightInverse metric C (D (e i) (Q 0)))) w)
+    ξ (contractionKernelCovectorEval (j (metricRowRightInverse metric C («D» (e i) (Q 0)))) w)
   have first (i : Fin n) : T.1 i 0 = ⟨A i (b 0), A i (b 1)⟩ := by
     simp only [T,nativePhysicalPair,openedRightTable,physicalRightColumns,
       Fintype.linearCombination_apply_single,one_smul] <;> rfl
@@ -33592,14 +33592,14 @@ theorem registeredReturnCount_bounds (n : ℕ) (M L : Type*) [TopologicalSpace M
     Fintype.card L*registeredPrimaryProbeCount n*physicalMaterialOverlap (n:=n) M L*sheets ≤
       registeredReturnCount n M L sheets := by
   let B := Fintype.card L * registeredPrimaryProbeCount n
-  let D := physicalMaterialOverlap (n:=n) M L*sheets
+  let «D» := physicalMaterialOverlap (n:=n) M L*sheets
   have one : 1 ≤ (2:ℕ)^n := Nat.succ_le_of_lt (by positivity)
   have a : 2^n ≤ (1+B)*2^n := by
     simpa only [one_mul] using Nat.mul_le_mul_right (2^n) (show 1 ≤ 1+B by omega)
   have b : B ≤ (1+B)*2^n := (show B ≤ 1+B by omega).trans
     (by simpa only [mul_one] using Nat.mul_le_mul_left (1+B) one)
-  simpa only [D,B,registeredReturnCount,Nat.mul_assoc] using
-    And.intro (Nat.mul_le_mul_right D a) (Nat.mul_le_mul_right D b)
+  simpa only [«D»,B,registeredReturnCount,Nat.mul_assoc] using
+    And.intro (Nat.mul_le_mul_right «D» a) (Nat.mul_le_mul_right «D» b)
 
 theorem ReachedGaussianPartition.registered_primary_charged_count [DecidableEq L]
     {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
@@ -33875,16 +33875,16 @@ theorem ReachedGaussianPartition.registered_trimmed_one_mesh [DecidableEq L]
 /-- Sum the observation radius and the two transfer distances before
 calling the preceding result on the twice enlarged source region. -/
 theorem registered_two_return_distances {Cut : Type*} (cells w₂ w₃ : Cut → Set M)
-    (c : Cut) (x : M) (D : M → M → ℝ)
-    (tri : ∀ x y z, D x z ≤ D x y + D y z) (r d₂ d₃ : ℝ)
+    (c : Cut) (x : M) («D» : M → M → ℝ)
+    (tri : ∀ x y z, «D» x z ≤ «D» x y + «D» y z) (r d₂ d₃ : ℝ)
     (nn₂ : 0 ≤ d₂) (nn₃ : 0 ≤ d₃)
-    (first : ∀ y ∈ cells c, D x y ≤ r)
-    (link₂ : ∀ a, ∀ u ∈ w₂ a, ∀ v ∈ cells a, D u v ≤ d₂)
-    (link₃ : ∀ a, ∀ u ∈ w₃ a, ∀ v ∈ cells a, D u v ≤ d₃) :
+    (first : ∀ y ∈ cells c, «D» x y ≤ r)
+    (link₂ : ∀ a, ∀ u ∈ w₂ a, ∀ v ∈ cells a, «D» u v ≤ d₂)
+    (link₃ : ∀ a, ∀ u ∈ w₃ a, ∀ v ∈ cells a, «D» u v ≤ d₃) :
     ∀ y ∈ returnSourceRegion cells w₂ (returnSourceRegion cells w₃ (cells c)),
-      D x y ≤ r+d₃+d₂ :=
-  returnSourceRegion_distance cells w₂ D tri x _ (r+d₃) d₂ nn₂
-    (returnSourceRegion_distance cells w₃ D tri x _ r d₃ nn₃ first link₃) link₂
+      «D» x y ≤ r+d₃+d₂ :=
+  returnSourceRegion_distance cells w₂ «D» tri x _ (r+d₃) d₂ nn₂
+    (returnSourceRegion_distance cells w₃ «D» tri x _ r d₃ nn₃ first link₃) link₂
 
 /-- A diameter bound only compares points on the parts of B actually
 seen in a common chart. Empty charts need no chosen physical point. -/
@@ -36572,7 +36572,7 @@ private theorem registered_owner_scalar
       (jet.budget.2.2 j (hj.trans hk) (R z) inZ)
   have bound := norm_iteratedFDerivWithin_comp_le (n:=k) (s:=O) (t:=e.target)
     jet.smooth (maximalTransition_contDiffOn he hu) (by simp) e.open_target.uniqueDiffOn op.uniqueDiffOn
-    maps here (C:=C/(b:ℝ)^k) (D:=T) outer (fun j h1 hj => by
+    maps here (C:=C/(b:ℝ)^k) («D»:=T) outer (fun j h1 hj => by
       rw [iteratedFDerivWithin_of_isOpen j op here]
       exact tr z target hx j h1 (hj.trans hk))
   rw [(same.iteratedFDeriv ℝ k).eq_of_nhds,← iteratedFDerivWithin_of_isOpen k op here]
@@ -36685,8 +36685,8 @@ theorem ReachedGaussianPartition.exists_registered_owner_grid_price (N : ℕ) :
     (∀ z ∈ u '' tsupport mask, χ =ᶠ[𝓝 z] fun _ => 1) ∧
     (fun z => χ z * F z) = F ∧
     ForcingJet N b univ univ F C ∧ ForcingJet N b univ univ χ C ∧
-    ∀ (D : ℝ) (f : X → ℝ), ForcingJet N b O O f D →
-      ForcingJet N b O O (fun z => χ z * f z) ((2:ℝ)^N*C*D) := by
+    ∀ («D» : ℝ) (f : X → ℝ), ForcingJet N b O O f «D» →
+      ForcingJet N b O O (fun z => χ z * f z) ((2:ℝ)^N*C*«D») := by
   classical
   let cores := fun i => site.atlas.observationBody i ∪ site.window i
   have compact (i : L) : IsCompact (cores i) :=
@@ -36696,8 +36696,8 @@ theorem ReachedGaussianPartition.exists_registered_owner_grid_price (N : ℕ) :
   obtain ⟨T,one,tr⟩ := compact_material_native_transition_price site.atlas.chart
     site.atlas.smoothChart cores compact inside N
   obtain ⟨A,gate⟩ := exists_registered_grid_gate_chart_prices (n:=n) (M:=M) (L:=L) N
-  obtain ⟨D,native⟩ := exists_physicalGridMask_prices site.atlas N
-  let K := max (A:ℝ) (D:ℝ)
+  obtain ⟨«D»,native⟩ := exists_physicalGridMask_prices site.atlas N
+  let K := max (A:ℝ) («D»:ℝ)
   have nonneg : 0 ≤ K := A.2.trans (le_max_left _ _)
   have tn : 0 ≤ T := zero_le_one.trans one
   refine ⟨((N.factorial:ℝ)*T^N)*K,by positivity,?_⟩
@@ -36753,7 +36753,7 @@ theorem ReachedGaussianPartition.exists_registered_owner_grid_price (N : ℕ) :
       paid.1 one bill (fun z hz hz' k h1 hk =>
         tr o (owner i.val) (site.center o) (site.center (owner i.val)) site.scale site.smallScale
           k h1 hk z hz ⟨Or.inl (origin _ (hf hz')).2.2,Or.inr (win (hf hz'))⟩)
-  have maskJet : ForcingJet N b e.target (site.obs o) (mask ∘ (e.symm : X → M)) D := by
+  have maskJet : ForcingJet N b e.target (site.obs o) (mask ∘ (e.symm : X → M)) «D» := by
     simpa only [div_self b.2.ne',max_self,one_pow,one_mul] using
       native site.center site.scale site.smallScale origins b paid.1 b o idx e.target (site.obs o)
         e.open_target (Subset.refl _) visible (Subset.refl _)
@@ -37081,22 +37081,22 @@ theorem RegisteredFailedStage.radial_room_secondary_changed
 
 #print axioms RegisteredFailedStage.radial_room_secondary_changed
 
-private theorem radial_taylor_shrink {b d D : ℝ} (hb : 0 < b) (hd : 0 < d)
-    (le : d ≤ D) {steps terms : ℕ} (order : steps+2 ≤ terms)
-    (paid : (D/b)^terms ≤ (D/b)^steps*D^2) :
+private theorem radial_taylor_shrink {b d «D» : ℝ} (hb : 0 < b) (hd : 0 < d)
+    (le : d ≤ «D») {steps terms : ℕ} (order : steps+2 ≤ terms)
+    (paid : («D»/b)^terms ≤ («D»/b)^steps*«D»^2) :
     (d/b)^terms ≤ (d/b)^steps*d^2 := by
   have hD := hd.trans_le le
-  let r := d/D
+  let r := d/«D»
   have rn : 0 ≤ r := div_nonneg hd.le hD.le
   have ro : r ≤ 1 := (div_le_one hD).2 le
-  have split : r*D = d := div_mul_cancel₀ d hD.ne'
-  have ratio : r*(D/b) = d/b := by rw [← mul_div_assoc,split]
+  have split : r*«D» = d := div_mul_cancel₀ d hD.ne'
+  have ratio : r*(«D»/b) = d/b := by rw [← mul_div_assoc,split]
   calc
-    _ = r^terms*(D/b)^terms := by rw [← mul_pow,ratio]
-    _ ≤ r^(steps+2)*((D/b)^steps*D^2) :=
+    _ = r^terms*(«D»/b)^terms := by rw [← mul_pow,ratio]
+    _ ≤ r^(steps+2)*((«D»/b)^steps*«D»^2) :=
       mul_le_mul (pow_le_pow_of_le_one rn ro order) paid
         (pow_nonneg (div_nonneg hD.le hb.le) _) (pow_nonneg rn _)
-    _ = (r*(D/b))^steps*(r*D)^2 := by rw [pow_add,mul_pow,mul_pow]; ring
+    _ = (r*(«D»/b))^steps*(r*«D»)^2 := by rw [pow_add,mul_pow,mul_pow]; ring
     _ = _ := by rw [ratio,split]
 
 /-- Transfer the actual fine-band Taylor allowance to the exit width.
@@ -37160,13 +37160,13 @@ theorem RegisteredFailedStage.radial_slow_limit
     ∀ (i : L) (z : X), z ∈ site.obs i →
     let F := site.reference ∘ ((site.chart i).symm : X → M)
     let G := (e:ℝ)⁻¹ • F
-    ∀ (V outer : X → Y) (right : StrongDual ℝ X) (O : Set X) (fee D : ℝ), 0 ≤ fee →
+    ∀ (V outer : X → Y) (right : StrongDual ℝ X) (O : Set X) (fee «D» : ℝ), 0 ≤ fee →
     (∀ u : X, μ⁻¹ * inner ℝ (((e:ℝ)⁻¹ • fderiv ℝ F z) u) (V z) = (d^2)^2 * right u) →
     ForcingJet (m+1) δ O {z} (V-outer) (μ*fee*(d^2*(d/b)^(Q+1))) →
     ForcingJet m δ O {z} (μ⁻¹ • primaryLowered G outer)
-      ((δ:ℝ)*(d^2*(d/b)^(2*p))*D) →
-    ∀ u : X, |right u| ≤ (d/b)^(2*p)*(D+weightL*fee)*‖u‖ := by
-  intro site k m p Q b δ d i z seen F G V outer right O fee D nn read paid low
+      ((δ:ℝ)*(d^2*(d/b)^(2*p))*«D») →
+    ∀ u : X, |right u| ≤ (d/b)^(2*p)*(«D»+weightL*fee)*‖u‖ := by
+  intro site k m p Q b δ d i z seen F G V outer right O fee «D» nn read paid low
   have dp : 0 < d := Real.sqrt_pos.mpr δ.property
   have sq : d^2 = (δ:ℝ) := Real.sq_sqrt δ.property.le
   have target : z ∈ (site.chart i).target :=
@@ -37182,14 +37182,14 @@ theorem RegisteredFailedStage.radial_slow_limit
     phase₀ wave₀ source i z seen).1
   have reserve := (RegisteredFailedStage.radial_room_taylor failed smooth hμ hμ₁ P geometry
     phase₀ wave₀ flight).2.2.2.2.1
-  refine registered_paid_slow_necessary G V outer z right μ weightL fee D (d/b)
+  refine registered_paid_slow_necessary G V outer z right μ weightL fee «D» (d/b)
     ⟨d,dp⟩ δ p Q m O hμ nn ?_ ?_ reserve paid ?_
   · intro u
     rw [deriv]
     exact read u
   · rw [deriv]
     exact cap
-  · change ForcingJet m δ O {z} _ (d^2*(d^2*(d/b)^(2*p))*D)
+  · change ForcingJet m δ O {z} _ (d^2*(d^2*(d/b)^(2*p))*«D»)
     rw [sq]
     rw [sq] at low
     exact low
@@ -38154,9 +38154,9 @@ end JointMaskedCheck
 
 /-- Extend any normal velocity by a skew map in the ambient space.
 Its affine restriction to the reference chart has zero linear strain. -/
-theorem registered_joint_rotation (J D : X →L[ℝ] Y) (inj : Function.Injective J)
-    (normal : ∀ u v, inner ℝ (J u) (D v) = 0) :
-    ∃ K : Y →L[ℝ] Y, (∀ u, K (J u) = D u) ∧
+theorem registered_joint_rotation (J «D» : X →L[ℝ] Y) (inj : Function.Injective J)
+    (normal : ∀ u v, inner ℝ (J u) («D» v) = 0) :
+    ∃ K : Y →L[ℝ] Y, (∀ u, K (J u) = «D» u) ∧
       ∀ a b, inner ℝ a (K b) + inner ℝ (K a) b = 0 := by
   let R := freeGramRightInverse J
   have right : J.adjoint.comp R = ContinuousLinearMap.id ℝ X :=
@@ -38165,7 +38165,7 @@ theorem registered_joint_rotation (J D : X →L[ℝ] Y) (inj : Function.Injectiv
     have h := congrArg (fun f : X →L[ℝ] X => f.adjoint) right
     simpa only [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,
       ContinuousLinearMap.adjoint_id] using h
-  let A := D.comp R.adjoint
+  let A := «D».comp R.adjoint
   refine ⟨A - A.adjoint,?_,?_⟩
   · intro u
     have null : A.adjoint (J u) = 0 := by
@@ -38174,7 +38174,7 @@ theorem registered_joint_rotation (J D : X →L[ℝ] Y) (inj : Function.Injectiv
       exact normal u _
     have inv : R.adjoint (J u) = u := DFunLike.congr_fun left u
     rw [ContinuousLinearMap.sub_apply,null,sub_zero]
-    change D (R.adjoint (J u)) = D u
+    change «D» (R.adjoint (J u)) = «D» u
     rw [inv]
   intro a b
   rw [ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply,inner_sub_right,
@@ -38192,9 +38192,9 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
     (live : B.cutoff 0 ≠ 0) :
     let z := B.center
     let F := site.reference ∘ (B.chart.symm : X → M)
-    let D := fderiv ℝ B.nativeReal z
+    let «D» := fderiv ℝ B.nativeReal z
     Function.Injective (fderiv ℝ F z) →
-    (∀ u v, inner ℝ (fderiv ℝ F z u) (D v) = 0) →
+    (∀ u v, inner ℝ (fderiv ℝ F z u) («D» v) = 0) →
     ∃ (T : FixedGaussianMaterial site) (K : Y →L[ℝ] Y) (χ : X → ℝ) (r : ℝ),
       T.source = B.source ∧ T.center = z ∧ T.width = B.width ∧
       T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
@@ -38203,7 +38203,7 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
       let U := fun x => B.nativeReal z + K (F x - F z)
       T.nativeReal = (fun x => χ x • U x) ∧
       T.nativeImag = (fun x => χ x • B.nativeImag x) ∧
-      T.nativeReal z = B.nativeReal z ∧ fderiv ℝ T.nativeReal z = D ∧
+      T.nativeReal z = B.nativeReal z ∧ fderiv ℝ T.nativeReal z = «D» ∧
       T.nativeImag =ᶠ[𝓝 z] B.nativeImag ∧
       ∀ (u v : X) (m : ℕ) (δ : Pos),
         (∀ x ∈ Metric.closedBall z r, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
@@ -38213,8 +38213,8 @@ theorem registered_joint_rigid_cell {site : Site} (B : FixedGaussianMaterial sit
             fderiv ℝ χ y u * inner ℝ (primaryLowered F U y) v +
             fderiv ℝ χ y v * inner ℝ (primaryLowered F U y) u)) price →
           ForcingJet m δ O {x} (T.spatialSite.sourceProjection site.reference site.σ u v) price := by
-  intro z F D inj normal
-  obtain ⟨K,recover,skew⟩ := registered_joint_rotation (fderiv ℝ F z) D inj normal
+  intro z F «D» inj normal
+  obtain ⟨K,recover,skew⟩ := registered_joint_rotation (fderiv ℝ F z) «D» inj normal
   let U := fun x => B.nativeReal z + K (F x - F z)
   let d := (B.width:ℝ)
   let c := fun x => B.cutoff (GaussianPrimary.offset z d x)
@@ -38746,23 +38746,23 @@ theorem registered_rigid_shape_test {site : Site} (T : FixedGaussianMaterial sit
 
 /-- Correct only the tangential part of the acceleration. The original
 normal acceleration, including the rapid carrier term, survives. -/
-def registeredCoreBend (J D : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y) : X →L[ℝ] X →L[ℝ] Y :=
+def registeredCoreBend (J «D» : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y) : X →L[ℝ] X →L[ℝ] Y :=
   let R := freeGramRightInverse J
-  ((ContinuousLinearMap.compL ℝ X Y Y) (R.comp D.adjoint)).comp H +
+  ((ContinuousLinearMap.compL ℝ X Y Y) (R.comp «D».adjoint)).comp H +
     ((ContinuousLinearMap.compL ℝ X Y Y) (R.comp J.adjoint)).comp E
 
-theorem registered_core_bend (J D : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y)
+theorem registered_core_bend (J «D» : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y)
     (inj : Function.Injective J) (u v w : X) :
-    let C := registeredCoreBend J D H E
-    inner ℝ (H v u) (D w) + inner ℝ (J w) (E v u - C v u) = 0 := by
+    let C := registeredCoreBend J «D» H E
+    inner ℝ (H v u) («D» w) + inner ℝ (J w) (E v u - C v u) = 0 := by
   intro C
   let R := freeGramRightInverse J
   have recover (x : X) : J.adjoint (R x) = x :=
     DFunLike.congr_fun (freeGramRightInverse_spec J inj) x
-  have read : C v u = R (D.adjoint (H v u)) + R (J.adjoint (E v u)) := rfl
+  have read : C v u = R («D».adjoint (H v u)) + R (J.adjoint (E v u)) := rfl
   have pair (x : X) : inner ℝ (J w) (R x) = inner ℝ x w := by
     rw [real_inner_comm,← J.adjoint_inner_left,recover]
-  rw [read,inner_sub_right,inner_add_right,pair,pair,D.adjoint_inner_left,
+  rw [read,inner_sub_right,inner_add_right,pair,pair,«D».adjoint_inner_left,
     J.adjoint_inner_left,real_inner_comm (J w) (E v u)]
   ring
 
@@ -38968,23 +38968,23 @@ theorem registered_core_repair {site : Site} (B : FixedGaussianMaterial site)
     let z := B.center
     let F := site.reference ∘ (B.chart.symm : X → M)
     let J := fderiv ℝ F z
-    let D := fderiv ℝ B.nativeReal z
+    let «D» := fderiv ℝ B.nativeReal z
     let H := fderiv ℝ (fderiv ℝ F) z
     let E := fderiv ℝ (fderiv ℝ B.nativeReal) z
-    let C := registeredCoreBend J D H E
+    let C := registeredCoreBend J «D» H E
     let g := fun y => GaussianPrimary.envelope y * B.cutoff y * (B.cutoff 0)⁻¹
     let Z := GaussianPrimary.offset z B.width '' B.body
-    Function.Injective J → (∀ u v, inner ℝ (J u) (D v) = 0) →
+    Function.Injective J → (∀ u v, inner ℝ (J u) («D» v) = 0) →
     ∃ T : FixedGaussianMaterial site,
       T.source = B.source ∧ T.center = z ∧ T.width = B.width ∧
       T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
       T.nativeReal z = B.nativeReal z ∧ T.nativeImag z = B.nativeImag z ∧
-      fderiv ℝ T.nativeReal z = D ∧ fderiv ℝ T.nativeImag z = fderiv ℝ B.nativeImag z ∧
+      fderiv ℝ T.nativeReal z = «D» ∧ fderiv ℝ T.nativeImag z = fderiv ℝ B.nativeImag z ∧
       (∀ N : ℕ, registeredTransitionShape T N ≤ registeredTransitionShape B N +
         registeredWindowCost (N+1) ⟨1,one_pos⟩ Z (fun y => g y • ((-1/2:ℝ) • C y y))) ∧
       ∀ (δ : Pos) (u w : X), ForcingJet 1 δ T.chart.target {z}
         (T.spatialSite.sourceProjection site.reference site.σ u w) 0 := by
-  intro z F J D H E C g Z inj normal
+  intro z F J «D» H E C g Z inj normal
   have mem : z ∈ B.body := ⟨0,subset_tsupport _ live,by simp [z]⟩
   have sf : ContDiffOn ℝ ∞ F B.chart.target :=
     (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas B.spatialSite.maximal)).contDiffOn
@@ -38996,8 +38996,8 @@ theorem registered_core_repair {site : Site} (B : FixedGaussianMaterial site)
   have sym : ∀ u v, C u v = C v u := by
     intro u v
     let R := freeGramRightInverse J
-    change R (D.adjoint (H u v)) + R (J.adjoint (E u v)) =
-      R (D.adjoint (H v u)) + R (J.adjoint (E v u))
+    change R («D».adjoint (H u v)) + R (J.adjoint (E u v)) =
+      R («D».adjoint (H v u)) + R (J.adjoint (E v u))
     rw [h u v,e u v]
   obtain ⟨T,home,center,width,frequency,cut,body,_,_,vr,vi,dr,di,dd,price⟩ :=
     registered_core_material B live C sym
@@ -39011,7 +39011,7 @@ theorem registered_core_repair {site : Site} (B : FixedGaussianMaterial site)
   refine ready normal ?_ δ u w
   intro a b c
   rw [dd a b]
-  exact registered_core_bend J D H E inj a b c
+  exact registered_core_bend J «D» H E inj a b c
 
 #print axioms registered_core_repair
 
@@ -39051,7 +39051,7 @@ theorem ReachedGaussianPartition.registered_core_atom
     let T := B.masked mask sm
     let F := site.reference ∘ (T.chart.symm : X → M)
     let J := fderiv ℝ F z
-    let D := fderiv ℝ T.nativeReal z
+    let «D» := fderiv ℝ T.nativeReal z
     let H₀ := fderiv ℝ (fderiv ℝ F) z
     let g := fun y => GaussianPrimary.envelope y * T.cutoff y * (mask z)⁻¹
     let Z := GaussianPrimary.offset z d '' T.body
@@ -39060,13 +39060,13 @@ theorem ReachedGaussianPartition.registered_core_atom
       U.source = T.source ∧ U.center = z ∧ U.width = d ∧
       U.frequency = T.frequency ∧ U.cutoff = T.cutoff ∧ U.body = T.body ∧
       U.nativeReal z = T.nativeReal z ∧ U.nativeImag z = T.nativeImag z ∧
-      fderiv ℝ U.nativeReal z = D ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
+      fderiv ℝ U.nativeReal z = «D» ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
       (∀ N : ℕ, registeredTransitionShape U N ≤ registeredTransitionShape T N +
         registeredWindowCost (N+1) ⟨1,one_pos⟩ Z (fun y =>
-          g y • ((-1/2:ℝ) • freeGramRightInverse J (D.adjoint (H₀ y y))))) ∧
+          g y • ((-1/2:ℝ) • freeGramRightInverse J («D».adjoint (H₀ y y))))) ∧
       ∀ (δ : Pos) (u w : X), ForcingJet 1 δ U.chart.target {z}
         (U.spatialSite.sourceProjection site.reference site.σ u w) 0 := by
-  intro G d Q plan θ good active B mask sm T F J D H₀ g Z nonzero
+  intro G d Q plan θ good active B mask sm T F J «D» H₀ g Z nonzero
   let A := R i.val
   let field := A.packet.original a
   let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
@@ -39136,11 +39136,11 @@ theorem ReachedGaussianPartition.registered_core_atom
   refine ⟨U,home,center,width,frequency,cutoff,body,vr,vi,dr,di,?_,bill⟩
   intro N
   have correction : (fun y => (GaussianPrimary.envelope y * T.cutoff y * (T.cutoff 0)⁻¹) •
-      ((-1/2:ℝ) • registeredCoreBend J D H₀ E y y)) =
-      (fun y => g y • ((-1/2:ℝ) • freeGramRightInverse J (D.adjoint (H₀ y y)))) := by
+      ((-1/2:ℝ) • registeredCoreBend J «D» H₀ E y y)) =
+      (fun y => g y • ((-1/2:ℝ) • freeGramRightInverse J («D».adjoint (H₀ y y)))) := by
     funext y
-    have eq : registeredCoreBend J D H₀ E y y = freeGramRightInverse J (D.adjoint (H₀ y y)) := by
-      change freeGramRightInverse J (D.adjoint (H₀ y y)) + freeGramRightInverse J (J.adjoint (E y y)) = _
+    have eq : registeredCoreBend J «D» H₀ E y y = freeGramRightInverse J («D».adjoint (H₀ y y)) := by
+      change freeGramRightInverse J («D».adjoint (H₀ y y)) + freeGramRightInverse J (J.adjoint (E y y)) = _
       rw [acc,map_zero,add_zero]
     rw [eq,atCenter] <;> rfl
   rw [← correction]
@@ -39521,18 +39521,18 @@ theorem registered_live_radius {site : Site} (B : FixedGaussianMaterial site)
 
 #print axioms registered_live_radius
 
-private theorem registered_bend_size (J D : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y)
+private theorem registered_bend_size (J «D» : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y)
     (off : ∀ u v, J.adjoint (E u v) = 0) :
-    ‖registeredCoreBend J D H E‖ ≤ ‖freeGramRightInverse J‖*‖D‖*‖H‖ := by
+    ‖registeredCoreBend J «D» H E‖ ≤ ‖freeGramRightInverse J‖*‖«D»‖*‖H‖ := by
   let R := freeGramRightInverse J
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro u
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro v
-  change ‖R (D.adjoint (H u v)) + R (J.adjoint (E u v))‖ ≤ _
+  change ‖R («D».adjoint (H u v)) + R (J.adjoint (E u v))‖ ≤ _
   rw [off,map_zero,add_zero]
   have b := ((H u).le_opNorm v).trans (mul_le_mul_of_nonneg_right (H.le_opNorm u) (norm_nonneg v))
-  have g := (D.adjoint.le_opNorm (H u v)).trans (mul_le_mul_of_nonneg_left b (norm_nonneg _))
+  have g := («D».adjoint.le_opNorm (H u v)).trans (mul_le_mul_of_nonneg_left b (norm_nonneg _))
   rw [ContinuousLinearMap.adjoint.norm_map] at g
   exact (R.le_opNorm _).trans ((mul_le_mul_of_nonneg_left g (norm_nonneg _)).trans
     (by dsimp only [R]; exact le_of_eq (by ring)))
@@ -39564,9 +39564,9 @@ theorem registered_uniform_repair (N : ℕ) :
   refine ⟨K*8^(N+1),by positivity,?_⟩
   intro site B live regular z F J H₀ inj ortho
   obtain ⟨r,small,inside,near⟩ := registered_live_radius B live regular
-  let D := fderiv ℝ B.nativeReal z
+  let «D» := fderiv ℝ B.nativeReal z
   let E := fderiv ℝ (fderiv ℝ B.nativeReal) z
-  let C := registeredCoreBend J D H₀ E
+  let C := registeredCoreBend J «D» H₀ E
   have mem : z ∈ B.body := ⟨0,subset_tsupport _ live,by simp [z]⟩
   have sf : ContDiffOn ℝ ∞ F B.chart.target :=
     (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas B.spatialSite.maximal)).contDiffOn
@@ -39578,8 +39578,8 @@ theorem registered_uniform_repair (N : ℕ) :
   have sym : ∀ u v, C u v = C v u := by
     intro u v
     let L := freeGramRightInverse J
-    change L (D.adjoint (H₀ u v)) + L (J.adjoint (E u v)) =
-      L (D.adjoint (H₀ v u)) + L (J.adjoint (E v u))
+    change L («D».adjoint (H₀ u v)) + L (J.adjoint (E u v)) =
+      L («D».adjoint (H₀ v u)) + L (J.adjoint (E v u))
     rw [h u v,e u v]
   have normal (u v x : X) : inner ℝ (J u) (fderiv ℝ B.nativeReal x v) = 0 := by
     have off : (fun y => inner ℝ (J u) (B.nativeReal y)) = (fun _ => (0:ℝ)) :=
@@ -39603,7 +39603,7 @@ theorem registered_uniform_repair (N : ℕ) :
     registeredTransitionShape B (N+1) * ‖H₀‖
   have size : ‖C‖ ≤ (r:ℝ)^(N+1)*(8^(N+1)*P) := by
     have vv := registered_velocity_gain B (N+1) r near
-    exact (registered_bend_size J D H₀ E acc).trans
+    exact (registered_bend_size J «D» H₀ E acc).trans
       ((mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left vv (norm_nonneg _))
         (norm_nonneg _)).trans (by dsimp only [P]; exact le_of_eq (by ring)))
   have fee := buy r small C _ size
@@ -39630,7 +39630,7 @@ theorem registered_uniform_repair (N : ℕ) :
   refine ready (fun l k => normal l k z) ?_ δ u w
   intro a b c
   rw [dd a b]
-  exact registered_core_bend J D H₀ E inj a b c
+  exact registered_core_bend J «D» H₀ E inj a b c
 
 #print axioms registered_uniform_repair
 
@@ -39722,14 +39722,14 @@ theorem ReachedGaussianPartition.registered_uniform_atom (N₀ : ℕ) (w : Pos)
     let T := B.masked mask sm
     let F := site.reference ∘ (T.chart.symm : X → M)
     let J := fderiv ℝ F z
-    let D := fderiv ℝ T.nativeReal z
+    let «D» := fderiv ℝ T.nativeReal z
     let H₀ := fderiv ℝ (fderiv ℝ F) z
     mask z ≠ 0 →
     ∃ U : FixedGaussianMaterial site,
       U.source = T.source ∧ U.center = z ∧ U.width = d ∧
       U.frequency = T.frequency ∧ U.cutoff = T.cutoff ∧ U.body = T.body ∧
       U.nativeReal z = T.nativeReal z ∧ U.nativeImag z = T.nativeImag z ∧
-      fderiv ℝ U.nativeReal z = D ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
+      fderiv ℝ U.nativeReal z = «D» ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
       registeredTransitionShape U N₀ ≤ registeredTransitionShape T N₀ +
         K*(‖freeGramRightInverse J‖ * ((d:ℝ)+‖T.frequency‖) *
           registeredTransitionShape T (N₀+1) * ‖H₀‖) ∧
@@ -39738,7 +39738,7 @@ theorem ReachedGaussianPartition.registered_uniform_atom (N₀ : ℕ) (w : Pos)
   obtain ⟨K,kp,buy⟩ := registered_uniform_repair (M:=M) (n:=n) (L:=L) N₀
   refine ⟨K,kp,?_⟩
   intro order i a stage par x h₀ band hp admitted z hz atoms j small weight α ha floor
-  intro G d Q plan θ good active B mask sm T F J D H₀ nonzero
+  intro G d Q plan θ good active B mask sm T F J «D» H₀ nonzero
   let A := R i.val
   let field := A.packet.original a
   let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
@@ -40052,7 +40052,7 @@ theorem registered_K_velocity {site : Site} (T : FixedGaussianMaterial site)
   have price : ForcingJet (N+1) δ raw.native T.body T.nativeReal
       ((δ:ℝ)*registeredKVelocity N shape freq) := by
     apply ForcingJet.congr raw.openNative raw.marked
-      (joint.increase (D:=(δ:ℝ)*registeredKVelocity N shape freq) (by unfold registeredKVelocity; exact le_of_eq (by ring)))
+      (joint.increase («D»:=(δ:ℝ)*registeredKVelocity N shape freq) (by unfold registeredKVelocity; exact le_of_eq (by ring)))
     intro y hy
     have same : T.nativeReal y = GaussianPrimary.realPosition raw.frequency raw.realShape
         raw.imagShape raw.center raw.spatial y :=
@@ -40074,9 +40074,9 @@ theorem registered_K_velocity {site : Site} (T : FixedGaussianMaterial site)
 private def registeredKRead : (X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Y) →L[ℝ] ChartForm X :=
   (LinearMap.mk₂ ℝ (fun (A B : X →L[ℝ] Y) =>
     (innerSL ℝ (E:=Y)).bilinearComp A B)
-    (by intro A B D; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_left])
+    (by intro A B «D»; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_left])
     (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_left])
-    (by intro A B D; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_right])
+    (by intro A B «D»; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_right])
     (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_right])).toContinuousBilinearMap
 
 private theorem registered_K_norm : ‖registeredKRead (n:=n)‖ ≤ 1 := by
@@ -40117,16 +40117,16 @@ theorem registered_K_direct {site : Site} (T : FixedGaussianMaterial site)
   have first := ForcingJet.bilinear op T.target registeredKRead registered_K_norm ref vel
   have second := ForcingJet.bilinear op T.target registeredKRead registered_K_norm vel ref
   have both := ForcingJet.scale op T.target slope⁻¹ (ForcingJet.add op T.target first second)
-  apply ForcingJet.congr op T.target (both.increase (D:=registeredKPrice N shape freq L₀ slope) (by unfold registeredKPrice; exact le_of_eq (by ring)))
+  apply ForcingJet.congr op T.target (both.increase («D»:=registeredKPrice N shape freq L₀ slope) (by unfold registeredKPrice; exact le_of_eq (by ring)))
   intro y hy
   have df := (sm.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
   have dg : fderiv ℝ G y = (scale:ℝ)⁻¹ • fderiv ℝ F y :=
     (df.hasFDerivAt.const_smul _).fderiv
   ext u v : 2
-  let D := fderiv ℝ T.nativeReal y
-  change site.σ⁻¹ * (inner ℝ (fderiv ℝ F y u) (D v) + inner ℝ (fderiv ℝ F y v) (D u)) =
-    slope⁻¹ * (inner ℝ (fderiv ℝ G y u) (D v) + inner ℝ (D u) (fderiv ℝ G y v))
-  rw [relation,dg,real_inner_comm (D u)]
+  let «D» := fderiv ℝ T.nativeReal y
+  change site.σ⁻¹ * (inner ℝ (fderiv ℝ F y u) («D» v) + inner ℝ (fderiv ℝ F y v) («D» u)) =
+    slope⁻¹ * (inner ℝ (fderiv ℝ G y u) («D» v) + inner ℝ («D» u) (fderiv ℝ G y v))
+  rw [relation,dg,real_inner_comm («D» u)]
   simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,mul_inv_rev]
   ring
 
@@ -40244,15 +40244,15 @@ the extended joint field is identically zero there. -/
 theorem registered_K_pair_test {site : Site} (T : FixedGaussianMaterial site)
     (m : ℕ) (δ : Pos) (err : ℝ≥0) (u z p q : X) :
     let J := fun x => fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) x u
-    let D := fun x => fderiv ℝ T.nativeReal x u
+    let «D» := fun x => fderiv ℝ T.nativeReal x u
     let price := site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖u‖)
     (∀ x ∈ T.body, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ ForcingJet m δ O {x}
       (T.spatialSite.sourceProjection site.reference site.σ u u) price) →
-    |site.σ⁻¹ * inner ℝ (J z) (D p - D q)| ≤ price +
-      |site.σ⁻¹| * (‖J p + J q - (2:ℝ) • J z‖*‖D p‖ + ‖J q - J z‖*‖D p + D q‖) := by
-  intro J D price paid
-  have each (x : X) : |site.σ⁻¹ * (2 * inner ℝ (J x) (D x))| ≤ price := by
-    have eq : registeredJointForm T x u u = site.σ⁻¹ * (2 * inner ℝ (J x) (D x)) := by
+    |site.σ⁻¹ * inner ℝ (J z) («D» p - «D» q)| ≤ price +
+      |site.σ⁻¹| * (‖J p + J q - (2:ℝ) • J z‖*‖«D» p‖ + ‖J q - J z‖*‖«D» p + «D» q‖) := by
+  intro J «D» price paid
+  have each (x : X) : |site.σ⁻¹ * (2 * inner ℝ (J x) («D» x))| ≤ price := by
+    have eq : registeredJointForm T x u u = site.σ⁻¹ * (2 * inner ℝ (J x) («D» x)) := by
       rw [two_mul] <;> rfl
     rw [← eq]
     obtain ⟨_,off,read⟩ := registered_joint_form_data T
@@ -40268,11 +40268,11 @@ theorem registered_K_pair_test {site : Site} (T : FixedGaussianMaterial site)
     simp only [ContinuousLinearMap.zero_apply,abs_zero]
     exact mul_nonneg (Real.rpow_nonneg site.positive.le _) (by positivity)
   have triangle (x y : ℝ) : |x-y| ≤ |x|+|y| := by simpa only [Real.norm_eq_abs] using norm_sub_le x y
-  let R := inner ℝ (J p + J q - (2:ℝ) • J z) (D p) - inner ℝ (J q - J z) (D p + D q)
-  have cap : |R| ≤ ‖J p + J q - (2:ℝ) • J z‖*‖D p‖ + ‖J q - J z‖*‖D p + D q‖ :=
+  let R := inner ℝ (J p + J q - (2:ℝ) • J z) («D» p) - inner ℝ (J q - J z) («D» p + «D» q)
+  have cap : |R| ≤ ‖J p + J q - (2:ℝ) • J z‖*‖«D» p‖ + ‖J q - J z‖*‖«D» p + «D» q‖ :=
     (triangle _ _).trans (add_le_add (abs_real_inner_le_norm _ _) (abs_real_inner_le_norm _ _))
-  have eq : site.σ⁻¹ * inner ℝ (J z) (D p - D q) =
-      (site.σ⁻¹ * (2 * inner ℝ (J p) (D p)) - site.σ⁻¹ * (2 * inner ℝ (J q) (D q)))/2 -
+  have eq : site.σ⁻¹ * inner ℝ (J z) («D» p - «D» q) =
+      (site.σ⁻¹ * (2 * inner ℝ (J p) («D» p)) - site.σ⁻¹ * (2 * inner ℝ (J q) («D» q)))/2 -
         site.σ⁻¹ * R := by
     simp only [R,inner_sub_right,inner_sub_left,inner_add_left,inner_add_right,real_inner_smul_left]
     ring
@@ -40368,25 +40368,25 @@ theorem registered_K_cosine_test {site : Site} (B T : FixedGaussianMaterial site
     let p := z+d • (a • u)
     let q := z+d • ((-a) • u)
     let J := fun x => fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) x u
-    let D := fun x => fderiv ℝ T.nativeReal x u
+    let «D» := fun x => fderiv ℝ T.nativeReal x u
     let χ := materialScaledBump (0:X) r
     let price := site.amplitude^(2:ℝ)*((err:ℝ)*‖u‖*‖u‖)
     (∀ x, inner ℝ (J z) (B.nativeReal x) = 0) →
     (∀ x ∈ T.body, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ ForcingJet m δ O {x}
       (T.spatialSite.sourceProjection site.reference site.σ u u) price) →
     |site.σ⁻¹ * ((χ (a • u) + χ ((-a) • u))*a^2*inner ℝ (J z) (C u u)/2)| ≤ price +
-      |site.σ⁻¹| * (‖J p + J q - (2:ℝ) • J z‖*‖D p‖ + ‖J q - J z‖*‖D p + D q‖) := by
-  intro z d a p q J D χ price orth paid
+      |site.σ⁻¹| * (‖J p + J q - (2:ℝ) • J z‖*‖«D» p‖ + ‖J q - J z‖*‖«D» p + «D» q‖) := by
+  intro z d a p q J «D» χ price orth paid
   have nz : d ≠ 0 := B.width.property.ne'
   have phase : a/d = Real.pi/2 := by dsimp only [a]; field_simp [nz]
   have plus := registered_K_quarter B T center width freq (J z) orth C r re im u axis a
     (by rw [phase,Real.cos_pi_div_two])
   have minus := registered_K_quarter B T center width freq (J z) orth C r re im u axis (-a)
     (by rw [neg_div,phase,Real.cos_neg,Real.cos_pi_div_two])
-  have read : inner ℝ (J z) (D p - D q) =
+  have read : inner ℝ (J z) («D» p - «D» q) =
       (χ (a • u) + χ ((-a) • u))*a^2*inner ℝ (J z) (C u u)/2 := by
-    change inner ℝ (J z) (D p) = Real.sin (a/d)*χ (a • u)*a^2*inner ℝ (J z) (C u u)/2 at plus
-    change inner ℝ (J z) (D q) = Real.sin ((-a)/d)*χ ((-a) • u)*(-a)^2*inner ℝ (J z) (C u u)/2 at minus
+    change inner ℝ (J z) («D» p) = Real.sin (a/d)*χ (a • u)*a^2*inner ℝ (J z) (C u u)/2 at plus
+    change inner ℝ (J z) («D» q) = Real.sin ((-a)/d)*χ ((-a) • u)*(-a)^2*inner ℝ (J z) (C u u)/2 at minus
     rw [inner_sub_right,plus,minus,neg_div,phase,Real.sin_neg,Real.sin_pi_div_two]
     ring
   rw [← read]
@@ -40533,13 +40533,13 @@ theorem registered_quarter_difference {site : Site} (T : FixedGaussianMaterial s
     let d := (T.width:ℝ)
     let a := d*(Real.pi/2)
     let y := a • u
-    let D := fun x => fderiv ℝ T.nativeReal x u
+    let «D» := fun x => fderiv ℝ T.nativeReal x u
     let I := fderiv ℝ T.nativeImag z u
     let H := fderiv ℝ (fderiv ℝ (registeredCoreProfile T false)) 0
     let S := registeredTransitionShape T 2
-    ‖D (z+d • y) - D (z+d • (-y)) + (2:ℝ) • I + a^2 • H u u‖ ≤
+    ‖«D» (z+d • y) - «D» (z+d • (-y)) + (2:ℝ) • I + a^2 • H u u‖ ≤
       2*S*‖y‖^2*(‖y‖+d*‖u‖) := by
-  intro z d a y D I H S
+  intro z d a y «D» I H S
   let B := registeredQuarterColumn T u
   let t := fun v => GaussianPrimary.phase T.frequency z (z+d • v)/d^2
   have pos : 0 < d := T.width.property
@@ -40550,10 +40550,10 @@ theorem registered_quarter_difference {site : Site} (T : FixedGaussianMaterial s
     rw [← tp]
     simp [t,GaussianPrimary.phase]
   have once (v : X) (zero : Real.cos (t v) = 0) :
-      D (z+d • v) = -(Real.sin (t v)) • B v := (registered_quarter_row T u axis v).1 zero
-  have plus : D (z+d • y) = -B y := by
+      «D» (z+d • v) = -(Real.sin (t v)) • B v := (registered_quarter_row T u axis v).1 zero
+  have plus : «D» (z+d • y) = -B y := by
     rw [once y (by rw [tp,Real.cos_pi_div_two]),tp,Real.sin_pi_div_two,neg_one_smul]
-  have minus : D (z+d • (-y)) = B (-y) := by
+  have minus : «D» (z+d • (-y)) = B (-y) := by
     rw [once (-y) (by rw [tq,Real.cos_neg,Real.cos_pi_div_two]),tq,Real.sin_neg,Real.sin_pi_div_two,
       neg_neg,one_smul]
   have center : I = B 0 := by
@@ -40613,10 +40613,10 @@ def registeredQuarterLoad {site : Site} (T : FixedGaussianMaterial site) (u : X)
   let F := site.reference ∘ (T.chart.symm : X → M)
   let J := fderiv ℝ F z u
   let H := fderiv ℝ (fderiv ℝ F) z u u
-  let D := fderiv ℝ T.nativeReal z u
+  let «D» := fderiv ℝ T.nativeReal z u
   let I := fderiv ℝ T.nativeImag z u
   let V := (d^2)⁻¹ • T.nativeReal z
-  site.σ⁻¹ * (a^2*inner ℝ H D - 2*inner ℝ J I -
+  site.σ⁻¹ * (a^2*inner ℝ H «D» - 2*inner ℝ J I -
     a^2*(d^2)⁻¹*inner ℝ J ((2:ℝ) • I - V))
 
 theorem registered_quarter_invariant {site : Site} (B T : FixedGaussianMaterial site)
@@ -40638,10 +40638,10 @@ def registeredQuarterLoss {site : Site} (T : FixedGaussianMaterial site) (u : X)
   let p := z+d • y
   let q := z+d • (-y)
   let J := fun x => fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) x u
-  let D := fun x => fderiv ℝ T.nativeReal x u
+  let «D» := fun x => fderiv ℝ T.nativeReal x u
   let S := registeredTransitionShape T 2
-  |site.σ⁻¹| * (‖J p + J q - (2:ℝ) • J z‖*‖D p‖ +
-    ‖J q - J z‖*‖D p + D q‖ + ‖J z‖*(2*S*‖y‖^2*(‖y‖+d*‖u‖)))
+  |site.σ⁻¹| * (‖J p + J q - (2:ℝ) • J z‖*‖«D» p‖ +
+    ‖J q - J z‖*‖«D» p + «D» q‖ + ‖J z‖*(2*S*‖y‖^2*(‖y‖+d*‖u‖)))
 
 private theorem registered_quarter_balance {site : Site} (T : FixedGaussianMaterial site)
     (u : X) (axis : T.frequency u = 1) :
@@ -40653,17 +40653,17 @@ private theorem registered_quarter_balance {site : Site} (T : FixedGaussianMater
     let q := z+d • (-y)
     let F := site.reference ∘ (T.chart.symm : X → M)
     let J := fun x => fderiv ℝ F x u
-    let D := fun x => fderiv ℝ T.nativeReal x u
+    let «D» := fun x => fderiv ℝ T.nativeReal x u
     let H := fderiv ℝ (fderiv ℝ F) z u u
     let E := fderiv ℝ (fderiv ℝ T.nativeReal) z u u
-    |registeredQuarterLoad T u| ≤ a^2*|site.σ⁻¹*(inner ℝ H (D z)+inner ℝ (J z) E)| +
-      |site.σ⁻¹*inner ℝ (J z) (D p - D q)| +
+    |registeredQuarterLoad T u| ≤ a^2*|site.σ⁻¹*(inner ℝ H («D» z)+inner ℝ (J z) E)| +
+      |site.σ⁻¹*inner ℝ (J z) («D» p - «D» q)| +
       |site.σ⁻¹| * (‖J z‖*(2*registeredTransitionShape T 2*‖y‖^2*(‖y‖+d*‖u‖))) := by
-  intro z d a y p q F J D H E
+  intro z d a y p q F J «D» H E
   let I := fderiv ℝ T.nativeImag z u
   let V := registeredCoreProfile T false 0
   let W := fderiv ℝ (fderiv ℝ (registeredCoreProfile T false)) 0 u u
-  let R := D p - D q + (2:ℝ) • I + a^2 • W
+  let R := «D» p - «D» q + (2:ℝ) • I + a^2 • W
   have origin : T.nativeReal z = d^2 • V := by
     rw [registered_K_rotation T]
     simp [z,d,V,GaussianPrimary.phase,GaussianPrimary.offset]
@@ -40671,9 +40671,9 @@ private theorem registered_quarter_balance {site : Site} (T : FixedGaussianMater
     rw [origin,inv_smul_smul₀ (pow_ne_zero 2 T.width.property.ne')]
   have acc : W = E + (d^2)⁻¹ • ((2:ℝ) • I - V) := registered_quarter_acc T u axis
   have eq : registeredQuarterLoad T u =
-      a^2*(site.σ⁻¹*(inner ℝ H (D z)+inner ℝ (J z) E)) +
-      site.σ⁻¹*inner ℝ (J z) (D p-D q) - site.σ⁻¹*inner ℝ (J z) R := by
-    change site.σ⁻¹*(a^2*inner ℝ H (D z)-2*inner ℝ (J z) I -
+      a^2*(site.σ⁻¹*(inner ℝ H («D» z)+inner ℝ (J z) E)) +
+      site.σ⁻¹*inner ℝ (J z) («D» p-«D» q) - site.σ⁻¹*inner ℝ (J z) R := by
+    change site.σ⁻¹*(a^2*inner ℝ H («D» z)-2*inner ℝ (J z) I -
       a^2*(d^2)⁻¹*inner ℝ (J z) ((2:ℝ) • I - (d^2)⁻¹ • T.nativeReal z)) = _
     rw [val]
     simp only [R,acc,inner_add_right,real_inner_smul_right]
@@ -40706,14 +40706,14 @@ theorem registered_quarter_exclusion {site : Site} (T : FixedGaussianMaterial si
   let q := z+d • (-y)
   let F := site.reference ∘ (T.chart.symm : X → M)
   let J := fun x => fderiv ℝ F x u
-  let D := fun x => fderiv ℝ T.nativeReal x u
+  let «D» := fun x => fderiv ℝ T.nativeReal x u
   let H := fderiv ℝ (fderiv ℝ F) z u u
   let E := fderiv ℝ (fderiv ℝ T.nativeReal) z u u
-  have bound : |site.σ⁻¹*(inner ℝ H (D z)+inner ℝ (J z) E)| ≤ price*‖u‖/(2*(δ:ℝ)) := by
+  have bound : |site.σ⁻¹*(inner ℝ H («D» z)+inner ℝ (J z) E)| ≤ price*‖u‖/(2*(δ:ℝ)) := by
     by_cases hit : z ∈ T.body
     · obtain ⟨O,_,_,bill⟩ := paid z hit u u
       have b := registered_radial_frozen_test T u u z (T.target hit) m grade δ O _ bill
-      change (δ:ℝ)*|site.σ⁻¹*(2*(inner ℝ H (D z)+inner ℝ (J z) E))| ≤ price*‖u‖ at b
+      change (δ:ℝ)*|site.σ⁻¹*(2*(inner ℝ H («D» z)+inner ℝ (J z) E))| ≤ price*‖u‖ at b
       rw [mul_left_comm site.σ⁻¹,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)] at b
       rw [le_div_iff₀ (mul_pos (by norm_num : (0:ℝ)<2) δ.property)]
       exact le_trans (le_of_eq (by ring)) b
@@ -40722,16 +40722,16 @@ theorem registered_quarter_exclusion {site : Site} (T : FixedGaussianMaterial si
     have first : fderiv ℝ T.nativeReal =ᶠ[𝓝 z] 0 := by
       filter_upwards [off.fderiv (𝕜:=ℝ)] with t ht
       simpa using ht
-    have dp : D z = 0 := by simp [D,first.eq_of_nhds]
+    have dp : «D» z = 0 := by simp [«D»,first.eq_of_nhds]
     have ep : E = 0 := by simp [E,first.fderiv_eq]
     rw [dp,ep,inner_zero_right,inner_zero_right,add_zero,mul_zero,abs_zero]
     have nn : 0 ≤ price := mul_nonneg (Real.rpow_nonneg site.positive.le _) (by positivity)
     exact div_nonneg (mul_nonneg nn (norm_nonneg _)) (mul_nonneg (by norm_num) δ.property.le)
   have pair := registered_K_pair_test T m δ err u z p q (fun x hx => paid x hx u u)
   let S := registeredTransitionShape T 2
-  let A := ‖J p + J q - (2:ℝ) • J z‖*‖D p‖ + ‖J q - J z‖*‖D p + D q‖
+  let A := ‖J p + J q - (2:ℝ) • J z‖*‖«D» p‖ + ‖J q - J z‖*‖«D» p + «D» q‖
   let B := ‖J z‖*(2*S*‖y‖^2*(‖y‖+d*‖u‖))
-  change |site.σ⁻¹ * inner ℝ (J z) (D p-D q)| ≤ price + |site.σ⁻¹|*A at pair
+  change |site.σ⁻¹ * inner ℝ (J z) («D» p-«D» q)| ≤ price + |site.σ⁻¹|*A at pair
   apply (not_le.mpr gap)
   apply (registered_quarter_balance T u axis).trans
   change _ ≤ price + a^2*(price*‖u‖/(2*(δ:ℝ))) + |site.σ⁻¹|*(A+B)
@@ -41073,17 +41073,17 @@ theorem registered_gauge_center (ξ b₀ b₁ : StrongDual ℝ X) (z u : X) (axi
     let L₁ := registeredGaugeSlope ξ b₁ C₁ G
     let V := registeredGaugeField c s z δ A B C₀ C₁ L₀ L₁
     let W := registeredGaugeField s (-c) z δ A B C₀ C₁ L₀ L₁
-    let D := fderiv ℝ V z u
+    let «D» := fderiv ℝ V z u
     let I := fderiv ℝ W z u
     let change := k • (C₀-L₀ u) + (δ*l) • C₁
-    D = (δ*l) • A - k • B + δ • change ∧
+    «D» = (δ*l) • A - k • B + δ • change ∧
     I = k • A + (δ*l) • B + δ • (k • (C₁-L₁ u) - (δ*l) • C₀) ∧
-    σ⁻¹ * (a^2*inner ℝ H D - 2*inner ℝ J I -
+    σ⁻¹ * (a^2*inner ℝ H «D» - 2*inner ℝ J I -
       a^2*δ⁻¹*inner ℝ J ((2:ℝ) • I - δ⁻¹ • V z)) =
       a^2*δ*(σ⁻¹*inner ℝ H change + 3*l*b₀ u) + 2*δ^2*l*b₀ u := by
-  intro L₀ L₁ V W D I change
-  have d : D = (δ*l) • A - k • B + δ • change := by
-    unfold D V
+  intro L₀ L₁ V W «D» I change
+  have d : «D» = (δ*l) • A - k • B + δ • change := by
+    unfold «D» V
     rw [registered_gauge_derivative c s z δ A B C₀ C₁ L₀ L₁ z u sc ss]
     simp only [registeredGaugeChange,cz,sz,dc,ds,sub_self,map_zero,change]
     module
@@ -41101,7 +41101,7 @@ theorem registered_gauge_center (ξ b₀ b₁ : StrongDual ℝ X) (z u : X) (axi
     simp only [L₁,registeredGaugeSlope,ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
       ContinuousLinearMap.smulRight_apply,axis,one_smul,inner_sub_right,inner_add_right,real_inner_smul_right]
     linear_combination 1/2*je - b₁ u/2*jg
-  have HD : σ⁻¹ * inner ℝ H D =
+  have HD : σ⁻¹ * inner ℝ H «D» =
       δ*l*b₀ u - k*b₁ u + δ*(σ⁻¹ * inner ℝ H change) := by
     rw [d]
     simp only [inner_add_right,inner_sub_right,real_inner_smul_right]
@@ -41116,7 +41116,7 @@ theorem registered_gauge_center (ξ b₀ b₁ : StrongDual ℝ X) (z u : X) (axi
     linear_combination k*δ*je
   rw [inner_sub_right,real_inner_smul_right]
   calc
-    _ = a^2*(σ⁻¹ * inner ℝ H D) - 2*(σ⁻¹ * inner ℝ J I) -
+    _ = a^2*(σ⁻¹ * inner ℝ H «D») - 2*(σ⁻¹ * inner ℝ J I) -
         a^2*δ⁻¹*(2*(σ⁻¹ * inner ℝ J I) - σ⁻¹ * inner ℝ J (δ⁻¹ • V z)) := by ring
     _ = _ := by rw [HD,JI,JV]; field_simp [nz] <;> ring
 
@@ -41379,13 +41379,13 @@ theorem registered_gauge_slow_cost (m : PolynomialMark (Fin 1) n (criticalDim n)
       (ForcingJet.product isOpen_univ (subset_univ Z) b (paid false)))
   have nz := d.property.ne'
   constructor
-  · apply ForcingJet.congr isOpen_univ (subset_univ Z) (left.increase (D:=C) (by
+  · apply ForcingJet.congr isOpen_univ (subset_univ Z) (left.increase («D»:=C) (by
       rw [abs_of_nonneg (sq_nonneg _)]
       apply le_of_eq
       dsimp only [δ,C]
       field_simp [nz] <;> ring))
     exact fun x _ => (registered_gauge_slow_rotation m χ sc d z x u).1
-  apply ForcingJet.congr isOpen_univ (subset_univ Z) (right.increase (D:=C) (by
+  apply ForcingJet.congr isOpen_univ (subset_univ Z) (right.increase («D»:=C) (by
     rw [abs_of_nonneg (sq_nonneg _)]
     apply le_of_eq
     dsimp only [δ,C]
@@ -41397,12 +41397,12 @@ theorem registered_gauge_slow_cost (m : PolynomialMark (Fin 1) n (criticalDim n)
 
 /-- Cost of the unsymmetrized Taylor term. The two reference increments
 are charged separately at orders two and one. -/
-def registeredGaugeTailCost (N : ℕ) (δ r R₁ R₂ D E : ℝ)
+def registeredGaugeTailCost (N : ℕ) (δ r R₁ R₂ «D» E : ℝ)
     (A B C₀ C₁ : Y) (L₀ L₁ : X →L[ℝ] Y) (u v : X) : ℝ :=
-  let p := ‖u‖*(D/δ)
+  let p := ‖u‖*(«D»/δ)
   let q := ‖u‖*(E/δ)
   let move := 2^N*p*(‖δ • C₁‖+‖L₀‖*r) + 2^N*q*(‖(-δ) • C₀‖+‖L₁‖*r)
-    + 2^N*D*‖L₀ u‖ + 2^N*E*‖L₁ u‖
+    + 2^N*«D»*‖L₀ u‖ + 2^N*E*‖L₁ u‖
   2^N*(‖v‖*R₂)*(2^N*p*‖A‖+2^N*q*‖B‖) + 2^N*(‖v‖*R₁)*move
 
 set_option maxHeartbeats 4300000 in
@@ -41416,14 +41416,14 @@ theorem registered_gauge_tail_cost (N : ℕ) (δ : Pos) (O Z : Set X)
     let r := registeredWindowCost N δ Z h
     let R₁ := registeredWindowCost N δ Z (fun x => F x-J)
     let R₂ := registeredWindowCost N δ Z (fun x => F x-J-H (h x))
-    let D := registeredWindowCost (N+1) δ Z c
+    let «D» := registeredWindowCost (N+1) δ Z c
     let E := registeredWindowCost (N+1) δ Z s
     let change := fun x w => registeredGaugeChange δ (c x) (s x)
       (fderiv ℝ c x w) (fderiv ℝ s x w) C₀ C₁ L₀ L₁ (h x) w
     ForcingJet N δ O Z (fun x => registeredGaugeTail (F x) J (H (h x)) A B
       (fderiv ℝ c x) (fderiv ℝ s x) (change x) u v)
-      (registeredGaugeTailCost N δ r R₁ R₂ D E A B C₀ C₁ L₀ L₁ u v) := by
-  intro h r R₁ R₂ D E change
+      (registeredGaugeTailCost N δ r R₁ R₂ «D» E A B C₀ C₁ L₀ L₁ u v) := by
+  intro h r R₁ R₂ «D» E change
   have sh : ContDiff ℝ ∞ h := contDiff_id.sub contDiff_const
   have coord := (registered_window_jet N δ Z O h compact op sub sh.contDiffOn).1
   have f₁ := (registered_window_jet N δ Z O (fun x => F x-J) compact op sub
@@ -41481,11 +41481,11 @@ theorem registered_gauge_support_cost (N : ℕ) (O Z : Set X)
     let r := registeredWindowCost N δ Z h
     let R₁ := registeredWindowCost N δ Z (fun x => F x-J)
     let R₂ := registeredWindowCost N δ Z (fun x => F x-J-H (h x))
-    let D := registeredWindowCost (N+1) δ Z c
+    let «D» := registeredWindowCost (N+1) δ Z c
     let E := registeredWindowCost (N+1) δ Z s
     let K := fun i => registeredWindowCost (N+1) ⟨1,one_pos⟩ (GaussianPrimary.offset z d '' Z)
       (registeredGaugeSignal m χ i)
-    let P := registeredGaugeTailCost N δ r R₁ R₂ D E A B C₀ C₁ L₀ L₁
+    let P := registeredGaugeTailCost N δ r R₁ R₂ «D» E A B C₀ C₁ L₀ L₁
     let W := fun w : X => (d:ℝ)^3*2^N*(max 1 ‖m.frequency‖)^N*‖w‖*(K false+K true)
     let S := fun w t : X => |b 1 t|*W w + |b 0 t|*W w
     (∀ x ∈ O,
@@ -41496,7 +41496,7 @@ theorem registered_gauge_support_cost (N : ℕ) (O Z : Set X)
       let slow := fun w t => ((δ:ℝ)*dc w+s x*m.frequency w)*b 1 t + ((δ:ℝ)*ds w-c x*m.frequency w)*b 0 t
       out x = σ⁻¹*(tail u v+tail v u) + slow u v+slow v u) →
     ForcingJet N δ O Z out (|σ⁻¹|*(P u v+P v u) + S u v + S v u) := by
-  intro δ h c s r R₁ R₂ D E K P W S eq
+  intro δ h c s r R₁ R₂ «D» E K P W S eq
   let off := GaussianPrimary.offset z d
   let t := fun x => m.frequency (x-z)/(d:ℝ)^2 + m.chirp (off x) (off x)/2
   let amp := fun x => (d:ℝ)^2*χ (off x)*Real.exp (-(m.damping (off x) (off x))/2)
@@ -41565,7 +41565,7 @@ private theorem registered_gauge_scalar (N : ℕ)
     (fun z => norm_inner_le_norm w z)).trans_eq unit
   have field := (A.paid N hs inside Z).2 true im
   have jet := ForcingJet.linear isOpen_univ (subset_univ Z) read field
-  apply ForcingJet.congr isOpen_univ (subset_univ Z) (jet.increase (D:=(A.positionPrice N:ℝ))
+  apply ForcingJet.congr isOpen_univ (subset_univ Z) (jet.increase («D»:=(A.positionPrice N:ℝ))
     ((mul_le_mul_of_nonneg_right short field.budget.2.1).trans_eq (one_mul _)))
   intro y _
   have poly (f : Fin 1 → Y) :
@@ -41663,7 +41663,7 @@ theorem registered_gauge_carrier_cost (m : PolynomialMark (Fin 1) n (criticalDim
         (ForcingJet.sub isOpen_univ (subset_univ Z)
           (ForcingJet.product isOpen_univ (subset_univ Z) a (paid false))
           (ForcingJet.product isOpen_univ (subset_univ Z) b (paid true)))
-      apply ForcingJet.congr isOpen_univ (subset_univ Z) (left.increase (D:=(δ:ℝ)*C) (by
+      apply ForcingJet.congr isOpen_univ (subset_univ Z) (left.increase («D»:=(δ:ℝ)*C) (by
         rw [abs_of_pos δ.property]
         unfold C
         exact le_of_eq (by ring)))
@@ -41676,7 +41676,7 @@ theorem registered_gauge_carrier_cost (m : PolynomialMark (Fin 1) n (criticalDim
       (ForcingJet.add isOpen_univ (subset_univ Z)
         (ForcingJet.product isOpen_univ (subset_univ Z) b (paid false))
         (ForcingJet.product isOpen_univ (subset_univ Z) a (paid true)))
-    apply ForcingJet.congr isOpen_univ (subset_univ Z) (right.increase (D:=(δ:ℝ)*C) (by
+    apply ForcingJet.congr isOpen_univ (subset_univ Z) (right.increase («D»:=(δ:ℝ)*C) (by
       rw [abs_of_pos δ.property]
       unfold C
       exact le_of_eq (by ring)))
@@ -41789,9 +41789,9 @@ end QuarterGauge
 section GaugeDiagonal
 
 /-- Two unmodulated position profiles in the displacement variable. -/
-def registeredGaugeProfile (a b : X → ℝ) (d : Pos) (C D : Y)
+def registeredGaugeProfile (a b : X → ℝ) (d : Pos) (C «D» : Y)
     (L K : X →L[ℝ] Y) (w : X) : Y :=
-  a w • ((d:ℝ) • D - L w) - b w • ((-(d:ℝ)) • C - K w)
+  a w • ((d:ℝ) • «D» - L w) - b w • ((-(d:ℝ)) • C - K w)
 
 def registeredGaugeRow (P Q : X → Y) (ξ : StrongDual ℝ X) (d : Pos) (w u : X) : Y :=
   (d:ℝ) • fderiv ℝ P w u - ξ u • Q w
@@ -41947,14 +41947,14 @@ private theorem registered_gauge_gram {site : Site} (T U : FixedGaussianMaterial
 
 set_option maxHeartbeats 4900000 in
 private theorem gaugePositionSplit (m : PolynomialMark (Fin 1) n (criticalDim n))
-    (χ : X → ℝ) (z : X) (d : Pos) (A B C D : Y) (L K : X →L[ℝ] Y) :
+    (χ : X → ℝ) (z : X) (d : Pos) (A B C «D» : Y) (L K : X →L[ℝ] Y) :
     let a := registeredGaugeSignal m χ false
     let b := registeredGaugeSignal m χ true
-    let P := registeredGaugeProfile a b d C D L K
-    let Q := registeredGaugeProfile b (-a) d C D L K
+    let P := registeredGaugeProfile a b d C «D» L K
+    let Q := registeredGaugeProfile b (-a) d C «D» L K
     let c := registeredGroundCarrier m χ 1 d z false
     let s := registeredGroundCarrier m χ 1 d z true
-    let V := fun g f => registeredGaugeField g f z ((d:ℝ)^2) A B C D L K
+    let V := fun g f => registeredGaugeField g f z ((d:ℝ)^2) A B C «D» L K
     V c s = (fun y => c y • A - s y • B) + gaugeWave P Q m.frequency d z ∧
     V s (-c) = (fun y => s y • A + c y • B) + gaugeWave Q (-P) m.frequency d z := by
   intro a b P Q c s V
@@ -41970,8 +41970,8 @@ private theorem gaugePositionSplit (m : PolynomialMark (Fin 1) n (criticalDim n)
       Bool.false_eq_true,if_false,if_true,one_smul,Real.cos_add,Real.sin_add,first,second] <;> module
 
 private theorem gaugeProfileSmooth (a b : X → ℝ) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b)
-    (d : Pos) (C D : Y) (L K : X →L[ℝ] Y) :
-    ContDiff ℝ ∞ (registeredGaugeProfile a b d C D L K) :=
+    (d : Pos) (C «D» : Y) (L K : X →L[ℝ] Y) :
+    ContDiff ℝ ∞ (registeredGaugeProfile a b d C «D» L K) :=
   (sa.smul (contDiff_const.sub L.contDiff)).sub (sb.smul (contDiff_const.sub K.contDiff))
 
 private theorem gaugeMaskCarrier (m : PolynomialMark (Fin 1) n (criticalDim n))
@@ -42003,15 +42003,15 @@ private theorem gaugeProfilePaid {m : ℕ} {a b : X → ℝ} {A ρ : ℝ} {Z : S
     (base : ForcingJet m ⟨1,one_pos⟩ univ Z (id : X → X) ρ)
     (ha : ForcingJet m ⟨1,one_pos⟩ univ Z a A)
     (hb : ForcingJet m ⟨1,one_pos⟩ univ Z b A)
-    (d : Pos) (C D : Y) (L K : X →L[ℝ] Y) :
+    (d : Pos) (C «D» : Y) (L K : X →L[ℝ] Y) :
     ForcingJet m ⟨1,one_pos⟩ univ Z
-      (registeredGaugeProfile a b d C D L K)
-      ((2:ℝ)^m*A*(‖(d:ℝ) • D‖ + ‖L‖*ρ) +
+      (registeredGaugeProfile a b d C «D» L K)
+      ((2:ℝ)^m*A*(‖(d:ℝ) • «D»‖ + ‖L‖*ρ) +
        (2:ℝ)^m*A*(‖(-(d:ℝ)) • C‖ + ‖K‖*ρ)) := by
   have affine (v : Y) (L : X →L[ℝ] Y) := ForcingJet.sub isOpen_univ (subset_univ Z)
     (ForcingJet.const v) (ForcingJet.linear isOpen_univ (subset_univ Z) L base)
   exact ForcingJet.sub isOpen_univ (subset_univ Z)
-    (ForcingJet.product isOpen_univ (subset_univ Z) ha (affine ((d:ℝ) • D) L))
+    (ForcingJet.product isOpen_univ (subset_univ Z) ha (affine ((d:ℝ) • «D») L))
     (ForcingJet.product isOpen_univ (subset_univ Z) hb (affine ((-(d:ℝ)) • C) K))
 
 private theorem gaugeRowPaid {m : ℕ} {Z : Set X} {P Q : X → Y} {A : ℝ}
@@ -42037,8 +42037,8 @@ private theorem gaugeRowPaid {m : ℕ} {Z : Set X} {P Q : X → Y} {A : ℝ}
     (ForcingJet.scale isOpen_univ (subset_univ Z) (ξ u) top)
 
 def registeredGaugeGramPrice (m : ℕ) (d : Pos) (ξ : StrongDual ℝ X)
-    (C D : Y) (L K : X →L[ℝ] Y) (ρ A : ℝ) (u v : X) : ℝ :=
-  let B := (2:ℝ)^(m+1)*A*(‖(d:ℝ) • D‖ + ‖L‖*ρ) +
+    (C «D» : Y) (L K : X →L[ℝ] Y) (ρ A : ℝ) (u v : X) : ℝ :=
+  let B := (2:ℝ)^(m+1)*A*(‖(d:ℝ) • «D»‖ + ‖L‖*ρ) +
     (2:ℝ)^(m+1)*A*(‖(-(d:ℝ)) • C‖ + ‖K‖*ρ)
   let bill := fun w : X => |(d:ℝ)|*(‖w‖*B) + |ξ w|*B
   (d:ℝ)^2 * ((2:ℝ)^m*bill u*bill v)
@@ -42051,16 +42051,16 @@ theorem registered_gauge_gram_price {m : ℕ} {a b : X → ℝ} {A ρ : ℝ} {Z 
     (base : ForcingJet (m+1) ⟨1,one_pos⟩ univ Z (id : X → X) ρ)
     (ha : ForcingJet (m+1) ⟨1,one_pos⟩ univ Z a A)
     (hb : ForcingJet (m+1) ⟨1,one_pos⟩ univ Z b A)
-    (d : Pos) (ξ : StrongDual ℝ X) (C D : Y) (L K : X →L[ℝ] Y)
+    (d : Pos) (ξ : StrongDual ℝ X) (C «D» : Y) (L K : X →L[ℝ] Y)
     (u v : X) :
-    let P := registeredGaugeProfile a b d C D L K
-    let Q := registeredGaugeProfile b (-a) d C D L K
+    let P := registeredGaugeProfile a b d C «D» L K
+    let Q := registeredGaugeProfile b (-a) d C «D» L K
     ForcingJet m ⟨1,one_pos⟩ univ Z
       (fun w => (d:ℝ)^2 * registeredGaugeCorrection P Q ξ d w u v)
-      (registeredGaugeGramPrice m d ξ C D L K ρ A u v) := by
+      (registeredGaugeGramPrice m d ξ C «D» L K ρ A u v) := by
   intro P Q
-  have p := gaugeProfilePaid base ha hb d C D L K
-  have q := gaugeProfilePaid base hb (ForcingJet.neg isOpen_univ (subset_univ _) ha) d C D L K
+  have p := gaugeProfilePaid base ha hb d C «D» L K
+  have q := gaugeProfilePaid base hb (ForcingJet.neg isOpen_univ (subset_univ _) ha) d C «D» L K
   have r := gaugeRowPaid p q ξ d
   have s := gaugeRowPaid q (ForcingJet.neg isOpen_univ (subset_univ Z) p) ξ d
   let H : Y →L[ℝ] Y →L[ℝ] ℝ := innerSL ℝ
@@ -42082,15 +42082,15 @@ theorem registered_gauge_gram_price {m : ℕ} {a b : X → ℝ} {A ρ : ℝ} {Z 
 The surcharge is computed on the original compact profile window. -/
 theorem registered_gauge_target {site : Site} (T U : FixedGaussianMaterial site)
     (a b : X → ℝ) (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b)
-    (d : Pos) (z : X) (ξ : StrongDual ℝ X) (C D : Y) (L K : X →L[ℝ] Y)
+    (d : Pos) (z : X) (ξ : StrongDual ℝ X) (C «D» : Y) (L K : X →L[ℝ] Y)
     (matchGram : ∀ y u v, registeredNativeGram U y u v = registeredNativeGram T y u v +
-      (d:ℝ)^2 * registeredGaugeCorrection (registeredGaugeProfile a b d C D L K)
-        (registeredGaugeProfile b (-a) d C D L K) ξ d (GaussianPrimary.offset z d y) u v)
+      (d:ℝ)^2 * registeredGaugeCorrection (registeredGaugeProfile a b d C «D» L K)
+        (registeredGaugeProfile b (-a) d C «D» L K) ξ d (GaussianPrimary.offset z d y) u v)
     (Z : Set X) (compact : IsCompact Z) (k : ℕ) (u v : X) :
     let e : Pos := ⟨1,one_pos⟩
     let ρ := registeredWindowCost (k+1) e Z (id : X → X)
     let A := max (registeredWindowCost (k+1) e Z a) (registeredWindowCost (k+1) e Z b)
-    let bill := registeredGaugeGramPrice k d ξ C D L K ρ A u v
+    let bill := registeredGaugeGramPrice k d ξ C «D» L K ρ A u v
     let read := fun (B : FixedGaussianMaterial site) (w : X) => registeredNativeGram (site:=site) B (z+(d:ℝ) • w) u v
     ForcingJet k e univ Z (read U - read T) bill ∧
     ∀ model : X → ℝ, ∀ fee : ℝ, ForcingJet k e univ Z (read T - model) fee →
@@ -42104,14 +42104,14 @@ theorem registered_gauge_target {site : Site} (T U : FixedGaussianMaterial site)
     (subset_univ Z) sb.contDiffOn).1
   have diff : ForcingJet k e univ Z (read U - read T) bill := by
     have paid := registered_gauge_gram_price base
-      (priceA.increase (D:=A) (le_max_left _ _)) (priceB.increase (D:=A) (le_max_right _ _))
-      d ξ C D L K u v
+      (priceA.increase («D»:=A) (le_max_left _ _)) (priceB.increase («D»:=A) (le_max_right _ _))
+      d ξ C «D» L K u v
     have eq (w : X) : GaussianPrimary.offset z d (z+(d:ℝ) • w) = w := by
       change (d:ℝ)⁻¹ • (z+(d:ℝ) • w-z) = w
       rw [add_comm z,add_sub_cancel_right,inv_smul_smul₀ d.property.ne']
     have same : read U - read T = fun w => (d:ℝ)^2 *
-        registeredGaugeCorrection (registeredGaugeProfile a b d C D L K)
-          (registeredGaugeProfile b (-a) d C D L K) ξ d w u v := by
+        registeredGaugeCorrection (registeredGaugeProfile a b d C «D» L K)
+          (registeredGaugeProfile b (-a) d C «D» L K) ξ d w u v := by
       funext w
       simp only [Pi.sub_apply,read,matchGram,eq]
       ring
@@ -42169,13 +42169,13 @@ theorem ReachedGaussianPartition.registered_gauge_atom_gram
     let a₀ := registeredGaugeSignal m T.cutoff false
     let a₁ := registeredGaugeSignal m T.cutoff true
     let P := registeredGaugeProfile a₀ a₁ d (C 0) (C 1) L₀ L₁
-    let D := registeredGaugeProfile a₁ (-a₀) d (C 0) (C 1) L₀ L₁
+    let «D» := registeredGaugeProfile a₁ (-a₀) d (C 0) (C 1) L₀ L₁
     ∃ U : FixedGaussianMaterial site,
       U.source = T.source ∧ U.center = z ∧ U.width = d ∧ U.frequency = T.frequency ∧
       U.cutoff = T.cutoff ∧ U.body = T.body ∧ U.nativeReal = V c s ∧ U.nativeImag = V s (-c) ∧
       (∀ β, ‖lift β‖ ≤ |site.slope|*(‖β‖/α)) ∧
       (∀ y u v, registeredNativeGram U y u v = registeredNativeGram T y u v +
-        δ * registeredGaugeCorrection P D ξ d (GaussianPrimary.offset z d y) u v) ∧
+        δ * registeredGaugeCorrection P «D» ξ d (GaussianPrimary.offset z d y) u v) ∧
       (∀ (k : ℕ) (u v : X),
         let Z := GaussianPrimary.offset z d '' T.body
         let e : Pos := ⟨1,one_pos⟩
@@ -42195,7 +42195,7 @@ theorem ReachedGaussianPartition.registered_gauge_atom_gram
         let slow := fun w t => (δ*dc w+s y*ξ w)*b 1 t + (δ*ds w-c y*ξ w)*b 0 t
         U.spatialSite.sourceProjection site.reference site.σ u v y =
           site.σ⁻¹*(tail u v+tail v u) + slow u v+slow v u := by
-  intro G d Q plan θ good active B mask sm T F J A field pt N m ξ b lift C L₀ L₁ c s δ V a₀ a₁ P D
+  intro G d Q plan θ good active B mask sm T F J A field pt N m ξ b lift C L₀ L₁ c s δ V a₀ a₁ P «D»
   have live : pt ∈ field.angular.guard := A.packet.phasePoint_mem a θ z (A.subset hz)
   have gate : A.ground.gate z = 1 := (A.ground.plateau z (subset_closure hz)).eq_of_nhds
   have rc : m.realCoeff 0 = N 0 := by
@@ -42245,15 +42245,15 @@ theorem ReachedGaussianPartition.registered_gauge_atom_gram
   have smoothR : ContDiff ℝ ∞ a₀ := registered_gauge_signal_smooth m T.cutoff false T.regular
   have smoothI : ContDiff ℝ ∞ a₁ := registered_gauge_signal_smooth m T.cutoff true T.regular
   have split := gaugePositionSplit m T.cutoff z d (N 0) (N 1) (C 0) (C 1) L₀ L₁
-  have re : U.nativeReal = T.nativeReal + gaugeWave P D ξ d z := by rw [tr]; exact vr.trans split.1
-  have im : U.nativeImag = T.nativeImag + gaugeWave D (-P) ξ d z := by rw [ti]; exact vi.trans split.2
-  have normal : ∀ y w, (inner ℝ (P w) (T.nativeReal y) = 0 ∧ inner ℝ (D w) (T.nativeReal y) = 0) ∧
-      (inner ℝ (P w) (T.nativeImag y) = 0 ∧ inner ℝ (D w) (T.nativeImag y) = 0) := by
+  have re : U.nativeReal = T.nativeReal + gaugeWave P «D» ξ d z := by rw [tr]; exact vr.trans split.1
+  have im : U.nativeImag = T.nativeImag + gaugeWave «D» (-P) ξ d z := by rw [ti]; exact vi.trans split.2
+  have normal : ∀ y w, (inner ℝ (P w) (T.nativeReal y) = 0 ∧ inner ℝ («D» w) (T.nativeReal y) = 0) ∧
+      (inner ℝ (P w) (T.nativeImag y) = 0 ∧ inner ℝ («D» w) (T.nativeImag y) = 0) := by
     intro y w
     rw [tr,ti]
-    simp only [inner_add_right,inner_sub_right,real_inner_smul_right,P,D,ort,mul_zero,sub_zero,add_zero]
+    simp only [inner_add_right,inner_sub_right,real_inner_smul_right,P,«D»,ort,mul_zero,sub_zero,add_zero]
     <;> exact ⟨⟨rfl,rfl⟩,rfl,rfl⟩
-  have identity := registered_gauge_gram T U P D
+  have identity := registered_gauge_gram T U P «D»
     (gaugeProfileSmooth _ _ smoothR smoothI _ _ _ _ _)
     (gaugeProfileSmooth _ _ smoothI smoothR.neg _ _ _ _ _)
     ξ d z re im normal
@@ -42380,19 +42380,19 @@ theorem ReachedGaussianPartition.registered_signed_sheet
       let p := (R i.val).packet.templateRaw slots z a
       ∃ k, γ ≤ inner ℝ (p.2.1 (p.1 k)) u)
     (raw : WeightedJetBound J w (E₀.equation R i).domain ((R i.val).packet.templateRaw slots) slow)
-    (D : ℝ) (target : ForcingJet J w (E₀.equation R i).domain (E₀.equation R i).domain
-      (H₁.chartRead i) (‖integerFeedbackStressRead (E₀.equation R i).stress‖*D)) :
+    («D» : ℝ) (target : ForcingJet J w (E₀.equation R i).domain (E₀.equation R i).domain
+      (H₁.chartRead i) (‖integerFeedbackStressRead (E₀.equation R i).stress‖*«D»)) :
     let N := E₀.equation R i
     let G := E₀.gaussian R order i
     let F := fitMeanField (E₀.cover R i) 1 0 (fun z => N.readGlobalMeanTensor H₁.tensorField z.val)
-    let price := ‖integerFeedbackStressRead N.stress‖*D
+    let price := ‖integerFeedbackStressRead N.stress‖*«D»
     let K := materialSheetPrice (StrongDual ℝ S) n count M₀ γ positive
     ∀ a : Fin (R i.val).packet.count,
       let Δ := H₁.densityRead R E₀ order 1 0 i a
       ForcingJet J w N.domain N.domain Δ ((2:ℝ)^J*((J.factorial:ℝ)*K J*slow^J)*price) ∧
       ∀ z : N.domain, Δ z.val = F z (G.labels z a).1 (G.labels z a).2 ∧
         |Δ z.val| ≤ K 0 * ‖N.readGlobalMeanTensor H₁.tensorField z.val‖ ∧
-        |Δ z.val| ≤ K 0 * (‖integerFeedbackStressRead tensor‖*D) := by
+        |Δ z.val| ≤ K 0 * (‖integerFeedbackStressRead tensor‖*«D») := by
   intro N G F price K a Δ
   have same := H₁.densityRead_spec R E₀ order 1 0 i a
   have bought := H₁.densityRead_paid R E₀ order 1 0 i slots count hm M₀ γ positive
@@ -42431,8 +42431,8 @@ theorem ReachedGaussianPartition.registered_signed_sheet
       norm_iteratedFDeriv_zero,Real.norm_eq_abs,ite_self,norm_zero,max_eq_right nn] using
       uniform.2 0 le_rfl z.val (mem_singleton _)
   have stress : N.stress = tensor := (R i.val).tensor_eq
-  have eqPrice : price = ‖integerFeedbackStressRead tensor‖*D :=
-    congrArg (fun A : S ≃ₗ[ℝ] SymmetricSquare X => ‖integerFeedbackStressRead A‖*D) stress
+  have eqPrice : price = ‖integerFeedbackStressRead tensor‖*«D» :=
+    congrArg (fun A : S ≃ₗ[ℝ] SymmetricSquare X => ‖integerFeedbackStressRead A‖*«D») stress
   rw [eqPrice] at cap
   exact cap
 
@@ -43030,13 +43030,13 @@ theorem registered_gain_harmonic_input {site : Site} (T : FixedGaussianMaterial 
       F w q = registeredGainRow T j w (A (registeredGainChart T w) (incl q))/2) :
     let a := Real.sqrt 2
     let d := (T.width:ℝ)
-    let D := registeredHarmonicScale (d^2) 1
-    let x := fun y : X => T.center+D • y
+    let «D» := registeredHarmonicScale (d^2) 1
+    let x := fun y : X => T.center+«D» • y
     let off := GaussianPrimary.offset T.center T.width
-    1 ≤ a ∧ D = a*d ∧
+    1 ≤ a ∧ «D» = a*d ∧
     (∀ y, off (x y) = a • y ∧
       registeredGainPhase T (off (x y)) = Complex.exp (Complex.I *
-        ((2*T.frequency (x y-T.center)/D^2:ℝ):ℂ))) ∧
+        ((2*T.frequency (x y-T.center)/«D»^2:ℝ):ℂ))) ∧
     ∃ G : SchwartzMap X (K₀ →L[ℝ] ℂ),
       (∀ y, G y = F (a • y)) ∧
       tsupport (G : X → K₀ →L[ℝ] ℂ) ⊆ x ⁻¹' T.body ∧
@@ -43047,25 +43047,25 @@ theorem registered_gain_harmonic_input {site : Site} (T : FixedGaussianMaterial 
         let p := schwartzSeminormFamily ℝ X V
         (ids.sup p) (SchwartzMap.postcompCLM L G) ≤
           a^(ids.sup Prod.snd)*(ids.sup p) (SchwartzMap.postcompCLM L F) := by
-  intro a d D x off
+  intro a d «D» x off
   have dp : 0 < d := T.width.property
   have one : 1 ≤ a := by
     change 1 ≤ Real.sqrt 2
     simpa using Real.sqrt_le_sqrt (show (1:ℝ) ≤ 2 by norm_num)
   have ap := zero_lt_one.trans_le one
   have sq : a^2 = 2 := Real.sq_sqrt (by norm_num)
-  have scale : D = a*d := by
-    simp only [D,registeredHarmonicScale,Int.cast_one,div_one,Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2),
+  have scale : «D» = a*d := by
+    simp only [«D»,registeredHarmonicScale,Int.cast_one,div_one,Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2),
       Real.sqrt_sq dp.le,a]
   have chart (y : X) : registeredGainChart T (a • y) = x y := by
-    change T.center+d • (a • y) = T.center+D • y
+    change T.center+d • (a • y) = T.center+«D» • y
     rw [smul_smul,scale,mul_comm d]
   have back (y : X) : off (x y) = a • y := by
     rw [← chart]
     exact GaussianPrimary.offset_centered dp.ne' _ _
   refine ⟨one,scale,fun y => ⟨back y,?_⟩,?_⟩
   · have vel : T.frequency (off (x y))/(T.width:ℝ) =
-        2*T.frequency (x y-T.center)/D^2 := by
+        2*T.frequency (x y-T.center)/«D»^2 := by
       change T.frequency (d⁻¹ • (x y-T.center))/d = _
       rw [map_smul,smul_eq_mul,scale,mul_pow,sq]
       field_simp [dp.ne'] <;> ring
@@ -43075,7 +43075,7 @@ theorem registered_gain_harmonic_input {site : Site} (T : FixedGaussianMaterial 
   let G := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ dil F
   have same (y : X) : G y = F (a • y) := rfl
   refine ⟨G,same,?_,?_,?_⟩
-  · have continuous : Continuous x := continuous_const.add (continuous_id.const_smul D)
+  · have continuous : Continuous x := continuous_const.add (continuous_id.const_smul «D»)
     apply closure_minimal _ ((primaryCutoffBody_compact T.cutoff T.compact T.center T.width).isClosed.preimage continuous)
     intro y hy
     have live : a • y ∈ Function.support (F : X → K₀ →L[ℝ] ℂ) :=
@@ -43345,16 +43345,16 @@ theorem registered_gauge_slot_load {site : Site} (T U : FixedGaussianMaterial si
     (fi : F.imagPosition θ = amp • T.onManifold T.nativeImag)
     (gr : G.realPosition θ = amp • U.onManifold U.nativeReal)
     (gi : G.imagPosition θ = amp • U.onManifold U.nativeImag)
-    (c : X) (d : Pos) (ξ : StrongDual ℝ X) (C D : Y) (L K : X →L[ℝ] Y) (ρ A : ℝ)
+    (c : X) (d : Pos) (ξ : StrongDual ℝ X) (C «D» : Y) (L K : X →L[ℝ] Y) (ρ A : ℝ)
     (jet : ∀ u v : X,
       let read := fun (B : FixedGaussianMaterial site) (w : X) =>
         registeredNativeGram (site:=site) B (c+(d:ℝ) • w) u v
       ForcingJet 0 ⟨1,one_pos⟩ univ (GaussianPrimary.offset c d '' T.body)
-        (read U - read T) (registeredGaugeGramPrice 0 d ξ C D L K ρ A u v))
+        (read U - read T) (registeredGaugeGramPrice 0 d ξ C «D» L K ρ A u v))
     (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
     (z : X) (hz : z ∈ ob.target) :
     let t := (T.chart : M → X) ∘ ob.symm
-    let B := (2:ℝ)^(0+1:ℕ)*A*(‖(d:ℝ) • D‖ + ‖L‖*ρ) +
+    let B := (2:ℝ)^(0+1:ℕ)*A*(‖(d:ℝ) • «D»‖ + ‖L‖*ρ) +
       (2:ℝ)^(0+1:ℕ)*A*(‖(-(d:ℝ)) • C‖ + ‖K‖*ρ)
     registeredGaugeSlotLoad F G θ ob z d ≤
       if ob.symm z ∈ T.chart.symm '' T.body then
@@ -43878,22 +43878,22 @@ def ReachedGaussianTarget.registeredGaugeLeading (H₁ : ReachedGaussianTarget R
     (H₁.coefficient R E₀ order 1 0 i) (H₁.thick R E₀ order 1 0 i)).choose
 
 def ReachedGaussianTarget.registeredGaugeForcePrice (H₁ : ReachedGaussianTarget R E₀)
-    (order m : ℕ) (i : ↥E₀.labels) (v : Pos) (D : ℝ) : ℝ :=
+    (order m : ℕ) (i : ↥E₀.labels) (v : Pos) («D» : ℝ) : ℝ :=
   let Z := closure (E₀.equation R i).domain
   let mask := materialChartPart (site.chart (owner i.val)) (E₀.part i)
   let lead := H₁.registeredGaugeLeading R E₀ order i
   (2:ℝ)^m * registeredWindowCost m v Z mask *
-    (D + registeredWindowCost m v Z lead)
+    («D» + registeredWindowCost m v Z lead)
 
 set_option maxHeartbeats 10000000 in
 theorem ReachedGaussianTarget.registered_gauge_forcing (H₁ : ReachedGaussianTarget R E₀)
-    (order m : ℕ) (i : ↥E₀.labels) (v : Pos) (D : ℝ) :
+    (order m : ℕ) (i : ↥E₀.labels) (v : Pos) («D» : ℝ) :
     let N := E₀.equation R i
     let e := site.chart (owner i.val)
     let δ₀ := N.materialMeanDifference (E₀.cover R i) (E₀.table R order i) H₁.tensorField 0 0
-    ForcingJet m v N.domain N.domain (H₁.chartRead i) D →
+    ForcingJet m v N.domain N.domain (H₁.chartRead i) «D» →
     ForcingJet m v N.domain N.domain (fun z => -(E₀.part i (e.symm z) • δ₀ z))
-      (H₁.registeredGaugeForcePrice R E₀ order m i v D) := by
+      (H₁.registeredGaugeForcePrice R E₀ order m i v «D») := by
   intro N e δ₀ read
   let A := E₀.cover R i
   let tab := E₀.table R order i
@@ -43944,8 +43944,8 @@ theorem ReachedGaussianTarget.registered_gauge_source (H₁ : ReachedGaussianTar
     (P : ↥E₀.labels → QuarticMeanField n M)
     (germs : E₀.PlacedMaterialGerms R order 1 0 H₁.tensorField P)
     (support : tsupport (P i).field ⊆ tsupport (E₀.amplitude R i))
-    (D : ℝ) (read : ForcingJet (J+1) v (E₀.equation R i).domain (E₀.equation R i).domain
-      (H₁.chartRead i) D) :
+    («D» : ℝ) (read : ForcingJet (J+1) v (E₀.equation R i).domain (E₀.equation R i).domain
+      (H₁.chartRead i) «D») :
     let e := site.chart (owner i.val)
     let N := E₀.equation R i
     ∃ Q : NormalMeanChart S h site.G e site.slope, ∃ cost : RealizedNormalMean.SourcePrices Q J v,
@@ -43955,9 +43955,9 @@ theorem ReachedGaussianTarget.registered_gauge_source (H₁ : ReachedGaussianTar
       (∀ z ∈ Q.domain, ∀ b ∈ (Q.row z).ker, Q.forcing z b = 0) ∧
       (∀ z ∈ Q.domain, (P i).field ∘ (e.symm : X → M) =ᶠ[𝓝 z] Q.position) ∧
       cost.positionPrice Q = originalMeanGeometryFee (h:=h) N.stress J B 2 |K| *
-        H₁.registeredGaugeForcePrice R E₀ order (J+1) i v D := by
+        H₁.registeredGaugeForcePrice R E₀ order (J+1) i v «D» := by
   intro e N
-  let fee := H₁.registeredGaugeForcePrice R E₀ order (J+1) i v D
+  let fee := H₁.registeredGaugeForcePrice R E₀ order (J+1) i v «D»
   have geo := rows.2 v thin (R i.val).active (R i.val).subset
   have inv (z : X) (hz : z ∈ N.domain) : FullMetricRowJetPrice (N.metric z) 0 |K| (N.row z) := by
     have eq : N.metric z = metric := congrFun (R i.val).metric_eq z
@@ -43965,7 +43965,7 @@ theorem ReachedGaussianTarget.registered_gauge_source (H₁ : ReachedGaussianTar
     obtain ⟨onto,right,bound,jets⟩ := rows.1 z ((R i.val).subset hz)
     exact ⟨onto,right,bound.trans (le_abs_self _),fun k hk =>
       (jets k (hk.trans (Nat.zero_le _))).trans (le_abs_self _)⟩
-  have force := H₁.registered_gauge_forcing R E₀ order (J+1) i v D read
+  have force := H₁.registered_gauge_forcing R E₀ order (J+1) i v «D» read
   obtain ⟨Q,cost,body,window,_,kernel,germ,price⟩ :=
     H₁.scaled_room_normal_source R E₀ order 1 J 0 0 1 1 one_pos zero_le_one i v P germs
       support B 2 |K| fee (abs_nonneg _) geo.1 geo.2.2 inv (by simpa only [one_smul] using force)
@@ -44603,14 +44603,14 @@ theorem ReachedGaussianPartition.registered_feedback_node
     {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ} (Q : OriginalAngularAtoms ν)
     (F G : GlobalSamplingPrimary Θ n M) (l : Fin Q.count)
     (jac strength : ℝ) (jp : 0 ≤ jac) (sp : 0 ≤ strength)
-    (ξ : StrongDual ℝ X) (C D : Y) (A₀ A₁ : X →L[ℝ] Y) (ρ A : ℝ)
+    (ξ : StrongDual ℝ X) (C «D» : Y) (A₀ A₁ : X →L[ℝ] Y) (ρ A : ℝ)
     (ob : OpenPartialHomeomorph M X) (maximal : ob ∈ IsManifold.maximalAtlas IM ∞ M)
     (z : X) (hz : z ∈ ob.target) :
     let loc := (Fintype.equivFin (E₀.chargedGridIndex R j.1 step)).symm j.2
     let c := physicalLatticeSite (step:ℝ) loc.2.val
     let amp := Real.sqrt jac*Real.sqrt (Q.weight l*strength)
     let t := (T.chart : M → X) ∘ ob.symm
-    let B := (2:ℝ)^(0+1:ℕ)*A*(‖(d:ℝ) • D‖ + ‖A₀‖*ρ) +
+    let B := (2:ℝ)^(0+1:ℕ)*A*(‖(d:ℝ) • «D»‖ + ‖A₀‖*ρ) +
       (2:ℝ)^(0+1:ℕ)*A*(‖(-(d:ℝ)) • C‖ + ‖A₁‖*ρ)
     let slope := (|(d:ℝ)| + ‖ξ‖) * |B| * ‖fderiv ℝ t z‖
     (∀ y ∈ T.body, ∀ k, |(y-c) k| ≤ (d:ℝ)*(3/site.amplitude^β)) →
@@ -44622,7 +44622,7 @@ theorem ReachedGaussianPartition.registered_feedback_node
       let read := fun (W : FixedGaussianMaterial site) (w : X) =>
         registeredNativeGram (site:=site) W (c+(d:ℝ) • w) u v
       ForcingJet 0 ⟨1,one_pos⟩ univ (GaussianPrimary.offset c d '' T.body)
-        (read U - read T) (registeredGaugeGramPrice 0 d ξ C D A₀ A₁ ρ A u v)) →
+        (read U - read T) (registeredGaugeGramPrice 0 d ξ C «D» A₀ A₁ ρ A u v)) →
     ∀ cap : ℝ, 0 ≤ cap →
       (ob.symm z ∈ T.chart.symm '' T.body → jac*strength*slope^2 ≤ cap) →
       registeredGaugeSlotLoad F G (Q.point l) ob z d ≤
@@ -44630,7 +44630,7 @@ theorem ReachedGaussianPartition.registered_feedback_node
   classical
   intro loc c amp t B slope tight fr fi gr gi jet cap nn bound
   have h := registered_gauge_slot_load T U src body (Q.positions F) (Q.positions G) l amp
-    fr fi gr gi c d ξ C D A₀ A₁ ρ A jet ob maximal z hz
+    fr fi gr gi c d ξ C «D» A₀ A₁ ρ A jet ob maximal z hz
   rw [Q.registered_slot_mass] at h
   apply le_of_mul_le_mul_left _ (Q.positive l)
   refine h.trans ?_
@@ -44894,12 +44894,12 @@ theorem ReachedGaussianPartition.registered_gauge_installed_sheet
       let a₀ := registeredGaugeSignal m T.cutoff false
       let a₁ := registeredGaugeSignal m T.cutoff true
       let P := registeredGaugeProfile a₀ a₁ d (C 0) (C 1) L₀ L₁
-      let D := registeredGaugeProfile a₁ (-a₀) d (C 0) (C 1) L₀ L₁
+      let «D» := registeredGaugeProfile a₁ (-a₀) d (C 0) (C 1) L₀ L₁
       U.source = T.source ∧ U.center = z ∧ U.width = d ∧ U.frequency = T.frequency ∧
       U.cutoff = T.cutoff ∧ U.body = T.body ∧ U.nativeReal = V c s ∧ U.nativeImag = V s (-c) ∧
       ‖ξ‖ ≤ value ∧ (∀ β, ‖lift β‖ ≤ |site.slope|*(‖β‖/α)) ∧
       (∀ y u v, registeredNativeGram U y u v = registeredNativeGram T y u v +
-        δ * registeredGaugeCorrection P D ξ d (GaussianPrimary.offset z d y) u v) ∧
+        δ * registeredGaugeCorrection P «D» ξ d (GaussianPrimary.offset z d y) u v) ∧
       (∀ (k : ℕ) (u v : X),
         let Z := GaussianPrimary.offset z d '' T.body
         let price := registeredNodeSignalPrice site rate value positive (k+1)
@@ -45295,11 +45295,11 @@ def ReachedGaussianPartition.RegisteredActualStrain
       let a₀ := registeredGaugeSignal m T.cutoff false
       let a₁ := registeredGaugeSignal m T.cutoff true
       let P := registeredGaugeProfile a₀ a₁ d (C 0) (C 1) L₀ L₁
-      let D := registeredGaugeProfile a₁ (-a₀) d (C 0) (C 1) L₀ L₁
+      let «D» := registeredGaugeProfile a₁ (-a₀) d (C 0) (C 1) L₀ L₁
       U.source = T.source ∧ U.center = z ∧ U.width = d ∧ U.frequency = T.frequency ∧
       U.cutoff = T.cutoff ∧ U.body = T.body ∧ U.nativeReal = V c s ∧ U.nativeImag = V s (-c) ∧
       (∀ y u v, registeredNativeGram U y u v = registeredNativeGram T y u v +
-        δ * registeredGaugeCorrection P D ξ d (GaussianPrimary.offset z d y) u v) ∧
+        δ * registeredGaugeCorrection P «D» ξ d (GaussianPrimary.offset z d y) u v) ∧
       ∀ y ∈ U.chart.target, ∀ u v : X,
         let dc := fderiv ℝ c y
         let ds := fderiv ℝ s y
@@ -48308,44 +48308,44 @@ variable (H₁ : ReachedGaussianTarget R E₀)
 domain, obtained from the actual normalized history. -/
 theorem ReachedGaussianTarget.registered_signed_density_reprice
     (order m N q : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
-    (d w : Pos) (inside : (d:ℝ) ≤ w) (D : ℝ) :
+    (d w : Pos) (inside : (d:ℝ) ≤ w) («D» : ℝ) :
     let O := (E₀.equation R i).domain
     let K := closedBall (R i.val).center (E₀.width i.val)
     let f := (H₁.registeredSignedStage R E₀ order m).densityRead R E₀ order 1 0 i a
-    WeightedJetBound (N+(q+5)) d O (fun z => (d:ℝ)^m • f z) D →
-    WeightedJetBound (N+(q+5)) w K f (((w:ℝ)/(d:ℝ))^(N+(q+5)) * (D/(d:ℝ)^m)) := by
+    WeightedJetBound (N+(q+5)) d O (fun z => (d:ℝ)^m • f z) «D» →
+    WeightedJetBound (N+(q+5)) w K f (((w:ℝ)/(d:ℝ))^(N+(q+5)) * («D»/(d:ℝ)^m)) := by
   intro O K f price
   have raw := unscale_material_source (E₀.equation R i).openDomain f
     (((H₁.registeredSignedStage R E₀ order m).densityRead_spec R E₀ order 1 0 i a).1.contDiffOn)
-    d m D price
+    d m «D» price
   have sub : K ⊆ O := (E₀.buffer i.val).2.trans inter_subset_left
-  have small : WeightedJetBound (N+(q+5)) d K f (D/(d:ℝ)^m) :=
+  have small : WeightedJetBound (N+(q+5)) d K f («D»/(d:ℝ)^m) :=
     ⟨raw.1,fun l hl z hz => raw.2 l hl z (sub hz)⟩
   exact weighted_jet_scale_comparison f K d w _ small ((one_le_div d.property).mpr inside)
     (by rw [div_mul_cancel₀ _ d.property.ne'])
 
 /-- The order-dependent gain is measured against the width of the
 seed, even if the selected integration chart has a wider window. -/
-theorem registered_signed_width_balance (m N q : ℕ) (seed target w : Pos) (D : ℝ) :
+theorem registered_signed_width_balance (m N q : ℕ) (seed target w : Pos) («D» : ℝ) :
     (target:ℝ)^m * (((target:ℝ)/(w:ℝ))^(q+5) *
-      (((w:ℝ)/(seed:ℝ))^(N+(q+5)) * (D/(seed:ℝ)^m))) =
-      (((target:ℝ)/(seed:ℝ))^(m+(q+5)) * ((w:ℝ)/(seed:ℝ))^N) * D := by
+      (((w:ℝ)/(seed:ℝ))^(N+(q+5)) * («D»/(seed:ℝ)^m))) =
+      (((target:ℝ)/(seed:ℝ))^(m+(q+5)) * ((w:ℝ)/(seed:ℝ))^N) * «D» := by
   rw [pow_add ((w:ℝ)/(seed:ℝ)) N, pow_add ((target:ℝ)/(seed:ℝ)) m]
   simp only [div_pow]
   field_simp [seed.property.ne',w.property.ne'] <;> ring
 
 /-- This is a limitation of the absolute price, not a lower bound on
 the signed error itself. It holds independently of the mesh order. -/
-theorem registered_same_band_price_loss (m N q : ℕ) {h x D eps : ℝ}
+theorem registered_same_band_price_loss (m N q : ℕ) {h x «D» eps : ℝ}
     (hp : 0 < h) (small : h < 1) (upper : x ≤ 1/100)
-    (pos : 0 < eps) (cost : eps ≤ D) (d w : Pos)
+    (pos : 0 < eps) (cost : eps ≤ «D») (d w : Pos)
     (same : (d:ℝ) = Real.sqrt (h^x)) (inside : (d:ℝ) ≤ w) :
     eps * h^(9/8:ℝ) < (d:ℝ)^2 *
       ((d:ℝ)^m * (((d:ℝ)/(w:ℝ))^(q+5) *
-        (((w:ℝ)/(d:ℝ))^(N+(q+5)) * (D/(d:ℝ)^m)))) := by
+        (((w:ℝ)/(d:ℝ))^(N+(q+5)) * («D»/(d:ℝ)^m)))) := by
   rw [registered_signed_width_balance,div_self d.property.ne',one_pow,one_mul]
   have short := registered_gauge_scale_shortfall hp small upper pos cost
-  rw [← same,mul_comm D] at short
+  rw [← same,mul_comm «D»] at short
   exact short.trans_le (mul_le_mul_of_nonneg_left
     (le_mul_of_one_le_left (pos.le.trans cost)
       (one_le_pow₀ ((one_le_div d.property).mpr inside))) (sq_nonneg _))
@@ -48683,12 +48683,12 @@ theorem registered_fine_assembled_gain {n stage : ℕ} (par : PhysicalFeedbackPa
     ∃ q : ℕ, ∀ h : ℝ, 0 < h → h ≤ 1 →
       ∀ w d : {s : ℝ // 0 < s}, (w:ℝ) = Real.sqrt (h^blockExponent stage) →
       (d:ℝ) = Real.sqrt (h^(blockExponent stage+2*par.β)) →
-      ∀ m N : ℕ, ∀ D : ℝ, D ≤ h^(-loss) →
+      ∀ m N : ℕ, ∀ «D» : ℝ, «D» ≤ h^(-loss) →
         (d:ℝ)^m * (((d:ℝ)/(w:ℝ))^(q+5) *
-          (((w:ℝ)/(w:ℝ))^(N+(q+5)) * (D/(w:ℝ)^m))) ≤ h^(9/8:ℝ) := by
+          (((w:ℝ)/(w:ℝ))^(N+(q+5)) * («D»/(w:ℝ)^m))) ≤ h^(9/8:ℝ) := by
   obtain ⟨q,depth⟩ := registered_narrow_return_depth par loss
   refine ⟨q,?_⟩
-  intro h hp small w d first second m N D bound
+  intro h hp small w d first second m N «D» bound
   rw [registered_signed_width_balance,div_self w.property.ne',one_pow,mul_one]
   apply (mul_le_mul_of_nonneg_left bound (pow_nonneg (div_nonneg d.property.le w.property.le) _)).trans
   rw [first,second]
@@ -50664,9 +50664,9 @@ theorem registered_gain_rect_inputs {K : Type*} [NormedAddCommGroup K] [NormedSp
     have incl : s.sup p ≤ rect.sup p := Finset.sup_mono hs
     rw [Finset.sum_mul]
     exact Finset.sum_le_sum fun i _ => (incl (input i)).trans (prices i)
-  have direct (f : SchwartzMap X (StrongDual ℝ K)) {D : ℝ} (hf : (rect.sup q) f ≤ D) :
-      (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l f) ≤ ((J+2:ℕ):ℝ)*D := by
-    have bound (l : ℕ) (hl : l ∈ Finset.range (J+2)) : SchwartzMap.seminorm ℝ 0 l f ≤ D := by
+  have direct (f : SchwartzMap X (StrongDual ℝ K)) {«D» : ℝ} (hf : (rect.sup q) f ≤ «D») :
+      (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 l f) ≤ ((J+2:ℕ):ℝ)*«D» := by
+    have bound (l : ℕ) (hl : l ∈ Finset.range (J+2)) : SchwartzMap.seminorm ℝ 0 l f ≤ «D» := by
       have mem : (0,l) ∈ rect := Finset.mem_union_right _
         (Finset.mem_Iic.mpr (show (0,l) ≤ (0,J+1) from ⟨le_rfl,Nat.le_of_lt_succ (Finset.mem_range.mp hl)⟩))
       exact (Seminorm.le_finset_sup_apply (p:=q) (x:=f) mem).trans hf
@@ -50678,9 +50678,9 @@ theorem registered_gain_rect_inputs {K : Type*} [NormedAddCommGroup K] [NormedSp
 /-- One coefficient multiplying the previous weighted basis bill.
 Its two factors are computed by the very same kernel formula at the
 two unit inputs. The action constant is the one from the signed section. -/
-def registeredGainStep (cost : ℝ → ℝ → ℝ) (J : ℕ) (Ksec Kact h₀ η E D : ℝ) : ℝ :=
+def registeredGainStep (cost : ℝ → ℝ → ℝ) (J : ℕ) (Ksec Kact h₀ η E «D» : ℝ) : ℝ :=
   max 0 (cost 1 0) * (|(2:ℝ)|⁻¹*Ksec *
-    (D + ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E))) +
+    («D» + ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E))) +
     max 0 (cost 0 1) * E
 
 theorem registered_gain_step_price {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
@@ -50688,7 +50688,7 @@ theorem registered_gain_step_price {K : Type*} [NormedAddCommGroup K] [NormedSpa
     (J : ℕ) (d width gate : Pos) (s C T shift cG G₀ price gap : ℝ)
     (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ))
     (input : Fin 2 → SchwartzMap X ℂ) (u v : SchwartzMap X (StrongDual ℝ K))
-    (Ksec Kact h₀ η E D P sectionFee : ℝ)
+    (Ksec Kact h₀ η E «D» P sectionFee : ℝ)
     (ns : 0 ≤ Ksec) (na : 0 ≤ Kact) (hp : 0 < h₀) (nn : 0 ≤ sectionFee) :
     let cost := fun a b => registeredKernelFee j ξ β J d width gate s C T shift cG G₀ a price gap b
     let size := registeredGainSize input (registeredGainSlots ids J)
@@ -50696,11 +50696,11 @@ theorem registered_gain_step_price {K : Type*} [NormedAddCommGroup K] [NormedSpa
     let direct := registeredGainDirect J u v
     sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * (direct +
       ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action) →
-    (size ≤ E*P ∧ registeredGainSize input (extra J) ≤ E*P ∧ direct ≤ D*P) →
-    cost sectionFee size ≤ registeredGainStep cost J Ksec Kact h₀ η E D * P := by
+    (size ≤ E*P ∧ registeredGainSize input (extra J) ≤ E*P ∧ direct ≤ «D»*P) →
+    cost sectionFee size ≤ registeredGainStep cost J Ksec Kact h₀ η E «D» * P := by
   intro cost size action direct sectionBound rows
   have pos : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
-  have limit : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * (D +
+  have limit : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * («D» +
       ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E)) * P := by
     have cap := mul_le_mul_of_nonneg_left rows.2.1
       (show 0 ≤ Kact*h₀^(-η) by positivity)
@@ -50761,16 +50761,16 @@ theorem MaterialHaarRoom.registered_kernel_step_input
         rect.sup Prod.snd ≤ J →
         let price := R^(rect.sup Prod.fst)*(∑ i, ‖attach i‖ * fee i)
         let E := ∑ i, ‖evaluate i‖
-        let D := ((m+2:ℕ):ℝ)*(‖im‖+‖re‖)
+        let «D» := ((m+2:ℕ):ℝ)*(‖im‖+‖re‖)
         registeredGainSize input (registeredGainSlots ids m) ≤ E*price ∧
-          registeredGainSize input (extra m) ≤ E*price ∧ registeredGainDirect m u v ≤ D*price := by
+          registeredGainSize input (extra m) ≤ E*price ∧ registeredGainDirect m u v ≤ «D»*price := by
   intro K x O Z R rem attach evaluate re im paid
   obtain ⟨F,supp,read,link,gate,prices⟩ := P.registered_kernel_next_source std j c hc t d
     A B a b χ reg compact held basis tests paid
   refine ⟨F,?_⟩
   intro input u v
   refine ⟨supp,read,link,gate,?_⟩
-  intro ids extra m rect ord price E D
+  intro ids extra m rect ord price E «D»
   obtain ⟨left,realPart,imagPart⟩ := prices rect ord
   have eq : (∑ i, ‖attach i‖*(R^(rect.sup Prod.fst)*fee i)) = price := by
     unfold price
@@ -51056,27 +51056,27 @@ theorem registered_gain_rates (j : S ≃ₗ[ℝ] SymmetricSquare X)
 theorem registered_gain_step_rate (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
     (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ price gap : ℝ)
-    (Ksec Kact a η W E D : ℝ) (hp : 0 < a) (small : a ≤ 1) (ne : 0 ≤ η)
-    (ns : 0 ≤ Ksec) (nk : 0 ≤ Kact) (e : 0 ≤ E) (nd : 0 ≤ D)
+    (Ksec Kact a η W E «D» : ℝ) (hp : 0 < a) (small : a ≤ 1) (ne : 0 ≤ η)
+    (ns : 0 ≤ Ksec) (nk : 0 ≤ Kact) (e : 0 ≤ E) (nd : 0 ≤ «D»)
     (angle : 0 ≤ price*(1+gap⁻¹)) (bound : price*(1+gap⁻¹) ≤ W*a^(-η)) :
     let cost := fun s b => registeredKernelFee j ξ β J d width gate K C T shift cG G₀ s price gap b
     let ratio := registeredGainRatio d width gate shift
     let rates := registeredGainRates j ξ β J K C T cG G₀
     let fixed := rates.1*(|(2:ℝ)|⁻¹*Ksec*
-      (D+((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*E))) + rates.2*W*E
-    registeredGainStep cost J Ksec Kact a η E D ≤ fixed*ratio*a^(-η) := by
+      («D»+((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*E))) + rates.2*W*E
+    registeredGainStep cost J Ksec Kact a η E «D» ≤ fixed*ratio*a^(-η) := by
   intro cost ratio rates fixed
   obtain ⟨nr,n₁,n₂,sec,scalar⟩ := registered_gain_rates j ξ β J d width gate K C T shift cG G₀ price gap angle
   let count := ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)
   have ncount : 0 ≤ count := by unfold count; positivity
   have one : 1 ≤ a^(-η) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp small (neg_nonpos.mpr ne)
-  have sectionBound : D+count*(Kact*a^(-η)*E) ≤ (D+count*(Kact*E))*a^(-η) := by
+  have sectionBound : «D»+count*(Kact*a^(-η)*E) ≤ («D»+count*(Kact*E))*a^(-η) := by
     exact (add_le_add (le_mul_of_one_le_right nd one)
       (le_refl (count*(Kact*a^(-η)*E)))).trans_eq (by ring)
   have hi := mul_le_mul_of_nonneg_left sectionBound (show 0 ≤ |(2:ℝ)|⁻¹*Ksec by positivity)
   have source := scalar.trans (mul_le_mul_of_nonneg_left bound (mul_nonneg n₂ nr))
-  have bottom : 0 ≤ |(2:ℝ)|⁻¹*Ksec * (D+count*(Kact*a^(-η)*E)) := by positivity
+  have bottom : 0 ≤ |(2:ℝ)|⁻¹*Ksec * («D»+count*(Kact*a^(-η)*E)) := by positivity
   apply (add_le_add (mul_le_mul sec hi bottom (mul_nonneg n₁ nr))
     (mul_le_mul_of_nonneg_right source e)).trans_eq
   dsimp only [fixed,count,rates,ratio]
@@ -51316,7 +51316,7 @@ All of the older finite losses still fit their original allowance. -/
 theorem registered_slot_moment_election (n stage : ℕ) :
     ∃ L : ℕ, 4 < ((L+1:ℕ):ℝ)*physicalFeedbackMargin stage ∧
       3 ≤ physicalFeedbackGain stage*((L+1:ℕ):ℝ) ∧
-      ∀ {ι : Type*} (I : Finset ι) (loss : ι → ℝ)
+      ∀ {«ι» : Type*} (I : Finset «ι») (loss : «ι» → ℝ)
         (rect : Fin (L+1) → Finset (ℕ × ℕ)),
       let degree := fun j => (rect j).sup Prod.fst
       let K := ∑ j, degree j
@@ -51328,7 +51328,7 @@ theorem registered_slot_moment_election (n stage : ℕ) :
           (∏ j, R^(degree j))*h₀^(-(loss i*(par.β+par.η))) ≤ H^K*h₀^(-(1:ℝ)/160) := by
   obtain ⟨L,depth,gain,elect⟩ := exists_physicalFeedback_parameters n stage
   refine ⟨L,depth,gain,?_⟩
-  intro ι I loss rect degree K
+  intro «ι» I loss rect degree K
   obtain ⟨par,paid⟩ := elect I (fun i => loss i+(K:ℝ))
   refine ⟨par,?_⟩
   intro i hi
@@ -53277,14 +53277,14 @@ private theorem registered_center_pull
     (ob own : OpenPartialHomeomorph M Model)
     (hb : ob ∈ IsManifold.maximalAtlas IM ∞ M) (ho : own ∈ IsManifold.maximalAtlas IM ∞ M)
     (z : Model) (hz : z ∈ ob.target) (hx : ob.symm z ∈ own.source)
-    (nominal frozen : StrongDual ℝ Model) (B D : ℝ) :
+    (nominal frozen : StrongDual ℝ Model) (B «D» : ℝ) :
     let back := (own : M → Model) ∘ (ob.symm : Model → M)
     let inv := (ob : M → Model) ∘ (own.symm : Model → M)
     let J := fderiv ℝ back z
     let I₀ := fderiv ℝ inv (back z)
     let η := nominal.comp I₀
-    ‖I₀‖ ≤ B → ‖frozen.comp J - nominal‖ ≤ D →
-    η.comp J = nominal ∧ ‖frozen-η‖ ≤ D*B ∧ ‖η‖ ≤ ‖nominal‖*B := by
+    ‖I₀‖ ≤ B → ‖frozen.comp J - nominal‖ ≤ «D» →
+    η.comp J = nominal ∧ ‖frozen-η‖ ≤ «D»*B ∧ ‖η‖ ≤ ‖nominal‖*B := by
   intro back inv J I₀ η hI err
   have gf : inv (back z) = z := by
     change ob (own.symm (own (ob.symm z))) = z
@@ -53807,8 +53807,8 @@ theorem registered_selected_word_window {Cut : Type*}
     · exact original_charged_palette_center_radius site origins b o k palette
     · exact (Metric.mem_closedBall.mp ball).trans
         (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) b.property.le)
-  let D := returnSourceRegion room window (room c)
-  let E₁ := returnSourceRegion room window D
+  let «D» := returnSourceRegion room window (room c)
+  let E₁ := returnSourceRegion room window «D»
   have close : ∀ p ∈ E₁, site.chart (origin c) p ∈ O ∧
       physicalGridMask site.atlas site.center site.scale big w (origin c) zero p = site.atlas.part (origin c) p := by
     intro p hp
@@ -53820,11 +53820,11 @@ theorem registered_selected_word_window {Cut : Type*}
     · exact occupiedFeedbackPalette_pullback U V Z room window window (second (by omega)) (third hi) (room c) i
     unfold occupiedFeedbackPalette
     rw [if_neg hi,Finset.union_empty]
-    have inc : room c ⊆ D := Set.subset_union_left
+    have inc : room c ⊆ «D» := Set.subset_union_left
     by_cases hj : 1 ≤ i.val
     · rw [if_pos hj]
       exact (Finset.union_subset_union (U.occupiedLetters_mono inc) (V.occupiedLetters_mono inc)).trans
-        (occupiedThirdPalette_pullback U V room window (second hj) D)
+        (occupiedThirdPalette_pullback U V room window (second hj) «D»)
     · rw [if_neg hj,Finset.union_empty]
       exact U.occupiedLetters_mono (inc.trans Set.subset_union_left)
   have word : m ∈ integerPrimaryWords (occupiedFeedbackPalette U V Z i (room c)) (i.val+2) :=
@@ -54724,7 +54724,7 @@ theorem registered_radial_terminal_from_inventory [DecidableEq L]
       (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
       ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
         ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
-      ∀ D ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ D joint) →
+      ∀ «D» ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ «D» joint) →
     let J := N+p+5
     let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
@@ -54947,7 +54947,7 @@ theorem RegisteredFailedStage.radial_return
       (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
       ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
         ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
-      ∀ D ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ D joint) →
+      ∀ «D» ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ «D» joint) →
     let J := N+p+5
     let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
@@ -55155,7 +55155,7 @@ theorem RegisteredFailedStage.radial_split_return
       (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
       ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
         ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
-      ∀ D ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ D joint) →
+      ∀ «D» ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ «D» joint) →
     let J := N+p+5
     let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
@@ -55384,7 +55384,7 @@ theorem RegisteredFailedStage.radial_repriced_return
       (R x).packet.PolynomialGaussianBounds (r*a^par.β) rate value ∧
       ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
         ∀ l, ((R x).packet.density l:ℝ) ≤ mass) ∧
-      ∀ D ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ D joint) →
+      ∀ «D» ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ ⟨t/128,ht⟩ «D» joint) →
     let J := N+p+5
     let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
@@ -56168,8 +56168,8 @@ theorem registered_owner_folded_velocity
     {N J : ℕ} (lower : N ≤ J) {v b : Pos} (fit : (v:ℝ) ≤ b) (small : (v:ℝ) ≤ 1)
     {rate : ForcingSeedRate} {τ : ℝ}
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (source : X → ℝ)
-    {D : ℝ} {mesh : Pos} {G : ℕ} (enough : N ≤ G)
-    (cut : ForcingJet G mesh univ univ source D) :
+    {«D» : ℝ} {mesh : Pos} {G : ℕ} (enough : N ≤ G)
+    (cut : ForcingJet G mesh univ univ source «D») :
     let actual := site.withMaterialPhases phase wave
     let chart := site.chart a
     let tab := WeightCarrierTable.integer W.weight W.label (actual.phase a) (actual.wavelength a)
@@ -56177,7 +56177,7 @@ theorem registered_owner_folded_velocity
     let fee := (registeredOwnerVelocityPrice site.atlas ⟨site.window,site.closed,site.inside⟩ N:ℝ) *
       rate.value site.amplitude site.δ τ 0
     let Q := (2*(2:ℝ)^N)*fee*fee
-    let maskFee := (max 1 ((v:ℝ)/(mesh:ℝ)))^N*D
+    let maskFee := (max 1 ((v:ℝ)/(mesh:ℝ)))^N*«D»
     let rowFee := (2:ℝ)^N*maskFee*(‖integerFeedbackStressRead j‖*(Q+Q))
     (∀ o, ∀ y ∈ site.obs o, actual.observedVelocityWindow W o J b rate τ 0 y) →
     FullVelocityJetTable tab chart N v U U (fun _ => fee) ∧
@@ -56472,20 +56472,20 @@ private theorem registered_mapped_cutoff (e : OpenPartialHomeomorph M X)
     (c : X) (r : ℝ) (V : QuarticModeField n M) (target : ball c r ⊆ e.target)
     (held : tsupport V.realField ∪ tsupport V.imagField ⊆ e.symm '' ball c r) :
     RegisteredCutoffMode e c r V := by
-  let D := tsupport V.realField ∪ tsupport V.imagField
-  have inside : D ⊆ e.source := by
+  let «D» := tsupport V.realField ∪ tsupport V.imagField
+  have inside : «D» ⊆ e.source := by
     intro x hx
     obtain ⟨y,hy,rfl⟩ := held hx
     exact e.map_target (target hy)
-  have compact : IsCompact (e '' D) :=
+  have compact : IsCompact (e '' «D») :=
     ((isClosed_tsupport _).union (isClosed_tsupport _)).isCompact.image_of_continuousOn
       (e.continuousOn.mono inside)
-  have sub : e '' D ⊆ ball c r := by
+  have sub : e '' «D» ⊆ ball c r := by
     rintro _ ⟨x,hx,rfl⟩
     obtain ⟨y,hy,rfl⟩ := held hx
     rwa [e.right_inv (target hy)]
   obtain ⟨θ,Z,_,cc,supp,_,_,core,one⟩ := Smoothing.exists_buffer_cutoff compact isOpen_ball sub
-  have carry : D ⊆ e.symm '' tsupport θ := by
+  have carry : «D» ⊆ e.symm '' tsupport θ := by
     intro x hx
     have nz : θ (e x) ≠ 0 := ne_of_eq_of_ne (one (core ⟨x,hx,rfl⟩)) one_ne_zero
     exact ⟨e x,subset_tsupport _ nz,e.left_inv (inside hx)⟩
@@ -63895,8 +63895,8 @@ theorem registered_joined_mixed_inverse
             2*Δ ≤ |(materialGridCenterMatrix tensor dual basis
               (physicalMaterialShapeRow tensor installed.slope (installed.G ∘ ((installed.chart o).symm:M→Model))
                 data.frame data.strength z) data.referenceBasis η).det| ∧
-            ∃ D, MaterialGridWordReceipt installed tensor dual basis rates budget J
-              origins b o idx word x Δ data D := by
+            ∃ «D», MaterialGridWordReceipt installed tensor dual basis rates budget J
+              origins b o idx word x Δ data «D» := by
   intro T
   obtain ⟨A,hA,P₀,hP,main⟩ := registered_grid_carrier_from_owner tensor metric dual basis
     atlas windows J degree h orderPos C α₀ L₀ R₀ K value nonneg
@@ -63930,9 +63930,9 @@ theorem registered_joined_mixed_inverse
     (Real.rpow_pos_of_pos state.positive par.detLoss).le) separated
   have price := paid (128*(w:ℝ)) (by positivity) (by linarith only [wp]) (prices (tag a))
     word admitted start _ body movement frozen err paidDet
-  obtain ⟨D,hp,unit,reserve,same,data,nom,_,_⟩ := price
-  have eqD : D = Δ := (eq_div_iff C.property.ne').mpr (by rw [mul_comm]; exact reserve.symm)
-  subst D
+  obtain ⟨«D»,hp,unit,reserve,same,data,nom,_,_⟩ := price
+  have eqD : «D» = Δ := (eq_div_iff C.property.ne').mpr (by rw [mul_comm]; exact reserve.symm)
+  subst «D»
   let narrow := registered_grid_source_restrict (b:=b) (w:=large) data smaller
   have mass := (integerPrimaryWords_support_mass admitted).2.trans (show (degree:ℝ) ≤ 4 by exact_mod_cast limit)
   have debit : state.amplitude^par.detLoss ≤ (detPrice:ℝ)*Δ :=

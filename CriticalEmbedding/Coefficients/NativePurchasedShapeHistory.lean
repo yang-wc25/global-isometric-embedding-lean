@@ -8349,9 +8349,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
       exact (fiber a (lt_of_le_of_ne ha.1 (Ne.symm az)) (ha.2.trans scale)).1 hθ
     have reg (l:Fin 2):ContinuousOn (fun p=>c.right (f p) l) (H ×ˢ F):=
       (rg.1 l).continuousOn.comp smooth inside
-    obtain ⟨D,bound⟩:=(cpH.prod cpF).exists_bound_of_continuousOn
+    obtain ⟨«D»,bound⟩:=(cpH.prod cpF).exists_bound_of_continuousOn
       (f:=fun p=>(c.right (f p) 0,c.right (f p) 1)) ((reg 0).prodMk (reg 1))
-    refine ⟨|D|+1,by positivity,?_⟩
+    refine ⟨|«D»|+1,by positivity,?_⟩
     intro v hv w hw a ha θ hθ c₁ p
     have mem:w∈H:=⟨(v,w-v),⟨subset_closure hv,by simpa only [Metric.mem_closedBall,dist_zero_right,
       dist_eq_norm,sub_zero] using hw⟩,by change v+(w-v)=w; abel⟩
@@ -12682,24 +12682,24 @@ theorem original_prepaid_grid_book_losses
     (primary : costs.primary.loss = costs'.primary.loss)
     (letters : costs.primaryCount.loss = costs'.primaryCount.loss)
     (means : ∀ i, (costs.mean i).loss = (costs'.mean i).loss) :
-    let left := prepaidGridBook (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    let left := prepaidGridBook (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ m depth rates costs count
-    let right := prepaidGridBook (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    let right := prepaidGridBook (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ m depth rates' costs' count'
     ∀ i : Fin 3, (left.1 i).loss = (right.1 i).loss ∧
       (left.2 i).loss = (right.2 i).loss := by
   classical
   have word (i : Fin 2) :
-      (prepaidGridReturn (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ (rates i.castSucc) (quarticFeedbackBase m depth i.castSucc)
           depth (costs.det i.castSucc)).2.loss =
-      (prepaidGridReturn (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ (rates' i.castSucc) (quarticFeedbackBase m depth i.castSucc)
           depth (costs'.det i.castSucc)).2.loss := by
-    exact (prepaidGridReturn_spec (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    exact (prepaidGridReturn_spec (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ (rates i.castSucc) (quarticFeedbackBase m depth i.castSucc)
         depth (costs.det i.castSucc)).2.trans
-      (prepaidGridReturn_spec (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      (prepaidGridReturn_spec (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ (rates' i.castSucc) (quarticFeedbackBase m depth i.castSucc)
           depth (costs'.det i.castSucc)).2.symm
   intro left right i
@@ -12719,18 +12719,18 @@ theorem original_native_grid_parameters_of_losses
     (primary : costs.primary.loss = costs'.primary.loss)
     (letters : costs.primaryCount.loss = costs'.primaryCount.loss)
     (means : ∀ i, (costs.mean i).loss = (costs'.mean i).loss) :
-    nativeGridFeedbackParameters (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    nativeGridFeedbackParameters (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ r m rates costs count =
-    nativeGridFeedbackParameters (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    nativeGridFeedbackParameters (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
       stress₁ dual₁ normal₁ r m rates' costs' count' := by
   have book := original_prepaid_grid_book_losses (Key₁:=Key₁) (Atlas₁:=Atlas₁)
     (codim₁:=codim₁) (Manifold₁:=Manifold₁) stress₁ dual₁ normal₁ m
       (nativeGridFeedbackDepth dim₁ r) rates rates' costs costs' count count'
       masks primary letters means
   have same :
-      nativeGridParameterLoss (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      nativeGridParameterLoss (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ r m rates costs count =
-      nativeGridParameterLoss (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      nativeGridParameterLoss (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
         stress₁ dual₁ normal₁ r m rates' costs' count' := by
     funext i
     simp only [nativeGridParameterLoss,letters,(book i).1]
@@ -13011,7 +13011,7 @@ theorem original_calibrated_spatial_moment_window {Test : Type*} [Fintype Test]
         min (P.η-P.β) ((exponent i:ℝ)*P.η-2*(dimension i:ℝ)*P.β) := by
   intro actual P
   apply nativeGridFeedbackParameters_sampling_window
-    (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
     stress₁ dual₁ normal₁ r m (fun i => (rates i).buffered)
     (actual.physicalAtlasPrices atlas windows.window windows.closed windows.inside r m)
     (nativeGridCountRate Atlas₁ dim₁) dimension exponent
