@@ -1,0 +1,358 @@
+$ lake build CriticalEmbedding.NewBatch01.Checks
+[exit=0 duration=17.38s]
+✔ [2582/2587] Built CriticalEmbedding.NewBatch01.AffineQuadratic (5.8s)
+✔ [2585/2587] Built CriticalEmbedding.NewBatch01.RankOpen (4.7s)
+✔ [2586/2587] Built CriticalEmbedding.NewBatch01.PolynomialDetection (2.3s)
+ℹ [2587/2587] Built CriticalEmbedding.NewBatch01.Checks (3.0s)
+info: CriticalEmbedding/NewBatch01/Checks.lean:46:0: @affine_parts_eq_zero_of_vanish_on : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (b : Module.Basis ι ℝ V) (S : Set V),
+  0 ∈ S →
+    (∀ (i j : ι) (a t : ℝ), a • b i + t • b j ∈ S) →
+      ∀ (c : ℝ) (L : V →ₗ[ℝ] ℝ) (Q : QuadraticForm ℝ V), (∀ v ∈ S, c + L v + Q v = 0) → c = 0 ∧ L = 0 ∧ Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:47:0: 'CriticalEmbedding.NewBatch01.affine_parts_eq_zero_of_vanish_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:48:0: @affine_parts_eq_zero_on_schurCone : ∀ {r d : ℕ},
+  4 ≤ r →
+    ∀ (c : ℝ) (L : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ) →ₗ[ℝ] ℝ)
+      (Q : QuadraticForm ℝ (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))),
+      (∀ v ∈ schurCone r d, c + L v + Q v = 0) → c = 0 ∧ L = 0 ∧ Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:49:0: 'CriticalEmbedding.NewBatch01.affine_parts_eq_zero_on_schurCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:50:0: @exists_nonzero_affine_on_schurCone : ∀ {r d : ℕ},
+  4 ≤ r →
+    ∀ (c : ℝ) (L : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ) →ₗ[ℝ] ℝ)
+      (Q : QuadraticForm ℝ (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))),
+      ¬(c = 0 ∧ L = 0 ∧ Q = 0) → ∃ v ∈ schurCone r d, c + L v + Q v ≠ 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:51:0: 'CriticalEmbedding.NewBatch01.exists_nonzero_affine_on_schurCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:52:0: SchurPoint : ℕ → ℕ → Type
+info: CriticalEmbedding/NewBatch01/Checks.lean:53:0: 'CriticalEmbedding.NewBatch01.SchurPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:54:0: SchurFactors : ℕ → ℕ → ℕ → Type
+info: CriticalEmbedding/NewBatch01/Checks.lean:55:0: 'CriticalEmbedding.NewBatch01.SchurFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:56:0: schurBall : (r d : ℕ) → ℝ → ℝ → Set (SchurPoint r d)
+info: CriticalEmbedding/NewBatch01/Checks.lean:57:0: 'CriticalEmbedding.NewBatch01.schurBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:58:0: @schurFactorMap : {r k d : ℕ} → SchurFactors r k d → SchurPoint r d
+info: CriticalEmbedding/NewBatch01/Checks.lean:59:0: 'CriticalEmbedding.NewBatch01.schurFactorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:60:0: isOpen_schurBall : ∀ (r d : ℕ) (ρ δ : ℝ), IsOpen (schurBall r d ρ δ)
+info: CriticalEmbedding/NewBatch01/Checks.lean:61:0: 'CriticalEmbedding.NewBatch01.isOpen_schurBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:62:0: @analyticAt_schurFactorMap : ∀ {r k d : ℕ} (z : SchurFactors r k d), AnalyticAt ℝ schurFactorMap z
+info: CriticalEmbedding/NewBatch01/Checks.lean:63:0: 'CriticalEmbedding.NewBatch01.analyticAt_schurFactorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:64:0: @starConvex_schurFactorMap_preimage : ∀ {r k d : ℕ} (ρ δ : ℝ), StarConvex ℝ 0 (schurFactorMap ⁻¹' schurBall r d ρ δ)
+info: CriticalEmbedding/NewBatch01/Checks.lean:65:0: 'CriticalEmbedding.NewBatch01.starConvex_schurFactorMap_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:66:0: @analytic_zero_on_schurCone_of_ordinary_patch : ∀ {r d : ℕ} {ρ δ : ℝ},
+  0 < ρ →
+    0 < δ →
+      ∀ (f : SchurPoint r d → ℝ),
+        AnalyticOnNhd ℝ f (schurBall r d ρ δ) →
+          ∀ {O : Set (SchurPoint r d)},
+            IsOpen O →
+              (∃ x ∈ O ∩ schurBall r d ρ δ, x.1.rank = r - 2) →
+                (∀ x ∈ O ∩ schurBall r d ρ δ, x.1.rank = r - 2 → f x = 0) →
+                  ∀ x ∈ schurBall r d ρ δ, x ∈ schurCone r d → f x = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:67:0: 'CriticalEmbedding.NewBatch01.analytic_zero_on_schurCone_of_ordinary_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:68:0: @exists_linear_coordinate_completion : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F]
+  (T : E →L[ℝ] F), Function.Surjective ⇑T → ∃ A, ∀ (x : E), (A x).1 = T x
+info: CriticalEmbedding/NewBatch01/Checks.lean:69:0: 'CriticalEmbedding.NewBatch01.exists_linear_coordinate_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:70:0: @exists_analytic_submersion_chart : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F]
+  (S : E → F) (T : E →L[ℝ] F),
+  S 0 = 0 →
+    AnalyticAt ℝ S 0 →
+      HasFDerivAt S T 0 →
+        Function.Surjective ⇑T →
+          ∃ A φ ε,
+            0 < ε ∧
+              (∀ (x : E), (A x).1 = T x) ∧
+                φ 0 = 0 ∧
+                  HasFDerivAt φ (↑A.symm) 0 ∧
+                    AnalyticOnNhd ℝ φ (Metric.ball 0 ε) ∧
+                      (∀ z ∈ Metric.ball 0 ε, (S (φ z), (A (φ z)).2) = z) ∧ ∀ᶠ (x : E) in nhds 0, φ (S x, (A x).2) = x
+info: CriticalEmbedding/NewBatch01/Checks.lean:71:0: 'CriticalEmbedding.NewBatch01.exists_analytic_submersion_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:72:0: @quadratic_eq_zero_of_equiv_basis_tests : ∀ {ι : Type u_1} {E : Type u_2} {F : Type u_3} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F] [inst_3 : Module ℝ F] (b : Module.Basis ι ℝ E) (A : E ≃ₗ[ℝ] F)
+  (Q : QuadraticForm ℝ F), (∀ (i : ι), Q (A (b i)) = 0) → (∀ (i j : ι), Q (A (b i + b j)) = 0) → Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:73:0: 'CriticalEmbedding.NewBatch01.quadratic_eq_zero_of_equiv_basis_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:74:0: @continuous_quadratic_of_finiteDimensional : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] (Q : QuadraticForm ℝ F), Continuous ⇑Q
+info: CriticalEmbedding/NewBatch01/Checks.lean:75:0: 'CriticalEmbedding.NewBatch01.continuous_quadratic_of_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:76:0: @tendsto_coordinate_ray : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] (φ : E → F) (A : E →L[ℝ] F),
+  HasFDerivAt φ A 0 → φ 0 = 0 → ∀ (v : E), Filter.Tendsto (fun t => t⁻¹ • φ (t • v)) (nhdsWithin 0 {0}ᶜ) (nhds (A v))
+info: CriticalEmbedding/NewBatch01/Checks.lean:77:0: 'CriticalEmbedding.NewBatch01.tendsto_coordinate_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:78:0: @affine_parts_eq_zero_of_coordinate_rays : ∀ {ι : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] (b : Module.Basis ι ℝ E)
+  (S : Set E),
+  0 ∈ S →
+    (∀ (i : ι), b i ∈ S) →
+      (∀ (i j : ι), b i + b j ∈ S) →
+        ∀ (φ : E → F) (A : E ≃L[ℝ] F),
+          HasFDerivAt φ (↑A) 0 →
+            φ 0 = 0 →
+              ∀ (c : ℝ) (L : F →L[ℝ] ℝ) (Q : QuadraticForm ℝ F),
+                Continuous ⇑Q →
+                  (∀ v ∈ S, ∀ᶠ (t : ℝ) in nhds 0, c + L (φ (t • v)) + Q (φ (t • v)) = 0) → c = 0 ∧ L = 0 ∧ Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:79:0: 'CriticalEmbedding.NewBatch01.affine_parts_eq_zero_of_coordinate_rays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:80:0: schurCone : (r d : ℕ) → Set (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))
+info: CriticalEmbedding/NewBatch01/Checks.lean:81:0: 'CriticalEmbedding.NewBatch01.schurCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:82:0: schurBasis : (r d : ℕ) → Module.Basis (Fin r × Fin r ⊕ Fin d) ℝ (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))
+info: CriticalEmbedding/NewBatch01/Checks.lean:83:0: 'CriticalEmbedding.NewBatch01.schurBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:84:0: zero_mem_schurCone : ∀ (r d : ℕ), 0 ∈ schurCone r d
+info: CriticalEmbedding/NewBatch01/Checks.lean:85:0: 'CriticalEmbedding.NewBatch01.zero_mem_schurCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:86:0: @smul_mem_schurCone : ∀ {r d : ℕ} {x : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)},
+  x ∈ schurCone r d → ∀ (t : ℝ), t • x ∈ schurCone r d
+info: CriticalEmbedding/NewBatch01/Checks.lean:87:0: 'CriticalEmbedding.NewBatch01.smul_mem_schurCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:88:0: @rank_add_single_le_two : ∀ {r : ℕ} (i j : Fin r × Fin r) (a t : ℝ),
+  (Matrix.single i.1 i.2 a + Matrix.single j.1 j.2 t).rank ≤ 2
+info: CriticalEmbedding/NewBatch01/Checks.lean:89:0: 'CriticalEmbedding.NewBatch01.rank_add_single_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:90:0: @single_pair_mem_schurCone : ∀ {r d : ℕ},
+  4 ≤ r →
+    ∀ (i j : Fin r × Fin r) (a t : ℝ) (y : Fin d → ℝ),
+      (Matrix.single i.1 i.2 a + Matrix.single j.1 j.2 t, y) ∈ schurCone r d
+info: CriticalEmbedding/NewBatch01/Checks.lean:91:0: 'CriticalEmbedding.NewBatch01.single_pair_mem_schurCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:92:0: @schurBasis_pair_mem_schurCone : ∀ {r d : ℕ},
+  4 ≤ r → ∀ (i j : Fin r × Fin r ⊕ Fin d) (a t : ℝ), a • (schurBasis r d) i + t • (schurBasis r d) j ∈ schurCone r d
+info: CriticalEmbedding/NewBatch01/Checks.lean:93:0: 'CriticalEmbedding.NewBatch01.schurBasis_pair_mem_schurCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:94:0: @zero_mem_closure_ordinary_of_analytic_submersion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {r : ℕ} (S : E → Matrix (Fin r) (Fin r) ℝ)
+  (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+  S 0 = 0 → AnalyticAt ℝ S 0 → HasFDerivAt S T 0 → Function.Surjective ⇑T → 0 ∈ closure {x | (S x).rank = r - 2}
+info: CriticalEmbedding/NewBatch01/Checks.lean:95:0: 'CriticalEmbedding.NewBatch01.zero_mem_closure_ordinary_of_analytic_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:96:0: @ordinary_host_germ_of_open_patch_detection : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {Z : Type u_2} [inst_2 : TopologicalSpace Z] {r : ℕ} (S : E → Matrix (Fin r) (Fin r) ℝ) (U : Set E)
+  (Q : QuadraticForm ℝ (ℝ × E)),
+  (∀ (O : Set E), IsOpen O → (∃ x ∈ O ∩ U, (S x).rank = r - 2) → ∃ x ∈ O ∩ U, (S x).rank = r - 2 ∧ Q (1, x) ≠ 0) →
+    ∀ (e : OpenPartialHomeomorph Z { x // (S x).rank = r - 2 }),
+      ∀ y ∈ e.source, ↑(↑e y) ∈ U → ¬(fun z => Q (1, ↑(↑e z))) =ᶠ[nhds y] 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:97:0: 'CriticalEmbedding.NewBatch01.ordinary_host_germ_of_open_patch_detection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:98:0: @exists_ordinary_host_germ_neighborhood_of_analytic_submersion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : TopologicalSpace Z] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (e : OpenPartialHomeomorph Z { x // (S x).rank = r - 2 }),
+                      ∀ y ∈ e.source,
+                        ↑(↑e y) ∈ U → ∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ¬(fun z => Q (1, ↑(↑e z))) =ᶠ[nhds y] 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:99:0: 'CriticalEmbedding.NewBatch01.exists_ordinary_host_germ_neighborhood_of_analytic_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:100:0: @analyticAt_quadratic_of_finiteDimensional : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] (Q : QuadraticForm ℝ F) (x : F), AnalyticAt ℝ (⇑Q) x
+info: CriticalEmbedding/NewBatch01/Checks.lean:101:0: 'CriticalEmbedding.NewBatch01.analyticAt_quadratic_of_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:102:0: @homogeneous_quadratic_eq_zero_of_ordinary_patch : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [FiniteDimensional ℝ F] {r d : ℕ} {ρ δ : ℝ},
+  4 ≤ r →
+    0 < ρ →
+      0 < δ →
+        ∀ (φ : SchurPoint r d → F) (A : SchurPoint r d ≃L[ℝ] F),
+          HasFDerivAt φ (↑A) 0 →
+            φ 0 = 0 →
+              AnalyticOnNhd ℝ φ (schurBall r d ρ δ) →
+                ∀ (Q : QuadraticForm ℝ (ℝ × F)) {O : Set (SchurPoint r d)},
+                  IsOpen O →
+                    (∃ x ∈ O ∩ schurBall r d ρ δ, x.1.rank = r - 2) →
+                      (∀ x ∈ O ∩ schurBall r d ρ δ, x.1.rank = r - 2 → Q (1, φ x) = 0) → Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:103:0: 'CriticalEmbedding.NewBatch01.homogeneous_quadratic_eq_zero_of_ordinary_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:104:0: @exists_nonzero_quadratic_on_ordinary_patch : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] {r d : ℕ} {ρ δ : ℝ},
+  4 ≤ r →
+    0 < ρ →
+      0 < δ →
+        ∀ (φ : SchurPoint r d → F) (A : SchurPoint r d ≃L[ℝ] F),
+          HasFDerivAt φ (↑A) 0 →
+            φ 0 = 0 →
+              AnalyticOnNhd ℝ φ (schurBall r d ρ δ) →
+                ∀ (Q : QuadraticForm ℝ (ℝ × F)),
+                  Q ≠ 0 →
+                    ∀ {O : Set (SchurPoint r d)},
+                      IsOpen O →
+                        (∃ x ∈ O ∩ schurBall r d ρ δ, x.1.rank = r - 2) →
+                          ∃ x ∈ O ∩ schurBall r d ρ δ, x.1.rank = r - 2 ∧ Q (1, φ x) ≠ 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:105:0: 'CriticalEmbedding.NewBatch01.exists_nonzero_quadratic_on_ordinary_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:106:0: @polynomial_eq_zero_of_sparse_evaluations : ∀ {ι : Type u_1} {k : ℕ} (p : MvPolynomial ι ℝ),
+  p.totalDegree ≤ k →
+    (∀ (s : Finset ι), s.card ≤ k → ∀ (x : ι → ℝ), (∀ i ∉ s, x i = 0) → (MvPolynomial.eval x) p = 0) → p = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:107:0: 'CriticalEmbedding.NewBatch01.polynomial_eq_zero_of_sparse_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:108:0: @polynomial_eq_zero_on_schurCone : ∀ {r d : ℕ} (p : MvPolynomial (Fin r × Fin r ⊕ Fin d) ℝ),
+  p.totalDegree ≤ r - 2 →
+    (∀ v ∈ schurCone r d, (MvPolynomial.eval (Sum.elim (fun ij => v.1 ij.1 ij.2) v.2)) p = 0) → p = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:109:0: 'CriticalEmbedding.NewBatch01.polynomial_eq_zero_on_schurCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:110:0: @projectiveLinearPart : {V : Type u_1} →
+  [inst : AddCommGroup V] → [inst_1 : Module ℝ V] → QuadraticForm ℝ (ℝ × V) → V →ₗ[ℝ] ℝ
+info: CriticalEmbedding/NewBatch01/Checks.lean:111:0: 'CriticalEmbedding.NewBatch01.projectiveLinearPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:112:0: @projectiveQuadraticPart : {V : Type u_1} →
+  [inst : AddCommGroup V] → [inst_1 : Module ℝ V] → QuadraticForm ℝ (ℝ × V) → QuadraticForm ℝ V
+info: CriticalEmbedding/NewBatch01/Checks.lean:113:0: 'CriticalEmbedding.NewBatch01.projectiveQuadraticPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:114:0: @projectiveQuadratic_expand : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (Q : QuadraticForm ℝ (ℝ × V)) (t : ℝ) (x : V),
+  Q (t, x) = t * t * Q (1, 0) + t * (projectiveLinearPart Q) x + (projectiveQuadraticPart Q) x
+info: CriticalEmbedding/NewBatch01/Checks.lean:115:0: 'CriticalEmbedding.NewBatch01.projectiveQuadratic_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:116:0: @quadratic_eq_zero_of_projective_parts : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (Q : QuadraticForm ℝ (ℝ × V)), Q (1, 0) = 0 → projectiveLinearPart Q = 0 → projectiveQuadraticPart Q = 0 → Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:117:0: 'CriticalEmbedding.NewBatch01.quadratic_eq_zero_of_projective_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:118:0: @homogeneous_quadratic_eq_zero_on_schur_coordinate_germ : ∀ {r d : ℕ} {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [FiniteDimensional ℝ F],
+  4 ≤ r →
+    ∀ (φ : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ) → F) (A : (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)) ≃L[ℝ] F),
+      HasFDerivAt φ (↑A) 0 →
+        φ 0 = 0 →
+          ∀ (U : Set (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))),
+            IsOpen U → 0 ∈ U → ∀ (Q : QuadraticForm ℝ (ℝ × F)), (∀ v ∈ U, v ∈ schurCone r d → Q (1, φ v) = 0) → Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:119:0: 'CriticalEmbedding.NewBatch01.homogeneous_quadratic_eq_zero_on_schur_coordinate_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:120:0: @quadratic_eq_zero_of_basis_tests : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (b : Module.Basis ι ℝ V) (Q : QuadraticForm ℝ V), (∀ (i : ι), Q (b i) = 0) → (∀ (i j : ι), Q (b i + b j) = 0) → Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:121:0: 'CriticalEmbedding.NewBatch01.quadratic_eq_zero_of_basis_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:122:0: @exists_nonzero_basis_test : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (b : Module.Basis ι ℝ V) (Q : QuadraticForm ℝ V), Q ≠ 0 → (∃ i, Q (b i) ≠ 0) ∨ ∃ i j, Q (b i + b j) ≠ 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:123:0: 'CriticalEmbedding.NewBatch01.exists_nonzero_basis_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:124:0: @exists_continuous_rank_path : ∀ {r k : ℕ} (A : Matrix (Fin r) (Fin r) ℝ),
+  A.rank ≤ k → k ≤ r → ∃ p, Continuous p ∧ p 0 = A ∧ ∀ (t : ℝ), t ≠ 0 → (p t).rank = k
+info: CriticalEmbedding/NewBatch01/Checks.lean:125:0: 'CriticalEmbedding.NewBatch01.exists_continuous_rank_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:126:0: @mem_closure_rankStratum_fixed_free : ∀ {r d k : ℕ},
+  k ≤ r →
+    ∀ {U : Set (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))},
+      IsOpen U →
+        ∀ {x : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)},
+          x ∈ U → x.1.rank ≤ k → x ∈ closure {z | z ∈ U ∧ z.1.rank = k ∧ z.2 = x.2}
+info: CriticalEmbedding/NewBatch01/Checks.lean:127:0: 'CriticalEmbedding.NewBatch01.mem_closure_rankStratum_fixed_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:128:0: @schurCone_mem_closure_ordinary : ∀ {r d : ℕ} {U : Set (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))},
+  IsOpen U →
+    ∀ {x : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)},
+      x ∈ U → x ∈ schurCone r d → x ∈ closure {z | z ∈ U ∧ z.1.rank = r - 2}
+info: CriticalEmbedding/NewBatch01/Checks.lean:129:0: 'CriticalEmbedding.NewBatch01.schurCone_mem_closure_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:130:0: @exists_rank_factorization : ∀ {𝕜 : Type u_1} {m : Type u_2} {n : Type u_3} [inst : Field 𝕜] [Fintype m]
+  [inst_2 : Fintype n] {k : ℕ} (A : Matrix m n 𝕜), A.rank ≤ k → ∃ U V, U * V = A
+info: CriticalEmbedding/NewBatch01/Checks.lean:131:0: 'CriticalEmbedding.NewBatch01.exists_rank_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:132:0: isOpen_matrix_rank_ge : ∀ (m n k : ℕ), IsOpen {A | k ≤ A.rank}
+info: CriticalEmbedding/NewBatch01/Checks.lean:133:0: 'CriticalEmbedding.NewBatch01.isOpen_matrix_rank_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:134:0: @rank_mul_eq_middle : ∀ {m n k : ℕ} (U : Matrix (Fin m) (Fin k) ℝ) (V : Matrix (Fin k) (Fin n) ℝ),
+  U.rank = k → V.rank = k → (U * V).rank = k
+info: CriticalEmbedding/NewBatch01/Checks.lean:135:0: 'CriticalEmbedding.NewBatch01.rank_mul_eq_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:136:0: isOpen_factor_product_rank_eq : ∀ (m n k : ℕ), IsOpen {p | (p.1 * p.2).rank = k}
+info: CriticalEmbedding/NewBatch01/Checks.lean:137:0: 'CriticalEmbedding.NewBatch01.isOpen_factor_product_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:138:0: @affine_parts_eq_zero_on_schur_coordinate_germ : ∀ {r d : ℕ} {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [FiniteDimensional ℝ F],
+  4 ≤ r →
+    ∀ (φ : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ) → F) (A : (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)) ≃L[ℝ] F),
+      HasFDerivAt φ (↑A) 0 →
+        φ 0 = 0 →
+          ∀ (U : Set (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))),
+            IsOpen U →
+              0 ∈ U →
+                ∀ (c : ℝ) (L : F →L[ℝ] ℝ) (Q : QuadraticForm ℝ F),
+                  (∀ v ∈ U, v ∈ schurCone r d → c + L (φ v) + Q (φ v) = 0) → c = 0 ∧ L = 0 ∧ Q = 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:139:0: 'CriticalEmbedding.NewBatch01.affine_parts_eq_zero_on_schur_coordinate_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:140:0: schurBall_same_eq_metricBall : ∀ (r d : ℕ) (ε : ℝ), schurBall r d ε ε = Metric.ball 0 ε
+info: CriticalEmbedding/NewBatch01/Checks.lean:141:0: 'CriticalEmbedding.NewBatch01.schurBall_same_eq_metricBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:142:0: @exists_ordinary_test_neighborhood_of_analytic_submersion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (O : Set E),
+                      IsOpen O →
+                        (∃ x ∈ O ∩ U, (S x).rank = r - 2) →
+                          ∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∃ x ∈ O ∩ U, (S x).rank = r - 2 ∧ Q (1, x) ≠ 0
+info: CriticalEmbedding/NewBatch01/Checks.lean:143:0: 'CriticalEmbedding.NewBatch01.exists_ordinary_test_neighborhood_of_analytic_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch01/Checks.lean:144:0: @rankOneCone_misses_quadratic : ∀ {𝕜 : Type u_1} [inst : Field 𝕜],
+  ∃ q,
+    (∀ (A : Matrix (Fin 3) (Fin 3) 𝕜), q A = A 0 0 * A 1 1 - A 0 1 * A 1 0) ∧
+      (∀ (A : Matrix (Fin 3) (Fin 3) 𝕜), A.rank ≤ 1 → q A = 0) ∧ q 1 = 1
+info: CriticalEmbedding/NewBatch01/Checks.lean:145:0: 'CriticalEmbedding.NewBatch01.rankOneCone_misses_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2587 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=5.58s]
+@CriticalEmbedding.NewBatch01.affine_parts_eq_zero_of_vanish_on : ∀ {ι : Type u_1} {V : Type u_2}
+  [inst : AddCommGroup V] [inst_1 : Module ℝ V] (b : Module.Basis ι ℝ V) (S : Set V),
+  0 ∈ S →
+    (∀ (i j : ι) (a t : ℝ), a • b i + t • b j ∈ S) →
+      ∀ (c : ℝ) (L : V →ₗ[ℝ] ℝ) (Q : QuadraticForm ℝ V), (∀ v ∈ S, c + L v + Q v = 0) → c = 0 ∧ L = 0 ∧ Q = 0
+'CriticalEmbedding.NewBatch01.affine_parts_eq_zero_of_vanish_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch01.analyticAt_schurFactorMap : ∀ {r k d : ℕ}
+  (z : CriticalEmbedding.NewBatch01.SchurFactors r k d), AnalyticAt ℝ CriticalEmbedding.NewBatch01.schurFactorMap z
+'CriticalEmbedding.NewBatch01.analyticAt_schurFactorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch01.rank_mul_eq_middle : ∀ {m n k : ℕ} (U : Matrix (Fin m) (Fin k) ℝ)
+  (V : Matrix (Fin k) (Fin n) ℝ), U.rank = k → V.rank = k → (U * V).rank = k
+'CriticalEmbedding.NewBatch01.rank_mul_eq_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch01.exists_ordinary_test_neighborhood_of_analytic_submersion : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    ∀ (O : Set E),
+                      IsOpen O →
+                        (∃ x ∈ O ∩ U, (S x).rank = r - 2) →
+                          ∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∃ x ∈ O ∩ U, (S x).rank = r - 2 ∧ Q (1, x) ≠ 0
+'CriticalEmbedding.NewBatch01.exists_ordinary_test_neighborhood_of_analytic_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch01.rankOneCone_misses_quadratic : ∀ {𝕜 : Type u_1} [inst : Field 𝕜],
+  ∃ q,
+    (∀ (A : Matrix (Fin 3) (Fin 3) 𝕜), q A = A 0 0 * A 1 1 - A 0 1 * A 1 0) ∧
+      (∀ (A : Matrix (Fin 3) (Fin 3) 𝕜), A.rank ≤ 1 → q A = 0) ∧ q 1 = 1
+'CriticalEmbedding.NewBatch01.rankOneCone_misses_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
