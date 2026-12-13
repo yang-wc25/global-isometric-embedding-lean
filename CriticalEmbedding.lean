@@ -38223,6 +38223,631 @@ theorem registered_transition_atoms {site : Site} {Θ : Type*} [MeasurableSpace 
     (by ring)
 
 #print axioms registered_transition_atoms
+
+section RegisteredCoreCost
+open GlobalEmbedding.Upgrade
+
+private theorem registered_core_smul (a : X → ℝ) (b : X → Y) (z u v : X)
+    (sa : ContDiff ℝ ∞ a) (sb : ContDiff ℝ ∞ b) :
+    fderiv ℝ (fderiv ℝ (fun x => a x • b x)) z v u =
+      a z • (fderiv ℝ (fderiv ℝ b) z v u) +
+      fderiv ℝ a z v • fderiv ℝ b z u +
+      fderiv ℝ a z u • fderiv ℝ b z v +
+      fderiv ℝ (fderiv ℝ a) z v u • b z := by
+  let f := fun x => a x • b x
+  have read : (fun x => fderiv ℝ f x u) = fun x =>
+      a x • fderiv ℝ b x u + fderiv ℝ a x u • b x := by
+    funext x
+    unfold f
+    rw [fderiv_fun_smul (sa.differentiable (by simp) x) (sb.differentiable (by simp) x)]
+    simp [add_comm]
+  have df := ((sa.smul sb).fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have da := (sa.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have db := (sb.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+  have d := (((sa.differentiable (by simp) z).hasFDerivAt.smul
+    (db.clm_apply (differentiableAt_const u)).hasFDerivAt).add
+    ((da.clm_apply (differentiableAt_const u)).hasFDerivAt.smul
+      (sb.differentiable (by simp) z).hasFDerivAt))
+  have ev : fderiv ℝ (fun x => fderiv ℝ f x u) z v = fderiv ℝ (fderiv ℝ f) z v u := by
+    rw [fderiv_clm_apply df (differentiableAt_const u)]
+    simp
+  change fderiv ℝ (fderiv ℝ f) z v u = _
+  rw [← ev,read,d.fderiv]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply]
+  rw [fderiv_clm_apply db (differentiableAt_const u),fderiv_clm_apply da (differentiableAt_const u)]
+  simp [add_assoc,add_comm,add_left_comm]
+
+private theorem registered_core_scale (f : X → Y) (smooth : ContDiff ℝ ∞ f)
+    (z u v : X) (d : Pos) :
+    let V := fun x => (d:ℝ)^2 • f (GaussianPrimary.offset z d x)
+    V z = (d:ℝ)^2 • f 0 ∧
+    fderiv ℝ V z u = (d:ℝ) • fderiv ℝ f 0 u ∧
+    fderiv ℝ (fderiv ℝ V) z v u = fderiv ℝ (fderiv ℝ f) 0 v u := by
+  intro V
+  let y := GaussianPrimary.offset z d
+  let L := (d:ℝ)⁻¹ • ContinuousLinearMap.id ℝ X
+  have dy (x : X) : HasFDerivAt y L x := ((hasFDerivAt_id x).sub_const z).const_smul _
+  have yz : y z = 0 := by simp [y,GaussianPrimary.offset]
+  have read : fderiv ℝ V = fun x => (d:ℝ) • fderiv ℝ f (y x) := by
+    funext x
+    have h : HasFDerivAt V ((d:ℝ)^2 • (fderiv ℝ f (y x)).comp L) x :=
+      (((smooth.differentiable (by simp) (y x)).hasFDerivAt.comp x (dy x)).const_smul _)
+    rw [h.fderiv]
+    ext w : 1
+    simp only [L,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.id_apply,map_smul,smul_smul,pow_two,mul_assoc,
+      mul_inv_cancel₀ d.property.ne',mul_one]
+  have dr := (smooth.fderiv_right (m:=∞) (by simp)).differentiable (by simp) (y z)
+  refine ⟨by change (d:ℝ)^2 • f (y z) = _; rw [yz],by rw [read,yz] <;> rfl,?_⟩
+  have extra : HasFDerivAt (fun x => (d:ℝ) • fderiv ℝ f (y x))
+      ((d:ℝ) • (fderiv ℝ (fderiv ℝ f) (y z)).comp L) z :=
+    (dr.hasFDerivAt.comp z (dy z)).const_smul (d:ℝ)
+  rw [read,extra.fderiv]
+  simp only [L,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.id_apply,Function.comp_apply,yz,map_smul,smul_smul,
+    mul_inv_cancel₀ d.property.ne',one_smul]
+
+private theorem registered_core_trig (t : StrongDual ℝ X) (P Q : X → Y)
+    (sp : ContDiff ℝ ∞ P) (sq : ContDiff ℝ ∞ Q) (u v : X) :
+    let f := fun y => Real.cos (t y) • P y - Real.sin (t y) • Q y
+    fderiv ℝ (fderiv ℝ f) 0 v u = fderiv ℝ (fderiv ℝ P) 0 v u -
+      (t v * t u) • P 0 - (t v • fderiv ℝ Q 0 u + t u • fderiv ℝ Q 0 v) := by
+  intro f
+  let c := fun y => Real.cos (t y)
+  let s := fun y => Real.sin (t y)
+  have dc : fderiv ℝ c = fun y => -s y • t := funext fun y => t.hasFDerivAt.cos.fderiv
+  have ds : fderiv ℝ s = fun y => c y • t := funext fun y => t.hasFDerivAt.sin.fderiv
+  have cz : c 0 = 1 := by simp [c]
+  have sz : s 0 = 0 := by simp [s]
+  have cc : fderiv ℝ (fderiv ℝ c) 0 v u = -(t v * t u) := by
+    have h : HasFDerivAt s t 0 := by
+      simpa [s] using (t.hasFDerivAt (x:=0)).sin
+    rw [dc,(h.neg.smul_const t).fderiv]
+    simp
+  have ss : fderiv ℝ (fderiv ℝ s) 0 v u = 0 := by
+    have h : HasFDerivAt c 0 0 := by
+      simpa [c] using (t.hasFDerivAt (x:=0)).cos
+    rw [ds,(h.smul_const t).fderiv]
+    simp
+  let a := fun y => c y • P y
+  let b := fun y => s y • Q y
+  have sa : ContDiff ℝ ∞ a := t.contDiff.cos.smul sp
+  have sb : ContDiff ℝ ∞ b := t.contDiff.sin.smul sq
+  have read : fderiv ℝ f = fderiv ℝ a - fderiv ℝ b :=
+    funext fun x => fderiv_sub (sa.differentiable (by simp) x) (sb.differentiable (by simp) x)
+  rw [read,fderiv_sub ((sa.fderiv_right (m:=∞) (by simp)).differentiable (by simp) 0)
+    ((sb.fderiv_right (m:=∞) (by simp)).differentiable (by simp) 0),
+    ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply]
+  unfold a b
+  rw [registered_core_smul c P 0 u v t.contDiff.cos sp,
+    registered_core_smul s Q 0 u v t.contDiff.sin sq,cc,ss,dc,ds,cz,sz]
+  simp [sub_eq_add_neg]
+
+def registeredCoreProfile {site : Site} (T : FixedGaussianMaterial site) (im : Bool) (y : X) : Y :=
+  GaussianPrimary.envelope y • (if im then T.imagShape y else T.realShape y)
+
+theorem registered_core_acceleration {site : Site} (T : FixedGaussianMaterial site) (u v : X) :
+    let P := registeredCoreProfile T false
+    let Q := registeredCoreProfile T true
+    let z := T.center
+    let t := (T.width:ℝ)⁻¹ • T.frequency
+    fderiv ℝ (fderiv ℝ T.nativeReal) z v u = fderiv ℝ (fderiv ℝ P) 0 v u -
+      (t v * t u) • P 0 - (t v • fderiv ℝ Q 0 u + t u • fderiv ℝ Q 0 v) := by
+  intro P Q z t
+  have sp : ContDiff ℝ ∞ P :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.cosine_regular)
+  have sq : ContDiff ℝ ∞ Q :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.sine_regular)
+  let f := fun y => Real.cos (t y) • P y - Real.sin (t y) • Q y
+  have sf : ContDiff ℝ ∞ f := (t.contDiff.cos.smul sp).sub (t.contDiff.sin.smul sq)
+  have read : T.nativeReal = fun x => (T.width:ℝ)^2 • f (GaussianPrimary.offset z T.width x) := by
+    funext x
+    have eq : t (GaussianPrimary.offset z T.width x) =
+        GaussianPrimary.phase T.frequency z x / (T.width:ℝ)^2 := by
+      simp only [t,GaussianPrimary.offset,GaussianPrimary.phase,ContinuousLinearMap.smul_apply,
+        map_smul,smul_eq_mul]
+      field_simp [T.width.property.ne'] <;> ring
+    rw [show T.nativeReal x = _ from (GaussianPrimary.position_rotation T.frequency T.realShape
+      T.imagShape z T.width x).1]
+    simp only [f,eq,P,Q,registeredCoreProfile,GaussianPrimary.positionAmplitude,
+      Bool.false_eq_true,if_true,if_false]
+    module
+  rw [read]
+  exact (registered_core_scale f sf z u v T.width).2.2.trans (registered_core_trig t P Q sp sq u v)
+
+#print axioms registered_core_acceleration
+
+/-- The core radius is absent from this obstruction. Even a rigid motion
+on an arbitrarily small neighborhood must pay the second profile jet. -/
+theorem registered_rigid_shape_test {site : Site} (T : FixedGaussianMaterial site)
+    (N : ℕ) (grade : 1 ≤ N) (live : T.cutoff 0 ≠ 0) (K : Y →L[ℝ] Y) (u : X) :
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let z := T.center
+    let d := (T.width:ℝ)
+    let S := registeredTransitionShape T N
+    let k := T.frequency u
+    let P := registeredCoreProfile T false
+    T.nativeReal =ᶠ[𝓝 z] (fun y => T.nativeReal z + K (F y - F z)) →
+    k^2 * ‖P 0‖ ≤ d^2 * (S*‖u‖*‖u‖ + ‖K (fderiv ℝ (fderiv ℝ F) z u u)‖) +
+      2*d*|k|*(S*‖u‖) := by
+  intro F z d S k P germ
+  let Q := registeredCoreProfile T true
+  let Z := GaussianPrimary.offset z d '' T.body
+  have center : z ∈ T.body := ⟨0,subset_tsupport _ live,by simp [z]⟩
+  have zero : (0:X) ∈ Z := ⟨z,center,by simp [GaussianPrimary.offset]⟩
+  have offset : ContDiff ℝ ∞ (GaussianPrimary.offset z d) :=
+    (contDiff_id.sub contDiff_const).const_smul _
+  have compact : IsCompact Z :=
+    (primaryCutoffBody_compact T.cutoff T.compact T.center T.width).image offset.continuous
+  have sp : ContDiff ℝ ∞ P :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.cosine_regular)
+  have sq : ContDiff ℝ ∞ Q :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.sine_regular)
+  let one : Pos := ⟨1,one_pos⟩
+  have lp : ForcingJet (N+1) one univ Z P S :=
+    (registered_window_jet (N+1) one Z univ P compact isOpen_univ
+      (subset_univ _) sp.contDiffOn).1.increase (le_max_left _ _)
+  have lq : ForcingJet (N+1) one univ Z Q S :=
+    (registered_window_jet (N+1) one Z univ Q compact isOpen_univ
+      (subset_univ _) sq.contDiffOn).1.increase (le_max_right _ _)
+  have dp : ‖fderiv ℝ (fderiv ℝ P) 0‖ ≤ S := by
+    have h := lp.budget.2.2 2 (by omega) 0 zero
+    rw [← norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_one] at h
+    simpa [one] using h
+  have dq : ‖fderiv ℝ Q 0‖ ≤ S := by
+    simpa [one,norm_iteratedFDeriv_one] using
+      lq.budget.2.2 1 (by omega) 0 zero
+  have sf : ContDiffOn ℝ ∞ F T.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas T.spatialSite.maximal)).contDiffOn
+  have nh := T.chart.open_target.mem_nhds (T.target center)
+  have first : fderiv ℝ T.nativeReal =ᶠ[𝓝 z] (fun y => K.comp (fderiv ℝ F y)) := by
+    filter_upwards [germ.fderiv (𝕜:=ℝ),nh] with y hy mem
+    have df := (sf.contDiffAt (T.chart.open_target.mem_nhds mem)).differentiableAt (by simp)
+    exact hy.trans ((K.hasFDerivAt.comp y (df.hasFDerivAt.sub_const (F z))).const_add _).fderiv
+  let H := K (fderiv ℝ (fderiv ℝ F) z u u)
+  have second : fderiv ℝ (fderiv ℝ T.nativeReal) z u u = H := by
+    have dr := ((sf.fderiv_of_isOpen T.chart.open_target (m:=∞) (by simp)).contDiffAt
+      nh).differentiableAt (by simp)
+    let post := (ContinuousLinearMap.compL ℝ X Y Y) K
+    rw [first.fderiv_eq]
+    change fderiv ℝ (post ∘ fderiv ℝ F) z u u = H
+    rw [(post.hasFDerivAt.comp z dr.hasFDerivAt).fderiv]
+    rfl
+  let A := fderiv ℝ (fderiv ℝ P) 0 u u
+  let B := fderiv ℝ Q 0 u
+  have ha : ‖A‖ ≤ S*‖u‖*‖u‖ := by
+    let J := fderiv ℝ (fderiv ℝ P) 0
+    exact ((J u).le_opNorm u).trans (mul_le_mul_of_nonneg_right
+      ((J.le_opNorm u).trans (mul_le_mul_of_nonneg_right dp (norm_nonneg _))) (norm_nonneg _))
+  have hb : ‖B‖ ≤ S*‖u‖ := ((fderiv ℝ Q 0).le_opNorm u).trans
+    (mul_le_mul_of_nonneg_right dq (norm_nonneg _))
+  have row : H = A - (d⁻¹*k * (d⁻¹*k)) • P 0 - ((d⁻¹*k) • B + (d⁻¹*k) • B) :=
+    second.symm.trans (registered_core_acceleration T u u)
+  have dn : d ≠ 0 := T.width.property.ne'
+  have eq : k^2 • P 0 = d^2 • (A - H) - (2*d*k) • B := by
+    rw [row]
+    have h : d^2 * (d⁻¹*k * (d⁻¹*k)) = k^2 := by field_simp [dn] <;> ring
+    have g : d^2 * (d⁻¹*k) = d*k := by field_simp [dn] <;> ring
+    simp only [smul_sub,smul_add,smul_smul,h,g]
+    module
+  calc
+    _ = ‖k^2 • P 0‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
+    _ ≤ ‖d^2 • (A-H)‖ + ‖(2*d*k) • B‖ := by rw [eq]; exact norm_sub_le _ _
+    _ ≤ _ := by
+      rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,
+        abs_of_nonneg (sq_nonneg _),abs_mul,abs_of_pos (mul_pos (by norm_num : (0:ℝ)<2) T.width.property)]
+      exact add_le_add (mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add ha le_rfl))
+        (sq_nonneg _)) (mul_le_mul_of_nonneg_left hb
+          (mul_nonneg (mul_nonneg (by norm_num) T.width.property.le) (abs_nonneg _)))
+
+#print axioms registered_rigid_shape_test
+
+/-- Correct only the tangential part of the acceleration. The original
+normal acceleration, including the rapid carrier term, survives. -/
+def registeredCoreBend (J D : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y) : X →L[ℝ] X →L[ℝ] Y :=
+  let R := freeGramRightInverse J
+  ((ContinuousLinearMap.compL ℝ X Y Y) (R.comp D.adjoint)).comp H +
+    ((ContinuousLinearMap.compL ℝ X Y Y) (R.comp J.adjoint)).comp E
+
+theorem registered_core_bend (J D : X →L[ℝ] Y) (H E : X →L[ℝ] X →L[ℝ] Y)
+    (inj : Function.Injective J) (u v w : X) :
+    let C := registeredCoreBend J D H E
+    inner ℝ (H v u) (D w) + inner ℝ (J w) (E v u - C v u) = 0 := by
+  intro C
+  let R := freeGramRightInverse J
+  have recover (x : X) : J.adjoint (R x) = x :=
+    DFunLike.congr_fun (freeGramRightInverse_spec J inj) x
+  have read : C v u = R (D.adjoint (H v u)) + R (J.adjoint (E v u)) := rfl
+  have pair (x : X) : inner ℝ (J w) (R x) = inner ℝ x w := by
+    rw [real_inner_comm,← J.adjoint_inner_left,recover]
+  rw [read,inner_sub_right,inner_add_right,pair,pair,D.adjoint_inner_left,
+    J.adjoint_inner_left,real_inner_comm (J w) (E v u)]
+  ring
+
+private theorem registered_core_quadratic (C : X →L[ℝ] X →L[ℝ] Y)
+    (sym : ∀ u v, C u v = C v u) :
+    let f := fun y => (-1/2:ℝ) • C y y
+    ContDiff ℝ ∞ f ∧ f 0 = 0 ∧ fderiv ℝ f 0 = 0 ∧
+    ∀ u v, fderiv ℝ (fderiv ℝ f) 0 v u = -C v u := by
+  intro f
+  have reg : ContDiff ℝ ∞ f := (C.contDiff.clm_apply contDiff_id).const_smul _
+  have row (x u : X) : fderiv ℝ f x u = -C x u := by
+    have dc := (C.hasFDerivAt (x:=x)).differentiableAt
+    have h : DifferentiableAt ℝ (fun y => C y y) x := dc.clm_apply differentiableAt_id
+    unfold f
+    rw [(h.hasFDerivAt.const_smul (-1/2:ℝ)).fderiv,ContinuousLinearMap.smul_apply,
+      fderiv_clm_apply dc differentiableAt_id]
+    simp [C.hasFDerivAt.fderiv,sym u x] <;> module
+  refine ⟨reg,by simp [f],?_,?_⟩
+  · ext u : 1
+    simp [row]
+  intro u v
+  have read : fderiv ℝ f = fun y => -C y := funext fun x => ContinuousLinearMap.ext (row x)
+  rw [read,((C.hasFDerivAt (x:=0)).neg).fderiv] <;> rfl
+
+set_option maxHeartbeats 5800000 in
+theorem registered_core_material {site : Site} (B : FixedGaussianMaterial site)
+    (live : B.cutoff 0 ≠ 0) (C : X →L[ℝ] X →L[ℝ] Y)
+    (sym : ∀ u v, C u v = C v u) :
+    let f := fun y => (-1/2:ℝ) • C y y
+    let g := fun y => GaussianPrimary.envelope y * B.cutoff y * (B.cutoff 0)⁻¹
+    let Z := GaussianPrimary.offset B.center B.width '' B.body
+    ∃ T : FixedGaussianMaterial site,
+      T.source = B.source ∧ T.center = B.center ∧ T.width = B.width ∧
+      T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
+      registeredCoreProfile T false = registeredCoreProfile B false + (fun y => g y • f y) ∧
+      registeredCoreProfile T true = registeredCoreProfile B true ∧
+      T.nativeReal B.center = B.nativeReal B.center ∧ T.nativeImag B.center = B.nativeImag B.center ∧
+      fderiv ℝ T.nativeReal B.center = fderiv ℝ B.nativeReal B.center ∧
+      fderiv ℝ T.nativeImag B.center = fderiv ℝ B.nativeImag B.center ∧
+      (∀ u v, fderiv ℝ (fderiv ℝ T.nativeReal) B.center v u =
+        fderiv ℝ (fderiv ℝ B.nativeReal) B.center v u - C v u) ∧
+      ∀ N : ℕ, registeredTransitionShape T N ≤ registeredTransitionShape B N +
+        registeredWindowCost (N+1) ⟨1,one_pos⟩ Z (fun y => g y • f y) := by
+  intro f g Z
+  obtain ⟨sf,fz,df,dd⟩ := registered_core_quadratic C sym
+  let T : FixedGaussianMaterial site := {B with
+    cosine := B.cosine + (B.cutoff 0)⁻¹ • f
+    cosine_regular := B.cosine_regular.add (sf.const_smul _)}
+  have sg : ContDiff ℝ ∞ g :=
+    (GaussianPrimary.envelope_smooth.mul B.regular).mul contDiff_const
+  have gz : g 0 = 1 := by simp [g,GaussianPrimary.envelope,live]
+  let P := registeredCoreProfile B false
+  let A := fun y => g y • f y
+  have sp : ContDiff ℝ ∞ P :=
+    GaussianPrimary.envelope_smooth.smul (B.regular.smul B.cosine_regular)
+  have sa : ContDiff ℝ ∞ A := sg.smul sf
+  have re : registeredCoreProfile T false = P + A := by
+    funext y
+    simp only [P,A,T,g,registeredCoreProfile,FixedGaussianMaterial.realShape,
+      Bool.false_eq_true,if_false,Pi.add_apply,Pi.smul_apply,smul_add,smul_smul,mul_assoc]
+  have im : registeredCoreProfile T true = registeredCoreProfile B true := rfl
+  have fv : f 0 = 0 := fz
+  have fd : fderiv ℝ f 0 = 0 := df
+  have val : T.realShape 0 = B.realShape 0 := by
+    change B.cutoff 0 • (B.cosine 0 + (B.cutoff 0)⁻¹ • f 0) = _
+    rw [fv,smul_zero,add_zero] <;> rfl
+  have der : fderiv ℝ T.realShape 0 = fderiv ℝ B.realShape 0 := by
+    have cp := B.cosine_regular.differentiable (by simp) (0:X)
+    have cf := sf.differentiable (by simp) (0:X)
+    have cut := B.regular.differentiable (by simp) (0:X)
+    change fderiv ℝ (fun y => B.cutoff y • (B.cosine y + (B.cutoff 0)⁻¹ • f y)) 0 =
+      fderiv ℝ (fun y => B.cutoff y • B.cosine y) 0
+    rw [fderiv_fun_smul cut (cp.add (cf.const_smul _)),fderiv_fun_smul cut cp,
+      (cp.hasFDerivAt.add (cf.hasFDerivAt.const_smul (B.cutoff 0)⁻¹)).fderiv,fv,fd]
+    simp
+  have vel (u : X) :
+      fderiv ℝ T.nativeReal B.center u = fderiv ℝ B.nativeReal B.center u ∧
+      fderiv ℝ T.nativeImag B.center u = fderiv ℝ B.nativeImag B.center u := by
+    have pos (U : FixedGaussianMaterial site) :=
+      GaussianPrimary.position_derivatives U.frequency U.realShape U.imagShape U.width.property.ne'
+        U.center 0 u ((U.regular.smul U.cosine_regular).differentiable (by simp) 0)
+        ((U.regular.smul U.sine_regular).differentiable (by simp) 0)
+    have a := pos T
+    have b := pos B
+    simp only [smul_zero,add_zero,GaussianPrimary.realRow,GaussianPrimary.imagRow,
+      GaussianPrimary.envelopeRow] at a b
+    rw [der,val] at a
+    exact ⟨a.1.trans b.1.symm,a.2.trans b.2.symm⟩
+  refine ⟨T,rfl,rfl,rfl,rfl,rfl,rfl,re,im,?_,?_,ContinuousLinearMap.ext (fun u => (vel u).1),
+    ContinuousLinearMap.ext (fun u => (vel u).2),?_,?_⟩
+  · change GaussianPrimary.realPosition B.frequency T.realShape B.imagShape B.center B.width B.center = _
+    unfold FixedGaussianMaterial.nativeReal
+    simp only [GaussianPrimary.realPosition,GaussianPrimary.positionAmplitude,
+      GaussianPrimary.offset,sub_self,smul_zero,val]
+  · change GaussianPrimary.imagPosition B.frequency T.realShape B.imagShape B.center B.width B.center = _
+    unfold FixedGaussianMaterial.nativeImag
+    simp only [GaussianPrimary.imagPosition,GaussianPrimary.positionAmplitude,
+      GaussianPrimary.offset,sub_self,smul_zero,val]
+  · intro u v
+    have acc : fderiv ℝ (fderiv ℝ A) 0 v u = -C v u := by
+      rw [show fderiv ℝ (fderiv ℝ A) 0 v u = _ from registered_core_smul g f 0 u v sg sf,
+        gz,one_smul,fv,fd]
+      simpa using dd u v
+    have sum : fderiv ℝ (P + A) = fderiv ℝ P + fderiv ℝ A := funext fun y =>
+      fderiv_add (sp.differentiable (by simp) y) (sa.differentiable (by simp) y)
+    have h := registered_core_acceleration T u v
+    have j := registered_core_acceleration B u v
+    dsimp only at h j
+    rw [re,im,sum,fderiv_add ((sp.fderiv_right (m:=∞) (by simp)).differentiable (by simp) 0)
+      ((sa.fderiv_right (m:=∞) (by simp)).differentiable (by simp) 0),
+      ContinuousLinearMap.add_apply,ContinuousLinearMap.add_apply,acc,Pi.add_apply,
+      show A 0 = 0 by simp [A,fv],add_zero] at h
+    change fderiv ℝ (fderiv ℝ T.nativeReal) T.center v u = _
+    rw [h,j]
+    change _ = (fderiv ℝ (fderiv ℝ P) 0 v u - _ - _) - _
+    dsimp only [T,P] <;> abel
+  intro N
+  let ell : Pos := ⟨1,one_pos⟩
+  have so : ContDiff ℝ ∞ (GaussianPrimary.offset B.center B.width) :=
+    (contDiff_id.sub contDiff_const).const_smul _
+  have compact : IsCompact Z :=
+    (primaryCutoffBody_compact B.cutoff B.compact B.center B.width).image so.continuous
+  have base := (registered_window_jet (N+1) ell Z univ P compact isOpen_univ
+    (subset_univ _) sp.contDiffOn).1
+  have extra := (registered_window_jet (N+1) ell Z univ A compact isOpen_univ
+    (subset_univ _) sa.contDiffOn).1
+  have plus := ForcingJet.add isOpen_univ (subset_univ Z) base extra
+  have cap := (registered_window_jet (N+1) ell Z univ (P+A) compact isOpen_univ
+    (subset_univ _) (sp.add sa).contDiffOn).2 _ plus
+  change max (registeredWindowCost (N+1) ell Z (registeredCoreProfile T false))
+    (registeredWindowCost (N+1) ell Z (registeredCoreProfile T true)) ≤ _
+  rw [re,im]
+  exact max_le (cap.trans (add_le_add (le_max_left _ _) le_rfl))
+    ((le_max_right _ _).trans (le_add_of_nonneg_right extra.budget.2.1))
+
+#print axioms registered_core_material
+
+private theorem registered_core_projection {site : Site} (T : FixedGaussianMaterial site)
+    (live : T.cutoff 0 ≠ 0) :
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let z := T.center
+    let J := fderiv ℝ F z
+    let V := T.nativeReal
+    (∀ u v, inner ℝ (J u) (fderiv ℝ V z v) = 0) →
+    (∀ u v w, inner ℝ (fderiv ℝ (fderiv ℝ F) z v u) (fderiv ℝ V z w) +
+      inner ℝ (J w) (fderiv ℝ (fderiv ℝ V) z v u) = 0) →
+    ∀ (δ : Pos) (u w : X), ForcingJet 1 δ T.chart.target {z}
+      (T.spatialSite.sourceProjection site.reference site.σ u w) 0 := by
+  intro F z J V norm₀ norm₁ δ u w
+  have inside : z ∈ T.body := ⟨0,subset_tsupport _ live,by simp [z]⟩
+  have mem : z ∈ T.chart.target := T.target inside
+  have op := T.chart.open_target
+  have reg : ContDiffOn ℝ ∞ F T.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas T.spatialSite.maximal)).contDiffOn
+  have sv : ContDiff ℝ ∞ V := T.spatialSite.local_smooth.1
+  have sr := reg.fderiv_of_isOpen op (m:=∞) (by simp)
+  have sd := sv.fderiv_right (m:=∞) (by simp)
+  let pair := fun (a b y : X) => inner ℝ (fderiv ℝ F y a) (fderiv ℝ V y b)
+  have good (a b) : ContDiffOn ℝ ∞ (pair a b) T.chart.target :=
+    (sr.clm_apply contDiffOn_const).inner ℝ (sd.contDiffOn.clm_apply contDiffOn_const)
+  have diff (a b v : X) : fderiv ℝ (pair a b) z v =
+      inner ℝ (fderiv ℝ (fderiv ℝ F) z v a) (fderiv ℝ V z b) +
+      inner ℝ (J a) (fderiv ℝ (fderiv ℝ V) z v b) := by
+    have dr := (sr.contDiffAt (op.mem_nhds mem)).differentiableAt (by simp)
+    have dv := sd.differentiable (by simp) z
+    unfold pair
+    rw [fderiv_inner_apply ℝ (dr.clm_apply (differentiableAt_const a))
+        (dv.clm_apply (differentiableAt_const b)),
+      fderiv_clm_apply dr (differentiableAt_const a),fderiv_clm_apply dv (differentiableAt_const b)]
+    simp [J,add_comm]
+  have sub := singleton_subset_iff.mpr mem
+  have paired : ForcingJet 1 δ T.chart.target {z} (pair u w + pair w u) 0 := by
+    have sm := (good u w).add (good w u)
+    refine ⟨sm,sm.of_le (by simp),le_rfl,?_⟩
+    intro k hk x hx
+    rw [mem_singleton_iff.mp hx]
+    have atZero (a b : X) : pair a b z = 0 := norm₀ a b
+    have first : fderiv ℝ (pair u w + pair w u) z = 0 := by
+      ext v : 1
+      rw [fderiv_add (((good u w).contDiffAt (op.mem_nhds mem)).differentiableAt (by simp))
+        (((good w u).contDiffAt (op.mem_nhds mem)).differentiableAt (by simp)),
+        ContinuousLinearMap.add_apply,diff,diff,ContinuousLinearMap.zero_apply]
+      linear_combination norm₁ u v w + norm₁ w v u
+    interval_cases k
+    · simp [norm_iteratedFDeriv_zero,atZero]
+    · simp [norm_iteratedFDeriv_one,first]
+  have bill := ForcingJet.scale op sub site.σ⁻¹ paired
+  rw [mul_zero] at bill
+  apply ForcingJet.congr op sub bill
+  intro y hy
+  rw [primaryGaussianProjection_metric T.spatialSite site.reference site.smooth site.σ y u w hy]
+  have df := (reg.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)
+  have eq := (increments_inducedMetric_hasDerivAt F V y u w df (sv.differentiable (by simp) y)).deriv
+  change incrementsCoordinateMetricVariation F V y u w = _ at eq
+  change site.σ⁻¹ * incrementsCoordinateMetricVariation F V y u w = _
+  rw [eq,real_inner_comm (fderiv ℝ V y u) (fderiv ℝ F y w)] <;> rfl
+
+set_option maxHeartbeats 5800000 in
+/-- A correction in a single positive carrier. The price is measured on
+the original normalized body. The zero forcing bill is at the center. -/
+theorem registered_core_repair {site : Site} (B : FixedGaussianMaterial site)
+    (live : B.cutoff 0 ≠ 0) :
+    let z := B.center
+    let F := site.reference ∘ (B.chart.symm : X → M)
+    let J := fderiv ℝ F z
+    let D := fderiv ℝ B.nativeReal z
+    let H := fderiv ℝ (fderiv ℝ F) z
+    let E := fderiv ℝ (fderiv ℝ B.nativeReal) z
+    let C := registeredCoreBend J D H E
+    let g := fun y => GaussianPrimary.envelope y * B.cutoff y * (B.cutoff 0)⁻¹
+    let Z := GaussianPrimary.offset z B.width '' B.body
+    Function.Injective J → (∀ u v, inner ℝ (J u) (D v) = 0) →
+    ∃ T : FixedGaussianMaterial site,
+      T.source = B.source ∧ T.center = z ∧ T.width = B.width ∧
+      T.frequency = B.frequency ∧ T.cutoff = B.cutoff ∧ T.body = B.body ∧
+      T.nativeReal z = B.nativeReal z ∧ T.nativeImag z = B.nativeImag z ∧
+      fderiv ℝ T.nativeReal z = D ∧ fderiv ℝ T.nativeImag z = fderiv ℝ B.nativeImag z ∧
+      (∀ N : ℕ, registeredTransitionShape T N ≤ registeredTransitionShape B N +
+        registeredWindowCost (N+1) ⟨1,one_pos⟩ Z (fun y => g y • ((-1/2:ℝ) • C y y))) ∧
+      ∀ (δ : Pos) (u w : X), ForcingJet 1 δ T.chart.target {z}
+        (T.spatialSite.sourceProjection site.reference site.σ u w) 0 := by
+  intro z F J D H E C g Z inj normal
+  have mem : z ∈ B.body := ⟨0,subset_tsupport _ live,by simp [z]⟩
+  have sf : ContDiffOn ℝ ∞ F B.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas B.spatialSite.maximal)).contDiffOn
+  have h : ∀ u v, H u v = H v u :=
+    ((sf.contDiffAt (B.chart.open_target.mem_nhds (B.target mem))).isSymmSndFDerivAt (by simp)).eq
+  have sv : ContDiff ℝ ∞ B.nativeReal := B.spatialSite.local_smooth.1
+  have e : ∀ u v, E u v = E v u :=
+    ((sv.contDiffAt (x:=z)).isSymmSndFDerivAt (by simp)).eq
+  have sym : ∀ u v, C u v = C v u := by
+    intro u v
+    let R := freeGramRightInverse J
+    change R (D.adjoint (H u v)) + R (J.adjoint (E u v)) =
+      R (D.adjoint (H v u)) + R (J.adjoint (E v u))
+    rw [h u v,e u v]
+  obtain ⟨T,home,center,width,frequency,cut,body,_,_,vr,vi,dr,di,dd,price⟩ :=
+    registered_core_material B live C sym
+  refine ⟨T,home,center,width,frequency,cut,body,vr,vi,dr,di,price,?_⟩
+  have chart : T.chart = B.chart := by rw [FixedGaussianMaterial.chart,home] <;> rfl
+  have ready := registered_core_projection T (by rw [cut]; exact live)
+  dsimp only at ready
+  rw [chart,center,dr] at ready
+  intro δ u w
+  rw [chart]
+  refine ready normal ?_ δ u w
+  intro a b c
+  rw [dd a b]
+  exact registered_core_bend J D H E inj a b c
+
+#print axioms registered_core_repair
+
+variable {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+      (laws (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R)
+
+set_option maxHeartbeats 12000000 in
+/-- The old masked atom takes the correction with no rapid carrier Hessian
+in its normalized profile surcharge. -/
+theorem ReachedGaussianPartition.registered_core_atom
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j : Fin atoms.count)
+    {weight α : ℝ} (ha : 0 < α)
+    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
+      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α) :
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let θ := atoms.point j
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let B := plan.selected (d:ℝ) good z active θ
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let T := B.masked mask sm
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let J := fderiv ℝ F z
+    let D := fderiv ℝ T.nativeReal z
+    let H₀ := fderiv ℝ (fderiv ℝ F) z
+    let g := fun y => GaussianPrimary.envelope y * T.cutoff y * (mask z)⁻¹
+    let Z := GaussianPrimary.offset z d '' T.body
+    mask z ≠ 0 →
+    ∃ U : FixedGaussianMaterial site,
+      U.source = T.source ∧ U.center = z ∧ U.width = d ∧
+      U.frequency = T.frequency ∧ U.cutoff = T.cutoff ∧ U.body = T.body ∧
+      U.nativeReal z = T.nativeReal z ∧ U.nativeImag z = T.nativeImag z ∧
+      fderiv ℝ U.nativeReal z = D ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
+      (∀ N : ℕ, registeredTransitionShape U N ≤ registeredTransitionShape T N +
+        registeredWindowCost (N+1) ⟨1,one_pos⟩ Z (fun y =>
+          g y • ((-1/2:ℝ) • freeGramRightInverse J (D.adjoint (H₀ y y))))) ∧
+      ∀ (δ : Pos) (u w : X), ForcingJet 1 δ U.chart.target {z}
+        (U.spatialSite.sourceProjection site.reference site.σ u w) 0 := by
+  intro G d Q plan θ good active B mask sm T F J D H₀ g Z nonzero
+  let A := R i.val
+  let field := A.packet.original a
+  let pt := (z,field.offset z + A.packet.samplingRadius • (A.packet.key a θ).val)
+  let N := fun k => field.angular.realGround k pt
+  let mark := (G.menu a).mark θ ((d:ℝ),z)
+  let χ := A.ground.cut
+  let ρ := Q.radius a d
+  have cut : B.cutoff = (fun y => χ (ρ • y)) := rfl
+  have atCenter : T.cutoff 0 = mask z := by
+    change mask (z+(d:ℝ) • (0:X)) * B.cutoff 0 = mask z
+    simp only [cut,smul_zero,add_zero,show χ 0 = 1 from A.ground.unitCut _ (by simp),mul_one]
+  have liveCut : T.cutoff 0 ≠ 0 := by rw [atCenter]; exact nonzero
+  have live : pt ∈ field.angular.guard := A.packet.phasePoint_mem a θ z (A.subset hz)
+  have gate : A.ground.gate z = 1 := (A.ground.plateau z (subset_closure hz)).eq_of_nhds
+  have rc : mark.realCoeff 0 = N 0 := by
+    change A.ground.gate z • N 0 = N 0
+    rw [gate,one_smul]
+  have ic : mark.imagCoeff 0 = N 1 := by
+    change A.ground.gate z • N 1 = N 1
+    rw [gate,one_smul]
+  let c := registeredGroundCarrier mark χ ρ d z false
+  let s := registeredGroundCarrier mark χ ρ d z true
+  have real : B.nativeReal = registeredMovingPosition c (-s) z (mark.realCoeff 0) (mark.imagCoeff 0) 0 := by
+    unfold FixedGaussianMaterial.nativeReal FixedGaussianMaterial.realShape FixedGaussianMaterial.imagShape
+    rw [cut]
+    exact (registered_moving_frozen mark χ (G.menu a).coordinate ρ d z).1
+  have pos : T.spatialSite.localReal = (fun y => mask y • (c y • N 0 + (-s y) • N 1)) := by
+    funext y
+    change T.nativeReal y = _
+    rw [show T.nativeReal y = _ from (B.masked_positions mask sm y).1,real,rc,ic]
+    simp [registeredMovingPosition]
+  have inj : Function.Injective J := by
+    intro u v eq
+    have bound : α * ‖u-v‖ ≤ ‖((site.scale:ℝ)⁻¹ • J) (u-v)‖ := floor.2 _
+    rw [ContinuousLinearMap.smul_apply,map_sub,eq,sub_self,smul_zero,norm_zero] at bound
+    by_contra ne
+    exact (mul_pos ha (norm_pos_iff.mpr (sub_ne_zero.mpr ne))).not_ge bound
+  have sv : ContDiff ℝ ∞ T.nativeReal := T.spatialSite.local_smooth.1
+  have orthogonal (l k y : X) : inner ℝ (J l) (fderiv ℝ T.nativeReal y k) = 0 := by
+    let L := J l
+    have orth (m : Fin 2) : inner ℝ L (N m) = 0 :=
+      (Submodule.mem_orthogonal _ _).mp (field.angular.realGround_shape m live).2 _ ⟨l,rfl⟩
+    have off : (fun y => inner ℝ L (T.nativeReal y)) = (fun _ => (0:ℝ)) := by
+      funext y
+      change inner ℝ L (T.spatialSite.localReal y) = 0
+      rw [pos]
+      simp [real_inner_smul_right,inner_add_right,orth]
+    have diff := sv.differentiable (by simp) y
+    have null : fderiv ℝ (fun t => inner ℝ L (T.nativeReal t)) y k = 0 := by rw [off]; simp
+    rw [fderiv_inner_apply ℝ (differentiableAt_const L) diff] at null
+    simpa [L] using null
+  let E := fderiv ℝ (fderiv ℝ T.nativeReal) z
+  have acc (y : X) : J.adjoint (E y y) = 0 := by
+    apply (inner_self_eq_zero (𝕜:=ℝ)).mp
+    rw [J.adjoint_inner_left,real_inner_comm]
+    let l := J.adjoint (E y y)
+    have off : (fun t => inner ℝ (J l) (fderiv ℝ T.nativeReal t y)) =
+        (fun _ => (0:ℝ)) := funext (orthogonal l y)
+    have dr := (sv.fderiv_right (m:=∞) (by simp)).differentiable (by simp) z
+    have null : fderiv ℝ (fun t => inner ℝ (J l) (fderiv ℝ T.nativeReal t y)) z y = 0 := by
+      rw [off]; simp
+    rw [fderiv_inner_apply ℝ (differentiableAt_const (J l)) (dr.clm_apply (differentiableAt_const y)),
+      fderiv_clm_apply dr (differentiableAt_const y)] at null
+    simpa [l,E] using null
+  obtain ⟨U,home,center,width,frequency,cutoff,body,vr,vi,dr,di,price,bill⟩ :=
+    registered_core_repair T liveCut inj (fun u v => orthogonal u v z)
+  refine ⟨U,home,center,width,frequency,cutoff,body,vr,vi,dr,di,?_,bill⟩
+  intro N
+  have correction : (fun y => (GaussianPrimary.envelope y * T.cutoff y * (T.cutoff 0)⁻¹) •
+      ((-1/2:ℝ) • registeredCoreBend J D H₀ E y y)) =
+      (fun y => g y • ((-1/2:ℝ) • freeGramRightInverse J (D.adjoint (H₀ y y)))) := by
+    funext y
+    have eq : registeredCoreBend J D H₀ E y y = freeGramRightInverse J (D.adjoint (H₀ y y)) := by
+      change freeGramRightInverse J (D.adjoint (H₀ y y)) + freeGramRightInverse J (J.adjoint (E y y)) = _
+      rw [acc,map_zero,add_zero]
+    rw [eq,atCenter] <;> rfl
+  rw [← correction]
+  exact price N
+
+#print axioms ReachedGaussianPartition.registered_core_atom
+
+end RegisteredCoreCost
 end TransitionPrice
 
 
