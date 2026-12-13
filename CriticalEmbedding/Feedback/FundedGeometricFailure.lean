@@ -1,7 +1,10 @@
+import CriticalEmbedding.Feedback.FundedMetricProjection
 import CriticalEmbedding.Feedback.ElectionCosts
 import CriticalEmbedding.Feedback.FundedOwnerPositions
-import CriticalEmbedding.Feedback.FundedNormalEscape
+import CriticalEmbedding.Feedback.FundedMetricEscape
 import CriticalEmbedding.Feedback.FundedInverseSelection
+import CriticalEmbedding.Feedback.FundedFirstPrices
+import CriticalEmbedding.Feedback.FundedSlopeSelection
 
 noncomputable section
 namespace CriticalEmbedding.Convergence
@@ -65,7 +68,8 @@ def FundedDifferentialViolation (site : MixedPhysicalSite Key idx n M) {cnt : �
 
 /-- An actual blocked execution with both solves on the same rooms.
 The two zeroth order movement tests have been discharged. -/
-def FundedGeometricFailure
+def FundedGeometricFailureAt
+    (booked : ℕ → (ℕ → ℕ → ℝ) → Prop)
     (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
   let geometry := spatialObservedPriceGeometry ag
@@ -142,6 +146,23 @@ def FundedGeometricFailure
           (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
         let owner := fun l : ↥rooms ↦ ag.nativeCharts c s (chart l)
         ∃ (N : ∀ l, NormalMeanChart S q site.reference (owner l) σ) (means : ↥rooms → QuarticMeanField n M),
+          (∃ J₀ : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J₀ ∧
+            ∃ high : ℕ → ℕ → ℝ, (∀ m₀ d, 0 ≤ high m₀ d) ∧
+            booked J₀ high ∧ ∃ fullPrice : ↥rooms → ℝ,
+            μ * (1 + ∑ l, |fullPrice l|)^(J₀+1) < 1 ∧ ∀ l,
+              FundedShapeLow (N l).domain (site.obs (chart l)) μ
+                (nativeReferenceMap ag c s Fstar (chart l))
+                (nativeReferenceMap ag c s site.reference (chart l)) ∧
+              FundedShapeComparison J₀ (N l).domain μ (p.width*p.amplitude^(blocks.block r).ε)
+                (nativeReferenceMap ag c s Fstar (chart l))
+                (nativeReferenceMap ag c s site.reference (chart l))
+                (fullPrice l) (high (blocks.block r).grade J₀) ∧
+              FundedObservedFirstPrice (site.obs (chart l)) (N l).domain α L μ (fullPrice l)
+                (high (blocks.block r).grade J₀) (nativeReferenceMap ag c s Fstar (chart l))
+                (nativeReferenceMap ag c s site.reference (chart l)) ∧
+              FundedWeightedShape J₀ (site.obs (chart l)) (N l).domain α L μ
+                (high (blocks.block r).grade J₀) (nativeReferenceMap ag c s site.reference (chart l)) ∧
+              FundedStableRoom site g j rowBound (chart l) (N l)) ∧
           (∀ l, (N l).support = owner l '' tsupport (part l) ∧ (N l).stress = j ∧
             (∀ x ∈ (N l).domain, ‖(N l).row x‖ ≤ rowBound) ∧ tsupport (means l).field ⊆ tsupport (part l)) ∧
           let cnt := Fintype.card ↥rooms
@@ -176,33 +197,59 @@ def FundedGeometricFailure
               FundedMeasuredMotion site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r) ∧
               ∀ (hα : 0 < α) (price : ℝ≥0),
                 t ≤ (fundedEscapeLimit ag m P (plan.seed r) L α hα price:ℝ) →
-                FundedNormalEscape site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r) price)
+                FundedNormalEscape site chart part N placed kernelCheck r m (P.β+P.η) (plan.seed r) price ∧
+                FundedShapeEscape (fundedShapePrice j rowBound) site chart part N placed kernelCheck
+                  r m (P.β+P.η) (plan.seed r) price ∧
+                (FundedMetricReceipt q ag g j rowBound r m (plan.seed r) t (target:ℝ) →
+                  FundedMetricEscape j site r m (plan.seed r) chart part N g rowBound (P.β+P.η) price))
+
+def FundedGeometricFailure
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin) : Prop :=
+  FundedGeometricFailureAt (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
+    rowBound origin (fun _ _ ↦ True) plan blocks r t target tag src
 
 /-- The first room solves the demand, the second solves the negative Gram
 of that very answer. All row data are retained, including their germs. -/
-theorem SelectedGridFailureWithInverse.actual_differential_violation
+theorem SelectedGridFailureWithRows.actual_priced_violation
+    (booked : ℕ → (ℕ → ℕ → ℝ) → Prop)
+    (rowsAt : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
+    (readRows : ∀ Fstar s μ, rowsAt Fstar s μ guard rowBound →
+      ∃ J₀ : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J₀ ∧
+      ∃ high : ℕ → ℕ → ℝ, (∀ m₀ d, 0 ≤ high m₀ d) ∧ booked J₀ high ∧
+        Endpoint.FundedPowerRows ag j q J₀ high Fstar s μ guard rowBound)
     (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
     (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
-    (failed : SelectedGridFailureWithInverse (q:=q) j dual basis ag collar g h7 heightMap chord gap
-      L α guard hg rowBound origin plan blocks r t target tag src)
+    (failed : SelectedGridFailureWithRows (q:=q) j dual basis ag collar g h7 heightMap chord gap
+      L α guard hg rowBound origin plan blocks r t target tag src rowsAt)
     {k : ℕ} (bought : FundedAllMeansPaid (n:=n) r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r))
     (reserve : fundedOwnerPrice ag j r rowBound ≤ (k:ℝ))
     (hk : 1 ≤ k)
     (cut : t ≤ (fundedFourthValueLimit rowBound ‖integerFeedbackStressRead j‖ (plan.seed r):ℝ)) :
-    FundedGeometricFailure (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
-      rowBound origin plan blocks r t target tag src := by
-  unfold FundedGeometricFailure
+    FundedGeometricFailureAt (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
+      rowBound origin booked plan blocks r t target tag src := by
+  unfold FundedGeometricFailureAt
   classical
   intro geometry grade rates sampling book K fee depth windows
-  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
+  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,entryRows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
     gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh⟩ := failed
   let c := origin blocks h Fstar s μ
-  obtain ⟨rooms,chart,part,total,inside,atRoom⟩ :=
-    rows.at_reached_sites (κ:=Key) blocks g smooth hμ hμ₁ hg
+  have buffer := physicalUniformThreshold_buffer ag blocks.block budget guard hg r p.positive
+    (small.trans (finiteExitCap_le_uniform ag blocks budget guard hg r)) p.width_pos p.width_le_one
+  obtain ⟨J₀,prepaid,high,nn,early,power⟩ := readRows Fstar s μ entryRows
+  have rows := power.toInverse prepaid nn
+  obtain ⟨rooms,chart,fullPrice,cheap,installed⟩ := power
+  obtain ⟨part,total,inside,atRoom⟩ :=
+    installed.at_reached_priced_sites (κ:=Key) blocks g smooth hμ hμ₁ hg
   let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
   let owner := fun l : ↥rooms ↦ ag.nativeCharts c s (chart l)
   have per (l : ↥rooms) : ∃ model : NormalMeanChart S q site.reference (owner l) site.σ,
+      (FundedShapeLow model.domain (site.obs (chart l)) μ
+        (nativeReferenceMap ag c s Fstar (chart l)) (nativeReferenceMap ag c s site.reference (chart l)) ∧
+      FundedShapeComparison J₀ model.domain μ (p.width*p.amplitude^(blocks.block r).ε)
+        (nativeReferenceMap ag c s Fstar (chart l)) (nativeReferenceMap ag c s site.reference (chart l))
+        (fullPrice l) (high (blocks.block r).grade J₀)) ∧
       model.support = owner l '' tsupport (part l) ∧ model.stress = j ∧
       model.support ⊆ site.obs (chart l) ∧
       (∀ x ∈ model.domain, ‖model.row x‖ ≤ rowBound ∧
@@ -211,14 +258,35 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
         ‖fderiv ℝ (fun y ↦ metricKernelProjection
           (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (model.row y)) x‖ ≤ rowBound ∧
         ∀ h v, v ∈ (model.row x).ker → ‖fderiv ℝ model.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖) := by
-    obtain ⟨old,_,_,mapped,stress,_,_,move⟩ := atRoom c r l
-    obtain ⟨model,_,supp,_,stress',_,_,seen,price⟩ := move hs budget p small low.le (sampling r) windows
-    exact ⟨model,supp.trans mapped,stress'.trans stress,seen,price⟩
-  choose physical info using per
+    obtain ⟨old,_,_,mapped,stress,_,_,normal,_,move⟩ := atRoom c r J₀ l
+    obtain ⟨model,domain,supp,_,stress',_,_,seen,lowJet,jetPrice,_,price⟩ := move hs budget p small low.le (sampling r) windows
+    refine ⟨model,⟨lowJet,buffer.1,buffer.2.1,?_,jetPrice⟩,supp.trans mapped,stress'.trans stress,seen,price⟩
+    rw [domain]
+    exact normal
+  choose physical saved using per
+  have info := fun l ↦ (saved l).2
   let N := fun l : ↥rooms ↦ (physical l).fundedOrthogonal
   have inverse (l : ↥rooms) (x : X) (hx : x ∈ (N l).domain) :
       ‖metricRowRightInverse ((N l).metric x) ((N l).row x)‖ ≤ rowBound :=
     ((info l).2.2.2 x hx).2.1
+  have observedFirst (l : ↥rooms) :
+      FundedObservedFirstPrice (site.obs (chart l)) (N l).domain α L μ (fullPrice l)
+        (high (blocks.block r).grade J₀) (nativeReferenceMap ag c s Fstar (chart l))
+        (nativeReferenceMap ag c s site.reference (chart l)) := by
+    intro ha x hx hz
+    have one : 1 ≤ J₀ := (Nat.succ_le_succ (Nat.zero_le _)).trans prepaid
+    have baseline := (saved l).1.1
+    have updated := (saved l).1.2
+    obtain ⟨df,dg,value,j₁,slots⟩ := correction.funded_observed_shape
+      blocks smooth hμ hμ₁ hs (sampling r) windows (chart l) (N l).openDomain (N l).inside
+      ha one baseline updated x hx hz
+    exact ⟨df,dg,value,FundedShapeComparison.undivided l updated baseline (N l).openDomain hx hz hμ one cheap,j₁,
+      fun hL ↦ funded_first_price_unscale hμ ha hL (funded_room_sqrt_price hμ one cheap l) _ x j₁,
+      slots⟩
+  have stable (l : ↥rooms) : FundedStableRoom site g j rowBound (chart l) (N l) :=
+    funded_stable_room site g j rowBound (chart l) (N l) (info l).2.2.1 (info l).2.1
+      (fun y hy ↦ ⟨((info l).2.2.2 y hy).2.2.1,inverse l y hy⟩)
+      (fun y hy ↦ ((info l).2.2.2 y hy).2.2.2.1) (fun _ ↦ rfl)
   have valid (l : ↥rooms) : owner l ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (ag.smoothChart (chart l)) (c (chart l)) s
   have regular (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) :
@@ -265,6 +333,9 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
     gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,
+    ⟨J₀,prepaid,high,nn,early,fullPrice,cheap,fun l ↦
+      ⟨(saved l).1.1,(saved l).1.2,observedFirst l,
+        FundedObservedFirstPrice.power_bound l (observedFirst l) hμ hμ₁ (nn _ _) cheap,stable l⟩⟩,
     fun l ↦ ⟨(info l).1,(info l).2.1,fun x hx ↦ ((info l).2.2.2 x hx).1,(first l).1⟩,
     test,?_,fun _ _ ↦ rfl,fun l x hx ↦ ((info l).2.2.2 x hx).2.2.2,
     first,returned,second,?_,contact,?_,?_,?_⟩
@@ -303,7 +374,7 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
       have seed : 1 ≤ ((plan.seed r).mean 0).coefficient := by
         exact (show (1:ℝ≥0) ≤ (k:ℝ≥0) by exact_mod_cast hk).trans (bought.2.2.2 0)
       have unit : 1 ≤ (((plan.seed r).mean 0).coefficient:ℝ) := by exact_mod_cast seed
-      exact funded_normal_escape_of_measured j dual basis site r (grade r) (plan.inverse r)
+      have normal := funded_normal_escape_of_measured j dual basis site r (grade r) (plan.inverse r)
         (plan.seed r) chart part N means returned hα jet receipt.2.1 receipt.1 rfl inside
         (fun l ↦ (info l).1) (fun l ↦ (info l).2.2.1) (fun l ↦ (info l).2.1)
         (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) inverse (bought.fourth_unit hk)
@@ -312,6 +383,25 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
           (sampling r) windows a z hz).1)
         enough (fun a ↦ regular (site.chart a) (nativeChart_mem_maximalAtlas
           (ag.smoothChart a) (c a) s)) P first second residual measured
+      have slots := funded_shape_escape_of_normal j dual basis site r (grade r) (plan.inverse r)
+        (plan.seed r) chart part N hα jet receipt.2.1 rfl dim (correction.native_source hs).2.1
+        total inside (fun l ↦ (info l).1) (fun l ↦ (info l).2.1)
+        (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) inverse (bought.fourth_unit hk)
+        unit price (small.trans (tight.trans cutoff))
+        (fun a ↦ regular (site.chart a) (nativeChart_mem_maximalAtlas
+          (ag.smoothChart a) (c a) s)) P residual normal
+      refine ⟨normal,slots,?_⟩
+      intro paidMetric
+      have here : FundedMetricReceipt q ag g j rowBound r (grade r) (plan.seed r)
+          site.amplitude (target:ℝ) :=
+        ⟨paidMetric.1,small.trans (tight.trans paidMetric.2.1),
+          paidMetric.2.2.1,paidMetric.2.2.2.1,small.trans (tight.trans paidMetric.2.2.2.2)⟩
+      exact funded_metric_escape_of_actual j dual basis site r (grade r) (plan.inverse r)
+        (plan.seed r) chart part N g hα price dim (correction.native_source hs).2.1 jet rfl
+        obstruction total inside (fun l ↦ (info l).1) (fun l ↦ (info l).2.2.1)
+        (fun l ↦ (info l).2.1) (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) inverse regular
+        (fun a z hz ↦ (correction.funded_native_tangent_data blocks smooth hμ hμ₁ hs
+          (sampling r) windows a z hz).1) enough here (small.trans (tight.trans cutoff))
     have single := test.combine dim (correction.native_source hs).2.1 part owner N total inside valid
       (fun l ↦ (info l).1)
     have reduced := FundedPlacementTest.failed (q:=q) single j dual basis phase wave r (grade r)
@@ -339,6 +429,26 @@ theorem SelectedGridFailureWithInverse.actual_differential_violation
       (fun l ↦ (info l).1) (fun l ↦ (info l).2.2.1) (fun l ↦ (info l).2.1)
       (fun l y hy ↦ ((info l).2.2.2 y hy).2.2.1) (bought.fourth_unit hk) quote rfl second totalFourth
     exact Or.inr (Or.inr ⟨lost,witness,velocity,motion velocity⟩)
+
+#print axioms SelectedGridFailureWithRows.actual_priced_violation
+
+theorem SelectedGridFailureWithInverse.actual_differential_violation
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
+    (failed : SelectedGridFailureWithInverse (q:=q) j dual basis ag collar g h7 heightMap chord gap
+      L α guard hg rowBound origin plan blocks r t target tag src)
+    {k : ℕ} (bought : FundedAllMeansPaid (n:=n) r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r))
+    (reserve : fundedOwnerPrice ag j r rowBound ≤ (k:ℝ))
+    (hk : 1 ≤ k)
+    (cut : t ≤ (fundedFourthValueLimit rowBound ‖integerFeedbackStressRead j‖ (plan.seed r):ℝ)) :
+    FundedGeometricFailure (q:=q) j dual basis ag collar g h7 heightMap chord gap L α guard hg
+      rowBound origin plan blocks r t target tag src := by
+  refine SelectedGridFailureWithRows.actual_priced_violation (q:=q) j dual basis ag collar
+    g h7 heightMap chord gap L α guard hg rowBound origin (fun _ _ ↦ True)
+    (Endpoint.FundedRightInverseRows ag j q) ?_ plan blocks r t target tag src failed bought reserve hk cut
+  intro Fstar s μ purchased
+  obtain ⟨J₀,prepaid,high,nn,normal⟩ := purchased
+  exact ⟨J₀,prepaid,high,nn,trivial,normal⟩
 
 #print axioms SelectedGridFailureWithInverse.actual_differential_violation
 

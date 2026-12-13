@@ -6,6 +6,7 @@ import CriticalEmbedding.Feedback.FinePrimarySlots
 import CriticalEmbedding.Feedback.FineAngularCells
 import CriticalEmbedding.Feedback.FineAngularTable
 import CriticalEmbedding.Feedback.FinePrimaryPayment
+import CriticalEmbedding.Feedback.FinePaidLattice
 import CriticalEmbedding.Feedback.WavelengthSelection
 
 noncomputable section
@@ -885,10 +886,19 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_hermite_grid_with (det
     exact ⟨(stressFine k B I s j z).1 p,(stressFine k B I s j z).2.1 p⟩
   refine registered_fine_position_plan detailed positionFine
     (fun k B I s j z => (stressFine k B I s j z).2.2.1) ?_
+  refine registered_fine_entry_plan detailed ?_
+  intro fineEntry
+  let restricted (k : ℕ) (B I s j z : ℝ) : Pos :=
+    ⟨min (limitFine k B I s j z:ℝ) (fineEntry k B I s j z:ℝ),
+      lt_min (limitFine k B I s j z).property (fineEntry k B I s j z).property⟩
+  have earlier (k : ℕ) (B I s j z : ℝ) :
+      (restricted k B I s j z:ℝ) ≤ (fourthCap k B I s j z:ℝ) :=
+    (min_le_left (limitFine k B I s j z:ℝ) (fineEntry k B I s j z:ℝ)).trans
+      (prior k B I s j z)
   obtain ⟨W,limit,limited,dominates,accepted⟩ :=
-    purchase K hK charges requests budgetAt limitFine
+    purchase K hK charges requests budgetAt restricted
   refine ⟨W,limit,fun k B I s j z =>
-    (limited k B I s j z).trans (prior k B I s j z),dominates,?_⟩
+    (limited k B I s j z).trans (earlier k B I s j z),dominates,?_⟩
   intro upperBound hUpper
   obtain ⟨mc,hmc,allow,respond⟩:=accepted upperBound hUpper
   refine ⟨mc,hmc,allow,?_⟩
@@ -903,11 +913,17 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_hermite_grid_with (det
   refine ⟨caps,capBounds,atZero,same,successor,reference,failed,?_⟩
   intro stage state k h
 
-  obtain ⟨cap,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩:=actual
+  obtain ⟨both,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩:=actual
+  change h ≤ min
+    (limitFine k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ)
+    (fineEntry k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ) at both
+  have cap := both.trans (min_le_left _ _)
+  have extra := both.trans (min_le_right _ _)
   obtain ⟨_,_,_,under,solve⟩ := stressFine stage (rowCost stage) (inverseCost stage)
     (slow stage) (joint stage) (integralPrice stage)
   have counted := countPaid stage h state.positive (cap.trans (under.trans (min_le_right _ _)))
-  refine ⟨cap.trans (under.trans (min_le_left _ _)),ready,paidHere,charged,entered,spend,
+  refine ⟨RegisteredSourceFields.mk detailed (cap.trans (under.trans (min_le_left _ _)))
+      extra,ready,paidHere,charged,entered,spend,
     price,sourceHere,integral,?_⟩
   intro phase wave par order fee site t own baseWidth
   obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
@@ -992,6 +1008,45 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_hermite_grid_motion
   exact CriticalEmbedding.Endpoint.original_metric_hermite_grid_with true g dimension absent
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_hermite_grid_motion
+
+section RegisteredFineEntryPayment
+open GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
+open CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 36000
+set_option synthInstance.maxSize 4096
+
+/-- Use the motion branch only after both price tables and the position
+prices have been fixed. Its extra failure receipt pays for the velocity
+and the weighted joint estimate at exactly the same amplitude. -/
+theorem registered_fine_entry_from_plan
+    {L : Type*} [Fintype L] [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    (geometry : MixedPriceGeometry atlas)
+    (parAt : ∀ k, PhysicalFeedbackParameters n k) (hn : 0 < n)
+    (grade : ℕ → ℕ) (tags : ℕ) (slots : ℕ → ℕ) (dim : ℕ) (power : Pos)
+    (costs : ℕ → NativeGridSeedCosts)
+    (quoteAt : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
+    (position : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ)
+    (fourthCap : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos)
+    {deliver : (ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos) → Prop}
+    (plan : RegisteredFineEntryPlan true deliver) :
+    ∃ entry : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos, deliver entry ∧
+      ∀ (k : ℕ) (B I s j z h : ℝ), 0 < h →
+        RegisteredSourceFields true (h ≤ (fourthCap k B I s j z:ℝ))
+          (h ≤ (entry k B I s j z:ℝ)) →
+        RegisteredFineQuotePaid geometry (parAt k) (grade k) tags (slots k) dim power
+          (costs k) (quoteAt k B I s j z) (position k B I s j z) h := by
+  choose entry spec using fun (k : ℕ) (B I s j z : ℝ) =>
+    registered_fine_entry_quote geometry (parAt k) hn (grade k) tags (slots k) dim power
+      (costs k) (quoteAt k B I s j z) (position k B I s j z) (fourthCap k B I s j z)
+  refine ⟨entry,plan entry,?_⟩
+  intro k B I s j z h hp ticket
+  exact (spec k B I s j z).2 h hp ticket.2
+
+#print axioms registered_fine_entry_from_plan
+
+end RegisteredFineEntryPayment
 
 set_option maxHeartbeats 210000000 in
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields

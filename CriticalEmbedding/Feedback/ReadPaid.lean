@@ -656,6 +656,25 @@ theorem registered_fine_position_plan (detailed : Bool)
 
 #print axioms registered_fine_position_plan
 
+/-- In the motion branch the caller may restrict the amplitude after
+seeing the position prices but before any state is selected. -/
+abbrev RegisteredFineEntryPlan (detailed : Bool)
+    (deliver : (ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos) → Prop) : Prop :=
+  match detailed with
+  | false => deliver (fun _ _ _ _ _ _ => ⟨1,one_pos⟩)
+  | true => ∀ entry : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos, deliver entry
+
+#print axioms RegisteredFineEntryPlan
+
+theorem registered_fine_entry_plan (detailed : Bool)
+    {deliver : (ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos) → Prop}
+    (ready : ∀ entry, deliver entry) : RegisteredFineEntryPlan detailed deliver := by
+  cases detailed
+  · exact ready (fun _ _ _ _ _ _ => ⟨1,one_pos⟩)
+  · exact ready
+
+#print axioms registered_fine_entry_plan
+
 set_option maxHeartbeats 210000000 in
 /-- The selected one-band grid pays for all mixed supports. The inverse
 rates, kernels and angular threshold are fixed before the failed stage. -/
@@ -792,6 +811,7 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionGridWith
       (fourthCap : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → {v : ℝ // 0 < v}),
     RegisteredFinePlan n retainGrid fun fineErr fineFee fineProfile =>
     RegisteredFinePositionPlan detailed fun finePosition =>
+    RegisteredFineEntryPlan detailed fun fineEntry =>
     ∃ (W : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ)
       (limit : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → {v : ℝ // 0 < v}),
     (∀ k B K slow joint higher, (limit k B K slow joint higher:ℝ) ≤ (fourthCap k B K slow joint higher:ℝ)) ∧
@@ -827,7 +847,9 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionGridWith
     let k := stage
     let h := state.amplitude
 
-    h ≤ (fourthCap k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ) ∧
+    RegisteredSourceFields detailed
+      (h ≤ (fourthCap k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ))
+      (h ≤ (fineEntry k (rowCost k) (inverseCost k) (slow k) (joint k) (integralPrice k):ℝ)) ∧
 
     h ≤ (cutoff k (rowCost k) (inverseCost k) (integralPrice k):ℝ) ∧
     RegisteredTailCharges.Paid (parAt k) (p k) (N k+q k+5) (trunc k) (material k) (degrees k)

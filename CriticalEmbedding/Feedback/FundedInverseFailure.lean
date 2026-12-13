@@ -23,6 +23,74 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 /-- The funded partition is fixed before the centers and the old chart
 before the state. The block cap pays the width of the actual smoothing
 pair, so the comparison in every material window has the original row bound. -/
+theorem FundedRightInverseRows.at_reached_normal_sites
+    {ag : BufferedScalarAtlas idx n M} {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {F : M → Y} {s : {v : ℝ // 0 < v}} {μ guard rowBound : ℝ}
+    (funded : FundedRightInverseRows ag j q F s μ guard rowBound)
+    (blocks : PhysicalTransferBlocks ag) (g : Reference.Draft.Metric n M)
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (hg : 0 < guard)
+    {κ : Type*} [DecidableEq κ] :
+    ∃ J : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J ∧
+    ∃ high : ℕ → ℕ → ℝ, (∀ m N, 0 ≤ high m N) ∧
+    ∃ (rooms : Finset M) (chart : ↥rooms → idx) (fullPrice : ↥rooms → ℝ)
+      (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)),
+      μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1 ∧ (∀ x : M, ∑ l, part l x = 1) ∧
+      (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
+      ∀ (c : idx → X) (r NOrd : ℕ) (l : ↥rooms),
+        let i := chart l
+        let ep := ag.nativeCharts c s i
+        let f₀ := nativeReferenceMap ag c s F i
+        ∃ (old : NormalMeanChart S q F ep ((s:ℝ)*μ))
+          (ef : X → CriticalEmbedding.E q →L[ℝ] Y)
+          (gainF : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q),
+          old.support = ep '' tsupport (part l) ∧ old.stress = j ∧
+          old.frame = (fun z ↦ (ef z).comp (gainF z)) ∧
+          old.row = physicalMaterialShapeRow j μ f₀ ef gainF ∧
+          Installation.TerminalSampledShape.NativeFundedFullNormalRoomJet J old.domain μ f₀ (fullPrice l) ∧
+          ∀ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (p : PhysicalIterationState (n:=n) (M:=M)),
+            p.amplitude ≤ finiteExitCap ag blocks budget guard hg r → ‖p.low ag c s‖ ≤ guard →
+            ∀ (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag κ),
+            let site := reachedMixedPhysicalSite ag blocks c s hs g F smooth μ hμ hμ₁ r sampling p windows
+            let fbar := nativeReferenceMap ag c s site.reference i
+            let moved := carrierTransportedFrame f₀ fbar ef
+            ∃ upd : NormalMeanChart S q site.reference ep ((s:ℝ)*μ),
+              upd.domain = old.domain ∧ upd.support = old.support ∧ upd.metric = old.metric ∧
+              upd.stress = old.stress ∧ upd.frame = (fun z ↦ (moved z).comp (gainF z)) ∧
+              upd.row = physicalMaterialShapeRow j μ fbar moved gainF ∧
+              upd.support ⊆ site.obs i ∧
+              FundedShapeLow upd.domain (site.obs i) μ f₀ fbar ∧
+              (∀ x ∈ upd.domain, ∀ d ≤ NOrd,
+                (p.width*p.amplitude^(blocks.block r).ε)^(d-1) *
+                  ‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • (fbar-f₀))) x‖ ≤
+                    high (blocks.block r).grade NOrd) ∧
+              ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ rowBound ∧
+                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 ∧
+                ‖fderiv ℝ (fun y ↦ metricKernelProjection
+                  (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ rowBound ∧
+                ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖ := by
+  obtain ⟨J,order,high,nn,rooms,chart,fullPrice,cheap,part,total,inside,updates⟩ := funded
+  refine ⟨J,order,high,nn,rooms,chart,fullPrice,part,cheap,total,inside,?_⟩
+  intro c r NOrd l i ep f₀
+  obtain ⟨old,ef,gainF,support,stress,frame,row,normal,move⟩ :=
+    updates (blocks.block r).grade NOrd c l
+  refine ⟨old,ef,gainF,support,stress,frame,row,normal,?_⟩
+  intro hs budget p entry low sampling windows site
+  let b := p.width*p.amplitude^(blocks.block r).ε
+  have width := physicalUniformThreshold_buffer ag blocks.block budget guard hg r p.positive
+    (entry.trans (finiteExitCap_le_uniform ag blocks budget guard hg r)) p.width_pos p.width_le_one
+  let σ := (s:ℝ)*μ
+  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  have placement : site.reference = physicalSourceComparison ag s (blocks.block r) g F μ p :=
+    (physicalMixedSite_sourceComparison ag windows.geometry c s hs (blocks.block r) g F smooth μ hμ hμ₁
+      r sampling.β sampling.beta_pos.le sampling.fine_width p windows.phase windows.wavelength).1
+  rw [placement]
+  exact move p low b width.1 width.2.1 width.2.2 demand
+
+#print axioms CriticalEmbedding.Endpoint.FundedRightInverseRows.at_reached_normal_sites
+
+/-- The funded partition is fixed before the centers and the old chart
+before the state. The block cap pays the width of the actual smoothing
+pair, so the comparison in every material window has the original row bound. -/
 theorem FundedRightInverseRows.at_reached_sites
     {ag : BufferedScalarAtlas idx n M} {j : S ≃ₗ[ℝ] SymmetricSquare X}
     {F : M → Y} {s : {v : ℝ // 0 < v}} {μ guard rowBound : ℝ}
@@ -59,22 +127,16 @@ theorem FundedRightInverseRows.at_reached_sites
                 ‖fderiv ℝ (fun y ↦ metricKernelProjection
                   (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ rowBound ∧
                 ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖ := by
-  obtain ⟨rooms,chart,part,total,inside,updates⟩ := funded
+  obtain ⟨_,_,_,_,rooms,chart,_,part,_,total,inside,updates⟩ :=
+    funded.at_reached_normal_sites (κ:=κ) blocks g smooth hμ hμ₁ hg
   refine ⟨rooms,chart,part,total,inside,?_⟩
   intro c r l i ep f₀
-  obtain ⟨old,ef,gainF,support,stress,frame,row,move⟩ := updates (blocks.block r).grade c l
+  obtain ⟨old,ef,gainF,support,stress,frame,row,_,move⟩ := updates c r 0 l
   refine ⟨old,ef,gainF,support,stress,frame,row,?_⟩
-  intro hs budget p entry low sampling windows site
-  let b := p.width*p.amplitude^(blocks.block r).ε
-  have width := physicalUniformThreshold_buffer ag blocks.block budget guard hg r p.positive
-    (entry.trans (finiteExitCap_le_uniform ag blocks budget guard hg r)) p.width_pos p.width_le_one
-  let σ := (s:ℝ)*μ
-  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
-  have placement : site.reference = physicalSourceComparison ag s (blocks.block r) g F μ p :=
-    (physicalMixedSite_sourceComparison ag windows.geometry c s hs (blocks.block r) g F smooth μ hμ hμ₁
-      r sampling.β sampling.beta_pos.le sampling.fine_width p windows.phase windows.wavelength).1
-  rw [placement]
-  exact move p low b width.1 width.2.1 width.2.2 demand
+  intro hs budget p entry low sampling windows site fbar moved
+  obtain ⟨upd,domain,supp,metric,st,fr,rr,seen,_,_,prices⟩ :=
+    move hs budget p entry low sampling windows
+  exact ⟨upd,domain,supp,metric,st,fr,rr,seen,prices⟩
 
 #print axioms CriticalEmbedding.Endpoint.FundedRightInverseRows.at_reached_sites
 

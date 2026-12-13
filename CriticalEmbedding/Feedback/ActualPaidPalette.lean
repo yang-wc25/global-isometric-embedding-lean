@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.ActualHermiteRenewal
 import CriticalEmbedding.Feedback.ActualGroupedPrimary
 import CriticalEmbedding.Feedback.ActualSlopePrice
 import CriticalEmbedding.Feedback.ActualGridShift
@@ -558,6 +559,8 @@ abbrev RegisteredRadialData.PaletteRoomObstructionWithMeanRows (reserveMean reta
                           scalar par band u (N stage+q stage+5) baseWidth
                           (registeredNodeSignalPrice site quote.«λ» value rp) value
                           (rightFee stage (integralPrice stage)/α) M₀ picked.entry picked.total ∧
+                        E₀.RegisteredRenewedFirst (codim:=criticalDim n-n) R dual basis order step atoms
+                          (p stage) (q stage) (N stage) scalar par picked.total grade rates cost ∧
                          let live := physicalMaterialOverlap (n:=n) M (↥data.indices)*count₀*slots stage
                          let slopeCost := registeredSlopePrice atlas (chosen.block stage).grade (N stage+2)
                            weightL (integralPrice stage) room
@@ -928,28 +931,28 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
     (charged.2.2.1.registered_width.2.2.2 (blockExponent stage) (Or.inl rfl)).1
   have oneV : (v:ℝ) ≤ 1 := charged.2.2.1.registered_width.2.2.1
   have pair : (baseWidth:ℝ) ≤ 2*t := narrow.trans (by change t/128≤2*t; linarith only [hw])
-  have evaluated :
+  have compareFor (fresh : Family) (normal : QuarticMeanField n M)
+      (correction :
+        ∀ o : (↥data.indices),
+          let ob := site.chart o
+          let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+          let original := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
+          let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
+            (registeredSignedMeanScale ((d₀:ℝ)^2) normal).field)
+          ForcingJet (N stage) δ ob.target (site.obs o) (changed - original + strain)
+            (h^(9/8:ℝ))) :
       ∀ o : (↥data.indices),
         let ob := site.chart o
         let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
         let original := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
         let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
           (registeredSignedMeanScale ((d₀:ℝ)^2) normal).field)
-        let residual := fun z => (d₀:ℝ)^2 • ∑ m : Fin ((q stage)+1), ∑ i : ↥E₀.labels,
-          (W₀ m.val).registeredOwnerDifference R E₀ order (p stage) ((q stage)-m.val) scalar
-            par band step i (atoms i) ob z
         let leading := chartTensorField ob site.demand.val - chartTensorField ob
           (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order (p stage) scalar d₀).field)
         (∀ z ∈ site.obs o, ∀ j ≤ observer stage, ∀ a b : CriticalEmbedding.E n,
           Nonempty (QuarticComponentJet (fun y => (leading y-changed y-strain y) a b)
-            z j (h^x) ((2*h^(9/8:ℝ))*(‖a‖*‖b‖)))) ∧
-        ForcingJet (N stage) δ ob.target (site.obs o) (changed - original + strain)
-          (h^(9/8:ℝ)) ∧
-        EqOn (changed - original + strain) residual ob.target ∧
-        ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - original + strain) ob.target)
-          (iteratedFDerivWithin ℝ k residual ob.target) ob.target := by
-    intro o ob changed original strain residual leading
-    refine ⟨?_,old o⟩
+            z j (h^x) ((2*h^(9/8:ℝ))*(‖a‖*‖b‖)))) := by
+    intro o ob changed original strain leading
     intro z hz j hj u₀ v₀
     let packets := fun a : (Σ i : ↥E₀.labels,E₀.chargedGridIndex R i step) =>
       rules a.1 (Fintype.equivFin _ a.2)
@@ -974,9 +977,31 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
     refine registered_fine_reserved_comparison (physical:=physical) (leading:=leading) (original:=original)
       (changed:=changed) (strain:=strain) (width:=δ) ob.open_target (obs hz) hz state.positive
       quarter (Real.sq_sqrt (Real.rpow_nonneg state.positive.le _))
-      (hj.trans high) u₀ v₀ ?_ frozenEstimate.2 (old o).1
+      (hj.trans high) u₀ v₀ ?_ frozenEstimate.2 (correction o)
     rw [originalEq]
     exact frozenEstimate.1
+  have evaluated :
+      ∀ o : (↥data.indices),
+        let ob := site.chart o
+        let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+        let original := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
+        let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
+          (registeredSignedMeanScale ((d₀:ℝ)^2) normal).field)
+        let residual := fun z => (d₀:ℝ)^2 • ∑ m : Fin ((q stage)+1), ∑ i : ↥E₀.labels,
+          (W₀ m.val).registeredOwnerDifference R E₀ order (p stage) ((q stage)-m.val) scalar
+            par band step i (atoms i) ob z
+        let leading := chartTensorField ob site.demand.val - chartTensorField ob
+          (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order (p stage) scalar d₀).field)
+        (∀ z ∈ site.obs o, ∀ j ≤ observer stage, ∀ a b : CriticalEmbedding.E n,
+          Nonempty (QuarticComponentJet (fun y => (leading y-changed y-strain y) a b)
+            z j (h^x) ((2*h^(9/8:ℝ))*(‖a‖*‖b‖)))) ∧
+        ForcingJet (N stage) δ ob.target (site.obs o) (changed - original + strain)
+          (h^(9/8:ℝ)) ∧
+        EqOn (changed - original + strain) residual ob.target ∧
+        ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k (changed - original + strain) ob.target)
+          (iteratedFDerivWithin ℝ k residual ob.target) ob.target := by
+    intro o ob changed original strain residual leading
+    exact ⟨compareFor fresh normal (fun i => (old i).1) o,old o⟩
   refine ⟨?_,?_,?_,fun o => ⟨fun z hz l hl a b =>
     registered_fine_reserved_relax (u:=a) (v:=b) state.positive ((evaluated o).1 z hz l hl a b),
     (evaluated o).2⟩⟩
@@ -1038,35 +1063,63 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
           geometry stage grade (early stage) (registeredPhysicalSeed (det stage)) d power).β := by
       rw [← calibrated stage] <;> rfl
     refine ⟨?_,?_⟩
-    · obtain ⟨c,means,⟨sourcePaid⟩,combined,widthPaid,lossPaid,movePaid,errPaid⟩ :=
-        T.registered_elected_table_sources (codim:=criticalDim n-n) (spatialLoss:=0) R E₀ dual basis
-          phase₁ wave₁ stage grade order (N stage+q stage+5) (q stage) picked.total
-          rates (early stage) (det stage) d power tags (slots stage)
-          reply.mass reply.intensity reply.shape reply.frequency (p stage) J scalar t hw bumps widthSmall
-          count₀ quote.«λ» value M₀ (integralPrice stage) rawBound (γ/2)
-          (highSlow stage (rowCost stage) (inverseCost stage)) rp bank.productMassFee_one (half_pos hγ)
-          (highOne _ _ _) m₀ name (fun i=>(template i).1) fields supp germs (rowCost stage) (inverseCost stage)
-          (radialMaterialJointFee n J r quote.gaussianValue (joint stage)) fee
-          (fun y=>(trace y).2.1) counts exp narrow (by
-            change observer stage+2+1+q stage ≤ N stage+q stage+5
-            omega) fitStage mass (targets order).1
-          (fun i=>(template i).2.1) (fun i=>(template i).2.2.1) (by
-            intro i
-            have jets := (template i).2.2.2.2.2
-            exact ⟨jets.1,fun l hl y hy=>
-              (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ baseWidth.property.le narrow l) (norm_nonneg _)).trans
-                (jets.2 l (hl.trans depthOK) y hy)⟩) (by
-            intro i Z sub a c₁ coeff agrees l
-            have jets := (trace i.val).2.2.2.2 baseWidth (narrow.trans oneV) pair Z sub a c₁ coeff agrees l
-            exact ⟨jets.1, fun m hm => jets.2 m (hm.trans depthOK)⟩) aggregate
-          movement
-      have tight := E₀.registered_elected_mean_two (q:=criticalDim n-n) R dual basis
-        phase₁ wave₁ stage grade order rates
-        (registeredPhysicalAtoms geometry stage grade tags (slots stage) (det stage) d power
-          reply.pre reply.mass reply.intensity reply.shape reply.frequency)
-        lossPaid (E₀.triangleMean R order (p stage) scalar (d₀:ℝ))
-        (registeredSignedMeanScale ((d₀:ℝ)^2) normal) means sourcePaid combined step atoms fresh
-        widthPaid movePaid movement (fun o => (evaluated o).1) (fun _ => (d₀:ℝ)^2)
+    · have reserveFor (T : ReachedGaussianTarget R E₀)
+          (aggregate : ∀ i, WeightedJetBound (N stage+q stage+5) baseWidth (O i) (T.chartRead i) picked.total)
+          (fields : Fin ((q stage)+1) → ↥E₀.labels → QuarticMeanField n M)
+          (supp : ∀ j i, tsupport (fields j i).field ⊆ tsupport (E₀.amplitude R i))
+          (germs : ∀ j, E₀.PlacedMaterialGerms R order 1 0
+            (T.registeredSignedStage R E₀ order j.val).tensorField (fields j)) :
+          let normal := finiteNormalMean Finset.univ (fun j : Fin ((q stage)+1) =>
+            registeredSignedMeanScale ((d₀:ℝ)^j.val) (finiteNormalMean Finset.univ (fields j)))
+          ∀ fresh : Family,
+          (
+            ∀ o : (↥data.indices),
+              let ob := site.chart o
+              let changed := chartTensorField ob (E₀.registeredGridTensor R order step atoms fresh).val
+              let original := chartTensorField ob (E₀.registeredGridTensor R order step atoms frozen).val
+              let strain := chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
+                (registeredSignedMeanScale ((d₀:ℝ)^2) normal).field)
+              ForcingJet (N stage) δ ob.target (site.obs o) (changed - original + strain)
+                (h^(9/8:ℝ))) →
+          let U₁ : MixedPhysicalWeight (ℕ⊕ℕ) n M :=
+            ⟨originalSiteLatticeWeight atoms fresh (fun _ => (d₀:ℝ)^2),sampledPrimaryLabel⟩
+          3 ≤ (cost.meanError 0:ℝ) ∧
+          ∀ (φ : (ℕ⊕ℕ) → M → ℝ) (ω : (ℕ⊕ℕ) → ℝ),
+            Nonempty (MaterialGridMeanData (q:=criticalDim n-n) (registeredMaterialTensor n)
+              dual basis site φ ω stage grade rates (registeredFirstMeanShare cost 2) U₁ U₁ U₁
+              (0:Fin 2).castSucc) := by
+        intro normal fresh correction U₁
+        obtain ⟨c,means,⟨sourcePaid⟩,combined,widthPaid,lossPaid,movePaid,errPaid⟩ :=
+          T.registered_elected_table_sources (codim:=criticalDim n-n) (spatialLoss:=0) R E₀ dual basis
+            phase₁ wave₁ stage grade order (N stage+q stage+5) (q stage) picked.total
+            rates (early stage) (det stage) d power tags (slots stage)
+            reply.mass reply.intensity reply.shape reply.frequency (p stage) J scalar t hw bumps widthSmall
+            count₀ quote.«λ» value M₀ (integralPrice stage) rawBound (γ/2)
+            (highSlow stage (rowCost stage) (inverseCost stage)) rp bank.productMassFee_one (half_pos hγ)
+            (highOne _ _ _) m₀ name (fun i=>(template i).1) fields supp germs (rowCost stage) (inverseCost stage)
+            (radialMaterialJointFee n J r quote.gaussianValue (joint stage)) fee
+            (fun y=>(trace y).2.1) counts exp narrow (by
+              change observer stage+2+1+q stage ≤ N stage+q stage+5
+              omega) fitStage mass (targets order).1
+            (fun i=>(template i).2.1) (fun i=>(template i).2.2.1) (by
+              intro i
+              have jets := (template i).2.2.2.2.2
+              exact ⟨jets.1,fun l hl y hy=>
+                (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ baseWidth.property.le narrow l) (norm_nonneg _)).trans
+                  (jets.2 l (hl.trans depthOK) y hy)⟩) (by
+              intro i Z sub a c₁ coeff agrees l
+              have jets := (trace i.val).2.2.2.2 baseWidth (narrow.trans oneV) pair Z sub a c₁ coeff agrees l
+              exact ⟨jets.1, fun m hm => jets.2 m (hm.trans depthOK)⟩) aggregate
+            movement
+        have tight := E₀.registered_elected_mean_two (q:=criticalDim n-n) R dual basis
+          phase₁ wave₁ stage grade order rates
+          (registeredPhysicalAtoms geometry stage grade tags (slots stage) (det stage) d power
+            reply.pre reply.mass reply.intensity reply.shape reply.frequency)
+          lossPaid (E₀.triangleMean R order (p stage) scalar (d₀:ℝ))
+          (registeredSignedMeanScale ((d₀:ℝ)^2) normal) means sourcePaid combined step atoms fresh
+          widthPaid movePaid movement (compareFor fresh normal correction) (fun _ => (d₀:ℝ)^2)
+        exact ⟨errPaid,tight⟩
+      obtain ⟨errPaid,tight⟩ := reserveFor T aggregate fields supp germs fresh (fun o => (old o).1)
       cases reserveMean with
       | false =>
         exact registered_first_mean_forget_share (q:=criticalDim n-n) (raw:=cost) (portion:=2)
@@ -1119,7 +1172,7 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
         cases retainNormal with
         | false => exact ⟨errPaid,position,tight⟩
         | true =>
-          obtain ⟨_,_,tailEntry,collectTail⟩ := paidHere
+          obtain ⟨_,densityPaid,tailEntry,collectTail⟩ := paidHere
           have reservedAggregate := E₀.registered_masked_old_reserve R order (p stage)
             (N stage+q stage+5) (q stage) (trunc stage) scalar step atoms par prim
             (registeredNodeSignalPrice site quote.«λ» value rp) value (rightFee stage (integralPrice stage)/α)
@@ -1156,7 +1209,52 @@ theorem RegisteredRadialData.actual_palette_room_with_mean_rows (reserveMean ret
                 intro i Z sub a c₁ coeff agrees l
                 have jets := (trace i.val).2.2.2.1 hw Z sub a c₁ coeff agrees l
                 exact ⟨jets.1,fun m hm => jets.2 m (hm.trans qDepth)⟩) bounds solve reservedAggregate
-          refine ⟨errPaid,position,tight,reservedAggregate,shiftWindow,?_⟩
+          have renew : E₀.RegisteredRenewedFirst (codim:=criticalDim n-n) R dual basis order step atoms
+            (p stage) (q stage) (N stage) scalar par picked.total grade rates cost := by
+            have arityPrice (i : ↥E₀.labels) :
+                ‖(nativeMomentEuclidean (fun j => arity i j+1)).toContinuousLinearMap‖ ≤ bigCoord ∧
+                ‖(nativeMomentEuclidean (fun j => arity i j+1)).symm.toContinuousLinearMap‖ ≤ bigCoord := by
+              obtain ⟨a,num,coordPaid,_⟩ := (angles i.val).2
+              have same : arity i = a := by
+                funext j
+                exact Nat.succ.inj (congrFun ((selected i).symm.trans num) j)
+              rw [same]
+              exact coordPaid
+            have roomEq (y : M) : (R y).radius = 32*(v:ℝ) := by
+              rw [(receipts y).1]
+              change t/4=32*(t/128)
+              ring
+            have residualPaid := registered_renewed_residual
+              (site:=site) (owner:=own) (H:=liveCore) (h:=criticalDim n-n)
+              (tensor:=registeredMaterialTensor n) (metric:=registeredStressCoordinateMetric n)
+              (r:=r) par R E₀ order (p stage) (q stage) (N stage) (trunc stage) (material stage)
+              (budget stage).2.2.1 (degrees stage) count₀ scalar (integralPrice stage)
+              quote.«λ» value (bigAngular stage) bigCoord rp M₀ bank.productMassFee_one
+              (hδ.le.trans small) (higher stage) (gap stage).2.2.2.2 v bumps eq roomEq
+              (fun y => (receipts y).2.2.1) (fun i => counts i.val)
+              (fun i => (mass i.val).2.2.1.1) (fun i => (mass i.val).2.2.1.2)
+              (fun i => (mass i.val).1) (fun i => (mass i.val).2.1)
+              (fun i => (trace i.val).2.2.2.1 hw) arity selected (fun i => (angles i.val).1)
+              large.1 (fun i => (arityPrice i).1) (fun i => (arityPrice i).2)
+              rawBound (γ/2) (highSlow stage (rowCost stage) (inverseCost stage)) (demandFee stage)
+              (half_pos hγ) (highOne _ _ _) m₀ name (fun i => (template i).1) picked.total narrow
+              (bands order x band) (slots stage) rules (fun i => (template i).2.1)
+              (fun i => (template i).2.2.1) (fun i => (template i).2.2.2.2.2) force
+              vMean uMean J (fun i => (template i).2.2.2.2.1) ready (le_min_iff.mp densityPaid).2
+            unfold ReachedGaussianPartition.RegisteredRenewedFirst
+            intro x₁ band₁ w₁ d₁ frozen₁ T₁ aggregate₁ fields₁ support₁ germ₁ normal₁ W₁ applied identity₁ U₁ φ ω
+            obtain ⟨budget₁,tight₁⟩ := reserveFor T₁ aggregate₁ fields₁ support₁ germ₁ applied (by
+              intro o ob changed original strain
+              have obs : site.obs o ⊆ ob.target :=
+                nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _
+              exact ForcingJet.congr ob.open_target obs (residualPaid T₁ aggregate₁ o) (identity₁ o))
+            refine ⟨tight₁ φ ω,?_⟩
+            intro V Z
+            obtain ⟨receipt₁⟩ := registered_first_mean_forget_share (q:=criticalDim n-n) (raw:=cost) (portion:=2)
+              (by norm_num <;> exact (by norm_num : (2:ℝ) ≤ 3).trans budget₁) (tight₁ φ ω)
+            exact ⟨⟨receipt₁.count,receipt₁.summands,receipt₁.value,receipt₁.error,receipt₁.movement,receipt₁.remaining,
+              receipt₁.paidPosition,receipt₁.paidError,receipt₁.jets⟩⟩
+          refine ⟨errPaid,position,tight,reservedAggregate,shiftWindow,renew,?_⟩
           intro live slopeCost coeff price₁ lifted
           have buffer := (physicalUniformThreshold_buffer atlas chosen.block caps room positive stage
             state.positive (failed.exit.trans (finiteExitCap_le_uniform atlas chosen caps room positive stage))

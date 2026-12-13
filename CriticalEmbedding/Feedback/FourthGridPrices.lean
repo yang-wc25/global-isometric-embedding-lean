@@ -206,6 +206,76 @@ theorem exists_registered_fourth_grid_prices (h : ℕ)
   exact ⟨(max_le_iff.mp total).1,max_le_iff.mp (max_le_iff.mp total).2⟩
 
 #print axioms exists_registered_fourth_grid_prices
+
+/-- A single coefficient dominates all gains of at least one.
+These operations also apply to the signed fourth remainder. -/
+def RegisteredFourthGrowth (f : ℝ → ℝ) : Prop :=
+  ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ), |f g| ≤ g*C
+
+namespace RegisteredFourthGrowth
+
+theorem fixed (c : ℝ) : RegisteredFourthGrowth (fun _ => c) := fourth_fixed c
+
+theorem left (c : ℝ) {f : ℝ → ℝ} (hf : RegisteredFourthGrowth f) :
+    RegisteredFourthGrowth (fun g => c*f g) := fourth_left c hf
+
+theorem right (c : ℝ) {f : ℝ → ℝ} (hf : RegisteredFourthGrowth f) :
+    RegisteredFourthGrowth (fun g => f g*c) := fourth_right c hf
+
+theorem absolute {f : ℝ → ℝ} (hf : RegisteredFourthGrowth f) :
+    RegisteredFourthGrowth (fun g => |f g|) := fourth_absolute hf
+
+theorem add {f k : ℝ → ℝ} (hf : RegisteredFourthGrowth f) (hk : RegisteredFourthGrowth k) :
+    RegisteredFourthGrowth (fun g => f g+k g) := fourth_add hf hk
+
+theorem sup {f k : ℝ → ℝ} (hf : RegisteredFourthGrowth f) (hk : RegisteredFourthGrowth k) :
+    RegisteredFourthGrowth (fun g => max (f g) (k g)) := fourth_max hf hk
+
+theorem sum {I : Type*} [Fintype I] {f : I → ℝ → ℝ}
+    (hf : ∀ i, RegisteredFourthGrowth (f i)) :
+    RegisteredFourthGrowth (fun g => ∑ i, f i g) := fourth_sum hf
+
+theorem range (k : ℕ) {f : ℕ → ℝ → ℝ} (hf : ∀ i, RegisteredFourthGrowth (f i)) :
+    RegisteredFourthGrowth (fun g => ∑ i ∈ Finset.range k, f i g) := by
+  have same (g) : (∑ i : Fin k, f i.val g) = ∑ i ∈ Finset.range k, f i g :=
+    Fin.sum_univ_eq_sum_range (fun j => f j g) k
+  simpa only [same] using (sum (f:=fun i : Fin k => f i.val) (fun i => hf i.val))
+
+end RegisteredFourthGrowth
+
+private theorem fourth_density_factor {density : ℝ → ℝ} (hd : FourthBound density)
+    (mass K T c : ℝ) :
+    FourthBound (fun g ↦ (1+mass)*(max 1 (mass*density g)*K)*T*c) :=
+  fourth_right c (fourth_right T (fourth_left (1+mass)
+    (fourth_right K (fourth_max (fourth_fixed 1) (fourth_left mass hd)))))
+
+theorem registered_fourth_ground_growth (mass : ℝ) (density : ℝ → ℝ)
+    (joint rate value ν : ℝ) (positive : 0 < rate) (posν : 0 < ν)
+    (test : Fin n) (slot : (CriticalEmbedding.E n × CriticalEmbedding.E n) ⊕
+      Option (CriticalEmbedding.E n)) (J q : ℕ)
+    (hd : ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ), |density g| ≤ g*C) :
+    ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ),
+      |physicalGroundTaylorFee mass (density g) joint rate value ν positive posν test slot J q| ≤ g*C := by
+  change FourthBound (fun g ↦
+    physicalGroundTaylorFee mass (density g) joint rate value ν positive posν test slot J q)
+  dsimp only [physicalGroundTaylorFee]
+  exact fourth_density_factor (density:=density) hd mass _ _ _
+
+theorem registered_fourth_width_growth (mass : ℝ) (density : ℝ → ℝ)
+    (joint rate value : ℝ) (positive : 0 < rate)
+    (test : Fin n) (slot : (CriticalEmbedding.E n × CriticalEmbedding.E n) ⊕
+      Option (CriticalEmbedding.E n)) (J l : ℕ)
+    (hd : ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ), |density g| ≤ g*C) :
+    ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ),
+      |physicalWidthCoefficientFee mass (density g) joint rate value positive test slot J l| ≤ g*C := by
+  change FourthBound (fun g ↦
+    physicalWidthCoefficientFee mass (density g) joint rate value positive test slot J l)
+  dsimp only [physicalWidthCoefficientFee]
+  exact fourth_density_factor (density:=density) hd mass _ _ _
+
+#print axioms registered_fourth_ground_growth
+#print axioms registered_fourth_width_growth
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
