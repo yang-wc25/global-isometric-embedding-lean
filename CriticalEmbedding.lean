@@ -49989,6 +49989,307 @@ theorem registered_joint_compact_tail
 
 end JointAngularPrices
 
+section JointAxisPrice
+
+open Metric GlobalEmbedding.Upgrade Installation.FirstJetClass
+
+abbrev RegisteredGaugeAxis (n : ℕ) :=
+  ℝ × CriticalEmbedding.E n × (CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E n →L[ℝ]
+    CriticalEmbedding.E (criticalDim n)) ×
+    (StrongDual ℝ (CriticalEmbedding.E n) →L[ℝ] CriticalEmbedding.E (criticalDim n))
+
+local notation "JA" => RegisteredGaugeAxis n
+local notation "JH" => CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E (criticalDim n)
+local notation "JZ" => RegisteredGaugeAxis n × RadialGaussianTuple n
+
+/-- Reciprocal of the fixed axis coordinate is used only on its original
+radial interval. The column being read already includes the slope. -/
+def registeredAxisRight (inv : ℝ → ℝ) (q : X) (H : JH)
+    (ξ : StrongDual ℝ X) (N : Y) : StrongDual ℝ X :=
+  let w := inv (ξ q) • q
+  (2:ℝ) • (innerSL ℝ N).comp (H w) - inner ℝ N (H w w) • ξ
+
+theorem registered_axis_right (inv : ℝ → ℝ) (q : X) (H : JH)
+    (ξ b : StrongDual ℝ X) (N : Y) (unit : inv (ξ q) * ξ q = 1)
+    (pair : ∀ u v : X, inner ℝ (H u v) N = (1/2:ℝ) * (ξ u*b v + ξ v*b u)) :
+    registeredAxisRight inv q H ξ N = b := by
+  let w := inv (ξ q) • q
+  have test : ξ w = 1 := by rw [show ξ w = inv (ξ q) * ξ q from map_smul ξ _ _,unit]
+  apply ContinuousLinearMap.ext
+  intro v
+  change 2 * inner ℝ N (H w v) - inner ℝ N (H w w) * ξ v = b v
+  rw [real_inner_comm N (H w v),real_inner_comm N (H w w),pair,pair,test]
+  ring
+
+def registeredAxisParameters (inv : ℝ → ℝ) (p : JZ) : RegisteredGaugeParameters n :=
+  let ξ := p.2.1
+  let lift := p.1.2.2.2
+  let read := registeredAxisRight inv p.1.2.1 p.1.2.2.1 ξ
+  let b := read p.2.2.2.2.1
+  let c := read p.2.2.2.2.2
+  let L := fun t => registeredGaugeSlope ξ t (lift t) (lift ξ)
+  (p.1.1,ξ,p.2.2.1,p.2.2.2.1,lift b,lift c,L b,L c)
+
+set_option maxHeartbeats 4500000 in
+theorem registered_axis_parameters_smooth (inv : ℝ → ℝ) (reg : ContDiff ℝ ∞ inv) :
+    ContDiff ℝ ∞ (registeredAxisParameters (n:=n) inv) := by
+  let ξ := fun p : JZ => p.2.1
+  let q := fun p : JZ => p.1.2.1
+  let H := fun p : JZ => p.1.2.2.1
+  let lift := fun p : JZ => p.1.2.2.2
+  let w := fun p => inv (ξ p (q p)) • q p
+  have sf : ContDiff ℝ ∞ ξ := contDiff_snd.fst
+  have sq : ContDiff ℝ ∞ q := contDiff_fst.snd.fst
+  have sh : ContDiff ℝ ∞ H := contDiff_fst.snd.snd.fst
+  have sl : ContDiff ℝ ∞ lift := contDiff_fst.snd.snd.snd
+  have sw : ContDiff ℝ ∞ w := (reg.comp (sf.clm_apply sq)).smul sq
+  have read (f : JZ → Y) (sm : ContDiff ℝ ∞ f) :
+      ContDiff ℝ ∞ (fun p => registeredAxisRight inv (q p) (H p) (ξ p) (f p)) :=
+    ((((innerSL ℝ).contDiff.comp sm).clm_comp (sh.clm_apply sw)).const_smul (2:ℝ)).sub
+      ((sm.inner ℝ ((sh.clm_apply sw).clm_apply sw)).smul sf)
+  have slope (f : JZ → StrongDual ℝ X) (sm : ContDiff ℝ ∞ f) :
+      ContDiff ℝ ∞ (fun p => registeredGaugeSlope (ξ p) (f p) (lift p (f p)) (lift p (ξ p))) :=
+    ((((ContinuousLinearMap.smulRightL ℝ X Y).contDiff.comp sf).clm_apply (sl.clm_apply sm)).add
+      (((ContinuousLinearMap.smulRightL ℝ X Y).contDiff.comp sm).clm_apply
+        (sl.clm_apply sf))).const_smul (1/2:ℝ)
+  have sb := read _ contDiff_snd.snd.snd.snd.fst
+  have sc := read _ contDiff_snd.snd.snd.snd.snd
+  exact contDiff_fst.fst.prodMk (sf.prodMk (contDiff_snd.snd.fst.prodMk
+    (contDiff_snd.snd.snd.fst.prodMk ((sl.clm_apply sb).prodMk ((sl.clm_apply sc).prodMk
+      ((slope _ sb).prodMk (slope _ sc)))))))
+
+def registeredAxisResponse (inv : ℝ → ℝ) (a : JA) (χ : X → ℝ) (u v : X)
+    (t : RadialGaussianTuple n × X) : ℝ :=
+  registeredJointProfile u v ((registeredAxisParameters inv (a,t.1),χ t.2,fderiv ℝ χ t.2),t.2)
+
+theorem registered_axis_uniform (u v : X) (rate cap mask rad : ℝ) (positive : 0 < rate)
+    (J : ℕ) :
+    ∃ inv : ℝ → ℝ, (∀ s ∈ Icc 1 (1+rad), inv s * s = 1) ∧
+    ∃ fee > 0, ∀ a : JA, ‖a‖ ≤ cap → ∀ χ : X → ℝ,
+      ForcingJet (J+1) ⟨1,one_pos⟩ univ univ χ mask →
+      let f := registeredAxisResponse inv a χ u v
+      ContDiff ℝ ∞ f ∧ ∀ p : RadialGaussianTuple n, ‖p‖ ≤ cap →
+        (∀ y : X, rate*‖y‖^2 ≤ p.2.1 y y) →
+        ∀ y : X, ∀ j ≤ J, ‖iteratedFDeriv ℝ j f (p,y)‖ ≤ fee * Real.exp (-(rate/2)*‖y‖^2) := by
+  obtain ⟨inv,sm,unit⟩ := jointSmoothInverse (K:=Icc 1 (1+rad)) isCompact_Icc
+    (fun hit => by linarith [hit.1])
+  exact ⟨inv,unit,registered_joint_compact_tail _ (registered_axis_parameters_smooth inv sm)
+    u v rate cap mask positive J⟩
+
+
+def registeredAxisLift (T : X →L[ℝ] Y) : StrongDual ℝ X →L[ℝ] Y :=
+  (freeGramRightInverse T).comp (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+
+def registeredAxisAt {site : Site} (i : L) (d : Pos) (q z : X) : JA :=
+  let F := site.reference ∘ ((site.chart i).symm : X → M)
+  ((d:ℝ),q,(site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F z,
+    registeredAxisLift ((site.scale:ℝ)⁻¹ • fderiv ℝ F z))
+
+theorem registered_axis_size {site : Site} (i : L) (d : Pos) (q z : X)
+    {B W α : ℝ} (ha : 0 < α) (small : (d:ℝ) ≤ 1) (bounded : ‖q‖ ≤ B) :
+    let F := site.reference ∘ ((site.chart i).symm : X → M)
+    (site.scale:ℝ)⁻¹ • fderiv ℝ F z ∈ firstJets W α →
+    ‖(site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F z‖ ≤ max 1 W →
+    ‖registeredAxisAt (site:=site) i d q z‖ ≤ max 1 (max B (max (max 1 W) α⁻¹)) := by
+  intro F floor hess
+  have low : ‖(d:ℝ)‖ ≤ 1 := by rwa [Real.norm_eq_abs,abs_of_pos d.property]
+  refine max_le_max low (max_le_max bounded (max_le_max hess ?_))
+  apply ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr ha.le)
+  intro b
+  exact (norm_dualTangentLift_le floor ha b).trans_eq (by rw [div_eq_inv_mul])
+
+set_option maxHeartbeats 5000000 in
+theorem ReachedGaussianPartition.registered_axis_read (i : ↥E₀.labels)
+    (a : Fin (R i.val).packet.count) (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (θ : (R i.val).packet.commonBody) (d : Pos) (q : X) (inv : ℝ → ℝ) :
+    let P := (R i.val).packet
+    let field := P.original a
+    let shift := P.samplingRadius • (P.key a θ).val
+    let pt := (z,field.offset z + shift)
+    let ξ := field.frequency pt
+    let b := field.angular.right pt
+    let c := registeredSlowColumn (site:=site) (owner i.val) z
+    let s := fun l => registeredGaugeSlope ξ (b l) (c (b l)) (c ξ)
+    let m := P.sheetPolynomial a 1 pt (d:ℝ)
+    inv (ξ q) * ξ q = 1 →
+    registeredAxisParameters inv (registeredAxisAt (site:=site) (owner i.val) d q z,
+      field.gaussianParameters z shift) =
+      ((d:ℝ),ξ,m.damping,m.chirp,c (b 0),c (b 1),s 0,s 1) := by
+  intro P field shift pt ξ b c s m unit
+  let F := site.reference ∘ ((site.chart (owner i.val)).symm : X → M)
+  let A := (site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F z
+  let T := (site.scale:ℝ)⁻¹ • fderiv ℝ F z
+  let lift := registeredAxisLift T
+  let N := fun k => field.angular.realGround k pt
+  have right (k : Fin 2) : registeredAxisRight inv q A ξ (N k) = site.slope • b k := by
+    refine registered_axis_right inv q A ξ _ _ unit ?_
+    intro u t
+    have pair := field.angular.realGround_hessian_pairing k
+      (field.inside z ((R i.val).subset hz) (P.key a θ)) u t
+    change ((site.scale:ℝ)*site.slope)⁻¹ * inner ℝ (ShapeResponse.rawHessian F z u t) (N k) =
+      (1/2:ℝ)*(ξ u*b k t+ξ t*b k u) at pair
+    change inner ℝ ((site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F z u t) (N k) =
+      (1/2:ℝ)*(ξ u*(site.slope*b k t)+ξ t*(site.slope*b k u))
+    rw [real_inner_smul_left]
+    calc
+      _ = site.slope * (((site.scale:ℝ)*site.slope)⁻¹ * inner ℝ (ShapeResponse.rawHessian F z u t) (N k)) :=
+        by field_simp [site.slope_ne,site.scale.property.ne']
+      _ = _ := by rw [pair]; ring
+  have value (β : StrongDual ℝ X) : lift (site.slope • β) = c β := map_smul lift site.slope β
+  have slope (k) :
+      registeredGaugeSlope ξ (site.slope • b k) (c (b k)) (lift ξ) = s k := by
+    change _ = registeredGaugeSlope ξ (b k) (c (b k)) (site.slope • lift ξ)
+    apply ContinuousLinearMap.ext
+    intro u
+    simp only [registeredGaugeSlope,ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.smulRight_apply,smul_eq_mul,smul_smul,mul_comm]
+  let r := fun k => registeredAxisRight inv q A ξ (N k)
+  have eq : (m.frequency,(m.damping,(m.chirp,(m.realCoeff 0,m.imagCoeff 0)))) =
+      field.gaussianParameters z shift := P.sheetPolynomial_parameters a z shift (d:ℝ)
+  have raw : field.gaussianParameters z shift = (ξ,m.damping,m.chirp,N 0,N 1) := by
+    rw [← eq]
+    simp only [m,MaterialHaarRoom.sheetPolynomial,one_smul] <;> rfl
+  rw [raw]
+  change ((d:ℝ),ξ,m.damping,m.chirp,lift (r 0),lift (r 1),
+    registeredGaugeSlope ξ (r 0) (lift (r 0)) (lift ξ),
+    registeredGaugeSlope ξ (r 1) (lift (r 1)) (lift ξ)) = _
+  simp only [r,right,value,slope]
+
+
+set_option maxHeartbeats 13500000 in
+/-- This price precedes the realized reference, both widths, center, mask,
+angular atoms and offset. Its only input from the radial coordinate chart
+is the fixed axis already chosen for the entire sheet. -/
+theorem registered_axis_moment_price (u v : X) (degree m : ℕ)
+    (rate value B W α rad amp : ℝ) (positive : 0 < rate) (ha : 0 < α) :
+    ∃ fee > 0, ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+      {hosts : L → Type*} {r : ℝ}
+      (Rᵣ : ∀ xm : M, OriginalSpatialSiteRoom (h:=h) (Hh:=hosts (owner xm)) site (owner xm)
+        tensor metric (nativeRadialLaws (fun _ k => (volume:Measure (NativeMarkSource 96 k))))
+        (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r xm)
+      (Eᵣ : ReachedGaussianPartition Rᵣ)
+      (order : ℕ) (i : ↥Eᵣ.labels) (a : Fin (Rᵣ i.val).packet.count)
+      (arity : Fin (Rᵣ i.val).packet.count → ℕ)
+      (selected : (Rᵣ i.val).packet.arity = fun j => arity j+1)
+      (z : X) (hz : z ∈ (Eᵣ.equation Rᵣ i).domain) (cost coord : ℝ)
+      (d w : Pos) (ρ : ℝ) (q : X),
+    let P := (Rᵣ i.val).packet
+    let field := P.original a
+    let J := degree+1+m
+    let F := site.reference ∘ ((site.chart (owner i.val)).symm : X → M)
+    let mask := materialChartPart (site.chart (owner i.val)) (Eᵣ.amplitude Rᵣ i)
+    let χ := fun y => mask (z+(d:ℝ) • y)*(Rᵣ i.val).ground.cut (ρ • y)
+    P.FrozenAngularJets J cost →
+    P.PolynomialGaussianBounds P.samplingRadius rate value →
+    1 ≤ coord →
+    ‖(nativeMomentEuclidean (fun j=>arity j+1)).toContinuousLinearMap‖ ≤ coord →
+    ‖(nativeMomentEuclidean (fun j=>arity j+1)).symm.toContinuousLinearMap‖ ≤ coord →
+    (Rᵣ i.val).ground.cut = physicalGroundCutoff n →
+    (d:ℝ) ≤ 1 → (d:ℝ) ≤ w → Eᵣ.PhysicalBumps Rᵣ w → ρ ∈ Icc 0 1 →
+    materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1) ≤ amp →
+    (site.scale:ℝ)⁻¹ • fderiv ℝ F z ∈ firstJets W α →
+    ‖(site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F z‖ ≤ max 1 W →
+    ‖q‖ ≤ B →
+    (∀ θ : P.commonBody, field.frequency
+      (z,field.offset z + P.samplingRadius • θ.val a) q ∈ Icc 1 (1+rad)) →
+    let lift := registeredSlowColumn (site:=site) (owner i.val) z
+    let correction := fun θ : P.commonBody =>
+      let pt := (z,field.offset z + P.samplingRadius • θ.val a)
+      let g := P.sheetPolynomial a 1 pt (d:ℝ)
+      let ξ := field.frequency pt
+      let b := field.angular.right pt
+      let C := fun l => lift (b l)
+      let L := fun l => registeredGaugeSlope ξ (b l) (C l) (lift ξ)
+      let c := registeredGaugeSignal g χ false
+      let s := registeredGaugeSignal g χ true
+      let R₀ := registeredGaugeProfile c s d (C 0) (C 1) (L 0) (L 1)
+      let R₁ := registeredGaugeProfile s (-c) d (C 0) (C 1) (L 0) (L 1)
+      fun y => registeredGaugeCorrection R₀ R₁ ξ d y u v
+    ∀ slots : ℕ, ∀ rule : RadialFixedMomentPacket arity degree slots,
+      let Q := Eᵣ.radialSiteMomentAtoms Rᵣ order i arity selected rule
+      Q.count = slots ∧ ∀ y : X,
+        let jets := fun θ => iteratedFDeriv ℝ m (correction θ) y
+        ‖Q.read jets - ∫ θ, jets θ ∂(Eᵣ.gaussian Rᵣ order i).law₀‖ ≤
+          (radialMomentHaar arity).real univ *
+            (2*(m.factorial:ℝ)*((J.factorial:ℝ)*(fee*Real.exp (-(rate/2)*‖y‖^2))*(max 1 cost)^J*coord^J)*
+              coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1) := by
+  let J := degree+1+m
+  let cap := max value (max 1 (max B (max (max 1 W) α⁻¹)))
+  let menu := groundParameterMenu n rate value positive
+  obtain ⟨cc,cutoff⟩ := growingPrimary_cutoff_price menu.cutoff menu.compactCutoff menu.smoothCutoff (J+1)
+  let maskCap := (2:ℝ)^(J+1)*amp*(cc:ℝ)
+  obtain ⟨inv,unit,fee,pos,buy⟩ := registered_axis_uniform u v rate cap maskCap rad positive J
+  refine ⟨fee,pos,?_⟩
+  intro site owner hosts r Rᵣ Eᵣ order i a arity selected z hz cost coord d w ρ q
+  intro P field J₀ F mask χ paid early one forward backward cut small within bumps grow
+  intro amplitude floor hess bounded axis lift correction slots rule Q
+  refine ⟨rfl,?_⟩
+  intro y jets
+  let param := registeredAxisAt (site:=site) (owner i.val) d q z
+  have size : ‖param‖ ≤ cap :=
+    (registered_axis_size (site:=site) (owner i.val) d q z ha small bounded floor hess).trans (le_max_right _ _)
+  have hm := (Eᵣ.charged_offset_mask_price Rᵣ i (J+1) w d within bumps site.smallScale z univ).increase amplitude
+  have mc : ForcingJet (J+1) ⟨1,one_pos⟩ univ univ χ maskCap := by
+    apply ForcingJet.congr isOpen_univ Subset.rfl
+      (ForcingJet.product isOpen_univ Subset.rfl hm (cutoff ρ grow univ))
+    intro t _
+    dsimp only [χ]
+    rw [cut] <;> rfl
+  have sc := contDiffOn_univ.mp mc.smooth
+  let response := registeredAxisResponse inv param χ u v
+  obtain ⟨smooth,price⟩ := buy param size χ mc
+  let point := radialMomentCommonRead P.sheet P.arity arity selected
+  have law : MeasurePreserving point (radialMomentHaar arity) (Eᵣ.gaussian Rᵣ order i).law₀ :=
+    radialMomentCommonRead_law P.sheet P.arity arity selected
+  have coordinate (θ : radialMomentBody arity) :
+      radialMomentSheetProjection a (congrFun selected a) θ.val = (point θ).val a :=
+    (radialMomentSheet_cast a (congrFun selected a) θ.val).trans
+      (radialMomentCommonRead_coordinate P.sheet P.arity arity selected θ a).symm
+  have window : z ∈ P.window := (Rᵣ i.val).subset hz
+  let raw := fun θ : radialMomentBody arity => fun t : ℝ =>
+    field.gaussianParameters z (t • (point θ).val a)
+  have bought := paid.radial_moment_response rule a (congrFun selected a)
+    (fun _ hθ => hθ) z window (d:ℝ) coord one forward backward response smooth y
+    (fee*Real.exp (-(rate/2)*‖y‖^2)) (mul_nonneg pos.le (Real.exp_pos _).le)
+    (fun θ t ht k hk => by
+      try dsimp only
+      rw [coordinate]
+      obtain ⟨damping,norm⟩ := early z window a t ht ⟨(point θ).val a,(point θ).property a (mem_univ a)⟩ (d:ℝ)
+      exact price _ (norm.trans (le_max_left _ _)) damping y k hk)
+  try dsimp only at bought
+  simp only [P.sheetPolynomial_parameters,coordinate] at bought
+  let actual := fun θ : radialMomentBody arity => jets (point θ)
+  have matchJets (θ : radialMomentBody arity) :
+      iteratedFDeriv ℝ m (fun w => response (raw θ P.samplingRadius,w)) y = actual θ := by
+    have same : (fun w => response (raw θ P.samplingRadius,w)) = correction (point θ) := by
+      funext w
+      let pt := (z,field.offset z+P.samplingRadius • (point θ).val a)
+      let g := P.sheetPolynomial a 1 pt (d:ℝ)
+      let ξ := field.frequency pt
+      let b := field.angular.right pt
+      let s := fun l => registeredGaugeSlope ξ (b l) (lift (b l)) (lift ξ)
+      have paidAxis : registeredAxisParameters inv (param,raw θ P.samplingRadius) =
+          ((d:ℝ),ξ,g.damping,g.chirp,lift (b 0),lift (b 1),s 0,s 1) :=
+        Eᵣ.registered_axis_read Rᵣ i a z hz (point θ) d q inv (unit _ (axis (point θ)))
+      dsimp only [response,registeredAxisResponse]
+      rw [paidAxis]
+      exact (registered_joint_profile_eq d ξ g.damping g.chirp (lift (b 0)) (lift (b 1))
+        (s 0) (s 1) χ sc u v w).symm
+    rw [same] <;> rfl
+  rw [← law.integral_comp' jets]
+  change ‖rule.atoms.read actual - ∫ θ, actual θ ∂(radialMomentHaar arity)‖ ≤ _
+  change ‖rule.atoms.read (fun θ => iteratedFDeriv ℝ m
+      (fun w => response (raw θ P.samplingRadius,w)) y) -
+    ∫ θ, iteratedFDeriv ℝ m (fun w => response (raw θ P.samplingRadius,w)) y
+      ∂(radialMomentHaar arity)‖ ≤ _ at bought
+  simpa only [matchJets] using bought
+
+#print axioms registered_axis_uniform
+#print axioms ReachedGaussianPartition.registered_axis_read
+#print axioms registered_axis_moment_price
+
+end JointAxisPrice
+
 end UniformCore
 
 
