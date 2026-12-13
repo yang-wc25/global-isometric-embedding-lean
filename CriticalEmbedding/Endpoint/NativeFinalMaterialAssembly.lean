@@ -949,6 +949,10 @@ end RegisteredCopies
 
 section Height
 
+open scoped Bundle
+-- The history estimate measures the source tangent norm in the prescribed metric.
+attribute [local instance 2200] finiteInstallationRiemannianTangentNorm
+
 variable {n m k : ℕ} {Reg Res Ord Ax Mode Site Donor Copy M : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (Eu n) M] [IsManifold 𝓘(ℝ,EuclideanSpace ℝ (Fin n)) ∞ M]
