@@ -1,0 +1,363 @@
+diff --git a/CriticalEmbedding/Feedback/CombinedReturn.lean b/CriticalEmbedding/Feedback/CombinedReturn.lean
+index 5be4b1dd7607dcca28f3a8594a9d2ac706c3fe02..d48d7fb5d36acdbc90297324a73bbd92b3e551fb 100644
+--- a/CriticalEmbedding/Feedback/CombinedReturn.lean
++++ b/CriticalEmbedding/Feedback/CombinedReturn.lean
+@@ -1732,6 +1732,277 @@ theorem registered_fourth_residual_threshold {stage : ℕ}
+ #print axioms registered_fourth_residual_pay
+ #print axioms registered_fourth_residual_threshold
+ 
++
++/-- Choose the coefficient of each density bound before the amplitude
++is fixed. The same normalized feedback history works for every gain. -/
++theorem registered_fourth_residual_stage_factor (J q : ℕ) (sheet : ℕ → ℝ)
++    (tensorFee : ℕ → ℕ → ℝ) (reader mass C₀ : ℝ) (nn : 0 ≤ C₀) :
++    ∀ m : Fin (q+1), ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ),
++      |sheet (J-m.val) * max ‖(0:ℝ)‖
++        (materialFeedbackPrice (g*C₀) mass reader sheet tensorFee 0 J m.val)| ≤ g*C := by
++  intro m
++  let unit := materialFeedbackPrice 1 |mass| |reader| (fun k => |sheet k|)
++    (fun k b => |tensorFee k b|) 0 J
++  let cap := |sheet (J-m.val)| * max ‖(0:ℝ)‖ (unit m.val)
++  have hn : 0 ≤ cap := mul_nonneg (abs_nonneg _) ((norm_nonneg _).trans (le_max_left _ _))
++  refine ⟨max 1 C₀ * cap,mul_nonneg (zero_le_one.trans (le_max_left _ _)) hn,?_⟩
++  intro g hg
++  have gs := zero_le_one.trans hg
++  have hs : 1 ≤ g * max 1 C₀ := one_le_mul_of_one_le_of_one_le hg (le_max_left _ _)
++  have fit : g*C₀ ≤ g * max 1 C₀ := mul_le_mul_of_nonneg_left (le_max_right _ _) gs
++  rw [← mul_assoc g (max 1 C₀)]
++  exact (registered_joint_motion_history J mass reader sheet tensorFee hs
++    (mul_nonneg gs nn) fit m.val).2
++
++#print axioms registered_fourth_residual_stage_factor
++
++theorem RegisteredFourthGrowth.owner {I : Type*} [Fintype I] {f : I → ℝ → ℝ}
++    (hf : ∀ i, RegisteredFourthGrowth (f i)) :
++    RegisteredFourthGrowth (fun g => registeredOwnerCap (fun i => f i g)) := by
++  unfold RegisteredFourthGrowth at hf
++  choose c nn bound using hf
++  refine ⟨registeredOwnerCap c,(registered_owner_cap c).1,?_⟩
++  intro g hg
++  rw [abs_of_nonneg (registered_owner_cap _).1]
++  exact registered_owner_cap_compare _ c id (zero_le_one.trans hg) (fun i => bound i g hg)
++
++set_option maxHeartbeats 12000000 in
++private theorem registered_residual_spatial_growth (N q Ngrid : ℕ)
++    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
++    (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
++    (rate value : ℝ) (positive : 0 < rate) (test : Fin n) (u v : X)
++    (mass joint amp : ℝ) {density : ℝ → ℝ} (hd : RegisteredFourthGrowth density) :
++    RegisteredFourthGrowth (fun g => registeredSpatialLimit N q Ngrid par band rate value
++      positive test u v mass (density g) joint amp) := by
++  unfold registeredSpatialLimit
++  apply RegisteredFourthGrowth.add
++  · apply RegisteredFourthGrowth.sum
++    intro s
++    apply RegisteredFourthGrowth.left
++    apply RegisteredFourthGrowth.right
++    exact RegisteredFourthGrowth.sup (RegisteredFourthGrowth.fixed 1)
++      (RegisteredFourthGrowth.left mass (RegisteredFourthGrowth.absolute hd))
++  · apply RegisteredFourthGrowth.sum
++    intro s
++    apply RegisteredFourthGrowth.left
++    apply RegisteredFourthGrowth.absolute
++    exact registered_fourth_ground_growth mass density joint rate value _ positive
++      (physical_band_radius par band).1 test (maskedMomentSlot u v s) N (q+4-maskedMomentDegree s) hd
++
++set_option maxHeartbeats 12000000 in
++private theorem registered_residual_padding_growth (N q count : ℕ)
++    (rate value : ℝ) (positive : 0 < rate) (p₀ p₁ : Fin n)
++    (mass joint amp : ℝ) {density : ℝ → ℝ} (hd : RegisteredFourthGrowth density) :
++    RegisteredFourthGrowth (fun g => registeredPaddingLimit N q count rate value positive p₀ p₁
++      mass (density g) joint amp) := by
++  unfold registeredPaddingLimit
++  apply RegisteredFourthGrowth.range
++  intro k
++  apply RegisteredFourthGrowth.absolute
++  apply RegisteredFourthGrowth.left
++  apply RegisteredFourthGrowth.sum
++  intro s
++  apply RegisteredFourthGrowth.left
++  exact registered_fourth_width_growth mass density joint rate value positive p₀
++    (maskedMomentSlot (nativeSlotBasis n p₀) (nativeSlotBasis n p₁) s) N
++    (q+1+k-maskedMomentDegree s) hd
++
++set_option maxHeartbeats 15000000 in
++/-- Keep the degree and every entered price fixed as the gain varies. The
++finite supremum includes the empty coordinate set in dimension zero. -/
++theorem registered_fourth_residual_growth
++    (N q Ngrid count : ℕ) (rate value : ℝ) (rp : 0 < rate)
++    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
++    (band : x = blockExponent stage ∨ x = blockExponent stage + 2*par.β)
++    (degree : ℕ) (cost coord mass joint amp radius A B D₀ : ℝ)
++    (density : Fin (q+1) → ℝ → ℝ) (hd : ∀ m, RegisteredFourthGrowth (density m)) :
++    let uniform := fun g (m : Fin (q+1)) (a : Fin n × Fin n) =>
++      registeredOwnerLimit N (q-m.val) Ngrid count rate value rp par band degree cost coord
++        a.1 a.2 mass (density m g) joint amp radius
++    RegisteredFourthGrowth (fun g => ∑ m, |A*(B*(D₀ * registeredOwnerCap (uniform g m)))|) := by
++  intro uniform
++  apply RegisteredFourthGrowth.sum
++  intro m
++  apply RegisteredFourthGrowth.absolute
++  apply RegisteredFourthGrowth.left
++  apply RegisteredFourthGrowth.left
++  apply RegisteredFourthGrowth.left
++  dsimp only [uniform]
++  apply RegisteredFourthGrowth.owner
++  intro a
++  unfold registeredOwnerLimit
++  apply RegisteredFourthGrowth.add
++  · apply RegisteredFourthGrowth.right
++    apply RegisteredFourthGrowth.right
++    exact RegisteredFourthGrowth.left _ (RegisteredFourthGrowth.absolute (hd m))
++  · apply RegisteredFourthGrowth.add
++    · apply RegisteredFourthGrowth.left
++      apply RegisteredFourthGrowth.absolute
++      exact registered_residual_spatial_growth N (q-m.val) Ngrid par band rate value rp a.1
++        (nativeSlotBasis n a.1) (nativeSlotBasis n a.2) mass joint amp (hd m)
++    · apply RegisteredFourthGrowth.absolute
++      exact registered_residual_padding_growth N (q-m.val) count rate value rp a.1 a.2
++        mass joint amp (hd m)
++
++#print axioms registered_fourth_residual_growth
++
++set_option maxHeartbeats 16000000 in
++/-- Choose the remainder threshold on the original atlas before an
++amplitude, a partition, sampling nodes, or a solution of the finite system.
++The input coefficient C₀ is for the single combined chart read. -/
++theorem registered_fourth_residual_exit_threshold
++    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (atlas : BufferedScalarAtlas L n M)
++    (geometry : MixedPriceGeometry atlas) {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    (N Ngrid count : ℕ) (rate value mass joint : ℝ) (rp : 0 < rate)
++    (M₀ γ slow C₀ : ℝ) (hγ : 0 < γ) (nn : 0 ≤ C₀)
++    (degree : ℕ) (cost coord radius : ℝ) :
++    let e := blockExponent stage
++    let p := nativeGridFeedbackDepth n stage - 520
++    let J := N+p+5
++    let transition := fun k => (compact_material_native_transition_price atlas.chart atlas.smoothChart
++      geometry.window (fun l => (geometry.closed l).isCompact) geometry.inside (k+1)).choose
++    let ampFee := fun k => materialNativeAmplitudePrice atlas geometry (k+1)
++    let sheet := fun k : ℕ => (2:ℝ)^k*((k.factorial:ℝ)*
++      materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
++    let tensorFee := fun k b => materialTensorPullbackPrice k (transition k)*
++      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value rp
++    let reader := ‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
++    let density := fun (m : Fin (p+1)) (g : ℝ) => sheet (J-m.val)*max ‖(0:ℝ)‖
++      (materialFeedbackPrice (g*C₀) mass reader sheet tensorFee 0 J m.val)
++    let amp := materialNativeAmplitudePrice atlas geometry (N+1)
++    let tr := atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside N
++    let uniform := fun g (m : Fin (p+1)) (a : Fin n × Fin n) =>
++      registeredOwnerLimit N (p-m.val) Ngrid count rate value rp par.secondary (x:=e)
++        (Or.inl rfl) degree cost coord a.1 a.2 mass (density m g) joint amp radius
++    let price := fun g m => (physicalMaterialOverlap (n:=n) M L:ℝ)*
++      (materialTensorPullbackPrice N tr * (registeredRoomAssemblyPrice n * registeredOwnerCap (uniform g m)))
++    ∃ t : Pos, ∀ a : ℝ, 0 < a → a ≤ (t:ℝ) →
++      let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
++      let s := Real.sqrt (secondaryAmplitude a ^ e)
++      let w := Real.sqrt (a^e)
++      (s/w)^(p+1) * (∑ m, |price gain m|) ≤ a^(1/8:ℝ) := by
++  intro e p J transition ampFee sheet tensorFee reader density amp tr uniform price
++  have hd : ∀ m, RegisteredFourthGrowth (density m) :=
++    registered_fourth_residual_stage_factor J p sheet tensorFee reader mass C₀ nn
++  have bound : RegisteredFourthGrowth (fun g => ∑ m, |price g m|) :=
++    registered_fourth_residual_growth N p Ngrid count rate value rp par.secondary (x:=e)
++      (Or.inl rfl) degree cost coord mass joint amp radius (physicalMaterialOverlap (n:=n) M L:ℝ)
++      (materialTensorPullbackPrice N tr) (registeredRoomAssemblyPrice n) density hd
++  obtain ⟨B,bn,all⟩ := bound
++  obtain ⟨t,paid⟩ := registered_fourth_residual_threshold par B bn
++  refine ⟨⟨min (t:ℝ) 1,lt_min t.property one_pos⟩,?_⟩
++  intro a ha entry gain s w
++  have small : a ≤ 1 := entry.trans (min_le_right _ _)
++  have hg : 1 ≤ gain := by
++    have he : 0 < e := blockExponent_pos stage
++    dsimp only [gain]
++    rw [← Real.rpow_mul ha.le,← Real.rpow_add ha]
++    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge ha small
++      (show e*(-3:ℝ) + -(e/32) ≤ 0 by linarith only [he])
++  have fee : (∑ m, |price gain m|) ≤ gain*B := (le_abs_self _).trans (all gain hg)
++  have sn : 0 ≤ s/w := div_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
++  exact (mul_le_mul_of_nonneg_left fee (pow_nonneg sn _)).trans
++    (paid a ha (entry.trans (min_le_left _ _)))
++
++#print axioms registered_fourth_residual_exit_threshold
++
++set_option maxHeartbeats 110000000 in
++/-- The original fourth lattice with its purchased signed history.
++Use the coarse regularity width throughout the aggregate estimate. -/
++theorem ReachedGaussianPartition.registered_fourth_exit_window
++    (order N Ngrid count : ℕ) (C : ℝ) {stage : ℕ}
++    (par : PhysicalFeedbackParameters n stage)
++    (width : secondaryAmplitude site.amplitude ^ blockExponent stage = site.δ)
++    (rate value mass joint : ℝ) (rp : 0 < rate) (mpos : 1 ≤ mass)
++    (M₀ γ slow C₀ : ℝ) (hγ : 0 < γ) (oneSlow : 1 ≤ slow) (nn : 0 ≤ C₀)
++    (degree slots : ℕ) (cost coord radius : ℝ) (rn : 0 ≤ radius)
++    (sample : r = radius*site.amplitude^par.β)
++    (grid : registeredFourthResidualDemand n stage < (Ngrid:ℝ)*par.β)
++    (angle : registeredFourthResidualDemand n stage < ((degree+1:ℕ):ℝ)*par.β)
++    (m₀ : ↥Eᵣ.labels → ℕ) (name : ∀ i, Fin (m₀ i) ≃ Fin (Rᵣ i.val).packet.count)
++    (number : ∀ i, m₀ i ≤ count)
++    (cut : ∀ i : ↥Eᵣ.labels, (Rᵣ i.val).ground.cut = physicalGroundCutoff n)
++    (early : ∀ i : ↥Eᵣ.labels, (Rᵣ i.val).packet.PolynomialGaussianBounds r rate value)
++    (law : ∀ i, (Eᵣ.gaussian Rᵣ order i).law₀.real univ ≤ mass)
++    (masses : ∀ (i : ↥Eᵣ.labels) a, ((Rᵣ i.val).packet.density a:ℝ) ≤ mass)
++    (full : ∀ (i : ↥Eᵣ.labels) z, z ∈ (Eᵣ.equation Rᵣ i).domain →
++      ‖(Rᵣ i.val).packet.templateRaw (name i) z‖ ≤ M₀)
++    («hull» : ∀ (i : ↥Eᵣ.labels) z, z ∈ (Eᵣ.equation Rᵣ i).domain →
++      ∀ a : Fin (m₀ i), ∀ y : X, ‖y‖ = 1 →
++        let b := (Rᵣ i.val).packet.templateRaw (name i) z a
++        ∃ k, γ ≤ inner ℝ (b.2.1 (b.1 k)) y)
++    (arity : ∀ i : ↥Eᵣ.labels, Fin (Rᵣ i.val).packet.count → ℕ)
++    (selected : ∀ i : ↥Eᵣ.labels, (Rᵣ i.val).packet.arity = fun j => arity i j+1)
++    (paid : ∀ (i : ↥Eᵣ.labels) m, m ≤ N → (Rᵣ i.val).packet.FrozenAngularJets (degree+1+m) cost)
++    (one : 1 ≤ coord)
++    (forward : ∀ i, ‖(nativeMomentEuclidean (fun j => arity i j+1)).toContinuousLinearMap‖ ≤ coord)
++    (backward : ∀ i, ‖(nativeMomentEuclidean (fun j => arity i j+1)).symm.toContinuousLinearMap‖ ≤ coord)
++    (wide : ∀ i : ↥Eᵣ.labels, Eᵣ.width i.val ≤ 16) :
++    let a := site.amplitude
++    let e := blockExponent stage
++    let p := nativeGridFeedbackDepth n stage - 520
++    let J := N+p+5
++    let gain := (a^e)^(-3:ℝ)*a^(-(e/32))
++    let h₀ := secondaryAmplitude a
++    let s := Real.sqrt (h₀^e)
++    let w : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive e)⟩
++    let step : Pos := ⟨s*a^par.β,mul_pos
++      (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos (site.secondary stage).positive e))
++      (Real.rpow_pos_of_pos site.positive par.β)⟩
++    let geometry : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
++    a ≤ ((registered_fourth_residual_exit_threshold tensor site.atlas geometry par N Ngrid count
++      rate value mass joint rp M₀ γ slow C₀ hγ nn degree cost coord radius).choose:ℝ) →
++    Eᵣ.PhysicalBumps Rᵣ w →
++    (∀ i : ↥Eᵣ.labels, WeightedJetBound J w (Eᵣ.equation Rᵣ i).domain
++      ((Rᵣ i.val).packet.templateRaw (name i)) slow) →
++    (∀ (i : ↥Eᵣ.labels) K, K ⊆ (Rᵣ i.val).packet.window →
++      (Rᵣ i.val).packet.JointCoefficientPrice J w K joint) →
++    (∀ i b, Eᵣ.admitsBand Rᵣ order par.secondary e h₀ i b) →
++    ∀ (rules : ∀ i : ↥Eᵣ.labels, Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i step)) →
++      RadialFixedMomentPacket (arity i) degree slots),
++    let atoms := fun i l => Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i) (rules i l)
++    let I₀ := Eᵣ.registeredSheetIndex Rᵣ step
++    ∀ (seed : I₀ → ReachedGaussianTarget Rᵣ Eᵣ) (u : I₀ → ℝ),
++    (∀ i b (z : (Eᵣ.equation Rᵣ i).domain), 0 < Eᵣ.actualStrength Rᵣ order p C i b s z.val) →
++    (∀ i, WeightedJetBound J w (Eᵣ.equation Rᵣ i).domain
++      (fun z => ∑ j, u j • (seed j).chartRead i z) (gain*C₀)) →
++    let frozen := fun i : ↥Eᵣ.labels =>
++      Eᵣ.chargedGridPrimary Rᵣ order p C par.secondary (x:=e) (Or.inl rfl) i s step
++    let loc := fun i : I₀ => (Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i.1 step)).symm i.2
++    let c := fun i : I₀ => physicalLatticeSite (step:ℝ) (loc i).2.val
++    let B := fun i : I₀ => Eᵣ.actualStrength Rᵣ order p C i.1 (loc i).1 s (c i)
++    let Hⱼ := fun j => (seed j).registeredSignedStage Rᵣ Eᵣ order
++    let weight := fun j m (i : I₀) =>
++      (Hⱼ j m).densityRead Rᵣ Eᵣ order 1 0 i.1 (loc i).1 (c i) / B i
++    ∀ o : L,
++      let ob := site.chart o
++      let signed := fun j m y => ∑ i : I₀, weight j m i • (atoms i.1 i.2).diagonal (frozen i.1 i.2) ob y
++      let poly := fun j m y => ∑ k ∈ Finset.range (p-m+1), s^k • ∑ i : ↥Eᵣ.labels,
++        chartTensorField ob ((Hⱼ j m).contribution Rᵣ Eᵣ order 1 k 0 i).val y
++      let residual := fun y => ∑ j, u j • ∑ m : Fin (p+1), s^m.val •
++        (signed j m.val y - poly j m.val y)
++      registeredWindowCost N ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ (site.obs o) residual ≤
++        a^(1/8:ℝ) := by
++  classical
++  intro a e p J gain h₀ s w step geometry entry bumps ordinary raw admitted rules atoms I₀
++    seed u floor start frozen loc c B Hⱼ weight o ob signed poly residual
++  obtain ⟨sp,so,same,gridFits,angleFits⟩ :=
++    registered_fourth_residual_exponents par grid angle site.positive site.small
++  have sample' : r = radius*h₀^par.secondary.β :=
++    sample.trans (congrArg (radius * ·) same.symm)
++  have mesh : (step:ℝ) = s*h₀^par.secondary.β := congrArg (s * ·) same.symm
++  have bound := Eᵣ.registered_fourth_residual_buy Rᵣ order p p N Ngrid count C par.secondary
++    (x:=e) (h₀:=h₀) (Or.inl rfl) (site.secondary stage).positive (site.secondary stage).small
++    width step w w le_rfl bumps rate value mass joint rp mpos M₀ γ slow (gain*C₀) hγ oneSlow
++    m₀ name number cut early law masses full «hull» ordinary raw arity selected admitted degree slots
++    cost coord paid one forward backward rules wide (σ:=s/(w:ℝ)) sp so gridFits radius rn sample'
++    angleFits seed u rfl mesh floor start o
++  exact bound.trans ((registered_fourth_residual_exit_threshold tensor site.atlas geometry par
++    N Ngrid count rate value mass joint rp M₀ γ slow C₀ hγ nn degree cost coord radius).choose_spec
++    a site.positive entry)
++
++#print axioms ReachedGaussianPartition.registered_fourth_exit_window
++
+ end RegisteredCombinedReturn
+ 
+ end RegisteredIntegralDepth
+diff --git a/CriticalEmbedding/Feedback/FourthGridPrices.lean b/CriticalEmbedding/Feedback/FourthGridPrices.lean
+index 35df36868687ea86e6cfa3fa0f402530eb31e587..b78a7e16e9ef990ad68d45cc57e345b825028d1e 100644
+--- a/CriticalEmbedding/Feedback/FourthGridPrices.lean
++++ b/CriticalEmbedding/Feedback/FourthGridPrices.lean
+@@ -206,6 +206,76 @@ theorem exists_registered_fourth_grid_prices (h : ℕ)
+   exact ⟨(max_le_iff.mp total).1,max_le_iff.mp (max_le_iff.mp total).2⟩
+ 
+ #print axioms exists_registered_fourth_grid_prices
++
++/-- A single coefficient dominates all gains of at least one.
++These operations also apply to the signed fourth remainder. -/
++def RegisteredFourthGrowth (f : ℝ → ℝ) : Prop :=
++  ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ), |f g| ≤ g*C
++
++namespace RegisteredFourthGrowth
++
++theorem fixed (c : ℝ) : RegisteredFourthGrowth (fun _ => c) := fourth_fixed c
++
++theorem left (c : ℝ) {f : ℝ → ℝ} (hf : RegisteredFourthGrowth f) :
++    RegisteredFourthGrowth (fun g => c*f g) := fourth_left c hf
++
++theorem right (c : ℝ) {f : ℝ → ℝ} (hf : RegisteredFourthGrowth f) :
++    RegisteredFourthGrowth (fun g => f g*c) := fourth_right c hf
++
++theorem absolute {f : ℝ → ℝ} (hf : RegisteredFourthGrowth f) :
++    RegisteredFourthGrowth (fun g => |f g|) := fourth_absolute hf
++
++theorem add {f k : ℝ → ℝ} (hf : RegisteredFourthGrowth f) (hk : RegisteredFourthGrowth k) :
++    RegisteredFourthGrowth (fun g => f g+k g) := fourth_add hf hk
++
++theorem sup {f k : ℝ → ℝ} (hf : RegisteredFourthGrowth f) (hk : RegisteredFourthGrowth k) :
++    RegisteredFourthGrowth (fun g => max (f g) (k g)) := fourth_max hf hk
++
++theorem sum {I : Type*} [Fintype I] {f : I → ℝ → ℝ}
++    (hf : ∀ i, RegisteredFourthGrowth (f i)) :
++    RegisteredFourthGrowth (fun g => ∑ i, f i g) := fourth_sum hf
++
++theorem range (k : ℕ) {f : ℕ → ℝ → ℝ} (hf : ∀ i, RegisteredFourthGrowth (f i)) :
++    RegisteredFourthGrowth (fun g => ∑ i ∈ Finset.range k, f i g) := by
++  have same (g) : (∑ i : Fin k, f i.val g) = ∑ i ∈ Finset.range k, f i g :=
++    Fin.sum_univ_eq_sum_range (fun j => f j g) k
++  simpa only [same] using (sum (f:=fun i : Fin k => f i.val) (fun i => hf i.val))
++
++end RegisteredFourthGrowth
++
++private theorem fourth_density_factor {density : ℝ → ℝ} (hd : FourthBound density)
++    (mass K T c : ℝ) :
++    FourthBound (fun g ↦ (1+mass)*(max 1 (mass*density g)*K)*T*c) :=
++  fourth_right c (fourth_right T (fourth_left (1+mass)
++    (fourth_right K (fourth_max (fourth_fixed 1) (fourth_left mass hd)))))
++
++theorem registered_fourth_ground_growth (mass : ℝ) (density : ℝ → ℝ)
++    (joint rate value ν : ℝ) (positive : 0 < rate) (posν : 0 < ν)
++    (test : Fin n) (slot : (CriticalEmbedding.E n × CriticalEmbedding.E n) ⊕
++      Option (CriticalEmbedding.E n)) (J q : ℕ)
++    (hd : ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ), |density g| ≤ g*C) :
++    ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ),
++      |physicalGroundTaylorFee mass (density g) joint rate value ν positive posν test slot J q| ≤ g*C := by
++  change FourthBound (fun g ↦
++    physicalGroundTaylorFee mass (density g) joint rate value ν positive posν test slot J q)
++  dsimp only [physicalGroundTaylorFee]
++  exact fourth_density_factor (density:=density) hd mass _ _ _
++
++theorem registered_fourth_width_growth (mass : ℝ) (density : ℝ → ℝ)
++    (joint rate value : ℝ) (positive : 0 < rate)
++    (test : Fin n) (slot : (CriticalEmbedding.E n × CriticalEmbedding.E n) ⊕
++      Option (CriticalEmbedding.E n)) (J l : ℕ)
++    (hd : ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ), |density g| ≤ g*C) :
++    ∃ C ≥ (0:ℝ), ∀ g ≥ (1:ℝ),
++      |physicalWidthCoefficientFee mass (density g) joint rate value positive test slot J l| ≤ g*C := by
++  change FourthBound (fun g ↦
++    physicalWidthCoefficientFee mass (density g) joint rate value positive test slot J l)
++  dsimp only [physicalWidthCoefficientFee]
++  exact fourth_density_factor (density:=density) hd mass _ _ _
++
++#print axioms registered_fourth_ground_growth
++#print axioms registered_fourth_width_growth
++
+ end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+ end
+ 
