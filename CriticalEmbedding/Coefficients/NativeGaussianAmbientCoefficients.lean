@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeAmbientPolarJets
+import CriticalEmbedding.Coefficients.NativeAmbientPullbackJets
+import CriticalEmbedding.Coefficients.NativeAmbientFixedJets
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
 import CriticalEmbedding.Coefficients.NativeElectedKernelPencil
@@ -226,53 +227,6 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
     _ ≤ ‖prog.ambientReaders names basis w i‖*‖J‖ := ContinuousLinearMap.opNorm_comp_le _ _
     _ ≤ B₀*‖J‖ := mul_le_mul_of_nonneg_right bound (norm_nonneg _)
     _ ≤ B₀*(‖J‖+1) := mul_le_mul_of_nonneg_left (by linarith) posB.le
-
-/-- Arbitrary smooth changes of material, raw and stress coordinates
-are applied to the actual ambient covector before taking derivatives. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (order : ℕ) (chart : X → Z) (K U : Set X) (compact : IsCompact K) (opened : IsOpen U)
-    (sub : K⊆U) (smooth : ContDiffOn ℝ order chart U) (inside : MapsTo chart U prog.region) :
-    ∃ price : ℝ,0<price ∧ ∀ i : Index,∀ j≤order,∀ x∈K,
-      ‖iteratedFDeriv ℝ j ((fun w => prog.ambientReaders names basis w i) ∘ chart) x‖≤price :=
-  compactChartPullbackFiniteOrders order (fun i w => prog.ambientReaders names basis w i)
-    (fun _ => chart) (fun _ => K) (fun _ => U) (fun _ => prog.region) (fun _ => compact)
-    (fun _ => opened) (fun _ => sub) (fun _ => smooth) (fun _ => inside)
-    (fun i => (prog.ambientReaders_smooth names basis href width spray hf hflag hsite hinner hsol gonto i).of_le (by simp))
-
-/-- Spatial and stress jets at a fixed raw parameter are bounded on
-a compact product before any particular raw parameter is selected. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_fixed_parameter_jets
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (order : ℕ) (A : Set Parameter)
-    (K : Set (ChartSpace×CubicKernelCoordinates (LinearMap.ker (AtCompression q a ha imm))))
-    (compactA : IsCompact A) (compactK : IsCompact K)
-    (inside : ∀ p∈A,∀ x∈K,((p,x.1),x.2)∈prog.region) :
-    ∃ price : ℝ,0<price ∧ ∀ i : Index,∀ j≤order,∀ p∈A,∀ x∈K,
-      ‖iteratedFDeriv ℝ j (fun y : ChartSpace×CubicKernelCoordinates (LinearMap.ker (AtCompression q a ha imm)) =>
-        prog.ambientReaders names basis ((p,y.1),y.2) i) x‖≤price := by
-  let join : Parameter×(ChartSpace×CubicKernelCoordinates (LinearMap.ker (AtCompression q a ha imm))) → Z :=
-    fun t => ((t.1,t.2.1),t.2.2)
-  have smooth : ContDiff ℝ ∞ join :=
-    (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)).prodMk (contDiff_snd.comp contDiff_snd)
-  let U := join ⁻¹' prog.region
-  have opened : IsOpen U := prog.opened.preimage smooth.continuous
-  have mapped : MapsTo join U prog.region := fun _ h => h
-  have sub : A ×ˢ K⊆U := fun t ht => inside t.1 ht.1 t.2 ht.2
-  exact compactSmoothParameterFiniteOrdersOn order
-    (fun i t => prog.ambientReaders names basis (join t) i) (fun _ => U) (fun _ => opened)
-    (fun i => ((prog.ambientReaders_smooth names basis href width spray hf hflag hsite hinner hsol gonto i).comp
-      smooth.contDiffOn mapped).of_le (by simp)) A K compactA compactK (fun _ => sub)
-
 
 /-- One core supplies the original four lower bounds, the complete
 Gaussian tensor jets, and the full physical coefficient jets together. -/
@@ -518,8 +472,6 @@ end OriginalHistory
 #print axioms FiniteGaussianRooms.with_original_reader_bound
 #print axioms BufferedGaussianProgram.with_original_reader_bound
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_fixed_parameter_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
