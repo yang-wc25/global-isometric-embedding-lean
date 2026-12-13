@@ -234,7 +234,7 @@ local notation "allPivots" => (fun (e : Pivots) (j : Fin 4) => transposeMaterial
 -- Expand the entire OriginalFourRotation predicate here. The transpose
 -- calculation consumes only the compression component, and the caller
 -- still supplies every pivot, all the marked charts and the same q.
-private abbrev TransposeFourRotation (e : ℝ) (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+abbrev TransposeFourRotation (e : ℝ) (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) : Prop :=
   (∀ v : UnitMark,
     (∀ i,seedColumnEnergy ((Ωat B radius ord) (materialRawDecode (n := n) q) v.1 i)=((Rads radius ord) i v.1)^2) ∧
