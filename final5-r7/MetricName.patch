@@ -1,0 +1,50 @@
+diff --git a/CriticalEmbedding/Feedback/FundedMetricEscape.lean b/CriticalEmbedding/Feedback/FundedMetricEscape.lean
+--- a/CriticalEmbedding/Feedback/FundedMetricEscape.lean
++++ b/CriticalEmbedding/Feedback/FundedMetricEscape.lean
+@@ -49,9 +49,9 @@
+     fundedOwnerPrice ag reader r C ≤ (k:ℝ)) ∧
+   t ≤ (fundedFourthValueLimit C ‖integerFeedbackStressRead reader‖ cost:ℝ) ∧
+   FundedMotionReceipt ag reader C r m cost t target
+ 
+-def fundedMetricReserve (q : ℕ) (ag : BufferedScalarAtlas idx n M)
++def fundedMetricEscapeReserve (q : ℕ) (ag : BufferedScalarAtlas idx n M)
+     (g : Reference.Draft.Metric n M) (reader : S ≃ₗ[ℝ] SymmetricSquare X)
+     (B : ℝ) (r m : ℕ) : ℝ :=
+   let C := fundedMetricFee q ag g reader B
+   max 1 (max (fundedOwnerPrice ag reader r C) (fundedQuadraticPrice ag reader r m C))
+@@ -59,9 +59,9 @@
+ theorem FundedAllMeansPaid.metric_window
+     {r m k : ℕ} {B : ℝ} {cost : NativeGridSeedCosts}
+     (paid : FundedAllMeansPaid (n:=n) r m k cost)
+     {ag : BufferedScalarAtlas idx n M} {reader : S ≃ₗ[ℝ] SymmetricSquare X}
+-    {g : Reference.Draft.Metric n M} (reserve : fundedMetricReserve q ag g reader B r m ≤ (k:ℝ))
++    {g : Reference.Draft.Metric n M} (reserve : fundedMetricEscapeReserve q ag g reader B r m ≤ (k:ℝ))
+     {ε : ℝ} (pos : 0 < ε) :
+     ∃ η : ℝ, 0 < η ∧ η ≤ ε ∧
+       ∀ t : ℝ, t ≤ η → FundedMetricReceipt q ag g reader B r m cost t t := by
+   let C := fundedMetricFee q ag g reader B
+diff --git a/CriticalEmbedding/Feedback/FundedOwnerSelection.lean b/CriticalEmbedding/Feedback/FundedOwnerSelection.lean
+--- a/CriticalEmbedding/Feedback/FundedOwnerSelection.lean
++++ b/CriticalEmbedding/Feedback/FundedOwnerSelection.lean
+@@ -76,8 +76,10 @@
+ local notation "IM" => 𝓘(ℝ,X)
+ local notation "Y" => CriticalEmbedding.E (criticalDim n)
+ local notation "Key" => (ℕ ⊕ ℕ)
+ section FundedGrid
++set_option maxHeartbeats 12800000
++set_option synthInstance.maxHeartbeats 240000
+ set_option backward.isDefEq.respectTransparency false
+ 
+ set_option maxHeartbeats 8800000 in
+ 
+@@ -316,9 +318,9 @@
+   intro j qFrame
+   refine ⟨dim,?_⟩
+   intro origin
+   refine funded_mean_observation_of_cofinal_imp
+-    (fun r ↦ fundedMetricReserve qFrame ag g j rowBound r
++    (fun r ↦ fundedMetricEscapeReserve qFrame ag g j rowBound r
+       (Convergence.Checks.outputGrade (blockExponent (r+1)))) (blocked origin) ?_
+   intro plan r tag k large paid later
+   obtain ⟨blocks,observed,persist⟩ := later
+   refine ⟨blocks,observed,?_⟩
