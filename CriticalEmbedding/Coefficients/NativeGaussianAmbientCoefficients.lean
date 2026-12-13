@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeAmbientPolarFamily
+import CriticalEmbedding.Coefficients.NativeAmbientPolarJets
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
 import CriticalEmbedding.Coefficients.NativeElectedKernelPencil
@@ -175,48 +175,6 @@ local notation "Z" => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMa
 local notation "Index" => Gamma×Fin 2
 variable {b P}
 
-/-- The two original right readings for every continued high group. -/
-def MaterialKernelPatch.RawSignedProgram.ambientReaders (w : Z) (i : Index) : Obs →L[ℝ] ℝ :=
-  if hx : w.1∈P.rawSource then
-    P.gaussianAmbientReader w.1 hx names (basis w.1.2) (prog.u i.1 w) (prog.right i.1 w i.2)
-  else 0
-
-/-- Smoothness is proved after extending the physical normal covector
-by the smooth normal projection. No continuity of the appointed normal
-bases is assumed or used. -/
-theorem MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (i : Index) : ContDiffOn ℝ ∞ (fun w => prog.ambientReaders names basis w i) prog.region := by
-  change ContDiffOn ℝ ∞
-    (P.gaussianAmbientFamily (fun w : Z => w.1) names (fun w => basis w.1.2)
-      (prog.u i.1) (fun w => prog.right i.1 w i.2)) prog.region
-  apply P.gaussianAmbientFamily_smoothOn b (fun w : Z => w.1) names (fun w => basis w.1.2)
-    (prog.u i.1) (fun w => prog.right i.1 w i.2) href width spray imm hf hflag hsite hinner hsol gonto
-    prog.region prog.opened contDiffOn_fst (prog.smooth i.1).1 ((prog.smooth i.1).2.1 i.2)
-  intro w hw
-  obtain ⟨hx,_,_,_,_,onto',right,_⟩ := prog.physical w hw
-  exact ⟨hx,onto',right i.1 i.2⟩
-
-/-- One compact bound controls every paid and ambient-normal coefficient
-operator and every joint derivative through the requested order. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (order : ℕ) (K : Set Z) (compact : IsCompact K) (sub : K⊆prog.region) :
-    ∃ price : ℝ,0<price ∧ ∀ i : Index,∀ j≤order,∀ w∈K,
-      ‖iteratedFDeriv ℝ j (fun z => prog.ambientReaders names basis z i) w‖≤price :=
-  compactChartFiniteOrders order (fun i w => prog.ambientReaders names basis w i)
-    (fun _ => K) (fun _ => prog.region) (fun _ => compact) (fun _ => prog.opened) (fun _ => sub)
-    (fun i => (prog.ambientReaders_smooth names basis href width spray hf hflag hsite hinner hsol gonto i).of_le (by simp))
-
-
 /-- One bound is chosen on the original marked core before choosing a terminal normal
 frame or a terminal scale. The paid observation at the terminal point carries the
 Euclidean norm, so its fixed coordinate change is included in the price. -/
@@ -242,7 +200,11 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
     hinner hsol gonto 0 K compact sub
   refine ⟨B₀*(‖J‖+1),mul_pos posB (by positivity),?_⟩
   intro w hw i
-  obtain ⟨hp,_,_,_,_,onto',right,_⟩ := prog.physical w (sub hw)
+  let facts := prog.physical w (sub hw)
+  let hp := facts.choose
+  let reads := facts.choose_spec.2.2.2.2
+  let onto' := reads.choose
+  let right := reads.choose_spec.choose
   refine ⟨hp,?_⟩
   intro t k later frame e R onPacket
   let actual := P.gaussianAmbientReader w.1 hp later frame (prog.u i.1 w) (prog.right i.1 w i.2)
@@ -251,7 +213,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
     intro z
     exact onPacket z
   have same : actual=prog.ambientReaders names basis w i := by
-    unfold MaterialKernelPatch.RawSignedProgram.ambientReaders
+    unfold MaterialKernelPatch.RawSignedProgram.ambientReaders MaterialKernelPatch.gaussianAmbientFamily
     rw [dif_pos hp]
     exact P.gaussianAmbientReader_independent b width spray w.1 hp imm onto' (gonto _) later frame
       names (basis w.1.2) (prog.u i.1 w) (prog.right i.1 w i.2) (right i.1 i.2)
@@ -555,9 +517,7 @@ end OriginalHistory
 #print axioms PaidGaussianRoom.with_original_reader_bound
 #print axioms FiniteGaussianRooms.with_original_reader_bound
 #print axioms BufferedGaussianProgram.with_original_reader_bound
-#print axioms MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_fixed_parameter_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
