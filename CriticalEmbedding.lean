@@ -50204,7 +50204,7 @@ theorem ReachedGaussianPartition.registered_fine_grid_source
     (F : ℕ → ℝ) (grid : E₀.RegisteredMaskedGrid R order p scalar step atoms par band prim F)
     (fine : x = blockExponent stage + 2*par.β)
     (J N : ℕ) (enough : J ≤ N) (w : Pos) (hw : (w:ℝ) = Real.sqrt (site.amplitude^blockExponent stage))
-    (bumps : E₀.PhysicalBumps R w) (t : E₀.registeredSheetIndex R step → ℝ)
+    {b : Pos} (bumps : E₀.PhysicalBumps R b) (t : E₀.registeredSheetIndex R step → ℝ)
     (base loss target : ℝ) (nb : 0 ≤ base)
     (degree : ℕ) (high : (registered_fine_room_degree par J loss target).choose ≤ degree)
     (B radius : ℝ) (nn : 0 ≤ B) (nr : 0 ≤ radius) :
@@ -50247,7 +50247,7 @@ theorem ReachedGaussianPartition.registered_fine_grid_source
   have fnn : 0 ≤ fee := add_nonneg nb (Real.rpow_pos_of_pos site.positive _).le
   refine E₀.registered_history_grid R step d par.β seed t
     (fun j => E₀.registered_room_masked_off R order p scalar step atoms par band prim F grid j)
-    w w bumps one J fee fnn ?_ observer
+    b w bumps one J fee fnn ?_ observer
   intro i u v O
   have np : 0 ≤ ‖u‖ * ‖v‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
   by_cases present : Nonempty (E₀.chargedGridIndex R i step)
@@ -50353,7 +50353,7 @@ theorem ReachedGaussianPartition.registered_fine_grid_slots
     (F : ℕ → ℝ) (grid : E₀.RegisteredMaskedGrid R order p scalar step atoms par band prim F)
     (fine : x = blockExponent stage + 2*par.β)
     (J N : ℕ) (enough : J ≤ N) (w : Pos) (hw : (w:ℝ) = Real.sqrt (site.amplitude^blockExponent stage))
-    (bumps : E₀.PhysicalBumps R w) (t : E₀.registeredSheetIndex R step → ℝ)
+    {b : Pos} (bumps : E₀.PhysicalBumps R b) (t : E₀.registeredSheetIndex R step → ℝ)
     (base loss target : ℝ) (nb : 0 ≤ base)
     (degree : ℕ) (high : (registered_fine_room_degree par J loss target).choose ≤ degree)
     (B radius : ℝ) (nn : 0 ≤ B) (nr : 0 ≤ radius) :
@@ -50397,7 +50397,7 @@ theorem ReachedGaussianPartition.registered_fine_grid_slots
   have fnn : 0 ≤ fee := add_nonneg nb (Real.rpow_pos_of_pos site.positive _).le
   refine E₀.registered_room_basis_grid R step d par.β seed t
     (fun j => E₀.registered_room_masked_off R order p scalar step atoms par band prim F grid j)
-    w w bumps one J fee fnn ?_ observer
+    b w bumps one J fee fnn ?_ observer
   intro i p₀ p₁ O
   by_cases present : Nonempty (E₀.chargedGridIndex R i step)
   · obtain ⟨mass,center,mixed,eps,pos,scale,tests,bulk,err⟩ := rooms i present
