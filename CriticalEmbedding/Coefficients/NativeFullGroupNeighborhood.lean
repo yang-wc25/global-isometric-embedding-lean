@@ -17,22 +17,6 @@ open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
 
-private theorem liftFullGroupFiber {K V A J : Type*} [AddCommMonoid K] [Module ℝ K]
-    [AddCommMonoid V] [Module ℝ V] {onto : Prop}
-    (T : K ≃ₗ[ℝ] V) (size : A → Prop)
-    (Family : onto → K → ℝ → A → J → Type*)
-    (test : ∀ h k sign plane j, Family h k sign plane j → Prop)
-    (fiber : ∃ h,∀ k : K,k≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
-      ∃ plane j,size plane ∧ Nonempty (Family h k sign plane j))
-    (supply : ∀ h k sign plane j F,test h k sign plane j F) :
-    ∀ v : V,v≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
-      ∃ h plane j,size plane ∧ ∃ F,test h (T.symm v) sign plane j F := by
-  intro v hv sign hs
-  have nz : T.symm v ≠ 0 := fun h => hv (T.symm.injective (h.trans (map_zero T.symm).symm))
-  obtain ⟨h,all⟩ := fiber
-  obtain ⟨plane,j,dim,⟨F⟩⟩ := all (T.symm v) nz sign hs
-  exact ⟨h,plane,j,dim,F,supply h _ sign plane j F⟩
-
 private theorem groupWeakReading_congr {X E : Type*} [AddCommGroup X] [Module ℝ X]
     [AddCommGroup E] [Module ℝ E] (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
     (C : W →ₗ[ℝ] E) (onto : Surjective C) (u v : X)
@@ -90,6 +74,87 @@ private theorem fullWindowIntro {I J Z X K W T : Type*}
   exact ⟨A,u,r,l,col,op,atA,initial,fun j =>
     ⟨((smooth j).1).mono sub,fun i => ((smooth j).2.1 i).mono sub,
       fun i => ((smooth j).2.2 i).mono sub,fun i => (ws (j,i)).mono subA,cs j⟩,all⟩
+
+/- The signed, weak and spanning tests are predicates on the same
+rows. Keep the three nested open sets and all functions unchanged.
+The choice of witnesses and all restrictions of smooth functions are
+made here, before specializing to a physical kernel. -/
+section FullWindows
+variable {I J Z X K W T : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+
+private def fullWindowData
+    (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
+    (signed : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → Prop)
+    (U : Set Z) (u : I → Z → X) (r : I → Z → Fin 2 → X) (l : I → Z → Fin 96 → K) : Prop :=
+  IsOpen U ∧ c ∈ U ∧
+    (∀ j,u j c = u₀ j ∧ (∀ i,r j c i = r₀ j i) ∧ ∀ i,l j c i = l₀ j i) ∧
+    (∀ j,ContDiffOn ℝ ∞ (u j) U ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) U) ∧
+      ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) U) ∧
+    ∀ w∈U,signed w (fun j => u j w) (fun j => r j w) (fun j => l j w)
+
+private def fullWeakPass
+    (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
+    (signed : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → Prop)
+    (read : Z → X → X → W)
+    (valid : Z → (I → X) → (I → Fin 2 → X) → Prop) : Prop :=
+  ∀ (U : Set Z) (u : I → Z → X) (r : I → Z → Fin 2 → X) (l : I → Z → Fin 96 → K),
+    fullWindowData c u₀ r₀ l₀ signed U u r l →
+    ∃ V : Set Z,IsOpen V ∧ c ∈ V ∧ V ⊆ U ∧
+      (∀ i : I × Fin 2,ContDiffOn ℝ ∞ (fun w => read w (u i.1 w) (r i.1 w i.2)) V) ∧
+      ∀ w∈V,valid w (fun j => u j w) (fun j => r j w)
+
+private def fullCubicPass
+    (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
+    (signed : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → Prop)
+    (spanAt : Z → (I → Fin 2 → X) → (I → Fin 96 → K) → (I → J → T) → Prop) : Prop :=
+  ∀ (U : Set Z) (u : I → Z → X) (r : I → Z → Fin 2 → X) (l : I → Z → Fin 96 → K),
+    fullWindowData c u₀ r₀ l₀ signed U u r l →
+    ∃ (A : Set Z) (col : Z → I → J → T),IsOpen A ∧ c ∈ A ∧ A ⊆ U ∧
+      (∀ g j,ContDiffOn ℝ ∞ (fun w => col w g j) A) ∧
+      ∀ w∈A,spanAt w (fun j => r j w) (fun j => l j w) (col w)
+
+private def fullWindowResult
+    (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
+    (read : Z → X → X → W)
+    (point : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → (I → J → T) → Prop) : Prop :=
+    ∃ (D : Set Z) (v : I → Z → X) (s : I → Z → Fin 2 → X)
+      (t : I → Z → Fin 96 → K) (p : Z → I → J → T),
+      IsOpen D ∧ c∈D ∧
+      (∀ j,v j c = u₀ j ∧ (∀ i,s j c i = r₀ j i) ∧ ∀ i,t j c i = l₀ j i) ∧
+      (∀ j,ContDiffOn ℝ ∞ (v j) D ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => s j w i) D) ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => t j w i) D) ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => read w (v j w) (s j w i)) D) ∧
+        ∀ h,ContDiffOn ℝ ∞ (fun w => p w j h) D) ∧
+      ∀ w∈D,point w (fun j => v j w) (fun j => s j w) (fun j => t j w) (p w)
+
+private theorem fullWindowCombine
+    (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
+    (signed : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → Prop)
+    (read : Z → X → X → W)
+    (point : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → (I → J → T) → Prop)
+    (valid : Z → (I → X) → (I → Fin 2 → X) → Prop)
+    (spanAt : Z → (I → Fin 2 → X) → (I → Fin 96 → K) → (I → J → T) → Prop)
+    (start : ∃ U u r l,fullWindowData c u₀ r₀ l₀ signed U u r l)
+    (weak : fullWeakPass c u₀ r₀ l₀ signed read valid)
+    (cubic : fullCubicPass c u₀ r₀ l₀ signed spanAt)
+    (cert : ∀ w u r l col,signed w u r l → valid w u r → spanAt w r l col → point w u r l col) :
+    fullWindowResult c u₀ r₀ l₀ read point := by
+  obtain ⟨U,u,r,l,data⟩ := start
+  obtain ⟨V,op,hc,subV,ws,ind⟩ := weak U u r l data
+  have smooth := data.2.2.2.1
+  have nextData : fullWindowData c u₀ r₀ l₀ signed V u r l :=
+    ⟨op,hc,data.2.2.1,fun j => ⟨((smooth j).1).mono subV,
+      fun i => ((smooth j).2.1 i).mono subV,fun i => ((smooth j).2.2 i).mono subV⟩,
+      fun w hw => data.2.2.2.2 w (subV hw)⟩
+  obtain ⟨A,col,opened,here,subA,cs,full⟩ := cubic V u r l nextData
+  exact fullWindowIntro c U V A subV subA opened here u r l col u₀ r₀ l₀ read point
+    data.2.2.1 smooth ws cs (fun w hw =>
+      cert w _ _ _ _ (nextData.2.2.2.2 w (subA hw)) (ind w (subA hw)) (full w hw))
+
+end FullWindows
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -459,6 +524,255 @@ private theorem MaterialKernelPatch.fullPointPack
 private theorem fullProofWitness {A : Prop} {B : A → Prop} (h : ∃ a, B a) : A ∧ ∀ a, B a :=
   Exists.elim h fun a b => ⟨a, fun _ => b⟩
 
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private def MaterialKernelPatch.fullSignedAt
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
+    (w : ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (u : G → Cov) (r : G → Fin 2 → Cov) (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker) : Prop :=
+  let x := w.1
+  let tested := w.2
+  ∃ hx : (q,x)∈P.rawSource,
+    let C' := AtCompression q x hx imm
+    let s := MarkAt q x
+    let W' := Forms b P s
+    let k := sprayMark ord (μ x)
+    let hs := P.within_support (materialRawDecode (n := n) q,x) hx
+    let cot := P.cotangentReindex s hs
+    let e := P.stress_between_marks b q a ha x hx imm
+    let encode := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+    let native := P.nativeStressAtMark b q x hx imm
+    let Q := fun j i => e (encode.symm (l j i))
+    (LinearIndependent ℝ (fun i : G×Fin 96 => native (Q i.1 i.2)) ∧
+      (∀ T v₁ v₂,pencilAt W' C' v₁ v₂ T=HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1)
+        (native T).val (cot v₁) (cot v₂)) ∧
+      (∀ j,u j∈plane ∧ pivot.read (u j)=1 ∧
+        0<sign*originalSquare (I := IM) k.1 (cot (u j)) (native (e (encode.symm tested))).val ∧
+        finrank ℝ (rightAt W' C' (u j))=96 ∧ (∀ i,r j i∈rightAt W' C' (u j)) ∧
+        ∃ basis : Module.Basis (Fin 96) ℝ (leftAt W' C' (u j)),∀ i,(basis i:C'.ker)=Q j i))
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private def MaterialKernelPatch.fullWeakAt
+    (q : Parameter) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (x : ChartSpace) (u : G → Cov) (r : G → Fin 2 → Cov) : Prop :=
+  ∃ hx : (q,x)∈P.rawSource,
+    let C' := AtCompression q x hx imm
+    let s := MarkAt q x
+    let W' := Forms b P s
+    let k := sprayMark ord (μ x)
+    let hs := P.within_support (materialRawDecode (n := n) q,x) hx
+    ∃ (right : ∀ j i,r j i∈rightAt W' C' (u j)) (onto : Surjective C'),
+      let weak := fun i : G × Fin 2 =>
+        (weakReading W' C' onto (u i.1) ⟨r i.1 i.2,right i.1 i.2⟩).comp (P.normalCoord s imm).toLinearMap
+      LinearIndependent ℝ weak ∧
+        ∀ i j,weak i (MC radius B (materialRawDecode (n := n) q) k (P.heldCoord x hs (finBasis ℝ P.domain j)))=
+          P.weakBasisValues b q x (u i.1) (r i.1 i.2) j
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private def MaterialKernelPatch.fullCubicAt
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (w : ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (r : G → Fin 2 → Cov) (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (col : G → Label → Table) : Prop :=
+  ∃ hx : (q,w.1)∈P.rawSource, ∀ j,
+    col j = P.signedMaterialCubic b q a ha w.1 hx imm (l j) (r j) ∧
+      Submodule.span ℝ (range (col j)) = ⊤
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private def MaterialKernelPatch.fullPacketAt
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
+    (w : ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (u : G → Cov) (r : G → Fin 2 → Cov) (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (col : G → Label → Table) : Prop :=
+  ∃ hx : (q,w.1)∈P.rawSource,
+    P.fullGroupAt b q a ha w.1 hx imm w.2 sign plane pivot u r l col
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullPointCert
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
+    (w : ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (u : G → Cov) (r : G → Fin 2 → Cov) (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (col : G → Label → Table)
+    (signed : P.fullSignedAt b q a ha imm sign plane pivot w u r l)
+    (valid : P.fullWeakAt b q imm w.1 u r)
+    (full : P.fullCubicAt b q a ha imm w r l col) :
+    P.fullPacketAt b q a ha imm sign plane pivot w u r l col := by
+  refine Exists.elim signed ?_
+  intro hx source
+  refine Exists.elim valid ?_
+  intro hw rights
+  refine Exists.elim rights ?_
+  intro right regular
+  refine Exists.elim regular ?_
+  intro onto vals
+  refine Exists.elim full ?_
+  intro hc same
+  exact ⟨hx,P.fullPointPack b q a ha w.1 hx imm w.2 sign plane pivot u r l col hf
+    source onto right vals.1 vals.2 same⟩
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullSignedRight
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
+    (w : ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (u : G → Cov) (r : G → Fin 2 → Cov) (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (signed : P.fullSignedAt b q a ha imm sign plane pivot w u r l) :
+    ∃ hx : (q,w.1)∈P.rawSource,∀ j i,
+      r j i∈rightAt (Forms b P (MarkAt q w.1)) (AtCompression q w.1 hx imm) (u j) := by
+  refine Exists.elim signed ?_
+  intro hx h
+  exact ⟨hx,fun j => (h.2.2 j).2.2.2.2.1⟩
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullSignedStart
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker} {sign : ℝ}
+    {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
+    (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
+      plane (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n) :
+    let C₀ := AtCompression q a ha imm
+    let encode := cubicKernelCoordinatesEquiv C₀.ker
+    P.electedFamilyNeighborhood b q a ha imm F →
+    ∃ U u r l,fullWindowData (a,encode τ)
+      (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
+      (fun j i => encode ((F.mark j).leftVector i))
+      (P.fullSignedAt b q a ha imm sign plane pivot)
+      U u r l := by
+  intro C₀ encode signed
+  exact signed
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullWeakStep
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker} {sign : ℝ}
+    {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
+    (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
+      plane (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    let C₀ := AtCompression q a ha imm
+    let encode := cubicKernelCoordinatesEquiv C₀.ker
+    fullWeakPass (a,encode τ)
+      (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
+      (fun j i => encode ((F.mark j).leftVector i))
+      (P.fullSignedAt b q a ha imm sign plane pivot)
+      (fun w => P.weakBasisValues b q w.1) (fun w => P.fullWeakAt b q imm w.1) := by
+  intro C₀ encode U u r l data
+  let E := ChartSpace × CubicKernelCoordinates C₀.ker
+  let c : E := (a,encode τ)
+  have op := data.1
+  have zU := data.2.1
+  have init := data.2.2.1
+  have smooth := data.2.2.2.1
+  have selected (w : E) (hw : w∈U) := fullProofWitness (P.fullSignedRight b q a ha imm sign plane pivot w
+    (fun j => u j w) (fun j => r j w) (fun j => l j w) (data.2.2.2.2 w hw))
+  have admitted (w : E) (hw : w∈U) : (q,w.1)∈P.rawSource := (selected w hw).1
+  have rr (w : E) (hw : w∈U) (j : G) (i : Fin 2) :
+      r j w i∈rightAt (Forms b P (MarkAt q w.1)) (AtCompression q w.1 (admitted w hw) imm) (u j w) :=
+    (selected w hw).2 (admitted w hw) j i
+  let W₀ := Forms b P (MarkAt q a)
+  have weakAt := fullWeakCenter (I:=G) (X:=Cov) (E:=Fin (n-1) → ℝ) W₀ C₀ onto
+    (fun j => u j c) (fun j => (F.mark j).u) (fun j i => ⟨r j c i,rr c zU j i⟩)
+    (fun j => (F.mark j).rightPair) (fun j => (init j).1) (fun j => (init j).2.1) F.weak_independent
+  refine Exists.elim (P.weak_group_window (Z:=E) b q c U op zU Prod.fst admitted contDiffOn_fst
+    imm hf hflag hsite u r (fun j => (smooth j).1) (fun j => (smooth j).2.1) rr onto weakAt) ?_
+  intro V weak
+  refine ⟨V,weak.1,weak.2.1,weak.2.2.1,weak.2.2.2.1,?_⟩
+  intro w hw
+  refine Exists.elim (weak.2.2.2.2 w hw) ?_
+  intro hU regular
+  exact ⟨admitted w hU,rr w hU,regular⟩
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullCubicStep
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker} {sign : ℝ}
+    {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
+    (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
+      plane (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    let C₀ := AtCompression q a ha imm
+    let encode := cubicKernelCoordinatesEquiv C₀.ker
+    fullCubicPass (a,encode τ)
+      (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
+      (fun j i => encode ((F.mark j).leftVector i))
+      (P.fullSignedAt b q a ha imm sign plane pivot)
+      (P.fullCubicAt b q a ha imm) := by
+  intro C₀ encode U u r l data
+  let E := ChartSpace × CubicKernelCoordinates C₀.ker
+  let c : E := (a,encode τ)
+  have op := data.1
+  have zU := data.2.1
+  have init := data.2.2.1
+  have smooth := data.2.2.2.1
+  have selected (w : E) (hw : w∈U) := fullProofWitness (P.fullSignedRight b q a ha imm sign plane pivot w
+    (fun j => u j w) (fun j => r j w) (fun j => l j w) (data.2.2.2.2 w hw))
+  have admitted (w : E) (hw : w∈U) : (q,w.1)∈P.rawSource := (selected w hw).1
+  have full (j : G) := P.fullCenterSpan b q a ha imm (l j c) (r j c)
+    (F.mark j).leftVector (fun i => ((F.mark j).rightPair i).val)
+    (init j).2.2 (init j).2.1 (F.mark j).cubic
+  refine Exists.elim (P.cubic_group_window (Z:=E) b q c U op zU Prod.fst admitted contDiffOn_fst
+    imm hf hflag hsite l r (fun j => (smooth j).2.2) (fun j => (smooth j).2.1) full) ?_
+  intro A hA
+  refine Exists.elim hA ?_
+  intro col cubic
+  refine ⟨A,col,cubic.1,cubic.2.1,cubic.2.2.1,cubic.2.2.2.1,?_⟩
+  intro w hw
+  refine Exists.elim (cubic.2.2.2.2 w hw) ?_
+  intro hU same
+  exact ⟨admitted w hU,same⟩
+
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullNeighborhoodOfSigned
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker} {sign : ℝ}
+    {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
+    (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
+      plane (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
+    (signed : P.electedFamilyNeighborhood b q a ha imm F) :
+    P.fullGroupNeighborhood b q a ha imm F := by
+  let C₀ := AtCompression q a ha imm
+  let encode := cubicKernelCoordinatesEquiv C₀.ker
+  exact fullWindowCombine (I:=G) (J:=Label) (Z:=ChartSpace × CubicKernelCoordinates C₀.ker)
+    (X:=Cov) (K:=CubicKernelCoordinates C₀.ker) (W:=Fin (finrank ℝ P.domain) → ℝ) (T:=Table)
+    (a,encode τ)
+      (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
+      (fun j i => encode ((F.mark j).leftVector i))
+      (P.fullSignedAt b q a ha imm sign plane pivot)
+      (fun w => P.weakBasisValues b q w.1)
+      (P.fullPacketAt b q a ha imm sign plane pivot)
+      (fun w => P.fullWeakAt b q imm w.1)
+      (P.fullCubicAt b q a ha imm)
+      (P.fullSignedStart b q a ha imm F signed)
+      (P.fullWeakStep b q a ha imm F hf hflag hsite)
+      (P.fullCubicStep b q a ha imm F hf hflag hsite)
+      (P.fullPointCert b q a ha imm sign plane pivot hf)
+
 set_option maxHeartbeats 2000000 in
 set_option synthInstance.maxHeartbeats 100000 in
 /-- The elected left bases and directions persist on a common open
@@ -477,72 +791,8 @@ theorem MaterialKernelPatch.full_group_neighborhood
         (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n),
       P.fullGroupNeighborhood b q a ha imm F := by
   intro C₀ encode W₀ onto τ sign plane pivot F
-  let E := ChartSpace × CubicKernelCoordinates C₀.ker
-  let c : E := (a,encode τ)
-  refine Exists.elim (P.signed_material_neighborhood b room q a ha imm hf hflag hsite
-    onto τ sign plane pivot F) ?_
-  intro U hU
-  refine Exists.elim hU ?_
-  intro u hu
-  refine Exists.elim hu ?_
-  intro r hr
-  refine Exists.elim hr ?_
-  intro l data
-  have op := data.1
-  have zU := data.2.1
-  have init := data.2.2.1
-  have smooth := data.2.2.2.1
-  have «on» := data.2.2.2.2
-  have selected (w : E) (hw : w∈U) := fullProofWitness («on» w hw)
-  have admitted (w : E) (hw : w∈U) : (q,w.1)∈P.rawSource := (selected w hw).1
-  have signed (w : E) (hw : w∈U) := (selected w hw).2 (admitted w hw)
-  have rr (w : E) (hw : w∈U) (j : G) (i : Fin 2) :
-      r j w i∈rightAt (Forms b P (MarkAt q w.1)) (AtCompression q w.1 (admitted w hw) imm) (u j w) :=
-    (((signed w hw).2.2 j).2.2.2.2.1 i)
-  have weakAt := fullWeakCenter (I:=G) (X:=Cov) (E:=Fin (n-1) → ℝ) W₀ C₀ onto
-    (fun j => u j c) (fun j => (F.mark j).u) (fun j i => ⟨r j c i,rr c zU j i⟩)
-    (fun j => (F.mark j).rightPair) (fun j => (init j).1) (fun j => (init j).2.1) F.weak_independent
-  refine Exists.elim (P.weak_group_window (Z:=E) b q c U op zU Prod.fst admitted contDiffOn_fst
-    imm hf hflag hsite u r (fun j => (smooth j).1) (fun j => (smooth j).2.1) rr onto weakAt) ?_
-  intro V weak
-  have subV := weak.2.2.1
-  let src (w : E) (hw : w∈V) := admitted w (subV hw)
-  have full (j : G) := P.fullCenterSpan b q a ha imm (l j c) (r j c)
-    (F.mark j).leftVector (fun i => ((F.mark j).rightPair i).val)
-    (init j).2.2 (init j).2.1 (F.mark j).cubic
-  refine Exists.elim (P.cubic_group_window (Z:=E) b q c V weak.1 weak.2.1 Prod.fst src contDiffOn_fst
-    imm hf hflag hsite l r (fun j i => ((smooth j).2.2 i).mono subV)
-    (fun j i => ((smooth j).2.1 i).mono subV) full) ?_
-  intro A hA
-  refine Exists.elim hA ?_
-  intro col cubic
-  have subA := cubic.2.2.1
-  have sub := subA.trans subV
-  let point := fun (w : E) (v : G → Cov) (s : G → Fin 2 → Cov)
-      (t : G → Fin 96 → CubicKernelCoordinates C₀.ker) (p : G → Label → Table) =>
-    ∃ hx : (q,w.1)∈P.rawSource,
-      P.fullGroupAt b q a ha w.1 hx imm w.2 sign plane pivot v s t p
-  have cert (w : E) (hw : w∈A) :
-      point w (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) := by
-    have hV := subA hw
-    have hU := sub hw
-    let hx := admitted w hU
-    refine Exists.elim (weak.2.2.2.2 w hV) ?_
-    intro hU' regular
-    refine Exists.elim regular ?_
-    intro onto' valid
-    refine Exists.elim (cubic.2.2.2.2 w hw) ?_
-    intro hV' same
-    exact ⟨hx,P.fullPointPack b q a ha w.1 hx imm w.2 sign plane pivot
-      (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w) hf
-      (signed w hU) onto' (rr w hU) valid.1 valid.2 same⟩
-  have assembled := fullWindowIntro (I:=G) (J:=Label) (Z:=E) (X:=Cov)
-    (K:=CubicKernelCoordinates C₀.ker) (W:=Fin (finrank ℝ P.domain) → ℝ) (T:=Table)
-    c U V A subV subA cubic.1 cubic.2.1 u r l col
-    (fun j => (F.mark j).u) (fun j i => ((F.mark j).rightPair i).val)
-    (fun j i => encode ((F.mark j).leftVector i))
-    (fun w => P.weakBasisValues b q w.1) point init smooth weak.2.2.2.1 cubic.2.2.2.1 cert
-  exact assembled
+  exact P.fullNeighborhoodOfSigned b q a ha imm F hf hflag hsite
+    (P.signed_material_neighborhood b room q a ha imm hf hflag hsite onto τ sign plane pivot F)
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/
@@ -560,6 +810,29 @@ def MaterialKernelPatch.physicalGroupNeighborhoodAt
           (Reg s) (originalMaterialPivot (X := Cov) j) (P.cubicBeta s) (P.cubicMask s) n,
           P.fullGroupNeighborhood b q a ha imm family
 
+/- Use the actual signed witnesses from the existing rotation and fiber
+theorems, including the prescribed inverse image of the stress. -/
+set_option maxHeartbeats 1400000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.fullPhysicalOfSigned
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
+    (signed : P.signedNeighborhoodAt b q a ha imm) :
+    P.physicalGroupNeighborhoodAt b q a ha imm := by
+  unfold MaterialKernelPatch.physicalGroupNeighborhoodAt
+  intro s C₀ native σ hσ sign hs
+  refine Exists.elim (signed σ hσ sign hs) ?_
+  intro onto planes
+  refine Exists.elim planes ?_
+  intro plane pivots
+  refine Exists.elim pivots ?_
+  intro j row
+  refine Exists.elim row.2 ?_
+  intro F initial
+  exact ⟨onto,plane,j,row.1,F,P.fullNeighborhoodOfSigned b q a ha imm F hf hflag hsite initial⟩
+
 theorem MaterialKernelPatch.physicalGroupNeighborhoodAt_of_fiber
     (room : 17*96≤n) (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -567,21 +840,8 @@ theorem MaterialKernelPatch.physicalGroupNeighborhoodAt_of_fiber
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
     (fiber : P.neighborhoodGroupFiber b imm q (MarkAt q a) ha) :
     P.physicalGroupNeighborhoodAt b q a ha imm := by
-  let s := MarkAt q a
-  let C₀ := AtCompression q a ha imm
-  let jPivot := fun j : Fin (finrank ℝ Cov) => originalMaterialPivot (X := Cov) j
-  let family := fun (onto : Surjective C₀) (τ : ↥C₀.ker) (sign : ℝ)
-    (plane : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)) =>
-    RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label)
-      (Forms b P s) C₀ onto τ sign plane (Reg s) (jPivot j) (P.cubicBeta s) (P.cubicMask s) n
-  let test := fun h k sign plane j (F : family h k sign plane j) =>
-    P.fullGroupNeighborhood b q a ha imm (onto := h) (τ := k) (sign := sign)
-      (plane := plane) (pivot := jPivot j) F
-  have supply := P.full_group_neighborhood b room q a ha imm hf hflag hsite
-  have result := liftFullGroupFiber (onto := Surjective C₀)
-    (P.nativeStressAtMark b q a ha imm) (fun plane : Submodule ℝ Cov => finrank ℝ plane = n/9)
-    family test fiber (fun h k sign plane j F => supply h k sign plane (jPivot j) F)
-  exact result
+  exact P.fullPhysicalOfSigned b q a ha imm hf hflag hsite
+    (P.signedNeighborhoodAt_of_fiber b room q a ha imm hf hflag hsite fiber)
 
 end MaterialPatchProofs
 
@@ -597,28 +857,16 @@ theorem OriginalRegularSignedGroupRotation.full_physical_groups_at
     (k : PaidMark n M lo hi) :
     ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
       sprayMark ord (μ a)=k ∧ P.physicalGroupNeighborhoodAt b q a ha imm := by
-  refine Exists.elim elected ?_
-  intro centers data
-  refine Exists.elim data ?_
-  intro U dataU
-  refine Exists.elim dataU ?_
-  intro μ dataμ
-  refine Exists.elim dataμ ?_
-  intro L dataL
-  refine Exists.elim dataL ?_
-  intro count tables
-  refine Exists.elim tables ?_
-  intro chart info
-  refine Exists.elim (info.2.1 k) ?_
-  intro j covered
-  refine Exists.elim covered ?_
-  intro a inside
-  refine Exists.elim inside.2 ?_
-  intro i hit
-  have ha := hit.2
-  have fiber := info.2.2 j i a ha
-  have group := (chart j i).physicalGroupNeighborhoodAt_of_fiber b room q a ha imm hf hflag hsite fiber
-  exact ⟨μ j,chart j i,a,ha,hit.1,group⟩
+  refine Exists.elim (OriginalRegularSignedGroupRotation.material_neighborhood_at
+    b «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B imm q room hf hflag hsite elected k) ?_
+  intro μ patches
+  refine Exists.elim patches ?_
+  intro P points
+  refine Exists.elim points ?_
+  intro a sources
+  refine Exists.elim sources ?_
+  intro ha hit
+  exact ⟨μ,P,a,ha,hit.1,P.fullPhysicalOfSigned b q a ha imm hf hflag hsite hit.2⟩
 
 #print axioms MaterialKernelPatch.fullGroupAt
 #print axioms MaterialKernelPatch.fullGroupNeighborhood
