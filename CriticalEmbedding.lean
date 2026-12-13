@@ -85568,7 +85568,7 @@ theorem RegisteredRadialData.actual_palette_room
   have trials (k:ℕ) (B I:ℝ) := (registered_fine_reference_entry (registeredMaterialTensor n) dual basis geometry
     k (Checks.outputGrade (blockExponent (k+1))) count₀ (slots k) (early k) (det k) d power ε₀ thin
     (single k B I) (pair k B I) (hold k) (show (0:ℝ)<reserve k from (layout k).2.1) A hA (criticalDim n-n)).2
-  let bill := fun z:ℝ => |z|*inv + value*inv^3
+  let bill := fun z:ℝ => |z| * inv + value*inv^3
   have billNN (z:ℝ) : 0 ≤ bill z := add_nonneg (mul_nonneg (abs_nonneg _) invNN)
     (mul_nonneg vNN (pow_nonneg invNN 3))
   have window (k:ℕ) (z:ℝ) := (registered_wide_word_entry (parAt k) A δ₀ atlas.radius (bill z)
@@ -86469,7 +86469,7 @@ theorem RegisteredRadialData.actual_kept_palette_room
   have trials (k:ℕ) (B I:ℝ) := (registered_fine_reference_entry (registeredMaterialTensor n) dual basis geometry
     k (Checks.outputGrade (blockExponent (k+1))) count₀ (slots k) (early k) (det k) d power ε₀ thin
     (single k B I) (pair k B I) (hold k) (show (0:ℝ)<reserve k from (layout k).2.1) A hA (criticalDim n-n)).2
-  let bill := fun z:ℝ => |z|*inv + value*inv^3
+  let bill := fun z:ℝ => |z| * inv + value*inv^3
   have billNN (z:ℝ) : 0 ≤ bill z := add_nonneg (mul_nonneg (abs_nonneg _) invNN)
     (mul_nonneg vNN (pow_nonneg invNN 3))
   have window (k:ℕ) (z:ℝ) := (registered_wide_word_entry (parAt k) A δ₀ atlas.radius (bill z)
