@@ -119,6 +119,28 @@ local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
 
+private local instance windowSubspaceFree {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (U : Submodule ℝ X) : Module.Free ℝ U :=
+  Module.Free.of_divisionRing ℝ U
+
+private local instance windowLinearSpace {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedSpace ℝ (X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := Y)
+
+private theorem regularSchurAtSameMark
+    {X E₀ J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E₀] [Module ℝ E₀] [FiniteDimensional ℝ E₀] [Fintype J]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (A : W →ₗ[ℝ] E₀)
+    {onto₀ : Surjective A} {k : A.ker} {sg : ℝ} {s t : Submodule ℝ X}
+    {v : CubicWitnessPivot X ℝ} {beta : J → X} {mask : J → ℝ} {m₀ : ℕ}
+    (family : RegularSignedGroupFamily W A onto₀ k sg s t v beta mask m₀)
+    (j : Fin (m₀/(17*96))) {u : X} (initial : u = (family.mark j).u) :
+    Surjective (intrinsicTerminalSchur W (s ⊓ v.read.ker) A u) ∧
+    Surjective (intrinsicTerminalSchur W t A u) := by
+  rw [initial]
+  exact (RegularSignedGroupFamily.at_mark (W := W) (C := A) family j).2
+
 section Programs
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
@@ -139,7 +161,7 @@ variable {b P}
 
 set_option maxHeartbeats 4200000 in
 set_option synthInstance.maxSize 4096 in
-set_option synthInstance.maxHeartbeats 120000 in
+set_option synthInstance.maxHeartbeats 320000 in
 /-- On one open set about the original tested stress the complete
 projective and registered Schur differentials at every previously
 chosen direction are onto for the actual varying compression. -/
@@ -153,13 +175,16 @@ theorem MaterialKernelPatch.RawSignedProgram.regular_schur_window
       Surjective (intrinsicTerminalSchur (W_at w) (Reg (mark₀ w)) (C_at w hx) (L.u j w)) := by
   classical
   let c : Z := center₀
-  let H := plane⊓pivot.read.ker
+  let H : Submodule ℝ Cov := plane⊓pivot.read.ker
   let S (w : Z) := mark₀ w
   let R (w : Z) := Reg (S w)
   let reg := materialSchurAxes P.cubicBeta (S c)
-  obtain ⟨atC,mem,sm⟩ := P.registered_schur_axes b (S c) hf hflag hsite
+  have axes := P.registered_schur_axes b (S c) hf hflag hsite
+  have atC := axes.1
+  have mem := axes.2.1
+  have sm := axes.2.2
   have admitted (w : Z) (hw : w∈L.region) := (L.physical w hw).choose
-  have rs := P.raw_submersion.2.1.comp (contDiffOn_fst : ContDiffOn ℝ ∞ Prod.fst L.region) admitted
+  have rs : ContDiffOn ℝ ∞ (fun w : Z => P.rawRead w.1) L.region := P.raw_submersion.2.1.comp (contDiffOn_fst : ContDiffOn ℝ ∞ Prod.fst L.region) admitted
   have ss : ContDiffOn ℝ ∞ S L.region := contDiff_fst.snd.contDiffOn.prodMk rs.snd
   have inChart := (P.cubic_inputs b hf hflag hsite).2.2.2.2
   let haAxis (_ : Z) (i : Fin (finrank ℝ H)) := (finBasis ℝ H i : Cov)
@@ -175,11 +200,10 @@ theorem MaterialKernelPatch.RawSignedProgram.regular_schur_window
     exact (finBasis ℝ (R c)).span_eq
   have rsmooth (i) : ContDiffOn ℝ ∞ (fun w => regAxis w i) L.region :=
     (sm i).comp ss (fun w hw => inChart w.1 (admitted w hw))
-  have centerNormal (j : G) :
-      Surjective (intrinsicTerminalSchur (W_at c) H C₀ (L.u j c)) ∧
-        Surjective (intrinsicTerminalSchur (W_at c) (R c) C₀ (L.u j c)) := by
-    rw [show L.u j c = (F.mark j).u from (L.initial j).1]
-    exact (RegularSignedGroupFamily.at_mark (W := Forms b P (MarkAt q a)) (C := C₀) F j).2
+  have centerNormal (j : G) := regularSchurAtSameMark
+    (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2)))
+    (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)
+    F j (u := L.u j c) (L.initial j).1
   have hProgram (j : G) := one_group_schur_window L j width spray hf hflag hsite
     (fun _ => H) haAxis hMem (fun _ => contDiffOn_const) hSpan (centerNormal j).1
   have rProgram (j : G) := one_group_schur_window L j width spray hf hflag hsite
