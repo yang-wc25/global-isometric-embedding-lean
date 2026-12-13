@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
 import CriticalEmbedding.Coefficients.NativeInstalledAnalyticTail
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
 import CriticalEmbedding.Reference.C1Realization
 
 /-! The true compact-source buffered atlas, elected physical quartic
@@ -8,26 +9,88 @@ blocks and fully priced first two grades of the selected original
 embedded graph. -/
 
 noncomputable section
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
-open scoped Classical BigOperators ContDiff Topology
+open scoped Classical BigOperators ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+universe uM
+variable {n : ℕ} {M : Type uM} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [CompactSpace M]
 
+set_option quotPrecheck false
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Q" => ((n-2)*(n-1)/2)
-local notation "Amb" => ReferenceAmbient n
+local notation "Amb" => CriticalEmbedding.E (2*n-1)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 local notation "X" => CriticalEmbedding.E n
-local notation "State" => PhysicalIterationState (n:=n) (M:=M)
 local notation "Rad" => {r : ℝ // 0<r}
+set_option quotPrecheck true
+
+/-- The installed analytic atlas is selected from the same preferred
+charts used by the original cutoff price menu. The chart identity is
+retained with this very atlas throughout the block family. -/
+theorem original_metric_analytic_starts_preferred
+    (hn : max originalFourThreshold physicalSchurThreshold≤n)
+    (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
+    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+      ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let dist := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
+      let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+      ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
+        (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
+        (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
+        Draft.heightMargins (fun x => s • height x) dist cb db ∧
+        ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
+          (∀ i w,|atlas.cutoff i w| ≤ 1) ∧
+          (∀ i : indices,(atlas.chart i).toPartialEquiv=extChartAt IM (i:M)) ∧
+          ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+          ∀ room : ℝ,∀ pos : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
+            ∃ B : PhysicalTransferBlocks atlas,QuarticBlockPrices B comparison velocity ∧
+              ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
+              ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
+              ∀ request : ℕ → ℝ,(∀ j,0<request j) →
+                let initial := weightInitialAllowance request cap
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                  (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
+                  EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
+                    («guard»:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
+                  ∀ c : indices → X,∃ small : (e:ℝ)≤1,
+                    OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
+  intro h₇
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,choose⟩ :=
+    original_metric_first_tables.{uM,uM} (n := n) (M := M) hn g U hU Nmin
+  obtain ⟨indices,atlas,hA,charted⟩ := exists_preferred_unit_bufferedScalarAtlas (n:=n) (M:=M)
+  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table (n := n) (M := M) atlas hA g
+  refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,hA,charted,L,α,radius,hL,hα,hr,one,?_⟩
+  intro room pos within comparison velocity
+  obtain ⟨block,prices,observations⟩ := exists_physicalBlockFamily atlas comparison velocity
+  let B := physicalTransferBlocksOfExitFamily atlas block (fun r => (prices r).1) observations
+  have priced : QuarticBlockPrices B comparison velocity := prices
+  have monoGrade (j : ℕ) : (B.block j).grade≤(B.block (j+1)).grade := by
+    rw [(priced j).1,(priced (j+1)).1]
+    exact physicalOutputGrade_mono j
+  obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
+  refine ⟨B,priced,cap,pay,metric,?_⟩
+  intro f gram contract
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
+  have firsts : FirstTableBlockStarts B g h₇ (fun x => s • height x) cb db :=
+    choose f gram contract («ι» := ↥indices) (atlas := atlas) B
+  exact install h₇ (fun x => s • height x) cb db firsts
 
 /-- The original metric chooses the finite cutoffs and the uniform
 comparison class before the reference is supplied. Each price menu
@@ -41,14 +104,14 @@ theorem original_metric_analytic_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
         Draft.heightMargins (fun x => s • height x) dist cb db ∧
         ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
-          (∀ i w,|atlas.cutoff i w|≤1) ∧
+          (∀ i w,|atlas.cutoff i w| ≤ 1) ∧
           ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
           ∀ room : ℝ,∀ pos : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
             ∃ B : PhysicalTransferBlocks atlas,QuarticBlockPrices B comparison velocity ∧
@@ -56,80 +119,17 @@ theorem original_metric_analytic_starts
               ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
-                    (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
+                    («guard»:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
                   ∀ c : indices → X,∃ small : (e:ℝ)≤1,
                     OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,choose⟩ := original_metric_first_tables hn g U hU Nmin
-  obtain ⟨indices,atlas,hA⟩ := exists_unit_bufferedScalarAtlas (n:=n) (M:=M)
-  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table atlas hA g
-  refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,hA,L,α,radius,hL,hα,hr,one,?_⟩
-  intro room pos within comparison velocity
-  obtain ⟨block,prices,observations⟩ := exists_physicalBlockFamily atlas comparison velocity
-  let B := physicalTransferBlocksOfExitFamily atlas block (fun r => (prices r).1) observations
-  have priced : QuarticBlockPrices B comparison velocity := prices
-  have monoGrade (j : ℕ) : (B.block j).grade≤(B.block (j+1)).grade := by
-    rw [(priced j).1,(priced (j+1)).1]
-    exact physicalOutputGrade_mono j
-  obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
-  refine ⟨B,priced,cap,pay,metric,?_⟩
-  intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
-
-/-- The installed analytic atlas is selected from the same preferred
-charts used by the original cutoff price menu. The chart identity is
-retained with this very atlas throughout the block family. -/
-theorem original_metric_analytic_starts_preferred
-    (hn : max originalFourThreshold physicalSchurThreshold≤n)
-    (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
-      ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
-    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-    let dist := fun x y : M => (riemannianEDist IM x y).toReal
-    ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
-      let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
-      ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
-        (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
-        (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
-        Draft.heightMargins (fun x => s • height x) dist cb db ∧
-        ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
-          (∀ i w,|atlas.cutoff i w|≤1) ∧
-          (∀ i : indices,(atlas.chart i).toPartialEquiv=extChartAt IM (i:M)) ∧
-          ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
-          ∀ room : ℝ,∀ pos : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
-            ∃ B : PhysicalTransferBlocks atlas,QuarticBlockPrices B comparison velocity ∧
-              ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
-              ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
-              ∀ request : ℕ → ℝ,(∀ j,0<request j) →
-                let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
-                  (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
-                  EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
-                    (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
-                  ∀ c : indices → X,∃ small : (e:ℝ)≤1,
-                    OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
-  intro h₇
-  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,choose⟩ := original_metric_first_tables hn g U hU Nmin
-  obtain ⟨indices,atlas,hA,charted⟩ := exists_preferred_unit_bufferedScalarAtlas (n:=n) (M:=M)
-  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table atlas hA g
-  refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,hA,charted,L,α,radius,hL,hα,hr,one,?_⟩
-  intro room pos within comparison velocity
-  obtain ⟨block,prices,observations⟩ := exists_physicalBlockFamily atlas comparison velocity
-  let B := physicalTransferBlocksOfExitFamily atlas block (fun r => (prices r).1) observations
-  have priced : QuarticBlockPrices B comparison velocity := prices
-  have monoGrade (j : ℕ) : (B.block j).grade≤(B.block (j+1)).grade := by
-    rw [(priced j).1,(priced (j+1)).1]
-    exact physicalOutputGrade_mono j
-  obtain ⟨cap,pay,metric,install⟩ := buy room pos within B monoGrade observations
-  refine ⟨B,priced,cap,pay,metric,?_⟩
-  intro f gram contract
-  exact install h₇ _ cb db (choose f gram contract (atlas:=atlas) B)
+  obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,cutoffs,_,menus⟩ :=
+    original_metric_analytic_starts_preferred hn g U hU Nmin
+  exact ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,cutoffs,menus⟩
 
 /-- The compact manifold supplies a single C¹ realization of the reserved
 metric and its approximation contract. All block families and initial requests use
@@ -142,7 +142,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
@@ -150,7 +150,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
         Draft.heightMargins (fun x => s • height x) dist cb db ∧
         ∃ f : M → Amb, Draft.c1Realizes g₀ f ∧ Draft.approximationContract g₀ f ∧
         ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
-          (∀ i w,|atlas.cutoff i w|≤1) ∧
+          (∀ i w,|atlas.cutoff i w| ≤ 1) ∧
           (∀ i : indices,(atlas.chart i).toPartialEquiv=extChartAt IM (i:M)) ∧
           ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
           ∀ room : ℝ,∀ pos : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
@@ -158,10 +158,10 @@ theorem original_metric_analytic_starts_of_horizontalStart
               ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
               ∀ request : ℕ → ℝ,(∀ j,0<request j) →
                 let initial := weightInitialAllowance request cap
-                ∃ hp : ∀ j,0<initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+                ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
                   (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
                   EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
-                    (guard:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
+                    («guard»:=room) (hg:=pos) (fun x => s • height x) cb db F e μ ∧
                   ∀ c : indices → X,∃ small : (e:ℝ)≤1,
                     OriginalAnalyticRefinement atlas B g F c e small μ L α room pos initial := by
   intro h₇
@@ -169,7 +169,7 @@ theorem original_metric_analytic_starts_of_horizontalStart
   obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,cutoffs,charted,
     L,α,radius,hL,hα,hradius,hone,menus⟩ := original_metric_analytic_starts_preferred hn g U hU Nmin
   have hn₃ : 3 ≤ n := (show 3 ≤ 7 by decide).trans h₇
-  obtain ⟨f,gram,approximation⟩ := Reference.exists_c1_reference hn₃ g₀
+  obtain ⟨f,gram,approximation⟩ := Reference.exists_c1_reference (n := n) (M := M) hn₃ g₀
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,f,gram,approximation,
     indices,atlas,cutoffs,charted,L,α,radius,hL,hα,hradius,hone,?_⟩
   intro room positive inside comparison velocity
@@ -193,7 +193,7 @@ theorem original_metric_buffered_reference_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
@@ -221,7 +221,7 @@ theorem original_metric_buffered_reference_starts
     J.toContinuousLinearMap.contMDiff.comp smooth
   have inject : Injective height := J.injective.comp embed.injective
   have immersion (x : M) : Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x) :=
-    injective_mfderiv_linear_isometry J (smooth.mdifferentiableAt (by simp)) (injb x)
+    injective_mfderiv_linear_isometry (n := n) (f := b₀) (x := x) J (smooth.mdifferentiableAt (by simp)) (injb x)
   obtain ⟨s,hs,g₀,reserved,half⟩ := exists_reserved_height_metric g height hh
   obtain ⟨c,d,hcd⟩ :=
     exists_heightMargins_of_injective_immersion g height (hh.of_le (by simp)) inject immersion
@@ -234,15 +234,15 @@ theorem original_metric_buffered_reference_starts
     fun u => funext (criticalHeightReadout_graph h₇ u height s),?_⟩
   intro f exactGram approximation
   obtain ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,four,buy⟩ :=
-    four_directions_on_smooth_horizontal_reference ((le_max_left _ _).trans hn)
+    four_directions_on_smooth_horizontal_reference (n := n) (M := M) ((le_max_left _ _).trans hn)
       g₀ g f exactGram approximation U hU Nmin
   have response := original_metric_graph_response g₀ g h₇ height s hh hs inject reserved half
     dist (s*c) (s*d) margins f refF buy
-  have material := FourDirectionPulseData.responding_material
-    (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+  have material := FourDirectionPulseData.responding_material (P := refF) (imm := immRef)
+    (U := U) (Nmin := Nmin) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
     (cb:=s*c) (db:=s*d) (lim:=f) smoothRef four response
-  have buffered := RespondingMaterialData.buffered_gaussian_material
-    (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+  have buffered := RespondingMaterialData.buffered_gaussian_material (f := refF) (imm := immRef)
+    (U := U) (Nmin := Nmin) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
     (cb:=s*c) (db:=s*d) (lim:=f) ((le_max_right _ _).trans hn) smoothRef material
   exact ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,material,buffered⟩
 
@@ -258,7 +258,7 @@ theorem original_metric_preferred_buffered_starts
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
@@ -275,7 +275,7 @@ theorem original_metric_preferred_buffered_starts
           ∃ imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) refF x),
             (∀ x,‖refF x-f x‖≤a) ∧ referenceDerivativeBound g₀ f refF a ∧
             ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
-              (∀ i w,|atlas.cutoff i w|≤1) ∧
+              (∀ i w,|atlas.cutoff i w| ≤ 1) ∧
               (∀ i : indices,(atlas.chart i).toPartialEquiv=extChartAt IM (i:M)) ∧
               RespondingMaterialData refF imm g U Nmin g₀ h₇ height s dist cb db f ∧
               BufferedGaussianMaterialData refF imm g U Nmin g₀ h₇ height s dist cb db f := by
@@ -303,7 +303,7 @@ theorem original_metric_preferred_buffered_starts_of_horizontalStart
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
@@ -320,7 +320,7 @@ theorem original_metric_preferred_buffered_starts_of_horizontalStart
           ∃ imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) refF x),
             (∀ x,‖refF x-f x‖≤a) ∧ referenceDerivativeBound g₀ f refF a ∧
             ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
-              (∀ i w,|atlas.cutoff i w|≤1) ∧
+              (∀ i w,|atlas.cutoff i w| ≤ 1) ∧
               (∀ i : indices,(atlas.chart i).toPartialEquiv=extChartAt IM (i:M)) ∧
               RespondingMaterialData refF imm g U Nmin g₀ h₇ height s dist cb db f ∧
               BufferedGaussianMaterialData refF imm g U Nmin g₀ h₇ height s dist cb db f := by
@@ -329,12 +329,14 @@ theorem original_metric_preferred_buffered_starts_of_horizontalStart
   obtain ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,buy⟩ := original_metric_preferred_buffered_starts hn g U hU Nmin
   have hn₃ : 3≤n := (show 3≤7 by decide).trans h₇
-  obtain ⟨f,realizes,approximation⟩ := Reference.exists_c1_reference hn₃ g₀
+  obtain ⟨f,realizes,approximation⟩ := Reference.exists_c1_reference (n := n) (M := M) hn₃ g₀
   exact ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,f,realizes,approximation,buy f realizes approximation⟩
 
 #print axioms original_metric_buffered_reference_starts
 #print axioms original_metric_preferred_buffered_starts
 #print axioms original_metric_preferred_buffered_starts_of_horizontalStart
+
+#print axioms original_metric_analytic_starts
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
