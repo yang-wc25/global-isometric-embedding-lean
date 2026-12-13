@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMatchedCalibration
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
 
 /-! A common flag label contains a pair of zero/full rectangles and a
 rectangle of the full all-polynomial diagram. The small zero stratum of
@@ -185,32 +185,9 @@ local notation "feet" => footprint (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 
-/-- Both projections of the labels are monotone. Saturation is required
-on the actual full zero locus of the matched rectangle. -/
-def FullLink := {p : Idx × JJ // (F p.1).large.val.2⊆fullRoom p.2 ∧
-    ∀ t : Disc,t.val∈(F p.1).large.val.2 → μ t∈(full).domain p.1.markChart}
-
 local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-instance : Preorder L := by
-  unfold FullLink
-  infer_instance
-
-def toMatched : L →o Idx := ⟨fun w => w.val.1,fun _ _ le => le.1⟩
-def toFullRoom : L →o JJ := ⟨fun w => w.val.2,fun _ _ le => le.2⟩
-
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "getF" => toFullRoom (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-
-theorem full_sheet_inside (l : L) : (F (getM l)).large.val.1⊆(fullN (getF l)).val.1 := by
-  intro sheet h
-  change π₂ sheet∈fullRoom (getF l)
-  exact l.property.1 (show π₂ sheet∈(F (getM l)).large.val.2 from h.1)
-
-theorem small_saturated (l : L) (t : smallDisc) (inside : t.val∈(F (getM l)).small.val.2) :
-    ν t∈(full).domain (getM l).markChart := by
-  have large : (fDisc t).val∈(F (getM l)).large.val.2 :=
-    (F (getM l)).parameter_maps inside
-  exact l.property.2 (fDisc t) large
 
 private theorem neighborhood_above {Y : Type*} [TopologicalSpace Y] {A : Set Y} (u : A) {V : Set A}
     (near : V∈𝓝 u) : ∃ B∈𝓝 u.val,(Subtype.val : A → Y) ⁻¹' B⊆V :=
@@ -294,4 +271,3 @@ end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.linked_finite_lower
 #print axioms MatchedEnergyRoom.link_augmentation
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
-
