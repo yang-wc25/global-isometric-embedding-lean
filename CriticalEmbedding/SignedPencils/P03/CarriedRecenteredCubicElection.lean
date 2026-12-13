@@ -208,6 +208,95 @@ local notation "Held" => PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlo
 local notation "PencilJ" => 13603*(Nat.sqrt n+1)
 local notation "Erase" => (31*n+9)/10
 
+private abbrev carriedCenteredRows {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
+    [Fintype Donor] [Fintype Copy] {d k q : ℕ}
+    («D» : NativeInventory (IM n) M n pos) (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (mc : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (donor sw : RetainedSite n («D».beforePulse+1) → M → ℝ) (lo hi δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (bM : Basis (Fin n) ℝ (Eu n))
+    (recipe : Recipe M «D».beforePulse k) (P u : M → Eu d) (graph : M → Eu («D».beforePulse+1)) (δ₀ : ℝ)
+    (hu : ContMDiff (IM n) (IM d) ∞ u) (hb : ContMDiff (IM n) (IM («D».beforePulse+1)) ∞ graph)
+    (hiu : ∀ x, Function.Injective (mfderiv (IM n) (IM d) u x)) (door : ProjectionDoor (n:=n) P u)
+    (wk : Fin k → M → Eu d) (hw : ∀ h x, recipe.weight h x ≠ 0 → wk h x ∈ normalSpace (I:=IM n) P x)
+    (wt : ∀ h x, |recipe.weight h x| ≤ 1) (unit : ∀ h x, recipe.weight h x ≠ 0 → inner ℝ (wk h x) (wk h x) = 1)
+    (r : Fin «D».beforePulse → Width) (μ : Fin «D».beforePulse → ℝ) (rp : Width) (up : ℝ)
+    (base : FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (Modes n) (RetainedSite n («D».beforePulse+1)) (Eu n))
+    (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin (d-n))) (χ : Fin «D».beforePulse → M → ℝ)
+    (pay : Donor → Fin «D».beforePulse)
+    (R cutoff : OldLine n → M × ℝ → ℝ) (ε : ℝ) (atlas : NativeCompactMarkAtlas «D».atlas n lo hi)
+    (frame : atlas.ids → ∀ x, Eu (d-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x)
+    (seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) (referenceGraph u graph δ₀) x)
+    (A' : OldLine n → M × ℝ → Eu 4 →L[ℝ] Eu d) : Prop :=
+    let axis := fundedTorusAxis n
+    let recv := fundedReceiver «D».name
+    let det := restoredMasterCode z «D».name recv (rowCode code)
+    let layout := CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
+    let old := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z mc «D».name ρ θ raw i x
+    let g := solvedScalarFamily layout sw old ε
+    let data := registeredSolvedRecipe recipe g
+    let F := referenceGraph u graph δ₀
+    let cols := actualGraphColumns data P u graph δ₀ hiu door wk hw
+    let st := realize (n:=n) data cols F r μ rp up
+    let acc := fun x => pulseK data cols (st «D».beforePulse) (x,(rp:ℝ)⁻¹*data.pulsePhase x)
+    let Ψ : (OldLine n → Eu 4 →L[ℝ] Eu d) → M × ℝ → OldLine n → Eu 4 →L[ℝ] Eu d := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
+    ∃ hn' : ∀ t j v, A' j t v∈normalSpace (I:=IM n) P t.1,
+    ∃ hΨ : ∀ b t j v, Ψ b t j v∈normalSpace (I:=IM n) P t.1,
+    (∀ t j, Ψ 0 t j=A' j t) ∧
+    (∀ b t j, (∑ k : Fin 4, ‖Ψ b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
+    ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
+    let center := atlas.center i
+    let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
+    let pulse := fun x => data.pulseAmplitude (inv x)*‖acc (inv x)‖
+    ∀ source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (inv x)),
+    let src := registeredElectedFourier «D» raw z source inv
+    let fourM := registeredFundedMasterData base layout.target recv (fun s => donor s ∘ inv) δ C det
+    let four := registeredOptionalInventory «D» sf sw inv fourM
+    let valid := actualGraphColumns_valid data P u graph δ₀ hu hb hiu door wk hw wt unit
+    let carr := realize_carries data cols F r μ rp up valid doors («D».beforePulse+1)
+    let L := fun x => realizedTerminalSplit data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)
+    let fields := fun i y => g (inv y) i
+    let strength := fun (i : Fin («D».beforePulse+1)) x => Fin.lastCases (pulse x) (fun j => data.amplitude j (inv x)) i
+    ∀ initial : Window (Register n) (InstalledPacket.Label four) Donor Copy n (d+(«D».beforePulse+1)) (d+(«D».beforePulse+1)),
+    let w := fun (Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1) =>
+      carriedTerminalWindow (registeredFourSlotData src (fun j x => Φ (inv x,pulse x) j))
+        four L id pay fields strength ((st («D».beforePulse+1)).F ∘ inv) initial
+    let axes := fun t => recipeCarriedAxes F (seed i) (st («D».beforePulse+1)) carr (inv (initial.point t))
+    let f := recipeTerminalFrame names data χ inv initial.point axes acc
+    let order := nativeMeasuredSlotOrder «D»
+    let packet := fun (Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1) (t : Eu n) => registeredNamedGroupData names order (w Φ) f (ordinaryPositionOrder names f rfl) Fin.castSucc bM
+      (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1) t
+    let square := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)).toLinearEquiv.trans
+      (physicalCoefficientTensorEquiv bM)
+    let slow := fun t => (inv (initial.point t),pulse (initial.point t))
+    let reader := fun t => (frame i (slow t).1).symm.toContinuousLinearEquiv
+    let β := fun t => nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) (initial.point t)
+    let mask := fun t => nativeChartTerminalMask «D» (center:M) sf sw (initial.point t)
+    let field := fun (q : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) j =>
+      (Ψ q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
+    let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
+    ∀ y : Eu n, let x := initial.point y
+    x∈(extChartAt (IM n) (center:M)).target → ∀ hs : pulse x∈Icc lo hi,
+    let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (inv x) (initial.scale:ℝ) (⟨pulse x,hs⟩ : Icc lo hi)
+    let lift := Exists.choose (nativeClosedAngleMark_onto mark)
+    lift∈atlas.core i →
+    let a := nativeLiftCoordinates (I:=IM n) (center:M) lift
+    let marks := fun t : Eu n => (initial.point t,fun j => a.2.1 j +
+      (masterSlowMap axis raw (slow t).1 j - masterSlowMap axis raw (slow y).1 j)/(initial.scale:ℝ),
+      (slow t).2)
+    ∀ heldJet : Eu n → Eu n →L[ℝ] Tensor →L[ℝ] Eu q,
+    let jet := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
+      let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+        (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
+      heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
+        (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (marks v.2) l 1)))
+    ∀ stress : ((actual (0,y)).full square).ker, stress≠0 →
+    ∃ plus minus : CoordinatedReferenceCubicMarkRows (Y:=Eu (d-n)) («IM» := IM n) n
+      P Prod.fst R cutoff A' square (fun v => (actual v).full square) jet y,
+      plus.y=slow y ∧ minus.y=slow y ∧ HEq plus.reader (reader y) ∧ HEq minus.reader (reader y) ∧
+      plus.stress=stress ∧ minus.stress=stress ∧ plus.sign=1 ∧ minus.sign= -1 ∧
+      plus.β=β y ∧ minus.β=β y ∧ plus.mask=mask y ∧ minus.mask=mask y
+
 theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
     [Fintype Donor] [Fintype Copy] {d k q : ℕ}
     («D» : NativeInventory (IM n) M n pos) (raw : «D».Inputs → M → ℝ) (hr : ∀ i, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -266,69 +355,15 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-      ∃ hn' : ∀ t j v, Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j v∈normalSpace (I:=IM n) P t.1,
-      ∃ hΨ : ∀ b t j v, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j v∈normalSpace (I:=IM n) P t.1,
-      (∀ t j, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) 0 t j=Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) ∧
-      (∀ b t j, (∑ k : Fin 4, ‖(referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
-      ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
-      let center := atlas.center i
-      let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
-      let pulse := fun x => data.pulseAmplitude (inv x)*‖acc (inv x)‖
-      ∀ source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (inv x)),
-      let src := registeredElectedFourier «D» raw z source inv
-      let fourM := registeredFundedMasterData base layout.target recv (fun s => donor s ∘ inv) δ C det
-      let four := registeredOptionalInventory «D» sf sw inv fourM
-      let valid := actualGraphColumns_valid data P u graph δ₀ hu hb hiu door wk hw wt unit
-      let carr := realize_carries data cols F r μ rp up valid doors («D».beforePulse+1)
-      let L := fun x => realizedTerminalSplit data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)
-      let fields := fun i y => g (inv y) i
-      let strength := fun (i : Fin («D».beforePulse+1)) x => Fin.lastCases (pulse x) (fun j => data.amplitude j (inv x)) i
-      ∀ initial : Window (Register n) (InstalledPacket.Label four) Donor Copy n (d+(«D».beforePulse+1)) (d+(«D».beforePulse+1)),
-      let w := fun (Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1) =>
-        carriedTerminalWindow (registeredFourSlotData src (fun j x => Φ (inv x,pulse x) j))
-          four L id pay fields strength ((st («D».beforePulse+1)).F ∘ inv) initial
-      let axes := fun t => recipeCarriedAxes F (seed i) (st («D».beforePulse+1)) carr (inv (initial.point t))
-      let f := recipeTerminalFrame names data χ inv initial.point axes acc
-      let order := nativeMeasuredSlotOrder «D»
-      let packet := fun Φ t => registeredNamedGroupData names order (w Φ) f (ordinaryPositionOrder names f rfl) Fin.castSucc bM
-        (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1) t
-      let square := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)).toLinearEquiv.trans
-        (physicalCoefficientTensorEquiv bM)
-      let slow := fun t => (inv (initial.point t),pulse (initial.point t))
-      let reader := fun t => (frame i (slow t).1).symm.toContinuousLinearEquiv
-      let β := fun t => nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) (initial.point t)
-      let mask := fun t => nativeChartTerminalMask «D» (center:M) sf sw (initial.point t)
-      let field := fun (q : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) j =>
-        ((referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
-      let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
-      ∀ y : Eu n, let x := initial.point y
-      x∈(extChartAt (IM n) (center:M)).target → ∀ hs : pulse x∈Icc lo hi,
-      let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (inv x) (initial.scale:ℝ) (⟨pulse x,hs⟩ : Icc lo hi)
-      let lift := Exists.choose (nativeClosedAngleMark_onto mark)
-      lift∈atlas.core i →
-      let a := nativeLiftCoordinates (I:=IM n) (center:M) lift
-      let marks := fun t : Eu n => (initial.point t,fun j => a.2.1 j +
-        (masterSlowMap axis raw (slow t).1 j - masterSlowMap axis raw (slow y).1 j)/(initial.scale:ℝ),
-        (slow t).2)
-      ∀ heldJet : Eu n → Eu n →L[ℝ] Tensor →L[ℝ] Eu q,
-      let jet := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
-        let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
-          (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
-        heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
-          (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (marks v.2) l 1)))
-      ∀ stress : ((actual (0,y)).full square).ker, stress≠0 →
-      ∃ plus minus : CoordinatedReferenceCubicMarkRows (Y:=Eu (d-n)) («IM» := IM n) n
-        P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) square (fun v => (actual v).full square) jet y,
-        plus.y=slow y ∧ minus.y=slow y ∧ HEq plus.reader (reader y) ∧ HEq minus.reader (reader y) ∧
-        plus.stress=stress ∧ minus.stress=stress ∧ plus.sign=1 ∧ minus.sign= -1 ∧
-        plus.β=β y ∧ minus.β=β y ∧ plus.mask=mask y ∧ minus.mask=mask y := by
+      carriedCenteredRows (Copy:=Copy) «D» raw z mc ρ sf θ donor sw lo hi δ C code bM
+        recipe P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up base names χ pay
+        R cutoff ε atlas frame seed (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) := by
   classical
   intro Ω axis recv det layout old off
-  have chosen := native_carried_exact_field_election (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨η,κ,hη,hκ,build⟩ := native_carried_exact_field_election (Donor:=Donor) (Copy:=Copy)
     «D» raw hr z mc ρ sf θ donor sw lo hi δ C code bM metric win hlarge θsw coords K O pwidth hsite
     recipe P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up base names χ pay
     hP hiP hdim R cutoff A₀ hnA hΩ hR hRs hχ hA henergy plateau rank off
-  rcases chosen with ⟨η,κ,hη,hκ,build⟩
   refine ⟨η,κ,hη,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,T,graphs⟩ := build ε hε
@@ -438,6 +473,106 @@ private theorem carried_recentered_readings {Nmin : Fin 2 → ℕ} (z : NativeIn
   funext l
   simp only [nativeFiniteAccelerationRows,nativeFiniteMarkedAngle,angles]
 
+private abbrev carriedCenteredCover {Nmin : Fin 2 → ℕ} {Ord Donor Copy : Type*}
+    [Fintype Donor] [Fintype Copy] {d k q : ℕ}
+    («D» : NativeInventory (IM n) M n pos) (raw : «D».Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (mc : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (donor sw : RetainedSite n («D».beforePulse+1) → M → ℝ) (lo hi δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+    (bM : Basis (Fin n) ℝ (Eu n))
+    (recipe : Recipe M «D».beforePulse k) (P u : M → Eu d) (graph : M → Eu («D».beforePulse+1)) (δ₀ : ℝ)
+    (hu : ContMDiff (IM n) (IM d) ∞ u) (hb : ContMDiff (IM n) (IM («D».beforePulse+1)) ∞ graph)
+    (hiu : ∀ x, Function.Injective (mfderiv (IM n) (IM d) u x)) (door : ProjectionDoor (n:=n) P u)
+    (wk : Fin k → M → Eu d) (hw : ∀ h x, recipe.weight h x ≠ 0 → wk h x ∈ normalSpace (I:=IM n) P x)
+    (wt : ∀ h x, |recipe.weight h x| ≤ 1) (unit : ∀ h x, recipe.weight h x ≠ 0 → inner ℝ (wk h x) (wk h x) = 1)
+    (r : Fin «D».beforePulse → Width) (μ : Fin «D».beforePulse → ℝ) (rp : Width) (up : ℝ)
+    (base : FourPartData Ord (OldLabel n) (Fin («D».beforePulse+1)) (Modes n) (RetainedSite n («D».beforePulse+1)) (Eu n))
+    (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin (d-n))) (χ : Fin «D».beforePulse → M → ℝ)
+    (pay : Donor → Fin «D».beforePulse)
+    (R cutoff : OldLine n → M × ℝ → ℝ) (ε : ℝ) (atlas : NativeCompactMarkAtlas «D».atlas n lo hi)
+    (frame : atlas.ids → ∀ x, Eu (d-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x)
+    (seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) (referenceGraph u graph δ₀) x)
+    (A' : OldLine n → M × ℝ → Eu 4 →L[ℝ] Eu d) : Prop :=
+    let axis := fundedTorusAxis n
+    let recv := fundedReceiver «D».name
+    let det := restoredMasterCode z «D».name recv (rowCode code)
+    let layout := CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))
+    let old := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z mc «D».name ρ θ raw i x
+    let g := solvedScalarFamily layout sw old ε
+    let data := registeredSolvedRecipe recipe g
+    let F := referenceGraph u graph δ₀
+    let cols := actualGraphColumns data P u graph δ₀ hiu door wk hw
+    let st := realize (n:=n) data cols F r μ rp up
+    let acc := fun x => pulseK data cols (st «D».beforePulse) (x,(rp:ℝ)⁻¹*data.pulsePhase x)
+    let Ψ : (OldLine n → Eu 4 →L[ℝ] Eu d) → M × ℝ → OldLine n → Eu 4 →L[ℝ] Eu d := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
+    ∃ hn' : ∀ t j v, A' j t v∈normalSpace (I:=IM n) P t.1,
+    ∃ hΨ : ∀ b t j v, Ψ b t j v∈normalSpace (I:=IM n) P t.1,
+    (∀ t j, Ψ 0 t j=A' j t) ∧
+    (∀ b t j, (∑ k : Fin 4, ‖Ψ b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
+    ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
+    let center := atlas.center i
+    let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
+    let pulse := fun x => data.pulseAmplitude (inv x)*‖acc (inv x)‖
+    ∀ source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (inv x)),
+    let src := registeredElectedFourier «D» raw z source inv
+    let fourM := registeredFundedMasterData base layout.target recv (fun s => donor s ∘ inv) δ C det
+    let four := registeredOptionalInventory «D» sf sw inv fourM
+    let valid := actualGraphColumns_valid data P u graph δ₀ hu hb hiu door wk hw wt unit
+    let carr := realize_carries data cols F r μ rp up valid doors («D».beforePulse+1)
+    let L := fun x => realizedTerminalSplit data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)
+    let fields := fun i y => g (inv y) i
+    let strength := fun (i : Fin («D».beforePulse+1)) x => Fin.lastCases (pulse x) (fun j => data.amplitude j (inv x)) i
+    ∀ initial : Window (Register n) (InstalledPacket.Label four) Donor Copy n (d+(«D».beforePulse+1)) (d+(«D».beforePulse+1)),
+    let w := fun (Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1) =>
+      carriedTerminalWindow (registeredFourSlotData src (fun j x => Φ (inv x,pulse x) j))
+        four L id pay fields strength ((st («D».beforePulse+1)).F ∘ inv) initial
+    let axes := fun t => recipeCarriedAxes F (seed i) (st («D».beforePulse+1)) carr (inv (initial.point t))
+    let f := recipeTerminalFrame names data χ inv initial.point axes acc
+    let order := nativeMeasuredSlotOrder «D»
+    let packet := fun (Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1) (t : Eu n) => registeredNamedGroupData names order (w Φ) f (ordinaryPositionOrder names f rfl) Fin.castSucc bM
+      (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1) t
+    let square := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)).toLinearEquiv.trans
+      (physicalCoefficientTensorEquiv bM)
+    let slow := fun t => (inv (initial.point t),pulse (initial.point t))
+    let reader := fun t => (frame i (slow t).1).symm.toContinuousLinearEquiv
+    let β := fun t => nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) (initial.point t)
+    let mask := fun t => nativeChartTerminalMask «D» (center:M) sf sw (initial.point t)
+    let field := fun (q : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) j =>
+      (Ψ q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
+    let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
+    let phase := fun t => masterSlowMap axis raw (slow t).1
+    let direct := fun t : Eu n => (initial.point t,fun j => phase t j / (initial.scale:ℝ),(slow t).2)
+    ∀ heldJet : Eu n → Eu n →L[ℝ] Tensor →L[ℝ] Eu q,
+    let jet := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
+      let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+        (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
+      heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
+        (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (direct v.2) l 1)))
+    let shape := fun v => (actual v).full square
+    ∀ (obs : Set (Eu n)), IsCompact obs → ∀ p₀ : obs,
+    (∀ y : obs, initial.point y ∈ (extChartAt (IM n) (center:M)).target) →
+    ∀ admissible : ∀ y : obs, pulse (initial.point y) ∈ Icc lo hi,
+    (∀ y : obs,
+      let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (slow y).1 (initial.scale:ℝ)
+        (⟨pulse (initial.point y),admissible y⟩ : Icc lo hi)
+      Exists.choose (nativeClosedAngleMark_onto mark) ∈ atlas.core i) →
+    (∀ y : obs, ∀ᶠ v in 𝓝 (0,(y:Eu n)), ContDiffAt ℝ ∞ shape v ∧ ContDiffAt ℝ ∞ jet v) →
+    ∀ (stressMetric : Tensor ≃L[ℝ] StrongDual ℝ Tensor),
+    (∀ ξ : Tensor, ξ ≠ 0 → 0 < stressMetric ξ ξ) →
+    ∀ samplingBase : Eu n → M, ContMDiff (IM n) (IM n) ∞ samplingBase →
+    ∀ prior : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))), volume prior = 0 →
+    ∃ (τ : ∀ v, (shape v).ker) (radius : ℝ), 0 < radius ∧
+      let core := obs ∩ Metric.closedBall (p₀:Eu n) radius
+      (p₀:Eu n) ∈ core ∧ IsCompact core ∧
+      ∀ sign : ℝ, sign = 1 ∨ sign = -1 → ∀ tol : ℝ, 0 < tol →
+      ∀ (meas : core → ∀ k, Measure (NativeMarkSource 96 k)), (∀ x k, (meas x k).IsAddHaarMeasure) →
+      ∀ (supp : core → ∀ k, Set (NativeMarkSource 96 k)), (∀ x k, IsCompact (supp x k)) →
+      ∃ b ∈ Metric.ball (0 : OldLine n → Eu 4 →L[ℝ] Eu d) tol,
+        (originalSprayRawDecode (OldLine n) d).symm b ∉ prior ∧
+        (∀ x ∈ core, ‖(τ (b,x) : Tensor)‖ = 1) ∧
+        PricedSmoothNativeSignedSamplingCover square stressMetric bM core
+          (fun x => shape (b,x)) (fun x => jet (b,x)) (fun x => τ (b,x)) (fun _ => sign) meas supp
+
 set_option maxHeartbeats 4000000 in
 /-- A carried election supplies its own unit stress and both marked signs.
 The compact window contains the prescribed material observation. Its leading
@@ -499,73 +634,9 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-      ∃ hn' : ∀ t j v, Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j v∈normalSpace (I:=IM n) P t.1,
-      ∃ hΨ : ∀ b t j v, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j v∈normalSpace (I:=IM n) P t.1,
-      (∀ t j, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) 0 t j=Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) ∧
-      (∀ b t j, (∑ k : Fin 4, ‖(referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
-      ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
-      let center := atlas.center i
-      let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
-      let pulse := fun x => data.pulseAmplitude (inv x)*‖acc (inv x)‖
-      ∀ source : TerminalFourierData (Register n) (OldLabel n) (PublicMode n) (Eu n) (fun x => normalSpace (I:=IM n) P (inv x)),
-      let src := registeredElectedFourier «D» raw z source inv
-      let fourM := registeredFundedMasterData base layout.target recv (fun s => donor s ∘ inv) δ C det
-      let four := registeredOptionalInventory «D» sf sw inv fourM
-      let valid := actualGraphColumns_valid data P u graph δ₀ hu hb hiu door wk hw wt unit
-      let carr := realize_carries data cols F r μ rp up valid doors («D».beforePulse+1)
-      let L := fun x => realizedTerminalSplit data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)
-      let fields := fun i y => g (inv y) i
-      let strength := fun (i : Fin («D».beforePulse+1)) x => Fin.lastCases (pulse x) (fun j => data.amplitude j (inv x)) i
-      ∀ initial : Window (Register n) (InstalledPacket.Label four) Donor Copy n (d+(«D».beforePulse+1)) (d+(«D».beforePulse+1)),
-      let w := fun (Φ : (t : M × ℝ) → OldLine n → Eu 4 →L[ℝ] normalSpace (I:=IM n) P t.1) =>
-        carriedTerminalWindow (registeredFourSlotData src (fun j x => Φ (inv x,pulse x) j))
-          four L id pay fields strength ((st («D».beforePulse+1)).F ∘ inv) initial
-      let axes := fun t => recipeCarriedAxes F (seed i) (st («D».beforePulse+1)) carr (inv (initial.point t))
-      let f := recipeTerminalFrame names data χ inv initial.point axes acc
-      let order := nativeMeasuredSlotOrder «D»
-      let packet := fun Φ t => registeredNamedGroupData names order (w Φ) f (ordinaryPositionOrder names f rfl) Fin.castSucc bM
-        (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1) t
-      let square := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin ((n+1).choose 2) => ℝ)).toLinearEquiv.trans
-        (physicalCoefficientTensorEquiv bM)
-      let slow := fun t => (inv (initial.point t),pulse (initial.point t))
-      let reader := fun t => (frame i (slow t).1).symm.toContinuousLinearEquiv
-      let β := fun t => nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) (initial.point t)
-      let mask := fun t => nativeChartTerminalMask «D» (center:M) sf sw (initial.point t)
-      let field := fun (q : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) j =>
-        ((referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
-      let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
-      let phase := fun t => masterSlowMap axis raw (slow t).1
-      let direct := fun t : Eu n => (initial.point t,fun j => phase t j / (initial.scale:ℝ),(slow t).2)
-      ∀ heldJet : Eu n → Eu n →L[ℝ] Tensor →L[ℝ] Eu q,
-      let jet := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) =>
-        let incl := (actual (0,v.2)).split.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
-          (ContinuousLinearMap.inr ℝ (Fin (verticalSlotCount n) → ℝ) (Eu (d-n)))
-        heldJet v.2 + residualShapeDerivative square (β v.2) (mask v.2) incl
-          (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (direct v.2) l 1)))
-      let shape := fun v => (actual v).full square
-      ∀ (obs : Set (Eu n)), IsCompact obs → ∀ p₀ : obs,
-      (∀ y : obs, initial.point y ∈ (extChartAt (IM n) (center:M)).target) →
-      ∀ admissible : ∀ y : obs, pulse (initial.point y) ∈ Icc lo hi,
-      (∀ y : obs,
-        let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (slow y).1 (initial.scale:ℝ)
-          (⟨pulse (initial.point y),admissible y⟩ : Icc lo hi)
-        Exists.choose (nativeClosedAngleMark_onto mark) ∈ atlas.core i) →
-      (∀ y : obs, ∀ᶠ v in 𝓝 (0,(y:Eu n)), ContDiffAt ℝ ∞ shape v ∧ ContDiffAt ℝ ∞ jet v) →
-      ∀ (stressMetric : Tensor ≃L[ℝ] StrongDual ℝ Tensor),
-      (∀ ξ : Tensor, ξ ≠ 0 → 0 < stressMetric ξ ξ) →
-      ∀ samplingBase : Eu n → M, ContMDiff (IM n) (IM n) ∞ samplingBase →
-      ∀ prior : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))), volume prior = 0 →
-      ∃ (τ : ∀ v, (shape v).ker) (radius : ℝ), 0 < radius ∧
-        let core := obs ∩ Metric.closedBall (p₀:Eu n) radius
-        (p₀:Eu n) ∈ core ∧ IsCompact core ∧
-        ∀ sign : ℝ, sign = 1 ∨ sign = -1 → ∀ tol : ℝ, 0 < tol →
-        ∀ (meas : core → ∀ k, Measure (NativeMarkSource 96 k)), (∀ x k, (meas x k).IsAddHaarMeasure) →
-        ∀ (supp : core → ∀ k, Set (NativeMarkSource 96 k)), (∀ x k, IsCompact (supp x k)) →
-        ∃ b ∈ Metric.ball (0 : OldLine n → Eu 4 →L[ℝ] Eu d) tol,
-          (originalSprayRawDecode (OldLine n) d).symm b ∉ prior ∧
-          (∀ x ∈ core, ‖(τ (b,x) : Tensor)‖ = 1) ∧
-          PricedSmoothNativeSignedSamplingCover square stressMetric bM core
-            (fun x => shape (b,x)) (fun x => jet (b,x)) (fun x => τ (b,x)) (fun _ => sign) meas supp := by
+      carriedCenteredCover (Copy:=Copy) «D» raw z mc ρ sf θ donor sw lo hi δ C code bM
+        recipe P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up base names χ pay
+        R cutoff ε atlas frame seed (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) := by
   classical
   intro Ω axis recv det layout old off
   have normal (b : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) (j : OldLine n) (v : Eu 4) :
@@ -575,11 +646,10 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
     rw [LinearMap.coe_toContinuousLinearMap']
     exact referenceNormalSphereSpray_normal (I := IM n) P Prod.fst (R j) (cutoff j) (A₀ j)
       (b j) 1 t (hnA t j) v
-  have chosen := native_carried_elected_cubic_marks (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨η,κ,hη,hκ,build⟩ := native_carried_elected_cubic_marks (Donor:=Donor) (Copy:=Copy)
     «D» raw hr z mc ρ sf θ donor sw lo hi δ C code bM metric win hlarge θsw coords K O pwidth hsite
     recipe P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up base names χ pay
     hP hiP hdim R cutoff A₀ hnA normal hR hRs hχ hA henergy plateau rank off
-  rcases chosen with ⟨η,κ,hη,hκ,build⟩
   refine ⟨η,κ,hη,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,T,graphs⟩ := build ε hε
