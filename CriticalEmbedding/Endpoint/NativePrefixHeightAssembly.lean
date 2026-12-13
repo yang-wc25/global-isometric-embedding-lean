@@ -13,6 +13,11 @@ the price quoted before the common amplitude is selected.
 noncomputable section
 namespace CriticalEmbedding.Endpoint
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
 open Function Set Filter Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
 open Installation Installation.FiniteInstallationFamily Installation.FirstJetClass
 open Installation.PulseStageMetricBudget Installation.NativeCircleJets
@@ -22,6 +27,8 @@ open scoped Classical ContDiff InnerProductSpace Topology BigOperators NNReal Bu
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "IM" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance 2200] finiteInstallationRiemannianTangentNorm
 private abbrev PrefixScale := {r : ℝ // 0<r}
 
 section CompactScalarInputs
@@ -453,10 +460,10 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
       (∀ i, KInit i ⊆ ΩInit i) → (∀ i, ΩInit i ⊆ (chart i).target) →
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-        (T : TerminalFourierData Reg Res Mode M W) (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+        (T : TerminalFourierData Reg Res Mode M W) («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
       ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
@@ -472,7 +479,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
         (∀ i x, ell i x ∈ Icc 0 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
@@ -483,7 +490,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -623,11 +630,11 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
       (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
   refine ⟨c,hc,d,hd,refF,regRef,injRef,valueRef,derRef,?_⟩
   intro ι finiteMenu chart he KInit ΩInit compactInit openInit fitInit targetInit
-    Reg Res Ax Mode Site finReg W groups spaces complete T D full sep regD φ ψ domain K
+    Reg Res Ax Mode Site finReg W groups spaces complete T «D» full sep regD φ ψ domain K
     openO compactK fit next inInit regular Kp patch compactPulse pulseFit pulseRegular
     patchOpen patchFit cover strength hstrength
   obtain ⟨R,hR,holds,B,hB,a,ha,Dmax,hD,limits⟩ := menu ι chart he KInit ΩInit compactInit openInit fitInit targetInit
-    Reg Res Ax Mode Site W T D full sep regD domain K openO compactK fit next inInit regular
+    Reg Res Ax Mode Site W T «D» full sep regD domain K openO compactK fit next inInit regular
     Kp patch compactPulse pulseFit pulseRegular patchOpen patchFit cover strength hstrength
   refine ⟨R,hR,holds,B,hB,a,ha,Dmax,hD,?_⟩
   intro η τ hη hτ τsmall
