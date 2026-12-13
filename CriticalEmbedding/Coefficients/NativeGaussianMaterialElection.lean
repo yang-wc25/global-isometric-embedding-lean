@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeGaussianTerminalHistory
 import CriticalEmbedding.Coefficients.NativeGaussianMaterialData
 import CriticalEmbedding.Coefficients.NativeGaussianReadTable
 import CriticalEmbedding.Coefficients.NativeElectedGaussianHistory
@@ -161,22 +162,6 @@ theorem RotatedRegularOriginalMean.gaussian_program
     Metric.isOpen_ball (Metric.mem_ball_self hr) passed late
   obtain ⟨hp,test,groups,rotation,unit,reads⟩ := saved
   exact ⟨q,hq.1,p,hp.1,test,groups,rotation,unit,reads,every p hp.2,gauss⟩
-
-variable {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code
-  (f := f) orderₚ radius₁ B} {p : Parameter}
-
-/-- All finite terminal chart budgets can be requested after the successful physical rotation. -/
-theorem OriginalGaussianReads.terminal_history (reads : Reads spray p)
-    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
-    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
-    {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M Model)
-    (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : «ι» → Set Model)
-    (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target) :
-    FixedRotationGraphProgram (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (K := K)
-      (g := g) (g₀ := g₀) (h₇ := h₇) (s := s) (dist := dist) (cb := cb) (db := db)
-      (lim := lim) (χ := χ) (weight := weight) (weak := weak) (fields := fields) :=
-  buy_fixed_rotation (hh := hh) (seed := seed) (spray := spray) (q := p) (chart := chart) (maximal := maximal)
-    (K := K) (compact := compact) (within := within) prices reads
 
 theorem NamedRegularSchurGraphFiber.with_gaussian_program (hn : 16320≤n)
     (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
