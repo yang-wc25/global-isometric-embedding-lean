@@ -9311,14 +9311,36 @@ theorem RegisteredRadialData.RoomPivot.to_pivot
     (rawSmooth:=elected.smoothRaw) (core:=elected.core) (copies:=elected.copies)
     (atlas:=elected.preferredAtlas) (names:=inventoryMeasuredRowNames elected.inventory) provided
 
+abbrev RegisteredRadialData.RoomPivotWithShell
+    {g : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (elected : RegisteredRadialData g distance) : Prop :=
+  OriginalRadialPrimaryInstallationWithShellReceipt true true (tol:=elected.tolerance)
+    (j₀:=registeredMaterialTensor n) (basis₀:=elected.b) (chart:=fun i : ↥elected.indices ↦ i.val)
+    (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (laws:=fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+    (bodies:=fun _ _ k ↦ nativeSamplingUnitBall k)
+    (hh:=elected.hh) (seed:=elected.seed) (spray:=elected.live) (q:=elected.p)
+    (g:=g) (g₀:=elected.reserved) (h₇:=elected.h7) (height:=elected.heightMap) (s:=elected.scale) (dist:=distance)
+    (cb:=elected.chord) (db:=elected.gap) (lim:=elected.lim) (χ:=elected.χ) (weight:=elected.weight) (weak:=elected.weak) (fields:=elected.fields)
+    (rawSmooth:=elected.smoothRaw) (core:=elected.core) (copies:=elected.copies)
+    (atlas:=elected.preferredAtlas) (names:=inventoryMeasuredRowNames elected.inventory) elected.radius
+    (fun book => book.originalOuterShell)
+
+theorem RegisteredRadialData.RoomPivotWithShell.to_rooms
+    {g : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    {elected : RegisteredRadialData g distance} (provided : elected.RoomPivotWithShell) :
+    elected.RoomPivot := by
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,_,installed⟩ := provided
+  exact ⟨book,δ₁,hδ,small,bank,fit,cash,installed⟩
+
 /-- For the prescribed metric, elect the full charts before choosing the
 rotation and retain the registered installation of those same samples. -/
-theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_rooms
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_outer_rooms
     (g : Reference.Draft.Metric n M)
     (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
-    ∃ elected : RegisteredRadialData g distance, elected.RoomPivot := by
+    ∃ elected : RegisteredRadialData g distance, elected.RoomPivotWithShell := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -9374,7 +9396,8 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_regis
     (core:=core) (copies:=copies) (atlas:=preferredAtlas) (names:=rowNames)
     tensor parent charted refSmooth refImm sites.layout.donor_smooth
     prog.switch_smooth sites.layout.selector_smooth solved pulseGeometry measured
-  have registered := PreferredMeasuredGaussianProgram.installed_radial_registered_budgets_with_pivot_and_witnesses
+  have registered := PreferredMeasuredGaussianProgram.installed_radial_registered_budgets_with_outer_shell
+    (keepWitnesses:=true)
     (basis₀:=b) («D»:=inventory) (raw:=raw') (hh:=hh) (seed:=seed) (rawSmooth:=smoothRaw)
     (core:=core) (copies:=copies) (atlas:=preferredAtlas) (names:=rowNames)
     (j₀:=tensor) (met:=met) (eb:=eb) (chart:=parent)
@@ -9388,13 +9411,32 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_regis
     z,m,ε,hε,pulseGeometry,indices,preferredAtlas,unitCut,charted,
     B',live,p,inBall,regular,rot,unit,reads,pair,complex,
     radius,posRadius,tolerance,posTol,fit,sampling,?_⟩,?_⟩
-  · have ordinary := OriginalRadialPrimaryInstallationAtWithWitnesses.to_original
+  · obtain ⟨book₀,δ₀,pos₀,small₀,bank₀,fit₀,cash₀,_,tail₀⟩ := installation
+    have ordinary := OriginalRadialPrimaryInstallationAtWithWitnesses.to_original
+      (holdPivot:=true) (registered:=true) (tol:=tolerance) (r:=radius)
+      (laws:=fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+      (bodies:=fun _ _ k ↦ nativeSamplingUnitBall k) (g:=g) (g₀:=reserved) (h₇:=h7)
+      (height:=heightMap) (s:=scale) (dist:=distance) (cb:=chord) (db:=gap) (lim:=lim)
+      (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
       (basis₀:=b) («D»:=inventory) (raw:=raw') (hh:=hh) (seed:=seed) (rawSmooth:=smoothRaw)
       (core:=core) (copies:=copies) (atlas:=preferredAtlas) (names:=rowNames)
-      (j₀:=tensor) (met:=met) (eb:=eb) (chart:=parent) (spray:=live) (q:=p) installation
+      (j₀:=tensor) (met:=met) (eb:=eb) (chart:=parent) (spray:=live) (q:=p)
+      ⟨book₀,δ₀,pos₀,small₀,bank₀,fit₀,cash₀,tail₀⟩
     obtain ⟨book,δ₁,hδ,small,anchors,within,cash,tail⟩ := ordinary
     exact ⟨book,δ₁,hδ,small,anchors,within,⟨cash.1,cash.2.1⟩,tail⟩
   · exact installation
+
+/-- For the prescribed metric, elect the full charts before choosing the
+rotation and retain the registered installation of those same samples. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_rooms
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ elected : RegisteredRadialData g distance, elected.RoomPivot := by
+  obtain ⟨elected,paid⟩ :=
+    CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_outer_rooms g dimension
+  exact ⟨elected,RegisteredRadialData.RoomPivotWithShell.to_rooms (elected:=elected) paid⟩
 
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_rooms
 #print axioms RegisteredRadialData.RoomPivot.to_pivot
@@ -57341,5 +57383,139 @@ theorem OriginalTerminalTemplates.registered_outer_shell_partition_price
     ((rooms i.val).subset ((part.buffer i.val).2 hc).1) t
 
 #print axioms OriginalTerminalTemplates.registered_outer_shell_partition_price
+
+/-- A unit loss covers the inverse spectral gap. It is charged once per
+row, with its own coefficient independent of the stage and of the draw. -/
+def OriginalTerminalTemplates.registeredShellBills
+    (cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
+      (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+      (fun _ _ k ↦ nativeSamplingUnitBall k) r) : Prop :=
+    ∃ coeff : ℝ≥0, ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+      (part : ReachedGaussianPartition rooms),
+      (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+      ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : nativeRadialBodies (ordinaryBody (owner i.val))
+        ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      let field := P.original j
+      let addr := (c,field.offset c + P.samplingRadius • t.val)
+      let ξ := field.frequency addr
+      let β := field.angular.right addr
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        ξ β (field.angular.left addr)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+      ∀ (a b η : ℝ), 0 < a → a ≤ 1 → 0 ≤ b → 0 ≤ η →
+      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * a^η)
+      ∀ width : ℝ, (⟨coeff,1⟩ : ForcingSeedRate).Pays a width (b+η) 0
+        ((1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹))
+
+theorem OriginalTerminalTemplates.originalOuterShell.pays_rows (shell : cbk.originalOuterShell) :
+    OriginalTerminalTemplates.registeredShellBills (parameter:=parameter) cbk := by
+  obtain ⟨C₀,nn,pay⟩ := OriginalTerminalTemplates.registered_outer_shell_partition_price
+    (parameter:=parameter) (cbk:=cbk) shell
+  refine ⟨⟨C₀,nn⟩,?_⟩
+  intro δ₀ pos small bank rad site owner rooms part trace i j c hc t P N₁ field addr ξ β pair W
+    a b η hp tiny bp ep gap width
+  have bound := pay bank rooms part trace i j c hc t a b η hp tiny bp ep
+  have hp₀ : 0 ≤ 1+ordinaryPrimitiveGramPrice 2 W := by
+    unfold ordinaryPrimitiveGramPrice
+    positivity
+  have hg : 0 ≤ gap := mul_nonneg (by norm_num) (mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hp.le _))
+  refine ⟨mul_nonneg (mul_nonneg hp₀ (sq_nonneg _)) (add_nonneg zero_le_one (inv_nonneg.mpr hg)),?_⟩
+  simpa [ForcingSeedRate.value] using bound
+
+#print axioms OriginalTerminalTemplates.originalOuterShell.pays_rows
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Module MeasureTheory Manifold Bundle
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint
+  GlobalPolynomialEndpoint.UniformEndpoint AngularPolynomial HeldHomotopy KernelTransport
+  FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline
+  Incidence.DetectorElection Incidence.ActualCopies DenseFundedCharacters
+  DenseRewrittenFunding FundedInertia Continuation DirectedMasterFunding
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+  Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.TerminalMetricBudget.InstalledPacket Installation.PulseStageMetricBudget
+  Installation.TerminalShapeBudget Installation.PolarGap Installation.NativeAccelerationJets
+open Endpoint Endpoint.InvoicePrimitives Endpoint.GaussianPrimary Reference Convergence Convergence.Smoothing Correction.Phase1
+  Correction.IntegerCarriers NewBatch01 NewBatch06 NewBatch09 SignedPencils
+  SignedPencils.P03 SignedPencils.P04 SliceCoordinates
+open scoped AtlasParameterInstances Classical ContDiff Topology BigOperators NNReal MeasureTheory Manifold
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+
+local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+attribute [local instance 2500] registeredRootRiemannianENorm
+
+set_option maxHeartbeats 42000000
+set_option synthInstance.maxHeartbeats 350000
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 24000
+
+/-- The installation and matrix payments share a single existential
+book. The fee is chosen before the first amplitude and the two bands. -/
+abbrev RegisteredRadialData.PaidRoomPivot
+    {g : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (elected : RegisteredRadialData g distance) : Prop :=
+  OriginalRadialPrimaryInstallationWithShellReceipt true true (tol:=elected.tolerance)
+    (j₀:=registeredMaterialTensor n) (basis₀:=elected.b) (chart:=fun i : ↥elected.indices ↦ i.val)
+    (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (laws:=fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+    (bodies:=fun _ _ k ↦ nativeSamplingUnitBall k)
+    (hh:=elected.hh) (seed:=elected.seed) (spray:=elected.live) (q:=elected.p)
+    (g:=g) (g₀:=elected.reserved) (h₇:=elected.h7) (height:=elected.heightMap) (s:=elected.scale) (dist:=distance)
+    (cb:=elected.chord) (db:=elected.gap) (lim:=elected.lim) (χ:=elected.χ) (weight:=elected.weight) (weak:=elected.weak) (fields:=elected.fields)
+    (rawSmooth:=elected.smoothRaw) (core:=elected.core) (copies:=elected.copies)
+    (atlas:=elected.preferredAtlas) (names:=inventoryMeasuredRowNames elected.inventory) elected.radius
+    (fun book => book.originalOuterShell ∧
+      OriginalTerminalTemplates.registeredShellBills (parameter:=elected.p) book)
+
+theorem RegisteredRadialData.RoomPivotWithShell.pay
+    {g : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    {elected : RegisteredRadialData g distance} (provided : elected.RoomPivotWithShell) :
+    elected.PaidRoomPivot := by
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,shell,installed⟩ := provided
+  refine ⟨book,δ₁,hδ,small,bank,fit,cash,⟨shell,?_⟩,installed⟩
+  exact OriginalTerminalTemplates.originalOuterShell.pays_rows (parameter:=elected.p) (cbk:=book) shell
+
+theorem RegisteredRadialData.PaidRoomPivot.to_rooms
+    {g : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    {elected : RegisteredRadialData g distance} (provided : elected.PaidRoomPivot) :
+    elected.RoomPivot := by
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,_,installed⟩ := provided
+  exact ⟨book,δ₁,hδ,small,bank,fit,cash,installed⟩
+
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_paid_rooms
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ elected : RegisteredRadialData g distance, elected.PaidRoomPivot := by
+  obtain ⟨elected,shell⟩ :=
+    CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_outer_rooms g dimension
+  exact ⟨elected,RegisteredRadialData.RoomPivotWithShell.pay (elected:=elected) shell⟩
+
+#print axioms RegisteredRadialData.PaidRoomPivot.to_rooms
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_paid_rooms
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
