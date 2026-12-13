@@ -139,6 +139,9 @@ private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := infe
 
 set_option quotPrecheck false
 set_option maxRecDepth 8192
+set_option maxHeartbeats 4800000
+set_option synthInstance.maxHeartbeats 160000
+set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -225,7 +228,13 @@ variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s d
 variable {hh ratios rp rt strength A price η μ B spray q u}
 variable (place : (OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u))
 
-local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
+private abbrev electionWindowRecipe : Recipe M «D».beforePulse 4 :=
+  ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+      amplitude := fun i => physicalDonorWeight χ
+        (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+        strength i.castSucc } : Recipe M «D».beforePulse 4)
+local notation "innerData" => electionWindowRecipe («D» := «D») (raw := raw) (z := z) (m := m)
+  (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := strength) (weight := weight) (χ := χ)
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "initialₑ" => referenceGraph u physicalHeight s
@@ -241,7 +250,17 @@ local notation "αt" => (A*rt)
 local notation "bCount" => «D».beforePulse
 variable (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale) (pulseWidth : Installation.FiniteInstallationFamily.Scale)
 local notation "stₑ" => realize (n := n) innerData columnsₑ initialₑ width αₑ pulseWidth αp
-variable (doors : ∀ j≤«D».beforePulse,ProjectionDoor (n := n) ((realize (n := n) (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) (actualGraphColumns (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) f u (inventoryHeight «D» height) s place.immersive place.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)) (referenceGraph u (inventoryHeight «D» height) s) width (fun i : Fin «D».beforePulse => A*ratios i) pulseWidth (A*rp)) j).F ((realize (n := n) (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) (actualGraphColumns (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) f u (inventoryHeight «D» height) s place.immersive place.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)) (referenceGraph u (inventoryHeight «D» height) s) width (fun i : Fin «D».beforePulse => A*ratios i) pulseWidth (A*rp)) (j+1)).F)
+variable (doors : ∀ j≤«D».beforePulse,
+  let recipe₀ :=
+    ({ (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) with
+        amplitude := fun i => physicalDonorWeight χ
+          (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
+          strength i.castSucc } : Recipe M «D».beforePulse 4)
+  let cols₀ := actualGraphColumns recipe₀ f u (inventoryHeight «D» height) s
+    place.immersive place.door weak (fun i x _ => (And.left (And.right (And.right (And.right fields)))) i x)
+  let hist₀ := realize (n := n) recipe₀ cols₀ (referenceGraph u (inventoryHeight «D» height) s)
+    width (fun i => A*ratios i) pulseWidth (A*rp)
+  ProjectionDoor (n := n) (hist₀ j).F (hist₀ (j+1)).F)
 local notation "rowsₑ" => historyDebit (n := n) innerData columnsₑ initialₑ width αₑ pulseWidth αp
 local notation "slopeₑ" => historySlope αₑ αp
 local notation "carryₑ" => realize_carries innerData columnsₑ initialₑ width αₑ pulseWidth αp validₑ doors bCount
@@ -312,7 +331,8 @@ local notation:max "termR" τ:arg t:arg => totalRatio τ t
 
 
 local notation:max "debit" held:arg τ:arg t:arg => Hdebit ε (ordₑ t) (pulseR t) (termR τ t) held
-local notation:max "recipe" held:arg => innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
+local notation:max "recipe" held:arg => electionWindowRecipe («D» := «D») (raw := raw) (z := z)
+  (m := m) (ρ := ρ) (θ := θ) (ds := ds) (ε := ε) (strength := held) (weight := weight) (χ := χ)
 local notation:max "colₑ" held:arg u:arg p:arg => actualGraphColumns (recipe held) f u physicalHeight s (p).immersive (p).door weak member₄
 local notation:max "criticalF" u:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
 local notation "Φₑ" => solvedScalarFamily (CoupledQuint.measuring pos «D».name (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds (fun x i =>
@@ -758,7 +778,7 @@ theorem PricedMeasuredTerminalHistory.signed_metric_history
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i w k,IsCompact (support i w k))
     (mass : ∀ i w k,0<law i w k (support i w k))
@@ -832,9 +852,9 @@ theorem PricedMeasuredTerminalHistory.full_rank_signed_metric_history
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i w k,IsCompact (support i w k))
     (mass : ∀ i w k,0<law i w k (support i w k))
@@ -941,9 +961,9 @@ theorem MeasuredShapePurchase.full_rank_signed_metric_program
     (r tol : ℝ) (tolPos : 0<tol) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i w k,IsCompact (support i w k))
     (mass : ∀ i w k,0<law i w k (support i w k))
@@ -5568,7 +5588,7 @@ private theorem compactAngle_deriv {B : Type*} [NormedAddCommGroup B] [NormedSpa
       field θ t:=f (key θ,t)
       regular θ:=(sf.comp (contDiff_const.prodMk contDiff_id)).contDiffOn
       joint k _:=by
-        let pull := ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k=>L)
+        let pull := ContinuousMultilinearMap.compContinuousLinearMapL (F:=B) (fun _ : Fin k=>L)
         have reg := (sf.iteratedFDeriv_right (m:=∞) (i:=k) (by simp)).continuous
         have c : Continuous (fun w : ℝ × θSpace => (key w.2,w.1)) :=
           (ck.comp continuous_snd).prodMk continuous_fst
@@ -5709,7 +5729,7 @@ private theorem joint_spatial_derivative {X Y : Type*} [NormedAddCommGroup X] [N
   let U : Set (P×X):=univ ×ˢ O
   have ou : IsOpen U:=isOpen_univ.prod op
   let L:=ContinuousLinearMap.inr ℝ P X
-  let pull := ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k=>L)
+  let pull := ContinuousMultilinearMap.compContinuousLinearMapL (F:=Y) (fun _ : Fin k=>L)
   have cont : ContinuousOn (iteratedFDeriv ℝ k H) U :=
     (smooth.continuousOn_iteratedFDerivWithin (m:=k) (by simp) ou.uniqueDiffOn).congr
       (fun x hx=>(iteratedFDerivWithin_of_isOpen k ou hx).symm)
@@ -13612,7 +13632,9 @@ private theorem material_real_strain_symmetric (P:QuarticMeanField n M)
   let t:=inverseChartTangent ob z v
   change site.σ⁻¹*(inner ℝ (a s) (b t)+inner ℝ (b s) (a t))=
     site.σ⁻¹*(inner ℝ (a t) (b s)+inner ℝ (b t) (a s))
-  rw [real_inner_comm (a t) (b s),real_inner_comm (b t) (a s),add_comm (inner ℝ (b s) (a t))]
+  apply congrArg (fun z : ℝ => site.σ⁻¹ * z)
+  exact (add_comm _ _).trans (congrArg₂ (· + ·) (real_inner_comm (a t) (b s))
+    (real_inner_comm (b t) (a s)))
 
 private theorem material_symmetric_stress_injective (tensor:S≃ₗ[ℝ]SymmetricSquare Model)
     {A B:ChartForm Model} (a:∀u v,A u v=A v u) (b:∀u v,B u v=B v u)
@@ -15035,7 +15057,9 @@ private theorem ReachedGaussianTarget.admitted_stage_rows (order j:ℕ) (C:ℝ) 
   rw [same]
   refine ⟨?_,?_⟩
   · have s:ContDiffOn ℝ J (fun z=>∑a,f a z) (ball c (r/2)):=ContDiffOn.sum (fun a _=>smoothAt a)
-    simpa only [Finset.sum_apply] using s
+    exact s.congr (by
+      intro y _
+      simp only [Finset.sum_apply])
   intro z hz k hk
   rw [iteratedFDeriv_sum_apply (fun a _=>((smoothAt a).contDiffAt (isOpen_ball.mem_nhds hz)).of_le (by exact_mod_cast hk))]
   apply (norm_sum_le _ _).trans
@@ -15097,7 +15121,9 @@ theorem ReachedGaussianPartition.admitted_shared_plan_remainder (order p:ℕ) (C
     rw [taylor,mul_sub]
   have reg:ContDiffOn ℝ J (∑j:Fin (p+1),summand j) O:=by
     have s:ContDiffOn ℝ J (fun z=>∑j:Fin (p+1),summand j z) O:=ContDiffOn.sum (fun j _=>smoothSummand j)
-    simpa only [Finset.sum_apply] using s
+    exact s.congr (by
+      intro y _
+      simp only [Finset.sum_apply])
   refine ⟨reg.congr agrees,?_⟩
   intro z hz k hk
   have «near»:(field-target)=ᶠ[𝓝 z] ∑j:Fin (p+1),summand j:=eventuallyEq_of_mem (openO.mem_nhds hz) agrees
@@ -15253,8 +15279,8 @@ private theorem material_weighted_finite_sum {κ:Type*} [Fintype κ] {O:Set Mode
   refine ⟨ContDiffOn.sum (s:=Finset.univ) (fun i _=>(each i).1),
     Finset.sum_nonneg (fun i _=>(each i).2.1),?_⟩
   intro k hk z hz
-  change (w:ℝ)^k*‖iteratedFDeriv ℝ k (∑i,f i) z‖≤_
-  rw [iteratedFDeriv_sum_apply (fun i _=>((each i).1.contDiffAt (opened.mem_nhds hz)).of_le (by exact_mod_cast hk))]
+  rw [iteratedFDeriv_fun_sum_apply (f:=f) (u:=Finset.univ)
+    (fun i _ => ((each i).1.contDiffAt (opened.mem_nhds hz)).of_le (by exact_mod_cast hk))]
   apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg w.property.le _)).trans
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum (fun i _=>(each i).2.2 k hk z hz)
@@ -16334,12 +16360,15 @@ private theorem fixed_center_observer_jet (f:Model→ℝ) (c y:Model) (d:ℝ) (h
   rw [pow_two,mul_pow,mul_assoc,scale]
 
 private theorem fixed_parameter_offset_jet {X:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (f:X×Model→ℝ) (reg:ContDiff ℝ ∞ f) (p:X) (y:Model) (k:ℕ) :
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (f:X×Model→Y) (reg:ContDiff ℝ ∞ f) (p:X) (y:Model) (k:ℕ) :
     ‖iteratedFDeriv ℝ k (fun t:Model=>f (p,t)) y‖≤‖iteratedFDeriv ℝ k f (p,y)‖ := by
   let L:=ContinuousLinearMap.inr ℝ X Model
   let g:=fun z:X×Model=>f ((p,(0:Model))+z)
   have sm:ContDiff ℝ ∞ g:=reg.comp (contDiff_const.add contDiff_id)
-  have eqn:g∘L=(fun t:Model=>f (p,t)):=by funext t; simp [g,L]
+  have eqn : g ∘ L = (fun t : Model => f (p,t)) := by
+    funext t
+    simp [g,L]
   have tr:iteratedFDeriv ℝ k g (L y)=iteratedFDeriv ℝ k f (p,y):=by
     simpa [g,L] using iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=f) k (p,(0:Model)) (L y)
   have jet:=L.iteratedFDerivWithin_comp_right (sm.contDiffOn (s:=univ)) uniqueDiffOn_univ
@@ -16781,7 +16810,8 @@ theorem ReachedGaussianPartition.fixed_center_positive_hermitian_price
     exact ⟨scaled.1.trans upper,fun k hk t ht=>(scaled.2 k hk t ht).trans upper⟩
   intro k hk
   have sumEstimate:d^k*‖iteratedFDeriv ℝ k (fun q=>∑s:Fin 4,term s q) z‖≤price*expY:=by
-    rw [iteratedFDeriv_sum_apply (fun s _=>(ts s).contDiffAt.of_le (by simp))]
+    rw [iteratedFDeriv_fun_sum_apply (f:=term) (u:=Finset.univ)
+      (fun s _=>(ts s).contDiffAt.of_le (by simp))]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg dd.le k)).trans
     rw [Finset.mul_sum]
     change _≤(∑s:Fin 4,2^N*maskFee*val s)*expY
@@ -16818,7 +16848,7 @@ private theorem compact_fixed_parameter_regular_jet
       regular:=fun c=>(regular.comp (contDiff_const.prodMk contDiff_id)).contDiffOn
       joint:=by
         intro j _
-        let read:=ContinuousMultilinearMap.compContinuousLinearMapL (fun _:Fin j=>L)
+        let read:=ContinuousMultilinearMap.compContinuousLinearMapL (F:=ℝ) (fun _:Fin j=>L)
         have sc:Continuous (fun w:X×T=>(key w.2,w.1)):=(continuousKey.comp continuous_snd).prodMk continuous_fst
         exact (read.continuous.comp ((regular.iteratedFDeriv_right (m:=∞) (i:=j) (by simp)).continuous.comp sc)).continuousOn.congr
           (fun w _=>slice _ _ _) }
@@ -17472,7 +17502,9 @@ private theorem fixed_angular_error_jets {A X T:Type*}
     compact_fixed_parameter_jet μ key ck f regular m z]
   congr 1
   change iteratedFDeriv ℝ m (fun u:X=>∑i,Q.weight i • f (key (Q.point i),u)) z=_
-  rw [iteratedFDeriv_sum_apply (fun i _=>((node (Q.point i)).const_smul _).contDiffAt.of_le (by simp))]
+  rw [iteratedFDeriv_fun_sum_apply
+    (f:=fun i (u:X) => Q.weight i • f (key (Q.point i),u)) (u:=Finset.univ)
+    (fun i _ => ((node (Q.point i)).const_smul (Q.weight i)).contDiffAt.of_le (by simp))]
   apply Finset.sum_congr rfl
   intro i _
   exact iteratedFDeriv_const_smul_apply' ((node (Q.point i)).contDiffAt.of_le (by simp))
@@ -17675,7 +17707,8 @@ private theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
   intro k hk
   have sreg:ContDiff ℝ ∞ (fun q=>∑s:Fin 4,term s q):=ContDiff.sum (s:=Finset.univ) (fun s _=>ts s)
   have total:d^k*‖iteratedFDeriv ℝ k (fun q=>∑s:Fin 4,term s q) z‖≤B*tail:=by
-    rw [iteratedFDeriv_sum_apply (fun s _=>(ts s).contDiffAt.of_le (by simp))]
+    rw [iteratedFDeriv_fun_sum_apply (f:=term) (u:=Finset.univ)
+      (fun s _=>(ts s).contDiffAt.of_le (by simp))]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg dd.le k)).trans
     rw [Finset.mul_sum]
     change _≤(∑s:Fin 4,2^N*mask*slotFee s)*tail
@@ -21657,7 +21690,7 @@ def ReachedGaussianPartition.chargedGridBody (order:ℕ) {stage:ℕ} (par:Physic
 
 /-- Moving the source mask into the two normalized Gaussian profiles retains the
 real and imaginary positions at every observer and the same spatial center. -/
-private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model → PacketTarget)
+private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model → Target)
     (c : Model) (d : {s : ℝ // 0<s}) (mask : Model → ℝ) (z : Model) :
     let m := fun y : Model => mask (c+(d:ℝ) • y)
     GaussianPrimary.realPosition ξ (m • f) (m • g) c d z =
@@ -21668,7 +21701,7 @@ private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model
   have same : c+(d:ℝ) • GaussianPrimary.offset c d z=z := by
     rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
     abel
-  have amp (a : Model → PacketTarget) : GaussianPrimary.positionAmplitude (m • a) c d z =
+  have amp (a : Model → Target) : GaussianPrimary.positionAmplitude (m • a) c d z =
       mask z • GaussianPrimary.positionAmplitude a c d z := by
     simp only [GaussianPrimary.positionAmplitude,Pi.smul_apply,m,same,smul_smul]
     congr 1
@@ -21841,7 +21874,7 @@ private theorem ReachedGaussianPartition.buffered_gaussian_placement
     rw [←eqp,half]
     exact (Metric.mem_ball.mp nearCore).le
   have regularFrozen:ContDiff ℝ ∞ frozen:=((E₀.amplitude_data R).2.2.1 i).1.comp regularPos
-  have unchanged (f:Model→PacketTarget):cut • (frozen • f)=frozen • f:=by
+  have unchanged (f:Model→Target):cut • (frozen • f)=frozen • f:=by
     funext y
     by_cases h:frozen y=0
     · simp only [Pi.smul_apply,h,zero_smul,smul_zero]
@@ -23044,7 +23077,7 @@ and small material body. The new global phase reads the elected frequency across
 the outer flight ball, for every observer and every point in that ball. -/
 theorem ReachedGaussianPartition.sampled_on_charged_flight
     (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (i:↥E₀.labels)
-    (flight:(R i.val).radius=32*(w:ℝ)) (K:Set Model) (g₁ g₂:M→PacketTarget) (φ:Model→ℝ) (λ₀:ℝ) (N:ℕ)
+    (flight:(R i.val).radius=32*(w:ℝ)) (K:Set Model) (g₁ g₂:M→Target) (φ:Model→ℝ) (λ₀:ℝ) (N:ℕ)
     (old:SampledGaussianMaterial (site.chart (owner i.val)) K g₁ g₂ φ λ₀ N)
     (supported:(site.chart (owner i.val)).symm '' K⊆tsupport (E₀.amplitude R i)) :
     let e:=site.chart (owner i.val)
@@ -24124,7 +24157,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source_at_reference {q₁
     (value:ℝ) (valueNonnegative:0≤value) (bounded:∀a,‖(geometry a).2.2‖≤value)
     (dual:Module.Basis BIdx ℝ (StrongDual ℝ Model)) (basis:Module.Basis BIdx ℝ F₁)
     (rates:MixedInverseRates) (cost:MaterialGridKernelCosts) (orderPositive:1≤N)
-    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] PacketTarget)
+    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] Target)
     (strength:Model→CriticalEmbedding.E q₁→L[ℝ] CriticalEmbedding.E q₁) :
     let waves:=chargedWaveRegister U.weight.count d later
     let installed:=site.withMaterialPhases (chargedPhaseRegister src other) waves
@@ -24365,7 +24398,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source_with_wavelengths {
     (value:ℝ) (valueNonnegative:0≤value) (bounded:∀a,‖(geometry a).2.2‖≤value)
     (dual:Module.Basis BIdx ℝ (StrongDual ℝ Model)) (basis:Module.Basis BIdx ℝ F₁)
     (rates:MixedInverseRates) (cost:MaterialGridKernelCosts) (orderPositive:1≤N)
-    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] PacketTarget)
+    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] Target)
     (strength:Model→CriticalEmbedding.E q₁→L[ℝ] CriticalEmbedding.E q₁) :
     let installed:=site.withMaterialPhases (chargedPhaseRegister src other) waves
     let obs:=site.chart o
@@ -24481,7 +24514,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source {q₁:ℕ} {F₁ B
     (value:ℝ) (valueNonnegative:0≤value) (bounded:∀a,‖(geometry a).2.2‖≤value)
     (dual:Module.Basis BIdx ℝ (StrongDual ℝ Model)) (basis:Module.Basis BIdx ℝ F₁)
     (rates:MixedInverseRates) (cost:MaterialGridKernelCosts) (orderPositive:1≤N)
-    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] PacketTarget)
+    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] Target)
     (strength:Model→CriticalEmbedding.E q₁→L[ℝ] CriticalEmbedding.E q₁) :
     let waves:=chargedWaveRegister U.weight.count d later
     let installed:=site.withMaterialPhases (chargedPhaseRegister src other) waves
@@ -24541,7 +24574,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source_on_coarse_mesh {q�
     (value:ℝ) (valueNonnegative:0≤value) (bounded:∀a,‖(geometry a).2.2‖≤value)
     (dual:Module.Basis BIdx ℝ (StrongDual ℝ Model)) (basis:Module.Basis BIdx ℝ F₁)
     (rates:MixedInverseRates) (cost:MaterialGridKernelCosts) (orderPositive:1≤N)
-    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] PacketTarget)
+    (exponent Δ:ℝ) (domain:Set Model) (frame:Model→CriticalEmbedding.E q₁→L[ℝ] Target)
     (strength:Model→CriticalEmbedding.E q₁→L[ℝ] CriticalEmbedding.E q₁) :
     let waves:=chargedWaveRegister U.weight.count d later
     let installed:=site.withMaterialPhases (chargedPhaseRegister src other) waves
@@ -24701,14 +24734,14 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_
     intro z hz
     change U.weight.realField a (e.symm z)=magnitude a • _
     rw [show U.weight.realField a = _ from realEq a]
-    exact congrArg (fun y:PacketTarget=>magnitude a • y) (F.realPosition hz)
+    exact congrArg (fun y:Target=>magnitude a • y) (F.realPosition hz)
   have im : EqOn ((U.weight.imagField a) ∘ (e.symm:Model→M))
       (magnitude a • GaussianPrimary.imagPosition F.frequency F.realShape F.imagShape F.center F.spatial) F.native := by
     intro z hz
     change U.weight.imagField a (e.symm z)=magnitude a • _
     rw [show U.weight.imagField a = _ from imagEq a]
-    exact congrArg (fun y:PacketTarget=>magnitude a • y) (F.imagPosition hz)
-  have sm : ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField a) :=
+    exact congrArg (fun y:Target=>magnitude a • y) (F.imagPosition hz)
+  have sm : ContMDiff IM 𝓘(ℝ,Target) ∞ (U.weight.imagField a) :=
     ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (angle a)
   have smallD : (F.spatial:ℝ)≤1 := (congrArg Subtype.val (dataWidth a)).le.trans (admitted (room a) (pick a).1).1
   have phase := F.phase
@@ -25217,8 +25250,8 @@ theorem ReachedGaussianPartition.charged_grid_observed_velocity_window_on_buffer
     (original_mixed_chart_maximal (site:=site) o) k v (site.chart o).target {z}
     (site.chart o).open_target (Set.singleton_subset_iff.mpr target) Subset.rfl 0 le_rfl (by
       intro j _ y _
-      change (v:ℝ)^j*‖iteratedFDeriv ℝ (j+1) (fun _:Model=>(0:PacketTarget)) y‖≤0
-      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j) (0:PacketTarget),Pi.zero_apply,norm_zero,mul_zero])
+      change (v:ℝ)^j*‖iteratedFDeriv ℝ (j+1) (fun _:Model=>(0:Target)) y‖≤0
+      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero j) (0:Target),Pi.zero_apply,norm_zero,mul_zero])
   obtain ⟨O,op,member,ins,table⟩ := exists_singleton_fullVelocityJetTable (tab o) (site.chart o) z target
     k v (site.chart o).target (site.chart o).open_target target active (fun _=>eachFee) 0 off mean carried
   refine ⟨O,list,op,member,ins,table,?_⟩
@@ -27336,11 +27369,11 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   have first:=bought.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
     (128*(span:ℝ)) (by positivity) le_rfl
   have absorb:h^(e/640-par.β)*(128*(span:ℝ))≤33:=by simpa only [mul_one,one_mul,pow_one] using first
-  have partial:h^(e/2-par.β)=h^(e/640-par.β)*h^(e/2-e/640):=by
+  have splitPower : h^(e/2-par.β)=h^(e/640-par.β)*h^(e/2-e/640):=by
     rw [←Real.rpow_add hp];congr 1;ring
   have haloSmall:halo≤w:=by
     dsimp only [halo,w]
-    rw [partial]
+    rw [splitPower]
     nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg hp.le (e/2-e/640))]
   have stepEq(t:Fin 2):step t=h^(exponent t/2+par.β):=by
     dsimp only [step]
@@ -27361,6 +27394,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
     by_cases ht:t=0 <;> dsimp only [exponent] <;> simp only [ht,if_true,if_false] <;> linarith only [par.beta_pos]
   have sNN(t:Fin 2):0≤2*(halo/step t)+5:=by
     have hp₀:0≤halo:=mul_nonneg span.property (Real.rpow_nonneg hp.le _)
+    have hs : 0 < step t := stepPos t
     positivity
   have size:localBound≤2*(tags:ℝ)*(2*(span:ℝ)+5)^n*A^n:=by
     calc
@@ -27669,7 +27703,7 @@ theorem registered_radial_determinant_price {I V S:Type*} [Fintype I] [Decidable
         _ = ρ^(n-2)*ρ^2 := by rw [←pow_add,Nat.sub_add_cancel two]
         _ ≤ _ := mul_le_mul (pow_le_pow_left₀ scale.le first _) (pow_le_pow_left₀ scale.le second _)
           (sq_nonneg _) (pow_nonneg (abs_nonneg _) _)
-    have lower:κ*h^(η/2)≤|(fderiv ℝ (fderiv ℝ p) u v) v| / 2:=by linarith only [hessian]
+    have lower:κ*h^(η/2)≤|(fderiv ℝ (fderiv ℝ p) u v) v|/2:=by linarith only [hessian]
     calc
       _ = ρ^n*(κ*h^(η/2)) := by ring
       _ ≤ _ := mul_le_mul products lower (mul_nonneg floor.le (Real.rpow_nonneg hp.le _))
@@ -28349,9 +28383,9 @@ theorem exists_charged_grid_row_entry {stage:ℕ} (par:PhysicalFeedbackParameter
   have pos:0<target:=lt_min one_pos C.property
   let entry:=fixedSourceThreshold K gain target
   have fee:=fixedSourceThreshold_spec nn gp pos
-  refine ⟨entry,fee.1,fee.2.1,?_⟩
+  refine ⟨entry,fee.1,fee.2.1.le,?_⟩
   intro h hp small e' w Δ x reserve band
-  have smallH:=small.trans fee.2.1
+  have smallH : h ≤ 1 := small.trans fee.2.1.le
   have epos:=blockExponent_pos stage
   have expPos:0≤e/2-e/640:=by dsimp only [e];linarith only [epos]
   have floorPos:0≤par.detLoss:=by
@@ -31498,6 +31532,9 @@ end ReachedPhysicalCoefficients
 #print axioms ReachedGaussianTarget.coefficient_full_width_jet_price
 #print axioms ReachedGaussianPartition.positive_band_observation_remainder
 #print axioms ReachedGaussianPartition.positiveBandMean_eq
+section
+variable {names}
+
 section PurchasedFlightSource
 open scoped NNReal
 open CriticalEmbedding.NewBatch09 Endpoint GaussianPrimary MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Upgrade
@@ -32681,9 +32718,9 @@ theorem OriginalTerminalTemplates.Anchors.sampledBookPrices.gaussian {quadratic:
 def OriginalMaterialQuoteSamplingAtMode (holdPivot sampleAll:Bool) (radius tolerance:ℝ) (quadratic:Bool:=false) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -32763,9 +32800,9 @@ theorem OriginalQuadraticFixedMomentSamplingAtMode.quote_sampling {holdPivot:Boo
 def OriginalMaterialQuoteSamplingWithShell (sampleAll:Bool) (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -32889,7 +32926,7 @@ theorem OriginalMaterialQuoteSamplingAtMode.initial_quartic_history_at_order
   obtain ⟨quote,same⟩:=quotes ((chosen.block 1).grade+extra)
   refine ⟨quote,same,?_⟩
   intro J sheetFees par bill billNN ceiling ceilingPos pdeEntry
-  obtain ⟨Λ,hΛ,entry,entryPos,entryOne,bufferAt,fieldsAt⟩:=quote.initial_entries (rooms:=rooms)
+  obtain ⟨Λ,hΛ,entry,entryPos,entryOne,bufferAt,fieldsAt⟩:=quote.initial_entries (U:=collar) (names:=names) (rooms:=rooms) (anchors:=A)
     (chosen.block 0).grade L α bill room 32 αpos billNN positive.le tolPos (by norm_num)
   have density:=physicalSharedDensityEntry_spec par 32 atlas.radius sheetFees J (by norm_num) atlas.radius_pos
   obtain ⟨mc,mcPos,mcRoom,mcDensity,metric,respond⟩:=purchase entry pdeEntry entryPos (lt_min density.1 ceilingPos)
@@ -32998,7 +33035,7 @@ theorem OriginalMaterialQuoteSamplingWithShell.initial_quartic_history_at_order
   obtain ⟨quote,same⟩:=quotes ((chosen.block 1).grade+extra)
   refine ⟨quote,same,?_⟩
   intro J sheetFees par bill billNN ceiling ceilingPos pdeEntry
-  obtain ⟨Λ,hΛ,entry,entryPos,entryOne,bufferAt,fieldsAt⟩:=quote.initial_entries (rooms:=rooms)
+  obtain ⟨Λ,hΛ,entry,entryPos,entryOne,bufferAt,fieldsAt⟩:=quote.initial_entries (U:=collar) (names:=names) (rooms:=rooms) (anchors:=A)
     (chosen.block 0).grade L α bill room 32 αpos billNN positive.le tolPos (by norm_num)
   have density:=physicalSharedDensityEntry_spec par 32 atlas.radius sheetFees J (by norm_num) atlas.radius_pos
   obtain ⟨mc,mcPos,mcRoom,mcDensity,metric,respond⟩:=purchase entry pdeEntry entryPos (lt_min density.1 ceilingPos)
@@ -35098,6 +35135,9 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_run (charts : 
     (quarticFeedbackOrder m₁ (nativeGridFeedbackDepth n 0)) orderPaid
     bill guard Λ entry H maxμ hg entryOne bufferAt slopePos slopeOne slopeBought grade exp
 
+section
+variable {anchors}
+
 /-- The primitive budget for a positive block uses its own canonical grade,
 the priced spatial derivatives on that block, and the same scalar as the first block. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.stageSourceFees
@@ -35212,6 +35252,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.one_le_spatialSource
   dsimp only
   exact (le_max_left _ _).trans (le_add_of_nonneg_right
     (mul_nonneg (by norm_num) (zero_le_one.trans (le_max_left _ _))))
+
+end
 
 /-- Purchase a common two-band positive-width remainder threshold at a
 fixed stage. Both the price and the physical chart scale are explicit. -/
@@ -38535,7 +38577,7 @@ private theorem physical_whitening_inner (H:Matrix (Fin n) (Fin n) ℂ)
   have hu:=mass u
   have hv:=mass v
   rw [←real_inner_self_eq_norm_sq] at hu hv
-  rw [real_inner_comm (e v) (e u),physical_mark_symmetric H symm Complex.imCLM v u] at h
+  rw [real_inner_comm (e u) (e v),physical_mark_symmetric H symm Complex.imCLM v u] at h
   linarith only [hu,hv,h]
 
 private theorem physical_weighted_position (H:Matrix (Fin n) (Fin n) ℂ)
@@ -40563,11 +40605,86 @@ private theorem ordinary_offset_real_complex_rectangle
   rw [Seminorm.finset_sup_apply,Seminorm.finset_sup_apply]
   rfl
 
-/-- At the doubled letter the Gaussian floor and cap determine all coordinate
-prices before the sheet and its mark. The equations and estimates both use
-the physical offset variable of the two original columns. -/
-theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
-    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+/-- The two transport constants may depend on the parameter radius.
+The seminorm indices are fixed before that radius is specified. -/
+private theorem ordinary_centered_transport_orders (k l : ℕ) :
+    ∃ q : ℕ, ∀ R : ℝ, 1 ≤ R → ∃ A «D» : ℝ, 0 ≤ A ∧ 0 ≤ «D» ∧
+      ∀ (m : ℝ) (ξ : Model →L[ℝ] ℝ) (B : Model →L[ℝ] Model →L[ℝ] ℝ)
+        (e : Model ≃L[ℝ] Model),
+        ‖(m,ξ,B,(0 : Model))‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R → ∀ f : SchwartzMap Model ℂ,
+        let cost := ((Finset.Iic (q,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) f
+        SchwartzMap.seminorm ℝ k l (physicalSchwartzTransport m ξ B e 0 f) ≤ A*cost ∧
+        SchwartzMap.seminorm ℝ k l (physicalSchwartzUntransport m ξ B e 0 f) ≤ «D»*cost := by
+  obtain ⟨q,u,C,hC,uniform⟩ :=
+    jointPhysicalSchwartzRestore_polynomial_prices (X:=Model) k l
+  refine ⟨q,?_⟩
+  intro R hR
+  have hRp : 0 ≤ R := zero_le_one.trans hR
+  let A := C*R^u
+  have hA : 0 ≤ A := mul_nonneg hC.le (pow_nonneg hRp _)
+  have paid (m : ℝ) (ξ : Model →L[ℝ] ℝ) (B : Model →L[ℝ] Model →L[ℝ] ℝ)
+      (e : Model ≃L[ℝ] Model) (hp : ‖(m,ξ,B,(0:Model))‖ ≤ R)
+      (he : ‖e.toContinuousLinearMap‖ ≤ R) (hei : ‖e.symm.toContinuousLinearMap‖ ≤ R)
+      (f : SchwartzMap Model ℂ) :
+      SchwartzMap.seminorm ℝ k l (physicalSchwartzTransport m ξ B e 0 f) ≤
+        A*((Finset.Iic (q,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) f := by
+    apply SchwartzMap.seminorm_le_bound ℝ k l _ (mul_nonneg hA (apply_nonneg _ _))
+    intro x
+    let p : PhysicalTransportData Model := ((m,ξ,B,0),e.toContinuousLinearMap)
+    have eq : (physicalSchwartzTransport m ξ B e 0 f : Model → ℂ) =
+        fun y : Model ↦ jointPhysicalSchwartzRestore f (p,y) :=
+      funext fun y ↦ (jointPhysicalSchwartzRestore_apply m ξ B e 0 y f).symm
+    rw [eq]
+    exact (mul_le_mul
+      (pow_le_pow_left₀ (norm_nonneg x) (le_add_of_nonneg_left zero_le_one) k)
+      (fixed_parameter_offset_jet (jointPhysicalSchwartzRestore f)
+        (jointPhysicalSchwartzRestore_smooth f) p x l)
+      (norm_nonneg _) (by positivity)).trans (uniform R hR m ξ B e 0 hp he hei f x)
+  refine ⟨A,R^(k+l)*A,hA,mul_nonneg (pow_nonneg hRp _) hA,?_⟩
+  intro m ξ B e hp he hei f cost
+  refine ⟨paid m ξ B e hp he hei f,?_⟩
+  let idE := ContinuousLinearEquiv.refl ℝ Model
+  have hid : ‖idE.toContinuousLinearMap‖ ≤ R := by
+    apply le_trans _ hR
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    simp [idE]
+  let g := physicalSchwartzTransport (-m) ξ B idE 0 f
+  have factor : physicalSchwartzUntransport m ξ B e 0 f = physicalSchwartzAffine e.symm 0 g := by
+    ext x
+    simp [g,idE,physicalSchwartzUntransport_apply,physicalSchwartzTransport_apply]
+  have chirpPrice := paid (-m) ξ B idE (by simpa only [Prod.norm_def,norm_neg] using hp)
+    hid (show ‖idE.symm.toContinuousLinearMap‖ ≤ R from hid) f
+  let Q := ((Finset.Iic (q,l)).sup (schwartzSeminormFamily ℝ Model ℂ)) f
+  have hQ : 0 ≤ Q := apply_nonneg _ _
+  rw [factor]
+  apply SchwartzMap.seminorm_le_bound ℝ k l _ (by change 0 ≤ R^(k+l)*A*Q; positivity)
+  intro x
+  have hx : ‖x‖ ≤ R*‖e.symm x‖ := by
+    calc
+      ‖x‖ = ‖e (e.symm x)‖ := by rw [e.apply_symm_apply]
+      _ ≤ ‖e.toContinuousLinearMap‖*‖e.symm x‖ := e.toContinuousLinearMap.le_opNorm _
+      _ ≤ R*‖e.symm x‖ := mul_le_mul_of_nonneg_right he (norm_nonneg _)
+  have hd := physicalSchwartzAffine_jet e.symm 0 g x l
+  rw [sub_zero] at hd
+  have grad := hd.trans (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (norm_nonneg _) hei l) (norm_nonneg _))
+  calc
+    _ ≤ (R*‖e.symm x‖)^k * (R^l*‖iteratedFDeriv ℝ l g (e.symm x)‖) :=
+      mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hx k) grad (norm_nonneg _) (by positivity)
+    _ = R^(k+l)*(‖e.symm x‖^k*‖iteratedFDeriv ℝ l g (e.symm x)‖) := by
+      rw [mul_pow,pow_add]
+      ring
+    _ ≤ R^(k+l)*(A*Q) := mul_le_mul_of_nonneg_left
+      ((SchwartzMap.le_seminorm ℝ k l g (e.symm x)).trans chirpPrice) (pow_nonneg hRp _)
+    _ = _ := by change R^(k+l)*(A*Q) = R^(k+l)*A*Q; ring
+
+/-- Both physical columns have one seminorm schedule even when the Gaussian
+floor and cap are supplied later. The coefficients may depend on both. -/
+theorem exists_physical_double_rows_uniform_rectangle :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∀ floor cap : ℝ, 0 < floor → 0 ≤ cap →
+    ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
       ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
         {e₁ : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ e₁ σ₁}
@@ -40589,18 +40706,22 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
               ∑ i : Fin 2, ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ)) (g i) := by
   classical
   let p := schwartzSeminormFamily ℂ Model ℂ
+  choose q plan using fun k l ↦ ordinary_centered_transport_orders (n:=n) k l
+  obtain ⟨sp,cp,hp,pairSolve⟩ := exists_selected_ordinary_pair_rectangle (n:=n) (M:=M) (qFrame:=qFrame) (Vg:=Vg)
+  choose s₁ c₁ h₁ middle using (fun k l ↦ ordinary_collect_pair_rectangle (n:=n) sp cp hp (Finset.Iic (q k l,l)))
+  let rect (i : ℕ × ℕ) := Finset.Iic (q i.1 i.2,i.2)
+  let s₂ (k l : ℕ) := (s₁ k l).biUnion rect
+  refine ⟨s₂,?_⟩
+  intro floor cap lower upper
   let R := 2+cap+Real.sqrt (2*2*cap)+(Real.sqrt (2*2*floor))⁻¹
   have nonnegR := inv_nonneg.mpr (Real.sqrt_nonneg (2*2*floor))
   have sqR := Real.sqrt_nonneg (2*2*cap)
   have big : 2 ≤ R := by dsimp only [R]; linarith
   have one : 1 ≤ R := by linarith
-  choose lf cf hf forward using (fun k l ↦ physicalSchwartzTransport_uniform_prices (X:=Model) R one k l)
-  choose lb cb hb backward using (fun k l ↦ physicalSchwartzUntransport_centered_uniform_prices (X:=Model) R one k l)
-  obtain ⟨sp,cp,hp,pairSolve⟩ := exists_selected_ordinary_pair_rectangle (n:=n) (M:=M) (qFrame:=qFrame) (Vg:=Vg)
-  choose s₁ c₁ h₁ middle using (fun k l ↦ ordinary_collect_pair_rectangle (n:=n) sp cp hp (Finset.Iic (lf k l+k,l)))
-  choose s₂ c₂ h₂ restore using (fun k l ↦ ordinary_collect_rectangle (n:=n)
-    (fun a b ↦ Finset.Iic (lb a b+a,b)) cb hb (s₁ k l))
-  refine ⟨s₂,fun k l ↦ cf k l*c₁ k l*c₂ k l,fun k l ↦
+  choose cf cb hf hb transport using fun k l ↦ plan k l R one
+  let c₂ (k l : ℕ) := ∑ i ∈ s₁ k l, cb i.1 i.2
+  have h₂ (k l : ℕ) : 0 ≤ c₂ k l := Finset.sum_nonneg fun i _ ↦ hb i.1 i.2
+  refine ⟨fun k l ↦ cf k l*c₁ k l*c₂ k l,fun k l ↦
     mul_nonneg (mul_nonneg (hf k l) (h₁ k l)) (h₂ k l),?_⟩
   intro Host law body F₁ e₁ σ₁ N₁ y P j z hz t ε hε selected paid field point pair U gap g
   let H := field.angular.hessian point
@@ -40648,17 +40769,22 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     have gp : 0 ≤ ordinaryPrimitiveGramPrice 2 U := by dsimp only [ordinaryPrimitiveGramPrice]; positivity
     have hr : 0 ≤ ordinaryPhysicalRowPrice 2 U := by dsimp only [ordinaryPhysicalRowPrice]; positivity
     have nf : 0 ≤ fee := by dsimp only [fee]; positivity
-    let sr := Finset.Iic (lf k l+k,l)
+    let sr := Finset.Iic (q k l,l)
     have fCost (f : SchwartzMap Model ℂ) : SchwartzMap.seminorm ℂ k l (tr f) ≤ cf k l*(sr.sup p) f := by
-      have h := forward k l 2 0 realH e 0 parameters fwd bwd f
+      have h := (transport k l 2 0 realH e parameters fwd bwd f).1
       rw [ordinary_offset_real_complex_rectangle] at h
       exact h
     have iCost (i : Fin 2) : ((s₁ k l).sup p) (inv (g i)) ≤ c₂ k l*((s₂ k l).sup p) (g i) := by
-      have h := restore k l (inv (g i)) (g i) 1 (by norm_num) (fun a b ↦ by
-        have o := backward a b 2 0 realH e parameters fwd bwd (g i)
-        rw [ordinary_offset_real_complex_rectangle] at o
-        simpa only [mul_one] using o)
-      simpa only [mul_one] using h
+      apply Seminorm.finset_sup_apply_le (p:=p) (s:=s₁ k l) (x:=inv (g i))
+        (mul_nonneg (h₂ k l) (apply_nonneg _ _))
+      intro b hmem
+      have price : cb b.1 b.2 ≤ c₂ k l :=
+        Finset.single_le_sum (fun a _ ↦ hb a.1 a.2) hmem
+      have cover : (rect b).sup p ≤ (s₂ k l).sup p :=
+        Finset.sup_mono (Finset.subset_biUnion_of_mem rect hmem)
+      have o := (transport b.1 b.2 2 0 realH e parameters fwd bwd (g i)).2
+      rw [ordinary_offset_real_complex_rectangle] at o
+      exact o.trans (mul_le_mul price (cover (g i)) (apply_nonneg _ _) (h₂ k l))
     have mid := middle k l X Y (fun i ↦ inv (g i)) fee nf (fun a b ↦ by
       simpa only [fee,mul_assoc] using cost a b)
     apply (add_le_add (fCost X) (fCost Y)).trans
@@ -40668,6 +40794,36 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     rw [← Finset.mul_sum] at h
     apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h (mul_nonneg (h₁ k l) nf)) (hf k l)).trans_eq
     dsimp only [fee]; ring
+
+#print axioms exists_physical_double_rows_uniform_rectangle
+
+/-- At the doubled letter the Gaussian floor and cap determine all coordinate
+prices before the sheet and its mark. The equations and estimates both use
+the physical offset variable of the two original columns. -/
+theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+    ∃ s : ℕ → ℕ → Finset (ℕ × ℕ), ∃ C : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ C k l) ∧
+      ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+        {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+        {e₁ : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+        {y : Model} (P : MaterialHaarRoom law body N₁ y) (j : Fin P.count) (z : Model)
+        (_ : z ∈ P.window) (t : body (P.sheet j) (P.arity j)) {ε : ℝ},
+        0 < ε → Endpoint.SpectralSeparated (P.fieldRatio j z t) ε →
+        P.PolynomialGaussianBounds P.samplingRadius floor cap →
+        let field := P.original j
+        let point := (z,field.offset z + P.samplingRadius • t.val)
+        let pair := nativePhysicalPair N₁.stress (N₁.metric z) P.basis (N₁.row z) (fderiv ℝ N₁.row z)
+          (field.frequency point) (field.angular.right point) (field.angular.left point)
+        let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
+        let gap := 2*(|spectralMinus (gramCross U) (gramDet U)| * ε)
+        ∀ g : Fin 2 → SchwartzMap Model ℂ, ∃ A B : SchwartzMap Model ℂ,
+          (∀ i y, physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y +
+            physicalOrdinaryStressRow 2 (fun a ↦ conj (pair.1 a i)) (fun a ↦ conj (pair.2 a i)) B y = g i y) ∧
+          ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+            C k l*(1+ordinaryPrimitiveGramPrice 2 U)*(1+ordinaryPhysicalRowPrice 2 U)^2*(1+gap⁻¹)*
+              ∑ i : Fin 2, ((s k l).sup (schwartzSeminormFamily ℂ Model ℂ)) (g i) := by
+  obtain ⟨ids,buy⟩ := exists_physical_double_rows_uniform_rectangle
+    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)
+  exact ⟨ids,buy floor cap lower upper⟩
 
 
 /-- Exact error in the two first-order columns and the complementary
@@ -41274,15 +41430,15 @@ private theorem ordinary_rectangle_read (J:ℕ) (f:SchwartzMap Model ℂ) (Y:Mod
   refine ⟨cost s (by omega),?_⟩
   intro v hv
   have h:=norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=v) (n:=s)
-    (x:=Y) (N:=∞) ((f.smooth'.fderiv_right (by simp)).contDiffAt) (by simp)
+    (x:=Y) (N:=∞) ((f.smooth'.fderiv_right (m:=∞) (by simp)).contDiffAt) (by simp)
   rw [norm_iteratedFDeriv_fderiv] at h
   exact (mul_le_mul_of_nonneg_left
     (h.trans (mul_le_of_le_one_left (norm_nonneg _) hv)) (by positivity)).trans (cost (s+1) (by omega))
 
 private theorem ordinary_product_rectangle (g h:Model→ℂ) (sg:ContDiff ℝ ∞ g) (sh:ContDiff ℝ ∞ h)
-    (Y:Model) (k j:ℕ) (K F₀:ℝ) (hK:0≤K)
-    (gjet:∀i≤j,‖iteratedFDeriv ℝ i g Y‖≤K*(1+‖Y‖)^2)
-    (hjet:∀s≤j,(1+‖Y‖)^(k+2)*‖iteratedFDeriv ℝ s h Y‖≤F₀):
+    (Y:Model) (k j P:ℕ) (K F₀:ℝ) (hK:0≤K)
+    (gjet:∀i≤j,‖iteratedFDeriv ℝ i g Y‖≤K*(1+‖Y‖)^P)
+    (hjet:∀s≤j,(1+‖Y‖)^(k+P)*‖iteratedFDeriv ℝ s h Y‖≤F₀):
     (1+‖Y‖)^k*‖iteratedFDeriv ℝ j (fun y↦g y*h y) Y‖≤(2:ℝ)^j*K*F₀ := by
   let W:=1+‖Y‖
   have pw:0≤W:=by dsimp [W];positivity
@@ -41290,10 +41446,10 @@ private theorem ordinary_product_rectangle (g h:Model→ℂ) (sg:ContDiff ℝ �
       W^k*((j.choose i:ℝ)*‖iteratedFDeriv ℝ i g Y‖*‖iteratedFDeriv ℝ (j-i) h Y‖)
         ≤(j.choose i:ℝ)*(K*F₀) := by
     calc
-      _ ≤ W^k*((j.choose i:ℝ)*(K*W^2)*‖iteratedFDeriv ℝ (j-i) h Y‖) := by
+      _ ≤ W^k*((j.choose i:ℝ)*(K*W^P)*‖iteratedFDeriv ℝ (j-i) h Y‖) := by
         gcongr
         exact gjet i (by omega)
-      _ = (j.choose i:ℝ)*K*(W^(k+2)*‖iteratedFDeriv ℝ (j-i) h Y‖) := by rw [pow_add];ring
+      _ = (j.choose i:ℝ)*K*(W^(k+P)*‖iteratedFDeriv ℝ (j-i) h Y‖) := by rw [pow_add];ring
       _ ≤ (j.choose i:ℝ)*K*F₀ := mul_le_mul_of_nonneg_left (hjet _ (Nat.sub_le ..)) (by positivity)
       _ = _ := by ring
   apply (mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_mul_le (𝕜:=ℝ) sg sh Y (n:=j) (by simp))
@@ -41303,6 +41459,73 @@ private theorem ordinary_product_rectangle (g h:Model→ℂ) (sg:ContDiff ℝ �
     _ ≤ ∑i∈Finset.range (j+1),(j.choose i:ℝ)*(K*F₀) := Finset.sum_le_sum (fun i hi↦term i (Finset.mem_range.mp hi))
     _ = ((∑i∈Finset.range (j+1),j.choose i:ℕ):ℝ)*(K*F₀) := by push_cast;rw [Finset.sum_mul]
     _ = _ := by rw [Nat.sum_range_choose];push_cast;ring
+
+/-- The same rectangle controls first order rows for every axis and input. -/
+theorem ordinary_weighted_first_order_slots (J : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ f : SchwartzMap Model ℂ, ∀ r ≤ J, ∀ l ∈ Finset.range (J+2), ∀ i : Fin n,
+        let cost := C * ((Finset.Iic (J+1,J+2)).sup (schwartzSeminormFamily ℂ Model ℂ)) f
+        SchwartzMap.seminorm ℂ r l (∂_{axisₛ i} f) ≤ cost ∧
+        SchwartzMap.seminorm ℂ r l
+          (SchwartzMap.smulLeftCLM ℂ (fun y : Model ↦ (y i : ℂ)) f) ≤ cost := by
+  refine ⟨(2:ℝ)^(J+1)*(2:ℝ)^(J+1), by positivity, ?_⟩
+  intro f r hr l hl i cost
+  have hl' : l < J+2 := Finset.mem_range.mp hl
+  let F := (2:ℝ)^(J+1) * ((Finset.Iic (J+1,J+2)).sup (schwartzSeminormFamily ℂ Model ℂ)) f
+  have equal : cost = (2:ℝ)^(J+1)*F := mul_assoc _ _ _
+  have nn : 0 ≤ F := mul_nonneg (by positivity) (apply_nonneg _ _)
+  have fc : F ≤ cost := by
+    rw [equal]
+    exact le_mul_of_one_le_left nn (one_le_pow₀ (by norm_num))
+  have read (Y : Model) (a b : ℕ) (ha : a ≤ J+1) (hb : b ≤ J+2) :
+      (1+‖Y‖)^a * ‖iteratedFDeriv ℝ b (f : Model → ℂ) Y‖ ≤ F :=
+    SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℂ) (m:=(J+1,J+2)) ha hb f Y
+  have weight (Y : Model) : ‖Y‖^r ≤ (1+‖Y‖)^r :=
+    pow_le_pow_left₀ (norm_nonneg _) (le_add_of_nonneg_left zero_le_one) _
+  constructor
+  · apply SchwartzMap.seminorm_le_bound ℂ r l _ (nn.trans fc)
+    intro Y
+    have h := norm_iteratedFDeriv_clm_apply_const (𝕜:=ℝ) (c:=axisₛ i)
+      (n:=l) (x:=Y) (N:=∞) ((f.smooth'.fderiv_right (m:=∞) (by simp)).contDiffAt) (by simp)
+    rw [norm_iteratedFDeriv_fderiv] at h
+    have hi : ‖axisₛ i‖ ≤ 1 := by simp [EuclideanSpace.single,PiLp.norm_single]
+    exact (mul_le_mul (weight Y)
+      (h.trans (mul_le_of_le_one_left (norm_nonneg _) hi))
+      (norm_nonneg _) (by positivity)).trans
+      ((read Y r (l+1) (by omega) (by omega)).trans fc)
+  · let g : Model →L[ℝ] ℂ := Complex.ofRealCLM.comp (EuclideanSpace.proj i)
+    have val (Y : Model) : ‖g Y‖ ≤ ‖Y‖ := by
+      change ‖(Y i : ℂ)‖ ≤ ‖Y‖
+      rw [Complex.norm_real]
+      exact PiLp.norm_apply_le Y i
+    have ng : ‖g‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound g zero_le_one
+      (fun Y ↦ by rw [one_mul]; exact val Y)
+    apply SchwartzMap.seminorm_le_bound ℂ r l _ (nn.trans fc)
+    intro Y
+    have jets (a : ℕ) (_ : a ≤ l) :
+        ‖iteratedFDeriv ℝ a (g : Model → ℂ) Y‖ ≤ 1*(1+‖Y‖)^1 := by
+      rw [one_mul, pow_one]
+      rcases a with _|a
+      · rw [norm_iteratedFDeriv_zero]
+        exact (val Y).trans (le_add_of_nonneg_left zero_le_one)
+      rcases a with _|a
+      · rw [norm_iteratedFDeriv_one,g.fderiv]
+        exact ng.trans (le_add_of_nonneg_right (norm_nonneg _))
+      have fixed : fderiv ℝ (g : Model → ℂ) = fun _ ↦ g := funext fun _ ↦ g.fderiv
+      rw [← norm_iteratedFDeriv_fderiv,fixed,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]
+      positivity
+    have temp : (fun y : Model ↦ (y i : ℂ)).HasTemperateGrowth := g.hasTemperateGrowth
+    rw [SchwartzMap.smulLeftCLM_apply temp]
+    change ‖Y‖^r * ‖iteratedFDeriv ℝ l (fun y : Model ↦ g y * f y) Y‖ ≤ cost
+    have product := ordinary_product_rectangle g f g.contDiff f.smooth' Y r l 1 1 F
+      zero_le_one jets (fun s hs ↦ read Y (r+1) s (by omega) (by omega))
+    rw [mul_one] at product
+    rw [equal]
+    exact (mul_le_mul_of_nonneg_right (weight Y) (norm_nonneg _)).trans
+      (product.trans (mul_le_mul_of_nonneg_right
+        (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (show l ≤ J+1 by omega)) nn))
+
+#print axioms ordinary_weighted_first_order_slots
 
 /-- All entries in the finite input price refer to the coefficient or its
 indicated derivative. The constant and first derivative at the packet center
@@ -41381,7 +41604,7 @@ theorem ordinaryOffsetRemainder_rectangle_on (c:Model) (d b m:ℝ) (hd:0<d) (hb:
     · exact both.1
   have terms (a:Index): W^k*‖iteratedFDeriv ℝ j (fun y↦g a y*h a y) Y‖≤
       (2:ℝ)^j*C*ordinarySchwartzRectangle n J f :=
-    ordinary_product_rectangle _ _ (product a).1 (product a).2 Y k j C _
+    ordinary_product_rectangle _ _ (product a).1 (product a).2 Y k j 2 C _
       (nkb.trans kbc) (gp a) (hp a)
   let total:=fun y↦∑a:Index,g a y*h a y
   have regular:ContDiff ℝ ∞ total := ContDiff.sum (s:=Finset.univ) (fun i _↦(product i).1.mul (product i).2)
@@ -42368,7 +42591,8 @@ theorem OriginalRadialRoomTrace.ordinary_sheet_price
   have actual:spectralFailure (R.packet.fieldRatio (labels j) z) ε₀=key ⁻¹' B:=by
     rw [funext (same.1 z hzP)]
     rfl
-  rw [actual, ← menu.radius]
+  rw [actual]
+  conv_rhs => rw [← menu.radius]
   exact radial_sheet_outer_price (μ₁:=ν) (ν₁:=μ) (κ:=key) marginal B
     (div_nonneg (mul_nonneg (zero_le_one.trans anchors.ordinaryRatioBudget_spec.1) hp)
       P.radius_pos.le) original
@@ -44053,11 +44277,11 @@ set_option maxHeartbeats 8000000 in
 /-- Projection from the compact set of bounded row/right inverse pairs
 keeps surjectivity, including at its boundary. Thus the order used for
 an earlier inverse does not limit the order of the later reader. -/
-theorem registered_integral_reader (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+theorem registered_integral_metric_and_reader (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [FiniteDimensional ℝ X] (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
     (positive : ∀ u:Vg,u≠0→0<metric u u) (d₁:ℕ) (B I:ℝ) :
     ∃ K>0, ∀ C:Vg→L[ℝ]X, ‖C‖≤B → ∀ base:ℕ, FullMetricRowJetPrice metric base I C →
-      FullMeanReaderJetPrice metric d₁ K C := by
+      FullMetricRowJetPrice metric d₁ K C ∧ FullMeanReaderJetPrice metric d₁ K C := by
   let H := (Vg→L[ℝ]X) × (X→L[ℝ]Vg)
   let pairs : Set H := (Metric.closedBall 0 B ×ˢ Metric.closedBall 0 I) ∩
     ⋂ y : X, {p : H | p.1 (p.2 y) = y}
@@ -44079,7 +44303,54 @@ theorem registered_integral_reader (X : Type) [NormedAddCommGroup X] [InnerProdu
     refine ⟨(C,metricRowRightInverse metric C),⟨⟨?_,?_⟩,Set.mem_iInter.mpr (fun y=>inverse.2.1 y)⟩,rfl⟩
     · simpa only [Metric.mem_closedBall,dist_zero_right] using bound
     · simpa only [Metric.mem_closedBall,dist_zero_right] using inverse.2.2.1
-  exact (buy C inside C (by simpa only [sub_self,norm_zero] using hδ.le)).2
+  exact buy C inside C (by simpa only [sub_self,norm_zero] using hδ.le)
+
+#print axioms registered_integral_metric_and_reader
+
+theorem registered_integral_reader (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [FiniteDimensional ℝ X] (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (positive : ∀ u:Vg,u≠0→0<metric u u) (d₁:ℕ) (B I:ℝ) :
+    ∃ K>0, ∀ C:Vg→L[ℝ]X, ‖C‖≤B → ∀ base:ℕ, FullMetricRowJetPrice metric base I C →
+      FullMeanReaderJetPrice metric d₁ K C := by
+  obtain ⟨K,hK,buy⟩ := registered_integral_metric_and_reader X metric positive d₁ B I
+  exact ⟨K,hK,fun C hC base h ↦ (buy C hC base h).2⟩
+
+/-- The higher order inverse holds on the original spatial set. We
+restrict only the observation widths to those supplied by the integral
+bounds. The constant precedes the choice of chart and state. -/
+theorem registered_integral_purchased_rows
+    (metric : Vg ≃L[ℝ] StrongDual ℝ Vg)
+    (positive : ∀ x : Vg, x ≠ 0 → 0 < metric x x)
+    (d₁ : ℕ) (B I : ℝ) :
+    ∃ K > 0, ∀ {F : M → Target} {e : OpenPartialHomeomorph M Model}
+      {σ : ℝ} (N : NormalMeanChart Vg qFrame F e σ)
+      (J : ℕ) (Z : Set Model) (t : ℝ), 0 < t →
+      PurchasedNormalRowBounds N metric J Z t B I →
+      ∀ m : ℕ, d₁ ≤ m →
+      (∀ (v : {s : ℝ // 0 < s}), (v : ℝ) ≤ 1 → (v : ℝ) ≤ 2*t → ∀ T ⊆ Z,
+        WeightedJetBound m v T N.row (B+1) ∧
+        WeightedJetBound m v T (fderiv ℝ N.row) (B+1) ∧
+        WeightedJetBound m v T N.frame 2) →
+      PurchasedNormalRowBounds N metric d₁ Z (min t (1/2)) (B+1) K := by
+  obtain ⟨K,hK,buy⟩ := registered_integral_metric_and_reader
+    (CriticalEmbedding.E qFrame) metric positive (d₁+513) B I
+  refine ⟨K,hK,?_⟩
+  intro F e σ N J Z t ht paid m enough rows
+  constructor
+  · intro z hz
+    have first := (paid.2 ⟨2*t,by positivity⟩ le_rfl Z Subset.rfl).1
+    have bound : ‖N.row z‖ ≤ B := by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using first.2 0 (Nat.zero_le _) z hz
+    exact (buy (N.row z) bound (J+513) (paid.1 z hz)).1
+  · intro v fits T inside
+    have one : (v:ℝ) ≤ 1 := by linarith only [fits,min_le_right t (1/2:ℝ)]
+    have twice : (v:ℝ) ≤ 2*t := by linarith only [fits,min_le_left t (1/2:ℝ)]
+    obtain ⟨row,jet,frame⟩ := rows v one twice T inside
+    exact ⟨⟨row.1,fun l hl ↦ row.2 l (hl.trans enough)⟩,
+      ⟨jet.1,fun l hl ↦ jet.2 l (hl.trans enough)⟩,
+      ⟨frame.1,fun l hl ↦ frame.2 l (hl.trans enough)⟩⟩
+
+#print axioms registered_integral_purchased_rows
 
 def registeredIntegralRawFee (d₁:ℕ) (stem B K price normRead:ℝ) : ℝ :=
   let host:=max (max stem (max B B)) 2
@@ -44518,6 +44789,9 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
       source pde
 
 #print axioms OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_joint_prices
+
+section
+variable {U}
 
 set_option maxHeartbeats 15000000 in
 /-- Reprice the radial packet on the actual first window. Entry and cost
@@ -45144,6 +45418,8 @@ theorem OriginalTerminalTemplates.Anchors.integral_initial_exit_price_and_rows
   exact usePrice P base window paid buy v one fits Z inside
 
 #print axioms OriginalTerminalTemplates.Anchors.integral_initial_exit_price_and_rows
+end
+
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_row_prices
     (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ)
@@ -45518,7 +45794,7 @@ local notation:max "runPulse" t:arg => prefixRatio t (Fin.last bCount)
 local notation:max "runDebit" t:arg => Hdebit ε (runOrd t) (runPulse t) (totalRatio τ t) strength
 
 variable (charge : ℝ) (schedule : Fin («D».beforePulse+1)→ℝ)
-  (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) (fun k : Fin «D».beforePulse => prefixRatio schedule k.castSucc) (prefixRatio schedule (Fin.last «D».beforePulse)) (totalRatio τ schedule) strength).family A) A price η u)
+  (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((receiptInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) (fun k : Fin «D».beforePulse => prefixRatio schedule k.castSucc) (prefixRatio schedule (Fin.last «D».beforePulse)) (totalRatio τ schedule) strength).family A) A price η u)
   (chosenSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
     pl.smooth hh pl.immersive pl.door rooms names)
 local notation "runColumns" => actualGraphColumns innerData f u physicalHeight s pl.immersive pl.door weak member₄
@@ -46118,7 +46394,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
     shapeOrder paidGrade upper lower stageCost columnCost fixedCost history componentCaps
 
 section
-variable {rawSmooth core copies blocks U names rooms anchors fund τ charge schedule pl}
+variable {rawSmooth core copies blocks U rooms anchors fund τ charge schedule pl}
 
 /-- Keep the chosen room, partition and all stage prices when discarding the extra receipts. -/
 private theorem radialDensityWindowsOriginal
@@ -47363,6 +47639,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
 
 end CanonicalRadialMomentPrices
 
+section
+variable {anchors}
+
 /-- Both bands read the same finite radial moment rule. The Gaussian value and all
 density coefficients in this price come from the augmented source. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radialStageMomentFee
@@ -47485,6 +47764,8 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initialMomentCap_mes
       (2*(n+1:ℝ))*b≤δ ∧ A*((2*(n+1:ℝ))*b)≤4*w := by
   intro cmp δ A h hp admitted
   exact (originalChargedMeshCap_spec atlas geometry 0).2.2.2 h hp (admitted.trans (min_le_left _ _))
+
+end
 
 /-- On the original correction history the initial angular cap pays the two physical
 components at stage zero. Every successor uses its own upper bound before choosing
@@ -48476,7 +48757,7 @@ def OriginalRadialPrimaryInstallationAtWithWitnesses (holdPivot registered:Bool)
     holdPivot registered r
 
 section
-variable {rawSmooth core copies names}
+variable {rawSmooth core copies}
 
 /-- Reuse all the choices in the installation, forgetting just the extra stage receipts. -/
 theorem OriginalRadialPrimaryInstallationAtWithWitnesses.to_original
@@ -50420,6 +50701,7 @@ theorem PreferredMeasuredGaussianProgram.installed_radial_density
     switch ranged hflag hsite hd outer layer (@firsts) hn hz solve prices
 
 end FirstReachedDensity
+end
 
 #print axioms OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_prices
 #print axioms OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities_with_row_prices
@@ -50457,5 +50739,12 @@ end FirstReachedDensity
 #print axioms election_active_mono
 #print axioms registeredTracePart
 #print axioms radial_sheet_outer_price
+
+#print axioms ReachedGaussianTarget.normalized_native_tensor_at_degree
+#print axioms registeredIntegralRawFee
+#print axioms exists_physical_double_rows_rectangle
+#print axioms OriginalRadialPrimaryInstallationAtJoint
+#print axioms OriginalRadialPrimaryInstallationWithShellReceipt
+#print axioms OriginalRadialPrimaryInstallationWithJointShell
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
