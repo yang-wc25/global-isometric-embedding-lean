@@ -217,12 +217,75 @@ private theorem rawRows_intro {P X K G B Op V T : Type*}
       row p' x (A (p',x)) (l j ((p',x),v)) (r j ((p',x),v))
     rw [(base p p' x).2,keepA p p' x hp hp' h,(eq j).2.2,(eq j).2.1]
 
+/- Prove smoothness and invariance before specializing the coordinate
+spaces to a compression. The two rows are still defined on the entire
+product, even when the smoothness domain is smaller. -/
+set_option synthInstance.maxHeartbeats 100000 in
+set_option synthInstance.maxSize 4096 in
+set_option maxHeartbeats 700000 in
+private theorem rawRows_assemble {P X K G B Y H I J : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [Fintype I] [Fintype J] [Fintype G]
+    (O : Set (P × X)) (U : Set ((P × X) × K)) (same : P → P → X → Prop)
+    (u : G → (P × X) × K → B) (r : G → (P × X) × K → Fin 2 → B)
+    (l : G → (P × X) × K → Fin 96 → K)
+    (A : P × X → B →L[ℝ] B →L[ℝ] Y) (pair : Y →L[ℝ] K →L[ℝ] ℝ)
+    (basis : I → H) (op : P × X → H →L[ℝ] B →L[ℝ] B →L[ℝ] ℝ)
+    (β : P × X → J → B) (mask : P × X → J → ℝ)
+    (native : ∀ p x, (p,x) ∈ O → (Fin 96 → K) → (Fin 2 → B) → J → Fin 2 → Fin 96 → Fin 96 → ℝ)
+    (adm : ∀ w ∈ U,w.1 ∈ O)
+    (smooth : ∀ j,ContDiffOn ℝ ∞ (u j) U ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) U) ∧
+      ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) U)
+    (inputs : ContDiffOn ℝ ∞ op O ∧ (∀ h,ContDiffOn ℝ ∞ (fun w => β w h) O) ∧
+      ∀ h,ContDiffOn ℝ ∞ (fun w => mask w h) O)
+    (base : ∀ p p' x, op (p,x) = op (p',x) ∧ β (p,x) = β (p',x) ∧ mask (p,x) = mask (p',x))
+    (regular : ContDiffOn ℝ ∞ A O)
+    (read : ∀ p x (hx : (p,x) ∈ O), ∀ a b,
+      rawRows pair (A (p,x)) (β (p,x)) (mask (p,x)) a b = native p x hx a b)
+    (keepA : ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x → A (p,x) = A (p',x))
+    (fixed : ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x →
+      ∀ v, let w := ((p,x),v); let w' := ((p',x),v); (w ∈ U ↔ w' ∈ U) ∧
+        ∀ j, u j w = u j w' ∧ r j w = r j w' ∧ l j w = l j w') :
+    ∃ (wk : ((P × X) × K) → G × Fin 2 → I → ℝ)
+      (col : ((P × X) × K) → G → J → Fin 2 → Fin 96 → Fin 96 → ℝ),
+      ContDiffOn ℝ ∞ wk U ∧ ContDiffOn ℝ ∞ col U ∧
+      (∀ w ∈ U, ∀ i, wk w i = fun h => op w.1 (basis h) (u i.1 w) (r i.1 w i.2)) ∧
+      (∀ w (_hw : w ∈ U) (hx : w.1 ∈ O) j, col w j = native w.1.1 w.1.2 hx (l j w) (r j w)) ∧
+      ∀ p p' x, (p,x) ∈ O → (p',x) ∈ O → same p p' x →
+        ∀ v, wk ((p,x),v) = wk ((p',x),v) ∧ col ((p,x),v) = col ((p',x),v) := by
+  let weak := fun (p : P) (x : X) (v t : B) (h : I) => op (p,x) (basis h) v t
+  let row := fun (p : P) (x : X) (L : B →L[ℝ] B →L[ℝ] Y) =>
+    rawRows pair L (β (p,x)) (mask (p,x))
+  have stable (p p' : P) (x : X) : weak p x = weak p' x ∧ row p x = row p' x := by
+    obtain ⟨ho,hb,hm⟩ := base p p' x
+    dsimp only [weak,row]
+    rw [ho,hb,hm]
+    exact ⟨rfl,rfl⟩
+  have sw := smooth_table_weak (Z:=(P × X) × K) (U:=U) basis (inputs.1.comp contDiffOn_fst adm)
+    (fun i : G × Fin 2 => u i.1) (fun i w => r i.1 w i.2)
+    (fun i => (smooth i.1).1) (fun i => (smooth i.1).2.1 i.2)
+  have sc := rawRows_smooth adm pair regular β mask inputs.2.1 inputs.2.2 l r
+    (fun j => (smooth j).2.2) (fun j => (smooth j).2.1)
+  exact rawRows_intro O U same u r l A weak row native
+    (fun t => ContDiffOn ℝ ∞ t U) (fun t => ContDiffOn ℝ ∞ t U)
+    sw sc read stable keepA fixed
+
 private theorem rawWindow_transport {Z V T : Type*} {U W : Set Z}
     {wk : Z → V} {col : Z → T} {good : V → Prop} {full : T → Prop}
     (test : ∀ w, w ∈ W ↔ w ∈ U ∧ good (wk w) ∧ full (col w))
     {x y : Z} (ad : x ∈ U ↔ y ∈ U) (we : wk x = wk y) (ce : col x = col y) :
     x ∈ W ↔ y ∈ W := by
   rw [test x,test y,ad,we,ce]
+
+private theorem rawWindow_keepRows {Z V T : Type*} {U W : Set Z}
+    (wk : Z → V) (col : Z → T) (good : V → Prop) (full : T → Prop)
+    (test : ∀ w, w ∈ W ↔ w ∈ U ∧ good (wk w) ∧ full (col w))
+    (x y : Z) {rows : Prop} (fixed : (x ∈ U ↔ y ∈ U) ∧ rows)
+    (eq : wk x = wk y ∧ col x = col y) : (x ∈ W ↔ y ∈ W) ∧ rows :=
+  ⟨rawWindow_transport (wk:=wk) (col:=col) (good:=good) (full:=full)
+    test fixed.1 eq.1 eq.2, fixed.2⟩
 
 private theorem rawTable_span_of_eq {J V : Type*} [AddCommGroup V] [Module ℝ V]
     {x y : J → V} (eq : x = y) (full : Submodule.span ℝ (range y) = ⊤) :
@@ -438,6 +501,37 @@ private theorem MaterialKernelPatch.raw_table_read
   exact rawRows_read C₀.ker (Forms b P s) T (P.varyingStressEquiv b q a ha p x hx imm)
     A read (P.cubicBeta s) (P.cubicMask s) l r
 
+/- Eliminate the field certificate while p, x and the left/right
+coordinates are still free. The smooth-array argument never needs to
+unfold the equation for the kernel of the continued operator. -/
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 1200000 in
+private theorem MaterialKernelPatch.raw_table_field
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
+    let C₀ := AtCompression q a ha imm
+    let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
+    ∃ A : Parameter × ChartSpace → Cov →L[ℝ] Cov →L[ℝ] Y,
+      ContDiffOn ℝ ∞ A P.rawSource ∧
+      (∀ p x (hx : (p,x)∈P.rawSource) l r,
+        rawRows (coefficientPair C₀.ker) (A (p,x)) (P.cubicBeta (MarkAt p x))
+          (P.cubicMask (MarkAt p x)) l r = P.rawSignedCubic b q a ha p x hx imm l r) ∧
+      ∀ p p' x, (p,x)∈P.rawSource → (p',x)∈P.rawSource →
+        (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0 =
+          materialPairRead z (f := f) ord radius B (μ x) p' i 0) → A (p,x) = A (p',x) := by
+  intro C₀ Y
+  refine Exists.elim (P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite) ?_
+  intro A spec
+  have readings := spec.2.2.1
+  refine ⟨A,spec.1,?_,spec.2.2.2⟩
+  intro p x hx
+  refine P.raw_table_read b q a ha p x hx imm (A (p,x)) ?_
+  intro v
+  exact (readings p x hx v).2
+
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 100000 in
 set_option maxHeartbeats 2500000 in
@@ -463,36 +557,20 @@ theorem MaterialKernelPatch.raw_group_arrays
           (∀ i,materialPairRead z (f := f) ord radius B (μ x) p i 0=materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
           ∀ v,wk ((p,x),v)=wk ((p',x),v) ∧ col ((p,x),v)=col ((p',x),v) := by
   intro C₀ U u r l adm fixed smooth
-  refine Exists.elim (P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite) ?_
-  intro A spec
-  let X := Zraw C₀
+  refine Exists.elim (P.raw_table_field b width spray q a ha imm hf hflag hsite) ?_
+  intro A fieldData
   let s := fun w : Parameter × ChartSpace => MarkAt w.1 w.2
-  let wk (w : X) (i : G×Fin 2) := P.weakBasisValues b w.1.1 w.1.2 (u i.1 w) (r i.1 w i.2)
-  let col (w : X) (j : G) := rawRows (coefficientPair C₀.ker) (A w.1)
-    (P.cubicBeta (s w.1)) (P.cubicMask (s w.1)) (l j w) (r j w)
-  have data := P.raw_table_inputs b hf hflag hsite
-  have sw : ContDiffOn ℝ ∞ wk U :=
-    smooth_table_weak (fun h => finBasis ℝ P.domain h) (data.1.comp contDiffOn_fst adm)
-      (fun i : G×Fin 2 => u i.1) (fun i w => r i.1 w i.2)
-      (fun i => (smooth i.1).1) (fun i => (smooth i.1).2.1 i.2)
-  have sc : ContDiffOn ℝ ∞ col U :=
-    rawRows_smooth adm (coefficientPair C₀.ker) spec.1 (fun w => P.cubicBeta (s w))
-      (fun w => P.cubicMask (s w)) data.2.1 data.2.2 l r
-      (fun j => (smooth j).2.2) (fun j => (smooth j).2.1)
-  exact rawRows_intro (P:=Parameter) (X:=ChartSpace) (K:=CubicKernelCoordinates C₀.ker)
-    («G»:=G) (B:=Cov) (V:=Fin (finrank ℝ P.domain) → ℝ) (T:=Label → Table)
-    (Op:=Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C₀.ker))
-    P.rawSource U
+  have arrays := rawRows_assemble (P:=Parameter) (X:=ChartSpace) (K:=CubicKernelCoordinates C₀.ker)
+    («G»:=G) (B:=Cov) (Y:=CubicKernelCoordinates (Module.Dual ℝ C₀.ker)) (H:=↥P.domain)
+    (I:=Fin (finrank ℝ P.domain)) (J:=Label) P.rawSource U
     (fun p p' x => ∀ i, materialPairRead z (f:=f) ord radius B (μ x) p i 0 =
       materialPairRead z (f:=f) ord radius B (μ x) p' i 0)
-    u r l A (P.weakBasisValues b)
-    (fun p x op => rawRows (coefficientPair C₀.ker) op
-      (P.cubicBeta (s (p,x))) (P.cubicMask (s (p,x))))
+    u r l A (coefficientPair C₀.ker) (fun h => finBasis ℝ P.domain h)
+    (fun w => P.cubicOperator b (s w)) (fun w => P.cubicBeta (s w)) (fun w => P.cubicMask (s w))
     (fun p x hx => P.rawSignedCubic b q a ha p x hx imm)
-    (fun t => ContDiffOn ℝ ∞ t U) (fun t => ContDiffOn ℝ ∞ t U) sw sc
-    (fun p x hx => P.raw_table_read b q a ha p x hx imm (A (p,x))
-      (fun u => (spec.2.2.1 p x hx u).2))
-    (fun _ _ _ => ⟨rfl,rfl⟩) spec.2.2.2 fixed
+    adm smooth (P.raw_table_inputs b hf hflag hsite) (fun _ _ _ => ⟨rfl,rfl,rfl⟩)
+    fieldData.1 fieldData.2.1 fieldData.2.2 fixed
+  exact arrays
 
 end InputRegularity
 
@@ -529,7 +607,7 @@ private theorem MaterialKernelPatch.rawWeak_from_values
   exact ⟨onto',P.physicalWeakReading_independent b p s hs imm onto' (fun i : G×Fin 2 => u i.1) vec
     independent,fun i t => P.physicalWeakReading_apply b p s hs imm onto' (u i.1) (vec i) t⟩
 
-set_option maxHeartbeats 2500000 in
+set_option maxHeartbeats 4000000 in
 /-- The successful family supplies one open parameter, material and stress
 window for all rows. Both numerical arrays, all group frames, and the
 window membership are invariant under changes of first readings with
@@ -633,11 +711,9 @@ theorem MaterialKernelPatch.raw_signed_tables_window
   refine ⟨V,u,r,l,wk,col,vo,centerV,?_,init,fun j => ⟨((smooth j).1).mono sub,
     fun i => ((smooth j).2.1 i).mono sub,fun i => ((smooth j).2.2 i).mono sub⟩,sw.mono sub,sc.mono sub,keep,?_⟩
   · intro p p' x hp hp' same v c c'
-    obtain ⟨ad,eq⟩ := fixed p p' x hp hp' same v
-    obtain ⟨we,ce⟩ := keep p p' x hp hp' same v
-    exact ⟨rawWindow_transport (wk:=wk) (col:=col)
-      (good:=fun v => LinearIndependent ℝ v)
-      (full:=fun t => ∀ j, Submodule.span ℝ (range (t j)) = ⊤) test ad we ce,eq⟩
+    exact rawWindow_keepRows (U:=U) (W:=V) wk col (fun v => LinearIndependent ℝ v)
+      (fun t => ∀ j, Submodule.span ℝ (range (t j)) = ⊤) test c c'
+      (fixed p p' x hp hp' same v) (keep p p' x hp hp' same v)
   · intro w hw
     have hwU := sub hw
     let hx := admitted w hwU
