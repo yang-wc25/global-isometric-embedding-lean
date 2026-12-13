@@ -74,15 +74,52 @@ def extraction_only(path, added):
     return removed <= moved
 
 
-def choose(files, added, cached, extracted=extraction_only, linked=import_additions):
-    """Warm new modules, edited proofs and cached clients, including the root."""
+def names(src):
+    return {match[1] for line in src.splitlines() if (match := DECL.match(line))}
+
+
+def changed_seeds(path, files, added):
+    """Find an import rewire or an extraction with edits to the remaining client.
+
+    This is a scheduling hint for automatic cache pushes only. In particular a
+    match of declaration names never verifies the declaration or its users.
+    """
+    inside = False
+    removed, inserted, gone = set(), set(), set()
+    wiring = True
+    for line in file_patch(path).splitlines():
+        if line.startswith("@@ "):
+            inside = True
+        elif inside and line.startswith(("+", "-")) and line[1:].strip():
+            imp = re.fullmatch(r"[+-]import (CriticalEmbedding(?:\.\w+)+)\s*", line)
+            if imp:
+                (removed if line[0] == "-" else inserted).add(imp[1])
+            else:
+                wiring = False
+                if line[0] == "-" and (decl := DECL.match(line[1:])):
+                    gone.add(decl[1])
+    if wiring and removed & files.keys():
+        # A client can stop importing the edited module altogether.
+        return inserted - removed
+    candidates = (inserted - removed) & added
+    if not candidates or not gone:
+        return set()
+    gone -= names(path.read_text(encoding="utf-8"))
+    return {mod for mod in candidates if mod in files and gone and
+            gone.intersection(names(files[mod].read_text(encoding="utf-8")))}
+
+
+def choose(files, added, cached, extracted=extraction_only, linked=import_additions,
+           reworked=None):
+    """Keep the root, new modules and cached clients in every automatic build."""
     warm = []
     deferred = {}
     for mod, path in sorted(files.items()):
         if len(files) > 1 and mod != "CriticalEmbedding" and mod not in added and not cached(mod):
-            # A restored proof may already exist as a file. Only defer a consumer
-            # when this change links a different module in this same push.
+            # A restored proof may already exist as a file.
             seeds = added if added and extracted(path, added) else linked(path) & (files.keys() - {mod})
+            if not seeds and reworked is not None:
+                seeds = reworked(path, files, added) - {mod}
             if seeds:
                 deps = parse_header(path.read_text(encoding="utf-8"))
                 if deps and seeds.intersection(deps):
@@ -99,6 +136,7 @@ def main():
     warm, deferred = choose(
         changed("AM"), set(changed("A")),
         lambda mod: (base / (mod.replace(".", "/") + ".olean")).is_file(),
+        reworked=changed_seeds,
     )
     for mod, missing in deferred.items():
         print(f"::warning::Cache only. {mod} still requires its own native build. "

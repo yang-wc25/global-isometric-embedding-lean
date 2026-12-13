@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
-from cache_warm_targets import choose, extraction_only, import_additions
+from cache_warm_targets import changed_seeds, choose, extraction_only, import_additions
 
 
 class CacheSeedTests(unittest.TestCase):
@@ -57,6 +57,51 @@ class CacheSeedTests(unittest.TestCase):
                      b"-  exact old", b"+import Mathlib", b"+import CriticalEmbedding.X -- note"):
             run.return_value = start + edit
             self.assertFalse(import_additions(self.client))
+
+    @patch("cache_warm_targets.file_patch")
+    def test_replacing_an_edited_import_does_not_force_a_cold_client(self, patch_text):
+        prior = "CriticalEmbedding.Schedule"
+        files = {self.old: self.client, prior: Path("Schedule.lean")}
+        header = f"@@ -1 +1 @@\n-import {prior}\n+import {self.fresh}\n+import {self.gap}\n"
+
+        def plan(edit="", cached=()):
+            patch_text.side_effect = lambda path: header + edit if path == self.client else ""
+            return choose(files, set(), set(cached).__contains__, linked=lambda _: set(),
+                          reworked=changed_seeds)
+
+        self.assertEqual(plan(cached=[self.fresh]), ([prior], {self.old: [self.gap]}))
+        for keep in ([self.old], [self.gap, self.fresh]):
+            self.assertEqual(plan(cached=keep), ([self.old, prior], {}))
+        for edit in ("+theorem a := b", "-import Mathlib", "+import Bad.Peer"):
+            self.assertEqual(plan(edit), ([self.old, prior], {}))
+        header = header.replace(prior, "CriticalEmbedding.NotEdited")
+        self.assertEqual(plan(), ([self.old, prior], {}))
+
+    @patch("cache_warm_targets.file_patch")
+    def test_move_with_adapter_edits_requires_a_new_import_and_an_actual_move(self, patch_text):
+        peer = Mock(spec=Path)
+        files = {self.old: self.client, self.fresh: peer}
+        patch_text.return_value = (f"@@ -1,3 +1,2 @@\n+import {self.fresh}\n"
+                                   "-theorem moved : True := trivial\n+def adapter := moved\n")
+
+        def plan(cached=(), added=True):
+            return choose(files, {self.fresh} if added else set(), set(cached).__contains__,
+                          extracted=lambda *_: False, linked=lambda _: set(),
+                          reworked=changed_seeds)
+
+        peer.read_text.return_value = "theorem moved : True := trivial"
+        self.assertEqual(plan(), ([self.fresh], {self.old: [self.gap]}))
+        keep = ([self.fresh, self.old], {})
+        self.assertEqual(plan(added=False), keep)
+        self.assertEqual(plan([self.gap]), keep)
+        self.assertEqual(plan([self.old]), keep)
+        peer.read_text.return_value = "theorem unrelated : True := trivial"
+        self.assertEqual(plan(), keep)
+        peer.read_text.return_value = "theorem moved : True := trivial"
+        self.client.read_text.return_value += "theorem moved : True := by trivial"
+        self.assertEqual(plan(), keep)
+        self.client.read_text.return_value = f"import {self.gap}\n"
+        self.assertEqual(plan(), keep)
 
     def test_root_wiring_always_builds(self):
         files = {"CriticalEmbedding": self.client, self.fresh: Path("Extracted.lean")}
