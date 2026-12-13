@@ -90,7 +90,7 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
 open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
@@ -103,9 +103,9 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
   (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+local notation:max "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
 
@@ -134,18 +134,18 @@ variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n
 local notation "Φ" => solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
   restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
 
-local notation "Program" σq xq => OriginalPaidBlockProgram (hh:=hh) (seed:=seed) (spray:=σq) (q:=xq)
+local notation:max "Program" σq:arg xq:arg => OriginalPaidBlockProgram (hh:=hh) (seed:=seed) (spray:=σq) (q:=xq)
   (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
   (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
   (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
 
-local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
+local notation:max "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
   ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
-local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
+local notation:max "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
   ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
 local notation "Units" B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
-local notation "Gaussian" B imm q sign y => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Gaussian" B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianUnitAt b «D» raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
 
 def GaussianInstalledProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
