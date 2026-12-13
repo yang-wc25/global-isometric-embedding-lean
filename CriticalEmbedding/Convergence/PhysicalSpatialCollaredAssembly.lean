@@ -4122,7 +4122,10 @@ private theorem halfPair_derivative {V : Type*} [NormedAddCommGroup V] [NormedSp
     (hf : ContDiffAt ℝ k f z) (hg : ContDiffAt ℝ k g z) :
     ‖iteratedFDeriv ℝ k ((1/2:ℝ) • (f+g)) z‖ ≤
       (1/2:ℝ) * (‖iteratedFDeriv ℝ k f z‖ + ‖iteratedFDeriv ℝ k g z‖) := by
-  rw [iteratedFDeriv_const_smul_apply (hf.add hg), iteratedFDeriv_add_apply hf hg,
+  have reg : ContDiffAt ℝ k (f+g) z := hf.add hg
+  have split : iteratedFDeriv ℝ k (f+g) z =
+      iteratedFDeriv ℝ k f z + iteratedFDeriv ℝ k g z := iteratedFDeriv_add_apply hf hg
+  rw [iteratedFDeriv_const_smul_apply (a := (1/2:ℝ)) reg, split,
     norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
   exact mul_le_mul_of_nonneg_left (norm_add_le _ _) (by norm_num)
 
@@ -4378,7 +4381,8 @@ theorem registered_signed_schwartz_cap
   have nc : 0 ≤ charge := Finset.sum_nonneg fun i _ => nn i.1 i.2
   have each (i : ℕ × ℕ) (hi : i ∈ out) : p i A + p i B ≤ charge*w*size := by
     have cap : fee i.1 i.2 ≤ charge := Finset.single_le_sum (fun j _ => nn j.1 j.2) hi
-    have incl : (ids i.1 i.2).sup p ≤ req.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+    have incl : (ids i.1 i.2).sup p ≤ req.sup p :=
+      Finset.sup_mono (Finset.subset_biUnion_of_mem (fun j : ℕ × ℕ => ids j.1 j.2) hi)
     have h₁ := mul_le_mul_of_nonneg_left cost (nn i.1 i.2)
     exact (pay i.1 i.2).trans (mul_le_mul (h₁.trans (mul_le_mul_of_nonneg_right cap nw))
       (Finset.sum_le_sum fun j _ => incl (input j))
