@@ -330,6 +330,20 @@ private theorem native_installation_for_position.{uM,uPatch}
   · intro j hj; rw [same,atPre j hj]
   · rw [same,atEnd]
 
+private abbrev entryTerminalUpdate.{uM,uReg,uRes,uAx,uMode,uSite,uDonor,uCopy,uW}
+    {n m : ℕ} {M : Type uM} {Reg : Type uReg}
+    {Res : Type uRes} {Ax : Type uAx} {Mode : Type uMode} {Site : Type uSite}
+    {Donor : Type uDonor} {Copy : Type uCopy}
+    [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+    [Fintype Reg] [Fintype Donor] [Fintype Copy]
+    {W : M → Type uW} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+    (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
+    (L : ∀ x : M, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
+    (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n))
+    (pre : M → Eu (criticalDim n)) (term : EntryScale) (μ C : ℝ) : M → Eu (criticalDim n) :=
+  terminalInstalledMap (n:=n) (N:=criticalDim n) (W:=W) T «D» (fun x : M => terminalWeakReader (L x))
+    (fun (i : Ax) (x : M) => terminalNamedAxis (L x) (receive i)) mat pre term μ C
+
 set_option Elab.async false in
 /-- Reserve the entire finite installation in the actual vertical
 height before choosing the horizontal graph or the stage scales.
@@ -344,8 +358,9 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
     (hn : 7≤n) (g : Reference.Draft.Metric n M)
     (b : M → Eu (2*n+1)) (hb : ContMDiff (IM n) (IM (2*n+1)) ∞ b) (binj : Injective b)
     (bimm : ∀ x, Injective (mfderiv (IM n) (IM (2*n+1)) b x)) (δ : ℝ) (δpos : 0<δ) :
-    letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-    let distG := fun x y : M => (riemannianEDist (IM n) x y).toReal
+    let distG : M → M → ℝ :=
+      letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+      fun x y : M => (riemannianEDist (IM n) x y).toReal
     let P : Eu (criticalDim n) →L[ℝ] Eu (2*n+1) := nativeInstalledHeightProjection n hn
     ∃ cb db : ℝ, Reference.Draft.heightMargins (fun x => δ • b x) distG cb db ∧
       ∀ a Kpre Kterm : ℝ, 0<a → 0≤Kpre → 0≤Kterm → ∃ α>0, α≤1 ∧
@@ -356,10 +371,9 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
         let maps : ℕ → M → Eu (criticalDim n) := historyMap (n:=n) data bank raw r σ pulse μp
         let pre : M → Eu (criticalDim n) := maps (m+1)
         ∀ (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
-          (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
+          (L : ∀ x : M, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
           (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)),
-        let last : M → Eu (criticalDim n) := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
-          (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C
+        let last : M → Eu (criticalDim n) := entryTerminalUpdate (n:=n) (m:=m) (W:=W) T «D» L receive mat pre term μ C
         let F : ℕ → M → Eu (criticalDim n) := nativeInstalledHistory (n:=n) data bank raw r σ pulse μp last
         ∀ (e : Patch → OpenPartialHomeomorph M (Eu n)) (U : Patch → Set (Eu n)),
         (∀ i, e i∈IsManifold.maximalAtlas (IM n) ∞ M) → (∀ i,U i⊆(e i).target) →
@@ -378,6 +392,7 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
           (∀ j≤m+1, I.F j=maps j) ∧ I.F (m+2)=last ∧
           Reference.Draft.heightMargins (P ∘ last) distG (cb/2) (db/2) ∧
           Topology.IsClosedEmbedding last := by
+  intro distG P
   refine (native_installation_for_position (m:=m) (k:=k) (Patch:=Patch) hn g b hb binj bimm δ δpos).elim ?_
   intro cb second
   refine second.elim ?_
@@ -388,10 +403,9 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
   intro α paid
   have install := paid.2.2
   refine ⟨α,paid.1,paid.2.1,?_⟩
-  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat
+  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat last
   exact install A hA less u data bank r σ pulse r₀ term μp μ unit width μnn slope
-    (terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
-      (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C)
+    last
 
 variable {n m k : ℕ} {M Patch Reg Res Ax Mode Site Donor Copy : Type*}
   [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
