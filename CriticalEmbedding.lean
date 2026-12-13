@@ -60441,6 +60441,95 @@ theorem registered_primary_covectors
 
 #print axioms registered_primary_covectors
 
+set_option maxHeartbeats 8000000 in
+/-- Inside the plateau the gradient vanishes. Across its boundary
+use N more moments of the original Schwartz rectangle to gain R⁻ᴺ. -/
+theorem registered_primary_weighted_columns
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Fin 2 → StrongDual ℝ X)
+    (k : X → S) (χ : X → ℝ) (c : X) {J : ℕ} {U : Set X} {d b bχ : Pos} {C T K : ℝ}
+    (op : IsOpen U) (fit : (d:ℝ) ≤ b) (small : (b:ℝ) ≤ 1) (hk : 0 ≤ K)
+    (fits : (d:ℝ) ≤ bχ) (cut : ForcingJet (J+1) bχ U U χ C) (test : ForcingJet J d U U k T)
+    (raw : ℝ → (X → ℂ) × (Fin n → X → ℂ) × (X → ℂ))
+    (pos : RegisteredOffsetExtension c U b J K (raw 1))
+    (neg : RegisteredOffsetExtension c U b J K (raw (-1)))
+    (A B : SchwartzMap X ℂ) {price gap size : ℝ} (hp : 0 ≤ price) (hs : 0 ≤ size) (pg : 0 < gap)
+    (priced : ordinarySchwartzRectangle n J A + ordinarySchwartzRectangle n J B ≤ price*(1+gap⁻¹)*size)
+
+    (p N l : ℕ) (hw : p+N ≤ J) (hl : l ≤ J) (y : X) (hy : c+(d:ℝ) • y ∈ U)
+    {R : ℝ} (hr : 0 < R)
+    (flat : ‖y‖ < R → χ =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let rem := fun s => ordinaryOffsetRemainder d 2 c (raw s).1 (raw s).2.1 (raw s).2.2
+    let read := fun s y => registeredCutRead j β k χ s (x y)
+    let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
+      (size*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/b*(1+gap⁻¹))))
+    let grad := size*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/bχ*(1+gap⁻¹)))
+    let f := fun y => (χ (x y):ℂ)*(rem 1 A y+rem (-1) B y) +
+      ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y)
+    ‖y‖^p * ‖iteratedFDeriv ℝ l f y‖ ≤ max 0 off + max 0 grad / R^N := by
+  intro x O rem read off grad f
+  have tiny := fit.trans small
+  have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx.continuous
+  let plus := ordinaryOffsetRemainder d 2 c pos.sym.1 pos.sym.2.1 pos.sym.2.2 A
+  let minus := ordinaryOffsetRemainder d 2 c neg.sym.1 neg.sym.2.1 neg.sym.2.2 B
+  have sp : ContDiff ℝ ∞ plus := registered_offset_smooth d c _ _ _ A pos.principal pos.direction pos.connection
+  have sn : ContDiff ℝ ∞ minus := registered_offset_smooth d c _ _ _ B neg.principal neg.direction neg.connection
+  have scalar := registeredKernelPull c tiny (ForcingJet.linear op Subset.rfl Complex.ofRealCLM
+    (registered_smaller_width fits (registered_lower_jet cut)))
+  let head := fun y => (χ (x y):ℂ)*(plus y+minus y)
+  have reg : ContDiffOn ℝ ∞ head O := scalar.smooth.mul (sp.add sn).contDiffOn
+  have first : ‖y‖^p * ‖iteratedFDeriv ℝ l head y‖ ≤ off :=
+    registered_cut_offset_rectangle J c d b bχ K fit small hk χ op Subset.rfl fits
+      (registered_lower_jet cut) pos.sym neg.sym pos.principal pos.direction pos.connection
+      neg.principal neg.direction neg.connection pos.paid neg.paid A B hp hs pg priced
+      le_rfl p l (by omega) hl y hy
+  let total := fun y => ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y)
+  have smooth : ContDiffOn ℝ ∞ total O := by
+    have reg (s : ℝ) (hs : |s| = 1) :
+        ContDiffOn ℝ ∞ (fun y => ((d:ℝ):ℂ)*read s y) O :=
+      (registeredKernelPull c tiny (registered_cut_read_jet j β k χ s hs op Subset.rfl fits cut test)).smooth
+    apply ((A.smooth'.contDiffOn.mul (reg 1 (by norm_num))).add
+      (B.smooth'.contDiffOn.mul (reg (-1) (by norm_num)))).congr
+    intro y _
+    dsimp only [total]
+    ring
+  have second : ‖y‖^p * ‖iteratedFDeriv ℝ l total y‖ ≤ max 0 grad / R^N := by
+    by_cases near : ‖y‖ < R
+    · have zero : total =ᶠ[𝓝 y] fun _ => 0 := by
+        have mask : ∀ᶠ w in 𝓝 y, χ =ᶠ[𝓝 (x w)] fun _ => 1 :=
+          (sx.continuous.tendsto y).eventually (flat near).eventuallyEq_nhds
+        filter_upwards [mask] with w hw'
+        have eq : fderiv ℝ χ (x w) = 0 := by rw [hw'.fderiv_eq]; simp
+        simp only [total,read,registeredCutRead,eq,mixedStressCovector_apply,
+          ContinuousLinearMap.zero_apply,Complex.ofReal_zero,mul_zero,add_zero]
+      rw [(zero.iteratedFDeriv ℝ l).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
+      exact div_nonneg (le_max_left _ _) (by positivity)
+    · apply (le_div_iff₀ (pow_pos hr N)).mpr
+      calc
+        _ ≤ ‖y‖^p * ‖iteratedFDeriv ℝ l total y‖ * ‖y‖^N :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le (le_of_not_gt near) N) (by positivity)
+        _ = ‖y‖^(p+N) * ‖iteratedFDeriv ℝ l total y‖ := by rw [pow_add]; ring
+        _ ≤ grad := registered_cut_columns_rectangle j β k χ c op Subset.rfl fits cut test A B
+          hp hs priced le_rfl (p+N) l hw hl y hy
+        _ ≤ _ := le_max_right _ _
+  have same : f =ᶠ[𝓝 y] head + total := by
+    filter_upwards [oo.mem_nhds (show y ∈ O from hy)] with w hw'
+    change (χ (x w):ℂ)*(rem 1 A w+rem (-1) B w) + total w =
+      (χ (x w):ℂ)*(plus w+minus w) + total w
+    unfold plus minus
+    rw [pos.read A d w hw',neg.read B d w hw'] <;> rfl
+  have atY := oo.mem_nhds (show y ∈ O from hy)
+  have hr₁ : ContDiffAt ℝ l head y := (reg.contDiffAt atY).of_le (by simp)
+  have hr₂ : ContDiffAt ℝ l total y := (smooth.contDiffAt atY).of_le (by simp)
+  rw [(same.iteratedFDeriv ℝ l).eq_of_nhds,iteratedFDeriv_add_apply hr₁ hr₂]
+  apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) (by positivity : 0 ≤ ‖y‖^p)).trans
+  rw [mul_add]
+  exact add_le_add (first.trans (le_max_right _ _)) second
+
+#print axioms registered_primary_weighted_columns
+
 variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
   [FiniteDimensional ℝ Kg] [Fintype Ig]
 
