@@ -112,6 +112,82 @@ private theorem materialNeighborhoodTransfer {X K L T : Type*}
   · rw [← same]
     exact right
 
+private theorem transferNeighborhoodFamily {I X K L T : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    [AddCommGroup L] [Module ℝ L] [AddCommMonoid T] [Module ℝ T]
+    (A : X → X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K))
+    (left : X → L →ₗ[ℝ] Module.Dual ℝ X) (R : X → Submodule ℝ X)
+    (e : K ≃ₗ[ℝ] L) (N : L ≃ₗ[ℝ] T) (v : CubicKernelCoordinates K) (sign : ℝ)
+    (test : X → T → ℝ) (plane : Submodule ℝ X) (read : X → ℝ)
+    (u : I → X) (r : I → Fin 2 → X) (l : I → Fin 96 → CubicKernelCoordinates K)
+    (actual : ∀ a, (A a).ker = R a ∧ ∀ x Q,
+      (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A a x) Q = left a (e Q) x)
+    (reads : ∀ a t, 0 < sign * left a (N.symm t) a ↔ 0 < sign * test a t)
+    (rows : LinearIndependent ℝ (fun i : I × Fin 96 => l i.1 i.2) ∧
+      ∀ j, u j ∈ plane ∧ read (u j) = 1 ∧
+        0 < sign * (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm
+          (A (u j) (u j)) ((cubicKernelCoordinatesEquiv K).symm v) ∧
+        finrank ℝ (A (u j)).ker = 96 ∧ (∀ i, r j i ∈ (A (u j)).ker) ∧
+        ∃ b : Basis (Fin 96) ℝ (signedLeftReading (K := K) (A (u j))).ker,
+          ∀ i, (b i : K) = (cubicKernelCoordinatesEquiv K).symm (l j i)) :
+    let dec := (cubicKernelCoordinatesEquiv K).symm
+    LinearIndependent ℝ (fun i : I × Fin 96 => N (e (dec (l i.1 i.2)))) ∧
+    ∀ j, u j ∈ plane ∧ read (u j) = 1 ∧ 0 < sign * test (u j) (N (e (dec v))) ∧
+      finrank ℝ (R (u j)) = 96 ∧ (∀ i, r j i ∈ R (u j)) ∧
+      ∃ b : Basis (Fin 96) ℝ (left (u j)).ker, ∀ i, (b i : L) = e (dec (l j i)) := by
+  intro dec
+  let fwd := dec.trans (e.trans N)
+  refine ⟨rows.1.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective), ?_⟩
+  intro j
+  obtain ⟨hp,hu,pos,rk,hr,b,hb⟩ := rows.2 j
+  exact ⟨hp,hu,materialNeighborhoodTransfer (A (u j)) (left (u j)) (R (u j))
+    e N (u j) v sign (test (u j)) (r j) (l j) (actual (u j)).1 (actual (u j)).2
+    (reads (u j)) pos rk hr b hb⟩
+
+section SelectedDirections
+universe u
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  {E J : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [Fintype J]
+  (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+private local instance neighborhoodFormGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+variable (C : W →ₗ[ℝ] E)
+variable {hC : Surjective C} {τ : C.ker} {sign : ℝ} {«D» P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ}
+  {β : J → X} {mask : J → ℝ} {n : ℕ}
+variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+local notation "Y" => CubicKernelCoordinates (Module.Dual ℝ C.ker)
+local notation "KCoord" => CubicKernelCoordinates C.ker
+local notation "Kenc" => cubicKernelCoordinatesEquiv C.ker
+local notation "DualEnc" => cubicKernelCoordinatesEquiv (Module.Dual ℝ C.ker)
+local notation "G" => Fin (n/(17*96))
+local notation "Op" => originalDirectionOperator W C
+
+private theorem selectedAlongSource {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n)
+    (room : 17*96≤n) (A : B → X →L[ℝ] (X →L[ℝ] Y)) (inc : Z → B)
+    (z : Z) (U : Set Z) (op : IsOpen U) (hz : z∈U) (domain : Set B)
+    (smooth : ContDiffOn ℝ ∞ A domain) (sm : ContDiff ℝ ∞ inc)
+    (maps : MapsTo inc U domain) (atCenter : A (inc z)=Op) :
+    let c := (z,Kenc τ)
+    ∃ (V : Set (Z×KCoord)) (u : G → Z×KCoord → X) (r : G → Z×KCoord → Fin 2 → X)
+      (l : G → Z×KCoord → Fin 96 → KCoord),IsOpen V ∧ c∈V ∧ V⊆U×ˢuniv ∧
+      (∀ j,u j c=(F.mark j).u ∧ (∀ i,r j c i=((F.mark j).rightPair i).val) ∧
+        ∀ i,l j c i=Kenc ((F.mark j).leftVector i)) ∧
+      (∀ j,ContDiffOn ℝ ∞ (u j) V ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => r j w i) V) ∧
+        ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
+      ∀ w∈V,LinearIndependent ℝ (fun i : G×Fin 96 => l i.1 w i.2) ∧
+        ∀ j,u j w∈«D» ∧ pivot.read (u j w)=1 ∧
+          0<sign*((DualEnc).symm (A (inc w.1) (u j w) (u j w))) ((Kenc).symm w.2) ∧
+          finrank ℝ (A (inc w.1) (u j w)).ker=96 ∧ (∀ i,r j w i∈(A (inc w.1) (u j w)).ker) ∧
+          ∃ b : Basis (Fin 96) ℝ (signedLeftReading (A (inc w.1) (u j w))).ker,
+            ∀ i,(b i : C.ker)=(Kenc).symm (l j w i) := by
+  let first : G := ⟨0,Nat.div_pos room (by decide)⟩
+  have sq := RegularSignedGroupFamily.square_at_group (W := W) (C := C) F first
+  exact RegularSignedGroupFamily.signed_neighborhood (W := W) (C := C) F sq
+    (A ∘ inc) z U op hz (smooth.comp sm.contDiffOn maps) atCenter
+
+end SelectedDirections
+
 private local instance neighborhoodScalarFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
     AddCommGroup (LinearMap.BilinForm ℝ X) :=
   inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
@@ -234,7 +310,7 @@ abbrev MaterialKernelPatch.neighborhoodGroupFiber (imm : ∀ x,Injective (mfderi
   let C₀ := P.cubicCompression b q s (P.within_support (materialRawDecode (n := n) q,s.1) h) imm
   ∃ sur : Surjective C₀,∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
     ∃ (A : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)),finrank ℝ A=n/9 ∧
-      Nonempty (RegularSignedGroupFamily W C₀ sur τ sign A (Reg s) (originalMaterialPivot (X := Cov) j)
+      Nonempty (RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) W C₀ sur τ sign A (Reg s) (originalMaterialPivot (X := Cov) j)
         (P.cubicBeta s) (P.cubicMask s) n)
 
 def MaterialKernelPatch.signedMarkInput (q : Parameter) (x : ChartSpace) : P.schurAugmentedSource 0 :=
@@ -270,7 +346,7 @@ def MaterialKernelPatch.electedFamilyNeighborhood
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker} {sign : ℝ}
     {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
-    (F : RegularSignedGroupFamily (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
+    (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign
       plane (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n) : Prop :=
       let C₀ := AtCompression q a ha imm
       let encode := cubicKernelCoordinatesEquiv C₀.ker
@@ -298,7 +374,7 @@ def MaterialKernelPatch.electedFamilyNeighborhood
             finrank ℝ (rightAt W' C' (u j w))=96 ∧ (∀ i,r j w i∈rightAt W' C' (u j w)) ∧
             ∃ basis : Basis (Fin 96) ℝ (leftAt W' C' (u j w)),∀ i,(basis i:C'.ker)=e (encode.symm (l j w i))
 
-set_option maxHeartbeats 2600000 in
+set_option maxHeartbeats 1100000 in
 /-- The parameter neighborhood varies both the real material mark and
 the stress being tested. On that neighborhood the actual material
 quadratic reading has the prescribed sign, and every left tensor in
@@ -312,13 +388,10 @@ theorem MaterialKernelPatch.signed_material_neighborhood
     let encode := cubicKernelCoordinatesEquiv C₀.ker
     let W₀ := Forms b P (MarkAt q a)
     ∀ (onto : Surjective C₀) (τ : C₀.ker) (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
-      (F : RegularSignedGroupFamily W₀ C₀ onto τ sign plane (Reg (MarkAt q a)) pivot
+      (F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) W₀ C₀ onto τ sign plane (Reg (MarkAt q a)) pivot
         (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n),
       P.electedFamilyNeighborhood b q a ha imm F := by
   intro C₀ encode W₀ onto τ sign plane pivot F
-  let first : GroupIndex := ⟨0,Nat.div_pos room (by decide)⟩
-  have square := RegularSignedGroupFamily.square_at_group (X := Cov) (E := Fin (n-1) → ℝ)
-    (J := Label) (W := W₀) (C := C₀) F first
   let inc := P.signedMarkInput q
   have source := P.signedMarkInput_in q a ha
   refine Exists.elim (P.augmented_direction_family b (d₀ := 0) (inc a) source imm hf hflag hsite) ?_
@@ -328,10 +401,9 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   have sm : ContDiff ℝ ∞ inc :=
     neighborhoodInsert_smooth (Q := Parameter) (B := ChartSpace) (K := ↥(MarkKernel)) (V := Cov) q
   have maps : MapsTo inc U (P.augmentedDomain 0) := fun x hx => P.signedMarkInput_in q x hx
-  have readSmooth : ContDiffOn ℝ ∞ (A ∘ inc) U := cert.1.comp sm.contDiffOn maps
-  have allGroups := RegularSignedGroupFamily.signed_neighborhood (X := Cov) (E := Fin (n-1) → ℝ)
-      (J := Label) (Z := ChartSpace) (W := W₀) (C := C₀)
-      F square (A ∘ inc) a U op ha readSmooth cert.2.1
+  have allGroups := selectedAlongSource (X := Cov) (E := Fin (n-1) → ℝ)
+    (J := Label) (Z := ChartSpace) (W := W₀) (C := C₀) (n := n) (hC := onto) (τ := τ)
+    F room A inc a U op ha (P.augmentedDomain 0) cert.1 sm maps cert.2.1
   refine Exists.elim allGroups ?_
   intro V hV
   refine Exists.elim hV ?_
@@ -344,23 +416,20 @@ theorem MaterialKernelPatch.signed_material_neighborhood
   intro w hw
   have hx : (q,w.1)∈P.rawSource := (certV.2.2.1 hw).1
   refine ⟨hx,?_⟩
-  intro s k C' W' e cot nativeMap
-  have readings := (P.compression_pencil_reads b q s hx imm).choose_spec
-  have here := certV.2.2.2.2.2 w hw
-  let fwd := encode.symm.trans (e.trans nativeMap)
-  have indNative := here.1.map' fwd.toLinearMap (LinearMap.ker_eq_bot.mpr fwd.injective)
-  refine ⟨indNative,readings.1,?_⟩
-  intro j
-  obtain ⟨inPlane,unit,positive,corank,right,basis,repr⟩ := here.2 j
-  have actual := cert.2.2 (inc w.1) (P.signedMarkInput_in q w.1 hx) (u j w)
-  refine ⟨inPlane,unit,?_⟩
-  exact materialNeighborhoodTransfer (X := Cov) (K := ↥C₀.ker) (L := ↥C'.ker)
-    (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
-    (A (inc w.1) (u j w)) ((kernelForm W' C').flip (u j w))
-    (rightAt W' C' (u j w)) e nativeMap (u j w) w.2 sign
-    (fun t => originalSquare (I := IM) k.1 (cot (u j w)) t.val) (r j w) (l j w)
-    actual.1 actual.2 (fun t => readings.2.2 t (u j w) sign)
-    positive corank right basis repr
+  as_aux_lemma =>
+    intro s k C' W' e cot nativeMap
+    have readings := (P.compression_pencil_reads b q s hx imm).choose_spec
+    have here := certV.2.2.2.2.2 w hw
+    have moved := transferNeighborhoodFamily (I := GroupIndex) (X := Cov)
+      (K := ↥C₀.ker) (L := ↥C'.ker)
+      (T := ↥(NativeKer radius B (materialRawDecode (n := n) q) k))
+      (fun x => A (inc w.1) x) (fun x => (kernelForm W' C').flip x)
+      (rightAt W' C') e nativeMap w.2 sign
+      (fun x t => originalSquare (I := IM) k.1 (cot x) t.val) plane pivot.read
+      (fun j => u j w) (fun j => r j w) (fun j => l j w)
+      (cert.2.2 (inc w.1) (P.signedMarkInput_in q w.1 hx))
+      (fun x t => readings.2.2 t x sign) here
+    exact ⟨moved.1,readings.1,moved.2⟩
 
 /-- At the named original fiber, each nonzero material stress and
 either sign are tested before choosing the plane and all its groups. -/
@@ -374,7 +443,7 @@ def MaterialKernelPatch.signedNeighborhoodAt
     ∀ sign : ℝ,sign=1 ∨ sign= -1 →
       ∃ (onto : Surjective C₀) (plane : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)),
         finrank ℝ plane=n/9 ∧
-        ∃ family : RegularSignedGroupFamily (Forms b P s) C₀ onto (nativeMap.symm σ) sign plane
+        ∃ family : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label) (Forms b P s) C₀ onto (nativeMap.symm σ) sign plane
           (Reg s) (originalMaterialPivot (X := Cov) j) (P.cubicBeta s) (P.cubicMask s) n,
           P.electedFamilyNeighborhood b q a ha imm family
 
