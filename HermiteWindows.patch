@@ -1,0 +1,979 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index b981c8bdada9c64ea27e90c39e5361e05b6ccbb0..6c6880d4e7b76fce83893a658a1378a3f1cf5f86 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -35695,6 +35695,58 @@ theorem exists_registered_native_plateau_prices (n N : ℕ) :
+   simpa only [mul_pow,Real.sq_sqrt (Nat.cast_nonneg n)] using sum
+ 
+ #print axioms exists_registered_ball_plateau_prices
++
++theorem exists_registered_double_plateau_prices (n N : ℕ) :
++    ∃ C : ℝ≥0, ∀ (c : CriticalEmbedding.E n) (b : Pos),
++      ∃ χ : CriticalEmbedding.E n → ℝ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
++        tsupport χ ⊆ Metric.ball c (2*(b:ℝ)) ∧
++        (∀ z ∈ Metric.closedBall c ((7/4:ℝ)*(b:ℝ)), χ =ᶠ[𝓝 z] fun _ ↦ 1) ∧
++        ForcingJet N b univ univ χ C := by
++  let r := (7/4:ℝ)
++  have inside : Metric.closedBall (0 : CriticalEmbedding.E n) r ⊆ Metric.ball 0 ((2:ℝ)) := by
++    intro z hz
++    exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hz).trans_lt (by unfold r; norm_num))
++  obtain ⟨f,V,reg,cc,supp,_,op,sub,flat⟩ :=
++    Smoothing.exists_buffer_cutoff (isCompact_closedBall (0 : CriticalEmbedding.E n) r)
++      Metric.isOpen_ball inside
++  obtain ⟨C,paid⟩ := registered_plateau_rescaling N f reg cc
++  refine ⟨C,?_⟩
++  intro c b
++  let x₀ := -((b:ℝ)⁻¹ • c)
++  let read := fun z : CriticalEmbedding.E n ↦ x₀+(b:ℝ)⁻¹ • z
++  let χ := fun z ↦ f (read z)
++  have smooth : ContDiff ℝ ∞ read := contDiff_const.add (contDiff_id.const_smul _)
++  have radial (z : CriticalEmbedding.E n) : dist (read z) 0 = dist z c / (b:ℝ) := by
++    have eq : read z = (b:ℝ)⁻¹ • (z-c) := by
++      dsimp only [read,x₀]
++      rw [smul_sub]
++      abel
++    rw [dist_zero_right,eq,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos b.property,
++      inv_mul_eq_div,← dist_eq_norm]
++  have closed : tsupport χ ⊆ read ⁻¹' tsupport f := by
++    refine closure_minimal ?_ ((isClosed_tsupport f).preimage smooth.continuous)
++    intro z hz
++    change read z ∈ tsupport f
++    exact subset_tsupport f hz
++  have placed : tsupport χ ⊆ Metric.ball c (2*(b:ℝ)) := by
++    intro z hz
++    have active : read z ∈ tsupport f := closed hz
++    have withinBall : dist (read z) 0 < (2:ℝ) := Metric.mem_ball.mp (supp active)
++    rw [radial] at withinBall
++    exact Metric.mem_ball.mpr ((div_lt_iff₀ b.property).mp withinBall)
++  have compact : IsCompact (tsupport χ) :=
++    (isCompact_closedBall c (2*(b:ℝ))).of_isClosed_subset
++      (isClosed_tsupport χ) (fun _ hz ↦ Metric.mem_closedBall.mpr (Metric.mem_ball.mp (placed hz)).le)
++  refine ⟨χ,reg.comp smooth,compact,placed,?_,paid x₀ b⟩
++  intro z hz
++  have core : read z ∈ Metric.closedBall (0 : CriticalEmbedding.E n) r := by
++    apply Metric.mem_closedBall.mpr
++    rw [radial]
++    exact (div_le_iff₀ b.property).mpr (Metric.mem_closedBall.mp hz)
++  exact (flat.eventuallyEq_of_mem (op.mem_nhds (sub core))).comp_tendsto
++    (smooth.continuous.continuousAt : ContinuousAt read z)
++
++#print axioms exists_registered_double_plateau_prices
+ #print axioms exists_registered_native_plateau_prices
+ end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+ end
+@@ -61597,6 +61649,201 @@ theorem registered_gain_step_rate (j : S ≃ₗ[ℝ] SymmetricSquare X)
+ #print axioms registered_gain_rates
+ #print axioms registered_gain_step_rate
+ 
++/-- The annular factor acts on the differentiated cutoff only. We may
++therefore evaluate the old numerical rate at this effective width. This
++does not change the cutoff or its support in the analytic estimate. -/
++def registeredMomentGate (gate : Pos) (R : ℝ) (N : ℕ) (rp : 0 < R) : Pos :=
++  ⟨(gate:ℝ)*R^N,mul_pos gate.property (pow_pos rp _)⟩
++
++set_option maxHeartbeats 6400000 in
++theorem registered_weighted_kernel_upper (R : ℝ) (N : ℕ) (rp : 0 < R)
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
++    (J : ℕ) (d width gate : Pos) (K C T shift cG G₀ price gap : ℝ) :
++    let g := registeredMomentGate gate R N rp
++    let cost := fun a b => registeredKernelFee j ξ β J d width g K C T shift cG G₀ a price gap b
++    ∀ a b : ℝ, 0 ≤ a → 0 ≤ b →
++      registeredWeightedKernelFee R N j ξ β J d width gate K C T shift cG G₀ a price gap b ≤
++        max 0 (cost 1 0)*a + max 0 (cost 0 1)*b := by
++  intro g cost a b na nb
++  let H := registeredConnectionCost j J cG ((2:ℝ)^(J+1)*G₀) T
++  let comp := registeredComplementFee j ξ J d C T shift H
++  let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
++    (b*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/width*(1+gap⁻¹))))
++  let grad := fun v : Pos => b*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/v*(1+gap⁻¹)))
++  have gc : max 0 (grad gate)/R^N = max 0 (grad g) := by
++    have hi : 0 ≤ (R^N)⁻¹ := inv_nonneg.mpr (pow_nonneg rp.le _)
++    have eq : grad g = (R^N)⁻¹*grad gate := by
++      dsimp only [grad,g,registeredMomentGate]
++      simp only [div_eq_mul_inv,mul_inv_rev]
++      ring
++    rw [eq,mul_max_of_nonneg _ _ hi,mul_zero,div_eq_mul_inv,mul_comm]
++  have lin (t : ℝ) : comp t = comp 1*t := by
++    dsimp only [comp,registeredComplementFee]
++    ring
++  have charge : cost 1 0 = comp 1+(2:ℝ)^J*comp 1 := by
++    dsimp only [cost,registeredKernelFee,comp,H]
++    simp only [zero_mul,mul_zero,max_self,zero_add,Complex.norm_I,mul_one]
++  have limit : comp 1+comp 1 ≤ max 0 (cost 1 0) := by
++    rcases le_total 0 (comp 1) with h | h
++    · apply le_trans _ (le_max_right _ _)
++      rw [charge]
++      exact add_le_add le_rfl (le_mul_of_one_le_left h (one_le_pow₀ (by norm_num)))
++    · exact (add_nonpos h h).trans (le_max_left _ _)
++  have scalar : max 0 off + max 0 (grad g) = cost 0 1*b := by
++    have decomp : cost 0 b = cost 1 0*0 + cost 0 1*b :=
++      registered_gain_kernel_linear j ξ β J d width g K C T shift cG G₀ price gap 0 b nb
++    change max 0 off + max 0 (grad g) + comp 0 + (2:ℝ)^J*‖Complex.I‖*comp 0 = _ at decomp
++    simpa only [lin 0,mul_zero,add_zero,zero_add] using decomp
++  change max 0 off + max 0 (grad gate)/R^N + comp a + comp a ≤ _
++  rw [gc,scalar,lin a]
++  exact (show cost 0 1*b+comp 1*a+comp 1*a = (comp 1+comp 1)*a+cost 0 1*b by ring).le.trans
++    (add_le_add (mul_le_mul_of_nonneg_right limit na)
++      (mul_le_mul_of_nonneg_right (le_max_right _ _) nb))
++
++#print axioms registered_weighted_kernel_upper
++
++/-- Anchor the subtraction at the actual centre c. This avoids any
++unpriced difference between the projection at c and at the mask centre.
++The same window and projection are used in both estimates. -/
++theorem registered_primary_gate_projection {J : ℕ} {d w gate : Pos}
++    {C : ℝ} {u c : X} {proj : X → S →L[ℝ] S}
++    (paid : ForcingJet (J+1) w (ball u (2*(gate:ℝ))) (ball u (2*(gate:ℝ))) proj C)
++    (inside : c ∈ ball u (2*(gate:ℝ))) (fits : (d:ℝ) ≤ gate)
++    (narrow : (d:ℝ) ≤ w) (small : (w:ℝ) ≤ 1) (q : S) (fixed : proj c q = q) :
++    let U := ball u (2*(gate:ℝ))
++    let ev := ContinuousLinearMap.apply ℝ S q
++    let shift := ‖ev‖*(4*((gate:ℝ)/w)*C)
++    ForcingJet J d U U (fun z => proj z q) (‖ev‖*C) ∧
++      ForcingJet J d U U (fun z => proj z q-q) shift := by
++  intro U ev shift
++  obtain ⟨full,diff,_⟩ :=
++    registered_projection_on_ball (d:=d) paid c c inside (narrow.trans small)
++  simp only [max_eq_right narrow,div_self w.property.ne',max_self,one_pow,one_mul,
++    sub_self,norm_zero,add_zero] at full diff
++  have distance : dist u c < 2*(gate:ℝ) := by rw [dist_comm]; exact mem_ball.mp inside
++  have bound : max ((2*(gate:ℝ)+dist u c)/(w:ℝ)) ((d:ℝ)/w) ≤ 4*((gate:ℝ)/w) := by
++    rw [← mul_div_assoc]
++    exact max_le (div_le_div_of_nonneg_right (by linarith only [distance]) w.property.le)
++      (div_le_div_of_nonneg_right (by linarith only [fits,gate.property]) w.property.le)
++  exact registered_projection_test isOpen_ball full
++    (diff.increase (mul_le_mul_of_nonneg_right bound paid.budget.2.1)) q fixed
++
++/-- Seven moments suppress the cutoff derivative. Neither the gate
++radius nor the source radius is substituted for the projection width.
++A constant fraction of the enlarged flat ball is sufficient. -/
++theorem registered_primary_gate_ratio (d w gate : Pos) (a δ B ρ T : ℝ)
++    (hp : 0 < a) (np : 0 < ρ) (nt : 0 ≤ T)
++    (fits : (d:ℝ) ≤ gate) (small : (w:ℝ) ≤ 1)
++    (width : (gate:ℝ) ≤ B*(w:ℝ)*a^(7*δ)) :
++    let R := ρ*a^(-δ)
++    let g := registeredMomentGate gate R 7 (mul_pos np (Real.rpow_pos_of_pos hp _))
++    let L := max (max B (ρ^7)⁻¹) (max (4*T*B) B)
++    registeredGainRatio d w g (T*(4*((gate:ℝ)/w))) ≤ L*a^(7*δ) := by
++  intro R g L
++  have ap := (Real.rpow_pos_of_pos hp (7*δ)).le
++  have ratio : (gate:ℝ)/w ≤ B*a^(7*δ) :=
++    (div_le_iff₀ w.property).mpr (width.trans_eq (by ring))
++  have dw : (d:ℝ)/w ≤ B*a^(7*δ) :=
++    (div_le_div_of_nonneg_right fits w.property.le).trans ratio
++  have dd : (d:ℝ) ≤ B*a^(7*δ) :=
++    ((le_div_iff₀ w.property).mpr (mul_le_of_le_one_right d.property.le small)).trans dw
++  have norm : 0 ≤ (gate:ℝ)/w := div_nonneg gate.property.le w.property.le
++  have dr : |T*(4*((gate:ℝ)/w))| ≤ (4*T*B)*a^(7*δ) := by
++    rw [abs_of_nonneg (mul_nonneg nt (mul_nonneg (by norm_num) norm))]
++    exact (show T*(4*((gate:ℝ)/w)) = (4*T)*((gate:ℝ)/w) by ring).le.trans
++      ((mul_le_mul_of_nonneg_left ratio (by positivity : 0 ≤ 4*T)).trans_eq (by ring))
++  have dg : (d:ℝ)/g ≤ (ρ^7)⁻¹*a^(7*δ) := by
++    apply (div_le_iff₀ g.property).mpr
++    apply fits.trans_eq
++    change (gate:ℝ) = (ρ^7)⁻¹*a^(7*δ)*((gate:ℝ)*(ρ*a^(-δ))^7)
++    rw [mul_pow,← Real.rpow_mul_natCast hp.le,
++      show -δ*((7:ℕ):ℝ) = -(7*δ) by norm_num <;> ring,Real.rpow_neg hp.le]
++    have pp := Real.rpow_pos_of_pos hp (7*δ)
++    field_simp <;> ring
++  unfold registeredGainRatio L
++  refine max_le (max_le (dw.trans ?_) (dg.trans ?_)) (max_le (dr.trans ?_) (dd.trans ?_))
++  · exact mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_left _ _)) ap
++  · exact mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_left _ _)) ap
++  · exact mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_right _ _)) ap
++  · exact mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) ap
++
++#print axioms registered_primary_gate_projection
++#print axioms registered_primary_gate_ratio
++
++/-- A flat germ about the solving centre gives membership in the
++actual cutoff window, even for an anchor chosen by another cell. -/
++theorem registered_primary_projection_from_flat {J : ℕ} {d w gate : Pos}
++    {C R : ℝ} {u c : X} {proj : X → S →L[ℝ] S} {θ : X → ℝ}
++    (paid : ForcingJet (J+1) w (ball u (2*(gate:ℝ))) (ball u (2*(gate:ℝ))) proj C)
++    (held : tsupport θ ⊆ ball u (2*(gate:ℝ)))
++    (rp : 0 < R) (flat : ∀ y : X, ‖y‖ < R → θ =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1)
++    (fits : (d:ℝ) ≤ gate) (narrow : (d:ℝ) ≤ w) (small : (w:ℝ) ≤ 1)
++    (q : S) (fixed : proj c q = q) :
++    let U := ball u (2*(gate:ℝ))
++    let ev := ContinuousLinearMap.apply ℝ S q
++    let T := ‖ev‖*C
++    c ∈ U ∧ 0 ≤ T ∧
++      ForcingJet J d U U (fun z => proj z q) T ∧
++      ForcingJet J d U U (fun z => proj z q-q) (T*(4*((gate:ℝ)/w))) := by
++  intro U ev T
++  have eq : θ c = 1 := by
++    simpa only [smul_zero,add_zero] using
++      (flat 0 (by simpa only [norm_zero] using rp)).eq_of_nhds
++  have inside : c ∈ U := held (subset_tsupport θ (ne_of_eq_of_ne eq one_ne_zero))
++  have both := registered_primary_gate_projection paid inside fits narrow small q fixed
++  refine ⟨inside,mul_nonneg (norm_nonneg _) paid.budget.2.1,both.1,?_⟩
++  exact both.2.increase (show ‖ev‖*(4*((gate:ℝ)/w)*C) ≤ T*(4*((gate:ℝ)/w)) by
++    unfold T
++    exact le_of_eq (by ring))
++
++#print axioms registered_primary_projection_from_flat
++
++set_option maxHeartbeats 12000000 in
++/-- The plateau radius controls the differentiated cutoff. The incoming
++profile may already carry its own spatial moment and is charged once. -/
++theorem registered_primary_gate_step_rate
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
++    (J : ℕ) (d w gate : Pos) (K C T cG G₀ price gap : ℝ)
++    (Ksec Kact a η W E «D» δ B ρ : ℝ)
++    (hp : 0 < a) (small : a ≤ 1) (ne : 0 ≤ η)
++    (ns : 0 ≤ Ksec) (nk : 0 ≤ Kact) (e : 0 ≤ E) (nd : 0 ≤ «D»)
++    (angle : 0 ≤ price*(1+gap⁻¹)) (bound : price*(1+gap⁻¹) ≤ W*a^(-η))
++    (np : 0 < ρ) (nt : 0 ≤ T)
++    (fits : (d:ℝ) ≤ gate) (short : (w:ℝ) ≤ 1)
++    (width : (gate:ℝ) ≤ B*(w:ℝ)*a^(7*δ)) :
++    let R := ρ*a^(-δ)
++    let g := registeredMomentGate gate R 7 (mul_pos np (Real.rpow_pos_of_pos hp _))
++    let shift := T*(4*((gate:ℝ)/w))
++    let cost := fun s b => registeredKernelFee j ξ β J d w g K C T shift cG G₀ s price gap b
++    let L₀ := max (max B (ρ^7)⁻¹) (max (4*T*B) B)
++    let rates := registeredGainRates j ξ β J K C T cG G₀
++    let fixed := rates.1*(|(2:ℝ)|⁻¹*Ksec*
++      («D»+((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*E))) + rates.2*W*E
++    0 ≤ fixed*L₀ ∧
++      registeredGainStep cost J Ksec Kact a η E «D» ≤ fixed*L₀*a^(-η)*a^(7*δ) := by
++  intro R g shift cost L₀ rates fixed
++  have smallRatio : registeredGainRatio d w g shift ≤ L₀*a^(7*δ) :=
++    registered_primary_gate_ratio d w gate a δ B ρ T hp np nt fits short width
++  have nw : 0 ≤ W := by
++    by_contra! h
++    exact (not_lt_of_ge (angle.trans bound))
++      (mul_neg_of_neg_of_pos h (Real.rpow_pos_of_pos hp _))
++  have nl : 0 ≤ L₀ := (inv_nonneg.mpr (pow_nonneg np.le 7)).trans
++    ((le_max_right _ _).trans (le_max_left _ _))
++  obtain ⟨_,n₁,n₂,_⟩ := registered_gain_rates j ξ β J d w g K C T shift cG G₀ price gap angle
++  have nf : 0 ≤ fixed := by
++    change 0 ≤ rates.1 at n₁
++    change 0 ≤ rates.2 at n₂
++    unfold fixed
++    positivity
++  refine ⟨mul_nonneg nf nl,?_⟩
++  have rate := registered_gain_step_rate j ξ β J d w g K C T shift cG G₀ price gap
++    Ksec Kact a η W E «D» hp small ne ns nk e nd angle bound
++  exact rate.trans ((mul_le_mul_of_nonneg_right
++    (mul_le_mul_of_nonneg_left smallRatio nf) (Real.rpow_nonneg hp.le (-η))).trans_eq (by ring))
++
++#print axioms registered_primary_gate_step_rate
++
+ theorem registered_gain_order_floor (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+     (extra : ℕ → Finset (ℕ × ℕ)) (J k : ℕ) :
+     J+k ≤ registeredGainOrder ids extra J k := by
+@@ -67677,6 +67924,481 @@ theorem registered_cross_chart_owner_grade
+ 
+ #print axioms registered_cross_chart_owner_grade
+ 
++/-- The original cell gives the full fine-band gain without enlarging
++any active window. For smaller requested exponents the same mask works. -/
++theorem registered_fine_gate_scale {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    {a : ℝ} (hp : 0 < a) (small : a ≤ 1) :
++    let e := blockExponent stage
++    let mesh := Real.sqrt (a^e)
++    let d := Real.sqrt (a^(e+2*par.β))
++    let δ := min par.β (e/5120)
++    0 < δ ∧ d/mesh = a^par.β ∧ d/mesh ≤ a^δ ∧
++      d*a^(-δ) ≤ mesh ∧ mesh ≤ a^(e/2-e/640)*a^(7*δ) := by
++  intro e mesh d δ
++  have ep : 0 < e := blockExponent_pos stage
++  have mp : 0 < mesh := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
++  have eq : d = mesh*a^par.β := by
++    unfold d mesh
++    rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul hp.le,
++      ← Real.rpow_add hp]
++    congr 1
++    ring
++  have ratio : d/mesh = a^par.β := (div_eq_iff mp.ne').mpr (eq.trans (mul_comm _ _))
++  have lo : δ ≤ par.β := min_le_left _ _
++  have bound : a^par.β ≤ a^δ := Real.rpow_le_rpow_of_exponent_ge hp small lo
++  refine ⟨lt_min par.beta_pos (by positivity),ratio,ratio.le.trans bound,?_,?_⟩
++  · rw [Real.rpow_neg hp.le,← div_eq_mul_inv,div_le_iff₀ (Real.rpow_pos_of_pos hp _),eq]
++    exact mul_le_mul_of_nonneg_left bound mp.le
++  · unfold mesh
++    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_add hp]
++    exact Real.rpow_le_rpow_of_exponent_ge hp small
++      (by linarith only [ep,show δ ≤ e/5120 from min_le_right _ _])
++
++#print axioms registered_fine_gate_scale
++
++/-- The cutoff scale and the original chart displacement both fit the
++same half-room. The new derivative ratio costs no additional entry. -/
++theorem registered_owner_gate_scale {a e d A : ℝ} (hp : 0 < a) (small : a ≤ 1)
++    (ep : 0 < e) (dp : 0 < d) (one : 1 ≤ A) (fine : d ≤ Real.sqrt (a^e)) :
++    let δ := e/5120
++    let b := Real.sqrt (a^e)
++    let w := 33*a^(e/2-e/640)/128
++    let r := A*((2*((n:ℝ)+1))*b)
++    let g := max r (d*a^(-δ))
++    r ≤ 4*w → 0 < g ∧ g ≤ 4*w ∧ d ≤ g ∧ d/g ≤ a^δ ∧
++      g ≤ (A*(2*((n:ℝ)+1)))*(128/33*w)*a^(7*δ) := by
++  intro δ b w r g paid
++  have factor : 1 ≤ A*(2*((n:ℝ)+1)) :=
++    one_le_mul_of_one_le_of_one_le one (by linarith only [Nat.cast_nonneg (α:=ℝ) n])
++  have move : b*a^(-δ) = 128/33*w*a^(7*δ) := by
++    have paidEq : 128/33*w = a^(e/2-e/640) := by unfold w; ring
++    unfold b
++    rw [paidEq,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_add hp,← Real.rpow_add hp]
++    congr 1
++    unfold δ
++    ring
++  have nn := Real.rpow_pos_of_pos hp (-δ)
++  have dn : 0 ≤ δ := by unfold δ; positivity
++  have up : 1 ≤ a^(-δ) := by
++    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp small (neg_nonpos.mpr dn)
++  have low : d*a^(-δ) ≤ g := le_max_right _ _
++  have gp := (mul_pos dp nn).trans_le low
++  refine ⟨gp,max_le paid ?_,(le_mul_of_one_le_right dp.le up).trans low,?_,?_⟩
++  · have below : a^(7*δ) ≤ 1 := Real.rpow_le_one hp.le small (by positivity)
++    have wp : 0 ≤ w := by unfold w; positivity
++    calc
++      d*a^(-δ) ≤ b*a^(-δ) := mul_le_mul_of_nonneg_right fine nn.le
++      _ = 128/33*w*a^(7*δ) := move
++      _ ≤ 128/33*w := mul_le_of_le_one_right (by positivity) below
++      _ ≤ 4*w := by linarith only [wp]
++  · rw [Real.rpow_neg hp.le,← div_eq_mul_inv,div_le_iff₀ (Real.rpow_pos_of_pos hp _)] at low
++    exact (div_le_iff₀ gp).mpr (low.trans_eq (mul_comm _ _))
++  · rw [mul_assoc (A*(2*((n:ℝ)+1))),← move]
++    apply max_le
++    · unfold r
++      rw [← mul_assoc A]
++      exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (Real.sqrt_nonneg _) up)
++        (zero_le_one.trans factor)
++    · exact (mul_le_mul_of_nonneg_right fine nn.le).trans
++        (le_mul_of_one_le_left (mul_nonneg (Real.sqrt_nonneg _) nn.le) factor)
++
++#print axioms registered_owner_gate_scale
++
++
++/-- The selected fine primary is within half a paid owner displacement
++of any point of its charged body. -/
++theorem registered_gate_fine_reach {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
++    {a A : ℝ} (hp : 0 < a) (small : a ≤ 1) (one : 1 ≤ A) :
++    let b := Real.sqrt (a^(blockExponent stage))
++    let d := Real.sqrt (a^(blockExponent stage + 2*par.β))
++    Real.sqrt (n:ℝ)*(d*(2/a^par.β)) ≤ A*((2*((n:ℝ)+1))*b)/2 := by
++  intro b d
++  have bp : 0 < b := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
++  have eq : d = a^par.β*b :=
++    (div_eq_iff bp.ne').mp (registered_fine_gate_scale par hp small).2.1
++  have turn : d*(2/a^par.β) = 2*b := by
++    rw [eq]
++    have h := Real.rpow_pos_of_pos hp par.β
++    field_simp [h.ne'] <;> ring
++  have size : 2*Real.sqrt (n:ℝ) ≤ (n:ℝ)+1 := by
++    nlinarith only [sq_nonneg (Real.sqrt (n:ℝ)-1),Real.sq_sqrt (Nat.cast_nonneg n)]
++  rw [turn]
++  calc
++    _ = (2*Real.sqrt (n:ℝ))*b := by ring
++    _ ≤ ((n:ℝ)+1)*b := mul_le_mul_of_nonneg_right size bp.le
++    _ ≤ A*(((n:ℝ)+1)*b) := le_mul_of_one_le_left (by positivity) one
++    _ = _ := by ring
++
++#print axioms registered_gate_fine_reach
++
++/-- The first clause uses the contact as anchor. The second clause
++works for any previously chosen anchor of the same physical cell. -/
++def RegisteredFineGateFlat (chart : OpenPartialHomeomorph M X) (mask : M → ℝ)
++    (z : X) (d a β δ : ℝ) (θ : X → ℝ) : Prop :=
++  let reach := Real.sqrt (n:ℝ)*(d*(2/a^β))
++  (∀ c : X, z ∈ closedBall c reach → ∀ y : X, ‖y‖ < a^(-δ) →
++    θ =ᶠ[𝓝 (c+d • y)] fun _ => 1) ∧
++  ∀ (c : X) (B : Set X), B ⊆ chart.target → B ⊆ closedBall c reach →
++    (tsupport mask ∩ (chart.symm '' B)).Nonempty →
++    ∀ y : X, ‖y‖ < a^(-δ)/4 → θ =ᶠ[𝓝 (c+d • y)] fun _ => 1
++
++theorem registered_gate_fine_flat (chart : OpenPartialHomeomorph M X) (mask : M → ℝ)
++    (z : X) (d a β δ : ℝ) (θ : X → ℝ) (r : ℝ) (gate : Pos) (dp : 0 < d)
++    (held : chart '' tsupport mask ⊆ closedBall z r)
++    (reach : Real.sqrt (n:ℝ)*(d*(2/a^β)) ≤ r/2)
++    (radius : r ≤ (gate:ℝ)) (enough : d*a^(-δ) ≤ (gate:ℝ))
++    (flat : ∀ x ∈ closedBall z ((7/4:ℝ)*(gate:ℝ)), θ =ᶠ[𝓝 x] fun _ => 1) :
++    RegisteredFineGateFlat chart mask z d a β δ θ := by
++  have step (c y : X) : dist (c+d • y) c = d*‖y‖ := by
++    rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos dp]
++  unfold RegisteredFineGateFlat
++  intro width
++  constructor
++  · intro c hz y hy
++    have first : dist c z ≤ r/2 := by
++      rw [dist_comm]
++      exact (mem_closedBall.mp hz).trans reach
++    apply flat
++    apply mem_closedBall.mpr
++    refine (dist_triangle _ c _).trans ?_
++    rw [step]
++    linarith only [first,radius,gate.property,enough,mul_lt_mul_of_pos_left hy dp]
++  · intro c B inside closeAt contact y hy
++    obtain ⟨_,hp,x,hx,rfl⟩ := contact
++    have atGrid : dist x z ≤ r := by
++      have hit := held ⟨_,hp,rfl⟩
++      rw [chart.right_inv (inside hx)] at hit
++      exact mem_closedBall.mp hit
++    have first : dist c x ≤ r/2 := by
++      rw [dist_comm]
++      exact (mem_closedBall.mp (closeAt hx)).trans reach
++    apply flat
++    apply mem_closedBall.mpr
++    refine (dist_triangle _ c _).trans ?_
++    rw [step]
++    linarith only [dist_triangle c x z,first,atGrid,radius,enough,mul_lt_mul_of_pos_left hy dp]
++
++#print axioms registered_gate_fine_flat
++
++/-- The smaller radius from an arbitrary anchor changes the numerical
++coefficient by a factor of four per moment, with the same exponent. -/
++theorem registered_fine_gate_annulus {a : ℝ} (hp : 0 < a) (δ : ℝ) (N : ℕ) :
++    let R := a^(-δ)/4
++    0 < R ∧ ∀ B : ℝ, B/R^N = B*4^N*a^((N:ℝ)*δ) := by
++  intro R
++  refine ⟨div_pos (Real.rpow_pos_of_pos hp _) (by norm_num),?_⟩
++  intro B
++  have hn := Real.rpow_pos_of_pos hp δ
++  unfold R
++  rw [mul_comm (N:ℝ) δ,Real.rpow_mul_natCast hp.le,Real.rpow_neg hp.le,div_pow,inv_pow]
++  field_simp [hn.ne',pow_ne_zero N hn.ne'] <;> ring
++
++#print axioms registered_fine_gate_annulus
++
++/-- The original mask is untouched. A common family of owner cutoffs
++is flat on its whole chart support and fits inside the purchased packet
++window. The support of the source keeps the old moment radius. -/
++theorem registered_charged_owner_gates (N depth : ℕ) :
++    ∃ C : ℝ, 0 ≤ C ∧
++    ∀ {site : Site} {owner : M → L}
++      {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
++      {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
++      {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
++      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
++      (part : ReachedGaussianPartition rooms) (i : ↥part.labels)
++      {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {exponent : ℝ},
++    (exponent = blockExponent stage ∨ exponent = blockExponent stage + 2*par.β) →
++    ∀ {spectral detPrice : Pos},
++    OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
++      par spectral detPrice site.amplitude site.positive →
++    16*(33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128) ≤ part.width i.val →
++    (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
++    ∀ (origins : L → X) (gridChart : L) (idx : Fin n → ℤ),
++    let a := site.amplitude
++    let δ := blockExponent stage/5120
++    let mesh : Pos := ⟨Real.sqrt (a^(blockExponent stage)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
++    let d := Real.sqrt (a^exponent)
++    let w := 33*a^(blockExponent stage/2-blockExponent stage/640)/128
++    let mask := physicalGridMask site.atlas site.center site.scale origins mesh gridChart idx
++    let o := owner i.val
++    let chart := site.chart o
++    let source := chart.target.indicator (mask ∘ (chart.symm : X → M))
++    let cmp := original_charged_chart_displacement_near site.atlas ⟨site.window,site.closed,site.inside⟩
++    let A := cmp.choose_spec.2.choose
++    let r := A*((2*((n:ℝ)+1))*(mesh:ℝ))
++    ∀ anchor ∈ tsupport mask ∩ tsupport (part.amplitude rooms i),
++    let z := chart anchor
++    tsupport source ⊆ closedBall z r ∧ tsupport source ⊆ ball z (2*r) ∧
++    ∃ gate : Pos, (gate:ℝ) = max r (d*a^(-δ)) ∧ d ≤ (gate:ℝ) ∧
++      d/(gate:ℝ) ≤ a^δ ∧ (gate:ℝ) ≤ (A*(2*((n:ℝ)+1)))*(128/33*w)*a^(7*δ) ∧
++      let U := ball z (2*(gate:ℝ))
++      U ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
++      U ⊆ (rooms i.val).packet.window ∩ chart.target ∧
++      U ⊆ CenteredGaussianMenu.sourceInterior site o ∧
++      ∃ θ : Fin (depth+1) → X → ℝ,
++        (∀ j, ForcingJet N gate univ univ (θ j) C ∧ tsupport (θ j) ⊆ U ∧
++          HasCompactSupport (θ j) ∧ (∀ y ∈ tsupport source, θ j =ᶠ[𝓝 y] fun _ => 1) ∧
++          (fun y => θ j y * source y) = source ∧
++          (∀ y ∈ closedBall z ((7/4:ℝ)*(gate:ℝ)), θ j =ᶠ[𝓝 y] fun _ => 1) ∧
++          (∀ x ∈ (site.chart gridChart).symm '' ball
++              (nativeGridCenter (origins gridChart) mesh idx) (materialGridRadius n mesh),
++            θ j =ᶠ[𝓝 (chart x)] fun _ => 1) ∧
++          (exponent = blockExponent stage + 2*par.β →
++            RegisteredFineGateFlat chart mask z d a par.β δ (θ j))) ∧
++        ∀ j : Fin depth, ∀ y ∈ tsupport (θ j.castSucc), θ j.succ =ᶠ[𝓝 y] fun _ => 1 := by
++  classical
++  obtain ⟨K,plateau⟩ := exists_registered_double_plateau_prices n N
++  obtain ⟨C,nn,nest⟩ := registered_nested_slot_masks (n:=n) N depth K
++  refine ⟨C,nn,?_⟩
++  intro site owner tensor met Host law body rad rooms part i stage par exponent band spectral detPrice
++    funded wide carry origins gridChart idx a δ mesh d w mask o chart source cmp A r anchor atCell z
++  let B := ball (nativeGridCenter (origins gridChart) mesh idx) (materialGridRadius n mesh)
++  let V₀ := (site.chart gridChart).symm '' B
++  have contact : (tsupport mask ∩ tsupport (part.amplitude rooms i)).Nonempty := ⟨anchor,atCell⟩
++  obtain ⟨win,src,_,_⟩ :=
++    part.registered_owner_grid_window rooms par funded carry origins gridChart idx i wide contact
++  have gridHeld : tsupport mask ⊆ V₀ := by
++    unfold mask
++    rw [← physicalGridSourceBody_inverse_image site origins mesh gridChart idx]
++    exact image_mono (physicalGridSourceBody_ball site origins mesh gridChart idx)
++  have maskCell : tsupport source ⊆ chart '' tsupport mask := by
++    have compact : IsCompact (chart '' tsupport mask) :=
++      (isClosed_tsupport mask).isCompact.image_of_continuousOn
++        (chart.continuousOn.mono (gridHeld.trans src))
++    apply closure_minimal _ compact.isClosed
++    intro y hy
++    change source y ≠ 0 at hy
++    by_cases inside : y ∈ chart.target
++    · refine ⟨chart.symm y,subset_tsupport mask ?_,chart.right_inv inside⟩
++      simpa only [source,Set.indicator_of_mem inside,Function.comp_apply] using hy
++    exact (hy (Set.indicator_of_notMem inside (mask ∘ (chart.symm : X → M)))).elim
++  have initial : anchor ∈ tsupport (part.part i : M → ℝ) := by
++    rw [← ((part.amplitude_data rooms).1 i).2.2.1]
++    exact atCell.2
++  have nearZ : dist z (rooms i.val).center < part.width i.val/2 :=
++    mem_ball.mp (part.subordinate i initial).2
++  let rad₀ := (2*((n:ℝ)+1))*(mesh:ℝ)
++  have one : 1 ≤ A := cmp.choose_spec.2.choose_spec.1
++  have rp : 0 < r := by
++    have lo := zero_lt_one.trans one
++    have hi := mesh.2
++    unfold r
++    positivity
++  have limited {s : ℝ} (hs : s ≤ rad₀) : (site.scale:ℝ)*s ≤ cmp.choose :=
++    (mul_le_mul_of_nonneg_left hs site.scale.2.le).trans
++      ((mul_le_of_le_one_left (show 0 ≤ rad₀ by have hm := mesh.2; unfold rad₀; positivity)
++        site.smallScale).trans funded.2.1)
++  have oldGrid : chart '' V₀ ⊆ closedBall z r := by
++    rintro _ ⟨y,hy,rfl⟩
++    have leg : RegisteredMeshLeg site rad₀ anchor y :=
++      registered_harmonic_grid_leg site carry origins mesh gridChart idx funded.2.2.2.1
++        ⟨anchor,atCell.1⟩ anchor
++        ((image_mono (ball_subset_closedBall.trans subset_union_right)) (gridHeld atCell.1)) y
++        ((image_mono (ball_subset_closedBall.trans subset_union_right)) hy)
++    apply mem_closedBall.mpr
++    change dist (chart y) (chart anchor) ≤ r
++    rcases leg with eq | ⟨q,x,hx,ys,ps,dx,dy⟩
++    · rw [eq,dist_self]; exact rp.le
++    have shift := (cmp.choose_spec.2.choose_spec.2 site.center site.scale q o anchor x y
++      (win (gridHeld atCell.1)) hx ys ps (limited dx) (limited dy)).2
++    exact shift.trans (mul_le_mul_of_nonneg_left dy (zero_le_one.trans one))
++  have allHeld : chart '' tsupport mask ⊆ closedBall z r := (image_mono gridHeld).trans oldGrid
++  have held : tsupport source ⊆ closedBall z r := maskCell.trans allHeld
++  have narrow : d ≤ (mesh:ℝ) := funded.2.2.2.2.1 exponent band
++  have dp : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)
++  obtain ⟨gp,cap,fit,gain,bill⟩ := registered_owner_gate_scale (n:=n) site.positive site.small
++    (blockExponent_pos stage) dp one narrow funded.2.2.1
++  let gate : Pos := ⟨max r (d*a^(-δ)),gp⟩
++  refine ⟨held,held.trans (closedBall_subset_ball (by linarith only [rp])),gate,rfl,fit,gain,bill,?_⟩
++  intro U
++  have cap' : (gate:ℝ) ≤ 4*w := cap
++  have paid : 16*w ≤ part.width i.val := wide
++  have fits : U ⊆ closedBall (rooms i.val).center (part.width i.val) := by
++    intro y hy
++    have small : dist y z < 2*(gate:ℝ) := mem_ball.mp hy
++    exact mem_closedBall.mpr ((dist_triangle _ z _).trans
++      (by linarith only [small,nearZ,paid,cap']))
++  refine ⟨fits,fun _ hy => ⟨(rooms i.val).subset ((part.buffer i.val).2 (fits hy)).1,
++    ((part.buffer i.val).2 (fits hy)).2⟩,
++    fun _ hy => (rooms i.val).source (subset_closure ((part.buffer i.val).2 (fits hy)).1),?_⟩
++  obtain ⟨χ,_,_,placed,flat,jet⟩ := plateau z gate
++  let D := closedBall z ((7/4:ℝ)*(gate:ℝ))
++  let marker := D.indicator (fun _ : X => (1:ℝ))
++  have core : tsupport marker = D := by
++    apply Subset.antisymm
++    · apply closure_minimal _ (show IsClosed D from isClosed_closedBall)
++      intro y hy
++      by_contra off
++      exact hy (Set.indicator_of_notMem off (fun _ : X => (1:ℝ)))
++    · intro y hy
++      apply subset_tsupport marker
++      change marker y ≠ 0
++      rw [show marker y = 1 from Set.indicator_of_mem hy (fun _ : X => (1:ℝ))]
++      exact one_ne_zero
++  have radius : r ≤ (gate:ℝ) := le_max_left _ _
++  have innerBall : closedBall z r ⊆ D := closedBall_subset_closedBall (by linarith only [radius,rp])
++  have cover : tsupport source ⊆ D := held.trans innerBall
++  obtain ⟨θ,info,step⟩ := nest gate marker χ jet placed
++    (fun y hy => flat y (show y ∈ D by rwa [← core]))
++  refine ⟨θ,?_,step⟩
++  intro j
++  obtain ⟨cost,inside,compact,constant⟩ := info j
++  rw [core] at constant
++  have same (y : X) (hy : y ∈ tsupport source) := constant y (cover hy)
++  refine ⟨cost,inside.trans placed,compact,same,?_,constant,
++    fun x hx => constant (chart x) (innerBall (oldGrid ⟨x,hx,rfl⟩)),?_⟩
++  · funext y
++    by_cases live : y ∈ tsupport source
++    · rw [show θ j y = 1 from (same y live).eq_of_nhds,one_mul]
++    · rw [image_eq_zero_of_notMem_tsupport live,mul_zero]
++  · intro fine
++    have reach : Real.sqrt (n:ℝ)*(d*(2/a^par.β)) ≤ r/2 := by
++      unfold d
++      rw [fine]
++      exact registered_gate_fine_reach par site.positive site.small one
++    exact registered_gate_fine_flat chart mask z d a par.β δ (θ j) r gate dp
++      allHeld reach radius (le_max_right _ _) constant
++
++#print axioms registered_charged_owner_gates
++
++/-- Apply the original physical plateau to an already solved pair.
++The pair now satisfies the original spatial certificate, while both
++germs at every source point remain those of the wide fields. -/
++theorem registered_terminal_mode (N : ℕ) :
++    ∃ C : ℝ≥0, ∀ (site : Site) (origins : L → X) (mesh : Pos) (o : L) (idx : Fin n → ℤ),
++    2*materialGridRadius n mesh ≤ site.atlas.radius →
++    let mask := physicalGridMask site.atlas site.center site.scale origins mesh o idx
++    let e := site.chart o
++    let center := nativeGridCenter (origins o) mesh idx
++    (tsupport mask).Nonempty →
++    ∃ θ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ θ ∧
++      (∀ x ∈ tsupport mask, θ =ᶠ[𝓝 x] fun _ => 1) ∧
++      ForcingJet N mesh e.target e.target (θ ∘ (e.symm : X → M)) C ∧
++      tsupport θ ⊆ e.symm '' ball center (materialGridRadius n mesh) ∧
++      ∀ (U V : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ U → ContMDiff IM 𝓘(ℝ,Y) ∞ V →
++      ∃ mode : QuarticModeField n M,
++        mode.realField = (fun x => θ x • U x) ∧
++        mode.imagField = (fun x => θ x • V x) ∧
++        ContMDiff IM 𝓘(ℝ,Y) ∞ mode.imagField ∧
++        RegisteredCutoffMode e center (materialGridRadius n mesh) mode ∧
++        tsupport mode.realField ∪ tsupport mode.imagField ⊆ tsupport θ ∧
++        ∀ x ∈ tsupport mask, mode.realField =ᶠ[𝓝 x] U ∧ mode.imagField =ᶠ[𝓝 x] V := by
++  obtain ⟨C,buy⟩ := exists_registered_grid_gate_chart_prices (n:=n) (L:=L) (M:=M) N
++  refine ⟨C,?_⟩
++  intro site origins mesh o idx fits mask e center active
++  obtain ⟨θ,choice,sm,flat,places,_,jet⟩ := buy site origins mesh o idx fits
++  obtain ⟨η,_,cc,held,inside,_,eq⟩ := choice active
++  have support : tsupport θ ⊆ e.symm '' tsupport η := by
++    have compact : IsCompact (e.symm '' tsupport η) :=
++      (show IsCompact (tsupport η) from cc).image_of_continuousOn (e.symm.continuousOn.mono inside)
++    apply closure_minimal _ compact.isClosed
++    intro x hx
++    by_cases hit : x ∈ e.source
++    · refine ⟨e x,subset_tsupport η ?_,e.left_inv hit⟩
++      change η (e x) ≠ 0
++      change θ x ≠ 0 at hx
++      rwa [eq,Set.indicator_of_mem hit,Function.comp_apply] at hx
++    exact (hx ((congrFun eq x).trans (Set.indicator_of_notMem hit _))).elim
++  have src := registered_grid_gate_source site origins mesh o idx fits θ places
++  let F := fun (f : M → Y) (x : M) => θ x • f x
++  have bound (f : M → Y) : tsupport (F f) ⊆ tsupport θ := by
++    apply closure_mono
++    intro x hx
++    change θ x ≠ 0
++    exact fun h => hx (by simp only [F,h,zero_smul])
++  have atlas : e ∈ maximalAtlas IM ∞ M :=
++    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
++  have smooth (f : M → Y) (sf : ContMDiff IM 𝓘(ℝ,Y) ∞ f) : ContMDiff IM 𝓘(ℝ,Y) ∞ (F f) := by
++    apply contMDiff_of_tsupport
++    intro x hx
++    have seen : x ∈ e.source := src (bound f hx)
++    have chart := contMDiffAt_of_mem_maximalAtlas atlas seen
++    have reg : ContDiffOn ℝ ∞ (F f ∘ (e.symm : X → M)) e.target :=
++      (sm.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas atlas)).contDiffOn.smul
++        (sf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas atlas)).contDiffOn
++    have localSmooth := reg.contDiffAt (e.open_target.mem_nhds (e.map_source seen))
++    apply (localSmooth.contMDiffAt.comp x chart).congr_of_eventuallyEq
++    filter_upwards [e.open_source.mem_nhds seen] with y hy
++    simp only [Function.comp_apply,e.left_inv hy]
++  have same (f : M → Y) (x : M) (hx : x ∈ tsupport mask) : F f =ᶠ[𝓝 x] f := by
++    filter_upwards [flat x hx] with y hy
++    simp only [F,show θ y = 1 from hy,one_smul]
++  refine ⟨θ,sm,flat,jet,support.trans (image_mono held),?_⟩
++  intro U V su sv
++  let mode := registeredHarmonicMode (F U) (F V) (smooth U su)
++  refine ⟨mode,rfl,rfl,smooth V sv,?_,union_subset (bound U) (bound V),
++    fun x hx => ⟨same U x hx,same V x hx⟩⟩
++  refine ⟨η,U ∘ (e.symm : X → M),V ∘ (e.symm : X → M),held,?_,?_⟩
++  · intro y hy
++    have one : θ (e.symm y) = η y := by
++      rw [eq,Set.indicator_of_mem (e.map_target hy),Function.comp_apply,e.right_inv hy]
++    change θ (e.symm y) • U (e.symm y) = _ ∧ θ (e.symm y) • V (e.symm y) = _
++    rw [one]
++    exact ⟨rfl,rfl⟩
++  · intro x hx
++    have gone := image_eq_zero_of_notMem_tsupport (fun h => hx (src h))
++    change θ x • U x = 0 ∧ θ x • V x = 0
++    rw [gone,zero_smul,zero_smul]
++    exact ⟨rfl,rfl⟩
++
++#print axioms registered_terminal_mode
++
++/-- On the final physical support every auxiliary cutoff is exactly
++one. Its derivatives never enter the final localization. -/
++theorem registered_terminal_gate_merge (e : OpenPartialHomeomorph M X)
++    (θ : M → ℝ) (χ : X → ℝ) (B : Set M) (held : tsupport θ ⊆ B)
++    (flat : ∀ x ∈ B, χ =ᶠ[𝓝 (e x)] fun _ => 1) (f : M → Y) :
++    (fun x => θ x • (χ (e x) • f x)) = (fun x => θ x • f x) := by
++  funext x
++  by_cases active : x ∈ tsupport θ
++  · rw [show χ (e x) = 1 from (flat x (held active)).eq_of_nhds,one_smul]
++  · rw [image_eq_zero_of_notMem_tsupport active,zero_smul,zero_smul]
++
++#print axioms registered_terminal_gate_merge
++
++/-- All local quantities built from a field and its first derivative
++have matching germs at a physical point where the two fields agree. -/
++theorem registered_terminal_germ (e : OpenPartialHomeomorph M X) (x : X) (hx : x ∈ e.target)
++    {U V : M → Y} (same : U =ᶠ[𝓝 (e.symm x)] V)
++    (read : X → Y → (X →L[ℝ] Y) → ℝ) :
++    let f := U ∘ (e.symm : X → M)
++    let g := V ∘ (e.symm : X → M)
++    (fun y => read y (f y) (fderiv ℝ f y)) =ᶠ[𝓝 x] fun y => read y (g y) (fderiv ℝ g y) := by
++  intro f g
++  have agree : f =ᶠ[𝓝 x] g := same.comp_tendsto (e.continuousAt_symm hx)
++  filter_upwards [agree.eventuallyEq_nhds] with y hy
++  change read y (f y) (fderiv ℝ f y) = read y (g y) (fderiv ℝ g y)
++  rw [hy.eq_of_nhds,hy.fderiv_eq]
++
++#print axioms registered_terminal_germ
++
++/-- The terminal estimate on the whole observation ball reduces to
++the transition region alone once the source germ has been priced.
++The transition estimate is still necessary. -/
++theorem registered_terminal_shell {m : ℕ} {v : Pos} {O : Set X}
++    {raw final : X → ℝ} {C : ℝ}
++    (live cell : Set X)
++    (same : ∀ z ∈ O ∩ live, final =ᶠ[𝓝 z] raw)
++    (off : ∀ z ∈ O, z ∉ cell → final =ᶠ[𝓝 z] fun _ => 0)
++    (paid : ForcingJet m v O (O ∩ live) raw C) :
++    ForcingJet m v O O final C ↔ ForcingJet m v O ((O ∩ cell) \ live) final C := by
++  constructor
++  · intro all
++    exact ⟨all.smooth,all.budget.1,all.budget.2.1,fun k hk z hz => all.budget.2.2 k hk z hz.1.1⟩
++  intro edge
++  refine ⟨edge.smooth,edge.budget.1,paid.budget.2.1,?_⟩
++  intro k hk z hz
++  by_cases hit : z ∈ live
++  · rw [((same z ⟨hz,hit⟩).iteratedFDeriv ℝ k).eq_of_nhds]
++    exact paid.budget.2.2 k hk z ⟨hz,hit⟩
++  by_cases marked : z ∈ cell
++  · exact edge.budget.2.2 k hk z ⟨⟨hz,marked⟩,hit⟩
++  rw [((off z hz marked).iteratedFDeriv ℝ k).eq_of_nhds,
++    iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero,mul_zero]
++  exact paid.budget.2.1
++
++#print axioms registered_terminal_shell
++
+ end RegisteredGramGrade
+ 
+ /-- Use the physical cell on its original chart, but solve on its
+@@ -72103,6 +72825,103 @@ theorem registered_primary_rect_inputs {K : Type*} [NormedAddCommGroup K] [Norme
+ 
+ #print axioms registered_primary_rect_inputs
+ 
++set_option maxHeartbeats 6400000 in
++theorem registered_primary_weighted_step_price {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
++    (R : ℝ) (N : ℕ) (rp : 0 < R) (J w : ℕ) (d width gate : Pos) (s C T shift cG G₀ price gap : ℝ)
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ))
++    (input : Fin 2 → SchwartzMap X ℂ) (u v : SchwartzMap X (StrongDual ℝ K))
++    (Ksec Kact h₀ η E «D» P sectionFee : ℝ)
++    (ns : 0 ≤ Ksec) (na : 0 ≤ Kact) (hp : 0 < h₀) (nn : 0 ≤ sectionFee) :
++    let g := registeredMomentGate gate R N rp
++    let cost := fun a b => registeredKernelFee j ξ β J d width g s C T shift cG G₀ a price gap b
++    let size := registeredGainSize input (registeredGainSlots ids J)
++    let action := Kact*h₀^(-η)*registeredGainSize input (extra J)
++    let direct := registeredPrimaryDirect w J u v
++    sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * (direct +
++      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action) →
++    (size ≤ E*P ∧ registeredGainSize input (extra J) ≤ E*P ∧ direct ≤ «D»*P) →
++    registeredWeightedKernelFee R N j ξ β J d width gate s C T shift cG G₀ sectionFee price gap size ≤
++      registeredGainStep cost J Ksec Kact h₀ η E «D» * P := by
++  intro g cost size action direct sectionBound rows
++  have pos : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
++  have limit : sectionFee ≤ |(2:ℝ)|⁻¹*Ksec * («D» +
++      ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*h₀^(-η)*E)) * P := by
++    have cap := mul_le_mul_of_nonneg_left rows.2.1
++      (show 0 ≤ Kact*h₀^(-η) by positivity)
++    apply sectionBound.trans
++    refine (mul_le_mul_of_nonneg_left (add_le_add rows.2.2
++      (mul_le_mul_of_nonneg_left cap (by positivity :
++        0 ≤ ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)))) (by positivity :
++        0 ≤ |(2:ℝ)|⁻¹*Ksec)).trans_eq ?_
++    ring
++  apply (registered_weighted_kernel_upper R N rp j ξ β J d width gate s C T shift cG G₀
++    price gap sectionFee size nn pos).trans
++  exact (add_le_add (mul_le_mul_of_nonneg_left limit (le_max_left _ _))
++    (mul_le_mul_of_nonneg_left rows.1 (le_max_left _ _))).trans_eq
++      (by unfold registeredGainStep; ring)
++
++#print axioms registered_primary_weighted_step_price
++
++set_option maxHeartbeats 12500000 in
++/-- Sum the actual weighted charges of the requested next rectangle.
++One reading of the current Hermite rectangle pays the two scalar slots,
++the action and the complementary sums at every weight in the next one. -/
++theorem registered_primary_weighted_rectangle {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
++    (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDual ℝ X) (β : Fin 2 → StrongDual ℝ X)
++    (R : ℝ) (N : ℕ) (rp : 0 < R) (J : ℕ) (d width gate : Pos) (s C T shift cG G₀ price gap : ℝ)
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (input : Fin 2 → SchwartzMap X ℂ)
++    (u v : SchwartzMap X (StrongDual ℝ K)) (A : Fin 2 → ℝ) (B D₀ Ksec Kact h₀ η P : ℝ)
++    (sectionFee : ℕ → ℝ) (rect : Finset (ℕ × ℕ))
++    (ns : 0 ≤ Ksec) (na : 0 ≤ Kact) (hp : 0 < h₀) (np : 0 ≤ P)
++    (nb : 0 ≤ B) (nd : 0 ≤ D₀) (nn : ∀ i, 0 ≤ A i)
++    (moments : rect.sup Prod.fst+N ≤ J) (orders : rect.sup Prod.snd ≤ J) :
++    let extra := registeredPrimarySectionSlots ids
++    let request := registeredPrimaryRequest ids extra J
++    let p := schwartzSeminormFamily ℂ X ℂ
++    let q := schwartzSeminormFamily ℝ X (StrongDual ℝ K)
++    let g := registeredMomentGate gate R N rp
++    let cost := fun a b => registeredKernelFee j ξ β J d width g s C T shift cG G₀ a price gap b
++    let E := ∑ i, A i
++    let «D» := ((J+2:ℕ):ℝ)*(D₀+B)
++    let size := registeredGainSize input (registeredGainSlots ids J)
++    let action := Kact*h₀^(-η)*registeredGainSize input (extra J)
++    let charge := fun w => registeredWeightedKernelFee R N j ξ β J d width gate s C T shift cG G₀
++      (sectionFee w) price gap size
++    (∀ i, (request.sup p) (input i) ≤ A i*P) → (request.sup q) u ≤ B*P →
++    (request.sup q) v ≤ D₀*P →
++    (∀ w ≤ J, 0 ≤ sectionFee w ∧ sectionFee w ≤ |(2:ℝ)|⁻¹*Ksec *
++      (registeredPrimaryDirect w J u v + ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action)) →
++    (∀ r ∈ rect, r.1+N ≤ J ∧ r.2 ≤ J) ∧
++    (∑ r ∈ rect, max 0 (charge r.1)) ≤
++      ((rect.card:ℝ)*registeredGainStep cost J Ksec Kact h₀ η E «D»)*P := by
++  intro extra request p q g cost E «D» size action charge slots realPart imagPart fee
++  have inputs := registered_primary_rect_inputs ids extra J input u v A B D₀ P slots realPart imagPart
++  have fit (r : ℕ × ℕ) (hr : r ∈ rect) : r.1+N ≤ J ∧ r.2 ≤ J :=
++    ⟨(Nat.add_le_add_right (Finset.le_sup (f:=Prod.fst) hr) N).trans moments,
++     (Finset.le_sup (f:=Prod.snd) hr).trans orders⟩
++  have e : 0 ≤ E := Finset.sum_nonneg fun i _ => nn i
++  have nz : 0 ≤ «D» := by unfold «D»; positivity
++  have pos : 0 ≤ registeredGainStep cost J Ksec Kact h₀ η E «D» := by
++    unfold registeredGainStep
++    have x : 0 ≤ max 0 (cost 1 0) := le_max_left _ _
++    have y : 0 ≤ max 0 (cost 0 1) := le_max_left _ _
++    positivity
++  refine ⟨fit,?_⟩
++  calc
++    _ ≤ ∑ _r ∈ rect, registeredGainStep cost J Ksec Kact h₀ η E «D» * P := by
++      apply Finset.sum_le_sum
++      intro r hr
++      have hw : r.1 ≤ J := (Nat.le_add_right _ _).trans (fit r hr).1
++      exact max_le (mul_nonneg pos np)
++        (registered_primary_weighted_step_price j ξ β R N rp J r.1 d width gate s C T shift cG G₀
++          price gap ids extra input u v Ksec Kact h₀ η E «D» P (sectionFee r.1)
++          ns na hp (fee r.1 hw).1 (fee r.1 hw).2
++          ⟨inputs.1,inputs.2.1,inputs.2.2 r.1 hw⟩)
++    _ = _ := by rw [Finset.sum_const,nsmul_eq_mul,mul_assoc]
++
++#print axioms registered_primary_weighted_rectangle
++
+ open CriticalEmbedding.NewBatch08
+ 
+ private theorem registered_signed_packet_sum (J : ℕ) (f : SchwartzMap X (StrongDual ℝ X)) :
+@@ -89385,6 +90204,127 @@ theorem RegisteredHermiteBudget.product
+ 
+ #print axioms RegisteredHermiteBudget.product
+ 
++/-- A finite chain needs no division by intermediate prices. A zero
++initial datum or a vanishing step is allowed. -/
++theorem registered_primary_price_chain {L : ℕ}
++    (vals : Fin (L+1) → ℝ) (b : Fin L → ℝ) (nn : ∀ i, 0 ≤ b i)
++    (step : ∀ i : Fin L, vals i.succ ≤ b i*vals i.castSucc) :
++    vals (Fin.last L) ≤ (∏ i, b i)*vals 0 := by
++  induction L with
++  | zero => simp [Fin.last]
++  | succ L ih =>
++    have tail := ih (fun i => vals i.succ) (fun i => b i.succ)
++      (fun i => nn i.succ) (fun i => step i.succ)
++    rw [Fin.prod_univ_succ]
++    apply tail.trans
++    have nt : 0 ≤ ∏ i : Fin L, b i.succ := Finset.prod_nonneg fun i _ => nn i.succ
++    exact (mul_le_mul_of_nonneg_left (step 0) nt).trans_eq (by
++        change (∏ i : Fin L, b i.succ)*(b 0*vals 0) = _
++        ring)
++
++set_option maxHeartbeats 4500000 in
++/-- Apply the paid exponent to the full recurrence. Radius and spectral
++charges are counted once per visit, including the last one. The four
++count factors are charged once for the whole product. -/
++theorem RegisteredHermiteBudget.chain
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {N J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids N J ℓ par d power a material degree)
++    (R : Fin (ℓ+1) → ℝ) (p : Fin (ℓ+1) → ℕ) (h H δ : ℝ)
++    (hp : 0 < h) (small : h ≤ 1) (hn : 0 ≤ H) (one : ∀ i, 1 ≤ R i)
++    (orders : ∀ i, p i ≤ (registeredPrimaryRectangles ids N J ℓ i).sup Prod.fst)
++    (bill : ∀ i, ∀ b : ℕ, (R i)^b ≤ H^b*h^(-((b:ℝ)*par.β)))
++    (fee : Fin (ℓ+1) → ℝ) (nn : ∀ i, 0 ≤ fee i) (vals : Fin (ℓ+1+1) → ℝ) (start : 0 ≤ vals 0)
++    (step : ∀ i : Fin (ℓ+1),
++      vals i.succ ≤ (fee i*(R i)^(p i)*h^(-par.η)*h^δ)*vals i.castSucc)
++    (depth : 3 ≤ δ*((ℓ+1:ℕ):ℝ)) :
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++    let K := registeredPrimaryReserve ids N J ℓ
++    vals (Fin.last (ℓ+1))*h^(-(4*C*(par.β+par.η))) ≤
++      (∏ i, fee i)*H^K*vals 0*h^(3-(1:ℝ)/160) := by
++  intro C K
++  let b := fun i => fee i*(R i)^(p i)*h^(-par.η)*h^δ
++  have nonneg (i) : 0 ≤ b i := by
++    have h₁ := nn i
++    have h₂ := zero_le_one.trans (one i)
++    unfold b
++    positivity
++  have chain := registered_primary_price_chain vals b nonneg step
++  have moments := paid.product R p h H (ℓ+1) hp small hn one orders bill le_rfl
++  let counts := h^(-(4*C*(par.β+par.η)))
++  have endPower : (h^δ)^(ℓ+1) ≤ h^(3:ℝ) := by
++    rw [← Real.rpow_mul_natCast hp.le]
++    exact Real.rpow_le_rpow_of_exponent_ge hp small depth
++  have np : 0 ≤ ∏ i, fee i := Finset.prod_nonneg fun i _ => nn i
++  have nc : 0 ≤ counts := Real.rpow_nonneg hp.le _
++  apply (mul_le_mul_of_nonneg_right chain nc).trans
++  calc
++    _ = ((∏ i, fee i)*vals 0)*
++        (((∏ i, (R i)^(p i))*(h^(-par.η))^(ℓ+1)*counts)*(h^δ)^(ℓ+1)) := by
++      simp only [b,Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
++      ring
++    _ ≤ ((∏ i, fee i)*vals 0)*((H^K*h^(-(1:ℝ)/160))*h^(3:ℝ)) :=
++      mul_le_mul_of_nonneg_left (mul_le_mul moments endPower
++        (pow_nonneg (Real.rpow_nonneg hp.le _) _) (by positivity)) (mul_nonneg np start)
++    _ = _ := by
++      rw [show (3-(1:ℝ)/160) = -(1:ℝ)/160+3 by ring,Real.rpow_add hp]
++      ring
++
++#print axioms registered_primary_price_chain
++#print axioms RegisteredHermiteBudget.chain
++
++set_option maxHeartbeats 7700000 in
++/-- The cut is chosen from fixed prices before reading the amplitude,
++centres or bands. The recurrence uses the gross annular power. Its
++spectral cost is already included in the joint purchase. -/
++theorem RegisteredHermiteBudget.terminal
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids 7 J ℓ par d power a material degree)
++    (schedule : ℓ = 2*nativeGridFeedbackDepth n k+1)
++    (fee : Fin (ℓ+1) → ℝ) (nn : ∀ i, 0 ≤ fee i)
++    (old err : Pos) (H initial : ℝ) (hn : 0 ≤ H) :
++    let K := registeredPrimaryReserve ids 7 J ℓ
++    let fixed := (∏ i, fee i)*H^K*initial
++    let limit := registeredGainCut old err fixed
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++    let gain := 7*(blockExponent k/5120)
++    (limit:ℝ) ≤ old ∧
++    ∀ h : ℝ, 0 < h → h ≤ 1 → h ≤ limit →
++    ∀ (R : Fin (ℓ+1) → ℝ) (p : Fin (ℓ+1) → ℕ) (vals : Fin (ℓ+1+1) → ℝ),
++      (∀ i, 1 ≤ R i) →
++      (∀ i, p i ≤ (registeredPrimaryRectangles ids 7 J ℓ i).sup Prod.fst) →
++      (∀ i, ∀ b : ℕ, (R i)^b ≤ H^b*h^(-((b:ℝ)*par.β))) →
++      0 ≤ vals 0 → vals 0 ≤ initial →
++      (∀ i : Fin (ℓ+1),
++        vals i.succ ≤ (fee i*(R i)^(p i)*h^(-par.η)*h^gain)*vals i.castSucc) →
++      vals (Fin.last (ℓ+1))*h^(-(4*C*(par.β+par.η))) ≤ h^(2:ℝ)*(err:ℝ) := by
++  intro K fixed limit C gain
++  refine ⟨registered_gain_cut_le old err fixed,?_⟩
++  intro h hp small entered R p vals one orders bill start cap step
++  have enough : physicalFeedbackGain k ≤ 2*gain := by
++    unfold physicalFeedbackGain physicalFeedbackMargin gain
++    linarith only [blockExponent_pos k]
++  have depth : 3 ≤ gain*((ℓ+1:ℕ):ℝ) := by
++    apply ((nativeGridFeedbackDepth_spec n k).2.trans
++      (mul_le_mul_of_nonneg_right enough (Nat.cast_nonneg _))).trans_eq
++    rw [schedule]
++    push_cast
++    ring
++  have high := paid.chain R p h H gain hp small hn one orders bill fee nn vals start step depth
++  have nf : 0 ≤ ∏ i, fee i := Finset.prod_nonneg fun i _ => nn i
++  have allowance := registered_gain_absorb (C:=fixed) (loss:=1/160)
++    old err hp small (by norm_num) entered
++  apply high.trans
++  calc
++    _ ≤ fixed*h^(3-(1:ℝ)/160) := mul_le_mul_of_nonneg_right
++      (mul_le_mul_of_nonneg_left cap (mul_nonneg nf (pow_nonneg hn _))) (Real.rpow_nonneg hp.le _)
++    _ = fixed*h^(-((1:ℝ)/160))*h^(3:ℝ) := by
++      rw [mul_assoc,← Real.rpow_add hp,show -((1:ℝ)/160)+3 = 3-(1:ℝ)/160 by ring]
++    _ ≤ _ := allowance
++
++#print axioms RegisteredHermiteBudget.terminal
++
+ /-- Preserve every clause of the ordinary payment when extra numerical
+ bounds are recorded on its witnesses. -/
+ abbrev registeredKeptDegree
