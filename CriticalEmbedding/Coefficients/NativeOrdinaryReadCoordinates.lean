@@ -78,10 +78,11 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.PhysicalRegister Incidence.FundedInventory
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
@@ -495,7 +496,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
         tab y=P.openedReadTables b y.1.1 y.1.2 hp imm names (normal y.1.2) coords (u y) (v y) left ∧
         finrank ℝ ker=finrank ℝ (rightAt (MarkForms c) (MarkCmp c hc imm) (ξ y.2)) ∧
         (∀ i,v y i∈ker) ∧
-        (∀ i η,originalPolarRow (μ y.1.2).1.1 ((MarkCot y.1 hp) (u y)) η
+        (∀ i η,originalPolarRow (n := n) (M := M) (μ y.1.2).1.1 ((MarkCot y.1 hp) (u y)) η
           ((MarkTensor y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))).val=0) ∧
         ContDiffAt ℝ ∞ u y ∧ (∀ ν,ContDiffAt ℝ ∞ (fun z => v z ν) y) ∧
         (∀ j,ContDiffAt ℝ ∞ (fun z => l z j) y) ∧
@@ -554,7 +555,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
         tab y=P.openedReadTables b y.1.1 y.1.2 hp imm names (normal y.1.2) coords (u y) (v y) left ∧
         finrank ℝ ker=finrank ℝ (rightAt (MarkForms c) (MarkCmp c hc imm) (ξ y.2)) ∧
         (∀ i,v y i∈ker) ∧
-        (∀ i η,originalPolarRow (μ y.1.2).1.1 ((MarkCot y.1 hp) (u y)) η
+        (∀ i η,originalPolarRow (n := n) (M := M) (μ y.1.2).1.1 ((MarkCot y.1 hp) (u y)) η
           ((MarkTensor y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))).val=0) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
