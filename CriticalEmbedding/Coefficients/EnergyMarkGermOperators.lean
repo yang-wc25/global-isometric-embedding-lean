@@ -86,57 +86,6 @@ private theorem preimage_at_record {X : Type} [TopologicalSpace X]
 
 end GermBoxes
 
-section GermSheet
-
-open CategoryTheory IntegralOrientationCover SignedNormalCharts NormalHomologyCostalk CostalkMapGerms
-open ResidualHomologyPatch LocalRelativeHomology OriginalNormalProductComparison
-open SignedNormalChainComparison NormalGermChainCarriers FlagStarRows.ClosedIncidence
-open NormalSheetTransition
-
-variable {B : Type} [TopologicalSpace B] {I : Type} {L : B → Type} [∀ b,AddCommGroup (L b)]
-  (A : IntegralOrientationCover.Atlas (ι := I) L) (i j : I) (b : B) (onBoth : b∈A.domain i∩A.domain j)
-
-variable {P Q Y Z : Type}
-  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
-  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  {F : P → Y} {G : Q → Z} {p : P} {q : Q} {O : Set P} {O' : Set Q}
-  (H : ResidualCoordinates F p O) (J : ResidualCoordinates G q O') {U : Set P} {V : Set Q}
-  (good : ∀ v∈H.chart.source,v∈U ↔ (H.chart v).2≠0)
-  (other : ∀ v∈J.chart.source,v∈V ↔ (J.chart v).2≠0) (f : CostalkMapGerms.Germ U V p q)
-  (c : ℕ) (pos : 0<c) (dY : Module.finrank ℝ Y=c) (dZ : Module.finrank ℝ Z=c)
-  (target : RadiusPair J) (N : Neighborhood p)
-
-local notation "src" => carrier H J f target N
-
-variable (μ₀ : C(TopCat.of {v : (neighborhood H (carrier H J f target N)).val // v.val∉U},B))
-  (ξ : L b ≃+ costalk U p c) (ξ' : L b ≃+ costalk V q c)
-
-local notation "sheets" => NormalSheetTransition.atlas A i j b onBoth μ₀
-local notation "d₀" => deck sheets i
-local notation "χ₀" => NormalSheetTransition.leftSheet A i j b onBoth μ₀
-local notation "ψ₀" => NormalSheetTransition.rightSheet A i j b onBoth μ₀
-local notation "rootMap" => NormalSheetTransition.baseMap A i j b onBoth μ₀
-local notation "π" => rootMap ≫ sourceBase H J f target N
-local notation "π'" => rootMap ≫ targetBase H J f target N
-local notation "πfix" => (fun y : Sheets sheets i => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
-local notation "πfix'" => (fun y : Sheets sheets i => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
-
-/-- The result type keeps both projections of the actual pullback cover.
-Its parameters are residual charts, before selecting a material model. -/
-private abbrev sheetComparisonType :=
-    Comparison (move (actualMap H J f target N)
-      (fromClass H good d₀ χ₀ (flip_chart sheets i) c pos dY src π πfix (ξ ((A.read i b).symm 1))))
-      (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1)))
-
-private def compareOnSheet (naturality : ∀ w,f.push c (ξ w)=ξ' w) :
-    sheetComparisonType A i j b onBoth H J good other f c pos dY dZ target N μ₀ ξ ξ' :=
-  NormalSheetTransition.originalComparison A i j b onBoth H J good other f
-    c pos dY dZ target N μ₀ ξ ξ' naturality
-
-end GermSheet
-
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -246,7 +195,7 @@ namespace EnergyOrientationPatch
 
 variable (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
   (u : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
-    normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (H : patch a u)
+    normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (H : EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a u)
 local notation "Par" => (EnergyTangentProduct (Subtype.val a) × Pol)
 
 def atParameter (p : Par) (inH : p∈H.domain) (bad : p∉good a) :
@@ -300,8 +249,8 @@ private theorem marked_energy_failures (u₁ u₂ : Pol) (H : patch a₁ u₁) (
 
 variable (u₁ u₂ : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
     normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
-  (H : patch a₁ u₁) (J₀ : patch a₂ u₂) (p : P₁) (hp : p∈dom)
-  (h₁ : p∈H.domain) (h₂ : φ p∈J₀.domain) (μ : Mk) (hit : AtHit (energyHemisphereFamily R a₁.val p.1) p.2 μ)
+  (H : EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₁ u₁) (J₀ : EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₂ u₂) (p : EnergyTangentProduct (Subtype.val a₁) × (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (hp : p∈polynomialOverlap (Z := (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R a₁ a₂)
+  (h₁ : p∈H.domain) (h₂ : polynomialChartChange (Z := (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R a₁ a₂ p∈J₀.domain) (μ : ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (SparseIntegerCharacters.oldRows z)) (hit : fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c (energyHemisphereFamily R a₁.val p.1) p.2 μ)
 
 local notation "compatible" => energy_patch_costalk_change (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
   hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit
@@ -314,7 +263,7 @@ local notation "S" => EnergyOrientationPatch.atParameter (f:=f) (lo:=lo) (hi:=hi
 local notation "T" => EnergyOrientationPatch.atParameter (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₂ u₂ J₀ (φ p) h₂ bad₂
 local notation "φ₀" => changeG p hp
 
-variable (target : RadiusPair (T).coord) (N : Neighborhood p)
+variable (target : RadiusPair (EnergyOrientationPatch.atParameter (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₂ u₂ J₀ (polynomialChartChange (Z := (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R a₁ a₂ p) h₂ (And.right (marked_energy_failures (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂ hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit))).coord) (N : Neighborhood p)
 local notation "idx" => carrier (NormalGermChainCarriers.Centered.coord S)
   (NormalGermChainCarriers.Centered.coord T) φ₀ target N
 local notation "μ₀" => EnergyOrientationPatch.markOnBox (f:=f) (lo:=lo) (hi:=hi) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c b R a₁ u₁ H p h₁ bad₁ idx
@@ -329,13 +278,14 @@ variable (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞
 local notation "orient" => NativeOptionalFramesOn.mark_orientation_atlas (f:=f) x «D» raw z m ρ sf θ d ds b metric
   lo hi ε δ C code s hn inj η frames hf hs
 
-variable (i j : Mk) (inside : μ∈(orient).domain i∩(orient).domain j)
+variable (i j : ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (SparseIntegerCharacters.oldRows z))
+  (inside : μ∈(NativeOptionalFramesOn.mark_orientation_atlas (f:=f) x «D» raw z m ρ sf θ d ds b metric lo hi ε δ C code s hn inj η frames hf hs).domain i∩(NativeOptionalFramesOn.mark_orientation_atlas (f:=f) x «D» raw z m ρ sf θ d ds b metric lo hi ε δ C code s hn inj η frames hf hs).domain j)
 
 /-- Local chain homotopy of the two positively read products. Its
 domain is the actual double cover pulled back by the physical root map.
 Both transitions act before passing to homology. -/
 def energy_marked_sheet_comparison :=
-  compareOnSheet orient i j μ inside (S).coord (T).coord (S).good (T).good φ₀
+  NormalSheetTransition.originalComparison orient i j μ inside (S).coord (T).coord (S).good (T).good φ₀
     cDim (marked_operator_codimension n) H.dim J₀.dim target N μ₀ ξ₁ ξ₂ (compatible).choose_spec.choose_spec
 
 /-- The open sign domain used by the chain comparison contains the
