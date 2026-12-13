@@ -45516,6 +45516,309 @@ def ReachedGaussianPartition.RegisteredAdmittedGrids
         GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
         E₀.RegisteredActualGrid R order p scalar step atoms par band prim F
 
+section RegisteredCenterJets
+open Installation.FirstJetClass
+
+/-- A fixed test vector dual to the first coordinate of the angular
+chart recovers the slope-weighted right column, without division by
+the installed slope. -/
+def registeredRightJetPrice (n J : ℕ) (B H A : ℝ) : ℝ :=
+  let P := (2:ℝ)^J*(‖(innerSL ℝ : CriticalEmbedding.E (criticalDim n) →L[ℝ]
+    StrongDual ℝ (CriticalEmbedding.E (criticalDim n)))‖*A)*(B*H)
+  |(2:ℝ)|*P + (2:ℝ)^J*(B*P)*A
+
+private theorem registered_jet_apply {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {w : Pos} {O : Set X} (op : IsOpen O)
+    {f : X → X →L[ℝ] V} {H B : ℝ} (paid : ForcingJet J w O O f H)
+    (q : X) (bound : ‖q‖ ≤ B) :
+    ForcingJet J w O O (fun z => f z q) (B*H) := by
+  let ev : (X →L[ℝ] V) →L[ℝ] V := ContinuousLinearMap.apply ℝ V q
+  have cap : ‖ev‖ ≤ B := by
+    apply ContinuousLinearMap.opNorm_le_bound _ ((norm_nonneg q).trans bound)
+    intro T
+    rw [mul_comm]
+    exact (T.le_opNorm q).trans (mul_le_mul_of_nonneg_left bound (norm_nonneg _))
+  exact (ForcingJet.linear op Subset.rfl ev paid).increase
+    (mul_le_mul_of_nonneg_right cap paid.budget.2.1)
+
+theorem registered_weighted_right_jet
+    {J : ℕ} {w : Pos} {O : Set X} (op : IsOpen O)
+    {H : X → X →L[ℝ] X →L[ℝ] Y} {N : X → Y} {ξ b : X → StrongDual ℝ X}
+    {B L A : ℝ} (hess : ForcingJet J w O O H L)
+    (ground : ForcingJet J w O O N A) (freq : ForcingJet J w O O ξ A)
+    (q : X) (bound : ‖q‖ ≤ B) (test : ∀ z ∈ O, ξ z q = 1)
+    (pair : ∀ z ∈ O, ∀ u v : X, inner ℝ (H z u v) (N z) =
+      (1/2:ℝ)*(ξ z u*b z v + ξ z v*b z u)) :
+    ForcingJet J w O O b (registeredRightJetPrice n J B L A) := by
+  let dual : Y →L[ℝ] StrongDual ℝ Y := innerSL ℝ
+  have price := ForcingJet.bilinear op Subset.rfl (ContinuousLinearMap.compL ℝ X Y ℝ)
+    (ContinuousLinearMap.norm_compL_le _ _ _ _) (ForcingJet.linear op Subset.rfl dual ground)
+    (registered_jet_apply op hess q bound)
+  have twice := ForcingJet.scale op Subset.rfl 2 price
+  have extra := ForcingJet.product op Subset.rfl (registered_jet_apply op price q bound) freq
+  apply ForcingJet.congr op Subset.rfl (ForcingJet.sub op Subset.rfl twice extra)
+  intro z hz
+  apply ContinuousLinearMap.ext
+  intro v
+  change b z v = 2*inner ℝ (N z) (H z q v) - inner ℝ (N z) (H z q q)*ξ z v
+  have swap (x : Y) : inner ℝ (N z) x = inner ℝ x (N z) := real_inner_comm _ _
+  rw [swap,swap,pair z hz,pair z hz,test z hz]
+  ring
+
+/-- Choose a single constant before seeing any site, sheet or width. -/
+theorem registered_center_lift_price (n J : ℕ) (weight α A : ℝ) (ha : 0 < α) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (O : Set (CriticalEmbedding.E n)), IsOpen O →
+      ∀ (w : Pos) (T : CriticalEmbedding.E n → CriticalEmbedding.E n →L[ℝ]
+        CriticalEmbedding.E (criticalDim n)) (b : CriticalEmbedding.E n → StrongDual ℝ (CriticalEmbedding.E n)),
+      (∀ z ∈ O, T z ∈ firstJets weight α) →
+      ForcingJet J w O O T (max 1 weight) → ForcingJet J w O O b A →
+      ForcingJet J w O O (fun z => dualTangentLift (T z) (b z)) C := by
+  obtain ⟨C,nn,buy⟩ := exists_dualTangentLift_field_jet_bound
+    («D»:=CriticalEmbedding.E n) (X:=CriticalEmbedding.E n) (Y:=CriticalEmbedding.E (criticalDim n))
+    weight α (max 1 weight) (max 0 A) ha (zero_le_one.trans (le_max_left _ _)) (le_max_left _ _) J
+  refine ⟨C,nn,?_⟩
+  intro O op w T b floor ht hb
+  obtain ⟨smooth,price⟩ := buy O op T b ht.smooth hb.smooth floor w w.property
+    ht.budget.2.2 (hb.increase (le_max_right 0 A)).budget.2.2
+  exact ⟨smooth,smooth.of_le (by simp),nn,price⟩
+
+#print axioms registered_weighted_right_jet
+#print axioms registered_center_lift_price
+
+section
+open Installation.PolarGap
+variable [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
+    {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+    {e : Pos} {small : (e:ℝ) ≤ 1} {g : Reference.Draft.Metric n M}
+    {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+    (failed : RegisteredFailedStage atlas chosen centers e small g Fout
+      ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (P : PhysicalFeedbackParameters n failed.stage)
+    (geometry : MixedPriceGeometry atlas)
+    (phase₀ : L → Key → X → ℝ) (wave₀ : L → Key → ℝ)
+
+set_option maxHeartbeats 8000000 in
+theorem RegisteredFailedStage.registered_center_jets
+    {weightL α : ℝ}
+    (exp : (chosen.block failed.stage).ε = blockExponent failed.stage/2048)
+    (source : PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+      failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+        (nativeGridFeedbackDepth n failed.stage)) failed.state)
+    (J : ℕ) (order : J+1 ≤ quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+      (nativeGridFeedbackDepth n failed.stage)) :
+    let site := physicalMixedSite atlas geometry centers e small (chosen.block failed.stage)
+      g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase₀ wave₀
+    let w : Pos := ⟨Real.sqrt (site.amplitude^blockExponent failed.stage),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ∀ i (O : Set X), IsOpen O → O ⊆ (site.chart i).target → O ⊆ site.obs i →
+    let F := site.reference ∘ ((site.chart i).symm : X → M)
+    let T := (site.scale:ℝ)⁻¹ • fderiv ℝ F
+    (∀ z ∈ O, T z ∈ firstJets weightL α) ∧
+      ForcingJet J w O O T (max 1 weightL) ∧
+      ForcingJet J w O O ((site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F) (max 1 weightL) := by
+  intro site w i O op sub seen F T
+  let G := (site.scale:ℝ)⁻¹ • F
+  have targets : (site.chart i) ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+  have reg : ContDiffOn ℝ ∞ F O :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas targets)).contDiffOn.mono sub
+  have regular : ContDiffOn ℝ ∞ G O := reg.const_smul _
+  have dr := reg.fderiv_of_isOpen op (m:=∞) (by simp)
+  have windows := failed.standard.feedback_windows exp P (C:=1) (x:=blockExponent failed.stage)
+    (Δ:=failed.state.amplitude^P.detLoss) one_pos (by rw [one_mul]) (Or.inl rfl)
+  have equal : EqOn T (fderiv ℝ G) O := by
+    intro z hz
+    exact (((reg.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.const_smul
+      (site.scale:ℝ)⁻¹).fderiv.symm
+  have equal₂ : EqOn ((site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F) (ShapeResponse.rawHessian G) O := by
+    intro z hz
+    have eq : fderiv ℝ T z = fderiv ℝ (fderiv ℝ G) z :=
+      (equal.eventuallyEq_of_mem (op.mem_nhds hz)).fderiv_eq
+    exact (((dr.contDiffAt (op.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.const_smul
+      (site.scale:ℝ)⁻¹).fderiv.symm.trans eq
+  have one : (w:ℝ) ≤ 1 := windows.2.2.1.trans windows.2.2.2.1
+  have atPoint (z : X) (hz : z ∈ O) :=
+    registered_radial_reference_jets G O op regular z hz J _ order weightL _ w one windows.2.2.1
+      (source.global_comparison_jets small i z (seen hz)).2.1
+      (source.global_comparison_jets small i z (seen hz)).2.2
+  have rg := regular.fderiv_of_isOpen op (m:=∞) (by simp)
+  have rh := rg.fderiv_of_isOpen op (m:=∞) (by simp)
+  have nn : 0 ≤ max 1 weightL := zero_le_one.trans (le_max_left _ _)
+  refine ⟨fun z hz => RegisteredFailedStage.radial_slow_floor failed smooth hμ hμ₁ P geometry
+    phase₀ wave₀ source i z (seen hz),ForcingJet.congr op Subset.rfl ?_ equal,
+    ForcingJet.congr op Subset.rfl ?_ equal₂⟩
+  · exact ⟨rg,rg.of_le (by simp),nn,fun k hk z hz =>
+      (atPoint z hz).1.budget.2.2 k (Nat.le_succ_of_le hk) z (mem_singleton z)⟩
+  · exact ⟨rh,rh.of_le (by simp),nn,fun k hk z hz =>
+      (atPoint z hz).2.budget.2.2 k hk z (mem_singleton z)⟩
+
+#print axioms RegisteredFailedStage.registered_center_jets
+end
+
+private theorem registered_fixed_key_jet {A V : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : A × (ℝ × X) → V) (reg : ContDiff ℝ ∞ f) (a : A) (z : X) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k (fun t : X => f (a,(0,t))) z‖ ≤ ‖iteratedFDeriv ℝ k f (a,(0,z))‖ := by
+  let L := (ContinuousLinearMap.inr ℝ A (ℝ × X)).comp (ContinuousLinearMap.inr ℝ ℝ X)
+  let g := fun p : A × (ℝ × X) => f ((a,(0,(0:X)))+p)
+  have sm : ContDiff ℝ ∞ g := reg.comp (contDiff_const.add contDiff_id)
+  have eq : (fun t : X => f (a,(0,t))) = g ∘ L := by funext t; simp [g,L]
+  have tr : iteratedFDeriv ℝ k g (L z) = iteratedFDeriv ℝ k f (a,(0,z)) := by
+    simpa [g,L] using iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=f) k (a,(0,(0:X))) (L z)
+  rw [eq,L.iteratedFDeriv_comp_right sm z (by simp : (k:ℕ∞ω)≤∞),tr]
+  apply ((iteratedFDeriv ℝ k f (a,(0,z))).norm_compContinuousLinearMap_le (fun _ : Fin k => L)).trans
+  have normL : ‖L‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t => by simp [L])
+  have prodL : (∏ _i : Fin k, ‖L‖) ≤ 1 := by
+    simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using (show ‖L‖^k ≤ 1 from pow_le_one₀ (norm_nonneg L) normL)
+  simpa only [mul_one] using mul_le_mul_of_nonneg_left prodL (norm_nonneg (iteratedFDeriv ℝ k f (a,(0,z))))
+
+private theorem registered_center_pair_jet {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {J : ℕ} {d : Pos} {O : Set X} {fee : ℝ} {f : X → V × W}
+    (op : IsOpen O) (paid : ForcingJet J d O O f fee) :
+    ForcingJet J d O O (fun z => (f z).1) fee ∧ ForcingJet J d O O (fun z => (f z).2) fee := by
+  have a : ‖ContinuousLinearMap.fst ℝ V W‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    rw [one_mul,Prod.norm_def]
+    exact le_max_left _ _
+  have b : ‖ContinuousLinearMap.snd ℝ V W‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    rw [one_mul,Prod.norm_def]
+    exact le_max_right _ _
+  exact ⟨(ForcingJet.linear op Subset.rfl (ContinuousLinearMap.fst ℝ V W) paid).increase (mul_le_of_le_one_left paid.budget.2.1 a),
+    (ForcingJet.linear op Subset.rfl (ContinuousLinearMap.snd ℝ V W) paid).increase (mul_le_of_le_one_left paid.budget.2.1 b)⟩
+
+set_option maxHeartbeats 8000000 in
+theorem ReachedGaussianPartition.registered_center_ground_jets
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (θ : (R i.val).packet.commonBody)
+    {J N : ℕ} {w v : Pos} {fee : ℝ} (grade : J ≤ N) (small : (w:ℝ) ≤ v)
+    (joint : ∀ K ⊆ (R i.val).packet.window, (R i.val).packet.JointCoefficientPrice N v K fee) :
+    let P := (R i.val).packet
+    let O := (E₀.equation R i).domain
+    let field := P.original a
+    let p := fun z => (z,field.offset z + P.samplingRadius • (P.key a θ).val)
+    ForcingJet J w O O (fun z => field.frequency (p z)) fee ∧
+    ∀ k, ForcingJet J w O O (fun z => field.angular.realGround k (p z)) fee := by
+  classical
+  intro P O field p
+  let Θ := (l:Fin P.count) → NativeMarkSource 96 (P.arity l)
+  let B : Set Θ := P.commonBody
+  let π₀ : Θ →L[ℝ] NativeMarkSource 96 (P.arity a) := ContinuousLinearMap.proj a
+  have compact : IsCompact B := materialProductBody_compact P.arity
+    (fun l => body (owner i.val) (P.sheet l) (P.arity l)) (R i.val).compact
+  let V := fun z => field.gaussianParameters z (P.samplingRadius • (P.key a θ).val)
+  have atPoint (z : X) (hz : z ∈ O) :
+      ContDiffAt ℝ ∞ V z ∧ ∀ k ≤ J, (w:ℝ)^k * ‖iteratedFDeriv ℝ k V z‖ ≤ fee := by
+    have sub : {z} ⊆ P.window := singleton_subset_iff.mpr ((R i.val).subset hz)
+    obtain ⟨raw,smooth,germ,_⟩ := P.joint_polynomial_mark a π₀ B compact
+      (fun l hl => hl a (mem_univ a)) {z} isCompact_singleton sub
+    let coeff := fun u : Θ × (ℝ × X) => repeatGroundCoefficient 1 (raw u)
+    let values := fun u : Θ × (ℝ × X) => let m := coeff u
+      (m.frequency,(m.damping,(m.chirp,(m.realCoeff 0,m.imagCoeff 0))))
+    have reg : ContDiff ℝ ∞ values := smooth.frequency.prodMk (smooth.damping.prodMk
+      (smooth.chirp.prodMk ((smooth.realCoeff 0).prodMk (smooth.imagCoeff 0))))
+    have price := joint {z} sub a 1 coeff (fun t ht y hy d => by
+      filter_upwards [germ t ht y hy d] with u hu
+      exact congrArg (repeatGroundCoefficient 1) hu) 0
+    let incl := fun y : X => (θ.val,((0:ℝ),y))
+    have si : ContDiff ℝ ∞ incl := contDiff_const.prodMk (contDiff_const.prodMk contDiff_id)
+    have eq : V =ᶠ[𝓝 z] values ∘ incl := by
+      filter_upwards [((si.continuous.continuousAt (x:=z)).eventually (germ θ.val θ.property z (mem_singleton _) 0))] with y hy
+      dsimp only [values,Function.comp_apply,coeff]
+      rw [hy]
+      exact (P.sheetPolynomial_parameters a y (P.samplingRadius • (P.key a θ).val) 0).symm
+    refine ⟨(reg.comp si).contDiffAt.congr_of_eventuallyEq eq,?_⟩
+    intro k hk
+    rw [(eq.iteratedFDeriv ℝ k).eq_of_nhds]
+    exact (mul_le_mul (pow_le_pow_left₀ w.property.le small k)
+      (registered_fixed_key_jet values reg θ.val z k) (norm_nonneg _) (pow_nonneg v.property.le _)).trans
+        (price.2 k (hk.trans grade) (incl z) ⟨θ.property,mem_singleton z⟩)
+  have op := (E₀.equation R i).openDomain
+  have nn : 0 ≤ fee := by
+    let raw := fun u : Θ × (ℝ × X) => repeatGroundCoefficient 1
+      (P.sheetPolynomial a 1 (u.2.2,field.offset u.2.2+P.samplingRadius • u.1 a) u.2.1)
+    exact (joint ∅ (empty_subset _) a 1 raw (fun _ _ _ _ _ => Filter.EventuallyEq.rfl) 0).1
+  have sm : ContDiffOn ℝ ∞ V O := fun z hz => (atPoint z hz).1.contDiffWithinAt
+  have paid : ForcingJet J w O O V fee := ⟨sm,sm.of_le (by simp),nn,fun k hk z hz => (atPoint z hz).2 k hk⟩
+  obtain ⟨freq,tail⟩ := registered_center_pair_jet op paid
+  have pair := registered_center_pair_jet op
+    (registered_center_pair_jet op (registered_center_pair_jet op tail).2).2
+  refine ⟨freq,?_⟩
+  intro k
+  fin_cases k
+  · exact pair.1
+  · exact pair.2
+
+#print axioms ReachedGaussianPartition.registered_center_ground_jets
+
+set_option maxHeartbeats 16000000 in
+/-- Both tangent lifts use the same normalized reference differential.
+The slope on the right column cancels before any differentiations. -/
+theorem registered_center_columns (J : ℕ) (weightL α B fee : ℝ) (ha : 0 < α) :
+    let W := max 1 weightL
+    let C := registeredRightJetPrice n J B W fee
+    ∃ D₀ D₁ : ℝ, 0 ≤ D₀ ∧ 0 ≤ D₁ ∧
+    ∀ {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {rad : ℝ}
+      {hosts : L → Type*} {law : ∀ i, hosts i → ∀ k, Measure (NativeMarkSource 96 k)}
+      {bodies : ∀ i, hosts i → ∀ k, Set (NativeMarkSource 96 k)}
+      (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=hosts (owner x)) site (owner x) tensor metric
+        (law (owner x)) (bodies (owner x)) rad x) (E₀ : ReachedGaussianPartition R)
+      (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (θ : (R i.val).packet.commonBody)
+      (N : ℕ) (v w : Pos), J ≤ N → (w:ℝ) ≤ v →
+      (∀ K ⊆ (R i.val).packet.window, (R i.val).packet.JointCoefficientPrice N v K fee) →
+      let P := (R i.val).packet
+      let O := (E₀.equation R i).domain
+      let field := P.original a
+      let p := fun z => (z,field.offset z + P.samplingRadius • (P.key a θ).val)
+      let ξ := fun z => field.frequency (p z)
+      let b := fun k z => field.angular.right (p z) k
+      let F := site.reference ∘ ((site.chart (owner i.val)).symm : X → M)
+      let T := (site.scale:ℝ)⁻¹ • fderiv ℝ F
+      (∃ q : X, ‖q‖ ≤ B ∧ ∀ z ∈ O, ξ z q = 1) →
+      (∀ z ∈ O, T z ∈ firstJets weightL α) →
+      ForcingJet J w O O T W →
+      ForcingJet J w O O ((site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F) W →
+      ForcingJet J w O O ξ fee ∧
+      ForcingJet J w O O (fun z => dualTangentLift (T z) (ξ z)) D₀ ∧
+      ∀ k, ForcingJet J w O O (site.slope • b k) C ∧
+        ForcingJet J w O O (fun z => registeredSlowColumn (site:=site) (owner i.val) z (b k z)) D₁ := by
+  intro W C
+  obtain ⟨D₀,h₀,freq⟩ := registered_center_lift_price n J weightL α fee ha
+  obtain ⟨D₁,h₁,lift⟩ := registered_center_lift_price n J weightL α C ha
+  refine ⟨D₀,D₁,h₀,h₁,?_⟩
+  intro site owner rad hosts law bodies R E₀ i a θ N v w grade within joint P O field p ξ b F T normal floor tangent hess
+  obtain ⟨q,bound,test⟩ := normal
+  have op := (E₀.equation R i).openDomain
+  obtain ⟨phase,ground⟩ := E₀.registered_center_ground_jets R i a θ grade within joint
+  refine ⟨phase,freq O op w T ξ floor tangent phase,?_⟩
+  intro k
+  have paid : ForcingJet J w O O (site.slope • b k) C := by
+    refine registered_weighted_right_jet op hess (ground k) phase q bound test ?_
+    intro z hz u t
+    let G := field.angular.realGround k (p z)
+    have pair := field.angular.realGround_hessian_pairing k
+      (field.inside z ((R i.val).subset hz) (P.key a θ)) u t
+    change ((site.scale:ℝ)*site.slope)⁻¹ * inner ℝ (ShapeResponse.rawHessian F z u t) G =
+      (1/2:ℝ)*(ξ z u*b k z t + ξ z t*b k z u) at pair
+    change inner ℝ ((site.scale:ℝ)⁻¹ • ShapeResponse.rawHessian F z u t) G =
+      (1/2:ℝ)*(ξ z u*(site.slope*b k z t)+ξ z t*(site.slope*b k z u))
+    rw [real_inner_smul_left]
+    calc
+      _ = site.slope * (((site.scale:ℝ)*site.slope)⁻¹ * inner ℝ (ShapeResponse.rawHessian F z u t) G) :=
+        by field_simp [site.slope_ne,site.scale.property.ne']
+      _ = _ := by rw [pair]; ring
+  refine ⟨paid,ForcingJet.congr op Subset.rfl (lift O op w T _ floor tangent paid) ?_⟩
+  intro z _
+  change site.slope • dualTangentLift (T z) (b k z) = dualTangentLift (T z) (site.slope • b k z)
+  unfold dualTangentLift
+  rw [map_smul,map_smul]
+
+#print axioms registered_center_columns
+end RegisteredCenterJets
+
 end GaugeNodeBudget
 
 end GaugeFeedbackRows
@@ -67904,6 +68207,193 @@ theorem OriginalTerminalTemplates.registeredActualFields.admission [DecidableEq 
     (fun i z hz => floor (owner i.val) z (seen i.val hz))).2
 
 #print axioms OriginalTerminalTemplates.registeredActualFields.admission
+
+private def registered_axis {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (chart : (ℝ × W) ≃L[ℝ] StrongDual ℝ X) : X :=
+  let d := (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv
+  (InnerProductSpace.toDual ℝ X).symm
+    ((ContinuousLinearMap.fst ℝ ℝ W).comp (chart.symm.toContinuousLinearMap.comp d.toContinuousLinearMap))
+
+private theorem registered_axis_eq {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (chart : (ℝ × W) ≃L[ℝ] StrongDual ℝ X) (p : W) :
+    chart (1,p) (registered_axis chart) = 1 := by
+  let d := InnerProductSpace.toDual ℝ X
+  let v := d.symm (chart (1,p))
+  have same : d v = chart (1,p) := d.apply_symm_apply _
+  let read := (ContinuousLinearMap.fst ℝ ℝ W).comp (chart.symm.toContinuousLinearMap.comp
+    d.toContinuousLinearEquiv.toContinuousLinearMap)
+  have eq : d (registered_axis chart) = read := d.apply_symm_apply _
+  calc
+    _ = inner ℝ v (registered_axis chart) := by exact congrArg (fun f : StrongDual ℝ X =>
+      f (registered_axis chart)) same.symm
+    _ = inner ℝ (registered_axis chart) v := real_inner_comm _ _
+    _ = read v := DFunLike.congr_fun eq v
+    _ = 1 := by
+      change (chart.symm (d v)).1 = 1
+      rw [same,chart.symm_apply_apply]
+
+/-- The vector normalizing the phase is constant along the entire
+material sheet. Its norm is bounded on the finite original book. -/
+theorem OriginalTerminalTemplates.registered_angle_axis :
+    ∃ B₀ : ℝ, 0 ≤ B₀ ∧ ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+      (part : ReachedGaussianPartition rooms) (i : ↥part.labels)
+      (trace : OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms i.val) true)
+      (a : Fin (rooms i.val).packet.count)
+      (N : ℕ) (first : 1 ≤ N) (v : {s:ℝ // 0<s}) (rate value fee : ℝ),
+      (rooms i.val).packet.PolynomialGaussianBounds rad rate value →
+      (∀ K ⊆ (rooms i.val).packet.window, (rooms i.val).packet.JointCoefficientPrice N v K fee) →
+      let P := (rooms i.val).packet
+      let field := P.original a
+      ∃ q₀ : X, ‖q₀‖ ≤ B₀ ∧ ∀ θ : P.commonBody,
+      let p := fun z => (z,field.offset z + P.samplingRadius • (P.key a θ).val)
+      ∃ κ ∈ Icc 1 (1+rad), ∀ z ∈ (part.equation rooms i).domain, field.frequency (p z) q₀ = κ := by
+  classical
+  let I := Σ o : L, Σ l : cbk.rooms o true, (cbk.template o true l).centers
+  let axis := fun j : I => registered_axis ((cbk.template j.1 true j.2.1).source j.2.2.val).chart
+  refine ⟨∑ j, ‖axis j‖, Finset.sum_nonneg (fun _ _ => norm_nonneg _),?_⟩
+  intro δ₀ positive small bank rad site owner rooms part i trace a N first v rate value fee early joint
+    P field
+  let sheet := trace.registered_sheet (anchors:=bank) a
+  let j : I := ⟨owner i.val,sheet.live.room,sheet.live.center⟩
+  refine ⟨axis j,Finset.single_le_sum (fun l _ => norm_nonneg (axis l)) (Finset.mem_univ j),?_⟩
+  intro θ p
+  let t := nativeRadialSourceSplit _ (sheet.take (P.key a θ)).val
+  let κ := 1+rad*(t.2+1/2)
+  have rp : 0 ≤ rad := P.radius_pos.le.trans_eq (rooms i.val).sample_eq
+  have low : -(1/2:ℝ) ≤ t.2 := (sheet.take (P.key a θ)).property.2.1
+  have one : 1 ≤ κ := le_add_of_nonneg_right (mul_nonneg rp (by linarith only [low]))
+  have high : t.2 ≤ 1/2 := (sheet.take (P.key a θ)).property.2.2
+  refine ⟨κ,⟨one,add_le_add le_rfl (mul_le_of_le_one_right rp (by linarith only [high]))⟩,?_⟩
+  intro z hz
+  let raw := frozen_mean_jet (rooms i.val).normal (sheet.frozen.mark,sheet.frozen.action) z
+  let ξ := κ • sheet.live.directionAt (book:=cbk) raw rad t.1
+  let id₀ := ContinuousLinearMap.id ℝ X
+  have same := (sheet.reference z ((rooms i.val).subset hz)).2.2.2
+    (materialChartPart (site.chart (owner i.val)) (part.part i)) (part.charts i).1
+    (part.charts i).2.1 (part.charts i).2.2.1 0 θ 0 v N first rate value fee early joint z hz id₀ id₀
+  change ‖((rooms i.val).ground.gate z • field.frequency (p z)).comp id₀ - ξ.comp id₀‖ ≤ _ at same
+  rw [((rooms i.val).ground.plateau z (subset_closure hz)).eq_of_nhds,one_smul] at same
+  have matchFreq : field.frequency (p z) = ξ := by
+    have e : ‖field.frequency (p z) - ξ‖ ≤ 0 := by
+      simpa only [id₀,ContinuousLinearMap.comp_id,dist_self,mul_zero,zero_mul,sub_self,norm_zero,
+        add_zero] using same
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp e)
+  rw [matchFreq]
+  change κ * (sheet.live.directionAt (book:=cbk) raw rad t.1 (axis j)) = κ
+  have unit : sheet.live.directionAt (book:=cbk) raw rad t.1 (axis j) = 1 :=
+    registered_axis_eq ((cbk.template j.1 true j.2.1).source j.2.2.val).chart _
+  rw [unit,mul_one]
+
+#print axioms OriginalTerminalTemplates.registered_angle_axis
+
+theorem OriginalTerminalTemplates.registered_center_axis :
+    ∃ B₀ : ℝ, 0 ≤ B₀ ∧ ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+      (part : ReachedGaussianPartition rooms) (i : ↥part.labels)
+      (trace : OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms i.val) true)
+      (a : Fin (rooms i.val).packet.count) (θ : (rooms i.val).packet.commonBody)
+      (N : ℕ) (first : 1 ≤ N) (v : {s:ℝ // 0<s}) (rate value fee : ℝ),
+      (rooms i.val).packet.PolynomialGaussianBounds rad rate value →
+      (∀ K ⊆ (rooms i.val).packet.window, (rooms i.val).packet.JointCoefficientPrice N v K fee) →
+      let P := (rooms i.val).packet
+      let field := P.original a
+      let p := fun z => (z,field.offset z + P.samplingRadius • (P.key a θ).val)
+      ∃ q₀ : X, ‖q₀‖ ≤ B₀ ∧ ∀ z ∈ (part.equation rooms i).domain, field.frequency (p z) q₀ = 1 := by
+  obtain ⟨B₀,nn,buy⟩ := OriginalTerminalTemplates.registered_angle_axis (cbk:=cbk) (parameter:=parameter)
+  refine ⟨B₀,nn,?_⟩
+  intro δ₀ positive small bank rad site owner rooms part i trace a θ N first v rate value fee early joint
+    P field p
+  obtain ⟨q₀,cap,all⟩ := buy bank rooms part i trace a N first v rate value fee early joint
+  obtain ⟨κ,range,same⟩ := all θ
+  have pos := zero_lt_one.trans_le range.1
+  refine ⟨κ⁻¹ • q₀,?_,?_⟩
+  · rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr pos)]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀ range.1)).trans cap
+  intro z hz
+  rw [map_smul,smul_eq_mul,show field.frequency (p z) q₀ = κ from same z hz,inv_mul_cancel₀ pos.ne']
+
+#print axioms OriginalTerminalTemplates.registered_center_axis
+
+set_option maxHeartbeats 50000000 in
+/-- The constants depend on the elected book, first jet floor, order
+and the prepaid joint Gaussian fee. The failed state and its frames
+are quantified only afterwards. -/
+theorem OriginalTerminalTemplates.registered_paid_center_columns [DecidableEq L]
+    (J : ℕ) (weightL α fee : ℝ) (ha : 0 < α) :
+    ∃ B₀ D₀ D₁ : ℝ, 0 ≤ B₀ ∧ 0 ≤ D₀ ∧ 0 ≤ D₁ ∧
+    ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {chosen : PhysicalTransferBlocks atlas} {centers : L → X}
+      {e : {v:ℝ // 0<v}} {widthSmall : (e:ℝ) ≤ 1}
+      {Fout : M → Y} {μ h₀ room : ℝ} {cap : ℕ → ℝ}
+      (failed : RegisteredFailedStage atlas chosen centers e widthSmall g Fout
+        ((e:ℝ)*μ) fourthExitSlope h₀ room cap)
+      (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fout) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (P : PhysicalFeedbackParameters n failed.stage) (geometry : MixedPriceGeometry atlas)
+      (phase : L → Key → X → ℝ) (wave : L → Key → ℝ),
+      ObservedQuarticBlockPrices chosen registeredRoomComparison registeredRoomVelocity →
+      J+1 ≤ quarticFeedbackOrder (chosen.block (failed.stage+1)).grade (nativeGridFeedbackDepth n failed.stage) →
+      RegisteredFlightGain P failed.state.amplitude →
+      PhysicalCorrectionOrderAt atlas centers e chosen.block g Fout μ weightL α room
+        failed.stage (quarticFeedbackOrder (chosen.block (failed.stage+1)).grade
+          (nativeGridFeedbackDepth n failed.stage)) failed.state →
+      let site := physicalMixedSite atlas geometry centers e widthSmall (chosen.block failed.stage)
+        g Fout smooth μ hμ hμ₁ failed.stage P.β P.beta_pos.le P.fine_width failed.state phase wave
+      let t := (1+32:ℝ)*failed.state.amplitude^
+        (blockExponent failed.stage/2-P.β-(blockExponent failed.stage/640-P.β))
+      let rad := r*failed.state.amplitude^P.β
+      ∀ {owner : M → L}
+        (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+          (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+        (part : ReachedGaussianPartition rooms),
+        (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+        (∀ y, (rooms y).active ⊆ site.obs (owner y)) →
+        ∀ (i : ↥part.labels) (a : Fin (rooms i.val).packet.count)
+          (θ : (rooms i.val).packet.commonBody) (N : ℕ) (rate value : ℝ)
+          (v : {s:ℝ // 0<s}), (v:ℝ) = t/128 → 1 ≤ N → J ≤ N →
+        let P₀ := (rooms i.val).packet
+        P₀.PolynomialGaussianBounds rad rate value →
+        (∀ K ⊆ P₀.window, P₀.JointCoefficientPrice N v K fee) →
+        let w : {s:ℝ // 0<s} := ⟨Real.sqrt (site.amplitude^blockExponent failed.stage),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        let O := (part.equation rooms i).domain
+        let field := P₀.original a
+        let p := fun z => (z,field.offset z + P₀.samplingRadius • (P₀.key a θ).val)
+        let ξ := fun z => field.frequency (p z)
+        let b := fun k z => field.angular.right (p z) k
+        let F := site.reference ∘ ((site.chart (owner i.val)).symm : X → M)
+        let T := (site.scale:ℝ)⁻¹ • fderiv ℝ F
+        ForcingJet J w O O ξ fee ∧
+        ForcingJet J w O O (fun z => dualTangentLift (T z) (ξ z)) D₀ ∧
+        ∀ k, ForcingJet J w O O (site.slope • b k)
+          (registeredRightJetPrice n J B₀ (max 1 weightL) fee) ∧
+          ForcingJet J w O O (fun z => registeredSlowColumn (site:=site) (owner i.val) z (b k z)) D₁ := by
+  obtain ⟨B₀,nn,axes⟩ := OriginalTerminalTemplates.registered_center_axis (cbk:=cbk) (parameter:=parameter)
+  obtain ⟨D₀,D₁,h₀,h₁,buy⟩ := registered_center_columns (h:=qFrame) (tensor:=j₀)
+    (metric:=met) (M:=M) (L:=L) J weightL α B₀ fee ha
+  refine ⟨B₀,D₀,D₁,nn,h₀,h₁,?_⟩
+  intro δ₀ positive small bank chosen centers e widthSmall Fout μ init room cap failed smooth
+    hμ hμ₁ P geometry phase wave prices grade flight source site t rad owner rooms part
+    trace seen i a θ N rate value v width first enough P₀ early joint w O field p ξ b F T
+  have axis := axes bank rooms part i (trace i.val) a θ N first v rate value fee early joint
+  have within : (w:ℝ) ≤ v := (registered_flight_grid_gain P site rfl v width flight).2.1
+  have target : O ⊆ (site.chart (owner i.val)).target :=
+    fun z hz => (rooms i.val).normal.inside (P₀.inDomain ((rooms i.val).subset hz))
+  obtain ⟨floor,tangent,hess⟩ := RegisteredFailedStage.registered_center_jets failed smooth hμ hμ₁
+    P geometry phase wave (prices.prices failed.stage).2.1 source J grade (owner i.val) O
+    (part.equation rooms i).openDomain target (seen i.val)
+  exact buy (site:=site) (owner:=owner) (rad:=rad) (hosts:=fun o => momentCore o) (law:=fun o => nativeRadialLaws (ordinaryLaw o))
+    (bodies:=fun o => nativeRadialBodies (ordinaryBody o)) rooms part i a θ N v w enough within
+    joint axis floor tangent hess
+
+#print axioms OriginalTerminalTemplates.registered_paid_center_columns
 
 end RegisteredActualAdmission
 
