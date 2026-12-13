@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.PrimaryCounting
 import CriticalEmbedding.Feedback.SelectedGridFailure
+import CriticalEmbedding.Feedback.FundedRoomTensor
 
 noncomputable section
 namespace CriticalEmbedding.Endpoint
@@ -184,93 +185,6 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 180000
-
-/-- Localize the active chart to the open set of the owner's reading.
-A cutoff equal to one on the compact support keeps the very same
-placed field, even when the active chart originally extended further. -/
-private theorem funded_reobserve_active
-    {F : M → Y} {σ : ℝ} {e d : OpenPartialHomeomorph M X}
-    {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] {k : ℕ}
-    (hF : ContMDiff IM 𝓘(ℝ,Y) 2 F)
-    (he : e ∈ maximalAtlas IM ∞ M) (hd : d ∈ maximalAtlas IM ∞ M)
-    (P : QuarticMeanField n M) (model : NormalMeanChart T k F e σ)
-    {O K : Set X} (op : IsOpen O) (compact : IsCompact K) (cover : K ⊆ O)
-    (support : ∀ x ∈ tsupport P.field, x ∈ e.source ∧ e x ∈ K)
-    (inside : O ⊆ model.domain)
-    (same : EqOn (P.field ∘ (e.symm : X → M)) model.position O)
-    (ann : ∀ y ∈ O, ∀ t ∈ (model.row y).ker, model.forcing y t = 0)
-    (z : X) (hz : z ∈ d.target) (hit : d.symm z ∈ tsupport P.field) :
-    ∃ (U : Set X) (read : X → X → X → ℝ), IsOpen U ∧ z ∈ U ∧
-      ∀ W ⊆ U, NormalMeanReading F d σ P W read := by
-  obtain ⟨χ,B,hχ,hcompact,hcut,_,_,near,one⟩ :=
-    Smoothing.exists_buffer_cutoff (inner:=K) compact op cover
-  let C : NormalMeanChart T k F e σ := {
-    domain := O, openDomain := op, inside := inside.trans model.inside
-    support := tsupport χ, compact := hcompact, buffered := hcut
-    stress := model.stress, metric := model.metric, row := model.row, frame := model.frame
-    forcing := fun y ↦ χ y • model.forcing y
-    metricSmooth := model.metricSmooth.mono inside, rowSmooth := model.rowSmooth.mono inside
-    frameSmooth := model.frameSmooth.mono inside
-    forcingSmooth := hχ.contDiffOn.smul (model.forcingSmooth.mono inside)
-    positive := fun y hy ↦ model.positive y (inside hy)
-    onto := fun y hy ↦ model.onto y (inside hy)
-    vanishes := by
-      intro y _ away
-      rw [image_eq_zero_of_notMem_tsupport away,zero_smul]
-    normal := fun y hy ↦ model.normal y (inside hy)
-    shape := fun y hy ↦ model.shape y (inside hy) }
-  have germ (y : X) (hy : y ∈ C.domain) :
-      P.field ∘ (e.symm : X → M) =ᶠ[𝓝 y] C.position := by
-    filter_upwards [op.mem_nhds (show y ∈ O from hy)] with w hw
-    have coeff : metricRowCoefficient (model.metric w) (model.row w) (χ w • model.forcing w) =
-        χ w • metricRowCoefficient (model.metric w) (model.row w) (model.forcing w) := by
-      ext b
-      simp only [metricRowCoefficient,ContinuousLinearMap.comp_apply,ContinuousLinearMap.smul_apply]
-    change P.field (e.symm w) = model.frame w ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm
-      ((-1/2:ℝ) • metricRowCoefficient (model.metric w) (model.row w) (χ w • model.forcing w)))
-    rw [coeff,smul_comm (-1/2:ℝ) (χ w),map_smul,map_smul]
-    change P.field (e.symm w) = χ w • model.position w
-    rw [← same hw,Function.comp_apply]
-    by_cases present : e.symm w ∈ tsupport P.field
-    · have mem := (support _ present).2
-      rw [e.right_inv (model.inside (inside hw))] at mem
-      rw [one (near mem),one_smul]
-    · rw [image_eq_zero_of_notMem_tsupport present,smul_zero]
-  have kills (y : X) (hy : y ∈ C.domain) (t : T) (ht : t ∈ (C.row y).ker) :
-      C.forcing y t = 0 := by
-    change χ y • (model.forcing y t) = 0
-    rw [ann y hy t ht,smul_zero]
-  obtain ⟨observerModel,U,opened,mem,into,_,_,_,_,_,placed,zero,_,_⟩ :=
-    C.exists_observer_active_reading he hd hF P germ kills z hz
-      (support _ hit).1 (cover (support _ hit).2)
-  refine ⟨U,fun u v y ↦ observerModel.forcing y (observerModel.stress.symm (symmetricSquareProduct X u v)),
-    opened,mem,?_⟩
-  intro W hW
-  exact NormalMeanReading.active observerModel (hW.trans into) (fun _ hy ↦ placed (hW hy))
-    (fun y hy ↦ zero y (hW hy))
-
-private theorem funded_reobserve_mean
-    {F : M → Y} {σ : ℝ} {e d : OpenPartialHomeomorph M X}
-    (hF : ContMDiff IM 𝓘(ℝ,Y) 2 F)
-    (he : e ∈ maximalAtlas IM ∞ M) (hd : d ∈ maximalAtlas IM ∞ M)
-    (P : QuarticMeanField n M) {O K : Set X} (op : IsOpen O) (compact : IsCompact K) (cover : K ⊆ O)
-    (support : ∀ x ∈ tsupport P.field, x ∈ e.source ∧ e x ∈ K)
-    {R : X → X → X → ℝ} (owner : NormalMeanReading F e σ P O R)
-    (z : X) (hz : z ∈ d.target) :
-    ∃ (U : Set X) (read : X → X → X → ℝ), IsOpen U ∧ z ∈ U ∧
-      ∀ W ⊆ U, NormalMeanReading F d σ P W read := by
-  by_cases present : d.symm z ∈ tsupport P.field
-  · cases owner with
-    | active model inside same ann =>
-      exact funded_reobserve_active hF he hd P model op compact cover support inside same ann z hz present
-    | inactive outside =>
-      have absent := outside _ (cover (support _ present).2)
-      rw [e.left_inv (support _ present).1] at absent
-      exact False.elim (absent present)
-  · let U := d.target ∩ (d.symm : X → M) ⁻¹' (tsupport P.field)ᶜ
-    have openU : IsOpen U := d.isOpen_inter_preimage_symm (isClosed_tsupport P.field).isOpen_compl
-    exact ⟨U,fun _ _ _ ↦ 0,openU,⟨hz,present⟩,fun _ hW ↦
-      NormalMeanReading.inactive (fun _ hy ↦ (hW hy).2)⟩
 
 /-- In arbitrary observing coordinates the difference between the actual
 demand and the strain of one finite global mean is the partition-weighted
@@ -517,6 +431,14 @@ open scoped BigOperators ContDiff Topology NNReal
 section FundedActualExcess
 open CriticalEmbedding.Phase1 Correction.IntegerCarriers
 open scoped Classical
+open Installation.FirstJetClass
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance fundedActualFormNorm (n : ℕ) :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+@[reducible] private local instance fundedActualFormSpace (n : ℕ) :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
 open CriticalEmbedding.Reference CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 8800000
@@ -538,6 +460,159 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (Stron
   (heightMap : M → E ((n-2)*(n-1)/2)) (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
   (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
 
+
+/-- The first room solves the demand, the second solves the negative Gram
+of that very answer. All row data are retained, including their germs. -/
+theorem SelectedGridFailureWithOrigin.actual_room_pair
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
+    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
+    (failed : SelectedGridFailureWithOrigin (q:=q) j dual basis ag collar g h7 heightMap chord gap
+      L α guard hg rowBound origin plan blocks r t target tag src)
+    {k : ℕ} (bought : FundedAllMeansPaid (n:=n) r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r)) :
+  let geometry := spatialObservedPriceGeometry ag
+  let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
+  let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
+  let sampling := fun k ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry k
+    (grade k) (rates k) (plan.seed k)
+  let book := fun k ↦ spatialFeedbackPrices (q:=q) j dual basis ag geometry k
+    (grade k) (plan.inverse k) (plan.seed k)
+  let K : ℕ → Fin 4 → ℝ≥0 := fun k ↦ Fin.cases (plan.primaryK k) (fun i ↦ (book k i).1.toNNReal)
+  let fee : ℕ → Fin 4 → ℝ≥0 := fun k ↦ Fin.cases (plan.primaryFee k) (fun i ↦ (book k i).2.toNNReal)
+  let depth := nativeGridFeedbackDepth n
+  let windows : FeedbackMaterialWindows ag Key := ⟨geometry,fun _ _ _ ↦ 0,fun _ _ ↦ 0⟩
+  ObservedQuarticBlockPrices blocks (fun k ↦ quarticBlockComparisonPrice (grade k) (K k) (fee k))
+    (fun k ↦ quarticBlockVelocityPrice (K k)) ∧
+  ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+    (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
+    2 ≤ I.K ∧ Endpoint.FundedUpdatedRoomRows ag j q Fstar s μ guard rowBound ∧
+    let c := origin blocks h Fstar s μ
+    ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ),
+      (∀ k, 0 < budget k ∧ finiteExitCap ag blocks budget guard hg k ≤ SpatialGridPriceBook.fundedCap (q:=q) j dual basis ag geometry collar plan k) ∧
+      EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c s hs
+        g Fstar μ L α h budget guard hg ∧
+      let β := fun k ↦ (sampling k).β
+      let σ := (s:ℝ)*μ
+      let limitAt := finiteExitCap ag blocks budget guard hg
+      let sys := finiteExitSystem ag c s hs blocks.block g Fstar σ β limitAt guard
+      let record := ExecutedQuarticWeights ag c s hs blocks.block g Fstar σ K fee β
+      ∃ p, sys.Reached record (PhysicalIterationState.first h hp hsmall) r p ∧
+        sys.standard r p ∧ p.amplitude ≤ h ∧ p.amplitude ≤ limitAt r ∧
+        limitAt r ≤ t ∧ ‖p.low ag c s‖ < guard ∧
+        PhysicalCorrectionOrderAt ag c s blocks.block g Fstar μ L α guard r (allQuarticOrders blocks depth r) p ∧
+        QuarticFeedbackPassRows ag blocks depth c s hs g Fstar μ guard r p ∧
+        IncomingReferenceRows ag blocks.block c s Fstar (fun _ _ ↦ fundedReferencePrice ag L guard)
+          (fun _ _ ↦ fundedReferencePrice ag L guard) r p ∧
+        FirstBlockFeedbackHessianAt ag blocks (allQuarticOrders blocks depth) c s Fstar r p ∧
+        let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+        let m := grade r
+        let P := sampling r
+        let fraction := SpatialGridPriceBook.fundedFraction j dual basis ag geometry collar plan r
+        let fourth := installedSpatialGramRate (q:=q) j dual basis ag geometry r m (plan.inverse r) (plan.seed r)
+        (fourth.coefficient:ℝ)*p.amplitude^(blockExponent r/64) ≤ min (target:ℝ) 1 ∧
+        FundedBandRows ag P (plan.seed r).buffered (allQuarticOrders blocks depth r) L target site ∧
+        ¬ FundedQuietDemand site r m (plan.seed r) ∧
+        (∀ phase wave, FundedNormalTest (q:=q) j dual basis site phase wave r m
+          (plan.inverse r) (plan.seed r)) ∧
+        FundedSlotViolation ag g (installedPosition Fstar p.position σ) μ p.amplitude r m (plan.seed r) tag ∧
+        FundedEntrySource ag I c s hs blocks μ guard hg budget β K fee h hp hsmall r p tag
+          (((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / fundedSlotPrice n) target src ∧
+        FundedPhysicalDefect ag g (installedPosition Fstar p.position σ) μ p.amplitude r m (plan.seed r) ∧
+        (1 ≤ ((plan.seed r).meanError 0:ℝ) → FundedDemandTest site r m (plan.seed r)) ∧
+        (∃ b : {t : ℝ // 0 < t},
+          (b:ℝ) = physicalGridSpacing p.amplitude p.width (blocks.block r).ε P.detLoss fraction ∧
+          (b:ℝ) ≤ 1 ∧ 2*materialGridRadius n b ≤ ag.radius ∧ 2*materialGridRadius n b ≤ collar.radius ∧
+          (∀ y, y = blockExponent r ∨ y = blockExponent r+2*P.β → Real.sqrt (site.amplitude^y) ≤ b) ∧
+          (∀ Δ : ℝ, site.amplitude^P.detLoss ≤ (commonMaterialDeterminantPrice (plan.seed r).determinant:ℝ)*Δ →
+            materialGridRadius n b ≤ (commonMaterialSpectralFraction
+              (fun i ↦ (plan.kernel r i).spectralFraction j dual basis (plan.inverse r i)):ℝ)*Δ) ∧
+          (∀ (i : Fin 3) (Δ : ℝ), site.amplitude^P.detLoss ≤ ((plan.seed r).determinant i:ℝ)*Δ →
+            (b:ℝ) ≤ Δ ∧ materialGridRadius n b ≤
+              ((plan.kernel r i).spectralFraction j dual basis (plan.inverse r i):ℝ)*Δ) ∧
+          ∀ o : idx → E n, ∃ box : Finset (Fin n → ℤ),
+            ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+              gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+            (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤
+              Fintype.card idx*2^n) ∧
+            SelectedSpatialSourceObstruction (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r)
+              (plan.primaryK r) (plan.primaryFee r) o b box ∧
+            FailedSpatialSourceReturn (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r)
+              (plan.primaryK r) (plan.primaryFee r) o b box (target:ℝ)) ∧
+        ∃ (rooms : Finset M) (chart : ↥rooms → idx)
+          (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)), (∀ x : M, ∑ l, part l x = 1) ∧
+          (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
+        let owner := fun l : ↥rooms ↦ ag.nativeCharts c s (chart l)
+        ∃ (N : ∀ l, NormalMeanChart S q site.reference (owner l) σ) (means : ↥rooms → QuarticMeanField n M),
+          (∀ l, (N l).support = owner l '' tsupport (part l) ∧ (N l).stress = j ∧
+            (∀ x ∈ (N l).domain, ‖(N l).row x‖ ≤ rowBound) ∧ tsupport (means l).field ⊆ tsupport (part l)) ∧
+          let cnt := Fintype.card ↥rooms
+          let name : Fin cnt ≃ ↥rooms := (Fintype.equivFin ↥rooms).symm
+          let summands := fun i : Fin cnt ↦ means (name i)
+          let kernelCheck := fun (a : idx) (u v z : X) ↦
+            let ob := site.chart a
+            ∑ l,
+              let back := (owner l : M → X) ∘ (ob.symm : X → M)
+              let J := fderiv ℝ back z
+              let t := (N l).stress.symm (symmetricSquareProduct X (J u) (J v))
+              part l (ob.symm z) * (N l).readGlobalMeanTensor site.demand (back z) ((N l).kernelPart (back z) t)
+          FundedPlacementTest site summands kernelCheck ∧
+          FundedPlacementViolation site summands kernelCheck r m (P.β+P.η) (plan.seed r) ∧
+          (∀ l z, (N l).metric z = (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) ∧
+          FundedOwnerFormula site part owner N site.demand means ∧
+          let placed := finiteNormalMean Finset.univ summands
+          ∃ returned : ↥rooms → QuarticMeanField n M,
+            FundedOwnerFormula site part owner N (fundedNegativeGram placed) returned ∧
+            (¬ Nonempty (FundedFourthPlacement site r m (plan.seed r) placed.field) →
+              FundedFourthRoomExcess site part owner N placed r m (plan.seed r) returned) := by
+  classical
+  intro geometry grade rates sampling book K fee depth windows
+  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
+    p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
+    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh⟩ := failed
+  let c := origin blocks h Fstar s μ
+  obtain ⟨rooms,chart,part,total,inside,atRoom⟩ :=
+    rows.at_reached_sites (κ:=Key) blocks g smooth hμ hμ₁ hg
+  let site := reachedMixedPhysicalSite ag blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows
+  let owner := fun l : ↥rooms ↦ ag.nativeCharts c s (chart l)
+  have per (l : ↥rooms) : ∃ model : NormalMeanChart S q site.reference (owner l) site.σ,
+      model.support = owner l '' tsupport (part l) ∧ model.stress = j ∧
+      (∀ x ∈ model.domain, ‖model.row x‖ ≤ rowBound) := by
+    obtain ⟨old,_,_,mapped,stress,_,_,move⟩ := atRoom c r l
+    obtain ⟨model,_,supp,_,stress',_,_,price⟩ := move hs budget p small low.le (sampling r) windows
+    exact ⟨model,supp.trans mapped,stress'.trans stress,price⟩
+  choose physical info using per
+  let N := fun l : ↥rooms ↦ (physical l).fundedOrthogonal
+  have valid (l : ↥rooms) : owner l ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (ag.smoothChart (chart l)) (c (chart l)) s
+  have regular (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) :
+      ContDiffOn ℝ ∞ (chartTensorField e site.demand.val) e.target := by
+    let σ := (s:ℝ)*μ
+    let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s hs
+    let demand := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+    have current : ContMDiff IM 𝓘(ℝ,Y) ∞ (installedPosition Fstar p.position σ) :=
+      smooth.add (contMDiff_const_rescale _ p.smooth σ)
+    have tensor := incoming_tensor_total_contMDiff g (installedPosition Fstar p.position σ)
+      current p.positive.ne' demand (originalTransferDemand_spec g _ σ p.amplitude p.positive)
+    have pair := smoothedCorrectionPair_spec (blocks.block r).grade (p.width*p.amplitude^(blocks.block r).ε)
+      atlas.part atlas.chart atlas.maximal atlas.subordinate atlas.cutoff (fun i ↦ (atlas.regular i).1)
+      (fun i ↦ (atlas.regular i).2.1) (fun i ↦ (atlas.regular i).2.2) p.position p.smooth demand tensor
+    exact chartTensorField_contDiffOn e he site.demand.val pair.2.2.2
+  obtain ⟨means,first,test,returned,second,supply⟩ :=
+    funded_room_pair site part owner N total inside valid (fun l ↦ (info l).1) regular r (grade r) (plan.seed r)
+  let phase : Key → M → ℝ := fun _ _ ↦ 0
+  let wave : Key → ℝ := fun _ ↦ 0
+  have violation := FundedPlacementTest.failed (q:=q) test j dual basis phase wave r (grade r)
+    (plan.inverse r) (plan.seed r) rfl bought.2.2.1 bought.1 (obstruction phase wave)
+  refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
+    p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
+    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,
+    fun l ↦ ⟨(info l).1,(info l).2.1,(info l).2.2,(first l).1⟩,test,violation,fun _ _ ↦ rfl,first,returned,second,?_⟩
+  intro lost
+  by_contra quiet
+  obtain ⟨last,_⟩ := supply quiet
+  exact lost ⟨last⟩
+
+#print axioms SelectedGridFailureWithOrigin.actual_room_pair
 
 /-- Read a concrete finite family of normal fields on the same
 installation and the same recorded state as the failed history.
@@ -641,18 +716,14 @@ theorem SelectedGridFailureWithOrigin.actual_excess
   intro geometry grade rates sampling book K fee depth windows
   obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
-    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh⟩ := failed
-  let c := origin blocks h Fstar s μ
-  obtain ⟨rooms,chart,part,total,inside,perState⟩ :=
-    rows.exists_funded_kernel_tests (κ:=Key) blocks g smooth hμ hμ₁ hg
-  obtain ⟨N,means,info,test⟩ := perState c hs budget r p small low.le (sampling r) windows
-  refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
+    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,
+    info,test,violation,_⟩ := SelectedGridFailureWithOrigin.actual_room_pair (q:=q)
+      j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t target tag src
+      failed bought
+  exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,bounded,reader,
     p,reached,std,start,small,tight,low,correction,pass,incoming,hess,
-    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,info,test,?_⟩
-  let phase : Key → M → ℝ := fun _ _ ↦ 0
-  let wave : Key → ℝ := fun _ ↦ 0
-  exact FundedPlacementTest.failed (q:=q) test j dual basis phase wave r (grade r)
-    (plan.inverse r) (plan.seed r) rfl bought.2.2.1 bought.1 (obstruction phase wave)
+    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,mesh,rooms,chart,part,total,inside,N,means,
+    info,test,violation⟩
 
 #print axioms SelectedGridFailureWithOrigin.actual_excess
 end FundedActualExcess

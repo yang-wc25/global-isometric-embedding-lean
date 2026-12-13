@@ -29,7 +29,7 @@ local notation "Key" => (ℕ ⊕ ℕ)
 local notation "Site" => MixedPhysicalSite Key idx n M
 local notation "Weight" => MixedPhysicalWeight Key n M
 
-private theorem funded_change_component {f g : X → ℝ} {z : X} {k : ℕ} {δ C : ℝ}
+theorem funded_change_component {f g : X → ℝ} {z : X} {k : ℕ} {δ C : ℝ}
     {O : Set X} (op : IsOpen O) (hit : z ∈ O) (eq : EqOn g f O)
     (jet : Nonempty (QuarticComponentJet f z k δ C)) :
     Nonempty (QuarticComponentJet g z k δ C) := by

@@ -69,7 +69,8 @@ theorem RegisteredRadialData.actual_kept_palette_room_row_orders (retainRows : B
     (minimum : Option (ℕ → ℕ) := none) :
     data.KeptPaletteRoomObstructionRows book retainRows spatialLoss minimum none := by
   classical
-  unfold RegisteredRadialData.KeptPaletteRoomObstructionRows
+  unfold RegisteredRadialData.KeptPaletteRoomObstructionRows RegisteredRadialData.KeptPaletteRoomObstructionGrid
+    RegisteredRadialData.KeptPaletteRoomObstructionGridWith
   intro atlas chart r tol
   obtain ⟨Kright,kpos,readRight⟩:=actual
   refine ⟨Kright,kpos,?_⟩
@@ -651,7 +652,8 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields
     CriticalEmbedding.Endpoint.original_metric_prepaid_palette_fields_row_orders retainRows
       g dimension absent N J (fun k => ℓ k+1)
   refine ⟨data,book,bills,windows,pivots,actual,?_⟩
-  unfold RegisteredRadialData.KeptPaletteRoomObstructionRows at paid ⊢
+  unfold RegisteredRadialData.KeptPaletteRoomObstructionRows RegisteredRadialData.KeptPaletteRoomObstructionGrid
+    RegisteredRadialData.KeptPaletteRoomObstructionGridWith at paid ⊢
   intro atlas chart r tol
   obtain ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
     cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,serve⟩ := paid
@@ -678,6 +680,212 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields
     (budget k).1 (budget k).2.2.2 (gap k).2.1
 
 #print axioms CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields_row_orders
+
+set_option maxHeartbeats 650000000 in
+/-- The same early offer covers either requested output. The motion
+branch reserves room for changing the observation chart. -/
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_hermite_grid_with (detailed : Bool)
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) :
+    let N := fun _ : ℕ => 7
+    let J := fun k => quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1)))
+      (nativeGridFeedbackDepth n k) 0+3
+    let ℓ := fun k => 2*nativeGridFeedbackDepth n k+1
+    let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+    let reserve := fun k => registeredPrimaryReserve ids (N k) (J k) (ℓ k+1)
+    let top := fun k => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
+      (N k) (J k) (ℓ k+1+1)
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.KeptPaletteRoomObstructionGridWith book true reserve (some top)
+        (some (fun k par d power a material degree =>
+          RegisteredHermiteBudget ids (N k) (J k) (ℓ k) par d power a material degree)) true detailed := by
+  classical
+  intro N J ℓ ids reserve top
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨data,book,rootBills,windows,pivots,actual,paid⟩ :=
+    CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields_row_orders true
+      g dimension absent N J ℓ
+  refine ⟨data,book,rootBills,windows,pivots,actual,?_⟩
+  unfold RegisteredRadialData.KeptPaletteRoomObstructionRows at paid
+  unfold RegisteredRadialData.KeptPaletteRoomObstructionGrid at paid
+  unfold RegisteredRadialData.KeptPaletteRoomObstructionGridWith at paid ⊢
+  intro atlas chart r tol
+  obtain ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
+    cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,serve⟩ := paid
+  refine ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
+    cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,?_⟩
+  intro dual basis early required det
+  obtain ⟨d,power,q,trunc,material,budget,select⟩ := serve dual basis early required
+  refine ⟨d,power,?_⟩
+  intro p base parAt costs
+  refine ⟨q,trunc,material,budget,?_⟩
+  intro wanted
+  obtain ⟨weightL,α,radius,hL,hα,hr,one,below,roomsAt⟩ := select
+  refine ⟨weightL,α,radius,hL,hα,hr,one,below,?_⟩
+  intro room positive within
+  obtain ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,
+    degrees,gap,slots,reserve,speeds,layout,rest⟩:=roomsAt room positive within
+  refine ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,
+    degrees,gap,slots,reserve,speeds,layout,?_⟩
+  intro observer orders
+  obtain ⟨coord,angular,inventory,bigCoord,bigAngular,large,plans⟩:=rest
+  refine ⟨coord,angular,inventory,bigCoord,bigAngular,large,?_⟩
+  intro demandFee count₀ M₀ value rp rawBound
+  obtain ⟨rightFee,base,gridLimit,nn,higher,ask⟩:=plans
+  refine ⟨rightFee,base,gridLimit,nn,higher,?_⟩
+  intro table bills cutoff normalFee tags massCap intensity signal tariffAt firstFee pre
+  have vNN : 0 ≤ value := by
+    have rr : 0 < r := hδ.trans_le small
+    have val : 0 < quote.gaussianValue := quote.numbers.2.2.2.2.2.2.2.2.2.1
+    dsimp only [value,radialMaterialValueFee]
+    positivity
+  obtain ⟨inverse,kernel,gain,gainNN,purchase⟩ := ask
+  refine ⟨inverse,kernel,gain,gainNN,?_⟩
+  intro K hK charges requests count quoteAt budgetAt fourthCap
+  unfold RegisteredFinePlan
+  intro errFine
+  have ranks (k : ℕ) := registered_fine_flight_orders (M:=M) (parAt k) (budget k)
+  let scale := registeredClosedMultiplicity n (Fintype.card (↥data.indices))*8
+  choose countLimit countPaid using fun k : ℕ => registered_fine_count_entry (parAt k)
+    ((by decide : 0 < 7).trans_le data.h7) tags (slots k) d power scale
+  let oldFine (k : ℕ) (B I s j z : ℝ) : Pos :=
+    ⟨min (fourthCap k B I s j z:ℝ) (countLimit k:ℝ),
+      lt_min (fourthCap k B I s j z).property (countLimit k).property⟩
+  let sourceErr (k : ℕ) (B I s j z : ℝ) : Pos :=
+    if detailed then registeredFineTransitionTolerance atlas geometry (J k) (errFine k B I s j z)
+    else errFine k B I s j z
+  choose limitFine feeFine solutionFine positionFine stressFine using fun (k : ℕ) (B I s j z : ℝ) =>
+    OriginalTerminalTemplates.originalOuterShell.registered_fine_grid_positions
+      (parameter:=data.p) (cbk:=book) (J:=J k) (L₀:=ℓ k)
+      (dim:=d) (pow₀:=power) (a₀:=q k) (material:=material k) (degree:=degrees k)
+      geometry rootBills.1 rfl (parAt k) rfl quote.«λ» value (α^2) (max weightL 1)
+      (B+1) (registeredMaterialInversePrice n (material k) B I)
+      rp vNN (pow_pos hα _) (zero_le_one.trans (le_max_right _ _))
+      (oldFine k B I s j z) (sourceErr k B I s j z) (gap k).2 (ranks k).2.1
+  have prior (k : ℕ) (B I s j z : ℝ) :
+      (limitFine k B I s j z:ℝ) ≤ (fourthCap k B I s j z:ℝ) :=
+    (stressFine k B I s j z).2.2.2.1.trans (min_le_left _ _)
+  refine ⟨feeFine,solutionFine,?_,?_⟩
+  · intro k B I s j z p
+    exact ⟨(stressFine k B I s j z).1 p,(stressFine k B I s j z).2.1 p⟩
+  refine registered_fine_position_plan detailed positionFine
+    (fun k B I s j z => (stressFine k B I s j z).2.2.1) ?_
+  obtain ⟨W,limit,limited,dominates,accepted⟩ :=
+    purchase K hK charges requests budgetAt limitFine
+  refine ⟨W,limit,fun k B I s j z =>
+    (limited k B I s j z).trans (prior k B I s j z),dominates,?_⟩
+  intro upperBound hUpper
+  obtain ⟨mc,hmc,allow,respond⟩:=accepted upperBound hUpper
+  refine ⟨mc,hmc,allow,?_⟩
+  intro request req initial h₀
+  obtain ⟨hp,h1,step,globalBound,Fout,e,widthSmall,slope,slopePos,slopeOne,smooth,rowCost,inverseCost,
+    rowZero,inverseZero,slow,joint,feesAtZero,integralPrice,feeAtZero,ceiling,bound,slot,inRooms,atCenters⟩ :=
+    respond request req
+  refine ⟨hp,h1,step,globalBound,Fout,e,widthSmall,slope,slopePos,slopeOne,smooth,rowCost,inverseCost,
+    rowZero,inverseZero,slow,joint,feesAtZero,integralPrice,feeAtZero,ceiling,bound,slot,inRooms,?_⟩
+  intro centers
+  obtain ⟨caps,capBounds,atZero,same,successor,reference,failed,actual⟩:=atCenters centers
+  refine ⟨caps,capBounds,atZero,same,successor,reference,failed,?_⟩
+  intro stage state k h
+
+  obtain ⟨cap,ready,paidHere,charged,entered,spend,price,sourceHere,integral,fields⟩:=actual
+  obtain ⟨_,_,_,under,solve⟩ := stressFine stage (rowCost stage) (inverseCost stage)
+    (slow stage) (joint stage) (integralPrice stage)
+  have counted := countPaid stage h state.positive (cap.trans (under.trans (min_le_right _ _)))
+  refine ⟨cap.trans (under.trans (min_le_left _ _)),ready,paidHere,charged,entered,spend,
+    price,sourceHere,integral,?_⟩
+  intro phase wave par order fee site t own baseWidth
+  obtain ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,oneSlow,
+    ⟨vMean,uMean,receipts⟩,mass,actualGrids,targets⟩:=fields phase wave
+  refine ⟨force,R,immersion,E₀,eq,bumps,bands,counts,angles,trace,hw,?_⟩
+  intro w
+  obtain ⟨sameAtlas,sameWindow,carried,scale,_,pay⟩ :=
+    failed.registered_fine_flight (aux:=aux) smooth slopePos slopeOne hα par
+      geometry chart data.charted covering phase wave prices (ranks stage).2.1
+      sourceHere integral w rfl
+  have byOwner (xm : M) :=
+    pay (R xm) (receipts xm).1 (congrFun eq xm) (receipts xm).2.2.1 (trace xm).2.2.1
+  have solveGrid := solve detailed bank (site:=site) (owner:=own) R E₀ (fun y => (trace y).1)
+    (fun i => (mass i.val).2.1) cap sameAtlas sameWindow price.2.2.1 carried
+    (τ:=t) w rfl scale (fun i => ⟨(receipts i.val).1,congrFun eq i.val,(byOwner i.val).2⟩)
+
+  exact ⟨oneSlow,⟨vMean,uMean,receipts⟩,⟨mass,counted,solveGrid⟩,actualGrids,targets⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_hermite_grid_with
+
+set_option maxHeartbeats 650000000 in
+/-- Fix the two price tables before the failed stage. Every original
+clause, including the two masked returns, uses the same partition as the
+priced fields. The caller can request an arbitrarily small positive
+tolerance for each early quote. -/
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_hermite_grid_fields
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) :
+    let N := fun _ : ℕ => 7
+    let J := fun k => quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1)))
+      (nativeGridFeedbackDepth n k) 0+3
+    let ℓ := fun k => 2*nativeGridFeedbackDepth n k+1
+    let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+    let reserve := fun k => registeredPrimaryReserve ids (N k) (J k) (ℓ k+1)
+    let top := fun k => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
+      (N k) (J k) (ℓ k+1+1)
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.KeptPaletteRoomObstructionGrid book true reserve (some top)
+        (some (fun k par d power a material degree =>
+          RegisteredHermiteBudget ids (N k) (J k) (ℓ k) par d power a material degree)) true := by
+  exact CriticalEmbedding.Endpoint.original_metric_hermite_grid_with false g dimension absent
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_hermite_grid_fields
+
+set_option maxHeartbeats 650000000 in
+/-- The installed fields supply both strains and motion at the same
+grid entries. The owner strain uses the transition tolerance computed
+from the chosen atlas, windows and the caller's original request. -/
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_hermite_grid_motion
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) :
+    let N := fun _ : ℕ => 7
+    let J := fun k => quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1)))
+      (nativeGridFeedbackDepth n k) 0+3
+    let ℓ := fun k => 2*nativeGridFeedbackDepth n k+1
+    let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
+      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
+    let reserve := fun k => registeredPrimaryReserve ids (N k) (J k) (ℓ k+1)
+    let top := fun k => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
+      (N k) (J k) (ℓ k+1+1)
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
+        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
+      data.KeptPaletteRoomObstructionGridWith book true reserve (some top)
+        (some (fun k par d power a material degree =>
+          RegisteredHermiteBudget ids (N k) (J k) (ℓ k) par d power a material degree)) true true := by
+  exact CriticalEmbedding.Endpoint.original_metric_hermite_grid_with true g dimension absent
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_hermite_grid_motion
 
 set_option maxHeartbeats 210000000 in
 theorem _root_.CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields

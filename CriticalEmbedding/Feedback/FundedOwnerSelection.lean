@@ -1,0 +1,146 @@
+import CriticalEmbedding.Feedback.FundedGeometricFailure
+
+noncomputable section
+namespace CriticalEmbedding.Convergence
+open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open Endpoint Installation Correction.Phase1 Smoothing
+open scoped BigOperators ContDiff Topology NNReal
+
+section FundedCofinalPaid
+open CriticalEmbedding.Reference CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4000000
+
+variable {idx M T : Type*} {n : ℕ} [Fintype idx] [DecidableEq idx]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,E n) M]
+  {ag : BufferedScalarAtlas idx n M} {g : Reference.Draft.Metric n M}
+  {hard nextHard : SpatialGridPriceBook → ℕ → T → Prop}
+
+/-- Raise the requested index after fixing the stage. The resulting plan,
+payment and observation have the same index and the same tag. -/
+theorem funded_mean_observation_of_cofinal_imp
+    (price : ℕ → ℝ) (observed : FundedMeanObservation ag g hard)
+    (step : ∀ (plan : SpatialGridPriceBook) (r : ℕ) (tag : T) (k : ℕ),
+      price r ≤ (k:ℝ) →
+      FundedAllMeansPaid (n:=n) r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r) →
+      hard plan r tag → nextHard plan r tag) :
+    FundedMeanObservation ag g nextHard := by
+  obtain ⟨r,past,offers⟩ := observed
+  obtain ⟨bound,hbound⟩ := exists_nat_ge (price r)
+  refine ⟨r,past,?_⟩
+  intro offer
+  obtain ⟨tag,offersAt⟩ := offers offer
+  refine ⟨tag,?_⟩
+  intro N
+  obtain ⟨k,hk,plan,prior,hK,hfee,hInv,hKer,hSeed,paid,one,quote,later⟩ :=
+    offersAt (max N bound)
+  have large : price r ≤ (k:ℝ) :=
+    hbound.trans (Nat.cast_le.mpr ((le_max_right N bound).trans hk))
+  exact ⟨k,(le_max_left N bound).trans hk,plan,prior,hK,hfee,hInv,hKer,hSeed,paid,one,quote,
+    step plan r tag k large paid later⟩
+
+#print axioms funded_mean_observation_of_cofinal_imp
+
+end FundedCofinalPaid
+end CriticalEmbedding.Convergence
+end
+
+noncomputable section
+open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped ContDiff Topology NNReal
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open Endpoint Reference Convergence Convergence.Smoothing Installation
+open SignedPencils SignedPencils.P03 SignedPencils.P04
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open Correction.Phase1
+
+@[reducible] private local instance (priority := 2500) fundedOwnerRiemannianENorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
+universe u
+variable {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+local notation "X" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "Key" => (ℕ ⊕ ℕ)
+section FundedGrid
+set_option backward.isDefEq.respectTransparency false
+
+set_option maxHeartbeats 8800000 in
+
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_differential_obstruction
+    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (g : Reference.Draft.Metric n M) (requestedJ : ℕ)
+    (absent : ¬ ∃ f : M → Y, PrescribedMetricWitness g f) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ (h7 : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (scale : ℝ), 0 < scale ∧
+    ∃ (chord gap : ℝ) (bounds : Reference.Draft.heightMargins (fun x ↦ scale • height x) distance chord gap),
+    ∃ (idx : Type u) (finite : Fintype idx) (decideIdx : DecidableEq idx),
+      letI := finite
+      letI := decideIdx
+      ∃ (ag : BufferedScalarAtlas idx n M) (cut : ∀ i y, |ag.cutoff i y| ≤ 1),
+      ∃ (L α guard : ℝ) (hg : 0 < guard), 0 < L ∧ 0 < α ∧
+        guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag cut).choose_spec.2
+          (criticalHeightReadout n h7) (half_pos bounds.1) (half_pos bounds.2.1)).choose ∧
+      let geometry := spatialObservedPriceGeometry ag
+      ∃ collar : MaterialPhaseCollar ag geometry.window,
+      ∃ (b : Module.Basis (Fin n) ℝ X) (beforePulse : ℕ) (rowBound : ℝ), 0 ≤ rowBound ∧
+      let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
+      let qFrame := Fintype.card (Fin beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+      qFrame+n = criticalDim n ∧
+      ∀ origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X,
+        FundedMeanObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
+          ∃ blocks : PhysicalTransferBlocks ag,
+            (∀ k, CorrectionSourceObservation ag (blocks.block k)
+              (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
+            ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧
+              FundedGeometricFailure (q:=qFrame) j dual basis ag collar g h7
+                (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks r
+                (t:ℝ) t tag.1 tag.2) := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨h7,height,scale,posScale,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,
+    within,collar,b,beforePulse,rowBound,nonneg,dim,blocked⟩ :=
+      Endpoint.original_metric_inverse_selected dual basis dimension g requestedJ absent
+  letI := finite
+  letI := decideIdx
+  refine ⟨h7,height,scale,posScale,chord,gap,bounds,idx,finite,decideIdx,ag,cut,L,α,guard,hg,hL,hα,
+    within,collar,b,beforePulse,rowBound,nonneg,?_⟩
+  intro j qFrame
+  refine ⟨dim,?_⟩
+  intro origin
+  refine funded_mean_observation_of_cofinal_imp
+    (fun r ↦ max 1 (fundedOwnerPrice ag j r rowBound)) (blocked origin) ?_
+  intro plan r tag k large paid later
+  obtain ⟨blocks,observed,persist⟩ := later
+  refine ⟨blocks,observed,?_⟩
+  intro ε pos
+  let cap := fundedFourthValueLimit rowBound ‖integerFeedbackStressRead j‖ (plan.seed r)
+  obtain ⟨t,small,failed⟩ := persist (min ε (cap:ℝ)) (lt_min pos cap.2)
+  have real : (1:ℝ) ≤ (k:ℝ) := (le_max_left _ _).trans large
+  have hk : 1 ≤ k := by exact_mod_cast real
+  exact ⟨t,small.trans (min_le_left _ _),
+    SelectedGridFailureWithInverse.actual_differential_violation (q:=qFrame) j dual basis ag collar
+      g h7 (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks r
+      (t:ℝ) t tag.1 tag.2 failed paid ((le_max_right _ _).trans large) hk (small.trans (min_le_right _ _))⟩
+
+#print axioms CriticalEmbedding.Endpoint.original_metric_differential_obstruction
+end FundedGrid
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end

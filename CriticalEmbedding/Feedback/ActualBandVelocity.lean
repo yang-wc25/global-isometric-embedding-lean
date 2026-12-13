@@ -1,10 +1,7 @@
-import CriticalEmbedding.Feedback.JoinedSlots
-import CriticalEmbedding.Feedback.MeanGram
+import CriticalEmbedding.Feedback.ActualMeanVelocity
 
 noncomputable section
-
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
 open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
 open CriticalEmbedding.Phase1 Endpoint Endpoint.GaussianPrimary Installation Correction.Phase1
 open Convergence Convergence.Smoothing CriticalEmbedding.NewBatch09
@@ -15,20 +12,15 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
   Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
 open scoped Classical ContDiff Topology BigOperators NNReal
-
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M]
-
 open Endpoint.PrimaryGaussianTransport CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 open NewBatch01 NewBatch06 Correction.IntegerCarriers
-
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-
 open CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily Installation.TerminalMetricBudget.InstalledPacket
 local notation "Model" => CriticalEmbedding.E n
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
@@ -36,678 +28,456 @@ local notation "IM" => 𝓘(ℝ,Model)
 set_option maxHeartbeats 7200000
 set_option synthInstance.maxHeartbeats 250000
 set_option maxRecDepth 12000
-
 open GaussianPrimary Metric
 open scoped MeasureTheory
-@[reducible] private local instance (priority := 2500) registeredPricesRiemannianENorm
-    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
-    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
-    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
-  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
-    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
-  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
 variable {L : Type*} [Fintype L] {h : ℕ}
   {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-
 local notation "Pos" => {s:ℝ // 0<s}
 local notation "X" => CriticalEmbedding.E n
-
 local notation "Weight" => MixedPhysicalWeight (ℕ ⊕ ℕ) n M
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) L n M
-
-
 local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
 local notation "Letter" => (ℕ⊕ℕ)
-
 section TwoBandPrices
 
-/-- The reserved eta part of the original price can pay both bands. -/
-theorem registered_double_entry {η : ℝ} (pos : 0 < η) :
-    0 < fixedSourceThreshold 2 η 1 ∧ fixedSourceThreshold 2 η 1 < 1 ∧
-    ∀ h : ℝ, 0 < h → h ≤ fixedSourceThreshold 2 η 1 →
-    ∀ loss β : ℝ, 1 ≤ loss → 2*h^(-loss*β) ≤ h^(-loss*(β+η)) := by
-  have gate := fixedSourceThreshold_spec (by norm_num : (0:ℝ) ≤ 2) pos one_pos
-  refine ⟨gate.1,gate.2.1,?_⟩
-  intro h hp low loss β one
-  have thin := gate.2.2 h 1 hp low one_pos le_rfl 1 le_rfl 2 (by norm_num) le_rfl
-  simp only [one_mul,pow_one] at thin
-  have spend : h^(loss*η) ≤ h^η :=
-    Real.rpow_le_rpow_of_exponent_ge hp (low.trans gate.2.1.le) (le_mul_of_one_le_left pos.le one)
-  have two : 2*h^(loss*η) ≤ 1 := by linarith only [thin,spend]
-  rw [show -loss*(β+η) = -loss*β - loss*η by ring,Real.rpow_sub hp]
-  apply (le_div_iff₀ (Real.rpow_pos_of_pos hp _)).mpr
-  calc
-    _ = (2*h^(loss*η))*h^(-loss*β) := by ring
-    _ ≤ _ := mul_le_of_le_one_left (Real.rpow_nonneg hp.le _) two
+section RegisteredFirstReserve
 
-theorem registered_double_paid {h δ β η x y : ℝ} {rate : ForcingSeedRate}
-    (pos : 0 < η) (hp : 0 < h) (low : h ≤ fixedSourceThreshold 2 η 1)
-    (loss : 1 ≤ (rate.loss:ℝ))
-    (first : rate.Pays h δ β 0 x) (second : rate.Pays h δ β 0 y) :
-    rate.Pays h δ (β+η) 0 (x+y) := by
-  refine ⟨add_nonneg first.nonneg second.nonneg,(add_le_add first.bound second.bound).trans ?_⟩
-  have paid := (registered_double_entry pos).2.2 h hp low rate.loss β loss
-  simp only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one]
-  rw [← mul_add,← two_mul]
-  exact mul_le_mul_of_nonneg_left paid rate.coefficient.property
+open GlobalEmbedding.Upgrade
 
-/-- Reuse all four functions of the selected cover. Only the price fields
-are changed, and only after checking the reserved small-amplitude entry. -/
-theorem registered_cover_at_single_count
-    (site : Site) (U : Weight) (P : MixedPrimaryCover site U)
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (rate : ForcingSeedRate)
-    (one : 1 ≤ (rate.loss:ℝ)) (amount : P.countRate = 2*rate.coefficient)
-    (loss : P.loss = rate.loss*⟨par.β,par.beta_pos.le⟩)
-    (low : site.amplitude ≤ fixedSourceThreshold 2 par.η 1) :
-    ∃ Q : MixedPrimaryCover site U, Q.source = P.source ∧ Q.body = P.body ∧
-      Q.primary = P.primary ∧ Q.countRate = rate.coefficient ∧
-      (Q.loss:ℝ) = (rate.loss:ℝ)*(par.β+par.η) := by
-  let scale : ℝ≥0 := ⟨par.β+par.η,add_nonneg par.beta_pos.le par.eta_pos.le⟩
-  refine ⟨⟨P.source,P.body,P.primary,P.closed,P.realBody,P.imagBody,P.label,rate.coefficient,
-    rate.loss*scale,?_⟩,rfl,rfl,rfl,rfl,rfl⟩
-  intro i z hz
-  apply (P.count i z hz).trans
-  rw [amount,loss,NNReal.coe_mul,NNReal.coe_mul,NNReal.coe_mul]
-  change ((2:ℝ≥0):ℝ)*(rate.coefficient:ℝ)*site.amplitude^(-((rate.loss:ℝ)*par.β)) ≤
-    (rate.coefficient:ℝ)*site.amplitude^(-((rate.loss:ℝ)*(par.β+par.η)))
-  have paid := (registered_double_entry par.eta_pos).2.2 site.amplitude site.positive low rate.loss par.β one
-  push_cast
-  rw [← neg_mul,← neg_mul]
-  exact le_trans (le_of_eq (show 2*(rate.coefficient:ℝ)*site.amplitude^(-(rate.loss:ℝ)*par.β) =
-    (rate.coefficient:ℝ)*(2*site.amplitude^(-(rate.loss:ℝ)*par.β)) by ring))
-    (mul_le_mul_of_nonneg_left paid rate.coefficient.property)
+/-- Evaluate the same motion cap at the sampling tolerance itself.
+No smaller cap and no new choice of the sampled atoms is needed. -/
+theorem registered_frozen_ceiling_reserve {eps : ℝ} (pos : 0 < eps) (one : eps ≤ 1)
+    (paid : 4*eps^(9/8:ℝ) ≤ eps) : eps ≤ 1/4 := by
+  have low : eps ≤ eps^(1/8:ℝ) := by
+    simpa only [Real.rpow_one] using
+      Real.rpow_le_rpow_of_exponent_ge pos one (by norm_num : (1/8:ℝ) ≤ 1)
+  have factor : eps^(9/8:ℝ) = eps^(1/8:ℝ)*eps := by
+    rw [show (9/8:ℝ)=1/8+1 by norm_num,Real.rpow_add pos,Real.rpow_one]
+  rw [factor,← mul_assoc] at paid
+  have small : 4*eps^(1/8:ℝ) ≤ 1 := by
+    apply le_of_mul_le_mul_right _ pos
+    rw [one_mul]
+    exact paid
+  linarith only [low,small]
 
-/-- The number of active keys is computed on the common physical region.
-Use the same price for the union of the primary letters. -/
-theorem registered_band_occupancy
-    (U : Fin 2 → Weight) (B : Set M)
-    {h β η : ℝ} (pos : 0 < η) (hp : 0 < h) (low : h ≤ fixedSourceThreshold 2 η 1)
-    (rate : ForcingSeedRate) (one : 1 ≤ (rate.loss:ℝ))
-    (paid : ∀ t, (((U t).occupiedModes B).card:ℝ) ≤ (rate.coefficient:ℝ)*h^(-(rate.loss:ℝ)*β)) :
-    let W := registered_band_weight U
-    ∃ K : ℕ, (K:ℝ) ≤ (rate.coefficient:ℝ)*h^(-((rate.loss:ℝ)*(β+η))) ∧
-      (W.occupiedModes B).card ≤ K ∧ (W.occupiedLetters B).card ≤ K := by
-  intro W
-  let I := Σ t : Fin 2, Fin (U t).weight.count
-  let read : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
-  let pool := (Finset.univ : Finset (Fin 2)).sigma (fun t => (U t).occupiedModes B)
-  have inside : W.occupiedModes B ⊆ pool.image read.symm := by
-    intro a ha
-    refine Finset.mem_image.mpr ⟨read a,?_,read.symm_apply_apply a⟩
-    exact Finset.mem_sigma.mpr ⟨Finset.mem_univ _,Finset.mem_filter.mpr
-      ⟨Finset.mem_univ _,(Finset.mem_filter.mp ha).2⟩⟩
-  have count := (Finset.card_le_card inside).trans Finset.card_image_le
-  have ord : W.hasLetterOrder 1 := by
-    intro l
-    refine ⟨{Sum.inl l.val},integerPrimaryWords_of_letter ?_⟩
-    exact (mem_integerPrimaryLetters _ _).mpr (Or.inr ⟨_,Finset.mem_singleton_self _,Or.inl rfl⟩)
-  refine ⟨pool.card,?_,count,?_⟩
-  · have cap := (registered_double_entry pos).2.2 h hp low rate.loss β one
-    rw [← neg_mul]
+#print axioms registered_frozen_ceiling_reserve
+
+set_option maxHeartbeats 9500000 in
+/-- Use the frozen sampling and physical jets at their purchased
+prices, and the signed change of the same measured grid. -/
+theorem registered_fine_reserved_comparison
+    {physical leading original changed strain : X → ChartForm X}
+    {O Z : Set X} {z : X} {N k : ℕ} {δ h eps : ℝ} {width : Pos}
+    (op : IsOpen O) (mem : z ∈ O) (hz : z ∈ Z) (hp : 0<h) (small : eps≤1/4)
+    (eq : (width:ℝ)=δ) (hk : k ≤ N) (u v : X)
+    (first : Nonempty (QuarticComponentJet (fun y => (physical y-original y) u v) z k δ
+      ((2*eps*h^(9/8:ℝ))*(‖u‖*‖v‖))))
+    (second : Nonempty (QuarticComponentJet (fun y => (leading y-physical y) u v) z k δ
+      ((eps*h^(9/8:ℝ))*(‖u‖*‖v‖))))
+    (third : ForcingJet N width O Z (changed-original+strain) (h^(9/8:ℝ))) :
+    Nonempty (QuarticComponentJet (fun y => (leading y-changed y-strain y) u v) z k δ
+      ((2*h^(9/8:ℝ))*(‖u‖*‖v‖))) := by
+  subst δ
+  have sub : ({z} : Set X) ⊆ O := singleton_subset_iff.mpr mem
+  have point : ForcingJet N width O {z} (changed-original+strain) (h^(9/8:ℝ)) :=
+    ⟨third.smooth,third.budget.1,third.budget.2.1,by
+      intro l hl y hy
+      rw [mem_singleton_iff.mp hy]
+      exact third.budget.2.2 l hl z hz⟩
+  have neg := ForcingJet.neg op sub (ForcingJet.bilinear_component op sub point u v)
+  have last : Nonempty (QuarticComponentJet (fun y => -((changed-original+strain) y u v))
+      z k width (h^(9/8:ℝ)*(‖u‖*‖v‖))) := by
+    refine ⟨⟨O,op,mem,(neg.smooth z mem).of_le (by simp),?_⟩⟩
+    rw [iteratedFDerivWithin_of_isOpen k op mem]
+    exact neg.budget.2.2 k hk z (mem_singleton _)
+  have same : (fun y => (leading y-changed y-strain y) u v) =
+      ((fun y => (physical y-original y) u v)+(fun y => (leading y-physical y) u v)+
+        (fun y => -((changed-original+strain) y u v))) := by
+    funext y
+    simp only [Pi.sub_apply,Pi.add_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply]
+    ring
+  rw [same]
+  refine registered_two_components width.property.le
+    (registered_two_components width.property.le first second le_rfl) last ?_
+  rw [← add_mul,← add_mul]
+  apply mul_le_mul_of_nonneg_right _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  have fraction : 2*eps+eps+1 ≤ 2 := by linarith only [small]
+  simpa only [add_mul,one_mul] using
+    mul_le_mul_of_nonneg_right fraction (Real.rpow_nonneg hp.le (9/8:ℝ))
+
+#print axioms registered_fine_reserved_comparison
+
+/-- The same two-unit witness also fulfils the published three-unit
+comparison when a caller only needs the original conclusion. -/
+theorem registered_fine_reserved_relax {f : X → ℝ} {u v z : X} {k : ℕ} {δ h : ℝ}
+    (hp : 0 < h) (paid : Nonempty (QuarticComponentJet f z k δ
+      ((2*h^(9/8:ℝ))*(‖u‖*‖v‖)))) :
+    Nonempty (QuarticComponentJet f z k δ ((3*h^(9/8:ℝ))*(‖u‖*‖v‖))) := by
+  obtain ⟨p⟩ := paid
+  exact ⟨⟨p.window,p.isOpen,p.mem,p.reg,p.bound.trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ) ≤ 3)
+      (Real.rpow_nonneg hp.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)))⟩⟩
+
+#print axioms registered_fine_reserved_relax
+
+private theorem registered_reserved_pair_read (site : Site) (P Q : QuarticMeanField n M)
+    (e : OpenPartialHomeomorph M X) (y u v : X) :
+    chartTensorField e (linearStrain (I:=IM) site.σ site.reference (P.field+Q.field)) y u v =
+      chartTensorField e (linearStrain (I:=IM) site.σ site.reference P.field) y u v +
+        chartTensorField e (linearStrain (I:=IM) site.σ site.reference Q.field) y u v := by
+  let W := fun i : Fin 2 => if i=0 then P else Q
+  have eq : (∑ i,(W i).field) = P.field+Q.field := by rw [Fin.sum_univ_two] <;> rfl
+  have read := (finite_normal_mean_strain Finset.univ W site.reference site.σ).2 (e.symm y)
+    (inverseChartTangent e y u) (inverseChartTangent e y v)
+  rw [eq,Fin.sum_univ_two] at read
+  exact read
+
+set_option maxHeartbeats 78000000 in
+/-- Keep the identical paired spatial sources and elected positions.
+The intermediate scalar is the actual formal reading. Its comparison
+cost is zero, and the remaining jet uses the two-unit estimate. -/
+theorem ReachedGaussianPartition.registered_elected_mean_two
+    {site : Site} {owner : M → L} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
+      (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R)
+    {q : ℕ} {Idx F : Type*} [DecidableEq L] [Fintype Idx] [DecidableEq Idx]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ F)
+    (phase : Letter → M → ℝ) (wave : Letter → ℝ) (stage m order : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (loss : (raw.mean 0).loss = 0) (P Q : QuarticMeanField n M)
+    {c : ℕ} (means : Fin c → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q:=q) tensor dual basis site phase wave stage m rates raw
+      (0:Fin 2).castSucc c means 0)
+    (assembled : (finiteNormalMean Finset.univ means).field = P.field+Q.field) :
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc
+    ∀ (step : Pos)
+      (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+        OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+      (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+        GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let params := pricedGridParameters (κ:=Letter) (q:=q) tensor dual basis site.atlas win stage m rates raw
+    site.exponent = blockExponent stage + 2*params.β →
+    ((N+3:ℕ):ℝ≥0)*(raw.mean 0).coefficient ≤ raw.meanMovement 0 →
+    (raw.meanMovement 0:ℝ)*site.amplitude^(1/40:ℝ) ≤ 3 →
+    (∀ o : L, let e := site.chart o
+      let changed := chartTensorField e (E₀.registeredGridTensor R order step atoms prim).val
+      let leading := chartTensorField e site.demand.val - chartTensorField e
+        (linearStrain (I:=IM) site.σ site.reference P.field)
+      let strain := chartTensorField e (linearStrain (I:=IM) site.σ site.reference Q.field)
+      ∀ z ∈ site.obs o, ∀ k ≤ N, ∀ u v : X,
+        Nonempty (QuarticComponentJet (fun y => (leading y-changed y-strain y) u v)
+          z k site.δ ((2*site.amplitude^(9/8:ℝ))*(‖u‖*‖v‖)))) →
+    ∀ waves : (Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))),
+      Fin (atoms j.1 j.2).count) → ℝ,
+    let U : Weight := ⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    ∀ (installedPhase : Letter → M → ℝ) (installedWave : Letter → ℝ),
+    Nonempty (MaterialGridMeanData (q:=q) tensor dual basis site installedPhase installedWave stage m rates
+      (registeredFirstMeanShare (registeredFirstMovement raw) 2) U U U (0:Fin 2).castSucc) := by
+  intro N step atoms prim win params width movement gate components waves U installedPhase installedWave
+  let T := site.withMaterialPhases installedPhase installedWave
+  have sameSources : SpatialNormalMeanSources (q:=q) tensor dual basis site installedPhase installedWave
+      stage m rates raw (0:Fin 2).castSucc c means 0 :=
+    ⟨source.owner,source.rank,source.chart,source.body,source.support,source.kernel,
+      source.germ,source.source,source.price⟩
+  refine registered_first_mean_purchased_share (q:=q) U means sameSources 2 0 2
+    (by norm_num) width loss movement gate ?_
+  intro o z hz k hk u v
+  let e := site.chart o
+  let f := (mixedChartLift T U U U (0:Fin 2).castSucc).formalMean o (T.chart o) u v
+  refine ⟨f,?_,?_⟩
+  · have eq : (fun y => f y-f y) = (fun _ : X => (0:ℝ)) := funext fun _ => sub_self _
+    change Nonempty (QuarticComponentJet (fun y => f y-f y) z k site.δ
+      ((0*site.amplitude^(9/8:ℝ))*(‖u‖*‖v‖)))
+    rw [eq,zero_mul,zero_mul]
+    refine ⟨⟨univ,isOpen_univ,mem_univ _,contDiffWithinAt_const,?_⟩⟩
+    rw [iteratedFDerivWithin_of_isOpen k isOpen_univ (mem_univ z)]
+    cases k with
+    | zero => simp [norm_iteratedFDeriv_zero]
+    | succ l => rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0:ℝ),Pi.zero_apply,norm_zero,mul_zero]
+  · obtain ⟨orig⟩ := components o z hz k hk u v
+    let given := fun y => (chartTensorField e site.demand.val y-chartTensorField e
+      (linearStrain (I:=IM) site.σ site.reference P.field) y-
+      chartTensorField e (E₀.registeredGridTensor R order step atoms prim).val y-
+      chartTensorField e (linearStrain (I:=IM) site.σ site.reference Q.field) y) u v
+    let actual := fun y => f y - quarticPacketComponent e u v
+      (linearStrain (I:=IM) site.slope site.G (finiteNormalMean Finset.univ means).field) y
+    have target : z ∈ e.target :=
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ hz
+    let O := orig.window ∩ e.target
+    have op : IsOpen O := orig.isOpen.inter e.open_target
+    have here : z ∈ O := ⟨orig.mem,target⟩
+    have same : EqOn actual given O := by
+      intro y hy
+      have val : quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
+          (finiteNormalMean Finset.univ means).field) y =
+          chartTensorField e (linearStrain (I:=IM) site.σ site.reference
+            (finiteNormalMean Finset.univ means).field) y u v :=
+        congrArg (fun A : ChartForm X => A u v)
+          (mixed_divided_strain_observer site (finiteNormalMean Finset.univ means) e
+            (nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale) hy.2)
+      have diag : U.observedGram U (T.phase o) (T.wavelength o) e y u v =
+          chartTensorField e (E₀.registeredGridTensor R order step atoms prim).val y u v := by
+        rw [E₀.registered_grid_tensor_chart R order step atoms prim e]
+        simpa only [Fintype.sum_sigma,Fin.sum_univ_one,ContinuousLinearMap.sum_apply] using
+          originalLatticeWeight_registered_zero
+            (I₁:=Σ i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+            (angle:=fun j=>(R j.1.val).packet.commonBody)
+            (law₁:=fun j=>(E₀.gaussian R order j.1).law₀) (points:=fun _=>1)
+            (fun j=>atoms j.1 j.2) (fun j _=>prim j.1 j.2) (fun a=>waves ⟨a.1,a.2.2⟩)
+            (T.phase o) (T.wavelength o) e y u v
+      have read : f y = quarticPacketComponent e u v site.demand.val y -
+          U.observedGram U (T.phase o) (T.wavelength o) e y u v := rfl
+      dsimp only [actual,given,ContinuousLinearMap.sub_apply]
+      rw [read,diag,val,assembled,registered_reserved_pair_read site P Q e y u v]
+      change quarticPacketComponent e u v site.demand.val y - _ - _ =
+        quarticPacketComponent e u v site.demand.val y - _ - _ - _
+      ring
+    change Nonempty (QuarticComponentJet actual z k site.δ _)
+    refine ⟨⟨O,op,here,?_,?_⟩⟩
+    · exact (orig.reg.mono (show O ⊆ orig.window from inter_subset_left)).congr_of_mem
+        (fun _ hy => same hy) here
+    · rw [same.iteratedFDerivWithin (𝕜:=ℝ) k here]
+      exact orig.restrict_bound op here
+
+#print axioms ReachedGaussianPartition.registered_elected_mean_two
+
+
+set_option maxHeartbeats 20000000 in
+/-- Forget a reservation at an unchanged first-stage receiver. -/
+theorem registered_first_mean_forget_share
+    [DecidableEq L] {q : ℕ} {J F : Type*} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {β : Module.Basis J ℝ (StrongDual ℝ X)}
+    {basis : Module.Basis J ℝ F} {site : Site} {phase : Letter → M → ℝ} {wave : Letter → ℝ}
+    {r m : ℕ} {rates : Fin 3 → MixedInverseRates} {raw : NativeGridSeedCosts}
+    {U V Z : Weight} {portion : ℝ≥0} (budget : (portion:ℝ) ≤ (raw.meanError 0:ℝ))
+    (paid : Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates
+      (registeredFirstMeanShare raw portion) U V Z (0:Fin 2).castSucc)) :
+    Nonempty (MaterialGridMeanData (q:=q) j β basis site phase wave r m rates raw
+      U V Z (0:Fin 2).castSucc) := by
+  obtain ⟨old⟩ := paid
+  refine ⟨⟨old.count,old.summands,old.value,old.error,old.movement,old.remaining,old.paidPosition,?_,?_⟩⟩
+  · intro a z hz k hk
+    refine (old.paidError a z hz k hk).trans (mul_le_mul_of_nonneg_right ?_
+      (Real.rpow_nonneg site.positive.le _))
+    change ((registeredFirstMeanShare raw portion).meanError 0:ℝ) ≤ (raw.meanError 0:ℝ)
+    simpa only [registeredFirstMeanShare,if_pos rfl] using budget
+  · intro l hl a z hz
+    obtain ⟨fees,pay,reg⟩ := old.jets l hl a z hz
+    refine ⟨fees,?_,reg⟩
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := fun K => pricedGridParameters (κ:=Letter) (q:=q) j β basis site.atlas win r m rates K
+    have fixed : par (registeredFirstMeanShare raw portion) = par raw :=
+      registered_first_share_parameters (q:=q) j β basis site r m rates raw portion
+    change (raw.mean l).Pays site.amplitude site.δ ((par raw).β+(par raw).η) (l.val+1) (∑ i,fees i)
+    rw [← fixed]
+    exact pay
+
+#print axioms registered_first_mean_forget_share
+
+end RegisteredFirstReserve
+
+section RegisteredHalfMovement
+
+open GlobalEmbedding.Upgrade
+
+/-- Lower the derivative order of the actual positions, without any
+monotonicity requirement on the separately selected chart prices. -/
+theorem registered_real_position_sum_mono (site : Site) (W : Weight)
+    {m k : ℕ} (le : m ≤ k) (o : L) (z : X) :
+    (∑ a, registeredPrimaryPositionPrice site W m o z a) ≤
+      ∑ a, registeredPrimaryPositionPrice site W k o z a := by
+  apply Finset.sum_le_sum
+  intro a _
+  exact (registered_primary_position_price_le site W m o z a _).mpr
+    (((registered_primary_position_price_le site W k o z a _).mp le_rfl).lower_order
+      (Nat.add_le_add_right le 2))
+
+/-- The actual live tag count uses at most half the quoted count.
+The factor two in the paid mass gives a second independent saving.
+The sheet fee is used with its original sign under the square root. -/
+theorem registered_grid_position_quarter (hn : 0<n) (C sheets slots p : ℕ)
+    (mass sheet : ℝ≥0) (fees : ℕ → ℝ × ℝ) :
+    let tags := physicalMaterialOverlap (n:=n) M L*sheets*slots
+    let count := registeredCoarseCount n C M L sheets*slots
+    let cap : ℝ≥0 := ⟨2*Real.sqrt (mass:ℝ),by positivity⟩
+    let intensity : ℝ≥0 := ⟨Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 fees),
+      Real.sqrt_nonneg _⟩
+    4*spatialPrimaryTotalPrice n tags 1 2 (registeredStrainRadius mass sheet p fees) ≤
+      spatialPrimaryTotalPrice n count 1 2 (cap*intensity) := by
+  intro tags count cap intensity
+  have factor : 2 ≤ (2:ℕ)^n := by
+    simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < (2:ℕ)) (show 1 ≤ n from hn)
+  have cover : 2*(physicalMaterialOverlap (n:=n) M L*sheets) ≤ registeredCoarseCount n C M L sheets :=
+    (Nat.mul_le_mul_right _ factor).trans
+      ((registeredReturnCount_bounds n M L sheets).1.trans (Nat.le_add_right _ _))
+  have number : 2*tags ≤ count := by
+    dsimp only [tags,count]
+    rw [← Nat.mul_assoc]
+    exact Nat.mul_le_mul_right _ cover
+  have size : 2*(tags:ℝ) ≤ (count:ℝ) := by exact_mod_cast number
+  let radius := registeredStrainRadius mass sheet p fees
+  have twice : ((cap*intensity:ℝ≥0):ℝ) = 2*(radius:ℝ) := by
+    rw [NNReal.coe_mul]
+    change 2*Real.sqrt (mass:ℝ)*Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 fees) =
+      2*Real.sqrt ((mass:ℝ)*((sheet:ℝ)*physicalDensityPolynomialFee p 0 fees))
+    rw [Real.sqrt_mul mass.property,mul_assoc]
+  change 4*spatialPrimaryTotalPrice n tags 1 2 radius ≤ _
+  unfold spatialPrimaryTotalPrice
+  rw [twice]
+  have both := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right size (by positivity : 0 ≤ (2*((2:ℝ≥0):ℝ)+5)^n))
+      (Real.sqrt_nonneg (↑(1:ℕ):ℝ))) (by positivity : 0 ≤ 2*(radius:ℝ))
+  refine le_trans ?_ both
+  exact le_of_eq (by ring)
+
+#print axioms registered_real_position_sum_mono
+#print axioms registered_grid_position_quarter
+
+/-- Spend the position component of the existing failed-state receipt.
+The gain of the true reweighted real positions is at most sqrt 2. -/
+theorem registered_grid_position_discount {a loss live booked price : ℝ}
+    (hp : 0 < a) (ha : a ≤ 1) (reserve : loss ≤ 1/160)
+    (nn : 0 ≤ live) (pn : 0 ≤ price)
+    (quarter : 4*live ≤ booked) (paid : booked*price*a^(3/160:ℝ) ≤ 1) :
+    live*(Real.sqrt 2*|price|)*a^(-loss) ≤
+      (Real.sqrt (1/2:ℝ)/2)*a^(-1/40:ℝ) := by
+  have gain : Real.sqrt 2 = 2*Real.sqrt (1/2:ℝ) := by
+    apply (sq_eq_sq₀ (Real.sqrt_nonneg 2) (by positivity : 0 ≤ 2*Real.sqrt (1/2:ℝ))).mp
+    rw [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),mul_pow,
+      Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 1/2)] <;> norm_num
+  have bill : 4*live*price*a^(3/160:ℝ) ≤ 1 :=
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right quarter pn)
+      (Real.rpow_nonneg hp.le _)).trans paid
+  have first : live*(Real.sqrt 2*|price|)*a^(3/160:ℝ) ≤ Real.sqrt (1/2:ℝ)/2 := by
+    rw [abs_of_nonneg pn,gain]
     calc
-      _ = ∑ t : Fin 2, (((U t).occupiedModes B).card:ℝ) := by
-        simp only [pool,Finset.card_sigma,Nat.cast_sum]
-      _ ≤ ∑ _t : Fin 2, (rate.coefficient:ℝ)*h^(-(rate.loss:ℝ)*β) :=
-        Finset.sum_le_sum (fun t _ => paid t)
-      _ = (rate.coefficient:ℝ)*(2*h^(-(rate.loss:ℝ)*β)) := by rw [Fin.sum_univ_two]; ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left cap rate.coefficient.property
-  · exact (W.occupiedLetters_bound ord B).trans (by simpa only [mul_one] using count)
+      _ = (Real.sqrt (1/2:ℝ)/2)*(4*live*price*a^(3/160:ℝ)) := by ring
+      _ ≤ _ := mul_le_of_le_one_right (by positivity) bill
+  have width : a^(-loss) ≤ a^(3/160:ℝ)*a^(-1/40:ℝ) := by
+    rw [← Real.rpow_add hp]
+    exact Real.rpow_le_rpow_of_exponent_ge hp ha (by linarith only [reserve])
+  refine le_trans (mul_le_mul_of_nonneg_left width (by positivity)) ?_
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right first (Real.rpow_nonneg hp.le _)
 
-#print axioms registered_double_paid
-#print axioms registered_cover_at_single_count
-#print axioms registered_band_occupancy
+#print axioms registered_grid_position_discount
 
+set_option maxHeartbeats 20000000 in
+/-- At the exact quoted order the nonnegative real tariff and its
+nonnegative-real storage coincide, including the frequency charge. -/
+theorem registered_grid_position_tariff (site : Site) (rate value K α : ℝ)
+    (positive : 0 < rate) (hv : 0 ≤ value) (hx : 0 < K) (ha : 0 < α) (N : ℕ) :
+    let profile := registeredReturnTariff N
+      (registeredNodeSignalPrice site rate value positive (N+1)) value (K/α)
+    let native := packetTransitionPrice (site.transition N) N * spatialPrimaryNativePrice N value profile
+    0 ≤ native ∧ packetTransitionPrice (site.transition N) N *
+        spatialPrimaryNativePrice N value.toNNReal profile.toNNReal = native := by
+  intro profile native
+  have tr : 0 ≤ site.transition N := zero_le_one.trans
+    (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).1
+  have tp : 0 ≤ packetTransitionPrice (site.transition N) N := by
+    unfold packetTransitionPrice
+    positivity
+  have ap : 0 < materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1) := by
+    let transition := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart
+      site.window (fun i => (site.closed i).isCompact) site.inside (N+1)
+    exact (quantitative_material_amplitude_observer_prices (n:=n) (M:=M) (N+1)
+      (physicalMaterialOverlap (n:=n) M L) transition.choose transition.choose_spec.1).choose_spec.1
+  have signal : 0 ≤ registeredNodeSignalPrice site rate value positive (N+1) :=
+    mul_nonneg (mul_nonneg (by positivity : 0 ≤ (2:ℝ)^(N+1)) ap.le)
+      ((groundParameterMenu n rate value positive).positionPrice (N+1)).property
+  have pn : 0 ≤ profile := by
+    have each := mul_nonneg
+      (mul_nonneg (by positivity : 0 ≤ (2:ℝ)^(N+1)) signal)
+      (by positivity : 0 ≤ value+K/α+value*(K/α)*2)
+    exact add_nonneg each each
+  refine ⟨mul_nonneg tp (by unfold spatialPrimaryNativePrice; positivity),?_⟩
+  rw [Real.coe_toNNReal _ hv,Real.coe_toNNReal _ pn] <;> rfl
 
-private theorem registered_join_positions (q:ℕ) (field:GlobalSamplingPrimary (Fin q) n M) :
-    (fixedLabelCells q).positions (primaryAtomicLaw (fun _:Fin q=>(1:ℝ))) id field=field:=by
-  have one:(fixedLabelCells q).weight (primaryAtomicLaw (fun _:Fin q=>(1:ℝ)))=(fun _=>1):=
-    funext fun j=>primaryAtomicLaw_cell_weight (fun _:Fin q=>(1:ℝ)) (fun _=>zero_le_one) j
-  cases field with
-  | mk re im sre sim =>
-    simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,GlobalSamplingPrimary.reweight,
-      one,id_eq,Real.sqrt_one,one_smul]
+#print axioms registered_grid_position_tariff
 
-private theorem registered_atomic_weight_diagonal (W : QuarticWeight n M)
-    (zero : W.mean = 0)
-    (smooth : ∀ j, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (W.imagField j))
-    (φ : Letter → Model → ℝ) (wave : Letter → ℝ) (e : OpenPartialHomeomorph M Model) (z u v : Model) :
-    let T : Weight := ⟨W,sampledPrimaryLabel⟩
-    let flat : GlobalSamplingPrimary (Fin W.count) n M := ⟨W.realField,W.imagField,W.realSmooth,smooth⟩
-    T.observedGram T φ wave e z u v = ∑ l, flat.chartMean e l z u v := by
-  cases W with
-  | mk count mean re im regular reSmooth waveAt =>
-    change mean = 0 at zero
-    subst mean
-    intro T flat
-    let cells := fixedLabelCells count
-    let law := primaryAtomicLaw (fun _ : Fin count => (1:ℝ))
-    have same : cells.positions law id flat = flat := registered_join_positions count flat
-    have packed : cells.weightField law id flat waveAt = T.weight := by
-      unfold MeanSamplingCells.weightField
-      rw [same]
-      <;> rfl
-    have receipt := sampled_registered_zero_coefficient cells law id flat waveAt φ wave e z u v
-    dsimp only at receipt
-    rw [packed,same] at receipt
-    exact receipt
+set_option maxHeartbeats 32000000 in
+/-- Use the first conclusion of registered_grid_strain at H-2, where
+H is the order in PaidFailure. Lower the measured field, keeping all
+thresholds and prices exactly as installed. -/
+theorem registered_grid_position_half_band
+    (site : Site) (W : Weight) {stage : ℕ} (P : PhysicalFeedbackParameters n stage)
+    (hn : 0<n) (m C sheets slots p : ℕ) (mass sheet : ℝ≥0) (fees : ℕ → ℝ × ℝ)
+    (rate value K α : ℝ) (positive : 0 < rate) (hv : 0 ≤ value) (hx : 0 < K) (ha : 0 < α) :
+    let N := quarticFeedbackOrder m (nativeGridFeedbackDepth n stage)
+    let tags := physicalMaterialOverlap (n:=n) M L*sheets*slots
+    let count := registeredCoarseCount n C M L sheets*slots
+    let cap : ℝ≥0 := ⟨2*Real.sqrt (mass:ℝ),by positivity⟩
+    let intensity : ℝ≥0 := ⟨Real.sqrt ((sheet:ℝ)*physicalDensityPolynomialFee p 0 fees),
+      Real.sqrt_nonneg _⟩
+    let profile := fun j => registeredReturnTariff j
+      (registeredNodeSignalPrice site rate value positive (j+1)) value (K/α)
+    let native := fun j => packetTransitionPrice (site.transition j) j *
+      spatialPrimaryNativePrice j value (profile j)
+    let total := spatialPrimaryTotalPrice n tags 1 2 (registeredStrainRadius mass sheet p fees)
+    let quoted := spatialPrimaryTotalPrice n count 1 2 (cap*intensity)
+    spatialPrimaryLoss n P.β P.β ≤ 1/160 →
+    quoted * (packetTransitionPrice (site.transition N) N *
+      spatialPrimaryNativePrice N value.toNNReal (profile N).toNNReal) * site.amplitude^(3/160:ℝ) ≤ 1 →
+    (∀ j o z, z ∈ site.obs o →
+      (∑ a, registeredPrimaryPositionPrice site W j o z a) ≤
+        total*(Real.sqrt 2*|native (j+2)|)*site.amplitude^(-spatialPrimaryLoss n P.β P.β)) →
+    ∀ o z, z ∈ site.obs o → (∑ a, registeredPrimaryPositionPrice site W m o z a) ≤
+        (Real.sqrt (1/2:ℝ)/2)*site.amplitude^(-1/40:ℝ) := by
+  intro N tags count cap intensity profile native total quoted reserve paid measured o z hz
+  have high : m+2 ≤ N := by
+    dsimp only [N,quarticFeedbackOrder]
+    omega
+  have bill := measured (N-2) o z hz
+  rw [show N-2+2=N by omega] at bill
+  have cut : 4*total ≤ quoted :=
+    registered_grid_position_quarter (M:=M) (L:=L) hn C sheets slots p mass sheet fees
+  have nn : 0 ≤ total := by
+    unfold total spatialPrimaryTotalPrice
+    positivity
+  obtain ⟨pn,same⟩ := registered_grid_position_tariff site rate value K α positive hv hx ha N
+  change packetTransitionPrice (site.transition N) N *
+    spatialPrimaryNativePrice N value.toNNReal (profile N).toNNReal = native N at same
+  rw [same] at paid
+  exact (registered_real_position_sum_mono site W (show m ≤ N-2 by omega) o z).trans
+    (bill.trans (registered_grid_position_discount site.positive site.small reserve nn pn cut paid))
 
-/-- The two actual energy diagonals add exactly. Thus a proposed joint
-target must pay their sum, including the second band's contribution. -/
-theorem registered_joined_diagonal (U : Fin 2 → Weight)
-    (zero : ∀ t, (U t).weight.mean = 0)
-    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
-    (named : ∀ t, (U t).label = sampledPrimaryLabel)
-    (φ : Letter → Model → ℝ) (wave : Letter → ℝ)
-    (e : OpenPartialHomeomorph M Model) (z u v : Model) :
-    let W := registered_band_weight U
-    W.observedGram W φ wave e z u v = ∑ t, (U t).observedGram (U t) φ wave e z u v := by
-  intro W
-  let I := Σ t : Fin 2, Fin (U t).weight.count
-  let read : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
-  have mean : W.weight.mean = 0 := by
-    change (U 0).weight.mean + (U 1).weight.mean = 0
-    rw [zero,zero,add_zero]
-  let flat := fun t => (⟨(U t).weight.realField,(U t).weight.imagField,(U t).weight.realSmooth,smooth t⟩ :
-    GlobalSamplingPrimary (Fin (U t).weight.count) n M)
-  let term := fun p : I => (flat p.1).chartMean e p.2 z u v
-  calc
-    _ = ∑ l, term (read l) := registered_atomic_weight_diagonal W.weight mean
-      (fun a => smooth (read a).1 (read a).2) φ wave e z u v
-    _ = ∑ p : I, term p := read.sum_comp term
-    _ = _ := by
-      unfold I
-      rw [Fintype.sum_sigma]
-      apply Finset.sum_congr rfl
-      intro t _
-      have key : (⟨(U t).weight,sampledPrimaryLabel⟩ : Weight) = U t := by rw [← named t]
-      have receipt := registered_atomic_weight_diagonal (U t).weight (zero t) (smooth t) φ wave e z u v
-      dsimp only at receipt
-      rw [key] at receipt
-      exact receipt.symm
+#print axioms registered_grid_position_half_band
 
-#print axioms registered_joined_diagonal
-
-/-- Uniform reweighting changes the energy of a primary by exactly the
-prescribed factor on every chart, with the original labels and wavelengths. -/
-theorem registered_rescaled_diagonal (W : Weight)
-    (zero : W.weight.mean = 0)
-    (smooth : ∀ l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (W.weight.imagField l))
-    (named : W.label = sampledPrimaryLabel) (s : ℝ) (hs : 0 ≤ s)
-    (φ : Letter → Model → ℝ) (wave : Letter → ℝ)
-    (e : OpenPartialHomeomorph M Model) (z u v : Model) :
-    let A := W.rescaledModes (fun _ => Real.sqrt s)
-    A.observedGram A φ wave e z u v = s * W.observedGram W φ wave e z u v := by
-  intro A
-  let flat : GlobalSamplingPrimary (Fin W.weight.count) n M :=
-    ⟨W.weight.realField,W.weight.imagField,W.weight.realSmooth,smooth⟩
-  let mass := fun _ : Fin W.weight.count => s
-  have old : W.observedGram W φ wave e z u v = ∑ i, flat.chartMean e i z u v := by
-    have eq := registered_atomic_weight_diagonal W.weight zero smooth φ wave e z u v
-    dsimp only at eq
-    have tag : (⟨W.weight,sampledPrimaryLabel⟩ : Weight) = W := by rw [← named]
-    rw [tag] at eq
-    exact eq
-  have newTag : (⟨A.weight,sampledPrimaryLabel⟩ : Weight) = A := by
-    have tag : A.label = sampledPrimaryLabel := named
-    rw [← tag]
-  have priced := registered_atomic_weight_diagonal A.weight rfl
-    (flat.reweight mass).imagSmooth φ wave e z u v
-  dsimp only at priced
-  rw [newTag] at priced
-  calc
-    _ = ∑ i, (flat.reweight mass).chartMean e i z u v := priced
-    _ = _ := by
-      rw [old, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      exact congrArg (fun T : ChartForm Model => T u v)
-        (flat.chartMean_reweight mass (fun _ => hs) e i z)
-
-/-- Both bands see the entire demand. Half of each energy therefore
-retains exactly one demand, with no restriction on the later weights. -/
-theorem registered_half_band_mean (U : Fin 2 → Weight)
-    (zero : ∀ t, (U t).weight.mean = 0)
-    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
-    (named : ∀ t, (U t).label = sampledPrimaryLabel)
-    (installed : Site) (V Z : Weight) (b : L) (u v z : Model) :
-    let A := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let read := fun T : Weight =>
-      (mixedChartLift installed T V Z (0:Fin 2).castSucc).formalMean b (installed.chart b) u v z
-    read A = (1/2:ℝ) * ∑ t, read (U t) := by
-  intro A read
-  let W := registered_band_weight U
-  let I := Σ t : Fin 2, Fin (U t).weight.count
-  let atSlot : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
-  have sumZero : W.weight.mean = 0 := by
-    change (U 0).weight.mean + (U 1).weight.mean = 0
-    rw [zero,zero,add_zero]
-  let gram := fun T : Weight => T.observedGram T (installed.phase b)
-    (installed.wavelength b) (installed.chart b) z u v
-  have scaled : gram A = (1/2:ℝ) * gram W :=
-    registered_rescaled_diagonal W sumZero (fun i => smooth (atSlot i).1 (atSlot i).2)
-      rfl _ (by norm_num) _ _ _ _ _ _
-  have joined : gram W = ∑ t, gram (U t) :=
-    registered_joined_diagonal U zero smooth named _ _ _ _ _ _
-  let demand := quarticPacketComponent (installed.chart b) u v installed.demand.val z
-  have extract (T : Weight) : read T = demand - gram T := rfl
-  rw [Fin.sum_univ_two, extract, extract, extract, scaled, joined, Fin.sum_univ_two]
-  ring
-
-#print axioms registered_rescaled_diagonal
-#print axioms registered_half_band_mean
-
-set_option maxHeartbeats 4100000 in
-/-- The minimal position charge scales exactly. The reverse inequality
-uses the same native chart on the rescaled field. -/
-private theorem registered_rescaled_position_price
-    (site : Site) (U : Weight) (b : Fin U.weight.count → ℝ)
-    (m : ℕ) (o : L) (z : X) (hz : z ∈ site.obs o)
-    (j : Fin U.weight.count) (pos : 0 < b j) :
-    registeredPrimaryPositionPrice site (U.rescaledModes b) m o z j =
-      b j * registeredPrimaryPositionPrice site U m o z j := by
-  let W := U.rescaledModes b
-  have atlas : site.chart o ∈ IsManifold.maximalAtlas IM ∞ M :=
-    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
-  have inside : z ∈ (site.chart o).target :=
-    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale hz
-  have scale : W.weight.realField j = b j • U.weight.realField j := rfl
-  apply le_antisymm
-  · apply (registered_primary_position_price_le site W m o z j _).mpr
-    rw [scale]
-    exact nativePacketBound_nonnegative_smul (U.weight.realSmooth j) atlas inside pos.le
-      ((registered_primary_position_price_le site U m o z j _).mp le_rfl)
-  have back := nativePacketBound_nonnegative_smul (W.weight.realSmooth j) atlas inside
-    (inv_nonneg.mpr pos.le) ((registered_primary_position_price_le site W m o z j _).mp le_rfl)
-  rw [scale,inv_smul_smul₀ pos.ne'] at back
-  have bound := mul_le_mul_of_nonneg_left
-    ((registered_primary_position_price_le site U m o z j _).mpr back) pos.le
-  rw [← mul_assoc,mul_inv_cancel₀ pos.ne',one_mul] at bound
-  exact bound
-
-/-- The joined alphabet is indexed by the disjoint union even if one or
-both bands have no modes. Rescaling preserves the assigned names. -/
-theorem registered_joined_position_layout (U : Fin 2 → Weight) :
-    let W₀ := registered_band_weight U
-    let W := W₀.rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    W.weight.count = (U 0).weight.count + (U 1).weight.count ∧
-    W.label = W₀.label ∧ W.weight.wavelength = W₀.weight.wavelength ∧
-    ∀ j, W.label j = Finsupp.single (Sum.inl j.val) 1 := by
-  intro W₀ W
-  refine ⟨?_,rfl,rfl,fun _ => rfl⟩
-  change Fintype.card (Σ t : Fin 2, Fin (U t).weight.count) = _
-  simp only [Fintype.card_sigma,Fintype.card_fin,Fin.sum_univ_two]
-
-set_option maxHeartbeats 6500000 in
-/-- Evaluate the actual installed movement table after the two-band
-enumeration. The square root factor is applied once per position. -/
-theorem registered_joined_position_eq
-    (site : Site) (U : Fin 2 → Weight)
-    (phase : (ℕ⊕ℕ) → M → ℝ) (waves : (ℕ⊕ℕ) → ℝ)
-    (m : ℕ) (o : L) (z : X) (hz : z ∈ site.obs o) :
-    let W₀ := registered_band_weight U
-    let W := W₀.rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let installed := site.withMaterialPhases phase waves
-    (∑ j, registeredPrimaryPositionPrice installed W m o z j) =
-      Real.sqrt (1/2:ℝ) * ∑ t, ∑ a, registeredPrimaryPositionPrice site (U t) m o z a := by
-  intro W₀ W installed
-  let I := Σ t : Fin 2, Fin (U t).weight.count
-  let decode : Fin W.weight.count ≃ I := (Fintype.equivFin I).symm
-  let fee := fun q : I => registeredPrimaryPositionPrice site (U q.1) m o z q.2
-  have pos : 0 < Real.sqrt (1/2:ℝ) := Real.sqrt_pos.mpr (by norm_num)
-  calc
-    _ = ∑ j : Fin W.weight.count, Real.sqrt (1/2:ℝ) * fee (decode j) := by
-      apply Finset.sum_congr rfl
-      intro j _
-      exact registered_rescaled_position_price site W₀ (fun _ => Real.sqrt (1/2:ℝ))
-        m o z hz j pos
-    _ = Real.sqrt (1/2:ℝ) * ∑ q : I, fee q := by rw [← Finset.mul_sum,decode.sum_comp fee]
-    _ = _ := by
-      dsimp only [I,fee]
-      rw [Fintype.sum_sigma]
-
-/-- Direct form for the unnormalized costs in the first conclusion of
-`RegisteredFailedStage.registered_grid_strain`. -/
-theorem registered_joined_position_sum_le
-    (site : Site) (U : Fin 2 → Weight)
-    (phase : (ℕ⊕ℕ) → M → ℝ) (waves : (ℕ⊕ℕ) → ℝ)
-    (m : ℕ) (cap : Fin 2 → ℝ)
-    (paid : ∀ t o z, z ∈ site.obs o →
-      (∑ a, registeredPrimaryPositionPrice site (U t) m o z a) ≤ cap t) :
-    let W := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let installed := site.withMaterialPhases phase waves
-    ∀ o z, z ∈ installed.obs o →
-      (∑ j, registeredPrimaryPositionPrice installed W m o z j) ≤
-        Real.sqrt (1/2:ℝ) * ∑ t, cap t := by
-  intro W installed o z hz
-  exact (registered_joined_position_eq site U phase waves m o z hz).trans_le
-    (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun t _ => paid t o z hz)) (Real.sqrt_nonneg _))
-
-/-- The normalized movement input for the actual installed aggregate,
-with the coefficient of each band kept separate. -/
-theorem registered_joined_position_le
-    (site : Site) (U : Fin 2 → Weight)
-    (phase : (ℕ⊕ℕ) → M → ℝ) (waves : (ℕ⊕ℕ) → ℝ)
-    (m : ℕ) (K : Fin 2 → ℝ)
+set_option maxHeartbeats 10000000 in
+/-- The two half-amplitude readings together spend only half the unit
+movement allowance. The other half remains for the neutral correction. -/
+theorem registered_joined_position_half (site : Site) (U : Fin 2 → Weight)
+    (phase : Letter → M → ℝ) (wave : Letter → ℝ) (m : ℕ)
     (paid : ∀ t o z, z ∈ site.obs o →
       (∑ a, registeredPrimaryPositionPrice site (U t) m o z a) ≤
-        K t * site.amplitude^(-1/40:ℝ)) :
-    let W := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let installed := site.withMaterialPhases phase waves
-    ∀ o z, z ∈ installed.obs o →
-      (∑ j, registeredPrimaryPositionPrice installed W m o z j) ≤
-        (Real.sqrt (1/2:ℝ) * ∑ t, K t) * installed.amplitude^(-1/40:ℝ) := by
-  intro W installed o z hz
-  refine (registered_joined_position_sum_le site U phase waves m
-    (fun t => K t * site.amplitude^(-1/40:ℝ)) paid o z hz).trans_eq ?_
-  change Real.sqrt (1/2:ℝ) * (∑ t, K t * site.amplitude^(-1/40:ℝ)) =
-    (Real.sqrt (1/2:ℝ) * ∑ t, K t) * site.amplitude^(-1/40:ℝ)
-  rw [← Finset.sum_mul,mul_assoc]
-
-#print axioms registered_joined_position_layout
-#print axioms registered_joined_position_eq
-#print axioms registered_joined_position_sum_le
-#print axioms registered_joined_position_le
-
-/-- The joined modes are scaled uniformly. Their unscaled mean is zero
-at the installed pair, so no mean term is lost by rescaling. -/
-theorem registered_half_band_field (U : Fin 2 → Weight)
-    (zero : (registered_band_weight U).weight.mean = 0) :
-    let W₀ := registered_band_weight U
-    let mult := fun _ : Fin W₀.weight.count => Real.sqrt (1/2:ℝ)
-    let W := W₀.rescaledModes mult
-    W.weight.field = Real.sqrt (1/2:ℝ) • ((U 0).weight.field + (U 1).weight.field) := by
-  intro W₀ mult W
-  have combined : W₀.weight.field = (U 0).weight.field + (U 1).weight.field :=
-    registered_band_weight_field U
-  have empty : W₀.weight.mean = 0 := zero
-  rw [← combined]
-  change (0 : M → CriticalEmbedding.E (criticalDim n)) + (∑ a, Real.sqrt (1/2:ℝ) • W₀.weight.realField a) =
-    Real.sqrt (1/2:ℝ) • (W₀.weight.mean + ∑ a, W₀.weight.realField a)
-  simp only [empty,zero_add,Finset.smul_sum]
-
-set_option maxHeartbeats 8500000 in
-/-- In any chart the actual linear strain scales by the square root of
-the common energy share. The two summands use the same reference. -/
-theorem registered_half_band_strain (s : Site) (U : Fin 2 → Weight)
-    (zero : (registered_band_weight U).weight.mean = 0)
-    (e : OpenPartialHomeomorph M X) (u v y : X) :
-    let W₀ := registered_band_weight U
-    let mult := fun _ : Fin W₀.weight.count => Real.sqrt (1/2:ℝ)
-    let W := W₀.rescaledModes mult
-    chartTensorField e (linearStrain (I:=IM) s.σ s.reference W.weight.field) y u v =
-      Real.sqrt (1/2:ℝ) *
-        (chartTensorField e (linearStrain (I:=IM) s.σ s.reference (U 0).weight.field) y u v +
-         chartTensorField e (linearStrain (I:=IM) s.σ s.reference (U 1).weight.field) y u v) := by
-  intro W₀ mult W
-  let P : Fin 2 → QuarticMeanField n M := fun t =>
-    ⟨(U t).weight.field,(U t).weight.meanSmooth.add
-      (contMDiff_finsetSum' (t:=Finset.univ) (f:=(U t).weight.realField)
-        (fun a _ => (U t).weight.realSmooth a))⟩
-  have total := finite_normal_mean_strain Finset.univ P s.reference s.σ
-  have smooth := total.1
-  have pieces := total.2 (e.symm y) (inverseChartTangent e y u) (inverseChartTangent e y v)
-  simp only [Fin.sum_univ_two] at smooth pieces
-  have field : W.weight.field = Real.sqrt (1/2:ℝ) • ((U 0).weight.field + (U 1).weight.field) :=
-    registered_half_band_field U zero
-  rw [field]
-  exact (CriticalEmbedding.Endpoint.primary_strain_smul s.reference
-    ((U 0).weight.field + (U 1).weight.field) smooth s.σ (Real.sqrt (1/2:ℝ)) e u v y).trans
-    (congrArg (fun a : ℝ => Real.sqrt (1/2:ℝ)*a) pieces)
-
-set_option maxHeartbeats 8500000 in
-/-- Combine both original field estimates on the given sampling set.
-The price keeps the common tangent factors outside the sum. -/
-theorem registered_half_band_strain_jet (s : Site) (U : Fin 2 → Weight)
-    (zero : (registered_band_weight U).weight.mean = 0)
-    (e : OpenPartialHomeomorph M X) (k : ℕ) (δ : Pos) (Z : Set X) (inside : Z ⊆ e.target)
-    (u v : X) (cost : Fin 2 → ℝ)
-    (paid : ∀ t, ForcingJet k δ e.target Z
-      (fun y => chartTensorField e (linearStrain (I:=IM) s.σ s.reference (U t).weight.field) y u v)
-      (cost t*(‖u‖*‖v‖))) :
-    let W₀ := registered_band_weight U
-    let mult := fun _ : Fin W₀.weight.count => Real.sqrt (1/2:ℝ)
-    let W := W₀.rescaledModes mult
-    ForcingJet k δ e.target Z
-      (fun y => chartTensorField e (linearStrain (I:=IM) s.σ s.reference W.weight.field) y u v)
-      ((Real.sqrt (1/2:ℝ)*(cost 0+cost 1))*(‖u‖*‖v‖)) := by
-  intro W₀ mult W
-  have both := ForcingJet.add e.open_target inside (paid 0) (paid 1)
-  have scaled := ForcingJet.scale e.open_target inside (Real.sqrt (1/2:ℝ)) both
-  rw [abs_of_nonneg (Real.sqrt_nonneg _),← add_mul,← mul_assoc] at scaled
-  apply ForcingJet.congr e.open_target inside scaled
-  intro y _
-  exact registered_half_band_strain s U zero e u v y
-
-set_option maxHeartbeats 8500000 in
-/-- At the installed phases and wavelengths the original two observations
-use the same physical chart and width. -/
-theorem registered_half_band_strain_observed (s : Site) (phase : (ℕ ⊕ ℕ) → M → ℝ)
-    (waves : (ℕ ⊕ ℕ) → ℝ) (U : Fin 2 → Weight)
-    (zero : (registered_band_weight U).weight.mean = 0) (k : ℕ) (cost : Fin 2 → ℝ)
-    (paid : ∀ t o y, y ∈ s.obs o → ∀ u v : X,
-      ForcingJet k ⟨s.δ,Real.rpow_pos_of_pos s.positive _⟩ (s.chart o).target {y}
-        (fun z => chartTensorField (s.chart o)
-          (linearStrain (I:=IM) s.σ s.reference (U t).weight.field) z u v)
-        (cost t*(‖u‖*‖v‖))) :
-    let W₀ := registered_band_weight U
-    let mult := fun _ : Fin W₀.weight.count => Real.sqrt (1/2:ℝ)
-    let W := W₀.rescaledModes mult
-    let installed := s.withMaterialPhases phase waves
-    ∀ o y, y ∈ installed.obs o → ∀ u v : X,
-      ForcingJet k ⟨installed.δ,Real.rpow_pos_of_pos installed.positive _⟩ (installed.chart o).target {y}
-        (fun z => chartTensorField (installed.chart o)
-          (linearStrain (I:=IM) installed.σ installed.reference W.weight.field) z u v)
-        ((Real.sqrt (1/2:ℝ)*(cost 0+cost 1))*(‖u‖*‖v‖)) := by
-  intro W₀ mult W installed o y hy u v
-  have hit : y ∈ (s.chart o).target :=
-    nativeOuterCutoff_support_in_chart (s.atlas.supportCutoff o) (s.center o) s.scale hy
-  exact registered_half_band_strain_jet s U zero (s.chart o) k
-    ⟨s.δ,Real.rpow_pos_of_pos s.positive _⟩ {y} (Set.singleton_subset_iff.mpr hit)
-    u v cost (fun t => paid t o y hy u v)
-
-#print axioms registered_half_band_field
-#print axioms registered_half_band_strain
-#print axioms registered_half_band_strain_jet
-#print axioms registered_half_band_strain_observed
-
-set_option maxHeartbeats 22000000 in
-/-- On the installed equal-energy pair the comparison test is on the
-signed sum, so cancellation between bands is allowed. The native
-movement prices add across both lists. -/
-theorem registered_joined_primary_iff (site : Site) (U : Fin 2 → Weight)
-    (zero : (registered_band_weight U).weight.mean = 0)
-    (phase : Letter → M → ℝ) (wave : Letter → ℝ) (m : ℕ) (K fee : ℝ) :
-    let c := Real.sqrt (1/2:ℝ)
-    let W := (registered_band_weight U).rescaledModes (fun _ => c)
-    let installed := site.withMaterialPhases phase wave
-    let strain := fun (t : Fin 2) (o : L) (u v z : X) => chartTensorField (site.chart o)
-      (linearStrain (I:=IM) site.σ site.reference (U t).weight.field) z u v
-    (∃ primary : PrimaryFeedbackComponents installed m K fee, primary.selected = W) ↔
-      (∀ o z, z ∈ site.obs o →
-        c*(∑ t, ∑ a, registeredPrimaryPositionPrice site (U t) m o z a) ≤
-          K*site.amplitude^(-1/40:ℝ)) ∧
-      (∀ o z, z ∈ site.obs o → ∀ u v : X,
-        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ (site.chart o).target {z}
-          (fun y => c*(strain 0 o u v y + strain 1 o u v y))
-          (fee*site.amplitude^(13/8:ℝ)*(‖u‖*‖v‖))) := by
-  intro c W installed strain
-  have eq (o : L) (u v : X) :
-      (fun y => chartTensorField (installed.chart o)
-        (linearStrain (I:=IM) installed.σ installed.reference W.weight.field) y u v) =
-      (fun y => c*(strain 0 o u v y + strain 1 o u v y)) :=
-    funext (fun y => registered_half_band_strain site U zero (site.chart o) u v y)
-  rw [registered_primary_selected_iff installed W rfl m K fee]
-  apply and_congr
-  · constructor
-    · intro move o z hz
-      exact (registered_joined_position_eq site U phase wave m o z hz).symm.le.trans (move o z hz)
-    · intro move o z hz
-      exact (registered_joined_position_eq site U phase wave m o z hz).le.trans (move o z hz)
-  · constructor
-    · intro bound o z hz u v
-      have jet := bound o z hz u v
-      rw [eq o u v] at jet
-      exact jet
-    · intro bound o z hz u v
-      rw [eq o u v]
-      exact bound o z hz u v
-
-#print axioms registered_joined_primary_iff
-
-set_option maxHeartbeats 28000000 in
-/-- Assemble the two purchased primary witnesses. Reindexing the
-register allows the final phase and wavelength table to be installed
-after both purchases. The selected weight is the one in the mean law. -/
-theorem registered_joined_primary_components (site : Site) (U : Fin 2 → Weight)
-    (zero : ∀ t, (U t).weight.mean = 0) (m : ℕ) (K fee : Fin 2 → ℝ)
-    (oldPhase : Fin 2 → Letter → M → ℝ) (oldWave : Fin 2 → Letter → ℝ)
-    (paid : ∀ t, ∃ P : PrimaryFeedbackComponents
-      (site.withMaterialPhases (oldPhase t) (oldWave t)) m (K t) (fee t), P.selected = U t)
-    (phase : Letter → M → ℝ) (wave : Letter → ℝ) :
-    let c := Real.sqrt (1/2:ℝ)
-    let W := (registered_band_weight U).rescaledModes (fun _ => c)
-    let installed := site.withMaterialPhases phase wave
-    ∃ P : PrimaryFeedbackComponents installed m (c*(∑ t, K t)) (c*(fee 0+fee 1)),
-      P.selected = W ∧ ∀ o, P.data.carrier o = (registeredPrimaryCarrierTable installed P.selected o).phase := by
-  intro c W installed
-  have plain : (registered_band_weight U).weight.mean = 0 := by
-    change (U 0).weight.mean+(U 1).weight.mean = 0
-    rw [zero,zero,add_zero]
-  have reads (t : Fin 2) := (registered_primary_selected_iff
-    (site.withMaterialPhases (oldPhase t) (oldWave t)) (U t) (zero t) m (K t) (fee t)).mp (paid t)
-  let cost := fun t => fee t*site.amplitude^(13/8:ℝ)
-  have jet := registered_half_band_strain_observed site phase wave U plain m cost
-    (fun t o y hy => (reads t).2 o y hy)
-  refine registered_primary_with_carrier_of_aggregate_strain installed W rfl m
-    (c*(∑ t, K t)) (c*(fee 0+fee 1))
-    (fun _ => c*(cost 0+cost 1)) ?_ ?_ ?_
-  · intro k hk o y hy u v
-    have row := jet o y hy u v
-    exact ⟨row.smooth,row.smooth.of_le (by simp),row.budget.2.1,
-      fun j hj => row.budget.2.2 j (hj.trans hk)⟩
-  · exact registered_joined_position_le site U phase wave m K (fun t => (reads t).1)
-  · intro k _
-    change c*(fee 0*site.amplitude^(13/8:ℝ)+fee 1*site.amplitude^(13/8:ℝ)) ≤
-      c*(fee 0+fee 1)*site.amplitude^(13/8:ℝ)
-    exact le_of_eq (by ring)
-
-#print axioms registered_joined_primary_components
-
-set_option maxHeartbeats 14000000 in
-/-- Normalize the two bands first and place one mean in the joined
-weight. The first formal forcing is demand minus Gram, so the entire
-metric of that mean is subtracted once. -/
-theorem registered_half_band_normal_mean (U : Fin 2 → Weight)
-    (zero : ∀ t, (U t).weight.mean = 0)
-    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
-    (named : ∀ t, (U t).label = sampledPrimaryLabel)
-    (P : QuarticMeanField n M) (installed : Site) (V Z : Weight) (b : L) (u v z : X) :
+        (Real.sqrt (1/2:ℝ)/2)*site.amplitude^(-1/40:ℝ)) :
     let A := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let read := fun T : Weight =>
-      (mixedChartLift installed T V Z (0:Fin 2).castSucc).formalMean b (installed.chart b) u v z
-    read (registeredWithMean A P) = (1/2:ℝ)*(∑ t, read (U t)) -
-      chartTensorField (installed.chart b) (inducedMetric (I:=IM) P.field) z u v := by
-  intro A read
-  have average : read A = (1/2:ℝ)*(∑ t, read (U t)) :=
-    registered_half_band_mean U zero smooth named installed V Z b u v z
-  let demand := quarticPacketComponent (installed.chart b) u v installed.demand.val z
-  have extract (T : Weight) : read T = demand -
-      T.observedGram T (installed.phase b) (installed.wavelength b) (installed.chart b) z u v := rfl
-  rw [← average,extract,extract,registered_with_mean_gram A P rfl rfl]
-  abel
-
-#print axioms registered_half_band_normal_mean
-
-set_option maxHeartbeats 17000000 in
-/-- The mean price already bought for this joined primary controls
-the change in the first formal forcing through order m+2. The
-observation chart and width are unchanged by the material phases. -/
-theorem registered_half_band_normal_error_jet (U : Fin 2 → Weight)
-    (zero : ∀ t, (U t).weight.mean = 0)
-    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
-    (named : ∀ t, (U t).label = sampledPrimaryLabel)
-    (P : QuarticMeanField n M) (site : Site) (phase : Letter → M → ℝ) (wave : Letter → ℝ)
-    (V Z : Weight) (b : L) (z : X) (hz : z ∈ site.obs b) (m k : ℕ) (hk : k ≤ m+2)
-    (u v : X) :
-    let A := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let W := registeredWithMean A P
-    let installed := site.withMaterialPhases phase wave
-    let read := fun T : Weight =>
-      (mixedChartLift installed T V Z (0:Fin 2).castSucc).formalMean b (installed.chart b) u v
-    let C := registeredPrimaryMeanPrice site W m b z
-    ForcingJet k ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ (site.chart b).target {z}
-      (fun y => read W y - (1/2:ℝ)*(∑ t, read (U t) y)) (2^k*C^2*(‖u‖*‖v‖)) := by
-  intro A W installed read C
-  let e := site.chart b
-  have he : e ∈ IsManifold.maximalAtlas IM ∞ M :=
-    nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) (site.center b) site.scale
-  have hit : z ∈ e.target :=
-    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
-  have sub : ({z} : Set X) ⊆ e.target := singleton_subset_iff.mpr hit
-  have paid : NativePacketBound e z k site.δ P.field C :=
-    ((registered_primary_mean_price_le site W m b z C).mp le_rfl).lower_order hk
-  have tensor := registered_mean_metric_jet P e he z hit k
-    ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ C paid
-  have charge := ForcingJet.bilinear_component e.open_target sub tensor u v
-  apply ForcingJet.congr e.open_target sub (ForcingJet.neg e.open_target sub charge)
-  intro y _
-  have eq : read W y = (1/2:ℝ)*(∑ t, read (U t) y) -
-      chartTensorField e (inducedMetric (I:=IM) P.field) y u v :=
-    registered_half_band_normal_mean U zero smooth named P installed V Z b u v y
-  change read W y - (1/2:ℝ)*(∑ t, read (U t) y) =
-    -(chartTensorField e (inducedMetric (I:=IM) P.field) y u v)
-  rw [eq]
-  abel
-
-#print axioms registered_half_band_normal_error_jet
-
-set_option maxHeartbeats 21000000 in
-/-- Carry the old band estimates through the joined observation.
-A bound from the normal payment can be used directly as C, including
-the least price itself. The mean square is outside the average. -/
-theorem registered_half_band_normal_mean_jet (U : Fin 2 → Weight)
-    (zero : ∀ t, (U t).weight.mean = 0)
-    (smooth : ∀ t l, ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ ((U t).weight.imagField l))
-    (named : ∀ t, (U t).label = sampledPrimaryLabel)
-    (P : QuarticMeanField n M) (site : Site) (phase : Letter → M → ℝ) (wave : Letter → ℝ)
-    (V Z : Weight) (b : L) (z : X) (hz : z ∈ site.obs b) (m k : ℕ) (hk : k ≤ m+2)
-    (u v : X) (cost : Fin 2 → ℝ) (C : ℝ) :
-    let A := (registered_band_weight U).rescaledModes (fun _ => Real.sqrt (1/2:ℝ))
-    let W := registeredWithMean A P
-    let installed := site.withMaterialPhases phase wave
-    let read := fun T : Weight =>
-      (mixedChartLift installed T V Z (0:Fin 2).castSucc).formalMean b (installed.chart b) u v
-    let δ : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
-    registeredPrimaryMeanPrice site W m b z ≤ C →
-    (∀ t, ForcingJet k δ (site.chart b).target {z} (read (U t)) (cost t*(‖u‖*‖v‖))) →
-    ForcingJet k δ (site.chart b).target {z} (read W)
-      (((1/2:ℝ)*(cost 0+cost 1)+2^k*C^2)*(‖u‖*‖v‖)) := by
-  intro A W installed read δ mean paid
-  let e := site.chart b
-  have hit : z ∈ e.target :=
-    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
-  have sub : ({z} : Set X) ⊆ e.target := singleton_subset_iff.mpr hit
-  have both := ForcingJet.add e.open_target sub (paid 0) (paid 1)
-  have avg := ForcingJet.scale e.open_target sub (1/2:ℝ) both
-  rw [abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2),← add_mul,← mul_assoc] at avg
-  let D₀ := registeredPrimaryMeanPrice site W m b z
-  have nn : 0 ≤ D₀ :=
-    (norm_nonneg _).trans ((registered_primary_mean_price_le site W m b z D₀).mp le_rfl).1
-  have loss : 2^k*D₀^2*(‖u‖*‖v‖) ≤ 2^k*C^2*(‖u‖*‖v‖) :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ nn mean 2)
-      (by positivity)) (by positivity)
-  have err := (registered_half_band_normal_error_jet U zero smooth named P site phase wave
-    V Z b z hz m k hk u v).increase loss
-  have sum := ForcingJet.add e.open_target sub avg err
-  rw [← add_mul] at sum
-  apply ForcingJet.congr e.open_target sub sum
-  intro y _
-  change read W y = (1/2:ℝ)*(read (U 0) y+read (U 1) y) +
-    (read W y - (1/2:ℝ)*(∑ t, read (U t) y))
+    ∀ o z, z ∈ site.obs o → (∑ a, registeredPrimaryPositionPrice site A m o z a) ≤
+      (1/2:ℝ)*site.amplitude^(-1/40:ℝ) := by
+  intro A o z hz
+  have joined := registered_joined_position_le site U phase wave
+    m (fun _ => Real.sqrt (1/2:ℝ)/2) paid o z hz
+  change (∑ a, registeredPrimaryPositionPrice site A m o z a) ≤
+    (Real.sqrt (1/2:ℝ)*∑ _t : Fin 2, Real.sqrt (1/2:ℝ)/2)*site.amplitude^(-1/40:ℝ) at joined
+  refine joined.trans_eq ?_
   rw [Fin.sum_univ_two]
-  abel
+  have sq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 1/2)
+  calc
+    _ = (Real.sqrt (1/2:ℝ))^2*site.amplitude^(-1/40:ℝ) := by ring
+    _ = _ := by rw [sq]
 
-#print axioms registered_half_band_normal_mean_jet
+#print axioms registered_joined_position_half
+
+end RegisteredHalfMovement
 
 /-- Supply the first grid mean on exactly the two selected lists. The
 receiver may choose its later fields after the equal-energy normalization. -/

@@ -411,7 +411,7 @@ private theorem registered_offset_scaled_injective (T : X →L[ℝ] Y) (inj : In
 
 /-- The tangent lift compensates exactly for the scaling of the
 reference map. The adjoint equation determines it on the tangent range. -/
-private theorem registered_offset_lift_scale (T : X →L[ℝ] Y) (inj : Injective T)
+theorem registered_offset_lift_scale (T : X →L[ℝ] Y) (inj : Injective T)
     (a : ℝ) (ha : a ≠ 0) (v : X) :
     a • freeGramRightInverse (a • T) v = freeGramRightInverse T v := by
   have span (L : X →L[ℝ] Y) : ∃ u : X, L u = freeGramRightInverse L v := by

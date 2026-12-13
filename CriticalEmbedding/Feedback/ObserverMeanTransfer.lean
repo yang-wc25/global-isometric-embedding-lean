@@ -33,10 +33,10 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "Pos" => {s : ℝ // 0 < s}
 
-private def registeredCompFee (N : ℕ) (A B : ℝ) : ℝ :=
+def registeredCompFee (N : ℕ) (A B : ℝ) : ℝ :=
   ∑ i ∈ Finset.range (N+1), (i.factorial:ℝ)*|B| * |A| ^ i
 
-private theorem registered_comp_nn (N : ℕ) (A B : ℝ) : 0 ≤ registeredCompFee N A B :=
+theorem registered_comp_nn (N : ℕ) (A B : ℝ) : 0 ≤ registeredCompFee N A B :=
   Finset.sum_nonneg fun _ _ => by positivity
 
 private theorem registered_composition
@@ -81,7 +81,7 @@ private theorem registered_composition
       (f:=fun i : ℕ => (i.factorial:ℝ)*|B| * |A| ^ i)
       (fun _ _ => by positivity) (Finset.mem_range.mpr (by omega : k < N+1))
 
-private theorem registered_right_inverse
+theorem registered_right_inverse
     (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ p : S, p ≠ 0 → 0 < met p p)
     (row : X → S →L[ℝ] CriticalEmbedding.E h)
     {O : Set X} {z : X} (op : IsOpen O) (mem : z ∈ O)
@@ -116,7 +116,7 @@ private theorem registered_right_inverse
     rw [one_pow,one_mul]
     exact full.2.2.2 i (hi.trans grade)
 
-private def registeredRiesz (h : ℕ) : StrongDual ℝ (CriticalEmbedding.E h) →L[ℝ] CriticalEmbedding.E h :=
+def registeredRiesz (h : ℕ) : StrongDual ℝ (CriticalEmbedding.E h) →L[ℝ] CriticalEmbedding.E h :=
   (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 private def registeredNormalFieldFee (h N : ℕ) (B K C : ℝ) : ℝ :=

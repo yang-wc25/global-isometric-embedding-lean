@@ -900,22 +900,24 @@ theorem ReachedGaussianPartition.registered_contribution_sum (order k : ℕ) (i 
     simp only [off,smul_zero,Finset.sum_const_zero]
 
 set_option maxHeartbeats 12000000 in
-/-- Aggregate first, then run the registered signed history once. Equality
+/-- Pass a linear identity through every signed history stage. Equality
 is asserted on the actual open rooms, so no arbitrary extension is compared. -/
-theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
-    let sumSeed := E₀.registeredAggregateTarget R targets coeff
+theorem ReachedGaussianPartition.registered_history_linear (order : ℕ)
+    (sumSeed : ReachedGaussianTarget R E₀)
+    (initial : ∀ (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
+      sumSeed.chartRead i z = ∑ j, coeff j • (targets j).chartRead i z) :
     let row := fun k j => (targets j).registeredSignedStage R E₀ order k
     ∀ (k : ℕ) (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
       (sumSeed.registeredSignedStage R E₀ order k).chartRead i z =
         ∑ j, coeff j • (row k j).chartRead i z := by
-  intro sumSeed row k
+  intro row k
   induction k using Nat.strong_induction_on with
   | h k ih =>
     intro i z hz
     cases k with
     | zero =>
       simp only [row,ReachedGaussianTarget.registered_signed_zero]
-      rfl
+      exact initial i z hz
     | succ k =>
       let prev := fun b : Fin (k+1) => k+1-(b.val+1)
       let obs := site.chart (owner i.val)
@@ -938,6 +940,21 @@ theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
       congr 1
       rw [Finset.sum_comm (s:=(Finset.univ : Finset I))]
       exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+
+set_option maxHeartbeats 12000000 in
+/-- Aggregate first, then run the registered signed history once. Equality
+is asserted on the actual open rooms, so no arbitrary extension is compared. -/
+theorem ReachedGaussianPartition.registered_history_sum (order : ℕ) :
+    let sumSeed := E₀.registeredAggregateTarget R targets coeff
+    let row := fun k j => (targets j).registeredSignedStage R E₀ order k
+    ∀ (k : ℕ) (i : ↥E₀.labels) z, z ∈ (E₀.equation R i).domain →
+      (sumSeed.registeredSignedStage R E₀ order k).chartRead i z =
+        ∑ j, coeff j • (row k j).chartRead i z := by
+  intro sumSeed row
+  exact E₀.registered_history_linear R targets coeff order sumSeed (fun _ _ _ => rfl)
+
+#print axioms ReachedGaussianPartition.registered_history_linear
+#print axioms ReachedGaussianPartition.registered_history_sum
 
 set_option maxHeartbeats 12000000 in
 /-- Charge the two covariant slots after summing all centers of one room.

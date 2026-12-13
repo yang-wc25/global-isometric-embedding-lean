@@ -670,6 +670,168 @@ theorem ReachedGaussianTarget.registered_elected_table_mean
 #print axioms ReachedGaussianTarget.registered_elected_table_mean
 
 set_option maxHeartbeats 240000000 in
+/-- Expose the two paid lists before taking any comparison estimate.
+The room data fix both source prices without choosing grid atoms,
+wavelengths or a comparison allowance. -/
+theorem ReachedGaussianTarget.registered_elected_table_sources
+    (H₁ : ReachedGaussianTarget R E₀)
+    {codim : ℕ} {Idx F : Type*} [DecidableEq L] [Fintype Idx] [DecidableEq Idx]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (dual : Module.Basis Idx ℝ (StrongDual ℝ (CriticalEmbedding.E n))) (basis : Module.Basis Idx ℝ F)
+    (phase : (ℕ⊕ℕ)→M→ℝ) (wave : (ℕ⊕ℕ)→ℝ) (stage m order depth q : ℕ) (initial : ℝ)
+    (rates early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos) (dim : ℕ) (power : Pos)
+    (tags angles : ℕ) (massCap intensity tariff freq : ℝ≥0)
+    (p J₀ : ℕ) (scalar t : ℝ) (hw : 0 < t/128) (bumps : E₀.PhysicalBumps R (t/128))
+    (small:(site.scale:ℝ)≤1) (count:ℕ) (rate value mass joint M₀ γ slow:ℝ)
+    (positive:0<rate) (mpos:1≤mass) (hγ:0<γ) (oneSlow:1≤slow)
+    (m₀:↥E₀.labels→ℕ) (slots:∀i,Fin (m₀ i)≃Fin (R i.val).packet.count)
+    (number:∀i,m₀ i≤count)
+    (P : Fin (q+1) → ↥E₀.labels → QuarticMeanField n M)
+    (supp : ∀ m i, tsupport (P m i).field ⊆ tsupport (E₀.amplitude R i))
+    (germs : ∀ m, E₀.PlacedMaterialGerms R order 1 0
+      (H₁.registeredSignedStage R E₀ order m.val).tensorField (P m))
+    (B K : ℝ)
+    (joint₀ : ℝ) (fee : ℕ → ℝ × ℝ)
+    (rows : ∀ x : M, PurchasedNormalRowBounds (R x).normal metric J₀ (R x).packet.window t B K)
+    (counts : ∀ x : M, (R x).packet.count ≤ count)
+    (spatialLoss : ℕ := 0) :
+    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let par := registeredCalibratedStart (q:=codim) tensor dual basis win stage m early
+      (registeredReservedSeed det spatialLoss) dim power
+    let N := quarticFeedbackBase m (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc
+    let w : Pos := ⟨t/128,hw⟩
+    let J := N+2
+    let v:Pos:=⟨Real.sqrt (site.amplitude^(blockExponent stage)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d:=Real.sqrt site.δ
+    site.exponent = blockExponent stage + 2*par.β →
+    (v:ℝ) ≤ w → J+1+q ≤ depth → N+p+5 ≤ J₀ →
+    (∀ x : M, (R x).ground.cut = physicalGroundCutoff n ∧
+      (R x).packet.PolynomialGaussianBounds r rate value ∧
+      ((compactMaterialHaar (R x).packet.commonBody (R x).packet.commonHaar).real univ ≤ mass ∧
+        ∀ a, ((R x).packet.density a:ℝ) ≤ mass) ∧
+      ∀ Z ⊆ (R x).packet.window, (R x).packet.JointCoefficientPrice J₀ w Z joint₀) →
+    (∀ k ≤ J₀, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
+      let target := E₀.sharedTargets R order scalar k
+      WeightedJetBound (J₀-k) w O (fun z ↦ (w:ℝ)^k • target.chartRead i z) (fee k).1 ∧
+      ∀ a, WeightedJetBound (J₀-k) w O (fun z ↦ (w:ℝ)^k •
+        target.densityRead R E₀ order k scalar i a z) (fee k).2) →
+    let O:=fun i:↥E₀.labels=>(E₀.equation R i).domain
+    let A:=fun k=>(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+      (fun l=>(site.closed l).isCompact) site.inside (k+1)).choose
+    let ampFee:=fun k=>materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (k+1)
+    let sheet:=fun k:ℕ=>(2:ℝ)^k*((k.factorial:ℝ)*materialSheetPrice (StrongDual ℝ S) n count M₀ γ hγ k*slow^k)
+    let tensorFee:=fun k b=>materialTensorPullbackPrice k (A k)*
+      nativeMaterialCoefficientPrice n count k b (ampFee k) mass joint rate value positive
+    let reader:=‖integerFeedbackStressRead tensor‖*(physicalMaterialOverlap (n:=n) M L:ℝ)
+    let price:=materialFeedbackPrice initial mass reader sheet tensorFee 0 depth
+    (∀(i:↥E₀.labels) z,z∈O i→‖(R i.val).packet.templateRaw (slots i) z‖≤M₀) →
+    (∀(i:↥E₀.labels) z,z∈O i→∀a:Fin (m₀ i),∀u:X,‖u‖=1→
+      let p:=(R i.val).packet.templateRaw (slots i) z a
+      ∃q,γ≤inner ℝ (p.2.1 (p.1 q)) u) →
+    (∀i,WeightedJetBound depth v (O i) ((R i.val).packet.templateRaw (slots i)) slow) →
+    (∀(i:↥E₀.labels) K,K⊆(R i.val).packet.window→(R i.val).packet.JointCoefficientPrice depth v K joint) →
+    (∀i,WeightedJetBound depth v (O i) (H₁.chartRead i) initial) →
+    let Dₜ := fun m : Fin (q+1) => price m.val
+    let density := fun m : Fin (q+1) => sheet (depth-m.val)*max ‖(0:ℝ)‖ (price m.val)
+    let Dₙ := fun m => (1+mass*|density m|)*nativeMaterialCoefficientPrice n count (J+1) 0
+      (ampFee (J+1)) mass joint rate value positive
+    let amp := materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1+1)
+    let force := fun m => (2:ℝ)^(J+1)*(2^(J+1)*amp*amp)*Dₜ m+‖integerFeedbackStressRead tensor‖*Dₙ m
+    let cost := fun m => |originalMeanGeometryFee (h:=h) tensor J B 2 |K| * force m|
+    let transport := (physicalMaterialOverlap (n:=n) M L : ℝ)*(normalMeanChartPrice site J : ℝ)
+    let firstFee := registeredFirstSourcePrice h tensor site.atlas win p N count rate value mass
+      joint₀ positive B K fee
+    let signedFee := transport * ∑ j : Fin (q+1), cost j
+    let pre := (firstFee.toNNReal:ℝ) + (signedFee.toNNReal:ℝ)
+    let raw := registeredPhysicalAtomsFrom win stage m tags angles
+      (registeredReservedSeed det spatialLoss) dim power pre massCap intensity tariff freq
+    (raw.meanMovement 0:ℝ)*site.amplitude^(1/40:ℝ) ≤ 3 →
+    let sourceMean := E₀.triangleMean R order p scalar d
+    let signedMean := registeredSignedMeanScale (d^2) (finiteNormalMean Finset.univ
+      (fun j : Fin (q+1) => registeredSignedMeanScale (d^j.val) (finiteNormalMean Finset.univ (P j))))
+    ∃ c : ℕ, ∃ means : Fin c → QuarticMeanField n M,
+      Nonempty (SpatialNormalMeanSources (q:=codim) tensor dual basis site phase wave stage m rates raw
+        (0:Fin 2).castSucc c means 0) ∧
+      (finiteNormalMean Finset.univ means).field = sourceMean.field+signedMean.field ∧
+      site.exponent = blockExponent stage + 2*
+        (pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim) tensor dual basis site.atlas win stage m rates raw).β ∧
+      (raw.mean 0).loss = 0 ∧ ((N+3:ℕ):ℝ≥0)*(raw.mean 0).coefficient ≤ raw.meanMovement 0 ∧
+      3 ≤ (raw.meanError 0:ℝ) := by
+
+  classical
+  intro win par N w J v d exp within deep enough rooms targets O A ampFee sheet tensorFee reader price
+    full «hull» ordinary gaussian initialJet Dₜ density Dₙ amp force cost transport firstFee signedFee pre raw
+    low sourceMean signedMean
+  have exp₀ : blockExponent stage ≤ site.exponent :=
+    by rw [exp]; exact le_add_of_nonneg_right (mul_nonneg (by norm_num) par.beta_pos.le)
+  have fit : d ≤ (v:ℝ) := Real.sqrt_le_sqrt
+    (Real.rpow_le_rpow_of_exponent_ge site.positive site.small exp₀)
+  have election := registered_physical_election_from (q:=codim) tensor dual basis win stage m tags angles
+    (registeredReservedSeed det spatialLoss) dim power pre massCap intensity tariff freq early rates
+  have paid := registered_reserved_atoms_paid win stage m tags angles spatialLoss det dim power pre
+    massCap intensity tariff freq
+  let left : NativeGridSeedCosts := {raw with mean := fun _ => ForcingSeedRate.fixed firstFee.toNNReal}
+  let right : NativeGridSeedCosts := {raw with mean := fun _ => ForcingSeedRate.fixed signedFee.toNNReal}
+  obtain ⟨original⟩ := E₀.registered_first_mean_sources (q:=codim) R dual basis phase wave stage m
+    order p J₀ rates left scalar t hw bumps count counts rate value mass joint₀ positive mpos B K fee
+    rows within exp₀ rfl enough (Real.le_coe_toNNReal firstFee) rooms targets
+  have shape (i : ↥E₀.labels) := (rows i.val).2 v
+    (within.trans (by change t/128≤2*t; linarith only [hw])) (R i.val).active (R i.val).subset
+  have rank : J+1 ≤ J₀ := by dsimp only [J]; omega
+  obtain ⟨returned⟩ := H₁.registered_signed_mean_sources (codim:=codim) R E₀ dual basis phase wave
+    stage m order depth q initial rates right w bumps small count rate value mass joint M₀ γ slow
+    positive mpos hγ oneSlow m₀ slots number (fun i=>(rooms i.val).1) (fun i=>(rooms i.val).2.1)
+    P supp germs B K rfl within fit deep (by
+      intro i
+      exact ⟨(shape i).1.1,fun k hk=>(shape i).1.2 k (hk.trans rank)⟩) (by
+      intro i
+      exact ⟨(shape i).2.2.1,fun k hk=>(shape i).2.2.2 k (hk.trans rank)⟩) (by
+      intro i y hy
+      obtain ⟨onto,inverse,bd,jets⟩ := (rows i.val).1 y ((R i.val).subset hy)
+      exact ⟨onto,inverse,bd.trans (le_abs_self _),fun k hk =>
+        (jets k (hk.trans (Nat.zero_le _))).trans (le_abs_self _)⟩)
+    (fun i=>(rooms i.val).2.2.1.1) (fun i=>(rooms i.val).2.2.1.2)
+    full «hull» ordinary gaussian initialJet (Real.le_coe_toNNReal signedFee)
+  obtain ⟨c,means,⟨source⟩,assembled⟩ := registered_paired_spatial_sources (site:=site) (q:=codim)
+    tensor dual basis phase wave stage m rates raw left right paid.1 rfl rfl paid.2.1 _ _ original returned
+  have combined : (finiteNormalMean Finset.univ means).field = sourceMean.field+signedMean.field := by
+    rw [assembled]
+    refine congrArg₂ (· + ·) ?_ ?_
+    · let I₁ := Fin (p+1) × ↥E₀.labels
+      let enum := (Fintype.equivFin I₁).symm
+      let F := E₀.triangleFields R order p scalar
+      let f := fun a : I₁ ↦ d^a.1.val • (F a.1 a.2).field
+      change (∑ a, f (enum a)) = _
+      rw [enum.sum_comp]
+      change (∑ a : Fin (p+1) × ↥E₀.labels, f a) = _
+      rw [Fintype.sum_prod_type]
+      change (∑ j : Fin (p+1), ∑ i : ↥E₀.labels, d^j.val • (F j i).field) =
+        ∑ j : Fin (p+1), d^j.val • (∑ i : ↥E₀.labels, (F j i).field)
+      simp only [Finset.smul_sum]
+    · let I₂ := Fin (q+1) × ↥E₀.labels
+      let enum := (Fintype.equivFin I₂).symm
+      let f := fun a:I₂ => (d^2*d^a.1.val) • (P a.1 a.2).field
+      change (∑ a,f (enum a)) = _
+      rw [enum.sum_comp,Fintype.sum_prod_type]
+      change (∑ j : Fin (q+1), ∑ i : ↥E₀.labels, (d^2*d^j.val) • (P j i).field) =
+        d^2 • (∑ j : Fin (q+1), d^j.val • (∑ i : ↥E₀.labels, (P j i).field))
+      simp only [Finset.smul_sum,smul_smul]
+  have width : site.exponent = blockExponent stage + 2*
+      (pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim) tensor dual basis site.atlas win stage m rates raw).β := by
+    have same : pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim) tensor dual basis site.atlas win stage m rates raw =
+        par := election.1
+    rw [same]
+    exact exp
+  have err : 3 ≤ (raw.meanError 0:ℝ) := by
+    have one := paid.2.2.2.1 1 le_rfl
+    change 2*(1:ℝ)+1 ≤ (raw.meanError 0:ℝ) at one
+    exact (by norm_num : (3:ℝ) ≤ 2*1+1).trans one
+  exact ⟨c,means,⟨source⟩,combined,width,paid.1,paid.2.2.1,err⟩
+
+#print axioms ReachedGaussianTarget.registered_elected_table_sources
+
+set_option maxHeartbeats 240000000 in
 /-- The material mean of the corrected one-band table uses the same signed
 fields as the comparison. Both source lists and their combined physical
 price are determined by the incoming material purchases. -/
@@ -773,73 +935,14 @@ theorem ReachedGaussianTarget.registered_elected_table_mean_paid
   intro win par N w J v d exp within deep enough rooms targets O A ampFee sheet tensorFee reader price
     full «hull» ordinary gaussian initialJet Dₜ density Dₙ amp force cost transport firstFee signedFee pre raw
     low sourceMean signedMean step atoms prim components waves U
-  have exp₀ : blockExponent stage ≤ site.exponent :=
-    by rw [exp]; exact le_add_of_nonneg_right (mul_nonneg (by norm_num) par.beta_pos.le)
-  have fit : d ≤ (v:ℝ) := Real.sqrt_le_sqrt
-    (Real.rpow_le_rpow_of_exponent_ge site.positive site.small exp₀)
-  have election := registered_physical_election_from (q:=codim) tensor dual basis win stage m tags angles
-    (registeredReservedSeed det spatialLoss) dim power pre massCap intensity tariff freq early rates
-  have paid := registered_reserved_atoms_paid win stage m tags angles spatialLoss det dim power pre
-    massCap intensity tariff freq
-  let left : NativeGridSeedCosts := {raw with mean := fun _ => ForcingSeedRate.fixed firstFee.toNNReal}
-  let right : NativeGridSeedCosts := {raw with mean := fun _ => ForcingSeedRate.fixed signedFee.toNNReal}
-  obtain ⟨original⟩ := E₀.registered_first_mean_sources (q:=codim) R dual basis phase wave stage m
-    order p J₀ rates left scalar t hw bumps count counts rate value mass joint₀ positive mpos B K fee
-    rows within exp₀ rfl enough (Real.le_coe_toNNReal firstFee) rooms targets
-  have shape (i : ↥E₀.labels) := (rows i.val).2 v
-    (within.trans (by change t/128≤2*t; linarith only [hw])) (R i.val).active (R i.val).subset
-  have rank : J+1 ≤ J₀ := by dsimp only [J]; omega
-  obtain ⟨returned⟩ := H₁.registered_signed_mean_sources (codim:=codim) R E₀ dual basis phase wave
-    stage m order depth q initial rates right w bumps small count rate value mass joint M₀ γ slow
-    positive mpos hγ oneSlow m₀ slots number (fun i=>(rooms i.val).1) (fun i=>(rooms i.val).2.1)
-    P supp germs B K rfl within fit deep (by
-      intro i
-      exact ⟨(shape i).1.1,fun k hk=>(shape i).1.2 k (hk.trans rank)⟩) (by
-      intro i
-      exact ⟨(shape i).2.2.1,fun k hk=>(shape i).2.2.2 k (hk.trans rank)⟩) (by
-      intro i y hy
-      obtain ⟨onto,inverse,bd,jets⟩ := (rows i.val).1 y ((R i.val).subset hy)
-      exact ⟨onto,inverse,bd.trans (le_abs_self _),fun k hk =>
-        (jets k (hk.trans (Nat.zero_le _))).trans (le_abs_self _)⟩)
-    (fun i=>(rooms i.val).2.2.1.1) (fun i=>(rooms i.val).2.2.1.2)
-    full «hull» ordinary gaussian initialJet (Real.le_coe_toNNReal signedFee)
-  obtain ⟨c,means,⟨source⟩,assembled⟩ := registered_paired_spatial_sources (site:=site) (q:=codim)
-    tensor dual basis phase wave stage m rates raw left right paid.1 rfl rfl paid.2.1 _ _ original returned
-  have combined : (finiteNormalMean Finset.univ means).field = sourceMean.field+signedMean.field := by
-    rw [assembled]
-    refine congrArg₂ (· + ·) ?_ ?_
-    · let I₁ := Fin (p+1) × ↥E₀.labels
-      let enum := (Fintype.equivFin I₁).symm
-      let F := E₀.triangleFields R order p scalar
-      let f := fun a : I₁ ↦ d^a.1.val • (F a.1 a.2).field
-      change (∑ a, f (enum a)) = _
-      rw [enum.sum_comp]
-      change (∑ a : Fin (p+1) × ↥E₀.labels, f a) = _
-      rw [Fintype.sum_prod_type]
-      change (∑ j : Fin (p+1), ∑ i : ↥E₀.labels, d^j.val • (F j i).field) =
-        ∑ j : Fin (p+1), d^j.val • (∑ i : ↥E₀.labels, (F j i).field)
-      simp only [Finset.smul_sum]
-    · let I₂ := Fin (q+1) × ↥E₀.labels
-      let enum := (Fintype.equivFin I₂).symm
-      let f := fun a:I₂ => (d^2*d^a.1.val) • (P a.1 a.2).field
-      change (∑ a,f (enum a)) = _
-      rw [enum.sum_comp,Fintype.sum_prod_type]
-      change (∑ j : Fin (q+1), ∑ i : ↥E₀.labels, (d^2*d^j.val) • (P j i).field) =
-        d^2 • (∑ j : Fin (q+1), d^j.val • (∑ i : ↥E₀.labels, (P j i).field))
-      simp only [Finset.smul_sum,smul_smul]
-  have width : site.exponent = blockExponent stage + 2*
-      (pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim) tensor dual basis site.atlas win stage m rates raw).β := by
-    have same : pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim) tensor dual basis site.atlas win stage m rates raw =
-        par := election.1
-    rw [same]
-    exact exp
-  have err : 3 ≤ (raw.meanError 0:ℝ) := by
-    have one := paid.2.2.2.1 1 le_rfl
-    change 2*(1:ℝ)+1 ≤ (raw.meanError 0:ℝ) at one
-    exact (by norm_num : (3:ℝ) ≤ 2*1+1).trans one
-  exact E₀.registered_elected_mean (q:=codim) R dual basis phase wave stage m order rates raw paid.1
-    sourceMean signedMean means source combined step atoms prim width paid.2.2.1
-    low err components waves
+  obtain ⟨c,means,⟨source⟩,combined,width,loss,movement,err⟩ :=
+    H₁.registered_elected_table_sources (codim:=codim) (spatialLoss:=spatialLoss) R E₀
+      dual basis phase wave stage m order depth q initial rates early det dim power tags angles
+      massCap intensity tariff freq p J₀ scalar t hw bumps small count rate value mass joint M₀ γ slow
+      positive mpos hγ oneSlow m₀ slots number P supp germs B K joint₀ fee rows counts
+      exp within deep enough rooms targets full «hull» ordinary gaussian initialJet low
+  exact E₀.registered_elected_mean (q:=codim) R dual basis phase wave stage m order rates raw loss
+    sourceMean signedMean means source combined step atoms prim width movement low err components waves
 
 #print axioms ReachedGaussianTarget.registered_elected_table_mean_paid
 

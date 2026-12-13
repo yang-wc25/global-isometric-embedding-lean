@@ -139,6 +139,260 @@ theorem registered_fine_grid_scale (n : ℕ) {stage : ℕ} (par : PhysicalFeedba
 /-- At each occupied fine cell use the original grid cutoff and the
 actual second harmonic width. All gates up to the chosen depth share
 one pair of moment orders and the same owner window. -/
+theorem registered_fine_grid_prepaid_open
+    (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (grade depth N : ℕ) (order : 1 ≤ grade)
+    (buy : 7*(blockExponent stage/5120) ≤ (N:ℝ)*par.β) :
+    let e := blockExponent stage
+    let gain := 7*(e/5120)
+    ∃ ρ C B : ℝ, ∃ entry : Pos,
+    0 < ρ ∧ ρ ≤ 1 ∧ 0 ≤ C ∧ 0 < B ∧ 4*(ρ^N)⁻¹ ≤ B ∧ (ρ^N)⁻¹ ≤ B ∧
+    ∀ {site : Site} {owner : M → L}
+      {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+      {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+      {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
+      (part : ReachedGaussianPartition rooms) {spectral detPrice : Pos},
+    site.atlas = atlas → site.window = geometry.window → site.amplitude ≤ entry →
+    OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
+      par spectral detPrice site.amplitude site.positive →
+    (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
+    ∀ (origins : L → X) (gridChart : L) (idx : Fin n → ℤ),
+    let a := site.amplitude
+    let mesh : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let fineWidth : Pos := ⟨Real.sqrt (a^(e+2*par.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := registeredPrimaryWidth fineWidth
+    let w := 33*a^(e/2-e/640)/128
+    let R := ρ*a^(-par.β)
+    let mask := physicalGridMask site.atlas site.center site.scale origins mesh gridChart idx
+    ∃ ψ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ ψ ∧
+    (∀ x ∈ tsupport mask, ψ =ᶠ[𝓝 x] fun _ => 1) ∧
+    ∀ i : ↥part.labels, 16*w ≤ part.width i.val →
+    let o := owner i.val
+    let chart := site.chart o
+    let source := chart.target.indicator (mask ∘ (chart.symm : X → M))
+    let χ := chart.target.indicator (ψ ∘ (chart.symm : X → M))
+    let cmp := original_charged_chart_displacement_near site.atlas ⟨site.window,site.closed,site.inside⟩
+    let r := cmp.choose_spec.2.choose*((2*((n:ℝ)+1))*(mesh:ℝ))
+    ∀ anchor ∈ tsupport mask ∩ tsupport (part.amplitude rooms i),
+    let u := chart anchor
+    let U := ball u (2*r)
+    ∀ c : X,
+      0 < w ∧ w ≤ 1 ∧ 0 < R ∧ (d:ℝ) ≤ mesh ∧ (d:ℝ) ≤ w ∧
+      (mesh:ℝ) ≤ r ∧ r ≤ w ∧ r ≤ 4*w ∧ r ≤ B*w*a^gain ∧
+      U ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
+      U ⊆ (rooms i.val).packet.window ∩ chart.target ∧
+      U ⊆ CenteredGaussianMenu.sourceInterior site o ∧
+      tsupport source ⊆ U ∧ tsupport χ ⊆ U ∧
+      (closedBall (nativeGridCenter (origins gridChart) mesh idx) (materialGridRadius n mesh)
+          ⊆ (site.chart gridChart).target ∧
+        ∀ x ∈ chart.symm '' tsupport χ, x ∈ (site.chart gridChart).source ∧
+          site.chart gridChart x ∈ closedBall (nativeGridCenter (origins gridChart) mesh idx)
+            (materialGridRadius n mesh)) ∧
+      chart.symm '' tsupport χ ⊆ (site.chart gridChart).symm ''
+        ball (nativeGridCenter (origins gridChart) mesh idx) (materialGridRadius n mesh) ∧
+      ForcingJet grade mesh univ univ source C ∧ ForcingJet grade mesh univ univ χ C ∧
+      ∃ θ : ℕ → X → ℝ,
+        (∀ j, HasCompactSupport (θ j)) ∧ (∀ j, tsupport (θ j) ⊆ tsupport χ) ∧
+        (∀ j, tsupport (θ j) ⊆ U) ∧ (∀ j, ContDiff ℝ ∞ (θ j)) ∧
+        (∀ j J, J+1 ≤ grade → ForcingJet (J+1) mesh univ univ (θ j) C ∧
+          ForcingJet (J+1) mesh U U (θ j) C) ∧
+        (∀ j, ∀ z ∈ tsupport source, θ j =ᶠ[𝓝 z] fun _ => 1) ∧
+        (∀ j, (fun z => θ j z * source z) = source) ∧
+        (∀ j < depth, ∀ z ∈ tsupport (θ j), θ (j+1) z = 1) ∧
+        (∀ j, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) →
+          ‖y‖ < R → θ j =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1) ∧
+        (c ∉ U → ∀ j, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R ≤ ‖y‖) ∧
+        ∃ m f : ℕ, m+f = N ∧
+          (mesh:ℝ) ≤ B*w*a^gain*R^m ∧
+          (∀ T : ℝ, 0 ≤ T → |T*(if c ∈ U then 4*(r/w) else 2)| ≤ 4*T*B*a^gain*R^m) ∧
+          ∀ j ≤ depth, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R^m ≤ ‖y‖^m := by
+  intro e gain
+  let K := registeredOldCellJetPrice atlas geometry grade
+  let cmp₀ := original_charged_chart_displacement_near atlas geometry
+  let A := cmp₀.choose_spec.2.choose
+  have one : 1 ≤ A := cmp₀.choose_spec.2.choose_spec.1
+  obtain ⟨D₀,nn,δ,dp,ds,nested⟩ := registered_nested_fine_owner_data (n:=n) grade depth K order
+  let C := max D₀ K
+  let ρ := δ/2
+  have rp : 0 < ρ := half_pos dp
+  have rs : ρ ≤ 1 := (half_le_self dp.le).trans ds
+  obtain ⟨B,entry,bp,price,threshold,scale⟩ := registered_fine_grid_scale n par A one N ρ rp
+  have nb : (ρ^N)⁻¹ ≤ B := (le_mul_of_one_le_left (inv_nonneg.mpr (pow_nonneg rp.le N))
+    (by norm_num : (1:ℝ) ≤ 4)).trans price
+  refine ⟨ρ,C,B,entry,rp,rs,nn.trans (le_max_left _ _),bp,price,nb,?_⟩
+  intro site owner tensor met Host law body rad rooms part spectral detPrice same windows
+    entered funded carry origins gridChart idx a mesh fineWidth d w R mask
+  have hp : 0 < a := site.positive
+  have small : a ≤ 1 := site.small
+  obtain ⟨k,paid,_,provide⟩ := part.exists_registered_owner_grid_price_fixed rooms grade
+  obtain ⟨key,displacement⟩ := registered_fine_grid_books (atlas':=site.atlas) geometry
+    ⟨site.window,site.closed,site.inside⟩ same windows grade
+  have priceEq : k = K := paid.trans key
+  obtain ⟨ψ,smoothGuard,flatGuard,purchase⟩ := provide par funded carry origins gridChart idx
+  refine ⟨ψ,smoothGuard,flatGuard,?_⟩
+  intro i wide o chart source χ cmp r anchor atCell u U c
+  obtain ⟨_,_,_,back,support,_,held,_,_,_,flat,_,src,cut,_⟩ := purchase i wide ⟨anchor,atCell⟩
+  rw [priceEq] at src cut
+  have activeBody : (physicalGridSourceBody site.atlas site.center site.scale
+      origins mesh gridChart idx).Nonempty := ⟨site.chart gridChart anchor,anchor,atCell.1,rfl⟩
+  have visible : site.obs gridChart ⊆ (site.chart gridChart).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff gridChart) _ _
+  have atTarget : closedBall (nativeGridCenter (origins gridChart) mesh idx)
+      (materialGridRadius n mesh) ⊆ (site.chart gridChart).target :=
+    fun _ hy => visible (physicalGrid_closedBall_observed site origins mesh gridChart idx activeBody funded.2.2.2.1 hy)
+  have placed (x : M) (hx : x ∈ chart.symm '' tsupport χ) :
+      x ∈ (site.chart gridChart).source ∧
+        site.chart gridChart x ∈ closedBall (nativeGridCenter (origins gridChart) mesh idx)
+          (materialGridRadius n mesh) := by
+    have loc : x ∈ (site.chart gridChart).symm '' ball
+        (nativeGridCenter (origins gridChart) mesh idx) (materialGridRadius n mesh) :=
+      back ((image_mono held) hx)
+    obtain ⟨y,hy,rfl⟩ := loc
+    have hy' : y ∈ closedBall (nativeGridCenter (origins gridChart) mesh idx)
+        (materialGridRadius n mesh) := ball_subset_closedBall hy
+    rw [(site.chart gridChart).right_inv (atTarget hy')]
+    exact ⟨(site.chart gridChart).map_target (atTarget hy'),hy'⟩
+  obtain ⟨_,reach,short,_,_,bodySource,inside,room,window,interior,gate⟩ :=
+    registered_old_projection_window (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
+      (Host:=Host) (law:=law) (body:=body) rooms part i par funded wide carry origins gridChart idx anchor atCell
+  obtain ⟨_,guardHeld,far⟩ := gate χ held
+  have plateau : ∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ => 1 :=
+    fun z hz => flat z (support hz)
+  obtain ⟨_,θ,compact,under,active,smooth,jets,flatSource,identity,nest,offset⟩ :=
+    nested par a hp source χ c cut guardHeld plateau
+  have ratio : (fineWidth:ℝ) = (mesh:ℝ)*a^par.β := by
+    change Real.sqrt (a^(e+2*par.β)) = Real.sqrt (a^e)*a^par.β
+    rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul hp.le,
+      ← Real.rpow_add hp]
+    congr 1
+    ring
+  have annulus (j : ℕ) := registered_primary_actual_annulus (w:=fineWidth) (mesh:=mesh)
+    hp par.beta_pos ds ratio c (θ j) (offset j)
+  have fits : (d:ℝ) ≤ mesh := (annulus 0).2.1 (entered.trans threshold)
+  have outside (hc : c ∉ U) (j : ℕ) :
+      ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R ≤ ‖y‖ := by
+    have away := far c hc
+    exact (annulus j).2.2.2 (fun y hy => away.1.trans (away.2 (θ j) (under j) y hy))
+  obtain ⟨wp,ws,within,fine⟩ := scale a hp small entered
+  have radius : r = A*((2*((n:ℝ)+1))*(mesh:ℝ)) :=
+    congrArg (fun t : ℝ => t*((2*((n:ℝ)+1))*(mesh:ℝ))) displacement
+  have narrow : r ≤ w := radius.trans_le within
+  have priced : r ≤ B*w*a^gain := radius.trans_le fine
+  obtain ⟨_,m,f,split,wideEnough,shift,cost⟩ :=
+    registered_fine_old_cell_split (u:=u) (c:=c) (r:=r) (d:=d) (mesh:=mesh)
+      (w:=⟨w,wp⟩) N hp small rp buy price reach short priced (θ depth)
+      (fun hc => outside hc depth)
+  have lift : K ≤ C := le_max_right _ _
+  refine ⟨wp,ws,mul_pos rp (Real.rpow_pos_of_pos hp _),fits,fits.trans (reach.trans narrow),
+    reach,narrow,short,priced,room,window,interior,bodySource.trans inside,guardHeld,⟨atTarget,placed⟩,(image_mono held).trans back,
+    src.increase lift,cut.increase lift,θ,compact,under,active,smooth,?_,flatSource,identity,nest,
+    fun j => (annulus j).2.2.1,outside,m,f,split,wideEnough,shift,?_⟩
+  · intro j J hj
+    have full : ForcingJet (J+1) mesh univ univ (θ j) C :=
+      (jets (fun _ => J) (fun _ => hj) j).increase (le_max_left _ _)
+    refine ⟨full,?_⟩
+    simpa only [div_self mesh.property.ne',max_self,one_pow,one_mul] using
+      full.change_width (v:=mesh) (le_refl (J+1)) (subset_univ U) (subset_univ U)
+  · have mono (i k : ℕ) (hik : i ≤ k) (hk : k ≤ depth) : tsupport (θ i) ⊆ tsupport (θ k) := by
+      induction k, hik using Nat.le_induction with
+      | base => exact Subset.rfl
+      | succ k _ ih =>
+        intro z hz
+        apply subset_tsupport
+        exact (nest k hk z (ih (by omega) hz)).trans_ne one_ne_zero
+    intro j hj y hy
+    exact cost y (mono j depth hj le_rfl hy)
+
+#print axioms registered_fine_grid_prepaid_open
+
+theorem registered_fine_grid_prepaid_with_support
+    (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (grade depth N : ℕ) (order : 1 ≤ grade)
+    (buy : 7*(blockExponent stage/5120) ≤ (N:ℝ)*par.β) :
+    let e := blockExponent stage
+    let gain := 7*(e/5120)
+    ∃ ρ C B : ℝ, ∃ entry : Pos,
+    0 < ρ ∧ ρ ≤ 1 ∧ 0 ≤ C ∧ 0 < B ∧ 4*(ρ^N)⁻¹ ≤ B ∧ (ρ^N)⁻¹ ≤ B ∧
+    ∀ {site : Site} {owner : M → L}
+      {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+      {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+      {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
+      (part : ReachedGaussianPartition rooms) {spectral detPrice : Pos},
+    site.atlas = atlas → site.window = geometry.window → site.amplitude ≤ entry →
+    OriginalChargedRadialMeshAt site.atlas ⟨site.window,site.closed,site.inside⟩
+      par spectral detPrice site.amplitude site.positive →
+    (∀ o, tsupport (site.atlas.part o) ⊆ site.window o) →
+    ∀ (origins : L → X) (gridChart : L) (idx : Fin n → ℤ),
+    let a := site.amplitude
+    let mesh : Pos := ⟨Real.sqrt (a^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let fineWidth : Pos := ⟨Real.sqrt (a^(e+2*par.β)),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d := registeredPrimaryWidth fineWidth
+    let w := 33*a^(e/2-e/640)/128
+    let R := ρ*a^(-par.β)
+    let mask := physicalGridMask site.atlas site.center site.scale origins mesh gridChart idx
+    ∃ ψ : M → ℝ, ContMDiff IM 𝓘(ℝ,ℝ) ∞ ψ ∧
+    (∀ x ∈ tsupport mask, ψ =ᶠ[𝓝 x] fun _ => 1) ∧
+    ∀ i : ↥part.labels, 16*w ≤ part.width i.val →
+    let o := owner i.val
+    let chart := site.chart o
+    let source := chart.target.indicator (mask ∘ (chart.symm : X → M))
+    let χ := chart.target.indicator (ψ ∘ (chart.symm : X → M))
+    let cmp := original_charged_chart_displacement_near site.atlas ⟨site.window,site.closed,site.inside⟩
+    let r := cmp.choose_spec.2.choose*((2*((n:ℝ)+1))*(mesh:ℝ))
+    ∀ anchor ∈ tsupport mask ∩ tsupport (part.amplitude rooms i),
+    let u := chart anchor
+    let U := ball u (2*r)
+    ∀ c : X,
+      0 < w ∧ w ≤ 1 ∧ 0 < R ∧ (d:ℝ) ≤ mesh ∧ (d:ℝ) ≤ w ∧
+      (mesh:ℝ) ≤ r ∧ r ≤ w ∧ r ≤ 4*w ∧ r ≤ B*w*a^gain ∧
+      U ⊆ closedBall (rooms i.val).center (part.width i.val) ∧
+      U ⊆ (rooms i.val).packet.window ∩ chart.target ∧
+      U ⊆ CenteredGaussianMenu.sourceInterior site o ∧
+      tsupport source ⊆ U ∧ tsupport χ ⊆ U ∧
+      (closedBall (nativeGridCenter (origins gridChart) mesh idx) (materialGridRadius n mesh)
+          ⊆ (site.chart gridChart).target ∧
+        ∀ x ∈ chart.symm '' tsupport χ, x ∈ (site.chart gridChart).source ∧
+          site.chart gridChart x ∈ closedBall (nativeGridCenter (origins gridChart) mesh idx)
+            (materialGridRadius n mesh)) ∧
+      ForcingJet grade mesh univ univ source C ∧ ForcingJet grade mesh univ univ χ C ∧
+      ∃ θ : ℕ → X → ℝ,
+        (∀ j, HasCompactSupport (θ j)) ∧ (∀ j, tsupport (θ j) ⊆ tsupport χ) ∧
+        (∀ j, tsupport (θ j) ⊆ U) ∧ (∀ j, ContDiff ℝ ∞ (θ j)) ∧
+        (∀ j J, J+1 ≤ grade → ForcingJet (J+1) mesh univ univ (θ j) C ∧
+          ForcingJet (J+1) mesh U U (θ j) C) ∧
+        (∀ j, ∀ z ∈ tsupport source, θ j =ᶠ[𝓝 z] fun _ => 1) ∧
+        (∀ j, (fun z => θ j z * source z) = source) ∧
+        (∀ j < depth, ∀ z ∈ tsupport (θ j), θ (j+1) z = 1) ∧
+        (∀ j, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) →
+          ‖y‖ < R → θ j =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1) ∧
+        (c ∉ U → ∀ j, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R ≤ ‖y‖) ∧
+        ∃ m f : ℕ, m+f = N ∧
+          (mesh:ℝ) ≤ B*w*a^gain*R^m ∧
+          (∀ T : ℝ, 0 ≤ T → |T*(if c ∈ U then 4*(r/w) else 2)| ≤ 4*T*B*a^gain*R^m) ∧
+          ∀ j ≤ depth, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R^m ≤ ‖y‖^m := by
+  intro e gain
+  obtain ⟨ρ,C,B,entry,rp,rs,nn,bp,price,nb,serve⟩ :=
+    registered_fine_grid_prepaid_open (h:=h) (S:=S) atlas geometry par grade depth N order buy
+  refine ⟨ρ,C,B,entry,rp,rs,nn,bp,price,nb,?_⟩
+  intro site owner tensor met Host law body rad rooms part spectral detPrice same windows
+    entered funded carry origins gridChart idx a mesh fineWidth d w R mask
+  obtain ⟨ψ,smooth,flat,offer⟩ := serve (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
+    (Host:=Host) (law:=law) (body:=body) (rad:=rad) rooms part
+    (spectral:=spectral) (detPrice:=detPrice) same windows entered funded carry origins gridChart idx
+  refine ⟨ψ,smooth,flat,?_⟩
+  intro i wide o chart source χ cmp r anchor atCell u U c
+  obtain ⟨wp,ws,rpos,fits,narrow,reach,within,short,fine,home,inside,interior,src,guardHeld,placed,_,rest⟩ :=
+    offer i wide anchor atCell c
+  exact ⟨wp,ws,rpos,fits,narrow,reach,within,short,fine,home,inside,interior,src,guardHeld,placed,rest⟩
+
+#print axioms registered_fine_grid_prepaid_with_support
+
 theorem registered_fine_grid_prepaid
     (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -203,82 +457,19 @@ theorem registered_fine_grid_prepaid
           (∀ T : ℝ, 0 ≤ T → |T*(if c ∈ U then 4*(r/w) else 2)| ≤ 4*T*B*a^gain*R^m) ∧
           ∀ j ≤ depth, ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R^m ≤ ‖y‖^m := by
   intro e gain
-  let K := registeredOldCellJetPrice atlas geometry grade
-  let cmp₀ := original_charged_chart_displacement_near atlas geometry
-  let A := cmp₀.choose_spec.2.choose
-  have one : 1 ≤ A := cmp₀.choose_spec.2.choose_spec.1
-  obtain ⟨D₀,nn,δ,dp,ds,nested⟩ := registered_nested_fine_owner_data (n:=n) grade depth K order
-  let C := max D₀ K
-  let ρ := δ/2
-  have rp : 0 < ρ := half_pos dp
-  have rs : ρ ≤ 1 := (half_le_self dp.le).trans ds
-  obtain ⟨B,entry,bp,price,threshold,scale⟩ := registered_fine_grid_scale n par A one N ρ rp
-  have nb : (ρ^N)⁻¹ ≤ B := (le_mul_of_one_le_left (inv_nonneg.mpr (pow_nonneg rp.le N))
-    (by norm_num : (1:ℝ) ≤ 4)).trans price
-  refine ⟨ρ,C,B,entry,rp,rs,nn.trans (le_max_left _ _),bp,price,nb,?_⟩
+  obtain ⟨ρ,C,B,entry,rp,rs,nn,bp,price,nb,serve⟩ :=
+    registered_fine_grid_prepaid_with_support (h:=h) (S:=S) atlas geometry par grade depth N order buy
+  refine ⟨ρ,C,B,entry,rp,rs,nn,bp,price,nb,?_⟩
   intro site owner tensor met Host law body rad rooms part spectral detPrice same windows
     entered funded carry origins gridChart idx a mesh fineWidth d w R mask
-  have hp : 0 < a := site.positive
-  have small : a ≤ 1 := site.small
-  obtain ⟨k,paid,_,provide⟩ := part.exists_registered_owner_grid_price_fixed rooms grade
-  obtain ⟨key,displacement⟩ := registered_fine_grid_books (atlas':=site.atlas) geometry
-    ⟨site.window,site.closed,site.inside⟩ same windows grade
-  have priceEq : k = K := paid.trans key
-  obtain ⟨ψ,smoothGuard,flatGuard,purchase⟩ := provide par funded carry origins gridChart idx
-  refine ⟨ψ,smoothGuard,flatGuard,?_⟩
+  obtain ⟨ψ,smooth,flat,offer⟩ := serve (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
+    (Host:=Host) (law:=law) (body:=body) (rad:=rad) rooms part
+    (spectral:=spectral) (detPrice:=detPrice) same windows entered funded carry origins gridChart idx
+  refine ⟨ψ,smooth,flat,?_⟩
   intro i wide o chart source χ cmp r anchor atCell u U c
-  obtain ⟨_,_,_,_,support,_,held,_,_,_,flat,_,src,cut,_⟩ := purchase i wide ⟨anchor,atCell⟩
-  rw [priceEq] at src cut
-  obtain ⟨_,reach,short,_,_,bodySource,inside,room,window,interior,gate⟩ :=
-    registered_old_projection_window (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
-      (Host:=Host) (law:=law) (body:=body) rooms part i par funded wide carry origins gridChart idx anchor atCell
-  obtain ⟨_,guardHeld,far⟩ := gate χ held
-  have plateau : ∀ z ∈ tsupport source, χ =ᶠ[𝓝 z] fun _ => 1 :=
-    fun z hz => flat z (support hz)
-  obtain ⟨_,θ,compact,under,active,smooth,jets,flatSource,identity,nest,offset⟩ :=
-    nested par a hp source χ c cut guardHeld plateau
-  have ratio : (fineWidth:ℝ) = (mesh:ℝ)*a^par.β := by
-    change Real.sqrt (a^(e+2*par.β)) = Real.sqrt (a^e)*a^par.β
-    rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul hp.le,← Real.rpow_mul hp.le,
-      ← Real.rpow_add hp]
-    congr 1
-    ring
-  have annulus (j : ℕ) := registered_primary_actual_annulus (w:=fineWidth) (mesh:=mesh)
-    hp par.beta_pos ds ratio c (θ j) (offset j)
-  have fits : (d:ℝ) ≤ mesh := (annulus 0).2.1 (entered.trans threshold)
-  have outside (hc : c ∉ U) (j : ℕ) :
-      ∀ y : X, c+(d:ℝ) • y ∈ tsupport (θ j) → R ≤ ‖y‖ := by
-    have away := far c hc
-    exact (annulus j).2.2.2 (fun y hy => away.1.trans (away.2 (θ j) (under j) y hy))
-  obtain ⟨wp,ws,within,fine⟩ := scale a hp small entered
-  have radius : r = A*((2*((n:ℝ)+1))*(mesh:ℝ)) :=
-    congrArg (fun t : ℝ => t*((2*((n:ℝ)+1))*(mesh:ℝ))) displacement
-  have narrow : r ≤ w := radius.trans_le within
-  have priced : r ≤ B*w*a^gain := radius.trans_le fine
-  obtain ⟨_,m,f,split,wideEnough,shift,cost⟩ :=
-    registered_fine_old_cell_split (u:=u) (c:=c) (r:=r) (d:=d) (mesh:=mesh)
-      (w:=⟨w,wp⟩) N hp small rp buy price reach short priced (θ depth)
-      (fun hc => outside hc depth)
-  have lift : K ≤ C := le_max_right _ _
-  refine ⟨wp,ws,mul_pos rp (Real.rpow_pos_of_pos hp _),fits,fits.trans (reach.trans narrow),
-    reach,narrow,short,priced,room,window,interior,bodySource.trans inside,guardHeld,
-    src.increase lift,cut.increase lift,θ,compact,under,active,smooth,?_,flatSource,identity,nest,
-    fun j => (annulus j).2.2.1,outside,m,f,split,wideEnough,shift,?_⟩
-  · intro j J hj
-    have full : ForcingJet (J+1) mesh univ univ (θ j) C :=
-      (jets (fun _ => J) (fun _ => hj) j).increase (le_max_left _ _)
-    refine ⟨full,?_⟩
-    simpa only [div_self mesh.property.ne',max_self,one_pow,one_mul] using
-      full.change_width (v:=mesh) (le_refl (J+1)) (subset_univ U) (subset_univ U)
-  · have mono (i k : ℕ) (hik : i ≤ k) (hk : k ≤ depth) : tsupport (θ i) ⊆ tsupport (θ k) := by
-      induction k, hik using Nat.le_induction with
-      | base => exact Subset.rfl
-      | succ k _ ih =>
-        intro z hz
-        apply subset_tsupport
-        exact (nest k hk z (ih (by omega) hz)).trans_ne one_ne_zero
-    intro j hj y hy
-    exact cost y (mono j depth hj le_rfl hy)
+  obtain ⟨wp,ws,rpos,fits,narrow,reach,within,short,fine,home,inside,interior,src,guardHeld,_,rest⟩ :=
+    offer i wide anchor atCell c
+  exact ⟨wp,ws,rpos,fits,narrow,reach,within,short,fine,home,inside,interior,src,guardHeld,rest⟩
 
 #print axioms registered_fine_grid_prepaid
 

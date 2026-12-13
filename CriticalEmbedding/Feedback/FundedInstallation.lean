@@ -157,7 +157,7 @@ def SpatialGridPriceBook.BlockedPrefix (bad : SpatialGridPriceBook → ℕ → P
     ∃ plan : SpatialGridPriceBook, (∀ k < r, plan.AgreesAt past k) ∧
       plan.AgreesAt offer r ∧ bad plan r
 
-private theorem funded_blocked_prefix (bad : SpatialGridPriceBook → ℕ → Prop)
+theorem funded_blocked_prefix (bad : SpatialGridPriceBook → ℕ → Prop)
     (every : ∀ plan : SpatialGridPriceBook, ∃ r, bad plan r) :
     SpatialGridPriceBook.BlockedPrefix bad := by
   classical
@@ -186,7 +186,7 @@ private theorem funded_blocked_prefix (bad : SpatialGridPriceBook → ℕ → Pr
 
 /-- A fixed schedule admitting failures for every threshold vector
 has one stage that fails at arbitrarily small positive thresholds. -/
-private theorem funded_recurs (bad : ℕ → ℝ → Prop)
+theorem funded_recurs (bad : ℕ → ℝ → Prop)
     (every : ∀ limit : ℕ → ℝ, (∀ r, 0 < limit r) → ∃ r, bad r (limit r)) :
     ∃ r, ∀ t : ℝ, 0 < t → bad r t := by
   classical
@@ -208,9 +208,10 @@ variable (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n)
 
 /-- Fix the origin rule before the budget is returned, but allow it to
 read the very map and scales of the installation. -/
-def SpatialGridPriceBook.FailedOn
+def SpatialGridPriceBook.FailedWithRows
     (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
-    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ) : Prop :=
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ)
+    (roomRows : (M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop) : Prop :=
   let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
   let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
   let sampling := fun k ↦ pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geometry k
@@ -226,7 +227,7 @@ def SpatialGridPriceBook.FailedOn
   ∃ (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
     (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) Fstar (chord/2) (gap/4)),
-    2 ≤ I.K ∧ Endpoint.FundedUpdatedRoomRows ag j q Fstar s μ guard rowBound ∧
+    2 ≤ I.K ∧ roomRows Fstar s μ guard rowBound ∧
     let c := origin blocks h Fstar s μ
     ∃ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ),
       (∀ k, 0 < budget k ∧ finiteExitCap ag blocks budget guard hg k ≤ capAt plan k) ∧
@@ -253,6 +254,13 @@ def SpatialGridPriceBook.FailedOn
             cover.countRate ≤ (plan.seed r).primaryCount.coefficient ∧
             Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m (plan.inverse r) (plan.seed r)
               box primary.selected cover)
+
+def SpatialGridPriceBook.FailedOn
+    (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
+    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ) (t : ℝ) : Prop :=
+  SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag geometry collar
+    g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t
+    (Endpoint.FundedUpdatedRoomRows ag j q)
 
 def SpatialGridPriceBook.FailedAt
     (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
@@ -305,7 +313,7 @@ theorem SpatialGridPriceBook.blocked_prefix_of_no_funding
     hs smooth hμ hμ₁ hg small low.le correction incoming hess
   refine ⟨r,?_⟩
   refine ⟨blocks,?_⟩
-  unfold SpatialGridPriceBook.FailedOn
+  unfold SpatialGridPriceBook.FailedOn SpatialGridPriceBook.FailedWithRows
   exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
     fun k ↦ ⟨(bounded k).1,(cut k).trans (min_le_left _ _)⟩,reader,
     p,reached,std,start,small,(cut r).trans (min_le_right _ _),low,correction,pass,uniform,hess,missing⟩
@@ -357,7 +365,7 @@ theorem SpatialGridPriceBook.recurs_of_installed
   have uniform := funded_reference_price_uniform (blocks:=blocks) (budget:=budget)
     (depth:=nativeGridFeedbackDepth n) hs smooth hμ hμ₁ hg small low.le correction incoming hess
   refine ⟨r,?_⟩
-  unfold SpatialGridPriceBook.FailedOn
+  unfold SpatialGridPriceBook.FailedOn SpatialGridPriceBook.FailedWithRows
   exact ⟨ticket,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
     fun k ↦ ⟨(under k).1,(bounded k).trans (min_le_left _ _)⟩,reader,p,reached,std,start,small,
     (bounded r).trans (min_le_right _ _),low,correction,pass,uniform,hess,missing⟩
