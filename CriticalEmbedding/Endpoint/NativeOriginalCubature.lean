@@ -162,6 +162,237 @@ theorem exists_compact_probability_rule [TopologicalSpace Θ] [CompactSpace Θ] 
 
 end ConvexReading
 
+section FiniteCorrection
+
+variable {I : Type*} [Fintype I]
+
+/-- Coordinate change from measured columns back to the original slots. -/
+private def correctedCoordinates (T : I → I → ℝ) : (I → ℝ) →ₗ[ℝ] (I → ℝ) where
+  toFun x i := x i + ∑ j, T i j * x j
+  map_add' x y := by
+    funext i
+    simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+    ring
+  map_smul' a x := by
+    funext i
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_add, Finset.mul_sum]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+
+private theorem correctedCoordinates_bound (T : I → I → ℝ) (w : I → ℝ)
+    (pos : ∀ i, 0 < w i) {η : ℝ} (small : η < 1)
+    (rows : ∀ i, ∑ j, |T i j| * w j ≤ η * w i)
+    (x : I → ℝ) {b : ℝ} (read : ∀ i, |correctedCoordinates T x i| ≤ b * w i) (i : I) :
+    |x i| ≤ b / (1 - η) * w i := by
+  classical
+  obtain ⟨k,_,largest⟩ := Finset.exists_max_image Finset.univ
+    (fun j => |x j| / w j) ⟨i, Finset.mem_univ i⟩
+  let r := |x k| / w k
+  have rn : 0 ≤ r := div_nonneg (abs_nonneg _) (pos k).le
+  have peak : r * w k = |x k| := div_mul_cancel₀ _ (pos k).ne'
+  have cap (j : I) : |x j| ≤ r * w j := (div_le_iff₀ (pos j)).mp (largest j (Finset.mem_univ j))
+  have off : |∑ j, T k j * x j| ≤ r * (η * w k) := by
+    calc
+      _ ≤ ∑ j, |T k j * x j| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ j, r * (|T k j| * w j) := by
+        apply Finset.sum_le_sum
+        intro j _
+        rw [abs_mul, mul_left_comm r]
+        exact mul_le_mul_of_nonneg_left (cap j) (abs_nonneg _)
+      _ ≤ _ := by
+        rw [← Finset.mul_sum]
+        exact mul_le_mul_of_nonneg_left (rows k) rn
+  have worst : r * w k ≤ b * w k + r * (η * w k) := by
+    rw [peak, show x k = correctedCoordinates T x k - ∑ j, T k j * x j from
+      (add_sub_cancel_right (x k) (∑ j, T k j * x j)).symm]
+    exact (abs_sub _ _).trans (add_le_add (read k) off)
+  have paid : r ≤ b / (1-η) := by
+    apply (le_div_iff₀ (sub_pos.mpr small)).mpr
+    apply (mul_le_mul_iff_left₀ (pos k)).mp
+    linarith only [worst]
+  exact (cap i).trans (mul_le_mul_of_nonneg_right paid (pos i).le)
+
+/-- Rebalance positive masses without moving any nodes. The error
+estimate is relative even if individual node weights are tiny. -/
+theorem exists_positive_cubature_correction (T : I → I → ℝ) (w : I → ℝ)
+    (pos : ∀ i, 0 < w i) {η : ℝ} (small : η < 1/2)
+    (rows : ∀ i, ∑ j, |T i j| * w j ≤ η * w i) :
+    ∃ u : I → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - w i| ≤ η / (1-η) * w i) ∧
+      (∀ i, u i + ∑ j, T i j * u j = w i) ∧
+      ((∀ j, ∑ i, T i j = 0) → ∑ i, u i = ∑ i, w i) := by
+  have lt : η < 1 := by linarith
+  let A := correctedCoordinates T
+  have inj : Function.Injective A := by
+    intro x y same
+    have zero : A (x-y) = 0 := by rw [map_sub, same, sub_self]
+    have paid (i : I) : |A (x-y) i| ≤ 0 * w i := by rw [zero]; simp
+    funext i
+    have h := correctedCoordinates_bound T w pos lt rows (x-y) paid i
+    simpa only [Pi.sub_apply, zero_div, zero_mul, abs_nonpos_iff, sub_eq_zero] using h
+  obtain ⟨u,hu⟩ := (LinearMap.injective_iff_surjective (f:=A)).mp inj w
+  have eq (i : I) : u i + ∑ j, T i j * u j = w i := congrFun hu i
+  have forcing (i : I) : |A (u-w) i| ≤ η * w i := by
+    rw [map_sub, hu, Pi.sub_apply]
+    change |w i - (w i + ∑ j, T i j * w j)| ≤ _
+    rw [show w i - (w i + ∑ j, T i j * w j) = -(∑ j, T i j * w j) by ring, abs_neg]
+    apply (Finset.abs_sum_le_sum_abs _ _).trans
+    refine le_trans (le_of_eq ?_) (rows i)
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [abs_mul, abs_of_pos (pos j)]
+  have close (i : I) : |u i - w i| ≤ η / (1-η) * w i :=
+    correctedCoordinates_bound T w pos lt rows (u-w) forcing i
+  refine ⟨u,?_,close,eq,?_⟩
+  · intro i
+    have ratio : η / (1-η) < 1 := (div_lt_iff₀ (sub_pos.mpr lt)).mpr (by linarith)
+    have h := (close i).trans_lt (mul_lt_mul_of_pos_right ratio (pos i))
+    linarith only [h,neg_le_abs (u i - w i)]
+  · intro mass
+    have total : (∑ i, (u i + ∑ j, T i j * u j)) = ∑ i, w i :=
+      Finset.sum_congr rfl (fun i _ => eq i)
+    rw [Finset.sum_add_distrib, Finset.sum_comm (f:=fun i j => T i j * u j)] at total
+    simpa only [← Finset.sum_mul, mass, zero_mul, Finset.sum_const_zero, add_zero] using total
+
+/-- Cancellation holds in any observation space, including functions
+of the chart variable. Every term outside the represented span remains
+in the explicit error and uses the very same corrected weights. -/
+theorem corrected_cubature_readout (T : I → I → ℝ) (w u : I → ℝ)
+    (solve : ∀ i, u i + ∑ j, T i j * u j = w i)
+    {Y : Type*} [AddCommGroup Y] [Module ℝ Y] (prior measured : I → Y) :
+    ∑ j, u j • measured j = (∑ i, w i • prior i) +
+      ∑ j, u j • (measured j - prior j - ∑ i, T i j • prior i) := by
+  have account : ∑ i, w i • prior i =
+      (∑ j, u j • prior j) + ∑ j, u j • (∑ i, T i j • prior i) := by
+    simp only [← solve, add_smul, Finset.sum_add_distrib, Finset.sum_smul,
+      Finset.smul_sum, smul_smul]
+    congr 1
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [mul_comm]
+  rw [account]
+  simp only [smul_sub,Finset.sum_sub_distrib]
+  abel
+
+/-- A mass preserving transfer of slot weights. The target stays
+the original moment integral even when observations change. -/
+theorem PositiveMomentRule.corrected_readout {Θ V : Type*} [MeasurableSpace Θ]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {ν : Measure Θ} {φ : Θ → V} {N : ℕ} (R : PositiveMomentRule ν φ N)
+    (T : Fin N → Fin N → ℝ) {η : ℝ} (small : η < 1/2)
+    (rows : ∀ i, ∑ j, |T i j| * R.weight j ≤ η * R.weight i)
+    (mass : ∀ j, ∑ i, T i j = 0) :
+    ∃ u : Fin N → ℝ, (∀ i, 0 < u i) ∧ (∑ i, u i) = 1 ∧
+      (∀ i, |u i - R.weight i| ≤ η / (1-η) * R.weight i) ∧
+      ∀ measured : Fin N → V, ∑ j, u j • measured j = (∫ θ, φ θ ∂ν) +
+        ∑ j, u j • (measured j - φ (R.node j) - ∑ i, T i j • φ (R.node i)) := by
+  obtain ⟨u,positive,close,solve,total⟩ :=
+    exists_positive_cubature_correction T R.weight R.positive small rows
+  refine ⟨u,positive,(total mass).trans R.total,close,?_⟩
+  intro measured
+  rw [← R.moment]
+  exact corrected_cubature_readout T R.weight u solve (fun i => φ (R.node i)) measured
+
+#print axioms exists_positive_cubature_correction
+#print axioms corrected_cubature_readout
+#print axioms PositiveMomentRule.corrected_readout
+
+/-- The same relative gain controls every normed observation, including
+an iterated derivative at any point of the observation domain. -/
+theorem cubature_error_of_relative_gain (w u : I → ℝ) {η : ℝ}
+    (small : η < 1) (pos : ∀ i, 0 < u i)
+    (close : ∀ i, |u i - w i| ≤ η / (1-η) * w i)
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (err : I → Y) (cost : I → ℝ) (bound : ∀ i, ‖err i‖ ≤ cost i) :
+    ‖∑ j, u j • err j‖ ≤ (∑ j, w j * cost j) / (1-η) := by
+  have denom := sub_pos.mpr small
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_div]
+  apply Finset.sum_le_sum
+  intro i _
+  have cap : u i ≤ w i / (1-η) := by
+    calc
+      _ ≤ w i + η / (1-η) * w i := by linarith only [le_abs_self (u i - w i), close i]
+      _ = _ := by field_simp; ring
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (pos i)]
+  calc
+    _ ≤ u i * cost i := mul_le_mul_of_nonneg_left (bound i) (pos i).le
+    _ ≤ w i / (1-η) * cost i :=
+      mul_le_mul_of_nonneg_right cap ((norm_nonneg _).trans (bound i))
+    _ = _ := by ring
+
+/-- Sum signed feedback matrices by degree before solving. The same
+positive weights work for all observations of the columns. -/
+theorem graded_cubature_correction {K : Type*} [Fintype K]
+    (T : K → I → I → ℝ) (w : I → ℝ) (pos : ∀ i, 0 < w i)
+    (fee : K → ℝ) (small : ∑ k, fee k < 1/2)
+    (rows : ∀ k i, ∑ j, |T k i j| * w j ≤ fee k * w i) :
+    let η := ∑ k, fee k
+    ∃ u : I → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - w i| ≤ η / (1-η) * w i) ∧
+      (∀ i, u i + ∑ j, (∑ k, T k i j) * u j = w i) ∧
+      ∀ {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+        (prior measured : I → Y) (cost : I → ℝ),
+        (∀ j, ‖measured j - prior j - ∑ k, ∑ i, T k i j • prior i‖ ≤ cost j) →
+        ‖(∑ j, u j • measured j) - ∑ i, w i • prior i‖ ≤ (∑ j, w j * cost j) / (1-η) := by
+  intro η
+  let A := fun i j => ∑ k, T k i j
+  have paid (i : I) : ∑ j, |A i j| * w j ≤ η * w i := by
+    calc
+      _ ≤ ∑ j, (∑ k, |T k i j|) * w j :=
+        Finset.sum_le_sum fun j _ =>
+          mul_le_mul_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) (pos j).le
+      _ = ∑ k, ∑ j, |T k i j| * w j := by
+        simp only [Finset.sum_mul]
+        rw [Finset.sum_comm]
+      _ ≤ ∑ k, fee k * w i := Finset.sum_le_sum fun k _ => rows k i
+      _ = _ := (Finset.sum_mul _ _ _).symm
+  obtain ⟨u,up,close,solve,_⟩ := exists_positive_cubature_correction A w pos small paid
+  refine ⟨u,up,close,solve,?_⟩
+  intro Y _ _ prior measured cost bound
+  rw [corrected_cubature_readout A w u solve prior measured, add_sub_cancel_left]
+  refine cubature_error_of_relative_gain w u (η:=η) (by dsimp [η]; linarith) up close _ cost ?_
+  intro j
+  have column : ∑ i, A i j • prior i = ∑ k, ∑ i, T k i j • prior i := by
+    simp only [A, Finset.sum_smul]
+    rw [Finset.sum_comm]
+  rw [column]
+  exact bound j
+
+#print axioms cubature_error_of_relative_gain
+#print axioms graded_cubature_correction
+
+/-- Apply the gain estimate to a residual known only on an observer
+chart. Smoothness is needed at the point of observation only. -/
+theorem corrected_cubature_observer_jet (w u : I → ℝ) {η : ℝ}
+    (small : η < 1) (pos : ∀ i, 0 < u i)
+    (close : ∀ i, |u i - w i| ≤ η / (1-η) * w i)
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {s : Set X} (op : IsOpen s) {x : X} (hx : x ∈ s)
+    (k : ℕ) (f : X → Y) (err : I → X → Y)
+    (same : Set.EqOn f (fun y => ∑ i, u i • err i y) s)
+    (reg : ∀ i, ContDiffAt ℝ k (err i) x)
+    (cost : I → ℝ) (bound : ∀ i, ‖iteratedFDerivWithin ℝ k (err i) s x‖ ≤ cost i) :
+    ‖iteratedFDerivWithin ℝ k f s x‖ ≤ (∑ i, w i * cost i) / (1-η) := by
+  have atPoint (i : I) : ‖iteratedFDeriv ℝ k (err i) x‖ ≤ cost i := by
+    simpa only [iteratedFDerivWithin_of_isOpen k op hx] using bound i
+  have split : iteratedFDerivWithin ℝ k f s x =
+      ∑ i, u i • iteratedFDeriv ℝ k (err i) x := by
+    rw [same.iteratedFDerivWithin k hx, iteratedFDerivWithin_of_isOpen k op hx,
+      iteratedFDeriv_fun_sum_apply (fun i _ => (reg i).const_smul (u i))]
+    exact Finset.sum_congr rfl (fun i _ => iteratedFDeriv_const_smul_apply' (reg i))
+  rw [split]
+  exact cubature_error_of_relative_gain w u small pos close
+    (fun i => iteratedFDeriv ℝ k (err i) x) cost atPoint
+
+#print axioms corrected_cubature_observer_jet
+
+end FiniteCorrection
+
 section DegreeTable
 
 variable {σ : Type*} [Fintype σ]
