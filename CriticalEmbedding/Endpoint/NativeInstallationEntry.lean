@@ -15,6 +15,11 @@ of the actual terminal measurement.
 noncomputable section
 namespace CriticalEmbedding.Endpoint
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
+
 open Function Set Filter Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar GlobalEmbedding.Offline
 open Installation Installation.FiniteInstallationFamily Installation.TerminalMetricBudget
 open Installation.TerminalMetricBudget.InstalledPacket Installation.DonorGramJets
@@ -24,6 +29,9 @@ open scoped BigOperators ContDiff InnerProductSpace Topology NNReal
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "IM" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
+open scoped Bundle
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance 2200] finiteInstallationRiemannianTangentNorm
 private abbrev EntryScale := {r : ℝ // 0<r}
 
 section VerticalReadout
@@ -178,20 +186,20 @@ theorem native_installation_amplitude (count : ℕ) (a K cb db : ℝ) (ha : 0<a)
     (nn : 0≤K) (hc : 0<cb) (hd : 0<db) :
     ∃ α>0, α≤1 ∧ ∀ A : ℝ, 0<A → A<α →
       (count:ℝ)*(2*((2/a)*(K*A)))≤cb/2 ∧ (count:ℝ)*(2*(K*A))≤db/4 := by
-  let D := (count:ℝ)*(2*((2/a)*K))
+  let «D» := (count:ℝ)*(2*((2/a)*K))
   let V := (count:ℝ)*(2*K)
-  have d : 0≤D := by dsimp only [D]; positivity
+  have d : 0≤«D» := by dsimp only [«D»]; positivity
   have v : 0≤V := by dsimp only [V]; positivity
-  have denD : 0<1+D := by linarith
+  have denD : 0<1+«D» := by linarith
   have denV : 0<1+V := by linarith
-  let α := min 1 (min ((cb/2)/(1+D)) ((db/4)/(1+V)))
+  let α := min 1 (min ((cb/2)/(1+«D»)) ((db/4)/(1+V)))
   refine ⟨α,lt_min zero_lt_one (lt_min (div_pos (half_pos hc) denD) (div_pos (by linarith) denV)),
     min_le_left _ _,?_⟩
   intro A hp small
   have inner := small.trans_le (min_le_right _ _)
   have dpaid := (lt_div_iff₀ denD).mp (inner.trans_le (min_le_left _ _))
   have vpaid := (lt_div_iff₀ denV).mp (inner.trans_le (min_le_right _ _))
-  dsimp only [D] at dpaid
+  dsimp only [«D»] at dpaid
   dsimp only [V] at vpaid
   constructor <;> nlinarith only [dpaid,vpaid,hp]
 
@@ -221,10 +229,10 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
         let raw := initialCriticalGraph hn δ u b
         let maps := historyMap (n:=n) data bank raw r σ pulse μp
         let pre := maps (m+1)
-        ∀ (T : TerminalFourierData Reg Res Mode M W) (D : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
+        ∀ (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
           (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
-          (mat : TerminalReceiverMaterials (physicalTerminalLabels D) Donor Copy M n (criticalDim n) (criticalDim n)),
-        let last := terminalInstalledMap T D (fun x => terminalWeakReader (L x))
+          (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)),
+        let last := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
           (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C
         let F := nativeInstalledHistory data bank raw r σ pulse μp last
         ∀ (e : Patch → OpenPartialHomeomorph M (Eu n)) (U : Patch → Set (Eu n)),
@@ -243,7 +251,7 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
           I.K=m+2 ∧ I.F=F ∧ I.U=(fun j => F (j+1)-F j) ∧
           (∀ j≤m+1, I.F j=maps j) ∧ I.F (m+2)=last ∧
           Reference.Draft.heightMargins (P ∘ last) distG (cb/2) (db/2) ∧
-          IsClosedEmbedding last := by
+          Topology.IsClosedEmbedding last := by
   letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distG P
   obtain ⟨c,d,hb₀⟩ := Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) binj bimm
@@ -256,7 +264,7 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
   obtain ⟨α,pos,short,pay⟩ := native_installation_amplitude (m+2) a K (δ*c) (δ*d) ha (add_nonneg np nt)
     height.1 height.2.1
   refine ⟨α,pos,short,?_⟩
-  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T D L receive mat last F
+  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat last F
     e U he target covers half floor reg val der lastReg lastVal lastDer
   have begins : F 0=raw := nativeInstalledHistory_first data bank raw r σ pulse μp last
   have atPre (j : ℕ) (hj : j≤m+1) : F j=maps j := if_pos hj
@@ -303,21 +311,21 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
 family the pulse coefficient is its reference energy, and the residual
 coefficient is the sum of the two physical Fourier quadratures. -/
 theorem installed_four_part_nonnegative (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (P : M → Eu (2*n-1))
+    («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (P : M → Eu (2*n-1))
     (recipe : Recipe M m k) (v : Fin k → M → Eu (2*n-1))
     (hv : ∀ i x, recipe.weight i x≠0 → v i x∈normalSpace (I:=IM n) P x)
-    (pulse : ∀ x,D.pulseEnergy x=referencePulseEnergy recipe P v hv x (2*Real.pi))
+    (pulse : ∀ x,«D».pulseEnergy x=referencePulseEnergy recipe P v hv x (2*Real.pi))
     (A : ℝ) (x : M) (q : TangentSpace (IM n) x) :
-    0≤(T.install D).family A x q q := by
-  let D' := T.install D
-  have ep : 0≤D'.pulseEnergy x := by
-    change 0≤D.pulseEnergy x
+    0≤(T.install «D»).family A x q q := by
+  let «D»' := T.install «D»
+  have ep : 0≤«D»'.pulseEnergy x := by
+    change 0≤«D».pulseEnergy x
     rw [pulse]
     exact PulseCompanion.energy_nonneg _ _
-  have er (j : Res) : 0≤D'.residualEnergy j x := by
+  have er (j : Res) : 0≤«D»'.residualEnergy j x := by
     change 0≤(1/2:ℝ)*∑ i : Fin 2, (‖T.cosAccel j x i‖^2+‖T.sinAccel j x i‖^2)/(TerminalFourierData.harmonicOrder i:ℝ)^2
     positivity
-  change 0≤D'.family A x q q
+  change 0≤«D»'.family A x q q
   rw [SlowDebit.FourPartData.family_apply]
   apply mul_nonneg (sq_nonneg _)
   apply add_nonneg
@@ -333,15 +341,15 @@ theorem installed_four_part_nonnegative (T : TerminalFourierData Reg Res Mode M 
 
 theorem actual_h2_graph_strictly_short (hn : 7≤n) (g : Reference.Draft.Metric n M)
     (u P : M → Eu (2*n-1)) (b : M → Eu (2*n+1)) (δ A : ℝ)
-    (T : TerminalFourierData Reg Res Mode M W) (D : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
+    (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
     (recipe : Recipe M m k) (v : Fin k → M → Eu (2*n-1))
     (hv : ∀ i x, recipe.weight i x≠0 → v i x∈normalSpace (I:=IM n) P x)
-    (pulse : ∀ x,D.pulseEnergy x=referencePulseEnergy recipe P v hv x (2*Real.pi))
+    (pulse : ∀ x,«D».pulseEnergy x=referencePulseEnergy recipe P v hv x (2*Real.pi))
     (gap : ∀ x q, q≠0 → 0<originalResidual g (initialCriticalGraph hn δ u b) x q q-
-      (T.install D).family A x q q) :
+      (T.install «D»).family A x q q) :
     ∀ x q, q≠0 → inducedMetric (I:=IM n) (initialCriticalGraph hn δ u b) x q q<g.inner x q q := by
   intro x q nonzero
-  have paid := installed_four_part_nonnegative T D P recipe v hv pulse A x q
+  have paid := installed_four_part_nonnegative T «D» P recipe v hv pulse A x q
   have free := gap x q nonzero
   change 0<(g.inner x q q-inducedMetric (I:=IM n) (initialCriticalGraph hn δ u b) x q q)-_ at free
   linarith
@@ -358,19 +366,19 @@ variable {n m k : ℕ} {M Reg Ord Res Ax Mode Site : Type*} [Fintype Reg]
 actual inverse chart. The master phases are the same registered integer
 readings in both charts. Off-diagonal test arguments are independent. -/
 theorem native_terminal_debit_pullback (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (sep : T.RowSeparation D)
+    («D» : SlowDebit.FourPartData Ord Res Ax Mode Site M) (sep : T.RowSeparation «D»)
     (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (A : ℝ) (z : Eu n) (hz : z∈e.target) (p q : Eu n) :
     let inv := (e.symm : Eu n → M)
     let I := inverseChartTangent e z
-    terminalDebit (terminalFourierChartData T inv) (terminalDebitChartData D inv) A z p q =
-      formalTrigMean (T.residualGram D A (inv z) (I p) (I q)) +
-        ∑ i∈D.axes, formalTrigMean (T.masterGram D A i (inv z) (I p) (I q)) := by
+    terminalDebit (terminalFourierChartData T inv) (terminalDebitChartData «D» inv) A z p q =
+      formalTrigMean (T.residualGram «D» A (inv z) (I p) (I q)) +
+        ∑ i∈«D».axes, formalTrigMean (T.masterGram «D» A i (inv z) (I p) (I q)) := by
   intro inv I
   let T' := terminalFourierChartData T inv
-  let D' := terminalDebitChartData D inv
-  have sep' : T'.RowSeparation D' := ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
+  let «D»' := terminalDebitChartData «D» inv
+  have sep' : T'.RowSeparation «D»' := ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
   have registered (row : Reg → ℤ) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (T.read row) := by
     apply ContMDiff.sum
     intro i _
@@ -379,28 +387,28 @@ theorem native_terminal_debit_pullback (T : TerminalFourierData Reg Res Mode M W
       mvfderiv (IM n) (T'.read row) z v=mvfderiv (IM n) (T.read row) (inv z) (I v) := by
     rw [mvfderiv_eq_fderiv]
     exact (chartPhase_apply (T.read row) (registered row) e he z hz v).symm
-  have residual : formalTrigMean (T'.residualGram D' A z p q)=
-      formalTrigMean (T.residualGram D A (inv z) (I p) (I q)) := by
-    rw [T'.residualMean_of_separated D' A z p q sep'.residual sep'.residualOpp,
-      T.residualMean_of_separated D A (inv z) (I p) (I q) sep.residual sep.residualOpp]
+  have residual : formalTrigMean (T'.residualGram «D»' A z p q)=
+      formalTrigMean (T.residualGram «D» A (inv z) (I p) (I q)) := by
+    rw [T'.residualMean_of_separated «D»' A z p q sep'.residual sep'.residualOpp,
+      T.residualMean_of_separated «D» A (inv z) (I p) (I q) sep.residual sep.residualOpp]
     congr 1
     apply Finset.sum_congr rfl
     intro j _
     change _ * (mvfderiv (IM n) (T'.read (T.residualRow j)) z p *
       mvfderiv (IM n) (T'.read (T.residualRow j)) z q) = _
     rw [pull,pull] <;> rfl
-  have master (i : Ax) (hi : i∈D.axes) : formalTrigMean (T'.masterGram D' A i z p q)=
-      formalTrigMean (T.masterGram D A i (inv z) (I p) (I q)) := by
-    rw [T'.masterMean_of_axis_separation D' A i z p q (sep'.master i hi) (sep'.masterOpp i hi),
-      T.masterMean_of_axis_separation D A i (inv z) (I p) (I q) (sep.master i hi) (sep.masterOpp i hi)]
+  have master (i : Ax) (hi : i∈«D».axes) : formalTrigMean (T'.masterGram «D»' A i z p q)=
+      formalTrigMean (T.masterGram «D» A i (inv z) (I p) (I q)) := by
+    rw [T'.masterMean_of_axis_separation «D»' A i z p q (sep'.master i hi) (sep'.masterOpp i hi),
+      T.masterMean_of_axis_separation «D» A i (inv z) (I p) (I q) (sep.master i hi) (sep.masterOpp i hi)]
     congr 1
     apply Finset.sum_congr rfl
     intro pair _
-    rw [T'.masterPhase_eq_integerRead D',T.masterPhase_eq_integerRead D,pull,pull] <;> rfl
+    rw [T'.masterPhase_eq_integerRead «D»',T.masterPhase_eq_integerRead «D»,pull,pull] <;> rfl
   have subtractBackground (b r m : ℝ) : (b+r+m)-b=r+m := by ring
   calc
-    _ = formalTrigMean (T'.residualGram D' A z p q)+
-        ∑ i∈D'.axes, formalTrigMean (T'.masterGram D' A i z p q) := subtractBackground _ _ _
+    _ = formalTrigMean (T'.residualGram «D»' A z p q)+
+        ∑ i∈«D»'.axes, formalTrigMean (T'.masterGram «D»' A i z p q) := subtractBackground _ _ _
     _ = _ := congrArg₂ (·+·) residual (Finset.sum_congr rfl master)
 
 /-- The two earlier entries are exactly the ordinary sum and the pulse
@@ -433,21 +441,21 @@ theorem native_prefix_purchases_apply (recipe : Recipe M m k) (bank : InitialCol
     simpa only [realize,if_pos (Nat.le_refl m)] using h.symm
 
 theorem native_window_two_slot_purchase (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation D)
+    («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation «D»)
     (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
     (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (raw : M → Eu (criticalDim n))
     (r : Fin m → EntryScale) (σ : Fin m → ℝ) (s : EntryScale) (μp A : ℝ)
     (φ : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.phase j)) (ψ : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ recipe.pulsePhase)
-    (book : ∀ x v w, (T.install D).family A x v w -
+    (book : ∀ x v w, (T.install «D»).family A x v w -
       (∑ j∈Finset.range (m+1),historyDebit (n:=n) recipe bank raw r σ s μp j x v w)=
-      formalTrigMean (T.residualGram D A x v w)+∑ i∈D.axes,formalTrigMean (T.masterGram D A i x v w))
+      formalTrigMean (T.residualGram «D» A x v w)+∑ i∈«D».axes,formalTrigMean (T.masterGram «D» A i x v w))
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
     (z : Eu n) (hz : z∈e.target) (p q : Eu n) :
-    (T.install D).family A (e.symm z) (inverseChartTangent e z p) (inverseChartTangent e z q)=
+    (T.install «D»).family A (e.symm z) (inverseChartTangent e z p) (inverseChartTangent e z q)=
       nativePrefixDebitCoordinates recipe bank raw r σ μp e z p q +
-      terminalDebit (terminalFourierChartData T (e.symm : Eu n → M)) (terminalDebitChartData D (e.symm : Eu n → M)) A z p q := by
+      terminalDebit (terminalFourierChartData T (e.symm : Eu n → M)) (terminalDebitChartData «D» (e.symm : Eu n → M)) A z p q := by
   rw [native_prefix_purchases_apply recipe bank raw r σ s μp φ ψ e he z hz,
-    native_terminal_debit_pullback T D sep slow e he A z hz]
+    native_terminal_debit_pullback T «D» sep slow e he A z hz]
   exact (sub_eq_iff_eq_add.mp (book _ _ _)).trans (add_comm _ _)
 
 end TwoSlotInvoice
@@ -502,27 +510,27 @@ private theorem chartGram_original (G : M → Eu (criticalDim n)) (sg : ContMDif
 window. The change in centering of the final position is a constant.
 The sign of both purchased Gram errors is negative. -/
 theorem native_window_entry_balance (T : TerminalFourierData Reg Res Mode M W)
-    (D : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation D)
+    («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation «D»)
     (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
     (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
     (raw : M → Eu (criticalDim n)) (r : Fin m → EntryScale) (σ : Fin m → ℝ) (pulse : EntryScale) (μp A : ℝ)
     (φ : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.phase j)) (ψ : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ recipe.pulsePhase)
-    (book : ∀ x v w, (T.install D).family A x v w -
+    (book : ∀ x v w, (T.install «D»).family A x v w -
       (∑ j∈Finset.range (m+1),historyDebit (n:=n) recipe bank raw r σ pulse μp j x v w)=
-      formalTrigMean (T.residualGram D A x v w)+∑ i∈D.axes,formalTrigMean (T.masterGram D A i x v w))
+      formalTrigMean (T.residualGram «D» A x v w)+∑ i∈«D».axes,formalTrigMean (T.masterGram «D» A i x v w))
     (g g' : Reference.Draft.Metric n M) (u : M → Eu (2*n-1))
     (hraw : ContMDiff (IM n) (IM (criticalDim n)) ∞ raw)
     (background : ∀ x p q, originalResidual g raw x p q=g'.inner x p q-inducedMetric (I:=IM n) u x p q)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
-    (w : Window Reg (physicalTerminalLabels D) Donor Copy n (criticalDim n) (criticalDim n))
+    (w : Window Reg (physicalTerminalLabels «D») Donor Copy n (criticalDim n) (criticalDim n))
     (last : M → Eu (criticalDim n)) (offset : Eu (criticalDim n))
     (hnew : ContMDiff (IM n) (IM (criticalDim n)) ∞ last)
     (opened : IsOpen w.domain) (target : MapsTo w.point w.domain e.target) (positive : 0<w.μ)
     (paid : ∀ y∈w.domain, ∀ p q, w.μ^2*w.main.mean (w.point y) p q=
       terminalDebit (terminalFourierChartData T (e.symm : Eu n → M))
-        (terminalDebitChartData D (e.symm : Eu n → M)) A (w.point y) p q) :
+        (terminalDebitChartData «D» (e.symm : Eu n → M)) A (w.point y) p q) :
     let pre := historyMap (n:=n) recipe bank raw r σ pulse μp (m+1)
-    let H := (T.install D).family (n:=n) A
+    let H := (T.install «D»).family (n:=n) A
     ContMDiff (IM n) (IM (criticalDim n)) ∞ pre →
     EqOn (nativePosition (pre ∘ (e.symm : Eu n → M)) w.center w.scale) w.old w.domain →
     EqOn (nativePosition (last ∘ (e.symm : Eu n → M)) w.center w.scale)
@@ -549,7 +557,7 @@ theorem native_window_entry_balance (T : TerminalFourierData Reg Res Mode M W)
   rw [newD] at lastW
   have oldGram := chartGram_original raw hraw e he z zmem p q
   have preGram := chartGram_original pre reg e he z zmem p q
-  have buy := native_window_two_slot_purchase T D sep slow recipe bank raw r σ pulse μp A φ ψ book e he z zmem p q
+  have buy := native_window_two_slot_purchase T «D» sep slow recipe bank raw r σ pulse μp A φ ψ book e he z zmem p q
   have payment := paid y hy p q
   have graph := background x (I p) (I q)
   change g.inner x (I p) (I q)-inducedMetric (I:=IM n) raw x (I p) (I q)=_ at graph
@@ -656,9 +664,9 @@ end SampleEstimate
 
 section Entry
 
-variable {n m k : ℕ} {M ι Reg Res Ax Mode Site Donor Copy : Type*}
+variable {n m k : ℕ} {M «ι» Reg Res Ax Mode Site Donor Copy : Type*}
   [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
-  [Fintype ι] [Fintype Reg] [Fintype Donor] [Fintype Copy]
+  [Fintype «ι»] [Fintype Reg] [Fintype Donor] [Fintype Copy]
   {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -668,7 +676,7 @@ local instance (priority := 2100) nativeBookedFormNorm {X : Type*} [NormedAddCom
 /-- Price the slow H2 allowance before its graph and the height of
 the spatial scale after this one graph. Every smaller terminal radius
 uses the same table even if all chart centers subsequently change. -/
-theorem native_graph_entry_allowance (atlas : BufferedScalarAtlas ι n M) (g' : Reference.Draft.Metric n M)
+theorem native_graph_entry_allowance (atlas : BufferedScalarAtlas «ι» n M) (g' : Reference.Draft.Metric n M)
     (h : ℝ) (hp : 0<h) : ∃ η>0, η≤h/4 ∧
       ∀ (g : Reference.Draft.Metric n M) (raw : M → Eu (criticalDim n)) (u : M → Eu (2*n-1))
         (H : Phase1.CovariantTwoTensorField n M) (μ η₀ : ℝ), 0<μ → 0≤η₀ →
@@ -699,10 +707,10 @@ theorem native_graph_entry_allowance (atlas : BufferedScalarAtlas ι n M) (g' : 
 The zero correction is measured in the true order-three chart norm,
 and the same ball pays the smoothed correction on every admissible
 smoothing width and every later smoothing order. -/
-theorem native_initial_correction_ball (atlas : BufferedScalarAtlas ι n M)
+theorem native_initial_correction_ball (atlas : BufferedScalarAtlas «ι» n M)
     (g : Reference.Draft.Metric n M) (request : ℝ) (req : 0<request) :
     ∃ metricCap>0, metricCap≤1/2 ∧ WeightMetricAllowance g atlas metricCap ∧
-      ∃ ρ>0, ρ≤1 ∧ ∀ (c : ι → Eu n) (s : EntryScale), (s:ℝ)≤1 →
+      ∃ ρ>0, ρ≤1 ∧ ∀ (c : «ι» → Eu n) (s : EntryScale), (s:ℝ)≤1 →
         ∀ (J : ℕ) (width : ℝ), 0<width → 2*width≤atlas.radius →
         ∀ p : PhysicalIterationState (n:=n) (M:=M), ‖p.low atlas c s‖≤ρ →
           ‖p.low atlas c s‖<request ∧
@@ -717,39 +725,39 @@ theorem native_initial_correction_ball (atlas : BufferedScalarAtlas ι n M)
 budget uses its own H2 table, the preterminal term is the entire
 physical ordinary/pulse estimate, and the terminal cost and mean come
 from the same open material reading. No later path enters this statement. -/
-theorem native_installed_correction_entry (atlas : BufferedScalarAtlas ι n M)
+theorem native_installed_correction_entry (atlas : BufferedScalarAtlas «ι» n M)
     (blocks : PhysicalTransferBlocks atlas) (g g' : Reference.Draft.Metric n M)
     (metricCap : ℝ) (geometry : WeightMetricAllowance g atlas metricCap) (analytic : ℕ → ℝ)
     (positive : ∀ i,0<analytic i) (cap0 : analytic 0≤metricCap) (ρ : ℝ) (ρpos : 0<ρ)
-    (T : TerminalFourierData Reg Res Mode M W) (D : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
-    (sep : T.RowSeparation D) (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
+    (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
+    (sep : T.RowSeparation «D») (slow : ContMDiff (IM n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
     (recipe : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k)
     (raw : M → Eu (criticalDim n)) (r : Fin m → EntryScale) (σ : Fin m → ℝ) (pulse term : EntryScale)
     (u : M → Eu (2*n-1)) (μp A μ C : ℝ) (μpos : 0<μ) (smallμ : μ≤1)
-    (down : (term:ℝ)≤pulse) (small : (term:ℝ)≤1) (c : ι → Eu n)
+    (down : (term:ℝ)≤pulse) (small : (term:ℝ)≤1) (c : «ι» → Eu n)
     (φ : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (recipe.phase j)) (ψ : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ recipe.pulsePhase)
-    (book : ∀ x v w, (T.install D).family A x v w -
+    (book : ∀ x v w, (T.install «D»).family A x v w -
       (∑ j∈Finset.range (m+1),historyDebit (n:=n) recipe bank raw r σ pulse μp j x v w)=
-      formalTrigMean (T.residualGram D A x v w)+∑ i∈D.axes,formalTrigMean (T.masterGram D A i x v w))
+      formalTrigMean (T.residualGram «D» A x v w)+∑ i∈«D».axes,formalTrigMean (T.masterGram «D» A i x v w))
     (rawReg : ContMDiff (IM n) (IM (criticalDim n)) ∞ raw)
     (gram : ∀ x v w, originalResidual g raw x v w=g'.inner x v w-inducedMetric (I:=IM n) u x v w)
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
-    (mat : TerminalReceiverMaterials (physicalTerminalLabels D) Donor Copy M n (criticalDim n) (criticalDim n)) :
+    (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)) :
     let h := installedQuarticAmplitude atlas blocks analytic ρ ρpos
     let seed := installedQuarticAmplitude_spec atlas blocks analytic positive ρ ρpos
     let J := (blocks.block 0).grade
-    let H := (T.install D).family (n:=n) A
+    let H := (T.install «D»).family (n:=n) A
     let pre := historyMap (n:=n) recipe bank raw r σ pulse μp (m+1)
-    let Fnew := terminalInstalledMap T D (fun x => terminalWeakReader (L x))
+    let Fnew := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
       (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C
     let start := PhysicalIterationState.first (n:=n) (M:=M) h seed.1 seed.2.1
     ContMDiff (IM n) (IM (criticalDim n)) ∞ pre → ContMDiff (IM n) (IM (criticalDim n)) ∞ Fnew →
     ∀ slowRadius : ℝ, (term:ℝ)≤slowRadius → RawHorizontalNativeTables atlas g' H u μ h J slowRadius →
-    ∀ (U : ι → Set (Eu n)) (η : ℝ), (∀ a,IsOpen (U a)) → η≤h/4 →
+    ∀ (U : «ι» → Set (Eu n)) (η : ℝ), (∀ a,IsOpen (U a)) → η≤h/4 →
     (∀ a, JetBudget J pulse (U a) (U a) (nativePrefixGramError recipe bank raw r σ pulse μp (atlas.chart a)) (η*μ^2)) →
     (∀ a y, y∈atlas.observationSet c term a →
       c a+(term:ℝ) • y∈U a ∧
-      ∃ (w : Window Reg (physicalTerminalLabels D) Donor Copy n (criticalDim n) (criticalDim n))
+      ∃ (w : Window Reg (physicalTerminalLabels «D») Donor Copy n (criticalDim n) (criticalDim n))
         (offset : Eu (criticalDim n)) (cost : ℝ),
         w.scale=term ∧ w.μ=μ ∧ IsOpen w.domain ∧ w.observations⊆w.domain ∧ MapsTo w.point w.domain (atlas.chart a).target ∧
         terminalObservation w.center w.scale (c a) term y∈w.observations ∧
@@ -759,7 +767,7 @@ theorem native_installed_correction_entry (atlas : BufferedScalarAtlas ι n M)
         JetBudget J nativeScale w.domain w.observations w.residual cost ∧
         (∀ z∈w.domain, ∀ p q, w.μ^2*w.main.mean (w.point z) p q=
           terminalDebit (terminalFourierChartData T ((atlas.chart a).symm : Eu n → M))
-            (terminalDebitChartData D ((atlas.chart a).symm : Eu n → M)) A (w.point z) p q) ∧ cost≤h/4) →
+            (terminalDebitChartData «D» ((atlas.chart a).symm : Eu n → M)) A (w.point z) p q) ∧ cost≤h/4) →
     (∀ a y, y∈atlas.observationSet c term a → ∀ j≤J,
       ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((term:ℝ)*μ) Fnew (atlas.nativeCharts c term a)) y‖≤h) ∧
       BlockEntrance (PhysicalIterationStandard atlas c term small blocks.block g Fnew ((term:ℝ)*μ))
@@ -767,14 +775,14 @@ theorem native_installed_correction_entry (atlas : BufferedScalarAtlas ι n M)
         (finiteExitCap atlas blocks analytic ρ ρpos) ρ 0 start ∧
       CurrentPhysicalEllipticity g Fnew ∧ start.low atlas c term=0 ∧ ‖start.low atlas c term‖<ρ := by
   intro h seed J H pre Fnew start preReg newReg radius within slowData U η openU cheap early cover
-  have table (a : ι) (y : Eu n) (hy : y∈atlas.observationSet c term a) (j : ℕ) (hj : j≤J) :
+  have table (a : «ι») (y : Eu n) (hy : y∈atlas.observationSet c term a) (j : ℕ) (hj : j≤J) :
       ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((term:ℝ)*μ) Fnew (atlas.nativeCharts c term a)) y‖≤h := by
     obtain ⟨atU,w,off,cost,scale,amp,opened,observed,chart,seen,old,newPos,termRow,debit,lastPrice⟩ := cover a y hy
     have physical : c a+(term:ℝ) • y∈tsupport (atlas.cutoff a) := by
       change y∈tsupport (nativeOuterCutoff (atlas.cutoff a) (c a) term) at hy
       rwa [nativeOuterCutoff_tsupport] at hy
     let S := fun z => (μ^2)⁻¹ • initialSlowDefectCoordinates g' H u (atlas.chart a) z
-    have actual := native_window_entry_balance T D sep slow recipe bank raw r σ pulse μp A φ ψ book g g' u
+    have actual := native_window_entry_balance T «D» sep slow recipe bank raw r σ pulse μp A φ ψ book g g' u
       rawReg gram (atlas.chart a) (atlas.smoothChart a) w Fnew off newReg opened chart
       (amp.symm ▸ μpos) debit preReg old newPos
     have same : EqOn (fun z => chartHistoryTensor g w.μ Fnew (atlas.chart a) (w.point z))
