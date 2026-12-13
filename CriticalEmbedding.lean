@@ -48694,6 +48694,164 @@ theorem registered_fine_assembled_gain {n stage : ℕ} (par : PhysicalFeedbackPa
   rw [first,second]
   exact depth h hp small m
 
+section FineNeumann
+variable {I : Type*} [Fintype I]
+
+/-- The sign matches the subtraction in the original feedback equation. -/
+def registeredNeumannRow (B : I → ℝ) (R : I → I → ℝ) :
+    (I → ℝ) →ₗ[ℝ] (I → ℝ) where
+  toFun v i := -(∑ j, v j * R i j) / B i
+  map_add' v w := by
+    funext i
+    simp only [Pi.add_apply,add_mul,Finset.sum_add_distrib]
+    ring
+  map_smul' c v := by
+    funext i
+    change -(∑ j, c * v j * R i j) / B i = c * (-(∑ j, v j * R i j) / B i)
+    simp only [mul_assoc,← Finset.mul_sum]
+    ring
+
+/-- Uniform row estimate for any starting vector, also for signed data. -/
+theorem registered_neumann_row_bound (B : I → ℝ) (R : I → I → ℝ)
+    (floor : ∀ i, 0 < B i) {η «D» : ℝ} (nn : 0 ≤ η)
+    (rows : ∀ i, ∑ j, |R i j| ≤ η * B i) (hd : 0 ≤ «D»)
+    (v : I → ℝ) (bound : ∀ i, |v i| ≤ «D») (t : ℕ) :
+    ∀ i, |((registeredNeumannRow B R)^t) v i| ≤ η^t * «D» := by
+  induction t with
+  | zero =>
+    intro i
+    rw [pow_zero,pow_zero,one_mul]
+    exact bound i
+  | succ t ih =>
+    intro i
+    rw [pow_succ']
+    change |-(∑ j, ((registeredNeumannRow B R)^t) v j * R i j) / B i| ≤ _
+    rw [abs_div,abs_neg,abs_of_pos (floor i),div_le_iff₀ (floor i)]
+    calc
+      _ ≤ ∑ j, |((registeredNeumannRow B R)^t) v j * R i j| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ j, (η^t*«D»)*|R i j| := Finset.sum_le_sum fun j _ => by
+        rw [abs_mul]
+        exact mul_le_mul_of_nonneg_right (ih j) (abs_nonneg _)
+      _ = (η^t*«D») * ∑ j, |R i j| := (Finset.mul_sum _ _ _).symm
+      _ ≤ (η^t*«D») * (η*B i) := mul_le_mul_of_nonneg_left (rows i) (by positivity)
+      _ = _ := by ring
+
+/-- Every finite term is a read of the *sum* of the previous columns.
+The denominator is the original intensity of the receiving sheet. -/
+theorem registered_neumann_density_step (q : ℕ) (d a : ℝ)
+    (density : I → ℕ → I → ℝ) (B v : I → ℝ) (t : ℕ) :
+    let R := fun i j => a * registeredSignedResponse q d density i j
+    let term := fun k : ℕ => ((registeredNeumannRow B R)^k) v
+    ∀ i, term (t+1) i = a * (∑ m : Fin (q+1), d^m.val *
+      ∑ j, term t j * density j m.val i) / B i := by
+  intro R term i
+  change ((registeredNeumannRow B R)^(t+1)) v i = _
+  rw [pow_succ']
+  change -(∑ j, term t j * (a * registeredSignedResponse q d density i j)) / B i = _
+  simp only [registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,neg_neg]
+  simp only [Finset.mul_sum]
+  conv_rhs => rw [Finset.sum_comm]
+  exact congrArg (· / B i) (Finset.sum_congr rfl fun j _ =>
+    Finset.sum_congr rfl fun m _ => by ring)
+
+/-- Truncate the read, keeping the positive weights in the actual field.
+The last estimate applies to tensor values and to every derivative slot. -/
+theorem registered_neumann_read (B : I → ℝ) (R : I → I → ℝ)
+    (floor : ∀ i, 0 < B i) {η : ℝ} (nn : 0 ≤ η) (small : η < 1/2)
+    (rows : ∀ i, ∑ j, |R i j| ≤ η * B i)
+    (u : I → ℝ) (close : ∀ i, |u i - 1| ≤ η/(1-η))
+    (solve : ∀ i, u i * B i = B i - ∑ j, u j * R i j) (t : ℕ) :
+    let T := registeredNeumannRow B R
+    let term := fun k : ℕ => (T^k) (fun _ => 1)
+    let tail := (T^t) u
+    (∀ i, u i = (∑ k ∈ Finset.range t, term k i) + tail i) ∧
+    (∀ i, |tail i| ≤ η^t * 2) ∧
+    ∀ (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (price : I → V),
+      ‖(∑ j, u j • price j) - (∑ k ∈ Finset.range t, ∑ j, term k j • price j)‖ ≤
+        (η^t * 2) * ∑ j, ‖price j‖ := by
+  intro T term tail
+  have one : u = (fun _ => 1) + T u := by
+    funext i
+    change u i = 1 + (-(∑ j, u j * R i j) / B i)
+    apply mul_right_cancel₀ (floor i).ne'
+    rw [solve i,add_mul,one_mul,div_mul_cancel₀ _ (floor i).ne',sub_eq_add_neg]
+  have expand (k : ℕ) : (T^k) u = term k + (T^(k+1)) u := by
+    have h := congrArg (fun w => (T^k) w) one
+    rw [pow_succ]
+    exact h.trans (map_add (T^k) _ _)
+  have point (i : I) : u i = (∑ k ∈ Finset.range t, term k i) + tail i := by
+    change u i = (∑ k ∈ Finset.range t, term k i) + (T^t) u i
+    clear tail
+    induction t with
+    | zero => simp
+    | succ k ih =>
+      have changeRow : (T^k) u i = term k i + (T^(k+1)) u i := congrFun (expand k) i
+      rw [Finset.sum_range_succ,add_assoc,← changeRow]
+      exact ih
+  have absolute (i : I) : |u i| ≤ 2 := by
+    have ratio : η/(1-η) ≤ 1 := (div_le_iff₀ (by linarith)).mpr (by linarith)
+    exact abs_le.mpr (by constructor <;> linarith [(abs_le.mp ((close i).trans ratio)).1,
+      (abs_le.mp ((close i).trans ratio)).2])
+  have tailPrice := registered_neumann_row_bound B R floor nn rows (by norm_num : (0:ℝ) ≤ 2)
+    u absolute t
+  refine ⟨point,tailPrice,?_⟩
+  intro V _ _ price
+  have split : (∑ j, u j • price j) =
+      (∑ k ∈ Finset.range t, ∑ j, term k j • price j) + ∑ j, tail j • price j := by
+    conv_rhs => lhs; rw [Finset.sum_comm]
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [point j,add_smul,Finset.sum_smul]
+  rw [split,add_sub_cancel_left,Finset.mul_sum]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+  rw [norm_smul,Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (tailPrice j) (norm_nonneg _)
+
+/-- Choose the truncation depth before the failed state. -/
+theorem registered_neumann_depth {γ : ℝ} (pos : 0 < γ) (loss : ℝ) :
+    ∃ t : ℕ, ∀ h η : ℝ, 0 < h → h ≤ 1/2 → 0 ≤ η → η ≤ h^γ →
+      ∀ «D» : ℝ, «D» ≤ h^(-loss) → (η^t * 2) * «D» ≤ h^(9/8:ℝ) := by
+  obtain ⟨t,ht⟩ := exists_nat_gt ((9/8+1+loss)/γ)
+  have extra := (div_lt_iff₀ pos).mp ht
+  refine ⟨t,?_⟩
+  intro h η hp small nn gain «D» price
+  calc
+    _ ≤ (η^t * 2) * h^(-loss) := mul_le_mul_of_nonneg_left price (by positivity)
+    _ ≤ ((h^γ)^t * 2) * h^(-loss) := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ nn gain t) (by norm_num)) (by positivity)
+    _ = 2 * h^(γ*(t:ℝ)+ -loss) := by
+      rw [← Real.rpow_mul_natCast hp.le, Real.rpow_add hp]
+      ring
+    _ ≤ 2 * h^(9/8+1:ℝ) := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hp (by linarith) (by linarith only [extra])) (by norm_num)
+    _ = (2*h)*h^(9/8:ℝ) := by rw [Real.rpow_add hp,Real.rpow_one]; ring
+    _ ≤ _ := mul_le_of_le_one_left (by positivity) (by linarith)
+
+/-- Specialize to the solution returned by the normalized upgrade. -/
+theorem registered_neumann_residual (q : ℕ) (d a : ℝ)
+    (density : I → ℕ → I → ℝ) (B : I → ℝ) (floor : ∀ i, 0 < B i)
+    {η : ℝ} (nn : 0 ≤ η) (small : η < 1/2)
+    (u : I → ℝ) (close : ∀ i, |u i - 1| ≤ η/(1-η))
+    (solve : ∀ i, u i * B i = B i +
+      ∑ j, u j * (a * ∑ m : Fin (q+1), d^m.val * density j m.val i))
+    (t : ℕ) :
+    let R := fun i j => a * registeredSignedResponse q d density i j
+    let term := fun k : ℕ => ((registeredNeumannRow B R)^k) (fun _ => 1)
+    (∀ i, ∑ j, |R i j| ≤ η * B i) →
+    ∀ (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (price : I → V),
+      ‖(∑ j, u j • price j) - (∑ k ∈ Finset.range t, ∑ j, term k j • price j)‖ ≤
+        (η^t * 2) * ∑ j, ‖price j‖ := by
+  intro R term rows
+  have eq (i : I) : u i * B i = B i - ∑ j, u j * R i j := by
+    simpa only [R,registeredSignedResponse,mul_neg,Finset.sum_neg_distrib,sub_neg_eq_add] using solve i
+  exact (registered_neumann_read B R floor nn small rows u close eq t).2.2
+
+#print axioms registered_neumann_density_step
+#print axioms registered_neumann_residual
+#print axioms registered_neumann_depth
+end FineNeumann
+
 #print axioms registered_fine_assembled_gain
 #print axioms registered_fine_lattice_coarse_price
 #print axioms registered_fine_lattice_ratio
