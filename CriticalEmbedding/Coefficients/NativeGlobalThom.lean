@@ -75,7 +75,7 @@ private theorem combineShiftedThom {n : ℕ} {P Q : ℕ → Prop}
   · exact initial k low
   · apply transfer k
     have divBound : n/20 ≤ n := Nat.div_le_self n 20
-    have restore : n+1-n/20+(k-(n+1-n/20)) = k := by omega
+    have restore : n+1-n/20+(k-(n+1-n/20)) = k := Nat.add_sub_of_le (Nat.le_of_not_lt low)
     exact Eq.mp (congrArg Q restore) (shifted (k-(n+1-n/20)) (by omega))
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -117,7 +117,7 @@ local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod
 local notation "ambientGood" => prescribedEnergyGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "linkedGood" => rectangleAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' linkedGood)
 open IntegralOrientationCover ResidualOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
@@ -143,7 +143,7 @@ open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCa
 open CategoryTheory MarkedSliceProduct
 local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 local notation "smallG" => rectangleZeroGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : ↥((smallBad)ᶜ : Set Sphere) → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set ↥((smallBad)ᶜ : Set Sphere))
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
@@ -173,7 +173,7 @@ variable (P₀ : (t : (
       (lo := lo) (hi := hi) (f := f) (code := code) (P := rowSpace) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ rowSpace)
     let visible := ({w : sphereSpace × rowSpace | (Subtype.val (Prod.fst w),Prod.snd w)∉excluded} : Set (sphereSpace × rowSpace))
     let ambientSet := rectangleAmbientGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
     (((Subtype.val : visible → sphereSpace × rowSpace) ⁻¹' ambientSet)ᶜ : Set visible))) → EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R (Prod.fst (Subtype.val (Subtype.val t)))
     (Prod.snd (Subtype.val (Subtype.val t))))
@@ -243,7 +243,7 @@ theorem original_retained_shifted_thom
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (k : ℕ) (bound : k≤n/20+1) :
     IsIso ((LocalRelativeHomology.integral (cDim+k)).map (retainedSubsetPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)) := by
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)) := by
   obtain ⟨P₀,⟨S⟩⟩ := exists_fullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R
     hR hf hsol metric hn inj κ frames
@@ -268,12 +268,12 @@ theorem original_native_good_pair_isIso
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
     (k : ℕ) (low : 2≤k) (high : k≤n+2) :
     IsIso ((LocalRelativeHomology.integral k).map (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)) := by
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)) := by
   refine combineShiftedThom (n := n)
     (P := fun j => IsIso ((LocalRelativeHomology.integral j).map
-      (nativeGoodPairArrow (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)))
+      (nativeGoodPairArrow (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)))
     (Q := fun j => IsIso ((LocalRelativeHomology.integral j).map
-      (retainedSubsetPairArrow (lo := lo) (hi := hi) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R))) ?_
+      (retainedSubsetPairArrow (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R))) ?_
     (native_good_pair_of_retained_subset (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R)
     (original_retained_shifted_thom (f := f) (lo := lo) (hi := hi) (code := code)
