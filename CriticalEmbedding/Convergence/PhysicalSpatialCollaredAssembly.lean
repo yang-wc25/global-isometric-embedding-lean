@@ -4076,7 +4076,8 @@ theorem feedbackComponents_on_original_windows_of_split_stages
 
 section MeanPair
 open CriticalEmbedding.Phase1
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold IM ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
 
 private def halfMeanField (P : QuarticMeanField n M) : QuarticMeanField n M :=
   ⟨(1/2:ℝ) • P.field, (show ContDiff ℝ ∞ (fun v : Y => (1/2:ℝ) • v) from
@@ -4293,8 +4294,8 @@ theorem registered_profile_required_orders (J : ℕ) (ids : ℕ → ℕ → Fins
   · rintro ⟨hw,hn⟩ k l hk hl i hi
     have pair : (k,l) ∈ out := Finset.mem_Iic.mpr ⟨hk,hl⟩
     have mem : i ∈ req := Finset.mem_biUnion.mpr ⟨(k,l),pair,hi⟩
-    exact ⟨(Finset.le_sup (s:=req) Prod.fst mem).trans hw,
-      (Finset.le_sup (s:=req) Prod.snd mem).trans hn⟩
+    exact ⟨(Finset.le_sup (s:=req) (f:=Prod.fst) mem).trans hw,
+      (Finset.le_sup (s:=req) (f:=Prod.snd) mem).trans hn⟩
   · intro h
     have bounds (i : ℕ × ℕ) (hi : i ∈ req) : i.1 ≤ W ∧ i.2 ≤ N := by
       obtain ⟨j,hj,hit⟩ := Finset.mem_biUnion.mp hi
@@ -4319,8 +4320,8 @@ theorem registered_scaled_schwartz_price (req : Finset (ℕ × ℕ))
       (pow_nonneg (zero_le_one.trans d1) _)) hc
   apply Seminorm.finset_sup_apply_le nn
   rintro ⟨k,l⟩ hi
-  have hk : k ≤ req.sup Prod.fst := Finset.le_sup (s:=req) Prod.fst hi
-  have hl : l ≤ req.sup Prod.snd := Finset.le_sup (s:=req) Prod.snd hi
+  have hk : k ≤ req.sup Prod.fst := Finset.le_sup (s:=req) (f:=Prod.fst) hi
+  have hl : l ≤ req.sup Prod.snd := Finset.le_sup (s:=req) (f:=Prod.snd) hi
   apply SchwartzMap.seminorm_le_bound ℂ k l f nn
   intro y
   by_cases hy : y ∈ tsupport (f : X → ℂ)
