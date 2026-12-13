@@ -80897,6 +80897,93 @@ def RegisteredHarmonicPairJet (site : MixedPhysicalSite κ idx n M)
     (u:ℝ)^3*f ≤ allowance
 
 
+open scoped ComplexConjugate
+
+/-- The sign chosen by the grid may be the negative of the positive
+harmonic used by the solver. Conjugation preserves the first operator
+and reverses the second one, including its derivatives on the collar. -/
+theorem RegisteredHarmonicPairJet.registered_neg
+    {site : MixedPhysicalSite κ idx n M} {o : idx} {m : ℕ} {low high allowance : ℝ}
+    {Ω sample : Set X} {s : κ →₀ ℤ} {P : QuarticModeField n M}
+    (bought : RegisteredHarmonicPairJet site m low high allowance o Ω sample s P)
+    (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ P.imagField)
+    (op : IsOpen Ω) (sub : sample ⊆ Ω) :
+    RegisteredHarmonicPairJet site m low high allowance o Ω sample (-s) P.registered_neg_imag := by
+  have pair (z : X) :
+      registeredHarmonicPair site o (-s) P.registered_neg_imag z =
+        ((registeredHarmonicPair site o s P z).1,-(registeredHarmonicPair site o s P z).2) := by
+    let e := site.chart o
+    have ph : materialIntegerPhase (-s) (site.phase o) (site.wavelength o) z =
+        conj (materialIntegerPhase s (site.phase o) (site.wavelength o) z) := by
+      simpa only [zero_sub,materialIntegerPhase_zero,mul_one] using
+        materialIntegerPhase_sub s 0 (site.phase o) (site.wavelength o) z
+    have neg : actualVelocity (I:=IM) (-P.imagField) (e.symm z) =
+        -actualVelocity (I:=IM) P.imagField (e.symm z) := by
+      have vel : actualVelocity (I:=IM) (fun x => (-1:ℝ) • P.imagField x) (e.symm z) =
+          (-1:ℝ) • actualVelocity (I:=IM) P.imagField (e.symm z) :=
+        const_smul_mfderiv (smooth.mdifferentiable (by simp) (e.symm z)) (-1:ℝ)
+      have eq : (fun x => (-1:ℝ) • P.imagField x) = -P.imagField := by ext; simp
+      rw [eq] at vel
+      apply ContinuousLinearMap.ext
+      intro u
+      simpa using congrArg (fun d => d u) vel
+    dsimp only [registeredHarmonicPair,QuarticModeField.registered_neg_imag]
+    rw [ph,← map_inv₀,Complex.conj_re,Complex.conj_im,neg]
+    have comp (f : TangentSpace IM (e.symm z) →L[ℝ] CriticalEmbedding.E (criticalDim n)) :
+        (-f).comp (inverseChartTangent e z) = -(f.comp (inverseChartTangent e z)) := by
+      ext
+      simp
+    rw [comp]
+    apply Prod.ext <;> dsimp only <;> module
+  obtain ⟨x,v,f,band,span,left,right,cost⟩ := bought
+  refine ⟨x,v,f,band,span,?_,?_,cost⟩
+  · simpa only [pair] using left
+  · have swap : (fun z => (registeredHarmonicPair site o (-s) P.registered_neg_imag z).2) =
+        -(fun z => (registeredHarmonicPair site o s P z).2) := funext fun z => congrArg Prod.snd (pair z)
+    rw [swap]
+    exact ForcingJet.neg op sub right
+
+#print axioms RegisteredHarmonicPairJet.registered_neg
+
+
+/-- Read the positive harmonic in the actual owner chart even if
+the selected grid index retained its negative representative. Both
+terms use the same cutoff and the same ordered pair of directions. -/
+theorem RegisteredGridSpectrum.registered_signed_owner
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (a : Fin G.count) (s : κ →₀ ℤ)
+    (orientation : mixedGridLabel G.labels a = s ∨ mixedGridLabel G.labels a = -s)
+    (u v z : X) :
+    let c := mixedGridCell G.labels a
+    let r := G.origin c
+    let e := L.chart r
+    let phase := L.phase r
+    let wave := L.wavelength r
+    let T := quarticFoldedSourceRows j (U.carriers phase wave)
+      (V.carriers phase wave) (Z.carriers phase wave) e e s i (fun x => G.partition c (e.symm x))
+    (materialIntegerPhase (mixedGridLabel G.labels a) phase wave z *
+      integerReturnPrincipal j (G.registeredOwnerRows j a) u v z).re =
+    (materialIntegerPhase s phase wave z * integerReturnPrincipal j T u v z).re := by
+  intro c r e phase wave T
+  let rows := fun l => quarticFoldedSourceRows j (U.carriers phase wave)
+    (V.carriers phase wave) (Z.carriers phase wave) e e l i (fun x => G.partition c (e.symm x))
+  change (materialIntegerPhase (mixedGridLabel G.labels a) phase wave z *
+    integerReturnPrincipal j (rows (mixedGridLabel G.labels a)) u v z).re =
+    (materialIntegerPhase s phase wave z * integerReturnPrincipal j (rows s) u v z).re
+  rcases orientation with eq | eq
+  · rw [eq]
+  have ph : materialIntegerPhase (-s) phase wave z = conj (materialIntegerPhase s phase wave z) := by
+    simpa only [zero_sub,materialIntegerPhase_zero,mul_one] using
+      materialIntegerPhase_sub s 0 phase wave z
+  have row : integerReturnPrincipal j (rows (-s)) u v z =
+      conj (integerReturnPrincipal j (rows s) u v z) := by
+    unfold rows
+    rw [quarticFoldedSourceRows_neg]
+    simp [integerReturnPrincipal] <;> ring
+  rw [eq,ph,row,← map_mul,Complex.conj_re]
+
+#print axioms RegisteredGridSpectrum.registered_signed_owner
+
 /-- Transport the supported packet and its demodulated pair along the
 actual single-letter correspondence supplied by both split constructors. -/
 theorem registered_harmonic_paired_slots
