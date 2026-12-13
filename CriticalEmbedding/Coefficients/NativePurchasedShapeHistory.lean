@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativePrepaidShapeElection
 import CriticalEmbedding.Convergence.Smoothing.FrozenAffineFramePrice
 import CriticalEmbedding.Convergence.Smoothing.MixedDerivativeTransport
 import CriticalEmbedding.Convergence.Smoothing.PhysicalLatticeMass
