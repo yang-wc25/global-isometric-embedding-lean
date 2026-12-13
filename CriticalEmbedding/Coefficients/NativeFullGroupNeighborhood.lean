@@ -61,15 +61,15 @@ private theorem fullWindowIntro {I J Z X K W T : Type*}
     (ws : ∀ i : I × Fin 2,ContDiffOn ℝ ∞ (fun w => read w (u i.1 w) (r i.1 w i.2)) V)
     (cs : ∀ j h,ContDiffOn ℝ ∞ (fun w => col w j h) A)
     (all : ∀ w∈A,point w (fun j => u j w) (fun j => r j w) (fun j => l j w) (col w)) :
-    ∃ (D : Set Z) (v : I → Z → X) (s : I → Z → Fin 2 → X)
+    ∃ («D» : Set Z) (v : I → Z → X) (s : I → Z → Fin 2 → X)
       (t : I → Z → Fin 96 → K) (p : Z → I → J → T),
-      IsOpen D ∧ c∈D ∧
+      IsOpen «D» ∧ c∈«D» ∧
       (∀ j,v j c = u₀ j ∧ (∀ i,s j c i = r₀ j i) ∧ ∀ i,t j c i = l₀ j i) ∧
-      (∀ j,ContDiffOn ℝ ∞ (v j) D ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => s j w i) D) ∧
-        (∀ i,ContDiffOn ℝ ∞ (fun w => t j w i) D) ∧
-        (∀ i,ContDiffOn ℝ ∞ (fun w => read w (v j w) (s j w i)) D) ∧
-        ∀ h,ContDiffOn ℝ ∞ (fun w => p w j h) D) ∧
-      ∀ w∈D,point w (fun j => v j w) (fun j => s j w) (fun j => t j w) (p w) := by
+      (∀ j,ContDiffOn ℝ ∞ (v j) «D» ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => s j w i) «D») ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => t j w i) «D») ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => read w (v j w) (s j w i)) «D») ∧
+        ∀ h,ContDiffOn ℝ ∞ (fun w => p w j h) «D») ∧
+      ∀ w∈«D»,point w (fun j => v j w) (fun j => s j w) (fun j => t j w) (p w) := by
   have sub := subA.trans subV
   exact ⟨A,u,r,l,col,op,atA,initial,fun j =>
     ⟨((smooth j).1).mono sub,fun i => ((smooth j).2.1 i).mono sub,
@@ -120,15 +120,15 @@ private def fullWindowResult
     (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
     (read : Z → X → X → W)
     (point : Z → (I → X) → (I → Fin 2 → X) → (I → Fin 96 → K) → (I → J → T) → Prop) : Prop :=
-    ∃ (D : Set Z) (v : I → Z → X) (s : I → Z → Fin 2 → X)
+    ∃ («D» : Set Z) (v : I → Z → X) (s : I → Z → Fin 2 → X)
       (t : I → Z → Fin 96 → K) (p : Z → I → J → T),
-      IsOpen D ∧ c∈D ∧
+      IsOpen «D» ∧ c∈«D» ∧
       (∀ j,v j c = u₀ j ∧ (∀ i,s j c i = r₀ j i) ∧ ∀ i,t j c i = l₀ j i) ∧
-      (∀ j,ContDiffOn ℝ ∞ (v j) D ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => s j w i) D) ∧
-        (∀ i,ContDiffOn ℝ ∞ (fun w => t j w i) D) ∧
-        (∀ i,ContDiffOn ℝ ∞ (fun w => read w (v j w) (s j w i)) D) ∧
-        ∀ h,ContDiffOn ℝ ∞ (fun w => p w j h) D) ∧
-      ∀ w∈D,point w (fun j => v j w) (fun j => s j w) (fun j => t j w) (p w)
+      (∀ j,ContDiffOn ℝ ∞ (v j) «D» ∧ (∀ i,ContDiffOn ℝ ∞ (fun w => s j w i) «D») ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => t j w i) «D») ∧
+        (∀ i,ContDiffOn ℝ ∞ (fun w => read w (v j w) (s j w i)) «D») ∧
+        ∀ h,ContDiffOn ℝ ∞ (fun w => p w j h) «D») ∧
+      ∀ w∈«D»,point w (fun j => v j w) (fun j => s j w) (fun j => t j w) (p w)
 
 private theorem fullWindowCombine
     (c : Z) (u₀ : I → X) (r₀ : I → Fin 2 → X) (l₀ : I → Fin 96 → K)
