@@ -32,7 +32,7 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 5100000
 set_option synthInstance.maxHeartbeats 120000
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
@@ -113,6 +113,16 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
+set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency true
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  materialPencilRead physicalFastCovector originalFourierResidual
+  NativeNormalCoefficients.coefficients
+  MaterialKernelPatch.gaussianLeftTensor MaterialKernelPatch.gaussianLeftPrimitive
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -157,7 +167,7 @@ theorem MaterialKernelPatch.RawSignedProgram.product_smooth
     ContDiffOn ℝ ∞ (fun w : Z => if hx : w.1∈P.rawSource then
       (((Pair w hx j).1 ν).transpose * (Pair w hx j).2 σ) i l else 0) prog.region := by
   let joint (w : Z) := P.gaussianJointPacket b w.1
-  let A (k : Fin 96) (w : Z) := P.gaussianLeftPrimitive b q a ha imm w.1 (prog.left j w k)
+  let A (k : Fin 96) (w : Z) := P.gaussianLeftPrimitive b q a ha imm (w.1.1,w.1.2) (prog.left j w k)
   let speed (w : Z) := P.gaussianSpeedPacket b w.1 (A i w) (A l w) (prog.right j w ν)
   let L (w : Z) := ((materialPencilRead b).flip (prog.u j w)).flip (prog.right j w σ)
   let read (w : Z) := if hx : w.1∈P.rawSource then
@@ -165,12 +175,16 @@ theorem MaterialKernelPatch.RawSignedProgram.product_smooth
   have physical (w : Z) (hw : w∈prog.region) :
       ∃ hx : w.1∈P.rawSource,Surjective (AtCompression w.1.1 w.1.2 hx imm) ∧
         prog.right j w σ∈SignedPencilScratch.rightAt (Forms b P (MarkAt w.1.1 w.1.2)) (AtCompression w.1.1 w.1.2 hx imm) (prog.u j w) := by
-    obtain ⟨hx,_,_,_,_,onto',hr,_⟩ := prog.physical w hw
-    exact ⟨hx,onto',hr j σ⟩
+    -- Project only the physical data needed by this reading. Splitting
+    -- all nested existentials would also specialize the unused weak tables.
+    have cert := prog.physical w hw
+    have surj := cert.choose_spec.2.2.2.2
+    exact ⟨cert.choose,surj.choose,surj.choose_spec.choose j σ⟩
   have smoothF := P.gaussianJointPacket_smooth b spray hf hflag hsite hinner hsol
   intro y hy
   have «near» := prog.opened.mem_nhds hy
-  obtain ⟨hx,e0,_⟩ := physical y hy
+  have hx := (physical y hy).choose
+  have e0 := (physical y hy).choose_spec.1
   have sj : ContDiffAt ℝ ∞ joint y := (smoothF.contDiffAt (P.raw_submersion.1.mem_nhds hx)).comp y contDiffAt_fst
   have sA (k) : ContDiffAt ℝ ∞ (A k) y := P.gaussianLeftPrimitive_smoothAt b q a ha imm Prod.fst (fun w : Z => prog.left j w k) y hx contDiffAt_fst
     (((prog.smooth j).2.2 k).contDiffAt «near»)
@@ -181,35 +195,50 @@ theorem MaterialKernelPatch.RawSignedProgram.product_smooth
     intro Q
     change ContDiffAt ℝ ∞ (fun w : Z => materialPencilRead b Q (prog.u j w) (prog.right j w σ)) y
     exact (contDiffAt_const.clm_apply su).clm_apply (sr σ)
-  have sv : ContDiffAt ℝ ∞ speed y := P.gaussianSpeedPacket_smoothAt b spray hf hflag hsite hinner
+  have sv := P.gaussianSpeedPacket_smoothAt b spray hf hflag hsite hinner
     Prod.fst (A i) (A l) (fun w : Z => prog.right j w ν) y hx contDiffAt_fst (sA i) (sA l) (sr ν)
   apply ContDiffAt.contDiffWithinAt
   apply smooth_image_polar_reading joint L speed read y sj sL sv
   · filter_upwards [«near»] with w hw
-    obtain ⟨hp,ep,_⟩ := physical w hw
+    have hp := (physical w hw).choose
+    have ep := (physical w hw).choose_spec.1
     have eq (t : ChartSpace) : finrank ℝ (Nrm (μ t).1.1)=finrank ℝ (CriticalEmbedding.E r) :=
       (basis t).toLinearEquiv.finrank_eq.symm
     simp only [joint,P.gaussianJointPacket_rank b width spray w.1 hp imm ep (gonto _),
       P.gaussianJointPacket_rank b width spray y.1 hx imm e0 (gonto _),eq,le_refl]
   · filter_upwards [«near»] with w hw
-    obtain ⟨hp,ep,_⟩ := physical w hw
+    have hp := (physical w hw).choose
+    have ep := (physical w hw).choose_spec.1
     exact (P.gaussianJointPacket_image b width spray w.1 hp imm ep (gonto _) (speed w)).mpr
       (P.gaussianSpeedPacket_normal b w.1 (A i w) (A l w) (prog.right j w ν))
   · filter_upwards [«near»] with w hw
     intro Q eq
-    obtain ⟨hp,ep,hr⟩ := physical w hw
+    have hp := (physical w hw).choose
+    have ep := (physical w hw).choose_spec.1
+    have hr := (physical w hw).choose_spec.2
     have trueRead := P.gaussianSpeedPacket_lift_reads b width spray hf w.1 hp imm ep (gonto _) names (basis w.1.2)
       (prog.u j w) (prog.right j w σ) (prog.right j w ν) hr (A i w) (A l w) Q eq
     let hs := P.within_support (materialRawDecode (n := n) w.1.1,w.1.2) hp
     let co := originalStressCoordinates b (P.material_source w.1.2 hs)
     have realize (k : Fin 96) : co.symm (A k w)=P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hp (prog.left j w k) := by
-      rw [show A k w=co (P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hp (prog.left j w k)) from
-        P.gaussianLeftPrimitive_original b q a ha imm w.1 hp _,co.symm_apply_apply]
-    change (if hz : w.1∈P.rawSource then (((Pair w hz j).1 ν).transpose*(Pair w hz j).2 σ) i l else 0)=_
-    rw [dif_pos hp]
+      have coord := P.gaussianLeftPrimitive_original b q a ha imm (w.1.1,w.1.2) hp (prog.left j w k)
+      exact (congrArg co.symm coord).trans (co.symm_apply_apply _)
+    have flipRead : L w Q = materialPencilRead b Q (prog.u j w) (prog.right j w σ) := rfl
+    refine Eq.trans (dif_pos hp) (Eq.trans ?_ flipRead.symm)
     simp only [MaterialKernelPatch.movingGaussianMatrices, position_covector_matrix]
-    rw [← realize i,← realize l]
-    exact trueRead
+    let v := μ w.1.2
+    let cot := fun ξ : Model →L[ℝ] ℝ =>
+      ξ.comp (chart_tangent_equiv (P.material_source w.1.2 hs)).choose.toContinuousLinearMap
+    let col := gaussianValueColumn (f := f) ord radius B v w.1.1
+    let R := originalFourierResidual «D» raw z sf ds v.1.1 (fun k => (col k).toLinearMap) v.2
+    let e := NativeNormalCoefficients.coefficients
+      (packetStratumRows names (basis w.1.2) (Hold (sprayMark ord v)).toLinearMap R).toContinuousLinearMap
+      (packetPolarRow v.1.1 (cot (prog.u j w)) (cot (prog.right j w σ))).toContinuousLinearMap
+    have align := congrArg₂ (fun X Y =>
+      physicalFastCovector «D» raw z sf d ds δ C code v.1.1 Y v.2 col names (basis w.1.2) e
+        (gaussianPolarTangent v.1.1 X (cot (prog.right j w ν)))) (realize i) (realize l)
+    have finalRead := align.symm.trans trueRead
+    exact finalRead
 
 theorem MaterialKernelPatch.RawSignedProgram.structured_smooth
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
@@ -226,7 +255,7 @@ theorem MaterialKernelPatch.RawSignedProgram.structured_smooth
       prog.product_smooth b P names basis coords width spray hf hflag hsite hinner hsol gonto j ν σ i l
   apply (cubicStructuredReading.contDiff.comp_contDiffOn st).congr
   intro w hw
-  obtain ⟨hx,_⟩ := prog.physical w hw
+  have hx := (prog.physical w hw).choose
   rw [MaterialKernelPatch.continuedGaussianTarget,dif_pos hx]
   change pairStructuredReading ((Pair w hx j).1, (Pair w hx j).2) = cubicStructuredReading (table w)
   rw [pairStructuredReading_prod]
