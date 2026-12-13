@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeFiniteGaussianRooms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
 import CriticalEmbedding.Coefficients.NativePersistentMaterialPoint
@@ -9,6 +10,11 @@ import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 /-! Finite compact neighborhoods for the actual selected Gaussian groups, with lower and upper bounds on the same programs. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 2300000
+set_option synthInstance.maxHeartbeats 210000
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -53,13 +59,13 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
@@ -107,7 +113,7 @@ local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace 
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation:max "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -128,47 +134,31 @@ local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
-local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation:max "SiteAt" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation:max "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (SiteAt P p a) ((P).within_support (materialRawDecode (n := n) p,a) ha) imm
+local notation:max "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation:max "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
-local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation:max "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 
 
-def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
-    (order : ℕ) (O : Set (Moving radius B)) (κ price : ℝ) : Prop :=
-  ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
-    let s := S P q a
-    let cmp := Cmp P q a ha imm
-    ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
-      finrank ℝ plane=n/9 ∧
-      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot pivot)
-        (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b q a ha imm F) (j : Fin (n/(17*96)))
-        (v : Fin 96 → ℝ) (K : Set ((Parameter×ChartSpace)×CubicKernelCoordinates cmp.ker)),
-        IsCompact K ∧ K⊆prog.region ∧ prog.gaussianCoreReadings g j v K κ ∧
-          prog.gaussianJetBounds Names (NB imm μ) (TC μ) order K price ∧
-          ∀ y∈O,∃ w : P.rawSource × CubicKernelCoordinates cmp.ker,(w.1.val,w.2)∈K ∧
-            P.movingStressMarkMap b q a ha imm w=y
-
-local notation "Room" ord radius B imm q sign order O κ price => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:arg O:arg κ:arg price:arg => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q sign order O κ price
-local notation "Stable" ord radius B imm q sign y => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
 theorem OriginalGaussianNeighborhoodAt.paid_room
     (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
+    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter) (sign : ℝ)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
@@ -227,65 +217,28 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
     obtain ⟨w,mem,atY⟩ := sub hy'
     exact ⟨w,Metric.ball_subset_closedBall mem,atY⟩
 
-/-- The finite rooms are fixed before moving the raw parameter away from the successful
-rotation. The same lower bound, jet upper bound and group on each room serve every mark
-in the smaller ball. The witnesses retain the compact numerical cores. -/
-def FiniteGaussianRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q p : Parameter) (sign : ℝ)
-    (order : ℕ) (r κ price : ℝ) : Prop :=
-  ∃ count : ℕ,∃ O : Fin count → Set (Moving radius B),
-    (∀ i,IsOpen (O i) ∧ ∃ low cap : ℝ,κ≤low ∧ cap≤price ∧ Room ord radius B imm q sign order (O i) low cap) ∧
-    ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
-
-local notation "Atlas" ord radius B imm q p sign order r low high => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high
 
 theorem finite_gaussian_rooms_at_rotation
     (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q p : Parameter) (sign : ℝ)
+    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q p : Parameter) (sign : ℝ)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm p)
     (order : ℕ) (success : ∀ y∈UnitAt radius B,y.val.1=p → Stable width.le radius B imm q sign y) :
     ∃ r κ price : ℝ,0<r ∧ 0<κ ∧ 0<price ∧ Atlas width.le radius B imm q p sign order r κ price := by
-  classical
-  let J := {y : Moving radius B // y∈UnitAt radius B ∧ y.val.1=p}
-  have localRooms (i : J) := OriginalGaussianNeighborhoodAt.paid_room b «D» raw z m ρ sf θ d ds ε δ C code g
-    width radius B spray imm q sign hf hflag hsite hinner hsol gonto order i.val (success i.val i.property.1 i.property.2)
-  choose O low cap op center pos posCap roomData using localRooms
-  obtain ⟨S,r,hr,cover⟩ := movingUnitStressMarks_finite_window b «D» raw z m ρ sf θ d ds ε δ C code g
-    width.le radius B imm p elected O op (fun y hy hp => ⟨⟨y,hy,hp⟩,center _⟩)
-  obtain ⟨κ,hκ,uniform⟩ := finite_reading_floor (fun i : S => low i.val) (fun i => pos i.val)
-  let price := 1+∑ i : S,cap i.val
-  have hsum : 0≤∑ i : S,cap i.val := Finset.sum_nonneg (fun i _ => (posCap i.val).le)
-  have hprice : 0<price := by dsimp [price]; linarith only [hsum]
-  let e := Fintype.equivFin S
-  refine ⟨r,κ,price,hr,hκ,hprice,Fintype.card S,fun i => O (e.symm i).val,?_,?_⟩
-  · intro i
-    let j := e.symm i
-    have upper : cap j.val≤∑ t : S,cap t.val :=
-      Finset.single_le_sum (f := fun t : S => cap t.val) (fun t _ => (posCap t.val).le) (Finset.mem_univ j)
-    exact ⟨op j.val,low j.val,cap j.val,uniform j,by dsimp [price]; linarith,roomData j.val⟩
-  · intro y hy hp
-    obtain ⟨i,mem,within⟩ := cover y hy hp
-    exact ⟨e ⟨i,mem⟩,by simpa only [e.symm_apply_apply] using within⟩
-
-theorem FiniteGaussianRooms.mono {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-    {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {q p : Parameter} {sign : ℝ} {order : ℕ} {r r' κ κ' cap cap' : ℝ}
-    (atlas : Atlas ord radius B imm q p sign order r κ cap) (hr : r'≤r) (hk : κ'≤κ) (hc : cap≤cap') :
-    Atlas ord radius B imm q p sign order r' κ' cap' := by
-  obtain ⟨count,O,props,covers⟩ := atlas
-  refine ⟨count,O,?_,fun y hy hp => covers y hy (Metric.closedBall_subset_closedBall hr hp)⟩
-  intro i
-  obtain ⟨opened,low,high,le,ge,room⟩ := props i
-  exact ⟨opened,low,high,hk.trans le,ge.trans hc,room⟩
+  apply finiteGaussianRooms_of_local b «D» raw z m ρ sf θ d ds ε δ C code g width radius B imm q p sign elected order
+  intro y hy atP
+  exact OriginalGaussianNeighborhoodAt.paid_room b «D» raw z m ρ sf θ d ds ε δ C code g
+    width radius B spray imm q sign hf hflag hsite hinner hsol gonto order y (success y hy atP)
 
 theorem finite_gaussian_rooms_both_signs
     (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q p : Parameter)
+    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q p : Parameter)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
@@ -297,15 +250,7 @@ theorem finite_gaussian_rooms_both_signs
   let chooseRoom := fun sign (h : sign=1 ∨ sign= -1) =>
     finite_gaussian_rooms_at_rotation b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q p sign
       hf hflag hsite hinner hsol gonto elected order (fun y hy atP => success y hy atP sign h)
-  obtain ⟨r₁,κ₁,c₁,hr₁,hκ₁,hc₁,pos⟩ := chooseRoom 1 (Or.inl rfl)
-  obtain ⟨r₂,κ₂,c₂,hr₂,hκ₂,hc₂,neg⟩ := chooseRoom (-1) (Or.inr rfl)
-  refine ⟨min r₁ r₂,min κ₁ κ₂,max c₁ c₂,lt_min hr₁ hr₂,lt_min hκ₁ hκ₂,hc₁.trans_le (le_max_left _ _),?_⟩
-  intro sign eitherSign
-  rcases eitherSign with rfl | rfl
-  · exact FiniteGaussianRooms.mono (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
-      (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (g := g) pos (min_le_left _ _) (min_le_left _ _) (le_max_left _ _)
-  · exact FiniteGaussianRooms.mono (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
-      (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (g := g) neg (min_le_right _ _) (min_le_right _ _) (le_max_right _ _)
+  exact finiteGaussianRooms_of_two_signs b «D» raw z m ρ sf θ d ds ε δ C code g width radius B imm q p order chooseRoom
 
 /-- Select the original endpoint and a persistent regular rotation before drawing the
 final material parameter. All orders of the finite room budget then apply to the
@@ -313,7 +258,7 @@ two signs on every unit stress, with the same final rotation and the same endpoi
 theorem elect_original_buffered_gaussian_rooms
     (hn : max nativeComplexDirectionThreshold physicalSchurThreshold ≤ n)
     (width : lo < hi) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (full : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
