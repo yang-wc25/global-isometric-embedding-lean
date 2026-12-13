@@ -250,10 +250,10 @@ private theorem compactChartRead_linear {V A B K H : Type*}
 
 /- All equivalence reductions are performed on abstract spaces. The
 specialized map keeps the actual kernel and its own fiber metric. -/
-private structure CompactFrameLaw {V K : Type*} [AddCommGroup V] [Module ℝ V]
-    (frame : V ≃ K) (energy : K → ℝ) : Prop where
-  positive : ∀ v, v ≠ 0 → 0 < energy (frame v)
-  scale : ∀ v (r : ℝ), energy (frame (r • v)) = r*r*energy (frame v)
+private structure CompactTensorLaw {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (tensor : V → H) (energy : H → ℝ) : Prop where
+  positive : ∀ v, v ≠ 0 → 0 < energy (tensor v)
+  scale : ∀ v (r : ℝ), energy (tensor (r • v)) = r*r*energy (tensor v)
 
 private theorem compactFrameLaw_of_chart {V K H Z : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -263,7 +263,7 @@ private theorem compactFrameLaw_of_chart {V K H Z : Type*}
     (mono : Injective chart)
     (read : CompactChartRead frame (fun z => ambient (project z)) chart)
     (pair : H →L[ℝ] H →L[ℝ] ℝ) (pos : ∀ u, u ≠ 0 → 0 < pair u u) :
-    CompactFrameLaw frame (fun z => pair (project z) (project z)) := by
+    CompactTensorLaw (fun v => project (frame v)) (fun z => pair z z) := by
   have eq (v : V) : ambient (project (frame v)) = chart v := read.value v
   constructor
   · intro v hv
@@ -273,6 +273,8 @@ private theorem compactFrameLaw_of_chart {V K H Z : Type*}
     rw [h, map_zero] at h0
     exact hv (mono (h0.symm.trans (map_zero chart).symm))
   · intro v r
+    change pair (project (frame (r • v))) (project (frame (r • v))) =
+      r*r*pair (project (frame v)) (project (frame v))
     have scaled : project (frame (r • v)) = r • project (frame v) := by
       apply ambient.injective
       rw [eq, map_smul, map_smul, eq]
@@ -280,21 +282,25 @@ private theorem compactFrameLaw_of_chart {V K H Z : Type*}
     simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
     ring
 
-/- Transport one scalar function along the tensor equality. Keeping the
-kernel abstract avoids matching its subtype predicate against a second
-expansion of the graph and its compression. -/
-private theorem compactFrameLaw_pack {V K Y : Type*}
-    [AddCommGroup V] [Module ℝ V] (frame : V ≃ K) (metric : K → ℝ)
-    (law : CompactFrameLaw frame metric)
-    (project : K → Y) (tensor : V → Y) (evaluate : Y → ℝ)
-    (same : ∀ v, tensor v = project (frame v))
-    (read : ∀ z, evaluate (project z) = metric z) :
-    (∀ v, v ≠ 0 → 0 < evaluate (tensor v)) ∧
-      ∀ v (r : ℝ), evaluate (tensor (r • v)) = r*r*evaluate (tensor v) := by
-  have value (v : V) : evaluate (tensor v) = metric (frame v) :=
-    (congrArg evaluate (same v)).trans (read (frame v))
-  exact ⟨fun v hv => (law.positive v hv).trans_eq (value v).symm,
-    fun v r => (value (r • v)).trans ((law.scale v r).trans
+/- Compare the scalar readings for all marks in one display.  Neither the
+kernel subtype nor any linear or topological structure on the target fiber
+is needed to transport the law from the tensor to the packed mark. -/
+private theorem CompactDisplay.tensor_rows {X V M R F H : Type*} {E : M → Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {Q : TotalSpace F E × R → Prop} {pack : X × V → Subtype Q}
+    {place : X → M × R} {tensor : ∀ x, V → E (place x).1}
+    {anchor : TotalSpace F E → H} {chart : X → V → H}
+    (display : CompactDisplay pack place tensor anchor chart)
+    (diagonal : TotalSpace F E → ℝ) (metric : ∀ p, E p → ℝ)
+    (read : ∀ p z, diagonal (TotalSpace.mk' F (E:=E) p z) = metric p z)
+    (law : ∀ x, CompactTensorLaw (tensor x) (metric (place x).1)) :
+    ∀ x : X, (∀ v : V, v ≠ 0 → 0 < diagonal (pack (x,v)).val.1) ∧
+      ∀ (v : V) (r : ℝ), diagonal (pack (x,r • v)).val.1 = r*r*diagonal (pack (x,v)).val.1 := by
+  intro x
+  have value (v : V) : diagonal (pack (x,v)).val.1 = metric (place x).1 (tensor x v) :=
+    (congrArg diagonal (display.first x v)).trans (read (place x).1 (tensor x v))
+  exact ⟨fun v hv => ((law x).positive v hv).trans_eq (value v).symm,
+    fun v r => (value (r • v)).trans (((law x).scale v r).trans
       (congrArg (fun t => r*r*t) (value v).symm))⟩
 
 /- Evaluate a continuous section of bilinear forms diagonally on the
@@ -409,9 +415,12 @@ def materialUnitStressMarks (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ 
 private def compactDiagonal (v : TotalSpace SF (fun x : M => Old x)) : ℝ :=
   stressMetricForm g v.proj v.snd v.snd
 
+private def compactFiberEnergy (p : M) (v : Old p) : ℝ :=
+  stressMetricCLM g p v v
+
 private theorem compactDiagonal_mk (p : M) (v : Old p) :
     compactDiagonal g (TotalSpace.mk' SF (E:=fun x : M => Old x) p v) =
-      stressMetricCLM g p v v := rfl
+      compactFiberEnergy g p v := rfl
 
 theorem originalStressEnergy_continuous :
     Continuous (fun v : TotalSpace SF (fun x : M => Old x) => stressMetricForm g v.proj v.snd v.snd) := by
@@ -556,8 +565,9 @@ private theorem MaterialKernelPatch.compact_frame_energy
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (x : ChartSpace) (hx : (q,x)∈P.rawSource) :
-    CompactFrameLaw (P.markTensorEquiv b q a ha q x hx imm)
-      (fun Q => stressMetricCLM g (NativeAt x).1 Q.val Q.val) :=
+    CompactTensorLaw (V:=Coords q a ha imm) (H:=Old (NativeAt x).1)
+      (fun v => (P.markTensorEquiv b q a ha q x hx imm v).val)
+      (compactFiberEnergy g (NativeAt x).1) :=
   compactFrameLaw_of_chart
     (P.markTensorEquiv b q a ha q x hx imm) (fun Q => Q.val)
     (P.ambient x (P.within_support (materialRawDecode (n := n) q,x) hx))
@@ -568,18 +578,16 @@ private theorem MaterialKernelPatch.compact_frame_energy
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
-    (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : Admitted q) :
-    let energy := fun v => compactDiagonal g (P.originalStressMarkMap b q a ha imm (x,v)).val.1
-    (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v :=
-  compactFrameLaw_pack (V:=Coords q a ha imm) (Y:=TotalSpace SF (fun u : M => Old u))
-    (P.markTensorEquiv b q a ha q x.val x.property imm)
-    (fun z => stressMetricCLM g (NativeAt x.val).1 z.val z.val)
-    (P.compact_frame_energy b g q a ha imm x.val x.property)
-    (fun z => TotalSpace.mk' SF (E:=fun u : M => Old u) (NativeAt x.val).1 z.val)
-    (fun v => (P.originalStressMarkMap b q a ha imm (x,v)).val.1)
-    (compactDiagonal g)
-    ((P.compact_display b q a ha imm).first x)
-    (fun z => compactDiagonal_mk g (NativeAt x.val).1 z.val)
+    (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    ∀ x : Admitted q,
+      let energy := fun v : Coords q a ha imm => compactDiagonal g (P.originalStressMarkMap b q a ha imm (x,v)).val.1
+      (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v :=
+  CompactDisplay.tensor_rows (X:=Admitted q) (V:=Coords q a ha imm)
+    (M:=M) (F:=SF) (E:=fun u : M => Old u) (R:=Torus (n/20) × Icc lo hi)
+    (H:=EuclideanSpace ℝ (Fin (Module.finrank ℝ SF)))
+    (P.compact_display b q a ha imm) (compactDiagonal g) (compactFiberEnergy g)
+    (compactDiagonal_mk g)
+    (fun x => P.compact_frame_energy b g q a ha imm x.val x.property)
 
 set_option maxHeartbeats 900000 in
 /-- Choose one compact piece of the original unit shell above a base
