@@ -78491,12 +78491,11 @@ theorem RegisteredSplitStage.observed_split_return
 
 section MixedSlotWindows
 
-variable (shape : Cut → Row → Word)
-local notation "baseAt" => ((mixedGridWord L (G).labels (G).origin shape) : Index → Word)
+local notation:max "baseAt" sh:arg => ((mixedGridWord L (G).labels (G).origin sh) : Index → Word)
 local notation "maskAt" => (fun a : Index => fun y : X =>
   (G).partition (cell a) ((site.chart ((G).origin (cell a))).symm y))
-local notation "entryAt" => (fun a : Index =>
-  (baseAt a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
+local notation:max "entryAt" sh:arg => (fun a : Index =>
+  (baseAt sh a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
     ((Q).mask i.castSucc) ((book).2 0) ((book).2 1) ((book).2 2) τ)
 local notation "entryOrder" => (grade i.castSucc+3+indexDepth)
 
@@ -78505,15 +78504,16 @@ set_option maxHeartbeats 32000000 in
 both exterior vanishing and the physical return to its partition support.
 The whole velocity pair is purchased with the preselected slot rate. -/
 theorem RegisteredSplitStage.mixed_window_rows
+    (shape : Cut → Row → Word)
     (blank : ∀ a, many a → (R i.castSucc).words j β basis
-      ({(baseAt a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
+      ({(baseAt shape a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
       site.G site.slope site.amplitude entryOrder)
-    (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
-    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt a).outerBody ⊆
+    (outer : ∀ a, many a → (baseAt shape a).domain ∩ tsupport (maskAt a) ⊆ (baseAt shape a).outerBody)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt shape a).outerBody ⊆
       site.window ((G).origin (cell a)))
-    (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
+    (bands : ∀ a, many a → (baseAt shape a).exponent = coarse ∨ (baseAt shape a).exponent = fine)
     (rows : ∀ a, many a →
-      let D₀ := entryAt a
+      let D₀ := entryAt shape a
       let e := site.chart D₀.source
       let T := tab D₀.source
       tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
@@ -78523,7 +78523,7 @@ theorem RegisteredSplitStage.mixed_window_rows
           ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).1) fee ∧
           ForcingJet N v D₀.domain D₀.samples (fun x ↦ (fullIntegerVelocityOperators T e x (some a)).2) fee) :
     ∀ a, many a →
-      let D₀ := entryAt a
+      let D₀ := entryAt shape a
       let e := site.chart D₀.source
       let T := tab D₀.source
       (IsOpen D₀.domain ∧ D₀.body ⊆ D₀.samples ∧ D₀.samples ⊆ D₀.domain ∧
@@ -78565,15 +78565,16 @@ set_option maxHeartbeats 54000000 in
 /-- Join local singleton readings to the purchased mixed modes. Only
 the singleton slots require an additional choice of observing windows. -/
 theorem RegisteredSplitStage.observed_from_mixed_slots
+    (shape : Cut → Row → Word)
     (blank : ∀ a, many a → (R i.castSucc).words j β basis
-      ({(baseAt a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
+      ({(baseAt shape a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
       site.G site.slope site.amplitude entryOrder)
-    (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
-    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt a).outerBody ⊆
+    (outer : ∀ a, many a → (baseAt shape a).domain ∩ tsupport (maskAt a) ⊆ (baseAt shape a).outerBody)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt shape a).outerBody ⊆
       site.window ((G).origin (cell a)))
-    (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
+    (bands : ∀ a, many a → (baseAt shape a).exponent = coarse ∨ (baseAt shape a).exponent = fine)
     (rows : ∀ a, many a →
-      let D₀ := entryAt a
+      let D₀ := entryAt shape a
       let e := site.chart D₀.source
       let T := tab D₀.source
       tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
@@ -78606,17 +78607,18 @@ theorem RegisteredSplitStage.observed_from_mixed_slots
       ForcingJet N v (domain a) (samples a)
         (fun x => (fullIntegerVelocityOperators (tab (source a)) e x (some a)).2) amount
     (∀ a, single a → ∃ f, jets a f ∧ rate.Pays site.amplitude site.δ τ (i.val+1) f) →
+    let cellsAt := entryAt shape
     let combined := (count.times rate).plus mixedFee
     (L).observedVelocityWindow Out b N v
       ((rawCost.mean i).plus ((ForcingSeedRate.fixed ((Q).chart i)).times combined)) τ (i.val+1) z := by
 
-  intro N v jets singleRows
+  intro N v jets singleRows cellsAt
   have purchased := RegisteredSplitStage.mixed_window_rows j β basis site phase wave r m rawRates rawCost
     A shape blank outer inside bands rows
-  let origin := fun a : Index => if single a then source a else (entryAt a).source
-  let region := fun a : Index => if single a then domain a else (entryAt a).domain
-  let seen := fun a : Index => if single a then samples a else (entryAt a).samples
-  let body₀ := fun a : Index => if single a then body a else (entryAt a).body
+  let origin := fun a : Index => if single a then source a else (cellsAt a).source
+  let region := fun a : Index => if single a then domain a else (cellsAt a).domain
+  let seen := fun a : Index => if single a then samples a else (cellsAt a).samples
+  let body₀ := fun a : Index => if single a then body a else (cellsAt a).body
   have split (a : Index) : ¬ single a ↔ many a := by
     change ¬ (label a).support.card ≤ 1 ↔ 2 ≤ (label a).support.card
     omega
@@ -80075,12 +80077,11 @@ theorem RegisteredSplitStage.coarse_gaussian_observation
 #print axioms RegisteredSplitStage.coarse_gaussian_observation
 section MixedGridChargedReturn
 
-variable (shape : Cut → Row → Word)
-local notation "baseAt" => ((mixedGridWord L (G).labels (G).origin shape) : Index → Word)
+local notation:max "baseAt" sh:arg => ((mixedGridWord L (G).labels (G).origin sh) : Index → Word)
 local notation "maskAt" => (fun a : Index => fun y : X =>
   (G).partition (cell a) ((site.chart ((G).origin (cell a))).symm y))
-local notation "entryAt" => (fun a : Index =>
-  (baseAt a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
+local notation:max "entryAt" sh:arg => (fun a : Index =>
+  (baseAt sh a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
     ((Q).mask i.castSucc) ((book).2 0) ((book).2 1) ((book).2 2) τ)
 local notation "entryOrder" => (grade i.castSucc+3+indexDepth)
 
@@ -80090,15 +80091,16 @@ cells are counted using their original centre and the enlarged harmonic
 radius. The extra mean coefficient preserves both the parameters and
 every prior entry of the velocity book. -/
 theorem RegisteredSplitStage.mixed_gaussian_book
+    (shape : Cut → Row → Word)
     (blank : ∀ a, many a → (R i.castSucc).words j β basis
-      ({(baseAt a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
+      ({(baseAt shape a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
       site.G site.slope site.amplitude entryOrder)
-    (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
-    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt a).outerBody ⊆
+    (outer : ∀ a, many a → (baseAt shape a).domain ∩ tsupport (maskAt a) ⊆ (baseAt shape a).outerBody)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt shape a).outerBody ⊆
       site.window ((G).origin (cell a)))
-    (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
+    (bands : ∀ a, many a → (baseAt shape a).exponent = coarse ∨ (baseAt shape a).exponent = fine)
     (rows : ∀ a, many a →
-      let D₀ := entryAt a
+      let D₀ := entryAt shape a
       let e := site.chart D₀.source
       let T := tab D₀.source
       tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D₀.body ∧
