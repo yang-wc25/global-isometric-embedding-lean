@@ -1,6 +1,7 @@
+import CriticalEmbedding.Coefficients.NativePolarReaderPrice
 import CriticalEmbedding.Coefficients.NativeAmbientPullbackJets
 import CriticalEmbedding.Coefficients.NativeAmbientFixedJets
-import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeBufferedGaussianData
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
 import CriticalEmbedding.Coefficients.NativeElectedKernelPencil
 
@@ -175,58 +176,6 @@ local notation "Gamma" => Fin (n/(17*96))
 local notation "Z" => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker (AtCompression q a ha imm)))
 local notation "Index" => Gamma×Fin 2
 variable {b P}
-
-/-- One bound is chosen on the original marked core before choosing a terminal normal
-frame or a terminal scale. The paid observation at the terminal point carries the
-Euclidean norm, so its fixed coordinate change is included in the price. -/
-theorem MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k))
-    (K : Set Z) (compact : IsCompact K) (sub : K⊆prog.region) :
-    let J := ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ).toContinuousLinearMap).prodMap
-      (ContinuousLinearMap.id ℝ Amb)
-    ∃ M₀ : ℝ,0<M₀ ∧ ∀ w∈K,∀ i : Index,∃ hp : w.1∈P.rawSource,
-      ∀ {t k : ℕ} (later : Fin t ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin k))
-        (frame : CriticalEmbedding.E k ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1),
-        let e := P.gaussianNormalRead w.1.1 w.1.2 hp later frame (prog.u i.1 w) (prog.right i.1 w i.2)
-        ∀ R : (CriticalEmbedding.E («D».beforePulse+1) × Amb) →L[ℝ] ℝ,
-          (∀ z, R z = paidNormalCovector later e ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ) z.1) +
-            weakNormalCovector later frame e ((Nrm (μ w.1.2).1.1).orthogonalProjectionOnto z.2)) →
-          R=(prog.ambientReaders names basis w i).comp J ∧ ‖R‖≤M₀ := by
-  intro J
-  obtain ⟨B₀,posB,price⟩ := prog.compact_ambient_coefficient_jets names basis href width spray hf hflag hsite
-    hinner hsol gonto 0 K compact sub
-  refine ⟨B₀*(‖J‖+1),mul_pos posB (by positivity),?_⟩
-  intro w hw i
-  let facts := prog.physical w (sub hw)
-  let hp := facts.choose
-  let reads := facts.choose_spec.2.2.2.2
-  let onto' := reads.choose
-  let right := reads.choose_spec.choose
-  refine ⟨hp,?_⟩
-  intro t k later frame e R onPacket
-  let actual := P.gaussianAmbientReader w.1 hp later frame (prog.u i.1 w) (prog.right i.1 w i.2)
-  have exactRow : R=actual.comp J := by
-    apply ContinuousLinearMap.ext
-    intro z
-    exact onPacket z
-  have same : actual=prog.ambientReaders names basis w i := by
-    unfold MaterialKernelPatch.RawSignedProgram.ambientReaders MaterialKernelPatch.gaussianAmbientFamily
-    rw [dif_pos hp]
-    exact P.gaussianAmbientReader_independent b width spray w.1 hp imm onto' (gonto _) later frame
-      names (basis w.1.2) (prog.u i.1 w) (prog.right i.1 w i.2) (right i.1 i.2)
-  have eq := exactRow.trans (congrArg (fun a : Obs →L[ℝ] ℝ => a.comp J) same)
-  have bound : ‖prog.ambientReaders names basis w i‖≤B₀ := by
-    simpa only [norm_iteratedFDeriv_zero] using price i 0 (le_refl 0) w hw
-  refine ⟨eq,?_⟩
-  rw [eq]
-  calc
-    _ ≤ ‖prog.ambientReaders names basis w i‖*‖J‖ := ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ B₀*‖J‖ := mul_le_mul_of_nonneg_right bound (norm_nonneg _)
-    _ ≤ B₀*(‖J‖+1) := mul_le_mul_of_nonneg_left (by linarith) posB.le
 
 /-- One core supplies the original four lower bounds, the complete
 Gaussian tensor jets, and the full physical coefficient jets together. -/
@@ -471,7 +420,6 @@ end OriginalHistory
 #print axioms PaidGaussianRoom.with_original_reader_bound
 #print axioms FiniteGaussianRooms.with_original_reader_bound
 #print axioms BufferedGaussianProgram.with_original_reader_bound
-#print axioms MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
