@@ -65,7 +65,7 @@ private theorem entryLeft_le {a d N : ℕ} (h : a+d=N) (z : Eu N) :
   rw [entryLeft_read]
   change ‖p.1‖≤‖nativeEntryBlocks h (WithLp.toLp 2 p)‖
   rw [LinearIsometryEquiv.norm_map]
-  exact WithLp.norm_fst_le (Eu d) (WithLp.toLp 2 p)
+  exact WithLp.norm_fst_le (Eu a) (WithLp.toLp 2 p)
 
 private theorem entryRight_le {a d N : ℕ} (h : a+d=N) (z : Eu N) :
     ‖entryRight h z‖≤‖z‖ := by
@@ -78,8 +78,9 @@ private theorem entryRight_le {a d N : ℕ} (h : a+d=N) (z : Eu N) :
 private theorem entryRight_graph {a d N : ℕ} {M : Type*} (h : a+d=N) (δ : ℝ)
     (u : M → Eu a) (b : M → Eu d) (x : M) :
     entryRight h (initialHeightGraph h δ u b x)=δ • b x := by
-  change entryRight h (entryJoin h (u x,0) + entryJoin h (δ • (0,b x))) = _
-  rw [map_add, entryRight_read, entryRight_read]
+  have blocks : initialHeightGraph h δ u b x =
+      entryJoin h (u x,0) + entryJoin h (δ • ((0,b x) : Eu a × Eu d)) := rfl
+  rw [blocks, map_add, entryRight_read, entryRight_read]
   change (0 : Eu d)+δ • b x = _
   exact zero_add _
 
@@ -150,7 +151,11 @@ private theorem projected_relative_step (g : Reference.Draft.Metric n M)
   rw [norm_tangentSpace_vectorSpace]
   change ‖mvfderiv (IM n) (P ∘ (G-F)) x v‖≤_
   rw [Reference.mvfderiv_linear_postcomp (u:=G-F) (x:=x) P (((hG.sub hF) x).mdifferentiableAt (by simp)),restore]
-  rw [mvfderiv_sub (((hG.sub hI) x).mdifferentiableAt (by simp)) (((hF.sub hI) x).mdifferentiableAt (by simp))]
+  have gg : MDifferentiableAt (IM n) (IM (criticalDim n)) (G-initial) x :=
+    ((hG.sub hI) x).mdifferentiableAt (by simp)
+  have ff : MDifferentiableAt (IM n) (IM (criticalDim n)) (F-initial) x :=
+    ((hF.sub hI) x).mdifferentiableAt (by simp)
+  rw [mvfderiv_sub gg ff]
   change ‖P (mvfderiv (IM n) (G-initial) x v-mvfderiv (IM n) (F-initial) x v)‖≤_
   exact (P.le_opNorm _).trans ((mul_le_of_le_one_left (norm_nonneg _) normP).trans
     ((norm_sub_le _ _).trans ((add_le_add (raw _ (g' x) v) (raw _ (f x) v)).trans_eq (by ring))))
@@ -224,20 +229,22 @@ end PhysicalPath
 
 section GraphInstallation
 
+set_option Elab.async false in
 /-- Reserve the entire finite installation in the actual vertical
 height before choosing the horizontal graph or the stage scales.
 Both geometric separation clauses are retained. -/
-theorem native_terminal_finite_installation
-    {n m k : ℕ} {M Patch Reg Res Ax Mode Site Donor Copy : Type*}
+theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite,uDonor,uCopy,uW}
+    {n m k : ℕ} {M : Type uM} {Patch : Type uPatch} {Reg : Type uReg}
+    {Res : Type uRes} {Ax : Type uAx} {Mode : Type uMode} {Site : Type uSite}
+    {Donor : Type uDonor} {Copy : Type uCopy}
     [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
     [Fintype Reg] [Fintype Donor] [Fintype Copy]
-    {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+    {W : M → Type uW} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
     (hn : 7≤n) (g : Reference.Draft.Metric n M)
     (b : M → Eu (2*n+1)) (hb : ContMDiff (IM n) (IM (2*n+1)) ∞ b) (binj : Injective b)
     (bimm : ∀ x, Injective (mfderiv (IM n) (IM (2*n+1)) b x)) (δ : ℝ) (δpos : 0<δ) :
-    let distG : M → M → ℝ :=
-      letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-      fun x y : M => (riemannianEDist (IM n) x y).toReal
+    letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distG := fun x y : M => (riemannianEDist (IM n) x y).toReal
     let P : Eu (criticalDim n) →L[ℝ] Eu (2*n+1) := nativeInstalledHeightProjection n hn
     ∃ cb db : ℝ, Reference.Draft.heightMargins (fun x => δ • b x) distG cb db ∧
       ∀ a Kpre Kterm : ℝ, 0<a → 0≤Kpre → 0≤Kterm → ∃ α>0, α≤1 ∧
@@ -270,8 +277,9 @@ theorem native_terminal_finite_installation
           (∀ j≤m+1, I.F j=maps j) ∧ I.F (m+2)=last ∧
           Reference.Draft.heightMargins (P ∘ last) distG (cb/2) (db/2) ∧
           Topology.IsClosedEmbedding last := by
-  letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro distG P
+  classical
+  intro bundle distG P
+  letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := bundle
   obtain ⟨c,d,hb₀⟩ := Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) binj bimm
   have height : Reference.Draft.heightMargins (fun x => δ • b x) distG (δ*c) (δ*d) :=
     Reference.heightMargins_scaled_isometry hb₀ δpos (LinearIsometry.id : Eu (2*n+1) →ₗᵢ[ℝ] Eu (2*n+1))
@@ -284,11 +292,11 @@ theorem native_terminal_finite_installation
   intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat last F
     e U he target covers half floor reg val der lastReg lastVal lastDer
   have atPre (j : ℕ) (hj : j≤m+1) : F j=maps j := by
-    change (if j≤m+1 then maps j else last) = maps j
+    dsimp only [F, nativeInstalledHistory]
     exact if_pos hj
   have atEnd : F (m+2)=last := by
-    change (if m+2≤m+1 then maps (m+2) else last) = last
-    exact if_neg (by omega)
+    dsimp only [F, nativeInstalledHistory]
+    exact if_neg (show ¬m+2≤m+1 by omega)
   have begins : F 0=raw := nativeInstalledHistory_first (n:=n) data bank raw r σ pulse μp last
   have rawReg : ContMDiff (IM n) (IM (criticalDim n)) ∞ raw := by
     rw [← begins,atPre 0 (Nat.zero_le _)]; exact reg _ (Nat.zero_le _)
@@ -895,7 +903,7 @@ theorem native_four_part_entry_receipt (J : ℕ) (T : TerminalFourierData Reg Re
     (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K U : Set (Eu n))
     (compact : IsCompact K) (opened : IsOpen U) (inside : K⊆U)
     (ph : ∀ i,ContDiffOn ℝ ∞ (materialPhase T base i) U)
-    (event : ∀ o,ContDiffOn ℝ ∞ (materialEventPhase T base o) U) (nn : ∀ o,0≤initial o) :
+    (event : ∀ o,ContDiffOn ℝ ∞ (materialEventPhase T base o) U) (nn : ∀ o,0 ≤ initial o) :
     ∃ K₀>0, ∀ C≥(1:ℝ), ∀ history : HistoryPrices, ∃ KC>0,
       ∀ (weights : Ord → Eu n → ℝ) (pulseAmp energy : Eu n → ℝ) (ord : Ord → ℝ) (up term : ℝ),
         let data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n) := {base with
