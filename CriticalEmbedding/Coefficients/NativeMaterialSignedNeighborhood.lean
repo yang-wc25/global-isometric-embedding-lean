@@ -191,6 +191,24 @@ private theorem selectedAlongSource
   exact RegularSignedGroupFamily.signed_neighborhood (W := W) (C := C) F sq
     A z U op hz smooth atCenter
 
+/-- Transport nonvanishing once, before eliminating the family. The
+choice of the plane and pivot stays inside the quantifier on the sign. -/
+private theorem liftSelectedFiber {K V A J : Type*} [AddCommMonoid K] [Module ℝ K]
+    [AddCommMonoid V] [Module ℝ V] {onto : Prop}
+    (T : K ≃ₗ[ℝ] V) (size : A → Prop)
+    (Family : onto → K → ℝ → A → J → Type*)
+    (test : ∀ h k sign plane j, Family h k sign plane j → Prop)
+    (fiber : ∃ h,∀ k : K,k≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+      ∃ plane j,size plane ∧ Nonempty (Family h k sign plane j))
+    (supply : ∀ h k sign plane j F,test h k sign plane j F) :
+    ∀ v : V,v≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+      ∃ h plane j,size plane ∧ ∃ F,test h (T.symm v) sign plane j F := by
+  intro v hv sign hs
+  have nz : T.symm v ≠ 0 := fun h => hv (T.symm.injective (h.trans (map_zero T.symm).symm))
+  obtain ⟨h,all⟩ := fiber
+  obtain ⟨plane,j,dim,⟨F⟩⟩ := all (T.symm v) nz sign hs
+  exact ⟨h,plane,j,dim,F,supply h _ sign plane j F⟩
+
 /-- The directions and both bases are evaluated only after selecting the
 common neighborhood. The readout may depend on the local physical chart. -/
 private def selectedFamilyWindow
@@ -542,6 +560,7 @@ def MaterialKernelPatch.signedNeighborhoodAt
           (Reg s) (originalMaterialPivot (X := Cov) j) (P.cubicBeta s) (P.cubicMask s) n,
           P.electedFamilyNeighborhood b q a ha imm family
 
+set_option maxHeartbeats 1800000 in
 theorem MaterialKernelPatch.signedNeighborhoodAt_of_fiber
     (room : 17*96≤n) (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -549,15 +568,21 @@ theorem MaterialKernelPatch.signedNeighborhoodAt_of_fiber
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
     (fiber : P.neighborhoodGroupFiber b imm q (MarkAt q a) ha) :
     P.signedNeighborhoodAt b q a ha imm := by
-  unfold MaterialKernelPatch.signedNeighborhoodAt
-  intro s C₀ nativeMap σ hσ sign hs
-  have ht : nativeMap.symm σ≠0 := fun h => hσ (nativeMap.symm.injective (h.trans (map_zero nativeMap.symm).symm))
-  refine Exists.elim fiber ?_
-  intro onto all
-  obtain ⟨plane,j,dim,⟨family⟩⟩ := all (nativeMap.symm σ) ht sign hs
-  exact ⟨onto,plane,j,dim,family,
-    P.signed_material_neighborhood b room q a ha imm hf hflag hsite onto (nativeMap.symm σ)
-      sign plane (originalMaterialPivot (X := Cov) j) family⟩
+  let s := MarkAt q a
+  let C₀ := AtCompression q a ha imm
+  let jPivot := fun j : Fin (finrank ℝ Cov) => originalMaterialPivot (X := Cov) j
+  let family := fun (onto : Surjective C₀) (τ : ↥C₀.ker) (sign : ℝ)
+    (plane : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)) =>
+    RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label)
+      (Forms b P s) C₀ onto τ sign plane (Reg s) (jPivot j) (P.cubicBeta s) (P.cubicMask s) n
+  let test := fun h k sign plane j (F : family h k sign plane j) =>
+    P.electedFamilyNeighborhood b q a ha imm (onto := h) (τ := k) (sign := sign)
+      (plane := plane) (pivot := jPivot j) F
+  have supply := P.signed_material_neighborhood b room q a ha imm hf hflag hsite
+  have result := liftSelectedFiber (onto := Surjective C₀)
+    (P.nativeStressAtMark b q a ha imm) (fun plane : Submodule ℝ Cov => finrank ℝ plane = n/9)
+    family test fiber (fun h k sign plane j F => supply h k sign plane (jPivot j) F)
+  exact result
 
 end MaterialPatchProofs
 
