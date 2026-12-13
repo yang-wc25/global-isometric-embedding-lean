@@ -353,22 +353,36 @@ theorem MaterialKernelPatch.originalStressMarkMap_zero
     (P.markTensorEquiv_zero b q a ha q t.val t.property imm)
     (tensorVanishing (n:=n) (M:=M)) (tensorVanishing_zero _)
 
+-- Read positivity in a single fiber, before inserting any
+-- field of charts. Use the same pairing for the whole diagonal.
+private def unitTensorEnergy (v : UnitTensor) : ℝ :=
+  stressMetricForm g v.proj v.snd v.snd
+
+private theorem unitTensorEnergy_mk (x : M) (v : Old x) :
+    unitTensorEnergy g (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) x v) =
+      stressMetricCLM g x v v :=
+  (stressMetricCLM_apply g x v v).symm
+
+private theorem unitTensorEnergy_pos (x : M) (v : Old x) (nz : v ≠ 0) :
+    0 < stressMetricCLM g x v v := by
+  rw [stressMetricCLM_apply]
+  exact stressMetricForm_pos g x v nz
+
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.moving_unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (t : P.rawSource) :
     let energy (v : Coords q a ha imm) := (fun y : Moving =>
-      stressMetricForm g y.val.2.1.proj y.val.2.1.snd y.val.2.1.snd) (P.movingStressMarkMap b q a ha imm (t,v))
+      unitTensorEnergy g y.val.2.1) (P.movingStressMarkMap b q a ha imm (t,v))
     (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v :=
   unitFrame_read_energy (V:=Coords q a ha imm) (H:=Old (NativeAt t.val.2).1)
     (KernelAt t.val.1 t.val.2)
     (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm)
     (P.markTensorEquiv_linear b q a ha t.val.1 t.val.2 t.property imm)
-    (stressMetricCLM g (NativeAt t.val.2).1) (stressMetricForm_pos g (NativeAt t.val.2).1)
+    (stressMetricCLM g (NativeAt t.val.2).1) (unitTensorEnergy_pos g (NativeAt t.val.2).1)
     (P.movingStressMarkMap b q a ha imm) t (fun y : Moving => y.val.2.1)
     (TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val.2).1)
     (P.moving_tensor_at b q a ha imm t)
-    (fun z : UnitTensor => stressMetricForm g z.proj z.snd z.snd)
-    (fun v => (stressMetricCLM_apply g (NativeAt t.val.2).1 v v).symm)
+    (unitTensorEnergy g) (unitTensorEnergy_mk g (NativeAt t.val.2).1)
 
 include b in
 set_option maxHeartbeats 900000 in
@@ -383,7 +397,7 @@ theorem MaterialKernelPatch.compact_moving_unit_window (q : Parameter) (a : Char
   have si : LocalMarkSectionAt (id : Parameter → Parameter) q :=
     ⟨id,continuousAt_id,rfl,Filter.Eventually.of_forall fun _ => rfl⟩
   have sm := P.original_mark_section a (P.within_support (materialRawDecode (n := n) q,a) ha)
-  let energy (y : Moving) := stressMetricForm g y.val.2.1.proj y.val.2.1.snd y.val.2.1.snd
+  let energy (y : Moving) := unitTensorEnergy g y.val.2.1
   have ec : Continuous energy := (originalStressEnergy_continuous g).comp
     (continuous_fst.comp (continuous_snd.comp continuous_subtype_val))
   exact fixed_unit_window_of_section P.raw_submersion.1 (q,a) ha
