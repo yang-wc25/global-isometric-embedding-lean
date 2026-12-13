@@ -54824,3 +54824,223 @@ theorem ReferenceOutputRoom.SamplingTemplate.registered_shell_gram_price
 #print axioms ReferenceOutputRoom.SamplingTemplate.registered_shell_gram_price
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
+
+noncomputable section
+
+open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped ContDiff Topology NNReal
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Endpoint Reference Convergence Convergence.Smoothing Installation
+open SignedPencils SignedPencils.P03 SignedPencils.P04
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
+  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
+  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
+open Correction.Phase1
+
+@[reducible] private local instance (priority := 2500) registeredRawRiemannianENorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
+universe uraw
+variable {n q : ℕ} {M : Type uraw} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+local notation "X" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+local notation "Key" => (ℕ ⊕ ℕ)
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 80000000
+set_option synthInstance.maxHeartbeats 350000
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 24000
+open Function Filter IsManifold GaussianPrimary Endpoint.PrimaryGaussianTransport
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open scoped Matrix ComplexOrder Matrix.Norms.Elementwise ComplexConjugate
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+open MeasureTheory Metric GaussianPrimary IsManifold CriticalEmbedding.NewBatch09
+open scoped Classical MeasureTheory BigOperators
+
+variable {L : Type*} [Fintype L] {h : ℕ}
+  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+open Module MeasureTheory GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Installation.PulseStageMetricBudget Installation.TerminalShapeBudget Incidence.ActualCopies
+open scoped AtlasParameterInstances
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+variable {pos : 0<n} {inv : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos} {Nmin : Fin 2 → ℕ}
+  {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
+  {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+  {d ds : RetainedSite n (inv.beforePulse+1) → M → ℝ} {ε δ : ℝ}
+  {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ} {code : Fin ((inv.beforePulse+1)*colors n) → ℝ}
+  {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
+  {fields : ReferencePulseFields (f:=f) weight weak}
+  {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+  {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f:=f)
+    (materialPulseInterval 4).2.1.le (fun (_:OldLine n) (_:M×ℝ) ↦ (1:ℝ)) B}
+  {parameter : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+  {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))}
+  {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+  {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart : L → M} {r δ₁ : ℝ}
+  {δpos : 0 < δ₁} {δsmall : δ₁ ≤ r}
+
+local notation "momentCore" idx =>
+  nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ ↦ 1)
+    B parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
+local notation "ordinaryLaw" idx => (fun (_ : momentCore idx) k ↦ (volume : Measure (NativeMarkSource 96 k)))
+local notation "ordinaryBody" idx => (fun (_ : momentCore idx) k ↦ nativeSamplingUnitBall k)
+local notation "packetAt" idx => (fun p ↦ nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code
+  weight (fun _ _ ↦ 1) B spray parameter (fun a x ↦ (fields.2.1 a x).2) (chart idx) j₀ (Prod.fst p))
+
+variable {cbk : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=parameter)
+  (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+  (fun _ _ k ↦ nativeSamplingUnitBall k) r}
+
+
+/-- The old field and the frozen address use the same vector. Only the
+dependent type of the vector changes when its arity equality is used. -/
+private theorem registered_pair_read {V : Type*} {k₁ k₂ : ℕ} (arity : k₁=k₂)
+    {f₁ : NativeMarkSource 96 k₁ → V} {f₂ : NativeMarkSource 96 k₂ → V}
+    (field : HEq f₁ f₂) (scale : ℝ) (t : NativeMarkSource 96 k₁)
+    (member : t ∈ nativeSamplingUnitBall k₁) :
+    ∃ u ∈ nativeSamplingUnitBall k₂, f₁ (scale • t) = f₂ (scale • u) := by
+  cases arity
+  exact ⟨t,member,congrFun (eq_of_heq field) _⟩
+
+/-- Retaining the outer template at the original half-radius election gives
+one fee before the choice of anchors and before any site is reached. The
+registered trace reads both matrices and the Hessian at the actual draw. -/
+theorem OriginalTerminalTemplates.registered_half_radius_gram_price
+    (rp : 0 < r) (windows : ∀ i side room,(cbk.template i side room).QuadraticWindows) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r/2}
+      (bank : (cbk.halfRadius rp).Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {i : L} {xm : M}
+      (R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (ordinaryLaw i))
+        (nativeRadialBodies (ordinaryBody i)) rad xm),
+      OriginalRadialRoomTrace (δ₁:=δ₀) bank R true →
+      ∀ j : Fin R.packet.count, ∀ c ∈ R.packet.window,
+      ∀ t : nativeRadialBodies (ordinaryBody i) (R.packet.sheet j) (R.packet.arity j),
+      let actual := (R.packet.original j).physicalPairAtShift c (R.packet.samplingRadius • t.val)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight actual.2) actual.1.1
+      ∀ a b η : ℝ, 0 < a → a ≤ 1 → 0 ≤ b → 0 ≤ η →
+      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)|*a^η)
+      (1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹) ≤
+        fee*a^(-(1:ℝ)*(b+η)) := by
+  classical
+  let J := Σ i : L, cbk.rooms i true
+  have each (u : J) := (cbk.template u.1 true u.2).registered_shell_gram_price
+    (windows u.1 true u.2) (fun _ k => nativeSamplingUnitBall_compact k)
+  choose fee nn pay using each
+  refine ⟨∑ u, fee u, Finset.sum_nonneg (fun u _ => nn u),?_⟩
+  intro δ₀ positive small bank rad site i xm R trace j c hc t
+  obtain ⟨y,N,P,hx,stamp,kernel,frames,menu,receipt,labels,_,normal,readings,window,_⟩ := trace
+  subst N
+  obtain ⟨j,rfl⟩ := labels.surjective j
+  have hcP : c ∈ P.window := window ▸ hc
+  obtain ⟨observer,member,fit⟩ := receipt.2.1 j
+  let book := cbk.halfRadius rp
+  let l : bank.Label i true := (menu.index j).val
+  let frozen := bank.frozen l
+  let live := bank.matched l observer member
+  let raw := frozen_mean_jet R.normal (frozen.mark,frozen.action) c
+  have close : _root_.dist raw ((live.mark,live.action),live.nominalJetPair book) ≤ r/2 :=
+    (fit c hcP).le
+  have scale : P.samplingRadius = R.packet.samplingRadius := menu.radius.trans R.sample_eq.symm
+  have range : P.samplingRadius ∈ Icc 0 r :=
+    ⟨P.radius_pos.le,menu.radius.le.trans (menu.scale_le.trans (half_le_self rp.le))⟩
+  obtain ⟨change,bodyMap,formula⟩ := readings j
+  let draw := nativeRadialSourceSplit (P.arity j) (change.symm t.val)
+  let α := 1+P.samplingRadius/2+P.samplingRadius*draw.2
+  have bounds : -(1/2:ℝ) ≤ draw.2 ∧ draw.2 ≤ 1/2 := (bodyMap t).2
+  have radial : α ∈ Icc 1 (1+r) := by
+    have lo := mul_le_mul_of_nonneg_left bounds.1 range.1
+    have hi := mul_le_mul_of_nonneg_left bounds.2 range.1
+    refine ⟨?_,?_⟩ <;> dsimp only [α] <;> linarith only [lo,hi,range.2]
+  have gate : 0 < 1+P.samplingRadius/2+
+      (nativeRadialSourceSplit (P.arity j) (change.symm (P.samplingRadius • t.val))).2 := by
+    simpa [α,draw,map_smul,smul_eq_mul] using (zero_lt_one.trans_le radial.1)
+  let old := (P.original j).physicalPairAtShift c (P.samplingRadius • draw.1)
+  have pair :
+      (R.packet.original (labels j)).physicalPairAtShift c (R.packet.samplingRadius • t.val) =
+        ((old.1.1,α • old.1.2),α • old.2) := by
+    rw [← scale]
+    simpa only [old,α,draw,map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using
+      (formula c (P.samplingRadius • t.val) gate).2
+  have metric : R.normal.metric c = met := by rw [R.metric_eq]
+  obtain ⟨u,hu,eqn⟩ := registered_pair_read (menu.arity_eq j) (menu.pair_eq j c metric)
+    P.samplingRadius draw.1 (bodyMap t).1
+  let pos : J := ⟨i,live.room⟩
+  have marked : old = frozen.physicalPairAtShift (registry:=book) (N:=R.normal) c
+      (P.samplingRadius • u) := eqn
+  have price := pay pos live.center observer live.selected raw close
+    P.samplingRadius range u hu α radial
+  intro actual W a b η ha h1 bp ep
+  dsimp only [W,actual]
+  rw [pair,marked]
+  exact (price a b η ha h1 bp ep).trans
+    (mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun v _ => nn v) (Finset.mem_univ pos))
+      (Real.rpow_nonneg ha.le _))
+
+#print axioms OriginalTerminalTemplates.registered_half_radius_gram_price
+
+/-- The actual closed collars of all later partitions use this same price.
+The outer-radius witness is supplied by the original pivot election. -/
+theorem OriginalTerminalTemplates.registered_outer_shell_partition_price
+    (shell : ∃ R₀ : ℝ, ∃ hR₀ : 0 < R₀,
+      ∃ large : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+        (q:=parameter) (fields:=fields) j₀ basis₀ chart met eb
+        (fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k ↦ nativeSamplingUnitBall k) R₀,
+        r = R₀/2 ∧ HEq cbk (large.halfRadius hR₀) ∧
+          ∀ i side room, (large.template i side room).QuadraticWindows) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {δ₀ : ℝ} {positive : 0 < δ₀} {small : δ₀ ≤ r}
+      (bank : cbk.Anchors δ₀ positive small)
+      {rad : ℝ} {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+      (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner y) j₀ met
+        (nativeRadialLaws (ordinaryLaw (owner y))) (nativeRadialBodies (ordinaryBody (owner y))) rad y)
+      (part : ReachedGaussianPartition rooms),
+      (∀ y, OriginalRadialRoomTrace (δ₁:=δ₀) bank (rooms y) true) →
+      ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : nativeRadialBodies (ordinaryBody (owner i.val))
+        ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      let field := P.original j
+      let addr := (c,field.offset c + P.samplingRadius • t.val)
+      let ξ := field.frequency addr
+      let β := field.angular.right addr
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        ξ β (field.angular.left addr)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+      ∀ (a b η : ℝ), 0 < a → a ≤ 1 → 0 ≤ b → 0 ≤ η →
+      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * a^η)
+      (1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹) ≤
+        C*a^(-(1:ℝ)*(b+η)) := by
+  obtain ⟨R₀,hR₀,large,same,eqn,windows⟩ := shell
+  subst r
+  have book : cbk = large.halfRadius hR₀ := eq_of_heq eqn
+  subst cbk
+  obtain ⟨C,nn,pay⟩ := OriginalTerminalTemplates.registered_half_radius_gram_price
+    (parameter:=parameter) (cbk:=large) hR₀ windows
+  refine ⟨C,nn,?_⟩
+  intro δ₀ positive small bank rad site owner rooms part trace i j c hc t
+  exact pay bank (rooms i.val) (trace i.val) j c
+    ((rooms i.val).subset ((part.buffer i.val).2 hc).1) t
+
+#print axioms OriginalTerminalTemplates.registered_outer_shell_partition_price
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
