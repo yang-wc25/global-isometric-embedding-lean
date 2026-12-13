@@ -60358,7 +60358,9 @@ theorem registered_primary_frequency
     unfold g
     ring
   have split : Complex.exp ((t:ℂ)*Complex.I) = (Real.cos t:ℂ)+Complex.I*(Real.sin t:ℂ) := by
-    apply Complex.ext <;> simp [Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+    apply Complex.ext <;> simp only [Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im,
+      Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,Complex.I_re,Complex.I_im,
+      Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_mul,one_mul,zero_sub,sub_zero,zero_add,add_zero]
   have rr : re = (w:ℝ)^2*g*Real.cos t := by
     simp only [re,registeredGroundCarrier,g,t,v,mul_one,Bool.false_eq_true,if_false]
   have ii : im = (w:ℝ)^2*g*Real.sin t := by
