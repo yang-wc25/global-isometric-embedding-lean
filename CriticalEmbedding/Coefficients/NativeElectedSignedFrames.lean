@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
+import CriticalEmbedding.Endpoint.NativePaymentValidity
 import CriticalEmbedding.Coefficients.NativeElectedPencilFrame
 import CriticalEmbedding.Coefficients.NativeMaterialSignedGroups
 
