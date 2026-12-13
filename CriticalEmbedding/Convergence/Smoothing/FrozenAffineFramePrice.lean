@@ -1,4 +1,4 @@
-import CriticalEmbedding.Convergence.PhysicalSpatialCollaredAssembly
+import CriticalEmbedding.Convergence.Smoothing.FrozenProjectionPrice
 
 /-! Bound the spatial jet of a measured affine frame and its adjoint. -/
 
@@ -17,6 +17,8 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 section FrozenAffineFramePrice
+
+open CriticalEmbedding.Installation
 
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation.FirstJetClass GlobalEmbedding.NormalPolar
