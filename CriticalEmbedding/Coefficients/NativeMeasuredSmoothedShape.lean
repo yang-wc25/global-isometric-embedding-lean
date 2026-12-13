@@ -573,11 +573,10 @@ theorem original_smoothed_target_width
               (originalModel₀ e i a (centers i) y,
                 originalFast₀ e basis₀ (chart i) a (centers i) y)<radius := by
   intro validCutoff outputPrice early
-  obtain ⟨ratioPositive,last,lastPositive,pay⟩ := seeds.original_terminal_width
-    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
-    tensor basis₀ href immRef rawSmooth hd hflag hsite solve.2.1 smoothWeight chart charts
-    outputPrice (radius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
-  refine ⟨ratioPositive,last,lastPositive,?_⟩
+  obtain ⟨last,lastPositive,pay⟩ := early.choose_spec.2 rooms.centers rooms.chart
+    (seeds.framePrice href immRef chart charts)
+    (fun a _ => (seeds.framePrice_pos href immRef chart charts a).le)
+  refine ⟨early.choose_spec.1,last,lastPositive,?_⟩
   intro e ratio narrow x
   obtain ⟨a,member,supply⟩ := funded_polar_smoothed_target (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
     (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
@@ -1549,11 +1548,10 @@ theorem original_smoothed_orbit_cells
             (fun v => nominalJet basis₀ (chart i) v.1) Prod.snd (fun _ => sg) (law i) (support i) r w
             measured.1 measured.2 := by
   intro validCutoff price early
-  obtain ⟨hcap,last,hlast,pay⟩ := seeds.original_terminal_width
-    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
-    tensor basis₀ href imm rawSmooth hd hflag hsite solve.2.1 smooth chart charts
-    price (tol/4) (completePacketOutputBound_pos _ _).le (div_pos posTol (by norm_num))
-  refine ⟨hcap,last,hlast,?_⟩
+  obtain ⟨last,hlast,pay⟩ := early.choose_spec.2 rooms.centers rooms.chart
+    (seeds.framePrice href imm chart charts)
+    (fun a _ => (seeds.framePrice_pos href imm chart charts a).le)
+  refine ⟨early.choose_spec.1,last,hlast,?_⟩
   intro e ratio narrow x
   obtain ⟨a,ha,arrives⟩ := funded_polar_smoothed_target (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
     (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
