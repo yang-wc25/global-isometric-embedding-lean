@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeAmbientReaderRooms
 import CriticalEmbedding.Coefficients.NativePolarReaderPrice
 import CriticalEmbedding.Coefficients.NativeAmbientPullbackJets
 import CriticalEmbedding.Coefficients.NativeAmbientFixedJets
@@ -201,22 +202,6 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
       fun j hj w hw => (products.2 j hj w hw).trans (le_max_left _ _)⟩
   · exact fun i j hj w hw => (coefficients i j hj w hw).trans (le_max_right _ _)
 
-/-- Bound on both original covectors of a selected group at one lifted mark,
-uniform over later orthonormal normal coordinates and funded-row orders. -/
-def MaterialKernelPatch.RawSignedProgram.originalReaderBoundAt
-    (w : Z) (j : Gamma) (cap : ℝ) : Prop :=
-  ∃ hp : w.1∈P.rawSource,∀ i : Fin 2,
-    ∀ {t k : ℕ} (later : Fin t ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin k))
-      (frame : CriticalEmbedding.E k ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1),
-      let e := P.gaussianNormalRead w.1.1 w.1.2 hp later frame (prog.u j w) (prog.right j w i)
-      let J := ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ).toContinuousLinearMap).prodMap
-        (ContinuousLinearMap.id ℝ Amb)
-      let actual := (P.gaussianAmbientReader w.1 hp later frame (prog.u j w) (prog.right j w i)).comp J
-      ‖actual‖≤cap ∧ ∀ R : (CriticalEmbedding.E («D».beforePulse+1) × Amb) →L[ℝ] ℝ,
-        (∀ z, R z = paidNormalCovector later e ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ) z.1) +
-          weakNormalCovector later frame e ((Nrm (μ w.1.2).1.1).orthogonalProjectionOnto z.2)) →
-        R=actual ∧ ‖R‖≤cap
-
 end Program
 end GaussianPatchProofs
 
@@ -233,31 +218,6 @@ local notation "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (Prod.fst (Prod.fst (μ x))))
 local notation "TC" μ:arg => (fun x => originalGaussianTangent b (Prod.fst (Prod.fst (μ x))))
-
-def PaidGaussianReaderRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
-    (order : ℕ) (O : Set (Moving radius B)) (κ price bound : ℝ) : Prop :=
-  ∃ (μ : ChartSpace → UnitMark) (P : GaussianPatch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
-    let s := (a,(P.rawRead (q,a)).2)
-    let cmp := P.cubicCompression b q s (P.within_support (materialRawDecode (n := n) q,a) ha) imm
-    ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
-      finrank ℝ plane=n/9 ∧
-      ∃ (F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b s)) cmp onto τ sign plane (Submodule.span ℝ (Set.range (P.cubicBeta s))) (originalMaterialPivot (X := Cov) pivot)
-        (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b q a ha imm F) (j : Fin (n/(17*96)))
-        (v : Fin 96 → ℝ) (K : Set ((Parameter×ChartSpace)×CubicKernelCoordinates cmp.ker)),
-        IsCompact K ∧ K⊆prog.region ∧ prog.gaussianCoreReadings g j v K κ ∧
-          prog.gaussianJetBounds Names (NB imm μ) (TC μ) order K price ∧
-          (∀ w∈K,prog.originalReaderBoundAt w j bound) ∧
-          ∀ y∈O,∃ w : P.rawSource × CubicKernelCoordinates cmp.ker,(w.1.val,w.2)∈K ∧
-            P.movingStressMarkMap b q a ha imm w=y
-
-def FiniteGaussianReaderRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q p : Parameter) (sign : ℝ)
-    (order : ℕ) (r κ price bound : ℝ) : Prop :=
-  ∃ count : ℕ,∃ O : Fin count → Set (Moving radius B),
-    (∀ i,IsOpen (O i) ∧ ∃ low cap cost : ℝ,κ≤low ∧ cap≤price ∧ cost≤bound ∧
-      PaidGaussianReaderRoom b «D» raw z m ρ sf θ d ds ε δ C code g ord radius B imm q sign order (O i) low cap cost) ∧
-    ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
 
 local notation "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:arg O:arg κ:arg price:arg => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q sign order O κ price
