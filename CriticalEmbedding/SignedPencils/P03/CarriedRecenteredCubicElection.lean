@@ -266,12 +266,10 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-      let A' : OldLine n → M × ℝ → Eu 4 →L[ℝ] Eu d := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
-      let Ψ : (OldLine n → Eu 4 →L[ℝ] Eu d) → M × ℝ → OldLine n → Eu 4 →L[ℝ] Eu d := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
-      ∃ hn' : ∀ t j v, A' j t v∈normalSpace (I:=IM n) P t.1,
-      ∃ hΨ : ∀ b t j v, Ψ b t j v∈normalSpace (I:=IM n) P t.1,
-      (∀ t j, Ψ 0 t j=A' j t) ∧
-      (∀ b t j, (∑ k : Fin 4, ‖Ψ b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
+      ∃ hn' : ∀ t j v, Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j v∈normalSpace (I:=IM n) P t.1,
+      ∃ hΨ : ∀ b t j v, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j v∈normalSpace (I:=IM n) P t.1,
+      (∀ t j, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) 0 t j=Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) ∧
+      (∀ b t j, (∑ k : Fin 4, ‖(referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
       ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
       let center := atlas.center i
       let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
@@ -301,7 +299,7 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
       let β := fun t => nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) (initial.point t)
       let mask := fun t => nativeChartTerminalMask «D» (center:M) sf sw (initial.point t)
       let field := fun (q : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) j =>
-        (Ψ q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
+        ((referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
       let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
       ∀ y : Eu n, let x := initial.point y
       x∈(extChartAt (IM n) (center:M)).target → ∀ hs : pulse x∈Icc lo hi,
@@ -320,16 +318,17 @@ theorem native_carried_elected_cubic_marks {Nmin : Fin 2 → ℕ} {Ord Donor Cop
           (fun l => reader v.2 (field v.1 (slow v.2) l (nativeFiniteAccelerationRows z (marks v.2) l 1)))
       ∀ stress : ((actual (0,y)).full square).ker, stress≠0 →
       ∃ plus minus : CoordinatedReferenceCubicMarkRows (Y:=Eu (d-n)) («IM» := IM n) n
-        P Prod.fst R cutoff A' square (fun v => (actual v).full square) jet y,
+        P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) square (fun v => (actual v).full square) jet y,
         plus.y=slow y ∧ minus.y=slow y ∧ HEq plus.reader (reader y) ∧ HEq minus.reader (reader y) ∧
         plus.stress=stress ∧ minus.stress=stress ∧ plus.sign=1 ∧ minus.sign= -1 ∧
         plus.β=β y ∧ minus.β=β y ∧ plus.mask=mask y ∧ minus.mask=mask y := by
   classical
   intro Ω axis recv det layout old off
-  obtain ⟨η,κ,hη,hκ,build⟩ := native_carried_exact_field_election (Donor:=Donor) (Copy:=Copy)
+  have chosen := native_carried_exact_field_election (Donor:=Donor) (Copy:=Copy)
     «D» raw hr z mc ρ sf θ donor sw lo hi δ C code bM metric win hlarge θsw coords K O pwidth hsite
     recipe P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up base names χ pay
     hP hiP hdim R cutoff A₀ hnA hΩ hR hRs hχ hA henergy plateau rank off
+  rcases chosen with ⟨η,κ,hη,hκ,build⟩
   refine ⟨η,κ,hη,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,T,graphs⟩ := build ε hε
@@ -500,12 +499,10 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       ∃ seed : atlas.ids → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
       (∀ i, recipeInitialColumns names F (seed i) cols.weak=cols) ∧
       ∃ sprayPoint : RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d)),
-      let A' : OldLine n → M × ℝ → Eu 4 →L[ℝ] Eu d := fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j
-      let Ψ : (OldLine n → Eu 4 →L[ℝ] Eu d) → M × ℝ → OldLine n → Eu 4 →L[ℝ] Eu d := referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff A'
-      ∃ hn' : ∀ t j v, A' j t v∈normalSpace (I:=IM n) P t.1,
-      ∃ hΨ : ∀ b t j v, Ψ b t j v∈normalSpace (I:=IM n) P t.1,
-      (∀ t j, Ψ 0 t j=A' j t) ∧
-      (∀ b t j, (∑ k : Fin 4, ‖Ψ b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
+      ∃ hn' : ∀ t j v, Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j v∈normalSpace (I:=IM n) P t.1,
+      ∃ hΨ : ∀ b t j v, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j v∈normalSpace (I:=IM n) P t.1,
+      (∀ t j, (referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) 0 t j=Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j) ∧
+      (∀ b t j, (∑ k : Fin 4, ‖(referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) b t j (EuclideanSpace.single k 1)‖^2)=R j t^2) ∧
       ∀ (i : atlas.ids) (doors : ∀ j≤«D».beforePulse, ProjectionDoor (n:=n) (st j).F (st (j+1)).F),
       let center := atlas.center i
       let inv := registeredMaterialChartMap (I:=IM n) (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
@@ -535,7 +532,7 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       let β := fun t => nativeChartTerminalLabel «D» raw z bM (center:M) (terminalCovectorBasis bM) (initial.point t)
       let mask := fun t => nativeChartTerminalMask «D» (center:M) sf sw (initial.point t)
       let field := fun (q : OldLine n → Eu 4 →L[ℝ] Eu d) (t : M × ℝ) j =>
-        (Ψ q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
+        ((referenceNormalSprayGlobalFamily (I:=IM n) P Prod.fst R cutoff (fun j t => Ω (originalSprayRawDecode (OldLine n) d sprayPoint) t j)) q t j).codRestrict (normalSpace (I:=IM n) P t.1) (hΨ q t j)
       let actual := fun (v : (OldLine n → Eu 4 →L[ℝ] Eu d) × Eu n) => packet (field v.1) v.2
       let phase := fun t => masterSlowMap axis raw (slow t).1
       let direct := fun t : Eu n => (initial.point t,fun j => phase t j / (initial.scale:ℝ),(slow t).2)
@@ -549,7 +546,8 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       ∀ (obs : Set (Eu n)), IsCompact obs → ∀ p₀ : obs,
       (∀ y : obs, initial.point y ∈ (extChartAt (IM n) (center:M)).target) →
       ∀ admissible : ∀ y : obs, pulse (initial.point y) ∈ Icc lo hi,
-      (∀ y : obs, let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (slow y).1 (initial.scale:ℝ)
+      (∀ y : obs,
+        let mark := registeredPhysicalPaidMark (lo:=lo) (hi:=hi) «D» raw (slow y).1 (initial.scale:ℝ)
           (⟨pulse (initial.point y),admissible y⟩ : Icc lo hi)
         Exists.choose (nativeClosedAngleMark_onto mark) ∈ atlas.core i) →
       (∀ y : obs, ∀ᶠ v in 𝓝 (0,(y:Eu n)), ContDiffAt ℝ ∞ shape v ∧ ContDiffAt ℝ ∞ jet v) →
@@ -577,10 +575,11 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
     rw [LinearMap.coe_toContinuousLinearMap']
     exact referenceNormalSphereSpray_normal (I := IM n) P Prod.fst (R j) (cutoff j) (A₀ j)
       (b j) 1 t (hnA t j) v
-  obtain ⟨η,κ,hη,hκ,build⟩ := native_carried_elected_cubic_marks (Donor:=Donor) (Copy:=Copy)
+  have chosen := native_carried_elected_cubic_marks (Donor:=Donor) (Copy:=Copy)
     «D» raw hr z mc ρ sf θ donor sw lo hi δ C code bM metric win hlarge θsw coords K O pwidth hsite
     recipe P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up base names χ pay
     hP hiP hdim R cutoff A₀ hnA normal hR hRs hχ hA henergy plateau rank off
+  rcases chosen with ⟨η,κ,hη,hκ,build⟩
   refine ⟨η,κ,hη,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,T,graphs⟩ := build ε hε
