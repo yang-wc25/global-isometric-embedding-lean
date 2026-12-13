@@ -13,6 +13,11 @@ the price quoted before the common amplitude is selected.
 noncomputable section
 namespace CriticalEmbedding.Endpoint
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 240000
+
 open Function Set Filter Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
 open Installation Installation.FiniteInstallationFamily Installation.FirstJetClass
 open Installation.PulseStageMetricBudget Installation.NativeCircleJets
@@ -22,6 +27,8 @@ open scoped Classical ContDiff InnerProductSpace Topology BigOperators NNReal Bu
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 local notation "IM" n:arg => 𝓘(ℝ,EuclideanSpace ℝ (Fin n))
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance 2200] finiteInstallationRiemannianTangentNorm
 private abbrev PrefixScale := {r : ℝ // 0<r}
 
 section CompactScalarInputs
@@ -301,7 +308,7 @@ theorem native_reference_common_height (hn : 7≤n) (g : Reference.Draft.Metric 
         e∈IsManifold.maximalAtlas (IM n) ∞ M ∧ z∈e.target ∧ e.symm z=x ∧
         (∀ v : Eu n, a*‖v‖≤‖fderiv ℝ (F ∘ (e.symm : Eu n → M)) z v‖) ∧
         ‖fderiv ℝ (G ∘ (e.symm : Eu n → M)) z-fderiv ℝ (F ∘ (e.symm : Eu n → M)) z‖≤K*A) →
-      Reference.Draft.heightMargins G distG c d ∧ IsClosedEmbedding G := by
+      Reference.Draft.heightMargins G distG c d ∧ Topology.IsClosedEmbedding G := by
   letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distG
   obtain ⟨c,dd,raw⟩ := Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) bi db
@@ -348,7 +355,8 @@ theorem native_reference_common_height (hn : 7≤n) (g : Reference.Draft.Metric 
   have chord : cb-(budget:ℝ)=cb/2 := by change cb-cb/2=cb/2; ring
   have separation : db'-2*(db'/4)=db'/2 := by ring
   have retained : Reference.Draft.heightMargins G distG (cb/2) (db'/2) := by
-    simpa only [restore,chord,separation] using kept
+    rw [← restore, ← chord, ← separation]
+    exact kept
   exact ⟨retained,hG.continuous.isClosedEmbedding (Reference.injective_of_heightMargins retained)⟩
 
 end HeightReserve
@@ -447,24 +455,24 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
       (∀ x, ‖refF x-f x‖ ≤ (1/12:ℝ)) ∧
       (∀ x (z : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) refF x z -
         mvfderiv 𝓘(ℝ,E n) f x z‖^2 ≤ (1/12:ℝ)^2*g'.inner x z z) ∧
-      ∀ (ι : Type uMenu) [Finite ι] (chart : ι → OpenPartialHomeomorph M (E n)),
+      ∀ («ι» : Type uMenu) [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M (E n)),
       (∀ i, chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) →
-      ∀ (KInit ΩInit : ι → Set (E n)), (∀ i, IsCompact (KInit i)) → (∀ i, IsOpen (ΩInit i)) →
+      ∀ (KInit ΩInit : «ι» → Set (E n)), (∀ i, IsCompact (KInit i)) → (∀ i, IsOpen (ΩInit i)) →
       (∀ i, KInit i ⊆ ΩInit i) → (∀ i, ΩInit i ⊆ (chart i).target) →
       ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
         [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-        (T : TerminalFourierData Reg Res Mode M W) (D : FourPartData (Fin m) Res Ax Mode Site M),
-        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
-      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
-      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
-      ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
+        (T : TerminalFourierData Reg Res Mode M W) («D» : FourPartData (Fin m) Res Ax Mode Site M),
+        «D».ordinary = Finset.univ → T.RowSeparation «D» → (T.install «D»).Smooth (n:=n) →
+      let φ := fun l i => «D».ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => «D».pulsePhase ∘ ((chart l).symm : E n → M)
+      ∀ (domain : «ι» → ℕ → Set (E n)) (K : «ι» → Fin m → Set (E n)),
         (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
         (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
         (∀ l, domain l 0 ⊆ KInit l) → (∀ l i, ContDiffOn ℝ ∞ (φ l i) (ΩInit l)) →
-      ∀ (Kp patch : ι → Set (E n)), (∀ l, IsCompact (Kp l)) →
+      ∀ (Kp patch : «ι» → Set (E n)), (∀ l, IsCompact (Kp l)) →
         (∀ l, Kp l ⊆ domain l m) → (∀ l, ContDiffOn ℝ ∞ (ψ l) (domain l m)) →
         (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
-        (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
+        (∀ x : M, ∃ l : «ι», ∃ z ∈ patch l, (chart l).symm z = x) →
       ∀ strength : ℝ, 1 ≤ strength →
       ∃ R : ℝ, 1 ≤ R ∧ strength ≤ R ∧ ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∃ Dmax > (0:ℝ),
       ∀ η τ : ℝ, 0<η → 0<τ → τ≤1 →
@@ -472,8 +480,8 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
       ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
       ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
         (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
-        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
-        (∀ i x, ell i x ∈ Icc 0 1) →
+        recipe.phase = «D».ordinaryPhase → recipe.pulsePhase = «D».pulsePhase →
+        (∀ i x, ell i x ∈ Icc (0:ℝ) 1) →
         (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
         (∀ x, recipe.pulseAmplitude x=1) →
         (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
@@ -483,7 +491,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
         (∀ j x, |recipe.weight j x| ≤ 1) →
         (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
         (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
-        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { «D» with
           ordinaryWeight := recipe.amplitude
           pulseAmplitude := recipe.pulseAmplitude
           pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
@@ -513,7 +521,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
               (∀ x z, z ≠ 0 →
                 (originalResidual g initial x z z-H A x z z)/μStar^2 ≤
                   (η/((m:ℝ)+2))*g'.inner x z z) ∧
-              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial ∧ IsEmbedding initial ∧
+              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial ∧ Topology.IsEmbedding initial ∧
               (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) initial x)) ∧
               (∀ x z w, originalResidual g initial x z w =
                 g'.inner x z w - inducedMetric (I:=𝓘(ℝ,E n)) u x z w) ∧
@@ -539,8 +547,8 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
                 ((∀ j, (∀ x, ‖(actual j).F x-initial x‖≤Kpre*A*(r₀:ℝ)) ∧
                   (∀ l z, z∈patch l → ‖fderiv ℝ ((actual j).F ∘ ((chart l).symm : Eu n → M)) z -
                     fderiv ℝ (initial ∘ ((chart l).symm : Eu n → M)) z‖≤Kpre*A) ∧
-                  Reference.Draft.heightMargins (actual j).F distG c d ∧ IsClosedEmbedding (actual j).F) ∧
-                 ∀ (Obs : Type uObs) (select : Obs → ι) (off : Obs → Set (Eu n)),
+                  Reference.Draft.heightMargins (actual j).F distG c d ∧ Topology.IsClosedEmbedding (actual j).F) ∧
+                 ∀ (Obs : Type uObs) (select : Obs → «ι») (off : Obs → Set (Eu n)),
                    (∀ i, off i⊆patch (select i)) →
                    (∀ x, ∃ i, ∃ z∈off i,(chart (select i)).symm z=x) →
                    ∀ (Donor : Type uDonor) (Copy : Type uCopy) [Fintype Donor] [Fintype Copy]
@@ -553,7 +561,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
                    ContMDiff (IM n) (IM (criticalDim n)) ∞ Fnew →
                    (∀ x, ‖(Fnew-pre) x‖≤(sTerm:ℝ)*μTerm*Kterm) →
                    (∀ i z, z∈off i → ‖fderiv ℝ ((Fnew-pre) ∘ ((chart (select i)).symm : Eu n → M)) z‖≤μTerm*Kterm) →
-                   Reference.Draft.heightMargins Fnew distG c d ∧ IsClosedEmbedding Fnew) ∧
+                   Reference.Draft.heightMargins Fnew distG c d ∧ Topology.IsClosedEmbedding Fnew) ∧
                 μTerm=μStar ∧
                 (∀ x (z w : TangentSpace 𝓘(ℝ,E n) x),
                   H A x z w -
@@ -572,12 +580,12 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
                         μTerm^2 -
                       ∑ j ∈ Finset.range (m+1), (σ j/μTerm)^2 *
                         ActualMetricHistory.stageError maps hd σ j x z w) ∧
-                (∀ j : ℕ, IsClosedEmbedding (actual j).F) ∧
+                (∀ j : ℕ, Topology.IsClosedEmbedding (actual j).F) ∧
                 (∀ j : ℕ, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (actual j).F ∧
                   ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) (actual j).F x)) ∧
                 (∀ j≤m, ProjectionDoor (n:=n) (actual j).F (actual (j+1)).F) ∧
                 (∀ j, Carries (n:=n) initial (actual j)) ∧
-                ∀ l : ι,
+                ∀ l : «ι»,
                 let U := patch l
                 let e := chart l
                 let Ω := domain l
@@ -622,12 +630,12 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
     exists_reference_first_h2_actual_four_part_preterminal.{uM,uMenu,uFiber,uReg,uRes,uAx,uMode,uSite}
       (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
   refine ⟨c,hc,d,hd,refF,regRef,injRef,valueRef,derRef,?_⟩
-  intro ι finiteMenu chart he KInit ΩInit compactInit openInit fitInit targetInit
-    Reg Res Ax Mode Site finReg W groups spaces complete T D full sep regD φ ψ domain K
+  intro «ι» finiteMenu chart he KInit ΩInit compactInit openInit fitInit targetInit
+    Reg Res Ax Mode Site finReg W groups spaces complete T «D» full sep regD φ ψ domain K
     openO compactK fit next inInit regular Kp patch compactPulse pulseFit pulseRegular
     patchOpen patchFit cover strength hstrength
-  obtain ⟨R,hR,holds,B,hB,a,ha,Dmax,hD,limits⟩ := menu ι chart he KInit ΩInit compactInit openInit fitInit targetInit
-    Reg Res Ax Mode Site W T D full sep regD domain K openO compactK fit next inInit regular
+  obtain ⟨R,hR,holds,B,hB,a,ha,Dmax,hD,limits⟩ := menu «ι» chart he KInit ΩInit compactInit openInit fitInit targetInit
+    Reg Res Ax Mode Site W T «D» full sep regD domain K openO compactK fit next inInit regular
     Kp patch compactPulse pulseFit pulseRegular patchOpen patchFit cover strength hstrength
   refine ⟨R,hR,holds,B,hB,a,ha,Dmax,hD,?_⟩
   intro η τ hη hτ τsmall
@@ -650,7 +658,7 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
   intro initial hs hr hN door bank
   obtain ⟨relative,hInitial,embedding,injective,background,strict,bankValid,energy,rad,hRad,smallRad,stages⟩ := session
   have residual := native_initial_half_of_reference_debit hn g g' u b δ Dmax A η₀ (H A) hbase half boundH strict
-  have fixedV (l : ι) (i : Fin m) (z : Eu n) (_ : z∈KInit l) : |(recipe.inChart (chart l)).amplitude i z|≤R := by
+  have fixedV (l : «ι») (i : Fin m) (z : Eu n) (_ : z∈KInit l) : |(recipe.inChart (chart l)).amplitude i z|≤R := by
     change |recipe.amplitude i ((chart l).symm z)|≤R
     rw [fitted]
     exact (fittedHeight (fraction i _) hstrength).trans holds
@@ -667,13 +675,13 @@ theorem native_reference_first_prefix_and_terminal_height.{uM, uMenu, uFiber, uR
   intro L μ μTerm actual
   obtain ⟨sameSlope,model,balance,emb,reg,doors,carried,charts⟩ := receipt
   refine ⟨?_,sameSlope,model,balance,emb,reg,doors,carried,charts⟩
-  have recipePhase (l : ι) : (recipe.inChart (chart l)).phase=φ l :=
+  have recipePhase (l : «ι») : (recipe.inChart (chart l)).phase=φ l :=
     funext fun j => funext fun z => congrFun (congrFun phaseEq j) ((chart l).symm z)
-  have recipePulse (l : ι) : (recipe.inChart (chart l)).pulsePhase=ψ l :=
+  have recipePulse (l : «ι») : (recipe.inChart (chart l)).pulsePhase=ψ l :=
     funext fun z => congrFun pulseEq ((chart l).symm z)
   have price := preBuy J A ε hA smallA recipe bank initial recipePhase recipePulse r₀ r s hwidth
     (fun i => (steps i).2) down
-  have visible (l : ι) : patch l⊆(chart l).target := ((prefix_material_patch_subset (domain l) (K l)
+  have visible (l : «ι») : patch l⊆(chart l).target := ((prefix_material_patch_subset (domain l) (K l)
     (fit l) (next l) (patch l) ((patchFit l).trans (pulseFit l)) 0 (Nat.zero_le m)).trans (inInit l)).trans
       ((fitInit l).trans (targetInit l))
   have certified := price (fun l => by
