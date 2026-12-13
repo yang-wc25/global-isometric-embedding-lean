@@ -295,6 +295,20 @@ private def rawInputData (E₁ : Type*) [NormedAddCommGroup E₁] [NormedSpace �
     (∀ p p' x, op (p,x) = op (p',x) ∧ β (p,x) = β (p',x) ∧ mask (p,x) = mask (p',x)) ∧
     weak = fun p x u v h => op (p,x) (basis h) u v
 
+-- The zeroth-order arrays use the chart coordinate alone. Construct their
+-- constancy before specializing to the held graph or its velocity space.
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem rawInputsOnChart (O : Set (P × X))
+    (basis : I → H) (op : X → H →L[ℝ] B →L[ℝ] B →L[ℝ] ℝ)
+    (β : X → J → B) (mask : X → J → ℝ)
+    (smooth : ContDiffOn ℝ ∞ (fun w => op w.2) O ∧
+      (∀ h, ContDiffOn ℝ ∞ (fun w => β w.2 h) O) ∧
+      ∀ h, ContDiffOn ℝ ∞ (fun w => mask w.2 h) O) :
+    rawInputData H O (fun w => β w.2) (fun w => mask w.2)
+      (fun _ x u v h => op x (basis h) u v) :=
+  ⟨basis,fun w => op w.2,smooth,fun _ _ _ => ⟨rfl,rfl,rfl⟩,rfl⟩
+
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 100000 in
 set_option maxHeartbeats 1200000 in
@@ -589,15 +603,12 @@ private theorem MaterialKernelPatch.raw_input_data
     rawInputData (↥P.domain) P.rawSource
       (fun w => P.cubicBeta (MarkAt w.1 w.2)) (fun w => P.cubicMask (MarkAt w.1 w.2))
       (P.weakBasisValues b) := by
-  unfold rawInputData
-  refine ⟨(fun h => finBasis ℝ P.domain h), (fun w => P.cubicOperator b (MarkAt w.1 w.2)),
-    P.raw_table_inputs b hf hflag hsite, ?_, rfl⟩
-  intro p p' x
-  -- These three fields see only the chart coordinate. Reduce precisely
-  -- the coordinate projections before checking equality of the maps.
-  dsimp only [MaterialKernelPatch.cubicOperator, MaterialKernelPatch.cubicBeta,
-    MaterialKernelPatch.cubicMask]
-  exact ⟨rfl,rfl,rfl⟩
+  exact rawInputsOnChart (P:=Parameter) (X:=ChartSpace) (B:=Cov) (H:=↥P.domain)
+    (I:=Fin (finrank ℝ P.domain)) (J:=Label) P.rawSource
+    (fun h => finBasis ℝ P.domain h)
+    (fun x => (materialPencilRead b).comp (P.primitive b x))
+    (fun x h => P.beta x h) (fun x h => P.mask x h)
+    (P.raw_table_inputs b hf hflag hsite)
 
 /- Eliminate the field certificate while p, x and the left/right
 coordinates are still free. The smooth-array argument never needs to
