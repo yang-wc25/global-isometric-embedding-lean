@@ -365,6 +365,32 @@ theorem graded_cubature_correction {K : Type*} [Fintype K]
 #print axioms cubature_error_of_relative_gain
 #print axioms graded_cubature_correction
 
+/-- Apply the gain estimate to a residual known only on an observer
+chart. Smoothness is needed at the point of observation only. -/
+theorem corrected_cubature_observer_jet (w u : I → ℝ) {η : ℝ}
+    (small : η < 1) (pos : ∀ i, 0 < u i)
+    (close : ∀ i, |u i - w i| ≤ η / (1-η) * w i)
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {s : Set X} (op : IsOpen s) {x : X} (hx : x ∈ s)
+    (k : ℕ) (f : X → Y) (err : I → X → Y)
+    (same : Set.EqOn f (fun y => ∑ i, u i • err i y) s)
+    (reg : ∀ i, ContDiffAt ℝ k (err i) x)
+    (cost : I → ℝ) (bound : ∀ i, ‖iteratedFDerivWithin ℝ k (err i) s x‖ ≤ cost i) :
+    ‖iteratedFDerivWithin ℝ k f s x‖ ≤ (∑ i, w i * cost i) / (1-η) := by
+  have atPoint (i : I) : ‖iteratedFDeriv ℝ k (err i) x‖ ≤ cost i := by
+    simpa only [iteratedFDerivWithin_of_isOpen k op hx] using bound i
+  have split : iteratedFDerivWithin ℝ k f s x =
+      ∑ i, u i • iteratedFDeriv ℝ k (err i) x := by
+    rw [same.iteratedFDerivWithin k hx, iteratedFDerivWithin_of_isOpen k op hx,
+      iteratedFDeriv_fun_sum_apply (fun i _ => (reg i).const_smul (u i))]
+    exact Finset.sum_congr rfl (fun i _ => iteratedFDeriv_const_smul_apply' (reg i))
+  rw [split]
+  exact cubature_error_of_relative_gain w u small pos close
+    (fun i => iteratedFDeriv ℝ k (err i) x) cost atPoint
+
+#print axioms corrected_cubature_observer_jet
+
 end FiniteCorrection
 
 section DegreeTable
