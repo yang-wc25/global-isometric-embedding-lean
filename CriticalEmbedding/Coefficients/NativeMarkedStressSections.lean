@@ -49,6 +49,23 @@ theorem stress_decode_of_equiv {L Y V : Type*} {K : L → Type*}
     (congrArg read hv.symm).trans (left (e.symm z))
   exact (congrArg f back).trans hv
 
+/- Compare the inverse formula while all three linear equivalences are
+variables. The graph of a concrete material compression is very large.
+The physical specialization below checks only the parameters of this
+proposition, never a reduction of the composite inverse at a tensor. -/
+private structure TensorReadback {V K H : Type*} (frame : V ≃ K)
+    (coord : K → H) (read : H → V) : Prop where
+  inverse : ∀ z, read (coord z) = frame.symm z
+
+private theorem tensorReadback_linear {V A B K H : Type*}
+    [AddCommMonoid V] [Module ℝ V] [AddCommMonoid A] [Module ℝ A]
+    [AddCommMonoid B] [Module ℝ B] [AddCommMonoid K] [Module ℝ K]
+    (enc : A ≃ₗ[ℝ] V) (e : A ≃ₗ[ℝ] B) (native : B ≃ₗ[ℝ] K)
+    (coord : K → H) (read : H → V)
+    (law : ∀ z, read (coord z) = enc (e.symm (native.symm z))) :
+    TensorReadback (enc.toEquiv.symm.trans (e.toEquiv.trans native.toEquiv)) coord read :=
+  ⟨law⟩
+
 private def fixedTensorPack {M F R : Type*} {E : M → Type*}
     (U : ∀ k : M × R, E k.1 → Prop)
     (k : M × R) (z : {v : E k.1 // U k v}) :
@@ -74,6 +91,32 @@ private theorem fixedTensorPack_decode {M F R V : Type*} {E : M → Type*}
   stress_decode_of_equiv (L := M × R) (K := fun t => {v : E t.1 // U t v})
     (fixedTensorPack (F := F) U) (fun y => (y.val.1.proj,y.val.2))
     (fun y => ⟨⟨y.val.1.snd,y.property⟩,rfl⟩) k e read left y hit
+
+/- Keep the foot, recovery and decoding laws together. All reductions
+of the packed dependent pair take place with an abstract fiber. -/
+private structure TensorDisplay {X V M R F H : Type*} {E : M → Type*}
+    (U : ∀ k : M × R, E k.1 → Prop)
+    (pack : X × V → {w : TotalSpace F E × R // U (w.1.proj,w.2) w.1.snd})
+    (place : X → M × R) (anchor : TotalSpace F E → H) (read : X → H → V) : Prop where
+  foot : ∀ w, ((pack w).val.1.proj,(pack w).val.2) = place w.1
+  recover : ∀ w, read w.1 (anchor (pack w).val.1) = w.2
+  decode : ∀ x (y : {w : TotalSpace F E × R // U (w.1.proj,w.2) w.1.snd}),
+    place x = (y.val.1.proj,y.val.2) → pack (x,read x (anchor y.val.1)) = y
+
+private theorem tensorDisplay_of_readback {X V M R F H : Type*} {E : M → Type*}
+    (U : ∀ k : M × R, E k.1 → Prop) (place : X → M × R)
+    (frame : ∀ x, V ≃ {v : E (place x).1 // U (place x) v})
+    (anchor : TotalSpace F E → H) (coord : ∀ x, E (place x).1 → H)
+    (read : X → H → V)
+    (eval : ∀ x z, anchor (TotalSpace.mk' F (E:=E) (place x).1 z) = coord x z)
+    (inv : ∀ x, TensorReadback (frame x) (fun z => coord x z.val) (read x)) :
+    TensorDisplay U (fun w => fixedTensorPack U (place w.1) (frame w.1 w.2)) place anchor read := by
+  have left (x : X) (v : V) :=
+    fixedTensorPack_recover U (place x) (frame x) anchor (coord x) (read x)
+      (eval x) (inv x).inverse v
+  exact ⟨fun _ => rfl,fun w => left w.1 w.2,fun x y mark =>
+    fixedTensorPack_decode (F:=F) U (place x) (frame x)
+      (fun z => read x (anchor z.val.1)) (left x) y mark⟩
 
 private theorem anchor_continuous_at
     {M F H : Type*} {E : M → Type*}
@@ -301,22 +344,50 @@ theorem MaterialKernelPatch.originalStressAnchor_continuousAt
     P.anchor_model P.anchor_model.continuous v h
 
 set_option maxHeartbeats 900000 in
+private theorem MaterialKernelPatch.originalStressMarkMap_readback
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (x : ChartSpace) (hx : (q,x)∈P.rawSource) :
+    TensorReadback (P.markTensorEquiv b q a ha q x hx imm)
+      (fun Q => P.ambient x (P.within_support (materialRawDecode (n := n) q,x) hx) Q.val)
+      (P.originalStressRecovery b q a ha imm x) :=
+  tensorReadback_linear
+    (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker)
+    (P.frameBetweenMarks b q a ha x hx imm)
+    (P.intrinsicStressAtMark b q x hx imm)
+    (fun Q => P.ambient x (P.within_support (materialRawDecode (n := n) q,x) hx) Q.val)
+    (P.originalStressRecovery b q a ha imm x)
+    (P.originalStressRecovery_read b q a ha imm x hx)
+
+set_option maxHeartbeats 900000 in
+private theorem MaterialKernelPatch.originalStressMarkMap_display
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    TensorDisplay (F:=SF) (E:=fun u : M => Old u) (R:=Angles × Icc lo hi)
+      (X:=Admitted q) (V:=Coords q a ha imm) (H:=StressModel)
+      (fun k v => v ∈ NativeKer radius B (materialRawDecode (n := n) q) k)
+      (P.originalStressMarkMap b q a ha imm) (fun x => NativeAt x.val)
+      P.originalStressAnchor (fun x => P.originalStressRecovery b q a ha imm x.val) :=
+  tensorDisplay_of_readback (F:=SF) (E:=fun u : M => Old u) (R:=Angles × Icc lo hi)
+    (X:=Admitted q) (V:=Coords q a ha imm) (H:=StressModel)
+    (fun k v => v ∈ NativeKer radius B (materialRawDecode (n := n) q) k)
+    (fun x => NativeAt x.val)
+    (fun x => P.markTensorEquiv b q a ha q x.val x.property imm)
+    P.originalStressAnchor
+    (fun x => P.ambient x.val (P.within_support (materialRawDecode (n := n) q,x.val) x.property))
+    (fun x => P.originalStressRecovery b q a ha imm x.val)
+    (fun x => P.originalStressAnchor_apply x.val
+      (P.within_support (materialRawDecode (n := n) q,x.val) x.property))
+    (fun x => P.originalStressMarkMap_readback b q a ha imm x.val x.property)
+
+set_option maxHeartbeats 900000 in
 private theorem MaterialKernelPatch.originalStressMarkMap_recover
     (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
     (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (w : Admitted q × Coords q a ha imm) :
     P.originalStressRecovery b q a ha imm w.1.val
       (P.originalStressAnchor (P.originalStressMarkMap b q a ha imm w).val.1) = w.2 := by
-  exact fixedTensorPack_recover (F:=SF) (E:=fun u : M => Old u)
-    (R:=Angles × Icc lo hi) (V:=Coords q a ha imm) (H:=StressModel)
-    (fun k v => v ∈ NativeKer radius B (materialRawDecode (n := n) q) k)
-    (NativeAt w.1.val) (P.markTensorEquiv b q a ha q w.1.val w.1.property imm)
-    P.originalStressAnchor
-    (P.ambient w.1.val (P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property))
-    (P.originalStressRecovery b q a ha imm w.1.val)
-    (P.originalStressAnchor_apply w.1.val
-      (P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property))
-    (fun Q => P.originalStressRecovery_read b q a ha imm w.1.val w.1.property Q) w.2
+  exact (P.originalStressMarkMap_display b q a ha imm).recover w
 
 set_option maxHeartbeats 1000000 in
 theorem MaterialKernelPatch.originalStressMarkMap_decode
@@ -324,12 +395,7 @@ theorem MaterialKernelPatch.originalStressMarkMap_decode
     (x : Admitted q) (y : Physical q) (mark : NativeAt x.val=MarkOf y) :
     P.originalStressMarkMap b q a ha imm
       (x,P.originalStressRecovery b q a ha imm x.val (P.originalStressAnchor y.val.1))=y := by
-  exact fixedTensorPack_decode (F := SF) (E := fun u : M => Old u)
-    (R := Angles × Icc lo hi) (V := Coords q a ha imm)
-    (fun k v => v ∈ NativeKer radius B (materialRawDecode (n := n) q) k)
-    (NativeAt x.val) (P.markTensorEquiv b q a ha q x.val x.property imm)
-    (fun z : Physical q => P.originalStressRecovery b q a ha imm x.val (P.originalStressAnchor z.val.1))
-    (fun v => P.originalStressMarkMap_recover b q a ha imm (x,v)) y mark
+  exact (P.originalStressMarkMap_display b q a ha imm).decode x y mark
 
 set_option maxHeartbeats 1200000 in
 /-- Local section through the exact chosen stress, in the topology of
@@ -340,14 +406,14 @@ theorem MaterialKernelPatch.original_stress_mark_section
     (w : Admitted q × Coords q a ha imm) : LocalMarkSectionAt (P.originalStressMarkMap b q a ha imm) w := by
   let hs := P.within_support (materialRawDecode (n := n) q,w.1.val) w.1.property
   exact marked_product_section (X := ChartSpace) (V := Coords q a ha imm)
-    (D := TotalSpace SF (fun x : M => Old x)) (M := M) (B := Angles × Icc lo hi)
+    (BaseFiber := TotalSpace SF (fun x : M => Old x)) (M := M) (B := Angles × Icc lo hi)
     (E := StressModel) {x | (q,x) ∈ P.rawSource}
     (fun v => v.1.snd ∈ NativeKer radius B (materialRawDecode (n := n) q) (v.1.proj,v.2))
     (TotalSpace.proj (F := SF) (E := fun x : M => Old x))
     (FiberBundle.continuous_proj SF (fun x : M => Old x))
     (fun x => NativeAt x) (P.originalStressMarkMap b q a ha imm) w
     (P.raw_submersion.1.preimage ((continuous_const (y := q)).prodMk continuous_id))
-    (P.original_mark_section w.1.val hs) rfl
+    (P.original_mark_section w.1.val hs) ((P.originalStressMarkMap_display b q a ha imm).foot w)
     (P.originalStressRecovery b q a ha imm)
     (P.originalStressRecovery_smooth b q a ha imm).continuousOn
     P.originalStressAnchor
