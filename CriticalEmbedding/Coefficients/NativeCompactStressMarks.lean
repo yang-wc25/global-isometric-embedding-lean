@@ -109,7 +109,8 @@ theorem fixed_unit_window_of_section {T L Y V : Type*}
       S⊆{y | F y=1} ∧ ∀ y∈{y | F y=1},foot y∈O → y∈S := by
   obtain ⟨r,hr,inside⟩ := Metric.mem_nhds_iff.mp (openU.mem_nhds hc)
   let J := Metric.closedBall center (r/2)
-  letI : CompactSpace J := (isCompact_closedBall center (r/2)).compactSpace
+  have hJ : IsCompact J := isCompact_closedBall center (r/2)
+  letI : CompactSpace J := isCompact_iff_compactSpace.mp hJ
   have adm (t : J) : t.val∈U := inside (Metric.closedBall_subset_ball (half_lt_self hr) t.property)
   let fromJ (t : J) : U := ⟨t.val,adm t⟩
   let «π» (w : J × V) := chart (fromJ w.1,w.2)
@@ -184,6 +185,33 @@ private theorem fixed_slice_continuous {T X V Y : Type*}
       (cm.comp ((cl.comp continuous_fst).prodMk continuous_snd))).snd
   exact c.subtype_mk (fun w => (fixed w).property)
 
+/- The two charts have the same tensor in the same fiber. Prove the
+slice identity while the frame is just a parameter. Both specializations
+below are constructor expressions, so comparing the concrete maps never
+requires comparing the actions of two composite linear equivalences. -/
+private theorem fixed_slice_of_frame {T X V M R F : Type*} {E : M → Type*}
+    [TopologicalSpace T] [TopologicalSpace X] [TopologicalSpace V]
+    [TopologicalSpace (TotalSpace F E)] [TopologicalSpace R]
+    (S : Set (T × X)) (U : ∀ (_ : T) (k : M × R), E k.1 → Prop)
+    (q : T) (place : X → M × R)
+    (frame : ∀ p x, (p,x) ∈ S → V ≃ {u : E (place x).1 // U p (place x) u})
+    (cm : Continuous (fun w : S × V =>
+      let t := w.1.val
+      let k := place t.2
+      let u := frame t.1 t.2 w.1.property w.2
+      (⟨(t.1, TotalSpace.mk' F (E:=E) k.1 u.val, k.2), u.property⟩ :
+        {y : T × TotalSpace F E × R // U y.1 (y.2.1.proj,y.2.2) y.2.1.snd}))) :
+    Continuous (fun w : {x : X // (q,x) ∈ S} × V =>
+      let k := place w.1.val
+      let u := frame q w.1.val w.1.property w.2
+      (⟨(TotalSpace.mk' F (E:=E) k.1 u.val, k.2), u.property⟩ :
+        {y : TotalSpace F E × R // U q (y.1.proj,y.2) y.1.snd})) :=
+  by
+    refine fixed_slice_continuous (V:=V) (Y:=TotalSpace F E × R)
+      S (fun y => U y.1 (y.2.1.proj,y.2.2) y.2.1.snd) q _ cm _ ?_
+    intro w
+    rfl
+
 /- All equivalence reductions are performed on abstract spaces. The
 specialized map keeps the actual kernel and its own fiber metric. -/
 private structure CompactFrameLaw {V K : Type*} [AddCommGroup V] [Module ℝ V]
@@ -220,6 +248,18 @@ private theorem compactFrameLaw_pack {V M F : Type*} {E : M → Type*}
     rw [value,value]
     exact law.scale v r
 
+/- Use the constructor with the same frame value as in the slice above.
+Only the generic proof eliminates the dependent total-space projections. -/
+private theorem compactFrameLaw_value {V M F : Type*} {E : M → Type*}
+    [AddCommGroup V] [Module ℝ V] (p : M) (Q : E p → Prop)
+    (frame : V ≃ {u // Q u}) (pair : ∀ x, E x → E x → ℝ)
+    (law : CompactFrameLaw frame (fun z => pair p z.val z.val)) :
+    let tensor := fun v => TotalSpace.mk' F (E:=E) p (frame v).val
+    let energy := fun v => pair (tensor v).proj (tensor v).snd (tensor v).snd
+    (∀ v, v ≠ 0 → 0 < energy v) ∧ ∀ v (r : ℝ), energy (r • v) = r*r*energy v :=
+  compactFrameLaw_pack (F:=F) (E:=E) p Q frame
+    (fun v => TotalSpace.mk' F (E:=E) p (frame v).val) pair law (fun _ => rfl)
+
 /- Evaluate a continuous section of bilinear forms diagonally on the
 total space. The evaluation identity uses the inverse of the very
 same bundle trivialization in the two argument positions. -/
@@ -250,13 +290,14 @@ private theorem continuous_diagonal_bundle {M F : Type*} [TopologicalSpace M]
   apply (((hc.comp (proj.continuousAt (x:=v₀))).clm_apply coord).clm_apply coord).congr_of_eventuallyEq
   filter_upwards [t.open_source.mem_nhds here] with v hv
   have h := t.mem_source.mp hv
-  let e := t.continuousLinearEquivAt ℝ v.proj h
-  have eval (u : F) : H v.proj u u = pair v.proj (e.symm u) (e.symm u) := by
-    simpa using
+  have eval (u : F) : H v.proj u u = pair v.proj (t.symm v.proj u) (t.symm v.proj u) := by
+    simpa only [H, t, Trivialization.symmL_apply _ h, Trivial.fiberBundle_trivializationAt',
+      Trivial.linearMapAt_trivialization, LinearMap.id_coe, id_eq] using
       (inCoordinates_apply_eq₂ (F₃:=ℝ) (E₃:=fun _ : M => ℝ)
         (ϕ:=pair v.proj) (v:=u) (w:=u) h h (Set.mem_univ v.proj))
-  change pair v.proj v.snd v.snd = H v.proj (e v.snd) (e v.snd)
-  rw [eval,e.symm_apply_apply]
+  have recover : t.symm v.proj (t v).2 = v.snd := t.symm_apply_apply_mk h v.snd
+  change pair v.proj v.snd v.snd = H v.proj (t v).2 (t v).2
+  rw [eval, recover]
 
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
@@ -367,35 +408,35 @@ set_option maxHeartbeats 1200000 in
 The stress value is read in the fixed trivialization of this patch. -/
 theorem MaterialKernelPatch.originalStressMarkMap_continuous (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
-    Continuous (P.originalStressMarkMap b q a ha imm) := by
-  exact fixed_slice_continuous (T:=Parameter) (X:=ChartSpace) (V:=Coords q a ha imm)
-    (Y:=TotalSpace SF (fun x : M => Old x) × Torus (n/20) × Icc lo hi)
+    Continuous (P.originalStressMarkMap b q a ha imm) :=
+  fixed_slice_of_frame (T:=Parameter) (X:=ChartSpace) (V:=Coords q a ha imm)
+    (M:=M) (F:=SF) (E:=fun x : M => Old x) (R:=Torus (n/20) × Icc lo hi)
     P.rawSource
-    (fun w => w.2.1.snd ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-      radius B (materialRawDecode (n:=n) w.1) (w.2.1.proj,w.2.2))
-    q (P.movingStressMarkMap b q a ha imm) (P.movingStressMarkMap_continuous b q a ha imm)
-    (P.originalStressMarkMap b q a ha imm) (fun _ => rfl)
+    (fun p k v => v ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      radius B (materialRawDecode (n:=n) p) k)
+    q (fun x => NativeAt x)
+    (fun p x hx => P.markTensorEquiv b q a ha p x hx imm)
+    (P.movingStressMarkMap_continuous b q a ha imm)
 
 set_option maxHeartbeats 800000 in
 private theorem MaterialKernelPatch.unit_tensor_coordinates (q : Parameter) (a : ChartSpace)
     (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : Admitted q) :
     let energy (v : Coords q a ha imm) := (fun y : Physical q =>
       stressMetricForm g y.val.1.proj y.val.1.snd y.val.1.snd) (P.originalStressMarkMap b q a ha imm (x,v))
-    (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v := by
-  let p := (NativeAt x.val).1
-  let S := chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-    radius B (materialRawDecode (n:=n) q) (NativeAt x.val)
-  exact compactFrameLaw_pack (V:=Coords q a ha imm) (F:=SF) (E:=fun u : M => Old u)
-    p (fun z => z ∈ S)
+    (∀ v,v≠0 → 0<energy v) ∧ ∀ v (r : ℝ),energy (r • v)=r*r*energy v :=
+  compactFrameLaw_value (V:=Coords q a ha imm) (F:=SF) (E:=fun u : M => Old u)
+    (NativeAt x.val).1
+    (fun v => v ∈ chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+      radius B (materialRawDecode (n:=n) q) (NativeAt x.val))
     (P.markTensorEquiv b q a ha q x.val x.property imm)
-    (fun v => (P.originalStressMarkMap b q a ha imm (x,v)).val.1)
     (fun y v w => stressMetricCLM g y v w)
-    (compactFrameLaw_linear (H:=Old p) (S:=S)
+    (compactFrameLaw_linear (H:=Old (NativeAt x.val).1)
+      (S:=chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
+        radius B (materialRawDecode (n:=n) q) (NativeAt x.val))
       (cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker)
       (P.frameBetweenMarks b q a ha x.val x.property imm)
       (P.intrinsicStressAtMark b q x.val x.property imm)
-      (stressMetricCLM g p) (stressMetricForm_pos g p))
-    (fun _ => rfl)
+      (stressMetricCLM g (NativeAt x.val).1) (stressMetricForm_pos g (NativeAt x.val).1))
 
 set_option maxHeartbeats 900000 in
 /-- Choose one compact piece of the original unit shell above a base
