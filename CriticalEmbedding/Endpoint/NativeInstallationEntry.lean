@@ -344,6 +344,21 @@ private abbrev entryTerminalUpdate.{uM,uReg,uRes,uAx,uMode,uSite,uDonor,uCopy,uW
   terminalInstalledMap (n:=n) (N:=criticalDim n) (W:=W) T «D» (fun x : M => terminalWeakReader (L x))
     (fun (i : Ax) (x : M) => terminalNamedAxis (L x) (receive i)) mat pre term μ C
 
+private abbrev everyEntryTerminal.{uM,uReg,uRes,uAx,uMode,uSite,uDonor,uCopy,uW}
+    {n m : ℕ} {M : Type uM} {Reg : Type uReg}
+    {Res : Type uRes} {Ax : Type uAx} {Mode : Type uMode} {Site : Type uSite}
+    {Donor : Type uDonor} {Copy : Type uCopy}
+    [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+    [Fintype Reg] [Fintype Donor] [Fintype Copy]
+    {W : M → Type uW} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+    (pre : M → Eu (criticalDim n)) (term : EntryScale) (μ C : ℝ)
+    (property : (M → Eu (criticalDim n)) → Prop) : Prop :=
+  ∀ (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
+    (L : ∀ x : M, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
+    (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)),
+    let last : M → Eu (criticalDim n) := entryTerminalUpdate (n:=n) (m:=m) (W:=W) T «D» L receive mat pre term μ C
+    property last
+
 set_option Elab.async false in
 /-- Reserve the entire finite installation in the actual vertical
 height before choosing the horizontal graph or the stage scales.
@@ -370,10 +385,8 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
         let raw : M → Eu (criticalDim n) := initialCriticalGraph hn δ u b
         let maps : ℕ → M → Eu (criticalDim n) := historyMap (n:=n) data bank raw r σ pulse μp
         let pre : M → Eu (criticalDim n) := maps (m+1)
-        ∀ (T : TerminalFourierData Reg Res Mode M W) («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M)
-          (L : ∀ x : M, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
-          (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)),
-        let last : M → Eu (criticalDim n) := entryTerminalUpdate (n:=n) (m:=m) (W:=W) T «D» L receive mat pre term μ C
+        everyEntryTerminal (Reg:=Reg) (Res:=Res) (Ax:=Ax) (Mode:=Mode) (Site:=Site)
+          (Donor:=Donor) (Copy:=Copy) (n:=n) (m:=m) (W:=W) pre term μ C fun last =>
         let F : ℕ → M → Eu (criticalDim n) := nativeInstalledHistory (n:=n) data bank raw r σ pulse μp last
         ∀ (e : Patch → OpenPartialHomeomorph M (Eu n)) (U : Patch → Set (Eu n)),
         (∀ i, e i∈IsManifold.maximalAtlas (IM n) ∞ M) → (∀ i,U i⊆(e i).target) →
@@ -403,7 +416,9 @@ theorem native_terminal_finite_installation.{uM,uPatch,uReg,uRes,uAx,uMode,uSite
   intro α paid
   have install := paid.2.2
   refine ⟨α,paid.1,paid.2.1,?_⟩
-  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat last
+  intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre
+  unfold everyEntryTerminal
+  intro T «D» L receive mat last
   exact install A hA less u data bank r σ pulse r₀ term μp μ unit width μnn slope
     last
 
