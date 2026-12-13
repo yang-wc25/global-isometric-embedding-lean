@@ -13046,6 +13046,105 @@ theorem original_calibrated_gaussian_moment_reserve
 
 #print axioms original_calibrated_gaussian_moment_reserve
 
+/-- The second mean is a summand of the third velocity. Its entire
+loss reaches the third folded source through the ordered primary/third
+Gram term. This uses the selector of the actual book, including when
+the numerical coefficient of that mean vanishes. -/
+theorem original_prepaid_second_mean_loss
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (count : ℝ≥0) :
+    let P := nativeGridFeedbackParameters (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+      stress₁ dual₁ normal₁ r m rates costs count
+    let growth := fun i : Fin 2 => ((i.val+1:ℕ):ℝ≥0)*costs.primaryCount.loss
+    ((costs.mean 1).loss:ℝ)*P.β < P.η ∧
+    ∀ (L : ℕ) (rect : Fin (L+1) → Finset (ℕ × ℕ)),
+      let degree := fun j => (rect j).sup Prod.fst
+      let K := ∑ j, degree j
+      (K:ℝ) ≤ ((costs.mean 1).loss:ℝ) →
+      ∀ h R H : ℝ, 0 < h → h ≤ 1 → 0 ≤ H →
+        (∀ k : ℕ, R^k ≤ H^k*h^(-((k:ℝ)*P.β))) →
+        ∀ s : ℕ, (∏ j, R^(degree j))*(h^(-P.η))^s ≤
+          H^K*h^(-(((s+1:ℕ):ℝ)*P.η)) ∧
+        ∀ i, ((s+1:ℕ):ℝ) ≤ (growth i:ℝ) →
+          (∏ j, R^(degree j))*(h^(-P.η))^s ≤ H^K*h^(-(growth i:ℝ)*(P.β+P.η)) := by
+  intro P growth
+  let depth := nativeGridFeedbackDepth dim₁ r
+  let book := prepaidGridBook (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    stress₁ dual₁ normal₁ m depth rates costs count
+  let fees := nativeGridParameterLoss (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    stress₁ dual₁ normal₁ r m rates costs count
+  have folded (N : ℕ) (mask U V W : ForcingSeedRate) :
+      W.loss ≤ (foldedPhysicalSeedRate stress₁ N 1 mask U V W 2).loss := by
+    let Q := quarticGramSeedRate N U V W 2
+    have gram : W.loss ≤ (seedGramRate N U W).loss :=
+      le_add_of_nonneg_left (show 0 ≤ (0:ℝ≥0)+U.loss from bot_le)
+    have inGram : W.loss ≤ Q.loss := by
+      change W.loss ≤ max (max (seedGramRate N U W).loss (seedGramRate N W U).loss)
+        (seedGramRate N V V).loss
+      exact gram.trans ((le_max_left _ _).trans (le_max_left _ _))
+    change W.loss ≤ (0 + mask.loss) + max Q.loss Q.loss
+    rw [zero_add,max_self]
+    exact inGram.trans (le_add_of_nonneg_left bot_le)
+  let word₁ := (prepaidGridReturn (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    stress₁ dual₁ normal₁ (rates 1) (quarticFeedbackBase m depth 1) depth (costs.det 1)).2
+  let rest₁ := mixedActiveSeedRate 3 costs.primaryCount (ForcingSeedRate.fixed count)
+    ((ForcingSeedRate.fixed (costs.chart 1)).times ((book.1 1).positiveRate.times word₁))
+  have third : book.2 2 = (costs.mean 1).plus rest₁ := rfl
+  have carried : (costs.mean 1).loss ≤ (book.2 2).loss := by
+    rw [third]
+    change (costs.mean 1).loss ≤ max (costs.mean 1).loss rest₁.loss
+    exact le_max_left _ _
+  have source : (costs.mean 1).loss ≤ (book.1 2).loss := by
+    have stage : book.1 2 = foldedPhysicalSeedRate stress₁
+        (quarticFeedbackSourceOrder m depth 2) 1 (costs.mask 2)
+        (book.2 0) (book.2 1) (book.2 2) 2 :=
+      prepaidGridBook_stage (κ:=Key₁) («ι»:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+        stress₁ dual₁ normal₁ m depth rates costs count 2
+    rw [stage]
+    exact carried.trans (folded (quarticFeedbackSourceOrder m depth 2) (costs.mask 2)
+      (book.2 0) (book.2 1) (book.2 2))
+  have priced : ((costs.mean 1).loss:ℝ) ≤ fees 2 := by
+    change ((costs.mean 1).loss:ℝ) ≤ (((2:Fin 3).val+2:ℕ):ℝ)*(costs.primaryCount.loss:ℝ) +
+      ((book.1 2).loss:ℝ)
+    exact (NNReal.coe_le_coe.mpr source).trans (le_add_of_nonneg_left (by positivity))
+  have budget := priced.trans (feedbackLossTotal_term Finset.univ fees (Finset.mem_univ 2))
+  have pos := feedbackLossTotal_nonneg Finset.univ fees
+  have balance : P.η = feedbackSamplingDenominator dim₁ (feedbackLossTotal Finset.univ fees)*P.β :=
+    physicalSamplingParameters_balance dim₁ r _ pos
+  have strict : ((costs.mean 1).loss:ℝ)*P.β < P.η := by
+    rw [balance]
+    exact mul_lt_mul_of_pos_right (budget.trans_lt
+      (feedbackSamplingDenominator_bounds dim₁ pos).2.2) P.beta_pos
+  refine ⟨strict,?_⟩
+  intro L rect degree K covered h R H hp small posH moments s
+  have pre : (K:ℝ)*P.β < P.η :=
+    (mul_le_mul_of_nonneg_right covered P.beta_pos.le).trans_lt strict
+  have chain (t : Finset (Fin (L+1))) :
+      (∏ j ∈ t, R^(degree j)) = R^(∑ j ∈ t, degree j) := by
+    induction t using Finset.induction_on with
+    | empty => simp
+    | @insert a t ha ih => rw [Finset.prod_insert ha,Finset.sum_insert ha,pow_add,ih]
+  have combined : (∏ j, R^(degree j))*(h^(-P.η))^s ≤
+      H^K*h^(-(((s+1:ℕ):ℝ)*P.η)) := by
+    rw [chain]
+    refine (mul_le_mul_of_nonneg_right (moments K)
+      (pow_nonneg (Real.rpow_nonneg hp.le _) _)).trans ?_
+    rw [mul_assoc,← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp]
+    apply mul_le_mul_of_nonneg_left _ (pow_nonneg posH _)
+    apply Real.rpow_le_rpow_of_exponent_ge hp small
+    rw [Nat.cast_add,Nat.cast_one]
+    linarith only [pre]
+  refine ⟨combined,?_⟩
+  intro i room
+  apply combined.trans
+  apply mul_le_mul_of_nonneg_left _ (pow_nonneg posH _)
+  apply Real.rpow_le_rpow_of_exponent_ge hp small
+  have avail : 0 ≤ (growth i:ℝ) := (growth i).property
+  linarith only [mul_le_mul_of_nonneg_right room P.eta_pos.le,
+    mul_nonneg avail P.beta_pos.le]
+
+#print axioms original_prepaid_second_mean_loss
+
 /-- The first amplitude cap includes the actual enlarged source book,
 all returned unit inverses, and the simultaneous original bad-event
 prices. It is chosen before the physical grid and its random labels. -/
