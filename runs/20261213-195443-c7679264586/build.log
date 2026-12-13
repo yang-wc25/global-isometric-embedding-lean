@@ -1,0 +1,71 @@
+$ lake build CriticalEmbedding.Coefficients.NativePersistentMaterialPoint
+[exit=0 duration=4.52s]
+⚠ [1748/1748] Built CriticalEmbedding.Coefficients.NativePersistentMaterialPoint (2.2s)
+warning: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean: imports `Mathlib.Topology.Bases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean:1:0: 'Mathlib.MeasureTheory.Measure.MeasureSpace' has been deprecated: please replace this import by
+
+import Mathlib.MeasureTheory.Measure.Basic
+import Mathlib.MeasureTheory.Measure.CompleteLattice
+import Mathlib.MeasureTheory.Measure.Continuity
+import Mathlib.MeasureTheory.Measure.Filter
+import Mathlib.MeasureTheory.Measure.Interval
+import Mathlib.MeasureTheory.Measure.Module
+import Mathlib.MeasureTheory.Measure.OuterMeasure
+import Mathlib.MeasureTheory.Measure.Sum
+warning: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean:43:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint.choose_inside`:
+  [SecondCountableTopology X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SecondCountableTopology X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean:66:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ae_persistent_material_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean:67:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint.choose_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NativePersistentMaterialPoint.lean:68:0: 'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_persistent_material_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1748 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.2s]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ae_persistent_material_point : ∀ {X : Type u_1}
+  [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X] [SecondCountableTopology X] (ν : MeasureTheory.Measure X)
+  (keep : X → Prop),
+  ∀ᵐ (p : X) ∂ν, keep p → CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint ν keep p
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ae_persistent_material_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint.choose_inside : ∀ {X : Type u_1}
+  [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X] [SecondCountableTopology X] (ν : MeasureTheory.Measure X)
+  {keep : X → Prop} {p : X},
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint ν keep p →
+    ∀ (V : Set X), IsOpen V → p ∈ V → ∀ (late : X → Prop), (∀ᵐ (x : X) ∂ν, x ∈ V → late x) → ∃ x ∈ V, keep x ∧ late x
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint.choose_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_persistent_material_point : ∀ {X : Type u_1}
+  [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X] [SecondCountableTopology X] (ν : MeasureTheory.Measure X)
+  {keep early : X → Prop} {U : Set X},
+  (∀ (test : X → Prop), (∀ᵐ (p : X) ∂ν, test p) → ∃ p ∈ U, test p ∧ keep p) →
+    (∀ᵐ (p : X) ∂ν, early p) →
+      ∃ p ∈ U,
+        early p ∧
+          keep p ∧
+            CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PersistentMaterialPoint ν
+              (fun x => x ∈ U ∧ early x ∧ keep x) p
+'CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_persistent_material_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
