@@ -76,13 +76,13 @@ private local instance (priority := 2100) purchasedFormNorm {X : Type*} [NormedA
 private theorem purchasedRawDistance {A X Y : Type*}
     [PseudoMetricSpace A] [NormedAddCommGroup X] [NormedAddCommGroup Y]
     (v w : A × X × Y) {r : ℝ} :
-    _root_.dist v w ≤ r ↔ _root_.dist v.1 w.1 ≤ r ∧
+    _root_.Dist.dist v w ≤ r ↔ _root_.Dist.dist v.1 w.1 ≤ r ∧
       ‖v.2.1 - w.2.1‖ ≤ r ∧ ‖v.2.2 - w.2.2‖ ≤ r := by
-  change max (_root_.dist v.1 w.1) (max (_root_.dist v.2.1 w.2.1) (_root_.dist v.2.2 w.2.2)) ≤ r ↔ _
+  change max (_root_.Dist.dist v.1 w.1) (max (_root_.Dist.dist v.2.1 w.2.1) (_root_.Dist.dist v.2.2 w.2.2)) ≤ r ↔ _
   rw [max_le_iff, max_le_iff, dist_eq_norm v.2.1 w.2.1, dist_eq_norm v.2.2 w.2.2]
 
 private theorem purchasedRowDistanceLt {X : Type*} [NormedAddCommGroup X]
-    {x y : X} {r : ℝ} (h : _root_.dist x y < r) : ‖x-y‖ < r := by
+    {x y : X} {r : ℝ} (h : _root_.Dist.dist x y < r) : ‖x-y‖ < r := by
   rwa [dist_eq_norm x y] at h
 
 private theorem purchasedClosedBall {X : Type*} [NormedAddCommGroup X]
@@ -5772,8 +5772,8 @@ theorem jointPhysicalHaarColumn_tube
     (μ : Measure (NativeMarkSource r cell.d)) [μ.IsAddHaarMeasure]
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard) (ρ bmax : ℝ) (hρ : 0<ρ)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w : JRaw, _root_.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w : JRaw,_root_.dist w v≤δ₀ →
+    (bought : ∀ v∈V,∀ w : JRaw, _root_.Dist.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
+    ∃ δ₀>0,δ₀≤ρ ∧ ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤δ₀ →
       ∀ b : JFrame,‖b‖≤bmax →
         let f := jointPhysicalHaarColumn tensor metric basis src cell a L μ
         ‖f (w,b)‖≤price ∧ ∀ k≤J,‖iteratedFDeriv ℝ k f (w,b)‖≤price := by
@@ -5799,7 +5799,7 @@ theorem jointPhysicalHaarColumn_tube
   have room (w : JRaw) (hw : w∈tube) : w∈«near» ∧ Surjective (row w) := by
     obtain ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩ := hw
     have hu : ‖u‖≤δ₀ := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
-    have dx : _root_.dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
+    have dx : _root_.Dist.dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
     obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (ρ-δ₀) (sub_pos.mpr gap)
     refine ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr ?_⟩,?_⟩
     · exact (dist_triangle _ x _).trans_lt (by linarith)
@@ -5935,8 +5935,8 @@ theorem jointHaarWeight_paid
 private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1) :
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ H : Set JRaw, IsCompact H ∧
-      (∀ v∈V,∀ w,_root_.dist w v≤δ₀ → w∈H) ∧
-      ∀ w∈H,Surjective w.2.1 ∧ ∃ v∈V,_root_.dist w v<ρ := by
+      (∀ v∈V,∀ w,_root_.Dist.dist w v≤δ₀ → w∈H) ∧
+      ∀ w∈H,Surjective w.2.1 ∧ ∃ v∈V,_root_.Dist.dist w v<ρ := by
   classical
   let «near» : Set JRaw := ⋃ v : V,Metric.ball (v:JRaw) ρ
   have on : IsOpen «near» := isOpen_iUnion fun _ => Metric.isOpen_ball
@@ -5956,7 +5956,7 @@ private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
   have room (w : JRaw) (hw : w∈tube) : w∈«near» ∧ Surjective (row w) := by
     obtain ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩ := hw
     have hu : ‖u‖≤δ₀ := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
-    have dx : _root_.dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
+    have dx : _root_.Dist.dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
     obtain ⟨v,hv,almost⟩ := Metric.mem_closure_iff.mp inV (ρ-δ₀) (sub_pos.mpr gap)
     refine ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr ?_⟩,?_⟩
     · exact (dist_triangle _ x _).trans_lt (by linarith)
@@ -6037,8 +6037,8 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w : JRaw,_root_.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∀ strength:ℝ,0<strength → ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.dist w v≤δ₀ →
+    (bought : ∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
+    ∃ δ₀>0,δ₀≤ρ ∧ ∀ strength:ℝ,0<strength → ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤δ₀ →
       ∀ b:JFrame,‖b‖≤frameBound → (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
       ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
         (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
@@ -6097,8 +6097,8 @@ theorem jointPhysicalHaarColumn_signed_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ strength frameBound : ℝ) (hρ : 0<ρ) (hs : 0<strength) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w : JRaw,_root_.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.dist w v≤δ₀ →
+    (bought : ∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤ρ → cell.works tensor metric basis src μ L w) :
+    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w : JRaw,_root_.Dist.dist w v≤δ₀ →
       ∀ b:JFrame,‖b‖≤frameBound → (∀ u:JOut,strength⁻¹*‖u‖≤‖b u‖) →
       ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
         (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
@@ -6186,11 +6186,11 @@ theorem jointPhysicalHaarColumn_uniform_scale_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
+    (bought : ∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ M₀>0,
-      (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
+      (∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
         ∀ a∈Icc 0 ρ,‖jointPhysicalHaarColumn tensor metric basis src cell a L μ (w,b)‖≤M₀) ∧
-      ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 ρ,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
+      ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 ρ,∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k (jointPhysicalHaarColumn tensor metric basis src cell a L μ) (w,b)‖≤price := by
   classical
@@ -6305,11 +6305,11 @@ theorem jointPhysicalHaarColumn_upper_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
+    (bought : ∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ M₀>0,
-      (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
+      (∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
         ∀ a∈Icc 0 ρ,‖jointPhysicalHaarColumn tensor metric basis src cell a L μ (w,b)‖≤M₀) ∧
-      ∀ a∈Ioc 0 ρ,∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
+      ∀ a∈Ioc 0 ρ,∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k (jointPhysicalHaarColumn tensor metric basis src cell a L μ) (w,b)‖≤price := by
   classical
@@ -6449,12 +6449,12 @@ theorem jointPhysicalGaussianRaw_tube
     (og : IsOpen cell.guard) (rg : cell.smoothOnGuard)
     (ρ frameBound : ℝ) (hρ : 0<ρ) (small : ρ≤cell.scale)
     (B V : Set JRaw) (kB : IsCompact B) (inside : V⊆B) (onto : ∀ v∈B,Surjective v.2.1)
-    (bought : ∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
+    (bought : ∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤ρ→cell.works tensor metric basis src μ L w) :
     let raw := jointPhysicalGaussianRaw tensor metric basis src cell
     ∃ δ₀>0,δ₀≤ρ ∧ ∃ «λ»>0,
-      (∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
+      (∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ → ∀ b:JFrame,‖b‖≤frameBound →
         ∀ a∈Icc 0 ρ,∀ t∈L,∀ u:Model,«λ»*‖u‖^2≤(raw (a • t,(w,b))).2.1 u u) ∧
-      ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
+      ∀ J:ℕ,∃ price>0,∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ →
         ∀ b:JFrame,‖b‖≤frameBound → ∀ a∈Icc 0 ρ,∀ t∈L,∀ k≤J,
           ‖iteratedFDeriv ℝ k raw (a • t,(w,b))‖≤price := by
   intro raw
@@ -7268,13 +7268,13 @@ theorem jointPhysicalHaarColumn_signed_tube_of_projected_right {WeakSpace:Type*}
     (og:IsOpen cell.guard) (rg:cell.smoothOnGuard)
     (ρ frameBound:ℝ) (hρ:0<ρ) (small:ρ≤cell.scale)
     (B V:Set JRaw) (kB:IsCompact B) (inside:V⊆B) (onto:∀ v∈B,Surjective v.2.1)
-    (bought:∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→cell.works tensor metric basis src μ L w)
+    (bought:∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤ρ→cell.works tensor metric basis src μ L w)
     (W:JOut→L[ℝ]WeakSpace)
-    (seen:∀ v∈V,∀ w:JRaw,_root_.dist w v≤ρ→∀ a∈Icc 0 ρ,∀ t∈L,∃ i:Fin 2,
+    (seen:∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤ρ→∀ a∈Icc 0 ρ,∀ t∈L,∃ i:Fin 2,
       let pt:=(w,cell.sectionPoint w+a • t)
       let ξ:=src.chart (1,cell.angle pt)
       W (jointPhysicalRightLift tensor metric w.2.1 ξ (cell.right pt i))≠0) :
-    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w:JRaw,_root_.dist w v≤δ₀ →
+    ∃ δ₀>0,δ₀≤ρ ∧ ∃ floor>0,∀ v∈V,∀ w:JRaw,_root_.Dist.dist w v≤δ₀ →
       ∀ frame:JFrame,‖frame‖≤frameBound →
       (∀ u:JOut,‖W u‖≤‖frame u‖) → ∀ a,0<a→a≤ρ→∀ q:Fibre,∀ sg:ℝ,
       (∀ t∈L,let ξ:=src.chart (1,cell.angle (w,cell.sectionPoint w+a • t))
@@ -7577,7 +7577,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤framePrice →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤framePrice →
         ‖column k (w,b)‖≤price ∧ ∀ l≤J,‖iteratedFDeriv ℝ l (column k) (w,b)‖≤price := by
   classical
   intro anchors nominal column
@@ -7599,7 +7599,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices
     exact (T.source ⟨z,hz⟩).onto
   let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
   have each (k:T.centers) :
-      ∃ d>0,d≤r₀ ∧ ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
+      ∃ d>0,d≤r₀ ∧ ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤d →
         ∀ b:Frames₁,‖b‖≤framePrice →
           ‖column k (w,b)‖≤price ∧ ∀ l≤J,‖iteratedFDeriv ℝ l (column k) (w,b)‖≤price := by
     let x : B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
@@ -7684,7 +7684,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ₀)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
       (hD:‖D₁-outputOrbitJet (room.jet angular) z‖≤δ₀) :
-      _root_.dist (R.raw l C D₁)
+      _root_.Dist.dist (R.raw l C D₁)
         (z.val,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))≤δ₀ := by
     exact (purchasedRawDistance (R.raw l C D₁)
       (z.val,outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z)).mpr
@@ -7761,7 +7761,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∀ strength:ℝ,0<strength → ∃ γ>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         (∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q := by
@@ -7786,7 +7786,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
   let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
   have each (k:T.centers) :
       ∃ d>0,d≤r₀ ∧ ∀ strength:ℝ,0<strength → ∃ l>0,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤d → ∀ b:Frames₁,‖b‖≤frameBound →
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           (∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
           ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
             l≤sg*column k a (w,b) q := by
@@ -7796,7 +7796,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor_before_stre
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
       obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
@@ -7846,7 +7846,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_signed_haar_floor
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ γ>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         (∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q := by
@@ -7880,10 +7880,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_angular_haar_norms
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,
-      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ →
+      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ →
         ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,‖column k a (w,b)‖≤M₀) ∧
       ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 r₀,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   classical
   intro anchors nominal column
@@ -7906,9 +7906,9 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_angular_haar_norms
   let family (k : T.centers) := (fun z:anchors => nominal z.val) '' T.window k
   have each (k:T.centers) :
       ∃ d>0,d≤r₀ ∧ ∃ c>0,
-        (∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
+        (∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           ∀ a∈Icc 0 r₀,‖column k a (w,b)‖≤c) ∧
-        ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 r₀,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
+        ∀ J:ℕ,∃ price>0,∀ a∈Icc 0 r₀,∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤d →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
     let x : B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
     letI : (law x (T.cell k).d).IsAddHaarMeasure := haar _ _
@@ -7916,7 +7916,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.uniform_angular_haar_norms
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
       obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
@@ -7967,10 +7967,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_norms_before_scale
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,
-      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ →
+      (∀ k:T.centers,∀ z:anchors,z∈T.window k → ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ →
         ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,‖column k a (w,b)‖≤M₀) ∧
       ∀ a∈Ioc 0 r₀,∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   intro anchors nominal column
   obtain ⟨δ₀,positiveδ,small,M₀,positiveM,value,all⟩:=
@@ -8002,13 +8002,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices_before_strength
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,(∀ strength:ℝ,0<strength → ∃ γ>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
       (∀ a∈Icc 0 r₀, ‖column k a (w,b)‖≤M₀) ∧
       ((∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q)) ∧
       ∀ a∈Ioc 0 r₀,∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   intro anchors nominal column
   obtain ⟨du,hdu,bu,M₀,hM,upper,jets⟩ := T.joint_haar_norms_before_scale positive cp ca haar compact frameBound
@@ -8046,13 +8046,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_haar_prices_before_scale
       jointPhysicalHaarColumn tensor metric basis (T.source k.val) (T.cell k) a
         (body x (T.cell k).d) (law x (T.cell k).d)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ M₀>0,∃ γ>0,(∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
       (∀ a∈Icc 0 r₀, ‖column k a (w,b)‖≤M₀) ∧
       ((∀ v:Out₁,strength⁻¹*‖v‖≤‖b v‖) → ∀ a,0<a→a≤r₀ →
         ∀ q:Fibre,‖q-stress z.val.1‖≤r₀ → ∀ sg:ℝ,|sg-sign z.val.1|≤r₀ →
           γ≤sg*column k a (w,b) q)) ∧
       ∀ a∈Ioc 0 r₀,∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound → ∀ l≤J,
           ‖iteratedFDeriv ℝ l (column k a) (w,b)‖≤price := by
   intro anchors nominal column
   obtain ⟨δ₀,hδ,small,M₀,hM,lowerAt,jets⟩:=
@@ -8113,7 +8113,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices_before_scale
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ₀)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
       (hD:‖D₁-outputOrbitJet (room.jet angular) z‖≤δ₀) :
-      _root_.dist (R.raw l C D₁)
+      _root_.Dist.dist (R.raw l C D₁)
         (z.val,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))≤δ₀ := by
     exact (purchasedRawDistance (R.raw l C D₁)
       (z.val,outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z)).mpr
@@ -8187,8 +8187,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
     intro u hu
     refine ⟨?_,mem_univ _⟩
     rw [Metric.mem_ball]
-    change max (_root_.dist u.1.1 nominal.val)
-      (max (_root_.dist u.1.2.1 Cnom) (_root_.dist u.1.2.2 Dnom))<δ₀
+    change max (_root_.Dist.dist u.1.1 nominal.val)
+      (max (_root_.Dist.dist u.1.2.1 Cnom) (_root_.Dist.dist u.1.2.2 Dnom))<δ₀
     have stem:u.1.1=R.stem l:=mem_singleton_iff.mp hu.1.1
     rw [stem]
     exact max_lt ((R.stem_near l nominal inWindow).trans thirdSmall)
@@ -8199,8 +8199,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
   have sur:∀ u∈O,Surjective u.1.2.1:=by
     intro u hu
     apply onto
-    have «near»:_root_.dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
-    have rowDist:_root_.dist u.1.2.1 Cnom<δ₀:=
+    have «near»:_root_.Dist.dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
+    have rowDist:_root_.Dist.dist u.1.2.1 Cnom<δ₀:=
       ((le_max_left _ _).trans (le_max_right _ _)).trans_lt «near»
     exact purchasedRowDistanceLt rowDist
   have works:∀ u∈O,(T.cell (R.index l)).works tensor metric basis
@@ -8208,7 +8208,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
       (law (R.nomination l) (T.cell (R.index l)).d)
       (body (R.nomination l) (T.cell (R.index l)).d) u.1:=by
     intro u hu
-    have «near»:_root_.dist u.1 rawNom≤r₀:=(Metric.mem_ball.mp hu.1).le.trans small
+    have «near»:_root_.Dist.dist u.1 rawNom≤r₀:=(Metric.mem_ball.mp hu.1).le.trans small
     obtain ⟨stem,row,jet⟩ := (purchasedRawDistance u.1 rawNom).mp «near»
     exact (test nominal (R.inside l inWindow) u.1.1 stem u.1.2.1 row u.1.2.2 jet
       (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) nominal:Fibre)
@@ -8268,7 +8268,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
       (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
     (∀ k:T.centers,IsCompact (closure ((fun z:anchors=>nominal z.val) '' T.window k))) →
     ∃ K>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤r₀/2 →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤r₀/2 →
       ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
         let c:=T.cell k
         let p:=(w,c.sectionPoint w+a • θ)
@@ -8277,14 +8277,14 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
   intro anchors nominal closures
   let family (k:T.centers) := (fun z:anchors=>nominal z.val) '' T.window k
   have each (k:T.centers) :
-      ∃ K>0,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀/2 →
+      ∃ K>0,∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤r₀/2 →
         ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
           let c:=T.cell k
           let p:=(w,c.sectionPoint w+a • θ)
           max ‖c.right p 0‖ ‖c.right p 1‖ ≤ K ∧ p∈c.guard := by
     let x:B₁ := ⟨k.val.val.1,room.subset k.val.property.1⟩
     obtain ⟨_,_,scale,_,og,rg,test⟩ := T.paid k
-    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
       obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
@@ -8302,8 +8302,8 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_of_compact
       obtain ⟨⟨s,u⟩,⟨hs,hu⟩,rfl⟩:=hw
       obtain ⟨v,hv,nearby⟩:=Metric.mem_closure_iff.mp hs (r₀/2) (half_pos T.positive)
       apply wf v hv
-      change _root_.dist (s+u) v≤r₀
-      have half:_root_.dist (s+u) s≤r₀/2:=by
+      change _root_.Dist.dist (s+u) v≤r₀
+      have half:_root_.Dist.dist (s+u) s≤r₀/2:=by
         rw [dist_eq_norm,add_sub_cancel_left]
         simpa only [Metric.mem_closedBall,dist_zero_right] using hu
       exact (dist_triangle _ s _).trans (by linarith only [half,nearby])
@@ -8359,7 +8359,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_right_before_scale
     let nominal := fun z:Stem₁=>
       (z,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))
     ∃ K>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-      ∀ w:Raw₁,_root_.dist w (nominal z.val)≤r₀/2 →
+      ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤r₀/2 →
       ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
         let c:=T.cell k
         let p:=(w,c.sectionPoint w+a • θ)
@@ -8411,12 +8411,12 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
       jointPhysicalGaussianRaw tensor metric basis (T.source k.val) (T.cell k)
     ∃ δ₀>0,δ₀≤r₀ ∧ ∃ «λ»>0,∃ M₀>0,
       (∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
           (∀ u:Model,«λ»*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
           ‖raw k (a • θ,(w,b))‖≤M₀) ∧
       ∀ J:ℕ,∃ price>0,∀ k:T.centers,∀ z:anchors,z∈T.window k →
-        ∀ w:Raw₁,_root_.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
+        ∀ w:Raw₁,_root_.Dist.dist w (nominal z.val)≤δ₀ → ∀ b:Frames₁,‖b‖≤frameBound →
         ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
           ∀ l≤J,‖iteratedFDeriv ℝ l (raw k) (a • θ,(w,b))‖≤price := by
   classical
@@ -8441,10 +8441,10 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
   let family (k:T.centers) := (fun z:anchors=>nominal z.val) '' T.window k
   have each (k:T.centers) :
       ∃ d>0,d≤r₀ ∧ ∃ «λ»>0,
-        (∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
+        (∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤d → ∀ b:Frames₁,‖b‖≤frameBound →
           ∀ a∈Icc 0 r₀,∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
             ∀ u:Model,«λ»*‖u‖^2≤(raw k (a • θ,(w,b))).2.1 u u) ∧
-        ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤d →
+        ∀ J:ℕ,∃ price>0,∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤d →
           ∀ b:Frames₁,‖b‖≤frameBound → ∀ a∈Icc 0 r₀,
           ∀ θ∈body ⟨k.val.val.1,room.subset k.val.property.1⟩ (T.cell k).d,
             ∀ l≤J,‖iteratedFDeriv ℝ l (raw k) (a • θ,(w,b))‖≤price := by
@@ -8453,7 +8453,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
     have incl : family k⊆nominal '' anchors := by
       rintro _ ⟨z,_,rfl⟩
       exact ⟨z.val,z.property,rfl⟩
-    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.dist w v≤r₀ →
+    have wf : ∀ v∈family k,∀ w:Raw₁,_root_.Dist.dist w v≤r₀ →
         (T.cell k).works tensor metric basis (T.source k.val) (law x _) (body x _) w := by
       rintro _ ⟨z,hz,rfl⟩ w hw
       obtain ⟨ds,dc,dj⟩ := (purchasedRawDistance w (nominal z.val)).mp hw
@@ -8535,7 +8535,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
       (hD:‖D₁-outputOrbitJet (room.jet angular) z‖≤δ) :
-      _root_.dist (R.raw l C D₁)
+      _root_.Dist.dist (R.raw l C D₁)
         (z.val,(outputOrbitShape (room.shape packet) z,outputOrbitJet (room.jet angular) z))≤δ₀ := by
     apply le_trans (b:=δ) _ paid
     exact (purchasedRawDistance (R.raw l C D₁)
@@ -9436,8 +9436,8 @@ theorem uniform_material_packing_price {X₀ : Type*}
     (ratio : ℝ) :
     ∃ K : ℕ,0<K ∧ ∀ {κ : Type*} [Fintype κ]
       (points : κ→X₀) (center : X₀) (scale : ℝ),0<scale →
-      (∀ i,_root_.dist (points i) center≤ratio*scale) →
-      (∀ i j,i≠j→scale<_root_.dist (points i) (points j)) →
+      (∀ i,_root_.Dist.dist (points i) center≤ratio*scale) →
+      (∀ i j,i≠j→scale<_root_.Dist.dist (points i) (points j)) →
       Fintype.card κ≤K := by
   classical
   have cover : (Metric.closedBall (0:X₀) ratio)⊆
@@ -9458,7 +9458,7 @@ theorem uniform_material_packing_price {X₀ : Type*}
     calc
       scale⁻¹*‖points i-center‖≤scale⁻¹*(ratio*scale) := paid
       _=ratio := by field_simp [hs.ne']
-  have each (i:κ) : ∃ p∈net,_root_.dist (unit i) p<(1/3:ℝ) := by
+  have each (i:κ) : ∃ p∈net,_root_.Dist.dist (unit i) p<(1/3:ℝ) := by
     obtain ⟨p,hp,close⟩ := mem_iUnion₂.mp (covered (inBall i))
     exact ⟨p,hp,Metric.mem_ball.mp close⟩
   choose point member «near» using each
@@ -9468,19 +9468,19 @@ theorem uniform_material_packing_price {X₀ : Type*}
     by_contra different
     have projected := congrArg Subtype.val eqn
     have same : point i=point j := projected
-    have nearI : _root_.dist (unit i) (point j)<(1/3:ℝ) := by
+    have nearI : _root_.Dist.dist (unit i) (point j)<(1/3:ℝ) := by
       simpa only [same] using «near» i
-    have close : _root_.dist (unit i) (unit j)<(2/3:ℝ) :=
+    have close : _root_.Dist.dist (unit i) (unit j)<(2/3:ℝ) :=
       (dist_triangle (unit i) (point j) (unit j)).trans_lt (by
         rw [dist_comm (point j) (unit j)]
         linarith only [nearI,«near» j])
-    have scaleEq : _root_.dist (unit i) (unit j)=_root_.dist (points i) (points j)/scale := by
-      change _root_.dist (scale⁻¹ • (points i-center)) (scale⁻¹ • (points j-center))=_
+    have scaleEq : _root_.Dist.dist (unit i) (unit j)=_root_.Dist.dist (points i) (points j)/scale := by
+      change _root_.Dist.dist (scale⁻¹ • (points i-center)) (scale⁻¹ • (points j-center))=_
       rw [dist_eq_norm,←smul_sub,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos hs]
       have sameDiff : (points i-center)-(points j-center)=points i-points j := by abel
       rw [sameDiff,dist_eq_norm,div_eq_inv_mul]
     rw [scaleEq] at close
-    have far : (1:ℝ)<_root_.dist (points i) (points j)/scale :=
+    have far : (1:ℝ)<_root_.Dist.dist (points i) (points j)/scale :=
       (one_lt_div hs).2 (separated i j different)
     linarith
   have card : Fintype.card κ≤net.card := by
@@ -9494,11 +9494,11 @@ theorem finite_material_separated_selection {P₀ L₀ X₀ : Type*}
     [PseudoMetricSpace X₀] (source : Finset P₀) (owner : P₀→L₀)
     (point : P₀→X₀) (scale : ℝ) (hs : 0≤scale) :
     ∃ selected : Finset P₀,selected⊆source ∧
-      (∀ x∈selected,∀ y∈selected,x≠y→owner x=owner y→scale<_root_.dist (point x) (point y)) ∧
-      ∀ x∈source,∃ y∈selected,owner y=owner x ∧ _root_.dist (point x) (point y)≤scale := by
+      (∀ x∈selected,∀ y∈selected,x≠y→owner x=owner y→scale<_root_.Dist.dist (point x) (point y)) ∧
+      ∀ x∈source,∃ y∈selected,owner y=owner x ∧ _root_.Dist.dist (point x) (point y)≤scale := by
   classical
   let separated := fun I:Finset P₀=>
-    ∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.dist (point x) (point y)
+    ∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.Dist.dist (point x) (point y)
   let choices := source.powerset.filter separated
   have inhabited : choices.Nonempty := by
     refine ⟨∅,Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.empty_subset _),?_⟩⟩
@@ -9514,7 +9514,7 @@ theorem finite_material_separated_selection {P₀ L₀ X₀ : Type*}
     intro hit
     exact failure ⟨x,hit,rfl,by simpa using hs⟩
   have far (y:P₀) (hy:y∈I) (same:owner y=owner x) :
-      scale<_root_.dist (point x) (point y) := by
+      scale<_root_.Dist.dist (point x) (point y) := by
     apply lt_of_not_ge
     intro «near»
     exact failure ⟨y,hy,same,«near»⟩
@@ -9543,9 +9543,9 @@ theorem finite_separated_material_cover {L₀ : Type*}
     (material : ∀ x,(charts (owner x)).symm (point x)=x)
     (scale : ℝ) (hs : 0<scale) :
     ∃ I : Finset M,
-      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.dist (point x) (point y)) ∧
+      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.Dist.dist (point x) (point y)) ∧
       ∀ p:M,∃ x∈I,p∈(charts (owner x)).source ∧
-        _root_.dist ((charts (owner x)) p) (point x)<2*scale := by
+        _root_.Dist.dist ((charts (owner x)) p) (point x)<2*scale := by
   classical
   let B := fun x:M=>(charts (owner x)).source ∩
     (charts (owner x)) ⁻¹' Metric.ball (point x) scale
@@ -9708,7 +9708,7 @@ theorem euclidean_material_part (e : OpenPartialHomeomorph M Model)
   refine ⟨regular,compact,supportEq,inside,?_,materialChartPart_on_target e mask,?_⟩
   · intro z hz
     have h := Metric.mem_ball.mp (inside hz)
-    have nn : 0≤_root_.dist z center := dist_nonneg
+    have nn : 0≤_root_.Dist.dist z center := dist_nonneg
     exact (buffer (Metric.mem_closedBall.mpr (by linarith))).2
   · funext p
     by_cases hp : p∈e.source
@@ -10401,13 +10401,13 @@ theorem uniform_material_chart_overlap {X₀ : Type*}
     {L₀ : Type*} [Fintype L₀] (ratio:ℝ) :
     ∃ K:ℕ,∀ {P₀:Type*} (I:Finset P₀) (owner:P₀→L₀) (points:P₀→X₀)
       (centers:L₀→X₀) (scale:ℝ),0<scale →
-      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.dist (points x) (points y)) →
-      (I.filter (fun i=>_root_.dist (points i) (centers (owner i))≤ratio*scale)).card≤K := by
+      (∀ x∈I,∀ y∈I,x≠y→owner x=owner y→scale<_root_.Dist.dist (points x) (points y)) →
+      (I.filter (fun i=>_root_.Dist.dist (points i) (centers (owner i))≤ratio*scale)).card≤K := by
   classical
   obtain ⟨K,_,packing⟩ := uniform_material_packing_price (X₀:=X₀) ratio
   refine ⟨Fintype.card L₀*K,?_⟩
   intro P₀ I owner points centers scale hs apart
-  let active := I.filter (fun i=>_root_.dist (points i) (centers (owner i))≤ratio*scale)
+  let active := I.filter (fun i=>_root_.Dist.dist (points i) (centers (owner i))≤ratio*scale)
   let labels := ↥active
   let fibre := fun l:L₀=>{i:labels // owner i.val=l}
   have fibrePrice (l:L₀) : Fintype.card (fibre l)≤K := by
@@ -10452,9 +10452,9 @@ theorem materialScaledBump_range (center:Model) (scale:{s:ℝ // 0<s}) (z:Model)
   ⟨materialBumpProfile.nonneg,materialBumpProfile.le_one⟩
 
 theorem materialScaledBump_one (center:Model) (scale:{s:ℝ // 0<s}) {z:Model}
-    (close:_root_.dist z center≤2*(scale:ℝ)) : materialScaledBump center scale z=1 := by
+    (close:_root_.Dist.dist z center≤2*(scale:ℝ)) : materialScaledBump center scale z=1 := by
   apply materialBumpProfile.one_of_mem_closedBall
-  change _root_.dist ((scale:ℝ)⁻¹ • (z-center)) 0≤2
+  change _root_.Dist.dist ((scale:ℝ)⁻¹ • (z-center)) 0≤2
   rw [dist_zero_right,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos scale.property,
     ←div_eq_inv_mul]
   exact (div_le_iff₀ scale.property).2 (by simpa only [dist_eq_norm] using close)
@@ -10467,7 +10467,7 @@ theorem materialScaledBump_support (center:Model) (scale:{s:ℝ // 0<s}) :
   rw [materialBumpProfile.support_eq]
   simp only [Metric.mem_ball,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_inv,
     abs_of_pos scale.property]
-  change (scale:ℝ)⁻¹*‖z-center‖<4 ↔ _root_.dist z center<4*(scale:ℝ)
+  change (scale:ℝ)⁻¹*‖z-center‖<4 ↔ _root_.Dist.dist z center<4*(scale:ℝ)
   rw [←div_eq_inv_mul,div_lt_iff₀ scale.property,dist_eq_norm]
 
 theorem materialScaledBump_tsupport (center:Model) (scale:{s:ℝ // 0<s}) :
@@ -10567,7 +10567,7 @@ theorem materialPhysicalBump_range
 
 theorem materialPhysicalBump_one
     (chart:OpenPartialHomeomorph M Model) (center:Model) (scale:{s:ℝ // 0<s}) {x:M}
-    (src:x∈chart.source) (close:_root_.dist (chart x) center≤2*(scale:ℝ)) :
+    (src:x∈chart.source) (close:_root_.Dist.dist (chart x) center≤2*(scale:ℝ)) :
     materialPhysicalBump chart center scale x=1 := by
   rw [materialPhysicalBump,indicator_of_mem src]
   exact materialScaledBump_one center scale close
@@ -10593,7 +10593,7 @@ theorem materialPhysicalBump_support_read
     (chart:OpenPartialHomeomorph M Model) (center:Model) (scale:{s:ℝ // 0<s})
     (buffer:Metric.closedBall center (4*(scale:ℝ))⊆chart.target) {x:M}
     (live:x∈tsupport (materialPhysicalBump chart center scale)) :
-    x∈chart.source ∧ _root_.dist (chart x) center≤4*(scale:ℝ) := by
+    x∈chart.source ∧ _root_.Dist.dist (chart x) center≤4*(scale:ℝ) := by
   obtain ⟨z,hz,rfl⟩ := materialPhysicalBump_tsupport chart center scale buffer live
   exact ⟨chart.map_target (buffer hz),by
     rw [chart.right_inv (buffer hz)]
@@ -10614,7 +10614,7 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
       ∃ (I:Finset M) (P:SmoothPartitionOfUnity ↥I IM M (univ:Set M)),
         let bump:=fun i:↥I=>materialPhysicalBump (charts (owner i.val)) (point i.val) scale
         (∀ p:M,∃ x∈I,p∈(charts (owner x)).source ∧
-          _root_.dist ((charts (owner x)) p) (point x)<2*(scale:ℝ)) ∧
+          _root_.Dist.dist ((charts (owner x)) p) (point x)<2*(scale:ℝ)) ∧
         P.IsSubordinate (fun i=>(charts (owner i.val)).source ∩
           (charts (owner i.val)) ⁻¹' Metric.ball (point i.val) (8*(scale:ℝ))) ∧
         (∀ i,tsupport (P i:M→ℝ)=tsupport (bump i)) ∧
@@ -10647,7 +10647,7 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
     refine ⟨src,Metric.mem_ball.mpr ?_⟩
     linarith only [«near»,scale.property]
   · intro p
-    let «near»:=I.filter (fun x=>_root_.dist (point x) ((charts (owner x)) p)≤4*(scale:ℝ))
+    let «near»:=I.filter (fun x=>_root_.Dist.dist (point x) ((charts (owner x)) p)≤4*(scale:ℝ))
     let live:=Finset.univ.filter (fun i:↥I=>p∈tsupport (bump i))
     have localPrice : «near».card≤K :=
       packing I owner point (fun l=>(charts l) p) scale scale.property apart
@@ -10707,7 +10707,7 @@ theorem scaled_material_transition_host_price
     (transition:Model→Model) {Ω:Set Model} (opened:IsOpen Ω)
     (smooth:ContDiffOn ℝ ∞ transition Ω) (center:Model)
     (scale:{s:ℝ // 0<s}) (small:(scale:ℝ)≤1) (J:ℕ) {A:ℝ} (one:1≤A)
-    (z:Model) (hz:z∈Ω) (close:_root_.dist (transition z) center≤4*(scale:ℝ))
+    (z:Model) (hz:z∈Ω) (close:_root_.Dist.dist (transition z) center≤4*(scale:ℝ))
     (positive:∀ k,1≤k→k≤J→‖iteratedFDeriv ℝ k transition z‖≤A^k) :
     WeightedJetBound J scale ({z}:Set Model)
       (fun y=>(scale:ℝ)⁻¹ • (transition y-center)) (max 4 (A^J)) := by
@@ -11122,7 +11122,7 @@ theorem exists_positive_global_primary_sample
   obtain ⟨r,hr,P,paid⟩ := exists_simultaneous_mean_sample A.family ν vmax (ε/2)
     hvmax (half_pos he)
   let Q := OriginalAngularAtoms.ofCells P ν P.origin
-  have admissible : ∀ i, _root_.dist (P.origin i) (P.origin i) < r := by
+  have admissible : ∀ i, _root_.Dist.dist (P.origin i) (P.origin i) < r := by
     intro i
     simpa using hr
   have same (p : Γ) (b : κ) :
@@ -12592,10 +12592,10 @@ theorem original_half_ball_offset_escape {n₁:ℕ} (center x site:CriticalEmbed
     (radius width:ℝ) (positiveWidth:0<width)
     (inside:x∈Metric.closedBall center (radius/2)) (outside:site∉Metric.closedBall center radius) :
     radius/2<width*‖siteOffset width x site‖ := by
-  have «near»:_root_.dist x center≤radius/2:=Metric.mem_closedBall.mp inside
-  have far:radius<_root_.dist site center:=lt_of_not_ge (fun h=>outside (Metric.mem_closedBall.mpr h))
+  have «near»:_root_.Dist.dist x center≤radius/2:=Metric.mem_closedBall.mp inside
+  have far:radius<_root_.Dist.dist site center:=lt_of_not_ge (fun h=>outside (Metric.mem_closedBall.mpr h))
   have triangle:=_root_.dist_triangle site x center
-  have offset:width*‖siteOffset width x site‖=_root_.dist site x:=by
+  have offset:width*‖siteOffset width x site‖=_root_.Dist.dist site x:=by
     rw [siteOffset,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr positiveWidth.le)]
     rw [←mul_assoc,mul_inv_cancel₀ positiveWidth.ne',one_mul]
     rw [dist_eq_norm,norm_sub_rev]

@@ -5618,7 +5618,7 @@ theorem FundedPolarChartCover.native_interpolation_collars {n₁ m₁:ℕ} {X₁
     rw [nativeOuterCutoff_tsupport]
     exact subset_tsupport _ (supported.2.1.trans_ne one_ne_zero)
   · intro u bound y hy z hz
-    have movement : _root_.dist (point z) (point y)≤gap := by
+    have movement : _root_.Dist.dist (point z) (point y)≤gap := by
       have dst : ‖z-y‖≤u := by simpa only [Metric.mem_closedBall,dist_eq_norm] using hz
       calc
         _ = (s:ℝ)*‖z-y‖ := by
@@ -5626,9 +5626,9 @@ theorem FundedPolarChartCover.native_interpolation_collars {n₁ m₁:ℕ} {X₁
             norm_smul,Real.norm_eq_abs,abs_of_pos s.property]
         _ ≤ ‖z-y‖ := mul_le_of_le_one_left (norm_nonneg _) small
         _ ≤ _ := dst.trans bound
-    have close : _root_.dist (point y) (A.chart i a)<rooms.radius a/8 := hy
+    have close : _root_.Dist.dist (point y) (A.chart i a)<rooms.radius a/8 := hy
     have step := dist_triangle (point z) (point y) (A.chart i a)
-    change _root_.dist (point z) (A.chart i a)<rooms.radius a/4
+    change _root_.Dist.dist (point z) (A.chart i a)<rooms.radius a/4
     linarith only [step,movement,close,paid a ha]
 
 /-- At the unchanged state, the fixed-source entry cap pays the entire
@@ -5725,9 +5725,9 @@ theorem normal_derivative_on_feedback_ball {d:ℕ} {S Y:Type*}
   have opV : IsOpen V := Metric.isOpen_ball
   have collar (z:E d) (hz:z∈U) : Metric.closedBall z (u:ℝ)⊆V := by
     intro p hp
-    have near₀ : _root_.dist p z≤(u:ℝ) := hp
-    have old : _root_.dist z y<2*(u:ℝ) := hz
-    change _root_.dist p y<4*(u:ℝ)
+    have near₀ : _root_.Dist.dist p z≤(u:ℝ) := hp
+    have old : _root_.Dist.dist z y<2*(u:ℝ) := hz
+    change _root_.Dist.dist p y<4*(u:ℝ)
     linarith only [dist_triangle p z y,near₀,old,u.property]
   have fine (k:ℕ) (hk:k≤J) (z:E d) (hz:z∈V) :
       (u:ℝ)^(511+1+k)*‖iteratedFDeriv ℝ (511+1+k) (fderiv ℝ F) z‖≤C := by
@@ -5744,7 +5744,7 @@ theorem normal_derivative_on_feedback_ball {d:ℕ} {S Y:Type*}
   have interp := native_intermediate_material_jets 511 J (fderiv ℝ F) U V opU opV
     df u collar B C hB high.1 low fine
   have into : Metric.closedBall y (u:ℝ)⊆U := fun z hz =>
-    show _root_.dist z y<2*(u:ℝ) from lt_of_le_of_lt hz (by linarith only [u.property])
+    show _root_.Dist.dist z y<2*(u:ℝ) from lt_of_le_of_lt hz (by linarith only [u.property])
   have coarse : WeightedJetBound (max 1 J) u (Metric.closedBall y (u:ℝ)) (fderiv ℝ F) R :=
     ⟨interp.1,fun k hk z hz=>interp.2 k (hk.trans (max_le ord le_rfl)) z (into hz)⟩
   have hv (z:E d) (hz:z∈Metric.closedBall y (u:ℝ)) : z∈V :=
@@ -7450,13 +7450,13 @@ theorem compact_energy_kernel_approximation
   let u₁ := energyUnitRadial energy x u
   have live : 0<energy (x,u) := epos (x,u) ⟨hx,mem_sphere_zero_iff_norm.mpr uu⟩
   refine ⟨u₁,C.ker.smul_mem _ hu,energyUnitRadial_one energy x u live (scale x hx u),?_⟩
-  have vd : _root_.dist (x,v₁) (x,u)<η := by
-    change max (_root_.dist x x) (_root_.dist v₁ u)<η
-    rw [dist_self,max_eq_right (dist_nonneg:0≤_root_.dist v₁ u),dist_eq_norm]
+  have vd : _root_.Dist.dist (x,v₁) (x,u)<η := by
+    change max (_root_.Dist.dist x x) (_root_.Dist.dist v₁ u)<η
+    rw [dist_self,max_eq_right (dist_nonneg:0≤_root_.Dist.dist v₁ u),dist_eq_norm]
     exact dist
   have final := transfer (x,v₁) ⟨hx,mem_sphere_zero_iff_norm.mpr vu⟩ (x,u)
     ⟨hx,mem_sphere_zero_iff_norm.mpr uu⟩ vd
-  change _root_.dist (energyUnitRadial energy x v₁) u₁<ε₁ at final
+  change _root_.Dist.dist (energyUnitRadial energy x v₁) u₁<ε₁ at final
   rw [energyUnitRadial_recover energy x v nz unit (scale x hx v),dist_eq_norm] at final
   exact final
 

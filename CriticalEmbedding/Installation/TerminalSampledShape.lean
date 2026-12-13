@@ -3070,11 +3070,11 @@ private theorem native_changed_row_test_jet
     (du : DifferentiableAt ℝ change x) (unit : ‖change x‖ ≤ 1)
     (duOne : ‖fderiv ℝ change x‖ ≤ 1)
     (same : gathered =ᶠ[𝓝 x] fun z => (change z).comp (model z))
-    (gap : _root_.dist (current x,fderiv ℝ current x) (model x,fderiv ℝ model x) < 2*η)
+    (gap : _root_.Dist.dist (current x,fderiv ℝ current x) (model x,fderiv ℝ model x) < 2*η)
     (frozen : ‖fderiv ℝ gathered x-fast‖ ≤ fee) :
     let test := fun z : V => (change z).comp (current z)
     DifferentiableAt ℝ test x ∧
-      _root_.dist (test x,fderiv ℝ test x) (gathered x,fast) < 4*η+fee ∧
+      _root_.Dist.dist (test x,fderiv ℝ test x) (gathered x,fast) < 4*η+fee ∧
       ∀ t σ, σ∈(current x).ker → fderiv ℝ test x t σ=change x (fderiv ℝ current x t σ) := by
   intro test
   let d0 := current x-model x
@@ -3117,14 +3117,14 @@ private theorem native_changed_row_test_jet
         (mul_le_mul_of_nonneg_right dUnit (norm_nonneg d0)))
       _ ≤ ‖d1‖*‖t‖+‖t‖*‖d0‖ := add_le_add_right (d1.le_opNorm t) _
       _ = (‖d1‖+‖d0‖)*‖t‖ := by ring
-  change max (_root_.dist (current x) (model x)) (_root_.dist (fderiv ℝ current x) (fderiv ℝ model x))<2*η at gap
+  change max (_root_.Dist.dist (current x) (model x)) (_root_.Dist.dist (fderiv ℝ current x) (fderiv ℝ model x))<2*η at gap
   simp only [dist_eq_norm] at gap
   have g0 : ‖d0‖ < 2*η := (le_max_left _ _).trans_lt gap
   have g1 : ‖d1‖ < 2*η := (le_max_right _ _).trans_lt gap
   have feeNN : 0≤fee := (norm_nonneg _).trans frozen
   have twoPos : 0<2*η := (norm_nonneg _).trans_lt g0
   refine ⟨hTest.differentiableAt,?_,native_kernel_jet_of_output_germ current test change x dc du Filter.EventuallyEq.rfl⟩
-  change max (_root_.dist (test x) (gathered x)) (_root_.dist (fderiv ℝ test x) fast) < _
+  change max (_root_.Dist.dist (test x) (gathered x)) (_root_.Dist.dist (fderiv ℝ test x) fast) < _
   simp only [dist_eq_norm]
   apply max_lt
   · linarith only [valueLe,g0,twoPos,feeNN]
@@ -3167,7 +3167,7 @@ private theorem native_energy_unit_kernel_recovery
   let e := fun z => E (k z,w z)
   have ee : Continuous e := ce.comp (ck.prodMk cw)
   let u := fun z => (Real.sqrt (e z))⁻¹ • w z
-  let good := {z : W | 0<e z ∧ _root_.dist (v z) (u z)<ρ}
+  let good := {z : W | 0<e z ∧ _root_.Dist.dist (v z) (u z)<ρ}
   have op : IsOpen good := by
     apply isOpen_iff_mem_nhds.mpr
     intro z hz
@@ -3178,7 +3178,7 @@ private theorem native_energy_unit_kernel_recovery
   have live (z : W) (zero : a z=0) : z∈good := by
     have eqw : w z=v z := by change v z-R z (a z)=v z; rw [zero,map_zero,sub_zero]
     have eqe : e z=1 := by change E (k z,w z)=1; rw [eqw]; exact z.property
-    change 0<e z ∧ _root_.dist (v z) ((Real.sqrt (e z))⁻¹ • w z)<ρ
+    change 0<e z ∧ _root_.Dist.dist (v z) ((Real.sqrt (e z))⁻¹ • w z)<ρ
     simpa only [eqe,Real.sqrt_one,inv_one,eqw,one_smul,dist_self] using
       And.intro (zero_lt_one : (0:ℝ)<1) hρ
   let defect := fun z : W => ‖a z‖/(1+‖v z‖)
@@ -3236,7 +3236,7 @@ private theorem native_compact_unit_kernel_graph
     let B := {z : X×S | ∃ hx : z.1∈K,E (⟨z.1,hx⟩,z.2)=1 ∧ C z.1 z.2=0}
     IsCompact B ∧ ∀ ρ>0,∃ δ>0,∀ x (hx : x∈K) (F : S→L[ℝ] N),
       ‖F-C x‖≤δ → ∀ v∈F.ker,E (⟨x,hx⟩,v)=1 →
-      ∃ z : B, z.val.1=x ∧ ‖v-z.val.2‖<ρ ∧ _root_.dist (x,v) z.val<ρ := by
+      ∃ z : B, z.val.1=x ∧ ‖v-z.val.2‖<ρ ∧ _root_.Dist.dist (x,v) z.val<ρ := by
   classical
   intro B
   letI : CompactSpace (↥K) := isCompact_iff_compactSpace.mp hk
@@ -3264,7 +3264,7 @@ private theorem native_compact_unit_kernel_graph
   intro x hx F «near» v hv unit
   obtain ⟨u,hu,eu,cost⟩ := back ⟨x,hx⟩ F «near» v hv unit
   refine ⟨⟨(x,u),⟨hx,eu,hu⟩⟩,rfl,cost,?_⟩
-  change _root_.dist ((x,v):X×S) (x,u)<ρ
+  change _root_.Dist.dist ((x,v):X×S) (x,u)<ρ
   rw [Prod.dist_eq,dist_self,max_eq_right dist_nonneg,dist_eq_norm]
   exact cost
 
@@ -4395,11 +4395,11 @@ private theorem native_chart_base_on_ball (c : M) (a : Model)
   have image (t : Model) : Φ t ∈ (extChartAt IM c).target := by
     apply inside
     have off : Φ t-a=b t • (t-a) := by change a+b t • (t-a)-a=_; abel
-    change _root_.dist (Φ t) a<r
+    change _root_.Dist.dist (Φ t) a<r
     rw [dist_eq_norm,off,norm_smul,Real.norm_eq_abs,abs_of_nonneg (b.nonneg' t)]
     by_cases «near» : ‖t-a‖<r
     · exact (mul_le_of_le_one_left (norm_nonneg _) b.le_one).trans_lt «near»
-    · have out : b.rOut≤_root_.dist t a := by
+    · have out : b.rOut≤_root_.Dist.dist t a := by
         rw [dist_eq_norm]; change 2*r/3≤‖t-a‖; linarith only [le_of_not_gt «near»,hr]
       rw [b.zero_of_le_dist out,zero_mul]
       exact hr
@@ -4465,7 +4465,7 @@ private abbrev NativeSignedUnitCellBook
       (∀ i,0<r i ∧ ρ≤r i) ∧
       (∀ i (z:↥(B i)),∃ l,z∈U i l) ∧
       (∀ i (l:↥(labels i)),IsOpen (U i l) ∧ l.val∈U i l ∧ r i≤(cell i l).scale ∧
-        ∀ z∈U i l,∀ p : X×S,_root_.dist p z.val≤r i →
+        ∀ z∈U i l,∀ p : X×S,_root_.Dist.dist p z.val≤r i →
         ∀ F : S→L[ℝ] N,‖F-C i z.val.1‖≤r i →
         ∀ jet : Model→L[ℝ] S→L[ℝ] N,‖jet-D₁ i z.val.1‖≤r i →
         ∀ test : S,‖test-z.val.2‖≤r i → ∀ sg:ℝ,|sg-sign i|≤r i →
@@ -4477,7 +4477,7 @@ private abbrev NativeSignedUnitCellBook
       ∀ i x (hx:x∈K i) (F:S→L[ℝ] N) (jet:Model→L[ℝ] S→L[ℝ] N) (v:S),
         v∈F.ker → E i (⟨x,hx⟩,v)=1 → ‖F-C i x‖<min ρ δ → ‖jet-D₁ i x‖<ρ →
         ∃ (z:↥(B i)) (l:↥(labels i)),z∈U i l ∧ z.val.1=x ∧
-          _root_.dist (x,v) z.val<r i ∧ ‖v-z.val.2‖<r i ∧
+          _root_.Dist.dist (x,v) z.val<r i ∧ ‖v-z.val.2‖<r i ∧
           ‖F-C i z.val.1‖<r i ∧ ‖jet-D₁ i z.val.1‖<r i ∧
           let c := cell i l
           let anchor := s i l.val
@@ -4550,7 +4550,7 @@ private theorem native_funded_signed_current_cells
     obtain ⟨_,_,sc,ct,op,sm,_⟩ := cells i l
     exact ⟨op,sm,(rr i).trans sc,ct⟩
   · have useOn (i : P) (l : ↥(labels i)) (z : ↥(B i)) (owner : z∈U i l)
-        (p : X×S) (rawAt : _root_.dist p z.val≤r i)
+        (p : X×S) (rawAt : _root_.Dist.dist p z.val≤r i)
         (F : S→L[ℝ] N) (fAt : ‖F-C i z.val.1‖≤r i)
         (jet : Model→L[ℝ] S→L[ℝ] N) (jAt : ‖jet-D₁ i z.val.1‖≤r i)
         (test : S) (testAt : ‖test-z.val.2‖≤r i) (sg : ℝ) (sgAt : |sg-sign i|≤r i) :=
@@ -4614,7 +4614,7 @@ private abbrev native_signed_physical_cell_receipt
     let r := tubes.choose_spec.choose
     let rawY := fun y : Model => ((liftY y,σ),(test y,fderiv ℝ test y))
     ∃ (z : ↥(shell i)) (l : ↥(labels i)),z∈U i l ∧ z.val.1=key ∧
-      _root_.dist (key,σ) z.val<r i ∧ ‖σ-z.val.2‖<r i ∧
+      _root_.Dist.dist (key,σ) z.val<r i ∧ ‖σ-z.val.2‖<r i ∧
       ‖test x-C i z.val.1‖<r i ∧ ‖fderiv ℝ test x-D₁ i z.val.1‖<r i ∧
       let c := cell i l
       let center := centers i l.val
@@ -4671,7 +4671,7 @@ private theorem native_signed_owner_window
     let r := tubes.choose_spec.choose
     let rawY := fun y : Model => ((liftY y,σ),(test y,fderiv ℝ test y))
     ∀ (z : ↥(shell i)) (l : ↥(labels i)),z∈U i l →
-      _root_.dist (liftY x,σ) z.val<r i → ‖σ-z.val.2‖<r i →
+      _root_.Dist.dist (liftY x,σ) z.val<r i → ‖σ-z.val.2‖<r i →
       ‖test x-C i z.val.1‖<r i → ‖fderiv ℝ test x-D₁ i z.val.1‖<r i →
       let c := cell i l
       let center := centers i l.val
@@ -4690,7 +4690,7 @@ private theorem native_signed_owner_window
   intro shell centers labels cell prices facts tubes U r rawY z l owner pClose vClose fClose dClose
     c center law body inc guard
   let box : Set ((X×S)×((S→L[ℝ] N)×(Model→L[ℝ] S→L[ℝ] N))) :=
-    {w | _root_.dist w.1 z.val<r i ∧ ‖w.2.1-C i z.val.1‖<r i ∧ ‖w.2.2-D₁ i z.val.1‖<r i}
+    {w | _root_.Dist.dist w.1 z.val<r i ∧ ‖w.2.1-C i z.val.1‖<r i ∧ ‖w.2.2-D₁ i z.val.1‖<r i}
   have boxOp : IsOpen box := by
     exact (isOpen_lt (continuous_fst.dist continuous_const) continuous_const).inter
       ((isOpen_lt ((continuous_fst.comp continuous_snd).sub continuous_const).norm continuous_const).inter
@@ -4774,7 +4774,7 @@ private theorem native_signed_unit_cell_physical_sampling
     (reg.fst.prodMk contDiffOn_const).prodMk reg.snd
   have ownerWindow := native_signed_owner_window j gm e K C D₁ E sign μ L bought
     i O op x hx liftY test σ reg z l owner
-    (show _root_.dist (liftY x,σ) z.val<r i by
+    (show _root_.Dist.dist (liftY x,σ) z.val<r i by
       simpa only [atKey] using nearRaw) nearStress nearF nearJ
   obtain ⟨openGuard,hit,samples,fee⟩ :=
     CriticalEmbedding.Installation.TerminalSampledShape.native_purchased_cell_on_physical_jet
@@ -4800,7 +4800,7 @@ private theorem native_paid_jet_cell_bounds
     0<η ∧ 0<limitE ∧ 0<limitTau ∧
     ∀ (e τ : ℝ), 0≤τ → e≤limitE → τ≤limitTau →
     ∀ (Test : X→S→L[ℝ] N) (y:X) (C:S→L[ℝ] N) (D:X→L[ℝ] S→L[ℝ] N),
-      _root_.dist (Test y,fderiv ℝ Test y) (C,D)<4*η+K*(e+τ*Q) →
+      _root_.Dist.dist (Test y,fderiv ℝ Test y) (C,D)<4*η+K*(e+τ*Q) →
       ‖Test y-C‖<min ρ δ ∧ ‖fderiv ℝ Test y-D‖<ρ := by
   intro ζ η limitE limitTau
   have hz : 0<ζ := lt_min hρ hδ
@@ -4969,7 +4969,7 @@ private theorem native_early_open_signed_owner
     ∀ (p:Par) (hk:p.1∈K i) (v:S),p.2.1 v=0 → E₀ i (⟨p.1,hk⟩,v)=1 →
       ‖p.2.1-C i p.1‖≤min ρ δ/2 → ‖p.2.2-D₁ i p.1‖≤min ρ δ/2 →
       ∃ (z:↥(B i)) (l:↥(labels i)),z∈U i l ∧ z.val.1=p.1 ∧
-        let O := {w:Par | _root_.dist w.1 z.val.1<r i ∧
+        let O := {w:Par | _root_.Dist.dist w.1 z.val.1<r i ∧
           ‖w.2.1-C i z.val.1‖<r i ∧ ‖w.2.2-D₁ i z.val.1‖<r i}
         let testSet := Metric.ball z.val.2 (r i)
         let c := cell i l
@@ -4994,7 +4994,7 @@ private theorem native_early_open_signed_owner
   refine ⟨op,⟨by simpa only [zx,dist_self] using rp,nearF,nearD⟩,Metric.isOpen_ball,?_,?_⟩
   · simpa only [Metric.mem_ball,dist_eq_norm] using nearV
   · intro w hw
-    have keyDist : _root_.dist (w.1,z.val.2) z.val≤r i := by
+    have keyDist : _root_.Dist.dist (w.1,z.val.2) z.val≤r i := by
       rw [Prod.dist_eq,dist_self,max_eq_left dist_nonneg]
       exact hw.1.le
     have use := (tubes.choose_spec.choose_spec.2.2.1 i l).2.2.2 z owner
@@ -5219,7 +5219,7 @@ private theorem native_parameter_partition_collar_maps
     intro y hy
     have span : ‖y-x‖ ≤ (bw:ℝ) := by
       simpa only [Metric.mem_closedBall,dist_eq_norm] using Metric.ball_subset_closedBall hy
-    change _root_.dist (rawY y) (rawY x) ≤ min 1 η
+    change _root_.Dist.dist (rawY y) (rawY x) ≤ min 1 η
     rw [dist_eq_norm]
     calc
       _ ≤ (Kraw/(β:ℝ))*‖y-x‖ :=
@@ -5234,7 +5234,7 @@ private theorem native_parameter_partition_collar_maps
     exact reg.continuousOn.mono contained)
   rw [closure_ball x bw.property.ne', Metric.isClosed_closedBall.closure_eq] at closedHit
   have moved (y : Model) (hy : y ∈ Metric.closedBall x (bw:ℝ)) :
-      _root_.dist (rawY y) (rawY x) ≤ min 1 η := closedHit hy
+      _root_.Dist.dist (rawY y) (rawY x) ≤ min 1 η := closedHit hy
   have into (s₀ : ℝ) (hs : min 1 η ≤ s₀) :
       MapsTo rawY (Metric.closedBall x (bw:ℝ)) (Metric.cthickening s₀ bases) :=
     fun y hy => Metric.mem_cthickening_of_dist_le (rawY y) (rawY x) s₀ bases hx ((moved y hy).trans hs)
@@ -5419,7 +5419,7 @@ private theorem native_paired_templates_of_same_book
     let bases := Prod.fst '' graph
     ∃ (z:∀ t:↥graph,∀ b:Bool,↥(B (addr b))) (l:∀ t:↥graph,∀ b:Bool,↥(labs (addr b))),
       (∀ t b,z t b∈U (addr b) (l t b) ∧ (z t b).val.1=t.val.1.1) ∧
-      let O := fun (t:↥graph) (b:Bool) => {w:Par | _root_.dist w.1 (z t b).val.1<r (addr b) ∧
+      let O := fun (t:↥graph) (b:Bool) => {w:Par | _root_.Dist.dist w.1 (z t b).val.1<r (addr b) ∧
         ‖w.2.1-C i₀ (z t b).val.1‖<r (addr b) ∧ ‖w.2.2-D₁ i₀ (z t b).val.1‖<r (addr b)}
       let tests := fun (t:↥graph) (b:Bool) => Metric.ball (z t b).val.2 (r (addr b))
       ∃ sites : Finset (↥bases), ∃ tags : ∀ p:↥sites,Finset {t:↥graph // p.val.val∈O t false ∩ O t true},
@@ -7167,7 +7167,7 @@ private theorem native_frozen_success_at_grouped_key
     (f:=f) (lo:=lowerₚ) (hi:=upperₚ) radius₁ B
   let y : Moving := ⟨(q,(TotalSpace.mk' (SymmetricSquare Model) (E:=fun x : M => Old x) mk.1 t,mk.2)),srcKer⟩
   obtain ⟨count,opens,room,cover⟩ := paidRooms
-  obtain ⟨index,hy⟩ := cover y ht (by change _root_.dist q q≤rad; simpa only [dist_self] using hrad)
+  obtain ⟨index,hy⟩ := cover y ht (by change _root_.Dist.dist q q≤rad; simpa only [dist_self] using hrad)
   obtain ⟨_,low,high,low_ge,_,μg,Pg,a₀,ha₀,onto₀,τ₀,plane,pivot,rank,F,L,group,v,K,hK,sub,core,jets,lift⟩ := room index
   obtain ⟨w,win,hit⟩ := lift y hy
   let zG := μg w.1.val.2
@@ -8159,10 +8159,10 @@ private theorem native_funded_grouped_paid_jet
     ‖fderiv ℝ radial y‖≤τ*qRad ∧ ‖fderiv ℝ gathered y-Dfast‖≤fee ∧
     (∀ t σ,σ∈(model y).ker → fderiv ℝ gathered y t σ=action y (fderiv ℝ model y t σ)) ∧
     ∀ (current : Model→Shape) (ηRow : ℝ), DifferentiableAt ℝ current y →
-      _root_.dist (physicalShapeJetAt current y) (physicalShapeJetAt model y)<2*ηRow →
+      _root_.Dist.dist (physicalShapeJetAt current y) (physicalShapeJetAt model y)<2*ηRow →
       let test := fun t : Model => (action t).comp (current t)
       DifferentiableAt ℝ test y ∧
-        _root_.dist (physicalShapeJetAt test y) (nominal j key,Dfast)<4*ηRow+fee ∧
+        _root_.Dist.dist (physicalShapeJetAt test y) (nominal j key,Dfast)<4*ηRow+fee ∧
         ∀ t σ,σ∈(current y).ker → fderiv ℝ test y t σ=action y (fderiv ℝ current y t σ) := by
   classical
   intro capU i pair w model preRad radial fee widthSmall radialBill modelDiff y hy x
@@ -8280,7 +8280,7 @@ private theorem native_funded_grouped_paid_jet
       model gathered current action y Dfast ηRow fee (modelDiff y hy) dCurrent
       (actionSmooth.differentiableAt (by simp)) unit actionPrice whole gap fastError
     refine ⟨dtest,?_,ker⟩
-    change _root_.dist (test y,fderiv ℝ test y) (nominal j key,Dfast)<4*ηRow+fee
+    change _root_.Dist.dist (test y,fderiv ℝ test y) (nominal j key,Dfast)<4*ηRow+fee
     rw [←show gathered y=nominal j key from atKey]
     exact priced
 
@@ -8453,7 +8453,7 @@ private abbrev native_funded_room_history_result
             (fun y => terminalTensorStressRead material (shapeResidual w fr y)) V ∧
           (let lowJet := ∀ (_ : 1≤j) x∈V,
             DifferentiableAt ℝ (terminalModelShape material w fr) x ∧
-            _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt (terminalModelShape material w fr) x) ≤
+            _root_.Dist.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt (terminalModelShape material w fr) x) ≤
               ‖terminalTensorStressRead (q:=qFrame) material‖*tol
            match fullPrice with
            | none => lowJet
@@ -8494,7 +8494,7 @@ private abbrev native_funded_room_history_result
           upd.frame=(fun y => (moved y).comp (gainF y)) ∧ upd.row=physicalMaterialShapeRow material αt fbar moved gainF ∧
           ∀ (x:Model) (hx:x∈V), (‖upd.row x-old.row x‖<ηRow ∧ ‖fderiv ℝ upd.row x-fderiv ℝ old.row x‖<ηRow) ∧
             (∀ d≤NOrd,b₀^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (αt⁻¹ • (fbar-f₀))) x‖≤Hu) ∧
-            (∀ _ : 1≤j, _root_.dist (physicalShapeJetAt upd.row x)
+            (∀ _ : 1≤j, _root_.Dist.dist (physicalShapeJetAt upd.row x)
               (physicalShapeJetAt (terminalModelShape material w fr) x)<2*ηRow ∧
               ∃ (gidx:Tg.ids) (key:HeldChartMark Model (n/20)) (liftY:Model→HeldChartMark Model (n/20)),
               let named := fun t : Model => let foot := (ag.chart i).symm (w.point t)
@@ -8752,7 +8752,7 @@ private theorem native_funded_grouped_mean_rooms
     _ ≤ tol*(1+readCost) := mul_le_mul_of_nonneg_left (by linarith) htol.le
     _ ≤ ηRow := (le_div_iff₀ hden).mp (show tol≤ηRow/(1+readCost) from min_le_right _ _)
   have paidJet : ∀ (_ : 1≤j) x∈V, DifferentiableAt ℝ model x ∧
-      _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) ≤ readCost*tol := by
+      _root_.Dist.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) ≤ readCost*tol := by
     intro one x hx
     let real := terminalPhysicalShape material w fr
     let delta := fun y => real y-model y
@@ -8768,9 +8768,9 @@ private theorem native_funded_grouped_mean_rooms
     refine ⟨dm,?_⟩
     have sub : fderiv ℝ real x-fderiv ℝ model x=fderiv ℝ delta x :=
       (dr.hasFDerivAt.sub dm.hasFDerivAt).fderiv.symm
-    change max (_root_.dist (old.row x) (model x)) (_root_.dist (fderiv ℝ old.row x) (fderiv ℝ model x)) ≤ _
+    change max (_root_.Dist.dist (old.row x) (model x)) (_root_.Dist.dist (fderiv ℝ old.row x) (fderiv ℝ model x)) ≤ _
     rw [«near».eq_of_nhds,«near».fderiv_eq]
-    change max (_root_.dist (real x) (model x)) (_root_.dist (fderiv ℝ real x) (fderiv ℝ model x)) ≤ _
+    change max (_root_.Dist.dist (real x) (model x)) (_root_.Dist.dist (fderiv ℝ real x) (fderiv ℝ model x)) ≤ _
     apply max_le
     · simpa only [dist_eq_norm,DonorGramJets.nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero]
         using err.2.2 0 (Nat.zero_le _) x hx
@@ -8962,14 +8962,14 @@ private theorem native_funded_grouped_mean_rooms
       obtain ⟨nearby,highPrices⟩ := est x hx
       refine ⟨nearby,highPrices,?_⟩
       intro one
-      have dNow : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x)<ηRow := by
-        change max (_root_.dist (upd.row x) (old.row x)) (_root_.dist (fderiv ℝ upd.row x) (fderiv ℝ old.row x))<ηRow
+      have dNow : _root_.Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x)<ηRow := by
+        change max (_root_.Dist.dist (upd.row x) (old.row x)) (_root_.Dist.dist (fderiv ℝ upd.row x) (fderiv ℝ old.row x))<ηRow
         exact max_lt (by simpa only [dist_eq_norm] using nearby.1) (by simpa only [dist_eq_norm] using nearby.2)
-      have currentClose : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x)<2*ηRow := by
+      have currentClose : _root_.Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x)<2*ηRow := by
         calc
-          _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x) ≤
-              _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x) +
-              _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) := _root_.dist_triangle _ _ _
+          _root_.Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x) ≤
+              _root_.Dist.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x) +
+              _root_.Dist.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) := _root_.dist_triangle _ _ _
           _ < ηRow+ηRow := add_lt_add_of_lt_of_le dNow ((paidJet one x hx).2.trans hprice)
           _ = 2*ηRow := (two_mul ηRow).symm
 
@@ -8989,7 +8989,7 @@ private theorem native_funded_grouped_mean_rooms
       refine ⟨rfl,rfl,rfl,sameBase,sameChart,hKey,hMark,liftAt,liftOnV,testOn,testDiff,kerJet,?_,rawOn,?_⟩
       · intro ρCell δCell budget
         have both := jetClose.trans_le budget
-        change max (_root_.dist (test x) (nom gidx key)) (_root_.dist (fderiv ℝ test x) fast)<min ρCell δCell at both
+        change max (_root_.Dist.dist (test x) (nom gidx key)) (_root_.Dist.dist (fderiv ℝ test x) fast)<min ρCell δCell at both
         exact ⟨by simpa only [dist_eq_norm] using (le_max_left _ _).trans_lt both,
           by simpa only [dist_eq_norm] using ((le_max_right _ _).trans_lt both).trans_le (min_le_left ρCell δCell)⟩
       · intro y hy

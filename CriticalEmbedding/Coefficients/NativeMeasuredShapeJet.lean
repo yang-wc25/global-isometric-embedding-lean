@@ -247,9 +247,9 @@ def OriginalPolarShapeJetAt (i : «ι») (a : M) (center : Model) (start : Local
     (terminalHeldStrength frame w.C)
   let model := terminalModelShape material w frame
   ∀ y∈V,DifferentiableAt ℝ shape y ∧ DifferentiableAt ℝ model y ∧
-    _root_.dist (physicalShapeJetAt shape y) (physicalShapeJetAt model y)<radius/2 ∧
-    ∀ target : Shape × (Model →L[ℝ] Shape),_root_.dist (physicalShapeJetAt model y) target≤radius/4 →
-      _root_.dist (physicalShapeJetAt shape y) target<3*radius/4
+    _root_.Dist.dist (physicalShapeJetAt shape y) (physicalShapeJetAt model y)<radius/2 ∧
+    ∀ target : Shape × (Model →L[ℝ] Shape),_root_.Dist.dist (physicalShapeJetAt model y) target≤radius/4 →
+      _root_.Dist.dist (physicalShapeJetAt shape y) target<3*radius/4
 
 include hh in
 /-- Spend the elected room of the original numerical table, using
@@ -446,7 +446,7 @@ theorem funded_terminal_model_operator_distance (basis₀ : Module.Basis (Fin n)
     (hy : center+(terminalWidth:ℝ) • y∈(extChartAt IM c).target) (P valuePrice framePrice : ℝ)
     (full : fullAt₀ basis₀ c a center y hy P valuePrice framePrice) :
     let w := workingShapeWindow (funded i center start) V K
-    _root_.dist (physicalShapeJetAt (terminalModelShape tensor w (actualFrame a i w)) y)
+    _root_.Dist.dist (physicalShapeJetAt (terminalModelShape tensor w (actualFrame a i w)) y)
       (model₀ i a center y,fast₀ basis₀ c a center y) ≤
       completePacketOutputBound bCount ((2*n-1)-n) *
         (P*((terminalWidth:ℝ)+(terminalWidth:ℝ)/(pulseWidth:ℝ))+
@@ -464,8 +464,8 @@ theorem funded_terminal_model_operator_distance (basis₀ : Module.Basis (Fin n)
         (P*((terminalWidth:ℝ)+(terminalWidth:ℝ)/(pulseWidth:ℝ))+
           (terminalWidth:ℝ)*framePrice*valuePrice) := by
     simpa only [ElectedFullOperatorAt,originalPolarTerminalModel,originalPolarFastOperator,inv_eq] using full
-  change max (_root_.dist (model₀ i a center y) (model₀ i a center y))
-    (_root_.dist (fderiv ℝ (model₀ i a center) y) (fast₀ basis₀ c a center y)) ≤ _
+  change max (_root_.Dist.dist (model₀ i a center y) (model₀ i a center y))
+    (_root_.Dist.dist (fderiv ℝ (model₀ i a center) y) (fast₀ basis₀ c a center y)) ≤ _
   rw [dist_self,dist_eq_norm,max_eq_right (norm_nonneg _)]
   exact bound
 
@@ -496,7 +496,7 @@ theorem OriginalPolarShapeJetAt.frozen_target
       (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
     y∈V →
       DifferentiableAt ℝ shape y ∧
-      _root_.dist (physicalShapeJetAt shape y) (model₀ i a center y,fast₀ basis₀ c a center y)<3*radius/4 := by
+      _root_.Dist.dist (physicalShapeJetAt shape y) (model₀ i a center y,fast₀ basis₀ c a center y)<3*radius/4 := by
   intro w₀ V w frame shape inside
   have actual := real y inside
   have model_distance := funded_terminal_model_operator_distance (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors)
@@ -549,7 +549,7 @@ theorem funded_polar_complete_target
           let shape := physicalMaterialShapeRow tensor w.μ
             (nativePosition (Fout ∘ (pull i)) (center i) terminalWidth)
             (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C)
-          _root_.dist (physicalShapeJetAt (terminalModelShape tensor w frame) y)
+          _root_.Dist.dist (physicalShapeJetAt (terminalModelShape tensor w frame) y)
             (model₀ i a (center i) y,fast₀ basis₀ (chart i) a (center i) y)≤fee ∧
           ∀ radius : ℝ,
             OriginalPolarShapeJetAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
@@ -558,7 +558,7 @@ theorem funded_polar_complete_target
               tensor i a (center i) start radius →
             fee≤radius/4 →
             DifferentiableAt ℝ shape y ∧
-              _root_.dist (physicalShapeJetAt shape y)
+              _root_.Dist.dist (physicalShapeJetAt shape y)
                 (model₀ i a (center i) y,fast₀ basis₀ (chart i) a (center i) y)<3*radius/4 := by
   obtain ⟨a,member,supply⟩ := funded_polar_material_operator_price
     («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)

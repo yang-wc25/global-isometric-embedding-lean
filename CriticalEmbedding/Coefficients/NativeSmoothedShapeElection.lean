@@ -67,9 +67,9 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 private theorem registeredAddressBounds {A X Y : Type*}
     [PseudoMetricSpace A] [NormedAddCommGroup X] [NormedAddCommGroup Y]
-    (v w : A × X × Y) {r : ℝ} (h : _root_.dist v w < r) :
-    _root_.dist v.1 w.1 ≤ r ∧ ‖v.2.1 - w.2.1‖ ≤ r ∧ ‖v.2.2 - w.2.2‖ ≤ r := by
-  change max (_root_.dist v.1 w.1) (max (_root_.dist v.2.1 w.2.1) (_root_.dist v.2.2 w.2.2)) < r at h
+    (v w : A × X × Y) {r : ℝ} (h : _root_.Dist.dist v w < r) :
+    _root_.Dist.dist v.1 w.1 ≤ r ∧ ‖v.2.1 - w.2.1‖ ≤ r ∧ ‖v.2.2 - w.2.2‖ ≤ r := by
+  change max (_root_.Dist.dist v.1 w.1) (max (_root_.Dist.dist v.2.1 w.2.1) (_root_.Dist.dist v.2.2 w.2.2)) < r at h
   rw [dist_eq_norm v.2.1 w.2.1, dist_eq_norm v.2.2 w.2.2] at h
   exact ⟨(max_le_iff.mp h.le).1, max_le_iff.mp (max_le_iff.mp h.le).2⟩
 
@@ -2067,8 +2067,8 @@ private def MaterialHaarRoom.GroundWindow.ballPlan {a:ℝ} (W:P.GroundWindow a)
           rcases hu with h|h
           · simpa only [Metric.mem_closedBall,dist_zero_right] using W.cutSupport h
           · exact (show ‖u‖≤1 by simpa only [Metric.mem_closedBall,dist_zero_right] using h).trans (by norm_num)
-        have dist₀:_root_.dist (z+s•u) z=|s| * ‖u‖:=by rw [dist_eq_norm,show z+s•u-z=s•u by abel,norm_smul,Real.norm_eq_abs]
-        have disp:_root_.dist (z+s•u) z≤c*2:=by rw [dist₀]; exact mul_le_mul hs offset (norm_nonneg _) hc.le
+        have dist₀:_root_.Dist.dist (z+s•u) z=|s| * ‖u‖:=by rw [dist_eq_norm,show z+s•u-z=s•u by abel,norm_smul,Real.norm_eq_abs]
+        have disp:_root_.Dist.dist (z+s•u) z≤c*2:=by rw [dist₀]; exact mul_le_mul hs offset (norm_nonneg _) hc.le
         apply fits
         apply Metric.mem_closedBall.mpr
         apply (dist_triangle _ z _).trans
@@ -3844,7 +3844,7 @@ theorem OriginalSpatialSiteRoom.divided_draw_frequency_difference
     let atSite:=((G.menu j).mark θ (d,c)).frequency
     let atRef:=((G.menu j).mark θ (d,z)).frequency
     ‖atSite.comp C-atRef.comp Z‖≤
-      ((fee/(v:ℝ))*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+      ((fee/(v:ℝ))*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   intro G atSite atRef
   let P:=R.packet
   let bare:=fun x:Model=>(P.original j).frequency
@@ -3854,7 +3854,7 @@ theorem OriginalSpatialSiteRoom.divided_draw_frequency_difference
     rw [(R.ground.plateau x (subset_closure (insideK hx))).eq_of_nhds,one_smul]
   have variation:=P.fixed_sheet_frequency_variation j R.compact v J first fee K compact conv
     (insideK.trans R.subset) paid (P.key j θ) z c hz hc
-  have diff:‖atSite-atRef‖≤(fee/(v:ℝ))*_root_.dist c z:=by
+  have diff:‖atSite-atRef‖≤(fee/(v:ℝ))*_root_.Dist.dist c z:=by
     dsimp only [atSite,atRef]
     rw [eqn c hc,eqn z hz,dist_eq_norm]
     exact variation
@@ -3889,7 +3889,7 @@ theorem OriginalSpatialSiteRoom.divided_draw_frequency_to_window
     let field:=R.packet.original j
     let atRef:=field.frequency (z,field.offset z+R.packet.samplingRadius • (R.packet.key j θ).val)
     ‖atSite.comp C-atRef.comp Z‖≤
-      (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+      (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   intro G atSite field atRef
   let bare:=fun x:Model=>field.frequency (x,field.offset x+R.packet.samplingRadius • (R.packet.key j θ).val)
   have siteEq:atSite=bare c:=by
@@ -3897,7 +3897,7 @@ theorem OriginalSpatialSiteRoom.divided_draw_frequency_to_window
     rw [(R.ground.plateau c (subset_closure active)).eq_of_nhds,one_smul]
   have moved:=R.packet.fixed_sheet_frequency_variation j R.compact v J first fee
     K compact conv subset paid (R.packet.key j θ) z c hz hc
-  have diff:‖atSite-atRef‖≤fee/(v:ℝ)*_root_.dist c z:=by
+  have diff:‖atSite-atRef‖≤fee/(v:ℝ)*_root_.Dist.dist c z:=by
     rw [siteEq,dist_eq_norm]
     exact moved
   let point:Model×NativeMarkSource 96 (R.packet.arity j):=
@@ -4112,7 +4112,7 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference {y : Model}
             ∀zref∈K,z.val∈K → ∀transition:Model→L[ℝ]Model,
               let target := α • old.frequency (zref,old.offset zref+P.samplingRadius • key.val)
               ‖mark.frequency.comp transition-target.comp transition‖≤
-                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.dist z.val zref)*‖transition‖ := by
+                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.Dist.dist z.val zref)*‖transition‖ := by
   obtain ⟨R,labels,center,normal,rad,active,cut,readings,sameWindow,layout,table,mean,fields⟩ :=
     OriginalSpatialSiteRoom.purchaseRadialFirstBall N P back stress metric sample agree haar compact t ht
       window source signed (keepWindow:=keepWindow)
@@ -4405,9 +4405,9 @@ theorem exists_reached_gaussian_partition_on_flight (w:ℝ) (hw:0<w) (small:w≤
   have covered (x:M):∃y∈I,x∈(chartOf y).source∩(chartOf y) ⁻¹' Metric.ball (coreOf y) (width y/2):=by
     obtain ⟨y,hy,src,«near»⟩:=cover x
     refine ⟨y,hy,src,?_⟩
-    change _root_.dist ((chartOf y) x) (coreOf y)<width y/2
+    change _root_.Dist.dist ((chartOf y) x) (coreOf y)<width y/2
     rw [eight]
-    change _root_.dist ((chartOf y) x) (coreOf y)<2*w at «near»
+    change _root_.Dist.dist ((chartOf y) x) (coreOf y)<2*w at «near»
     linarith only [«near»,hw]
   have subp:p.IsSubordinate (fun i:↥I=>(chartOf i.val).source∩
       (chartOf i.val) ⁻¹' Metric.ball (coreOf i.val) (width i.val/2)):=by
@@ -4737,14 +4737,14 @@ theorem ReachedGaussianPartition.occupied_material_cells :
   obtain ⟨j,chosen⟩ := room i anchor (body hit)
   let center := nativeGridCenter (o i) b index
   have ball : B⊆Metric.ball center (materialGridRadius n b) := physicalGridSourceBody_ball site o b i index
-  have backCenter : _root_.dist center anchor<materialGridRadius n b := by
+  have backCenter : _root_.Dist.dist center anchor<materialGridRadius n b := by
     rw [dist_comm]
     exact Metric.mem_ball.mp (ball hit)
   have all (z:Model) (hz:z∈B) : z∈U i j := by
     apply chosen
     apply Metric.mem_ball.mpr
     calc
-      _root_.dist z anchor ≤ _root_.dist z center+_root_.dist center anchor := dist_triangle _ _ _
+      _root_.Dist.dist z anchor ≤ _root_.Dist.dist z center+_root_.Dist.dist center anchor := dist_triangle _ _ _
       _ < materialGridRadius n b+materialGridRadius n b := add_lt_add (Metric.mem_ball.mp (ball hz)) backCenter
       _ = 2*materialGridRadius n b := (two_mul _).symm
       _ ≤ η := price
@@ -6213,7 +6213,7 @@ theorem positive_offset_collar (c:Model) {r L:ℝ} (hr:0<r) (hL:0<L) :
     _ = Real.sqrt d * (Real.sqrt d * ‖y‖) := by rw [← mul_assoc,Real.mul_self_sqrt hd.1.le]
     _ ≤ a*L := mul_le_mul hsq hprod (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)) ha.le
     _ = _ := by dsimp [a]; field_simp [hL.ne'] <;> ring
-  have ds : _root_.dist (z-s•y) z ≤ r/2 := by
+  have ds : _root_.Dist.dist (z-s•y) z ≤ r/2 := by
     rw [dist_eq_norm,show z-s•y-z= -(s•y) by abel,norm_neg,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
     exact (mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)).trans dh
   exact (dist_triangle (z-s•y) z c).trans (by
@@ -6231,7 +6231,7 @@ theorem power_offset_collar_of_ratio (c:Model) {r L d ρ:ℝ} (hd:0<d) (hρ:0<ρ
     _ = (d/ρ)*(ρ*‖y‖):=by rw [←mul_assoc,div_mul_cancel₀ d hρ.ne']
     _ ≤ (d/ρ)*L:=mul_le_mul_of_nonneg_left scale (div_nonneg hd.le hρ.le)
     _ ≤ _ :=ratio
-  have bound:_root_.dist (z-s•y) z≤r/2:=by
+  have bound:_root_.Dist.dist (z-s•y) z≤r/2:=by
     rw [dist_eq_norm,show z-s•y-z= -(s•y) by abel,norm_neg,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
     exact (mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)).trans dmag
   exact (dist_triangle (z-s•y) z c).trans (by have := mem_closedBall.mp hz; linarith)
@@ -21982,7 +21982,7 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
     have small:(e.symm z)∈tsupport (E₀.part i:M→ℝ):=by
       rw [←((E₀.amplitude_data R).1 i).2.2.1]
       exact hz.2
-    have inside:_root_.dist z (R i.val).center<E₀.width i.val/2:=by
+    have inside:_root_.Dist.dist z (R i.val).center<E₀.width i.val/2:=by
       simpa only [e.right_inv ht] using Metric.mem_ball.mp (E₀.subordinate i small).2
     rw [be]
     exact Metric.mem_closedBall.mpr (inside.le.trans (half_le_self (E₀.buffer i.val).1.le))
@@ -23039,13 +23039,13 @@ theorem ReachedGaussianPartition.charged_flight_phase_balls
     let e:=site.chart (owner i.val)
     let x:=(R i.val).center
     Metric.closedBall x (8*(w:ℝ))⊆(E₀.equation R i).domain∩e.target ∧
-      ∀y∈tsupport (E₀.amplitude R i),y∈e.source ∧ _root_.dist (e y) x≤4*(w:ℝ) := by
+      ∀y∈tsupport (E₀.amplitude R i),y∈e.source ∧ _root_.Dist.dist (e y) x≤4*(w:ℝ) := by
   intro e x
   obtain ⟨hw,_,inside,_,_,support,_⟩:=bumps
   have outer:Metric.closedBall x (8*(w:ℝ))⊆(E₀.equation R i).domain∩e.target:=by
     intro z hz
     have hdist:=Metric.mem_closedBall.mp hz
-    have nearPoint:_root_.dist z x<(R i.val).radius:=by rw [flight];linarith [w.property]
+    have nearPoint:_root_.Dist.dist z x<(R i.val).radius:=by rw [flight];linarith [w.property]
     have live:z∈Metric.ball (R i.val).center (R i.val).radius:=Metric.mem_ball.mpr nearPoint
     exact ⟨live,(R i.val).normal.inside ((R i.val).packet.inDomain ((R i.val).subset live))⟩
   refine ⟨outer,?_⟩
@@ -23088,7 +23088,7 @@ theorem ReachedGaussianPartition.sampled_on_charged_flight
       newData.spatial=old.spatial ∧ newData.profile=old.profile ∧
       newData.realShape=old.realShape ∧ newData.imagShape=old.imagShape ∧
       ∀(ob:OpenPartialHomeomorph M Model) (z:Model),z∈ob.target → ob.symm z∈e.source →
-        _root_.dist (e (ob.symm z)) (R i.val).center≤8*(w:ℝ) →
+        _root_.Dist.dist (e (ob.symm z)) (R i.val).center≤8*(w:ℝ) →
         extn.phase ∘ (ob.symm:Model→M) =ᶠ[𝓝 z]
           fun y=>old.frequency (e (ob.symm y)-old.center) := by
   intro e loc extn
@@ -23097,7 +23097,7 @@ theorem ReachedGaussianPartition.sampled_on_charged_flight
     intro y hy
     have target:y∈e.target:=old.target (old.marked hy)
     have hit:=inner.2 (e.symm y) (supported (Set.mem_image_of_mem _ hy))
-    have small:_root_.dist y (R i.val).center≤4*(w:ℝ):=by simpa only [e.right_inv target] using hit.2
+    have small:_root_.Dist.dist y (R i.val).center≤4*(w:ℝ):=by simpa only [e.right_inv target] using hit.2
     exact Metric.mem_closedBall.mpr (small.trans (by linarith [w.property]))
   let newData:SampledGaussianMaterial e K g₁ g₂ (extn.phase ∘ (e.symm:Model→M)) λ₀ N:=
     { center:=old.center, frequency:=old.frequency, spatial:=old.spatial, width:=old.width
@@ -23121,8 +23121,8 @@ private theorem charged_base_chart_comparison
     (ho:ob∈maximalAtlas IM ∞ M) (hs:own∈maximalAtlas IM ∞ M)
     (O S₀:Set M) (co:IsCompact O) (cs:IsCompact S₀) (io:O⊆ob.source) (isrc:S₀⊆own.source) :
     ∃δ>0,∃A:ℝ,1≤A ∧ ∀p∈S₀,∀x∈O,∀y∈ob.source,p∈ob.source →
-      _root_.dist (ob x) (ob p)≤δ → _root_.dist (ob y) (ob p)≤δ →
-      y∈own.source ∧ _root_.dist (own y) (own p)≤A*_root_.dist (ob y) (ob p) := by
+      _root_.Dist.dist (ob x) (ob p)≤δ → _root_.Dist.dist (ob y) (ob p)≤δ →
+      y∈own.source ∧ _root_.Dist.dist (own y) (own p)≤A*_root_.Dist.dist (ob y) (ob p) := by
   let V:=ob '' O
   have vc:IsCompact V:=co.image_of_continuousOn (ob.continuousOn.mono io)
   have vi:V⊆ob.target:=by rintro _ ⟨x,hx,rfl⟩;exact ob.map_source (io hx)
@@ -23140,7 +23140,7 @@ private theorem charged_base_chart_comparison
   have contained:overlap⊆Ω:=by
     rintro _ ⟨p,hp,rfl⟩
     have good:=fi hp.2
-    exact ⟨ob.map_source good,by simpa only [ob.left_inv good] using isrc hp.1⟩
+    exact ⟨ob.map_source good,by simpa only [Set.mem_preimage,ob.left_inv good] using isrc hp.1⟩
   obtain ⟨t,tp,tIn⟩:=k.exists_cthickening_subset_open opened contained
   let tube:=Metric.cthickening t overlap
   have tc:IsCompact tube:=k.cthickening
@@ -23173,17 +23173,17 @@ def ChargedAtlasComparison (atlas:BufferedScalarAtlas L n M) (windows:MixedPrice
       let ob:=atlas.nativeCharts centers s o
       let own:=atlas.nativeCharts centers s i
       p∈windows.window i → y∈windows.window o → p∈ob.source →
-      (s:ℝ)*_root_.dist (ob y) (ob p)≤δ →
-      y∈own.source ∧ _root_.dist (own y) (own p)≤A*_root_.dist (ob y) (ob p)
+      (s:ℝ)*_root_.Dist.dist (ob y) (ob p)≤δ →
+      y∈own.source ∧ _root_.Dist.dist (own y) (own p)≤A*_root_.Dist.dist (ob y) (ob p)
 
 def ChargedAtlasComparisonNear (atlas:BufferedScalarAtlas L n M) (windows:MixedPriceGeometry atlas) (δ A:ℝ) : Prop :=
   ∀(centers:L→Model) (s:{v:ℝ//0<v}) (o i:L) (p x y:M),
       let ob:=atlas.nativeCharts centers s o
       let own:=atlas.nativeCharts centers s i
       p∈windows.window i → x∈windows.window o → y∈ob.source → p∈ob.source →
-      (s:ℝ)*_root_.dist (ob x) (ob p)≤δ →
-      (s:ℝ)*_root_.dist (ob y) (ob p)≤δ →
-      y∈own.source ∧ _root_.dist (own y) (own p)≤A*_root_.dist (ob y) (ob p)
+      (s:ℝ)*_root_.Dist.dist (ob x) (ob p)≤δ →
+      (s:ℝ)*_root_.Dist.dist (ob y) (ob p)≤δ →
+      y∈own.source ∧ _root_.Dist.dist (own y) (own p)≤A*_root_.Dist.dist (ob y) (ob p)
 
 /-- The collar and the comparison constant precede all chart centers and dilations,
 all later Gaussian rooms, the lattice mesh, and the angular marks. -/
@@ -23208,24 +23208,24 @@ theorem original_charged_chart_displacement_near
     dsimp only [A]; linarith
   refine ⟨δ,dp,A,le_add_of_nonneg_right (Finset.sum_nonneg (fun o _=>pos o)),?_⟩
   intro centers s o i p x y ob own hp hx yobs pobs originClose close
-  have resc (j:L) (y:M) : _root_.dist (atlas.chart j y) (atlas.chart j p)=
-      (s:ℝ)*_root_.dist (atlas.nativeCharts centers s j y) (atlas.nativeCharts centers s j p):=by
-    change _root_.dist _ _=(s:ℝ)*_root_.dist ((s:ℝ)⁻¹ • (atlas.chart j y-centers j)) ((s:ℝ)⁻¹ • (atlas.chart j p-centers j))
+  have resc (j:L) (y:M) : _root_.Dist.dist (atlas.chart j y) (atlas.chart j p)=
+      (s:ℝ)*_root_.Dist.dist (atlas.nativeCharts centers s j y) (atlas.nativeCharts centers s j p):=by
+    change _root_.Dist.dist _ _=(s:ℝ)*_root_.Dist.dist ((s:ℝ)⁻¹ • (atlas.chart j y-centers j)) ((s:ℝ)⁻¹ • (atlas.chart j p-centers j))
     have subEq:(atlas.chart j y-centers j)-(atlas.chart j p-centers j)=atlas.chart j y-atlas.chart j p:=by abel
     rw [dist_eq_norm,dist_eq_norm,←smul_sub,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr s.property),
       subEq,←mul_assoc,mul_inv_cancel₀ s.property.ne',one_mul]
-  have closeBase:_root_.dist (atlas.chart o y) (atlas.chart o p)≤tol o i:=
+  have closeBase:_root_.Dist.dist (atlas.chart o y) (atlas.chart o p)≤tol o i:=
     (resc o y).trans_le (close.trans (smaller o i).le)
-  have originBase:_root_.dist (atlas.chart o x) (atlas.chart o p)≤tol o i:=
+  have originBase:_root_.Dist.dist (atlas.chart o x) (atlas.chart o p)≤tol o i:=
     (resc o x).trans_le (originClose.trans (smaller o i).le)
   obtain ⟨good,move⟩:=paid o i p hp x hx y yobs pobs originBase closeBase
   refine ⟨good,le_of_not_gt (fun bad=>?_ )⟩
   apply not_le_of_gt (mul_lt_mul_of_pos_left bad s.property)
   calc
-    (s:ℝ)*_root_.dist (own y) (own p)=_root_.dist (atlas.chart i y) (atlas.chart i p):=(resc i y).symm
-    _≤fee o i*_root_.dist (atlas.chart o y) (atlas.chart o p):=move
-    _≤A*((s:ℝ)*_root_.dist (ob y) (ob p)):=by rw [←resc o y]; exact mul_le_mul_of_nonneg_right (size o i) dist_nonneg
-    _=(s:ℝ)*(A*_root_.dist (ob y) (ob p)):=by ring
+    (s:ℝ)*_root_.Dist.dist (own y) (own p)=_root_.Dist.dist (atlas.chart i y) (atlas.chart i p):=(resc i y).symm
+    _≤fee o i*_root_.Dist.dist (atlas.chart o y) (atlas.chart o p):=move
+    _≤A*((s:ℝ)*_root_.Dist.dist (ob y) (ob p)):=by rw [←resc o y]; exact mul_le_mul_of_nonneg_right (size o i) dist_nonneg
+    _=(s:ℝ)*(A*_root_.Dist.dist (ob y) (ob p)):=by ring
 
 theorem original_charged_chart_displacement
     (atlas:BufferedScalarAtlas L n M) (windows:MixedPriceGeometry atlas) :
@@ -23241,7 +23241,7 @@ twice the original mesh times a dimension constant. -/
 theorem original_charged_palette_center_radius (installed:MixedPhysicalSite (ℕ⊕ℕ) L n M)
     (origins:L→Model) (b:{v:ℝ//0<v}) (i:L) (m:Fin n→ℤ) {p:Model}
     (hp:p∈nativeGridPaletteWindow installed origins b i m) :
-    _root_.dist p (nativeGridCenter (origins i) b m)≤(n+1:ℝ)*(b:ℝ) := by
+    _root_.Dist.dist p (nativeGridCenter (origins i) b m)≤(n+1:ℝ)*(b:ℝ) := by
   let e:=installed.chart i
   let c:=nativeGridCenter (origins i) b m
   let v:=nativeChart e c b (e.symm p)
@@ -23267,12 +23267,12 @@ theorem original_charged_palette_center_radius (installed:MixedPhysicalSite (ℕ
 theorem original_charged_palette_diameter (installed:MixedPhysicalSite (ℕ⊕ℕ) L n M)
     (origins:L→Model) (b:{v:ℝ//0<v}) (i:L) (m:Fin n→ℤ) {y z:Model}
     (hy:y∈nativeGridPaletteWindow installed origins b i m)
-    (hz:z∈nativeGridPaletteWindow installed origins b i m) : _root_.dist y z≤(2*(n+1:ℝ))*(b:ℝ) := by
+    (hz:z∈nativeGridPaletteWindow installed origins b i m) : _root_.Dist.dist y z≤(2*(n+1:ℝ))*(b:ℝ) := by
   let c:=nativeGridCenter (origins i) b m
   have side (p:Model) (hp:p∈nativeGridPaletteWindow installed origins b i m) :
-      _root_.dist p c≤(n+1:ℝ)*(b:ℝ):=original_charged_palette_center_radius installed origins b i m hp
+      _root_.Dist.dist p c≤(n+1:ℝ)*(b:ℝ):=original_charged_palette_center_radius installed origins b i m hp
   calc
-    _root_.dist y z ≤ _root_.dist y c+_root_.dist c z:=dist_triangle _ _ _
+    _root_.Dist.dist y z ≤ _root_.Dist.dist y c+_root_.Dist.dist c z:=dist_triangle _ _ _
     _≤(n+1:ℝ)*(b:ℝ)+(n+1:ℝ)*(b:ℝ):=add_le_add (side y hy) (by simpa only [dist_comm c z] using side z hz)
     _=_:=by ring
 
@@ -23520,18 +23520,18 @@ theorem ReachedGaussianPartition.charged_buffered_palette_letter [DecidableEq L]
     have core:=physicalGridMask_tsupport site.atlas site.center site.scale origins b o idx hx
     rw [←ex,obs.left_inv (site.atlas.subordinate o core)]
     exact carried o core
-  have d:_root_.dist z y≤(2*(n+1:ℝ))*(b:ℝ):=original_charged_palette_diameter site origins b o idx visible seen
-  have step:(site.scale:ℝ)*_root_.dist z y≤δ:=(mul_le_mul_of_nonneg_left d site.scale.property.le).trans collar
-  have step₀:(site.scale:ℝ)*_root_.dist (obs (obs.symm z)) (obs (obs.symm y))≤δ:=by
+  have d:_root_.Dist.dist z y≤(2*(n+1:ℝ))*(b:ℝ):=original_charged_palette_diameter site origins b o idx visible seen
+  have step:(site.scale:ℝ)*_root_.Dist.dist z y≤δ:=(mul_le_mul_of_nonneg_left d site.scale.property.le).trans collar
+  have step₀:(site.scale:ℝ)*_root_.Dist.dist (obs (obs.symm z)) (obs (obs.symm y))≤δ:=by
     simpa only [obs.right_inv visible.1,obs.right_inv seen.1] using step
   obtain ⟨reach,jump⟩:=compare site.center site.scale o (owner i.val) (obs.symm y) (obs.symm z)
     inOwn inObserver (obs.map_target seen.1) step₀
-  have jump₁:_root_.dist (own (obs.symm z)) (own (obs.symm y))≤4*(w:ℝ):=by
-    have bound:A*_root_.dist z y≤4*(w:ℝ):=(mul_le_mul_of_nonneg_left d ((by norm_num : (0:ℝ)≤1).trans hA)).trans mesh
+  have jump₁:_root_.Dist.dist (own (obs.symm z)) (own (obs.symm y))≤4*(w:ℝ):=by
+    have bound:A*_root_.Dist.dist z y≤4*(w:ℝ):=(mul_le_mul_of_nonneg_left d ((by norm_num : (0:ℝ)≤1).trans hA)).trans mesh
     exact jump.trans (by simpa only [obs.right_inv visible.1,obs.right_inv seen.1] using bound)
-  have inEight:_root_.dist (own (obs.symm z)) (R i.val).center≤E₀.width i.val:=by
+  have inEight:_root_.Dist.dist (own (obs.symm z)) (R i.val).center≤E₀.width i.val:=by
     have tri:=dist_triangle (own (obs.symm z)) (own (obs.symm y)) (R i.val).center
-    exact (show _root_.dist (own (obs.symm z)) (R i.val).center≤8*(w:ℝ) by linarith).trans (wide i)
+    exact (show _root_.Dist.dist (own (obs.symm z)) (R i.val).center≤8*(w:ℝ) by linarith).trans (wide i)
   have live:obs.symm z∈material.chart.source:=by simpa only [material,FixedGaussianMaterial.chart,source,own] using reach
   have inBody:material.chart (obs.symm z)∈material.body:=by
     rw [show material.body=Metric.closedBall (R i.val).center (E₀.width i.val) from full]
@@ -23641,7 +23641,7 @@ theorem ReachedGaussianPartition.charged_buffered_closed_ball_support_anchor [De
     obs.symm z∈material.chart.source ∧ material.chart (obs.symm z)∈material.body ∧
       (material.extension.phase ∘ (obs.symm:Model→M) =ᶠ[𝓝 z]
         fun y=>(geometry a).2.2 ((site.chart (geometry a).1) (obs.symm y)-(geometry a).2.1)) ∧
-      ∃v∈cover.body a,_root_.dist (material.chart (obs.symm z)) v≤A*((2*(n+1:ℝ))*(b:ℝ)) := by
+      ∃v∈cover.body a,_root_.Dist.dist (material.chart (obs.symm z)) v≤A*((2*(n+1:ℝ))*(b:ℝ)) := by
   intro obs material
   obtain ⟨y,seen,active⟩:=hit
   let i:=room a
@@ -23670,7 +23670,7 @@ theorem ReachedGaussianPartition.charged_buffered_closed_ball_support_anchor [De
     have core:=physicalGridMask_tsupport site.atlas site.center site.scale origins b o idx hx
     rw [←ex,obs.left_inv (site.atlas.subordinate o core)]
     exact carried o core
-  have anchor:_root_.dist u y≤(2*(n+1:ℝ))*(b:ℝ):=
+  have anchor:_root_.Dist.dist u y≤(2*(n+1:ℝ))*(b:ℝ):=
     original_charged_palette_diameter site origins b o idx marked seen
   have lower : Real.sqrt (n:ℝ)≤n := by
     have sq: (n:ℝ)≤(n:ℝ)^2 := by
@@ -23679,31 +23679,31 @@ theorem ReachedGaussianPartition.charged_buffered_closed_ball_support_anchor [De
       · have one : 1≤(n:ℝ) := by exact_mod_cast positive
         nlinarith only [mul_nonneg (Nat.cast_nonneg n : 0≤(n:ℝ)) (sub_nonneg.mpr one)]
     exact (Real.sqrt_le_iff.mpr ⟨Nat.cast_nonneg n,sq⟩)
-  have d:_root_.dist z y≤(2*(n+1:ℝ))*(b:ℝ):=by
+  have d:_root_.Dist.dist z y≤(2*(n+1:ℝ))*(b:ℝ):=by
     let center:=nativeGridCenter (origins o) b idx
-    have fromZ:_root_.dist z center≤(n+1:ℝ)*(b:ℝ):=
+    have fromZ:_root_.Dist.dist z center≤(n+1:ℝ)*(b:ℝ):=
       (Metric.mem_closedBall.mp inBall).trans (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) b.property.le)
     have fromY:=original_charged_palette_center_radius site origins b o idx seen
     calc
-      _root_.dist z y ≤ _root_.dist z center+_root_.dist center y:=dist_triangle _ _ _
+      _root_.Dist.dist z y ≤ _root_.Dist.dist z center+_root_.Dist.dist center y:=dist_triangle _ _ _
       _ ≤ (n+1:ℝ)*(b:ℝ)+(n+1:ℝ)*(b:ℝ):=add_le_add fromZ (by rwa [dist_comm center y])
       _ = _ := by ring
-  have step₀:(site.scale:ℝ)*_root_.dist (obs (obs.symm z)) (obs (obs.symm y))≤δ:=by
+  have step₀:(site.scale:ℝ)*_root_.Dist.dist (obs (obs.symm z)) (obs (obs.symm y))≤δ:=by
     rw [obs.right_inv visible,obs.right_inv seen.1]
     exact (mul_le_mul_of_nonneg_left d site.scale.property.le).trans collar
-  have step₁:(site.scale:ℝ)*_root_.dist (obs (obs.symm u)) (obs (obs.symm y))≤δ:=by
+  have step₁:(site.scale:ℝ)*_root_.Dist.dist (obs (obs.symm u)) (obs (obs.symm y))≤δ:=by
     rw [obs.right_inv marked.1,obs.right_inv seen.1]
     exact (mul_le_mul_of_nonneg_left anchor site.scale.property.le).trans collar
   obtain ⟨reach,jump⟩:=compare site.center site.scale o (owner i.val) (obs.symm y) (obs.symm u) (obs.symm z)
     inOwn inObserver (obs.map_target visible) (obs.map_target seen.1) step₁ step₀
-  have ownerJump:_root_.dist (own (obs.symm z)) (own (obs.symm y))≤A*((2*(n+1:ℝ))*(b:ℝ)):=by
-    have q:_root_.dist (own (obs.symm z)) (own (obs.symm y))≤A*_root_.dist z y:=by
+  have ownerJump:_root_.Dist.dist (own (obs.symm z)) (own (obs.symm y))≤A*((2*(n+1:ℝ))*(b:ℝ)):=by
+    have q:_root_.Dist.dist (own (obs.symm z)) (own (obs.symm y))≤A*_root_.Dist.dist z y:=by
       simpa only [obs.right_inv visible,obs.right_inv seen.1] using jump
     exact q.trans (mul_le_mul_of_nonneg_left d (zero_le_one.trans hA))
   have jump₁:=ownerJump.trans mesh
-  have inEight:_root_.dist (own (obs.symm z)) (R i.val).center≤E₀.width i.val:=by
+  have inEight:_root_.Dist.dist (own (obs.symm z)) (R i.val).center≤E₀.width i.val:=by
     have tri:=dist_triangle (own (obs.symm z)) (own (obs.symm y)) (R i.val).center
-    exact (show _root_.dist (own (obs.symm z)) (R i.val).center≤8*(w:ℝ) by linarith).trans (wide i)
+    exact (show _root_.Dist.dist (own (obs.symm z)) (R i.val).center≤8*(w:ℝ) by linarith).trans (wide i)
   have live:obs.symm z∈material.chart.source:=by simpa only [material,FixedGaussianMaterial.chart,source,own] using reach
   have inBody:material.chart (obs.symm z)∈material.body:=by
     rw [show material.body=Metric.closedBall (R i.val).center (E₀.width i.val) from full]
@@ -23819,7 +23819,7 @@ theorem ReachedGaussianPartition.charged_buffered_closed_ball_lattice_distance [
     (observation:2*materialGridRadius n b≤site.atlas.radius)
     (z:Model) (inBall:z∈Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b))
     (radius:ℝ) (bodyRadius:cover.body a⊆closedBall (src a).center radius) :
-    _root_.dist ((src a).chart ((site.chart o).symm z)) (src a).center≤
+    _root_.Dist.dist ((src a).chart ((site.chart o).symm z)) (src a).center≤
       A*((2*(n+1:ℝ))*(b:ℝ))+radius := by
   have paid:=E₀.charged_buffered_closed_ball_support_anchor R phase wave cover src geometry room layout
     w bumps wide δ A hA compare carried origins b o idx collar mesh a hit liveCell observation z inBall
@@ -24717,7 +24717,7 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_
           intro k _
           exact pow_le_pow_left₀ (norm_nonneg _) (by simpa only [Real.norm_eq_abs] using coord k) 2
         _=(n:ℝ)*cap^2:=by simp
-    change _root_.dist z (center a)≤Real.sqrt (n:ℝ)*cap
+    change _root_.Dist.dist z (center a)≤Real.sqrt (n:ℝ)*cap
     simpa only [dist_eq_norm,Real.sqrt_sq (norm_nonneg (z-center a)),
       Real.sqrt_mul (Nat.cast_nonneg n : (0:ℝ)≤n),Real.sqrt_sq nonnegative] using Real.sqrt_le_sqrt squared
   intro a e φ tab fee
@@ -26479,8 +26479,8 @@ theorem ReachedGaussianPartition.ordered_fixed_moment_sites (step:{s:ℝ//0<s})
 cluster, even when the cluster meets different bumps at different material points. -/
 private theorem fixed_cluster_room_net {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [FiniteDimensional ℝ X] :
-    ∃ net : Finset X, ∀ origin x : X, ∀ w : ℝ, 0<w → _root_.dist x origin≤17*w →
-      ∃ b∈net, _root_.dist (origin+w • b) x≤w := by
+    ∃ net : Finset X, ∀ origin x : X, ∀ w : ℝ, 0<w → _root_.Dist.dist x origin≤17*w →
+      ∃ b∈net, _root_.Dist.dist (origin+w • b) x≤w := by
   classical
   obtain ⟨net,cover⟩ := (isCompact_closedBall (0:X) 17).elim_finite_subcover
     (fun x:X=>Metric.ball x 1) (fun _=>Metric.isOpen_ball) (by
@@ -26522,7 +26522,7 @@ theorem ReachedGaussianPartition.enlarged_cluster_grid_count [DecidableEq L] :
     ∀ (step:{s:ℝ//0<s}) (origin:L→Model) (halo:ℝ),0≤halo→halo≤w →
       let labels:=Σi:↥E₀.labels,E₀.chargedGridIndex R i step × Fin slots
       let center:=fun a:labels=>physicalLatticeSite (step:ℝ) a.2.1.2.val
-      let neighbors:Finset labels:=Finset.univ.filter (fun a=>_root_.dist (center a) (origin (owner a.1.val))≤halo)
+      let neighbors:Finset labels:=Finset.univ.filter (fun a=>_root_.Dist.dist (center a) (origin (owner a.1.val))≤halo)
       (neighbors.card:ℝ)≤((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step:ℝ))+5)^n := by
   classical
   intro roomCap
@@ -26545,21 +26545,21 @@ theorem ReachedGaussianPartition.enlarged_cluster_grid_count [DecidableEq L] :
     let i:=a.1
     let own:=owner i.val
     have hc:=((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp a.2.1.2.property)
-    have range : _root_.dist (R i.val).center (origin own)≤17*w :=
+    have range : _root_.Dist.dist (R i.val).center (origin own)≤17*w :=
       (dist_triangle _ (center a) _).trans (by
-        have c:_root_.dist (center a) (R i.val).center≤E₀.width i.val:=Metric.mem_closedBall.mp hc
+        have c:_root_.Dist.dist (center a) (R i.val).center≤E₀.width i.val:=Metric.mem_closedBall.mp hc
         have aClose:= (Finset.mem_filter.mp ha).2
         rw [dist_comm (R i.val).center]
-        change _root_.dist (center a) (origin own)≤halo at aClose
+        change _root_.Dist.dist (center a) (origin own)≤halo at aClose
         linarith only [c,aClose,widths i.val,haloSmall])
     obtain ⟨b,hb,close⟩:=netCover (origin own) (R i.val).center w hw range
     let tile:L×↥net:=(own,⟨b,hb⟩)
     let z:=origin own+w • b
     have target:z∈(site.chart own).target :=
-      (body i (Metric.mem_closedBall.mpr (by linarith only [close,hw] : _root_.dist z (R i.val).center≤4*w))).2
+      (body i (Metric.mem_closedBall.mpr (by linarith only [close,hw] : _root_.Dist.dist z (R i.val).center≤4*w))).2
     have one:materialPhysicalBump (site.chart own) (R i.val).center ⟨w,hw⟩ (atTile tile)=1 := by
       apply materialPhysicalBump_one _ _ _ ((site.chart own).map_target target)
-      change _root_.dist ((site.chart own) ((site.chart own).symm z)) (R i.val).center≤2*w
+      change _root_.Dist.dist ((site.chart own) ((site.chart own).symm z)) (R i.val).center≤2*w
       rw [(site.chart own).right_inv target]
       linarith
     refine Finset.mem_biUnion.mpr ⟨tile,Finset.mem_univ _,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩⟩
@@ -26582,7 +26582,7 @@ theorem ReachedGaussianPartition.enlarged_cluster_grid_count [DecidableEq L] :
   apply primaryGrid_coordinate_bound (0:Model) (origin (owner a.1.val)) step (idx a) _ k
   intro j
   rw [←show center a=nativeGridCenter (0:Model) step (idx a) from physicalLatticeSite_original step _]
-  have close : _root_.dist (center a) (origin (owner a.1.val))≤halo := (Finset.mem_filter.mp ha).2
+  have close : _root_.Dist.dist (center a) (origin (owner a.1.val))≤halo := (Finset.mem_filter.mp ha).2
   have norm : ‖origin (owner a.1.val)-center a‖≤halo := by rw [←dist_eq_norm,dist_comm];exact close
   calc
     _ ≤ ‖origin (owner a.1.val)-center a‖ := PiLp.norm_apply_le _ _
@@ -26718,7 +26718,7 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
       ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
       let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
       let zone:=fun a:Key=>Finset.univ.filter (fun b:Key =>
-        _root_.dist (centers b) (origin a (owner b.2.1.val))≤halo)
+        _root_.Dist.dist (centers b) (origin a (owner b.2.1.val))≤halo)
       let localBound:=∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n
       let m:=⌈localBound⌉₊
       (∀a,(zone a).card≤m) ∧
@@ -26751,7 +26751,7 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
   intro origin halo nonneg small centers zone localBound m
   have bound (a:Key):(zone a).card≤m := by
     let row (t:Fin 2):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
-      _root_.dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
+      _root_.Dist.dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
     have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
       ext z
       rcases z with ⟨t,b⟩
@@ -27268,7 +27268,7 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
       ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
       let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
       let zone:=fun a:Key=>Finset.univ.filter (fun b:Key =>
-        _root_.dist (centers b) (origin a (owner b.2.1.val))≤halo)
+        _root_.Dist.dist (centers b) (origin a (owner b.2.1.val))≤halo)
       let localBound:=∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n
       let m:=⌈localBound⌉₊
       (∀a,(zone a).card≤m) ∧
@@ -27301,7 +27301,7 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
   intro origin halo nonneg small centers zone localBound m
   have bound (a:Key):(zone a).card≤m := by
     let row (t:Fin 2):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
-      _root_.dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
+      _root_.Dist.dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
     have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
       ext z
       rcases z with ⟨t,b⟩
@@ -28972,7 +28972,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
     let roomCap:=materialClusterRoomPrice (n:=n) M L
     let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
     ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
-    let parent:=fun a:Key=>Finset.univ.filter (fun b:Key=>_root_.dist (centers b) (origin a (owner b.2.1.val))≤halo)
+    let parent:=fun a:Key=>Finset.univ.filter (fun b:Key=>_root_.Dist.dist (centers b) (origin a (owner b.2.1.val))≤halo)
     ∀(zone:Key→Finset Key), (∀a,zone a⊆parent a) →
     let cap:=⌈∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
     ∀(basis:QuarticStratumTest Key→I→StrongDual ℝ Model) (rows:QuarticStratumTest Key→I→S)
@@ -29064,7 +29064,7 @@ theorem ReachedGaussianPartition.registered_radial_moment_grids [DecidableEq L] 
     let roomCap:=materialClusterRoomPrice (n:=n) M L
     ∀(origin:Key→L→Model) (halo:ℝ),0≤halo→halo≤w →
     let centers:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
-    let zone:=fun a:Key=>Finset.univ.filter (fun b:Key=>_root_.dist (centers b) (origin a (owner b.2.1.val))≤halo)
+    let zone:=fun a:Key=>Finset.univ.filter (fun b:Key=>_root_.Dist.dist (centers b) (origin a (owner b.2.1.val))≤halo)
     let cap:=⌈∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
     ∀(basis:QuarticStratumTest Key→I→StrongDual ℝ Model) (rows:QuarticStratumTest Key→I→S)
       (ratio:∀a,Θ a→ℝ) (freq:∀e:QuarticStratumTest Key,∀a,Θ a→StrongDual ℝ Model)
@@ -29108,7 +29108,7 @@ noncomputable def chargedVisibleClusterZone {Key:Type*} [Fintype Key]
   Finset.univ.filter fun b=>
     let p:=(charts (chartIndex a)).symm (center a)
     p∈(charts (chartIndex b)).source ∧ (charts (chartIndex b)) p∈window b ∧
-      _root_.dist (center b) ((charts (chartIndex b)) p)≤halo
+      _root_.Dist.dist (center b) ((charts (chartIndex b)) p)≤halo
 
 /-- A single joint draw produces the two positive moment tables. The tests
 use the visible subzones of the original geometric packing, so their joint
@@ -30552,8 +30552,8 @@ structure ChargedLatticeLetterAt (site : MixedPhysicalSite (ℕ⊕ℕ) L n M)
     (i:L) (roomCenter latticeCenter:Model) (w step cut:ℝ) (p:M) : Prop where
   ownerWindow : p∈site.window i
   centerTarget : latticeCenter∈(site.chart i).target
-  toRoom : _root_.dist (site.chart i p) roomCenter≤step+4*w
-  toLattice : _root_.dist (site.chart i p) latticeCenter≤step+cut
+  toRoom : _root_.Dist.dist (site.chart i p) roomCenter≤step+4*w
+  toLattice : _root_.Dist.dist (site.chart i p) latticeCenter≤step+cut
 
 theorem ReachedGaussianPartition.charged_lattice_letter_at [DecidableEq L]
     {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (phase:(ℕ⊕ℕ)→M→ℝ) (wave:(ℕ⊕ℕ)→ℝ)
@@ -30590,7 +30590,7 @@ theorem ReachedGaussianPartition.charged_lattice_letter_at [DecidableEq L]
     rwa [own.left_inv visible] at h
   have centerTarget:(src a).center∈own.target:=((E₀.buffer i.val).2 atCenter).2
   obtain ⟨v,hv,nearPoint⟩:=anchor.2.2.2
-  have step:_root_.dist (own p) v≤A*((2*(n+1:ℝ))*(b:ℝ)):=by
+  have step:_root_.Dist.dist (own p) v≤A*((2*(n+1:ℝ))*(b:ℝ)):=by
     simpa only [own,p,i,FixedGaussianMaterial.chart,srcEq] using nearPoint
   have vTarget:v∈own.target:=by
     have access:=(src a).target ((layout.1 a).2.2.2.2 hv)
@@ -30619,24 +30619,24 @@ theorem ChargedLatticeLetterAt.common_reference
     (collar:(site.scale:ℝ)*(t₁+cut₁)≤δ) (fit:A*(t₁+cut₁)+t₂≤4*w) :
     let ref:=(site.chart i).symm c₁
     ref∈(site.chart j).source ∧ (site.chart j) ref∈Metric.closedBall y₂ (8*w) ∧
-      _root_.dist ((site.chart j) ref) ((site.chart j) p)≤A*(t₁+cut₁) ∧
-      _root_.dist ((site.chart j) ref) c₂≤A*(t₁+cut₁)+t₂+cut₂ := by
+      _root_.Dist.dist ((site.chart j) ref) ((site.chart j) p)≤A*(t₁+cut₁) ∧
+      _root_.Dist.dist ((site.chart j) ref) c₂≤A*(t₁+cut₁)+t₂+cut₂ := by
   intro ref
   let ob:=site.chart i
   let own:=site.chart j
   have pSource:p∈ob.source:=site.inside i first.ownerWindow
   have refSource:ref∈ob.source:=ob.map_target first.centerTarget
   have pin:ob ref=c₁:=ob.right_inv first.centerTarget
-  have d:_root_.dist (ob ref) (ob p)≤t₁+cut₁:=by rw [pin,dist_comm]; exact first.toLattice
-  have nonneg:0≤t₁+cut₁:=(dist_nonneg : 0≤_root_.dist (ob p) c₁).trans first.toLattice
+  have d:_root_.Dist.dist (ob ref) (ob p)≤t₁+cut₁:=by rw [pin,dist_comm]; exact first.toLattice
+  have nonneg:0≤t₁+cut₁:=(dist_nonneg : 0≤_root_.Dist.dist (ob p) c₁).trans first.toLattice
   have δnonneg:0≤δ:=(mul_nonneg site.scale.property.le nonneg).trans collar
-  have same:(site.scale:ℝ)*_root_.dist (ob p) (ob p)≤δ:=by simpa only [dist_self,mul_zero] using δnonneg
+  have same:(site.scale:ℝ)*_root_.Dist.dist (ob p) (ob p)≤δ:=by simpa only [dist_self,mul_zero] using δnonneg
   obtain ⟨visible,jump⟩:=compare site.center site.scale i j p p ref second.ownerWindow
     first.ownerWindow refSource pSource same ((mul_le_mul_of_nonneg_left d site.scale.property.le).trans collar)
-  have moved:_root_.dist (own ref) (own p)≤A*(t₁+cut₁):=jump.trans (mul_le_mul_of_nonneg_left d hA)
-  have toRoom:_root_.dist (own ref) y₂≤A*(t₁+cut₁)+(t₂+4*w):=
+  have moved:_root_.Dist.dist (own ref) (own p)≤A*(t₁+cut₁):=jump.trans (mul_le_mul_of_nonneg_left d hA)
+  have toRoom:_root_.Dist.dist (own ref) y₂≤A*(t₁+cut₁)+(t₂+4*w):=
     (dist_triangle _ (own p) _).trans (add_le_add moved second.toRoom)
-  have toCenter:_root_.dist (own ref) c₂≤A*(t₁+cut₁)+(t₂+cut₂):=
+  have toCenter:_root_.Dist.dist (own ref) c₂≤A*(t₁+cut₁)+(t₂+cut₂):=
     (dist_triangle _ (own p) _).trans (add_le_add moved second.toLattice)
   exact ⟨visible,Metric.mem_closedBall.mpr (by linarith only [toRoom,fit]),moved,
     by simpa only [add_assoc] using toCenter⟩
@@ -30652,7 +30652,7 @@ theorem ReachedGaussianPartition.charged_lattice_reference_window
     ref∈(site.chart (owner j.val)).source ∧
       y₀∈Metric.closedBall (R j.val).center (E₀.width j.val) ∧
       y₀∈(R j.val).active ∧ y₀∈(R j.val).packet.window ∧ y₀∈(R j.val).normal.domain ∧
-      _root_.dist y₀ c₂≤A*(t₁+cut₁)+t₂+cut₂ := by
+      _root_.Dist.dist y₀ c₂≤A*(t₁+cut₁)+t₂+cut₂ := by
   intro ref y₀
   obtain ⟨visible,inner,_,motion⟩:=first.common_reference second hA compare collar fit
   have hK:y₀∈Metric.closedBall (R j.val).center (E₀.width j.val):=Metric.closedBall_subset_closedBall wide inner
@@ -30725,7 +30725,7 @@ theorem ReachedGaussianPartition.charged_reference_jacobians
       ‖C‖≤survey.choose).trans b₁
   let K:=Metric.closedBall (R i.val).center (E₀.width i.val) ∩ Metric.closedBall x (t₁+cut₁)
   have nonneg:0≤t₁+cut₁:=dist_nonneg.trans first.toLattice
-  have startDist:_root_.dist x (R i.val).center≤8*w:=first.toRoom.trans (by linarith only [step])
+  have startDist:_root_.Dist.dist x (R i.val).center≤8*w:=first.toRoom.trans (by linarith only [step])
   have hx:x∈K:=⟨Metric.mem_closedBall.mpr (startDist.trans (wide i)),
     Metric.mem_closedBall_self nonneg⟩
   have hc:c₁∈K:=⟨center,Metric.mem_closedBall.mpr (by simpa only [dist_comm c₁ x] using first.toLattice)⟩
@@ -30736,16 +30736,16 @@ theorem ReachedGaussianPartition.charged_reference_jacobians
       q∈Ω ∧ e₁.symm q∈site.window (owner j.val)∩site.window (owner i.val) := by
     have inner:= (E₀.buffer i.val).2 hq.1
     have initial:=interior_subset ((R i.val).source (subset_closure inner.1))
-    have d:_root_.dist (e₁ (e₁.symm q)) (e₁ p)≤t₁+cut₁:=by
+    have d:_root_.Dist.dist (e₁ (e₁.symm q)) (e₁ p)≤t₁+cut₁:=by
       rw [e₁.right_inv inner.2]
       exact Metric.mem_closedBall.mp hq.2
     obtain ⟨visible,small⟩:=compare site.center site.scale (owner i.val) (owner j.val) p p (e₁.symm q)
       second.ownerWindow first.ownerWindow (e₁.map_target inner.2) ps₁
       (by simpa only [dist_self,mul_zero] using hhδ)
       ((mul_le_mul_of_nonneg_left d site.scale.property.le).trans collar)
-    have move:_root_.dist (e₂ (e₁.symm q)) (e₂ p)≤A*(t₁+cut₁):=
+    have move:_root_.Dist.dist (e₂ (e₁.symm q)) (e₂ p)≤A*(t₁+cut₁):=
       small.trans (mul_le_mul_of_nonneg_left d hA)
-    have room:_root_.dist (e₂ (e₁.symm q)) (R j.val).center≤8*w:=
+    have room:_root_.Dist.dist (e₂ (e₁.symm q)) (R j.val).center≤8*w:=
       (dist_triangle _ (e₂ p) _).trans ((add_le_add move second.toRoom).trans (by linarith only [fit]))
     have secondInner:=(E₀.buffer j.val).2 (Metric.mem_closedBall.mpr (room.trans (wide j)))
     have secondWindow:=(interior_subset ((R j.val).source (subset_closure secondInner.1))).2
@@ -31736,7 +31736,7 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program (charts :
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wavelength:«ι»→(ℕ⊕ℕ)→ℝ),
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
         smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wavelength
@@ -35356,7 +35356,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
             (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
           (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
         ∀z∈P.window,let rawAt:=frozen_mean_jet N₁ (fz.mark,fz.action) z
-          Surjective rawAt.2.1 ∧ _root_.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<r ∧
+          Surjective rawAt.2.1 ∧ _root_.Dist.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<r ∧
           ∀t,let draw:=nativeRadialSourceSplit _ (read t).val
             draw.2=(nativeRadialSourceSplit _ t.val).2 ∧
             live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
@@ -35375,7 +35375,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
 
 private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Address i side)
-    (rawAt:RegisteredJet) (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
+    (rawAt:RegisteredJet) (close:_root_.Dist.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
     let T:=book.template i side a.room
     rawAt∈nativeRawCoverBody (outputOrbitShape (a.room.val.shape (registeredValues i)))
       (outputOrbitJet (a.room.val.jet (registeredDerivatives i))) (T.window a.center) r := by
@@ -35386,7 +35386,7 @@ private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Add
 
 private theorem registered_address_continuous {i:«ι»} {side:Bool} (a:book.Address i side)
     (rawAt:RegisteredJet) (row:Surjective rawAt.2.1)
-    (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r)
+    (close:_root_.Dist.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r)
     (radius:ℝ) (scale:radius∈Icc 0 r):
     ContinuousOn (a.directionAt (book:=book) rawAt radius)
       (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))) := by
@@ -35406,8 +35406,8 @@ same changed chart and the first cell's moving kernel basis. -/
 theorem OriginalTerminalTemplates.addressed_radial_pair_price
     {i₁ i₂:«ι»} {s₁ s₂:Bool} (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
     (jet₁ jet₂:RegisteredJet) (sur₁:Surjective jet₁.2.1) (sur₂:Surjective jet₂.2.1)
-    (close₁:_root_.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r)
-    (close₂:_root_.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r)
+    (close₁:_root_.Dist.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r)
+    (close₂:_root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r)
     (β₀:Basis (Fin n) ℝ (StrongDual ℝ Model))
     (βrow:Basis (Fin n) ℝ ((book.template i₁ s₁ a.room).nominatedShape a.center).ker)
     (transport:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model)
@@ -41967,8 +41967,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
       ∀(i₁ i₂:«ι») (s₁ s₂:Bool) (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
         (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),‖L.symm.toContinuousLinearMap‖≤inverseBound→
       ∀(jet₁ jet₂:RegisteredJet),Surjective jet₁.2.1→Surjective jet₂.2.1→
-        _root_.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r →
-        _root_.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r →
+        _root_.Dist.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r →
+        _root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r →
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
         let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩
@@ -42177,7 +42177,7 @@ def OriginalRadialRoomTrace
             ∀zref∈K,z.val∈K → ∀transition:Model→L[ℝ]Model,
               let target := α • old.frequency (zref,old.offset zref+P.samplingRadius • key.val)
               ‖mark.frequency.comp transition-target.comp transition‖≤
-                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.dist z.val zref)*‖transition‖
+                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.Dist.dist z.val zref)*‖transition‖
 
 theorem OriginalRadialRoomTrace.to_unregistered
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
@@ -42229,7 +42229,7 @@ theorem OriginalRadialRoomTrace.address_frequency_at_reference
             R.packet.PolynomialGaussianBounds a rate value→R.packet.JointCoefficientPrice J v K fee→
           ∀c∈K,∀z∈K,∀C Z:Model→L[ℝ]Model,
             ‖((G.menu (labels j)).mark θ (d,c)).frequency.comp C-(target z).comp Z‖≤
-              (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+              (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,_,normal,_,window,_,_,fields⟩:=trace
   refine ⟨y,N,P,hx,stamp,kernel,frame,menu,labels,?_,window,?_⟩
   · exact registeredTracePart receipt normal
@@ -42286,7 +42286,7 @@ theorem OriginalRadialRoomTrace.address_frequency_on_window
             (∀K⊆R.packet.window,R.packet.JointCoefficientPrice J v K fee)→
           ∀C Z:Model→L[ℝ]Model,
             ‖((G.menu (labels j)).mark θ (d,c)).frequency.comp C-(direction z).comp Z‖≤
-              (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+              (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,_,normal,_,window,_,_,fields⟩:=trace
   refine ⟨y,N,P,hx,stamp,kernel,frame,menu,labels,normal,window,receipt.2.1,?_⟩
   have convex:Convex ℝ R.packet.window:=by rw [window]; exact receipt.2.2
@@ -42349,7 +42349,7 @@ theorem OriginalRadialRoomTrace.live_sheet_at_reference
       ∃take:nativeRadialBodies (bodies i) (R.packet.sheet j) (R.packet.arity j)≃ᵐnativeRadialBody K,
         MeasurePreserving take (R.packet.sheetLaw j) (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
         ∀z∈R.packet.window,
-          Surjective (field z).2.1 ∧ _root_.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
+          Surjective (field z).2.1 ∧ _root_.Dist.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
           let frequency:=fun θ=>
             let t:=nativeRadialSourceSplit _ (take θ).val
             (1+a*(t.2+1/2)) • live.directionAt (book:=book) (field z) a t.1
@@ -42361,7 +42361,7 @@ theorem OriginalRadialRoomTrace.live_sheet_at_reference
             ∀c∈R.active,∀C Z:Model→L[ℝ]Model,
               ‖(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency.comp C-
                 (frequency (R.packet.key j θ)).comp Z‖≤
-                (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+                (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   obtain ⟨y,N,P,hx,stamp,kernel,frames,menu,labels,normal,window,registered,fields⟩:=
     trace.address_frequency_on_window (anchors:=anchors)
   subst N
@@ -42425,7 +42425,7 @@ structure OriginalRadialSheetReading
   reference :
     let field:=fun z=>frozen_mean_jet R.normal (frozen.mark,frozen.action) z
     ∀z∈R.packet.window,
-      Surjective (field z).2.1 ∧ _root_.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
+      Surjective (field z).2.1 ∧ _root_.Dist.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
       let frequency:=fun θ=>
         let t:=nativeRadialSourceSplit _ (take θ).val
         (1+a*(t.2+1/2)) • live.directionAt (book:=book) (field z) a t.1
@@ -42437,7 +42437,7 @@ structure OriginalRadialSheetReading
         ∀c∈R.active,∀C Z:Model→L[ℝ]Model,
           ‖(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency.comp C-
         (frequency (R.packet.key j θ)).comp Z‖≤
-        (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖
+        (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖
 
 noncomputable def OriginalRadialRoomTrace.registered_sheet
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
@@ -42937,7 +42937,7 @@ theorem OriginalRadialRoomTrace.charged_reference_frequency
   have active:=((E₀.buffer j.val).2 center₂).1
   obtain ⟨bpos,bound,drift,_⟩:=
     E₀.charged_reference_jacobians R o z seen i j first second center₁ wide step Ann compare collar fit
-  have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
+  have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
     (sheet.reference ref inWindow).2.2.2 part reg cc supplied order θ d w J firstOrder
       rate value fee values joint c₂ active C Z
   let length:=A*(t₁+cut₁)+t₂+cut₂
@@ -42950,8 +42950,8 @@ theorem OriginalRadialRoomTrace.charged_reference_frequency
   have stepRatio:t₁+cut₁≤length/(w:ℝ):=(le_div_iff₀ w.property).mpr
     ((mul_le_of_le_one_right stepNN small).trans lengthLeg)
   have bnn:0≤B:=zero_le_one.trans bpos
-  have moved:_root_.dist c₂ ref≤length:=by rw [dist_comm]; exact travel
-  have term₁:(fee/(w:ℝ)*_root_.dist c₂ ref)*‖C‖≤(fee*B)*(length/(w:ℝ)):=by
+  have moved:_root_.Dist.dist c₂ ref≤length:=by rw [dist_comm]; exact travel
+  have term₁:(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖≤(fee*B)*(length/(w:ℝ)):=by
     calc
       _≤(fee/(w:ℝ)*length)*B:=mul_le_mul
         (mul_le_mul_of_nonneg_left moved (div_nonneg feeNN w.property.le)) bound (norm_nonneg _)

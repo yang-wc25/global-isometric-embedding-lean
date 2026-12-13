@@ -5931,7 +5931,7 @@ private theorem charged_ball_displacement {r A d ρ : ℝ}
     z + d • w ∈ Metric.closedBall y (7*r/8) := by
   apply Metric.mem_closedBall.mpr
   apply (dist_triangle _ z _).trans
-  have move : _root_.dist (z+d • w) z = d/ρ * ‖ρ • w‖ := by
+  have move : _root_.Dist.dist (z+d • w) z = d/ρ * ‖ρ • w‖ := by
     rw [dist_eq_norm,add_sub_cancel_left,norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,
       abs_of_pos hd,abs_of_pos hp,← mul_assoc,div_mul_cancel₀ _ hp.ne']
   rw [move]
@@ -61631,6 +61631,7 @@ private theorem registeredOwnerContact (e : OpenPartialHomeomorph M X) (mask : M
       simpa only [e.right_inv target] using (e.continuousAt src).tendsto
     refine (notMem_tsupport_iff_eventuallyEq.mpr ?_ : e.symm y ∉ tsupport mask) active
     filter_upwards [e.open_source.mem_nhds src,vanish.comp_tendsto tend] with p hp hz
+    change mask p = 0
     change f (e p) = 0 at hz
     simpa only [f,Set.indicator_of_mem (e.map_source hp),Function.comp_apply,e.left_inv hp] using hz
   exact (dist_triangle _ y _).trans (add_le_add
@@ -73336,7 +73337,7 @@ theorem ReachedGaussianPartition.registered_return_native_reach [DecidableEq L]
           intro k _
           exact pow_le_pow_left₀ (norm_nonneg _) (by simpa only [Real.norm_eq_abs] using coord k) 2
         _=(n:ℝ)*cap^2:=by simp
-    change _root_.dist z (center a)≤Real.sqrt (n:ℝ)*cap
+    change _root_.Dist.dist z (center a)≤Real.sqrt (n:ℝ)*cap
     simpa only [dist_eq_norm,Real.sqrt_sq (norm_nonneg (z-center a)),
       Real.sqrt_mul (Nat.cast_nonneg n : (0:ℝ)≤n),Real.sqrt_sq nonnegative] using Real.sqrt_le_sqrt squared
   intro a e φ tab fee
@@ -82572,7 +82573,7 @@ theorem OriginalTerminalTemplates.registered_half_radius_gram_price
   let frozen := bank.frozen l
   let live := bank.matched l observer member
   let raw := frozen_mean_jet R.normal (frozen.mark,frozen.action) c
-  have close : _root_.dist raw ((live.mark,live.action),live.nominalJetPair book) ≤ r/2 :=
+  have close : _root_.Dist.dist raw ((live.mark,live.action),live.nominalJetPair book) ≤ r/2 :=
     (fit c hcP).le
   have scale : P.samplingRadius = R.packet.samplingRadius := menu.radius.trans R.sample_eq.symm
   have range : P.samplingRadius ∈ Icc 0 r :=
