@@ -173,6 +173,7 @@ theorem heldInProbes_continuous (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw 
       (extChartAt IM c x,a,p.val) (displayed b «D» c (extChartAt IM c x) v) i=_
     rw [nativeIntegerHeldChart_original (I:=IM) («D»:=«D») (code:=code) b c raw z m ρ θ d ds δ C ε hf hs x hx a p,
       displayed_original b «D» c x hx v]
+    rfl
 
 variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
   (spray : SliceCoordinates.NativePhysicalSprayAt (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
