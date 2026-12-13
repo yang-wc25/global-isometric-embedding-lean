@@ -5050,7 +5050,7 @@ def ReachedGaussianTarget.contribution (order k grade:ℕ) (C:ℝ) (i:↥E₀.la
   materialPatchTensor (chartOf i.val) (H₁.localPrimary R E₀ order k grade C i)
     (H₁.localPrimary_symmetric R E₀ order k grade C i)
 
-private theorem ReachedGaussianTarget.contribution_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.contribution_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
     (obs:OpenPartialHomeomorph M Model) (atlas:obs∈IsManifold.maximalAtlas IM ∞ M) :
     ContDiffOn ℝ ∞ (chartTensorField obs (H₁.contribution R E₀ order k grade C i).val) obs.target := by
   apply materialPatchTensor_regular (chartOf i.val) (original_mixed_chart_maximal (site:=site) _) _ _
@@ -7534,7 +7534,7 @@ private theorem materialSheetReader_smooth (a:Fin m₀) :
     reg (by fun_prop) (by fun_prop) sign a
   exact (off.smul contDiffOn_const).add (res.clm_comp contDiffOn_const)
 
-private theorem exists_material_sheet_jet_fee (V:Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem exists_material_sheet_jet_fee (V:Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] (n m:ℕ) (M₀ γ:ℝ) (positive:0<γ) (J:ℕ) :
     ∃A>0,∀a:Fin m,∀k≤J,∀p∈materialSelectorBody (V:=V) (n:=n) a M₀ γ,
        ‖iteratedFDeriv ℝ k (materialSheetReader a) p‖≤A := by
@@ -10500,7 +10500,7 @@ def originalMaskedCoefficient (a:I) (E₁:G.Coefficients a t) (α:Model→ℝ) (
     originalMovingSlotCoefficient G a E₁ (maskedMomentSlot u v i) (k-maskedMomentDegree i) z else 0
 
 /-- Add the prices of an explicitly given finite list of smooth scalar rows. -/
-private theorem sum_material_jets {T V₀:Type*} [Fintype T] [NormedAddCommGroup V₀] [NormedSpace ℝ V₀] {J:ℕ} {v:{s:ℝ//0<s}} {O:Set Model}
+theorem sum_material_jets {T V₀:Type*} [Fintype T] [NormedAddCommGroup V₀] [NormedSpace ℝ V₀] {J:ℕ} {v:{s:ℝ//0<s}} {O:Set Model}
     (opened:IsOpen O) (f:T→Model→V₀) (c:T→ℝ)
     (b:∀i,JetBudget J v O O (f i) (c i)) :
     JetBudget J v O O (∑i,f i) (∑i,c i) := by
@@ -12989,7 +12989,7 @@ theorem nativeMaterialCoefficientPrice_nonneg (n count J k:ℕ) (A mass joint ra
 /-- A normalized earlier density pays the corresponding power of the
 next actual tensor. The additive unit in the Gaussian envelope only
 costs one, since the actual observation length is at most one. -/
-theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.normalized_native_tensor_at_degree (order degree j k:ℕ) (C:ℝ) (i:↥E₀.labels)
     (count:ℕ) (counted:(R i.val).packet.count≤count) (cut:(R i.val).ground.cut=physicalGroundCutoff n)
     (rate value:ℝ) (positive:0<rate) (early:(R i.val).packet.PolynomialGaussianBounds r rate value)
     (J:ℕ) (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1)
@@ -12999,18 +12999,18 @@ theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (
     let G:=E₀.gaussian R order i
     let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
     G.law₀.real univ≤mass → (∀a,((R i.val).packet.density a:ℝ)≤mass) →
-    (∀a,WeightedJetBound (J+k) v O (H₁.densityRead R E₀ order j C i a) (density/(v:ℝ)^j)) →
+    (∀a,WeightedJetBound (J+k) v O (H₁.densityRead R E₀ order degree C i a) (density/(v:ℝ)^j)) →
     (∀K⊆(R i.val).packet.window,(R i.val).packet.JointCoefficientPrice (J+k) v K joint) →
-    WeightedJetBound J v O (fun z=>(v:ℝ)^(j+k) • H₁.localPrimary R E₀ order j k C i z)
+    WeightedJetBound J v O (fun z=>(v:ℝ)^(j+k) • H₁.localPrimary R E₀ order degree k C i z)
       ((1+mass*density)*nativeMaterialCoefficientPrice n count J k A mass joint rate value positive) := by
   classical
   intro O G A lawMass sheetMass weights gaussian
   let S₀:=nativeMaterialCoefficientPrice n count J k A mass joint rate value positive
   let gain:=(v:ℝ)^j
-  let F:=fun z=>(v:ℝ)^k • H₁.localPrimary R E₀ order j k C i z
+  let F:=fun z=>(v:ℝ)^k • H₁.localPrimary R E₀ order degree k C i z
   have zeroGain:0<gain:=pow_pos v.property j
   have unitGain:gain≤1:=pow_le_one₀ v.property.le one
-  have bb:=H₁.paid_native_tensor R E₀ order j k C i count counted cut rate value positive early J w v within
+  have bb:=H₁.paid_native_tensor R E₀ order degree k C i count counted cut rate value positive early J w v within
     one bumps siteSmall mass (density/gain) joint mpos lawMass sheetMass weights gaussian
   have piece (test:Fin n) (slot:(Model×Model)⊕Option Model) (l:ℕ) :
       physicalWidthCoefficientFee mass (density/gain) joint rate value positive test slot J l=
@@ -13042,7 +13042,7 @@ theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (
       ring
     rwa [eqn] at bb
   have smooth:ContDiffOn ℝ ∞ F O:=
-    ((H₁.localPrimary_regular R E₀ order j k C i).contDiffOn).const_smul _
+    ((H₁.localPrimary_regular R E₀ order degree k C i).contDiffOn).const_smul _
   have res:=weighted_jet_fixed_scalar F (E₀.equation R i).openDomain smooth Subset.rfl v J paid gain
   have nnS:0≤S₀:=nativeMaterialCoefficientPrice_nonneg _ _ _ _ _ _ _ _ _ mpos positive
   have factor:gain*max 1 (mass*(density/gain))≤1+mass*density:=by
@@ -13054,11 +13054,28 @@ theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (
   have less:|gain| * (max 1 (mass*(density/gain))*S₀)≤(1+mass*density)*S₀:=by
     rw [abs_of_pos zeroGain,←mul_assoc]
     exact mul_le_mul_of_nonneg_right factor nnS
-  have actual:(fun z=>(v:ℝ)^(j+k) • H₁.localPrimary R E₀ order j k C i z)=(fun z=>gain • F z):=by
+  have actual:(fun z=>(v:ℝ)^(j+k) • H₁.localPrimary R E₀ order degree k C i z)=(fun z=>gain • F z):=by
     funext z
     simp only [F,gain,pow_add,smul_smul]
   rw [actual]
   exact ⟨res.1.trans less,fun l hl z hz=>(res.2 l hl z hz).trans less⟩
+
+theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
+    (count:ℕ) (counted:(R i.val).packet.count≤count) (cut:(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (J:ℕ) (w v:{s:ℝ//0<s}) (within:(v:ℝ)≤w) (one:(v:ℝ)≤1)
+    (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (mass density joint:ℝ) (mpos:1≤mass) (dn:0≤density) :
+    let O:=(E₀.equation R i).domain
+    let G:=E₀.gaussian R order i
+    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
+    G.law₀.real univ≤mass → (∀a,((R i.val).packet.density a:ℝ)≤mass) →
+    (∀a,WeightedJetBound (J+k) v O (H₁.densityRead R E₀ order j C i a) (density/(v:ℝ)^j)) →
+    (∀K⊆(R i.val).packet.window,(R i.val).packet.JointCoefficientPrice (J+k) v K joint) →
+    WeightedJetBound J v O (fun z=>(v:ℝ)^(j+k) • H₁.localPrimary R E₀ order j k C i z)
+      ((1+mass*density)*nativeMaterialCoefficientPrice n count J k A mass joint rate value positive) :=
+  H₁.normalized_native_tensor_at_degree R E₀ order j j k C i count counted cut rate value positive early
+    J w v within one bumps siteSmall mass density joint mpos dn
 
 
 /-- In any true observing chart an original contribution vanishes on a
@@ -13089,7 +13106,7 @@ theorem ReachedGaussianTarget.observer_off_amplitude (order j k:ℕ) (C:ℝ) (i:
 /-- Sum the actual earlier room tensors in a fixed observing chart, with
 the early packing multiplicity in place of the number of centers.
 The only pointwise estimates needed are those on closed, active supports. -/
-private theorem ReachedGaussianTarget.sum_observed_contributions (order j k:ℕ) (C:ℝ) (observer:L)
+theorem ReachedGaussianTarget.sum_observed_contributions (order j k:ℕ) (C:ℝ) (observer:L)
     (w v:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (gain:ℝ) (J:ℕ)
     (Z:Set Model) (inside:Z⊆(site.chart observer).target) (fee:ℝ) (nn:0≤fee)
     (per:∀i:↥E₀.labels,∀x∈Z,(site.chart observer).symm x∈tsupport (E₀.amplitude R i) →
@@ -13187,7 +13204,7 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
 
 /-- The actual native-coordinate transition at every active support
 point belongs to the fixed compact overlap of the two original charts. -/
-private theorem ReachedGaussianTarget.active_pullback_price (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.active_pullback_price (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
     (o:L) (w v:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w)
     (siteSmall:(site.scale:ℝ)≤1) (small:(v:ℝ)≤1)
     (gain:ℝ) (J:ℕ) (fee:ℝ)
@@ -13716,7 +13733,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading (order p:ℕ) (C:�
 /-- Transferring a normalized material field back to its unscaled
 physical coordinates preserves every derivative with the reciprocal
 constant. The multiplier is a single positive real on the entire chart. -/
-private theorem unscale_material_source {V₀:Type*} [NormedAddCommGroup V₀] [NormedSpace ℝ V₀]
+theorem unscale_material_source {V₀:Type*} [NormedAddCommGroup V₀] [NormedSpace ℝ V₀]
     {J:ℕ} {O:Set Model} (op:IsOpen O) (F:Model→V₀) (smooth:ContDiffOn ℝ ∞ F O)
     (v:{s:ℝ//0<s}) (k:ℕ) (B:ℝ)
     (price:WeightedJetBound J v O (fun z=>(v:ℝ)^k • F z) B) :
@@ -13856,12 +13873,12 @@ def materialFeedbackPrice (initial mass reader:ℝ) (sheet:ℕ→ℝ)
       let paid:=prior l (by dsimp only [l]; have h:=b.isLt; omega)
       slot (depth-(j+1)) (b.val+1)*(1+mass*(sheet (depth-l)*max ‖C‖ paid)))
 
-private theorem materialFeedbackPrice_zero (initial mass reader:ℝ) (sheet:ℕ→ℝ)
+theorem materialFeedbackPrice_zero (initial mass reader:ℝ) (sheet:ℕ→ℝ)
     (slot:ℕ→ℕ→ℝ) (C:ℝ) (depth:ℕ) :
     materialFeedbackPrice initial mass reader sheet slot C depth 0=initial:=by
   rw [materialFeedbackPrice,Nat.strongRecOn_eq] <;> rfl
 
-private theorem materialFeedbackPrice_succ (initial mass reader:ℝ) (sheet:ℕ→ℝ)
+theorem materialFeedbackPrice_succ (initial mass reader:ℝ) (sheet:ℕ→ℝ)
     (slot:ℕ→ℕ→ℝ) (C:ℝ) (depth j:ℕ) :
     let price:=materialFeedbackPrice initial mass reader sheet slot C depth
     price (j+1)=reader*∑b:Fin (j+1),
