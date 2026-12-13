@@ -49629,6 +49629,366 @@ theorem ReachedGaussianPartition.registered_joint_atoms
 
 end JointGaugeMoments
 
+section JointAngularPrices
+open Metric GlobalEmbedding.Upgrade Installation.FirstJetClass
+
+abbrev RegisteredGaugeParameters (n : ℕ) :=
+  ℝ × StrongDual ℝ (CriticalEmbedding.E n) × ChartForm (CriticalEmbedding.E n) ×
+    ChartForm (CriticalEmbedding.E n) × CriticalEmbedding.E (criticalDim n) ×
+    CriticalEmbedding.E (criticalDim n) ×
+    (CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E (criticalDim n)) ×
+    (CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E (criticalDim n))
+
+local notation "JQ" => RegisteredGaugeParameters n
+local notation "JC" => RegisteredGaugeParameters n × ℝ × StrongDual ℝ (CriticalEmbedding.E n)
+local notation "JW" => (RegisteredGaugeParameters n × ℝ × StrongDual ℝ (CriticalEmbedding.E n)) × CriticalEmbedding.E n
+
+private theorem jointGrowthFst {T V W : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {f : T → V × W} (hf : Function.HasTemperateGrowth f) :
+    Function.HasTemperateGrowth (fun t => (f t).1) :=
+  (ContinuousLinearMap.fst ℝ V W).hasTemperateGrowth.comp hf
+
+private theorem jointGrowthSnd {T V W : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {f : T → V × W} (hf : Function.HasTemperateGrowth f) :
+    Function.HasTemperateGrowth (fun t => (f t).2) :=
+  (ContinuousLinearMap.snd ℝ V W).hasTemperateGrowth.comp hf
+
+private def jointQuadratic (p : JW) : ℝ := p.1.1.2.2.1 p.2 p.2
+
+private def jointBare (im : Bool) (p : JW) : Y :=
+  let q := p.1.1
+  let t := q.2.2.2.1 p.2 p.2 / 2
+  let r := q.2.2.2.2
+  let first := q.1 • r.2.1 - r.2.2.1 p.2
+  let last := (-q.1) • r.1 - r.2.2.2 p.2
+  let c := p.1.2.1 * Real.cos t
+  let s := p.1.2.1 * Real.sin t
+  if im then s • first - (-c) • last else c • first - s • last
+
+private theorem jointGrowthDerivative {«D» F : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {f : «D» → F} (hf : Function.HasTemperateGrowth f) :
+    Function.HasTemperateGrowth (fderiv ℝ f) := by
+  refine ⟨hf.1.fderiv_right (by simp),?_⟩
+  intro j
+  obtain ⟨k,C,h⟩ := hf.2 (j+1)
+  exact ⟨k,C,fun x ↦ (norm_iteratedFDeriv_fderiv (𝕜 := ℝ)).trans_le (h x)⟩
+
+private theorem jointGrowthApply {«D» G F : Type*} [NormedAddCommGroup «D»] [NormedSpace ℝ «D»]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {a : «D» → G →L[ℝ] F} {b : «D» → G} (ha : Function.HasTemperateGrowth a)
+    (hb : Function.HasTemperateGrowth b) : Function.HasTemperateGrowth (fun t ↦ a t (b t)) :=
+  (ContinuousLinearMap.apply ℝ F).flip.bilinear_hasTemperateGrowth ha hb
+
+
+private theorem jointParameterGrowth :
+    Function.HasTemperateGrowth (jointQuadratic (n:=n)) ∧
+    ∀ im, Function.HasTemperateGrowth (jointBare (n:=n) im) := by
+  have data : Function.HasTemperateGrowth (fun p : JW => p.1) :=
+    (ContinuousLinearMap.fst ℝ (JC) X).hasTemperateGrowth
+  have y : Function.HasTemperateGrowth (fun p : JW => p.2) :=
+    (ContinuousLinearMap.snd ℝ (JC) X).hasTemperateGrowth
+  have raw := jointGrowthFst data
+  have forms := jointGrowthSnd (jointGrowthSnd raw)
+  have tail := jointGrowthSnd forms
+  have cols := jointGrowthSnd tail
+  have back := jointGrowthSnd cols
+  have slopes := jointGrowthSnd back
+  have width := jointGrowthFst raw
+  have cut := jointGrowthFst (jointGrowthSnd data)
+  have first := (width.smul (jointGrowthFst back)).sub (jointGrowthApply (jointGrowthFst slopes) y)
+  have last := (width.neg.smul (jointGrowthFst cols)).sub (jointGrowthApply (jointGrowthSnd slopes) y)
+  have phase : Function.HasTemperateGrowth (fun p : JW => p.1.1.2.2.2.1 p.2 p.2 / 2) := by
+    simp only [div_eq_mul_inv]
+    exact (jointGrowthApply (jointGrowthApply (jointGrowthFst tail) y) y).mul (.const _)
+  have c := cut.mul (Real.hasTemperateGrowth_cos.comp phase)
+  have s := cut.mul (Real.hasTemperateGrowth_sin.comp phase)
+  refine ⟨jointGrowthApply (jointGrowthApply (jointGrowthFst forms) y) y,?_⟩
+  intro im
+  cases im
+  · exact (c.smul first).sub (s.smul last)
+  · exact (s.smul first).sub (c.neg.smul last)
+
+private def jointDir (p : JW) (u : X) : JW :=
+  p.1.2.2 u • (((0,(1,0)),0) : JW) + ((0,(0,0)),u)
+
+private def jointWeightedRow (im : Bool) (u : X) (p : JW) : Y :=
+  let «D» := jointDir p u
+  let r := fderiv ℝ (jointBare im) p «D» -
+    ((1/2:ℝ)*fderiv ℝ jointQuadratic p «D») • jointBare im p
+  (p.1.1.1) • r - p.1.1.2.1 u • (if im then -(jointBare false p) else jointBare true p)
+
+private def jointGramPolynomial (u v : X) (p : JW) : ℝ :=
+  (1/2:ℝ) * (inner ℝ (jointWeightedRow false u p) (jointWeightedRow false v p) +
+    inner ℝ (jointWeightedRow true u p) (jointWeightedRow true v p))
+
+private theorem jointGramGrowth (u v : X) :
+    Function.HasTemperateGrowth (jointGramPolynomial u v) := by
+  have data : Function.HasTemperateGrowth (fun p : JW => p.1) :=
+    (ContinuousLinearMap.fst ℝ (JC) X).hasTemperateGrowth
+  have raw := jointGrowthFst data
+  obtain ⟨quad,bare⟩ := jointParameterGrowth (n:=n)
+  have row (im : Bool) (w : X) : Function.HasTemperateGrowth (jointWeightedRow im w) := by
+    have dir : Function.HasTemperateGrowth (fun p : JW => jointDir p w) :=
+      ((jointGrowthApply (jointGrowthSnd (jointGrowthSnd data)) (.const w)).smul
+        (.const (((0,(1,0)),0) : JW))).add (.const ((0,(0,0)),w))
+    have term := (jointGrowthApply (jointGrowthDerivative (bare im)) dir).sub
+      (((Function.HasTemperateGrowth.const (1/2:ℝ)).mul
+        (jointGrowthApply (jointGrowthDerivative quad) dir)).smul (bare im))
+    have other : Function.HasTemperateGrowth
+        (fun p : JW => if im then -(jointBare false p) else jointBare true p) := by
+      cases im
+      · exact bare true
+      · exact (bare false).neg
+    exact ((jointGrowthFst raw).smul term).sub
+      ((jointGrowthApply (jointGrowthFst (jointGrowthSnd raw)) (.const w)).smul other)
+  exact (Function.HasTemperateGrowth.const (1/2:ℝ)).mul
+    (((innerSL ℝ).bilinear_hasTemperateGrowth (row false u) (row false v)).add
+      ((innerSL ℝ).bilinear_hasTemperateGrowth (row true u) (row true v)))
+
+def registeredJointProfile (u v : X) (p : JW) : ℝ :=
+  jointGramPolynomial u v p * Real.exp (-jointQuadratic p)
+
+theorem registered_joint_profile_tail (u v : X) (rate cap : ℝ) (positive : 0 < rate)
+    (J : ℕ) :
+    ContDiff ℝ ∞ (registeredJointProfile u v) ∧
+    ∃ fee > 0, ∀ p : JC, ‖p‖ ≤ cap → (∀ y : X, rate*‖y‖^2 ≤ p.1.2.2.1 y y) →
+      ∀ y : X, ∀ k ≤ J, ‖iteratedFDeriv ℝ k (registeredJointProfile u v) (p,y)‖ ≤
+        fee * Real.exp (-(rate/2)*‖y‖^2) := by
+  have a := jointGramGrowth u v
+  have b := (jointParameterGrowth (n:=n)).1
+  refine ⟨a.1.mul b.1.neg.exp,?_⟩
+  let K : Set (JC) := closedBall 0 cap ∩ ⋂ y : X, {p : JC | rate*‖y‖^2 ≤ p.1.2.2.1 y y}
+  have ck : IsCompact K := by
+    apply (isCompact_closedBall _ _).inter_right
+    apply isClosed_iInter
+    intro y
+    exact isClosed_le continuous_const (show Continuous (fun p : JC => p.1.2.2.1 y y) by fun_prop)
+  obtain ⟨fee,pos,bound⟩ := gaussian_mixed_moment (jointGramPolynomial u v) jointQuadratic a b K ck
+    positive (fun p hp y => Set.mem_iInter.mp hp.2 y) J 0
+  refine ⟨fee,pos,?_⟩
+  intro p size floor y k hk
+  have hp : p ∈ K := ⟨mem_closedBall.mpr (by rwa [dist_zero_right]),Set.mem_iInter.mpr floor⟩
+  simpa only [pow_zero,one_mul] using bound p hp y k hk
+
+
+private theorem jointPartial {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : JW → V) (sm : ContDiff ℝ ∞ f) (q : JQ) (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ)
+    (y u : X) :
+    let p : JW := ((q,χ y,fderiv ℝ χ y),y)
+    fderiv ℝ (fun w => f ((q,χ w,fderiv ℝ χ y),w)) y u =
+      fderiv ℝ f p (jointDir p u) := by
+  intro p
+  let ℓ := fderiv ℝ χ y
+  have curve := ((hasFDerivAt_const (𝕜:=ℝ) q y).prodMk
+    (((reg.differentiable (by simp) y).hasFDerivAt).prodMk
+      (hasFDerivAt_const (𝕜:=ℝ) ℓ y))).prodMk (hasFDerivAt_id y)
+  have chain := ((sm.differentiable (by simp) p).hasFDerivAt.comp y curve).fderiv
+  rw [show (fun w => f ((q,χ w,fderiv ℝ χ y),w)) =
+    f ∘ (fun w => ((q,χ w,ℓ),w)) from rfl,chain,ContinuousLinearMap.comp_apply]
+  congr 1
+  simp [jointDir,p,ℓ]
+
+private def jointWave (q : JQ) (χ : X → ℝ) (im : Bool) (w : X) : Y :=
+  Real.exp (-(q.2.2.1 w w)/2) • jointBare im ((q,χ w,0),w)
+
+private theorem jointWaveRow (q : JQ) (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ)
+    (y u : X) (im : Bool) :
+    let p : JW := ((q,χ y,fderiv ℝ χ y),y)
+    let a := jointWave q χ im
+    let b := if im then -(jointWave q χ false) else jointWave q χ true
+    q.1 • fderiv ℝ a y u - q.2.1 u • b y =
+      Real.exp (-(jointQuadratic p)/2) • jointWeightedRow im u p := by
+  intro p a b
+  let Q := fun w => q.2.2.1 w w
+  let amp := fun w => Real.exp (-(Q w)/2)
+  let base := fun w => jointBare im ((q,χ w,fderiv ℝ χ y),w)
+  have sq : ContDiff ℝ ∞ Q := (q.2.2.1.contDiff.clm_apply contDiff_id)
+  obtain ⟨quad,bare⟩ := jointParameterGrowth (n:=n)
+  have sb : ContDiff ℝ ∞ base :=
+    (bare im).1.comp ((contDiff_const.prodMk (reg.prodMk contDiff_const)).prodMk contDiff_id)
+  have sa : ContDiff ℝ ∞ amp := (sq.neg.div_const 2).exp
+  have der : fderiv ℝ amp y u = amp y * (-(fderiv ℝ jointQuadratic p (jointDir p u))/2) := by
+    have same : fderiv ℝ Q y u = fderiv ℝ jointQuadratic p (jointDir p u) :=
+      jointPartial jointQuadratic quad.1 q χ reg y u
+    rw [← same]
+    have h := (((sq.differentiable (by simp) y).hasFDerivAt.neg).div_const (2:ℝ)).exp
+    change HasFDerivAt amp _ y at h
+    rw [h.fderiv]
+    simp [amp,div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm]
+  have db : fderiv ℝ base y u = fderiv ℝ (jointBare im) p (jointDir p u) :=
+    jointPartial _ (bare im).1 q χ reg y u
+  have phase : b y = amp y • (if im then -(jointBare false p) else jointBare true p) := by
+    cases im
+    · rfl
+    · simp only [b,if_true,Pi.neg_apply,smul_neg]; rfl
+  have eq : a = fun w => amp w • base w := rfl
+  rw [phase,eq,fderiv_fun_smul (sa.differentiable (by simp) y) (sb.differentiable (by simp) y)]
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply,der,db]
+  rw [show base y = jointBare im p from rfl]
+  change _ = amp y • (q.1 • (fderiv ℝ (jointBare im) p (jointDir p u) -
+      ((1/2:ℝ)*fderiv ℝ jointQuadratic p (jointDir p u)) • jointBare im p) -
+    q.2.1 u • (if im then -(jointBare false p) else jointBare true p))
+  module
+
+
+set_option maxHeartbeats 4500000 in
+/-- Exact factorization on the original correction, including both mask
+derivatives. The external width square is not part of the tail price. -/
+theorem registered_joint_profile_eq (d : Pos) (ξ : StrongDual ℝ X)
+    (H K : ChartForm X) (C₀ C₁ : Y) (L₀ L₁ : X →L[ℝ] Y)
+    (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ) (u v y : X) :
+    let q : JQ := ((d:ℝ),ξ,H,K,C₀,C₁,L₀,L₁)
+    let c := fun w => χ w * Real.exp (-(H w w)/2) * Real.cos (K w w/2)
+    let s := fun w => χ w * Real.exp (-(H w w)/2) * Real.sin (K w w/2)
+    let P := registeredGaugeProfile c s d C₀ C₁ L₀ L₁
+    let Q := registeredGaugeProfile s (-c) d C₀ C₁ L₀ L₁
+    registeredGaugeCorrection P Q ξ d y u v =
+      registeredJointProfile u v ((q,χ y,fderiv ℝ χ y),y) := by
+  intro q c s P Q
+  let p : JW := ((q,χ y,fderiv ℝ χ y),y)
+  let e := Real.exp (-(jointQuadratic p)/2)
+  have real : P = jointWave q χ false := by
+    funext w
+    simp only [P,registeredGaugeProfile,c,s,jointWave,jointBare,q,Bool.false_eq_true,if_false]
+    module
+  have imag : Q = jointWave q χ true := by
+    funext w
+    simp only [Q,registeredGaugeProfile,Pi.neg_apply,c,s,jointWave,jointBare,q,if_true]
+    module
+  have r (w : X) : registeredGaugeRow P Q ξ d y w = e • jointWeightedRow false w p := by
+    rw [real,imag]
+    exact jointWaveRow q χ reg y w false
+  have t (w : X) : registeredGaugeRow Q (-P) ξ d y w = e • jointWeightedRow true w p := by
+    rw [real,imag]
+    exact jointWaveRow q χ reg y w true
+  have sq : Real.exp (-jointQuadratic p) = e^2 := by
+    dsimp only [e]
+    rw [sq,← Real.exp_add]
+    congr 1
+    ring
+  change _ = registeredJointProfile u v p
+  simp only [registeredGaugeCorrection,r,t,real_inner_smul_left,real_inner_smul_right,
+    registeredJointProfile,jointGramPolynomial,sq]
+  ring
+
+#print axioms registered_joint_profile_eq
+#print axioms registered_joint_profile_tail
+
+private theorem jointLinearPrice {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L : E →L[ℝ] F) (hn : ‖L‖ ≤ 1) (f : F → V) (reg : ContDiff ℝ ∞ f)
+    (b : F) (x : E) (j : ℕ) :
+    ‖iteratedFDeriv ℝ j (fun t => f (b+L t)) x‖ ≤ ‖iteratedFDeriv ℝ j f (b+L x)‖ := by
+  let g := fun v => f (b+v)
+  have hg : ContDiff ℝ ∞ g := reg.comp (contDiff_const.add contDiff_id)
+  change ‖iteratedFDeriv ℝ j (g ∘ L) x‖ ≤ _
+  rw [L.iteratedFDeriv_comp_right hg x (by simp : (j:ℕ∞ω) ≤ ∞)]
+  apply ((iteratedFDeriv ℝ j g (L x)).norm_compContinuousLinearMap_le (fun _ => L)).trans
+  rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+  apply (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hn)).trans
+  rw [show iteratedFDeriv ℝ j g (L x) = iteratedFDeriv ℝ j f (b+L x) from
+    iteratedFDeriv_comp_add_left j b (L x)]
+
+set_option maxHeartbeats 8500000 in
+/-- The fee is selected before center geometry, width, mask, observation
+and angular parameters. Positive derivatives alone are charged on the
+unbounded offset coordinate. -/
+theorem registered_joint_compact_tail
+    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    (G : A × RadialGaussianTuple n → JQ) (smooth : ContDiff ℝ ∞ G)
+    (u v : X) (rate cap mask : ℝ) (positive : 0 < rate) (J : ℕ) :
+    ∃ fee > 0, ∀ a : A, ‖a‖ ≤ cap → ∀ χ : X → ℝ,
+      ForcingJet (J+1) ⟨1,one_pos⟩ univ univ χ mask →
+      let f := fun t : RadialGaussianTuple n × X =>
+        registeredJointProfile u v ((G (a,t.1),χ t.2,fderiv ℝ χ t.2),t.2)
+      ContDiff ℝ ∞ f ∧ ∀ p : RadialGaussianTuple n, ‖p‖ ≤ cap →
+        (∀ y : X, rate*‖y‖^2 ≤ (G (a,p)).2.2.1 y y) →
+        ∀ y : X, ∀ j ≤ J, ‖iteratedFDeriv ℝ j f (p,y)‖ ≤ fee * Real.exp (-(rate/2)*‖y‖^2) := by
+  let box := closedBall (0 : A × RadialGaussianTuple n) cap
+  obtain ⟨B,_,bound⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => box)
+    (fun _ => isCompact_closedBall _ _) (fun _ => G) (fun _ _ _ => smooth.contDiffAt) 0 J
+  let L := max 1 (max B mask)
+  have one : 1 ≤ L := le_max_left _ _
+  obtain ⟨reg,F,fp,tail⟩ := registered_joint_profile_tail u v rate L positive J
+  have lp : 0 < L := zero_lt_one.trans_le one
+  refine ⟨(J.factorial:ℝ)*F*L^J,by positivity,?_⟩
+  intro a ha χ jet f
+  let T := RadialGaussianTuple n × X
+  let geom := fun t : T => G (a,t.1)
+  let cut := fun t : T => (χ t.2,fderiv ℝ χ t.2)
+  let g := fun t : T => ((geom t,cut t),t.2)
+  have cs := contDiffOn_univ.mp jet.smooth
+  have ds := cs.fderiv_right (m:=∞) (by simp)
+  have gs : ContDiff ℝ ∞ geom := smooth.comp (contDiff_const.prodMk contDiff_fst)
+  have ms : ContDiff ℝ ∞ cut := (cs.comp contDiff_snd).prodMk (ds.comp contDiff_snd)
+  have sg : ContDiff ℝ ∞ g := (gs.prodMk ms).prodMk contDiff_snd
+  refine ⟨reg.comp sg,?_⟩
+  intro p hp floor y j hj
+  let x : T := (p,y)
+  let fst := ContinuousLinearMap.fst ℝ (RadialGaussianTuple n) X
+  let snd := ContinuousLinearMap.snd ℝ (RadialGaussianTuple n) X
+  have ns : ‖snd‖ ≤ 1 := ContinuousLinearMap.norm_snd_le _ _ _
+  let ins := (ContinuousLinearMap.inr ℝ A (RadialGaussianTuple n)).comp fst
+  have ni : ‖ins‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro t
+    change max ‖(0:A)‖ ‖t.1‖ ≤ 1*max ‖t.1‖ ‖t.2‖
+    simp
+  have mem : (a,p) ∈ box := mem_closedBall.mpr (by rw [dist_zero_right];exact max_le ha hp)
+  have first (k) (hk : k ≤ J) : ‖iteratedFDeriv ℝ k geom x‖ ≤ B := by
+    have e := jointLinearPrice ins ni G smooth (a,0) x k
+    have eq (t : T) : (a,0) + ins t = (a,t.1) := by simp [ins,fst]
+    simp only [eq] at e
+    exact e.trans (bound () k hk _ mem)
+  have small (k) (hk : k ≤ J+1) : ‖iteratedFDeriv ℝ k χ y‖ ≤ mask := by
+    simpa only [one_pow,one_mul] using jet.budget.2.2 k hk y (mem_univ _)
+  have part (k) (hk : k ≤ J) : ‖iteratedFDeriv ℝ k cut x‖ ≤ mask := by
+    change ‖iteratedFDeriv ℝ k (fun t => ((χ ∘ snd) t,(fderiv ℝ χ ∘ snd) t)) x‖ ≤ mask
+    rw [iteratedFDeriv_prodMk (cs.comp snd.contDiff).contDiffAt (ds.comp snd.contDiff).contDiffAt
+      (by simp : (k:ℕ∞ω) ≤ ∞),ContinuousMultilinearMap.opNorm_prod]
+    apply max_le
+    · simpa only [zero_add] using
+        (jointLinearPrice snd ns χ cs 0 x k).trans (by simpa only [zero_add] using small k (by omega) :
+          ‖iteratedFDeriv ℝ k χ (0+snd x)‖ ≤ mask)
+    · have h : ‖iteratedFDeriv ℝ k (fderiv ℝ χ) y‖ ≤ mask := by
+        rw [norm_iteratedFDeriv_fderiv]
+        exact small _ (by omega)
+      simpa only [zero_add] using
+        (jointLinearPrice snd ns _ ds 0 x k).trans (by simpa only [zero_add] using h :
+          ‖iteratedFDeriv ℝ k (fderiv ℝ χ) (0+snd x)‖ ≤ mask)
+  have raw (k) (hk : k ≤ J) : ‖iteratedFDeriv ℝ k (fun t => (geom t,cut t)) x‖ ≤ L := by
+    rw [iteratedFDeriv_prodMk gs.contDiffAt ms.contDiffAt
+      (by simp : (k:ℕ∞ω) ≤ ∞),ContinuousMultilinearMap.opNorm_prod]
+    exact (max_le_max (first k hk) (part k hk)).trans (le_max_right _ _)
+  have size : ‖(geom x,cut x)‖ ≤ L := by
+    simpa only [norm_iteratedFDeriv_zero] using raw 0 (Nat.zero_le _)
+  have innerB (k) (pos : 1 ≤ k) (hk : k ≤ j) :
+      (1:ℝ)^k*‖iteratedFDeriv ℝ k g x‖ ≤ L := by
+    change (1:ℝ)^k*‖iteratedFDeriv ℝ k (fun t => ((geom t,cut t),snd t)) x‖ ≤ L
+    rw [one_pow,one_mul,iteratedFDeriv_prodMk (gs.prodMk ms).contDiffAt snd.contDiff.contDiffAt
+      (by simp : (k:ℕ∞ω) ≤ ∞),ContinuousMultilinearMap.opNorm_prod]
+    apply max_le (raw k (hk.trans hj))
+    apply le_trans _ one
+    cases k with
+    | zero => omega
+    | succ k => cases k with
+      | zero => simpa only [norm_iteratedFDeriv_one,snd.fderiv] using ns
+      | succ k =>
+        have fixed : fderiv ℝ (snd : T → X) = fun _ => snd := funext fun _ => snd.fderiv
+        rw [← norm_iteratedFDeriv_fderiv,fixed,iteratedFDeriv_succ_const,norm_zero]
+        exact zero_le_one
+  have e := ground_composite_jet (registeredJointProfile u v) g x J j hj reg sg
+    (v:=1) one_pos one (fun k hk => tail _ size floor y k (hk.trans hj)) innerB
+  rw [one_pow,one_mul] at e
+  exact e.trans_eq (by ring)
+
+#print axioms registered_joint_compact_tail
+
+end JointAngularPrices
+
 end UniformCore
 
 
