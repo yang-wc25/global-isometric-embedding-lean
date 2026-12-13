@@ -31055,6 +31055,67 @@ private theorem registered_harmonic_gap_gain {W b h gap C : ℝ} {r : ℕ} {m : 
 #print axioms registered_return_depth
 #print axioms registered_harmonic_gap_gain
 
+set_option maxHeartbeats 2800000 in
+/-- Charge the full harmonic return from the one-step prices, including
+the projection drift. The leading constant stays outside the power of h. -/
+theorem ForcingJet.registered_harmonic_high_gain [FiniteDimensional ℝ K]
+    {J L r : ℕ} {d : Pos} {U Z : Set X} {h W b gap κ D₀ : ℝ} {m : ℤ}
+    (depth : L = nativeGridFeedbackDepth n r)
+    (hp : 0 < h) (hs : h ≤ 1) (lo : 1 ≤ m) (hi : m ≤ 4) (positive : 0 < W)
+    (tiny : Real.sqrt W ≤ 1/2) (fit : Real.sqrt W ≤ b) (one : b ≤ 1)
+    (pg : 0 < gap) (nk : 0 ≤ κ) (nd : 0 ≤ D₀)
+    (window : Real.sqrt W/(b*min 1 gap) ≤ D₀*h^(physicalFeedbackGain r))
+    (op : IsOpen U) (sub : Z ⊆ U) (A : X → S →L[ℝ] S) (B : S →L[ℝ] S)
+    (idem : ∀ y ∈ U, ∀ v, A y (A y v) = A y v)
+    (back : S →L[ℝ] K) (basis : Module.Basis I ℝ K)
+    (phase : X → ℂ) (row : X → S →L[ℝ] ℂ)
+    (hom : Fin (L+1) → X → S →L[ℝ] ℂ) (rem : Fin (L+1) → X → K →ₗ[ℝ] ℂ)
+    (fee : Fin (L+1) → I → ℝ) (C Δ P R M₀ : ℝ) (H : Fin (L+1) → ℝ)
+    (first : ∀ y ∈ U, ∀ u, hom 0 y (A y (B u)) =
+      phase y * (row y (A y (B u))/2 + rem 0 y (back u)))
+    (nextStep : ∀ y ∈ U, ∀ i : Fin L, ∀ u, hom i.succ y (A y (B u)) =
+      phase y * (-rem i.castSucc y (back u) + rem i.succ y (back u)))
+    (fixed : ∀ a i, ForcingJet J d U Z (fun y ↦ rem a y (basis i)) (fee a i))
+    (proj : ForcingJet J d U Z A C) (diff : ForcingJet J d U Z (fun y ↦ A y-B) Δ)
+    (small : (2:ℝ)^J*Δ ≤ 1/2) (carrier : ForcingJet J d U Z phase P)
+    (forcing : ForcingJet J d U Z row R) (stress : ∀ i, ForcingJet J d U Z (hom i) (H i)) :
+    let read := fun i ↦ Complex.ofRealCLM.comp (basis.coord i).toContinuousLinearMap
+    let price := fun a => ∑ i, (2:ℝ)^J * (‖read i‖ * (‖back‖ * 2)) * fee a i
+    let g := κ*(registeredHarmonicScale W m/min 1 (2*b)*(1+gap⁻¹))
+    let bill := doubleReturnResidualFee J P M₀ R (∑ i, H i) ((2:ℝ)^J*C)
+    0 ≤ M₀ → (2:ℝ)^J*Δ ≤ g → price 0 ≤ M₀*g →
+    (∀ i : Fin L, price i.succ ≤ price i.castSucc*g) →
+    ∀ v, ForcingJet J d U Z
+      (fun y ↦ phase y * (row y v - row y (A y v)) +
+        2 * (∑ i, hom i y (A y v)) - phase y * row y v)
+      (bill * (κ*(4*D₀))^(L+1) * h^(3:ℝ) * ‖v‖) := by
+  intro read price g bill nm slide start step v
+  have cp := proj.budget.2.1
+  have dp := diff.budget.2.1
+  have pp := carrier.budget.2.1
+  have rp := forcing.budget.2.1
+  have sump : 0 ≤ ∑ i, H i := Finset.sum_nonneg fun i _ => (stress i).budget.2.1
+  have bp : 0 ≤ bill := by
+    dsimp only [bill,doubleReturnResidualFee]
+    positivity
+  have gp : 0 ≤ g := le_trans (mul_nonneg (by positivity) dp) slide
+  have bound : g ≤ κ*(4*D₀)*h^(physicalFeedbackGain r) := by
+    rw [mul_assoc κ]
+    exact mul_le_mul_of_nonneg_left (registered_harmonic_gap_gain lo hi positive tiny fit one pg window) nk
+  have terminal : g^(L+1) ≤ (κ*(4*D₀))^(L+1)*h^(3:ℝ) := by
+    rw [depth]
+    exact (pow_le_pow_left₀ gp bound _).trans (registered_return_depth n r hp hs (by positivity))
+  have last := registered_return_geometric price gp pp rp sump cp dp slide start step
+  have raw := ForcingJet.registered_harmonic_residual op sub A B idem back basis phase row
+    hom rem (fee (Fin.last L)) C Δ P R H L first nextStep (fixed (Fin.last L))
+    proj diff small carrier forcing stress v
+  apply raw.increase
+  apply mul_le_mul_of_nonneg_right _ (norm_nonneg v)
+  rw [mul_assoc bill]
+  exact last.trans (mul_le_mul_of_nonneg_left terminal bp)
+
+#print axioms ForcingJet.registered_harmonic_high_gain
+
 section HarmonicRectangles
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open scoped ContDiff
@@ -41998,6 +42059,359 @@ theorem registered_same_phase_rebalance {site : Site} (T U : FixedGaussianMateri
 #print axioms registered_rebalance_scale
 #print axioms registered_same_phase_rebalance
 
+
+section RegisteredGain
+variable {S₀ : Type} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+
+def registeredGainVelocity (P Q : X → Y) (ξ : StrongDual ℝ X) (d : Pos) (w : X) : X →L[ℝ] Y :=
+  (d:ℝ) • fderiv ℝ P w - ξ.smulRight (Q w)
+
+def registeredGainChart {site : Site} (T : FixedGaussianMaterial site) (w : X) : X :=
+  T.center + (T.width:ℝ) • w
+
+def registeredGainDerivative {site : Site} (T : FixedGaussianMaterial site) (w : X) : X →L[ℝ] Y :=
+  fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) (registeredGainChart T w)
+
+def registeredGainHalf {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (P Q : X → Y) (w : X) : StrongDual ℝ S₀ :=
+  site.σ⁻¹ • integerFeedbackStressRead j (registeredKRead (registeredGainDerivative T w)
+    (registeredGainVelocity P Q T.frequency T.width w))
+
+/-- The negative full row in the original tensor coordinates. The inverse
+consumes half of this row on the moving projection. -/
+def registeredGainRow {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (w : X) : S₀ →L[ℝ] ℂ :=
+  let P := registeredCoreProfile T false
+  let Q := registeredCoreProfile T true
+  (-2:ℝ) • (Complex.ofRealCLM.comp (registeredGainHalf T j P Q w) +
+    Complex.I • Complex.ofRealCLM.comp (registeredGainHalf T j Q (-P) w))
+
+private theorem registered_gain_velocity {site : Site} (T : FixedGaussianMaterial site) (x v : X) :
+    let d := T.width
+    let z := T.center
+    let ξ := T.frequency
+    let w := GaussianPrimary.offset z d x
+    let t := ξ (x-z)/(d:ℝ)^2
+    let P := registeredCoreProfile T false
+    let Q := registeredCoreProfile T true
+    fderiv ℝ T.nativeReal x v =
+      Real.cos t • registeredGainVelocity P Q ξ d w v -
+      Real.sin t • registeredGainVelocity Q (-P) ξ d w v := by
+  intro d z ξ w t P Q
+  have sp : ContDiff ℝ ∞ P :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.cosine_regular)
+  have sq : ContDiff ℝ ∞ Q :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.sine_regular)
+  have factor : gaugeWave P Q ξ d z = (d:ℝ) • T.nativeReal := by
+    funext y
+    rw [Pi.smul_apply,registered_K_rotation T]
+    dsimp only [gaugeWave,GaussianPrimary.phase,P,Q,d,z,ξ]
+    module
+  have eq := (gaugeWaveRead P Q sp sq ξ d z x).2 v
+  have sr : ContDiff ℝ ∞ T.nativeReal := T.spatialSite.local_smooth.1
+  have diff : fderiv ℝ ((d:ℝ) • T.nativeReal) x = (d:ℝ) • fderiv ℝ T.nativeReal x :=
+    ((sr.differentiable (by simp) x).hasFDerivAt.const_smul _).fderiv
+  rw [factor,diff,ContinuousLinearMap.smul_apply] at eq
+  have cancel {a b : Y} (h : (d:ℝ) • a = (d:ℝ) • b) : a = b := by
+    simpa only [inv_smul_smul₀ d.property.ne'] using congrArg (fun v : Y => (d:ℝ)⁻¹ • v) h
+  exact cancel eq
+
+set_option maxHeartbeats 3600000 in
+theorem registered_gain_row_exact {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (x : X) (hx : x ∈ T.chart.target) (u v : X) :
+    let w := GaussianPrimary.offset T.center T.width x
+    let t := T.frequency (x-T.center)/(T.width:ℝ)^2
+    let carrier := Complex.exp (Complex.I * (t:ℂ))
+    let test := j.symm (symmetricSquareProduct X u v)
+    T.spatialSite.sourceProjection site.reference site.σ u v x +
+      (carrier * registeredGainRow T j w test).re = 0 := by
+  intro w t carrier test
+  let P := registeredCoreProfile T false
+  let Q := registeredCoreProfile T true
+  let J := registeredGainDerivative T w
+  let R := registeredGainVelocity P Q T.frequency T.width w
+  let I := registeredGainVelocity Q (-P) T.frequency T.width w
+  have back : registeredGainChart T w = x := by
+    unfold registeredGainChart w GaussianPrimary.offset
+    rw [smul_inv_smul₀ T.width.property.ne',add_comm,sub_add_cancel]
+  have read := (registered_joint_form_data T).2.2 u v hx
+  have idJ : J = fderiv ℝ (site.reference ∘ (T.chart.symm : X → M)) x := by
+    unfold J registeredGainDerivative
+    rw [back]
+  have phys : T.spatialSite.sourceProjection site.reference site.σ u v x =
+      site.σ⁻¹ * (inner ℝ (J u) (fderiv ℝ T.nativeReal x v) +
+        inner ℝ (J v) (fderiv ℝ T.nativeReal x u)) := by
+    rw [idJ]
+    exact read
+  have vel (a : X) : fderiv ℝ T.nativeReal x a = Real.cos t • R a - Real.sin t • I a :=
+    registered_gain_velocity T x a
+  have half (A B : X → Y) :
+      registeredGainHalf T j A B w test = site.σ⁻¹ *
+        ((inner ℝ (J u) (registeredGainVelocity A B T.frequency T.width w v) +
+          inner ℝ (J v) (registeredGainVelocity A B T.frequency T.width w u))/2) := by
+    unfold registeredGainHalf test
+    rw [ContinuousLinearMap.smul_apply,integerFeedbackStressRead_product]
+    rfl
+  have re : carrier.re = Real.cos t := by
+    rw [show carrier = Complex.exp ((t:ℂ)*Complex.I) by unfold carrier; rw [mul_comm]]
+    exact Complex.exp_ofReal_mul_I_re t
+  have im : carrier.im = Real.sin t := by
+    rw [show carrier = Complex.exp ((t:ℂ)*Complex.I) by unfold carrier; rw [mul_comm]]
+    exact Complex.exp_ofReal_mul_I_im t
+  rw [phys,vel,vel]
+  simp only [registeredGainRow,ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.comp_apply,half,Complex.ofRealCLM_apply,Complex.mul_re,Complex.mul_im,
+    re,im,Complex.add_re,Complex.add_im,Complex.real_smul,Complex.ofReal_re,Complex.ofReal_im,
+    Complex.I_re,Complex.I_im,smul_eq_mul,inner_sub_right,real_inner_smul_right]
+  dsimp only [R,I,P,Q]
+  ring
+
+#print axioms registered_gain_row_exact
+
+def registeredGainDomain {site : Site} (T : FixedGaussianMaterial site) : Set X :=
+  registeredGainChart T ⁻¹' T.chart.target
+
+def registeredGainWindow {site : Site} (T : FixedGaussianMaterial site) : Set X :=
+  GaussianPrimary.offset T.center T.width '' T.body
+
+theorem registered_gain_window {site : Site} (T : FixedGaussianMaterial site) :
+    IsOpen (registeredGainDomain T) ∧ IsCompact (registeredGainWindow T) ∧
+      registeredGainWindow T ⊆ registeredGainDomain T ∧
+      ContDiffOn ℝ ∞ (registeredGainDerivative T) (registeredGainDomain T) := by
+  have chart : ContDiff ℝ ∞ (registeredGainChart T) :=
+    contDiff_const.add (contDiff_id.const_smul _)
+  have off : ContDiff ℝ ∞ (GaussianPrimary.offset T.center T.width) :=
+    (contDiff_id.sub contDiff_const).const_smul _
+  have sf : ContDiffOn ℝ ∞ (site.reference ∘ (T.chart.symm : X → M)) T.chart.target :=
+    (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas T.spatialSite.maximal)).contDiffOn
+  refine ⟨T.chart.open_target.preimage chart.continuous,
+    (primaryCutoffBody_compact T.cutoff T.compact T.center T.width).image off.continuous,?_,
+    (sf.fderiv_of_isOpen T.chart.open_target (m:=∞) (by simp)).comp chart.contDiffOn (fun _ h => h)⟩
+  rintro _ ⟨x,hx,rfl⟩
+  change T.center + (T.width:ℝ) • ((T.width:ℝ)⁻¹ • (x-T.center)) ∈ T.chart.target
+  rw [smul_inv_smul₀ T.width.property.ne',add_comm,sub_add_cancel]
+  exact T.target hx
+
+theorem registered_gain_off {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (w : X) (hw : w ∉ registeredGainWindow T) :
+    registeredGainRow T j w = 0 := by
+  have off : w ∉ tsupport T.cutoff := fun h => hw
+    ⟨T.center+(T.width:ℝ) • w,⟨w,h,rfl⟩,GaussianPrimary.offset_centered T.width.property.ne' _ _⟩
+  have gone (i : Bool) : registeredCoreProfile T i =ᶠ[𝓝 w] 0 := by
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp off] with y hy
+    change T.cutoff y = 0 at hy
+    cases i <;> simp [registeredCoreProfile,FixedGaussianMaterial.realShape,
+      FixedGaussianMaterial.imagShape,hy]
+  have vanish (P Q : X → Y) (p : P =ᶠ[𝓝 w] 0) (q : Q w = 0) :
+      registeredGainHalf T j P Q w = 0 := by
+    have dp : fderiv ℝ P w = 0 := by simpa using (p.fderiv (𝕜:=ℝ)).eq_of_nhds
+    have zero : registeredGainVelocity P Q T.frequency T.width w = 0 := by
+      ext v : 1
+      simp [registeredGainVelocity,dp,q]
+    simp [registeredGainHalf,zero]
+  have r := vanish _ (registeredCoreProfile T true) (gone false) (gone true).eq_of_nhds
+  have i := vanish _ (-registeredCoreProfile T false) (gone true)
+    (by rw [Pi.neg_apply,(gone false).eq_of_nhds,Pi.zero_apply,neg_zero])
+  simp [registeredGainRow,r,i]
+
+def registeredGainLift (i : Bool) :
+    StrongDual ℝ S₀ →L[ℝ] (S₀ →L[ℝ] ℂ) :=
+  (ContinuousLinearMap.compL ℝ S₀ ℝ ℂ)
+    (if i then Complex.I • Complex.ofRealCLM else Complex.ofRealCLM)
+
+def registeredGainPrice {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) : ℝ :=
+  let A := registeredTransitionShape T N
+  let G := registeredWindowCost N ⟨1,one_pos⟩ (registeredGainWindow T) (registeredGainDerivative T)
+  let L := ContinuousLinearMap.smulRightL ℝ X Y T.frequency
+  let V := |(T.width:ℝ)|*A + ‖L‖*A
+  let H := |site.σ⁻¹|*(‖integerFeedbackStressRead j‖*(2^N*G*V))
+  |(-2:ℝ)|*(‖registeredGainLift (S₀:=S₀) false‖*H + ‖registeredGainLift (S₀:=S₀) true‖*H)
+
+set_option maxHeartbeats 4200000 in
+theorem registered_gain_row_jet {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) :
+    ForcingJet N ⟨1,one_pos⟩ (registeredGainDomain T) (registeredGainWindow T)
+      (registeredGainRow T j) (registeredGainPrice T j N) := by
+  let U := registeredGainDomain T
+  let Z := registeredGainWindow T
+  let ell : Pos := ⟨1,one_pos⟩
+  let P := registeredCoreProfile T false
+  let Q := registeredCoreProfile T true
+  let A := registeredTransitionShape T N
+  obtain ⟨op,compact,sub,sd⟩ := registered_gain_window T
+  have sp : ContDiff ℝ ∞ P :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.cosine_regular)
+  have sq : ContDiff ℝ ∞ Q :=
+    GaussianPrimary.envelope_smooth.smul (T.regular.smul T.sine_regular)
+  have p : ForcingJet (N+1) ell U Z P A := registered_trim_jet
+    ((registered_window_jet (N+1) ell Z univ P compact isOpen_univ (subset_univ _) sp.contDiffOn).1.increase
+      (le_max_left _ (registeredWindowCost (N+1) ell Z Q))) (subset_univ U) (Subset.refl Z)
+  have q : ForcingJet (N+1) ell U Z Q A := registered_trim_jet
+    ((registered_window_jet (N+1) ell Z univ Q compact isOpen_univ (subset_univ _) sq.contDiffOn).1.increase
+      (le_max_right (registeredWindowCost (N+1) ell Z P) _)) (subset_univ U) (Subset.refl Z)
+  have g := (registered_window_jet N ell Z U _ compact op sub sd).1
+  let L := ContinuousLinearMap.smulRightL ℝ X Y T.frequency
+  have half {R I : X → Y} (r : ForcingJet (N+1) ell U Z R A)
+      (i : ForcingJet (N+1) ell U Z I A) :
+      ForcingJet N ell U Z (registeredGainHalf T j R I)
+        (|site.σ⁻¹|*(‖integerFeedbackStressRead j‖*(2^N*
+          registeredWindowCost N ell Z (registeredGainDerivative T)*(|(T.width:ℝ)|*A + ‖L‖*A)))) := by
+    have dr : ForcingJet N ell U Z (fderiv ℝ R) A := by
+      apply ForcingJet.derivative op r.smooth r.budget.2.1
+      intro k hk w hw
+      simpa [ell] using r.budget.2.2 (k+1) (Nat.succ_le_succ hk) w hw
+    have v := ForcingJet.sub op sub (ForcingJet.scale op sub (T.width:ℝ) dr)
+      (ForcingJet.linear op sub L (registered_lower_jet i))
+    exact ForcingJet.scale op sub site.σ⁻¹ (ForcingJet.linear op sub (integerFeedbackStressRead j)
+      (ForcingJet.bilinear op sub registeredKRead registered_K_norm g v))
+  exact ForcingJet.scale op sub (-2:ℝ) (ForcingJet.add op sub
+    (ForcingJet.linear op sub (registeredGainLift false) (half p q))
+    (ForcingJet.linear op sub (registeredGainLift true) (half q (ForcingJet.neg op sub p))))
+
+#print axioms registered_gain_window
+#print axioms registered_gain_off
+#print axioms registered_gain_row_jet
+
+variable {K₀ I₀ : Type} [NormedAddCommGroup K₀] [NormedSpace ℝ K₀]
+  [FiniteDimensional ℝ K₀] [Fintype I₀]
+
+private theorem registered_gain_fixed {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (A : X → S₀ →L[ℝ] S₀)
+    {U : Set X} (op : IsOpen U) (sub : registeredGainWindow T ⊆ U)
+    (inside : U ⊆ registeredGainDomain T) (smooth : ContDiffOn ℝ ∞ A U) (q : S₀) (N : ℕ) :
+    let Z := registeredGainWindow T
+    let ell : Pos := ⟨1,one_pos⟩
+    let G := registeredWindowCost N ell Z A
+    ForcingJet N ell U Z (fun y => (-1/2:ℝ) • registeredGainRow T j y (A y q))
+      (|(-1/2:ℝ)|*(2^N*registeredGainPrice T j N*(‖q‖*G))) := by
+  intro Z ell G
+  have compact := (registered_gain_window T).2.1
+  have proj := (registered_window_jet N ell Z U A compact op sub smooth).1
+  let ev : (S₀ →L[ℝ] S₀) →L[ℝ] S₀ := ContinuousLinearMap.apply ℝ S₀ q
+  have short : ‖ev‖ ≤ ‖q‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun L => (L.le_opNorm _).trans_eq (mul_comm _ _))
+  have test := (ForcingJet.linear op sub ev proj).increase (mul_le_mul_of_nonneg_right short proj.budget.2.1)
+  exact ForcingJet.scale op sub (-1/2:ℝ) (ForcingJet.bilinear op sub
+    (ContinuousLinearMap.id ℝ (S₀ →L[ℝ] ℂ)) ContinuousLinearMap.norm_id_le
+    (registered_trim_jet (registered_gain_row_jet T j N) inside (Subset.refl Z)) test)
+
+set_option maxHeartbeats 4800000 in
+/-- Initial Schwartz input for the same two harmonic slots. The moving
+projection is taken before the two tests. Both price indices are
+chosen after the field, so the same field serves every grade. -/
+theorem registered_gain_first_input {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (A : X → S₀ →L[ℝ] S₀)
+    {U : Set X} (op : IsOpen U) (sub : registeredGainWindow T ⊆ U)
+    (inside : U ⊆ registeredGainDomain T) (smooth : ContDiffOn ℝ ∞ A U)
+    (incl : K₀ →L[ℝ] S₀) (basis : Module.Basis I₀ ℝ K₀) (tests : Fin 2 → K₀) :
+    let Z := registeredGainWindow T
+    let ell : Pos := ⟨1,one_pos⟩
+    let R := max 1 (registeredWindowCost 0 ell Z (id : X → X))
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ K₀ ℂ (basis.coord i).toContinuousLinearMap
+    let evaluate := fun i => ContinuousLinearMap.apply ℝ ℂ (tests i)
+    let re := (ContinuousLinearMap.compL ℝ K₀ ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K₀ ℂ ℝ) Complex.imCLM
+    ∃ F : SchwartzMap X (K₀ →L[ℝ] ℂ),
+      let input := fun i => SchwartzMap.postcompCLM (evaluate i) F
+      let r := SchwartzMap.postcompCLM re F
+      let s := SchwartzMap.postcompCLM im F
+      tsupport (F : X → K₀ →L[ℝ] ℂ) ⊆ Z ∧
+      (∀ y ∈ U, ∀ q, F y q = registeredGainRow T j y (A y (incl q))/2) ∧
+      (∀ i y, input i y = (r y (tests i) : ℂ) + Complex.I * (s y (tests i) : ℂ)) ∧
+      (∀ χ : X → ℝ, (∀ y ∈ Z, χ y = 1) → ∀ y ∈ U, ∀ q,
+        (χ y : ℂ) * ((r y q : ℂ) + Complex.I * (s y q : ℂ)) =
+          registeredGainRow T j y (A y (incl q))/2) ∧
+      ∀ ids : Finset (ℕ × ℕ),
+        let N := ids.sup Prod.snd
+        let G := registeredWindowCost N ell Z A
+        let fee := fun i => R^(ids.sup Prod.fst) *
+          (|(-1/2:ℝ)|*(2^N*registeredGainPrice T j N*(‖incl (basis i)‖*G)))
+        let price := ∑ i, ‖attach i‖ * fee i
+        (∀ i, (ids.sup (schwartzSeminormFamily ℂ X ℂ)) (input i) ≤ ‖evaluate i‖ * price) ∧
+        (ids.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ K₀))) r ≤ ‖re‖ * price ∧
+        (ids.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ K₀))) s ≤ ‖im‖ * price := by
+  classical
+  intro Z ell R attach evaluate re im
+  have compact := (registered_gain_window T).2.1
+  let rem := fun y => ((-1/2:ℝ) • ((registeredGainRow T j y).comp ((A y).comp incl))).toLinearMap
+  have bill (i : I₀) (N : ℕ) : ForcingJet N ell U Z (fun y => rem y (basis i))
+      (|(-1/2:ℝ)|*(2^N*registeredGainPrice T j N*
+        (‖incl (basis i)‖*registeredWindowCost N ell Z A))) :=
+    registered_gain_fixed T j A op sub inside smooth (incl (basis i)) N
+  have zero (y : X) (_ : y ∈ U) (hy : y ∉ Z) (i : I₀) : rem y (basis i) = 0 := by
+    change (-1/2:ℝ) • registeredGainRow T j y (A y (incl (basis i))) = 0
+    rw [registered_gain_off T j y hy]
+    simp
+  obtain ⟨F,supp,read,link,gate,prices⟩ := registered_harmonic_next_input op compact sub
+    basis tests rem (fun i => (bill i 0).smooth) zero
+  have half (y : X) (q : K₀) : -rem y q = registeredGainRow T j y (A y (incl q))/2 := by
+    change -((-1/2:ℝ) • registeredGainRow T j y (A y (incl q))) = _
+    rw [Complex.real_smul]
+    push_cast
+    ring
+  refine ⟨F,?_⟩
+  intro input r s
+  refine ⟨supp,fun y hy q => (read y hy q).trans (half y q),link,
+    fun χ hχ y hy q => (gate χ hχ y hy q).trans (half y q),?_⟩
+  intro ids N G fee price
+  have one : 1 ≤ R := le_max_left _ _
+  have nn := zero_le_one.trans one
+  apply prices ids fee (fun i => mul_nonneg (pow_nonneg nn _) (bill i N).budget.2.1)
+  intro i k l h y hy
+  have hl : l ≤ N := Finset.le_sup (f:=Prod.snd) h
+  have hk : k ≤ ids.sup Prod.fst := Finset.le_sup (f:=Prod.fst) h
+  have jet := (bill i N).budget.2.2 l hl y hy
+  change (1:ℝ)^l * _ ≤ _ at jet
+  rw [one_pow,one_mul] at jet
+  have coord := (registered_window_jet 0 ell Z univ (id : X → X) compact isOpen_univ
+    (subset_univ _) contDiff_id.contDiffOn).1.budget.2.2 0 le_rfl y hy
+  have radius : ‖y‖ ≤ R := by
+    apply le_max_of_le_right
+    simpa only [norm_iteratedFDeriv_zero,pow_zero,one_mul,id_eq] using coord
+  exact mul_le_mul ((pow_le_pow_left₀ (norm_nonneg _) radius k).trans
+    (pow_le_pow_right₀ one hk)) jet (norm_nonneg _) (pow_nonneg nn _)
+
+#print axioms registered_gain_first_input
+
+/-- Test the finite harmonic feedback on the actual strain, without any
+initial projection error left over. Only the last kernel error and the
+truncated change of projection survive. -/
+theorem registered_gain_feedback {site : Site} (T : FixedGaussianMaterial site)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X) (x : X) (hx : x ∈ T.chart.target) (u v : X)
+    (A : X → S₀ →L[ℝ] S₀) (incl : K₀ →L[ℝ] S₀) (back : S₀ →L[ℝ] K₀)
+    (F : SchwartzMap X (K₀ →L[ℝ] ℂ))
+    {U : Set X} (hit : GaussianPrimary.offset T.center T.width x ∈ U)
+    (input : ∀ y ∈ U, ∀ q, F y q = registeredGainRow T j y (A y (incl q))/2)
+    {N : ℕ} (hom : Fin (N+1) → S₀ →L[ℝ] ℂ) (rem : Fin (N+1) → K₀ →ₗ[ℝ] ℂ) (depth : ℕ) :
+    let w := GaussianPrimary.offset T.center T.width x
+    let t := T.frequency (x-T.center)/(T.width:ℝ)^2
+    let carrier := Complex.exp (Complex.I * (t:ℂ))
+    let test := j.symm (symmetricSquareProduct X u v)
+    let row := registeredGainRow T j w
+    let B := incl.comp back
+    let H := A w
+    let q := registeredProjectionSeries (H-B) test depth
+    let drift := -(H ((⇑(H-B))^[depth+1] test))
+    (∀ a, H (H a) = H a) →
+    (∀ a, hom 0 (H (B a)) = carrier * (F w (back a) + rem 0 (back a))) →
+    (∀ i : Fin N, ∀ a, hom i.succ (H (B a)) =
+      carrier * (-rem i.castSucc (back a) + rem i.succ (back a))) →
+    T.spatialSite.sourceProjection site.reference site.σ u v x +
+        (carrier * (row test - row (H test)) + 2 * (∑ i, hom i (H test))).re =
+      (2*carrier*rem (Fin.last N) (back q) + carrier*row drift - 2*((∑ i, hom i) drift)).re := by
+  intro w t carrier test row B H q drift idem first nextStep
+  have start (a : S₀) : hom 0 (H (B a)) = carrier * (row (H (B a))/2 + rem 0 (back a)) := by
+    rw [first,input w hit] <;> rfl
+  have sum := registered_harmonic_feedback H B idem back carrier row hom rem start nextStep test depth
+  have paid : T.spatialSite.sourceProjection site.reference site.σ u v x +
+      (carrier * row test).re = 0 := registered_gain_row_exact T j x hx u v
+  rw [← sum,Complex.sub_re]
+  linarith only [paid]
+
+#print axioms registered_gain_feedback
+
+end RegisteredGain
 
 end GaugeDiagonal
 
