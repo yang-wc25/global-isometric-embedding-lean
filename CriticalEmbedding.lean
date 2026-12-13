@@ -29197,7 +29197,9 @@ open GlobalEmbedding.Continuation
 
 /-- Local formula of one quadrature, retained before the covector solver
 forgets the physical representative. -/
-def registeredSlotVector (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model)
+def registeredSlotVector
+    {Vg : Type*} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+    (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model)
     (met : Vg ≃L[ℝ] StrongDual ℝ Vg) (μ : ℝ) (G : Model → Target)
     (frame : Model → CriticalEmbedding.E qFrame →L[ℝ] Target)
     (strength : Model → CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame)
@@ -29208,7 +29210,9 @@ def registeredSlotVector (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model)
     frame x (strength x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E qFrame)).symm coeff))
 
 /-- Both equalities refer to the fields chosen by the ordinary solve. -/
-def RegisteredSlotRepresentatives (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model)
+def RegisteredSlotRepresentatives
+    {Vg : Type*} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+    (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model)
     (met : Vg ≃L[ℝ] StrongDual ℝ Vg) (μ : ℝ) (G : Model → Target)
     (frame : Model → CriticalEmbedding.E qFrame →L[ℝ] Target)
     (strength : Model → CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame)
@@ -29221,6 +29225,36 @@ def RegisteredSlotRepresentatives (stress : Vg ≃ₗ[ℝ] SymmetricSquare Model
   EqOn (V ∘ (chart.symm : Model → M))
     (registeredSlotVector stress met μ G frame strength (fun x ↦ χ x • (cov x).2)
       (fun x ↦ (carrier x).im • T₁ x + (carrier x).re • T₂ x)) Ω
+
+/-- Once the carrier, both folded rows and both cut covectors are
+fixed, the two compactly placed fields are determined globally.
+This lets the error estimate and the velocity estimate use the same
+actual fields even when the placement proofs are independent. -/
+theorem RegisteredSlotRepresentatives.unique_fields
+    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {stress : S ≃ₗ[ℝ] SymmetricSquare Model} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {μ : ℝ} {G : Model → Target}
+    {frame : Model → CriticalEmbedding.E qFrame →L[ℝ] Target}
+    {strength : Model → CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame}
+    {e : OpenPartialHomeomorph M Model} {Ω : Set Model}
+    {χ : Model → ℝ} {cov : Model → Model × Model} {carrier : Model → ℂ}
+    {T₁ T₂ : Model → StrongDual ℝ S} {U V U' V' : M → Target}
+    (first : RegisteredSlotRepresentatives stress met μ G frame strength e Ω χ cov carrier T₁ T₂ U V)
+    (second : RegisteredSlotRepresentatives stress met μ G frame strength e Ω χ cov carrier T₁ T₂ U' V')
+    (l : tsupport U ⊆ e.symm '' Ω) (r : tsupport V ⊆ e.symm '' Ω)
+    (l' : tsupport U' ⊆ e.symm '' Ω) (r' : tsupport V' ⊆ e.symm '' Ω) :
+    U = U' ∧ V = V' := by
+  have read (f g : M → Target) (hf : tsupport f ⊆ e.symm '' Ω)
+      (hg : tsupport g ⊆ e.symm '' Ω) (eq : EqOn (f ∘ e.symm) (g ∘ e.symm) Ω) : f = g := by
+    funext p
+    by_cases hp : p ∈ e.symm '' Ω
+    · obtain ⟨z,hz,rfl⟩ := hp
+      exact eq hz
+    · exact (image_eq_zero_of_notMem_tsupport (fun h => hp (hf h))).trans
+        (image_eq_zero_of_notMem_tsupport (fun h => hp (hg h))).symm
+  exact ⟨read U U' l l' (first.1.trans second.1.symm),read V V' r r' (first.2.trans second.2.symm)⟩
+
+#print axioms RegisteredSlotRepresentatives.unique_fields
 
 private theorem registeredSlotCovectors_smooth (c : Model) (d : ℝ)
     (β : Fin 2 → StrongDual ℝ Model) (carrier : Model → ℂ) (A B : SchwartzMap Model ℂ)
@@ -80007,6 +80041,9 @@ theorem exists_registered_rotating_fields
       (∀ x ∈ Z, ‖B x‖ ≤ B₀) →
       ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
         tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
+        CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegisteredSlotRepresentatives j met μ G frame strength e Ω χ
+          (fun x => (r x • C x + (-s x) • «D» x,s x • C x + r x • «D» x))
+          carrier T₁ T₂ P.realField P.imagField ∧
         (∀ x ∈ Ω, ∀ u v : X, let t := j.symm (symmetricSquareProduct X u v)
           let k := metricKernelProjection met (B x) t
           let strain := fun f ↦ quarticPacketComponent e u v (linearStrain (I := IM) μ F f) x
@@ -80069,9 +80106,23 @@ theorem exists_registered_rotating_fields
     (fun z ↦ homogeneousStress j G (fun y ↦ χ y • first y) z - (1/2:ℝ) • realRow z) at localU
   change ∀ x ∈ Ω, V ∘ (e.symm : X → M) =ᶠ[𝓝 x] lift (fun z ↦ χ z • second z)
     (fun z ↦ homogeneousStress j G (fun y ↦ χ y • second y) z - (1/2:ℝ) • imagRow z) at localV
+  have reps : CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegisteredSlotRepresentatives j met μ G frame strength e Ω χ
+      (fun x => (first x,second x)) carrier T₁ T₂ U V := by
+    constructor
+    · intro x hx
+      change U (e.symm x) = CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.registeredSlotVector j met μ G frame strength
+        (fun z => χ z • first z) (fun z => r z • T₁ z - s z • T₂ z) x
+      have eq : (fun z => r z • T₁ z - s z • T₂ z) = realRow := by
+        funext z
+        dsimp only [realRow]
+        module
+      rw [eq]
+      exact (localU x hx).self_of_nhds
+    · intro x hx
+      exact (localV x hx).self_of_nhds
   rw [f] at ru localU
   rw [h] at rv localV
-  refine ⟨⟨U,V,su⟩,sv,ku,kv,?_,?_⟩
+  refine ⟨⟨U,V,su⟩,sv,ku,kv,reps,?_,?_⟩
   · intro x hx u v t k strain
     dsimp only [strain]
     rw [ru x hx u v,rv x hx u v]
@@ -81136,7 +81187,7 @@ theorem exists_registered_rotating_home
     u₁ u₂ a₁ a₂ (ForcingJet.const (1:ℝ)) carrier
   have sc : ContDiffOn ℝ ∞ C Ω := by simpa only [one_smul] using uncut.1.smooth
   have sd : ContDiffOn ℝ ∞ D₁ Ω := by simpa only [one_smul] using uncut.2.1.smooth
-  obtain ⟨P,smooth,left,right,strain,velocity⟩ := buy site.reference site.smooth e
+  obtain ⟨P,smooth,left,right,_,strain,velocity⟩ := buy site.reference site.smooth e
     mat.localPhase.smoothChart μ nz m φ wave (wave l) pos fast χ C D₁ T.1 T.2 frame strength
     Ω mat.body K b hb op sub target compact (buffer.trans sub) cutoff input.2.2.1 cut.smooth sc sd
     (fun k hk ↦ (phase k hk).1) input.1 input.2.1 (geo.lower (Nat.le_succ _)) zero
@@ -81260,6 +81311,8 @@ theorem exists_registered_rotating_window
     let H₂ := homogeneousStress j G (fun z ↦ χ z • (pair z).2)
     ∃ P : QuarticModeField n M, ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
       tsupport P.realField ⊆ e.symm '' K ∧ tsupport P.imagField ⊆ e.symm '' K ∧
+      CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.RegisteredSlotRepresentatives j met μ G frame strength e Ω χ
+        pair carrier T.1 T.2 P.realField P.imagField ∧
       (∀ z ∈ Ω, ∀ a b : X, let s := j.symm (symmetricSquareProduct X a b)
         let k := metricKernelProjection met (B z) s
         let strain := fun f ↦ quarticPacketComponent e a b (linearStrain (I := IM) μ site.reference f) z
@@ -81319,12 +81372,16 @@ theorem exists_registered_rotating_window
     u₁ u₂ a₁ a₂ (ForcingJet.const (1:ℝ)) carrier
   have sc : ContDiffOn ℝ ∞ C Ω := by simpa only [one_smul] using uncut.1.smooth
   have sd : ContDiffOn ℝ ∞ D₁ Ω := by simpa only [one_smul] using uncut.2.1.smooth
-  obtain ⟨P,smooth,left,right,strain,velocity⟩ := buy site.reference site.smooth e
+  obtain ⟨P,smooth,left,right,reps,strain,velocity⟩ := buy site.reference site.smooth e
     (nativeChart_mem_maximalAtlas (site.atlas.smoothChart src) _ _) μ nz m φ wave (wave l) pos fast χ C D₁ T.1 T.2 frame strength
     Ω Z K b hb op sub target compact buffer cutoff input.2.2.1 cut.smooth sc sd
     (fun k hk ↦ (phase k hk).1) input.1 input.2.1 (geo.lower (Nat.le_succ _)) zero
   have paid := registered_ordinary_profile_slow (d:=v) op sub le_rfl center β u₁ u₂ a₁ a₂ cut carrier
-  refine ⟨P,smooth,left,right,?_,?_⟩
+  refine ⟨P,smooth,left,right,?_,?_,?_⟩
+  · have pairEq : pair = fun z => ((carrier z).re • C z + (-(carrier z).im) • D₁ z,
+        (carrier z).im • C z + (carrier z).re • D₁ z) := funext paid.2.2
+    rw [pairEq]
+    exact reps
   · have eq₁ : (fun z ↦ χ z • (pair z).1) =
         (fun z ↦ (carrier z).re • c z + (-(carrier z).im) • d z) := by
       funext z
