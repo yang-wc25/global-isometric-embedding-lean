@@ -1,0 +1,13 @@
+diff --git a/CriticalEmbedding/Feedback/RegisteredTickets.lean b/CriticalEmbedding/Feedback/RegisteredTickets.lean
+index 2aa8acebf30afe247040eecb0263f2ecd233c8ac..3facd47d3fc6f5c30bfa9d32a2d1f5e0ee8f4e80 100644
+--- a/CriticalEmbedding/Feedback/RegisteredTickets.lean
++++ b/CriticalEmbedding/Feedback/RegisteredTickets.lean
+@@ -637,7 +637,7 @@ theorem registered_actual_ticket_window [DecidableEq L]
+     src cover receipt smallBody
+   let lay := Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),Fin 1×Fin slots
+   have numberEq (a : Node) : number a = Fintype.equivFin lay
+-      ⟨⟨a.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.1 (step t)) a.1⟩,0,a.2⟩ := rfl
++      ⟨⟨a.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.1 (step t)) a.2.1⟩,0,a.2.2⟩ := rfl
+   have read (a : Node) :
+       let j := a.1
+       let P := (Rᵣ j.val).packet
