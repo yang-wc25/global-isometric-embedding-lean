@@ -1,4 +1,6 @@
-import CriticalEmbedding.Coefficients.NativePrepaidShapeElection
+import CriticalEmbedding.Coefficients.NativeMeasuredShapeJet
+import CriticalEmbedding.Coefficients.NativeTwoColumnSchedule
+import CriticalEmbedding.Coefficients.NativeRegisteredCorrectionEntrance
 
 /-! The elected measured room controls the actual strength-weighted
 columns, their first derivatives, and the entire terminal shape jet. -/
