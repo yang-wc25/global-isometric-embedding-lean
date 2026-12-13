@@ -1,6 +1,8 @@
-name: Lean 4.35 Native Build Worker (Issue #217)
+name: Lean 4.35 Native Build Worker (queue 592, acceptance 217)
 
 on:
+  issues:
+    types: [edited]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -21,7 +23,7 @@ on:
         required: false
         default: "false"
       comment_id:
-        description: "Optional Issue #217 comment id to reply to"
+        description: "Optional queue comment id to reply to"
         required: false
         default: "0"
 
@@ -34,7 +36,10 @@ jobs:
   route:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.issue.number == 217 &&
+      (github.event_name == 'issues' && github.event.issue.number == 217 &&
+       github.event.sender.id == github.event.repository.owner.id &&
+       contains(github.event.issue.body, '/lean-final ')) ||
+      (github.event_name == 'issue_comment' && github.event.issue.number == 592 &&
        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
        !contains(github.event.comment.body, 'Native Build Receipt') &&
        (contains(github.event.comment.body, '/gh-build') ||
@@ -80,7 +85,7 @@ jobs:
     needs: route
     if: needs.route.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: ${{ github.event_name == 'issues' && 240 || 55 }}
     steps:
       - name: Free runner disk space (~25 GB)
         run: |
@@ -178,7 +183,7 @@ jobs:
       - name: Fetch target commit and execute native Lean 4.35 build + publish receipt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_BUDGET_SEC: "2700"
+          GH_BUDGET_SEC: ${{ github.event_name == 'issues' && '12600' || '2700' }}
         working-directory: /content/repo
         run: |
           SHA="${{ needs.route.outputs.commit_sha }}"
