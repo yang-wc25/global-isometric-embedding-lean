@@ -234,6 +234,10 @@ def movingUnitStressMarks (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ �
   {y | stressMetricForm g y.val.2.1.proj y.val.2.1.snd y.val.2.1.snd=1}
 
 section MaterialPatchProofs
+
+-- Keep the unused-variable check from traversing the full shared
+-- kernel chart once per section parameter.
+set_option linter.unusedSectionVars false
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -283,6 +287,10 @@ private theorem MaterialKernelPatch.markTensorEquiv_zero
 
 -- Read a packed tensor in the total space, so comparing fibers never
 -- requires reducing an entire moving mark under the zero instance.
+-- It suffices to unpack the moving and fixed marks. Both sides
+-- already contain the same tensor equivalence on the same fiber.
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+set_option backward.isDefEq.respectTransparency true
 local notation "UnitTensor" => TotalSpace (SymmetricSquare Model) (fun u : M => Old u)
 
 set_option maxHeartbeats 620000 in
@@ -291,7 +299,8 @@ private theorem MaterialKernelPatch.moving_tensor_at
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (t : P.rawSource) (v : Coords q a ha imm) :
     (P.movingStressMarkMap b q a ha imm (t,v)).val.2.1 =
       TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val.2).1
-        (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v).val := rfl
+        (P.markTensorEquiv b q a ha t.val.1 t.val.2 t.property imm v).val := by
+  rfl
 
 set_option maxHeartbeats 620000 in
 private theorem MaterialKernelPatch.fixed_tensor_at
@@ -300,7 +309,8 @@ private theorem MaterialKernelPatch.fixed_tensor_at
     (t : {x : ChartSpace // (q,x)∈P.rawSource}) (v : Coords q a ha imm) :
     (P.originalStressMarkMap b q a ha imm (t,v)).val.1 =
       TotalSpace.mk' (SymmetricSquare Model) (E:=fun u : M => Old u) (NativeAt t.val).1
-        (P.markTensorEquiv b q a ha q t.val t.property imm v).val := rfl
+        (P.markTensorEquiv b q a ha q t.val t.property imm v).val := by
+  rfl
 
 set_option maxHeartbeats 620000 in
 /-- The zero numerical coefficient gives the zero tensor at this
