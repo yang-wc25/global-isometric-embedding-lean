@@ -171,6 +171,98 @@ private theorem center_observation_eq {X Y Z V W : Type*} [Zero W]
   exact active.trans (congrArg read (full.trans
     (congr (congr (congrArg assemble hx) hy) hz)))
 
+set_option maxHeartbeats 1000000 in
+private theorem MaterialKernelPatch.gaussian_center_tensor
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (Q : (AtCompression q a ha imm).ker) :
+    let enc := cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker
+    let s := MarkAt q a
+    let hs := P.within_support (materialRawDecode (n := n) q,a) ha
+    P.gaussianLeftTensor b q a ha imm q a ha (enc Q) = P.heldTensor b s hs Q.val := by
+  intro enc s hs
+  let move := P.varyingStressEquiv b q a ha q a ha imm
+  have back : move (enc.symm (enc Q)) = Q :=
+    (congrArg move (enc.symm_apply_apply Q)).trans (P.varyingStressEquiv_self b q a ha imm Q)
+  exact (P.gaussianLeftTensor_eq_heldTensor b q a ha imm q a ha (enc Q)).trans
+    (congrArg (fun w : (AtCompression q a ha imm).ker => P.heldTensor b s hs w.val) back)
+
+set_option maxHeartbeats 1200000 in
+set_option synthInstance.maxHeartbeats 80000 in
+private theorem MaterialKernelPatch.gaussian_center_polar
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (onto : Surjective (AtCompression q a ha imm)) (gonto : Surjective (Hold (sprayMark ord (μ a))))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (ξ η : Cov) (e : Fin h → ℝ) :
+    let s := MarkAt q a
+    let hs := P.within_support (materialRawDecode (n := n) q,a) ha
+    let cot := P.cotangentReindex s hs
+    let x := (μ a).1.1
+    let A := materialMarkColumn (f := f) ord radius B (μ a)
+    let rows := packetStratumRows names (basis a) (nativeOriginalHeldOperator (I:=IM)
+      (M:=M) (n:=n) (pos:=pos) (Nmin:=Nmin) (lo:=lo) (hi:=hi) (code:=code)
+      «D» raw z m ρ θ d ds δ C ε (sprayMark ord (μ a)))
+      (originalFourierResidual «D» raw z sf ds x (fun l => (A q l).toLinearMap) (μ a).2)
+    (∀ t, ∑ j, e j*rows t j=packetPolarRow (n := n) (M := M) x (cot ξ) (cot η) t) →
+      P.gaussianNormalRead q a ha names (basis a) ξ η = e := by
+  intro s hs cot x A rows polar
+  exact P.gaussianNormalRead_unique b width spray q a ha imm onto gonto
+    names (basis a) ξ η e polar
+
+-- Work with one fixed coordinate triple before introducing the signed family.
+set_option maxHeartbeats 1700000 in
+set_option synthInstance.maxHeartbeats 100000 in
+private theorem MaterialKernelPatch.gaussian_center_reading
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (coords : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    {U : Set (Zmark (AtCompression q a ha imm))}
+    (u : Gamma → Zmark (AtCompression q a ha imm) → Cov)
+    (right : Gamma → Zmark (AtCompression q a ha imm) → Fin 2 → Cov)
+    (left : Gamma → Zmark (AtCompression q a ha imm) → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
+    (fixed : P.fixedValueGroupData U u right left)
+    (p : Parameter) (hp : (p,a)∈P.rawSource)
+    (same : ∀ j, materialPairRead z (f:=f) ord radius B (μ a) p j 0 =
+      materialPairRead z (f:=f) ord radius B (μ a) q j 0)
+    (t : CubicKernelCoordinates (AtCompression q a ha imm).ker) (i : Gamma)
+    (tensorAt : Fin 96 → Old (μ a).1.1) (rgt : Fin 2 → Cov) (normalAt : Fin 2 → Fin h → ℝ) :
+    let c₀ := ((q,a),t)
+    let s := MarkAt q a
+    let hs := P.within_support (materialRawDecode (n := n) q,a) ha
+    let cot := P.cotangentReindex s hs
+    let A := materialMarkColumn (f := f) ord radius B (μ a)
+    let x := (μ a).1.1
+    let pos := fun ν => positionColumns (coords a) (fun j =>
+      originalStressTangent x (tensorAt j) (cot (rgt ν)))
+    let fast := fun σ => covectorColumns (coords a) (fun j =>
+      physicalFastCovector «D» raw z sf d ds δ C code x (tensorAt j) (μ a).2 (A p)
+        names (basis a) (normalAt σ))
+    (fun j => P.gaussianLeftTensor b q a ha imm q a ha (left i c₀ j)) = tensorAt →
+    right i c₀ = rgt →
+    (fun σ => P.gaussianNormalRead q a ha names (basis a) (u i c₀) (right i c₀ σ)) = normalAt →
+    P.continuedGaussianTarget b q a ha imm names basis coords u right left ((p,a),t) i =
+      physicalCubicTarget (columnsOfRealImag (pos 0) (pos 1)) (columnsOfRealImag (fast 0) (fast 1)) := by
+  intro c₀ s hs cot A x pos fast tensor rightEq normal
+  have full := P.movingGaussianMatrices_fixed b width spray q a ha imm names basis coords
+    (U := U) u right left fixed p hp same t i
+  let cp := ((p,a),t)
+  let actual (h' : (p,a)∈P.rawSource) :=
+    P.movingGaussianMatrices b q a ha imm names basis coords p a h'
+      (u i cp) (right i cp) (left i cp)
+  let assemble (T : Fin 96 → Old (μ a).1.1)
+      (R : Fin 2 → Cov) (E' : Fin 2 → Fin h → ℝ) :=
+    ((fun ν : Fin 2 => positionColumns (coords a)
+       (fun j => gaussianPolarTangent (μ a).1.1 (T j) (cot (R ν)))),
+     (fun σ : Fin 2 => covectorColumns (coords a) (fun j =>
+       physicalFastCovector «D» raw z sf d ds δ C code (μ a).1.1
+         (T j) (μ a).2 (gaussianValueColumn (f := f) ord radius B (μ a) p)
+         names (basis a) (E' σ))))
+  exact center_observation_eq hp actual pairStructuredReading assemble
+    tensor rightEq normal full
+
 set_option maxHeartbeats 2400000 in
 set_option synthInstance.maxHeartbeats 80000 in
 theorem MaterialKernelPatch.continuedGaussianTarget_raw_onto
@@ -202,58 +294,27 @@ theorem MaterialKernelPatch.continuedGaussianTarget_raw_onto
   let hs := P.within_support (materialRawDecode (n := n) q,a) ha
   let Y := fun i j => P.heldTensor b s hs ((F.mark i).leftVector j).val
   let cot := P.cotangentReindex s hs
-  let pos := fun i ν c => originalStressTangent (μ a).1.1 (Y i c) (cot ((F.mark i).rightPair ν).val)
-  let A := materialMarkColumn (f := f) ord radius B (μ a)
-  let H := materialPairRead z (f := f) ord radius B (μ a)
-  obtain ⟨e,polar,_,smooth,sub⟩ := P.physical_cubic_structured_submersion b hf width imm q s hs regular spray
-    onto gonto names (basis a) τ sign _ F.mark F.weak_independent (coords a)
-  let frozen (p : Parameter) (i : Gamma) := pairStructuredReading
-    (fun ν => positionColumns (coords a) (pos i ν),
-     fun σ => covectorColumns (coords a) (fun j => physicalFastCovector «D» raw z sf d ds δ C code
-       (μ a).1.1 (Y i j) (μ a).2 (A p) names (basis a) (e (i,σ))))
-  let obs (p : Parameter) := ((fun j : Label => H p j 0),frozen p)
+  refine Exists.elim (P.physical_cubic_structured_submersion b hf width imm q s hs regular spray
+    onto gonto names (basis a) τ sign _ F.mark F.weak_independent (coords a)) ?_
+  intro e data
   have «near» : ∀ᶠ p : Parameter in 𝓝 q,(p,a)∈P.rawSource :=
     (continuous_id.prodMk (continuous_const (y := a))).continuousAt (P.raw_submersion.1.mem_nhds ha)
-  apply fixed_value_gaussian_surjective obs q smooth sub _ differentiable
+  refine fixed_value_gaussian_surjective _ q data.2.2.1 data.2.2.2 _ differentiable ?_
   filter_upwards [«near»] with p hp
   intro fixedFirsts
-  have eq (j : Label) : H p j 0=H q j 0 := congrFun fixedFirsts j
   funext i
-  have full := P.movingGaussianMatrices_fixed b width spray q a ha imm names basis coords (U := U) u right left fixed p hp eq (enc τ) i
-  let L := P.gaussianLeftTensor b q a ha imm q a ha
-  let N := P.gaussianNormalRead q a ha names (basis a)
-  have tensor : (fun j => L (left i center j)) = Y i := by
-    funext j
-    let Q : (AtCompression q a ha imm).ker := (F.mark i).leftVector j
-    let move := P.varyingStressEquiv b q a ha q a ha imm
-    have back : move (enc.symm (enc Q)) = Q :=
-      (congrArg move (enc.symm_apply_apply Q)).trans
-        (P.varyingStressEquiv_self b q a ha imm Q)
-    exact (congrArg L ((init i).2.2 j)).trans
-      ((P.gaussianLeftTensor_eq_heldTensor b q a ha imm q a ha (enc Q)).trans
-        (congrArg (fun w : (AtCompression q a ha imm).ker =>
-          P.heldTensor b s hs w.val) back))
-  have normal : (fun σ => N (u i center) (right i center σ)) =
-      (fun σ => e (i,σ)) := by
-    funext σ
-    exact (congrArg₂ N (init i).1 ((init i).2.1 σ)).trans
-      (P.gaussianNormalRead_unique b width spray q a ha imm onto gonto
-        names (basis a) (F.mark i).u ((F.mark i).rightPair σ).val
-        (e (i,σ)) (polar (i,σ)))
-  let cp := ((p,a),enc τ)
-  let actual (h' : (p,a)∈P.rawSource) :=
-    P.movingGaussianMatrices b q a ha imm names basis coords p a h'
-      (u i cp) (right i cp) (left i cp)
-  let assemble (T : Fin 96 → Old (μ a).1.1)
-      (R : Fin 2 → Cov) (E' : Fin 2 → Fin h → ℝ) :=
-    ((fun ν : Fin 2 => positionColumns (coords a)
-       (fun j => gaussianPolarTangent (μ a).1.1 (T j) (cot (R ν)))),
-     (fun σ : Fin 2 => covectorColumns (coords a) (fun j =>
-       physicalFastCovector «D» raw z sf d ds δ C code (μ a).1.1
-         (T j) (μ a).2 (gaussianValueColumn (f := f) ord radius B (μ a) p)
-         names (basis a) (E' σ))))
-  exact center_observation_eq hp actual pairStructuredReading assemble
-    tensor (funext (init i).2.1) normal full
+  refine P.gaussian_center_reading b width spray q a ha imm names basis coords (U:=U)
+    u right left fixed p hp (fun j => congrFun fixedFirsts j) (enc τ) i (Y i)
+    (fun ν => ((F.mark i).rightPair ν).val) (fun σ => e (i,σ))
+    ?_ (funext (init i).2.1) ?_
+  · funext j
+    exact (congrArg (P.gaussianLeftTensor b q a ha imm q a ha) ((init i).2.2 j)).trans
+      (P.gaussian_center_tensor b q a ha imm ((F.mark i).leftVector j))
+  · funext σ
+    exact (congrArg₂ (P.gaussianNormalRead q a ha names (basis a))
+      (init i).1 ((init i).2.1 σ)).trans
+        (P.gaussian_center_polar b width spray q a ha imm onto gonto names basis
+          (F.mark i).u ((F.mark i).rightPair σ).val (e (i,σ)) (data.1 (i,σ)))
 
 end MaterialPatchProofs
 
