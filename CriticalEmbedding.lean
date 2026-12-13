@@ -82038,6 +82038,138 @@ theorem registered_affine_slot_bounds
     exact (registered_transport_squared_window tr width.property narrow nn price hk).trans
       (mul_le_mul_of_nonneg_right travel (Real.rpow_nonneg site.positive.le _))
 
+/-- Work on the open physical ball with the actual two fields of the
+ordinary solve. Only the representatives need a larger chart. The affine
+germ pays for all phase derivatives. The flat cutoff contains both rows,
+and the ordinary residual enters with its original real principal. -/
+theorem exists_registered_affine_physical_slot
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ t : S, t ≠ 0 → 0 < met t t)
+    (grade : ℕ) (cG G₀ B₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hg : 0 ≤ G₀)
+    (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    let g := grade+2
+    ∃ A D₀ : ℝ, 0 ≤ A ∧ 0 ≤ D₀ ∧
+    ∀ (site : MixedPhysicalSite κ «ι» n M) (src : «ι»)
+      (l : κ) (h : ℤ) (_ : 1 ≤ h) (_ : h ≤ 4)
+      (low high x : ℝ) (_ : x = low ∨ x = high),
+    let e := site.chart src
+    let φ := site.phase src
+    let wave := site.wavelength src
+    let m := Finsupp.single l h
+    let carrier := materialIntegerPhase m φ wave
+    let G := site.reference ∘ (e.symm : X → M)
+    let μ := site.σ
+    wave l = site.amplitude^x →
+    ∀ (Ω large : Set X) (b v w : Pos) (ξ : StrongDual ℝ X) (base : X),
+    let p := ‖ξ‖
+    (b:ℝ) ≤ 1 → (v:ℝ) ≤ b →
+    (v:ℝ) = registeredHarmonicScale (wave l) h → (w:ℝ)^2 = wave l →
+    site.δ ≤ wave l → IsOpen Ω → Ω ⊆ large → Ω ⊆ e.target →
+    (∀ z ∈ Ω, φ l =ᶠ[𝓝 z] fun y ↦ ξ (y-base)) →
+    ∀ (frame : X → E q →L[ℝ] Y) (strength : X → E q →L[ℝ] E q),
+    let B := physicalMaterialShapeRow j μ G frame strength
+    PhysicalSourceRowGeometry j μ G frame strength Ω Ω b b (g+2) cG G₀ R₀ R_B F₀ E₀ →
+    (∀ z ∈ Ω, ‖B z‖ ≤ B₀) →
+    ∀ (χ : X → ℝ) (mask seed : ℝ) (N : ℕ) (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)),
+    HasCompactSupport χ → tsupport χ ⊆ Ω → ForcingJet (g+2) v Ω Ω χ mask → 0 ≤ seed →
+    g+2 ≤ N → ForcingJet N w Ω Ω T.1 seed → ForcingJet N w Ω Ω T.2 seed →
+    (∀ y ∈ Ω, χ y ≠ 1 → T.1 y = 0 ∧ T.2 y = 0) →
+    ∀ (center : X) (β : Fin 2 → StrongDual ℝ X) (u₁ u₂ : SchwartzMap X ℂ)
+      (a₁ a₂ : SchwartzMap X (StrongDual ℝ X)) (lead tail : ℝ), 0 ≤ lead →
+    schwartzPacketPrice 0 (g+2) u₁ + schwartzPacketPrice 0 (g+2) u₂ ≤ lead*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₁ ≤ tail*seed →
+    (v:ℝ)*schwartzPacketPrice 0 (g+2) a₂ ≤ tail*seed →
+    let sharp := (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap
+    let t := (2:ℝ)^(g+2)
+    let W := ‖(1:ℂ)‖
+    let r := ‖Complex.reCLM‖+‖Complex.imCLM‖
+    let leading := t*(r*(t*W*lead))*‖sharp (β 0)‖ +
+      t*(r*(t*(t*W*‖Complex.I‖)*lead))*‖sharp (β 1)‖
+    let correction := ‖sharp‖*(t*(‖Complex.reCLM‖*W)*tail+t*(‖Complex.imCLM‖*W)*tail)
+    let profile := t*mask*(leading+correction)
+    let read := (contractionKernelCovectorOperator j.toLinearMap).comp
+      (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
+    let axis := (2:ℝ)^(g+1)*p*‖read‖
+    let H := registeredSlowStressPrice j (g+1) cG G₀
+    let unit := registeredGaussianUnit g A D₀ μ H axis p profile t
+    let pair := ordinaryReturnCovectors center (v:ℝ) β carrier u₁ u₂ a₁ a₂
+    ∀ (U V : M → Y), tsupport U ⊆ e.symm '' tsupport χ →
+      tsupport V ⊆ e.symm '' tsupport χ →
+      RegisteredSlotRepresentatives j met μ G frame strength e large χ pair carrier T.1 T.2 U V →
+    let p₀ := (max 1 ‖(2:ℝ) • ξ‖)^(g+1)
+    let osc := ‖Complex.ofRealCLM‖*p₀ + (2:ℝ)^(g+1)*p₀*‖Complex.I‖
+    ∀ (W : Set M) (i : Fin 3) (incoming : ForcingSeedRate)
+      (τ extra fixed pairCap errCap bound decay total : ℝ),
+    let tr := site.transition grade
+    let limit := incoming.value site.amplitude site.δ τ i.val * site.amplitude^(-extra)
+    let growth := (incoming.loss:ℝ)*τ + extra + (i.succ.val:ℝ)*site.exponent/2
+    let width : Pos := ⟨(v:ℝ)^2,pow_pos v.property 2⟩
+    let combine := fun (u z : StrongDual ℝ S) =>
+      Complex.ofRealCLM.comp u + Complex.I • (Complex.ofRealCLM.comp z)
+    let forcing := fun z => combine (T.1 z) (T.2 z)
+    let principal := fun z u a =>
+      (carrier z * forcing z (j.symm (symmetricSquareProduct X u a))).re
+    e.symm '' tsupport χ ⊆ W → W ⊆ e.symm '' Ω → W ⊆ site.window src →
+    seed ≤ limit → 0 ≤ pairCap → unit ≤ pairCap → 0 ≤ fixed →
+    packetTransitionPrice tr g * ((2:ℝ)^g * registeredRotationFee g osc unit) ≤ fixed →
+    8*(incoming.coefficient:ℝ)*fixed ≤ bound →
+    forcingTransitionPrice tr grade * (2:ℝ)^grade * errCap ≤ bound →
+    total ≤ errCap * site.amplitude^decay →
+    0 ≤ total → (∃ err : X → ChartForm X, ContDiffOn ℝ ∞ err Ω ∧
+      (∀ z ∈ Ω, ∀ u a, quarticPacketComponent e u a (linearStrain (I:=IM) μ site.reference U) z -
+        principal z u a = err z u a) ∧
+      (∀ k ≤ grade, ∀ u a : X, ForcingJet k width Ω Ω (fun z => err z u a) (total*‖u‖*‖a‖))) →
+    ∃ (P : QuarticModeField n M) (freq : ℝ), freq ≠ 0 ∧
+      tsupport P.realField ∪ tsupport P.imagField ⊆ W ∧
+      RegisteredHarmonicPairJet site grade low high (limit*pairCap) src Ω Ω m P ∧
+      ContMDiff IM 𝓘(ℝ,Y) ∞ P.imagField ∧
+      IsOpen Ω ∧ Ω ⊆ e.target ∧ W ⊆ e.symm '' Ω ∧ W ⊆ site.window src ∧
+      ∃ (d : Pos) (C D₀ : ℝ) (err : X → ChartForm X), 0 ≤ C ∧
+        ContDiffOn ℝ ∞ err Ω ∧
+        (∀ x ∈ Ω, ∀ u w : X, quarticPacketComponent e u w
+          (linearStrain (I:=IM) site.σ site.reference P.realField) x -
+          (carrier x * integerReturnPrincipal j T u w x).re = err x u w) ∧
+        (∀ q ≤ grade, ∀ u w : X, ForcingJet q d Ω Ω (fun x => err x u w) (C*‖u‖*‖w‖)) ∧
+        (∀ x ∈ Ω, NativePacketBound e x (grade+2) site.δ P.realField D₀ ∧
+          NativePacketBound e x (grade+2) site.δ P.imagField D₀) ∧
+        packetTransitionPrice tr (grade+2)*D₀ ≤ bound*site.amplitude^(-growth-site.exponent*(i.succ.val:ℝ)) ∧
+        ∀ k ≤ grade, packetTransportPrice tr k * ((max 1 (site.δ/(d:ℝ)))^k*C) ≤ bound*site.amplitude^decay := by
+  intro g
+  obtain ⟨A,D₀,ha,hd,buy⟩ := exists_registered_affine_window_fields (M:=M) (κ:=κ) («ι»:=«ι») (q:=q)
+    j met positive grade cG G₀ B₀ R₀ R_B F₀ E₀ hcG hg hB hR hright hF hE
+  refine ⟨A,D₀,ha,hd,?_⟩
+  intro site src l h lo hi low high x band e φ wave m carrier G μ clock Ω large b v w ξ base p
+    hb le scale sq increment op sub target affine frame strength B geo zero χ mask seed N T
+    compact inside jets ns ord re im away center β u₁ u₂ a₁ a₂ lead tail hl left right first
+    sharp t W₀ coeff leading correction profile read axis H unit pair U V su sv reps p₀ osc
+    W i incoming τ extra fixed pairCap errCap bound decay total tr limit growth width combine forcing
+    principal held cover window paid np cap nf native price transport small nn residual
+  have regular : ContDiffOn ℝ ∞ (φ l) Ω :=
+    (show ContDiff ℝ ∞ (fun y ↦ ξ (y-base)) from ξ.contDiff.comp
+      (contDiff_id.sub contDiff_const)).contDiffOn.congr (fun y hy => (affine y hy).eq_of_nhds)
+  have phaseJet : ForcingJet (g+1) v Ω Ω (fderiv ℝ (φ l)) p := by
+    apply ForcingJet.congr op Subset.rfl (ForcingJet.const ξ)
+    intro y hy
+    have E : φ l =ᶠ[𝓝 y] fun z ↦ ξ z - ξ base := by simpa only [map_sub] using affine y hy
+    exact E.fderiv_eq.trans ((ξ.hasFDerivAt.sub_const (ξ base)).fderiv)
+  have input : IntegerReturnInput Ω Ω (tsupport χ) (w:ℝ) N seed T := by
+    refine ⟨re.smooth,im.smooth,?_,fun k hk z hz => ⟨re.budget.2.2 k hk z hz,im.budget.2.2 k hk z hz⟩⟩
+    intro y hy out
+    exact away y hy (by rw [image_eq_zero_of_notMem_tsupport out]; exact zero_ne_one)
+  have fields := buy site src l h lo hi low high x band clock Ω Ω (tsupport χ) b v w p hb le scale
+    sq op Subset.rfl target compact inside regular phaseJet frame strength geo zero χ mask seed N T
+    Subset.rfl jets ns ord input center β u₁ u₂ a₁ a₂ lead tail hl left right first U V su sv
+    ⟨reps.1.mono sub,reps.2.mono sub⟩ ξ base increment affine
+  obtain ⟨err,smooth,val,deriv⟩ := residual
+  have both := registered_affine_slot_bounds site src grade i j l h lo hi T Ω Ω (tsupport χ) Ω
+    W χ U V v incoming τ extra seed unit ((2:ℝ)^g * registeredRotationFee g osc unit)
+    fixed pairCap errCap low high bound decay total err op Subset.rfl target inter_subset_right
+    held cover window increment scale ns paid np cap nf native price transport nn small smooth val deriv fields
+  obtain ⟨P,freq,nz,placed,cost,sV,hΩ,_,tar,cov,win,bill⟩ := both
+  exact ⟨P,freq,nz,placed,cost,sV,hΩ,tar,cov,win,bill⟩
+
+#print axioms exists_registered_affine_physical_slot
+
 #print axioms registered_affine_slot_bounds
 
 #print axioms exists_registered_affine_window_fields
