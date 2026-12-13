@@ -28,7 +28,7 @@ private def originalIntegerLatticeEquiv (n₁:ℕ) :
     (Fin n₁→ℤ) ≃ originalIntegerLattice n₁ := by
   classical
   let basis₁:=(EuclideanSpace.basisFun (Fin n₁) ℝ).toBasis
-  let put: (Fin n₁→ℤ)→originalIntegerLattice n₁ := fun m₁=>⟨nativeIntegerPoint m₁,by
+  let put: (Fin n₁→ℤ) → originalIntegerLattice n₁ := fun m₁=>⟨nativeIntegerPoint m₁,by
     apply (basis₁.mem_span_iff_repr_mem ℤ _).mpr
     intro i
     exact ⟨m₁ i,by simp [basis₁,nativeIntegerPoint]⟩⟩
@@ -387,7 +387,8 @@ theorem original_half_ball_offset_tail_gate {n₁:ℕ} (center x site:CriticalEm
       _<h₁^ν*(width*‖siteOffset width x site‖):=
         mul_lt_mul_of_pos_left escape (Real.rpow_pos_of_pos height _)
       _=width*(h₁^ν*‖siteOffset width x site‖):=by ring
-  exact (mul_lt_mul_left positiveWidth).mp (by simpa only [mul_one] using large)
+  by_contra! small
+  exact (not_le_of_gt large) ((mul_le_mul_of_nonneg_left small positiveWidth.le).trans_eq (mul_one width))
 
 
 end OriginalPhysicalLatticeMass

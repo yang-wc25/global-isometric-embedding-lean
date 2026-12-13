@@ -11,7 +11,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
-open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -96,7 +95,9 @@ theorem material_mixed_slices {Z B:Type*} {U W:Type}
   have sameD {g h : Z → B} (eq : Set.EqOn g h O) (v : Z) :
       Set.EqOn (Dv v g) (Dv v h) O := by
     intro p hp
-    have «near» : g =ᶠ[𝓝 p] h := (op.mem_nhds hp).mono fun _ hu ↦ eq hu
+    have «near» : g =ᶠ[𝓝 p] h := by
+      filter_upwards [op.mem_nhds hp] with x hx
+      exact eq hx
     exact congrArg (fun A : Z →L[ℝ] B ↦ A v) («near».fderiv_eq (𝕜 := ℝ))
   have smoothWord (g : Z → B) (sg : ContDiffOn ℝ ∞ g O) (l : List Z) :
       ContDiffOn ℝ ∞ (l.foldr Dv g) O := by
@@ -123,8 +124,9 @@ theorem material_mixed_slices {Z B:Type*} {U W:Type}
     | succ l ih =>
       intro w p hp
       have h : DifferentiableAt ℝ (iteratedFDeriv ℝ l g) p :=
-        (sg.contDiffAt (op.mem_nhds hp)).differentiableAt_iteratedFDeriv (by simp)
-      simpa only [List.ofFn_succ, List.foldr_cons] using
+        (sg.contDiffAt (op.mem_nhds hp)).differentiableAt_iteratedFDeriv
+          (lt_of_lt_of_le (show (l : ℕ∞ω) < ↑(l+1) by exact_mod_cast Nat.lt_succ_self l) (by simp))
+      simpa only [List.ofFn_succ, List.foldr_cons] using!
         (h.iteratedFDeriv_succ_apply_left' (m := w)).trans (sameD (ih (Fin.tail w)) (w 0) hp)
 
   have readSlice {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -202,7 +204,7 @@ theorem material_mixed_slices {Z B:Type*} {U W:Type}
       filter_upwards [good] with a ha
       apply ContinuousMultilinearMap.ext
       intro v
-      simpa only [map_zero, add_zero] using
+      simpa only [map_zero, add_zero] using!
         readSlice J (P a) f sf 0 (by simpa only [map_zero, add_zero] using ha) k v
     have reg : ContDiffAt ℝ ∞ M 0 :=
       (cut.contDiff.contDiffAt.comp 0 (((sf.contDiffAt (op.mem_nhds hp₀)).iteratedFDeriv_right
@@ -237,7 +239,7 @@ theorem originalOffsetDifferential_formula {H X B:Type*}
     exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) nL)
   · funext p
     have add (y:X):(p.1,(0:X))+L y=(p.1,y):=by simp [L]
-    simpa only [originalOffsetDifferential,add,Function.comp_apply] using
+    simpa only [originalOffsetDifferential,add,Function.comp_apply] using!
       material_affine_slice_jet f sf (p.1,0) L p.2 k
 
 theorem originalOffsetDifferential_regular {H X B:Type*}
@@ -280,13 +282,13 @@ theorem frozen_material_offset_exchange {Z X:Type} {B:Type*}
       (fun a => G (p+a)) := by
     funext a
     simp only [left]
-    simpa only [add_zero] using
+    simpa only [add_zero] using!
       (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := fun b : X => f (p+a,b)) k y 0)
   have rf : (fun b : X => iteratedFDeriv ℝ q (fun a : Z => f (P+J b+I a)) 0 v) =
       (fun b => H (y+b)) := by
     funext b
     simp only [right]
-    simpa only [add_zero] using congrArg (fun T : Z [×q]→L[ℝ] B => T v)
+    simpa only [add_zero] using! congrArg (fun T : Z [×q]→L[ℝ] B => T v)
       (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := fun a : Z => f (a,y+b)) q p 0)
   rw [lf,rf,iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := G) q p 0,
     iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := H) k y 0,add_zero p,add_zero y] at eqn
