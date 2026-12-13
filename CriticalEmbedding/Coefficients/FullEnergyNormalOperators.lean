@@ -206,6 +206,10 @@ private abbrev normalSetAtIndex
     (i : RealizedAtlas.BoxIndex W «G» e coords «guard») : Set W :=
   RealizedAtlas.room W «G» e coords «guard» i
 
+private abbrev normalBaseAtIndex
+    (i : RealizedAtlas.BoxIndex W «G» e coords «guard») : J :=
+  i.index
+
 
 private theorem normalResidualBox
     (base : J → W) (loss : ∀ t, base t ∉ «G»)
@@ -681,6 +685,32 @@ private theorem normalSheetPullbackFlip {B X I : Type}
       IntegralOrientationCover.flip (normalSheetOn T e (fun v => v.val.1) project j A inside w) :=
   normalAtlasFlip T j (e w.val) (e w'.val) ((congrArg e move).trans (law w.val))
 
+-- Keep the read and deck laws attached to exactly the same sheet.
+private structure NormalSignedSheet (A : Type) [TopologicalSpace A]
+    (flip : A → A) (read : A → ℤ) where
+  sheet : C(A,Sheet)
+  value : ∀ w, (sheet w).val = read w
+  deck : ∀ w, sheet (flip w) = IntegralOrientationCover.flip (sheet w)
+
+private def normalSheetFromCover {B X I : Type}
+    [TopologicalSpace X] [TopologicalSpace B]
+    {L : X → Type} [gL : ∀ x, AddCommGroup (L x)]
+    {N : B → Type} [gN : ∀ t, AddCommGroup (N t)]
+    (S₀ : Atlas (ι := I) L) (p : B → X) (T : Atlas (ι := B) N)
+    (ξ : ∀ t, L (p t) ≃+ N t) (e : Atlas.PullbackTotal S₀ p ≃ₜ T.Total)
+    (project : ∀ w, T.proj (e w) = w.val.1)
+    (law : normalRoomPrimitiveLaw S₀ p T ξ e)
+    (minus : ∀ w, e (Atlas.pullbackNeg S₀ p w) = T.deck (e w))
+    (j : B) (A : Set (Atlas.PullbackTotal S₀ p))
+    (inside : ∀ w : A, w.val.val.1 ∈ T.domain j)
+    (flip : A → A) (move : ∀ w, (flip w).val = Atlas.pullbackNeg S₀ p w.val) :
+    NormalSignedSheet A flip (fun w =>
+      T.read j w.val.val.1 (ξ w.val.val.1 (normalPullbackPrimitive S₀ p w.val))) where
+  sheet := normalSheetOn T e (fun v => v.val.1) project j A inside
+  value := normalSheetPullbackAt S₀ p T ξ e project law j A inside
+  deck := fun w =>
+    normalSheetPullbackFlip S₀ p T e project minus j A inside w (flip w) (move w)
+
 -- Build the field types in the abstract cover before inserting the energy
 -- spaces. The public constructor still takes all eight original entries.
 private structure NormalOrientationFields where
@@ -885,11 +915,38 @@ attribute [local instance 2300] operatorColumnInner
 set_option synthInstance.maxHeartbeats 165000
 set_option maxHeartbeats 830000
 
+-- Avoid repeatedly walking the shared dependent types in the
+-- unused-section-variable warning. The kernel still checks each declaration.
+set_option linter.unusedSectionVars false
+
+-- Infer the base from the entire rectangle rather than rebuilding
+-- the inner-product data of its coordinate space at each application.
+private abbrev normalRoomBase (i : Idx) : Disc := normalBaseAtIndex i
+local notation:max "baseIndex" j:max => normalRoomBase (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H j
+
+include S in
+private theorem normalRoomInside (i : Idx) (w : liftedRoom i) :
+    w.val.val.1 ∈ S.atlas.domain (baseIndex i) :=
+  S.domain (baseIndex i) w.val.val.1 w.property.1 (i.guard_inside w.property.2).1
+
+local notation:max "domainAt" j:max => normalRoomInside (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H S j
+
+include S in
+private def normalRoomSignedSheet (i : Idx) :=
+  normalSheetFromCover full μ S.atlas S.coefficient S.cover S.project S.primitive S.minus
+    (baseIndex i) (liftedRoom i) (domainAt i) (fun w => τ₀ i w) (fun _ => rfl)
+
+local notation:max "chartData" j:max => normalRoomSignedSheet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+  hR hf hs metric hn inj η frames H S j
+
 include S in
 def fullRoomSheet (i : Idx) : C(X₀ i,Sheet) :=
-  normalSheetOn (X := Lift) (B := Disc) (I := Disc) S.atlas S.cover
-    (fun w : Lift => w.val.1) S.project i.index (liftedRoom i)
-    (fun w => S.domain i.index w.val.val.1 w.property.1 (i.guard_inside w.property.2).1)
+  (chartData i).sheet
 
 local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
@@ -897,24 +954,11 @@ local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := cod
 section
 
 theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
-    ((χ i) w).val=S.atlas.read i.index (π₀ i w) (prim w.val) := by
-  exact normalSheetPullbackAt (B := ↥Disc) (X := Mk) (I := Mk)
-    (L := fun m₀ : Mk => ↥(Orientation m₀))
-    (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
-    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
-    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    full μ S.atlas S.coefficient S.cover S.project S.primitive i.index (liftedRoom i)
-    (fun v => S.domain i.index v.val.val.1 v.property.1 (i.guard_inside v.property.2).1) w
+    ((χ i) w).val=S.atlas.read (baseIndex i) (π₀ i w) (prim w.val) :=
+  (chartData i).value w
 
-theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) := by
-  exact normalSheetPullbackFlip (B := ↥Disc) (X := Mk) (I := Mk)
-    (L := fun m₀ : Mk => ↥(Orientation m₀))
-    (gL := fun m₀ => AddSubgroup.toAddCommGroup (Orientation m₀))
-    (N := fun t : Disc => ↥(costalk trueGood t.val cDim))
-    (gN := fun t => AddSubgroup.toAddCommGroup (costalk trueGood t.val cDim))
-    full μ S.atlas S.cover S.project S.minus i.index (liftedRoom i)
-    (fun v => S.domain i.index v.val.val.1 v.property.1 (i.guard_inside v.property.2).1) w (τ₀ i w) rfl
-
+theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) :=
+  (chartData i).deck w
 end
 
 -- Compare the moved vertex with a prescribed local class before
@@ -1179,7 +1223,7 @@ end
 
 variable (i : FullEnergyRoomIndex (M := M) (n := n) (pos := pos) (Nmin := Nmin) (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H)
-local notation "j₀" => i.index
+local notation "j₀" => (baseIndex i)
 local notation "E₀'" => chartAtMark j₀
 local notation "H₀'" => EnergyOrientationPatch.coord (H j₀)
 local notation "U₀" => good (At j₀)
@@ -1212,15 +1256,8 @@ local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code
 section
 attribute [local irreducible] normalEnergyRectangle
 
--- Fix the two exact maps used by normalNativeSource before inserting S.
-private theorem normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀) :
-    NormalReadSquare roomNum
-      (fun v : costalk trueGood t.val cDim => v.val ⟨V₀,nearZ i t hit⟩)
-      (patchRead (At j₀) (PolAt j₀) (H j₀) (place j₀ t) (i.guard_inside hit.2).1 ((roomData).lossAt t hit))
-      (retainedChart (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-        (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) (place j₀ t) t.val
-        ((E₀').right_inv hit.1) keptOpen cDim) :=
+-- Infer the two readings directly from the retained rectangle.
+private def normalEnergyReadAt (t : Disc) (hit : t.val ∈ V₀) :=
   normalRetainedEvaluateAt (roomData) t hit
     (chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R hR (At j₀) (place j₀ t) t.val
@@ -1232,10 +1269,11 @@ local notation "nr" => (fun (j : Idx) (w : liftedRoom j) => nearZ j (π₀ j w) 
 local notation "point₀" => (fun u : Lift => u.val.1.val)
 
 section
-attribute [local irreducible] normalEnergyRectangle fullRoomNumeric
+attribute [local irreducible] normalEnergyRectangle
 
 theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueGood t.val cDim) :
     roomNum (v.val ⟨V₀,nearZ i t hit⟩)=S.atlas.read j₀ t v := by
+  unfold fullRoomNumeric
   exact normalReadSquare_to_atlas
     (normalEnergyReadAt (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
