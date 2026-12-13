@@ -301,6 +301,70 @@ theorem PositiveMomentRule.corrected_readout {Θ V : Type*} [MeasurableSpace Θ]
 #print axioms corrected_cubature_readout
 #print axioms PositiveMomentRule.corrected_readout
 
+/-- The same relative gain controls every normed observation, including
+an iterated derivative at any point of the observation domain. -/
+theorem cubature_error_of_relative_gain (w u : I → ℝ) {η : ℝ}
+    (small : η < 1) (pos : ∀ i, 0 < u i)
+    (close : ∀ i, |u i - w i| ≤ η / (1-η) * w i)
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (err : I → Y) (cost : I → ℝ) (bound : ∀ i, ‖err i‖ ≤ cost i) :
+    ‖∑ j, u j • err j‖ ≤ (∑ j, w j * cost j) / (1-η) := by
+  have denom := sub_pos.mpr small
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_div]
+  apply Finset.sum_le_sum
+  intro i _
+  have cap : u i ≤ w i / (1-η) := by
+    calc
+      _ ≤ w i + η / (1-η) * w i := by linarith only [le_abs_self (u i - w i), close i]
+      _ = _ := by field_simp; ring
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (pos i)]
+  calc
+    _ ≤ u i * cost i := mul_le_mul_of_nonneg_left (bound i) (pos i).le
+    _ ≤ w i / (1-η) * cost i :=
+      mul_le_mul_of_nonneg_right cap ((norm_nonneg _).trans (bound i))
+    _ = _ := by ring
+
+/-- Sum signed feedback matrices by degree before solving. The same
+positive weights work for all observations of the columns. -/
+theorem graded_cubature_correction {K : Type*} [Fintype K]
+    (T : K → I → I → ℝ) (w : I → ℝ) (pos : ∀ i, 0 < w i)
+    (fee : K → ℝ) (small : ∑ k, fee k < 1/2)
+    (rows : ∀ k i, ∑ j, |T k i j| * w j ≤ fee k * w i) :
+    let η := ∑ k, fee k
+    ∃ u : I → ℝ, (∀ i, 0 < u i) ∧ (∀ i, |u i - w i| ≤ η / (1-η) * w i) ∧
+      (∀ i, u i + ∑ j, (∑ k, T k i j) * u j = w i) ∧
+      ∀ {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+        (prior measured : I → Y) (cost : I → ℝ),
+        (∀ j, ‖measured j - prior j - ∑ k, ∑ i, T k i j • prior i‖ ≤ cost j) →
+        ‖(∑ j, u j • measured j) - ∑ i, w i • prior i‖ ≤ (∑ j, w j * cost j) / (1-η) := by
+  intro η
+  let A := fun i j => ∑ k, T k i j
+  have paid (i : I) : ∑ j, |A i j| * w j ≤ η * w i := by
+    calc
+      _ ≤ ∑ j, (∑ k, |T k i j|) * w j :=
+        Finset.sum_le_sum fun j _ =>
+          mul_le_mul_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) (pos j).le
+      _ = ∑ k, ∑ j, |T k i j| * w j := by
+        simp only [Finset.sum_mul]
+        rw [Finset.sum_comm]
+      _ ≤ ∑ k, fee k * w i := Finset.sum_le_sum fun k _ => rows k i
+      _ = _ := (Finset.sum_mul _ _ _).symm
+  obtain ⟨u,up,close,solve,_⟩ := exists_positive_cubature_correction A w pos small paid
+  refine ⟨u,up,close,solve,?_⟩
+  intro Y _ _ prior measured cost bound
+  rw [corrected_cubature_readout A w u solve prior measured, add_sub_cancel_left]
+  refine cubature_error_of_relative_gain w u (η:=η) (by dsimp [η]; linarith) up close _ cost ?_
+  intro j
+  have column : ∑ i, A i j • prior i = ∑ k, ∑ i, T k i j • prior i := by
+    simp only [A, Finset.sum_smul]
+    rw [Finset.sum_comm]
+  rw [column]
+  exact bound j
+
+#print axioms cubature_error_of_relative_gain
+#print axioms graded_cubature_correction
+
 end FiniteCorrection
 
 section DegreeTable
