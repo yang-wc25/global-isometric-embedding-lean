@@ -1,0 +1,83 @@
+$ lake build CriticalEmbedding.ThirdBatch02.ProjectedImmersion.Checks
+[exit=0 duration=18.99s]
+⚠ [2473/2498] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2524/2614] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2817/2819] Replayed CriticalEmbedding.NewBatch10.EqualDimRegularZeros
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.MeasureTheory.Function.Jacobian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:123:0: 'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:269:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:200:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:202:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:248:8: Unused tactic linter: `change (a, e x) ∈ ec.target` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:200:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:202:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2818/2819] Built CriticalEmbedding.ThirdBatch02.ProjectedImmersion.Local (8.0s)
+warning: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Local.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2819/2819] Built CriticalEmbedding.ThirdBatch02.ProjectedImmersion.Checks (5.3s)
+info: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean:40:0: @CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice : ∀ {p : ℕ} {E : Type u_1}
+  {F : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : NormedAddCommGroup Y]
+  [inst_7 : NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (e : (Fin p → ℝ) ≃L[ℝ] F →L[ℝ] Y),
+  Module.finrank ℝ Y = 2 * Module.finrank ℝ E →
+    ∀ {U : Set E},
+      IsOpen U →
+        ∀ (f : E → F),
+          ContDiffOn ℝ ∞ f U →
+            (∀ x ∈ U, Function.Injective ⇑(fderiv ℝ f x)) →
+              ∀ᵐ (t : Fin p → ℝ), ∀ x ∈ U, Function.Injective ⇑(fderiv ℝ (⇑(e t) ∘ f) x)
+info: CriticalEmbedding/ThirdBatch02/ProjectedImmersion/Checks.lean:41:0: 'CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2819 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=8.01s]
+@CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice : ∀ {p : ℕ} {E : Type u_1}
+  {F : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : NormedAddCommGroup Y]
+  [inst_7 : NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (e : (Fin p → ℝ) ≃L[ℝ] F →L[ℝ] Y),
+  Module.finrank ℝ Y = 2 * Module.finrank ℝ E →
+    ∀ {U : Set E},
+      IsOpen U →
+        ∀ (f : E → F),
+          ContDiffOn ℝ (↑⊤) f U →
+            (∀ x ∈ U, Function.Injective ⇑(fderiv ℝ f x)) →
+              ∀ᵐ (t : Fin p → ℝ), ∀ x ∈ U, Function.Injective ⇑(fderiv ℝ (⇑(e t) ∘ f) x)
+'CriticalEmbedding.ThirdBatch02.ae_injective_fderiv_linear_postcomp_of_finrank_eq_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
