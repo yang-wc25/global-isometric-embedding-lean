@@ -582,7 +582,7 @@ private theorem MaterialKernelPatch.raw_table_read
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 100000 in
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 1800000 in
 private theorem MaterialKernelPatch.raw_input_data
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) :
@@ -592,7 +592,12 @@ private theorem MaterialKernelPatch.raw_input_data
   unfold rawInputData
   refine ⟨(fun h => finBasis ℝ P.domain h), (fun w => P.cubicOperator b (MarkAt w.1 w.2)),
     P.raw_table_inputs b hf hflag hsite, ?_, rfl⟩
-  exact fun _ _ _ => ⟨rfl,rfl,rfl⟩
+  intro p p' x
+  -- These three fields see only the chart coordinate. Reduce precisely
+  -- the coordinate projections before checking equality of the maps.
+  dsimp only [MaterialKernelPatch.cubicOperator, MaterialKernelPatch.cubicBeta,
+    MaterialKernelPatch.cubicMask]
+  exact ⟨rfl,rfl,rfl⟩
 
 /- Eliminate the field certificate while p, x and the left/right
 coordinates are still free. The smooth-array argument never needs to
