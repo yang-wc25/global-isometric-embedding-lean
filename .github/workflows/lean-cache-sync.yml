@@ -126,6 +126,8 @@ jobs:
         run: |
           if [ -n "$REQUEST_TARGETS" ]; then
             TARGETS="$REQUEST_TARGETS"
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            TARGETS=$(python3 scripts/cache_warm_targets.py)
           else
             TARGETS=$(git diff --diff-filter=ACMR --name-only HEAD~1 HEAD -- 'CriticalEmbedding.lean' 'CriticalEmbedding/*.lean' | sed -e 's/\.lean$//' -e 's/\//./g' -e 's/^CriticalEmbedding$/+CriticalEmbedding/' | tr '\n' ' ')
           fi
