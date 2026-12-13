@@ -53079,44 +53079,6 @@ end ActualAngularError
 section RegisteredIntegralDepth
 open Metric Installation.NativeAccelerationJets
 
-/-- Number of center derivatives needed on the mass, counted backwards
-from the last retained Neumann term. At a step with output order j we
-use the lattice rule N=j. -/
-def registeredIntegralDepth (n q L : ℕ) : ℕ → ℕ
-  | 0 => L+(L+n+1)
-  | k+1 => let j := registeredIntegralDepth n q L k + q
-           j+(j+n+1)
-
-theorem registered_integral_depth_cost (n q L k : ℕ) :
-    registeredIntegralDepth n q L k + (2*q+n+1) =
-      2^k * (L+(L+n+1)+(2*q+n+1)) := by
-  induction k with
-  | zero => simp [registeredIntegralDepth]
-  | succ k ih =>
-    rw [pow_succ',mul_assoc,← ih,registeredIntegralDepth]
-    omega
-
-theorem registered_integral_depth_schedule (n q L t : ℕ) :
-    let output := fun k : ℕ => if k = t then L else registeredIntegralDepth n q L (t-(k+1)) + q
-    let need := fun k => registeredIntegralDepth n q L (t-k)
-    (∀ k ≤ t, need k = output k + (output k+n+1)) ∧
-    (∀ k < t, output k = need (k+1) + q) ∧
-    ∀ k ≤ t, need k ≤ registeredIntegralDepth n q L t := by
-  intro output need
-  have mono : Monotone (registeredIntegralDepth n q L) := by
-    apply monotone_nat_of_le_succ
-    intro k
-    rw [registeredIntegralDepth n q L (k+1)]
-    omega
-  refine ⟨?_,?_,fun k _ => mono (Nat.sub_le _ _)⟩
-  · intro k hk
-    by_cases same : k = t
-    · simp [same,need,output,registeredIntegralDepth]
-    · dsimp only [need,output]
-      rw [if_neg same,show t-k = (t-(k+1))+1 by omega,registeredIntegralDepth]
-  · intro k hk
-    exact if_neg (Nat.ne_of_lt hk)
-
 private theorem registered_integral_lower {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {J N : ℕ} {O : Set X} {w : Pos} {f : X → V} {A : ℝ}
     (low : J ≤ N) (paid : ForcingJet N w O O f A) : ForcingJet J w O O f A :=
@@ -53132,21 +53094,6 @@ private theorem registered_integral_reduce {V W : Type*}
   intro k hk z hz
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le small k)
     (norm_nonneg _)).trans (paid.2 k (hk.trans low) z hz)
-
-theorem registered_integral_budget (n p q L t : ℕ) :
-    let budget := registeredIntegralDepth n q L t + p
-    registeredIntegralDepth n q L t + p ≤ budget ∧
-    (∀ k ≤ t, registeredIntegralDepth n q L (t-k) ≤ budget) ∧
-    ∀ k < t, registeredIntegralDepth n q L (t-(k+1)) + q ≤ budget := by
-  intro budget
-  obtain ⟨step,previous,small⟩ := registered_integral_depth_schedule n q L t
-  have all (k) (hk : k ≤ t) : registeredIntegralDepth n q L (t-k) ≤ budget :=
-    (small k hk).trans (Nat.le_add_right _ p)
-  refine ⟨le_rfl,all,?_⟩
-  intro k hk
-  have fit := all k hk.le
-  rw [step k hk.le,previous k hk] at fit
-  exact (Nat.le_add_right _ _).trans fit
 
 #print axioms registered_integral_budget
 #print axioms registered_integral_depth_cost
