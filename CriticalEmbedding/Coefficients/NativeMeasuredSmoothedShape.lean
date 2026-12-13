@@ -1782,9 +1782,9 @@ theorem FiniteGaussianChartRooms.original_rank_recovery_and_sampling
     ∃ r>0,∃ tol>0,tol≤r ∧
       originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart metric coords law support r ∧
-      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+      originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart r tol ∧
-      originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+      originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
         (fields:=fields) tensor basis₀ chart tol := by
   classical
   obtain ⟨r,positiveR,book⟩ := FiniteGaussianChartRooms.original_preferred_orbit_book
@@ -1835,9 +1835,9 @@ theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling_w
       (∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
       book.sampledShapeWindows true ∧
       ∃ tol>0,tol≤r ∧
-      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+      originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart r tol ∧
-      originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+      originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
         (fields:=fields) tensor basis₀ chart tol := by
   classical
   obtain ⟨R₀,hR₀,book⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
@@ -1924,9 +1924,9 @@ theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
       (∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
       (∀ i side R,(book.template i side R).QuadraticWindows) ∧
       ∃ tol>0,tol≤r ∧
-      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+      originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart r tol ∧
-      originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+      originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
         (fields:=fields) tensor basis₀ chart tol := by
   obtain ⟨r,hr₁,book,weak,windows,rest⟩ :=
     FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling_with_pivot
@@ -1961,9 +1961,9 @@ theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
       (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
       (∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
       ∃ tol>0,tol≤r ∧
-      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+      originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart r tol ∧
-      originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+      originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
         (fields:=fields) tensor basis₀ chart tol := by
   obtain ⟨r,hr₁,book,weak,_,rest⟩ :=
     FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
@@ -1997,7 +1997,7 @@ theorem FiniteGaussianChartRooms.original_recovery_and_sampling
     ∃ r>0,∃ tol>0,tol≤r ∧
       originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart metric coords law support r ∧
-      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+      originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
         (fields:=fields) tensor basis₀ chart r tol := by
   obtain ⟨r,hr₁,tol,htol,le,book,allowance,_⟩ :=
     FiniteGaussianChartRooms.original_rank_recovery_and_sampling
@@ -2119,10 +2119,10 @@ private theorem funded_signed_kernel_data
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (requireRank : Bool)
-    (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas)
+    (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas)
       (spray:=spray) (g:=g) (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k)) :
     let validCutoff (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
@@ -2236,7 +2236,7 @@ theorem funded_smoothed_signed_nodes
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k)) :
     let validCutoff (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
@@ -2561,10 +2561,10 @@ private theorem refined_signed_iteration_data
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (requireRank : Bool)
-    (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas)
+    (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas)
       (spray:=spray) (g:=g) (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local) (L α₀ : ℝ)
@@ -2623,7 +2623,7 @@ theorem OriginalRefinedShapeStates.funded_signed_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (guard : ℝ) (positive : 0<guard) (starts : «ι»→Model→Local) (L α₀ : ℝ)
@@ -2703,10 +2703,10 @@ private theorem measured_signed_height_data
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (requireRank : Bool)
-    (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas)
+    (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas)
       (spray:=spray) (g:=g) (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -2796,9 +2796,9 @@ theorem MeasuredTerminalRunFor.full_rank_signed_iteration_with_initial_normals
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -2894,9 +2894,9 @@ theorem MeasuredQuarticTerminalRun.full_rank_quartic_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -3005,9 +3005,9 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration_with_columns
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -3089,9 +3089,9 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -3179,7 +3179,7 @@ theorem MeasuredTerminalRun.signed_iteration_with_height
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -3269,7 +3269,7 @@ theorem MeasuredTerminalRun.signed_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -3378,9 +3378,9 @@ theorem PricedQuarticTerminalHistory.full_rank_quartic_windows
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (spray:=spray) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -9202,16 +9202,16 @@ def FullNormalMeanPaymentAt
     let S := {v : Fibre | v∈(N.row y).ker ∧ nominalChartEnergy basis₀ (chart i) tensor g (point y,v)=1}
     let polarity := fun b : Bool => if b then (1:ℝ) else -1
     let ball := Metric.closedBall y d
-      ball⊆N.domain ∧ EqOn N.forcing demand ball ∧
-      (∀ m : ℕ,∃ C≥0,∀ z∈ball,∀ k≤m,
-          ‖iteratedFDeriv ℝ k N.frame z‖≤C ∧ ‖iteratedFDeriv ℝ k N.row z‖≤C ∧
-          ‖iteratedFDeriv ℝ k N.forcing z‖≤C ∧ ‖iteratedFDeriv ℝ k N.position z‖≤C) ∧
-      ∀ b : Bool,∃ indices : Finset S,∃ size : S→ℝ,(∀ v∈indices,
-        ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
-          tensor basis₀ metric coords chart i (law i) (support i) r (polarity b) N y v.val (size v)) ∧
-        ∀ z∈ball,∀ v∈(N.row z).ker,
-          nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
-          ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j)
+    ball⊆N.domain ∧ EqOn N.forcing demand ball ∧
+    (∀ m : ℕ,∃ C≥0,∀ z∈ball,∀ k≤m,
+        ‖iteratedFDeriv ℝ k N.frame z‖≤C ∧ ‖iteratedFDeriv ℝ k N.row z‖≤C ∧
+        ‖iteratedFDeriv ℝ k N.forcing z‖≤C ∧ ‖iteratedFDeriv ℝ k N.position z‖≤C) ∧
+    ∀ b : Bool,∃ indices : Finset S,∃ size : S→ℝ,(∀ v∈indices,
+      ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
+        tensor basis₀ metric coords chart i (law i) (support i) r (polarity b) N y v.val (size v)) ∧
+      ∀ z∈ball,∀ v∈(N.row z).ker,
+        nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
+        ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j)
 
 /-- The physical material patch of a native coordinate ball. -/
 def nativeNormalMaterialPatch (e : OpenPartialHomeomorph M Model) (z : Model) (d : ℝ) : Set M :=
@@ -20945,9 +20945,9 @@ at the tolerance sent to the terminal installation. -/
 def OriginalGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -21000,9 +21000,9 @@ theorem FiniteGaussianChartRooms.original_gaussian_sampling_entrance
 def OriginalWeakGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -21014,9 +21014,9 @@ def OriginalWeakGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalAllStageQuotedGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -21048,9 +21048,9 @@ theorem OriginalWeakGaussianSamplingAt.with_all_stage_material_quotes
 def OriginalQuotedGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -21137,9 +21137,9 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
 def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -21151,9 +21151,9 @@ def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalQuadraticFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -21166,9 +21166,9 @@ def OriginalQuadraticFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalQuadraticFixedMomentSamplingAtMode (holdPivot : Bool) (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (q:=q) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -28446,15 +28446,15 @@ theorem PreferredMeasuredGaussianProgram.signed_material_installation
       MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
       OriginalSignedComplexCharts basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
       ∃ radius>0,∃ tolerance:ℝ,∃ hTol:0<tolerance,tolerance≤radius ∧
-      ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=live)
+      ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
         (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k=>volume) (fun _ _ k=>nativeSamplingUnitBall k) radius,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤radius,∃ A:book.Anchors δ₁ hδ small,
         tolerance≤δ₁/8 ∧ A.PrepaidGaussianBounds 3 ∧
-        originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=live)
+        originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
           (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k=>volume) (fun _ _ k=>nativeSamplingUnitBall k) radius ∧
-        originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=live)
+        originalNominalKernelAllowance (qFrame:=qFrame) (q:=p) (atlas:=atlas) (g:=g) (spray:=live)
           (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-        originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=live)
+        originalFullRankAllowance (qFrame:=qFrame) (q:=p) (atlas:=atlas) (g:=g) (spray:=live)
           (fields:=fields) j₀ basis₀ chart tolerance ∧
         ∀ shapeOrder:ℕ,1≤shapeOrder →
           A.QuarticMaterialInstallation (seed:=seed) (hh:=hh) (rawSmooth:=rawSmooth)
