@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1797122951169",
+  "timestamp_utc": "2026-12-13T00:49:38Z",
+  "commit_sha": "cfd6bdef074a3e902a60df504f6f667f3fb54582",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch01.ActualHosts.Checks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.NewBatch01.exists_homogeneous_pencil_host_jet_floor",
+    "CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_host_jet_floor",
+    "CriticalEmbedding.NewBatch01.ordinary_pivot_model_nontrivial",
+    "CriticalEmbedding.NewBatch01.all_unit_affine_host_ray_menu",
+    "CriticalEmbedding.NewBatch01.ordinaryImmersionChart",
+    "CriticalEmbedding.NewBatch01.ordinaryImmersionRead",
+    "CriticalEmbedding.NewBatch01.ordinaryImmersionChart_split_derivative",
+    "CriticalEmbedding.NewBatch01.all_unit_quadratics_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.all_unit_affine_host_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.exists_square_pencil_host_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.all_unit_quadratics_family_sublevel_bound",
+    "CriticalEmbedding.NewBatch01.all_unit_affine_host_family_sublevel_bound"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch01/ActualHosts/Checks.lean": {
+      "bytes": 1249,
+      "git_blob_sha": "6ffaa93e97e91fd64e288eab7fb0068104e382e5"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch01.ActualHosts.Checks",
+      "exit_code": 0,
+      "duration_sec": 15.57,
+      "output_bytes": 47856
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.27,
+      "output_bytes": 17906
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 36.99
+}
