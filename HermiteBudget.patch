@@ -1,0 +1,1633 @@
+diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
+index e314c8e9c0389b979e02105acc66690c0726c5cb..b9d15de47e2a25641cd1e731a712d0945d6ff41f 100644
+--- a/CriticalEmbedding.lean
++++ b/CriticalEmbedding.lean
+@@ -29302,9 +29302,9 @@ placing the return. The finite input indices and constants precede the
+ choice of the sheet, center, radius, test directions and source mask.
+ The complementary amplitudes use the fixed section of the original
+ pencil, with its operator norm as price at every Schwartz order. -/
+-private theorem exists_priced_registered_harmonic_residual_with_section_and_fields
+-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
++private abbrev RegisteredHarmonicProfilesAt
++    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+     ∀ {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+     {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+     {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+@@ -29403,11 +29403,19 @@ private theorem exists_priced_registered_harmonic_residual_with_section_and_fiel
+         let strain := fun f ↦ quarticPacketComponent chart u w (linearStrain (I:=IM) σ₁ F₁ f) x
+         (strain U : ℂ)+Complex.I*(strain V : ℂ)-carrier x*row v =
+           2*carrier x*P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ +
+-            carrier x*row drift - 2*hom drift := by
++            carrier x*row drift - 2*hom drift
++
++private theorem exists_priced_registered_harmonic_residual_with_section_and_fields_uniform
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    let ids := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose
++    RegisteredHarmonicProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
+   classical
+-  obtain ⟨ids,fee,nonneg,buy⟩ := exists_physical_double_rows_rectangle
+-    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
+-  refine ⟨ids,fee,nonneg,?_⟩
++  intro ids
++  unfold RegisteredHarmonicProfilesAt
++  obtain ⟨fee,nonneg,buy⟩ := (exists_physical_double_rows_uniform_rectangle
++    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose_spec floor cap lower upper
++  refine ⟨fee,nonneg,?_⟩
+   intro Host law body F₁ chart σ₁ N₁ yc P j std c hc t ε pos sel paid he sF nonzero κ _ A₀ B₀ C₀ pa pb pc
+     ka kb kc ia ib ic sa sb sc source ss cs sub χ hχ cχ kχ buffer l harmonic hp grade d hd φ wave regφ Z ℓ Δ cG G₀ R₀ R_B F₀ E₀ ord
+     Ω field addr ξ β sym label rows carrier G str physical tests pair W gap rank metric geo
+@@ -29526,6 +29534,14 @@ private theorem exists_priced_registered_harmonic_residual_with_section_and_fiel
+   rw [actual]
+   linear_combination (norm := ring_nf) 2*kern + carrier x*hr - 2*hh
+ 
++private theorem exists_priced_registered_harmonic_residual_with_section_and_fields
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
++      RegisteredHarmonicProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose,
++    exists_priced_registered_harmonic_residual_with_section_and_fields_uniform (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper⟩
++
+ theorem exists_priced_registered_harmonic_residual_with_section
+     (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+     ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+@@ -29858,9 +29874,9 @@ theorem MaterialHaarRoom.registered_remainder_moving_tests
+ /-- Solve the next kernel equation on a general Schwartz source, with
+ the sampled sheet, frequency and center fixed. The input already carries
+ the sign of the previous error and receives no additional factor. -/
+-theorem exists_priced_registered_feedback_profiles
+-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
++abbrev RegisteredFeedbackProfilesAt
++    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee k l) ∧
+     ∀ {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+     {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {F₁ : M → Target}
+     {chart : OpenPartialHomeomorph M Model} {σ₁ : ℝ} {N₁ : NormalMeanChart Vg qFrame F₁ chart σ₁}
+@@ -29903,11 +29919,19 @@ theorem exists_priced_registered_feedback_profiles
+       (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+       ∀ k l : ℕ,
+         SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+-        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er := by
++        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er
++
++theorem exists_priced_registered_feedback_profiles_uniform
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    let ids := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose
++    RegisteredFeedbackProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
+   classical
+-  obtain ⟨ids,fee,nonneg,buy⟩ := exists_physical_double_rows_rectangle
+-    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper
+-  refine ⟨ids,fee,nonneg,?_⟩
++  intro ids
++  unfold RegisteredFeedbackProfilesAt
++  obtain ⟨fee,nonneg,buy⟩ := (exists_physical_double_rows_uniform_rectangle
++    (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose_spec floor cap lower upper
++  refine ⟨fee,nonneg,?_⟩
+   intro Host law body F₁ chart σ₁ N₁ yc P j c hc t ε pos sel paid field addr ξ β sym
+     physical tests pair W gap rank F input re im r s T
+   obtain ⟨A,B,left,prices⟩ := buy P j c hc t pos sel paid input
+@@ -29950,6 +29974,16 @@ theorem exists_priced_registered_feedback_profiles
+     apply Complex.ext <;> simp <;> linarith only [br,bi]
+   · exact ⟨rfl,rfl,back,estimates.2⟩
+ 
++#print axioms exists_priced_registered_feedback_profiles_uniform
++
++theorem exists_priced_registered_feedback_profiles
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
++      RegisteredFeedbackProfilesAt (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap ids := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame)).choose,
++    exists_priced_registered_feedback_profiles_uniform (n:=n) (M:=M) (Vg:=Vg) (qFrame:=qFrame) floor cap lower upper⟩
++
+ #print axioms exists_priced_registered_feedback_profiles
+ 
+ /-- The positive-frequency vacuum decays at one quarter in the
+@@ -59599,19 +59633,15 @@ set_option maxHeartbeats 75000000 in
+ /-- Start with the prescribed homogeneous Gaussian and force every
+ subsequent solve by the negative of the preceding measured remainder.
+ Both columns retain their actual section and all moment prices. -/
+-theorem MaterialHaarRoom.registered_primary_series
++abbrev MaterialHaarRoom.RegisteredPrimarySeriesAt
+     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+     {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+     {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+-    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+-    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+-    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+-    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+-    :
+-    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
++    (ε : ℝ) (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
+     ∀ (χ : ℕ → X → ℝ) (compact : ∀ i, HasCompactSupport (χ i))
+     (J₀ : ℕ → ℕ) {ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+     (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : ∀ i, tsupport (χ i) ⊆ ball y₀ r)
+@@ -59732,11 +59762,30 @@ theorem MaterialHaarRoom.registered_primary_series
+     let cov := fun i => ordinaryReturnCovectors c d β carrier (A i) (B i) (a i) (b i)
+     let H := fun i => (homogeneousStress N₁.stress G (fun w ↦ χ i w • (cov i w).1) x k : ℂ) +
+       Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ i w • (cov i w).2) x k : ℂ)
+-    (∑ i ∈ Finset.range (L₀+1), H i) = -(carrier x * src (L₀+1) y q) := by
++    (∑ i ∈ Finset.range (L₀+1), H i) = -(carrier x * src (L₀+1) y q)
++
++set_option maxHeartbeats 75000000 in
++theorem MaterialHaarRoom.registered_primary_series_uniform
++    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
++    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
++    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
++    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
++    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
++    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
++    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
++    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
++    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
++    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
++    :
++    let ids₀ := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
++    MaterialHaarRoom.RegisteredPrimarySeriesAt P j c center t basis ε ids₀ := by
+   classical
+-  obtain ⟨ids₀,fee₀,nn,inverse⟩ := exists_priced_registered_feedback_profiles
++  intro ids₀
++  unfold MaterialHaarRoom.RegisteredPrimarySeriesAt
++  obtain ⟨fee₀,nn,inverse⟩ := exists_priced_registered_feedback_profiles_uniform
+     (n:=n) (M:=M) (Vg:=S) (qFrame:=h) floor cap lower upper
+-  refine ⟨ids₀,fee₀,nn,?_⟩
++  refine ⟨fee₀,nn,?_⟩
+   intro χ compact J₀ ord Z mesh y₀ r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C room sample held metric geo
+     order ell hc reg cut field addr ξ β sym physical tests pair W gap raw Q chirp rank
+   have banks (i : ℕ) := P.registered_kernel_on_ball_gain_unit j c center t
+@@ -59810,6 +59859,27 @@ theorem MaterialHaarRoom.registered_primary_series
+       ring
+   exact telescopes (L₀+1) le_rfl
+ 
++#print axioms MaterialHaarRoom.registered_primary_series_uniform
++
++set_option maxHeartbeats 75000000 in
++theorem MaterialHaarRoom.registered_primary_series
++    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
++    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
++    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
++    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
++    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
++    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
++    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
++    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
++    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
++    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
++    :
++    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ),
++      MaterialHaarRoom.RegisteredPrimarySeriesAt P j c center t basis ε ids₀ := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
++    P.registered_primary_series_uniform std j c center t basis lower upper pos sel paid⟩
++
+ #print axioms MaterialHaarRoom.registered_primary_series
+ 
+ set_option maxHeartbeats 7500000 in
+@@ -59996,21 +60066,15 @@ set_option maxHeartbeats 95000000 in
+ the projection error displayed separately. The same fixed rectangles
+ certify all finite prefixes, and their depth is not tied to the order
+ of the projection series. -/
+-theorem MaterialHaarRoom.registered_primary_fields
++abbrev MaterialHaarRoom.RegisteredPrimaryFieldsAt
+     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+     {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+     {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+-    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+     (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+-    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
+-    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
+-    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+-    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+-    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+-    :
+-    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
++    (ε : ℝ) (ids₀ : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
+     ∀ (χ : ℕ → X → ℝ) (compact : ∀ i, HasCompactSupport (χ i))
+     (J₀ : ℕ → ℕ) {ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+     (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : ∀ i, tsupport (χ i) ⊆ ball y₀ r)
+@@ -60151,10 +60215,31 @@ theorem MaterialHaarRoom.registered_primary_fields
+         let q := back (registeredProjectionSeries (proj x - proj c) v m)
+         let drift := -proj x ((⇑(proj x-proj c))^[m+1] v)
+         (strain (∑ i ∈ I, U i) : ℂ) + Complex.I*(strain (∑ i ∈ I, V i) : ℂ) =
+-          2 * (-(carrier x * src (L₀+1) ((d:ℝ)⁻¹ • (x-c)) q) - ∑ i ∈ I, hom i drift) := by
++          2 * (-(carrier x * src (L₀+1) ((d:ℝ)⁻¹ • (x-c)) q) - ∑ i ∈ I, hom i drift)
++
++set_option maxHeartbeats 95000000 in
++theorem MaterialHaarRoom.registered_primary_fields_uniform
++    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
++    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
++    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
++    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
++    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
++    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
++    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
++    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
++    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
++    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
++    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
++    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
++    :
++    let ids₀ := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
++    MaterialHaarRoom.RegisteredPrimaryFieldsAt P j c center t basis ε ids₀ := by
+   classical
+-  obtain ⟨ids₀,fee₀,nn,purchase⟩ := P.registered_primary_series std j c center t basis lower upper pos sel paid
+-  refine ⟨ids₀,fee₀,nn,?_⟩
++  intro ids₀
++  unfold MaterialHaarRoom.RegisteredPrimaryFieldsAt
++  obtain ⟨fee₀,nn,purchase⟩ := P.registered_primary_series_uniform std j c center t basis lower upper pos sel paid
++  refine ⟨fee₀,nn,?_⟩
+   intro χ compact J₀ ord Z mesh y₀ r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C room sample held metric geo
+     order ell hc reg cut field addr ξ β sym physical tests pair W gap raw Q chirp rank
+   obtain ⟨K₀,F₀',nk,nf,bank⟩ := purchase χ compact J₀ room sample held metric geo order ell hc reg cut rank
+@@ -60184,6 +60269,29 @@ theorem MaterialHaarRoom.registered_primary_fields
+   rw [backX] at eq
+   exact eq
+ 
++#print axioms MaterialHaarRoom.registered_primary_fields_uniform
++
++set_option maxHeartbeats 95000000 in
++theorem MaterialHaarRoom.registered_primary_fields
++    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
++    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
++    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
++    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
++    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
++    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
++    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
++    (he : chart ∈ IsManifold.maximalAtlas IM ∞ M)
++    (sF : ContMDiff IM 𝓘(ℝ,Y) ∞ F₁) (nonzero : σ₁ ≠ 0)
++    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
++    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
++    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
++    :
++    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ),
++      MaterialHaarRoom.RegisteredPrimaryFieldsAt P j c center t basis ε ids₀ := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
++    P.registered_primary_fields_uniform std j c center t basis he sF nonzero lower upper pos sel paid⟩
++
+ #print axioms MaterialHaarRoom.registered_primary_fields
+ 
+ /-- The ordinary two-row solver differentiates a carrier at frequency
+@@ -67328,9 +67436,9 @@ end RegisteredGramGrade
+ owner chart. The source is exactly the owner's zero extension of the
+ grid mask. Both directions read the same four profiles and one pair
+ of real fields. The owner radius is twice the paid chart displacement. -/
+-theorem exists_registered_cross_chart_slot_all_orders
+-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ,
++abbrev RegisteredCrossChartSlotAt
++    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee : ℕ → ℕ → ℝ,
+     (∀ k l, 0 ≤ fee k l) ∧
+     ∀ grade depth : ℕ,
+     let m := quarticFeedbackBase grade depth 0
+@@ -67597,11 +67705,19 @@ theorem exists_registered_cross_chart_slot_all_orders
+             (max 1 ((site.δ/(v:ℝ))^k) * total) ≤ «D».packetError i z k s) →
+         «D».ModeReady site.chart site.obs F₁ σ₁ site.δ m s directed ∧
+         ∀ i, ∀ z ∈ site.obs i, NativePacketBound (site.chart i) z (m+2) site.δ directed.imagField
+-          (if (site.chart i).symm z ∈ tsupport V then price observed else 0)) := by
++          (if (site.chart i).symm z ∈ tsupport V then price observed else 0))
++
++theorem exists_registered_cross_chart_slot_all_orders_uniform
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    let ids := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
++    RegisteredCrossChartSlotAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
+   classical
+-  obtain ⟨ids,fee,nn,buy⟩ := exists_priced_registered_harmonic_residual_with_section_and_fields
++  intro ids
++  unfold RegisteredCrossChartSlotAt
++  obtain ⟨fee,nn,buy⟩ := exists_priced_registered_harmonic_residual_with_section_and_fields_uniform
+     (n:=n) (M:=M) (Vg:=S) (qFrame:=h) floor cap lower upper
+-  refine ⟨ids,fee,nn,?_⟩
++  refine ⟨fee,nn,?_⟩
+   intro grade depth m J₀ high site owner tensor met Host law body rad rooms part
+   obtain ⟨K,nK,provide⟩ := part.exists_registered_owner_grid_price rooms J₀
+   refine ⟨K,nK,?_⟩
+@@ -67967,6 +68083,16 @@ theorem exists_registered_cross_chart_slot_all_orders
+     exact registered_opposite_slot actual first o N₁.stress source ball₀ label dest s mode
+       (price observed) cp pp hw (ready positiveTable hw (fun _ => rfl) (fun _ => rfl) sign fees)
+ 
++#print axioms exists_registered_cross_chart_slot_all_orders_uniform
++
++theorem exists_registered_cross_chart_slot_all_orders
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
++      RegisteredCrossChartSlotAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
++    exists_registered_cross_chart_slot_all_orders_uniform (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper⟩
++
+ #print axioms exists_registered_cross_chart_slot_all_orders
+ 
+ theorem exists_registered_cross_chart_slot (grade depth : ℕ)
+@@ -68328,9 +68454,9 @@ set_option maxRecDepth 18000
+ /-- One solution for both registered signs at every matching row of a
+ nonempty grid cell. Both observations use the same plateaux, real fields,
+ clock and kernel prices. Only the selected packet's own node is tested. -/
+-theorem exists_registered_cross_chart_pair_all_orders
+-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ,
++abbrev RegisteredCrossChartPairAt
++    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee : ℕ → ℕ → ℝ,
+     (∀ k l, 0 ≤ fee k l) ∧
+     ∀ grade depth : ℕ,
+     let m := quarticFeedbackBase grade depth 0
+@@ -68603,11 +68729,19 @@ theorem exists_registered_cross_chart_pair_all_orders
+           (∀ b, ∀ y ∈ site.obs b, NativePacketBound (site.chart b) y (m+2) site.δ
+             (fields a).imagField (data.packetValue b y a)) ∧
+           (∀ b, ∀ y ∈ site.obs b, 0 ≤ data.packetValue b y a ∧
+-            ∀ k ≤ m, 0 ≤ data.packetError b y k a) := by
++            ∀ k ≤ m, 0 ≤ data.packetError b y k a)
++
++theorem exists_registered_cross_chart_pair_all_orders_uniform
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    let ids := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
++    RegisteredCrossChartPairAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
+   classical
+-  obtain ⟨ids,fee,nn,plans⟩ := exists_registered_cross_chart_slot_all_orders
++  intro ids
++  unfold RegisteredCrossChartPairAt
++  obtain ⟨fee,nn,plans⟩ := exists_registered_cross_chart_slot_all_orders_uniform
+     (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper
+-  refine ⟨ids,fee,nn,?_⟩
++  refine ⟨fee,nn,?_⟩
+   intro grade depth m J₀ high site owner tensor met Host law body rad rooms part
+   obtain ⟨K,nK,provide⟩ := plans grade depth J₀ high (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
+     (Host:=Host) (law:=law) (body:=body) (rad:=rad) rooms part
+@@ -68725,6 +68859,16 @@ theorem exists_registered_cross_chart_pair_all_orders
+       · exact (sign b y hy).1
+     exact ⟨bound.1.trans le,fun k hk => (bound.2 k hk).trans le⟩
+ 
++#print axioms exists_registered_cross_chart_pair_all_orders_uniform
++
++theorem exists_registered_cross_chart_pair_all_orders
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
++      RegisteredCrossChartPairAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
++    exists_registered_cross_chart_pair_all_orders_uniform (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper⟩
++
+ #print axioms exists_registered_cross_chart_pair_all_orders
+ 
+ theorem exists_registered_cross_chart_pair (grade depth : ℕ)
+@@ -69670,9 +69814,9 @@ end RegisteredQuadraticTotals
+ /-- Diagonal placement of every selected quadratic single-letter row.
+ The witness records the shared physical purchase, including both signs and
+ the exact tariffs from which the diagonal entries were read. -/
+-theorem exists_registered_quadratic_total_all_orders
+-    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
+-    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee : ℕ → ℕ → ℝ,
++abbrev RegisteredQuadraticTotalAt
++    (floor cap : ℝ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) : Prop :=
++    ∃ fee : ℕ → ℕ → ℝ,
+     (∀ k l, 0 ≤ fee k l) ∧
+     ∀ grade depth : ℕ,
+     let m := quarticFeedbackBase grade depth 0
+@@ -70005,11 +70149,19 @@ theorem exists_registered_quadratic_total_all_orders
+               meanError := 0
+               packetError := fun b y k a => if active a ∧ (site.chart b).symm y ∈ room then feeAt k else 0 }
+           raw = data ∧ placed = mode
+-    registeredPairTotal grid origins mesh idx m timing witness := by
++    registeredPairTotal grid origins mesh idx m timing witness
++
++theorem exists_registered_quadratic_total_all_orders_uniform
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    let ids := (exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose
++    RegisteredQuadraticTotalAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
+   classical
+-  obtain ⟨ids,fee,nn,plans⟩ := exists_registered_cross_chart_pair_all_orders
++  intro ids
++  unfold RegisteredQuadraticTotalAt
++  obtain ⟨fee,nn,plans⟩ := exists_registered_cross_chart_pair_all_orders_uniform
+     (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper
+-  refine ⟨ids,fee,nn,?_⟩
++  refine ⟨fee,nn,?_⟩
+   intro grade depth m J₀ high site owner tensor met Host law body rad rooms part
+   obtain ⟨K,nK,provide⟩ := plans grade depth J₀ high (site:=site) (owner:=owner) (tensor:=tensor) (met:=met)
+     (Host:=Host) (law:=law) (body:=body) (rad:=rad) rooms part
+@@ -70250,6 +70402,16 @@ theorem exists_registered_quadratic_total_all_orders
+     fun h => outside (union_subset_union Subset.rfl incl h)
+   simp [data,gone]
+ 
++#print axioms exists_registered_quadratic_total_all_orders_uniform
++
++theorem exists_registered_quadratic_total_all_orders
++    (floor cap : ℝ) (lower : 0 < floor) (upper : 0 ≤ cap) :
++    ∃ ids : ℕ → ℕ → Finset (ℕ × ℕ),
++      RegisteredQuadraticTotalAt (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap ids := by
++  exact ⟨(exists_physical_double_rows_uniform_rectangle
++      (n:=n) (M:=M) (Vg:=S) (qFrame:=h)).choose,
++    exists_registered_quadratic_total_all_orders_uniform (n:=n) (M:=M) (L:=L) (S:=S) (h:=h) floor cap lower upper⟩
++
+ #print axioms exists_registered_quadratic_total_all_orders
+ 
+ theorem exists_registered_quadratic_total (grade depth : ℕ)
+@@ -71574,6 +71736,90 @@ theorem registered_elected_degree_covers (ids : ℕ → ℕ → Finset (ℕ × 
+ #print axioms registered_stage_demand_ge
+ #print axioms registered_elected_degree_covers
+ 
++/-- Both Hermite tables and the direct real and imaginary sums use the
++same input rectangle. At each step the spare annular moments are still
++available at the preceding order, even if a smaller output is read. -/
++theorem registered_primary_hermite_inputs
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ) :
++    let extra := registeredPrimarySectionSlots ids
++    let grade := fun i => registeredPrimaryOrder ids extra N J (ℓ+1-i)
++    let rect := registeredPrimaryRectangles ids N J ℓ
++    ∀ i : Fin (ℓ+1), ∀ m ≤ grade (i.val+1),
++      m+1 ≤ grade i.val ∧
++      (∀ p ∈ Finset.Iic (m+2,m+1) ∪ Finset.Iic (m+1,m+2),
++        ids p.1 p.2 ⊆ rect i ∧
++        (ids p.1 p.2).sup Prod.fst + N ≤ grade i.val ∧
++        (ids p.1 p.2).sup Prod.snd ≤ grade i.val ∧
++        ∀ z ∈ ids p.1 p.2, z.1 + N ≤ grade i.val ∧ z.2 ≤ grade i.val) ∧
++      (∀ w ≤ m, ∀ l ∈ Finset.range (m+2),
++        (w,l) ∈ rect i ∧ w+N ≤ grade i.val ∧ l ≤ grade i.val) := by
++  intro extra grade rect i m hm
++  obtain ⟨_,eq,mom,der,_⟩ := (registered_primary_rectangles_fit ids N J ℓ).2 i
++  change rect i = registeredPrimaryRequest ids extra (grade (i.val+1)) at eq
++  have bound (z : ℕ × ℕ) (hz : z ∈ rect i) :
++      z.1 + N ≤ grade i.val ∧ z.2 ≤ grade i.val :=
++    ⟨(Nat.add_le_add_right (Finset.le_sup (f:=Prod.fst) hz) N).trans mom,
++     (Finset.le_sup (f:=Prod.snd) hz).trans der⟩
++  have direct (w l : ℕ) (hw : w ≤ m) (hl : l ≤ m+1) : (w,l) ∈ rect i := by
++    rw [eq]
++    exact Finset.mem_union_right _ (Finset.mem_Iic.mpr
++      ⟨hw.trans hm,hl.trans (Nat.add_le_add_right hm 1)⟩)
++  refine ⟨(bound (m,m+1) (direct _ _ le_rfl le_rfl)).2,?_,?_⟩
++  · intro p hp
++    have sub : ids p.1 p.2 ⊆ rect i := by
++      rw [eq]
++      intro z hz
++      refine Finset.mem_union_left _ ?_
++      rcases Finset.mem_union.mp hp with left | right
++      · refine Finset.mem_union_left _ ?_
++        exact Finset.mem_biUnion.mpr ⟨p,Finset.mem_Iic.mpr
++          ((Finset.mem_Iic.mp left).trans
++            ⟨Nat.add_le_add_right hm 2,Nat.add_le_add_right hm 1⟩),hz⟩
++      · refine Finset.mem_union_right _ ?_
++        exact Finset.mem_biUnion.mpr ⟨p,Finset.mem_Iic.mpr
++          ((Finset.mem_Iic.mp right).trans
++            ⟨Nat.add_le_add_right hm 1,Nat.add_le_add_right hm 2⟩),hz⟩
++    refine ⟨sub,?_,?_,fun z hz => bound z (sub hz)⟩
++    · have h : (ids p.1 p.2).sup Prod.fst ≤ (rect i).sup Prod.fst := Finset.sup_mono sub
++      exact (Nat.add_le_add_right h N).trans mom
++    · have h : (ids p.1 p.2).sup Prod.snd ≤ (rect i).sup Prod.snd := Finset.sup_mono sub
++      exact h.trans der
++  · intro w hw l hl
++    have mem := direct w l hw (Nat.le_of_lt_succ (Finset.mem_range.mp hl))
++    exact ⟨mem,bound (w,l) mem⟩
++
++#print axioms registered_primary_hermite_inputs
++
++/-- The profile at step i uses the order after reading its source.
++The infinite sequence stabilizes at the final order. This supplies
++the extra derivative of the cutoff at every index of primary_series. -/
++theorem registered_primary_profile_orders
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ) :
++    let extra := registeredPrimarySectionSlots ids
++    let need := registeredPrimaryOrder ids extra N J (ℓ+1)
++    let profile := fun i => registeredPrimaryOrder ids extra N J (ℓ-i)
++    profile ℓ = J ∧ (∀ i, J ≤ profile i ∧ profile i+1 ≤ need) ∧
++      ∀ (i : ℕ) (hi : i < ℓ),
++        let following := registeredPrimaryRectangles ids N J ℓ ⟨i+1,Nat.succ_lt_succ hi⟩
++        following.sup Prod.fst+N ≤ profile i ∧ following.sup Prod.snd ≤ profile i := by
++  intro extra need profile
++  have orders := registered_primary_orders ids extra N J ℓ
++  have top : profile 0+1 ≤ need := by
++    simpa only [profile,need,Nat.sub_zero,Nat.add_sub_cancel] using
++      ((registered_primary_orders ids extra N J (ℓ+1)).2.2 0 (Nat.succ_pos ℓ)).2.2.2
++  refine ⟨orders.1,?_,?_⟩
++  · intro i
++    have sub := registered_primary_orders ids extra N J (ℓ-i)
++    exact ⟨sub.1.ge.trans (sub.2.1 (ℓ-i)),
++      (Nat.add_le_add_right (orders.2.1 i) 1).trans top⟩
++  · intro i hi following
++    have fit := (registered_primary_rectangles_fit ids N J ℓ).2 ⟨i+1,Nat.succ_lt_succ hi⟩
++    have h : registeredPrimaryOrder ids extra N J (ℓ+1-(i+1)) = profile i := by
++      rw [show ℓ+1-(i+1) = ℓ-i by omega]
++    exact ⟨fit.2.2.1.trans h.le,fit.2.2.2.1.trans h.le⟩
++
++#print axioms registered_primary_profile_orders
++
+ def registeredPrimaryDirect {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+     (w J : ℕ) (u v : SchwartzMap X (StrongDual ℝ K)) : ℝ :=
+   (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l v) +
+@@ -72008,6 +72254,507 @@ theorem registered_reserved_count_growth
+ 
+ #print axioms registered_reserved_count_growth
+ 
++/-- The rotating window asks for grade+4, including the cutoff. The
++section sum at grade+3 has exactly these derivatives. The earlier
++velocity also covers all later source orders, including the exit. -/
++theorem registered_primary_rotation_orders
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (base depth N ℓ : ℕ) :
++    let grade := quarticFeedbackBase base depth
++    let J := grade 0+3
++    let extra := registeredPrimarySectionSlots ids
++    let profile := fun p => registeredPrimaryOrder ids extra N J (ℓ-p)
++    let need := registeredPrimaryOrder ids extra N J (ℓ+1)
++    (∀ i : Fin 3, ∀ p, grade i+4 ≤ profile p+1 ∧ profile p+1 ≤ need) ∧
++      (∀ i k : Fin 3, i < k →
++        quarticFeedbackSourceOrder base depth k ≤ grade i+2) ∧
++      (∀ i : Fin 2,
++        quarticFeedbackSourceOrder base depth i.succ = grade i.castSucc+2) := by
++  intro grade J extra profile need
++  refine ⟨?_,quarticFeedback_earlier_order base depth,
++    fun i => (quarticFeedback_successive_orders base depth i).symm⟩
++  intro i p
++  have below : grade i ≤ grade 0 := by
++    fin_cases i <;> simp [grade,quarticFeedbackBase] <;> omega
++  obtain ⟨lo,hi⟩ := (registered_primary_profile_orders ids N J ℓ).2.1 p
++  have order : grade i+3 ≤ profile p := (Nat.add_le_add_right below 3).trans lo
++  exact ⟨Nat.succ_le_succ order,hi⟩
++
++/-- The direct section alone costs one derivative at every step.
++Consequently the high order of the Hermite source cannot be inferred
++from the ordinary quartic source receipt at the same depth. -/
++theorem registered_primary_source_order_gap
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (base depth N : ℕ) :
++    let J := quarticFeedbackBase base depth 0+3
++    let extra := registeredPrimarySectionSlots ids
++    let need := registeredPrimaryOrder ids extra N J (depth+1)
++    quarticFeedbackSourceOrder base depth 0 < need := by
++  intro J extra need
++  have lower (k : ℕ) : J+k ≤ registeredPrimaryOrder ids extra N J k := by
++    induction k with
++    | zero => exact le_rfl
++    | succ k ih =>
++      let m := registeredPrimaryOrder ids extra N J k
++      have mem : (m,m+1) ∈ registeredPrimaryRequest ids extra m :=
++        Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++      rw [registeredPrimaryOrder]
++      exact (Nat.succ_le_succ ih).trans
++        ((Finset.le_sup (f:=Prod.snd) mem).trans (le_max_right _ _))
++  exact lower (depth+1)
++
++#print axioms registered_primary_rotation_orders
++#print axioms registered_primary_source_order_gap
++
++/-- A numerical choice before the Gaussian election. Seven spare
++moments at exponent e/5120 leave the same exponent as the movement
++on a ball enlarged by e/5120 inside the e/640 window. After one
++spectral loss, twice the native number of steps still gives power 3. -/
++theorem registered_primary_annular_exponents
++    (n stage : ℕ) (inventory : ℝ) (nn : 0 ≤ inventory) :
++    let par := physicalSamplingParameters n stage inventory nn
++    let depth := nativeGridFeedbackDepth n stage
++    let δ₀ := blockExponent stage/5120
++    let gain := 7*δ₀-par.η
++    let ℓ := 2*depth+1
++    7*δ₀ = blockExponent stage/640-δ₀ ∧
++      0 < gain ∧ 3 ≤ gain*((ℓ+1:ℕ):ℝ) := by
++  intro par depth δ₀ gain ℓ
++  have eta : par.η ≤ blockExponent stage/8192 :=
++    (feedbackSamplingEta_spec n stage nn).2.1
++  have enough : physicalFeedbackGain stage ≤ 2*gain := by
++    unfold physicalFeedbackGain physicalFeedbackMargin gain δ₀
++    linarith only [eta,blockExponent_pos stage]
++  have pos : 0 < gain := by linarith only [enough,physicalFeedbackGain_pos stage]
++  refine ⟨by unfold δ₀; ring,pos,?_⟩
++  have step : 3 ≤ physicalFeedbackGain stage*((depth+1:ℕ):ℝ) :=
++    (nativeGridFeedbackDepth_spec n stage).2
++  apply (step.trans (mul_le_mul_of_nonneg_right enough (Nat.cast_nonneg _))).trans_eq
++  unfold ℓ
++  push_cast
++  ring
++
++#print axioms registered_primary_annular_exponents
++
++/-- The unweighted table in registered_harmonic_leading_table at
++grade+4 is a subtable of the first Hermite box. The direct section
++uses the indicated range, with the very same input rectangle. -/
++theorem registered_primary_rotating_table
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (base depth N ℓ : ℕ) :
++    let grade := quarticFeedbackBase base depth
++    let J := grade 0+3
++    let extra := registeredPrimarySectionSlots ids
++    let prior := fun i => registeredPrimaryOrder ids extra N J (ℓ+1-i)
++    let rect := registeredPrimaryRectangles ids N J ℓ
++    ∀ (i : Fin (ℓ+1)) (t : Fin 3),
++      let out := Finset.Iic (0,grade t+4)
++      let req := out.biUnion fun p => ids p.1 p.2
++      req ⊆ rect i ∧ req.sup Prod.snd ≤ prior i.val ∧
++      ∀ l ∈ Finset.range (grade t+3+2),
++        (0,l) ∈ rect i ∧ l ≤ prior i.val := by
++  intro grade J extra prior rect i t out req
++  have below : grade t+3 ≤ prior (i.val+1) := by
++    have h := ((registered_primary_rotation_orders ids base depth N ℓ).1 t i.val).1
++    unfold prior
++    rw [show ℓ+1-(i.val+1) = ℓ-i.val by omega]
++    exact Nat.le_of_succ_le_succ h
++  obtain ⟨_,parts,direct⟩ :=
++    registered_primary_hermite_inputs ids N J ℓ i (grade t+3) below
++  have inc : req ⊆ rect i := by
++    intro z hz
++    obtain ⟨p,hp,hz⟩ := Finset.mem_biUnion.mp hz
++    have small : p ≤ (0,grade t+4) := Finset.mem_Iic.mp hp
++    have first : p ∈ Finset.Iic (grade t+3+2,grade t+3+1) :=
++      Finset.mem_Iic.mpr (small.trans ⟨Nat.zero_le _,le_rfl⟩)
++    exact (parts p (Finset.mem_union_left _ first)).1 hz
++  have der : (rect i).sup Prod.snd ≤ prior i.val :=
++    ((registered_primary_rectangles_fit ids N J ℓ).2 i).2.2.2.1
++  have sub : req.sup Prod.snd ≤ (rect i).sup Prod.snd := Finset.sup_mono inc
++  refine ⟨inc,sub.trans der,?_⟩
++  intro l hl
++  have read := direct 0 (Nat.zero_le _) l hl
++  exact ⟨read.1,read.2.2⟩
++
++#print axioms registered_primary_rotating_table
++
++/-- The largest observed ratio is itself an observed ratio. The choice
++works simultaneously for all smaller input moments, including zero. -/
++theorem registered_slot_product_le_peak {ℓ : ℕ}
++    (rect : Fin (ℓ+1) → Finset (ℕ × ℕ)) (R : Fin (ℓ+1) → ℝ)
++    (one : ∀ j, 1 ≤ R j) :
++    ∃ r : Fin (ℓ+1), ∀ p : Fin (ℓ+1) → ℕ,
++      (∀ j, p j ≤ (rect j).sup Prod.fst) →
++      (∏ j, (R j)^(p j)) ≤ ∏ j, (R r)^((rect j).sup Prod.fst) := by
++  obtain ⟨r,_,top⟩ := Finset.exists_max_image Finset.univ R ⟨0,Finset.mem_univ _⟩
++  refine ⟨r,?_⟩
++  intro p hp
++  apply Finset.prod_le_prod₀
++  · exact fun j _ => pow_nonneg (zero_le_one.trans (one j)) _
++  · intro j _
++    exact (pow_le_pow_left₀ (zero_le_one.trans (one j)) (top j (Finset.mem_univ _)) (p j)).trans
++      (pow_le_pow_right₀ (one r) (hp j))
++
++#print axioms registered_slot_product_le_peak
++
++/-- Each contact uses its own band, chart, center and radius ratio.
++The elected parameter uses the full reserve, whereas the chart constant
++is raised only to the sum of the moments of the rectangles in use. -/
++theorem registered_varying_slot_moments
++    (site : MixedPhysicalSite (ℕ⊕ℕ) L n M)
++    (k m N J ℓ : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ))
++    (reserve : ℕ) (covered : registeredPrimaryReserve ids N J ℓ ≤ reserve)
++    (early rates : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
++    (count slots : ℕ) (pre : ℝ) (mass intensity shape frequency : ℝ≥0)
++    (e : Fin (ℓ+1) → OpenPartialHomeomorph M (CriticalEmbedding.E n))
++    (mask : Fin (ℓ+1) → M → ℝ)
++    {B : Fin (ℓ+1) → Set (CriticalEmbedding.E n)}
++    (inside : ∀ j, B j ⊆ (e j).target)
++    (contact : ∀ j, (tsupport (mask j) ∩ ((e j).symm '' B j)).Nonempty)
++    (c z : Fin (ℓ+1) → CriticalEmbedding.E n) :
++    let rect := registeredPrimaryRectangles ids N J ℓ
++    let K := registeredPrimaryReserve ids N J ℓ
++    let base := registeredReservedSeed det reserve
++    let geo : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
++    let P := registeredCalibratedStart (q:=q) tensor dual basis geo k m early base d power
++    let raw := registeredPhysicalAtomsFrom geo k m count slots base d power pre
++      mass intensity shape frequency
++    let actual := registeredFirstMovement raw
++    let costs := actual.physicalAtlasPrices site.atlas site.window site.closed site.inside k m
++    let growth := fun i : Fin 2 => ((i.val+1:ℕ):ℝ≥0)*costs.primaryCount.loss
++    let h₀ := site.amplitude
++    let A := (original_charged_chart_displacement_near site.atlas geo).choose_spec.2.choose
++    let radius := 2*(A*((2*((n:ℝ)+1))*Real.sqrt (h₀^(blockExponent k))))
++    let H := 1+8*A*((n:ℝ)+1)+2*Real.sqrt (n:ℝ)
++    ∀ x : Fin (ℓ+1) → ℝ, (∀ j, x j = blockExponent k ∨ x j = blockExponent k+2*P.β) →
++      let width := fun j => Real.sqrt (h₀^(x j))
++      let R := fun j => max 1 ((radius+dist (z j) (c j))/width j)
++      (∀ j, B j ⊆ Metric.closedBall (c j) (Real.sqrt (n:ℝ)*(width j*(2/h₀^P.β)))) →
++      (∀ j, tsupport ((e j).target.indicator (mask j ∘ ((e j).symm : CriticalEmbedding.E n → M))) ⊆
++        Metric.ball (z j) radius) →
++      (∀ j, ∀ a : ℕ, (R j)^a ≤ H^a*h₀^(-((a:ℝ)*P.β))) ∧
++      ∀ p : Fin (ℓ+1) → ℕ, (∀ j, p j ≤ (rect j).sup Prod.fst) →
++      ∀ s : ℕ, (∏ j, (R j)^(p j))*(h₀^(-P.η))^s ≤
++        H^K*h₀^(-(((s+1:ℕ):ℝ)*P.η)) ∧
++      ∀ i, ((s+1:ℕ):ℝ) ≤ (growth i:ℝ) →
++        (∏ j, (R j)^(p j))*(h₀^(-P.η))^s ≤ H^K*h₀^(-(growth i:ℝ)*(P.β+P.η)) := by
++  intro rect K base geo P raw actual costs growth h₀ A radius H x band width R reach held
++  have step (j : Fin (ℓ+1)) : ∀ a : ℕ, (R j)^a ≤ H^a*h₀^(-((a:ℝ)*P.β)) :=
++    (registered_slot_moment_price site P (band j) (e j) (mask j) (inside j)
++      (contact j) (c j) (z j) (reach j) (held j)).2.2
++  refine ⟨step,?_⟩
++  obtain ⟨r,peak⟩ := registered_slot_product_le_peak rect R (fun _ => le_max_left _ _)
++  have elected : nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++      tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n) = P :=
++    (registered_physical_election_from (q:=q) tensor dual basis geo k m count slots
++      base d power pre mass intensity shape frequency early rates).2.1
++  have amount : ((costs.mean 1).loss:ℝ) = (reserve:ℝ) := by
++    exact (congrArg (fun x : ℝ≥0 => (x:ℝ)) (registered_reserved_seed_loss det reserve)).trans
++      (NNReal.coe_natCast reserve)
++  have fit : (K:ℝ) ≤ ((costs.mean 1).loss:ℝ) := by
++    rw [amount]
++    exact Nat.cast_le.mpr covered
++  have pay := original_prepaid_second_mean_loss (Key₁:=ℕ⊕ℕ) (Atlas₁:=L) (codim₁:=q)
++    (Manifold₁:=M) tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n)
++  simp only [elected] at pay
++  have one : 1 ≤ A := (original_charged_chart_displacement_near site.atlas geo).choose_spec.2.choose_spec.1
++  have nonneg : 0 ≤ H := by
++    have : 0 ≤ A := zero_le_one.trans one
++    unfold H
++    positivity
++  intro p hp s
++  have paid := pay.2 ℓ rect fit h₀ (R r) H site.positive site.small nonneg (step r) s
++  have reduced := mul_le_mul_of_nonneg_right (peak p hp)
++    (pow_nonneg (Real.rpow_nonneg site.positive.le (-P.η)) s)
++  exact ⟨reduced.trans paid.1,fun i hi => reduced.trans (paid.2 i hi)⟩
++
++#print axioms registered_varying_slot_moments
++
++/-- One more rectangle at the input end pays for the derivative order of
++the whole chain. Dropping its head leaves exactly the original moments. -/
++theorem registered_primary_guard (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ) :
++    let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
++    let K := registeredPrimaryReserve ids N J ℓ
++    let reserve := registeredPrimaryReserve ids N J (ℓ+1)
++    J + (ℓ+1) ≤ need ∧ need + K ≤ reserve := by
++  intro need K reserve
++  let order := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J
++  have step (j : ℕ) : order j + 1 ≤ order (j+1) := by
++    have nextOrder := ((registered_primary_orders ids (registeredPrimarySectionSlots ids)
++      N J (j+1)).2.2 0 (Nat.succ_pos j)).2.2.2
++    simpa only [Nat.sub_zero,Nat.add_sub_cancel,order] using nextOrder
++  have depth (j : ℕ) : J + j ≤ order j := by
++    induction j with
++    | zero => exact le_rfl
++    | succ j ih => exact (Nat.succ_le_succ ih).trans (step j)
++  refine ⟨depth (ℓ+1),?_⟩
++  let rect := registeredPrimaryRectangles ids N J (ℓ+1)
++  have mem : (need,need+1) ∈ rect 0 :=
++    Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++  have head : need ≤ (rect 0).sup Prod.fst := Finset.le_sup (f:=Prod.fst) mem
++  have tail (i : Fin (ℓ+1)) : rect i.succ = registeredPrimaryRectangles ids N J ℓ i := by
++    dsimp only [rect,registeredPrimaryRectangles,Fin.val_succ]
++    rw [show ℓ+1-(i.val+1) = ℓ-i.val by omega]
++  change need + K ≤ ∑ i, (rect i).sup Prod.fst
++  rw [Fin.sum_univ_succ]
++  simp only [tail]
++  exact Nat.add_le_add_right head K
++
++#print axioms registered_primary_guard
++
++/-- The fourth inventory entry contains the second mean in the third
++velocity and then in the first Gram term. Keep all four primary counts. -/
++theorem registered_second_mean_four_counts
++    (k m : ℕ) (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts) :
++    let P := nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++      tensor dual basis k m rates costs (nativeGridCountRate L n)
++    (4*(costs.primaryCount.loss:ℝ) + ((costs.mean 1).loss:ℝ)) * (P.β+P.η) ≤ 1/160 := by
++  intro P
++  let depth := nativeGridFeedbackDepth n k
++  let count := nativeGridCountRate L n
++  let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++    tensor dual basis m depth rates costs count
++  let fees := nativeGridParameterLoss (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++    tensor dual basis k m rates costs count
++  have folded (N : ℕ) (mask U V W : ForcingSeedRate) :
++      W.loss ≤ (foldedPhysicalSeedRate tensor N 1 mask U V W 2).loss := by
++    let Q := quarticGramSeedRate N U V W 2
++    have gram : W.loss ≤ (seedGramRate N U W).loss :=
++      le_add_of_nonneg_left (show 0 ≤ (0:ℝ≥0)+U.loss from bot_le)
++    have inGram : W.loss ≤ Q.loss := by
++      change W.loss ≤ max (max (seedGramRate N U W).loss (seedGramRate N W U).loss)
++        (seedGramRate N V V).loss
++      exact gram.trans ((le_max_left _ _).trans (le_max_left _ _))
++    change W.loss ≤ (0 + mask.loss) + max Q.loss Q.loss
++    rw [zero_add,max_self]
++    exact inGram.trans (le_add_of_nonneg_left bot_le)
++  let word₁ := (prepaidGridReturn (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++    tensor dual basis (rates 1) (quarticFeedbackBase m depth 1) depth (costs.det 1)).2
++  let rest₁ := mixedActiveSeedRate 3 costs.primaryCount (ForcingSeedRate.fixed count)
++    ((ForcingSeedRate.fixed (costs.chart 1)).times ((book.1 1).positiveRate.times word₁))
++  have third : book.2 2 = (costs.mean 1).plus rest₁ := rfl
++  have carried : (costs.mean 1).loss ≤ (book.2 2).loss := by
++    rw [third]
++    change (costs.mean 1).loss ≤ max (costs.mean 1).loss rest₁.loss
++    exact le_max_left _ _
++  have source : (costs.mean 1).loss ≤ (book.1 2).loss := by
++    have stage : book.1 2 = foldedPhysicalSeedRate tensor
++        (quarticFeedbackSourceOrder m depth 2) 1 (costs.mask 2)
++        (book.2 0) (book.2 1) (book.2 2) 2 :=
++      prepaidGridBook_stage (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++        tensor dual basis m depth rates costs count 2
++    rw [stage]
++    exact carried.trans (folded (quarticFeedbackSourceOrder m depth 2) (costs.mask 2)
++      (book.2 0) (book.2 1) (book.2 2))
++  have paid := physicalSamplingParameters_fee n k Finset.univ fees (Finset.mem_univ (2 : Fin 3))
++  change (4*(costs.primaryCount.loss:ℝ) + ((book.1 2).loss:ℝ)) * (P.β+P.η) ≤ 1/160 at paid
++  exact (mul_le_mul_of_nonneg_right
++    (add_le_add le_rfl (NNReal.coe_le_coe.mpr source))
++    (add_nonneg P.beta_pos.le P.eta_pos.le)).trans paid
++
++#print axioms registered_second_mean_four_counts
++
++/-- Spend the guarded purchase on the actual table, with arbitrary late
++prices. The auxiliary quadrature order already dominates the Hermite
++input. This also pays one spectral loss per step without an assumption
++on the number of occupied letters. -/
++theorem registered_guarded_table_loss
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ k m : ℕ)
++    (early rates : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
++    (count slots : ℕ) (pre : ℝ) (mass intensity shape frequency : ℝ≥0) :
++    let K := registeredPrimaryReserve ids N J ℓ
++    let reserve := registeredPrimaryReserve ids N J (ℓ+1)
++    let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
++    let base := registeredReservedSeed det reserve
++    let P := registeredCalibratedStart (q:=q) tensor dual basis geometry k m early base d power
++    let raw := registeredPhysicalAtomsFrom geometry k m count slots base d power pre
++      mass intensity shape frequency
++    let actual := registeredFirstMovement raw
++    let costs := actual.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside k m
++    let C := (costs.primaryCount.loss:ℝ)
++    (K:ℝ)*P.β < P.η ∧
++    (∀ a : ℕ, (9/8:ℝ) < P.β*((a:ℝ)+1) → need ≤ a) ∧
++    ∀ s : ℕ, s ≤ ℓ+1 →
++      (K:ℝ)*P.β + (s:ℝ)*P.η + 4*C*(P.β+P.η) ≤ 1/160 := by
++  intro K reserve need base P raw actual costs C
++  obtain ⟨depth,pad⟩ := registered_primary_guard ids N J ℓ
++  change J + (ℓ+1) ≤ need at depth
++  change need + K ≤ reserve at pad
++  have elected : nativeGridFeedbackParameters (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
++      tensor dual basis k m (fun i => (rates i).buffered) costs (nativeGridCountRate L n) = P :=
++    (registered_physical_election_from (q:=q) tensor dual basis geometry k m count slots
++      base d power pre mass intensity shape frequency early rates).2.1
++  have amount : ((costs.mean 1).loss:ℝ) = (reserve:ℝ) :=
++    (congrArg (fun x : ℝ≥0 => (x:ℝ)) (registered_reserved_seed_loss det reserve)).trans
++      (NNReal.coe_natCast reserve)
++  have paid := registered_second_mean_four_counts (q:=q) (L:=L) (M:=M)
++    tensor dual basis k m (fun i => (rates i).buffered) costs
++  simp only [elected,amount] at paid
++  change (4*C+(reserve:ℝ))*(P.β+P.η) ≤ 1/160 at paid
++  have kfit : (K:ℝ) ≤ (reserve:ℝ) := Nat.cast_le.mpr ((Nat.le_add_left _ _).trans pad)
++  have nfit : (need:ℝ) ≤ (reserve:ℝ) := Nat.cast_le.mpr ((Nat.le_add_right _ _).trans pad)
++  have strict := (registered_reserved_spatial_loss (q:=q) tensor dual basis geometry k m
++    early det d power reserve).1
++  have pos : 0 ≤ C := costs.primaryCount.loss.property
++  refine ⟨(mul_le_mul_of_nonneg_right kfit P.beta_pos.le).trans_lt strict,?_,?_⟩
++  · intro a large
++    have small : (need:ℝ)*P.β ≤ 1/160 := by
++      apply le_trans _ paid
++      exact mul_le_mul (nfit.trans (le_add_of_nonneg_left (by positivity)))
++        (le_add_of_nonneg_right P.eta_pos.le) P.beta_pos.le (by positivity)
++    have lt : (need:ℝ)*P.β < ((a+1:ℕ):ℝ)*P.β := by
++      rw [Nat.cast_add,Nat.cast_one,mul_comm ((a:ℝ)+1)]
++      exact (small.trans_lt (by norm_num : (1/160:ℝ) < 9/8)).trans large
++    have lt' := lt_of_mul_lt_mul_right lt P.beta_pos.le
++    exact Nat.le_of_lt_succ (show need < a+1 by exact_mod_cast lt')
++  · intro s hs
++    have sfit : (s:ℝ) ≤ (reserve:ℝ) :=
++      (Nat.cast_le.mpr (hs.trans ((Nat.le_add_left _ _).trans depth))).trans nfit
++    linarith only [paid,mul_le_mul_of_nonneg_right kfit P.beta_pos.le,
++      mul_le_mul_of_nonneg_right sfit P.eta_pos.le]
++
++#print axioms registered_guarded_table_loss
++
++/-- Combine the observed moments, the successive spectral losses and
++the count loss in a single exponent, without bounding the length of
++the chain by the count. -/
++theorem registered_slot_product_joint {ℓ : ℕ}
++    (rect : Fin (ℓ+1) → Finset (ℕ × ℕ)) (R : Fin (ℓ+1) → ℝ)
++    (p : Fin (ℓ+1) → ℕ) (h H β η C : ℝ) (s : ℕ)
++    (hp : 0 < h) (small : h ≤ 1) (hn : 0 ≤ H) (one : ∀ j, 1 ≤ R j)
++    (orders : ∀ j, p j ≤ (rect j).sup Prod.fst)
++    (step : ∀ j, ∀ a : ℕ, (R j)^a ≤ H^a*h^(-((a:ℝ)*β))) :
++    let K := ∑ j, (rect j).sup Prod.fst
++    (K:ℝ)*β + (s:ℝ)*η + 4*C*(β+η) ≤ 1/160 →
++      (∏ j, (R j)^(p j))*(h^(-η))^s*h^(-(4*C*(β+η))) ≤ H^K*h^(-(1:ℝ)/160) := by
++  intro K joint
++  obtain ⟨r,peak⟩ := registered_slot_product_le_peak rect R one
++  have chain : (∏ j, (R r)^((rect j).sup Prod.fst)) = (R r)^K :=
++    Finset.prod_pow_eq_pow_sum Finset.univ (fun j => (rect j).sup Prod.fst) (R r)
++  have moments := (peak p orders).trans (chain.le.trans (step r K))
++  apply (mul_le_mul_of_nonneg_right
++    (mul_le_mul_of_nonneg_right moments (pow_nonneg (Real.rpow_nonneg hp.le (-η)) s))
++    (Real.rpow_nonneg hp.le (-(4*C*(β+η))))).trans
++  rw [← Real.rpow_mul_natCast hp.le]
++  simp only [mul_assoc,← Real.rpow_add hp]
++  exact mul_le_mul_of_nonneg_left
++    (Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [joint])) (pow_nonneg hn K)
++
++#print axioms registered_slot_product_joint
++
++/-- Spend the joint estimate on the measured final jet. Only the sum
++of the chosen rectangle degrees occurs in the entrance threshold.
++The radii, bands and test vectors do not enter that threshold. -/
++theorem registered_joint_gain_paid_slots {ℓ : ℕ}
++    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)) (u v : CriticalEmbedding.E n)
++    (J : ℕ) (old err : Pos)
++    (rect : Fin (ℓ+1) → Finset (ℕ × ℕ)) (ρ : Fin (ℓ+1) → ℝ)
++    (p : Fin (ℓ+1) → ℕ) (a H₀ β η C₀ : ℝ) (s : ℕ)
++    (hp : 0 < a) (small : a ≤ 1) (hn : 0 ≤ H₀) (one : ∀ i, 1 ≤ ρ i)
++    (orders : ∀ i, p i ≤ (rect i).sup Prod.fst)
++    (step : ∀ i, ∀ b : ℕ, (ρ i)^b ≤ H₀^b*a^(-((b:ℝ)*β)))
++    (P B R H C κ D₀ K : ℝ)
++    (np : 0 ≤ P) (nr : 0 ≤ R) (hh : 0 ≤ H) (nc : 0 ≤ C)
++    (nk : 0 ≤ κ) (nd : 0 ≤ D₀) (nn : 0 ≤ K)
++    (base : doubleReturnResidualFee J P B R H C * (κ*(4*D₀))^(ℓ+1) ≤
++      K*(a^(-η))^s*a^(-(4*C₀*(β+η)))) :
++    let m := ∑ i, (rect i).sup Prod.fst
++    let fixed := ‖Complex.reCLM‖*H₀^m*K*‖normalMeanStressReader j‖
++    let scale := ∏ i, (ρ i)^(p i)
++    let bill := doubleReturnResidualFee J P (scale*B) R H C
++    let q₀ := j.symm (symmetricSquareProduct (CriticalEmbedding.E n) u v)
++    (m:ℝ)*β + (s:ℝ)*η + 4*C₀*(β+η) ≤ 1/160 →
++    a ≤ (registeredGainCut old err fixed : ℝ) →
++    ∀ {U Z : Set (CriticalEmbedding.E n)} {d : Pos} {f : CriticalEmbedding.E n → ℝ},
++      ForcingJet J d U Z f (‖Complex.reCLM‖*(bill*(κ*(4*D₀))^(ℓ+1)*a^(3:ℝ)*‖q₀‖)) →
++      ForcingJet J d U Z f (a^(2:ℝ)*((err:ℝ)*‖u‖*‖v‖)) := by
++  intro m fixed scale bill q₀ joint entered U Z d f jet
++  have combined := registered_slot_product_joint rect ρ p a H₀ β η C₀ s
++    hp small hn one orders step joint
++  have wide : 1 ≤ scale := by
++    unfold scale
++    exact Finset.one_le_prod₀ fun i _ => one_le_pow₀ (one i)
++  let boost := (κ*(4*D₀))^(ℓ+1)
++  have positive : 0 ≤ boost := by unfold boost; positivity
++  have cap : bill*boost ≤ K*(H₀^m*a^(-(1:ℝ)/160)) := by
++    apply (mul_le_mul_of_nonneg_right (registered_gain_bill (B:=B) J np nr hh nc wide) positive).trans
++    rw [mul_assoc]
++    apply (mul_le_mul_of_nonneg_left base (zero_le_one.trans wide)).trans
++    calc
++      _ = K*(scale*(a^(-η))^s*a^(-(4*C₀*(β+η)))) := by ring
++      _ ≤ _ := mul_le_mul_of_nonneg_left combined nn
++  have cut := registered_gain_absorb (C:=fixed) (loss:=1/160) old err hp small (by norm_num) entered
++  have slot : ‖q₀‖ ≤ ‖normalMeanStressReader j‖*‖u‖*‖v‖ :=
++    Endpoint.charged_pivot_slot_bound j u v
++  apply jet.increase
++  calc
++    _ ≤ ‖Complex.reCLM‖*(K*(H₀^m*a^(-(1:ℝ)/160))*a^(3:ℝ)*
++        (‖normalMeanStressReader j‖*‖u‖*‖v‖)) :=
++      mul_le_mul_of_nonneg_left (mul_le_mul
++        (mul_le_mul_of_nonneg_right cap (Real.rpow_nonneg hp.le _)) slot
++        (norm_nonneg _) (by positivity)) (norm_nonneg _)
++    _ = (fixed*a^(-((1:ℝ)/160))*a^(3:ℝ))*‖u‖*‖v‖ := by
++      rw [neg_div]
++      unfold fixed
++      ring
++    _ ≤ _ := (mul_le_mul_of_nonneg_right
++      (mul_le_mul_of_nonneg_right cut (norm_nonneg _)) (norm_nonneg _)).trans_eq (by ring)
++
++#print axioms registered_joint_gain_paid_slots
++
++/-- The first solve and the combined radius loss cost two spectral
++powers. A subsequent solve following a physical gain costs no further
++growth. Use the first estimate of registered_varying_slot_moments at
++s+1 and registered_reserved_count_growth at 1. -/
++theorem registered_home_slot_moments {k : ℕ}
++    (P : PhysicalFeedbackParameters n k) {a H prod growth : ℝ} (s : ℕ)
++    (hp : 0 < a) (small : a ≤ 1) (hn : 0 ≤ H) (two : 2 ≤ growth)
++    (paid : prod*(a^(-P.η))^(s+1) ≤ H*a^(-(((s+1+1:ℕ):ℝ)*P.η))) :
++    prod*(a^(-P.η))^(s+1)*(a^(physicalFeedbackGain k))^s ≤
++      H*a^(-growth*(P.β+P.η)) := by
++  have extra : 0 ≤ 2*(n:ℝ)*P.β :=
++    mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) P.beta_pos.le
++  have gain : P.η ≤ physicalFeedbackGain k := by
++    unfold physicalFeedbackGain
++    linarith only [extra,P.determinant_loss,P.eta_pos]
++  have used := mul_le_mul_of_nonneg_left gain (Nat.cast_nonneg s : 0 ≤ (s:ℝ))
++  have room := mul_le_mul_of_nonneg_right two (add_nonneg P.beta_pos.le P.eta_pos.le)
++  apply (mul_le_mul_of_nonneg_right paid
++    (pow_nonneg (Real.rpow_nonneg hp.le (physicalFeedbackGain k)) s)).trans
++  rw [mul_assoc,← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp]
++  apply mul_le_mul_of_nonneg_left _ hn
++  apply Real.rpow_le_rpow_of_exponent_ge hp small
++  push_cast
++  linarith only [P.beta_pos,used,room]
++
++#print axioms registered_home_slot_moments
++
++/-- The demodulated velocity and the native reading have the same
++affine profile price. Enlarging a profile by a factor at least one
++therefore enlarges the unit by at most that factor. -/
++theorem registered_home_unit_growth
++    (g : ℕ) (A D₀ μ H axis p profile source cap seed factor fixed : ℝ)
++    (ha : 0 ≤ A) (hd : 0 ≤ D₀) (hh : 0 ≤ H) (hx : 0 ≤ axis) (hp : 0 ≤ p)
++    (nn : 0 ≤ source) (hs : 0 ≤ seed) (wide : 1 ≤ factor)
++    (priced : profile ≤ factor*cap)
++    (quote : registeredGaussianUnit g A D₀ μ H axis p cap source ≤ fixed) :
++    seed*registeredGaussianUnit g A D₀ μ H axis p profile source ≤ seed*factor*fixed := by
++  let slope := (1+(2:ℝ)^g*2*p)*(A*|μ|+D₀*(H+2*axis))
++  let offset := (1+(2:ℝ)^g*2*p)*(D₀*(|(1/2:ℝ)|*source))
++  have ns : 0 ≤ slope := by unfold slope; positivity
++  have noff : 0 ≤ offset := by unfold offset; positivity
++  have eq (u : ℝ) : registeredGaussianUnit g A D₀ μ H axis p u source =
++      slope*u+offset := by
++    unfold slope offset registeredGaussianUnit
++    ring
++  rw [eq] at quote
++  rw [eq,mul_assoc seed]
++  apply mul_le_mul_of_nonneg_left _ hs
++  calc
++    _ ≤ slope*(factor*cap)+factor*offset :=
++      add_le_add (mul_le_mul_of_nonneg_left priced ns) (le_mul_of_one_le_left noff wide)
++    _ = factor*(slope*cap+offset) := by ring
++    _ ≤ _ := mul_le_mul_of_nonneg_left quote (zero_le_one.trans wide)
++
++#print axioms registered_home_unit_growth
++
+ end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+ end
+ 
+@@ -75740,23 +76487,23 @@ open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
+ 
+ /-- The calibration that pays the actual two-band primary costs also
+ pays both failure probabilities and the full dependency count. -/
+-theorem registered_reference_entry
++theorem registered_reference_entry_reserved
+     (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
+     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+     {atlas : BufferedScalarAtlas L n M} (geo : MixedPriceGeometry atlas)
+     (stage grade sheets slots : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
+     (dimension : ℕ) (power : Pos) (ε₀ : ℝ) (thin : 0 < ε₀)
+     (single pair reserve : ℝ≥0) (positive : 0 < reserve)
+-    (A : ℝ) (one : 1 ≤ A) (q : ℕ) :
++    (A : ℝ) (one : 1 ≤ A) (q : ℕ) (spatialLoss : ℕ) :
+     let par := registeredCalibratedStart (q:=q) tensor dual basis geo stage grade early
+-      (registeredPhysicalSeed det) dimension power
++      (registeredReservedSeed det spatialLoss) dimension power
+     let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+     let C₁ := A*factor
+     let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+     (∀ (rates : Fin 3 → MixedInverseRates) (count : ℕ) (pre : ℝ)
+         (mass material tariff value : ℝ≥0),
+-      let cost := registeredFirstMovement (registeredPhysicalAtoms geo stage grade count slots det
+-        dimension power pre mass material tariff value)
++      let cost := registeredFirstMovement (registeredPhysicalAtomsFrom geo stage grade count slots
++        (registeredReservedSeed det spatialLoss) dimension power pre mass material tariff value)
+       pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geo stage grade rates cost = par) ∧
+     ∃ entry > 0, entry ≤ 1 ∧ ∀ h:ℝ, 0<h → h≤entry →
+       let e := blockExponent stage
+@@ -75776,17 +76523,52 @@ theorem registered_reference_entry
+     dsimp only [span,C₁,factor]
+     positivity
+   have debit := calibrated_quartic_cluster_entry (j₀:=tensor) (codim₁:=q) dual basis geo stage grade early
+-    (registeredCalibratedSeed (registeredPhysicalSeed det)) dimension power ε₀ thin
++    (registeredCalibratedSeed (registeredReservedSeed det spatialLoss)) dimension power ε₀ thin
+     (materialClusterRoomPrice (n:=n) M L) sheets slots ⟨span,nonnegative⟩ single pair reserve positive
+   obtain ⟨entry,entryPos,entryOne,paid⟩ := debit.2
+   refine ⟨?_,entry,entryPos,entryOne,?_⟩
+   · intro rates count pre mass material tariff value cost
+-    exact (registered_physical_election (q:=q) tensor dual basis geo stage grade count slots det
+-      dimension power pre mass material tariff value early rates).2.1
++    exact (registered_physical_election_from (q:=q) tensor dual basis geo stage grade count slots
++      (registeredReservedSeed det spatialLoss) dimension power pre mass material tariff value early rates).2.1
+   intro h hp small e x halo step clusterCap cost₁ cost₂
+   obtain ⟨smallTest,_,_,steps,inequality⟩ := paid h hp small
+   exact ⟨smallTest,steps,inequality⟩
+ 
++#print axioms registered_reference_entry_reserved
++
++theorem registered_reference_entry
++    (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
++    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
++    {atlas : BufferedScalarAtlas L n M} (geo : MixedPriceGeometry atlas)
++    (stage grade sheets slots : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
++    (dimension : ℕ) (power : Pos) (ε₀ : ℝ) (thin : 0 < ε₀)
++    (single pair reserve : ℝ≥0) (positive : 0 < reserve)
++    (A : ℝ) (one : 1 ≤ A) (q : ℕ) :
++    let par := registeredCalibratedStart (q:=q) tensor dual basis geo stage grade early
++      (registeredPhysicalSeed det) dimension power
++    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
++    let C₁ := A*factor
++    let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
++    (∀ (rates : Fin 3 → MixedInverseRates) (count : ℕ) (pre : ℝ)
++        (mass material tariff value : ℝ≥0),
++      let cost := registeredFirstMovement (registeredPhysicalAtoms geo stage grade count slots det
++        dimension power pre mass material tariff value)
++      pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geo stage grade rates cost = par) ∧
++    ∃ entry > 0, entry ≤ 1 ∧ ∀ h:ℝ, 0<h → h≤entry →
++      let e := blockExponent stage
++      let x := fun t:Fin 2 => if t=0 then e else e+2*par.β
++      let halo := span*h^(e/2-par.β)
++      let step := fun t => Real.sqrt (h^(x t))*h^par.β
++      let clusterCap := ⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*
++        (2*(halo/step t)+5)^n⌉₊
++      let cost₁ := (single:ℝ)*h^(par.η-par.β)
++      let cost₂ := (pair:ℝ)*h^((power:ℝ)*par.η-2*(dimension:ℝ)*par.β)
++      h^(par.η/2)<ε₀ ∧ (∀ t,0<step t) ∧
++      Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
++        ((4*(Fintype.card (Option (Fin 4→Fin 3))*clusterCap^4):ℕ)+1:ℝ) < 1 := by
++  exact registered_reference_entry_reserved tensor dual basis geo stage grade sheets slots early det dimension power
++    ε₀ thin single pair reserve positive A one q 0
++
+ #print axioms registered_reference_entry
+ 
+ end ReferenceDebit
+@@ -77368,14 +78150,15 @@ theorem registered_actual_kept
+ set_option maxHeartbeats 180000000 in
+ /-- Use the paid failed state itself to cover all kept cells. Changing
+ the returned means leaves the determinant and primary rates unchanged. -/
+-theorem registered_actual_failed_kept
++theorem registered_actual_failed_kept_reserved
+     {L₁ : Type*} [Fintype L₁] [DecidableEq L₁]
+     {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
+     (tensor : S₁ ≃ₗ[ℝ] SymmetricSquare Model) (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
+     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+     (atlas:BufferedScalarAtlas L₁ n M) (windows:MixedPriceGeometry atlas)
+     (chosen:PhysicalTransferBlocks atlas) (stage h:ℕ)
+-    (C:{z:ℝ//0<z}) (α₀:{z:ℝ//0<z}) (L₀ R₀ K value:ℝ) (nonneg:0≤value) :
++    (C:{z:ℝ//0<z}) (α₀:{z:ℝ//0<z}) (L₀ R₀ K value:ℝ) (nonneg:0≤value)
++    (spatialLoss : ℕ) :
+     let grade := (chosen.block (stage+1)).grade
+     let blocks := chosen.block
+     let det := fun _ : Fin 3 => C
+@@ -77392,9 +78175,9 @@ theorem registered_actual_failed_kept
+       ∀ (count slots dv:ℕ) (power:Pos) (u:ℝ) (reply:RegisteredPhysicalQuote),
+         reply.inverse = inverse → reply.kernel = kernel →
+         reply.PaidFailure (q:=h) tensor dual basis windows stage grade count slots det dv power par
+-          R₀ K u chosen c s small g₁ F regular μ hμ one state →
+-        let cost := registeredFirstMovement (registeredPhysicalAtoms windows stage grade count slots
+-          det dv power reply.pre reply.mass reply.intensity reply.shape reply.frequency)
++          R₀ K u chosen c s small g₁ F regular μ hμ one state spatialLoss →
++        let cost := registeredFirstMovement (registeredPhysicalAtomsFrom windows stage grade count slots
++          (registeredReservedSeed det spatialLoss) dv power reply.pre reply.mass reply.intensity reply.shape reply.frequency)
+         PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage (quarticFeedbackOrder grade depth) state →
+         PhysicalIterationStandard atlas c s small blocks g₁ F ((s:ℝ)*μ) stage state →
+         (blocks stage).ε=blockExponent stage/2048 →
+@@ -77539,6 +78322,157 @@ theorem registered_actual_failed_kept
+   obtain ⟨words,outer,samples,domain,visible,band,margin,tables⟩ := fields
+   exact ⟨words,outer,samples,domain,visible,band,margin,tables primary previous last⟩
+ 
++#print axioms registered_actual_failed_kept_reserved
++
++set_option maxHeartbeats 180000000 in
++theorem registered_actual_failed_kept
++    {L₁ : Type*} [Fintype L₁] [DecidableEq L₁]
++    {S₁ : Type} [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
++    (tensor : S₁ ≃ₗ[ℝ] SymmetricSquare Model) (metric : S₁ ≃L[ℝ] StrongDual ℝ S₁)
++    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
++    (atlas:BufferedScalarAtlas L₁ n M) (windows:MixedPriceGeometry atlas)
++    (chosen:PhysicalTransferBlocks atlas) (stage h:ℕ)
++    (C:{z:ℝ//0<z}) (α₀:{z:ℝ//0<z}) (L₀ R₀ K value:ℝ) (nonneg:0≤value) :
++    let grade := (chosen.block (stage+1)).grade
++    let blocks := chosen.block
++    let det := fun _ : Fin 3 => C
++    let depth := nativeGridFeedbackDepth n stage
++    let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage grade)
++      depth (0:Fin 2).castSucc + 3
++    ∃ inverse : Fin 3 → MixedInverseRates, ∃ kernel : Fin 3 → MaterialGridKernelCosts,
++    ∃ charge : ℝ, 0 ≤ charge ∧
++      let rates := fun t => MaterialGridKernelCosts.rates basis (inverse t)
++      let angles := fun j => (kernel j).spectralFraction tensor dual basis (inverse j)
++      ∀ (par:PhysicalFeedbackParameters n stage) (c:L₁→Model) (s:Pos) (small:(s:ℝ)≤1)
++        (g₁:Reference.Draft.Metric n M) (F:M→Target) (regular:ContMDiff IM 𝓘(ℝ,Target) ∞ F)
++        (μ low:ℝ) (hμ:0<μ) (one:μ≤1) (state:PhysicalIterationState (n:=n) (M:=M)),
++      ∀ (count slots dv:ℕ) (power:Pos) (u:ℝ) (reply:RegisteredPhysicalQuote),
++        reply.inverse = inverse → reply.kernel = kernel →
++        reply.PaidFailure (q:=h) tensor dual basis windows stage grade count slots det dv power par
++          R₀ K u chosen c s small g₁ F regular μ hμ one state →
++        let cost := registeredFirstMovement (registeredPhysicalAtoms windows stage grade count slots
++          det dv power reply.pre reply.mass reply.intensity reply.shape reply.frequency)
++        PhysicalCorrectionOrderAt atlas c s blocks g₁ F μ L₀ α₀ low stage (quarticFeedbackOrder grade depth) state →
++        PhysicalIterationStandard atlas c s small blocks g₁ F ((s:ℝ)*μ) stage state →
++        (blocks stage).ε=blockExponent stage/2048 →
++      ∀(ph:L₁→(ℕ⊕ℕ)→Model→ℝ) (wv:L₁→(ℕ⊕ℕ)→ℝ),
++        let site:=physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
++          stage par.β par.beta_pos.le par.fine_width state ph wv
++        ∀ (owner:M→L₁) (H:L₁→Type*) (laws:∀i,H i→∀k,Measure (NativeMarkSource 96 k))
++          (bodies:∀i,H i→∀k,Set (NativeMarkSource 96 k)) (r:ℝ)
++          (R:∀x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (laws (owner x)) (bodies (owner x)) r x)
++          (E₀:ReachedGaussianPartition R) (U:MixedPhysicalWeight (ℕ⊕ℕ) n M)
++          (src:Fin U.weight.count→FixedGaussianMaterial site) (other:(ℕ⊕ℕ)→M→ℝ) (color:Bool) (later:(ℕ⊕ℕ)→ℝ),
++    let exp₀ := blockExponent stage
++    let fine := fun _ : Fin U.weight.count => color
++    let wave₀ := fun t : Bool => if t then site.amplitude^(exp₀+2*par.β) else site.amplitude^exp₀
++    let x := if color then exp₀+2*par.β else exp₀
++    let waves := chargedWaveRegister U.weight.count (Real.sqrt (site.amplitude^x)) later
++    let phase:=chargedPhaseRegister src other
++    let installed:=site.withMaterialPhases phase waves
++    ∀ (cover:MixedPrimaryCover installed U) (geometry:Fin U.weight.count→L₁×Model×StrongDual ℝ Model)
++            (room:Fin U.weight.count→↥E₀.labels),E₀.ChargedBufferedLayout R cover src geometry room →
++            (∀a,U.label a=Finsupp.single (Sum.inl a.val) 1) →
++          ∀(w:{u:ℝ//0<u}), (w:ℝ)=33*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128 →
++            E₀.PhysicalBumps R w → (∀i:↥E₀.labels,16*(w:ℝ)≤E₀.width i.val) →
++          ∀(δ B:ℝ), ∀ (hB:1≤B) (hd:0<δ), ChargedAtlasComparisonNear atlas windows δ B →
++            (∀o:L₁,tsupport (atlas.part o)⊆windows.window o) →
++
++
++          state.amplitude ≤ (registered_selected_entry par B δ atlas.radius K R₀ hB hd atlas.radius_pos C).choose →
++          (∀ i : ↥E₀.labels,
++            PurchasedNormalRowBounds (R i.val).normal metric J (R i.val).packet.window
++              (128*(w:ℝ)) R₀ K) →
++    ∀ {Node Key : Type*} [Fintype Node] [DecidableEq Node] [Fintype Key] [DecidableEq Key]
++      (number : Node ≃ Fin U.weight.count) (emb : Node → Key), Function.Injective emb →
++    ∀ (bank : Key → Finset Key) (base : Key → Model) (label₀ : Key → ↥E₀.labels)
++      (ref : Key → Key → Model) (read : Key → Key → StrongDual ℝ Model),
++    let zone := registeredActualZone emb bank
++    let center := fun a => base (emb a)
++    let tag := fun a => label₀ (emb a)
++    let own := fun a => owner (tag a).val
++    let field := fun a k => read (emb a) (emb k)
++    let reach := Real.sqrt (n:ℝ)*(Real.sqrt (site.amplitude^x)*(2/site.amplitude^par.β))
++    (∀ a : Node,
++      room (number a) = tag a ∧ (src (number a)).center = center a ∧
++      cover.body (number a) ⊆ Metric.closedBall (center a) reach ∧
++      center a ∈ Metric.closedBall (R (tag a).val).center (E₀.width (tag a).val) ∧
++      (geometry (number a)).1 = own a ∧ ‖(geometry (number a)).2.2‖ ≤ value) →
++    (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Key), (some sg,letters) ∈ registeredClusterTests bank →
++       let word := quarticOccurrenceWord sg letters
++       let fast := decide (∃ _k ∈ word.support, color = true)
++       ∃ a ∈ word.support, ∃ visible : ref a a ∈ (R (label₀ a).val).packet.window,
++          let frame := (R (label₀ a).val).packet.actualKernelCoordinates (ref a a) visible
++          charge*site.amplitude^par.detLoss < |(materialGridCenterMatrix tensor dual basis
++            ((R (label₀ a).val).normal.row (ref a a)) frame
++            (∑ k ∈ word.support, ((word k:ℝ)*(wave₀ fast/wave₀ color)) • read a k)).det|) →
++    let b : Pos := ⟨Real.sqrt (state.amplitude^exp₀),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
++    ∀ large : Pos,
++      (large:ℝ) = (4*((n:ℝ)+1)*(1+B*(B*2+2)))*(b:ℝ) →
++    let radius := ((n:ℝ)+1)*(b:ℝ)
++    (site.scale:ℝ)*(B*(2*radius)+2*radius) ≤ δ →
++    (∀ (origins:L₁→Model) (o:L₁) (idx:Fin n→ℤ),
++        (physicalGridSourceBody site.atlas site.center site.scale origins large o idx).Nonempty →
++        let z₀ := nativeGridCenter (origins o) large idx
++        let hit := fun a : Node => ∃ y ∈ nativeGridPaletteWindow site origins large o idx,
++          (site.chart o).symm y ∈ (site.chart (cover.source (number a))).symm '' cover.body (number a)
++        let J := fun a : Node => fderiv ℝ ((site.chart (own a):M→Model) ∘ ((site.chart o).symm:Model→M)) z₀
++        ∀ a k, hit a → hit k →
++          emb k ∈ bank (emb a) ∧ ref (emb a) (emb a) = center a ∧
++          ‖(geometry (number k)).2.2.comp (J k) - (field a k).comp (J a)‖ ≤ site.amplitude^par.detLoss/4) →
++    ∀ (i:Fin 3) (reserve:Fin 2→ForcingSeedRate),
++    let book : NativeGridSeedCosts := {cost with mean := reserve}
++    ∀ (origins : L₁ → Model) (V Z : Weight) {Cut : Type*} [Fintype Cut]
++      (G : RegisteredGridSpectrum installed U V Z i Cut) (index : Cut → Fin n → ℤ),
++      let room := fun c => tsupport (physicalGridMask site.atlas site.center site.scale origins b (G.origin c) (index c))
++      let window := fun c => (site.chart (G.origin c)).symm ''
++        (nativeGridPaletteWindow site origins b (G.origin c) (index c) ∪
++          Metric.closedBall (nativeGridCenter (origins (G.origin c)) b (index c)) (materialGridRadius n b))
++      (∀ c, G.body c = physicalGridSourceBody site.atlas site.center site.scale origins b (G.origin c) (index c)) →
++      (∀ t, (G.partition t : M → ℝ) = physicalGridMask atlas c s origins b (G.origin t) (index t)) →
++      (∀ c, G.palette c = occupiedFeedbackPalette U V Z i (room c)) →
++      (1 ≤ i.val → V.carriedByRooms window (fun c => U.occupiedLetters (room c))) →
++      (2 ≤ i.val → Z.carriedByRooms window (fun c => U.occupiedLetters (room c) ∪ V.occupiedLetters (room c))) →
++          let label := mixedGridLabel G.labels
++          let cell := mixedGridCell G.labels
++          let many := fun a : Fin G.count => 2 ≤ (label a).support.card
++          let ownerAt := fun a => G.origin (cell a)
++          let N := quarticFeedbackSourceOrder grade depth i
++          let rows := if i = 0 then quarticFeedbackBase grade depth 0+3+(depth-520) else N
++          let prices := book.physicalAtlasPrices atlas windows.window windows.closed windows.inside
++            stage grade
++          let amounts := prepaidGridBook (κ:=Letter) («ι»:=L₁) (q:=h) (M:=M) tensor dual basis
++            grade depth (fun t => (rates t).buffered) prices (nativeGridCountRate L₁ n)
++          let τ := par.β+par.η
++          let velocity := fun (Y : Weight) (rate : ForcingSeedRate) (prior : ℕ) =>
++            ∀ y : ℝ, y = exp₀ ∨ y = exp₀+2*par.β → ∀ o z, z ∈ installed.obs o →
++              let v : Pos := ⟨Real.sqrt (installed.amplitude^y), Real.sqrt_pos.mpr
++                (Real.rpow_pos_of_pos installed.positive _)⟩
++              installed.observedVelocityWindow Y o N v rate τ prior z
++          velocity U cost.primary 0 →
++          (1 ≤ i.val → velocity V (amounts.2 1) 1) →
++          (2 ≤ i.val → velocity Z (amounts.2 2) 2) →
++          ∀ _point : M,
++          ∃ shape : Cut → (Letter →₀ ℤ) → MixedIntegerWord Letter L₁ S₁ Model n h,
++            let base := mixedGridWord installed G.labels G.origin shape
++            let maskAt := fun (a : Fin G.count) (y : Model) =>
++              G.partition (cell a) ((installed.chart (ownerAt a)).symm y)
++            (∀ a, many a →
++              (rates i).buffered.words tensor dual basis
++                ({(base a).blank with seed := 1} : MixedIntegerWord Letter L₁ S₁ Model n h)
++                (installed.chart (ownerAt a)) installed.G installed.slope installed.amplitude rows) ∧
++            (∀ a, many a → (base a).domain ∩ tsupport (maskAt a) ⊆ (base a).outerBody) ∧
++            (∀ a, many a → (base a).samples = G.body (cell a)) ∧
++            (∀ a, many a → G.body (cell a) ⊆ (base a).domain) ∧
++            (∀ a, many a → (installed.chart (ownerAt a)).symm '' (base a).outerBody ⊆ installed.window (ownerAt a)) ∧
++            (∀ a, many a → (base a).exponent = exp₀ ∨ (base a).exponent = exp₀+2*par.β) ∧
++            (∀ a, many a → installed.amplitude^par.detLoss ≤ (prices.det i:ℝ)*(base a).determinant) ∧
++             ∀ a, many a → ∀ z ∈ (base a).samples ∩ tsupport (maskAt a),
++               Nonempty (MixedCellPointTables (base a) installed U V Z i N (maskAt a)
++                 (prices.mask i) (amounts.2 0) (amounts.2 1) (amounts.2 2) τ z) := by
++  exact registered_actual_failed_kept_reserved tensor metric dual basis atlas windows chosen stage h
++    C α₀ L₀ R₀ K value nonneg 0
++
+ #print axioms registered_actual_failed_kept
+ end RegisteredKeep
+ 
+@@ -85401,7 +86335,7 @@ local notation "Pos" => {s:ℝ//0<s}
+ 
+ /-- Two angular trials with the same fine spacing fit the original
+ cluster estimate after doubling the sheet count used in the estimate. -/
+-theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [NormedAddCommGroup S]
++theorem registered_fine_reference_entry_reserved {L : Type*} {S : Type} [Fintype L] [NormedAddCommGroup S]
+     [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+     (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
+     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
+@@ -85409,16 +86343,16 @@ theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [Norm
+     (stage grade sheets slots : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
+     (dimension : ℕ) (power : Pos) (ε₀ : ℝ) (thin : 0 < ε₀)
+     (single pair reserve : ℝ≥0) (positive : 0 < reserve)
+-    (A : ℝ) (one : 1 ≤ A) (q : ℕ) :
++    (A : ℝ) (one : 1 ≤ A) (q : ℕ) (spatialLoss : ℕ) :
+     let par := registeredCalibratedStart (q:=q) tensor dual basis geo stage grade early
+-      (registeredPhysicalSeed det) dimension power
++      (registeredReservedSeed det spatialLoss) dimension power
+     let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+     let C₁ := A*factor
+     let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+     (∀ (rates : Fin 3 → MixedInverseRates) (count : ℕ) (pre : ℝ)
+         (mass material tariff value : ℝ≥0),
+-      let cost := registeredFirstMovement (registeredPhysicalAtoms geo stage grade count slots det
+-        dimension power pre mass material tariff value)
++      let cost := registeredFirstMovement (registeredPhysicalAtomsFrom geo stage grade count slots
++        (registeredReservedSeed det spatialLoss) dimension power pre mass material tariff value)
+       pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geo stage grade rates cost = par) ∧
+     ∃ entry > 0, entry ≤ 1 ∧ ∀ h:ℝ, 0<h → h≤entry →
+       let e := blockExponent stage
+@@ -85433,7 +86367,8 @@ theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [Norm
+       Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
+         ((4*(Fintype.card (Option (Fin 4→Fin 3))*clusterCap^4):ℕ)+1:ℝ) < 1 := by
+   intro par factor C₁ span
+-  obtain ⟨unchanged,entry,positiveEntry,smallEntry,pay⟩ := registered_reference_entry tensor dual basis
++  obtain ⟨unchanged,entry,positiveEntry,smallEntry,pay⟩ := registered_reference_entry_reserved
++    (spatialLoss:=spatialLoss) tensor dual basis
+     geo stage grade (2*sheets) slots early det dimension power ε₀ thin single pair reserve positive A one q
+   refine ⟨unchanged,entry,positiveEntry,smallEntry,?_⟩
+   intro h hp small e x halo step clusterCap cost₁ cost₂
+@@ -85467,6 +86402,42 @@ theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [Norm
+   · dsimp only [cost₁,cost₂]
+     positivity
+ 
++#print axioms registered_fine_reference_entry_reserved
++
++theorem registered_fine_reference_entry {L : Type*} {S : Type} [Fintype L] [NormedAddCommGroup S]
++    [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++    (tensor : S ≃ₗ[ℝ] SymmetricSquare Model)
++    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model)) (basis : Module.Basis (Fin n) ℝ Model)
++    {atlas : BufferedScalarAtlas L n M} (geo : MixedPriceGeometry atlas)
++    (stage grade sheets slots : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
++    (dimension : ℕ) (power : Pos) (ε₀ : ℝ) (thin : 0 < ε₀)
++    (single pair reserve : ℝ≥0) (positive : 0 < reserve)
++    (A : ℝ) (one : 1 ≤ A) (q : ℕ) :
++    let par := registeredCalibratedStart (q:=q) tensor dual basis geo stage grade early
++      (registeredPhysicalSeed det) dimension power
++    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
++    let C₁ := A*factor
++    let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
++    (∀ (rates : Fin 3 → MixedInverseRates) (count : ℕ) (pre : ℝ)
++        (mass material tariff value : ℝ≥0),
++      let cost := registeredFirstMovement (registeredPhysicalAtoms geo stage grade count slots det
++        dimension power pre mass material tariff value)
++      pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor dual basis atlas geo stage grade rates cost = par) ∧
++    ∃ entry > 0, entry ≤ 1 ∧ ∀ h:ℝ, 0<h → h≤entry →
++      let e := blockExponent stage
++      let x := fun t:Fin 2 => e+2*par.β
++      let halo := span*h^(e/2-par.β)
++      let step := fun t => Real.sqrt (h^(x t))*h^par.β
++      let clusterCap := ⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M L*sheets*slots:ℕ):ℝ)*
++        (2*(halo/step t)+5)^n⌉₊
++      let cost₁ := (single:ℝ)*h^(par.η-par.β)
++      let cost₂ := (pair:ℝ)*h^((power:ℝ)*par.η-2*(dimension:ℝ)*par.β)
++      h^(par.η/2)<ε₀ ∧ (∀ t,0<step t) ∧
++      Real.exp 1*(cost₁/reserve+cost₂/(reserve:ℝ)^2)*
++        ((4*(Fintype.card (Option (Fin 4→Fin 3))*clusterCap^4):ℕ)+1:ℝ) < 1 := by
++  exact registered_fine_reference_entry_reserved tensor dual basis geo stage grade sheets slots early det dimension power
++    ε₀ thin single pair reserve positive A one q 0
++
+ #print axioms registered_fine_reference_entry
+ private theorem registered_fine_comparison
+     {physical leading original changed strain : CriticalEmbedding.E n → ChartForm (CriticalEmbedding.E n)}
+@@ -87866,14 +88837,103 @@ local notation "X" => CriticalEmbedding.E n
+ local notation "Model" => CriticalEmbedding.E n
+ local notation "Pos" => {s:ℝ//0<s}
+ 
++
++/-- The two degrees belong to the same installation. The larger angular
++request and the spare projection derivative are both visible here. -/
++def RegisteredHermiteBudget (ids : ℕ → ℕ → Finset (ℕ × ℕ))
++    (N J ℓ : ℕ) {k : ℕ} (par : PhysicalFeedbackParameters n k)
++    (d : ℕ) (power : Pos) (a material degree : ℕ) : Prop :=
++  let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1)
++  let rect := registeredPrimaryRectangles ids N J ℓ
++  let K := registeredPrimaryReserve ids N J ℓ
++  let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++  need ≤ a ∧ need+1 ≤ degree ∧ need+1 ≤ material ∧
++    (∀ i, (rect i).sup Prod.fst + N ≤ need ∧ (rect i).sup Prod.snd ≤ need) ∧
++    (K:ℝ)*par.β < par.η ∧
++    ∀ s : ℕ, s ≤ ℓ+1 →
++      (K:ℝ)*par.β + (s:ℝ)*par.η + 4*C*(par.β+par.η) ≤ 1/160
++
++/-- Carry the scalar payment through to unequal radii on every visit.
++Only the actual moments occur in the constant. -/
++theorem RegisteredHermiteBudget.product
++    {ids : ℕ → ℕ → Finset (ℕ × ℕ)} {N J ℓ k : ℕ} {par : PhysicalFeedbackParameters n k}
++    {d : ℕ} {power : Pos} {a material degree : ℕ}
++    (paid : RegisteredHermiteBudget ids N J ℓ par d power a material degree)
++    (R : Fin (ℓ+1) → ℝ) (p : Fin (ℓ+1) → ℕ) (h H : ℝ) (s : ℕ)
++    (hp : 0 < h) (small : h ≤ 1) (hn : 0 ≤ H) (one : ∀ i, 1 ≤ R i)
++    (orders : ∀ i, p i ≤ (registeredPrimaryRectangles ids N J ℓ i).sup Prod.fst)
++    (step : ∀ i, ∀ b : ℕ, (R i)^b ≤ H^b*h^(-((b:ℝ)*par.β))) (hs : s ≤ ℓ+1) :
++    let C := (↑((n:ℝ≥0)*2 + finiteSpectralCalibration n (fun _ : Unit => d) (fun _ => power)) : ℝ)
++    (∏ i, (R i)^(p i))*(h^(-par.η))^s*h^(-(4*C*(par.β+par.η))) ≤
++      H^(registeredPrimaryReserve ids N J ℓ)*h^(-(1:ℝ)/160) := by
++  intro C
++  exact registered_slot_product_joint (registeredPrimaryRectangles ids N J ℓ) R p h H
++    par.β par.η C s hp small hn one orders step (paid.2.2.2.2.2 s hs)
++
++#print axioms RegisteredHermiteBudget.product
++
++/-- Preserve every clause of the ordinary payment when extra numerical
++bounds are recorded on its witnesses. -/
++abbrev registeredKeptDegree
++    (record : Option (∀ k, PhysicalFeedbackParameters n k → ℕ → Pos → ℕ → ℕ → ℕ → Prop))
++    (k : ℕ) (par : PhysicalFeedbackParameters n k) (d : ℕ) (power : Pos)
++    (a material degree : ℕ) (paid : Prop) : Prop :=
++  match record with
++  | none => paid
++  | some read => paid ∧ read k par d power a material degree
++
++set_option maxHeartbeats 42000000 in
++/-- Take the degree receipt and the tail receipt of one and the same
++table. No bound on the material order is inferred from angular degree. -/
++theorem registered_guarded_stage
++    {L : Type*} [Fintype L] [DecidableEq L] {atlas : BufferedScalarAtlas L n M}
++    (geometry : MixedPriceGeometry atlas)
++    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ Model))
++    (basis : Module.Basis (Fin n) ℝ Model)
++    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (N J ℓ : ℕ → ℕ)
++    (k m : ℕ) (early : Fin 3 → MixedInverseRates) (det : Fin 3 → Pos)
++    (d : ℕ) (power : Pos) (a trunc extra material degree : ℕ) (required : ℝ) :
++    let reserve := registeredPrimaryReserve ids (N k) (J k) (ℓ k+1)
++    let top := fun i => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
++      (N i) (J i) (ℓ i+1+1)
++    let par := registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
++      dual basis geometry k m early (registeredReservedSeed det reserve) d power
++    (9/8:ℝ) < par.β*((a:ℝ)+1) →
++    registeredIntegralDepth n a (extra+a+5) trunc + 1 ≤ material →
++    registeredStageDemand (some top) k required < ((degree+1:ℕ):ℝ)*par.β →
++    RegisteredHermiteBudget ids (N k) (J k) (ℓ k) par d power a material degree := by
++  intro reserve top par large depth gap
++  let need := registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) (N k) (J k) (ℓ k+1)
++  have angular := registered_elected_degree_covers ids N J (fun i => ℓ i+1) k par degree required gap
++  have mem : (need,need+1) ∈ registeredPrimaryRectangles ids (N k) (J k) (ℓ k+1) 0 :=
++    Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
++  have degreeOK : need+1 ≤ degree := (angular.2.2 0 _ mem).2
++  -- The count loss is definitionally independent of the late coefficients.
++  have pay := registered_guarded_table_loss (q:=criticalDim n-n)
++    (registeredMaterialTensor n) dual basis geometry ids (N k) (J k) (ℓ k) k m
++    early early det d power 1 1 0 1 1 1 1
++  have order : need ≤ a := pay.2.1 a large
++  have low : registeredIntegralDepth n a (extra+a+5) (trunc-trunc) ≤
++      registeredIntegralDepth n a (extra+a+5) trunc :=
++    (registered_integral_depth_schedule n a (extra+a+5) trunc).2.2 trunc le_rfl
++  rw [Nat.sub_self,registeredIntegralDepth] at low
++  have fits : need+1 ≤ material := (Nat.succ_le_succ
++    ((order.trans ((Nat.le_add_left a extra).trans (Nat.le_add_right _ 5))).trans low)).trans depth
++  refine ⟨order,degreeOK,fits,?_,pay.1,pay.2.2⟩
++  intro i
++  have fit := (registered_primary_rectangles_fit ids (N k) (J k) (ℓ k)).2 i
++  exact ⟨fit.2.2.1.trans fit.1,fit.2.2.2.1.trans fit.1⟩
++
++#print axioms registered_guarded_stage
++
+ set_option maxHeartbeats 210000000 in
+ /-- The selected one-band grid pays for all mixed supports. The inverse
+ rates, kernels and angular threshold are fixed before the failed stage. -/
+-abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
++abbrev RegisteredRadialData.KeptPaletteRoomObstructionWith
+     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+     (data : RegisteredRadialData metric distance) (book : data.RoomBook)
+-    (spatialLoss : ℕ → ℕ := fun _ => 0)
+-    (minimum : Option (ℕ → ℕ) := none) : Prop :=
++    (spatialLoss : ℕ → ℕ) (minimum : Option (ℕ → ℕ))
++    (record : Option (∀ k, PhysicalFeedbackParameters n k → ℕ → Pos → ℕ → ℕ → ℕ → Prop)) : Prop :=
+     let atlas := data.preferredAtlas
+     let chart := fun i : ↥data.indices => i.val
+     let r := data.radius
+@@ -87918,12 +88978,13 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
+ 
+     (∀ k, parAt k = registeredCalibratedStart (q:=criticalDim n-n) (registeredMaterialTensor n)
+       dual basis geometry k (chosen.block (k+1)).grade (early k) (registeredReservedSeed (det k) (spatialLoss k)) d power) ∧
+-    ∃ degrees : ℕ → ℕ, (∀ k, 0 < degrees k ∧
++    ∃ degrees : ℕ → ℕ, (∀ k, registeredKeptDegree record k (parAt k) d power (q k) (material k) (degrees k)
++      (0 < degrees k ∧
+       registeredStageDemand minimum k (required k) < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
+       (9/8:ℝ) < ((degrees k+1:ℕ):ℝ)*(parAt k).β ∧
+       registeredIterateDegree (parAt k) (material k) 0 ≤ degrees k ∧
+       (blockExponent k/2+2*(parAt k).β)*(n:ℝ) + (parAt k).β*((q k:ℝ)+1) ≤
+-        (parAt k).β*((degrees k:ℝ)+1)) ∧
++        (parAt k).β*((degrees k:ℝ)+1))) ∧
+     ∃ slots : ℕ → ℕ, ∃ reserve speeds : ℕ → ℝ,
+     (∀ k, 0 < slots k ∧ 0 < reserve k ∧ 0 < speeds k ∧
+       ∀ c ≤ ∑ i : (↥data.indices), Fintype.card (bank.Label i true), ∀ arity : Fin c → ℕ,
+@@ -88385,6 +89446,15 @@ abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
+           (1/2:ℝ)≤∑ k : Fin (p+1), d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+             ((G i).labels z a).1 ((G i).labels z a).2
+ 
++
++/-- The original interface retains precisely the original degree clause. -/
++abbrev RegisteredRadialData.KeptPaletteRoomObstructionAt
++    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
++    (data : RegisteredRadialData metric distance) (book : data.RoomBook)
++    (spatialLoss : ℕ → ℕ := fun _ => 0)
++    (minimum : Option (ℕ → ℕ) := none) : Prop :=
++  data.KeptPaletteRoomObstructionWith book spatialLoss minimum none
++
+ set_option maxHeartbeats 650000000 in
+ theorem RegisteredRadialData.actual_kept_palette_room
+     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+@@ -88397,6 +89467,7 @@ theorem RegisteredRadialData.actual_kept_palette_room
+     data.KeptPaletteRoomObstructionAt book spatialLoss minimum := by
+   classical
+   unfold RegisteredRadialData.KeptPaletteRoomObstructionAt
++  unfold RegisteredRadialData.KeptPaletteRoomObstructionWith
+   intro atlas chart r tol
+   obtain ⟨Kright,kpos,readRight⟩:=actual
+   refine ⟨Kright,kpos,?_⟩
+@@ -88442,14 +89513,15 @@ theorem RegisteredRadialData.actual_kept_palette_room
+     dsimp only [value,radialMaterialValueFee]
+     positivity
+   choose inverse kernel gain gainNN invert using fun (k:ℕ) (B I:ℝ) =>
+-    registered_actual_failed_kept (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
++    registered_actual_failed_kept_reserved (spatialLoss:=spatialLoss k) (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
+       dual basis atlas geometry chosen k (criticalDim n-n) ⟨1,one_pos⟩ ⟨α,hα⟩ weightL B I value vNN
+   refine ⟨inverse,kernel,gain,gainNN,?_⟩
+   intro K hK charges requests count quoteAt budgetAt fourthCap
+   have selection (k:ℕ) (B I:ℝ) := registered_selected_entry (parAt k) A δ₀ atlas.radius I B hA hδ₀ atlas.radius_pos ⟨1,one_pos⟩
+   choose single pair elect using fun (k:ℕ) (B I:ℝ) => buy count₀ bank.momentArityBound inv (gain k B I) invOne (gainNN k B I)
+   let hold := fun k => (⟨reserve k,(layout k).2.1.le⟩:ℝ≥0)
+-  have trials (k:ℕ) (B I:ℝ) := (registered_fine_reference_entry (registeredMaterialTensor n) dual basis geometry
++  have trials (k:ℕ) (B I:ℝ) := (registered_fine_reference_entry_reserved
++    (spatialLoss:=spatialLoss k) (registeredMaterialTensor n) dual basis geometry
+     k (Checks.outputGrade (blockExponent (k+1))) count₀ (slots k) (early k) (det k) d power ε₀ thin
+     (single k B I) (pair k B I) (hold k) (show (0:ℝ)<reserve k from (layout k).2.1) A hA (criticalDim n-n)).2
+   let bill := fun z:ℝ => |z| * inv + value*inv^3
+@@ -88867,6 +89939,67 @@ theorem _root_.CriticalEmbedding.Endpoint.original_metric_prepaid_palette_fields
+ 
+ #print axioms CriticalEmbedding.Endpoint.original_metric_prepaid_palette_fields
+ 
++set_option maxHeartbeats 210000000 in
++/-- Buy one extra initial rectangle and retain the ordinary degree
++clause in full. At each stage the installed quantities also carry the
++Hermite bounds, prior to choosing the failed state. -/
++theorem _root_.CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields
++    (g : Reference.Draft.Metric n M)
++    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
++    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F)
++    (N J ℓ : ℕ → ℕ) :
++    let ids := (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
++      (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
++    let reserve := fun k => registeredPrimaryReserve ids (N k) (J k) (ℓ k+1)
++    let top := fun k => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids)
++      (N k) (J k) (ℓ k+1+1)
++    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++    let distance := fun x y : M => (riemannianEDist IM x y).toReal
++    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
++      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book ∧
++        OriginalTerminalTemplates.registeredRightBills (parameter:=data.p) book) ∧
++      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
++      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
++      OriginalTerminalTemplates.registeredActualFields (parameter:=data.p) book ∧
++      data.KeptPaletteRoomObstructionWith book reserve (some top)
++        (some (fun k par d power a material degree =>
++          RegisteredHermiteBudget ids (N k) (J k) (ℓ k) par d power a material degree)) := by
++  classical
++  intro ids reserve top
++  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++  obtain ⟨data,book,bills,windows,pivots,actual,paid⟩ :=
++    CriticalEmbedding.Endpoint.original_metric_prepaid_palette_fields
++      g dimension absent N J (fun k => ℓ k+1)
++  refine ⟨data,book,bills,windows,pivots,actual,?_⟩
++  unfold RegisteredRadialData.KeptPaletteRoomObstructionAt at paid
++  unfold RegisteredRadialData.KeptPaletteRoomObstructionWith at paid ⊢
++  intro atlas chart r tol
++  obtain ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
++    cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,serve⟩ := paid
++  refine ⟨Kright,kpos,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
++    cap₂,hcap,capOne,smoothed,δ₀,hδ₀,A,hA,compare,?_⟩
++  intro dual basis early required det
++  obtain ⟨d,power,q,trunc,material,budget,select⟩ := serve dual basis early required
++  refine ⟨d,power,?_⟩
++  intro p base parAt costs
++  refine ⟨q,trunc,material,budget,?_⟩
++  intro wanted
++  obtain ⟨weightL,α,radius,hL,hα,hr,one,below,roomsAt⟩ := select
++  refine ⟨weightL,α,radius,hL,hα,hr,one,below,?_⟩
++  intro room positive within
++  obtain ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,
++    degrees,gap,rest⟩ := roomsAt room positive within
++  refine ⟨chosen,prices,source,aux,collar,rooms,quote,law,initialFee,highSlow,highOne,calibrated,
++    degrees,?_,rest⟩
++  intro k
++  refine ⟨gap k,?_⟩
++  exact registered_guarded_stage geometry dual basis ids N J ℓ k
++    (Checks.outputGrade (blockExponent (k+1))) (early k) (det k) d power
++    (q k) (trunc k) (base k) (material k) (degrees k) (required k)
++    (budget k).1 (budget k).2.2.2 (gap k).2.1
++
++#print axioms CriticalEmbedding.Endpoint.original_metric_guarded_palette_fields
++
+ end ActualKeptPalette
+ 
+ 
