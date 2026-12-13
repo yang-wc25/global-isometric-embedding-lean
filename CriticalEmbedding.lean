@@ -79471,6 +79471,7 @@ set_option maxHeartbeats 18000000 in
 mean. A cubic return therefore keeps its own mean account, including the
 whole table of coarse jets. -/
 theorem RegisteredSplitStage.restore_cubic
+    {U V Z : Weight}
     (extra : ℝ≥0)
     (third : RegisteredSplitStage (q:=q) j β basis site phase wave r m rawRates
       (rawCost.registeredSplitReserve 0 extra) U V Z 1 Cut) :
