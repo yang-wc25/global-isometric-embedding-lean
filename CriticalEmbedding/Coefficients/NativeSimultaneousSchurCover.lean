@@ -41,27 +41,61 @@ private theorem orderedFailureRanks {X K : Type*} [AddCommGroup X] [Module ℝ X
   · simpa using Module.finrank_eq_card_basis (L i)
   · simpa using Module.finrank_eq_card_basis (R i)
 
-private theorem useReindexedFailure {X K H : Type*}
-    [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
-    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
-    [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
-    {G r : ℕ} {goal : Prop}
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
-    (T : K →ₗ[ℝ] W) (v : Fin G → X) (e : K ≃ₗ[ℝ] H)
-    (bad : orderedSchurFailureTuple W P r T v)
-    {d : ℕ} {schurAxis : Fin d → X} {schurCoord : Fin G → X}
-    {schurCol : H →ₗ[ℝ] LinearMap.BilinForm ℝ X}
-    (hit : ∀ (U : Submodule ℝ (LinearMap.BilinForm ℝ X)) (schurD : Submodule ℝ X)
-        (F : H →ₗ[ℝ] U) (w : Fin G → X),
-      (∀ i, w i = schurCoord i) → U.subtype.comp F = schurCol →
-      (∀ j, schurAxis j ∈ schurD) → (∀ S : U, ∀ x y : X, S.val x y = S.val y x) →
-      (∀ i, finrank ℝ (framedSchurForm U F (w i)).ker = r) →
-      (∀ i, finrank ℝ (framedSchurForm U F (w i)).flip.ker = r) →
-      (∀ i, ¬Surjective (framedSchurNormal U schurD F (w i))) → goal)
-    (hv : ∀ i, v i = schurCoord i) (hc : W.subtype.comp (T.comp e.symm.toLinearMap) = schurCol)
-    (ha : ∀ j, schurAxis j ∈ P) (hs : ∀ S : W, ∀ x y : X, S.val x y = S.val y x) : goal := by
-  have a := orderedFailureRanks W P _ v (orderedSchurFailureTuple_reindex W P T v e bad)
-  exact hit W P (T.comp e.symm.toLinearMap) v hv hc ha hs a.1 a.2.1 a.2.2
+section ChartReindex
+open scoped Matrix.Norms.Elementwise
+
+private local instance chartBilinGroup {X : Type*} [AddCommGroup X] [Module ℝ X] :
+    AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+private local instance chartBilinFinite {X : Type*} [AddCommGroup X] [Module ℝ X]
+    [FiniteDimensional ℝ X] : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+
+variable {X E B Z : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup E] [Module ℝ E] [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
+variable (C : W →ₗ[ℝ] E) (P : Submodule ℝ X) {G r : ℕ}
+  (u : Fin G → X) (L : (i : Fin G) → Basis (Fin r) ℝ (leftAt W C (u i)))
+  (R : (i : Fin G) → Basis (Fin r) ℝ (rightAt W C (u i)))
+
+private abbrev ReindexShape := CubicKernelCoordinates (C.ker →ₗ[ℝ] W)
+private abbrev ReindexDirs (X : Type*) [AddCommGroup X] [Module ℝ X] (G : ℕ) := Fin G → CubicKernelCoordinates X
+private abbrev ReindexAxes := B × (ReindexShape W C × ReindexDirs X G)
+
+variable (embed : B → W →ₗ[ℝ] LinearMap.BilinForm ℝ X)
+  (fiberAxes : B → Fin (finrank ℝ P) → X) (χ : Z → ReindexAxes (B := B) (G := G) W C)
+
+private theorem projectedReindexedCharts {K : Type*} [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] (U : Set Z) (openU : IsOpen U) (z₀ : Z) (hz₀ : z₀∈U)
+    (s₀ : B) (here : χ z₀=(s₀,cubicKernelCoordinatesEquiv _ C.ker.subtype,fun i => cubicKernelCoordinatesEquiv X (u i)))
+    (epi : Surjective (fderiv ℝ χ z₀)) (smooth : ContDiffOn ℝ ∞ χ U)
+    (he : embed s₀=W.subtype) (ha : ∀ h,fiberAxes s₀ h=(finBasis ℝ P h : X))
+    (se : ∀ z∈U,ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (embed s)) (χ z).1)
+    (sa : ∀ z∈U,∀ h,ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (fiberAxes s h)) (χ z).1)
+    (sym : ∀ Q : W,∀ x y : X,Q.val x y=Q.val y x)
+    (indL : LinearIndependent ℝ (schurMarkedLeft W C u L))
+    (indR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
+    (dimW : finrank ℝ W=2*finrank ℝ X-1) (pos : 1≤finrank ℝ X) (radial : ∀ i,u i∉rightAt W C (u i))
+    (J : ℕ) (double : ∀ x y : X,LinearIndependent ℝ ![x,y] → finrank ℝ (schurDoubleStressKernel W x y)≤J) :
+    ∃ (N : Set Z) (I : Type) (_ : Countable I) (m : I → ℕ) (V : ∀ i,Set (RealChartSpace (m i)))
+      (γ : ∀ i,RealChartSpace (m i) → Z), IsOpen N ∧ z₀∈N ∧ N⊆U ∧
+      (∀ i,IsOpen (V i) ∧ ContDiffOn ℝ ∞ (γ i) (V i) ∧ m i+G*(finrank ℝ P-(J+G*r+1))≤finrank ℝ Z) ∧
+      ∀ z∈N,∀ (W' : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P' : Submodule ℝ X)
+        (T' : K →ₗ[ℝ] W') (v : Fin G → X) (e : K ≃ₗ[ℝ] C.ker),
+        orderedSchurFailureTuple W' P' r T' v →
+        (∀ i,v i=(cubicKernelCoordinatesEquiv X).symm ((χ z).2.2 i)) →
+        W'.subtype.comp (T'.comp e.symm.toLinearMap) =
+          (embed (χ z).1).comp ((cubicKernelCoordinatesEquiv _).symm (χ z).2.1) →
+        (∀ h,fiberAxes (χ z).1 h∈P') → (∀ S : W',∀ x y : X,S.val x y=S.val y x) →
+        z∈⋃ i,γ i '' V i := by
+  obtain ⟨N,I,c,d,V,γ,op,live,sub,rows,hit⟩ := original_projected_moving_schur_charts
+    W C P u L R embed fiberAxes χ U openU z₀ hz₀ s₀ here epi smooth he ha se sa sym indL indR dimW pos radial J double
+  refine ⟨N,I,c,d,V,γ,op,live,sub,rows,?_⟩
+  intro z hz W' P' T' v e bad hv hc ha' hs
+  have a := orderedFailureRanks W' P' _ v (orderedSchurFailureTuple_reindex W' P' T' v e bad)
+  exact hit z hz W' P' (T'.comp e.symm.toLinearMap) v hv hc ha' hs a.1 a.2.1 a.2.2
+
+end ChartReindex
 
 private theorem smoothSchurProjections (k : ℕ) (K A X : Type*)
     [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
@@ -345,7 +379,7 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     have sm := (axes.2.2 h).contDiffAt ((P.open_support.prod isOpen_univ).mem_nhds
       (show P.augmentedMark x∈P.support ×ˢ (univ : Set (Velocities P)) from ⟨step x hx,mem_univ _⟩))
     exact (cubicKernelCoordinatesEquiv Cov).toContinuousLinearEquiv.contDiff.contDiffAt.comp _ sm
-  obtain ⟨N,I,c,d,V,γ,openN,live,sub,rows,hit⟩ := original_projected_moving_schur_charts
+  obtain ⟨N,I,c,d,V,γ,openN,live,sub,rows,hit⟩ := projectedReindexedCharts (K := ↥Ker₀)
     W C₀ (Reg s₀) x₀.2.2 L R embed β χ (P.augmentedDomain 64) (P.augmentedDomain_open 64) x₀ h₀ s₀
     (P.augmentedSchurReadout_center b x₀ h₀ imm) (regular.2 x₀ h₀) regular.1
     (P.movingSchurEmbedding_center b s₀ hs) axes.1
@@ -363,15 +397,16 @@ private theorem MaterialKernelPatch.local_schur_failure_charts {r : ℕ} (hn : 2
     let m := P.augmentedMark x
     let W' := Forms b P m
     let shape := P.augmentedGaugeFrame b x h
-    refine useReindexedFailure (schurAxis := β m)
-      (schurCoord := fun i => (cubicKernelCoordinatesEquiv Cov).symm ((χ x).2.2 i))
-      (schurCol := (embed m).comp ((cubicKernelCoordinatesEquiv _).symm (χ x).2.1))
-      W' (Reg m) shape x.2.2 e row.2 (hit x hx) ?_ ?_ ?_ ?_
+    refine hit x hx W' (Reg m) shape x.2.2 e row.2 ?_ ?_ ?_ ?_
     · intro i
       change x.2.2 i=(cubicKernelCoordinatesEquiv Cov).symm (cubicKernelCoordinatesEquiv Cov (x.2.2 i))
       exact ((cubicKernelCoordinatesEquiv Cov).symm_apply_apply _).symm
-    · exact P.augmentedSchurReadout_column b x₀ h₀ imm x h
-    · exact axes.2.1 m
+    · have markEq : (χ x).1 = m := rfl
+      rw [markEq]
+      exact P.augmentedSchurReadout_column b x₀ h₀ imm x h
+    · have markEq : (χ x).1 = m := rfl
+      rw [markEq]
+      exact axes.2.1 m
     · rintro ⟨_,a,rfl⟩ i j
       exact P.materialForm_symmetric b m a i j
 
