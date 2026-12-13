@@ -10,6 +10,8 @@ element with its chosen weight. -/
 
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option maxHeartbeats 1500000
 
 namespace CriticalEmbedding.Coefficients.NormalSheetTransition
 
@@ -46,7 +48,7 @@ def marked : C(BaseOn A i j b onBoth mark,B) :=
 local notation "K" => BaseOn A i j b onBoth mark
 local notation "μ" => marked A i j b onBoth mark
 
-def atlas := A.pulled μ μ.continuous
+def atlas := A.pulled μ (μ).continuous
 
 local notation "T" => atlas A i j b onBoth mark
 local notation "Dom" => Sheets T i
@@ -115,13 +117,13 @@ local notation "targetBox" => (neighborhood J target).val
 local notation "Disc" => TopCat.of {v : sourceBox // v.val∉U}
 
 def sourceBase : Disc ⟶ TopCat.of (Base (F := F) (a := p) (src).s) :=
-  TopCat.ofHom ((ContinuousMap.fst _ _).comp
+  TopCat.ofHom (ContinuousMap.fst.comp
     ((productCoordinates H (src).s (src).r (src).box).toContinuousMap.comp ⟨Subtype.val,continuous_subtype_val⟩))
 
 def targetBase : Disc ⟶ TopCat.of (Base (F := G) (a := q) target.s) := by
   let into : MapsTo f.f sourceBox targetBox := fun _ h => (carrier_bounds H J f target N h).2.2
   let v := f.subsetMap (fun _ h => (carrier_bounds H J f target N h).2.1) into
-  exact TopCat.ofHom ((ContinuousMap.fst _ _).comp
+  exact TopCat.ofHom (ContinuousMap.fst.comp
     ((productCoordinates J target.s target.r target.box).toContinuousMap.comp
       (v.comp ⟨Subtype.val,continuous_subtype_val⟩)))
 
@@ -134,8 +136,8 @@ local notation "ψ₀" => rightSheet A i j b onBoth μ₀
 local notation "rootMap" => baseMap A i j b onBoth μ₀
 local notation "π" => rootMap ≫ sourceBase H J f target N
 local notation "π'" => rootMap ≫ targetBase H J f target N
-local notation "πfix" => (fun y => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
-local notation "πfix'" => (fun y => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
+local notation "πfix" => (fun y : Sheets sheets i => congrArg (sourceBase H J f target N) (fixes A i j b onBoth μ₀ y))
+local notation "πfix'" => (fun y : Sheets sheets i => congrArg (targetBase H J f target N) (fixes A i j b onBoth μ₀ y))
 
 /-- Actual pullback sheets and original discriminant coordinates replace
 all freely supplied source cover, sign and base readings. The only
@@ -144,8 +146,9 @@ def originalComparison (naturality : ∀ w,f.push c (ξ w)=ξ' w) :
     Comparison (move (actualMap H J f target N)
       (fromClass H good d₀ χ₀ (flip_chart sheets i) c pos dY src π πfix (ξ ((A.read i b).symm 1))))
       (fromClass J other d₀ ψ₀ (right_anti A i j b onBoth μ₀) c pos dZ target π' πfix' (ξ' ((A.read j b).symm 1))) := by
-  apply compare H J good other f d₀ (square A i j b onBoth μ₀) (free A i j b onBoth μ₀)
+  refine NormalGermChainCarriers.compare H J good other f d₀ (square A i j b onBoth μ₀) (free A i j b onBoth μ₀)
     χ₀ ψ₀ (flip_chart sheets i) (right_anti A i j b onBoth μ₀) c pos dY dZ target N π π' πfix πfix'
+    (ξ ((A.read i b).symm 1)) (ξ' ((A.read j b).symm 1)) ?_
   intro v
   rw [naturality]
   have h := congrArg ξ' (signed_generator A i j b onBoth μ₀ v)
