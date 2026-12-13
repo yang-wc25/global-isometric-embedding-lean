@@ -57624,6 +57624,55 @@ def RegisteredGridSpectrum.registeredOwnerEntry (a : Fin G.count) (z u v : X) : 
     (materialIntegerPhase l (L.phase r) (L.wavelength r) z *
       foldedIntegerSource (L.forcing U V Z i r u v z) l).re
 
+/-- The two rows used in the integer return problem. The cutoff is
+the original partition in the coordinates that carry this letter. -/
+def RegisteredGridSpectrum.registeredOwnerRows
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (a : Fin G.count) :=
+  let c := mixedGridCell G.labels a
+  let r := G.origin c
+  let e := L.chart r
+  quarticFoldedSourceRows j (U.carriers (L.phase r) (L.wavelength r))
+    (V.carriers (L.phase r) (L.wavelength r)) (Z.carriers (L.phase r) (L.wavelength r))
+    e e (mixedGridLabel G.labels a) i (fun x => G.partition c (e.symm x))
+
+/-- No chart change, phase or factor of two is missing when the
+ordinary solver reads the stress dual in the owning coordinates. -/
+theorem RegisteredGridSpectrum.registered_owner_principal
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (a : Fin G.count) (z : X)
+    (hz : z ∈ (L.chart (ownerAt a)).target) (u v : X) :
+    let r := ownerAt a
+    let p := materialIntegerPhase (mixedGridLabel G.labels a) (L.phase r) (L.wavelength r) z
+    (p * integerReturnPrincipal j (G.registeredOwnerRows j a) u v z).re =
+      (G.registeredOwnerEntry a z u v + G.registeredOwnerEntry a z v u)/2 := by
+  intro r p
+  let e := L.chart r
+  let c := mixedGridCell G.labels a
+  let l := mixedGridLabel G.labels a
+  let mask := fun y : X => G.partition c (e.symm y)
+  let f := fun s t => foldedIntegerSource (L.forcing U V Z i r s t z) l
+  have idNear : ((e : M → X) ∘ (e.symm : X → M)) =ᶠ[𝓝 z] id :=
+    (show EqOn ((e : M → X) ∘ (e.symm : X → M)) id e.target from
+      fun x hx => e.right_inv hx).eventuallyEq_of_mem (e.open_target.mem_nhds hz)
+  have idJ (t : X) : fderiv ℝ ((e : M → X) ∘ (e.symm : X → M)) z t = t := by
+    rw [idNear.fderiv_eq,fderiv_id] <;> rfl
+  have actual : integerReturnPrincipal j (G.registeredOwnerRows j a) u v z =
+      (mask z : ℂ) * (f u v + f v u) / 2 := by
+    have read := quarticFoldedSourceRows_principal j (U.carriers (L.phase r) (L.wavelength r))
+      (V.carriers (L.phase r) (L.wavelength r)) (Z.carriers (L.phase r) (L.wavelength r))
+      e e l i mask z u v
+    change integerReturnPrincipal j (G.registeredOwnerRows j a) u v z = _ at read
+    simpa only [f,MixedPhysicalSite.forcing,idJ,Function.comp_apply,e.right_inv hz] using read
+  change _ = (mask z * (p * f u v).re + mask z * (p * f v u).re)/2
+  have split : p*((mask z:ℂ)*(f u v+f v u)/2) =
+      ((mask z/2:ℝ):ℂ)*(p*f u v+p*f v u) := by push_cast; ring
+  rw [actual,split]
+  simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,zero_mul,sub_zero]
+  ring
+
+#print axioms RegisteredGridSpectrum.registered_owner_principal
+
 theorem RegisteredGridSpectrum.entry_registered_owner (a : Fin G.count)
     (b : idx) (z u v : X) (active : (L.chart b).symm z ∈ (L.chart (ownerAt a)).source) :
     let e := L.chart (ownerAt a)
@@ -80858,6 +80907,84 @@ theorem registered_harmonic_paired_slots
   exact ⟨placed t ht,home t ht⟩
 
 #print axioms registered_harmonic_paired_slots
+
+/-- A single measured discrepancy and one native packet estimate per
+letter suffice for every observing chart and the two split constructors.
+The atlas price uses the same window as the physical site. -/
+theorem registered_harmonic_paired_slots_of_owner [Fintype idx]
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (p : Fin G.count → QuarticModeField n M)
+    (wave : Fin G.count → ℝ) (m : ℕ) (W : Cut → Set M)
+    (mult : ℕ) (palette bound loss growth decay : ℝ)
+    (hpal : 0 ≤ palette) (hb : 0 ≤ bound)
+    (strict : 0 < registeredHarmonicSlack i.succ L.exponent loss growth decay)
+    (tiny : L.amplitude ≤ registeredQuadraticCeiling ((mult*8*palette)*bound)
+      (registeredHarmonicSlack i.succ L.exponent loss growth decay))
+    (closed : ∀ c, IsClosed (W c))
+    (covers : ∀ c, tsupport (G.partition c) ⊆ W c)
+    (geometry : ∀ b z, z ∈ L.obs b →
+      (Finset.univ.filter (fun c => (L.chart b).symm z ∈ W c)).card ≤ mult ∧
+      ∀ c, (L.chart b).symm z ∈ W c → ((G.palette c).card:ℝ) ≤ palette*L.amplitude^(-loss))
+    (placed : ∀ a, singleₕ a →
+      tsupport (p a).realField ∪ tsupport (p a).imagField ⊆ W (cellₕ a))
+    (nonzero : ∀ a, singleₕ a → wave a ≠ 0)
+    (low high allowance : ℝ) (domain samples : Cut → Set X)
+    (source : ∀ a, singleₕ a →
+      let c := cellₕ a
+      let e := L.chart (G.origin c)
+      let T := L.transition m
+      let phase := materialIntegerPhase (mixedGridLabel G.labels a)
+        (L.phase (G.origin c)) (L.wavelength (G.origin c))
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ (p a).imagField ∧
+      IsOpen (domain c) ∧ samples c ⊆ domain c ∧ domain c ⊆ e.target ∧
+      W c ⊆ e.symm '' samples c ∧ W c ⊆ L.window (G.origin c) ∧
+      ∃ (d : Pos) (C D₀ : ℝ) (err : X → ChartForm X), 0 ≤ C ∧
+        ContDiffOn ℝ ∞ err (domain c) ∧
+        (∀ x ∈ domain c, ∀ u v : X,
+          quarticPacketComponent e u v
+            (linearStrain (I:=IM) L.σ L.reference (p a).realField) x -
+            (phase x * integerReturnPrincipal j (G.registeredOwnerRows j a) u v x).re = err x u v) ∧
+        (∀ q ≤ m, ∀ u v : X, ForcingJet q d (domain c) (samples c) (fun x => err x u v) (C*‖u‖*‖v‖)) ∧
+        (∀ x ∈ samples c, NativePacketBound e x (m+2) L.δ (p a).realField D₀ ∧
+          NativePacketBound e x (m+2) L.δ (p a).imagField D₀) ∧
+        packetTransitionPrice T (m+2)*D₀ ≤ bound*L.amplitude^(-growth-L.exponent*(i.succ.val:ℝ)) ∧
+        ∀ k ≤ m, packetTransportPrice T k * ((max 1 (L.δ/(d:ℝ)))^k*C) ≤ bound*L.amplitude^decay)
+    (home : ∀ a, singleₕ a → RegisteredHarmonicPairJet L m low high allowance
+      (G.origin (cellₕ a)) (domain (cellₕ a)) (samples (cellₕ a)) (mixedGridLabel G.labels a) (p a)) :
+    ∃ harm : QuarticComponentData n idx G.count,
+      harm.wavelength = wave ∧
+      (∀ a, singleₕ a → G.reads harm a ∧
+        harm.ModeReady L.chart L.obs L.reference L.σ L.δ m a (p a)) ∧
+      quarticModeBill L i.succ m harm (fun a => singleₕ a) ∧
+      (∀ a, singleₕ a → ∀ b z, z ∈ L.obs b →
+        NativePacketBound (L.chart b) z (m+2) L.δ (p a).imagField (harm.packetValue b z a)) ∧
+      ∀ (paidGrid : RegisteredGridSpectrum L U V Z i Cut), paidGrid = G →
+        ∀ (modes : Fin paidGrid.count → QuarticModeField n M) (freq : Fin paidGrid.count → ℝ),
+        (∀ a, (mixedGridLabel paidGrid.labels a).support.card ≤ 1 →
+          ∃ t : Fin G.count, mixedGridCell paidGrid.labels a = cellₕ t ∧
+            mixedGridLabel paidGrid.labels a = mixedGridLabel G.labels t ∧
+            modes a = p t ∧ freq a = harm.wavelength t) →
+        ∀ a, (mixedGridLabel paidGrid.labels a).support.card ≤ 1 →
+          let c := mixedGridCell paidGrid.labels a
+          tsupport (modes a).realField ∪ tsupport (modes a).imagField ⊆ W c ∧
+          RegisteredHarmonicPairJet L m low high allowance (paidGrid.origin c) (domain c) (samples c)
+            (mixedGridLabel paidGrid.labels a) (modes a) := by
+  refine registered_harmonic_paired_slots G p wave m W mult palette bound loss growth decay
+    hpal hb strict tiny closed covers geometry placed nonzero ?_ low high allowance domain samples home
+  intro a ha b z hz live
+  obtain ⟨smooth,op,sub,target,inside,window,d,C,D₀,err,nn,reg,actual,jets,fields,move,pay⟩ :=
+    source a ha
+  have tr := L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside m
+  refine G.registered_owner_cost a (p a) m smooth _ _ op sub target b z hz (inside live)
+    d (L.transition m) C D₀ _ _ tr.1 nn
+    (tr.2 L.center L.scale L.smallScale (G.origin (cellₕ a)) b z hz (window live))
+    err reg ?_ jets fields move pay
+  intro x hx u v
+  rw [← G.registered_owner_principal j a x (target hx) u v]
+  exact actual x hx u v
+
+#print axioms registered_harmonic_paired_slots_of_owner
 
 end HarmonicPairWindows
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
