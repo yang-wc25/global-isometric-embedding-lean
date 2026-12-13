@@ -218,13 +218,13 @@ theorem registered_raw_radial_section_price
       ((∀ u : S, u ≠ 0 → 0 < metric u u) → ‖metricRowRightInverse metric w.2.1‖ ≤ fee) := by
   classical
   let V := JOut →L[ℝ] S
-  let D : Set (JRaw × V) := (H₀ ×ˢ closedBall 0 B) ∩
+  let «D» : Set (JRaw × V) := (H₀ ×ˢ closedBall 0 B) ∩
     {p | p.1.2.1.comp p.2 = ContinuousLinearMap.id ℝ JOut}
   have equation : Continuous (fun p : JRaw × V => p.1.2.1.comp p.2) :=
     (continuous_fst.comp (continuous_snd.comp continuous_fst)).clm_comp continuous_snd
-  have cp : IsCompact D :=
+  have cp : IsCompact «D» :=
     (kH.prod (isCompact_closedBall _ _)).inter_right (isClosed_eq equation continuous_const)
-  let H := Prod.fst '' D
+  let H := Prod.fst '' «D»
   have compactH : IsCompact H := cp.image continuous_fst
   have sub : H ⊆ H₀ := by
     rintro _ ⟨p,hp,rfl⟩

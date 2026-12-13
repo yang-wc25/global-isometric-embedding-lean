@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.GaugeCubatureResolve
+import CriticalEmbedding.Feedback.JointPacketPrice
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

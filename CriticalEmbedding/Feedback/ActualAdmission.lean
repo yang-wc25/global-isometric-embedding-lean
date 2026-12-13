@@ -787,6 +787,144 @@ attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS sq
 set_option maxHeartbeats 110000000
 set_option maxRecDepth 32000
 
+
+/-- Undo the constant rescaling for the original projection. Both
+normalized normal forms and their assembled material row are unchanged.
+Only the two position estimates carry the scale. -/
+theorem registered_visit_unscale_geometry
+    {L₁ : Type*} [Fintype L₁] {site : MixedPhysicalSite (ℕ⊕ℕ) L₁ n M} {o : L₁}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {dim ord : ℕ} {frame : X → CriticalEmbedding.E dim →L[ℝ] Y}
+    {str : X → CriticalEmbedding.E dim →L[ℝ] CriticalEmbedding.E dim}
+    {Ω Z : Set X} {ℓ Δ cG G₀ R₀ inverse F₀ E₀ : ℝ}
+    (op : IsOpen Ω) (sub : Z ⊆ Ω)
+    (geo : PhysicalSourceRowGeometry tensor site.slope (site.G ∘ ((site.chart o).symm : X → M))
+      frame str Ω Z ℓ Δ ord cG G₀ R₀ inverse F₀ E₀) :
+    PhysicalSourceRowGeometry tensor site.σ (site.reference ∘ ((site.chart o).symm : X → M))
+      frame str Ω Z ℓ Δ ord ((site.scale:ℝ)^2*cG) ((site.scale:ℝ)*G₀) R₀ inverse F₀ E₀ := by
+  let a : ℝ := site.scale
+  let F := site.reference ∘ ((site.chart o).symm : X → M)
+  let G := site.G ∘ ((site.chart o).symm : X → M)
+  have ap : 0 < a := site.scale.property
+  have eq : F = a • G := by
+    funext x
+    exact (smul_inv_smul₀ ap.ne' (F x)).symm
+  change PhysicalSourceRowGeometry tensor site.slope G frame str Ω Z ℓ Δ ord cG G₀ R₀ inverse F₀ E₀ at geo
+  change PhysicalSourceRowGeometry tensor site.σ F frame str Ω Z ℓ Δ ord (a^2*cG) (a*G₀) R₀ inverse F₀ E₀
+  have first : fderiv ℝ F = a • fderiv ℝ G := by rw [eq,fderiv_const_smul_field]
+  have second : fderiv ℝ (fderiv ℝ F) = a • fderiv ℝ (fderiv ℝ G) := by
+    rw [first,fderiv_const_smul_field]
+  have normal (x : X) : firstJetNormal (fderiv ℝ F x) = firstJetNormal (fderiv ℝ G x) := by
+    have ranges : LinearMap.range (fderiv ℝ F x).toLinearMap =
+        LinearMap.range (fderiv ℝ G x).toLinearMap := by
+      rw [first]
+      ext y
+      constructor
+      · rintro ⟨u,rfl⟩
+        exact ⟨a • u,(fderiv ℝ G x).map_smul a u⟩
+      · rintro ⟨u,rfl⟩
+        refine ⟨a⁻¹ • u,?_⟩
+        change a • fderiv ℝ G x (a⁻¹ • u) = fderiv ℝ G x u
+        rw [map_smul,smul_inv_smul₀ ap.ne']
+    exact congrArg (fun V : Submodule ℝ Y => Vᗮ) ranges
+  have component (i : Fin dim) :
+      normalizedNormalShapeRow site.σ F (physicalShapeColumns frame str i) =
+      normalizedNormalShapeRow site.slope G (physicalShapeColumns frame str i) := by
+    funext x
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    let q := physicalShapeColumns frame str i x
+    change (a*site.slope)⁻¹ * inner ℝ q ((firstJetNormal (fderiv ℝ F x)).starProjection
+      (fderiv ℝ (fderiv ℝ F) x u v)) =
+        site.slope⁻¹ * inner ℝ q ((firstJetNormal (fderiv ℝ G x)).starProjection
+          (fderiv ℝ (fderiv ℝ G) x u v))
+    rw [normal,second]
+    simp only [Pi.smul_apply,ContinuousLinearMap.smul_apply,map_smul,real_inner_smul_right]
+    rw [mul_inv_rev,mul_assoc,inv_mul_cancel_left₀ ap.ne']
+  have row : physicalMaterialShapeRow tensor site.σ F frame str =
+      physicalMaterialShapeRow tensor site.slope G frame str := by
+    simp only [physicalMaterialShapeRow,component]
+  have smooth : ContDiffOn ℝ ∞ F Ω := by
+    rw [eq]
+    exact geo.smooth.const_smul a
+  refine ⟨smooth,?_,?_,?_,?_,?_,?_,?_,?_,?_,geo.frameSmooth,geo.strengthSmooth,?_,geo.frameJets⟩
+  · intro x hx
+    rw [first]
+    intro u v huv
+    change a • fderiv ℝ G x u = a • fderiv ℝ G x v at huv
+    apply geo.immersion x hx
+    simpa only [inv_smul_smul₀ ap.ne'] using congrArg (fun y : Y => a⁻¹ • y) huv
+  · intro x hx u
+    rw [first]
+    change a^2*cG*‖u‖^2 ≤ ‖a • fderiv ℝ G x u‖^2
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos ap,mul_pow,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (geo.gram x hx u) (sq_nonneg _)
+  · intro k hk x hx
+    have reg := geo.smooth.contDiffAt (op.mem_nhds (sub hx))
+    rw [eq,iteratedFDeriv_const_smul_apply (i:=k+1) (reg.of_le (by simp)),
+      norm_smul,Real.norm_eq_abs,abs_of_pos ap,mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (geo.position k hk x hx) ap.le
+  · rw [row]
+    exact geo.rowSmooth
+  · rw [row]
+    exact geo.onto
+  · intro x hx
+    exact physicalMaterialShapeRow_read tensor site.σ F frame str (smooth.contDiffAt (op.mem_nhds hx))
+  · intro x hx
+    rw [normal]
+    exact geo.normal x hx
+  · intro i
+    rw [component]
+    exact geo.components i
+  · simp only [component]
+    exact geo.rows
+  · rw [row]
+    exact geo.inverse
+
+#print axioms registered_visit_unscale_geometry
+
+open CriticalEmbedding.Phase1 Correction.IntegerCarriers in
+/-- Read the very same material window for offsets, visits and the
+original primary fields. Only the last read needs a scale-dependent
+Gram floor. The row cost and inverse invoice do not change. -/
+theorem registered_offset_actual_owner
+    {«ι» : Type*} [Fintype «ι»] {site : MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {o : «ι»}
+    {Host : Type*} {law : Host → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : Host → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ} {x : M}
+    (R : OriginalSpatialSiteRoom (h:=criticalDim n-n) site o (registeredMaterialTensor n)
+      (registeredStressCoordinateMetric n) law body rad x)
+    {J material : ℕ} {w : {s : ℝ // 0 < s}} {t α L₀ B₁ I₁ : ℝ}
+    (width : (w:ℝ) = t/128) (positive : 0 < α) (rank : J+1 ≤ material)
+    (imm : ∀ z ∈ R.normal.domain, Injective
+      (fderiv ℝ (site.reference ∘ ((site.chart o).symm : X → M)) z))
+    (window : RegisteredMaterialWindow true R.normal R.packet.window R.center t t material B₁ I₁)
+    (position : RegisteredOffsetMap (site.G ∘ ((site.chart o).symm : X → M)) J w R.active
+      (α^2) (max L₀ 1)) :
+    let ob := site.chart o
+    let Ω := R.packet.window ∩ ob.target
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n-n))
+    let price := (∑ l : Fin (criticalDim n-n), ‖physicalNormalColumnRead (registeredMaterialTensor n) l‖)*(B₁+1)
+    let invoice := registeredMaterialInversePrice n material B₁ I₁
+    PurchasedNormalRowBounds R.normal (registeredStressCoordinateMetric n) (J+1)
+      R.packet.window t (B₁+1) invoice ∧
+    PhysicalSourceRowGeometry R.normal.stress site.slope (site.G ∘ (ob.symm : X → M))
+      R.normal.frame str Ω R.active w 1 (J+1) (α^2) (max L₀ 1) price (1+invoice) 2 1 ∧
+    0 < (site.scale:ℝ)^2*α^2 ∧
+    PhysicalSourceRowGeometry R.normal.stress site.σ (site.reference ∘ (ob.symm : X → M))
+      R.normal.frame str Ω R.active w 1 (J+1) ((site.scale:ℝ)^2*α^2)
+      ((site.scale:ℝ)*max L₀ 1) price (1+invoice) 2 1 := by
+  intro ob Ω str price invoice
+  have fit : (w:ℝ) ≤ 2*t := by linarith only [width,w.2]
+  have rows := window.2.2.2 (J+1) rank
+  obtain ⟨sub,geo⟩ := registered_offset_owner_geometry R fit imm rows position
+  exact ⟨rows,geo,mul_pos (pow_pos site.scale.property _) (pow_pos positive _),
+    registered_visit_unscale_geometry (site:=site) (o:=o)
+      (R.packet.openWindow.inter ob.open_target) sub geo⟩
+
+#print axioms registered_offset_actual_owner
+
 /-- Fix all visit prices before choosing a bank. The projection tests
 only use the old cell. A centre outside it uses the purchased row
 inverse on the full window for the complementary section. -/
@@ -813,7 +951,7 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_visit_price
       let room : c ∈ P.window := (rooms i.val).subset ((part.buffer i.val).2 hc).1
       ∀ {J₀ : ℕ} {τ R₁ : ℝ}, PurchasedNormalRowBounds N₁ met J₀ P.window τ R₁ invoice →
       ∀ {ord : ℕ} {Z : Set X} {ℓ Δ R₀ F₀ E₀ : ℝ},
-      PhysicalSourceRowGeometry N₁.stress site.σ (site.reference ∘ (ob.symm : X → M)) N₁.frame
+      PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ (ob.symm : X → M)) N₁.frame
         (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)) (P.window ∩ ob.target)
         Z ℓ Δ ord cG G₀ R₀ inverse F₀ E₀ →
       R₀*Δ ≤ upper → J+1 ≤ ord → 0 < ℓ → ℓ ≤ 1 →
@@ -882,16 +1020,29 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_visit_price
     (parameter:=parameter) (cbk:=cbk) shell
   obtain ⟨right,_,rightPaid⟩ := OriginalTerminalTemplates.originalOuterShell.pays_right
     (parameter:=parameter) (cbk:=cbk) shell
-  obtain ⟨T,cap,nt,nc,fixed⟩ := registered_visit_factor_actual_old_cell (M:=M) j₀ met qFrame J N rect
+  obtain ⟨T,cap,nt,nc,fixed⟩ := registered_visit_factor_actual_old_cell_scaled (M:=M) j₀ met qFrame J N rect
     K Cχ cG G₀ upper inverse Ksec Kact W₀ B₀ ρ₀ value right left
   refine ⟨Ksec,Kact,W₀,T,cap,ns,nk,nw,nt,nc,?_⟩
   intro δ₀ positive tiny bank radius site owner rooms part trace rate early i j c hc t
     P N₁ ob room J₀ τ R₁ purchased ord Z ℓ Δ R₀ F₀ E₀ geo rows order lp small
     d₀ r₁ z fits narrow U inside sample field addr physical ξ β V tests basis attach
     evaluate re im E D₀ row unit k pair W u v price
+  have domain : U ⊆ P.window ∩ ob.target := fun _ hy =>
+    ⟨inside hy,N₁.inside (P.inDomain (inside hy))⟩
+  have localGeo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ (ob.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)) (P.window ∩ ob.target)
+      U ℓ Δ ord cG G₀ R₀ inverse F₀ E₀ :=
+    {geo with
+      gram := fun y hy => geo.gram y (sample hy)
+      position := fun k hk y hy => geo.position k hk y (sample hy)
+      rows := fun k hk hJ y hy => geo.rows k hk hJ y (sample hy)
+      inverse := fun y hy => geo.inverse y (sample hy)
+      frameJets := fun k hk y hy => geo.frameJets k hk y (sample hy)}
+  have unscaled := registered_visit_unscale_geometry (site:=site) (o:=owner i.val)
+    (P.openWindow.inter ob.open_target) domain localGeo
   have result := fixed P j c room t (early i) (rooms i.val).sample_eq.le
     (rightPaid bank (rooms i.val) (trace i.val)) (rooms i.val).tensor_eq (rooms i.val).metric_eq
-    geo rows order lp small (d:=d₀) (r:=r₁) (u:=z) fits narrow inside sample
+    unscaled rows order lp small (d:=d₀) (r:=r₁) (u:=z) fits narrow inside Subset.rfl
     (leftPaid bank (rooms i.val) (trace i.val) j c room t)
   refine ⟨result.1,result.2.1,result.2.2,?_⟩
   intro h₀ η hp ha ep gap

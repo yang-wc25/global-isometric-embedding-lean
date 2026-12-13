@@ -582,11 +582,11 @@ theorem registered_charged_owner_gates (N depth : ℕ) :
     ((part.buffer i.val).2 (fits hy)).2⟩,
     fun _ hy => (rooms i.val).source (subset_closure ((part.buffer i.val).2 (fits hy)).1),?_⟩
   obtain ⟨χ,_,_,placed,flat,jet⟩ := plateau z gate
-  let D := closedBall z ((7/4:ℝ)*(gate:ℝ))
-  let marker := D.indicator (fun _ : X => (1:ℝ))
-  have core : tsupport marker = D := by
+  let «D» := closedBall z ((7/4:ℝ)*(gate:ℝ))
+  let marker := «D».indicator (fun _ : X => (1:ℝ))
+  have core : tsupport marker = «D» := by
     apply Subset.antisymm
-    · apply closure_minimal _ (show IsClosed D from isClosed_closedBall)
+    · apply closure_minimal _ (show IsClosed «D» from isClosed_closedBall)
       intro y hy
       by_contra off
       exact hy (Set.indicator_of_notMem off (fun _ : X => (1:ℝ)))
@@ -596,10 +596,10 @@ theorem registered_charged_owner_gates (N depth : ℕ) :
       rw [show marker y = 1 from Set.indicator_of_mem hy (fun _ : X => (1:ℝ))]
       exact one_ne_zero
   have radius : r ≤ (gate:ℝ) := le_max_left _ _
-  have innerBall : closedBall z r ⊆ D := closedBall_subset_closedBall (by linarith only [radius,rp])
-  have cover : tsupport source ⊆ D := held.trans innerBall
+  have innerBall : closedBall z r ⊆ «D» := closedBall_subset_closedBall (by linarith only [radius,rp])
+  have cover : tsupport source ⊆ «D» := held.trans innerBall
   obtain ⟨θ,info,step⟩ := nest gate marker χ jet placed
-    (fun y hy => flat y (show y ∈ D by rwa [← core]))
+    (fun y hy => flat y (show y ∈ «D» by rwa [← core]))
   refine ⟨θ,?_,step⟩
   intro j
   obtain ⟨cost,inside,compact,constant⟩ := info j

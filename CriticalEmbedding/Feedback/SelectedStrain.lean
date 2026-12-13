@@ -1202,103 +1202,532 @@ theorem ReachedGaussianPartition.registered_grid_center_balance
 
 #print axioms ReachedGaussianPartition.registered_grid_center_balance
 
-/-- The original spacing pays the Jacobian and the original target jets
-pay the positive part of the strength. This leaves at most one 4096th
-of the block exponent, independently of the number of feedback stages. -/
-theorem ReachedGaussianPartition.registered_node_spacing
-    (i : ↥E₀.labels) (order p J : ℕ) (scalar : ℝ) (a : Fin (R i.val).packet.count)
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (step d w : Pos) (small : (d:ℝ) ≤ w) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
-    (z : X) (hz : z ∈ (E₀.equation R i).domain) (fees : ℕ → ℝ × ℝ)
-    (source : ∀ j ≤ p, WeightedJetBound (J-j) w (E₀.equation R i).domain
-      (fun y => (w:ℝ)^j • (E₀.sharedTargets R order scalar j).densityRead R E₀ order j scalar i a y)
-      (fees j).2) (A : ℝ) :
-    let jac := ((step:ℝ)/(d:ℝ))^n
-    let density := ((R i.val).packet.density a:ℝ)
-    let strength := density * max 0 (E₀.actualStrength R order p scalar i a d z)
-    let K := density * physicalDensityPolynomialFee p 0 fees * A^2
-    jac*strength*A^2/(site.amplitude^par.β)^2 ≤ K*site.amplitude^(-(blockExponent stage/4096)) ∧
-      K*site.amplitude^(-(blockExponent stage/4096)) ≤
-        K*site.amplitude^(-((1021/1024:ℝ)*blockExponent stage)) := by
-  intro jac density strength K
-  have dp : 0 ≤ density := ((R i.val).packet.density a).property
-  have bound := registered_placed_strength R E₀ i order p J scalar a d w small z hz fees source
-  have sn : 0 ≤ strength := mul_nonneg dp (le_max_left _ _)
-  have kn : 0 ≤ K := mul_nonneg (mul_nonneg dp ((le_max_left _ _).trans bound)) (sq_nonneg _)
-  have jp : jac ≤ 1 := by
-    dsimp only [jac]
-    rw [spacing,mul_comm (d:ℝ),mul_div_cancel_right₀ _ d.property.ne']
-    exact pow_le_one₀ (Real.rpow_nonneg site.positive.le _)
-      (Real.rpow_le_one site.positive.le site.small par.beta_pos.le)
-  have reduced : jac*strength*A^2 ≤ K := by
-    apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-    exact (mul_le_of_le_one_left sn jp).trans (mul_le_mul_of_nonneg_left bound dp)
-  constructor
-  · rw [div_eq_mul_inv,pow_two (site.amplitude^par.β),← Real.rpow_add site.positive,← Real.rpow_neg site.positive.le]
-    exact mul_le_mul reduced
-      (Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [par.fine_width]))
-      (Real.rpow_nonneg site.positive.le _) kn
-  · exact mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-        (by linarith only [blockExponent_pos stage])) kn
+/-- The least native price of the actual mean at one observation. -/
+def registeredPrimaryMeanPrice (site : Site) (W : Weight) (m : ℕ)
+    (o : L) (z : X) : ℝ :=
+  let e := site.chart o
+  let f := W.weight.mean
+  max ‖f (e.symm z)‖ ((Finset.range (m+2+1)).sup' Finset.nonempty_range_add_one
+    (fun i => site.δ^i * ‖iteratedFDerivWithin ℝ (i+1) (f ∘ (e.symm : X → M)) e.target z‖))
 
-#print axioms ReachedGaussianPartition.registered_node_spacing
+theorem registered_primary_mean_price_le (site : Site) (W : Weight) (m : ℕ)
+    (o : L) (z : X) (c : ℝ) :
+    registeredPrimaryMeanPrice site W m o z ≤ c ↔
+      NativePacketBound (site.chart o) z (m+2) site.δ W.weight.mean c := by
+  dsimp only [registeredPrimaryMeanPrice]
+  rw [max_le_iff,Finset.sup'_le_iff]
+  exact ⟨fun h => ⟨h.1,fun i hi => h.2 i (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))⟩,
+    fun h => ⟨h.1,fun i hi => h.2 i (Nat.le_of_lt_succ (Finset.mem_range.mp hi))⟩⟩
 
-/-- Keeping the exact lattice Jacobian cancels the inverse square in the
-actual node bill and leaves the remaining powers available for counting. -/
-theorem ReachedGaussianPartition.registered_actual_grid_spacing
-    (i : ↥E₀.labels) (order p J : ℕ) (scalar : ℝ) (a : Fin (R i.val).packet.count)
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (step d w : Pos) (small : (d:ℝ) ≤ w) (spacing : (step:ℝ) = (d:ℝ)*site.amplitude^par.β)
-    (z : X) (hz : z ∈ (E₀.equation R i).domain) (fees : ℕ → ℝ × ℝ)
-    (source : ∀ j ≤ p, WeightedJetBound (J-j) w (E₀.equation R i).domain
-      (fun y => (w:ℝ)^j • (E₀.sharedTargets R order scalar j).densityRead R E₀ order j scalar i a y)
-      (fees j).2)
-    (dim : 2 ≤ n) (k : ℕ) (A value P : ℝ) :
-    let τ := site.amplitude^par.β
-    let jac := ((step:ℝ)/(d:ℝ))^n
-    let density := ((R i.val).packet.density a:ℝ)
-    let strength := density * max 0 (E₀.actualStrength R order p scalar i a d z)
-    jac * strength * registeredGaugeNodePrice k τ A value P ≤
-      τ^(n-2) * (density * physicalDensityPolynomialFee p 0 fees) *
-        registeredGaugeNodePrice k 1 A value P := by
-  intro τ jac density strength
-  have tp : 0 < τ := Real.rpow_pos_of_pos site.positive _
-  have eq : jac = τ^(n-2)*τ^2 := by
-    dsimp only [jac]
-    rw [spacing,mul_comm (d:ℝ),mul_div_cancel_right₀ _ d.property.ne',← pow_add,Nat.sub_add_cancel dim]
-  have bound := registered_placed_strength R E₀ i order p J scalar a d w small z hz fees source
-  have dp : 0 ≤ density := ((R i.val).packet.density a).property
+theorem registered_primary_mean_price_zero (site : Site) (W : Weight)
+    (zero : W.weight.mean = 0) (m : ℕ) (o : L) (y : X) (hy : y ∈ site.obs o) :
+    registeredPrimaryMeanPrice site W m o y = 0 := by
+  have hit : y ∈ (site.chart o).target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale hy
+  apply le_antisymm
+  · exact (registered_primary_mean_price_le site W m o y 0).mpr
+      (nativePacketBound_off_support W.weight.mean (site.chart o) y hit
+        (by simp [zero,tsupport_zero]) (m+2) site.δ)
+  exact (norm_nonneg (W.weight.mean ((site.chart o).symm y))).trans (le_max_left _ _)
+
+#print axioms registered_primary_mean_price_le
+#print axioms registered_primary_mean_price_zero
+
+set_option maxHeartbeats 10000000 in
+/-- Place the actual mean in the first slot of the finite strain sum.
+The remaining slots are exactly the installed real fields. -/
+theorem registered_primary_any_mean_defect (site : Site) (W : Weight)
+    (o : L) (u v : X) :
+    (fun y => quarticPacketComponent (site.chart o) u v (0 : TensorSection (I:=IM) (M:=M)) y -
+      quarticPacketComponent (site.chart o) u v (linearStrain (I:=IM) site.σ site.reference W.weight.mean) y -
+      ∑ j, ((registeredPrimaryCarrierTable site W o).phase j y *
+        registeredPrimaryPrincipal site W o j u v y).re) =
+      -(fun y => chartTensorField (site.chart o) (linearStrain (I:=IM) site.σ site.reference W.weight.field) y u v) := by
+  let P : Fin (W.weight.count+1) → QuarticMeanField n M :=
+    Fin.cons (α:=fun _ => QuarticMeanField n M) ⟨W.weight.mean,W.weight.meanSmooth⟩
+      (fun j => ⟨W.weight.realField j,W.weight.realSmooth j⟩)
+  funext y
+  have total : chartTensorField (site.chart o)
+      (linearStrain (I:=IM) site.σ site.reference W.weight.field) y u v =
+      quarticPacketComponent (site.chart o) u v
+        (linearStrain (I:=IM) site.σ site.reference W.weight.mean) y +
+      ∑ j, quarticPacketComponent (site.chart o) u v
+        (linearStrain (I:=IM) site.σ site.reference (W.weight.realField j)) y := by
+    have sum := (finite_normal_mean_strain Finset.univ P site.reference site.σ).2
+      ((site.chart o).symm y) (inverseChartTangent (site.chart o) y u)
+      (inverseChartTangent (site.chart o) y v)
+    simp only [Fin.sum_univ_succ,P,Fin.cons_zero,Fin.cons_succ] at sum
+    exact sum
+  have forcing : quarticPacketComponent (site.chart o) u v
+      (0 : TensorSection (I:=IM) (M:=M)) y = 0 := rfl
+  simp only [Pi.neg_apply,forcing,registered_primary_principal_real,total]
+  abel
+
+#print axioms registered_primary_any_mean_defect
+
+set_option maxHeartbeats 24000000 in
+/-- Construct the same selected weight with its installed carrier table.
+Charge the mean and each real packet their own least native prices. -/
+theorem registered_primary_any_mean_with_carrier_of_aggregate_strain (site : Site) (W : Weight)
+    (m : ℕ) (K fee : ℝ) (cost : ℕ → ℝ)
+    (strain : ∀ k ≤ m, ∀ o z, z ∈ site.obs o → ∀ u v : X,
+      ForcingJet k ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ (site.chart o).target {z}
+        (fun t => chartTensorField (site.chart o)
+          (linearStrain (I:=IM) site.σ site.reference W.weight.field) t u v)
+        (cost k*(‖u‖*‖v‖)))
+    (move : ∀ o z, z ∈ site.obs o →
+      registeredPrimaryMeanPrice site W m o z +
+        (∑ j, registeredPrimaryPositionPrice site W m o z j) ≤ K*site.amplitude^(-1/40:ℝ))
+    (compare : ∀ k ≤ m, cost k ≤ fee*site.amplitude^(13/8:ℝ)) :
+    ∃ P : PrimaryFeedbackComponents site m K fee, P.selected = W ∧
+      ∀ o, P.data.carrier o = (registeredPrimaryCarrierTable site P.selected o).phase := by
+  let mean : QuarticMeanField n M := ⟨W.weight.mean,W.weight.meanSmooth⟩
+  let mode : Fin W.weight.count → QuarticModeField n M := fun j =>
+    ⟨W.weight.realField j,W.weight.imagField j,W.weight.realSmooth j⟩
+  let «D» : QuarticComponentData n L W.weight.count :=
+    { wavelength := W.weight.wavelength
+      carrier := fun o => (registeredPrimaryCarrierTable site W o).phase
+      principal := registeredPrimaryPrincipal site W
+      meanValue := registeredPrimaryMeanPrice site W m
+      packetValue := registeredPrimaryPositionPrice site W m
+      meanError := fun _ _ => cost
+      packetError := fun _ _ _ _ => 0 }
+  have meanReady : «D».MeanReady site.chart site.obs 0 site.reference site.σ site.δ m mean := by
+    intro o z hz
+    let e := site.chart o
+    have hit : z ∈ e.target :=
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale hz
+    refine ⟨(registered_primary_mean_price_le site W m o z _).mp le_rfl,?_⟩
+    intro k hk u v
+    have row := ForcingJet.neg e.open_target (Set.singleton_subset_iff.mpr hit) (strain k hk o z hz u v)
+    have eq := registered_primary_any_mean_defect site W o u v
+    change Nonempty (QuarticComponentJet (fun y =>
+      quarticPacketComponent e u v (0 : TensorSection (I:=IM) (M:=M)) y -
+      quarticPacketComponent e u v (linearStrain (I:=IM) site.σ site.reference W.weight.mean) y -
+      ∑ j, ((registeredPrimaryCarrierTable site W o).phase j y *
+        registeredPrimaryPrincipal site W o j u v y).re) z k site.δ
+        (cost k*(‖u‖*‖v‖)))
+    rw [eq]
+    refine ⟨⟨e.target,e.open_target,hit,(row.smooth z hit).of_le (by simp),?_⟩⟩
+    rw [iteratedFDerivWithin_of_isOpen k e.open_target hit]
+    exact row.budget.2.2 k le_rfl z (Set.mem_singleton z)
+  have modeReady : ∀ j, «D».ModeReady site.chart site.obs site.reference site.σ site.δ m j (mode j) := by
+    intro j o z _hz
+    refine ⟨(registered_primary_position_price_le site W m o z j _).mp le_rfl,?_⟩
+    intro k _hk u v
+    change Nonempty (QuarticModeGerm (mode j) site.reference (site.chart o) u v z k site.σ site.δ
+      (W.weight.wavelength j) (0*(‖u‖*‖v‖)) ((registeredPrimaryCarrierTable site W o).phase j)
+      (registeredPrimaryPrincipal site W o j u v))
+    rw [zero_mul]
+    exact registered_primary_principal_germ site W o j u v z k
+  refine ⟨⟨W.weight.count,«D»,mean,mode,W.label,meanReady,modeReady,?_,?_⟩,rfl,fun _ => rfl⟩
+  · intro o z hz
+    change |Real.sqrt site.amplitude|^(1:ℕ) *
+      (registeredPrimaryMeanPrice site W m o z + ∑ j, registeredPrimaryPositionPrice site W m o z j) ≤ _
+    rw [pow_one,abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_eq_rpow,
+      show -3*(0:ℝ)/2 = 0 by ring,Real.rpow_zero,mul_one,
+      show ((0:ℝ)+1)/2-1/40 = 1/2+(-1/40) by ring,Real.rpow_add site.positive,
+      mul_left_comm K]
+    exact mul_le_mul_of_nonneg_left (move o z hz) (Real.rpow_nonneg site.positive.le _)
+  · intro o z _hz k hk
+    change |Real.sqrt site.amplitude|^(1:ℕ) *
+      (cost k + ∑ _j : Fin W.weight.count, (0:ℝ)) ≤ _
+    rw [Finset.sum_const_zero,add_zero,pow_one,abs_of_nonneg (Real.sqrt_nonneg _),
+      Real.sqrt_eq_rpow,show (2+1/8:ℝ) = 1/2+13/8 by ring,Real.rpow_add site.positive,
+      mul_left_comm fee]
+    exact mul_le_mul_of_nonneg_left (compare k hk) (Real.rpow_nonneg site.positive.le _)
+
+#print axioms registered_primary_any_mean_with_carrier_of_aggregate_strain
+
+set_option maxHeartbeats 5000000 in
+/-- The installed table pays both parts even if the original producer
+used a different demodulation or a nonzero transport. -/
+theorem registered_primary_any_mean_movement_necessary {site : Site} {m : ℕ} {K fee : ℝ}
+    (primary : PrimaryFeedbackComponents site m K fee) :
+    ∀ o y, y ∈ site.obs o →
+      registeredPrimaryMeanPrice site primary.selected m o y +
+        (∑ a, registeredPrimaryPositionPrice site primary.selected m o y a) ≤
+          K*site.amplitude^(-1/40:ℝ) := by
+  intro o y hy
+  have paid := primary.movement o y hy
+  change |Real.sqrt site.amplitude|^(1:ℕ) *
+    (primary.data.meanValue o y + ∑ a, primary.data.packetValue o y a) ≤ _ at paid
+  rw [pow_one,abs_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_eq_rpow,
+    show -3*(0:ℝ)/2 = 0 by ring,Real.rpow_zero,mul_one,
+    show ((0:ℝ)+1)/2-1/40 = 1/2+(-1/40) by ring,Real.rpow_add site.positive] at paid
   calc
-    _ = τ^(n-2) * strength * registeredGaugeNodePrice k 1 A value P := by
-      rw [eq]
-      unfold registeredGaugeNodePrice
-      field_simp
-      <;> ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bound dp) (pow_nonneg tp.le _))
-      (registeredGaugeNodePrice_nonneg _ _ _ _ _)
+    _ ≤ primary.data.meanValue o y + ∑ a, primary.data.packetValue o y a := by
+      refine add_le_add
+        ((registered_primary_mean_price_le site primary.selected m o y _).mpr
+          (primary.meanReady o y hy).1) ?_
+      exact Finset.sum_le_sum fun a _ =>
+        (registered_primary_position_price_le site primary.selected m o y a _).mpr
+          (primary.modeReady a o y hy).1
+    _ ≤ _ := (mul_le_mul_iff_right₀ (Real.rpow_pos_of_pos site.positive (1/2:ℝ))).mp
+      (paid.trans_eq (mul_left_comm K _ _))
 
-#print axioms ReachedGaussianPartition.registered_actual_grid_spacing
+#print axioms registered_primary_any_mean_movement_necessary
 
-/-- The same selected partition is used for every order and for both
-wavelengths. The lattice and the corrected table are chosen before any
-of their derivative indices. -/
-def ReachedGaussianPartition.RegisteredAdmittedGrids
-    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
-    (scalar rate value α K : ℝ) (positive : 0 < rate) : Prop :=
-  ∀ (x : ℝ) (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β),
-    let d : Pos := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let τ := site.amplitude^par.β
-    let step : Pos := ⟨(d:ℝ)*τ,mul_pos d.property (Real.rpow_pos_of_pos site.positive _)⟩
-    let F := fun k => registeredGaugeNodePrice k τ
-      (registeredNodeSignalPrice site rate value positive (k+1)) value (K/α)
-    (∀ k, 0 ≤ F k) ∧ ∀ (order p : ℕ)
-      (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-        OriginalAngularAtoms (E₀.gaussian R order i).law₀),
-      ∃ (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-        GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
-        E₀.RegisteredActualGrid R order p scalar step atoms par band prim F
+set_option maxHeartbeats 16000000 in
+/-- The exact numerical tests also suffice when the carrier of each
+component is required to agree with the installed integer phase. -/
+theorem registered_primary_any_mean_carrier_iff (site : Site) (W : Weight)
+    (m : ℕ) (K fee : ℝ) :
+    (∃ P : PrimaryFeedbackComponents site m K fee, P.selected = W ∧
+      ∀ o, P.data.carrier o = (registeredPrimaryCarrierTable site P.selected o).phase) ↔
+      (∀ o y, y ∈ site.obs o →
+        registeredPrimaryMeanPrice site W m o y +
+          (∑ a, registeredPrimaryPositionPrice site W m o y a) ≤ K*site.amplitude^(-1/40:ℝ)) ∧
+      (∀ o y, y ∈ site.obs o → ∀ u v : X,
+        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ (site.chart o).target {y}
+          (fun t => chartTensorField (site.chart o)
+            (linearStrain (I:=IM) site.σ site.reference W.weight.field) t u v)
+          (fee*site.amplitude^(13/8:ℝ)*(‖u‖*‖v‖))) := by
+  constructor
+  · rintro ⟨P,rfl,_⟩
+    exact ⟨registered_primary_any_mean_movement_necessary P,registered_selected_strain_necessary site P⟩
+  rintro ⟨move,strain⟩
+  exact registered_primary_any_mean_with_carrier_of_aggregate_strain site W m K fee
+    (fun _ => fee*site.amplitude^(13/8:ℝ)) (by
+      intro k hk o y hy u v
+      have jet := strain o y hy u v
+      exact ⟨jet.smooth,jet.smooth.of_le (by simp),jet.budget.2.1,
+        fun j hj => jet.budget.2.2 j (hj.trans hk)⟩) move (fun _ _ => le_rfl)
+
+#print axioms registered_primary_any_mean_carrier_iff
+
+set_option maxHeartbeats 8000000 in
+/-- The exact movement and aggregate strain tests for any selected weight. -/
+theorem registered_primary_any_mean_iff (site : Site) (W : Weight)
+    (m : ℕ) (K fee : ℝ) :
+    (∃ P : PrimaryFeedbackComponents site m K fee, P.selected = W) ↔
+      (∀ o y, y ∈ site.obs o →
+        registeredPrimaryMeanPrice site W m o y +
+          (∑ a, registeredPrimaryPositionPrice site W m o y a) ≤ K*site.amplitude^(-1/40:ℝ)) ∧
+      (∀ o y, y ∈ site.obs o → ∀ u v : X,
+        ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ (site.chart o).target {y}
+          (fun t => chartTensorField (site.chart o)
+            (linearStrain (I:=IM) site.σ site.reference W.weight.field) t u v)
+          (fee*site.amplitude^(13/8:ℝ)*(‖u‖*‖v‖))) := by
+  constructor
+  · rintro ⟨P,rfl⟩
+    exact ⟨registered_primary_any_mean_movement_necessary P,registered_selected_strain_necessary site P⟩
+  intro h
+  obtain ⟨P,sel,_⟩ := (registered_primary_any_mean_carrier_iff site W m K fee).mpr h
+  exact ⟨P,sel⟩
+
+#print axioms registered_primary_any_mean_iff
+
+set_option maxHeartbeats 5500000 in
+/-- A fixed pair of slots commutes with every derivative of the actual
+chart field. Taking the bilinear operator norm preserves the price. -/
+theorem registered_chart_jet_of_components {m : ℕ} {δ : Pos} {C : ℝ}
+    {U Z : Set X} (op : IsOpen U) (inside : Z ⊆ U)
+    (F : X → X →L[ℝ] X →L[ℝ] ℝ) (regular : ContDiffOn ℝ ∞ F U) (hC : 0 ≤ C)
+    (slots : ∀ u v : X, ForcingJet m δ U Z (fun y => F y u v) (C*(‖u‖*‖v‖))) :
+    ForcingJet m δ U Z F C := by
+  refine ⟨regular,regular.of_le (by simp),hC,?_⟩
+  intro j hj x hx
+  have atPoint : ContDiffAt ℝ j F x := (regular.contDiffAt (op.mem_nhds (inside hx))).of_le (by simp)
+  apply weighted_bilinear_jet_norm_le atPoint δ.property hC
+  intro u v
+  rw [mul_assoc C]
+  exact (slots u v).budget.2.2 j hj x hx
+
+/-- Recover the complete tensor at the observation with the same width,
+order and constant, including the case of a zero price. -/
+theorem registered_tensor_jet_of_components (e : OpenPartialHomeomorph M X)
+    (T : SymmetricTensorSection (I:=IM) (M:=M))
+    {m : ℕ} {δ : Pos} {z : X} {C : ℝ} (hz : z ∈ e.target)
+    (regular : ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target) (hC : 0 ≤ C)
+    (slots : ∀ u v : X, ForcingJet m δ e.target {z}
+      (fun y => chartTensorField e T.val y u v) (C*(‖u‖*‖v‖))) :
+    WeightedJetBound m δ {z} (chartTensorField e T.val) C :=
+  (registered_chart_jet_of_components e.open_target (Set.singleton_subset_iff.mpr hz)
+    (chartTensorField e T.val) regular hC slots).budget.2
+
+/-- In positive dimension a unit coordinate already certifies the sign
+of the price, so no sign hypothesis on the scalar budget is needed. -/
+theorem registered_tensor_jet_of_components_pos_dim (hn : 0 < n)
+    (e : OpenPartialHomeomorph M X) (T : SymmetricTensorSection (I:=IM) (M:=M))
+    {m : ℕ} {δ : Pos} {z : X} {C : ℝ} (hz : z ∈ e.target)
+    (regular : ContDiffOn ℝ ∞ (chartTensorField e T.val) e.target)
+    (slots : ∀ u v : X, ForcingJet m δ e.target {z}
+      (fun y => chartTensorField e T.val y u v) (C*(‖u‖*‖v‖))) :
+    WeightedJetBound m δ {z} (chartTensorField e T.val) C := by
+  let u : X := EuclideanSpace.single (⟨0,hn⟩ : Fin n) (1:ℝ)
+  have hC : 0 ≤ C := by
+    simpa only [u,EuclideanSpace.single,PiLp.norm_single,norm_one,mul_one] using
+      (slots u u).budget.2.1
+  exact registered_tensor_jet_of_components e T hz regular hC slots
+
+set_option maxHeartbeats 8000000 in
+/-- The selected physical strain already has the required chart regularity.
+All phases and the original mean enter the same field before evaluation. -/
+theorem registered_strain_tensor_jet (site : Site) (W : Weight)
+    {m : ℕ} {δ : Pos} {C : ℝ} (o : L) (z : X) (hz : z ∈ site.obs o) (hC : 0 ≤ C)
+    (slots : ∀ u v : X, ForcingJet m δ (site.chart o).target {z}
+      (fun y => chartTensorField (site.chart o)
+        (linearStrain (I:=IM) site.σ site.reference W.weight.field) y u v)
+      (C*(‖u‖*‖v‖))) :
+    WeightedJetBound m δ {z} (chartTensorField (site.chart o)
+      (linearStrain (I:=IM) site.σ site.reference W.weight.field)) C := by
+  let e := site.chart o
+  have he : e ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  have hit : z ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) (site.center o) site.scale hz
+  have smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ W.weight.field :=
+    W.weight.meanSmooth.add (contMDiff_finsetSum' (t:=Finset.univ) (f:=W.weight.realField)
+      (fun j _ => W.weight.realSmooth j))
+  have reg : ContDiffOn ℝ ∞ (chartTensorField e
+      (linearStrain (I:=IM) site.σ site.reference W.weight.field)) e.target := by
+    change ContDiffOn ℝ ∞ (chartTensorField e
+      (site.σ⁻¹ • metricCrossTerm (I:=IM) site.reference W.weight.field)) e.target
+    rw [chartTensorField_smul]
+    exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ site.smooth smooth).const_smul _
+  exact (registered_chart_jet_of_components e.open_target (Set.singleton_subset_iff.mpr hit)
+    _ reg hC slots).budget.2
+
+#print axioms registered_chart_jet_of_components
+#print axioms registered_tensor_jet_of_components
+#print axioms registered_tensor_jet_of_components_pos_dim
+#print axioms registered_strain_tensor_jet
+
+/-- The negative first variation is the exact source for the normal part. -/
+def registeredPrimaryOpposite (site : Site) (W : Weight) :
+    SymmetricTensorSection (I:=IM) (M:=M) := by
+  refine ⟨(-site.σ⁻¹) • metricCrossTerm (I:=IM) site.reference W.weight.field,?_⟩
+  intro x
+  constructor
+  intro u v
+  let a := actualVelocity (I:=IM) site.reference x
+  let b := actualVelocity (I:=IM) W.weight.field x
+  change -site.σ⁻¹*(inner ℝ (a u) (b v)+inner ℝ (b u) (a v)) =
+    -site.σ⁻¹*(inner ℝ (a v) (b u)+inner ℝ (b v) (a u))
+  rw [real_inner_comm (a v) (b u),real_inner_comm (b v) (a u),add_comm (inner ℝ (b u) (a v))]
+
+theorem registered_primary_opposite_smooth (site : Site) (W : Weight)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) :
+    ContDiffOn ℝ ∞ (chartTensorField e (registeredPrimaryOpposite site W).val) e.target := by
+  have smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ W.weight.field :=
+    W.weight.meanSmooth.add (contMDiff_finsetSum' (t:=Finset.univ) (f:=W.weight.realField)
+      (fun j _ => W.weight.realSmooth j))
+  change ContDiffOn ℝ ∞ (chartTensorField e
+    ((-site.σ⁻¹) • metricCrossTerm (I:=IM) site.reference W.weight.field)) e.target
+  rw [chartTensorField_smul]
+  exact (chartTensorField_metricCrossTerm_contDiffOn e he _ _ site.smooth smooth).const_smul _
+
+/-- Change exactly the mean. Each registered position, quadrature, label
+and wavelength is retained definitionally. -/
+def registeredWithMean (W : Weight) (P : QuarticMeanField n M) : Weight :=
+  ⟨{ W.weight with mean := P.field, meanSmooth := P.smooth },W.label⟩
+
+set_option maxHeartbeats 9000000 in
+theorem registered_primary_mean_add (site : Site) (W : Weight) (zero : W.weight.mean = 0)
+    (P : QuarticMeanField n M) (e : OpenPartialHomeomorph M X) (z u v : X) :
+    chartTensorField e (linearStrain (I:=IM) site.σ site.reference (registeredWithMean W P).weight.field) z u v =
+      -(chartTensorField e (registeredPrimaryOpposite site W).val z u v -
+        chartTensorField e (linearStrain (I:=IM) site.σ site.reference P.field) z u v) := by
+  let Q : QuarticMeanField n M := ⟨W.weight.field,W.weight.meanSmooth.add
+    (contMDiff_finsetSum' (t:=Finset.univ) (f:=W.weight.realField) (fun j _ => W.weight.realSmooth j))⟩
+  let pair : Fin 2 → QuarticMeanField n M := ![P,Q]
+  have add := (finite_normal_mean_strain Finset.univ pair site.reference site.σ).2
+    (e.symm z) (inverseChartTangent e z u) (inverseChartTangent e z v)
+  simp only [Fin.sum_univ_two,pair,Matrix.cons_val_zero,Matrix.cons_val_one] at add
+  have field : (registeredWithMean W P).weight.field = P.field + W.weight.field := by
+    change P.field + ∑ j, W.weight.realField j = P.field + (W.weight.mean + ∑ j, W.weight.realField j)
+    rw [zero,zero_add]
+  have opposite : chartTensorField e (registeredPrimaryOpposite site W).val z u v =
+      -chartTensorField e (linearStrain (I:=IM) site.σ site.reference W.weight.field) z u v :=
+    neg_mul _ _
+  rw [field,opposite]
+  refine Eq.trans add ?_
+  change chartTensorField e (linearStrain (I:=IM) site.σ site.reference P.field) z u v +
+    chartTensorField e (linearStrain (I:=IM) site.σ site.reference W.weight.field) z u v = _
+  abel
+
+#print axioms registered_primary_opposite_smooth
+#print axioms registered_primary_mean_add
+
+/-- A velocity price requires one derivative beyond the native order.
+This spends one inverse width and uses the exact maximum over orders. -/
+theorem registered_primary_mean_price_of_jet (site : Site) (W : Weight)
+    (m : ℕ) (a : L) (z : X) (hz : z ∈ (site.chart a).target)
+    {d : Pos} (thin : site.δ ≤ (d:ℝ)) (small : (d:ℝ) ≤ 1) {C : ℝ}
+    (jet : ForcingJet (m+3) d (site.chart a).target {z}
+      (W.weight.mean ∘ ((site.chart a).symm : X → M)) C) :
+    registeredPrimaryMeanPrice site W m a z ≤ C/(d:ℝ) := by
+  let e := site.chart a
+  let f := W.weight.mean ∘ (e.symm : X → M)
+  have positive := d.property
+  have dp : 0 ≤ site.δ := (Real.rpow_pos_of_pos site.positive _).le
+  apply (registered_primary_mean_price_le site W m a z _).mpr
+  constructor
+  · have value : ‖f z‖ ≤ C := by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        jet.budget.2.2 0 (Nat.zero_le _) z (mem_singleton z)
+    exact value.trans ((le_div_iff₀ positive).mpr (mul_le_of_le_one_right jet.budget.2.1 small))
+  intro i hi
+  rw [iteratedFDerivWithin_of_isOpen (i+1) e.open_target hz]
+  apply (le_div_iff₀ positive).mpr
+  calc
+    _ ≤ (d:ℝ)^i * ‖iteratedFDeriv ℝ (i+1) f z‖ * (d:ℝ) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ dp thin i) (norm_nonneg _)) positive.le
+    _ = (d:ℝ)^(i+1) * ‖iteratedFDeriv ℝ (i+1) f z‖ := by rw [pow_succ]; ring
+    _ ≤ C := jet.budget.2.2 (i+1) (Nat.succ_le_succ hi) z (mem_singleton z)
+
+#print axioms registered_primary_mean_price_of_jet
+
+/-- This is the signed kernel remainder of the original primary, formed
+with both tangent slots transported and the original squared masks. -/
+def ReachedGaussianPartition.registeredPrimaryKernel (W : Weight) (a : L) (u v z : X) : ℝ :=
+  -(∑ i, E₀.part i ((site.chart a).symm z) *
+    normalKernelRead (registeredOwnerChart R E₀ i) (registeredPrimaryOpposite site W) (site.chart a) z u v)
+
+set_option maxHeartbeats 35000000 in
+/-- Choose a single normal field before receiving any observer, derivative
+order, phase table or budget. Its sum with the original field has exactly
+the residual kernel readings. Its first derivative is priced at the width
+at which the source was bought. -/
+theorem ReachedGaussianPartition.registered_primary_normal (W : Weight) (zero : W.weight.mean = 0) :
+    let T := registeredPrimaryOpposite site W
+    let A := fun i : ↥E₀.labels => normalTensorPosition (registeredOwnerChart R E₀ i) T (E₀.part i)
+    ∃ P : QuarticMeanField n M, P.field = ∑ i, A i ∧
+      (∀ i, tsupport (A i) ⊆ tsupport (E₀.part i : M → ℝ)) ∧
+      (∀ a z, z ∈ (site.chart a).target →
+        P.field ((site.chart a).symm z) ∈ Installation.PolarGap.firstJetNormal
+          (fderiv ℝ (site.reference ∘ ((site.chart a).symm : X → M)) z)) ∧
+      (∀ a u v, EqOn
+        (fun z => chartTensorField (site.chart a) (linearStrain (I:=IM) site.σ site.reference
+          (registeredWithMean W P).weight.field) z u v)
+        (E₀.registeredPrimaryKernel R W a u v) (site.chart a).target) ∧
+      ∀ a z, z ∈ CenteredGaussianMenu.sourceInterior site a →
+      ∀ {J m : ℕ}, m+3 ≤ J → ∀ {d w : Pos}, site.δ ≤ (d:ℝ) → (d:ℝ) ≤ 1 → (d:ℝ) ≤ w →
+      E₀.PhysicalBumps R w → ∀ {B K C t : ℝ}, (d:ℝ) ≤ 2*t →
+      (∀ x : M, PurchasedNormalRowBounds (R x).normal metric J (R x).packet.window t B K) →
+      WeightedJetBound (m+3) d {z} (chartTensorField (site.chart a) T.val) C →
+      registeredPrimaryMeanPrice site (registeredWithMean W P) m a z ≤
+        registeredFourthFieldPrice h (m+3) tensor site.atlas ⟨site.window,site.closed,site.inside⟩ B K C / (d:ℝ) := by
+  intro T A
+  obtain ⟨P,field,support,normal,eq,prices⟩ :=
+    E₀.registered_normal_synthesis R T (registered_primary_opposite_smooth site W)
+  refine ⟨P,field,support,normal,?_,?_⟩
+  · intro a u v z hz
+    exact (registered_primary_mean_add site W zero P (site.chart a) z u v).trans
+      (congrArg Neg.neg (eq a z hz u v))
+  intro a z hz J m high d w fine small thin bumps B K C t fit rows paid
+  exact registered_primary_mean_price_of_jet site (registeredWithMean W P) m a z (interior_subset hz).1
+    fine small (prices a z hz high small thin bumps fit rows paid)
+
+#print axioms ReachedGaussianPartition.registered_primary_normal
+
+set_option maxHeartbeats 38000000 in
+/-- An exact test at the installed phases. The mean is the fixed normal
+sum, so it cannot be chosen after inspecting the error. The movement
+inequality includes its price in addition to all original mode prices. -/
+theorem ReachedGaussianPartition.registered_primary_normal_test (W : Weight)
+    (zero : W.weight.mean = 0) (P : QuarticMeanField n M)
+    (placed : P.field = ∑ i, normalTensorPosition (registeredOwnerChart R E₀ i)
+      (registeredPrimaryOpposite site W) (E₀.part i))
+    (phase : Key → M → ℝ) (wave : Key → ℝ) (m : ℕ) (K fee : ℝ) :
+    let V := registeredWithMean W P
+    let installed := site.withMaterialPhases phase wave
+    (∃ p : PrimaryFeedbackComponents installed m K fee, p.selected = V ∧
+      ∀ a, p.data.carrier a = (registeredPrimaryCarrierTable installed p.selected a).phase) ↔
+    (∀ a z, z ∈ site.obs a →
+      registeredPrimaryMeanPrice site V m a z +
+        (∑ j, registeredPrimaryPositionPrice site W m a z j) ≤ K*site.amplitude^(-1/40:ℝ)) ∧
+    (∀ a z, z ∈ site.obs a → ∀ u v, ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+      (site.chart a).target {z} (E₀.registeredPrimaryKernel R W a u v)
+      (fee*site.amplitude^(13/8:ℝ)*(‖u‖*‖v‖))) := by
+  intro V installed
+  obtain ⟨Q,field,_,_,eq,_⟩ := E₀.registered_primary_normal R W zero
+  have same : P = Q := by
+    have h : P.field = Q.field := placed.trans field.symm
+    cases P
+    cases Q
+    dsimp only at h
+    cases h
+    rfl
+  have read (a : L) (u v : X) : EqOn
+      (fun y => chartTensorField (installed.chart a) (linearStrain (I:=IM) installed.σ installed.reference
+        V.weight.field) y u v)
+      (E₀.registeredPrimaryKernel R W a u v) (site.chart a).target := by
+    dsimp only [V]
+    rw [same]
+    exact eq a u v
+  have target (a : L) (z : X) (hz : z ∈ site.obs a) : ({z} : Set X) ⊆ (site.chart a).target :=
+    singleton_subset_iff.mpr (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff a)
+      (site.center a) site.scale hz)
+  rw [registered_primary_any_mean_carrier_iff installed V m K fee]
+  refine and_congr Iff.rfl ⟨?_,?_⟩
+  · intro bound a z hz u v
+    exact ForcingJet.congr (site.chart a).open_target (target a z hz) (bound a z hz u v)
+      (read a u v).symm
+  intro bound a z hz u v
+  exact ForcingJet.congr (site.chart a).open_target (target a z hz) (bound a z hz u v) (read a u v)
+
+#print axioms ReachedGaussianPartition.registered_primary_normal_test
+
+set_option maxHeartbeats 42000000 in
+/-- Buy the actual mean displacement using the source component jets.
+The last estimate tests only the signed sum of the residual kernel
+readings. The carrier table is installed after fixing all fields. -/
+theorem ReachedGaussianPartition.registered_primary_normal_payment (W : Weight)
+    (zero : W.weight.mean = 0) (m J : ℕ) (high : m+3 ≤ J)
+    (d w : Pos) (fine : site.δ ≤ (d:ℝ)) (small : (d:ℝ) ≤ 1) (thin : (d:ℝ) ≤ w)
+    (bumps : E₀.PhysicalBumps R w) (B K t : ℝ) (fit : (d:ℝ) ≤ 2*t)
+    (rows : ∀ x : M, PurchasedNormalRowBounds (R x).normal metric J (R x).packet.window t B K)
+    (inside : ∀ a, site.obs a ⊆ CenteredGaussianMenu.sourceInterior site a)
+    (C : L → X → ℝ) (nonneg : ∀ a z, z ∈ site.obs a → 0 ≤ C a z)
+    (source : ∀ a z, z ∈ site.obs a → ∀ u v : X, ForcingJet (m+3) d (site.chart a).target {z}
+      (fun y => chartTensorField (site.chart a)
+        (linearStrain (I:=IM) site.σ site.reference W.weight.field) y u v)
+      (C a z*(‖u‖*‖v‖))) :
+    let T := registeredPrimaryOpposite site W
+    let price := fun a z => registeredFourthFieldPrice h (m+3) tensor site.atlas
+      ⟨site.window,site.closed,site.inside⟩ B K (C a z) / (d:ℝ)
+    ∃ P : QuarticMeanField n M,
+      P.field = ∑ i, normalTensorPosition (registeredOwnerChart R E₀ i) T (E₀.part i) ∧
+      (∀ a z, z ∈ (site.chart a).target →
+        P.field ((site.chart a).symm z) ∈ Installation.PolarGap.firstJetNormal
+          (fderiv ℝ (site.reference ∘ ((site.chart a).symm : X → M)) z)) ∧
+      (∀ a z, z ∈ site.obs a → registeredPrimaryMeanPrice site (registeredWithMean W P) m a z ≤ price a z) ∧
+      ∀ M₀ fee : ℝ,
+      (∀ a z, z ∈ site.obs a →
+        price a z + (∑ j, registeredPrimaryPositionPrice site W m a z j) ≤ M₀*site.amplitude^(-1/40:ℝ)) →
+      (∀ a z, z ∈ site.obs a → ∀ u v, ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+        (site.chart a).target {z} (E₀.registeredPrimaryKernel R W a u v)
+        (fee*site.amplitude^(13/8:ℝ)*(‖u‖*‖v‖))) →
+      ∀ (phase : Key → M → ℝ) (wave : Key → ℝ),
+        let installed := site.withMaterialPhases phase wave
+        ∃ p : PrimaryFeedbackComponents installed m M₀ fee, p.selected = registeredWithMean W P ∧
+          ∀ a, p.data.carrier a = (registeredPrimaryCarrierTable installed p.selected a).phase := by
+  intro T price
+  obtain ⟨P,field,_,normal,_,paid⟩ := E₀.registered_primary_normal R W zero
+  have mean (a : L) (z : X) (hz : z ∈ site.obs a) :
+      registeredPrimaryMeanPrice site (registeredWithMean W P) m a z ≤ price a z := by
+    let e := site.chart a
+    have hit : z ∈ e.target := (interior_subset (inside a hz)).1
+    have he : e ∈ maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
+    refine paid a z (inside a hz) high fine small thin bumps fit rows
+      (registered_tensor_jet_of_components e T hit (registered_primary_opposite_smooth site W e he)
+        (nonneg a z hz) ?_)
+    intro u v
+    have neg := ForcingJet.neg e.open_target (singleton_subset_iff.mpr hit) (source a z hz u v)
+    apply ForcingJet.congr e.open_target (singleton_subset_iff.mpr hit) neg
+    intro y _
+    exact neg_mul _ _
+  refine ⟨P,field,normal,mean,?_⟩
+  intro M₀ fee movement comparison phase wave installed
+  refine (E₀.registered_primary_normal_test R W zero P field phase wave m M₀ fee).mpr ⟨?_,comparison⟩
+  intro a z hz
+  exact (add_le_add (mean a z hz) le_rfl).trans (movement a z hz)
+
+#print axioms ReachedGaussianPartition.registered_primary_normal_payment
 
 end GaugeNodeBudget
 end GaugeFeedbackRows

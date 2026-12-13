@@ -5,7 +5,6 @@ import CriticalEmbedding.Feedback.FourthLattice
 import CriticalEmbedding.Feedback.KeptPaletteObstruction
 import CriticalEmbedding.Feedback.RadialSequence
 import CriticalEmbedding.Feedback.RescaledModes
-import CriticalEmbedding.Feedback.SelectedGridFailure
 import CriticalEmbedding.Feedback.SpatialPacketSolve
 
 /-!

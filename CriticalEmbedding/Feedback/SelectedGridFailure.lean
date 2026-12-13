@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FundedNormalHistory
 import CriticalEmbedding.Feedback.FundedPredecessor
 import CriticalEmbedding.Feedback.PrimaryGeneration
 
@@ -77,6 +78,8 @@ def SelectedGridFailureWithOrigin (plan : SpatialGridPriceBook) (blocks : Physic
         (fourth.coefficient:ℝ)*p.amplitude^(blockExponent r/64) ≤ min (target:ℝ) 1 ∧
         FundedBandRows ag P (plan.seed r).buffered (allQuarticOrders blocks depth r) L target site ∧
         ¬ FundedQuietDemand site r m (plan.seed r) ∧
+        (∀ phase wave, FundedNormalTest (q:=q) j dual basis site phase wave r m
+          (plan.inverse r) (plan.seed r)) ∧
         FundedSlotViolation ag g (installedPosition Fstar p.position σ) μ p.amplitude r m (plan.seed r) tag ∧
         FundedEntrySource ag I c s hs blocks μ guard hg budget β K fee h hp hsmall r p tag
           (((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / fundedSlotPrice n) target src ∧
@@ -183,6 +186,39 @@ theorem exists_selected_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
     have gradeEq : (blocks.block (r+1)).grade = m := (ticket.prices (r+1)).1
     rw [gradeEq]
     exact ⟨phase,wave,box,primary,cover,few,hist⟩
+  have obstruction (phase : Key → M → ℝ) (wave : Key → ℝ) :
+      FundedNormalTest (q:=q) j dual basis site phase wave r m (plan.inverse r) (plan.seed r) := by
+    let o : idx → X := fun _ ↦ 0
+    obtain ⟨box,stencil,_⟩ := grids o
+    let live := site.withMaterialPhases phase wave
+    let primary := fundedEmptyPrimary live m (plan.primaryK r) (plan.primaryFee r)
+    let cover := fundedEmptyCover live m (plan.primaryK r) (plan.primaryFee r)
+    have denied : ¬ Nonempty (SpatialQuarticHistory (q:=q) j dual basis site phase wave r m
+        (plan.inverse r) (plan.seed r) box primary.selected cover) := by
+      intro history
+      have few : cover.countRate ≤ (plan.seed r).primaryCount.coefficient := by
+        change (0:ℝ≥0) ≤ _
+        exact bot_le
+      apply missing
+      have gradeEq : (blocks.block (r+1)).grade = m := (ticket.prices (r+1)).1
+      rw [gradeEq]
+      exact ⟨phase,wave,box,primary,cover,few,history⟩
+    let fraction := SpatialGridPriceBook.fundedFraction j dual basis ag geom collar plan r
+    have price := pricedGridAmplitudeCap_spec (κ:=Key) (q:=q) j dual basis ag geom r m raw (plan.seed r) fraction
+    have eligible := small.trans (bounded r).2
+    intro placed B
+    obtain ⟨lost,i,z,hz,k,hk,large⟩ := funded_normal_jet_obstruction (q:=q)
+      j dual basis site phase wave r m (plan.inverse r) (plan.seed r)
+      (plan.primaryK r) (plan.primaryFee r) o b box stencil one bands rfl (eligible.trans price.2.2.2)
+      (spatialObservedPriceGeometry_carries ag) placed denied
+    refine ⟨lost,i,z,hz,k,hk,?_⟩
+    intro c₀
+    refine ⟨large,?_⟩
+    intro paidFourth
+    apply funded_low_grade (q:=q) j dual basis site r m (plan.inverse r) (plan.seed r) rfl k
+    by_contra high
+    exact (not_lt_of_ge (FundedDemandMeanData.high_fourth (q:=q) j dual basis
+      site phase wave r m (plan.inverse r) (plan.seed r) placed paidFourth i z hz k hk high)) large
   have defect := PhysicalIterationStandard.funded_physical_defect
     (g:=g) (c:=c) (s:=s) (p:=p) (budget:=budget) ticket hs smooth hμ hμ₁ hg std small P windows m (plan.seed r) loud
   have detect : 1 ≤ ((plan.seed r).meanError 0:ℝ) → FundedDemandTest site r m (plan.seed r) := by
@@ -206,7 +242,7 @@ theorem exists_selected_grid_limit (plan : SpatialGridPriceBook) (r : ℕ)
   unfold SelectedGridFailureWithOrigin
   refine ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
     bounded,reader,p,reached,std,start,small,tight.trans ht,low,correction,pass,incoming,hess,
-    gram,jet,loud,signedSlot,charged,defect,detect,b,spacing,one,atlas,collared,bands,span,sizes,?_⟩
+    gram,jet,loud,obstruction,signedSlot,charged,defect,detect,b,spacing,one,atlas,collared,bands,span,sizes,?_⟩
   intro o
   obtain ⟨box,stencil,overlap,blocked⟩ := grids o
   refine ⟨box,stencil,overlap,blocked,?_⟩
@@ -396,6 +432,154 @@ theorem fixed_source_of_installed
 
 #print axioms fixed_source_of_no_funding
 #print axioms fixed_source_of_installed
+
+/-- The three movement prices, the three mean errors and both coarse
+prices are fixed together. The fourth error also buys the high orders
+of the Gram of the second mean. No loss exponent is changed. -/
+def fundedAllMeans (r m k : ℕ) (cost : NativeGridSeedCosts) : NativeGridSeedCosts :=
+  let d := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
+  let charge := ((d+3:ℕ):ℝ≥0)*max (cost.mean 0).coefficient (k:ℝ≥0)
+  fundedFourthReserve (n:=n) r m {cost with
+    meanMovement := fun i ↦ max charge (max (cost.meanMovement i) (k:ℝ≥0))
+    meanError := fun i ↦ max (cost.meanError i) (k:ℝ≥0)
+    mean := fun i ↦ ⟨max (cost.mean i).coefficient (k:ℝ≥0),(cost.mean i).loss⟩}
+
+def FundedAllMeansPaid (r m k : ℕ) (cost : NativeGridSeedCosts) : Prop :=
+  fundedFourthBudget (n:=n) r m cost ∧
+    (∀ i, (k:ℝ≥0) ≤ cost.meanMovement i ∧ (k:ℝ≥0) ≤ cost.meanError i) ∧
+    fundedMovementBudget (n:=n) r m cost ∧ ∀ i, (k:ℝ≥0) ≤ (cost.mean i).coefficient
+
+theorem fundedAllMeans_paid (r m k : ℕ) (cost : NativeGridSeedCosts) :
+    FundedAllMeansPaid (n:=n) r m k (fundedAllMeans (n:=n) r m k cost) := by
+  refine ⟨fundedFourthReserve_paid (n:=n) _ _ _,?_,le_max_left _ _,fun _ ↦ le_max_right _ _⟩
+  intro i
+  refine ⟨(le_max_right _ _).trans (le_max_right _ _),?_⟩
+  by_cases two : i = 2
+  · subst i
+    exact (le_max_right _ _).trans (le_max_left _ _)
+  · simp only [fundedAllMeans,fundedFourthReserve,if_neg two]
+    exact le_max_right _ _
+
+theorem fundedAllMeans_parameters
+    (r m k : ℕ) (cost : NativeGridSeedCosts) (rates : Fin 3 → MixedInverseRates)
+    (fraction : {v : ℝ // 0 < v}) :
+    let geom := spatialObservedPriceGeometry ag
+    let updated := fundedAllMeans (n:=n) r m k cost
+    pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geom r m rates updated =
+      pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geom r m rates cost ∧
+    pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geom r m rates updated fraction =
+      pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geom r m rates cost fraction := by
+  intro geom updated
+  refine ⟨?_,rfl⟩
+  let loss := fun data : NativeGridSeedCosts ↦ nativeGridParameterLoss
+    (κ:=Key) («ι»:=idx) (q:=q) (M:=M) j dual basis r m (fun i ↦ (rates i).buffered)
+    (data.physicalAtlasPrices ag geom.window geom.closed geom.inside r m) (nativeGridCountRate idx n)
+  have equal : loss updated = loss cost := by funext i; fin_cases i <;> rfl
+  exact congrArg (fun terms : Fin 3 → ℝ ↦ physicalSamplingParameters n r (feedbackLossTotal Finset.univ terms)
+    (feedbackLossTotal_nonneg Finset.univ terms)) equal
+
+#print axioms fundedAllMeans_paid
+#print axioms fundedAllMeans_parameters
+
+theorem fundedMetricReserve_paid_all (r m k : ℕ) (R : ℝ) (cost : NativeGridSeedCosts)
+    (paid : FundedAllMeansPaid (n:=n) r m k cost) :
+    FundedAllMeansPaid (n:=n) r m k (fundedMetricReserve ag g r m R cost) := by
+  refine ⟨paid.1,?_,paid.2.2⟩
+  intro i
+  refine ⟨(paid.2.1 i).1,(paid.2.1 i).2.trans ?_⟩
+  fin_cases i
+  · exact (fundedMetricReserve_spec ag g r m R cost).1
+  · exact le_rfl
+  · exact le_rfl
+
+#print axioms fundedMetricReserve_paid_all
+
+/-- With the same sampling exponents and cap, request simultaneous
+increases of all mean prices before choosing the state. -/
+def FundedMeanObservation {T : Type*} (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (hard : SpatialGridPriceBook → ℕ → T → Prop) : Prop :=
+  ∃ r : ℕ, ∃ past : SpatialGridPriceBook, ∀ offer : SpatialGridPriceBook,
+    ∃ tag : T, ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧
+    let m := Checks.outputGrade (blockExponent (r+1))
+    let R := (k:ℝ) * fundedSlotPrice n / (fundedOriginalMetricPrice ag g)^2
+    ∃ plan : SpatialGridPriceBook, (∀ t < r, plan.AgreesAt past t) ∧
+      plan.primaryK r = offer.primaryK r ∧ plan.primaryFee r = offer.primaryFee r ∧
+      plan.inverse r = offer.inverse r ∧ plan.kernel r = offer.kernel r ∧
+      plan.seed r = fundedMetricReserve ag g r m R (fundedAllMeans (n:=n) r m k (offer.seed r)) ∧
+      FundedAllMeansPaid (n:=n) r m k (plan.seed r) ∧
+      1 ≤ ((plan.seed r).meanError 0:ℝ) ∧
+      (k:ℝ) ≤ ((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / fundedSlotPrice n ∧
+      hard plan r tag
+
+theorem funded_mean_observation {T : Type*} [Fintype T] (ag : BufferedScalarAtlas idx n M) (g : Reference.Draft.Metric n M)
+    (hard : SpatialGridPriceBook → ℕ → T → Prop)
+    (blocked : SpatialGridPriceBook.BlockedPrefix (fun plan r ↦ ∃ tag, hard plan r tag)) :
+    FundedMeanObservation ag g hard := by
+  obtain ⟨r,past,offers⟩ := funded_blocked_metric ag g blocked
+  refine ⟨r,past,?_⟩
+  intro offer
+  apply funded_frequent_colour (T:=T)
+  intro k
+  let m := Checks.outputGrade (blockExponent (r+1))
+  let R := (k:ℝ) * fundedSlotPrice n / (fundedOriginalMetricPrice ag g)^2
+  let quote : SpatialGridPriceBook :=
+    {offer with seed := fun i ↦ fundedAllMeans (n:=n) i (Checks.outputGrade (blockExponent (i+1))) k (offer.seed i)}
+  obtain ⟨plan,prior,hK,hfee,hInv,hKer,hSeed,hunit,hpay,tag,later⟩ := offers quote R
+  have bought : FundedAllMeansPaid (n:=n) r m k (plan.seed r) := by
+    rw [hSeed]
+    exact fundedMetricReserve_paid_all ag g r m k R _ (fundedAllMeans_paid (n:=n) r m k (offer.seed r))
+  refine ⟨tag,plan,prior,hK,hfee,hInv,hKer,hSeed,bought,hunit,?_,later⟩
+  have hb := sq_pos_of_pos (fundedOriginalMetricPrice_pos ag g)
+  have due := (le_div_iff₀ hb).mp hpay
+  dsimp only [R] at due
+  rw [div_mul_cancel₀ _ hb.ne'] at due
+  exact (le_div_iff₀ (fundedSlotPrice_pos n)).mpr due
+
+#print axioms funded_mean_observation
+
+theorem fixed_mean_source_of_no_funding
+    (nonePaid : ¬ ∃ plan : SpatialGridPriceBook,
+      Endpoint.FundedSpatialGridHistories (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
+        g h7 heightMap chord gap L α guard hg rowBound plan) :
+    FundedMeanObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
+      ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧
+        ∃ blocks : PhysicalTransferBlocks ag, traceAt plan blocks r (t:ℝ) t tag.1 tag.2) := by
+  apply funded_mean_observation
+  obtain ⟨r,past,offers⟩ := blocked_selected_grid_of_no_funding (q:=q)
+    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin nonePaid
+  refine ⟨r,past,?_⟩
+  intro offer
+  obtain ⟨plan,prior,agree,persist⟩ := offers offer
+  refine ⟨plan,prior,agree,?_⟩
+  apply funded_small_colour (fun (tag : FundedSlot idx n × FundedOrigin) t ↦ ∃ blocks : PhysicalTransferBlocks ag, traceAt plan blocks r (t:ℝ) t tag.1 tag.2)
+  intro t
+  obtain ⟨blocks,tag,source,found⟩ := persist (t:ℝ) t.2 t
+  exact ⟨(tag,source),blocks,found⟩
+
+theorem fixed_mean_source_of_installed
+    (failed : ∀ plan : SpatialGridPriceBook,
+      Endpoint.InstalledSpatialBookFailure (q:=q) j dual basis ag (spatialObservedPriceGeometry ag)
+        g h7 heightMap chord gap L α guard hg rowBound plan) :
+    FundedMeanObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
+      ∃ blocks : PhysicalTransferBlocks ag,
+        (∀ k, CorrectionSourceObservation ag (blocks.block k)
+          (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
+        ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧ traceAt plan blocks r (t:ℝ) t tag.1 tag.2) := by
+  apply funded_mean_observation
+  obtain ⟨r,past,offers⟩ := blocked_selected_grid_of_installed (q:=q)
+    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin failed
+  refine ⟨r,past,?_⟩
+  intro offer
+  obtain ⟨plan,prior,agree,blocks,observed,persist⟩ := offers offer
+  obtain ⟨tag,uniform⟩ := funded_small_colour
+    (fun (tag : FundedSlot idx n × FundedOrigin) t ↦ traceAt plan blocks r (t:ℝ) t tag.1 tag.2) (by
+      intro t
+      obtain ⟨slot,src,found⟩ := persist (t:ℝ) t.2 t
+      exact ⟨(slot,src),found⟩)
+  exact ⟨plan,prior,agree,tag,blocks,observed,uniform⟩
+
+#print axioms fixed_mean_source_of_no_funding
+#print axioms fixed_mean_source_of_installed
 
 end InstalledGridConsumer
 

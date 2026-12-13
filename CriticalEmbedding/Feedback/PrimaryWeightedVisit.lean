@@ -90,7 +90,7 @@ set_option maxHeartbeats 72000000 in
 /-- A single recurrence for the actual two tests and real and imaginary
 sections. Spend m moments on the whole remainder and f on the cutoff.
 Only values in the support enter the proof, including in the far case. -/
-theorem MaterialHaarRoom.registered_primary_weighted_visit
+theorem MaterialHaarRoom.registered_primary_weighted_visit_scaled
     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
     {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
@@ -101,7 +101,9 @@ theorem MaterialHaarRoom.registered_primary_weighted_visit
     {ℓ Δ cG G₀ R₀ R_B F₀ E₀ K C : ℝ}
     {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
     (tests : Fin 2 → (N₁.row c).ker) {T shift : I → ℝ}
-    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+    (G : X → Target) (a₀ : ℝ) (ha₀ : a₀ ≠ 0)
+    (equal₀ : F₁ ∘ (chart.symm : X → M) = a₀ • G) {σ₂ : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₂ G N₁.frame
       (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
     (op : IsOpen U) (inside : U ⊆ Ω) (sample : U ⊆ Z) (order : J+1 ≤ ord)
     (ell : 0 < ℓ) (hc : 0 < cG) (fit : (d:ℝ) ≤ width) (small : (width:ℝ) ≤ 1)
@@ -244,8 +246,8 @@ theorem MaterialHaarRoom.registered_primary_weighted_visit
   have hw : p+m+f ≤ J := by omega
   have hw₀ : p+m ≤ J := by omega
   have hl : l ≤ J := (Finset.le_sup (f:=Prod.snd) hit).trans orders
-  have weighted := P.registered_primary_weighted_kernel j c t (basis i) A B a b χ
-    geo op inside sample order ell hc fit small fits cut hk (pos i) (neg i)
+  have weighted := P.registered_primary_weighted_kernel_scaled j c t (basis i) A B a b χ
+    G a₀ ha₀ equal₀ geo op inside sample order ell hc fit small fits cut hk (pos i) (neg i)
     ids fee hfee input er ei sectionPaid hu hv pg cost (p+m) f l hw hl y (held hy)
     fr (flat y hy) (test i) (moving i)
   have pricePaid := registered_primary_weighted_step_price N₁.stress ξ β R f fr J (p+m)
@@ -271,6 +273,107 @@ theorem MaterialHaarRoom.registered_primary_weighted_visit
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right count (Real.rpow_nonneg hp.le _))
       (Real.rpow_nonneg hp.le _)) start) (pow_nonneg fr.le _)
+
+#print axioms MaterialHaarRoom.registered_primary_weighted_visit_scaled
+
+set_option maxHeartbeats 72000000 in
+theorem MaterialHaarRoom.registered_primary_weighted_visit
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j))
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {J ord : ℕ} {d width gate : Pos} {U Ω Z : Set X}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ K C : ℝ}
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (tests : Fin 2 → (N₁.row c).ker) {T shift : I → ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (inside : U ⊆ Ω) (sample : U ⊆ Z) (order : J+1 ≤ ord)
+    (ell : 0 < ℓ) (hc : 0 < cG) (fit : (d:ℝ) ≤ width) (small : (width:ℝ) ≤ 1)
+    (fits : (d:ℝ) ≤ gate) (cut : ForcingJet (J+1) gate U U χ C)
+    (hk : 0 ≤ K)
+    (pos : ∀ i, RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t (basis i) 1))
+    (neg : ∀ i, RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t (basis i) (-1)))
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ)
+    (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+    {invFee : ℝ}
+    (sectionPaid : ∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er)
+    {u v gap : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (pg : 0 < gap)
+    (cost : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i))
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (h₀ gain ρ B₀ W Ksec Kact : ℝ) (hp : 0 < h₀) (ha : h₀ ≤ 1) (np : 0 < ρ)
+    (ns : 0 ≤ Ksec) (nk : 0 ≤ Kact)
+    (N m f : ℕ) (split : m+f = N)
+    (buy : gain ≤ (N:ℝ)*par.β) (budget : (ρ^N)⁻¹ ≤ B₀)
+    (wide : (gate:ℝ) ≤ B₀*(width:ℝ)*h₀^gain*(ρ*h₀^(-par.β))^m)
+    (variation : ∀ i, |shift i| ≤ 4*T i*B₀*h₀^gain*(ρ*h₀^(-par.β))^m)
+    (exterior : ∀ y : X, c+(d:ℝ) • y ∈ tsupport χ → (ρ*h₀^(-par.β))^m ≤ ‖y‖^m)
+    (flat : ∀ y : X, c+(d:ℝ) • y ∈ tsupport χ →
+      ‖y‖ < ρ*h₀^(-par.β) → χ =ᶠ[𝓝 (c+(d:ℝ) • y)] fun _ => 1)
+    (held : tsupport χ ⊆ U) (compact : HasCompactSupport χ)
+    (r₀ s₀ : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+    (value : ℝ) (start : 0 ≤ value)
+    (F : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (read : ∀ y q, F y q = -P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ) :
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let k := fun i z => metricKernelProjection (N₁.metric z) (N₁.row z) (basis i).val
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    let sectionFee := fun p => |(2:ℝ)|⁻¹ * invFee *
+      ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i ei) +
+        ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ p i er)
+    let R := ρ*h₀^(-par.β)
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
+    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+    let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+    let extra := registeredPrimarySectionSlots ids
+    let request := registeredPrimaryRequest ids extra J
+    let action := Kact*h₀^(-par.η)*registeredGainSize input (extra J)
+    let E := ∑ i, max 1 ‖evaluate i‖
+    let D₀ := ((J+2:ℕ):ℝ)*(‖im‖+‖re‖)
+    let unit := fun i =>
+      let rates := registeredGainRates N₁.stress ξ β J K C (T i) cG row
+      let factor := max (max B₀ (ρ^N)⁻¹) (max (4*T i*B₀) B₀)
+      (rates.1*(|(2:ℝ)|⁻¹*Ksec*
+        (D₀+((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*(Kact*E))) + rates.2*W*E)*factor
+    price*(1+gap⁻¹) ≤ W*h₀^(-par.η) →
+    (∀ i, (request.sup (schwartzSeminormFamily ℂ X ℂ)) (input i) ≤ max 1 ‖evaluate i‖*value) →
+    (request.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ (N₁.row c).ker))) r₀ ≤ ‖re‖*value →
+    (request.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ (N₁.row c).ker))) s₀ ≤ ‖im‖*value →
+    (∀ w ≤ J, sectionFee w ≤ |(2:ℝ)|⁻¹*Ksec *
+      (registeredPrimaryDirect w J r₀ s₀ + ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action)) →
+    (∀ i, ForcingJet J d U U (k i) (T i)) →
+    (∀ i, ForcingJet J d U U (fun z => k i z-(basis i).val) (shift i)) →
+    ∀ rect : Finset (ℕ × ℕ), rect.sup Prod.fst+N ≤ J → rect.sup Prod.snd ≤ J →
+    let factor := ∑ i, ‖attach i‖ * ((rect.card:ℝ)*unit i)
+    let outgoing := (factor*h₀^(-par.η)*h₀^gain)*value
+    0 ≤ factor ∧ 0 ≤ outgoing ∧
+    (∀ j, (rect.sup (schwartzSeminormFamily ℂ X ℂ)) (SchwartzMap.postcompCLM (evaluate j) F) ≤
+      ‖evaluate j‖ * outgoing) ∧
+    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ (N₁.row c).ker)))
+      (SchwartzMap.postcompCLM re F) ≤ ‖re‖ * outgoing ∧
+    (rect.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ (N₁.row c).ker)))
+      (SchwartzMap.postcompCLM im F) ≤ ‖im‖ * outgoing := by
+  exact P.registered_primary_weighted_visit_scaled j c t A B a b χ
+    basis tests (T:=T) (shift:=shift)
+    (F₁ ∘ (chart.symm : X → M)) 1 one_ne_zero (one_smul ℝ (F₁ ∘ (chart.symm : X → M))).symm geo
+    op inside sample order ell hc fit small fits cut hk pos neg
+    ids fee hfee input er ei sectionPaid hu hv pg cost
+    par h₀ gain ρ B₀ W Ksec Kact hp ha np ns nk N m f split buy budget wide variation
+    exterior flat held compact r₀ s₀ value start F read
 
 #print axioms MaterialHaarRoom.registered_primary_weighted_visit
 
@@ -581,6 +684,74 @@ theorem registered_visit_projection_old_cell {J : ℕ} {d w : Pos}
 /-- At a sampled centre use the physical projection price and the
 orthonormal kernel frame in the very same factor. The upper bounds for
 the two Gaussian inputs and for the physical rows stay outside the site. -/
+theorem registered_visit_factor_actual_old_cell_scaled
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (dim J N : ℕ) (rect : Finset (ℕ × ℕ))
+    (K C cG G₀ upper inverse Ksec Kact W B₀ ρ freq right left : ℝ) :
+    ∃ T fee : ℝ, 0 ≤ T ∧ 0 ≤ fee ∧
+    ∀ {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+      {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+      {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S dim F₁ chart σ₁}
+      {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+      (j : Fin P.count) (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+      {rad floor : ℝ}, P.PolynomialGaussianBounds rad floor freq → P.samplingRadius ≤ rad →
+      P.RightPrice right →
+    ∀ {ord : ℕ} {Z : Set X} {ℓ Δ cG₁ G₁ R₀ F₀ E₀ : ℝ},
+      N₁.stress = tensor → N₁.metric = (fun _ => metric) →
+      PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+        (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E dim)) (P.window ∩ chart.target)
+        Z ℓ Δ ord cG₁ G₁ R₀ inverse F₀ E₀ →
+      R₀*Δ ≤ upper → J+1 ≤ ord → 0 < ℓ → ℓ ≤ 1 →
+    ∀ {d : Pos} {r : ℝ} {u : X},
+      (d:ℝ) ≤ r → (d:ℝ) ≤ ℓ →
+      let U := ball u (2*r)
+      U ⊆ P.window → U ⊆ Z →
+      let field := P.original j
+      let addr := (c,field.offset c+P.samplingRadius • t.val)
+      let physical := field.angular.physical addr (field.inside c hc t)
+      let V := (N₁.row c).ker
+      let tests := fun i : Fin 2 => (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : V)
+      (∀ i, ‖field.angular.left addr i‖ ≤ left) →
+      let basis := (P.registered_visit_basis c hc).toBasis
+      let attach := fun i => ContinuousLinearMap.smulRightL ℝ V ℂ (basis.coord i).toContinuousLinearMap
+      let evaluate := fun i => ContinuousLinearMap.apply ℝ ℂ (tests i)
+      let re := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.reCLM
+      let im := (ContinuousLinearMap.compL ℝ V ℂ ℝ) Complex.imCLM
+      let E := ∑ i, max 1 ‖evaluate i‖
+      let D₀ := ((J+2:ℕ):ℝ)*(‖im‖+‖re‖)
+      let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+      let unit := registeredVisitUnit N₁.stress J N K C T cG row Ksec Kact W B₀ ρ
+        (field.frequency addr) (field.angular.right addr) E D₀
+      let k := fun i z => metricKernelProjection (N₁.metric z) (N₁.row z) (basis i).val
+      (∑ i, ‖attach i‖ * ((rect.card:ℝ)*unit)) ≤ fee ∧
+      (∀ i, ForcingJet J d U U (k i) T) ∧
+      (∀ i, ForcingJet J d U U (fun z => k i z-(basis i).val)
+        (T*(if c ∈ U then 4*(r/ℓ) else 2))) := by
+  obtain ⟨Cproj,cn,paid⟩ := registered_visit_projection_price (M:=M) tensor metric dim J upper inverse
+  let T := max Cproj 1
+  have tn : 0 ≤ T := cn.trans (le_max_left _ _)
+  obtain ⟨fee,nn,price⟩ := registered_visit_factor_uniform tensor J N rect K C T cG G₀
+    Ksec Kact W B₀ ρ freq right left
+  refine ⟨T,fee,tn,nn,?_⟩
+  intro Host law body F₁ chart σ₁ N₁ yc P j c hc t rad floor early fit rightPaid
+    ord Z ℓ Δ cG₁ G₁ R₀ F₀ E₀ stress constant geo rows order lp small d r u
+    fits narrow U inside sample field addr physical V tests test
+    basis attach evaluate re im E D₀ row unit k
+  obtain ⟨hf,hr⟩ := P.registered_visit_symbols early fit rightPaid j c hc t
+  have radius : 0 < r := d.property.trans_le fits
+  have anchor : u ∈ P.window := inside (mem_ball_self (by positivity))
+  have proj := paid P u anchor stress constant geo rows order lp U isOpen_ball inside sample
+  have each := registered_visit_projection_old_cell (d:=d) (w:=⟨ℓ,lp⟩) (r:=r) (u:=u) (c:=c)
+    proj fits narrow small V
+    (P.registered_visit_basis c hc) (fun q =>
+      metricKernelProjection_of_mem (N₁.metric c) (N₁.row c) q.val q.property)
+  refine ⟨?_,fun i => (each i).1,fun i => (each i).2⟩
+  unfold unit
+  rw [stress]
+  exact price _ _ hf hr V (P.registered_visit_basis c hc) tests test d ℓ lp narrow
+
+#print axioms registered_visit_factor_actual_old_cell_scaled
+
 theorem registered_visit_factor_actual_old_cell
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (dim J N : ℕ) (rect : Finset (ℕ × ℕ))
@@ -624,28 +795,12 @@ theorem registered_visit_factor_actual_old_cell
       (∀ i, ForcingJet J d U U (k i) T) ∧
       (∀ i, ForcingJet J d U U (fun z => k i z-(basis i).val)
         (T*(if c ∈ U then 4*(r/ℓ) else 2))) := by
-  obtain ⟨Cproj,cn,paid⟩ := registered_visit_projection_price (M:=M) tensor metric dim J upper inverse
-  let T := max Cproj 1
-  have tn : 0 ≤ T := cn.trans (le_max_left _ _)
-  obtain ⟨fee,nn,price⟩ := registered_visit_factor_uniform tensor J N rect K C T cG G₀
-    Ksec Kact W B₀ ρ freq right left
+  obtain ⟨T,fee,tn,nn,pay⟩ := registered_visit_factor_actual_old_cell_scaled (M:=M)
+    tensor metric dim J N rect K C cG G₀ upper inverse Ksec Kact W B₀ ρ freq right left
   refine ⟨T,fee,tn,nn,?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P j c hc t rad floor early fit rightPaid
-    ord Z ℓ Δ R₀ F₀ E₀ stress constant geo rows order lp small d r u
-    fits narrow U inside sample field addr physical V tests test
-    basis attach evaluate re im E D₀ row unit k
-  obtain ⟨hf,hr⟩ := P.registered_visit_symbols early fit rightPaid j c hc t
-  have radius : 0 < r := d.property.trans_le fits
-  have anchor : u ∈ P.window := inside (mem_ball_self (by positivity))
-  have proj := paid P u anchor stress constant geo rows order lp U isOpen_ball inside sample
-  have each := registered_visit_projection_old_cell (d:=d) (w:=⟨ℓ,lp⟩) (r:=r) (u:=u) (c:=c)
-    proj fits narrow small V
-    (P.registered_visit_basis c hc) (fun q =>
-      metricKernelProjection_of_mem (N₁.metric c) (N₁.row c) q.val q.property)
-  refine ⟨?_,fun i => (each i).1,fun i => (each i).2⟩
-  unfold unit
-  rw [stress]
-  exact price _ _ hf hr V (P.registered_visit_basis c hc) tests test d ℓ lp narrow
+    ord Z ℓ Δ R₀ F₀ E₀ stress constant geo
+  exact pay P j c hc t early fit rightPaid stress constant geo
 
 #print axioms registered_visit_factor_actual_old_cell
 

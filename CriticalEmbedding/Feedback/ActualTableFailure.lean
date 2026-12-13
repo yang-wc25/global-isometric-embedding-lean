@@ -1,5 +1,5 @@
-import CriticalEmbedding.Feedback.ActualBandVelocity
 import CriticalEmbedding.Feedback.ActualFineLayers
+import CriticalEmbedding.Feedback.ActualSpeed
 import CriticalEmbedding.Feedback.PaidPalette
 
 noncomputable section

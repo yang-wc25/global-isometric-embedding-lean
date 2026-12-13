@@ -384,7 +384,7 @@ def normalTensorPosition {F : M → CriticalEmbedding.E (criticalDim n)} {e : Op
     ((-1/2 : ℝ) • metricRowCoefficient (N.metric (e x)) (N.row (e x))
       (mask x • N.readGlobalMeanTensor T (e x))))
 
-private theorem place_normal_tensor_on_partition {cnt : ℕ}
+theorem place_normal_tensor_on_partition {cnt : ℕ}
     (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
     (T : SymmetricTensorSection (I:=IM) (M:=M))
     (smooth : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →

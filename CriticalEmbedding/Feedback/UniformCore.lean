@@ -605,10 +605,15 @@ theorem ReachedGaussianPartition.registered_round_mask (i : ↥E₀.labels) (w :
 #print axioms ReachedGaussianPartition.registered_round_mask
 
 
+/-- The constant is selected before the amplitude, partition and packet. -/
+def registeredJointConstant (N : ℕ) : ℝ :=
+  Classical.choose (registered_uniform_repair (M:=M) (n:=n) (L:=L) N)
+
 set_option maxHeartbeats 13000000 in
-theorem ReachedGaussianPartition.registered_uniform_atom (N₀ : ℕ) (w : Pos)
+theorem ReachedGaussianPartition.registered_uniform_atom_at_price (N₀ : ℕ) (w : Pos)
     (bumps : E₀.PhysicalBumps R w) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀
+    let K := registeredJointConstant (M:=M) (n:=n) (L:=L) N₀
+    0 ≤ K ∧ ∀
     (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
     (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
@@ -645,8 +650,10 @@ theorem ReachedGaussianPartition.registered_uniform_atom (N₀ : ℕ) (w : Pos)
           registeredTransitionShape T (N₀+1) * ‖H₀‖) ∧
       ∀ (δ : Pos) (u v : X), ForcingJet 1 δ U.chart.target {z}
         (U.spatialSite.sourceProjection site.reference site.σ u v) 0 := by
-  obtain ⟨K,kp,buy⟩ := registered_uniform_repair (M:=M) (n:=n) (L:=L) N₀
-  refine ⟨K,kp,?_⟩
+  intro K
+  obtain ⟨kp,buy⟩ := Classical.choose_spec
+    (registered_uniform_repair (M:=M) (n:=n) (L:=L) N₀)
+  refine ⟨kp,?_⟩
   intro order i a stage par x h₀ band hp admitted z hz atoms j small weight α ha floor
   intro G d Q plan θ good active B mask sm T F J «D» H₀ nonzero
   let A := R i.val
@@ -702,6 +709,50 @@ theorem ReachedGaussianPartition.registered_uniform_atom (N₀ : ℕ) (w : Pos)
   change inner ℝ (J l) (T.spatialSite.localReal y) = 0
   rw [pos]
   simp [real_inner_smul_right,inner_add_right,orth]
+
+#print axioms ReachedGaussianPartition.registered_uniform_atom_at_price
+
+set_option maxHeartbeats 13000000 in
+theorem ReachedGaussianPartition.registered_uniform_atom (N₀ : ℕ) (w : Pos)
+    (bumps : E₀.PhysicalBumps R w) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀) (j : Fin atoms.count)
+    (small : h₀ ≤ 1) {weight α : ℝ} (ha : 0 < α)
+    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
+      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α),
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let θ := atoms.point j
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let B := plan.selected (d:ℝ) good z active θ
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    let T := B.masked mask sm
+    let F := site.reference ∘ (T.chart.symm : X → M)
+    let J := fderiv ℝ F z
+    let «D» := fderiv ℝ T.nativeReal z
+    let H₀ := fderiv ℝ (fderiv ℝ F) z
+    mask z ≠ 0 →
+    ∃ U : FixedGaussianMaterial site,
+      U.source = T.source ∧ U.center = z ∧ U.width = d ∧
+      U.frequency = T.frequency ∧ U.cutoff = T.cutoff ∧ U.body = T.body ∧
+      U.nativeReal z = T.nativeReal z ∧ U.nativeImag z = T.nativeImag z ∧
+      fderiv ℝ U.nativeReal z = «D» ∧ fderiv ℝ U.nativeImag z = fderiv ℝ T.nativeImag z ∧
+      registeredTransitionShape U N₀ ≤ registeredTransitionShape T N₀ +
+        K*(‖freeGramRightInverse J‖ * ((d:ℝ)+‖T.frequency‖) *
+          registeredTransitionShape T (N₀+1) * ‖H₀‖) ∧
+      ∀ (δ : Pos) (u v : X), ForcingJet 1 δ U.chart.target {z}
+        (U.spatialSite.sourceProjection site.reference site.σ u v) 0 := by
+  exact ⟨registeredJointConstant (M:=M) (n:=n) (L:=L) N₀,E₀.registered_uniform_atom_at_price R N₀ w bumps⟩
 
 #print axioms ReachedGaussianPartition.registered_uniform_atom
 
@@ -958,9 +1009,10 @@ set_option maxHeartbeats 19000000 in
 per repeated angle before evaluating any derivative. The original mean
 is preserved at the center. On the whole body we retain the actual
 curvature cost of that same field. -/
-theorem ReachedGaussianPartition.registered_uniform_joint_packet (N₀ : ℕ) (w : Pos)
+theorem ReachedGaussianPartition.registered_uniform_joint_packet_at_price (N₀ : ℕ) (w : Pos)
     (bumps : E₀.PhysicalBumps R w) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀
+    let K := registeredJointConstant (M:=M) (n:=n) (L:=L) N₀
+    0 ≤ K ∧ ∀
     (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
     (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
@@ -1000,8 +1052,9 @@ theorem ReachedGaussianPartition.registered_uniform_joint_packet (N₀ : ℕ) (w
             (A.spatialSite.sourceProjection site.reference site.σ u v)
             ((max (dist y z) (δ:ℝ))^2 * C * (‖u‖*‖v‖)) := by
   classical
-  obtain ⟨K,kp,repair⟩ := E₀.registered_uniform_atom R N₀ w bumps
-  refine ⟨K,kp,?_⟩
+  intro K
+  obtain ⟨kp,repair⟩ := E₀.registered_uniform_atom_at_price R N₀ w bumps
+  refine ⟨kp,?_⟩
   intro order i a stage par x h₀ band hp admitted z hz atoms jac strength jp sp weight α ha floor
   intro G d Q plan good active pick mask sm
   have small : h₀ ≤ 1 := by
@@ -1084,6 +1137,56 @@ theorem ReachedGaussianPartition.registered_uniform_joint_packet (N₀ : ℕ) (w
     have off := (registered_joint_form_data A).2.1 z inside
     exact ⟨off.eq_of_nhds,by rw [off.fderiv_eq]; simp⟩
   exact registered_joint_off_center_of_zero A z zeros
+
+#print axioms ReachedGaussianPartition.registered_uniform_joint_packet_at_price
+
+set_option maxHeartbeats 19000000 in
+/-- Choose the repair constant before any active packet, and one field
+per repeated angle before evaluating any derivative. The original mean
+is preserved at the center. On the whole body we retain the actual
+curvature cost of that same field. -/
+theorem ReachedGaussianPartition.registered_uniform_joint_packet (N₀ : ℕ) (w : Pos)
+    (bumps : E₀.PhysicalBumps R w) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀
+    (order : ℕ) (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h₀ : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage+2*par.β)
+    (hp : 0 < h₀) (admitted : E₀.admitsBand R order par x h₀ i a)
+    (z : X) (hz : z ∈ (E₀.equation R i).domain)
+    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (jac strength : ℝ) (jp : 0 ≤ jac) (sp : 0 ≤ strength)
+    {weight α : ℝ} (ha : 0 < α)
+    (floor : (site.scale:ℝ)⁻¹ • fderiv ℝ (site.reference ∘
+      ((site.chart (owner i.val)).symm : X → M)) z ∈ Installation.FirstJetClass.firstJets weight α),
+    let G := E₀.gaussian R order i
+    let d : Pos := ⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)⟩
+    let Q := powerGaussianFamily G (2*par.β/x) (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let plan := Q.plan a
+    let good : (d:ℝ) ∈ Ioc 0 plan.cap :=
+      ⟨d.property,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
+    let active : z ∈ plan.tube.centerWindow := plan.tube.centers (subset_closure hz)
+    let pick := plan.selected (d:ℝ) good z active
+    let mask := materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
+    let sm : ContDiff ℝ ∞ mask := ((E₀.amplitude_data R).2.2.1 i).1
+    ∃ (U : Fin atoms.count → FixedGaussianMaterial site)
+        (P : GlobalSamplingPrimary ((R i.val).packet.commonBody) n M),
+      (∀ j k, atoms.point j = atoms.point k → U j = U k) ∧
+      ∀ j, let B := pick (atoms.point j)
+        let A := U j
+        let amp := Real.sqrt jac * Real.sqrt (atoms.weight j * strength)
+        RegisteredJointReceipt B mask sm N₀ K A ∧
+        (atoms.positions P).realPosition j = amp • A.onManifold A.nativeReal ∧
+        (atoms.positions P).imagPosition j = amp • A.onManifold A.nativeImag ∧
+        (∀ u v : X, (atoms.positions P).chartMean A.chart j z u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram B mask 0 u v) ∧
+        (∀ y ∈ A.chart.target, ∀ u v : X, (atoms.positions P).chartMean A.chart j y u v =
+          (atoms.weight j*(jac*strength))*chargedMaskedGram A (fun _ => 1)
+            (primaryOffset A.center A.width y) u v) ∧
+        ∀ (m : ℕ) (δ : Pos), let C := registeredJointCurvature A m δ
+          0 ≤ C ∧ ∀ y ∈ A.body, ∀ u v : X, ForcingJet m δ A.chart.target {y}
+            (A.spatialSite.sourceProjection site.reference site.σ u v)
+            ((max (dist y z) (δ:ℝ))^2 * C * (‖u‖*‖v‖)) := by
+  exact ⟨registeredJointConstant (M:=M) (n:=n) (L:=L) N₀,E₀.registered_uniform_joint_packet_at_price R N₀ w bumps⟩
 
 #print axioms ReachedGaussianPartition.registered_uniform_joint_packet
 

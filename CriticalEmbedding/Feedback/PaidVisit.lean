@@ -1,7 +1,7 @@
 import CriticalEmbedding.Feedback.ActualAdmission
 import CriticalEmbedding.Feedback.IntegralDepth
+import CriticalEmbedding.Feedback.MeanGram
 import CriticalEmbedding.Feedback.PricedObstruction
-import CriticalEmbedding.Feedback.SelectedStrain
 
 noncomputable section
 open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -114,7 +114,7 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
       let room : c ∈ P.window := (rooms i.val).subset ((part.buffer i.val).2 hc).1
       ∀ {J₀ : ℕ} {τ R₁ : ℝ}, PurchasedNormalRowBounds N₁ met J₀ P.window τ R₁ invoice →
       ∀ {ord : ℕ} {Z : Set X} {ℓ Δ R₀ F₀ E₀ : ℝ},
-      PhysicalSourceRowGeometry N₁.stress site.σ (site.reference ∘ (ob.symm : X → M)) N₁.frame
+      PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ (ob.symm : X → M)) N₁.frame
         (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E qFrame)) (P.window ∩ ob.target)
         Z ℓ Δ ord cG G₀ R₀ inverse F₀ E₀ →
       R₀*Δ ≤ upper → J+1 ≤ ord → ∀ lp : 0 < ℓ, ℓ ≤ 1 → 0 < cG →
@@ -186,10 +186,10 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
       (parameter:=parameter) (cbk:=cbk) shell J N rect ids fee nn K Cχ cG G₀ upper inverse B₀ ρ₀ freq invoice
   obtain ⟨left,_,leftPaid⟩ := OriginalTerminalTemplates.originalOuterShell.registered_left_price
     (parameter:=parameter) (cbk:=cbk) shell
-  let D := max 1 (max left (max ‖Complex.reCLM‖ ‖Complex.imCLM‖))
-  have one : 1 ≤ D := le_max_left _ _
+  let «D» := max 1 (max left (max ‖Complex.reCLM‖ ‖Complex.imCLM‖))
+  have one : 1 ≤ «D» := le_max_left _ _
   have nd := zero_le_one.trans one
-  refine ⟨D*cap₀,mul_nonneg nd nc,?_⟩
+  refine ⟨«D»*cap₀,mul_nonneg nd nc,?_⟩
   intro δ₀ positive tiny bank radius site owner rooms part trace rate early i j c hc t
     P N₁ ob room J₀ τ R₁ purchased ord Z ℓ Δ R₀ F₀ E₀ geo rows order lp small cg width
     d₀ mesh r₁ z fits within narrow U inside sample field addr physical ξ β V tests basis
@@ -213,9 +213,14 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
   have hu : 0 ≤ u := by dsimp only [u,ordinaryPrimitiveGramPrice]; positivity
   have hv : 0 ≤ v := sq_nonneg _
   let shift := T*(if c ∈ U then 4*(r₁/ℓ) else 2)
-  have visit := P.registered_primary_weighted_visit j c t A B a b χ
+  have same : site.reference ∘ (ob.symm : X → M) =
+      (site.scale:ℝ) • (site.G ∘ (ob.symm : X → M)) := by
+    funext x
+    exact (smul_inv_smul₀ site.scale.property.ne' (site.reference (ob.symm x))).symm
+  have visit := P.registered_primary_weighted_visit_scaled j c t A B a b χ
     (J:=J) (d:=d₀) (width:=width) (gate:=mesh) (U:=U) (K:=K) (C:=Cχ)
     basis tests (T:=fun _ => T) (shift:=fun _ => shift)
+    (site.G ∘ (ob.symm : X → M)) (site.scale:ℝ) site.scale.property.ne' same
     geo isOpen_ball domain sample order lp cg narrow small fits cut hk pos neg
     ids fee nn input er ei (invFee:=invFee) paid hu hv pg cost
     par h₀ gain ρ₀ B₀ W₀ Ksec Kact hp ha np ns nk N m f₀ split buy budget wide
@@ -224,9 +229,9 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
   have no : 0 ≤ outgoing := mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg nd nc)
     (Real.rpow_nonneg hp.le _)) (Real.rpow_nonneg hp.le _)) start
   have enlarge {x y f : ℝ} (le : f ≤ cap₀) (nf : 0 ≤ f*h₀^(-par.η)*h₀^gain*value)
-      (nx : 0 ≤ x) (bound : x ≤ D) (raw : y ≤ x*(f*h₀^(-par.η)*h₀^gain*value)) :
+      (nx : 0 ≤ x) (bound : x ≤ «D») (raw : y ≤ x*(f*h₀^(-par.η)*h₀^gain*value)) :
       y ≤ x*outgoing ∧ y ≤ outgoing := by
-    have scale : D*(f*h₀^(-par.η)*h₀^gain*value) ≤ outgoing := by
+    have scale : «D»*(f*h₀^(-par.η)*h₀^gain*value) ≤ outgoing := by
       unfold outgoing
       simp only [← mul_assoc]
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
@@ -234,7 +239,7 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
           (Real.rpow_nonneg hp.le _)) (Real.rpow_nonneg hp.le _)) start
     exact ⟨raw.trans (mul_le_mul_of_nonneg_left ((le_mul_of_one_le_left nf one).trans scale) nx),
       raw.trans ((mul_le_mul_of_nonneg_right bound nf).trans scale)⟩
-  have evD (l : Fin 2) : ‖evaluate l‖ ≤ D := by
+  have evD (l : Fin 2) : ‖evaluate l‖ ≤ «D» := by
     have cap : ‖evaluate l‖ ≤ ‖tests l‖ := by
       apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
       intro g
@@ -245,9 +250,9 @@ theorem OriginalTerminalTemplates.originalOuterShell.registered_paid_visit
     apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
     intro f
     exact g.opNorm_comp_le f
-  have reD : ‖re‖ ≤ D := (comp Complex.reCLM).trans
+  have reD : ‖re‖ ≤ «D» := (comp Complex.reCLM).trans
     ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  have imD : ‖im‖ ≤ D := (comp Complex.imCLM).trans
+  have imD : ‖im‖ ≤ «D» := (comp Complex.imCLM).trans
     ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
   have scalar (l : Fin 2) := enlarge factor visit.2.1 (norm_nonneg (evaluate l)) (evD l) (visit.2.2.1 l)
   have realPaid := enlarge factor visit.2.1 (norm_nonneg re) reD visit.2.2.2.1

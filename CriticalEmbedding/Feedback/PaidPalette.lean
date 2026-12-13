@@ -312,9 +312,9 @@ weighted output has a fully paid destination. -/
 def registeredFineNeed {k : ℕ} (P : PhysicalFeedbackParameters n k) : ℕ :=
   let ids := registeredFineSlots (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
     (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
-  let D := nativeGridFeedbackDepth n k
-  let J := quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) D 0+3
-  let ℓ := 2*D+1
+  let «D» := nativeGridFeedbackDepth n k
+  let J := quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) «D» 0+3
+  let ℓ := 2*«D»+1
   registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) (registeredFineMoments P) J (ℓ+1+1)
 
 theorem RegisteredSourceFields.original {retain : Bool} {ordinary extra : Prop}
@@ -333,10 +333,10 @@ theorem registered_fine_orders_purchased {k : ℕ} (P : PhysicalFeedbackParamete
     (loss : (blockExponent k/2+2*P.β)*(n:ℝ)+P.β*((q:ℝ)+1) ≤ P.β*((degree:ℝ)+1)) :
     let ids := registeredFineSlots (exists_physical_double_rows_uniform_rectangle (n:=n) (M:=M)
       (Vg:=StressCoordinateModel n) (qFrame:=criticalDim n-n)).choose
-    let D := nativeGridFeedbackDepth n k
-    let g := quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) D
+    let «D» := nativeGridFeedbackDepth n k
+    let g := quarticFeedbackBase (Checks.outputGrade (blockExponent (k+1))) «D»
     let J := g 0+3
-    let ℓ := 2*D+1
+    let ℓ := 2*«D»+1
     let N := registeredFineMoments P
     let profile := fun i => registeredPrimaryOrder ids (registeredPrimarySectionSlots ids) N J (ℓ+1-i)
     let rect := registeredPrimaryRectangles ids N J (ℓ+1)
@@ -346,7 +346,7 @@ theorem registered_fine_orders_purchased {k : ℕ} (P : PhysicalFeedbackParamete
       (∀ i : Fin (ℓ+1), (rect i.succ).sup Prod.fst + N ≤ profile i.val ∧
         (rect i.succ).sup Prod.snd ≤ profile i.val) ∧
       (∀ i : Fin (ℓ+1+1), (rect i).sup Prod.fst + N ≤ need ∧ (rect i).sup Prod.snd ≤ need) := by
-  intro ids D g J ℓ N profile rect need
+  intro ids «D» g J ℓ N profile rect need
   have lower := registered_tail_depth n q (tail+q+5) trunc
   have qmat : q ≤ material :=
     (((Nat.le_add_left q tail).trans (Nat.le_add_right _ 5)).trans lower).trans
@@ -358,7 +358,7 @@ theorem registered_fine_orders_purchased {k : ℕ} (P : PhysicalFeedbackParamete
   have sc := le_of_mul_le_mul_left ((le_add_of_nonneg_left extra).trans loss) P.beta_pos
   have qdeg : q ≤ degree := Nat.cast_le.mp (le_of_add_le_add_right sc)
   refine ⟨registered_fine_moments P,order.trans qmat,order.trans qdeg,
-    (registered_primary_rotation_orders ids (Checks.outputGrade (blockExponent (k+1))) D N (ℓ+1)).1,
+    (registered_primary_rotation_orders ids (Checks.outputGrade (blockExponent (k+1))) «D» N (ℓ+1)).1,
     ?_,?_⟩
   · intro i
     exact (registered_primary_profile_orders ids N J (ℓ+1)).2.2 i.val i.isLt

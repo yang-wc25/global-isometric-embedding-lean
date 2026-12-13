@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.ActualBandVelocity
+import CriticalEmbedding.Feedback.ActualSpeed
 
 noncomputable section
 

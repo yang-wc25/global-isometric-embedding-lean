@@ -376,9 +376,9 @@ def FundedPriorSlot (ag : BufferedScalarAtlas idx n M) (c : idx → X)
   let v := e tag.2.2.1
   let σ := (s:ℝ)*μ
   let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s hs
-  let D := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
+  let «D» := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
   let Q := smoothedCorrectionPair block.grade (q.width*q.amplitude^block.ε)
-    atlas.part atlas.chart atlas.cutoff q.position D
+    atlas.part atlas.chart atlas.cutoff q.position «D»
   let H := installedPosition Fstar p.position σ
   y ∈ tsupport (ag.cutoff a) ∧
     let z := nativeCoordinateHomeomorph (c a) s y
@@ -427,7 +427,7 @@ theorem PhysicalFiniteStep.funded_prior_slot
   obtain ⟨y,hit,large⟩ := witness
   refine ⟨y,?_⟩
   unfold FundedPriorSlot
-  intro a e u v σ atlas D Q H
+  intro a e u v σ atlas «D» Q H
   refine ⟨hit,?_⟩
   intro z J value C
   have point : c a + (s:ℝ) • z = y := (nativeCoordinateHomeomorph (c a) s).symm_apply_apply y
@@ -564,9 +564,9 @@ def FundedDegreeCharge (ag : BufferedScalarAtlas idx n M) (c : idx → X)
   let z := nativeCoordinateHomeomorph (c a) s y
   let σ := (s:ℝ)*μ
   let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s hs
-  let D := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
+  let «D» := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
   let Q := smoothedCorrectionPair block.grade (q.width*q.amplitude^block.ε)
-    atlas.part atlas.chart atlas.cutoff q.position D
+    atlas.part atlas.chart atlas.cutoff q.position «D»
   let H := installedPosition Fstar Q.1 σ
   let P := QuarticPacketFamily.ofWeights W
   let x := (atlas.chart a).symm z
@@ -594,9 +594,9 @@ theorem FundedPriorSlot.signed_degree
   let z := nativeCoordinateHomeomorph (c a) s y
   let σ := (s:ℝ)*μ
   let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s hs
-  let D := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
+  let «D» := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
   let Q := smoothedCorrectionPair block.grade (q.width*q.amplitude^block.ε)
-    atlas.part atlas.chart atlas.cutoff q.position D
+    atlas.part atlas.chart atlas.cutoff q.position «D»
   let H := installedPosition Fstar Q.1 σ
   let P := QuarticPacketFamily.ofWeights W
   let x := (atlas.chart a).symm z
@@ -760,9 +760,9 @@ theorem funded_degree_charge_requires_fee
   let z := nativeCoordinateHomeomorph (c a) s y
   let σ := (s:ℝ)*μ
   let atlas := TransferAtlas.ofBufferedScalarAtlas ag c s hs
-  let D := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
+  let «D» := originalTransferDemand g (installedPosition Fstar q.position σ) σ q.amplitude
   let Q := smoothedCorrectionPair (b r).grade (q.width*q.amplitude^(b r).ε)
-    atlas.part atlas.chart atlas.cutoff q.position D
+    atlas.part atlas.chart atlas.cutoff q.position «D»
   let H := installedPosition Fstar Q.1 σ
   let P := QuarticPacketFamily.ofWeights W
   let x := (atlas.chart a).symm z

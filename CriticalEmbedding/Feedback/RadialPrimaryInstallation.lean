@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.FundedNormalHistory
 import CriticalEmbedding.Feedback.RadialGroundRows
 
 noncomputable section

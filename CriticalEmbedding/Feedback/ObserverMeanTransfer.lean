@@ -409,6 +409,116 @@ private theorem registered_sum_at
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ i,names ▸ hit⟩
   exact (Finset.card_le_card subset).trans (overlap (ob.symm z))
 
+set_option maxHeartbeats 42000000 in
+/-- Place the complementary part of a smooth symmetric tensor in the
+original partition. The same finite sum gives all observer readings and
+every order of the velocity estimate. The overlap is charged once. -/
+theorem ReachedGaussianPartition.registered_normal_synthesis
+    (T : SymmetricTensorSection (I:=IM) (M:=M))
+    (smooth : ∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (chartTensorField ob T.val) ob.target) :
+    let A := fun i : ↥E₀.labels => normalTensorPosition (registeredOwnerChart R E₀ i) T (E₀.part i)
+    ∃ P : QuarticMeanField n M, P.field = ∑ i, A i ∧
+      (∀ i, tsupport (A i) ⊆ tsupport (E₀.part i : M → ℝ)) ∧
+      (∀ a z, z ∈ (site.chart a).target →
+        P.field ((site.chart a).symm z) ∈ Installation.PolarGap.firstJetNormal
+          (fderiv ℝ (site.reference ∘ ((site.chart a).symm : X → M)) z)) ∧
+      (∀ a z, z ∈ (site.chart a).target → ∀ u v : X,
+        chartTensorField (site.chart a) T.val z u v -
+          chartTensorField (site.chart a) (linearStrain (I:=IM) site.σ site.reference P.field) z u v =
+          ∑ i, E₀.part i ((site.chart a).symm z) *
+            normalKernelRead (registeredOwnerChart R E₀ i) T (site.chart a) z u v) ∧
+      ∀ a z, z ∈ CenteredGaussianMenu.sourceInterior site a →
+      ∀ {J N : ℕ}, N ≤ J → ∀ {v w : Pos}, (v:ℝ) ≤ 1 → (v:ℝ) ≤ w →
+      E₀.PhysicalBumps R w → ∀ {B K C t : ℝ}, (v:ℝ) ≤ 2*t →
+      (∀ x : M, PurchasedNormalRowBounds (R x).normal metric J (R x).packet.window t B K) →
+      WeightedJetBound N v {z} (chartTensorField (site.chart a) T.val) C →
+      ForcingJet N v (site.chart a).target {z} (P.field ∘ ((site.chart a).symm : X → M))
+        (registeredFourthFieldPrice h N tensor site.atlas ⟨site.window,site.closed,site.inside⟩ B K C) := by
+  classical
+  intro A
+  let cnt := Fintype.card ↥E₀.labels
+  let name : Fin cnt ≃ ↥E₀.labels := (Fintype.equivFin ↥E₀.labels).symm
+  let own := fun i : Fin cnt ↦ owner (name i).val
+  let mask := fun i : Fin cnt ↦ (E₀.part (name i) : M → ℝ)
+  let cut := fun i : Fin cnt ↦ materialChartPart (site.chart (own i)) (E₀.part (name i))
+  let equations := fun i : Fin cnt ↦ (R (name i).val).dividedEquation (cut i)
+      (E₀.charts (name i)).1 (E₀.charts (name i)).2.1 (E₀.charts (name i)).2.2.1
+  have total (x : M) : ∑ i, mask i x = 1 :=
+    (name.sum_comp (fun i : ↥E₀.labels ↦ E₀.part i x)).trans (E₀.sum x)
+  have src (i : Fin cnt) : tsupport (mask i) ⊆ (site.chart (own i)).source :=
+    (E₀.subordinate (name i)).trans inter_subset_left
+  obtain ⟨means,support,position,readings,equality⟩ := place_normal_tensor_on_partition site T smooth own equations mask total src cut
+    (fun i ↦ (E₀.charts (name i)).1) (fun _ ↦ rfl)
+    (fun i ↦ materialChartPart_tsupport (site.chart (own i)) (E₀.part (name i)) (src i))
+    (fun i ↦ (E₀.charts (name i)).2.2.2.1)
+  let P := finiteNormalMean Finset.univ means
+  have same : P.field = ∑ i, A i := by
+    change (∑ i, (means i).field) = _
+    calc
+      _ = ∑ i, A (name i) := Finset.sum_congr rfl (fun i _ => position i)
+      _ = _ := name.sum_comp A
+  have pos (i : ↥E₀.labels) : (means (name.symm i)).field = A i := by
+    have p : (means (name.symm i)).field = A (name (name.symm i)) := position _
+    rwa [name.apply_symm_apply] at p
+  refine ⟨P,same,?_,?_,?_,?_⟩
+  · intro i
+    rw [← pos i]
+    have bounded := support (name.symm i)
+    dsimp only [mask] at bounded
+    rwa [name.apply_symm_apply] at bounded
+  · intro a z hz
+    let e := site.chart a
+    let F := site.reference ∘ (e.symm : X → M)
+    let G := site.G ∘ (e.symm : X → M)
+    have he : e ∈ maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
+    have sf : ContDiffOn ℝ ∞ F e.target :=
+      (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn
+    have scale : fderiv ℝ G z = (site.scale:ℝ)⁻¹ • fderiv ℝ F z :=
+      (((sf.contDiffAt (e.open_target.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.const_smul
+        ((site.scale:ℝ)⁻¹)).fderiv
+    obtain ⟨O,read,_,point,seen⟩ := readings a z hz
+    have normal : P.field (e.symm z) ∈ Installation.PolarGap.firstJetNormal (fderiv ℝ G z) := by
+      change (∑ i, (means i).field) (e.symm z) ∈ _
+      rw [Finset.sum_apply]
+      apply Submodule.sum_mem
+      intro i _
+      cases seen i with
+      | active D₁ inside same _ =>
+        have val : (means i).field (e.symm z) = D₁.position z := same point
+        rw [val]
+        exact D₁.normal z (inside point) _
+      | inactive outside =>
+        rw [image_eq_zero_of_notMem_tsupport (outside z point)]
+        exact Submodule.zero_mem _
+    apply (Submodule.mem_orthogonal _ _).mpr
+    rintro _ ⟨v,rfl⟩
+    apply (Submodule.mem_orthogonal _ _).mp normal
+    refine ⟨(site.scale:ℝ) • v,?_⟩
+    change (fderiv ℝ G z) ((site.scale:ℝ) • v) = (fderiv ℝ F z) v
+    rw [scale,ContinuousLinearMap.smul_apply,map_smul,inv_smul_smul₀ site.scale.property.ne']
+  · intro a z hz u v
+    have he := nativeChart_mem_maximalAtlas (site.atlas.smoothChart a) (site.center a) site.scale
+    have shift := mixed_divided_strain_observer site P (site.chart a) he hz
+    rw [← shift]
+    exact (equality a z hz u v).trans (name.sum_comp (fun i : ↥E₀.labels =>
+      E₀.part i ((site.chart a).symm z) *
+        normalKernelRead (registeredOwnerChart R E₀ i) T (site.chart a) z u v))
+  · intro a z hz J N high v w one thin bumps B K C t fit rows paid
+    have regular (i : ↥E₀.labels) : ContMDiff IM 𝓘(ℝ,Y) ∞ (A i) := by
+      rw [← pos i]
+      exact (means _).smooth
+    have bought := registered_sum_at R E₀ a z hz T 1
+      (fun ob ho => by rw [one_smul]; exact smooth ob ho)
+      (v:=v) (w:=w) (C:=C) high one thin bumps fit rows
+      (by rw [one_smul]; exact paid) regular
+    rw [one_smul] at bought
+    rw [same]
+    exact bought
+
+#print axioms ReachedGaussianPartition.registered_normal_synthesis
+
 end Owner
 
 /-- Only the actual row-kernel error remains to be paid. The normalized

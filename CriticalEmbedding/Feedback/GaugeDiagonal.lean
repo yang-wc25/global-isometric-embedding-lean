@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.QuarterGauge
+import CriticalEmbedding.Feedback.GaugeSupportCosts
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

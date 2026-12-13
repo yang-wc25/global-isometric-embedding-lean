@@ -1,6 +1,6 @@
-import CriticalEmbedding.Feedback.ActualKeptPalette
 import CriticalEmbedding.Feedback.ElectedMeanSources
 import CriticalEmbedding.Feedback.FineAngularElection
+import CriticalEmbedding.Feedback.ReadPaid
 import CriticalEmbedding.Feedback.WavelengthSelection
 
 noncomputable section
