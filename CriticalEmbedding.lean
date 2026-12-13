@@ -37754,7 +37754,11 @@ theorem registered_slot_mode_ready (site : Site) (origins : L → X) (b : Pos)
     let U := (site.chart a).target ∩ ((site.chart a).symm : X → M) ⁻¹' e.source
     have openU : IsOpen U := (site.chart a).isOpen_inter_preimage_symm e.open_source
     have sf : ContDiffOn ℝ ∞ f U := maximalTransition_contDiffOn (atlas o) (atlas a)
-    obtain ⟨S₀,sub,opened,point⟩ := mem_nhds_iff.mp (symbols a z hz mem u t)
+    have nb := _root_.mem_nhds_iff.mp (symbols a z hz mem u t)
+    let S₀ := nb.choose
+    have sub := nb.choose_spec.1
+    have opened := nb.choose_spec.2.1
+    have point := nb.choose_spec.2.2
     let P := (U ∩ f ⁻¹' O) ∩ S₀
     have op : IsOpen P := (sf.continuousOn.isOpen_inter_preimage openU isOpen_ball).inter opened
     have here : z ∈ P := ⟨⟨⟨obs a hz,(inside _ mem).1⟩,(inside _ mem).2.1⟩,point⟩
@@ -37775,6 +37779,7 @@ theorem registered_slot_mode_ready (site : Site) (origins : L → X) (b : Pos)
       change quarticPacketComponent (site.chart a) u t (linearStrain (I:=IM) σ F V.realField) y =
         quarticPacketComponent e (fderiv ℝ f y u) (fderiv ℝ f y t)
           (linearStrain (I:=IM) σ F V.realField) (f y) at cross
+      dsimp only
       rw [cross,sym]
       exact defect (f y) (maps hy) _ _
     refine ⟨P,op,here,?_,?_⟩
@@ -37870,7 +37875,11 @@ private theorem registered_owner_mode_ready (site : Site) (o : L) (ρ : M → �
     let U := (site.chart a).target ∩ ((site.chart a).symm : X → M) ⁻¹' e.source
     have openU : IsOpen U := (site.chart a).isOpen_inter_preimage_symm e.open_source
     have sf : ContDiffOn ℝ ∞ f U := maximalTransition_contDiffOn (atlas o) (atlas a)
-    obtain ⟨S₀,sub,opened,point⟩ := mem_nhds_iff.mp (symbols a z hz mem u t)
+    have nb := _root_.mem_nhds_iff.mp (symbols a z hz mem u t)
+    let S₀ := nb.choose
+    have sub := nb.choose_spec.1
+    have opened := nb.choose_spec.2.1
+    have point := nb.choose_spec.2.2
     let P := (U ∩ f ⁻¹' O) ∩ S₀
     have op : IsOpen P := (sf.continuousOn.isOpen_inter_preimage openU isOpen_ball).inter opened
     have here : z ∈ P := ⟨⟨⟨obs a hz,(inside _ mem).1⟩,(inside _ mem).2.1⟩,point⟩
@@ -37891,6 +37900,7 @@ private theorem registered_owner_mode_ready (site : Site) (o : L) (ρ : M → �
       change quarticPacketComponent (site.chart a) u t (linearStrain (I:=IM) σ F V.realField) y =
         quarticPacketComponent e (fderiv ℝ f y u) (fderiv ℝ f y t)
           (linearStrain (I:=IM) σ F V.realField) (f y) at cross
+      dsimp only
       rw [cross,sym]
       exact defect (f y) (maps hy) _ _
     refine ⟨P,op,here,?_,?_⟩
@@ -37915,6 +37925,7 @@ private theorem registered_owner_mode_ready (site : Site) (o : L) (ρ : M → �
 
 #print axioms registered_slot_open_support
 #print axioms registered_slot_mode_ready
+#print axioms registered_owner_mode_ready
 end RegisteredSlotObservation
 
 
