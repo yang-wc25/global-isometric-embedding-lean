@@ -47,15 +47,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb}
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
 
 open CategoryTheory
 open scoped Manifold
@@ -64,7 +64,7 @@ local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
@@ -75,7 +75,7 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -83,29 +83,29 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+section OrdinaryMarkPatch
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation:max "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+local notation:max "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 
-local notation "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
-local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
+local notation:max "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
 
 local notation "ChartParam" => (Parameter × ChartSpace)
-local notation "MarkCmp" c:arg hc:arg im:arg => AtCompression c.1 c.2 hc im
-local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b c.1 c.2 hc im
-local notation "MarkCot" c:arg hc:arg =>
+local notation:max "MarkCmp" c:arg hc:arg im:arg => AtCompression c.1 c.2 hc im
+local notation:max "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b c.1 c.2 hc im
+local notation:max "MarkCot" c:arg hc:arg =>
   P.cotangentReindex (MarkAt c.1 c.2) (P.within_support (materialRawDecode c.1,c.2) hc)
-local notation "MarkForms" c:arg => Forms b P (MarkAt c.1 c.2)
-local notation "MarkRiesz" c:arg h:arg im:arg => originalOpeningRiesz (MarkForms c) (MarkCmp c h im)
-local notation "LeftSpace" c:arg h:arg im:arg => CubicKernelCoordinates (Module.Dual ℝ (MarkCmp c h im).ker)
+local notation:max "MarkForms" c:arg => Forms b P (MarkAt c.1 c.2)
+local notation:max "MarkRiesz" c:arg h:arg im:arg => originalOpeningRiesz (MarkForms c) (MarkCmp c h im)
+local notation:max "LeftSpace" c:arg h:arg im:arg => CubicKernelCoordinates (Module.Dual ℝ (MarkCmp c h im).ker)
 
 variable {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
 
@@ -183,14 +183,14 @@ theorem MaterialKernelPatch.ordinary_position_entry
 theorem MaterialKernelPatch.ordinary_fast_entry
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (basis : Basis (Fin n) ℝ Model) (p : ChartParam) (hp : p∈P.rawSource)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1)
     (A : Primitives) (u v : Cov) (i : Fin n) :
     let hs := P.within_support (materialRawDecode p.1,p.2) hp
     let co := originalStressCoordinates b (P.material_source p.2 hs)
     let k := μ p.2
     let val := P.gaussianSpeedPacket b p (ordinaryBasisSquare b basis i) A (basis.coord i).toContinuousLinearMap
-    physicalFastCovector D raw z sf d ds δ C code k.1.1 (co.symm A) k.2
+    physicalFastCovector «D» raw z sf d ds δ C code k.1.1 (co.symm A) k.2
       (materialMarkColumn (f := f) ord radius B k p.1) names normal
       (P.gaussianNormalRead p.1 p.2 hp names normal u v) (P.ordinaryMaterialBasis basis p.2 hs i) =
         P.gaussianAmbientReader p hp names normal u v val := by
@@ -213,7 +213,7 @@ each new point is unnecessary; a freely specified reference basis is extended
 before taking derivatives. The normal coordinates may vary arbitrarily. -/
 def MaterialKernelPatch.ordinaryReadCoefficients
     (basis : Basis (Fin n) ℝ Model) (π : T → ChartParam)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (y : T) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π y).2).1.1)
     (u v : T → Cov) (A : T → Primitives) (y : T) (i : Fin n) : ℝ×ℝ :=
   let η := (basis.coord i).toContinuousLinearMap
@@ -223,15 +223,15 @@ def MaterialKernelPatch.ordinaryReadCoefficients
 
 theorem MaterialKernelPatch.ordinaryReadCoefficients_smoothAt
     (basis : Basis (Fin n) ℝ Model) (π : T → ChartParam)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (y : T) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π y).2).1.1)
     (u v : T → Cov) (A : T → Primitives)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (width : lo<hi)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (y : T) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
     (hA : ContDiffAt ℝ ∞ A y)
     (physical : ∀ᶠ s in 𝓝 y,∃ hp : π s∈P.rawSource,
@@ -249,7 +249,7 @@ theorem MaterialKernelPatch.ordinaryReadCoefficients_smoothAt
 
 theorem MaterialKernelPatch.ordinaryReadCoefficients_original
     (basis : Basis (Fin n) ℝ Model) (π : T → ChartParam)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (y : T) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π y).2).1.1)
     (u v : T → Cov) (A : T → Primitives) (y : T) (hp : π y∈P.rawSource)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (i : Fin n) :
@@ -263,7 +263,7 @@ theorem MaterialKernelPatch.ordinaryReadCoefficients_original
     let col := materialMarkColumn (f := f) ord radius B k p.1
     P.ordinaryReadCoefficients b basis π names normal u v A y i =
       (coords.coord i (originalStressTangent k.1.1 Q ((v y).comp frame.toContinuousLinearMap)),
-       physicalFastCovector D raw z sf d ds δ C code k.1.1 Q k.2 col names (normal y)
+       physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2 col names (normal y)
          (P.gaussianNormalRead p.1 p.2 hp names (normal y) (u y) (v y)) (coords i)) := by
   intro p hs coords co frame k Q col
   apply Prod.ext
@@ -275,7 +275,7 @@ open SignedPencils.P04 CriticalEmbedding.NewBatch06
 open scoped Matrix.Norms.Elementwise
 
 local notation "ColumnPair" => ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ)
-local notation "Enc" c:arg h:arg im:arg => cubicKernelCoordinatesEquiv (MarkCmp c h im).ker
+local notation:max "Enc" c:arg h:arg im:arg => cubicKernelCoordinatesEquiv (MarkCmp c h im).ker
 
 /-- Recode the transported left tensor in the original primitive table. -/
 def MaterialKernelPatch.ordinaryLeftPrimitive
@@ -299,7 +299,7 @@ theorem MaterialKernelPatch.ordinaryLeftPrimitive_tensor
 def MaterialKernelPatch.ordinaryMaterialTables
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (basis : Basis (Fin n) ℝ Model) (π : T → ChartParam)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (y : T) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π y).2).1.1)
     (u : T → Cov) (v : T → Fin 2 → Cov) (l : T → Fin 2 → LeftSpace c hc imm) (y : T) :
     ColumnPair×ColumnPair :=
@@ -310,7 +310,7 @@ def MaterialKernelPatch.ordinaryMaterialTables
 theorem MaterialKernelPatch.ordinaryMaterialTables_original
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (basis : Basis (Fin n) ℝ Model) (π : T → ChartParam)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (y : T) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π y).2).1.1)
     (u : T → Cov) (v : T → Fin 2 → Cov) (l : T → Fin 2 → LeftSpace c hc imm)
     (y : T) (hp : π y∈P.rawSource) (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) :
@@ -347,14 +347,14 @@ theorem MaterialKernelPatch.ordinaryMaterialTables_original
 theorem MaterialKernelPatch.ordinaryMaterialTables_smoothAt
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (basis : Basis (Fin n) ℝ Model) (π : T → ChartParam)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (y : T) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π y).2).1.1)
     (u : T → Cov) (v : T → Fin 2 → Cov) (l : T → Fin 2 → LeftSpace c hc imm)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (width : lo<hi)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (y : T) (hp : π y∈P.rawSource) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y)
     (hv : ∀ ν,ContDiffAt ℝ ∞ (fun s => v s ν) y) (hl : ∀ k,ContDiffAt ℝ ∞ (fun s => l s k) y)
     (physical : ∀ᶠ s in 𝓝 y,∃ hs : π s∈P.rawSource,
@@ -399,13 +399,13 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     (moving : P.originalMovingRows b c hc imm time ξ r₀ l₀)
     (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ c.2).1.1))
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (width : lo<hi)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k)) :
     let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
     ∃ (u : ChartParam×T → Cov) (v : ChartParam×T → Fin 2 → Cov)
       (l : ChartParam×T → Fin 2 → LeftSpace c hc imm) (tab : ChartParam×T → ColumnPair×ColumnPair),
@@ -425,7 +425,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
         (∀ j,ContDiffAt ℝ ∞ (fun z => l z j) y) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,fixed,near⟩ := moving
+  obtain ⟨u,v,l,fixed,«near»⟩ := moving
   let tab := P.ordinaryMaterialTables b c hc imm model (Prod.fst : ChartParam×T → ChartParam)
     names (fun y => normal y.1.2) u v l
   have identity (y : ChartParam×T) (hp : y.1∈P.rawSource) :=
@@ -441,10 +441,10 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
       continuousAt_fst.tendsto.eventually onto
     have membership : ∀ᶠ y in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by
-      filter_upwards [near,bought] with y props got
+      filter_upwards [«near»,bought] with y props got
       obtain ⟨hp,_,_,_,_,right,_,_⟩ := props
       exact ⟨hp,got.choose_spec,right⟩
-    filter_upwards [near,eventually_eventually_nhds.mpr membership] with y props whole
+    filter_upwards [«near»,eventually_eventually_nhds.mpr membership] with y props whole
     obtain ⟨hp,su,sv,sl,dim,rv,_,lv⟩ := props
     refine ⟨hp,identity y hp,dim,rv,lv,su,sv,sl,?_⟩
     intro β i k
@@ -457,13 +457,13 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
     (moving : P.originalMovingRows b c hc imm time ξ r₀ l₀)
     (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ c.2).1.1))
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (width : lo<hi)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k)) :
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k)) :
     let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
     ∃ (u : ChartParam×T → Cov) (v : ChartParam×T → Fin 2 → Cov)
       (l : ChartParam×T → Fin 2 → LeftSpace c hc imm) (tab : ChartParam×T → ColumnPair×ColumnPair),
@@ -481,10 +481,10 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
           ((MarkTensor y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))).val=0) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,tab,base,near⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
+  obtain ⟨u,v,l,tab,base,«near»⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
     moving onto basis names normal href width spray hf hflag hsite hinner hsol gonto
   refine ⟨u,v,l,tab,base,?_⟩
-  filter_upwards [near] with y h
+  filter_upwards [«near»] with y h
   obtain ⟨hp,eq,dim,vr,left,_,_,_,st⟩ := h
   exact ⟨hp,eq,dim,vr,left,st⟩
 
@@ -507,7 +507,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_nearby_compression
   obtain ⟨read,_,_,_,_,full,_,_⟩ := L.physical (insert p) hp
   exact ⟨read,full⟩
 
-end Patch
+end OrdinaryMarkPatch
 
 #print axioms ordinaryBasisSquare_read
 #print axioms MaterialKernelPatch.ordinaryBasisSquare_tangent
