@@ -191,8 +191,8 @@ theorem native_finite_installation_of_prefixes (g : Reference.Draft.Metric n M)
       rw [show F (j+1) x-F j x=(F (j+1) x-raw x)-(F j x-raw x) by abel]
       exact (norm_sub_le _ _).trans ((add_le_add (val (j+1) (by omega) x) (val j hj.le x)).trans_eq (by ring))
     derivativeBudget := by
-      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      exact payD
+      have coeFee : (fee : ℝ) = 2*B := rfl
+      simpa only [coeFee, Finset.sum_const, Finset.card_range, nsmul_eq_mul] using payD
     valueBudget := by simpa using payV }
   exact ⟨I,rfl,rfl,rfl⟩
 
@@ -224,20 +224,21 @@ end PhysicalPath
 
 section GraphInstallation
 
-variable {n m k : ℕ} {M Patch Reg Res Ax Mode Site Donor Copy : Type*}
-  [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
-  [Fintype Reg] [Fintype Donor] [Fintype Copy]
-  {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-
 /-- Reserve the entire finite installation in the actual vertical
 height before choosing the horizontal graph or the stage scales.
 Both geometric separation clauses are retained. -/
-theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Metric n M)
+theorem native_terminal_finite_installation
+    {n m k : ℕ} {M Patch Reg Res Ax Mode Site Donor Copy : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+    [Fintype Reg] [Fintype Donor] [Fintype Copy]
+    {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+    (hn : 7≤n) (g : Reference.Draft.Metric n M)
     (b : M → Eu (2*n+1)) (hb : ContMDiff (IM n) (IM (2*n+1)) ∞ b) (binj : Injective b)
     (bimm : ∀ x, Injective (mfderiv (IM n) (IM (2*n+1)) b x)) (δ : ℝ) (δpos : 0<δ) :
-    letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-    let distG := fun x y : M => (riemannianEDist (IM n) x y).toReal
-    let P := nativeInstalledHeightProjection n hn
+    let distG : M → M → ℝ :=
+      letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+      fun x y : M => (riemannianEDist (IM n) x y).toReal
+    let P : Eu (criticalDim n) →L[ℝ] Eu (2*n+1) := nativeInstalledHeightProjection n hn
     ∃ cb db : ℝ, Reference.Draft.heightMargins (fun x => δ • b x) distG cb db ∧
       ∀ a Kpre Kterm : ℝ, 0<a → 0≤Kpre → 0≤Kterm → ∃ α>0, α≤1 ∧
       ∀ A : ℝ, 0<A → A<α → ∀ (u : M → Eu (2*n-1)) (data : Recipe M m k)
@@ -251,7 +252,7 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
           (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)),
         let last := terminalInstalledMap T «D» (fun x => terminalWeakReader (L x))
           (fun i x => terminalNamedAxis (L x) (receive i)) mat pre term μ C
-        let F := nativeInstalledHistory data bank raw r σ pulse μp last
+        let F := nativeInstalledHistory (n:=n) data bank raw r σ pulse μp last
         ∀ (e : Patch → OpenPartialHomeomorph M (Eu n)) (U : Patch → Set (Eu n)),
         (∀ i, e i∈IsManifold.maximalAtlas (IM n) ∞ M) → (∀ i,U i⊆(e i).target) →
         (∀ x, ∃ i, ∃ z∈U i,(e i).symm z=x) →
@@ -272,9 +273,8 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
   letI : RiemannianBundle (TangentSpace (IM n) : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro distG P
   obtain ⟨c,d,hb₀⟩ := Reference.exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) binj bimm
-  have height : Reference.Draft.heightMargins (fun x => δ • b x) distG (δ*c) (δ*d) := by
-    simpa only [Function.comp_def,LinearIsometry.id_apply] using
-      Reference.heightMargins_scaled_isometry hb₀ δpos (LinearIsometry.id : Eu (2*n+1) →ₗᵢ[ℝ] Eu (2*n+1))
+  have height : Reference.Draft.heightMargins (fun x => δ • b x) distG (δ*c) (δ*d) :=
+    Reference.heightMargins_scaled_isometry hb₀ δpos (LinearIsometry.id : Eu (2*n+1) →ₗᵢ[ℝ] Eu (2*n+1))
   refine ⟨δ*c,δ*d,height,?_⟩
   intro a Kpre Kterm ha np nt
   let K := Kpre+Kterm
@@ -283,9 +283,13 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
   refine ⟨α,pos,short,?_⟩
   intro A hA less u data bank r σ pulse r₀ term μp μ C unit width μnn slope raw maps pre T «D» L receive mat last F
     e U he target covers half floor reg val der lastReg lastVal lastDer
-  have begins : F 0=raw := nativeInstalledHistory_first data bank raw r σ pulse μp last
-  have atPre (j : ℕ) (hj : j≤m+1) : F j=maps j := if_pos hj
-  have atEnd : F (m+2)=last := if_neg (by omega)
+  have atPre (j : ℕ) (hj : j≤m+1) : F j=maps j := by
+    change (if j≤m+1 then maps j else last) = maps j
+    exact if_pos hj
+  have atEnd : F (m+2)=last := by
+    change (if m+2≤m+1 then maps (m+2) else last) = last
+    exact if_neg (by omega)
+  have begins : F 0=raw := nativeInstalledHistory_first (n:=n) data bank raw r σ pulse μp last
   have rawReg : ContMDiff (IM n) (IM (criticalDim n)) ∞ raw := by
     rw [← begins,atPre 0 (Nat.zero_le _)]; exact reg _ (Nat.zero_le _)
   have regF (j : ℕ) (hj : j≤m+2) : ContMDiff (IM n) (IM (criticalDim n)) ∞ (F j) := by
@@ -309,20 +313,23 @@ theorem native_terminal_finite_installation (hn : 7≤n) (g : Reference.Draft.Me
     · rw [atPre j h]; exact (der j h i z hz).trans preCost
     · rw [show j=m+2 by omega,atEnd]; exact lastPaid.2 i z hz
   have cert := native_finite_installation_of_prefixes g P
-    (nativeInstalledHeightProjection_contraction n hn) F (m+2) raw begins _ _ _ _
+    (nativeInstalledHeightProjection_contraction n hn) F (m+2) raw begins (δ*c/2) (δ*d/4) ((2/a)*(K*A)) (K*A)
     (mul_nonneg (div_nonneg (by norm_num) ha.le) kn) regF vals (pay A hA less).1 (pay A hA less).2 derivatives
   have projected : P ∘ raw=(fun x => δ • b x) := funext (nativeInstalledHeightProjection_initial hn δ u b)
   rw [projected,atEnd] at cert
   obtain ⟨I,hI,same,moves⟩ := cert
-  have stageHeight := I.heightMargins height (by linarith only [height.1]) (by linarith only [height.2.1])
   have retained : Reference.Draft.heightMargins (P ∘ last) distG ((δ*c)/2) ((δ*d)/2) := by
-    simpa only [Function.comp_def,show δ*c-δ*c/2=δ*c/2 by ring,show δ*d-2*(δ*d/4)=δ*d/2 by ring] using stageHeight
-  have emb : Injective last := by
-    intro x y hxy
-    exact Reference.injective_of_heightMargins retained (congrArg P hxy)
-  refine ⟨I,hI,same,moves,?_,?_,retained,lastReg.continuous.isClosedEmbedding emb⟩
+    simpa only [Function.comp_def,show δ*c-δ*c/2=δ*c/2 by ring,show δ*d-2*(δ*d/4)=δ*d/2 by ring] using
+      I.heightMargins (cb:=δ*c) (db:=δ*d) height (by linarith only [height.1]) (by linarith only [height.2.1])
+  refine ⟨I,hI,same,moves,?_,?_,retained,
+    Reference.isClosedEmbedding_of_projected_heightMargins lastReg.continuous P retained⟩
   · intro j hj; rw [same,atPre j hj]
   · rw [same,atEnd]
+
+variable {n m k : ℕ} {M Patch Reg Res Ax Mode Site Donor Copy : Type*}
+  [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+  [Fintype Reg] [Fintype Donor] [Fintype Copy]
+  {W : M → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- The four purchased diagonal terms are squares. In the actual terminal
 family the pulse coefficient is its reference energy, and the residual
@@ -334,15 +341,15 @@ theorem installed_four_part_nonnegative (T : TerminalFourierData Reg Res Mode M 
     (pulse : ∀ x,«D».pulseEnergy x=referencePulseEnergy recipe P v hv x (2*Real.pi))
     (A : ℝ) (x : M) (q : TangentSpace (IM n) x) :
     0≤(T.install «D»).family A x q q := by
-  let «D»' := T.install «D»
-  have ep : 0≤«D»'.pulseEnergy x := by
+  let actualDebit := T.install «D»
+  have ep : 0≤actualDebit.pulseEnergy x := by
     change 0≤«D».pulseEnergy x
     rw [pulse]
     exact PulseCompanion.energy_nonneg _ _
-  have er (j : Res) : 0≤«D»'.residualEnergy j x := by
+  have er (j : Res) : 0≤actualDebit.residualEnergy j x := by
     change 0≤(1/2:ℝ)*∑ i : Fin 2, (‖T.cosAccel j x i‖^2+‖T.sinAccel j x i‖^2)/(TerminalFourierData.harmonicOrder i:ℝ)^2
     positivity
-  change 0≤«D»'.family A x q q
+  change 0≤actualDebit.family A x q q
   rw [SlowDebit.FourPartData.family_apply]
   apply mul_nonneg (sq_nonneg _)
   apply add_nonneg
@@ -394,38 +401,40 @@ theorem native_terminal_debit_pullback (T : TerminalFourierData Reg Res Mode M W
         ∑ i∈«D».axes, formalTrigMean (T.masterGram «D» A i (inv z) (I p) (I q)) := by
   intro inv I
   let T' := terminalFourierChartData T inv
-  let «D»' := terminalDebitChartData «D» inv
-  have sep' : T'.RowSeparation «D»' := ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
+  let localDebit := terminalDebitChartData «D» inv
+  have sep' : T'.RowSeparation localDebit := ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
   have registered (row : Reg → ℤ) : ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (T.read row) := by
+    change ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun x => ∑ i : Reg, (row i : ℝ) * T.slow x i)
     apply ContMDiff.sum
     intro i _
-    exact contMDiff_const.mul ((ContinuousLinearMap.proj (R:=ℝ) (φ:=fun _ : Reg => ℝ) i).contDiff.comp_contMDiff slow)
+    exact (show ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (fun _ : M => (row i : ℝ)) from contMDiff_const).mul
+      ((contMDiff_pi_module_iff.mp slow) i)
   have pull (row : Reg → ℤ) (v : Eu n) :
       mvfderiv (IM n) (T'.read row) z v=mvfderiv (IM n) (T.read row) (inv z) (I v) := by
     rw [mvfderiv_eq_fderiv]
     exact (chartPhase_apply (T.read row) (registered row) e he z hz v).symm
-  have residual : formalTrigMean (T'.residualGram «D»' A z p q)=
+  have residual : formalTrigMean (T'.residualGram localDebit A z p q)=
       formalTrigMean (T.residualGram «D» A (inv z) (I p) (I q)) := by
-    rw [T'.residualMean_of_separated «D»' A z p q sep'.residual sep'.residualOpp,
+    rw [T'.residualMean_of_separated localDebit A z p q sep'.residual sep'.residualOpp,
       T.residualMean_of_separated «D» A (inv z) (I p) (I q) sep.residual sep.residualOpp]
-    congr 1
+    apply congrArg (fun a : ℝ => A^2 * a)
     apply Finset.sum_congr rfl
     intro j _
     change _ * (mvfderiv (IM n) (T'.read (T.residualRow j)) z p *
       mvfderiv (IM n) (T'.read (T.residualRow j)) z q) = _
-    rw [pull,pull] <;> rfl
-  have master (i : Ax) (hi : i∈«D».axes) : formalTrigMean (T'.masterGram «D»' A i z p q)=
+    simp only [pull] <;> rfl
+  have master (i : Ax) (hi : i∈«D».axes) : formalTrigMean (T'.masterGram localDebit A i z p q)=
       formalTrigMean (T.masterGram «D» A i (inv z) (I p) (I q)) := by
-    rw [T'.masterMean_of_axis_separation «D»' A i z p q (sep'.master i hi) (sep'.masterOpp i hi),
+    rw [T'.masterMean_of_axis_separation localDebit A i z p q (sep'.master i hi) (sep'.masterOpp i hi),
       T.masterMean_of_axis_separation «D» A i (inv z) (I p) (I q) (sep.master i hi) (sep.masterOpp i hi)]
-    congr 1
+    apply congrArg (fun a : ℝ => A^2 * a)
     apply Finset.sum_congr rfl
     intro pair _
-    rw [T'.masterPhase_eq_integerRead «D»',T.masterPhase_eq_integerRead «D»,pull,pull] <;> rfl
+    rw [T'.masterPhase_eq_integerRead localDebit,T.masterPhase_eq_integerRead «D»,pull,pull] <;> rfl
   have subtractBackground (b r m : ℝ) : (b+r+m)-b=r+m := by ring
   calc
-    _ = formalTrigMean (T'.residualGram «D»' A z p q)+
-        ∑ i∈«D»'.axes, formalTrigMean (T'.masterGram «D»' A i z p q) := subtractBackground _ _ _
+    _ = formalTrigMean (T'.residualGram localDebit A z p q)+
+        ∑ i∈localDebit.axes, formalTrigMean (T'.masterGram localDebit A i z p q) := subtractBackground _ _ _
     _ = _ := congrArg₂ (·+·) residual (Finset.sum_congr rfl master)
 
 /-- The two earlier entries are exactly the ordinary sum and the pulse
@@ -455,7 +464,8 @@ theorem native_prefix_purchases_apply (recipe : Recipe M m k) (bank : InitialCol
     intro i _
     exact (historyDebit_ordinary_chart recipe bank raw r σ s μp i e he z hz (φ i) p q).symm
   · have h := historyDebit_pulse_chart recipe bank raw r σ s μp e he z hz ψ p q
-    simpa only [realize,if_pos (Nat.le_refl m)] using h.symm
+    simp only [realize, if_pos (Nat.le_refl m)] at h
+    exact h.symm
 
 theorem native_window_two_slot_purchase (T : TerminalFourierData Reg Res Mode M W)
     («D» : SlowDebit.FourPartData (Fin m) Res Ax Mode Site M) (sep : T.RowSeparation «D»)
@@ -511,7 +521,17 @@ theorem native_prefix_gram_price (recipe : Recipe M m k) (bank : InitialColumns 
         d.pulseAmplitude d.pulsePhase z) (η*μ^2) →
       JetBudget J s O O (nativePrefixGramError recipe bank raw r σ s μp e) (η*μ^2) := by
   intro d old pre paid
-  simpa only [nativePrefixGramError,nativePrefixDebitCoordinates,sub_add_eq_sub_sub] using paid
+  have same : nativePrefixGramError recipe bank raw r σ s μp e =
+      (fun z => nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) -
+      nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) -
+      (∑ i, (σ i)^2 • ordinaryDebit (d.amplitude i) (d.phase i) z) -
+      μp^2 • PulseStageMetricBudget.debit (fun q : Eu n × ℝ => pulseK recipe bank old (e.symm q.1,q.2))
+        d.pulseAmplitude d.pulsePhase z) := by
+    funext z
+    dsimp only [nativePrefixGramError,nativePrefixDebitCoordinates]
+    rw [sub_add_eq_sub_sub]
+  rw [same]
+  exact paid
 
 private theorem chartGram_original (G : M → Eu (criticalDim n)) (sg : ContMDiff (IM n) (IM (criticalDim n)) ∞ G)
     (e : OpenPartialHomeomorph M (Eu n)) (he : e∈IsManifold.maximalAtlas (IM n) ∞ M)
@@ -560,10 +580,15 @@ theorem native_window_entry_balance (T : TerminalFourierData Reg Res Mode M W)
   let x := e.symm z
   let I := inverseChartTangent e z
   have zmem := target hy
-  have oldD := (old.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
-  have newD := (next.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
+  have oldD : fderiv ℝ (nativePosition (pre ∘ (e.symm : Eu n → M)) w.center w.scale) y =
+      fderiv ℝ w.old y := (old.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
+  have newD : fderiv ℝ (nativePosition (last ∘ (e.symm : Eu n → M)) w.center w.scale) y =
+      fderiv ℝ (fun z => (w.old+w.Z) z-offset) y := (next.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq
   rw [fderiv_sub_const] at newD
-  ext p q
+  apply ContinuousLinearMap.ext
+  intro p
+  apply ContinuousLinearMap.ext
+  intro q
   have preW : inner ℝ (fderiv ℝ (nativePosition (pre ∘ (e.symm : Eu n → M)) w.center w.scale) y p)
       (fderiv ℝ (nativePosition (pre ∘ (e.symm : Eu n → M)) w.center w.scale) y q)=
       inducedMetric (I:=IM n) pre x (I p) (I q) := native_inducedMetric_apply pre reg e he w.center w.scale y zmem p q
@@ -579,15 +604,22 @@ theorem native_window_entry_balance (T : TerminalFourierData Reg Res Mode M W)
   have graph := background x (I p) (I q)
   change g.inner x (I p) (I q)-inducedMetric (I:=IM n) raw x (I p) (I q)=_ at graph
   change H x (I p) (I q)=_+_ at buy
+  change w.μ^2*w.main.mean z p q = terminalDebit (terminalFourierChartData T (e.symm : Eu n → M))
+    (terminalDebitChartData «D» (e.symm : Eu n → M)) A z p q at payment
   rw [← payment] at buy
   change (w.μ^2)⁻¹*(g.inner x (I p) (I q)-inducedMetric (I:=IM n) last x (I p) (I q)) =
     (w.μ^2)⁻¹*(g'.inner x (I p) (I q)-H x (I p) (I q)-inducedMetric (I:=IM n) u x (I p) (I q)) -
-    (w.μ^2)⁻¹*(nativeChartGramForm (fderiv ℝ (pre ∘ _) z) p q -
-      nativeChartGramForm (fderiv ℝ (raw ∘ _) z) p q - nativePrefixDebitCoordinates recipe bank raw r σ μp e z p q) -
+    (w.μ^2)⁻¹*(nativeChartGramForm (fderiv ℝ (pre ∘ (e.symm : Eu n → M)) z) p q -
+      nativeChartGramForm (fderiv ℝ (raw ∘ (e.symm : Eu n → M)) z) p q - nativePrefixDebitCoordinates recipe bank raw r σ μp e z p q) -
     ((w.μ^2)⁻¹*(inner ℝ (fderiv ℝ (w.old+w.Z) y p) (fderiv ℝ (w.old+w.Z) y q)-
       inner ℝ (fderiv ℝ w.old y p) (fderiv ℝ w.old y q))-w.main.mean z p q)
   rw [oldGram,preGram,lastW,preW,buy]
-  field_simp [positive.ne'] <;> linarith only [graph]
+  have algebra (a b c d f h j k μ : ℝ) (ne : μ ≠ 0) (hg : a-b=c-d) :
+      (μ^2)⁻¹*(a-f) = (μ^2)⁻¹*(c-(h+μ^2*j)-d) - (μ^2)⁻¹*(k-b-h) -
+        ((μ^2)⁻¹*(f-k)-j) := by
+    field_simp [ne]
+    linarith only [hg]
+  exact algebra _ _ _ _ _ _ _ _ _ positive.ne' graph
 
 end InstalledGram
 
@@ -610,6 +642,14 @@ private theorem entry_affine_price {Z : Type*} [NormedAddCommGroup Z] [NormedSpa
   rw [pull,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg s.property.le j)]
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s.property.le down j) (norm_nonneg _)).trans bill
 
+private theorem entry_scaled_price {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (v : Eu n → Z) (y : Eu n) (j : ℕ) (μ prior : ℝ) (hp : 0 < μ)
+    (reg : ContDiffAt ℝ j v y) (cost : ‖iteratedFDeriv ℝ j v y‖ ≤ prior * μ^2) :
+    ‖iteratedFDeriv ℝ j ((μ^2)⁻¹ • v) y‖ ≤ prior := by
+  rw [iteratedFDeriv_const_smul_apply reg, norm_smul,
+    Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
+  exact (mul_le_mul_of_nonneg_left cost (inv_nonneg.mpr (sq_nonneg _))).trans_eq (by field_simp [hp.ne'])
+
 /-- The slow graph field is smooth already. This local argument uses the
 equalities on the whole open window, and in particular does not
 differentiate an identity known only on a compact set of samples. -/
@@ -624,12 +664,12 @@ theorem native_entry_sample_estimate {Reg Lab Donor Copy : Type*} [Fintype Lab] 
     (target : MapsTo w.point w.domain e.target) (zMem : c+(s:ℝ) • y∈U)
     (seen : terminalObservation w.center w.scale c s y∈w.observations)
     (J j : ℕ) (hj : j≤J) (pre tail initial : ℝ)
-    (slowJet : ‖iteratedFDeriv ℝ j (fun z => slow (c+(s:ℝ) • z)) y‖≤initial)
+    (slowJet : ‖iteratedFDeriv ℝ j (fun z => slow (c+(s:ℝ) • z)) y‖≤ initial)
     (earlyPrice : JetBudget J rp U U early (pre*μ^2))
     (finalPrice : JetBudget J nativeScale w.domain w.observations w.residual tail)
     (balance : EqOn (fun z => chartHistoryTensor g w.μ last e (w.point z))
       (fun z => slow (w.point z)-(μ^2)⁻¹ • early (w.point z)-w.residual z) w.domain) :
-    ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((s:ℝ)*μ) last (nativeChart e c s)) y‖≤initial+pre+tail := by
+    ‖iteratedFDeriv ℝ j (chartHistoryTensor g ((s:ℝ)*μ) last (nativeChart e c s)) y‖≤ initial+pre+tail := by
   let shift := (s:ℝ)⁻¹ • (c-w.center)
   let atW := fun z : Eu n => shift+z
   let physical := fun z : Eu n => c+(s:ℝ) • z
@@ -662,18 +702,17 @@ theorem native_entry_sample_estimate {Reg Lab Donor Copy : Type*} [Fintype Lab] 
     change H z=S z-P z-E z at hz
     rw [hz]; abel)
   have earlyBound := entry_affine_price early c s rp width y j (pre*μ^2) (earlyPrice.2.2 j hj _ zMem)
-  have pricedP : ‖iteratedFDeriv ℝ j P y‖≤pre := by
-    change ‖iteratedFDeriv ℝ j (fun z => (μ^2)⁻¹ • early (physical z)) y‖≤pre
-    rw [iteratedFDeriv_const_smul_apply ((oldAt.comp y (aff.contDiffAt.of_le (by simp))).of_le (by exact_mod_cast hj)),
-      norm_smul,Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
-    exact (mul_le_mul_of_nonneg_left earlyBound (inv_nonneg.mpr (sq_nonneg _))).trans_eq (by field_simp [μpos.ne'])
+  have pricedP : ‖iteratedFDeriv ℝ j P y‖≤pre :=
+    entry_scaled_price (early ∘ physical) y j μ pre μpos
+      ((oldAt.comp y (aff.contDiffAt.of_le (by simp))).of_le (by exact_mod_cast hj)) earlyBound
   have pricedE : ‖iteratedFDeriv ℝ j E y‖≤tail := by
     have bound := entry_affine_price w.residual shift nativeScale nativeScale le_rfl y j tail (by
-      simpa only [nativeScale,one_smul,atW] using finalPrice.2.2 j hj _ seen)
+      simpa only [nativeScale,one_pow,one_mul,one_smul,atW] using finalPrice.2.2 j hj _ seen)
     simpa only [nativeScale,one_smul,E,atW,Function.comp_def] using bound
-  rw [physicalMultiplier_nativeHistory_jet g last μ e he c s (show y∈(nativeChart e c s).target from zt)]
+  rw [physicalMultiplier_nativeHistory_jet g last μ e he c s (show y∈(nativeChart e c s).target from zt) j]
   change ‖iteratedFDeriv ℝ j H y‖≤_
-  rw [(equal.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_sub_apply (smoothS.sub regP) regE,
+  have smoothSP : ContDiffAt ℝ j (S - P) y := smoothS.sub regP
+  rw [(equal.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_sub_apply smoothSP regE,
     iteratedFDeriv_sub_apply smoothS regP]
   exact (norm_sub_le _ _).trans (add_le_add ((norm_sub_le _ _).trans (add_le_add slowJet pricedP)) pricedE)
 
@@ -738,6 +777,20 @@ theorem native_initial_correction_ball (atlas : BufferedScalarAtlas «ι» n M)
   exact ⟨cap,cp,half,geom,ρ,rp,unit,fun c s hs j b hb hcap p low =>
     prices c s hs j b hb hcap p.position p.smooth low⟩
 
+private theorem nativeEntryStrictZero {X : Type*} [SeminormedAddCommGroup X] {r : ℝ}
+    (hr : 0 < r) (v : X) (hz : v = 0) : ‖v‖ < r := by
+  rw [hz, norm_zero]
+  exact hr
+
+private theorem nativeEntryAmplitudeSpec (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (analytic : ℕ → ℝ) (hα : ∀ r, 0 < analytic r) (ρ : ℝ) (hρ : 0 < ρ) :
+    let h := installedQuarticAmplitude A B analytic ρ hρ
+    0 < h ∧ h < 1 ∧ h ≤ finiteExitCap A B analytic ρ hρ 0 := by
+  intro h
+  have pos := fun r ↦ (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1, zero_lt_one⟩ le_rfl analytic hα ρ hρ r).1
+  have seed := physicalInitialAmplitude_spec A B.block (finiteExitCap A B analytic ρ hρ) ρ hρ pos
+  exact ⟨seed.1, seed.2.1.trans_lt (by norm_num), seed.2.2.trans (min_le_left _ _)⟩
+
 /-- The correction receives the installed position itself. The slow
 budget uses its own H2 table, the preterminal term is the entire
 physical ordinary/pulse estimate, and the terminal cost and mean come
@@ -761,7 +814,7 @@ theorem native_installed_correction_entry (atlas : BufferedScalarAtlas «ι» n 
     (L : ∀ x, WithLp 2 (Eu (m+1) × W x) →ₗᵢ[ℝ] Eu (criticalDim n)) (receive : Ax → Fin (m+1))
     (mat : TerminalReceiverMaterials (physicalTerminalLabels «D») Donor Copy M n (criticalDim n) (criticalDim n)) :
     let h := installedQuarticAmplitude atlas blocks analytic ρ ρpos
-    let seed := installedQuarticAmplitude_spec atlas blocks analytic positive ρ ρpos
+    let seed := nativeEntryAmplitudeSpec atlas blocks analytic positive ρ ρpos
     let J := (blocks.block 0).grade
     let H := (T.install «D»).family (n:=n) A
     let pre := historyMap (n:=n) recipe bank raw r σ pulse μp (m+1)
@@ -824,7 +877,7 @@ theorem native_installed_correction_entry (atlas : BufferedScalarAtlas «ι» n 
   rw [sameMap] at geom
   refine ⟨table,⟨std,seed.1,seed.2.1,seed.2.2,?_⟩,geom,low,?_⟩
   · rw [low]; simp
-  · rwa [low,norm_zero]
+  · exact nativeEntryStrictZero ρpos (start.low atlas c term) low
 
 end Entry
 
@@ -858,7 +911,7 @@ theorem native_four_part_entry_receipt (J : ℕ) (T : TerminalFourierData Reg Re
           (∀ x∈w.point '' w.domain, Orthonormal ℝ (fun i : ↥data.axes => axis i x)) →
           (∀ x∈w.point '' w.domain, ∀ i : ↥data.axes, ∀ v : W x, inner ℝ (Q x v) (axis i x)=0) →
           w.Valid J K U initial → history.Covers w →
-          let cost := K₀/C^2 + KC*(w.eOld+w.t+w.μ)
+          let cost := K₀/C ^ 2 + KC*(w.eOld+w.t+w.μ)
           JetBudget J nativeScale w.domain w.observations w.residual cost ∧
             ∀ y∈w.domain, ∀ p q, w.μ^2*w.main.mean (w.point y) p q=terminalDebit T data A (w.point y) p q := by
   obtain ⟨K₀,pos,buy⟩ := exists_four_part_terminal_metric_budget_uniform_ratios (κ:=Donor) (G:=Copy)
