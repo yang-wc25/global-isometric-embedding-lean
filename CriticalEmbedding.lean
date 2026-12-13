@@ -26138,19 +26138,23 @@ theorem RegisteredFailedStage.radial_mixed_obstruction
 
 end RadialExit
 
-/-- Keep the coarse material templates and a fourth-order cap evaluated
-at the actual row, inverse, slow and joint prices, including stage zero. -/
-def RegisteredRadialData.RoomObstruction
+/-- The exact terminal template type for one election, before choosing the anchors. -/
+abbrev RegisteredRadialData.RoomBook
     {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData metric distance) : Prop :=
+    (data : RegisteredRadialData metric distance) :=
+  OriginalTerminalTemplates (names:=inventoryMeasuredRowNames data.inventory) (atlas:=data.preferredAtlas)
+      (g:=metric) (spray:=data.live) (q:=data.p) (fields:=data.fields) (registeredMaterialTensor n) data.b (fun i : ↥data.indices => i.val)
+      (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k => nativeSamplingUnitBall k) data.radius
+
+/-- Retain the actual book in the result of the failure construction. -/
+abbrev RegisteredRadialData.RoomObstructionAt
+    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData metric distance) (book : data.RoomBook) : Prop :=
     let atlas := data.preferredAtlas
     let chart := fun i : ↥data.indices => i.val
     let r := data.radius
     let tol := data.tolerance
-    ∃ book : OriginalTerminalTemplates (names:=inventoryMeasuredRowNames data.inventory) (atlas:=atlas)
-      (g:=metric) (spray:=data.live) (q:=data.p) (fields:=data.fields) (registeredMaterialTensor n) data.b chart
-      (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k => nativeSamplingUnitBall k) r,
     ∃ δ₁ : ℝ, ∃ hδ : 0 < δ₁, ∃ small : δ₁ ≤ r, ∃ bank : book.Anchors δ₁ hδ small,
     tol ≤ δ₁/8 ∧ bank.sampledBookPricesAt true true ∧
     ∃ physical > 0, ∃ γ > 0, ∃ scalar > 0, ∃ geometry : MixedPriceGeometry atlas,
@@ -26293,24 +26297,48 @@ def RegisteredRadialData.RoomObstruction
           (1/2:ℝ)≤∑ k : Fin (p+1), d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
-/-- Test both physical budgets at the very same failed state, retaining
-all raw center prices and the extra cap needed for the finer exit. -/
-theorem RegisteredRadialData.room_obstruction
+/-- Keep the coarse material templates and a fourth-order cap evaluated
+at the actual row, inverse, slow and joint prices, including stage zero. -/
+def RegisteredRadialData.RoomObstruction
+    {metric : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData metric distance) : Prop :=
+  ∃ book : data.RoomBook, data.RoomObstructionAt book
+
+private abbrev RegisteredRadialData.roomPivotKeeping
+    {g : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (elected : RegisteredRadialData g distance) (receipt : elected.RoomBook → Prop) : Prop :=
+  OriginalRadialPrimaryInstallationWithShellReceipt true true (tol:=elected.tolerance)
+    (j₀:=registeredMaterialTensor n) (basis₀:=elected.b) (chart:=fun i : ↥elected.indices ↦ i.val)
+    (met:=registeredStressCoordinateMetric n) (eb:=(EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (laws:=fun _ _ k ↦ (volume : Measure (NativeMarkSource 96 k)))
+    (bodies:=fun _ _ k ↦ nativeSamplingUnitBall k)
+    (hh:=elected.hh) (seed:=elected.seed) (spray:=elected.live) (q:=elected.p)
+    (g:=g) (g₀:=elected.reserved) (h₇:=elected.h7) (height:=elected.heightMap) (s:=elected.scale) (dist:=distance)
+    (cb:=elected.chord) (db:=elected.gap) (lim:=elected.lim) (χ:=elected.χ) (weight:=elected.weight) (weak:=elected.weak) (fields:=elected.fields)
+    (rawSmooth:=elected.smoothRaw) (core:=elected.core) (copies:=elected.copies)
+    (atlas:=elected.preferredAtlas) (names:=inventoryMeasuredRowNames elected.inventory) elected.radius
+    receipt
+
+-- The original receipt belongs to the book used to construct the failed
+-- state.  Never choose a second installation after obtaining that state.
+private theorem RegisteredRadialData.room_obstruction_keeping
     {target : Reference.Draft.Metric n M} {distance : M → M → ℝ}
-    (data : RegisteredRadialData target distance) (pivot : data.RoomPivot)
+    (data : RegisteredRadialData target distance) (receipt : data.RoomBook → Prop)
+    (pivot : data.roomPivotKeeping receipt)
     (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
        ⟨target.toRiemannianMetric⟩
      distance = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal))
     (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness target F) :
-    data.RoomObstruction := by
+    ∃ book : data.RoomBook, receipt book ∧ data.RoomObstructionAt book := by
   classical
-  unfold RegisteredRadialData.RoomObstruction
+  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,retained,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
+    cap₂,hcap,capOne,smoothed,serve⟩ := pivot
+  refine ⟨book,retained,?_⟩
+  unfold RegisteredRadialData.RoomObstructionAt
   intro atlas chart r tol
   obtain ⟨_,_,guardBound,guardPos,_,_,run⟩ := exists_registered_obstruction_using
     (registeredFineExit n) target data.h7 atlas data.unitCut data.bounds.1 data.bounds.2.1 absent
-  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
-    cap₂,hcap,capOne,smoothed,serve⟩ := pivot
-  refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
+  refine ⟨δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,covering,
     cap₂,hcap,capOne,smoothed,?_⟩
   intro shapeOrder
   obtain ⟨weightL,α,radius,hL,hα,hr,one,below,select⟩ := serve shapeOrder
@@ -26475,6 +26503,23 @@ theorem RegisteredRadialData.room_obstruction
   intro xm z hz
   exact registered_sheet_immersion sourceHere geometry widthSmall start.1 μpos μone
     par phase wave (own xm) z ((R xm).normal.inside hz)
+
+/-- Test both physical budgets at the very same failed state, retaining
+all raw center prices and the extra cap needed for the finer exit. -/
+theorem RegisteredRadialData.room_obstruction
+    {target : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData target distance) (pivot : data.RoomPivot)
+    (hdist : letI : RiemannianBundle (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _) :=
+       ⟨target.toRiemannianMetric⟩
+     distance = (fun x y : M => (riemannianEDist 𝓘(ℝ,CriticalEmbedding.E n) x y).toReal))
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness target F) :
+    data.RoomObstruction := by
+  have withBook : data.roomPivotKeeping (fun _ => True) := by
+    obtain ⟨book,δ₁,hδ,small,bank,fit,cash,installed⟩ := pivot
+    exact ⟨book,δ₁,hδ,small,bank,fit,cash,trivial,installed⟩
+  obtain ⟨book,_,failed⟩ := RegisteredRadialData.room_obstruction_keeping data
+    (fun _ => True) withBook hdist absent
+  exact ⟨book,failed⟩
 
 #print axioms RegisteredRadialData.room_obstruction
 
@@ -63989,6 +64034,27 @@ theorem OriginalTerminalTemplates.originalOuterShell.pays_rows (shell : cbk.orig
   refine ⟨mul_nonneg (mul_nonneg hp₀ (sq_nonneg _)) (add_nonneg zero_le_one (inv_nonneg.mpr hg)),?_⟩
   simpa [ForcingSeedRate.value] using bound
 
+/-- The same templates also satisfy the two window hypotheses of
+registered_joined_reference_rescaled at the elected radius. -/
+theorem OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
+    (shell : cbk.originalOuterShell) :
+    (∀ i side room,(cbk.template i side room).QuadraticWindows) ∧
+      ∀ i side room,(cbk.template i side room).ShapePivotRadius (2*r) := by
+  obtain ⟨R₀,hR₀,large,same,eqn,windows⟩ := shell
+  subst r
+  have book : cbk = large.restrictHalf hR₀ := eq_of_heq eqn
+  subst cbk
+  constructor
+  · intro i side room
+    exact (large.template i side room).quadraticWindows_smaller (windows i side room)
+      (R₀/2) (half_pos hR₀) (half_le_self hR₀.le)
+  · intro i side room
+    rw [show 2*(R₀/2) = R₀ by ring]
+    exact (large.template i side room).shapePivotRadius_smaller (windows i side room)
+      (R₀/2) (half_pos hR₀) (half_le_self hR₀.le)
+
+#print axioms OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
+
 #print axioms OriginalTerminalTemplates.originalOuterShell.pays_rows
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
@@ -64073,6 +64139,44 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_regis
   obtain ⟨elected,shell⟩ :=
     CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_outer_rooms g dimension
   exact ⟨elected,RegisteredRadialData.RoomPivotWithShell.pay (elected:=elected) shell⟩
+
+/-- The row coefficient is fixed before the choice of the failed stage.
+The anchors, trace and partition in the obstruction all refer to this book. -/
+theorem RegisteredRadialData.paid_room_obstruction
+    {target : Reference.Draft.Metric n M} {distance : M → M → ℝ}
+    (data : RegisteredRadialData target distance) (pivot : data.PaidRoomPivot)
+    (hdist : letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨target.toRiemannianMetric⟩
+     distance = (fun x y : M => (riemannianEDist IM x y).toReal))
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness target F) :
+    ∃ book : data.RoomBook, (book.originalOuterShell ∧
+      OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book) ∧
+      data.RoomObstructionAt book :=
+  RegisteredRadialData.room_obstruction_keeping data
+    (fun book => book.originalOuterShell ∧
+      OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book) pivot hdist absent
+
+theorem _root_.CriticalEmbedding.Endpoint.original_metric_paid_room_obstruction
+    (g : Reference.Draft.Metric n M)
+    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
+    (absent : ¬ ∃ F : M → CriticalEmbedding.E (criticalDim n), PrescribedMetricWitness g F) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distance := fun x y : M => (riemannianEDist IM x y).toReal
+    ∃ data : RegisteredRadialData g distance, ∃ book : data.RoomBook,
+      (book.originalOuterShell ∧ OriginalTerminalTemplates.registeredShellBills (parameter:=data.p) book) ∧
+      (∀ i side room,(book.template i side room).QuadraticWindows) ∧
+      (∀ i side room,(book.template i side room).ShapePivotRadius (2*data.radius)) ∧
+      data.RoomObstructionAt book := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨data,pivot⟩ :=
+    CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_paid_rooms g dimension
+  obtain ⟨book,paid,failed⟩ := RegisteredRadialData.paid_room_obstruction data pivot rfl absent
+  obtain ⟨windows,pivots⟩ :=
+    OriginalTerminalTemplates.originalOuterShell.registered_joined_windows
+      (parameter:=data.p) (cbk:=book) paid.1
+  exact ⟨data,book,paid,windows,pivots,failed⟩
+
+#print axioms RegisteredRadialData.paid_room_obstruction
+#print axioms CriticalEmbedding.Endpoint.original_metric_paid_room_obstruction
 
 #print axioms RegisteredRadialData.PaidRoomPivot.to_rooms
 #print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_registered_radial_data_with_paid_rooms
