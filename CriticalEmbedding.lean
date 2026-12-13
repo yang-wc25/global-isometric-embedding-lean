@@ -71126,6 +71126,337 @@ theorem registered_signed_section_fee
 
 #print axioms registered_signed_section_fee
 
+private theorem registered_weighted_first_order_slots (J : ℕ) :
+    ∃ out : Finset (ℕ × ℕ), ∃ C : ℝ, 0 ≤ C ∧
+    ∀ A : SchwartzMap X ℂ, ∀ r ≤ J, ∀ l ∈ Finset.range (J+2), ∀ i : Fin n,
+      let cost := C*(out.sup (schwartzSeminormFamily ℂ X ℂ)) A
+      SchwartzMap.seminorm ℂ r l (∂_{EuclideanSpace.single i (1:ℝ)} A) ≤ cost ∧
+      SchwartzMap.seminorm ℂ r l (SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A) ≤ cost := by
+  classical
+  let p := (Finset.Iic (J,J+1)).sup (schwartzSeminormFamily ℂ X ℂ)
+  have hp : Continuous p := Seminorm.continuous_finsetSup fun i _ =>
+    (schwartz_withSeminorms ℂ X ℂ).continuous_seminorm i
+  let op := fun (b : Bool) (i : Fin n) =>
+    if b then lineDerivOpCLM ℂ (SchwartzMap X ℂ) (EuclideanSpace.single i (1:ℝ))
+    else SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ))
+  let q := (Finset.univ : Finset (Bool × Fin n)).sup
+    (fun a => p.comp (op a.1 a.2).toLinearMap)
+  have hq : Continuous q := Seminorm.continuous_finsetSup fun a _ => hp.comp (op a.1 a.2).continuous
+  obtain ⟨out,C,_,bound⟩ := Seminorm.bound_of_continuous (schwartz_withSeminorms ℂ X ℂ) q hq
+  refine ⟨out,C,C.property,?_⟩
+  intro A r hr l hl i cost
+  have hi : (r,l) ∈ Finset.Iic (J,J+1) := Finset.mem_Iic.mpr
+    ⟨hr,Nat.le_of_lt_succ (Finset.mem_range.mp hl)⟩
+  have each (b : Bool) : SchwartzMap.seminorm ℂ r l (op b i A) ≤ cost := by
+    have step : p (op b i A) ≤ q A :=
+      Seminorm.le_finset_sup_apply (p:=fun a : Bool × Fin n => p.comp (op a.1 a.2).toLinearMap)
+        (i:=(b,i)) (Finset.mem_univ _)
+    exact (Seminorm.le_finset_sup_apply (p:=schwartzSeminormFamily ℂ X ℂ)
+      (x:=op b i A) hi).trans (step.trans (bound A))
+  exact ⟨each true,each false⟩
+
+private theorem registered_weighted_frozen_row_fee {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (x f : Fin n → K →L[ℝ] ℂ) (A : SchwartzMap X ℂ) (r l : ℕ) {C cost : ℝ}
+    (nc : 0 ≤ C) (hx : ∀ i, ‖x i‖ ≤ C) (hf : ∀ i, ‖f i‖ ≤ C)
+    (bounds : ∀ i : Fin n,
+      SchwartzMap.seminorm ℂ r l (∂_{EuclideanSpace.single i (1:ℝ)} A) ≤ cost ∧
+      SchwartzMap.seminorm ℂ r l (SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A) ≤ cost) :
+    SchwartzMap.seminorm ℝ r l (registeredProfileRow 2 x f A) ≤
+      ((1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*C)*cost := by
+  let attach := fun (L : K →L[ℝ] ℂ) =>
+    SchwartzMap.postcompCLM ((ContinuousLinearMap.id ℂ ℂ).smulRight L)
+  let p : Seminorm ℂ (SchwartzMap X (K →L[ℝ] ℂ)) := SchwartzMap.seminorm ℂ r l
+  have sum (g : Fin n → K →L[ℝ] ℂ) (hg : ∀ i, ‖g i‖ ≤ C)
+      (u : Fin n → SchwartzMap X ℂ) (hu : ∀ i, SchwartzMap.seminorm ℂ r l (u i) ≤ cost) :
+      p (∑ i, attach (g i) (u i)) ≤ (n:ℝ)*(C*cost) := by
+    apply (Finset.map_sum_le_sum p _ _).trans
+    calc
+      _ ≤ ∑ _i : Fin n, C*cost := by
+        apply Finset.sum_le_sum
+        intro i _
+        let L := ((ContinuousLinearMap.id ℂ ℂ).smulRight (g i)).restrictScalars ℝ
+        have op : ‖L‖ ≤ C := by
+          apply ContinuousLinearMap.opNorm_le_bound _ nc
+          intro z
+          change ‖z • g i‖ ≤ C*‖z‖
+          rw [norm_smul,mul_comm]
+          exact mul_le_mul_of_nonneg_right (hg i) (norm_nonneg _)
+        exact (schwartz_seminorm_postcompCLM_le L (u i) r l).trans
+          (mul_le_mul op (hu i) (apply_nonneg _ _) nc)
+      _ = _ := by rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have dx := sum x hx (fun i => ∂_{EuclideanSpace.single i (1:ℝ)} A) (fun i => (bounds i).1)
+  have pos := sum f hf (fun i => SchwartzMap.smulLeftCLM ℂ (fun y:X ↦ (y i:ℂ)) A)
+    (fun i => (bounds i).2)
+  change p (registeredProfileRow 2 x f A) ≤ _
+  unfold registeredProfileRow
+  apply (map_sub_le_add p _ _).trans
+  rw [map_smul_eq_mul]
+  exact (add_le_add dx (mul_le_mul_of_nonneg_left pos (norm_nonneg _))).trans_eq (by ring)
+
+/-- Uniform seminorm estimate for the whole frozen kernel action on
+the varying kernels. The input rectangle depends on the derivative
+order and dimension alone. -/
+theorem registered_weighted_signed_action_price (J : ℕ) :
+    ∃ out : Finset (ℕ × ℕ),
+    ∀ {site : Site} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {Host : L → Type*}
+    {law : ∀ i, Host i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : ∀ i, Host i → ∀ k, Set (NativeMarkSource 96 k)} {rad : ℝ}
+    (rooms : ∀ y : M, OriginalSpatialSiteRoom (h:=h) site (owner y) tensor met (law (owner y)) (body (owner y)) rad y)
+    (part : ReachedGaussianPartition rooms),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : body (owner i.val) ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      ∀ A B : SchwartzMap X ℂ, ∀ r ≤ J, ∀ l ∈ Finset.range (J+2),
+      let p := out.sup (schwartzSeminormFamily ℂ X ℂ)
+      SchwartzMap.seminorm ℝ r l (P.ordinaryKernelAction j c t 2 A B) ≤ C*(p A+p B) := by
+  classical
+  obtain ⟨out,D₀,dn,read⟩ := registered_weighted_first_order_slots (n:=n) J
+  refine ⟨out,?_⟩
+  intro site owner tensor met Host law body rad rooms part
+  have select (i : ↥part.labels) (j : Fin (rooms i.val).packet.count) :=
+    registered_sheet_columns (rooms i.val) j
+      (isCompact_closedBall (rooms i.val).center (part.width i.val))
+      (fun _ hz => (rooms i.val).subset ((part.buffer i.val).2 hz).1)
+  choose k nk bound using select
+  let K := ∑ i, ∑ j, k i j
+  have nn (i : ↥part.labels) : 0 ≤ ∑ j, k i j := Finset.sum_nonneg fun j _ => nk i j
+  have nK : 0 ≤ K := Finset.sum_nonneg fun i _ => nn i
+  let C := (1+‖Complex.I*((2:ℝ):ℂ)‖)*(n:ℝ)*K
+  have nC : 0 ≤ C := by unfold C; positivity
+  refine ⟨C*D₀,mul_nonneg nC dn,?_⟩
+  intro i j c hc t P N₁ A B r hr l hl p
+  have cost : k i j ≤ K := by
+    have first : k i j ≤ ∑ l, k i l := Finset.single_le_sum (fun l _ => nk i l) (Finset.mem_univ j)
+    exact first.trans (Finset.single_le_sum (fun m _ => nn m) (Finset.mem_univ i))
+  let field := P.original j
+  let addr := (c,field.offset c + P.samplingRadius • t.val)
+  let cols := registeredProfileColumns N₁.stress (N₁.metric c) P.basis (N₁.row c)
+    (fderiv ℝ N₁.row c) (field.frequency addr) (field.angular.right addr)
+  have left (u) : ‖cols.1 u‖ ≤ K := ((bound i j c hc t).1 u).trans cost
+  have right (u) : ‖cols.2 u‖ ≤ K := ((bound i j c hc t).2 u).trans cost
+  let star₀ := fun q : (N₁.row c).ker →L[ℝ] ℂ => Complex.conjCLE.toContinuousLinearMap.comp q
+  have same (q : (N₁.row c).ker →L[ℝ] ℂ) (hq : ‖q‖ ≤ K) : ‖star₀ q‖ ≤ K := by
+    apply ContinuousLinearMap.opNorm_le_bound _ nK
+    intro u
+    change ‖Complex.conjCLE (q u)‖ ≤ _
+    rw [show Complex.conjCLE (q u) = conj (q u) from rfl,Complex.norm_conj]
+    exact (q.le_opNorm u).trans (mul_le_mul_of_nonneg_right hq (norm_nonneg _))
+  have first := registered_weighted_frozen_row_fee cols.1 cols.2 A r l nK left right (read A r hr l hl)
+  have second := registered_weighted_frozen_row_fee (fun i => star₀ (cols.1 i)) (fun i => star₀ (cols.2 i))
+    B r l nK (fun i => same _ (left i)) (fun i => same _ (right i)) (read B r hr l hl)
+  change SchwartzMap.seminorm ℝ r l (registeredProfileRow 2 cols.1 cols.2 A +
+    registeredProfileRow 2 (fun i => star₀ (cols.1 i)) (fun i => star₀ (cols.2 i)) B) ≤ _
+  apply (map_add_le_add (SchwartzMap.seminorm ℝ r l) _ _).trans
+  apply (add_le_add first second).trans_eq
+  change C*(D₀*p A)+C*(D₀*p B) = _
+  ring
+
+#print axioms registered_weighted_signed_action_price
+
+private theorem registered_weighted_signed_residual_sum
+    {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (w J : ℕ) (T : ℂ →L[ℝ] ℝ) (r : SchwartzMap X (StrongDual ℝ K))
+    (H : SchwartzMap X (K →L[ℝ] ℂ))
+    {price : ℝ} (bound : ∀ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l H ≤ price) :
+    let read := (ContinuousLinearMap.compL ℝ K ℂ ℝ) T
+    (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w i (r-SchwartzMap.postcompCLM read H)) ≤
+      (∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w i r) + ((J+2:ℕ):ℝ)*(‖T‖*price) := by
+  intro read
+  have op : ‖read‖ ≤ ‖T‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    (fun v => T.opNorm_comp_le v)
+  have constant : ((J+2:ℕ):ℝ)*(‖T‖*price) =
+      ∑ _i ∈ Finset.range (J+2), ‖T‖*price := by
+    rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+  rw [constant,← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro i hi
+  apply (map_sub_le_add (SchwartzMap.seminorm ℝ w i) _ _).trans
+  exact add_le_add le_rfl ((schwartz_seminorm_postcompCLM_le read H w i).trans
+    (mul_le_mul op (bound i hi) (apply_nonneg _ _) (norm_nonneg _)))
+
+
+/-- Choose the extra rectangle before the material rooms. It covers
+every spatial moment through J of both section errors. -/
+theorem registered_primary_section_fee
+    (J : ℕ) (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ)
+    (nn : ∀ k l, 0 ≤ fee k l) :
+    ∃ req : Finset (ℕ × ℕ), ∀
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {radius : ℝ}
+    (rooms : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
+    (part : ReachedGaussianPartition rooms)
+    (trace : ∀ p, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (rooms p) true),
+    ∃ Ksec Kact : ℝ, 0 ≤ Ksec ∧ 0 ≤ Kact ∧
+    ∀ i : ↥part.labels, ∀ j : Fin (rooms i.val).packet.count,
+      ∀ c ∈ closedBall (rooms i.val).center (part.width i.val),
+      ∀ t : nativeRadialBodies (ordinaryBody (owner i.val)) ((rooms i.val).packet.sheet j) ((rooms i.val).packet.arity j),
+      let P := (rooms i.val).packet
+      let N₁ := (rooms i.val).normal
+      let field := P.original j
+      let addr := (c,field.offset c + P.samplingRadius • t.val)
+      let ξ := field.frequency addr
+      let β := field.angular.right addr
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        ξ β (field.angular.left addr)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+      ∀ h₀ η : ℝ, 0 < h₀ → h₀ ≤ 1 → 0 ≤ η →
+      let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * h₀^η)
+      ∀ (A B : SchwartzMap X ℂ) (input : Fin 2 → SchwartzMap X ℂ)
+        (T : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ X)
+        (r₀ s₀ : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+        (a b : SchwartzMap X (StrongDual ℝ X)),
+      (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+        fee k l*(1+ordinaryPrimitiveGramPrice 2 W)*(1+ordinaryPhysicalRowPrice 2 W)^2*(1+gap⁻¹)*
+          ∑ u : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input u)) →
+      T = mixedStressRangeSection N₁.stress (N₁.row c) ξ →
+      let H := P.ordinaryKernelAction j c t 2 A B
+      let er := r₀-SchwartzMap.postcompCLM ((ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM) H
+      let ei := s₀-SchwartzMap.postcompCLM ((ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM) H
+      let invFee := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) T
+      (∀ k l : ℕ,
+        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er) →
+      ∀ w ≤ J,
+      let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l ei) +
+        ∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l er)
+      let size := ∑ u : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input u)
+      let action := Kact*h₀^(-η)*size
+      let direct := (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l s₀) +
+        ∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l r₀
+      invFee ≤ Ksec ∧ (∀ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l H ≤ action) ∧
+      ((∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l a) +
+        (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l b) ≤ sectionFee) ∧
+      sectionFee ≤ |(2:ℝ)|⁻¹ * Ksec * (direct +
+        ((J+2:ℕ):ℝ)*(‖Complex.imCLM‖+‖Complex.reCLM‖)*action) := by
+  classical
+  obtain ⟨out,chooseAct⟩ := registered_weighted_signed_action_price
+    (n:=n) (h:=qFrame) (L:=L) (S:=S) (M:=M) J
+  refine ⟨out.biUnion (fun i => ids i.1 i.2),?_⟩
+  intro site owner radius rooms part trace
+  obtain ⟨Ksec,Kang,ns,ng,uniform⟩ := registered_signed_section_prices (fullBank:=fullBank) (owner:=owner) (site:=site) (radius:=radius) rooms part trace
+  obtain ⟨C,nc,control⟩ := chooseAct (site:=site) (owner:=owner) (tensor:=j₀) (met:=met)
+    (Host:=fun i => momentCore i) (law:=fun i => nativeRadialLaws (ordinaryLaw i))
+    (body:=fun i => nativeRadialBodies (ordinaryBody i)) (rad:=radius) rooms part
+  let charge := 2*∑ z ∈ out, fee z.1 z.2
+  have pos : 0 ≤ charge := mul_nonneg (by norm_num) (Finset.sum_nonneg fun z _ => nn z.1 z.2)
+  refine ⟨Ksec,C*charge*Kang,ns,mul_nonneg (mul_nonneg nc pos) ng,?_⟩
+  intro i j c hc t P N₁ field addr ξ β pair W h₀ η hp small ep gap A B input T r₀ s₀ a b
+    pay sectionEq H er ei invFee paid w hw sectionFee size action direct
+  obtain ⟨sec,spec⟩ := uniform i j c hc t
+  have inv : invFee ≤ Ksec := sec T sectionEq
+  have ang := spec h₀ η hp small ep
+  have bound := CriticalEmbedding.Convergence.registered_signed_schwartz_cap out ids fee nn input A B
+    (mul_nonneg ng (Real.rpow_nonneg hp.le _)) ang (fun k l => by
+      apply (pay k l).trans_eq
+      dsimp only [gap]
+      ring)
+  have kernel (l) (hl : l ∈ Finset.range (J+2)) : SchwartzMap.seminorm ℝ w l H ≤ action := by
+    apply (control i j c hc t A B w hw l hl).trans
+    apply (mul_le_mul_of_nonneg_left bound nc).trans_eq
+    change C*(charge*(Kang*h₀^(-η))*size) = C*charge*Kang*h₀^(-η)*size
+    ring
+  refine ⟨inv,kernel,registered_section_rectangle a b er ei (le_refl invFee) paid w J,?_⟩
+  have im := registered_weighted_signed_residual_sum w J Complex.imCLM s₀ H kernel
+  have re := registered_weighted_signed_residual_sum w J Complex.reCLM r₀ H kernel
+  unfold sectionFee
+  refine mul_le_mul (mul_le_mul_of_nonneg_left inv (by positivity)) ?_
+    (add_nonneg (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)
+      (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)) (by positivity)
+  apply (add_le_add im re).trans_eq
+  unfold direct
+  ring
+
+#print axioms registered_primary_section_fee
+
+/-- The direct section now uses every requested spatial moment. An
+additional N powers are reserved on the preceding annulus. -/
+def registeredPrimaryRequest (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (J : ℕ) : Finset (ℕ × ℕ) :=
+  registeredGainSlots ids J ∪ extra J ∪ Finset.Iic (J,J+1)
+
+def registeredPrimaryOrder (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (N J : ℕ) : ℕ → ℕ
+  | 0 => J
+  | k+1 =>
+    let rect := registeredPrimaryRequest ids extra (registeredPrimaryOrder ids extra N J k)
+    max (rect.sup Prod.fst+N) (rect.sup Prod.snd)
+
+theorem registered_primary_orders (ids : ℕ → ℕ → Finset (ℕ × ℕ))
+    (extra : ℕ → Finset (ℕ × ℕ)) (N J L₀ : ℕ) :
+    let grade := fun i => registeredPrimaryOrder ids extra N J (L₀-i)
+    grade L₀ = J ∧ (∀ i, grade i ≤ grade 0) ∧
+    ∀ i < L₀,
+      let rect := registeredPrimaryRequest ids extra (grade (i+1))
+      rect.sup Prod.fst+N ≤ grade i ∧ rect.sup Prod.snd ≤ grade i ∧
+      grade (i+1)+N ≤ grade i ∧ grade (i+1)+1 ≤ grade i := by
+  intro grade
+  have step (i : ℕ) (hi : i < L₀) :
+      let rect := registeredPrimaryRequest ids extra (grade (i+1))
+      rect.sup Prod.fst+N ≤ grade i ∧ rect.sup Prod.snd ≤ grade i ∧
+      grade (i+1)+N ≤ grade i ∧ grade (i+1)+1 ≤ grade i := by
+    intro rect
+    have eq : grade i = max (rect.sup Prod.fst+N) (rect.sup Prod.snd) := by
+      change registeredPrimaryOrder ids extra N J (L₀-i) = _
+      rw [show L₀-i = L₀-(i+1)+1 from by omega,registeredPrimaryOrder] <;> rfl
+    have mem : (grade (i+1),grade (i+1)+1) ∈ rect :=
+      Finset.mem_union_right _ (Finset.mem_Iic.mpr le_rfl)
+    have one : grade (i+1) ≤ rect.sup Prod.fst := Finset.le_sup (f:=Prod.fst) mem
+    have two : grade (i+1)+1 ≤ rect.sup Prod.snd := Finset.le_sup (f:=Prod.snd) mem
+    omega
+  refine ⟨by simp [grade,registeredPrimaryOrder],?_,step⟩
+  intro i
+  induction i with
+  | zero => exact le_rfl
+  | succ i ih =>
+    by_cases hi : i < L₀
+    · exact (Nat.le_of_succ_le (step i hi).2.2.2).trans ih
+    have eq : grade (i+1) = grade i := by
+      unfold grade
+      rw [show L₀-(i+1) = L₀-i by omega]
+    exact eq.le.trans ih
+
+#print axioms registered_primary_orders
+
+def registeredPrimaryDirect {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (w J : ℕ) (u v : SchwartzMap X (StrongDual ℝ K)) : ℝ :=
+  (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l v) +
+    ∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l u
+
+theorem registered_primary_rect_inputs {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ)) (J : ℕ)
+    (input : Fin 2 → SchwartzMap X ℂ) (u v : SchwartzMap X (StrongDual ℝ K))
+    (A : Fin 2 → ℝ) (B C P : ℝ) :
+    let rect := registeredPrimaryRequest ids extra J
+    let p := schwartzSeminormFamily ℂ X ℂ
+    let q := schwartzSeminormFamily ℝ X (StrongDual ℝ K)
+    (∀ i, (rect.sup p) (input i) ≤ A i * P) → (rect.sup q) u ≤ B*P → (rect.sup q) v ≤ C*P →
+    registeredGainSize input (registeredGainSlots ids J) ≤ (∑ i, A i)*P ∧
+      registeredGainSize input (extra J) ≤ (∑ i, A i)*P ∧
+      ∀ w ≤ J, registeredPrimaryDirect w J u v ≤ ((J+2:ℕ):ℝ)*(C+B)*P := by
+  intro rect p q prices left right
+  have size (s : Finset (ℕ × ℕ)) (hs : s ⊆ rect) :
+      registeredGainSize input s ≤ (∑ i, A i)*P := by
+    have incl : s.sup p ≤ rect.sup p := Finset.sup_mono hs
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum fun i _ => (incl (input i)).trans (prices i)
+  have direct (w : ℕ) (hw : w ≤ J) (f : SchwartzMap X (StrongDual ℝ K)) {«D» : ℝ} (hf : (rect.sup q) f ≤ «D») :
+      (∑ l ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ w l f) ≤ ((J+2:ℕ):ℝ)*«D» := by
+    have bound (l : ℕ) (hl : l ∈ Finset.range (J+2)) : SchwartzMap.seminorm ℝ w l f ≤ «D» := by
+      have mem : (w,l) ∈ rect := Finset.mem_union_right _
+        (Finset.mem_Iic.mpr (show (w,l) ≤ (J,J+1) from ⟨hw,Nat.le_of_lt_succ (Finset.mem_range.mp hl)⟩))
+      exact (Seminorm.le_finset_sup_apply (p:=q) (x:=f) mem).trans hf
+    exact (Finset.sum_le_sum bound).trans_eq (by rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul])
+  refine ⟨size _ (fun _ h => Finset.mem_union_left _ (Finset.mem_union_left _ h)),
+    size _ (fun _ h => Finset.mem_union_left _ (Finset.mem_union_right _ h)),?_⟩
+  intro w hw
+  exact (add_le_add (direct w hw v right) (direct w hw u left)).trans_eq (by ring)
+
+#print axioms registered_primary_rect_inputs
+
 open CriticalEmbedding.NewBatch08
 
 private theorem registered_signed_packet_sum (J : ℕ) (f : SchwartzMap X (StrongDual ℝ X)) :
