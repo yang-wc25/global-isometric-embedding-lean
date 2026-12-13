@@ -595,6 +595,7 @@ private theorem MaterialKernelPatch.compact_chart_metric
     (compactDiagonal g) (stressMetricCLM g (NativeAt x).1)
     (compactDiagonal_mk g (NativeAt x).1) (stressMetricForm_pos g (NativeAt x).1)
 
+include b in
 set_option maxHeartbeats 900000 in
 /-- Choose one compact piece of the original unit shell above a base
 neighborhood of this mark. It contains every unit stress over that
