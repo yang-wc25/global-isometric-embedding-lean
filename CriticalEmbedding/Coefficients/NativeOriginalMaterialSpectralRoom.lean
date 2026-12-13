@@ -4938,6 +4938,7 @@ end FrozenPositiveJetPrices
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 2400000
+set_option quotPrecheck false
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 private local instance compactAngle : CompactSpace Real.Angle := by
@@ -5012,7 +5013,6 @@ section SpectralPatch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → (FourColumnFamily n (ReferenceAmbient n))} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-set_option quotPrecheck false
 local notation:max "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -5037,7 +5037,6 @@ local notation "ParamTime" => ChartParam×ℝ
 local notation "AngularTime" => ℝ×ℝ
 local notation "Pairs" => ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ)
 local notation:max "Enc" c:arg h:arg im:arg => cubicKernelCoordinatesEquiv (MarkCmp c h im).ker
-set_option quotPrecheck true
 local notation:max "Sig" c:arg h:arg im:arg => CubicKernelCoordinates (MarkCmp c h im).ker
 
 /-- The moving mark and the opening read the same stress. Both maps
@@ -5369,14 +5368,12 @@ open CriticalEmbedding.ThirdBatch06
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 attribute [local instance] formAddGroup
 
-set_option quotPrecheck false
 local notation:max "sitePoint" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
 local notation:max "siteForms" P:arg p:arg a:arg => materialCubicHeld ((P).cubicOperator b (sitePoint P p a))
 local notation:max "siteCmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (sitePoint P p a)
   ((P).within_support (materialRawDecode (n := n) p,a) ha) imm
 local notation:max "markedSpace" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-set_option quotPrecheck true
 
 /-- Read the closed spectral bracket at the elected physical stress. The program is
 based at `q`; the time window is centered at the raw parameter of `y`. -/
@@ -5444,7 +5441,6 @@ section SpectralIntervals
 variable {lo hi : ℝ}
 
 section CoordinateChanges
-set_option quotPrecheck false
 
 local notation "SF₁" => SymmetricSquare Model
 local notation "TrS" c => trivializationAt SF₁ (fun x : M => Old x) c
@@ -5658,7 +5654,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
       (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))=dv t (tv ν i t) := by
     rw [spectral_tangent_change h₀ source]
     apply congrArg (dv t)
-    have id₀ := P.gaussian_anchor_tangent (b:=b) w.1 hs (U i w) (L.right j w ν)
+    have id₀ := MaterialKernelPatch.gaussian_anchor_tangent (P:=P) (b:=b) w.1 hs (U i w) (L.right j w ν)
     simpa only [primitive] using id₀
   have chartStress (i : Fin 96) : originalChartTensorEquiv tensor source (Y i)=stress i t := by
     let v := model.symm (U i w)
@@ -6383,7 +6379,9 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
       (P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
         L.u L.right L.left w group) ≤ ‖cubicStructuredReading‖*(cap*cost) := by
-  obtain ⟨source,entry⟩ := L.reached_contraction_error (seed:=seed) (σ:=σ) (strength:=strength)
+  obtain ⟨source,entry⟩ := L.reached_contraction_error
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
@@ -6553,7 +6551,9 @@ theorem FiniteGaussianChartRooms.installed_reached_target
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
     tensor (chart i) center s y hy price valPrice framePrice total hprice hval hframe full a ξ group
     priceAt (place.trans physical)
-  obtain ⟨src,distance⟩ := L.reached_structured_distance (seed:=seed) (σ:=σ) (strength:=strength)
+  obtain ⟨src,distance⟩ := L.reached_structured_distance
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
@@ -6666,16 +6666,15 @@ theorem OriginalPolarSeeds.installed_signed_targets
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
               g imm old sign order κ jets tensor metric coords (chart i) (center i) s y Y₀ := by
   intro valid cores inside η early menus
-  have hwidth := seeds.original_terminal_width (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) tensor b href imm hf hd hflag hsite solved smoothWeight
-    chart charts total η htotal (originalStructuredTolerance_pos hk hgeo)
-  obtain ⟨hratio,last,hlast,small⟩ := hwidth
-  refine ⟨hratio,last,hlast,?_⟩
+  obtain ⟨last,hlast,small⟩ := early.choose_spec.2 rooms.centers rooms.chart
+    (seeds.framePrice href imm chart charts)
+    (fun a _ => (seeds.framePrice_pos href imm chart charts a).le)
+  refine ⟨early.choose_spec.1,last,hlast,?_⟩
   intro s ratio narrow x
   obtain ⟨a,ha,pay⟩ := funded_polar_material_full_jet («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
     (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀)
-    (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
+    (h₇:=h₇) (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
     (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (polarGap:=polarGap)
     (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
@@ -7127,7 +7126,10 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
         L.u L.right L.left (w₀ u ξ) group ∧
       InstalledCubicSuccess j metric coords (fr.comp (C₀ z₀)) des (originalChartTensorEquiv j hx σ₀) sign ∧
       (fr.comp (C₀ z₀)) (originalChartTensorEquiv j hx σ₀)=0 := by
-  have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
+  have ans := L.nominal_core_weak_installed_and_kernel
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=Radii) (baseField:=baseField) (parameter:=parameter) (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
     g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
     labels basis metric positive coords
   exact ⟨ans.1,ans.2.1.forget,ans.2.2⟩
@@ -7167,7 +7169,10 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
         L.u L.right L.left (w₀ u ξ) group ∧
       InstalledCubicSuccess j metric coords (fr.comp (C₀ z₀)) des (originalChartTensorEquiv j hx σ₀) sign := by
-  let h := L.nominal_core_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
+  let h := L.nominal_core_installed_and_kernel
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=Radii) (baseField:=baseField) (parameter:=parameter) (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
     g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
     labels basis metric positive coords
   exact ⟨h.1,h.2.1⟩
@@ -7361,7 +7366,10 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   have pt : sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ (μ u).1.2=pulseMark x t := pulse.symm
   let lift := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv _).symm ξ)
   let σ₀ := (P.nativeStressAtMark b parameter u hp imm lift).val
-  let σᵢ := (P.intrinsicStressAtMark b parameter u hp imm lift).val
+  have ans := L.nominal_core_weak_installed_and_kernel
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=Radii) (baseField:=baseField) (parameter:=parameter) (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
   have readback : σᵢ = σ₀ := P.spectral_stress_agrees b parameter u hp imm lift
   have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
     g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
@@ -7532,7 +7540,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_sampling_fields
   have strong := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order r κ jets total geometry hr hk
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old regular order r κ jets total geometry hr hk
     chart cores compactCores inside menus i geom smooth hf hd hsf hds solved labels metric positive coords
   intro c B A D₁
   refine ⟨strong.1,strong.2.1,strong.2.2.1,strong.2.2.2.1,?_⟩
@@ -7997,7 +8005,7 @@ theorem FiniteGaussianChartRooms.compact_nominal_complete_row_family
     FiniteGaussianChartRooms.nominal_unit_sampling_fields
       (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
       (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-      (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order
+      (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old regular order
       r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
       labels metric positive coords
   have cp : ContDiff ℝ ∞ point := contDiff_fst.comp contDiff_fst
@@ -8087,7 +8095,7 @@ theorem FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     FiniteGaussianChartRooms.nominal_unit_sampling_fields
       (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
       (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-      (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old regular order
+      (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old regular order
       r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
       labels metric positive coords
   have cp : ContDiff ℝ ∞ point := contDiff_fst.comp contDiff_fst
@@ -8099,7 +8107,7 @@ theorem FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
   obtain ⟨family,kFamily,full,contains⟩ := FiniteGaussianChartRooms.compact_nominal_complete_row_family
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords
   obtain ⟨δ₁,hδ,«near»⟩ := compact_energy_kernel_approximation B compact family kFamily full energy energyC
@@ -8151,7 +8159,7 @@ theorem FiniteGaussianChartRooms.nominal_unit_kernel_recovery
   obtain ⟨θ₀,pos₀,all⟩ := FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
   refine ⟨θ₀,pos₀,?_⟩
@@ -8276,7 +8284,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
   have each (i : J) := FiniteGaussianChartRooms.compact_nominal_complete_row_family
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords
   choose family compact full contains using each
@@ -8326,7 +8334,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
   obtain ⟨δ₁,hδ,cap,all⟩:=FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus geom smooth hf hd hsf hds solved
     labels metric positive coords early earlyPos
   exact ⟨δ₁,hδ,cap,all jetOrder⟩
@@ -8357,7 +8365,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_metric_row_jet_window
   obtain ⟨δ₁,hδ,cap,price,hp,pays⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus geom smooth hf hd hsf hds solved
     labels metric positive coords jetOrder early earlyPos
   refine ⟨δ₁,hδ,cap,price,hp,?_⟩
@@ -8392,7 +8400,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
   have each (i : J) := FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
   choose price posPrice applies using each
@@ -8430,7 +8438,7 @@ theorem FiniteGaussianChartRooms.finite_nominal_unit_kernel_recovery
   obtain ⟨δ₁,hδ,all⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
   exact ⟨δ₁,hδ,fun i => (all i).2⟩
@@ -8854,7 +8862,7 @@ theorem FiniteGaussianChartRooms.original_terminal_kernel_recovery
   obtain ⟨δ₁,hδ,all⟩ := FiniteGaussianChartRooms.nominal_unit_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
-    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (seed:=seed) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
   refine ⟨δ₁,hδ,?_⟩
@@ -8875,7 +8883,6 @@ end OriginalNominalPacket
 end ReachedTime
 
 section MeasuredMaterialNodes
-set_option quotPrecheck false
 
 variable {S Y : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
@@ -9726,6 +9733,7 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
     simp only [table]
 
 end ElectedNamedTranspose
+set_option quotPrecheck true
 
 
 #print axioms MaterialKernelPatch.ordinary_signed_square_near
