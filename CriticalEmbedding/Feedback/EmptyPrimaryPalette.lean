@@ -383,8 +383,10 @@ local notation "liveSite" => site.withMaterialPhases phase wave
 local notation "gridRates" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates basis (inverse i))
 local notation "gridDepth" => nativeGridFeedbackDepth n r
 local notation "gridCost" => cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+set_option quotPrecheck false in
 local notation "gridWindow" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
 local notation "gridP" => pricedGridParameters (κ:=Key) (q:=q) j dual basis site.atlas gridWindow r m gridRates cost
+set_option quotPrecheck false in
 local notation "gridCap" => prepaidGridCap (κ:=Key) («ι»:=idx) (q:=q) (M:=M) j dual basis r m gridDepth
   (fun i : Fin 3 ↦ (gridRates i).buffered) gridCost
 
