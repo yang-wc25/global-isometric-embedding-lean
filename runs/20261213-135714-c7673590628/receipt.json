@@ -1,0 +1,66 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-7-1797170234439",
+  "timestamp_utc": "2026-12-13T16:57:33Z",
+  "commit_sha": "1905344f7de12e06eb1bf2e20ec10b37c83e5738",
+  "worker_session": "lean-builder-7",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 39,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMovingSignedFloors"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.movingSignedValue",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.floorAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.floorAt_mono",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.compact_floors",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.movingSignedFloorPatch",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.movingSignedPatch.uniform_floor",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MovingSignedFloorAtlas",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MovingSignedAtlas.uniform_floor",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRegularSignedGroupRotation.moving_signed_floor_atlas_both"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMovingSignedFloors.lean": {
+      "bytes": 29900,
+      "git_blob_sha": "06b47e2a728ac8316a7f468574b8430d40e1da21"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMovingSignedFloors",
+      "exit_code": 124,
+      "duration_sec": 10800.31,
+      "output_bytes": 3255256
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 10827.38
+}
