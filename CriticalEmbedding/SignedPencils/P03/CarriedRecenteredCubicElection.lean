@@ -688,12 +688,17 @@ theorem native_carried_elected_local_priced_cover {Nmin : Fin 2 → ℕ} {Ord Do
       (phase t j - phase y j)/(initial.scale:ℝ),(slow t).2)
     have readings : (fun t => nativeFiniteAccelerationRows z (shifted t)) =
         (fun t => nativeFiniteAccelerationRows z (direct t)) := funext sameRows
-    have equalJet : jet = assemble (fun t => nativeFiniteAccelerationRows z (shifted t)) :=
-      congrArg assemble readings.symm
-    rw [equalJet]
-    obtain ⟨plus,minus,_,_,_,_,hp,hm,sp,sm,_⟩ :=
-      rows i doors source initial (y:Eu n) (chart y) (admissible y) (lifted y) heldJet σ hσ
-    exact ⟨plus,minus,hp,hm,sp,sm⟩
+    -- Transport the existential as a whole. Rewriting inside the two dependent
+    -- stress projections unfolds the complete installed graph.
+    let pairedAt (read : Eu n → OldLine n → Fin 2 → Eu 4) : Prop :=
+      ∃ plus minus : CoordinatedReferenceCubicMarkRows (Y := Eu (d-n)) («IM» := IM n) n
+        P Prod.fst R cutoff ref square shape (assemble read) y,
+        plus.stress = σ ∧ minus.stress = σ ∧ plus.sign = 1 ∧ minus.sign = -1
+    have shiftedPair : pairedAt (fun t => nativeFiniteAccelerationRows z (shifted t)) := by
+      obtain ⟨plus,minus,_,_,_,_,hp,hm,sp,sm,_⟩ :=
+        rows i doors source initial (y:Eu n) (chart y) (admissible y) (lifted y) heldJet σ hσ
+      exact ⟨plus,minus,hp,hm,sp,sm⟩
+    exact (congrArg pairedAt readings).mp shiftedPair
   obtain ⟨dim,count⟩ := carried_native_sampling_dimensions order names hdim hlarge
   have hn : 0 < finrank ℝ (Eu n) := by rw [finrank_euclideanSpace_fin]; exact pos
   exact elect_local_paired_priced_native_cover square stressMetric positive bM dim hn
