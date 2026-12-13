@@ -711,6 +711,16 @@ private def normalSheetFromCover {B X I : Type}
   deck := fun w =>
     normalSheetPullbackFlip S₀ p T e project minus j A inside w (flip w) (move w)
 
+-- The two expansions below are definitionally the read and deck
+-- equations. They avoid forcing reduction of the analytic atlas.
+private abbrev NormalSignedSheet.readLaw {A : Type} [TopologicalSpace A]
+    {flip : A → A} {read : A → ℤ} (D₀ : NormalSignedSheet A flip read) : Prop :=
+  ∀ w, (D₀.sheet w).val = read w
+
+private abbrev NormalSignedSheet.deckLaw {A : Type} [TopologicalSpace A]
+    {flip : A → A} {read : A → ℤ} (D₀ : NormalSignedSheet A flip read) : Prop :=
+  ∀ w, D₀.sheet (flip w) = IntegralOrientationCover.flip (D₀.sheet w)
+
 -- Build the field types in the abstract cover before inserting the energy
 -- spaces. The public constructor still takes all eight original entries.
 private structure NormalOrientationFields where
@@ -953,12 +963,16 @@ local notation "χ" => fullRoomSheet (f := f) (lo := lo) (hi := hi) (code := cod
 
 section
 
-theorem fullRoomSheet_at (i : Idx) (w : X₀ i) :
-    ((χ i) w).val=S.atlas.read (baseIndex i) (π₀ i w) (prim w.val) :=
-  (chartData i).value w
+/-- At every point, the chosen sheet has the signed reading of the pulled-back
+primitive in this chart. The abbreviation expands to the equation for all points. -/
+theorem fullRoomSheet_at (i : Idx) :
+    (chartData i).readLaw :=
+  (chartData i).value
 
-theorem fullRoomSheet_deck (i : Idx) (w : X₀ i) : χ i (τ₀ i w)=IntegralOrientationCover.flip (χ i w) :=
-  (chartData i).deck w
+/-- Pullback negation flips the chosen sheet at every point in the room. -/
+theorem fullRoomSheet_deck (i : Idx) :
+    (chartData i).deckLaw :=
+  (chartData i).deck
 end
 
 -- Compare the moved vertex with a prescribed local class before
