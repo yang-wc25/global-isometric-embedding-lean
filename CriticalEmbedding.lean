@@ -76518,9 +76518,9 @@ theorem RegisteredSplitStage.observed_split_return
 section MixedSlotWindows
 
 variable (shape : Cut → Row → Word)
-local notation "baseAt" => mixedGridWord L (G).labels (G).origin shape
+local notation "baseAt" => ((mixedGridWord L (G).labels (G).origin shape) : Index → Word)
 local notation "maskAt" => (fun a : Index => fun y : X =>
-  (G).partition (cell a) ((site.chart (baseAt a).source).symm y))
+  (G).partition (cell a) ((site.chart ((G).origin (cell a))).symm y))
 local notation "entryAt" => (fun a : Index =>
   (baseAt a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
     ((Q).mask i.castSucc) ((book).2 0) ((book).2 1) ((book).2 2) τ)
@@ -76532,11 +76532,11 @@ both exterior vanishing and the physical return to its partition support.
 The whole velocity pair is purchased with the preselected slot rate. -/
 theorem RegisteredSplitStage.mixed_window_rows
     (blank : ∀ a, many a → (R i.castSucc).words j β basis
-      ({(baseAt a).blank with seed := 1} : Word) (site.chart (baseAt a).source)
+      ({(baseAt a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
       site.G site.slope site.amplitude entryOrder)
     (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
-    (inside : ∀ a, many a → (site.chart (baseAt a).source).symm '' (baseAt a).outerBody ⊆
-      site.window (baseAt a).source)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt a).outerBody ⊆
+      site.window ((G).origin (cell a)))
     (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
     (rows : ∀ a, many a →
       let D₀ := entryAt a
@@ -76591,11 +76591,11 @@ set_option maxHeartbeats 54000000 in
 the singleton slots require an additional choice of observing windows. -/
 theorem RegisteredSplitStage.observed_from_mixed_slots
     (blank : ∀ a, many a → (R i.castSucc).words j β basis
-      ({(baseAt a).blank with seed := 1} : Word) (site.chart (baseAt a).source)
+      ({(baseAt a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
       site.G site.slope site.amplitude entryOrder)
     (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
-    (inside : ∀ a, many a → (site.chart (baseAt a).source).symm '' (baseAt a).outerBody ⊆
-      site.window (baseAt a).source)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt a).outerBody ⊆
+      site.window ((G).origin (cell a)))
     (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
     (rows : ∀ a, many a →
       let D₀ := entryAt a
@@ -78101,9 +78101,9 @@ theorem RegisteredSplitStage.coarse_gaussian_observation
 section MixedGridChargedReturn
 
 variable (shape : Cut → Row → Word)
-local notation "baseAt" => mixedGridWord L (G).labels (G).origin shape
+local notation "baseAt" => ((mixedGridWord L (G).labels (G).origin shape) : Index → Word)
 local notation "maskAt" => (fun a : Index => fun y : X =>
-  (G).partition (cell a) ((site.chart (baseAt a).source).symm y))
+  (G).partition (cell a) ((site.chart ((G).origin (cell a))).symm y))
 local notation "entryAt" => (fun a : Index =>
   (baseAt a).prepaidMaterialCell j L U V Z i.castSucc (maskAt a) (order i.castSucc)
     ((Q).mask i.castSucc) ((book).2 0) ((book).2 1) ((book).2 2) τ)
@@ -78116,11 +78116,11 @@ radius. The extra mean coefficient preserves both the parameters and
 every prior entry of the velocity book. -/
 theorem RegisteredSplitStage.mixed_gaussian_book
     (blank : ∀ a, many a → (R i.castSucc).words j β basis
-      ({(baseAt a).blank with seed := 1} : Word) (site.chart (baseAt a).source)
+      ({(baseAt a).blank with seed := 1} : Word) (site.chart ((G).origin (cell a)))
       site.G site.slope site.amplitude entryOrder)
     (outer : ∀ a, many a → (baseAt a).domain ∩ tsupport (maskAt a) ⊆ (baseAt a).outerBody)
-    (inside : ∀ a, many a → (site.chart (baseAt a).source).symm '' (baseAt a).outerBody ⊆
-      site.window (baseAt a).source)
+    (inside : ∀ a, many a → (site.chart ((G).origin (cell a))).symm '' (baseAt a).outerBody ⊆
+      site.window ((G).origin (cell a)))
     (bands : ∀ a, many a → (baseAt a).exponent = coarse ∨ (baseAt a).exponent = fine)
     (rows : ∀ a, many a →
       let D₀ := entryAt a
