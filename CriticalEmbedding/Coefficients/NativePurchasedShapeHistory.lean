@@ -8,6 +8,7 @@ import CriticalEmbedding.Coefficients.NativeMeasuredTerminalColumns
 import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 import CriticalEmbedding.Coefficients.NativeGaussianFullPencil
 import CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts
+import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
 import CriticalEmbedding.Coefficients.NativeShapeStressCoordinates
 import CriticalEmbedding.Endpoint.NativeAngularGround
@@ -51,6 +52,7 @@ open scoped AtlasParameterInstances
 open Incidence.ActualCopies DirectedMasterFunding Endpoint Endpoint.InvoicePrimitives
 open CriticalEmbedding.NewBatch09 CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 
+attribute [local instance 2000] _root_.finiteInstallationRiemannianTangentNorm
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -653,7 +655,9 @@ theorem OriginalInstalledHeight.measured_embedded_start
     funext (criticalHeightReadout_graph h₇ u height s)
   refine ⟨smooth,closed,margin,?_,correction⟩
   rw [← projected]
-  exact ⟨installed,len.symm ▸ (by omega : 2≤bCount+2)⟩
+  refine ⟨installed,?_⟩
+  rw [len]
+  exact Nat.le_add_left 2 bCount
 
 /-- Original four-part shape estimates, including the registered first
 table and the height certificate in the same terminal history. -/
@@ -934,18 +938,18 @@ theorem measured_terminal_grouped_mark
   intro point mark
   have affine : Continuous (fun v : Model => center+(terminalWidth:ℝ) • v) :=
     continuous_const.add (continuous_const.smul continuous_id)
-  have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp affine.continuousAt
+  have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp' (x := y) affine.continuousAt
   have phasePaid := (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
   have pulseSmooth := incomingPulseMark_smooth innerData historyColumnsₚ initialGraphₚ historyPriorₚ historyValidₚ historyCarryₚ fields.1 phasePaid pulseWidth
   have speedContinuous : Continuous pulseSpeedₚ :=
     pulseSmooth.continuous.subtype_mk (fun x => (pulseSpeedₚ x).property)
   have pulseAt : ContinuousAt (fun v => pulseSpeedₚ (point v)) y :=
-    speedContinuous.continuousAt.comp pointAt
+    speedContinuous.continuousAt.comp' (x := y) pointAt
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (masterSlowMap (fundedTorusAxis n) raw) :=
     masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
   have each k : ContinuousAt (fun v => masterSlowMap (fundedTorusAxis n) raw (point v) k /
       (terminalWidth:ℝ)) y :=
-    (((continuous_apply k).comp slow.continuous).div_const _).continuousAt.comp pointAt
+    (((continuous_apply k).comp slow.continuous).div_const _).continuousAt.comp' (x := y) pointAt
   obtain ⟨seed₀,rep⟩ := nativeClosedAngleMark_onto (mark y)
   obtain ⟨j,sector⟩ := T.covering seed₀
   have inCore : seed₀∈T.core j := interior_subset sector
@@ -4908,7 +4912,7 @@ theorem physical_right_kernel_read {dim : ℕ} (coordinates : (N.row y).ker ≃L
     coordinates.toContinuousLinearMap
   obtain ⟨v,hv⟩ := onto l
   have read (w : K) : N.metric y (w : Fibre) v = inner ℝ (coordinates w) u :=
-    (congrArg (fun s : StrongDual ℝ K => s w) hv).trans (real_inner_comm u (coordinates w))
+    (congrArg (fun s : StrongDual ℝ K => s w) hv).trans (real_inner_comm (coordinates w) u)
   refine ⟨v,?_,read⟩
   intro zero
   have eq := read (coordinates.symm u)
@@ -6069,7 +6073,7 @@ theorem jointPhysicalHaarColumn_signed_tube_before_strength
       t.val hit (raw w hw).1 work b).2.1
     let lifted : L → NativeMarkSource r cell.d × JHost := fun θ => (θ.val,(w,b))
     have liftCont : Continuous lifted := continuous_subtype_val.prodMk continuous_const
-    exact atPoint.comp liftCont.continuousAt
+    exact ContinuousAt.comp' (f := lifted) (x := t) atPoint liftCont.continuousAt
   have ih : Integrable f₁ ν := by
     rw [←integrableOn_univ]
     exact ct.continuousOn.integrableOn_compact isCompact_univ
@@ -6156,7 +6160,8 @@ private theorem compact_joint_haar_column_upper
   have liftCont : Continuous lift :=
     (continuous_const.smul continuous_subtype_val).prodMk continuous_const
   have cf : Continuous (fun t=>fn (lift t)) :=
-    continuous_iff_continuousAt.mpr fun t=>(atShift _ (hLift t)).comp liftCont.continuousAt
+    continuous_iff_continuousAt.mpr fun t =>
+      ContinuousAt.comp' (f := lift) (x := t) (atShift _ (hLift t)) liftCont.continuousAt
   have ih : Integrable (fun t=>fn (lift t)) ν := by
     rw [←integrableOn_univ]
     exact cf.continuousOn.integrableOn_compact isCompact_univ
@@ -7072,7 +7077,7 @@ theorem jointPhysicalHaarColumn_integrable
       t.val within onto bought frame).2.1
     let lifted:L→NativeMarkSource r cell.d × JHost:=fun θ=>(θ.val,(w,frame))
     have liftCont:Continuous lifted:=continuous_subtype_val.prodMk continuous_const
-    exact atPoint.comp liftCont.continuousAt
+    exact ContinuousAt.comp' (f := lifted) (x := t) atPoint liftCont.continuousAt
   rw [←integrableOn_univ]
   exact continuous.continuousOn.integrableOn_compact isCompact_univ
 
@@ -9281,6 +9286,7 @@ end OriginalFrameOscillation
 end SignedPhysicalMeans
 
 end RegisteredMetricUnits
+set_option quotPrecheck true
 
 
 section QuantitativeMaterialPartition
@@ -13201,7 +13207,22 @@ theorem frozen_material_offset_exchange {Z X:Type} {B:Type*}
   have left (a:Z) (b:X):P+I a+J b=(p+a,y+b):=by ext <;> simp [P,I,J]
   have right (a:Z) (b:X):P+J b+I a=(p+a,y+b):=by ext <;> simp [P,I,J]
   have eqn:=material_mixed_slices isOpen_univ f reg.contDiffOn (p:=P) (mem_univ _) I J q k v
-  simp only [left,right,iteratedFDeriv_comp_add_left,add_zero] at eqn
+  let G := fun a : Z => originalOffsetDifferential f k (a,y)
+  let H := fun b : X => iteratedFDeriv ℝ q (fun a : Z => f (a,b)) p v
+  have lf : (fun a : Z => iteratedFDeriv ℝ k (fun b : X => f (P+I a+J b)) 0) =
+      (fun a => G (p+a)) := by
+    funext a
+    simp only [left]
+    simpa only [add_zero] using
+      (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := fun b : X => f (p+a,b)) k y 0)
+  have rf : (fun b : X => iteratedFDeriv ℝ q (fun a : Z => f (P+J b+I a)) 0 v) =
+      (fun b => H (y+b)) := by
+    funext b
+    simp only [right]
+    simpa only [add_zero] using congrArg (fun T : Z [×q]→L[ℝ] B => T v)
+      (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := fun a : Z => f (a,y+b)) q p 0)
+  rw [lf,rf,iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := G) q p 0,
+    iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := H) k y 0,add_zero p,add_zero y] at eqn
   exact eqn.symm
 
 end OriginalMixedDerivativeToolbox
@@ -13299,16 +13320,8 @@ theorem original_mixed_angular_material_jet_price
       iteratedFDeriv ℝ angularOrder (originalMaterialAngularJet raw host z materialOrder) a directions =
         (ContinuousMultilinearMap.apply ℝ (fun _ : Fin angularOrder => Angle) Output directions).
           compContinuousMultilinearMap (iteratedFDeriv ℝ materialOrder section₁ z) := by
-    let first := ContinuousLinearMap.inl ℝ Angle Space
-    let second := ContinuousLinearMap.inr ℝ Angle Space
-    let point : Angle×Space := (a,z)
-    have left (u : Angle) (v : Space) : point+first u+second v=(a+u,z+v) := by
-      ext <;> simp [point,first,second]
-    have right (u : Angle) (v : Space) : point+second v+first u=(a+u,z+v) := by
-      ext <;> simp [point,first,second]
-    have commute := material_mixed_slices isOpen_univ swapped regSwapped.contDiffOn
-      (p:=point) (mem_univ _) first second angularOrder materialOrder directions
-    simp only [left,right,iteratedFDeriv_comp_add_left,add_zero] at commute
+    have commute := (frozen_material_offset_exchange swapped regSwapped
+      a z angularOrder materialOrder directions).symm
     let evaluation := ContinuousMultilinearMap.apply ℝ
       (fun _ : Fin angularOrder => Angle) Output directions
     change iteratedFDeriv ℝ angularOrder (originalMaterialAngularJet raw host z materialOrder) a directions =
