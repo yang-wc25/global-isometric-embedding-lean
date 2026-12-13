@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-49120903744",
+  "timestamp_utc": "2026-12-13T14:25:50Z",
+  "commit_sha": "2bd184f99aec2589bc63e48fdc4eb558713223fd",
+  "worker_session": "gh-actions-49120903744",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 114,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.Smoothing.MixedDerivativeTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ground_composite_jet_on",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ground_composite_jet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.spatial_nested_derivative_norm",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_mixed_slices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalOffsetDifferential_formula",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalOffsetDifferential_regular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalOffsetDifferential_bound",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.frozen_material_offset_exchange"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/Smoothing/MixedDerivativeTransport.lean": {
+      "bytes": 17472,
+      "git_blob_sha": "70f7351fc393e9858a809bc97e81344205d16009"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 667,
+      "git_blob_sha": "926d2a41b0aded3d7dda2b3b4e32a24cb625acb7"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 23.57,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.Smoothing.MixedDerivativeTransport",
+      "exit_code": 0,
+      "duration_sec": 18.18,
+      "output_bytes": 1417605
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.54,
+      "output_bytes": 6551
+    }
+  ]
+}
