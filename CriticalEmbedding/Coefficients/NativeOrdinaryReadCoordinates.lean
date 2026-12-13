@@ -571,9 +571,9 @@ no extra quantifier over an independently chosen material tuple. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_nearby_compression
     {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
     {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f t)} {onto : Surjective (AtCompression q a ha imm)}
+    {τ : (AtCompression q a ha imm).ker} {sign : ℝ} {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
     {F : RegularSignedGroupFamily (X := Cov) (E := Fin (n-1) → ℝ) (J := Label)
       (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign plane
-    {F : RegularSignedGroupFamily (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign plane
       (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n}
     (L : P.RawSignedProgram b q a ha imm F)
     (w : ChartParam×CubicKernelCoordinates (AtCompression q a ha imm).ker) (hw : w∈L.region) :
