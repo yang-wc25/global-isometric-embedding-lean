@@ -77473,7 +77473,7 @@ theorem registered_split_observer_reserve (t : Fin 2) (fee : ForcingSeedRate) :
     · intro a
       fin_cases a <;> fin_cases t <;> rfl
   · intro a ha
-    fin_cases t <;> fin_cases a <;> first | rfl | omega
+    fin_cases t <;> fin_cases a <;> first | rfl | (exfalso; revert ha; decide)
   · intro enough W o N v prior z available
     obtain ⟨O,prices,op,hit,target,rows,charge⟩ := available
     refine ⟨O,prices,op,hit,target,rows,charge.nonneg,charge.bound.trans ?_⟩
@@ -79038,6 +79038,56 @@ theorem registered_sequential_split_loss (fixed : Fin 2 → ℝ≥0) :
       (same (1 : Fin 2).succ).2
 
 #print axioms registered_sequential_split_loss
+
+/-- Keep the coefficients of the actual updated velocity book at the
+fourth observer. This avoids requiring the reverse of a fee increase. -/
+def registeredSplitExitPrices (prices : NativeGridSeedCosts) (fixed : Fin 2 → ℝ≥0) :
+    Fin 2 → ForcingSeedRate :=
+  let table := fun K => prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis m d R K (nativeGridCountRate «ι» n)
+  let fee := registeredSequentialSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+    j β basis r m rawRates rawCost prices fixed
+  let extra := ((fee 0).coefficient:ℝ) - ((table prices).2 1).coefficient
+  let updated := prices.registeredSplitReserve 0 extra.toNNReal
+  let increase := ((fee 1).coefficient:ℝ) - ((table updated).2 2).coefficient
+  let finalCost := updated.registeredSplitReserve 1 increase.toNNReal
+  fun t => if t = 0 then (table updated).2 1 else (table finalCost).2 2
+
+set_option maxHeartbeats 20000000 in
+theorem registered_split_exit_prices (fixed : Fin 2 → ℝ≥0) :
+    let table := fun K : NativeGridSeedCosts => prepaidGridBook (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis m d R (K.physicalAtlasPrices site.atlas site.window site.closed site.inside r m)
+      (nativeGridCountRate «ι» n)
+    let amounts := registeredSplitExitPrices (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rawRates rawCost Q fixed
+    let extra := (((coarseFees fixed 0).coefficient:ℝ)-(((book).2 1).coefficient:ℝ)).toNNReal
+    let updated := rawCost.registeredSplitReserve 0 extra
+    let bought := updated.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+    let fee := registeredCoarseSplitPrice (κ:=κ) («ι»:=«ι») (q:=q) (M:=M)
+      j β basis r m rawRates updated bought fixed 1
+    let increment := ((fee.coefficient:ℝ)-(((table updated).2 2).coefficient:ℝ)).toNNReal
+    let finalCost := updated.registeredSplitReserve 1 increment
+    amounts 0 = (table updated).2 1 ∧ amounts 1 = (table finalCost).2 2 ∧
+    ∀ t : Fin 2, (amounts t).loss ≤ ((book).2 t.succ).loss := by
+  intro table amounts extra updated bought fee increment finalCost
+  have equal (K : NativeGridSeedCosts)
+      (means : ∀ a, (K.mean a).loss = (rawCost.mean a).loss)
+      (count : K.primaryCount = rawCost.primaryCount)
+      (primary : K.primary = rawCost.primary) (a : Fin 3) :
+      ((table K).2 a).loss = ((book).2 a).loss := by
+    let priced := K.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+    exact (Coefficients.FlagStarRows.SmallPaths.original_prepaid_grid_book_losses
+      (Key₁:=κ) (Atlas₁:=«ι») (codim₁:=q) (Manifold₁:=M) j β basis m d R R
+      priced Q (nativeGridCountRate «ι» n) (nativeGridCountRate «ι» n)
+      (fun _ => rfl) (congrArg ForcingSeedRate.loss primary)
+      (congrArg ForcingSeedRate.loss count) means a).2
+  refine ⟨rfl,rfl,?_⟩
+  intro t
+  fin_cases t
+  · exact (equal updated (fun a => by fin_cases a <;> rfl) rfl rfl 1).le
+  · exact (equal finalCost (fun a => by fin_cases a <;> rfl) rfl rfl 2).le
+
+#print axioms registered_split_exit_prices
 end SequentialReturn
 
 
