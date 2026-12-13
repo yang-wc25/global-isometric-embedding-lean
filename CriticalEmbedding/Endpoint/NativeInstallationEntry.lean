@@ -51,6 +51,42 @@ private def entryRight {a d N : ℕ} (h : a+d=N) : Eu N →L[ℝ] Eu d :=
 private def entryLeft {a d N : ℕ} (h : a+d=N) : Eu N →L[ℝ] Eu a :=
   (ContinuousLinearMap.fst ℝ (Eu a) (Eu d)).comp (entryJoin h).symm.toContinuousLinearMap
 
+private theorem entryLeft_read {a d N : ℕ} (h : a+d=N) (p : Eu a × Eu d) :
+    entryLeft h (entryJoin h p)=p.1 :=
+  congrArg Prod.fst ((entryJoin h).symm_apply_apply p)
+
+private theorem entryRight_read {a d N : ℕ} (h : a+d=N) (p : Eu a × Eu d) :
+    entryRight h (entryJoin h p)=p.2 :=
+  congrArg Prod.snd ((entryJoin h).symm_apply_apply p)
+
+private theorem entryLeft_le {a d N : ℕ} (h : a+d=N) (z : Eu N) :
+    ‖entryLeft h z‖≤‖z‖ := by
+  obtain ⟨p,rfl⟩ := (entryJoin h).surjective z
+  rw [entryLeft_read]
+  change ‖p.1‖≤‖nativeEntryBlocks h (WithLp.toLp 2 p)‖
+  rw [LinearIsometryEquiv.norm_map]
+  exact WithLp.norm_fst_le (Eu d) (WithLp.toLp 2 p)
+
+private theorem entryRight_le {a d N : ℕ} (h : a+d=N) (z : Eu N) :
+    ‖entryRight h z‖≤‖z‖ := by
+  obtain ⟨p,rfl⟩ := (entryJoin h).surjective z
+  rw [entryRight_read]
+  change ‖p.2‖≤‖nativeEntryBlocks h (WithLp.toLp 2 p)‖
+  rw [LinearIsometryEquiv.norm_map]
+  exact WithLp.norm_snd_le (Eu a) (WithLp.toLp 2 p)
+
+private theorem entryRight_graph {a d N : ℕ} {M : Type*} (h : a+d=N) (δ : ℝ)
+    (u : M → Eu a) (b : M → Eu d) (x : M) :
+    entryRight h (initialHeightGraph h δ u b x)=δ • b x := by
+  change entryRight h (entryJoin h (u x,0) + entryJoin h (δ • (0,b x))) = _
+  rw [map_add, entryRight_read, entryRight_read]
+  change (0 : Eu d)+δ • b x = _
+  exact zero_add _
+
+private theorem entryLeft_pad {d q : ℕ} {M : Type*} (hd : d ≤ q) (b : M → Eu d) (x : M) :
+    entryLeft (Nat.add_sub_of_le hd) (padHeight hd b x)=b x :=
+  entryLeft_read (Nat.add_sub_of_le hd) (b x,0)
+
 /-- Read the vertical block and discard only its padding. -/
 def nativeInstalledHeightProjection (n : ℕ) (hn : 7≤n) : Eu (criticalDim n) →L[ℝ] Eu (2*n+1) :=
   (entryLeft (Nat.add_sub_of_le (Reference.Phase1Check.reference_inventory n hn).2.2.1)).comp
@@ -58,41 +94,20 @@ def nativeInstalledHeightProjection (n : ℕ) (hn : 7≤n) : Eu (criticalDim n) 
 
 theorem nativeInstalledHeightProjection_contraction (n : ℕ) (hn : 7≤n) :
     ‖nativeInstalledHeightProjection n hn‖≤1 := by
-  let h := (Reference.Phase1Check.reference_inventory n hn).1
-  let h' := Nat.add_sub_of_le (Reference.Phase1Check.reference_inventory n hn).2.2.1
-  have snd (z) : ‖entryRight h z‖≤‖z‖ := by
-    obtain ⟨p,rfl⟩ := (entryJoin h).surjective z
-    simp only [entryRight,ContinuousLinearMap.comp_apply,ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.symm_apply_apply,ContinuousLinearMap.snd_apply]
-    change ‖p.2‖≤‖nativeEntryBlocks h (WithLp.toLp 2 p)‖
-    rw [LinearIsometryEquiv.norm_map]
-    exact WithLp.norm_snd_le _ _
-  have fst (z) : ‖entryLeft h' z‖≤‖z‖ := by
-    obtain ⟨p,rfl⟩ := (entryJoin h').surjective z
-    simp only [entryLeft,ContinuousLinearMap.comp_apply,ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.symm_apply_apply,ContinuousLinearMap.fst_apply]
-    change ‖p.1‖≤‖nativeEntryBlocks h' (WithLp.toLp 2 p)‖
-    rw [LinearIsometryEquiv.norm_map]
-    exact WithLp.norm_fst_le _ _
-  exact ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by
-    simpa only [one_mul] using (fst (entryRight h z)).trans (snd z))
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro z
+  rw [one_mul, nativeInstalledHeightProjection, ContinuousLinearMap.comp_apply]
+  exact (entryLeft_le _ _).trans (entryRight_le _ _)
 
 theorem nativeInstalledHeightProjection_initial {n : ℕ} (hn : 7≤n) {M : Type*}
     (δ : ℝ) (u : M → Eu (2*n-1)) (b : M → Eu (2*n+1)) (x : M) :
     nativeInstalledHeightProjection n hn (initialCriticalGraph hn δ u b x)=δ • b x := by
-  let h := (Reference.Phase1Check.reference_inventory n hn).1
-  let h' := Nat.add_sub_of_le (Reference.Phase1Check.reference_inventory n hn).2.2.1
-  let padded := entryJoin h' (b x,0)
-  change entryLeft h' (entryRight h (entryJoin h (u x,0)+entryJoin h (δ • (0,padded))))=δ • b x
-  rw [← map_add]
-  have right (z : Eu (2*n-1) × Eu ((n-2)*(n-1)/2)) :
-      entryRight h (entryJoin h z)=z.2 := congrArg Prod.snd ((entryJoin h).symm_apply_apply z)
-  have left (z : Eu (2*n+1) × Eu (((n-2)*(n-1)/2)-(2*n+1))) :
-      entryLeft h' (entryJoin h' z)=z.1 := congrArg Prod.fst ((entryJoin h').symm_apply_apply z)
-  rw [right]
-  change entryLeft h' (0+δ • padded)=δ • b x
-  rw [zero_add,map_smul,left]
-
+  let hd := (Reference.Phase1Check.reference_inventory n hn).2.2.1
+  rw [nativeInstalledHeightProjection, ContinuousLinearMap.comp_apply]
+  have h := entryRight_graph (Reference.Phase1Check.reference_inventory n hn).1 δ u (padHeight hd b) x
+  exact (congrArg (entryLeft (Nat.add_sub_of_le hd)) h).trans
+    ((map_smul (entryLeft (Nat.add_sub_of_le hd)) δ (padHeight hd b x)).trans
+      (congrArg (fun y => δ • y) (entryLeft_pad hd b x)))
 
 end VerticalReadout
 
@@ -134,8 +149,8 @@ private theorem projected_relative_step (g : Reference.Draft.Metric n M)
   intro v
   rw [norm_tangentSpace_vectorSpace]
   change ‖mvfderiv (IM n) (P ∘ (G-F)) x v‖≤_
-  rw [mvfderiv_linear_postcomp P ((hG.sub hF).mdifferentiableAt (by simp)),restore]
-  rw [mvfderiv_sub ((hG.sub hI).mdifferentiableAt (by simp)) ((hF.sub hI).mdifferentiableAt (by simp))]
+  rw [Reference.mvfderiv_linear_postcomp (u:=G-F) (x:=x) P (((hG.sub hF) x).mdifferentiableAt (by simp)),restore]
+  rw [mvfderiv_sub (((hG.sub hI) x).mdifferentiableAt (by simp)) (((hF.sub hI) x).mdifferentiableAt (by simp))]
   change ‖P (mvfderiv (IM n) (G-initial) x v-mvfderiv (IM n) (F-initial) x v)‖≤_
   exact (P.le_opNorm _).trans ((mul_le_of_le_one_left (norm_nonneg _) normP).trans
     ((norm_sub_le _ _).trans ((add_le_add (raw _ (g' x) v) (raw _ (f x) v)).trans_eq (by ring))))
@@ -175,7 +190,9 @@ theorem native_finite_installation_of_prefixes (g : Reference.Draft.Metric n M)
       apply d.trans ((mul_le_of_le_one_left (norm_nonneg _) normP).trans ?_)
       rw [show F (j+1) x-F j x=(F (j+1) x-raw x)-(F j x-raw x) by abel]
       exact (norm_sub_le _ _).trans ((add_le_add (val (j+1) (by omega) x) (val j hj.le x)).trans_eq (by ring))
-    derivativeBudget := by simpa [fee] using payD
+    derivativeBudget := by
+      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      exact payD
     valueBudget := by simpa using payV }
   exact ⟨I,rfl,rfl,rfl⟩
 
