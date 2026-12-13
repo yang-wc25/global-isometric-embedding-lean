@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeInnerDebitPrices
-import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulseGeometry
 import CriticalEmbedding.Coefficients.NativeElectedTerminalReceipt
 import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
 import CriticalEmbedding.Endpoint.NativePaymentValidity
