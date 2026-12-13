@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeWeakOutputTransport
 import CriticalEmbedding.Coefficients.NativeInstalledCubicRows
 import CriticalEmbedding.Coefficients.NativeGaussianFullPencil
 import CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer
@@ -268,95 +269,6 @@ theorem MaterialKernelPatch.RawSignedProgram.installed_rows_at_core_of_jet_dista
       (originalChartTensorEquiv j chart (nat τ₁).val) sign (change u) (fun i => change (right i)) left₁ :=
     ⟨surj,dim,sgn,right_null,left_null,ind_r,ind_l,norm,minor.1,v,minor.2⟩
   exact (funext tensor_eq) ▸ concrete
-
-private def weakDualOfCoefficients {r : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-    (frame : CriticalEmbedding.E r≃ₗᵢ[ℝ] W) : (Fin r→ℝ) →ₗ[ℝ] Module.Dual ℝ W :=
-  ∑ i : Fin r,(LinearMap.proj i).smulRight
-    (innerSL ℝ (frame ((EuclideanSpace.basisFun (Fin r) ℝ) i))).toLinearMap
-
-theorem weakNormalCovector_from_native {h p r : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-    (names : Fin h≃Fin p⊕(Unit⊕Fin r)) (frame : CriticalEmbedding.E r≃ₗᵢ[ℝ] W)
-    (row : StrongDual ℝ (CriticalEmbedding.E h)) :
-    weakDualOfCoefficients frame (nativeWeakOutputRead names row)=weakNormalCovector names frame
-      (fun i => row ((EuclideanSpace.basisFun (Fin h) ℝ) i)) := by
-  simp only [weakDualOfCoefficients,LinearMap.sum_apply,LinearMap.smulRight_apply,LinearMap.proj_apply] <;> rfl
-
-/-- The mixed coefficient of a true right vector restricts on the named
-weak block to its original physical covector. Both identifications use
-the same full packet on every stress tensor. -/
-theorem MaterialKernelPatch.gaussian_metric_weak_read
-    (P : Patch ord radius B μ)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
-    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
-    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (sur : Surjective (Cmp P p x hx imm))
-    (gonto : Surjective (Hold (sprayMark ord (μ x))))
-    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-
-    (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
-    (positive : ∀ A : Fibre,A≠0 → 0<metric A A) {c : M} (chart : (μ x).1.1∈(extChartAt IM c).source)
-    (u : Cov) (v : rightAt (Forms P (S P p x)) (Cmp P p x hx imm) u) :
-    let hs := P.within_support (materialRawDecode p,x) hx
-    let change := (P.cotangentReindex (S P p x) hs).trans (originalChartCotangentEquiv chart)
-    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B (μ x) names frame p
-    let shape := chartNamedShape j chart packet.toLinearMap
-    let e := fun i => metricRowCoefficient metric shape (mixedStressCovector j (change u) (change v.val))
-      ((EuclideanSpace.basisFun (Fin h) ℝ) i)
-    e=P.gaussianNormalRead p x hx names frame u v.val ∧
-      weakNormalCovector names frame e=P.physicalWeakReading b p (S P p x) hs imm sur u v := by
-  intro hs change packet shape e
-  have tables := P.gaussian_full_shape_tables b width spray p x hx imm sur gonto names frame j metric positive
-    chart u v.val v.property (fun _ => 0) b 0
-  have named : e=P.gaussianNormalRead p x hx names frame u v.val := by
-    funext i
-    change metricRowCoefficient metric shape (mixedStressCovector j (change u) (change v.val))
-      ((EuclideanSpace.basisFun (Fin _) ℝ) i)=_
-    rw [tables.2.1]
-    simp [chartOutputCovector_apply,EuclideanSpace.basisFun_apply,PiLp.single_apply]
-  obtain ⟨e',⟨rep,correct⟩,_⟩ := P.signed_weak_vector b width p (S P p x) hs imm sur gonto spray names frame u v
-  have rep' (Q : Old (μ x).1.1) :
-      ∑ i,e' i*(packet Q) i=originalPolarRow (μ x).1.1
-        (P.cotangentReindex (S P p x) hs u) (P.cotangentReindex (S P p x) hs v.val) Q := by
-    simpa only [packet,gaussianValuePacket,
-      materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep Q
-  have equal := P.gaussianNormalRead_unique b width spray p x hx imm sur gonto names frame u v.val e' rep'
-  exact ⟨named,(congrArg (weakNormalCovector names frame) (named.trans equal)).trans correct⟩
-
-variable {b} in
-/-- The high group keeps its appointed pair of independent weak duals
-when represented by P04's metric row on the complete terminal output. -/
-theorem MaterialKernelPatch.RawSignedProgram.high_named_weak_independent
-    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (within : w∈L.region)
-    (hp : w.1∈P.rawSource) (group : Groups)
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) ord radius B)
-    (gonto : Surjective (Hold (Mark w))) {h r : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
-    (frame : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
-
-    (j : Fibre≃ₗ[ℝ] SymmetricSquare Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
-    (positive : ∀ A : Fibre,A≠0 → 0<metric A A) {c : M} (chart : (μ w.1.2).1.1∈(extChartAt IM c).source) :
-    let hs := P.within_support (materialRawDecode w.1.1,w.1.2) hp
-    let change := (P.cotangentReindex (At w) hs).trans (originalChartCotangentEquiv chart)
-    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord) radius B (μ w.1.2) names frame w.1.1
-    let shape := chartNamedShape j chart packet.toLinearMap
-    LinearIndependent ℝ (fun i : Fin 2 => nativeWeakOutputRead names
-      (metricRowCoefficient metric shape (mixedStressCovector j (change (L.u group w)) (change (L.right group w i))))) := by
-  intro hs change packet shape
-  obtain ⟨_,_,_,_,_,sur,member,hi,_⟩ := L.physical w within
-  let v := fun i : Fin 2 => (⟨L.right group w i,member group i⟩ : rightAt (Forms P (At w)) (CmpAt w hp) (L.u group w))
-  let weak := fun i : Fin 2 => P.physicalWeakReading b w.1.1 (At w) hs imm sur (L.u group w) (v i)
-  have independent : LinearIndependent ℝ weak :=
-    hi.comp (fun i : Fin 2 => (group,i)) (fun _ _ h => congrArg Prod.snd h)
-  have eq (i : Fin 2) := (P.gaussian_metric_weak_read b width spray w.1.1 w.1.2 hp imm sur gonto names frame j metric
-    positive chart (L.u group w) (v i)).2
-  let cov := fun i => metricRowCoefficient metric shape
-    (mixedStressCovector j (change (L.u group w)) (change (L.right group w i)))
-  have ident : (weakDualOfCoefficients frame) ∘ (fun i => nativeWeakOutputRead names (cov i))=weak := by
-    funext i
-    exact (weakNormalCovector_from_native names frame (cov i)).trans (eq i)
-  apply LinearIndependent.of_comp (weakDualOfCoefficients frame)
-  rwa [ident]
-
 
 variable {b} in
 /-- Membership in the previously purchased structured ball suffices on
