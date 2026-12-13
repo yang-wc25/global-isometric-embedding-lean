@@ -787,7 +787,7 @@ theorem ReachedGaussianPartition.registered_tangential_comparison [DecidableEq L
     (R i.val).RegisteredBilledVisits loc.1 ((atoms i l).point j) c w ℓ source guard U V₁ grade bill J positionPrice →
     E₀.RegisteredTangentialComparison R order p scalar step atoms par band prim i l j source U V₁ := by
   intro loc₀ c₀ w₀ billed bought
-  obtain ⟨χ,A,B,a,b,F₁,H₁,eu,ev,zero,draw,_,_,_,plateau,_,prices,positions,reps⟩ := bought
+  obtain ⟨χ,A,B,a,b,F₁,H₁,eu,ev,zero,draw,_,_,_,plateau,_,prices,positions,_,reps⟩ := bought
   subst U
   subst V₁
   unfold ReachedGaussianPartition.RegisteredTangentialComparison

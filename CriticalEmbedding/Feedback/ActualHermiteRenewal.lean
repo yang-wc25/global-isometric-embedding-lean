@@ -688,7 +688,10 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                               let d₁ := registeredPrimaryWidth d₀
                               fun p => fineProfile stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage) p*site.amplitude^(-par.η)*((d₁:ℝ)^3*vals p.val)
                             let receipt := fun (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
-                                (θ : (R i.val).packet.commonBody) (F H : M → (CriticalEmbedding.E (criticalDim n))) =>
+                                (θ : (R i.val).packet.commonBody)
+                                (raw₀ : GlobalSamplingPrimary (R i.val).packet.commonBody n M) =>
+                              let F := raw₀.realPosition θ
+                              let H := raw₀.imagPosition θ
                               let D := {q : (↥cuts) // live i l θ q}
                               let loc := index i l
                               let a := loc.1
@@ -703,6 +706,15 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                                 (fun _ : Unit => fun x => ξ (x-c)) (fun _ : Unit => (clock:ℝ)^2)
                               ∃ (guard : D → Set X) (U V : D → M → (CriticalEmbedding.E (criticalDim n))),
                                 F = ∑ q, U q ∧ H = ∑ q, V q ∧
+                                (∀ j, (atoms i l).point j = θ →
+                                  let sources := fun q : D =>
+                                    let b := G.origin q.val
+                                    let mask := physicalGridMask site.atlas site.center site.scale o baseWidth b (idx q.val)
+                                    ob.target.indicator (mask ∘ (ob.symm : X → M))
+                                  E₀.RegisteredVisitFiber R order (p stage) scalar step atoms par band prim
+                                    i l j L₀ order₁ positionPrice visitBill
+                                    (min (registeredClosedMultiplicity n (Fintype.card (↥data.indices))) count)
+                                    raw₀ sources guard U V) ∧
                                 ∀ q : D,
                                   let b := G.origin q.val
                                   let mask := physicalGridMask site.atlas site.center site.scale o baseWidth b (idx q.val)
@@ -731,7 +743,7 @@ abbrev RegisteredRadialData.RenewedHermiteGrid
                             ∃ raw : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
                                 GlobalSamplingPrimary ((R i.val).packet.commonBody) n M,
                               (∀ i l, ∀ θ ∈ range (atoms i l).point,
-                                receipt i l θ ((raw i l).realPosition θ) ((raw i l).imagPosition θ)) ∧
+                                receipt i l θ (raw i l)) ∧
                               let nextGrid := fun i l => (raw i l).reweight (fun _ => jac*strength i l)
                               let frozen := fun i => E₀.chargedGridPrimary R order (p stage) scalar par band i d₀ step
                               let A := fun j : E₀.registeredSheetIndex R step =>
@@ -1391,7 +1403,21 @@ theorem RegisteredRadialData.renewed_hermite_grid
     refine ⟨visitCharge,raw,?_,?_⟩
     · intro i l θ hθ
       obtain ⟨guard,U₁,V₁,eu,ev,cells⟩ := paidRaw i l θ hθ
-      refine ⟨guard,U₁,V₁,eu,ev,?_⟩
+      refine ⟨guard,U₁,V₁,eu,ev,?_,?_⟩
+      · intro j same sources
+        subst θ
+        refine E₀.registered_visit_fiber R order (p stage) scalar step atoms par band prim
+          i l j L₀ order₁ positionPrice visitBill (raw i l) (phase:=phase₁) (wave:=wave₁)
+          G cover roomsPaid (C₀:=C₀) (β₀:=par.β) (η₀:=par.η) amount loss motion.2.1
+          origins baseWidth idx distinct (live i l ((atoms i l).point j)) count sources guard U₁ V₁ eu ev ?_
+        intro t
+        obtain ⟨active,contrib,visits,_,_⟩ := cells t
+        obtain ⟨h,_,used,where₀,_⟩ := t.property
+        refine ⟨active,contrib,⟨used,where₀⟩,?_⟩
+        exact E₀.registered_guarded_symbol R order (p stage) scalar step atoms par band prim F masked
+          i l j L₀ order₁ positionPrice (sources t) (U₁ t) (V₁ t) visitOrder visitBill (guard t)
+          (positionNN stage (rowCost stage) (inverseCost stage) (slow stage) (joint stage) (integralPrice stage))
+          (immersion i.val) visitCharge visits
       intro t b mask source
       obtain ⟨active,contrib,visits,home,clock⟩ := cells t
       refine ⟨active,contrib,visits.forget,visits,?_,home,clock⟩

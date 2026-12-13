@@ -460,6 +460,510 @@ theorem registered_center_drift_price (site : MixedPhysicalSite (ℕ⊕ℕ) L n 
 #print axioms registered_center_drift_price
 end RegisteredCenterDrift
 
+section RegisteredPackedVelocity
+open Endpoint.PrimaryGaussianTransport IsManifold GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
+open Filter
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+set_option maxHeartbeats 47000000
+set_option maxRecDepth 36000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Sum before differentiating or taking any products. Every visit
+after the first remains in the same remainder as its own first tail. -/
+theorem registered_pack_fiber {D : Type*} [Fintype D]
+    (ob : OpenPartialHomeomorph M X) (Ω : Set X)
+    (F U : D → M → Y) (χ : D → X → ℝ) (T R : D → X → Y)
+    (amp : ℝ) (P : X → Y)
+    (first : ∀ q, ∀ x ∈ Ω, U q (ob.symm x) = χ q x • P x + T q x)
+    (later : ∀ q, R q = fun x => amp • (F q (ob.symm x) - U q (ob.symm x))) :
+    let mask := fun x => ∑ q, χ q x
+    let full := amp • (∑ q, F q)
+    let main := fun x => amp • (mask x • P x)
+    let error := full ∘ (ob.symm : X → M) - main
+    let tail := fun x => amp • (∑ q, T q x) + ∑ q, R q x
+    EqOn error tail Ω ∧
+      ∀ x, Ω ∈ 𝓝 x → fderiv ℝ error x = fderiv ℝ tail x := by
+  intro mask full main error tail
+  have same : EqOn error tail Ω := by
+    intro x hx
+    change amp • ((∑ q, F q) (ob.symm x)) - amp • ((∑ q, χ q x) • P x) =
+      amp • (∑ q, T q x) + ∑ q, R q x
+    rw [Finset.sum_apply,Finset.sum_smul,
+      Finset.smul_sum,Finset.smul_sum,Finset.smul_sum,
+      ← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl ?_
+    intro q _
+    rw [later,first q x hx]
+    module
+  exact ⟨same,fun x hx => (same.eventuallyEq_of_mem hx).fderiv_eq⟩
+
+#print axioms registered_pack_fiber
+
+def registeredPackSize (P : RegisteredClockPair n) : ℝ := max ‖P.1‖ ‖P.2‖
+
+private theorem registered_pack_product {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a b : X →L[ℝ] V) :
+    ‖CriticalEmbedding.NewBatch09.orderedGram a b‖ ≤ ‖a‖*‖b‖ :=
+  ((CriticalEmbedding.NewBatch09.orderedGram (X:=X) (H:=V)).le_opNorm₂ a b).trans
+    (mul_le_mul_of_nonneg_right (mul_le_of_le_one_left (norm_nonneg a)
+      CriticalEmbedding.NewBatch09.norm_orderedGram_le_one) (norm_nonneg b))
+
+private theorem registered_pack_clock (P Q : RegisteredClockPair n) :
+    ‖registeredClockForm P Q‖ ≤ registeredPackSize P * registeredPackSize Q := by
+  have pp := mul_le_mul (le_max_left ‖P.1‖ ‖P.2‖) (le_max_left ‖Q.1‖ ‖Q.2‖)
+    (norm_nonneg Q.1) ((norm_nonneg P.1).trans (le_max_left _ _))
+  have qq := mul_le_mul (le_max_right ‖P.1‖ ‖P.2‖) (le_max_right ‖Q.1‖ ‖Q.2‖)
+    (norm_nonneg Q.2) ((norm_nonneg P.2).trans (le_max_right _ _))
+  unfold registeredClockForm registeredPackSize
+  rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ) < 1/2)]
+  exact (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add
+    ((registered_pack_product P.1 Q.1).trans pp) ((registered_pack_product P.2 Q.2).trans qq)))
+    (by norm_num : (0:ℝ) ≤ 1/2)).trans_eq (by ring)
+
+/-- Both mixed products and the quadratic remainder of one actual field. -/
+def registeredPackDrift (P T : RegisteredClockPair n) : ChartForm X :=
+  registeredClockForm P T + registeredClockForm T P + registeredClockForm T T
+
+private theorem registered_pack_square (P T : RegisteredClockPair n) :
+    registeredClockForm (P+T) (P+T) = registeredClockForm P P + registeredPackDrift P T := by
+  simp only [registeredPackDrift,registeredClockForm,show (P+T).1 = P.1 + T.1 by rfl,
+    show (P+T).2 = P.2 + T.2 by rfl,map_add,ContinuousLinearMap.add_apply]
+  module
+
+/-- A common tail is charged against the difference of the principal
+velocities. A common principal pair is charged against the tail difference. -/
+def registeredPackDriftPrice (P Q T S : RegisteredClockPair n) : ℝ :=
+  2*registeredPackSize (P-Q)*registeredPackSize T +
+    (2*registeredPackSize Q + registeredPackSize T + registeredPackSize S)*registeredPackSize (T-S)
+
+theorem registered_pack_drift_price (P Q T S : RegisteredClockPair n) :
+    ‖registeredPackDrift P T - registeredPackDrift Q S‖ ≤ registeredPackDriftPrice P Q T S := by
+  have split : registeredPackDrift P T - registeredPackDrift Q S =
+      (registeredClockForm (P-Q) T + registeredClockForm Q (T-S)) +
+      (registeredClockForm T (P-Q) + registeredClockForm (T-S) Q) +
+      (registeredClockForm (T-S) T + registeredClockForm S (T-S)) := by
+    simp only [registeredPackDrift,registeredClockForm,
+      show (P-Q).1 = P.1 - Q.1 by rfl,show (P-Q).2 = P.2 - Q.2 by rfl,
+      show (T-S).1 = T.1 - S.1 by rfl,show (T-S).2 = T.2 - S.2 by rfl,
+      map_sub,ContinuousLinearMap.sub_apply]
+    module
+  rw [split]
+  have pair (a b c d : RegisteredClockPair n) :=
+    (norm_add_le (registeredClockForm a b) (registeredClockForm c d)).trans
+      (add_le_add (registered_pack_clock a b) (registered_pack_clock c d))
+  refine ((norm_add_le _ _).trans (add_le_add
+    ((norm_add_le _ _).trans (add_le_add (pair (P-Q) T Q (T-S)) (pair T (P-Q) (T-S) Q)))
+    (pair (T-S) T S (T-S)))).trans_eq ?_
+  unfold registeredPackDriftPrice
+  ring
+
+#print axioms registered_pack_drift_price
+
+/-- The scalar part of the Gram difference after rotation. -/
+def registeredPackMain (a b ω : StrongDual ℝ X) (d mass lag : ℝ) : ChartForm X :=
+  let prod := CriticalEmbedding.NewBatch09.orderedGram (X:=X) (H:=ℝ)
+  mass • (d^4 • (prod a a - prod b b) + lag • prod ω ω)
+
+def registeredPackMainPrice (a b ω : StrongDual ℝ X) (d mass lag : ℝ) : ℝ :=
+  |mass|*(d^4*((‖a‖+‖b‖)*‖a-b‖) + |lag|*‖ω‖^2)
+
+theorem registered_pack_main_price (a b ω : StrongDual ℝ X) (d mass lag : ℝ) :
+    ‖registeredPackMain a b ω d mass lag‖ ≤ registeredPackMainPrice a b ω d mass lag := by
+  let prod := CriticalEmbedding.NewBatch09.orderedGram (X:=X) (H:=ℝ)
+  have radial : ‖prod a a - prod b b‖ ≤ (‖a‖+‖b‖)*‖a-b‖ := by
+    rw [show prod a a - prod b b = prod a (a-b) + prod (a-b) b by
+      rw [map_sub,map_sub,ContinuousLinearMap.sub_apply]; abel]
+    exact ((norm_add_le _ _).trans (add_le_add (registered_pack_product a (a-b))
+      (registered_pack_product (a-b) b))).trans_eq (by ring)
+  dsimp only [registeredPackMain,registeredPackMainPrice]
+  rw [norm_smul,Real.norm_eq_abs]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+  · rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity : 0 ≤ d^4)]
+    exact mul_le_mul_of_nonneg_left radial (by positivity)
+  · rw [norm_smul,Real.norm_eq_abs,sq]
+    exact mul_le_mul_of_nonneg_left (registered_pack_product ω ω) (abs_nonneg _)
+
+#print axioms registered_pack_main_price
+
+def registeredPackVelocity (r i : X → Y) (x : X) : RegisteredClockPair n :=
+  (fderiv ℝ r x,fderiv ℝ i x)
+
+def registeredPackTail {Θ : Type*} (A : GlobalSamplingPrimary Θ n M) (j : Θ)
+    (ob : OpenPartialHomeomorph M X) (r i : X → Y) (x : X) : RegisteredClockPair n :=
+  registeredPackVelocity ((A.realPosition j ∘ (ob.symm : X → M)) - r)
+    ((A.imagPosition j ∘ (ob.symm : X → M)) - i) x
+
+private theorem registered_pack_position {Θ : Type*}
+    (A : GlobalSamplingPrimary Θ n M) (j : Θ)
+    (ob : OpenPartialHomeomorph M X) (hob : ob ∈ maximalAtlas IM ∞ M)
+    (r i : X → Y) (x : X) (hx : x ∈ ob.target)
+    (dr : DifferentiableAt ℝ r x) (di : DifferentiableAt ℝ i x) :
+    let P := registeredPackVelocity r i x
+    let T := registeredPackTail A j ob r i x
+    A.chartMean ob j x = registeredClockForm (P+T) (P+T) := by
+  intro P T
+  have repr (F : M → Y) (s : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (f : X → Y)
+      (df : DifferentiableAt ℝ f x) (u : X) :
+      weightChartVelocity ob F x u =
+        (fderiv ℝ f x + fderiv ℝ ((F ∘ (ob.symm : X → M)) - f) x) u := by
+    have smooth := (s.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hob)).contDiffOn
+    have d := (smooth.contDiffAt (ob.open_target.mem_nhds hx)).differentiableAt (by simp)
+    rw [fderiv_sub d df,show fderiv ℝ f x +
+      (fderiv ℝ (F ∘ (ob.symm : X → M)) x - fderiv ℝ f x) =
+      fderiv ℝ (F ∘ (ob.symm : X → M)) x by abel]
+    exact (fderiv_chart_repr_apply F ob hob hx (s.contMDiffAt.mdifferentiableAt (by simp)) u).symm
+  apply ContinuousLinearMap.ext
+  intro u
+  apply ContinuousLinearMap.ext
+  intro v
+  change (1/2:ℝ)*(inner ℝ (weightChartVelocity ob (A.realPosition j) x u)
+    (weightChartVelocity ob (A.realPosition j) x v) +
+    inner ℝ (weightChartVelocity ob (A.imagPosition j) x u)
+    (weightChartVelocity ob (A.imagPosition j) x v)) = _
+  rw [repr _ (A.realSmooth j) r dr u,repr _ (A.realSmooth j) r dr v,
+    repr _ (A.imagSmooth j) i di u,repr _ (A.imagSmooth j) i di v] <;> rfl
+
+private theorem registered_pack_subtract
+    (P Q T S : RegisteredClockPair n) (a b ω : StrongDual ℝ X) (d mass lag : ℝ)
+    (principal : registeredClockForm P P - registeredClockForm Q Q =
+      registeredPackMain a b ω d mass lag) :
+    let raw := registeredClockForm (P+T) (P+T) - registeredClockForm (Q+S) (Q+S)
+    raw = registeredPackMain a b ω d mass lag +
+      (registeredPackDrift P T - registeredPackDrift Q S) ∧
+    ‖raw‖ ≤ registeredPackMainPrice a b ω d mass lag + registeredPackDriftPrice P Q T S := by
+  intro raw
+  have eq : raw = registeredPackMain a b ω d mass lag +
+      (registeredPackDrift P T - registeredPackDrift Q S) := by
+    unfold raw
+    rw [registered_pack_square,registered_pack_square,← principal]
+    abel
+  refine ⟨eq,?_⟩
+  rw [eq]
+  exact (norm_add_le _ _).trans (add_le_add
+    (registered_pack_main_price a b ω d mass lag) (registered_pack_drift_price P Q T S))
+
+variable {F₀ : M → Y} {ob : OpenPartialHomeomorph M X} {σ₀ : ℝ}
+
+/-- Both arguments of the full Gram are the actual angular positions.
+The residual operators differentiate the difference of positions.
+The cell mask is summed first and may be identically zero. -/
+def RegisteredPackGram (N₀ : NormalMeanChart S h F₀ ob σ₀)
+    (m : PolynomialMark (Fin 1) n (criticalDim n)) (ξ : StrongDual ℝ X)
+    (c : X) (w : Pos) (β : Fin 2 → StrongDual ℝ X)
+    {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ}
+    (Q : OriginalAngularAtoms ν) (j : Fin Q.count) (step : Pos) (strength : ℝ)
+    (old live : GlobalSamplingPrimary (Fin Q.count) n M) (α χ : X → ℝ) (x : X) : Prop :=
+  let jac := ((step:ℝ)/(w:ℝ))^n
+  let amp := Real.sqrt jac * Real.sqrt (Q.weight j*strength)
+  let r := registeredGroundCarrier m (fun _ => 1) 0 w c false
+  let t := registeredGroundCarrier m (fun _ => 1) 0 w c true
+  let fast := fun p q y =>
+    registeredSymbolLift N₀ c c (registeredSymbolFast N₀.stress ξ β p q y)
+  let re := fun (s : X → ℝ) (y : X) => amp • (s y • fast r t y)
+  let im := fun (s : X → ℝ) (y : X) => amp • (s y • fast t (-r) y)
+  let N := fun k => N₀.groundVector c ξ (β k)
+  let mass := jac*(Q.weight j*strength)*((‖N 0‖^2 + ‖N 1‖^2)/2)
+  let y := GaussianPrimary.offset c w
+  let env := fun (s : X → ℝ) (p : X) => s p * Real.exp (-(m.damping (y p) (y p))/2)
+  let chirp := fun p => m.chirp (y p) (y p)/2
+  let ω := ξ + (w:ℝ)^2 • fderiv ℝ chirp x
+  let lag := (α x^2 - χ x^2)*(Real.exp (-(m.damping (y x) (y x))/2))^2
+  let a := fderiv ℝ (env α) x
+  let b := fderiv ℝ (env χ) x
+  let P := registeredPackVelocity (re α) (im α) x
+  let V := registeredPackVelocity (re χ) (im χ) x
+  let T := registeredPackTail old j ob (re α) (im α) x
+  let U := registeredPackTail live j ob (re χ) (im χ) x
+  let raw := old.chartMean ob j x - live.chartMean ob j x
+  raw = registeredPackMain a b ω (w:ℝ) mass lag +
+    (registeredPackDrift P T - registeredPackDrift V U) ∧
+  ‖raw‖ ≤ registeredPackMainPrice a b ω (w:ℝ) mass lag + registeredPackDriftPrice P V T U
+
+theorem registered_pack_gram (N₀ : NormalMeanChart S h F₀ ob σ₀)
+    {m : PolynomialMark (Fin 1) n (criticalDim n)} {ξ : StrongDual ℝ X}
+    {c : X} (w : Pos) (β : Fin 2 → StrongDual ℝ X)
+    {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ}
+    (Q : OriginalAngularAtoms ν) (j : Fin Q.count) (step : Pos) (strength : ℝ)
+    (old live : GlobalSamplingPrimary (Fin Q.count) n M) (α χ : X → ℝ) (x : X)
+    (hob : ob ∈ maximalAtlas IM ∞ M) (hc : c ∈ N₀.domain)
+    (reg : ContDiffAt ℝ ∞ (F₀ ∘ (ob.symm : X → M)) c) (freq : m.frequency = ξ)
+    (nn : 0 ≤ strength) (hx : x ∈ ob.target)
+    (da : DifferentiableAt ℝ α x) (db : DifferentiableAt ℝ χ x) :
+    RegisteredPackGram N₀ m ξ c w β Q j step strength old live α χ x := by
+  unfold RegisteredPackGram
+  intro jac amp r t fast re im N mass y env chirp ω lag a b P V T U raw
+  have hj : 0 ≤ jac := pow_nonneg (div_nonneg step.property.le w.property.le) n
+  have sq : amp^2 = jac*(Q.weight j*strength) := by
+    dsimp only [amp]
+    rw [mul_pow,Real.sq_sqrt hj,Real.sq_sqrt (mul_nonneg (Q.positive j).le nn)]
+  obtain ⟨sr,st,_⟩ := registered_ground_carrier m (fun _ => 1) contDiff_const
+    (fun _ _ => rfl) 0 w c
+  have polar (p q : X → ℝ) : fast p q = fun z => p z • N 0 - q z • N 1 :=
+    funext fun z => registered_symbol_ground N₀ c hc reg ξ β p q z
+  have dr : DifferentiableAt ℝ r x := sr.differentiable (by simp) x
+  have dt : DifferentiableAt ℝ t x := st.differentiable (by simp) x
+  have dR : DifferentiableAt ℝ (fast r t) x := by
+    rw [polar]
+    exact (dr.smul (differentiableAt_const _)).sub (dt.smul (differentiableAt_const _))
+  have dI : DifferentiableAt ℝ (fast t (-r)) x := by
+    rw [polar]
+    exact (dt.smul (differentiableAt_const _)).sub (dr.neg.smul (differentiableAt_const _))
+  have first := registered_pack_position old j ob hob (re α) (im α) x hx
+    ((da.smul dR).const_smul amp) ((da.smul dI).const_smul amp)
+  have second := registered_pack_position live j ob hob (re χ) (im χ) x hx
+    ((db.smul dR).const_smul amp) ((db.smul dI).const_smul amp)
+  have cost : registeredClockForm P P - registeredClockForm V V =
+      registeredPackMain a b ω (w:ℝ) mass lag := by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    have eval (s : X → ℝ) (ds : DifferentiableAt ℝ s x) :
+        registeredClockForm (registeredPackVelocity (re s) (im s) x)
+          (registeredPackVelocity (re s) (im s) x) u v =
+        mass * ((w:ℝ)^4*fderiv ℝ (env s) x u*fderiv ℝ (env s) x v +
+          env s x*env s x*ω u*ω v) := by
+      have value := registered_draw_ordered_gram_of_frequency (w:=w)
+        N₀ hc reg freq β amp s s x u v ds ds
+      unfold mass
+      rw [← sq]
+      exact value
+    change registeredClockForm (registeredPackVelocity (re α) (im α) x)
+        (registeredPackVelocity (re α) (im α) x) u v -
+      registeredClockForm (registeredPackVelocity (re χ) (im χ) x)
+        (registeredPackVelocity (re χ) (im χ) x) u v = _
+    rw [eval α da,eval χ db]
+    simp only [registeredPackMain,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.smul_apply,smul_eq_mul,CriticalEmbedding.NewBatch09.orderedGram_apply,
+      Real.inner_apply,lag,a,b,env]
+    ring
+  unfold raw
+  rw [first,second]
+  exact registered_pack_subtract P V T U a b ω (w:ℝ) mass lag cost
+
+#print axioms registered_pack_gram
+end RegisteredPackedVelocity
+
+section RegisteredVisitSum
+open Metric Filter Endpoint.PrimaryGaussianTransport GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+local notation "Y" => CriticalEmbedding.E (criticalDim n)
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 96000000
+set_option maxRecDepth 36000
+
+/-- At each observer the entire chart field agrees in a neighborhood
+with the sum over the guards containing that observer. The derivative
+order need not be fixed when this equality is proved. -/
+theorem registered_visit_sparse_position {D : Type*} [Fintype D]
+    (ob : OpenPartialHomeomorph M X) (J : ℕ) (ell : Pos)
+    (guard : D → Set X) (f : D → M → Y) (cap price : ℝ) (nn : 0 ≤ cap)
+    (overlap : ∀ x ∈ ob.target,
+      ((Finset.univ.filter fun q => ob.symm x ∈ ob.symm '' guard q).card:ℝ) ≤ cap)
+    (off : ∀ q y, y ∉ ob.symm '' guard q → f q =ᶠ[𝓝 y] 0)
+    (paid : ∀ q, ForcingJet J ell ob.target ob.target (f q ∘ (ob.symm : X → M))
+      ((ell:ℝ)*price)) :
+    ForcingJet J ell ob.target ob.target ((∑ q, f q) ∘ (ob.symm : X → M))
+      ((ell:ℝ)*(cap*max 0 price)) := by
+  classical
+  let read := fun q => f q ∘ (ob.symm : X → M)
+  let total := fun z => ∑ q, read q z
+  have identity : ((∑ q, f q) ∘ (ob.symm : X → M)) = total := by
+    funext z
+    simp only [total,read,Function.comp_apply,Finset.sum_apply]
+  rw [identity]
+  have globalJet := ForcingJet.sum ob.open_target Subset.rfl Finset.univ read
+    (fun _ => (ell:ℝ)*price) (fun q _ => paid q)
+  refine ⟨globalJet.smooth,globalJet.budget.1,
+    mul_nonneg ell.property.le (mul_nonneg nn (le_max_left _ _)),?_⟩
+  intro k hk x hx
+  let active := Finset.univ.filter (fun q => ob.symm x ∈ ob.symm '' guard q)
+  have same : total =ᶠ[𝓝 x] (fun z => ∑ q ∈ active, read q z) := by
+    have stable : ∀ᶠ z in 𝓝 x, ∀ q : D, q ∉ active → read q z = 0 := by
+      apply eventually_all.mpr
+      intro q
+      by_cases hq : q ∈ active
+      · exact Eventually.of_forall fun _ miss => (miss hq).elim
+      have out : ob.symm x ∉ ob.symm '' guard q :=
+        fun h => hq (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+      filter_upwards [(ob.symm.continuousAt hx).tendsto.eventually (off q (ob.symm x) out)]
+        with z hz
+      exact fun _ => hz
+    filter_upwards [stable] with z hz
+    symm
+    exact Finset.sum_subset (Finset.subset_univ active) (fun q _ miss => hz q miss)
+  have localJet := ForcingJet.sum ob.open_target Subset.rfl active read
+    (fun _ => (ell:ℝ)*price) (fun q _ => paid q)
+  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
+  refine (localJet.budget.2.2 k hk x hx).trans ?_
+  rw [Finset.sum_const,nsmul_eq_mul,mul_left_comm (active.card:ℝ)]
+  apply mul_le_mul_of_nonneg_left _ ell.property.le
+  exact (mul_le_mul_of_nonneg_left (le_max_right 0 price) (Nat.cast_nonneg active.card)).trans
+    (mul_le_mul_of_nonneg_right (overlap x hx) (le_max_left 0 price))
+
+#print axioms registered_visit_sparse_position
+
+/-- The first position and the remaining visits have the same guard.
+Their prices can therefore be summed separately on the same active set. -/
+private theorem registered_visit_sum_axis {D : Type*} [Fintype D]
+    (ob : OpenPartialHomeomorph M X) (J : ℕ) (d : Pos)
+    (guard : D → Set X) (U A : D → M → Y) (cap price amp bill err : ℝ) (nn : 0 ≤ cap)
+    (overlap : ∀ x ∈ ob.target,
+      ((Finset.univ.filter fun q => ob.symm x ∈ ob.symm '' guard q).card:ℝ) ≤ cap)
+    (held : ∀ q, tsupport (U q) ⊆ ob.symm '' guard q)
+    (first : ∀ q, tsupport (A q) ⊆ ob.symm '' guard q) :
+    let ell : Pos := ⟨(d:ℝ)^2,pow_pos d.property 2⟩
+    (∀ q, ForcingJet J ell ob.target ob.target (A q ∘ (ob.symm : X → M))
+      (price*(bill/(d:ℝ)))) →
+    (∀ q, ForcingJet J ell ob.target ob.target
+      (fun z => amp • (U q (ob.symm z) - A q (ob.symm z)))
+      (|amp|*(price*((d:ℝ)^2*err)))) →
+    let b := cap*max 0 (|amp|*price*(bill/(d:ℝ)^3))
+    let r := cap*max 0 (|amp|*price*err)
+    let full := amp • (∑ q, U q)
+    let base := amp • (∑ q, A q)
+    ForcingJet J ell ob.target ob.target (base ∘ (ob.symm : X → M)) ((ell:ℝ)*b) ∧
+    ForcingJet J ell ob.target ob.target ((full-base) ∘ (ob.symm : X → M)) ((ell:ℝ)*r) ∧
+    ForcingJet J ell ob.target ob.target (full ∘ (ob.symm : X → M)) ((ell:ℝ)*(b+r)) := by
+  intro ell leading later b r full base
+  have init (q : D) : ForcingJet J ell ob.target ob.target
+      ((amp • A q) ∘ (ob.symm : X → M)) ((ell:ℝ)*(|amp|*price*(bill/(d:ℝ)^3))) := by
+    have eq : (ell:ℝ)*(|amp|*price*(bill/(d:ℝ)^3)) = |amp|*(price*(bill/(d:ℝ))) := by
+      change (d:ℝ)^2*(|amp|*price*(bill/(d:ℝ)^3)) = _
+      field_simp [d.property.ne'] <;> ring
+    rw [eq]
+    exact ForcingJet.scale ob.open_target Subset.rfl amp (leading q)
+  have rest (q : D) : ForcingJet J ell ob.target ob.target
+      ((amp • (U q - A q)) ∘ (ob.symm : X → M)) ((ell:ℝ)*(|amp|*price*err)) := by
+    have eq : (ell:ℝ)*(|amp|*price*err) = |amp|*(price*((d:ℝ)^2*err)) := by
+      change (d:ℝ)^2*(|amp|*price*err) = _
+      ring
+    rw [eq]
+    exact later q
+  have gone (q : D) (y : M) (hy : y ∉ ob.symm '' guard q) :
+      A q =ᶠ[𝓝 y] 0 ∧ U q =ᶠ[𝓝 y] 0 :=
+    ⟨notMem_tsupport_iff_eventuallyEq.mp (fun h => hy (first q h)),
+     notMem_tsupport_iff_eventuallyEq.mp (fun h => hy (held q h))⟩
+  have original : ForcingJet J ell ob.target ob.target (base ∘ (ob.symm : X → M))
+      ((ell:ℝ)*b) := by
+    unfold base
+    rw [Finset.smul_sum]
+    refine registered_visit_sparse_position ob J ell guard (fun q => amp • A q) cap
+      (|amp|*price*(bill/(d:ℝ)^3)) nn overlap ?_ init
+    intro q y hy
+    filter_upwards [(gone q y hy).1] with z hz
+    change amp • (A q z) = 0
+    rw [show A q z = 0 from hz,smul_zero]
+  have changeJet : ForcingJet J ell ob.target ob.target ((full-base) ∘ (ob.symm : X → M))
+      ((ell:ℝ)*r) := by
+    unfold full base
+    rw [← smul_sub,← Finset.sum_sub_distrib,Finset.smul_sum]
+    refine registered_visit_sparse_position ob J ell guard (fun q => amp • (U q - A q)) cap
+      (|amp|*price*err) nn overlap ?_ rest
+    intro q y hy
+    filter_upwards [(gone q y hy).1,(gone q y hy).2] with z hz hu
+    change amp • (U q z - A q z) = 0
+    rw [show U q z = 0 from hu,show A q z = 0 from hz,sub_self,smul_zero]
+  refine ⟨original,changeJet,?_⟩
+  rw [mul_add]
+  refine ForcingJet.congr ob.open_target Subset.rfl
+    (ForcingJet.add ob.open_target Subset.rfl original changeJet) ?_
+  intro z _
+  change full (ob.symm z) = base (ob.symm z) + (full (ob.symm z) - base (ob.symm z))
+  abel
+
+/-- Assemble a single angular fibre at its original physical scalar.
+The Gram is evaluated after summing the real fields, so every mixed
+cell product remains present. The geometric overlap is paid once in
+each input velocity, regardless of the number of cells in the grid. -/
+theorem registered_visit_fiber_gram
+    {Cut : Type*} [DecidableEq L] [Fintype Cut] [DecidableEq Cut]
+    {phase : (ℕ⊕ℕ) → M → ℝ} {wave : (ℕ⊕ℕ) → ℝ}
+    {W : MixedPhysicalWeight (ℕ⊕ℕ) n M}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) W W W 0 Cut)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) W)
+    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave G cover)
+    {C₀ β η : ℝ} {rate : ℝ≥0} (amount : cover.countRate = rate)
+    (loss : (cover.loss:ℝ) = C₀*(β+η))
+    (ticket : ∀ q : ℕ, (q:ℝ) ≤ registeredClosedMultiplicity n (Fintype.card L)*8*
+      (rate:ℝ)*site.amplitude^(-(C₀*(β+η))) → (q:ℝ) ≤ site.amplitude^(-(4*C₀*(β+η))))
+    (origins : L → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (distinct : Function.Injective (fun c => (G.origin c,idx c)))
+    (live : Cut → Prop) (o : L) (c : X) (ξ : StrongDual ℝ X)
+    (J : ℕ) (err v : Pos) (count price amp bill revisit : ℝ) :
+    let D := {q : Cut // live q}
+    let ob := site.chart o
+    let d := registeredPrimaryWidth v
+    let ell : Pos := ⟨(d:ℝ)^2,pow_pos d.property 2⟩
+    let cap := min (registeredClosedMultiplicity n (Fintype.card L))
+      (site.amplitude^(-(4*C₀*(β+η))))
+    let b := cap*max 0 (|amp|*price*(bill/(d:ℝ)^3))
+    let r := cap*max 0 (|amp|*price*revisit)
+    ∀ (guard : D → Set X) (U V A B : D → M → Y) (R₁ R₂ : D → X → Y),
+    (∀ q : D, (tsupport (G.partition q.val)).Nonempty ∧
+      RegisteredFineContribution site o (G.origin q.val)
+        (nativeGridCenter (origins (G.origin q.val)) mesh (idx q.val)) (materialGridRadius n mesh)
+        J err count v c ξ (guard q) (U q) (V q) ∧
+      (∃ p : registeredFineSlotsUsed G, p.val.1 = q.val) ∧
+      RegisteredVisitFirstPosition ob J ell (guard q) (A q) (B q) (price*(bill/(d:ℝ))) ∧
+      R₁ q = (fun z => amp • (U q (ob.symm z) - A q (ob.symm z))) ∧
+      R₂ q = (fun z => amp • (V q (ob.symm z) - B q (ob.symm z))) ∧
+      ForcingJet J ell ob.target ob.target (R₁ q) (|amp|*(price*((d:ℝ)^2*revisit))) ∧
+      ForcingJet J ell ob.target ob.target (R₂ q) (|amp|*(price*((d:ℝ)^2*revisit)))) →
+    let F := amp • (∑ q, U q)
+    let H₁ := amp • (∑ q, V q)
+    let A₀ := amp • (∑ q, A q)
+    let B₀ := amp • (∑ q, B q)
+    (ForcingJet J ell ob.target ob.target (A₀ ∘ (ob.symm : X → M)) ((ell:ℝ)*b) ∧
+     ForcingJet J ell ob.target ob.target (B₀ ∘ (ob.symm : X → M)) ((ell:ℝ)*b)) ∧
+    (ForcingJet J ell ob.target ob.target ((F-A₀) ∘ (ob.symm : X → M)) ((ell:ℝ)*r) ∧
+     ForcingJet J ell ob.target ob.target ((H₁-B₀) ∘ (ob.symm : X → M)) ((ell:ℝ)*r)) ∧
+    (ForcingJet J ell ob.target ob.target (F ∘ (ob.symm : X → M)) ((ell:ℝ)*(b+r)) ∧
+     ForcingJet J ell ob.target ob.target (H₁ ∘ (ob.symm : X → M)) ((ell:ℝ)*(b+r))) ∧
+    ∀ m : ℕ, m+1 ≤ J → ∀ w : Pos, (w:ℝ) ≤ ell →
+      RegisteredClockJet m w ob.target
+        (registeredVisitVelocity ob F H₁ - registeredVisitVelocity ob A₀ B₀) r ∧
+      ForcingJet m w ob.target ob.target
+        (chartTensorField ob (physicalHermitianMeanTensor F H₁).val -
+          chartTensorField ob (physicalHermitianMeanTensor A₀ B₀).val) (2^m*((2*b+r)*r)) := by
+  intro D ob d ell cap b r guard U V A B R₁ R₂ each F H₁ A₀ B₀
+  have nn : 0 ≤ cap := by
+    apply le_min
+    · unfold registeredClosedMultiplicity
+      positivity
+    · exact Real.rpow_nonneg site.positive.le _
+  have overlap (x : X) (_hx : x ∈ ob.target) :
+      ((Finset.univ.filter fun q => ob.symm x ∈ ob.symm '' guard q).card:ℝ) ≤ cap := by
+    refine registered_fine_fiber_overlap (site:=site) (phase:=phase) (wave:=wave)
+      G cover rooms (C₀:=C₀) (β:=β) (η:=η) amount loss ticket origins mesh idx distinct live
+      (fun q => (each q).2.2.1) (fun q => (each q).1) (ob.symm x) _ ?_
+    intro q hq
+    obtain ⟨_,_,_,_,_,placed,_⟩ := (each q).2.1
+    exact (placed.2 _ (Finset.mem_filter.mp hq).2).2
+  have pair (q : D) := (each q).2.2.2.1
+  have left := registered_visit_sum_axis ob J d guard U A cap price amp bill revisit nn overlap
+    (fun q => (each q).2.1.2.2.1) (fun q => (pair q).1.1) (fun q => (pair q).2.1) (by
+      intro q
+      obtain ⟨_,re,_,paid,_⟩ := (each q).2.2.2
+      rw [← re]
+      exact paid)
+  have right := registered_visit_sum_axis ob J d guard V B cap price amp bill revisit nn overlap
+    (fun q => (each q).2.1.2.2.2.1) (fun q => (pair q).1.2) (fun q => (pair q).2.2) (by
+      intro q
+      obtain ⟨_,_,im,_,paid⟩ := (each q).2.2.2
+      rw [← im]
+      exact paid)
+  have hob : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+  refine ⟨⟨left.1,right.1⟩,⟨left.2.1,right.2.1⟩,⟨left.2.2,right.2.2⟩,?_⟩
+  intro m hm w hw
+  exact registered_visit_gram_of_positions ob hob F H₁ A₀ B₀
+    (ell:=ell) (w:=w) (b:=b) (r:=r) hm hw ⟨left.1,right.1⟩ ⟨left.2.1,right.2.1⟩
+
+#print axioms registered_visit_fiber_gram
+end RegisteredVisitSum
+
 section RegisteredGaugeFirstSymbol
 open Endpoint.PrimaryGaussianTransport IsManifold GlobalEmbedding.Continuation CriticalEmbedding.NewBatch08
 open Metric Filter
@@ -629,7 +1133,7 @@ private theorem registered_add_later (amp α : ℝ) (old now one gap err : Y)
     old - amp • now = amp • (α • gap + (α-1) • one) - err := by
   rw [sub_eq_iff_eq_add.mp paid,late]
   module
-def ReachedGaussianPartition.RegisteredVisitSymbol [DecidableEq L]
+def ReachedGaussianPartition.RegisteredVisitData [DecidableEq L]
     (order p : ℕ) (scalar : ℝ) (step : Pos)
     (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
       OriginalAngularAtoms (E₀.gaussian R order i).law₀)
@@ -639,7 +1143,9 @@ def ReachedGaussianPartition.RegisteredVisitSymbol [DecidableEq L]
       GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
     (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
     (j : Fin (atoms i l).count)
-    (ℓ J₀ : ℕ) (positionPrice : ℝ) (source : X → ℝ) (F₁ H₁ : M → Y) (bill : Fin (ℓ+1) → ℝ) : Prop :=
+    (ℓ J₀ : ℕ) (positionPrice : ℝ) (source : X → ℝ) (F₁ H₁ : M → Y) (bill : Fin (ℓ+1) → ℝ)
+    (χ : X → ℝ) (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+      (U H : M → Y) (R₁ R₂ : X → Y) : Prop :=
     let Q := atoms i l
     let θ := Q.point j
     let loc := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
@@ -684,50 +1190,87 @@ def ReachedGaussianPartition.RegisteredVisitSymbol [DecidableEq L]
 
     let δₚ : Pos := ⟨(d₀:ℝ)^2,pow_pos d₀.property 2⟩
     let cost := |amp| * (positionPrice * ((d₀:ℝ)^2 * site.amplitude^(blockExponent stage/1024)))
+    B = 0 ∧ RegisteredFineDraw m ξ c w room.ground.cut β A a b ∧
+    (∀ x ∈ tsupport source, χ =ᶠ[𝓝 x] fun _ => 1) ∧
+    (R₁ = fun y => amp • (F₁ (ob.symm y) - U (ob.symm y))) ∧
+    (R₂ = fun y => amp • (H₁ (ob.symm y) - H (ob.symm y))) ∧
+    ForcingJet J₀ δₚ ob.target ob.target R₁ cost ∧
+    ForcingJet J₀ δₚ ob.target ob.target R₂ cost ∧
+    ContDiff ℝ ∞ χ ∧
+    (∀ (k : ℕ), k+1 ≤ J₀ → ∀ d : Pos, (d:ℝ) ≤ (d₀:ℝ)^2 →
+      let baseFee := |amp|*positionPrice*(bill 0/(d₀:ℝ)^3)
+      let tailFee := |amp|*positionPrice*site.amplitude^(blockExponent stage/1024)
+      RegisteredClockJet k d ob.target
+        (registeredVisitVelocity ob (amp • F₁) (amp • H₁) - registeredVisitVelocity ob (amp • U) (amp • H)) tailFee ∧
+      ForcingJet k d ob.target ob.target
+        (chartTensorField ob (physicalHermitianMeanTensor (amp • F₁) (amp • H₁)).val -
+          chartTensorField ob (physicalHermitianMeanTensor (amp • U) (amp • H)).val)
+        (2^k*((2*baseFee+tailFee)*tailFee))) ∧
+    let cov := ordinaryReturnCovectors c d₀ β carrier A B a b
+    let tail := ordinaryReturnCovectors c d₀ β carrier 0 0 a b
+    let J := fun z => χ z • (cov z).1
+    let K := fun z => χ z • (cov z).2
+    RegisteredSlotRepresentatives room.normal.stress (room.normal.metric c) site.σ
+      G room.normal.frame str ob (P.window ∩ ob.target) χ cov carrier 0 0 U H ∧
+    (∀ x ∈ P.window ∩ ob.target,
+      U (ob.symm x) = χ x • fast r t x + T r t χ J x ∧
+      H (ob.symm x) = χ x • fast t (-r) x + T t (-r) χ K x) ∧
+    (c ∈ tsupport source →
+      max ‖lift ((cov c).1 - (tail c).1) - slope r t c - T r t χ J c‖
+        ‖lift ((cov c).2 - (tail c).2) - slope t (-r) c - T t (-r) χ K c‖ ≤
+          registeredCenterGapPrice site o room.normal c w ξ β (bill 0)) ∧
+    ∀ x ∈ P.window ∩ ob.target, x ∈ tsupport source →
+      let α := E₀.registeredColumnMask R step w par.β ⟨i,l⟩ (ob.symm x)
+      let u := F₁ (ob.symm x)
+      let v := H₁ (ob.symm x)
+      let realGap := lift ((cov x).1 - (tail x).1) - slope r t x - T r t χ J x
+      let imagGap := lift ((cov x).2 - (tail x).2) - slope t (-r) x - T t (-r) χ K x
+      let realOld := (Q.positions (prim i l)).realPosition j (ob.symm x)
+      let imagOld := (Q.positions (prim i l)).imagPosition j (ob.symm x)
+      V 0 cr si x = α • (fast r t x - slope r t x) ∧
+      V 0 si (-cr) x = α • (fast t (-r) x - slope t (-r) x) ∧
+      realOld - amp • u = amp • (α • realGap + (α-1) • U (ob.symm x)) - R₁ x ∧
+      imagOld - amp • v = amp • (α • imagGap + (α-1) • H (ob.symm x)) - R₂ x
+
+
+def ReachedGaussianPartition.RegisteredVisitSymbol [DecidableEq L]
+    (order p : ℕ) (scalar : ℝ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {e : ℝ}
+    (band : e = blockExponent stage ∨ e = blockExponent stage+2*par.β)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+    (j : Fin (atoms i l).count)
+    (ℓ J₀ : ℕ) (positionPrice : ℝ) (source : X → ℝ) (F₁ H₁ : M → Y) (bill : Fin (ℓ+1) → ℝ) : Prop :=
     ∃ (χ : X → ℝ) (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
       (U H : M → Y) (R₁ R₂ : X → Y),
-      B = 0 ∧ RegisteredFineDraw m ξ c w room.ground.cut β A a b ∧
-      (∀ x ∈ tsupport source, χ =ᶠ[𝓝 x] fun _ => 1) ∧
-      (R₁ = fun y => amp • (F₁ (ob.symm y) - U (ob.symm y))) ∧
-      (R₂ = fun y => amp • (H₁ (ob.symm y) - H (ob.symm y))) ∧
-      ForcingJet J₀ δₚ ob.target ob.target R₁ cost ∧
-      ForcingJet J₀ δₚ ob.target ob.target R₂ cost ∧
-      ContDiff ℝ ∞ χ ∧
-      (∀ (k : ℕ), k+1 ≤ J₀ → ∀ d : Pos, (d:ℝ) ≤ (d₀:ℝ)^2 →
-        let baseFee := |amp|*positionPrice*(bill 0/(d₀:ℝ)^3)
-        let tailFee := |amp|*positionPrice*site.amplitude^(blockExponent stage/1024)
-        RegisteredClockJet k d ob.target
-          (registeredVisitVelocity ob (amp • F₁) (amp • H₁) - registeredVisitVelocity ob (amp • U) (amp • H)) tailFee ∧
-        ForcingJet k d ob.target ob.target
-          (chartTensorField ob (physicalHermitianMeanTensor (amp • F₁) (amp • H₁)).val -
-            chartTensorField ob (physicalHermitianMeanTensor (amp • U) (amp • H)).val)
-          (2^k*((2*baseFee+tailFee)*tailFee))) ∧
-      let cov := ordinaryReturnCovectors c d₀ β carrier A B a b
-      let tail := ordinaryReturnCovectors c d₀ β carrier 0 0 a b
-      let J := fun z => χ z • (cov z).1
-      let K := fun z => χ z • (cov z).2
-      RegisteredSlotRepresentatives room.normal.stress (room.normal.metric c) site.σ
-        G room.normal.frame str ob (P.window ∩ ob.target) χ cov carrier 0 0 U H ∧
-      (∀ x ∈ P.window ∩ ob.target,
-        U (ob.symm x) = χ x • fast r t x + T r t χ J x ∧
-        H (ob.symm x) = χ x • fast t (-r) x + T t (-r) χ K x) ∧
-      (c ∈ tsupport source →
-        max ‖lift ((cov c).1 - (tail c).1) - slope r t c - T r t χ J c‖
-          ‖lift ((cov c).2 - (tail c).2) - slope t (-r) c - T t (-r) χ K c‖ ≤
-            registeredCenterGapPrice site o room.normal c w ξ β (bill 0)) ∧
-      ∀ x ∈ P.window ∩ ob.target, x ∈ tsupport source →
-        let α := E₀.registeredColumnMask R step w par.β ⟨i,l⟩ (ob.symm x)
-        let u := F₁ (ob.symm x)
-        let v := H₁ (ob.symm x)
-        let realGap := lift ((cov x).1 - (tail x).1) - slope r t x - T r t χ J x
-        let imagGap := lift ((cov x).2 - (tail x).2) - slope t (-r) x - T t (-r) χ K x
-        let realOld := (Q.positions (prim i l)).realPosition j (ob.symm x)
-        let imagOld := (Q.positions (prim i l)).imagPosition j (ob.symm x)
-        V 0 cr si x = α • (fast r t x - slope r t x) ∧
-        V 0 si (-cr) x = α • (fast t (-r) x - slope t (-r) x) ∧
-        realOld - amp • u = amp • (α • realGap + (α-1) • U (ob.symm x)) - R₁ x ∧
-        imagOld - amp • v = amp • (α • imagGap + (α-1) • H (ob.symm x)) - R₂ x
-theorem ReachedGaussianPartition.registered_visit_symbol [DecidableEq L]
+      E₀.RegisteredVisitData R order p scalar step atoms par band prim i l j ℓ J₀ positionPrice source F₁ H₁ bill χ A B a b U H R₁ R₂
+
+def ReachedGaussianPartition.RegisteredGuardedSymbol [DecidableEq L]
+    (order p : ℕ) (scalar : ℝ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {e : ℝ}
+    (band : e = blockExponent stage ∨ e = blockExponent stage+2*par.β)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+    (j : Fin (atoms i l).count)
+    (ℓ J₀ : ℕ) (positionPrice : ℝ) (source : X → ℝ) (F₁ H₁ : M → Y) (bill : Fin (ℓ+1) → ℝ)
+    (guard : Set X) : Prop :=
+
+    let ob := site.chart (owner i.val)
+    let w : Pos := ⟨Real.sqrt (site.amplitude^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d₀ := registeredPrimaryWidth w
+    let δₚ : Pos := ⟨(d₀:ℝ)^2,pow_pos d₀.property 2⟩
+    ∃ (χ : X → ℝ) (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+      (U H : M → Y) (R₁ R₂ : X → Y),
+      E₀.RegisteredVisitData R order p scalar step atoms par band prim i l j ℓ J₀ positionPrice source F₁ H₁ bill χ A B a b U H R₁ R₂ ∧
+      RegisteredVisitFirstPosition ob J₀ δₚ guard U H (positionPrice*(bill 0/(d₀:ℝ)))
+
+theorem ReachedGaussianPartition.registered_guarded_symbol [DecidableEq L]
     (order p : ℕ) (scalar : ℝ) (step : Pos)
     (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
       OriginalAngularAtoms (E₀.gaussian R order i).law₀)
@@ -748,14 +1291,20 @@ theorem ReachedGaussianPartition.registered_visit_symbol [DecidableEq L]
     ((registeredPrimaryWidth w:ℝ)*bill 0 + (∑ p : Fin (ℓ+1) with 0 < p.val, bill p) ≤
       (registeredPrimaryWidth w:ℝ)^3*site.amplitude^(blockExponent stage/1024)) →
     (R i.val).RegisteredBilledVisits loc.1 ((atoms i l).point j) c w ℓ source guard F₁ H₁ grade bill J₀ positionPrice →
-    E₀.RegisteredVisitSymbol R order p scalar step atoms par band prim i l j ℓ J₀ positionPrice source F₁ H₁ bill := by
+    E₀.RegisteredGuardedSymbol R order p scalar step atoms par band prim i l j ℓ J₀ positionPrice source F₁ H₁ bill guard := by
   intro loc₀ c₀ w₀ paid receipt
-  obtain ⟨χ,A,B,a,b,U,H,real,imag,zero,draw,_,_,_,plateau,smooth,prices,positions,reps⟩ := receipt
-  unfold ReachedGaussianPartition.RegisteredVisitSymbol
+  obtain ⟨χ,A,B,a,b,U,H,real,imag,zero,draw,_,_,_,plateau,smooth,prices,positions,firstSupport,reps⟩ := receipt
+  unfold ReachedGaussianPartition.RegisteredGuardedSymbol
+  intro ob₀ w₁ d₁ δ₁
+  let amp₀ := Real.sqrt (((step:ℝ)/(w₁:ℝ))^n) *
+    Real.sqrt ((atoms i l).weight j * (((R i.val).packet.density loc₀.1:ℝ) *
+      max 0 (E₀.actualStrength R order p scalar i loc₀.1 w₁ c₀)))
+  let I := Finset.range (ℓ+1)
+  let later := fun Z : ℕ → M → Y => fun x => amp₀ • (∑ k ∈ I.erase 0, Z k (ob₀.symm x))
+  refine ⟨χ 0,A 0,B 0,a 0,b 0,U 0,H 0,later U,later H,?_,firstSupport,positions 0⟩
+  unfold ReachedGaussianPartition.RegisteredVisitData
   intro Q θ loc k c w jac room P strength amp field addr ξ β N m o ob part ρ cut
     cr si slow C L₀ L₁ V d₀ carrier G str r t fast slope T lift δₚ cost
-  let I := Finset.range (ℓ+1)
-  let later := fun Z : ℕ → M → Y => fun x => amp • (∑ k ∈ I.erase 0, Z k (ob.symm x))
   have drop (Z : ℕ → M → Y) :
       later Z = fun x => amp • ((∑ k ∈ I, Z k) (ob.symm x) - Z 0 (ob.symm x)) := by
     funext x
@@ -771,7 +1320,7 @@ theorem ReachedGaussianPartition.registered_visit_symbol [DecidableEq L]
     apply (div_le_iff₀ d₀.property).mpr
     refine (le_add_of_nonneg_left (mul_nonneg d₀.property.le firstNN)).trans (paid.trans_eq ?_)
     ring
-  refine ⟨χ 0,A 0,B 0,a 0,b 0,U 0,H 0,later U,later H,zero,draw,plateau 0,?_,?_,
+  refine ⟨zero,draw,plateau 0,?_,?_,
     budget.1.increase rate,budget.2.1.increase rate,smooth 0,?_,?_⟩
   · rw [real]
     exact drop U
@@ -810,7 +1359,258 @@ theorem ReachedGaussianPartition.registered_visit_symbol [DecidableEq L]
     rw [imag]
     exact congrFun (drop H) x
 
+#print axioms ReachedGaussianPartition.registered_guarded_symbol
+
+theorem ReachedGaussianPartition.registered_visit_symbol [DecidableEq L]
+    (order p : ℕ) (scalar : ℝ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {e : ℝ}
+    (band : e = blockExponent stage ∨ e = blockExponent stage+2*par.β)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (F : ℕ → ℝ) (grid : E₀.RegisteredMaskedGrid R order p scalar step atoms par band prim F)
+    (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+    (j : Fin (atoms i l).count)
+    (ℓ J₀ : ℕ) (positionPrice : ℝ) (source : X → ℝ) (F₁ H₁ : M → Y)
+    (grade : ℕ → ℕ) (bill : Fin (ℓ+1) → ℝ) (guard : Set X) (np : 0 ≤ positionPrice)
+    (imm : ∀ z ∈ (R i.val).normal.domain,
+      Injective (fderiv ℝ (site.reference ∘ ((site.chart (owner i.val)).symm : X → M)) z)) :
+    let loc := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let c := physicalLatticeSite (step:ℝ) loc.2.val
+    let w : Pos := ⟨Real.sqrt (site.amplitude^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    ((registeredPrimaryWidth w:ℝ)*bill 0 + (∑ p : Fin (ℓ+1) with 0 < p.val, bill p) ≤
+      (registeredPrimaryWidth w:ℝ)^3*site.amplitude^(blockExponent stage/1024)) →
+    (R i.val).RegisteredBilledVisits loc.1 ((atoms i l).point j) c w ℓ source guard F₁ H₁ grade bill J₀ positionPrice →
+    E₀.RegisteredVisitSymbol R order p scalar step atoms par band prim i l j ℓ J₀ positionPrice source F₁ H₁ bill := by
+  intro loc₀ c₀ w₀ paid receipt
+  obtain ⟨χ,A,B,a,b,U,H,R₁,R₂,fields,_⟩ := E₀.registered_guarded_symbol R order p scalar step
+    atoms par band prim F grid i l j ℓ J₀ positionPrice source F₁ H₁ grade bill guard np imm paid receipt
+  exact ⟨χ,A,B,a,b,U,H,R₁,R₂,fields⟩
+
 #print axioms ReachedGaussianPartition.registered_visit_symbol
+def ReachedGaussianPartition.RegisteredVisitFiber [DecidableEq L]
+    (order p : ℕ) (scalar : ℝ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {e : ℝ}
+    (band : e = blockExponent stage ∨ e = blockExponent stage+2*par.β)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+    (j : Fin (atoms i l).count)
+    (ℓ J₀ : ℕ) (positionPrice : ℝ)
+    (bill : Fin (ℓ+1) → ℝ) (cap : ℝ) (raw : GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    {D : Type*} [Fintype D] (source : D → X → ℝ) (guard : D → Set X) (U V₁ : D → M → Y) : Prop :=
+    let Q := atoms i l
+    let θ := Q.point j
+    let loc := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let k := loc.1
+    let c := physicalLatticeSite (step:ℝ) loc.2.val
+    let w : Pos := ⟨Real.sqrt (site.amplitude^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let jac := ((step:ℝ)/(w:ℝ))^n
+    let room := R i.val
+    let P := room.packet
+    let strength := (P.density k:ℝ)*max 0 (E₀.actualStrength R order p scalar i k w c)
+    let amp := Real.sqrt jac*Real.sqrt (Q.weight j*strength)
+    let field := P.original k
+    let addr := (c,field.offset c+P.samplingRadius • (P.key k θ).val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let N := fun t => field.angular.realGround t addr
+    let m := ((E₀.gaussian R order i).menu k).mark θ ((w:ℝ),c)
+    let o := owner i.val
+    let ob := site.chart o
+    let part := fun y : X => materialChartPart ob (E₀.amplitude R i) (c+(w:ℝ) • y)
+    let ρ := site.amplitude^par.β
+    let cut := fun y => part y * room.ground.cut (ρ • y)
+    let cr := registeredGroundCarrier m cut 1 w c false
+    let si := registeredGroundCarrier m cut 1 w c true
+    let slow := registeredSlowColumn (site:=site) o c
+    let C := fun t => slow (β t)
+    let L₀ := registeredGaugeSlope m.frequency (β 0) (C 0) (slow m.frequency)
+    let L₁ := registeredGaugeSlope m.frequency (β 1) (C 1) (slow m.frequency)
+    let V := fun (δ : ℝ) r s => registeredGaugeField r s c δ (N 0) (N 1) (C 0) (C 1) L₀ L₁
+    let d₀ := registeredPrimaryWidth w
+    let carrier := materialIntegerPhase (Finsupp.single () (2:ℤ))
+      (fun _ : Unit => fun u => ξ (u-c)) (fun _ : Unit => (d₀:ℝ)^2)
+    let G := site.reference ∘ (ob.symm : X → M)
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+    let r := registeredGroundCarrier m (fun _ => 1) 0 w c false
+    let t := registeredGroundCarrier m (fun _ => 1) 0 w c true
+    let fast := fun f g x =>
+      registeredSymbolLift room.normal c c (registeredSymbolFast room.normal.stress ξ β f g x)
+    let slope := fun (f g : X → ℝ) (x : X) => f x • L₀ (x-c) - g x • L₁ (x-c)
+    let T := registeredSlotTail room.normal c ((w:ℝ)^2) ξ β
+    let lift := registeredLeadingLift site o c
+
+    let δₚ : Pos := ⟨(d₀:ℝ)^2,pow_pos d₀.property 2⟩
+
+    let initial := cap*max 0 (|amp|*positionPrice*(bill 0/(d₀:ℝ)^3))
+    let revisit := cap*max 0 (|amp|*positionPrice*site.amplitude^(blockExponent stage/1024))
+    let actual := Q.positions (raw.reweight (fun _ => jac*strength))
+    let F := amp • (∑ q, U q)
+    let H₁ := amp • (∑ q, V₁ q)
+    actual.realPosition j = F ∧ actual.imagPosition j = H₁ ∧
+    ∃ (χ : D → X → ℝ) (P₀ P₁ : D → SchwartzMap X ℂ)
+      (a b : D → SchwartzMap X (StrongDual ℝ X)) (A B : D → M → Y) (R₁ R₂ : D → X → Y),
+      (∀ q, E₀.RegisteredVisitData R order p scalar step atoms par band prim i l j ℓ J₀ positionPrice
+        (source q) (U q) (V₁ q) bill (χ q) (P₀ q) (P₁ q) (a q) (b q) (A q) (B q) (R₁ q) (R₂ q) ∧
+        RegisteredVisitFirstPosition ob J₀ δₚ (guard q) (A q) (B q) (positionPrice*(bill 0/(d₀:ℝ)))) ∧
+      let A₀ := amp • (∑ q, A q)
+      let B₀ := amp • (∑ q, B q)
+      let mask := fun x => ∑ q, χ q x
+      let cov := fun q => ordinaryReturnCovectors c d₀ β carrier (P₀ q) (P₁ q) (a q) (b q)
+      let J := fun q z => χ q z • (cov q z).1
+      let K := fun q z => χ q z • (cov q z).2
+      ContDiff ℝ ∞ mask ∧
+      (∀ x ∈ P.window ∩ ob.target,
+        A₀ (ob.symm x) = amp • (mask x • fast r t x + ∑ q, T r t (χ q) (J q) x) ∧
+        B₀ (ob.symm x) = amp • (mask x • fast t (-r) x + ∑ q, T t (-r) (χ q) (K q) x)) ∧
+      (RegisteredDrawSampledGram room.normal m ξ c w β Q j step strength ∧
+       (∀ x ∈ ob.target, RegisteredPackGram room.normal m ξ c w β Q j step strength
+         (Q.positions (prim i l)) actual
+         (E₀.registeredColumnMask R step w par.β ⟨i,l⟩ ∘ (ob.symm : X → M)) mask x) ∧
+       let re := fun x => amp • (mask x • fast r t x)
+       let im := fun x => amp • (mask x • fast t (-r) x)
+       let realT := fun x => amp • (∑ q, T r t (χ q) (J q) x) + ∑ q, R₁ q x
+       let imagT := fun x => amp • (∑ q, T t (-r) (χ q) (K q) x) + ∑ q, R₂ q x
+       ∀ x, P.window ∩ ob.target ∈ 𝓝 x →
+         registeredPackTail actual j ob re im x = registeredPackVelocity realT imagT x) ∧
+      (ForcingJet J₀ δₚ ob.target ob.target (A₀ ∘ (ob.symm : X → M)) ((δₚ:ℝ)*initial) ∧
+       ForcingJet J₀ δₚ ob.target ob.target (B₀ ∘ (ob.symm : X → M)) ((δₚ:ℝ)*initial)) ∧
+      (ForcingJet J₀ δₚ ob.target ob.target ((F-A₀) ∘ (ob.symm : X → M)) ((δₚ:ℝ)*revisit) ∧
+       ForcingJet J₀ δₚ ob.target ob.target ((H₁-B₀) ∘ (ob.symm : X → M)) ((δₚ:ℝ)*revisit)) ∧
+      (ForcingJet J₀ δₚ ob.target ob.target (F ∘ (ob.symm : X → M)) ((δₚ:ℝ)*(initial+revisit)) ∧
+       ForcingJet J₀ δₚ ob.target ob.target (H₁ ∘ (ob.symm : X → M)) ((δₚ:ℝ)*(initial+revisit))) ∧
+      ∀ j₀ : ℕ, j₀+1 ≤ J₀ → ∀ z : Pos, (z:ℝ) ≤ δₚ →
+        RegisteredClockJet j₀ z ob.target
+          (registeredVisitVelocity ob F H₁ - registeredVisitVelocity ob A₀ B₀) revisit ∧
+        ForcingJet j₀ z ob.target ob.target
+          (actual.chartMean ob j - chartTensorField ob (physicalHermitianMeanTensor A₀ B₀).val)
+          (2^j₀*((2*initial+revisit)*revisit))
+
+theorem ReachedGaussianPartition.registered_visit_fiber [DecidableEq L]
+    (order p : ℕ) (scalar : ℝ) (step : Pos)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {e : ℝ}
+    (band : e = blockExponent stage ∨ e = blockExponent stage+2*par.β)
+    (prim : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+    (j : Fin (atoms i l).count)
+    (ℓ J₀ : ℕ) (positionPrice : ℝ)
+    (bill : Fin (ℓ+1) → ℝ) (raw : GlobalSamplingPrimary ((R i.val).packet.commonBody) n M)
+    {Cut : Type*} [Fintype Cut] [DecidableEq Cut]
+    {phase : (ℕ⊕ℕ) → M → ℝ} {wave : (ℕ⊕ℕ) → ℝ}
+    {W : MixedPhysicalWeight (ℕ⊕ℕ) n M}
+    (layout : RegisteredGridSpectrum (site.withMaterialPhases phase wave) W W W 0 Cut)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) W)
+    (rooms : RegisteredGridSpectrum.roomPaletteBound site phase wave layout cover)
+    {C₀ β₀ η₀ : ℝ} {rate : ℝ≥0} (amount : cover.countRate = rate)
+    (loss : (cover.loss:ℝ) = C₀*(β₀+η₀))
+    (ticket : ∀ q : ℕ, (q:ℝ) ≤ registeredClosedMultiplicity n (Fintype.card L)*8*
+      (rate:ℝ)*site.amplitude^(-(C₀*(β₀+η₀))) → (q:ℝ) ≤ site.amplitude^(-(4*C₀*(β₀+η₀))))
+    (origins : L → X) (mesh : Pos) (idx : Cut → Fin n → ℤ)
+    (distinct : Function.Injective (fun c => (layout.origin c,idx c)))
+    (live : Cut → Prop) (count : ℝ) :
+    let D := {q : Cut // live q}
+    let θ := (atoms i l).point j
+    let loc := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+    let c := physicalLatticeSite (step:ℝ) loc.2.val
+    let P := (R i.val).packet
+    let field := P.original loc.1
+    let ξ := field.frequency (c,field.offset c+P.samplingRadius • (P.key loc.1 θ).val)
+    let w : Pos := ⟨Real.sqrt (site.amplitude^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let cap := min (registeredClosedMultiplicity n (Fintype.card L))
+      (site.amplitude^(-(4*C₀*(β₀+η₀))))
+    ∀ (source : D → X → ℝ) (guard : D → Set X) (U V₁ : D → M → Y),
+      raw.realPosition θ = ∑ q, U q → raw.imagPosition θ = ∑ q, V₁ q →
+      (∀ q : D, (tsupport (layout.partition q.val)).Nonempty ∧
+        RegisteredFineContribution site (owner i.val) (layout.origin q.val)
+          (nativeGridCenter (origins (layout.origin q.val)) mesh (idx q.val)) (materialGridRadius n mesh)
+          J₀ (⟨1,one_pos⟩ : Pos) count w c ξ (guard q) (U q) (V₁ q) ∧
+        (∃ p : registeredFineSlotsUsed layout, p.val.1 = q.val) ∧
+        E₀.RegisteredGuardedSymbol R order p scalar step atoms par band prim i l j ℓ J₀
+          positionPrice (source q) (U q) (V₁ q) bill (guard q)) →
+      E₀.RegisteredVisitFiber R order p scalar step atoms par band prim i l j ℓ J₀
+        positionPrice bill cap raw source guard U V₁ := by
+  intro D θ₁ loc₁ c₁ packet field₁ freq width cap source guard U V₁ re im each
+  unfold ReachedGaussianPartition.RegisteredVisitFiber
+  intro Q θ loc k c w jac room P strength amp field addr ξ β N m o ob part ρ cut
+    cr si slow C L₀ L₁ V d₀ carrier G str r t fast slope T lift δₚ initial revisit actual F H₁
+  have jacNN : 0 ≤ jac := pow_nonneg (div_nonneg step.property.le w.property.le) n
+  have ampEq : Real.sqrt (Q.weight j)*Real.sqrt (jac*strength) = amp := by
+    unfold amp
+    rw [Real.sqrt_mul jacNN,Real.sqrt_mul (Q.positive j).le]
+    ring
+  have left : actual.realPosition j = F := by
+    change Real.sqrt (Q.weight j) • (Real.sqrt (jac*strength) • raw.realPosition θ₁) = _
+    rw [re,smul_smul,ampEq]
+  have right : actual.imagPosition j = H₁ := by
+    change Real.sqrt (Q.weight j) • (Real.sqrt (jac*strength) • raw.imagPosition θ₁) = _
+    rw [im,smul_smul,ampEq]
+  choose χ P₀ P₁ a b A B R₁ R₂ piece using fun q => (each q).2.2.2
+  refine ⟨left,right,χ,P₀,P₁,a,b,A,B,R₁,R₂,piece,?_⟩
+  intro A₀ B₀ mask cov J K
+  have aggregate := registered_visit_fiber_gram (site:=site) (phase:=phase) (wave:=wave)
+    layout cover rooms (C₀:=C₀) (β:=β₀) (η:=η₀) amount loss ticket origins mesh idx distinct live
+    o c ξ J₀ ⟨1,one_pos⟩ w count positionPrice amp (bill 0) (site.amplitude^(blockExponent stage/1024))
+    guard U V₁ A B R₁ R₂ (by
+      intro q
+      obtain ⟨_,_,_,er,ei,jr,ji,_⟩ := (piece q).1
+      exact ⟨(each q).1,(each q).2.1,(each q).2.2.1,(piece q).2,er,ei,jr,ji⟩)
+  have pair (x : X) (hx : x ∈ P.window ∩ ob.target) (q : D) :
+        A q (ob.symm x) = χ q x • fast r t x + T r t (χ q) (J q) x ∧
+        B q (ob.symm x) = χ q x • fast t (-r) x + T t (-r) (χ q) (K q) x := by
+      obtain ⟨_,_,_,_,_,_,_,_,_,_,live₀,_⟩ := (piece q).1
+      exact live₀ x hx
+  have sm : ContDiff ℝ ∞ mask := ContDiff.sum fun q _ => (piece q).1.2.2.2.2.2.2.2.1
+  refine ⟨sm,?_,?_,aggregate.1,aggregate.2.1,aggregate.2.2.1,?_⟩
+  · intro x hx
+    constructor
+    · simp only [A₀,Pi.smul_apply,Finset.sum_apply,fun q => (pair x hx q).1,
+        Finset.sum_add_distrib,mask,Finset.sum_smul]
+    · simp only [B₀,Pi.smul_apply,Finset.sum_apply,fun q => (pair x hx q).2,
+        Finset.sum_add_distrib,mask,Finset.sum_smul]
+  · have hc : c ∈ (E₀.equation R i).domain := by
+      apply ((E₀.buffer i.val).2.trans inter_subset_left)
+      exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp loc.2.property
+    have dom : c ∈ room.normal.domain := P.inDomain (room.subset hc)
+    have hob : ob ∈ maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
+    have reg : ContDiffAt ℝ ∞ G c :=
+      ((site.smooth (ob.symm c)).comp c
+        (contMDiffAt_symm_of_mem_maximalAtlas hob (room.normal.inside dom))).contDiffAt
+    have fq : m.frequency = ξ := by
+      change room.ground.gate c • ξ = ξ
+      rw [(room.ground.plateau c (subset_closure hc)).eq_of_nhds,one_smul]
+    have nn : 0 ≤ strength := mul_nonneg (P.density k).property (le_max_left _ _)
+    refine ⟨registered_draw_sampled_gram (w:=w) room.normal Q j step strength nn dom reg fq β,?_,?_⟩
+    · intro x hx
+      have da := ((E₀.registered_column_mask_smooth R step w par.β ⟨i,l⟩).comp_contMDiffOn
+        (contMDiffOn_symm_of_mem_maximalAtlas hob)).contDiffOn.contDiffAt (ob.open_target.mem_nhds hx)
+      exact registered_pack_gram room.normal w β Q j step strength (Q.positions (prim i l)) actual
+        _ mask x hob dom reg fq nn hx (da.differentiableAt (by simp)) (sm.differentiable (by simp) x)
+    intro re₀ im₀ realT imagT x hx
+    have eu := registered_pack_fiber ob (P.window ∩ ob.target) U A χ
+      (fun q => T r t (χ q) (J q)) R₁ amp (fast r t)
+      (fun q y hy => (pair y hy q).1) (fun q => (piece q).1.2.2.2.1)
+    have ev := registered_pack_fiber ob (P.window ∩ ob.target) V₁ B χ
+      (fun q => T t (-r) (χ q) (K q)) R₂ amp (fast t (-r))
+      (fun q y hy => (pair y hy q).2) (fun q => (piece q).1.2.2.2.2.1)
+    unfold registeredPackTail
+    rw [left,right]
+    exact Prod.ext (eu.2 x hx) (ev.2 x hx)
+  · intro j₀ hj z hz
+    have part₁ := aggregate.2.2.2 j₀ hj z hz
+    refine ⟨part₁.1,?_⟩
+    unfold GlobalSamplingPrimary.chartMean
+    rw [left,right]
+    exact part₁.2
+
+#print axioms ReachedGaussianPartition.registered_visit_fiber
 end RegisteredGaugeFirstSymbol
 end RegisteredJointCharges
 end ActualPaidPalette

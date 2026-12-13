@@ -104,6 +104,13 @@ set_option backward.isDefEq.respectTransparency false
     NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
   inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
 
+/-- The same first representatives, their support, and both position jets. -/
+def RegisteredVisitFirstPosition (ob : OpenPartialHomeomorph M X) (J : ℕ) (ell : Pos)
+    (guard : Set X) (A B : M → Y) (cost : ℝ) : Prop :=
+  (tsupport A ⊆ ob.symm '' guard ∧ tsupport B ⊆ ob.symm '' guard) ∧
+  ForcingJet J ell ob.target ob.target (A ∘ (ob.symm : X → M)) cost ∧
+  ForcingJet J ell ob.target ob.target (B ∘ (ob.symm : X → M)) cost
+
 /-- The representatives and their profile bounds are paid by the same offer. -/
 def OriginalSpatialSiteRoom.RegisteredBilledVisits
     {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {o : L}
@@ -146,6 +153,7 @@ def OriginalSpatialSiteRoom.RegisteredBilledVisits
       let amount := positionPrice*(bill p/(d₀:ℝ))
       ForcingJet J δₚ ob.target ob.target (U p.val ∘ (ob.symm : X → M)) amount ∧
       ForcingJet J δₚ ob.target ob.target (V p.val ∘ (ob.symm : X → M)) amount) ∧
+    (tsupport (U 0) ⊆ ob.symm '' guard ∧ tsupport (V 0) ⊆ ob.symm '' guard) ∧
     ∀ i, RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ G N₁.frame str ob
       (P.window ∩ ob.target) (χ i)
       (ordinaryReturnCovectors c d₀ β carrier (A i) (B i) (a i) (b i)) carrier 0 0 (U i) (V i)
@@ -162,7 +170,7 @@ theorem OriginalSpatialSiteRoom.RegisteredBilledVisits.forget
     {J : ℕ} {positionPrice : ℝ}
     (paid : R.RegisteredBilledVisits j θ c w L₀ source guard F H grade bill J positionPrice) :
     R.RegisteredFineVisits j θ c w L₀ source guard F H := by
-  obtain ⟨χ,A,B,a,b,U,V,ef,eh,zero,draw,below,identity,nested,_,_,_,_,reps⟩ := paid
+  obtain ⟨χ,A,B,a,b,U,V,ef,eh,zero,draw,below,identity,nested,_,_,_,_,_,reps⟩ := paid
   exact ⟨χ,A,B,a,b,U,V,ef,eh,zero,draw,below,identity,nested,reps⟩
 
 #print axioms OriginalSpatialSiteRoom.RegisteredBilledVisits.forget
@@ -560,7 +568,7 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       obtain ⟨ψ,_,_,offer⟩ := bought origins (G.origin q.val) (idx q.val)
       let guard := ob.target.indicator (ψ ∘ (ob.symm : X → M))
       obtain ⟨_,χ,below,flat,identity,chiSmooth,nested,_,guardInside,placed,
-          _,A,B,u,w,_,zero,_,_,_,_,profiles,U,V,_,_,_,_,reps,lastU,lastV,smoothU,smoothV,
+          _,A,B,u,w,_,zero,_,_,_,_,profiles,U,V,_,_,suppU,suppV,reps,lastU,lastV,smoothU,smoothV,
           stress,leading,cell,positions,home,slow,sharp,motion⟩ :=
         offer (fun _ => step) arity selected packets haloNN tested key anchor (allNodes key sameRoom)
       let F := ∑ k ∈ Finset.range (L₀+1), U k
@@ -576,7 +584,9 @@ theorem OriginalTerminalTemplates.registered_fine_angular_live_billed [Decidable
       · exact ⟨smoothU,smoothV,ku,kv,guardInside,placed,cell,slow,observed⟩
       · exact ⟨χ,A,B,u,w,U,V,rfl,rfl,zero,leading,below,identity,nested,flat,chiSmooth,profiles,
           fun p => registered_visit_position_invoice d₀ positionPrice
-            (A:=solution p*h₀^(-par.η)) (positions p),reps⟩
+            (A:=solution p*h₀^(-par.η)) (positions p),
+          ⟨(suppU 0).trans (image_mono (below 0)),(suppV 0).trans (image_mono (below 0))⟩,
+          reps⟩
     choose T U V bundle using buy
     have su (q : D) : ContMDiff IM 𝓘(ℝ,Y) ∞ (U q) := (bundle q).2.1.1
     have sv (q : D) : ContMDiff IM 𝓘(ℝ,Y) ∞ (V q) := (bundle q).2.1.2.1
