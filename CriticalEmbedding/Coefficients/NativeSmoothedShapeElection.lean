@@ -4945,14 +4945,14 @@ private theorem ReachedGaussianTarget.nativeExtension_read (order k grade:ℕ) (
     (H₁.intensities R E₀ k C i) grade (R i.val).ground.compactCenter
     (H₁.coefficient R E₀ order k C i) (H₁.thick R E₀ order k C i)).choose_spec
 
-private def ReachedGaussianTarget.localPrimary (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) (z:Model) :
+def ReachedGaussianTarget.localPrimary (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) (z:Model) :
     ChartForm Model :=
   let α := materialChartPart (chartOf i.val) (E₀.amplitude R i)
   α z ^ 2 • covectorChartForm (E₀.equation R i).stress (H₁.nativeExtension R E₀ order k grade C i z) +
     materialSlotForm (materialAmplitudeCorrectionSlots (E₀.gaussian R order i)
       (H₁.coefficient R E₀ order k C i) α grade z)
 
-private theorem ReachedGaussianTarget.localPrimary_symmetric (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.localPrimary_symmetric (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
     (z u v:Model) :
     H₁.localPrimary R E₀ order k grade C i z u v=H₁.localPrimary R E₀ order k grade C i z v u := by
   dsimp only [ReachedGaussianTarget.localPrimary]
@@ -10657,7 +10657,7 @@ private def materialEntryEncode {S : Type} [NormedAddCommGroup S] [NormedSpace �
     StrongDual ℝ S →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n) :=
   (bilinearEntries n).comp (normalMeanStressReader j)
 
-private def materialEntryDecode {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
+def materialEntryDecode {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
     [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare Model) :
     EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] StrongDual ℝ S :=
   (materialEntryEncode j).toLinearMap.leftInverse.toContinuousLinearMap
@@ -10734,7 +10734,7 @@ def physicalNormalColumnRead {S:Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
   (normalMeanStressReader tensor).comp ((ContinuousLinearMap.compL ℝ S (CriticalEmbedding.E h) ℝ)
     (PiLp.proj 2 (fun _ : Fin h => ℝ) i))
 
-private theorem actual_normal_nb09_fields {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+theorem actual_normal_nb09_fields {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
     [FiniteDimensional ℝ S] {F:M→Target} {e:OpenPartialHomeomorph M Model} {σ:ℝ} {h:ℕ}
     («D»:NormalMeanChart S h F e σ) (J ν:ℕ) (v:{s:ℝ // 0<s}) (rFee frameFee K:ℝ) (hK:0≤K)
     (raw:WeightedJetBound (J+1) v «D».domain «D».row rFee)
@@ -12889,7 +12889,7 @@ private def materialSlotAssembler : (Fin n×Fin n→ℝ)→L[ℝ]ChartForm Model
       simp only [RingHom.id_apply,ContinuousLinearMap.smul_apply,materialSlotForm_read,Pi.smul_apply,
         smul_eq_mul] }
 
-private theorem ReachedGaussianTarget.own_tensor_chart (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.own_tensor_chart (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
     {z:Model} (hz:z∈(site.chart (owner i.val)).target) :
     chartTensorField (site.chart (owner i.val)) (H₁.contribution R E₀ order j k C i).val z=
       H₁.localPrimary R E₀ order j k C i z := by
@@ -13063,7 +13063,7 @@ theorem ReachedGaussianTarget.normalized_native_tensor (order j k:ℕ) (C:ℝ) (
 
 /-- In any true observing chart an original contribution vanishes on a
 neighborhood of every material point outside its amplitude support. -/
-private theorem ReachedGaussianTarget.observer_off_amplitude (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.observer_off_amplitude (order j k:ℕ) (C:ℝ) (i:↥E₀.labels)
     (observer:L) (z:Model) (hz:z∈(site.chart observer).target)
     (off:(site.chart observer).symm z∉tsupport (E₀.amplitude R i)) :
     chartTensorField (site.chart observer) (H₁.contribution R E₀ order j k C i).val=ᶠ[𝓝 z] 0 := by
@@ -13488,7 +13488,7 @@ private theorem ReachedGaussianTarget.scaled_placed_forcing_read (order k : ℕ)
     ContinuousLinearMap.sub_apply,smul_eq_mul]
   ring
 
-private theorem ReachedGaussianTarget.scaled_placed_forcing_price (order k J : ℕ) (C gain : ℝ)
+theorem ReachedGaussianTarget.scaled_placed_forcing_price (order k J : ℕ) (C gain : ℝ)
     (i : ↥E₀.labels) (w v : {s : ℝ // 0<s}) (within : (v:ℝ)≤w)
     (bumps : E₀.PhysicalBumps R w) (siteSmall : (site.scale:ℝ)≤1) (Dₜ Dₙ : ℝ) :
     let N := E₀.equation R i
@@ -13528,7 +13528,7 @@ private theorem ReachedGaussianTarget.scaled_placed_forcing_price (order k J : �
   rw [square]
   exact H₁.scaled_placed_forcing_read R E₀ order k C gain i z hz
 
-private theorem ReachedGaussianTarget.placed_native_from_scaled (order k J : ℕ) (C gain : ℝ)
+theorem ReachedGaussianTarget.placed_native_from_scaled (order k J : ℕ) (C gain : ℝ)
     (pos : 0<gain) (i : ↥E₀.labels) (v : {s:ℝ // 0<s})
     (F : ↥E₀.labels → QuarticMeanField n M)
     (germ : E₀.PlacedMaterialGerms R order k C H₁.tensorField F)
@@ -18954,7 +18954,7 @@ private def spatialGradeSum {I : Type*} [Fintype I] (p : ℕ) (d : ℝ)
     let V := finiteNormalMean Finset.univ (F j)
     ⟨(d^j.val) • V.field, V.smooth.const_smul (d^j.val)⟩
 
-private theorem ReachedGaussianPartition.placed_observed_grade (J : ℕ) (v w : {s:ℝ // 0<s})
+theorem ReachedGaussianPartition.placed_observed_grade (J : ℕ) (v w : {s:ℝ // 0<s})
     (one : (v:ℝ)≤1) (bumps : E₀.PhysicalBumps R w)
     (F : ↥E₀.labels → QuarticMeanField n M) (fee:ℝ) (nn:0≤fee)
     (supp : ∀ i,tsupport (F i).field ⊆ tsupport (E₀.amplitude R i))
