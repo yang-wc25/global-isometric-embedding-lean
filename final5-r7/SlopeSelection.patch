@@ -1,0 +1,756 @@
+diff --git a/CriticalEmbedding/Feedback/FundedInverseSchedule.lean b/CriticalEmbedding/Feedback/FundedInverseSchedule.lean
+--- a/CriticalEmbedding/Feedback/FundedInverseSchedule.lean
++++ b/CriticalEmbedding/Feedback/FundedInverseSchedule.lean
+@@ -176,8 +176,9 @@
+     (F : M → CriticalEmbedding.E (criticalDim n)) (e : Scale) (μ guard B : ℝ) : Prop :=
+   ∃ J : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J ∧
+   ∃ high : ℕ → ℕ → ℝ, (∀ m N, 0 ≤ high m N) ∧
+   ∃ (rooms : Finset M) (chart : ↥rooms → idx) (fullPrice : ↥rooms → ℝ),
++    μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1 ∧
+     Endpoint.FundedNormalInverseRows ag jg q F e μ guard B J high rooms chart fullPrice
+ 
+ /-- Retain both purchased prices when hiding the amplitude quantifier. -/
+ theorem _root_.CriticalEmbedding.Endpoint.FundedNormalInverseRows.toInverse
+@@ -188,11 +189,12 @@
+     {J : ℕ} {high : ℕ → ℕ → ℝ} {rooms : Finset M} {chart : ↥rooms → idx}
+     {fullPrice : ↥rooms → ℝ}
+     (funded : Endpoint.FundedNormalInverseRows ag jg q F e μ guard B J high rooms chart fullPrice)
+     (order : physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J)
+-    (nonneg : ∀ m N, 0 ≤ high m N) :
++    (nonneg : ∀ m N, 0 ≤ high m N)
++    (cheap : μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1) :
+     Endpoint.FundedRightInverseRows ag jg q F e μ guard B :=
+-  ⟨J,order,high,nonneg,rooms,chart,fullPrice,funded⟩
++  ⟨J,order,high,nonneg,rooms,chart,fullPrice,cheap,funded⟩
+ 
+ /-- Forget the inverse estimate without changing the partition or the
+ charts on either side of the smoothing step. -/
+ theorem _root_.CriticalEmbedding.Endpoint.FundedRightInverseRows.toRows
+@@ -201,9 +203,9 @@
+     {jg : S ≃ₗ[ℝ] SymmetricSquare Model} {q : ℕ}
+     {F : M → CriticalEmbedding.E (criticalDim n)} {e : Scale} {μ guard B : ℝ}
+     (funded : Endpoint.FundedRightInverseRows ag jg q F e μ guard B) :
+     Endpoint.FundedUpdatedRoomRows ag jg q F e μ guard B := by
+-  obtain ⟨_,_,_,_,rooms,chart,_,part,total,inside,per⟩ := funded
++  obtain ⟨_,_,_,_,rooms,chart,_,_,part,total,inside,per⟩ := funded
+   refine ⟨rooms,chart,part,total,inside,?_⟩
+   intro mOrd c l i ep f₀
+   obtain ⟨old,ef,gain,support,stress,frame,row,_,atState⟩ := per mOrd 0 c l
+   refine ⟨old,ef,gain,support,stress,frame,row,?_⟩
+@@ -251,10 +253,21 @@
+             sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
+             UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee budget
+               (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice))
+ 
+-/-- Specialize the public interval at half the cap, retaining the same
+-installation and all the original run data. -/
++/-- Any posted cost can be paid by decreasing the graph amplitude. -/
++private theorem funded_graph_slope_cap {maxA : ℝ} (posA : 0 < maxA) (C : ℝ) :
++    ∃ A ∈ Ioo 0 maxA, A * C < 1 := by
++  let cap := min maxA (1 / (1 + |C|))
++  have hc : 0 < cap := lt_min posA (by positivity)
++  have under : cap/2 < 1 / (1 + |C|) := (half_lt_self hc).trans_le (min_le_right _ _)
++  have fee : C ≤ 1 + |C| := (le_abs_self _).trans (le_add_of_nonneg_left zero_le_one)
++  refine ⟨cap/2,⟨half_pos hc,(half_lt_self hc).trans_le (min_le_left _ _)⟩,?_⟩
++  exact (mul_le_mul_of_nonneg_left fee (half_pos hc).le).trans_lt
++    ((lt_div_iff₀ (by positivity)).mp under)
++
++/-- Specialize the public interval after buying the room prices. Retain
++the same installation, a uniform power bound and all original run data. -/
+ theorem _root_.CriticalEmbedding.Endpoint.NativeNormalPricedComponentRun.toInverse
+     {idx : Type*} [Fintype idx] {ag : BufferedScalarAtlas idx n M} {g : Reference.Draft.Metric n M}
+     {h7 : 7 ≤ n} {heightMap : M → CriticalEmbedding.E Q} {chord gap L₀ α₀ guard : ℝ} {hg : 0 < guard}
+     {labels : Type*} [DecidableEq labels] {velocity errorFee : ℕ → Fin 4 → ℝ≥0}
+@@ -271,11 +284,15 @@
+   obtain ⟨blocks,ticket,mc,mcPos,metric,install⟩ := run
+   refine ⟨blocks,ticket,mc,mcPos,metric,?_⟩
+   intro request req analytic h spec depth
+   obtain ⟨rooms,chart,fullPrice,maxA,ratio,posA,atA⟩ := install request req
+-  obtain ⟨F,smooth,e,μ,hμ,hμ₁,I,length,_,rows,series⟩ :=
+-    atA (maxA/2) ⟨half_pos posA,half_lt_self posA⟩
+-  exact ⟨F,smooth,e,μ,hμ,hμ₁,I,length,rows.toInverse order nonneg,series⟩
++  obtain ⟨A,hA,under⟩ := funded_graph_slope_cap posA
++    (ratio * (1 + ∑ l, |fullPrice l|)^(J+1))
++  obtain ⟨F,smooth,e,μ,hμ,hμ₁,I,length,slope,rows,series⟩ := atA A hA
++  have cheap : μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1 := by
++    rw [slope,mul_assoc]
++    exact under
++  exact ⟨F,smooth,e,μ,hμ,hμ₁,I,length,rows.toInverse order nonneg cheap,series⟩
+ 
+ #print axioms CriticalEmbedding.Endpoint.NativeNormalPricedComponentRun.toInverse
+ 
+ local notation "GroupedFundedInverseSchedules" inventory:arg basis:arg bounds:arg =>
+diff --git a/CriticalEmbedding/Feedback/FundedInverseFailure.lean b/CriticalEmbedding/Feedback/FundedInverseFailure.lean
+--- a/CriticalEmbedding/Feedback/FundedInverseFailure.lean
++++ b/CriticalEmbedding/Feedback/FundedInverseFailure.lean
+@@ -32,9 +32,10 @@
+     {κ : Type*} [DecidableEq κ] :
+     ∃ J : ℕ, physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J ∧
+     ∃ high : ℕ → ℕ → ℝ, (∀ m N, 0 ≤ high m N) ∧
+     ∃ (rooms : Finset M) (chart : ↥rooms → idx) (fullPrice : ↥rooms → ℝ)
+-      (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)), (∀ x : M, ∑ l, part l x = 1) ∧
++      (part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M)),
++      μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1 ∧ (∀ x : M, ∑ l, part l x = 1) ∧
+       (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
+       ∀ (c : idx → X) (r NOrd : ℕ) (l : ↥rooms),
+         let i := chart l
+         let ep := ag.nativeCharts c s i
+@@ -66,10 +67,10 @@
+                 ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 ∧
+                 ‖fderiv ℝ (fun y ↦ metricKernelProjection
+                   (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ rowBound ∧
+                 ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖ := by
+-  obtain ⟨J,order,high,nn,rooms,chart,fullPrice,part,total,inside,updates⟩ := funded
+-  refine ⟨J,order,high,nn,rooms,chart,fullPrice,part,total,inside,?_⟩
++  obtain ⟨J,order,high,nn,rooms,chart,fullPrice,cheap,part,total,inside,updates⟩ := funded
++  refine ⟨J,order,high,nn,rooms,chart,fullPrice,part,cheap,total,inside,?_⟩
+   intro c r NOrd l i ep f₀
+   obtain ⟨old,ef,gainF,support,stress,frame,row,normal,move⟩ :=
+     updates (blocks.block r).grade NOrd c l
+   refine ⟨old,ef,gainF,support,stress,frame,row,normal,?_⟩
+@@ -125,9 +126,9 @@
+                 ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 ∧
+                 ‖fderiv ℝ (fun y ↦ metricKernelProjection
+                   (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ rowBound ∧
+                 ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖ := by
+-  obtain ⟨_,_,_,_,rooms,chart,_,part,total,inside,updates⟩ :=
++  obtain ⟨_,_,_,_,rooms,chart,_,part,_,total,inside,updates⟩ :=
+     funded.at_reached_normal_sites (κ:=κ) blocks g smooth hμ hμ₁ hg
+   refine ⟨rooms,chart,part,total,inside,?_⟩
+   intro c r l i ep f₀
+   obtain ⟨old,ef,gainF,support,stress,frame,row,_,move⟩ := updates c r 0 l
+diff --git a/CriticalEmbedding/Feedback/FundedSlopeWindow.lean b/CriticalEmbedding/Feedback/FundedSlopeWindow.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedSlopeWindow.lean
+@@ -0,0 +1,180 @@
++import CriticalEmbedding.Feedback.FundedInverseSchedule
++
++noncomputable section
++namespace CriticalEmbedding.Endpoint
++
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
++  Installation.NativeAccelerationJets Installation.TerminalMetricBudget Installation.TerminalShapeBudget
++  Installation.TerminalMetricBudget.InstalledPacket CriticalEmbedding.Phase1
++  Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.NewBatch09
++open scoped BigOperators ContDiff Topology NNReal Classical
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 3200000
++set_option synthInstance.maxHeartbeats 170000
++open Installation.DonorGramJets (nativeScale)
++open Installation.NativeTangentialLeakageJets
++open CriticalEmbedding.Reference CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++
++variable {n q : ℕ} {M idx S : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++
++/-- The first amplitude only needs the initial allowance. Prices chosen
++after this request do not license decreasing the installed amplitude. -/
++theorem funded_entry_request_le (ag : BufferedScalarAtlas idx n M)
++    (blocks : PhysicalTransferBlocks ag) {guard mc : ℝ} (hg : 0 < guard)
++    (mcPos : 0 < mc) {request : ℕ → ℝ} (req : ∀ k, 0 < request k) :
++    installedQuarticAmplitude ag blocks (weightInitialAllowance request mc) guard hg ≤ request 0 := by
++  have start := installedQuarticAmplitude_spec ag blocks (weightInitialAllowance request mc)
++    (weightInitialAllowance_pos req mcPos) guard hg
++  exact start.2.2.trans ((finiteExitCap_le_uniform ag blocks _ guard hg 0).trans
++    ((min_le_left _ _).trans (min_le_left _ _)))
++
++/-- The tail of a request does not alter the selected first amplitude. -/
++theorem funded_entry_request_same (ag : BufferedScalarAtlas idx n M)
++    (blocks : PhysicalTransferBlocks ag) {guard mc : ℝ} (hg : 0 < guard)
++    {request later : ℕ → ℝ} (same : request 0 = later 0) :
++    installedQuarticAmplitude ag blocks (weightInitialAllowance request mc) guard hg =
++      installedQuarticAmplitude ag blocks (weightInitialAllowance later mc) guard hg :=
++  installedQuarticAmplitude_initial_congr ag blocks _ _ guard hg
++    (congrArg (fun x ↦ min x mc) same)
++
++/-- The same threshold pays the finite family, its sum and its product
++with any one cost fixed before the slope. Empty families are allowed. -/
++theorem funded_room_slope_window {I : Type*} [Fintype I] (P : I → ℝ)
++    {ε : ℝ} (hp : 0 < ε) (cost : ℝ) :
++    ∃ u : ℝ, 0 < u ∧ ∀ μ ∈ Ioo 0 u,
++      μ < ε ∧ μ * |cost| < ε ∧ (∀ i, μ * |P i| < ε) ∧
++      μ * (1 + |cost|) * (1 + ∑ i, |P i|) < ε := by
++  let T := ∑ i, |P i|
++  have nn : 0 ≤ T := Finset.sum_nonneg (fun i _ ↦ abs_nonneg _)
++  have left : 1 ≤ 1 + |cost| := le_add_of_nonneg_right (abs_nonneg _)
++  have right : 1 ≤ 1 + T := le_add_of_nonneg_right nn
++  refine ⟨ε / ((1 + |cost|) * (1 + T)),div_pos hp (by positivity),?_⟩
++  intro μ live
++  have pos := live.1
++  have bound : μ * (1 + |cost|) * (1 + T) < ε := by
++    rw [mul_assoc]
++    exact (lt_div_iff₀ (by positivity)).mp live.2
++  have step : μ * (1 + |cost|) < ε :=
++    (le_mul_of_one_le_right (by positivity) right).trans_lt bound
++  have unit := le_mul_of_one_le_right pos.le left
++  refine ⟨unit.trans_lt step,
++    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) pos.le).trans_lt step,?_,bound⟩
++  intro l
++  have single : |P l| ≤ T := Finset.single_le_sum
++    (f:=fun i ↦ |P i|) (fun i _ ↦ abs_nonneg _) (Finset.mem_univ l)
++  exact (mul_le_mul unit (single.trans (le_add_of_nonneg_left zero_le_one))
++    (abs_nonneg _) (by positivity)).trans_lt bound
++
++/-- Preserve the chart purchase and the original initial amplitude.
++The slope may now be prescribed throughout a positive interval chosen
++after all room prices and the graph ratio are known. -/
++theorem NativeNormalPricedComponentRun.slopeWindow
++    {idx : Type*} [Fintype idx] {ag : BufferedScalarAtlas idx n M} {g : Reference.Draft.Metric n M}
++    {h7 : 7 ≤ n} {heightMap : M → CriticalEmbedding.E ((n-2)*(n-1)/2)} {chord gap L₀ α₀ guard : ℝ} {hg : 0 < guard}
++    {labels : Type*} [DecidableEq labels] {velocity errorFee : ℕ → Fin 4 → ℝ≥0}
++    {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
++    {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++    {jg : S ≃ₗ[ℝ] SymmetricSquare X} {q J : ℕ} {B : ℝ} {high : ℕ → ℕ → ℝ}
++    (run : Endpoint.NativeNormalPricedComponentRun ag g h7 heightMap chord gap L₀ α₀ guard hg
++      labels velocity errorFee sampling jg q J B high) :
++  ∃ blocks : PhysicalTransferBlocks ag,
++      (ObservedQuarticBlockPrices blocks (fun r ↦ quarticBlockComparisonPrice
++        (Convergence.Checks.outputGrade (blockExponent (r+1))) (velocity r) (errorFee r)) (fun r ↦ quarticBlockVelocityPrice (velocity r)) ∧
++        ∀ r, CorrectionSourceObservation ag (blocks.block r)
++          (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
++    ∃ (mc : ℝ) (mcPos : 0 < mc), WeightMetricAllowance g ag mc ∧ ∀ request : ℕ → ℝ, ∀ req : ∀ j, 0 < request j,
++      let analytic := weightInitialAllowance request mc
++      let h := installedQuarticAmplitude ag blocks analytic guard hg
++      let spec := installedQuarticAmplitude_spec ag blocks analytic (weightInitialAllowance_pos req mcPos) guard hg
++      let depth := nativeGridFeedbackDepth n
++      h ≤ request 0 ∧
++      ∃ (rooms : Finset M) (chart : ↥rooms → idx) (fullPrice : ↥rooms → ℝ)
++        (maxA ratio : ℝ), 0 < maxA ∧ 0 < ratio ∧
++      ∀ ε : ℝ, 0 < ε → ∀ cost : ℝ, ∃ upper : ℝ, 0 < upper ∧
++        ∀ μ : ℝ, ∀ live : μ ∈ Ioo 0 upper,
++        μ < ε ∧ μ * |cost| < ε ∧ (∀ l, μ * |fullPrice l| < ε) ∧
++        μ * (1 + |cost|) * (1 + ∑ l, |fullPrice l|) < ε ∧
++        ∃ A ∈ Ioo 0 maxA, μ = A * ratio ∧
++      ∃ (F : M → CriticalEmbedding.E (criticalDim n)) (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ F)
++        (e : {v : ℝ // 0 < v}) (hμ₁ : μ ≤ 1)
++        (I : FiniteInstallationTo g heightMap (criticalHeightReadout n h7) F (chord/2) (gap/4)),
++        2 ≤ I.K ∧
++        Endpoint.FundedNormalInverseRows ag jg q F e μ guard B J high rooms chart fullPrice ∧
++        (∀ c : idx → X, ∃ narrow : (e:ℝ) ≤ 1, ∃ (budget : ℕ → ℝ) (rowPrice : ℝ),
++          (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧ budget 0 = analytic 0 ∧
++          installedQuarticAmplitude ag blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
++          EndpointReferenceTable ag blocks c e F budget guard hg ∧
++          InstalledReferenceRows ag blocks.block c e F h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
++          EndpointCorrectionOrderReader ag blocks (allQuarticOrders blocks depth) c e narrow g F μ L₀ α₀ h budget guard hg ∧
++          FeedbackReferenceTables ag c e F h (blocks.block 0).ε (allQuarticOrders blocks depth 0) ∧
++          (ReachedFeedbackComponents (κ:=labels) ag blocks depth g F smooth μ live.1 hμ₁ c e narrow velocity errorFee budget
++            sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice →
++            UniformFeedbackPhysicalSeries ag blocks (allQuarticOrders blocks depth) g F μ c e narrow velocity errorFee budget
++              (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)) := by
++  obtain ⟨blocks,ticket,mc,mcPos,metric,install⟩ := run
++  refine ⟨blocks,ticket,mc,mcPos,metric,?_⟩
++  intro request req analytic h spec depth
++  obtain ⟨rooms,chart,fullPrice,maxA,ratio,posA,atA⟩ := install request req
++  have posRatio : 0 < ratio := by
++    obtain ⟨_,_,_,_,positive,_,_,_,slope,_⟩ :=
++      atA (maxA/2) ⟨half_pos posA,half_lt_self posA⟩
++    exact pos_of_mul_pos_right (positive.trans_eq slope) (half_pos posA).le
++  refine ⟨funded_entry_request_le ag blocks hg mcPos req,rooms,chart,fullPrice,maxA,ratio,
++    posA,posRatio,?_⟩
++  intro ε hp cost
++  obtain ⟨u,hu,paid⟩ := funded_room_slope_window fullPrice hp cost
++  refine ⟨min u (maxA*ratio),lt_min hu (mul_pos posA posRatio),?_⟩
++  intro μ live
++  obtain ⟨small,fee,each,total⟩ := paid μ ⟨live.1,live.2.trans_le (min_le_left _ _)⟩
++  let A := μ / ratio
++  have hA : A ∈ Ioo 0 maxA :=
++    ⟨div_pos live.1 posRatio,(div_lt_iff₀ posRatio).mpr (live.2.trans_le (min_le_right _ _))⟩
++  have slope : μ = A * ratio := (div_mul_cancel₀ μ posRatio.ne').symm
++  refine ⟨small,fee,each,total,A,hA,slope,?_⟩
++  obtain ⟨F,smooth,e,s,_,unit,I,length,actual,rows,series⟩ := atA A hA
++  have same : s = μ := actual.trans slope.symm
++  clear actual
++  subst s
++  exact ⟨F,smooth,e,unit,I,length,rows,series⟩
++
++#print axioms funded_entry_request_le
++#print axioms funded_entry_request_same
++#print axioms funded_room_slope_window
++#print axioms NativeNormalPricedComponentRun.slopeWindow
++
++/-- One cap for every room and every degree through the reserved order. -/
++theorem funded_room_power_price {I : Type*} [Fintype I] {P : I → ℝ} {J : ℕ} {μ : ℝ}
++    (hp : 0 < μ) (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1)
++    (l : I) (d : ℕ) (hd : d ≤ J+1) : μ * |P l|^d < 1 := by
++  have nonneg : 0 ≤ ∑ i, |P i| := Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
++  have single : |P l| ≤ ∑ i, |P i| :=
++    Finset.single_le_sum (f:=fun i ↦ |P i|) (fun _ _ ↦ abs_nonneg _) (Finset.mem_univ l)
++  have cmp : |P l| ≤ 1 + ∑ i, |P i| := single.trans (le_add_of_nonneg_left zero_le_one)
++  exact (mul_le_mul_of_nonneg_left
++    ((pow_le_pow_left₀ (abs_nonneg _) cmp d).trans
++      (pow_le_pow_right₀ (le_add_of_nonneg_right nonneg) hd)) hp.le).trans_lt cheap
++
++/-- The unnormalized price is at most the square root of the slope. -/
++theorem funded_room_sqrt_price {I : Type*} [Fintype I] {P : I → ℝ} {J : ℕ} {μ : ℝ}
++    (hp : 0 < μ) (one : 1 ≤ J) (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1)
++    (l : I) : μ * P l ≤ Real.sqrt μ := by
++  have sq := funded_room_power_price hp cheap l 2 (by omega)
++  apply (mul_le_mul_of_nonneg_left (le_abs_self _) hp.le).trans
++  apply Real.le_sqrt_of_sq_le
++  rw [mul_pow,pow_two μ,mul_assoc]
++  exact mul_le_of_le_one_right hp.le sq.le
++
++#print axioms funded_room_power_price
++#print axioms funded_room_sqrt_price
++
++end CriticalEmbedding.Endpoint
++end
+diff --git a/CriticalEmbedding/Feedback/FundedSlopeJets.lean b/CriticalEmbedding/Feedback/FundedSlopeJets.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedSlopeJets.lean
+@@ -0,0 +1,157 @@
++import CriticalEmbedding.Feedback.FundedSlopeWindow
++import CriticalEmbedding.Feedback.FundedInverseFailure
++
++noncomputable section
++namespace CriticalEmbedding.Endpoint
++
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
++open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
++  Installation.NativeAccelerationJets Installation.TerminalMetricBudget Installation.TerminalShapeBudget
++  Installation.TerminalMetricBudget.InstalledPacket CriticalEmbedding.Phase1
++  Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.NewBatch09
++open scoped BigOperators ContDiff Topology NNReal Classical
++attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
++
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 3200000
++set_option synthInstance.maxHeartbeats 170000
++open Installation.DonorGramJets (nativeScale)
++open Installation.NativeTangentialLeakageJets
++open CriticalEmbedding.Reference CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++
++variable {n q : ℕ} {M idx S : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++
++/-- Remove the slope normalization on the old chart without narrowing
++its domain. The full jet price is the posted price times the actual slope. -/
++theorem funded_old_second_form_budget {V : Set X} {J : ℕ} {f : X → Y} {μ C : ℝ}
++    (op : IsOpen V) (hp : 0 < μ)
++    (row : Installation.TerminalSampledShape.NativeFundedFullNormalRoomJet J V μ f C) :
++    JetBudget J nativeScale V V (nativeSecondFormArray f) (μ * C) := by
++  unfold Installation.TerminalSampledShape.NativeFundedFullNormalRoomJet at row
++  have paid := JetBudget.const_smul op (Subset.refl V) μ row
++  have undo : μ • (fun y ↦ μ⁻¹ • nativeSecondFormArray f y) = nativeSecondFormArray f := by
++    funext y
++    rw [Pi.smul_apply,smul_smul,mul_inv_cancel₀ hp.ne',one_smul]
++  rw [undo,abs_of_pos hp] at paid
++  exact paid
++
++/-- Consume the simultaneous power bound recorded by the selected installation. -/
++theorem funded_old_second_form_sqrt {I : Type*} [Fintype I] {P : I → ℝ}
++    {V : Set X} {J : ℕ} {f : X → Y} {μ : ℝ}
++    (op : IsOpen V) (hp : 0 < μ) (one : 1 ≤ J)
++    (cheap : μ * (1 + ∑ i, |P i|)^(J+1) < 1) (l : I)
++    (row : Installation.TerminalSampledShape.NativeFundedFullNormalRoomJet J V μ f (P l)) :
++    JetBudget J nativeScale V V (nativeSecondFormArray f) (Real.sqrt μ) :=
++  JetBudget.le (funded_old_second_form_budget op hp row)
++    (funded_room_sqrt_price hp one cheap l)
++
++/-- Constant rescaling of the norm of an iterated derivative does not
++require smoothness. The Fréchet derivative uses the field convention. -/
++private theorem funded_rescale_iterated_norm {V : Type} [NormedAddCommGroup V]
++    [NormedSpace ℝ V] (c : ℝ) (f : X → V) (x : X) (d : ℕ) :
++    ‖iteratedFDeriv ℝ d (c • f) x‖ = |c| * ‖iteratedFDeriv ℝ d f x‖ := by
++  induction d generalizing V with
++  | zero =>
++    rw [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_zero,Pi.smul_apply,norm_smul,Real.norm_eq_abs]
++  | succ d ih =>
++    rw [← norm_iteratedFDeriv_fderiv,← norm_iteratedFDeriv_fderiv,fderiv_const_smul_field]
++    apply ih
++
++/-- The full Hessian of the actual increment has the posted high price
++times the same slope. This includes derivative orders zero and one. -/
++theorem funded_change_hessian_price {μ b C : ℝ} (hp : 0 < μ) {d : ℕ} {z : X} {f : X → Y}
++    (row : b^(d-1) * ‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • f)) z‖ ≤ C) :
++    b^(d-1) * ‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian f) z‖ ≤ μ * C := by
++  have undo : ShapeResponse.rawHessian f = μ • ShapeResponse.rawHessian (μ⁻¹ • f) := by
++    change fderiv ℝ (fderiv ℝ f) = μ • fderiv ℝ (fderiv ℝ (μ⁻¹ • f))
++    rw [fderiv_const_smul_field,fderiv_const_smul_field,smul_smul,mul_inv_cancel₀ hp.ne',one_smul]
++  rw [undo,funded_rescale_iterated_norm,abs_of_pos hp,mul_left_comm]
++  exact mul_le_mul_of_nonneg_left row hp.le
++
++#print axioms funded_old_second_form_budget
++#print axioms funded_old_second_form_sqrt
++#print axioms funded_change_hessian_price
++
++/-- Keep both the normalized and original prices at the same reached
++state, in the original rooms. Pick the block and derivative order before
++calling the slope window when both costs are to be small. -/
++theorem FundedNormalInverseRows.at_reached_priced_sites
++    {ag : BufferedScalarAtlas idx n M} {j : S ≃ₗ[ℝ] SymmetricSquare X}
++    {F : M → Y} {s : {v : ℝ // 0 < v}} {μ guard rowBound : ℝ}
++    {J : ℕ} {high : ℕ → ℕ → ℝ} {rooms : Finset M} {chart : ↥rooms → idx}
++    {fullPrice : ↥rooms → ℝ}
++    (funded : FundedNormalInverseRows ag j q F s μ guard rowBound J high rooms chart fullPrice)
++    (blocks : PhysicalTransferBlocks ag) (g : Reference.Draft.Metric n M)
++    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (hg : 0 < guard)
++    {κ : Type*} [DecidableEq κ] :
++    ∃ part : SmoothPartitionOfUnity (↥rooms) IM M (univ : Set M), (∀ x : M, ∑ l, part l x = 1) ∧
++      (∀ l, tsupport (part l) ⊆ (ag.chart (chart l)).source) ∧
++      ∀ (c : idx → X) (r NOrd : ℕ) (l : ↥rooms),
++        let i := chart l
++        let ep := ag.nativeCharts c s i
++        let f₀ := nativeReferenceMap ag c s F i
++        ∃ (old : NormalMeanChart S q F ep ((s:ℝ)*μ))
++          (ef : X → CriticalEmbedding.E q →L[ℝ] Y)
++          (gainF : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q),
++          old.support = ep '' tsupport (part l) ∧ old.stress = j ∧
++          old.frame = (fun z ↦ (ef z).comp (gainF z)) ∧
++          old.row = physicalMaterialShapeRow j μ f₀ ef gainF ∧
++          Installation.TerminalSampledShape.NativeFundedFullNormalRoomJet J old.domain μ f₀ (fullPrice l) ∧
++          JetBudget J nativeScale old.domain old.domain (nativeSecondFormArray f₀) (μ * fullPrice l) ∧
++          ∀ (hs : (s:ℝ) ≤ 1) (budget : ℕ → ℝ) (p : PhysicalIterationState (n:=n) (M:=M)),
++            p.amplitude ≤ finiteExitCap ag blocks budget guard hg r → ‖p.low ag c s‖ ≤ guard →
++            ∀ (sampling : PhysicalFeedbackParameters n r) (windows : FeedbackMaterialWindows ag κ),
++            let site := reachedMixedPhysicalSite ag blocks c s hs g F smooth μ hμ hμ₁ r sampling p windows
++            let fbar := nativeReferenceMap ag c s site.reference i
++            let moved := carrierTransportedFrame f₀ fbar ef
++            ∃ upd : NormalMeanChart S q site.reference ep ((s:ℝ)*μ),
++              upd.domain = old.domain ∧ upd.support = old.support ∧ upd.metric = old.metric ∧
++              upd.stress = old.stress ∧ upd.frame = (fun z ↦ (moved z).comp (gainF z)) ∧
++              upd.row = physicalMaterialShapeRow j μ fbar moved gainF ∧
++              upd.support ⊆ site.obs i ∧
++              FundedShapeLow upd.domain (site.obs i) μ f₀ fbar ∧
++              (∀ x ∈ upd.domain, ∀ d ≤ NOrd,
++                (p.width*p.amplitude^(blocks.block r).ε)^(d-1) *
++                  ‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • (fbar-f₀))) x‖ ≤
++                    high (blocks.block r).grade NOrd) ∧
++              (∀ x ∈ upd.domain, ∀ d ≤ NOrd,
++                (p.width*p.amplitude^(blocks.block r).ε)^(d-1) *
++                  ‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (fbar-f₀)) x‖ ≤
++                    μ * high (blocks.block r).grade NOrd) ∧
++              ∀ x ∈ upd.domain, ‖upd.row x‖ ≤ rowBound ∧
++                ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row x)‖ ≤ rowBound ∧ ‖upd.frame x‖ ≤ 1 ∧
++                ‖fderiv ℝ (fun y ↦ metricKernelProjection
++                  (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (upd.row y)) x‖ ≤ rowBound ∧
++                ∀ h v, v ∈ (upd.row x).ker → ‖fderiv ℝ upd.row x h v‖ ≤ rowBound * ‖h‖ * ‖v‖ := by
++  obtain ⟨part,total,inside,updates⟩ := funded
++  refine ⟨part,total,inside,?_⟩
++  intro c r NOrd l i ep f₀
++  obtain ⟨old,ef,gainF,support,stress,frame,row,normal,move⟩ :=
++    updates (blocks.block r).grade NOrd c l
++  refine ⟨old,ef,gainF,support,stress,frame,row,normal,
++    funded_old_second_form_budget old.openDomain hμ normal,?_⟩
++  intro hs budget p entry low sampling windows site
++  let b := p.width*p.amplitude^(blocks.block r).ε
++  have width := physicalUniformThreshold_buffer ag blocks.block budget guard hg r p.positive
++    (entry.trans (finiteExitCap_le_uniform ag blocks budget guard hg r)) p.width_pos p.width_le_one
++  let σ := (s:ℝ)*μ
++  let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
++  have placement : site.reference = physicalSourceComparison ag s (blocks.block r) g F μ p :=
++    (physicalMixedSite_sourceComparison ag windows.geometry c s hs (blocks.block r) g F smooth μ hμ hμ₁
++      r sampling.β sampling.beta_pos.le sampling.fine_width p windows.phase windows.wavelength).1
++  rw [placement]
++  obtain ⟨upd,domain,supp,metric,st,fr,rr,seen,shapeLow,highPrices,prices⟩ :=
++    move p low b width.1 width.2.1 width.2.2 demand
++  exact ⟨upd,domain,supp,metric,st,fr,rr,seen,shapeLow,highPrices,
++    fun x hx d hd ↦ funded_change_hessian_price hμ (highPrices x hx d hd),prices⟩
++
++#print axioms FundedNormalInverseRows.at_reached_priced_sites
++
++end CriticalEmbedding.Endpoint
++end
+diff --git a/CriticalEmbedding/Feedback/FundedSlopeSelection.lean b/CriticalEmbedding/Feedback/FundedSlopeSelection.lean
+new file mode 100644
+--- /dev/null
++++ b/CriticalEmbedding/Feedback/FundedSlopeSelection.lean
+@@ -0,0 +1,283 @@
++import CriticalEmbedding.Feedback.FundedSlopeJets
++import CriticalEmbedding.Feedback.FundedInverseSelection
++
++noncomputable section
++namespace CriticalEmbedding.Endpoint
++open Set Manifold Bundle GlobalEmbedding.Paper
++open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
++  Installation.NativeAccelerationJets Installation.TerminalMetricBudget Installation.TerminalShapeBudget
++  Installation.TerminalMetricBudget.InstalledPacket CriticalEmbedding.Phase1
++  Correction.Phase1 Correction.IntegerCarriers CriticalEmbedding.NewBatch09
++open scoped Classical BigOperators ContDiff Topology
++
++variable {n q : ℕ} {M idx S : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++local notation "X" => CriticalEmbedding.E n
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++
++/-- Keep both the old order and every update price in the parameters.
++Only the finite rooms and their prices are chosen by this installation. -/
++def FundedPowerRows (ag : BufferedScalarAtlas idx n M) (j : S ≃ₗ[ℝ] SymmetricSquare X)
++    (q J : ℕ) (high : ℕ → ℕ → ℝ) (F : M → Y) (s : {v : ℝ // 0 < v}) (μ guard B : ℝ) : Prop :=
++  ∃ (rooms : Finset M) (chart : ↥rooms → idx) (fullPrice : ↥rooms → ℝ),
++    μ * (1 + ∑ l, |fullPrice l|)^(J+1) < 1 ∧
++    FundedNormalInverseRows ag j q F s μ guard B J high rooms chart fullPrice
++
++theorem FundedPowerRows.toInverse
++    {ag : BufferedScalarAtlas idx n M} {j : S ≃ₗ[ℝ] SymmetricSquare X}
++    {J : ℕ} {high : ℕ → ℕ → ℝ} {F : M → Y} {s : {v : ℝ // 0 < v}} {μ guard B : ℝ}
++    (rows : FundedPowerRows ag j q J high F s μ guard B)
++    (order : physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 ≤ J)
++    (nn : ∀ m N, 0 ≤ high m N) :
++    FundedRightInverseRows ag j q F s μ guard B := by
++  obtain ⟨rooms,chart,fullPrice,cheap,normal⟩ := rows
++  exact normal.toInverse order nn cheap
++
++#print axioms FundedPowerRows.toInverse
++end CriticalEmbedding.Endpoint
++end
++
++noncomputable section
++namespace CriticalEmbedding.Convergence
++open Set Function Filter Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
++open Endpoint Installation Correction.Phase1 Smoothing
++open scoped BigOperators ContDiff Topology NNReal
++
++section SlopeGridConsumer
++open CriticalEmbedding.Reference CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 4000000
++set_option synthInstance.maxHeartbeats 150000
++
++variable {idx J S F M : Type*} {n q : ℕ} [Fintype idx] [DecidableEq idx]
++  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
++  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
++  [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ,E n) M]
++local notation "X" => E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => E (criticalDim n)
++local notation "Key" => (ℕ ⊕ ℕ)
++variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
++  (basis : Module.Basis J ℝ F) (ag : BufferedScalarAtlas idx n M)
++  (collar : MaterialPhaseCollar ag (spatialObservedPriceGeometry ag).window)
++  (g : Reference.Draft.Metric n M) (h7 : 7 ≤ n)
++  (heightMap : M → E ((n-2)*(n-1)/2)) (chord gap L α guard : ℝ) (hg : 0 < guard) (rowBound : ℝ)
++  (origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X)
++
++local notation "Rows" => ((M → Y) → {v : ℝ // 0 < v} → ℝ → ℝ → ℝ → Prop)
++local notation "traceRows" => SelectedGridFailureWithRows (q:=q) j dual basis ag collar
++  g h7 heightMap chord gap L α guard hg rowBound origin
++
++/-- Weaken only a receipt on the installed map, retaining every observation. -/
++theorem SelectedGridFailureWithRows.map_room_rows
++    {plan : SpatialGridPriceBook} {blocks : PhysicalTransferBlocks ag} {r : ℕ} {t : ℝ}
++    {target : {v : ℝ // 0 < v}} {tag : FundedSlot idx n} {src : FundedOrigin}
++    {rows nextRows : Rows}
++    (step : ∀ Fstar s μ, rows Fstar s μ guard rowBound → nextRows Fstar s μ guard rowBound)
++    (bad : traceRows plan blocks r t target tag src rows) :
++    traceRows plan blocks r t target tag src nextRows := by
++  obtain ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,receipt,tail⟩ := bad
++  unfold SelectedGridFailureWithRows
++  exact ⟨ticket,h,hp,hsmall,Fstar,smooth,s,μ,hμ,hμ₁,I,length,step Fstar s μ receipt,tail⟩
++
++/-- First select the actual state and then keep a fixed finite observation
++at arbitrarily small thresholds. The predicate on that state is arbitrary. -/
++theorem funded_selected_fixed_rows (rows : Rows)
++    (plan : SpatialGridPriceBook) (blocks : PhysicalTransferBlocks ag) (r : ℕ)
++    (persist : ∀ t : ℝ, 0 < t →
++      SpatialGridPriceBook.FailedWithRows (q:=q) j dual basis ag (spatialObservedPriceGeometry ag) collar
++        g h7 heightMap chord gap L α guard hg rowBound origin plan blocks r t rows) :
++    ∃ tag : FundedSlot idx n × FundedOrigin, ∀ ε : ℝ, 0 < ε →
++      ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧ traceRows plan blocks r (t:ℝ) t tag.1 tag.2 rows := by
++  apply funded_small_colour (fun (tag : FundedSlot idx n × FundedOrigin) t ↦
++    traceRows plan blocks r (t:ℝ) t tag.1 tag.2 rows)
++  intro t
++  obtain ⟨limit,pos,_,selectAt⟩ := exists_selected_grid_limit_with_rows (q:=q)
++    j dual basis ag collar g h7 heightMap chord gap L α guard hg rowBound origin rows plan r (t:ℝ) t.2 t
++  obtain ⟨slot,src,found⟩ := selectAt blocks (persist limit pos)
++  exact ⟨(slot,src),found⟩
++
++#print axioms SelectedGridFailureWithRows.map_room_rows
++#print axioms funded_selected_fixed_rows
++
++end SlopeGridConsumer
++end CriticalEmbedding.Convergence
++end
++
++noncomputable section
++open Set Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
++open scoped ContDiff Topology NNReal BigOperators
++namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++open Endpoint Reference Convergence Convergence.Smoothing Installation
++open SignedPencils SignedPencils.P03 SignedPencils.P04
++open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
++  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
++  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup Incidence.PhysicalRegister
++  Incidence.FundedInventory Incidence.FundedGraph Incidence.FundedBaseline Incidence.BaselineBlocks
++  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia
++  Installation.ElectedHarmonics Installation.MasterSeparationWindow Continuation
++open Correction.Phase1
++
++@[reducible] private local instance (priority := 2500) fundedSlopeRiemannianENorm
++    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
++    [RiemannianBundle (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)] (x : M) :
++    ENorm (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) x) :=
++    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
++  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
++
++universe u
++variable {n q : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
++  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
++  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
++local notation "X" => CriticalEmbedding.E n
++local notation "IM" => 𝓘(ℝ,X)
++local notation "Y" => CriticalEmbedding.E (criticalDim n)
++local notation "Key" => (ℕ ⊕ ℕ)
++section FundedGrid
++set_option backward.isDefEq.respectTransparency false
++
++set_option maxHeartbeats 12800000 in
++/-- The high prices are fixed before the center rule and the chosen plan.
++The order is exactly the one used for the original installation. -/
++theorem _root_.CriticalEmbedding.Endpoint.original_metric_slope_selected
++    {F J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
++    (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
++    (dimension : max exactNativeGroupThreshold (max originalFourThreshold physicalSchurThreshold) ≤ n)
++    (g : Reference.Draft.Metric n M) (requestedJ : ℕ)
++    (absent : ¬ ∃ f : M → Y, PrescribedMetricWitness g f) :
++    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++    let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
++    ∃ (h7 : 7 ≤ n) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (scale : ℝ), 0 < scale ∧
++    ∃ (chord gap : ℝ) (bounds : Reference.Draft.heightMargins (fun x ↦ scale • height x) distance chord gap),
++    ∃ (idx : Type u) (finite : Fintype idx) (decideIdx : DecidableEq idx),
++      letI := finite
++      letI := decideIdx
++      ∃ (ag : BufferedScalarAtlas idx n M) (cut : ∀ i y, |ag.cutoff i y| ≤ 1),
++      ∃ (L α guard : ℝ) (hg : 0 < guard), 0 < L ∧ 0 < α ∧
++        guard ≤ ((exists_uniform_waveform_priced_evaluator g g ag cut).choose_spec.2
++          (criticalHeightReadout n h7) (half_pos bounds.1) (half_pos bounds.2.1)).choose ∧
++      let geometry := spatialObservedPriceGeometry ag
++      ∃ collar : MaterialPhaseCollar ag geometry.window,
++      ∃ (b : Module.Basis (Fin n) ℝ X) (beforePulse : ℕ) (rowBound : ℝ), 0 ≤ rowBound ∧
++      let j := (NativeStress.coordinateEquiv b).toLinearEquiv.symm
++      let qFrame := Fintype.card (Fin beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
++      qFrame+n = criticalDim n ∧
++      ∃ high : ℕ → ℕ → ℝ, (∀ m N, 0 ≤ high m N) ∧
++      ∀ origin : PhysicalTransferBlocks ag → ℝ → (M → Y) → {v : ℝ // 0 < v} → ℝ → idx → X,
++        FundedMeanObservation (T:=FundedSlot idx n × FundedOrigin) ag g (fun plan r tag ↦
++          ∃ blocks : PhysicalTransferBlocks ag,
++            (∀ k, CorrectionSourceObservation ag (blocks.block k)
++              (allQuarticOrders blocks (nativeGridFeedbackDepth n) k)) ∧
++            ∀ ε : ℝ, 0 < ε → ∃ t : {v : ℝ // 0 < v}, (t:ℝ) ≤ ε ∧
++              SelectedGridFailureWithRows (q:=qFrame) j dual basis ag collar g h7
++                (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks r
++                (t:ℝ) t tag.1 tag.2
++                (Endpoint.FundedPowerRows ag j qFrame (Endpoint.fundedNormalOrder n requestedJ) high)) := by
++  classical
++  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
++  obtain ⟨h7,height,scale,posScale,chord,gap,bounds,hpos,inventory,b,Tg,ag,cut,L,α,guard,hg,hL,hα,
++    within,rowBound,nonneg,high,highNN,buy⟩ :=
++    Endpoint.absoluteEndpoint_original_metric_atlas_schedules_with_normal_price
++      (κ:=Key) (g:=g) (requestedJ:=requestedJ) dimension
++  refine ⟨h7,height,scale,posScale,chord,gap,bounds,Tg.ids,inferInstance,inferInstance,ag,cut,L,α,guard,hg,hL,hα,within,?_⟩
++  intro geometry
++  obtain ⟨collar⟩ := exists_materialPhaseCollar ag geometry.window geometry.closed geometry.inside
++  refine ⟨collar,b,inventory.beforePulse,rowBound,nonneg,?_⟩
++  intro j qFrame
++  constructor
++  · have slots : qFrame = inventory.beforePulse+(1+((2*n-1)-n)) := by simp [qFrame]
++    have held := inventory.heldCount
++    have total := CriticalEmbedding.Coefficients.stressHeldCount hpos
++    have count := CriticalEmbedding.Coefficients.stressCoordinateCount n
++    omega
++  refine ⟨high,highNN,?_⟩
++  intro origin
++  apply funded_mean_observation
++  apply funded_blocked_prefix
++  intro plan
++  let grade := fun r : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (r+1))
++  let rates := fun r (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse r i)
++  let sampling := fun r ↦ pricedGridParameters (κ:=Key) (q:=qFrame) j dual basis ag geometry r (grade r) (rates r) (plan.seed r)
++  let book := fun r ↦ spatialFeedbackPrices (q:=qFrame) j dual basis ag geometry r (grade r) (plan.inverse r) (plan.seed r)
++  let K : ℕ → Fin 4 → ℝ≥0 := fun r ↦ Fin.cases (plan.primaryK r) (fun i ↦ (book r i).1.toNNReal)
++  let fee : ℕ → Fin 4 → ℝ≥0 := fun r ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (book r i).2.toNNReal)
++  let depth := nativeGridFeedbackDepth n
++  let windows : FeedbackMaterialWindows ag Key := ⟨geometry, fun _ _ _ ↦ 0, fun _ _ ↦ 0⟩
++  obtain ⟨blocks,⟨ticket,observed⟩,mc,mcPos,allowance,install⟩ :=
++    (buy K fee sampling).slopeWindow
++  let J₀ := Endpoint.fundedNormalOrder n requestedJ
++  let rowsAt := Endpoint.FundedPowerRows ag j qFrame J₀ high
++  let bad := fun r t ↦ SpatialGridPriceBook.FailedWithRows (q:=qFrame) j dual basis ag geometry collar
++    g h7 (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin plan blocks r t rowsAt
++  suffices ∃ r, ∀ t : ℝ, 0 < t → bad r t by
++    obtain ⟨r,persist⟩ := this
++    obtain ⟨tag,uniform⟩ := funded_selected_fixed_rows (q:=qFrame) j dual basis ag collar
++      g h7 (fun x ↦ scale • height x) chord gap L α guard hg rowBound origin rowsAt plan blocks r persist
++    exact ⟨r,tag,blocks,observed,uniform⟩
++  apply funded_recurs bad
++  intro limit pos
++  let request := fun r ↦ min (SpatialGridPriceBook.fundedCap (q:=qFrame) j dual basis ag geometry collar plan r)
++    (limit r)
++  have positive (r : ℕ) : 0 < request r := lt_min
++    (SpatialGridPriceBook.fundedCap_pos (q:=qFrame) j dual basis ag geometry collar plan r) (pos r)
++  let initial := weightInitialAllowance request mc
++  let h := installedQuarticAmplitude ag blocks initial guard hg
++  have spec := installedQuarticAmplitude_spec ag blocks initial (weightInitialAllowance_pos positive mcPos) guard hg
++  obtain ⟨_,rooms,chart,fullPrice,maxA,ratio,_,_,atPrice⟩ := install request positive
++  let bill := (1 + ∑ l, |fullPrice l|)^(J₀+1)
++  obtain ⟨u,hu,atSlope⟩ := atPrice 1 zero_lt_one bill
++  let μ := u/2
++  have hμ : 0 < μ := half_pos hu
++  obtain ⟨_,paid,_,_,A,hA,slope,Fstar,smooth,s,hμ₁,I,length,normal,atCenter⟩ :=
++    atSlope μ ⟨hμ,half_lt_self hu⟩
++  have cheap : μ * bill < 1 :=
++    (mul_le_mul_of_nonneg_left (le_abs_self _) hμ.le).trans_lt paid
++  have rows : rowsAt Fstar s μ guard rowBound := ⟨rooms,chart,fullPrice,cheap,normal⟩
++  let c := origin blocks h Fstar s μ
++  obtain ⟨hs,budget,rowPrice,under,atZero,same,rowPos,reference,measured,reader,hessian,run⟩ := atCenter c
++  have bounded (r : ℕ) : finiteExitCap ag blocks budget guard hg r ≤ request r :=
++    ((CriticalEmbedding.Endpoint.finiteExitCap_le_uniform ag blocks budget guard hg r).trans
++      (min_le_left _ _)).trans ((under r).2.trans (min_le_left _ _))
++  by_contra noFailure
++  apply absent
++  refine (run ?_).exists_prescribed_metric
++  unfold ReachedFeedbackComponents
++  intro β σ limitAt sys record r p reached std small low correction pass incoming hess
++  by_contra missing
++  apply noFailure
++  have startBound : p.amplitude ≤ h := reached_weight_amplitude_le_initial (A:=ag) (B:=blocks)
++    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=guard) (hρ:=hg)
++    (h:=h) (hp:=spec.1) (hsmall:=spec.2.1) (analytic:=budget) (β:=β)
++    (record:=record) (r:=r) (p:=p) reached
++  have uniform := funded_reference_price_uniform (blocks:=blocks) (budget:=budget)
++    (depth:=nativeGridFeedbackDepth n) hs smooth hμ hμ₁ hg small low.le correction incoming hess
++  refine ⟨r,?_⟩
++  unfold bad SpatialGridPriceBook.FailedWithRows
++  refine ⟨ticket,h,spec.1,spec.2.1,Fstar,smooth,s,μ,hμ,hμ₁,I,length,rows,hs,budget,
++    fun k ↦ ⟨(under k).1,(bounded k).trans (min_le_left _ _)⟩,reader,p,reached,std,startBound,small,
++    (bounded r).trans (min_le_right _ _),low,correction,pass,uniform,hess,?_⟩
++  intro site m possible
++  obtain ⟨phase,wave,box,primary,cover,many,⟨hist⟩⟩ := possible
++  apply missing
++  obtain ⟨actual,_,parts,_⟩ := reached_feedback_components_of_spatial_history (q:=qFrame) j dual basis ag
++    blocks c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) windows (plan.inverse r) (plan.seed r)
++    (plan.primaryK r) (plan.primaryFee r) p phase wave box primary cover many hist
++  let price := fun m ↦ spatialFeedbackPrices (q:=qFrame) j dual basis ag geometry r m (plan.inverse r) (plan.seed r)
++  let kAt : ℕ → Fin 4 → ℝ≥0 := fun m ↦ Fin.cases (plan.primaryK r) (fun i ↦ (price m i).1.toNNReal)
++  let feeAt : ℕ → Fin 4 → ℝ≥0 := fun m ↦ Fin.cases (plan.primaryFee r) (fun i ↦ (price m i).2.toNNReal)
++  have gradeEq : (blocks.block (r+1)).grade = grade r := (ticket.prices (r+1)).1
++  have hk : K r = kAt (blocks.block (r+1)).grade := congrArg kAt gradeEq.symm
++  have hf : fee r = feeAt (blocks.block (r+1)).grade := congrArg feeAt gradeEq.symm
++  refine ⟨actual,?_⟩
++  rw [hk,hf]
++  exact ⟨parts⟩
++
++#print axioms CriticalEmbedding.Endpoint.original_metric_slope_selected
++
++end FundedGrid
++end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
++end
