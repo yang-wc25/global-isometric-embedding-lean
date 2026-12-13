@@ -373,7 +373,7 @@ private theorem MaterialKernelPatch.applySchurHit {r : ℕ}
   refine Exists.elim bad ?_
   intro h row
   let m := P.augmentedMark x
-  have col := P.augmentedSchurReadout_column (G := 64) b x₀ h₀ imm x h
+  have col := P.augmentedSchurReadout_column b x₀ h₀ imm x h
   exact hit x hx (Forms b P m) (Reg m) (P.augmentedGaugeFrame b x h) x.2.2
     (P.augmentedKernelEquiv b x₀ h₀ imm) m rfl row.2 rfl col (axes m)
     (rangeSchurSymmetry (materialCubicForm (P.cubicOperator b m)) (P.materialForm_symmetric b m))
