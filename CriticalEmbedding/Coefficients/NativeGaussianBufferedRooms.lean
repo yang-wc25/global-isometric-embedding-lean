@@ -98,13 +98,13 @@ local notation "ℓ" => sprayLabel n
 local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
-local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+local notation:max "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation:max "Pressed" ord:arg v:arg => (Hold (sprayMark ord v)).ker
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -125,19 +125,19 @@ local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped Matrix.Norms.Elementwise
 
-local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "Moving" radius:arg B:arg => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) radius B
-local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation:max "UnitAt" radius:arg B:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
   (lo := lo) (hi := hi) g radius B
-local notation "S" P p a => (a,((P).rawRead (p,a)).2)
-local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
-local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
-local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+local notation:max "rawSiteₜ" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
+local notation:max "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (rawSiteₜ P p a) ((P).within_support (materialRawDecode p,a) ha) imm
+local notation:max "Register" P:arg s:arg => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation:max "Forms" P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
-local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
 
 
@@ -146,14 +146,14 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : Ol
   {μ : ChartSpace → UnitMark} {P : Patch ord radius B μ} {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (Cmp P q a ha imm)}
   {τ : (Cmp P q a ha imm).ker} {plane : Submodule ℝ Cov} {pivot : Fin (finrank ℝ Cov)} {sign : ℝ}
-  {F : RegularSignedGroupFamily (Forms P (S P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (S P q a))
-    (originalMaterialPivot pivot) (P.cubicBeta (S P q a)) (P.cubicMask (S P q a)) n}
+  {F : RegularSignedGroupFamily (Forms P (rawSiteₜ P q a)) (Cmp P q a ha imm) onto τ sign plane (Register P (rawSiteₜ P q a))
+    (originalMaterialPivot pivot) (P.cubicBeta (rawSiteₜ P q a)) (P.cubicMask (rawSiteₜ P q a)) n}
 local notation "Z" => ((Parameter×ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
 local notation "Groups" => Fin (n/(17*96))
-local notation "Mark" w:arg => sprayMark ord (μ (w).1.2)
-local notation "At" w:arg => S P (w).1.1 (w).1.2
-local notation "CmpAt" w:arg hx:arg => Cmp P (w).1.1 (w).1.2 hx imm
-local notation "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
+local notation:max "Mark" w:arg => sprayMark ord (μ (w).1.2)
+local notation:max "At" w:arg => rawSiteₜ P (w).1.1 (w).1.2
+local notation:max "CmpAt" w:arg hx:arg => Cmp P (w).1.1 (w).1.2 hx imm
+local notation:max "Target" L:arg => P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) (L).u (L).right (L).left
 
 variable {b} in
 def MaterialKernelPatch.RawSignedProgram.gaussianCoreReadings (L : P.RawSignedProgram b q a ha imm F)
@@ -179,7 +179,7 @@ def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B 
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
     (order : ℕ) (O : Set (Moving radius B)) (κ price : ℝ) : Prop :=
   ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
-    let s := S P q a
+    let s := rawSiteₜ P q a
     let cmp := Cmp P q a ha imm
     ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
       finrank ℝ plane=n/9 ∧
@@ -191,9 +191,9 @@ def PaidGaussianRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B 
           ∀ y∈O,∃ w : P.rawSource × CubicKernelCoordinates cmp.ker,(w.1.val,w.2)∈K ∧
             P.movingStressMarkMap b q a ha imm w=y
 
-local notation "Room" ord radius B imm q sign order O κ price => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:arg O:arg κ:arg price:arg => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q sign order O κ price
-local notation "Stable" ord radius B imm q sign y => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
 theorem OriginalGaussianNeighborhoodAt.paid_room
@@ -268,7 +268,7 @@ def FiniteGaussianRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) 
     (∀ i,IsOpen (O i) ∧ ∃ low cap : ℝ,κ≤low ∧ cap≤price ∧ Room ord radius B imm q sign order (O i) low cap) ∧
     ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
 
-local notation "Atlas" ord radius B imm q p sign order r low high => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
+local notation:max "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high
 
 theorem finite_gaussian_rooms_at_rotation

@@ -7,9 +7,14 @@ energy is read from the selected rotated columns at the original pulse,
 including both endpoints of the physical interval. -/
 
 noncomputable section
+set_option maxHeartbeats 2600000
+set_option synthInstance.maxSize 4096
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
-open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -23,28 +28,32 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  change CompactSpace (AddCircle (2*Real.pi))
-  infer_instance
+-- Pull the normalization back along any surjection onto the pulse interval.
+private theorem pulseEnergyAtImage {X Y Z : Type*} {pulse : Y → Z}
+    (onto : Surjective pulse) (energy : X × Z → ℝ) (y : X × Z)
+    (normalized : ∀ s, energy (y.1,pulse s) = (1:ℝ)^2) :
+    energy y = 1 := by
+  obtain ⟨s,hs⟩ := onto y.2
+  have same : (y.1,pulse s) = y := Prod.ext rfl hs
+  exact (congrArg energy same).symm.trans ((normalized s).trans (one_pow 2))
+
+-- Select once inside both closed upper bounds and the requested open bound.
+private theorem jointPulseCoupling {P : ℝ → Prop} {s t upper : ℝ}
+    (hs : 0 < s) (ht : 0 < t) (hu : 0 < upper)
+    (chooseAt : ∀ cap > (0:ℝ), ∃ ε ∈ Ioo 0 cap, P ε) :
+    ∃ ε ∈ Ioo 0 upper, ε ∈ Ioc 0 s ∧ ε ∈ Ioc 0 t ∧ P ε := by
+  obtain ⟨ε,he,hP⟩ := chooseAt (min upper (min s t)) (lt_min hu (lt_min hs ht))
+  have limits := he.2.le.trans (min_le_right upper (min s t))
+  exact ⟨ε,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,
+    ⟨he.1,limits.trans (min_le_left _ _)⟩,⟨he.1,limits.trans (min_le_right _ _)⟩,hP⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -57,37 +66,23 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe «D».atlas → ℝ)
-local notation "Slo" => M × Icc lo hi
-local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
-
-
 open CategoryTheory
 open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
-local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
-
-attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ℓ" => sprayLabel n
 
 open MeasureTheory
 open scoped MeasureTheory
-private local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-private local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-
 
 open NativeStress
 local notation "lowerₚ" => materialPulseLower 4
@@ -95,41 +90,45 @@ local notation "upperₚ" => materialPulseUpper 4
 local notation "orderₚ" => le_of_lt (And.left (And.right (materialPulseInterval 4)))
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
-local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode (n := n) q) y i
+local notation:max "accel" B:max q:max y:max i:max => materialSpray (n := n) (M := M) (lo := lowerₚ) (hi := upperₚ) (f := f) radius₁ B (materialRawDecode (n := n) q) y i
 
 /-- The material pulse value has the same prescribed primitive energy
 after the actual rotation. The identity uses the selected raw vector and
 the two original Fourier frequencies. -/
 theorem OriginalFourRotation.unit_pair_energy (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     {B : M×ℝ → Arr} {q : Parameter}
-    (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (rot : OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z m ρ sf θ d ds δ C ε orderₚ radius₁ B imm q)
     (y : PhysicalSlow) (i : Label) :
     (1/2 : ℝ)*(∑ k : Fin 2, (‖pairCos (accel B q y i) k‖^2+‖pairSin (accel B q y i) k‖^2)/
       (TerminalFourierData.harmonicOrder k : ℝ)^2)=1 := by
-  obtain ⟨s,hs⟩ := sprayPulse_onto orderₚ y.2
+  refine (true_pair_energy (accel B q y i)).trans (pulseEnergyAtImage (sprayPulse_onto orderₚ)
+    (fun point : PhysicalSlow => seedColumnEnergy (accel B q point i)) y ?_)
+  intro s
   let unit : UnitSlow := (y.1,s)
-  have same : spraySlow orderₚ unit=y := Prod.ext rfl hs
-  let v : UnitMark := (unit,0)
-  have e := ((rot.1 v).1 i)
-  rw [true_pair_energy,←same,materialSpray_pullback]
-  change seedColumnEnergy _ = 1
-  simpa only [one_pow] using e
+  have pull := materialSpray_pullback (n := n) (M := M) (lo := lowerₚ) (hi := upperₚ) (f := f) orderₚ radius₁ B (materialRawDecode (n := n) q) unit i
+  exact (congrArg (fun col : FourEnergy →L[ℝ] Amb => seedColumnEnergy col) pull).trans
+    ((rot.1 (unit,0)).1 i)
 
 /-- Every realization of the pulse can read the chosen point of the
 closed interval. The linear rows, their coordinate atlas, and the
 residual energy use exactly the same rotation. -/
 def PhysicalFourDirectionAt (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
-  ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
+  ∃ E : UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε,
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr), IsOpen V ∧
       (univ : Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
       (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow (f := f) (lo := lowerₚ) (hi := upperₚ) «D» raw z m ρ sf θ d ds δ C code ε
+        (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (f := f) (lo := lowerₚ) (hi := upperₚ) (code := code) «D» raw z m ρ sf θ d ds δ C ε
           y.1 y.2 E.fourier (fun _ => 1)))) ∧
-      NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B ∧
+      NativePhysicalSprayAt (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds ε δ C orderₚ radius₁ B ∧
       ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter, extra q) →
         ∀ Vᵣ : Set Parameter, IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ, extra q ∧
-          OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q ∧
+          OriginalFourRotation (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) b «D» raw z m ρ sf θ d ds δ C ε orderₚ radius₁ B imm q ∧
           ∀ (y : PhysicalSlow) (i : Label),
             (1/2 : ℝ)*(∑ k : Fin 2,(‖pairCos (accel B q y i) k‖^2+
               ‖pairSin (accel B q y i) k‖^2)/(TerminalFourierData.harmonicOrder k : ℝ)^2)=1
@@ -139,7 +138,7 @@ theorem elect_joint_pulse_rotations (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,
     (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n)) (sw : Fin 2 → M → ℝ)
     (K O : RetainedSite n («D».beforePulse+1) → Set M) (η : ℝ)
     (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw K O d ds η)
-    (main : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code)
+    (main : NativeMainlineWindow (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code)
     (mixed : TerminalMixedWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code seed r)
     (rot : OriginalFourDirectionWindow b «D» raw z m ρ sf θ d ds δ C code seed orderₚ imm)
     (upper : ℝ) (hu : 0<upper) :
@@ -147,15 +146,12 @@ theorem elect_joint_pulse_rotations (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,
       PhysicalFourDirectionAt b «D» raw z m ρ sf θ d ds ε δ C code seed imm := by
   obtain ⟨s,hs,good⟩ := rot
   obtain ⟨t,κ₀,ht,_,terminal⟩ := mixed
-  obtain ⟨ε,he,κ,hκ,geom,marks⟩ := NativeMainlineWindow.choose «D» raw z m ρ sf θ d ds b g
-    lowerₚ upperₚ δ C code main (min upper (min s t)) (lt_min hu (lt_min hs ht))
-  have limits := he.2.le.trans (min_le_right upper (min s t))
-  have es : ε∈Ioc 0 s := ⟨he.1,limits.trans (min_le_left _ _)⟩
-  have et : ε∈Ioc 0 t := ⟨he.1,limits.trans (min_le_right _ _)⟩
-  refine ⟨ε,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,⟨κ,hκ,geom,marks,?_,?_⟩,?_⟩
+  obtain ⟨ε,he,es,et,κ,hκ,geom,marks⟩ := jointPulseCoupling hs ht hu
+    (NativeMainlineWindow.choose (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code main)
+  refine ⟨ε,he,⟨κ,hκ,geom,marks,?_,?_⟩,?_⟩
   · intro strength hs'
     exact (InstalledRewrittenSites.physical_weights «D».name raw base ρ sf θ sw K O d ds η
-      sites (C := strength) (by linarith)).2.1
+      sites (C := strength) (zero_lt_one.trans_le hs')).2.1
   · intro a ha
     have field := (terminal ε et).2.1 a ha
     exact ⟨field,terminalFields_physicalPulseMeans «D» raw z seed m ρ sf θ d ds ε δ C code weight a field⟩
@@ -186,8 +182,9 @@ def FourDirectionPulseFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E 
       ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
         ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
           ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
-          NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds lowerₚ upperₚ C code z m ∧
-          NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code ∧
+          NativeFourierCandidate (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (code := code) «D» 35 f₀ t b g ρ sf θ sw d ds lowerₚ upperₚ C z m ∧
+          NativeMainlineWindow (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code ∧
           TerminalMixedWindow «D» raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code seed r ∧
           OriginalFourDirectionWindow b «D» raw z m ρ sf θ d ds δ C code seed orderₚ imm ∧
           (∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
@@ -196,7 +193,6 @@ def FourDirectionPulseFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E 
           let held := restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw
           RewrittenPrefix.plateauInitialBound pos «D».name «D».reserve «D».atlas b held ∧
           RewrittenPrefix.RestoredPrefixPass 35 pos «D».name «D».reserve «D».atlas b held
-
 
 theorem four_direction_pulse_fiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : «D».Inputs → M → ℝ)
@@ -207,7 +203,7 @@ theorem four_direction_pulse_fiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,A
     (full : NativeFourDirectionFiber «D» seed r Nmin f₀ t b g old bank w region lowerₚ upperₚ C orderₚ imm) :
     FourDirectionPulseFiber «D» seed r Nmin f₀ t b g old bank w region C weight imm := by
   obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,det,select⟩ := full
-  unfold FourDirectionPulseFiber
+  delta FourDirectionPulseFiber
   intro raw base
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,det,?_⟩
   intro δ hδ J openJ mem
@@ -242,13 +238,15 @@ theorem FourDirectionData.with_pulse {f : M → Amb} {imm : ∀ x,Injective (mfd
     {g : Reference.Draft.Metric n M} {U : M → Set M} {Nmin : Fin 2 → ℕ}
     (initialData : FourDirectionData f imm g U Nmin lowerₚ upperₚ orderₚ) :
     FourDirectionPulseData f imm g U Nmin := by
+  delta FourDirectionPulseData
   intro hd
   obtain ⟨seed,r,hr,hpos,«D»,support,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,every⟩ :=
     initialData
   obtain ⟨weight,weak,fields⟩ := referencePulse_materials seed
   refine ⟨seed,weight,weak,fields,r,hr,hpos,«D»,support,C,minors,distance,old,ho,bank,hb,lib,w,t,initial,basic,?_⟩
   intro region hreg
-  exact four_direction_pulse_fiber (b := _) («D» := «D») (C := C) (seed := seed) (g := g)
+  exact four_direction_pulse_fiber (pos := hpos) (f := f)
+    (b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)) («D» := «D») (C := C) (seed := seed) (g := g)
     imm r Nmin (fun _ _ => 0) t old bank w region weight (every region hreg)
 
 theorem exists_four_direction_pulse_fiber (hn : originalFourThreshold≤n)
@@ -263,6 +261,9 @@ theorem exists_four_direction_pulse_fiber (hn : originalFourThreshold≤n)
 open CriticalEmbedding.Reference Topology
 local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Final" => CriticalEmbedding.E (criticalDim n)
+
+-- Read the intrinsic distance with the same fiber norm as the height margins.
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 /-- The short graph carries the chosen four-window incoming pulse and
 one physical rotation at the critical target dimension. -/
@@ -297,6 +298,13 @@ theorem physical_pulse_on_critical_graph (hn : originalFourThreshold≤n)
   exact ⟨u,b₀,t,δ,cb,db,reserve,ht,hδ,hb,embed,hf,inj,readF,readH,metric,half,
     smooth,closed,dF,short,hm,hmF,FourDirectionData.with_pulse coeff⟩
 
+#print axioms pulseEnergyAtImage
+#print axioms jointPulseCoupling
+#print axioms PhysicalFourDirectionAt
+#print axioms FourDirectionPulseFiber
+#print axioms four_direction_pulse_fiber
+#print axioms FourDirectionPulseData
+#print axioms FourDirectionData.with_pulse
 #print axioms physical_pulse_on_critical_graph
 #print axioms OriginalFourRotation.unit_pair_energy
 #print axioms elect_joint_pulse_rotations
