@@ -39044,6 +39044,20 @@ private theorem registeredKernelPull {V : Type*} [NormedAddCommGroup V] [NormedS
   exact (mul_le_of_le_one_left (mul_nonneg (pow_nonneg d.2.le _) (norm_nonneg _))
     (pow_le_one₀ d.2.le small)).trans (jet.budget.2.2 i hi (x y) hy)
 
+private theorem registeredKernelUnit {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {d : Pos} {U : Set X} {f : X → V} {C : ℝ} (c : X)
+    (jet : ForcingJet J d U U f C) :
+    let x := fun y : X => c+(d:ℝ) • y
+    ForcingJet J ⟨1,zero_lt_one⟩ (x ⁻¹' U) (x ⁻¹' U) (f ∘ x) C := by
+  intro x
+  have sx : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul (d:ℝ))
+  have sm : ContDiffOn ℝ ∞ (f ∘ x) (x ⁻¹' U) := jet.smooth.comp sx.contDiffOn (fun _ h => h)
+  refine ⟨sm,sm.of_le (by simp),jet.budget.2.1,?_⟩
+  intro i hi y hy
+  change (1:ℝ)^i*‖iteratedFDeriv ℝ i (fun z => f (c+(d:ℝ) • z)) y‖ ≤ C
+  rw [one_pow,one_mul,registered_affine_jet_norm f c d i y]
+  exact jet.budget.2.2 i hi (x y) hy
+
 private theorem registeredKernelJet {J : ℕ} {d : Pos} {O : Set X} {f : X → ℂ} {R : ℝ}
     (small : (d:ℝ) ≤ 1) (smooth : ContDiffOn ℝ ∞ f O)
     (paid : ∀ l ≤ J, ∀ y ∈ O, ‖y‖^0 * ‖iteratedFDeriv ℝ l f y‖ ≤ R) :
@@ -39070,7 +39084,7 @@ private theorem registeredKernelColumns
     let off := (2:ℝ)^J*(‖Complex.ofRealCLM‖*C)*
       (size*((((n+2:ℕ):ℝ)*(1+|(2:ℝ)|)*K*price)*(2:ℝ)^J*((d:ℝ)/b*(1+gap⁻¹))))
     let grad := size*((2:ℝ)^J*registeredCutCost j β J C T*price*((d:ℝ)/bχ*(1+gap⁻¹)))
-    ForcingJet J d O O (fun y => (χ (x y):ℂ)*(rem 1 A y+rem (-1) B y) +
+    ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => (χ (x y):ℂ)*(rem 1 A y+rem (-1) B y) +
       ((d:ℝ):ℂ)*(A y*read 1 y+B y*read (-1) y)) (max 0 off + max 0 grad) := by
   intro x O rem read off grad
   have tiny := fit.trans small
@@ -39082,8 +39096,8 @@ private theorem registeredKernelColumns
   have sn : ContDiff ℝ ∞ minus := registered_offset_smooth d c _ _ _ B neg.principal neg.direction neg.connection
   have scalar := registeredKernelPull c tiny (ForcingJet.linear op Subset.rfl Complex.ofRealCLM
     (registered_smaller_width fits (registered_lower_jet cut)))
-  have first : ForcingJet J d O O (fun y => (χ (x y):ℂ)*(plus y+minus y)) (max 0 off) := by
-    refine registeredKernelJet tiny (scalar.smooth.mul (sp.add sn).contDiffOn) ?_
+  have first : ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => (χ (x y):ℂ)*(plus y+minus y)) (max 0 off) := by
+    refine registeredKernelJet (d:=⟨1,zero_lt_one⟩) le_rfl (scalar.smooth.mul (sp.add sn).contDiffOn) ?_
     intro l hl y hy
     exact registered_cut_offset_rectangle J c d b bχ K fit small hk χ op Subset.rfl fits
       (registered_lower_jet cut) pos.sym neg.sym pos.principal pos.direction pos.connection
@@ -39099,8 +39113,8 @@ private theorem registeredKernelColumns
     intro y _
     dsimp only [total]
     ring
-  have second : ForcingJet J d O O total (max 0 grad) := by
-    refine registeredKernelJet tiny smooth ?_
+  have second : ForcingJet J ⟨1,zero_lt_one⟩ O O total (max 0 grad) := by
+    refine registeredKernelJet (d:=⟨1,zero_lt_one⟩) le_rfl smooth ?_
     intro l hl y hy
     exact registered_cut_columns_rectangle j β k χ c op Subset.rfl fits cut test A B hp hs priced
       le_rfl 0 l (Nat.zero_le _) hl y hy
@@ -39124,7 +39138,7 @@ def registeredComplementFee (j : S ≃ₗ[ℝ] SymmetricSquare X) (ξ : StrongDu
 private theorem registeredKernelComplement (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
     (ξ : StrongDual ℝ X) (k : X → S) (q : S) (χ : X → ℝ) (c : X)
     {J : ℕ} {d : Pos} {U : Set X} {C T shift : ℝ} {H : Fin n → ℝ}
-    (op : IsOpen U) (small : (d:ℝ) ≤ 1)
+    (op : IsOpen U) (_small : (d:ℝ) ≤ 1)
     (test : ForcingJet J d U U k T) (moving : ForcingJet J d U U (fun z => k z-q) shift)
     (cut : ForcingJet (J+1) d U U χ C)
     (connection : ∀ i, ForcingJet J d U U
@@ -39137,7 +39151,7 @@ private theorem registeredKernelComplement (j : S ≃ₗ[ℝ] SymmetricSquare X)
     let comp := fun y => (χ (x y):ℂ)*(Complex.I*2)*(mixedStressCovector j ξ (h y) (k (x y)-q) : ℂ) +
       ((d:ℝ):ℂ)^2*((χ (x y):ℂ)*(homogeneousStress j G e (x y) (k (x y)) : ℂ) +
         (mixedStressCovector j (fderiv ℝ χ (x y)) (h y) (k (x y)) : ℂ))
-    ForcingJet J d O O comp (registeredComplementFee j ξ J d C T shift H A) := by
+    ForcingJet J ⟨1,zero_lt_one⟩ O O comp (registeredComplementFee j ξ J d C T shift H A) := by
   intro x O e comp
   let w := fun z : X => h ((d:ℝ)⁻¹ • (z-c))
   have profile : ForcingJet (J+1) d U U w A :=
@@ -39160,7 +39174,7 @@ private theorem registeredKernelComplement (j : S ≃ₗ[ℝ] SymmetricSquare X)
       (ForcingJet.product op Subset.rfl (registered_lower_jet cut) value))
   have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
   have oo : IsOpen O := op.preimage sx
-  apply ForcingJet.congr oo Subset.rfl (registeredKernelPull c small
+  apply ForcingJet.congr oo Subset.rfl (registeredKernelUnit c
     (ForcingJet.add op Subset.rfl drift disp))
   intro y hy
   have sw := (profile.smooth.contDiffAt (op.mem_nhds (show x y ∈ U from hy))).differentiableAt (by simp)
@@ -39192,6 +39206,75 @@ def registeredKernelFee (j : S ≃ₗ[ℝ] SymmetricSquare X)
 /-- On the actual offset domain, the fixed-test bill follows from the
 coefficient prices, the physical row geometry and the very same two-row
 Schwartz receipt. No derivative of a remainder is part of the input. -/
+theorem MaterialHaarRoom.registered_kernel_unit_jet
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {J ord : ℕ} {d width gate : Pos} {U Ω Z : Set X}
+    {ℓ Δ cG G₀ R₀ R_B F₀ E₀ K C T shift : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) Ω Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen U) (inside : U ⊆ Ω) (sample : U ⊆ Z) (order : J+1 ≤ ord)
+    (ell : 0 < ℓ) (hc : 0 < cG) (fit : (d:ℝ) ≤ width) (small : (width:ℝ) ≤ 1)
+    (fits : (d:ℝ) ≤ gate) (cut : ForcingJet (J+1) gate U U χ C)
+    (hk : 0 ≤ K)
+    (pos : RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t q 1))
+    (neg : RegisteredOffsetExtension c U width J K (P.ordinaryOffsetSymbols j c t q (-1)))
+    (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+    (input : Fin 2 → SchwartzMap X ℂ)
+    (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+    {invFee : ℝ}
+    (sectionPaid : ∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er)
+    {u v gap : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (pg : 0 < gap)
+    (cost : ∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) :
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let k := fun z => metricKernelProjection (N₁.metric z) (N₁.row z) q.val
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i ei) +
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i er)
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    ForcingJet J d U U k T → ForcingJet J d U U (fun z => k z-q.val) shift →
+    ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ)
+      (registeredKernelFee N₁.stress ξ β J d width gate K C T shift cG row sectionFee price gap size) := by
+  intro field addr ξ β k x O out req size price sectionFee row test moving
+  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have hb : 0 ≤ ∑ i ∈ out, fee i.1 i.2 := Finset.sum_nonneg fun i _ => hfee _ _
+  have hp : 0 ≤ price := by unfold price; positivity
+  have paid := registered_profile_rectangle J ids fee hfee input A B hu hv pg cost
+  have columns := registeredKernelColumns N₁.stress β k χ c op fit small hk fits cut test
+    (P.ordinaryOffsetSymbols j c t q) pos neg A B hp hs pg paid
+  have localGeo := registered_slot_geometry geo inside sample order ell d
+  have hr : 0 ≤ row := by unfold row; positivity
+  have conn := registered_connection_from_geometry N₁.stress localGeo op Subset.rfl hc hr
+    (le_refl (J+1)) (by linarith only [d.2] : (d:ℝ) ≤ 2*(d:ℝ)) k test
+  have comp := registeredKernelComplement N₁.stress (F₁ ∘ (chart.symm : X → M)) ξ k q.val χ c
+    op (fit.trans small) test moving (registered_smaller_width fits cut) conn
+  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+  have oo : IsOpen O := op.preimage sx
+  have fund := registered_section_rectangle a b er ei (le_refl invFee) sectionPaid 0 J
+  have nonneg (f : SchwartzMap X (StrongDual ℝ X)) :
+      0 ≤ ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i f :=
+    Finset.sum_nonneg fun _ _ => apply_nonneg _ _
+  have real := comp a ((le_add_of_nonneg_right (nonneg b)).trans fund)
+  have other := comp b ((le_add_of_nonneg_left (nonneg a)).trans fund)
+  have imag := ForcingJet.bilinear oo Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const Complex.I) other
+  exact ForcingJet.add oo Subset.rfl (ForcingJet.add oo Subset.rfl columns real) imag
+
 theorem MaterialHaarRoom.registered_kernel_jet
     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
@@ -39237,30 +39320,11 @@ theorem MaterialHaarRoom.registered_kernel_jet
     ForcingJet J d O O (fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ)
       (registeredKernelFee N₁.stress ξ β J d width gate K C T shift cG row sectionFee price gap size) := by
   intro field addr ξ β k x O out req size price sectionFee row test moving
-  have hs : 0 ≤ size := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
-  have hb : 0 ≤ ∑ i ∈ out, fee i.1 i.2 := Finset.sum_nonneg fun i _ => hfee _ _
-  have hp : 0 ≤ price := by unfold price; positivity
-  have paid := registered_profile_rectangle J ids fee hfee input A B hu hv pg cost
-  have columns := registeredKernelColumns N₁.stress β k χ c op fit small hk fits cut test
-    (P.ordinaryOffsetSymbols j c t q) pos neg A B hp hs pg paid
-  have localGeo := registered_slot_geometry geo inside sample order ell d
-  have hr : 0 ≤ row := by unfold row; positivity
-  have conn := registered_connection_from_geometry N₁.stress localGeo op Subset.rfl hc hr
-    (le_refl (J+1)) (by linarith only [d.2] : (d:ℝ) ≤ 2*(d:ℝ)) k test
-  have comp := registeredKernelComplement N₁.stress (F₁ ∘ (chart.symm : X → M)) ξ k q.val χ c
-    op (fit.trans small) test moving (registered_smaller_width fits cut) conn
-  have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
-  have oo : IsOpen O := op.preimage sx
-  have fund := registered_section_rectangle a b er ei (le_refl invFee) sectionPaid 0 J
-  have nonneg (f : SchwartzMap X (StrongDual ℝ X)) :
-      0 ≤ ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i f :=
-    Finset.sum_nonneg fun _ _ => apply_nonneg _ _
-  have real := comp a ((le_add_of_nonneg_right (nonneg b)).trans fund)
-  have other := comp b ((le_add_of_nonneg_left (nonneg a)).trans fund)
-  have imag := ForcingJet.bilinear oo Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
-    (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (ForcingJet.const Complex.I) other
-  exact ForcingJet.add oo Subset.rfl (ForcingJet.add oo Subset.rfl columns real) imag
+  exact registered_smaller_width (b:=⟨1,zero_lt_one⟩) (fit.trans small)
+    (P.registered_kernel_unit_jet j c t q A B a b χ geo op inside sample order ell hc fit small
+      fits cut hk pos neg ids fee hfee input er ei sectionPaid hu hv pg cost test moving)
 
+#print axioms MaterialHaarRoom.registered_kernel_unit_jet
 #print axioms registeredComplementFee
 #print axioms registeredKernelFee
 #print axioms MaterialHaarRoom.registered_kernel_jet
@@ -39426,17 +39490,17 @@ theorem MaterialHaarRoom.registered_extended_first
 /-- No condition on the closure of the sampling ball is needed. Off the
 support of the physical cutoff, the true remainder vanishes as a germ,
 including all its derivatives. -/
-theorem MaterialHaarRoom.registered_kernel_jet_of_buffer
+private theorem registeredKernelBuffer
     {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
     {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
     {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
     {yc : X} (P : MaterialHaarRoom law body N₁ yc)
     (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker)
     (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
-    {U V : Set X} {J : ℕ} {d : Pos} {C : ℝ} (op : IsOpen V) (cover : tsupport χ ⊆ V) :
+    {U V : Set X} {J : ℕ} {d w : Pos} {C : ℝ} (op : IsOpen V) (cover : tsupport χ ⊆ V) :
     let x := fun y : X => c+(d:ℝ) • y
     let f := fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
-    ForcingJet J d (x ⁻¹' V) (x ⁻¹' V) f C → ForcingJet J d (x ⁻¹' U) (x ⁻¹' U) f C := by
+    ForcingJet J w (x ⁻¹' V) (x ⁻¹' V) f C → ForcingJet J w (x ⁻¹' U) (x ⁻¹' U) f C := by
   intro x f paid
   have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
   have off (y : X) (hy : x y ∉ V) : f =ᶠ[𝓝 y] (fun _ : X => (0:ℂ)) := by
@@ -39460,6 +39524,19 @@ theorem MaterialHaarRoom.registered_kernel_jet_of_buffer
   | succ l =>
     rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0:ℂ),Pi.zero_apply,norm_zero,mul_zero]
     exact paid.budget.2.1
+
+theorem MaterialHaarRoom.registered_kernel_jet_of_buffer
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (t : body (P.sheet j) (P.arity j)) (q : (N₁.row c).ker)
+    (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) (χ : X → ℝ)
+    {U V : Set X} {J : ℕ} {d : Pos} {C : ℝ} (op : IsOpen V) (cover : tsupport χ ⊆ V) :
+    let x := fun y : X => c+(d:ℝ) • y
+    let f := fun y => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
+    ForcingJet J d (x ⁻¹' V) (x ⁻¹' V) f C → ForcingJet J d (x ⁻¹' U) (x ⁻¹' U) f C := by
+  exact registeredKernelBuffer (d:=d) (w:=d) P j c t q A B a b χ op cover
 
 #print axioms MaterialHaarRoom.registered_offset_extensions
 #print axioms MaterialHaarRoom.registered_extended_first
@@ -39660,6 +39737,7 @@ private theorem registeredKernelFromProjection
       Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
     (order : J+1 ≤ ord) (ell : 0 < ℓ) (hc : 0 < cG)
     (cut : ForcingJet (J+1) mesh univ univ χ C) (scale : Pos)
+    (scaleOut : Pos → Pos) (ok : ∀ d : Pos, (d:ℝ) ≤ 1 → (scaleOut d:ℝ) ≤ 1)
     (purchase : ∃ F : ℝ, 0 ≤ F ∧ ∀ U : Set X, IsOpen U → U ⊆ P.window → U ⊆ Z →
       ForcingJet (J+1) scale U U (fun z => metricKernelProjection (N₁.metric z) (N₁.row z)) F) :
     ∃ K F : ℝ, 0 ≤ K ∧ 0 ≤ F ∧ ∀ (d : Pos), (d:ℝ) ≤ 1 → ∀ z ∈ ball y₀ r,
@@ -39698,7 +39776,7 @@ private theorem registeredKernelFromProjection
     let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
     ∀ i : I,
     let ev := ContinuousLinearMap.apply ℝ S (tests i).val
-    ForcingJet J d O O (fun y => P.ordinaryDoubleKernelRemainder j c y t (tests i) d A B a b χ)
+    ForcingJet J (scaleOut d) O O (fun y => P.ordinaryDoubleKernelRemainder j c y t (tests i) d A B a b χ)
         (registeredKernelFee N₁.stress ξ β J d ⟨1,zero_lt_one⟩ gate K mask
           (‖ev‖*total) (‖ev‖*drift) cG row sectionFee price gap size) := by
   obtain ⟨V,K,opened,_,cover,inside,hk,buy⟩ :=
@@ -39723,13 +39801,13 @@ private theorem registeredKernelFromProjection
     cut.change_width le_rfl (subset_univ _) (subset_univ _)
   let one : Pos := ⟨1,zero_lt_one⟩
   obtain ⟨⟨pos⟩,⟨neg⟩⟩ := buy i one le_rfl
-  have paid := P.registered_kernel_jet j c t q A B a b χ geo (op.inter opened)
+  have paid := P.registered_kernel_unit_jet j c t q A B a b χ geo (op.inter opened)
     (inter_subset_right.trans inside) (inter_subset_left.trans sample) order ell hc
     (show (d:ℝ) ≤ one from small) le_rfl (show (d:ℝ) ≤ gate from le_max_left _ _) gateJet hk
     (pos.restrict inter_subset_right) (neg.restrict inter_subset_right)
     ids fee hfee input er ei sectionPaid hu hv pg cost (restrict test) (restrict move)
-  exact P.registered_kernel_jet_of_buffer j c t q A B a b χ (op.inter opened)
-    (subset_inter held cover) paid
+  exact registeredKernelBuffer (d:=d) P j c t q A B a b χ (op.inter opened)
+    (subset_inter held cover) (registered_smaller_width (b:=one) (ok d small) paid)
 
 /-- Buy all fixed tests and both offset projection jets on the original
 ball. The certificate is uniform in the harmonic width. The source mask
@@ -39790,7 +39868,7 @@ theorem MaterialHaarRoom.registered_kernel_on_ball
         (registeredKernelFee N₁.stress ξ β J d ⟨1,zero_lt_one⟩ gate K mask
           (‖ev‖*total) (‖ev‖*drift) cG row sectionFee price gap size) := by
   exact registeredKernelFromProjection P j c center t tests χ compact room sample held geo order ell hc
-    cut ⟨ℓ,ell⟩ (P.registered_projection_price c center metric geo order ell)
+    cut ⟨ℓ,ell⟩ id (fun _ h => h) (P.registered_projection_price c center metric geo order ell)
 
 /-- The operator and all fixed tests use the enlarged projection clock.
 The other geometric and cutoff prices retain their original widths. -/
@@ -39854,8 +39932,74 @@ theorem MaterialHaarRoom.registered_kernel_on_ball_gain
     mul_pos (zero_lt_one.trans_le (registeredProjectionScale_spec J (R₀*Δ)).1) ell
   have enlarged := registeredProjectionGeometry geo order ell
   exact registeredKernelFromProjection P j c center t tests χ compact room sample held geo order ell hc
-    cut ⟨_,pos⟩ (P.registered_projection_price c center metric enlarged (le_refl (J+1)) pos)
+    cut ⟨_,pos⟩ id (fun _ h => h) (P.registered_projection_price c center metric enlarged (le_refl (J+1)) pos)
 
+/-- The same prices at full unit width in the affine variable, for reuse
+as the next Schwartz input without a second inverse-width charge. -/
+theorem MaterialHaarRoom.registered_kernel_on_ball_gain_unit
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (tests : I → (N₁.row c).ker)
+    (χ : X → ℝ) (compact : HasCompactSupport χ)
+    {J ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+    (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : tsupport χ ⊆ ball y₀ r)
+    (metric : ∀ z ∈ P.window ∩ chart.target, N₁.metric z = N₁.metric c)
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (order : J+1 ≤ ord) (ell : 0 < ℓ) (hc : 0 < cG)
+    (cut : ForcingJet (J+1) mesh univ univ χ C) :
+    ∃ K F : ℝ, 0 ≤ K ∧ 0 ≤ F ∧ ∀ (d : Pos), (d:ℝ) ≤ 1 → ∀ z ∈ ball y₀ r,
+    let U := ball y₀ r
+    let proj := fun y => metricKernelProjection (N₁.metric y) (N₁.row y)
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' U
+    let clock := registeredProjectionScale J (R₀*Δ)*ℓ
+    let w := max (d:ℝ) clock
+    let total := (max 1 (w/clock))^(J+1)*F
+    let drift := max ((r+dist y₀ z)/w) ((d:ℝ)/w)*total + ‖proj z-proj c‖
+    let gate : Pos := ⟨max (d:ℝ) (mesh:ℝ),d.2.trans_le (le_max_left _ _)⟩
+    let mask := (max 1 ((gate:ℝ)/(mesh:ℝ)))^(J+1)*C
+    ForcingJet J d O O (proj ∘ x) total ∧
+    ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
+    ∀ (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+      (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (fee : ℕ → ℕ → ℝ) (hfee : ∀ k l, 0 ≤ fee k l)
+      (input : Fin 2 → SchwartzMap X ℂ)
+      (er ei : SchwartzMap X (StrongDual ℝ (N₁.row c).ker))
+      {invFee : ℝ},
+    (∀ k l : ℕ,
+      SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l ei ∧
+      SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * invFee * SchwartzMap.seminorm ℝ k l er) →
+    ∀ {u v gap : ℝ}, 0 ≤ u → 0 ≤ v → 0 < gap →
+    (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+      fee k l*u*v*(1+gap⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) →
+    let field := P.original j
+    let addr := (c,field.offset c+P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let out := Finset.Iic (J+2,J+1)
+    let req := out.biUnion fun i => ids i.1 i.2
+    let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+    let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+    let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i ei) +
+      ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i er)
+    let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+    ∀ i : I,
+    let ev := ContinuousLinearMap.apply ℝ S (tests i).val
+    ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => P.ordinaryDoubleKernelRemainder j c y t (tests i) d A B a b χ)
+        (registeredKernelFee N₁.stress ξ β J d ⟨1,zero_lt_one⟩ gate K mask
+          (‖ev‖*total) (‖ev‖*drift) cG row sectionFee price gap size) := by
+  have pos : 0 < registeredProjectionScale J (R₀*Δ)*ℓ :=
+    mul_pos (zero_lt_one.trans_le (registeredProjectionScale_spec J (R₀*Δ)).1) ell
+  have enlarged := registeredProjectionGeometry geo order ell
+  exact registeredKernelFromProjection P j c center t tests χ compact room sample held geo order ell hc
+    cut ⟨_,pos⟩ (fun _ => ⟨1,zero_lt_one⟩) (fun _ _ => le_rfl)
+      (P.registered_projection_price c center metric enlarged (le_refl (J+1)) pos)
+
+#print axioms MaterialHaarRoom.registered_kernel_on_ball_gain_unit
 #print axioms registeredProjectionScale_spec
 #print axioms MaterialHaarRoom.registered_kernel_on_ball_gain
 
@@ -39863,6 +40007,95 @@ theorem MaterialHaarRoom.registered_kernel_on_ball_gain
 #print axioms registered_projection_on_ball
 #print axioms registered_projection_test
 #print axioms MaterialHaarRoom.registered_kernel_on_ball
+
+private theorem registeredAffineWeight {d : Pos} {c z y : X} {r : ℝ}
+    (hy : c+(d:ℝ) • y ∈ ball z r) {k K : ℕ} (hk : k ≤ K) :
+    ‖y‖^k ≤ (max 1 ((r+dist z c)/(d:ℝ)))^K := by
+  have eq : dist (c+(d:ℝ) • y) c = (d:ℝ)*‖y‖ := by
+    rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos d.2]
+  apply (pow_le_pow_left₀ (norm_nonneg y) _ k).trans (pow_le_pow_right₀ (le_max_left _ _) hk)
+  apply le_max_of_le_right
+  rw [le_div_iff₀ d.2,mul_comm,← eq]
+  exact (dist_triangle _ z _).trans (add_le_add (mem_ball.mp hy).le le_rfl)
+
+/-- One fixed-test bill produces a single negative Schwartz source for
+all subsequent rectangles. Polynomial weights use the physical support
+radius, and derivative orders consume only the unit-width receipt. -/
+theorem MaterialHaarRoom.registered_kernel_next_source
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (hc : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    (d : Pos) (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X))
+    (χ : X → ℝ) (reg : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    {z : X} {radius : ℝ} (held : tsupport χ ⊆ ball z radius)
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    (tests : Fin 2 → (N₁.row c).ker) {J : ℕ} {fee : I → ℝ} :
+    let K := (N₁.row c).ker
+    let x := fun y : X => c+(d:ℝ) • y
+    let O := x ⁻¹' ball z radius
+    let Z := x ⁻¹' tsupport χ
+    let R := max 1 ((radius+dist z c)/(d:ℝ))
+    let rem := fun y q => P.ordinaryDoubleKernelRemainder j c y t q d A B a b χ
+    let attach := fun i => ContinuousLinearMap.smulRightL ℝ K ℂ (basis.coord i).toContinuousLinearMap
+    let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+    let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+    let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+    (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (fee i)) →
+    ∃ F : SchwartzMap X (K →L[ℝ] ℂ),
+      let input := fun j => SchwartzMap.postcompCLM (evaluate j) F
+      let u := SchwartzMap.postcompCLM re F
+      let v := SchwartzMap.postcompCLM im F
+      tsupport (F : X → K →L[ℝ] ℂ) ⊆ Z ∧
+      (∀ y q, F y q = -rem y q) ∧
+      (∀ i y, input i y = (u y (tests i) : ℂ) + Complex.I * (v y (tests i) : ℂ)) ∧
+      (∀ θ : X → ℝ, (∀ w ∈ tsupport χ, θ w = 1) → ∀ y q,
+        (θ (x y) : ℂ) * ((u y q : ℂ) + Complex.I * (v y q : ℂ)) = -rem y q) ∧
+      ∀ ids : Finset (ℕ × ℕ), ids.sup Prod.snd ≤ J →
+        let price := ∑ i, ‖attach i‖ * (R^(ids.sup Prod.fst) * fee i)
+        (∀ j, (ids.sup (schwartzSeminormFamily ℂ X ℂ)) (input j) ≤ ‖evaluate j‖ * price) ∧
+        (ids.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ K))) u ≤ ‖re‖ * price ∧
+        (ids.sup (schwartzSeminormFamily ℝ X (StrongDual ℝ K))) v ≤ ‖im‖ * price := by
+  classical
+  intro K x O Z R rem attach evaluate re im paid
+  let field := P.original j
+  let ξ := field.frequency (c,field.offset c+P.samplingRadius • t.val)
+  obtain ⟨L,eq⟩ := P.registered_remainder_linear std j c hc t d d.2 A B a b χ reg
+    () (fun _ : Unit => fun w => ξ (w-c)) c univ (fun _ _ => Filter.EventuallyEq.rfl)
+  have same (q : K) : (fun y => L y q) = fun y => rem y q :=
+    funext fun y => eq y (mem_univ y) q
+  have globalJet (i : I) : ForcingJet J ⟨1,zero_lt_one⟩ univ univ (fun y => L y (basis i)) (fee i) := by
+    rw [same (basis i)]
+    have h := registeredKernelBuffer (U:=univ) (w:=⟨1,zero_lt_one⟩) (d:=d)
+      P j c t (basis i) A B a b χ isOpen_ball held (paid i)
+    simpa only [preimage_univ] using h
+  have zero (y : X) (_ : y ∈ (univ : Set X)) (hy : y ∉ Z) (i : I) : L y (basis i) = 0 :=
+    (eq y (mem_univ _) _).trans (P.registered_remainder_off j c y t _ d A B a b χ hy)
+  have cz : IsCompact Z := registered_harmonic_support_compact c d.2 χ compact
+  obtain ⟨F,supp,read,link,gate,prices⟩ := registered_harmonic_next_input isOpen_univ cz
+    (subset_univ _) basis tests L (fun i => (globalJet i).smooth) zero
+  refine ⟨F,?_⟩
+  intro input u v
+  refine ⟨supp,fun y q => (read y (mem_univ _) q).trans (congrArg Neg.neg (eq y (mem_univ _) q)),
+    link,?_,?_⟩
+  · intro θ one y q
+    exact (gate (θ ∘ x) (fun w hw => one (x w) hw) y (mem_univ _) q).trans
+      (congrArg Neg.neg (eq y (mem_univ _) q))
+  · intro ids order price
+    have nr : 0 ≤ R := le_max_of_le_left zero_le_one
+    apply prices ids (fun i => R^(ids.sup Prod.fst) * fee i)
+      (fun i => mul_nonneg (pow_nonneg nr _) (paid i).budget.2.1)
+    intro i k l h y hy
+    have hl : l ≤ J := (Finset.le_sup (f:=Prod.snd) h).trans order
+    have bound := (globalJet i).budget.2.2 l hl y (mem_univ _)
+    change (1:ℝ)^l * _ ≤ _ at bound
+    rw [one_pow,one_mul] at bound
+    exact mul_le_mul (registeredAffineWeight (d:=d) (c:=c) (y:=y) (held hy)
+      (Finset.le_sup (f:=Prod.fst) h)) bound (norm_nonneg _) (pow_nonneg nr _)
+
+#print axioms MaterialHaarRoom.registered_kernel_next_source
 
 end RegisteredKernelProjection
 
@@ -44384,6 +44617,160 @@ theorem registered_joined_owner_velocity
 #print axioms registered_owner_velocity_window
 #print axioms registered_owner_folded_velocity
 #print axioms registered_joined_owner_velocity
+
+private theorem registeredHalfProfile (K : Submodule ℝ S) (c : X) (d : Pos)
+    (p : X → StrongDual ℝ S) (proj : X → S →L[ℝ] S) (f : SchwartzMap X (StrongDual ℝ K))
+    {N : ℕ} {z : X} {r C T : ℝ} (source : X → ℝ) (held : tsupport source ⊆ ball z r)
+    (off : ∀ w ∉ tsupport source, p w = 0)
+    (row : ForcingJet N d (ball z r) (ball z r) p C)
+    (moving : ForcingJet N d (ball z r) (ball z r) proj T)
+    (read : ∀ y (q : K), let w := c+(d:ℝ) • y
+      f y q = p w (proj w q.val) / 2) :
+    let R := max 1 ((r+dist z c)/(d:ℝ))
+    ∀ k l : ℕ, l ≤ N → SchwartzMap.seminorm ℝ k l f ≤ R^k * ((2:ℝ)^N*C*T/2) := by
+  intro R k l hl
+  let compose := ContinuousLinearMap.compL ℝ S S ℝ
+  have one : ‖compose‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro a
+    rw [one_mul]
+    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    exact fun b => a.opNorm_comp_le b
+  let half : StrongDual ℝ S →L[ℝ] StrongDual ℝ K :=
+    (1/2:ℝ) • ((ContinuousLinearMap.compL ℝ K S ℝ).flip K.subtypeL)
+  have small : ‖half‖ ≤ 1/2 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro a
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro q
+    change ‖(1/2:ℝ)*a q.val‖ ≤ 1/2*‖a‖*‖q‖
+    rw [norm_mul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ) < 1/2),mul_assoc]
+    exact mul_le_mul_of_nonneg_left (a.le_opNorm q.val) (by norm_num)
+  let x := fun y : X => c+(d:ℝ) • y
+  let g := fun w => half (compose (p w) (proj w))
+  have eq : (f : X → StrongDual ℝ K) = g ∘ x := by
+    funext y
+    apply ContinuousLinearMap.ext
+    intro q
+    change f y q = (1/2:ℝ)*p (x y) (proj (x y) q.val)
+    exact (read y q).trans (by dsimp only [x]; ring)
+  have jet := ForcingJet.bilinear isOpen_ball Subset.rfl compose one row moving
+  have pulled : ForcingJet N ⟨1,zero_lt_one⟩ (x ⁻¹' ball z r) (x ⁻¹' ball z r)
+      (g ∘ x) ((2:ℝ)^N*C*T/2) := by
+    apply (registeredKernelUnit c (ForcingJet.linear isOpen_ball Subset.rfl half jet)).increase
+    exact (mul_le_mul_of_nonneg_right small jet.budget.2.1).trans (le_of_eq (by ring))
+  have nr : 0 ≤ R := le_max_of_le_left zero_le_one
+  have nn := mul_nonneg (pow_nonneg nr k) pulled.budget.2.1
+  apply SchwartzMap.seminorm_le_bound ℝ k l f nn
+  intro y
+  change ‖y‖^k * ‖iteratedFDeriv ℝ l (f : X → StrongDual ℝ K) y‖ ≤ _
+  rw [eq]
+  by_cases hit : x y ∈ ball z r
+  · have bound := pulled.budget.2.2 l hl y hit
+    change (1:ℝ)^l * _ ≤ _ at bound
+    rw [one_pow,one_mul] at bound
+    exact mul_le_mul (registeredAffineWeight (d:=d) (c:=c) (y:=y) hit le_rfl) bound
+      (norm_nonneg _) (pow_nonneg nr _)
+  · have sx : Continuous x := continuous_const.add (continuous_id.const_smul (d:ℝ))
+    have away : x y ∉ tsupport source := fun h => hit (held h)
+    have germ : g ∘ x =ᶠ[𝓝 y] (fun _ : X => (0 : StrongDual ℝ K)) := by
+      filter_upwards [(sx.continuousAt (x := y)).preimage_mem_nhds
+        ((isClosed_tsupport source).isOpen_compl.mem_nhds
+          (show x y ∈ (tsupport source)ᶜ from away))] with w hw
+      simp only [Function.comp_apply,g,off (x w) hw,map_zero,ContinuousLinearMap.zero_apply]
+    rw [(germ.iteratedFDeriv ℝ l).eq_of_nhds]
+    cases l with
+    | zero => simpa only [norm_iteratedFDeriv_zero,norm_zero,mul_zero] using nn
+    | succ l =>
+      rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0 : StrongDual ℝ K),Pi.zero_apply,
+        norm_zero,mul_zero]
+      exact nn
+
+/-- The very two real profiles read by the first physical solve pay
+their direct section derivatives and every finite oscillator rectangle.
+The two tests refer to that same pair, including its factor one half. -/
+theorem MaterialHaarRoom.registered_folded_source_rectangle
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc) (c : X) (center : c ∈ P.window)
+    {N ord : ℕ} {Z : Set X} {z : X} {radius ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ}
+    (room : ball z radius ⊆ P.window) (sample : ball z radius ⊆ Z)
+    (metric : ∀ w ∈ P.window ∩ chart.target, N₁.metric w = N₁.metric c)
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (order : N+1 ≤ ord) (ell : 0 < ℓ) :
+    ∃ T : ℝ, 0 ≤ T ∧
+    ∀ (d : Pos) (W : Weight) (φ : Key → M → ℝ) (wave : Key → ℝ) (label : Key →₀ ℤ)
+      (source : X → ℝ), tsupport source ⊆ ball z radius →
+    let K := (N₁.row c).ker
+    let ka := W.carriers φ wave
+    let rows := quarticFoldedSourceRows N₁.stress ka ka ka chart chart label 0 source
+    let proj := fun w => metricKernelProjection (N₁.metric w) (N₁.row w)
+    let U := ball z radius
+    let R := max 1 ((radius+dist z c)/(d:ℝ))
+    ∀ {C : ℝ}, ForcingJet N d U U rows.1 C ∧ ForcingJet N d U U rows.2 C →
+    ∀ (tests : Fin 2 → K) (input : Fin 2 → SchwartzMap X ℂ)
+      (u v : SchwartzMap X (StrongDual ℝ K)),
+    (∀ i y, let w := c+(d:ℝ) • y
+      let q := proj w (tests i).val
+      input i y = ((rows.1 w q : ℂ)+Complex.I*(rows.2 w q : ℂ))/2) →
+    (∀ y (q : K), let w := c+(d:ℝ) • y
+      let p := proj w q.val
+      u y q = rows.1 w p/2 ∧ v y q = rows.2 w p/2) →
+    let price := (2:ℝ)^N*C*((max 1 ((d:ℝ)/ℓ))^N*T)/2
+    let ev := fun i => ContinuousLinearMap.apply ℝ ℝ (tests i)
+    let realPart := fun i => Complex.ofRealCLM.comp (ev i)
+    let imagPart := fun i => (Complex.I • Complex.ofRealCLM).comp (ev i)
+    (∀ k l : ℕ, l ≤ N → SchwartzMap.seminorm ℝ k l u ≤ R^k*price ∧
+      SchwartzMap.seminorm ℝ k l v ≤ R^k*price) ∧
+    ∀ ids : Finset (ℕ × ℕ), ids.sup Prod.snd ≤ N → ∀ i,
+      (ids.sup (schwartzSeminormFamily ℂ X ℂ)) (input i) ≤
+        (‖realPart i‖+‖imagPart i‖)*(R^(ids.sup Prod.fst)*price) := by
+  obtain ⟨T,hT,projection⟩ := P.registered_projection_price c center metric geo order ell
+  refine ⟨T,hT,?_⟩
+  intro d W φ wave label source held K ka rows proj U R C jets tests input u v
+    read link price ev realPart imagPart
+  have move : ForcingJet N d U U proj ((max 1 ((d:ℝ)/ℓ))^N*T) :=
+    (projection U isOpen_ball room sample).change_width (Nat.le_succ _) Subset.rfl Subset.rfl
+  have away (w : X) (hw : w ∉ tsupport source) : rows.1 w = 0 ∧ rows.2 w = 0 := by
+    simp [rows,quarticFoldedSourceRows,image_eq_zero_of_notMem_tsupport hw]
+  have first := registeredHalfProfile K c d rows.1 proj u source held
+    (fun w hw => (away w hw).1) jets.1 move (fun y q => (link y q).1)
+  have second := registeredHalfProfile K c d rows.2 proj v source held
+    (fun w hw => (away w hw).2) jets.2 move (fun y q => (link y q).2)
+  refine ⟨fun k l hl => ⟨first k l hl,second k l hl⟩,?_⟩
+  intro ids order' i
+  have same : input i = SchwartzMap.postcompCLM (realPart i) u +
+      SchwartzMap.postcompCLM (imagPart i) v := by
+    apply DFunLike.ext
+    intro y
+    change input i y = (u y (tests i) : ℂ) + Complex.I * (v y (tests i) : ℂ)
+    rw [read i y,(link y (tests i)).1,(link y (tests i)).2]
+    push_cast
+    ring
+  have nr : 1 ≤ R := le_max_left _ _
+  have nc := jets.1.budget.2.1
+  have np : 0 ≤ price := by unfold price; positivity
+  have nn := mul_nonneg (pow_nonneg (zero_le_one.trans nr) (ids.sup Prod.fst)) np
+  have bound (k l : ℕ) (h : (k,l) ∈ ids) :
+      SchwartzMap.seminorm ℝ k l u ≤ R^(ids.sup Prod.fst)*price ∧
+      SchwartzMap.seminorm ℝ k l v ≤ R^(ids.sup Prod.fst)*price := by
+    have hl : l ≤ N := (Finset.le_sup (f:=Prod.snd) h).trans order'
+    have hk : k ≤ ids.sup Prod.fst := Finset.le_sup (f:=Prod.fst) h
+    have bigger := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ nr hk) np
+    exact ⟨(first k l hl).trans bigger,(second k l hl).trans bigger⟩
+  have scalar : (ids.sup (schwartzSeminormFamily ℝ X ℂ)) (input i) =
+      (ids.sup (schwartzSeminormFamily ℂ X ℂ)) (input i) := by
+    rw [Seminorm.finset_sup_apply,Seminorm.finset_sup_apply]
+    rfl
+  rw [← scalar,same,add_mul]
+  exact (map_add_le_add _ _ _).trans (add_le_add
+    (registered_postcomp_rectangle (realPart i) u ids nn (fun k l h => (bound k l h).1))
+    (registered_postcomp_rectangle (imagPart i) v ids nn (fun k l h => (bound k l h).2)))
+
+#print axioms MaterialHaarRoom.registered_folded_source_rectangle
 
 private theorem registered_mapped_cutoff (e : OpenPartialHomeomorph M X)
     (c : X) (r : ℝ) (V : QuarticModeField n M) (target : ball c r ⊆ e.target)
