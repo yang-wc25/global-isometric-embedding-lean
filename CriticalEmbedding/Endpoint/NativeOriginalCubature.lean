@@ -926,6 +926,115 @@ theorem registered_signed_response_row {I : Type*} [Fintype I] (p : ℕ) (d : �
   conv_rhs => rw [Finset.sum_comm]
   exact Finset.sum_le_sum fun j _ => Finset.abs_sum_le_sum_abs _ _
 
+
+/-- The center price is used only on the common kernel. Angular
+quadrature can vary with the lattice site, and only its residual pays
+the fine-to-coarse conversion. -/
+theorem registered_fine_angular_price (n J N : ℕ) (enough : J ≤ N) :
+    ∃ C : ℝ, 0 < C ∧
+    ∀ (K Z : Set (E n)) (compact : IsCompact K) (_ : IsCompact Z)
+      (step d w : {s : ℝ // 0 < s}), (step:ℝ) ≤ d →
+      (w:ℝ)/(d:ℝ)*((step:ℝ)/(d:ℝ)) ≤ 1 →
+    ∀ H : E n × E n → ℝ, ContDiff ℝ ∞ H →
+    (∀ z ∉ K, ∀ y, H (z,y) = 0) → (∀ y ∉ Z, ∀ z, H (z,y) = 0) →
+    ∀ (O : Set (E n)) (center mixed : ℝ), 0 ≤ center → 0 ≤ mixed →
+    (∀ k ≤ J, ∀ x ∈ O, (w:ℝ)^k *
+      (∫ y : E n, ‖iteratedFDeriv ℝ k (fun t => H (t-(d:ℝ) • y,y)) x‖) ≤ center) →
+    (∀ k ≤ J, ∀ x ∈ O, (∑ j ∈ Finset.range (N+n+1+1),
+      ∫ y, ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖) ≤ mixed) →
+    let S := physicalLatticeSites K compact step
+    let c := fun m : ↥S => physicalLatticeSite (step:ℝ) m.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    IsOpen O →
+    ∀ (W actual : ↥S → E n → ℝ) (eps : ↥S → ℝ),
+      (∀ m, ∀ x ∈ O, W m x = jac * actual m (siteOffset d x (c m))) →
+      (∀ m, ForcingJet J d O O (fun x =>
+        actual m (siteOffset d x (c m)) - H (c m,siteOffset d x (c m))) (eps m)) →
+      ForcingJet J w O O (fun x => ∑ m, W m x)
+        ((center+C*mixed)+|jac| * ((max 1 ((w:ℝ)/(d:ℝ)))^J * ∑ m, eps m)) := by
+  obtain ⟨C,cp,buy⟩ := registered_fine_lattice_coarse_price n J N enough
+  refine ⟨C,cp,?_⟩
+  intro K Z compact smallZ step d w narrow fit H smooth off tail O center mixed hc hm slow fast S c jac
+    op W actual eps eq paid
+  let T := fun x => ((step:ℝ)/(d:ℝ))^n •
+    (∑ m ∈ S, H (physicalLatticeSite step m,siteOffset d x (physicalLatticeSite step m)))
+  have st : ContDiff ℝ ∞ T := by
+    apply ContDiff.const_smul
+    apply ContDiff.sum
+    intro m _
+    exact smooth.comp (contDiff_const.prodMk ((contDiff_id.sub contDiff_const).const_smul (d:ℝ)⁻¹))
+  have price := buy K Z compact smallZ step d w narrow fit ℝ H smooth off tail O center mixed hc hm slow fast
+  have first : ForcingJet J w O O T (center+C*mixed) :=
+    ⟨st.contDiffOn,st.contDiffOn.of_le (by simp),price⟩
+  let diff := fun (m : ↥S) (x : E n) =>
+    actual m (siteOffset d x (c m)) - H (c m,siteOffset d x (c m))
+  have each := ForcingJet.sum op (Subset.rfl : O ⊆ O) Finset.univ diff eps (fun m _ => paid m)
+  have err := ForcingJet.scale op (Subset.rfl : O ⊆ O) jac
+    (each.change_width (v:=w) le_rfl Subset.rfl Subset.rfl)
+  refine ForcingJet.congr op Subset.rfl (ForcingJet.add op Subset.rfl first err) ?_
+  intro x hx
+  have common : T x = jac * ∑ m : ↥S, H (c m, siteOffset d x (c m)) := by
+    exact congrArg (jac * ·) (Finset.sum_coe_sort S
+      (fun m => H (physicalLatticeSite step m,siteOffset d x (physicalLatticeSite step m)))).symm
+  calc
+    _ = jac * ∑ m : ↥S, actual m (siteOffset d x (c m)) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun m _ => eq m x hx
+    _ = _ := by
+      simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,common,diff,Finset.sum_sub_distrib]
+      ring
+
+/-- Choose the number of angular moments before the price of the finite
+rule is known. The amplitude is chosen last. This allows the coefficient
+to depend on the degree and all spatial derivatives in the observation. -/
+theorem registered_angular_degree {β : ℝ} (positive : 0 < β) (J : ℕ) (loss target : ℝ) :
+    ∃ first : ℕ, ∀ degree : ℕ, first ≤ degree → ∀ C radius : ℝ, 0 ≤ C → 0 ≤ radius →
+    ∃ cap : {s : ℝ // 0 < s}, ∀ h : ℝ, 0 < h → h ≤ (cap:ℝ) →
+    ∀ w d step : {s : ℝ // 0 < s}, (step:ℝ) = (d:ℝ) * h^β →
+    (w:ℝ)/(d:ℝ) * ((step:ℝ)/(d:ℝ)) = 1 →
+    ∀ (n : ℕ) (charge : ℝ), charge ≤ C * h^(-loss) * (radius * h^β)^(degree+1) →
+      |((step:ℝ)/(d:ℝ))^n| * ((max 1 ((w:ℝ)/(d:ℝ)))^J * charge) ≤ h^target := by
+  obtain ⟨q,hq⟩ := exists_nat_gt ((target + 1 + loss) / β)
+  refine ⟨J+q,?_⟩
+  intro degree enough C radius nn nr
+  let A := C * radius^(degree+1)
+  have na : 0 ≤ A := mul_nonneg nn (pow_nonneg nr _)
+  have buy := fixedSourceThreshold_spec na zero_lt_one zero_lt_one
+  refine ⟨⟨fixedSourceThreshold A 1 1,buy.1⟩,?_⟩
+  intro h hp entered w d step hs fit n charge paid
+  have small : h ≤ 1 := entered.trans buy.2.1.le
+  have budget : h * A ≤ 1 := by
+    simpa only [one_mul,pow_one,Real.rpow_one] using
+      buy.2.2 h 1 hp entered zero_lt_one le_rfl 1 le_rfl A na le_rfl
+  have ratio : (step:ℝ)/(d:ℝ) = h^β := by rw [hs,mul_div_cancel_left₀ _ d.property.ne']
+  rw [ratio] at fit ⊢
+  have hpβ := Real.rpow_pos_of_pos hp β
+  have narrow := Real.rpow_le_one hp.le small positive.le
+  have eq : (w:ℝ)/(d:ℝ) = h^(-β) := by
+    rw [Real.rpow_neg hp.le]
+    exact eq_inv_of_mul_eq_one_left fit
+  have large : 1 ≤ (w:ℝ)/(d:ℝ) := by
+    exact fit.symm.le.trans (mul_le_of_le_one_right (div_nonneg w.property.le d.property.le) narrow)
+  have expo : target + 1 ≤ -β * (J:ℝ) + -loss + β * ((degree+1:ℕ):ℝ) := by
+    have ht := (div_lt_iff₀ positive).mp hq
+    have extra : (J:ℝ) + q ≤ ((degree+1:ℕ):ℝ) := by exact_mod_cast enough.trans (Nat.le_succ _)
+    nlinarith only [ht,mul_le_mul_of_nonneg_left extra positive.le]
+  rw [max_eq_right large,eq,abs_of_nonneg (pow_nonneg hpβ.le _)]
+  calc
+    _ ≤ (h^β)^n * ((h^(-β))^J * (C * h^(-loss) * (radius * h^β)^(degree+1))) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left paid (by positivity)) (by positivity)
+    _ ≤ (h^(-β))^J * (C * h^(-loss) * (radius * h^β)^(degree+1)) :=
+      mul_le_of_le_one_left (by positivity) (pow_le_one₀ hpβ.le narrow)
+    _ = A * h^(-β * (J:ℝ) + -loss + β * ((degree+1:ℕ):ℝ)) := by
+      rw [mul_pow radius,← Real.rpow_mul_natCast hp.le,← Real.rpow_mul_natCast hp.le,
+        Real.rpow_add hp,Real.rpow_add hp]
+      unfold A
+      ring
+    _ ≤ A * h^(target+1) :=
+      mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp small expo) na
+    _ = h * A * h^target := by rw [Real.rpow_add hp,Real.rpow_one]; ring
+    _ ≤ _ := mul_le_of_le_one_left (by positivity) budget
+
 section FineNeumann
 variable {I : Type*} [Fintype I]
 
