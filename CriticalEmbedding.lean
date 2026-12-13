@@ -59684,6 +59684,247 @@ theorem MaterialHaarRoom.registered_primary_link
 
 #print axioms MaterialHaarRoom.registered_primary_link
 
+/-- Choose one compatible infinite sequence. A finite prefix uses only
+the windows indexed by that prefix. -/
+private theorem registered_primary_recursion
+    {D₀ A₀ B₀ : Type*} [Zero D₀]
+    (R : ℕ → D₀ → D₀ → A₀ → A₀ → B₀ → B₀ → Prop)
+    (step : ∀ i f, (i = 0 → f = 0) → ∃ g A B a b, R i f g A B a b) :
+    ∃ (f : ℕ → D₀) (A B : ℕ → A₀) (a b : ℕ → B₀),
+      f 0 = 0 ∧ ∀ i, R i (f i) (f (i+1)) (A i) (B i) (a i) (b i) := by
+  classical
+  have all (i : ℕ) (x : D₀) := step i (if i = 0 then 0 else x) (by intro hi; rw [if_pos hi])
+  choose g A B a b good using all
+  let f : ℕ → D₀ := Nat.rec (motive:=fun _ => D₀) 0 g
+  refine ⟨f,fun i => A i (f i),fun i => B i (f i),fun i => a i (f i),fun i => b i (f i),rfl,?_⟩
+  intro i
+  have eq : (if i = 0 then 0 else f i) = f i := by
+    split
+    · subst i
+      rfl
+    · rfl
+  have h := good i (f i)
+  rw [eq] at h
+  exact h
+
+
+set_option maxHeartbeats 75000000 in
+/-- Start with the prescribed homogeneous Gaussian and force every
+subsequent solve by the negative of the preceding measured remainder.
+Both columns retain their actual section and all moment prices. -/
+theorem MaterialHaarRoom.registered_primary_series
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (std : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (j : Fin P.count) (c : X) (center : c ∈ P.window) (t : body (P.sheet j) (P.arity j))
+    {I : Type*} [Fintype I] (basis : Module.Basis I ℝ (N₁.row c).ker)
+    {floor cap ε : ℝ} (lower : 0 < floor) (upper : 0 ≤ cap)
+    (pos : 0 < ε) (sel : Endpoint.SpectralSeparated (P.fieldRatio j c t) ε)
+    (paid : P.PolynomialGaussianBounds P.samplingRadius floor cap)
+    :
+    ∃ ids₀ : ℕ → ℕ → Finset (ℕ × ℕ), ∃ fee₀ : ℕ → ℕ → ℝ, (∀ k l, 0 ≤ fee₀ k l) ∧
+    ∀ (χ : ℕ → X → ℝ) (compact : ∀ i, HasCompactSupport (χ i))
+    (J₀ : ℕ → ℕ) {ord : ℕ} {Z : Set X} {mesh : Pos} {y₀ : X} {r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C : ℝ}
+    (room : ball y₀ r ⊆ P.window) (sample : ball y₀ r ⊆ Z) (held : ∀ i, tsupport (χ i) ⊆ ball y₀ r)
+    (metric : ∀ z ∈ P.window ∩ chart.target, N₁.metric z = N₁.metric c)
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀)
+    (order : ∀ i, J₀ i+1 ≤ ord) (ell : 0 < ℓ) (hc : 0 < cG)
+    (reg : ∀ i, ContDiff ℝ ∞ (χ i)) (cut : ∀ i, ForcingJet (J₀ i+1) mesh univ univ (χ i) C),
+    let field := P.original j
+    let addr := (c,field.offset c + P.samplingRadius • t.val)
+    let ξ := field.frequency addr
+    let β := field.angular.right addr
+    let sym := mixedStressPencil N₁.stress (N₁.row c) ξ
+    let physical := field.angular.physical addr (field.inside c center t)
+    let tests := fun i : Fin 2 ↦ (⟨field.angular.left addr i,(physical.2.1 i).1⟩ : (N₁.row c).ker)
+    let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+      ξ β (field.angular.left addr)
+    let W := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian addr)) pair.1
+    let gap := 2*(|spectralMinus (gramCross W) (gramDet W)| * ε)
+    let raw := field.angular.hessian addr
+    let Q := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
+    let chirp := markHessianForm raw (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM
+    Module.finrank ℝ sym.ker = 2 →
+    ∃ K₀ F₀' : ℕ → ℝ, (∀ i, 0 ≤ K₀ i) ∧ (∀ i, 0 ≤ F₀' i) ∧
+    ∀ (d : Pos), (d:ℝ) ≤ 1 → ∀ z ∈ ball y₀ r, ∀ scale : ℂ,
+    let R := fun (p : ℕ) (src dst : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+        (A B : SchwartzMap X ℂ) (a b : SchwartzMap X (StrongDual ℝ X)) =>
+      let J := J₀ p
+      let K := K₀ p
+      let F := F₀' p
+      let mask₀ := χ p
+      let U := ball y₀ r
+      let proj := fun y => metricKernelProjection (N₁.metric y) (N₁.row y)
+      let x := fun y : X => c+(d:ℝ) • y
+      let O := x ⁻¹' U
+      let clock := registeredProjectionScale J (R₀*Δ)*ℓ
+      let w := max (d:ℝ) clock
+      let total := (max 1 (w/clock))^(J+1)*F
+      let drift := max ((r+dist y₀ z)/w) ((d:ℝ)/w)*total + ‖proj z-proj c‖
+      let gate : Pos := ⟨max (d:ℝ) (mesh:ℝ),d.2.trans_le (le_max_left _ _)⟩
+      let mask := (max 1 ((gate:ℝ)/(mesh:ℝ)))^(J+1)*C
+      ForcingJet J d O O (proj ∘ x) total ∧
+      ForcingJet J d O O (fun y => proj (x y)-proj c) drift ∧
+      (p = 0 → B = 0 ∧ ∀ y, A y = scale * (physicalSchwartzChirp 2 0 chirp y *
+        (Real.exp (-Q y y) : ℂ))) ∧
+      (∀ y q, P.ordinaryKernelAction j c t 2 A B y q +
+        Complex.I*2*((sym (a y) q : ℂ)+Complex.I*(sym (b y) q : ℂ)) = src y q) ∧
+      let ids := if p = 0 then fun k l => ({(k,l)} : Finset (ℕ × ℕ)) else ids₀
+      let fee := if p = 0 then fun _ _ => (1:ℝ) else fee₀
+      let input : Fin 2 → SchwartzMap X ℂ := if p = 0 then ![A,B] else
+        fun i => SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) src
+      let u := if p = 0 then 1 else 1+ordinaryPrimitiveGramPrice 2 W
+      let v := if p = 0 then 1 else (1+ordinaryPhysicalRowPrice 2 W)^2
+      let gap₁ := if p = 0 then 1 else gap
+      (∀ k l, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+        fee k l*u*v*(1+gap₁⁻¹)*∑ i : Fin 2, ((ids k l).sup (schwartzSeminormFamily ℂ X ℂ)) (input i)) ∧
+      let re := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.reCLM
+      let im := (ContinuousLinearMap.compL ℝ (N₁.row c).ker ℂ ℝ) Complex.imCLM
+      let r₀ := SchwartzMap.postcompCLM re src
+      let s₀ := SchwartzMap.postcompCLM im src
+      let T := mixedStressRangeSection N₁.stress (N₁.row c) ξ
+      let H := P.ordinaryKernelAction j c t 2 A B
+      let er := r₀-SchwartzMap.postcompCLM re H
+      let ei := s₀-SchwartzMap.postcompCLM im H
+      let price := ContinuousLinearMap.opNorm (E := StrongDual ℝ (N₁.row c).ker)
+        (F := StrongDual ℝ X) (σ₁₂ := RingHom.id ℝ) T
+      a = (2:ℝ)⁻¹ • SchwartzMap.postcompCLM T ei ∧
+      b = (-(2:ℝ)⁻¹) • SchwartzMap.postcompCLM T er ∧
+      (∀ y, (-2:ℝ) • sym (b y) = er y ∧ (2:ℝ) • sym (a y) = ei y) ∧
+      (∀ k l : ℕ,
+        SchwartzMap.seminorm ℝ k l a ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l ei ∧
+        SchwartzMap.seminorm ℝ k l b ≤ |(2:ℝ)|⁻¹ * price * SchwartzMap.seminorm ℝ k l er) ∧
+      let invFee := price
+      let out := Finset.Iic (J+2,J+1)
+      let req := out.biUnion fun i => ids i.1 i.2
+      let size := ∑ i : Fin 2, (req.sup (schwartzSeminormFamily ℂ X ℂ)) (input i)
+      let price := (2:ℝ)^(J+2)*(2*∑ i ∈ out, fee i.1 i.2)*u*v
+      let sectionFee := |(2:ℝ)|⁻¹ * invFee * ((∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i ei) +
+        ∑ i ∈ Finset.range (J+2), SchwartzMap.seminorm ℝ 0 i er)
+      let row := (max 1 ((d:ℝ)/ℓ))^(J+1)*|G₀|
+      let fixed := fun i : I =>
+        let ev := ContinuousLinearMap.apply ℝ S (basis i).val
+        (registeredKernelFee N₁.stress ξ β J d ⟨1,zero_lt_one⟩ gate K mask
+            (‖ev‖*total) (‖ev‖*drift) cG row sectionFee price gap₁ size)
+      let rem := fun y q => P.ordinaryDoubleKernelRemainder j c y t q d A B a b mask₀
+      let attach := fun i => ContinuousLinearMap.smulRightL ℝ (N₁.row c).ker ℂ (basis.coord i).toContinuousLinearMap
+      let evaluate := fun j => ContinuousLinearMap.apply ℝ ℂ (tests j)
+      let R := max 1 ((r+dist y₀ c)/(d:ℝ))
+      (∀ i, ForcingJet J ⟨1,zero_lt_one⟩ O O (fun y => rem y (basis i)) (fixed i)) ∧
+        let input := fun j => SchwartzMap.postcompCLM (evaluate j) dst
+        let u := SchwartzMap.postcompCLM re dst
+        let v := SchwartzMap.postcompCLM im dst
+        tsupport (dst : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ x ⁻¹' tsupport mask₀ ∧
+        (∀ y q, dst y q = -rem y q) ∧
+        (∀ i y, input i y = (u y (tests i) : ℂ) + Complex.I * (v y (tests i) : ℂ)) ∧
+        (∀ θ : X → ℝ, (∀ w ∈ tsupport mask₀, θ w = 1) → ∀ y q,
+          (θ (x y) : ℂ) * ((u y q : ℂ) + Complex.I * (v y q : ℂ)) = -rem y q) ∧
+        ∀ (ids : ℕ → ℕ → Finset (ℕ × ℕ)) (extra : ℕ → Finset (ℕ × ℕ)) (m : ℕ),
+          let rect := registeredGainRequest ids extra m
+          rect.sup Prod.snd ≤ J →
+          let price := R^(rect.sup Prod.fst)*(∑ i, ‖attach i‖ * fixed i)
+          let E := ∑ i, ‖evaluate i‖
+          let «D» := ((m+2:ℕ):ℝ)*(‖im‖+‖re‖)
+          registeredGainSize input (registeredGainSlots ids m) ≤ E*price ∧
+            registeredGainSize input (extra m) ≤ E*price ∧ registeredGainDirect m u v ≤ «D»*price
+    ∃ (src : ℕ → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+      (A B : ℕ → SchwartzMap X ℂ) (a b : ℕ → SchwartzMap X (StrongDual ℝ X)),
+      src 0 = 0 ∧ (∀ p, R p (src p) (src (p+1)) (A p) (B p) (a p) (b p)) ∧
+    ∀ (L₀ : ℕ), (∀ i < L₀, ∀ w ∈ tsupport (χ i), χ (i+1) w = 1) →
+    ∀ (y : X) (q : (N₁.row c).ker),
+    let x := c+(d:ℝ) • y
+    let G := F₁ ∘ (chart.symm : X → M)
+    let k := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+    let φ := fun _ : Unit => fun w => ξ (w-c)
+    let wave := fun _ : Unit => (d:ℝ)^2
+    let carrier := materialIntegerPhase (Finsupp.single () (2 : ℤ)) φ wave
+    let cov := fun i => ordinaryReturnCovectors c d β carrier (A i) (B i) (a i) (b i)
+    let H := fun i => (homogeneousStress N₁.stress G (fun w ↦ χ i w • (cov i w).1) x k : ℂ) +
+      Complex.I*(homogeneousStress N₁.stress G (fun w ↦ χ i w • (cov i w).2) x k : ℂ)
+    (∑ i ∈ Finset.range (L₀+1), H i) = -(carrier x * src (L₀+1) y q) := by
+  classical
+  obtain ⟨ids₀,fee₀,nn,inverse⟩ := exists_priced_registered_feedback_profiles
+    (n:=n) (M:=M) (Vg:=S) (qFrame:=h) floor cap lower upper
+  refine ⟨ids₀,fee₀,nn,?_⟩
+  intro χ compact J₀ ord Z mesh y₀ r ℓ Δ cG G₀ R₀ R_B F₀ E₀ C room sample held metric geo
+    order ell hc reg cut field addr ξ β sym physical tests pair W gap raw Q chirp rank
+  have banks (i : ℕ) := P.registered_kernel_on_ball_gain_unit j c center t
+    (fun k => basis k) (χ i) (compact i) room sample (held i) metric geo (order i) ell hc (cut i)
+  choose K₀ F₀' nk nf kernels using banks
+  refine ⟨K₀,F₀',nk,nf,?_⟩
+  intro d small z hz scale R
+  have step : ∀ p src, (p = 0 → src = 0) → ∃ dst A B a b, R p src dst A B a b := by
+    intro p src initial
+    obtain ⟨proj,change₀,buy⟩ := kernels p d small z hz
+    by_cases hp : p = 0
+    · have init := initial hp
+      subst src
+      subst p
+      obtain ⟨A,a,b,value,solved,af,bf,back,pricing⟩ :=
+        P.registered_primary_profile j c center t scale rank
+      have jet := buy A 0 a b (fun k l => {(k,l)}) (fun _ _ => 1) (fun _ _ => zero_le_one)
+        ![A,0] _ _ pricing (u:=1) (v:=1) (gap:=1) zero_le_one zero_le_one one_pos
+        (registered_primary_rectangle A 0)
+      obtain ⟨dst,paidDst⟩ := P.registered_kernel_step_input std j c center t d A 0 a b
+        (χ 0) (reg 0) (compact 0) (held 0) basis tests (J:=J₀ 0) jet
+      exact ⟨dst,A,0,a,b,proj,change₀,fun _ => ⟨rfl,value⟩,solved,registered_primary_rectangle A 0,
+        af,bf,back,pricing,jet,paidDst⟩
+    · obtain ⟨A,B,a,b,cost,solved,af,bf,back,pricing⟩ :=
+        inverse P j c center t pos sel paid rank src
+      have gapPos : 0 < gap := mul_pos (by norm_num : (0:ℝ) < 2)
+        (mul_pos (abs_pos.mpr (P.pure_draw_transport j c center t pos sel).1.ne) pos)
+      have hu : 0 ≤ 1+ordinaryPrimitiveGramPrice 2 W := by
+        dsimp only [ordinaryPrimitiveGramPrice]
+        positivity
+      have jet := buy A B a b ids₀ fee₀ nn
+        (fun i => SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) src)
+        _ _ pricing hu (sq_nonneg (1+ordinaryPhysicalRowPrice 2 W)) gapPos cost
+      obtain ⟨dst,paidDst⟩ := P.registered_kernel_step_input std j c center t d A B a b
+        (χ p) (reg p) (compact p) (held p) basis tests (J:=J₀ p) jet
+      refine ⟨dst,A,B,a,b,?_⟩
+      simp only [R,if_neg hp]
+      exact ⟨proj,change₀,fun h => (hp h).elim,solved,cost,af,bf,back,pricing,jet,paidDst⟩
+
+  obtain ⟨src,A,B,a,b,init,record⟩ := registered_primary_recursion R step
+  refine ⟨src,A,B,a,b,init,record,?_⟩
+  intro L₀ nested y q x G k φ wave carrier cov H
+  have one (i : ℕ) (hi : i ≤ L₀) : (χ i x : ℂ) * src i y q = src i y q := by
+    cases i with
+    | zero => rw [init]; change (χ 0 x : ℂ)*0 = 0; ring
+    | succ i =>
+      by_cases active : x ∈ tsupport (χ i)
+      · rw [nested i hi x active,Complex.ofReal_one,one_mul]
+      · have support : tsupport (src (Nat.succ i) : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆
+            (fun y : X => c+(d:ℝ) • y) ⁻¹' tsupport (χ i) :=
+          (record i).2.2.2.2.2.2.2.2.2.2.1
+        have off : y ∉ tsupport (src (Nat.succ i) : X → (N₁.row c).ker →L[ℝ] ℂ) :=
+          fun h => active (support h)
+        rw [image_eq_zero_of_notMem_tsupport off,ContinuousLinearMap.zero_apply,mul_zero]
+  have actual (i : ℕ) (hi : i ≤ L₀) :
+      H i = carrier x * (src i y q - src (i+1) y q) := by
+    have solved := (record i).2.2.2.1
+    have next := (record i).2.2.2.2.2.2.2.2.2.2.2.1
+    have eq := P.registered_primary_link std j c y center t q d d.property
+      (A i) (B i) (a i) (b i) (χ i) (reg i) (src i) (src (i+1)) (solved y q) (next y q)
+    exact eq.trans (congrArg (fun v : ℂ => carrier x * (v - src (i+1) y q)) (one i hi))
+  have telescopes (m : ℕ) (hm : m ≤ L₀+1) :
+      (∑ i ∈ Finset.range m, H i) = -(carrier x * src m y q) := by
+    induction m with
+    | zero =>
+      rw [Finset.range_zero,Finset.sum_empty,init]
+      change (0:ℂ) = -(carrier x*0)
+      ring
+    | succ m ih =>
+      rw [Finset.sum_range_succ,ih (by omega),actual m (by omega)]
+      ring
+  exact telescopes (L₀+1) le_rfl
+
+#print axioms MaterialHaarRoom.registered_primary_series
+
 variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
   [FiniteDimensional ℝ Kg] [Fintype Ig]
 
