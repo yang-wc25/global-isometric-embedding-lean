@@ -2,24 +2,75 @@
 
 仓库所有者已指定 Codex 接替 Antigravity，统一调度证明、编译队列和缓存。各窗口同步 `origin/main` 后先读本文件，再看 Issue #5 的最新交接。已合入的节点直接向后接力。旧版分工与早期阶段的队列编号已失效。
 
-## 当前分工
+## 根依赖树并行分工
 
-所有者将范围收紧到 `CriticalEmbedding` 的传递依赖树。以 `c50118d4` 为交接基线，同步后按最新 `origin/main` 的实际导入重新核对。独立旁支停止派工。若存在漏引的真实前置，列出使用它的根锥模块和具体声明，按实际依赖补齐。不得通过移除义务缩小根锥。
+只处理 `CriticalEmbedding` 的真实依赖。此表取代旧席位表，记录可独立取用的工作和验收界面。本轮不增开代理。Codex 统一协调编译、冲突处理与合入。
 
-| 席位 | 下一份可交付的证明 |
+基线为 `e0be8468`。草稿分支 `codex/parallel-root-20261213` 的快照是 `4bb9ddb8`，含根草稿 `93d0da04` 及候选上游。每个提交只带本组和必需的前置改动，均已核对导入可达性。快照未经整体验证，禁止整枝合入、整枝送编或凭快照计数。后续修正按 #5 和主线最新 blob 接续。
+
+### 取用方法
+
+1. 先查同一目标在 #5、#592 的最新候选和原始回执。按下表的提交运行 `git show -s --format=%B <提交>`，`Scope` 给出本组文件，`Direct preceding packages` 给出去掉传递冗余后的前置。需要复查真实 import 时以文件为准。已合入的前置按当前主线复核。
+2. 各组可以同步核对类型、写局部证明。正式验证按各自前置放行，**无需等同层其他组收工**。在自己的干净候选分支只取本组路径，保留上游后来修复。遇到同路径有新改动先比较差分。不要在共享工作目录覆盖他人的文件。
+3. 同一组内有多个模块时，逐模块编译和查询。变更导入方向的文件一起合入，确保原根锥没有被切断。组装提交与原候选提交不同，锥内 blob 相同且已有有效回执时复用原回执。
+4. 已有修订改变了表面依赖。ReferenceNormalWindow 依赖 FourDirectionPulsePacket，InstalledBlockElection 依赖 SignedGraphElection，OriginalOrdinarySpectrum 需要 OrdinaryGaussianReadings 和 GaussianUnitElection。勿从主线暂缺的 import 推断它们已可直接编译。
+
+### 先展开两条主线
+
+- **能量与同调**。FullEnergyNormalOperators 先处理读数、翻面和同一矩形上的原始类。通过后分出 FullEnergyRoomHomology 和 MatchedCalibration。LinkedRectangles 通过后同时处理 LinkedEvaluation、LinkedRoomHomology 和 LinkedRelativeAugmentation。三者在 LinkedThomComparison 会合，再和 FullEnergyRelativeAugmentation 一起交给 GlobalThom。
+- **移动应力与高斯估计**。MovingStressMarks 和 CompactStressMarks 保持同一纤维与零点。MovingUnitStressWindow 通过后接 MovingSignedAtlas，随即分出 MovingSignedFloors、GaussianGroupRegularity 和 MovingGroupSchur。原始谱段沿这条线先走到 OriginalMovingRows，无需等 GlobalThom。
+- **两条线会合**。PersistentRotationElection 要求 SignedSchurHistory 和 MovingSignedFloors 同时就绪。其后分别做 GaussianBufferedRooms 和 ElectedGaussianHistory。最后拆开 TerminalSampledShape 的阈值分支和 PurchasedShapeHistory 的平滑分支。根证明使用同一个安装和物理状态。
+
+两个在途模块也可以拆开查错。能量侧分别检查覆盖图读数与翻面、矩形数值与切向映射、算子顶点读数与滤过稳定性。移动侧分别检查纤维线性和零点、单位能量的正性和齐次律、紧窗以及有限子覆盖。各片段完成后仍须回到原模块编译。
+
+### 可并行的根证明
+
+根草稿以 `codex/feedback-integration` 为准。以下六项现在都可以做局部推导，交付按声明名定位的独立差分，由总控合入同一根文件。不可将待证费用变成最终定理的假设。
+
+| 任务 | 接入点 | 必须交付 |
+|---|---|---|
+| 初级场 | `ReachedGaussianPartition.RegisteredActualStrain`、`registered_elected_slot_moments` | 给出同一实际场的首阶规范、均值和全支撑误差，保留价格选定次序。 |
+| 单支撑 | `exists_registered_rotating_window`、`registered_harmonic_paired_slots_of_owner` | 同一旋转场满足折叠源项、两次投影余项、原生场费用和速度上界，覆盖截止带。 |
+| 多支撑 | `RegisteredSplitStage.mixed_harmonic_book` | 在真实非单支撑字上给出行列式下界、局部逆、外窗和混合速度行，沿用共同的频率表。 |
+| 二次与三次反馈 | `RegisteredSplitStage.restore_cubic`、`registered_split_exit_prices` | 保留 Gram 对角项、混合交叉项和逐阶损失，闭合有限级的实际退出费用。 |
+| 价格与阈值 | `registered_primary_demand_paid`、`original_metric_prepaid_palette_fields` | 先选矩形、可用次数和统一常数，再代入失败状态。空间损失要传到末轮。 |
+| 径向返回 | `RegisteredFailedStage.radial_sequential_return`、`reject_paid_radial_terminal` | 将各阶段同一张表、同一参考场的返回接到实际失败状态。总控最后消去条件，给出目标命题的证明。 |
+
+### 依赖层与候选提交
+
+同层各组可并行。层号按整组交付计算，单个模块的实际前置齐备即可提前验证。名称省略公共的 Native 前缀。加号组按所列顺序验证，合入时保持连通。OriginalAnalyticStarts 文件未变，仅需等前置补齐后重验。
+
+| 层 | 模块与取用提交 |
 |---|---|
-| r4 #1 | 总控负责 `NativeFullGroupNeighborhood`。接 `NativeSignedGroupFloors`，保持同一纤维的左右基、正负号及统一下界。 |
-| r4 #2 | 从 `NativeRawSignedTables` 与 `NativeMovingUnitStressWindow` 接 `NativeMovingSignedAtlas`，保留同组零阶读数下的开窗。 |
-| r4 #3 | #608 已合入。接 `NativeInstalledBlockElection` 和 `NativeGaussianInstalledBlocks`，保留真实图响应、同一旋转与全部预付条件。 |
-| r4 #4 | 从 #501 的原参数准备 `FullEnergyRelativeAugmentation`。总控负责 #501、RoomHomology、MatchedCalibration 和 Linked 前置的集成。 |
-| r5 #1 | 对齐 `NativeMovingSignedFloors` 和 `NativeOriginalGroupNorms`，从同一个移动图册读出全组的统一费用。 |
-| r5 #2 | 准备 `NativeMovingGaussianPrices`，逐一保留原应力、角图和同一中心的价格。 |
-| r5 #3 | 对齐 `NativeOriginalQuadraticSpectrum` → `NativeOriginalMovingOrdinary` → `NativeOriginalMovingRows`。先核对原始谱段与移动行的类型。 |
-| r5 #4 | GlobalThom 后接 OriginalGraphSelection → OriginalFourDirectionSelection → FourDirectionFiber → CriticalReferenceFiber → FourDirectionPulsePacket，再接 SignedGraphElection。 |
-| 根接口与 #5 | 基于 `codex/feedback-integration` 的未验草稿，核算初级场逐模投影余项、实际速度窗口和末轮反馈。单支撑走谐波求解，多支撑走混合行列式估计。先选价格与阈值，再代入同一失败状态。 |
-| Codex | 负责双引擎、缓存、合入和终验，集成移动应力三模块、Gaussian、原始谱段、安装入口与能量算子。负责根文件中全支撑误差、Gram 对角代价和最终无条件证明。 |
-
-恢复工作的席位先查 #592 与原始回执，避免重复编译。同一文件有多个候选时，在 #5 约定唯一合入人，其余只交差分。不要把未验的上游整批带入候选。若只因 import 缺失而看似可独立编译，先补齐真实上游并按依赖顺序验证。
+| 1 | FullEnergyNormalOperators `8bbcb2f8e`，MovingStressMarks + CompactStressMarks + MovingUnitStressWindow `db4568ec6` |
+| 2 | FullEnergyRoomHomology `b0b2788be`，MatchedCalibration `92439e1a4`，MovingSignedAtlas `ea42403be` |
+| 3 | FullEnergyRelativeAugmentation `f534cc489`，GaussianCenterDerivative + GaussianGroupRegularity `28b8a70bf`，LinkedRectangles `24d962157`，MovingGroupSchur `310b77c0c`，MovingSignedFloors `b50b8d610` |
+| 4 | GaussianChartElection `3b0a1113d`，LinkedEvaluation `1bb914297`，LinkedRelativeAugmentation `9e5d46435`，OriginalGroupNorms `0a73830c6`，OriginalOrdinaryOpening `3fbc5a807` |
+| 5 | GaussianUnitElection `1734ef42c`，LinkedRoomHomology + LinkedThomComparison `6d1c3803d`，MovingGaussianPrices `9219fab71` |
+| 6 | GlobalThom `280b93143`，OrdinaryGaussianReadings + OriginalOrdinarySpectrum `5253a6c44` |
+| 7 | OriginalGraphSelection `ccb901083`，OriginalQuadraticHost `b6fccbcae` |
+| 8 | OriginalFourDirectionSelection `b089dd53e`，OriginalQuadraticSpectrum `c5f5b0ac7` |
+| 9 | ElectedSchurGroups `6abbf7c51`，FourDirectionFiber `48f4c847b`，OriginalMovingOrdinary `00e6f4262` |
+| 10 | CriticalReferenceFiber `bd557730d`，OriginalMovingRows `5db4433d6` |
+| 11 | FourDirectionPulsePacket `e813f85ee` |
+| 12 | ElectedInnerDebit `8da67a399`，ReferenceNormalWindow `78255356e` |
+| 13 | RespondingGraphNormal `c73fc365c` |
+| 14 | ElectedRespondingGraph `7085550ac` |
+| 15 | ElectedMetricHistory `8d4600ab6`，SignedGraphElection `db87aa319` |
+| 16 | InstalledBlockElection `778c43200`，SignedSchurElection `797134279` |
+| 17 | SignedSchurHistory `596f132e6` |
+| 18 | PersistentRotationElection `4d1d449da` |
+| 19 | ElectedGaussianHistory `20a7b1d80`，GaussianBufferedRooms `9a4a9b530` |
+| 20 | BufferedGaussianHistory `4977535bd`，GaussianFullShapeGroup `e8beb9fff`，GaussianMaterialElection `834f7d2f8` |
+| 21 | GaussianAmbientCoefficients `d55f340ef`，GaussianInstalledBlocks `250e579be`，OriginalAnalyticStarts（复用当前文件） |
+| 22 | EmbeddedMetricStart `2d47f47fb`，OrdinaryReadCoordinates `644b5a645`，ReachedPacketObservation `35b80785e` |
+| 23 | MeasuredShapeJet `fe25f7346`，OriginalMaterialSpectralRoom `f43e8aafe`，TerminalSampledShape `64412e1e8` |
+| 24 | PrepaidShapeElection `6246d9337`，AbsoluteEndpointThreshold `7ac4b45a3` |
+| 25 | MeasuredTerminalColumns `b8d698b56` |
+| 26 | PurchasedShapeHistory `faff828c3` |
+| 27 | MeasuredSmoothedShape `428cb7825` |
+| 28 | SmoothedShapeElection `17f1927e0` |
+| 29 | CriticalEmbedding `4bb9ddb8c` |
 
 ## 编译与合入
 
