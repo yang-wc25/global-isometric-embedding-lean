@@ -60496,10 +60496,10 @@ theorem registered_primary_weighted_columns
     dsimp only [total]
     ring
   have second : ‖y‖^p * ‖iteratedFDeriv ℝ l total y‖ ≤ max 0 grad / R^N := by
-    by_cases near : ‖y‖ < R
+    by_cases «near» : ‖y‖ < R
     · have zero : total =ᶠ[𝓝 y] fun _ => 0 := by
         have mask : ∀ᶠ w in 𝓝 y, χ =ᶠ[𝓝 (x w)] fun _ => 1 :=
-          (sx.continuous.tendsto y).eventually (flat near).eventuallyEq_nhds
+          (sx.continuous.tendsto y).eventually (flat «near»).eventuallyEq_nhds
         filter_upwards [mask] with w hw'
         have eq : fderiv ℝ χ (x w) = 0 := by rw [hw'.fderiv_eq]; simp
         simp only [total,read,registeredCutRead,eq,mixedStressCovector_apply,
@@ -60509,7 +60509,7 @@ theorem registered_primary_weighted_columns
     · apply (le_div_iff₀ (pow_pos hr N)).mpr
       calc
         _ ≤ ‖y‖^p * ‖iteratedFDeriv ℝ l total y‖ * ‖y‖^N :=
-          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le (le_of_not_gt near) N) (by positivity)
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le (le_of_not_gt «near») N) (by positivity)
         _ = ‖y‖^(p+N) * ‖iteratedFDeriv ℝ l total y‖ := by rw [pow_add]; ring
         _ ≤ grad := registered_cut_columns_rectangle j β k χ c op Subset.rfl fits cut test A B
           hp hs priced le_rfl (p+N) l hw hl y hy
