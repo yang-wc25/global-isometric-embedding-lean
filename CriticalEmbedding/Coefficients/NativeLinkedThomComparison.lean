@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeLinkedEvaluation
 import CriticalEmbedding.Coefficients.NativeLinkedRoomHomology
 import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
 import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
@@ -381,4 +382,3 @@ end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.marked_inclusion_isIso
 #print axioms MatchedEnergyRoom.retained_from_total_evaluations
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
-
