@@ -2305,12 +2305,12 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +  {cost with meanError := fun i ↦ if i = 2 then max (cost.meanError i) bill.toNNReal else cost.meanError i}
 +
 +theorem fundedFourthReserve_paid (r m : ℕ) (cost : NativeGridSeedCosts) :
-+    fundedFourthBudget r m (fundedFourthReserve r m cost) := by
++    fundedFourthBudget (n:=n) r m (fundedFourthReserve (n:=n) r m cost) := by
 +  let A := ((cost.mean 0).coefficient:ℝ)
 +  let bill := (2:ℝ)^(quarticFeedbackBase m (nativeGridFeedbackDepth n r) 2)*A*A
-+  have high : bill.toNNReal ≤ (fundedFourthReserve r m cost).meanError 2 := le_max_right _ _
++  have high : bill.toNNReal ≤ (fundedFourthReserve (n:=n) r m cost).meanError 2 := le_max_right _ _
 +  exact (Real.le_coe_toNNReal bill).trans
-+    (show (bill.toNNReal:ℝ) ≤ ((fundedFourthReserve r m cost).meanError 2:ℝ) from high)
++    (show (bill.toNNReal:ℝ) ≤ ((fundedFourthReserve (n:=n) r m cost).meanError 2:ℝ) from high)
 +
 +/-- Pay one high derivative directly from its receipt at the original
 +coarse window. The gain is the exact difference of the two exponents. -/
@@ -2383,7 +2383,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +
 +theorem FundedDemandMeanData.high_fourth
 +    (placed : FundedDemandMeanData (q:=q) j dual basis site phase wave r m gridRates cost)
-+    (paid : fundedFourthBudget r m cost) (a : idx) (z : X) (hz : z ∈ site.obs a)
++    (paid : fundedFourthBudget (n:=n) r m cost) (a : idx) (z : X) (hz : z ∈ site.obs a)
 +    (k : ℕ) (hk : k ≤ G₄)
 +    (high : ¬ FundedLowMeanOrder r cost site.exponent ((gridP).β+(gridP).η) k) :
 +    let B := finiteNormalMean Finset.univ placed.summands
@@ -2419,7 +2419,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +    ∃ a z, z ∈ site.obs a ∧ ∃ k ≤ G₄,
 +      let c := site.δ^k * ‖iteratedFDeriv ℝ (k+1) (B.field ∘ ((site.chart a).symm : X → M)) z‖
 +      E₄ < (2:ℝ)^G₄*c*c ∧
-+      (fundedFourthBudget r m cost → blockExponent r * (k:ℝ) < 67/400)
++      (fundedFourthBudget (n:=n) r m cost → blockExponent r * (k:ℝ) < 67/400)
 +
 +#print axioms fundedFourthReserve_paid
 +#print axioms FundedDemandMeanData.high_fourth
@@ -2428,7 +2428,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +All higher orders are paid by the same raw summand table. -/
 +def fundedFourthOfLowOrders
 +    (placed : FundedDemandMeanData (q:=q) j dual basis site phase wave r m gridRates cost)
-+    (paid : fundedFourthBudget r m cost)
++    (paid : fundedFourthBudget (n:=n) r m cost)
 +    (width : site.exponent = blockExponent r+2*(gridP).β)
 +    (low : ∀ a z, z ∈ site.obs a → ∀ k ≤ G₄, blockExponent r * (k:ℝ) < 67/400 →
 +      let B := finiteNormalMean Finset.univ placed.summands
@@ -2460,7 +2460,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +theorem funded_movement_of_value
 +    {cnt : ℕ} (means : Fin cnt → QuarticMeanField n M)
 +    (width : site.exponent = blockExponent r+2*(gridP).β)
-+    (paid : fundedMovementBudget r m cost)
++    (paid : fundedMovementBudget (n:=n) r m cost)
 +    (jets : MaterialGridMeanJets (q:=q) j dual basis site phase wave r m gridRates cost 0 means)
 +    (a : idx) (z : X) (hz : z ∈ site.obs a) :
 +    let B := finiteNormalMean Finset.univ means
@@ -2821,7 +2821,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +    let win : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
 +    let pars := pricedGridParameters (κ:=Key) (q:=q) j dual basis site.atlas win r m rates cost
 +    site.exponent = blockExponent r + 2*pars.β →
-+    fundedMovementBudget r m cost → fundedFourthBudget r m cost →
++    fundedMovementBudget (n:=n) r m cost → fundedFourthBudget (n:=n) r m cost →
 +    FundedNormalTest (q:=q) j dual basis site phase wave r m inverse cost →
 +    FundedPlacementViolation site summands K r m (pars.β+pars.η) cost := by
 +  intro rates win pars width move fourth failure
@@ -5030,19 +5030,19 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +def fundedAllMeans (r m k : ℕ) (cost : NativeGridSeedCosts) : NativeGridSeedCosts :=
 +  let d := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
 +  let charge := ((d+3:ℕ):ℝ≥0)*max (cost.mean 0).coefficient (k:ℝ≥0)
-+  fundedFourthReserve r m {cost with
++  fundedFourthReserve (n:=n) r m {cost with
 +    meanMovement := fun i ↦ max charge (max (cost.meanMovement i) (k:ℝ≥0))
 +    meanError := fun i ↦ max (cost.meanError i) (k:ℝ≥0)
 +    mean := fun i ↦ ⟨max (cost.mean i).coefficient (k:ℝ≥0),(cost.mean i).loss⟩}
 +
 +def FundedAllMeansPaid (r m k : ℕ) (cost : NativeGridSeedCosts) : Prop :=
-+  fundedFourthBudget r m cost ∧
++  fundedFourthBudget (n:=n) r m cost ∧
 +    (∀ i, (k:ℝ≥0) ≤ cost.meanMovement i ∧ (k:ℝ≥0) ≤ cost.meanError i) ∧
-+    fundedMovementBudget r m cost ∧ ∀ i, (k:ℝ≥0) ≤ (cost.mean i).coefficient
++    fundedMovementBudget (n:=n) r m cost ∧ ∀ i, (k:ℝ≥0) ≤ (cost.mean i).coefficient
 +
 +theorem fundedAllMeans_paid (r m k : ℕ) (cost : NativeGridSeedCosts) :
-+    FundedAllMeansPaid r m k (fundedAllMeans r m k cost) := by
-+  refine ⟨fundedFourthReserve_paid _ _ _,?_,le_max_left _ _,fun _ ↦ le_max_right _ _⟩
++    FundedAllMeansPaid (n:=n) r m k (fundedAllMeans (n:=n) r m k cost) := by
++  refine ⟨fundedFourthReserve_paid (n:=n) _ _ _,?_,le_max_left _ _,fun _ ↦ le_max_right _ _⟩
 +  intro i
 +  refine ⟨(le_max_right _ _).trans (le_max_right _ _),?_⟩
 +  by_cases two : i = 2
@@ -5055,7 +5055,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +    (r m k : ℕ) (cost : NativeGridSeedCosts) (rates : Fin 3 → MixedInverseRates)
 +    (fraction : {v : ℝ // 0 < v}) :
 +    let geom := spatialObservedPriceGeometry ag
-+    let updated := fundedAllMeans r m k cost
++    let updated := fundedAllMeans (n:=n) r m k cost
 +    pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geom r m rates updated =
 +      pricedGridParameters (κ:=Key) (q:=q) j dual basis ag geom r m rates cost ∧
 +    pricedGridAmplitudeCap (κ:=Key) (q:=q) j dual basis ag geom r m rates updated fraction =
@@ -5073,8 +5073,8 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +#print axioms fundedAllMeans_parameters
 +
 +theorem fundedMetricReserve_paid_all (r m k : ℕ) (R : ℝ) (cost : NativeGridSeedCosts)
-+    (paid : FundedAllMeansPaid r m k cost) :
-+    FundedAllMeansPaid r m k (fundedMetricReserve ag g r m R cost) := by
++    (paid : FundedAllMeansPaid (n:=n) r m k cost) :
++    FundedAllMeansPaid (n:=n) r m k (fundedMetricReserve ag g r m R cost) := by
 +  refine ⟨paid.1,?_,paid.2.2⟩
 +  intro i
 +  refine ⟨(paid.2.1 i).1,(paid.2.1 i).2.trans ?_⟩
@@ -5096,8 +5096,8 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +    ∃ plan : SpatialGridPriceBook, (∀ t < r, plan.AgreesAt past t) ∧
 +      plan.primaryK r = offer.primaryK r ∧ plan.primaryFee r = offer.primaryFee r ∧
 +      plan.inverse r = offer.inverse r ∧ plan.kernel r = offer.kernel r ∧
-+      plan.seed r = fundedMetricReserve ag g r m R (fundedAllMeans r m k (offer.seed r)) ∧
-+      FundedAllMeansPaid r m k (plan.seed r) ∧
++      plan.seed r = fundedMetricReserve ag g r m R (fundedAllMeans (n:=n) r m k (offer.seed r)) ∧
++      FundedAllMeansPaid (n:=n) r m k (plan.seed r) ∧
 +      1 ≤ ((plan.seed r).meanError 0:ℝ) ∧
 +      (k:ℝ) ≤ ((plan.seed r).meanError 0:ℝ) / fundedRawDemandPrice ag r m / fundedSlotPrice n ∧
 +      hard plan r tag
@@ -5114,11 +5114,11 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +  let m := Checks.outputGrade (blockExponent (r+1))
 +  let R := (k:ℝ) * fundedSlotPrice n / (fundedOriginalMetricPrice ag g)^2
 +  let quote : SpatialGridPriceBook :=
-+    {offer with seed := fun i ↦ fundedAllMeans i (Checks.outputGrade (blockExponent (i+1))) k (offer.seed i)}
++    {offer with seed := fun i ↦ fundedAllMeans (n:=n) i (Checks.outputGrade (blockExponent (i+1))) k (offer.seed i)}
 +  obtain ⟨plan,prior,hK,hfee,hInv,hKer,hSeed,hunit,hpay,tag,later⟩ := offers quote R
-+  have bought : FundedAllMeansPaid r m k (plan.seed r) := by
++  have bought : FundedAllMeansPaid (n:=n) r m k (plan.seed r) := by
 +    rw [hSeed]
-+    exact fundedMetricReserve_paid_all ag g r m k R _ (fundedAllMeans_paid r m k (offer.seed r))
++    exact fundedMetricReserve_paid_all ag g r m k R _ (fundedAllMeans_paid (n:=n) r m k (offer.seed r))
 +  refine ⟨tag,plan,prior,hK,hfee,hInv,hKer,hSeed,bought,hunit,?_,later⟩
 +  have hb := sq_pos_of_pos (fundedOriginalMetricPrice_pos ag g)
 +  have due := (le_div_iff₀ hb).mp hpay
@@ -5492,7 +5492,7 @@ diff --git a/CriticalEmbedding.lean b/CriticalEmbedding.lean
 +    (t : ℝ) (target : {v : ℝ // 0 < v}) (tag : FundedSlot idx n) (src : FundedOrigin)
 +    (failed : SelectedGridFailureWithOrigin (q:=q) j dual basis ag collar g h7 heightMap chord gap
 +      L α guard hg rowBound origin plan blocks r t target tag src)
-+    {k : ℕ} (bought : FundedAllMeansPaid r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r)) :
++    {k : ℕ} (bought : FundedAllMeansPaid (n:=n) r (Checks.outputGrade (blockExponent (r+1))) k (plan.seed r)) :
 +  let geometry := spatialObservedPriceGeometry ag
 +  let grade := fun k : ℕ ↦ Convergence.Checks.outputGrade (blockExponent (k+1))
 +  let rates := fun k (i : Fin 3) ↦ MaterialGridKernelCosts.rates basis (plan.inverse k i)
