@@ -214,14 +214,14 @@ theorem weighted_affine_slope_from_measured_jet {X₀ S₀ Y₀ : Type*}
   have diffPrice:(v:ℝ)*‖difference‖≤M₀+R:=by
     calc
       _≤(v:ℝ)*(‖fderiv ℝ measured y‖+‖fderiv ℝ ref y‖):=
-        mul_le_mul_of_nonneg_left (norm_sub_le _ _) v.property.le
+        mul_le_mul_of_nonneg_left (norm_sub_le (fderiv ℝ measured y) (fderiv ℝ ref y)) v.property.le
       _≤M₀+R:=by rw [mul_add]; exact add_le_add first refFirst
   calc
     (v:ℝ)*‖L₀‖≤(v:ℝ)*(‖difference‖*‖inv‖):=
       mul_le_mul_of_nonneg_left normSlope v.property.le
     _=((v:ℝ)*‖difference‖)*‖inv‖:=(mul_assoc _ _ _).symm
     _≤(M₀+R)*K:=mul_le_mul diffPrice early.2.2.1 (norm_nonneg _)
-      ((mul_nonneg v.property.le (norm_nonneg _)).trans diffPrice)
+      ((mul_nonneg v.property.le (norm_nonneg difference)).trans diffPrice)
 
 #print axioms weighted_affine_slope_from_measured_jet
 

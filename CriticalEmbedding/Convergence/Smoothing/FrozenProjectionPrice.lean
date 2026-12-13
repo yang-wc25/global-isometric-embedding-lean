@@ -120,7 +120,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
       ((1+((J:ℝ)+1)*Λ)*R) := by
   classical
   let A := fun z : X => ContinuousLinearMap.id ℝ Y + L (z-y)
-  have hΛ : 0 ≤ Λ := (mul_nonneg v.property.le (norm_nonneg _)).trans slope
+  have hΛ : 0 ≤ Λ := (mul_nonneg v.property.le (norm_nonneg L)).trans slope
   have hR := price.1
   have aSmooth : ContDiff ℝ ∞ A :=
     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
@@ -138,7 +138,7 @@ theorem weighted_affine_output_row {X E Y : Type*}
   have a0 : ‖iteratedFDeriv ℝ 0 A x‖ ≤ 1+Λ := by
     rw [norm_iteratedFDeriv_zero]
     exact (norm_add_le _ _).trans (add_le_add ContinuousLinearMap.norm_id_le
-      ((L.le_opNorm _).trans ((mul_le_mul_of_nonneg_left dx (norm_nonneg _)).trans
+      ((L.le_opNorm _).trans ((mul_le_mul_of_nonneg_left dx (norm_nonneg L)).trans
         vL)))
   have a1 : (v:ℝ)^1 * ‖iteratedFDeriv ℝ 1 A x‖ ≤ Λ := by
     simpa only [norm_iteratedFDeriv_one, da, pow_one] using slope
@@ -245,14 +245,14 @@ theorem weighted_calibrated_row_of_measured_jet {X : Type*}
   have ds : (v:ℝ)*‖D₁‖ ≤ M+R := by
     calc
       _ ≤ (v:ℝ)*(‖fderiv ℝ measured y‖+‖fderiv ℝ ref y‖) :=
-        mul_le_mul_of_nonneg_left (norm_sub_le _ _) v.property.le
+        mul_le_mul_of_nonneg_left (norm_sub_le (fderiv ℝ measured y) (fderiv ℝ ref y)) v.property.le
       _ ≤ _ := by rw [mul_add]; exact add_le_add first refFirst
   apply weighted_affine_output_row ref y L opened smooth v J inside ball
     ⟨price.1,fun k hk => price.2 k (hk.trans (le_max_right 1 J))⟩
   calc
     _ ≤ (v:ℝ)*(‖D₁‖*‖inv‖) := mul_le_mul_of_nonneg_left bound v.property.le
     _ = ((v:ℝ)*‖D₁‖)*‖inv‖ := (mul_assoc _ _ _).symm
-    _ ≤ (M+R)*K := mul_le_mul ds early.2.2.1 (norm_nonneg _) ((mul_nonneg v.property.le (norm_nonneg _)).trans ds)
+    _ ≤ (M+R)*K := mul_le_mul ds early.2.2.1 (norm_nonneg _) ((mul_nonneg v.property.le (norm_nonneg D₁)).trans ds)
 
 #print axioms weighted_calibrated_row_of_measured_jet
 #print axioms weighted_affine_output_row
