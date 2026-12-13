@@ -35,14 +35,14 @@ theorem original_metric_first_tables
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
-      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ IsEmbedding b₀ ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
         Draft.heightMargins (fun x => s • height x) dist cb db ∧
         ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
-          ∀ {ι : Type*} [Fintype ι] {atlas : BufferedScalarAtlas ι n M} (blocks : PhysicalTransferBlocks atlas),
+          ∀ {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas),
             FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -52,8 +52,8 @@ theorem original_metric_first_tables
   let H := J ∘ b₀
   have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ H := J.toContinuousLinearMap.contMDiff.comp hb
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
-  intro f exactGram contract ι inst atlas blocks
-  obtain ⟨P,a,ha,small,smooth,inj,near,diff,material⟩ := choose f exactGram contract
+  intro f exactGram contract «ι» inst atlas blocks
+  obtain ⟨P,a,ha,small,smooth,inj,«near»,diff,material⟩ := choose f exactGram contract
   exact GaussianGraphMaterialData.first_table_starts (hh:=hh) (blocks:=blocks) smooth material rfl
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
