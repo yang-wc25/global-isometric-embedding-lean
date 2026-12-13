@@ -1,0 +1,126 @@
+$ lake build CriticalEmbedding.Installation.PulsePrimitiveUniqueness
+[exit=0 duration=31.99s]
+⚠ [2772/2813] Replayed GlobalEmbedding.Paper.PlanarPeriodOneCalculus
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Analysis.Calculus.Deriv.Shift` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean:79:0: 'GlobalEmbedding.Paper.orbitDeriv_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean:80:0: 'GlobalEmbedding.Paper.orbitMap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2777/2813] Replayed GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean:101:0: 'GlobalEmbedding.Paper.contDiffOn_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2809/2841] Replayed GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.Instances.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean:69:0: 'GlobalEmbedding.Paper.contMDiff_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2844/2853] Replayed GlobalEmbedding.Paper.PlanarOrbitPrimitive
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:161:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_orbitDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:162:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_average_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:163:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:164:0: 'GlobalEmbedding.Paper.planarPeriodicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2845/2853] Replayed CriticalEmbedding.Installation.PulsePrimitive
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:162:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:163:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:164:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:165:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:166:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:167:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:168:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:169:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2852/2853] Replayed CriticalEmbedding.Installation.PulseCompanion
+warning: CriticalEmbedding/Installation/PulseCompanion.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseCompanion.lean:140:0: 'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseCompanion.lean:141:0: 'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_derivative_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseCompanion.lean:142:0: 'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseCompanion.lean:143:0: 'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseCompanion.lean:144:0: 'CriticalEmbedding.Installation.PulseCompanion.leading_gram_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2853/2853] Built CriticalEmbedding.Installation.PulsePrimitiveUniqueness (17s)
+warning: CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean:65:0: 'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean:66:0: 'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean:67:0: 'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2853 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=5.93s]
+@CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] (T : ℝ) (f g : ℝ → V),
+  Differentiable ℝ f →
+    Differentiable ℝ g →
+      (∀ (t : ℝ), deriv f t = deriv g t) →
+        CriticalEmbedding.Installation.PulsePrimitive.periodMean T f =
+            CriticalEmbedding.Installation.PulsePrimitive.periodMean T g →
+          f = g
+'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (f g : ℝ → V),
+      Continuous f →
+        Function.Periodic f T →
+          CriticalEmbedding.Installation.PulsePrimitive.periodMean T f = 0 →
+            (∀ (t : ℝ), HasDerivAt g (f t) t) →
+              CriticalEmbedding.Installation.PulsePrimitive.periodMean T g = 0 →
+                CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive T f = g
+'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (f h g : ℝ → V),
+      Continuous f →
+        Function.Periodic f T →
+          CriticalEmbedding.Installation.PulsePrimitive.periodMean T f = 0 →
+            (∀ (t : ℝ), HasDerivAt h (f t) t) →
+              CriticalEmbedding.Installation.PulsePrimitive.periodMean T h = 0 →
+                (∀ (t : ℝ), HasDerivAt g (h t) t) →
+                  CriticalEmbedding.Installation.PulsePrimitive.periodMean T g = 0 →
+                    CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T f = g
+'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
