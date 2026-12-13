@@ -26971,8 +26971,9 @@ def registeredRepricedCosts (cost : NativeGridSeedCosts) (fee : Fin 2 → Forcin
 
 def registeredRepricedFourth
     (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
-    (reply : RegisteredPhysicalQuote) (fee : Fin 2 → ForcingSeedRate) : ForcingSeedRate :=
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+    (reply : RegisteredPhysicalQuote) (fee : Fin 2 → ForcingSeedRate)
+    (spatialLoss : ℕ := 0) : ForcingSeedRate :=
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement raw
   let depth := nativeGridFeedbackDepth n stage
@@ -27019,10 +27020,10 @@ theorem registered_repriced_failure_budget
         4*4+(2:ℝ)^(B.block (r+1)).grade*(10*4^2) ≤ (B.block r).comparisonPrice)
     (stage m count slots : ℕ) (det : Fin 3 → Pos) (d : ℕ) (power : Pos)
     (early : Fin 3 → MixedInverseRates) (reply : RegisteredPhysicalQuote) (B K : ℝ)
-    (fee : Fin 2 → ForcingSeedRate) :
+    (fee : Fin 2 → ForcingSeedRate) (spatialLoss : ℕ := 0) :
     let P := registeredCalibratedStart (q:=q) tensor dual basis geometry stage m early
-      (registeredPhysicalSeed det) d power
-    let fourth := registeredRepricedFourth (q:=q) tensor dual basis geometry stage m count slots det d power reply fee
+      (registeredReservedSeed det spatialLoss) d power
+    let fourth := registeredRepricedFourth (q:=q) tensor dual basis geometry stage m count slots det d power reply fee spatialLoss
     ∃ W : ℝ, ∃ limit : Pos, ∀ u : ℝ, u ≤ 1 → u ≤ (limit:ℝ) →
     ∀ (chosen : PhysicalTransferBlocks atlas)
       (prices : QuarticBlockPrices chosen comparison velocityFee)
@@ -27036,11 +27037,11 @@ theorem registered_repriced_failure_budget
       (¬ PhysicalQuarticPacketSolve atlas centers e small chosen.block g Fout ((e:ℝ)*μ)
         stage (fourthExitSlope stage) state) →
       reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-        B K u chosen centers e small g Fout smooth μ μpos μone state ∧
+        B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss ∧
       (fourth.coefficient:ℝ)*state.amplitude^(blockExponent stage/64) ≤ 1 := by
   intro P fourth
   obtain ⟨W,old,buy⟩ := registered_paid_failure_budget (q:=q) tensor dual basis geometry
-    comparison velocityFee budgets stage m count slots det d power early reply B K
+    comparison velocityFee budgets stage m count slots det d power early reply B K spatialLoss
   refine ⟨W,registeredRepricedCap stage fourth old,?_⟩
   intro u one small chosen prices grade centers e eone g Fout smooth μ μpos μone state below paid failed
   have bounds := registered_repriced_cap_paid stage fourth old state.positive (below.trans small)
@@ -27069,8 +27070,9 @@ theorem RegisteredPhysicalQuote.PaidFailure.primary_prices
     (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
     (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    {spatialLoss : ℕ}
     (failed : (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-      B K u chosen centers e small g Fout smooth μ μpos μone state)
+      B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss)
     (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ) :
     let site := physicalMixedSite atlas geometry centers e small (chosen.block stage) g Fout smooth
       μ μpos μone stage P.β P.beta_pos.le P.fine_width state phase₀ wave₀
@@ -27100,11 +27102,12 @@ theorem RegisteredPhysicalQuote.PaidFailure.reject
     (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
     (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    {spatialLoss : ℕ}
     (failed : reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-      B K u chosen centers e small g Fout smooth μ μpos μone state)
+      B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss)
     (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ)
     (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (U : Weight) :
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement raw
   let depth := nativeGridFeedbackDepth n stage
@@ -27184,11 +27187,12 @@ theorem RegisteredPhysicalQuote.PaidFailure.radial_pair
     (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
     (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    {spatialLoss : ℕ}
     (failed : reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-      B K u chosen centers e small g Fout smooth μ μpos μone state)
+      B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss)
     (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ)
     (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (U : Weight) :
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement raw
   let depth := nativeGridFeedbackDepth n stage
@@ -27245,7 +27249,7 @@ theorem RegisteredPhysicalQuote.PaidFailure.radial_pair
   obtain ⟨first⟩ := mean
   obtain ⟨box,stencil⟩ := exists_gridStencil_truncation site.atlas site.center site.scale origins b
   obtain ⟨smallMesh,_,_,collar,fits,size⟩ := mesh
-  obtain ⟨_,_,_,_,_,_,move,error⟩ := registered_physical_atoms_paid geometry stage m count slots det
+  obtain ⟨_,_,_,_,_,_,move,error⟩ := registered_reserved_atoms_paid geometry stage m count slots spatialLoss det
     d power reply.pre reply.mass reply.intensity reply.shape reply.frequency
   obtain ⟨V,Z,empty,order,quadratic,cubic,jets,prices⟩ := registered_radial_pair_from_carriers
     (q:=q) tensor dual basis site phase wave stage m rates cost origins b box stencil U cover
@@ -27269,11 +27273,12 @@ theorem RegisteredPhysicalQuote.PaidFailure.radial_split_jet
     (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
     (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    {spatialLoss : ℕ}
     (failed : reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-      B K u chosen centers e small g Fout smooth μ μpos μone state)
+      B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss)
     (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ)
     (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (U V Z : Weight) :
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement raw
   let depth := nativeGridFeedbackDepth n stage
@@ -27330,14 +27335,15 @@ theorem RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet
     (g : Reference.Draft.Metric n M) (Fout : M → CriticalEmbedding.E (criticalDim n))
     (smooth : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
     (μ : ℝ) (μpos : 0 < μ) (μone : μ ≤ 1) (state : PhysicalIterationState (n:=n) (M:=M))
+    {spatialLoss : ℕ}
     (failed : reply.PaidFailure (q:=q) tensor dual basis geometry stage m count slots det d power P
-      B K u chosen centers e small g Fout smooth μ μpos μone state)
+      B K u chosen centers e small g Fout smooth μ μpos μone state spatialLoss)
     (phase₀ : L → (ℕ ⊕ ℕ) → X → ℝ) (wave₀ : L → (ℕ ⊕ ℕ) → ℝ)
     (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ) (U V Z : Weight)
     (fee : Fin 2 → ForcingSeedRate) (old : Pos)
     (entered : state.amplitude ≤ (registeredRepricedCap stage
-      (registeredRepricedFourth (q:=q) tensor dual basis geometry stage m count slots det d power reply fee) old:ℝ)) :
-  let raw := registeredPhysicalAtoms geometry stage m count slots det d power reply.pre
+      (registeredRepricedFourth (q:=q) tensor dual basis geometry stage m count slots det d power reply fee spatialLoss) old:ℝ)) :
+  let raw := registeredPhysicalAtomsFrom geometry stage m count slots (registeredReservedSeed det spatialLoss) d power reply.pre
     reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement raw
   let depth := nativeGridFeedbackDepth n stage
@@ -39181,6 +39187,7 @@ theorem RegisteredFailedStage.radial_room_secondary
     (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ V)
     (C sheets slots : ℕ) (det : Fin 3 → Pos) (dv : ℕ) (power : Pos)
     (reply : RegisteredPhysicalQuote) (B K u : ℝ)
+    {spatialLoss : ℕ}
     {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ} :
     let stage := failed.stage
     let m := (chosen.block (stage+1)).grade
@@ -39188,7 +39195,7 @@ theorem RegisteredFailedStage.radial_room_secondary
     let count := registeredCoarseCount n C M L sheets
     let site := roomSite
     (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m
-      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state →
+      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state spatialLoss →
     ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
       (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x,
@@ -39249,7 +39256,7 @@ theorem RegisteredFailedStage.radial_room_secondary
     congrArg (fun x : ℝ => Real.sqrt x*site.amplitude^P.β) delta
   have sub : registeredReturnCount n M L sheets*slots ≤ count*slots :=
     Nat.mul_le_mul_right slots (Nat.le_add_right _ _)
-  obtain ⟨_,move,last⟩ := RegisteredPhysicalQuote.PaidFailure.primary_prices
+  obtain ⟨_,move,last⟩ := RegisteredPhysicalQuote.PaidFailure.primary_prices (spatialLoss:=spatialLoss)
     (q:=q) tensor dual basis geometry stage m count slots det dv power P reply B K u chosen centers
     e small g Fout smooth μ hμ hμ₁ failed.state paid phase₀ wave₀
   exact E₀.registered_secondary_exit_at_square F P sheets slots order w bumps
@@ -39270,6 +39277,7 @@ theorem RegisteredFailedStage.radial_room_secondary_changed
     (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ V)
     (C sheets slots : ℕ) (det : Fin 3 → Pos) (dv : ℕ) (power : Pos)
     (reply : RegisteredPhysicalQuote) (B K u : ℝ)
+    {spatialLoss : ℕ}
     {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ} :
     let stage := failed.stage
     let m := (chosen.block (stage+1)).grade
@@ -39277,7 +39285,7 @@ theorem RegisteredFailedStage.radial_room_secondary_changed
     let count := registeredCoarseCount n C M L sheets
     let site := roomSite
     (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m
-      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state →
+      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state spatialLoss →
     ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
       (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x,
@@ -39338,7 +39346,7 @@ theorem RegisteredFailedStage.radial_room_secondary_changed
     congrArg (fun x : ℝ => Real.sqrt x*site.amplitude^P.β) delta
   have sub : registeredReturnCount n M L sheets*slots ≤ count*slots :=
     Nat.mul_le_mul_right slots (Nat.le_add_right _ _)
-  obtain ⟨_,move,last⟩ := RegisteredPhysicalQuote.PaidFailure.primary_prices
+  obtain ⟨_,move,last⟩ := RegisteredPhysicalQuote.PaidFailure.primary_prices (spatialLoss:=spatialLoss)
     (q:=q) tensor dual basis geometry stage m count slots det dv power P reply B K u chosen centers
     e small g Fout smooth μ hμ hμ₁ failed.state paid phase₀ wave₀
   exact E₀.registered_secondary_exit_at_square F P sheets slots order w bumps
@@ -39540,6 +39548,7 @@ theorem RegisteredFailedStage.radial_room_sources
     (dual : Module.Basis Idx ℝ (StrongDual ℝ X)) (basis : Module.Basis Idx ℝ V)
     (C sheets slots : ℕ) (det : Fin 3 → Pos) (dv : ℕ) (power : Pos)
     (reply : RegisteredPhysicalQuote) (B K u : ℝ)
+    {spatialLoss : ℕ}
     {owner : M → L} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ} :
     let stage := failed.stage
     let m := (chosen.block (stage+1)).grade
@@ -39547,7 +39556,7 @@ theorem RegisteredFailedStage.radial_room_sources
     let count := registeredCoarseCount n C M L sheets
     let site := roomSite
     (reply.withPrimaryCount count slots).PaidFailure (q:=q) tensor dual basis geometry stage m
-      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state →
+      count slots det dv power P B K u chosen centers e small g Fout smooth μ hμ hμ₁ failed.state spatialLoss →
     ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner x)) site (owner x) tensor metric
       (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x,
@@ -39721,7 +39730,7 @@ theorem RegisteredFailedStage.radial_room_sources
       (pick a).1 ⟨s,sp⟩ w within (center a) (hc a) fees (prices _ _) mass sheet
       (lawBound _) (sheetsBound _ _) (atom a) (angle a)
     exact cap.trans (pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) bound 2)
-  refine RegisteredFailedStage.radial_room_secondary (q:=q) (h:=h) (owner:=owner)
+  refine RegisteredFailedStage.radial_room_secondary (q:=q) (h:=h) (owner:=owner) (spatialLoss:=spatialLoss)
     (metric:=metric) (H:=H) (r:=r) failed smooth hμ hμ₁ P geometry phase₀ wave₀ tensor dual basis
     C sheets slots det dv power reply B K u paid R counts T reg fit E₀ bumps order deg scalar arity layout
     packets src t widths located intensity data (fun a => by exact_mod_cast (show ((data a).profile:ℝ) ≤ (reply.shape:ℝ) from (paidAt a).1.le.trans profile)) (fun a => (paidAt a).2.trans frequency) ?_ re im
@@ -65736,7 +65745,8 @@ variable [DecidableEq L] {tol physicalFee γ floorFee : ℝ} {firstGrade : ℕ}
   (replyAt : ℕ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
 
 /-- A single advance purchase for the installed returns and the two material estimates. -/
-def registeredRadialFourthCap (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Pos :=
+def registeredRadialFourthCap (stage : ℕ) (rowCost invCost slow jointCost : ℝ)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Pos :=
   let reply := replyAt stage rowCost invCost slow jointCost
   let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
   let slotCount := slots stage
@@ -65754,7 +65764,8 @@ def registeredRadialFourthCap (stage : ℕ) (rowCost invCost slow jointCost : �
   let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
   let hγ : 0 < γ := quote.margin_pos
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -65775,9 +65786,10 @@ theorem RegisteredFailedStage.radial_return
     (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (rowAt invAt slowAt jointAt ceiling : ℕ → ℝ)
     (limit : ℕ → ℝ → ℝ → ℝ → ℝ → Pos)
+    {spatialLoss : ℕ → ℕ}
     (leLimit : ∀ k b i s j, (limit k b i s j:ℝ) ≤
       (registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
-        degrees slots sector coord angular det dv power replyAt k b i s j:ℝ))
+        degrees slots sector coord angular det dv power replyAt k b i s j spatialLoss:ℝ))
     (belowLimit : ∀ k, ceiling k ≤ (limit k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
     (entered : failed.state.amplitude ≤ ceiling failed.stage)
     (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
@@ -65816,7 +65828,8 @@ theorem RegisteredFailedStage.radial_return
   let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
   let hγ : 0 < γ := quote.margin_pos
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -65835,7 +65848,7 @@ theorem RegisteredFailedStage.radial_return
   let p := depth-520
   (reply.withPrimaryCount total slotCount).PaidFailure (q:=qFrame) j₀ dual basis geometry stage N
     total slotCount (det stage) dv power par rowCost invCost (ceiling stage) chosen centers eScale small
-    g Fout smooth μ hμ hμ₁ failed.state →
+    g Fout smooth μ hμ hμ₁ failed.state (spatialLoss stage) →
   RegisteredFlightGain par a → 1 ≤ slow →
   ∀ degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β,
   ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
@@ -65946,7 +65959,7 @@ theorem RegisteredFailedStage.radial_return
   have carry (i : L) : tsupport (atlas.part i) ⊆ geometry.window i :=
     (registered_part_carried atlas chart charted i).trans ((covering i).trans interior_subset)
   obtain ⟨V,Z,empty,orderZ,quadratic,cubic,jets,buy⟩ :=
-    RegisteredPhysicalQuote.PaidFailure.radial_pair (q:=qFrame) j₀ dual basis geometry
+    RegisteredPhysicalQuote.PaidFailure.radial_pair (q:=qFrame) (spatialLoss:=spatialLoss stage) j₀ dual basis geometry
       stage N total slotCount (det stage) dv power par (reply.withPrimaryCount total slotCount)
       rowCost invCost (ceiling stage) chosen centers eScale small g Fout smooth μ hμ hμ₁
       failed.state paid phase₀ wave₀ phase wave U carry cover many loss velocity mean zero origins supplied
@@ -65962,7 +65975,7 @@ theorem RegisteredFailedStage.radial_return
   refine ⟨reg,fit,E₀,kept,bumps,masks,arity,layout,strata,nonempty,?_⟩
   intro order packets prim atoms W
   refine ⟨rfl,rfl,?_,solve order packets⟩
-  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame)
+  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame) (spatialLoss:=spatialLoss stage)
     (owner:=owner) (metric:=met) (H:=fun i => momentCore i) (r:=r*a^par.β)
     failed smooth hμ hμ₁ par geometry phase₀ wave₀ j₀ dual basis (sector stage)
     sheets slotCount (det stage) dv power reply rowCost invCost (ceiling stage) paid R counts
@@ -65982,9 +65995,10 @@ theorem RegisteredFailedStage.radial_split_return
     (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (rowAt invAt slowAt jointAt ceiling : ℕ → ℝ)
     (limit : ℕ → ℝ → ℝ → ℝ → ℝ → Pos)
+    {spatialLoss : ℕ → ℕ}
     (leLimit : ∀ k b i s j, (limit k b i s j:ℝ) ≤
       (registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
-        degrees slots sector coord angular det dv power replyAt k b i s j:ℝ))
+        degrees slots sector coord angular det dv power replyAt k b i s j spatialLoss:ℝ))
     (belowLimit : ∀ k, ceiling k ≤ (limit k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
     (entered : failed.state.amplitude ≤ ceiling failed.stage)
     (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
@@ -66024,7 +66038,8 @@ theorem RegisteredFailedStage.radial_split_return
   let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
   let hγ : 0 < γ := quote.margin_pos
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -66043,7 +66058,7 @@ theorem RegisteredFailedStage.radial_split_return
   let p := depth-520
   (reply.withPrimaryCount total slotCount).PaidFailure (q:=qFrame) j₀ dual basis geometry stage N
     total slotCount (det stage) dv power par rowCost invCost (ceiling stage) chosen centers eScale small
-    g Fout smooth μ hμ hμ₁ failed.state →
+    g Fout smooth μ hμ hμ₁ failed.state (spatialLoss stage) →
   RegisteredFlightGain par a → 1 ≤ slow →
   ∀ degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β,
   ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
@@ -66150,7 +66165,7 @@ theorem RegisteredFailedStage.radial_split_return
     extra full later book second third V Z base live T H primary readV readZ
   have reached : a ≤ min (returns:ℝ) (materials:ℝ) :=
     entered.trans ((belowLimit stage).trans (leLimit stage rowCost invCost slow jointCost))
-  have jets := RegisteredPhysicalQuote.PaidFailure.radial_split_jet (q:=qFrame) j₀ dual basis geometry
+  have jets := RegisteredPhysicalQuote.PaidFailure.radial_split_jet (q:=qFrame) (spatialLoss:=spatialLoss stage) j₀ dual basis geometry
       stage N total slotCount (det stage) dv power par (reply.withPrimaryCount total slotCount)
       rowCost invCost (ceiling stage) chosen centers eScale small g Fout smooth μ hμ hμ₁
       failed.state paid phase₀ wave₀ phase wave U V Z primary readV readZ
@@ -66174,7 +66189,7 @@ theorem RegisteredFailedStage.radial_split_return
   refine ⟨reg,fit,E₀,kept,bumps,masks,arity,layout,strata,nonempty,?_⟩
   intro order packets prim atoms W
   refine ⟨rfl,rfl,?_,solve order packets⟩
-  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame)
+  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame) (spatialLoss:=spatialLoss stage)
     (owner:=owner) (metric:=met) (H:=fun i => momentCore i) (r:=r*a^par.β)
     failed smooth hμ hμ₁ par geometry phase₀ wave₀ j₀ dual basis (sector stage)
     sheets slotCount (det stage) dv power reply rowCost invCost (ceiling stage) paid R counts
@@ -66185,17 +66200,18 @@ theorem RegisteredFailedStage.radial_split_return
 /-- Input for the fourth cap of the room obstruction. Both observer fees
 are chosen from the same four prices as the physical quote. -/
 def registeredRadialRepricedCap (feeAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ForcingSeedRate)
-    (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Pos :=
+    (stage : ℕ) (rowCost invCost slow jointCost : ℝ)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Pos :=
   let reply := replyAt stage rowCost invCost slow jointCost
   let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
   let slotCount := slots stage
   let total := registeredCoarseCount n (sector stage) M L sheets
   let N := (chosen.block (stage+1)).grade
   let old := registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
-    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost
+    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost spatialLoss
   let fee := feeAt stage rowCost invCost slow jointCost
   let fourth := registeredRepricedFourth (q:=qFrame) j₀ dual basis geometry stage N total slotCount
-    (det stage) dv power reply fee
+    (det stage) dv power reply fee (spatialLoss stage)
   registeredRepricedCap stage fourth old
 
 set_option maxHeartbeats 24000000 in
@@ -66211,9 +66227,10 @@ theorem RegisteredFailedStage.radial_repriced_return
     (rowAt invAt slowAt jointAt ceiling : ℕ → ℝ)
     (feeAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ForcingSeedRate)
     (limit : ℕ → ℝ → ℝ → ℝ → ℝ → Pos)
+    {spatialLoss : ℕ → ℕ}
     (leLimit : ∀ k b i s j, (limit k b i s j:ℝ) ≤
       (registeredRadialRepricedCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
-        degrees slots sector coord angular det dv power replyAt feeAt k b i s j:ℝ))
+        degrees slots sector coord angular det dv power replyAt feeAt k b i s j spatialLoss:ℝ))
     (belowLimit : ∀ k, ceiling k ≤ (limit k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
     (entered : failed.state.amplitude ≤ ceiling failed.stage)
     (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
@@ -66253,7 +66270,8 @@ theorem RegisteredFailedStage.radial_repriced_return
   let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
   let hγ : 0 < γ := quote.margin_pos
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -66272,7 +66290,7 @@ theorem RegisteredFailedStage.radial_repriced_return
   let p := depth-520
   (reply.withPrimaryCount total slotCount).PaidFailure (q:=qFrame) j₀ dual basis geometry stage N
     total slotCount (det stage) dv power par rowCost invCost (ceiling stage) chosen centers eScale small
-    g Fout smooth μ hμ hμ₁ failed.state →
+    g Fout smooth μ hμ hμ₁ failed.state (spatialLoss stage) →
   RegisteredFlightGain par a → 1 ≤ slow →
   ∀ degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β,
   ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
@@ -66374,14 +66392,14 @@ theorem RegisteredFailedStage.radial_repriced_return
     a e p paid flight oneSlow degree R t ht counts traced receipts rooms J w gain d₀ prices scalar step
     fee loss second third V Z base live T H primary readV readZ
   let old := registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
-    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost
+    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost spatialLoss
   let fourth := registeredRepricedFourth (q:=qFrame) j₀ dual basis geometry stage N total slotCount
-    (det stage) dv power reply fee
+    (det stage) dv power reply fee (spatialLoss stage)
   have paidNew : a ≤ (registeredRepricedCap stage fourth old:ℝ) :=
     entered.trans ((belowLimit stage).trans (leLimit stage rowCost invCost slow jointCost))
   have reached : a ≤ min (returns:ℝ) (materials:ℝ) :=
     (registered_repriced_cap_paid stage fourth old site.positive paidNew).1
-  have jets := RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet (q:=qFrame) j₀ dual basis geometry
+  have jets := RegisteredPhysicalQuote.PaidFailure.radial_repriced_jet (q:=qFrame) (spatialLoss:=spatialLoss stage) j₀ dual basis geometry
       stage N total slotCount (det stage) dv power par (reply.withPrimaryCount total slotCount)
       rowCost invCost (ceiling stage) chosen centers eScale small g Fout smooth μ hμ hμ₁
       failed.state paid phase₀ wave₀ phase wave U V Z fee old paidNew loss primary readV readZ
@@ -66405,7 +66423,7 @@ theorem RegisteredFailedStage.radial_repriced_return
   refine ⟨reg,fit,E₀,kept,bumps,masks,arity,layout,strata,nonempty,?_⟩
   intro order packets prim atoms W
   refine ⟨rfl,rfl,?_,solve order packets⟩
-  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame)
+  exact RegisteredFailedStage.radial_room_secondary (q:=qFrame) (h:=qFrame) (spatialLoss:=spatialLoss stage)
     (owner:=owner) (metric:=met) (H:=fun i => momentCore i) (r:=r*a^par.β)
     failed smooth hμ hμ₁ par geometry phase₀ wave₀ j₀ dual basis (sector stage)
     sheets slotCount (det stage) dv power reply rowCost invCost (ceiling stage) paid R counts
@@ -81802,18 +81820,20 @@ def registeredCoarseSplitFeeAt
     (det : ℕ → Fin 3 → Pos) (dv : ℕ) (power : Pos)
     (replyAt : ℕ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
     (fixedAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ℝ≥0)
-    (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Fin 2 → ForcingSeedRate :=
+    (stage : ℕ) (rowCost invCost slow jointCost : ℝ)
+    (i : Fin 2) (spatialLoss : ℕ → ℕ := fun _ => 0) : ForcingSeedRate :=
   let reply := replyAt stage rowCost invCost slow jointCost
   let slotCount := slots stage
   let total := registeredCoarseCount n (sector stage) M L sheets
   let N := (chosen.block (stage+1)).grade
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
   let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
   registeredCoarseSplitPrice (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
-    tensor dual basis stage N rates cost Q (fixedAt stage rowCost invCost slow jointCost)
+    tensor dual basis stage N rates cost Q (fixedAt stage rowCost invCost slow jointCost) i
 
 #print axioms registeredCoarseSplitFeeAt
 
@@ -81822,18 +81842,20 @@ def registeredSplitExitFeeAt
     (det : ℕ → Fin 3 → Pos) (dv : ℕ) (power : Pos)
     (replyAt : ℕ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
     (fixedAt : ℕ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ℝ≥0)
-    (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Fin 2 → ForcingSeedRate :=
+    (stage : ℕ) (rowCost invCost slow jointCost : ℝ)
+    (i : Fin 2) (spatialLoss : ℕ → ℕ := fun _ => 0) : ForcingSeedRate :=
   let reply := replyAt stage rowCost invCost slow jointCost
   let slotCount := slots stage
   let total := registeredCoarseCount n (sector stage) M L sheets
   let N := (chosen.block (stage+1)).grade
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
   let Q := cost.physicalAtlasPrices atlas geometry.window geometry.closed geometry.inside stage N
   registeredSplitExitPrices (κ:=ℕ⊕ℕ) («ι»:=L) (q:=q) (M:=M)
-    tensor dual basis stage N rates cost Q (fixedAt stage rowCost invCost slow jointCost)
+    tensor dual basis stage N rates cost Q (fixedAt stage rowCost invCost slow jointCost) i
 
 #print axioms registeredSplitExitFeeAt
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -81950,22 +81972,24 @@ set_option maxHeartbeats 28000000
 set_option synthInstance.maxHeartbeats 400000
 set_option synthInstance.maxSize 4096
 
-local notation "exitFees" => registeredSplitExitFeeAt (q:=qFrame) j₀ dual basis geometry chosen
+local notation:max "exitFees" loss:arg => registeredSplitExitFeeAt (q:=qFrame) (spatialLoss:=loss) j₀ dual basis geometry chosen
   (∑ o : L, Fintype.card (fullBank.Label o true)) slots sector det dv power replyAt fixedAt
-local notation "exitLimit" => registeredRadialRepricedCap (fullBank:=fullBank) quote geometry chosen
-  dual basis parAt degrees slots sector coord angular det dv power replyAt exitFees
+local notation:max "exitLimit" loss:arg => registeredRadialRepricedCap (fullBank:=fullBank) (spatialLoss:=loss) quote geometry chosen
+  dual basis parAt degrees slots sector coord angular det dv power replyAt (exitFees loss)
 
 
 /-- Buy the cubic grid after the first increase, including its full
 schedule discount. No choice of state, width, or actual grid is needed. -/
-def registeredSequentialGate (stage : ℕ) (rowCost invCost slow jointCost : ℝ) : Pos :=
+def registeredSequentialGate (stage : ℕ) (rowCost invCost slow jointCost : ℝ)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Pos :=
   let reply := replyAt stage rowCost invCost slow jointCost
   let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
   let slotCount := slots stage
   let total := registeredCoarseCount n (sector stage) M L sheets
   let N := (chosen.block (stage+1)).grade
   let depth := nativeGridFeedbackDepth n stage
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -81989,25 +82013,27 @@ def registeredSequentialGate (stage : ℕ) (rowCost invCost slow jointCost : ℝ
   let early := earlyMixedWeightPrices (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ dual basis atlas geometry N depth
     buffered table updated.primaryCount.coefficient
   let debit := ∑ a, ((early a).1^2 + (early a).2^2)
-  let old := exitLimit stage rowCost invCost slow jointCost
+  let old := exitLimit spatialLoss stage rowCost invCost slow jointCost
   let discount := fixedSourceThreshold |debit| (1/40) 1
   have hg := (pricedGridAmplitudeCap_spec (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ dual basis atlas geometry
     stage N rates updated fraction).1
   have hd := (fixedSourceThreshold_spec (abs_nonneg debit) (by norm_num : (0:ℝ)<1/40) zero_lt_one).1
   ⟨min (old:ℝ) (min grid discount),lt_min old.property (lt_min hg hd)⟩
 
-local notation "splitGate" => registeredSequentialGate (fullBank:=fullBank) quote geometry chosen
+local notation:max "splitGate" loss:arg => registeredSequentialGate (fullBank:=fullBank) (spatialLoss:=loss) quote geometry chosen
   dual basis parAt degrees slots sector coord angular det dv power replyAt fixedAt
 
 theorem registered_sequential_gate_paid (stage : ℕ) (rowCost invCost slow jointCost : ℝ)
-    {a : ℝ} (hp : 0 < a) (below : a ≤ (splitGate stage rowCost invCost slow jointCost:ℝ)) :
+    {spatialLoss : ℕ → ℕ}
+    {a : ℝ} (hp : 0 < a) (below : a ≤ (splitGate spatialLoss stage rowCost invCost slow jointCost:ℝ)) :
   let reply := replyAt stage rowCost invCost slow jointCost
   let sheets := ∑ o : L, Fintype.card (fullBank.Label o true)
   let slotCount := slots stage
   let total := registeredCoarseCount n (sector stage) M L sheets
   let N := (chosen.block (stage+1)).grade
   let depth := nativeGridFeedbackDepth n stage
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -82038,7 +82064,7 @@ theorem registered_sequential_gate_paid (stage : ℕ) (rowCost invCost slow join
   let first := earlyMixedPrice (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ dual basis atlas geometry (buffered 0) short
     (quarticFeedbackBase N depth 0) (depth-520) 2 cost.primaryCount.coefficient
   let fourth := registeredRepricedFourth (q:=qFrame) j₀ dual basis geometry stage N total slotCount
-    (det stage) dv power reply (exitFees stage rowCost invCost slow jointCost)
+    (det stage) dv power reply (exitFees spatialLoss stage rowCost invCost slow jointCost) (spatialLoss stage)
   P = prior ∧ a ≤ grid ∧
   (∀ coeff gain : ℝ, coeff ≤ debit → 1/40 ≤ gain → coeff*a^gain ≤ 1) ∧
   (first.1*a^(3/160:ℝ) ≤ 1 ∧ first.2*a^(3/160:ℝ) ≤ 1) ∧
@@ -82046,7 +82072,7 @@ theorem registered_sequential_gate_paid (stage : ℕ) (rowCost invCost slow join
   intro reply sheets slotCount total N depth initialCost cost rates Q buffered start
     fixed fee extra updated bought fraction grid P table early debit prior original short first fourth
   let old := registeredRadialFourthCap (fullBank:=fullBank) quote geometry chosen dual basis parAt
-    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost
+    degrees slots sector coord angular det dv power replyAt stage rowCost invCost slow jointCost spatialLoss
   have paid : a ≤ (registeredRepricedCap stage fourth old:ℝ) :=
     below.trans (min_le_left _ _)
   have reached := registered_repriced_cap_paid stage fourth old hp paid
@@ -82097,7 +82123,8 @@ theorem RegisteredFailedStage.radial_sequential_return
     (smooth : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ Fout)
     (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (rowAt invAt slowAt jointAt ceiling : ℕ → ℝ)
-    (below : ∀ k, ceiling k ≤ (splitGate k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
+    {spatialLoss : ℕ → ℕ}
+    (below : ∀ k, ceiling k ≤ (splitGate spatialLoss k (rowAt k) (invAt k) (slowAt k) (jointAt k):ℝ))
     (entered : failed.state.amplitude ≤ ceiling failed.stage)
     (charted : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt IM (chart i))
     (covering : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
@@ -82136,7 +82163,8 @@ theorem RegisteredFailedStage.radial_sequential_return
   let cap := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   let hr : 0 < rate := quote.numbers.2.2.2.2.2.2.2.2.1
   let hγ : 0 < γ := quote.margin_pos
-  let initialCost := registeredPhysicalAtoms geometry stage N total slotCount (det stage) dv power
+  let initialCost := registeredPhysicalAtomsFrom geometry stage N total slotCount
+    (registeredReservedSeed (det stage) (spatialLoss stage)) dv power
     reply.pre reply.mass reply.intensity reply.shape reply.frequency
   let cost := registeredFirstMovement initialCost
   let rates := fun i : Fin 3 => MaterialGridKernelCosts.rates basis (reply.inverse i)
@@ -82155,7 +82183,7 @@ theorem RegisteredFailedStage.radial_sequential_return
   let p := depth-520
   (reply.withPrimaryCount total slotCount).PaidFailure (q:=qFrame) j₀ dual basis geometry stage N
     total slotCount (det stage) dv power par rowCost invCost (ceiling stage) chosen centers eScale small
-    g Fout smooth μ hμ hμ₁ failed.state →
+    g Fout smooth μ hμ hμ₁ failed.state (spatialLoss stage) →
   RegisteredFlightGain par a → 1 ≤ slow →
   ∀ degree : (9/8:ℝ) < ((deg+1:ℕ):ℝ)*par.β,
   ∀ R : ∀ x : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner x) j₀ met
@@ -82273,12 +82301,12 @@ theorem RegisteredFailedStage.radial_sequential_return
   have retained := registered_split_exit_prices (q:=qFrame) j₀ dual basis site stage N rates cost fixed
   obtain ⟨original,same,_⟩ := RegisteredSplitStage.restore_cubic (q:=qFrame)
     j₀ dual basis site phase wave stage N rates cost extra third
-  have limit : ∀ k b i s j, (splitGate k b i s j:ℝ) ≤ (exitLimit k b i s j:ℝ) :=
+  have limit : ∀ k b i s j, (splitGate spatialLoss k b i s j:ℝ) ≤ (exitLimit spatialLoss k b i s j:ℝ) :=
     fun _ _ _ _ _ => min_le_left _ _
-  have returned := RegisteredFailedStage.radial_repriced_return (fullBank:=fullBank)
+  have returned := RegisteredFailedStage.radial_repriced_return (fullBank:=fullBank) (spatialLoss:=spatialLoss)
     (Cut₂:=Cut₂) (Cut₃:=Cut₃) (owner:=owner)
     quote geometry chosen dual basis parAt degrees slots sector coord angular det dv power replyAt
-    failed smooth hμ hμ₁ rowAt invAt slowAt jointAt ceiling exitFees splitGate limit below
+    failed smooth hμ hμ₁ rowAt invAt slowAt jointAt ceiling (exitFees spatialLoss) (splitGate spatialLoss) limit below
     entered charted covering inventory reserve speed positive layouts phase₀ wave₀ phase wave U uLabel
     paid flight oneSlow degree R ht counts traced receipts rooms retained.2.2 second original
   rw [same] at returned
@@ -82292,24 +82320,26 @@ the physical reply and in the two native harmonic tariffs. -/
 def registeredIntegralSplitGate
     (reply : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
     (fixed : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ℝ≥0)
-    (k : ℕ) (b i s j z : ℝ) : Pos :=
+    (k : ℕ) (b i s j z : ℝ)
+    (spatialLoss : ℕ → ℕ := fun _ => 0) : Pos :=
   registeredSequentialGate (fullBank:=fullBank) quote geometry chosen dual basis parAt
     degrees slots sector coord angular det dv power (fun t B I S J => reply t B I S J z)
-    (fun t B I S J => fixed t B I S J z) k b i s j
+    (fun t B I S J => fixed t B I S J z) k b i s j spatialLoss
 
 theorem registered_integral_split_entered
     (reply : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → RegisteredPhysicalQuote)
     (fixed : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Fin 2 → ℝ≥0)
     (limit : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → Pos)
+    {spatialLoss : ℕ → ℕ}
     (paid : ∀ k b i s j z, (limit k b i s j z:ℝ) ≤
       (registeredIntegralSplitGate (fullBank:=fullBank) quote geometry chosen dual basis parAt
-        degrees slots sector coord angular det dv power reply fixed k b i s j z:ℝ))
+        degrees slots sector coord angular det dv power reply fixed k b i s j z spatialLoss:ℝ))
     (row invAt slow joint integral ceiling : ℕ → ℝ)
     (small : ∀ k, ceiling k ≤ (limit k (row k) (invAt k) (slow k) (joint k) (integral k):ℝ)) :
     ∀ k, ceiling k ≤ (registeredSequentialGate (fullBank:=fullBank) quote geometry chosen
       dual basis parAt degrees slots sector coord angular det dv power
       (fun t B I S J => reply t B I S J (integral t))
-      (fun t B I S J => fixed t B I S J (integral t)) k (row k) (invAt k) (slow k) (joint k):ℝ) :=
+      (fun t B I S J => fixed t B I S J (integral t)) k (row k) (invAt k) (slow k) (joint k) spatialLoss:ℝ) :=
   fun k => (small k).trans (paid k (row k) (invAt k) (slow k) (joint k) (integral k))
 
 #print axioms registered_integral_split_entered
