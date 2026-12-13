@@ -63080,6 +63080,244 @@ theorem registered_radial_ticket_window [DecidableEq L]
 
 #print axioms registered_radial_ticket_window
 
+def registered_actual_ticket {I : Type*} [Fintype I]
+    (G : I → Type*) [∀ i, Fintype (G i)] (slots : ℕ) :
+    let lay := Σ p : (Σ i : I, Fin (Fintype.card (G i))), Fin 1 × Fin slots
+    (Σ i : I, G i × Fin slots) ≃ Fin (Fintype.card lay) := by
+  intro lay
+  refine ⟨fun a => Fintype.equivFin lay
+    ⟨⟨a.1,Fintype.equivFin (G a.1) a.2.1⟩,0,a.2.2⟩,
+    fun a =>
+      let u := (Fintype.equivFin lay).symm a
+      ⟨u.1.1,(Fintype.equivFin (G u.1.1)).symm u.1.2,u.2.2⟩,?_,?_⟩
+  · rintro ⟨i,k,j⟩
+    simp only [Equiv.symm_apply_apply]
+  · intro l
+    obtain ⟨⟨⟨i,k⟩,s,j⟩,rfl⟩ := (Fintype.equivFin lay).surjective l
+    have hs : s = 0 := Subsingleton.elim _ _
+    subst s
+    simp only [Equiv.symm_apply_apply,Equiv.apply_symm_apply]
+
+#print axioms registered_actual_ticket
+
+set_option maxHeartbeats 80000000 in
+/-- The same preselected chart works for every corrected table on the chosen
+grid. Only its measured radius and the phase registration are used. -/
+theorem registered_actual_ticket_window [DecidableEq L]
+    {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L} {radius : ℝ}
+    (Rᵣ : ∀ p : M, OriginalSpatialSiteRoom (h:=qFrame) site (owner p) j₀ met
+      (nativeRadialLaws (ordinaryLaw (owner p))) (nativeRadialBodies (ordinaryBody (owner p))) radius p)
+    (Eᵣ : ReachedGaussianPartition Rᵣ)
+    (trace : ∀ p, OriginalRadialRoomTrace (δ₁:=δ₁) fullBank (Rᵣ p) true)
+    (order p N sheets degree slots:ℕ) (C₀:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (x:Fin 2→ℝ) (band:∀t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
+    (step:Fin 2→{s:ℝ//0<s})
+    (spacing:∀t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
+    (w:{s:ℝ//0<s})
+    (widthEq:(w:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+    (within:∀t,Real.sqrt (site.amplitude^(x t))≤(w:ℝ))
+    (bumps:Eᵣ.PhysicalBumps Rᵣ w) (wide:∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (cut:∀i:↥Eᵣ.labels,(Rᵣ i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate)
+    (early:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.PolynomialGaussianBounds radius rate value)
+    (admitted:∀t i a,Eᵣ.admitsBand Rᵣ order par (x t) site.amplitude i a)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1)
+    (A δ₀ fee : ℝ) (hA : 1 ≤ A) (hδ : 0 < δ₀) (feeNN : 0 ≤ fee) (vNN : 0 ≤ value)
+    (compare : ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ₀ A)
+    (carried : ∀ o:L, tsupport (site.atlas.part o) ⊆ site.window o)
+    (hJ : 1 ≤ N)
+    (joint : ∀ i : ↥Eᵣ.labels, ∀ T ⊆ (Rᵣ i.val).packet.window,
+      (Rᵣ i.val).packet.JointCoefficientPrice N w T fee) :
+    let price := chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
+    let bill := fee*price + value*price^3
+    let priceOne : 1 ≤ price := (compact_material_native_transition_price site.atlas.chart
+      site.atlas.smoothChart site.window (fun k => (site.closed k).isCompact) site.inside 2).choose_spec.1.trans
+        (le_max_right _ _)
+    let priceNN := zero_le_one.trans priceOne
+    let billNN : 0 ≤ bill := add_nonneg (mul_nonneg feeNN priceNN) (mul_nonneg vNN (pow_nonneg priceNN 3))
+    let entry := (registered_wide_word_entry par A δ₀ site.atlas.radius bill hA hδ
+      site.atlas.radius_pos billNN).2.2.choose
+    let factor := 4*((n:ℝ)+1)*(1+A*(A*2+2))
+    let C₁ := A*factor
+    let e := blockExponent stage
+    let h₀ := site.amplitude
+    let span := (C₁+1)*(C₁*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    let halo := span*h₀^(e/2-par.β)
+    let big := factor*Real.sqrt (h₀^e)
+    let d:=fun t:Fin 2=>(⟨Real.sqrt (h₀^(x t)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩:{s:ℝ//0<s})
+    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Key:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val) center
+      (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
+    let own := fun a : Key => owner a.2.1.val
+    let ref := fun (a k : Key) => site.chart (own k) ((site.chart (own a)).symm (center a))
+    let baseRadius := ((n:ℝ)+1)*Real.sqrt (h₀^e)
+    let sheet := fun a : Key => (trace a.2.1.val).registered_sheet (anchors:=fullBank) a.2.2.1.1
+    1 ≤ price ∧ 0 < entry ∧ entry ≤ 1 ∧ (h₀ ≤ entry →
+    0 ≤ halo ∧ halo ≤ (w:ℝ) ∧ ∃ b : Pos, (b:ℝ) = big ∧
+    (site.scale:ℝ)*(A*(2*baseRadius)+2*baseRadius) ≤ δ₀ ∧
+    2*materialGridRadius n b ≤ site.atlas.radius ∧
+    (site.scale:ℝ)*((2*(n+1:ℝ))*(b:ℝ)) ≤ δ₀ ∧ A*((2*(n+1:ℝ))*(b:ℝ)) ≤ 4*(w:ℝ) ∧
+    ∃ coord : Key → Key → StrongDual ℝ Model ≃L[ℝ] StrongDual ℝ Model,
+    let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ Model)
+    let chartRead := fun a k => if a=k then idv else
+      if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ price then coord a k else idv
+    let rf := fun a k => if ref a k ∈ (Rᵣ k.2.1.val).packet.window then
+      fun t : radialMomentBody (arity k.2.1) =>
+        chartRead a k ((sheet k).momentFrequency (ref a k) (arity k.2.1) (selected k.2.1) t)
+      else fun _ => 0
+    ∀ (packets:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots)
+      (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) (t:Fin 2)
+      (prim:∀ i : ↥Eᵣ.labels, Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t))) →
+        GlobalSamplingPrimary ((Rᵣ i.val).packet.commonBody) n M),
+      let index:=fun (t:Fin 2) (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm
+      let atoms:=fun t i l=>Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i) (packets t ⟨i,index t i l⟩)
+      let U:MixedPhysicalWeight (ℕ⊕ℕ) n M :=
+        ⟨originalSiteLatticeWeight (atoms t) prim (fun _=>(d t:ℝ)^2),sampledPrimaryLabel⟩
+      let Node := Σ i:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t) × Fin slots
+      let emb : Node → Key := fun a => ⟨t,a⟩
+      let number : Node ≃ Fin U.weight.count :=
+        registered_actual_ticket (fun i => Eᵣ.chargedGridIndex Rᵣ i (step t)) slots
+      let room := Eᵣ.chargedGridRoom Rᵣ order (step t) (atoms t)
+      let geometry := Eᵣ.chargedGridPhaseData Rᵣ order (step t) (d t) (atoms t)
+      let draw := fun a : Key => (packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+      let reach := Real.sqrt (n:ℝ)*((d t:ℝ)*(2/h₀^par.β))
+      ∀ (src:Fin U.weight.count→FixedGaussianMaterial site)
+        (cover:MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister src other)
+          (chargedWaveRegister U.weight.count (d t) later)) U),
+        Eᵣ.ChargedBufferedLayout Rᵣ cover src geometry room →
+        (∀ a, cover.body a ⊆ Metric.closedBall (geometry a).2.1 reach) →
+      (∀ a : Node,
+        room (number a) = a.1 ∧ (src (number a)).center = center (emb a) ∧
+        cover.body (number a) ⊆ Metric.closedBall (center (emb a)) reach ∧
+        center (emb a) ∈ Metric.closedBall (Rᵣ a.1.val).center (Eᵣ.width a.1.val) ∧
+        (geometry (number a)).1 = own (emb a) ∧ ‖(geometry (number a)).2.2‖ ≤ value) ∧
+      ∀ (origins:L→Model) (o:L) (idx:Fin n→ℤ),
+        (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+        let z₀ := nativeGridCenter (origins o) b idx
+        let hit := fun a : Node => ∃ y ∈ nativeGridPaletteWindow site origins b o idx,
+          (site.chart o).symm y ∈ (site.chart (cover.source (number a))).symm '' cover.body (number a)
+        let J := fun a : Node => fderiv ℝ ((site.chart (own (emb a)):M→Model) ∘ ((site.chart o).symm:Model→M)) z₀
+        ∀ a k, hit a → hit k →
+          emb k ∈ zone (emb a) ∧ ref (emb a) (emb a) = center (emb a) ∧
+          ‖(geometry (number k)).2.2.comp (J k) - (rf (emb a) (emb k) (draw (emb k))).comp (J a)‖ ≤ h₀^par.detLoss/4) := by
+  intro price bill priceOne priceNN billNN entry factor C₁ e h₀ span halo big d Sites Key center zone own ref baseRadius sheet
+  have ticketPrices := registered_wide_word_entry par A δ₀ site.atlas.radius bill hA hδ site.atlas.radius_pos billNN
+  have nf : 1 ≤ factor := ticketPrices.1
+  have entryOne : entry ≤ 1 := ticketPrices.2.2.choose_spec.2.1
+  refine ⟨priceOne,ticketPrices.2.2.choose_spec.1,entryOne,?_⟩
+  intro low
+  have small := low.trans entryOne
+  obtain ⟨bw,_,radiusPaid,stepPaid,spanPaid,gates⟩ := ticketPrices.2.2.choose_spec.2.2 h₀ site.positive low
+  have positiveBig : 0 < big := (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive e)).trans_le bw
+  let b : Pos := ⟨big,positiveBig⟩
+  let diameter := (2*(n+1:ℝ))*(b:ℝ)
+  let leg := A*diameter
+  have mesh : leg ≤ 4*(w:ℝ) := by rw [widthEq]; exact stepPaid
+  have observation : 2*materialGridRadius n b ≤ site.atlas.radius := radiusPaid
+  have collar : (site.scale:ℝ)*diameter ≤ δ₀ :=
+    (gates site.scale site.scale.property.le siteSmall e e (Or.inl rfl) (Or.inl rfl)).2.1
+  have haloNN : 0 ≤ halo := by
+    have h : 0 < h₀ := site.positive
+    have ann := zero_le_one.trans hA
+    unfold halo span C₁
+    have fnn := zero_le_one.trans nf
+    positivity
+  have haloSmall : halo ≤ (w:ℝ) := by rw [widthEq]; exact spanPaid
+  have widthOne : (w:ℝ) ≤ 1 := by
+    rw [widthEq]
+    have expPos : 0 ≤ blockExponent stage/2-blockExponent stage/640 := by linarith [blockExponent_pos stage]
+    linarith only [Real.rpow_le_one site.positive.le small expPos]
+  let chooseChart := fun a k : Key => registered_ticket_coordinate site (own a) (own k) (center a)
+  let coord := fun a k : Key => (chooseChart a k).choose
+  have path := (gates site.scale site.scale.property.le siteSmall e e (Or.inl rfl) (Or.inl rfl)).1
+  refine ⟨haloNN,haloSmall,b,rfl,path,observation,collar,mesh,coord,?_⟩
+  intro idv chartRead rf packets other later t prim index atoms U Node emb number room geometry draw reach
+    src cover receipt smallBody
+  let lay := Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),Fin 1×Fin slots
+  have numberEq (a : Node) : number a = Fintype.equivFin lay
+      ⟨⟨a.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.1 (step t)) a.1⟩,0,a.2⟩ := rfl
+  have read (a : Node) :
+      let j := a.1
+      let P := (Rᵣ j.val).packet
+      let θ₀ := radialMomentCommonRead P.sheet P.arity (arity j) (selected j) (draw (emb a))
+      geometry (number a) =
+        (own (emb a),center (emb a),(((Eᵣ.gaussian Rᵣ order j).menu a.2.1.1).mark θ₀ ((d t:ℝ),center (emb a))).frequency) := by
+    obtain ⟨i,k,l⟩ := a
+    have readKey := (Eᵣ.radial_grid_register_keys Rᵣ order step t arity selected (d t) packets).2
+      (number ⟨i,k,l⟩)
+    simpa only [geometry,atoms,index,numberEq,lay,emb,draw,own,center,
+      Equiv.symm_apply_apply] using readKey.1
+  have atCenter (a : Node) : center (emb a) ∈ Metric.closedBall (Rᵣ a.1.val).center (Eᵣ.width a.1.val) :=
+    (mem_physicalLatticeSites _ (isCompact_closedBall _ _) (step t) _).mp a.2.1.2.property
+  have roomEq (a : Node) : room (number a) = a.1 := by
+    simp only [room,ReachedGaussianPartition.chargedGridRoom,numberEq,lay,
+      Equiv.symm_apply_apply]
+  have srcEq (a : Node) : (src (number a)).center = center (emb a) :=
+    (receipt.1 (number a)).2.2.1.trans (congrArg (fun v => v.2.1) (read a))
+  have body (a : Node) : cover.body (number a) ⊆ Metric.closedBall (center (emb a)) reach := by
+    rw [← srcEq a,(receipt.1 (number a)).2.2.1]
+    exact smallBody (number a)
+  constructor
+  · intro a
+    refine ⟨roomEq a,srcEq a,body a,atCenter a,congrArg Prod.fst (read a),?_⟩
+    exact Eᵣ.chargedGridPhaseData_norm Rᵣ order (step t) (d t) (atoms t) rate value early (number a)
+  intro origins o idx active z₀ hit J
+  have resident : z₀ ∈ Metric.closedBall z₀ (materialGridRadius n b) :=
+    Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  have seen := physicalGrid_closedBall_observed site origins b o idx active observation resident
+  have found (a : Node) (ha : hit a) :
+      ChargedLatticeLetterAt site (own (emb a)) (Rᵣ a.1.val).center (center (emb a))
+        (w:ℝ) leg reach ((site.chart o).symm z₀) := by
+    have taken := Eᵣ.charged_lattice_letter_at Rᵣ (chargedPhaseRegister src other)
+      (chargedWaveRegister U.weight.count (d t) later) cover src geometry
+      room receipt w bumps wide δ₀ A hA compare carried origins b o idx collar mesh (number a)
+      ha active observation z₀ resident reach (by rw [srcEq a]; exact body a)
+      (by rw [srcEq a,roomEq a]; exact atCenter a)
+    rw [srcEq a,roomEq a] at taken
+    exact taken
+  intro a k ha hk
+  have first := found a ha
+  have second := found k hk
+  have paid := gates site.scale site.scale.property.le siteSmall (x t) (x t) (band t) (band t)
+  have move : (site.scale:ℝ)*(leg+reach) ≤ δ₀ := paid.2.2.1
+  have fit : A*(leg+reach)+leg ≤ 4*(w:ℝ) := by rw [widthEq]; exact paid.2.2.2.1
+  have gap : A*(leg+reach)+leg+reach ≤ halo := paid.2.2.2.2.1
+  have error : 4*(bill*((A*(leg+reach)+leg+reach)/(w:ℝ))) ≤ h₀^par.detLoss := by
+    rw [widthEq]
+    exact paid.2.2.2.2.2
+  obtain ⟨source,_,_,window,_,motion⟩ := Eᵣ.charged_lattice_reference_window Rᵣ first second
+    (zero_le_one.trans hA) compare move fit (wide k.1)
+  refine ⟨?_,(site.chart (own (emb a))).right_inv first.centerTarget,?_⟩
+  · apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,source,window,?_⟩
+    rw [dist_comm]
+    exact motion.trans gap
+  obtain ⟨visible,left,right,rawCost⟩ := registered_radial_ticket_frequency (fullBank:=fullBank)
+    Eᵣ o z₀ seen a.1 k.1 k.2.1.1 (trace k.1.val) w widthOne first second
+    (atCenter a) (atCenter k) wide mesh hA compare move fit (arity k.1) (selected k.1)
+    (draw (emb k)) order N hJ rate value fee feeNN vNN (early k.1) (joint k.1) (d t)
+  let cross := fderiv ℝ ((site.chart (own (emb k)):M→Model) ∘ ((site.chart (own (emb a))).symm:Model→M)) (center (emb a))
+  have transport (v : StrongDual ℝ Model) : chartRead (emb a) (emb k) v = v.comp cross := by
+    by_cases eqn : a=k
+    · subst k
+      have identity := registered_ticket_same_chart (site.chart (own (emb a))) (center (emb a)) first.centerTarget
+      simp only [chartRead,if_pos rfl,idv,ContinuousLinearEquiv.refl_apply,cross,identity,ContinuousLinearMap.comp_id]
+    · have checked := (chooseChart (emb a) (emb k)).choose_spec
+      have cap : ‖(coord (emb a) (emb k)).symm.toContinuousLinearMap‖ ≤ price := checked.2.1
+      have ne : emb a ≠ emb k := by simpa [emb] using eqn
+      simp only [chartRead,if_neg ne,if_pos cap]
+      exact checked.2.2 first.centerTarget left right v
+  have visibleHere : ref (emb a) (emb k) ∈ (Rᵣ k.1.val).packet.window := visible
+  simp only [rf,if_pos visibleHere,transport,read k]
+  exact rawCost.trans (show bill*((A*(leg+reach)+leg+reach)/(w:ℝ)) ≤ h₀^par.detLoss/4 by
+    linarith only [error])
+
+#print axioms registered_actual_ticket_window
+
 section RegisteredFourthMaterial
 open Installation.PolarGap
 local notation "MaterialWeight" => MixedPhysicalWeight (ℕ⊕ℕ) n M
