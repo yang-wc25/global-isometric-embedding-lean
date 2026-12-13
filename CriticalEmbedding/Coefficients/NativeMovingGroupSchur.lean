@@ -1,7 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeSchurAlgebra
 import CriticalEmbedding.Coefficients.NativeSchurPersistence
-import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
-import CriticalEmbedding.Coefficients.NativeMovingSchurReadings
+import CriticalEmbedding.Coefficients.NativeMaterialSchurRows
 
 /-! The same continued high direction remains Schur-regular for both the normalized direction plane and the varying register. -/
 
@@ -121,47 +119,6 @@ local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-
--- Read both bases at one material point. The chart program only enters
--- when this pointwise identity is specialized to its moving fields.
-set_option maxHeartbeats 1100000 in
-private theorem MaterialKernelPatch.movingSchurRows
-    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
-    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
-    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
-    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker)
-    (sign : ℝ) (plane : Submodule ℝ Cov) (pivot : CubicWitnessPivot Cov ℝ)
-    (u : G → Cov) (r : G → Fin 2 → Cov)
-    (l : G → Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker)
-    (actual : P.rawSchurGroupAt b q a ha p x hx imm v sign plane pivot u r l) (j : G)
-    {J I : Type*} [Fintype I] (T : Submodule ℝ Cov) (d₀ : J → Cov) (mem : ∀ h,d₀ h∈T)
-    (A : Cov →L[ℝ] Cov →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ (AtCompression q a ha imm).ker))
-    (read : ∀ y,
-      let C' := AtCompression p x hx imm
-      let W' := Forms b P (MarkAt p x)
-      (A y).ker=rightAt W' C' y ∧
-        ∀ z Q,(cubicKernelCoordinatesEquiv (Module.Dual ℝ (AtCompression q a ha imm).ker)).symm (A y z) Q =
-          pencilAt W' C' y z (P.varyingStressEquiv b q a ha p x hx imm Q))
-    (r₀ : Module.Basis I ℝ (A (u j)).ker) :
-    let rows := fun h i k => coefficientPair (AtCompression q a ha imm).ker
-      (A (d₀ h) (r₀ k : Cov)) (l j i)
-    let S := Surjective (intrinsicTerminalSchur (Forms b P (MarkAt p x)) T
-      (AtCompression p x hx imm) (u j))
-    (S → Submodule.span ℝ (range (fun h => (⟨d₀ h,mem h⟩ : T)))=⊤ →
-      Submodule.span ℝ (range rows)=⊤) ∧
-    (Submodule.span ℝ (range rows)=⊤ → S) := by
-  let W' := Forms b P (MarkAt p x)
-  let C' := AtCompression p x hx imm
-  let frame := (actual.2.2 j).2.2.2.2.2
-  let overSpace := representedSchurRows (I := I) (J := J) (AtCompression q a ha imm).ker W' T
-    (E := NormalCoordinates)
-  let overMap := overSpace C' (u j) (fun h => ⟨d₀ h,mem h⟩)
-  let overChart := overMap (P.varyingStressEquiv b q a ha p x hx imm)
-    (fun h z => A (d₀ h) z)
-  let overReading := overChart (fun h => (read (d₀ h)).2) (l j) (U₁ := (A (u j)).ker)
-  let overKernel := overReading r₀ (read (u j)).1
-  let represented := overKernel frame
-  exact represented
 
 section Programs
 
