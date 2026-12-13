@@ -60848,6 +60848,209 @@ theorem MaterialHaarRoom.registered_primary_weighted_input
 
 #print axioms MaterialHaarRoom.registered_primary_weighted_input
 
+set_option maxHeartbeats 4500000 in
+/-- A single spatial cutoff works for every value of the compact parameter.
+Only the spatial derivatives are used in the physical Taylor bill. -/
+private theorem registered_primary_extension_price
+    {D₁ : Type*} [NormedAddCommGroup D₁] [NormedSpace ℝ D₁]
+    {B : Set D₁} {Ω V : Set X} {θ : X → ℝ}
+    (J : ℕ) (comp : IsCompact B) (op : IsOpen Ω)
+    (smooth : ContDiff ℝ ∞ θ) (compact : HasCompactSupport θ)
+    (inside : tsupport θ ⊆ Ω) (one : EqOn θ (fun _ => 1) V)
+    (f : D₁ × X → ℂ) (reg : ContDiffOn ℝ ∞ f (univ ×ˢ Ω)) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ p ∈ B, ∃ F : X → ℂ,
+      ContDiff ℝ ∞ F ∧ EqOn F (fun z => f (p,z)) V ∧
+      ∀ k ≤ J, ∀ x, ‖iteratedFDeriv ℝ k F x‖ ≤ K := by
+  classical
+  let g := fun a : D₁ × X => θ a.2 • f a
+  have sg : ContDiff ℝ ∞ g := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro a
+    by_cases ha : a.2 ∈ Ω
+    · exact (smooth.comp contDiff_snd).contDiffAt.smul
+        (reg.contDiffAt ((isOpen_univ.prod op).mem_nhds ⟨mem_univ _,ha⟩))
+    have off : θ =ᶠ[𝓝 a.2] 0 := notMem_tsupport_iff_eventuallyEq.mp (fun h => ha (inside h))
+    have germ : g =ᶠ[𝓝 a] fun _ => (0:ℂ) := by
+      filter_upwards [continuous_snd.continuousAt.eventually off] with z hz
+      simp only [g,show θ z.2 = 0 from hz,zero_smul]
+    exact contDiffAt_const.congr_of_eventuallyEq germ
+  let L := ContinuousLinearMap.inr ℝ D₁ X
+  have nL : ‖L‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    simp [L,Prod.norm_def]
+  have each (k : Fin (J+1)) : ∃ K > (0:ℝ), ∀ p ∈ B, ∀ x,
+      ‖iteratedFDeriv ℝ k.val (fun z => g (p,z)) x‖ ≤ K := by
+    obtain ⟨K,hK,bound⟩ := ((comp.prod (show IsCompact (tsupport θ) from compact)).image
+      (sg.continuous_iteratedFDeriv (show (k.val : ℕ∞ω) ≤ ∞ by simp))).isBounded.exists_pos_norm_le
+    refine ⟨K,hK,?_⟩
+    intro p hp x
+    by_cases hx : x ∈ tsupport θ
+    · have trans (z : X) : (p,(0:X))+L z = (p,z) := by simp [L]
+      have pay := charged_affine_jet_le (f:=g) (p,0) L x k.val sg.contDiffAt
+      simp only [trans] at pay
+      exact (pay.trans (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) nL))).trans
+        (bound _ ⟨(p,x),⟨hp,hx⟩,rfl⟩)
+    have vanishes : (fun z => g (p,z)) =ᶠ[𝓝 x] fun _ => (0:ℂ) := by
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hx] with z hz
+      simp only [g,show θ z = 0 from hz,zero_smul]
+    rw [(vanishes.iteratedFDeriv ℝ k.val).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+    exact hK.le
+  choose K nn prices using each
+  refine ⟨∑ k, K k,Finset.sum_nonneg (fun k _ => (nn k).le),?_⟩
+  intro p hp
+  refine ⟨fun z => g (p,z),sg.comp (contDiff_const.prodMk contDiff_id),?_,?_⟩
+  · intro z hz
+    simp only [g,show θ z = 1 from one hz,one_smul]
+  intro k hk x
+  let i : Fin (J+1) := ⟨k,Nat.lt_succ_of_le hk⟩
+  exact (prices i p hp x).trans (Finset.single_le_sum (fun j _ => (nn j).le) (Finset.mem_univ i))
+
+
+private theorem registered_primary_extension_table
+    {D₁ : Type*} [NormedAddCommGroup D₁] [NormedSpace ℝ D₁]
+    {B : Set D₁} {Ω V : Set X} {θ : X → ℝ}
+    (J : ℕ) (comp : IsCompact B) (op : IsOpen Ω) (opened : IsOpen V)
+    (smooth : ContDiff ℝ ∞ θ) (compact : HasCompactSupport θ)
+    (inside : tsupport θ ⊆ Ω) (one : EqOn θ (fun _ => 1) V)
+    (a : D₁ × X → ℂ) (r : Fin n → D₁ × X → ℂ) (g : D₁ × X → ℂ)
+    (sa : ContDiffOn ℝ ∞ a (univ ×ˢ Ω)) (sr : ∀ i, ContDiffOn ℝ ∞ (r i) (univ ×ˢ Ω))
+    (sg : ContDiffOn ℝ ∞ g (univ ×ˢ Ω)) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ p ∈ B, ∀ c ∈ V, ∀ b : Pos, (b:ℝ) ≤ 1 →
+      Nonempty (RegisteredOffsetExtension c V b J K
+        (fun z => a (p,z),fun i z => r i (p,z),fun z => g (p,z))) := by
+  classical
+  obtain ⟨A,pa,extA⟩ := registered_primary_extension_price (J+2) comp op smooth compact inside one a sa
+  choose D₂ pd extD using fun i =>
+    registered_primary_extension_price (J+2) comp op smooth compact inside one (r i) (sr i)
+  obtain ⟨G,pg,extG⟩ := registered_primary_extension_price (J+2) comp op smooth compact inside one g sg
+  let K := A+(∑ i, D₂ i)+G
+  have nd : 0 ≤ ∑ i, D₂ i := Finset.sum_nonneg fun i _ => pd i
+  have nk : 0 ≤ K := add_nonneg (add_nonneg pa nd) pg
+  refine ⟨K,nk,?_⟩
+  intro p hp c hc b small
+  obtain ⟨F,sf,ef,pf⟩ := extA p hp
+  choose R ss es ps using fun i => extD i p hp
+  obtain ⟨H,sh,eh,ph⟩ := extG p hp
+  have la : A ≤ K := (le_add_of_nonneg_right nd).trans (le_add_of_nonneg_right pg)
+  have lg : G ≤ K := le_add_of_nonneg_left (add_nonneg pa nd)
+  have ld (i : Fin n) : D₂ i ≤ K :=
+    (Finset.single_le_sum (f := D₂) (fun j _ => pd j) (Finset.mem_univ i)).trans
+      ((le_add_of_nonneg_left pa).trans (le_add_of_nonneg_right pg))
+  have scale : K ≤ K/(b:ℝ) := (le_div_iff₀ b.2).2 (mul_le_of_le_one_right nk small)
+  have pay (k : ℕ) {x : ℝ} (nn : 0 ≤ x) (bound : x ≤ K) : (b:ℝ)^k*x ≤ K :=
+    (mul_le_of_le_one_left nn (pow_le_one₀ b.2.le small)).trans bound
+  refine ⟨⟨(F,R,H),sf,ss,sh,?_,ef.eventuallyEq_of_mem (opened.mem_nhds hc),fun i => es i hc,
+    fun x hx => ⟨ef hx,fun i => es i hx,eh hx⟩⟩⟩
+  exact ⟨fun k hk x => (pay k (norm_nonneg _) ((pf (k+2) (by omega) x).trans la)).trans scale,
+    fun i k hk x => pay k (norm_nonneg _) ((ps i (k+1) (by omega) x).trans (ld i)),
+    fun k hk x => (pay k (norm_nonneg _) ((ph k (by omega) x).trans lg)).trans scale⟩
+
+set_option maxHeartbeats 16000000 in
+/-- Uniformly extend the principal, directional and connection readings
+on the original room. Neither the chosen center nor an individual mask
+or basis test enters the choice of the compact buffer. -/
+theorem MaterialHaarRoom.registered_primary_extensions
+    {Host : Type*} {law : Host → ∀ i, Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Y}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart S h F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (J : ℕ) (cap : ℝ) {Y₀ : Set X} (comp : IsCompact Y₀) (cover : Y₀ ⊆ P.window)
+    {Z : Set X} {ord : ℕ} {ℓ Δ cG G₀ R₀ R_B F₀ E₀ : ℝ}
+    (geo : PhysicalSourceRowGeometry N₁.stress σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ : X => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) (P.window ∩ chart.target)
+      Z ℓ Δ ord cG G₀ R₀ R_B F₀ E₀) :
+    ∃ (V : Set X) (K : ℝ), IsOpen V ∧ Y₀ ⊆ V ∧ V ⊆ P.window ∩ chart.target ∧
+      0 ≤ K ∧ ∀ (j : Fin P.count) (c : X), c ∈ V → ∀ t : body (P.sheet j) (P.arity j),
+        let field := P.original j
+        let addr := (c,field.offset c+P.samplingRadius • t.val)
+        ‖field.frequency addr‖ ≤ cap → ‖field.angular.right addr‖ ≤ cap →
+        ∀ q : (N₁.row c).ker, ‖q.val‖ ≤ cap → ∀ (b : Pos), (b:ℝ) ≤ 1 →
+          Nonempty (RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t q 1)) ∧
+          Nonempty (RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t q (-1))) := by
+  classical
+  let Ω := P.window ∩ chart.target
+  have op : IsOpen Ω := P.openWindow.inter chart.open_target
+  have whole : P.window ⊆ Ω := fun _ hz => ⟨hz,N₁.inside (P.inDomain hz)⟩
+  obtain ⟨θ,W,smooth,cs,inside,_,wo,core,one⟩ := Smoothing.exists_buffer_cutoff comp op (cover.trans whole)
+  let V := W ∩ Ω
+  have opened : IsOpen V := wo.inter op
+  let G := F₁ ∘ (chart.symm : X → M)
+  have projections := contDiffOn_metricKernelProjection N₁.metric N₁.row N₁.metricSmooth N₁.rowSmooth
+    N₁.positive N₁.onto
+  have dom : Ω ⊆ N₁.domain := fun _ hx => P.inDomain hx.1
+  let D₁ := StrongDual ℝ X × (Fin 2 → StrongDual ℝ X) × S × ℝ
+  let B : Set D₁ := closedBall 0 cap ×ˢ closedBall 0 cap ×ˢ closedBall 0 cap ×ˢ closedBall 0 1
+  have compact : IsCompact B :=
+    (isCompact_closedBall _ _).prod ((isCompact_closedBall _ _).prod
+      ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _)))
+  let Z₀ : Set (D₁ × X) := univ ×ˢ Ω
+  let k := fun p : D₁ × X => metricKernelProjection (N₁.metric p.2) (N₁.row p.2) p.1.2.2.1
+  let β := fun i : Fin 2 => fun p : D₁ × X => p.1.2.1 i
+  let s := fun p : D₁ × X => Complex.I*(p.1.2.2.2:ℂ)
+  have snd : MapsTo Prod.snd Z₀ Ω := fun _ hz => hz.2
+  have sk : ContDiffOn ℝ ∞ k Z₀ := ((projections.mono dom).comp contDiffOn_snd snd).clm_apply
+    (show ContDiff ℝ ∞ (fun p : D₁ × X => p.1.2.2.1) by fun_prop).contDiffOn
+  have sb (i : Fin 2) : ContDiffOn ℝ ∞ (β i) Z₀ := by
+    apply ContDiff.contDiffOn
+    unfold β D₁
+    fun_prop
+  have ss : ContDiffOn ℝ ∞ s Z₀ := by
+    apply contDiffOn_const.mul
+    exact Complex.ofRealCLM.contDiff.comp_contDiffOn
+      (show ContDiff ℝ ∞ (fun p : D₁ × X => p.1.2.2.2) by fun_prop).contDiffOn
+  let col := fun (ζ : D₁ × X → StrongDual ℝ X) i p =>
+    (mixedStressCovector N₁.stress (ζ p) (β i p) (k p) : ℂ)
+  let read := fun ζ p => col ζ 0 p + s p * col ζ 1 p
+  have sr (ζ : D₁ × X → StrongDual ℝ X) (sz : ContDiffOn ℝ ∞ ζ Z₀) :
+      ContDiffOn ℝ ∞ (read ζ) Z₀ := by
+    have sc (i : Fin 2) : ContDiffOn ℝ ∞ (col ζ i) Z₀ :=
+      Complex.ofRealCLM.contDiff.comp_contDiffOn
+        ((sz.clm_comp ((contractionKernelCovectorOperator N₁.stress.toLinearMap).contDiff.comp_contDiffOn
+          (sb i))).clm_apply sk)
+    exact (sc 0).add (ss.mul (sc 1))
+
+  let a := fun i p => (InnerProductSpace.toDual ℝ X).symm (β i p)
+  let conn := fun i p => (homogeneousStress N₁.stress G (fun _ => a i p) p.2 (k p) : ℂ)
+  have reg (i : Fin 2) : ContDiffOn ℝ ∞ (conn i) Z₀ := by
+    have dg : ContDiffOn ℝ ∞ (fderiv ℝ G) Ω := geo.smooth.fderiv_of_isOpen op (by simp)
+    have hess : ContDiffOn ℝ ∞ (ShapeResponse.rawHessian G) Ω := dg.fderiv_of_isOpen op (by simp)
+    have gin := (freeGramRightInverse_contMDiffOn (fderiv ℝ G) dg.contMDiffOn geo.immersion).contDiffOn
+    have sa : ContDiffOn ℝ ∞ (a i) Z₀ :=
+      (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.comp_contDiffOn
+        (sb i)
+    have tangent := (gin.comp contDiffOn_snd snd).clm_apply sa
+    have dual := (innerSL ℝ (E:=Y)).contDiff.comp_contDiffOn tangent
+    have gram : ContDiffOn ℝ ∞ (fun p : D₁ × X =>
+        registeredGramReader (a i p) (freeGramRightInverse (fderiv ℝ G p.2))) Z₀ :=
+      (ContinuousLinearMap.compL ℝ X Y ℝ).contDiff.comp_contDiffOn dual
+    have form := gram.clm_comp (hess.comp contDiffOn_snd snd)
+    have observe := ((integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn form).neg.clm_apply sk
+    apply (Complex.ofRealCLM.contDiff.comp_contDiffOn observe).congr
+    intro p hp
+    simp only [conn,registered_connection_read N₁.stress G p.2 (a i p) (geo.immersion p.2 hp.2)]
+    <;> rfl
+  obtain ⟨K,nn,paid⟩ := registered_primary_extension_table J compact op opened smooth cs inside
+    (show EqOn θ (fun _ => 1) V from fun _ hz => one hz.1)
+    (read (fun p => p.1.1)) (fun i => read (fun _ => EuclideanSpace.proj i))
+    (fun p => conn 0 p + s p * conn 1 p)
+    (sr _ (show ContDiff ℝ ∞ (fun p : D₁ × X => p.1.1) by fun_prop).contDiffOn)
+    (fun _ => sr _ contDiffOn_const) ((reg 0).add (ss.mul (reg 1)))
+  refine ⟨V,K,opened,fun _ hy => ⟨core hy,whole (cover hy)⟩,inter_subset_right,nn,?_⟩
+  intro j c hc t field addr freq pair q test b small
+  have use (u : ℝ) (hu : |u| ≤ 1) :
+      Nonempty (RegisteredOffsetExtension c V b J K (P.ordinaryOffsetSymbols j c t q u)) := by
+    let p : D₁ := (field.frequency addr,field.angular.right addr,q.val,u)
+    have hp : p ∈ B := by
+      exact ⟨by simpa only [mem_closedBall,dist_zero_right] using freq,
+        by simpa only [mem_closedBall,dist_zero_right] using pair,
+        by simpa only [mem_closedBall,dist_zero_right] using test,
+        by simpa only [mem_closedBall,dist_zero_right,Real.norm_eq_abs] using hu⟩
+    exact paid p hp c hc b small
+  exact ⟨use 1 (by norm_num),use (-1) (by norm_num)⟩
+
+#print axioms MaterialHaarRoom.registered_primary_extensions
+
 variable {Kg Ig : Type*} [NormedAddCommGroup Kg] [NormedSpace ℝ Kg]
   [FiniteDimensional ℝ Kg] [Fintype Ig]
 
