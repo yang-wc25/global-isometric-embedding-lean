@@ -12993,6 +12993,59 @@ theorem original_calibrated_spatial_moment_window {Test : Type*} [Fintype Test]
   · exact samplingGridCountRate_spatial dim₁ (multiplicity*nodes) 2 dimension exponent
   · exact samplingGridCountRate_spectral dim₁ (multiplicity*nodes) 2 dimension exponent
 
+/-- Reserve a prescribed loss before choosing the feedback exponents.
+The spectral test keeps its true dimension d. Only the count used for
+pricing is enlarged. Each of the two Gaussian returns can spend its
+full count allowance on the moment and spectral factors simultaneously. -/
+theorem original_calibrated_gaussian_moment_reserve
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ) (costs : NativeGridSeedCosts)
+    (multiplicity nodes d : ℕ) (power : {s : ℝ // 0 < s}) (budget : ℝ≥0)
+    (mass intensity shape frequency : ℝ≥0) :
+    let paid := d + ⌈(budget:ℝ)*(power:ℝ)/2⌉₊
+    let actual := calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+      (fun _ : Unit => paid) (fun _ : Unit => power) mass intensity shape frequency
+    let growth := fun i : Fin 2 => ((i.val+1:ℕ):ℝ≥0)*actual.primaryCount.loss
+    (∀ i, budget ≤ growth i) ∧
+    ∀ h β η : ℝ, 0 < h → h ≤ 1 → 0 ≤ β → 0 ≤ η →
+      h^((power:ℝ)*η-2*(d:ℝ)*β) ≤ h^((power:ℝ)*η-2*(paid:ℝ)*β) ∧
+      ∀ i, ∀ a b : ℝ, a ≤ (budget:ℝ) → b ≤ (budget:ℝ) →
+        h^(-a*β)*h^(-b*η) ≤ h^(-(growth i:ℝ)*(β+η)) := by
+  intro paid actual growth
+  have raised : (d:ℝ) ≤ (paid:ℝ) := by
+    exact_mod_cast (show d ≤ paid from Nat.le_add_right _ _)
+  have spectral : spectralCalibration dim₁ paid power ≤ actual.primaryCount.loss :=
+    samplingGridCountRate_spectral dim₁ (multiplicity*nodes) 2
+      (fun _ : Unit => paid) (fun _ : Unit => power) ()
+  have funds : budget ≤ actual.primaryCount.loss := by
+    refine le_trans ?_ spectral
+    change (budget:ℝ) ≤ (spectralCalibration dim₁ paid power:ℝ)
+    rw [spectralCalibration_spec]
+    apply (le_div_iff₀ power.property).2
+    have rounded : (budget:ℝ)*(power:ℝ)/2 ≤
+        (⌈(budget:ℝ)*(power:ℝ)/2⌉₊:ℝ) := Nat.le_ceil _
+    dsimp only [paid]
+    rw [Nat.cast_add]
+    linarith only [rounded,show (0:ℝ) ≤ (dim₁:ℝ) from Nat.cast_nonneg _,
+      show (0:ℝ) ≤ (d:ℝ) from Nat.cast_nonneg _]
+  have cover (i : Fin 2) : budget ≤ growth i := by
+    have one : (1:ℝ≥0) ≤ ((i.val+1:ℕ):ℝ≥0) := by
+      exact_mod_cast (show 1 ≤ i.val+1 from Nat.succ_pos _)
+    exact funds.trans (le_mul_of_one_le_left (by positivity) one)
+  refine ⟨cover,?_⟩
+  intro h β η hp small bp ep
+  constructor
+  · apply Real.rpow_le_rpow_of_exponent_ge hp small
+    linarith only [mul_le_mul_of_nonneg_right raised bp]
+  · intro i a b ha hb
+    have room : (budget:ℝ) ≤ (growth i:ℝ) := cover i
+    rw [← Real.rpow_add hp]
+    apply Real.rpow_le_rpow_of_exponent_ge hp small
+    linarith only [mul_le_mul_of_nonneg_right (ha.trans room) bp,
+      mul_le_mul_of_nonneg_right (hb.trans room) ep]
+
+#print axioms original_calibrated_gaussian_moment_reserve
+
 /-- The first amplitude cap includes the actual enlarged source book,
 all returned unit inverses, and the simultaneous original bad-event
 prices. It is chosen before the physical grid and its random labels. -/
